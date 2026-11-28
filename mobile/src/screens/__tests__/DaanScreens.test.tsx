@@ -584,26 +584,22 @@ describe('DaanLearnScreen — the five-step guide, a door on every step', () => 
     await act(async () => tree.unmount());
   });
 
-  test('Next walks all five steps (what · how · today · whom · remember) and Finish returns', async () => {
+  test('no footer buttons: the five segments are the step tabs, and every step is a page', async () => {
     const tree = await renderLearn();
+    expect(has(tree, 'daan-learn-next')).toBe(false);
+    expect(has(tree, 'daan-learn-prev')).toBe(false);
+    expect(has(tree, 'daan-learn-pager')).toBe(true);
+    for (const n of [1, 2, 3, 4, 5]) expect(has(tree, `daan-learn-page-${n}`)).toBe(true);
     expect(has(tree, 'daan-learn-step-1')).toBe(true);
     expect(has(tree, 'daan-learn-veda')).toBe(true);
-    await press(tree, 'daan-learn-next');
-    expect(has(tree, 'daan-learn-step-2')).toBe(true);
-    await press(tree, 'daan-learn-next');
-    expect(has(tree, 'daan-learn-step-3')).toBe(true);
+    for (const n of [2, 3, 4, 5, 1]) {
+      await press(tree, `daan-learn-seg-${n}`);
+      expect(has(tree, `daan-learn-step-${n}`)).toBe(true);
+    }
+    // The pages hold every step's content side by side for swiping.
     expect(has(tree, 'daan-learn-today')).toBe(true);
-    await press(tree, 'daan-learn-next');
-    expect(has(tree, 'daan-learn-step-4')).toBe(true);
     expect(has(tree, 'daan-learn-cause-card')).toBe(true);
-    await press(tree, 'daan-learn-next');
-    expect(has(tree, 'daan-learn-step-5')).toBe(true);
     expect(has(tree, 'daan-learn-gupt')).toBe(true);
-    await press(tree, 'daan-learn-prev');
-    expect(has(tree, 'daan-learn-step-4')).toBe(true);
-    await press(tree, 'daan-learn-next');
-    await press(tree, 'daan-learn-next');
-    expect(mockNavigation.goBack).toHaveBeenCalled();
     await act(async () => tree.unmount());
   });
 
@@ -630,7 +626,7 @@ describe('DaanLearnScreen — the five-step guide, a door on every step', () => 
     await act(async () => tree.unmount());
   });
 
-  test('the daan-dwaar door is on every step; step 5 opens the register and a new entry', async () => {
+  test('the daan-dwaar door sits in the header on every step; step 5 opens the register and a new entry', async () => {
     for (const step of [1, 2, 3, 4, 5]) {
       const tree = await renderLearn(step);
       await press(tree, 'daan-learn-dwaar');
