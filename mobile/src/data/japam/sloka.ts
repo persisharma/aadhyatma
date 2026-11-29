@@ -70,6 +70,7 @@ function stuti(id: string): () => Corpus {
  */
 const SOURCES: readonly SlokaSource[] = [
   { sourceId: 'aditya-hridayam', deities: ['surya'], unit: 'whole', corpus: stuti('aditya-hridayam') },
+  { sourceId: 'gopala-stotram', deities: ['krishna'], unit: 'whole', corpus: stuti('gopala-stotram') },
   { sourceId: 'kanakadhara-stotram', deities: ['lakshmi'], unit: 'whole', corpus: stuti('kanakadhara-stotram') },
   { sourceId: 'hanuman-bahuk', deities: ['hanuman'], unit: 'whole', corpus: stuti('hanuman-bahuk') },
   { sourceId: 'durga-argala-stotram', deities: ['durga'], unit: 'whole', corpus: stuti('durga-argala-stotram') },

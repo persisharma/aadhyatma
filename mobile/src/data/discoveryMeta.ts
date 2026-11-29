@@ -139,6 +139,11 @@ export const discoveryMeta: Readonly<Record<string, DiscoveryMeta>> = {
     bestTime: 'any',
     source: 'Valmiki Ramayan, Yuddha Kanda. Sanskrit Documents 31-verse reading with original Vedansh meanings.',
   },
+  'gopala-stotram': {
+    purposes: ['devotion'],
+    bestTime: 'any',
+    source: 'Nārada Pañcarātra 4.6.1–17 and Gautamīya Tantra. Source variants and references are in stuti/gopala-stotram.json.',
+  },
   'kanakadhara-stotram': { purposes: ['devotion'], bestTime: 'any', source: `${SOURCE_BUNDLED} stuti/kanakadhara-stotram.json; devotional reading, no guaranteed result.` },
   'shri-suktam': { purposes: ['devotion'], bestTime: 'any', source: `${SOURCE_BUNDLED} suktam/shri-suktam.json; devotional reading, no guaranteed result.` },
   'kalabhairav-ashtakam': { purposes: ['devotion'], bestTime: 'any', source: `${SOURCE_BUNDLED} ashtakam/kalabhairav-ashtakam.json; devotional reading, no guaranteed result.` },

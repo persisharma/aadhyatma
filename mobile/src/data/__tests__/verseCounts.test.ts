@@ -17,6 +17,7 @@ import durgaArgala from '../stuti/durga-argala-stotram.json';
 import hanumanBahuk from '../stuti/hanuman-bahuk.json';
 import adityaHridayam from '../stuti/aditya-hridayam.json';
 import kanakadharaStotram from '../stuti/kanakadhara-stotram.json';
+import gopalaStotram from '../stuti/gopala-stotram.json';
 import shriSuktam from '../suktam/shri-suktam.json';
 import kalabhairavAshtakam from '../ashtakam/kalabhairav-ashtakam.json';
 import { garudPuranTotal, garudPuranReadingCount } from '../garud-puran';
@@ -80,6 +81,7 @@ test('every generated verse count still matches its corpus', () => {
   ['kabirBhaktiDoheTotal', kabirDohe.verses.length, generated.kabirBhaktiDoheTotal],
   ['rahimBhaktiDoheTotal', rahimDohe.verses.length, generated.rahimBhaktiDoheTotal],
   ['kanakadharaStotramTotal', kanakadharaStotram.verses.length, generated.kanakadharaStotramTotal],
+  ['gopalaStotramTotal', gopalaStotram.verses.length, generated.gopalaStotramTotal],
   ['adityaHridayamTotal', adityaHridayam.verses.length, generated.adityaHridayamTotal],
   ['shriSuktamTotal', shriSuktam.verses.length, generated.shriSuktamTotal],
   ['kalabhairavAshtakamTotal', kalabhairavAshtakam.verses.length, generated.kalabhairavAshtakamTotal],
@@ -181,6 +183,7 @@ test('verseCounts exports exactly what texts.ts and versePool.ts need, and nothi
   const exported = Object.keys(generated).sort();
   const expected = [
   ['kanakadharaStotramTotal', kanakadharaStotram.verses.length, generated.kanakadharaStotramTotal],
+  ['gopalaStotramTotal', gopalaStotram.verses.length, generated.gopalaStotramTotal],
   ['adityaHridayamTotal', adityaHridayam.verses.length, generated.adityaHridayamTotal],
   ['shriSuktamTotal', shriSuktam.verses.length, generated.shriSuktamTotal],
   ['kalabhairavAshtakamTotal', kalabhairavAshtakam.verses.length, generated.kalabhairavAshtakamTotal],

@@ -100,6 +100,7 @@ const FLAT_SOURCES: readonly FlatSource[] = [
   stuti('durga-saptashati-chapter-12', verseCounts.durgaSaptashatiChapter12Total),
   stuti('durga-saptashati-chapter-13', verseCounts.durgaSaptashatiChapter13Total),
   stuti('aditya-hridayam', verseCounts.adityaHridayamTotal),
+  stuti('gopala-stotram', verseCounts.gopalaStotramTotal),
 ];
 
 type LibraryLookup = {
