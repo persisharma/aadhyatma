@@ -1649,3 +1649,6 @@ Home: eyebrow section labels, Register pill, page wash, 470pt card with icon-led
 
 ## [2026-11-28] ingest | Daan Learn guide is five steps, per the design
 The read cards open `Main.dc.html`'s 5-step guide ("Step N of 5"); #739 had built only 3 pages. Added step 3 (today's vaar on the Annapurna painting, pick any vaar, served causes → step 4, "how much should I give?" → Sudama) and step 4 (every live cause, mahatva, places, door into the दान-द्वार on that cause). Route param is now `DaanLearn {step}`; `splitVaarItems` moved to `data/daan/vaar.ts`. design.md §73 + [[daan-punya]] synced.
+
+## [2026-11-28] ingest | Daan Learn guide: no footer — tappable segments + swipe
+The footer (दान-द्वार + Previous/Next) covered too much screen. The progress segments are now the step tabs (44pt targets), the five steps are swipeable pages, and the दान-द्वार door is a compact header pill on every step. design.md §73 updated.

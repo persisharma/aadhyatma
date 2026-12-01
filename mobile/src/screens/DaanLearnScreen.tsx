@@ -16,14 +16,15 @@
  *   5. Remember it quietly — the register, how entries look, why gupt daan
  *      comes first, and doors to the register.
  *
- * A five-segment progress bar and the step header sit on top; the footer keeps
- * the दान-द्वार door on every step with पिछला / आगे under it. Verses, cites and
+ * Navigation takes no screen of its own: the five progress segments on top are
+ * the step tabs (tap one to jump), and the steps are pages — swipe left/right
+ * for next/back. The दान-द्वार door sits in the header on every step. Verses, cites and
  * meanings come from the verified principle registry; vaar, causes and places
  * from their registries; the glosses from `data/daan/learn.ts`. The app never
  * transacts; nothing narrates where the register is stored.
  */
 import React, { useMemo, useRef, useState } from 'react';
-import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -114,12 +115,17 @@ export default function DaanLearnScreen({ navigation, route }: Props) {
   const lead = (size: number, latinLeading: number) => (latin ? latinLeading : Math.ceil(size * 1.7));
   const t = (bi: { hi: string; en: string }) => contentByLang(lang, bi.hi, bi.en);
 
-  const [step, setStep] = useState<DaanLearnStep>(clampLearnStep(route.params?.step));
-  const scrollRef = useRef<ScrollView>(null);
+  const initialStep = clampLearnStep(route.params?.step);
+  const [step, setStep] = useState<DaanLearnStep>(initialStep);
+  const { width } = useWindowDimensions();
+  // The steps are full-width pages: swipe for next/back, or tap a segment.
+  const pagerRef = useRef<ScrollView>(null);
   const goTo = (next: DaanLearnStep) => {
     setStep(next);
-    scrollRef.current?.scrollTo({ y: 0, animated: false });
+    pagerRef.current?.scrollTo?.({ x: (next - 1) * width, animated: true });
   };
+  // Android can ignore `contentOffset` on first layout; land on the opening step once.
+  const placedRef = useRef(false);
 
   // Step 3/4 state: the picked vaar (today by default) and the cause in view.
   const todayKey = useTodayKey();
@@ -558,13 +564,51 @@ export default function DaanLearnScreen({ navigation, route }: Props) {
 
   return (
     <SafeAreaView style={[styles.root, { backgroundColor: colors.parchment }]} edges={['top']} testID="daan-learn-screen">
-      <ReaderHeader title={contentByLang(lang, 'दान को समझें', 'Learn daan')} variant="index" onBack={() => navigation.goBack()} />
-      {/* Progress + the step header */}
-      <View style={{ paddingHorizontal: spacing.readingGutter, paddingTop: 6 }}>
-        <View style={styles.segments} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-          {DAAN_LEARN_STEPS.map((entry, i) => (
-            <View key={entry.title.en} style={[styles.segment, { backgroundColor: i + 1 <= step ? colors.saffronDeep : colors.goldChipBg }]} />
-          ))}
+      <ReaderHeader
+        title={contentByLang(lang, 'दान को समझें', 'Learn daan')}
+        variant="index"
+        onBack={() => navigation.goBack()}
+        sideWidth={104}
+        right={
+          // The दान-द्वार door on every step, compact in the header (no footer).
+          <Pressable
+            testID="daan-learn-dwaar"
+            accessibilityRole="button"
+            accessibilityLabel={contentByLang(lang, 'दान-द्वार — सत्यापित संस्थाएँ', 'Daan-dwaar — verified orgs')}
+            hitSlop={6}
+            onPress={() => navigation.navigate('DaanDirectory', {})}
+            style={({ pressed }) => [styles.dwaar, { backgroundColor: colors.panchangTileFrom, borderColor: colors.gold, borderRadius: radii.pill }, pressed && { opacity: 0.7 }]}
+          >
+            <Svg width={14} height={14} viewBox="0 0 24 24" accessibilityElementsHidden importantForAccessibility="no">
+              <Path d="M5 21V9l7-5 7 5v12" stroke={colors.saffronDeep} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+              <Path d="M10 21v-6h4v6" stroke={colors.saffronDeep} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+            </Svg>
+            <Text numberOfLines={1} style={{ fontFamily: typography.sectionLabel.fontFamily, fontSize: 12.5, lineHeight: lead(12.5, 17), color: colors.saffronDeep }}>
+              {contentByLang(lang, 'दान-द्वार', 'Daan-dwaar')}
+            </Text>
+          </Pressable>
+        }
+      />
+      {/* Progress segments double as the step tabs; then the step header. */}
+      <View style={{ paddingHorizontal: spacing.readingGutter, paddingTop: 2 }}>
+        <View style={styles.segments}>
+          {DAAN_LEARN_STEPS.map((entry, i) => {
+            const n = (i + 1) as DaanLearnStep;
+            return (
+              <Pressable
+                key={entry.title.en}
+                testID={`daan-learn-seg-${n}`}
+                accessibilityRole="tab"
+                accessibilityState={{ selected: n === step }}
+                accessibilityLabel={`${contentByLang(lang, `चरण ${n}`, `Step ${n}`)}: ${t(entry.title)}`}
+                onPress={() => goTo(n)}
+                hitSlop={{ top: 8, bottom: 8 }}
+                style={styles.segmentHit}
+              >
+                <View style={[styles.segment, { backgroundColor: n <= step ? colors.saffronDeep : colors.goldChipBg }]} />
+              </Pressable>
+            );
+          })}
         </View>
         <View style={styles.readHead}>
           <Image source={STEP_ICONS[step - 1]} style={styles.readIcon} resizeMode="contain" accessibilityElementsHidden importantForAccessibility="no" />
@@ -577,51 +621,37 @@ export default function DaanLearnScreen({ navigation, route }: Props) {
           </View>
         </View>
       </View>
+      {/* The five steps as pages: swipe left for next, right for back. */}
       <ScrollView
-        ref={scrollRef}
-        contentContainerStyle={{ paddingHorizontal: spacing.readingGutter, paddingTop: 16, paddingBottom: spacing.xl, gap: 22 }}
-        showsVerticalScrollIndicator={false}
+        ref={pagerRef}
+        testID="daan-learn-pager"
+        horizontal
+        pagingEnabled
+        showsHorizontalScrollIndicator={false}
+        contentOffset={{ x: (initialStep - 1) * width, y: 0 }}
+        onLayout={() => {
+          if (placedRef.current) return;
+          placedRef.current = true;
+          if (initialStep > 1) pagerRef.current?.scrollTo?.({ x: (initialStep - 1) * width, animated: false });
+        }}
+        onMomentumScrollEnd={(e) => {
+          const page = Math.round(e.nativeEvent.contentOffset.x / Math.max(1, width)) + 1;
+          setStep(clampLearnStep(Math.min(STEP_COUNT, Math.max(1, page))));
+        }}
+        style={styles.root}
       >
-        {step === 1 ? stepOne : step === 2 ? stepTwo : step === 3 ? stepThree : step === 4 ? stepFour : stepFive}
+        {[stepOne, stepTwo, stepThree, stepFour, stepFive].map((content, i) => (
+          <ScrollView
+            key={i}
+            testID={`daan-learn-page-${i + 1}`}
+            style={{ width }}
+            contentContainerStyle={{ paddingHorizontal: spacing.readingGutter, paddingTop: 16, paddingBottom: spacing.xxl, gap: 22 }}
+            showsVerticalScrollIndicator={false}
+          >
+            {content}
+          </ScrollView>
+        ))}
       </ScrollView>
-      {/* Footer: the दान-द्वार door on every step, then पिछला / आगे. */}
-      <View style={[styles.footer, { backgroundColor: colors.parchmentHighlight, borderTopColor: colors.panchangTileBorder, paddingHorizontal: spacing.readingGutter }, elevation.lifted]}>
-        <Pressable
-          testID="daan-learn-dwaar"
-          accessibilityRole="button"
-          accessibilityLabel={contentByLang(lang, 'दान-द्वार — सत्यापित संस्थाएँ', 'Daan-dwaar — verified orgs')}
-          onPress={() => navigation.navigate('DaanDirectory', {})}
-          style={({ pressed }) => [styles.dwaar, { backgroundColor: colors.panchangTileFrom, borderColor: colors.gold, borderRadius: radii.pill }, pressed && { opacity: 0.7 }]}
-        >
-          <Svg width={16} height={16} viewBox="0 0 24 24" accessibilityElementsHidden importantForAccessibility="no">
-            <Path d="M5 21V9l7-5 7 5v12" stroke={colors.saffronDeep} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" fill="none" />
-            <Path d="M10 21v-6h4v6" stroke={colors.saffronDeep} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" fill="none" />
-          </Svg>
-          <Text style={{ fontFamily: titleFont, fontSize: 14.5, lineHeight: lead(14.5, 20), color: colors.saffronDeep }}>{contentByLang(lang, 'दान-द्वार ›', 'Daan-dwaar ›')}</Text>
-        </Pressable>
-        <View style={styles.row}>
-          <Pressable
-            testID="daan-learn-prev"
-            accessibilityRole="button"
-            onPress={() => (step === 1 ? navigation.goBack() : goTo((step - 1) as DaanLearnStep))}
-            style={({ pressed }) => [styles.navBtn, { flex: 1, borderColor: colors.saffron, borderRadius: radii.pill }, pressed && { opacity: 0.7 }]}
-          >
-            <Text style={{ fontFamily: titleFont, fontSize: 15, lineHeight: lead(15, 21), color: colors.saffronDeep }}>
-              {step === 1 ? contentByLang(lang, '‹ वापस', '‹ Back') : contentByLang(lang, '‹ पिछला', '‹ Previous')}
-            </Text>
-          </Pressable>
-          <Pressable
-            testID="daan-learn-next"
-            accessibilityRole="button"
-            onPress={() => (step === STEP_COUNT ? navigation.goBack() : goTo((step + 1) as DaanLearnStep))}
-            style={({ pressed }) => [styles.navBtn, { flex: 1.4, backgroundColor: colors.saffronDeep, borderColor: colors.saffronDeep, borderRadius: radii.pill }, pressed && { opacity: 0.85 }]}
-          >
-            <Text style={{ fontFamily: titleFont, fontSize: 15.5, lineHeight: lead(15.5, 21), color: colors.onPrimary }}>
-              {step === STEP_COUNT ? contentByLang(lang, 'पूर्ण', 'Finish') : contentByLang(lang, 'आगे ›', 'Next ›')}
-            </Text>
-          </Pressable>
-        </View>
-      </View>
     </SafeAreaView>
   );
 }
@@ -629,7 +659,8 @@ export default function DaanLearnScreen({ navigation, route }: Props) {
 const styles = StyleSheet.create({
   root: { flex: 1 },
   segments: { flexDirection: 'row', gap: 4 },
-  segment: { flex: 1, height: 6, borderRadius: 3 },
+  segmentHit: { flex: 1, minHeight: 28, justifyContent: 'center' },
+  segment: { height: 6, borderRadius: 3 },
   readHead: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 12 },
   readIcon: { width: 56, height: 56 },
   oneLine: { borderWidth: 1, padding: 18 },
@@ -650,8 +681,7 @@ const styles = StyleSheet.create({
   regCard: { flexDirection: 'row', alignItems: 'center', gap: 14, borderWidth: 1, padding: 16 },
   sample: { paddingHorizontal: 16, paddingVertical: 14 },
   row: { flexDirection: 'row', gap: 10 },
-  footer: { gap: 8, paddingTop: 10, paddingBottom: 12, borderTopWidth: 1 },
-  dwaar: { minHeight: 46, borderWidth: 1, flexDirection: 'row', gap: 8, alignItems: 'center', justifyContent: 'center' },
+  dwaar: { minHeight: 36, borderWidth: 1, flexDirection: 'row', gap: 5, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 10 },
   star: { position: 'absolute', width: 2, height: 2, borderRadius: 1 },
   todayCard: { borderWidth: 1, overflow: 'hidden' },
   todayArt: { height: 180, overflow: 'hidden' },
@@ -669,5 +699,4 @@ const styles = StyleSheet.create({
   orgRow: { paddingHorizontal: 14, paddingVertical: 12 },
   wayTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   sampleHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
-  navBtn: { minHeight: 52, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
 });
