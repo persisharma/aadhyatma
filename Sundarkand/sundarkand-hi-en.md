@@ -1068,7 +1068,11 @@ Your soft, tender leaves bear the colour of fire; therefore, grant me a flame an
 
 After reflecting for a moment, Hanuman ji, seated atop the Ashok tree, gently dropped Shri Ram's ring before Sita ji. Seeing it fall, Sita ji thought the Ashok tree itself had released a spark of fire. Overwhelmed with joy, She rose and took the ring into Her hands.
 
-### चौपाई १२·७ · Chaupai 12·7
+---
+
+## स्तवक १३ · Stanza 13 — Trijata and Sita-Hanuman dialogue
+
+### चौपाई १३·१ · Chaupai 13·1
 
 तब देखी मुद्रिका मनोहर। राम नाम अंकित अति सुंदर॥  
 चकित चितव मुदरी पहिचानी। हरष बिषाद हृदयँ अकुलानी॥1॥  
@@ -1081,7 +1085,7 @@ After reflecting for a moment, Hanuman ji, seated atop the Ashok tree, gently dr
 
 Then she saw the beautiful ring, exquisitely engraved with the name of Shri Ram. Gazing at it in astonishment, she recognized the ring, and her heart overflowed with both joy and sorrow, leaving her restless.
 
-### चौपाई १२·८ · Chaupai 12·8
+### चौपाई १३·२ · Chaupai 13·2
 
 जीति को सकइ अजय रघुराई। माया तें असि रचि नहिं जाई॥  
 सीता मन बिचार कर नाना। मधुर बचन बोलेउ हनुमाना॥2॥  
@@ -1094,7 +1098,7 @@ Then she saw the beautiful ring, exquisitely engraved with the name of Shri Ram.
 
 She thought, "Shri Raghunayak, is invincible; none can ever defeat Him in battle. Moreover, such a divine ring cannot be crafted through illusory power or magic." Sita ji's heart filled with countless thoughts. At that moment, Hanuman ji began speaking gentle words from atop the tree.
 
-### चौपाई १२·९ · Chaupai 12·9
+### चौपाई १३·३ · Chaupai 13·3
 
 रामचंद्र गुन बरनैं लागा। सुनतहिं सीता कर दुख भागा॥  
 लागीं सुनैं श्रवन मन लाई। आदिहु तें सब कथा सुनाई॥3॥  
@@ -1107,7 +1111,7 @@ She thought, "Shri Raghunayak, is invincible; none can ever defeat Him in battle
 
 He began to recite the divine virtues of Shri Ram, and as Sita ji listened, all Her sorrow vanished. With her ears, heart and mind fully attentive, she listened intently as Hanuman ji recounted the entire story from the very beginning up to that moment.
 
-### चौपाई १२·१० · Chaupai 12·10
+### चौपाई १३·४ · Chaupai 13·4
 
 श्रवनामृत जेहिं कथा सुहाई। कही सो प्रगट होति किन भाई॥  
 तब हनुमंत निकट चलि गयऊ। फिरि बैठीं मन बिसमय भयऊ ॥4॥  
@@ -1120,7 +1124,7 @@ He began to recite the divine virtues of Shri Ram, and as Sita ji listened, all 
 
 Sita ji said, "O' Brother, you who have recited the nectar-like, beautiful tale of Shri Ram, why do you not appear before me?" Then Hanuman ji came forward. Seeing him, Sita ji was astonished and turned Her back toward him.
 
-### चौपाई १२·११ · Chaupai 12·11
+### चौपाई १३·५ · Chaupai 13·5
 
 राम दूत मैं मातु जानकी। सत्य सपथ करुनानिधान की॥  
 यह मुद्रिका मातु मैं आनी। दीन्हि राम तुम्ह कहँ सहिदानी॥5॥  
@@ -1133,7 +1137,7 @@ Sita ji said, "O' Brother, you who have recited the nectar-like, beautiful tale 
 
 Hanuman ji said, "O' Mother Janaki, I am the messenger of Shri Ram. I swear by Shri Karunanidhan (the mine of mercy), Shri Ram Himself. Mother, I have brought this ring; He has given it to me as a token for You."
 
-### चौपाई १२·१२ · Chaupai 12·12
+### चौपाई १३·६ · Chaupai 13·6
 
 नर बानरहि संग कहु कैसें। कही कथा भइ संगति जैसें॥6॥  
 
@@ -1145,7 +1149,7 @@ Hanuman ji said, "O' Mother Janaki, I am the messenger of Shri Ram. I swear by S
 
 Sita ji said, "Tell me, how did humans and monkeys come together?" Hanuman ji then narrated the entire story of how friendship was formed between Sugriv and Shri Ram.
 
-### दोहा १२ · Doha 12
+### दोहा १३ · Doha 13
 
 कपि के बचन सप्रेम सुनि उपजा मन बिस्वास  
 जाना मन क्रम बचन यह कृपासिंधु कर दास॥13॥  
@@ -1160,9 +1164,9 @@ Hearing Hanuman ji's loving words, faith arose in Sita ji's heart. She understoo
 
 ---
 
-## स्तवक १३ · Stanza 13 — Sita-Hanuman dialogue
+## स्तवक १४ · Stanza 14 — Sita-Hanuman dialogue
 
-### चौपाई १३·१ · Chaupai 13·1
+### चौपाई १४·१ · Chaupai 14·1
 
 हरिजन जानि प्रीति अति गाढ़ी। सजल नयन पुलकावलि बाढ़ी॥  
 बूड़त बिरह जलधि हनुमाना। भयहु तात मो कहुँ जलजाना॥1॥  
@@ -1175,7 +1179,7 @@ Hearing Hanuman ji's loving words, faith arose in Sita ji's heart. She understoo
 
 Recognizing Hanuman ji as a staunch devotee of Shri Ram, Sita ji's affection for him grew deeper. Tears welled up in Her eyes, and Her body trembled with emotion. She said, "O' Hanuman, as I was drowning in the vast ocean of sorrow caused by separation from my Lord, you appeared like a rescuing ship, my son.
 
-### चौपाई १३·२ · Chaupai 13·2
+### चौपाई १४·२ · Chaupai 14·2
 
 अब कहु कुसल जाउँ बलिहारी। अनुज सहित सुख भवन खरारी॥  
 कोमलचित कृपाल रघुराई। कपि केहि हेतु धरी निठुराई॥2॥  
@@ -1188,7 +1192,7 @@ Recognizing Hanuman ji as a staunch devotee of Shri Ram, Sita ji's affection for
 
 I offer you my all. Now please tell me about the well-being of the younger brother Lakshman, along with my Lord, Shri Ram, the abode of bliss and the destroyer of the demon Khar. Shri Raghuveer is tender-hearted and full of compassion. O' Hanuman, why has He become so harsh toward me?.
 
-### चौपाई १३·३ · Chaupai 13·3
+### चौपाई १४·३ · Chaupai 14·3
 
 सहज बानि सेवक सुखदायक। कबहुँक सुरति करत रघुनायक॥  
 कबहुँ नयन मम सीतल ताता। होइहहिं निरखि स्याम मृदु गाता॥3॥  
@@ -1201,7 +1205,7 @@ I offer you my all. Now please tell me about the well-being of the younger broth
 
 He has taken a sacred vow to bring joy to His devotees. Does Shri Raghunayak ever remember me? O' Son, will my eyes ever find comfort again by beholding His tender, bluish-hued form?"
 
-### चौपाई १३·४ · Chaupai 13·4
+### चौपाई १४·४ · Chaupai 14·4
 
 बचनु न आव नयन भरे बारी। अहह नाथ हौं निपट बिसारी॥  
 देखि परम बिरहाकुल सीता। बोला कपि मृदु बचन बिनीता॥4॥  
@@ -1214,7 +1218,7 @@ He has taken a sacred vow to bring joy to His devotees. Does Shri Raghunayak eve
 
 Sita ji could hardly speak as tears filled Her eyes. She said, "O' Beloved Master, You have completely forgotten me." Seeing Sita ji overwhelmed by the sorrow of separation from Her Lord, Hanuman ji spoke humbly in gentle tones.
 
-### चौपाई १३·५ · Chaupai 13·5
+### चौपाई १४·५ · Chaupai 14·5
 
 मातु कुसल प्रभु अनुज समेता। तव दुख दुखी सुकृपा निकेता॥  
 जनि जननी मानह जियँ ऊना। तुम्ह ते प्रेमु राम कें दूना॥5॥  
@@ -1227,7 +1231,7 @@ Sita ji could hardly speak as tears filled Her eyes. She said, "O' Beloved Maste
 
 Hanuman ji said, "Mother, the Lord and His brother are both well, but He is deeply sorrowful because of Your pain. O' Mother, please do not lose heart. Lord Ram's love for You is twice as deep as Your love for Him.
 
-### दोहा १३ · Doha 13
+### दोहा १४ · Doha 14
 
 रघुपति कर संदेसु अब सुनु जननी धरि धीर।  
 अस कहि कपि गदगद भयउ भरे बिलोचन नीर॥14॥  
@@ -1242,9 +1246,9 @@ Mother, please compose Yourself and listen to Shri Raghupati's message." As he u
 
 ---
 
-## स्तवक १४ · Stanza 14 — Sita-Hanuman dialogue
+## स्तवक १५ · Stanza 15 — Sita-Hanuman dialogue
 
-### चौपाई १४·१ · Chaupai 14·1
+### चौपाई १५·१ · Chaupai 15·1
 
 कहेउ राम बियोग तव सीता। मो कहुँ सकल भए बिपरीता॥  
 नव तरु किसलय मनहुँ कृसानू। कालनिसा सम निसि ससि भानू॥1॥  
@@ -1257,7 +1261,7 @@ Mother, please compose Yourself and listen to Shri Raghupati's message." As he u
 
 Hanuman ji then began to convey Shri Ram's words of longing, "O' Sita, since the moment I was separated from You, everything has become unbearable. The tender leaves on the trees appear as flames, the night feels like the dreadful night of final dissolution, and even the Moon burns like the Sun.
 
-### चौपाई १४·२ · Chaupai 14·2
+### चौपाई १५·२ · Chaupai 15·2
 
 कुबलय बिपिन कुंत बन सरिसा। बारिद तपत तेल जनु बरिसा॥  
 जे हित रहे करत तेइ पीरा। उरग स्वास सम त्रिबिध समीरा॥2॥  
@@ -1270,7 +1274,7 @@ Hanuman ji then began to convey Shri Ram's words of longing, "O' Sita, since the
 
 The beds of lotuses appear like forests of spears thrust into the ground, and the rain clouds seem to pour down boiling oil. Those who were once friendly now bring me sorrow. The cool, fragrant breezes now feel like hissing serpents, exhaling hot and venomous breath.
 
-### चौपाई १४·३ · Chaupai 14·3
+### चौपाई १५·३ · Chaupai 15·3
 
 कहेहू तें कछु दुख घटि होई। काहि कहौं यह जान न कोई॥  
 तत्व प्रेम कर मम अरु तोरा। जानत प्रिया एकु मनु मोरा॥3॥  
@@ -1283,7 +1287,7 @@ The beds of lotuses appear like forests of spears thrust into the ground, and th
 
 The pain of the heart eases a little when shared with someone, but to whom shall I speak of it? There is no one who can truly understand my sorrow. O' Beloved, the depth of our bond is known only to my heart.
 
-### चौपाई १४·४ · Chaupai 14·4
+### चौपाई १५·४ · Chaupai 15·4
 
 सो मनु सदा रहत तोहि पाहीं। जानु प्रीति रसु एतनेहि माहीं॥  
 प्रभु संदेसु सुनत बैदेही। मगन प्रेम तन सुधि नहिं तेही॥4॥  
@@ -1296,7 +1300,7 @@ The pain of the heart eases a little when shared with someone, but to whom shall
 
 And that heart forever resides with You. Know the depth of my love through these words." Hearing the Lord's message, Videhi ji was overwhelmed with divine love and lost all awareness of Her body.
 
-### चौपाई १४·५ · Chaupai 14·5
+### चौपाई १५·५ · Chaupai 15·5
 
 कह कपि हृदयँ धीर धरु माता। सुमिरु राम सेवक सुखदाता॥  
 उर आनहु रघुपति प्रभुताई। सुनि मम बचन तजहु कदराई॥5॥  
@@ -1309,7 +1313,7 @@ And that heart forever resides with You. Know the depth of my love through these
 
 Hanuman ji said, "Mother, please steady Your heart and meditate upon Shri Ram, the One who brings joy to His devotees. Keep the glories of Shri Ram enshrined within You, and cast away all fear after hearing my words.
 
-### दोहा १४ · Doha 14
+### दोहा १५ · Doha 15
 
 निसिचर निकर पतंग सम रघुपति बान कृसानु।  
 जननी हृदयँ धीर धरु जरे निसाचर जानु॥15॥  
@@ -1324,9 +1328,9 @@ The demon armies are like moths, and the arrows of Shri Raghupati are like blazi
 
 ---
 
-## स्तवक १५ · Stanza 15 — Ashok-vatika destruction and Akshay killed
+## स्तवक १६ · Stanza 16 — Ashok-vatika destruction and Akshay killed
 
-### चौपाई १५·१ · Chaupai 15·1
+### चौपाई १६·१ · Chaupai 16·1
 
 जौं रघुबीर होति सुधि पाई। करते नहिं बिलंबु रघुराई॥  
 राम बान रबि उएँ जानकी। तम बरुथ कहँ जातुधान की॥1॥  
@@ -1339,7 +1343,7 @@ The demon armies are like moths, and the arrows of Shri Raghupati are like blazi
 
 If Raghupati knew of Your whereabouts, Shri Raghuveer would not have delayed even for a single moment in coming to rescue You. O' Mother Janaki, can the night of demons ever endure when the arrows of Lord Ram rise like the radiant Sun?.
 
-### चौपाई १५·२ · Chaupai 15·2
+### चौपाई १६·२ · Chaupai 16·2
 
 अबहिं मातु मैं जाउँ लवाई। प्रभु आयुस नहिं राम दोहाई॥  
 कछुक दिवस जननी धरु धीरा। कपिन्ह सहित अइहहिं रघुबीरा॥2॥  
@@ -1352,7 +1356,7 @@ If Raghupati knew of Your whereabouts, Shri Raghuveer would not have delayed eve
 
 Mother, I would have taken You back this very moment, but I swear by Shri Ram, I do not have His command to do so. Please wait patiently for just a few more days, for the Lord Himself will come here with the army of monkeys.
 
-### चौपाई १५·३ · Chaupai 15·3
+### चौपाई १६·३ · Chaupai 16·3
 
 निसिचर मारि तोहि लै जैहहिं। तिहुँ पुर नारदादि जसु गैहहिं॥  
 हैं सुत कपि सब तुम्हहि समाना। जातुधान अति भट बलवाना॥3॥  
@@ -1365,7 +1369,7 @@ Mother, I would have taken You back this very moment, but I swear by Shri Ram, I
 
 After destroying all the demons, He will take You back, and Narad ji along with other Sages will sing His glories throughout the three worlds." Sita ji then asked, "O' Son, are all the monkeys as small as you? The demons are mighty warriors and exceedingly brave.
 
-### चौपाई १५·४ · Chaupai 15·4
+### चौपाई १६·४ · Chaupai 16·4
 
 मोरें हृदय परम संदेहा। सुनि कपि प्रगट कीन्हि निज देहा॥  
 कनक भूधराकार सरीरा। समर भयंकर अतिबल बीरा॥4॥  
@@ -1378,7 +1382,7 @@ After destroying all the demons, He will take You back, and Narad ji along with 
 
 My heart is filled with doubt as to how the monkeys can face such mighty demons." Hearing Sita ji's words, Hanuman ji assumed his true divine form, towering and radiant like the golden mountain Sumeru. His presence was awe-inspiring, his expression fierce enough to strike terror into vast armies. He stood there, the embodiment of immense strength and valour.
 
-### चौपाई १५·५ · Chaupai 15·5
+### चौपाई १६·५ · Chaupai 16·5
 
 सीता मन भरोस तब भयऊ। पुनि लघु रूप पवनसुत लयऊ॥5॥  
 
@@ -1390,7 +1394,7 @@ My heart is filled with doubt as to how the monkeys can face such mighty demons.
 
 Seeing him, Sita ji's heart filled with renewed confidence, and Hanuman ji then resumed his small, humble form.
 
-### दोहा १५ · Doha 15
+### दोहा १६ · Doha 16
 
 सुनु माता साखामृग नहिं बल बुद्धि बिसाल।  
 प्रभु प्रताप तें गरुड़हि खाइ परम लघु ब्याल॥16॥  
@@ -1405,9 +1409,9 @@ Listen, Mother, we forest-dwelling monkeys have neither strength nor wisdom of o
 
 ---
 
-## स्तवक १६ · Stanza 16 — Ashok-vatika destruction and Akshay killed
+## स्तवक १७ · Stanza 17 — Ashok-vatika destruction and Akshay killed
 
-### चौपाई १६·१ · Chaupai 16·1
+### चौपाई १७·१ · Chaupai 17·1
 
 मन संतोष सुनत कपि बानी। भगति प्रताप तेज बल सानी॥  
 आसिष दीन्हि राम प्रिय जाना। होहु तात बल सील निधाना॥1॥  
@@ -1420,7 +1424,7 @@ Listen, Mother, we forest-dwelling monkeys have neither strength nor wisdom of o
 
 Hearing Hanuman ji's words, filled with devotion and exalting the grandeur, glory, and might of Lord Ram, Sita ji felt deeply gratified in Her heart. Recognizing him as a beloved devotee of the Lord, Sita ji granted him a boon, saying, "O' Son, may you ever be a treasure of strength and humility.
 
-### चौपाई १६·२ · Chaupai 16·2
+### चौपाई १७·२ · Chaupai 17·2
 
 अजर अमर गुननिधि सुत होहू। करहुँ बहुत रघुनायक छोहू॥  
 करहुँ कृपा प्रभु अस सुनि काना। निर्भर प्रेम मगन हनुमाना॥2॥  
@@ -1433,7 +1437,7 @@ Hearing Hanuman ji's words, filled with devotion and exalting the grandeur, glor
 
 And, Son, may you forever remain untouched by old age and death, and be a reservoir of countless virtues. May Shri Ram, the Lord Himself, ever shower His boundless grace upon you." Hearing the words, "May the Lord be gracious upon you," Hanuman ji was completely overwhelmed with divine love.
 
-### चौपाई १६·३ · Chaupai 16·3
+### चौपाई १७·३ · Chaupai 17·3
 
 बार बार नाएसि पद सीसा। बोला बचन जोरि कर कीसा॥  
 अब कृतकृत्य भयउँ मैं माता। आसिष तव अमोघ बिख्याता॥3॥  
@@ -1446,7 +1450,7 @@ And, Son, may you forever remain untouched by old age and death, and be a reserv
 
 He repeatedly bowed at Sita ji's feet and, with folded hands, said, "Mother, I am filled with gratitude. It is well known that every blessing bestowed by You always comes true.
 
-### चौपाई १६·४ · Chaupai 16·4
+### चौपाई १७·४ · Chaupai 17·4
 
 सुनहु मातु मोहि अतिसय भूखा। लागि देखि सुंदर फल रूखा॥  
 सुनु सुत करहिं बिपिन रखवारी। परम सुभट रजनीचर भारी॥4॥  
@@ -1459,7 +1463,7 @@ He repeatedly bowed at Sita ji's feet and, with folded hands, said, "Mother, I a
 
 Mother, I feel very hungry upon seeing these trees laden with delicious fruits." Sita ji replied, "Listen, my child, this grove is guarded by fierce and mighty demon warriors."
 
-### चौपाई १६·५ · Chaupai 16·5
+### चौपाई १७·५ · Chaupai 17·5
 
 तिन्ह कर भय माता मोहि नाहीं। जौं तुम्ह सुख मानहु मन माहीं॥5॥  
 
@@ -1471,7 +1475,7 @@ Mother, I feel very hungry upon seeing these trees laden with delicious fruits."
 
 Hanuman ji said, "Mother, I fear them not, if You grant me Your heartfelt permission."
 
-### दोहा १६ · Doha 16
+### दोहा १७ · Doha 17
 
 देखि बुद्धि बल निपुन कपि कहेउ जानकीं जाहु।  
 रघुपति चरन हृदयँ धरि तात मधुर फल खाहु॥17॥  
@@ -1486,9 +1490,9 @@ Seeing Hanuman ji's immense strength and wisdom, Sita ji said, "O' Son, go and e
 
 ---
 
-## स्तवक १७ · Stanza 17 — Ashok-vatika destruction and Akshay killed
+## स्तवक १८ · Stanza 18 — Ashok-vatika destruction and Akshay killed
 
-### चौपाई १७·१ · Chaupai 17·1
+### चौपाई १८·१ · Chaupai 18·1
 
 चलेउ नाइ सिरु पैठेउ बागा। फल खाएसि तरु तोरैं लागा॥  
 रहे तहाँ बहु भट रखवारे। कछु मारेसि कछु जाइ पुकारे॥1॥  
@@ -1501,7 +1505,7 @@ Seeing Hanuman ji's immense strength and wisdom, Sita ji said, "O' Son, go and e
 
 After bowing at Sita ji's feet, Hanuman ji entered the grove. He ate the fruits and began tearing down the trees. Many demon guards were stationed there; Hanuman ji slew some of them, while the rest fled in terror, crying out for help to Ravan.
 
-### चौपाई १७·२ · Chaupai 17·2
+### चौपाई १८·२ · Chaupai 18·2
 
 नाथ एक आवा कपि भारी। तेहिं असोक बाटिका उजारी॥  
 खाएसि फल अरु बिटप उपारे। रच्छक मर्दि मर्दि महि डारे॥2॥  
@@ -1514,7 +1518,7 @@ After bowing at Sita ji's feet, Hanuman ji entered the grove. He ate the fruits 
 
 They cried out, "O' Lord, a powerful monkey has entered and devastated the Ashok garden! He has eaten the fruits, uprooted the trees, crushed the guards to the ground, and slain many of them."
 
-### चौपाई १७·३ · Chaupai 17·3
+### चौपाई १८·३ · Chaupai 18·3
 
 सुनि रावन पठए भट नाना। तिन्हहि देखि गर्जेउ हनुमाना॥  
 सब रजनीचर कपि संघारे। गए पुकारत कछु अधमारे॥3॥  
@@ -1527,7 +1531,7 @@ They cried out, "O' Lord, a powerful monkey has entered and devastated the Ashok
 
 Hearing their cries for help, Ravan sent forth many warriors. As they approached, Hanuman ji let out a thunderous roar and slew most of them. The few who survived fled back to Ravan, half-dead and crying for aid.
 
-### चौपाई १७·४ · Chaupai 17·4
+### चौपाई १८·४ · Chaupai 18·4
 
 पुनि पठयउ तेहिं अच्छकुमारा। चला संग लै सुभट अपारा॥  
 आवत देखि बिटप गहि तर्जा। ताहि निपाति महाधुनि गर्जा॥4॥  
@@ -1540,7 +1544,7 @@ Hearing their cries for help, Ravan sent forth many warriors. As they approached
 
 Ravan then sent his son, Prince Akshay, accompanied by countless valiant soldiers. As they advanced, Hanuman ji uprooted a massive tree and challenged him to battle. He then hurled the tree at the Prince, striking him down and killing him instantly, after which Hanuman ji roared mightily in triumph.
 
-### दोहा १७ · Doha 17
+### दोहा १८ · Doha 18
 
 कछु मारेसि कछु मर्देसि कछु मिलएसि धरि धूरि।  
 कछु पुनि जाइ पुकारे प्रभु मर्कट बल भूरि॥18॥  
@@ -1555,9 +1559,9 @@ Hanuman ji vanquished many demons, crushed others, and ground some into dust. Th
 
 ---
 
-## स्तवक १८ · Stanza 18 — Ashok-vatika destruction and Akshay killed
+## स्तवक १९ · Stanza 19 — Ashok-vatika destruction and Akshay killed
 
-### चौपाई १८·१ · Chaupai 18·1
+### चौपाई १९·१ · Chaupai 19·1
 
 सुनि सुत बध लंकेस रिसाना। पठएसि मेघनाद बलवाना॥  
 मारसि जनि सुत बाँधेसु ताही। देखिअ कपिहि कहाँ कर आही॥1॥  
@@ -1570,7 +1574,7 @@ Hanuman ji vanquished many demons, crushed others, and ground some into dust. Th
 
 When Ravan learned of his son's death, he was enraged and sent forth his powerful son, Meghnad. He commanded him, saying, "Do not kill him, but bind him and bring him before me. I wish to see where this monkey has come from."
 
-### चौपाई १८·२ · Chaupai 18·2
+### चौपाई १९·२ · Chaupai 19·2
 
 चला इंद्रजित अतुलित जोधा। बंधु निधन सुनि उपजा क्रोधा॥  
 कपि देखा दारुन भट आवा। कटकटाइ गर्जा अरु धावा॥2॥  
@@ -1583,7 +1587,7 @@ When Ravan learned of his son's death, he was enraged and sent forth his powerfu
 
 The unmatched warrior Meghnad, who had once vanquished the mighty Indra, stormed out in fury upon hearing that Hanuman ji had slain his younger brother, Akshay. As the formidable warrior approached, Hanuman ji let out a piercing cry, followed by a thunderous roar, and charged forward to confront him in battle.
 
-### चौपाई १८·३ · Chaupai 18·3
+### चौपाई १९·३ · Chaupai 19·3
 
 अति बिसाल तरु एक उपारा। बिरथ कीन्ह लंकेस कुमारा॥  
 रहे महाभट ताके संगा। गहि गहि कपि मर्दई निज अंगा॥3॥  
@@ -1596,7 +1600,7 @@ The unmatched warrior Meghnad, who had once vanquished the mighty Indra, stormed
 
 Hanuman ji uprooted a massive tree and smashed the chariot of Ravan's son, leaving him without a vehicle. He then seized each of the mighty soldiers who had accompanied Meghnad and crushed them effortlessly by pressing and rubbing them against his own powerful body.
 
-### चौपाई १८·४ · Chaupai 18·4
+### चौपाई १९·४ · Chaupai 19·4
 
 तिन्हहि निपाति ताहि सन बाजा। भिरे जुगल मानहुँ गजराजा॥  
 मुठिका मारि चढ़ा तरु जाई। ताहि एक छन मुरुछा आई॥4॥  
@@ -1609,7 +1613,7 @@ Hanuman ji uprooted a massive tree and smashed the chariot of Ravan's son, leavi
 
 After slaying the warriors, Hanuman ji engaged in fierce combat with Meghnad. It appeared as though two colossal elephants were locked in battle. Hanuman ji struck a mighty blow, then leapt and took position atop a tree. Meghnad, stunned by the impact, lost consciousness for a brief moment.
 
-### चौपाई १८·५ · Chaupai 18·5
+### चौपाई १९·५ · Chaupai 19·5
 
 उठि बहोरि कीन्हिसि बहु माया। जीति न जाइ प्रभंजन जाया॥5॥  
 
@@ -1621,7 +1625,7 @@ After slaying the warriors, Hanuman ji engaged in fierce combat with Meghnad. It
 
 Meghnad rose again and employed many illusionary powers, yet he could not overpower Hanuman ji, the valiant Son of the Wind God, whose might equals the force of a raging storm.
 
-### दोहा १८ · Doha 18
+### दोहा १९ · Doha 19
 
 ब्रह्म अस्त्र तेहि साँधा कपि मन कीन्ह बिचार।  
 जौं न ब्रह्मसर मानउँ महिमा मिटइ अपार॥19॥  
@@ -1636,9 +1640,9 @@ Meghnad finally invoked and released the formidable Brahm Astra (the celestial w
 
 ---
 
-## स्तवक १९ · Stanza 19 — Ashok-vatika destruction and Akshay killed
+## स्तवक २० · Stanza 20 — Ashok-vatika destruction and Akshay killed
 
-### चौपाई १९·१ · Chaupai 19·1
+### चौपाई २०·१ · Chaupai 20·1
 
 ब्रह्मबान कपि कहुँ तेहिं मारा। परतिहुँ बार कटकु संघारा॥  
 तेहिं देखा कपि मुरुछित भयऊ। नागपास बाँधेसि लै गयऊ॥1॥  
@@ -1651,7 +1655,7 @@ Meghnad finally invoked and released the formidable Brahm Astra (the celestial w
 
 When Meghnad released the Brahm Astra at Hanuman ji, it struck him, and as he fell from the tree, he crushed many demon warriors beneath him. Seeing Hanuman ji lying unconscious, Meghnad then employed another weapon, the Nagpash (a serpent-noose weapon presided over by Lord Varun, the God of Water), to bind him tightly and carry him away.
 
-### चौपाई १९·२ · Chaupai 19·2
+### चौपाई २०·२ · Chaupai 20·2
 
 जासु नाम जपि सुनहु भवानी। भव बंधन काटहिं नर ग्यानी॥  
 तासु दूत कि बंध तरु आवा। प्रभु कारज लगि कपिहिं बँधावा॥2॥  
@@ -1664,7 +1668,7 @@ When Meghnad released the Brahm Astra at Hanuman ji, it struck him, and as he fe
 
 Lord Shiv said to Parvati ji, "Listen, O' Bhawani, by chanting whose very name (Shri Ram's), the wise sever the bonds of worldly existence and escape the cycle of birth and death, can His messenger ever truly be bound? No, but only for the sake of fulfilling the Lord's mission did Hanuman ji allow himself to be captured."
 
-### चौपाई १९·३ · Chaupai 19·3
+### चौपाई २०·३ · Chaupai 20·3
 
 कपि बंधन सुनि निसिचर धाए। कौतुक लागि सभाँ सब आए॥  
 दसमुख सभा दीखि कपि जाई। कहि न जाइ कछु अति प्रभुताई॥3॥  
@@ -1677,7 +1681,7 @@ Lord Shiv said to Parvati ji, "Listen, O' Bhawani, by chanting whose very name (
 
 Upon hearing that Hanuman ji had been captured and bound, the demons hurried to Ravan's court out of curiosity to witness the spectacle. When Hanuman ji entered and beheld Ravan's assembly, its grandeur and splendour were beyond description.
 
-### चौपाई १९·४ · Chaupai 19·4
+### चौपाई २०·४ · Chaupai 20·4
 
 कर जोरें सुर दिसिप बिनीता। भृकुटि बिलोकत सकल सभीता॥  
 देखि प्रताप न कपि मन संका। जिमि अहिगन महुँ गरुड़ असंका॥4॥  
@@ -1690,7 +1694,7 @@ Upon hearing that Hanuman ji had been captured and bound, the demons hurried to 
 
 Hanuman ji observed the Demigods and the Guardians of all directions standing humbly with folded hands, their eyes fixed anxiously upon Ravan's furrowed brows. Yet, even upon witnessing Ravan's immense power and splendour, Hanuman ji felt no trace of fear in his heart, just as Garud, the King of Birds, stands utterly fearless amidst a host of serpents.
 
-### दोहा १९ · Doha 19
+### दोहा २० · Doha 20
 
 कपिहि बिलोकि दसानन बिहसा कहि दुर्बाद।  
 सुत बध सुरति कीन्हि पुनि उपजा हृदयँ बिसाद॥20॥  
@@ -1705,9 +1709,9 @@ Upon seeing Hanuman ji, the ten-headed Ravan laughed loudly and hurled mocking w
 
 ---
 
-## स्तवक २० · Stanza 20 — Ashok-vatika destruction and Akshay killed
+## स्तवक २१ · Stanza 21 — Ashok-vatika destruction and Akshay killed
 
-### चौपाई २०·१ · Chaupai 20·1
+### चौपाई २१·१ · Chaupai 21·1
 
 कह लंकेस कवन तैं कीसा। केहि कें बल घालेहि बन खीसा॥  
 की धौं श्रवन सुनेहि नहिं मोही। देखउँ अति असंक सठ तोही॥1॥  
@@ -1720,7 +1724,7 @@ Upon seeing Hanuman ji, the ten-headed Ravan laughed loudly and hurled mocking w
 
 Ravan said, "O' Monkey, who are you? By whose strength have you dared to devastate and destroy the forest? Have you never heard my name and fame with your own ears? You fool, I see you standing before me utterly without fear!.
 
-### चौपाई २०·२ · Chaupai 20·2
+### चौपाई २१·२ · Chaupai 21·2
 
 मारे निसिचर केहिं अपराधा। कहु सठ तोहि न प्रान कइ बाधा॥  
 सुनु रावन ब्रह्मांड निकाया। पाइ जासु बल बिरचति माया॥2॥  
@@ -1733,7 +1737,7 @@ Ravan said, "O' Monkey, who are you? By whose strength have you dared to devasta
 
 For what offense did you kill my demons? Tell me, fool, do you not fear for your life?" Hanuman ji replied, "Listen O' Ravan, it is by whose power that the illusory energy, Maya, creates the vast multitude of Universes.
 
-### चौपाई २०·३ · Chaupai 20·3
+### चौपाई २१·३ · Chaupai 21·3
 
 जाकें बल बिरंचि हरि ईसा। पालत सृजत हरत दससीसा॥  
 जा बल सीस धरत सहसानन। अंडकोस समेत गिरि कानन॥3॥  
@@ -1746,7 +1750,7 @@ For what offense did you kill my demons? Tell me, fool, do you not fear for your
 
 And by whose might, Lord Brahma, Lord Hari, and Lord Shiv perform their duties of creation, preservation, and destruction, O' Ten-headed one. It is by whose strength the thousand-hooded Shesh ji upholds the entire Universe upon his head, along with all its mountains and forests.
 
-### चौपाई २०·४ · Chaupai 20·4
+### चौपाई २१·४ · Chaupai 21·4
 
 धरइ जो बिबिध देह सुरत्राता। तुम्ह से सठन्ह सिखावनु दाता॥  
 हर कोदंड कठिन जेहिं भंजा। तेहि समेत नृप दल मद गंजा॥4॥  
@@ -1759,7 +1763,7 @@ And by whose might, Lord Brahma, Lord Hari, and Lord Shiv perform their duties o
 
 The One who assumes countless forms (Avatars) to protect the Demigods and to teach a lesson to arrogant fools like you. The One who broke Lord Shiv's mighty bow and, with it, crushed the pride of many Kings, including your own.
 
-### चौपाई २०·५ · Chaupai 20·5
+### चौपाई २१·५ · Chaupai 21·5
 
 खर दूषन त्रिसिरा अरु बाली। बधे सकल अतुलित बलसाली॥5॥  
 
@@ -1771,7 +1775,7 @@ The One who assumes countless forms (Avatars) to protect the Demigods and to tea
 
 The One who destroyed the powerful Khar, Dushan, Trishira, and Bali.
 
-### दोहा २० · Doha 20
+### दोहा २१ · Doha 21
 
 जाके बल लवलेस तें जितेहु चराचर झारि।  
 तास दूत मैं जा करि हरि आनेहु प्रिय नारि॥21॥  
@@ -1786,9 +1790,9 @@ By just a fraction of whose strength you have conquered all beings, both animate
 
 ---
 
-## स्तवक २१ · Stanza 21 — Burning of Lanka
+## स्तवक २२ · Stanza 22 — Burning of Lanka
 
-### चौपाई २१·१ · Chaupai 21·1
+### चौपाई २२·१ · Chaupai 22·1
 
 जानउँ मैं तुम्हारि प्रभुताई। सहसबाहु सन परी लराई॥  
 समर बालि सन करि जसु पावा। सुनि कपि बचन बिहसि बिहरावा॥1॥  
@@ -1801,7 +1805,7 @@ By just a fraction of whose strength you have conquered all beings, both animate
 
 I am well aware of your so-called glory. You once fought against the thousand-armed Shastra Bahu (and were utterly defeated). You also earned fame by confronting Bali (who captured you and held you imprisoned in his armpit for months)." Upon hearing Hanuman ji's words, the ten-headed Ravan laughed loudly, attempting to dismiss them with scorn and pride.
 
-### चौपाई २१·२ · Chaupai 21·2
+### चौपाई २२·२ · Chaupai 22·2
 
 खायउँ फल प्रभु लागी भूँखा। कपि सुभाव तें तोरेउँ रूखा॥  
 सब कें देह परम प्रिय स्वामी। मारहिं मोहि कुमारग गामी॥2॥  
@@ -1814,7 +1818,7 @@ I am well aware of your so-called glory. You once fought against the thousand-ar
 
 Hanuman ji continued, "O' King, I ate the fruits because I was hungry, and being a monkey by nature, I broke the trees. O' Lord of demons, one's own life is most precious. When your demons, who walk the path of wickedness, came to kill me,.
 
-### चौपाई २१·३ · Chaupai 21·3
+### चौपाई २२·३ · Chaupai 22·3
 
 जिन्ह मोहि मारा ते मैं मारे। तेहि पर बाँधेउँ तनयँ तुम्हारे॥  
 मोहि न कछु बाँधे कइ लाजा। कीन्ह चहउँ निज प्रभु कर काजा॥3॥  
@@ -1827,7 +1831,7 @@ Hanuman ji continued, "O' King, I ate the fruits because I was hungry, and being
 
 I defended myself and struck only those who attacked me. For that, your son bound me, yet I feel no shame in being bound. My sole purpose is to carry out my master's command.
 
-### चौपाई २१·४ · Chaupai 21·4
+### चौपाई २२·४ · Chaupai 22·4
 
 बिनती करउँ जोरि कर रावन। सुनहु मान तजि मोर सिखावन॥  
 देखहु तुम्ह निज कुलहि बिचारी। भ्रम तजि भजहु भगत भय हारी॥4॥  
@@ -1840,7 +1844,7 @@ I defended myself and struck only those who attacked me. For that, your son boun
 
 Ravan, I plead with you with folded hands, abandon your pride and heed my words. Reflect upon your noble lineage and its former glory. Cast away delusion and worship the One who removes the fears of His devotees.
 
-### चौपाई २१·५ · Chaupai 21·5
+### चौपाई २२·५ · Chaupai 22·5
 
 जाकें डर अति काल डेराई। जो सुर असुर चराचर खाई॥  
 तासों बयरु कबहुँ नहिं कीजै। मोरे कहें जानकी दीजै॥5॥  
@@ -1853,7 +1857,7 @@ Ravan, I plead with you with folded hands, abandon your pride and heed my words.
 
 He is the very Lord whom even death fears; the One who devours Demigods, demons, and all beings, living and non-living (at the time of the final dissolution). Do not harbour enmity toward Him. At my humble request, return Janaki ji to Him.
 
-### दोहा २१ · Doha 21
+### दोहा २२ · Doha 22
 
 प्रनतपाल रघुनायक करुना सिंधु खरारि।  
 गएँ सरन प्रभु राखिहैं तव अपराध बिसारि॥22॥  
@@ -1868,9 +1872,9 @@ Shri Ragunath is the protector of the suppliant, an ocean of mercy, and the slay
 
 ---
 
-## स्तवक २२ · Stanza 22 — Burning of Lanka
+## स्तवक २३ · Stanza 23 — Burning of Lanka
 
-### चौपाई २२·१ · Chaupai 22·1
+### चौपाई २३·१ · Chaupai 23·1
 
 राम चरन पंकज उर धरहू। लंका अचल राजु तुम्ह करहू॥  
 रिषि पुलस्ति जसु बिमल मयंका। तेहि ससि महुँ जनि होहु कलंका॥1॥  
@@ -1883,7 +1887,7 @@ Shri Ragunath is the protector of the suppliant, an ocean of mercy, and the slay
 
 Enshrine the feet of Lord Ram in your heart, and you shall enjoy the eternal sovereignty of Lanka. The glory of your grandfather, Sage Pulastya, shines like a spotless Moon; do not allow yourself to become a blemish upon that Moon.
 
-### चौपाई २२·२ · Chaupai 22·2
+### चौपाई २३·२ · Chaupai 23·2
 
 राम नाम बिनु गिरा न सोहा। देखु बिचारि त्यागि मद मोहा॥  
 बसन हीन नहिं सोह सुरारी। सब भूषन भूषित बर नारी॥2॥  
@@ -1896,7 +1900,7 @@ Enshrine the feet of Lord Ram in your heart, and you shall enjoy the eternal sov
 
 Speech holds no beauty without the name of Lord Ram. Abandon your false pride and attachments, and reflect upon this truth. O' Enemy of the Demigods, just as a woman adorned with jewels but devoid of clothing appears unattractive, so does speech without the Lord's name lose all grace.
 
-### चौपाई २२·३ · Chaupai 22·3
+### चौपाई २३·३ · Chaupai 23·3
 
 राम बिमुख संपति प्रभुताई। जाइ रही पाई बिनु पाई॥  
 सजल मूल जिन्ह सरितन्ह नाहीं। बरषि गएँ पुनि तबहिं सुखाहीं॥3॥  
@@ -1909,7 +1913,7 @@ Speech holds no beauty without the name of Lord Ram. Abandon your false pride an
 
 The wealth and glory of the person who stands against Lord Ram do not last for long; they vanish as though they had never existed. Just as rivers without a perennial source dry up once the rains have ceased, so too does the fortune of those opposed to the Lord fade away.
 
-### चौपाई २२·४ · Chaupai 22·4
+### चौपाई २३·४ · Chaupai 23·4
 
 सुनु दसकंठ कहउँ पन रोपी। बिमुख राम त्राता नहिं कोपी॥  
 संकर सहस बिष्नु अज तोही। सकहिं न राखि राम कर द्रोही॥4॥  
@@ -1922,7 +1926,7 @@ The wealth and glory of the person who stands against Lord Ram do not last for l
 
 Listen, O' Ten-headed Ravan, I swear there is no saviour for those who oppose Lord Ram. Not a thousand Shankars, Vishnus, or Brahmas could protect you if you harbour enmity toward the Lord
 
-### दोहा २२ · Doha 22
+### दोहा २३ · Doha 23
 
 मोहमूल बहु सूल प्रद त्यागहु तम अभिमान।  
 भजहु राम रघुनायक कृपा सिंधु भगवान॥23॥  
@@ -1937,9 +1941,9 @@ Abandon your ego, which is the darkness born of ignorance. It is the root of all
 
 ---
 
-## स्तवक २३ · Stanza 23 — Burning of Lanka
+## स्तवक २४ · Stanza 24 — Burning of Lanka
 
-### चौपाई २३·१ · Chaupai 23·1
+### चौपाई २४·१ · Chaupai 24·1
 
 जदपि कही कपि अति हित बानी। भगति बिबेक बिरति नय सानी॥  
 बोला बिहसि महा अभिमानी। मिला हमहि कपि गुर बड़ ग्यानी॥1॥  
@@ -1952,7 +1956,7 @@ Abandon your ego, which is the darkness born of ignorance. It is the root of all
 
 Although Hanuman ji's words were filled with devotion, wisdom, detachment, and righteousness, the arrogant Ravan burst into loud laughter and said, "Ah, we've discovered a most learned teacher in this monkey!.
 
-### चौपाई २३·२ · Chaupai 23·2
+### चौपाई २४·२ · Chaupai 24·2
 
 मृत्यु निकट आई खल तोही। लागेसि अधम सिखावन मोही॥  
 उलटा होइहि कह हनुमाना। मतिभ्रम तोर प्रगट मैं जाना॥2॥  
@@ -1965,7 +1969,7 @@ Although Hanuman ji's words were filled with devotion, wisdom, detachment, and r
 
 O' Fool, death hovers over your head, and yet you dare to preach to me?" Hanuman ji replied, "The opposite shall happen, O' Ravan. I can clearly see that your mind is clouded by delusion."
 
-### चौपाई २३·३ · Chaupai 23·3
+### चौपाई २४·३ · Chaupai 24·3
 
 सुनि कपि बचन बहुत खिसिआना। बेगि न हरहु मूढ़ कर प्राना॥  
 सुनत निसाचर मारन धाए। सचिवन्ह सहित बिभीषनु आए॥3॥  
@@ -1978,7 +1982,7 @@ O' Fool, death hovers over your head, and yet you dare to preach to me?" Hanuman
 
 Hearing Hanuman ji's words, Ravan was filled with rage and shouted in fury, "Why does no one put this fool to death at once?" As the demons rushed forward to slay Hanuman ji, Vibhishan entered the royal court with his Ministers at that very moment.
 
-### चौपाई २३·४ · Chaupai 23·4
+### चौपाई २४·४ · Chaupai 24·4
 
 नाइ सीस करि बिनय बहूता। नीति बिरोध न मारिअ दूता॥  
 आन दंड कछु करिअ गोसाँई। सबहीं कहा मंत्र भल भाई॥4॥  
@@ -1991,7 +1995,7 @@ Hearing Hanuman ji's words, Ravan was filled with rage and shouted in fury, "Why
 
 He bowed his head humbly and reasoned with Ravan in many ways, saying, "O' Lord, it is against the code of diplomacy to kill an envoy. Please grant him another punishment instead." Everyone present in the court agreed, saying, "Brother, your counsel is wise."
 
-### चौपाई २३·५ · Chaupai 23·5
+### चौपाई २४·५ · Chaupai 24·5
 
 सुनत बिहसि बोला दसकंधर। अंग भंग करि पठइअ बंदर॥5॥  
 
@@ -2003,7 +2007,7 @@ He bowed his head humbly and reasoned with Ravan in many ways, saying, "O' Lord,
 
 Hearing this, the ten-headed Ravan said, "Break one of his limbs and send the monkey back.
 
-### दोहा २३ · Doha 23
+### दोहा २४ · Doha 24
 
 कपि कें ममता पूँछ पर सबहि कहउँ समुझाइ।  
 तेल बोरि पट बाँधि पुनि पावक देहु लगाइ॥24॥  
@@ -2018,9 +2022,9 @@ I explain to everyone that a monkey is extremely fond of his tail. Therefore, di
 
 ---
 
-## स्तवक २४ · Stanza 24 — Hanuman takes leave with hair-brooch
+## स्तवक २५ · Stanza 25 — Hanuman takes leave with hair-brooch
 
-### चौपाई २४·१ · Chaupai 24·1
+### चौपाई २५·१ · Chaupai 25·1
 
 पूँछहीन बानर तहँ जाइहि। तब सठ निज नाथहि लइ आइहि॥  
 जिन्ह कै कीन्हिसि बहुत बड़ाई। देखउ मैं तिन्ह कै प्रभुताई॥1॥  
@@ -2033,7 +2037,7 @@ I explain to everyone that a monkey is extremely fond of his tail. Therefore, di
 
 When the tailless monkey returns to his Master, that fool will bring Him here, and then I shall see for myself the glory of his Master, which he has so loudly praised."
 
-### चौपाई २४·२ · Chaupai 24·2
+### चौपाई २५·२ · Chaupai 25·2
 
 बचन सुनत कपि मन मुसुकाना। भइ सहाय सारद मैं जाना॥  
 जातुधान सुनि रावन बचना। लागे रचैं मूढ़ सोइ रचना॥2॥  
@@ -2046,7 +2050,7 @@ When the tailless monkey returns to his Master, that fool will bring Him here, a
 
 Hearing Ravan's words, Hanuman ji smiled within himself and thought, "Indeed, it is the Goddess of Speech, Saraswati ji, who has inspired Ravan to entertain such a thought." At Ravan's command, the ignorant demons began their preparations to set fire to Hanuman ji's tail.
 
-### चौपाई २४·३ · Chaupai 24·3
+### चौपाई २५·३ · Chaupai 25·3
 
 रहा न नगर बसन घृत तेला। बाढ़ी पूँछ कीन्ह कपि खेला॥  
 कौतुक कहँ आए पुरबासी। मारहिं चरन करहिं बहु हाँसी॥3॥  
@@ -2059,7 +2063,7 @@ Hearing Ravan's words, Hanuman ji smiled within himself and thought, "Indeed, it
 
 Not a shred of cloth nor a drop of oil remained in the city, for Hanuman ji, in a playful spirit, had extended his tail to an enormous length. Drawn by curiosity, the people of Lanka gathered in great numbers to witness the spectacle, mocking and kicking Hanuman ji in their ignorance.
 
-### चौपाई २४·४ · Chaupai 24·4
+### चौपाई २५·४ · Chaupai 25·4
 
 बाजहिं ढोल देहिं सब तारी। नगर फेरि पुनि पूँछ प्रजारी॥  
 पावक जरत देखि हनुमंता। भयउ परम लघुरूप तुरंता॥4॥  
@@ -2072,7 +2076,7 @@ Not a shred of cloth nor a drop of oil remained in the city, for Hanuman ji, in 
 
 Amidst the beating of drums and the clapping of hands, they paraded Hanuman ji through the streets and finally set his tail ablaze. The moment Hanuman ji saw his tail engulfed in flames, he instantly assumed a tiny form.
 
-### चौपाई २४·५ · Chaupai 24·5
+### चौपाई २५·५ · Chaupai 25·5
 
 निबुकि चढ़ेउ कप कनक अटारीं। भईं सभीत निसाचर नारीं॥5॥  
 
@@ -2084,7 +2088,7 @@ Amidst the beating of drums and the clapping of hands, they paraded Hanuman ji t
 
 He leapt upward and landed upon a golden terrace. The wives of the demons, upon beholding him, were overcome with fear.
 
-### दोहा २४ · Doha 24
+### दोहा २५ · Doha 25
 
 हरि प्रेरित तेहि अवसर चले मरुत उनचास।  
 अट्टहास करि गर्जा कपि बढ़ि लाग अकास॥25॥  
@@ -2099,9 +2103,9 @@ Moved by the will of Lord Hari, all forty-nine kinds of winds (those said to ari
 
 ---
 
-## स्तवक २५ · Stanza 25 — Hanuman takes leave with hair-brooch
+## स्तवक २६ · Stanza 26 — Hanuman takes leave with hair-brooch
 
-### चौपाई २५·१ · Chaupai 25·1
+### चौपाई २६·१ · Chaupai 26·1
 
 देह बिसाल परम हरुआई। मंदिर तें मंदिर चढ़ धाई॥  
 जरइ नगर भा लोग बिहाला। झपट लपट बहु कोटि कराला॥1॥  
@@ -2114,7 +2118,7 @@ Moved by the will of Lord Hari, all forty-nine kinds of winds (those said to ari
 
 With his immense yet wondrously light and agile form, Hanuman ji leapt swiftly from one palace to another. The entire city was ablaze, and the people were overcome with anguish as countless fierce flames leapt and consumed everything in their path.
 
-### चौपाई २५·२ · Chaupai 25·2
+### चौपाई २६·२ · Chaupai 26·2
 
 तात मातु हा सुनिअ पुकारा। एहिं अवसर को हमहि उबारा॥  
 हम जो कहा यह कपि नहिं होई। बानर रूप धरें सुर कोई॥2॥  
@@ -2127,7 +2131,7 @@ With his immense yet wondrously light and agile form, Hanuman ji leapt swiftly f
 
 Cries echoed throughout the city, "Ah, Father! O' Mother! Who will save us now? We had warned that this was no ordinary monkey but a Demigod in disguise.
 
-### चौपाई २५·३ · Chaupai 25·3
+### चौपाई २६·३ · Chaupai 26·3
 
 साधु अवग्या कर फलु ऐसा। जरइ नगर अनाथ कर जैसा॥  
 जारा नगरु निमिष एक माहीं। एक बिभीषन कर गृह नाहीं॥3॥  
@@ -2140,7 +2144,7 @@ Cries echoed throughout the city, "Ah, Father! O' Mother! Who will save us now? 
 
 Such is the consequence of insulting a saint, the city now burns like an orphaned one, abandoned and without a protector." In a mere instant, the entire city of Lanka was reduced to ashes, except for the home of the virtuous Vibhishan.
 
-### चौपाई २५·४ · Chaupai 25·4
+### चौपाई २६·४ · Chaupai 26·4
 
 ताकर दूत अनल जेहिं सिरिजा। जरा न सो तेहि कारन गिरिजा॥  
 उलटि पलटि लंका सब जारी। कूदि परा पुनि सिंधु मझारी॥4॥  
@@ -2153,7 +2157,7 @@ Such is the consequence of insulting a saint, the city now burns like an orphane
 
 Lord Shiv said to Parvati ji, "O' Girija, Hanuman is the messenger of the very Lord who created fire itself, and that is why the flames could not harm him. After setting Lanka ablaze from end to end, Hanuman ji leapt into the ocean to extinguish the fire on his tail."
 
-### दोहा २५ · Doha 25
+### दोहा २६ · Doha 26
 
 पूँछ बुझाइ खोइ श्रम धरि लघु रूप बहोरि।  
 जनकसुता कें आगें ठाढ़ भयउ कर जोरि॥26॥  
@@ -2168,9 +2172,9 @@ After dousing the fire on his tail and easing his fatigue, Hanuman ji once again
 
 ---
 
-## स्तवक २६ · Stanza 26 — Hanuman takes leave with hair-brooch
+## स्तवक २७ · Stanza 27 — Hanuman takes leave with hair-brooch
 
-### चौपाई २६·१ · Chaupai 26·1
+### चौपाई २७·१ · Chaupai 27·1
 
 मातु मोहि दीजे कछु चीन्हा। जैसें रघुनायक मोहि दीन्हा॥  
 चूड़ामनि उतारि तब दयऊ। हरष समेत पवनसुत लयऊ॥1॥  
@@ -2183,7 +2187,7 @@ After dousing the fire on his tail and easing his fatigue, Hanuman ji once again
 
 Hanuman ji said, "Mother, please grant me a token, just as Shri Raghupati had given me one for You." Sita ji gently removed Her hair brooch and handed it to Hanuman ji. The noble Son of the Wind God, received it with great joy and devotion.
 
-### चौपाई २६·२ · Chaupai 26·2
+### चौपाई २७·२ · Chaupai 27·2
 
 कहेहु तात अस मोर प्रनामा। सब प्रकार प्रभु पूरनकामा॥  
 दीन दयाल बिरिदु संभारी। हरहु नाथ मम संकट भारी॥2॥  
@@ -2196,7 +2200,7 @@ Hanuman ji said, "Mother, please grant me a token, just as Shri Raghupati had gi
 
 Sita ji said, "Dear Son, please offer my reverence to Shri Ram and convey this message to Him: O' Lord, though You are beyond all desire, one of Your divine names is 'Merciful to the suppliant.' Remembering this, I pray that You relieve me of my deep sorrow and suffering."
 
-### चौपाई २६·३ · Chaupai 26·3
+### चौपाई २७·३ · Chaupai 27·3
 
 तात सक्रसुत कथा सनाएहु। बान प्रताप प्रभुहि समुझाएहु॥  
 मास दिवस महुँ नाथु न आवा। तौ पुनि मोहि जिअत नहिं पावा॥3॥  
@@ -2209,7 +2213,7 @@ Sita ji said, "Dear Son, please offer my reverence to Shri Ram and convey this m
 
 Sita ji continued, "O' Son, recount to the Lord the tale of Jayant, the son of Indra, and how His arrow once pursued Jayant through the three worlds because Jayant had harmed me. Remind the Lord of the unmatched power of His arrow, for He ever protects His devotees. Tell Him that if He does not come within a month, He will not find me alive.
 
-### चौपाई २६·४ · Chaupai 26·4
+### चौपाई २७·४ · Chaupai 27·4
 
 कहु कपि केहि बिधि राखौं प्राना। तुम्हहू तात कहत अब जाना॥  
 तोहि देखि सीतलि भइ छाती। पुनि मो कहुँ सोइ दिनु सो राती॥4॥  
@@ -2222,7 +2226,7 @@ Sita ji continued, "O' Son, recount to the Lord the tale of Jayant, the son of I
 
 Tell me, Hanuman, how can I preserve my life? O' Son, you are saying that you will now go back. Your sight brought relief to my heavy heart, but now it seems the same sorrowful cycle of day and night will continue for me."
 
-### दोहा २६ · Doha 26
+### दोहा २७ · Doha 27
 
 जनकसुतहि समुझाइ करि बहु बिधि धीरजु दीन्ह।  
 चरन कमल सिरु नाइ कपि गवनु राम पहिं कीन्ह॥27॥  
@@ -2237,9 +2241,9 @@ Hanuman ji gently consoled Janak ji's daughter, Sita ji, speaking many words of 
 
 ---
 
-## स्तवक २७ · Stanza 27 — Return and Ram-Hanuman dialogue
+## स्तवक २८ · Stanza 28 — Return and Ram-Hanuman dialogue
 
-### चौपाई २७·१ · Chaupai 27·1
+### चौपाई २८·१ · Chaupai 28·1
 
 चलत महाधुनि गर्जेसि भारी। गर्भ स्रवहिं सुनि निसिचर नारी॥  
 नाघि सिंधु एहि पारहि आवा। सबद किलिकिला कपिन्ह सुनावा॥1॥  
@@ -2252,7 +2256,7 @@ Hanuman ji gently consoled Janak ji's daughter, Sita ji, speaking many words of 
 
 As Hanuman ji departed, he released a thunderous roar so mighty that the demonesses trembled in fear and miscarried. Leaping across the vast ocean, he reached the opposite shore and proclaimed his joyous arrival with a resounding, triumphant voice.
 
-### चौपाई २७·२ · Chaupai 27·2
+### चौपाई २८·२ · Chaupai 28·2
 
 हरषे सब बिलोकि हनुमाना। नूतन जन्म कपिन्ह तब जाना॥  
 मुख प्रसन्न तन तेज बिराजा। कीन्हेसि रामचंद्र कर काजा॥2॥  
@@ -2265,7 +2269,7 @@ As Hanuman ji departed, he released a thunderous roar so mighty that the demones
 
 Everyone rejoiced upon seeing Hanuman ji, feeling as though they had been granted a new life. His face glowed with joy, and his entire being radiated divine splendour, it was clear that he had successfully fulfilled Shri Ram's mission.
 
-### चौपाई २७·३ · Chaupai 27·3
+### चौपाई २८·३ · Chaupai 28·3
 
 मिले सकल अति भए सुखारी। तलफत मीन पाव जिमि बारी॥  
 चले हरषि रघुनायक पासा। पूँछत कहत नवल इतिहासा॥3॥  
@@ -2278,7 +2282,7 @@ Everyone rejoiced upon seeing Hanuman ji, feeling as though they had been grante
 
 They rejoiced at meeting Hanuman ji, like a fish revived upon finding water after long deprivation. Filled with joy, they eagerly set out to meet Shri Raghunayak. Along the way, they inquired about his journey, and Hanuman ji narrated in detail all the wondrous deeds he had performed in Lanka.
 
-### चौपाई २७·४ · Chaupai 27·4
+### चौपाई २८·४ · Chaupai 28·4
 
 तब मधुबन भीतर सब आए। अंगद संमत मधु फल खाए॥  
 रखवारे जब बरजन लागे। मुष्टि प्रहार हनत सब भागे॥4॥  
@@ -2291,7 +2295,7 @@ They rejoiced at meeting Hanuman ji, like a fish revived upon finding water afte
 
 On their way, they entered Sugriv's royal garden, known as Madhuvan. With Angad's permission, they joyfully feasted on the delicious fruits. When the guards attempted to intervene, the monkeys struck them and drove them away.
 
-### दोहा २७ · Doha 27
+### दोहा २८ · Doha 28
 
 जाइ पुकारे ते सब बन उजार जुबराज।  
 सुनि सुग्रीव हरष कपि करि आए प्रभु काज॥28॥  
@@ -2306,9 +2310,9 @@ The guards rushed to report that Prince Angad and his monkey companions were wre
 
 ---
 
-## स्तवक २८ · Stanza 28 — Return and Ram-Hanuman dialogue
+## स्तवक २९ · Stanza 29 — Return and Ram-Hanuman dialogue
 
-### चौपाई २८·१ · Chaupai 28·1
+### चौपाई २९·१ · Chaupai 29·1
 
 जौं न होति सीता सुधि पाई। मधुबन के फल सकहिं कि खाई॥  
 एहि बिधि मन बिचार कर राजा। आइ गए कपि सहित समाजा॥1॥  
@@ -2321,7 +2325,7 @@ The guards rushed to report that Prince Angad and his monkey companions were wre
 
 Had they not received news of Sita ji's whereabouts, they would never have dared to feast on the fruits of Madhuban," thought Sugriv with delight. As this thought crossed his mind, the entire monkey army arrived before him.
 
-### चौपाई २८·२ · Chaupai 28·2
+### चौपाई २९·२ · Chaupai 29·2
 
 आइ सबन्हि नावा पद सीसा। मिलेउ सबन्हि अति प्रेम कपीसा॥  
 पूँछी कुसल कुसल पद देखी। राम कृपाँ भा काजु बिसेषी॥2॥  
@@ -2334,7 +2338,7 @@ Had they not received news of Sita ji's whereabouts, they would never have dared
 
 They all came forward and bowed humbly at Sugriv's feet. The King of the Monkeys greeted each one with warmth and affection, asking after their well-being. They replied, "O' Lord, we are now truly well, for we have been blessed with the sight of your feet. By the grace of Lord Ram, our special mission has succeeded.
 
-### चौपाई २८·३ · Chaupai 28·3
+### चौपाई २९·३ · Chaupai 29·3
 
 नाथ काजु कीन्हेउ हनुमाना। राखे सकल कपिन्ह के प्राना॥  
 सुनि सुग्रीव बहुरि तेहि मिलेऊ कपिन्ह सहित रघुपति पहिं चलेऊ॥3॥  
@@ -2347,7 +2351,7 @@ They all came forward and bowed humbly at Sugriv's feet. The King of the Monkeys
 
 O' Master, it was Hanuman who accomplished the mission and safeguarded all our lives," they said. Hearing this, Sugriv once again embraced Hanuman ji with deep affection, then set forth with the all the monkeys to meet Shri Raghunath.
 
-### चौपाई २८·४ · Chaupai 28·4
+### चौपाई २९·४ · Chaupai 29·4
 
 राम कपिन्ह जब आवत देखा। किएँ काजु मन हरष बिसेषा॥  
 फटिक सिला बैठे द्वौ भाई। परे सकल कपि चरनन्हि जाई॥4॥  
@@ -2360,7 +2364,7 @@ O' Master, it was Hanuman who accomplished the mission and safeguarded all our l
 
 When Shri Ram beheld the monkeys approaching, their mission successfully fulfilled, His heart overflowed with divine joy. He and Shri Lakshman were seated upon a radiant crystal rock. The monkey warriors came forward and prostrated themselves at the sacred feet of Lord Ram.
 
-### दोहा २८ · Doha 28
+### दोहा २९ · Doha 29
 
 प्रीति सहित सब भेंटे रघुपति करुना पुंज॥  
 पूछी कुसल नाथ अब कुसल देखि पद कंज॥29॥  
@@ -2375,9 +2379,9 @@ Shri Raghupati, the embodiment of compassion, lovingly embraced each of them and
 
 ---
 
-## स्तवक २९ · Stanza 29 — Return and Ram-Hanuman dialogue
+## स्तवक ३० · Stanza 30 — Return and Ram-Hanuman dialogue
 
-### चौपाई २९·१ · Chaupai 29·1
+### चौपाई ३०·१ · Chaupai 30·1
 
 जामवंत कह सुनु रघुराया। जा पर नाथ करहु तुम्ह दाया॥  
 ताहि सदा सुभ कुसल निरंतर। सुर नर मुनि प्रसन्न ता ऊपर॥1॥  
@@ -2390,7 +2394,7 @@ Shri Raghupati, the embodiment of compassion, lovingly embraced each of them and
 
 Jambvant said, "Listen, O' Raghunayak, for the one upon whom You bestow Your grace, everything turns auspicious and good. The Demigods, humans, and Sages all become favourable to him.
 
-### चौपाई २९·२ · Chaupai 29·2
+### चौपाई ३०·२ · Chaupai 30·2
 
 सोइ बिजई बिनई गुन सागर। तासु सुजसु त्रैलोक उजागर॥  
 प्रभु कीं कृपा भयउ सबु काजू। जन्म हमार सुफल भा आजू॥2॥  
@@ -2403,7 +2407,7 @@ Jambvant said, "Listen, O' Raghunayak, for the one upon whom You bestow Your gra
 
 Only he alone attains victory, wins everyone's heart, becomes an ocean of virtues, and his glory shines throughout the three worlds. O' Lord, by Your divine grace, the mission of discovering Sita ji has been accomplished, and our births have become truly meaningful.
 
-### चौपाई २९·३ · Chaupai 29·3
+### चौपाई ३०·३ · Chaupai 30·3
 
 नाथ पवनसुत कीन्हि जो करनी। सहसहुँ मुख न जाइ सो बरनी॥  
 पवनतनय के चरित सुहाए। जामवंत रघुपतिहि सुनाए॥3॥  
@@ -2416,7 +2420,7 @@ Only he alone attains victory, wins everyone's heart, becomes an ocean of virtue
 
 O' Lord, the glorious deeds of the Son of the Wind God are beyond the reach of even a thousand tongues." Then Jambvant tenderly narrated to Shri Raghupati the marvellous exploits of Hanuman ji.
 
-### चौपाई २९·४ · Chaupai 29·4
+### चौपाई ३०·४ · Chaupai 30·4
 
 सुनत कृपानिधि मन अति भाए। पुनि हनुमान हरषि हियँ लाए॥  
 कहहु तात केहि भाँति जानकी। रहति करति रच्छा स्वप्रान की॥4॥  
@@ -2429,7 +2433,7 @@ O' Lord, the glorious deeds of the Son of the Wind God are beyond the reach of e
 
 Hearing these words, the ocean of compassion, Shri Ram, was filled with immense joy. Overwhelmed with affection, He once again embraced Hanuman ji and gently asked, "O' Dear son, how does Janaki spend Her days in Lanka, and how does She preserve Her life there?"
 
-### दोहा २९ · Doha 29
+### दोहा ३० · Doha 30
 
 नाम पाहरू दिवस निसि ध्यान तुम्हार कपाट।  
 लोचन निज पद जंत्रित जाहिं प्रान केहिं बाट॥30॥  
@@ -2444,9 +2448,9 @@ Hanuman ji replied, "Your sacred name stands as Her vigilant guard, day and nigh
 
 ---
 
-## स्तवक ३० · Stanza 30 — Return and Ram-Hanuman dialogue
+## स्तवक ३१ · Stanza 31 — Return and Ram-Hanuman dialogue
 
-### चौपाई ३०·१ · Chaupai 30·1
+### चौपाई ३१·१ · Chaupai 31·1
 
 चलत मोहि चूड़ामनि दीन्हीं। रघुपति हृदयँ लाइ सोइ लीन्ही॥  
 नाथ जुगल लोचन भरि बारी। बचन कहे कछु जनककुमारी॥1॥  
@@ -2459,7 +2463,7 @@ Hanuman ji replied, "Your sacred name stands as Her vigilant guard, day and nigh
 
 When I was about to depart, Sita ji gave me Her jeweled hair brooch as a token for You." Shri Raghupati took it with deep emotion and pressed it lovingly to His heart. Hanuman ji continued, "O Lord, with tears welling in Her eyes, the noble daughter of King Janak spoke a few gentle words.
 
-### चौपाई ३०·२ · Chaupai 30·2
+### चौपाई ३१·२ · Chaupai 31·2
 
 अनुज समेत गहेहु प्रभु चरना। दीन बंधु प्रनतारति हरना॥  
 मन क्रम बचन चरन अनुरागी। केहिं अपराध नाथ हौं त्यागी॥2॥  
@@ -2472,7 +2476,7 @@ When I was about to depart, Sita ji gave me Her jeweled hair brooch as a token f
 
 (Sita ji said), Clasp the feet of the Lord and His younger brother and convey these words to Lord Ram: 'O' Friend of the helpless, protector of those who take refuge in Your feet, I bow to You with my mind, speech, and body. Tell me, my Lord, for what fault of mine have You abandoned me?.
 
-### चौपाई ३०·३ · Chaupai 30·3
+### चौपाई ३१·३ · Chaupai 31·3
 
 अवगुन एक मोर मैं माना। बिछुरत प्रान न कीन्ह पयाना॥  
 नाथ सो नयनन्हि को अपराधा। निसरत प्रान करहिं हठि बाधा॥3॥  
@@ -2485,7 +2489,7 @@ When I was about to depart, Sita ji gave me Her jeweled hair brooch as a token f
 
 I admit there is but one mistake on my part, that when I was separated from You, my life did not leave my body. This, O' Lord, is the fault of my eyes, for they stubbornly prevent the life force from departing.
 
-### चौपाई ३०·४ · Chaupai 30·4
+### चौपाई ३१·४ · Chaupai 31·4
 
 बिरह अगिनि तनु तूल समीरा। स्वास जरइ छन माहिं सरीरा॥  
 नयन स्रवहिं जलु निज हित लागी। जरैं न पाव देह बिरहागी॥4॥  
@@ -2498,7 +2502,7 @@ I admit there is but one mistake on my part, that when I was separated from You,
 
 The agony of separation from You is like a blazing fire, my body is but a heap of cotton, and my breath a gust of wind that could reduce it to ashes in moments. Yet my eyes, acting in their own selfishness (longing to behold Your divine beauty), pour forth a flood of tears, and thus my body is not consumed by the fire of separation."
 
-### चौपाई ३०·५ · Chaupai 30·5
+### चौपाई ३१·५ · Chaupai 31·5
 
 सीता कै अति बिपति बिसाला। बिनहिं कहें भलि दीनदयाला॥5॥  
 
@@ -2510,7 +2514,7 @@ The agony of separation from You is like a blazing fire, my body is but a heap o
 
 Sita ji's anguish is beyond all measure, O' Compassionate Lord of the humble. It is better that I do not attempt to describe it.
 
-### दोहा ३० · Doha 30
+### दोहा ३१ · Doha 31
 
 निमिष निमिष करुनानिधि जाहिं कलप सम बीति।  
 बेगि चलिअ प्रभु आनिअ भुज बल खल दल जीति॥31॥  
@@ -2525,9 +2529,9 @@ O' Karunanidhan (the mine of mercy), every passing moment feels like an eternity
 
 ---
 
-## स्तवक ३१ · Stanza 31 — Return and Ram-Hanuman dialogue
+## स्तवक ३२ · Stanza 32 — Return and Ram-Hanuman dialogue
 
-### चौपाई ३१·१ · Chaupai 31·1
+### चौपाई ३२·१ · Chaupai 32·1
 
 सुनि सीता दुख प्रभु सुख अयना। भरि आए जल राजिव नयना॥  
 बचन कायँ मन मम गति जाही। सपनेहुँ बूझिअ बिपति कि ताही॥1॥  
@@ -2540,7 +2544,7 @@ O' Karunanidhan (the mine of mercy), every passing moment feels like an eternity
 
 Upon hearing of Sita ji's suffering, the embodiment of bliss, Shri Ram's lotus eyes filled up with tears. He said, "For the one who relies on me in thought, word, and deed, can any sorrow ever touch that person, even in a dream?"
 
-### चौपाई ३१·२ · Chaupai 31·2
+### चौपाई ३२·२ · Chaupai 32·2
 
 कह हनुमंत बिपति प्रभु सोई। जब तव सुमिरन भजन न होई॥  
 केतिक बात प्रभु जातुधान की। रिपुहि जीति आनिबी जानकी॥2॥  
@@ -2553,7 +2557,7 @@ Upon hearing of Sita ji's suffering, the embodiment of bliss, Shri Ram's lotus e
 
 Hanuman ji replied, "O' Lord, troubles arise only when one fails to worship and meditate upon You. As for the demons, they hold no power before You. You shall surely triumph over them and bring back Janaki ji."
 
-### चौपाई ३१·३ · Chaupai 31·3
+### चौपाई ३२·३ · Chaupai 32·3
 
 सुनु कपि तोहि समान उपकारी। नहिं कोउ सुर नर मुनि तनुधारी॥  
 प्रति उपकार करौं का तोरा। सनमुख होइ न सकत मन मोरा॥3॥  
@@ -2566,7 +2570,7 @@ Hanuman ji replied, "O' Lord, troubles arise only when one fails to worship and 
 
 Lord Ram said, "O' Hanuman, listen, among all beings, whether Demigods, humans, or Sages, there is none as benevolent as you. How can I ever repay your kindness? Even My heart feels humbled and cannot face you.
 
-### चौपाई ३१·४ · Chaupai 31·4
+### चौपाई ३२·४ · Chaupai 32·4
 
 सुनु सुत तोहि उरिन मैं नाहीं। देखेउँ करि बिचार मन माहीं॥  
 पुनि पुनि कपिहि चितव सुरत्राता। लोचन नीर पुलक अति गाता॥4॥  
@@ -2579,7 +2583,7 @@ Lord Ram said, "O' Hanuman, listen, among all beings, whether Demigods, humans, 
 
 Listen O' Son, I can never repay your debt; this truth I have realized deep within my heart." The protector of the Demigods, Shri Ram, gazed again and again upon Hanuman ji, His lotus eyes brimming with tears of love, while His entire body thrilled with divine emotion.
 
-### दोहा ३१ · Doha 31
+### दोहा ३२ · Doha 32
 
 सुनि प्रभु बचन बिलोकि मुख गात हरषि हनुमंत।  
 चरन परेउ प्रेमाकुल त्राहि त्राहि भगवंत॥32॥  
@@ -2594,9 +2598,9 @@ Hearing the Lord's words and beholding His radiant countenance, Hanuman ji was f
 
 ---
 
-## स्तवक ३२ · Stanza 32 — Return and Ram-Hanuman dialogue
+## स्तवक ३३ · Stanza 33 — Return and Ram-Hanuman dialogue
 
-### चौपाई ३२·१ · Chaupai 32·1
+### चौपाई ३३·१ · Chaupai 33·1
 
 बार बार प्रभु चहइ उठावा। प्रेम मगन तेहि उठब न भावा॥  
 प्रभु कर पंकज कपि कें सीसा। सुमिरि सो दसा मगन गौरीसा॥1॥  
@@ -2609,7 +2613,7 @@ Hearing the Lord's words and beholding His radiant countenance, Hanuman ji was f
 
 Lord Ram tried repeatedly to raise him up, but Hanuman ji, deeply immersed in divine love, would not release the Lord's feet. His head rested upon Shri Ram's lotus feet in utter devotion. Contemplating this sacred scene within His heart, the Lord of Goddess Gauri, Shiv ji, Himself became absorbed in boundless love.
 
-### चौपाई ३२·२ · Chaupai 32·2
+### चौपाई ३३·२ · Chaupai 33·2
 
 सावधान मन करि पुनि संकर। लागे कहन कथा अति सुंदर॥  
 कपि उठाई प्रभु हृदयँ लगावा। कर गहि परम निकट बैठावा॥2॥  
@@ -2622,7 +2626,7 @@ Lord Ram tried repeatedly to raise him up, but Hanuman ji, deeply immersed in di
 
 At last, regaining His composure, Lord Shankar resumed narrating the divine story of Shri Ramcharitmanas to Goddess Parvati, "Shri Ram gently lifted Hanuman ji, embraced him with deep affection, and, holding his hand, seated him lovingly by His side".
 
-### चौपाई ३२·३ · Chaupai 32·3
+### चौपाई ३३·३ · Chaupai 33·3
 
 कहु कपि रावन पालित लंका। केहि बिधि दहेउ दुर्ग अति बंका॥  
 प्रभु प्रसन्न जाना हनुमाना। बोला बचन बिगत अभिमाना॥3॥  
@@ -2635,7 +2639,7 @@ At last, regaining His composure, Lord Shankar resumed narrating the divine stor
 
 Lord Ram said, "Tell me, Hanuman, how did you manage to set ablaze Lanka, the mighty fortress of Ravan, so well-defended and impenetrable?" Seeing that the Lord was exceedingly pleased, Hanuman ji spoke with utmost humility, his words free from even a trace of pride.
 
-### चौपाई ३२·४ · Chaupai 32·4
+### चौपाई ३३·४ · Chaupai 33·4
 
 साखामग कै बड़ि मनुसाई। साखा तें साखा पर जाई॥  
 नाघि सिंधु हाटकपुर जारा। निसिचर गन बधि बिपिन उजारा॥4॥  
@@ -2648,7 +2652,7 @@ Lord Ram said, "Tell me, Hanuman, how did you manage to set ablaze Lanka, the mi
 
 "A monkey's greatest skill is simply jumping from one branch to another. I crossed the ocean, burned Lanka, defeated many demons, and destroyed the Ashok forest,.
 
-### चौपाई ३२·५ · Chaupai 32·5
+### चौपाई ३३·५ · Chaupai 33·5
 
 सो सब तव प्रताप रघुराई। नाथ न कछू मोरि प्रभुताई॥5॥  
 
@@ -2660,7 +2664,7 @@ Lord Ram said, "Tell me, Hanuman, how did you manage to set ablaze Lanka, the mi
 
 but all this was possible only through the power of Your glory, O' Shri Raghuveer. My Lord, I take no credit for any of it; it was all done by Your divine strength alone.
 
-### दोहा ३२ · Doha 32
+### दोहा ३३ · Doha 33
 
 ता कहुँ प्रभु कछु अगम नहिं जा पर तुम्ह अनुकूल।  
 तव प्रभावँ बड़वानलहि जारि सकइ खलु तूल॥33॥  
@@ -2675,9 +2679,9 @@ O' Lord, nothing is impossible for the one upon whom You bestow Your grace. By t
 
 ---
 
-## स्तवक ३३ · Stanza 33 — March to the seashore
+## स्तवक ३४ · Stanza 34 — March to the seashore
 
-### चौपाई ३३·१ · Chaupai 33·1
+### चौपाई ३४·१ · Chaupai 34·1
 
 नाथ भगति अति सुखदायनी। देहु कृपा करि अनपायनी॥  
 सुनि प्रभु परम सरल कपि बानी। एवमस्तु तब कहेउ भवानी॥1॥  
@@ -2690,7 +2694,7 @@ O' Lord, nothing is impossible for the one upon whom You bestow Your grace. By t
 
 O' Lord, devotion to You is the highest source of bliss. I pray that You bless me with Your pure and unwavering devotion." Shiv ji told Goddess Bhawani that, upon hearing the utterly sincere words of Hanuman ji, Shri Ram smiled gently and said, "Your wish is granted."
 
-### चौपाई ३३·२ · Chaupai 33·2
+### चौपाई ३४·२ · Chaupai 34·2
 
 उमा राम सुभाउ जेहिं जाना। ताहि भजनु तजि भाव न आना॥  
 यह संबाद जासु उर आवा। रघुपति चरन भगति सोइ पावा॥2॥  
@@ -2703,7 +2707,7 @@ O' Lord, devotion to You is the highest source of bliss. I pray that You bless m
 
 Lord Shiv further said to Parvati ji, "Uma, whoever truly understands the nature of Lord Ram finds no joy in anything other than His worship. And whoever listens to and treasures this sacred dialogue between Shri Ram and Hanuman ji within their heart will be blessed with unwavering devotion to the feet of Lord Raghupati."
 
-### चौपाई ३३·३ · Chaupai 33·3
+### चौपाई ३४·३ · Chaupai 34·3
 
 सुनि प्रभु बचन कहहिं कपि बृंदा। जय जय जय कृपाल सुखकंदा॥  
 तब रघुपति कपिपतिहि बोलावा। कहा चलैं कर करहु बनावा॥3॥  
@@ -2716,7 +2720,7 @@ Lord Shiv further said to Parvati ji, "Uma, whoever truly understands the nature
 
 Hearing the Lord's words, the bands of monkeys exclaimed in joy, "Glory, glory, glory to the all-gracious Lord, the fountain of bliss!" The Lord then summoned Sugriv, the King of the Monkeys, and said, "Get arrangements ready for our departure,.
 
-### चौपाई ३३·४ · Chaupai 33·4
+### चौपाई ३४·४ · Chaupai 34·4
 
 अब बिलंबु केह कारन कीजे। तुरंत कपिन्ह कहँ आयसु दीजे॥  
 कौतुक देखि सुमन बहु बरषी। नभ तें भवन चले सुर हरषी॥4॥  
@@ -2729,7 +2733,7 @@ Hearing the Lord's words, the bands of monkeys exclaimed in joy, "Glory, glory, 
 
 Why should we delay any further? Quickly command the army of monkeys to advance." Witnessing the divine play of Lord Ram, the Demigods showered a rain of celestial flowers from the Heavens and joyfully departed for their own abodes.
 
-### दोहा ३३ · Doha 33
+### दोहा ३४ · Doha 34
 
 कपिपति बेगि बोलाए आए जूथप जूथ।  
 नाना बरन अतुल बल बानर भालु बरूथ॥34॥  
@@ -2744,9 +2748,9 @@ The King of the Monkeys, Sugriv, promptly summoned the platoon commanders, and s
 
 ---
 
-## स्तवक ३४ · Stanza 34 — March to the seashore
+## स्तवक ३५ · Stanza 35 — March to the seashore
 
-### चौपाई ३४·१ · Chaupai 34·1
+### चौपाई ३५·१ · Chaupai 35·1
 
 प्रभु पद पंकज नावहिं सीसा। गर्जहिं भालु महाबल कीसा॥  
 देखी राम सकल कपि सेना। चितइ कृपा करि राजिव नैना॥1॥  
@@ -2759,7 +2763,7 @@ The King of the Monkeys, Sugriv, promptly summoned the platoon commanders, and s
 
 They came forward and bowed their heads at the Lord's lotus feet. The mighty bears and monkeys let out thunderous roars. Gazing upon the vast army with compassion, Lord Ram blessed them all with the gracious glance of His lotus eyes.
 
-### चौपाई ३४·२ · Chaupai 34·2
+### चौपाई ३५·२ · Chaupai 35·2
 
 राम कृपा बल पाइ कपिंदा। भए पच्छजुत मनहुँ गिरिंदा॥  
 हरषि राम तब कीन्ह पयाना। सगुन भए सुंदर सुभ नाना॥2॥  
@@ -2772,7 +2776,7 @@ They came forward and bowed their heads at the Lord's lotus feet. The mighty bea
 
 Empowered by the grace of Shri Ram's divine glance, the mighty monkeys appeared like colossal mountains endowed with wings. Pleased at heart, Shri Ram led them forward, and many beautiful and auspicious omens manifested at that very moment.
 
-### चौपाई ३४·३ · Chaupai 34·3
+### चौपाई ३५·३ · Chaupai 35·3
 
 जासु सकल मंगलमय कीती। तासु पयान सगुन यह नीती॥  
 प्रभु पयान जाना बैदेहीं। फरकि बाम अँग जनु कहि देहीं॥3॥  
@@ -2785,7 +2789,7 @@ Empowered by the grace of Shri Ram's divine glance, the mighty monkeys appeared 
 
 He whose glory is filled with all that is auspicious, it is a matter of principle for good omens to manifest at the time of His departure. Sita ji too sensed Shri Ram's departure, as the auspicious quivering of her left limbs seemed to proclaim, "Lord Ram is coming."
 
-### चौपाई ३४·४ · Chaupai 34·4
+### चौपाई ३५·४ · Chaupai 35·4
 
 जोइ जोइ सगुन जानकिहि होई। असगुन भयउ रावनहिं सोई॥  
 चला कटकु को बरनैं पारा। गर्जहिं बानर भालु अपारा॥4॥  
@@ -2798,7 +2802,7 @@ He whose glory is filled with all that is auspicious, it is a matter of principl
 
 For every auspicious sign that Janaki ji experienced, equally adverse and ominous events befell Ravan. Who could possibly describe the splendour of the army as it advanced? Innumerable monkeys and bears roared thunderously along the way.
 
-### चौपाई ३४·५ · Chaupai 34·5
+### चौपाई ३५·५ · Chaupai 35·5
 
 नख आयुध गिरि पादपधारी। चले गगन महि इच्छाचारी॥  
 केहरिनाद भालु कपि करहीं। डगमगाहिं दिग्गज चिक्करहीं॥5॥  
@@ -2841,7 +2845,7 @@ The elephants from all ten directions that uphold the Cosmos trumpeted mightily;
 
 The immense weight of the mighty army, composed of countless powerful monkeys and bears, made even Shesh ji, the Lord of Serpents, strain under the burden of supporting the Cosmos upon his hoods, causing him to grow anxious again and again. To steady himself, Shesh ji bit firmly onto the hard shell of the great divine Tortoise, who also bears the weight of the Universe. This wondrous sight seemed to portray the glorious march of Shri Raghuveer as though this eternal and sacred event were being engraved upon the divine Tortoise's shell by the very teeth of Shesh ji.
 
-### दोहा ३४ · Doha 34
+### दोहा ३५ · Doha 35
 
 एहि बिधि जाइ कृपानिधि उतरे सागर तीर।  
 जहँ तहँ लागे खान फल भालु बिपुल कपि बीर॥35॥  
@@ -2856,9 +2860,9 @@ Continuing His march in this manner, the ocean of mercy, Shri Ram, reached the s
 
 ---
 
-## स्तवक ३५ · Stanza 35 — March to the seashore
+## स्तवक ३६ · Stanza 36 — March to the seashore
 
-### चौपाई ३५·१ · Chaupai 35·1
+### चौपाई ३६·१ · Chaupai 36·1
 
 उहाँ निसाचर रहहिं ससंका। जब तें जारि गयउ कपि लंका॥  
 निज निज गृहँ सब करहिं बिचारा। नहिं निसिचर कुल केर उबारा।1॥  
@@ -2871,7 +2875,7 @@ Continuing His march in this manner, the ocean of mercy, Shri Ram, reached the s
 
 There in Lanka, the demons had lived in constant fear ever since Hanuman ji's departure after setting the city ablaze. Sitting in their homes, they thought and murmured among themselves, "There is no longer any hope now for the survival of the demon race.
 
-### चौपाई ३५·२ · Chaupai 35·2
+### चौपाई ३६·२ · Chaupai 36·2
 
 जासु दूत बल बरनि न जाई। तेहि आएँ पुर कवन भलाई॥  
 दूतिन्ह सन सुनि पुरजन बानी। मंदोदरी अधिक अकुलानी॥2॥  
@@ -2884,7 +2888,7 @@ There in Lanka, the demons had lived in constant fear ever since Hanuman ji's de
 
 If the power of His messenger is beyond description, what will happen when the Lord Himself enters the city?" When these words of the citizens reached her through the spies, Ravan's Queen, Mandodari, grew deeply troubled.
 
-### चौपाई ३५·३ · Chaupai 35·3
+### चौपाई ३६·३ · Chaupai 36·3
 
 रहसि जोरि कर पति पग लागी। बोली बचन नीति रस पागी॥  
 कंत करष हरि सन परिहरहू। मोर कहा अति हित हियँ धरहू॥3॥  
@@ -2897,7 +2901,7 @@ If the power of His messenger is beyond description, what will happen when the L
 
 With a forced smile, she approached and clasped her husband's feet, speaking with gentle diplomacy, "My beloved, renounce your enmity toward Lord Hari and take to heart my words that are truly for your own good.
 
-### चौपाई ३५·४ · Chaupai 35·4
+### चौपाई ३६·४ · Chaupai 36·4
 
 समुझत जासु दूत कइ करनी। स्रवहिं गर्भ रजनीचर घरनी॥  
 तासु नारि निज सचिव बोलाई। पठवहु कंत जो चहहु भलाई॥4॥  
@@ -2910,7 +2914,7 @@ With a forced smile, she approached and clasped her husband's feet, speaking wit
 
 At the mere remembrance of whose messenger's deeds, the demonesses are stricken with fear and suffer miscarriages, O' Lord, if you care for your own welfare, summon your Ministers and return His (Lord Ram's) wife at once.
 
-### चौपाई ३५·५ · Chaupai 35·5
+### चौपाई ३६·५ · Chaupai 36·5
 
 तव कुल कमल बिपिन दुखदाई। सीता सीत निसा सम आई॥  
 सुनहु नाथ सीता बिनु दीन्हें। हित न तुम्हार संभु अज कीन्हें॥5॥  
@@ -2923,7 +2927,7 @@ At the mere remembrance of whose messenger's deeds, the demonesses are stricken 
 
 Sita has come like a frosty night to bring ruin upon your lotus-grove-like clan. Hear me, my lord, unless you return Sita, not even Lord Shambhu (Shiv ji) or Lord Brahma can bring you any good.
 
-### दोहा ३५ · Doha 35
+### दोहा ३६ · Doha 36
 
 राम बान अहि गन सरिस निकर निसाचर भेक।  
 जब लगि ग्रसत न तब लगि जतनु करहु तजि टेक॥36॥  
@@ -2938,9 +2942,9 @@ The arrows of Shri Ram are like herds of snakes, and the hosts of demons are lik
 
 ---
 
-## स्तवक ३६ · Stanza 36 — March to the seashore
+## स्तवक ३७ · Stanza 37 — March to the seashore
 
-### चौपाई ३६·१ · Chaupai 36·1
+### चौपाई ३७·१ · Chaupai 37·1
 
 श्रवन सुनी सठ ता करि बानी। बिहसा जगत बिदित अभिमानी॥  
 सभय सुभाउ नारि कर साचा। मंगल महुँ भय मन अति काचा॥1॥  
@@ -2953,7 +2957,7 @@ The arrows of Shri Ram are like herds of snakes, and the hosts of demons are lik
 
 When the foolish Ravan heard Mandodari's wise counsel, the world-renowned yet pride-filled King burst into loud laughter, and said, "Indeed, women are timid by nature. Even at the most auspicious of times, you display fear. Truly, your heart is weak and unsteady.
 
-### चौपाई ३६·२ · Chaupai 36·2
+### चौपाई ३७·२ · Chaupai 37·2
 
 जौं आवइ मर्कट कटकाई। जिअहिं बिचारे निसिचर खाई॥  
 कंपहिं लोकप जाकीं त्रासा। तासु नारि सभीत बड़ि हासा॥2॥  
@@ -2966,7 +2970,7 @@ When the foolish Ravan heard Mandodari's wise counsel, the world-renowned yet pr
 
 If the army of monkeys comes, the poor demons will devour them to keep themselves alive. It is indeed laughable that the wife of the one before whom even the Guardians of the Universe tremble is herself stricken with fear."
 
-### चौपाई ३६·३ · Chaupai 36·3
+### चौपाई ३७·३ · Chaupai 37·3
 
 अस कहि बिहसि ताहि उर लाई। चलेउ सभाँ ममता अधिकाई॥  
 मंदोदरी हृदयँ कर चिंता। भयउ कंत पर बिधि बिपरीता॥3॥  
@@ -2979,7 +2983,7 @@ If the army of monkeys comes, the poor demons will devour them to keep themselve
 
 After saying this, he laughed loudly and affectionately embraced Mandodari before departing for his royal court. Yet, deep within her heart, Mandodari was filled with worry, sensing that destiny had turned unfavourable towards her beloved husband.
 
-### चौपाई ३६·४ · Chaupai 36·4
+### चौपाई ३७·४ · Chaupai 37·4
 
 बैठेउ सभाँ खबरि असि पाई। सिंधु पार सेना सब आई॥  
 बूझेसि सचिव उचित मत कहहू। ते सब हँसे मष्ट करि रहहू॥4॥  
@@ -2992,7 +2996,7 @@ After saying this, he laughed loudly and affectionately embraced Mandodari befor
 
 As Ravan took his seat in the royal court, he received word that the enemy army had reached the opposite shore of the ocean. He turned to his Ministers for counsel, but they merely laughed and said, "There is no cause for concern, my lord. Remain silent and at ease.
 
-### चौपाई ३६·५ · Chaupai 36·5
+### चौपाई ३७·५ · Chaupai 37·5
 
 जितेहु सुरासुर तब श्रम नाहीं। नर बानर केहि लेखे माहीं॥5॥  
 
@@ -3004,7 +3008,7 @@ As Ravan took his seat in the royal court, he received word that the enemy army 
 
 You have effortlessly conquered Demigods and demons alike, then what count or worth do humans and monkeys even have?"
 
-### दोहा ३६ · Doha 36
+### दोहा ३७ · Doha 37
 
 सचिव बैद गुर तीनि जौं प्रिय बोलहिं भय आस।  
 राज धर्म तन तीनि कर होइ बेगिहीं नास॥37॥  
@@ -3019,9 +3023,9 @@ When a Minister, physician, or teacher speaks only to please, whether out of fea
 
 ---
 
-## स्तवक ३७ · Stanza 37 — March to the seashore
+## स्तवक ३८ · Stanza 38 — March to the seashore
 
-### चौपाई ३७·१ · Chaupai 37·1
+### चौपाई ३८·१ · Chaupai 38·1
 
 सोइ रावन कहुँ बनी सहाई। अस्तुति करहिं सुनाइ सुनाई॥  
 अवसर जानि बिभीषनु आवा। भ्राता चरन सीसु तेहिं नावा॥1॥  
@@ -3034,7 +3038,7 @@ When a Minister, physician, or teacher speaks only to please, whether out of fea
 
 The same situation arose before Ravan, as his Ministers continuously showered him with flattery. Seizing the right moment, Vibhishan stepped forward and bowed his head humbly at his brother's feet.
 
-### चौपाई ३७·२ · Chaupai 37·2
+### चौपाई ३८·२ · Chaupai 38·2
 
 पुनि सिरु नाइ बैठ निज आसन। बोला बचन पाइ अनुसासन॥  
 जौ कृपाल पूँछिहु मोहि बाता। मति अनुरूप कहउँ हित ताता॥2॥  
@@ -3047,7 +3051,7 @@ The same situation arose before Ravan, as his Ministers continuously showered hi
 
 Then, bowing his head once more, Vibhishan took his seat upon his throne. With Ravan's permission, he spoke gently, "O' Merciful One, since you have sought my counsel, I shall share the thoughts that arise in my heart, words meant solely for your welfare, dear brother.
 
-### चौपाई ३७·३ · Chaupai 37·3
+### चौपाई ३८·३ · Chaupai 38·3
 
 जो आपन चाहै कल्याना। सुजसु सुमति सुभ गति सुख नाना॥  
 सो परनारि लिलार गोसाईं। तजउ चउथि के चंद कि नाईं॥3॥  
@@ -3060,7 +3064,7 @@ Then, bowing his head once more, Vibhishan took his seat upon his throne. With R
 
 If a person seeks his own welfare, lasting glory, wisdom, a noble afterlife, and countless joys, he must never set his eyes upon another man's wife, just as one refrains from gazing at the Moon on the fourth waxing day, for it is deemed inauspicious.
 
-### चौपाई ३७·४ · Chaupai 37·4
+### चौपाई ३८·४ · Chaupai 38·4
 
 चौदह भुवन एक पति होई। भूतद्रोह तिष्टइ नहिं सोई॥  
 गुन सागर नागर नर जोऊ। अलप लोभ भल कहइ न कोऊ॥4॥  
@@ -3073,7 +3077,7 @@ If a person seeks his own welfare, lasting glory, wisdom, a noble afterlife, and
 
 Even if a man were the ruler of all fourteen Realms of the Cosmos, should he harbour enmity towards living beings, he would not endure for long and would surely fall. No one speaks well of one tainted by even a trace of greed, no matter how virtuous or wise he may be.
 
-### दोहा ३७ · Doha 37
+### दोहा ३८ · Doha 38
 
 काम क्रोध मद लोभ सब नाथ नरक के पंथ।  
 सब परिहरि रघुबीरहि भजहु भजहिं जेहि संत॥38॥  
@@ -3088,9 +3092,9 @@ O' Lord, lust, anger, pride, and greed are vices that drag a person into hell. A
 
 ---
 
-## स्तवक ३८ · Stanza 38 — March to the seashore
+## स्तवक ३९ · Stanza 39 — March to the seashore
 
-### चौपाई ३८·१ · Chaupai 38·1
+### चौपाई ३९·१ · Chaupai 39·1
 
 तात राम नहिं नर भूपाला। भुवनेस्वर कालहु कर काला॥  
 ब्रह्म अनामय अज भगवंता। ब्यापक अजित अनादि अनंता॥1॥  
@@ -3103,7 +3107,7 @@ O' Lord, lust, anger, pride, and greed are vices that drag a person into hell. A
 
 O' Dear brother, Shri Ram is not an ordinary human King. He is the Lord of the Universe, the destroyer even of death itself. He is the Supreme Being, formless, flawless, unborn, divine, all-pervading, unconquerable, without beginning, and infinite.
 
-### चौपाई ३८·२ · Chaupai 38·2
+### चौपाई ३९·२ · Chaupai 39·2
 
 गो द्विज धेनु देव हितकारी। कृपा सिंधु मानुष तनुधारी॥  
 जन रंजन भंजन खल ब्राता। बेद धर्म रच्छक सुनु भ्राता॥2॥  
@@ -3116,7 +3120,7 @@ O' Dear brother, Shri Ram is not an ordinary human King. He is the Lord of the U
 
 He has assumed a human form for the welfare of cows, Brahmins, Demigods, and all creation on Earth. Listen dear brother, He is an ocean of compassion, the delight of the righteous, the destroyer of the wicked, and the protector of the Vedas and righteousness.
 
-### चौपाई ३८·३ · Chaupai 38·3
+### चौपाई ३९·३ · Chaupai 39·3
 
 ताहि बयरु तजि नाइअ माथा। प्रनतारति भंजन रघुनाथा॥  
 देहु नाथ प्रभु कहुँ बैदेही। भजहु राम बिनु हेतु सनेही॥3॥  
@@ -3129,7 +3133,7 @@ He has assumed a human form for the welfare of cows, Brahmins, Demigods, and all
 
 Abandon your enmity towards Him and bow before His feet. Shri Raghunath dispels the sorrows of all who seek His refuge. Brother, return the Lord's wife, Videhi, to Him and offer your devotion, for Lord Ram's love for His devotees is unconditional and boundless.
 
-### चौपाई ३८·४ · Chaupai 38·4
+### चौपाई ३९·४ · Chaupai 39·4
 
 सरन गएँ प्रभु ताहु न त्यागा। बिस्व द्रोह कृत अघ जेहि लागा॥  
 जासु नाम त्रय ताप नसावन। सोइ प्रभु प्रगट समुझु जियँ रावन॥4॥  
@@ -3142,7 +3146,7 @@ Abandon your enmity towards Him and bow before His feet. Shri Raghunath dispels 
 
 If anyone takes refuge in Him, Lord Ram never abandons that person, even if he has been the greatest sinner in the world. Remember this, O' Brother Ravan, the very Lord whose name alone dispels the three kinds of suffering, (those born of one's own body and mind, those caused by nature and fate, and those inflicted by beings seen and unseen) has Himself descended upon this Earth in human form.
 
-### दोहा ३८क · Doha 38क
+### दोहा ३९क · Doha 39क
 
 बार बार पद लागउँ बिनय करउँ दससीस।  
 परिहरि मान मोह मद भजहु कोसलाधीस॥39क॥  
@@ -3154,10 +3158,6 @@ If anyone takes refuge in Him, Lord Ram never abandons that person, even if he h
 **English Meaning**
 
 O' Ten-headed Brother Ravan, I bow at your feet again and again, imploring you to renounce your false pride, delusion, and arrogance, and to offer your worship to Shri Ram, the Lord of the Koshal Kingdom.
-
----
-
-## स्तवक ३९ · Stanza 39 — March to the seashore
 
 ### दोहा ३९ख · Doha 39ख
 
@@ -3899,11 +3899,7 @@ Then Shri Ram spoke, "Dear friend, even though you do not seek it, beholding my 
 
 In this way, Shri Ram rescued him from the blazing fire of Ravan's wrath, which had been kindled into fury by the breath of Vibhishan's words, and graciously bestowed the complete sovereignty of Lanka upon Vibhishan.
 
----
-
-## स्तवक ५० · Stanza 50 — Crossing the sea; spy Shuk arrives
-
-### दोहा ५०ख · Doha 50ख
+### दोहा ४९ख · Doha 49ख
 
 जो संपति सिव रावनहि दीन्हि दिएँ दस माथ।  
 सोइ संपदा बिभीषनहि सकुचि दीन्हि रघुनाथ॥49ख॥  
@@ -3918,9 +3914,9 @@ The splendour and riches of Lanka that Lord Shiv had granted to Ravan when he of
 
 ---
 
-## स्तवक ५१ · Stanza 51 — Crossing the sea; spy Shuk arrives
+## स्तवक ५० · Stanza 50 — Crossing the sea; spy Shuk arrives
 
-### चौपाई ५१·१ · Chaupai 51·1
+### चौपाई ५०·१ · Chaupai 50·1
 
 अस प्रभु छाड़ि भजहिं जे आना। ते नर पसु बिनु पूँछ बिषाना॥  
 निज जन जानि ताहि अपनावा। प्रभु सुभाव कपि कुल मन भावा॥1॥  
@@ -3933,7 +3929,7 @@ The splendour and riches of Lanka that Lord Shiv had granted to Ravan when he of
 
 Those who abandon such a gracious Lord to worship others are like beasts lacking only horns and a tail. Acknowledging Vibhishan as His devotee, the Lord accepted him with affection. The entire monkey clan rejoiced upon witnessing the Lord's compassionate nature.
 
-### चौपाई ५१·२ · Chaupai 51·2
+### चौपाई ५०·२ · Chaupai 50·2
 
 पुनि सर्बग्य सर्ब उर बासी। सर्बरूप सब रहित उदासी॥  
 बोले बचन नीति प्रतिपालक। कारन मनुज दनुज कुल घालक॥2॥  
@@ -3946,7 +3942,7 @@ Those who abandon such a gracious Lord to worship others are like beasts lacking
 
 Then, the all-knowing Lord, who dwells in every heart, who is the embodiment of all forms yet detached from all, who has taken human form to shower grace upon His devotees and to destroy the race of demons, the upholder of righteousness, Shri Ram, spoke words full of divine wisdom and moral virtue,.
 
-### चौपाई ५१·३ · Chaupai 51·3
+### चौपाई ५०·३ · Chaupai 50·3
 
 सुनु कपीस लंकापति बीरा। केहि बिधि तरिअ जलधि गंभीरा॥  
 संकुल मकर उरग झष जाती। अति अगाध दुस्तर सब भाँति॥3॥  
@@ -3959,7 +3955,7 @@ Then, the all-knowing Lord, who dwells in every heart, who is the embodiment of 
 
 Listen, O' Chief of the Monkeys and O' King of Lanka, how shall we cross this unfathomable ocean, brimming with countless crocodiles, serpents, and fish? The ocean is vast, deep, and exceedingly difficult to cross in every way."
 
-### चौपाई ५१·४ · Chaupai 51·4
+### चौपाई ५०·४ · Chaupai 50·4
 
 कह लंकेस सुनहु रघुनायक। कोटि सिंधु सोषक तव सायक॥  
 जद्यपि तदपि नीति असि गाई। बिनय करिअ सागर सन जाई॥4॥  
@@ -3972,7 +3968,7 @@ Listen, O' Chief of the Monkeys and O' King of Lanka, how shall we cross this un
 
 Vibhishan replied, "Listen, O' Shri Raghunayak, though a single arrow of Yours could dry up countless oceans, the code of righteousness dictates that we first make a humble supplication to the deity of the ocean, seeking his permission to cross..
 
-### दोहा ५१ · Doha 51
+### दोहा ५० · Doha 50
 
 प्रभु तुम्हार कुलगुर जलधि कहिहि उपाय बिचारि॥  
 बिनु प्रयास सागर तरिहि सकल भालु कपि धारि॥50॥  
@@ -3987,9 +3983,9 @@ O' Lord, the deity who rules the ocean is a revered elder of Your noble solar dy
 
 ---
 
-## स्तवक ५२ · Stanza 52 — Crossing the sea; spy Shuk arrives
+## स्तवक ५१ · Stanza 51 — Crossing the sea; spy Shuk arrives
 
-### चौपाई ५२·१ · Chaupai 52·1
+### चौपाई ५१·१ · Chaupai 51·1
 
 सखा कही तुम्ह नीति उपाई। करिअ दैव जौं होइ सहाई।  
 मंत्र न यह लछिमन मन भावा। राम बचन सुनि अति दुख पावा॥1॥  
@@ -4002,7 +3998,7 @@ O' Lord, the deity who rules the ocean is a revered elder of Your noble solar dy
 
 Shri Ram replied, "My friend, you have offered a wise suggestion. I shall act upon it and see whether the Demigods extend their help." Lakshman ji, however, was displeased by this idea and felt deeply saddened upon hearing Shri Ram's words.
 
-### चौपाई ५२·२ · Chaupai 52·2
+### चौपाई ५१·२ · Chaupai 51·2
 
 नाथ दैव कर कवन भरोसा। सोषिअ सिंधु करिअ मन रोसा॥  
 कादर मन कहुँ एक अधारा। दैव दैव आलसी पुकारा॥2॥  
@@ -4015,7 +4011,7 @@ Shri Ram replied, "My friend, you have offered a wise suggestion. I shall act up
 
 (Lakshman said,) O' Lord, what trust can we place in Demigods? Kindle your righteous anger and dry up the ocean; fate is but a false support for the cowardly mind, and only the lazy keep crying, "O' God!", "O' God!"
 
-### चौपाई ५२·३ · Chaupai 52·3
+### चौपाई ५१·३ · Chaupai 51·3
 
 सुनत बिहसि बोले रघुबीरा। ऐसेहिं करब धरहु मन धीरा॥  
 अस कहि प्रभु अनुजहि समुझाई। सिंधु समीप गए रघुराई॥3॥  
@@ -4028,7 +4024,7 @@ Shri Ram replied, "My friend, you have offered a wise suggestion. I shall act up
 
 Hearing Lakshman ji's words, Shri Raghuveer laughed heartily and said, "So shall it be; have patience in your heart." With these reassuring words, Lord Ram comforted His younger brother and then proceeded toward the seashore.
 
-### चौपाई ५२·४ · Chaupai 52·4
+### चौपाई ५१·४ · Chaupai 51·4
 
 प्रथम प्रनाम कीन्ह सिरु नाई। बैठे पुनि तट दर्भ डसाई॥  
 जबहिं बिभीषन प्रभु पहिं आए। पाछें रावन दूत पठाए॥4॥  
@@ -4041,7 +4037,7 @@ Hearing Lakshman ji's words, Shri Raghuveer laughed heartily and said, "So shall
 
 First and foremost, Lord Ram bowed His head in reverence to the presiding deity of the ocean. Then He spread Kusa grass upon the shore and seated Himself upon it. When Vibhishan had come to the Lord, Ravan had, at that very moment, dispatched spies to follow him.
 
-### दोहा ५२ · Doha 52
+### दोहा ५१ · Doha 51
 
 सकल चरित तिन्ह देखे धरें कपट कपि देह।  
 प्रभु गुन हृदयँ सराहहिं सरनागत पर नेह॥51॥  
@@ -4056,9 +4052,9 @@ Assuming the form of a monkey in disguise, they witnessed all the divine acts. I
 
 ---
 
-## स्तवक ५३ · Stanza 53 — Crossing the sea; spy Shuk arrives
+## स्तवक ५२ · Stanza 52 — Crossing the sea; spy Shuk arrives
 
-### चौपाई ५३·१ · Chaupai 53·1
+### चौपाई ५२·१ · Chaupai 52·1
 
 प्रगट बखानहिं राम सुभाऊ। अति सप्रेम गा बिसरि दुराऊ॥  
 रिपु के दूत कपिन्ह तब जाने। सकल बाँधि कपीस पहिं आने॥1॥  
@@ -4071,7 +4067,7 @@ Assuming the form of a monkey in disguise, they witnessed all the divine acts. I
 
 They openly began to praise Shri Ram's gracious nature with great love, forgetting their deceit and disguise. The monkeys then recognised them as the enemy's messengers, bound them all, and brought them before the King of Monkeys, Sugriv.
 
-### चौपाई ५३·२ · Chaupai 53·2
+### चौपाई ५२·२ · Chaupai 52·2
 
 कह सुग्रीव सुनहु सब बानर। अंग भंग करि पठवहु निसिचर॥  
 सुनि सुग्रीव बचन कपि धाए। बाँधि कटक चहु पास फिराए॥2॥  
@@ -4084,7 +4080,7 @@ They openly began to praise Shri Ram's gracious nature with great love, forgetti
 
 Sugriv proclaimed, "Listen, O' Monkeys, cut off their limbs and send these demons back to Lanka." At his command, the monkeys leapt into action, swiftly binding the spies and parading them all around the camp.
 
-### चौपाई ५३·३ · Chaupai 53·3
+### चौपाई ५२·३ · Chaupai 52·3
 
 बहु प्रकार मारन कपि लागे। दीन पुकारत तदपि न त्यागे॥  
 जो हमार हर नासा काना। तेहि कोसलाधीस कै आना॥3॥  
@@ -4097,7 +4093,7 @@ Sugriv proclaimed, "Listen, O' Monkeys, cut off their limbs and send these demon
 
 The monkeys began striking them in many ways. Despite the spies' desperate cries for mercy, the monkeys would not stop. The spies pleaded, "We beseech you in the name of Shri Ram, whoever intends to cut off our noses or ears, please refrain from doing so."
 
-### चौपाई ५३·४ · Chaupai 53·4
+### चौपाई ५२·४ · Chaupai 52·4
 
 सुनि लछिमन सब निकट बोलाए। दया लागि हँसि तुरत छोड़ाए॥  
 रावन कर दीजहु यह पाती। लछिमन बचन बाचु कुलघाती॥4॥  
@@ -4110,7 +4106,7 @@ The monkeys began striking them in many ways. Despite the spies' desperate cries
 
 Hearing their plea, Shri Lakshman called them near. Touched by compassion, he laughed at their clever words and at once ordered their release. Then, Lakshman ji said, "Take this letter to Ravan, and instruct that destroyer of the demon race to read aloud the words of Lakshman.
 
-### दोहा ५३ · Doha 53
+### दोहा ५२ · Doha 52
 
 कहेहु मुखागर मूढ़ सन मम संदेसु उदार।  
 सीता देइ मिलहु न त आवा कालु तुम्हार॥52॥  
@@ -4125,9 +4121,9 @@ Tell that fool my merciful message by word of mouth: return Sita ji and meet Shr
 
 ---
 
-## स्तवक ५४ · Stanza 54 — Crossing the sea; spy Shuk arrives
+## स्तवक ५३ · Stanza 53 — Crossing the sea; spy Shuk arrives
 
-### चौपाई ५४·१ · Chaupai 54·1
+### चौपाई ५३·१ · Chaupai 53·1
 
 तुरत नाइ लछिमन पद माथा। चले दूत बरनत गुन गाथा॥  
 कहत राम जसु लंकाँ आए। रावन चरन सीस तिन्ह नाए॥1॥  
@@ -4140,7 +4136,7 @@ Tell that fool my merciful message by word of mouth: return Sita ji and meet Shr
 
 Quickly, the spies bowed before Lakshman ji and departed for Lanka. Along the way, they spoke of Shri Ram's countless virtues. With praises of Shri Ram still on their lips, they reached Lanka and bowed their heads at Ravan's feet.
 
-### चौपाई ५४·२ · Chaupai 54·2
+### चौपाई ५३·२ · Chaupai 53·2
 
 बिहसि दसानन पूँछी बाता। कहसि न सुक आपनि कुसलाता॥  
 पुन कहु खबरि बिभीषन केरी। जाहि मृत्यु आई अति नेरी॥2॥  
@@ -4153,7 +4149,7 @@ Quickly, the spies bowed before Lakshman ji and departed for Lanka. Along the wa
 
 The ten-headed Ravan burst into loud laughter and said, "O' Shuk, first tell me of your own well-being, and then speak of that Vibhishan, whose death is fast approaching.
 
-### चौपाई ५४·३ · Chaupai 54·3
+### चौपाई ५३·३ · Chaupai 53·3
 
 करत राज लंका सठ त्यागी। होइहि जव कर कीट अभागी॥  
 पुनि कहु भालु कीस कटकाई। कठिन काल प्रेरित चलि आई॥3॥  
@@ -4166,7 +4162,7 @@ The ten-headed Ravan burst into loud laughter and said, "O' Shuk, first tell me 
 
 That fool once enjoyed the splendour of ruling Lanka, which he has now cast aside. His fate is like that of a worm inside a barley grain, doomed to be crushed along with the grain when it is ground into flour. Now tell me about the army of bears and monkeys that has gathered here, all bound by a dreadful fate.
 
-### चौपाई ५४·४ · Chaupai 54·4
+### चौपाई ५३·४ · Chaupai 53·4
 
 जिन्ह के जीवन कर रखवारा। भयउ मृदुल चित सिंधु बिचारा॥  
 कहु तपसिन्ह कै बात बहोरी। जिन्ह के हृदयँ त्रास अति मोरी॥4॥  
@@ -4179,7 +4175,7 @@ That fool once enjoyed the splendour of ruling Lanka, which he has now cast asid
 
 The soft-hearted and helpless ocean has become the protector of their lives; had it not stood between them and us, the demons would have devoured them by now. Now tell me more about those ascetics (Shri Ram and Shri Lakshman), whose hearts, I am certain, are filled with great fear of me.
 
-### दोहा ५४ · Doha 54
+### दोहा ५३ · Doha 53
 
 की भइ भेंट कि फिरि गए श्रवन सुजसु सुनि मोर।  
 कहसि न रिपु दल तेज बल बहुत चकित चित तोर ॥53॥  
@@ -4194,9 +4190,9 @@ Did you meet them, or did they turn back after hearing of my unmatched glory? Wh
 
 ---
 
-## स्तवक ५५ · Stanza 55 — Spy advises Ravan
+## स्तवक ५४ · Stanza 54 — Spy advises Ravan
 
-### चौपाई ५५·१ · Chaupai 55·1
+### चौपाई ५४·१ · Chaupai 54·1
 
 नाथ कृपा करि पूँछेहु जैसें। मानहु कहा क्रोध तजि तैसें॥  
 मिला जाइ जब अनुज तुम्हारा। जातहिं राम तिलक तेहि सारा॥1॥  
@@ -4209,7 +4205,7 @@ Did you meet them, or did they turn back after hearing of my unmatched glory? Wh
 
 Shuk replied, "O' Lord, just as you have graciously inquired, I humbly ask that you set aside your anger and believe what I am about to say. The moment your younger brother went to meet Shri Ram, He placed the sacred mark of sovereignty upon Vibhishan's forehead, proclaiming him the King of Lanka.
 
-### चौपाई ५५·२ · Chaupai 55·2
+### चौपाई ५४·२ · Chaupai 54·2
 
 रावन दूत हमहि सुनि काना। कपिन्ह बाँधि दीन्हें दुख नाना॥  
 श्रवन नासिका काटैं लागे। राम सपथ दीन्हें हम त्यागे॥2॥  
@@ -4222,7 +4218,7 @@ Shuk replied, "O' Lord, just as you have graciously inquired, I humbly ask that 
 
 When the monkeys discovered that we were Ravan's spies, they tied us up and tormented us in many ways. They were about to cut off our noses and ears, but when we begged in the name of Shri Ram for mercy, they spared our lives and released us.
 
-### चौपाई ५५·३ · Chaupai 55·3
+### चौपाई ५४·३ · Chaupai 54·3
 
 पूँछिहु नाथ राम कटकाई। बदन कोटि सत बरनि न जाई॥  
 नाना बरन भालु कपि धारी। बिकटानन बिसाल भयकारी॥3॥  
@@ -4235,7 +4231,7 @@ When the monkeys discovered that we were Ravan's spies, they tied us up and torm
 
 O' Lord, you asked about Shri Ram's army, its vastness is beyond description, even if billions of mouths tried to speak of it. The armies of bears and monkeys appear in countless colours, with fierce faces, enormous bodies, and a terrifying presence.
 
-### चौपाई ५५·४ · Chaupai 55·4
+### चौपाई ५४·४ · Chaupai 54·4
 
 जेहिं पुर दहेउ हतेउ सुत तोरा। सकल कपिन्ह महँ तेहि बलु थोरा॥  
 अमित नाम भट कठिन कराला। अमित नाग बल बिपुल बिसाला॥4॥  
@@ -4248,7 +4244,7 @@ O' Lord, you asked about Shri Ram's army, its vastness is beyond description, ev
 
 The one who burned your city and killed your son is the weakest among all the monkeys. There are countless fierce, dreadful, and mighty warriors, each endowed with the strength of innumerable elephants and of immense size.
 
-### दोहा ५५ · Doha 55
+### दोहा ५४ · Doha 54
 
 द्विबिद मयंद नील नल अंगद गद बिकटासि।  
 दधिमुख केहरि निसठ सठ जामवंत बलरासि॥54॥  
@@ -4263,9 +4259,9 @@ Some of these mighty warriors are Dvivid, Mayand, Neel, Nal, Angad, Gad, Vikatas
 
 ---
 
-## स्तवक ५६ · Stanza 56 — Spy advises Ravan
+## स्तवक ५५ · Stanza 55 — Spy advises Ravan
 
-### चौपाई ५६·१ · Chaupai 56·1
+### चौपाई ५५·१ · Chaupai 55·1
 
 ए कपि सब सुग्रीव समाना। इन्ह सम कोटिन्ह गनइ को नाना॥  
 राम कृपाँ अतुलित बल तिन्हहीं। तृन समान त्रैलोकहि गनहीं॥1॥  
@@ -4278,7 +4274,7 @@ Some of these mighty warriors are Dvivid, Mayand, Neel, Nal, Angad, Gad, Vikatas
 
 All these monkeys are as mighty as Sugriv himself. There are millions more like them, joined by valiant bear warriors, who could possibly count their number? By the grace of Shri Ram, they are endowed with boundless courage; to them, conquering the three realms, Earth, Heaven, and the Subterranean world, would seem no greater task than trampling a few blades of grass.
 
-### चौपाई ५६·२ · Chaupai 56·2
+### चौपाई ५५·२ · Chaupai 55·2
 
 अस मैं सुना श्रवन दसकंधर। पदुम अठारह जूथप बंदर॥  
 नाथ कटक महँ सो कपि नाहीं। जो न तुम्हहि जीतै रन माहीं॥2॥  
@@ -4291,7 +4287,7 @@ All these monkeys are as mighty as Sugriv himself. There are millions more like 
 
 O' Ten-shouldered Ravan, I have heard that the number of commanders alone in the monkey army reaches one hundred eighty trillion. My lord, there is not a single monkey in Shri Ram's army who would not be able to defeat you in battle.
 
-### चौपाई ५६·३ · Chaupai 56·3
+### चौपाई ५५·३ · Chaupai 55·3
 
 परम क्रोध मीजहिं सब हाथा। आयसु पै न देहिं रघुनाथा॥  
 सोषहिं सिंधु सहित झष ब्याला। पूरहिं न त भरि कुधर बिसाला॥3॥  
@@ -4304,7 +4300,7 @@ O' Ten-shouldered Ravan, I have heard that the number of commanders alone in the
 
 All of them rubbed their palms together in fierce anger and declared, "We shall drink the ocean dry along with all its fish and serpents, or rip it apart by hurling mighty mountains into it!" Yet Shri Raghunath did not permit them to act upon it.
 
-### चौपाई ५६·४ · Chaupai 56·4
+### चौपाई ५५·४ · Chaupai 55·4
 
 मर्दि गर्द मिलवहिं दससीसा। ऐसेइ बचन कहहिं सब कीसा॥  
 गर्जहिं तर्जहिं सहज असंका। मानहुँ ग्रसन चहत हहिं लंका॥4॥  
@@ -4317,7 +4313,7 @@ All of them rubbed their palms together in fierce anger and declared, "We shall 
 
 All the valiant monkeys further proclaimed, "We shall crush the ten-headed Ravan and grind him to dust!" Fearless by nature, they roared and challenged as though they could devour Lanka itself.
 
-### दोहा ५६ · Doha 56
+### दोहा ५५ · Doha 55
 
 सहज सूर कपि भालु सब पुनि सिर पर प्रभु राम।  
 रावन काल कोटि कहुँ जीति सकहिं संग्राम॥55॥  
@@ -4332,9 +4328,9 @@ The monkeys and bears are naturally courageous, and moreover, they are shielded 
 
 ---
 
-## स्तवक ५७ · Stanza 57 — Spy advises Ravan
+## स्तवक ५६ · Stanza 56 — Spy advises Ravan
 
-### चौपाई ५७·१ · Chaupai 57·1
+### चौपाई ५६·१ · Chaupai 56·1
 
 राम तेज बल बुधि बिपुलाई। सेष सहस सत सकहिं न गाई॥  
 सक सर एक सोषि सत सागर। तव भ्रातहि पूँछेउ नय नागर॥1॥  
@@ -4347,7 +4343,7 @@ The monkeys and bears are naturally courageous, and moreover, they are shielded 
 
 The divine valour, strength, and wisdom of Shri Ram cannot be described even by millions of Sheshas, the thousand-hooded King of Serpents. With a single arrow, Shri Ram could dry up hundreds of oceans. Yet, being the supreme upholder of righteousness, He chose to seek counsel from your brother.
 
-### चौपाई ५७·२ · Chaupai 57·2
+### चौपाई ५६·२ · Chaupai 56·2
 
 तासु बचन सुनि सागर पाहीं। मागत पंथ कृपा मन माहीं॥  
 सुनत बचन बिहसा दससीसा। जौं असि मति सहाय कृत कीसा॥2॥  
@@ -4360,7 +4356,7 @@ The divine valour, strength, and wisdom of Shri Ram cannot be described even by 
 
 Acting on his (Vibhishan's) advice, Shri Ram went to the ocean and, with a heart overflowing with compassion, is now imploring the presiding deity of the sea to grant an easy passage across. Hearing these words from Shuk, the ten-headed Ravan burst into loud laughter and said, "No wonder that with such wisdom, He (Shri Ram) has chosen monkeys as His allies.
 
-### चौपाई ५७·३ · Chaupai 57·3
+### चौपाई ५६·३ · Chaupai 56·3
 
 सहज भीरु कर बचन दृढ़ाई। सागर सन ठानी मचलाई॥  
 मूढ़ मृषा का करसि बड़ाई। रिपु बल बुद्धि थाह मैं पाई॥3॥  
@@ -4373,7 +4369,7 @@ Acting on his (Vibhishan's) advice, Shri Ram went to the ocean and, with a heart
 
 Trusting the words of one fearful by nature (Vibhishan), He (Shri Ram) keeps pleading with the ocean for passage like a mere child. O' Fool, why do you speak such false praises of the enemy? I have now gauged their strength and intellect.
 
-### चौपाई ५७·४ · Chaupai 57·4
+### चौपाई ५६·४ · Chaupai 56·4
 
 सचिव सभीत बिभीषन जाकें। बिजय बिभूति कहाँ जग ताकें॥  
 सुनि खल बचन दूत रिस बाढ़ी। समय बिचारि पत्रिका काढ़ी॥4॥  
@@ -4386,7 +4382,7 @@ Trusting the words of one fearful by nature (Vibhishan), He (Shri Ram) keeps ple
 
 How can victory or glory ever favour one whose Minister is as cowardly as Vibhishan?" Hearing these words from the wretched Ravan, the spy's anger flared, and seizing the right moment, he drew out the letter from Shri Lakshman.
 
-### चौपाई ५७·५ · Chaupai 57·5
+### चौपाई ५६·५ · Chaupai 56·5
 
 रामानुज दीन्हीं यह पाती। नाथ बचाइ जुड़ावहु छाती॥  
 बिहसि बाम कर लीन्हीं रावन। सचिव बोलि सठ लाग बचावन॥5॥  
@@ -4399,7 +4395,7 @@ How can victory or glory ever favour one whose Minister is as cowardly as Vibhis
 
 He said, "Shri Ram's younger brother has sent this letter for you, my lord. Please have it read out aloud and soothe your heart." Ravan took the letter in his left hand, called for his Minister, and then the fool asked him to read it out.
 
-### दोहा ५७क · Doha 57क
+### दोहा ५६क · Doha 56क
 
 बातन्ह मनहि रिझाइ सठ जनि घालसि कुल खीस।  
 राम बिरोध न उबरसि सरन बिष्नु अज ईस॥56क॥  
@@ -4412,11 +4408,7 @@ He said, "Shri Ram's younger brother has sent this letter for you, my lord. Plea
 
 The letter mentioned, "O' Fool, do not indulge your heart with flattering words and bring your race to utter ruin. By harboring hostility towards Shri Ram, you won't be spared even if you seek refuge from Lord Vishnu, Lord Brahma, or Lord Shiv.
 
----
-
-## स्तवक ५८ · Stanza 58 — Spy advises Ravan
-
-### दोहा ५८ख · Doha 58ख
+### दोहा ५६ख · Doha 56ख
 
 की तजि मान अनुज इव प्रभु पद पंकज भृंग।  
 होहि कि राम सरानल खल कुल सहित पतंग॥56ख॥  
@@ -4431,9 +4423,9 @@ Either abandon your pride as your younger brother Vibhishan did and take refuge 
 
 ---
 
-## स्तवक ५९ · Stanza 59 — Ram's wrath and the sea's plea
+## स्तवक ५७ · Stanza 57 — Ram's wrath and the sea's plea
 
-### चौपाई ५९·१ · Chaupai 59·1
+### चौपाई ५७·१ · Chaupai 57·1
 
 सुनत सभय मन मुख मुसुकाई। कहत दसानन सबहि सुनाई॥  
 भूमि परा कर गहत अकासा। लघु तापस कर बाग बिलासा॥1॥  
@@ -4446,7 +4438,7 @@ Either abandon your pride as your younger brother Vibhishan did and take refuge 
 
 Ravan felt fear stir in his heart upon hearing Shri Lakshman's words, yet he masked it with a smile and spoke loudly for all to hear, "This young hermit brags with such boldness, like one lying upon the ground attempting to grasp the sky with his hands."
 
-### चौपाई ५९·२ · Chaupai 59·2
+### चौपाई ५७·२ · Chaupai 57·2
 
 कह सुक नाथ सत्य सब बानी। समुझहु छाड़ि प्रकृति अभिमानी॥  
 सुनहु बचन मम परिहरि क्रोधा। नाथ राम सन तजहु बिरोधा॥2॥  
@@ -4459,7 +4451,7 @@ Ravan felt fear stir in his heart upon hearing Shri Lakshman's words, yet he mas
 
 Shuk said, "My lord, please believe that everything I have spoken and read to you is true. Cast aside your pride and anger, and listen to my counsel. O' Lord, abandon your enmity towards Shri Ram.
 
-### चौपाई ५९·३ · Chaupai 59·3
+### चौपाई ५७·३ · Chaupai 57·3
 
 अति कोमल रघुबीर सुभाऊ। जद्यपि अखिल लोक कर राऊ॥  
 मिलत कृपा तुम्ह पर प्रभु करिही। उर अपराध न एकउ धरिही॥3॥  
@@ -4472,7 +4464,7 @@ Shuk said, "My lord, please believe that everything I have spoken and read to yo
 
 Shri Raghuveer is compassionate by nature; though He is the Lord of the entire Universe, the moment you approach Him, He will shower His boundless grace upon you and hold none of your offences in His heart.
 
-### चौपाई ५९·४ · Chaupai 59·4
+### चौपाई ५७·४ · Chaupai 57·4
 
 जनकसुता रघुनाथहि दीजे। एतना कहा मोर प्रभु कीजे॥  
 जब तेहिं कहा देन बैदेही। चरन प्रहार कीन्ह सठ तेही॥4॥  
@@ -4485,7 +4477,7 @@ Shri Raghuveer is compassionate by nature; though He is the Lord of the entire U
 
 Return King Janak's daughter to Shri Raghunath, my lord, I beseech you to do at least this one thing on my request." The moment Shuk urged Ravan to return Videhi ji, the vile struck him with a kick.
 
-### चौपाई ५९·५ · Chaupai 59·5
+### चौपाई ५७·५ · Chaupai 57·5
 
 नाइ चरन सिरु चला सो तहाँ। कृपासिंधु रघुनायक जहाँ॥  
 करि प्रनामु निज कथा सुनाई। राम कृपाँ आपनि गति पाई॥5॥  
@@ -4498,7 +4490,7 @@ Return King Janak's daughter to Shri Raghunath, my lord, I beseech you to do at 
 
 After bowing his head at Ravan's feet, Shuk departed to seek refuge in Shri Raghunath, the ocean of mercy. Bowing humbly before the Lord, he narrated the story of his own life, and by the boundless grace of Shri Ram, Shuk regained his original form (as a Sage).
 
-### चौपाई ५९·६ · Chaupai 59·6
+### चौपाई ५७·६ · Chaupai 57·6
 
 रिषि अगस्ति कीं साप भवानी। राछस भयउ रहा मुनि ग्यानी॥  
 बंदि राम पद बारहिं बारा। मुनि निज आश्रम कहुँ पगु धारा॥6॥  
@@ -4511,7 +4503,7 @@ After bowing his head at Ravan's feet, Shuk departed to seek refuge in Shri Ragh
 
 Lord Shiv said to Parvati ji, "O' Bhawani, Shuk was once a wise Sage who, due to a curse from Sage Agastya, had taken the form of a demon." After bowing repeatedly at the feet of Lord Ram, the Sage returned to his hermitage.
 
-### दोहा ५९ · Doha 59
+### दोहा ५७ · Doha 57
 
 बिनय न मानत जलधि जड़ गए तीनि दिन बीति।  
 बोले राम सकोप तब भय बिनु होइ न प्रीति॥57॥  
@@ -4526,9 +4518,9 @@ Three days passed, yet the obstinate ocean remained unmoved by Shri Ram's humble
 
 ---
 
-## स्तवक ६० · Stanza 60 — Ram's wrath and the sea's plea
+## स्तवक ५८ · Stanza 58 — Ram's wrath and the sea's plea
 
-### चौपाई ६०·१ · Chaupai 60·1
+### चौपाई ५८·१ · Chaupai 58·1
 
 लछिमन बान सरासन आनू। सोषौं बारिधि बिसिख कृसानु॥  
 सठ सन बिनय कुटिल सन प्रीति। सहज कृपन सन सुंदर नीति॥1॥  
@@ -4541,7 +4533,7 @@ Three days passed, yet the obstinate ocean remained unmoved by Shri Ram's humble
 
 Lakshman, fetch my bow and arrow; I will dry up the ocean with my fiery arrow. Pleading with a fool, showing affection to a cunning individual, offering counsel to someone miserly by nature,.
 
-### चौपाई ६०·२ · Chaupai 60·2
+### चौपाई ५८·२ · Chaupai 58·2
 
 ममता रत सन ग्यान कहानी। अति लोभी सन बिरति बखानी॥  
 क्रोधिहि सम कामिहि हरिकथा। ऊसर बीज बएँ फल जथा॥2॥  
@@ -4554,7 +4546,7 @@ Lakshman, fetch my bow and arrow; I will dry up the ocean with my fiery arrow. P
 
 speaking wisdom to one absorbed in worldly attachments, preaching detachment to an excessively greedy person, advising calmness to a hot-tempered person, or recounting the exploits of Lord Hari to a lecherous person, are all as futile as sowing seed on barren land."
 
-### चौपाई ६०·३ · Chaupai 60·3
+### चौपाई ५८·३ · Chaupai 58·3
 
 अस कहि रघुपति चाप चढ़ावा। यह मत लछिमन के मन भावा॥  
 संधानेउ प्रभु बिसिख कराला। उठी उदधि उर अंतर ज्वाला॥3॥  
@@ -4567,7 +4559,7 @@ speaking wisdom to one absorbed in worldly attachments, preaching detachment to 
 
 Saying this, Shri Raghupati strung His bow, a sight that greatly pleased Lakshman's heart. The Lord then placed a fierce, fiery arrow upon the string, and at once, flames blazed forth within the very depths of the ocean's heart.
 
-### चौपाई ६०·४ · Chaupai 60·4
+### चौपाई ५८·४ · Chaupai 58·4
 
 मकर उरग झष गन अकुलाने। जरत जंतु जलनिधि जब जाने॥  
 कनक थार भरि मनि गन नाना। बिप्र रूप आयउ तजि माना॥4॥  
@@ -4580,7 +4572,7 @@ Saying this, Shri Raghupati strung His bow, a sight that greatly pleased Lakshma
 
 The hosts of alligators, serpents, and fish grew frantic with distress. Seeing the creatures being scorched by the flames, the ocean cast aside its pride and, taking the form of a Brahmin, approached Shri Ram, carrying a golden tray adorned with precious jewels and gems.
 
-### दोहा ६० · Doha 60
+### दोहा ५८ · Doha 58
 
 काटेहिं पइ कदरी फरइ कोटि जतन कोउ सींच।  
 बिनय न मान खगेस सुनु डाटेहिं पइ नव नीच॥58॥  
@@ -4595,9 +4587,9 @@ Kak Bhashundi ji said, "Listen, O' Garud ji! Even after countless efforts to wat
 
 ---
 
-## स्तवक ६१ · Stanza 61 — Ram's wrath and the sea's plea
+## स्तवक ५९ · Stanza 59 — Ram's wrath and the sea's plea
 
-### चौपाई ६१·१ · Chaupai 61·1
+### चौपाई ५९·१ · Chaupai 59·1
 
 सभय सिंधु गहि पद प्रभु केरे। छमहु नाथ सब अवगुन मेरे॥।  
 गगन समीर अनल जल धरनी। इन्ह कइ नाथ सहज जड़ करनी॥1॥  
@@ -4610,7 +4602,7 @@ Kak Bhashundi ji said, "Listen, O' Garud ji! Even after countless efforts to wat
 
 The presiding deity of the ocean grew fearful and, clasping the Lord's feet, said, "O' Lord, please forgive my shortcomings. The sky, wind, fire, water, and Earth are all bound by their inherent immovable nature and cannot act contrary to it.
 
-### चौपाई ६१·२ · Chaupai 61·2
+### चौपाई ५९·२ · Chaupai 59·2
 
 तव प्रेरित मायाँ उपजाए। सृष्टि हेतु सब ग्रंथनि गाए॥  
 प्रभु आयसु जेहि कहँ जस अहई। सो तेहि भाँति रहें सुख लहई॥2॥  
@@ -4623,7 +4615,7 @@ The presiding deity of the ocean grew fearful and, clasping the Lord's feet, sai
 
 By Your divine will, Maya (the Lord's illusory power) manifests all of them for the purpose of creation, as declared in all the Scriptures. Each carries out its appointed task joyfully, in the manner ordained by You,.
 
-### चौपाई ६१·३ · Chaupai 61·3
+### चौपाई ५९·३ · Chaupai 59·3
 
 प्रभु भल कीन्ह मोहि सिख दीन्हीं। मरजादा पुनि तुम्हरी कीन्हीं॥  
 ढोल गवाँर सूद्र पसु नारी। सकल ताड़ना के अधिकारी॥3॥  
@@ -4636,7 +4628,7 @@ By Your divine will, Maya (the Lord's illusory power) manifests all of them for 
 
 O' Lord, You have done right in reprimanding me, yet the nature of both the animate and the inanimate has been ordained by You alone. Kettledrums, uncultured persons, shudras (working class), livestock, and women, all are deserving of care and guidance.
 
-### चौपाई ६१·४ · Chaupai 61·4
+### चौपाई ५९·४ · Chaupai 59·4
 
 प्रभु प्रताप मैं जाब सुखाई। उतरिहि कटकु न मोरि बड़ाई॥  
 प्रभु अग्या अपेल श्रुति गाई। करौं सो बेगि जो तुम्हहि सोहाई॥4॥  
@@ -4649,7 +4641,7 @@ O' Lord, You have done right in reprimanding me, yet the nature of both the anim
 
 By the Lord's divine power and glory, I shall dry up, and the army will cross over; yet there will be no credit or praise for me in this. Still, as the Vedas proclaim that the Lord's command can never be disobeyed, I shall at once do whatever pleases You."
 
-### दोहा ६१ · Doha 61
+### दोहा ५९ · Doha 59
 
 सुनत बिनीत बचन अति कह कृपाल मुसुकाइ।  
 जेहि बिधि उतरै कपि कटकु तात सो कहहु उपाइ॥59॥  
@@ -4664,9 +4656,9 @@ Upon hearing the sincere request of the ocean's presiding deity, the gracious Lo
 
 ---
 
-## स्तवक ६२ · Stanza 62 — Ram's wrath and the sea's plea
+## स्तवक ६० · Stanza 60 — Ram's wrath and the sea's plea
 
-### चौपाई ६२·१ · Chaupai 62·1
+### चौपाई ६०·१ · Chaupai 60·1
 
 नाथ नील नल कपि द्वौ भाई। लरिकाईं रिषि आसिष पाई॥  
 तिन्ह कें परस किएँ गिरि भारे। तरिहहिं जलधि प्रताप तुम्हारे॥1॥  
@@ -4679,7 +4671,7 @@ Upon hearing the sincere request of the ocean's presiding deity, the gracious Lo
 
 The Ocean replied, "O' Lord, within Your army, there are two monkey brothers named Nal and Neel. In their childhood, a Sage blessed them with a boon that their mere touch could make even heavy mountains by Your grace, float in the Ocean water.
 
-### चौपाई ६२·२ · Chaupai 62·2
+### चौपाई ६०·२ · Chaupai 60·2
 
 मैं पुनि उर धरि प्रभु प्रभुताई। करिहउँ बल अनुमान सहाई॥  
 एहि बिधि नाथ पयोधि बँधाइअ। जेहिं यह सुजसु लोक तिहुँ गाइअ॥2॥  
@@ -4692,7 +4684,7 @@ The Ocean replied, "O' Lord, within Your army, there are two monkey brothers nam
 
 By invoking Your divine glory within my heart, I too shall assist in this endeavour to the best of my ability. O' Lord, let the bridge be built across the ocean in this way, so that Your glorious fame may resound throughout the three Realms of the Cosmos.
 
-### चौपाई ६२·३ · Chaupai 62·3
+### चौपाई ६०·३ · Chaupai 60·3
 
 एहि सर मम उत्तर तट बासी। हतहु नाथ खल नर अघ रासी॥  
 सुनि कृपाल सागर मन पीरा। तुरतहिं हरी राम रनधीरा॥3॥  
@@ -4705,7 +4697,7 @@ By invoking Your divine glory within my heart, I too shall assist in this endeav
 
 Let the arrow that You have strung on Your bow be released upon my northern coast to vanquish the vile inhabitants, repositories of sin." When the compassionate Lord Shri Ram, who is steadfast in battle, heard this, He at once eased the anguish in the Ocean's heart.
 
-### चौपाई ६२·४ · Chaupai 62·4
+### चौपाई ६०·४ · Chaupai 60·4
 
 देखि राम बल पौरुष भारी। हरषि पयोनिधि भयउ सुखारी॥  
 सकल चरित कहि प्रभुहि सुनावा। चरन बंदि पाथोधि सिधावा॥4॥  
@@ -4733,7 +4725,7 @@ Upon witnessing the extraordinary strength and valour of Shri Ram, the ocean rej
 
 The Ocean returned to his abode, for his counsel pleased Shri Raghupati. This divine episode, which removes the impurities of the Kali Age, has been sung by the devotee of the Lord, Sage Tulsidas, according to his understanding. The virtues of Shri Raghupati are the very abode of bliss, the destroyers of doubt, and the dispellers of grief. O' Foolish mind, abandon all other worldly hopes and dependencies, and ceaselessly sing and listen to His sacred glories.
 
-### दोहा ६२ · Doha 62
+### दोहा ६० · Doha 60
 
 सकल सुमंगल दायक रघुनायक गुन गान।  
 सादर सुनहिं ते तरहिं भव सिंधु बिना जलजान॥60॥  

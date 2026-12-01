@@ -833,6 +833,9 @@ approved as a completed app feature.
   or required native QA remains PENDING and the PR stays draft. Do not call the
   feature finished because its prototype routes work or its automated tests pass.
 
+### 11.19 A verse label agrees with the verse's own number
+When a verse's last line closes with a number (`॥21॥`, `॥39क॥`), its `labelHi`/`labelEn` must carry that number: a chaupāī `G·k` ends `॥k॥` and sits in the group of the dohā/sorṭhā it closes on (Gita Press convention: chaupāīs before dohā 21 are `21·1…21·n`); every other label carries the closing number itself. Derive labels from the text, never from a running counter — a sorṭhā, a क/ख pair or a merged group silently shifts every later label (Sundarkand shipped `दोहा · २०` over `॥21॥` and ended at `दोहा · ६२` of a 60-dohā kāṇḍa). Fix labels and `stanza`/`numInSection` only; verse `id`s stay stable because favourites, progress and share links key on them. Gate: `contentCorrectness.test.ts` §13a scans every content JSON.
+
 
 ---
 

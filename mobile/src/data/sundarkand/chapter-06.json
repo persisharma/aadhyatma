@@ -34,7 +34,7 @@
       "labelEn": "Chaupai 11·2",
       "lines": [
         "सपनें बानर लंका जारी। जातुधान सेना सब मारी॥",
-        "खर आरूढ़ नगन दससीसा। मुंडित सिर खंडित भुज बीसा॥2॥|"
+        "खर आरूढ़ नगन दससीसा। मुंडित सिर खंडित भुज बीसा॥2॥"
       ],
       "meaningHi": "स्वप्न (मैंने देखा कि) एक बंदर ने लंका जला दी। राक्षसों की सारी सेना मार डाली गई। रावण नंगा है और गदहे पर सवार है। उसके सिर मुँडे हुए हैं, बीसों भुजाएँ कटी हुई हैं",
       "meaningEn": "In my dream, I saw a mighty monkey setting Lanka ablaze, reducing it to ashes, and all the demon armies slain. I saw Ravan riding a donkey, naked, with his ten heads shaved and his twenty arms severed.",
@@ -154,7 +154,7 @@
       "labelEn": "Chaupai 12·3",
       "lines": [
         "सुनत बचन पद गहि समुझाएसि। प्रभु प्रताप बल सुजसु सुनाएसि॥",
-        "निसि न अनल मिल सुनु सुकुमारी। अस कहि सो निज भवन सिधारी।3॥"
+        "निसि न अनल मिल सुनु सुकुमारी। अस कहि सो निज भवन सिधारी॥3॥"
       ],
       "meaningHi": "सीताजी के वचन सुनकर त्रिजटा ने चरण पकड़कर उन्हें समझाया और प्रभु का प्रताप, बल और सुयश सुनाया। (उसने कहा-) हे सुकुमारी! सुनो रात्रि के समय आग नहीं मिलेगी। ऐसा कहकर वह अपने घर चली गई",
       "meaningEn": "Hearing Sita ji's words, Trijata fell at Her feet and comforted Her in many ways, reminding Her of the glory, strength, and wondrous deeds of Shri Ram. Trijata said, \"Listen, O' Gentle Lady, I cannot find fire at night.\" Saying this, Trijata took Her leave and returned to her home.",
@@ -247,11 +247,11 @@
     {
       "id": "chaupai-12-7",
       "section": "chaupai",
-      "stanza": 12,
-      "numInSection": 7,
+      "stanza": 13,
+      "numInSection": 1,
       "subSuffix": null,
-      "labelHi": "चौपाई १२·७",
-      "labelEn": "Chaupai 12·7",
+      "labelHi": "चौपाई १३·१",
+      "labelEn": "Chaupai 13·1",
       "lines": [
         "तब देखी मुद्रिका मनोहर। राम नाम अंकित अति सुंदर॥",
         "चकित चितव मुदरी पहिचानी। हरष बिषाद हृदयँ अकुलानी॥1॥"
@@ -267,11 +267,11 @@
     {
       "id": "chaupai-12-8",
       "section": "chaupai",
-      "stanza": 12,
-      "numInSection": 8,
+      "stanza": 13,
+      "numInSection": 2,
       "subSuffix": null,
-      "labelHi": "चौपाई १२·८",
-      "labelEn": "Chaupai 12·8",
+      "labelHi": "चौपाई १३·२",
+      "labelEn": "Chaupai 13·2",
       "lines": [
         "जीति को सकइ अजय रघुराई। माया तें असि रचि नहिं जाई॥",
         "सीता मन बिचार कर नाना। मधुर बचन बोलेउ हनुमाना॥2॥"
@@ -287,11 +287,11 @@
     {
       "id": "chaupai-12-9",
       "section": "chaupai",
-      "stanza": 12,
-      "numInSection": 9,
+      "stanza": 13,
+      "numInSection": 3,
       "subSuffix": null,
-      "labelHi": "चौपाई १२·९",
-      "labelEn": "Chaupai 12·9",
+      "labelHi": "चौपाई १३·३",
+      "labelEn": "Chaupai 13·3",
       "lines": [
         "रामचंद्र गुन बरनैं लागा। सुनतहिं सीता कर दुख भागा॥",
         "लागीं सुनैं श्रवन मन लाई। आदिहु तें सब कथा सुनाई॥3॥"
@@ -307,14 +307,14 @@
     {
       "id": "chaupai-12-10",
       "section": "chaupai",
-      "stanza": 12,
-      "numInSection": 10,
+      "stanza": 13,
+      "numInSection": 4,
       "subSuffix": null,
-      "labelHi": "चौपाई १२·१०",
-      "labelEn": "Chaupai 12·10",
+      "labelHi": "चौपाई १३·४",
+      "labelEn": "Chaupai 13·4",
       "lines": [
         "श्रवनामृत जेहिं कथा सुहाई। कही सो प्रगट होति किन भाई॥",
-        "तब हनुमंत निकट चलि गयऊ। फिरि बैठीं मन बिसमय भयऊ ॥4॥"
+        "तब हनुमंत निकट चलि गयऊ। फिरि बैठीं मन बिसमय भयऊ॥4॥"
       ],
       "meaningHi": "-(सीताजी बोलीं-) जिसने कानों के लिए अमृत रूप यह सुंदर कथा कही, वह हे भाई! प्रकट क्यों नहीं होता? तब हनुमान्जी पास चले गए। उन्हें देखकर सीताजी फिरकर (मुख फेरकर) बैठ गईं? उनके मन में आश्चर्य हुआ",
       "meaningEn": "Sita ji said, \"O' Brother, you who have recited the nectar-like, beautiful tale of Shri Ram, why do you not appear before me?\" Then Hanuman ji came forward. Seeing him, Sita ji was astonished and turned Her back toward him.",
@@ -327,11 +327,11 @@
     {
       "id": "chaupai-12-11",
       "section": "chaupai",
-      "stanza": 12,
-      "numInSection": 11,
+      "stanza": 13,
+      "numInSection": 5,
       "subSuffix": null,
-      "labelHi": "चौपाई १२·११",
-      "labelEn": "Chaupai 12·11",
+      "labelHi": "चौपाई १३·५",
+      "labelEn": "Chaupai 13·5",
       "lines": [
         "राम दूत मैं मातु जानकी। सत्य सपथ करुनानिधान की॥",
         "यह मुद्रिका मातु मैं आनी। दीन्हि राम तुम्ह कहँ सहिदानी॥5॥"
@@ -347,11 +347,11 @@
     {
       "id": "chaupai-12-12",
       "section": "chaupai",
-      "stanza": 12,
-      "numInSection": 12,
+      "stanza": 13,
+      "numInSection": 6,
       "subSuffix": null,
-      "labelHi": "चौपाई १२·१२",
-      "labelEn": "Chaupai 12·12",
+      "labelHi": "चौपाई १३·६",
+      "labelEn": "Chaupai 13·6",
       "lines": [
         "नर बानरहि संग कहु कैसें। कही कथा भइ संगति जैसें॥6॥"
       ],
@@ -365,11 +365,11 @@
     {
       "id": "doha-12",
       "section": "doha",
-      "stanza": 12,
-      "numInSection": 12,
+      "stanza": 13,
+      "numInSection": 13,
       "subSuffix": null,
-      "labelHi": "दोहा · १२",
-      "labelEn": "Doha · 12",
+      "labelHi": "दोहा · १३",
+      "labelEn": "Doha · 13",
       "lines": [
         "कपि के बचन सप्रेम सुनि उपजा मन बिस्वास",
         "जाना मन क्रम बचन यह कृपासिंधु कर दास॥13॥"
