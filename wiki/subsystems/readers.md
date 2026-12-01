@@ -360,6 +360,16 @@ bookmarks, read-aloud source data and verse IDs remain unchanged. `DevotionalVer
 keeps charan rows at compact/large text sizes, allowing each row to wrap and the
 paper to grow; no layout event or timeout merges rows into a flowing paragraph.
 
+**All Granth, December 2026.** Sundarkand's page did not pass its label, so
+`चौपाई २१·५` sat over a verse ending `॥5॥`; it now does, and the Mānas/Vālmīki
+re-exports inherit it. `granthVerseParity.test.ts` (in `test:data`) walks every
+verse of every active Granth through the label its page passes and fails on a
+repeated number, a number in the romanization or at the end of a meaning, or a
+`भावार्थ:-` hyphen; a new Granth without a `READERS` row fails it.
+`granthVerseNumberOnce.test.tsx` renders the Gita and Mānas pages in four
+languages. Vālmīki's leading `—`/`–` is the Gita Press continuation mark (a
+sentence carried over from the previous verse) and is deliberately kept.
+
 B1 Satyanarayan Aarti (17 Nov 2026) appends index 22 with nine pages from the complete dated 1930 edition. Puja instructions and ref now select this aarti; previous positions are preserved. Existing Vishnu artwork is reused. Source variants and native-pending acceptance: `docs/evaluations/b1-satyanarayan-aarti/review.md`.
 
 
