@@ -39,3 +39,38 @@ test.each([
 ])('leaves nonmatching/unlabelled scripture intact', (lines, label) => {
   expect(verseLinesForDisplay(lines as string[], label as string | undefined)).toBe(lines);
 });
+
+test.each([
+  [['बालि।', 'बधे सकल अतुलित बलसाली॥5॥'], 'चौपाई २१·५', ['बालि।', 'बधे सकल अतुलित बलसाली॥']],
+  [['कोसलाधीस॥39क॥'], 'दोहा ३९क', ['कोसलाधीस॥']],
+  [['तात॥39ख॥'], 'दोहा ३९ख', ['तात॥']],
+])('a Mānas label supplies its grouped or sub-numbered closing number: %s', (lines, label, expected) => {
+  expect(verseLinesForDisplay(lines, label)).toEqual(expected);
+});
+
+test.each([
+  [['कोसलाधीस॥39क॥'], 'दोहा ३९ख'],
+  [['कोसलाधीस॥39क॥'], 'दोहा ३९'],
+  [['तात॥39॥'], 'दोहा ३९क'],
+  [['बलसाली॥5॥'], 'चौपाई २१·४'],
+])('a different sub-number or chaupāī leaves the text intact: %s', (lines, label) => {
+  expect(verseLinesForDisplay(lines, label)).toBe(lines);
+});
+
+test('every numbered Sundarkand verse shows its number only in the pill, in all four languages', () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { getSundarkandChapter, sundarkandChaptersManifest } = require('@/data/sundarkand') as typeof import('@/data/sundarkand');
+  let numbered = 0;
+  for (const { chapter } of sundarkandChaptersManifest) {
+    for (const v of getSundarkandChapter(chapter).verses) {
+      if (!/[0-9०-९][कख]?॥\s*$/u.test(v.lines[v.lines.length - 1])) continue;
+      numbered++;
+      for (const lang of ['hi', 'en', 'gu', 'kn'] as Lang[]) {
+        const shown = verseLinesByLang(lang, v.lines, v.linesEn, v.labelHi);
+        expect(shown).toHaveLength(v.lines.length);
+        expect([v.id, shown.join(' ')]).toEqual([v.id, expect.not.stringMatching(/[0-9०-९૦-૯೦-೯]/u)]);
+      }
+    }
+  }
+  expect(numbered).toBeGreaterThan(330);
+});

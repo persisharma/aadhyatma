@@ -1652,3 +1652,6 @@ The read cards open `Main.dc.html`'s 5-step guide ("Step N of 5"); #739 had buil
 
 ## [2026-11-28] ingest | Daan Learn guide: no footer — tappable segments + swipe
 The footer (दान-द्वार + Previous/Next) covered too much screen. The progress segments are now the step tabs (44pt targets), the five steps are swipeable pages, and the दान-द्वार door is a compact header pill on every step. design.md §73 updated.
+
+## [2026-12-01] ingest | Sundarkand labels follow the verse's own ॥N॥ (Gita Press 1–60)
+From the sortha at 12 the data merged chaupāī group 13 into "12·7–12·12", so every later label lagged the text by one (`दोहा · २०` over `॥21॥`), the क/ख pairs at 49 and 56 were split into two numbers, and the kāṇḍa ended at "दोहा · ६२". Labels, `stanza` and `numInSection` were re-derived from each verse's closing number; ids are unchanged so favourites/progress/share links survive. Reader-background bounds in `backgrounds.ts` are now dohā numbers (lankadahan plate through dohā 19), keeping every verse's plate identical. Seven `॥N॥` punctuation typos fixed; `Sundarkand/sundarkand-hi-en.md` headings regenerated from the data. New RULEBOOK §11.19 + `contentCorrectness.test.ts` §13a scan every content JSON for label-vs-॥N॥ disagreement (only Sundarkand failed).
