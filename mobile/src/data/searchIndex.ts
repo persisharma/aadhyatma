@@ -362,6 +362,7 @@ function sectionEntry(entry: LibraryEntry): SearchSectionEntry {
     entry.nameEn,
     entry.sub,
     entry.thumb,
+    ...(entry.searchAliases ?? []),
     ...purposeFields,
   ];
   const fieldsNorm = fields.map(normalize);

@@ -51,6 +51,33 @@ appId: com.prashantsharma.vedansh
     visible: "Krishna Stuti"
     timeout: 15000
 
+# Gopal Stotram is a separate flat Krishna hymn with its own reader entry.
+- tapOn: "Back to home"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "Gopal Stotram\\..*Tap to open\\."
+    direction: DOWN
+    visibilityPercentage: 60
+    timeout: 15000
+- tapOn: "Gopal Stotram\\..*Tap to open\\."
+- extendedWaitUntil:
+    visible: "Gopal Stotram"
+    timeout: 15000
+- assertVisible:
+    id: "lang-toggle-en"
+- takeScreenshot: gopal-stotram-reader-en
+- tapOn:
+    id: "lang-toggle-hi"
+- extendedWaitUntil:
+    visible: "गोपाल स्तोत्रम्"
+    timeout: 15000
+- assertVisible: "नवीननीरदश्यामं नीलेन्दीवरलोचनम्।"
+- tapOn: "Back to home"
+- extendedWaitUntil:
+    visible: "Gopal Stotram\\..*Tap to open\\."
+    timeout: 15000
+
 # ── Cleanup ──
 - stopApp:
     appId: com.prashantsharma.vedansh

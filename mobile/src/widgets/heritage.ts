@@ -7,6 +7,7 @@ export type WidgetHeritageSubject = typeof WIDGET_HERITAGE_SUBJECTS[number];
 // Only named, reviewed illustrations are eligible. Other sources keep a neutral
 // scripture vignette, never a generic Krishna image behind an unrelated prayer.
 const sources: Readonly<Record<string, WidgetHeritageSubject>> = {
+  'gopala-stotram': 'krishna',
   'bhagavad-gita': 'krishna', 'krishna-stotram': 'krishna', 'krishna-chalisa': 'krishna', 'aarti-kunj-bihari': 'krishna', madhurashtakam: 'krishna', achyutashtakam: 'krishna', 'krishna-stuti': 'krishna', 'hare-krishna-mahamantra': 'krishna', 'krishna-beej-mantra': 'krishna',
   'vishnu-sahasranama': 'vishnu', 'vishnu-chalisa': 'vishnu', 'om-jai-jagdish': 'vishnu', 'narayana-suktam': 'vishnu', 'purusha-suktam': 'vishnu', 'om-namo-narayanaya': 'vishnu', 'om-namo-bhagavate-vasudevaya': 'vishnu',
   'shiva-strotam': 'shiva', 'mahamrityunjaya-mantra': 'shiva', 'rudra-mantra': 'shiva', 'shiv-chalisa': 'shiva', 'om-jai-shiv-omkara': 'shiva', rudrashtakam: 'shiva', 'shiva-kavacham': 'shiva',
