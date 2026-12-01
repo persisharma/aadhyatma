@@ -3519,6 +3519,10 @@ exactly matches the visible source/verse label (ASCII, Devanagari, Gujarati and
 Kannada digits); it retains the closing danda, all words and original source data.
 Unlabelled or nonmatching numbers remain. `verseLinesByLang` accepts an optional
 reference label and applies this display policy before regional re-scripting.
+The Sundarkand reader (and the Valmiki page that re-exports it) passes its pill
+label too, so a Mānas verse shows its number once, in the pill: a chaupāī pill
+`चौपाई २१·५` supplies the text's `॥5॥`, and a sub-numbered dohā pill `दोहा ३९क`
+supplies `॥39क॥` (the क/ख suffix must match; `३९क` never strips `॥39ख॥`).
 
 `DevotionalVerseBody` always draws explicit charan rows, even when a row wraps;
 the paper grows rather than joining the following charan onto the preceding row.
