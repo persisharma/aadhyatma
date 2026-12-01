@@ -1013,6 +1013,12 @@ for (let ch = 1; ch <= 16; ch++) {
   for (const [g, nums] of groups) {
     assert.deepEqual(nums, nums.map((_, i) => i + 1), `Sundarkand chaupāī group ${g} is not 1..n: ${nums.join(',')}`);
   }
+  // §11.12: the romanization carries no verse number (the क/ख dohās shipped ".39(ka)").
+  for (let ch = 1; ch <= 16; ch++) {
+    for (const v of readJson(`sundarkand/chapter-${String(ch).padStart(2, '0')}.json`).verses) {
+      for (const line of v.linesEn as string[]) assert.ok(!/[0-9]/.test(line), `Sundarkand ${v.id} romanization has a number: "${line}"`);
+    }
+  }
 }
 
 // ─── 14. Content JSON declares source provenance ────────────────────────────
