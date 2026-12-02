@@ -123,11 +123,34 @@ a{color:inherit}
 .drop{position:absolute;left:var(--x);top:var(--y,55%);width:clamp(30px,6vw,64px);transform:translate(-50%,-50%);animation:fall .8s cubic-bezier(.35,.05,.55,1) both;filter:drop-shadow(0 6px 6px rgba(0,0,0,.45))}
 .drop svg{display:block;width:100%;height:auto}
 .drop.is-eaten{opacity:0;transform:translate(-50%,-30%) scale(.55);transition:opacity 1s ease .3s,transform 1.2s ease .3s}
-.drop-jal{width:clamp(56px,11vw,120px);animation:pour .9s ease-out both;filter:none}
 @keyframes fall{0%{transform:translate(-50%,-520%) rotate(-40deg);opacity:0}20%{opacity:1}78%{transform:translate(-50%,-40%) rotate(8deg)}100%{transform:translate(-50%,-50%) rotate(0)}}
-@keyframes pour{0%{transform:translate(-50%,-50%) scale(.2);opacity:0}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
-.drop-jal .ring{fill:none;stroke:rgba(220,240,255,.8);stroke-width:1.2;transform-origin:50% 56%;animation:ring 1.6s ease-out .2s both}
-@keyframes ring{from{transform:scale(.3);opacity:1}to{transform:scale(1.25);opacity:0}}
+/* water: Codex's painting of the trough filled, cut to its inside (x 154-1422, y 739-806 of 1536x1024 by
+   .context/prototypes/gauseva/build-water.py); it rises from the front lip to the back and stays */
+.water{position:absolute;left:10.026%;top:72.168%;width:82.5521%;height:6.543%;z-index:1;pointer-events:none;
+  -webkit-mask-image:linear-gradient(0deg,#000 45%,transparent 55%);mask-image:linear-gradient(0deg,#000 45%,transparent 55%);
+  -webkit-mask-size:100% 220%;mask-size:100% 220%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0;
+  transition:-webkit-mask-position 2.2s cubic-bezier(.3,.1,.3,1),mask-position 2.2s cubic-bezier(.3,.1,.3,1)}
+.stage.is-full .water{-webkit-mask-position:0 100%;mask-position:0 100%}
+.stage .w-down{opacity:0}
+.stage.is-eating .w-down{opacity:1}
+/* the lota that pours it: a box from the lota down to the water (aspect fixed by the 3:2 canvas), the stream falling from its mouth */
+.pour{position:absolute;left:61.3%;top:47%;width:11%;height:27.2%;z-index:3;pointer-events:none;animation:lota 2.6s ease both}
+.pour .lota{position:relative;z-index:1;display:block;width:100%;height:auto;transform:rotate(-100deg);filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+.pour .stream{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:stream 2.1s linear .3s both}
+.s-body{fill:url(#g-stream);filter:blur(.3px)}
+.s-glint{fill:none;stroke:#fff;stroke-opacity:.9;stroke-width:1.3;stroke-linecap:round;stroke-dasharray:22 6 9 8;animation:flow .5s linear infinite}
+.s-edge{fill:none;stroke:#8fbfdc;stroke-opacity:.55;stroke-width:.9}
+.pour .splash{position:absolute;left:6.3%;bottom:0;width:120%;overflow:visible;transform:translate(-50%,50%)}
+.splash .foam{fill:url(#g-foam);transform-box:fill-box;transform-origin:center;opacity:0;animation:foam .8s ease-out .4s infinite}.splash .foam+.foam{animation-delay:.8s}
+.splash circle{fill:#f2faff;opacity:0;animation:hop .6s ease-out .4s infinite}
+.splash circle:nth-of-type(2n){animation-delay:.55s}.splash circle:nth-of-type(3n){animation-delay:.7s}
+@keyframes foam{from{transform:scale(.3);opacity:1}to{transform:scale(1.5);opacity:0}}
+@keyframes hop{0%{transform:translate(0,4px);opacity:0}25%{opacity:1}100%{transform:translate(var(--dx),-24px);opacity:0}}
+.splash .core{fill:url(#g-foam);opacity:0;animation:core 2.6s ease both}
+@keyframes core{0%,15%{opacity:0}25%,85%{opacity:.85}100%{opacity:0}}
+@keyframes lota{0%{opacity:0;transform:translateY(-25%)}14%,86%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-15%)}}
+@keyframes stream{0%{clip-path:inset(0 0 100% 0)}14%,86%{clip-path:inset(0)}100%{clip-path:inset(100% 0 0 0)}}
+@keyframes flow{to{stroke-dashoffset:-45}}
 .offers{position:relative;z-index:3;display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:-30px auto 0;padding:0 12px}
 .offer{display:inline-flex;align-items:center;gap:10px;min-height:60px;padding:8px 22px 8px 10px;border:0;border-radius:999px;cursor:pointer;
   background:rgba(20,13,34,.92);box-shadow:0 0 0 1px rgba(255,204,107,.38),0 14px 30px rgba(0,0,0,.5);color:var(--ivory);font:600 1rem/1.2 var(--font-ui);
@@ -211,11 +234,22 @@ html[lang="hi"] .cap{font:400 1.2rem/1.75 var(--font-body-hi)}
   /* phone: a taller scene, cropped to the cow, calf and her end of the trough (image x 3.6%-76%) */
   .stage{aspect-ratio:auto;height:92vw}
   .canvas{left:-5vw;right:auto;width:138vw}
-  .drop{width:44px}.drop-jal{width:100px}
+  .drop{width:44px}
+  /* a bigger lota on phones, kept inside the cropped scene (x < 76%); same box shape, same landing height (74.2%) */
+  .pour{left:59.5%;top:39.6%;width:14%;height:34.6%}
+  .s-body{stroke:url(#g-stream);stroke-width:3.4;stroke-linejoin:round}
+  .pour .splash{left:5%;width:190%}
   .offers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:-36px}
   .offer{flex-direction:column;justify-content:center;gap:0;min-height:86px;padding:10px 4px 8px;border-radius:18px;text-align:center}
   .offer svg{width:38px;height:38px}
   .medal{width:60px;height:60px;font-size:1.3rem}
+}
+@media (max-aspect-ratio:13/10){
+  /* portrait screens: cropped to fill the height, the seva painting kept only the girl, so it sits whole under the words */
+  .seva{min-height:0;display:flex;flex-direction:column}
+  .seva::before{display:none}
+  .seva>img{position:relative;order:1;inset:auto;height:auto;aspect-ratio:3/2;
+    -webkit-mask-image:linear-gradient(transparent,#000 14%,#000 90%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 90%,transparent)}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
@@ -229,11 +263,11 @@ html[lang="hi"] .cap{font:400 1.2rem/1.75 var(--font-body-hi)}
   <defs>
     <radialGradient id="g-roti" cx="44%" cy="38%" r="62%"><stop offset="0" stop-color="#f6d999"/><stop offset=".68" stop-color="#dba45c"/><stop offset="1" stop-color="#a2612a"/></radialGradient>
     <linearGradient id="g-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset=".5" stop-color="#d9a03a"/><stop offset="1" stop-color="#8a5614"/></linearGradient>
-    <radialGradient id="g-water" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="rgba(210,236,250,.95)"/><stop offset=".6" stop-color="rgba(120,176,206,.75)"/><stop offset="1" stop-color="rgba(70,120,150,.15)"/></radialGradient>
     <symbol id="i-roti" viewBox="0 0 64 64"><ellipse cx="32" cy="33" rx="27" ry="24" fill="url(#g-roti)"/><g fill="#7a3e14" opacity=".55"><ellipse cx="22" cy="25" rx="3.4" ry="2.2"/><ellipse cx="38" cy="21" rx="2.4" ry="1.6"/><ellipse cx="43" cy="37" rx="3.8" ry="2.4"/><ellipse cx="26" cy="42" rx="2.3" ry="1.5"/><ellipse cx="33" cy="31" rx="1.7" ry="1.1"/><ellipse cx="17" cy="35" rx="1.5" ry="1"/></g><ellipse cx="32" cy="33" rx="27" ry="24" fill="none" stroke="#8a4c1c" stroke-opacity=".4" stroke-width="1.5"/></symbol>
     <symbol id="i-chara" viewBox="0 0 64 64"><g fill="none" stroke-linecap="round" stroke-width="3.4"><path d="M32 54C30 40 22 28 9 21" stroke="#5f8f2f"/><path d="M32 54C31 38 28 22 21 7" stroke="#86b63f"/><path d="M32 54C33 38 36 22 43 7" stroke="#6a9e34"/><path d="M32 54C34 40 42 28 55 21" stroke="#4f7d28"/><path d="M32 54C32 36 32 21 32 5" stroke="#98c64e"/><path d="M32 54C29 45 18 39 7 37" stroke="#3f6e2a"/><path d="M32 54C35 45 46 39 57 37" stroke="#5f8f2f"/></g><path d="M24 47h16" stroke="#c8913f" stroke-width="5.5" stroke-linecap="round"/></symbol>
+    <linearGradient id="g-stream" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef8ff" stop-opacity=".78"/><stop offset=".45" stop-color="#d4eaf8" stop-opacity=".5"/><stop offset="1" stop-color="#c2e0f2" stop-opacity=".38"/></linearGradient>
+    <radialGradient id="g-foam"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".45" stop-color="#f4fbff" stop-opacity=".8"/><stop offset="1" stop-color="#e4f2fb" stop-opacity="0"/></radialGradient>
     <symbol id="i-jal" viewBox="0 0 64 64"><path d="M24 11h16v4c0 2.4 6.4 5.2 9.4 12.4 3.8 9.2-1.4 22.4-17.4 24.6-16-2.2-21.2-15.4-17.4-24.6C17.6 20.2 24 17.4 24 15z" fill="url(#g-brass)"/><path d="M21.5 11h21" stroke="#8a5a16" stroke-width="3.4" stroke-linecap="round"/><path d="M19 35c8.6 3.4 17.4 3.4 26 0" stroke="#fff3c4" stroke-opacity=".5" stroke-width="2" fill="none"/><path d="M44 8c2 3 3 5 0 8-3-3-2-5 0-8z" fill="#bfe3f5"/></symbol>
-    <symbol id="i-pool" viewBox="0 0 120 40"><ellipse cx="60" cy="22" rx="56" ry="15" fill="url(#g-water)"/><ellipse cx="52" cy="18" rx="16" ry="3" fill="rgba(255,255,255,.45)"/></symbol>
   </defs>
 </svg>
 
@@ -280,6 +314,7 @@ html[lang="hi"] .cap{font:400 1.2rem/1.75 var(--font-body-hi)}
       <img class="f-base" src="img/feed-1600.webp" srcset="img/feed-900.webp 900w, img/feed-1600.webp 1536w" sizes="(max-width:1088px) 100vw, 1040px" width="1536" height="1024" loading="lazy" decoding="async"
            alt="गौशाला में पत्थर की नाँद के पास खड़ी गाय और उसका बछड़ा" data-alt-hi="गौशाला में पत्थर की नाँद के पास खड़ी गाय और उसका बछड़ा" data-alt-en="A cow and her calf beside a stone trough in a gaushala">
       <img class="f-eat" src="img/feed-eat-1600.webp" srcset="img/feed-eat-900.webp 900w, img/feed-eat-1600.webp 1536w" sizes="(max-width:1088px) 100vw, 1040px" width="1536" height="1024" loading="lazy" decoding="async" alt="" aria-hidden="true">
+      <div class="water" aria-hidden="true"><img class="w-up" src="img/water-up.webp" width="1268" height="67" alt="" loading="lazy" decoding="async"><img class="w-down" src="img/water-down.webp" width="1268" height="67" alt="" loading="lazy" decoding="async"></div>
       <div class="trough" data-trough></div>
     </div></div>
     <div class="offers" role="group" aria-label="भोग · Offerings">
@@ -456,9 +491,9 @@ html[lang="hi"] .cap{font:400 1.2rem/1.75 var(--font-body-hi)}
     var OFFERS = {
       roti: { cap: { hi: 'गौ माता ने गौ-ग्रास ग्रहण किया।', en: 'She takes the gau-gras.' }, one: { hi: 'रोटी', en: 'roti' } },
       chara: { cap: { hi: 'गौ माता हरा चारा खा रही हैं।', en: 'She eats the green fodder.' }, one: { hi: 'चारा', en: 'fodder' } },
-      jal: { cap: { hi: 'गौ माता ने जल पिया।', en: 'She drinks the water.' }, one: { hi: 'जल', en: 'water' } }
+      jal: { cap: { hi: 'नाँद जल से भर गई, गौ माता जल पी रही हैं।', en: 'The trough is full. She drinks.' }, one: { hi: 'जल', en: 'water' } }
     };
-    var trough = $('[data-trough]'), cap = $('[data-cap]'), tallyEl = $('[data-tally]');
+    var canvas = $('.canvas', stage), trough = $('[data-trough]'), cap = $('[data-cap]'), tallyEl = $('[data-tally]');
     var lastCap = null, eatTimer = 0;
     var HINT = { hi: 'कोई भोग चुनें, गौ माता खाने आएँगी।', en: 'Choose an offering. She will come to eat.' };
 
@@ -483,21 +518,33 @@ html[lang="hi"] .cap{font:400 1.2rem/1.75 var(--font-body-hi)}
     });
 
     var offer = function (kind, btn) {
-      var drop = document.createElement('span');
-      drop.className = 'drop drop-' + kind;
-      drop.style.setProperty('--x', (kind === 'jal' ? 50 : 22 + Math.random() * 56).toFixed(0) + '%');
-      drop.style.setProperty('--y', (kind === 'jal' ? 58 : 40 + Math.random() * 30).toFixed(0) + '%');
-      drop.innerHTML = kind === 'jal'
-        ? '<svg viewBox="0 0 120 40" aria-hidden="true"><use href="#i-pool"/><ellipse class="ring" cx="60" cy="22" rx="40" ry="10"/></svg>'
-        : '<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-' + kind + '"/></svg>';
-      trough.appendChild(drop);
+      var drop = null, jal = kind === 'jal';
+      if (jal) {
+        // A lota pours, the whole trough fills from the front lip to the back rim, and it stays full.
+        setTimeout(function () { stage.classList.add('is-full'); }, reduced ? 0 : 350);
+        var pour = document.createElement('span');
+        pour.className = 'pour';
+        pour.innerHTML = '<svg class="lota" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-jal"/></svg>'
+          + '<svg class="stream" viewBox="0 0 100 165" preserveAspectRatio="none" aria-hidden="true"><path class="s-body" d="M12 53C3.6 67 .6 100 1.2 165h10.2c-.4-60 2.2-88 11.4-109z"/><path class="s-edge" d="M20.6 57C11.6 78 9.6 104 10 160"/><path class="s-glint" d="M12.6 56C5 70 2.2 102 2.6 160"/></svg>'
+          + '<svg class="splash" viewBox="0 0 120 40" aria-hidden="true"><ellipse class="foam" cx="60" cy="26" rx="40" ry="9"/><ellipse class="foam" cx="60" cy="26" rx="40" ry="9"/><ellipse class="core" cx="60" cy="25" rx="15" ry="5"/><circle cx="60" cy="22" r="5.4" style="--dx:-17px"/><circle cx="60" cy="22" r="4.6" style="--dx:15px"/><circle cx="60" cy="20" r="4" style="--dx:-4px"/><circle cx="60" cy="22" r="4.2" style="--dx:25px"/><circle cx="60" cy="21" r="3.6" style="--dx:-27px"/></svg>';
+        canvas.appendChild(pour);
+        setTimeout(function () { pour.remove(); }, reduced ? 1500 : 2700);
+      } else {
+        drop = document.createElement('span');
+        drop.className = 'drop drop-' + kind;
+        drop.style.setProperty('--x', (22 + Math.random() * 56).toFixed(0) + '%');
+        drop.style.setProperty('--y', (40 + Math.random() * 30).toFixed(0) + '%');
+        drop.innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-' + kind + '"/></svg>';
+        trough.appendChild(drop);
+        setTimeout(function () { drop.remove(); }, reduced ? 1500 : 2600);
+      }
       btn.classList.remove('is-given'); void btn.offsetWidth; btn.classList.add('is-given');
       bell(660, 1.5, 0.07);
-      // She bends to eat once it lands, eats it, then lifts her head again.
-      setTimeout(function () { stage.classList.add('is-eating'); drop.classList.add('is-eaten'); }, reduced ? 0 : 750);
-      setTimeout(function () { drop.remove(); }, reduced ? 1500 : 2600);
+      // She bends once it lands (for water, once the trough is nearly full), eats or drinks, then lifts her head again.
+      var bend = reduced ? 0 : (jal ? 1500 : 750);
+      setTimeout(function () { stage.classList.add('is-eating'); if (drop) drop.classList.add('is-eaten'); }, bend);
       clearTimeout(eatTimer);
-      eatTimer = setTimeout(function () { stage.classList.remove('is-eating'); }, reduced ? 2000 : 3400);
+      eatTimer = setTimeout(function () { stage.classList.remove('is-eating'); }, bend + (reduced ? 2000 : 2650));
       lastCap = OFFERS[kind].cap;
       cap.textContent = pick(lastCap);
       cap.classList.remove('is-hint');

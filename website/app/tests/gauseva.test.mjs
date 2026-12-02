@@ -99,6 +99,17 @@ test("every offering button has its icon, its caption in both languages, and its
   }
 });
 
+test("offering water fills the whole trough, which then stays full, with her drinking frame over the water", () => {
+  // The water is cut to the trough's inside (x 154-1422, y 739-806 of the 1536x1024 painting) and rises from the front lip.
+  assert.match(page, /<div class="water" aria-hidden="true"><img class="w-up" src="img\/water-up\.webp"[^>]*><img class="w-down" src="img\/water-down\.webp"[^>]*>/);
+  const css = cssOf(page);
+  assert.match(css, /\.water\{position:absolute;left:10\.026%;top:72\.168%;width:82\.5521%;height:6\.543%/, "water sits exactly on the trough");
+  assert.match(css, /\.stage\.is-full \.water\{[^}]*mask-position:0 100%/, "full trough shows all the water");
+  assert.match(css, /\.stage\.is-eating \.w-down\{opacity:1\}/, "her lowered head shows over the water");
+  assert.match(script, /kind === 'jal'[\s\S]{0,400}stage\.classList\.add\('is-full'\)/, "water fills the trough");
+  assert.doesNotMatch(script, /classList\.remove\('is-full'\)/, "and it stays full");
+});
+
 test("Devanagari never gets a line-height below 1.65, so matras are not clipped", () => {
   for (const [name, html] of Object.entries(all)) {
     // Every rule that targets Hindi text or sets a Devanagari font.
@@ -118,6 +129,14 @@ test("every painting a page asks for exists", () => {
     assert.ok(files.size >= 2, name);
     for (const f of files) assert.ok(existsSync(new URL(`gauseva/img/${f}`, site)), `${name}: missing gauseva/img/${f}`);
   }
+});
+
+test("on a portrait screen the seva painting shows whole, so all three people feeding stay in view", () => {
+  // Cropped to fill a tall phone screen, only the girl in the middle showed (36% of the width).
+  const portrait = cssOf(page).match(/@media \(max-aspect-ratio:13\/10\)\{([\s\S]*?)\n\}/);
+  assert.ok(portrait, "a portrait-screen rule for the seva section");
+  assert.match(portrait[1], /\.seva>img\{[^}]*position:relative[^}]*height:auto[^}]*aspect-ratio:3\/2/, "painting in the flow at its own 3:2 shape");
+  assert.match(portrait[1], /\.seva\{[^}]*min-height:0/, "the section shrinks to the painting");
 });
 
 test("CSS sums inside clamp()/calc() keep their spaces (without them the browser drops the whole rule)", () => {
