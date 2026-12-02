@@ -71,6 +71,19 @@ const Icon = ({ name, ...props }) => {
   return <Component size={23} weight="light" aria-hidden="true" {...props} />;
 };
 
+// The app's approved flute wordmark (mobile/assets/branding/wordmarks on main), in the page's language.
+function Wordmark({ hi }) {
+  return (
+    <img
+      className="wordmark"
+      src={hi ? "/assets/wordmark-hi.webp" : "/assets/wordmark-en.webp"}
+      alt={hi ? "वेदांश" : "Vedansh"}
+      width={hi ? 102 : 134}
+      height="36"
+    />
+  );
+}
+
 function LanguageToggle({ lang, setLang }) {
   return (
     <div className="language-toggle" role="group" aria-label="Website language">
@@ -446,7 +459,7 @@ export function App({ initialLanguage = "en" }) {
             className="brand"
           >
             <img src="/assets/icon.webp" width="43" height="43" alt="" />
-            <span>Vedansh</span>
+            <Wordmark hi={hi} />
           </a>
           <button
             ref={menuClose}
@@ -514,7 +527,7 @@ export function App({ initialLanguage = "en" }) {
           </button>
           <a href="#main" className="brand mobile-brand">
             <img src="/assets/icon.webp" width="30" height="30" alt="" />
-            <span>Vedansh</span>
+            <Wordmark hi={hi} />
           </a>
           <form
             className="search-form"
@@ -900,7 +913,7 @@ export function App({ initialLanguage = "en" }) {
           <footer data-section="footer" className="footer">
             <a href="#main" className="brand">
               <img src="/assets/icon.webp" width="30" height="30" alt="" />
-              <span>Vedansh</span>
+              <Wordmark hi={hi} />
             </a>
             <p>
               {t(

@@ -18,6 +18,9 @@
 .vc-mark img { width: 30px; height: 30px; border-radius: 8px; box-shadow: 0 0 0 1px rgba(255, 204, 107, .35); }
 .vc-name { font: 600 1.32rem/1 var(--font-display); letter-spacing: .06em; }
 .vc-name-hi { font: 400 .95rem/1.65 var(--font-deva); color: var(--ivory-dim); }
+/* the app's approved flute wordmark, lettering in ivory for the dusk bar; one per language */
+.vc-mark .vc-wm { width: auto; height: 26px; border-radius: 0; box-shadow: none; }
+html[lang="hi"] .vc-wm-en, html:not([lang="hi"]) .vc-wm-hi { display: none; }
 .vc-actions { display: flex; align-items: center; gap: 10px; }
 
 .vc-lang { display: inline-flex; border: 1px solid var(--line-dark); border-radius: 999px; padding: 2px; }
@@ -64,6 +67,7 @@
 }
 @media (max-width: 400px) {
   .vc-name { font-size: 1.16rem; letter-spacing: .04em; }
+  .vc-mark .vc-wm { height: 22px; }
   .vc-mark { gap: 8px; }
 }
 /* small phones: the pill offers only the other language */
@@ -71,7 +75,7 @@
   .vc-lang button[aria-pressed="true"] { display: none; }
   .vc-lang button { min-width: 40px; }
 }
-@media (max-width: 339px) { .vc-name { display: none; } }
+@media (max-width: 339px) { .vc-name, .vc-mark .vc-wm { display: none; } }
 
 /* ---------- diya glyph ---------- */
 .vc-diya { width: 100%; height: 100%; overflow: visible; }

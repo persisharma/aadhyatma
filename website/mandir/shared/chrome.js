@@ -171,7 +171,7 @@ export function mountChrome(rootEl, { lang = 'en' } = {}) {
     <header class="vc-bar">
       <a class="vc-mark" href="#space-gate" ${ta(['aria-label', UI.top])}>
         <img src="${asset('./img/icon.webp')}" alt="" width="30" height="30">
-        <span class="vc-name">Vedansh</span><span class="vc-name-hi" lang="hi">वेदांश</span>
+        <img class="vc-wm vc-wm-en" src="${asset('./img/wordmark-en-light.webp')}" alt="Vedansh" width="97" height="26"><img class="vc-wm vc-wm-hi" lang="hi" src="${asset('./img/wordmark-hi-light.webp')}" alt="वेदांश" width="73" height="26">
       </a>
       <div class="vc-actions">
         <button type="button" class="vc-search" aria-haspopup="dialog" data-track="catalog-open" ${ta(['aria-label', UI.search])}>${SEARCH}${t(UI.searchShort, 'span', 'class="vc-search-t" aria-hidden="true"')}</button>

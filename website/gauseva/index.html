@@ -43,6 +43,7 @@ a{color:inherit}
 .bar.is-solid{background:rgba(14,11,31,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line-dark)}
 .mark{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 1.3rem/1 var(--font-display)}
 .mark img{border-radius:8px}
+.mark .wm{width:auto;height:28px;border-radius:0}
 .mark small{font:400 .95rem/1.65 var(--font-body-hi);color:var(--ivory-dim)}
 .mark small::before{content:"/";margin:0 8px 0 2px;color:var(--ivory-faint)}
 .acts{display:flex;align-items:center;gap:8px}
@@ -186,7 +187,8 @@ html[lang="hi"] .cap{font:400 1.2rem/1.75 var(--font-body-hi)}
 @media (max-width:640px){
   body{font-size:16px}
   .bar{height:56px}
-  .mark span{display:none}
+  .mark small{display:none}
+  .mark .wm{height:24px}
   /* phone: Krishna and the cow fill the frame, so the words sit below them, on the ground */
   .hero{--hero-pos:72% 50%;align-items:end}
   .hero-text{padding:0 var(--gutter) 44px}
@@ -232,7 +234,7 @@ html[lang="hi"] .cap{font:400 1.2rem/1.75 var(--font-body-hi)}
 </svg>
 
 <header class="bar" data-bar>
-  <a class="mark" href="/"><img src="/images/icon-68.webp" alt="" width="32" height="32"><span>Vedansh</span><small lang="hi">गौ सेवा</small></a>
+  <a class="mark" href="/"><img src="/images/icon-68.webp" alt="" width="32" height="32"><img class="wm en" src="/images/brand/wordmark-en-light.webp" alt="Vedansh" width="104" height="28"><img class="wm hi" lang="hi" src="/images/brand/wordmark-hi-light.webp" alt="वेदांश" width="79" height="28"><small lang="hi">गौ सेवा</small></a>
   <div class="acts">
     <div class="lang" role="group" aria-label="Language / भाषा">
       <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
