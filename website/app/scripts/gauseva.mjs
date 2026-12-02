@@ -8,6 +8,7 @@
 // To add details later, fill a gaushala's empty fields in the JSON and run this script:
 //   location {hi, en, map?}   photos [{src, alt: {hi, en}}]   hours {hi, en}   help {hi, en}
 // Never add phone numbers, UPI ids or bank details: Vedansh takes no money (tests/gauseva.test.mjs enforces it).
+// The JSON is kept in Instagram follower order, most followed first (`followers`); the cards follow that order.
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 

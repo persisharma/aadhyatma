@@ -1,9 +1,108 @@
 [
   {
+    "slug": "bhidbhanjan-hanumanji-gaushala",
+    "mark": "भी",
+    "name": { "hi": "श्री भीड़भंजन हनुमानजी गौशाला", "en": "Shree Bhidbhanjan Hanumanji Gaushala" },
+    "handle": "@bhidbhanjan_hanumanji_gaushala",
+    "followers": 91800,
+    "platforms": "Instagram, YouTube",
+    "about": {
+      "hi": "7,500 से ज़्यादा गौ माता की सेवा और जीवदया। गुजरात के वराही की इस गौशाला की सेवा के वीडियो Instagram और YouTube पर।",
+      "en": "Care for more than 7,500 cows, and jivdaya, kindness to every creature, at Varahi in Gujarat. Videos of their seva are on Instagram and YouTube."
+    },
+    "location": { "hi": "वराही, पाटन, गुजरात", "en": "Varahi, Patan, Gujarat" },
+    "photos": [],
+    "hours": null,
+    "help": null,
+    "links": [
+      { "kind": "instagram", "url": "https://www.instagram.com/bhidbhanjan_hanumanji_gaushala/" },
+      { "kind": "youtube", "url": "https://www.youtube.com/@bhidbhanjangaushalavarahi" }
+    ]
+  },
+  {
+    "slug": "sarvang-sundari-gaushala",
+    "mark": "स",
+    "name": { "hi": "सर्वांगसुंदरी गौशाला", "en": "Sarvang Sundari Gaushala" },
+    "handle": "@sarvang_sundari.gaushala",
+    "followers": 42800,
+    "platforms": "Instagram",
+    "about": {
+      "hi": "गांधीनगर (गुजरात) के वावोल की गौशाला। इनके पेज पर गौ माता की सेवा और गौशाला के निर्माण की झलकियाँ।",
+      "en": "A gaushala at Vavol in Gandhinagar, Gujarat. Their page shows the care of the cows and the gaushala being built."
+    },
+    "location": { "hi": "वावोल–कोलवडा रोड, वावोल, गांधीनगर, गुजरात", "en": "Vavol–Kolavada Road, Vavol, Gandhinagar, Gujarat", "map": "https://maps.app.goo.gl/XLGf53tdN1inqet98" },
+    "photos": [],
+    "hours": null,
+    "help": null,
+    "links": [
+      { "kind": "instagram", "url": "https://www.instagram.com/sarvang_sundari.gaushala/" }
+    ]
+  },
+  {
+    "slug": "lalpari-meladimata-gaushala",
+    "mark": "ला",
+    "name": { "hi": "लालपरी श्री मेलडी माता गौशाला", "en": "Lalpari Shree Meladimata Gaushala" },
+    "handle": "@lalpari_meladimata_official",
+    "followers": 16000,
+    "platforms": "Instagram, YouTube",
+    "about": {
+      "hi": "राजकोट (गुजरात) में “गिर गौवंश का मंदिर”: हर नंदी एक आशीर्वाद, हर गाय एक दिव्य वंश। गिर नंदियों और बछड़ों की देखभाल।",
+      "en": "“A temple of Gir cattle” at Rajkot, Gujarat: every bull a blessing, every cow a divine lineage. They raise Gir bulls and calves."
+    },
+    "location": { "hi": "राजकोट, गुजरात", "en": "Rajkot, Gujarat" },
+    "photos": [],
+    "hours": null,
+    "help": null,
+    "links": [
+      { "kind": "instagram", "url": "https://www.instagram.com/lalpari_meladimata_official/" },
+      { "kind": "youtube", "url": "https://www.youtube.com/@lalparimeldimataofficial3788" }
+    ]
+  },
+  {
+    "slug": "fatehabad-goushala-22",
+    "mark": "फ",
+    "name": { "hi": "फतेहाबाद गौशाला 22", "en": "Fatehabad Goushala 22" },
+    "handle": "@fatehabad_goushala_22",
+    "followers": 14500,
+    "platforms": "Instagram, YouTube",
+    "about": {
+      "hi": "“सेवा ही सबसे बड़ा धर्म।” हरियाणा के फतेहाबाद में बेज़ुबान गौवंश की सेवा, जिसके वीडियो Instagram और YouTube पर।",
+      "en": "“Seva is the highest dharma.” Care of voiceless cattle in Fatehabad, Haryana, with videos on Instagram and YouTube."
+    },
+    "location": { "hi": "फतेहाबाद, हरियाणा", "en": "Fatehabad, Haryana" },
+    "photos": [],
+    "hours": null,
+    "help": null,
+    "links": [
+      { "kind": "instagram", "url": "https://www.instagram.com/fatehabad_goushala_22/" },
+      { "kind": "youtube", "url": "https://www.youtube.com/@Fatehabad_goushala_22" }
+    ]
+  },
+  {
+    "slug": "gau-dham-gaushala-ramdevra",
+    "mark": "धा",
+    "name": { "hi": "गौ धाम गौशाला रामदेवरा", "en": "Gau Dham Gaushala Ramdevra" },
+    "handle": "@gaudham_gaushala_ramdevra",
+    "followers": 12000,
+    "platforms": "Instagram",
+    "about": {
+      "hi": "संरक्षण, सेवा और समर्पण: पवित्र धाम रामदेवरा (जैसलमेर, राजस्थान) में एक स्वयंसेवी संस्था की गौशाला।",
+      "en": "Protection, care and devotion: a non-profit's gaushala at the holy town of Ramdevra, Jaisalmer, Rajasthan."
+    },
+    "location": { "hi": "रामदेवरा, जैसलमेर, राजस्थान", "en": "Ramdevra, Jaisalmer, Rajasthan" },
+    "photos": [],
+    "hours": null,
+    "help": null,
+    "links": [
+      { "kind": "instagram", "url": "https://www.instagram.com/gaudham_gaushala_ramdevra/" }
+    ]
+  },
+  {
     "slug": "shri-krishn-goushala",
     "mark": "श्री",
     "name": { "hi": "श्री कृष्ण गौशाला", "en": "Shri Krishn Goushala" },
     "handle": "@shreekrishn_goushala124",
+    "followers": 11300,
     "platforms": "Instagram",
     "about": {
       "hi": "“गौ माता की सेवा ही हमारा धर्म।” निःस्वार्थ सेवा, संरक्षण और संस्कार के भाव से गौवंश की देखभाल। गौशाला की रोज़ की झलकियाँ इनके पेज पर।",
@@ -18,10 +117,49 @@
     ]
   },
   {
+    "slug": "shri-krishna-gaushala-bhurtana",
+    "mark": "कृ",
+    "name": { "hi": "श्री कृष्णा गऊशाला, भुरटाना", "en": "Shri Krishna Gaushala, Bhurtana" },
+    "handle": "@gau_shala_bhurtana",
+    "followers": 9346,
+    "platforms": "Instagram",
+    "about": {
+      "hi": "“जय गऊ माता।” हरियाणा में भिवानी के भुरटाना गाँव की गौशाला, गौ सेवा दल भुरटाना के साथ।",
+      "en": "“Jai Gau Mata.” The gaushala of Bhurtana village, near Tosham in Bhiwani, Haryana, with the village's Gau Seva Dal."
+    },
+    "location": { "hi": "भुरटाना, तोशाम, भिवानी, हरियाणा", "en": "Bhurtana, Tosham, Bhiwani, Haryana" },
+    "photos": [],
+    "hours": null,
+    "help": null,
+    "links": [
+      { "kind": "instagram", "url": "https://www.instagram.com/gau_shala_bhurtana/" }
+    ]
+  },
+  {
+    "slug": "shreenathji-goushala-nathuwas",
+    "mark": "ना",
+    "name": { "hi": "श्रीनाथजी गोशाला, नाथुवास", "en": "Shreenathji Goushala, Nathuwas" },
+    "handle": "@shreenathji_goushala",
+    "followers": 7461,
+    "platforms": "Instagram",
+    "about": {
+      "hi": "“श्रीजी सहाय करेंगे।” श्रीनाथजी की नगरी नाथद्वारा (राजस्थान) के नाथुवास की गोशाला।",
+      "en": "“Shriji will help.” A gaushala at Nathuwas in Nathdwara, the town of Shrinathji, in Rajasthan."
+    },
+    "location": { "hi": "नाथुवास, नाथद्वारा, राजस्थान", "en": "Nathuwas, Nathdwara, Rajasthan" },
+    "photos": [],
+    "hours": null,
+    "help": null,
+    "links": [
+      { "kind": "instagram", "url": "https://www.instagram.com/shreenathji_goushala/" }
+    ]
+  },
+  {
     "slug": "gausewa-pb30",
     "mark": "गौ",
     "name": { "hi": "गौ सेवा", "en": "Gausewa PB30" },
     "handle": "@gausewa_11",
+    "followers": 7091,
     "platforms": "Instagram, YouTube",
     "about": {
       "hi": "गौशाला से गौ सेवा के वीडियो: बछड़ों और गौवंश की रोज़ की देखभाल। Instagram और YouTube दोनों पर।",
@@ -34,6 +172,199 @@
     "links": [
       { "kind": "instagram", "url": "https://www.instagram.com/gausewa_11/" },
       { "kind": "youtube", "url": "https://www.youtube.com/@gausewa_11" }
+    ]
+  },
+  {
+    "slug": "apna-ghar-gaushala-udaipur",
+    "mark": "अ",
+    "name": { "hi": "अपना घर गौशाला, उदयपुर", "en": "Apna Ghar Gaushala, Udaipur" },
+    "handle": "@apna_ghar_gaushala_udaipur",
+    "followers": 6387,
+    "platforms": "Instagram",
+    "about": {
+      "hi": "उपचार केंद्र: यहाँ बेसहारा, बीमार और दुर्घटना में घायल गौवंश का निःशुल्क इलाज होता है। अब तक 5,000 से ज़्यादा गौवंश का उपचार।",
+      "en": "A treatment centre in Udaipur, Rajasthan, giving free care to stray, sick and injured cattle. They have treated more than 5,000 so far."
+    },
+    "location": { "hi": "उदयपुर, राजस्थान", "en": "Udaipur, Rajasthan" },
+    "photos": [],
+    "hours": null,
+    "help": null,
+    "links": [
+      { "kind": "instagram", "url": "https://www.instagram.com/apna_ghar_gaushala_udaipur/" }
+    ]
+  },
+  {
+    "slug": "gaushala-gwalior",
+    "mark": "ग्वा",
+    "name": { "hi": "गौशाला ग्वालियर", "en": "Gaushala Gwalior" },
+    "handle": "@gaushala_gwalior",
+    "followers": 6055,
+    "platforms": "Instagram",
+    "about": {
+      "hi": "ग्वालियर (मध्य प्रदेश) में 10,000 से ज़्यादा गौमाता का रेस्क्यू और संरक्षण, चौबीसों घंटे गौ एम्बुलेंस के साथ।",
+      "en": "Rescue and shelter for more than 10,000 cows in Gwalior, Madhya Pradesh, with a round-the-clock cow ambulance."
+    },
+    "location": { "hi": "ग्वालियर, मध्य प्रदेश", "en": "Gwalior, Madhya Pradesh" },
+    "photos": [],
+    "hours": null,
+    "help": null,
+    "links": [
+      { "kind": "instagram", "url": "https://www.instagram.com/gaushala_gwalior/" }
+    ]
+  },
+  {
+    "slug": "shri-veer-teja-gaushala-sirohi",
+    "mark": "ते",
+    "name": { "hi": "श्री वीर तेजा गौशाला, सिरोही", "en": "Shri Veer Teja Gaushala, Sirohi" },
+    "handle": "@svt_gaushala_sirohi",
+    "followers": 4396,
+    "platforms": "Instagram, YouTube",
+    "about": {
+      "hi": "बेसहारा और बीमार गौवंश की निःस्वार्थ सेवा, चौबीसों घंटे रेस्क्यू के साथ। सिरोही, राजस्थान।",
+      "en": "Selfless care of stray and sick cattle, with rescues round the clock, in Sirohi, Rajasthan."
+    },
+    "location": { "hi": "सिरोही, राजस्थान", "en": "Sirohi, Rajasthan" },
+    "photos": [],
+    "hours": null,
+    "help": null,
+    "links": [
+      { "kind": "instagram", "url": "https://www.instagram.com/svt_gaushala_sirohi/" },
+      { "kind": "youtube", "url": "https://www.youtube.com/@svt_gaushala_sirohi" }
+    ]
+  },
+  {
+    "slug": "gau-dham-halduchaur",
+    "mark": "ह",
+    "name": { "hi": "गौ धाम हल्दूचौड़", "en": "Gau Dham Halduchaur" },
+    "handle": "@gaudhamhalduchaur",
+    "followers": 4278,
+    "platforms": "Instagram",
+    "about": {
+      "hi": "उत्तराखंड के हल्दूचौड़ में गौ माता की सुरक्षा और देखभाल को समर्पित एक स्वयंसेवी संस्था।",
+      "en": "A non-profit at Halduchaur, Uttarakhand, devoted to the safety and care of Gau Mata."
+    },
+    "location": { "hi": "हल्दूचौड़, उत्तराखंड", "en": "Halduchaur, Uttarakhand" },
+    "photos": [],
+    "hours": null,
+    "help": null,
+    "links": [
+      { "kind": "instagram", "url": "https://www.instagram.com/gaudhamhalduchaur/" }
+    ]
+  },
+  {
+    "slug": "sanskrutik-gaudham-navsari",
+    "mark": "सां",
+    "name": { "hi": "सांस्कृतिक गौधाम, नवसारी", "en": "Sanskrutik Gaudham, Navsari" },
+    "handle": "@sanskrutik_gaudham",
+    "followers": 2926,
+    "platforms": "Instagram",
+    "about": {
+      "hi": "गुजरात के नवसारी में गणदेवी हाईवे पर एक गौधाम, जहाँ गौ माता की सेवा होती है।",
+      "en": "A gaudham on the Gandevi highway at Navsari, Gujarat, where cows are cared for."
+    },
+    "location": { "hi": "गणदेवी हाईवे, नवसारी, गुजरात", "en": "Gandevi Highway, Navsari, Gujarat", "map": "https://maps.app.goo.gl/HRMBDT3QxUKEKkc29" },
+    "photos": [],
+    "hours": null,
+    "help": null,
+    "links": [
+      { "kind": "instagram", "url": "https://www.instagram.com/sanskrutik_gaudham/" }
+    ]
+  },
+  {
+    "slug": "shree-kamdhenu-gaushala-bhavnagar",
+    "mark": "का",
+    "name": { "hi": "श्री कामधेनु गौशाला, भावनगर", "en": "Shree Kamdhenu Gaushala, Bhavnagar" },
+    "handle": "@shree_kamdhenu_gaushala",
+    "followers": 2804,
+    "platforms": "Instagram, YouTube",
+    "about": {
+      "hi": "ॐ शिव कामधेनु गौ सेवा चैरिटेबल ट्रस्ट, भावनगर (गुजरात): गिर गायें, और बीमार, घायल व बेसहारा गौवंश की सेवा।",
+      "en": "Run by the Om Shiv Kamdhenu Gau Seva Charitable Trust in Bhavnagar, Gujarat: Gir cows, and care for sick, injured and destitute cattle."
+    },
+    "location": { "hi": "भावनगर, गुजरात", "en": "Bhavnagar, Gujarat" },
+    "photos": [],
+    "hours": null,
+    "help": null,
+    "links": [
+      { "kind": "instagram", "url": "https://www.instagram.com/shree_kamdhenu_gaushala/" },
+      { "kind": "youtube", "url": "https://www.youtube.com/channel/UCYe-a6MNHxnaNoNdb8lWIUg" }
+    ]
+  },
+  {
+    "slug": "gopal-gaushala-foundation",
+    "mark": "गो",
+    "name": { "hi": "गोपाल गौशाला फ़ाउंडेशन", "en": "Gopal Gaushala Foundation" },
+    "handle": "@gopal.gaushalaa",
+    "followers": 2184,
+    "platforms": "Instagram",
+    "about": {
+      "hi": "एक स्वयंसेवी गौशाला संस्था। इनके पेज पर गायों के साथ प्यार भरे पल, मंदिर दर्शन और जन्माष्टमी की झलकियाँ।",
+      "en": "A non-profit gaushala foundation. Their page has tender moments with the cows, temple visits and Janmashtami."
+    },
+    "location": null,
+    "photos": [],
+    "hours": null,
+    "help": null,
+    "links": [
+      { "kind": "instagram", "url": "https://www.instagram.com/gopal.gaushalaa/" }
+    ]
+  },
+  {
+    "slug": "gaushala-seva",
+    "mark": "से",
+    "name": { "hi": "गौशाला सेवा", "en": "Gaushala Seva" },
+    "handle": "@gaushala_seva_",
+    "followers": 2149,
+    "platforms": "Instagram",
+    "about": {
+      "hi": "“गौ सेवा ही गोविंद सेवा।” करुणा, संरक्षण और समर्पण का संकल्प।",
+      "en": "“Serving cows is serving Govind.” A pledge of compassion, protection and devotion."
+    },
+    "location": null,
+    "photos": [],
+    "hours": null,
+    "help": null,
+    "links": [
+      { "kind": "instagram", "url": "https://www.instagram.com/gaushala_seva_/" }
+    ]
+  },
+  {
+    "slug": "shree-khatu-shyam-gaushala-malikheda",
+    "mark": "खा",
+    "name": { "hi": "श्री खाटूश्याम गौशाला, मालीखेड़ा", "en": "Shree Khatu Shyam Gaushala, Malikheda" },
+    "handle": "@shri_khatu_shyam_gaushala_214",
+    "followers": 1509,
+    "platforms": "Instagram, YouTube",
+    "about": {
+      "hi": "श्री खाटूश्याम गौशाला समिति की गौशाला, राजस्थान में भवानी मंडी के पास मालीखेड़ा में।",
+      "en": "The gaushala of the Shri Khatu Shyam Gaushala Samiti at Malikheda, near Bhawani Mandi, Rajasthan."
+    },
+    "location": { "hi": "मालीखेड़ा, तहसील पचपहाड़, भवानी मंडी, राजस्थान", "en": "Malikheda, Pachpahar tehsil, Bhawani Mandi, Rajasthan" },
+    "photos": [],
+    "hours": null,
+    "help": null,
+    "links": [
+      { "kind": "instagram", "url": "https://www.instagram.com/shri_khatu_shyam_gaushala_214/" },
+      { "kind": "youtube", "url": "https://www.youtube.com/@SHREEKHATUSHYAMGAUSHALAMALIKHE" }
+    ]
+  },
+  {
+    "slug": "shree-raj-laxmi-gaushala-nagaur",
+    "mark": "रा",
+    "name": { "hi": "श्री राज लक्ष्मी गौशाला, नागौर", "en": "Shree Raj Laxmi Gaushala, Nagaur" },
+    "handle": "@raj_laxmi_gaushala_nagaur",
+    "followers": 1125,
+    "platforms": "Instagram",
+    "about": {
+      "hi": "नागौर (राजस्थान) में जोधपुर रोड पर, NH 65 के पास की गौशाला।",
+      "en": "A gaushala on the Jodhpur road (NH 65) at Nagaur, Rajasthan."
+    },
+    "location": { "hi": "जोधपुर रोड, NH 65, नागौर, राजस्थान", "en": "Jodhpur Road, NH 65, Nagaur, Rajasthan" },
+    "photos": [],
+    "hours": null,
+    "help": null,
+    "links": [
+      { "kind": "instagram", "url": "https://www.instagram.com/raj_laxmi_gaushala_nagaur/" }
     ]
   }
 ]

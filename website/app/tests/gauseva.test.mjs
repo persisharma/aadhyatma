@@ -60,6 +60,14 @@ test("each card names the gaushala in both languages, describes it, and opens it
   });
 });
 
+test("the listing runs from the most followed page down, each with its Instagram follower count", () => {
+  for (const g of data) assert.ok(Number.isInteger(g.followers) && g.followers > 0, `${g.slug} followers`);
+  const counts = data.map((g) => g.followers);
+  assert.deepEqual(counts, [...counts].sort((a, b) => b - a), "gaushalas.json is in follower order");
+  cards.forEach((card, i) => assert.ok(card.includes(`href="/gauseva/${data[i].slug}/"`), `card ${i + 1} is ${data[i].slug}`));
+  assert.equal(new Set(data.map((g) => g.handle)).size, data.length, "no page listed twice");
+});
+
 test("each gaushala page has its name, the way back, its links and a place for every detail still to come", () => {
   for (const g of data) {
     const html = detail[g.slug];
