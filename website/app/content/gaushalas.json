@@ -1,0 +1,39 @@
+[
+  {
+    "slug": "shri-krishn-goushala",
+    "mark": "श्री",
+    "name": { "hi": "श्री कृष्ण गौशाला", "en": "Shri Krishn Goushala" },
+    "handle": "@shreekrishn_goushala124",
+    "platforms": "Instagram",
+    "about": {
+      "hi": "“गौ माता की सेवा ही हमारा धर्म।” निःस्वार्थ सेवा, संरक्षण और संस्कार के भाव से गौवंश की देखभाल। गौशाला की रोज़ की झलकियाँ इनके पेज पर।",
+      "en": "“Serving Gau Mata is our dharma.” Selfless care and protection of cows, with daily glimpses from the gaushala on their page."
+    },
+    "location": null,
+    "photos": [],
+    "hours": null,
+    "help": null,
+    "links": [
+      { "kind": "instagram", "url": "https://www.instagram.com/shreekrishn_goushala124/" }
+    ]
+  },
+  {
+    "slug": "gausewa-pb30",
+    "mark": "गौ",
+    "name": { "hi": "गौ सेवा", "en": "Gausewa PB30" },
+    "handle": "@gausewa_11",
+    "platforms": "Instagram, YouTube",
+    "about": {
+      "hi": "गौशाला से गौ सेवा के वीडियो: बछड़ों और गौवंश की रोज़ की देखभाल। Instagram और YouTube दोनों पर।",
+      "en": "Videos of gau seva from the gaushala: everyday care of calves and cattle, on Instagram and YouTube."
+    },
+    "location": null,
+    "photos": [],
+    "hours": null,
+    "help": null,
+    "links": [
+      { "kind": "instagram", "url": "https://www.instagram.com/gausewa_11/" },
+      { "kind": "youtube", "url": "https://www.youtube.com/@gausewa_11" }
+    ]
+  }
+]

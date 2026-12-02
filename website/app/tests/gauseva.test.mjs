@@ -1,17 +1,22 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { build, load } from "../scripts/gauseva.mjs";
 
 // /gauseva/ is an unlisted page, like /stats/: reachable by its address, kept out of search and site navigation.
+// Each listed gaushala has its own page at /gauseva/<slug>/, generated from content/gaushalas.json.
 const site = new URL("../../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, site), "utf8");
 const page = read("gauseva/index.html");
-const css = page.match(/<style>([\s\S]*?)<\/style>/)[1];
+const { data } = load();
+const detail = Object.fromEntries(data.map((g) => [g.slug, read(`gauseva/${g.slug}/index.html`)]));
+const all = { "gauseva/": page, ...Object.fromEntries(Object.entries(detail).map(([s, h]) => [`gauseva/${s}/`, h])) };
+const cssOf = (html) => [...html.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join("\n");
 const script = [...page.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).join("\n");
 const cards = [...page.matchAll(/<article class="gaushala">[\s\S]*?<\/article>/g)].map((m) => m[0]);
 
 test("/gauseva/ stays hidden: noindex, disallowed for crawlers, absent from the sitemap and from every other page", () => {
-  assert.match(page, /<meta name="robots" content="noindex,nofollow">/);
+  for (const [name, html] of Object.entries(all)) assert.match(html, /<meta name="robots" content="noindex,nofollow">/, name);
   assert.match(read("robots.txt"), /^Disallow: \/gauseva\/$/m);
   assert.doesNotMatch(read("sitemap.xml"), /gauseva/);
   // robots.txt names the page only to disallow it.
@@ -28,32 +33,61 @@ test("/gauseva/ stays hidden: noindex, disallowed for crawlers, absent from the 
   assert.deepEqual(linking, [], "no other page may link to the hidden page");
 });
 
-test("every Hindi line has its English twin, so the EN/हि switch never leaves a gap", () => {
-  const hi = page.match(/class="hi"/g).length;
-  const en = page.match(/class="en"/g).length;
-  assert.equal(hi, en);
-  assert.ok(hi > 20);
+test("the committed gaushala pages are exactly what the data produces (run node scripts/gauseva.mjs after editing it)", () => {
+  const out = build(page, data);
+  assert.equal(out.index, page, "gauseva/index.html cards");
+  for (const g of data) assert.equal(out.pages[g.slug], detail[g.slug], `gauseva/${g.slug}/`);
+  const dirs = readdirSync(new URL("gauseva/", site), { withFileTypes: true }).filter((d) => d.isDirectory() && d.name !== "img").map((d) => d.name);
+  assert.deepEqual(dirs.sort(), data.map((g) => g.slug).sort(), "one folder per gaushala, none left over");
 });
 
-test("each gaushala card names it in both languages, describes it in both, and links to its own Instagram page", () => {
-  assert.equal(cards.length, 2);
-  for (const card of cards) {
-    assert.match(card, /<h3><span class="hi" lang="hi">[^<]+<\/span><span class="en" lang="en">[^<]+<\/span><\/h3>/, "name");
+test("every Hindi line has its English twin on every page, so the EN/हि switch never leaves a gap", () => {
+  for (const [name, html] of Object.entries(all)) {
+    const hi = html.match(/class="hi"/g).length;
+    assert.equal(hi, html.match(/class="en"/g).length, name);
+    assert.ok(hi > 10, name);
+  }
+});
+
+test("each card names the gaushala in both languages, describes it, and opens its own page and its Instagram", () => {
+  assert.equal(cards.length, data.length);
+  cards.forEach((card, i) => {
+    const page = `/gauseva/${data[i].slug}/`;
+    assert.match(card, new RegExp(`<h3><a class="card-title" href="${page}" data-keep-lang="en"><span class="hi" lang="hi">[^<]+</span><span class="en" lang="en">[^<]+</span></a></h3>`), "name");
     assert.match(card, /<p class="desc"><span class="hi" lang="hi">[^<]+<\/span><span class="en" lang="en">[^<]+<\/span><\/p>/, "description");
+    assert.match(card, new RegExp(`<a class="primary" href="${page}"`), "its page");
     assert.match(card, /href="https:\/\/www\.instagram\.com\/[a-z0-9_.]+\/"/, "Instagram link");
+  });
+});
+
+test("each gaushala page has its name, the way back, its links and a place for every detail still to come", () => {
+  for (const g of data) {
+    const html = detail[g.slug];
+    assert.match(html, new RegExp(`<title>${g.name.hi} · गौ सेवा</title>`));
+    assert.match(html, new RegExp(`<h1 class="display" id="g-name"><span class="hi" lang="hi">${g.name.hi}</span><span class="en" lang="en">${g.name.en}</span></h1>`));
+    assert.match(html, /<a class="back" href="\/gauseva\/#gaushalas" data-keep-lang="en">/);
+    for (const l of g.links) assert.ok(html.includes(`href="${l.url}"`), l.url);
+    for (const id of ["about", "location", "photos", "hours", "help", "follow"]) assert.match(html, new RegExp(`aria-labelledby="s-${id}"`), id);
+    // The shared bar, footer and script come from /gauseva/ itself, so the look never drifts.
+    assert.ok(html.includes(page.slice(page.indexOf('<header class="bar"'), page.indexOf("</header>"))), "same top bar");
+    assert.ok(html.includes(page.slice(page.lastIndexOf("<script>"))), "same script");
   }
 });
 
-test("outbound links open safely, and the page carries no phone, UPI or payment details", () => {
-  const links = [...page.matchAll(/<a [^>]*href="(https?:[^"]+)"[^>]*>/g)];
-  assert.ok(links.length >= 3);
-  for (const [tag, href] of links) {
-    assert.match(href, /^https:\/\//, href);
-    assert.match(tag, /target="_blank"/, href);
-    assert.match(tag, /rel="noopener"/, href);
-    assert.doesNotMatch(href, /[?&](si|igsh|utm_[a-z]+)=/, `tracking parameter left in ${href}`);
+test("outbound links open safely, and no page or data carries phone, UPI or payment details", () => {
+  for (const [name, html] of Object.entries(all)) {
+    const links = [...html.matchAll(/<a [^>]*href="(https?:[^"]+)"[^>]*>/g)];
+    assert.ok(links.length >= 2, name);
+    for (const [tag, href] of links) {
+      assert.match(href, /^https:\/\//, href);
+      assert.match(tag, /target="_blank"/, href);
+      assert.match(tag, /rel="noopener"/, href);
+      assert.doesNotMatch(href, /[?&](si|igsh|utm_[a-z]+)=/, `tracking parameter left in ${href}`);
+    }
   }
-  assert.doesNotMatch(page, /tel:|upi:|@ok[a-z]+|@ybl|@paytm|\b\d{10}\b|\+91/i);
+  const banned = /tel:|upi:|@ok[a-z]+|@ybl|@paytm|\b\d{10}\b|\+91|ifsc|a\/c no|account no/i;
+  for (const [name, html] of Object.entries(all)) assert.doesNotMatch(html, banned, name);
+  assert.doesNotMatch(JSON.stringify(data), banned, "content/gaushalas.json");
 });
 
 test("every offering button has its icon, its caption in both languages, and its tally word", () => {
@@ -66,22 +100,28 @@ test("every offering button has its icon, its caption in both languages, and its
 });
 
 test("Devanagari never gets a line-height below 1.65, so matras are not clipped", () => {
-  // Every rule that targets Hindi text or sets a Devanagari font.
-  const hiRules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(([, sel, body]) => /\[lang="hi"\]/.test(sel) || /var\(--font-(deva|body-hi)\)/.test(body));
-  assert.ok(hiRules.length > 10);
-  for (const [, sel, body] of hiRules) {
-    for (const m of body.matchAll(/(?:font:[^;]*?\/|line-height:)\s*([\d.]+)/g)) {
-      assert.ok(Number(m[1]) >= 1.65, `${sel.trim()} sets line-height ${m[1]}`);
+  for (const [name, html] of Object.entries(all)) {
+    // Every rule that targets Hindi text or sets a Devanagari font.
+    const hiRules = [...cssOf(html).matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(([, sel, body]) => /\[lang="hi"\]/.test(sel) || /var\(--font-(deva|body-hi)\)/.test(body));
+    assert.ok(hiRules.length > 10, name);
+    for (const [, sel, body] of hiRules) {
+      for (const m of body.matchAll(/(?:font:[^;]*?\/|line-height:)\s*([\d.]+)/g)) {
+        assert.ok(Number(m[1]) >= 1.65, `${name} ${sel.trim()} sets line-height ${m[1]}`);
+      }
     }
   }
 });
 
-test("every painting the page asks for exists, in both sizes", () => {
-  const files = new Set([...page.matchAll(/img\/([a-z-]+(?:-\d+)?\.webp)/g)].map((m) => m[1]));
-  assert.ok(files.size >= 8);
-  for (const f of files) assert.ok(existsSync(new URL(`gauseva/img/${f}`, site)), `missing gauseva/img/${f}`);
+test("every painting a page asks for exists", () => {
+  for (const [name, html] of Object.entries(all)) {
+    const files = new Set([...html.matchAll(/img\/([a-z-]+(?:-\d+)?\.webp)/g)].map((m) => m[1]));
+    assert.ok(files.size >= 2, name);
+    for (const f of files) assert.ok(existsSync(new URL(`gauseva/img/${f}`, site)), `${name}: missing gauseva/img/${f}`);
+  }
 });
 
 test("CSS sums inside clamp()/calc() keep their spaces (without them the browser drops the whole rule)", () => {
-  for (const [expr] of css.matchAll(/(?:clamp|calc)\([^)]*\)/g)) assert.doesNotMatch(expr, /[\w.%][+-][\d.]/, expr);
+  for (const html of Object.values(all)) {
+    for (const [expr] of cssOf(html).matchAll(/(?:clamp|calc)\([^)]*\)/g)) assert.doesNotMatch(expr, /[\w.%][+-][\d.]/, expr);
+  }
 });
