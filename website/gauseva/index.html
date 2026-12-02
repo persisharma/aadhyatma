@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Unlisted page, like /stats/: open by its address only. robots.txt disallows it, it is not in the
+     sitemap, and no other page links to it (website/app/tests/gauseva.test.mjs). Styles and script are inline
+     so an edit is never hidden behind the zone's 4-hour cache of separate CSS/JS files. -->
+<meta name="robots" content="noindex,nofollow">
+<title>गौ सेवा · वेदांश</title>
+<meta name="theme-color" content="#0e0b1f">
+<link rel="icon" href="/images/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Mukta:wght@400;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('lang');d.classList.add('js');d.lang=q==='en'?'en':'hi';})();</script>
+<style>
+/* The temple-walk look (website/mandir/shared/tokens.css): godhuli-bela dusk, lamp gold, oil paintings. */
+:root{--night:#0e0b1f;--dusk:#2a1838;--stone:#d9a273;--ivory:#f8efe0;--ivory-dim:rgba(248,239,224,.74);--ivory-faint:rgba(248,239,224,.55);
+  --lamp:#ffcc6b;--marigold:#f29a1d;--sindoor:#c2381d;--ink:#1d120a;--line-dark:rgba(255,204,107,.22);
+  --font-display:"Cormorant Garamond","Tiro Devanagari Hindi",Georgia,serif;--font-deva:"Tiro Devanagari Hindi","Mukta",serif;
+  --font-ui:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--font-body-hi:"Mukta",system-ui,sans-serif;
+  --gutter:clamp(16px,4vw,48px);--max:1180px;--ease-out:cubic-bezier(.2,.7,.2,1);--ease-door:cubic-bezier(.3,.7,.2,1)}
+html{color-scheme:dark;background:var(--night);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--ivory);font:17px/1.6 var(--font-ui);-webkit-font-smoothing:antialiased}
+/* Both languages are in the page; the html lang picks which one shows. Devanagari is never letter-spaced. */
+html[lang="hi"] .en,html[lang="en"] .hi{display:none!important}
+[lang="hi"]{font-family:var(--font-body-hi);line-height:1.75;letter-spacing:0}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+.kicker{margin:0;font:600 .78rem/1.3 var(--font-ui);letter-spacing:.22em;text-transform:uppercase;color:var(--lamp)}
+.kicker [lang="hi"]{font:600 1rem/1.65 var(--font-body-hi);text-transform:none}
+.display{font-family:var(--font-display);font-weight:500;line-height:1.05;margin:0}
+.display [lang="hi"]{font-family:var(--font-deva);font-weight:400;line-height:1.65}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- top bar ---------- */
+.bar{position:fixed;inset:0 0 auto;z-index:50;height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:0 var(--gutter);background:linear-gradient(rgba(14,11,31,.8),rgba(14,11,31,0));transition:background .4s,box-shadow .4s}
+.bar.is-solid{background:rgba(14,11,31,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line-dark)}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 1.3rem/1 var(--font-display)}
+.mark img{border-radius:8px}
+.mark small{font:400 .95rem/1.65 var(--font-body-hi);color:var(--ivory-dim)}
+.mark small::before{content:"/";margin:0 8px 0 2px;color:var(--ivory-faint)}
+.acts{display:flex;align-items:center;gap:8px}
+.lang{display:flex;padding:2px;border-radius:999px;box-shadow:0 0 0 1px var(--line-dark)}
+.lang button{min-width:42px;min-height:40px;border:0;border-radius:999px;background:none;color:var(--ivory-dim);font:600 .85rem/1 var(--font-ui);cursor:pointer}
+.lang button[lang="hi"]{font:600 1rem/1.65 var(--font-body-hi)}
+.lang button[aria-pressed="true"]{background:rgba(255,204,107,.16);color:var(--lamp)}
+.get{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:var(--lamp);color:var(--ink);text-decoration:none;font:600 .88rem/1 var(--font-ui)}
+.get [lang="hi"]{font:600 .98rem/1.65 var(--font-body-hi)}
+
+/* ---------- 1. gate + hero ---------- */
+.hero{position:relative;min-height:100svh;display:grid;align-items:start;overflow:hidden;isolation:isolate}
+.hero-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--hero-pos,60% 50%);z-index:-4;
+  transform:scale(1.08);transition:transform 2.6s var(--ease-out)}
+.hero.is-open .hero-art{transform:scale(1)}
+.hero-shade{position:absolute;inset:0;z-index:-2;pointer-events:none;
+  background:linear-gradient(100deg,rgba(14,11,31,.78),rgba(14,11,31,.35) 46%,rgba(14,11,31,0) 70%),linear-gradient(0deg,var(--night),rgba(14,11,31,0) 26%)}
+.gate{display:none}
+.js .gate{display:block;position:absolute;inset:0;z-index:-3;perspective:2000px;pointer-events:none}
+.leaf{position:absolute;top:0;bottom:0;width:50.4%;overflow:hidden;background:#24150c;transition:transform 2s var(--ease-door),filter 2s}
+.leaf i{position:absolute;inset:0;background:url(img/gate-leaf.webp) center/cover no-repeat;box-shadow:inset 0 0 80px rgba(0,0,0,.6)}
+.leaf-l{left:0;transform-origin:left center}
+.leaf-r{right:0;transform-origin:right center}
+.leaf-r i{transform:scaleX(-1)}
+.gate::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:6px;transform:translateX(-50%);
+  background:linear-gradient(rgba(255,204,107,0),rgba(255,214,140,.9) 45%,rgba(255,204,107,0));filter:blur(4px);transition:opacity .8s}
+.hero.is-open .leaf-l{transform:rotateY(-104deg);filter:brightness(.6)}
+.hero.is-open .leaf-r{transform:rotateY(104deg);filter:brightness(.6)}
+.hero.is-open .gate::after{opacity:0}
+.hero.is-gone .gate{display:none}
+.hero-text{max-width:620px;padding:clamp(110px,18vh,190px) var(--gutter) 64px}
+.hero h1{font-size:clamp(3.2rem,2rem + 6vw,6.4rem);text-shadow:0 2px 30px rgba(14,11,31,.6)}
+.hero h1 [lang="hi"]{line-height:1.65}
+.lede{margin:10px 0 0;font:italic 500 clamp(1.3rem,1.1rem + .8vw,1.7rem)/1.4 var(--font-display);color:var(--ivory);text-shadow:0 1px 18px rgba(14,11,31,.8)}
+.lede [lang="hi"]{font:400 clamp(1.15rem,1rem + .6vw,1.45rem)/1.75 var(--font-body-hi)}
+.lede .src{display:block;margin-top:6px;font:500 .8rem/1.4 var(--font-ui);font-style:normal;letter-spacing:.06em;color:var(--ivory-faint)}
+/* Closed gate: the title hangs as a sign between the two bells. It fades as the gate swings, then returns on the left over the sky. */
+.js .hero:not(.is-revealed) .hero-text{justify-self:center;align-self:end;margin:0 16px 13vh;padding:24px 36px 30px;max-width:520px;text-align:center;border-radius:22px;
+  background:rgba(14,11,31,.74);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 0 0 1px var(--line-dark),0 24px 60px rgba(0,0,0,.5)}
+.js .hero:not(.is-revealed) .lede{display:none}
+.js .hero.is-open:not(.is-revealed) .hero-text{opacity:0;transition:opacity .35s}
+.js .hero.is-revealed .hero-text{animation:rise 1.1s var(--ease-out) both}
+.open{display:inline-flex;align-items:center;gap:12px;margin-top:28px;min-height:52px;padding:0 26px 0 18px;border:0;border-radius:999px;cursor:pointer;
+  background:var(--lamp);color:var(--ink);font:600 1rem/1 var(--font-ui);box-shadow:0 0 0 6px rgba(255,204,107,.16),0 12px 34px rgba(0,0,0,.45);animation:breathe 2.8s ease-in-out infinite}
+.open [lang="hi"]{font:600 1.1rem/1.65 var(--font-body-hi)}
+.open svg{width:26px;height:26px}
+.cue{display:none;align-items:center;gap:10px;margin-top:28px;min-height:48px;padding:0 20px;border-radius:999px;text-decoration:none;
+  background:rgba(14,11,31,.6);box-shadow:0 0 0 1px rgba(255,204,107,.5);color:var(--lamp);font:600 .95rem/1 var(--font-ui)}
+.cue [lang="hi"]{font:600 1.05rem/1.65 var(--font-body-hi)}
+.hero.is-open .open,html:not(.js) .open{display:none}
+.hero.is-revealed .cue,html:not(.js) .cue{display:inline-flex;animation:rise .8s 1s var(--ease-out) both}
+@keyframes breathe{50%{box-shadow:0 0 0 12px rgba(255,204,107,.08),0 12px 34px rgba(0,0,0,.45)}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+
+/* golden cow-dust motes */
+.dust{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.dust i{position:absolute;bottom:-12px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:rgba(255,214,140,.6);filter:blur(1px);
+  animation:mote var(--d) linear var(--w) infinite;opacity:0}
+@keyframes mote{12%{opacity:.85}100%{transform:translate(var(--dx),-75vh);opacity:0}}
+
+/* ---------- 2. gau-gras: the action ---------- */
+.feed{position:relative;padding:clamp(72px,10vw,128px) 0 clamp(56px,8vw,96px);
+  background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(194,56,29,.16),rgba(194,56,29,0)),var(--night)}
+.sec-head{max-width:720px;margin:0 auto 30px;text-align:center}
+.sec-head h2{font-size:clamp(2.2rem,1.5rem + 2.8vw,3.6rem);margin:10px 0 12px}
+.teach{margin:0 auto;max-width:640px;color:var(--ivory-dim);font-size:1.05rem}
+.teach [lang="hi"]{font-size:1.12rem}
+.stage{position:relative;max-width:1040px;margin:0 auto;aspect-ratio:3/2;border-radius:20px;overflow:hidden;background:#1a1020;
+  box-shadow:0 0 0 1px var(--line-dark),0 34px 90px rgba(0,0,0,.6)}
+.canvas{position:absolute;inset:0}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .8s ease}
+.stage .f-eat{opacity:0}
+.stage.is-eating .f-eat{opacity:1}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 120px rgba(14,11,31,.55)}
+/* where offerings land: the trough right under her muzzle in feed-eat.webp (x 460-860, y 737-809 of 1536x1024) */
+.trough{position:absolute;left:30%;top:72%;width:26%;height:7%;z-index:2;pointer-events:none}
+.drop{position:absolute;left:var(--x);top:var(--y,55%);width:clamp(30px,6vw,64px);transform:translate(-50%,-50%);animation:fall .8s cubic-bezier(.35,.05,.55,1) both;filter:drop-shadow(0 6px 6px rgba(0,0,0,.45))}
+.drop svg{display:block;width:100%;height:auto}
+.drop.is-eaten{opacity:0;transform:translate(-50%,-30%) scale(.55);transition:opacity 1s ease .3s,transform 1.2s ease .3s}
+.drop-jal{width:clamp(56px,11vw,120px);animation:pour .9s ease-out both;filter:none}
+@keyframes fall{0%{transform:translate(-50%,-520%) rotate(-40deg);opacity:0}20%{opacity:1}78%{transform:translate(-50%,-40%) rotate(8deg)}100%{transform:translate(-50%,-50%) rotate(0)}}
+@keyframes pour{0%{transform:translate(-50%,-50%) scale(.2);opacity:0}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
+.drop-jal .ring{fill:none;stroke:rgba(220,240,255,.8);stroke-width:1.2;transform-origin:50% 56%;animation:ring 1.6s ease-out .2s both}
+@keyframes ring{from{transform:scale(.3);opacity:1}to{transform:scale(1.25);opacity:0}}
+.offers{position:relative;z-index:3;display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:-30px auto 0;padding:0 12px}
+.offer{display:inline-flex;align-items:center;gap:10px;min-height:60px;padding:8px 22px 8px 10px;border:0;border-radius:999px;cursor:pointer;
+  background:rgba(20,13,34,.92);box-shadow:0 0 0 1px rgba(255,204,107,.38),0 14px 30px rgba(0,0,0,.5);color:var(--ivory);font:600 1rem/1.2 var(--font-ui);
+  -webkit-tap-highlight-color:transparent;transition:transform .2s var(--ease-out),box-shadow .2s,background .2s}
+.offer [lang="hi"]{font:600 1.1rem/1.65 var(--font-body-hi)}
+.offer small{display:block;font:500 .74rem/1.2 var(--font-ui);color:var(--ivory-faint)}
+.offer small[lang="hi"]{font:400 .86rem/1.65 var(--font-body-hi)}
+.offer svg{width:42px;height:42px;flex:none}
+.offer:hover{background:rgba(44,28,60,.95);box-shadow:0 0 0 1px var(--lamp),0 14px 34px rgba(0,0,0,.5),0 0 30px rgba(255,190,90,.15)}
+.offer:active{transform:scale(.95)}
+.offer.is-given svg{animation:give .6s var(--ease-out)}
+@keyframes give{40%{transform:translateY(-8px) rotate(-10deg) scale(1.12)}}
+.cap{min-height:1.8em;margin:20px 0 0;text-align:center;font:italic 500 1.4rem/1.5 var(--font-display);color:var(--lamp)}
+.cap [lang="hi"]{font:400 1.2rem/1.75 var(--font-body-hi);font-style:normal}
+.cap.is-hint{color:var(--ivory-dim);font-size:1.15rem}
+html[lang="hi"] .cap{font:400 1.2rem/1.75 var(--font-body-hi)}
+.tally{min-height:1.75em;margin:2px 0 0;text-align:center;color:var(--ivory-dim);font-size:.95rem}
+.tally [lang="hi"]{font-size:1.02rem}
+
+/* ---------- 3. people at seva ---------- */
+.seva{position:relative;min-height:min(96svh,900px);display:grid;align-items:start;overflow:hidden;isolation:isolate}
+.seva>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--seva-pos,50% 60%);z-index:-3}
+.seva::before{content:"";position:absolute;inset:0;z-index:-2;
+  background:linear-gradient(var(--night),rgba(14,11,31,.62) 24%,rgba(14,11,31,0) 52%),linear-gradient(0deg,var(--night),rgba(14,11,31,0) 24%)}
+.seva .sec-head{padding-top:clamp(40px,6vw,80px)}
+.seva .teach{color:var(--ivory);text-shadow:0 1px 16px rgba(14,11,31,.9)}
+
+/* ---------- 4. the gaushalas ---------- */
+.list{padding:clamp(40px,6vw,80px) 0 clamp(56px,8vw,96px)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:22px}
+.gaushala{display:grid;grid-template-columns:76px 1fr;gap:20px;padding:28px;border-radius:20px;
+  background:linear-gradient(160deg,rgba(48,28,62,.92),rgba(22,14,36,.96));box-shadow:0 0 0 1px var(--line-dark),0 22px 54px rgba(0,0,0,.4);
+  transition:transform .4s var(--ease-out),box-shadow .4s}
+.gaushala:hover{transform:translateY(-4px);box-shadow:0 0 0 1px rgba(255,204,107,.5),0 28px 64px rgba(0,0,0,.5),0 0 70px rgba(255,190,90,.08)}
+.medal{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;border:4px dotted var(--marigold);
+  background:radial-gradient(circle at 50% 38%,#ffd77a,#d98a26 62%,#8a4512);color:var(--ink);font:400 1.6rem/1.65 var(--font-deva);
+  box-shadow:0 0 0 3px rgba(242,154,29,.18),0 0 34px rgba(242,154,29,.3)}
+.gaushala h3{margin:0;font:600 1.75rem/1.2 var(--font-display)}
+.gaushala h3 [lang="hi"]{font:400 1.6rem/1.65 var(--font-deva)}
+.alt{margin:0;color:var(--ivory-dim);font:500 1.05rem/1.4 var(--font-display)}
+.alt [lang="hi"]{font:400 1rem/1.65 var(--font-deva)}
+.handle{margin:4px 0 14px;color:var(--ivory-faint);font-size:.86rem}
+.desc{margin:0 0 20px}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.links a{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;text-decoration:none;
+  background:rgba(255,204,107,.1);box-shadow:0 0 0 1px rgba(255,204,107,.4);color:var(--lamp);font:600 .95rem/1 var(--font-ui)}
+.links a [lang="hi"]{font:600 1.02rem/1.65 var(--font-body-hi)}
+.links a:hover{background:rgba(255,204,107,.2)}
+.links svg{width:18px;height:18px}
+
+/* ---------- footer ---------- */
+.foot{padding:0 0 calc(48px + env(safe-area-inset-bottom))}
+.note{margin:0 auto;max-width:720px;padding:20px 24px;border-radius:16px;text-align:center;background:rgba(255,204,107,.07);box-shadow:0 0 0 1px var(--line-dark);color:var(--ivory-dim)}
+.foot-links{margin:22px 0 0;text-align:center;font-size:.95rem}
+.foot-links a{color:var(--lamp);text-decoration:none;display:inline-block;padding:10px 8px}
+
+@media (max-width:640px){
+  body{font-size:16px}
+  .bar{height:56px}
+  .mark span{display:none}
+  /* phone: Krishna and the cow fill the frame, so the words sit below them, on the ground */
+  .hero{--hero-pos:72% 50%;align-items:end}
+  .hero-text{padding:0 var(--gutter) 44px}
+  .hero-shade{background:linear-gradient(0deg,var(--night) 4%,rgba(14,11,31,.82) 30%,rgba(14,11,31,0) 56%),linear-gradient(180deg,rgba(14,11,31,.6),rgba(14,11,31,0) 14%)}
+  .feed .wrap{padding:0}
+  .feed .sec-head{padding:0 var(--gutter)}
+  .stage{border-radius:0}
+  .offers{gap:8px;margin-top:-24px}
+  .offer{min-height:56px;padding:6px 14px 6px 8px;gap:8px}
+  .offer svg{width:34px;height:34px}
+  .offer small{display:none}
+  .seva{min-height:86svh}
+  .gaushala{grid-template-columns:1fr;gap:14px;padding:22px 18px}
+}
+@media (max-width:520px){
+  /* phone: a taller scene, cropped to the cow, calf and her end of the trough (image x 3.6%-76%) */
+  .stage{aspect-ratio:auto;height:92vw}
+  .canvas{left:-5vw;right:auto;width:138vw}
+  .drop{width:44px}.drop-jal{width:100px}
+  .offers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:-36px}
+  .offer{flex-direction:column;justify-content:center;gap:0;min-height:86px;padding:10px 4px 8px;border-radius:18px;text-align:center}
+  .offer svg{width:38px;height:38px}
+  .medal{width:60px;height:60px;font-size:1.3rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .dust{display:none}
+}
+</style>
+</head>
+<body>
+<!-- Shared paint for the offering icons (one definition, used by the buttons and by every dropped offering). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="g-roti" cx="44%" cy="38%" r="62%"><stop offset="0" stop-color="#f6d999"/><stop offset=".68" stop-color="#dba45c"/><stop offset="1" stop-color="#a2612a"/></radialGradient>
+    <linearGradient id="g-brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset=".5" stop-color="#d9a03a"/><stop offset="1" stop-color="#8a5614"/></linearGradient>
+    <radialGradient id="g-water" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="rgba(210,236,250,.95)"/><stop offset=".6" stop-color="rgba(120,176,206,.75)"/><stop offset="1" stop-color="rgba(70,120,150,.15)"/></radialGradient>
+    <symbol id="i-roti" viewBox="0 0 64 64"><ellipse cx="32" cy="33" rx="27" ry="24" fill="url(#g-roti)"/><g fill="#7a3e14" opacity=".55"><ellipse cx="22" cy="25" rx="3.4" ry="2.2"/><ellipse cx="38" cy="21" rx="2.4" ry="1.6"/><ellipse cx="43" cy="37" rx="3.8" ry="2.4"/><ellipse cx="26" cy="42" rx="2.3" ry="1.5"/><ellipse cx="33" cy="31" rx="1.7" ry="1.1"/><ellipse cx="17" cy="35" rx="1.5" ry="1"/></g><ellipse cx="32" cy="33" rx="27" ry="24" fill="none" stroke="#8a4c1c" stroke-opacity=".4" stroke-width="1.5"/></symbol>
+    <symbol id="i-chara" viewBox="0 0 64 64"><g fill="none" stroke-linecap="round" stroke-width="3.4"><path d="M32 54C30 40 22 28 9 21" stroke="#5f8f2f"/><path d="M32 54C31 38 28 22 21 7" stroke="#86b63f"/><path d="M32 54C33 38 36 22 43 7" stroke="#6a9e34"/><path d="M32 54C34 40 42 28 55 21" stroke="#4f7d28"/><path d="M32 54C32 36 32 21 32 5" stroke="#98c64e"/><path d="M32 54C29 45 18 39 7 37" stroke="#3f6e2a"/><path d="M32 54C35 45 46 39 57 37" stroke="#5f8f2f"/></g><path d="M24 47h16" stroke="#c8913f" stroke-width="5.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-jal" viewBox="0 0 64 64"><path d="M24 11h16v4c0 2.4 6.4 5.2 9.4 12.4 3.8 9.2-1.4 22.4-17.4 24.6-16-2.2-21.2-15.4-17.4-24.6C17.6 20.2 24 17.4 24 15z" fill="url(#g-brass)"/><path d="M21.5 11h21" stroke="#8a5a16" stroke-width="3.4" stroke-linecap="round"/><path d="M19 35c8.6 3.4 17.4 3.4 26 0" stroke="#fff3c4" stroke-opacity=".5" stroke-width="2" fill="none"/><path d="M44 8c2 3 3 5 0 8-3-3-2-5 0-8z" fill="#bfe3f5"/></symbol>
+    <symbol id="i-pool" viewBox="0 0 120 40"><ellipse cx="60" cy="22" rx="56" ry="15" fill="url(#g-water)"/><ellipse cx="52" cy="18" rx="16" ry="3" fill="rgba(255,255,255,.45)"/></symbol>
+  </defs>
+</svg>
+
+<header class="bar" data-bar>
+  <a class="mark" href="/"><img src="/images/icon-68.webp" alt="" width="32" height="32"><span>Vedansh</span><small lang="hi">गौ सेवा</small></a>
+  <div class="acts">
+    <div class="lang" role="group" aria-label="Language / भाषा">
+      <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+      <button type="button" data-lang="hi" lang="hi" aria-label="हिन्दी">हि</button>
+    </div>
+    <a class="get" href="/get/?utm_source=gauseva&amp;utm_medium=bar"><span class="hi" lang="hi">ऐप पाएँ</span><span class="en" lang="en">Get the app</span></a>
+  </div>
+</header>
+
+<main>
+<!-- 1. The gate opens on Govinda among his cows -->
+<section class="hero" id="dwar" data-hero aria-labelledby="h-hero">
+  <img class="hero-art" src="img/krishna-gau-1600.webp" srcset="img/krishna-gau-900.webp 900w, img/krishna-gau-1600.webp 1536w" sizes="100vw" width="1536" height="1024" fetchpriority="high"
+       alt="गोधूलि बेला में श्रीकृष्ण, एक गाय उनसे सिर सटाए खड़ी है और पास में बछड़ा है" data-alt-hi="गोधूलि बेला में श्रीकृष्ण, एक गाय उनसे सिर सटाए खड़ी है और पास में बछड़ा है" data-alt-en="Krishna at dusk with a cow nuzzling him and a calf at his feet">
+  <div class="gate" aria-hidden="true"><div class="leaf leaf-l"><i></i></div><div class="leaf leaf-r"><i></i></div></div>
+  <div class="dust" data-dust aria-hidden="true"></div>
+  <div class="hero-shade"></div>
+  <div class="hero-text">
+    <p class="kicker"><span class="hi" lang="hi">गोधूलि बेला</span><span class="en" lang="en">At cow-dust hour</span></p>
+    <h1 class="display" id="h-hero"><span class="hi" lang="hi">गौ सेवा</span><span class="en" lang="en">Gau Seva</span></h1>
+    <p class="lede"><span class="hi" lang="hi">श्रीकृष्ण का नाम ही गोविन्द है: गायों को आनन्द देने वाला।</span><span class="en" lang="en">Krishna’s very name, Govinda, means the one who delights the cows.</span></p>
+    <button type="button" class="open" data-open>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4c-1.6 0-2.6 1.2-2.6 2.6v1C9 8.8 7 12.6 7 17v5l-2 3h22l-2-3v-5c0-4.4-2-8.2-6.4-9.4v-1C18.6 5.2 17.6 4 16 4z" fill="#1d120a"/><circle cx="16" cy="28" r="2.4" fill="#1d120a"/></svg>
+      <span class="hi" lang="hi">गौशाला का द्वार खोलें</span><span class="en" lang="en">Open the gaushala gate</span>
+    </button>
+    <a class="cue" href="#gau-gras"><span class="hi" lang="hi">गौ-ग्रास दें</span><span class="en" lang="en">Feed the cow</span> <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<!-- 2. Gau-gras: tap an offering, it drops into the trough, she bends to eat -->
+<section class="feed" id="gau-gras" aria-labelledby="h-feed">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="kicker"><span class="hi" lang="hi">गौ-ग्रास</span><span class="en" lang="en">Gau-gras</span></p>
+      <h2 class="display" id="h-feed"><span class="hi" lang="hi">गौ माता को भोग लगाएँ</span><span class="en" lang="en">Feed Gau Mata</span></h2>
+      <p class="teach"><span class="hi" lang="hi">घर की पुरानी रीति है: भोजन से पहले पहली रोटी गौ-ग्रास के लिए निकालना। दान की शुरुआत उससे जो माँग नहीं सकता।</span><span class="en" lang="en">An old household rule: set aside the first roti for the cow before anyone eats. Giving begins with the one who cannot ask.</span></p>
+    </header>
+    <div class="stage" data-stage><div class="canvas">
+      <img class="f-base" src="img/feed-1600.webp" srcset="img/feed-900.webp 900w, img/feed-1600.webp 1536w" sizes="(max-width:1088px) 100vw, 1040px" width="1536" height="1024" loading="lazy" decoding="async"
+           alt="गौशाला में पत्थर की नाँद के पास खड़ी गाय और उसका बछड़ा" data-alt-hi="गौशाला में पत्थर की नाँद के पास खड़ी गाय और उसका बछड़ा" data-alt-en="A cow and her calf beside a stone trough in a gaushala">
+      <img class="f-eat" src="img/feed-eat-1600.webp" srcset="img/feed-eat-900.webp 900w, img/feed-eat-1600.webp 1536w" sizes="(max-width:1088px) 100vw, 1040px" width="1536" height="1024" loading="lazy" decoding="async" alt="" aria-hidden="true">
+      <div class="trough" data-trough></div>
+    </div></div>
+    <div class="offers" role="group" aria-label="भोग · Offerings">
+      <button type="button" class="offer" data-offer="roti"><svg aria-hidden="true"><use href="#i-roti"/></svg><span><span class="hi" lang="hi">रोटी</span><span class="en" lang="en">Roti</span><small class="hi" lang="hi">गौ-ग्रास</small><small class="en" lang="en">the first roti</small></span></button>
+      <button type="button" class="offer" data-offer="chara"><svg aria-hidden="true"><use href="#i-chara"/></svg><span><span class="hi" lang="hi">हरा चारा</span><span class="en" lang="en">Green fodder</span><small class="hi" lang="hi">ताज़ी घास</small><small class="en" lang="en">fresh grass</small></span></button>
+      <button type="button" class="offer" data-offer="jal"><svg aria-hidden="true"><use href="#i-jal"/></svg><span><span class="hi" lang="hi">जल</span><span class="en" lang="en">Water</span><small class="hi" lang="hi">ठंडा पानी</small><small class="en" lang="en">cool water</small></span></button>
+    </div>
+    <p class="cap" aria-live="polite" data-cap></p>
+    <p class="tally" data-tally></p>
+  </div>
+</section>
+
+<!-- 3. People at seva -->
+<section class="seva" aria-labelledby="h-seva">
+  <img src="img/seva-1600.webp" srcset="img/seva-900.webp 900w, img/seva-1600.webp 1536w" sizes="100vw" width="1536" height="1024" loading="lazy" decoding="async"
+       alt="गौशाला में एक परिवार गायों को रोटी, हरा चारा और जल दे रहा है" data-alt-hi="गौशाला में एक परिवार गायों को रोटी, हरा चारा और जल दे रहा है" data-alt-en="A family at a gaushala feeding the cows roti, green fodder and water">
+  <div class="dust" data-dust aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="kicker"><span class="hi" lang="hi">हर दिन</span><span class="en" lang="en">Every day</span></p>
+      <h2 class="display" id="h-seva"><span class="hi" lang="hi">हर गौशाला में यही सेवा</span><span class="en" lang="en">The same seva, in every gaushala</span></h2>
+      <p class="teach"><span class="hi" lang="hi">कोई रोटी लाता है, कोई चारा, कोई जल। नीचे कुछ गौशालाएँ हैं जिनकी रोज़ की सेवा आप देख सकते हैं।</span><span class="en" lang="en">Someone brings a roti, someone fodder, someone water. Below are gaushalas whose daily seva you can follow.</span></p>
+    </header>
+  </div>
+</section>
+
+<!-- 4. The gaushalas. One <article> each: name and description from its own profile, links to its own pages.
+     No phone numbers, UPI ids or bank details (the test rejects them). -->
+<section class="list" id="gaushalas" aria-labelledby="h-list">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="kicker"><span class="hi" lang="hi">गौशालाएँ</span><span class="en" lang="en">Gaushalas</span></p>
+      <h2 class="display" id="h-list"><span class="hi" lang="hi">इनकी सेवा देखें</span><span class="en" lang="en">Follow their seva</span></h2>
+    </header>
+    <div class="cards">
+
+      <article class="gaushala">
+        <div class="medal" aria-hidden="true">श्री</div>
+        <div>
+          <h3><span class="hi" lang="hi">श्री कृष्ण गौशाला</span><span class="en" lang="en">Shri Krishn Goushala</span></h3>
+          <p class="alt"><span class="hi" lang="en">Shri Krishn Goushala</span><span class="en" lang="hi">श्री कृष्ण गौशाला</span></p>
+          <p class="handle">@shreekrishn_goushala124 · Instagram</p>
+          <p class="desc"><span class="hi" lang="hi">“गौ माता की सेवा ही हमारा धर्म।” निःस्वार्थ सेवा, संरक्षण और संस्कार के भाव से गौवंश की देखभाल। गौशाला की रोज़ की झलकियाँ इनके पेज पर।</span><span class="en" lang="en">“Serving Gau Mata is our dharma.” Selfless care and protection of cows, with daily glimpses from the gaushala on their page.</span></p>
+          <div class="links">
+            <a href="https://www.instagram.com/shreekrishn_goushala124/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg><span class="hi" lang="hi">Instagram पर देखें</span><span class="en" lang="en">See on Instagram</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="gaushala">
+        <div class="medal" aria-hidden="true">गौ</div>
+        <div>
+          <h3><span class="hi" lang="hi">गौ सेवा</span><span class="en" lang="en">Gausewa PB30</span></h3>
+          <p class="alt"><span class="hi" lang="en">Gausewa PB30</span><span class="en" lang="hi">गौ सेवा</span></p>
+          <p class="handle">@gausewa_11 · Instagram, YouTube</p>
+          <p class="desc"><span class="hi" lang="hi">गौशाला से गौ सेवा के वीडियो: बछड़ों और गौवंश की रोज़ की देखभाल। Instagram और YouTube दोनों पर।</span><span class="en" lang="en">Videos of gau seva from the gaushala: everyday care of calves and cattle, on Instagram and YouTube.</span></p>
+          <div class="links">
+            <a href="https://www.instagram.com/gausewa_11/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg><span class="hi" lang="hi">Instagram पर देखें</span><span class="en" lang="en">See on Instagram</span></a>
+            <a href="https://www.youtube.com/@gausewa_11" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg><span class="hi" lang="hi">YouTube पर देखें</span><span class="en" lang="en">See on YouTube</span></a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="note"><span class="hi" lang="hi">वेदांश कोई दान नहीं लेता। हर लिंक गौशाला के अपने पेज पर जाता है।</span><span class="en" lang="en">Vedansh takes no donations. Every link goes to the gaushala’s own page.</span></p>
+    <p class="foot-links"><a href="/mandir/" data-keep-lang><span class="hi" lang="hi">मन्दिर में दर्शन करें</span><span class="en" lang="en">Walk through the Mandir</span></a> · <a href="/">vedansh.app</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var html = document.documentElement;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var pick = function (o) { return o[html.lang] || o.hi; };
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- bell (Web Audio, only on a tap): inharmonic partials of a cast-brass bell, as on /mandir/ ---- */
+  var audio;
+  function bell(base, decay, gain) {
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    audio = audio || new Ctx();
+    if (audio.state === 'suspended') audio.resume();
+    var now = audio.currentTime, out = audio.createGain();
+    out.gain.value = gain;
+    out.connect(audio.destination);
+    [[0.5, 0.55, 1.3], [1, 1, 1], [1.19, 0.55, 0.8], [1.56, 0.42, 0.62], [2, 0.32, 0.5], [2.51, 0.22, 0.42], [2.66, 0.18, 0.36], [3.01, 0.12, 0.3]].forEach(function (p) {
+      var o = audio.createOscillator(), g = audio.createGain();
+      o.type = 'sine';
+      o.frequency.value = base * p[0];
+      g.gain.setValueAtTime(0, now);
+      g.gain.linearRampToValueAtTime(p[1], now + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + decay * p[2]);
+      o.connect(g).connect(out);
+      o.start(now);
+      o.stop(now + decay * p[2] + 0.05);
+    });
+  }
+
+  /* ---- language: both languages are in the page; html[lang] picks one ---- */
+  var TITLE = { hi: 'गौ सेवा · वेदांश', en: 'Gau Seva · Vedansh' };
+  var langBtns = $$('[data-lang]');
+  function paintLang() {
+    document.title = pick(TITLE);
+    langBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === html.lang)); });
+    $$('[data-alt-hi]').forEach(function (img) { img.alt = img.getAttribute('data-alt-' + html.lang); });
+    $$('[data-keep-lang]').forEach(function (a) { a.href = '/mandir/' + (html.lang === 'hi' ? '?lang=hi' : ''); });
+    paintTally();
+    cap.textContent = pick(lastCap || HINT);
+    cap.classList.toggle('is-hint', !lastCap);
+    cap.lang = tallyEl.lang = html.lang;
+  }
+  langBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (b.dataset.lang === html.lang) return;
+      html.lang = b.dataset.lang;
+      var url = new URL(location.href);
+      if (html.lang === 'hi') url.searchParams.delete('lang'); else url.searchParams.set('lang', 'en');
+      history.replaceState(history.state, '', url);
+      paintLang();
+    });
+  });
+
+  /* ---- top bar turns solid once the hero is behind us ---- */
+  var bar = $('[data-bar]');
+  var onScroll = function () { bar.classList.toggle('is-solid', scrollY > innerHeight * 0.6); };
+  addEventListener('scroll', onScroll, { passive: true });
+
+  /* ---- cow-dust motes ---- */
+  $$('[data-dust]').forEach(function (box) {
+    for (var i = 0; i < 16; i++) {
+      var m = document.createElement('i');
+      m.style.cssText = '--x:' + (Math.random() * 100).toFixed(1) + '%;--s:' + (2 + Math.random() * 4).toFixed(1) + 'px;--d:' + (9 + Math.random() * 10).toFixed(1) +
+        's;--w:-' + (Math.random() * 18).toFixed(1) + 's;--dx:' + (Math.random() * 120 - 60).toFixed(0) + 'px';
+      box.appendChild(m);
+    }
+  });
+
+  /* ---- 1. the gate ---- */
+  var hero = $('[data-hero]');
+  function openGate(withBell) {
+    if (hero.classList.contains('is-open')) return;
+    hero.classList.add('is-open');
+    if (withBell) bell(392, 3.4, 0.11);
+    setTimeout(function () { hero.classList.add('is-revealed'); }, reduced ? 0 : 450);
+    setTimeout(function () { hero.classList.add('is-gone'); }, reduced ? 0 : 2200);
+  }
+  $('[data-open]').addEventListener('click', function () { openGate(true); });
+  // Scrolling past the closed gate opens it too (silently: sound needs a tap).
+  addEventListener('scroll', function once() {
+    if (scrollY > 40) { openGate(false); removeEventListener('scroll', once); }
+  }, { passive: true });
+
+  /* ---- 2. gau-gras ---- */
+  var OFFERS = {
+    roti: { cap: { hi: 'गौ माता ने गौ-ग्रास ग्रहण किया।', en: 'She takes the gau-gras.' }, one: { hi: 'रोटी', en: 'roti' } },
+    chara: { cap: { hi: 'गौ माता हरा चारा खा रही हैं।', en: 'She eats the green fodder.' }, one: { hi: 'चारा', en: 'fodder' } },
+    jal: { cap: { hi: 'गौ माता ने जल पिया।', en: 'She drinks the water.' }, one: { hi: 'जल', en: 'water' } }
+  };
+  var stage = $('[data-stage]'), trough = $('[data-trough]'), cap = $('[data-cap]'), tallyEl = $('[data-tally]');
+  var lastCap = null, eatTimer = 0;
+  var HINT = { hi: 'कोई भोग चुनें, गौ माता खाने आएँगी।', en: 'Choose an offering. She will come to eat.' };
+
+  // Today's tally, per visitor, in this browser only. India date, so it resets at IST midnight.
+  var KEY = 'vedansh-gauseva';
+  var today = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);
+  var tally = { date: today, roti: 0, chara: 0, jal: 0 };
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (saved && saved.date === today) tally = saved;
+  } catch (e) { /* storage blocked: the tally lives for this page only */ }
+  function paintTally() {
+    var parts = ['roti', 'chara', 'jal'].filter(function (k) { return tally[k] > 0; })
+      .map(function (k) { return tally[k] + ' ' + pick(OFFERS[k].one); });
+    tallyEl.textContent = parts.length ? pick({ hi: 'आज आपकी सेवा: ', en: 'Your seva today: ' }) + parts.join(' · ') : '';
+  }
+
+  function offer(kind, btn) {
+    var drop = document.createElement('span');
+    drop.className = 'drop drop-' + kind;
+    drop.style.setProperty('--x', (kind === 'jal' ? 50 : 22 + Math.random() * 56).toFixed(0) + '%');
+    drop.style.setProperty('--y', (kind === 'jal' ? 58 : 40 + Math.random() * 30).toFixed(0) + '%');
+    drop.innerHTML = kind === 'jal'
+      ? '<svg viewBox="0 0 120 40" aria-hidden="true"><use href="#i-pool"/><ellipse class="ring" cx="60" cy="22" rx="40" ry="10"/></svg>'
+      : '<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-' + kind + '"/></svg>';
+    trough.appendChild(drop);
+    btn.classList.remove('is-given'); void btn.offsetWidth; btn.classList.add('is-given');
+    bell(660, 1.5, 0.07);
+    // She bends to eat once it lands, eats it, then lifts her head again.
+    setTimeout(function () { stage.classList.add('is-eating'); drop.classList.add('is-eaten'); }, reduced ? 0 : 750);
+    setTimeout(function () { drop.remove(); }, reduced ? 1500 : 2600);
+    clearTimeout(eatTimer);
+    eatTimer = setTimeout(function () { stage.classList.remove('is-eating'); }, reduced ? 2000 : 3400);
+    lastCap = OFFERS[kind].cap;
+    cap.textContent = pick(lastCap);
+    cap.classList.remove('is-hint');
+    tally[kind] += 1;
+    try { localStorage.setItem(KEY, JSON.stringify(tally)); } catch (e) { /* see above */ }
+    paintTally();
+  }
+  $$('[data-offer]').forEach(function (b) { b.addEventListener('click', function () { offer(b.dataset.offer, b); }); });
+
+  paintLang();
+  onScroll();
+})();
+</script>
+</body>
+</html>
