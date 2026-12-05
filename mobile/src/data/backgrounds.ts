@@ -106,6 +106,7 @@ const sourceBackgrounds: Record<string, BackgroundImage> = {
   'radha-naam': backgroundImages.deity_radha_krishna,
   'jai-shri-ram': backgroundImages.deity_rama_darbar,
   'sita-ram-naam': backgroundImages.deity_rama_darbar,
+  'jai-jai-ram-sitaram': backgroundImages.deity_rama_darbar,
   'saraswati-moola-mantra': backgroundImages.deity_saraswati_veena,
   'mahamrityunjaya-mantra': shivaStrotamImages.shiva,
   'rudra-mantra': shivaStrotamImages.shiva,

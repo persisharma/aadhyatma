@@ -24,7 +24,17 @@ The app makes sound three ways, and they are **mutually exclusive**:
    `audioRemoteRequest` via `audioAssetManifest.json`. (`hare-rama.mp3` + `gayatri-mantra.mp3` stay
    bundled because the japam loop `require`s them for offline alarm playback.)
 2. **The japam loop** — a component-scoped looping player inside `JapamAudioPlayer` that also
-   drives the bead count.
+   drives the bead count. Most clips are bundled (`om-namah-shivaya`, plus the audio-library
+   `hare-rama`/`gayatri` renditions `require`d for offline alarm playback), but the melodic
+   **naam loops** (`radha-naam`, `sita-ram-naam`, `jai-jai-ram-sitaram`) are **CDN-served off-bundle**
+   (`japamAudioAssetManifest.json`, prefix `japam-audio`; `getJapamAudioRemote` mirrors
+   `audioRemoteRequest`). `RemoteJapamAudioPlayer` downloads the clip once via `cachedAssetUri`
+   then loops the local copy ("Preparing audio…" until ready; "Audio not available" + retry on a
+   failed fetch). Each naam loop is **seam-matched to an integer name count** (trimmed to a whole
+   number of naam periods, endpoints waveform-aligned, 100 ms equal-power crossfade baked in) so
+   the native hard loop wraps without an audible restart and `duration ÷ repetitions` puts one name
+   on every bead (83 / 32 / 4; see design.md §35). The clip sources live in
+   `mobile/assets/japam-audio-loops/` (committed for R2 publish, never `require`d → not bundled).
 3. **Read aloud (पाठ सुनें)** — on-device TTS via `expo-speech`, reader-scoped, added July 2026.
    Covers the ~15 texts that will never get a recording — for whichever reading languages the
    device actually has a voice for; it never substitutes one language for another.
