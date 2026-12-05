@@ -60,21 +60,21 @@ padavalis), Hindi Wikisource, BhaktiBharat, Bhajan Sandhya.
 | `jai-ganesh-pyare` | जय गणेश जय गणेश जय गणेश प्यारे | `ganesha` | unknown | **HOLD-ID** |
 | `jai-jai-ganpati-jayati-ganesh` | जय जय गणपति जयति गणेश | `ganesha` | unknown | **HOLD-ID** |
 | — | श्री गणेश अथर्वशीर्ष | `ganesha` | — | **DUP** — shipped in `ganesh-stotram/chapter-02.json` |
-| `payo-ji-maine-ram-ratan-dhan` | पायो जी मैंने राम रतन धन पायो | `rama` | Meerabai | **TODO** |
-| `raghupati-raghav-rajaram` | रघुपति राघव राजाराम | `rama` | traditional Ram-dhun (often credited to Lakshmanacharya; unconfirmed) | **TODO** — owner decision 2026-11-19: ship the **original Ram-dhun**, not the Gandhi/Paluskar version. Identity anchor to verify: the Ram-only verses (e.g. `सुंदर विग्रह मेघश्याम, गंगा तुलसी शालिग्राम`). Exclude the later lines `ईश्वर अल्लाह तेरो नाम, सबको सन्मति दे भगवान`. Attribution: credit Lakshmanacharya only if both sources name him; otherwise `पारम्परिक / Traditional`. Record the excluded variant in `source.notes`. |
-| `thumak-chalat-ramchandra` | ठुमक चलत रामचन्द्र | `rama` | Tulsidas, *Gitavali* | **TODO** |
+| `payo-ji-maine-ram-ratan-dhan` | पायो जी मैंने राम रतन धन पायो | `rama` | Meerabai | **READY** — draft integration; editorial/roman and device verification pending |
+| `raghupati-raghav-rajaram` | रघुपति राघव राजाराम | `rama` | traditional Ram-dhun (often credited to Lakshmanacharya; unconfirmed) | **READY** — draft integration; editorial/roman and device verification pending — owner decision 2026-11-19: ship the **original Ram-dhun**, not the Gandhi/Paluskar version. Identity anchor to verify: the Ram-only verses (e.g. `सुंदर विग्रह मेघश्याम, गंगा तुलसी शालिग्राम`). Exclude the later lines `ईश्वर अल्लाह तेरो नाम, सबको सन्मति दे भगवान`. Attribution: credit Lakshmanacharya only if both sources name him; otherwise `पारम्परिक / Traditional`. Record the excluded variant in `source.notes`. |
+| `thumak-chalat-ramchandra` | ठुमक चलत रामचन्द्र | `rama` | Tulsidas, *Gitavali* | **READY** — draft integration; editorial/roman and device verification pending |
 | — | इतनी शक्ति हमें देना दाता | other | film *Ankush* (1986) | **HOLD-©** — exclude |
 | `chhup-chhup-aaye-shyam` | छुप छुप आये श्याम ले के ग्वाल बाल | `krishna` | unknown | **HOLD-ID** |
 | — | दर्शन दो घनश्याम नाथ मेरी अखियाँ प्यासी | `krishna` | film *Narsi Bhagat* (1957) | **HOLD-©** — exclude |
 | `gokul-mein-bajat-badhai` | गोकुल में बजत बधाई | `krishna` | traditional / Braj | **TODO** — establish the poet |
 | `hari-sundar-nand-mukund` | हरि सुन्दर नन्द मुकुन्द | `krishna` | traditional nama-kirtan | **TODO** |
 | `jag-mein-sundar-hain-do-naam` | जग में सुन्दर हैं दो नाम | `krishna`, `rama` | unknown | **HOLD-ID** |
-| `jai-jai-radha-raman-hari-bol` | जय जय राधा रमण हरि बोल | `krishna`, `radha` | traditional nama-kirtan | **TODO** |
+| `jai-jai-radha-raman-hari-bol` | जय जय राधा रमण हरि बोल | `krishna`, `radha` | traditional nama-kirtan | **READY** — draft integration; editorial/roman and device verification pending |
 | `koi-kahe-kanha-koi-kahe-shyam` | कोई कहे कान्हा कोई कहे श्याम | `krishna` | unknown | **HOLD-ID** |
 | — | कृष्ण जिनका नाम है गोकुल जिनका धाम है | `krishna` | likely modern | **HOLD-©** |
 | `lalla-ki-painjaniya` | लल्ला की पैंजनिया बाजे रे | `krishna` | unknown | **HOLD-ID** |
 | — | राधे राधे जपो, चले आयेंगे बिहारी | `krishna` | modern | **HOLD-©** — exclude |
-| `shri-krishna-govind-hare-murari` | श्री कृष्ण गोविन्द हरे मुरारी | `krishna` | traditional nama-kirtan | **TODO** |
+| `shri-krishna-govind-hare-murari` | श्री कृष्ण गोविन्द हरे मुरारी | `krishna` | traditional nama-kirtan | **READY** — draft integration; editorial/roman and device verification pending |
 | — | आरती कीजे शैल सुता की | `parvati` | — | **AARTI** — not in the app yet; add to the Aarti category instead |
 
 ## Rajasthani bhajans (owner request)
@@ -83,17 +83,17 @@ padavalis), Hindi Wikisource, BhaktiBharat, Bhajan Sandhya.
 |---|---|---|---|---|
 | `thali-bhar-kar-layi-khichdo` | थाली भरकर ल्याई रे खीचड़ो | `krishna` · राजस्थानी | traditional, Karma Bai | **TODO** — many sung variants; collate stanza order |
 | `mhane-chakar-rakho-ji` | म्हाने चाकर राखो जी | `krishna` · राजस्थानी | Meerabai | **TODO** |
-| `pag-ghungroo-bandh-meera-nachi` | पग घुँघरू बाँध मीरा नाची रे | `krishna` · राजस्थानी | Meerabai | **TODO** |
+| `pag-ghungroo-bandh-meera-nachi` | पग घुँघरू बाँध मीरा नाची रे | `krishna` · राजस्थानी | Meerabai | **READY** — draft integration; editorial/roman and device verification pending |
 | `mere-to-girdhar-gopal` | मेरे तो गिरधर गोपाल दूसरो न कोई | `krishna` · राजस्थानी | Meerabai | **TODO** |
 | `khamma-khamma-runicha-ra-dhani` | खम्मा खम्मा ओ धणी रुणिचा रा | Baba Ramdev · राजस्थानी | traditional | **TODO** — needs a decision on a non-registry deity (Ramdev Pir); file under the regional group, not a new deity id |
-| `man-lago-mero-yaar-fakiri-mein` | मन लागो मेरो यार फकीरी में | निर्गुण · राजस्थानी/मालवी | Kabir | **TODO** |
+| `man-lago-mero-yaar-fakiri-mein` | मन लागो मेरो यार फकीरी में | निर्गुण · राजस्थानी/मालवी | Kabir | **READY** — draft integration; editorial/roman and device verification pending |
 | `jhini-jhini-bini-chadariya` | झीनी झीनी बीनी चदरिया | निर्गुण | Kabir | **TODO** |
 
 ## Regional / local bhajans (owner request)
 
 | Proposed id | Title | Region | Subject | Status / note |
 |---|---|---|---|---|
-| `kanch-hi-bans-ke-bahangiya` | काँच ही बाँस के बहँगिया | Bhojpuri / Magahi | Chhath (`surya`) | **TODO** |
+| `kanch-hi-bans-ke-bahangiya` | काँच ही बाँस के बहँगिया | Bhojpuri / Magahi | Chhath (`surya`) | **READY** — draft integration; editorial/roman and device verification pending |
 | `kelwa-ke-paat-par` | केलवा के पात पर उगेलन सूरजमल | Bhojpuri | Chhath (`surya`) | **TODO** |
 | `aaj-biraj-mein-hori-re-rasiya` | आज बिरज में होरी रे रसिया | Braj | Holi rasiya (`krishna`) | **TODO** |
 | `jay-jay-bhairavi` | जय जय भैरवि असुर भयाउनि | Maithili | Vidyapati (`durga`) | **TODO** |
@@ -118,3 +118,7 @@ padavalis), Hindi Wikisource, BhaktiBharat, Bhajan Sandhya.
 ## 2026-12-05 first content checkpoint
 
 Two regional texts collated in the draft PR: Vaishnav Jan To (5 stanzas) and Sundar Te Dhyan (4 couplets). See payload source notes for edition variants and URLs. Remaining 20 TODO and 19 HOLD-ID rows are not integrated; copyright holds remain excluded. Native and full CI acceptance pending. No OTA or release.
+
+## Expanded content checkpoint (same PR)
+
+Eight more traditional texts integrated (ten total): Raghupati Raghav Rajaram, Payo Ji Maine Ram Ratan Dhan Payo, Pag Ghungroo Bandh Meera Nachi, Man Lago Mero Yaar Fakiri Mein, Jai Jai Radha Raman Hari Bol, Shri Krishna Govind Hare Murari, Thumak Chalat Ramchandra, Kanch Hi Bans Ke Bahangiya. No audio, arrangement or modern extra verses. The remaining 12 traditional candidates and 19 identity holds are still pending collation. Modern/film rights holds unchanged; lyrics are a distinct copyright from sound recordings. Source notes identify sung variants and review requirements. No release.

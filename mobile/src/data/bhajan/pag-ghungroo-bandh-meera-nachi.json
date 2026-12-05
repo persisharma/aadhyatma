@@ -1,0 +1,106 @@
+{
+  "id": "pag-ghungroo-bandh-meera-nachi",
+  "titleHi": "पग घुँघरू बाँध मीरा नाची रे",
+  "titleEn": "Pag Ghungroo Bandh Meera Nachi",
+  "subtitleHi": "५ पद · अर्थ सहित",
+  "subtitleEn": "5 stanzas · with meaning",
+  "group": "rajasthani",
+  "attributionHi": "मीराबाई",
+  "attributionEn": "Meerabai",
+  "language": "raj",
+  "source": {
+    "baseText": "Gurumaa complete five-line recension and Roman reading",
+    "referenceUrls": [
+      "https://gurumaa.com/read/bhajan-lyrics/meera/pag-ghungroo-re",
+      "https://anjas.org/pad/pag-ghungharu-bandhi-miran-nachi-meerabaai-pad",
+      "https://kavitakosh.org/kk/%E0%A4%AA%E0%A4%97_%E0%A4%98%E0%A5%82%E0%A4%81%E0%A4%98%E0%A4%B0%E0%A5%82_%E0%A4%AC%E0%A4%BE%E0%A4%81%E0%A4%A7_%E0%A4%AE%E0%A5%80%E0%A4%B0%E0%A4%BE_%E0%A4%A8%E0%A4%BE%E0%A4%9A%E0%A5%80_%E0%A4%B0%E0%A5%87_/_%E0%A4%AE%E0%A5%80%E0%A4%B0%E0%A4%BE%E0%A4%AC%E0%A4%BE%E0%A4%88"
+    ],
+    "retrievedOn": "2026-12-05",
+    "notes": "Gurumaa complete five-line recension and Roman reading; Anjas Meera Muktavali and Kavita Kosh confirm the same five units with dialect differences (न्यात instead of सास; आपहि instead of हो गई आप ही). Use one reading; no modern additional lyrics. Editorial meanings; romanization and dialect spellings require reviewer sign-off."
+  },
+  "counts": {
+    "totalVerses": 5
+  },
+  "verses": [
+    {
+      "id": "pag-ghungroo-bandh-meera-nachi-1",
+      "type": "refrain",
+      "section": "body",
+      "number": 1,
+      "labelHi": "ध्रुवपद",
+      "labelEn": "Refrain",
+      "lines": [
+        "पग घुंघरू बांध मीरा नाची रे।"
+      ],
+      "linesEn": [
+        "Pag ghungharoo baandh meeraa naachee re."
+      ],
+      "meaningHi": "मीरा प्रभु के प्रेम में पैरों में घुँघरू बाँधकर नाच उठीं।",
+      "meaningEn": "Mira tied bells to her ankles and danced in love of the Lord."
+    },
+    {
+      "id": "pag-ghungroo-bandh-meera-nachi-2",
+      "type": "stanza",
+      "section": "body",
+      "number": 2,
+      "labelHi": "पद १",
+      "labelEn": "Stanza 1",
+      "lines": [
+        "मैं तो मेरे नारायण की, हो गई आप ही दासी रे।"
+      ],
+      "linesEn": [
+        "Main to mere naaraayaṇa kee, ho gaii aap hee daasee re."
+      ],
+      "meaningHi": "मैंने अपनी इच्छा से नारायण की सेवा स्वीकार कर ली है।",
+      "meaningEn": "I have willingly become the servant of my Narayana."
+    },
+    {
+      "id": "pag-ghungroo-bandh-meera-nachi-3",
+      "type": "stanza",
+      "section": "body",
+      "number": 3,
+      "labelHi": "पद २",
+      "labelEn": "Stanza 2",
+      "lines": [
+        "लोग कहें मीरा भई बावरी, सास कहे कुल नासी रे।"
+      ],
+      "linesEn": [
+        "Log kahen meeraa bhaii baavaree, saas kahe kul naasee re."
+      ],
+      "meaningHi": "लोग मीरा को पागल और सास कुल की मर्यादा भंग करने वाली कहती है।",
+      "meaningEn": "People call Mira mad, and her mother-in-law says she has disgraced the family."
+    },
+    {
+      "id": "pag-ghungroo-bandh-meera-nachi-4",
+      "type": "stanza",
+      "section": "body",
+      "number": 4,
+      "labelHi": "पद ३",
+      "labelEn": "Stanza 3",
+      "lines": [
+        "विष का प्याला राणा जी ने भेजा, पीवत मीरा हांसी रे।"
+      ],
+      "linesEn": [
+        "Viṣ kaa pyaalaa raaṇaa jee ne bhejaa, peevat meeraa haansee re."
+      ],
+      "meaningHi": "राणा ने विष का प्याला भेजा; मीरा उसे पीते हुए भी हँसीं।",
+      "meaningEn": "The Rana sent a cup of poison, yet Mira smiled as she drank."
+    },
+    {
+      "id": "pag-ghungroo-bandh-meera-nachi-5",
+      "type": "stanza",
+      "section": "body",
+      "number": 5,
+      "labelHi": "पद ४",
+      "labelEn": "Stanza 4",
+      "lines": [
+        "मीरा के प्रभु गिरधर नागर, सहज मिले अविनाशी रे।"
+      ],
+      "linesEn": [
+        "Meeraa ke prabhu giradhar naagar, sahaj mile avinaashee re."
+      ],
+      "meaningHi": "मीरा को अपने अविनाशी प्रभु गिरधर सहज प्रेम से प्राप्त हुए।",
+      "meaningEn": "Mira found her eternal Lord Giridhar through natural, loving devotion."
+    }
+  ]
+}

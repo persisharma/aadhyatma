@@ -160,6 +160,14 @@ export type LibraryEntry = {
 };
 
 export const library: readonly LibraryEntry[] = [
+  { id: 'raghupati-raghav-rajaram', nameHi: 'रघुपति राघव राजाराम', nameEn: 'Raghupati Raghav Rajaram', sub: '४ पद · अर्थ सहित', subEn: '4 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['rama'], verseCount: 4 },
+  { id: 'payo-ji-maine-ram-ratan-dhan', nameHi: 'पायो जी मैंने राम रतन धन पायो', nameEn: 'Payo Ji Maine Ram Ratan Dhan Payo', sub: '५ पद · अर्थ सहित', subEn: '5 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['rama', 'krishna'], verseCount: 5 },
+  { id: 'pag-ghungroo-bandh-meera-nachi', nameHi: 'पग घुँघरू बाँध मीरा नाची रे', nameEn: 'Pag Ghungroo Bandh Meera Nachi', sub: '५ पद · अर्थ सहित', subEn: '5 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['krishna'], verseCount: 5 },
+  { id: 'man-lago-mero-yaar-fakiri-mein', nameHi: 'मन लागो मेरो यार फकीरी में', nameEn: 'Man Lago Mero Yaar Fakiri Mein', sub: '६ पद · अर्थ सहित', subEn: '6 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['rama'], verseCount: 6 },
+  { id: 'jai-jai-radha-raman-hari-bol', nameHi: 'जय जय राधा रमण हरि बोल', nameEn: 'Jai Jai Radha Raman Hari Bol', sub: '१ पद · अर्थ सहित', subEn: '1 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['krishna', 'radha'], verseCount: 1 },
+  { id: 'shri-krishna-govind-hare-murari', nameHi: 'श्री कृष्ण गोविन्द हरे मुरारी', nameEn: 'Shri Krishna Govind Hare Murari', sub: '१ पद · अर्थ सहित', subEn: '1 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['krishna', 'vishnu'], verseCount: 1 },
+  { id: 'thumak-chalat-ramchandra', nameHi: 'ठुमक चलत रामचन्द्र', nameEn: 'Thumak Chalat Ramchandra', sub: '५ पद · अर्थ सहित', subEn: '5 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['rama'], verseCount: 5 },
+  { id: 'kanch-hi-bans-ke-bahangiya', nameHi: 'काँच ही बाँस के बहँगिया', nameEn: 'Kanch Hi Bans Ke Bahangiya', sub: '८ पद · अर्थ सहित', subEn: '8 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['surya'], verseCount: 8 },
   { id: 'sundar-te-dhyan', nameHi: 'सुंदर ते ध्यान उभे विटेवरी', nameEn: 'Sundar Te Dhyan', sub: '४ पद · अर्थ सहित', subEn: '4 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['vishnu', 'krishna'], verseCount: 4 },
   { id: 'vaishnav-jan-to', nameHi: 'वैष्णव जन तो तेने कहिये', nameEn: 'Vaishnav Jan To', sub: '५ पद · अर्थ सहित', subEn: '5 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['vishnu', 'rama'], verseCount: 5 },
   {

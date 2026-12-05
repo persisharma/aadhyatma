@@ -58,3 +58,7 @@ yet, so the Bhajan tab shows no door.
 ## 2026-12-05 content checkpoint
 
 Draft content integration adds two regional bhajans, Vaishnav Jan To and Sundar Te Dhyan, with nine reader pages. All four registry parts are included. Native and full CI verification pending. Other backlog rows remain unshipped.
+
+## Expanded content checkpoint
+
+Same draft now contains ten traditional texts with complete lyrics of chosen recensions, source references, Roman reading and editorial meanings. No audio integration. Native, editorial, CI and remaining backlog checks pending.
