@@ -36,7 +36,6 @@ import {
 import {
   getGitaChapter,
   gitaChaptersManifest,
-  type GitaVerse,
 } from './gita';
 import { getGarudPuranChapter, garudPuranChaptersManifest } from './garud-puran';
 import { BHAGAVATAM_ID, bhagavatamChaptersManifest, getBhagavatamChapter } from './bhagavatam';
@@ -98,6 +97,7 @@ import { getBhajan } from './bhajan';
 import { VIDHI_ENTRIES, type VidhiEntry } from './vidhi';
 import { getPurposeMeta } from './purposes';
 import { purposesForText } from './discoveryMeta';
+import { verseLinesByLang } from '../utils/localize';
 import { MatchRank, normalize, rankAny } from './searchNormalize';
 
 const CHALISA_IDS: readonly ChalisaId[] = [
@@ -397,7 +397,7 @@ function buildDeityEntries(): readonly SearchDeityEntry[] {
 /**
  * Index ONE library entry, as a sequence of small units of work. Each `yield`
  * is a point where the build may pause and hand the thread back. The heavy
- * sources yield inside themselves — once per chapter (the Gītā, Sundarkand and
+ * sources yield inside themselves — per Gita verse, per chapter (Sundarkand and
  * the stotram corpora) or per temple (Theerth) — because an entry-sized unit
  * was far too coarse: the Gītā alone measured ~225 ms, over a dozen frames.
  */
@@ -697,7 +697,7 @@ function* pushChapteredGita(
 ) {
   for (const ch of manifest) {
     const chapter = getChapter(ch.chapter);
-    chapter.verses.forEach((v: GitaVerse, idx) => {
+    for (const [idx, v] of chapter.verses.entries()) {
       const reference = v.scriptureRef ?? `${ch.chapter}.${v.number}`;
       out.push(
         makeVerseEntry({
@@ -710,12 +710,18 @@ function* pushChapteredGita(
           labelEn: `Verse ${reference}`,
           linesHi: v.sanskrit,
           linesEn: v.transliteration,
+          readerLines: entry.id === 'bhagavad-gita'
+            ? (['en', 'gu', 'kn'] as const).flatMap(lang =>
+                verseLinesByLang(lang, v.sanskrit, v.transliteration, reference))
+            : undefined,
           meaningHi: v.meaningHi,
           meaningEn: v.meaningEn,
         })
       );
-    });
-    // One chapter per unit: a whole corpus in one go is a dropped frame.
+      // Regional rendering and folding run inside the existing lazy build.
+      // Let the scheduler check its time budget between Gita verses.
+      if (entry.id === 'bhagavad-gita') yield;
+    }
     yield;
   }
 }
@@ -1064,6 +1070,7 @@ function makeVerseEntry(p: {
   labelEn: string;
   linesHi: readonly string[];
   linesEn: readonly string[];
+  readerLines?: readonly string[];
   meaningHi: string;
   meaningEn: string;
 }): SearchVerseEntry {
@@ -1080,6 +1087,11 @@ function makeVerseEntry(p: {
     p.meaningEn,
   ];
   const fieldsNorm = fields.map(normalize);
+  for (const line of p.readerLines ?? []) {
+    const alias = normalize(line);
+    // Preserve the rank of text already discoverable in its authored spelling.
+    if (alias && !fieldsNorm.some(field => field.includes(alias))) fieldsNorm.push(alias);
+  }
   const id = `verse:${p.sourceId}:${p.chapter ?? '_'}:${p.verseIndex}`;
   return {
     type: 'verse',
