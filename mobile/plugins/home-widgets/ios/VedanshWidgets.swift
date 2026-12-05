@@ -176,48 +176,6 @@ private struct HeritageFiligree: View {
   }
 }
 
-// Small almanac cameo from the approved design: a warm temple spire/flag.
-// Purely decorative, with no unsupported festival, direction or time claim.
-private struct TempleDawnCameo: View {
-  let palette: WidgetPalette
-  var body: some View {
-    ZStack {
-      Circle()
-        .fill(RadialGradient(colors: [palette.gold.opacity(0.25), .clear],
-                             center: .center, startRadius: 2, endRadius: 36))
-        .frame(width: 66, height: 66)
-      Canvas { context, size in
-        let x = size.width
-        let y = size.height
-        var building = Path()
-        building.move(to: CGPoint(x: 0.20 * x, y: 0.80 * y))
-        building.addLine(to: CGPoint(x: 0.80 * x, y: 0.80 * y))
-        building.addLine(to: CGPoint(x: 0.73 * x, y: 0.68 * y))
-        building.addLine(to: CGPoint(x: 0.27 * x, y: 0.68 * y))
-        building.closeSubpath()
-        context.fill(building, with: .color(palette.saffronDeep.opacity(0.54)))
-        var spire = Path()
-        spire.move(to: CGPoint(x: 0.34 * x, y: 0.68 * y))
-        spire.addLine(to: CGPoint(x: 0.38 * x, y: 0.42 * y))
-        spire.addLine(to: CGPoint(x: 0.50 * x, y: 0.18 * y))
-        spire.addLine(to: CGPoint(x: 0.62 * x, y: 0.42 * y))
-        spire.addLine(to: CGPoint(x: 0.66 * x, y: 0.68 * y))
-        spire.closeSubpath()
-        context.fill(spire, with: .color(palette.saffronDeep.opacity(0.58)))
-        var flag = Path()
-        flag.move(to: CGPoint(x: 0.50 * x, y: 0.20 * y))
-        flag.addLine(to: CGPoint(x: 0.50 * x, y: 0.04 * y))
-        flag.addLine(to: CGPoint(x: 0.76 * x, y: 0.11 * y))
-        flag.addLine(to: CGPoint(x: 0.50 * x, y: 0.15 * y))
-        context.stroke(flag, with: .color(palette.gold), lineWidth: 1)
-      }
-      .frame(width: 57, height: 57)
-    }
-    .accessibilityHidden(true)
-    .allowsHitTesting(false)
-  }
-}
-
 private struct FestivalMountain: Shape {
   func path(in rect: CGRect) -> Path {
     var outline = Path()
@@ -267,11 +225,10 @@ private struct WidgetBackdrop: View {
                       y: square ? height * 0.5 + 4 : geo.size.height * 0.5)
             .accessibilityHidden(true)
         }
-        if surface == .panchang && vivid != nil {
-          TempleDawnCameo(palette: WidgetPalette(night: night))
-            .frame(width: 60, height: 60)
-            .position(x: geo.size.width - 31, y: 36)
-        }
+        // The vivid almanac painting IS the upper-right scene. A native temple
+        // spire used to be drawn on top of it; on a placed small Panchang the
+        // translucent spire sat over the painting's sun and read as two icons
+        // overlapping (Dec 2026 device report). One emblem only.
         if art != nil || vivid != nil {
           HeritageFiligree(palette: WidgetPalette(night: night))
         }
