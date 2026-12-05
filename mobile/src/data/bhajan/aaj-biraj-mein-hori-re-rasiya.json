@@ -1,0 +1,95 @@
+{
+  "id": "aaj-biraj-mein-hori-re-rasiya",
+  "titleHi": "आज बिरज में होरी रे रसिया",
+  "titleEn": "Aaj Biraj Mein Hori Re Rasiya",
+  "subtitleHi": "४ पद · अर्थ सहित",
+  "subtitleEn": "4 stanzas · with meaning",
+  "group": "lok-bhajan",
+  "attributionHi": "पारम्परिक ब्रज लोकगीत",
+  "attributionEn": "Traditional Braj folk song",
+  "language": "bra",
+  "source": {
+    "baseText": "Hindwi Hindi Ke Lokgeet (ed. Maheshpratap Narayan Awasthi, 2002 p308) and Sandeep Kumar's 2013 article confirm the three-stanza folk reading with dialect variants. Use Hindwi Devanagari/Roman columns",
+    "referenceUrls": [
+      "https://www.hindwi.org/folk-songs/vrajii-lokagiit-aaj-biraj-men-horii-re-rasiya-folk-songs",
+      "https://drsandeepkr.wordpress.com/2013/03/14/22/"
+    ],
+    "retrievedOn": "2026-12-05",
+    "notes": "Hindwi Hindi Ke Lokgeet (ed. Maheshpratap Narayan Awasthi, 2002 p308) and Sandeep Kumar's 2013 article confirm the three-stanza folk reading with dialect variants. Use Hindwi Devanagari/Roman columns; no modern verses or film arrangement. Editorial meanings; reviewer sign-off pending."
+  },
+  "counts": {
+    "totalVerses": 4
+  },
+  "verses": [
+    {
+      "id": "aaj-biraj-mein-hori-re-rasiya-1",
+      "type": "refrain",
+      "section": "body",
+      "number": 1,
+      "labelHi": "ध्रुवपद",
+      "labelEn": "Refrain",
+      "lines": [
+        "आज बिरज में होरी, रे रसिया।"
+      ],
+      "linesEn": [
+        "aaj biraj me.n horii, re rasiyaa"
+      ],
+      "meaningHi": "हे रसिक, आज ब्रज में होली का उत्सव है।",
+      "meaningEn": "O joyous beloved, today Holi is celebrated in Braj."
+    },
+    {
+      "id": "aaj-biraj-mein-hori-re-rasiya-2",
+      "type": "stanza",
+      "section": "body",
+      "number": 2,
+      "labelHi": "पद १",
+      "labelEn": "Stanza 1",
+      "lines": [
+        "उड़त गुलाल लाल भए बादर, केसर रंग में बोरी, रे रसिया।",
+        "बाजत ताल मृदंग झाँझ ढफ, और मँजीरन जोरी, रे रसिया॥"
+      ],
+      "linesEn": [
+        "uDat gulaal laal bha.e baadar, kesar ra.ng me.n borii, re rasiya",
+        "baajat taal mrida.ng jhaa.njh Dhaph, aur ma.njiiran jorii, re rasiyaa"
+      ],
+      "meaningHi": "गुलाल उड़ने से बादल लाल हो गए हैं और सब केसरिया रंग में भीग रहे हैं। मृदंग, झाँझ, ढफ और मंजीरे बज रहे हैं।",
+      "meaningEn": "Flying gulal turns the clouds red and all are drenched in saffron colour; drums, cymbals and hand percussion resound."
+    },
+    {
+      "id": "aaj-biraj-mein-hori-re-rasiya-3",
+      "type": "stanza",
+      "section": "body",
+      "number": 3,
+      "labelHi": "पद २",
+      "labelEn": "Stanza 2",
+      "lines": [
+        "फेंट गुलाल हाथ पिचकारी, मारत भर भर झोरी, रे रसिया।",
+        "इत सों आये कुँवर कन्हैया, उत सों कुँवरि किसोरी, रे रसिया॥"
+      ],
+      "linesEn": [
+        "phe.nT gulaal haath pichkaarii, maarat bhar bhar jhorii, re rasiya",
+        "it so.n aaye ku.nvar kanhaiya, ut so.n ku.nvri kisorii, re rasiyaa"
+      ],
+      "meaningHi": "हाथों में पिचकारियाँ हैं और झोली भर-भरकर गुलाल उड़ाया जा रहा है। एक ओर से कन्हैया और दूसरी ओर से राधा रानी आती हैं।",
+      "meaningEn": "With water sprayers in hand, they scatter handfuls of gulal. Young Kanhaiya arrives from one side, Radha from the other."
+    },
+    {
+      "id": "aaj-biraj-mein-hori-re-rasiya-4",
+      "type": "stanza",
+      "section": "body",
+      "number": 4,
+      "labelHi": "पद ३",
+      "labelEn": "Stanza 3",
+      "lines": [
+        "नंद गाँव के जुरे हैं सखा सब, बरसाने की गोरी, रे रसिया।",
+        "दोउ मिलि फाग परस्पर खेलैं, कहि-कहि होरी होरी, रे रसिया॥"
+      ],
+      "linesEn": [
+        "nand gaa.nv ke jure hai.n sakha sab, barsaane kii gorii, re rasiya",
+        "do.u mili phaag paraspar khelai.n, kahi-kahi horii horii, re rasiyaa"
+      ],
+      "meaningHi": "नंदगाँव के सखा और बरसाने की गोपियाँ एकत्र हैं। दोनों दल मिलकर प्रेम से फाग खेलते हैं और होली की पुकार लगाते हैं।",
+      "meaningEn": "Nandgaon's friends and Barsana's women gather together, playing Holi with one another and calling out in celebration."
+    }
+  ]
+}

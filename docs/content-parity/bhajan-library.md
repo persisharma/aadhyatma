@@ -53,7 +53,7 @@ padavalis), Hindi Wikisource, BhaktiBharat, Bhajan Sandhya.
 | — | अम्बे तू है जगदम्बे काली | `durga` | — | **DUP** — shipped as aarti `ambe-tu-hai-jagdambe-kali` |
 | `durge-durge-jai-jai-maa` | दुर्गे दुर्गे जय जय माँ | `durga` | unknown | **HOLD-ID** |
 | `he-bhavani-bhagwati-maa` | हे भवानी भगवती माँ तुझ नमो तुझ नमो | `durga` | unknown | **HOLD-ID** |
-| `jai-durge-durgati-pariharini` | जय दुर्गे दुर्गति परिहारिणी | `durga` | Sanskrit stuti | **TODO** — confirm it is not already inside `durga-stotram` |
+| `jai-durge-durgati-pariharini` | जय दुर्गे दुर्गति परिहारिणी | `durga` | Sanskrit stuti | **READY** — draft integration; editorial/roman and device verification pending — confirm it is not already inside `durga-stotram` |
 | `nav-durga-ki-jot` | नव दुर्गा की जोत जगाओ रे | `durga` | unknown | **HOLD-ID** |
 | `ganesh-pratham-smaranam` | गणेश प्रथम स्मरणम् | `ganesha` | unknown | **HOLD-ID** |
 | `ganesh-sharanam` | गणेश शरणम्, शरणम् गणेश | `ganesha` | traditional nama-kirtan | **TODO** |
@@ -84,7 +84,7 @@ padavalis), Hindi Wikisource, BhaktiBharat, Bhajan Sandhya.
 | `thali-bhar-kar-layi-khichdo` | थाली भरकर ल्याई रे खीचड़ो | `krishna` · राजस्थानी | traditional, Karma Bai | **TODO** — many sung variants; collate stanza order |
 | `mhane-chakar-rakho-ji` | म्हाने चाकर राखो जी | `krishna` · राजस्थानी | Meerabai | **READY** — draft integration; editorial/roman and device verification pending |
 | `pag-ghungroo-bandh-meera-nachi` | पग घुँघरू बाँध मीरा नाची रे | `krishna` · राजस्थानी | Meerabai | **READY** — draft integration; editorial/roman and device verification pending |
-| `mere-to-girdhar-gopal` | मेरे तो गिरधर गोपाल दूसरो न कोई | `krishna` · राजस्थानी | Meerabai | **TODO** |
+| `mere-to-girdhar-gopal` | मेरे तो गिरधर गोपाल दूसरो न कोई | `krishna` · राजस्थानी | Meerabai | **READY** — draft integration; editorial/roman and device verification pending |
 | `khamma-khamma-runicha-ra-dhani` | खम्मा खम्मा ओ धणी रुणिचा रा | Baba Ramdev · राजस्थानी | traditional | **TODO** — needs a decision on a non-registry deity (Ramdev Pir); file under the regional group, not a new deity id |
 | `man-lago-mero-yaar-fakiri-mein` | मन लागो मेरो यार फकीरी में | निर्गुण · राजस्थानी/मालवी | Kabir | **READY** — draft integration; editorial/roman and device verification pending |
 | `jhini-jhini-bini-chadariya` | झीनी झीनी बीनी चदरिया | निर्गुण | Kabir | **READY** — draft integration; editorial/roman and device verification pending |
@@ -95,7 +95,7 @@ padavalis), Hindi Wikisource, BhaktiBharat, Bhajan Sandhya.
 |---|---|---|---|---|
 | `kanch-hi-bans-ke-bahangiya` | काँच ही बाँस के बहँगिया | Bhojpuri / Magahi | Chhath (`surya`) | **READY** — draft integration; editorial/roman and device verification pending |
 | `kelwa-ke-paat-par` | केलवा के पात पर उगेलन सूरजमल | Bhojpuri | Chhath (`surya`) | **TODO** |
-| `aaj-biraj-mein-hori-re-rasiya` | आज बिरज में होरी रे रसिया | Braj | Holi rasiya (`krishna`) | **TODO** |
+| `aaj-biraj-mein-hori-re-rasiya` | आज बिरज में होरी रे रसिया | Braj | Holi rasiya (`krishna`) | **READY** — draft integration; editorial/roman and device verification pending |
 | `jay-jay-bhairavi` | जय जय भैरवि असुर भयाउनि | Maithili | Vidyapati (`durga`) | **READY** — draft integration; editorial/roman and device verification pending |
 | `vaishnav-jan-to` | वैष्णव जन तो तेने कहिये | Gujarati | Narsinh Mehta | **READY** — draft integration; native/editorial review pending |
 | `sundar-te-dhyan` | सुंदर ते ध्यान उभे विटेवरी | Marathi | Tukaram abhang (`vishnu`/Vitthal) | **READY** — draft integration; native/editorial review pending |
@@ -126,3 +126,18 @@ Eight more traditional texts integrated (ten total): Raghupati Raghav Rajaram, P
 ## Third content checkpoint (same PR)
 
 Thirteen integrated: three additional saint-poet texts from Meera Vani/Muktavali, Kabir Parmarth Sopan/Gurumaa, and Vidyapati Ke Geet/IGNOU. Nine traditional candidates still pending; all identity and rights holds retained. No audio. Native/CI/editorial verification pending.
+
+## Fourth content checkpoint (same PR)
+
+Sixteen traditional bhajans now integrated. Remaining six TODO rows require the following checks. Owner reaffirmed text only, no song audio. Copyright in words and recordings is separate; no modern verses may be shipped without rights evidence.
+
+| Pending traditional candidate | Evidence / next step |
+|---|---|
+| Ganesh Sharanam | Sanskrit Documents satsanga bhajans and Chinmaya Mission RDU no.13 agree on three lines; third deity name सारीश / Shareesha differs; check identity and correct metadata. |
+| Gokul Mein Bajat Badhai | Sahaja Geet song 39, Bhajan Ganga id 5371, Golden Hindi Bhajans P.D. Jalota Roman reading; align dialect readings (notably fourth stanza) and confirm Surdas attribution. |
+| Hari Sundar Nand Mukunda | Triveni Mandir 2012 booklet and Chinmaya Portland Swaranjali no.39 have shorter form; Music Nova 2020 lists an expanded recording; verify origin of complete words, avoid modern extras. |
+| Thali Bhar Kar Layi Khichdo | SatsangPremi and Shyam Aashirwad explicitly name Sohan Lal Lohakar within the words; determine the rights of that composition and independently establish any older Karma Bai text. |
+| Khamma Khamma Runicha Ra Dhani | Raigar Samaj and JVBI folk-literature excerpt confirm traditional refrain, but full variants differ; Bhajan Diary and BhaktiLyrics versions have different stories and conflicting lyric credits. |
+| Kelwa Ke Paat Par | Bhajan Ganga id 19161 and YugalSarkar have folk wording; Sharda Sinha versions have conflicting modern lyricist/traditional credits. Need rights clarification for exact chosen text, not recordings. |
+
+The 19 identity holds and 5 original rights holds remain. Native and CI/editorial verification still pending. No release.

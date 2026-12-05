@@ -64,3 +64,5 @@ Draft content integration adds two regional bhajans, Vaishnav Jan To and Sundar 
 Same draft now contains ten traditional texts with complete lyrics of chosen recensions, source references, Roman reading and editorial meanings. No audio integration. Native, editorial, CI and remaining backlog checks pending.
 
 Third checkpoint: 13 traditional texts integrated, including three more complete saint-poet pads. Pending editorial and native verification.
+
+Fourth checkpoint: sixteen texts integrated; remaining six candidate source/rights issues documented in the acquisition manifest. No audio changes. CI and native/editorial QA pending.

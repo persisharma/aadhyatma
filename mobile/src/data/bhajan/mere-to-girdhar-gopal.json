@@ -1,0 +1,116 @@
+{
+  "id": "mere-to-girdhar-gopal",
+  "titleHi": "मेरे तो गिरधर गोपाल दूसरो न कोई",
+  "titleEn": "Mere To Girdhar Gopal",
+  "subtitleHi": "५ पद · अर्थ सहित",
+  "subtitleEn": "5 stanzas · with meaning",
+  "group": "rajasthani",
+  "attributionHi": "मीराबाई",
+  "attributionEn": "Meerabai",
+  "language": "raj",
+  "source": {
+    "baseText": "Meera Muktavali as reproduced by NCERT Aroh class 11 and Anjas (independent reproductions of the same named edition)",
+    "referenceUrls": [
+      "https://anjas.org/pad/mere-to-giradhar-gopal-meerabaai-pad",
+      "https://philoid.com/ncert/chapter/khar110",
+      "https://omkiranbhakti.com/mere-to-girdhar-gopal.html"
+    ],
+    "retrievedOn": "2026-12-05",
+    "notes": "Meera Muktavali as reproduced by NCERT Aroh class 11 and Anjas (independent reproductions of the same named edition); OmKiran search excerpt confirms full five-couplet Roman reading. Roman spelling follows that excerpt; dialect spelling differences in the two transcriptions documented. Retain NCERT reading and all ten lines, not expanded performance recensions. Editorial meanings; reviewer sign-off pending."
+  },
+  "counts": {
+    "totalVerses": 5
+  },
+  "verses": [
+    {
+      "id": "mere-to-girdhar-gopal-1",
+      "type": "refrain",
+      "section": "body",
+      "number": 1,
+      "labelHi": "ध्रुवपद",
+      "labelEn": "Refrain",
+      "lines": [
+        "मेरे तो गिरधर गोपाल, दूसरो न कोई",
+        "जा के सिर मोर-मुकुट, मेरो पति सोई"
+      ],
+      "linesEn": [
+        "Mere to girdhar gopal, dusro na koi",
+        "Jake sir mor mukut, mero pati soi"
+      ],
+      "meaningHi": "मेरे अपने केवल गिरधर गोपाल हैं। जिनके सिर पर मोर मुकुट है, वही मेरे स्वामी हैं।",
+      "meaningEn": "Giridhar Gopal alone is mine; the one with the peacock crown is my beloved Lord."
+    },
+    {
+      "id": "mere-to-girdhar-gopal-2",
+      "type": "stanza",
+      "section": "body",
+      "number": 2,
+      "labelHi": "पद १",
+      "labelEn": "Stanza 1",
+      "lines": [
+        "छांड़ि दयी कुल की कानि, कहा करिहै कोई?",
+        "संतन ढिग बैठि - बैठि, लोक-लाज खोयी"
+      ],
+      "linesEn": [
+        "Chhanri dayi kul ki kani, kaha karihai koi",
+        "Santan dhig baithi baithi, lok-laj khoyi"
+      ],
+      "meaningHi": "मैंने कुल की लोकमर्यादा छोड़ दी है। संतों के साथ बैठकर संसार के संकोच से मुक्त हो गई हूँ।",
+      "meaningEn": "I have left family conventions behind; sitting with saints, I have lost my concern for worldly opinion."
+    },
+    {
+      "id": "mere-to-girdhar-gopal-3",
+      "type": "stanza",
+      "section": "body",
+      "number": 3,
+      "labelHi": "पद २",
+      "labelEn": "Stanza 2",
+      "lines": [
+        "अंसुवन जल सींचि - सींचि, प्रेम- बेलि बोयी",
+        "अब त बेलि फैल गयी, आणंद - फल होयी"
+      ],
+      "linesEn": [
+        "Ansuvan jal sinchi sinchi, prem-beli boyi",
+        "Ab ta beli phaili gayi, anand-phal hoyi"
+      ],
+      "meaningHi": "आँसुओं से सींचकर प्रेम की बेल बोई। अब वह फैलकर आनंद का फल देने लगी है।",
+      "meaningEn": "Watering the vine of love with my tears, I planted it; now it has spread and bears the fruit of joy."
+    },
+    {
+      "id": "mere-to-girdhar-gopal-4",
+      "type": "stanza",
+      "section": "body",
+      "number": 4,
+      "labelHi": "पद ३",
+      "labelEn": "Stanza 3",
+      "lines": [
+        "दूध की मथनियाँ बड़े प्रेम से विलोयी",
+        "दधि मथि घृत काढ़ि लियो, डारि दयी छोयी"
+      ],
+      "linesEn": [
+        "Dudh ki mathniya bare prem se biloyi",
+        "Dadhi mathi ghrit karhi liyo, dari dayi chhoyi"
+      ],
+      "meaningHi": "प्रेम से दही मथकर घी रूपी सार निकाल लिया और शेष को छोड़ दिया।",
+      "meaningEn": "With love I churned the curd, drew out its essence as ghee, and discarded the remainder."
+    },
+    {
+      "id": "mere-to-girdhar-gopal-5",
+      "type": "stanza",
+      "section": "body",
+      "number": 5,
+      "labelHi": "पद ४",
+      "labelEn": "Stanza 4",
+      "lines": [
+        "भगत देखि राजी हुयी, जगत देखि रोयी",
+        "दासि मीरा लाल गिरधर! तारो अब मोही"
+      ],
+      "linesEn": [
+        "Bhagat dekhi raji huyi, jagat dekhi royi",
+        "Dasi miran lal girdhar! taro ab mohi"
+      ],
+      "meaningHi": "भक्तों को देखकर मीरा प्रसन्न होती हैं, संसार को देखकर रोती हैं। हे गिरधर लाल, अपनी दासी को भवसागर से तारिए।",
+      "meaningEn": "Mira rejoices on seeing devotees and weeps at the world. O beloved Giridhar, carry your servant across the ocean of existence."
+    }
+  ]
+}

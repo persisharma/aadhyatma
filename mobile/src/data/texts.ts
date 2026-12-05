@@ -160,6 +160,9 @@ export type LibraryEntry = {
 };
 
 export const library: readonly LibraryEntry[] = [
+  { id: 'mere-to-girdhar-gopal', nameHi: 'मेरे तो गिरधर गोपाल दूसरो न कोई', nameEn: 'Mere To Girdhar Gopal', sub: '५ पद · अर्थ सहित', subEn: '5 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['krishna'], verseCount: 5 },
+  { id: 'jai-durge-durgati-pariharini', nameHi: 'जय दुर्गे दुर्गति परिहारिणी', nameEn: 'Jai Durge Durgati Pariharini', sub: '५ पद · अर्थ सहित', subEn: '5 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['durga'], verseCount: 5 },
+  { id: 'aaj-biraj-mein-hori-re-rasiya', nameHi: 'आज बिरज में होरी रे रसिया', nameEn: 'Aaj Biraj Mein Hori Re Rasiya', sub: '४ पद · अर्थ सहित', subEn: '4 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['krishna', 'radha'], verseCount: 4 },
   { id: 'mhane-chakar-rakho-ji', nameHi: 'म्हाने चाकर राखो जी', nameEn: 'Mhane Chakar Rakho Ji', sub: '७ पद · अर्थ सहित', subEn: '7 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['krishna'], verseCount: 7 },
   { id: 'jhini-jhini-bini-chadariya', nameHi: 'झीनी झीनी बीनी चदरिया', nameEn: 'Jhini Jhini Bini Chadariya', sub: '७ पद · अर्थ सहित', subEn: '7 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: [], verseCount: 7 },
   { id: 'jay-jay-bhairavi', nameHi: 'जय जय भैरवि असुर भयाउनि', nameEn: 'Jay Jay Bhairavi', sub: '४ पद · अर्थ सहित', subEn: '4 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['durga', 'kali'], verseCount: 4 },
