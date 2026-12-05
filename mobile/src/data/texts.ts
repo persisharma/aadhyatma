@@ -160,6 +160,9 @@ export type LibraryEntry = {
 };
 
 export const library: readonly LibraryEntry[] = [
+  { id: 'mhane-chakar-rakho-ji', nameHi: 'म्हाने चाकर राखो जी', nameEn: 'Mhane Chakar Rakho Ji', sub: '७ पद · अर्थ सहित', subEn: '7 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['krishna'], verseCount: 7 },
+  { id: 'jhini-jhini-bini-chadariya', nameHi: 'झीनी झीनी बीनी चदरिया', nameEn: 'Jhini Jhini Bini Chadariya', sub: '७ पद · अर्थ सहित', subEn: '7 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: [], verseCount: 7 },
+  { id: 'jay-jay-bhairavi', nameHi: 'जय जय भैरवि असुर भयाउनि', nameEn: 'Jay Jay Bhairavi', sub: '४ पद · अर्थ सहित', subEn: '4 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['durga', 'kali'], verseCount: 4 },
   { id: 'raghupati-raghav-rajaram', nameHi: 'रघुपति राघव राजाराम', nameEn: 'Raghupati Raghav Rajaram', sub: '४ पद · अर्थ सहित', subEn: '4 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['rama'], verseCount: 4 },
   { id: 'payo-ji-maine-ram-ratan-dhan', nameHi: 'पायो जी मैंने राम रतन धन पायो', nameEn: 'Payo Ji Maine Ram Ratan Dhan Payo', sub: '५ पद · अर्थ सहित', subEn: '5 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['rama', 'krishna'], verseCount: 5 },
   { id: 'pag-ghungroo-bandh-meera-nachi', nameHi: 'पग घुँघरू बाँध मीरा नाची रे', nameEn: 'Pag Ghungroo Bandh Meera Nachi', sub: '५ पद · अर्थ सहित', subEn: '5 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['krishna'], verseCount: 5 },

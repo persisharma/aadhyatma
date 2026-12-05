@@ -36,6 +36,9 @@ export type BhajanCatalogRow = {
  * texts are collated — the Bhajan tab hides the shelf's door while it is.
  */
 export const bhajanCatalog: readonly BhajanCatalogRow[] = [
+  { id: 'mhane-chakar-rakho-ji', group: 'rajasthani' },
+  { id: 'jhini-jhini-bini-chadariya', group: 'rajasthani' },
+  { id: 'jay-jay-bhairavi', group: 'lok-bhajan' },
   { id: 'raghupati-raghav-rajaram', group: 'rama' },
   { id: 'payo-ji-maine-ram-ratan-dhan', group: 'rama' },
   { id: 'pag-ghungroo-bandh-meera-nachi', group: 'rajasthani' },

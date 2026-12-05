@@ -54,6 +54,9 @@ export type BhajanData = {
  * `bhajanLibrary.test.ts` pins this map to `bhajanCatalog` one-to-one.
  */
 export const bhajanLoaders: Readonly<Record<string, () => unknown>> = {
+  'mhane-chakar-rakho-ji': () => require('./mhane-chakar-rakho-ji.json'),
+  'jhini-jhini-bini-chadariya': () => require('./jhini-jhini-bini-chadariya.json'),
+  'jay-jay-bhairavi': () => require('./jay-jay-bhairavi.json'),
   'raghupati-raghav-rajaram': () => require('./raghupati-raghav-rajaram.json'),
   'payo-ji-maine-ram-ratan-dhan': () => require('./payo-ji-maine-ram-ratan-dhan.json'),
   'pag-ghungroo-bandh-meera-nachi': () => require('./pag-ghungroo-bandh-meera-nachi.json'),

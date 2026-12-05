@@ -1,0 +1,98 @@
+{
+  "id": "jay-jay-bhairavi",
+  "titleHi": "जय जय भैरवि असुर भयाउनि",
+  "titleEn": "Jay Jay Bhairavi",
+  "subtitleHi": "४ पद · अर्थ सहित",
+  "subtitleEn": "4 stanzas · with meaning",
+  "group": "lok-bhajan",
+  "attributionHi": "विद्यापति",
+  "attributionEn": "Vidyapati",
+  "language": "mai",
+  "source": {
+    "baseText": "Hindwi Vidyapati Ke Geet (Vani 2011 p9) gives four couplets and Roman column; IGNOU Vidyapati Padavali and Videha Maithili confirm the four-couplet structure and minor textual variants",
+    "referenceUrls": [
+      "https://www.hindwi.org/pad/jay-jay-bhairav-asur-bhayaauni-vidyapati-pad",
+      "https://www.egyankosh.ac.in/bitstream/123456789/24233/1/Unit-2.pdf",
+      "https://gajendrathakur.blogspot.com/2009/01/blog-post_24.html"
+    ],
+    "retrievedOn": "2026-12-05",
+    "notes": "Hindwi Vidyapati Ke Geet (Vani 2011 p9) gives four couplets and Roman column; IGNOU Vidyapati Padavali and Videha Maithili confirm the four-couplet structure and minor textual variants. Retain the Hindwi reading भैरव in lines (title retains manifest spelling भैरवि). Roman column encoding artifacts removed. Editorial meanings; reviewer sign-off pending."
+  },
+  "counts": {
+    "totalVerses": 4
+  },
+  "verses": [
+    {
+      "id": "jay-jay-bhairavi-1",
+      "type": "refrain",
+      "section": "body",
+      "number": 1,
+      "labelHi": "ध्रुवपद",
+      "labelEn": "Refrain",
+      "lines": [
+        "जय जय भैरव असुर-भयाउनि, पसुपति-भामिनि माया।",
+        "सहज सुमति बर दिअहे गोसाउनि अनुगति गति तुअ पाया॥"
+      ],
+      "linesEn": [
+        "jay jay bhairav asur-bhayaa.uni, pasupti-bhaamini maaya",
+        "sahaj sumti bar di.ahe gosaa.uni anugti gati tu. paayaa"
+      ],
+      "meaningHi": "असुरों को भयभीत करने वाली शिव की शक्ति भैरवी की जय हो। माता, सहज सद्बुद्धि का वर दीजिए; आपके चरण ही मेरे आश्रय हैं।",
+      "meaningEn": "Glory to Bhairavi, Shiva's power who terrifies demons. Mother, grant me sound wisdom; your feet are my refuge."
+    },
+    {
+      "id": "jay-jay-bhairavi-2",
+      "type": "stanza",
+      "section": "body",
+      "number": 2,
+      "labelHi": "पद १",
+      "labelEn": "Stanza 1",
+      "lines": [
+        "बासर-रैनि सबासन सोभित चरन, चंद्रमनि चूड़ा।",
+        "कतओक दैत्य मारि मुँह मेलल, कतन उगिलि करु कूड़ा॥"
+      ],
+      "linesEn": [
+        "baasar-raini sabaasan sobhit charan, cha.ndramni chuuDa",
+        "kat.ok daity maari mu.nh melal, katan ugili karu kuuDaa"
+      ],
+      "meaningHi": "दिन-रात शवासन पर आपके चरण सुशोभित हैं, सिर पर चंद्रमणि है। आपने अनेक दैत्यों का संहार किया और उन्हें निःसत्त्व कर दिया।",
+      "meaningEn": "Day and night your feet shine upon the corpse-seat, with a moon jewel upon your head. You destroy countless demons and reduce their power to nothing."
+    },
+    {
+      "id": "jay-jay-bhairavi-3",
+      "type": "stanza",
+      "section": "body",
+      "number": 3,
+      "labelHi": "पद २",
+      "labelEn": "Stanza 2",
+      "lines": [
+        "सामर बरन, नयन अनुरंजित, जलद-जोग फुल कोका।",
+        "कट-कट बिकट ओठ-पुट पाँड़रि लिधुर-फेन उठ फोका॥"
+      ],
+      "linesEn": [
+        "saamar baran, nayan anura.njit, jalad-jog phul koka",
+        "kaT-kaT bikaT oTha-puT paa.nDri lidhur-phen uTh phokaa"
+      ],
+      "meaningHi": "आपका वर्ण श्याम है, लाल आँखें बादलों के बीच खिले कमलों जैसी हैं। आपके उग्र मुख और रक्तिम झाग से रौद्र रूप प्रकट होता है।",
+      "meaningEn": "Your dark complexion and red eyes resemble lotuses among rainclouds. Your fierce mouth and blood-coloured foam reveal your formidable aspect."
+    },
+    {
+      "id": "jay-jay-bhairavi-4",
+      "type": "stanza",
+      "section": "body",
+      "number": 4,
+      "labelHi": "पद ३",
+      "labelEn": "Stanza 3",
+      "lines": [
+        "घन-घन-घनन धुधुर कत बाजए, हन-हन कर तुअ काता।",
+        "विद्यापति कवि तुअ पद सेवक, पुत्र बिसरु जनि माता॥"
+      ],
+      "linesEn": [
+        "ghan-ghan-ghanan dhudhur kat baaja.e, han-han kar tu. kaata",
+        "vidyaapati kavi tu. pad sevak, putr bisru jani maataa"
+      ],
+      "meaningHi": "कमर के घुँघरू गूँजते हैं और हाथ की कृपाण प्रहार करती है। कवि विद्यापति आपके चरणों का सेवक है; हे माता, अपने पुत्र को न भूलिए।",
+      "meaningEn": "The bells at your waist resound and the sword in your hand strikes. Poet Vidyapati serves your feet; Mother, do not forget your child."
+    }
+  ]
+}

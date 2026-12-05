@@ -82,12 +82,12 @@ padavalis), Hindi Wikisource, BhaktiBharat, Bhajan Sandhya.
 | Proposed id | Title | Group / deity | Attribution | Status / note |
 |---|---|---|---|---|
 | `thali-bhar-kar-layi-khichdo` | थाली भरकर ल्याई रे खीचड़ो | `krishna` · राजस्थानी | traditional, Karma Bai | **TODO** — many sung variants; collate stanza order |
-| `mhane-chakar-rakho-ji` | म्हाने चाकर राखो जी | `krishna` · राजस्थानी | Meerabai | **TODO** |
+| `mhane-chakar-rakho-ji` | म्हाने चाकर राखो जी | `krishna` · राजस्थानी | Meerabai | **READY** — draft integration; editorial/roman and device verification pending |
 | `pag-ghungroo-bandh-meera-nachi` | पग घुँघरू बाँध मीरा नाची रे | `krishna` · राजस्थानी | Meerabai | **READY** — draft integration; editorial/roman and device verification pending |
 | `mere-to-girdhar-gopal` | मेरे तो गिरधर गोपाल दूसरो न कोई | `krishna` · राजस्थानी | Meerabai | **TODO** |
 | `khamma-khamma-runicha-ra-dhani` | खम्मा खम्मा ओ धणी रुणिचा रा | Baba Ramdev · राजस्थानी | traditional | **TODO** — needs a decision on a non-registry deity (Ramdev Pir); file under the regional group, not a new deity id |
 | `man-lago-mero-yaar-fakiri-mein` | मन लागो मेरो यार फकीरी में | निर्गुण · राजस्थानी/मालवी | Kabir | **READY** — draft integration; editorial/roman and device verification pending |
-| `jhini-jhini-bini-chadariya` | झीनी झीनी बीनी चदरिया | निर्गुण | Kabir | **TODO** |
+| `jhini-jhini-bini-chadariya` | झीनी झीनी बीनी चदरिया | निर्गुण | Kabir | **READY** — draft integration; editorial/roman and device verification pending |
 
 ## Regional / local bhajans (owner request)
 
@@ -96,7 +96,7 @@ padavalis), Hindi Wikisource, BhaktiBharat, Bhajan Sandhya.
 | `kanch-hi-bans-ke-bahangiya` | काँच ही बाँस के बहँगिया | Bhojpuri / Magahi | Chhath (`surya`) | **READY** — draft integration; editorial/roman and device verification pending |
 | `kelwa-ke-paat-par` | केलवा के पात पर उगेलन सूरजमल | Bhojpuri | Chhath (`surya`) | **TODO** |
 | `aaj-biraj-mein-hori-re-rasiya` | आज बिरज में होरी रे रसिया | Braj | Holi rasiya (`krishna`) | **TODO** |
-| `jay-jay-bhairavi` | जय जय भैरवि असुर भयाउनि | Maithili | Vidyapati (`durga`) | **TODO** |
+| `jay-jay-bhairavi` | जय जय भैरवि असुर भयाउनि | Maithili | Vidyapati (`durga`) | **READY** — draft integration; editorial/roman and device verification pending |
 | `vaishnav-jan-to` | वैष्णव जन तो तेने कहिये | Gujarati | Narsinh Mehta | **READY** — draft integration; native/editorial review pending |
 | `sundar-te-dhyan` | सुंदर ते ध्यान उभे विटेवरी | Marathi | Tukaram abhang (`vishnu`/Vitthal) | **READY** — draft integration; native/editorial review pending |
 
@@ -122,3 +122,7 @@ Two regional texts collated in the draft PR: Vaishnav Jan To (5 stanzas) and Sun
 ## Expanded content checkpoint (same PR)
 
 Eight more traditional texts integrated (ten total): Raghupati Raghav Rajaram, Payo Ji Maine Ram Ratan Dhan Payo, Pag Ghungroo Bandh Meera Nachi, Man Lago Mero Yaar Fakiri Mein, Jai Jai Radha Raman Hari Bol, Shri Krishna Govind Hare Murari, Thumak Chalat Ramchandra, Kanch Hi Bans Ke Bahangiya. No audio, arrangement or modern extra verses. The remaining 12 traditional candidates and 19 identity holds are still pending collation. Modern/film rights holds unchanged; lyrics are a distinct copyright from sound recordings. Source notes identify sung variants and review requirements. No release.
+
+## Third content checkpoint (same PR)
+
+Thirteen integrated: three additional saint-poet texts from Meera Vani/Muktavali, Kabir Parmarth Sopan/Gurumaa, and Vidyapati Ke Geet/IGNOU. Nine traditional candidates still pending; all identity and rights holds retained. No audio. Native/CI/editorial verification pending.
