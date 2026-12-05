@@ -56,7 +56,7 @@ padavalis), Hindi Wikisource, BhaktiBharat, Bhajan Sandhya.
 | `jai-durge-durgati-pariharini` | जय दुर्गे दुर्गति परिहारिणी | `durga` | Sanskrit stuti | **READY** — draft integration; editorial/roman and device verification pending — confirm it is not already inside `durga-stotram` |
 | `nav-durga-ki-jot` | नव दुर्गा की जोत जगाओ रे | `durga` | unknown | **HOLD-ID** |
 | `ganesh-pratham-smaranam` | गणेश प्रथम स्मरणम् | `ganesha` | unknown | **HOLD-ID** |
-| `ganesh-sharanam` | गणेश शरणम्, शरणम् गणेश | `ganesha` | traditional nama-kirtan | **TODO** |
+| `ganesh-sharanam` | गणेश शरणम्, शरणम् गणेश | `ganesha` | traditional nama-kirtan | **READY** — draft integration; editorial/roman and device verification pending |
 | `jai-ganesh-pyare` | जय गणेश जय गणेश जय गणेश प्यारे | `ganesha` | unknown | **HOLD-ID** |
 | `jai-jai-ganpati-jayati-ganesh` | जय जय गणपति जयति गणेश | `ganesha` | unknown | **HOLD-ID** |
 | — | श्री गणेश अथर्वशीर्ष | `ganesha` | — | **DUP** — shipped in `ganesh-stotram/chapter-02.json` |
@@ -67,7 +67,7 @@ padavalis), Hindi Wikisource, BhaktiBharat, Bhajan Sandhya.
 | `chhup-chhup-aaye-shyam` | छुप छुप आये श्याम ले के ग्वाल बाल | `krishna` | unknown | **HOLD-ID** |
 | — | दर्शन दो घनश्याम नाथ मेरी अखियाँ प्यासी | `krishna` | film *Narsi Bhagat* (1957) | **HOLD-©** — exclude |
 | `gokul-mein-bajat-badhai` | गोकुल में बजत बधाई | `krishna` | traditional / Braj | **TODO** — establish the poet |
-| `hari-sundar-nand-mukund` | हरि सुन्दर नन्द मुकुन्द | `krishna` | traditional nama-kirtan | **TODO** |
+| `hari-sundar-nand-mukund` | हरि सुन्दर नन्द मुकुन्द | `krishna` | traditional nama-kirtan | **READY** — draft integration; editorial/roman and device verification pending |
 | `jag-mein-sundar-hain-do-naam` | जग में सुन्दर हैं दो नाम | `krishna`, `rama` | unknown | **HOLD-ID** |
 | `jai-jai-radha-raman-hari-bol` | जय जय राधा रमण हरि बोल | `krishna`, `radha` | traditional nama-kirtan | **READY** — draft integration; editorial/roman and device verification pending |
 | `koi-kahe-kanha-koi-kahe-shyam` | कोई कहे कान्हा कोई कहे श्याम | `krishna` | unknown | **HOLD-ID** |
@@ -141,3 +141,7 @@ Sixteen traditional bhajans now integrated. Remaining six TODO rows require the 
 | Kelwa Ke Paat Par | Bhajan Ganga id 19161 and YugalSarkar have folk wording; Sharda Sinha versions have conflicting modern lyricist/traditional credits. Need rights clarification for exact chosen text, not recordings. |
 
 The 19 identity holds and 5 original rights holds remain. Native and CI/editorial verification still pending. No release.
+
+## Fifth content checkpoint (same PR)
+
+18 traditional bhajans integrated. Ganesh Sharanam uses the independently published standalone refuge mantra; Hari Sundar Nand Mukund uses the short 2012 congregational recension, confirmed by temple booklets and official traditional credit. Four TODO remain: Gokul, Khichdo, Khamma, Kelwa (see preceding research); 19 identity holds and 5 rights holds remain. No audio assets, recordings, links in UI, or changes to audio playback. CI/native/editorial sign-off pending.

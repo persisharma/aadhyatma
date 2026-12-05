@@ -160,6 +160,8 @@ export type LibraryEntry = {
 };
 
 export const library: readonly LibraryEntry[] = [
+  { id: 'ganesh-sharanam', nameHi: 'गणेश शरणम्, शरणम् गणेश', nameEn: 'Ganesh Sharanam', sub: '१ पद · अर्थ सहित', subEn: '1 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['ganesha'], verseCount: 1 },
+  { id: 'hari-sundar-nand-mukund', nameHi: 'हरि सुन्दर नन्द मुकुन्द', nameEn: 'Hari Sundar Nand Mukund', sub: '३ पद · अर्थ सहित', subEn: '3 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['krishna', 'vishnu'], verseCount: 3 },
   { id: 'mere-to-girdhar-gopal', nameHi: 'मेरे तो गिरधर गोपाल दूसरो न कोई', nameEn: 'Mere To Girdhar Gopal', sub: '५ पद · अर्थ सहित', subEn: '5 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['krishna'], verseCount: 5 },
   { id: 'jai-durge-durgati-pariharini', nameHi: 'जय दुर्गे दुर्गति परिहारिणी', nameEn: 'Jai Durge Durgati Pariharini', sub: '५ पद · अर्थ सहित', subEn: '5 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['durga'], verseCount: 5 },
   { id: 'aaj-biraj-mein-hori-re-rasiya', nameHi: 'आज बिरज में होरी रे रसिया', nameEn: 'Aaj Biraj Mein Hori Re Rasiya', sub: '४ पद · अर्थ सहित', subEn: '4 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['krishna', 'radha'], verseCount: 4 },

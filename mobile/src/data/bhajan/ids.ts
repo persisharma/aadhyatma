@@ -32,10 +32,12 @@ export type BhajanCatalogRow = {
 };
 
 /**
- * Verified bhajans, in shelf order within each group. Empty until the first
- * texts are collated — the Bhajan tab hides the shelf's door while it is.
+ * Bhajans with collated source references, in shelf order within each group.
+ * An empty catalog hides the shelf door.
  */
 export const bhajanCatalog: readonly BhajanCatalogRow[] = [
+  { id: 'ganesh-sharanam', group: 'ganesha' },
+  { id: 'hari-sundar-nand-mukund', group: 'krishna' },
   { id: 'mere-to-girdhar-gopal', group: 'rajasthani' },
   { id: 'jai-durge-durgati-pariharini', group: 'durga' },
   { id: 'aaj-biraj-mein-hori-re-rasiya', group: 'lok-bhajan' },
