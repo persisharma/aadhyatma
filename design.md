@@ -1665,7 +1665,7 @@ artwork and sharing remain. Single-occasion redesign concepts requested on
 
 **Purpose.** Bhajan lyrics with meaning, read rather than heard — owner request of 5 Nov 2026 ("add a bhajan category inside Bhajan … text only with meaning"). The shelf is a content category (`bhajan` in `texts.ts` / `categories.ts`) whose listing lives **inside the Bhajan tab**, not on the Home grid: `categories.ts` marks it `placement: 'bhajan-tab'` and `HomeScreen` skips such categories, so the grid stays 15 + दान-पुण्य.
 
-**Gate.** Nothing appears until a bhajan clears RULEBOOK §11.1–§11.6 and §34: a verified JSON, a `bhajanCatalog` row and an active `library` entry. With an empty catalog (the state on 15 Nov 2026 — the acquisition backlog is `docs/content-parity/bhajan-library.md`) the Bhajan tab shows no door and the routes are unreachable.
+**Gate.** Nothing appears until a bhajan clears RULEBOOK §11.1–§11.6 and §34: a verified JSON, a `bhajanCatalog` row and an active `library` entry. With an empty catalog the Bhajan tab shows no door and the routes are unreachable. The first content checkpoint (5 Dec 2026) adds two regional bhajans; source variants and pending checks are recorded in `docs/content-parity/bhajan-library.md`.
 
 **Flow.** Bhajan tab → door → `BhajanList` → `BhajanReader`. Both routes are a shared flow (`BhajanStackParamList`, RULEBOOK §6.0.1) registered on the Audio **and** Home stacks: the door pushes on the Audio stack (Back returns to the Bhajan tab, tab bar stays visible); search results, deity pages (§42 groups by category, so a bhajan lists under its deity), routines, resume and bookmarks open the reader on Home through `entryRoutes.ts`.
 

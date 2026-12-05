@@ -160,6 +160,8 @@ export type LibraryEntry = {
 };
 
 export const library: readonly LibraryEntry[] = [
+  { id: 'sundar-te-dhyan', nameHi: 'सुंदर ते ध्यान उभे विटेवरी', nameEn: 'Sundar Te Dhyan', sub: '४ पद · अर्थ सहित', subEn: '4 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['vishnu', 'krishna'], verseCount: 4 },
+  { id: 'vaishnav-jan-to', nameHi: 'वैष्णव जन तो तेने कहिये', nameEn: 'Vaishnav Jan To', sub: '५ पद · अर्थ सहित', subEn: '5 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['vishnu', 'rama'], verseCount: 5 },
   {
     id: 'aditya-hridayam',
     nameHi: 'आदित्य हृदयम्',

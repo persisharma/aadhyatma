@@ -97,8 +97,8 @@ padavalis), Hindi Wikisource, BhaktiBharat, Bhajan Sandhya.
 | `kelwa-ke-paat-par` | केलवा के पात पर उगेलन सूरजमल | Bhojpuri | Chhath (`surya`) | **TODO** |
 | `aaj-biraj-mein-hori-re-rasiya` | आज बिरज में होरी रे रसिया | Braj | Holi rasiya (`krishna`) | **TODO** |
 | `jay-jay-bhairavi` | जय जय भैरवि असुर भयाउनि | Maithili | Vidyapati (`durga`) | **TODO** |
-| `vaishnav-jan-to` | वैष्णव जन तो तेने कहिये | Gujarati | Narsinh Mehta | **TODO** |
-| `sundar-te-dhyan` | सुंदर ते ध्यान उभे विटेवरी | Marathi | Tukaram abhang (`vishnu`/Vitthal) | **TODO** |
+| `vaishnav-jan-to` | वैष्णव जन तो तेने कहिये | Gujarati | Narsinh Mehta | **READY** — draft integration; native/editorial review pending |
+| `sundar-te-dhyan` | सुंदर ते ध्यान उभे विटेवरी | Marathi | Tukaram abhang (`vishnu`/Vitthal) | **READY** — draft integration; native/editorial review pending |
 
 ## Collation rules for this shelf
 
@@ -114,3 +114,7 @@ padavalis), Hindi Wikisource, BhaktiBharat, Bhajan Sandhya.
    regional group (`rajasthani`, `lok-bhajan`). Do not add a deity id for a folk deity.
 5. Devotional only (RULEBOOK §34.5). Dropped on 2026-11-16 as secular folk songs, not
    bhajans: Kesariya Balam, Ghoomar, Gorband, Panihari, Bedu Pako. Do not re-add them.
+
+## 2026-12-05 first content checkpoint
+
+Two regional texts collated in the draft PR: Vaishnav Jan To (5 stanzas) and Sundar Te Dhyan (4 couplets). See payload source notes for edition variants and URLs. Remaining 20 TODO and 19 HOLD-ID rows are not integrated; copyright holds remain excluded. Native and full CI acceptance pending. No OTA or release.

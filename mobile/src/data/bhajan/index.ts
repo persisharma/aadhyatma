@@ -53,7 +53,10 @@ export type BhajanData = {
  * module evaluation until a reader (or the search index) asks for it.
  * `bhajanLibrary.test.ts` pins this map to `bhajanCatalog` one-to-one.
  */
-export const bhajanLoaders: Readonly<Record<string, () => unknown>> = {};
+export const bhajanLoaders: Readonly<Record<string, () => unknown>> = {
+  'sundar-te-dhyan': () => require('./sundar-te-dhyan.json'),
+  'vaishnav-jan-to': () => require('./vaishnav-jan-to.json'),
+};
 
 const cache = new Map<string, BhajanData>();
 

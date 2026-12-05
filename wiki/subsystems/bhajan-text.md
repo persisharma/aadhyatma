@@ -2,7 +2,7 @@
 title: Bhajan text shelf (भजन संग्रह)
 type: subsystem
 sources: [mobile/src/data/bhajan/ids.ts, mobile/src/data/bhajan/index.ts, mobile/src/data/bhajan/shelf.ts, mobile/src/screens/BhajanListScreen.tsx, mobile/src/screens/BhajanReaderScreen.tsx, mobile/src/screens/audio/AudioLibraryScreen.tsx, mobile/src/navigation/entryRoutes.ts, mobile/src/navigation/AudioStackNavigator.tsx, mobile/src/data/categories.ts, docs/content-parity/bhajan-library.md, design.md, RULEBOOK.md]
-last_verified_date: 2026-11-15
+last_verified_date: 2026-12-05
 confidence: high
 status: current
 ---
@@ -54,3 +54,7 @@ yet, so the Bhajan tab shows no door.
   no-op until the first bhajan ships — re-run it natively then.
 - `scripts/gen-route-graph.mts` does not scan `screens/audio/`, so the AudioLibrary → BhajanList
   edge is not in `routeGraph.ts` (ordering-only; harmless).
+
+## 2026-12-05 content checkpoint
+
+Draft content integration adds two regional bhajans, Vaishnav Jan To and Sundar Te Dhyan, with nine reader pages. All four registry parts are included. Native and full CI verification pending. Other backlog rows remain unshipped.

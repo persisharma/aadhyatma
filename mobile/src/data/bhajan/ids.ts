@@ -35,7 +35,10 @@ export type BhajanCatalogRow = {
  * Verified bhajans, in shelf order within each group. Empty until the first
  * texts are collated — the Bhajan tab hides the shelf's door while it is.
  */
-export const bhajanCatalog: readonly BhajanCatalogRow[] = [];
+export const bhajanCatalog: readonly BhajanCatalogRow[] = [
+  { id: 'sundar-te-dhyan', group: 'lok-bhajan' },
+  { id: 'vaishnav-jan-to', group: 'lok-bhajan' },
+];
 
 export const bhajanIds: ReadonlySet<string> = new Set(bhajanCatalog.map((row) => row.id));
 
