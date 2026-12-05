@@ -1,0 +1,135 @@
+{
+  "id": "vaishnav-jan-to",
+  "titleHi": "वैष्णव जन तो तेने कहिये",
+  "titleEn": "Vaishnav Jan To",
+  "subtitleHi": "५ पद · अर्थ सहित",
+  "subtitleEn": "5 stanzas · with meaning",
+  "group": "lok-bhajan",
+  "attributionHi": "नरसिंह मेहता",
+  "attributionEn": "Narsinh Mehta",
+  "language": "gu",
+  "source": {
+    "baseText": "IGNCA Vaishnav Jan To (Devanagari and Roman columns); Gujarati Wikisource pad 117 (comparison)",
+    "referenceUrls": [
+      "https://ignca.gov.in/hi/vaishnavjanto/",
+      "https://gu.wikisource.org/wiki/%E0%AA%B5%E0%AB%88%E0%AA%B7%E0%AB%8D%E0%AA%A3%E0%AA%B5%E0%AA%9C%E0%AA%A8_%E0%AA%A4%E0%AB%8B_%E0%AA%A4%E0%AB%87%E0%AA%A8%E0%AB%87_%E0%AA%B0%E0%AB%87_%E0%AA%95%E0%AA%B9%E0%AB%80%E0%AA%AF%E0%AB%87"
+    ],
+    "retrievedOn": "2026-12-05",
+    "notes": "Five stanzas in both sources, same order. Use the IGNCA Devanagari and Roman columns as one consistent reading; Gujarati pad 117 has minor sung variants (extra रे in opening; निरमल/निश्चल; लागी/वागी; some spelling and spacing). Do not splice. The IGNCA Devanagari column has the typographic ॊ in नरसैयॊ, normalized to ो. Gujarati-language original is public-domain saint-poetry; meanings are editorial."
+  },
+  "counts": {
+    "totalVerses": 5
+  },
+  "verses": [
+    {
+      "id": "vaishnav-jan-to-1",
+      "type": "refrain",
+      "section": "body",
+      "number": 1,
+      "labelHi": "ध्रुवपद",
+      "labelEn": "Refrain",
+      "lines": [
+        "वैष्णव जन तो तेने कहिये",
+        "जे पीड परायी जाणे रे ।",
+        "पर दुःखे उपकार करे तो ये",
+        "मन अभिमान न आणे रे ॥"
+      ],
+      "linesEn": [
+        "vaiṣṇava jana to tene kahiye",
+        "je pīḍa parāyī jāṇe re,",
+        "para duḥkhe upakāra kare to ye",
+        "mana abhimāna na āṇe re"
+      ],
+      "meaningHi": "सच्चा वैष्णव वह है जो दूसरों की पीड़ा समझता है और दुख में उनकी सहायता करता है, पर मन में अहंकार नहीं आने देता।",
+      "meaningEn": "A true Vaishnava understands the pain of others and helps them in distress without allowing pride to enter the heart."
+    },
+    {
+      "id": "vaishnav-jan-to-2",
+      "type": "stanza",
+      "section": "body",
+      "number": 2,
+      "labelHi": "पद २",
+      "labelEn": "Stanza 2",
+      "lines": [
+        "सकळ लोकमां सहुने वंदे,",
+        "निंदा न करे केनी रे ।",
+        "वाच काछ मन निश्चळ राखे,",
+        "धन धन जननी तेनी रे ॥"
+      ],
+      "linesEn": [
+        "sakaḷa loka māṁ sahune vande,",
+        "nindā na kare kenī re,",
+        "vāca kācha mana nischala raakhe,",
+        "dhana dhana jananī tenī re"
+      ],
+      "meaningHi": "वह संसार में सभी का सम्मान करता है, किसी की निंदा नहीं करता और वाणी, आचरण तथा मन को स्थिर रखता है। उसकी माता धन्य है।",
+      "meaningEn": "Such a person respects everyone, speaks ill of no one, and keeps speech, conduct and mind steadfast. Blessed is their mother."
+    },
+    {
+      "id": "vaishnav-jan-to-3",
+      "type": "stanza",
+      "section": "body",
+      "number": 3,
+      "labelHi": "पद ३",
+      "labelEn": "Stanza 3",
+      "lines": [
+        "समदृष्टि ने तृष्णा त्यागी,",
+        "परस्त्री जेने मात रे ।",
+        "जिह्वा थकी असत्य न बोले,",
+        "परधन नव झाले हाथ रे ॥"
+      ],
+      "linesEn": [
+        "sama-dṛṣṭi ne tṛṣṇā tyāgī,",
+        "para-strī jene māta re,",
+        "jihvā thakī asatya na bole,",
+        "para-dhana nava jhāle hātha re"
+      ],
+      "meaningHi": "वह सबको समान दृष्टि से देखता है, तृष्णा त्याग देता है और पराई स्त्री को माता समान मानता है। वह झूठ नहीं बोलता और दूसरे का धन नहीं लेता।",
+      "meaningEn": "Such a person sees all equally, abandons craving, regards another's wife as a mother, speaks no falsehood and does not take another's wealth."
+    },
+    {
+      "id": "vaishnav-jan-to-4",
+      "type": "stanza",
+      "section": "body",
+      "number": 4,
+      "labelHi": "पद ४",
+      "labelEn": "Stanza 4",
+      "lines": [
+        "मोह माया व्यापे नहि जेने,",
+        "दृढ़ वैराग्य जेना मनमां रे ।",
+        "रामनाम शुं ताळी रे लागी,",
+        "सकळ तीरथ तेना तनमां रे ॥"
+      ],
+      "linesEn": [
+        "moha māyā vyāpe nahi jene,",
+        "dhruda-vairāgya jenā manamāṁ re,",
+        "rāma-nāma shu tāḷī lāgī,",
+        "sakaḷa tīratha tenā tanamāṁ re"
+      ],
+      "meaningHi": "मोह और माया उसे नहीं घेरते; मन में दृढ़ वैराग्य है और राम नाम में गहरी लगन है। उसके शरीर में मानो सभी तीर्थ समाए हैं।",
+      "meaningEn": "Attachment and illusion do not overwhelm such a person, whose mind is firmly detached and absorbed in Rama's name. All sacred pilgrimages are as though present within them."
+    },
+    {
+      "id": "vaishnav-jan-to-5",
+      "type": "stanza",
+      "section": "body",
+      "number": 5,
+      "labelHi": "पद ५",
+      "labelEn": "Stanza 5",
+      "lines": [
+        "वणलोभी ने कपटरहित छे,",
+        "काम क्रोध निवार्या रे ।",
+        "भणे नरसैयो तेनुं दरसन करतां,",
+        "कुळ एकोतेर तार्या रे ॥"
+      ],
+      "linesEn": [
+        "vaṇa-lobhī ne kapaṭa-rahita che,",
+        "kāma krodha nivāryā re,",
+        "bhaṇe narasaiyo tenuṁ darasana karatāṁ,",
+        "kuḷa ekotera tāryā re"
+      ],
+      "meaningHi": "वह लोभ और कपट से रहित है तथा काम और क्रोध को दूर कर चुका है। नरसिंह मेहता कहते हैं कि ऐसे भक्त के दर्शन से कुल की इकहत्तर पीढ़ियाँ तर जाती हैं।",
+      "meaningEn": "Such a person is free of greed and deceit and has overcome desire and anger. Narsinh says that beholding such a devotee brings deliverance to seventy-one generations of the lineage."
+    }
+  ]
+}

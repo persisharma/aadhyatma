@@ -32,10 +32,29 @@ export type BhajanCatalogRow = {
 };
 
 /**
- * Verified bhajans, in shelf order within each group. Empty until the first
- * texts are collated — the Bhajan tab hides the shelf's door while it is.
+ * Bhajans with collated source references, in shelf order within each group.
+ * An empty catalog hides the shelf door.
  */
-export const bhajanCatalog: readonly BhajanCatalogRow[] = [];
+export const bhajanCatalog: readonly BhajanCatalogRow[] = [
+  { id: 'ganesh-sharanam', group: 'ganesha' },
+  { id: 'hari-sundar-nand-mukund', group: 'krishna' },
+  { id: 'mere-to-girdhar-gopal', group: 'rajasthani' },
+  { id: 'jai-durge-durgati-pariharini', group: 'durga' },
+  { id: 'aaj-biraj-mein-hori-re-rasiya', group: 'lok-bhajan' },
+  { id: 'mhane-chakar-rakho-ji', group: 'rajasthani' },
+  { id: 'jhini-jhini-bini-chadariya', group: 'rajasthani' },
+  { id: 'jay-jay-bhairavi', group: 'lok-bhajan' },
+  { id: 'raghupati-raghav-rajaram', group: 'rama' },
+  { id: 'payo-ji-maine-ram-ratan-dhan', group: 'rama' },
+  { id: 'pag-ghungroo-bandh-meera-nachi', group: 'rajasthani' },
+  { id: 'man-lago-mero-yaar-fakiri-mein', group: 'rajasthani' },
+  { id: 'jai-jai-radha-raman-hari-bol', group: 'krishna' },
+  { id: 'shri-krishna-govind-hare-murari', group: 'krishna' },
+  { id: 'thumak-chalat-ramchandra', group: 'rama' },
+  { id: 'kanch-hi-bans-ke-bahangiya', group: 'lok-bhajan' },
+  { id: 'sundar-te-dhyan', group: 'lok-bhajan' },
+  { id: 'vaishnav-jan-to', group: 'lok-bhajan' },
+];
 
 export const bhajanIds: ReadonlySet<string> = new Set(bhajanCatalog.map((row) => row.id));
 

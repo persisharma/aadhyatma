@@ -1,0 +1,151 @@
+{
+  "id": "mhane-chakar-rakho-ji",
+  "titleHi": "म्हाने चाकर राखो जी",
+  "titleEn": "Mhane Chakar Rakho Ji",
+  "subtitleHi": "७ पद · अर्थ सहित",
+  "subtitleEn": "7 stanzas · with meaning",
+  "group": "rajasthani",
+  "attributionHi": "मीराबाई",
+  "attributionEn": "Meerabai",
+  "language": "raj",
+  "source": {
+    "baseText": "Hindwi's Meera Vani (Rajkamal 2004, p53) and Anjas's Meera Muktavali (ed",
+    "referenceUrls": [
+      "https://www.hindwi.org/pad/syam-mane-chakar-rakho-ji-meera-pad",
+      "https://anjas.org/pad/manai-chakar-rakho-je-meerabaai-pad"
+    ],
+    "retrievedOn": "2026-12-05",
+    "notes": "Hindwi's Meera Vani (Rajkamal 2004, p53) and Anjas's Meera Muktavali (ed. Narottamdas Swami). Seven units; use Meera Vani wording and published Roman column, stripping encoding artifacts. Muktavali has Jamuna bank rather than river of love in closing. Editorial meanings; reviewer sign-off pending."
+  },
+  "counts": {
+    "totalVerses": 7
+  },
+  "verses": [
+    {
+      "id": "mhane-chakar-rakho-ji-1",
+      "type": "refrain",
+      "section": "body",
+      "number": 1,
+      "labelHi": "ध्रुवपद",
+      "labelEn": "Refrain",
+      "lines": [
+        "स्याम! मने चाकर राखो जी,",
+        "गिरधारिलाल! चाकर राखो जी॥"
+      ],
+      "linesEn": [
+        "syaama! mane chaakar raakho jii,",
+        "girdhaarilaala! chaakar raakho jii"
+      ],
+      "meaningHi": "हे श्याम, हे गिरधारी लाल, मुझे अपना सेवक बनाकर रखिए।",
+      "meaningEn": "O Shyam, O Giridhar, keep me as your servant."
+    },
+    {
+      "id": "mhane-chakar-rakho-ji-2",
+      "type": "stanza",
+      "section": "body",
+      "number": 2,
+      "labelHi": "पद १",
+      "labelEn": "Stanza 1",
+      "lines": [
+        "चाकर रह सूँ बाग लगा सूँ, नित उठ दरसण पासूँ।",
+        "बिंद्राबन की कुंजगलिन में, तेरी लीला गासूँ॥"
+      ],
+      "linesEn": [
+        "chaakar rah suu.n baag laga suu.n, nit uTh daras.n paasuu.n",
+        "bi.ndraaban kii ku.njaglin me.n, terii liila gaasuu.n"
+      ],
+      "meaningHi": "सेविका बनकर बाग लगाऊँगी, नित्य दर्शन करूँगी और वृंदावन की कुंज गलियों में आपकी लीला गाऊँगी।",
+      "meaningEn": "As your servant I will plant gardens, behold you daily, and sing your divine play in Vrindavan's leafy lanes."
+    },
+    {
+      "id": "mhane-chakar-rakho-ji-3",
+      "type": "stanza",
+      "section": "body",
+      "number": 3,
+      "labelHi": "पद २",
+      "labelEn": "Stanza 2",
+      "lines": [
+        "चाकरी में दरसण पाऊँ, सुमिरन पाऊँ खरची।",
+        "भाव भगति जागीरी पाऊँ, तीनूँ बाताँ सरसी॥"
+      ],
+      "linesEn": [
+        "chaakarii me.n daras.n paa.uu.n, sumiran paa.uu.n kharchii",
+        "bhaav bhagti jaagiirii paa.uu.n, tiinuu.n baataa.n sarsii"
+      ],
+      "meaningHi": "सेवा में दर्शन मिलेंगे, स्मरण मेरी जीविका होगी और प्रेमभक्ति मेरी संपदा। ये तीनों ही सुखद हैं।",
+      "meaningEn": "Service grants me your sight, remembrance is my livelihood, and loving devotion my estate; all three are sweet."
+    },
+    {
+      "id": "mhane-chakar-rakho-ji-4",
+      "type": "stanza",
+      "section": "body",
+      "number": 4,
+      "labelHi": "पद ३",
+      "labelEn": "Stanza 3",
+      "lines": [
+        "मोर मुगट पीतांबर सोहे, गल बैजंती माला।",
+        "बिंद्राबन में धेनु चरावे, मोहन मुरली वाला॥"
+      ],
+      "linesEn": [
+        "mor mugaT piitaa.mbar sohe, gal baija.ntii maala",
+        "bi.ndraaban me.n dhenu charaave, mohan murlii vaalaa"
+      ],
+      "meaningHi": "मोर मुकुट, पीतांबर और वैजयंती माला धारण किए मुरलीधर मोहन वृंदावन में गायें चराते हैं।",
+      "meaningEn": "Wearing a peacock crown, yellow robes and a Vaijayanti garland, flute-playing Mohan tends cattle in Vrindavan."
+    },
+    {
+      "id": "mhane-chakar-rakho-ji-5",
+      "type": "stanza",
+      "section": "body",
+      "number": 5,
+      "labelHi": "पद ४",
+      "labelEn": "Stanza 4",
+      "lines": [
+        "हरे हरे नित बाग लगाऊँ, बिच बिच राखूँ क्यारी।",
+        "साँवरिया के दरसण पाऊँ, पहर कुसुम्मी सारी॥"
+      ],
+      "linesEn": [
+        "hare hare nit baag lagaa.uu.n, bich bich raakhuu.n kyaarii",
+        "saa.nvriya ke daras.n paa.uu.n, pahar kusummii saarii"
+      ],
+      "meaningHi": "नित्य हरे बाग और क्यारियाँ लगाऊँगी, कुसुम रंग की साड़ी पहनकर साँवरिया का दर्शन पाऊँगी।",
+      "meaningEn": "I will tend green gardens and their beds, and behold my dark beloved wearing a flower-coloured sari."
+    },
+    {
+      "id": "mhane-chakar-rakho-ji-6",
+      "type": "stanza",
+      "section": "body",
+      "number": 6,
+      "labelHi": "पद ५",
+      "labelEn": "Stanza 5",
+      "lines": [
+        "जोगी आया जोग करण कूँ, तप करणे संन्यासी।",
+        "हरि भजन कूँ साधु आयो, बिंद्राबन के बासी॥"
+      ],
+      "linesEn": [
+        "jogii aaya jog kar.n kuu.n, tap kar.na.e sa.nnyaasii",
+        "hari bhajan kuu.n saadhu aayo, bi.ndraaban ke baasii"
+      ],
+      "meaningHi": "योगी योग के लिए और संन्यासी तप के लिए आते हैं; वृंदावन के साधु हरि भजन के लिए आए हैं।",
+      "meaningEn": "Yogis come to practise yoga, renunciants to practise austerity, and Vrindavan's holy people to sing Hari's praise."
+    },
+    {
+      "id": "mhane-chakar-rakho-ji-7",
+      "type": "stanza",
+      "section": "body",
+      "number": 7,
+      "labelHi": "पद ६",
+      "labelEn": "Stanza 6",
+      "lines": [
+        "मीरा के प्रभु गहिर गंभीरा, सदा रहो जी धीरा।",
+        "आधी रात प्रभु दरसन दीन्हें, प्रेम नदी के तीरा॥"
+      ],
+      "linesEn": [
+        "miira ke prabhu gahir ga.mbhiira, sada raho jii dhiira",
+        "aadhii raat prabhu darsan diinhe.n, prem nadii ke tiiraa"
+      ],
+      "meaningHi": "मीरा के प्रभु गंभीर हैं; धैर्य रखना चाहिए। आधी रात को प्रेम की नदी के तट पर प्रभु ने दर्शन दिए।",
+      "meaningEn": "Mira's Lord is profound; remain patient. At midnight he granted his vision on the banks of the river of love."
+    }
+  ]
+}
