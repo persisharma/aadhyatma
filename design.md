@@ -3488,7 +3488,10 @@ flourish, a saffron ribbon for today's Shloka, dark-maroon native Sanskrit,
 book/source attribution and a delicate floral rule. The **small Panchang**
 shows ornamental gold-edged parchment, date/city masthead, an artistic lunar
 medallion beside the large Tithi, observance line, upper-right almanac scene
-and sunrise/sunset in balanced columns. This is the approved reference, not
+and sunrise/sunset in balanced columns. The upper-right scene is the vivid
+`panchang-celestial-almanac` painting alone; no native emblem is drawn over it
+(a temple-spire overlay sat on the painting's sun and read as two overlapping
+icons — removed December 2026). This is the approved reference, not
 the simplified text-stack layout from PR #677.
 
 WidgetKit packages the app's reviewed reader paintings via the Expo config
