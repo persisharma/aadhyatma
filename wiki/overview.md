@@ -92,7 +92,7 @@ root; `scripts/*.mjs` (Node ESM) transform it into per-text JSON under `mobile/s
 which the reader screens consume. `texts.ts` is the library index (`LibraryEntry`: id, names,
 category, deities, verseCount, `addedInVersion` for the NEW badge). `searchIndex.ts` is the
 full-text search index. `sourceIdMigration.ts` keeps bookmarks/progress stable across content
-ID changes. User language preference, routines (`@vedansh/routines`) and daily done-marks
+ID changes. Bhagavad Gita search also indexes the reader’s displayed recitation lines in all four languages. User language preference, routines (`@vedansh/routines`) and daily done-marks
 (`@vedansh/routine-done`) are persisted in AsyncStorage.
 
 Background artwork is R2-backed with one 3 KB bundled neutral paper fallback.
