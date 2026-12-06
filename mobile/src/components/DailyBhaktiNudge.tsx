@@ -140,21 +140,24 @@ export default function DailyBhaktiNudge({
     ...record, widgetAddedAt: widgets.has('verse') ? 1 : null,
     panchangAddedAt: widgets.has('panchang') ? 1 : null,
   } : record;
-  const restReminder = (meta?.optedOutAt || (!meta?.versePermissionRevoked && meta?.lastDeclinedAt));
-  let kind = selectNudge({
+  // Revocation stamps lastDeclinedAt automatically; only a user dismissal snoozes its recovery action.
+  const reminderDismissedAt = Math.max(
+    record?.reminderDismissedAt ?? 0,
+    meta?.versePermissionRevoked ? 0 : meta?.lastDeclinedAt ?? 0,
+  ) || null;
+  const kind = selectNudge({
     ready: !isLoading && record != null,
     dailyVerseEnabled: prefs.dailyVerseEnabled,
     permissionStatus,
     canAskAgain,
     widgetHost,
-    record: { ...(widgetRecord ?? EMPTY_NUDGE_RECORD), ...(restReminder ? { reminderDismissedAt: Date.now() } : {}) },
+    record: { ...(widgetRecord ?? EMPTY_NUDGE_RECORD), reminderDismissedAt },
+    optedOut: !!meta?.optedOutAt,
+    recoverRevoked: home && !!meta?.versePermissionRevoked,
+    retryFailedArm: home && verseArmFailed,
     now: Date.now(),
   });
 
-  if (home && record && !isLoading && !meta?.optedOutAt && !record.reminderDismissedAt) {
-    if (meta?.versePermissionRevoked) kind = 'reminderBlocked';
-    else if (reminderOn && verseArmFailed) kind = 'retry';
-  }
   const offered = kind ? nudgeWidgets(kind).filter(w => !home || !widgets?.has(w)) : [];
   const turnOn = useCallback(async () => {
     if (busy) return;
