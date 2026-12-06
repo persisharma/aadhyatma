@@ -1,0 +1,45 @@
+# Why do daily opens outnumber new store ratings?
+
+An install can open Vedansh every day and rate it once. Only some opens reach an eligible moment. Even then, a person can dismiss the sheet or leave the store without rating. We can establish those opportunities from the code. We do not yet know how often any of them occur in released builds.
+
+## Evidence on main
+
+At `05d7fb3`, the mounted [heartbeat](../../mobile/src/components/DeviceHeartbeat.tsx) sends a local-day snapshot on supported platforms when the public endpoint and registration key are configured. Without either, the [sender](../../mobile/src/notifications/deviceHeartbeat.ts) returns `captured`. Repeated opens with an unchanged fingerprint generate no additional request. The merged [client #544](https://github.com/persisharma/aadhyatma/pull/544) and [backend #132](https://github.com/persisharma/creditscore/pull/132) provide the existing per-install/day upsert. Release configuration, ingestion coverage and daily store counts remain unverified.
+
+The [rating gate](../../mobile/src/contexts/RatingPromptContext.tsx) checks eligibility and competing surfaces. Manual entry bypasses the gate. The [sheet](../../mobile/src/components/RatingPromptSheet.tsx) routes four or five stars directly to the store. Lower scores lead to a feedback choice with an optional store link. The app tries a listing fallback if the review URL fails. A successful OS dispatch records a handoff and changes later automatic asks. The extra choice and store transition could introduce friction. Their contribution to the gap is unknown. See [#523](https://github.com/persisharma/aadhyatma/pull/523) and [#607](https://github.com/persisharma/aadhyatma/pull/607).
+
+The [roadmap](../roadmap/README.md) rules out analytics SaaS and [foundation PRD](../roadmap/prds/06-foundation-hardening.md) excludes server-side analytics. The merged heartbeat is a narrow precedent. Any extension needs an explicit decision on that constraint. Open [#81](https://github.com/persisharma/aadhyatma/pull/81) proposes broader per-launch snapshots through PostHog. This proposal starts with existing aggregates.
+
+## Dashboard mockup — synthetic numbers only
+
+**Illustrative legacy automatic flow.** Each app column counts distinct participating install-days with the indicated observation. Each store column counts store-reported new ratings across the platform. Windows end on the same completed reporting day.
+
+| Platform · window | Active | Eligible | Sheet shown | Explicit dismiss | Store dispatch | New store ratings |
+|---|---:|---:|---:|---:|---:|---:|
+| iOS · daily | 100 | 20 | 15 | 9 | 3 | 2 |
+| Android · daily | 200 | 40 | 30 | 18 | 6 | 3 |
+| iOS · trailing 7 days | 700 | 140 | 105 | 63 | 21 | 14 |
+| Android · trailing 7 days | 1,400 | 280 | 210 | 126 | 42 | 21 |
+| iOS · trailing 28 days | 2,800 | 560 | 420 | 252 | 84 | 56 |
+| Android · trailing 28 days | 5,600 | 1,120 | 840 | 504 | 168 | 84 |
+
+Fixture: repeat each daily row for 28 complete days. Window rates divide summed stage counts. iOS weekly eligibility is 140/700 = 20%, display among eligible is 105/140 = 75%, explicit dismissal among shown is 63/105 = 60%, and successful dispatch among shown is 21/105 = 20%. Outcomes can overlap on repeated exposures. The weekly store context is 14 new ratings per 700 observed active install-days (20 per 1,000). Store totals include organic ratings and other builds. No individual attribution or submission rate follows from dividing them by dispatches.
+
+## How to read the dashboard
+
+1. **Establish coverage first.** Release engineering verifies configuration presence for each shipped platform/build without printing secrets. Verify authorized aggregate receipt and freshness against existing platform activity reports. Record opt-in population, active-device definitions, date boundaries, exclusions, release mix and reporting lag. A heartbeat day is device-local. Store days may differ. Label unresolved mismatches and show the native series separately. Missing, unsupported and zero-denominator cells display “unavailable.” Never fill a missing day with zero.
+2. **Check the numerator.** Obtain daily new ratings from each store console or approved export. Confirm whether revisions, removals, resets, reporting delays and territories affect its definition. A written review count or change in a visible lifetime total is insufficient. If a comparable new-rating series is unavailable, leave it blank. Default to platform only. Omit region unless there is a decision requiring it, matching definitions and adequate sample size. Show store-wide context once per platform, never repeated as if attributable to each version.
+3. **Measure the opportunity only after approval.** In instrumented versions, count active rows and a boolean for reaching the automatic eligibility gate with an eligible result. Mark shown at actual modal presentation, dismiss only on explicit user dismissal, and dispatch only after the review or fallback link resolves. Exclude manual entry and social-follow sheets from automatic stages. Assign stages to the eligibility day's snapshot across midnight, limiting the active denominator to the same cohort. Keep legacy and native flows distinct. A future native cohort replaces shown/dismiss/dispatch with “native request attempted” at API invocation. Neither platform confirms a submission.
+4. **Investigate where the numbers change.** Proposed triage thresholds, pending calibration: require 100 eligible install-days per platform and complete reporting before interpreting a weekly display ratio. If shown/eligible falls below 80%, inspect UI suppression and delayed presentation. If dispatch/shown falls ten percentage points against the preceding comparable window, inspect dispatch failures and fallback behaviour in QA. If active coverage shifts over 20% week over week, suspend funnel interpretation and check release mix/ingestion first. Small samples use the 28-day view. Keep prompting policy decisions independent of these thresholds.
+
+## Collection design for separate review
+
+Use the existing heartbeat row and existing installation key. Add a versioned allowlist of boolean stage fields. Keep an immutable flow cohort per daily row, holding a mid-day version transition out of cohort comparisons until the next day. Mark each stage locally once, persist its day and include changed bits in the fingerprint. Coalesce a same-day update even after the first heartbeat was acknowledged. Keep unsent day snapshots for a bounded retry window (proposed 48 hours). On acknowledgement clear only the exact acknowledged revision and flush any newer state. Atomically OR the bits in the existing install/day row so duplicates, concurrent delivery and stale retries cannot undo a stage. Legacy payloads have unknown stage coverage. Test with reordered snapshots, offline rollover, dismissal, failed links, fallback success and repeated opens before rollout.
+
+CloudFront could forward an uncached POST on a fixed path to a dedicated API origin if routing requires it. Count accepted application rows at the origin. Asset hits depend on cache and content use, and CloudFront standard logs are best effort. Neither establishes a daily active population. Keep event values, credentials and identifiers out of paths, query strings and logs at every layer. Disable body/header tracing. Exclude new durable identifiers, IP-based identity, content names, practice details, free text and raw stars. [AWS logging limits](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/AccessLogs.html)
+
+Before enabling collection, product and privacy owners must settle purpose, opt-in and withdrawal, reconcile the roadmap, review store disclosures and privacy policy, and approve storage region, restricted access and deletion. Proposed limits for the extension: expire daily stage fields after seven days, retain only platform/day aggregates for 35 days and drop pending local data on withdrawal. Review existing heartbeat retention separately. Require aggregate reconciliation and deletion/expiry tests in staging. The first review decision can be limited to comparing existing reports.
+
+## Separate product decision
+
+Apple §5.6.1 disallows custom review prompts. Google advises against questions that pre-screen users before its native flow. The current star-dependent path raises a policy concern independently of its measured effect. Consider one native request after a meaningful completion, subject to cooldowns and competing-surface checks, without a star question. Preserve a neutral manual **Rate on Store** link. StoreKit may suppress a request and Google's completion callback reveals neither display nor rating. A native attempt is the last measurable automatic stage. [Apple guidelines §5.6.1](https://developer.apple.com/app-store/review/guidelines/#developer-code-of-conduct) · [StoreKit](https://developer.apple.com/documentation/storekit/requestreviewaction) · [Play guidance](https://developer.android.com/guide/playcore/in-app-review) · [Play callback contract](https://developer.android.com/guide/playcore/in-app-review/kotlin-java)
