@@ -68,7 +68,7 @@ export default function GarudPuranReaderScreen({ navigation, route }: Props) {
   const { colors } = useTheme();
   const { lang } = useGitaLanguage();
   const { addBookmark, removeBookmark, isBookmarked, bookmarks } = useBookmarks();
-  const { setProgress } = useReadingProgress();
+  const { setProgress } = useReadingProgress(route.params?.initialIndex ?? 0);
   const { share, busy: shareBusy } = useShare();
   const { width } = useWindowDimensions();
 

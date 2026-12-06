@@ -44,7 +44,7 @@ export type VidhiStackParamList = {
   VidhiConduct: { vidhiId: string; dateMs?: number; initialStep?: number };
 };
 
-export type GitaReaderParams = { chapter: number; initialIndex?: number };
+export type GitaReaderParams = { chapter: number; initialIndex?: number; openedBeforeHydration?: boolean };
 
 /**
  * मेरा घर journey (PRD-24 Phase 2). Doors on More (VastuDisha's मेरे घर card)
@@ -116,7 +116,7 @@ export type HomeStackParamList = VidhiStackParamList & DaanStackParamList & Bhaj
   GitaSaarChapters: undefined;
   GitaSaarReader: { chapter: number; initialIndex?: number };
   SundarkandChapters: undefined;
-  SundarkandReader: { chapter: number; initialIndex?: number };
+  SundarkandReader: { chapter: number; initialIndex?: number; openedBeforeHydration?: boolean };
   ShivaStrotamChapters: undefined;
   ShivaStrotamReader: { chapter: number; initialIndex?: number };
   DurgaStotramChapters: undefined;
