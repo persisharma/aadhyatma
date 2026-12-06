@@ -1,5 +1,5 @@
 import { useRatingShare } from '@/utils/useRatingShare';
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -20,7 +20,7 @@ import {
   conductStepFor,
   loadVidhiState,
   samagriCheckedFor,
-  saveSamagriChecked,
+  setSamagriItemChecked,
   vidhiDateKey,
 } from '@/data/vidhi/checklistStore';
 import BackgroundLayer from '@/components/BackgroundLayer';
@@ -71,6 +71,8 @@ export default function VidhiDetailScreen({ navigation, route }: Props) {
   const todayKey = vidhiDateKey(new Date());
   const [mode, setMode] = useState<Mode>('samagri');
   const [checked, setChecked] = useState<ReadonlySet<string>>(new Set());
+  const latestChecked = useRef(checked);
+  const editsDuringLoad = useRef<Map<string, boolean> | null>(null);
   const [samagriExpanded, setSamagriExpanded] = useState(true);
   const [resumeStep, setResumeStep] = useState<number | null>(null);
 
@@ -79,13 +81,24 @@ export default function VidhiDetailScreen({ navigation, route }: Props) {
   useFocusEffect(
     useCallback(() => {
       let cancelled = false;
+      const edits = new Map<string, boolean>();
+      editsDuringLoad.current = edits;
       loadVidhiState().then((state) => {
         if (cancelled || !vidhi) return;
-        setChecked(new Set(samagriCheckedFor(state, vidhi.id, dateKey)));
+        const restored = new Set(samagriCheckedFor(state, vidhi.id, dateKey));
+        for (const [item, selected] of edits) {
+          if (selected) restored.add(item);
+          else restored.delete(item);
+        }
+        editsDuringLoad.current = null;
+        latestChecked.current = restored;
+        setChecked(restored);
         setResumeStep(conductStepFor(state, vidhi.id, todayKey));
       });
       return () => {
         cancelled = true;
+        editsDuringLoad.current = null;
+        setResumeStep(null);
       };
     }, [vidhi, dateKey, todayKey])
   );
@@ -119,11 +132,13 @@ export default function VidhiDetailScreen({ navigation, route }: Props) {
   const isRecurring = isRecurringVidhi(vidhi);
 
   const toggleItem = (itemKey: string) => {
-    const next = new Set(checked);
+    const next = new Set(latestChecked.current);
     if (next.has(itemKey)) next.delete(itemKey);
     else next.add(itemKey);
+    latestChecked.current = next;
+    editsDuringLoad.current?.set(itemKey, next.has(itemKey));
     setChecked(next);
-    void saveSamagriChecked(vidhi.id, dateKey, [...next]);
+    void setSamagriItemChecked(vidhi.id, dateKey, itemKey, next.has(itemKey));
   };
 
   const shareList = () => {
