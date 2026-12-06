@@ -308,3 +308,37 @@ test.each([false, true])('opening chapter two during recovery preserves both che
     ...checkpoints, 'bhagavad-gita::2': { ...checkpoints['bhagavad-gita::2'], verseIndex: 12, updatedAt: Date.now() },
   });
 });
+
+test('Sundarkand chapter tap before recovery and native reader mount after recovery preserve the checkpoint', async () => {
+  act(() => tree.unmount());
+  const Chapters = require('../SundarkandChaptersScreen').default;
+  const Reader = require('../SundarkandReaderScreen').default;
+  const Card = require('@/components/GitaChapterCard').default;
+  const key = '@vedansh/reading-progress';
+  const raw = JSON.stringify({
+    'sundarkand::3': { sourceId: 'sundarkand', chapter: 3, verseIndex: 7, updatedAt: Date.now() },
+    'bhagavad-gita::2': { sourceId: 'bhagavad-gita', chapter: 2, verseIndex: 11, updatedAt: Date.now() },
+  });
+  await AsyncStorage.setItem(key, raw);
+  const read = jest.mocked(AsyncStorage.getItem).getMockImplementation()!;
+  let available = false;
+  jest.spyOn(AsyncStorage, 'getItem').mockImplementation(k =>
+    k === key && !available ? Promise.reject(new Error('busy')) : read(k));
+  const navigate = jest.fn();
+  const render = (child: React.ReactNode) => (
+    <SafeAreaInsetsContext.Provider value={{ top: 24, bottom: 16, left: 0, right: 0 }}>
+      <GitaLanguageProvider initialLang="en"><ReadingProgressProvider>
+        <ShareProvider>{child}</ShareProvider>
+      </ReadingProgressProvider></GitaLanguageProvider>
+    </SafeAreaInsetsContext.Provider>
+  );
+  await act(async () => { tree = TestRenderer.create(render(<Chapters navigation={{ navigate }} />)); });
+  act(() => tree.root.findAllByType(Card).find(n => n.props.chapter.chapter === 3)!.props.onPress());
+  const [name, params] = navigate.mock.calls[0];
+  expect(params.initialIndex).toBe(0);
+  available = true;
+  await act(async () => { jest.advanceTimersByTime(1000); });
+  act(() => tree.update(render(<Reader route={{ name, params }} navigation={{ navigate }} />)));
+  expect(tree.root.findByType(FlatList).props.initialScrollIndex).toBe(1); // preceding chapter transition
+  expect(await read(key)).toBe(raw);
+});
