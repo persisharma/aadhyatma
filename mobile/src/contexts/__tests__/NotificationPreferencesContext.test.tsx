@@ -17,11 +17,16 @@ import {
 Platform.OS = 'android';
 
 jest.mock('expo-notifications', () => ({
+  getAllScheduledNotificationsAsync: jest.fn(),
+  cancelScheduledNotificationAsync: jest.fn(),
+  scheduleNotificationAsync: jest.fn(),
+  SchedulableTriggerInputTypes: { DATE: 'date' },
   getPermissionsAsync: jest.fn(),
   requestPermissionsAsync: jest.fn(),
 }));
 
 jest.mock('@/notifications/scheduler', () => ({
+  IncompleteVerseSchedule: class extends Error {},
   scheduleDailyVerseRollingWindow: jest.fn().mockResolvedValue(0),
   cancelAllDailyVerseNotifications: jest.fn().mockResolvedValue(undefined),
 }));
@@ -157,4 +162,37 @@ test('an interrupted or failed first arm leaves the opt-in off and the permissio
   expect(captured.prefs.dailyVerseEnabled).toBe(false);
   expect(captured.permissionStatus).toBe('granted');
   expect(mockRequest).toHaveBeenCalledTimes(1);
+});
+
+test.each(['read', 'cancel'])('foreground %s failure reaches recovery and retry arms previews', async operation => {
+  const read = Notifications.getAllScheduledNotificationsAsync as jest.Mock;
+  const cancel = Notifications.cancelScheduledNotificationAsync as jest.Mock;
+  const schedule = Notifications.scheduleNotificationAsync as jest.Mock;
+  require('@/notifications/familyArm').resetNotificationFamiliesForTests();
+  read.mockResolvedValue([{ identifier: 'daily-verse:stale' }]);
+  cancel.mockResolvedValue(undefined);
+  schedule.mockResolvedValue('scheduled');
+  (operation === 'read' ? read : cancel).mockRejectedValueOnce(new Error('OS queue unavailable'));
+  mockSchedule.mockImplementation(jest.requireActual('@/notifications/scheduler').scheduleDailyVerseRollingWindow);
+  mockGet.mockResolvedValue({ status: 'granted', canAskAgain: false });
+  await AsyncStorage.setItem('@vedansh/notif-prefs', JSON.stringify({
+    dailyVerseEnabled: true, times: [{hour: 7, minute: 0}], festiveRemindersEnabled: false,
+  }));
+  await mountAndHydrate();
+  expect(captured.verseArmFailed).toBe(true);
+  await act(async () => captured.retryVerseSchedule());
+  expect(schedule).toHaveBeenCalled();
+  expect(captured.verseArmFailed).toBe(false);
+  expect(mockRequest).not.toHaveBeenCalled();
+});
+
+test('a late reconciliation failure after switching off cannot offer retry', async () => {
+  let rejectArm!: (error: Error) => void;
+  mockSchedule.mockImplementationOnce(() => new Promise((_resolve, reject) => { rejectArm = reject; }));
+  mockGet.mockResolvedValue({ status: 'granted', canAskAgain: false });
+  await mountAndHydrate();
+  await act(async () => captured.setDailyVerseEnabled(true));
+  await act(async () => captured.setDailyVerseEnabled(false));
+  await act(async () => rejectArm(new Error('stale reconciliation')));
+  expect(captured.verseArmFailed).toBe(false);
 });
