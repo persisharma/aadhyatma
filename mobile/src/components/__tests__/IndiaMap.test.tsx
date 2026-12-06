@@ -107,3 +107,26 @@ test('no state is filled without a highlight', () => {
   const filled = tree.root.findAll((n) => n.props.fillOpacity === 0.12);
   assert.equal(filled.length, 0);
 });
+
+test('rotation splits separated targets and stable IDs resolve coincident pins', () => {
+  const pins = [
+    { id: 'a', lat: 20, lng: 75, label: 'A', deityKey: 'lotus' as const },
+    { id: 'b', lat: 20, lng: 75, label: 'B', deityKey: 'trishul' as const },
+    { id: 'c', lat: 20, lng: 81, label: 'C', deityKey: 'chakra' as const },
+  ];
+  const open = jest.fn();
+  const direct = jest.fn();
+  const map = (width: number, sorted: typeof pins) => <IndiaMap pins={sorted} width={width}
+    chooser={{ label: count => String(count), open }} onPinPress={direct} />;
+  let tree!: TestRenderer.ReactTestRenderer;
+  act(() => { tree = TestRenderer.create(map(240, pins)); });
+  const press = (label: string) => act(() => tree.root.findAll(n =>
+    n.props.accessibilityLabel === label && typeof n.props.onPress === 'function')[0].props.onPress());
+  press('3. A');
+  expect([...open.mock.calls[0][0]].sort()).toEqual(['a', 'b', 'c']);
+  act(() => tree.update(map(320, [...pins].reverse())));
+  press('2. A');
+  expect(open).toHaveBeenLastCalledWith(['a', 'b']);
+  press('C');
+  expect(direct).toHaveBeenLastCalledWith('c');
+});

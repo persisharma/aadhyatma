@@ -2,7 +2,7 @@ import React from 'react';
 import { View, StyleSheet } from 'react-native';
 import Svg, { Path, G } from 'react-native-svg';
 import { useTheme } from '@/theme/ThemeContext';
-import TheerthPin from './TheerthPin';
+import TheerthPin, { PIN_TARGET_SIZE } from './TheerthPin';
 import type { DeityIconKey } from '@/data/deities';
 import {
   INDIA_PROJECTION,
@@ -45,6 +45,8 @@ type Props = {
   pins: IndiaMapPin[];
   width: number;
   onPinPress: (id: string) => void;
+  chooser?: { label: (count: number) => string; open: (ids: string[]) => void };
+  fontScale?: number;
   /** Render thin state-boundary strokes. Default true on the Theerth surface. */
   showStates?: boolean;
   /** Fill the matching state (By-State focus). Matched on a normalised name. */
@@ -55,12 +57,36 @@ export default function IndiaMap({
   pins,
   width,
   onPinPress,
+  chooser,
+  fontScale = 1,
   showStates = true,
   highlightStateEn,
 }: Props) {
   const { colors } = useTheme();
   const height = width * (VB_H / VB_W);
   const scale = width / VB_W;
+  const targetSize = Math.max(PIN_TARGET_SIZE, Math.ceil(32 * fontScale + 12));
+  const remaining = [...pins].sort((a, b) => a.id.localeCompare(b.id, 'en')).map(pin => {
+    const point = projectLatLng(pin.lat, pin.lng);
+    return { pin, x: point.x * scale, y: point.y * scale };
+  });
+  const markers = [];
+  while (remaining.length) {
+    const anchor = remaining.shift()!;
+    const connected = [anchor];
+    // Include chains of intersecting touch rectangles. The stable first
+    // member anchors the marker at a real temple, including exact ties.
+    for (let i = 0; chooser && i < connected.length; i++) {
+      const point = connected[i];
+      for (let j = remaining.length - 1; j >= 0; j--) {
+        const other = remaining[j];
+        if (Math.abs(point.x - other.x) < targetSize && Math.abs(point.y - other.y) < targetSize) {
+          connected.push(...remaining.splice(j, 1));
+        }
+      }
+    }
+    markers.push({ x: anchor.x, y: anchor.y, members: connected.map(point => point.pin) });
+  }
   const highlighted = highlightStateEn
     ? STATE_BY_NORM.get(normalizeState(highlightStateEn))
     : undefined;
@@ -119,18 +145,19 @@ export default function IndiaMap({
         </G>
       </Svg>
       <View style={[StyleSheet.absoluteFill, styles.pinLayer]} pointerEvents="box-none">
-        {pins.map((pin) => {
-          const projected = projectLatLng(pin.lat, pin.lng);
-          const x = projected.x * scale;
-          const y = projected.y * scale;
+        {markers.map(({ x, y, members }) => {
+          const pin = members[0];
+          const grouped = members.length > 1 && chooser;
           return (
             <TheerthPin
               key={pin.id}
               x={x}
               y={y}
-              label={pin.label}
+              targetSize={targetSize}
+              count={grouped ? members.length : undefined}
+              label={grouped ? `${chooser.label(members.length)}. ${pin.label}` : pin.label}
               deityKey={pin.deityKey}
-              onPress={() => onPinPress(pin.id)}
+              onPress={() => grouped ? chooser.open(members.map(member => member.id)) : onPinPress(pin.id)}
             />
           );
         })}
