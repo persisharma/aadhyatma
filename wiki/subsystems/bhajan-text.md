@@ -68,3 +68,5 @@ Third checkpoint: 13 traditional texts integrated, including three more complete
 Fourth checkpoint: sixteen texts integrated; remaining six candidate source/rights issues documented in the acquisition manifest. No audio changes. CI and native/editorial QA pending.
 
 Fifth checkpoint: 18 traditional text entries integrated. Remaining four traditional candidates pending source or rights clearance; other holds unchanged. Text only, no audio.
+
+2026-12-06: twenty traditional texts now integrated in draft PR #749. Consolidated remaining title-by-title evidence in the acquisition manifest. No audio or new reader code. Native and editorial acceptance remains pending.

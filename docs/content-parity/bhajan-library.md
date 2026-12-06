@@ -41,13 +41,13 @@ padavalis), Hindi Wikisource, BhaktiBharat, Bhajan Sandhya.
 | Proposed id | Title | Group / deity | Attribution | Status / note |
 |---|---|---|---|---|
 | `baratiya-le-ke-aaye-bam-bhola` | बरतिया ले के आये गयो रे बम बम भोला | `shiva` | unknown | **HOLD-ID** |
-| `bolo-shiv-shiv-shambhu` | बोलो शिव शिव शम्भू, बम बम बम | `shiva` | unknown | **HOLD-ID** |
+| `bolo-shiv-shiv-shambhu` | बोलो शिव शिव शम्भू, बम बम बम | `shiva` | Pradeep (Saregama official credit) | **HOLD-©** — modern lyrics |
 | `chandrama-lalat-sohe` | चन्द्रमा ललाट सोहे | `shiva` | unknown | **HOLD-ID** |
 | `jai-bhola-bhandari` | जय भोला भंडारी शिव हर | `shiva` | unknown | **HOLD-ID** |
 | `jai-bhole-bam-bam-bhole` | जय भोले बम बम भोले | `shiva` | unknown | **HOLD-ID** |
 | `jai-shankar-bhole` | जय शंकर भोले जय शिव शंकर | `shiva` | unknown | **HOLD-ID** |
 | `om-namah-shivay-har-har-bole` | ॐ नमः शिवाय, हर हर बोले नमः शिवाय | `shiva` | likely a modern cassette-era bhajan | **HOLD-©** |
-| `shiv-shankar-rakhwala` | शिव शंकर रखवाला, मेरा शम्भू भोला भाला | `shiva` | unknown | **HOLD-ID** |
+| `shiv-shankar-rakhwala` | शिव शंकर रखवाला, मेरा शम्भू भोला भाला | `shiva` | Hari Om Sharan (credited lyricist) | **HOLD-©** — modern lyrics |
 | `aana-ambe-maa` | आना अम्बे माँ | `durga` | unknown | **HOLD-ID** |
 | `ambe-ke-bhavan-mein` | अम्बे के भवन में आओ रे | `durga` | unknown | **HOLD-ID** |
 | — | अम्बे तू है जगदम्बे काली | `durga` | — | **DUP** — shipped as aarti `ambe-tu-hai-jagdambe-kali` |
@@ -66,9 +66,9 @@ padavalis), Hindi Wikisource, BhaktiBharat, Bhajan Sandhya.
 | — | इतनी शक्ति हमें देना दाता | other | film *Ankush* (1986) | **HOLD-©** — exclude |
 | `chhup-chhup-aaye-shyam` | छुप छुप आये श्याम ले के ग्वाल बाल | `krishna` | unknown | **HOLD-ID** |
 | — | दर्शन दो घनश्याम नाथ मेरी अखियाँ प्यासी | `krishna` | film *Narsi Bhagat* (1957) | **HOLD-©** — exclude |
-| `gokul-mein-bajat-badhai` | गोकुल में बजत बधाई | `krishna` | traditional / Braj | **TODO** — establish the poet |
+| `gokul-mein-bajat-badhai` | गोकुल में बजत बधाई | `krishna` | traditional / Braj | **READY** — draft integration; editorial/device review pending — establish the poet |
 | `hari-sundar-nand-mukund` | हरि सुन्दर नन्द मुकुन्द | `krishna` | traditional nama-kirtan | **READY** — draft integration; editorial/roman and device verification pending |
-| `jag-mein-sundar-hain-do-naam` | जग में सुन्दर हैं दो नाम | `krishna`, `rama` | unknown | **HOLD-ID** |
+| `jag-mein-sundar-hain-do-naam` | जग में सुन्दर हैं दो नाम | `krishna`, `rama` | unknown | **READY** — draft integration; editorial/device review pending |
 | `jai-jai-radha-raman-hari-bol` | जय जय राधा रमण हरि बोल | `krishna`, `radha` | traditional nama-kirtan | **READY** — draft integration; editorial/roman and device verification pending |
 | `koi-kahe-kanha-koi-kahe-shyam` | कोई कहे कान्हा कोई कहे श्याम | `krishna` | unknown | **HOLD-ID** |
 | — | कृष्ण जिनका नाम है गोकुल जिनका धाम है | `krishna` | likely modern | **HOLD-©** |
@@ -145,3 +145,33 @@ The 19 identity holds and 5 original rights holds remain. Native and CI/editoria
 ## Fifth content checkpoint (same PR)
 
 18 traditional bhajans integrated. Ganesh Sharanam uses the independently published standalone refuge mantra; Hari Sundar Nand Mukund uses the short 2012 congregational recension, confirmed by temple booklets and official traditional credit. Four TODO remain: Gokul, Khichdo, Khamma, Kelwa (see preceding research); 19 identity holds and 5 rights holds remain. No audio assets, recordings, links in UI, or changes to audio playback. CI/native/editorial sign-off pending.
+
+## 2026-12-06 consolidated review checkpoint
+
+Owner requests one PR, all eligible bhajans, no copyright-held lyrics, no audio. Twenty texts are integrated in draft #749, including Gokul Mein Bajat Badhai and Jag Mein Sundar Hain Do Naam. The two newly identified modern works Bolo Shiv Shiv Shambhu (Pradeep) and Shiv Shankar Rakhwala (Hari Om Sharan) remain excluded. Five original copyright holds unchanged.
+
+### Remaining 19 candidate titles: source/rights review (not active)
+
+| Title | Evidence checked / next verification gap |
+|---|---|
+| थाली भरकर ल्याई रे खीचड़ो | [SatsangPremi](https://satsangpremi.com/bhajan/thali-bhar-ke-layi-re-khichdo-lyrics/) and [Shyam Aashirwad](https://shyamaashirwad.com/thali-bhar-ke-layi-re-khichdo-upar-ghee-ki-baatki/) include Sohan Lal Lohakar signature; older public-domain recension not established. |
+| खम्मा खम्मा ओ धणी रुणिचा रा | [Veena Music](https://www.youtube.com/watch?v=u4xPBS43tf0) and [Nova](https://www.youtube.com/watch?v=5NtxAtjp8Lo) credit traditional lyrics; [Bhajan Diary](https://www.bhajandiary.com/khamma-khamma-ho-dhaniya-runicha-ra-dhaniya-lyrics/) has Satish Dehra text; matching complete Roman/Devanagari needed. Avoid Kailash Lakhawat variant. |
+| केलवा के पात पर | [Hindi Bhajan](https://www.hindibhajan.in/kelva-ke-paat-par-lyrics/) credits modern lyricists for one popular version; distinct traditional recension requires confirmation. |
+| बरतिया ले के आये गयो रे बम बम भोला | Sahaja Geet p16 search result has text; second independent text and authorship pending. |
+| चन्द्रमा ललाट सोहे | [SAP Sangeetam](https://www.youtube.com/watch?v=LmH2LV1uhMI) gives Raag Bhairav Hindi/Roman; Sahaja Geet p19 variant; authorship pending. Not Raag Yaman Chandrama Lalat Par. |
+| जय भोला भंडारी शिव हर | [Bhajan Sangrah](https://www.bhajansangrah.in/lyrics/shiv-shiv-shankar-Prembhushan-Ji-Maharaj-Jai-Bhola-Bhandari-Shiv-Har-en) credits traditional; [NTHM book](https://doczz.net/doc/42322/updated-nthm-bhajan-book---north-texas-hindu-mandir) has different later stanzas. |
+| जय भोले बम बम भोले | Multiple named modern works match refrain; exact version identity pending. |
+| जय शंकर भोले जय शिव शंकर | [YugalSarkar](https://www.yugalsarkar.com/lyrics/jai-shiv-shankar-jai-shankar-bhole-Lyrics) short chant; second source and authorship pending. |
+| आना अम्बे माँ | Similar traditional song Aana Jarur Ambe Rani is a different title; exact identity pending. |
+| अम्बे के भवन में आओ रे | Sahaja Geet p8 search result; second text and author pending. |
+| दुर्गे दुर्गे जय जय माँ | [SaiTunes](https://saitunes.org/bhajans/durge-durge-durge-jai-jai-ma) gives Sai Media Center version; Sanskrit Documents has different short chant. Exact identity and traditional provenance pending. |
+| हे भवानी भगवती माँ तुझ नमो तुझ नमो | Exact identity and authorship pending. |
+| नव दुर्गा की जोत जगाओ रे | [Sahaja Yoga Song Book](https://sahajayogasongbook.org/hindi/nav-durga-ki-jot-jagao-re/) Roman text; traditional authorship and matching Devanagari pending. |
+| गणेश प्रथम स्मरणम् | Exact independent text and author pending. |
+| जय गणेश जय गणेश जय गणेश प्यारे | Sahaja Geet p61 search result ends with Tulsidas signature; independent same-text edition and author pending. |
+| जय जय गणपति जयति गणेश | Sahaja Geet pp62–63 search results; second text and author pending. |
+| छुप छुप आये श्याम ले के ग्वाल बाल | Sahaja Geet p21 search result; second text and author pending. |
+| कोई कहे कान्हा कोई कहे श्याम | Sahaja Geet p73 search result; second text and author pending. |
+| लल्ला की पैंजनिया बाजे रे | [Rajshri Soul](https://www.youtube.com/watch?v=rdCQdEBL6Go) credits traditional but sings a different version from Sahaja Geet p78. Matching complete version pending. |
+
+PDF search snippets are research leads, not full-source verification. [Saregama official credits](https://www.youtube.com/watch?v=sjwwNg3hFUo) identify Pradeep for Bolo Shiv Shiv Shambhu; [Hindi Bhajan](https://www.hindibhajan.in/shiv-shankar-rakhwala-mera-lyrics/) credits Hari Om Sharan for Shiv Shankar Rakhwala. Unknown authorship is not proof of copyright. 19 candidates remain pending; 7 copyright holds excluded. Native, CI and editorial acceptance pending. No audio or release.

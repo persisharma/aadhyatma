@@ -54,6 +54,8 @@ export const bhajanCatalog: readonly BhajanCatalogRow[] = [
   { id: 'kanch-hi-bans-ke-bahangiya', group: 'lok-bhajan' },
   { id: 'sundar-te-dhyan', group: 'lok-bhajan' },
   { id: 'vaishnav-jan-to', group: 'lok-bhajan' },
+  { id: 'gokul-mein-bajat-badhai', group: 'krishna' },
+  { id: 'jag-mein-sundar-hain-do-naam', group: 'krishna' },
 ];
 
 export const bhajanIds: ReadonlySet<string> = new Set(bhajanCatalog.map((row) => row.id));

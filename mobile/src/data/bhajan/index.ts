@@ -72,6 +72,8 @@ export const bhajanLoaders: Readonly<Record<string, () => unknown>> = {
   'kanch-hi-bans-ke-bahangiya': () => require('./kanch-hi-bans-ke-bahangiya.json'),
   'sundar-te-dhyan': () => require('./sundar-te-dhyan.json'),
   'vaishnav-jan-to': () => require('./vaishnav-jan-to.json'),
+  'gokul-mein-bajat-badhai': () => require('./gokul-mein-bajat-badhai.json'),
+  'jag-mein-sundar-hain-do-naam': () => require('./jag-mein-sundar-hain-do-naam.json'),
 };
 
 const cache = new Map<string, BhajanData>();
