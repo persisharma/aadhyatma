@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="310" viewBox="0 0 760 310">
+<title>Birth time confirmation — before and after interaction mockup</title>
+<rect width="760" height="310" fill="#faf4e7"/>
+<g font-family="sans-serif" fill="#34271e">
+<text x="24" y="35" font-size="20">Birth time · interaction mockup</text>
+<text x="24" y="80" font-size="18">Before · open blank field</text>
+<text x="24" y="130" font-size="30">06 : 00</text>
+<text x="24" y="180">Generate uses 06:00 immediately.</text>
+<rect x="380" y="58" width="355" height="227" rx="16" fill="#fffaf0" stroke="#c9b99f"/>
+<text x="400" y="90" font-size="18">After · Birth time · IST</text>
+<text x="402" y="129">▴　　 ▴</text>
+<text x="400" y="161" font-size="26">06 : 00</text>
+<text x="402" y="182">▾　　 ▾</text>
+<text x="400" y="223" fill="#914414">Use 06:00</text>
+<text x="400" y="261">Cancel</text>
+</g></svg>
