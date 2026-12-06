@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Animated, Pressable, StyleSheet, View } from 'react-native';
 import AppIcon from './AppIcon';
 import * as Haptics from 'expo-haptics';
@@ -18,16 +18,23 @@ export default function BookmarkButton({ isBookmarked, onToggle, accessibilityLa
   const reduceMotion = useReducedMotion();
   const scale = useRef(new Animated.Value(1)).current;
 
-  const handleToggle = () => {
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => undefined);
+  const pendingSave = useRef(false);
+
+  useEffect(() => {
     // Pulse only on save (design.md §25); removal stays quiet. Collapses to the
     // final frame under reduce-motion.
-    if (!isBookmarked && !reduceMotion) {
+    if (pendingSave.current && isBookmarked && !reduceMotion) {
       Animated.sequence([
         Animated.timing(scale, { toValue: 1.15, duration: 100, useNativeDriver: true }),
         Animated.timing(scale, { toValue: 1, duration: 100, useNativeDriver: true }),
       ]).start();
     }
+    pendingSave.current = false;
+  }, [isBookmarked, reduceMotion, scale]);
+
+  const handleToggle = () => {
+    pendingSave.current = !isBookmarked;
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => undefined);
     onToggle();
   };
 

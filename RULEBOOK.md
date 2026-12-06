@@ -313,6 +313,8 @@ The slash command runs the first three; the human PR author runs the rest.
 
 The app uses a bottom tab bar with **five tabs** (`mobile/src/navigation/TabNavigator.tsx`): Home, Bhakti (Daily Bhakti), Panchang, Bhajan (Audio), and More. There is no Bookmarks tab — saved verses live at More → Wishlist (design.md §24). The tab bar **stays visible inside readers**; only the routes listed in `IMMERSIVE_HOME_ROUTES` (currently `VratKathaReader`) hide it. See design.md §17 for the full bar spec.
 
+Saved Verses may migrate or change bookmarks only after reading and validating the entire stored array. On an unreadable value, preserve the stored bytes and offer Retry on the existing Wishlist screen.
+
 New sections are registered in `mobile/src/navigation/HomeStackNavigator.tsx` (not the old `RootNavigator.tsx`). The Home screen dynamically renders categories from `mobile/src/data/categories.ts` and deities from `mobile/src/data/deities.ts` — adding a new section only requires:
 1. Adding the `LibraryEntry` to `texts.ts` (with `category` and `deities` fields)
 2. Registering reader route(s) in `HomeStackNavigator.tsx`
