@@ -73,6 +73,9 @@ export type NudgeInputs = {
   /** Notification prefs AND the strip record have hydrated. */
   ready: boolean;
   dailyVerseEnabled: boolean;
+  optedOut?: boolean;
+  recoverRevoked?: boolean;
+  retryFailedArm?: boolean;
   permissionStatus: PermissionStatus;
   canAskAgain: boolean;
   /** The binary carries the widget extension (`hasWidgetHost`). */
@@ -91,8 +94,10 @@ export type NudgeInputs = {
 export function selectNudge(input: NudgeInputs): NudgeKind | null {
   if (!input.ready) return null;
   const reminderOn = input.dailyVerseEnabled && input.permissionStatus === 'granted';
-  if (!reminderOn) {
-    if (!snoozed(input.record.reminderDismissedAt, input.now)) {
+  if (!input.optedOut && !snoozed(input.record.reminderDismissedAt, input.now)) {
+    if (input.recoverRevoked && input.permissionStatus === 'denied') return 'reminderBlocked';
+    if (reminderOn && input.retryFailedArm) return 'retry';
+    if (!reminderOn) {
       return input.permissionStatus === 'denied' && !input.canAskAgain ? 'reminderBlocked' : 'reminder';
     }
   }
