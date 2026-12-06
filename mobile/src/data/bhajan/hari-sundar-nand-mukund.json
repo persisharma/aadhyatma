@@ -1,0 +1,89 @@
+{
+  "id": "hari-sundar-nand-mukund",
+  "titleHi": "हरि सुन्दर नन्द मुकुन्द",
+  "titleEn": "Hari Sundar Nand Mukund",
+  "subtitleHi": "३ पद · अर्थ सहित",
+  "subtitleEn": "3 stanzas · with meaning",
+  "group": "krishna",
+  "attributionHi": "पारम्परिक",
+  "attributionEn": "Traditional",
+  "language": "hi",
+  "source": {
+    "baseText": "Triveni Mandir 2012 recitation booklet and Chinmaya Portland Swaranjali 2012 song 39 agree on short complete congregational reading",
+    "referenceUrls": [
+      "https://www.trivenimandir.com/wp-content/uploads/2019/07/2012NY_Booklet.pdf",
+      "https://cmportland.org/pdf/swaranjalibook.pdf",
+      "https://novaspiritualindia.com/hari-sundar-nand-mukunda-krishna-bhajan/",
+      "https://www.youtube.com/watch?v=HIjeHxLfF5w"
+    ],
+    "retrievedOn": "2026-12-05",
+    "notes": "Triveni Mandir 2012 recitation booklet and Chinmaya Portland Swaranjali 2012 song 39 agree on short complete congregational reading; Music Nova official Hindi/Roman lyrics explicitly credit Traditional. Use the common short recension and Nova's Hindi/Roman spelling; extended recording verses omitted as distinct recension. Editorial meanings; reviewer sign-off pending."
+  },
+  "counts": {
+    "totalVerses": 3
+  },
+  "verses": [
+    {
+      "id": "hari-sundar-nand-mukund-1",
+      "type": "refrain",
+      "section": "body",
+      "number": 1,
+      "labelHi": "ध्रुवपद",
+      "labelEn": "Refrain",
+      "lines": [
+        "हरि सुंदर नंद मुकुंदा",
+        "हरि नारायण हरि ॐ",
+        "हरि केशव हरि गोविंद",
+        "हरि नारायण हरि ॐ"
+      ],
+      "linesEn": [
+        "Hari Sundar Nanda Mukunda",
+        "Hari Narayana Hari Om",
+        "Hari Keshav Hari Govind",
+        "Hari Narayana Hari Om"
+      ],
+      "meaningHi": "सुंदर नंदनंदन मुकुंद, नारायण, केशव और गोविंद हरि के नामों का स्मरण और वंदन है।",
+      "meaningEn": "We praise and remember Hari by his names: beautiful Nanda's son Mukunda, Narayana, Keshava and Govinda."
+    },
+    {
+      "id": "hari-sundar-nand-mukund-2",
+      "type": "stanza",
+      "section": "body",
+      "number": 2,
+      "labelHi": "पद १",
+      "labelEn": "Stanza 1",
+      "lines": [
+        "वन्माली मुरलीधारी",
+        "गोवर्धन गिरिवर्धारी",
+        "नित नित कर माखन चोरी",
+        "गोपी मन हारी"
+      ],
+      "linesEn": [
+        "Vanmali Muralidhari",
+        "Govardhan Girivardhari",
+        "Nit Nit Kar Makhan Chori",
+        "Gopi Mann Haari"
+      ],
+      "meaningHi": "वनमाला और मुरली धारण करने वाले गोवर्धनधारी कृष्ण नित्य माखन चुराते हैं और गोपियों के मन हर लेते हैं।",
+      "meaningEn": "Krishna wears a forest garland, plays the flute, lifts Govardhan, steals butter every day and captivates the hearts of the gopis."
+    },
+    {
+      "id": "hari-sundar-nand-mukund-3",
+      "type": "stanza",
+      "section": "body",
+      "number": 3,
+      "labelHi": "पद २",
+      "labelEn": "Stanza 2",
+      "lines": [
+        "आओ रे कान्हा रे गोकुल के प्यारे",
+        "आओ रे नाचो रे रास रचाओ रे"
+      ],
+      "linesEn": [
+        "Aao Re Kanha Re Gokul Ke Pyare",
+        "Aao Re Naacho Re Raas Rachao Re"
+      ],
+      "meaningHi": "हे गोकुल के प्यारे कान्हा, आइए, नृत्य कीजिए और रास रचाइए।",
+      "meaningEn": "Come, beloved Kanha of Gokul; come dance and enact the rasa."
+    }
+  ]
+}

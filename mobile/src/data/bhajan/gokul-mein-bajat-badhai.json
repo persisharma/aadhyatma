@@ -1,0 +1,153 @@
+{
+  "id": "gokul-mein-bajat-badhai",
+  "titleHi": "गोकुल में बजत बधाई",
+  "titleEn": "Gokul Mein Bajat Badhai",
+  "subtitleHi": "७ पद · अर्थ सहित",
+  "subtitleEn": "7 units · with meaning",
+  "group": "krishna",
+  "attributionHi": "सूरदास (परम्परागत श्रेय)",
+  "attributionEn": "Surdas (traditional attribution)",
+  "language": "bra",
+  "source": {
+    "baseText": "Mere Favorite Bhajans (2013, Hindi P. D. Jalota recension); Golden Hindi Bhajans (2013, Roman P. D. Jalota recension); Bhajan Ganga 5371 and Ultra Devotional traditional credit.",
+    "referenceUrls": [
+      "https://merefavoritebhajans.blogspot.com/2013/08/Gokul-Mein-Bajat-Badhai-Hindi-Lyrics.html",
+      "https://bhajansagar.blogspot.com/2013/05/bhajans-by-p-d-jalota-hari-bol-hari-bol.html",
+      "https://bhajanganga.com/mobile_bhajan/lyrics/id/5371/title/gokul-me-baajat-vadai-aehri-mai-main-sunke-aai",
+      "https://www.youtube.com/watch?v=Gj3YByvh2gk"
+    ],
+    "retrievedOn": "2026-12-06",
+    "notes": "Seven couplets in both 2013 transcriptions, with dot artifacts stripped. Bhajan Ganga omits the dancing stanza; Ultra traditional credit refers to a longer performance variant. Surdas signature supports traditional attribution, but a canonical Sur Sagar edition remains to be located. Editorial meanings."
+  },
+  "counts": {
+    "totalVerses": 7
+  },
+  "verses": [
+    {
+      "id": "gokul-mein-bajat-badhai-1",
+      "type": "refrain",
+      "section": "body",
+      "number": 1,
+      "labelHi": "ध्रुवपद",
+      "labelEn": "Refrain",
+      "lines": [
+        "गोकुल में बजत बधाई",
+        "ऐरी माई मैं सुन के आई"
+      ],
+      "linesEn": [
+        "Gokul mein bajat badhai",
+        "aeri mai main sun ke aayi"
+      ],
+      "meaningHi": "हे माँ, मैं सुनकर आई हूँ कि गोकुल में कृष्ण के जन्म की बधाइयाँ बज रही हैं।",
+      "meaningEn": "Mother, I have heard that celebrations are resounding in Gokul."
+    },
+    {
+      "id": "gokul-mein-bajat-badhai-2",
+      "type": "stanza",
+      "section": "body",
+      "number": 2,
+      "labelHi": "पद १",
+      "labelEn": "Stanza 1",
+      "lines": [
+        "मात यशोदा बलि बलि जाये",
+        "प्रगटे हैं क्रिष्ण कन्हाई"
+      ],
+      "linesEn": [
+        "Maat yasoda bali bali jaaye",
+        "pragate hain krishna kanhayi"
+      ],
+      "meaningHi": "माता यशोदा बार-बार बलिहारी जाती हैं; कृष्ण कन्हैया प्रकट हुए हैं।",
+      "meaningEn": "Mother Yashoda is filled with loving devotion; Krishna Kanhaiya has appeared."
+    },
+    {
+      "id": "gokul-mein-bajat-badhai-3",
+      "type": "stanza",
+      "section": "body",
+      "number": 3,
+      "labelHi": "पद २",
+      "labelEn": "Stanza 2",
+      "lines": [
+        "द्वारे भीड़ गोप गोपीन की",
+        "रत्न भूमि सब छाई"
+      ],
+      "linesEn": [
+        "dware bheed gop gopin ki",
+        "ratna bhumi sab chhayi"
+      ],
+      "meaningHi": "द्वार पर गोप और गोपियों की भीड़ है; भूमि रत्नों से सुशोभित है।",
+      "meaningEn": "Cowherds and gopis crowd the doorway; jewels adorn the ground."
+    },
+    {
+      "id": "gokul-mein-bajat-badhai-4",
+      "type": "stanza",
+      "section": "body",
+      "number": 4,
+      "labelHi": "पद ३",
+      "labelEn": "Stanza 3",
+      "lines": [
+        "नाचत वृद्ध तरुण अरु बालक",
+        "रत्न भूमि सब छाई"
+      ],
+      "linesEn": [
+        "nachat vriddha tarun aru balak",
+        "ratna bhumi sab chhayi"
+      ],
+      "meaningHi": "वृद्ध, युवक और बच्चे नाच रहे हैं; भूमि रत्नों से सुशोभित है।",
+      "meaningEn": "Elders, young people and children dance; jewels adorn the ground."
+    },
+    {
+      "id": "gokul-mein-bajat-badhai-5",
+      "type": "stanza",
+      "section": "body",
+      "number": 5,
+      "labelHi": "पद ४",
+      "labelEn": "Stanza 4",
+      "lines": [
+        "झांझ म्रदंग मजीरा बाजे",
+        "और बजत शहनाई"
+      ],
+      "linesEn": [
+        "jhanj mridang manjhira baje",
+        "aur bajat shehnayi"
+      ],
+      "meaningHi": "झाँझ, मृदंग, मंजीरे और शहनाई बज रहे हैं।",
+      "meaningEn": "Cymbals, mridang drums, manjiras and shehnais resound."
+    },
+    {
+      "id": "gokul-mein-bajat-badhai-6",
+      "type": "stanza",
+      "section": "body",
+      "number": 6,
+      "labelHi": "पद ५",
+      "labelEn": "Stanza 5",
+      "lines": [
+        "अति आनंद होत गोकुल में",
+        "महिमा बरनि ना जाई"
+      ],
+      "linesEn": [
+        "ati anand hot gokul mein",
+        "mahima barani na jayi"
+      ],
+      "meaningHi": "गोकुल का आनंद इतना अधिक है कि उसकी महिमा का वर्णन नहीं हो सकता।",
+      "meaningEn": "The joy in Gokul is beyond description."
+    },
+    {
+      "id": "gokul-mein-bajat-badhai-7",
+      "type": "stanza",
+      "section": "body",
+      "number": 7,
+      "labelHi": "पद ६",
+      "labelEn": "Stanza 6",
+      "lines": [
+        "सूरदास स्वामी सुखसागर",
+        "सुंदर-श्याम कन्हाई"
+      ],
+      "linesEn": [
+        "Surdas swami sukhsagar",
+        "sundar shyam kanhayi"
+      ],
+      "meaningHi": "सूरदास के स्वामी सुंदर श्याम कन्हैया आनंद के सागर हैं।",
+      "meaningEn": "The beautiful dark Kanhaiya, Lord of Surdas, is an ocean of joy."
+    }
+  ]
+}

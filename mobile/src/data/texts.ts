@@ -160,6 +160,24 @@ export type LibraryEntry = {
 };
 
 export const library: readonly LibraryEntry[] = [
+  { id: 'ganesh-sharanam', nameHi: 'गणेश शरणम्, शरणम् गणेश', nameEn: 'Ganesh Sharanam', sub: '१ पद · अर्थ सहित', subEn: '1 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['ganesha'], verseCount: 1 },
+  { id: 'hari-sundar-nand-mukund', nameHi: 'हरि सुन्दर नन्द मुकुन्द', nameEn: 'Hari Sundar Nand Mukund', sub: '३ पद · अर्थ सहित', subEn: '3 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['krishna', 'vishnu'], verseCount: 3 },
+  { id: 'mere-to-girdhar-gopal', nameHi: 'मेरे तो गिरधर गोपाल दूसरो न कोई', nameEn: 'Mere To Girdhar Gopal', sub: '५ पद · अर्थ सहित', subEn: '5 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['krishna'], verseCount: 5 },
+  { id: 'jai-durge-durgati-pariharini', nameHi: 'जय दुर्गे दुर्गति परिहारिणी', nameEn: 'Jai Durge Durgati Pariharini', sub: '५ पद · अर्थ सहित', subEn: '5 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['durga'], verseCount: 5 },
+  { id: 'aaj-biraj-mein-hori-re-rasiya', nameHi: 'आज बिरज में होरी रे रसिया', nameEn: 'Aaj Biraj Mein Hori Re Rasiya', sub: '४ पद · अर्थ सहित', subEn: '4 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['krishna', 'radha'], verseCount: 4 },
+  { id: 'mhane-chakar-rakho-ji', nameHi: 'म्हाने चाकर राखो जी', nameEn: 'Mhane Chakar Rakho Ji', sub: '७ पद · अर्थ सहित', subEn: '7 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['krishna'], verseCount: 7 },
+  { id: 'jhini-jhini-bini-chadariya', nameHi: 'झीनी झीनी बीनी चदरिया', nameEn: 'Jhini Jhini Bini Chadariya', sub: '७ पद · अर्थ सहित', subEn: '7 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: [], verseCount: 7 },
+  { id: 'jay-jay-bhairavi', nameHi: 'जय जय भैरवि असुर भयाउनि', nameEn: 'Jay Jay Bhairavi', sub: '४ पद · अर्थ सहित', subEn: '4 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['durga', 'kali'], verseCount: 4 },
+  { id: 'raghupati-raghav-rajaram', nameHi: 'रघुपति राघव राजाराम', nameEn: 'Raghupati Raghav Rajaram', sub: '४ पद · अर्थ सहित', subEn: '4 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['rama'], verseCount: 4 },
+  { id: 'payo-ji-maine-ram-ratan-dhan', nameHi: 'पायो जी मैंने राम रतन धन पायो', nameEn: 'Payo Ji Maine Ram Ratan Dhan Payo', sub: '५ पद · अर्थ सहित', subEn: '5 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['rama', 'krishna'], verseCount: 5 },
+  { id: 'pag-ghungroo-bandh-meera-nachi', nameHi: 'पग घुँघरू बाँध मीरा नाची रे', nameEn: 'Pag Ghungroo Bandh Meera Nachi', sub: '५ पद · अर्थ सहित', subEn: '5 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['krishna'], verseCount: 5 },
+  { id: 'man-lago-mero-yaar-fakiri-mein', nameHi: 'मन लागो मेरो यार फकीरी में', nameEn: 'Man Lago Mero Yaar Fakiri Mein', sub: '६ पद · अर्थ सहित', subEn: '6 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['rama'], verseCount: 6 },
+  { id: 'jai-jai-radha-raman-hari-bol', nameHi: 'जय जय राधा रमण हरि बोल', nameEn: 'Jai Jai Radha Raman Hari Bol', sub: '१ पद · अर्थ सहित', subEn: '1 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['krishna', 'radha'], verseCount: 1 },
+  { id: 'shri-krishna-govind-hare-murari', nameHi: 'श्री कृष्ण गोविन्द हरे मुरारी', nameEn: 'Shri Krishna Govind Hare Murari', sub: '१ पद · अर्थ सहित', subEn: '1 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['krishna', 'vishnu'], verseCount: 1 },
+  { id: 'thumak-chalat-ramchandra', nameHi: 'ठुमक चलत रामचन्द्र', nameEn: 'Thumak Chalat Ramchandra', sub: '५ पद · अर्थ सहित', subEn: '5 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['rama'], verseCount: 5 },
+  { id: 'kanch-hi-bans-ke-bahangiya', nameHi: 'काँच ही बाँस के बहँगिया', nameEn: 'Kanch Hi Bans Ke Bahangiya', sub: '८ पद · अर्थ सहित', subEn: '8 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['surya'], verseCount: 8 },
+  { id: 'sundar-te-dhyan', nameHi: 'सुंदर ते ध्यान उभे विटेवरी', nameEn: 'Sundar Te Dhyan', sub: '४ पद · अर्थ सहित', subEn: '4 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['vishnu', 'krishna'], verseCount: 4 },
+  { id: 'vaishnav-jan-to', nameHi: 'वैष्णव जन तो तेने कहिये', nameEn: 'Vaishnav Jan To', sub: '५ पद · अर्थ सहित', subEn: '5 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['vishnu', 'rama'], verseCount: 5 },
   {
     id: 'aditya-hridayam',
     nameHi: 'आदित्य हृदयम्',
@@ -1469,5 +1487,8 @@ export const library: readonly LibraryEntry[] = [
   { id: 'durga-saptashati-chapter-12', nameHi: 'दुर्गा सप्तशती · द्वादश अध्याय', nameEn: 'Durga Saptashati · Chapter 12', sub: '41 पाठांश · अर्थ सहित', subEn: '41 units · with meaning', thumb: 'दु', status: 'active', hidden: true, category: 'stotram', deities: ['durga'], verseCount: durgaSaptashatiChapter12Total, addedInVersion: '1.5.7' },
   { id: 'durga-saptashati-chapter-13', nameHi: 'दुर्गा सप्तशती · त्रयोदश अध्याय', nameEn: 'Durga Saptashati · Chapter 13', sub: '29 पाठांश · अर्थ सहित', subEn: '29 units · with meaning', thumb: 'दु', status: 'active', hidden: true, category: 'stotram', deities: ['durga'], verseCount: durgaSaptashatiChapter13Total, addedInVersion: '1.5.7' },
   { id: 'durga-devi-kavacham', nameHi: 'श्री देवी कवचम्', nameEn: 'Shri Devi Kavacham', sub: '56 पाठांश · अर्थ सहित', subEn: '56 units · with meaning', thumb: 'दु', status: 'active', hidden: true, category: 'kavacham', deities: ['durga'], verseCount: durgaDeviKavachamTotal, addedInVersion: '1.5.7' },
+  { id: 'gokul-mein-bajat-badhai', nameHi: 'गोकुल में बजत बधाई', nameEn: 'Gokul Mein Bajat Badhai', sub: '७ पद · अर्थ सहित', subEn: '7 units · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['krishna'], verseCount: 7 },
+  { id: 'jag-mein-sundar-hain-do-naam', nameHi: 'जग में सुन्दर हैं दो नाम', nameEn: 'Jag Mein Sundar Hain Do Naam', sub: '५ पद · अर्थ सहित', subEn: '5 units · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['krishna', 'rama'], verseCount: 5 },
+  { id: 'jai-bhola-bhandari', nameHi: 'जय भोला भंडारी शिव हर', nameEn: 'Jai Bhola Bhandari Shiv Har', sub: '५ पद · अर्थ सहित', subEn: '5 units · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['shiva'], verseCount: 5 },
 ];
 

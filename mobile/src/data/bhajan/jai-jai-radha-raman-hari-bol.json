@@ -1,0 +1,41 @@
+{
+  "id": "jai-jai-radha-raman-hari-bol",
+  "titleHi": "जय जय राधा रमण हरि बोल",
+  "titleEn": "Jai Jai Radha Raman Hari Bol",
+  "subtitleHi": "१ पद · अर्थ सहित",
+  "subtitleEn": "1 stanzas · with meaning",
+  "group": "krishna",
+  "attributionHi": "पारम्परिक",
+  "attributionEn": "Traditional",
+  "language": "hi",
+  "source": {
+    "baseText": "Traditional single-line Vrindavan nam-kirtan, repeated at will. Kirtans.com Devanagari and Roman",
+    "referenceUrls": [
+      "https://kirtans.com/mantras/jai-jai-radha-raman-hari-bol",
+      "https://halifaxsatsangcollective.bandcamp.com/track/jai-jai-radha-raman-hari-bol"
+    ],
+    "retrievedOn": "2026-12-05",
+    "notes": "Traditional single-line Vrindavan nam-kirtan, repeated at will. Kirtans.com Devanagari and Roman; Halifax Satsang credits the song as traditional. No recorded performance, arrangement or added verse included. Editorial meanings; romanization and dialect spellings require reviewer sign-off."
+  },
+  "counts": {
+    "totalVerses": 1
+  },
+  "verses": [
+    {
+      "id": "jai-jai-radha-raman-hari-bol-1",
+      "type": "refrain",
+      "section": "body",
+      "number": 1,
+      "labelHi": "ध्रुवपद",
+      "labelEn": "Refrain",
+      "lines": [
+        "जय जय राधारमण हरि बोल"
+      ],
+      "linesEn": [
+        "Jai Jai Ra-dha Ra-man Ha-ri Bol"
+      ],
+      "meaningHi": "राधा के प्रिय श्रीकृष्ण की जय हो; हरि का नाम बोलो।",
+      "meaningEn": "Glory to Krishna, beloved of Radha; chant the name of Hari."
+    }
+  ]
+}

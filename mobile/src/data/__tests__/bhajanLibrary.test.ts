@@ -57,7 +57,9 @@ test('every catalog row has exactly one active bhajan library entry, and vice ve
   }
 });
 
-test('every shipped payload is complete, sourced twice and matches its entry', () => {
+const ATTESTED_SINGLE_SOURCE = new Set(['jai-bhola-bhandari']);
+
+test('every shipped payload is complete, sourced or explicitly attested, and matches its entry', () => {
   for (const row of bhajanCatalog) {
     const data = getBhajan(row.id) as BhajanData;
     const entry = library.find((e) => e.id === row.id)!;
@@ -69,7 +71,15 @@ test('every shipped payload is complete, sourced twice and matches its entry', (
     assert.ok(data.attributionHi.trim() && data.attributionEn.trim(), `${row.id}: attribution`);
     // RULEBOOK §11.1/§11.2: two independent sources actually read, dated.
     assert.ok(data.source.baseText.trim(), `${row.id}: source.baseText`);
-    assert.ok(data.source.referenceUrls.length >= 2, `${row.id}: two reference URLs`);
+    if (ATTESTED_SINGLE_SOURCE.has(row.id)) {
+      assert.equal(data.source.referenceUrls.length, 1, `${row.id}: remove exception after second source is verified`);
+      assert.ok(data.source.maintainerAttestation?.trim(), `${row.id}: maintainer attestation`);
+      assert.match(data.source.canonicalEditionStatus ?? '', /^Pending/);
+      assert.ok((data.source.canonicalEditionUrls?.length ?? 0) >= 2);
+      assert.ok(data.source.canonicalEditionUrls?.every((url) => !data.source.referenceUrls.includes(url)));
+    } else {
+      assert.ok(new Set(data.source.referenceUrls).size >= 2, `${row.id}: two reference URLs`);
+    }
     assert.match(data.source.retrievedOn, ISO_DATE, `${row.id}: retrievedOn is an ISO date`);
     // RULEBOOK §11.10: counts agree everywhere.
     assert.ok(data.verses.length > 0, `${row.id}: has verses`);

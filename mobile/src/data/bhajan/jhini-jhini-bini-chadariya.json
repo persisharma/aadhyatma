@@ -1,0 +1,150 @@
+{
+  "id": "jhini-jhini-bini-chadariya",
+  "titleHi": "झीनी झीनी बीनी चदरिया",
+  "titleEn": "Jhini Jhini Bini Chadariya",
+  "subtitleHi": "७ पद · अर्थ सहित",
+  "subtitleEn": "7 stanzas · with meaning",
+  "group": "rajasthani",
+  "attributionHi": "संत कबीर",
+  "attributionEn": "Sant Kabir",
+  "language": "hi",
+  "source": {
+    "baseText": "Gurumaa complete text and Roman column; 1958 Parmarth Sopan and Kavita Kosh confirm refrain and six stanzas with dialect variations (साँइ को सियत / साईं को बिनत)",
+    "referenceUrls": [
+      "https://gurumaa.com/read/bhajan-lyrics/kabir/jheenee-jheenee-beenee-chadariya",
+      "https://hi.wikisource.org/wiki/%E0%A4%AA%E0%A4%B0%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%A5-%E0%A4%B8%E0%A5%8B%E0%A4%AA%E0%A4%BE%E0%A4%A8",
+      "https://kavitakosh.org/kk/%E0%A4%9D%E0%A5%80%E0%A4%A8%E0%A5%80_%E0%A4%9D%E0%A5%80%E0%A4%A8%E0%A5%80_%E0%A4%AC%E0%A5%80%E0%A4%A8%E0%A5%80_%E0%A4%9A%E0%A4%A6%E0%A4%B0%E0%A4%BF%E0%A4%AF%E0%A4%BE_/_%E0%A4%95%E0%A4%AC%E0%A5%80%E0%A4%B0"
+    ],
+    "retrievedOn": "2026-12-05",
+    "notes": "Gurumaa complete text and Roman column; 1958 Parmarth Sopan and Kavita Kosh confirm refrain and six stanzas with dialect variations (साँइ को सियत / साईं को बिनत). Use Gurumaa consistently. Editorial meanings; reviewer sign-off pending."
+  },
+  "counts": {
+    "totalVerses": 7
+  },
+  "verses": [
+    {
+      "id": "jhini-jhini-bini-chadariya-1",
+      "type": "refrain",
+      "section": "body",
+      "number": 1,
+      "labelHi": "ध्रुवपद",
+      "labelEn": "Refrain",
+      "lines": [
+        "झीनी झीनी बीनी चदरिया।।"
+      ],
+      "linesEn": [
+        "jheenee jheenee beenee chadariyaa.."
+      ],
+      "meaningHi": "यह देह रूपी चादर अत्यंत बारीकी से बुनी गई है।",
+      "meaningEn": "The cloth of this human body has been woven with exquisite delicacy."
+    },
+    {
+      "id": "jhini-jhini-bini-chadariya-2",
+      "type": "stanza",
+      "section": "body",
+      "number": 2,
+      "labelHi": "पद १",
+      "labelEn": "Stanza 1",
+      "lines": [
+        "काहे के ताना काहे के भरनी,",
+        "कौन तार से बीनी चदरिया।।"
+      ],
+      "linesEn": [
+        "Kaahe ke taanaa kaahe ke bharanee,",
+        "kaun taar se beenee chadariyaa.."
+      ],
+      "meaningHi": "कबीर पूछते हैं कि इस चादर का ताना-बाना क्या है और किस धागे से इसे बुना गया है।",
+      "meaningEn": "Kabir asks what forms the warp and weft of this cloth, and with what thread it is woven."
+    },
+    {
+      "id": "jhini-jhini-bini-chadariya-3",
+      "type": "stanza",
+      "section": "body",
+      "number": 3,
+      "labelHi": "पद २",
+      "labelEn": "Stanza 2",
+      "lines": [
+        "इँगला पिंगला ताना भरनी,",
+        "सुषमन तार से बीनी चदरिया।।"
+      ],
+      "linesEn": [
+        "Inglaa pinglaa taanaa bharanee,",
+        "suṣman taar se beenee chadariyaa.."
+      ],
+      "meaningHi": "इड़ा और पिंगला नाड़ियाँ ताना-बाना हैं तथा सुषुम्ना उसका धागा है।",
+      "meaningEn": "Ida and Pingala form the warp and weft, and Sushumna is its thread."
+    },
+    {
+      "id": "jhini-jhini-bini-chadariya-4",
+      "type": "stanza",
+      "section": "body",
+      "number": 4,
+      "labelHi": "पद ३",
+      "labelEn": "Stanza 3",
+      "lines": [
+        "आठ कमल दल चरखा डोलै,",
+        "पांच तत्व गुण तीनी चदरिया।।"
+      ],
+      "linesEn": [
+        "Aaṭh kamal dal charkhaa ḍaolai,",
+        "paanch tatv guṇa teenee chadariyaa.."
+      ],
+      "meaningHi": "आठ दलों वाले कमल का चरखा चलता है; पाँच तत्व और तीन गुण इस देह का निर्माण करते हैं।",
+      "meaningEn": "The eight-petalled lotus is the spinning wheel; the five elements and three qualities make up this body."
+    },
+    {
+      "id": "jhini-jhini-bini-chadariya-5",
+      "type": "stanza",
+      "section": "body",
+      "number": 5,
+      "labelHi": "पद ४",
+      "labelEn": "Stanza 4",
+      "lines": [
+        "साईं को बिनत मास दस लागे,",
+        "ठोक ठोक के बीनी चदरिया।।"
+      ],
+      "linesEn": [
+        "Saaiin ko binat maas das laage,",
+        "ṭhok ṭhok ke beenee chadariyaa.."
+      ],
+      "meaningHi": "प्रभु ने दस मास में इस देह को सावधानी से बुना।",
+      "meaningEn": "The Lord took ten months to weave this body with painstaking care."
+    },
+    {
+      "id": "jhini-jhini-bini-chadariya-6",
+      "type": "stanza",
+      "section": "body",
+      "number": 6,
+      "labelHi": "पद ५",
+      "labelEn": "Stanza 5",
+      "lines": [
+        "सो चादर सुर नर मुनि ओढ़ी,",
+        "ओढ़ि के मैली कीनी चदरिया।।"
+      ],
+      "linesEn": [
+        "So chaadar sur nar muni oḍhee,",
+        "oḍhi ke mailee keenee chadariyaa.."
+      ],
+      "meaningHi": "देवता, मनुष्य और मुनि भी इस चादर को ओढ़ते हैं और अपने कर्मों से उसे मैला करते हैं।",
+      "meaningEn": "Gods, humans and sages wear this cloth, yet stain it through their actions."
+    },
+    {
+      "id": "jhini-jhini-bini-chadariya-7",
+      "type": "stanza",
+      "section": "body",
+      "number": 7,
+      "labelHi": "पद ६",
+      "labelEn": "Stanza 6",
+      "lines": [
+        "दास कबीर यतन से ओढ़ी,",
+        "ज्यों की त्यों धर दीनी चदरिया।।"
+      ],
+      "linesEn": [
+        "Daas kabeer yatan se oḍhee,",
+        "jyon kee tyon dhar deenee chadariyaa.."
+      ],
+      "meaningHi": "कबीर कहते हैं कि उन्होंने इसे सावधानी से धारण किया और जैसी मिली वैसी ही लौटा दी।",
+      "meaningEn": "Kabir says he wore it carefully and returned the cloth just as he had received it."
+    }
+  ]
+}

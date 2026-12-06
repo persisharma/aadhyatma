@@ -1095,6 +1095,8 @@ const MAINTAINER_ATTESTED_SINGLE_SOURCE = new Set([
   'aarti/jay-adhya-shakti.json',
   'aarti/khatu-shyam-aarti.json',
   'khatu-shyam-chalisa/khatu-shyam-chalisa.json',
+  // Explicit owner approval, 2026-12-06; remove after independent collation.
+  'bhajan/jai-bhola-bhandari.json',
 ]);
 
 for (const file of collectJsonFiles()) {

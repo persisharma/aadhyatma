@@ -2,7 +2,7 @@
 title: Bhajan text shelf (भजन संग्रह)
 type: subsystem
 sources: [mobile/src/data/bhajan/ids.ts, mobile/src/data/bhajan/index.ts, mobile/src/data/bhajan/shelf.ts, mobile/src/screens/BhajanListScreen.tsx, mobile/src/screens/BhajanReaderScreen.tsx, mobile/src/screens/audio/AudioLibraryScreen.tsx, mobile/src/navigation/entryRoutes.ts, mobile/src/navigation/AudioStackNavigator.tsx, mobile/src/data/categories.ts, docs/content-parity/bhajan-library.md, design.md, RULEBOOK.md]
-last_verified_date: 2026-11-15
+last_verified_date: 2026-12-05
 confidence: high
 status: current
 ---
@@ -54,3 +54,21 @@ yet, so the Bhajan tab shows no door.
   no-op until the first bhajan ships — re-run it natively then.
 - `scripts/gen-route-graph.mts` does not scan `screens/audio/`, so the AudioLibrary → BhajanList
   edge is not in `routeGraph.ts` (ordering-only; harmless).
+
+## 2026-12-05 content checkpoint
+
+Draft content integration adds two regional bhajans, Vaishnav Jan To and Sundar Te Dhyan, with nine reader pages. All four registry parts are included. Native and full CI verification pending. Other backlog rows remain unshipped.
+
+## Expanded content checkpoint
+
+Same draft now contains ten traditional texts with complete lyrics of chosen recensions, source references, Roman reading and editorial meanings. No audio integration. Native, editorial, CI and remaining backlog checks pending.
+
+Third checkpoint: 13 traditional texts integrated, including three more complete saint-poet pads. Pending editorial and native verification.
+
+Fourth checkpoint: sixteen texts integrated; remaining six candidate source/rights issues documented in the acquisition manifest. No audio changes. CI and native/editorial QA pending.
+
+Fifth checkpoint: 18 traditional text entries integrated. Remaining four traditional candidates pending source or rights clearance; other holds unchanged. Text only, no audio.
+
+2026-12-06: twenty traditional texts now integrated in draft PR #749. Consolidated remaining title-by-title evidence in the acquisition manifest. No audio or new reader code. Native and editorial acceptance remains pending.
+
+Single-source checkpoint: 21 entries, including Jai Bhola Bhandari Shiv Har under the dated owner-approved exception. Both source tests require explicit exception metadata; second-source review pending. No audio or release.
