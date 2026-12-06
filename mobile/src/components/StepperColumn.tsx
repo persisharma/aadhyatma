@@ -69,6 +69,8 @@ function RepeatChevron({
 export type StepperColumnProps = {
   label: string;
   valueText: string;
+  increaseLabel?: string;
+  decreaseLabel?: string;
   onUp: () => void;
   onDown: () => void;
   accentColor: string;
@@ -78,6 +80,8 @@ export type StepperColumnProps = {
 export function StepperColumn({
   label,
   valueText,
+  increaseLabel,
+  decreaseLabel,
   onUp,
   onDown,
   accentColor,
@@ -88,14 +92,14 @@ export function StepperColumn({
     <View style={styles.col}>
       <RepeatChevron
         onStep={onUp}
-        accessibilityLabel={`Increase ${label}`}
+        accessibilityLabel={increaseLabel ?? `Increase ${label}`}
         glyph="▵"
         color={chevronColor}
       />
       <Text style={[styles.value, { color: accentColor }]}>{valueText}</Text>
       <RepeatChevron
         onStep={onDown}
-        accessibilityLabel={`Decrease ${label}`}
+        accessibilityLabel={decreaseLabel ?? `Decrease ${label}`}
         glyph="▿"
         color={chevronColor}
       />

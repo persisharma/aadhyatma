@@ -5,6 +5,7 @@ import path from 'node:path';
 import React, * as mockReact from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
 import { Modal, StyleSheet, Text, View as mockView } from 'react-native';
+import CalendarDatePicker from '@/components/CalendarDatePicker';
 import TextField from '@/components/TextField';
 
 import { GitaLanguageProvider } from '@/data/gita/language';
@@ -68,6 +69,7 @@ jest.mock('expo-sharing', () => ({
 // one-entry roster. The multi-person behaviour is covered by
 // MultiProfileJyotish.test.tsx against the real store.
 const mockPerson = { id: 'p-test-1', ...mockProfile };
+const mockAddPerson = jest.fn().mockResolvedValue(true);
 const mockSaveProfile = jest.fn(() => Promise.resolve());
 
 jest.mock('@/panchang/useKundali', () => ({
@@ -85,7 +87,7 @@ jest.mock('@/panchang/useKundali', () => ({
     clearProfile: jest.fn(),
     reloadProfile: jest.fn(),
     selectPerson: jest.fn(),
-    addPerson: jest.fn(),
+    addPerson: mockAddPerson,
     updatePerson: jest.fn(),
     removePerson: jest.fn(),
   }),
@@ -491,3 +493,35 @@ test('Panchang mode selector stays fixed above contextual controls', () => {
   );
 });
 
+
+test('Back discards a clock edit before generating from a saved birth time', async () => {
+  mockSaveProfile.mockClear();
+  const tree = render(<KundaliScreen navigation={mockNavigation as any} route={{ key: 'time', name: 'Kundali', params: { editing: true } } as any} />);
+  act(() => tree.root.findByProps({ testID: 'kundali-time-input' }).props.onPress());
+  act(() => tree.root.findAllByProps({ accessibilityLabel: 'Increase Hour' }).find(node => node.props.onPress)!.props.onPress());
+  expect(tree.root.findByProps({ testID: 'birth-time-confirm' }).props.accessibilityLabel).toBe('Use 06:42');
+  act(() => tree.root.findAllByType(Modal).find(node => node.props.transparent && node.props.visible !== false && node.props.animationType === 'fade' && node.props.onRequestClose)!.props.onRequestClose());
+  await act(async () => tree.root.findByProps({ testID: 'kundali-generate-button' }).props.onPress());
+  expect(mockSaveProfile).toHaveBeenCalledWith(expect.objectContaining({ time: '05:42' }));
+});
+
+test('opening the clock for a new Ujjain profile requires explicit confirmation', async () => {
+  mockAddPerson.mockClear();
+  const tree = render(<KundaliScreen navigation={mockNavigation as any} route={{ key: 'new-time', name: 'Kundali', params: { newPerson: true } } as any} />);
+  const press = (testID: string) => act(() => tree.root.findByProps({ testID }).props.onPress());
+  press('kundali-date-input');
+  act(() => tree.root.findByType(CalendarDatePicker).props.onSelect('1992-08-14'));
+  act(() => tree.root.findByType(CalendarDatePicker).props.onClose());
+  press('kundali-city-button');
+  const search = tree.root.findAllByType(TextField).find(node => node.props.testID === 'kundali-city-search')!;
+  act(() => search.props.onChangeText('Ujjain'));
+  act(() => tree.root.findByProps({ accessibilityLabel: 'Select Ujjain birth city' }).props.onPress());
+  press('kundali-time-input');
+  act(() => tree.root.findByProps({ accessibilityLabel: 'Cancel' }).props.onPress());
+  await act(async () => tree.root.findByProps({ testID: 'kundali-generate-button' }).props.onPress());
+  expect(mockAddPerson).not.toHaveBeenCalled();
+  press('kundali-time-input');
+  press('birth-time-confirm');
+  await act(async () => tree.root.findByProps({ testID: 'kundali-generate-button' }).props.onPress());
+  expect(mockAddPerson).toHaveBeenCalledWith(expect.objectContaining({ date: '1992-08-14', cityId: 'ujjain', time: '06:00' }));
+});

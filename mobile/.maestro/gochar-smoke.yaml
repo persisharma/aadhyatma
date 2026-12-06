@@ -82,7 +82,7 @@ appId: com.prashantsharma.vedansh
     commands:
       - tapOn: "Decrease Minute"
 - tapOn:
-    id: "kundali-time-input"
+    id: "birth-time-confirm"
 - waitForAnimationToEnd
 - scrollUntilVisible:
     element:

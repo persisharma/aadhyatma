@@ -50,15 +50,14 @@ appId: com.prashantsharma.vedansh
 - tapOn: "14 August 1992"
 - tapOn: "Confirm date"
 - waitForAnimationToEnd
-# Birth time via the reminder-style stepper: field commits 06:00, step down 18
-# minutes to 05:42, then collapse so Generate clears the tab bar.
+# Preview 06:00, step down 18 minutes and explicitly confirm 05:42.
 - tapOn: { id: "kundali-time-input" }
 - waitForAnimationToEnd
 - repeat:
     times: 18
     commands:
       - tapOn: "Decrease Minute"
-- tapOn: { id: "kundali-time-input" }
+- tapOn: { id: "birth-time-confirm" }
 - waitForAnimationToEnd
 - scrollUntilVisible:
     element: { id: "kundali-city-button" }
