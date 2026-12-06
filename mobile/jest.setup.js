@@ -21,6 +21,30 @@ jest.mock('@/data/valmiki-ramayan/partReader', () => {
   return { readValmikiPart: jest.fn(async (source) => fs.readFileSync(source, 'utf8')) };
 });
 
+// The new file-system API (`Directory`/`File`/`Paths`) backs `assetCache` —
+// reached transitively by any screen that mounts a CDN-served asset (the Bhajan
+// player, the japam naam loops). Default to a cold, offline cache: nothing
+// exists, so a lookup returns null and a download is attempted (and fails under
+// the offline legacy mock below). The dedicated assetCache/AudioPlayer suites
+// register their own controlled `jest.mock('expo-file-system', …)`, which wins.
+jest.mock('expo-file-system', () => {
+  const join = (parts) => parts.map(p => (typeof p === 'string' ? p : p.uri)).join('/');
+  class Directory {
+    constructor(...parts) { this.uri = join(parts); }
+    get exists() { return false; }
+    create() {}
+  }
+  class File {
+    constructor(...parts) { this.uri = join(parts); }
+    get exists() { return false; }
+    get size() { return 0; }
+    delete() {}
+    move() {}
+  }
+  const Paths = { document: new Directory('file:///test-documents'), cache: new Directory('file:///test-cache') };
+  return { Directory, File, Paths };
+});
+
 // Decorative R2 backgrounds use the already-installed async file-system API.
 // Default to offline; cache/lifecycle suites override this with controlled tasks.
 jest.mock('expo-file-system/legacy', () => ({

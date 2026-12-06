@@ -1044,6 +1044,7 @@ function collectJsonFiles(dirRel = ''): string[] {
       // Generated CDN asset manifests (stem → content hash) carry no editorial
       // `source` — the heavy art/audio they point to is served from R2, not here.
       entry.name !== 'audioAssetManifest.json' &&
+      entry.name !== 'japamAudioAssetManifest.json' &&
       entry.name !== 'kidsStoryAssetManifest.json' &&
       entry.name !== 'comicAssetManifest.json' &&
       entry.name !== 'ayodhyaComicAssetManifest.json' &&
