@@ -101,7 +101,7 @@ export default function GitaSaarReaderScreen({ navigation, route }: Props) {
     isLoading: bookmarksLoading,
     readFailed,
   } = useBookmarks();
-  const { setProgress } = useReadingProgress();
+  const { setProgress } = useReadingProgress(route.params?.initialIndex ?? 0);
   const learning = useGitaSaarLearning();
   const { share, busy: shareBusy } = useShare();
   const { width } = useWindowDimensions();

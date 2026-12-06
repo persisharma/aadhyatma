@@ -14,6 +14,7 @@ import { BHAGAVATAM_ID } from '@/data/bhagavatam';
 import GitaReaderScreen from '../GitaReaderScreen';
 import GitaVersePage from '@/components/GitaVersePage';
 
+jest.mock('@/components/FocusedLightStatusBar', () => () => null);
 jest.mock('react-native-view-shot', () => ({ captureRef: jest.fn(async () => null) }));
 jest.mock('expo-sharing', () => ({ isAvailableAsync: jest.fn(async () => false), shareAsync: jest.fn() }));
 jest.mock('expo-haptics', () => ({ ImpactFeedbackStyle: { Light: 'Light', Medium: 'Medium' }, impactAsync: jest.fn(async () => {}) }));
@@ -245,4 +246,65 @@ test('reader heart leaves unreadable storage intact and toggles after recovery',
   expect(heart().props.isBookmarked).toBe(true);
   await act(async () => heart().props.onToggle());
   expect(await AsyncStorage.getItem(key)).toBe('[]');
+});
+
+test.each([false, true])('opening chapter two during recovery preserves both checkpoints (advance before Back = %s)', async advance => {
+  act(() => tree.unmount());
+  const key = '@vedansh/reading-progress';
+  const checkpoints = {
+    'bhagavad-gita::2': { sourceId: 'bhagavad-gita', chapter: 2, verseIndex: 11, updatedAt: Date.now() },
+    'sundarkand::3': { sourceId: 'sundarkand', chapter: 3, verseIndex: 7, updatedAt: Date.now() },
+  };
+  const raw = JSON.stringify(checkpoints);
+  await AsyncStorage.setItem(key, raw);
+  const read = jest.mocked(AsyncStorage.getItem).getMockImplementation()!;
+  let available = false;
+  jest.spyOn(AsyncStorage, 'getItem').mockImplementation(k =>
+    k === key && !available ? Promise.reject(new Error('read unavailable')) : read(k));
+  const write = jest.spyOn(AsyncStorage, 'setItem');
+  write.mockClear();
+  const progressWrites = () => write.mock.calls.filter(([k]) => k === key);
+  const { GitaStyleChapters } = require('../GitaChaptersIndexScreen');
+  const Card = require('@/components/GitaChapterCard').default;
+  function ChaptersJourney() {
+    const [params, open] = useState<{chapter: number; initialIndex?: number}>();
+    return params
+      ? <GitaReaderScreen navigation={{ goBack: () => open(undefined) } as any}
+          route={{ name: 'GitaReader', params } as any} />
+      : <GitaStyleChapters onBack={() => {}} onOpenChapter={open} />;
+  }
+  await act(async () => {
+    tree = TestRenderer.create(<SafeAreaInsetsContext.Provider value={{top: 24, bottom: 16, left: 0, right: 0}}>
+      <GitaLanguageProvider initialLang="en"><ReadingProgressProvider>
+        <ShareProvider><ChaptersJourney /></ShareProvider>
+      </ReadingProgressProvider></GitaLanguageProvider>
+    </SafeAreaInsetsContext.Provider>);
+  });
+  const open = () => act(() => tree.root.findAllByType(Card).find(n => n.props.chapter.chapter === 2)!.props.onPress());
+  const reader = () => tree.root.findByType(GitaReaderScreen);
+  open();
+  expect(reader().props.route.params.initialIndex).toBe(0);
+  expect(progressWrites()).toHaveLength(0);
+  await act(async () => { jest.advanceTimersByTime(1000); });
+  expect(progressWrites()).toHaveLength(0);
+  available = true;
+  await act(async () => { jest.advanceTimersByTime(5000); });
+  expect(await read(key)).toBe(raw);
+  expect(reader().props.route.params.initialIndex).toBe(0);
+  if (advance) {
+    const list = tree.root.findByType(FlatList);
+    act(() => list.props.onViewableItemsChanged({ viewableItems: [{ index: 2, item: list.props.data[2] }] }));
+    expect(JSON.parse((await read(key))!)).toEqual({
+      ...checkpoints, 'bhagavad-gita::2': { ...checkpoints['bhagavad-gita::2'], verseIndex: 1, updatedAt: Date.now() },
+    });
+  }
+  // A separate visit resumes at the recovered or intentionally advanced checkpoint.
+  act(() => reader().props.navigation.goBack());
+  open();
+  expect(reader().props.route.params.initialIndex).toBe(advance ? 1 : 11);
+  const list = tree.root.findByType(FlatList);
+  act(() => list.props.onViewableItemsChanged({ viewableItems: [{ index: 13, item: list.props.data[13] }] }));
+  expect(JSON.parse((await read(key))!)).toEqual({
+    ...checkpoints, 'bhagavad-gita::2': { ...checkpoints['bhagavad-gita::2'], verseIndex: 12, updatedAt: Date.now() },
+  });
 });

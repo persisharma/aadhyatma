@@ -40,7 +40,7 @@ export function GitaStyleChapters({ isBhagavatam = false, onBack, onOpenChapter 
   const { colors, spacing, typography } = useTheme();
   const { lang } = useGitaLanguage();
   const { share, busy: shareBusy } = useShare();
-  const { getChapterProgress } = useReadingProgress();
+  const { getChapterProgress, isLoading } = useReadingProgress();
 
   const sourceId = isBhagavatam ? BHAGAVATAM_ID : 'bhagavad-gita';
   const chapters = isBhagavatam ? bhagavatamChaptersManifest : gitaChaptersManifest;
@@ -96,7 +96,7 @@ export function GitaStyleChapters({ isBhagavatam = false, onBack, onOpenChapter 
                 chapter={chapter}
                 onPress={() => {
                   const resumeIndex = getChapterProgress(sourceId, chapter.chapter)?.verseIndex ?? 0;
-                  onOpenChapter({ chapter: chapter.chapter, initialIndex: resumeIndex });
+                  onOpenChapter({ chapter: chapter.chapter, initialIndex: resumeIndex, ...(isLoading && { openedBeforeHydration: true }) });
                 }}
               />
             ))}

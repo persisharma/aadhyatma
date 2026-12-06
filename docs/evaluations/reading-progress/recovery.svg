@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" role="img" aria-labelledby="title desc">
+  <title id="title">Opening Gita chapter two during a storage read failure</title>
+  <desc id="desc">Illustrative comparison. Both readers open verse one. Before, the automatic save replaces two checkpoints. After, recovery preserves Gita 2.12 and Sundarkand chapter three. Returning to the chapter resumes at verse twelve.</desc>
+  <style>
+    text {fill:#301c10;font:17px sans-serif} .heading {font:32px Georgia,serif}
+    .verse {font:36px Georgia,serif} .small {font:14px sans-serif;fill:#62472d}
+    .label {font:bold 14px sans-serif;letter-spacing:1.5px;fill:#81451d}
+  </style>
+  <rect width="900" height="480" rx="14" fill="#f3e7c9"/>
+  <text x="32" y="38" class="label">VEDANSH  /  READING PROGRESS</text>
+  <text x="32" y="83" class="heading">Opening a chapter while storage recovers</text>
+  <text x="32" y="117">Saved before opening: Gita 2.12 and Sundarkand chapter 3, page 8.</text>
+  <g fill="#f8efd6" stroke="#cfb98e"><rect x="32" y="144" width="402" height="271" rx="12"/><rect x="452" y="144" width="416" height="271" rx="12"/></g>
+  <text x="52" y="176" class="label">BEFORE  /  REJECTED READ</text>
+  <text x="472" y="176" class="label">AFTER  /  REJECTED READ</text>
+  <text x="52" y="214" class="small">Bhagavad Gita · Chapter 2 opens</text>
+  <text x="472" y="214" class="small">Bhagavad Gita · Chapter 2 opens</text>
+  <text x="52" y="263" class="verse">Verse 1</text><text x="472" y="263" class="verse">Verse 1</text>
+  <path d="M52 285h360m60 0h372" stroke="#cfb98e"/>
+  <text x="52" y="318">Automatic save replaces both checkpoints.</text>
+  <text x="52" y="350">Next open → Gita 2.1</text>
+  <text x="52" y="382" class="small">Sundarkand chapter 3 loses its saved page.</text>
+  <text x="472" y="318">Recovery keeps the open reader on verse 1.</text>
+  <text x="472" y="350">Next open → Gita 2.12</text>
+  <text x="472" y="382" class="small">Sundarkand chapter 3 keeps its saved page.</text>
+  <text x="32" y="451" class="small">Illustrative journey from component tests · Native-device screenshots pending</text>
+</svg>
