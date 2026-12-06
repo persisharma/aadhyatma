@@ -15,7 +15,7 @@
       "https://gu.wikisource.org/wiki/%E0%AA%B5%E0%AB%88%E0%AA%B7%E0%AB%8D%E0%AA%A3%E0%AA%B5%E0%AA%9C%E0%AA%A8_%E0%AA%A4%E0%AB%8B_%E0%AA%A4%E0%AB%87%E0%AA%A8%E0%AB%87_%E0%AA%B0%E0%AB%87_%E0%AA%95%E0%AA%B9%E0%AB%80%E0%AA%AF%E0%AB%87"
     ],
     "retrievedOn": "2026-12-05",
-    "notes": "Five stanzas in both sources, same order. Use the IGNCA Devanagari and Roman columns as one consistent reading; Gujarati pad 117 has minor sung variants (extra रे in opening; निरमल/निश्चल; लागी/वागी; some spelling and spacing). Do not splice. The IGNCA Devanagari column has the typographic ॊ in नरसैयॊ, normalized to ो. Gujarati-language original is public-domain saint-poetry; meanings are editorial."
+    "notes": "Five stanzas in both sources, same order. Use the IGNCA Devanagari and Roman columns as one consistent reading; Gujarati pad 117 has minor sung variants (extra रे in opening; निरमल/निश्चल; लागी/वागी; some spelling and spacing). Do not splice. The IGNCA Devanagari column has the typographic U+094A DEVANAGARI VOWEL SIGN SHORT O in नरसैयॊ, normalized to U+094B DEVANAGARI VOWEL SIGN O. Gujarati-language original is public-domain saint-poetry; meanings are editorial."
   },
   "counts": {
     "totalVerses": 5
