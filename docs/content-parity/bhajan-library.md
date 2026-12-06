@@ -43,7 +43,7 @@ padavalis), Hindi Wikisource, BhaktiBharat, Bhajan Sandhya.
 | `baratiya-le-ke-aaye-bam-bhola` | बरतिया ले के आये गयो रे बम बम भोला | `shiva` | unknown | **HOLD-ID** |
 | `bolo-shiv-shiv-shambhu` | बोलो शिव शिव शम्भू, बम बम बम | `shiva` | Pradeep (Saregama official credit) | **HOLD-©** — modern lyrics |
 | `chandrama-lalat-sohe` | चन्द्रमा ललाट सोहे | `shiva` | unknown | **HOLD-ID** |
-| `jai-bhola-bhandari` | जय भोला भंडारी शिव हर | `shiva` | unknown | **HOLD-ID** |
+| `jai-bhola-bhandari` | जय भोला भंडारी शिव हर | `shiva` | traditional (Bhajan Sangrah credit) | **READY (single-source exception)** — second source, editorial and device verification pending |
 | `jai-bhole-bam-bam-bhole` | जय भोले बम बम भोले | `shiva` | unknown | **HOLD-ID** |
 | `jai-shankar-bhole` | जय शंकर भोले जय शिव शंकर | `shiva` | unknown | **HOLD-ID** |
 | `om-namah-shivay-har-har-bole` | ॐ नमः शिवाय, हर हर बोले नमः शिवाय | `shiva` | likely a modern cassette-era bhajan | **HOLD-©** |
@@ -175,3 +175,7 @@ Owner requests one PR, all eligible bhajans, no copyright-held lyrics, no audio.
 | लल्ला की पैंजनिया बाजे रे | [Rajshri Soul](https://www.youtube.com/watch?v=rdCQdEBL6Go) credits traditional but sings a different version from Sahaja Geet p78. Matching complete version pending. |
 
 PDF search snippets are research leads, not full-source verification. [Saregama official credits](https://www.youtube.com/watch?v=sjwwNg3hFUo) identify Pradeep for Bolo Shiv Shiv Shambhu; [Hindi Bhajan](https://www.hindibhajan.in/shiv-shankar-rakhwala-mera-lyrics/) credits Hari Om Sharan for Shiv Shankar Rakhwala. Unknown authorship is not proof of copyright. 19 candidates remain pending; 7 copyright holds excluded. Native, CI and editorial acceptance pending. No audio or release.
+
+## 2026-12-06 single-source exception checkpoint
+
+Owner expressly approved single-source traditional entries for review. Added Jai Bhola Bhandari Shiv Har (one complete bilingual text, traditional credit); explicit source exception in both test gates, no invented second source. Twenty-one integrated, eighteen pending, seven rights holds. Khichdo has multiple lyric sources, but Yuki Music explicitly credits Sohan Lal Lohakar as lyricist (https://www.youtube.com/watch?v=z4D-IRM3hPA); an older public-domain recension or rights evidence is still needed. Single-source approval does not waive rights checks. Khamma Khamma remains pending because Veena Music also labels the Satish Dehra lyrics Modified Traditional (https://www.youtube.com/watch?v=qnGo1hYfQBo); the exact traditional text needs separation from modern modifications. No audio or release.

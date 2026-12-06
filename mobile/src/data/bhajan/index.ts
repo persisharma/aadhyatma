@@ -43,6 +43,9 @@ export type BhajanData = {
     referenceUrls: string[];
     retrievedOn: string;
     notes?: string;
+    maintainerAttestation?: string;
+    canonicalEditionStatus?: string;
+    canonicalEditionUrls?: string[];
   };
   counts: { totalVerses: number };
   verses: BhajanVerse[];
@@ -74,6 +77,7 @@ export const bhajanLoaders: Readonly<Record<string, () => unknown>> = {
   'vaishnav-jan-to': () => require('./vaishnav-jan-to.json'),
   'gokul-mein-bajat-badhai': () => require('./gokul-mein-bajat-badhai.json'),
   'jag-mein-sundar-hain-do-naam': () => require('./jag-mein-sundar-hain-do-naam.json'),
+  'jai-bhola-bhandari': () => require('./jai-bhola-bhandari.json'),
 };
 
 const cache = new Map<string, BhajanData>();

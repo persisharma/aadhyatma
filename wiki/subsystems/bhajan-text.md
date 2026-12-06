@@ -70,3 +70,5 @@ Fourth checkpoint: sixteen texts integrated; remaining six candidate source/righ
 Fifth checkpoint: 18 traditional text entries integrated. Remaining four traditional candidates pending source or rights clearance; other holds unchanged. Text only, no audio.
 
 2026-12-06: twenty traditional texts now integrated in draft PR #749. Consolidated remaining title-by-title evidence in the acquisition manifest. No audio or new reader code. Native and editorial acceptance remains pending.
+
+Single-source checkpoint: 21 entries, including Jai Bhola Bhandari Shiv Har under the dated owner-approved exception. Both source tests require explicit exception metadata; second-source review pending. No audio or release.

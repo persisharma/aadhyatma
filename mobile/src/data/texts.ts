@@ -1489,5 +1489,6 @@ export const library: readonly LibraryEntry[] = [
   { id: 'durga-devi-kavacham', nameHi: 'श्री देवी कवचम्', nameEn: 'Shri Devi Kavacham', sub: '56 पाठांश · अर्थ सहित', subEn: '56 units · with meaning', thumb: 'दु', status: 'active', hidden: true, category: 'kavacham', deities: ['durga'], verseCount: durgaDeviKavachamTotal, addedInVersion: '1.5.7' },
   { id: 'gokul-mein-bajat-badhai', nameHi: 'गोकुल में बजत बधाई', nameEn: 'Gokul Mein Bajat Badhai', sub: '७ पद · अर्थ सहित', subEn: '7 units · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['krishna'], verseCount: 7 },
   { id: 'jag-mein-sundar-hain-do-naam', nameHi: 'जग में सुन्दर हैं दो नाम', nameEn: 'Jag Mein Sundar Hain Do Naam', sub: '५ पद · अर्थ सहित', subEn: '5 units · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['krishna', 'rama'], verseCount: 5 },
+  { id: 'jai-bhola-bhandari', nameHi: 'जय भोला भंडारी शिव हर', nameEn: 'Jai Bhola Bhandari Shiv Har', sub: '५ पद · अर्थ सहित', subEn: '5 units · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['shiva'], verseCount: 5 },
 ];
 
