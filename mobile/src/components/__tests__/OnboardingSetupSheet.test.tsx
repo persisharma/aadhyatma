@@ -11,6 +11,7 @@ let mockLang: 'hi' | 'en' | 'gu' | 'kn' = 'hi';
 let mockSize: 'M' | 'L' = 'M';
 jest.mock('@/widgets/native', () => ({
   hasWidgetHost: () => mockHost,
+  readConfiguredWidgets: async () => null,
   isWidgetPinSupported: () => mockSupported(),
   requestPinWidget: (widget: string) => mockPin(widget),
 }));
@@ -57,6 +58,7 @@ jest.mock('@/contexts/PanchangLocationContext', () => ({
 }));
 jest.mock('@/contexts/NotificationPreferencesContext', () => ({
   useNotificationPreferences: () => ({
+    prefs: { times: [{ hour: 7, minute: 0 }], dailyVerseEnabled: false, festiveRemindersEnabled: false },
     permissionStatus: 'undetermined',
     canAskAgain: true,
     enableReminders: mockEnable,
@@ -90,7 +92,7 @@ test('setup advances through language, city and reminders; only yes requests per
   expect(sheet().props.step).toBe(3);
   expect(mockEnable).not.toHaveBeenCalled();
   await act(async () => sheet().props.onPrimary());
-  expect(mockEnable).toHaveBeenCalledTimes(1);
+  expect(mockEnable).toHaveBeenCalledWith([{hour: 7, minute: 0}]);
   expect(mockComplete).toHaveBeenCalledTimes(1);
 });
 test('Not now disables both reminder families and still completes setup', async () => {
@@ -216,4 +218,18 @@ test('unmount while widget bookkeeping loads prevents a late pin request', async
   await act(async () => { tree.unmount(); });
   await act(async () => { resolve(null); });
   expect(mockPin).not.toHaveBeenCalled();
+});
+
+test('resumed reminder step sends edited time on explicit enable and permits skipping after a failed arm', async () => {
+  await AsyncStorage.setItem('@vedansh/setup-step-v1', '3');
+  await mount();
+  const picker = tree.root.findByType(require('../TimeStepper').default);
+  await act(async () => picker.props.onChange({ hour: 19, minute: 45 }));
+  expect(mockEnable).not.toHaveBeenCalled();
+  mockEnable.mockRejectedValueOnce(new Error('queue unavailable'));
+  await act(async () => sheet().props.onPrimary());
+  expect(mockEnable).toHaveBeenCalledWith([{ hour: 19, minute: 45 }]);
+  expect(mockComplete).not.toHaveBeenCalled();
+  await act(async () => sheet().props.onSecondary());
+  expect(mockComplete).toHaveBeenCalledTimes(1);
 });
