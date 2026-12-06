@@ -1179,7 +1179,8 @@ The legacy Deity List is the plain filtered-list fallback: same as Section 21, b
      - **♥ remove button**: a sibling of the verse-opening Pressable, with a localized Remove + source/verse accessibility label; `saffron`, 21px glyph inside a 44×44 tap target — opens a **confirm modal** ("Remove from wishlist?" with Remove / Cancel, both ≥44px tall) rather than deleting immediately
      - Chevron: `›`, `saffron`, right-aligned (decorative — hidden from a11y)
    - Row tap → navigates to that verse in its reader via `buildBookmarkTarget` (`mobile/src/navigation/entryRoutes.ts`), bubbling up to the Home tab stack
-5. **Empty state** (when no bookmarks):
+5. **Hydration:** show the existing spinner while reading. If storage is unreadable, show a localized failure and Retry in the parchment screen. Block bookmark changes until the complete collection can be read.
+6. **Empty state** (when no bookmarks):
    - Centered
    - `॥` ornament (24px, ink-muted, 40% opacity)
    - Text: "अभी तक कोई श्लोक सहेजा नहीं" (15, ink-muted, centered — script serif for gu/kn)

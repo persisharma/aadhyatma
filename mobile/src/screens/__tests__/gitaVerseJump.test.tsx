@@ -229,3 +229,20 @@ test('visiting the 2.47 citation and backing out preserves resume, activity time
   expect(progress.getChapterProgress('bhagavad-gita', 2)).toEqual(before);
   expect(coverage.isVerseRead('bhagavad-gita', 2, 46)).toBe(false);
 });
+
+test('reader heart leaves unreadable storage intact and toggles after recovery', async () => {
+  act(() => tree.unmount());
+  const key = '@vedansh/bookmarks';
+  await AsyncStorage.setItem(key, '{}');
+  await mountJourney();
+  const heart = () => tree.root.findAllByType(GitaVersePage)[0].props.topActions.props.children[0];
+  await act(async () => heart().props.onToggle());
+  expect(await AsyncStorage.getItem(key)).toBe('{}');
+  expect(heart().props.isBookmarked).toBe(false);
+  await AsyncStorage.setItem(key, '[]');
+  await act(async () => saved.retry());
+  await act(async () => heart().props.onToggle());
+  expect(heart().props.isBookmarked).toBe(true);
+  await act(async () => heart().props.onToggle());
+  expect(await AsyncStorage.getItem(key)).toBe('[]');
+});
