@@ -173,3 +173,43 @@ test('Home respects intentional off and widget guidance dismissal on older runti
     expect(tree.toJSON()).toBeNull();
   } finally { mockPrefs = original; }
 });
+
+describe.each([true, false])('reminder cooldown on home=%s', home => {
+  test.each([true, false])('expires from the latest actual dismissal (strip newer=%s)', async stripNewer => {
+    const day = 86400000;
+    const recent = Date.UTC(2026, 9, 1);
+    const clock = jest.spyOn(Date, 'now').mockReturnValue(recent + 15 * day - 1);
+    const original = mockPrefs;
+    try {
+      mockPrefs = { ...original, prefs: { ...original.prefs, dailyVerseEnabled: false },
+        meta: { lastDeclinedAt: stripNewer ? recent - day : recent } };
+      mockRecord.reminderDismissedAt = stripNewer ? recent : recent - day;
+      mockRecord.widgetDismissedAt = recent;
+      await mount(home);
+      expect(tree.toJSON()).toBeNull();
+      clock.mockReturnValue(recent + 15 * day);
+      await act(async () => tree.update(<DailyBhaktiNudge home={home} previewLines={[]} />));
+      expect(tree.root.findAll(n => n.props.testID === 'daily-bhakti-nudge-reminder-action').length).toBeGreaterThan(0);
+      mockPrefs.meta.optedOutAt = recent - day;
+      await act(async () => tree.update(<DailyBhaktiNudge home={home} previewLines={[]} />));
+      expect(tree.toJSON()).toBeNull();
+    } finally { mockPrefs = original; clock.mockRestore(); }
+  });
+});
+
+test('Home recovery respects a strip dismissal until expiry and ignores the automatic revoke stamp', async () => {
+  const original = mockPrefs;
+  const now = Date.now();
+  try {
+    mockPrefs = { ...original, permissionStatus: 'denied', canAskAgain: false,
+      prefs: { ...original.prefs, dailyVerseEnabled: false },
+      meta: { versePermissionRevoked: true, lastDeclinedAt: now } };
+    mockRecord.widgetDismissedAt = now;
+    mockRecord.reminderDismissedAt = now;
+    await mount(true);
+    expect(tree.toJSON()).toBeNull();
+    mockRecord.reminderDismissedAt = now - 16 * 86400000;
+    await act(async () => tree.update(<DailyBhaktiNudge home previewLines={[]} />));
+    expect(tree.root.findAll(n => n.props.testID === 'daily-bhakti-nudge-reminderBlocked-action').length).toBeGreaterThan(0);
+  } finally { mockPrefs = original; }
+});
