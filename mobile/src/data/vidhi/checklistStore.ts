@@ -43,7 +43,11 @@ function parseState(raw: string | null): VidhiPersistedState {
   return {};
 }
 
+// Every vidhi shares one document, so the queue must span vidhi IDs.
+let pendingWrite = Promise.resolve();
+
 export async function loadVidhiState(): Promise<VidhiPersistedState> {
+  await pendingWrite;
   try {
     return parseState(await AsyncStorage.getItem(VIDHI_STATE_KEY));
   } catch {
@@ -51,17 +55,18 @@ export async function loadVidhiState(): Promise<VidhiPersistedState> {
   }
 }
 
-async function mutate(
+function mutate(
   vidhiId: string,
   apply: (entry: VidhiPersistedState[string]) => VidhiPersistedState[string]
 ): Promise<void> {
-  try {
+  pendingWrite = pendingWrite.then(async () => {
     const state = parseState(await AsyncStorage.getItem(VIDHI_STATE_KEY));
     state[vidhiId] = apply(state[vidhiId] ?? {});
     await AsyncStorage.setItem(VIDHI_STATE_KEY, JSON.stringify(state));
-  } catch {
-    // Persistence is best-effort (see module doc).
-  }
+  }).catch(() => {
+    // A failed read or write must leave subsequent requests runnable.
+  });
+  return pendingWrite;
 }
 
 /** Checked samagri item ids for this vidhi ON this date; [] for any other date. */
@@ -72,6 +77,21 @@ export function samagriCheckedFor(
 ): string[] {
   const samagri = state[vidhiId]?.samagri;
   return samagri && samagri.dateKey === dateKey ? samagri.checked : [];
+}
+
+/** Change one checkbox without replacing unrelated items during hydration. */
+export function setSamagriItemChecked(
+  vidhiId: string,
+  dateKey: string,
+  itemKey: string,
+  checked: boolean
+): Promise<void> {
+  return mutate(vidhiId, (entry) => {
+    const items = new Set(entry.samagri?.dateKey === dateKey ? entry.samagri.checked : []);
+    if (checked) items.add(itemKey);
+    else items.delete(itemKey);
+    return { ...entry, samagri: { dateKey, checked: [...items] } };
+  });
 }
 
 export async function saveSamagriChecked(
@@ -100,6 +120,8 @@ export async function saveConductStep(
   await mutate(vidhiId, (entry) => ({ ...entry, conduct: { dateKey, stepIndex } }));
 }
 
-export async function clearConductStep(vidhiId: string): Promise<void> {
-  await mutate(vidhiId, (entry) => ({ ...entry, conduct: undefined }));
+export async function clearConductStep(vidhiId: string, dateKey: string): Promise<void> {
+  await mutate(vidhiId, (entry) =>
+    entry.conduct?.dateKey === dateKey ? { ...entry, conduct: undefined } : entry
+  );
 }

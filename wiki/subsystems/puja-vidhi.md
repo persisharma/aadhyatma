@@ -25,7 +25,7 @@ an optional `festival` or `personal-tithi` anchor, festival/deity links, duratio
 steps, optional transcribed mantras and shipped-text references. References include shipped katha,
 section and Gita-chapter hand-offs. Source, citation URL and convention fields are retained for content
 review but never render. `checklistStore.ts` persists checked samagri by vidhi + occurrence date and conduct progress
-by vidhi + civil day under `@vedansh/vidhi-checklist`.
+by vidhi + civil day under `@vedansh/vidhi-checklist`. All mutations share one write queue. Focus reads wait for earlier mutations, and checklist taps update individual items so preparation and conduct can persist across immediate navigation.
 
 **Verification boundary (PRD-28 Phase B, RULEBOOK §26).** `VidhiEntry.status?: 'draft' | 'verified'` —
 absent means verified (the seven PRD-19 entries). `ALL_VIDHI_ENTRIES` holds everything authored;

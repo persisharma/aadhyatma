@@ -165,7 +165,7 @@ export default function VidhiConductScreen({ navigation, route }: Props) {
       if (!vidhi) return;
       if (index >= steps.length) {
         // Completion reached — clear the resume state so the next entry starts fresh.
-        void clearConductStep(vidhi.id);
+        void clearConductStep(vidhi.id, todayKey);
       } else {
         void saveConductStep(vidhi.id, todayKey, index);
       }

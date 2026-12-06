@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="320" viewBox="0 0 840 320" role="img" aria-labelledby="title desc">
+  <title id="title">Puja Vidhi preparation on return</title>
+  <desc id="desc">Illustrative state trace. Before the fix the picture was unchecked after Start Puja. After the fix both the cloth and picture are checked.</desc>
+  <rect width="840" height="320" rx="16" fill="#fff8ea"/>
+  <g font-family="system-ui, sans-serif" fill="#402b22">
+    <text x="32" y="46" font-family="Georgia, serif" font-size="30">Puja Vidhi · Preparation on return</text>
+    <text x="32" y="78" font-size="16">Check cloth and picture → Start Puja → Back → reopen preparation</text>
+    <path d="M32 101H808M420 124V253" stroke="#d8c49d"/>
+    <g fill="#884017" font-size="19" font-weight="bold">
+      <text x="32" y="140">Before · 1 item ready</text>
+      <text x="446" y="140">After · 2 items ready</text>
+    </g>
+    <g fill="#ac4b18" stroke="#ac4b18" stroke-width="2">
+      <circle cx="45" cy="181" r="11"/><circle cx="45" cy="224" r="11" fill="none"/>
+      <circle cx="459" cy="181" r="11"/><circle cx="459" cy="224" r="11"/>
+    </g>
+    <path d="m39 181 4 4 8-9 m402 5 4 4 8-9 m-12 48 4 4 8-9" fill="none" stroke="#fff8ea" stroke-width="2.5"/>
+    <g font-size="16">
+      <text x="67" y="187">Chowki &amp; yellow/red cloth</text>
+      <text x="67" y="230">Murti or picture of Shri Satyanarayan</text>
+      <text x="481" y="187">Chowki &amp; yellow/red cloth</text>
+      <text x="481" y="230">Murti or picture of Shri Satyanarayan</text>
+    </g>
+    <text x="32" y="290" font-size="15" fill="#685447">Illustrative comparison of tested state · No device capture</text>
+  </g>
+</svg>
