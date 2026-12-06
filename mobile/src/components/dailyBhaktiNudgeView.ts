@@ -16,7 +16,7 @@ import { pick } from '@/utils/localize';
  * Panchang alone, for anyone whose verse add flow already ran (an Android chain the
  * launcher interrupted, or a user from before the pair existed).
  */
-export type NudgeKind = 'reminder' | 'reminderBlocked' | 'widget' | 'panchangWidget';
+export type NudgeKind = 'reminder' | 'retry' | 'reminderBlocked' | 'widget' | 'panchangWidget';
 
 /** Strip bookkeeping, epoch ms; `null` = never happened. */
 export type NudgeRecord = {
@@ -138,10 +138,10 @@ export function nudgeCopy(kind: NudgeKind, lang: Lang, times: TimeOfDay[]): Nudg
     case 'reminder':
       return {
         title: pick(lang, {
-          hi: 'रोज़ सुबह श्लोक पाएँ',
-          en: 'A verse every morning',
-          gu: 'દરરોજ સવારે શ્લોક મેળવો',
-          kn: 'ಪ್ರತಿ ಬೆಳಗ್ಗೆ ಒಂದು ಶ್ಲೋಕ',
+          hi: 'रोज़ श्लोक पाएँ',
+          en: 'A verse every day',
+          gu: 'દરરોજ શ્લોક મેળવો',
+          kn: 'ಪ್ರತಿದಿನ ಒಂದು ಶ್ಲೋಕ',
         }),
         subtitle: pick(lang, {
           hi: `हर दिन ${at} बजे`,
@@ -150,6 +150,12 @@ export function nudgeCopy(kind: NudgeKind, lang: Lang, times: TimeOfDay[]): Nudg
           kn: `ಪ್ರತಿದಿನ ${at} ಕ್ಕೆ`,
         }),
         action: pick(lang, { hi: 'चालू करें', en: 'Turn on', gu: 'ચાલુ કરો', kn: 'ಆನ್ ಮಾಡಿ' }),
+      };
+    case 'retry':
+      return {
+        title: pick(lang, { hi: 'श्लोक स्मरण सेट नहीं हुआ', en: 'Verse reminder needs attention', gu: 'શ્લોક સ્મરણ સેટ થયું નથી', kn: 'ಶ್ಲೋಕದ ನೆನಪನ್ನು ಹೊಂದಿಸಲಾಗಲಿಲ್ಲ' }),
+        subtitle: pick(lang, { hi: 'चुने हुए समय पर फिर से सेट करें', en: 'Schedule your selected times again', gu: 'પસંદ કરેલા સમય ફરી સેટ કરો', kn: 'ಆಯ್ದ ಸಮಯವನ್ನು ಮತ್ತೆ ಹೊಂದಿಸಿ' }),
+        action: pick(lang, { hi: 'फिर कोशिश करें', en: 'Retry', gu: 'ફરી પ્રયાસ કરો', kn: 'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ' }),
       };
     case 'reminderBlocked':
       return {
