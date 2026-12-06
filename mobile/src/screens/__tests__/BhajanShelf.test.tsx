@@ -3,9 +3,7 @@ import TestRenderer, { act } from 'react-test-renderer';
 import { Text, View as mockView } from 'react-native';
 
 // Bhajan text shelf (design.md §34.1): Bhajan-tab door → deity-grouped list →
-// reader, plus the stale-id exit. The catalog ships empty until texts are
-// verified, so these suites run on SYNTHETIC fixtures — placeholder lines, not
-// lyrics — injected through the registry modules.
+// reader, plus the stale-id exit. The registry mocks use the same three synthetic bhajans.
 
 const trees: TestRenderer.ReactTestRenderer[] = [];
 function mount(element: React.ReactElement) {
@@ -106,7 +104,7 @@ jest.mock('@/data/bhajan', () => {
 });
 
 jest.mock('@/data/texts', () => {
-  const actual = jest.requireActual('@/data/texts');
+  const actual = jest.requireActual<typeof import('@/data/texts')>('@/data/texts');
   const entry = (id: string, deities: string[]) => ({
     id,
     nameHi: `परीक्षण भजन ${id}`,
@@ -122,7 +120,7 @@ jest.mock('@/data/texts', () => {
   return {
     ...actual,
     library: [
-      ...actual.library,
+      ...actual.library.filter((row) => row.category !== 'bhajan'),
       entry('test-shiva-bhajan', ['shiva']),
       entry('test-krishna-bhajan', ['krishna']),
       entry('test-rajasthani-bhajan', ['krishna']),
