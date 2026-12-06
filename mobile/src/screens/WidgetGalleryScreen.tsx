@@ -13,7 +13,7 @@ import { contentByLang, pick } from '@/utils/localize';
 import { fontFamilies } from '@/theme/typography';
 import { radii, spacing } from '@/theme/spacing';
 import { eyebrowTextStyle, scriptBodyFont, scriptTitleFont } from '@/utils/langType';
-import { isWidgetPinSupported, readWidgetPayload, requestPinWidget } from '@/widgets/native';
+import { isWidgetPinSupported, readConfiguredWidgets, readWidgetPayload, requestPinWidget } from '@/widgets/native';
 import { widgetPayloadKey } from '@/utils/widgetPayloadKey';
 import { WIDGET_TIME_ZONE, widgetDateKey, type WidgetPayloadState } from '@/widgets/contract';
 import { WIDGET_TEXT_TOKENS, widgetBackgroundName, widgetCatalogEntry, widgetSizeLabel, type WidgetContent } from '@/widgets/catalog';
@@ -37,6 +37,13 @@ export default function WidgetGalleryScreen({ navigation }: Props) {
   const { colors } = useTheme();
   const { lang } = useGitaLanguage();
   const [payloadState, setPayloadState] = useState<WidgetPayloadState>({ kind: 'missing' });
+  const [configured, setConfigured] = useState<ReadonlySet<WidgetContent> | null>(null);
+  const configurationEpoch = useRef(0);
+  const refreshConfigurations = useCallback(() => {
+    const id = ++configurationEpoch.current;
+    setConfigured(null);
+    void readConfiguredWidgets().then(next => { if (id === configurationEpoch.current) setConfigured(next); });
+  }, []);
   const [pinSupported, setPinSupported] = useState(false);
   const [heritageImages, setHeritageImages] = useState<Record<string, number>>({});
   const [vividImages, setVividImages] = useState<Record<string, ReaderIllustration>>({});
@@ -68,11 +75,12 @@ export default function WidgetGalleryScreen({ navigation }: Props) {
   }, []);
   useFocusEffect(useCallback(() => {
     refresh();
+    refreshConfigurations();
     isWidgetPinSupported().then(setPinSupported).catch(() => undefined);
     const interval = setInterval(refresh, 5_000);
-    const sub = AppState.addEventListener('change', (state) => { if (state === 'active') refresh(); });
-    return () => { clearInterval(interval); sub.remove(); };
-  }, [refresh]));
+    const sub = AppState.addEventListener('change', (state) => { if (state === 'active') { refresh(); refreshConfigurations(); } });
+    return () => { configurationEpoch.current++; clearInterval(interval); sub.remove(); };
+  }, [refresh, refreshConfigurations]));
 
   const now = new Date();
   const day = payloadState.kind === 'ready'
@@ -106,6 +114,7 @@ export default function WidgetGalleryScreen({ navigation }: Props) {
 
   const pin = async (content: WidgetContent) => {
     const opened = await requestPinWidget(content);
+    if (opened) refreshConfigurations();
     if (!opened) Alert.alert('Widgets', pick(lang, { hi: 'होम स्क्रीन को दबाकर रखें, फिर विजेट चुनें।', en: 'Long-press the Home Screen, then choose Widgets.', gu: 'હોમ સ્ક્રીન દબાવી રાખો, પછી Widgets પસંદ કરો.', kn: 'ಹೋಮ್ ಸ್ಕ್ರೀನ್ ಒತ್ತಿಹಿಡಿದು Widgets ಆಯ್ಕೆಮಾಡಿ.' }));
   };
 
@@ -117,7 +126,7 @@ export default function WidgetGalleryScreen({ navigation }: Props) {
           {pick(lang, { hi: 'हर विजेट का अपना आकार है। चौड़े में श्लोक के लिए अधिक जगह है, लंबे श्लोक टैप करके पूरे पढ़ें। छोटा पंचांग एक नज़र में दिखता है।', en: 'Each widget has its own sizes. Wide gives verses more room, and long verses open fully on tap; Small keeps the Panchang at a glance.', gu: 'દરેક વિજેટ અલગ છે — જે જોઈએ તે, જે કદમાં જોઈએ તે ઉમેરો. પહોળા વિજેટમાં શ્લોકને વધુ જગ્યા મળે છે; લાંબો શ્લોક ટૅપ કરીને આખો વાંચો. પંચાંગ નાનામાં એક નજરનું રહે છે.', kn: 'ಪ್ರತಿ ವಿಜೆಟ್ ಪ್ರತ್ಯೇಕ — ಬೇಕಾದದ್ದನ್ನು, ಬೇಕಾದ ಗಾತ್ರದಲ್ಲಿ ಸೇರಿಸಿ. ಅಗಲದ ವಿಜೆಟ್‌ನಲ್ಲಿ ಶ್ಲೋಕಕ್ಕೆ ಹೆಚ್ಚು ಜಾಗ; ದೀರ್ಘ ಶ್ಲೋಕವನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ ಸಂಪೂರ್ಣ ಓದಿ. ಪಂಚಾಂಗ ಚಿಕ್ಕದರಲ್ಲಿ ಒಂದೇ ನೋಟ.' })}
         </Text>
         <View style={styles.grid}>
-          <Preview heritageImages={heritageImages} vividImages={vividImages} contentReady={!!verse} appearance={verse ? appearance : 'day'} subject={verse?.artKey ?? 'prayer'} content="verse" title={contentByLang(lang, 'आज का श्लोक', 'Today’s verse')} accessibilityLabel="Daily verse widget preview" verseArtPadding={verseArtPadding} colors={colors} eyebrowStyle={eyebrowStyle} lang={lang} bodyFont={bodyFont} pinSupported={pinSupported} onPin={pin}>
+          <Preview heritageImages={heritageImages} vividImages={vividImages} contentReady={!!verse} appearance={verse ? appearance : 'day'} subject={verse?.artKey ?? 'prayer'} content="verse" title={contentByLang(lang, 'आज का श्लोक', 'Today’s verse')} accessibilityLabel="Daily verse widget preview" verseArtPadding={verseArtPadding} colors={colors} eyebrowStyle={eyebrowStyle} lang={lang} bodyFont={bodyFont} configured={configured} pinSupported={pinSupported} onPin={pin}>
             {/* The facsimile stands in for the recommended (wide) cell, which
                 renders the whole verse with authored line breaks — not the
                 small-cell excerpt (design.md §59). */}
@@ -125,7 +134,7 @@ export default function WidgetGalleryScreen({ navigation }: Props) {
             {verse ? <Text numberOfLines={2} style={[styles.meta, { color: versePalette.inkMuted, fontFamily: bodyFont }]}>{verse.source[lang]}</Text> : null}
             {verse && previewVerseDense ? <Text style={[styles.meta, { color: versePalette.accent, fontFamily: bodyFont }]}>{pick(lang, { hi: 'पूरा श्लोक पढ़ें ›', en: 'Tap to read full verse ›', gu: 'આખો શ્લોક વાંચો ›', kn: 'ಪೂರ್ಣ ಶ್ಲೋಕ ಓದಿ ›' })}</Text> : null}
           </Preview>
-          <Preview heritageImages={heritageImages} vividImages={vividImages} contentReady={!!day} appearance={day ? appearance : 'day'} subject="panchang" content="panchang" title={day && payloadState.kind === 'ready' ? `${day.representedDate[lang]} · ${payloadState.payload.panchang.cityLabel[lang]}` : contentByLang(lang, 'आज का पंचांग', 'Today’s Panchang')} accessibilityLabel="Panchang widget preview" colors={colors} eyebrowStyle={eyebrowStyle} lang={lang} bodyFont={bodyFont} pinSupported={pinSupported} onPin={pin}>
+          <Preview heritageImages={heritageImages} vividImages={vividImages} contentReady={!!day} appearance={day ? appearance : 'day'} subject="panchang" content="panchang" title={day && payloadState.kind === 'ready' ? `${day.representedDate[lang]} · ${payloadState.payload.panchang.cityLabel[lang]}` : contentByLang(lang, 'आज का पंचांग', 'Today’s Panchang')} accessibilityLabel="Panchang widget preview" colors={colors} eyebrowStyle={eyebrowStyle} lang={lang} bodyFont={bodyFont} configured={configured} pinSupported={pinSupported} onPin={pin}>
             {day && tithi && payloadState.kind === 'ready' ? <View style={{ gap: 6, justifyContent: 'center', flex: 1 }}>
               <Text numberOfLines={1} style={{ color: panchangPalette.accent, fontSize: 11, fontFamily: bodyFont }}>{day.representedDate[lang]} · {payloadState.payload.panchang.cityLabel[lang]}</Text>
               <View style={{ flexDirection: 'row', gap: 7, alignItems: 'center' }}>
@@ -151,7 +160,7 @@ export default function WidgetGalleryScreen({ navigation }: Props) {
               </View>
             </View> : <Text style={[styles.headline, { color: panchangPalette.ink, fontFamily: titleFont }]}>{recovery}</Text>}
           </Preview>
-          <Preview content="japam" title={contentByLang(lang, 'जप-साधना', 'Japam practice')} accessibilityLabel="Japam widget preview" colors={colors} eyebrowStyle={eyebrowStyle} lang={lang} bodyFont={bodyFont} pinSupported={pinSupported} onPin={pin}>
+          <Preview content="japam" title={contentByLang(lang, 'जप-साधना', 'Japam practice')} accessibilityLabel="Japam widget preview" colors={colors} eyebrowStyle={eyebrowStyle} lang={lang} bodyFont={bodyFont} configured={configured} pinSupported={pinSupported} onPin={pin}>
             <Text style={[styles.headline, { color: colors.ink, fontFamily: titleFont }]}>{japam ? `${japam.totalBeads} / 108` : recovery}</Text>
             {japam ? <Text style={[styles.meta, { color: WIDGET_TEXT_TOKENS.inkMuted }]}>{japam.totalRounds} {contentByLang(lang, 'माला', 'rounds')} · {japam.japaStreak} {contentByLang(lang, 'जप-दिन', 'Japam days')}</Text> : null}
           </Preview>
@@ -176,6 +185,7 @@ type PreviewProps = {
   subject?: string;
   verseArtPadding?: number;
   content: WidgetContent;
+  configured: ReadonlySet<WidgetContent> | null;
   title: string;
   accessibilityLabel: string;
   colors: ReturnType<typeof useTheme>['colors'];
@@ -191,7 +201,7 @@ type PreviewProps = {
 // (its best size marked), and — where the launcher supports pinning — an add
 // action for that kind alone. The sizes come from the shared catalog the native
 // surfaces mirror, so this screen can never advertise a size iOS/Android refuses.
-function Preview({ heritageImages = {}, vividImages = {}, contentReady = true, appearance = 'day', subject = 'prayer', verseArtPadding = 90, content, title, accessibilityLabel, colors, eyebrowStyle, lang, bodyFont, pinSupported, onPin, children }: PreviewProps) {
+function Preview({ heritageImages = {}, vividImages = {}, contentReady = true, appearance = 'day', subject = 'prayer', configured, verseArtPadding = 90, content, title, accessibilityLabel, colors, eyebrowStyle, lang, bodyFont, pinSupported, onPin, children }: PreviewProps) {
   const entry = widgetCatalogEntry(content);
   const canPin = Platform.OS === 'android' && !!entry.androidProvider;
   const best = pick(lang, { hi: 'सुझाव', en: 'best', gu: 'સૂચિત', kn: 'ಶಿಫಾರಸು' });
@@ -222,6 +232,11 @@ function Preview({ heritageImages = {}, vividImages = {}, contentReady = true, a
     {art ? <ImageBackground testID={`widget-art-${content}`} source={art} resizeMode="cover" style={[styles.preview, content === 'panchang' && { width: 190, minHeight: 190 }]} imageStyle={styles.cardArt}>
       {React.cloneElement(previewBody, { style: [previewStyle, { backgroundColor: 'transparent' }] })}
     </ImageBackground> : previewBody}
+    {configured && (Platform.OS === 'ios' || entry.androidProvider) && <Text style={{ color: colors.ink, fontFamily: bodyFont }}>
+      {configured.has(content)
+        ? pick(lang, { en: 'Added to your widgets', hi: 'आपके विजेट में जोड़ा गया', gu: 'તમારા વિજેટમાં ઉમેરેલું છે', kn: 'ನಿಮ್ಮ ವಿಜೆಟ್‌ಗಳಿಗೆ ಸೇರಿಸಲಾಗಿದೆ' })
+        : pick(lang, { en: 'Not added', hi: 'अभी जोड़ा नहीं गया', gu: 'હજી ઉમેરેલું નથી', kn: 'ಇನ್ನೂ ಸೇರಿಸಿಲ್ಲ' })}
+    </Text>}
     <View accessible accessibilityLabel={`${pick(lang, { hi: 'आकार', en: 'Sizes', gu: 'કદ', kn: 'ಗಾತ್ರ' })}: ${sizeLabels.join(', ')}`} style={styles.sizeRow}>
       {entry.sizes.map((size, index) => {
         const recommended = size === entry.recommended;
