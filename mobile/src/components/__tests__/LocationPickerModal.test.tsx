@@ -20,6 +20,7 @@ jest.mock('@/contexts/PanchangLocationContext', () => ({
     gpsStatus: mockGpsStatus,
     selectCity: (id: string) => mockSelectCity(id),
     selectPincode: (pin: string, place?: string) => (place === undefined ? mockSelectPincode(pin) : mockSelectPincode(pin, place)),
+    cancelDeviceLocation: jest.fn(),
     requestDeviceLocation: () => Promise.resolve('granted'),
   }),
 }));

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   FlatList,
@@ -66,7 +66,7 @@ export default function LocationPickerModal({ visible, onClose }: {
 }) {
   const { colors, typography, spacing, radii } = useTheme();
   const { lang } = useGitaLanguage();
-  const { location, gpsStatus, selectCity, selectPincode, requestDeviceLocation } = usePanchangLocation();
+  const { location, gpsStatus, selectCity, selectPincode, requestDeviceLocation, cancelDeviceLocation } = usePanchangLocation();
   const [query, setQuery] = useState('');
 
   // Parse both tables once the sheet is actually open, so the first pincode or place
@@ -82,26 +82,42 @@ export default function LocationPickerModal({ visible, onClose }: {
 
   const rows = useMemo<LocationSearchRow[]>(() => buildLocationSearchRows(query), [query]);
 
+  const pickerSession = useRef(0);
+  useLayoutEffect(() => {
+    if (!visible) return;
+    return () => {
+      pickerSession.current++;
+      cancelDeviceLocation();
+    };
+  }, [visible, cancelDeviceLocation]);
+
+  const closePicker = () => {
+    pickerSession.current++;
+    cancelDeviceLocation();
+    onClose();
+  };
+
   const onUseMyLocation = async () => {
+    const session = pickerSession.current;
     const result = await requestDeviceLocation();
-    if (result === 'granted') onClose();
+    if (result === 'granted' && session === pickerSession.current) closePicker();
   };
 
   const onPickCity = (city: City) => {
     selectCity(city.id);
-    onClose();
+    closePicker();
   };
 
   const onPickPincode = (entry: PincodeEntry) => {
-    if (selectPincode(entry.pincode)) onClose();
+    if (selectPincode(entry.pincode)) closePicker();
   };
 
   const onPickPlace = (place: PlaceMatch) => {
-    if (selectPincode(place.entry.pincode, place.name)) onClose();
+    if (selectPincode(place.entry.pincode, place.name)) closePicker();
   };
 
   return (
-    <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose}>
+    <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={closePicker}>
       <View style={[styles.root, { backgroundColor: colors.parchment }]}>
         <SafeAreaView style={styles.safe} edges={['top', 'left', 'right', 'bottom']}>
           <View style={[styles.header, { borderBottomColor: colors.divider }]}>
@@ -109,7 +125,7 @@ export default function LocationPickerModal({ visible, onClose }: {
               {contentByLang(lang, 'स्थान चुनें', 'Choose location')}
             </Text>
             <Pressable
-              onPress={onClose}
+              onPress={closePicker}
               accessibilityRole="button"
               accessibilityLabel={contentByLang(lang, 'बंद करें', 'Close')}
               hitSlop={16}

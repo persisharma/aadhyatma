@@ -48,6 +48,8 @@ import { runWhenIdle } from '@/utils/runWhenIdle';
 // `outside`: the phone is too far from any place the app knows — i.e. abroad.
 export type GpsStatus = 'idle' | 'locating' | 'denied' | 'error' | 'outside';
 
+type GpsResult = 'granted' | 'denied' | 'error' | 'outside' | 'cancelled';
+
 type PanchangLocationContextValue = {
   location: PanchangLocation;
   isLoading: boolean;
@@ -58,7 +60,8 @@ type PanchangLocationContextValue = {
    * `place` is the post-office name the user picked it by, kept in the English label.
    */
   selectPincode: (pincode: string, place?: string) => boolean;
-  requestDeviceLocation: () => Promise<'granted' | 'denied' | 'error' | 'outside'>;
+  requestDeviceLocation: () => Promise<GpsResult>;
+  cancelDeviceLocation: () => void;
   resolveDeviceLocation: () => Promise<PanchangLocation | null>;
   commitLocation: (next: PanchangLocation) => void;
 };
@@ -70,6 +73,7 @@ const PanchangLocationContext = createContext<PanchangLocationContextValue>({
   selectCity: () => undefined,
   selectPincode: () => false,
   requestDeviceLocation: async () => 'error',
+  cancelDeviceLocation: () => undefined,
   resolveDeviceLocation: async () => null,
   commitLocation: () => undefined,
 });
@@ -141,6 +145,11 @@ export function PanchangLocationProvider({
   );
   const [isLoading, setIsLoading] = useState(() => peekPanchangPrefs() == null);
   const [gpsStatus, setGpsStatus] = useState<GpsStatus>('idle');
+  const gpsRequest = useRef(0);
+  const cancelDeviceLocation = useCallback(() => {
+    gpsRequest.current++;
+    setGpsStatus((status) => status === 'locating' ? 'idle' : status);
+  }, []);
   const loadedRef = useRef(false);
 
   // Adopt the persisted location, then verify/warm its observance cache off the
@@ -183,6 +192,7 @@ export function PanchangLocationProvider({
       });
     return () => {
       cancelled = true;
+      gpsRequest.current++;
       if (warmTimer !== undefined) clearTimeout(warmTimer);
     };
   }, []);
@@ -199,6 +209,7 @@ export function PanchangLocationProvider({
     (cityId: string) => {
       const city = getCityById(cityId);
       if (!city) return;
+      gpsRequest.current++;
       setGpsStatus('idle');
       applyLocation(
         toPanchangLocation(
@@ -214,6 +225,7 @@ export function PanchangLocationProvider({
     (pincode: string, place?: string): boolean => {
       const entry = lookupPincode(pincode);
       if (!entry) return false;
+      gpsRequest.current++;
       setGpsStatus('idle');
       applyLocation(toPincodeLocation(entry, 'pincode', place));
       return true;
@@ -230,17 +242,18 @@ export function PanchangLocationProvider({
       : null;
   }, []);
 
-  const requestDeviceLocation = useCallback(async (): Promise<
-    'granted' | 'denied' | 'error' | 'outside'
-  > => {
+  const requestDeviceLocation = useCallback(async (): Promise<GpsResult> => {
+    const request = ++gpsRequest.current;
     setGpsStatus('locating');
     try {
       const { status } = await Location.requestForegroundPermissionsAsync();
+      if (request !== gpsRequest.current) return 'cancelled';
       if (status !== 'granted') {
         setGpsStatus('denied');
         return 'denied';
       }
       const coords = await getDevicePosition();
+      if (request !== gpsRequest.current) return 'cancelled';
       if (!coords) {
         setGpsStatus('error');
         return 'error';
@@ -261,6 +274,7 @@ export function PanchangLocationProvider({
       setGpsStatus('idle');
       return 'granted';
     } catch {
+      if (request !== gpsRequest.current) return 'cancelled';
       setGpsStatus('error');
       return 'error';
     }
@@ -275,6 +289,7 @@ export function PanchangLocationProvider({
         selectCity,
         selectPincode,
         requestDeviceLocation,
+        cancelDeviceLocation,
         resolveDeviceLocation,
         commitLocation: applyLocation,
       }}
