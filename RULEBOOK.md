@@ -400,6 +400,8 @@ Every new section must also be reachable from global search (`SearchScreen`). Th
 
 If a new section uses one of the above shapes **and** its data accessor follows the established pattern (`get<Section>Chapter(chapter)` returning `{ verses: V[], titleHi, titleEn }`, plus a `<section>ChaptersManifest` array), it is integrated by adding one branch to `entryUnits()` in `searchIndex.ts` that selects the right accessor. No new normalization, no new ranking. The accessor branch is ~10 lines. **A chaptered source's pusher is a generator that `yield`s once per chapter** (see `pushChapteredGita`), delegated with `yield*` — the index is built in the background in ~8 ms slices, and a source that indexes all its chapters in one unit holds the thread for the whole corpus (the Gītā measured ~225 ms, over a dozen frames). `warmSearchIndex.test.ts` pins that a sliced build is byte-identical to an uninterrupted one.
 
+For Bhagavad Gita reader text, retain the authored Devanagari and Roman search fields and derive additional spellings with the reader’s `verseLinesByLang`. Yield between verses while adding these fields.
+
 **Path C — theerth (no verses).** Sections with `category === 'theerth'` have no verses; they have temples. The integration:
 1. Add a branch to `entryUnits()` in `searchIndex.ts` (formerly `buildVerseEntries()`; theerth's is `pushTheerth`, one unit per temple) that produces one search entry per `TheerthTemple`, with `nameHi/En`, `cityHi/En`, `stateHi/En`, `significanceHi/En`, and `originStoryHi/En` appended to the searchable `fields` array.
 2. The search-result row carries `templeId`; tap routes via `entryRoutes.ts` → `navigateToTheerthDetail(templeId)`.
