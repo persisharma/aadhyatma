@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import React, * as mockReact from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
+import TheerthPin from '@/components/TheerthPin';
+import { temples, templesInGroup } from '@/data/theerth/temples';
 import { ImageBackground, Text } from 'react-native';
 
 jest.mock('expo-haptics', () => ({
@@ -50,7 +52,7 @@ function makeNav() {
   return { navigation, push, navigate };
 }
 
-function render(navigation: Props['navigation'], params: object | undefined, lang: 'hi' | 'en' = 'hi') {
+function render(navigation: Props['navigation'], params: object | undefined, lang: 'hi' | 'en' | 'gu' | 'kn' = 'hi') {
   const route = { key: 'TheerthMap', name: 'TheerthMap', params } as Props['route'];
   let tree!: TestRenderer.ReactTestRenderer;
   act(() => {
@@ -176,4 +178,96 @@ test('renders no decorative image backdrop (flat parchment only) in either mode'
   assert.equal(listing.root.findAllByType(ImageBackground).length, 0, 'listing has no image backdrop');
   const drill = render(navigation, { stateEn: 'Gujarat' }, 'en');
   assert.equal(drill.root.findAllByType(ImageBackground).length, 0, 'drill-in has no image backdrop');
+});
+
+test.each([
+  [{ stateEn: 'Andhra Pradesh' }, { Mallikarjuna: 'mallikarjuna', Bhramaramba: 'bhramaramba' }],
+  [{ stateEn: 'Uttar Pradesh' }, { 'Kashi Vishwanath': 'kashi-vishwanath', Vishalakshi: 'vishalakshi' }],
+  [{ group: 'chota-char-dham' }, { Kedarnath: 'kedarnath', Badrinath: 'badrinath', Gangotri: 'gangotri', Yamunotri: 'yamunotri' }],
+] as const)('grouped marker opens each real detail for %j', (params, names) => {
+  const { navigation, navigate, push } = makeNav();
+  const listing = render(navigation, {}, 'en');
+  if ('stateEn' in params) act(() => viewRadios(listing)[0].props.onPress());
+  const entry = 'stateEn' in params ? params.stateEn : 'Chota Char Dham';
+  act(() => tappable(listing, entry)[0].props.onPress());
+  expect(push).toHaveBeenLastCalledWith('TheerthMap', params);
+  const tree = render(navigation, push.mock.calls[0][1], 'en');
+  const markers = tree.root.findAllByType(TheerthPin);
+  const source = 'stateEn' in params ? temples.filter(t => t.stateEn === params.stateEn) : templesInGroup(params.group);
+  const reachable: string[] = [];
+  for (const marker of markers) {
+    act(() => tappable(tree, marker.props.label)[0].props.onPress());
+    if (marker.props.count) {
+      const modal = tree.root.findAll(n => n.props.presentationStyle === 'pageSheet')[0];
+      const rows = modal.findAllByType(require('@/components/ListCard').default);
+      expect(rows).toHaveLength(marker.props.count);
+      for (const row of rows) reachable.push(row.props.accessibilityLabel);
+      act(() => modal.props.onRequestClose());
+    } else {
+      const temple = source.find(t => t.nameEn === marker.props.label)!;
+      expect(navigate).toHaveBeenLastCalledWith('TheerthDetail', { templeId: temple.id });
+      reachable.push(marker.props.label);
+    }
+  }
+  expect(reachable.sort()).toEqual(source.map(t => t.nameEn).sort());
+  for (const [name, id] of Object.entries(names)) {
+    let found = false;
+    for (const marker of markers.filter(m => m.props.count)) {
+      act(() => tappable(tree, marker.props.label)[0].props.onPress());
+      const modal = tree.root.findAll(n => n.props.presentationStyle === 'pageSheet' && typeof n.props.onRequestClose === 'function')[0];
+      assert.ok(modal.findAll(n => n.props.accessibilityViewIsModal === true).length);
+      const row = modal.findAll(n => n.props.accessibilityLabel === name && typeof n.props.onPress === 'function')[0];
+      if (row) {
+        act(() => row.props.onPress());
+        expect(navigate).toHaveBeenLastCalledWith('TheerthDetail', { templeId: id });
+        found = true;
+        break;
+      }
+      act(() => modal.props.onRequestClose());
+    }
+    assert.ok(found, name);
+  }
+  act(() => tappable(tree, 'Back')[0].props.onPress());
+  expect(navigation.goBack).toHaveBeenCalled();
+});
+
+test.each([
+  ['en', 'Choose a temple', 390, 1],
+  ['hi', 'तीर्थ चुनें', 320, 2],
+  ['gu', 'તીર્થ પસંદ કરો', 390, 2],
+  ['kn', 'ತೀರ್ಥವನ್ನು ಆರಿಸಿ', 320, 1],
+] as const)('chooser announces its action in %s and dismisses to the same drill', (lang, title, width, fontScale) => {
+  const dimensions = jest.spyOn(require('react-native'), 'useWindowDimensions')
+    .mockReturnValue({ width, height: 720, scale: 2, fontScale });
+  try {
+    const { navigation, navigate } = makeNav();
+    const tree = render(navigation, { group: 'chota-char-dham' }, lang);
+    const button = tree.root.findAll(n => n.props.accessibilityRole === 'button' &&
+      n.props.accessibilityLabel?.startsWith(title) && typeof n.props.onPress === 'function')[0];
+    assert.match(button.props.accessibilityLabel, /4/);
+    act(() => button.props.onPress());
+    assert.ok(tree.root.findAll(n => n.props.accessibilityRole === 'header' && n.props.children === title).length);
+    const modal = tree.root.findAll(n => typeof n.props.onRequestClose === 'function')[0];
+    act(() => modal.props.onRequestClose());
+    expect(navigate).not.toHaveBeenCalled();
+    assert.equal(tree.root.findAll(n => n.props.accessibilityViewIsModal === true).length, 0);
+  } finally {
+    dimensions.mockRestore();
+  }
+});
+
+test('changing the drill clears the chooser and an isolated marker opens its exact detail', () => {
+  const { navigation, navigate } = makeNav();
+  const tree = render(navigation, { stateEn: 'Andhra Pradesh' }, 'en');
+  const group = tree.root.findAllByType(TheerthPin).find(pin => pin.props.count)!;
+  act(() => tappable(tree, group.props.label)[0].props.onPress());
+  const route = { key: 'TheerthMap', name: 'TheerthMap', params: { stateEn: 'Jammu & Kashmir' } } as Props['route'];
+  act(() => tree.update(<GitaLanguageProvider initialLang="en">
+    <TheerthMapScreen navigation={navigation} route={route} />
+  </GitaLanguageProvider>));
+  assert.equal(tree.root.findAll(n => n.props.accessibilityViewIsModal === true).length, 0);
+  const isolated = tree.root.findByType(TheerthPin);
+  assert.equal(isolated.props.count, undefined);
+  act(() => tappable(tree, isolated.props.label)[0].props.onPress());
+  expect(navigate).toHaveBeenLastCalledWith('TheerthDetail', { templeId: 'vaishno-devi' });
 });

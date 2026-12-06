@@ -1,6 +1,9 @@
 import React, { useMemo, useState } from 'react';
 import {
-  Dimensions,
+  AccessibilityInfo,
+  findNodeHandle,
+  Modal,
+  useWindowDimensions,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -102,6 +105,7 @@ export default function TheerthMapScreen({ navigation, route }: Props) {
         />
         {isDrill ? (
           <DrillIn
+            key={group ?? stateEn}
             group={group}
             stateEn={stateEn}
             lang={lang}
@@ -291,10 +295,18 @@ function DrillIn({
 } & ThemeBits) {
   const list = useMemo<TempleListEntry[]>(() => {
     const base = group ? categoryTemples(group) : temples.filter((t) => t.stateEn === stateEn);
-    return [...base].sort((a, b) => templeName(a, lang).localeCompare(templeName(b, lang)));
+    return [...base].sort((a, b) => templeName(a, lang).localeCompare(templeName(b, lang)) || a.id.localeCompare(b.id));
   }, [group, stateEn, lang]);
 
-  const screenWidth = Dimensions.get('window').width;
+  const { width: screenWidth, fontScale } = useWindowDimensions();
+  const [selection, setSelection] = useState<string[]>([]);
+  const titleRef = React.useRef<Text>(null);
+  const dismiss = () => setSelection([]);
+  const focusTitle = () => {
+    const node = findNodeHandle(titleRef.current);
+    if (node != null) AccessibilityInfo.setAccessibilityFocus(node);
+  };
+  const chooseTitle = pick(lang, { hi: 'तीर्थ चुनें', en: 'Choose a temple', gu: 'તીર્થ પસંદ કરો', kn: 'ತೀರ್ಥವನ್ನು ಆರಿಸಿ' });
   const mapWidth = Math.min(screenWidth - 2 * spacing.xxl, 320);
 
   const pins: IndiaMapPin[] = useMemo(
@@ -309,6 +321,24 @@ function DrillIn({
     [list, lang],
   );
 
+  const renderRow = (temple: TempleListEntry) => (
+    <BrowseCard
+      key={temple.id}
+      deityKey={deityIconKey(temple.deity)}
+      name={templeName(temple, lang)}
+      meta={templeCity(temple, lang)}
+      hasNew={isTempleNew(temple.id)}
+      lang={lang}
+      colors={colors}
+      typography={typography}
+      radii={radii}
+      onPress={() => {
+        if (selection.length) dismiss();
+        onTemplePress(temple.id);
+      }}
+    />
+  );
+
   return (
     <ScrollView
       contentContainerStyle={[styles.scroll, { paddingHorizontal: spacing.xxl, paddingBottom: spacing.xxl * 2 }]}
@@ -317,6 +347,11 @@ function DrillIn({
       <IndiaMap
         pins={pins}
         width={mapWidth}
+        fontScale={fontScale}
+        chooser={{
+          label: count => `${chooseTitle} (${count}): ${pick(lang, { en: 'Nearby temples', hi: 'आस-पास के तीर्थ', gu: 'નજીકનાં તીર્થ', kn: 'ಹತ್ತಿರದ ತೀರ್ಥಗಳು' })}`,
+          open: setSelection,
+        }}
         onPinPress={onTemplePress}
         highlightStateEn={stateEn}
       />
@@ -339,20 +374,20 @@ function DrillIn({
           kn: 'ಪಿನ್ ಸ್ಪರ್ಶಿಸಿ ದೇವಸ್ಥಾನದ ಕಥೆ ಓದಿ',
         })}
       </Text>
-      {list.map((temple) => (
-        <BrowseCard
-          key={temple.id}
-          deityKey={deityIconKey(temple.deity)}
-          name={templeName(temple, lang)}
-          meta={templeCity(temple, lang)}
-          hasNew={isTempleNew(temple.id)}
-          lang={lang}
-          colors={colors}
-          typography={typography}
-          radii={radii}
-          onPress={() => onTemplePress(temple.id)}
-        />
-      ))}
+      {list.map(renderRow)}
+      {selection.length > 0 && (
+        <Modal visible onShow={focusTitle} onRequestClose={dismiss} presentationStyle="pageSheet">
+          <SafeAreaView style={[styles.safe, { backgroundColor: colors.parchmentSoft }]} accessibilityViewIsModal onAccessibilityEscape={dismiss}>
+            <ScrollView contentContainerStyle={{ padding: spacing.xxl }}>
+              <Text ref={titleRef} accessible accessibilityRole="header" style={[typography.readerTitle, { fontFamily: cardFontByLang(lang), color: colors.ink }]}>{chooseTitle}</Text>
+              {list.filter(t => selection.includes(t.id)).map(renderRow)}
+              <Pressable accessibilityRole="button" onPress={dismiss} style={{ minHeight: 48, justifyContent: 'center' }}>
+                <Text style={{ color: colors.ink }}>{backLabel(lang)}</Text>
+              </Pressable>
+            </ScrollView>
+          </SafeAreaView>
+        </Modal>
+      )}
     </ScrollView>
   );
 }
