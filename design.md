@@ -5066,3 +5066,7 @@ languages, the hook, and a guard that fails when any screen draws its own counte
 or a reader screen lacks the shared one), `screens/__tests__/gitaVerseJump.test.tsx`,
 `screens/__tests__/SanatanParichay.test.tsx`.
 
+
+### First-run verse time and Home setup
+
+The reminder step uses the reminder settings time stepper. Its verse preview reflects the chosen local time before consent. The existing Enable and Not now actions remain available; a failed schedule can be retried or skipped. Home reuses the Daily Bhakti setup strip after launch prompts are settled, one action at a time. Widget Gallery may show device-reported configurations; completed instructions are only a record of viewing setup help. See [component comparison and coverage](docs/evaluations/first-run-verse/README.md).

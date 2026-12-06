@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
+  AppState,
   Platform,
   Pressable,
   StyleSheet,
@@ -26,11 +27,13 @@ import { scriptBodyFont } from '@/utils/langType';
 import { contentByLang } from '@/utils/localize';
 import { startMetaAppEvents } from '@/utils/metaAppEvents';
 import { declineLaunchReminder } from './launchAskStore';
-import { hasWidgetHost } from '@/widgets/native';
+import { hasWidgetHost, readConfiguredWidgets } from '@/widgets/native';
 import { loadNudgeRecord, nudgeSnapshot, startWidgetPinFlow, updateNudge } from './widgetNudgeStore';
 import { nudgeWidgets, widgetAddedPatch } from './dailyBhaktiNudgeView';
 import { WidgetHowToBody } from './DailyBhaktiNudge';
 import QuietCompanionSheet from './QuietCompanionSheet';
+import TimeStepper from './TimeStepper';
+import type { TimeOfDay } from '@/notifications/pure';
 import QuietReminderBody from './QuietReminderBody';
 import TextField from './TextField';
 import AppIcon from './AppIcon';
@@ -45,18 +48,22 @@ export default function OnboardingSetupSheet() {
   const { shouldShowOnboardingSetup, markOnboardingSetupCompleted } = useTour();
   const { location, commitLocation, resolveDeviceLocation } =
     usePanchangLocation();
-  const { permissionStatus, canAskAgain, enableReminders, declineReminders } =
+  const [chosenTime, setChosenTime] = useState<TimeOfDay>();
+  const { prefs, isLoading, permissionStatus, canAskAgain, enableReminders, declineReminders } =
     useNotificationPreferences();
   const [step, setStep] = useState<SetupStep>(1),
     [visible, setVisible] = useState(false),
     [busy, setBusy] = useState(false),
     [query, setQuery] = useState(''),
     [error, setError] = useState('');
+  const reminderTime = chosenTime ?? prefs.times[0];
+  const setupTimes = [reminderTime, ...prefs.times.slice(1)];
   const [choice, setChoice] = useState<PanchangLocation>(location);
   const completeRef = useRef(false);
   const setupLoaded = useRef(false);
   const nextPending = useRef(false);
   const mounted = useRef(true);
+  const [configured, setConfigured] = useState<Awaited<ReturnType<typeof readConfiguredWidgets>>>(null);
   const [widgetHost] = useState(hasWidgetHost);
   useEffect(() => {
     mounted.current = true;
@@ -81,6 +88,22 @@ export default function OnboardingSetupSheet() {
       active = false;
     };
   }, [shouldShowOnboardingSetup, location, widgetHost]);
+  useEffect(() => {
+    if (!visible || step !== 'widgets' || !widgetHost) return;
+    let epoch = 0;
+    const refresh = () => {
+      const id = ++epoch;
+      void readConfiguredWidgets().then(result => { if (id === epoch) setConfigured(result); });
+    };
+    refresh();
+    const sub = AppState.addEventListener('change', s => { if (s === 'active') refresh(); });
+    return () => { epoch++; sub.remove(); };
+  }, [step, visible, widgetHost]);
+  function offeredWidgets(actual: typeof configured) {
+    const record = nudgeSnapshot();
+    return actual ? nudgeWidgets('widget').filter(w => !actual.has(w)) :
+      nudgeWidgets(record.widgetAddedAt ? 'panchangWidget' : 'widget');
+  }
   const go = (n: SetupStep) => {
     setStep(n);
     setError('');
@@ -115,8 +138,11 @@ export default function OnboardingSetupSheet() {
         await loadNudgeRecord();
         if (!mounted.current) return;
         const record = nudgeSnapshot();
-        const widgets = nudgeWidgets(record.widgetAddedAt ? 'panchangWidget' : 'widget');
-        if (widgetHost && !record.widgetDismissedAt && !record.panchangAddedAt) {
+        const actual = widgetHost ? await readConfiguredWidgets() : null;
+        if (!mounted.current) return;
+        setConfigured(actual);
+        const widgets = offeredWidgets(actual);
+        if (widgetHost && widgets.length && !record.widgetDismissedAt && (actual || !record.panchangAddedAt)) {
           if (Platform.OS === 'ios') {
             await go('widgets');
           } else {
@@ -130,19 +156,19 @@ export default function OnboardingSetupSheet() {
         return;
       }
       if (step === 'widgets') {
-        const record = nudgeSnapshot();
-        const widgets = nudgeWidgets(record.widgetAddedAt ? 'panchangWidget' : 'widget');
+        const widgets = offeredWidgets(configured);
         // This records instruction completion, never confirmed widget placement.
         await updateNudge(Object.assign({}, ...widgets.map((w) => widgetAddedPatch(w, Date.now()))));
         if (mounted.current) await go(3);
         return;
       }
-      if (!(await enableReminders())) declineLaunchReminder();
+      if (isLoading) return;
+      if (!(await enableReminders(setupTimes))) declineLaunchReminder();
       if (mounted.current) finish();
     } catch {
       // Optional widget support or storage failure must not strand first-run setup.
       if (mounted.current && step === 2) await go(3);
-      else if (mounted.current) setError(q(lang, 'gpsFailed'));
+      else if (mounted.current) setError(q(lang, step === 3 ? 'scheduleFailed' : 'gpsFailed'));
     } finally {
       nextPending.current = false;
       if (mounted.current) setBusy(false);
@@ -158,7 +184,7 @@ export default function OnboardingSetupSheet() {
         if (mounted.current) await go(3);
         return;
       }
-      await declineReminders();
+      if (!prefs.dailyVerseEnabled && !prefs.festiveRemindersEnabled) await declineReminders();
       declineLaunchReminder();
       if (mounted.current) finish();
     } finally {
@@ -226,7 +252,7 @@ export default function OnboardingSetupSheet() {
       onSecondary={() => {
         void skip();
       }}
-      busy={busy}
+      busy={busy || (step === 3 && isLoading)}
       meta={
         step === 1
           ? q(lang, 'settings')
@@ -238,7 +264,7 @@ export default function OnboardingSetupSheet() {
       {step === 'widgets' ? (
         <>
           <Text style={para}>{q(lang, 'widgetsManual')}</Text>
-          <WidgetHowToBody widgets={nudgeWidgets(nudgeSnapshot().widgetAddedAt ? 'panchangWidget' : 'widget')} />
+          <WidgetHowToBody widgets={offeredWidgets(configured)} />
         </>
       ) : step === 1 ? (
         <>
@@ -435,7 +461,12 @@ export default function OnboardingSetupSheet() {
           </Text>
         </>
       ) : (
-        <QuietReminderBody />
+        <>
+          <QuietReminderBody times={setupTimes} />
+          <Text style={para}>{q(lang, 'reminderTime')}</Text>
+          <TimeStepper value={reminderTime} onChange={setChosenTime}
+            taken={new Set(prefs.times.slice(1).map(t => t.hour * 60 + t.minute))} />
+        </>
       )}
       {!!error && (
         <Text accessibilityRole="alert" style={para}>

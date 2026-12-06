@@ -139,3 +139,22 @@ test('existing saved on preferences remain on without a prompt', async () => {
   expect(captured.prefs.dailyVerseEnabled).toBe(true);
   expect(captured.prefs.times).toEqual([{ hour: 8, minute: 15 }]);
 });
+
+test('setup arms the selected preview time on the first grant and persists it for restart', async () => {
+  await mountAndHydrate();
+  const times = [{ hour: 19, minute: 45 }];
+  mockSchedule.mockResolvedValue(30);
+  await act(async () => { expect(await captured.enableReminders(times)).toBe(true); });
+  expect(mockSchedule).toHaveBeenCalledWith({ enabled: true, times }, expect.any(Date), 'hi', {}, true);
+  expect(captured.prefs.times).toEqual(times);
+  expect(JSON.parse((await AsyncStorage.getItem('@vedansh/notif-prefs'))!).dailyVerseEnabled).toBe(true);
+});
+
+test('an interrupted or failed first arm leaves the opt-in off and the permission grant reusable', async () => {
+  await mountAndHydrate();
+  mockSchedule.mockRejectedValueOnce(new Error('OS rejected request'));
+  await act(async () => { await expect(captured.enableReminders([{hour: 19, minute: 45}])).rejects.toThrow(); });
+  expect(captured.prefs.dailyVerseEnabled).toBe(false);
+  expect(captured.permissionStatus).toBe('granted');
+  expect(mockRequest).toHaveBeenCalledTimes(1);
+});

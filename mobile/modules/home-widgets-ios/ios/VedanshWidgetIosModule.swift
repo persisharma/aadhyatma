@@ -15,6 +15,16 @@ private func payloadURL() throws -> URL {
 public class VedanshWidgetIosModule: Module {
   public func definition() -> ModuleDefinition {
     Name("VedanshWidgetIos")
+    AsyncFunction("configuredKinds") { (promise: Promise) in
+      WidgetCenter.shared.getCurrentConfigurations { result in
+        switch result {
+        case .success(let configurations):
+          promise.resolve(configurations.map { $0.kind })
+        case .failure(let error):
+          promise.reject("E_WIDGET_CONFIGURATIONS", error.localizedDescription)
+        }
+      }
+    }
     AsyncFunction("writePayload") { (payload: String) -> Void in
       guard let data = payload.data(using: .utf8) else { throw NSError(domain: "VedanshWidgetIos", code: 2) }
       let destination = try payloadURL()
