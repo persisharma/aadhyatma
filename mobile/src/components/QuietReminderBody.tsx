@@ -12,7 +12,8 @@ import {
 import { useNotificationPreferences } from '@/contexts/NotificationPreferencesContext';
 import AppIcon from './AppIcon';
 import { quietCopy } from './quietCompanionCopy';
-export default function QuietReminderBody() {
+import type { TimeOfDay } from '@/notifications/pure';
+export default function QuietReminderBody({ times }: { times?: TimeOfDay[] }) {
   const { colors, typography } = useTheme();
   const { lang } = useGitaLanguage();
   const { scale } = useFontScale();
@@ -20,7 +21,7 @@ export default function QuietReminderBody() {
   const f = scale === 'L' ? 1.15 : 1;
   const body = scriptBodyFont(lang, typography.cardHindi.fontFamily),
     bold = scriptTitleFont(lang, typography.readerTitle.fontFamily);
-  const time = prefs.times
+  const time = (times ?? prefs.times)
     .map(
       (t) =>
         `${String(t.hour).padStart(2, '0')}:${String(t.minute).padStart(2, '0')}`,
