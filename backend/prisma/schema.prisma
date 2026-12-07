@@ -1,8 +1,19 @@
 // Vedansh metrics backend schema.
 //
-// Every metric is its own model. When you add a metric, append its model here,
-// run `npx prisma migrate dev --name <metric>` to generate a migration, and add
-// the matching route under src/app/api/. See README.md ("Adding a new metric").
+// DATABASE SAFETY RULE (shared InCardible database):
+// This service may ONLY create a brand-new table, or alter the "DeviceHeartbeat"
+// table. It must never modify, drop, or re-own any other existing table.
+//
+// Therefore NEVER run a full-schema diff against an InCardible / production
+// database: `prisma migrate dev`, `prisma db push`, and `prisma migrate reset`
+// compare this partial schema to the whole DB and will DROP every table not
+// modeled here (User, Account, Session, and all Maxify tables). Those commands
+// are allowed ONLY against a disposable local scratch database.
+//
+// To add a metric: hand-write an additive migration (a `CREATE TABLE` for the
+// new table, or an `ALTER TABLE "DeviceHeartbeat" ADD COLUMN ...`), add the
+// model here to match, then add the route under src/app/api/. See README.md
+// ("Database safety" and "Adding another metric").
 
 generator client {
   provider = "prisma-client-js"

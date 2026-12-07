@@ -59,9 +59,46 @@ in [`docs/metrics/heartbeat.md`](docs/metrics/heartbeat.md). It upserts on
 See [`deploy/oracle/README.md`](deploy/oracle/README.md) for deployment and
 [`ops/cutover.md`](ops/cutover.md) for the reversible routing procedure.
 
+## Database safety (shared InCardible database)
+
+This service shares the existing InCardible PostgreSQL database with Maxify. It
+is allowed to touch **only** its own tables:
+
+> **Rule:** Only ever **create a new table** or **alter the `DeviceHeartbeat`
+> table**. Never modify, drop, rename, or re-own any other existing table
+> (`User`, `Account`, `Session`, and every Maxify table), and do not alter
+> `DeviceRegistration` beyond its current shape.
+
+Prisma Migrate treats `schema.prisma` as the source of truth for the **whole**
+database, so a full-schema diff against the shared DB will delete every table
+not modeled here. The following are therefore **forbidden against any
+InCardible / production database** (they are fine only against a throwaway local
+scratch DB):
+
+```text
+npx prisma migrate dev      # diffs whole schema → DROPs unmodeled tables
+npx prisma db push          # same
+npx prisma migrate reset    # drops & recreates everything
+```
+
+Safe operations:
+
+- Runtime reads/writes via Prisma Client only touch the modeled tables.
+- `npx prisma generate` — code generation only, no DB changes.
+- `deploy/oracle/deploy-existing-vm.sh` — builds and restarts; runs **no**
+  migrations (the live DB already holds the tables and their migration records).
+
 ## Adding another metric
 
-Add one Prisma model, an idempotent migration, a route, contract tests, an
-analytics query, and a metric document. Keep endpoints write-only and accept
-only anonymous identifiers; do not add user PII or broaden the mobile key's
-privileges.
+1. **Model** — add one Prisma model to `prisma/schema.prisma`.
+2. **DDL** — hand-write an **additive** migration under `prisma/migrations/`:
+   a `CREATE TABLE "<NewTable>"` for a new metric, or
+   `ALTER TABLE "DeviceHeartbeat" ADD COLUMN ...` to extend heartbeat. Never a
+   statement that touches another table. Apply it to production as a single
+   reviewed SQL statement (e.g. `psql`), not via a full-schema diff.
+3. **Route / test / analytics / doc** — add the route under `src/app/api/`,
+   contract tests, analytics queries in `ops/analytics.sql`, and a doc from
+   `docs/metrics/_template.md`.
+
+Keep endpoints write-only and accept only anonymous identifiers; do not add user
+PII or broaden the mobile key's privileges.
