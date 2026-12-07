@@ -651,6 +651,8 @@ export default function JapamCounterScreen({ navigation, route }: Props) {
           ref={fullEnterRef}
           testID="japam-fullscreen"
           onPress={enterFullScreen}
+          disabled={!styleReady}
+          accessibilityState={{ disabled: !styleReady }}
           accessibilityRole="button"
           accessibilityLabel="Full screen"
           style={({ pressed }) => [styles.fullEnter, pressed && { opacity: 0.3 }]}
