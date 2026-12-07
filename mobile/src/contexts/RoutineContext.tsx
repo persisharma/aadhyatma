@@ -4,12 +4,15 @@ import React, {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { toDateKey } from '@/contexts/UserActivityContext';
 import { useTodayKey } from '@/utils/useTodayKey';
 import type { Routine, RoutineItem, RoutineReminder, RoutineScheduleMode } from '@/data/routine/types';
+
+import { findPractice } from '@/data/routine/types';
 
 const ROUTINES_KEY = '@vedansh/routines';
 const DONE_KEY = '@vedansh/routine-done';
@@ -31,6 +34,7 @@ type RoutineContextValue = {
   createRoutine: (nameHi: string, nameEn: string, mode: RoutineScheduleMode) => string;
   deleteRoutine: (routineId: string) => void;
   addItem: (routineId: string, item: Omit<RoutineItem, 'id'>) => void;
+  togglePractice: (routineId: string, unit: Omit<RoutineItem, 'id'>, day: number) => (() => void) | undefined;
   removeItem: (routineId: string, itemId: string) => void;
   /** Set or clear the routine's reminder time (PRD-07 P3). Presence of the
    * field is the on/off switch — pass `undefined` to turn the reminder off. */
@@ -59,6 +63,7 @@ function isRoutineArray(v: unknown): v is Routine[] {
 
 export function RoutineProvider({ children }: { children: React.ReactNode }) {
   const [routines, setRoutines] = useState<Routine[]>([]);
+  const latest = useRef<Routine[]>([]);
   // The marks WITH the day they belong to. Completion is daily, and the date
   // used to be checked only when this provider loaded from storage — so a
   // process that survived midnight kept yesterday's items "done", and the first
@@ -86,7 +91,10 @@ export function RoutineProvider({ children }: { children: React.ReactNode }) {
         if (rawR) {
           try {
             const parsed = JSON.parse(rawR);
-            if (isRoutineArray(parsed)) setRoutines(parsed);
+            if (isRoutineArray(parsed)) {
+              latest.current = parsed;
+              setRoutines(parsed);
+            }
           } catch {
             /* corrupted — leave empty */
           }
@@ -139,6 +147,7 @@ export function RoutineProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const persistRoutines = useCallback((next: Routine[]) => {
+    latest.current = next;
     setRoutines(next);
     AsyncStorage.setItem(ROUTINES_KEY, JSON.stringify(next)).catch(() => undefined);
   }, []);
@@ -192,6 +201,39 @@ export function RoutineProvider({ children }: { children: React.ReactNode }) {
     },
     [routines, persistRoutines]
   );
+
+  const togglePractice = useCallback((routineId: string, unit: Omit<RoutineItem, 'id'>, day: number) => {
+    const routine = latest.current.find(r => r.id === routineId);
+    if (!routine) return;
+    const save = (items: RoutineItem[]) => persistRoutines(latest.current.map(r =>
+      r.id === routineId ? { ...r, items } : r));
+    const item = findPractice(routine, unit);
+    if (!item) {
+      save([...routine.items, { ...unit, id: newId(), ...(routine.mode === 'weekday' ? { weekdays: [day] } : {}) }]);
+      return;
+    }
+    if (routine.mode === 'daily') {
+      save(routine.items.filter(i => i.id !== item.id));
+      return;
+    }
+    const days = new Set(item.weekdays);
+    if (days.delete(day)) {
+      if (!days.size) {
+        // Recheck on confirmation: a different day may have been added meanwhile.
+        return () => {
+          const current = latest.current.find(r => r.id === routineId);
+          const target = current?.items.find(i => i.id === item.id);
+          if (current?.mode === 'weekday' && target?.weekdays?.includes(day)
+            && target.weekdays.every(d => d === day)) {
+            save(current.items.filter(i => i.id !== item.id));
+          }
+        };
+      }
+    } else {
+      days.add(day);
+    }
+    save(routine.items.map(i => i.id === item.id ? { ...i, weekdays: [...days].sort() } : i));
+  }, [persistRoutines]);
 
   const setReminder = useCallback(
     (routineId: string, reminder: RoutineReminder | undefined) => {
@@ -252,6 +294,7 @@ export function RoutineProvider({ children }: { children: React.ReactNode }) {
       deleteRoutine,
       addItem,
       removeItem,
+      togglePractice,
       setReminder,
       markManualDone,
       unmarkManualDone,
@@ -267,6 +310,7 @@ export function RoutineProvider({ children }: { children: React.ReactNode }) {
       deleteRoutine,
       addItem,
       removeItem,
+      togglePractice,
       setReminder,
       markManualDone,
       unmarkManualDone,

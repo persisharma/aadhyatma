@@ -64,3 +64,9 @@ export function itemRunsOn(routine: Routine, item: RoutineItem, weekday: number)
   if (routine.mode === 'daily') return true;
   return (item.weekdays ?? []).includes(weekday);
 }
+
+/** A round target configures the mantra already in the routine. */
+export function findPractice(routine: Routine, unit: Omit<RoutineItem, 'id'>) {
+  return routine.items.find(item => item.sourceId === unit.sourceId && item.kind === unit.kind
+    && (unit.kind !== 'chapter' || item.chapter === unit.chapter));
+}
