@@ -1,3 +1,4 @@
+import RoutineStorageBoundary from '@/components/RoutineStorageBoundary';
 import { confirmRoutineRemoval } from '@/components/confirmRoutineRemoval';
 import { findPractice, itemRunsOn, type RoutineItem } from '@/data/routine/types';
 import React, { useEffect, useMemo, useState } from 'react';
@@ -36,7 +37,7 @@ const CHIP_FONT_CAP = 1.25;
 export default function RoutineAddItemsScreen({ navigation, route }: Props) {
   const { colors, typography, spacing, radii } = useTheme();
   const { lang } = useGitaLanguage();
-  const { routines, togglePractice } = useRoutines();
+  const { listStatus, routines, togglePractice } = useRoutines();
 
   const routine = routines.find((r) => r.id === route.params.routineId);
   const isWeekday = routine?.mode === 'weekday';
@@ -58,13 +59,15 @@ export default function RoutineAddItemsScreen({ navigation, route }: Props) {
   // component during render" and popped an extra screen, stranding the user on the
   // empty Today screen. The focus + effect guard makes delete a single clean pop.
   useEffect(() => {
-    if (isFocused && !routine) {
+    if (isFocused && listStatus === 'ready' && !routine) {
       navigation.goBack();
     }
-  }, [isFocused, routine, navigation]);
+  }, [isFocused, listStatus, routine, navigation]);
 
   if (!routine) {
-    return null;
+    return <RoutineShell titleHi="साधना" titleEn="Routine" onBack={() => navigation.goBack()}>
+      <RoutineStorageBoundary>{null}</RoutineStorageBoundary>
+    </RoutineShell>;
   }
 
   const practiceFor = (entry: LibraryEntry): Omit<RoutineItem, 'id'> => ({

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 254" role="img" aria-labelledby="title desc">
+  <title id="title">My Routines after a saved-list read failure</title>
+  <desc id="desc">The routine list displays “Saved routines could not be loaded.” and a Retry button. A successful retry restores the saved list.</desc>
+  <rect width="550" height="254" rx="14" fill="#fffaf1"/>
+  <g font-family="Arial, sans-serif" fill="#382b21">
+    <text x="24" y="40" font-size="21">‹　 My Routines</text>
+    <rect x="16" y="58" width="518" height="112" rx="6" fill="#F8EFD6"/>
+    <text x="34" y="91" font-size="18">Saved routines could not be loaded.</text>
+    <rect x="34" y="107" width="482" height="46" rx="9" fill="#B8621B"/>
+    <text x="275" y="136" text-anchor="middle" font-weight="bold" font-size="17" fill="#fff">Retry</text>
+    <text x="24" y="202" font-size="15">Retry reads the failed record again. On success, the list returns.</text>
+    <text x="24" y="230" font-size="13" fill="#665743">Reconstructed from the tested My Routines error state.</text>
+  </g>
+</svg>

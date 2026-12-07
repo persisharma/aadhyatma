@@ -1,3 +1,4 @@
+import RoutineStorageBoundary from '@/components/RoutineStorageBoundary';
 import { confirmRoutineRemoval } from '@/components/confirmRoutineRemoval';
 import { findPractice, itemRunsOn, type RoutineItem } from '@/data/routine/types';
 import React, { useEffect, useState } from 'react';
@@ -124,6 +125,7 @@ export default function AddToRoutineSheet({ sourceId, initialChapter, onClose }:
             </View>
           )}
 
+      <RoutineStorageBoundary>
           <ScrollView style={{ maxHeight: 300 }} showsVerticalScrollIndicator={false}>
             {routines.length === 0 && (
               <Text
@@ -193,6 +195,7 @@ export default function AddToRoutineSheet({ sourceId, initialChapter, onClose }:
               </Text>
             </Pressable>
           </ScrollView>
+      </RoutineStorageBoundary>
         </Pressable>
       </Pressable>
     </Modal>
