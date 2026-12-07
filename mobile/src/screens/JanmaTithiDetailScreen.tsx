@@ -19,7 +19,7 @@ import { selectPerson } from '@/panchang/birthProfileStore';
 import { tithiRuleLabel } from '@/panchang/pitruSmaran';
 import { useKulRecord } from '@/panchang/kulParamparaStore';
 import { birthCity } from '@/panchang/birthProfiles';
-import { followingObservanceLabel, fullDate, nextObservanceLabel, inDaysLabel, startOfLocalDay } from '@/panchang/pitruSmaranDisplay';
+import { followingObservanceLabel, observanceDateWithYearCue, nextObservanceLabel, inDaysLabel, startOfLocalDay } from '@/panchang/pitruSmaranDisplay';
 import { VARA_NAMES_EN, VARA_NAMES_HI } from '@/panchang/names';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
@@ -188,7 +188,7 @@ export default function JanmaTithiDetailScreen({ navigation, route }: Props) {
                 </Text>
               )}
               nextLabel={solved.next
-                ? `${nextObservanceLabel(lang)} · ${fullDate(solved.next, lang)} · ${inDaysLabel(solved.next, today, lang)}`
+                ? `${nextObservanceLabel(lang)} · ${observanceDateWithYearCue(solved.next, today, lang)} · ${inDaysLabel(solved.next, today, lang)}`
                 : null}
             />
 
@@ -219,7 +219,7 @@ export default function JanmaTithiDetailScreen({ navigation, route }: Props) {
                     {followingObservanceLabel(lang)}
                   </Text>
                   <Text style={{ fontFamily: bodyFont, fontSize: 14, color: colors.ink, marginTop: 2 }}>
-                    {weekdayName(solved.following)}, {fullDate(solved.following, lang)}
+                    {weekdayName(solved.following)}, {observanceDateWithYearCue(solved.following, today, lang)}
                   </Text>
                 </View>
               </View>

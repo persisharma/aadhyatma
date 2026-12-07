@@ -177,7 +177,7 @@ describe('JanmaTithiListScreen', () => {
     expect(text).toContain('दादाजी');
     const row = tree.root.findAll(
       (n) => typeof n.props.accessibilityLabel === 'string'
-        && n.props.accessibilityLabel.startsWith('Janma tithi मधुसूदन')
+        && n.props.accessibilityLabel.startsWith('मधुसूदन,')
         && typeof n.props.onPress === 'function'
     )[0];
     expect(row.props.accessibilityLabel).toContain('अगली तिथि 29 अक्टू 2026');

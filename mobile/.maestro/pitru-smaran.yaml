@@ -22,7 +22,7 @@
 #     "Pitru Smaran, N entries" — anchor with a wildcard.
 #   - Picker chips expose constant English a11y labels ("Month Magha",
 #     "Paksha Krishna", "Tithi Ashtami"); actions are "Add smaran", "Save smaran",
-#     "Smaran Father, …" (list row), "Delete smaran entry", "Confirm delete".
+#     "पिताजी, …" (list row), "Delete smaran entry", "Confirm delete".
 #   - The default reading language is Hindi, so visible copy asserted here is
 #     Devanagari; control labels stay English constants (Maestro-stable).
 
@@ -132,7 +132,7 @@ appId: com.prashantsharma.vedansh
     timeout: 15000
 
 # ── Detail: hero + next pill + गीता पाठ rows ──
-- tapOn: "^Smaran Father,.*$"
+- tapOn: "^पिताजी,.*$"
 - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "श्राद्ध तिथि.*"
@@ -200,7 +200,7 @@ appId: com.prashantsharma.vedansh
 # ── Re-entry serves the cached answers: every row is present again ──
 - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
 - waitForAnimationToEnd
-- tapOn: "^Smaran Father,.*$"
+- tapOn: "^पिताजी,.*$"
 - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "अगली तिथि.*"

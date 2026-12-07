@@ -17,7 +17,7 @@ import {
   entryCaption,
   entryDisplayName,
   followingObservanceLabel,
-  fullDate,
+  observanceDateWithYearCue,
   nextObservanceLabel,
   inDaysLabel,
   shortDateWithYear,
@@ -163,7 +163,7 @@ export default function PitruSmaranDetailScreen({ navigation, route }: Props) {
                 </Text>
               )}
               nextLabel={solved.next
-                ? `${nextObservanceLabel(lang)} · ${fullDate(solved.next, lang)} · ${inDaysLabel(solved.next, today, lang)}`
+                ? `${nextObservanceLabel(lang)} · ${observanceDateWithYearCue(solved.next, today, lang)} · ${inDaysLabel(solved.next, today, lang)}`
                 : null}
             />
 
@@ -175,7 +175,7 @@ export default function PitruSmaranDetailScreen({ navigation, route }: Props) {
                     {followingObservanceLabel(lang)}
                   </Text>
                   <Text style={{ fontFamily: bodyFont, fontSize: 14, color: colors.ink, marginTop: 2 }}>
-                    {weekdayName(solved.following)}, {fullDate(solved.following, lang)}
+                    {weekdayName(solved.following)}, {observanceDateWithYearCue(solved.following, today, lang)}
                   </Text>
                 </View>
               </View>

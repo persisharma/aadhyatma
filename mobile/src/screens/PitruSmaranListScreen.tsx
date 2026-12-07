@@ -14,6 +14,8 @@ import {
   daysUntil,
   entryCaption,
   entryDisplayName,
+  nextObservanceLabel,
+  observanceDateWithYearCue,
   relativeDayLabel,
   shortDate,
   shortDateWithYear,
@@ -164,10 +166,9 @@ export default function PitruSmaranListScreen({ navigation }: Props) {
                 ) : undefined}
                 onPress={() => navigation.navigate('PitruSmaranDetail', { entryId: entry.id })}
                 accessibilityLabel={[
-                  `Smaran ${entryDisplayName(entry, 'en')}`,
                   entryDisplayName(entry, lang),
                   entryCaption(entry, lang),
-                  next ? `Next ${shortDateWithYear(next, 'en')}, ${relativeDayLabel(next, today, 'en')}` : null,
+                  next ? `${nextObservanceLabel(lang)} ${observanceDateWithYearCue(next, today, lang)}, ${relativeDayLabel(next, today, lang)}` : null,
                 ].filter(Boolean).join(', ')}
               />
             ))

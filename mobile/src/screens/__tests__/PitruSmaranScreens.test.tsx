@@ -241,7 +241,7 @@ describe('PitruSmaranListScreen', () => {
 
     const nanajiRow = tree.root.findAll(
       (node) =>
-        node.props.accessibilityLabel?.startsWith('Smaran Grandfather (maternal),') &&
+        node.props.accessibilityLabel?.startsWith('नानाजी,') &&
         typeof node.props.onPress === 'function'
     )[0];
     expect(nanajiRow.props.accessibilityLabel).toContain('तिथि अज्ञात — सर्वपितृ अमावस्या');

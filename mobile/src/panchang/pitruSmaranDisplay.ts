@@ -47,6 +47,18 @@ export function fullDate(date: Date, lang: Lang): string {
   return shortDateWithYear(date, lang);
 }
 
+export function observanceDateWithYearCue(date: Date, today: Date, lang: Lang): string {
+  const label = fullDate(date, lang);
+  const yearsAhead = date.getFullYear() - today.getFullYear();
+  if (yearsAhead === 0) {
+    return `${label} (${pick(lang, { en: 'This year', hi: 'इस वर्ष', gu: 'આ વર્ષે', kn: 'ಈ ವರ್ಷ' })})`;
+  }
+  if (yearsAhead === 1) {
+    return `${label} (${pick(lang, { en: 'Next year', hi: 'अगले वर्ष', gu: 'આવતા વર્ષે', kn: 'ಮುಂದಿನ ವರ್ಷ' })})`;
+  }
+  return label;
+}
+
 export function daysUntil(date: Date, from: Date): number {
   return Math.round((startOfLocalDay(date).getTime() - startOfLocalDay(from).getTime()) / 86400000);
 }
