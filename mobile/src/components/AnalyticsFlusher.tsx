@@ -18,7 +18,12 @@ import { runWhenIdle } from '@/utils/runWhenIdle';
  * or delay startup. Removing this one line from `App.tsx` restores the previous
  * behaviour exactly.
  */
-const FLUSH_INTERVAL_MS = 60_000;
+// Delivery is lifecycle-driven first: flush on mount (open), on foreground, and on
+// background (leave) — the last one catches a short visit as the user exits. This
+// interval covers the force-quit / crash case (no background event is delivered
+// then). It is cheap: fires only while foregrounded, batched, a no-op when the
+// queue is empty, and the in-flight guard prevents overlapping flushes.
+const FLUSH_INTERVAL_MS = 10_000;
 
 export default function AnalyticsFlusher() {
   const appStateRef = useRef<AppStateStatus>(AppState.currentState);
@@ -39,6 +44,11 @@ export default function AnalyticsFlusher() {
       appStateRef.current = next;
       if (prev !== 'active' && next === 'active') {
         void emitEvent('app_foreground');
+        void flushEvents();
+      } else if (prev === 'active' && next !== 'active') {
+        // Leaving the foreground: flush the current session's events now, so a
+        // short visit (or a user who never returns) still delivers. Best-effort —
+        // the OS grants a short window; anything unsent stays queued for next open.
         void flushEvents();
       }
     });

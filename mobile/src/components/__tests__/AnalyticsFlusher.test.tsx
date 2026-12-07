@@ -10,6 +10,7 @@ jest.mock('@/utils/runWhenIdle', () => ({
   },
 }));
 
+import { AppState } from 'react-native';
 import TestRenderer, { act } from 'react-test-renderer';
 import AnalyticsFlusher from '../AnalyticsFlusher';
 import { emitEvent, flushEvents } from '@/analytics/eventBus';
@@ -27,5 +28,23 @@ describe('<AnalyticsFlusher />', () => {
     expect(flushEvents).toHaveBeenCalled();
     expect(tree?.toJSON()).toBeNull();
     act(() => tree?.unmount());
+  });
+
+  it('flushes when the app leaves the foreground (short session / user exits)', () => {
+    let handler: ((s: string) => void) | undefined;
+    const spy = jest.spyOn(AppState, 'addEventListener').mockImplementation((_event, cb) => {
+      handler = cb as (s: string) => void;
+      return { remove: jest.fn() } as ReturnType<typeof AppState.addEventListener>;
+    });
+    let tree: TestRenderer.ReactTestRenderer | undefined;
+    act(() => {
+      tree = TestRenderer.create(<AnalyticsFlusher />);
+    });
+    (flushEvents as jest.Mock).mockClear();
+    act(() => handler?.('active'));
+    act(() => handler?.('background'));
+    expect(flushEvents).toHaveBeenCalled();
+    act(() => tree?.unmount());
+    spy.mockRestore();
   });
 });
