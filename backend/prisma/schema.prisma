@@ -1,0 +1,43 @@
+// Vedansh metrics backend schema.
+//
+// Every metric is its own model. When you add a metric, append its model here,
+// run `npx prisma migrate dev --name <metric>` to generate a migration, and add
+// the matching route under src/app/api/. See README.md ("Adding a new metric").
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ─── Metrics ─────────────────────────────────────────────────────────────────
+
+// Push-address identifiers registered by the mobile client. The identifier is
+// globally unique, so repeated submissions are safe to retry.
+model DeviceRegistration {
+  deviceId  String   @id
+  createdAt DateTime @default(now())
+}
+
+// Privacy-safe daily mobile activity snapshot. The composite primary key makes
+// client retries idempotent while still allowing state changes to update the
+// same install/day row.
+model DeviceHeartbeat {
+  installId        String
+  dayKey           String
+  platform         String
+  appVersion       String
+  notifPermission  String
+  notifCanAskAgain Boolean
+  alarmEnabled     Boolean
+  alarmCount       Int
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@id([installId, dayKey])
+  @@index([dayKey])
+}

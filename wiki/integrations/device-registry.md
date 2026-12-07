@@ -1,0 +1,56 @@
+# Device registry and daily heartbeat
+
+## Ownership
+
+The Vedansh mobile app owns both outbound callers and this repository owns the
+matching server implementation under `backend/`.
+
+The ownership move intentionally preserves production infrastructure:
+
+- Oracle VM: the existing x86_64 production host
+- external routes: `https://api.incardible.in/api/mobile/devices` and
+  `https://api.incardible.in/api/mobile/heartbeat`
+- standalone listener: `127.0.0.1:3101`
+- existing Neon tables: `DeviceRegistration` and `DeviceHeartbeat`
+- existing low-privilege `DEVICE_REGISTRATION_API_KEY`
+
+Caddy selects the standalone service for only those two paths. The Maxify
+application remains on port 3000 for unrelated routes. No data copy is part of
+the source-ownership move.
+
+## Data contracts
+
+`DeviceRegistration` stores globally unique Expo push tokens. The client may
+include additive `installId`, `platform`, and `pushToken` fields, but the
+backward-compatible `deviceIds` array remains the durable push-address input.
+
+`DeviceHeartbeat` stores one row per `(installId, dayKey)`. A same-day
+permission/alarm change updates that row. The install ID is opaque and stable
+per app installation; it is not an account, OS identifier, or identity claim.
+
+## Operational contract
+
+- `2xx` means the database write completed and the client may persist its local
+  fingerprint.
+- `5xx`, `429`, `408`, `425`, or transport failure are retryable.
+- Other `4xx` responses are rejected for that attempt.
+- Missing or incorrect Bearer credentials return `401`.
+- The endpoints expose no read operation.
+
+## Deployment
+
+Follow `backend/deploy/oracle/README.md`. Releases are versioned beneath
+`/opt/vedansh-metrics/releases`, with `current` switched atomically. The new
+process reuses the existing protected `/opt/maxify/.env`; secrets must never
+enter Git, build output, command logs, or PR text.
+
+The legacy CreditScore routes may remain during the first rollout as routing
+rollback. Once Caddy has served the standalone service successfully and traffic
+is verified, future device-registry development and deployment happens only
+from this repository.
+
+## Domain boundary
+
+Repository ownership does not require a client URL change. `api.vedansh.app`
+can be added later, but requires DNS/TLS and a dual-host adoption window because
+released clients retain `api.incardible.in` until updated.

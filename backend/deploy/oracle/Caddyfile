@@ -1,0 +1,19 @@
+# Existing production domain. Only the two write-only mobile endpoints move to
+# the Vedansh-owned service; all other traffic remains on Maxify.
+api.incardible.in {
+	encode zstd gzip
+
+	@vedansh_device_api path /api/mobile/devices /api/mobile/heartbeat
+	handle @vedansh_device_api {
+		reverse_proxy 127.0.0.1:3101
+	}
+
+	handle {
+		reverse_proxy 127.0.0.1:3000
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+}
