@@ -16,6 +16,7 @@ import { useJanmaTithiList } from '@/panchang/useJanmaTithi';
 import {
   entryCaption,
   entryDisplayName,
+  nextObservanceLabel,
   relativeDayLabel,
   shortDateWithYear,
   startOfLocalDay,
@@ -151,7 +152,7 @@ export default function JanmaTithiListScreen({ navigation }: Props) {
                 accessibilityLabel={[
                   `Janma tithi ${personLabel(person)}`,
                   ruleCaption(rule),
-                  next ? `This year ${shortDateWithYear(next, 'en')}, ${relativeDayLabel(next, today, 'en')}` : null,
+                  next ? `${nextObservanceLabel(lang)} ${shortDateWithYear(next, lang)}, ${relativeDayLabel(next, today, lang)}` : null,
                 ].filter(Boolean).join(', ')}
               />
             ))

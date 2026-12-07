@@ -162,7 +162,7 @@ describe('JanmaTithiListScreen', () => {
     );
   });
 
-  test('living rows carry label + tithi + this year; pitru section renders; tap opens detail', async () => {
+  test('living rows carry label + tithi + next occurrence; pitru section renders; tap opens detail', async () => {
     withPeople([MADHU, VEDIKA]);
     mockEntries = [
       { id: 'e-1', relation: 'dadaji', tithiRule: { lunarMonth: 7, paksha: 'krishna', tithi: 10 }, createdAtMs: 1 },
@@ -180,6 +180,7 @@ describe('JanmaTithiListScreen', () => {
         && n.props.accessibilityLabel.startsWith('Janma tithi मधुसूदन')
         && typeof n.props.onPress === 'function'
     )[0];
+    expect(row.props.accessibilityLabel).toContain('अगली तिथि 29 अक्टू 2026');
     act(() => row.props.onPress());
     expect(nav.navigate).toHaveBeenCalledWith('JanmaTithiDetail', { personId: 'p-1' });
   });
