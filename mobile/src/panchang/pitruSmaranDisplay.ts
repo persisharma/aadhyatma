@@ -3,12 +3,24 @@
 // detail, overview and More-row subtitle cannot drift apart.
 
 import type { Lang } from '@/data/gita/language';
-import { contentByLang } from '@/utils/localize';
+import { contentByLang, pick } from '@/utils/localize';
 import { transliterateDevanagari } from '@/utils/transliterate';
 import { relationLabels, tithiRuleLabel, type SmaranEntry } from './pitruSmaran';
 
 const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const MONTHS_HI = ['जन', 'फ़र', 'मार्च', 'अप्रै', 'मई', 'जून', 'जुल', 'अग', 'सित', 'अक्टू', 'नवं', 'दिसं'];
+
+export function nextObservanceLabel(lang: Lang): string {
+  return pick(lang, {
+    hi: 'अगली तिथि', en: 'Next observance', gu: 'આગામી તિથિ', kn: 'ಮುಂದಿನ ತಿಥಿ',
+  });
+}
+
+export function followingObservanceLabel(lang: Lang): string {
+  return pick(lang, {
+    hi: 'उसके बाद की तिथि', en: 'Following observance', gu: 'ત્યાર પછીની તિથિ', kn: 'ಅದರ ನಂತರದ ತಿಥಿ',
+  });
+}
 
 export function startOfLocalDay(d: Date): Date {
   return new Date(d.getFullYear(), d.getMonth(), d.getDate());

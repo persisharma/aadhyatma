@@ -469,16 +469,16 @@ describe('PitruSmaranDetailScreen', () => {
     let text = allText(tree);
     expect(text).toContain('पिताजी');
     expect(text).toContain('माघ कृष्ण अष्टमी');
-    expect(text).toContain('अगला');
+    expect(text).toContain('अगली तिथि');
     expect(text).toContain('173 दिन में');
-    if (!text.includes('अगले वर्ष')) {
+    if (!text.includes('उसके बाद की तिथि')) {
       await flush();
       text = allText(tree);
     }
 
-    // Stage two: next year's date and the fortnight mapping.
+    // Stage two: following date and the fortnight mapping.
     expect(text).toContain('173 दिन में');
-    expect(text).toContain('अगले वर्ष');
+    expect(text).toContain('उसके बाद की तिथि');
     expect(text).toContain('अष्टमी श्राद्ध');
 
     act(() => byLabel(tree, 'Open Tila-Tarpana remembrance guide').props.onPress());

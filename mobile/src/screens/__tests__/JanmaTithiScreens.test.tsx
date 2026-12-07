@@ -4,7 +4,7 @@ import { Linking, Switch, Text } from 'react-native';
 
 /**
  * PRD-29 Part A जन्म तिथि screens — list (living + pitru sections, empty-state
- * Kundali door), detail (tithi caption, this-year pill, nakshatra, practice
+ * Kundali door), detail (tithi caption, next-observance pill, nakshatra, practice
  * rows, per-person reminder opt-in with the OS-grant gate). Solve persistence
  * is mocked — the layer's own behaviour is pinned by `pitruSmaranSolves`'s
  * suites; the derivation itself runs real (pinned by janmaTithi.test.ts).
@@ -188,14 +188,14 @@ describe('JanmaTithiListScreen', () => {
 describe('JanmaTithiDetailScreen', () => {
   const route = { key: 'd', name: 'JanmaTithiDetail', params: { personId: 'p-1' } } as never;
 
-  test('renders the four lines: birth, tithi, this year, nakshatra — and the sunrise-convention note', async () => {
+  test('renders the four lines: birth, tithi, next observance, nakshatra — and the sunrise-convention note', async () => {
     withPeople([MADHU]);
     const nav = { navigate: jest.fn(), goBack: jest.fn() };
     const tree = await render(<JanmaTithiDetailScreen navigation={nav as never} route={route} />);
     const text = allText(tree);
     expect(text).toContain('मधुसूदन');
     expect(text).toContain('कार्तिक'); // the derived tithi (Kartik Shukla Trayodashi for 1988-11-12)
-    expect(text).toContain('इस वर्ष');
+    expect(text).toContain('अगली तिथि');
     expect(text).toContain('जन्म नक्षत्र');
     expect(text).toContain('सूर्योदय तिथि');
     // The dirghayu paath practice row points at the shipped section.
