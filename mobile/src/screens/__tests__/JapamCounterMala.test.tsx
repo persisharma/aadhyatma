@@ -410,3 +410,29 @@ describe('JapamCounter turning mala (design.md §35)', () => {
   });
 
 });
+
+test('opening full screen while the saved Infinity style loads preserves the bead count', async () => {
+  let finishStyleRead!: (raw: string) => void;
+  const slowStyle = new Promise<string>((resolve) => { finishStyleRead = resolve; });
+  mockGetItem.mockImplementation((key) => key === '@vedansh/japam-style'
+    ? slowStyle : Promise.resolve(null));
+  const tree = await renderJapam('om-namah-shivaya', 'en');
+  const enter = () => byLabel(tree, 'Full screen');
+  // Exercise only actions a user can perform on an enabled press target.
+  if (!enter().props.disabled) {
+    await act(async () => { enter().props.onPress(); });
+    const full = byLabel(tree, 'Exit full screen');
+    expect(full).toBeDefined();
+    const target = tree.root.findAll(n => n.props.testID === 'japam-full-mala' && typeof n.props.onPress === 'function')[0];
+    if (target && !target.props.disabled) await act(async () => { target.props.onPress(); });
+  }
+  await act(async () => { finishStyleRead('"infinity"'); });
+  expect(beadLabel(tree)).toContain('0 of 108');
+  await act(async () => { enter().props.onPress(); });
+  const infinity = tree.root.findAll(n => n.props.testID === 'japam-full-infinity' && typeof n.props.onPress === 'function')[0];
+  expect(infinity.props.accessibilityLabel).toContain('Tap to start');
+  await act(async () => { infinity.props.onPress(); });
+  expect(infinity.props.accessibilityLabel).toContain('Tap to pause');
+  await act(async () => { byLabel(tree, 'Exit full screen').props.onPress(); });
+  expect(beadLabel(tree)).toContain('0 of 108');
+});
