@@ -40,14 +40,14 @@ export default function PrathaScreen({ route, navigation }: Props) {
   const masa = chosen?.masa ?? route.params?.masa ?? panchang?.lunarMonth.index;
   const adhik = chosen?.isAdhik ?? route.params?.isAdhik ?? panchang?.lunarMonth.isAdhik ?? false;
   const ready = hasPratha();
-  const all = ready ? getAllPratha() : [];
+  const all = useMemo(() => ready ? getAllPratha() : [], [ready]);
   const entries = useMemo(() => {
     if (!ready) return [];
     if (query.trim()) return all.filter(entry => matchesPratha(entry, query));
     if (tab === 'current') return masa && hasPrathaForMasa(masa, adhik) ? getPrathaForMasa(masa, adhik) : [];
     if (tab === 'all') return all;
     return all.filter(entry => tab === 'nitya' ? entry.axis === 'nitya' || entry.axis === 'bodh' : entry.axis === tab);
-  }, [ready, query, tab, masa, adhik]);
+  }, [ready, all, query, tab, masa, adhik]);
   const availableAxes = AXES.filter(([axis]) => all.some(entry => entry.axis === axis || (axis === 'nitya' && entry.axis === 'bodh')));
   const tabs: readonly (readonly [Tab, string, string])[] = [
     ['all', 'सभी प्रश्न', 'All questions'],

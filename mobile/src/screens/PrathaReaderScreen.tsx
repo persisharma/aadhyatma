@@ -53,7 +53,10 @@ export default function PrathaReaderScreen({ route, navigation }: Props) {
   const jump = useReaderJump({ listRef, setCurrentIndex, readAloud, autoSlide });
   const meaning = meaningToken(lang, typography);
   useEffect(() => { setCurrentIndex(0); listRef.current?.scrollToOffset({ offset: 0, animated: false }); }, [route.params.prathaId]);
-  useEffect(() => { listRef.current?.scrollToOffset({ offset: width * currentIndex, animated: false }); }, [width]);
+  // A width change (rotation, split view) realigns to the page already being read.
+  const indexRef = useRef(currentIndex);
+  indexRef.current = currentIndex;
+  useEffect(() => { listRef.current?.scrollToOffset({ offset: width * indexRef.current, animated: false }); }, [width]);
   const link = (id: string, hi: string, en: string, onPress: () => void) => {
     const label = contentByLang(lang, hi, en);
     return <Pressable key={id} testID={`pratha-link-${id}`} accessibilityRole="button" accessibilityLabel={label}

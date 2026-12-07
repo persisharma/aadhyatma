@@ -50,7 +50,8 @@ appId: com.prashantsharma.vedansh
 - takeScreenshot: "e2e-shots/sanatan-legend-${READING_LANGUAGE}-${READING_SIZE}-${CAPTURE_SUFFIX}"
 
 # Same selected script and size: customs use the shared listing and katha reader anatomy.
-- tapOn: Back
+# The header control carries the selected language's label.
+- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
 - scrollUntilVisible:
     element: { id: sanatan-pratha }
     direction: UP

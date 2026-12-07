@@ -110,6 +110,10 @@ test('reader preserves complete teaching and shares it without internal research
     expect(share.scopes[0].blocks).toEqual(page.bodyHi.map((hi: string, j: number) => ({ kind: 'para', hi, en: page.bodyEn[j] })));
     expect(JSON.stringify(share)).not.toContain(entry.kathas[i].canonHi);
     expect(JSON.stringify(share)).not.toMatch(/referenceUrls|verificationNote|https?:/);
+    // The sheet names an explanation, and hashtags name the feature rather than the question.
+    expect(share.sheetTitle).toEqual(expect.objectContaining({ hi: 'यह परिचय साझा करें', en: 'Share this explanation' }));
+    expect(share.tagNameHi ?? share.sectionNameHi).toBe('ऐसा क्यों?');
+    expect(share.tagNameEn ?? share.sectionNameEn).toBe('Why do we do this?');
   }
   const closing = await render(list.props.renderItem({ item: list.props.data.at(-1), index: list.props.data.length - 1 }));
   expect(text(closing)).toContain(PRATHA_FOOTER.hi);

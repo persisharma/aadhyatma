@@ -70,3 +70,17 @@ links page. Routes mount lazily on both the Home and Panchang stacks
 - 11 of the 19 visible rows link to an existing vrat katha (`anchors.kathaIds`);
   whether each adds enough beyond that katha is an open editorial check.
 - Jest and YAML parsing are not native evidence; see the PR's acceptance report.
+- The contextual card's rows use the listing type scale, not the reading-size scale:
+  with `meaningToken` a three-question month card overflowed the Panchang fold at
+  Kannada Large.
+- `prathaShareable` sets its own `sheetTitle` and no `tagName`, so hashtags name the
+  feature (`#WhyDoWeDoThis`, `#ऐसाक्यों`). A whole question as the tag came out as
+  `#WhyDoesYamaSLamp…` because `latinTag` splits on the apostrophe.
+- Maestro: the reader's Back control is labelled in the selected language
+  (`Back|वापस|પાછા|ಹಿಂದೆ`), and a `lang-toggle-*` tap sent while the Sanatan hub is
+  still sliding in is dropped — wait for `sanatan-search`, then tap with
+  `retryTapIfNoChange`.
+- Kannada: the derived cluster `ಕ್ಯೋಂ` (from `क्यों`) breaks in some title-face strings
+  on iOS — a tofu box and displaced marks — while the same code points render in
+  others. It is app-wide (the Sanatan hub scope line shows it with `ಚಿತ್ರೋಂ`) and
+  unresolved; it is most visible here because most questions end in `क्यों`.

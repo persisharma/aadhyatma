@@ -24,7 +24,7 @@ function Questions({ title, entries, onOpen, more }: { title: string; entries: r
   const row = (key: string, testID: string, label: string, onPress: () => void) => (
     <Pressable key={key} testID={testID} accessibilityRole="button" accessibilityLabel={label} onPress={onPress}
       style={({ pressed }) => [styles.row, { borderColor: colors.divider }, pressed && { opacity: 0.7 }]}>
-      <Text style={{ ...meaningToken(lang, typography), color: colors.saffronDeep, flex: 1, minWidth: 0 }}>{label}</Text>
+      <Text style={{ ...(latin ? typography.listingTitleLatin : typography.listingTitle), fontFamily: meaningToken(lang, typography).fontFamily, color: colors.saffronDeep, flex: 1, minWidth: 0 }}>{label}</Text>
       <AppIcon name="next" size={18} color={colors.saffronDeep} />
     </Pressable>
   );

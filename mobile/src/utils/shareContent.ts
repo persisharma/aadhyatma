@@ -37,8 +37,9 @@ export function prathaShareable(entry: PrathaEntry, pageIndex: number): Shareabl
   const page = pages[Math.max(0, Math.min(pages.length - 1, pageIndex))];
   return {
     kind: 'prose', sourceId: `pratha-${entry.id}`, background: null,
+    // No tag name: hashtags name the feature. A whole question makes a tag nobody searches.
     sectionNameHi: 'ऐसा क्यों?', sectionNameEn: 'Why do we do this?',
-    tagNameHi: entry.questionHi, tagNameEn: entry.questionEn,
+    sheetTitle: { hi: 'यह परिचय साझा करें', en: 'Share this explanation', gu: 'આ પરિચય શેર કરો', kn: 'ಈ ಪರಿಚಯವನ್ನು ಹಂಚಿಕೊಳ್ಳಿ' },
     scopes: [{
       id: page.id, labelHi: 'यह पृष्ठ', labelEn: 'This page',
       headerHi: entry.questionHi, headerEn: entry.questionEn,

@@ -1907,5 +1907,8 @@ cards require three matching entries.
   `screens/__tests__/PrathaExperience.test.tsx`,
   `navigation/__tests__/prathaBackNavigation.test.ts`, the customs cases in
   `screens/__tests__/SanatanParichay.test.tsx`, `.maestro/pratha-smoke.yaml` and the
-  Sanatan four-script × two-size native matrix. Renderer evidence does not establish
-  native layout, exported-image correctness or Android ANR acceptance.
+  Sanatan four-script × two-size native matrix, whose evidence collector
+  (`scripts/collect-sanatan-matrix-screenshots.cjs`) requires the `customs-` and
+  `customs-story-` captures for every script and size. Flows tap Back by the
+  selected language's label (`Back|वापस|પાછા|ಹಿಂದೆ`). Renderer evidence does not
+  establish native layout, exported-image correctness or Android ANR acceptance.

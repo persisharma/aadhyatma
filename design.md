@@ -4744,7 +4744,9 @@ question and practice text: no ellipsis, thumbnail or research badge. The header
 scrolls with the list. Empty states are one `Copy` line.
 
 **Reader (`PrathaReaderScreen`).** The vrat katha shell (§33): header **ऐसा क्यों?**
-with the shared `ReaderPageCounter` (page names in the picker, §94) and `ShareButton`;
+with the shared `ReaderPageCounter` (page names in the picker, §94) and `ShareButton`
+(§39 sheet titled **यह परिचय साझा करें / Share this explanation**; hashtags name the
+feature, never the whole question);
 `ReadingProgressBar`; `ReaderControlRow` (स्वतः left, language centre, सुनें right);
 a horizontal pager of `KathaSectionPage`s with the pill **परिचय · n/N**; the dots rail
 beneath. Pages: practice (titled with the question) → each complete story → भाव →
@@ -4758,7 +4760,9 @@ pages.
 
 **Contextual cards (`PrathaCards`).** One `ListingCardFrame` (catalog tone, 16pt
 padding): a listing-title heading, then up to three question rows (48pt, hairline
-dividers, chevron). On Observance Detail — **यह क्यों? / Why this custom?** — it sits
+dividers, chevron). Row text uses `listingTitle` / `listingTitleLatin` in the
+meaning face and `saffronDeep` — the listing scale, not the reading-size scale, so
+the card keeps its height at Large like the hub rows. On Observance Detail — **यह क्यों? / Why this custom?** — it sits
 between the story card and How to observe (§33). On the Panchang calendar tab —
 **इस मास की प्रथाएँ · <month>** — it sits beneath the sky, with a last row
 **इस मास के सभी प्रश्न** that opens the customs hub on that month. Both are absent when
