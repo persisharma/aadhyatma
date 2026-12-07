@@ -10,6 +10,7 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 RELEASE_ID="$(date -u +%Y%m%d%H%M%S)"
 REMOTE_RELEASE="/opt/vedansh-metrics/releases/${RELEASE_ID}"
 SSH=(ssh -i "$SSH_KEY" -o BatchMode=yes "$SSH_TARGET")
+PREVIOUS_RELEASE="$("${SSH[@]}" "readlink -f /opt/vedansh-metrics/current 2>/dev/null || true")"
 
 "${SSH[@]}" "sudo mkdir -p /opt/vedansh-metrics/releases && sudo chown ubuntu:ubuntu /opt/vedansh-metrics/releases && mkdir -p '${REMOTE_RELEASE}'"
 COPYFILE_DISABLE=1 tar -C "$REPO_ROOT" \
@@ -32,8 +33,15 @@ for _attempt in {1..30}; do
 done
 if [[ "$LOCAL_STATUS" != "405" ]]; then
   echo "Unexpected localhost heartbeat GET status: HTTP ${LOCAL_STATUS}" >&2
+  if [[ -n "$PREVIOUS_RELEASE" ]]; then
+    "${SSH[@]}" "sudo ln -sfn '${PREVIOUS_RELEASE}' /opt/vedansh-metrics/current && sudo systemctl restart vedansh-metrics"
+  fi
   exit 1
 fi
 
+# Validate before replacing the live Caddyfile. If reload fails, restore the
+# previous file so unrelated Maxify traffic is never left on a broken config.
+"${SSH[@]}" "sudo cp '${REMOTE_RELEASE}/backend/deploy/oracle/Caddyfile' /tmp/vedansh-Caddyfile && sudo caddy validate --config /tmp/vedansh-Caddyfile --adapter caddyfile && sudo cp /etc/caddy/Caddyfile /etc/caddy/Caddyfile.pre-vedansh-deploy && sudo cp /tmp/vedansh-Caddyfile /etc/caddy/Caddyfile && (sudo systemctl reload caddy || { sudo cp /etc/caddy/Caddyfile.pre-vedansh-deploy /etc/caddy/Caddyfile; sudo systemctl reload caddy; exit 1; })"
+
 echo "Release ${RELEASE_ID} is running on localhost:3101 (HTTP ${LOCAL_STATUS})."
-echo "Validate and install deploy/oracle/Caddyfile to route the two paths."
+echo "Caddy is routing the Vedansh mobile API paths to this release."

@@ -5,7 +5,7 @@ name: Backend deploy
 # new as the clients calling it. Runs the test + compat gate first; deploy only
 # if green.
 #
-# Required repo secrets:
+# Required repo secrets (configured 2026-12-07; values stay in GitHub only):
 #   ORACLE_SSH_KEY     private key for the VM (ubuntu user) — never commit it
 #   ORACLE_SSH_TARGET  e.g. ubuntu@<vm-public-ip>
 #   ORACLE_SSH_HOST    the VM host/ip (for known_hosts)
@@ -68,9 +68,18 @@ jobs:
         run: bash backend/deploy/oracle/deploy-existing-vm.sh
       - name: Public health check
         run: |
-          code=$(curl -s -o /dev/null -w '%{http_code}' https://api.incardible.in/api/mobile/heartbeat || true)
-          echo "GET /api/mobile/heartbeat -> $code (expect 405: route live, GET not allowed)"
-          [ "$code" = "405" ] || { echo "Health check failed"; exit 1; }
+          for path in heartbeat events; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://api.incardible.in/api/mobile/$path" || true)
+            echo "api.incardible.in GET /api/mobile/$path -> $code (expect 405)"
+            [ "$code" = "405" ] || { echo "Health check failed"; exit 1; }
+          done
+          if getent ahostsv4 api.vedansh.app >/dev/null 2>&1; then
+            code=$(curl -s -o /dev/null -w '%{http_code}' https://api.vedansh.app/api/mobile/heartbeat || true)
+            echo "api.vedansh.app GET /api/mobile/heartbeat -> $code (expect 405)"
+            [ "$code" = "405" ] || { echo "Vedansh host health check failed"; exit 1; }
+          else
+            echo "api.vedansh.app DNS is not live yet; dual-host health check skipped"
+          fi
           # NOTE: the deploy script switches the `current` symlink atomically. On a
           # failed health check, roll back by repointing `current` to the previous
           # release dir and `systemctl restart vedansh-metrics` (manual for now).
