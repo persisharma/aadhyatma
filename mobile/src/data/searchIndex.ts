@@ -156,6 +156,7 @@ export type SearchDeityEntry = {
 };
 
 export type SearchVerseEntry = {
+  templeId?: string;
   type: 'verse';
   id: string;
   sourceId: string;
@@ -1007,6 +1008,7 @@ function* pushTheerth(out: SearchVerseEntry[], entry: LibraryEntry) {
         sectionNameHi: entry.nameHi,
         sectionNameEn: entry.nameEn,
         verseIndex: idx,
+        templeId: t.id,
         labelHi: t.nameHi,
         labelEn: t.nameEn,
         linesHi: [t.nameHi, `${t.cityHi}, ${t.stateHi}`],
@@ -1062,6 +1064,7 @@ function pushJapam(out: SearchVerseEntry[], entry: LibraryEntry) {
 }
 
 function makeVerseEntry(p: {
+  templeId?: string;
   sourceId: string;
   sectionNameHi: string;
   sectionNameEn: string;
@@ -1098,6 +1101,7 @@ function makeVerseEntry(p: {
     type: 'verse',
     id,
     sourceId: p.sourceId,
+    ...(p.templeId && { templeId: p.templeId }),
     chapter: p.chapter,
     verseIndex: p.verseIndex,
     labelHi: p.labelHi,

@@ -106,3 +106,32 @@ it.each(['hi', 'en', 'gu', 'kn'] as const)(
   },
   60000
 );
+
+it('opens Somnath itself from each named temple result', async () => {
+  mockIndex = getSearchIndex();
+  const { tree, navigation } = await searchFor('Somnath');
+  try {
+    const rows = tree.root.findAll(node =>
+      typeof node.props.onPress === 'function' &&
+      node.props.accessibilityRole === 'button' &&
+      /^Open .* Somnath$/.test(node.props.accessibilityLabel ?? '')
+    );
+    const byLabel = new Map(rows.map(row => [row.props.accessibilityLabel, row]));
+    expect([...byLabel.keys()].sort()).toEqual([
+      'Open Dvādaśa Jyotirlinga Somnath',
+      'Open Famous Theerths Somnath',
+    ]);
+    for (const row of byLabel.values()) {
+      await act(async () => { row.props.onPress(); });
+      expect(navigation.navigate).toHaveBeenLastCalledWith('TheerthDetail', { templeId: 'somnath' });
+    }
+    await act(async () => { tree.root.findByType(TextInput).props.onChangeText('Jyotirlinga'); });
+    const collection = tree.root.findAllByProps({ accessibilityLabel: 'Open Dvādaśa Jyotirlinga' })
+      .find(node => typeof node.props.onPress === 'function');
+    expect(collection).toBeDefined();
+    await act(async () => { collection!.props.onPress(); });
+    expect(navigation.navigate).toHaveBeenLastCalledWith('TheerthMap', { group: 'jyotirlinga' });
+  } finally {
+    await act(async () => { tree.unmount(); });
+  }
+});
