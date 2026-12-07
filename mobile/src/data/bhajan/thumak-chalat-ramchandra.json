@@ -1,0 +1,132 @@
+{
+  "id": "thumak-chalat-ramchandra",
+  "titleHi": "ठुमक चलत रामचन्द्र",
+  "titleEn": "Thumak Chalat Ramchandra",
+  "subtitleHi": "५ पद · अर्थ सहित",
+  "subtitleEn": "5 stanzas · with meaning",
+  "group": "rama",
+  "attributionHi": "तुलसीदास (परम्परागत)",
+  "attributionEn": "Tulsidas (traditional attribution)",
+  "language": "bra",
+  "source": {
+    "baseText": "Shri Ramayan Mandir explicitly marks the traditional text public domain",
+    "referenceUrls": [
+      "https://shriramayanmandir.org/bhajan/thumak-chalat-ramchandra/",
+      "https://bhajanganga.com/mobile_bhajan/lyrics/id/10/title/thumak-chalat-raam-chandra",
+      "https://www.youtube.com/watch?v=3q9QzkMpTCQ"
+    ],
+    "retrievedOn": "2026-12-05",
+    "notes": "Shri Ramayan Mandir explicitly marks the traditional text public domain; Bhajan Ganga confirms all four stanzas and refrain; published Roman reading in Universal's performance description, with repeats omitted. Traditional attribution; exact Gitavali location not independently established. No recording or additional modern lyrics. Editorial meanings; romanization and dialect spellings require reviewer sign-off."
+  },
+  "counts": {
+    "totalVerses": 5
+  },
+  "verses": [
+    {
+      "id": "thumak-chalat-ramchandra-1",
+      "type": "refrain",
+      "section": "body",
+      "number": 1,
+      "labelHi": "ध्रुवपद",
+      "labelEn": "Refrain",
+      "lines": [
+        "ठुमक चलत रामचंद्र,",
+        "बाजत पैंजनियां"
+      ],
+      "linesEn": [
+        "thumak chalat ramchandra,",
+        "baajat painjaniyaan"
+      ],
+      "meaningHi": "बाल राम ठुमक-ठुमक कर चलते हैं और उनकी पायल बजती है।",
+      "meaningEn": "Little Rama toddles along, his anklets jingling."
+    },
+    {
+      "id": "thumak-chalat-ramchandra-2",
+      "type": "stanza",
+      "section": "body",
+      "number": 2,
+      "labelHi": "पद १",
+      "labelEn": "Stanza 1",
+      "lines": [
+        "किलकि-किलकि उठत धाय,",
+        "गिरत भूमि लटपटाय,",
+        "धाय मात गोद लेत,",
+        "दशरथ की रनियां ।"
+      ],
+      "linesEn": [
+        "kilki-kilki uthat dhai,",
+        "girat bhoomi latapaty",
+        "dhai maat god let,",
+        "dasharath kee raniyaan"
+      ],
+      "meaningHi": "बालक किलकारी भरता, दौड़ता और लड़खड़ाकर गिरता है। दशरथ की रानियाँ दौड़कर उसे गोद में उठा लेती हैं।",
+      "meaningEn": "The child laughs and runs, then stumbles and falls. Dasharatha's queens rush to lift him into their arms."
+    },
+    {
+      "id": "thumak-chalat-ramchandra-3",
+      "type": "stanza",
+      "section": "body",
+      "number": 3,
+      "labelHi": "पद २",
+      "labelEn": "Stanza 2",
+      "lines": [
+        "अंचल रज अंग झारि,",
+        "विविध भांति सो दुलारि,",
+        "तन मन धन वारि-वारि,",
+        "कहत मृदु बचनियां ।"
+      ],
+      "linesEn": [
+        "anchal raj ang jhaari,",
+        "vividh bhaanti so dulaari",
+        "tan man dhan vaari-vaari,",
+        "kahat mridu bachaniyaan"
+      ],
+      "meaningHi": "माताएँ आँचल से धूल झाड़कर उसे दुलारती हैं, सब कुछ न्योछावर करती हैं और मीठे वचन बोलती हैं।",
+      "meaningEn": "The mothers brush dust away with their garments, fondle him, dedicate everything to him and speak gently."
+    },
+    {
+      "id": "thumak-chalat-ramchandra-4",
+      "type": "stanza",
+      "section": "body",
+      "number": 4,
+      "labelHi": "पद ३",
+      "labelEn": "Stanza 3",
+      "lines": [
+        "विद्रुम से अरुण अधर,",
+        "बोलत मुख मधुर-मधुर,",
+        "सुभग नासिका में चारु,",
+        "लटकत लटकनियां ।"
+      ],
+      "linesEn": [
+        "vidrum se arun adhar,",
+        "bolat mukh madhur-madhur",
+        "subhag nasika mein chaaru,",
+        "latakat latakaniyaan"
+      ],
+      "meaningHi": "मूँगे जैसे लाल होंठों से मधुर बोली निकलती है; सुंदर नासिका पर आभूषण झूलता है।",
+      "meaningEn": "Sweet words issue from coral-red lips, and a delicate ornament hangs from his lovely nose."
+    },
+    {
+      "id": "thumak-chalat-ramchandra-5",
+      "type": "stanza",
+      "section": "body",
+      "number": 5,
+      "labelHi": "पद ४",
+      "labelEn": "Stanza 4",
+      "lines": [
+        "तुलसीदास अति आनंद,",
+        "देख के मुखारविंद,",
+        "रघुवर छबि के समान,",
+        "रघुवर छबि बनियां ।"
+      ],
+      "linesEn": [
+        "tulsidas ati anand,",
+        "dekh ke mukhaarvind",
+        "raghuvar chhabi ke samaan",
+        "raghuvar chhabi baniyaan"
+      ],
+      "meaningHi": "तुलसीदास प्रभु का कमल जैसा मुख देखकर आनंदित हैं। राम की छवि की बराबरी केवल राम की अपनी छवि कर सकती है।",
+      "meaningEn": "Tulsidas rejoices at the lotus-like face of Rama; only Rama's own beauty can compare with it."
+    }
+  ]
+}

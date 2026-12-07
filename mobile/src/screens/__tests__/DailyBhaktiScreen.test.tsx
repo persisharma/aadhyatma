@@ -1,3 +1,5 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { BookmarksProvider } from '@/contexts/BookmarksContext';
 import React, * as mockReact from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
 import { Text, View as mockView } from 'react-native';
@@ -68,7 +70,8 @@ test('Bhakti uses the same deity artwork, framed meaning and footer as export', 
   const art = devotionalArtForVerse(verse);
   expect(tree!.root.findByType(DevotionalHero).props.art).toBe(art);
   expect(tree!.root.findByType(DevotionalFooter).props.art).toBe(art);
-  expect(tree!.root.findByType(DevotionalVerseBody).props.meaning).toBe(verse.meaningHi);
+  const expectedMeaning = verse.meaningHi.replace('(टिप्पणी प0 1.2) ', '').replace('(टिप्पणी प0 1.3) ', '');
+  expect(tree!.root.findByType(DevotionalVerseBody).props.meaning).toBe(expectedMeaning);
   expect(tree!.root.findByType(DevotionalVerseBody).props.verse).toBe(verse.textHi.map(l => l.replace(/।।1\.1।।$/, '।।')).join('\n'));
   expect(tree!.root.findByType(DevotionalVerseBody).props.verseRows).toEqual(verse.textHi.map(l => l.trim().replace(/।।1\.1।।$/, '।।')));
   expect(tree!.root.findByType(DevotionalVerseBody).props.verseStyle).toMatchObject({ fontSize: 23, lineHeight: 36 });
@@ -163,4 +166,21 @@ test('citation routes use exact chapterless and sparse identities and fail close
   expect(dailySourceTarget({ sourceId: 'unknown', verseIndex: 0 })).toBeNull();
   expect(dailySourceTarget({ sourceId: 'bhagavad-gita', verseIndex: 46 })).toBeNull();
   expect(dailySourceTarget({ sourceId: 'lingashtakam', verseIndex: 90 })).toBeNull();
+});
+
+test.each(['{}', '[]'])('Daily Bhakti heart uses the validated bookmark store (%s)', async raw => {
+  const key = '@vedansh/bookmarks';
+  await AsyncStorage.setItem(key, raw);
+  let tree!: TestRenderer.ReactTestRenderer;
+  await act(async () => { tree = TestRenderer.create(<BookmarksProvider><GitaLanguageProvider initialLang="en"><ShareProvider>
+    <DailyBhaktiScreen /></ShareProvider></GitaLanguageProvider></BookmarksProvider>); });
+  const heart = (label: string) => tree.root.findAll(n => n.props.accessibilityLabel === label && typeof n.props.onPress === 'function')[0];
+  try {
+    await act(async () => heart('Add bookmark').props.onPress());
+    if (raw === '[]') {
+      expect(JSON.parse((await AsyncStorage.getItem(key))!)).toHaveLength(1);
+      await act(async () => heart('Remove bookmark').props.onPress());
+    }
+    expect(await AsyncStorage.getItem(key)).toBe(raw);
+  } finally { act(() => tree.unmount()); }
 });

@@ -6,7 +6,8 @@ import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
 import { ensureBackgroundAudioMode } from '@/audio/audioSession';
 import { claimPlayback, registerStopper } from '@/audio/playbackArbiter';
-import { getJapamAudioRepetitions, getJapamAudioSource } from '@assets/japam-audio';
+import { getJapamAudioRepetitions, getJapamAudioRemote, getJapamAudioSource } from '@assets/japam-audio';
+import { cachedAssetUri, cachedFileUri, type CachedAssetRequest } from '@/utils/assetCache';
 import {
   advanceBeadProgress,
   INITIAL_BEAD_PROGRESS,
@@ -58,51 +59,74 @@ const BEAD_TICK_MS = 250;
 // manual play/pause cancels the cap so a real chanting session isn't cut off.
 const ALARM_AUTO_STOP_MS = 30_000;
 
-export default function JapamAudioPlayer({
-  mantraId,
-  lang,
-  onIteration,
-  autoPlay,
-  onPlayingChange,
-  rate,
-  onRateChange,
-  onRecitationDurationChange,
-  showSilentTempo,
-  stopToken,
-  layout = 'row',
-}: Props) {
+export default function JapamAudioPlayer(props: Props) {
+  const { mantraId, lang, rate, onRateChange, showSilentTempo, layout = 'row' } = props;
   const { colors, typography, radii } = useTheme();
-  const source = useMemo(() => getJapamAudioSource(mantraId), [mantraId]);
+  const bundled = useMemo(() => getJapamAudioSource(mantraId), [mantraId]);
+  const remote = useMemo(() => getJapamAudioRemote(mantraId), [mantraId]);
 
-  if (source == null) {
-    return <UnavailableNotice key={mantraId} lang={lang} rate={rate} layout={layout}
-      onRateChange={showSilentTempo ? onRateChange : undefined} />;
+  if (bundled != null) {
+    return (
+      <ActiveAudioPlayer key={mantraId} source={bundled} {...props} layout={layout}
+        colors={colors} typography={typography} radii={radii} />
+    );
   }
 
+  if (remote != null) {
+    return (
+      <RemoteJapamAudioPlayer key={mantraId} request={remote} {...props} layout={layout}
+        colors={colors} typography={typography} radii={radii} />
+    );
+  }
+
+  return <UnavailableNotice key={mantraId} lang={lang} rate={rate} layout={layout}
+    onRateChange={showSilentTempo ? onRateChange : undefined} />;
+}
+
+type ThemedProps = Props & {
+  colors: ReturnType<typeof useTheme>['colors'];
+  typography: ReturnType<typeof useTheme>['typography'];
+  radii: ReturnType<typeof useTheme>['radii'];
+};
+
+/**
+ * A CDN-served loop: download the file once (then it is local and offline),
+ * and only then mount the player. Until the local uri is ready a dimmed,
+ * disabled control shows — the same shell as the unavailable notice. A failed
+ * download (offline, never cached) falls back to the unavailable notice; the
+ * next mount retries.
+ */
+function RemoteJapamAudioPlayer({ request, ...rest }: ThemedProps & { request: CachedAssetRequest }) {
+  const { lang, rate, onRateChange, showSilentTempo, layout = 'row' } = rest;
+  const [uri, setUri] = useState<string | null>(() => cachedFileUri(request));
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    if (uri) return; // already in the cache
+
+    let cancelled = false;
+    cachedAssetUri(request)
+      .then((u) => { if (!cancelled) setUri(u); })
+      .catch(() => { if (!cancelled) setFailed(true); });
+    return () => { cancelled = true; };
+  }, [request, uri]);
+
+  if (uri) {
+    return <ActiveAudioPlayer source={{ uri }} {...rest} layout={layout} />;
+  }
   return (
-    <ActiveAudioPlayer
-      key={mantraId}
-      source={source}
-      mantraId={mantraId}
+    <UnavailableNotice
       lang={lang}
-      onIteration={onIteration}
-      autoPlay={autoPlay}
-      onPlayingChange={onPlayingChange}
       rate={rate}
-      onRateChange={onRateChange}
-      onRecitationDurationChange={onRecitationDurationChange}
-      showSilentTempo={showSilentTempo}
-      stopToken={stopToken}
       layout={layout}
-      colors={colors}
-      typography={typography}
-      radii={radii}
+      onRateChange={showSilentTempo ? onRateChange : undefined}
+      variant={failed ? 'unavailable' : 'loading'}
     />
   );
 }
 
 type ActivePlayerProps = Props & {
-  source: number;
+  /** Bundled asset handle, or a `{ uri }` for a downloaded CDN loop. */
+  source: number | { uri: string };
   colors: ReturnType<typeof useTheme>['colors'];
   typography: ReturnType<typeof useTheme>['typography'];
   radii: ReturnType<typeof useTheme>['radii'];
@@ -427,14 +451,22 @@ function ActiveAudioPlayer({
   );
 }
 
-function UnavailableNotice({ lang, rate = 1, onRateChange, layout = 'row' }: Pick<Props, 'lang' | 'rate' | 'onRateChange' | 'layout'>) {
+function UnavailableNotice({ lang, rate = 1, onRateChange, layout = 'row', variant = 'unavailable' }: Pick<Props, 'lang' | 'rate' | 'onRateChange' | 'layout'> & { variant?: 'unavailable' | 'loading' }) {
   const { colors, typography } = useTheme();
-  const text = pick(lang, {
-    hi: 'इस मंत्र की ध्वनि उपलब्ध नहीं है',
-    en: 'Audio not available',
-    gu: 'આ મંત્રનો ધ્વનિ ઉપલબ્ધ નથી',
-    kn: 'ಈ ಮಂತ್ರದ ಧ್ವನಿ ಲಭ್ಯವಿಲ್ಲ',
-  });
+  const text = variant === 'loading'
+    ? pick(lang, {
+        hi: 'ध्वनि तैयार हो रही है…',
+        en: 'Preparing audio…',
+        gu: 'ધ્વનિ તૈયાર થઈ રહી છે…',
+        kn: 'ಧ್ವನಿ ಸಿದ್ಧವಾಗುತ್ತಿದೆ…',
+      })
+    : pick(lang, {
+        hi: 'इस मंत्र की ध्वनि उपलब्ध नहीं है',
+        en: 'Audio not available',
+        gu: 'આ મંત્રનો ધ્વનિ ઉપલબ્ધ નથી',
+        kn: 'ಈ ಮಂತ್ರದ ಧ್ವನಿ ಲಭ್ಯವಿಲ್ಲ',
+      });
+  const a11yLabel = variant === 'loading' ? 'Preparing audio' : 'Audio not available';
   const noticeFont =
     lang === 'gu'
       ? fontFamilies.gujarati
@@ -451,7 +483,7 @@ function UnavailableNotice({ lang, rate = 1, onRateChange, layout = 'row' }: Pic
           testID="japam-play"
           accessible
           accessibilityRole="button"
-          accessibilityLabel="Audio not available"
+          accessibilityLabel={a11yLabel}
           accessibilityState={{ disabled: true }}
           style={[styles.railBtn, { backgroundColor: colors.parchmentSoft, borderColor: colors.divider, opacity: 0.45 }]}
         >

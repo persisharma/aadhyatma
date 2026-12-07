@@ -2,6 +2,7 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
+import type { Lang } from '@/data/gita/language';
 import { StepperColumn } from './StepperColumn';
 
 type Props = {
@@ -11,6 +12,14 @@ type Props = {
   onChange: (next: string) => void;
   /** Accessibility label for the whole control (e.g. "Groom birth time"). */
   label?: string;
+  lang?: Lang;
+};
+
+const labels = {
+  en: { hour: 'Hour', minute: 'Minute', up: (s: string) => `Increase ${s}`, down: (s: string) => `Decrease ${s}` },
+  hi: { hour: 'घंटा', minute: 'मिनट', up: (s: string) => `${s} बढ़ाएँ`, down: (s: string) => `${s} घटाएँ` },
+  gu: { hour: 'કલાક', minute: 'મિનિટ', up: (s: string) => `${s} વધારો`, down: (s: string) => `${s} ઘટાડો` },
+  kn: { hour: 'ಗಂಟೆ', minute: 'ನಿಮಿಷ', up: (s: string) => `${s} ಹೆಚ್ಚಿಸಿ`, down: (s: string) => `${s} ಕಡಿಮೆ ಮಾಡಿ` },
 };
 
 const DAY_MINUTES = 24 * 60;
@@ -35,8 +44,9 @@ function formatMinutes(minuteOfDay: number): string {
  * HR/MIN step the underlying minute-of-day (so the hour column crosses
  * midnight the way a clock does). Emits 24-hour `HH:mm`.
  */
-export default function ClockTimePicker({ value, onChange, label }: Props) {
+export default function ClockTimePicker({ value, onChange, label, lang = 'en' }: Props) {
   const { colors, radii } = useTheme();
+  const strings = labels[lang];
   const total = parseMinutes(value);
   const hour24 = Math.floor(total / 60);
   const minute = total % 60;
@@ -57,7 +67,9 @@ export default function ClockTimePicker({ value, onChange, label }: Props) {
       ]}
     >
       <StepperColumn
-        label="Hour"
+        label={strings.hour}
+        increaseLabel={strings.up(strings.hour)}
+        decreaseLabel={strings.down(strings.hour)}
         valueText={String(hour24).padStart(2, '0')}
         onUp={() => bumpHour(1)}
         onDown={() => bumpHour(-1)}
@@ -66,7 +78,9 @@ export default function ClockTimePicker({ value, onChange, label }: Props) {
       />
       <Text style={[styles.colon, { color: colors.inkMuted }]}>:</Text>
       <StepperColumn
-        label="Minute"
+        label={strings.minute}
+        increaseLabel={strings.up(strings.minute)}
+        decreaseLabel={strings.down(strings.minute)}
         valueText={String(minute).padStart(2, '0')}
         onUp={() => bumpMinute(1)}
         onDown={() => bumpMinute(-1)}

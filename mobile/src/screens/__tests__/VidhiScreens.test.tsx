@@ -539,3 +539,31 @@ test.each([false, true])('Satyanarayan aarti handoff selects dedicated reader (H
   if (home) expect(mockNavigation.navigate).toHaveBeenCalledWith('AartiReader', { aartiIndex: 22 });
   else expect(mockNavigation.navigate).toHaveBeenCalledWith('HomeTab', { screen: 'AartiReader', params: { aartiIndex: 22 } });
 });
+
+test('rapid preparation checks survive Start Puja, Back and detail re-entry', async () => {
+  const params = { vidhiId: satyanarayanPuja.id, dateMs: new Date(2031, 0, 5).getTime() };
+  const openDetail = () => render(<VidhiDetailScreen navigation={nav} route={{
+    key: 'preparation', name: 'VidhiDetail', params,
+  } as never} />);
+  const detail = openDetail();
+  await settle();
+  const rows = satyanarayanPuja.samagri.slice(0, 2).map(item => `vidhi-samagri-${item.itemEn}`);
+  act(() => {
+    for (const testID of rows) detail.root.findByProps({ testID }).props.onPress();
+    detail.root.findByProps({ testID: 'vidhi-mode-steps' }).props.onPress();
+  });
+  act(() => detail.root.findByProps({ testID: 'vidhi-begin' }).props.onPress());
+  const [name, conductParams] = mockNavigation.navigate.mock.calls[mockNavigation.navigate.mock.calls.length - 1];
+  expect(name).toBe('VidhiConduct');
+  const conduct = render(<VidhiConductScreen navigation={nav} route={{
+    key: 'conduct', name, params: conductParams,
+  } as never} />);
+  act(() => conduct.root.find(node => typeof node.props.onBack === 'function').props.onBack());
+  expect(mockNavigation.goBack).toHaveBeenCalled();
+  const reopened = openDetail();
+  await settle();
+  for (const testID of rows) {
+    expect(reopened.root.findByProps({ testID }).props.accessibilityState.checked).toBe(true);
+  }
+  expect(conductStepFor(await loadVidhiState(), params.vidhiId, vidhiDateKey(new Date()))).toBe(0);
+});

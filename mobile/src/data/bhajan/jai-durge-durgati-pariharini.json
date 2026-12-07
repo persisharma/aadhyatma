@@ -1,0 +1,116 @@
+{
+  "id": "jai-durge-durgati-pariharini",
+  "titleHi": "जय दुर्गे दुर्गति परिहारिणी",
+  "titleEn": "Jai Durge Durgati Pariharini",
+  "subtitleHi": "५ पद · अर्थ सहित",
+  "subtitleEn": "5 stanzas · with meaning",
+  "group": "durga",
+  "attributionHi": "ब्रह्मानंद (परम्परागत)",
+  "attributionEn": "Brahmanand (traditional attribution)",
+  "language": "hi",
+  "source": {
+    "baseText": "Dharmasthan Hindi and Roman text",
+    "referenceUrls": [
+      "https://dharmasthan.in/videos/jai-durge-durgati-pariharini",
+      "https://hymns.rkmireland.org/hymns/jaya-durge-durgati-pariharini",
+      "https://gurumaa.com/read/bhajan-lyrics/brahmanand/jai-durge-durgati-pariharini"
+    ],
+    "retrievedOn": "2026-12-05",
+    "notes": "Dharmasthan Hindi and Roman text; Ramakrishna Vedanta Centre Dublin hymn book and Gurumaa's Brahmanand collection confirm five couplets. Use Dharmasthan Shumbha reading (Gurumaa has Shambhu); refrain not duplicated after each stanza. Treated as the planned devotional stuti, not a second copy of a shipped aarti. Traditional attribution. Editorial meanings; reviewer sign-off pending."
+  },
+  "counts": {
+    "totalVerses": 5
+  },
+  "verses": [
+    {
+      "id": "jai-durge-durgati-pariharini-1",
+      "type": "refrain",
+      "section": "body",
+      "number": 1,
+      "labelHi": "ध्रुवपद",
+      "labelEn": "Refrain",
+      "lines": [
+        "जय दुर्गे दुर्गति परिहारिणी",
+        "शुंभ विदारिणी, माता भवानी॥"
+      ],
+      "linesEn": [
+        "jaya durge durgati parihāriṇī",
+        "śuṃbha vidāriṇī, mātā bhavānī"
+      ],
+      "meaningHi": "हे दुर्गा, दुर्गति दूर करने वाली और शुंभ का संहार करने वाली माता भवानी, आपकी जय हो।",
+      "meaningEn": "Glory to Mother Bhavani, Durga, remover of suffering and vanquisher of Shumbha."
+    },
+    {
+      "id": "jai-durge-durgati-pariharini-2",
+      "type": "stanza",
+      "section": "body",
+      "number": 2,
+      "labelHi": "पद १",
+      "labelEn": "Stanza 1",
+      "lines": [
+        "आदि शक्ति परब्रह्म स्वरूपिणी",
+        "जग जननी चहूँ वेद बखानी॥"
+      ],
+      "linesEn": [
+        "ādi śakti parabrahma svarūpiṇī",
+        "jaga jananī cahū~ veda bakhānī"
+      ],
+      "meaningHi": "आप आदि शक्ति, परब्रह्म का स्वरूप और जगत की जननी हैं। चारों वेद आपकी महिमा कहते हैं।",
+      "meaningEn": "You are primordial power, the form of the Supreme Brahman and Mother of the world, praised by the four Vedas."
+    },
+    {
+      "id": "jai-durge-durgati-pariharini-3",
+      "type": "stanza",
+      "section": "body",
+      "number": 3,
+      "labelHi": "पद २",
+      "labelEn": "Stanza 2",
+      "lines": [
+        "ब्रह्मा शिव हरि अर्चन कीन्हो",
+        "ध्यान धरत सुर नर मुनि ज्ञानी॥"
+      ],
+      "linesEn": [
+        "brahmā śiva hari arcana kīnho",
+        "dhyāna dharata sura nara muni jñānī"
+      ],
+      "meaningHi": "ब्रह्मा, शिव और हरि आपकी पूजा करते हैं। देवता, मनुष्य और ज्ञानी मुनि आपका ध्यान करते हैं।",
+      "meaningEn": "Brahma, Shiva and Hari worship you; gods, humans and wise sages meditate upon you."
+    },
+    {
+      "id": "jai-durge-durgati-pariharini-4",
+      "type": "stanza",
+      "section": "body",
+      "number": 4,
+      "labelHi": "पद ३",
+      "labelEn": "Stanza 3",
+      "lines": [
+        "अष्ट भुजा कर खड्ग बिराजे",
+        "सिंह सवार सकल वरदानी॥"
+      ],
+      "linesEn": [
+        "aṣṭa bhujā kara khaḍga birāje",
+        "siṃha savāra sakala varadānī"
+      ],
+      "meaningHi": "आठ भुजाओं में खड्ग धारण करने वाली, सिंह पर विराजमान माता सभी को वर देती हैं।",
+      "meaningEn": "Eight-armed, bearing a sword and riding a lion, you grant blessings to all."
+    },
+    {
+      "id": "jai-durge-durgati-pariharini-5",
+      "type": "stanza",
+      "section": "body",
+      "number": 5,
+      "labelHi": "पद ४",
+      "labelEn": "Stanza 4",
+      "lines": [
+        "ब्रह्मानंद चरण मे आयो",
+        "भव भय नाश करो महारानी॥"
+      ],
+      "linesEn": [
+        "brahmānaṃda caraṇa me āyo",
+        "bhava bhaya nāśa karo mahārānī"
+      ],
+      "meaningHi": "ब्रह्मानंद आपके चरणों में आया है। हे महारानी, संसार का भय नष्ट कीजिए।",
+      "meaningEn": "Brahmanand comes to your feet; O great Queen, dispel the fear of worldly existence."
+    }
+  ]
+}

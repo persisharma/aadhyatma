@@ -1,3 +1,6 @@
+import RoutineStorageBoundary from '@/components/RoutineStorageBoundary';
+import { confirmRoutineRemoval } from '@/components/confirmRoutineRemoval';
+import { findPractice, itemRunsOn, type RoutineItem } from '@/data/routine/types';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useIsFocused } from '@react-navigation/native';
@@ -34,7 +37,7 @@ const CHIP_FONT_CAP = 1.25;
 export default function RoutineAddItemsScreen({ navigation, route }: Props) {
   const { colors, typography, spacing, radii } = useTheme();
   const { lang } = useGitaLanguage();
-  const { routines, addItem, removeItem } = useRoutines();
+  const { listStatus, routines, togglePractice } = useRoutines();
 
   const routine = routines.find((r) => r.id === route.params.routineId);
   const isWeekday = routine?.mode === 'weekday';
@@ -56,31 +59,21 @@ export default function RoutineAddItemsScreen({ navigation, route }: Props) {
   // component during render" and popped an extra screen, stranding the user on the
   // empty Today screen. The focus + effect guard makes delete a single clean pop.
   useEffect(() => {
-    if (isFocused && !routine) {
+    if (isFocused && listStatus === 'ready' && !routine) {
       navigation.goBack();
     }
-  }, [isFocused, routine, navigation]);
+  }, [isFocused, listStatus, routine, navigation]);
 
   if (!routine) {
-    return null;
+    return <RoutineShell titleHi="साधना" titleEn="Routine" onBack={() => navigation.goBack()}>
+      <RoutineStorageBoundary>{null}</RoutineStorageBoundary>
+    </RoutineShell>;
   }
 
-  const findItem = (sourceId: string) => routine.items.find((i) => i.sourceId === sourceId);
-
-  const toggle = (entry: LibraryEntry) => {
-    const existing = findItem(entry.id);
-    if (existing) {
-      removeItem(routine.id, existing.id);
-      return;
-    }
-    const isJapam = entry.category === 'japam';
-    addItem(routine.id, {
-      kind: isJapam ? 'japam' : 'section',
-      sourceId: entry.id,
-      ...(isJapam ? { targetRounds: 1 } : {}),
-      ...(isWeekday ? { weekdays: [day] } : {}),
-    });
-  };
+  const practiceFor = (entry: LibraryEntry): Omit<RoutineItem, 'id'> => ({
+    sourceId: entry.id,
+    ...(entry.category === 'japam' ? { kind: 'japam', targetRounds: 1 } : { kind: 'section' }),
+  });
 
   // Suggested (deity-of-day) first when building a weekday routine.
   const ordered = isWeekday
@@ -121,6 +114,9 @@ export default function RoutineAddItemsScreen({ navigation, route }: Props) {
               {WEEKDAY_LABELS.map((w, i) => (
                 <Pressable
                   key={w.short}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: i === day }}
+                  accessibilityLabel={new Intl.DateTimeFormat(lang, { weekday: 'long' }).format(new Date(2023, 0, 1 + i))}
                   onPress={() => setDay(i)}
                   style={{
                     flex: 1,
@@ -200,7 +196,9 @@ export default function RoutineAddItemsScreen({ navigation, route }: Props) {
         </ScrollView>
 
         {ordered.map((entry) => {
-          const added = !!findItem(entry.id);
+          const unit = practiceFor(entry);
+          const item = findPractice(routine, unit);
+          const added = !!item && itemRunsOn(routine, item, day);
           const suggested = isWeekday && entry.deities.includes(suggestedDeity);
           return (
             <View key={entry.id} style={[styles.row, { borderBottomColor: colors.divider }]}>
@@ -230,7 +228,8 @@ export default function RoutineAddItemsScreen({ navigation, route }: Props) {
                 </Text>
               </View>
               <Pressable
-                onPress={() => toggle(entry)}
+                accessibilityState={{ selected: added }}
+                onPress={() => confirmRoutineRemoval(lang, togglePractice(routine.id, unit, day))}
                 hitSlop={10}
                 accessibilityRole="button"
                 accessibilityLabel={`${added ? pick(lang, { hi: 'हटाएँ', en: 'Remove', gu: 'દૂર કરો', kn: 'ತೆಗೆದುಹಾಕಿ' }) : pick(lang, { hi: 'जोड़ें', en: 'Add', gu: 'ઉમેરો', kn: 'ಸೇರಿಸಿ' })} ${contentByLang(lang, entry.nameHi, entry.nameEn)}`}

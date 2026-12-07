@@ -143,9 +143,7 @@ appId: com.prashantsharma.vedansh
 - tapOn: "14 August 1992"
 - tapOn: "Confirm date"
 - waitForAnimationToEnd
-# Birth time via the reminder-style stepper. Tapping the field commits the 06:00
-# default and reveals the stepper; step down 18 minutes to reach 05:42, then
-# tap the field again to collapse the stepper so Generate clears the tab bar.
+# Preview 06:00, step down 18 minutes and explicitly confirm 05:42.
 - tapOn:
     id: "kundali-time-input"
 - waitForAnimationToEnd
@@ -154,7 +152,7 @@ appId: com.prashantsharma.vedansh
     commands:
       - tapOn: "Decrease Minute"
 - tapOn:
-    id: "kundali-time-input"
+    id: "birth-time-confirm"
 - waitForAnimationToEnd
 
 # No city is silently preselected. Pin the golden-fixture city explicitly.

@@ -176,6 +176,26 @@
       "naam": true
     },
     {
+      "id": "jai-jai-ram-sitaram",
+      "nameHi": "जय जय राम सीताराम जप",
+      "nameEn": "Jai Jai Ram Sitaram Japa",
+      "sub": "नाम जप · हर नाम एक मनका",
+      "subEn": "Naam japa · one bead per name",
+      "thumb": "ज",
+      "deities": [
+        "rama"
+      ],
+      "naam": true,
+      "lines": [
+        "जय जय राम सीताराम"
+      ],
+      "linesEn": [
+        "Jai Jai Ram Sitaram"
+      ],
+      "meaningHi": "श्री राम और श्री सीता का मधुर जयघोष। नाम जप में हर ‘जय जय राम सीताराम’ पर एक मनका आगे बढ़ता है — 108 नाम, एक माला।",
+      "meaningEn": "The sweet victory-cry of Shri Rama and Shri Sita. In naam japa every ‘Jai Jai Ram Sitaram’ moves one bead — 108 names, one mala."
+    },
+    {
       "id": "saraswati-moola-mantra",
       "nameHi": "सरस्वती मूल मंत्र",
       "nameEn": "Saraswati Moola Mantra",

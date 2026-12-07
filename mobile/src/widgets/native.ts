@@ -4,6 +4,7 @@ import { decodeWidgetPayload, WIDGET_PAYLOAD_KEY, type WidgetPayloadV1 } from '.
 import { widgetCatalogEntry, type WidgetContent } from './catalog';
 
 type WidgetNativeModule = {
+  configuredKinds?(): Promise<string[]>;
   writePayload(payload: string): Promise<void>;
   readPayload?(): Promise<string | null>;
   requestPinWidget?(content: WidgetContent): Promise<boolean>;
@@ -13,6 +14,15 @@ type WidgetNativeModule = {
 function nativeModule(): WidgetNativeModule | null {
   if (Platform.OS === 'ios') return requireOptionalNativeModule<WidgetNativeModule>('VedanshWidgetIos');
   return (NativeModules as Record<string, WidgetNativeModule | undefined>).VedanshWidget ?? null;
+}
+
+export async function readConfiguredWidgets(): Promise<ReadonlySet<WidgetContent> | null> {
+  try {
+    const kinds = await nativeModule()?.configuredKinds?.();
+    if (!Array.isArray(kinds) || !kinds.every(k => typeof k === 'string')) return null;
+    const catalog = ['verse', 'panchang', 'japam'] as const;
+    return new Set(catalog.filter(c => kinds.includes(widgetCatalogEntry(c).iosKind)));
+  } catch { return null; }
 }
 
 export async function readWidgetPayload() {

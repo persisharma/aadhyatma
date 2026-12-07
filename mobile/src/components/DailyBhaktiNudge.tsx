@@ -17,7 +17,7 @@ import { pick } from '@/utils/localize';
 import { scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 import { useNotificationPreferences } from '@/contexts/NotificationPreferencesContext';
 import { readNotificationPermissionState } from '@/notifications/permissionState';
-import { hasWidgetHost, readWidgetPayload } from '@/widgets/native';
+import { hasWidgetHost, readConfiguredWidgets, readWidgetPayload } from '@/widgets/native';
 import {
   WIDGET_TEXT_TOKENS,
   widgetBackgroundName,
@@ -70,8 +70,9 @@ const IOS_WIDGET_NAMES: Record<NudgeWidget, string> = {
  * sheet's widget facsimile.
  */
 export default function DailyBhaktiNudge({
-  previewLines,
+  previewLines, home = false,
 }: {
+  home?: boolean;
   previewLines: readonly string[];
 }) {
   const { colors, typography, spacing, radii } = useTheme();
@@ -83,7 +84,7 @@ export default function DailyBhaktiNudge({
     canAskAgain,
     isLoading,
     setDailyVerseEnabled,
-    enableReminders,
+    meta, verseArmFailed, retryVerseSchedule,
   } = useNotificationPreferences();
   const settingsRequested = useRef(false);
   useEffect(() => {
@@ -91,11 +92,11 @@ export default function DailyBhaktiNudge({
       if (next !== 'active' || !settingsRequested.current) return;
       settingsRequested.current = false;
       void readNotificationPermissionState().then((p) => {
-        if (p.status === 'granted') void enableReminders();
+        if (p.status === 'granted') void setDailyVerseEnabled(true);
       });
     });
     return () => sub.remove();
-  }, [enableReminders]);
+  }, [setDailyVerseEnabled]);
   const [record, setRecord] = useState<NudgeRecord | null>(null);
   const [widgetHost] = useState(hasWidgetHost);
   // Set when the reminder was switched on from this strip, so the widget ask that
@@ -122,16 +123,42 @@ export default function DailyBhaktiNudge({
   }, []);
 
   const reminderOn = prefs.dailyVerseEnabled && permissionStatus === 'granted';
+  const [widgets, setWidgets] = useState<Awaited<ReturnType<typeof readConfiguredWidgets>>>();
+  useEffect(() => {
+    if (!home || !widgetHost) return;
+    let generation = 0;
+    const refresh = () => {
+      const id = ++generation;
+      setWidgets(undefined);
+      void readConfiguredWidgets().then(next => { if (id === generation) setWidgets(next); });
+    };
+    refresh();
+    const sub = AppState.addEventListener('change', s => { if (s === 'active') refresh(); });
+    return () => { generation++; sub.remove(); };
+  }, [home, widgetHost, record]);
+  const widgetRecord = home && widgets && record ? {
+    ...record, widgetAddedAt: widgets.has('verse') ? 1 : null,
+    panchangAddedAt: widgets.has('panchang') ? 1 : null,
+  } : record;
+  // Revocation stamps lastDeclinedAt automatically; only a user dismissal snoozes its recovery action.
+  const reminderDismissedAt = Math.max(
+    record?.reminderDismissedAt ?? 0,
+    meta?.versePermissionRevoked ? 0 : meta?.lastDeclinedAt ?? 0,
+  ) || null;
   const kind = selectNudge({
     ready: !isLoading && record != null,
     dailyVerseEnabled: prefs.dailyVerseEnabled,
     permissionStatus,
     canAskAgain,
     widgetHost,
-    record: record ?? EMPTY_NUDGE_RECORD,
+    record: { ...(widgetRecord ?? EMPTY_NUDGE_RECORD), reminderDismissedAt },
+    optedOut: !!meta?.optedOutAt,
+    recoverRevoked: home && !!meta?.versePermissionRevoked,
+    retryFailedArm: home && verseArmFailed,
     now: Date.now(),
   });
 
+  const offered = kind ? nudgeWidgets(kind).filter(w => !home || !widgets?.has(w)) : [];
   const turnOn = useCallback(async () => {
     if (busy) return;
     setBusy(true);
@@ -159,8 +186,8 @@ export default function DailyBhaktiNudge({
       setSheetOpen(true);
       return;
     }
-    if (!(await startWidgetPinFlow(nudgeWidgets(kind)))) openGallery();
-  }, [kind, openGallery]);
+    if (!(await startWidgetPinFlow(offered))) openGallery();
+  }, [kind, openGallery, offered]);
 
   const finishSheet = useCallback(
     (thenGallery: boolean) => {
@@ -170,7 +197,7 @@ export default function DailyBhaktiNudge({
         persist(
           Object.assign(
             {},
-            ...nudgeWidgets(kind).map((content) =>
+            ...offered.map((content) =>
               widgetAddedPatch(content, at),
             ),
           ),
@@ -178,17 +205,22 @@ export default function DailyBhaktiNudge({
       }
       if (thenGallery) openGallery();
     },
-    [kind, persist, openGallery],
+    [kind, persist, openGallery, offered],
   );
 
   if (
-    !kind ||
+    !kind || (home && (!launch.selectionComplete || launch.taken || launch.record.lastDay === localDay() || (isWidgetNudge(kind) && widgets === undefined))) ||
     ((kind === 'reminder' || kind === 'reminderBlocked') &&
       launch.record.lastDay === localDay())
   )
     return null;
 
   const copy = nudgeCopy(kind, lang, prefs.times);
+  if (kind === 'widget' && offered.length === 1 && offered[0] === 'verse') {
+    copy.title = pick(lang, { hi: 'होम स्क्रीन पर श्लोक', en: 'A verse on your Home Screen', gu: 'હોમ સ્ક્રીન પર શ્લોક', kn: 'ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ ಶ್ಲೋಕ' });
+    copy.subtitle = pick(lang, { hi: 'श्लोक विजेट जोड़ें', en: 'Add the daily verse widget', gu: 'શ્લોક વિજેટ ઉમેરો', kn: 'ಶ್ಲೋಕದ ವಿಜೆಟ್ ಸೇರಿಸಿ' });
+  }
+  if (home && kind === 'reminder') copy.action = pick(lang, { hi: 'सेट करें', en: 'Set up', gu: 'સેટ કરો', kn: 'ಹೊಂದಿಸಿ' });
   const widgetKind = isWidgetNudge(kind);
   const confirmation =
     widgetKind && enabledHere && reminderOn
@@ -207,8 +239,11 @@ export default function DailyBhaktiNudge({
       ? fontFamilies.interSemiBold
       : scriptTitleFont(lang, fontFamilies.devanagariBold);
   const blocked = kind === 'reminderBlocked';
+  const openReminderSetup = () => navigation.navigate('MoreTab', { screen: 'Reminders', initial: false });
   const onAction = widgetKind
     ? addWidget
+    : kind === 'retry' ? retryVerseSchedule
+    : home && kind === 'reminder' ? openReminderSetup
     : blocked
       ? () => {
           settingsRequested.current = true;
@@ -306,7 +341,7 @@ export default function DailyBhaktiNudge({
           onPress={onAction}
           disabled={busy}
           accessibilityRole="button"
-          accessibilityLabel={actionLabel}
+          accessibilityLabel={kind === 'retry' || (home && kind === 'reminder') ? copy.action : offered.length === 1 && offered[0] === 'verse' ? copy.subtitle : actionLabel}
           hitSlop={4}
           style={({ pressed }) => [
             styles.action,
@@ -355,7 +390,7 @@ export default function DailyBhaktiNudge({
       {Platform.OS === 'ios' && sheetOpen ? (
         <WidgetHowToSheet
           visible={sheetOpen}
-          widgets={nudgeWidgets(kind)}
+          widgets={offered}
           previewLines={previewLines}
           onClose={() => setSheetOpen(false)}
           onDone={() => finishSheet(false)}

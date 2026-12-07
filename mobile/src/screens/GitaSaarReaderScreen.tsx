@@ -99,8 +99,9 @@ export default function GitaSaarReaderScreen({ navigation, route }: Props) {
     isBookmarked,
     bookmarks,
     isLoading: bookmarksLoading,
+    readFailed,
   } = useBookmarks();
-  const { setProgress } = useReadingProgress();
+  const { setProgress } = useReadingProgress(route.params?.initialIndex ?? 0);
   const learning = useGitaSaarLearning();
   const { share, busy: shareBusy } = useShare();
   const { width } = useWindowDimensions();
@@ -442,8 +443,8 @@ export default function GitaSaarReaderScreen({ navigation, route }: Props) {
                       readAloud.stop();
                     }}
                     onSaveLearning={async (text) => {
-                      if (bookmarksLoading)
-                        throw new Error('Bookmarks are still loading');
+                      if (bookmarksLoading || readFailed)
+                        throw new Error('Saved verses are unavailable');
                       if (text.trim())
                         await learning.save(chapter.chapter, verseIdx, text);
                       else if (

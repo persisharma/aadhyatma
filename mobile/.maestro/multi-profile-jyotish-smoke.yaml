@@ -166,7 +166,7 @@ appId: com.prashantsharma.vedansh
     commands:
       - tapOn: "Decrease Minute"
 - tapOn:
-    id: "kundali-time-input"
+    id: "birth-time-confirm"
 - waitForAnimationToEnd
 - scrollUntilVisible:
     element:
@@ -229,12 +229,12 @@ appId: com.prashantsharma.vedansh
     id: "calendar-day-2024-02-03"
 - tapOn: "Confirm date"
 - waitForAnimationToEnd
-# Tapping the time field commits the 06:00 default — enough for a valid profile.
+# Confirm the initial 06:00 preview for the second profile.
 - tapOn:
     id: "kundali-time-input"
 - waitForAnimationToEnd
 - tapOn:
-    id: "kundali-time-input"
+    id: "birth-time-confirm"
 - waitForAnimationToEnd
 - scrollUntilVisible:
     element:

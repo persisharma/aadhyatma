@@ -106,6 +106,7 @@ const sourceBackgrounds: Record<string, BackgroundImage> = {
   'radha-naam': backgroundImages.deity_radha_krishna,
   'jai-shri-ram': backgroundImages.deity_rama_darbar,
   'sita-ram-naam': backgroundImages.deity_rama_darbar,
+  'jai-jai-ram-sitaram': backgroundImages.deity_rama_darbar,
   'saraswati-moola-mantra': backgroundImages.deity_saraswati_veena,
   'mahamrityunjaya-mantra': shivaStrotamImages.shiva,
   'rudra-mantra': shivaStrotamImages.shiva,
@@ -334,10 +335,13 @@ export function getReaderBackground(
   }
 
   if (sourceId === 'sundarkand') {
+    // `stanza` is the Gita Press dohā number (chaupāīs take the dohā they close
+    // on), so these bounds are dohā numbers: 1–4 ocean, 5–11 Sītā, 12–19 the
+    // Ashok Vatika fight, 20+ Rām and Hanumān.
     const stanza = verse?.stanza ?? 1;
     if (stanza <= 4) return chalisaImages.hanuman_sea;
     if (stanza <= 11) return chalisaImages.hanuman_sita;
-    if (stanza <= 18) return chalisaImages.hanuman_lankadahan;
+    if (stanza <= 19) return chalisaImages.hanuman_lankadahan;
     return chalisaImages.ram_hanuman;
   }
 

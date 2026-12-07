@@ -1,0 +1,116 @@
+{
+  "id": "payo-ji-maine-ram-ratan-dhan",
+  "titleHi": "पायो जी मैंने राम रतन धन पायो",
+  "titleEn": "Payo Ji Maine Ram Ratan Dhan Payo",
+  "subtitleHi": "५ पद · अर्थ सहित",
+  "subtitleEn": "5 stanzas · with meaning",
+  "group": "rama",
+  "attributionHi": "मीराबाई",
+  "attributionEn": "Meerabai",
+  "language": "raj",
+  "source": {
+    "baseText": "Anandmurti Gurumaa full pad with Roman reading",
+    "referenceUrls": [
+      "https://gurumaa.com/read/bhajan-lyrics/meera/paayo-jee-maine",
+      "https://www.kotidevidevta.com/payo-ji-maine-ram-ratan-dhan-payo/",
+      "https://pujasangrah.com/bhajan/payo-ji-maine-ram-ratan-dhan"
+    ],
+    "retrievedOn": "2026-12-05",
+    "notes": "Anandmurti Gurumaa full pad with Roman reading; comparison with Koti Devi Devta and Puja Sangrah confirms five units and common imagery. Keep Gurumaa's consistent variant (मैंने, कर किरपा, हरख-हरख जस गायो); other readings include म्हें तो, सतगुरू and जस पायो. Editorial meanings; romanization and dialect spellings require reviewer sign-off."
+  },
+  "counts": {
+    "totalVerses": 5
+  },
+  "verses": [
+    {
+      "id": "payo-ji-maine-ram-ratan-dhan-1",
+      "type": "refrain",
+      "section": "body",
+      "number": 1,
+      "labelHi": "ध्रुवपद",
+      "labelEn": "Refrain",
+      "lines": [
+        "पायो जी मैंने राम रतन धन पायो,",
+        "वस्तु अमोलक दी मेरे सतगुरु, कर किरपा अपनायो।"
+      ],
+      "linesEn": [
+        "paayo jee maine raam ratan dhan paayo,",
+        "vastu amolak dee mere sataguru, kar kirpaa apanaayo."
+      ],
+      "meaningHi": "मुझे रामनाम रूपी रत्न मिला। सद्गुरु ने कृपा कर मुझे अपनाया और यह अनमोल धन दिया।",
+      "meaningEn": "I received the jewel of Rama's name; my true teacher graciously accepted me and gave me this priceless treasure."
+    },
+    {
+      "id": "payo-ji-maine-ram-ratan-dhan-2",
+      "type": "stanza",
+      "section": "body",
+      "number": 2,
+      "labelHi": "पद १",
+      "labelEn": "Stanza 1",
+      "lines": [
+        "जन्म-जन्म की पूंजी पाई,",
+        "जग में सभी खोवायो।"
+      ],
+      "linesEn": [
+        "Janm-janm kee poonjee paaii,",
+        "jag mein sabhee khovaayo."
+      ],
+      "meaningHi": "जन्मों की सच्ची पूँजी मिल गई, जबकि संसार की संपत्ति खो जाती है।",
+      "meaningEn": "I gained the wealth of many lifetimes, while worldly possessions are lost."
+    },
+    {
+      "id": "payo-ji-maine-ram-ratan-dhan-3",
+      "type": "stanza",
+      "section": "body",
+      "number": 3,
+      "labelHi": "पद २",
+      "labelEn": "Stanza 2",
+      "lines": [
+        "खरच नाहि खूटे चोर नाहि लूटै,",
+        "दिन-दिन बढ़त सवायो।"
+      ],
+      "linesEn": [
+        "Kharach naahi khooṭe chor naahi looṭai,",
+        "din-din baḍhat savaayo."
+      ],
+      "meaningHi": "यह धन खर्च करने से घटता नहीं, चोर इसे लूट नहीं सकते; यह दिन-दिन बढ़ता है।",
+      "meaningEn": "This wealth cannot be exhausted by spending or stolen by thieves; it increases every day."
+    },
+    {
+      "id": "payo-ji-maine-ram-ratan-dhan-4",
+      "type": "stanza",
+      "section": "body",
+      "number": 4,
+      "labelHi": "पद ३",
+      "labelEn": "Stanza 3",
+      "lines": [
+        "सत् की नाव खेवटिया सतगुरु,",
+        "भवसागर तर आयो।"
+      ],
+      "linesEn": [
+        "Sat kee naav khevaṭiyaa sataguru,",
+        "bhavsaagar tar aayo."
+      ],
+      "meaningHi": "सत्य की नाव में सद्गुरु नाविक बने और मैंने संसार-सागर पार किया।",
+      "meaningEn": "With truth as the boat and the true teacher as its ferryman, I crossed the ocean of worldly existence."
+    },
+    {
+      "id": "payo-ji-maine-ram-ratan-dhan-5",
+      "type": "stanza",
+      "section": "body",
+      "number": 5,
+      "labelHi": "पद ४",
+      "labelEn": "Stanza 4",
+      "lines": [
+        "मीरा के प्रभु गिरधर नागर,",
+        "हरख-हरख जस गायो।"
+      ],
+      "linesEn": [
+        "Meeraa ke prabhu girdhar naagar,",
+        "harakh-harakh jas gaayo."
+      ],
+      "meaningHi": "मीरा अपने प्रभु गिरधर का यश आनंदपूर्वक गाती हैं।",
+      "meaningEn": "Mira joyfully sings the glory of her Lord Giridhar."
+    }
+  ]
+}

@@ -43,6 +43,9 @@ export type BhajanData = {
     referenceUrls: string[];
     retrievedOn: string;
     notes?: string;
+    maintainerAttestation?: string;
+    canonicalEditionStatus?: string;
+    canonicalEditionUrls?: string[];
   };
   counts: { totalVerses: number };
   verses: BhajanVerse[];
@@ -53,7 +56,29 @@ export type BhajanData = {
  * module evaluation until a reader (or the search index) asks for it.
  * `bhajanLibrary.test.ts` pins this map to `bhajanCatalog` one-to-one.
  */
-export const bhajanLoaders: Readonly<Record<string, () => unknown>> = {};
+export const bhajanLoaders: Readonly<Record<string, () => unknown>> = {
+  'ganesh-sharanam': () => require('./ganesh-sharanam.json'),
+  'hari-sundar-nand-mukund': () => require('./hari-sundar-nand-mukund.json'),
+  'mere-to-girdhar-gopal': () => require('./mere-to-girdhar-gopal.json'),
+  'jai-durge-durgati-pariharini': () => require('./jai-durge-durgati-pariharini.json'),
+  'aaj-biraj-mein-hori-re-rasiya': () => require('./aaj-biraj-mein-hori-re-rasiya.json'),
+  'mhane-chakar-rakho-ji': () => require('./mhane-chakar-rakho-ji.json'),
+  'jhini-jhini-bini-chadariya': () => require('./jhini-jhini-bini-chadariya.json'),
+  'jay-jay-bhairavi': () => require('./jay-jay-bhairavi.json'),
+  'raghupati-raghav-rajaram': () => require('./raghupati-raghav-rajaram.json'),
+  'payo-ji-maine-ram-ratan-dhan': () => require('./payo-ji-maine-ram-ratan-dhan.json'),
+  'pag-ghungroo-bandh-meera-nachi': () => require('./pag-ghungroo-bandh-meera-nachi.json'),
+  'man-lago-mero-yaar-fakiri-mein': () => require('./man-lago-mero-yaar-fakiri-mein.json'),
+  'jai-jai-radha-raman-hari-bol': () => require('./jai-jai-radha-raman-hari-bol.json'),
+  'shri-krishna-govind-hare-murari': () => require('./shri-krishna-govind-hare-murari.json'),
+  'thumak-chalat-ramchandra': () => require('./thumak-chalat-ramchandra.json'),
+  'kanch-hi-bans-ke-bahangiya': () => require('./kanch-hi-bans-ke-bahangiya.json'),
+  'sundar-te-dhyan': () => require('./sundar-te-dhyan.json'),
+  'vaishnav-jan-to': () => require('./vaishnav-jan-to.json'),
+  'gokul-mein-bajat-badhai': () => require('./gokul-mein-bajat-badhai.json'),
+  'jag-mein-sundar-hain-do-naam': () => require('./jag-mein-sundar-hain-do-naam.json'),
+  'jai-bhola-bhandari': () => require('./jai-bhola-bhandari.json'),
+};
 
 const cache = new Map<string, BhajanData>();
 

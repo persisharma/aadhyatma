@@ -22,6 +22,22 @@ class VedanshWidgetModule(private val context: ReactApplicationContext) : ReactC
     override fun getName() = "VedanshWidget"
 
     @ReactMethod
+    fun configuredKinds(promise: Promise) {
+        try {
+            val manager = AppWidgetManager.getInstance(context) ?: error("Widget manager unavailable")
+            val kinds = com.facebook.react.bridge.Arguments.createArray()
+            for ((surface, kind) in listOf(
+                VedanshWidgetProvider.Surface.VERSE to "VedanshVerseWidget",
+                VedanshWidgetProvider.Surface.PANCHANG to "VedanshPanchangWidget"
+            )) {
+                val provider = ComponentName(context, VedanshWidgetProvider.providerFor(surface))
+                if (manager.getAppWidgetIds(provider).isNotEmpty()) kinds.pushString(kind)
+            }
+            promise.resolve(kinds)
+        } catch (e: Exception) { promise.reject("E_WIDGET_CONFIGURATIONS", e) }
+    }
+
+    @ReactMethod
     fun writePayload(payload: String, promise: Promise) {
         try {
             // One committed String is the atomic visibility boundary. Native

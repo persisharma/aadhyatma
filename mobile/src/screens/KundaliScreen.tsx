@@ -19,7 +19,7 @@ import { useNavigation } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import CalendarDatePicker from '@/components/CalendarDatePicker';
-import ClockTimePicker from '@/components/ClockTimePicker';
+import BirthTimeDialog from '@/components/BirthTimeDialog';
 import KundaliOverview from '@/components/KundaliOverview';
 import TextField from '@/components/TextField';
 import JyotishPracticeCard from '@/components/JyotishPracticeCard';
@@ -97,7 +97,6 @@ const EMPTY_PROFILE: BirthProfile = {
 };
 
 const TIME_PATTERN = /^([01]\d|2[0-3]):([0-5]\d)$/;
-const DEFAULT_BIRTH_TIME = '06:00';
 
 function formatPeriodDate(date: Date): string {
   return new Intl.DateTimeFormat('en-IN', {
@@ -567,12 +566,7 @@ function BirthInput({
   };
   const openTime = () => {
     Keyboard.dismiss();
-    if (!timeKnownValid) {
-      onChange({ ...draft, time: DEFAULT_BIRTH_TIME });
-      setTimeOpen(true);
-      return;
-    }
-    setTimeOpen((open) => !open);
+    setTimeOpen(true);
   };
   return (
     <>
@@ -674,10 +668,11 @@ function BirthInput({
           {errors.time && <Text style={[styles.error, { color: colors.avoidDeep }]}>{errors.time}</Text>}
         </View>
       </View>
-      {timeOpen && timeKnownValid && (
-        <View style={styles.timePickerHost}>
-          <ClockTimePicker value={draft.time} onChange={(time) => onChange({ ...draft, time })} label="Birth time" />
-        </View>
+      {timeOpen && (
+        <BirthTimeDialog value={draft.time} lang={lang} label="Birth time"
+          onClose={() => setTimeOpen(false)}
+          onConfirm={(time) => { onChange({ ...draft, time }); setTimeOpen(false); }}
+        />
       )}
       <CalendarDatePicker
         visible={datePickerVisible}

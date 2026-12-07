@@ -275,13 +275,24 @@ test('approved Ornate Heritage visual contract is native, not only a gallery moc
 // read as three separate borders on a placed widget.
 test('the heritage frame is one gold rim on the system widget shape', () => {
   const swift = read('home-widgets', 'ios', 'VedanshWidgets.swift');
-  const filigree = swift.slice(swift.indexOf('private struct HeritageFiligree'), swift.indexOf('private struct TempleDawnCameo'));
+  const filigree = swift.slice(swift.indexOf('private struct HeritageFiligree'), swift.indexOf('private struct FestivalMountain'));
   assert.ok(filigree.length > 0, 'HeritageFiligree not found');
   assert.equal((filigree.match(/strokeBorder\(/g) ?? []).length, 1, 'exactly one frame stroke');
   assert.match(filigree, /ContainerRelativeShape\(\)\s*\.strokeBorder\(/,
     'the rim must follow the system corner radius, not a hard-coded one');
   assert.doesNotMatch(filigree, /Path\(roundedRect:/, 'no inset fixed-radius frames');
   assert.doesNotMatch(filigree, /addQuadCurve/, 'corner swirls were removed; they read as extra outlines');
+});
+
+// Dec 2026 device report: a native temple spire was drawn over the vivid
+// almanac painting in the small Panchang's upper right; the two emblems overlapped.
+test('the Panchang backdrop draws no second emblem over its almanac painting', () => {
+  const swift = read('home-widgets', 'ios', 'VedanshWidgets.swift');
+  const backdrop = swift.slice(swift.indexOf('private struct WidgetBackdrop'), swift.indexOf('private extension View'));
+  assert.ok(backdrop.length > 0, 'WidgetBackdrop not found');
+  assert.equal((backdrop.match(/Image\(uiImage: vivid\)/g) ?? []).length, 1, 'one vivid painting');
+  assert.doesNotMatch(backdrop, /Cameo|Canvas\s*\{/, 'no native emblem layered on the painting');
+  assert.doesNotMatch(swift, /TempleDawnCameo/);
 });
 
 test('every ornate heritage subject has a reviewed painting in both the extension and gallery', () => {

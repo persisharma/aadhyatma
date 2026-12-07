@@ -1,0 +1,98 @@
+{
+  "id": "sundar-te-dhyan",
+  "titleHi": "सुंदर ते ध्यान उभे विटेवरी",
+  "titleEn": "Sundar Te Dhyan",
+  "subtitleHi": "४ पद · अर्थ सहित",
+  "subtitleEn": "4 stanzas · with meaning",
+  "group": "lok-bhajan",
+  "attributionHi": "संत तुकाराम",
+  "attributionEn": "Sant Tukaram",
+  "language": "mr",
+  "source": {
+    "baseText": "Tukaram Gatha, Marathi Wikisource (abhang 2); Sant Sahitya, Tukaram Gatha 18 (abhang 14); Panchangya (Roman reading)",
+    "referenceUrls": [
+      "https://mr.wikisource.org/wiki/%E0%A4%A4%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A4%BE%E0%A4%AE_%E0%A4%97%E0%A4%BE%E0%A4%A5%E0%A4%BE/%E0%A4%97%E0%A4%BE%E0%A4%A5%E0%A4%BE_%E0%A5%A7_%E0%A4%A4%E0%A5%87_%E0%A5%A9%E0%A5%A6%E0%A5%A6",
+      "https://www.santsahitya.in/tukaram/tukaram-gatha-18/",
+      "https://panchangya.com/hi/bhajan/sundar-te-dhyan-ubhe-vitevari"
+    ],
+    "retrievedOn": "2026-12-05",
+    "notes": "The two Gatha transcriptions agree on all four couplets and their order. Retain the older reading 'तें चि रूप', not the popular 'हेंचि ध्यान' variant. Roman line breaks follow the published Panchangya romanization at its comma. Original 17th-century abhang, not a modern recording. Meanings are editorial."
+  },
+  "counts": {
+    "totalVerses": 4
+  },
+  "verses": [
+    {
+      "id": "sundar-te-dhyan-1",
+      "type": "stanza",
+      "section": "body",
+      "number": 1,
+      "labelHi": "पद १",
+      "labelEn": "Stanza 1",
+      "lines": [
+        "सुंदर तें ध्यान उभे विटेवरी ।",
+        "कर कटावरी ठेवूनियां ॥१॥"
+      ],
+      "linesEn": [
+        "Sundar te dhyan ubhe vitevari",
+        "kar katavari thevuniya"
+      ],
+      "meaningHi": "ईंट पर खड़े विठ्ठल का रूप कितना सुंदर है। उनके दोनों हाथ कमर पर टिके हैं।",
+      "meaningEn": "How beautiful is Vitthal's form, standing upon a brick with his hands resting on his waist."
+    },
+    {
+      "id": "sundar-te-dhyan-2",
+      "type": "refrain",
+      "section": "body",
+      "number": 2,
+      "labelHi": "ध्रुवपद",
+      "labelEn": "Refrain",
+      "lines": [
+        "तुळसीचे हार गळां कासे पीतांबर ।",
+        "आवडे निरंतर तें चि रूप ॥ध्रु.॥"
+      ],
+      "linesEn": [
+        "Tulasiche haar gala kase pitambar",
+        "aavade nirantar te chi roop"
+      ],
+      "meaningHi": "गले में तुलसी की मालाएँ और कमर पर पीताम्बर है। मुझे सदा यही रूप प्रिय लगता है।",
+      "meaningEn": "Garlands of tulsi adorn his neck and a yellow garment his waist. This is the very form I love always."
+    },
+    {
+      "id": "sundar-te-dhyan-3",
+      "type": "stanza",
+      "section": "body",
+      "number": 3,
+      "labelHi": "पद २",
+      "labelEn": "Stanza 2",
+      "lines": [
+        "मकरकुंडलें तळपती श्रवणीं ।",
+        "कंठीं कौस्तुभमणि विराजित ॥२॥"
+      ],
+      "linesEn": [
+        "Makarkundale talapati shravani",
+        "kanthi kaustubhmani virajit"
+      ],
+      "meaningHi": "कानों में मकर के आकार के कुण्डल चमकते हैं और कण्ठ में कौस्तुभ मणि विराजती है।",
+      "meaningEn": "Makara-shaped earrings gleam at his ears, and the Kaustubha jewel adorns his neck."
+    },
+    {
+      "id": "sundar-te-dhyan-4",
+      "type": "stanza",
+      "section": "body",
+      "number": 4,
+      "labelHi": "पद ३",
+      "labelEn": "Stanza 3",
+      "lines": [
+        "तुका म्हणे माझें हें चि सर्व सुख ।",
+        "पाहीन श्रीमुख आवडीनें ॥३॥"
+      ],
+      "linesEn": [
+        "Tuka mhane majhe he chi sarva sukh",
+        "paahin shrimukh aavadine"
+      ],
+      "meaningHi": "तुकाराम कहते हैं कि यही मेरा सारा सुख है—मैं प्रेम से प्रभु के श्रीमुख का दर्शन करता रहूँ।",
+      "meaningEn": "Tuka says: this alone is all my happiness—to behold the Lord's blessed face with love."
+    }
+  ]
+}

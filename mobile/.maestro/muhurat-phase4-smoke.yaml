@@ -143,7 +143,7 @@ appId: com.prashantsharma.vedansh
     id: "kundali-time-input"
 - waitForAnimationToEnd
 - tapOn:
-    id: "kundali-time-input"
+    id: "birth-time-confirm"
 - waitForAnimationToEnd
 - tapOn:
     id: "kundali-city-button"

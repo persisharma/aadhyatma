@@ -1,0 +1,132 @@
+{
+  "id": "man-lago-mero-yaar-fakiri-mein",
+  "titleHi": "मन लागो मेरो यार फकीरी में",
+  "titleEn": "Man Lago Mero Yaar Fakiri Mein",
+  "subtitleHi": "६ पद · अर्थ सहित",
+  "subtitleEn": "6 stanzas · with meaning",
+  "group": "rajasthani",
+  "attributionHi": "संत कबीर",
+  "attributionEn": "Sant Kabir",
+  "language": "hi",
+  "source": {
+    "baseText": "Gurumaa six-unit recension and its Roman reading",
+    "referenceUrls": [
+      "https://gurumaa.com/read/bhajan-lyrics/kabir/mann-lago-mero-yaar",
+      "https://kavitakosh.org/kk/%E0%A4%AE%E0%A4%A8_%E0%A4%B2%E0%A4%BE%E0%A4%97%E0%A5%8D%E0%A4%AF%E0%A5%8B_%E0%A4%AE%E0%A5%87%E0%A4%B0%E0%A5%8B_%E0%A4%AF%E0%A4%BE%E0%A4%B0_%E0%A4%AB%E0%A4%BC%E0%A4%95%E0%A5%80%E0%A4%B0%E0%A5%80_%E0%A4%AE%E0%A5%87%E0%A4%82_/_%E0%A4%95%E0%A4%AC%E0%A5%80%E0%A4%B0",
+      "https://bhajandhara.com/lyrics/man-lago-yaar-fakiri-mein"
+    ],
+    "retrievedOn": "2026-12-05",
+    "notes": "Gurumaa six-unit recension and its Roman reading; Kavita Kosh and BhajanDhara compare all themes. Other recension has हाथ में कुँडी verse; not part of this recension. प्रेम नगर and आखिर lines differ in order; keep Gurumaa order. Editorial meanings; romanization and dialect spellings require reviewer sign-off."
+  },
+  "counts": {
+    "totalVerses": 6
+  },
+  "verses": [
+    {
+      "id": "man-lago-mero-yaar-fakiri-mein-1",
+      "type": "refrain",
+      "section": "body",
+      "number": 1,
+      "labelHi": "ध्रुवपद",
+      "labelEn": "Refrain",
+      "lines": [
+        "मन लागो मेरो यार फकीरी में।"
+      ],
+      "linesEn": [
+        "Man laago mero yaar fakeeree mein."
+      ],
+      "meaningHi": "मित्र, मेरा मन त्याग और सरल साधु-जीवन में रम गया है।",
+      "meaningEn": "Friend, my heart has found its home in a simple life of renunciation."
+    },
+    {
+      "id": "man-lago-mero-yaar-fakiri-mein-2",
+      "type": "stanza",
+      "section": "body",
+      "number": 2,
+      "labelHi": "पद १",
+      "labelEn": "Stanza 1",
+      "lines": [
+        "जो सुख पावो राम भजन में,",
+        "वो सुख नाहीं अमीरी में।"
+      ],
+      "linesEn": [
+        "Jo sukh paavo raam bhajan mein,",
+        "Vo sukh naaheen ameeree mein."
+      ],
+      "meaningHi": "राम के भजन का आनंद धन-संपत्ति में नहीं मिलता।",
+      "meaningEn": "The joy found in devotion to Rama cannot be found in riches."
+    },
+    {
+      "id": "man-lago-mero-yaar-fakiri-mein-3",
+      "type": "stanza",
+      "section": "body",
+      "number": 3,
+      "labelHi": "पद २",
+      "labelEn": "Stanza 2",
+      "lines": [
+        "भला बुरा सब का सुन लीजै,",
+        "कर गुजरान गरीबी में।"
+      ],
+      "linesEn": [
+        "Bhalaa buraa sab kaa sun leejai,",
+        "Kar gujaraan gareebee mein."
+      ],
+      "meaningHi": "प्रशंसा और निंदा दोनों सहन करो तथा विनम्रता से जीवन बिताओ।",
+      "meaningEn": "Listen patiently to praise and criticism alike and live humbly."
+    },
+    {
+      "id": "man-lago-mero-yaar-fakiri-mein-4",
+      "type": "stanza",
+      "section": "body",
+      "number": 4,
+      "labelHi": "पद ३",
+      "labelEn": "Stanza 3",
+      "lines": [
+        "प्रेम नगर में रहनी हमारी,",
+        "भली बन आयी सबूरी में।"
+      ],
+      "linesEn": [
+        "Prem nagar men rahanee hamaaree,",
+        "Bhalee ban aayee sabooree mein."
+      ],
+      "meaningHi": "हम प्रेम के नगर में रहते हैं; धैर्य से हमारा जीवन सुंदर बनता है।",
+      "meaningEn": "We dwell in the city of love; patience makes our life flourish."
+    },
+    {
+      "id": "man-lago-mero-yaar-fakiri-mein-5",
+      "type": "stanza",
+      "section": "body",
+      "number": 5,
+      "labelHi": "पद ४",
+      "labelEn": "Stanza 4",
+      "lines": [
+        "आखिर यह तन खाक मिलेगा,",
+        "कहाँ फिरत मगरूरी में।"
+      ],
+      "linesEn": [
+        "Aakhir yah tan khaak milegaa,",
+        "Kahaan firat magarooree mein."
+      ],
+      "meaningHi": "यह शरीर अंत में मिट्टी हो जाएगा, फिर अहंकार क्यों?",
+      "meaningEn": "This body will ultimately become dust; why wander in pride?"
+    },
+    {
+      "id": "man-lago-mero-yaar-fakiri-mein-6",
+      "type": "stanza",
+      "section": "body",
+      "number": 6,
+      "labelHi": "पद ५",
+      "labelEn": "Stanza 5",
+      "lines": [
+        "कहत कबीर सुनो भई साधो,",
+        "साहिब मिले सबूरी में।"
+      ],
+      "linesEn": [
+        "Kahat kabeer suno bhaii saadho,",
+        "Saahib mile sabooree mein."
+      ],
+      "meaningHi": "कबीर कहते हैं कि धैर्य और विनम्रता से ही प्रभु मिलते हैं।",
+      "meaningEn": "Kabir says: listen, seekers; the Lord is found through patience."
+    }
+  ]
+}

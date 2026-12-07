@@ -40,6 +40,7 @@ on:
           - all
           - kids-stories
           - audio-library
+          - japam-audio
           - reading-backgrounds
           - reader-illustrations
           - suvichar

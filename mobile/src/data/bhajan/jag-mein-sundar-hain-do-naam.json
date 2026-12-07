@@ -1,0 +1,114 @@
+{
+  "id": "jag-mein-sundar-hain-do-naam",
+  "titleHi": "जग में सुन्दर हैं दो नाम",
+  "titleEn": "Jag Mein Sundar Hain Do Naam",
+  "subtitleHi": "५ पद · अर्थ सहित",
+  "subtitleEn": "5 units · with meaning",
+  "group": "krishna",
+  "attributionHi": "पारम्परिक",
+  "attributionEn": "Traditional",
+  "language": "hi",
+  "source": {
+    "baseText": "Tilak Bhajanavali (Anup Jalota, traditional lyrics credit and complete Hindi/Roman text); Bhajan Ganga 16; Bhajan Sangrah (Anuradha Paudwal, traditional credit).",
+    "referenceUrls": [
+      "https://www.youtube.com/watch?v=1fCQXeh9CNA",
+      "https://bhajanganga.com/mobile_bhajan/lyrics/id/16/title/jag-mai-sundar-hai-do-naam",
+      "https://www.bhajansangrah.in/lyrics/krishna-krishna-Anuradha-Paudwalq-%E0%A4%9C%E0%A4%97-%E0%A4%AE%E0%A5%87%E0%A4%82-%E0%A4%B8%E0%A5%81%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%B0-%E0%A4%B9%E0%A5%88%E0%A4%82-%E0%A4%A6%E0%A5%8B-%E0%A4%A8%E0%A4%BE%E0%A4%AE-Jag-Main-Sundar-Hain-Do-Naam-mix-hi-en"
+    ],
+    "retrievedOn": "2026-12-06",
+    "notes": "Four stanzas attested by independent performances and Bhajan Ganga. Retain Tilak order and wording. Bhajan Ganga omits Bhilni in one line; Anuradha variant adds a repeated Ram/Shyam refrain and swaps middle stanzas. Repeated refrain printed once. Editorial meanings."
+  },
+  "counts": {
+    "totalVerses": 5
+  },
+  "verses": [
+    {
+      "id": "jag-mein-sundar-hain-do-naam-1",
+      "type": "refrain",
+      "section": "body",
+      "number": 1,
+      "labelHi": "ध्रुवपद",
+      "labelEn": "Refrain",
+      "lines": [
+        "जग में सुन्दर हैं दो नाम, चाहे कृष्ण कहो या राम |"
+      ],
+      "linesEn": [
+        "Jag Mein Sundar Hain Do Naam, Chaahe Krishna Kaho Ya Ram"
+      ],
+      "meaningHi": "संसार में दो सुंदर दिव्य नाम हैं—कृष्ण और राम। दोनों नाम उसी प्रभु की भक्ति की ओर ले जाते हैं।",
+      "meaningEn": "Two beautiful divine names are Krishna and Rama; both lead toward devotion to the Lord."
+    },
+    {
+      "id": "jag-mein-sundar-hain-do-naam-2",
+      "type": "stanza",
+      "section": "body",
+      "number": 2,
+      "labelHi": "पद १",
+      "labelEn": "Stanza 1",
+      "lines": [
+        "माखन ब्रज में एक चुरावे, एक बेर भीलनी के खावे |",
+        "प्रेम भाव से भरे अनोखे, दोनों के हैं काम ||"
+      ],
+      "linesEn": [
+        "Makhan Brij Mein Ek Churaave, Ek Ber Bhilni Ke Khaave",
+        "Prem bhav Se Bhare Anokhe Donon Ke Hain Kaam"
+      ],
+      "meaningHi": "एक प्रभु ब्रज में माखन चुराते हैं और दूसरे भक्त शबरी के बेर खाते हैं। दोनों के कार्य प्रेमभाव से भरे हैं।",
+      "meaningEn": "One steals butter in Braj; the other accepts Shabari's berries. The wondrous deeds of both are filled with love."
+    },
+    {
+      "id": "jag-mein-sundar-hain-do-naam-3",
+      "type": "stanza",
+      "section": "body",
+      "number": 3,
+      "labelHi": "पद २",
+      "labelEn": "Stanza 2",
+      "lines": [
+        "एक कंस पापी को मारे, एक दुष्ट रावण संहारे |",
+        "दोनों दीन के दुःख हरत हैं, दोनों बल के धाम ||"
+      ],
+      "linesEn": [
+        "Ek Kams Paapi Ko Maare Ek Dusht Ravan Samhare",
+        "Donon Deen Ke Dukh Harat Hain Donon Bal Ke Dhaam"
+      ],
+      "meaningHi": "एक कंस का और दूसरे रावण का संहार करते हैं। दोनों दीनों के दुख दूर करने वाले और शक्ति के धाम हैं।",
+      "meaningEn": "One vanquishes Kamsa and the other Ravana. Both relieve the suffering of the helpless and are abodes of strength."
+    },
+    {
+      "id": "jag-mein-sundar-hain-do-naam-4",
+      "type": "stanza",
+      "section": "body",
+      "number": 4,
+      "labelHi": "पद ३",
+      "labelEn": "Stanza 3",
+      "lines": [
+        "एक ह्रदय में प्रेम बढावे, एक ताप संताप मिटावे |",
+        "दोनों सुख के सागर हैं, और दोनों पूरण काम ||"
+      ],
+      "linesEn": [
+        "Ek Hriday Mein Prem Badhaave, Ek Taap Santaap Mitaave,",
+        "Donon Sukh Ke Sagar Hain, Aur Donon Pooran Kaam,"
+      ],
+      "meaningHi": "एक हृदय में प्रेम बढ़ाते हैं और दूसरे संताप मिटाते हैं। दोनों आनंद के सागर हैं और पूर्ण हैं।",
+      "meaningEn": "One nurtures love in the heart and the other dispels distress. Both are oceans of joy and are complete."
+    },
+    {
+      "id": "jag-mein-sundar-hain-do-naam-5",
+      "type": "stanza",
+      "section": "body",
+      "number": 5,
+      "labelHi": "पद ४",
+      "labelEn": "Stanza 4",
+      "lines": [
+        "एक राधिका के संग राजे, एक जानकी संग बिराजे |",
+        "चाहे सीता-राम कहो, या बोलो राधे-श्याम ||"
+      ],
+      "linesEn": [
+        "Ek Radhika Ke Sang Raaje Ek Janaki Sang Biraaje",
+        "Chaahe Sita-Ram Kaho Ya Bolo Radhe-Shyam"
+      ],
+      "meaningHi": "एक राधिका के साथ और दूसरे जानकी के साथ विराजमान हैं। चाहे सीताराम का नाम लो या राधेश्याम का।",
+      "meaningEn": "One is enthroned beside Radhika, the other beside Janaki. Chant Sita-Ram or Radhe-Shyam."
+    }
+  ]
+}

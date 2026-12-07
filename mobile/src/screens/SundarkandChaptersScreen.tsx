@@ -28,7 +28,7 @@ export default function SundarkandChaptersScreen({ navigation }: Props) {
   const { colors, spacing } = useTheme();
   const { lang } = useGitaLanguage();
   const { share, busy: shareBusy } = useShare();
-  const { getChapterProgress } = useReadingProgress();
+  const { getChapterProgress, isLoading } = useReadingProgress();
 
   const title = contentByLang(lang, sundarkandTitleHi, sundarkandTitleEn);
   const listingShare = buildListingShare({
@@ -74,7 +74,7 @@ export default function SundarkandChaptersScreen({ navigation }: Props) {
                 chapter={chapter}
                 onPress={() => {
                   const resumeIndex = getChapterProgress('sundarkand', chapter.chapter)?.verseIndex ?? 0;
-                  navigation.navigate('SundarkandReader', { chapter: chapter.chapter, initialIndex: resumeIndex });
+                  navigation.navigate('SundarkandReader', { chapter: chapter.chapter, initialIndex: resumeIndex, ...(isLoading && { openedBeforeHydration: true }) });
                 }}
               />
             ))}

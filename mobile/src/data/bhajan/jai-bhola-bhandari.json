@@ -1,0 +1,132 @@
+{
+  "id": "jai-bhola-bhandari",
+  "titleHi": "जय भोला भंडारी शिव हर",
+  "titleEn": "Jai Bhola Bhandari Shiv Har",
+  "subtitleHi": "५ पद · अर्थ सहित",
+  "subtitleEn": "5 units · with meaning",
+  "group": "shiva",
+  "attributionHi": "पारम्परिक",
+  "attributionEn": "Traditional",
+  "language": "hi",
+  "source": {
+    "baseText": "Bhajan Sangrah, Prembhushan Ji Maharaj version (27 Jan 2025), complete bilingual text, credited Traditional.",
+    "referenceUrls": [
+      "https://www.bhajansangrah.in/lyrics/shiv-shiv-shankar-Prembhushan-Ji-Maharaj-%E0%A4%9C%E0%A4%AF-%E0%A4%AD%E0%A5%8B%E0%A4%B2%E0%A4%BE-%E0%A4%AD%E0%A4%82%E0%A4%A1%E0%A4%BE%E0%A4%B0%E0%A5%80-%E0%A4%B6%E0%A4%BF%E0%A4%B5-%E0%A4%B9%E0%A4%B0-Jai-Bhola-Bhandari-Shiv-Har-mix-hi-en"
+    ],
+    "retrievedOn": "2026-12-06",
+    "maintainerAttestation": "Repository owner approved single-source traditional lyrics for combined review in chat, 2026-12-06.",
+    "canonicalEditionStatus": "Pending independent collation of the same complete recension; alternative versions differ. Remove the attestation allowlist entry when verified against two independent texts.",
+    "canonicalEditionUrls": [
+      "https://bhajanganga.com/mobile_bhajan/lyrics/id/33738/title/Jai-bhola-bhandari",
+      "https://doczz.net/doc/42322/updated-nthm-bhajan-book---north-texas-hindu-mandir"
+    ],
+    "notes": "All distinct lines of the published version; repeated refrain and name chant shown once. Editorial meanings. No audio, recording, or arrangement; traditional credit from publisher, final rights and editorial review pending."
+  },
+  "counts": {
+    "totalVerses": 5
+  },
+  "verses": [
+    {
+      "id": "jai-bhola-bhandari-1",
+      "type": "refrain",
+      "section": "body",
+      "number": 1,
+      "labelHi": "ध्रुवपद",
+      "labelEn": "Refrain",
+      "lines": [
+        "जय भोला भंडारी शिवहर,",
+        "जय भोला भंडारी,"
+      ],
+      "linesEn": [
+        "Jai Bhola Bhandari Shivhar,",
+        "Jai Bhola Bhandari,"
+      ],
+      "meaningHi": "हे भोले भंडारी शिव, आपकी जय हो।",
+      "meaningEn": "Glory to Shiva, the generous and guileless Lord."
+    },
+    {
+      "id": "jai-bhola-bhandari-2",
+      "type": "stanza",
+      "section": "body",
+      "number": 2,
+      "labelHi": "पद 2",
+      "labelEn": "Stanza 2",
+      "lines": [
+        "जय कैलाशपति शिव शंकर,",
+        "सब जग के हितकारी,"
+      ],
+      "linesEn": [
+        "Jai Kailashpati Shiv Shankar,",
+        "Sab Jag Ke Hitkaari,"
+      ],
+      "meaningHi": "कैलाश के स्वामी शिव शंकर समस्त जगत का कल्याण करते हैं।",
+      "meaningEn": "Glory to Shiva, Lord of Kailash, benefactor of the world."
+    },
+    {
+      "id": "jai-bhola-bhandari-3",
+      "type": "refrain",
+      "section": "body",
+      "number": 3,
+      "labelHi": "ध्रुवपद",
+      "labelEn": "Refrain",
+      "lines": [
+        "भोले बाबा, भोले बाबा",
+        "शिव बाबा शिव बाबा"
+      ],
+      "linesEn": [
+        "Bhole Baba, Bhole Baba,",
+        "Shiv Baba Shiv Baba."
+      ],
+      "meaningHi": "भोले बाबा शिव के नामों का प्रेमपूर्वक स्मरण है।",
+      "meaningEn": "A loving invocation of the names Bhole Baba and Shiv Baba."
+    },
+    {
+      "id": "jai-bhola-bhandari-4",
+      "type": "stanza",
+      "section": "body",
+      "number": 4,
+      "labelHi": "पद 4",
+      "labelEn": "Stanza 4",
+      "lines": [
+        "तीनो ताप हरण कर लेते हैं,",
+        "ये त्रिशूल तिहारा,",
+        "तेरा नाम जपे से जग में,",
+        "मिलता मुक्ति द्वारा,",
+        "नमामि शंकर नमामि शंकर",
+        "कृपा करो त्रिपुरारी"
+      ],
+      "linesEn": [
+        "Teeno Taap Harn Kar Lete Hai,",
+        "Ye Trishul Tihara,",
+        "Tera Naam Jape Se Jag Mein,",
+        "Milta Mukti Dwaar,",
+        "Namami Shankar Namami Shankar,",
+        "Kripa Karo Tripuraari,"
+      ],
+      "meaningHi": "आपका त्रिशूल तीन प्रकार के दुःख हरता है। आपके नाम का जप मुक्ति का द्वार खोलता है। हे त्रिपुरारी शंकर, आपको नमन है, कृपा कीजिए।",
+      "meaningEn": "Your trident dispels the three kinds of suffering. Chanting your name opens the way to liberation. I bow to Shankar, destroyer of Tripura; bless us."
+    },
+    {
+      "id": "jai-bhola-bhandari-5",
+      "type": "stanza",
+      "section": "body",
+      "number": 5,
+      "labelHi": "पद 5",
+      "labelEn": "Stanza 5",
+      "lines": [
+        "भस्मसुर जब करी तपस्या,",
+        "बर दीन्हे त्रिपुरारी,",
+        "शिव के सर पर हाथ धरण को,",
+        "मन में उसने विचारी,"
+      ],
+      "linesEn": [
+        "Bhasmasur Jab Kari Tapasya,",
+        "Bar Dine Tripuraari,",
+        "Shiv Ke Sar Par Haath Dharan Ko,",
+        "Man Mein Usne Vichari,"
+      ],
+      "meaningHi": "भस्मासुर की तपस्या से प्रसन्न होकर शिव ने उसे वरदान दिया। भस्मासुर ने उसी वर का उपयोग शिव के सिर पर हाथ रखने के लिए करने का विचार किया।",
+      "meaningEn": "When Bhasmasura performed austerities, Shiva granted him a boon. Bhasmasura then thought of placing his hand on Shiva's head."
+    }
+  ]
+}

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import CalendarDatePicker from './CalendarDatePicker';
-import ClockTimePicker from './ClockTimePicker';
+import BirthTimeDialog from './BirthTimeDialog';
 import TextField from './TextField';
 import type { Lang } from '@/data/gita/language';
 import type { GunaMilanPersonInput } from '@/panchang/gunaMilan';
@@ -13,7 +13,6 @@ import { contentByLang, meaningByLang } from '@/utils/localize';
 import { scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 
 const TIME_PATTERN = /^([01]\d|2[0-3]):([0-5]\d)$/;
-const DEFAULT_BIRTH_TIME = '06:00';
 
 function formatBirthDate(value: string): string {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
@@ -45,6 +44,7 @@ export default function BirthDetailsForm({
 }: Props) {
   const { colors, typography, radii, elevation } = useTheme();
   const [datePickerVisible, setDatePickerVisible] = useState(false);
+  const [timeOpen, setTimeOpen] = useState(false);
   const roleEn = role === 'groom' ? 'Groom' : role === 'bride' ? 'Bride' : 'Child';
   const roleHi = role === 'groom' ? 'वर' : role === 'bride' ? 'वधू' : 'शिशु';
   const update = (patch: Partial<GunaMilanPersonInput>) => onChange({ ...value, ...patch });
@@ -133,15 +133,9 @@ export default function BirthDetailsForm({
         <Text style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 12, lineHeight: 18 }}>
           {meaningByLang(lang, 'पूरे IST दिन की सभी सम्भावनाएँ जाँची जाएँगी; दोपहर का समय नहीं माना जाएगा।', 'Every possibility across the IST civil day will be checked; noon is never assumed.')}
         </Text>
-      ) : timeKnownValid ? (
-        <ClockTimePicker
-          value={value.time}
-          onChange={(time) => update({ time })}
-          label={contentByLang(lang, `${roleHi} का जन्म समय`, `${roleEn} birth time`)}
-        />
       ) : (
         <Pressable
-          onPress={() => update({ time: DEFAULT_BIRTH_TIME })}
+          onPress={() => setTimeOpen(true)}
           disabled={disabled}
           accessibilityRole="button"
           accessibilityLabel={contentByLang(lang, `${roleHi} का जन्म समय चुनें`, `Set ${roleEn} birth time`)}
@@ -151,10 +145,16 @@ export default function BirthDetailsForm({
           ]}
         >
           <Text style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 15 }}>
-            {contentByLang(lang, 'समय चुनें', 'Select time')}
+            {timeKnownValid ? value.time : contentByLang(lang, 'समय चुनें', 'Select time')}
           </Text>
           <Text style={{ color: colors.saffronDeep, fontSize: 16 }}>▾</Text>
         </Pressable>
+      )}
+      {timeOpen && value.time !== null && (
+        <BirthTimeDialog value={value.time} lang={lang} label={contentByLang(lang, `${roleHi} का जन्म समय`, `${roleEn} birth time`)}
+          onClose={() => setTimeOpen(false)}
+          onConfirm={(time) => { update({ time }); setTimeOpen(false); }}
+        />
       )}
       {errors.time ? <Text style={[styles.error, { color: colors.avoidDeep }]}>{errors.time}</Text> : null}
     </View>

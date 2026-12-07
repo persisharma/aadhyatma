@@ -314,6 +314,8 @@ The slash command runs the first three; the human PR author runs the rest.
 
 The app uses a bottom tab bar with **five tabs** (`mobile/src/navigation/TabNavigator.tsx`): Home, Bhakti (Daily Bhakti), Panchang, Bhajan (Audio), and More. There is no Bookmarks tab — saved verses live at More → Wishlist (design.md §24). The tab bar **stays visible inside readers**; only the routes listed in `IMMERSIVE_HOME_ROUTES` (currently `VratKathaReader`) hide it. See design.md §17 for the full bar spec.
 
+Saved Verses may migrate or change bookmarks only after reading and validating the entire stored array. On an unreadable value, preserve the stored bytes and offer Retry on the existing Wishlist screen.
+
 New sections are registered in `mobile/src/navigation/HomeStackNavigator.tsx` (not the old `RootNavigator.tsx`). The Home screen dynamically renders categories from `mobile/src/data/categories.ts` and deities from `mobile/src/data/deities.ts` — adding a new section only requires:
 1. Adding the `LibraryEntry` to `texts.ts` (with `category` and `deities` fields)
 2. Registering reader route(s) in `HomeStackNavigator.tsx`
@@ -401,6 +403,8 @@ Every new section must also be reachable from global search (`SearchScreen`). Th
 
 If a new section uses one of the above shapes **and** its data accessor follows the established pattern (`get<Section>Chapter(chapter)` returning `{ verses: V[], titleHi, titleEn }`, plus a `<section>ChaptersManifest` array), it is integrated by adding one branch to `entryUnits()` in `searchIndex.ts` that selects the right accessor. No new normalization, no new ranking. The accessor branch is ~10 lines. **A chaptered source's pusher is a generator that `yield`s once per chapter** (see `pushChapteredGita`), delegated with `yield*` — the index is built in the background in ~8 ms slices, and a source that indexes all its chapters in one unit holds the thread for the whole corpus (the Gītā measured ~225 ms, over a dozen frames). `warmSearchIndex.test.ts` pins that a sliced build is byte-identical to an uninterrupted one.
 
+For Bhagavad Gita reader text, retain the authored Devanagari and Roman search fields and derive additional spellings with the reader’s `verseLinesByLang`. Yield between verses while adding these fields.
+
 **Path C — theerth (no verses).** Sections with `category === 'theerth'` have no verses; they have temples. The integration:
 1. Add a branch to `entryUnits()` in `searchIndex.ts` (formerly `buildVerseEntries()`; theerth's is `pushTheerth`, one unit per temple) that produces one search entry per `TheerthTemple`, with `nameHi/En`, `cityHi/En`, `stateHi/En`, `significanceHi/En`, and `originStoryHi/En` appended to the searchable `fields` array.
 2. The search-result row carries `templeId`; tap routes via `entryRoutes.ts` → `navigateToTheerthDetail(templeId)`.
@@ -473,7 +477,7 @@ These rules govern the correctness of religious/devotional content data. They ex
 ### 11.1 Internet verification is mandatory
 Every religious text (aarti, chalisa, stotram, granth verse) must be verified against **at least 2 independent authoritative internet sources** before shipping. Acceptable sources: Gita Press editions, Gita Supersite (gitasupersite.iitk.ac.in), sanskritdocuments.org, hindunidhi.com, drikpanchang.com, Arya Samaj publications, university repositories, and well-established devotional sites with cross-referencing. News/SEO sites (NDTV, Times Now) are acceptable only as a second confirmation, never as sole source. When sources disagree on a word, use the majority reading and note the variant in a comment in the JSON `source` field.
 
-**Maintainer-attested exception (single source).** The maintainer may accept one supplied source for a specific text when the second cannot be reached. This is an explicit product decision, never an authoring shortcut. Such a file keeps `referenceUrls` limited to pages actually read, and it must carry three things: `source.maintainerAttestation` (who accepted it and when), a `source.canonicalEditionStatus` that starts with `Pending` and says how to clear it, and the candidate pages in `source.canonicalEditionUrls`. Each such file is listed by path in `MAINTAINER_ATTESTED_SINGLE_SOURCE` in `contentCorrectness.test.ts` §14. That list may only shrink: the test fails once a listed file gains two `referenceUrls`, so a completed collation must remove its entry. Current entries: `khatu-shyam-chalisa`, `khatu-shyam-aarti`, `jay-adhya-shakti` (October 2026).
+**Maintainer-attested exception (single source).** The maintainer may accept one supplied source for a specific text when the second cannot be reached. This is an explicit product decision, never an authoring shortcut. Such a file keeps `referenceUrls` limited to pages actually read, and it must carry three things: `source.maintainerAttestation` (who accepted it and when), a `source.canonicalEditionStatus` that starts with `Pending` and says how to clear it, and the candidate pages in `source.canonicalEditionUrls`. Each such file is listed by path in `MAINTAINER_ATTESTED_SINGLE_SOURCE` in `contentCorrectness.test.ts` §14. That list may only shrink: the test fails once a listed file gains two `referenceUrls`, so a completed collation must remove its entry. Current entries: `khatu-shyam-chalisa`, `khatu-shyam-aarti`, `jay-adhya-shakti` (October 2026); explicit owner approval 6 December 2026 adds `bhajan/jai-bhola-bhandari.json` for combined review. No waiver of rights checks or full-text completeness. This exception is also pinned in `bhajanLibrary.test.ts`.
 
 **Per-mantra provenance.** New japa entries carry their own `source.baseText`,
 `source.referenceUrls` (two independent publications) and `source.retrievedOn`.
@@ -833,6 +837,9 @@ approved as a completed app feature.
   geometry checks, CI and release status as separate results. Incomplete content
   or required native QA remains PENDING and the PR stays draft. Do not call the
   feature finished because its prototype routes work or its automated tests pass.
+
+### 11.19 A verse label agrees with the verse's own number
+When a verse's last line closes with a number (`॥21॥`, `॥39क॥`), its `labelHi`/`labelEn` must carry that number: a chaupāī `G·k` ends `॥k॥` and sits in the group of the dohā/sorṭhā it closes on (Gita Press convention: chaupāīs before dohā 21 are `21·1…21·n`); every other label carries the closing number itself. Derive labels from the text, never from a running counter — a sorṭhā, a क/ख pair or a merged group silently shifts every later label (Sundarkand shipped `दोहा · २०` over `॥21॥` and ended at `दोहा · ६२` of a 60-dohā kāṇḍa). Fix labels and `stanza`/`numInSection` only; verse `id`s stay stable because favourites, progress and share links key on them. Gate: `contentCorrectness.test.ts` §13a scans every content JSON. A reader page passes its label to `verseLinesByLang` so the number is shown once, in the pill; a meaning never repeats it and the romanization never carries it. Gate for every Granth: `granthVerseParity.test.ts` (data) and `granthVerseNumberOnce.test.tsx` (pages); add a new Granth's reader to its `READERS` map.
 
 
 ---
