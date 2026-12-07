@@ -86,13 +86,16 @@ WHERE "eventName" = 'screen_view' AND "dayKey" >= to_char(CURRENT_DATE - 28, 'YY
 GROUP BY "screen"
 ORDER BY views DESC;
 
--- DAU / WAU / MAU from app opens.
+-- Active installs across platforms, by device-local dayKey. CURRENT_DATE is
+-- the reporting session's as-of date. A cold open/start pair and repeated
+-- foregrounds still count once per install in each window.
 SELECT
   COUNT(DISTINCT "installId") FILTER (WHERE "dayKey" = to_char(CURRENT_DATE, 'YYYY-MM-DD')) AS dau,
   COUNT(DISTINCT "installId") FILTER (WHERE "dayKey" >= to_char(CURRENT_DATE - 6, 'YYYY-MM-DD')) AS wau,
   COUNT(DISTINCT "installId") FILTER (WHERE "dayKey" >= to_char(CURRENT_DATE - 29, 'YYYY-MM-DD')) AS mau
 FROM "AppEvent"
-WHERE "eventName" IN ('app_open', 'app_start');
+WHERE "eventName" IN ('app_open', 'app_start', 'app_foreground')
+  AND "dayKey" <= to_char(CURRENT_DATE, 'YYYY-MM-DD');
 
 -- Generic funnel helper: distinct installs that reached each step (edit the step
 -- list per funnel). Example = widget-add funnel.
@@ -127,16 +130,17 @@ WHERE "eventName" IN ('js_error', 'unhandled_rejection', 'slow_frame')
 GROUP BY "appVersion", "screen"
 ORDER BY errors DESC;
 
--- Retention Dn: of installs first seen on a day, how many returned n days later.
--- (Cohort = first app_open dayKey; edit the 1/7 offsets as needed.)
-WITH first_seen AS (
-  SELECT "installId", MIN("dayKey") AS cohort
-  FROM "AppEvent" WHERE "eventName" IN ('app_open', 'app_start')
-  GROUP BY "installId"
+-- D1/D7 retention by first observed active day in the available AppEvent
+-- history. Missing or expired events can make that day later than acquisition.
+WITH activity AS (
+  SELECT DISTINCT "installId", "dayKey"
+  FROM "AppEvent"
+  WHERE "eventName" IN ('app_open', 'app_start', 'app_foreground')
 ),
-activity AS (
-  SELECT DISTINCT "installId", "dayKey" FROM "AppEvent"
-  WHERE "eventName" IN ('app_open', 'app_start')
+first_seen AS (
+  SELECT "installId", MIN("dayKey") AS cohort
+  FROM activity
+  GROUP BY "installId"
 )
 SELECT f.cohort,
        COUNT(DISTINCT f."installId") AS cohort_size,
