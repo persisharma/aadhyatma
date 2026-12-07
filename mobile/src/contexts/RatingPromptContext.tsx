@@ -35,6 +35,7 @@ import { useUserActivity } from '@/contexts/UserActivityContext';
 import { useNotificationPreferences } from '@/contexts/NotificationPreferencesContext';
 import { useTour } from '@/contexts/TourContext';
 import { RatingAskContext, subscribeRatingAsks } from '@/contexts/ratingAsk';
+import { emitEvent } from '@/analytics/eventBus';
 
 /**
  * Owns the app-rating ask: when it may open, what the buttons do, and the
@@ -262,6 +263,11 @@ export function RatingPromptProvider({
 
   useEffect(() => subscribeRatingAsks(requestAsk), [requestAsk]);
 
+  // Rating funnel: the sheet became visible (rating ask only, not the social ask).
+  useEffect(() => {
+    if (visible && kindRef.current === 'rating') void emitEvent('rating_prompt_shown');
+  }, [visible]);
+
   useEffect(() => {
     if (hydrated && !notifLoading && !activityLoading && !tourLoading && !blockedBySurface) {
       requestAsk('app-engaged');
@@ -309,6 +315,8 @@ export function RatingPromptProvider({
 
   const rate = useCallback(async (stars = 5) => {
     if (!readyRef.current || handoffRef.current || !visibleRef.current) return;
+    void emitEvent('in_app_sentiment', { params: { value: 'positive' } });
+    void emitEvent('store_review_requested');
     handoffRef.current = true;
     visibleRef.current = false;
     setVisible(false);
@@ -349,6 +357,7 @@ export function RatingPromptProvider({
   }, [persist]);
 
   const recordLowRating = useCallback(() => {
+    void emitEvent('in_app_sentiment', { params: { value: 'negative' } });
     persist(afterLowRating(stateRef.current, Date.now()));
   }, [persist]);
 

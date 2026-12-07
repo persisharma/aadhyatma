@@ -14,12 +14,13 @@
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
-import { getInstallId } from '../notifications/installId';
 import { dayKeyFromDate } from '../notifications/deviceHeartbeatPure';
 import {
   isPushRegistryConfigured,
+  isUsableInstallId,
   resolveApiKey,
   runUploadWithRetry,
+  INSTALL_ID_KEY,
   PUSH_SYNC_TIMEOUT_MS,
 } from '../notifications/pushTokenPure';
 import {
@@ -139,7 +140,12 @@ export async function flushEvents(now: number = Date.now()): Promise<void> {
       const endpoint = resolveEndpoint();
       const apiKey = resolveApiKey(process.env.EXPO_PUBLIC_DEVICE_REGISTRATION_API_KEY);
       if (!endpoint || !apiKey) return; // capture-only
-      const installId = await getInstallId(now);
+      // Read the install id straight from storage (pure key, no expo-crypto in the
+      // bus's graph). It is minted at startup by the push registrar / heartbeat; if
+      // it is not there yet, skip this flush and try again on the next pass.
+      const stored = await AsyncStorage.getItem(INSTALL_ID_KEY);
+      if (!isUsableInstallId(stored)) return;
+      const installId = stored.trim();
       const platform = Platform.OS;
       const appVersion = readAppVersion();
       while (queue.length > 0) {

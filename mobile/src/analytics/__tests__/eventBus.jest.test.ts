@@ -1,11 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-// installId.ts pulls in expo-crypto (native ESM jest can't parse); the identity
-// is irrelevant to the bus, so stub it with a stable id.
-jest.mock('../../notifications/installId', () => ({
-  getInstallId: jest.fn(async () => 'vd-test-install'),
-}));
-
 // Drive the retry loop deterministically: invoke the attempt once (so fetch is
 // exercised) and return a controllable outcome — no real backoff sleeps.
 let mockOutcome: 'accepted' | 'retryable' | 'rejected' = 'accepted';
@@ -57,6 +51,7 @@ describe('analytics eventBus', () => {
   beforeEach(async () => {
     __resetAnalyticsBus();
     await AsyncStorage.clear();
+    await AsyncStorage.setItem('@vedansh/install-id', 'vd-test-install-0001');
     mockOutcome = 'accepted';
     process.env.EXPO_PUBLIC_DEVICE_REGISTRATION_API_KEY = 'test-key';
     delete process.env.EXPO_PUBLIC_EVENTS_URL; // use the pinned https default

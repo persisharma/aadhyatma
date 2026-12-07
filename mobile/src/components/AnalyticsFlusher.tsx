@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { AppState, type AppStateStatus } from 'react-native';
 import { emitEvent, flushEvents } from '@/analytics/eventBus';
+import { installReliabilityHandlers } from '@/analytics/reliability';
 import { runWhenIdle } from '@/utils/runWhenIdle';
 
 /**
@@ -24,6 +25,7 @@ export default function AnalyticsFlusher() {
 
   useEffect(() => {
     const task = runWhenIdle(() => {
+      installReliabilityHandlers();
       void emitEvent('app_start', { params: { type: 'cold' } });
       void emitEvent('app_open');
       void flushEvents();
