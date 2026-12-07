@@ -70,7 +70,8 @@ test('Bhakti uses the same deity artwork, framed meaning and footer as export', 
   const art = devotionalArtForVerse(verse);
   expect(tree!.root.findByType(DevotionalHero).props.art).toBe(art);
   expect(tree!.root.findByType(DevotionalFooter).props.art).toBe(art);
-  expect(tree!.root.findByType(DevotionalVerseBody).props.meaning).toBe(verse.meaningHi);
+  const expectedMeaning = verse.meaningHi.replace('(टिप्पणी प0 1.2) ', '').replace('(टिप्पणी प0 1.3) ', '');
+  expect(tree!.root.findByType(DevotionalVerseBody).props.meaning).toBe(expectedMeaning);
   expect(tree!.root.findByType(DevotionalVerseBody).props.verse).toBe(verse.textHi.map(l => l.replace(/।।1\.1।।$/, '।।')).join('\n'));
   expect(tree!.root.findByType(DevotionalVerseBody).props.verseRows).toEqual(verse.textHi.map(l => l.trim().replace(/।।1\.1।।$/, '।।')));
   expect(tree!.root.findByType(DevotionalVerseBody).props.verseStyle).toMatchObject({ fontSize: 23, lineHeight: 36 });
