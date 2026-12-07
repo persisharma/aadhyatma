@@ -1,0 +1,54 @@
+// Vedansh metrics backend schema.
+//
+// DATABASE SAFETY RULE (shared InCardible database):
+// This service may ONLY create a brand-new table, or alter the "DeviceHeartbeat"
+// table. It must never modify, drop, or re-own any other existing table.
+//
+// Therefore NEVER run a full-schema diff against an InCardible / production
+// database: `prisma migrate dev`, `prisma db push`, and `prisma migrate reset`
+// compare this partial schema to the whole DB and will DROP every table not
+// modeled here (User, Account, Session, and all Maxify tables). Those commands
+// are allowed ONLY against a disposable local scratch database.
+//
+// To add a metric: hand-write an additive migration (a `CREATE TABLE` for the
+// new table, or an `ALTER TABLE "DeviceHeartbeat" ADD COLUMN ...`), add the
+// model here to match, then add the route under src/app/api/. See README.md
+// ("Database safety" and "Adding another metric").
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ─── Metrics ─────────────────────────────────────────────────────────────────
+
+// Push-address identifiers registered by the mobile client. The identifier is
+// globally unique, so repeated submissions are safe to retry.
+model DeviceRegistration {
+  deviceId  String   @id
+  createdAt DateTime @default(now())
+}
+
+// Privacy-safe daily mobile activity snapshot. The composite primary key makes
+// client retries idempotent while still allowing state changes to update the
+// same install/day row.
+model DeviceHeartbeat {
+  installId        String
+  dayKey           String
+  platform         String
+  appVersion       String
+  notifPermission  String
+  notifCanAskAgain Boolean
+  alarmEnabled     Boolean
+  alarmCount       Int
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@id([installId, dayKey])
+  @@index([dayKey])
+}

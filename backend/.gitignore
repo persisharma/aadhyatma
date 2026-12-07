@@ -1,0 +1,27 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# prisma generated client
+/src/generated
+
+# env files — NEVER commit a populated env
+.env
+.env*.local
+.env.production
+
+# testing
+/coverage
+
+# misc
+*.tsbuildinfo
+.DS_Store
+
+# next.js auto-generates and manages this on build; references build output
+next-env.d.ts

@@ -79,6 +79,7 @@ The temple registry includes substantial detail prose. `NewContentContext` loads
 | `mobile/src/readAloud/` | Pure read-aloud layer (no React) | `verseAdapter.ts`, `verseScript.ts`, `voices.ts`, `pronounce.ts`, `prefs.ts` — see [[audio]] |
 | `mobile/src/audio/` | Audio session + cross-source arbitration | `audioSession.ts`, `playbackArbiter.ts` |
 | `mobile/src/utils/` | Helpers | `shareVerse.tsx`, `semverCompare.ts`, `titleByLanguage.ts`, `useMinuteTick.ts` |
+| `backend/` | Oracle-hosted write-only device and heartbeat API | `/api/mobile/devices`, `/api/mobile/heartbeat`, systemd/Caddy deployment |
 
 ## Data Layer
 
