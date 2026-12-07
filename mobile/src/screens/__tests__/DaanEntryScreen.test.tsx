@@ -138,3 +138,31 @@ it('gives the iOS decimal pad a Done bar that dismisses it and validates the amo
   expect(node('daan-amount-error').props.accessibilityRole).toBe('alert');
   dismiss.mockRestore();
 });
+
+it('protects earlier daan when storage reads fail, then retries Record with the draft intact', async () => {
+  await act(async () => tree.unmount());
+  const earlier = {
+    id: 'earlier', isoDate: '2026-11-10', category: 'anna', gupt: false,
+    note: 'Earlier daan', tithiHi: 'तिथि', tithiEn: 'Stored tithi', createdAtMs: 123,
+  };
+  const read = AsyncStorage.getItem as jest.Mock;
+  read.mockRejectedValue(new Error('temporarily unavailable'));
+  await act(async () => {
+    tree = TestRenderer.create(<DaanLedgerProvider><DaanEntryScreen
+      navigation={{ goBack } as never} route={{ params: {} } as never}
+    /></DaanLedgerProvider>);
+  });
+  await input('daan-entry-note', 'New daan');
+  await save();
+  expect(AsyncStorage.setItem).not.toHaveBeenCalled();
+  expect(goBack).not.toHaveBeenCalled();
+  expect(node('daan-save-error').props.children).toContain('not saved');
+  expect(node('daan-entry-note').props.value).toBe('New daan');
+  read.mockResolvedValue(JSON.stringify({ version: 1, entries: [earlier] }));
+  await save();
+  const entries = parseLedgerPayload((AsyncStorage.setItem as jest.Mock).mock.calls[0][1]);
+  expect(entries).toHaveLength(2);
+  expect(entries[0].note).toBe('New daan');
+  expect(entries[1]).toEqual(earlier);
+  expect(goBack).toHaveBeenCalledTimes(1);
+});
