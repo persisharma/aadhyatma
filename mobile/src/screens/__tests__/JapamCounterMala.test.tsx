@@ -47,7 +47,7 @@ jest.mock('expo-sharing', () => ({
   isAvailableAsync: jest.fn(() => Promise.resolve(false)),
   shareAsync: jest.fn(() => Promise.resolve()),
 }));
-jest.mock('@/components/JapamAudioPlayer', () => () => null);
+jest.mock('@/components/JapamAudioPlayer', () => jest.fn(() => null));
 jest.mock('@/screens/JapamAlarmsScreen', () => ({ AlarmEditorSheet: () => null }));
 jest.mock('@/contexts/JapamAlarmsContext', () => ({
   useJapamAlarms: () => ({ addAlarm: jest.fn(), updateAlarm: jest.fn(), removeAlarm: jest.fn() }),
@@ -435,4 +435,93 @@ test('opening full screen while the saved Infinity style loads preserves the bea
   expect(infinity.props.accessibilityLabel).toContain('Tap to pause');
   await act(async () => { byLabel(tree, 'Exit full screen').props.onPress(); });
   expect(beadLabel(tree)).toContain('0 of 108');
+});
+
+describe('remote auto-chant on the counter', () => {
+  const files = new Set<string>();
+  const nativeFile = jest.requireMock('expo-file-system').File;
+  const audio = jest.requireMock('expo-audio');
+  const transfers = jest.requireActual<typeof import('@/utils/resumableDownload')>('@/utils/resumableDownload');
+  let online: boolean;
+  let finish: () => void;
+  let downloads: number;
+  const realPlayer = jest.requireActual<typeof import('@/components/JapamAudioPlayer')>('@/components/JapamAudioPlayer').default;
+  beforeEach(() => {
+    files.clear();
+    online = false;
+    downloads = 0;
+    jest.mocked(JapamAudioPlayer).mockImplementation(realPlayer);
+    audio.useAudioPlayerStatus.mockReturnValue({ isLoaded: true, duration: 83 });
+    const registry = jest.requireActual<typeof import('@assets/japam-audio')>('@assets/japam-audio');
+    const remote = registry.getJapamAudioRemote;
+    jest.spyOn(registry, 'getJapamAudioRemote').mockImplementation(id => {
+      const request = remote(id);
+      return request && { ...request, key: 'fixture-' + id, remoteUrl: 'https://fixture.invalid/' + id };
+    });
+    jest.spyOn(nativeFile.prototype, 'exists', 'get').mockImplementation(function (this: { uri: string }) { return files.has(this.uri); });
+    jest.spyOn(nativeFile.prototype, 'size', 'get').mockReturnValue(16);
+    jest.spyOn(nativeFile.prototype, 'move').mockImplementation(function (this: { uri: string }, ...args) {
+      files.delete(this.uri);
+      files.add((args[0] as { uri: string }).uri);
+    });
+    jest.spyOn(transfers, 'downloadWithResume').mockImplementation(async request => {
+      if (!request.url.startsWith('https://fixture.invalid/')) throw new Error('offline artwork');
+      ++downloads;
+      if (!online) throw new Error('offline');
+      await new Promise<void>(resolve => { finish = resolve; });
+      const scratch = request.scratchBase + '.part';
+      files.add(scratch);
+      return scratch;
+    });
+  });
+  afterEach(() => { jest.mocked(JapamAudioPlayer).mockReset(); });
+
+  test.each([
+    ['en', 'Retry audio'], ['hi', 'ध्वनि फिर से लोड करें'],
+    ['gu', 'ધ્વનિ ફરી લોડ કરો'], ['kn', 'ಧ್ವನಿಯನ್ನು ಮತ್ತೆ ಲೋಡ್ ಮಾಡಿ'],
+  ] as const)('reconnect and retry in %s preserves the same counter', async (lang, label) => {
+    const tree = await renderJapam('radha-naam', lang);
+    await act(async () => { tapSurface(tree).props.onPress(); });
+    const count = beadLabel(tree);
+    expect(count).toContain('1 of 108');
+    expect(downloads).toBe(1);
+    online = true;
+    const retry = byLabel(tree, label);
+    expect(retry).toBeDefined();
+    await act(async () => { retry.props.onPress(); retry.props.onPress(); });
+    expect(downloads).toBe(2);
+    expect(byLabel(tree, label)).toBeUndefined();
+    await act(async () => { finish(); });
+    const play = byLabel(tree, 'Play auto-chant');
+    expect(play.props.disabled).toBe(false);
+    const native = audio.useAudioPlayer.mock.results.slice(-1)[0].value;
+    native.play.mockClear();
+    await act(async () => { play.props.onPress(); });
+    expect(native.play).toHaveBeenCalledTimes(1);
+    expect(beadLabel(tree)).toBe(count);
+    expect(byLabel(tree, 'Pause auto-chant')).toBeDefined();
+  });
+
+  test('healthy first load primes the following offline visit', async () => {
+    online = true;
+    const first = await renderJapam('radha-naam', 'en');
+    await act(async () => { finish(); });
+    expect(byLabel(first, 'Play auto-chant').props.disabled).toBe(false);
+    act(() => first.unmount());
+    online = false;
+    const cached = await renderJapam('radha-naam', 'en');
+    expect(byLabel(cached, 'Play auto-chant').props.disabled).toBe(false);
+    expect(downloads).toBe(1);
+  });
+
+  test('a retry completing after exit cannot mount the player', async () => {
+    const tree = await renderJapam('radha-naam', 'en');
+    online = true;
+    await act(async () => { byLabel(tree, 'Retry audio').props.onPress(); });
+    act(() => tree.unmount());
+    mounted = null;
+    audio.useAudioPlayer.mockClear();
+    await act(async () => { finish(); });
+    expect(audio.useAudioPlayer).not.toHaveBeenCalled();
+  });
 });

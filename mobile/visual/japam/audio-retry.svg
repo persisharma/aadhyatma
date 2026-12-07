@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="160" viewBox="0 0 460 160" role="img" aria-labelledby="title"><title id="title">Japam audio control after a failed download and reconnect, at one bead</title><rect width="460" height="160" fill="#fffaf0"/>
+<g text-anchor="middle" font-family="sans-serif" fill="#473523"><text x="115" y="25" font-size="16">Before</text>
+<g opacity="0.45"><circle cx="115" cy="64" r="21.5" fill="#F8EFD6" stroke="rgba(138, 62, 11, 0.18)"/>
+<svg x="106" y="55" width="18" height="18" viewBox="0 0 256 256"><path fill="#6E5230" d="M240 128a15.74 15.74 0 0 1-7.6 13.51L88.32 229.65a16 16 0 0 1-16.2.3A15.86 15.86 0 0 1 64 216.13V39.87a15.86 15.86 0 0 1 8.12-13.82 16 16 0 0 1 16.2.3l144.08 88.14A15.74 15.74 0 0 1 240 128"/></svg></g>
+<text x="115" y="112" font-size="14">Audio not available</text><text x="115" y="135" font-size="12">1 of 108 beads</text></g>
+<g text-anchor="middle" font-family="sans-serif" fill="#473523"><text x="345" y="25" font-size="16">After</text>
+<g opacity="1"><circle cx="345" cy="64" r="21.5" fill="#F8EFD6" stroke="rgba(184, 98, 27, 0.4)"/>
+<svg x="336" y="55" width="18" height="18" viewBox="0 0 256 256"><path fill="#8A3E0B" d="M24 128a72.08 72.08 0 0 1 72-72h108.69l-10.35-10.34a8 8 0 0 1 11.32-11.32l24 24a8 8 0 0 1 0 11.32l-24 24a8 8 0 0 1-11.32-11.32L204.69 72H96a56.06 56.06 0 0 0-56 56 8 8 0 0 1-16 0m200-8a8 8 0 0 0-8 8 56.06 56.06 0 0 1-56 56H51.31l10.35-10.34a8 8 0 0 0-11.32-11.32l-24 24a8 8 0 0 0 0 11.32l24 24a8 8 0 0 0 11.32-11.32L51.31 200H160a72.08 72.08 0 0 0 72-72 8 8 0 0 0-8-8"/></svg></g>
+<text x="345" y="112" font-size="14">Retry audio</text><text x="345" y="135" font-size="12">1 of 108 beads</text></g>
+</svg>
