@@ -68,7 +68,7 @@ const observanceAction = (ruleId: string, label = L('विवरण', 'Details'
 function nextOf(entry: LexEntry, ctx: AskContext, from: Date): ResolvedObservance | null {
   let best: ResolvedObservance | null = null;
   for (const id of observanceIdsFor(entry)) {
-    const occ = getNextOccurrence(id, from, ctx.calendarSystem);
+    const occ = getNextOccurrence(id, from, ctx.calendarSystem, ctx.location);
     if (occ && (!best || occ.date.getTime() < best.date.getTime())) best = occ;
   }
   return best;
@@ -311,7 +311,7 @@ function ruleFor(entry: LexEntry, ctx: AskContext, needs?: 'upvasId' | 'kathaId'
   if (!needs) return nxt?.rule ?? getRuleById(ids[0]) ?? null;
   if (nxt?.rule[needs]) return nxt.rule;
   const candidates = ids
-    .map((id) => ({ rule: getRuleById(id), occ: getNextOccurrence(id, dayAt(ctx, 0), ctx.calendarSystem) }))
+    .map((id) => ({ rule: getRuleById(id), occ: getNextOccurrence(id, dayAt(ctx, 0), ctx.calendarSystem, ctx.location) }))
     .filter((c) => c.rule?.[needs])
     .sort((a, b) => (a.occ?.date.getTime() ?? Infinity) - (b.occ?.date.getTime() ?? Infinity));
   return candidates[0]?.rule ?? nxt?.rule ?? getRuleById(ids[0]) ?? null;
@@ -435,7 +435,7 @@ const vidhiHow: AskIntent = {
     }
     if (!v && slots.deity) v = VIDHI_ENTRIES.find((e) => e.deities.includes(slots.deity!.id)) ?? null;
     if (!v) return null;
-    const nxtRule = v.festivalIds.map((id) => getNextOccurrence(id, dayAt(ctx, 0), ctx.calendarSystem)).filter(Boolean).sort((a, b) => a!.date.getTime() - b!.date.getTime())[0] ?? null;
+    const nxtRule = v.festivalIds.map((id) => getNextOccurrence(id, dayAt(ctx, 0), ctx.calendarSystem, ctx.location)).filter(Boolean).sort((a, b) => a!.date.getTime() - b!.date.getTime())[0] ?? null;
     return {
       intentId: this.id,
       family: 'vidhi',

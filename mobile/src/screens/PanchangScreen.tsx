@@ -1,3 +1,4 @@
+import { useObservanceScope } from '@/panchang/useObservanceScope';
 import OccasionSection from '@/components/OccasionSection';
 import { isPreDawn } from '@/panchang/preDawn';
 import { useCivilToday } from '@/panchang/useCivilToday';
@@ -2012,16 +2013,17 @@ function LensAdditionsSection({
   onOpenDetail: (ruleId: string) => void;
   onOpenLenses: () => void;
 }) {
+  const { city, revision } = useObservanceScope();
   const lensKey = serializeLenses(lenses);
   const groups = useMemo(
     () =>
       getLensAdditions(lenses).map((group) => ({
         ...group,
         def: getLensDefinition(group.lens),
-        rules: group.rules.map((rule) => ({ rule, next: getNextOccurrence(rule.id, today, calendarSystem) })),
+        rules: group.rules.map((rule) => ({ rule, next: getNextOccurrence(rule.id, today, calendarSystem, city) })),
       })),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [lensKey, today, calendarSystem]
+    [lensKey, today, calendarSystem, city, revision]
   );
   if (groups.length === 0) return null;
   const addedCount = groups.reduce((sum, group) => sum + group.rules.length, 0);
@@ -2151,9 +2153,10 @@ function CatalogLanding({
   const trimmed = query.trim();
   // Search stays lens-blind on purpose — see `searchObservances`.
   const results = useMemo(() => (trimmed ? searchObservances(trimmed) : []), [trimmed]);
+  const { city, revision } = useObservanceScope();
   const lensKey = serializeLenses(lenses);
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const upcomingWindow = useMemo(() => getUpcomingObservances(today, 12, calendarSystem, 150, undefined, lenses), [today, calendarSystem, lensKey]);
+  const upcomingWindow = useMemo(() => city ? getUpcomingObservances(today, 12, calendarSystem, 150, city, lenses, true) : [], [today, calendarSystem, lensKey, city, revision]);
   // Today's observances are lifted out of the rail into their own आज card: an
   // item dated today sitting as one more "upcoming" chip is what today looks
   // like when nothing is in focus.

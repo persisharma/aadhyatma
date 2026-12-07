@@ -7,6 +7,9 @@
  * expo-notifications glue around it, mirroring `vratScheduler.ts`.
  */
 
+import type { PanchangLocation } from '@/panchang/types';
+import { contentByLang } from '@/utils/localize';
+import { confirmedObservanceIds } from './observanceArm';
 import { Platform } from 'react-native';
 import * as Notifications from 'expo-notifications';
 import { familyCap } from './notificationBudget';
@@ -70,8 +73,12 @@ export async function scheduleFestiveReminders(
   inputs: FestiveReminderInput[],
   now: Date = new Date(),
   lang: Lang = 'hi',
-  suppress: ReadonlySet<string> = new Set()
+  suppress: ReadonlySet<string> = new Set(),
+  scope?: { city: PanchangLocation; covered: ReadonlySet<string> } | null
 ): Promise<number> {
+  if (scope !== undefined) {
+    suppress = new Set([...suppress].filter(key => scope?.covered.has(key)));
+  }
   const { planned } = planFestiveReminders(
     inputs,
     now,
@@ -96,8 +103,8 @@ export async function scheduleFestiveReminders(
       identifier: p.identifier,
       content: {
         title,
-        body,
-        data: payload as unknown as Record<string, unknown>,
+        body: scope?.city ? `${body} · ${contentByLang(lang, scope.city.labelHi, scope.city.labelEn)}` : body,
+        data: { ...payload, ...(scope?.city ? { cityId: scope.city.cityId, fireAt: p.fireDate.getTime() } : {}) },
         sound: 'default',
       },
       trigger: {
@@ -109,5 +116,7 @@ export async function scheduleFestiveReminders(
   });
 
   // Per-slot scheduling failure is non-fatal (see `armNotificationFamily`).
-  return armNotificationFamily(FESTIVE_NOTIF_PREFIX, slots);
+  const count = await armNotificationFamily(FESTIVE_NOTIF_PREFIX, slots);
+  if (scope && count < slots.length) await confirmedObservanceIds(slots, count);
+  return count;
 }

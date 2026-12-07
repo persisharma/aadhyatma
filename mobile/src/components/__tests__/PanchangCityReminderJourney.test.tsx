@@ -1,0 +1,85 @@
+import React from 'react';
+import TestRenderer, { act } from 'react-test-renderer';
+import { InteractionManager, TextInput } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { ThemeProvider } from '@/theme/ThemeContext';
+import { GitaLanguageProvider } from '@/data/gita/language';
+import { PanchangLocationProvider } from '@/contexts/PanchangLocationContext';
+import { setStoredObservanceYear } from '@/panchang/observanceStore';
+import { __resetPanchangPrefsForTests } from '@/panchang/panchangPrefs';
+import PanchangScreen from '@/screens/PanchangScreen';
+import VratReminderScheduler from '../VratReminderScheduler';
+import FestiveReminderScheduler from '../FestiveReminderScheduler';
+import ObservancePreviewCard from '../ObservancePreviewCard';
+import LocationPickerModal from '../LocationPickerModal';
+
+const mockNavigator = { navigate: jest.fn(), setOptions: jest.fn(), addListener: () => () => {} };
+jest.mock('@react-navigation/native', () => ({
+  useNavigation: () => mockNavigator, useIsFocused: () => true, useFocusEffect: () => {},
+}));
+jest.mock('@/utils/shareVerse', () => ({ useShare: () => ({ share: jest.fn(), busy: false }) }));
+jest.mock('expo-location', () => ({ requestForegroundPermissionsAsync: jest.fn() }));
+jest.mock('@/panchang/observanceCache', () => ({ hydrateObservanceCache: async () => {}, warmObservanceCache: async () => {} }));
+const mockFollows = { follows: [], followCount: 0, isFollowing: () => false, reminderDefault: { advanceDays: 1, dayOf: true }, isLoading: false };
+jest.mock('@/contexts/VratFollowContext', () => ({ useVratFollows: () => mockFollows }));
+jest.mock('@/contexts/NotificationPreferencesContext', () => ({ useNotificationPreferences: () => ({
+  prefs: { festiveRemindersEnabled: true }, permissionStatus: 'granted', isLoading: false,
+}) }));
+jest.mock('@/panchang/pitruSmaranSolves', () => ({ ...jest.requireActual('@/panchang/pitruSmaranSolves'),
+  hydrateSmaranSolves: async () => {}, ensurePakshaWindowAsync: async () => null, persistSmaranSolves: async () => {},
+}));
+type Slot = { identifier: string; content: { body: string; data: { ruleId: string } }; trigger: { date: Date } };
+const mockQueue = new Map<string, Slot>();
+jest.mock('expo-notifications', () => ({
+  getAllScheduledNotificationsAsync: async () => [...mockQueue.values()],
+  cancelScheduledNotificationAsync: async (id: string) => { mockQueue.delete(id); },
+  scheduleNotificationAsync: async (slot: Slot) => { mockQueue.set(slot.identifier, slot); return slot.identifier; },
+  SchedulableTriggerInputTypes: { DATE: 'date' },
+}));
+
+test('Panchang location picker updates its festival card and queued alert together', async () => {
+  jest.useFakeTimers().setSystemTime(new Date(2027, 2, 21, 12));
+  __resetPanchangPrefsForTests();
+  jest.spyOn(InteractionManager, 'runAfterInteractions').mockImplementation(task => {
+    if (typeof task === 'function') task();
+    return { then: jest.fn(), done: jest.fn(), cancel: jest.fn() };
+  });
+  let tree!: TestRenderer.ReactTestRenderer;
+  try {
+    await act(async () => {
+      tree = TestRenderer.create(
+        <SafeAreaProvider initialMetrics={{ frame: { x: 0, y: 0, width: 390, height: 844 }, insets: { top: 0, right: 0, bottom: 0, left: 0 } }}>
+          <ThemeProvider><GitaLanguageProvider initialLang="en"><PanchangLocationProvider>
+            <PanchangScreen navigation={mockNavigator as never} route={{ key: 'Panchang', name: 'Panchang', params: { initialTab: 'catalog' } } as never} />
+            <VratReminderScheduler /><FestiveReminderScheduler />
+          </PanchangLocationProvider></GitaLanguageProvider></ThemeProvider>
+        </SafeAreaProvider>
+      );
+    });
+    const card = () => tree.root.findAllByType(ObservancePreviewCard).find(n => n.props.rule.id === 'holi');
+    const notice = () => [...mockQueue.values()].find(n => n.content.data.ruleId === 'holi');
+    expect(card()?.props.dateLabel).toMatch(/22/);
+    expect(notice()?.content.body).toContain('Ujjain');
+    const tap = async (prefix: string) => {
+      const item = tree.root.findAll(n => n.props.accessibilityLabel?.startsWith?.(prefix) && typeof n.props.onPress === 'function')[0];
+      expect(item).toBeDefined();
+      await act(async () => item.props.onPress());
+    };
+    await tap('Location: Ujjain');
+    const picker = tree.root.findByType(LocationPickerModal);
+    await act(async () => picker.findByType(TextInput).props.onChangeText('Guwahati'));
+    await tap('Guwahati');
+    expect(JSON.parse((await AsyncStorage.getItem('@vedansh:panchang-location'))!).cityId).toBe('guwahati');
+    expect(notice()).toBeUndefined();
+    await act(async () => setStoredObservanceYear('guwahati', 'purnimant', 2027, [['holi', '2027-03-23']]));
+    expect(card()?.props.dateLabel).toMatch(/23/);
+    expect(notice()?.trigger.date.getDate()).toBe(23);
+    expect(notice()?.content.body).toContain('Guwahati');
+    expect(mockQueue.has('festive-reminder:holi:2027-03-22')).toBe(false);
+  } finally {
+    await act(async () => tree?.unmount());
+    jest.useRealTimers();
+    jest.restoreAllMocks();
+  }
+}, 30000);

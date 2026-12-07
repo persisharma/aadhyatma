@@ -120,6 +120,21 @@ export function isObservanceDataReady(
     || getStoredObservanceYear(cityId, calendarSystem, year) !== null;
 }
 
+/** Read only years belonging to this calculation city. If the current year is
+ * missing, a later one cannot establish the next occurrence. */
+export function exactObservanceYears(year: number, system: CalendarSystem, location: ObservanceLocation | null): ResolvedObservance[] {
+  const result: ResolvedObservance[] = [];
+  if (!location) return result;
+  for (const y of [year, year + 1]) {
+    if (!isObservanceDataReady(y, system, location)) {
+      if (locationKey(location) === UJJAIN_CITY_ID) scanUncoveredYear(y, system);
+      break;
+    }
+    result.push(...resolveObservancesForYear(y, system, location));
+  }
+  return result;
+}
+
 // Years outside the baked table that are being scanned right now — one scan each.
 const uncoveredYearScans = new Set<string>();
 
@@ -256,10 +271,11 @@ export function getUpcomingObservances(
   calendarSystem: CalendarSystem = 'purnimant',
   withinDays?: number,
   location?: ObservanceLocation,
-  lenses: LensSet = NO_LENSES
+  lenses: LensSet = NO_LENSES,
+  exact = false
 ): ResolvedObservance[] {
   const year = fromDate.getFullYear();
-  const all = [
+  const all = exact && location ? exactObservanceYears(year, calendarSystem, location) : [
     ...resolveObservancesForYear(year, calendarSystem, location),
     ...resolveObservancesForYear(year + 1, calendarSystem, location),
   ];

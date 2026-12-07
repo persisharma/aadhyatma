@@ -1,3 +1,4 @@
+import { useObservanceScope } from '@/panchang/useObservanceScope';
 import { occasionGuidance } from '@/panchang/occasionTimings';
 import { useCivilToday } from '@/panchang/useCivilToday';
 import OccasionTimingsCard from '@/components/OccasionTimingsCard';
@@ -90,14 +91,28 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
   const rootNav = useNavigation<any>();
   const { share, busy: shareBusy } = useShare();
   const [calendarSystem] = usePanchangCalendarSystem();
+  const { city, revision } = useObservanceScope();
 
   const rule = getRuleById(route.params.ruleId);
   // India's current date, rolled over at midnight and on foreground — a `new Date()`
   // read once at mount left "Today / Tomorrow" a day off after a night in the background.
   const today = useCivilToday();
   const next = useMemo(
-    () => (rule ? (route.params.dateMs !== undefined && Number.isFinite(route.params.dateMs) ? { rule, date: new Date(route.params.dateMs) } : getNextOccurrence(rule.id, today, calendarSystem)) : null),
-    [rule, today, calendarSystem, route.params.dateMs]
+    () => {
+      if (!rule || !city) return null;
+      const anchor = route.params.dateMs;
+      if (anchor === undefined || !Number.isFinite(anchor)) return getNextOccurrence(rule.id, today, calendarSystem, city);
+      // Preserve the occurrence the user opened, including past dates, if a city switch moves it.
+      const start = new Date(anchor);
+      start.setDate(start.getDate() - 1);
+      const next = getNextOccurrence(rule.id, start, calendarSystem, city);
+      const end = new Date(anchor);
+      end.setDate(end.getDate() + 1);
+      return next && next.date <= end ? next : null;
+    },
+    // The observance year store publishes independently of the location object.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [rule, today, calendarSystem, route.params.dateMs, city, revision]
   );
   const katha = rule?.kathaId ? getKathaContent(rule.kathaId) : null;
   const vidhi = rule ? getVidhiForFestival(rule.id) : null;
@@ -305,7 +320,7 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
                 arc — where today sits, the family's duration choice and solved
                 visarjan, the Kanya-Pujan preparation hand-off, the visarjan
                 vidhi door. Null for every other rule. */}
-            <ArcStrip
+            <ArcStrip city={city} revision={revision}
               rule={rule}
               calendarSystem={calendarSystem}
               onOpenRule={(ruleId) => navigation.push('ObservanceDetail', { ruleId })}

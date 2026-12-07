@@ -3,7 +3,7 @@
 // (cached/precomputed) year resolver, so they are unit-tested via `tsx --test`.
 
 import { getObservanceCatalog, OBSERVANCE_RULES } from './festivals';
-import { resolveObservancesForYear } from './festivalEngine';
+import { exactObservanceYears, resolveObservancesForYear, type ObservanceLocation } from './festivalEngine';
 import { LENS_IDS, type ObservanceLens } from './lenses';
 import type {
   CalendarSystem,
@@ -132,11 +132,12 @@ export function getNextOccurrences(
   ruleId: string,
   fromDate: Date,
   count: number,
-  calendarSystem: CalendarSystem = 'purnimant'
+  calendarSystem: CalendarSystem = 'purnimant',
+  location?: ObservanceLocation | null
 ): ResolvedObservance[] {
   const year = fromDate.getFullYear();
   const start = new Date(year, fromDate.getMonth(), fromDate.getDate());
-  const all = [
+  const all = location !== undefined ? exactObservanceYears(year, calendarSystem, location) : [
     ...resolveObservancesForYear(year, calendarSystem),
     ...resolveObservancesForYear(year + 1, calendarSystem),
   ];
@@ -150,7 +151,8 @@ export function getNextOccurrences(
 export function getNextOccurrence(
   ruleId: string,
   fromDate: Date,
-  calendarSystem: CalendarSystem = 'purnimant'
+  calendarSystem: CalendarSystem = 'purnimant',
+  location?: ObservanceLocation | null
 ): ResolvedObservance | null {
-  return getNextOccurrences(ruleId, fromDate, 1, calendarSystem)[0] ?? null;
+  return getNextOccurrences(ruleId, fromDate, 1, calendarSystem, location)[0] ?? null;
 }
