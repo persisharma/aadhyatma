@@ -19,7 +19,7 @@ import { selectPerson } from '@/panchang/birthProfileStore';
 import { tithiRuleLabel } from '@/panchang/pitruSmaran';
 import { useKulRecord } from '@/panchang/kulParamparaStore';
 import { birthCity } from '@/panchang/birthProfiles';
-import { fullDate, inDaysLabel, startOfLocalDay } from '@/panchang/pitruSmaranDisplay';
+import { followingObservanceLabel, observanceDateWithYearCue, nextObservanceLabel, inDaysLabel, startOfLocalDay } from '@/panchang/pitruSmaranDisplay';
 import { VARA_NAMES_EN, VARA_NAMES_HI } from '@/panchang/names';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
@@ -38,7 +38,7 @@ const MAX_KULDEV_ROWS = 2;
 
 /**
  * Person जन्म तिथि detail (PRD-29 §3.3) — the profile's four lines (birth ·
- * tithi · this year · nakshatra), the day's traditional practice pointing only
+ * tithi · upcoming observance · nakshatra), the day's traditional practice pointing only
  * at shipped sections, and the per-person reminder opt-in. Deliberately no
  * greeting card, no share action, no age arithmetic (§6: devotional, never
  * social). Birth details stay Kundali's to edit (RULEBOOK §14.5).
@@ -188,7 +188,7 @@ export default function JanmaTithiDetailScreen({ navigation, route }: Props) {
                 </Text>
               )}
               nextLabel={solved.next
-                ? `${contentByLang(lang, 'इस वर्ष', 'This year')} · ${fullDate(solved.next, lang)} · ${inDaysLabel(solved.next, today, lang)}`
+                ? `${nextObservanceLabel(lang)} · ${observanceDateWithYearCue(solved.next, today, lang)} · ${inDaysLabel(solved.next, today, lang)}`
                 : null}
             />
 
@@ -211,15 +211,15 @@ export default function JanmaTithiDetailScreen({ navigation, route }: Props) {
               </View>
             </View>
 
-            {/* This year / next year */}
+            {/* Following observance */}
             {solved.following && (
               <View style={[styles.row, { backgroundColor: colors.parchmentSoft, borderColor: colors.divider, borderRadius: radii.md }]}>
                 <View style={styles.rowMain}>
                   <Text style={[styles.rowLabel, { color: colors.inkMuted }]}>
-                    {contentByLang(lang, 'अगले वर्ष', 'NEXT YEAR')}
+                    {followingObservanceLabel(lang)}
                   </Text>
                   <Text style={{ fontFamily: bodyFont, fontSize: 14, color: colors.ink, marginTop: 2 }}>
-                    {weekdayName(solved.following)}, {fullDate(solved.following, lang)}
+                    {weekdayName(solved.following)}, {observanceDateWithYearCue(solved.following, today, lang)}
                   </Text>
                 </View>
               </View>

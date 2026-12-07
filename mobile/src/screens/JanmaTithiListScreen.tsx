@@ -16,6 +16,8 @@ import { useJanmaTithiList } from '@/panchang/useJanmaTithi';
 import {
   entryCaption,
   entryDisplayName,
+  nextObservanceLabel,
+  observanceDateWithYearCue,
   relativeDayLabel,
   shortDateWithYear,
   startOfLocalDay,
@@ -149,9 +151,9 @@ export default function JanmaTithiListScreen({ navigation }: Props) {
                 ) : undefined}
                 onPress={() => navigation.navigate('JanmaTithiDetail', { personId: person.id })}
                 accessibilityLabel={[
-                  `Janma tithi ${personLabel(person)}`,
+                  personLabel(person),
                   ruleCaption(rule),
-                  next ? `This year ${shortDateWithYear(next, 'en')}, ${relativeDayLabel(next, today, 'en')}` : null,
+                  next ? `${nextObservanceLabel(lang)} ${observanceDateWithYearCue(next, today, lang)}, ${relativeDayLabel(next, today, lang)}` : null,
                 ].filter(Boolean).join(', ')}
               />
             ))
@@ -191,7 +193,11 @@ export default function JanmaTithiListScreen({ navigation }: Props) {
                       </View>
                     ) : undefined}
                     onPress={() => navigation.navigate('PitruSmaranDetail', { entryId: entry.id })}
-                    accessibilityLabel={`Smaran ${entryDisplayName(entry, 'en')}, ${entryCaption(entry, lang)}`}
+                    accessibilityLabel={[
+                      entryDisplayName(entry, lang),
+                      entryCaption(entry, lang),
+                      next ? `${nextObservanceLabel(lang)} ${observanceDateWithYearCue(next, today, lang)}` : null,
+                    ].filter(Boolean).join(', ')}
                   />
                 );
               })}

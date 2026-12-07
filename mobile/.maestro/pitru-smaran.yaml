@@ -10,7 +10,7 @@
 #     reminder, and the shared civil-date calendar's real select/confirm/derive
 #     path.
 #   - COVERS both stages of the detail screen's staged reveal (the hero pill is
-#     solved and published ahead of अगले वर्ष / पितृ पक्ष) and a re-entry, which
+#     solved and published ahead of उसके बाद की तिथि / पितृ पक्ष) and a re-entry, which
 #     reads the prewarmed answers back out of the persisted solve cache. Load
 #     TIMING is not assertable here — the ms budget is pinned by the measurements
 #     in design.md §63 and by the engine-call counts in the Jest suite.
@@ -22,7 +22,7 @@
 #     "Pitru Smaran, N entries" — anchor with a wildcard.
 #   - Picker chips expose constant English a11y labels ("Month Magha",
 #     "Paksha Krishna", "Tithi Ashtami"); actions are "Add smaran", "Save smaran",
-#     "Smaran Father, …" (list row), "Delete smaran entry", "Confirm delete".
+#     "पिताजी, …" (list row), "Delete smaran entry", "Confirm delete".
 #   - The default reading language is Hindi, so visible copy asserted here is
 #     Devanagari; control labels stay English constants (Maestro-stable).
 
@@ -132,17 +132,17 @@ appId: com.prashantsharma.vedansh
     timeout: 15000
 
 # ── Detail: hero + next pill + गीता पाठ rows ──
-- tapOn: "^Smaran Father,.*$"
+- tapOn: "^पिताजी,.*$"
 - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "श्राद्ध तिथि.*"
     timeout: 15000
-- assertVisible: "अगला.*"
-# The pill is published on its own solve; अगले वर्ष and पितृ पक्ष follow in a
+- assertVisible: "अगली तिथि.*"
+# The pill is published on its own solve; उसके बाद की तिथि and पितृ पक्ष follow in a
 # second stage. Both must actually arrive — asserting only the pill would pass
 # even if stage two never ran.
 - extendedWaitUntil:
-    visible: "अगले वर्ष"
+    visible: "उसके बाद की तिथि"
     timeout: 15000
 - extendedWaitUntil:
     visible: "पितृ पक्ष.*में"
@@ -200,12 +200,12 @@ appId: com.prashantsharma.vedansh
 # ── Re-entry serves the cached answers: every row is present again ──
 - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
 - waitForAnimationToEnd
-- tapOn: "^Smaran Father,.*$"
+- tapOn: "^पिताजी,.*$"
 - waitForAnimationToEnd
 - extendedWaitUntil:
-    visible: "अगला.*"
+    visible: "अगली तिथि.*"
     timeout: 15000
-- assertVisible: "अगले वर्ष"
+- assertVisible: "उसके बाद की तिथि"
 - assertVisible: "पितृ पक्ष.*में"
 
 # ── Delete round-trip: confirm sheet, then back to the empty state ──

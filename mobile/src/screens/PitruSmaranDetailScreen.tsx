@@ -16,7 +16,9 @@ import { useSmaranDetailSolve } from '@/panchang/usePitruSmaranSolves';
 import {
   entryCaption,
   entryDisplayName,
-  fullDate,
+  followingObservanceLabel,
+  observanceDateWithYearCue,
+  nextObservanceLabel,
   inDaysLabel,
   shortDateWithYear,
   startOfLocalDay,
@@ -40,7 +42,7 @@ const GITA_PAATH_CHAPTERS = [
 /**
  * Person detail (PRD-17) — the §33 ObservanceDetail hero pattern: name 24 pt
  * centred, tithi caption, the saffron-tint "अगला · date · in N days" pill; then
- * next year's date, this year's Pitru Paksha day, and गीता पाठ links. Delete is
+ * the following observance, this year's Pitru Paksha day, and गीता पाठ links. Delete is
  * a full confirm sheet. No share surface, no celebration.
  */
 export default function PitruSmaranDetailScreen({ navigation, route }: Props) {
@@ -57,7 +59,7 @@ export default function PitruSmaranDetailScreen({ navigation, route }: Props) {
   const [confirmDelete, setConfirmDelete] = useState(false);
 
   // Warm-first and published in two stages: the hero pill lands as soon as the
-  // next occurrence is known, without waiting on next year's solve or the
+  // next occurrence is known, without waiting on the following solve or the
   // fortnight mapping below it. See `usePitruSmaranSolves`.
   const solved = useSmaranDetailSolve(entry?.tithiRule, todayMs);
   const shraddhaVidhi = getVidhiById('shraddha-tarpan-vidhi');
@@ -161,19 +163,19 @@ export default function PitruSmaranDetailScreen({ navigation, route }: Props) {
                 </Text>
               )}
               nextLabel={solved.next
-                ? `${contentByLang(lang, 'अगला', 'Next')} · ${fullDate(solved.next, lang)} · ${inDaysLabel(solved.next, today, lang)}`
+                ? `${nextObservanceLabel(lang)} · ${observanceDateWithYearCue(solved.next, today, lang)} · ${inDaysLabel(solved.next, today, lang)}`
                 : null}
             />
 
-            {/* Next year */}
+            {/* Following observance */}
             {solved.following && (
               <View style={[styles.row, { backgroundColor: colors.parchmentSoft, borderColor: colors.divider, borderRadius: radii.md }]}>
                 <View style={styles.rowMain}>
                   <Text style={[styles.rowLabel, { color: colors.inkMuted }]}>
-                    {contentByLang(lang, 'अगले वर्ष', 'NEXT YEAR')}
+                    {followingObservanceLabel(lang)}
                   </Text>
                   <Text style={{ fontFamily: bodyFont, fontSize: 14, color: colors.ink, marginTop: 2 }}>
-                    {weekdayName(solved.following)}, {fullDate(solved.following, lang)}
+                    {weekdayName(solved.following)}, {observanceDateWithYearCue(solved.following, today, lang)}
                   </Text>
                 </View>
               </View>
