@@ -90,14 +90,14 @@ async function activeCalendarSystem(): Promise<CalendarSystem> {
   return getCalendarSystemSnapshot();
 }
 
-function warmInBackground(location: PanchangLocation) {
+function warmInBackground(location: PanchangLocation, current: () => boolean) {
   if (location.cityId === UJJAIN_CITY_ID) return;
   // Defer off the interaction path so the picker can dismiss and the new location's
   // sunrise/tithi can repaint first — the (now frame-budgeted, but still heavy)
   // observance scan must never compete with the city-switch transition.
   runWhenIdle(() => {
     activeCalendarSystem()
-      .then((system) => warmObservanceCache(location, system))
+      .then((system) => current() ? warmObservanceCache(location, system) : undefined)
       .catch(() => undefined);
   });
 }
@@ -150,6 +150,7 @@ export function PanchangLocationProvider({
     gpsRequest.current++;
     setGpsStatus((status) => status === 'locating' ? 'idle' : status);
   }, []);
+  const activeCity = useRef(location.cityId);
   const loadedRef = useRef(false);
 
   // Adopt the persisted location, then verify/warm its observance cache off the
@@ -166,6 +167,7 @@ export function PanchangLocationProvider({
         // `DEFAULT_LOCATION` is already the initial value, so only a real choice
         // needs applying — and only a real choice needs its observance year warmed.
         if (stored.cityId === UJJAIN_CITY_ID) return;
+        activeCity.current = stored.cityId;
         setLocation(stored);
         runWhenIdle(() => {
           if (cancelled) return;
@@ -178,7 +180,8 @@ export function PanchangLocationProvider({
                   stored.cityId,
                   [system],
                   [currentYear, currentYear + 1],
-                ).then(() => warmObservanceCache(stored, system)),
+                ).then(() => !cancelled && activeCity.current === stored.cityId && system === getCalendarSystemSnapshot()
+                  ? warmObservanceCache(stored, system) : undefined),
               )
               .catch(() => undefined);
           }, 3000);
@@ -198,11 +201,12 @@ export function PanchangLocationProvider({
   }, []);
 
   const applyLocation = useCallback((next: PanchangLocation) => {
+    activeCity.current = next.cityId;
     setLocation(next);
     // One retry, then a visible notice: a swallowed failure showed the new place
     // and silently went back to the old one on the next launch.
     void setItemWithRetry(LOCATION_STORAGE_KEY, JSON.stringify(next));
-    warmInBackground(next);
+    warmInBackground(next, () => activeCity.current === next.cityId);
   }, []);
 
   const selectCity = useCallback(

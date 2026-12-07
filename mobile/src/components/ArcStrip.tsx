@@ -22,7 +22,7 @@ import { arcChoiceFor, clearArcChoice, saveArcChoice } from '@/panchang/arcChoic
 import { useArcChoices } from '@/panchang/useArcChoices';
 import { formatShortDate } from '@/panchang/muhuratFormat';
 import { VARA_NAMES_EN, VARA_NAMES_HI } from '@/panchang/names';
-import type { CalendarSystem, ObservanceRule } from '@/panchang/types';
+import type { CalendarSystem, ObservanceRule, PanchangLocation } from '@/panchang/types';
 import { contentByLang, meaningByLang } from '@/utils/localize';
 import { pillTextStyle, scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 
@@ -75,6 +75,8 @@ export function pickStripOrdinals(occ: ArcOccurrence, todayOrdinal: number | nul
 }
 
 type Props = {
+  city?: PanchangLocation | null;
+  revision?: number;
   rule: ObservanceRule;
   calendarSystem: CalendarSystem;
   /** Injected for deterministic tests; defaults to now. */
@@ -84,7 +86,7 @@ type Props = {
   testID?: string;
 };
 
-export default function ArcStrip({ rule, calendarSystem, today: todayProp, onOpenRule, onOpenVidhi, testID }: Props) {
+export default function ArcStrip({ city, revision, rule, calendarSystem, today: todayProp, onOpenRule, onOpenVidhi, testID }: Props) {
   const { colors, typography, radii, elevation } = useTheme();
   const { lang } = useGitaLanguage();
   const { permissionStatus } = useNotificationPreferences();
@@ -94,9 +96,11 @@ export default function ArcStrip({ rule, calendarSystem, today: todayProp, onOpe
   const occ = useMemo(
     () =>
       resolveArcOccurrenceForRule(rule, today, calendarSystem, (key) =>
-        rule.arcId ? arcChoiceFor(choices, rule.arcId, key) : null
+        rule.arcId ? arcChoiceFor(choices, rule.arcId, key) : null, city
       ),
-    [rule, today, calendarSystem, choices]
+    // The observance year store publishes independently of the location object.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [rule, today, calendarSystem, choices, city, revision]
   );
   if (!occ) return null;
 

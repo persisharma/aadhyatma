@@ -441,9 +441,8 @@ export default function App() {
                             <MuhuratReminderScheduler />
                             {/* Default-on festival pushes. Below
                                 NotificationPreferencesProvider for the pref +
-                                shared permission grant; needs no panchang
-                                location (festival dates come from the bundled
-                                precomputed table). */}
+                                shared permission grant. Uses the city and
+                                accepted day-of requests from the Vrat scheduler. */}
                             <FestiveReminderScheduler />
                             {/* वापसी स्मरण — default-on, no setting: a ladder
                                 of weekday-deity nudges re-armed from every app

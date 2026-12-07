@@ -17,7 +17,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useEffect, useState } from 'react';
 
 import { OBSERVANCE_RULES } from './festivals';
-import { resolveObservancesForYear } from './festivalEngine';
+import { resolveObservancesForYear, exactObservanceYears, type ObservanceLocation } from './festivalEngine';
 import {
   EMPTY_KUL_RECORD,
   KUL_PARAMPARA_STORAGE_KEY,
@@ -26,7 +26,7 @@ import {
   serializeKulRecord,
   type KulRecord,
 } from './kulParampara';
-import type { ObservanceRule } from './types';
+import type { ObservanceRule, CalendarSystem } from './types';
 
 const RULE_BY_ID = new Map(OBSERVANCE_RULES.map((rule) => [rule.id, rule] as const));
 
@@ -37,17 +37,18 @@ export function kulVratRuleById(ruleId: string): ObservanceRule | null {
 const isRuleKnown = (ruleId: string): boolean => RULE_BY_ID.has(ruleId);
 
 /**
- * Next occurrence of the linked kul vrat — the bundled precomputed table via
- * the festival engine, the same no-location choice the vrat reminders make.
+ * Next occurrence of the linked kul vrat — the active calendar's ready observance years.
  * NOT `vratCatalog.getNextOccurrence`: that module drags the katha corpus, and
  * this store sits on the eagerly-loaded More stack (launch-graph budget).
  */
-export function nextKulVratOccurrence(ruleId: string, fromDate: Date): Date | null {
+export function nextKulVratOccurrence(ruleId: string, fromDate: Date, system: CalendarSystem = 'purnimant', city?: ObservanceLocation | null): Date | null {
   if (!RULE_BY_ID.has(ruleId)) return null;
   const year = fromDate.getFullYear();
   const start = new Date(year, fromDate.getMonth(), fromDate.getDate()).getTime();
   try {
-    const all = [...resolveObservancesForYear(year), ...resolveObservancesForYear(year + 1)];
+    const all = city !== undefined ? exactObservanceYears(year, system, city) : [
+      ...resolveObservancesForYear(year, system), ...resolveObservancesForYear(year + 1, system),
+    ];
     return (
       all
         .filter((item) => item.rule.id === ruleId && item.date.getTime() >= start)

@@ -423,7 +423,7 @@ export type TodayRecommendation = {
  * Within the festival tier: the curated festive-reminder mapping first, then the
  * observance rule's own `linkSectionId`, then `bestFestivals` discovery metadata.
  */
-export function getTodayRecommendationDetails(date: Date): TodayRecommendation[] {
+export function getTodayRecommendationDetails(date: Date, scoped?: ReturnType<typeof getObservancesForDate>): TodayRecommendation[] {
   const recommendations: TodayRecommendation[] = [];
   const seen = new Set<string>();
   const add = (entry: LibraryEntry | undefined, festival?: { hi: string; en: string }) => {
@@ -440,7 +440,7 @@ export function getTodayRecommendationDetails(date: Date): TodayRecommendation[]
   // still produce the weekday recommendations rather than an empty row.
   let observances: ReturnType<typeof getObservancesForDate> = [];
   try {
-    observances = getObservancesForDate(date);
+    observances = scoped ?? getObservancesForDate(date);
   } catch {
     observances = [];
   }
@@ -505,9 +505,9 @@ export type TodayFestival = {
  * names the same festival as the leading FOR TODAY card — and the same one the
  * morning's notification greeted the user with.
  */
-export function getTodayFestival(date: Date): TodayFestival | null {
+export function getTodayFestival(date: Date, scoped?: ReturnType<typeof getObservancesForDate>): TodayFestival | null {
   try {
-    for (const observance of getObservancesForDate(date)) {
+    for (const observance of scoped ?? getObservancesForDate(date)) {
       const festive = getFestiveReminderEntry(observance.rule.id);
       if (!festive) continue;
       return {

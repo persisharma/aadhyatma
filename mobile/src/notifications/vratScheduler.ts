@@ -6,6 +6,8 @@
  * the thin expo-notifications glue around it — mirroring `scheduler.ts`.
  */
 
+import { contentByLang } from '@/utils/localize';
+import { confirmedObservanceIds } from './observanceArm';
 import { Platform } from 'react-native';
 import * as Notifications from 'expo-notifications';
 import { ensureFamilyChannel, settleAfter } from './notificationChannels';
@@ -39,7 +41,8 @@ export async function cancelAllVratReminders(): Promise<void> {
 export async function scheduleVratReminders(
   inputs: VratReminderInput[],
   now: Date = new Date(),
-  lang: Lang = 'hi'
+  lang: Lang = 'hi',
+  confirmedCoverage?: Set<string>
 ): Promise<number> {
   const { planned } = planVratReminders(inputs, now, familyCap(Platform.OS, 'vrat'));
 
@@ -57,8 +60,8 @@ export async function scheduleVratReminders(
       identifier: p.identifier,
       content: {
         title,
-        body,
-        data: payload as unknown as Record<string, unknown>,
+        body: p.city ? `${body} · ${contentByLang(lang, p.city.labelHi, p.city.labelEn)}` : body,
+        data: { ...payload, ...(p.city ? { cityId: p.city.cityId, fireAt: p.fireDate.getTime() } : {}) },
         sound: 'default',
       },
       trigger: {
@@ -70,5 +73,12 @@ export async function scheduleVratReminders(
   });
 
   // Per-slot scheduling failure is non-fatal (see `armNotificationFamily`).
-  return settleAfter('vrat', armNotificationFamily(VRAT_NOTIF_PREFIX, slots));
+  const count = await settleAfter('vrat', armNotificationFamily(VRAT_NOTIF_PREFIX, slots));
+  if (!confirmedCoverage) return count;
+  const candidates = planned.filter(p => p.kind === 'dayOf' && p.city);
+  const held = await confirmedObservanceIds(slots, count);
+  for (const p of candidates) {
+    if (held.has(p.identifier)) confirmedCoverage.add(`${p.ruleId}:${p.occurrenceDateKey}`);
+  }
+  return count;
 }

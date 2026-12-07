@@ -90,9 +90,9 @@ export default function HomeScreen({ navigation }: Props) {
   const todayKey = useTodayKey();
   const today = React.useMemo(() => new Date(todayKey), [todayKey]);
   // A catalog festival day hangs the toran under the wordmark (design.md §55).
-  const todayFestival = React.useMemo(() => getTodayFestival(today), [today]);
   const [calendar] = usePanchangCalendarSystem();
   const observances = useObservancesForDate(today,calendar);
+  const todayFestival = React.useMemo(() => getTodayFestival(today, observances), [today, observances]);
   const occasion = observances.find(o => o.rule.category === 'festival') ?? observances[0];
 
   type TileItem = {
