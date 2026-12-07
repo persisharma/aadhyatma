@@ -367,6 +367,8 @@ The first-launch **feature tour** (`FeatureTour.tsx`), the **first-run setup she
 
 ### 6.2 Auto-opening surfaces — the no-stacking contract
 
+iOS automatic ratings use StoreKit after a completed action, at most once every two days. More → Rate opens the store directly. An attempted native request leaves the review outcome pending. Older binaries without the optional module skip the prompt. The custom star card and its response rules below apply to Android.
+
 Anything that opens itself over the app (the §6.1 trio, the reminder opt-in, the OTA update modal, the **rating prompt** of design.md §54) competes for the same moment. Two rules keep that from turning into a pile-up:
 
 1. **Every new auto-opening surface must be added to the rating gate's stand-down set.** `RatingPromptContext`'s `blockedBySurface` ORs the "this surface wants the screen" flags (`shouldShowOptIn`, `shouldShowFirstLaunchTour`, `shouldShowOnboardingSetup`, `shouldShowWhatsNew`). A new surface that skips this can land on top of the rating card, or under it. If the new surface's provider sits **below** `RatingPromptProvider` in `App.tsx`, hoist the flag rather than reaching down for it.
