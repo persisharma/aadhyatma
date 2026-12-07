@@ -54,3 +54,17 @@ from this repository.
 Repository ownership does not require a client URL change. `api.vedansh.app`
 can be added later, but requires DNS/TLS and a dual-host adoption window because
 released clients retain `api.incardible.in` until updated.
+
+## Product analytics (events)
+
+A third mobile endpoint, `POST /api/mobile/events`, ingests anonymous tap/screen
+events in batches (same bearer key, write-only, `AppEvent` table; taxonomy +
+allowlist in `backend/src/lib/eventTaxonomy.ts` / `backend/docs/metrics/events.md`).
+The client side is `mobile/src/analytics/` (offline queue + batched flush via
+`AnalyticsFlusher`, wired in `App.tsx`). Params are allowlisted (no free text /
+PII). The new `Install` table links `installId → pushToken` (reserved nullable
+`phone`/`email`, not collected) for behaviour-targeted push. Funnel / section /
+retention / reliability queries live in `ops/analytics.sql`. v1 request contracts
+are frozen by `backend/contract/` + the compat gate; breaking changes ship as
+`/api/mobile/v2/...`. CI auto-deploys the backend on change / OTA / build via
+`.github/workflows/backend-deploy.yml`.

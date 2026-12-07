@@ -95,6 +95,32 @@ export async function POST(req: Request) {
     skipDuplicates: true,
   });
 
+  // Additive: link the anonymous install to its push token so we can push-target
+  // by behaviour. Old behaviour is unchanged; this only writes the new Install
+  // table when the client includes installId. Never fails the request.
+  const rawInstallId = (body as { installId?: unknown }).installId;
+  const installId =
+    typeof rawInstallId === "string" ? rawInstallId.trim() : undefined;
+  if (installId && installId.length > 0 && installId.length <= MAX_DEVICE_ID_LENGTH) {
+    const rawPlatform = (body as { platform?: unknown }).platform;
+    const platform =
+      rawPlatform === "ios" || rawPlatform === "android" ? rawPlatform : null;
+    const rawPushToken = (body as { pushToken?: unknown }).pushToken;
+    const pushToken =
+      typeof rawPushToken === "string" && rawPushToken.trim().length > 0
+        ? rawPushToken.trim()
+        : uniqueIds[0] ?? null;
+    try {
+      await prisma.install.upsert({
+        where: { installId },
+        create: { installId, pushToken, platform },
+        update: { pushToken, platform },
+      });
+    } catch {
+      // Never let the identity link break device registration.
+    }
+  }
+
   return NextResponse.json({
     ok: true,
     submitted: deviceIds.length,

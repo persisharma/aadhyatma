@@ -72,3 +72,85 @@ FROM "DeviceHeartbeat";
 -- Remove only the documented cutover probe.
 DELETE FROM "DeviceHeartbeat"
 WHERE "installId" = 'vd-cutover-probe';
+
+
+-- ════════════════════════════════════════════════════════════════════════════
+-- Product analytics (AppEvent). All anonymous (installId only). Keep outputs
+-- aggregate — never select raw installId lists into a shared report.
+-- ════════════════════════════════════════════════════════════════════════════
+
+-- Most-visited sections (screen_view count + distinct installs), last 28 days.
+SELECT "screen", COUNT(*) AS views, COUNT(DISTINCT "installId") AS installs
+FROM "AppEvent"
+WHERE "eventName" = 'screen_view' AND "dayKey" >= to_char(CURRENT_DATE - 28, 'YYYY-MM-DD')
+GROUP BY "screen"
+ORDER BY views DESC;
+
+-- DAU / WAU / MAU from app opens.
+SELECT
+  COUNT(DISTINCT "installId") FILTER (WHERE "dayKey" = to_char(CURRENT_DATE, 'YYYY-MM-DD')) AS dau,
+  COUNT(DISTINCT "installId") FILTER (WHERE "dayKey" >= to_char(CURRENT_DATE - 6, 'YYYY-MM-DD')) AS wau,
+  COUNT(DISTINCT "installId") FILTER (WHERE "dayKey" >= to_char(CURRENT_DATE - 29, 'YYYY-MM-DD')) AS mau
+FROM "AppEvent"
+WHERE "eventName" IN ('app_open', 'app_start');
+
+-- Generic funnel helper: distinct installs that reached each step (edit the step
+-- list per funnel). Example = widget-add funnel.
+SELECT "eventName", COUNT(DISTINCT "installId") AS installs
+FROM "AppEvent"
+WHERE "eventName" IN ('widget_promo_seen', 'widget_add_tap', 'widget_setup_opened')
+GROUP BY "eventName"
+ORDER BY installs DESC;
+
+-- Notification-prompt funnel by app version (segment the opt-in gap).
+SELECT "appVersion",
+       COUNT(DISTINCT "installId") FILTER (WHERE "eventName" = 'notif_prompt_seen') AS prompted,
+       COUNT(DISTINCT "installId") FILTER (WHERE "eventName" = 'notif_prompt_result' AND params->>'result' = 'granted') AS granted
+FROM "AppEvent"
+WHERE "eventName" IN ('notif_prompt_seen', 'notif_prompt_result')
+GROUP BY "appVersion"
+ORDER BY prompted DESC;
+
+-- Rating funnel.
+SELECT "eventName", COUNT(DISTINCT "installId") AS installs
+FROM "AppEvent"
+WHERE "eventName" IN ('rating_trigger_eligible', 'rating_prompt_shown', 'in_app_sentiment', 'store_review_requested')
+GROUP BY "eventName"
+ORDER BY installs DESC;
+
+-- Reliability: error / ANR-proxy rate by screen + version (crashless/ANR bar).
+SELECT "appVersion", "screen",
+       COUNT(*) FILTER (WHERE "eventName" IN ('js_error', 'unhandled_rejection')) AS errors,
+       COUNT(*) FILTER (WHERE "eventName" = 'slow_frame') AS slow_frames
+FROM "AppEvent"
+WHERE "eventName" IN ('js_error', 'unhandled_rejection', 'slow_frame')
+GROUP BY "appVersion", "screen"
+ORDER BY errors DESC;
+
+-- Retention Dn: of installs first seen on a day, how many returned n days later.
+-- (Cohort = first app_open dayKey; edit the 1/7 offsets as needed.)
+WITH first_seen AS (
+  SELECT "installId", MIN("dayKey") AS cohort
+  FROM "AppEvent" WHERE "eventName" IN ('app_open', 'app_start')
+  GROUP BY "installId"
+),
+activity AS (
+  SELECT DISTINCT "installId", "dayKey" FROM "AppEvent"
+  WHERE "eventName" IN ('app_open', 'app_start')
+)
+SELECT f.cohort,
+       COUNT(DISTINCT f."installId") AS cohort_size,
+       COUNT(DISTINCT a1."installId") AS day1,
+       COUNT(DISTINCT a7."installId") AS day7
+FROM first_seen f
+LEFT JOIN activity a1 ON a1."installId" = f."installId"
+  AND a1."dayKey" = to_char(to_date(f.cohort, 'YYYY-MM-DD') + 1, 'YYYY-MM-DD')
+LEFT JOIN activity a7 ON a7."installId" = f."installId"
+  AND a7."dayKey" = to_char(to_date(f.cohort, 'YYYY-MM-DD') + 7, 'YYYY-MM-DD')
+GROUP BY f.cohort
+ORDER BY f.cohort DESC;
+
+-- Retention: delete AppEvent rows older than the raw-retention window (own table
+-- only). Run on a schedule. Adjust the window as needed.
+DELETE FROM "AppEvent"
+WHERE "dayKey" < to_char(CURRENT_DATE - 180, 'YYYY-MM-DD');

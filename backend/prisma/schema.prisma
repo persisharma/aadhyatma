@@ -52,3 +52,36 @@ model DeviceHeartbeat {
   @@id([installId, dayKey])
   @@index([dayKey])
 }
+
+// Tap/screen-level product-analytics events. Anonymous: keyed to installId only.
+// Params are allowlisted (see src/lib/eventTaxonomy.ts) — no free text / PII.
+model AppEvent {
+  id         BigInt   @id @default(autoincrement())
+  installId  String
+  eventName  String
+  screen     String?
+  tab        String?
+  params     Json?
+  appVersion String
+  platform   String
+  dayKey     String
+  eventAt    DateTime
+  receivedAt DateTime @default(now())
+
+  @@index([eventName, dayKey])
+  @@index([dayKey])
+  @@index([installId, eventAt])
+}
+
+// Install identity: links the anonymous installId to the push token so we can
+// push-target by behaviour. `phone`/`email` are RESERVED, nullable, and NOT
+// collected yet — present only so future contact-capture is an additive change.
+model Install {
+  installId String   @id
+  pushToken String?
+  platform  String?
+  phone     String?
+  email     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

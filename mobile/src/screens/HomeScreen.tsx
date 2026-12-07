@@ -37,6 +37,7 @@ import { useNewContent } from '@/contexts/NewContentContext';
 import { useTilePressController, TilePressProvider } from '@/contexts/TilePressContext';
 import { moreTabTarget, panchangTabTarget } from '@/navigation/entryRoutes';
 import { useTourTarget, scrollNodeIntoView } from '@/components/tour/tourTargets';
+import { emitEvent } from '@/analytics/eventBus';
 
 // The illustrated card sits below the category grid. Load its art and copy in
 // a separate chunk so the Home launch graph stays within its byte budget.
@@ -306,7 +307,10 @@ export default function HomeScreen({ navigation }: Props) {
       descEn: "Today's verse, Panchang, and japa on your home screen.",
       ctaHi: 'देखें', ctaEn: 'View',
       icon: <FeatureIcon name="home-widgets" />,
-      onPress: () => rootNav.navigate('MoreTab', moreTabTarget('WidgetGallery')),
+      onPress: () => {
+        void emitEvent('widget_add_tap');
+        rootNav.navigate('MoreTab', moreTabTarget('WidgetGallery'));
+      },
     },
   ];
 

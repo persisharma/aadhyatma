@@ -1,0 +1,28 @@
+{
+  "_comment": "Frozen v1 request contracts for the mobile endpoints. These mirror what released app builds send. The compat gate (src/__tests__/contract-compat.test.ts) replays each against the live route handler and asserts it is still accepted (non-4xx). A breaking change must ship as /v2, never by making one of these fail. Add a new key per live app version when a shape changes.",
+  "heartbeat": {
+    "installId": "vd-install-abc",
+    "platform": "ios",
+    "appVersion": "1.5.7",
+    "notifPermission": "granted",
+    "notifCanAskAgain": true,
+    "alarmEnabled": true,
+    "alarmCount": 2,
+    "dayKey": "2026-12-07"
+  },
+  "devices": {
+    "installId": "vd-install-abc",
+    "platform": "ios",
+    "pushToken": "ExponentPushToken[abc123]",
+    "deviceIds": ["ExponentPushToken[abc123]"]
+  },
+  "events": {
+    "installId": "vd-install-abc",
+    "platform": "ios",
+    "appVersion": "1.5.7",
+    "events": [
+      { "name": "screen_view", "screen": "GitaReader", "tab": "library", "dayKey": "2026-12-07" },
+      { "name": "app_open", "dayKey": "2026-12-07" }
+    ]
+  }
+}
