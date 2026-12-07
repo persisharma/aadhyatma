@@ -380,3 +380,7 @@ B1 Satyanarayan Aarti (17 Nov 2026) appends index 22 with nine pages from the co
 `getStuti` requires each chapter payload lazily. Catalog/search, static generated counts, artwork/backgrounds, discovery and verse-to-japa are integrated. New Daily Bhakti entries append to `versePoolFlat.ts`, preserving prior pool offsets. Chapter 1's IDs remain unchanged, as do saved references to the hidden old mixed Durga Kavach selection. Full source collation, original Hindi/English meaning decisions and exact exclusions are recorded in `docs/evaluations/remaining-content/saptashati-completion-sources.md`. Gujarati/Kannada retain the existing script/fallback policy. Browser component evidence and automated tests are distinct from still-pending native lifecycle, sharing, accessibility and performance acceptance. This section describes the PR implementation, not a merged release.
 
 Reader bookmark actions require a successful read of the complete local collection. More → Saved Verses offers Retry when a read fails or a stored record is unsupported.
+
+## Gopal Stotram
+
+`gopala-stotram` is the 17-verse Nārada Pañcarātra hymn beginning नवीननीरदश्यामं, including both phalashruti verses. The lazy payload in `data/stuti/gopala-stotram.json` records the collation and supplies original meanings in Hindi, English, Gujarati and Kannada. The shared Stuti reader opens from Stotram, the Krishna deity list, search and saved readings. Verse japa and Daily Bhakti use the same stable source ID. Krishna artwork comes from the existing reader, share and widget registries.

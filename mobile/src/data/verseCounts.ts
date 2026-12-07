@@ -26,6 +26,7 @@ export const hanumanBahukTotal = 44 as const;
 export const kalabhairavAshtakamTotal = 9 as const;
 export const shriSuktamTotal = 16 as const;
 export const kanakadharaStotramTotal = 22 as const;
+export const gopalaStotramTotal = 17 as const;
 export const adityaHridayamTotal = 31 as const;
 export const kabirBhaktiDoheTotal = 4 as const;
 export const rahimBhaktiDoheTotal = 4 as const;

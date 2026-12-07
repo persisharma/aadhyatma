@@ -31,6 +31,7 @@ import {
   kalabhairavAshtakamTotal,
   shriSuktamTotal,
   kanakadharaStotramTotal,
+  gopalaStotramTotal,
   adityaHridayamTotal,
   kabirBhaktiDoheTotal,
   rahimBhaktiDoheTotal,
@@ -138,6 +139,7 @@ export type Deity =
   | 'parshuram';
 
 export type LibraryEntry = {
+  searchAliases?: readonly string[];
   id: string;
   nameHi: string;
   nameEn: string;
@@ -1463,6 +1465,21 @@ export const library: readonly LibraryEntry[] = [
     category: 'granth',
     deities: [],
     verseCount: rahimBhaktiDoheTotal,
+  },
+
+  {
+    id: 'gopala-stotram',
+    nameHi: 'गोपाल स्तोत्रम्',
+    nameEn: 'Gopal Stotram',
+    searchAliases: ['Gopala Stotram', 'Gopal Stotra', 'Gopala Stotra', 'गोपालस्तोत्रम्', 'गोपाल स्तोत्र'],
+    sub: `${gopalaStotramTotal} श्लोक · अर्थ सहित`,
+    subEn: `${gopalaStotramTotal} verses · with meaning`,
+    thumb: 'गो',
+    status: 'active',
+    category: 'stotram',
+    deities: ['krishna'],
+    verseCount: gopalaStotramTotal,
+    addedInVersion: '1.5.8',
   },
 
   { id: 'kanakadhara-stotram', nameHi: 'कनकधारा स्तोत्रम्', nameEn: 'Kanakadhara Stotram', sub: '22 पाठांश · अर्थ सहित', subEn: '22 units · with meaning', thumb: 'क', status: 'active', category: 'stotram', deities: ['lakshmi'], verseCount: kanakadharaStotramTotal, addedInVersion: '1.5.7' },

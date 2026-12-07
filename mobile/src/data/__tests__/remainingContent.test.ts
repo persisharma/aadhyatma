@@ -13,7 +13,7 @@ import { readingLinks } from '../readingLinks';
 
 test('complete new texts have contiguous stable units and complete bilingual fields', () => {
   for (const [payload, count] of [
-    [getStuti('aditya-hridayam'),31], [getStuti('kanakadhara-stotram'),22], [getStuti('hanuman-bahuk'),44],
+    [getStuti('gopala-stotram'),17], [getStuti('aditya-hridayam'),31], [getStuti('kanakadhara-stotram'),22], [getStuti('hanuman-bahuk'),44],
     [getSuktam('shri-suktam'),16], [getAshtakam('kalabhairav-ashtakam'),9],
     [getStuti('durga-saptashati-chapter-1'),104], [getKavacham('durga-devi-kavacham'),56],
     [getStuti('durga-argala-stotram'),27], [getStuti('durga-kilak-stotram'),14],
@@ -40,6 +40,35 @@ test('Aditya Hridayam is a standalone Surya hymn with the complete published seq
   assert.ok(verses[0].lines[0].startsWith('ततो युद्धपरिश्रान्तं'));
   assert.ok(verses[3].lines[0].startsWith('आदित्यहृदयं पुण्यं'));
   assert.ok(verses[30].lines.at(-1)?.endsWith('वचस्त्वरेति॥'));
+});
+
+test('Gopal Stotram has one Krishna listing and all 17 verses are searchable', () => {
+  const id = 'gopala-stotram';
+  const entries = library.filter((item) => item.id === id);
+  assert.equal(entries.length, 1);
+  const [entry] = entries;
+  assert.equal(entry.category, 'stotram');
+  assert.equal(entry.status, 'active');
+  assert.deepEqual(entry.deities, ['krishna']);
+  assert.equal(entry.verseCount, 17);
+
+  const { verses } = getStuti(id);
+  assert.ok(verses[0].lines[0].startsWith('नवीननीरदश्यामं'));
+  assert.ok(verses[15].lines[0].startsWith('य एवं चिन्तयेद्देवं'));
+  assert.ok(verses[16].lines[1].endsWith('जायते ध्रुवम्॥'));
+  for (const verse of verses) {
+    assert.match(verse.meaningGu ?? '', /[\u0a80-\u0aff]/);
+    assert.match(verse.meaningKn ?? '', /[\u0c80-\u0cff]/);
+  }
+
+  const index = getSearchIndex();
+  for (const title of ['Gopal Stotram', 'Gopala Stotram', 'गोपालस्तोत्रम्']) {
+    assert.equal(runSearch(title, index).sections[0]?.entry.sourceId, id);
+  }
+  assert.equal(index.verses.filter((verse) => verse.sourceId === id).length, 17);
+  const finalVerse = runSearch('अचलां श्रियमाप्नोति', index).verses
+    .find(({ entry }) => entry.sourceId === id);
+  assert.equal(finalVerse?.entry.verseIndex, 16);
 });
 
 test('Vishnu core reaches the final thousand-name verse and labels protection separately', () => {
