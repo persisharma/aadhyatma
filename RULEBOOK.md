@@ -1713,6 +1713,10 @@ list, text Save/Share links, or Previous/Next buttons at the end of a page.
   title = lesson title, description = collection name within the 32-character
   budget, meta = page count, progress bar), `ListingScope`, `ListingSectionHeader`.
   It is in the listing guard list in `components/__tests__/ListingCard.test.tsx`.
+  The one row above the lesson groups is the customs door (§35): a `LinkRow` under its
+  own section header, shown under All and Symbols & worship — not a headline or
+  feature block. `FilterChip` and `ListingSearchField` (`components/sanatan/Primitives`)
+  are the hub's chip and search field, shared with the customs hub.
 - Turning pages never depends on scrolling to the end of a page: `PagerNavBar` is
   fixed under the pages. Its last-page action is the explicit Finish that records
   the final page and clears resume; forward turns still record the page left.
@@ -1853,3 +1857,55 @@ The devotional export reports settled geometry before artwork readiness, allowin
 
 
 B1 Satyanarayan Aarti (17 November 2026): the complete selected 1930 edition is appended at aarti index 22, with nine pages, original Hindi/English meanings and existing Vishnu art. Satyanarayan Puja instructions and handoff select this composition, not Om Jai Jagdish. Earlier indices stay fixed. Edition differences, rights basis, verification and native-pending evidence are recorded in `docs/evaluations/b1-satyanarayan-aarti/review.md`.
+
+
+## 35. Sanatan Parichay — प्रथा और मान्यता (ऐसा क्यों?)
+
+PRD-46 (प्रथा और मान्यता) is the customs learning collection inside Sanatan (§32), not
+a separate Home/More destination. `data/pratha/` holds all 208 stable records, their
+story provenance and publication states: 19 verified, 189 hidden drafts at integration
+(7 December 2026, rebuilt on the shared hub from PR #564). Do not regenerate the axis
+files, promote drafts or treat owner approval as source verification. The
+two-opened-independent-publication gate applies per story. `verification.ts`,
+verified-only selectors and the ten-Kartik pilot gate remain authoritative; month
+cards require three matching entries.
+
+- **Doors.** Home opens Sanatan. The hub has one customs row: a `LinkRow` under its own
+  `ListingSectionHeader`, shown under All and Symbols & worship and never in the
+  saved-only view, which opens `Pratha`. A hub search also lists the verified questions
+  it matches (`matchesPratha`), each opening `PrathaReader`. The Tulasi lesson links to
+  K6 through its related-reading list (`RelatedLesson` kind `pratha`); the link is
+  hidden while that row is unavailable, and the lesson never copies the longer
+  narratives. No More row, Home spotlight or global-Search row.
+- **Routes.** `Pratha`/`PrathaReader` mount lazily on the Home and Panchang stacks
+  (`PrathaStackParamList`), so Back retraces the entry stack. The observance
+  "यह क्यों?" card sits between the story and How to observe; the lunar-month card sits
+  beneath the Panchang sky. Both render nothing for a closed pilot or no verified row.
+- **Hub.** All reviewed questions is the year-round default; a month-card entry selects
+  that month. Hide empty categories and non-qualifying month chips. Search spans
+  verified questions in Hindi, English and the displayed Gujarati/Kannada scripts.
+- **Shared components.** The customs hub is the Sanatan hub's listing frame:
+  `ReaderHeader` (index), `LanguageToggle`, `ListingScope`, `ListingSearchField`,
+  `FilterChip`, and `LinkRow` rows carrying the complete question and practice. Customs
+  have no artwork, so this is a link listing, not a `ListingCard` listing; do not add a
+  placeholder thumbnail. The reader is the vrat katha shell: `ReaderPageCounter` with
+  page names, `ShareButton`, `ReadingProgressBar`, `ReaderControlRow` and
+  `KathaSectionPage`. The contextual cards use `ListingCardFrame` (catalog tone) and
+  import no Sanatan primitive, so Sanatan artwork stays out of the Panchang graph.
+- **Public projection.** §11.16 governs every public surface: tier, canon and reference
+  metadata stay in editorial records, never a footer, pill, narration or share
+  appendix. `prathaPages` is the one screen/speech/share projection: practice → each
+  complete story (with concise folk/regional context) → meaning → optional bodh → real
+  in-app hand-offs and the family-tradition footer.
+- **Launch graph.** Only `data/pratha/index.ts` and `types.ts` may be statically
+  reachable from the app entry; the corpus loads through the `require()` thunks
+  (`data/__tests__/launchGraph.test.ts`).
+- **Preserve.** Existing Sanatan saved/progress keys and every festival/muhurat
+  behaviour. There is no customs save or progress store. The reader follows settled
+  paging, not every scroll frame.
+- **Gates.** `data/pratha/__tests__/prathaContent.test.ts`,
+  `screens/__tests__/PrathaExperience.test.tsx`,
+  `navigation/__tests__/prathaBackNavigation.test.ts`, the customs cases in
+  `screens/__tests__/SanatanParichay.test.tsx`, `.maestro/pratha-smoke.yaml` and the
+  Sanatan four-script × two-size native matrix. Renderer evidence does not establish
+  native layout, exported-image correctness or Android ANR acceptance.

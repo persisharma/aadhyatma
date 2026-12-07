@@ -13,6 +13,11 @@ This folder holds the product roadmap and PRDs for upcoming releases.
   First release: two complete deity collections, twelve symbol introductions and six foundational lessons;
   links to existing deity/Navgraha content, with later scripture, calendar and temple learning.
 
+- [**PRD-46 — प्रथा और मान्यता · "ऐसा क्यों करते हैं?"**](./prds/46-pratha-manyata.md) — **integrated into Sanatan Parichay (2026-12-07).**
+  The why behind a custom: practice → story or stories → meaning. 208 rows in `data/pratha/`; 19 verified
+  and visible (13 Kartik, 3 Margashirsha, Lohri, Shattila Ekadashi, Mahashivratri), 189 hidden drafts.
+  Doors: the Sanatan hub, its search, the observance page and the Panchang month card. RULEBOOK §35.
+  Content verification, not code, sets the schedule. (Shares its number with the PRD below; cited by name.)
 - [**PRD-46 — पहली बार · First-launch asks**](./prds/46-first-launch-asks.md) — **plan for review (2026-10-30).**
   Language → city → reminders on the first open, one ask per screen with its reason; widgets on a later
   day; our own reminder re-ask until yes (the OS prompt itself cannot repeat). Prototype:

@@ -10,6 +10,7 @@ export function openSanatanRelated(navigation:NativeStackNavigationProp<HomeStac
   case 'deity':navigation.push('DeityDetail',{deityId:target.id});return;
   case 'graha':navigation.push('GrahaReference',target.id?{focusGraha:target.id}:undefined);return;
   case 'temples':navigation.push('TheerthMap',{});return;
+  case 'pratha':navigation.push('PrathaReader',{prathaId:target.id});return;
   case 'reading':{
    // Read the active registry only on an explicit action, not at lesson import.
    const {library}=require('@/data/texts') as typeof import('@/data/texts');

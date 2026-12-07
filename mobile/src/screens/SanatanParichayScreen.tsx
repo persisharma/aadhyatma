@@ -1,21 +1,19 @@
 import React, { useState } from 'react';
-import { Alert, Keyboard, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { HomeStackParamList } from '@/navigation/types';
-import { useGitaLanguage } from '@/data/gita/language';
-import { scriptTitleFont, titleFontByLang } from '@/utils/langType';
 import { useTheme } from '@/theme/ThemeContext';
 import { getSanatanTopic, getSanatanTopics, searchSanatanMatches, type SanatanTopic } from '@/data/sanatan-parichay';
 import { sanatanArtwork, sanatanThumbFocus } from '@/data/sanatan-parichay/artwork';
 import { useSanatanLearning } from '@/data/sanatan-parichay/store';
 import ReaderHeader from '@/components/ReaderHeader';
 import LanguageToggle from '@/components/LanguageToggle';
-import TextField from '@/components/TextField';
-import AppIcon from '@/components/AppIcon';
 import BookmarkButton from '@/components/BookmarkButton';
 import ListingCard, { ListingScope, ListingSectionHeader, ListingThumbImage } from '@/components/ListingCard';
-import { Action, Copy, LinkRow, useSanatanText } from '@/components/sanatan/Primitives';
+import { Action, Copy, FilterChip, LinkRow, ListingSearchField, useSanatanText } from '@/components/sanatan/Primitives';
+import { getAllPratha, hasPratha } from '@/data/pratha';
+import { matchesPratha } from '@/data/pratha/presentation';
 
 // Hindi, short English chip, and the group key the lessons carry. English accessibility
 // labels so Maestro can target a chip in any reading language (as AreaFilterChips).
@@ -26,15 +24,13 @@ const FILTERS = [
   ['समय और ज्ञान', 'Knowledge', 'Time & knowledge', 'Filter: time and knowledge'],
 ] as const;
 const SANSKAR_LABELS = ['संस्कार', 'Sanskar', 'Good Habits', 'સંસ્કાર', 'ಸಂಸ್ಕಾರ'];
-const CHIP_FONT_CAP = 1.25;
 
 type Props = NativeStackScreenProps<HomeStackParamList, 'SanatanParichay'>;
 
 /** The Sanatan Parichay hub: the shared listing frame (design.md §82) over thirteen lessons. */
 export default function SanatanParichayScreen({ navigation }: Props) {
   const t = useSanatanText();
-  const { lang } = useGitaLanguage();
-  const { colors, radii, spacing, typography } = useTheme();
+  const { colors, spacing } = useTheme();
   const learning = useSanatanLearning();
   const [query, setQuery] = useState('');
   const [savedOnly, setSavedOnly] = useState(false);
@@ -46,6 +42,10 @@ export default function SanatanParichayScreen({ navigation }: Props) {
   // A search hit opens the page that matched (a taught term or page heading), as global Search does.
   const matches = searchSanatanMatches(query).filter(({ topic: x }) => (!savedOnly || learning.saved.includes(x.id)) && (!group || x.group[1] === group));
   const topics = matches.map(match => match.topic);
+  // Customs (प्रथा और मान्यता) live inside this hub: one door under All/Worship, and a
+  // search also returns the verified questions it matches. Saved-only never implies them.
+  const showCustoms = !savedOnly && (!group || group === 'Symbols & worship') && hasPratha();
+  const customs = showCustoms && search ? getAllPratha().filter(entry => matchesPratha(entry, query)) : [];
   const resume = learning.resume && getSanatanTopic(learning.resume.id);
   const thumb = (id: string) => <ListingThumbImage source={sanatanArtwork[id]} focusX={sanatanThumbFocus[id]} />;
   const pages = (count: number) => `${count} ${t(['पृष्ठ', count === 1 ? 'page' : 'pages'])}`;
@@ -71,40 +71,37 @@ export default function SanatanParichayScreen({ navigation }: Props) {
       <ListingScope testID="sanatan-scope">
         {t([`${getSanatanTopics().length} परिचय · चित्रों के साथ सरल उत्तर`, `${getSanatanTopics().length} introductions · simple answers with pictures`])}
       </ListingScope>
-      <View style={styles.search}>
-        <TextField variant="search" testID="sanatan-search" accessibilityLabel={t(['परिचय खोजें','Search introductions'])}
-          // Short enough for one line at the largest text sizes: a wrapped hint is
-          // clipped, and the field then scrolls itself instead of the page (Android).
-          placeholder={t(['स्वस्तिक, दिक्पाल…','Swastika, Dikpal…'])}
-          placeholderTextColor={colors.inkMuted} value={query} onChangeText={setQuery}
-          autoCorrect={false} autoCapitalize="none" returnKeyType="search" onSubmitEditing={() => Keyboard.dismiss()}
-          style={{ height: undefined, minHeight: 48, paddingVertical: 10, paddingLeft: 44, color: colors.ink, fontFamily: titleFontByLang(lang), lineHeight: 24 }} />
-        <View pointerEvents="none" style={styles.searchIcon}><AppIcon name="search" size={20} color={colors.saffronDeep} /></View>
-      </View>
+      {/* Short enough for one line at the largest text sizes: a wrapped hint is
+          clipped, and the field then scrolls itself instead of the page (Android). */}
+      <ListingSearchField testID="sanatan-search" accessibilityLabel={t(['परिचय खोजें','Search introductions'])}
+        placeholder={t(['स्वस्तिक, दिक्पाल…','Swastika, Dikpal…'])} value={query} onChangeText={setQuery} />
       <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" accessibilityLabel="Lesson filter"
         style={{ flexGrow: 0, marginHorizontal: -spacing.readingGutter }}
         contentContainerStyle={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: spacing.readingGutter }}>
-        {FILTERS.map(([hi, en, value, a11y]) => {
-          const selected = group === value;
-          return <Pressable key={value} testID={`sanatan-filter-${value ? value.split(' ')[0].toLowerCase() : 'all'}`}
-            accessibilityRole="button" accessibilityState={{ selected }} accessibilityLabel={a11y} onPress={() => setGroup(value)}
-            style={({ pressed }) => [styles.chip, { borderRadius: radii.pill, borderColor: selected ? colors.cardActiveBorder : colors.divider,
-              backgroundColor: selected ? colors.saffronTint : colors.parchmentSoft }, pressed && { opacity: 0.7 }]}>
-            <Text numberOfLines={1} maxFontSizeMultiplier={CHIP_FONT_CAP} style={{ ...typography.listingScope,
-              fontFamily: scriptTitleFont(lang, typography.cardHindi.fontFamily), color: selected ? colors.saffronDeep : colors.inkSoft }}>{t([hi, en])}</Text>
-          </Pressable>;
-        })}
+        {FILTERS.map(([hi, en, value, a11y]) => <FilterChip key={value} testID={`sanatan-filter-${value ? value.split(' ')[0].toLowerCase() : 'all'}`}
+          label={t([hi, en])} accessibilityLabel={a11y} selected={group === value} onPress={() => setGroup(value)} />)}
       </ScrollView>
       {resume && learning.resume && <View style={{ gap: spacing.md }}>
         <ListingSectionHeader>{t(['जहाँ छोड़ा था','Continue reading'])}</ListingSectionHeader>
         {card(resume, learning.resume.page)}
+      </View>}
+      {showCustoms && !search && <View style={{ gap: spacing.md }}>
+        <ListingSectionHeader>{t(['प्रथा और मान्यता', 'Customs & traditions'])}</ListingSectionHeader>
+        <LinkRow testID="sanatan-pratha" label={t(['ऐसा क्यों करते हैं?', 'Why do we do this?'])}
+          description={t(['दीपदान, तुलसी विवाह, अन्नकूट… परम्पराओं के पीछे की कथा और भाव', 'Deepdaan, Tulasi Vivaha, Annakoot… the stories and meanings behind customs'])}
+          onPress={() => navigation.navigate('Pratha')} />
       </View>}
       {learning.error && <Action label={t(['सहेजी प्रगति फिर लोड करें','Retry loading progress'])} onPress={() => void learning.hydrate().catch(failed)} />}
       {[...new Set(topics.map(x => x.group[1]))].map(key => <View key={key} style={{ gap: spacing.md }}>
         <ListingSectionHeader>{t(topics.find(x => x.group[1] === key)!.group)}</ListingSectionHeader>
         {topics.filter(x => x.group[1] === key).map(topic => card(topic))}
       </View>)}
-      {!topics.length && <Copy>{t(['कोई परिचय नहीं मिला। दूसरा शब्द आज़माएँ।','No introductions found. Try another word.'])}</Copy>}
+      {customs.length > 0 && <View style={{ gap: spacing.md }}>
+        <ListingSectionHeader>{t(['प्रथा और मान्यता · ऐसा क्यों?', 'Customs & traditions · Why?'])}</ListingSectionHeader>
+        {customs.map(entry => <LinkRow key={entry.id} testID={`sanatan-pratha-${entry.id}`} label={t([entry.questionHi, entry.questionEn])}
+          description={t([entry.practiceHi, entry.practiceEn])} onPress={() => navigation.navigate('PrathaReader', { prathaId: entry.id })} />)}
+      </View>}
+      {!topics.length && !customs.length && <Copy>{t(['कोई परिचय नहीं मिला। दूसरा शब्द आज़माएँ।','No introductions found. Try another word.'])}</Copy>}
       {!savedOnly && (!search || SANSKAR_LABELS.some(label => label.toLowerCase().includes(search.toLowerCase()))) && <View style={{ gap: spacing.md }}>
         <ListingSectionHeader>{t(['यह भी देखें','See also'])}</ListingSectionHeader>
         <LinkRow testID="sanatan-sanskar" label={t(['संस्कार','Sanskar'])}
@@ -114,9 +111,3 @@ export default function SanatanParichayScreen({ navigation }: Props) {
     </ScrollView>
   </SafeAreaView>;
 }
-
-const styles = StyleSheet.create({
-  search: { justifyContent: 'center' },
-  searchIcon: { position: 'absolute', left: 14 },
-  chip: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 16, borderWidth: 1 },
-});
