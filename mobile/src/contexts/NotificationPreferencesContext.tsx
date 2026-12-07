@@ -11,7 +11,6 @@ import { AppState, Platform, type AppStateStatus } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Notifications from 'expo-notifications';
 import {
-  IncompleteVerseSchedule,
   cancelAllDailyVerseNotifications,
   scheduleDailyVerseRollingWindow,
 } from '@/notifications/scheduler';
@@ -335,8 +334,8 @@ export function NotificationPreferencesProvider({
           new Date(),
           lang,
           dayAngas, true,
-        ).catch(error => {
-          if (!cancelled && error instanceof IncompleteVerseSchedule) setVerseArmFailed(true);
+        ).catch(() => {
+          if (!cancelled) setVerseArmFailed(true);
         });
       } else {
         await cancelAllDailyVerseNotifications().catch(() => undefined);
