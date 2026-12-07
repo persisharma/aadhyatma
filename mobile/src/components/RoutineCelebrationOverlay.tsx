@@ -28,12 +28,12 @@ import { useRatingAsk } from '@/contexts/ratingAsk';
 export default function RoutineCelebrationOverlay() {
   const { lang } = useGitaLanguage();
   const { entries, doneCount, total, hasRoutine } = useRoutineToday();
-  const { celebratedSignatureToday, markCelebrated, isLoading } = useRoutines();
+  const { celebratedSignatureToday, markCelebrated, isLoading, listStatus, doneStatus, celebrationStatus } = useRoutines();
   const requestRatingAsk = useRatingAsk();
 
   const status = bannerStatus({ hasRoutine, doneCount, total });
   const sig = completionSignature(entries.map((e) => e.key));
-  const fire = shouldCelebrateCompletion(status, sig, celebratedSignatureToday, !isLoading);
+  const fire = shouldCelebrateCompletion(status, sig, celebratedSignatureToday, !isLoading && ![listStatus, doneStatus, celebrationStatus].includes('error'));
 
   const [shower, setShower] = useState<{ caption: string; sig: string } | null>(null);
   const firedSig = useRef<string | null>(null);

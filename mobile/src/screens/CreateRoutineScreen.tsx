@@ -1,3 +1,4 @@
+import RoutineStorageBoundary from '@/components/RoutineStorageBoundary';
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -30,6 +31,7 @@ export default function CreateRoutineScreen({ navigation }: Props) {
   const create = () => {
     if (!mode || !nameReady) return;
     const id = createRoutine(nameHi || nameEn, nameEn || nameHi, mode);
+    if (!id) return;
     navigation.replace('RoutineAddItems', { routineId: id });
   };
 
@@ -61,6 +63,7 @@ export default function CreateRoutineScreen({ navigation }: Props) {
           </Text>
         </View>
 
+      <RoutineStorageBoundary>
         <KeyboardAwareScrollView
           contentContainerStyle={[styles.scroll, { paddingHorizontal: spacing.xxl }]}
           showsVerticalScrollIndicator={false}
@@ -180,6 +183,7 @@ export default function CreateRoutineScreen({ navigation }: Props) {
             </>
           )}
         </KeyboardAwareScrollView>
+      </RoutineStorageBoundary>
       </SafeAreaView>
     </View>
   );

@@ -1,3 +1,4 @@
+import RoutineStorageBoundary from '@/components/RoutineStorageBoundary';
 import React, { useEffect } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { useIsFocused } from '@react-navigation/native';
@@ -25,7 +26,7 @@ type Props = NativeStackScreenProps<HomeStackParamList, 'RoutineDetail'>;
 export default function RoutineDetailScreen({ navigation, route }: Props) {
   const { colors, typography, spacing, radii } = useTheme();
   const { lang } = useGitaLanguage();
-  const { routines, removeItem, deleteRoutine, setReminder } = useRoutines();
+  const { listStatus, routines, removeItem, deleteRoutine, setReminder } = useRoutines();
   const { permissionStatus, canAskAgain, requestPermission } = useNotificationPreferences();
 
   const routine = routines.find((r) => r.id === route.params.routineId);
@@ -38,13 +39,15 @@ export default function RoutineDetailScreen({ navigation, route }: Props) {
   // sibling RoutineAddItems guard, double-popped past My Routines to the empty
   // Today screen. The focus + effect guard makes delete a single, clean pop.
   useEffect(() => {
-    if (isFocused && !routine) {
+    if (isFocused && listStatus === 'ready' && !routine) {
       navigation.goBack();
     }
-  }, [isFocused, routine, navigation]);
+  }, [isFocused, listStatus, routine, navigation]);
 
   if (!routine) {
-    return null;
+    return <RoutineShell titleHi="साधना" titleEn="Routine" onBack={() => navigation.goBack()}>
+      <RoutineStorageBoundary>{null}</RoutineStorageBoundary>
+    </RoutineShell>;
   }
   const isWeekday = routine.mode === 'weekday';
 

@@ -194,3 +194,51 @@ describe('RoutineContext — timestamped done marks (PRD-10)', () => {
     expect(get().isManualDone('r1:a')).toBe(false);
   });
 });
+
+describe('weekday practice membership', () => {
+  const unit = { sourceId: 'hanuman', kind: 'japam' as const, targetRounds: 1 };
+  const saved = { ...unit, id: 'old', weekdays: [2], targetRounds: 5 };
+  const reminder = { hour: 7, minute: 15 };
+  async function hydrate(mode = 'weekday') {
+    store[ROUTINES_KEY] = JSON.stringify([{ id: 'r', mode, reminder, items: [saved] }]);
+    const get = mountProbe();
+    await act(async () => undefined);
+    return get;
+  }
+  it('edits the same item across two immediate taps and a restart', async () => {
+    const get = await hydrate();
+    act(() => get().markManualDone('r:old'));
+    const tap = () => get().togglePractice('r', unit, 6);
+    act(() => { tap(); });
+    expect(get().routines[0].items).toEqual([{ ...saved, weekdays: [2, 6] }]);
+    act(() => { tap(); });
+    expect(get().routines[0].items).toEqual([saved]);
+    act(() => { tap(); tap(); });
+    const restarted = mountProbe();
+    await act(async () => undefined);
+    expect(restarted().routines[0]).toMatchObject({ items: [saved], reminder });
+    expect(restarted().isManualDone('r:old')).toBe(true);
+  });
+  it('requires explicit removal of the last day and invalidates stale confirmation', async () => {
+    const get = await hydrate();
+    const confirm = get().togglePractice('r', unit, 2);
+    expect(get().routines[0].items).toEqual([saved]);
+    act(() => { get().togglePractice('r', unit, 6); confirm?.(); });
+    expect(get().routines[0].items[0].weekdays).toEqual([2, 6]);
+    act(() => { get().togglePractice('r', unit, 6); get().togglePractice('r', unit, 2)?.(); });
+    expect(get().routines[0].items).toEqual([]);
+  });
+  it('keeps chapters, whole text and mantra independent in daily mode', async () => {
+    const get = await hydrate('daily');
+    const chapter = { sourceId: unit.sourceId, kind: 'chapter' as const, chapter: 1 };
+    act(() => {
+      get().togglePractice('r', chapter, 6);
+      get().togglePractice('r', { ...chapter, chapter: 2 }, 6);
+      get().togglePractice('r', { sourceId: unit.sourceId, kind: 'section' }, 6);
+      get().togglePractice('r', unit, 6);
+    });
+    expect(get().routines[0].items.map(i => [i.kind, i.chapter, i.weekdays])).toEqual([
+      ['chapter', 1, undefined], ['chapter', 2, undefined], ['section', undefined, undefined],
+    ]);
+  });
+});

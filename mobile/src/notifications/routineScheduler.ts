@@ -31,6 +31,13 @@ export async function cancelAllRoutineReminders(): Promise<void> {
   await settleAfter('routine', cancelNotificationFamily(ROUTINE_NOTIF_PREFIX));
 }
 
+/** With unknown completion, only disabled or deleted routines can safely lose slots. */
+export async function pruneDisabledRoutineReminders(enabled: Set<string>): Promise<void> {
+  const prefix = ROUTINE_NOTIF_PREFIX + ':';
+  await settleAfter('routine', cancelNotificationFamily(ROUTINE_NOTIF_PREFIX, id =>
+    id.startsWith(prefix) && !enabled.has(id.slice(prefix.length, id.lastIndexOf(':')))));
+}
+
 /**
  * Re-arm routine reminders: cancel ours, then schedule the planned set.
  * Idempotent and safe to call on every app foreground. Returns the count
@@ -39,7 +46,8 @@ export async function cancelAllRoutineReminders(): Promise<void> {
 export async function scheduleRoutineReminders(
   inputs: RoutineReminderInput[],
   now: Date = new Date(),
-  lang: Lang = 'hi'
+  lang: Lang = 'hi',
+  stillCurrent: () => boolean = () => true
 ): Promise<number> {
   const { planned } = planRoutineReminders(
     inputs,
@@ -49,6 +57,9 @@ export async function scheduleRoutineReminders(
   );
 
   const channelId = planned.length > 0 ? await ensureFamilyChannel('routine', lang) : undefined;
+
+  // Channel setup may finish after a revocation, deletion or newer plan.
+  if (!stillCurrent()) return 0;
 
   const slots: FamilySlot[] = planned.map((p) => {
     const { title, body } = formatRoutineReminderContent(p, lang);
