@@ -99,4 +99,22 @@ describe('analytics eventBus', () => {
   it('never throws on bad input', async () => {
     await expect(emitEvent('screen_view', { params: { bad: Symbol('x') as unknown as string } }, NOW)).resolves.toBeUndefined();
   });
+
+  // API failure must never surface to the UI: emit/flush are fire-and-forget and
+  // can only ever resolve — a down/timed-out/5xx endpoint just keeps the queue.
+  it('swallows an API/network failure: flush resolves, queue is kept (UI-safe)', async () => {
+    mockOutcome = 'retryable';
+    global.fetch = jest.fn(async () => {
+      throw new Error('network down');
+    }) as unknown as typeof fetch;
+    await emitEvent('app_open', {}, NOW);
+    await expect(flushEvents(NOW)).resolves.toBeUndefined();
+    expect(await readQueue()).toHaveLength(1); // retained for a later flush; nothing thrown
+  });
+
+  it('emit never throws even if the storage write fails', async () => {
+    const spy = jest.spyOn(AsyncStorage, 'setItem').mockRejectedValueOnce(new Error('disk full'));
+    await expect(emitEvent('app_open', {}, NOW)).resolves.toBeUndefined();
+    spy.mockRestore();
+  });
 });
