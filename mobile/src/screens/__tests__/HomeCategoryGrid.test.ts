@@ -20,7 +20,7 @@ describe('Home "और जानें" row', () => {
 
   test('offers every discovery card, not a fixed pair', () => {
     const keys = [...list.matchAll(/key: '([a-z-]+)'/g)].map(match => match[1]);
-    expect(keys).toEqual(['darshan', 'puja-vidhi', 'routine', 'daily-bhakti', 'daan-punya', 'sankalp',
+    expect(keys).toEqual(['puja-vidhi', 'routine', 'daily-bhakti', 'daan-punya', 'sankalp',
       'pitru-smaran', 'jijnasa', 'theerth', 'home-widgets']);
     expect(source).toContain('testID="home-discover-carousel"');
     expect(source).toContain('testID={`home-discover-${item.key}`}');
