@@ -57,6 +57,8 @@ const READERS: Record<string, (() => Shown[]) | 'prose' | 'refs-gita'> = {
   'gita-saar': 'refs-gita',
   // GarudPuranPage: editorial prose pages, no recited verse lines.
   'garud-puran': 'prose',
+  // Katha Vachan is a Hindi prose manuscript with occasional cited recitations.
+  'katha-vachan': 'prose',
   // SundarkandVersePage (Rāmcharitmānas and Vālmīki re-export it): labelHi
   sundarkand: () =>
     sundarkandChaptersManifest.flatMap((c) =>

@@ -9,6 +9,8 @@ export function formatLocation(progress: ReadingProgress): { hi: string; en: str
     case 'durga-chalisa':
     case 'ganesh-chalisa':
       return { hi: `पद ${verseNum}`, en: `Verse ${verseNum}` };
+    case 'katha-vachan':
+      return { hi: `खंड ${progress.chapter} · कथा ${verseNum}`, en: `Chapter ${progress.chapter} · Story ${verseNum}` };
     case 'garud-puran':
       return {
         hi: `पाठ ${progress.chapter} · पृष्ठ ${verseNum}`,

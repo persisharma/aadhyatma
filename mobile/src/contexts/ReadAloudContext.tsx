@@ -52,6 +52,8 @@ export type ReadAloudStatus = 'idle' | 'speaking' | 'paused';
 export type ReadAloudSession = {
   sourceId: string;
   totalPages: number;
+  /** Fixed-language manuscripts can use a voice independent of the interface. */
+  speechTarget?: SpeechTarget;
   /** Chunks for a page in verse-space. `null` means "not a verse page" (a chapter sentinel). */
   chunksFor: (pageIndex: number) => ReadAloudChunk[] | null;
   scrollToPage: (pageIndex: number) => void;
@@ -61,6 +63,7 @@ type ReadAloudContextValue = {
   /** A usable voice exists for the current reading language. */
   available: boolean;
   availability: VoiceAvailability;
+  availabilityFor?: (target: SpeechTarget) => VoiceAvailability;
   status: ReadAloudStatus;
   /** `sourceId` of the reader currently speaking, so other readers stay idle. */
   activeSourceId: string | null;
@@ -243,11 +246,12 @@ export function ReadAloudProvider({ children }: { children: React.ReactNode }) {
     []
   );
 
-  const availability = useMemo<VoiceAvailability>(() => {
+  const availabilityFor = useCallback((requested: SpeechTarget): VoiceAvailability => {
     if (probeFailed) return 'unavailable';
     if (voices === null) return 'unknown';
-    return resolveVoice(target, voices) ? 'ready' : 'unavailable';
-  }, [voices, target, probeFailed]);
+    return resolveVoice(requested, voices) ? 'ready' : 'unavailable';
+  }, [voices, probeFailed]);
+  const availability = availabilityFor(target);
 
   // Read by `start`/`speakPreview`, which must not re-create on every probe change.
   const availabilityRef = useRef(availability);
@@ -257,12 +261,12 @@ export function ReadAloudProvider({ children }: { children: React.ReactNode }) {
 
   // The user may leave to install voice data; re-probe when they come back.
   useEffect(() => {
-    if (availability !== 'unavailable') return undefined;
+    if (availability !== 'unavailable' && !(voices && availabilityFor('hi') === 'unavailable')) return undefined;
     const sub = AppState.addEventListener('change', (next) => {
       if (next === 'active') probe();
     });
     return () => sub.remove();
-  }, [availability, probe]);
+  }, [availability, availabilityFor, voices, probe]);
 
   // Speech has no lock-screen surface, and auto-advancing pages the user cannot see
   // is worse than silence — so background means stop, not pause.
@@ -312,8 +316,11 @@ export function ReadAloudProvider({ children }: { children: React.ReactNode }) {
         stop();
       }, START_WATCHDOG_MS);
 
+      const voiceTarget = sessionRef.current?.speechTarget ?? target;
+      const voice = voiceTarget === target ? voiceRef.current
+        : voices && resolveVoice(voiceTarget, voices, prefsRef.current.voiceByTarget[voiceTarget]);
       Speech.speak(chunks[index].text, {
-        ...speakOptionsFor(target, voiceRef.current, prefsRef.current.rate, nativePlatform()),
+        ...speakOptionsFor(voiceTarget, voice, prefsRef.current.rate, nativePlatform()),
         onStart: () => clearWatchdog(),
         onDone: () => {
           if (token !== tokenRef.current) return;
@@ -329,7 +336,7 @@ export function ReadAloudProvider({ children }: { children: React.ReactNode }) {
         },
       });
     },
-    [clearWatchdog, stop, target]
+    [clearWatchdog, stop, target, voices]
   );
   speakChunkRef.current = speakChunk;
 
@@ -369,7 +376,7 @@ export function ReadAloudProvider({ children }: { children: React.ReactNode }) {
       // Refuse to speak a language this device has no voice for. Without this, the
       // engine would silently use its default voice — reading Kannada text aloud in
       // English — which is the whole failure mode the per-language design prevents.
-      if (availabilityRef.current === 'unavailable') return;
+      if ((session.speechTarget ? availabilityFor(session.speechTarget) : availabilityRef.current) === 'unavailable') return;
 
       const chunks = session.chunksFor(pageIndex);
       if (chunks === null) return;
@@ -397,7 +404,7 @@ export function ReadAloudProvider({ children }: { children: React.ReactNode }) {
           else speakChunkRef.current(token, 0);
         });
     },
-    [clearWatchdog]
+    [clearWatchdog, availabilityFor]
   );
 
   /**
@@ -457,6 +464,7 @@ export function ReadAloudProvider({ children }: { children: React.ReactNode }) {
 
   const value = useMemo<ReadAloudContextValue>(
     () => ({
+      availabilityFor,
       available: availability === 'ready' || availability === 'unknown',
       availability,
       status,
@@ -473,6 +481,7 @@ export function ReadAloudProvider({ children }: { children: React.ReactNode }) {
       ensureVoices,
     }),
     [
+      availabilityFor,
       availability,
       status,
       activeSourceId,

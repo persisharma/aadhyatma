@@ -94,6 +94,7 @@ const sourceBackgrounds: Record<string, BackgroundImage> = {
   'hanuman-chalisa': chalisaImages.ram_hanuman,
   'bhagavad-gita': gitaImages.krishna_arjuna_vishvarupa,
   [BHAGAVATAM_ID]: backgroundImages.category_granth_open_scripture,
+  'katha-vachan': backgroundImages.category_granth_open_scripture,
   'garud-puran': garudPuranImages.cover,
   'gita-saar': gitaImages.krishna_arjuna_vishvarupa,
   sundarkand: chalisaImages.hanuman_sea,

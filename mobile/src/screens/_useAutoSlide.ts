@@ -307,7 +307,8 @@ export function useReaderPlayback<T>(args: ReaderPagerArgs<T>): {
 } {
   const readAloud = useReaderReadAloud(args);
   const { sourceId, data, offset, verseCount, currentIndex, listRef } = args;
-  const { lang } = useGitaLanguage();
+  const { lang: readingLanguage } = useGitaLanguage();
+  const lang = args.contentLanguage ?? readingLanguage;
 
   // Paced on what the page shows: verse lines, meaning and commentary in the
   // reading language — the same text read-aloud would speak with everything on.

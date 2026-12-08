@@ -386,3 +386,16 @@ Reader bookmark actions require a successful read of the complete local collecti
 ## Gopal Stotram
 
 `gopala-stotram` is the 17-verse Nārada Pañcarātra hymn beginning नवीननीरदश्यामं, including both phalashruti verses. The lazy payload in `data/stuti/gopala-stotram.json` records the collation and supplies original meanings in Hindi, English, Gujarati and Kannada. The shared Stuti reader opens from Stotram, the Krishna deity list, search and saved readings. Verse japa and Daily Bhakti use the same stable source ID. Krishna artwork comes from the existing reader, share and widget registries.
+
+### Katha Vachan
+
+Granth → Katha Vachan opens the 93-story Hindi manuscript in 19 ordered chapters.
+The catalog loads the chapter manifest. Entering a chapter loads its two to six
+stories from bundled JSON. Each story is one horizontally paged, vertically
+scrollable unit. The counter opens its chapter's story titles. Progress,
+bookmarks and search resolve the same one-based chapter and zero-based story
+index. Keep existing positions stable when extending the manuscript.
+
+Narration, the 22 original recitations, and the 93 passage references are readable
+offline. The optional source link opens the cited edition online. The manuscript
+and its read-aloud voice use Hindi in every interface language.

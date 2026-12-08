@@ -8,6 +8,7 @@
 // (`gitaSaarChaptersManifest` / `gitaSaarTotal`) at module scope and holds the
 // theme corpus behind a `require()` thunk, so importing the counts here is
 // launch-safe by design (see `gita-saar/index.ts` LAUNCH-GRAPH RULE).
+import { kathaCount } from './katha-vachan';
 import { gitaSaarTotal, gitaSaarChaptersManifest } from './gita-saar';
 import {
   durgaDeviKavachamTotal,
@@ -243,6 +244,18 @@ export const library: readonly LibraryEntry[] = [
     deities: ['krishna'],
     verseCount: gitaSaarTotal,
     addedInVersion: '1.4.9',
+  },
+  {
+    id: 'katha-vachan',
+    nameHi: 'कथा वाचन',
+    nameEn: 'Katha Vachan',
+    sub: `${kathaCount} हिन्दी कथाएँ · शास्त्र-सन्दर्भ सहित`,
+    subEn: `${kathaCount} Hindi kathas with scripture references`,
+    thumb: 'क',
+    status: 'active',
+    category: 'granth',
+    deities: [],
+    verseCount: kathaCount,
   },
   {
     id: 'garud-puran',

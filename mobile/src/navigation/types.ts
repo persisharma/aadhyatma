@@ -110,7 +110,9 @@ export type HomeStackParamList = VidhiStackParamList & DaanStackParamList & Bhaj
   GitaReader: GitaReaderParams;
   BhagavatamChapters: undefined;
   BhagavatamReader: GitaReaderParams;
+  KathaVachanChapters: undefined;
   GarudPuranChapters: undefined;
+  KathaVachanReader: { chapter: number; initialIndex?: number };
   GarudPuranReader: { chapter: number; initialIndex?: number };
   // गीता सार (design.md §77): a chapter is a theme, the reader pages its verses.
   GitaSaarChapters: undefined;

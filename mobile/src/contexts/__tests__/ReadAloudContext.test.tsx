@@ -553,3 +553,10 @@ describe('speak options', () => {
     expect(opts.voice).toBe('hi-voice');
   });
 });
+
+test.each(['en', 'gu', 'kn'] as const)('the Hindi manuscript requests Hindi speech under the %s interface', async lang => {
+  await mount(lang);
+  expect(ctx.availabilityFor?.('hi')).toBe('ready');
+  await act(async () => ctx.start(makeSession({ speechTarget: 'hi' }), 0));
+  expect(speechMock.__calls[0].options.language).toBe('hi-IN');
+});

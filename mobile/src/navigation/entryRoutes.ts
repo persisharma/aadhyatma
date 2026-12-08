@@ -23,6 +23,7 @@ import { ramcharitmanasChaptersManifest } from '@/data/ramcharitmanas';
 import { valmikiRamayanChaptersManifest } from '@/data/valmiki-ramayan';
 import { sundarkandChaptersManifest } from '@/data/sundarkand';
 import { gitaChaptersManifest } from '@/data/gita';
+import { kathaChapters } from '@/data/katha-vachan';
 import { garudPuranChaptersManifest } from '@/data/garud-puran';
 import { BHAGAVATAM_ID, bhagavatamChaptersManifest } from '@/data/bhagavatam';
 import { gitaSaarChaptersManifest } from '@/data/gita-saar';
@@ -193,6 +194,7 @@ const stotramChaptersRouteById: Record<string, keyof HomeStackParamList> = {
   'sundarkand': 'SundarkandChapters',
   'bhagavad-gita': 'GitaChapters',
   [BHAGAVATAM_ID]: 'BhagavatamChapters',
+  'katha-vachan': 'KathaVachanChapters',
   'garud-puran': 'GarudPuranChapters',
   'gita-saar': 'GitaSaarChapters',
 };
@@ -225,6 +227,7 @@ const chapterCountBySourceId: Record<string, number> = {
   'sundarkand': sundarkandChaptersManifest.length,
   'bhagavad-gita': gitaChaptersManifest.length,
   [BHAGAVATAM_ID]: bhagavatamChaptersManifest.length,
+  'katha-vachan': kathaChapters.length,
   'garud-puran': garudPuranChaptersManifest.length,
   'gita-saar': gitaSaarChaptersManifest.length,
 };
@@ -245,6 +248,7 @@ const stotramReaderRouteBySourceId: Record<string, keyof HomeStackParamList> = {
   'sundarkand': 'SundarkandReader',
   'bhagavad-gita': 'GitaReader',
   [BHAGAVATAM_ID]: 'BhagavatamReader',
+  'katha-vachan': 'KathaVachanReader',
   'garud-puran': 'GarudPuranReader',
   'gita-saar': 'GitaSaarReader',
 };

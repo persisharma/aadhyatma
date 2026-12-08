@@ -281,6 +281,11 @@ export const discoveryMeta: Readonly<Record<string, DiscoveryMeta>> = {
     bestTime: 'any',
     source: `${SOURCE_BUNDLED} Selected Bhāgavatapurāṇa verses with original explanations.`,
   },
+  'katha-vachan': {
+    purposes: ['knowledge', 'peace', 'devotion'],
+    bestTime: 'any',
+    source: `${SOURCE_BUNDLED} Original Hindi storytelling with a passage reference for each of the 93 kathas.`,
+  },
   'garud-puran': {
     purposes: ['knowledge', 'peace', 'devotion', 'moksha'],
     bestTime: 'any',
