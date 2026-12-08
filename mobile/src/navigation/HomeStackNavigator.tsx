@@ -62,6 +62,8 @@ const GitaChaptersIndexScreen = lazyScreen('GitaChapters', 3, () => import('@/sc
 const GitaReaderScreen = lazyScreen('GitaReader', 3, () => import('@/screens/GitaReaderScreen'));
 const BhagavatamChaptersScreen = lazyScreen('BhagavatamChapters', 3, () => import('@/screens/BhagavatamChaptersScreen'));
 const BhagavatamReaderScreen = lazyScreen('BhagavatamReader', 4, () => import('@/screens/GitaReaderScreen'));
+const BhagavatSaptahDaysScreen = lazyScreen('BhagavatSaptahDays', 4, () => import('@/screens/BhagavatSaptahDaysScreen'));
+const BhagavatSaptahReaderScreen = lazyScreen('BhagavatSaptahReader', 5, () => import('@/screens/BhagavatSaptahReaderScreen'));
 const KathaVachanChaptersScreen = lazyScreen('KathaVachanChapters', 3, () => import('@/screens/KathaVachanChaptersScreen'));
 const GarudPuranChaptersScreen = lazyScreen('GarudPuranChapters', 3, () => import('@/screens/GarudPuranChaptersScreen'));
 const KathaVachanReaderScreen = lazyScreen('KathaVachanReader', 4, () => import('@/screens/KathaVachanReaderScreen'));
@@ -190,6 +192,8 @@ export default function HomeStackNavigator() {
         component={GitaReaderScreen}
         options={{ gestureEnabled: false, animation: 'fade' }}
       />
+      <Stack.Screen name="BhagavatSaptahDays" component={BhagavatSaptahDaysScreen} />
+      <Stack.Screen name="BhagavatSaptahReader" component={BhagavatSaptahReaderScreen} options={{ gestureEnabled: false }} />
       <Stack.Screen name="KathaVachanChapters" component={KathaVachanChaptersScreen} />
       <Stack.Screen name="GarudPuranChapters" component={GarudPuranChaptersScreen} />
       <Stack.Screen name="KathaVachanReader" component={KathaVachanReaderScreen} options={{ gestureEnabled: false, animation: 'fade' }} />

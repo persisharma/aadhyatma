@@ -248,6 +248,7 @@ const stotramReaderRouteBySourceId: Record<string, keyof HomeStackParamList> = {
   'sundarkand': 'SundarkandReader',
   'bhagavad-gita': 'GitaReader',
   [BHAGAVATAM_ID]: 'BhagavatamReader',
+  'bhagavat-saptah': 'BhagavatSaptahReader',
   'katha-vachan': 'KathaVachanReader',
   'garud-puran': 'GarudPuranReader',
   'gita-saar': 'GitaSaarReader',

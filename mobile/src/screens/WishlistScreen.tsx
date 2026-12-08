@@ -31,6 +31,8 @@ let rememberedSource: string | null = null;
 function getSourceLabel(bm: BookmarkRef, lang: Lang): string {
   const sourceId = canonicalSourceId(bm.sourceId);
 
+  if (sourceId === 'bhagavat-saptah') return contentByLang(lang, 'भागवत कथा सप्ताह', 'Bhagavat Katha Saptah');
+
   // Library entries (chalisas, granths, stotrams)
   const entry = library.find((e) => e.id === sourceId);
   if (entry) return contentByLang(lang, entry.nameHi, entry.nameEn);
@@ -50,6 +52,9 @@ function getSourceLabel(bm: BookmarkRef, lang: Lang): string {
 }
 
 function getVerseLabel(bm: BookmarkRef, lang: Lang): string {
+  if (bm.sourceId === 'bhagavat-saptah') {
+    return contentByLang(lang, `दिन ${bm.chapter} · प्रसंग ${bm.verseIndex + 1}`, `Day ${bm.chapter} · Story ${bm.verseIndex + 1}`);
+  }
   const parts = bm.id.split(':');
   if (bm.sourceId === BHAGAVATAM_ID) {
     const reference = getBhagavatamVerseReference(bm.chapter ?? Number(parts[1]), bm.verseIndex);

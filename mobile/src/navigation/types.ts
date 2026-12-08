@@ -108,6 +108,8 @@ export type HomeStackParamList = VidhiStackParamList & DaanStackParamList & Bhaj
   StutiReader: { initialIndex?: number; stutiId?: string } | undefined;
   GitaChapters: undefined;
   GitaReader: GitaReaderParams;
+  BhagavatSaptahDays: undefined;
+  BhagavatSaptahReader: GitaReaderParams;
   BhagavatamChapters: undefined;
   BhagavatamReader: GitaReaderParams;
   KathaVachanChapters: undefined;

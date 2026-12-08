@@ -10,6 +10,8 @@ export function formatLocation(progress: ReadingProgress): { hi: string; en: str
     case 'durga-chalisa':
     case 'ganesh-chalisa':
       return { hi: `पद ${verseNum}`, en: `Verse ${verseNum}` };
+    case 'bhagavat-saptah':
+      return { hi: `दिन ${progress.chapter} · प्रसंग ${verseNum}`, en: `Day ${progress.chapter} · Story ${verseNum}` };
     case KATHA_VACHAN: {
       const chapter = kathaChapters[(progress.chapter ?? 0) - 1];
       if (!chapter || progress.verseIndex < 0 || verseNum > chapter.verseCount) {
