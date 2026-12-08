@@ -419,7 +419,7 @@ export function isChapteredEntry(entry: LibraryEntry): boolean {
   return stotramChaptersRouteById[entry.id] != null;
 }
 
-function chapterFromBookmark(bm: BookmarkRef): number | null {
+export function chapterFromBookmark(bm: BookmarkRef): number | null {
   if (typeof bm.chapter === 'number' && bm.chapter > 0) return bm.chapter;
   // Legacy bookmark ids encoded chapter at parts[1]:
   // `<sourceId>:<chapter>:<verseIndex>` for chaptered readers.

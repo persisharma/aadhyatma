@@ -65,3 +65,15 @@ export function getVishnuSahasranamaChapter(chapter: number): VishnuSahasranamaC
   return assertChapterMatchesManifest('vishnu-sahasranama', vishnuSahasranamaChaptersLoaders[idx](), vishnuSahasranamaChaptersManifest[idx]);
 }
 
+
+/** Bookmarks and progress store the original array slot, including after a verse is restored. */
+export function formatVishnuLocation(chapter: number | null | undefined, slot: number): { hi: string; en: string } {
+  const summary = vishnuSahasranamaChaptersManifest.find(entry => entry.chapter === chapter);
+  if (!summary || !Number.isInteger(slot) || slot < 0 || slot >= summary.verseCount) {
+    return { hi: vishnuSahasranamaTitleHi, en: vishnuSahasranamaTitleEn };
+  }
+  const verse = getVishnuSahasranamaChapter(summary.chapter).verses[slot];
+  return verse.number === 0
+    ? { hi: 'परिचय', en: 'Introduction' }
+    : { hi: `श्लोक ${verse.chapter}.${verse.number}`, en: `Verse ${verse.chapter}.${verse.number}` };
+}

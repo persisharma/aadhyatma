@@ -1,5 +1,6 @@
 import type { ReadingProgress } from '@/contexts/ReadingProgressContext';
 import { BHAGAVATAM_ID, getBhagavatamVerseReference } from '@/data/bhagavatam';
+import { formatVishnuLocation } from '@/data/vishnu-sahasranama';
 import { kathaChapters, KATHA_VACHAN } from '@/data/katha-vachan';
 
 export function formatLocation(progress: ReadingProgress): { hi: string; en: string } {
@@ -39,10 +40,11 @@ export function formatLocation(progress: ReadingProgress): { hi: string; en: str
         hi: `सर्ग ${progress.chapter} · पद ${verseNum}`,
         en: `Sarga ${progress.chapter} · Verse ${verseNum}`,
       };
+    case 'vishnu-sahasranama':
+      return formatVishnuLocation(progress.chapter, progress.verseIndex);
     case 'shiva-strotam':
     case 'durga-stotram':
     case 'ganesh-stotram':
-    case 'vishnu-sahasranama':
     case 'hanuman-ashtak':
     case 'ram-stuti':
       return {
