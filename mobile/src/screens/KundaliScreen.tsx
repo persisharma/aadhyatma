@@ -241,8 +241,9 @@ export default function KundaliScreen({ navigation, route }: Props) {
     setSaveError('');
   };
 
-  const cancelNewPerson = () => {
+  const cancelBirthDetails = () => {
     setCreating(false);
+    setEditing(false);
     setDraft(profile ?? EMPTY_PROFILE);
     setErrors({});
     setSaveError('');
@@ -451,7 +452,7 @@ export default function KundaliScreen({ navigation, route }: Props) {
                   setCityPickerVisible(true);
                 }}
                 onGenerate={handleGenerate}
-                onCancel={creating ? cancelNewPerson : chart ? () => setEditing(false) : undefined}
+                onCancel={creating || chart ? cancelBirthDetails : undefined}
                 onDelete={!creating && profile ? confirmRemove : undefined}
                 colors={colors}
                 typography={typography}
