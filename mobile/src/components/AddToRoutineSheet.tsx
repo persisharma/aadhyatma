@@ -1,5 +1,6 @@
 import RoutineStorageBoundary from '@/components/RoutineStorageBoundary';
 import { confirmRoutineRemoval } from '@/components/confirmRoutineRemoval';
+import { WEEKDAY_LABELS } from '@/data/routine/vaar';
 import { findPractice, itemRunsOn, type RoutineItem } from '@/data/routine/types';
 import React, { useEffect, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -170,7 +171,7 @@ export default function AddToRoutineSheet({ sourceId, initialChapter, onClose }:
                   <View style={{ backgroundColor: colors.saffronTint, borderRadius: radii.pill, paddingHorizontal: 8, paddingVertical: 2 }}>
                     <Text style={{ ...pillTextStyle(lang, typography.versePill), color: colors.saffronDeep }}>
                       {r.mode === 'weekday'
-                        ? new Intl.DateTimeFormat(lang, { weekday: 'long' }).format(new Date(2023, 0, 1 + day))
+                        ? WEEKDAY_LABELS[day][lang]
                         : pick(lang, { hi: 'दैनिक', en: 'DAILY', gu: 'દૈનિક', kn: 'ದೈನಿಕ' })}
                     </Text>
                   </View>
