@@ -11,7 +11,9 @@
 export const routeGraph: Readonly<Record<string, readonly string[]>> = {
   "AbujhDays": ["MuhuratDetail"],
   "BajrangBaanChapters": ["BajrangBaanReader"],
-  "BhagavatamChapters": ["BhagavatamReader"],
+  "BhagavatamChapters": ["BhagavatSaptahDays", "BhagavatamReader"],
+  "BhagavatSaptahDays": ["BhagavatSaptahReader"],
+  "BhagavatSaptahReader": ["BhagavatSaptahDays", "BhagavatamReader"],
   "BrowseByPurpose": ["PurposeList"],
   "ComicChapters": ["ComicReader"],
   "DaanDirectory": ["DaanDirectoryDetail", "DaanEntry"],

@@ -1,0 +1,33 @@
+appId: com.prashantsharma.vedansh
+---
+- runFlow: _launch.yaml
+- tapOn: "Sacred Books.*Tap to open."
+- scrollUntilVisible:
+    element:
+      text: "Śrīmad Bhāgavatam\\..*Tap to open\\."
+    direction: DOWN
+- tapOn: "Śrīmad Bhāgavatam\\..*Tap to open\\."
+- tapOn: { id: bhagavat-saptah-entry }
+- scrollUntilVisible:
+    element: { id: saptah-day-4 }
+    direction: DOWN
+- tapOn: { id: saptah-day-4 }
+- assertVisible: "A lotus in Gajendra’s trunk"
+- tapOn: Hindi
+- assertVisible: "गजेन्द्र की सूँड़ में एक कमल"
+- tapOn: English
+- scrollUntilVisible:
+    element: { text: 'Bhāgavatam 8\.3\.32' }
+    direction: DOWN
+- tapOn: 'Bhāgavatam 8\.3\.32'
+- assertVisible: 'Shloka · 8\.3\.32'
+- tapOn: Back to chapters
+- swipe: { direction: LEFT }
+- assertVisible: "Mandara sinks and poison rises"
+- tapOn: Add bookmark
+- assertVisible: Remove bookmark
+- tapOn: Back
+- tapOn: { id: saptah-resume }
+- assertVisible: "2 / 5"
+- assertVisible: Remove bookmark
+- takeScreenshot: saptah-resumed-prasang

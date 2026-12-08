@@ -1,0 +1,83 @@
+name: Native iOS Bhagavat Saptah reader
+on:
+  pull_request:
+    paths:
+      - 'mobile/src/data/bhagavat-saptah/**'
+      - 'mobile/src/screens/BhagavatSaptah*.tsx'
+      - 'mobile/src/components/SaptahStoryPage.tsx'
+      - 'mobile/.maestro/bhagavat-saptah.yaml'
+      - '.github/workflows/native-bhagavat-saptah.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-bhagavat-saptah-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  simulator:
+    runs-on: macos-26
+    timeout-minutes: 75
+    defaults:
+      run:
+        working-directory: mobile
+        shell: bash
+    env:
+      CI: '1'
+      EXPO_NO_DOTENV: '1'
+      NATIVE_IOS_RUNTIME: com.apple.CoreSimulator.SimRuntime.iOS-26-2
+      NATIVE_SMOKE_DRIVER_CHECK: '1'
+      NATIVE_SMOKE_SCOPE: host
+      MAESTRO_CLI_NO_ANALYTICS: 'true'
+      MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED: 'true'
+      MAESTRO_DRIVER_STARTUP_TIMEOUT: '300000'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Select matching XCTest toolchain
+        run: |
+          test -d /Applications/Xcode_26.2.app
+          sudo xcode-select -s /Applications/Xcode_26.2.app/Contents/Developer
+      - name: Install pinned native test driver
+        run: |
+          curl -fsSL https://github.com/mobile-dev-inc/Maestro/releases/download/cli-2.12.1/maestro.zip -o "$RUNNER_TEMP/saptah-maestro.zip"
+          echo "54dbb0716425626604973cbb374c585ca30272375d9ce15177a1152765ddd9d7  $RUNNER_TEMP/saptah-maestro.zip" | shasum -a 256 -c -
+          unzip -q "$RUNNER_TEMP/saptah-maestro.zip" -d "$RUNNER_TEMP/saptah-tools"
+          echo "$RUNNER_TEMP/saptah-tools/maestro/bin" >> "$GITHUB_PATH"
+      - name: Record tested head and toolchain
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/native-output"
+          git rev-parse HEAD > "$GITHUB_WORKSPACE/native-output/tested-head.txt"
+          xcodebuild -version | tee "$GITHUB_WORKSPACE/native-output/toolchain.txt"
+      - name: Generate unsigned simulator project
+        run: npx expo prebuild --platform ios --clean --no-install
+      - name: Install CocoaPods
+        run: pod install --project-directory=ios
+      - name: Build Release, install and launch on iOS Simulator
+        run: bash scripts/native-ios-smoke.sh
+      - name: Exercise the Saptah reader
+        run: |
+          node scripts/run-native-diagnostic.cjs --timeout-ms 1500000 maestro --device "$SIMULATOR_UDID" test \
+            --config .maestro/config.yaml --format junit --output "$GITHUB_WORKSPACE/native-output/bhagavat-saptah.xml" \
+            --debug-output "$GITHUB_WORKSPACE/native-output/maestro-debug" \
+            .maestro/bhagavat-saptah.yaml 2>&1 | tee "$GITHUB_WORKSPACE/native-output/bhagavat-saptah.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bhagavat-saptah-ios
+          path: native-output
+          retention-days: 7
