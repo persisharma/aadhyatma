@@ -256,6 +256,7 @@ export const library: readonly LibraryEntry[] = [
     category: 'granth',
     deities: [],
     verseCount: kathaCount,
+    addedInVersion: '1.5.8',
   },
   {
     id: 'garud-puran',

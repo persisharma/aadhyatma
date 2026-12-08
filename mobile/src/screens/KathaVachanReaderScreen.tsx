@@ -1,12 +1,12 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { FlatList, Pressable, Text, View, useWindowDimensions } from 'react-native';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { FlatList, Pressable, Text, View, useWindowDimensions, type ViewToken } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { HomeStackParamList } from '@/navigation/types';
 import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
 import { getKathaChapter, kathaChapters, KATHA_VACHAN, type KathaStory } from '@/data/katha-vachan';
-import { contentByLang } from '@/utils/localize';
+import { contentByLang, pick } from '@/utils/localize';
 import { clampIndex } from '@/utils/clamp';
 import { useBookmarks } from '@/contexts/BookmarksContext';
 import { useReadingProgress } from '@/contexts/ReadingProgressContext';
@@ -16,6 +16,8 @@ import ReaderHeader from '@/components/ReaderHeader';
 import ReaderPageCounter from '@/components/ReaderPageCounter';
 import ReadingProgressBar from '@/components/ReadingProgressBar';
 import KathaVachanPage from '@/components/KathaVachanPage';
+import NextChapterCard from '@/components/NextChapterCard';
+import PrevChapterCard from '@/components/PrevChapterCard';
 import BackgroundLayer from '@/components/BackgroundLayer';
 import AutoSlideButton from '@/components/AutoSlideButton';
 import BookmarkButton from '@/components/BookmarkButton';
@@ -28,6 +30,14 @@ import { useReadDwell } from './_useReadDwell';
 
 type Props = NativeStackScreenProps<HomeStackParamList, 'KathaVachanReader'>;
 type Chapter = ReturnType<typeof getKathaChapter>;
+
+type Boundary = {
+  id: 'previous' | 'next';
+  __type: 'prev-transition' | 'transition';
+  chapter: typeof kathaChapters[number];
+  initialIndex: number;
+};
+type Page = KathaStory | Boundary;
 
 export default function KathaVachanReaderScreen({ navigation, route }: Props) {
   const chapter = useSafeChapter(route.params.chapter, getKathaChapter, navigation, 'KathaVachanChapters');
@@ -46,14 +56,35 @@ function ChapterReader({ chapter, initialIndex, navigation }: {
   const { isBookmarked, addBookmark, removeBookmark } = useBookmarks();
   const { setProgress } = useReadingProgress(initialIndex);
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
-  const listRef = useRef<FlatList<KathaStory>>(null);
+  const listRef = useRef<FlatList<Page>>(null);
+  const previous = kathaChapters[chapter.chapter - 2];
+  const next = kathaChapters[chapter.chapter];
+  const offset = previous ? 1 : 0;
+  const pages = useMemo(() => {
+    const items: Page[] = [...chapter.stories];
+    if (previous) items.unshift({ id: 'previous', __type: 'prev-transition', chapter: previous, initialIndex: previous.verseCount - 1 });
+    if (next) items.push({ id: 'next', __type: 'transition', chapter: next, initialIndex: 0 });
+    return items;
+  }, [chapter, previous, next]);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const viewabilityConfig = useRef({ itemVisiblePercentThreshold: 60 }).current;
+  const onViewableItemsChanged = useRef(({ viewableItems }: { viewableItems: ViewToken<Page>[] }) => {
+    clearTimeout(timer.current);
+    const item = viewableItems[0]?.item;
+    if (item && '__type' in item) {
+      timer.current = setTimeout(() => {
+        navigation.replace('KathaVachanReader', { chapter: item.chapter.chapter, initialIndex: item.initialIndex });
+      }, 400);
+    }
+  }).current;
   const current = chapter.stories[currentIndex];
   const bookmarkId = `${KATHA_VACHAN}:${chapter.chapter}:${currentIndex}`;
   const { readAloud, autoSlide } = useReaderPlayback({
-    sourceId: `${KATHA_VACHAN}-${chapter.chapter}`, contentLanguage: 'hi',
-    data: chapter.stories, offset: 0, verseCount: chapter.verseCount, currentIndex, listRef,
+    sourceId: KATHA_VACHAN, contentLanguage: 'hi',
+    data: pages, offset, verseCount: chapter.verseCount, currentIndex, listRef,
   });
-  const jump = useReaderJump({ listRef, setCurrentIndex, readAloud, autoSlide });
+  const jump = useReaderJump({ listRef, offset, setCurrentIndex, readAloud, autoSlide });
   useEffect(() => {
     setProgress({ sourceId: KATHA_VACHAN, chapter: chapter.chapter, verseIndex: currentIndex, updatedAt: Date.now() });
   }, [chapter.chapter, currentIndex, setProgress]);
@@ -86,19 +117,33 @@ function ChapterReader({ chapter, initialIndex, navigation }: {
         <ShareButton busy={busy} onPress={shareStory} accessibilityLabel="Share katha" accessibilityHint="Share this Hindi story with its source reference" />
         <ReadAloudButton control={readAloud} contentLanguage="hi" />
       </View>
-      <FlatList ref={listRef} data={chapter.stories} horizontal pagingEnabled showsHorizontalScrollIndicator={false}
-        initialScrollIndex={initialIndex} keyExtractor={s => s.id} windowSize={3} initialNumToRender={1}
-        CellRendererComponent={autoSlide.Cell}
+      <FlatList ref={listRef} data={pages} horizontal pagingEnabled showsHorizontalScrollIndicator={false}
+        initialScrollIndex={initialIndex + offset} keyExtractor={s => s.id} windowSize={3} initialNumToRender={1}
+        CellRendererComponent={autoSlide.Cell} viewabilityConfig={viewabilityConfig} onViewableItemsChanged={onViewableItemsChanged}
         getItemLayout={(_, i) => ({ index: i, length: width, offset: width * i })}
-        onScroll={e => setCurrentIndex(clampIndex(Math.round(e.nativeEvent.contentOffset.x / width), chapter.verseCount))}
-        scrollEventThrottle={16} renderItem={({ item, index }) => <KathaVachanPage story={item} width={width} number={chapter.firstStory + index}>
-          {((index === 0 && chapter.chapter > 1) || (index === chapter.verseCount - 1 && chapter.chapter < kathaChapters.length)) &&
-            <Pressable accessibilityRole="button" style={{ minHeight: 48, justifyContent: 'center' }} onPress={() => {
-              const next = index === 0 ? chapter.chapter - 1 : chapter.chapter + 1;
-              navigation.replace('KathaVachanReader', { chapter: next, initialIndex: index === 0 ? kathaChapters[next - 1].verseCount - 1 : 0 });
-            }}><Text style={{ color: colors.saffronDeep }}>{index === 0
-                ? contentByLang(lang, 'पिछला खंड', 'Previous chapter') : contentByLang(lang, 'अगला खंड', 'Next chapter')}</Text></Pressable>}
-        </KathaVachanPage>} />
+        onScroll={e => {
+          const index = Math.round(e.nativeEvent.contentOffset.x / width) - offset;
+          if (index >= 0 && index < chapter.verseCount) setCurrentIndex(index);
+        }}
+        scrollEventThrottle={16} renderItem={({ item, index }) => {
+          if ('__type' in item) {
+            const title = contentByLang(lang, item.chapter.titleHi, item.chapter.titleEn);
+            return item.id === 'previous'
+              ? <PrevChapterCard width={width} prevTitle={title} lang={lang} />
+              : <NextChapterCard width={width} nextTitle={title} lang={lang} />;
+          }
+          const storyIndex = index - offset;
+          return <KathaVachanPage story={item} width={width} number={chapter.firstStory + storyIndex}>
+            {storyIndex === 0 && previous && <Pressable accessibilityRole="button" style={{ minHeight: 48, justifyContent: 'center' }}
+              onPress={() => navigation.replace('KathaVachanReader', { chapter: previous.chapter, initialIndex: previous.verseCount - 1 })}>
+              <Text style={{ color: colors.saffronDeep }}>{pick(lang, { hi: 'पिछला खंड', en: 'Previous chapter', gu: 'પાછલો ખંડ', kn: 'ಹಿಂದಿನ ಅಧ್ಯಾಯ' })}</Text>
+            </Pressable>}
+            {storyIndex === chapter.verseCount - 1 && next && <Pressable accessibilityRole="button" style={{ minHeight: 48, justifyContent: 'center' }}
+              onPress={() => navigation.replace('KathaVachanReader', { chapter: next.chapter, initialIndex: 0 })}>
+              <Text style={{ color: colors.saffronDeep }}>{pick(lang, { hi: 'अगला खंड', en: 'Next chapter', gu: 'આગલો ખંડ', kn: 'ಮುಂದಿನ ಅಧ್ಯಾಯ' })}</Text>
+            </Pressable>}
+          </KathaVachanPage>;
+        }} />
     </SafeAreaView>
   </View>;
 }

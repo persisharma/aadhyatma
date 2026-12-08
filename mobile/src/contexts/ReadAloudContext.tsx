@@ -69,7 +69,7 @@ type ReadAloudContextValue = {
   activeSourceId: string | null;
   /** Page currently being spoken, in verse-space. */
   activePage: number | null;
-  /** The voice locale the current reading language speaks in (gu/kn → 'hi'). */
+  /** The voice locale of the current reading language. */
   target: SpeechTarget;
   /** Installed voices for `target`, best-first — the settings sheet's candidates. */
   candidateVoices: ProbedVoice[];
@@ -80,12 +80,12 @@ type ReadAloudContextValue = {
   /** Speaks one line so the user can judge a voice in the settings sheet. */
   speakPreview: (text: string) => void;
   /** Re-probe after the user installs voice data. */
-  refreshVoices: () => void;
+  refreshVoices: (requested?: SpeechTarget) => void;
   /**
    * Probe installed voices once, on first need (a reader or the voice sheet opening).
    * Never called at app start: see the voice-probe note in the provider.
    */
-  ensureVoices: () => void;
+  ensureVoices: (requested?: SpeechTarget) => void;
 };
 
 const DISABLED_DEFAULT: ReadAloudContextValue = {
@@ -117,8 +117,7 @@ export function ReadAloudProvider({ children }: { children: React.ReactNode }) {
   const [activeSourceId, setActiveSourceId] = useState<string | null>(null);
   const [activePage, setActivePage] = useState<number | null>(null);
   const [voices, setVoices] = useState<ProbedVoice[] | null>(null);
-  const [probeFailed, setProbeFailed] = useState(false);
-
+  const [failures, setFailures] = useState<Partial<Record<SpeechTarget, number>>>({});
   const target = speechLangFor(lang);
 
   // Live prefs for the speak loop, so a rate change mid-session does not have to
@@ -178,10 +177,16 @@ export function ReadAloudProvider({ children }: { children: React.ReactNode }) {
 
   const probeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const probeStartedRef = useRef(false);
+  const failureSequence = useRef(0);
+  const failuresRef = useRef(failures);
+  failuresRef.current = failures;
+  const targetRef = useRef(target);
+  targetRef.current = target;
 
-  const probe = useCallback(() => {
+  const probe = useCallback((requested: SpeechTarget) => {
+    if (probeTimerRef.current) return;
     probeStartedRef.current = true;
-    if (probeTimerRef.current) clearTimeout(probeTimerRef.current);
+    const failureAtRequest = failuresRef.current[requested];
 
     // Android's TTS engine can take seconds to bind, and `getVoices` waits on that
     // binding — so the probe is raced against a timeout rather than awaited.
@@ -213,15 +218,22 @@ export function ReadAloudProvider({ children }: { children: React.ReactNode }) {
         if (!mountedRef.current) return;
         // A timeout leaves availability 'unknown', so the control stays pressable
         // and the next press retries rather than claiming "no voice".
-        if (list !== null) setVoices(list);
-        setProbeFailed(false);
+        if (list !== null) {
+          setVoices(list);
+          // A successful retry can clear its own failure, unless a newer utterance failed meanwhile.
+          if (failureAtRequest !== undefined) setFailures(previous =>
+            previous[requested] === failureAtRequest ? { ...previous, [requested]: undefined } : previous);
+        }
       })
       .catch(() => {
         if (probeTimerRef.current) {
           clearTimeout(probeTimerRef.current);
           probeTimerRef.current = null;
         }
-        if (mountedRef.current) setProbeFailed(true);
+        if (mountedRef.current) {
+          const failure = ++failureSequence.current;
+          setFailures(previous => ({ ...previous, [requested]: failure }));
+        }
       });
   }, []);
 
@@ -232,8 +244,8 @@ export function ReadAloudProvider({ children }: { children: React.ReactNode }) {
   // call on every cold start, for users who never open read-aloud (Android ANR audit,
   // docs/engineering/android-anr-audit-2026-11.md). Until a reader or the voice sheet
   // asks, availability stays 'unknown', which keeps the control pressable.
-  const ensureVoices = useCallback(() => {
-    if (!probeStartedRef.current) probe();
+  const ensureVoices = useCallback((requested: SpeechTarget = targetRef.current) => {
+    if (!probeStartedRef.current) probe(requested);
   }, [probe]);
 
   useEffect(
@@ -247,26 +259,15 @@ export function ReadAloudProvider({ children }: { children: React.ReactNode }) {
   );
 
   const availabilityFor = useCallback((requested: SpeechTarget): VoiceAvailability => {
-    if (probeFailed) return 'unavailable';
+    if (failures[requested] !== undefined) return 'unavailable';
     if (voices === null) return 'unknown';
     return resolveVoice(requested, voices) ? 'ready' : 'unavailable';
-  }, [voices, probeFailed]);
+  }, [voices, failures]);
   const availability = availabilityFor(target);
 
   // Read by `start`/`speakPreview`, which must not re-create on every probe change.
-  const availabilityRef = useRef(availability);
-  useEffect(() => {
-    availabilityRef.current = availability;
-  }, [availability]);
-
-  // The user may leave to install voice data; re-probe when they come back.
-  useEffect(() => {
-    if (availability !== 'unavailable' && !(voices && availabilityFor('hi') === 'unavailable')) return undefined;
-    const sub = AppState.addEventListener('change', (next) => {
-      if (next === 'active') probe();
-    });
-    return () => sub.remove();
-  }, [availability, availabilityFor, voices, probe]);
+  const availabilityForRef = useRef(availabilityFor);
+  availabilityForRef.current = availabilityFor;
 
   // Speech has no lock-screen surface, and auto-advancing pages the user cannot see
   // is worse than silence — so background means stop, not pause.
@@ -303,7 +304,10 @@ export function ReadAloudProvider({ children }: { children: React.ReactNode }) {
         return;
       }
 
+      // Native callbacks can arrive after the next utterance, even on the same page.
+      token = ++tokenRef.current;
       chunkIndexRef.current = index;
+      const voiceTarget = sessionRef.current?.speechTarget ?? target;
 
       // Both platforms fall back to the device default voice for an unavailable
       // language WITHOUT firing onError, so silence is the only symptom. If onStart
@@ -312,16 +316,16 @@ export function ReadAloudProvider({ children }: { children: React.ReactNode }) {
       watchdogRef.current = setTimeout(() => {
         watchdogRef.current = null;
         if (token !== tokenRef.current) return;
-        setProbeFailed(true);
+        const failure = ++failureSequence.current;
+        setFailures(previous => ({ ...previous, [voiceTarget]: failure }));
         stop();
       }, START_WATCHDOG_MS);
 
-      const voiceTarget = sessionRef.current?.speechTarget ?? target;
       const voice = voiceTarget === target ? voiceRef.current
         : voices && resolveVoice(voiceTarget, voices, prefsRef.current.voiceByTarget[voiceTarget]);
       Speech.speak(chunks[index].text, {
         ...speakOptionsFor(voiceTarget, voice, prefsRef.current.rate, nativePlatform()),
-        onStart: () => clearWatchdog(),
+        onStart: () => { if (token === tokenRef.current) clearWatchdog(); },
         onDone: () => {
           if (token !== tokenRef.current) return;
           // pause() stops the engine, which can surface as onDone on some engines —
@@ -376,7 +380,8 @@ export function ReadAloudProvider({ children }: { children: React.ReactNode }) {
       // Refuse to speak a language this device has no voice for. Without this, the
       // engine would silently use its default voice — reading Kannada text aloud in
       // English — which is the whole failure mode the per-language design prevents.
-      if ((session.speechTarget ? availabilityFor(session.speechTarget) : availabilityRef.current) === 'unavailable') return;
+      const voiceTarget = session.speechTarget ?? targetRef.current;
+      if (availabilityForRef.current(voiceTarget) === 'unavailable') return;
 
       const chunks = session.chunksFor(pageIndex);
       if (chunks === null) return;
@@ -387,7 +392,7 @@ export function ReadAloudProvider({ children }: { children: React.ReactNode }) {
       const token = tokenRef.current;
       clearWatchdog();
       pausedRef.current = false;
-      sessionRef.current = session;
+      sessionRef.current = { ...session, speechTarget: voiceTarget };
       pageRef.current = pageIndex;
       chunksRef.current = chunks;
       chunkIndexRef.current = 0;
@@ -404,7 +409,7 @@ export function ReadAloudProvider({ children }: { children: React.ReactNode }) {
           else speakChunkRef.current(token, 0);
         });
     },
-    [clearWatchdog, availabilityFor]
+    [clearWatchdog]
   );
 
   /**
@@ -432,7 +437,7 @@ export function ReadAloudProvider({ children }: { children: React.ReactNode }) {
 
   const speakPreview = useCallback(
     (text: string) => {
-      if (availabilityRef.current === 'unavailable') return;
+      if (availabilityForRef.current(target) === 'unavailable') return;
       claimPlayback('tts');
       tokenRef.current += 1;
       clearWatchdog();
@@ -454,9 +459,8 @@ export function ReadAloudProvider({ children }: { children: React.ReactNode }) {
     [clearWatchdog, target]
   );
 
-  const refreshVoices = useCallback(() => {
-    setProbeFailed(false);
-    probe();
+  const refreshVoices = useCallback((requested: SpeechTarget = targetRef.current) => {
+    probe(requested);
   }, [probe]);
 
   // Stop speaking when the provider unmounts (app exit).

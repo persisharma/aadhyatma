@@ -6,7 +6,7 @@ import type { HomeStackParamList } from '@/navigation/types';
 import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
 import { contentByLang, pick } from '@/utils/localize';
-import { kathaChapters, KATHA_VACHAN } from '@/data/katha-vachan';
+import { kathaChapters, kathaCount, KATHA_VACHAN } from '@/data/katha-vachan';
 import { getCategoryBackground } from '@/data/backgrounds';
 import { useReadingProgress } from '@/contexts/ReadingProgressContext';
 import ReaderHeader from '@/components/ReaderHeader';
@@ -28,10 +28,10 @@ export default function KathaVachanChaptersScreen({ navigation }: Props) {
         keyExtractor={item => String(item.chapter)}
         contentContainerStyle={{ paddingHorizontal: spacing.readingGutter, gap: spacing.md, paddingBottom: 40 }}
         ListHeaderComponent={<ListingScope>{pick(lang, {
-          hi: '93 हिन्दी कथाएँ · हर कथा के साथ उसका पाठ-सन्दर्भ',
-          en: '93 kathas narrated in Hindi, each with its scripture reference',
-          gu: 'હિન્દીમાં 93 કથાઓ, દરેક સાથે તેનો ગ્રંથસંદર્ભ',
-          kn: 'ಹಿಂದಿಯಲ್ಲಿ 93 ಕಥೆಗಳು, ಪ್ರತಿಯೊಂದಕ್ಕೂ ಗ್ರಂಥದ ಉಲ್ಲೇಖ',
+          hi: `${kathaCount} हिन्दी कथाएँ · हर कथा के साथ उसका पाठ-सन्दर्भ`,
+          en: `${kathaCount} kathas narrated in Hindi, each with its scripture reference`,
+          gu: `હિન્દીમાં ${kathaCount} કથાઓ, દરેક સાથે તેનો ગ્રંથસંદર્ભ`,
+          kn: `ಹಿಂದಿಯಲ್ಲಿ ${kathaCount} ಕಥೆಗಳು, ಪ್ರತಿಯೊಂದಕ್ಕೂ ಗ್ರಂಥದ ಉಲ್ಲೇಖ`,
         })}</ListingScope>}
         renderItem={({ item }) => {
           const saved = getChapterProgress(KATHA_VACHAN, item.chapter);

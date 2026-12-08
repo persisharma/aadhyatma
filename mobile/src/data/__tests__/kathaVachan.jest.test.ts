@@ -1,10 +1,12 @@
 import { kathaChapters, kathaCount, getKathaChapter, KATHA_VACHAN } from '../katha-vachan';
 import { buildBookmarkTarget, buildEntryStartTarget, buildProgressTarget } from '@/navigation/entryRoutes';
+import { formatLocation } from '@/utils/formatLocation';
 import { library } from '../texts';
 
 test('the Granth index, all 93 saved locations and all 22 recitations match the manuscript', () => {
   const entry = library.find(row => row.id === KATHA_VACHAN)!;
   expect(buildEntryStartTarget(entry)).toEqual({ screen: 'KathaVachanChapters', params: {} });
+  expect(entry.addedInVersion).toBe('1.5.8');
   expect(entry.verseCount).toBe(kathaCount);
   const ids: string[] = [];
   let recitations = 0;
@@ -25,6 +27,10 @@ test('the Granth index, all 93 saved locations and all 22 recitations match the 
       }
       const location = { sourceId: KATHA_VACHAN, chapter: group.chapter, verseIndex };
       const expected = { screen: 'KathaVachanReader', params: { chapter: group.chapter, initialIndex: verseIndex } };
+      expect(formatLocation({ ...location, updatedAt: 0 })).toEqual({
+        hi: `खंड ${group.chapter} · कथा ${ids.length}`,
+        en: `Chapter ${group.chapter} · Katha ${ids.length}`,
+      });
       expect(buildProgressTarget(location)).toEqual(expected);
       expect(buildBookmarkTarget({ ...location, id: story.id, savedAt: 1, previewHi: story.titleHi, previewEn: '' })).toEqual(expected);
     });

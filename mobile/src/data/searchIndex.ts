@@ -447,16 +447,16 @@ function* entryUnits(verses: SearchVerseEntry[], entry: LibraryEntry): Generator
 
   if (entry.id === KATHA_VACHAN) {
     for (const group of kathaChapters) {
-      getKathaChapter(group.chapter).stories.forEach((story, verseIndex) => {
+      for (const [verseIndex, story] of getKathaChapter(group.chapter).stories.entries()) {
         verses.push(makeVerseEntry({
           sourceId: entry.id, chapter: group.chapter, verseIndex,
           sectionNameHi: group.titleHi, sectionNameEn: group.titleEn,
           labelHi: `कथा ${group.firstStory + verseIndex}`, labelEn: `Katha ${group.firstStory + verseIndex}`,
-          linesHi: [story.titleHi], linesEn: [],
+          linesHi: [story.titleHi, ...story.bodyHi], linesEn: [],
           meaningHi: story.reference, meaningEn: '',
         }));
-      });
-      yield;
+        yield;
+      }
     }
     return;
   }

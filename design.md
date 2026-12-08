@@ -3393,6 +3393,8 @@ back just works.
 
 ### 56.5 Settings
 
+Katha Vachan keeps each complete Hindi story on one vertically scrollable page across all four interface languages. The counter jumps within its chapter. The story label, search result and Continue Reading show the manuscript-wide Katha number. At a chapter boundary, swiping onto the shared previous/next card or using the corresponding button opens the adjacent story. Search matches the Hindi narration, title and passage reference. The reader requests Hindi speech in every interface and reports a missing Hindi voice locally to that language.
+
 **More → ऐप / App → Read Aloud**, below Reading Size. State text comes from
 `readAloudRowLabel(prefs, lang, availability)` — exported from the sheet so row and sheet cannot
 drift, exactly as `readingSizeLabel` does (§43). Reads `श्लोक व अर्थ · 1.0×`, or `उपलब्ध नहीं`.

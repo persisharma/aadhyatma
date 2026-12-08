@@ -4,6 +4,7 @@ import * as Speech from 'expo-speech';
 import { useGitaLanguage, type Lang } from '@/data/gita/language';
 import { useReadAloud, type ReadAloudSession } from '@/contexts/ReadAloudContext';
 import { useReadAloudPrefs } from '@/contexts/ReadAloudPrefsContext';
+import { useVoiceRecovery } from '@/readAloud/useVoiceRecovery';
 import { buildVerseScript } from '@/readAloud/verseScript';
 import { toReadableVerse } from '@/readAloud/verseAdapter';
 
@@ -122,9 +123,9 @@ export function useReaderReadAloud<T>(args: ReaderPagerArgs<T>): ReadAloudContro
   // or the voice sheet has probed.
   const { ensureVoices } = readAloud;
   useEffect(() => {
-    const timer = setTimeout(ensureVoices, VOICE_PROBE_DELAY_MS);
+    const timer = setTimeout(() => ensureVoices(lang), VOICE_PROBE_DELAY_MS);
     return () => clearTimeout(timer);
-  }, [ensureVoices]);
+  }, [ensureVoices, lang]);
 
   const isActive = readAloud.activeSourceId === sourceId;
   const isSpeaking = isActive && readAloud.status === 'speaking';
@@ -250,6 +251,7 @@ export function useReaderReadAloud<T>(args: ReaderPagerArgs<T>): ReadAloudContro
   }, [readAloud, clearTimers]);
 
   const availability = (args.contentLanguage && readAloud.availabilityFor?.(args.contentLanguage)) || readAloud.availability;
+  useVoiceRecovery(lang, availability === 'unavailable', readAloud.refreshVoices);
   const hasVoiceState = readAloud.available || availability !== 'unknown';
 
   return {
