@@ -1,12 +1,22 @@
 appId: com.prashantsharma.vedansh
 ---
 - runFlow: _launch.yaml
-- tapOn: "Sacred Books.*Tap to open."
+- scrollUntilVisible:
+    element: { text: 'Library\..*Tap to open\.' }
+    direction: DOWN
+    centerElement: true
+- tapOn: 'Library\..*Tap to open\.'
+- scrollUntilVisible:
+    element: { text: 'Books\..*Tap to open\.' }
+    direction: DOWN
+    centerElement: true
+- tapOn: 'Books\..*Tap to open\.'
 - scrollUntilVisible:
     element:
       text: "Śrīmad Bhāgavatam\\..*Tap to open\\."
     direction: DOWN
 - tapOn: "Śrīmad Bhāgavatam\\..*Tap to open\\."
+- tapOn: { id: lang-toggle-en }
 - tapOn: { id: bhagavat-saptah-entry }
 - scrollUntilVisible:
     element: { id: saptah-day-4 }
@@ -27,6 +37,9 @@ appId: com.prashantsharma.vedansh
 - tapOn: Add bookmark
 - assertVisible: Remove bookmark
 - tapOn: Back
+- scrollUntilVisible:
+    element: { id: saptah-resume }
+    direction: UP
 - tapOn: { id: saptah-resume }
 - assertVisible: "2 / 5"
 - assertVisible: Remove bookmark

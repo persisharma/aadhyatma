@@ -79,5 +79,10 @@ jobs:
         if: always()
         with:
           name: bhagavat-saptah-ios
-          path: native-output
+          path: |
+            native-output/*.log
+            native-output/*.txt
+            native-output/*.png
+            native-output/*.xml
+            native-output/maestro-debug/
           retention-days: 7
