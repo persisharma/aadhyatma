@@ -106,3 +106,26 @@ for (const { id, manifest, get } of CORPORA) {
     assert.throws(() => get(manifest.length + 1), new RegExp(id));
   });
 }
+
+// VishnuSahasranamaReaderScreen stores progress, bookmarks and japam against each
+// verse's ARRAY SLOT while DISPLAYING verses in `number` order (the closing chapter
+// restored verses out of reading order). That slot↔reading-order round-trip only
+// holds when every chapter numbers its verses exactly {0,1,…,n-1}. A future content
+// edit that skips a number or starts at 1 would silently scroll to — and save — the
+// wrong verse, with no crash. Pin the invariant so CI catches such an edit.
+test('vishnu-sahasranama: each chapter numbers verses 0-based and gap-free', () => {
+  vishnuSahasranamaChaptersManifest.forEach((_, i) => {
+    const c = getVishnuSahasranamaChapter(i + 1);
+    const numbers = c.verses.map((v) => (v as { number?: unknown }).number);
+    assert.ok(
+      numbers.every((n) => typeof n === 'number' && Number.isInteger(n)),
+      `vishnu-sahasranama: chapter ${c.chapter} has a verse missing an integer 'number'`
+    );
+    assert.deepEqual(
+      [...(numbers as number[])].sort((a, b) => a - b),
+      Array.from({ length: c.verses.length }, (_, k) => k),
+      `vishnu-sahasranama: chapter ${c.chapter} must number its ${c.verses.length} verses {0..${c.verses.length - 1}} — ` +
+        'the reader maps array slot ↔ reading order by this, so a gap or 1-based start scrolls/saves the wrong verse'
+    );
+  });
+});
