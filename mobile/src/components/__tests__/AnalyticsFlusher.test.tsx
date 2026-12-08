@@ -2,18 +2,19 @@ jest.mock('@/analytics/eventBus', () => ({
   emitEvent: jest.fn(),
   flushEvents: jest.fn(),
 }));
-// Run the idle task synchronously so the mount effect is observable.
+// Run the idle task synchronously so the mount effect is observable (overridable).
 jest.mock('@/utils/runWhenIdle', () => ({
-  runWhenIdle: (fn: () => void) => {
-    fn();
+  runWhenIdle: jest.fn((fn?: () => void) => {
+    fn?.();
     return { cancel: jest.fn() };
-  },
+  }),
 }));
 
 import { AppState } from 'react-native';
 import TestRenderer, { act } from 'react-test-renderer';
 import AnalyticsFlusher from '../AnalyticsFlusher';
 import { emitEvent, flushEvents } from '@/analytics/eventBus';
+import { runWhenIdle } from '@/utils/runWhenIdle';
 
 describe('<AnalyticsFlusher />', () => {
   afterEach(() => jest.clearAllMocks());
@@ -27,6 +28,19 @@ describe('<AnalyticsFlusher />', () => {
     expect(emitEvent).toHaveBeenCalledWith('app_open');
     expect(flushEvents).toHaveBeenCalled();
     expect(tree?.toJSON()).toBeNull();
+    act(() => tree?.unmount());
+  });
+
+  it('captures app_open even if the UI never goes idle (runWhenIdle never fires)', () => {
+    // Simulate a busy startup: the idle task is scheduled but never runs.
+    (runWhenIdle as jest.Mock).mockImplementationOnce(() => ({ cancel: jest.fn() }));
+    let tree: TestRenderer.ReactTestRenderer | undefined;
+    act(() => {
+      tree = TestRenderer.create(<AnalyticsFlusher />);
+    });
+    expect(emitEvent).toHaveBeenCalledWith('app_start', { params: { type: 'cold' } });
+    expect(emitEvent).toHaveBeenCalledWith('app_open'); // emitted directly, not gated on idle
+    expect(flushEvents).not.toHaveBeenCalled(); // flush was gated; idle never fired
     act(() => tree?.unmount());
   });
 
