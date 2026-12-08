@@ -39,7 +39,8 @@ export async function cancelAllSadhanaReminders(): Promise<void> {
 export async function scheduleSadhanaReminders(
   inputs: SadhanaReminderInput[],
   now: Date = new Date(),
-  lang: Lang = 'hi'
+  lang: Lang = 'hi',
+  stillCurrent: () => boolean = () => true
 ): Promise<number> {
   const { planned } = planSadhanaReminders(
     inputs,
@@ -49,6 +50,9 @@ export async function scheduleSadhanaReminders(
   );
 
   const channelId = planned.length > 0 ? await ensureFamilyChannel('sadhana', lang) : undefined;
+
+  // Channel creation may finish after a newer preference or permission change.
+  if (!stillCurrent()) return 0;
 
   const slots: FamilySlot[] = planned.map((p) => {
     const { title, body } = formatSadhanaReminderContent(p, lang);
