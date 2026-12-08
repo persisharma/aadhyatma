@@ -158,7 +158,7 @@ it('repeats on the next completed action after dismissal, within the same sessio
 it('a low-star Close cannot remove the 30-day pause', async () => {
   await mount();
   act(() => bookmarks.addBookmark(saved)); await settle();
-  act(() => rating.recordLowRating());
+  act(() => { rating.recordLowRating(); });
   act(() => rating.dismiss());
   jest.spyOn(Share, 'share').mockResolvedValue({ action: Share.sharedAction });
   await act(async () => { await share({ message: 'Next action' }); }); await settle();

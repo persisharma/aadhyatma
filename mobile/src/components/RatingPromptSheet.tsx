@@ -8,6 +8,7 @@ import { useGitaLanguage } from '@/data/gita/language';
 import { pick } from '@/utils/localize';
 import { fontFamilies } from '@/theme/typography';
 import { useRatingPrompt } from '@/contexts/RatingPromptContext';
+import StoreLinkRetry from './StoreLinkRetry';
 import { STORE_MIN_STARS, feedbackEmail } from '@/data/ratingPrompt';
 
 const STAR_VALUES = [1, 2, 3, 4, 5] as const;
@@ -37,7 +38,7 @@ const STAR_VALUES = [1, 2, 3, 4, 5] as const;
 export default function RatingPromptSheet() {
   const { colors, typography, radii, spacing } = useTheme();
   const { lang } = useGitaLanguage();
-  const { visible, state, promptKind, socialLinkError, follow, confirmFollowing, rate, dismiss, recordLowRating, writeToUs } = useRatingPrompt();
+  const { visible, state, promptKind, socialLinkError, failedStars, storeBusy, follow, confirmFollowing, rate, dismiss, recordLowRating, writeToUs } = useRatingPrompt();
   /** Stars from a 1–3★ tap on this opening; 0 = still on the asking step. */
   const [lowStars, setLowStars] = useState(0);
 
@@ -55,8 +56,7 @@ export default function RatingPromptSheet() {
       rate(stars);
       return;
     }
-    setLowStars(stars);
-    recordLowRating();
+    if (recordLowRating()) setLowStars(stars);
   };
 
   // gu/kn need their own serif or the script renders as tofu; hi/en keep the
@@ -78,6 +78,10 @@ export default function RatingPromptSheet() {
 
   const email = feedbackEmail();
 
+  const retry = failedStars !== null && (
+    <StoreLinkRetry busy={storeBusy} onRetry={() => { void rate(failedStars); }} />
+  );
+
   const askStep = (
     <>
       <Text accessibilityRole="header" style={[styles.title, { color: colors.ink, fontFamily: titleFont }]}>
@@ -98,10 +102,11 @@ export default function RatingPromptSheet() {
         })}
       </Text>
 
-      <View style={styles.starRow}>
+      {retry || <View style={styles.starRow}>
         {STAR_VALUES.map((stars) => (
           <Pressable
             key={stars}
+            disabled={storeBusy}
             onPress={() => chooseStars(stars)}
             accessibilityRole="button"
             accessibilityLabel={stars === 1 ? 'Rate 1 star' : `Rate ${stars} stars`}
@@ -112,7 +117,7 @@ export default function RatingPromptSheet() {
             )}
           </Pressable>
         ))}
-      </View>
+      </View>}
 
       <Pressable
         onPress={dismiss}
@@ -158,6 +163,7 @@ export default function RatingPromptSheet() {
             })}
           </Text>
           <Pressable
+            disabled={storeBusy}
             onPress={() => writeToUs(lowStars)}
             accessibilityRole="button"
             accessibilityLabel="Write to Vedansh"
@@ -173,7 +179,8 @@ export default function RatingPromptSheet() {
         </>
       ) : null}
 
-      <Pressable
+      {retry || <Pressable
+        disabled={storeBusy}
         onPress={() => rate(lowStars)}
         accessibilityRole="button"
         accessibilityLabel="Rate Vedansh on the store"
@@ -187,7 +194,7 @@ export default function RatingPromptSheet() {
             kn: 'ಸ್ಟೋರ್‌ನಲ್ಲಿ ರೇಟಿಂಗ್ ನೀಡಿ',
           })}
         </Text>
-      </Pressable>
+      </Pressable>}
 
       <Pressable
         onPress={dismiss}

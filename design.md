@@ -3182,6 +3182,8 @@ post-store action. The manual More row cancels pending automatic opens.
 
 **Persistence.** `@vedansh/rating-prompt` keeps existing counters/outcomes and adds a review `campaignId` plus nested `social` (`campaignId`, `askCount`, `lastAskedAt`, independent `confirmed` flags). Keep the old follow-up timestamp readable for storage compatibility, but it no longer schedules another review. Parsing validates old/corrupt records and applies campaign changes at hydration; writes are serialized. No extra storage key, native dependency, backend tracking or automatic network fetch. Rating/share triggers stay additive and lightweight. Known failed/cancelled shares never earn either prompt. Store URL success is a dispatched hand-off, not a confirmed submitted review; social page opening is not a confirmed follow.
 
+**Store link recovery.** More → Rate on iOS tries the review URL, then the listing. If both fail, show the localized error and Try again directly below the row. On Android the failed link stays on the open card. A low-star choice keeps its stars, feedback and Close controls. A retry repeats the hand-off without recording another sentiment. Back cancels a pending fallback. The 30-day low-rating rest survives a failed hand-off and dismissal. An accepted Android hand-off advances the existing social cadence.
+
 **Placement.** `<RatingPromptSheet />` mounts last in `App.tsx`, inside `RatingPromptProvider`
 (itself inside `TourProvider` + `NotificationPreferencesProvider`, whose flags the gate reads).
 `RatingPromptProvider` also provides the light `RatingAskContext`; the `RoutineCelebrationOverlay`

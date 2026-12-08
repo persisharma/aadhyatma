@@ -25,6 +25,7 @@ import {
   feedbackMailto,
   isEligibleForRatingPrompt,
   parseRatingPromptState,
+  STORE_MIN_STARS,
   storeListingUrl,
   storeReviewUrl,
   timeBasedRatingAskAt,
@@ -60,6 +61,8 @@ import { emitEvent } from '@/analytics/eventBus';
  * that would disagree with it.
  */
 
+type StoreOrigin = { isCurrent: () => boolean; onResult: (opened: boolean) => void };
+
 type RatingPromptContextValue = {
   /** Is the sheet on screen right now? */
   visible: boolean;
@@ -69,7 +72,9 @@ type RatingPromptContextValue = {
   follow: (platform: SocialPlatform) => Promise<void>;
   confirmFollowing: (platform: SocialPlatform) => void;
   /** Open the sheet from a user action (More row) — ignores the gate. */
-  open: () => void;
+  open: (origin?: StoreOrigin) => void;
+  storeBusy: boolean;
+  failedStars: number | null;
   /**
    * "Maybe later": close. The two-day-or-next-action rule brings the card back — there is no
    * permanent opt-out on the sheet (design.md §54, RULEBOOK §6.2).
@@ -78,7 +83,7 @@ type RatingPromptContextValue = {
   /** A store link: on successful dispatch, advance automatic asking to social following. */
   rate: (stars?: number) => Promise<void>;
   /** A 1–3★ tap: the card stays up on its thank-you step and stays away for 30 days after. */
-  recordLowRating: () => void;
+  recordLowRating: () => boolean;
   /** "Write to us": close and open a pre-filled email. Offered only when `feedbackEmail()` is set. */
   writeToUs: (stars: number) => void;
   /**
@@ -133,7 +138,9 @@ export function RatingPromptProvider({
   const [promptKind, setPromptKind] = useState<'rating' | 'social'>('rating');
   const kindRef = useRef<'rating' | 'social'>('rating');
   const [socialLinkError, setSocialLinkError] = useState(false);
-  const handoffRef = useRef(false);
+  const handoffRef = useRef<symbol | null>(null);
+  const [storeBusy, setStoreBusy] = useState(false);
+  const [failedStars, setFailedStars] = useState<number | null>(null);
   const writesRef = useRef(Promise.resolve());
   const [clockTick, setClockTick] = useState(0);
   /** Mirror of the latest state so button handlers never write from a stale closure. */
@@ -203,6 +210,7 @@ export function RatingPromptProvider({
   useEffect(
     () => () => {
       readyRef.current = false;
+      handoffRef.current = null;
       if (pendingRef.current) clearTimeout(pendingRef.current);
     },
     [],
@@ -313,23 +321,45 @@ export function RatingPromptProvider({
     return () => subscription.remove();
   }, [requestAsk]);
 
-  const open = useCallback(() => {
-    if (!readyRef.current || handoffRef.current) return;
+  // Dismissing the card invalidates its attempt, including a fallback that has
+  // not yet been sent to the OS. An old completion cannot unlock a newer tap.
+  const dispatchStore = useCallback(async (stillHere: () => boolean) => {
+    const attempt = Symbol();
+    handoffRef.current = attempt;
+    setStoreBusy(true);
+    const current = () => handoffRef.current === attempt && readyRef.current && stillHere();
+    try {
+      try { await Linking.openURL(storeReviewUrl(Platform.OS)); }
+      catch {
+        if (!current()) return;
+        await Linking.openURL(storeListingUrl(Platform.OS));
+      }
+      if (current()) return 'opened';
+    } catch {
+      if (current()) return 'failed';
+    } finally {
+      if (handoffRef.current === attempt) {
+        handoffRef.current = null;
+        setStoreBusy(false);
+      }
+    }
+  }, []);
+
+  const open = useCallback((origin?: StoreOrigin) => {
+    if (!readyRef.current || handoffRef.current || visibleRef.current) return;
     if (pendingRef.current) clearTimeout(pendingRef.current);
     pendingRef.current = null;
     if (Platform.OS === 'ios') {
-      handoffRef.current = true;
-      void Linking.openURL(storeReviewUrl('ios'))
-        .catch(() => Linking.openURL(storeListingUrl('ios')))
-        .catch(() => undefined)
-        .finally(() => { handoffRef.current = false; });
+      void dispatchStore(origin?.isCurrent ?? (() => true)).then(result => {
+        if (result && origin?.isCurrent()) origin.onResult(result === 'opened');
+      });
       return;
     }
     kindRef.current = 'rating';
     setPromptKind('rating');
     visibleRef.current = true;
     setVisible(true);
-  }, []);
+  }, [dispatchStore]);
 
   const dismiss = useCallback(() => {
     visibleRef.current = false;
@@ -338,6 +368,9 @@ export function RatingPromptProvider({
       persist({ ...stateRef.current, social: { ...stateRef.current.social, lastAskedAt: Date.now() } });
       return;
     }
+    handoffRef.current = null;
+    setStoreBusy(false);
+    setFailedStars(null);
     // Closing the thank-you step must preserve its 30-day pause.
     if (stateRef.current.response !== 'low' && stateRef.current.response !== 'store') {
       persist(afterDismissed(stateRef.current, Date.now()));
@@ -346,32 +379,34 @@ export function RatingPromptProvider({
 
   const rate = useCallback(async (stars = 5) => {
     if (!readyRef.current || handoffRef.current || !visibleRef.current) return;
-    void emitEvent('in_app_sentiment', { params: { value: 'positive' } });
-    void emitEvent('store_review_requested');
-    handoffRef.current = true;
+    if (failedStars === null) {
+      // Keep the existing rest even if the app exits during a failed hand-off.
+      if (stateRef.current.response !== 'low' && stateRef.current.response !== 'store') {
+        persist(afterDismissed(stateRef.current, Date.now()));
+      }
+      if (stars >= STORE_MIN_STARS) void emitEvent('in_app_sentiment', { params: { value: 'positive' } });
+      void emitEvent('store_review_requested');
+    }
+    const result = await dispatchStore(() => visibleRef.current);
+    if (!result) return;
+    if (result === 'failed') {
+      setFailedStars(stars);
+      return;
+    }
+    persist(afterRated(stateRef.current, Date.now(), stars));
+    setFailedStars(null);
     visibleRef.current = false;
     setVisible(false);
-    // A failed URL attempt must not advance to social or reopen immediately.
-    if (stateRef.current.response !== 'low') persist(afterDismissed(stateRef.current, Date.now()));
-    try {
-      try { await Linking.openURL(storeReviewUrl(Platform.OS)); }
-      catch { await Linking.openURL(storeListingUrl(Platform.OS)); }
-      if (readyRef.current) persist(afterRated(stateRef.current, Date.now(), stars));
-    } catch {
-      // Both routes failed: keep the review eligible on its normal retry cadence.
-    } finally {
-      handoffRef.current = false;
-    }
-  }, [persist]);
+  }, [dispatchStore, failedStars, persist]);
 
   const follow = useCallback(async (platform: SocialPlatform) => {
     const url = socialPageUrl(platform);
     if (!url || handoffRef.current || !visibleRef.current || kindRef.current !== 'social') return;
-    handoffRef.current = true;
+    handoffRef.current = Symbol();
     setSocialLinkError(false);
     try { await Linking.openURL(url); }
     catch { if (readyRef.current && visibleRef.current) setSocialLinkError(true); }
-    finally { handoffRef.current = false; }
+    finally { handoffRef.current = null; }
   }, []);
 
   const confirmFollowing = useCallback((platform: SocialPlatform) => {
@@ -388,16 +423,20 @@ export function RatingPromptProvider({
   }, [persist]);
 
   const recordLowRating = useCallback(() => {
+    if (handoffRef.current || !visibleRef.current) return false;
     void emitEvent('in_app_sentiment', { params: { value: 'negative' } });
     persist(afterLowRating(stateRef.current, Date.now()));
+    return true;
   }, [persist]);
 
   const writeToUs = useCallback((stars: number) => {
+    if (handoffRef.current) return;
+    setFailedStars(null);
     visibleRef.current = false;
     setVisible(false);
     const email = feedbackEmail();
     if (!email) return;
-    // No mail app: fail silently, as the store hand-off does.
+    // A missing mail app leaves the low-rating pause intact.
     Linking.openURL(
       feedbackMailto(email, stars, Platform.OS, appVersion()),
     ).catch(() => undefined);
@@ -409,6 +448,8 @@ export function RatingPromptProvider({
       state,
       promptKind,
       socialLinkError,
+      storeBusy,
+      failedStars,
       follow,
       confirmFollowing,
       open,
@@ -423,6 +464,8 @@ export function RatingPromptProvider({
       state,
       promptKind,
       socialLinkError,
+      storeBusy,
+      failedStars,
       follow,
       confirmFollowing,
       open,
