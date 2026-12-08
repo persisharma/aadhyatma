@@ -407,6 +407,8 @@ If a new section uses one of the above shapes **and** its data accessor follows 
 
 For Bhagavad Gita reader text, retain the authored Devanagari and Roman search fields and derive additional spellings with the reader’s `verseLinesByLang`. Yield between verses while adding these fields.
 
+**Katha Vachan (Hindi prose).** Keep the approved manuscript and recitations in Hindi in every interface. Read-aloud requests Hindi explicitly. A silent start affects that voice language alone. A visible reader may retry its missing voice on return from system settings. Keep the native voice list off the launch path. Index titles, story paragraphs and references on the existing sliced search path, loading a chapter when its turn arrives and yielding after each story. Store chapter and zero-based story coordinates for links, bookmarks and progress. Display the manuscript-wide Katha number. Keep both chapter boundaries reachable by swipe and by button, including in a single-story middle chapter.
+
 **Path C — theerth (no verses).** Sections with `category === 'theerth'` have no verses; they have temples. The integration:
 1. Add a branch to `entryUnits()` in `searchIndex.ts` (formerly `buildVerseEntries()`; theerth's is `pushTheerth`, one unit per temple) that produces one search entry per `TheerthTemple`, with `nameHi/En`, `cityHi/En`, `stateHi/En`, `significanceHi/En`, and `originStoryHi/En` appended to the searchable `fields` array.
 2. The search-result row carries `templeId`; tap routes via `entryRoutes.ts` → `navigateToTheerthDetail(templeId)`.

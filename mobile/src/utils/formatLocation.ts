@@ -1,5 +1,6 @@
 import type { ReadingProgress } from '@/contexts/ReadingProgressContext';
 import { BHAGAVATAM_ID, getBhagavatamVerseReference } from '@/data/bhagavatam';
+import { kathaChapters, KATHA_VACHAN } from '@/data/katha-vachan';
 
 export function formatLocation(progress: ReadingProgress): { hi: string; en: string } {
   const verseNum = progress.verseIndex + 1;
@@ -9,6 +10,14 @@ export function formatLocation(progress: ReadingProgress): { hi: string; en: str
     case 'durga-chalisa':
     case 'ganesh-chalisa':
       return { hi: `पद ${verseNum}`, en: `Verse ${verseNum}` };
+    case KATHA_VACHAN: {
+      const chapter = kathaChapters[(progress.chapter ?? 0) - 1];
+      if (!chapter || progress.verseIndex < 0 || verseNum > chapter.verseCount) {
+        return { hi: 'कथा वाचन', en: 'Katha Vachan' };
+      }
+      const number = chapter.firstStory + progress.verseIndex;
+      return { hi: `खंड ${chapter.chapter} · कथा ${number}`, en: `Chapter ${chapter.chapter} · Katha ${number}` };
+    }
     case 'garud-puran':
       return {
         hi: `पाठ ${progress.chapter} · पृष्ठ ${verseNum}`,

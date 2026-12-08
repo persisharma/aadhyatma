@@ -9,6 +9,26 @@ import {
 } from '../searchIndex';
 import { library } from '../texts';
 
+test('Katha payloads load on demand, with a separate indexing step per story', async () => {
+  const manifest = require('../katha-vachan/chapters-manifest.json') as { verseCount: number }[];
+  const paths = manifest.map((_, index) =>
+    require.resolve(`../katha-vachan/chapter-${String(index + 1).padStart(2, '0')}.json`));
+  assert.ok(paths.every(path => !require.cache[path]), 'importing search must leave the stories cold');
+  const firstSlice: number[] = [];
+  let slice = 0;
+  const index = await warmSearchIndex(async () => {
+    slice++;
+    if (require.cache[paths[firstSlice.length]]) firstSlice.push(slice);
+  }, 0);
+  assert.equal(firstSlice.length, manifest.length);
+  for (let chapter = 1; chapter < manifest.length; chapter++) {
+    assert.ok(firstSlice[chapter] - firstSlice[chapter - 1] >= manifest[chapter - 1].verseCount);
+  }
+  const result = runSearch('गाण्डीव हाथ से सरक रहा है', index).verses.find(hit => hit.entry.sourceId === 'katha-vachan');
+  assert.equal(result?.entry.chapter, 1);
+  assert.equal(result.entry.verseIndex, 0);
+});
+
 /** The reference: one uninterrupted synchronous build. */
 function referenceSnapshot(): string {
   _resetSearchIndexForTest();

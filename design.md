@@ -3387,9 +3387,13 @@ Android the probe's native callback calls the TTS engine on the main thread, so 
 cost every cold start an ANR risk. Until then availability is `unknown` and the control stays
 pressable. The control is gated on the result,
 and a **3 s `onStart` watchdog** catches the OEM engine that reports a language then emits nothing.
-Availability is resolved **for the active reading language**, so it changes when the language does.
-The probe re-runs when the app foregrounds while unavailable, so installing voice data and coming
-back just works.
+Availability is resolved **for each speech language**, so it changes when the language does. A
+reader that always speaks one language (Katha Vachan speaks Hindi, §95) asks for that language in
+every interface. A silent start (watchdog) or failed probe marks **only that language** unavailable;
+other languages keep reading. While a visible reader or the open voice sheet shows unavailable, it
+re-probes for its own language when the app returns to the foreground
+(`readAloud/useVoiceRecovery.ts`), so installing voice data and coming back just works. A retry
+requested while a probe is running is settled by that probe's result, never dropped.
 
 ### 56.5 Settings
 
@@ -5080,3 +5084,31 @@ or a reader screen lacks the shared one), `screens/__tests__/gitaVerseJump.test.
 ### First-run verse time and Home setup
 
 The reminder step uses the reminder settings time stepper. Its verse preview reflects the chosen local time before consent. The existing Enable and Not now actions remain available; a failed schedule can be retried or skipped. Home reuses the Daily Bhakti setup strip after launch prompts are settled, one action at a time. Widget Gallery may show device-reported configurations; completed instructions are only a record of viewing setup help. See [component comparison and coverage](docs/evaluations/first-run-verse/README.md).
+
+## 95. Katha Vachan — sourced Hindi kathas (December 2026)
+
+**Purpose.** A Granth collection of 93 kathas narrated in Hindi, each with its scripture/passage
+reference. The manuscript and the read-aloud voice stay Hindi in every interface language (hi/en/gu/kn);
+only the chrome (header, counter, chapter titles, buttons) follows the interface language.
+
+**Structure.**
+- The `katha-vachan` Granth row (`addedInVersion` 1.5.8, so it carries the NEW badge) opens
+  `KathaVachanChapters`: a scope line built from `kathaCount` and one §82 `ListingCard` per chapter
+  (19 chapters) with its Katha range and a progress bar once opened.
+- `KathaVachanReader` reuses the shared reader shell: `ReaderHeader`, `ReaderPageCounter`,
+  `ReadingProgressBar`, bookmark/share, auto-slide and the §56 read-aloud control
+  (`contentLanguage: 'hi'`). Each story is one `KathaVachanPage` (title, reference, full body) that
+  scrolls vertically; pages swipe horizontally.
+- Chapter boundaries use the shared `PrevChapterCard` / `NextChapterCard` pages; swiping onto one opens
+  the adjacent chapter (last story of the previous chapter, first story of the next). The first and last
+  story also carry a "previous/next chapter" button, so a single-story chapter can reach both sides.
+- Numbering: the counter jumps within the chapter; the story label, search results and Continue Reading
+  (`formatLocation`) show the manuscript-wide Katha number (`firstStory + index`). Progress, bookmarks
+  and links store chapter plus zero-based story index.
+- Search indexes title, story paragraphs and reference, loading one chapter at a time and yielding after
+  each story (RULEBOOK §7).
+
+**Files.** `mobile/src/data/katha-vachan/` (`index.ts`, `chapter-NN.json`),
+`mobile/src/screens/KathaVachanChaptersScreen.tsx`, `mobile/src/screens/KathaVachanReaderScreen.tsx`,
+`mobile/src/components/KathaVachanPage.tsx`, `mobile/src/utils/formatLocation.ts`,
+`mobile/src/data/searchIndex.ts`. Content contract: RULEBOOK §7 (Katha Vachan paragraph).

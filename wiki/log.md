@@ -1658,3 +1658,7 @@ From the sortha at 12 the data merged chaupāī group 13 into "12·7–12·12", 
 
 ## [2026-12-01] ingest | Granth-wide verse-number parity and Sundarkand meaning cleanup
 Audited all ten Granth for the Sundarkand defect (number in the pill and again at the verse's end). Gita/Bhagavatam/Gita Saar already strip it; Vālmīki, Rāmcharitmānas, Durga Saptashati and the Kabir/Rahim dohe carry no closing number; Garud Puran is prose — so after the Sundarkand page fix nothing else repeats it. New gates: `granthVerseParity.test.ts` (data, every active Granth must be mapped) and `granthVerseNumberOnce.test.tsx` (pages, four languages). The audit also found Sundarkand content residue, now removed: 269 Hindi meanings starting with the `भावार्थ:-` hyphen and six क/ख dohā meanings ending `॥39 (क)॥`. Vālmīki's 265 leading `—`/`–` meanings are Gita Press continuation marks and stay.
+
+## [2026-12-08] ingest | Katha Vachan reader
+
+The reader wiki records the fixed Hindi speech target, global Katha labels, chapter boundary controls and incremental story search.
