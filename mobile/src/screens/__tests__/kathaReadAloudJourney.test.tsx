@@ -82,7 +82,7 @@ test('English reads again after a Hindi story fails to start in the same provide
   await advance(VOICE_PROBE_DELAY_MS);
   const english = await pressListen();
   expect(english.voice).toBe('en');
-  act(() => english.onStart?.());
+  act(() => { english.onStart?.(); });
   await act(async () => tree.update(journey('en', 'katha')));
   const hindi = await pressListen();
   expect(hindi.voice).toBe('hi');
@@ -131,7 +131,7 @@ test('late English onStart leaves the current Hindi watchdog armed', async () =>
   const english = await pressListen();
   await act(async () => tree.update(journey('en', 'katha')));
   await pressListen();
-  act(() => english.onStart?.());
+  act(() => { english.onStart?.(); });
   await advance(START_WATCHDOG_MS);
   expect(button('Read aloud unavailable')).toHaveLength(1);
   expect(controller.availabilityFor?.('en')).toBe('ready');
