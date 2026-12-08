@@ -7,7 +7,8 @@ import CatalogBackground from '@/components/CatalogBackground';
 import ListingCard from '@/components/ListingCard';
 import ObservanceArtwork from '@/components/ObservanceArtwork';
 import ReaderHeader from '@/components/ReaderHeader';
-import { OBSERVANCE_RULES } from '@/panchang/festivals';
+import { kathaBrowseTerms } from '@/panchang/kathaBrowseTerms';
+import { KATHA_CATALOG, OBSERVANCE_RULES } from '@/panchang/festivals';
 import { captionFont } from '@/utils/scriptFont';
 import ShareButton from '@/components/ShareButton';
 import { useShare } from '@/utils/shareVerse';
@@ -35,8 +36,12 @@ export default function KathaLibraryScreen({ navigation }: Props) {
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return library;
-    return library.filter((k) => `${k.titleHi} ${k.titleEn}`.toLowerCase().includes(q));
-  }, [library, query]);
+    const words = q.split(/\s+/);
+    return library.filter(k => {
+      const searchable = [k.titleHi, k.titleEn, contentByLang(lang, k.titleHi, k.titleEn), kathaBrowseTerms(k.id)].join(' ').toLowerCase();
+      return words.every(word => searchable.includes(word));
+    });
+  }, [lang, library, query]);
 
   const openKatha = (kathaId: string) => {
     navigateToHomeStackTarget(rootNav, { screen: 'VratKathaReader', params: { kathaId } });
@@ -81,7 +86,8 @@ export default function KathaLibraryScreen({ navigation }: Props) {
           />
 
           {filtered.map((katha) => {
-            const rule = OBSERVANCE_RULES.find(rule => rule.kathaId === katha.id)
+            const relatedRule = KATHA_CATALOG.find(item => item.id === katha.id)?.relatedRuleIds[0];
+            const rule = OBSERVANCE_RULES.find(rule => rule.id === relatedRule || rule.kathaId === katha.id)
               ?? { deityEn: 'Guru Parampara', category: 'vrat' as const };
             return <ListingCard key={katha.id} testID={`katha-card-${katha.id}`} variant="observance" language={lang}
               title={contentByLang(lang, katha.titleHi, katha.titleEn)}

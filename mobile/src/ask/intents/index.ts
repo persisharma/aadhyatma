@@ -17,6 +17,7 @@ import { FINDING_CLASS_LABELS, WEIGHT_LABELS, classifyPlacement } from '@/vastu/
 import { BHOG_CONTENT, getBhogContent } from '@/panchang/bhogContent';
 import { EVENT_RULES, DISHA_LABELS } from '@/panchang/eventMuhurat';
 import { getObservancesForDate } from '@/panchang/festivalEngine';
+import { occurrenceKathaId } from '@/panchang/occurrenceKatha';
 import { getKathaContent } from '@/panchang/kathaContent';
 import { classifyNow, computeMuhuratDay } from '@/panchang/muhurat';
 import { formatRange, formatShortDate, formatClock } from '@/panchang/muhuratFormat';
@@ -267,6 +268,7 @@ const observanceNext: AskIntent = {
     }
     const nxt = nextOf(entry, ctx, dayAt(ctx, 0));
     if (!nxt) return null;
+    const kathaId = occurrenceKathaId(nxt.rule, nxt.date, ctx.location);
     const isToday = nxt.date.getTime() === dayAt(ctx, 0).getTime();
     const upvas = nxt.rule.upvasId ? getUpvasInfo(nxt.rule.upvasId) : null;
     const lines = [
@@ -289,7 +291,7 @@ const observanceNext: AskIntent = {
       ],
       actions: [
         observanceAction(nxt.rule.id, L('व्रत विवरण', 'Details')),
-        ...(nxt.rule.kathaId && getKathaContent(nxt.rule.kathaId) ? [{ label: L('कथा', 'Katha'), target: { tab: 'home', screen: 'VratKathaReader', params: { kathaId: nxt.rule.kathaId } } } as AskAction] : []),
+        ...(kathaId && getKathaContent(kathaId) ? [{ label: L('कथा', 'Katha'), target: { tab: 'home', screen: 'VratKathaReader', params: { kathaId } } } as AskAction] : []),
       ],
       confidence: 'exact',
     };
@@ -400,7 +402,9 @@ const kathaFind: AskIntent = {
   resolve(ctx, slots) {
     const rule = ruleFor(slots.observance!, ctx, 'kathaId');
     if (!rule?.kathaId) return null;
-    const k = getKathaContent(rule.kathaId);
+    const occurrence = getNextOccurrence(rule.id, dayAt(ctx, 0), ctx.calendarSystem, ctx.location);
+    const kathaId = occurrenceKathaId(rule, occurrence?.date, ctx.location);
+    const k = kathaId ? getKathaContent(kathaId) : null;
     if (!k) return null;
     return {
       intentId: this.id,
