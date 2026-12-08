@@ -74,6 +74,10 @@ test('Panchang location picker updates its festival card and queued alert togeth
     expect(notice()).toBeUndefined();
     await act(async () => setStoredObservanceYear('guwahati', 'purnimant', 2027, [['holi', '2027-03-23']]));
     expect(card()?.props.dateLabel).toMatch(/23/);
+    await act(async () => tree.root.findByProps({ testID: 'observance-card-holi' }).props.onPress());
+    expect(mockNavigator.navigate).toHaveBeenCalledWith('ObservanceDetail', {
+      ruleId: 'holi', dateMs: new Date(2027, 2, 23).getTime(),
+    });
     expect(notice()?.trigger.date.getDate()).toBe(23);
     expect(notice()?.content.body).toContain('Guwahati');
     expect(mockQueue.has('festive-reminder:holi:2027-03-22')).toBe(false);

@@ -394,9 +394,10 @@ export default function PanchangScreen({ route }: Props) {
   };
   const openVidhiCatalog = () => rootNav.navigate('VidhiCatalog');
 
-  const openObservanceDetail = (ruleId: string) => rootNav.navigate('ObservanceDetail', { ruleId, dateMs: selectedDate.getTime() });
+  const openObservanceDetail = (ruleId: string, occurrence?: Date) => {
+    rootNav.navigate('ObservanceDetail', occurrence ? { ruleId, dateMs: occurrence.getTime() } : { ruleId });
+  };
   const openVratOccasions = () => rootNav.navigate('VratTab', vratOccasionTarget(selectedDate));
-  const openOccasionDetail = (ruleId: string, date: Date) => rootNav.navigate('ObservanceDetail', { ruleId, dateMs: date.getTime() });
   const openCategory = (category: BrowseCategory) => rootNav.navigate('ObservanceList', { category });
   const openKathaLibrary = () => rootNav.navigate('KathaLibrary');
   const openMyVrat = () => rootNav.navigate('MyVrat');
@@ -939,7 +940,7 @@ export default function PanchangScreen({ route }: Props) {
               calendarSystem={calendarSystem}
               query={catalogQuery}
               onChangeQuery={setCatalogQuery}
-              occasionCards={<OccasionSection presentation="illustrated" items={occasion.items} date={selectedDate} place={location.labelHi} placeEn={location.labelEn} error={occasion.error} onRetry={occasion.retry} onOpenVrat={openVratOccasions} onOpenDetail={openOccasionDetail} />}
+              occasionCards={<OccasionSection presentation="illustrated" items={occasion.items} date={selectedDate} place={location.labelHi} placeEn={location.labelEn} error={occasion.error} onRetry={occasion.retry} onOpenVrat={openVratOccasions} onOpenDetail={openObservanceDetail} />}
               replacesTodayCards={isSelectedToday && occasion.items.length > 0}
               colors={colors}
               typography={typography}
@@ -2010,7 +2011,7 @@ function LensAdditionsSection({
   typography: any;
   radii: any;
   elevation: any;
-  onOpenDetail: (ruleId: string) => void;
+  onOpenDetail: (ruleId: string, occurrence?: Date) => void;
   onOpenLenses: () => void;
 }) {
   const { city, revision } = useObservanceScope();
@@ -2086,7 +2087,7 @@ function LensAdditionsSection({
             rules.map(({ rule, next }) => (
               <Pressable
                 key={rule.id}
-                onPress={() => onOpenDetail(rule.id)}
+                onPress={() => onOpenDetail(rule.id, next?.date)}
                 accessibilityRole="button"
                 accessibilityLabel={`${rule.nameEn}${next ? `, next ${formatShortDate(next.date, 'en')}` : ''}`}
                 style={({ pressed }) => [styles.resultRow, { borderBottomColor: colors.divider }, pressed && { opacity: 0.6 }]}
@@ -2130,7 +2131,7 @@ function CatalogLanding({
   typography: any;
   radii: any;
   elevation: any;
-  onOpenDetail: (ruleId: string) => void;
+  onOpenDetail: (ruleId: string, occurrence?: Date) => void;
   onOpenCategory: (category: BrowseCategory) => void;
   onOpenKathaLibrary: () => void;
   onOpenVidhiCatalog: () => void;
@@ -2280,7 +2281,7 @@ function CatalogLanding({
                     countdown={observanceCountdown(item.date, today, lang)}
                     following={isFollowing(item.rule.id)}
                     reminderOn={reminderOnFor(item.rule.id)} onToggleReminder={() => toggleReminder(item.rule)}
-                    onPress={() => onOpenDetail(item.rule.id)}
+                    onPress={() => onOpenDetail(item.rule.id, item.date)}
                   />
                 ))}
               </ScrollView>

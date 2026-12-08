@@ -1792,6 +1792,9 @@ The stable `parshuram` deity uses the `parashu` painted attribute and its own st
 **Individual timing text shares (Proposal 08, 13 November 2026).** `OccasionTimingsCard` opts into a civil-date line after the occasion name in `occasionShareText`. It uses the existing localized short month plus the year (for example, `8 Nov 2026`), and exactly the `occasionCardReference` passed to the image. Adjacent ceremonies retain their own reference; parana visible on the selected day retains that day. Undated catalog guidance omits the date, while dated guidance keeps it. Individual text endpoints crossing the reference year explicitly include both endpoint years. Location, windows, notes, provider-added download links, image design and astronomical instants are unchanged. Full Panchang retains the default date-heading-free formatter because its body already carries the date. No extra interaction, storage, timer, asset or solver work is introduced.
 
 ### Compact Panchang muhurats and illustrated Vrat cards — 7 November 2026
+
+For catalog navigation to `ObservanceDetail`, supply `dateMs` from the occurrence displayed on a dated card or regional row. Omit it for undated results so the detail resolves the next occurrence in the active city. Exercise both through the mounted catalog and detail screens.
+
 Panchang shows one CompactOccasionCard with the approved parchment/double-gold
 frame and painted motifs. The fitted revision uses 14dp padding, 42dp corners and
 a 17/29 heading, without a redundant subtitle. Each occasion has one 28dp motif
