@@ -1,17 +1,8 @@
 /**
  * App-rating prompt — persisted state, eligibility gate, and store review URLs.
  *
- * Bundle-only (roadmap "Operating constraint"): this ships with NO native
- * module. `expo-store-review` / SKStoreReviewController / Play In-App Review
- * would each need a store rebuild, so a rating nudge could never go out over
- * OTA. Instead we show our own themed sheet (`components/RatingPromptSheet`)
- * and hand off to the platform store listing via `Linking.openURL` — pure JS,
- * shippable in a bundle.
- *
- * Trade-off worth knowing: the OS in-app review sheet keeps the user inside the
- * app and is rate-limited by the OS; a `Linking` hand-off leaves the app but
- * works everywhere and needs no rebuild. Because WE own the throttling, the
- * gate below is deliberately conservative — see `isEligibleForRatingPrompt`.
+ * iOS asks through StoreKit after completed actions. Android uses the themed
+ * sheet and opens the store on an explicit tap.
  *
  * All logic here is pure so it can be unit-tested without RN
  * (`__tests__/ratingPrompt.jest.test.ts`); the React wiring lives in

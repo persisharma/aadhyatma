@@ -3099,6 +3099,8 @@ Tests: `src/screens/__tests__/ValmikiRamayanReaderScreen.test.tsx` (per-kāṇ�
 
 ## 54. App Rating Prompt (रेटिंग)
 
+iOS automatic ratings use StoreKit after a completed action, at most once every two days. More → Rate opens the store directly. An attempted native request leaves the review outcome pending. Older binaries without the optional module skip the prompt. The custom star card and its response rules below apply to Android.
+
 **Purpose.** Ask after **two cold launches OR activity on two distinct days OR a
 completed share/save/practice action** (product decision, 3 Nov 2026). These are
 independent ways to earn the ask; no verse-read minimum remains. Usage asks wait
