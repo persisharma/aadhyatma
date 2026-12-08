@@ -8,7 +8,6 @@
 // (`gitaSaarChaptersManifest` / `gitaSaarTotal`) at module scope and holds the
 // theme corpus behind a `require()` thunk, so importing the counts here is
 // launch-safe by design (see `gita-saar/index.ts` LAUNCH-GRAPH RULE).
-import { kathaCount } from './katha-vachan';
 import { gitaSaarTotal, gitaSaarChaptersManifest } from './gita-saar';
 import {
   durgaDeviKavachamTotal,
@@ -36,6 +35,7 @@ import {
   adityaHridayamTotal,
   kabirBhaktiDoheTotal,
   rahimBhaktiDoheTotal,
+  kathaCount,
   garudPuranTotal,
   garudPuranReadingCount,
   achyutashtakamTotal,

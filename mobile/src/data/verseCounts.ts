@@ -45,6 +45,7 @@ export const ganeshStotramTotal = 28 as const;
 export const ganeshaKavachamTotal = 10 as const;
 export const gangashtakamTotal = 8 as const;
 export const garudPuranTotal = 28 as const;
+export const kathaCount = 93 as const;
 export const garudPuranReadingCount = 12 as const;
 export const bhagavatamVerseCount = 18 as const;
 export const bhagavatamReadingCount = 6 as const;

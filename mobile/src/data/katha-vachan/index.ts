@@ -1,4 +1,4 @@
-import manifest from './manifest.json';
+import manifest from './chapters-manifest.json';
 
 export const KATHA_VACHAN = 'katha-vachan';
 export const kathaChapters = manifest;
@@ -15,7 +15,7 @@ export type KathaStory = {
 };
 
 // Only the selected group is parsed on reader entry. The catalog imports the manifest.
-const loaders: (() => KathaStory[])[] = [
+const loaders: (() => { stories: KathaStory[] })[] = [
   () => require('./chapter-01.json'),
   () => require('./chapter-02.json'),
   () => require('./chapter-03.json'),
@@ -40,5 +40,5 @@ const loaders: (() => KathaStory[])[] = [
 export function getKathaChapter(chapter: number) {
   const load = loaders[chapter - 1];
   if (!load) throw new RangeError('Unknown katha chapter');
-  return { ...manifest[chapter - 1], stories: load() };
+  return { ...manifest[chapter - 1], stories: load().stories };
 }
