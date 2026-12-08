@@ -5,8 +5,9 @@ import path from 'node:path';
 
 test('startup coordinator keeps planner and Panchang graph behind a dynamic boundary', () => {
   const source = fs.readFileSync(path.join(process.cwd(), 'src/widgets/WidgetCoordinator.tsx'), 'utf8');
-  assert.doesNotMatch(source, /^import .*planPayload/m);
-  assert.match(source, /await import\('\.\/planPayload'\)/);
+  assert.doesNotMatch(source, /^import .*\/(?:planCache|planPayload)/m);
+  assert.match(source, /runWhenIdle\(async \(\) => \{[\s\S]*?require\('\.\/planCache'\)/);
+  assert.match(source, /\(input, isCancelled\) => \{\s*const [^;]*?require\('\.\/planPayload'\)/);
   // Deferred behind the idle queue — through the one helper that wraps
   // `InteractionManager` (`utils/runWhenIdle`, see `runWhenIdleOnly.test.ts`).
   assert.match(source, /runWhenIdle\(/);
