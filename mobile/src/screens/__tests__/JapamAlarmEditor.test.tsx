@@ -247,3 +247,49 @@ describe('AlarmEditorSheet — every reading language', () => {
     expect(textContents(tree)).toEqual(expect.arrayContaining(['नया स्मरण', 'समय', 'दोहराव', 'रद्द करें']));
   });
 });
+
+describe('AlarmEditorSheet — alarm sound', () => {
+  const defaultTone = 'Alarm sound: default tone';
+  const mantraTone = 'Alarm sound: mantra recording';
+
+  test.each([
+    ['Radha Naam Japa', 'radha-naam', defaultTone],
+    ['Sita Ram Naam Japa', 'sita-ram-naam', defaultTone],
+    ['Jai Jai Ram Sitaram Japa', 'jai-jai-ram-sitaram', defaultTone],
+    ['Om Namo Bhagavate Vasudevaya', 'om-namo-bhagavate-vasudevaya', defaultTone],
+    ['Gayatri Mantra', 'gayatri-mantra', mantraTone],
+  ])('selects and saves %s with its configured alarm sound', async (name, id, tone) => {
+    const onCreate = jest.fn();
+    const tree = await renderSheet({ state: { kind: 'new' }, onCreate });
+    const spokenLabel = `${name}. ${tone}`;
+    const radio = byLabel(tree, spokenLabel);
+    await act(async () => { radio.props.onPress(); });
+    expect(byLabel(tree, spokenLabel).props.accessibilityState.selected).toBe(true);
+    expect(textContents(tree)).toContain(tone);
+    expect(textContents(tree)).not.toContain('audio soon');
+    await act(async () => { byLabel(tree, 'Confirm alarm').props.onPress(); });
+    expect(onCreate).toHaveBeenCalledWith(expect.objectContaining({ mantraId: id }));
+  });
+
+  test.each([
+    ['en', defaultTone, mantraTone],
+    ['hi', 'अलार्म की ध्वनि: डिफ़ॉल्ट टोन', 'अलार्म की ध्वनि: मंत्र की रिकॉर्डिंग'],
+    ['gu', 'અલાર્મનો અવાજ: ડિફૉલ્ટ ટોન', 'અલાર્મનો અવાજ: મંત્રનું રેકોર્ડિંગ'],
+    ['kn', 'ಅಲಾರಂ ಧ್ವನಿ: ಡೀಫಾಲ್ಟ್ ಧ್ವನಿ', 'ಅಲಾರಂ ಧ್ವನಿ: ಮಂತ್ರದ ರೆಕಾರ್ಡಿಂಗ್'],
+  ] as const)('shows the sound on locked and saved routes in %s', async (lang, fallback, custom) => {
+    const onCreate = jest.fn();
+    const locked = await renderSheet({
+      state: { kind: 'new' }, presetMantraId: 'radha-naam', onCreate,
+    }, lang);
+    expect(textContents(locked)).toContain(fallback);
+    expect(locked.root.findAll((n) => n.props.accessibilityRole === 'radio')).toHaveLength(0);
+    await act(async () => { byLabel(locked, 'Confirm alarm').props.onPress(); });
+    expect(onCreate).toHaveBeenCalledWith(expect.objectContaining({ mantraId: 'radha-naam' }));
+
+    const saved = await renderSheet({ state: { kind: 'edit', alarm: editAlarm() } }, lang);
+    expect(textContents(saved)).toContain(custom);
+    expect(saved.root.findAll((n) => n.props.accessibilityRole === 'radio'
+      && n.props.accessibilityState?.selected
+      && n.props.accessibilityLabel?.endsWith(custom)).length).toBeGreaterThan(0);
+  });
+});

@@ -22,7 +22,7 @@ import { contentByLang, pick } from '@/utils/localize';
 import { isLatinLang, scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 import { useJapamAlarms, type AlarmDraft, type AlarmPatch } from '@/contexts/JapamAlarmsContext';
 import { japamMantras, findJapamMantra } from '@/data/japam';
-import { getJapamAudioSource } from '@assets/japam-audio';
+import { getJapamAlarmSoundName } from '@assets/japam-alarm-sounds';
 import { useTourTarget, scrollNodeIntoView } from '@/components/tour/tourTargets';
 import TimeStepper from '@/components/TimeStepper';
 import {
@@ -47,6 +47,18 @@ const DEFAULT_TIME: TimeOfDay = { hour: 6, minute: 0 };
 // Tracking/uppercase are Latin-only affordances — on Indic scripts they split the
 // shirorekha ("शि व"), so hi/gu/kn labels reset both and take their script face.
 const INDIC_LABEL_RESET = { letterSpacing: 0, textTransform: 'none' } as const;
+
+function alarmSoundLabel(lang: Lang, mantraId: string): string {
+  return getJapamAlarmSoundName(mantraId)
+    ? pick(lang, {
+        hi: 'अलार्म की ध्वनि: मंत्र की रिकॉर्डिंग', en: 'Alarm sound: mantra recording',
+        gu: 'અલાર્મનો અવાજ: મંત્રનું રેકોર્ડિંગ', kn: 'ಅಲಾರಂ ಧ್ವನಿ: ಮಂತ್ರದ ರೆಕಾರ್ಡಿಂಗ್',
+      })
+    : pick(lang, {
+        hi: 'अलार्म की ध्वनि: डिफ़ॉल्ट टोन', en: 'Alarm sound: default tone',
+        gu: 'અલાર્મનો અવાજ: ડિફૉલ્ટ ટોન', kn: 'ಅಲಾರಂ ಧ್ವನಿ: ಡೀಫಾಲ್ಟ್ ಧ್ವನಿ',
+      });
+}
 
 /** "Mon, 6 Jul" — the short date used by skip-next copy. Locale-formatted
  *  with a plain fallback when Intl data is unavailable. */
@@ -787,14 +799,14 @@ export function AlarmEditorSheet({
               >
                 {pickerMantras.map((m) => {
                   const selected = m.id === mantraId;
-                  const hasAudio = getJapamAudioSource(m.id) != null;
+                  const name = contentByLang(lang, m.nameHi, m.nameEn);
                   return (
                     <Pressable
                       key={m.id}
                       onPress={() => setMantraId(m.id)}
                       accessibilityRole="radio"
                       accessibilityState={{ selected }}
-                      accessibilityLabel={contentByLang(lang, m.nameHi, m.nameEn)}
+                      accessibilityLabel={`${name}. ${alarmSoundLabel(lang, m.id)}`}
                       style={({ pressed }) => [
                         styles.mantraChip,
                         {
@@ -818,28 +830,18 @@ export function AlarmEditorSheet({
                           },
                         ]}
                       >
-                        {contentByLang(lang, m.nameHi, m.nameEn)}
+                        {name}
                       </Text>
-                      {!hasAudio && (
-                        <Text
-                          style={[
-                            styles.mantraChipSub,
-                            {
-                              color: colors.inkMuted,
-                              fontFamily: labelFont,
-                              fontStyle: latin ? 'italic' : 'normal',
-                            },
-                          ]}
-                        >
-                          {pick(lang, { hi: 'ध्वनि शीघ्र', en: 'audio soon', gu: 'ધ્વનિ ટૂંક સમયમાં', kn: 'ಧ್ವನಿ ಶೀಘ್ರದಲ್ಲೇ' })}
-                        </Text>
-                      )}
                     </Pressable>
                   );
                 })}
               </ScrollView>
             </View>
           )}
+
+          <Text style={[styles.alarmSound, { color: colors.inkMuted, fontFamily: chromeFont }]}>
+            {alarmSoundLabel(lang, mantraId)}
+          </Text>
 
           <View style={styles.editorBlock}>
             <Text
@@ -1177,12 +1179,7 @@ const styles = StyleSheet.create({
     minWidth: 100,
   },
   mantraChipText: { fontSize: 14, includeFontPadding: false },
-  mantraChipSub: {
-    fontSize: 10,
-    fontStyle: 'italic',
-    marginTop: 2,
-    includeFontPadding: false,
-  },
+  alarmSound: { fontSize: 14, textAlign: 'center' },
   editorPrimary: {
     marginTop: 6,
     paddingVertical: 13,
