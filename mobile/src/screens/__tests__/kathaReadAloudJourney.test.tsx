@@ -136,3 +136,19 @@ test('late English onStart leaves the current Hindi watchdog armed', async () =>
   expect(button('Read aloud unavailable')).toHaveLength(1);
   expect(controller.availabilityFor?.('en')).toBe('ready');
 });
+
+test('a Hindi retry made while another voice check runs still clears the Hindi failure', async () => {
+  nativeList.mockResolvedValue(voices(['en', 'hi']));
+  await act(async () => { tree = TestRenderer.create(journey('en', 'katha')); });
+  await advance(VOICE_PROBE_DELAY_MS);
+  await pressListen();
+  await advance(START_WATCHDOG_MS);
+  expect(controller.availabilityFor?.('hi')).toBe('unavailable');
+  let finish!: (list: Speech.Voice[]) => void;
+  nativeList.mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }));
+  await act(async () => controller.refreshVoices('en'));
+  await act(async () => controller.refreshVoices('hi'));
+  await act(async () => finish(voices(['en', 'hi'])));
+  expect(controller.availabilityFor?.('hi')).toBe('ready');
+  expect(nativeList).toHaveBeenCalledTimes(2);
+});

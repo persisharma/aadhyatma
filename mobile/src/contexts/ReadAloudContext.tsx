@@ -183,10 +183,14 @@ export function ReadAloudProvider({ children }: { children: React.ReactNode }) {
   const targetRef = useRef(target);
   targetRef.current = target;
 
+  // Targets that asked for a check while one runs, with the failure each saw at request time.
+  // One native call settles them all, so a retry is never dropped by an in-flight probe.
+  const pendingProbeRef = useRef(new Map<SpeechTarget, number | undefined>());
+
   const probe = useCallback((requested: SpeechTarget) => {
+    pendingProbeRef.current.set(requested, failuresRef.current[requested]);
     if (probeTimerRef.current) return;
     probeStartedRef.current = true;
-    const failureAtRequest = failuresRef.current[requested];
 
     // Android's TTS engine can take seconds to bind, and `getVoices` waits on that
     // binding — so the probe is raced against a timeout rather than awaited.
@@ -215,14 +219,23 @@ export function ReadAloudProvider({ children }: { children: React.ReactNode }) {
           clearTimeout(probeTimerRef.current);
           probeTimerRef.current = null;
         }
+        const requests = [...pendingProbeRef.current];
+        pendingProbeRef.current.clear();
         if (!mountedRef.current) return;
         // A timeout leaves availability 'unknown', so the control stays pressable
         // and the next press retries rather than claiming "no voice".
         if (list !== null) {
           setVoices(list);
           // A successful retry can clear its own failure, unless a newer utterance failed meanwhile.
-          if (failureAtRequest !== undefined) setFailures(previous =>
-            previous[requested] === failureAtRequest ? { ...previous, [requested]: undefined } : previous);
+          setFailures(previous => {
+            let next = previous;
+            for (const [target, failureAtRequest] of requests) {
+              if (failureAtRequest !== undefined && previous[target] === failureAtRequest) {
+                next = { ...next, [target]: undefined };
+              }
+            }
+            return next;
+          });
         }
       })
       .catch(() => {
@@ -230,9 +243,11 @@ export function ReadAloudProvider({ children }: { children: React.ReactNode }) {
           clearTimeout(probeTimerRef.current);
           probeTimerRef.current = null;
         }
+        const requests = [...pendingProbeRef.current.keys()];
+        pendingProbeRef.current.clear();
         if (mountedRef.current) {
           const failure = ++failureSequence.current;
-          setFailures(previous => ({ ...previous, [requested]: failure }));
+          setFailures(previous => ({ ...previous, ...Object.fromEntries(requests.map(target => [target, failure])) }));
         }
       });
   }, []);
