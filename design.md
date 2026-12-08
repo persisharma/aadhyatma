@@ -1179,6 +1179,7 @@ The legacy Deity List is the plain filtered-list fallback: same as Section 21, b
      - **♥ remove button**: a sibling of the verse-opening Pressable, with a localized Remove + source/verse accessibility label; `saffron`, 21px glyph inside a 44×44 tap target — opens a **confirm modal** ("Remove from wishlist?" with Remove / Cancel, both ≥44px tall) rather than deleting immediately
      - Chevron: `›`, `saffron`, right-aligned (decorative — hidden from a11y)
    - Row tap → navigates to that verse in its reader via `buildBookmarkTarget` (`mobile/src/navigation/entryRoutes.ts`), bubbling up to the Home tab stack
+   - Vishnu Sahasranama rows and the Stotram resume sheet use the chapter and printed verse number (for example, “Verse 4.9”), or “Introduction” for the opening page. Bookmarks and progress retain the original array slot for reopening.
 5. **Hydration:** show the existing spinner while reading. If storage is unreadable, show a localized failure and Retry in the parchment screen. Block bookmark changes until the complete collection can be read.
 6. **Empty state** (when no bookmarks):
    - Centered
