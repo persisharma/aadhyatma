@@ -3101,10 +3101,11 @@ Tests: `src/screens/__tests__/ValmikiRamayanReaderScreen.test.tsx` (per-kāṇ�
 
 ## 54. App Rating Prompt (रेटिंग)
 
-iOS automatic ratings use StoreKit after a completed action, at most once every two days. More → Rate opens the store directly. An attempted native request leaves the review outcome pending. Older binaries without the optional module skip the prompt. The custom star card and its response rules below apply to Android.
+iOS automatic ratings use StoreKit after a completed action, at most once every seven days and at most `MAX_ASKS` (3) automatic asks in the app's lifetime. More → Rate opens the store directly. An attempted native request leaves the review outcome pending. Older binaries without the optional module skip the prompt. The custom star card and its response rules below apply to Android.
 
 **Purpose.** Ask after **two cold launches OR activity on two distinct days OR a
-completed share/save/practice action** (product decision, 3 Nov 2026). These are
+completed share/save/practice action OR finishing a reading** (product decisions,
+3 Nov 2026; reading-complete moment + capped cadence, 8 Dec 2026). These are
 independent ways to earn the ask; no verse-read minimum remains. Usage asks wait
 for hydration and launch-prompt selection, then the same 1200 ms settle delay.
 The permanent More row remains available manually (§37). No Home section is added.
@@ -3150,18 +3151,26 @@ pageSheet modals: this is a short interruption, not a screen to work in. Max wid
 5. **`बंद करें` / Close** — the secondary treatment, a11y `"Close"`.
 
 **Initial eligibility (OR).** Two cold launches OR two distinct active days OR a completed
-share/save/practice action. No verse-read minimum. Usage alone may request after hydration
-and launch selection settle. `app-engaged` reports usage; existing `routine-complete`,
+share/save/practice action OR finishing a reading. No verse-read minimum. Usage alone may request
+after hydration and launch selection settle. `app-engaged` reports usage; existing `routine-complete`,
 `mala-complete`, `verse-shared` and `prose-shared` remain. New `bookmark-saved` reports only a
 new wishlist verse, never hydration/replacement/removal. `content-shared` covers direct app,
-Samagri, Kundali/Vastu text, Daan CSV and Kul Parampara JSON exports. All provider cards,
-including calendar/Panchang and Suvichar, already report their share moment.
+Samagri, Kundali/Vastu text, Daan CSV and Kul Parampara JSON exports. New `reading-complete` fires
+once when a paged reader reaches its **last content page** — the shared `useReadingComplete` hook
+(`screens/_useReadingComplete.ts`), wired beside `useReadDwell` in every reader; it does **not** fire
+when a reading is opened straight onto its last page (deep link / resume-at-end) or for a single-page
+reading. All provider cards, including calendar/Panchang and Suvichar, already report their share moment.
+
+**Lifetime cap (`MAX_ASKS` = 3).** Across the whole app lifetime the sheet auto-opens at most three
+times (any outcome — shown counts, not just accepted), mirroring the OS's own ~3-prompts-a-year
+restraint so a user who ignores it three times is left alone. The manual More → Rate row is exempt
+(it spends no ask slot). A successful store hand-off still ends automatic asks before the cap.
 
 **Response-specific repeats (product decision, 3 Nov 2026).**
 
 | Response | Next automatic ask |
 |---|---|
-| Close / Maybe later / app killed while ask is open | After 2 days OR the next completed action, whichever is earlier; a launch before 2 days alone does not qualify |
+| Close / Maybe later / app killed while ask is open | After 7 days OR the next completed action, whichever is earlier; a launch before 7 days alone does not qualify |
 | 1–3 stars | After a full 30-day pause; actions cannot shorten it; closing the thank-you step or email preserves this pause; a successful store hand-off advances to social |
 | Any successful store hand-off | End automatic rating asks. On the next completed share/save/practice action, offer social following; no immediate prompt on store return |
 | Failed review URL and failed listing fallback | Keep review eligibility and the existing dismissal/low-star retry cadence; do not unlock social |

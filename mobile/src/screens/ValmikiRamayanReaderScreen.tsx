@@ -31,6 +31,7 @@ import { contentByLang } from '@/utils/localize';
 import { useBookmarks } from '@/contexts/BookmarksContext';
 import { useReadingProgress } from '@/contexts/ReadingProgressContext';
 import { useReadDwell } from './_useReadDwell';
+import { useReadingComplete } from './_useReadingComplete';
 import BookmarkButton from '@/components/BookmarkButton';
 import ShareButton from '@/components/ShareButton';
 import JumpToStartButton from '@/components/JumpToStartButton';
@@ -267,6 +268,7 @@ function LoadedReader({ chapter, navigation, route }: Props & { chapter: Valmiki
     });
   }, [chapter, currentIndex, setProgress]);
   useReadDwell(SOURCE_ID, chapter.chapter, currentIndex);
+  useReadingComplete(currentIndex, verseCount, initialIndex);
 
   // The reader slides straight into the next kāṇḍa from its last page. Start
   // reading that kāṇḍa's parts while the last few verses are on screen, so the

@@ -27,6 +27,7 @@ import { useSafeChapter } from './_useSafeChapter';
 import { useReaderPlayback } from './_useAutoSlide';
 import { useReaderJump } from './_useReaderJump';
 import { useReadDwell } from './_useReadDwell';
+import { useReadingComplete } from './_useReadingComplete';
 
 type Props = NativeStackScreenProps<HomeStackParamList, 'KathaVachanReader'>;
 type Chapter = ReturnType<typeof getKathaChapter>;
@@ -89,6 +90,7 @@ function ChapterReader({ chapter, initialIndex, navigation }: {
     setProgress({ sourceId: KATHA_VACHAN, chapter: chapter.chapter, verseIndex: currentIndex, updatedAt: Date.now() });
   }, [chapter.chapter, currentIndex, setProgress]);
   useReadDwell(KATHA_VACHAN, chapter.chapter, currentIndex);
+  useReadingComplete(currentIndex, chapter.verseCount, initialIndex);
 
   function shareStory() {
     const blocks = current.bodyHi.flatMap((text, i) => i === current.verseIndex && current.verseRef ? [text, current.verseRef] : [text]);

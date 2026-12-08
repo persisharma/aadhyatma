@@ -10,6 +10,7 @@ import { contentByLang } from '@/utils/localize';
 import { useBookmarks } from '@/contexts/BookmarksContext';
 import { useReadingProgress } from '@/contexts/ReadingProgressContext';
 import { useReadDwell } from './_useReadDwell';
+import { useReadingComplete } from './_useReadingComplete';
 import ReaderHeader from '@/components/ReaderHeader';
 import ReaderPageCounter from '@/components/ReaderPageCounter';
 import { useReaderJump } from './_useReaderJump';
@@ -70,6 +71,7 @@ export default function AartiReaderScreen({ navigation, route }: Props) {
     });
   }, [sourceId, currentIndex, setProgress]);
   useReadDwell(sourceId, undefined, currentIndex);
+  useReadingComplete(currentIndex, aarti.verses.length, initialIndex);
 
   const viewabilityConfig = useRef({ itemVisiblePercentThreshold: 60 }).current;
 

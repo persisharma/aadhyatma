@@ -5,7 +5,7 @@ import { BookmarksProvider, useBookmarks, type BookmarkRef } from '@/contexts/Bo
 import { RatingPromptProvider, useRatingPrompt, RATING_PROMPT_DELAY_MS } from '@/contexts/RatingPromptContext';
 import { useRatingShare } from '@/utils/useRatingShare';
 import { beginRatingInteraction, isRatingInteractionActive } from '@/contexts/ratingInteraction';
-import { RATING_PROMPT_STORAGE_KEY } from '@/data/ratingPrompt';
+import { RATING_PROMPT_STORAGE_KEY, REASK_COOLDOWN_DAYS } from '@/data/ratingPrompt';
 
 // The custom sheet and its response cadence belong to Android.
 beforeEach(() => { jest.replaceProperty(Platform, 'OS', 'android'); });
@@ -180,10 +180,10 @@ it('a store hand-off advances to social on the next action, not on foreground', 
   expect(rating.state.social.askCount).toBe(1);
 });
 
-it('dismissal can return on time alone after exactly two days', async () => {
+it('dismissal can return on time alone after the re-ask cooldown', async () => {
   await mount(); act(() => bookmarks.addBookmark(saved)); await settle();
   act(() => rating.dismiss());
-  await act(async () => { jest.advanceTimersByTime(2 * 86400000); });
+  await act(async () => { jest.advanceTimersByTime(REASK_COOLDOWN_DAYS * 86400000); });
   await settle();
   expect(rating.visible).toBe(true);
 });

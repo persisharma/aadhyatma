@@ -54,9 +54,10 @@ describe('thresholds', () => {
   it('are the values design.md §54 documents', () => {
     expect(MIN_APP_OPENS).toBe(2);
     expect(MIN_ACTIVE_DAYS).toBe(2);
-    expect(REASK_COOLDOWN_DAYS).toBe(2);
-    // null = no lifetime ceiling: keep asking until the user rates or opts out.
-    expect(MAX_ASKS).toBeNull();
+    expect(REASK_COOLDOWN_DAYS).toBe(7);
+    // Lifetime ceiling of 3 automatic asks (OS-style restraint); then only a
+    // rating or opt-out — never more auto-asks.
+    expect(MAX_ASKS).toBe(3);
   });
 });
 
@@ -72,10 +73,18 @@ describe('isEligibleForRatingPrompt', () => {
     }
   });
 
-  it('keeps asking indefinitely while MAX_ASKS is null', () => {
-    // The 50th ask is as eligible as the first — only rating stops it from the sheet.
-    const state: RatingPromptState = { ...RATING_PROMPT_DEFAULTS, askCount: 50 };
-    expect(isEligibleForRatingPrompt(eligibleInput({ state }))).toBe(true);
+  it('stops after MAX_ASKS automatic asks, whatever the usage or trigger', () => {
+    const atCap: RatingPromptState = { ...RATING_PROMPT_DEFAULTS, askCount: 3 };
+    expect(isEligibleForRatingPrompt(eligibleInput({ state: atCap }))).toBe(false);
+    expect(isEligibleForRatingPrompt(eligibleInput({ state: atCap, trigger: 'reading-complete' }))).toBe(false);
+    // One below the cap is still askable.
+    const belowCap: RatingPromptState = { ...RATING_PROMPT_DEFAULTS, askCount: 2 };
+    expect(isEligibleForRatingPrompt(eligibleInput({ state: belowCap, trigger: 'reading-complete' }))).toBe(true);
+  });
+
+  it('reading-complete earns the ask with no usage floor', () => {
+    // Finishing a reading on the very first open (no second launch, no second day).
+    expect(isEligibleForRatingPrompt(eligibleInput({ appOpens: 0, activeDays: 0, trigger: 'reading-complete' }))).toBe(true);
   });
 
   it('stands down while another surface owns the screen', () => {
@@ -88,7 +97,7 @@ describe('isEligibleForRatingPrompt', () => {
     expect(isEligibleForRatingPrompt(eligibleInput({ appOpens: 1, activeDays: 1 }))).toBe(false);
   });
 
-  it.each(['verse-shared', 'prose-shared', 'content-shared', 'bookmark-saved', 'routine-complete', 'mala-complete'] as const)(
+  it.each(['verse-shared', 'prose-shared', 'content-shared', 'bookmark-saved', 'routine-complete', 'mala-complete', 'reading-complete'] as const)(
     '%s independently earns the ask on a first visit without reading', (trigger) => {
       expect(isEligibleForRatingPrompt(eligibleInput({ appOpens: 1, activeDays: 0, trigger }))).toBe(true);
       expect(isEligibleForRatingPrompt(eligibleInput({ appOpens: 1, activeDays: 0, trigger,
@@ -169,25 +178,24 @@ describe('state transitions', () => {
     ).toBe(false);
   });
 
-  it('runs indefinitely — rating is the only exit the sheet offers', () => {
+  it('stops asking automatically once the cap is reached, even with fresh moments', () => {
     let state = RATING_PROMPT_DEFAULTS;
-    // Ten "Maybe later" dismissals, one every cooldown window. The sheet ships
-    // with two actions only, so this is the whole vocabulary a user has short of
-    // rating: the cadence never runs out on its own.
-    for (let i = 0; i < 10; i += 1) {
+    // Three asks (the cap), one every cooldown window. "Maybe later" each time.
+    for (let i = 0; i < 3; i += 1) {
       state = afterAsked(state, NOW + i * REASK_COOLDOWN_DAYS * DAY_MS, 'routine-complete');
     }
-    expect(state.askCount).toBe(10);
+    expect(state.askCount).toBe(3);
+    // A brand-new completed moment, long after the window, no longer earns a sheet.
     expect(
       isEligibleForRatingPrompt(
-        eligibleInput({ state, now: NOW + 100 * REASK_COOLDOWN_DAYS * DAY_MS })
+        eligibleInput({ state, now: NOW + 100 * REASK_COOLDOWN_DAYS * DAY_MS, trigger: 'reading-complete' })
       )
-    ).toBe(true);
+    ).toBe(false);
 
-    // Rating ends it.
+    // And a store hand-off (if one ever happens before the cap) is still terminal.
     expect(
       isEligibleForRatingPrompt(
-        eligibleInput({ state: afterRated(state, NOW), now: NOW + 1000 * DAY_MS })
+        eligibleInput({ state: afterRated(RATING_PROMPT_DEFAULTS, NOW), now: NOW + 1000 * DAY_MS })
       )
     ).toBe(false);
   });
@@ -321,11 +329,11 @@ describe('store URLs', () => {
 
 describe('response-specific repeat policy', () => {
   const asked = afterAsked(RATING_PROMPT_DEFAULTS, NOW, 'verse-shared');
-  it('dismissal: next action can repeat immediately, usage waits exactly two days', () => {
+  it('dismissal: next action can repeat immediately, usage waits the full cooldown', () => {
     const state = afterDismissed(asked, NOW);
     expect(isEligibleForRatingPrompt(eligibleInput({ state, now: NOW + 1, trigger: 'bookmark-saved' }))).toBe(true);
-    expect(isEligibleForRatingPrompt(eligibleInput({ state, now: NOW + 2 * DAY_MS - 1 }))).toBe(false);
-    expect(isEligibleForRatingPrompt(eligibleInput({ state, now: NOW + 2 * DAY_MS }))).toBe(true);
+    expect(isEligibleForRatingPrompt(eligibleInput({ state, now: NOW + REASK_COOLDOWN_DAYS * DAY_MS - 1 }))).toBe(false);
+    expect(isEligibleForRatingPrompt(eligibleInput({ state, now: NOW + REASK_COOLDOWN_DAYS * DAY_MS }))).toBe(true);
   });
   it('1–3 stars: every action waits a full 30 days', () => {
     const state = afterLowRating(asked, NOW);

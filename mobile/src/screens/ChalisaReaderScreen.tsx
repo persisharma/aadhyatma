@@ -24,6 +24,7 @@ import { useReaderJump } from './_useReaderJump';
 import { useBookmarks } from '@/contexts/BookmarksContext';
 import { useReadingProgress } from '@/contexts/ReadingProgressContext';
 import { useReadDwell } from './_useReadDwell';
+import { useReadingComplete } from './_useReadingComplete';
 import BookmarkButton from '@/components/BookmarkButton';
 import ShareButton from '@/components/ShareButton';
 import LanguageToggle from '@/components/LanguageToggle';
@@ -103,6 +104,7 @@ export default function ChalisaReaderScreen({ navigation, route }: Props) {
     });
   }, [chalisaId, currentIndex, setProgress]);
   useReadDwell(chalisaId, undefined, currentIndex);
+  useReadingComplete(currentIndex, total, initialIndex);
 
   const viewabilityConfig = useRef({
     itemVisiblePercentThreshold: 60,
