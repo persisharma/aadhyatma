@@ -164,6 +164,17 @@ function toParagraphs(raw) {
     });
 }
 
+// Keep the print edition intact in the Markdown archive. Its page-note numbers
+// have no destination in the app. Remove only the locator and its own spacing.
+function omitPrintLocators(text) {
+  return text.replace(/( ?)\(टिप्पणी प0 \d+(?:\.\d+)?\)( ?)/g, (match, left, right, offset) => {
+    const next = text[offset + match.length];
+    if (offset === 0 || !next) return '';
+    if (right) return right;
+    return /[।॥,.;:!?'")—–-]/u.test(next) ? '' : left;
+  });
+}
+
 function parseChapterFile(filePath) {
   const source = readFileSync(filePath, 'utf8');
   const { frontmatter, rest } = parseFrontmatter(source);
@@ -199,9 +210,9 @@ function parseChapterFile(filePath) {
     if (transliteration.length === 0) {
       throw new Error(`chapter ${chapter} verse ${block.number}: transliteration empty`);
     }
-    const meaningHi = sections['Hindi Meaning'].replace(/\s+/g, ' ').trim();
+    const meaningHi = omitPrintLocators(sections['Hindi Meaning'].replace(/\s+/g, ' ').trim());
     const meaningEn = sections['English Meaning'].replace(/\s+/g, ' ').trim();
-    const commentaryHi = toParagraphs(sections['Hindi Commentary']);
+    const commentaryHi = toParagraphs(sections['Hindi Commentary']).map(omitPrintLocators);
     const commentaryEn = toParagraphs(sections['English Commentary']);
     if (commentaryHi.length === 0 && commentaryEn.length === 0) {
       throw new Error(
@@ -233,7 +244,7 @@ function parseChapterFile(filePath) {
   };
 }
 
-// This parser is a whitespace-only pass-through: whatever Devanagari the source
+// Apart from print locators and whitespace, whatever Devanagari the source
 // markdown holds lands in shipped JSON verbatim. That is how 28 malformed clusters
 // (भक्ितयोगेन for भक्तियोगेन, and friends) reached the reader as dotted circles, and
 // why hand-patching the JSON never held — the next regeneration overwrote it.

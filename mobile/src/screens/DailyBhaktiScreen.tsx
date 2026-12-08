@@ -1,7 +1,7 @@
 import { useNavigation } from '@react-navigation/native';
 import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import { buildProgressTarget, suvicharTabTarget, type BookmarkTarget } from '@/navigation/entryRoutes';
-import { dailyBhaktiMeaningHi, dailyBhaktiVerse } from '@/utils/dailyBhaktiShare';
+import { dailyBhaktiVerse } from '@/utils/dailyBhaktiShare';
 import React, { useState, useCallback, useEffect } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -197,7 +197,7 @@ export default function DailyBhaktiScreen({ tabRoute, onOpenSource }: {
               header={[contentByLang(lang, verse.sourceNameHi, verse.sourceNameEn), contentByLang(lang, verse.labelHi ?? '', verse.labelEn ?? '')].filter(Boolean).join(' · ')}
               // Preserve charan boundaries; long rows wrap and the paper grows.
               verse={verseLines.join('\n')} verseRows={devotionalCharanRows(lang, verse.textHi, verseLines)}
-              meaning={meaningByLang(lang, dailyBhaktiMeaningHi(verse), verse.meaningEn)}
+              meaning={meaningByLang(lang, verse.meaningHi, verse.meaningEn)}
               lang={lang} art={devotionalArtForVerse(verse)}
               verseStyle={{ ...verseType, lineHeight: lang === 'hi' ? devotionalReaderVerseLeading(verseType.fontSize) : verseType.lineHeight, color: colors.ink }}
               meaningStyle={{ ...meaningToken(lang, typography), color: colors.inkSoft }} />
