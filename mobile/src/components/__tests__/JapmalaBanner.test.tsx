@@ -53,15 +53,16 @@ test('Japmala artwork fills the rounded frame independently of control spacing',
   act(() => tree.unmount());
 });
 
-test('the banner is one door to the Japmala section and counts nothing on Home', () => {
+test('the banner body opens the section; the chevron resumes the last jap (counting nothing on Home)', () => {
   const navigate = jest.fn();
   let tree!: TestRenderer.ReactTestRenderer;
   act(() => {
     tree = TestRenderer.create(<JapmalaBanner navigation={{ navigate } as never} />);
   });
-  // One target for the whole banner: no separate count or start control remains.
+  // Two targets now: the body door (open the section) and the chevron (resume the
+  // last jap). The old separate count/start controls are still gone.
   const buttons = tree.root.findAll(node => typeof node.type === 'string' && node.props.accessibilityRole === 'button');
-  expect(buttons).toHaveLength(1);
+  expect(buttons).toHaveLength(2);
   for (const gone of ['home-japa-count', 'home-japa-start']) {
     expect(tree.root.findAll(node => node.props.testID === gone)).toHaveLength(0);
   }
@@ -71,6 +72,17 @@ test('the banner is one door to the Japmala section and counts nothing on Home',
   act(() => door.props.onPress());
   expect(navigate).toHaveBeenCalledTimes(1);
   expect(navigate).toHaveBeenCalledWith('CategoryList', { categoryId: 'japam', practice: true });
+
+  // The chevron pushes the section list first, then the last jap's counter, so
+  // Back from the counter lands on the Japmala listing (then Back again to Home).
+  navigate.mockClear();
+  const resume = tree.root.findAll(node => node.props.testID === 'home-japa-resume' && typeof node.props.onPress === 'function')[0];
+  expect(resume.props.accessibilityLabel).toBe('अंतिम जप जारी रखें · सीता राम');
+  act(() => resume.props.onPress());
+  expect(navigate.mock.calls).toEqual([
+    ['CategoryList', { categoryId: 'japam', practice: true }],
+    ['JapamCounter', { mantraId: 'sita-ram-naam' }],
+  ]);
   act(() => tree.unmount());
 });
 
@@ -91,6 +103,16 @@ test.each(['kanakadhara-stotram', 'aditya-hridayam'] as const)(
     expect(door.props.accessibilityValue.text).toBe('३ पाठ');
     act(() => door.props.onPress());
     expect(navigate.mock.calls).toEqual([['CategoryList', { categoryId: 'stotram', practice: true }]]);
+
+    // The chevron resumes the shown hymn: section list (Hymns) first, then the
+    // stotram reader — so Back lands on the Hymns list, not Home.
+    navigate.mockClear();
+    const resume = tree.root.findAll(node => node.props.testID === 'home-japa-resume' && typeof node.props.onPress === 'function')[0];
+    act(() => resume.props.onPress());
+    expect(navigate.mock.calls).toEqual([
+      ['CategoryList', { categoryId: 'stotram', practice: true }],
+      ['StutiReader', { initialIndex: 0, stutiId: sourceId }],
+    ]);
     act(() => tree.unmount());
   });
 
