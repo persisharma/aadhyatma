@@ -1,6 +1,6 @@
 import { computeTithiAndMonth } from './engine';
 import { matchesRuleOnDate, type ObservanceLocation } from './festivalEngine';
-import { EKADASHI_RULES } from './festivals';
+import { EKADASHI_RULES, VAISHNAVA_EKADASHI_RULES } from './festivals';
 import { sankashtiReadings } from './monthlyKatha';
 import type { CalendarSystem, ObservanceRule } from './types';
 
@@ -26,6 +26,31 @@ export function occurrenceKathaId(
     if (lunarMonth === 11) return 'ganesh-jayanti-katha';
   }
   return 'ganesha-parikrama-katha';
+}
+
+/** An illustrated day can open before the annual city store hydrates. Confirm the
+ * supplied anchor against the same city's day matcher, including a one-day move.
+ * The stored Putrada ID identifies two month rules, so check both candidates.
+ */
+export function detailKathaId(
+  rule: ObservanceRule, resolved: Date | undefined, anchor: number | undefined,
+  calendar: CalendarSystem, city: ObservanceLocation | null,
+): string | undefined {
+  const family = rule.id.replace(/^vaishnava-/, '');
+  if (resolved || anchor === undefined || !Number.isFinite(anchor) ||
+      !['sankashti-chaturthi-vrat', 'vinayaka-chaturthi-vrat', 'putrada-ekadashi'].includes(family)) {
+    return occurrenceKathaId(rule, resolved, city);
+  }
+  if (!city) return undefined;
+  const candidates = family === 'putrada-ekadashi'
+    ? [...EKADASHI_RULES, ...VAISHNAVA_EKADASHI_RULES].filter(row => row.id === rule.id)
+    : [rule];
+  for (const offset of [0, -1, 1]) {
+    const day = new Date(anchor);
+    day.setDate(day.getDate() + offset);
+    if (candidates.some(row => matchesRuleOnDate(row, day, calendar, city))) return occurrenceKathaId(rule, day, city);
+  }
+  return undefined;
 }
 
 /** Reading-only recommendations on days which have no corresponding catalog rule.

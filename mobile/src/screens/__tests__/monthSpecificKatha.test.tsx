@@ -23,7 +23,7 @@ jest.mock('@react-navigation/native', () => ({
 jest.mock('@/contexts/PanchangLocationContext', () => ({
   usePanchangLocation: () => ({
     location: { cityId: 'delhi', labelHi: 'दिल्ली', labelEn: 'Delhi',
-      latitude: 28.6139, longitude: 77.209, elevation: 216, source: 'manual' }, isLoading: false,
+      latitude: 28.6139, longitude: 77.209, elevation: 216, source: 'city' }, isLoading: false,
   }),
 }));
 jest.mock('@/contexts/VratFollowContext', () => ({
@@ -36,7 +36,7 @@ jest.mock('@/panchang/useArcChoices', () => ({
   useArcChoices: () => ({ choices: {}, hydrated: true }),
 }));
 
-const city = toPanchangLocation(getCityById('delhi')!, 'manual');
+const city = toPanchangLocation(getCityById('delhi')!, 'city');
 const options = { calendarSystem: 'purnimant' as const, location: city };
 const nav = mockNavigation as never;
 beforeAll(() => {

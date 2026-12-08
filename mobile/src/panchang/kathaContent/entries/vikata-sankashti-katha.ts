@@ -13,7 +13,7 @@ export default fullContent({
     },
     {
       id: 'return', titleHi: "कुएँ से लौटी बेटी", titleEn: "The girl at the well",
-      bodyHi: ["चंचला ने लड़की को कुएँ में गिरा दिया। उसे लगा कि अब उसका किया हुआ कौन जान पाएगा। पर बेटी जीवित अपनी माँ के पास लौट आई। उसे सकुशल देखकर चंचला ने सुशीला के सामने अपना अपराध स्वीकार किया। सुशीला ने उसे क्षमा किया। कथा के अंत में दोनों स्त्रियाँ गणेश का व्रत करती हैं और उसी घर में साथ रहती हैं।"],
+      bodyHi: ["चंचला ने लड़की को कुएँ में गिरा दिया। उसे लगा कि अब उसका किया हुआ कौन जान पाएगा। पर बेटी जीवित अपनी माँ के पास लौट आई। उसे सकुशल देखकर चंचला ने सुशीला के सामने अपना अपराध स्वीकार किया। सुशीला ने उसे क्षमा किया। कथा के अंत में दोनों स्त्रियाँ गणेश का व्रत करती हैं और एक-दूसरे के प्रति उनका स्नेह फिर जागता है।"],
       bodyEn: ["Chanchala pushed the girl into a well. She expected never to see the child again. Yet the girl came home alive, and her mother took her in her arms. Chanchala could no longer conceal what she had done. She went to Sushila and asked forgiveness. The story closes with the two women sharing the observance that had once divided their house."],
     },
   ],

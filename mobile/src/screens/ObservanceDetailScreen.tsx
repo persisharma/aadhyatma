@@ -20,7 +20,7 @@ import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
 import { useGitaLanguage, type Lang } from '@/data/gita/language';
 import { usePanchangCalendarSystem } from '@/panchang/usePanchang';
-import { occurrenceKathaId } from '@/panchang/occurrenceKatha';
+import { detailKathaId } from '@/panchang/occurrenceKatha';
 import { getKathaContent } from '@/panchang/kathaContent';
 import { getUpvasInfo } from '@/panchang/upvasContent';
 import { getBhogContent } from '@/panchang/bhogContent';
@@ -115,7 +115,8 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [rule, today, calendarSystem, route.params.dateMs, city, revision]
   );
-  const kathaId = rule && occurrenceKathaId(rule, next?.date, city);
+  const kathaId = useMemo(() => rule && detailKathaId(rule, next?.date, route.params.dateMs, calendarSystem, city),
+    [rule, next, route.params.dateMs, calendarSystem, city]);
   const katha = kathaId ? getKathaContent(kathaId) : null;
   const vidhi = rule ? getVidhiForFestival(rule.id) : null;
   // Verified fasting facts only — a draft entry resolves to null, so the

@@ -1,14 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { EKADASHI_RULES } from '../festivals';
 import { getRuleById } from '../vratCatalog';
-import { occurrenceKathaId, supplementaryKatha } from '../occurrenceKatha';
+import { detailKathaId, occurrenceKathaId, supplementaryKatha } from '../occurrenceKatha';
 import { computeTithiAndMonth } from '../engine';
 import { getKathaContent } from '../kathaContent';
 import { getCityById, toPanchangLocation } from '../locations';
 import { matchesRuleOnDate } from '../festivalEngine';
 import { kathaBrowseTerms } from '../kathaBrowseTerms';
 
-const city = (id: string) => toPanchangLocation(getCityById(id)!, 'manual');
+const city = (id: string) => toPanchangLocation(getCityById(id)!, 'city');
 const delhi = city('delhi');
 const date = (day: string) => new Date(day + 'T00:00:00');
 const rule = (id: string) => getRuleById(id)!;
@@ -60,4 +61,39 @@ test('supplementary readings respect the extra lunation and local Ekadashi decis
       assert.equal(supplementaryKatha(d, system, delhi, atSunrise.tithiIndex, purnima)?.id ?? null, expected, day!);
     }
   }
+});
+
+test('each of the 24 regular Ekadashis plus both intercalary readings has a distinct, bundled text', () => {
+  const ids = new Set<string>();
+  const occurrences = [
+    ['2026-03-15','papmochani'], ['2026-03-29','kamada'], ['2026-04-13','varuthini'], ['2026-04-27','mohini'],
+    ['2026-05-13','apara'], ['2026-06-25','nirjala'], ['2026-07-10','yogini'], ['2026-07-25','devshayani'],
+    ['2026-08-09','kamika'], ['2026-08-23','putrada'], ['2026-09-07','aja'], ['2026-09-22','parivartini'],
+    ['2026-10-06','indira'], ['2026-10-22','papankusha'], ['2026-11-05','rama'], ['2026-11-20','dev-uthani'],
+    ['2026-12-04','utpanna'], ['2026-12-20','mokshada'], ['2025-12-15','saphala'], ['2025-12-30','putrada'],
+    ['2026-01-14','shattila'], ['2026-01-29','jaya'], ['2026-02-13','vijaya'], ['2026-02-27','amalaki'],
+  ];
+  for (const [day, slug] of occurrences) {
+    const d = date(day);
+    const match = EKADASHI_RULES.find(r => r.id === slug + '-ekadashi' && matchesRuleOnDate(r, d, 'purnimant', city('ujjain')));
+    assert.ok(match, day + ' ' + slug);
+    const id = occurrenceKathaId(match, d, city('ujjain'))!;
+    assert.notEqual(id, 'ekadashi-vrat-katha');
+    assert.ok(getKathaContent(id)!.sections.length >= 2);
+    ids.add(id);
+  }
+  for (const id of ['padmini-ekadashi-katha', 'parama-ekadashi-katha']) {
+    assert.ok(getKathaContent(id)!.sections.length >= 2);
+    ids.add(id);
+  }
+  assert.equal(ids.size, 26);
+});
+
+test('dated detail resolves before city-year hydration, including a moved Kolkata moonrise', () => {
+  const sankashti = rule('sankashti-chaturthi-vrat');
+  assert.equal(detailKathaId(sankashti, undefined, +date('2026-11-27'), 'amanta', delhi), 'ganadhipa-sankashti-katha');
+  assert.equal(detailKathaId(sankashti, undefined, +date('2026-06-03'), 'amanta', city('kolkata')), 'vibhuvana-sankashti-katha');
+  assert.equal(detailKathaId(rule('putrada-ekadashi'), undefined, +date('2026-08-23'), 'purnimant', delhi), 'putrada-ekadashi-katha');
+  assert.equal(detailKathaId(rule('putrada-ekadashi'), undefined, +date('2025-12-30'), 'purnimant', delhi), 'pausha-putrada-ekadashi-katha');
+  assert.equal(detailKathaId(sankashti, undefined, +date('2026-08-10'), 'amanta', delhi), undefined);
 });

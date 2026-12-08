@@ -17,6 +17,8 @@ for (const rule of EKADASHI_RULES) {
   terms.set(id, [...month(amanta), ...month((amanta + (waning ? 1 : 0)) % 12), ...(waning ? dark : bright),
     'Ekadasi', 'Gyaras', 'ग्यारस', ...(rule.searchTerms ?? [])]);
 }
+terms.get('ganadhipa-sankashti-katha')!.push('Margsheesh', 'Agahan', 'अगहन', 'मगसर');
+terms.get('heramba-sankashti-katha')!.push('Bhadon', 'Bhado', 'भादों');
 terms.set('ganesha-parikrama-katha', [...fourth, ...bright, 'Vinayaka', 'विनायक']);
 terms.set('krichchhra-vinayaka-katha', [...fourth, ...bright, ...month(8), 'Margsheesh', 'मार्गशीष']);
 terms.set('ganesha-chaturthi-vrat-katha', [...fourth, ...bright, ...month(5), 'Siddhivinayaka', 'सिद्धिविनायक']);
