@@ -43,7 +43,7 @@ for (const platform of ['ios', 'android', 'all', undefined]) {
   test(`publishes exactly requested platform ${platform ?? '(legacy all)'}`, () => {
     const { result, published, message } = run(platform);
     assert.equal(result.status, 0, result.stderr);
-    assert.deepEqual(published.args, ['eas-cli', 'update', '--channel', 'production', '--platform', platform ?? 'all', '--message', message, '--non-interactive']);
+    assert.deepEqual(published.args, ['eas-cli', 'update', '--channel', 'production', '--platform', platform ?? 'all', '--environment', 'production', '--message', message, '--non-interactive']);
     assert.equal(published.tracking, 'true');
   });
 }
@@ -52,6 +52,7 @@ test('preview channel and its tracking settings survive iOS targeting', () => {
   const { result, published } = run('ios', 'preview');
   assert.equal(result.status, 0, result.stderr);
   assert.equal(published.args[published.args.indexOf('--channel') + 1], 'preview');
+  assert.equal(published.args[published.args.indexOf('--environment') + 1], 'preview');
   assert.equal(published.tracking, '');
 });
 
