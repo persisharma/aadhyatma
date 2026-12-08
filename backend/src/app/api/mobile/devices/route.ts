@@ -90,26 +90,31 @@ export async function POST(req: Request) {
   }
 
   const uniqueIds = [...new Set(normalizedIds)];
+  const requireLink = req.headers.get("x-vedansh-install-link") === "required";
+  const registration = body as { installId?: unknown; platform?: unknown; pushToken?: unknown };
+  const installId = typeof registration.installId === "string" ? registration.installId.trim() : "";
+  const explicitToken =
+    typeof registration.pushToken === "string" ? registration.pushToken.trim() : "";
+  const hasInstallId = installId.length > 0 && installId.length <= MAX_DEVICE_ID_LENGTH;
+  if (requireLink && (
+    !hasInstallId || CONTROL_CHARACTERS.test(installId) || !uniqueIds.includes(explicitToken)
+  )) {
+    return NextResponse.json(
+      { error: "A linked registration needs an installId and a pushToken in deviceIds" },
+      { status: 400 }
+    );
+  }
+
   const result = await prisma.deviceRegistration.createMany({
     data: uniqueIds.map((deviceId) => ({ deviceId })),
     skipDuplicates: true,
   });
 
-  // Additive: link the anonymous install to its push token so we can push-target
-  // by behaviour. Old behaviour is unchanged; this only writes the new Install
-  // table when the client includes installId. Never fails the request.
-  const rawInstallId = (body as { installId?: unknown }).installId;
-  const installId =
-    typeof rawInstallId === "string" ? rawInstallId.trim() : undefined;
-  if (installId && installId.length > 0 && installId.length <= MAX_DEVICE_ID_LENGTH) {
-    const rawPlatform = (body as { platform?: unknown }).platform;
+  if (hasInstallId) {
+    const rawPlatform = registration.platform;
     const platform =
       rawPlatform === "ios" || rawPlatform === "android" ? rawPlatform : null;
-    const rawPushToken = (body as { pushToken?: unknown }).pushToken;
-    const pushToken =
-      typeof rawPushToken === "string" && rawPushToken.trim().length > 0
-        ? rawPushToken.trim()
-        : uniqueIds[0] ?? null;
+    const pushToken = explicitToken || uniqueIds[0];
     try {
       await prisma.install.upsert({
         where: { installId },
@@ -117,7 +122,11 @@ export async function POST(req: Request) {
         update: { pushToken, platform },
       });
     } catch {
-      // Never let the identity link break device registration.
+      // Released clients acknowledge only DeviceRegistration. Opted-in callers can
+      // safely replay the same token after the legacy insert has committed.
+      if (requireLink) {
+        return NextResponse.json({ error: "Install link unavailable" }, { status: 503 });
+      }
     }
   }
 
