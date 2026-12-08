@@ -53,15 +53,19 @@ internal object WidgetPayloadContract {
      * before `tithiSegments` existed.
      */
     fun runningTithi(day: JSONObject, nowMs: Long): Pair<JSONObject, JSONObject?> {
-        val segments = day.optJSONArray("tithiSegments")
-        if (segments == null || segments.length() == 0) return day.getJSONObject("tithi") to null
-        for (index in 0 until segments.length()) {
-            val segment = segments.optJSONObject(index) ?: continue
-            val ends = parseIso(segment.opt("endsAt") as? String)
+        var last: JSONObject? = null
+        for (segment in liveTithiSegments(day)) {
+            val ends = parseIso(string(segment, "endsAt"))
             if (ends == null || nowMs <= ends) return segment.getJSONObject("name") to segment.optJSONObject("till")
+            last = segment
         }
-        val last = segments.getJSONObject(segments.length() - 1)
-        return last.getJSONObject("name") to last.optJSONObject("till")
+        return (last?.getJSONObject("name") ?: day.getJSONObject("tithi")) to last?.optJSONObject("till")
+    }
+
+    private fun liveTithiSegments(day: JSONObject): Sequence<JSONObject> = sequence {
+        day.optJSONObject("beforeSunriseTithi")?.let { yield(it) }
+        val segments = day.optJSONArray("tithiSegments") ?: return@sequence
+        for (index in 0 until segments.length()) yield(segments.getJSONObject(index))
     }
 
     /**
@@ -80,10 +84,11 @@ internal object WidgetPayloadContract {
         if (!includeTithi) return next
         val days = slice.optJSONArray("days") ?: return next
         for (index in 0 until days.length()) {
-            val segments = days.optJSONObject(index)?.optJSONArray("tithiSegments") ?: continue
-            for (link in 0 until segments.length()) {
-                val ends = parseIso(segments.optJSONObject(link)?.opt("endsAt") as? String) ?: continue
-                if (ends > nowMs && ends + 1_000L < next) next = ends + 1_000L
+            val day = days.optJSONObject(index) ?: continue
+            for (segment in liveTithiSegments(day)) {
+                val ends = parseIso(string(segment, "endsAt")) ?: continue
+                val refresh = ends + 1_000L
+                if (refresh > nowMs && refresh < next) next = refresh
             }
         }
         return next
@@ -145,7 +150,7 @@ internal object WidgetPayloadContract {
         val key = string(day, "dateKey") ?: return false
         return validDateKey(key) && localized(objectValue(day, "representedDate")) && localized(objectValue(day, "tithi")) &&
             (!day.has("vrat") || localized(objectValue(day, "vrat"))) && localized(objectValue(day, "sunrise")) &&
-            validTithiSegments(day) && validSolarWindow(day) &&
+            validTithiSegments(day) && validBeforeSunriseTithi(day) && validSolarWindow(day) &&
             localized(objectValue(day, "rahuKaal")) && (!day.has("abhijit") || localized(objectValue(day, "abhijit"))) &&
             string(day, "deepLink") == "vedansh://widget/panchang?date=$key"
     }
@@ -174,6 +179,15 @@ internal object WidgetPayloadContract {
         val first = objectValue(segments.getJSONObject(0), "name") ?: return false
         val sunrise = objectValue(day, "tithi") ?: return false
         return languages.all { string(first, it) == string(sunrise, it) }
+    }
+
+    private fun validBeforeSunriseTithi(day: JSONObject): Boolean {
+        if (!day.has("beforeSunriseTithi")) return true
+        val early = day.optJSONObject("beforeSunriseTithi") ?: return false
+        val end = parseIso(string(early, "endsAt")) ?: return false
+        val rise = parseIso(string(day, "sunriseAt")) ?: return false
+        return day.has("tithiSegments") && localized(early.optJSONObject("name")) && localized(early.optJSONObject("till")) &&
+            end <= rise && currentDateKey("Asia/Kolkata", Date(end)) == string(day, "dateKey")
     }
 
     private fun validVerseDay(day: JSONObject): Boolean {
