@@ -230,6 +230,36 @@ describe('unavailable progress', () => {
     act(() => tree.unmount());
   });
 
+  test('explicit recheck validates every entry and keeps legacy bytes until a deliberate save', async () => {
+    const mixed = JSON.stringify({ sundarkand: entry, 'unknown-source': { verseIndex: 3 } });
+    mockStore[STORAGE_KEY] = mixed;
+    const tree = await mountAndHydrate();
+    for (const delay of [1000, 3000]) await act(async () => { jest.advanceTimersByTime(delay); });
+    expect(captured.loadState).toBe('unavailable');
+    await act(async () => { captured.retryRead(); captured.retryRead(); });
+    expect(storage.getItem).toHaveBeenCalledTimes(4);
+    expect(captured.loadState).toBe('unavailable');
+    act(() => {
+      captured.setProgress(entry);
+      captured.clearProgress('sundarkand');
+      captured.clearChapterProgress('sundarkand', 3);
+      jest.advanceTimersByTime(30000);
+    });
+    expect(captured.progress).toEqual({});
+    expect(storage.getItem).toHaveBeenCalledTimes(4);
+    expect(mockStore[STORAGE_KEY]).toBe(mixed);
+    const legacy = JSON.stringify({ sundarkand: entry }, null, 2);
+    mockStore[STORAGE_KEY] = legacy;
+    await act(async () => captured.retryRead());
+    expect(captured.getChapterProgress('sundarkand', 3)).toEqual(entry);
+    expect(captured.loadState).toBe('ready');
+    expect(mockStore[STORAGE_KEY]).toBe(legacy);
+    expect(storage.setItem).not.toHaveBeenCalled();
+    expect(mockLogRead).not.toHaveBeenCalled();
+    act(() => tree.unmount());
+  });
+
+
   test.each([null, '{}'])('first visit can save after a verified empty read (%s)', async raw => {
     if (raw !== null) mockStore[STORAGE_KEY] = raw;
     const tree = await mountAndHydrate();
