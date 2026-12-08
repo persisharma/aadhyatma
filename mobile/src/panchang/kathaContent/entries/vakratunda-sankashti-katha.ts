@@ -13,7 +13,7 @@ export default fullContent({
     },
     {
       id: 'return', titleHi: "अगस्त्य का संकल्प", titleEn: "Agastya’s resolve",
-      bodyHi: ["देवताओं के लौट जाने पर अगस्त्य के सामने प्रश्न रह गया कि इतना विराट समुद्र कैसे हटेगा। उन्होंने गणेश की चौथ का व्रत किया। तीन मास के उपरान्त गणेश प्रसन्न हुए। वक्रतुण्ड की इस कथा में उसी वर के बल पर अगस्त्य समुद्र पी जाते हैं। जिस जल ने शत्रुओं को छिपाया था, वही बाधा अब हट गई।"],
+      bodyHi: ["देवताओं के लौट जाने पर अगस्त्य के सामने प्रश्न रह गया कि इतना विराट समुद्र कैसे हटेगा। उन्होंने गणेश की चौथ का व्रत किया। तीन मास के उपरान्त गणेश प्रसन्न हुए। वक्रतुण्ड के वर से अगस्त्य ने समुद्र पी लिया। जिस जल ने शत्रुओं को छिपाया था, वही बाधा अब हट गई।"],
       bodyEn: ["After they left, Agastya considered the scale of what he had promised. How could a sage empty an ocean? He kept Ganesha’s Chaturthi vow for three months. Pleased with his devotion, Ganesha gave him the strength for his task. Agastya drank the sea, and the waters that had sheltered the enemy no longer stood in the devas’ way."],
     },
   ],

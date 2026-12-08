@@ -16,10 +16,10 @@ export default fullContent({
     {
       id: 'the-waning-fourth-of-the-extra-month', titleHi: "अधिक मास की कृष्ण चौथ", titleEn: "The waning fourth of the extra month",
       bodyHi: [
-        "अधिक मास की कृष्ण चतुर्थी आई तो धर्मदत्त ने लोगों के साथ व्रत किया। कथा में उनके रोग का अन्त होता है। आगे वे अपने पुत्र को राज्य सौंपते हैं और रानी के साथ ध्यान में जीवन बिताते हैं। मुद्गलपुराण के चतुर्थ खण्ड के अध्याय ३२ में यह अधिक मास की कथा है। विभुवन उस दिन का प्रचलित पंचांग नाम है।",
+        "अधिक मास की कृष्ण चतुर्थी आई तो धर्मदत्त ने लोगों के साथ व्रत किया। समय के साथ उनका स्वास्थ्य सुधरा। आगे वे अपने पुत्र को राज्य सौंपते हैं और रानी के साथ ध्यान में जीवन बिताते हैं। गणपति के स्मरण में ही राजा के मन को शान्ति मिली।",
       ],
       bodyEn: [
-        "On the waning fourth of the intercalary month Dharmadatta observed the vow with his people. The chapter tells of his recovery and of a longer change in his life. He placed his son on the throne and withdrew with the queen to worship in quiet. This intercalary episode comes from Mudgala Purana 4.32. Vibhuvana is the calendar name of the observance.",
+        "On the waning fourth of the intercalary month Dharmadatta observed the vow with his people. His health returned. He placed his son on the throne and withdrew with the queen to worship in quiet. In the quiet of their retreat the king found the peace he had asked for.",
       ],
     },
   ],
