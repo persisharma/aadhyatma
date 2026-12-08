@@ -79,4 +79,4 @@ test.each(cases)('Bhāgavatam heart → Saved Verses → reader in $lang/$size',
     expect(counter.props.accessibilityValue.text).toBe('4.8.55');
     expect(page('4.8.55').findAll(node => node.props.accessibilityLabel === 'Remove bookmark').length).toBeGreaterThan(0);
   } finally { close(); }
-});
+}, 30_000); // A cold Jest worker also loads the reader and its native shims.
