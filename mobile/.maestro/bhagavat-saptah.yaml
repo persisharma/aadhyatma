@@ -29,6 +29,8 @@ appId: com.prashantsharma.vedansh
 - scrollUntilVisible:
     element: { text: 'Bhāgavatam 8\.3\.32' }
     direction: DOWN
+    centerElement: true
+- waitForAnimationToEnd
 - tapOn: 'Bhāgavatam 8\.3\.32'
 # The visually printed pill is grouped for VoiceOver with the canonical
 # reference, Sanskrit and meaning in one accessibility element.
@@ -38,7 +40,12 @@ appId: com.prashantsharma.vedansh
 - tapOn: Back to chapters
 - swipe: { direction: LEFT }
 - assertVisible: "Mandara sinks and poison rises"
+- swipe: { direction: RIGHT }
+- assertVisible: "1 / 5"
+- swipe: { direction: LEFT }
+- assertVisible: "Mandara sinks and poison rises"
 - tapOn: Add bookmark
+- tapOn: { text: "Maybe later", optional: true }
 - assertVisible: Remove bookmark
 - tapOn: Back
 - scrollUntilVisible:
