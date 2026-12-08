@@ -7,6 +7,7 @@ import React, {
   useRef,
   useState,
 } from 'react';
+import { Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createAudioPlayer, type AudioPlayer, type AudioStatus } from 'expo-audio';
 import { ensureBackgroundAudioMode } from '@/audio/audioSession';
@@ -185,7 +186,11 @@ export function AudioPlayerProvider({ children }: { children: React.ReactNode })
   // Start a newly-loaded track once the source is ready. Guarded by a ref so it
   // fires exactly once per playTrack and never fights a user pause.
   useEffect(() => {
-    if (wantPlayRef.current && status?.isLoaded) {
+    // On Android expo-audio also sets isLoaded when a network load stops,
+    // including a failed load that leaves ExoPlayer idle. Only STATE_READY
+    // means this source can play. Keep the retry timer armed until then.
+    const ready = Platform.OS === 'android' ? status?.playbackState === 'ready' : status?.isLoaded;
+    if (wantPlayRef.current && ready) {
       wantPlayRef.current = false;
       clearStallTimer();
       if (noticeRef.current === 'loadFailed') showNotice(null); // it loaded after all
@@ -226,6 +231,7 @@ export function AudioPlayerProvider({ children }: { children: React.ReactNode })
       setNowPlayingOpen(false);
       // Re-tapping the current track just resumes (a failed load retries instead).
       if (track.id === currentTrack?.id && noticeRef.current == null) {
+        if (wantPlayRef.current) return; // the pending source already has a play request
         const current = ensurePlayer();
         restartIfFinished(current);
         current.play();
