@@ -1,3 +1,4 @@
+import { sankashtiReadings, sankashtiSource } from './monthlyKatha';
 import type { KathaCatalogEntry, ObservanceRule, Paksha } from './types';
 import { ruleVisibleForLenses, type ObservanceLens } from './lenses';
 
@@ -137,6 +138,7 @@ function katha(seed: KathaSeed): KathaCatalogEntry {
 }
 
 export const KATHA_CATALOG: KathaCatalogEntry[] = [
+  ...sankashtiReadings.map(({ id, nameHi, nameEn, slug }) => katha({ id, nameHi, nameEn, sourceUrl: sankashtiSource(slug), relatedRuleIds: ['sankashti-chaturthi-vrat'] })),
   katha({ id: 'satyanarayana-vrat-katha', nameHi: 'श्री सत्यनारायण व्रत कथा', nameEn: 'Shri Satyanarayana Vrat Katha', sourceUrl: 'https://www.drikpanchang.com/vrat-katha/satyanarayana/satyanarayana-vrat-katha.html', relatedRuleIds: ['shree-satyanarayan-vrat', 'purnima-vrat'] }),
   katha({ id: 'ekadashi-vrat-katha', nameHi: 'एकादशी व्रत कथा', nameEn: 'Ekadashi Vrat Katha', sourceUrl: 'https://www.drikpanchang.com/legends/ekadashi/ekadashi-vrat-katha.html', relatedRuleIds: EkadashiKathaRuleIds }),
   katha({ id: 'utpanna-ekadashi-katha', nameHi: 'उत्पन्ना एकादशी कथा', nameEn: 'Utpanna Ekadashi Katha', sourceUrl: 'https://www.drikpanchang.com/ekadashis/utpanna/legends/utpanna-ekadashi-vrat-katha.html', relatedRuleIds: ['utpanna-ekadashi'] }),
