@@ -201,6 +201,8 @@ transition page). `gitaAutoAdvance.test.tsx` covers the Gita swipe path Maestro 
 (velocity-scrolled, ~47 swipes). Each reader also has a chapter-1 smoke test (RULEBOOK §3
 *Reader smoke test*).
 
+**Saved reading position recovery (design.md §40).** If the initial read and both automatic retries fail, the shared chapter lists and the Gita/Bhāgavatam reader offer Retry. Each tap rechecks the whole map once. A successful check keeps the current page and the original stored bytes. The next page change can save, and the book card can offer its usual resume sheet. A map containing an invalid entry keeps saving paused. See the [rendered examples and reproduction](../../docs/engineering/evidence/reading-position-retry/README.md).
+
 **Read coverage (Oct 2026, design.md §84).** Separate from the saved *position*
 (`ReadingProgressContext`, one cursor per subsection that Start Over rewinds), coverage records
 WHICH verse-pages were read: `@vedansh/read-coverage` = `{ v:1, read: { '<sourceId>::<chapter>':

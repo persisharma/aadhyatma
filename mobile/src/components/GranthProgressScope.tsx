@@ -7,6 +7,7 @@ import { contentByLang, pick } from '@/utils/localize';
 import { useReadCoverage } from '@/utils/readCoverageStore';
 import { useProgressReset, type ResetTarget } from '@/components/useProgressReset';
 import ResetUndoPill from '@/components/ResetUndoPill';
+import ReadingPositionNotice from './ReadingPositionNotice';
 import ReadProgressBar from '@/components/ReadProgressBar';
 
 type ScopeValue = { sourceId: string; askReset: (target: ResetTarget) => void };
@@ -29,6 +30,7 @@ export default function GranthProgressScope({ sourceId, children }: { sourceId: 
   const value = useMemo(() => ({ sourceId, askReset: reset.ask }), [sourceId, reset.ask]);
   return (
     <GranthProgressContext.Provider value={value}>
+      <ReadingPositionNotice />
       <GranthProgressSummary sourceId={sourceId} onReset={reset.ask} onUndo={reset.undo} />
       {children}
       {reset.dialog}

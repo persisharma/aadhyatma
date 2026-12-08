@@ -17,7 +17,7 @@ import { getGitaChapter, gitaChaptersManifest, gitaTitleEn, gitaTitleHi, type Gi
 import { BHAGAVATAM_ID, bhagavatamChaptersManifest, bhagavatamTitleHi, bhagavatamTitleEn, getBhagavatamChapter } from '@/data/bhagavatam';
 import { useGitaLanguage } from '@/data/gita/language';
 import { useBookmarks } from '@/contexts/BookmarksContext';
-import { useReadingProgress } from '@/contexts/ReadingProgressContext';
+import { useIsCitationVisit, useReadingProgress } from '@/contexts/ReadingProgressContext';
 import { useReadDwell } from './_useReadDwell';
 import BookmarkButton from '@/components/BookmarkButton';
 import ShareButton from '@/components/ShareButton';
@@ -26,6 +26,7 @@ import GitaVersePage from '@/components/GitaVersePage';
 import NextChapterCard from '@/components/NextChapterCard';
 import PrevChapterCard from '@/components/PrevChapterCard';
 import LanguageToggle from '@/components/LanguageToggle';
+import ReadingPositionNotice from '@/components/ReadingPositionNotice';
 import ReadingProgressBar from '@/components/ReadingProgressBar';
 import AddToRoutineButton from '@/components/AddToRoutineButton';
 import { clampIndex } from '@/utils/clamp';
@@ -67,6 +68,7 @@ export default function GitaReaderScreen({ navigation, route }: Props) {
   const { colors, typography } = useTheme();
   const { lang } = useGitaLanguage();
   const { addBookmark, removeBookmark, isBookmarked, bookmarks } = useBookmarks();
+  const citation = useIsCitationVisit();
   const { setProgress } = useReadingProgress(route.params?.initialIndex ?? 0, route.params?.openedBeforeHydration);
   const { share, busy: shareBusy } = useShare();
   const { width } = useWindowDimensions();
@@ -282,6 +284,7 @@ export default function GitaReaderScreen({ navigation, route }: Props) {
           }
         />
 
+        {!citation && <ReadingPositionNotice />}
         <ReadingProgressBar current={currentIndex + 1} total={verseCount} />
 
         <View style={styles.toggleRow}>
