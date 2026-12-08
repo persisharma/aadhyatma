@@ -686,7 +686,8 @@ assert.equal(libraryById.get('sundarkand')?.sub, '16 अनुभाग · 354 �
 assert.match(libraryById.get('ramcharitmanas')?.nameHi || '', /मंगलाचरण/);
 assert.doesNotMatch(libraryById.get('ramcharitmanas')?.sub || '', /अंश|Excerpt/i);
 assert.doesNotMatch(libraryById.get('vishnu-sahasranama')?.nameHi || '', /अंश/);
-assert.match(libraryById.get('vishnu-sahasranama')?.subEn || '', /selected/i);
+assert.equal(libraryById.get('vishnu-sahasranama')?.sub, 'पूर्ण सहस्रनाम · आरम्भ और फलश्रुति सहित');
+assert.equal(libraryById.get('vishnu-sahasranama')?.subEn, 'Complete thousand-name hymn with invocation and closing verses');
 assert.equal(libraryById.get('durga-stotram')?.nameHi, 'दुर्गा स्तोत्रम्');
 assert.match(libraryById.get('durga-stotram')?.sub || '', /चयनित/);
 

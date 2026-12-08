@@ -89,4 +89,4 @@ export const sundarkandTotal = 354 as const;
 export const suryaAshtakamTotal = 8 as const;
 export const valmikiRamayanTotal = 23289 as const;
 export const vishnuChalisaCounts = {"openingDohas":1,"chaupais":40,"closingDohas":0,"totalVerses":41} as const;
-export const vishnuSahasranamaTotal = 158 as const;
+export const vishnuSahasranamaTotal = 179 as const;

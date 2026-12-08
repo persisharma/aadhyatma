@@ -49,7 +49,7 @@ const cases = [
   },
   {
     id: 'vishnu-sahasranama',
-    expectedTotal: 158,
+    expectedTotal: 179,
     load: async () => {
       const mod = await import('./vishnu-sahasranama');
       return {

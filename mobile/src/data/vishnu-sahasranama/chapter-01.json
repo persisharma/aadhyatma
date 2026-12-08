@@ -1,8 +1,8 @@
 {
   "chapter": 1,
-  "titleHi": "पूर्वपीठिका — चयनित पाठ",
-  "titleEn": "Purva Pithika — Selected Invocation",
-  "verseCount": 23,
+  "titleHi": "पूर्वपीठिका एवं विनियोग",
+  "titleEn": "Invocation and Dedication",
+  "verseCount": 27,
   "verses": [
     {
       "id": "vs-1-0",
@@ -10,14 +10,14 @@
       "number": 0,
       "sanskrit": [
         "॥ विष्णु सहस्रनाम ॥",
-        "पूर्वपीठिका — चयनित पाठ"
+        "पूर्वपीठिका एवं विनियोग"
       ],
       "linesEn": [
         "Vishnu Sahasranama",
-        "Purva Pithika — Selected Invocation"
+        "Invocation and Dedication"
       ],
-      "meaningHi": "यह चयनित पूर्वपीठिका मंगलाचरण, व्यास-वन्दना और युधिष्ठिर-भीष्म संवाद प्रस्तुत करती है। नाम-जप से पहले श्रद्धा और ध्यान का भाव जगाना इसका प्रयोजन है। विभिन्न पाठ-परम्पराओं में आरम्भिक मन्त्र और न्यास भिन्न हैं; यहाँ सम्पूर्ण अनुष्ठान-विधि नहीं दी गई है।\n\nयुधिष्ठिर परम आश्रय और धर्म का प्रश्न करते हैं, और भीष्म विष्णु की स्तुति का मार्ग बताते हैं। मुख्य अध्याय में अब सम्पूर्ण सहस्रनाम उपलब्ध है।",
-      "meaningEn": "This selected introduction includes invocations, honour to Vyasa and the dialogue between Yudhishthira and Bhishma. It prepares a devotional and attentive frame of mind. Opening mantras and nyasa differ between recitation traditions; this is not a complete ritual manual.\n\nYudhishthira asks about the highest refuge and dharma, and Bhishma responds with praise of Vishnu. The main chapter now contains the complete thousand-name hymn."
+      "meaningHi": "मंगलाचरण और व्यास-वन्दना के बाद युधिष्ठिर भीष्म से धर्म और परम आश्रय के विषय में पूछते हैं। इस पाठ में संवाद के बाद पुरुषोत्तम को प्रणाम और विनियोग आता है, जिसमें ऋषि, छन्द, देवता और पाठ का उद्देश्य बताया गया है।",
+      "meaningEn": "After the invocations and homage to Vyasa, Yudhishthira asks Bhishma about dharma and the highest refuge. This recitation follows their dialogue with a salutation to the Supreme Person and a dedication identifying the seer, metre, deity and purpose of the hymn."
     },
     {
       "id": "vs-1-1",
@@ -354,17 +354,94 @@
       ],
       "meaningHi": "बीज 'अमृतांशूद्भव' (अमृत किरणों से उत्पन्न) है, शक्ति 'देवकीनन्दन' है, हृदय 'त्रिसामा' है — और यह शान्ति के लिए विनियोजित (प्रयुक्त) होता है।\n\nमन्त्र-शास्त्र के अनुसार: बीज = मन्त्र का मूल बीजाक्षर, शक्ति = मन्त्र की ऊर्जा, हृदय = मन्त्र का केन्द्र। यह स्तोत्र शान्ति-प्राप्ति के लिए है।",
       "meaningEn": "The seed (bija) is 'Amritamshudbhava' (born of immortal rays), the power (shakti) is 'Devakinandana', the heart is 'Trisama' — and it is employed for the purpose of peace.\n\nPer mantra-shastra: bija = root syllable of the mantra, shakti = energy of the mantra, hridaya = core of the mantra. This stotram is applied for attaining peace."
+    },
+    {
+      "id": "vs-1-23",
+      "chapter": 1,
+      "number": 23,
+      "sanskrit": [
+        "विष्णुं जिष्णुं महाविष्णुं प्रभविष्णुं महेश्वरम्।",
+        "अनेकरूप दैत्यान्तं नमामि पुरुषोत्तमम्॥"
+      ],
+      "linesEn": [
+        "viṣṇuṁ jiṣṇuṁ mahāviṣṇuṁ prabhaviṣṇuṁ maheśvaram",
+        "anekarūpa daityāntaṁ namāmi puruṣhottamam"
+      ],
+      "meaningHi": "विष्णु, जिष्णु और महाविष्णु कहकर अनेक रूपों वाले पुरुषोत्तम को प्रणाम किया गया है। वे समर्थ प्रभु हैं जो दैत्यों का अंत करते हैं।",
+      "meaningEn": "The worshipper bows to the Supreme Person as Vishnu, the victorious one, the great Lord who takes many forms and overcomes the demons."
+    },
+    {
+      "id": "vs-1-24",
+      "chapter": 1,
+      "number": 24,
+      "sanskrit": [
+        "ॐ अस्य श्रीविष्णोर्दिव्यसहस्रनामस्तोत्रमहामन्त्रस्य।",
+        "श्रीवेदव्यासो भगवान् ऋषिः।",
+        "अनुष्टुप् छन्दः।",
+        "श्रीमहाविष्णुः परमात्मा श्रीमन्नारायणो देवता।"
+      ],
+      "linesEn": [
+        "oṁ asya śrīviṣṇordivyasahasranāmastotramahāmantrasya",
+        "śrīvedavyāso bhagavān ṛiṣhiḥ",
+        "anuṣṭup chhandaḥ",
+        "śrīmahāviṣṇuḥ paramātmā śrīmannārāyaṇo devatā"
+      ],
+      "meaningHi": "विनियोग में इस स्तोत्र के ऋषि वेदव्यास, छन्द अनुष्टुप् और देवता परमात्मा नारायण बताए गए हैं। इनका स्मरण करके पाठ आरम्भ होता है।",
+      "meaningEn": "The dedication identifies Vedavyasa as the seer, Anushtubh as the metre and Narayana, the supreme Self, as the deity of this hymn."
+    },
+    {
+      "id": "vs-1-25",
+      "chapter": 1,
+      "number": 25,
+      "sanskrit": [
+        "अमृतांशूद्भवो भानुरिति बीजम्।",
+        "देवकीनन्दनः स्रष्टेति शक्तिः।",
+        "उद्भवः क्षोभणो देव इति परमो मन्त्रः।",
+        "शङ्खभृन्नन्दकी चक्रीति कीलकम्।",
+        "शार्ङ्गधन्वा गदाधर इत्यस्त्रम्।"
+      ],
+      "linesEn": [
+        "amṛitāṁśhūdbhavo bhānuriti bījam",
+        "devakīnandanaḥ sraṣṭeti śhaktiḥ",
+        "udbhavaḥ kṣhobhaṇo deva iti paramo mantraḥ",
+        "śhaṅkhabhṛinnandakī chakrīti kīlakam",
+        "śhārṅgadhanvā gadādhara ityastram"
+      ],
+      "meaningHi": "विष्णु के नामों से मन्त्र के बीज, शक्ति, मुख्य मन्त्र और कीलक की पहचान होती है। फिर धनुष और गदा धारण करने वाले भगवान का नाम अस्त्र के रूप में लिया जाता है।",
+      "meaningEn": "The reciter names the seed, power, principal mantra and pin that holds it fast, each through names of Vishnu. The Lord who bears the bow and mace is invoked as the weapon."
+    },
+    {
+      "id": "vs-1-26",
+      "chapter": 1,
+      "number": 26,
+      "sanskrit": [
+        "रथाङ्गपाणिरक्षोभ्य इति नेत्रम्।",
+        "त्रिसामा सामगः सामेति कवचम्।",
+        "आनन्दं परब्रह्मेति योनिः।",
+        "ऋतुः सुदर्शनः काल इति दिग्बन्धः।",
+        "श्रीविश्वरूप इति ध्यानम्।",
+        "श्रीमहाविष्णुप्रीत्यर्थे सहस्रनामपारायणे विनियोगः ॥"
+      ],
+      "linesEn": [
+        "rathāṅgapāṇirakṣhobhya iti netram",
+        "trisāmā sāmagaḥ sāmeti kavacham",
+        "ānandaṁ parabrahmeti yoniḥ",
+        "ṛituḥ sudarśhanaḥ kāla iti digbandhaḥ",
+        "śrīviśvarūpa iti dhyānam",
+        "śrīmahāviṣṇuprītyarthe sahasranāmapārāyaṇe viniyogaḥ"
+      ],
+      "meaningHi": "विष्णु के नामों को नेत्र और कवच के रूप में स्मरण किया जाता है। परब्रह्म का आनन्द मन्त्र का उद्गम है। ऋतु, सुदर्शन और काल नामों से दिशाओं का बन्धन और विश्वरूप का ध्यान किया जाता है। सहस्रनाम का पाठ महाविष्णु की प्रसन्नता को अर्पित है।",
+      "meaningEn": "The dedication identifies the eyes and protective armour with names of Vishnu. The bliss of Brahman is the source. Further names mark the directions, and the form encompassing the universe is the object of meditation. The recitation is offered to Mahavishnu."
     }
   ],
   "source": {
-    "baseText": "Vishnu Sahasranama: complete 107-verse thousand-name hymn, followed by the traditional protection stanza; accompanying invocation and closing selections are identified separately. Ancient Sanskrit with original Vedansh explanations for additions.",
+    "baseText": "Sanskrit recitation sequence in the Divine Life Society edition. Compared with SanskritDocuments, the Ishwar Ashram Trust and the Kanchi Kamakoti Seva Foundation book. Preserves existing Sanskrit readings. Hindi and English meanings for new units are original.",
     "referenceUrls": [
+      "https://www.swami-krishnananda.org/vishnu/vishnu_invo.html",
       "https://sanskritdocuments.org/doc_vishhnu/vsahasranew.html",
-      "https://www.drikpanchang.com/deities-namavali/gods/lord-vishnu/stotram/vishnu-sahasranama-stotram.html",
-      "https://www.swami-krishnananda.org/vishnu/vishnu_dhyanam.html",
-      "https://www.swami-krishnananda.org/vishnu/vishnu_3.html",
-      "https://www.swami-krishnananda.org/vishnu/vishnu_phala.html"
+      "https://archive.org/details/SRIVISHNUSAHASRANAMASTOTRAM",
+      "https://archive.org/details/shree-vishnu-sahasranaama-stotram"
     ],
-    "retrievedOn": "2026-11-17"
+    "retrievedOn": "2026-12-08"
   }
 }
