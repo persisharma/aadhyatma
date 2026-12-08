@@ -75,6 +75,11 @@ jobs:
             --config .maestro/config.yaml --format junit --output "$GITHUB_WORKSPACE/native-output/bhagavat-saptah.xml" \
             --debug-output "$GITHUB_WORKSPACE/native-output/maestro-debug" \
             .maestro/bhagavat-saptah.yaml 2>&1 | tee "$GITHUB_WORKSPACE/native-output/bhagavat-saptah.log"
+      - name: Preserve the simulator state on failure
+        if: failure() && env.SIMULATOR_UDID != ''
+        run: |
+          xcrun simctl io "$SIMULATOR_UDID" screenshot "$GITHUB_WORKSPACE/native-output/failure.png" || true
+          maestro --device "$SIMULATOR_UDID" hierarchy > "$GITHUB_WORKSPACE/native-output/failure-hierarchy.txt" || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:

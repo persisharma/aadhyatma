@@ -30,7 +30,11 @@ appId: com.prashantsharma.vedansh
     element: { text: 'Bhāgavatam 8\.3\.32' }
     direction: DOWN
 - tapOn: 'Bhāgavatam 8\.3\.32'
-- assertVisible: 'Shloka · 8\.3\.32'
+# The visually printed pill is grouped for VoiceOver with the canonical
+# reference, Sanskrit and meaning in one accessibility element.
+- extendedWaitUntil:
+    visible: { text: '(?s)Verse 8\.3\.32\..*' }
+    timeout: 20000
 - tapOn: Back to chapters
 - swipe: { direction: LEFT }
 - assertVisible: "Mandara sinks and poison rises"
