@@ -14,6 +14,7 @@ import { contentByLang, pick } from '@/utils/localize';
 import { readableRomanization } from '@/utils/readableRomanization';
 import { useBookmarks, type BookmarkRef } from '@/contexts/BookmarksContext';
 import { library } from '@/data/texts';
+import { BHAGAVATAM_ID, getBhagavatamVerseReference } from '@/data/bhagavatam';
 import { aartiCollection, aartiIndexById } from '@/data/aarti';
 import { findJapamMantra } from '@/data/japam';
 import { canonicalSourceId } from '@/data/sourceIdMigration';
@@ -50,6 +51,11 @@ function getSourceLabel(bm: BookmarkRef, lang: Lang): string {
 
 function getVerseLabel(bm: BookmarkRef, lang: Lang): string {
   const parts = bm.id.split(':');
+  if (bm.sourceId === BHAGAVATAM_ID) {
+    const reference = getBhagavatamVerseReference(bm.chapter ?? Number(parts[1]), bm.verseIndex);
+    if (reference) return contentByLang(lang, `श्लोक ${reference}`, `Shloka ${reference}`);
+    return contentByLang(lang, 'चयनित पाठ', 'Selected reading');
+  }
   if (bm.sourceId === 'bhagavad-gita' || bm.sourceId === 'shiva-strotam') {
     const ref = `${parts[1]}.${Number(parts[2]) + 1}`;
     return contentByLang(lang, `श्लोक ${ref}`, `Shloka ${ref}`);
