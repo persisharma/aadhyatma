@@ -108,6 +108,10 @@ and a संकल्प Home DISCOVER spotlight card — pinned by `screens/__t
 
 ## Gotchas
 
+- The saved list, manual marks and celebration signature hydrate independently. If storage returns malformed marks or a malformed signature, that daily record is empty in memory. Reading it alone never rewrites it. An already-completed set on launch does not replay the celebration solely because its record was malformed. Storage I/O failures keep writes to the affected record blocked until Retry succeeds.
+- With permission granted, reminders wait for the saved list. While completion is unknown, only disabled/deleted routine slots are pruned. When marks, reading progress and activity are ready, the scheduler refills the window and suppresses today's slot for completed routines. The celebration record does not control reminder scheduling.
+- An unreadable saved list stays protected. The boundary identifies the format problem and directs the user to Settings → Report an Error. Retry re-reads the original bytes. There is no in-app repair or reset for a permanently damaged list. The report needs only the problem category and includes no automatic copy of the stored data.
+
 - **Manual done marks carry their date in state (Nov 2026 audit, BEH-02).** The date used to be checked only when `RoutineContext` loaded from storage, so a process that survived midnight kept yesterday's items done and the first new mark saved them under today's date. `useRoutineToday` and `useSadhanaToday` also key their memos on `useTodayKey()`.
 
 - **Completion is derived, not stored** — only manual marks and the celebration date persist;

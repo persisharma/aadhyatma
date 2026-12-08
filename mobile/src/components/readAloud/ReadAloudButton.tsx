@@ -35,6 +35,7 @@ export const READ_ALOUD_GLYPH = '♪︎';
 export default function ReadAloudButton({
   control,
   compact = false,
+  contentLanguage,
 }: {
   control: ReadAloudControl;
   /**
@@ -43,6 +44,7 @@ export default function ReadAloudButton({
    * would otherwise crush the centred title. Everywhere else the label shows.
    */
   compact?: boolean;
+  contentLanguage?: Lang;
 }) {
   const { colors } = useTheme();
   const { lang } = useGitaLanguage();
@@ -56,7 +58,7 @@ export default function ReadAloudButton({
     });
     // Names the language the user is actually reading in — read-aloud never
     // substitutes another one, so this is the voice they need to install.
-    const name = languageName(lang);
+    const name = languageName(contentLanguage ?? lang);
     const body = pick(lang, {
       hi: `इस उपकरण में ${name} की आवाज़ नहीं है। उपकरण की सेटिंग्स में ${name} वाणी डाउनलोड करें।`,
       en: `This device has no ${name} voice installed. Add ${name} speech data in your device's settings.`,
@@ -87,7 +89,7 @@ export default function ReadAloudButton({
       return;
     }
     Alert.alert(title, body, [{ text: close }]);
-  }, [lang]);
+  }, [lang, contentLanguage]);
 
   if (!control.visible) return null;
 

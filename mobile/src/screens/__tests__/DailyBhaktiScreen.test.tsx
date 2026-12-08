@@ -5,6 +5,7 @@ import TestRenderer, { act } from 'react-test-renderer';
 import { Text, View as mockView } from 'react-native';
 import { DevotionalHero, DevotionalFooter, DevotionalVerseBody } from '@/components/DevotionalFrame';
 import { devotionalArtForVerse } from '@/data/devotionalShareArt';
+import { meaningByLang } from '@/utils/localize';
 import { findVerse } from '@/data/versePool';
 
 jest.mock('expo-haptics', () => ({
@@ -63,6 +64,8 @@ const { default: DailyBhaktiScreen, dailySourceTarget } = jest.requireActual<typ
   '../DailyBhaktiScreen'
 );
 
+const gitaOpeningMeaningHi = 'धृतराष्ट्र बोले - हे संजय! धर्मभूमि कुरुक्षेत्र में युद्ध की इच्छा से इकट्ठे हुए मेरे और पाण्डु के पुत्रों ने भी क्या किया?';
+
 test('Bhakti uses the same deity artwork, framed meaning and footer as export', () => {
   let tree: TestRenderer.ReactTestRenderer;
   act(() => { tree = TestRenderer.create(<GitaLanguageProvider initialLang="hi"><ShareProvider><DailyBhaktiScreen /></ShareProvider></GitaLanguageProvider>); });
@@ -70,8 +73,7 @@ test('Bhakti uses the same deity artwork, framed meaning and footer as export', 
   const art = devotionalArtForVerse(verse);
   expect(tree!.root.findByType(DevotionalHero).props.art).toBe(art);
   expect(tree!.root.findByType(DevotionalFooter).props.art).toBe(art);
-  const expectedMeaning = verse.meaningHi.replace('(टिप्पणी प0 1.2) ', '').replace('(टिप्पणी प0 1.3) ', '');
-  expect(tree!.root.findByType(DevotionalVerseBody).props.meaning).toBe(expectedMeaning);
+  expect(tree!.root.findByType(DevotionalVerseBody).props.meaning).toBe(gitaOpeningMeaningHi);
   expect(tree!.root.findByType(DevotionalVerseBody).props.verse).toBe(verse.textHi.map(l => l.replace(/।।1\.1।।$/, '।।')).join('\n'));
   expect(tree!.root.findByType(DevotionalVerseBody).props.verseRows).toEqual(verse.textHi.map(l => l.trim().replace(/।।1\.1।।$/, '।।')));
   expect(tree!.root.findByType(DevotionalVerseBody).props.verseStyle).toMatchObject({ fontSize: 23, lineHeight: 36 });
@@ -85,6 +87,16 @@ test('Bhakti uses the same deity artwork, framed meaning and footer as export', 
   expect(flat.some(t => t.includes('नित्य साधना') || t.includes('साधना पूर्ण'))).toBe(false);
   expect(tree!.root.findAll(n => typeof n.props.accessibilityLabel === 'string'
     && /साधना/.test(n.props.accessibilityLabel)).length).toBe(0);
+  act(() => tree!.unmount());
+});
+
+test.each(['en', 'gu', 'kn'] as const)('renders the clean Gita meaning in %s', (lang) => {
+  let tree: TestRenderer.ReactTestRenderer;
+  act(() => {
+    tree = TestRenderer.create(<GitaLanguageProvider initialLang={lang}><ShareProvider><DailyBhaktiScreen /></ShareProvider></GitaLanguageProvider>);
+  });
+  const english = findVerse('bhagavad-gita', 0, 1)!.meaningEn;
+  expect(tree!.root.findByType(DevotionalVerseBody).props.meaning).toBe(meaningByLang(lang, gitaOpeningMeaningHi, english));
   act(() => tree!.unmount());
 });
 

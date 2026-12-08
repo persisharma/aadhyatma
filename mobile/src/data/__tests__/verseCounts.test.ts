@@ -20,6 +20,7 @@ import kanakadharaStotram from '../stuti/kanakadhara-stotram.json';
 import gopalaStotram from '../stuti/gopala-stotram.json';
 import shriSuktam from '../suktam/shri-suktam.json';
 import kalabhairavAshtakam from '../ashtakam/kalabhairav-ashtakam.json';
+import { kathaCount } from '../katha-vachan';
 import { garudPuranTotal, garudPuranReadingCount } from '../garud-puran';
 import { bhagavatamVerseCount, bhagavatamReadingCount } from '../bhagavatam';
 import { aartiIdByIndex, getAarti } from '../aarti';
@@ -117,6 +118,7 @@ test('every generated verse count still matches its corpus', () => {
   ['ganeshaKavachamTotal', ganeshaKavachamTotal, generated.ganeshaKavachamTotal],
   ['gangashtakamTotal', gangashtakamTotal, generated.gangashtakamTotal],
   ['garudPuranTotal', garudPuranTotal, generated.garudPuranTotal],
+  ['kathaCount', kathaCount, generated.kathaCount],
   ['garudPuranReadingCount', garudPuranReadingCount, generated.garudPuranReadingCount],
   ['bhagavatamVerseCount', bhagavatamVerseCount, generated.bhagavatamVerseCount],
   ['bhagavatamReadingCount', bhagavatamReadingCount, generated.bhagavatamReadingCount],
@@ -221,6 +223,7 @@ test('verseCounts exports exactly what texts.ts and versePool.ts need, and nothi
   ['ganeshaKavachamTotal', ganeshaKavachamTotal, generated.ganeshaKavachamTotal],
   ['gangashtakamTotal', gangashtakamTotal, generated.gangashtakamTotal],
   ['garudPuranTotal', garudPuranTotal, generated.garudPuranTotal],
+  ['kathaCount', kathaCount, generated.kathaCount],
   ['garudPuranReadingCount', garudPuranReadingCount, generated.garudPuranReadingCount],
   ['bhagavatamVerseCount', bhagavatamVerseCount, generated.bhagavatamVerseCount],
   ['bhagavatamReadingCount', bhagavatamReadingCount, generated.bhagavatamReadingCount],

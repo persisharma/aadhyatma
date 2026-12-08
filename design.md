@@ -2429,7 +2429,7 @@ All wizard cards (`ModeCard`) carry the warm §8 gradient fill (`cardActiveFrom 
 
 ### Screen: Add Content (`RoutineAddItemsScreen.tsx`)
 
-`RoutineShell` titled `सामग्री जोड़ें · Add Content`. Lists every active, non-hidden library entry **except theerth** (a map tour can't be practised as a daily item). For **weekday** routines, a 7-day strip sits on top (Sun–Sat chips, defaulting to today; selected chip gets the 1.5 px `saffron` border) — every add below is tagged to the selected day.
+`RoutineShell` titled `सामग्री जोड़ें · Add Content`. Lists every active, non-hidden library entry **except theerth** (a map tour can't be practised as a daily item). For **weekday** routines, a 7-day strip sits on top (Sun–Sat chips, defaulting to today; selected chip gets the 1.5 px `saffron` border) — every add below is tagged to the selected day. Each chip announces its full weekday name in the reading language from the bundled weekday labels.
 
 - **Search:** a §16 `TextField` (`search` variant, `पाठ या मंत्र खोजें… / Search texts or mantras…`) sits under the day strip, above the list, and scrolls with it (`keyboardShouldPersistTaps="handled"` so a `＋` lands on the first tap with the keyboard up). Matching is `filterAddable` (`mobile/src/data/routine/addableSearch.ts`): the ask-engine `fold` over the entry's Hindi + English names and its tagged deities' names, so `हनुमान` / `Hanuman` / `hanumaan` meet and `shiv` surfaces Shiva entries; gu/kn input falls back to a substring match on the displayed name. Under the field sits a **category filter** — a horizontal chip row in the §33 `AreaFilterChips` / PersonChips class (44 pt floor, `radii.pill`, 1.25 font-scale cap; selected = `saffron-deep` border on `saffron-tint`, idle = `divider` on `parchment-soft`; label in `scriptTitleFont` 14 with the live match count in 12 `ink-muted`): **सभी · All** then one chip per category that has addable entries, in Home launcher rank (`categories.ts`; `shortNameEn` in English, so theerth never appears). Counts follow the search query; chips stay put at 0 so the row never jumps. English accessibility labels `Category: <nameEn>` for Maestro. Search and chip combine (AND); weekday suggested-first sorting applies to the result. No hits → centred `meaning`-face 13/20 `ink-muted` line "कोई सामग्री नहीं मिली। / Nothing matches."
 - Row: 34 px thumb (`saffronTint`, `radii.sm`) holding the same painted art as the entry's library card — first tagged deity (`DeityIcon` at 28), else its category (`CategoryIcon`) · name (14) with an optional `सुझाव / SUGGESTED` pill (`goldTint` fill, `versePill` in `saffron-deep`) · unit meta ("पूरा पाठ / Whole text", or "1 माला · 108" for japam) · a `＋` toggle in `saffron` that flips to a `gold` ✓ when added. Rows are separated by 1 px `divider` hairlines.
@@ -2454,12 +2454,12 @@ The per-routine reminder opt-in (the final PRD-07 phase; PRD `docs/roadmap/prds/
 
 - **`AddToRoutineButton.tsx`** — the `＋` (22 pt, `saffron`, 12 hitSlop) sitting beside the `LanguageToggle` in **every reader's toggle row** (chaptered readers pass the current `chapter`). Tap → `openAddToRoutine(sourceId, chapter)`.
 - **`RoutineSheetProvider.tsx`** mounts a single app-level `AddToRoutineSheet` and exposes that opener via context — one sheet instance, any reader.
-- **`AddToRoutineSheet.tsx`** — a bottom sheet (slide-up `Modal` over `modalBackdrop`): `parchmentHighlight` panel, 22 px top radii, `divider` grabber bar. Header: "Add ‹name›" (18, language-aware) over an italic secondary carrying the *other* language. For chaptered sources a **"क्या जोड़ें / What to add"** chip row offers `पूरा / Whole` plus one chip per chapter (from `chaptersForSource`), pre-selected to the chapter being read. Below, every routine as a checklist row — a 22 px `radii.sm` checkbox (`gold` outline → filled `saffron` with `onPrimary` ✓ when this unit is in the routine) + name + mode pill; tapping toggles add/remove. Adding to a weekday routine schedules the item for **today's** weekday. Footer: "＋ New routine" closes the sheet and deep-navigates to `RoutineCreate` via the navigation ref.
+- **`AddToRoutineSheet.tsx`** — a bottom sheet (slide-up `Modal` over `modalBackdrop`): `parchmentHighlight` panel, 22 px top radii, `divider` grabber bar. Header: "Add ‹name›" (18, language-aware) over an italic secondary carrying the *other* language. For chaptered sources a **"क्या जोड़ें / What to add"** chip row offers `पूरा / Whole` plus one chip per chapter (from `chaptersForSource`), pre-selected to the chapter being read. Below, every routine as a checklist row — a 22 px `radii.sm` checkbox (`gold` outline → filled `saffron` with `onPrimary` ✓ when this unit is in the routine) + name + pill. A daily routine shows the daily label. A weekday routine shows **today’s weekday name** in the reading language and the check reflects that day’s membership. In both the sheet and Add Content, tapping a checked daily item removes it immediately. For a weekday item, tapping a checked day removes just that day. Removing its last day requires confirmation and Cancel keeps the item. Footer: "＋ New routine" closes the sheet and deep-navigates to `RoutineCreate` via the navigation ref.
 
 ### Scheduling data (`mobile/src/data/routine/`)
 
 - `types.ts` — `Routine { id, nameHi, nameEn, mode: 'daily' | 'weekday', items, createdAt, reminder? }` (`reminder?: RoutineReminder = { hour, minute }` — optional and additive, PRD-07 P3: presence = reminders on, absent = off, so legacy records need no migration); `RoutineItem { kind: 'section' | 'chapter' | 'japam' | 'vidhi', sourceId, chapter?, targetRounds?, weekdays? }` (weekdays 0 = Sun … 6 = Sat); `itemRunsOn` (daily = always); `routineItemKey` for completion tracking. Item granularity is a complete reciting unit, never a single verse — that's Daily Bhakti's job (§23). The `vidhi` kind (PRD-19 Phase 2B) carries a vidhi id as `sourceId`: it resolves to the vidhi title with a `पूजा विधि` sub-line, its row tap routes to `VidhiDetail` (§62), and completion is **manual-mark only** — conduct state lives in AsyncStorage outside the reading-progress contexts, so `isItemAutoComplete` never auto-completes it.
-- `vaar.ts` — the weekday → deity maps. `VAAR_DEITY` is the **content-filter** tag and must exist in the catalog: Sun savitr (Surya) · Mon shiva · Tue hanuman · Wed ganesha · Thu vishnu · Fri durga · Sat hanuman. `WEEKDAY_DEITY_LABEL` is the **display** name and may honour tradition beyond the catalog — Saturday reads "शनि देव · हनुमान / Shani Dev · Hanuman" while surfacing Hanuman content. `WEEKDAY_LABELS` carries `hi`/`en`/`short`/`shortHi` per day (`shortHi` — रवि … शनि — feeds the reminder card's day-list caption).
+- `vaar.ts` — the weekday → deity maps. `VAAR_DEITY` is the **content-filter** tag and must exist in the catalog: Sun savitr (Surya) · Mon shiva · Tue hanuman · Wed ganesha · Thu vishnu · Fri durga · Sat hanuman. `WEEKDAY_DEITY_LABEL` is the **display** name and may honour tradition beyond the catalog — Saturday reads "शनि देव · हनुमान / Shani Dev · Hanuman" while surfacing Hanuman content. `WEEKDAY_LABELS` carries full hi/en/gu/kn names plus `short`/`shortHi` per day (`shortHi` — रवि … शनि — feeds the reminder card's day-list caption).
 - `units.ts` + `useRoutineToday.ts` — completion is **derived, not stored**: an item is auto-complete when persisted reading progress reached the unit's last verse-page *today* (last positions memoised from the verse pool) or japa rounds ≥ target from today's UserActivity totals; a manual mark (§31's offered-marks store) wins over auto. `useRoutineToday()` composes routines + progress + activity into `{ entries, doneCount, total, hasRoutine }` with per-entry `doneMode` and `doneAt` — the single view-model behind the banner (§30), Today's Practice (§31), and the celebration gate.
 
 **Files:** `mobile/src/screens/RoutineListScreen.tsx`, `CreateRoutineScreen.tsx`, `RoutineAddItemsScreen.tsx`, `RoutineDetailScreen.tsx`; `mobile/src/components/RoutineShell.tsx`, `AddToRoutineButton.tsx`, `AddToRoutineSheet.tsx`, `RoutineReminderScheduler.tsx`; `mobile/src/contexts/RoutineContext.tsx` (incl. `setReminder`), `RoutineSheetProvider.tsx`; `mobile/src/data/routine/{types,vaar,units,useRoutineToday,chapters}.ts`; `mobile/src/notifications/{routineReminderPure,routineScheduler}.ts`. PRDs: `docs/roadmap/prds/07-daily-routine-sadhana.md` + `07-routine-reminders-phase3.md`.
@@ -3387,9 +3387,13 @@ Android the probe's native callback calls the TTS engine on the main thread, so 
 cost every cold start an ANR risk. Until then availability is `unknown` and the control stays
 pressable. The control is gated on the result,
 and a **3 s `onStart` watchdog** catches the OEM engine that reports a language then emits nothing.
-Availability is resolved **for the active reading language**, so it changes when the language does.
-The probe re-runs when the app foregrounds while unavailable, so installing voice data and coming
-back just works.
+Availability is resolved **for each speech language**, so it changes when the language does. A
+reader that always speaks one language (Katha Vachan speaks Hindi, §95) asks for that language in
+every interface. A silent start (watchdog) or failed probe marks **only that language** unavailable;
+other languages keep reading. While a visible reader or the open voice sheet shows unavailable, it
+re-probes for its own language when the app returns to the foreground
+(`readAloud/useVoiceRecovery.ts`), so installing voice data and coming back just works. A retry
+requested while a probe is running is settled by that probe's result, never dropped.
 
 ### 56.5 Settings
 
@@ -5080,3 +5084,31 @@ or a reader screen lacks the shared one), `screens/__tests__/gitaVerseJump.test.
 ### First-run verse time and Home setup
 
 The reminder step uses the reminder settings time stepper. Its verse preview reflects the chosen local time before consent. The existing Enable and Not now actions remain available; a failed schedule can be retried or skipped. Home reuses the Daily Bhakti setup strip after launch prompts are settled, one action at a time. Widget Gallery may show device-reported configurations; completed instructions are only a record of viewing setup help. See [component comparison and coverage](docs/evaluations/first-run-verse/README.md).
+
+## 95. Katha Vachan — sourced Hindi kathas (December 2026)
+
+**Purpose.** A Granth collection of 93 kathas narrated in Hindi, each with its scripture/passage
+reference. The manuscript and the read-aloud voice stay Hindi in every interface language (hi/en/gu/kn);
+only the chrome (header, counter, chapter titles, buttons) follows the interface language.
+
+**Structure.**
+- The `katha-vachan` Granth row (`addedInVersion` 1.5.8, so it carries the NEW badge) opens
+  `KathaVachanChapters`: a scope line built from `kathaCount` and one §82 `ListingCard` per chapter
+  (19 chapters) with its Katha range and a progress bar once opened.
+- `KathaVachanReader` reuses the shared reader shell: `ReaderHeader`, `ReaderPageCounter`,
+  `ReadingProgressBar`, bookmark/share, auto-slide and the §56 read-aloud control
+  (`contentLanguage: 'hi'`). Each story is one `KathaVachanPage` (title, reference, full body) that
+  scrolls vertically; pages swipe horizontally.
+- Chapter boundaries use the shared `PrevChapterCard` / `NextChapterCard` pages; swiping onto one opens
+  the adjacent chapter (last story of the previous chapter, first story of the next). The first and last
+  story also carry a "previous/next chapter" button, so a single-story chapter can reach both sides.
+- Numbering: the counter jumps within the chapter; the story label, search results and Continue Reading
+  (`formatLocation`) show the manuscript-wide Katha number (`firstStory + index`). Progress, bookmarks
+  and links store chapter plus zero-based story index.
+- Search indexes title, story paragraphs and reference, loading one chapter at a time and yielding after
+  each story (RULEBOOK §7).
+
+**Files.** `mobile/src/data/katha-vachan/` (`index.ts`, `chapter-NN.json`),
+`mobile/src/screens/KathaVachanChaptersScreen.tsx`, `mobile/src/screens/KathaVachanReaderScreen.tsx`,
+`mobile/src/components/KathaVachanPage.tsx`, `mobile/src/utils/formatLocation.ts`,
+`mobile/src/data/searchIndex.ts`. Content contract: RULEBOOK §7 (Katha Vachan paragraph).

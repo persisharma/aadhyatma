@@ -65,6 +65,7 @@ function render(templeId: string, lang: 'hi' | 'en') {
 test('renders sourced temple detail content in Hindi', () => {
   const text = render('somnath', 'hi');
   assert.match(text, /सोमनाथ/, 'temple name');
+  assert.doesNotMatch(text, /मंदिर दर्शन देखें/);
   assert.match(text, /शिव/, 'deity badge');
   assert.match(text, /सोमराज|चन्द्र/, 'Somnath story');
   assert.ok(!text.includes('स्रोत —'), 'source label');

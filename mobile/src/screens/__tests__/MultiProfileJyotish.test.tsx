@@ -12,7 +12,9 @@ import TestRenderer, { act } from 'react-test-renderer';
 import { Alert, Text, type AlertButton } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import { GitaLanguageProvider } from '@/data/gita/language';
+import { FontScaleProvider } from '@/contexts/FontScaleContext';
+import { ThemeProvider } from '@/theme/ThemeContext';
+import { GitaLanguageProvider, type Lang } from '@/data/gita/language';
 import {
   computeKundali,
   RASHI_NAMES_EN,
@@ -20,6 +22,7 @@ import {
 } from '@/panchang/kundali';
 import {
   addPerson,
+  BIRTH_PROFILES_STORAGE_KEY,
   __resetBirthProfileStoreForTests,
 } from '@/panchang/birthProfileStore';
 import { MAX_PEOPLE, birthProfileToInput, type BirthProfile } from '@/panchang/birthProfiles';
@@ -168,6 +171,58 @@ test('Kundali: + Add opens a BLANK form beside the saved people and cancels back
       .selected
   ).toBe(true);
   act(() => tree.unmount());
+});
+
+// The saved Ujjain fixture is the 05:42 IST Swiss-reference case. Selecting
+// North Lakhimpur changes its rising sign even though both places use IST.
+describe.each<Lang>(['hi', 'en', 'gu', 'kn'])('cancelled birth-place edit (%s)', (lang) => {
+  test.each(['M', 'L'])('a later rename preserves the chart on reload at size %s', async (size) => {
+    const saved = await addPerson(AARAV);
+    await AsyncStorage.setItem('@vedansh/font-scale', size);
+    const dimensions = jest.spyOn(require('react-native'), 'useWindowDimensions')
+      .mockReturnValue({ width: 320, height: 640, scale: 2, fontScale: 1.8 });
+    let tree!: TestRenderer.ReactTestRenderer;
+    async function mount() {
+      await act(async () => {
+        tree = TestRenderer.create(
+          <FontScaleProvider><ThemeProvider><GitaLanguageProvider initialLang={lang}>
+            {kundaliScreen}
+          </GitaLanguageProvider></ThemeProvider></FontScaleProvider>
+        );
+      });
+    }
+    const lagnaRow = () => tree.root.findByProps({ testID: 'kundali-summary-lagna' })
+      .findAllByType(Text).map(node => node.props.children).join(' ');
+    try {
+      await mount();
+      const originalLagna = lagnaRow();
+      await press(tree, 'Edit birth details');
+      await press(tree, 'Birth city, Ujjain');
+      act(() => tree.root.findByProps({ testID: 'kundali-city-search' }).props.onChangeText('North Lakhimpur'));
+      await press(tree, 'Select North Lakhimpur, Lakhimpur, Assam, pincode 787001 birth place');
+      expect(tree.root.findByProps({ testID: 'kundali-city-button' }).props.accessibilityLabel)
+        .toBe('Birth city, North Lakhimpur · 787001, Assam');
+      await press(tree, 'Cancel editing');
+      expect(lagnaRow()).toBe(originalLagna);
+
+      await press(tree, 'Manage birth details');
+      const reopenedCity = tree.root.findByProps({ testID: 'kundali-city-button' }).props.accessibilityLabel;
+      act(() => tree.root.findByProps({ accessibilityLabel: 'Birth name' }).props.onChangeText('Renamed fixture'));
+      await press(tree, 'Generate Kundali');
+      act(() => tree.unmount());
+      __resetBirthProfileStoreForTests();
+      await mount();
+      const roster = JSON.parse((await AsyncStorage.getItem(BIRTH_PROFILES_STORAGE_KEY))!);
+      expect({ reopenedCity, roster, lagna: lagnaRow() }).toEqual({
+        reopenedCity: 'Birth city, Ujjain',
+        roster: { activeId: saved!.id, people: [{ ...saved, name: 'Renamed fixture' }] },
+        lagna: originalLagna,
+      });
+    } finally {
+      act(() => tree?.unmount());
+      dimensions.mockRestore();
+    }
+  });
 });
 
 test('Kundali: removing one of two people lands on the survivor, not the blank form', async () => {

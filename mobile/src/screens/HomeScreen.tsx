@@ -218,15 +218,6 @@ export default function HomeScreen({ navigation }: Props) {
   // (awareness is coverage); only the order changes.
   const spotlights: (FeatureSpotlight & { onPress: () => void })[] = [
     {
-      key: 'darshan',
-      titleHi: 'मंदिर दर्शन', titleEn: 'Temple Darshan',
-      descHi: 'प्रमुख मंदिरों के सीधे दर्शन, घर बैठे।',
-      descEn: 'Live darshan from major temples, wherever you are.',
-      ctaHi: 'दर्शन करें', ctaEn: 'Watch',
-      icon: <CategoryIcon iconKey="theerth" size={32} />,
-      onPress: () => navigation.navigate('DarshanQuick'),
-    },
-    {
       key: 'puja-vidhi',
       titleHi: 'पूजा विधि', titleEn: 'Guided pujas',
       descHi: 'सत्यनारायण से शिवरात्रि तक—हर चरण, हर मन्त्र साथ।',

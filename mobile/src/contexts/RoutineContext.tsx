@@ -32,6 +32,8 @@ type LoadStatus = 'loading' | 'ready' | 'error';
 
 type RoutineContextValue = {
   listStatus: LoadStatus;
+  invalidRoutineList: boolean;
+  recoveredCelebration: boolean;
   doneStatus: LoadStatus;
   celebrationStatus: LoadStatus;
   retryLoad: () => void;
@@ -105,10 +107,11 @@ function readCelebration(raw: string): { date: string; sig: string } | null {
 }
 
 /** Each record hydrates and retries independently. A successful read is required before writing. */
-function useRoutineRecord<T>(key: string, empty: T, decode: (raw: string) => T) {
+function useRoutineRecord<T>(key: string, empty: T, decode: (raw: string) => T, invalid: 'block' | 'use-empty') {
   const [value, setValue] = useState(empty);
   const latest = useRef(empty);
   const [status, setStatus] = useState<LoadStatus>('loading');
+  const [invalidRecord, setInvalidRecord] = useState(false);
   const ready = useRef(false);
   const [attempt, setAttempt] = useState(0);
   const retry = useCallback(() => {
@@ -118,40 +121,57 @@ function useRoutineRecord<T>(key: string, empty: T, decode: (raw: string) => T) 
     let active = true;
     setStatus('loading');
     async function load() {
+      let raw: string | null;
       try {
-        const raw = await AsyncStorage.getItem(key);
-        const next = raw === null ? empty : decode(raw);
-        if (!active) return;
-        latest.current = next;
-        ready.current = true;
-        setValue(next);
-        setStatus('ready');
+        raw = await AsyncStorage.getItem(key);
       } catch {
-        if (active) setStatus('error');
+        if (active) {
+          setInvalidRecord(false);
+          setStatus('error');
+        }
+        return;
       }
+      if (!active) return;
+      let next = empty;
+      let malformed = false;
+      try {
+        if (raw !== null) next = decode(raw);
+      } catch {
+        malformed = true;
+      }
+      setInvalidRecord(malformed);
+      if (malformed && invalid === 'block') {
+        setStatus('error');
+        return;
+      }
+      latest.current = next;
+      ready.current = true;
+      setValue(next);
+      setStatus('ready');
     }
     void load();
     return () => { active = false; ready.current = false; };
-  }, [key, empty, decode, attempt]);
+  }, [key, empty, decode, invalid, attempt]);
   const save = useCallback((next: T) => {
     if (!ready.current) return;
     latest.current = next;
     setValue(next);
+    setInvalidRecord(false);
     AsyncStorage.setItem(key, JSON.stringify(next)).catch(() => undefined);
   }, [key]);
-  return { value, latest, ready, save, status, retry };
+  return { value, latest, ready, save, status, retry, invalidRecord };
 }
 
 const EMPTY_ROUTINES: Routine[] = [];
 const EMPTY_DONE: DoneState = { date: '', marks: NO_MARKS };
 
 export function RoutineProvider({ children }: { children: React.ReactNode }) {
-  const { value: routines, latest, ready: listReady, save: persistRoutines, status: listStatus, retry: retryList } =
-    useRoutineRecord(ROUTINES_KEY, EMPTY_ROUTINES, readRoutines);
+  const { value: routines, latest, ready: listReady, save: persistRoutines, status: listStatus, retry: retryList, invalidRecord: invalidRoutineList } =
+    useRoutineRecord(ROUTINES_KEY, EMPTY_ROUTINES, readRoutines, 'block');
   const { value: doneState, latest: latestDone, save: saveDone, status: doneStatus, retry: retryDone } =
-    useRoutineRecord(DONE_KEY, EMPTY_DONE, readDone);
-  const { value: celebrated, save: saveCelebration, status: celebrationStatus, retry: retryCelebration } =
-    useRoutineRecord(CELEBRATED_KEY, null, readCelebration);
+    useRoutineRecord(DONE_KEY, EMPTY_DONE, readDone, 'use-empty');
+  const { value: celebrated, save: saveCelebration, status: celebrationStatus, retry: retryCelebration, invalidRecord: recoveredCelebration } =
+    useRoutineRecord(CELEBRATED_KEY, null, readCelebration, 'use-empty');
   const retryLoad = useCallback(() => { retryList(); retryDone(); retryCelebration(); }, [retryList, retryDone, retryCelebration]);
   const isLoading = [listStatus, doneStatus, celebrationStatus].includes('loading');
   useTodayKey();
@@ -284,7 +304,7 @@ export function RoutineProvider({ children }: { children: React.ReactNode }) {
     () => ({
       routines,
       isLoading,
-      listStatus, doneStatus, celebrationStatus, retryLoad,
+      listStatus, doneStatus, celebrationStatus, invalidRoutineList, recoveredCelebration, retryLoad,
       createRoutine,
       deleteRoutine,
       addItem,
@@ -301,7 +321,7 @@ export function RoutineProvider({ children }: { children: React.ReactNode }) {
     [
       routines,
       isLoading,
-      listStatus, doneStatus, celebrationStatus, retryLoad,
+      listStatus, doneStatus, celebrationStatus, invalidRoutineList, recoveredCelebration, retryLoad,
       createRoutine,
       deleteRoutine,
       addItem,

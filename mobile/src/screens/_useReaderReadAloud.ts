@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo, type FlatList } from 'react-native';
 import * as Speech from 'expo-speech';
-import { useGitaLanguage } from '@/data/gita/language';
+import { useGitaLanguage, type Lang } from '@/data/gita/language';
 import { useReadAloud, type ReadAloudSession } from '@/contexts/ReadAloudContext';
 import { useReadAloudPrefs } from '@/contexts/ReadAloudPrefsContext';
+import { useVoiceRecovery } from '@/readAloud/useVoiceRecovery';
 import { buildVerseScript } from '@/readAloud/verseScript';
 import { toReadableVerse } from '@/readAloud/verseAdapter';
 
@@ -56,6 +57,7 @@ export type ReadAloudControl = {
 /** The paging state every reader already has — shared by read-aloud and auto-slide. */
 export type ReaderPagerArgs<T> = {
   sourceId: string;
+  contentLanguage?: Lang;
   /** FlatList data, sentinels included. */
   data: readonly T[];
   /** List-index offset for a prepended prev-chapter card: the reader's own `offset`. */
@@ -69,7 +71,8 @@ export type ReaderPagerArgs<T> = {
 
 export function useReaderReadAloud<T>(args: ReaderPagerArgs<T>): ReadAloudControl {
   const { sourceId, data, offset, verseCount, currentIndex, listRef } = args;
-  const { lang } = useGitaLanguage();
+  const { lang: interfaceLanguage } = useGitaLanguage();
+  const lang = args.contentLanguage ?? interfaceLanguage;
   const { prefs } = useReadAloudPrefs();
   const readAloud = useReadAloud();
 
@@ -120,9 +123,9 @@ export function useReaderReadAloud<T>(args: ReaderPagerArgs<T>): ReadAloudContro
   // or the voice sheet has probed.
   const { ensureVoices } = readAloud;
   useEffect(() => {
-    const timer = setTimeout(ensureVoices, VOICE_PROBE_DELAY_MS);
+    const timer = setTimeout(() => ensureVoices(lang), VOICE_PROBE_DELAY_MS);
     return () => clearTimeout(timer);
-  }, [ensureVoices]);
+  }, [ensureVoices, lang]);
 
   const isActive = readAloud.activeSourceId === sourceId;
   const isSpeaking = isActive && readAloud.status === 'speaking';
@@ -141,10 +144,13 @@ export function useReaderReadAloud<T>(args: ReaderPagerArgs<T>): ReadAloudContro
 
   const stopRef = useRef(readAloud.stop);
   stopRef.current = readAloud.stop;
+  const activeSourceRef = useRef(readAloud.activeSourceId);
+  activeSourceRef.current = readAloud.activeSourceId;
 
   const session = useMemo<ReadAloudSession>(
     () => ({
       sourceId,
+      speechTarget: args.contentLanguage,
       totalPages: verseCountRef.current,
       chunksFor: (pageIndex: number) => {
         const item = dataRef.current[pageIndex + offsetRef.current];
@@ -175,7 +181,7 @@ export function useReaderReadAloud<T>(args: ReaderPagerArgs<T>): ReadAloudContro
         }, SCROLL_SETTLE_MS);
       },
     }),
-    [sourceId, maxChars, listRef]
+    [sourceId, maxChars, listRef, args.contentLanguage]
   );
 
   // `totalPages` is read once when the session is built, so refresh it if the reader's
@@ -220,7 +226,7 @@ export function useReaderReadAloud<T>(args: ReaderPagerArgs<T>): ReadAloudContro
   useEffect(() => {
     return () => {
       clearTimers();
-      if (readAloud.activeSourceId === sourceId) stopRef.current();
+      if (activeSourceRef.current === sourceId) stopRef.current();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sourceId]);
@@ -244,11 +250,13 @@ export function useReaderReadAloud<T>(args: ReaderPagerArgs<T>): ReadAloudContro
     readAloud.stop();
   }, [readAloud, clearTimers]);
 
-  const hasVoiceState = readAloud.available || readAloud.availability === 'unavailable';
+  const availability = (args.contentLanguage && readAloud.availabilityFor?.(args.contentLanguage)) || readAloud.availability;
+  useVoiceRecovery(lang, availability === 'unavailable', readAloud.refreshVoices);
+  const hasVoiceState = readAloud.available || availability !== 'unknown';
 
   return {
     visible: hasVoiceState && !screenReaderOn,
-    unavailable: readAloud.availability === 'unavailable',
+    unavailable: availability === 'unavailable',
     isSpeaking,
     isPaused,
     toggle,

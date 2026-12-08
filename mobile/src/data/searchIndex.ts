@@ -37,6 +37,7 @@ import {
   getGitaChapter,
   gitaChaptersManifest,
 } from './gita';
+import { getKathaChapter, kathaChapters, KATHA_VACHAN } from './katha-vachan';
 import { getGarudPuranChapter, garudPuranChaptersManifest } from './garud-puran';
 import { BHAGAVATAM_ID, bhagavatamChaptersManifest, getBhagavatamChapter } from './bhagavatam';
 import { getGitaSaarChapter, gitaSaarChaptersManifest, type GitaSaarVerse } from './gita-saar';
@@ -441,6 +442,22 @@ function* entryUnits(verses: SearchVerseEntry[], entry: LibraryEntry): Generator
 
   if (entry.id === 'durga-saptashati-core') {
     yield* pushChapteredSaptashati(verses, entry);
+    return;
+  }
+
+  if (entry.id === KATHA_VACHAN) {
+    for (const group of kathaChapters) {
+      for (const [verseIndex, story] of getKathaChapter(group.chapter).stories.entries()) {
+        verses.push(makeVerseEntry({
+          sourceId: entry.id, chapter: group.chapter, verseIndex,
+          sectionNameHi: group.titleHi, sectionNameEn: group.titleEn,
+          labelHi: `कथा ${group.firstStory + verseIndex}`, labelEn: `Katha ${group.firstStory + verseIndex}`,
+          linesHi: [story.titleHi, ...story.bodyHi], linesEn: [],
+          meaningHi: story.reference, meaningEn: '',
+        }));
+        yield;
+      }
+    }
     return;
   }
 

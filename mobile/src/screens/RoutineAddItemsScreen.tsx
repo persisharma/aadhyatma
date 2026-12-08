@@ -116,7 +116,7 @@ export default function RoutineAddItemsScreen({ navigation, route }: Props) {
                   key={w.short}
                   accessibilityRole="button"
                   accessibilityState={{ selected: i === day }}
-                  accessibilityLabel={new Intl.DateTimeFormat(lang, { weekday: 'long' }).format(new Date(2023, 0, 1 + i))}
+                  accessibilityLabel={w[lang]}
                   onPress={() => setDay(i)}
                   style={{
                     flex: 1,

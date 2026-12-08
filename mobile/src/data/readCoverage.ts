@@ -27,6 +27,7 @@ import { valmikiRamayanChaptersManifest } from '@/data/valmiki-ramayan';
 import { sundarkandChaptersManifest } from '@/data/sundarkand';
 import { gitaChaptersManifest } from '@/data/gita';
 import saptahDays from '@/data/bhagavat-saptah/days.json';
+import { kathaChapters } from '@/data/katha-vachan';
 import { garudPuranChaptersManifest } from '@/data/garud-puran';
 import { BHAGAVATAM_ID, bhagavatamChaptersManifest } from '@/data/bhagavatam';
 import { gitaSaarChaptersManifest } from '@/data/gita-saar';
@@ -92,6 +93,7 @@ function chapteredManifests(): Record<string, readonly ManifestRow[]> {
     'bhagavad-gita': gitaChaptersManifest,
     [BHAGAVATAM_ID]: bhagavatamChaptersManifest,
     'bhagavat-saptah': saptahDays.map(day => ({ chapter: day.day, verseCount: day.count })),
+    'katha-vachan': kathaChapters,
     'garud-puran': garudPuranChaptersManifest,
     'gita-saar': gitaSaarChaptersManifest,
   };
