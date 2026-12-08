@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-08T20:30:00.000Z",
+  "writerAppVersion": "1.5.8",
+  "locale": "en",
+  "panchang": {
+    "timeZone": "Asia/Kolkata",
+    "cityId": "ujjain",
+    "cityLabel": {
+      "hi": "उज्जैन",
+      "en": "Ujjain",
+      "gu": "ઉજ્જૈન",
+      "kn": "ಉಜ್ಜೈನ"
+    },
+    "calendarSystem": "purnimant",
+    "validThrough": "2026-12-09T18:29:59.000Z",
+    "days": [
+      {
+        "dateKey": "2026-12-09",
+        "representedDate": {
+          "hi": "9 दिस॰",
+          "en": "9 Dec",
+          "gu": "9 ડિસે",
+          "kn": "9 ಡಿಸೆಂ"
+        },
+        "tithi": {
+          "hi": "प्रतिपदा",
+          "en": "Pratipada",
+          "gu": "પ્રતિપદા",
+          "kn": "ಪ್ರತಿಪದಾ"
+        },
+        "tithiSegments": [
+          {
+            "name": {
+              "hi": "प्रतिपदा",
+              "en": "Pratipada",
+              "gu": "પ્રતિપદા",
+              "kn": "ಪ್ರತಿಪದಾ"
+            },
+            "endsAt": "2026-12-10T03:16:27.650Z",
+            "till": {
+              "hi": "तक 08:46, 10 दिस॰",
+              "en": "till 08:46, 10 Dec",
+              "gu": "તક 08:46, 10 ડિસે",
+              "kn": "ತಕ 08:46, 10 ಡಿಸೆಂ"
+            }
+          },
+          {
+            "name": {
+              "hi": "द्वितीया",
+              "en": "Dwitiya",
+              "gu": "દ્વિતીયા",
+              "kn": "ದ್ವಿತೀಯಾ"
+            }
+          }
+        ],
+        "beforeSunriseTithi": {
+          "name": {
+            "hi": "अमावस्या",
+            "en": "Amavasya",
+            "gu": "અમાવસ્યા",
+            "kn": "ಅಮಾವಸ್ಯಾ"
+          },
+          "endsAt": "2026-12-09T00:51:44.962Z",
+          "till": {
+            "hi": "तक 06:21",
+            "en": "till 06:21",
+            "gu": "તક 06:21",
+            "kn": "ತಕ 06:21"
+          }
+        },
+        "sunriseAt": "2026-12-09T01:26:33.929Z",
+        "sunsetAt": "2026-12-09T12:11:29.069Z",
+        "sunrise": {
+          "hi": "सूर्योदय 06:56",
+          "en": "Sunrise 06:56",
+          "gu": "સૂર્યોદય 06:56",
+          "kn": "ಸೂರ್ಯೋದಯ 06:56"
+        },
+        "rahuKaal": {
+          "hi": "राहु काल 12:19 – 13:39",
+          "en": "Rahu Kaal 12:19 – 13:39",
+          "gu": "રાહુ કાલ 12:19 – 13:39",
+          "kn": "ರಾಹು ಕಾಲ 12:19 – 13:39"
+        },
+        "abhijit": {
+          "hi": "अभिजित 11:57 – 12:40",
+          "en": "Abhijit 11:57 – 12:40",
+          "gu": "અભિજિત 11:57 – 12:40",
+          "kn": "ಅಭಿಜಿತ 11:57 – 12:40"
+        },
+        "deepLink": "vedansh://widget/panchang?date=2026-12-09"
+      }
+    ]
+  },
+  "verses": {
+    "timeZone": "Asia/Kolkata",
+    "validThrough": "2026-12-09T18:29:59.000Z",
+    "days": [
+      {
+        "dateKey": "2026-12-09",
+        "sourceId": "sundarkand",
+        "artKey": "hanuman",
+        "chapter": 8,
+        "verseIndex": 23,
+        "lines": {
+          "hi": [
+            "ब्रह्मबान कपि कहुँ तेहिं मारा। परतिहुँ बार कटकु संघारा॥",
+            "तेहिं देखा कपि मुरुछित भयऊ। नागपास बाँधेसि लै गयऊ॥"
+          ],
+          "en": [
+            "Brahmabaan kapi kahun tehi maaraa. paratihun baar kataku sanghaaraa",
+            "Tehi dekhaa kapi muruchhit bhayaoo. naagapaas baandhesi lai gayaoo"
+          ],
+          "gu": [
+            "બ્રહ્મબાન કપિ કહુઁ તેહિં મારા। પરતિહુઁ બાર કટકુ સંઘારા॥",
+            "તેહિં દેખા કપિ મુરુછિત ભયઊ। નાગપાસ બાઁધેસિ લૈ ગયઊ॥"
+          ],
+          "kn": [
+            "ಬ್ರಹ್ಮಬಾನ ಕಪಿ ಕಹುಁ ತೇಹಿಂ ಮಾರಾ। ಪರತಿಹುಁ ಬಾರ ಕಟಕು ಸಂಘಾರಾ॥",
+            "ತೇಹಿಂ ದೇಖಾ ಕಪಿ ಮುರುಛಿತ ಭಯಊ। ನಾಗಪಾಸ ಬಾಁಧೇಸಿ ಲೈ ಗಯಊ॥"
+          ]
+        },
+        "excerpt": {
+          "hi": "ब्रह्मबान कपि कहुँ तेहिं मारा। परतिहुँ बार कटकु संघारा॥\nतेहिं देखा कपि मुरुछित भयऊ।…",
+          "en": "Brahmabaan kapi kahun tehi maaraa. paratihun baar kataku sanghaaraa\nTehi dekhaa kapi…",
+          "gu": "બ્રહ્મબાન કપિ કહુઁ તેહિં મારા। પરતિહુઁ બાર કટકુ સંઘારા॥\nતેહિં દેખા કપિ મુરુછિત ભયઊ।…",
+          "kn": "ಬ್ರಹ್ಮಬಾನ ಕಪಿ ಕಹುಁ ತೇಹಿಂ ಮಾರಾ। ಪರತಿಹುಁ ಬಾರ ಕಟಕು ಸಂಘಾರಾ॥\nತೇಹಿಂ ದೇಖಾ ಕಪಿ ಮುರುಛಿತ ಭಯಊ।…"
+        },
+        "source": {
+          "hi": "सुंदरकाण्ड · चौपाई २०·१",
+          "en": "Sundarkand · Chaupai 20·1",
+          "gu": "સુંદરકાણ્ડ · ચૌપાઈ ૨૦·૧",
+          "kn": "ಸುಂದರಕಾಣ್ಡ · ಚೌಪಾಈ ೨೦·೧"
+        },
+        "accessibilityLabel": {
+          "hi": "ब्रह्मबान कपि कहुँ तेहिं मारा। परतिहुँ बार कटकु संघारा॥ तेहिं देखा कपि मुरुछित भयऊ। नागपास बाँधेसि लै गयऊ॥. सुंदरकाण्ड · चौपाई २०·१",
+          "en": "Brahmabaan kapi kahun tehi maaraa. paratihun baar kataku sanghaaraa Tehi dekhaa kapi muruchhit bhayaoo. naagapaas baandhesi lai gayaoo. Sundarkand · Chaupai 20·1",
+          "gu": "બ્રહ્મબાન કપિ કહુઁ તેહિં મારા। પરતિહુઁ બાર કટકુ સંઘારા॥ તેહિં દેખા કપિ મુરુછિત ભયઊ। નાગપાસ બાઁધેસિ લૈ ગયઊ॥. સુંદરકાણ્ડ · ચૌપાઈ ૨૦·૧",
+          "kn": "ಬ್ರಹ್ಮಬಾನ ಕಪಿ ಕಹುಁ ತೇಹಿಂ ಮಾರಾ। ಪರತಿಹುಁ ಬಾರ ಕಟಕು ಸಂಘಾರಾ॥ ತೇಹಿಂ ದೇಖಾ ಕಪಿ ಮುರುಛಿತ ಭಯಊ। ನಾಗಪಾಸ ಬಾಁಧೇಸಿ ಲೈ ಗಯಊ॥. ಸುಂದರಕಾಣ್ಡ · ಚೌಪಾಈ ೨೦·೧"
+        },
+        "deepLink": "vedansh://widget/verse?sourceId=sundarkand&verseIndex=23&chapter=8"
+      }
+    ]
+  },
+  "japam": {
+    "dateKey": "2026-12-09",
+    "timeZone": "Asia/Kolkata",
+    "totalBeads": 0,
+    "totalRounds": 0,
+    "japaStreak": 0,
+    "deepLink": "vedansh://widget/japam"
+  }
+}

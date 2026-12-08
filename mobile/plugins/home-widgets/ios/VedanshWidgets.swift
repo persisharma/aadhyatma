@@ -289,7 +289,7 @@ struct VedanshProvider: TimelineProvider {
       for raw in [day.sunriseAt, day.sunsetAt].compactMap({ $0 }) {
         if let solar = widgetInstant(raw), solar > now { dates.insert(solar) }
       }
-      for segment in day.tithiSegments ?? [] {
+      for segment in day.liveTithiSegments {
         if let raw = segment.endsAt, let ends = widgetInstant(raw)?.addingTimeInterval(1), ends > now { dates.insert(ends) }
       }
     }

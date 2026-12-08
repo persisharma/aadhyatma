@@ -5,6 +5,7 @@ import { DEFAULT_LOCATION, CITIES, toPanchangLocation } from '@/panchang/locatio
 import { prevailingTithi } from '@/panchang/prevailingTithi';
 import { computePanchangForDate } from '@/panchang/engine';
 import { runningTithi } from '../planner';
+import { decodeWidgetPayload, stableWidgetPayloadKey } from '../contract';
 
 test('real bundle planner produces a dated, validated 14-day Panchang and verse window', async () => {
   const payload = await planWidgetPayload({ generatedAt: new Date('2026-08-10T06:30:00Z'), locale: 'kn', location: DEFAULT_LOCATION, calendarSystem: 'purnimant', deviceTimeZone: 'Asia/Kolkata', activity: {} });
@@ -44,9 +45,10 @@ test('every dated day carries a chain that agrees with the app’s live tithi', 
   for (const dated of payload.panchang.days) {
     const [year, month, date] = dated.dateKey.split('-').map(Number);
     const solved = computePanchangForDate(new Date(year, month - 1, date, 12), { calendarSystem: 'purnimant', location: bengaluru, civilTimeZone: 'Asia/Kolkata' });
+    const prior = computePanchangForDate(new Date(year, month - 1, date - 1, 12), { calendarSystem: 'purnimant', location: bengaluru, civilTimeZone: 'Asia/Kolkata' });
     for (let hour = 0; hour < 24; hour += 1) {
       const at = new Date(`${dated.dateKey}T${String(hour).padStart(2, '0')}:30:00+05:30`);
-      assert.equal(runningTithi(dated, at).name.hi, prevailingTithi(solved, at).nameHi, `${dated.dateKey} ${hour}:30 IST`);
+      assert.equal(runningTithi(dated, at).name.hi, prevailingTithi(at < solved.sunrise ? prior : solved, at).nameHi, `${dated.dateKey} ${hour}:30 IST`);
     }
   }
 });
@@ -62,6 +64,14 @@ test('a handover past midnight carries its date, so “तक 05:22” never rea
   assert.equal(segments[1].name.hi, 'एकादशी');
   assert.match(segments[1].till!.hi, /, 11 जुल॰$/);
   assert.match(segments[1].till!.en, /, 11 Jul$/);
+  const tomorrow = payload.panchang.days[1];
+  const at = new Date('2026-07-11T02:00:00+05:30');
+  assert.equal(runningTithi(tomorrow, at).name.hi, 'एकादशी');
+  assert.equal(tomorrow.beforeSunriseTithi?.endsAt, segments[1].endsAt);
+  assert.doesNotMatch(runningTithi(tomorrow, at).till!.en, /Jul/);
+  const old = structuredClone(payload);
+  delete old.panchang.days[1].beforeSunriseTithi;
+  assert.notEqual(stableWidgetPayloadKey(old), stableWidgetPayloadKey(payload));
 });
 
 test('Panchang dates and timings are stable when the process zone is non-IST', async () => {
@@ -81,3 +91,25 @@ test('Panchang dates and timings are stable when the process zone is non-IST', a
   }
 });
 
+
+test('Ujjain keeps Amavasya after midnight, including a first launch before sunrise', async () => {
+  for (const generatedAt of ['2026-12-08T08:00:00+05:30', '2026-12-09T02:00:00+05:30']) {
+    const payload = await planWidgetPayload({ generatedAt: new Date(generatedAt), locale: 'en', location: DEFAULT_LOCATION,
+      calendarSystem: 'purnimant', deviceTimeZone: 'America/Los_Angeles', activity: {} });
+    const day = payload.panchang.days.find(row => row.dateKey === '2026-12-09')!;
+    const at = (clock: string) => runningTithi(day, new Date('2026-12-09T' + clock + '+05:30'));
+    assert.equal(day.deepLink, 'vedansh://widget/panchang?date=2026-12-09');
+    assert.equal(day.tithi.en, 'Pratipada'); // The almanac's sunrise label.
+    assert.equal(decodeWidgetPayload(payload, Date.parse(generatedAt)).kind, 'ready');
+    const early = day.beforeSunriseTithi!;
+    const ends = Date.parse(early.endsAt);
+    for (const lang of ['hi', 'en', 'gu', 'kn'] as const) {
+      assert.equal(runningTithi(day, new Date(ends)).name[lang], early.name[lang]);
+      assert.equal(runningTithi(day, new Date(ends + 1)).name[lang], day.tithi[lang]);
+    }
+    assert.equal(at('00:00:00').name.en, 'Amavasya');
+    assert.equal(at('02:00:00').till?.en, 'till 06:21');
+    assert.equal(at('06:21:00').name.en, 'Amavasya');
+    assert.equal(at('06:22:00').name.en, 'Pratipada');
+  }
+});
