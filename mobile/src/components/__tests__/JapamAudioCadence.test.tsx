@@ -80,7 +80,7 @@ test('alarm autoplay configures the padded native rate before the first play', a
 test('silent Infinity retains tempo controls for mantras with no recording', async () => {
   const rate = jest.fn();
   await act(async () => { tree = TestRenderer.create(<ThemeProvider>
-    <JapamAudioPlayer mantraId="radha-naam" lang="hi" rate={1} onRateChange={rate}
+    <JapamAudioPlayer mantraId="om-namo-bhagavate-vasudevaya" lang="hi" rate={1} onRateChange={rate}
       showSilentTempo onIteration={jest.fn()} />
   </ThemeProvider>); });
   act(() => tree!.root.findAll(node => node.props.testID === 'japam-tempo-open')[0].props.onPress());
@@ -170,7 +170,7 @@ test('rail layout is icon-only: speedometer above play, no text, same labels and
 
 test.each([[true, 1], [false, 0]])('rail without a recording dims play; speedometer only for silent Infinity (%s)', async (silent, speeds) => {
   await act(async () => { tree = TestRenderer.create(<ThemeProvider>
-    <JapamAudioPlayer layout="rail" mantraId="radha-naam" lang="hi" rate={1} onRateChange={jest.fn()}
+    <JapamAudioPlayer layout="rail" mantraId="om-namo-bhagavate-vasudevaya" lang="hi" rate={1} onRateChange={jest.fn()}
       showSilentTempo={silent} onIteration={jest.fn()} />
   </ThemeProvider>); });
   const play = tree!.root.findAll(n => n.props.testID === 'japam-play' && n.props.accessibilityLabel)[0];

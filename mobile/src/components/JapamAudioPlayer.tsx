@@ -93,13 +93,13 @@ type ThemedProps = Props & {
  * A CDN-served loop: download the file once (then it is local and offline),
  * and only then mount the player. Until the local uri is ready a dimmed,
  * disabled control shows — the same shell as the unavailable notice. A failed
- * download (offline, never cached) falls back to the unavailable notice; the
- * next mount retries.
+ * download exposes a manual retry in the same control slot.
  */
 function RemoteJapamAudioPlayer({ request, ...rest }: ThemedProps & { request: CachedAssetRequest }) {
   const { lang, rate, onRateChange, showSilentTempo, layout = 'row' } = rest;
   const [uri, setUri] = useState<string | null>(() => cachedFileUri(request));
   const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     if (uri) return; // already in the cache
 
@@ -108,7 +108,7 @@ function RemoteJapamAudioPlayer({ request, ...rest }: ThemedProps & { request: C
       .then((u) => { if (!cancelled) setUri(u); })
       .catch(() => { if (!cancelled) setFailed(true); });
     return () => { cancelled = true; };
-  }, [request, uri]);
+  }, [request, uri, attempt]);
 
   if (uri) {
     return <ActiveAudioPlayer source={{ uri }} {...rest} layout={layout} />;
@@ -119,6 +119,10 @@ function RemoteJapamAudioPlayer({ request, ...rest }: ThemedProps & { request: C
       rate={rate}
       layout={layout}
       onRateChange={showSilentTempo ? onRateChange : undefined}
+      onRetry={failed ? () => {
+        setFailed(false);
+        setAttempt(attempt + 1);
+      } : undefined}
       variant={failed ? 'unavailable' : 'loading'}
     />
   );
@@ -451,7 +455,7 @@ function ActiveAudioPlayer({
   );
 }
 
-function UnavailableNotice({ lang, rate = 1, onRateChange, layout = 'row', variant = 'unavailable' }: Pick<Props, 'lang' | 'rate' | 'onRateChange' | 'layout'> & { variant?: 'unavailable' | 'loading' }) {
+function UnavailableNotice({ lang, rate = 1, onRateChange, layout = 'row', onRetry, variant = 'unavailable' }: Pick<Props, 'lang' | 'rate' | 'onRateChange' | 'layout'> & { onRetry?: () => void; variant?: 'unavailable' | 'loading' }) {
   const { colors, typography } = useTheme();
   const text = variant === 'loading'
     ? pick(lang, {
@@ -473,6 +477,27 @@ function UnavailableNotice({ lang, rate = 1, onRateChange, layout = 'row', varia
       : lang === 'kn'
         ? fontFamilies.kannada
         : typography.swipeHint.fontFamily;
+  if (onRetry) {
+    const label = pick(lang, {
+      en: 'Retry audio', hi: 'ध्वनि फिर से लोड करें',
+      gu: 'ધ્વનિ ફરી લોડ કરો', kn: 'ಧ್ವನಿಯನ್ನು ಮತ್ತೆ ಲೋಡ್ ಮಾಡಿ',
+    });
+    const rail = layout === 'rail';
+    const tempo = onRateChange && <JapamTempoControl iconOnly={rail} value={rate} onChange={onRateChange} lang={lang} fontFamily={noticeFont} />;
+    return (
+      <View style={rail ? styles.rail : [styles.wrap, !tempo && styles.wrapCentered]}>
+        {rail && tempo}
+        <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onRetry}
+          hitSlop={4} style={[rail ? styles.railBtn : styles.playBtn, {
+            borderRadius: 22, borderColor: colors.cardActiveBorder, backgroundColor: colors.parchmentSoft,
+          }]}>
+          <AppIcon name="repeat" size={18} color={colors.saffronDeep} />
+          {!rail && <Text style={{ color: colors.saffronDeep, fontFamily: noticeFont }}>{label}</Text>}
+        </Pressable>
+        {!rail && tempo}
+      </View>
+    );
+  }
   if (layout === 'rail') {
     // No recording: the speedometer stays for silent Infinity; a dimmed ▶ says
     // there is nothing to play instead of the notice text.
