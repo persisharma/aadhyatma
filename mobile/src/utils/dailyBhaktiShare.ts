@@ -6,18 +6,12 @@ import { devotionalCharanRows, paginateDevotional } from './devotionalShareLayou
 import type { ShareableProse, ShareableProseScope, ShareableVerse } from './shareVerse';
 
 export const devotionalMeaningLabel = { hi: 'अर्थ', en: 'Meaning', gu: 'અર્થ', kn: 'ಅರ್ಥ' };
-/** Print-edition locators found in the canonical Hindi meanings (chapters 1–2). */
-export function dailyBhaktiMeaningHi(v: UniformVerse): string {
-  if (v.sourceId !== 'bhagavad-gita') return v.meaningHi;
-  return v.meaningHi.replace(/\(टिप्पणी प0 (?:1\.[23]|24\.1|38\.1|55)\) /g, '');
-}
-
 /** Prepare only the verse being shared; never construct the random pool on startup. */
 export function dailyBhaktiVerse(v: UniformVerse): ShareableVerse {
   return { sourceId: v.sourceId, verseIndex: v.verseIndex, stanza: v.chapter,
     sectionNameHi: v.sourceNameHi, sectionNameEn: v.sourceNameEn,
     verseLabelHi: v.labelHi ?? '', verseLabelEn: v.labelEn ?? '',
-    linesHi: v.textHi, linesEn: v.textEn, meaningHi: dailyBhaktiMeaningHi(v), meaningEn: v.meaningEn };
+    linesHi: v.textHi, linesEn: v.textEn, meaningHi: v.meaningHi, meaningEn: v.meaningEn };
 }
 
 export function dailyBhaktiShareable(v: UniformVerse): ShareableProse {
