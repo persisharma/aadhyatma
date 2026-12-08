@@ -48,6 +48,7 @@ import { useJapamControls } from '@/utils/useJapamControls';
 import LanguageToggle from '@/components/LanguageToggle';
 import Ornament from '@/components/Ornament';
 import ShareButton from '@/components/ShareButton';
+import { getJapamAlarmSoundName } from '@assets/japam-alarm-sounds';
 import { AlarmEditorSheet } from '@/screens/JapamAlarmsScreen';
 import JapaSankalpSheet from '@/components/JapaSankalpSheet';
 import JapaSankalpRow from '@/components/JapaSankalpRow';
@@ -493,26 +494,27 @@ export default function JapamCounterScreen({ navigation, route }: Props) {
 
           <View style={styles.topRightCluster}>
             <LanguageToggle compact />
-            <Pressable
-              onPress={() => setAlarmEditorOpen(true)}
-              accessibilityRole="button"
-              accessibilityLabel={
-                lang === 'hi'
-                  ? 'इस मंत्र के लिए स्मरण बनाएँ'
-                  : 'Set an alarm for this mantra'
-              }
-              hitSlop={8}
-              style={({ pressed }) => [
-                styles.alarmBtn,
-                {
-                  backgroundColor: colors.parchmentSoft,
-                  borderColor: colors.divider,
-                },
-                pressed && { opacity: 0.7 },
-              ]}
-            >
-              <Text style={[styles.alarmGlyph, { color: colors.saffronDeep }]}>⏰</Text>
-            </Pressable>
+            {getJapamAlarmSoundName(mantra.id) != null && (
+              <Pressable
+                onPress={() => setAlarmEditorOpen(true)}
+                accessibilityRole="button"
+                accessibilityLabel={pick(lang, {
+                  hi: 'इस मंत्र के लिए स्मरण बनाएँ', en: 'Set an alarm for this mantra',
+                  gu: 'આ મંત્ર માટે અલાર્મ સેટ કરો', kn: 'ಈ ಮಂತ್ರಕ್ಕೆ ಅಲಾರಂ ಹೊಂದಿಸಿ',
+                })}
+                hitSlop={8}
+                style={({ pressed }) => [
+                  styles.alarmBtn,
+                  {
+                    backgroundColor: colors.parchmentSoft,
+                    borderColor: colors.divider,
+                  },
+                  pressed && { opacity: 0.7 },
+                ]}
+              >
+                <Text style={[styles.alarmGlyph, { color: colors.saffronDeep }]}>⏰</Text>
+              </Pressable>
+            )}
             <ShareButton
               busy={shareBusy}
               onPress={() => {
