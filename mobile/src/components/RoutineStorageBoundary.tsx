@@ -8,13 +8,20 @@ import { RoutineButton } from './RoutineShell';
 
 /** Only primary-list uncertainty blocks list edits. Today also depends on completion. */
 export default function RoutineStorageBoundary({ children, needsMarks = false }: React.PropsWithChildren<{ needsMarks?: boolean }>) {
-  const { listStatus, doneStatus, celebrationStatus, retryLoad } = useRoutines();
+  const { listStatus, doneStatus, celebrationStatus, invalidRoutineList, retryLoad } = useRoutines();
   const { lang } = useGitaLanguage();
   const { colors, spacing, typography } = useTheme();
   const failed = [listStatus, doneStatus, celebrationStatus].includes('error');
   const blocked = listStatus === 'loading' || listStatus === 'error'
     || (needsMarks && (doneStatus === 'loading' || doneStatus === 'error'));
-  const message = listStatus === 'error'
+  const message = invalidRoutineList && listStatus === 'error'
+    ? pick(lang, {
+      en: 'The saved routine list has an unreadable format. Your routines are preserved. Use “Report an Error” in Settings and mention “routine list format”.',
+      hi: 'सहेजी गई साधना सूची का प्रारूप पढ़ा नहीं जा सका। आपकी साधनाएँ सुरक्षित हैं। सेटिंग्स में “त्रुटि सूचित करें” चुनें और “साधना सूची का प्रारूप” लिखें।',
+      gu: 'સાચવેલી સાધના સૂચિનું બંધારણ વાંચી શકાયું નથી. તમારી સાધનાઓ સચવાયેલી છે. સેટિંગ્સમાં “ભૂલ જણાવો” પસંદ કરીને “સાધના સૂચિનું બંધારણ” લખો.',
+      kn: 'ಉಳಿಸಿದ ಸಾಧನೆಗಳ ಪಟ್ಟಿಯ ಸ್ವರೂಪವನ್ನು ಓದಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನಿಮ್ಮ ಸಾಧನೆಗಳನ್ನು ಉಳಿಸಲಾಗಿದೆ. ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ “ದೋಷ ವರದಿ ಮಾಡಿ” ಆಯ್ಕೆ ಮಾಡಿ “ಸಾಧನೆಗಳ ಪಟ್ಟಿಯ ಸ್ವರೂಪ” ಎಂದು ತಿಳಿಸಿ.',
+    })
+    : listStatus === 'error'
     ? pick(lang, { en: 'Saved routines could not be loaded.', hi: 'सहेजी गई साधनाएँ लोड नहीं हो सकीं।', gu: 'સાચવેલી સાધનાઓ લોડ થઈ શકી નથી.', kn: 'ಉಳಿಸಿದ ಸಾಧನೆಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.' })
     : pick(lang, { en: 'Saved practice progress could not be loaded.', hi: 'साधना की सहेजी गई प्रगति लोड नहीं हो सकी।', gu: 'સાધનાની સાચવેલી પ્રગતિ લોડ થઈ શકી નથી.', kn: 'ಉಳಿಸಿದ ಸಾಧನೆಯ ಪ್ರಗತಿಯನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.' });
   return <>
