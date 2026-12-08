@@ -1,10 +1,10 @@
 import { fullContent } from '../_helpers';
-import { sankashtiReadings, sankashtiSource } from '../../monthlyKatha';
+import { sankashtiReadings, sankashtiSource, sankashtiPrintEdition } from '../../monthlyKatha';
 
 const reading = sankashtiReadings[5];
 export default fullContent({
   id: reading.id, titleHi: reading.nameHi, titleEn: reading.nameEn,
-  sourceUrls: [sankashtiSource(reading.slug)],
+  sourceUrls: [sankashtiSource(reading.slug), sankashtiPrintEdition],
   sections: [
     {
       id: 'opening', titleHi: "बिछुड़ी हुई दमयन्ती", titleEn: "Damayanti in exile",

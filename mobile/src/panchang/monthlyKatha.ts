@@ -16,3 +16,5 @@ export const sankashtiReadings = [
 
 export const sankashtiSource = (slug: string) =>
   `https://www.drikpanchang.com/vrat-katha/sankashti/${slug}/${slug}-sankashti-vrat-katha.html`;
+
+export const sankashtiPrintEdition = 'https://archive.org/details/kwsE_ganesh-chaturthi-vrat-kathaye-randhir-prakashan-haridwar';
