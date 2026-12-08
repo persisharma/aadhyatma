@@ -1,6 +1,7 @@
 import React from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
 import { Text } from 'react-native';
+import * as alarmSounds from '@assets/japam-alarm-sounds';
 import { FontScaleProvider } from '@/contexts/FontScaleContext';
 import { ThemeProvider } from '@/theme/ThemeContext';
 import {
@@ -248,48 +249,84 @@ describe('AlarmEditorSheet — every reading language', () => {
   });
 });
 
-describe('AlarmEditorSheet — alarm sound', () => {
-  const defaultTone = 'Alarm sound: default tone';
-  const mantraTone = 'Alarm sound: mantra recording';
+describe('AlarmEditorSheet — bundled alarm recordings', () => {
+  const choices = (tree: TestRenderer.ReactTestRenderer) =>
+    tree.root.findAll((n) => n.props.accessibilityRole === 'radio', { deep: false });
 
-  test.each([
-    ['Radha Naam Japa', 'radha-naam', defaultTone],
-    ['Sita Ram Naam Japa', 'sita-ram-naam', defaultTone],
-    ['Jai Jai Ram Sitaram Japa', 'jai-jai-ram-sitaram', defaultTone],
-    ['Om Namo Bhagavate Vasudevaya', 'om-namo-bhagavate-vasudevaya', defaultTone],
-    ['Gayatri Mantra', 'gayatri-mantra', mantraTone],
-  ])('selects and saves %s with its configured alarm sound', async (name, id, tone) => {
+  test('offers the three shipped recordings and saves the explicitly selected one', async () => {
     const onCreate = jest.fn();
     const tree = await renderSheet({ state: { kind: 'new' }, onCreate });
-    const spokenLabel = `${name}. ${tone}`;
-    const radio = byLabel(tree, spokenLabel);
-    await act(async () => { radio.props.onPress(); });
-    expect(byLabel(tree, spokenLabel).props.accessibilityState.selected).toBe(true);
-    expect(textContents(tree)).toContain(tone);
-    expect(textContents(tree)).not.toContain('audio soon');
+    expect(choices(tree).map((n) => n.props.accessibilityLabel)).toEqual([
+      'Om Namah Shivaya', 'Hare Krishna Mahamantra', 'Gayatri Mantra',
+    ]);
+    expect(byLabel(tree, 'Om Namah Shivaya').props.accessibilityState.checked).toBe(true);
+    expect(textContents(tree).join(' ')).not.toMatch(/audio soon|default.*tone/i);
+    await act(async () => { byLabel(tree, 'Gayatri Mantra').props.onPress(); });
+    expect(byLabel(tree, 'Gayatri Mantra').props.accessibilityState.checked).toBe(true);
     await act(async () => { byLabel(tree, 'Confirm alarm').props.onPress(); });
-    expect(onCreate).toHaveBeenCalledWith(expect.objectContaining({ mantraId: id }));
+    expect(onCreate).toHaveBeenCalledWith(expect.objectContaining({ mantraId: 'gayatri-mantra' }));
+  });
+
+  test('a recorded counter preset stays locked and saves its own ID', async () => {
+    const onCreate = jest.fn();
+    const tree = await renderSheet({ state: { kind: 'new' }, presetMantraId: 'gayatri-mantra', onCreate });
+    expect(choices(tree)).toHaveLength(0);
+    expect(textContents(tree)).toContain('Gayatri Mantra');
+    await act(async () => { byLabel(tree, 'Confirm alarm').props.onPress(); });
+    expect(onCreate).toHaveBeenCalledWith(expect.objectContaining({ mantraId: 'gayatri-mantra' }));
+  });
+
+  test('a stale unrecorded preset requires an explicit recorded choice', async () => {
+    const onCreate = jest.fn();
+    const tree = await renderSheet({ state: { kind: 'new' }, presetMantraId: 'sita-ram-naam', onCreate });
+    const confirm = () => byLabel(tree, 'Confirm alarm');
+    expect(confirm().props.disabled).toBe(true);
+    await act(async () => { confirm().props.onPress(); });
+    expect(onCreate).not.toHaveBeenCalled();
+    await act(async () => { byLabel(tree, 'Hare Krishna Mahamantra').props.onPress(); });
+    await act(async () => { confirm().props.onPress(); });
+    expect(onCreate).toHaveBeenCalledWith(expect.objectContaining({ mantraId: 'hare-krishna-mahamantra' }));
   });
 
   test.each([
-    ['en', defaultTone, mantraTone],
-    ['hi', 'अलार्म की ध्वनि: डिफ़ॉल्ट टोन', 'अलार्म की ध्वनि: मंत्र की रिकॉर्डिंग'],
-    ['gu', 'અલાર્મનો અવાજ: ડિફૉલ્ટ ટોન', 'અલાર્મનો અવાજ: મંત્રનું રેકોર્ડિંગ'],
-    ['kn', 'ಅಲಾರಂ ಧ್ವನಿ: ಡೀಫಾಲ್ಟ್ ಧ್ವನಿ', 'ಅಲಾರಂ ಧ್ವನಿ: ಮಂತ್ರದ ರೆಕಾರ್ಡಿಂಗ್'],
-  ] as const)('shows the sound on locked and saved routes in %s', async (lang, fallback, custom) => {
-    const onCreate = jest.fn();
-    const locked = await renderSheet({
-      state: { kind: 'new' }, presetMantraId: 'radha-naam', onCreate,
-    }, lang);
-    expect(textContents(locked)).toContain(fallback);
-    expect(locked.root.findAll((n) => n.props.accessibilityRole === 'radio')).toHaveLength(0);
-    await act(async () => { byLabel(locked, 'Confirm alarm').props.onPress(); });
-    expect(onCreate).toHaveBeenCalledWith(expect.objectContaining({ mantraId: 'radha-naam' }));
+    ['en', 'Default alarm tone'], ['hi', 'डिफ़ॉल्ट अलार्म ध्वनि'],
+    ['gu', 'ડિફૉલ્ટ અલાર્મ ટોન'], ['kn', 'ಡೀಫಾಲ್ಟ್ ಅಲಾರಂ ಧ್ವನಿ'],
+  ] as const)('keeps the legacy alarm until a recorded replacement is chosen in %s', async (lang, tone) => {
+    const alarm = editAlarm({ mantraId: 'radha-naam', label: 'Morning', repeatDays: [1, 3] });
+    const onSave = jest.fn();
+    const tree = await renderSheet({ state: { kind: 'edit', alarm }, onSave, onDelete: jest.fn() }, lang);
+    expect(textContents(tree).some((text) => text.endsWith(tone))).toBe(true);
+    expect(choices(tree)).toHaveLength(3);
+    expect(choices(tree).every((n) => n.props.accessibilityState.checked === false)).toBe(true);
+    expect(onSave).not.toHaveBeenCalled();
+    await act(async () => { byLabel(tree, 'Confirm alarm').props.onPress(); });
+    const patch = { mantraId: 'radha-naam', label: 'Morning', time: alarm.time, repeatDays: [1, 3], skipNextDate: null };
+    expect(onSave).toHaveBeenCalledWith(alarm.id, patch);
 
-    const saved = await renderSheet({ state: { kind: 'edit', alarm: editAlarm() } }, lang);
-    expect(textContents(saved)).toContain(custom);
-    expect(saved.root.findAll((n) => n.props.accessibilityRole === 'radio'
-      && n.props.accessibilityState?.selected
-      && n.props.accessibilityLabel?.endsWith(custom)).length).toBeGreaterThan(0);
+    await act(async () => { choices(tree)[2].props.onPress(); });
+    expect(textContents(tree).some((text) => text.endsWith(tone))).toBe(false);
+    await act(async () => { byLabel(tree, 'Confirm alarm').props.onPress(); });
+    expect(onSave).toHaveBeenLastCalledWith(alarm.id, { ...patch, mantraId: 'gayatri-mantra' });
+  });
+
+  test('an empty sound registry prevents creation and preserves saved alarms', async () => {
+    const lookup = jest.spyOn(alarmSounds, 'getJapamAlarmSoundName').mockReturnValue(null);
+    try {
+      const onCreate = jest.fn();
+      const tree = await renderSheet({ state: { kind: 'new' }, onCreate });
+      expect(choices(tree)).toHaveLength(0);
+      expect(textContents(tree)).toContain('No mantra recordings are available for alarms.');
+      expect(byLabel(tree, 'Confirm alarm').props.disabled).toBe(true);
+      await act(async () => { byLabel(tree, 'Confirm alarm').props.onPress(); });
+      expect(onCreate).not.toHaveBeenCalled();
+
+      const onSave = jest.fn();
+      const legacy = await renderSheet({ state: { kind: 'edit', alarm: editAlarm() }, onSave, onDelete: jest.fn() });
+      expect(textContents(legacy)).toContain('Delete');
+      await act(async () => { byLabel(legacy, 'Confirm alarm').props.onPress(); });
+      expect(onSave).toHaveBeenCalledWith('a1', expect.objectContaining({ mantraId: 'om-namah-shivaya' }));
+    } finally {
+      lookup.mockRestore();
+    }
   });
 });

@@ -7,9 +7,8 @@
  *   only cost on a hot path is an AsyncStorage write.
  * - **Capture-only until configured.** With no endpoint+key the queue persists
  *   on device and nothing leaves it.
- * - **2xx-only.** A batch is cleared only when the server accepts it (or gives a
- *   definitive 4xx — a malformed batch would be rejected identically forever).
- *   Offline / 5xx keeps the queue for the next flush.
+ * - Remove accepted batches and explicit payload rejections. Retain events on
+ *   transport failures and configuration errors so a later flush can deliver them.
  */
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -28,16 +27,19 @@ import {
   enqueueCapped,
   sanitizeEvent,
   MAX_BATCH,
+  MAX_QUEUE,
   type EventFields,
   type QueuedEvent,
 } from './eventsPure';
 
 const QUEUE_KEY = '@vedansh/analytics-queue';
+const CONFIG_RETRY_DELAY_MS = 5 * 60_000;
 /** Pinned default; overridable per build via EXPO_PUBLIC_EVENTS_URL. */
 const DEFAULT_EVENTS_ENDPOINT = 'https://api.incardible.in/api/mobile/events';
 
 let queue: QueuedEvent[] = [];
-let loaded = false;
+let loading: Promise<void> | null = null;
+let retryAfter = 0;
 let flushing: Promise<void> | null = null;
 
 /** jest-safe app version read (expo-constants is kept out of static graphs). */
@@ -58,16 +60,22 @@ function resolveEndpoint(): string | null {
   return null;
 }
 
-async function loadQueue(): Promise<void> {
-  if (loaded) return;
-  try {
-    const raw = await AsyncStorage.getItem(QUEUE_KEY);
-    const parsed = raw ? JSON.parse(raw) : [];
-    queue = Array.isArray(parsed) ? parsed : [];
-  } catch {
-    queue = [];
+function loadQueue(): Promise<void> {
+  // Mount emits and flushes concurrently. All callers must hydrate the same snapshot.
+  if (!loading) {
+    loading = AsyncStorage.getItem(QUEUE_KEY).then(raw => {
+      try {
+        const parsed = raw ? JSON.parse(raw) : [];
+        queue = Array.isArray(parsed) ? parsed.slice(-MAX_QUEUE) : [];
+      } catch {
+        queue = []; // Unreadable JSON cannot be replayed.
+      }
+    }, error => {
+      loading = null;
+      throw error; // Leave saved events intact and retry the read on the next call.
+    });
   }
-  loaded = true;
+  return loading;
 }
 
 async function persist(): Promise<void> {
@@ -100,7 +108,8 @@ async function postBatch(
   apiKey: string,
   body: string,
   installId: string
-): Promise<boolean> {
+): Promise<'remove' | 'retry' | 'defer'> {
+  let payloadRejected = false;
   const { outcome } = await runUploadWithRetry({
     attempt: async () => {
       const controller = new AbortController();
@@ -115,6 +124,9 @@ async function postBatch(
           body,
           signal: controller.signal,
         });
+        // 400 (invalid), 413 (too large), 422 (unprocessable) describe the body.
+        // An auth or route rejection says nothing about the events themselves.
+        payloadRejected = res.status === 400 || res.status === 413 || res.status === 422;
         return typeof res.status === 'number' ? res.status : null;
       } catch {
         return null;
@@ -125,14 +137,14 @@ async function postBatch(
     sleep: (ms: number) => new Promise((resolve) => setTimeout(resolve, ms)),
     installId,
   });
-  // 'accepted' → clear the batch; 'rejected' → drop it (a malformed batch would
-  // be rejected identically). 'retryable' → keep for the next flush.
-  return outcome === 'accepted' || outcome === 'rejected';
+  if (outcome === 'accepted' || payloadRejected) return 'remove';
+  return outcome === 'retryable' ? 'retry' : 'defer';
 }
 
 /** Flush queued events in batches. Never throws. Collapses concurrent callers. */
 export async function flushEvents(now: number = Date.now()): Promise<void> {
   if (flushing) return flushing;
+  if (now < retryAfter) return;
   flushing = (async () => {
     try {
       await loadQueue();
@@ -151,9 +163,13 @@ export async function flushEvents(now: number = Date.now()): Promise<void> {
       while (queue.length > 0) {
         const batch = queue.slice(0, MAX_BATCH);
         const body = JSON.stringify(buildBatchBody(installId, platform, appVersion, batch));
-        const done = await postBatch(endpoint, apiKey, body, installId);
-        if (!done) break; // offline / 5xx — keep the queue, try later
-        queue = queue.slice(batch.length);
+        const result = await postBatch(endpoint, apiKey, body, installId);
+        if (result === 'defer') retryAfter = now + CONFIG_RETRY_DELAY_MS;
+        if (result !== 'remove') break;
+        // Enqueues can evict the prefix during the POST. Remove by object identity
+        // so new arrivals and the next unsent batch survive that eviction.
+        const completed = new Set(batch);
+        queue = queue.filter(event => !completed.has(event));
         await persist();
       }
     } catch {
@@ -168,6 +184,7 @@ export async function flushEvents(now: number = Date.now()): Promise<void> {
 /** Test seam. */
 export function __resetAnalyticsBus(): void {
   queue = [];
-  loaded = false;
+  loading = null;
+  retryAfter = 0;
   flushing = null;
 }

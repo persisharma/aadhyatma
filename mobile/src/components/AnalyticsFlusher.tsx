@@ -29,10 +29,16 @@ export default function AnalyticsFlusher() {
   const appStateRef = useRef<AppStateStatus>(AppState.currentState);
 
   useEffect(() => {
+    // Capture the open IMMEDIATELY — these are cheap queue appends (no network).
+    // Gating them behind runWhenIdle (InteractionManager) let a busy startup, where
+    // the UI never went idle, drop app_open/app_start — the DAU signal (observed in
+    // live 1.5.8 data: screen_view/app_foreground arrived but app_open did not).
+    // Install the error handler now too so early crashes are caught. Only the
+    // network flush stays deferred so a cold start's first frames aren't charged.
+    installReliabilityHandlers();
+    void emitEvent('app_start', { params: { type: 'cold' } });
+    void emitEvent('app_open');
     const task = runWhenIdle(() => {
-      installReliabilityHandlers();
-      void emitEvent('app_start', { params: { type: 'cold' } });
-      void emitEvent('app_open');
       void flushEvents();
     });
     return () => task.cancel();

@@ -124,6 +124,16 @@ function tapSurface(tree: TestRenderer.ReactTestRenderer) {
 }
 
 describe('JapamCounter turning mala (design.md §35)', () => {
+  test.each([
+    ['gayatri-mantra', true], ['radha-naam', false], ['sita-ram-naam', false],
+    ['jai-jai-ram-sitaram', false], ['om-namo-bhagavate-vasudevaya', false],
+  ] as const)('shows the inline alarm for %s only with a bundled alarm clip', async (id, available) => {
+    const tree = await renderJapam(id, 'en');
+    expect(Boolean(byLabel(tree, 'Set an alarm for this mantra'))).toBe(available);
+    await act(async () => { tapSurface(tree).props.onPress(); });
+    expect(beadLabel(tree)).toContain('1 of 108');
+  });
+
   const choice = (tree: TestRenderer.ReactTestRenderer, style: string) => tree.root.findAll(
     (n) => n.props.testID === `japam-style-${style}` && typeof n.props.onPress === 'function'
   )[0];

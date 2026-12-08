@@ -48,18 +48,6 @@ const DEFAULT_TIME: TimeOfDay = { hour: 6, minute: 0 };
 // shirorekha ("शि व"), so hi/gu/kn labels reset both and take their script face.
 const INDIC_LABEL_RESET = { letterSpacing: 0, textTransform: 'none' } as const;
 
-function alarmSoundLabel(lang: Lang, mantraId: string): string {
-  return getJapamAlarmSoundName(mantraId)
-    ? pick(lang, {
-        hi: 'अलार्म की ध्वनि: मंत्र की रिकॉर्डिंग', en: 'Alarm sound: mantra recording',
-        gu: 'અલાર્મનો અવાજ: મંત્રનું રેકોર્ડિંગ', kn: 'ಅಲಾರಂ ಧ್ವನಿ: ಮಂತ್ರದ ರೆಕಾರ್ಡಿಂಗ್',
-      })
-    : pick(lang, {
-        hi: 'अलार्म की ध्वनि: डिफ़ॉल्ट टोन', en: 'Alarm sound: default tone',
-        gu: 'અલાર્મનો અવાજ: ડિફૉલ્ટ ટોન', kn: 'ಅಲಾರಂ ಧ್ವನಿ: ಡೀಫಾಲ್ಟ್ ಧ್ವನಿ',
-      });
-}
-
 /** "Mon, 6 Jul" — the short date used by skip-next copy. Locale-formatted
  *  with a plain fallback when Intl data is unavailable. */
 const DATE_LOCALE: Record<Lang, string> = { hi: 'hi-IN', en: 'en-IN', gu: 'gu-IN', kn: 'kn-IN' };
@@ -537,6 +525,11 @@ export function AlarmEditorSheet({
   // gu/kn get their own script face from scriptBodyFont.
   const chromeFont = latin ? typography.cardLatin.fontFamily : scriptBodyFont(lang, typography.meaning.fontFamily);
 
+  const pickerMantras = useMemo(
+    () => japamMantras.filter((m) => getJapamAlarmSoundName(m.id) != null),
+    []
+  );
+  const preset = pickerMantras.find((m) => m.id === presetMantraId);
   const initial = useMemo<{
     mantraId: string;
     time: TimeOfDay;
@@ -554,13 +547,13 @@ export function AlarmEditorSheet({
       };
     }
     return {
-      mantraId: presetMantraId ?? japamMantras[0]?.id ?? '',
+      mantraId: (presetMantraId == null ? pickerMantras[0] : preset)?.id ?? '',
       time: DEFAULT_TIME,
       label: '',
       days: [...ALL_WEEKDAYS],
       skipNextDate: undefined,
     };
-  }, [state, presetMantraId]);
+  }, [state, presetMantraId, preset, pickerMantras]);
 
   const [mantraId, setMantraId] = useState(initial.mantraId);
   const [time, setTime] = useState(initial.time);
@@ -582,13 +575,14 @@ export function AlarmEditorSheet({
   }, [state, initial]);
 
   const visible = state !== null;
-  const lockedMantra = presetMantraId != null;
-  // A stotra-paath alarm (§35.1) is not in the mantra list; edit it with its
-  // own chip leading the row so the selection stays visible.
-  const pickerMantras = useMemo(() => {
-    const own = findJapamMantra(initial.mantraId);
-    return own && !japamMantras.includes(own) ? [own, ...japamMantras] : japamMantras;
-  }, [initial.mantraId]);
+  const recorded = pickerMantras.some((m) => m.id === mantraId);
+  // An existing alarm can keep its saved mantra, even if it has no alarm clip.
+  const keepLegacy = state?.kind === 'edit' && state.alarm.mantraId === mantraId && !recorded;
+  const canConfirm = recorded || keepLegacy;
+  const legacyMantra = useMemo(
+    () => keepLegacy ? findJapamMantra(mantraId) : undefined,
+    [keepLegacy, mantraId]
+  );
   const nowMs = useNowTick(30_000, visible);
 
   const repeatDaysValue = useMemo(
@@ -638,8 +632,8 @@ export function AlarmEditorSheet({
   }, [skipCandidateTs]);
 
   const onConfirm = useCallback(() => {
-    if (!mantraId) return;
-    if (state?.kind === 'edit') {
+    if (!state || !canConfirm) return;
+    if (state.kind === 'edit') {
       onSave(state.alarm.id, {
         mantraId,
         time,
@@ -655,7 +649,7 @@ export function AlarmEditorSheet({
         ...(repeatDaysValue !== undefined ? { repeatDays: repeatDaysValue } : {}),
       });
     }
-  }, [state, mantraId, time, label, repeatDaysValue, skipNextDate, onCreate, onSave]);
+  }, [state, canConfirm, mantraId, time, label, repeatDaysValue, skipNextDate, onCreate, onSave]);
 
   const dayLetters = dayLettersFor(lang);
 
@@ -781,7 +775,7 @@ export function AlarmEditorSheet({
             </Text>
           </View>
 
-          {!lockedMantra && (
+          {!preset && pickerMantras.length > 0 && (
             <View style={styles.editorBlock}>
               <Text
                 style={[
@@ -792,11 +786,7 @@ export function AlarmEditorSheet({
               >
                 {pick(lang, { hi: 'मंत्र', en: 'Mantra', gu: 'મંત્ર', kn: 'ಮಂತ್ರ' })}
               </Text>
-              <ScrollView
-                horizontal
-                showsHorizontalScrollIndicator={false}
-                contentContainerStyle={styles.mantraChipsRow}
-              >
+              <View style={styles.mantraChipsRow}>
                 {pickerMantras.map((m) => {
                   const selected = m.id === mantraId;
                   const name = contentByLang(lang, m.nameHi, m.nameEn);
@@ -805,8 +795,8 @@ export function AlarmEditorSheet({
                       key={m.id}
                       onPress={() => setMantraId(m.id)}
                       accessibilityRole="radio"
-                      accessibilityState={{ selected }}
-                      accessibilityLabel={`${name}. ${alarmSoundLabel(lang, m.id)}`}
+                      accessibilityState={{ checked: selected }}
+                      accessibilityLabel={name}
                       style={({ pressed }) => [
                         styles.mantraChip,
                         {
@@ -835,13 +825,35 @@ export function AlarmEditorSheet({
                     </Pressable>
                   );
                 })}
-              </ScrollView>
+              </View>
             </View>
           )}
 
-          <Text style={[styles.alarmSound, { color: colors.inkMuted, fontFamily: chromeFont }]}>
-            {alarmSoundLabel(lang, mantraId)}
-          </Text>
+          {preset && (
+            <Text style={[styles.alarmSound, { color: colors.ink, fontFamily: titleFont }]}>
+              {contentByLang(lang, preset.nameHi, preset.nameEn)}
+            </Text>
+          )}
+          {keepLegacy && (
+            <Text style={[styles.alarmSound, { color: colors.inkMuted, fontFamily: chromeFont }]}>
+              {legacyMantra ? contentByLang(lang, legacyMantra.nameHi, legacyMantra.nameEn) : mantraId}
+              {' · '}
+              {pick(lang, {
+                hi: 'डिफ़ॉल्ट अलार्म ध्वनि', en: 'Default alarm tone',
+                gu: 'ડિફૉલ્ટ અલાર્મ ટોન', kn: 'ಡೀಫಾಲ್ಟ್ ಅಲಾರಂ ಧ್ವನಿ',
+              })}
+            </Text>
+          )}
+          {pickerMantras.length === 0 && !keepLegacy && (
+            <Text style={[styles.alarmSound, { color: colors.inkMuted, fontFamily: chromeFont }]}>
+              {pick(lang, {
+                hi: 'अलार्म के लिए कोई मंत्र रिकॉर्डिंग उपलब्ध नहीं है।',
+                en: 'No mantra recordings are available for alarms.',
+                gu: 'અલાર્મ માટે કોઈ મંત્રનું રેકોર્ડિંગ ઉપલબ્ધ નથી.',
+                kn: 'ಅಲಾರಂಗೆ ಯಾವುದೇ ಮಂತ್ರದ ರೆಕಾರ್ಡಿಂಗ್ ಲಭ್ಯವಿಲ್ಲ.',
+              })}
+            </Text>
+          )}
 
           <View style={styles.editorBlock}>
             <Text
@@ -950,10 +962,13 @@ export function AlarmEditorSheet({
 
           <Pressable
             onPress={onConfirm}
+            disabled={!canConfirm}
+            accessibilityState={{ disabled: !canConfirm }}
             accessibilityRole="button"
             accessibilityLabel="Confirm alarm"
             style={({ pressed }) => [
               styles.editorPrimary,
+              !canConfirm && { opacity: 0.45 },
               {
                 backgroundColor: colors.saffron,
                 borderRadius: radii.md,
@@ -1171,8 +1186,11 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     includeFontPadding: false,
   },
-  mantraChipsRow: { gap: 8, paddingVertical: 2 },
+  mantraChipsRow: { flexDirection: 'row', flexWrap: 'wrap', alignSelf: 'stretch', gap: 8 },
   mantraChip: {
+    maxWidth: '100%',
+    minHeight: 44,
+    justifyContent: 'center',
     paddingHorizontal: 12,
     paddingVertical: 8,
     borderWidth: 1,

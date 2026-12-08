@@ -15,6 +15,7 @@ import { AppState, Linking, Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   RATING_PROMPT_DEFAULTS,
+  REASK_COOLDOWN_DAYS,
   RATING_PROMPT_STORAGE_KEY,
   afterAsked,
   afterDismissed,
@@ -217,6 +218,10 @@ export function RatingPromptProvider({
 
       if (handoffRef.current) return;
       const social = stateRef.current.storeHandoffCount > 0 && stateRef.current.outcome !== 'declined';
+      const nativeAsk = Platform.OS === 'ios' && !social;
+      if (nativeAsk && (trigger === 'app-engaged' ||
+          (stateRef.current.lastAskedAt !== null &&
+           Date.now() - stateRef.current.lastAskedAt < REASK_COOLDOWN_DAYS * 86400000))) return;
       const eligible = social ? isEligibleForSocialPrompt(stateRef.current.social, true,
         trigger !== 'app-engaged', Date.now()) : isEligibleForRatingPrompt({
         trigger,
@@ -246,6 +251,24 @@ export function RatingPromptProvider({
         }))) return;
         const repeat = social || stateRef.current.campaignId !== 'initial' ||
           stateRef.current.lastAskedAt !== null || stateRef.current.respondedAt !== null;
+        if (nativeAsk) {
+          // Older binaries share the appVersion OTA runtime but lack this module.
+          // Never mount a rating sheet or infer a store hand-off from this call.
+          const { requireOptionalNativeModule } = require('expo') as typeof import('expo');
+          const review = requireOptionalNativeModule<{
+            isAvailableAsync(): Promise<boolean>;
+            requestReview(): Promise<void>;
+          }>('ExpoStoreReview');
+          persist(afterAsked(stateRef.current, Date.now(), trigger));
+          if (!review) return;
+          void review.isAvailableAsync().then((available) => {
+            if (!available || !readyRef.current || blockedRef.current || visibleRef.current ||
+                handoffRef.current || isBrandLaunchVisible() || isExploreSurfaceOpen() ||
+                isRatingInteractionActive() || AppState.currentState !== 'active') return;
+            if (claimRatingAsk(repeat)) return review.requestReview();
+          }).catch(() => undefined);
+          return;
+        }
         if (!claimRatingAsk(repeat)) return;
         const current = stateRef.current;
         persist(social ? { ...current, social: { ...current.social,
@@ -294,6 +317,14 @@ export function RatingPromptProvider({
     if (!readyRef.current || handoffRef.current) return;
     if (pendingRef.current) clearTimeout(pendingRef.current);
     pendingRef.current = null;
+    if (Platform.OS === 'ios') {
+      handoffRef.current = true;
+      void Linking.openURL(storeReviewUrl('ios'))
+        .catch(() => Linking.openURL(storeListingUrl('ios')))
+        .catch(() => undefined)
+        .finally(() => { handoffRef.current = false; });
+      return;
+    }
     kindRef.current = 'rating';
     setPromptKind('rating');
     visibleRef.current = true;

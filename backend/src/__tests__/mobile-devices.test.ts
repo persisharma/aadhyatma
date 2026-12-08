@@ -1,7 +1,11 @@
+import v1 from "../../contract/v1-payloads.json";
+
 const mockCreateMany = jest.fn();
+const mockUpsert = jest.fn();
 
 jest.mock("@/lib/prisma", () => ({
   prisma: {
+    install: { upsert: (...args: unknown[]) => mockUpsert(...args) },
     deviceRegistration: {
       createMany: (...args: unknown[]) => mockCreateMany(...args),
     },
@@ -102,6 +106,41 @@ describe("POST /api/mobile/devices", () => {
       duplicatesInRequest: 1,
       alreadyRegistered: 0,
     });
+  });
+
+  it("keeps the frozen v1 acknowledgement when the install link fails", async () => {
+    mockUpsert.mockRejectedValueOnce(new Error("synthetic link outage"));
+    const response = await POST(makeRequest(JSON.stringify(v1.devices)));
+    expect(mockUpsert).toHaveBeenCalledTimes(1);
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({
+      ok: true, submitted: 1, accepted: 1, created: 0, duplicatesInRequest: 0, alreadyRegistered: 1,
+    });
+  });
+
+  it("returns a retryable status only for an explicitly required link that failed", async () => {
+    mockUpsert.mockRejectedValueOnce(new Error("synthetic link outage"));
+    const request = makeRequest(JSON.stringify(v1.devices));
+    request.headers.set("x-vedansh-install-link", "required");
+    expect((await POST(request)).status).toBe(503);
+    expect(mockCreateMany).toHaveBeenCalledTimes(1);
+    expect(mockUpsert).toHaveBeenCalledTimes(1);
+  });
+
+  it("requires a usable installId and a registered token for the opted-in link", async () => {
+    for (const overrides of [
+      { installId: "" },
+      { installId: "a".repeat(256) },
+      { installId: "a\nb" },
+      { pushToken: undefined },
+      { pushToken: "unregistered" },
+    ]) {
+      const request = makeRequest(JSON.stringify({ ...v1.devices, ...overrides }));
+      request.headers.set("x-vedansh-install-link", "required");
+      expect((await POST(request)).status).toBe(400);
+    }
+    expect(mockCreateMany).not.toHaveBeenCalled();
+    expect(mockUpsert).not.toHaveBeenCalled();
   });
 
   it("is idempotent when IDs already exist", async () => {
