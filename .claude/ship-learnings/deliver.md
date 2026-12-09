@@ -16,3 +16,10 @@ Learnings are auto-captured after each /ship run. Read before starting the phase
 **Example:** Shipped the NEW-chip on `sanskar-kids-habits-prd`, whose Sanskar work was already squash-merged to main as #83. `git diff origin/main HEAD` was EMPTY (the branch tree already matches main), yet `git diff origin/main...HEAD` (what a GitHub PR shows = merge-base diff) listed 43 already-merged Sanskar files. A PR from this branch would redundantly display the whole Sanskar diff alongside the new feature.
 **Resolution pattern:** Before creating a PR, compare `git diff origin/main HEAD --stat` (tip-to-tip) with `git diff origin/main...HEAD --stat` (merge-base). If they differ, the branch has squash-merged history → branch fresh off `origin/main` and cherry-pick the feature commit (or rebase onto origin/main) so the PR shows only the new diff. Confirm branch strategy with the user before pushing — it's outward-facing.
 
+
+### Keep /ship process artifacts out of the code PR
+
+**Seen:** 1x — 2026-12-09
+**Category:** git-hygiene
+**Example:** Batch B. Staged only the 6 context files + 2 test files; left .claude/ship-learnings/* and .claude/PRPs/* unstaged so the PR is a clean 8-file bug-fix.
+**Resolution pattern:** `git add` the explicit code/test paths, never `git add -A`, during a /ship deliver.

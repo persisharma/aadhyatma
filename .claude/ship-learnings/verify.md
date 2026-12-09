@@ -128,3 +128,10 @@ Learnings are auto-captured after each /ship run. Read before starting the phase
 **Example:** 5A for this Expo app = typecheck (tsc --noEmit, clean) + expo lint (0 errors; 577 pre-existing repo-wide warnings, none in the changed files). Confirmed changed-file cleanliness by grepping lint output for the changed paths.
 **Resolution pattern:** Treat 5A as types+lint green with zero NEW warnings in the diff; native behaviour is a separate phase.
 
+
+### For RN logic changes, tsc + lint + full jest suite is the verify bar; native-sim can't exercise a storage-read-failure path
+
+**Seen:** 1x — 2026-12-09
+**Category:** verify-scope
+**Example:** The storage read-failure guard only changes behavior when AsyncStorage.getItem REJECTS — not reproducible on a simulator without instrumenting native storage. Happy-path is byte-identical and covered by 315 context tests. tsc 0, eslint 0.
+**Resolution pattern:** Verify un-sim-triggerable failure paths with unit tests that mock the rejection; record the native-sim run as pending rather than claiming it.
