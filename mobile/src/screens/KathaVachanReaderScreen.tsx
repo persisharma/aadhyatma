@@ -141,7 +141,7 @@ function ChapterReader({ chapter, initialIndex, navigation }: {
             reading={reading && { label: reading.label, open: () => {
               autoSlide.stop();
               if (readAloud.isSpeaking || readAloud.isPaused) readAloud.stop();
-              navigation.push(...reading.destination);
+              navigation.navigate(...reading.destination);
             } }}>
             {storyIndex === 0 && previous && <Pressable accessibilityRole="button" style={{ minHeight: 48, justifyContent: 'center' }}
               onPress={() => navigation.replace('KathaVachanReader', { chapter: previous.chapter, initialIndex: previous.verseCount - 1 })}>

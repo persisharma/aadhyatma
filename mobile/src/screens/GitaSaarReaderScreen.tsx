@@ -505,7 +505,7 @@ export default function GitaSaarReaderScreen({ navigation, route }: Props) {
                       if (!target) return;
                       autoSlide.stop();
                       readAloud.stop();
-                      navigation.push('BhagavatamReader', target);
+                      navigation.navigate('BhagavatamReader', target);
                     }}
                     topActions={
                       <>

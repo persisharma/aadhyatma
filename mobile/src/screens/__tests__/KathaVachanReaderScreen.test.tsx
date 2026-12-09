@@ -57,7 +57,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { HomeStackParamList } from '@/navigation/types';
 
 type Props = NativeStackScreenProps<HomeStackParamList, 'KathaVachanReader'>;
-const navigation = { goBack: jest.fn(), replace: jest.fn(), push: jest.fn() } as unknown as Props['navigation'];
+const navigation = { goBack: jest.fn(), replace: jest.fn(), navigate: jest.fn() } as unknown as Props['navigation'];
 const group = getKathaChapter(4);
 const route: Props['route'] = { key: 'reader', name: 'KathaVachanReader', params: { chapter: 4, initialIndex: 99 } };
 let bookmarks: ReturnType<typeof useBookmarks>;
@@ -93,7 +93,7 @@ test.each(cases)('opens and bookmarks the saved Hindi story at compact width und
   expect(texts).toContain(group.stories[index].reference);
   const reading = tree.root.findAll(node => node.props.testID === 'katha-reading-katha-15' && !!node.props.onPress)[0];
   act(() => reading.props.onPress());
-  expect(navigation.push).toHaveBeenLastCalledWith('BhagavatamReader', { chapter: 6, initialIndex: 2 });
+  expect(navigation.navigate).toHaveBeenLastCalledWith('BhagavatamReader', { chapter: 6, initialIndex: 2 });
   act(() => tree.root.findByType(BookmarkButton).props.onToggle());
   expect(bookmarks.bookmarks[0]).toMatchObject({ sourceId: KATHA_VACHAN, chapter: 4, verseIndex: index });
   act(() => tree.root.findByType(BookmarkButton).props.onToggle());

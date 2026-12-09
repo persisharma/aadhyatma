@@ -29,7 +29,7 @@ appId: com.prashantsharma.vedansh
 - extendedWaitUntil:
     visible: { text: '(?s)Verse 6\.35\..*' }
     timeout: 20000
-- tapOn: Back to chapters
+- tapOn: { text: Back to chapters, retryTapIfNoChange: true }
 - assertVisible: '2 / 3'
 - tapOn: Back
 - tapOn: { id: 'katha-chapter-1' }
