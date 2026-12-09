@@ -307,8 +307,8 @@ export const library: readonly LibraryEntry[] = [
   })),
   {
     id: 'ramcharitmanas',
-    nameHi: 'रामचरितमानस मंगलाचरण',
-    nameEn: 'Ramcharitmanas Mangalacharan',
+    nameHi: 'रामचरितमानस',
+    nameEn: 'Ramcharitmanas',
     sub: `${ramcharitmanasTotal} पद · अर्थ सहित`,
     subEn: `${ramcharitmanasTotal} verses · with meaning`,
     thumb: 'रा',
