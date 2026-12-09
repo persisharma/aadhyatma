@@ -9,12 +9,16 @@ import TextField from '@/components/TextField';
 import FeatureIcon from '@/components/FeatureIcon';
 import CategoryCard from '@/components/CategoryCard';
 import CategoryIcon, { type CategoryIconKey } from '@/components/CategoryIcon';
-import ListingCard from '@/components/ListingCard';
+import { vratKathaThumbnail } from '@assets/library-thumbnails';
+import LibraryThumbnail from '@/components/LibraryThumbnail';
+import LibraryCard from '@/components/LibraryCard';
+import ListingCard, { ListingSectionHeader } from '@/components/ListingCard';
+import { useLibraryEntryNavigation } from '@/components/useLibraryEntryNavigation';
 import TodayRecommendationsRow from '@/components/TodayRecommendationsRow';
 import DeityDayLinks from '@/components/DeityDayLinks';
 import { readingLinks } from '@/data/readingLinks';
 import { categories } from '@/data/categories';
-import { library, type ContentCategory } from '@/data/texts';
+import { library, type ContentCategory, type LibraryEntry } from '@/data/texts';
 import { getKathaLibrary } from '@/panchang/vratCatalog';
 import { BHOG_CONTENT, isBhogEntryExposed } from '@/panchang/bhogContent';
 import { getDaanKathas } from '@/data/daan';
@@ -42,7 +46,8 @@ type Shelf = {
   open: () => void;
   category?: ContentCategory;
 };
-type Row = Pick<Shelf, 'hi' | 'en' | 'open'>;
+type Row = Pick<Shelf, 'hi' | 'en' | 'open'> & { book?: LibraryEntry };
+const granths = library.filter(entry => entry.category === 'granth' && !entry.hidden);
 const fold = (s: string) =>
   s
     .normalize('NFC')
@@ -55,6 +60,7 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
   const { lang } = useGitaLanguage();
   const { colors, spacing } = useTheme();
   const { hasNewInCategory, markSeen } = useNewContent();
+  const { openEntry, resumeSheet } = useLibraryEntryNavigation(navigation);
   const { width, fontScale } = useWindowDimensions();
   const [query, setQuery] = useState('');
   const [detail, setDetail] = useState<'bhog' | 'giving'>();
@@ -159,7 +165,7 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
   const term = fold(query.trim());
   const searchRows = (): Row[] =>
     [
-      books,
+      ...(features ? [books] : []),
       kathas,
       ...recite,
       ...learning,
@@ -171,7 +177,12 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
         .map((e) => ({
           hi: e.nameHi,
           en: e.nameEn,
+          book: e.category === 'granth' ? e : undefined,
           open: () => {
+            if (e.category === 'granth') {
+              openEntry(e);
+              return;
+            }
             markSeen(e.id);
             navigateToEntryStart(navigation, e);
           },
@@ -204,6 +215,14 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
       ...bhog,
       ...giving,
     ].filter((r) => fold([r.hi, r.en, label(r.hi, r.en)].join(' ')).includes(term));
+  const bookCard = (entry: LibraryEntry, onPress: () => void) => (
+    <LibraryCard
+      key={entry.id}
+      testID={`library-granth-${entry.id}`}
+      entry={entry}
+      onPress={entry.status === 'active' ? onPress : undefined}
+    />
+  );
   const group = (hi: string, en: string, items: Shelf[], covers = false) => {
     const columns = covers || fontScale > 1.2 ? 2 : 3;
     const w = Math.floor((width - 2 * spacing.lg - (columns - 1) * 10) / columns);
@@ -279,7 +298,7 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
           )}
           {rows ? (
             <>
-              {rows.map((r, i) => (
+              {rows.map((r, i) => r.book ? bookCard(r.book, r.open) : (
                 <ListingCard
                   thumbnail={<CategoryIcon iconKey="granth" />}
                   meta={null}
@@ -302,7 +321,24 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
           ) : (
             <>
               {features && group('सभी सुविधाएँ', 'All features', tools)}
-              {group('ग्रन्थ और कथा', 'Books and kathas', [books, kathas], true)}
+              {features ? group('ग्रन्थ और कथा', 'Books and kathas', [books, kathas], true) : (
+                <>
+                  <View style={[styles.group, { gap: spacing.md }]}>
+                    <ListingSectionHeader>{label('ग्रन्थ', 'Sacred Books')}</ListingSectionHeader>
+                    {granths.map(entry => bookCard(entry, () => openEntry(entry)))}
+                  </View>
+                  <View style={styles.group}>
+                    <ListingCard
+                      testID="library-vrat-kathas"
+                      title={label(kathas.hi, kathas.en)}
+                      meta={null}
+                      wrapTitle
+                      thumbnail={<LibraryThumbnail source={vratKathaThumbnail} />}
+                      onPress={kathas.open}
+                    />
+                  </View>
+                </>
+              )}
               {group('नित्य पाठ', 'Daily recitation', recite)}
               {group('कथाएँ और परिचय', 'Stories and learning', learning)}
               {group('विधि और परंपरा', 'Rituals and traditions', rituals)}
@@ -316,6 +352,7 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
           )}
         </ScrollView>
       </SafeAreaView>
+      {resumeSheet}
     </View>
   );
 }

@@ -43,6 +43,7 @@ type ReadingActions = Pick<PressableProps, 'onLongPress' | 'accessibilityActions
 type Props = ReadingActions & {
   testID?: string;
   title: string;
+  wrapTitle?: boolean;
   eyebrow?: string;
   description?: string;
   meta: React.ReactNode;
@@ -62,7 +63,7 @@ type Props = ReadingActions & {
   accessibilityLabel?: string;
 };
 
-export default function ListingCard({ testID, title, eyebrow, description, meta, progress, thumbnail, onPress, accessibilityLabel, accessibilityValue, footer, onLongPress, accessibilityActions, onAccessibilityAction, secondary, variant = 'standard', language, action, showChevron = true, actionCount = 1 }: Props) {
+export default function ListingCard({ testID, title, wrapTitle, eyebrow, description, meta, progress, thumbnail, onPress, accessibilityLabel, accessibilityValue, footer, onLongPress, accessibilityActions, onAccessibilityAction, secondary, variant = 'standard', language, action, showChevron = true, actionCount = 1 }: Props) {
   const { colors, radii, typography } = useTheme();
   const { lang: readingLang } = useGitaLanguage();
   const lang = language ?? readingLang;
@@ -93,7 +94,7 @@ export default function ListingCard({ testID, title, eyebrow, description, meta,
       <View style={[styles.body, upcoming && styles.upcomingBody]}>
         {eyebrow ? <Text style={[eyebrowStyle, { color: colors.saffronDeep }]}>{eyebrow}</Text> : null}
         <Text
-          numberOfLines={special ? undefined : 2}
+          numberOfLines={special || wrapTitle ? undefined : 2}
           style={{ color: special ? colors.catalogAccent : colors.ink, fontFamily: titleFontByLang(lang), fontStyle: latin ? 'italic' : 'normal', ...titleSize, ...(special ? (upcoming ? { fontSize: 15, lineHeight: 25 } : typography.listingTitle) : {}) }}
         >
           {title}

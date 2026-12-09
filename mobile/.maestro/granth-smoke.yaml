@@ -12,19 +12,9 @@ appId: com.prashantsharma.vedansh
 ---
 - runFlow: _launch.yaml
 
-# Verify Granth tile and open it
-- assertVisible: "Sacred Books.*Tap to open."
-- tapOn: "Sacred Books.*Tap to open."
-- waitForAnimationToEnd
-- extendedWaitUntil:
-    visible: "Bhagavad Gītā\\..*Tap to open\\."
-    timeout: 15000
-- scrollUntilVisible:
-    element:
-      text: "Śrīmad Bhāgavatam\\..*Tap to open\\."
-    direction: DOWN
-    timeout: 15000
-- tapOn: "Śrīmad Bhāgavatam\\..*Tap to open\\."
+# The Pustakalay landing page lists Granths directly.
+- runFlow: _open-reading-library.yaml
+- tapOn: { id: library-granth-srimad-bhagavatam }
 - tapOn:
     text: "Start over from the beginning"
     optional: true

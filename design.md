@@ -5122,3 +5122,20 @@ only the chrome (header, counter, chapter titles, buttons) follows the interface
 `mobile/src/screens/KathaVachanChaptersScreen.tsx`, `mobile/src/screens/KathaVachanReaderScreen.tsx`,
 `mobile/src/components/KathaVachanPage.tsx`, `mobile/src/utils/formatLocation.ts`,
 `mobile/src/data/searchIndex.ts`. Content contract: RULEBOOK §7 (Katha Vachan paragraph).
+
+## 96. Pustakalay Granth listing
+
+Home's Pustakalay tile opens `ReadingLibrary`, with search followed by the Granth shelf.
+The shelf renders the library's visible Granth entries in catalogue order using `LibraryCard`.
+The same book rows appear in Pustakalay search. A fresh book opens its reader or chapter index
+by source ID. A saved position beyond the first page opens the shared resume sheet, including
+the existing chapter navigation and reset actions. Back returns to the same shelf or search.
+The Vrat and festival katha doorway follows the books. The All Features route continues to
+offer its category launchers.
+
+Granths have individual painted thumbnails. Katha Vachan chapters and the Bhagavat Saptah
+entry and day rows use the same artwork library through `LibraryThumbnail`. Saptah's continue
+card uses the saved day's image. These chapter and day labels wrap within the standard §82
+card. The static crop registry and its source/export provenance live under
+`mobile/assets/library-thumbnails/`. These small crops ship in the app for immediate offline
+display. Reader artwork continues through its own asset manifest.
