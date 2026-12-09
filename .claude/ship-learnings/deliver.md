@@ -23,3 +23,9 @@ Learnings are auto-captured after each /ship run. Read before starting the phase
 **Category:** git-hygiene
 **Example:** Batch B. Staged only the 6 context files + 2 test files; left .claude/ship-learnings/* and .claude/PRPs/* unstaged so the PR is a clean 8-file bug-fix.
 **Resolution pattern:** `git add` the explicit code/test paths, never `git add -A`, during a /ship deliver.
+### JS-only onboarding change ships as an OTA-safe commit — no version bump, no native build
+
+**Seen:** 1x — 2026-12-09
+**Category:** config
+**Example:** PR-B touched only TS/copy/tests/docs — no native modules. Committed without bumping app.json/APP_TOUR_VERSION (the version-sync test stays green) and without an EAS build (sim-only verification, per the EAS-quota memory). The PR description states "JS-only, OTA-compatible" so the reviewer knows it can ship over OTA on 1.5.8.
+**Resolution pattern:** For a JS-only change, say so explicitly in the commit/PR and leave versions untouched; reserve version bumps + builds for native changes.

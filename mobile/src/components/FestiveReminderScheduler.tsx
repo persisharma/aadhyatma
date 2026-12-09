@@ -42,8 +42,9 @@ function startOfLocalDay(d: Date): Date {
  * Permission is shared with the daily-verse scheduler — we only schedule when it
  * is already granted, and never prompt from here.
  *
- * Use the calculation city of the armed Vrat plan. An unresolved new
- * scope supplies no dates until exact cached observances are available.
+ * Use the calculation city of the armed Vrat plan. Until `<VratReminderScheduler>`
+ * publishes that scope (cold start, city or calendar switch) this does nothing:
+ * arming without a city would plan zero dates and cancel the queued family.
  */
 export default function FestiveReminderScheduler() {
   const { prefs, permissionStatus, isLoading } = useNotificationPreferences();
@@ -75,6 +76,9 @@ export default function FestiveReminderScheduler() {
         cancelled = true;
       };
     }
+    // Neither arm nor cancel: keep what the previous session queued.
+    if (!scope) return undefined;
+    const { city } = scope;
 
     const task = runWhenIdle(() => {
       if (cancelled) return;
@@ -92,7 +96,7 @@ export default function FestiveReminderScheduler() {
           entry.ruleId,
           today,
           OCCURRENCES_PER_RULE,
-          calendarSystem, scope?.city ?? null
+          calendarSystem, city
         ).map((o) => o.date);
         if (occurrences.length === 0) continue;
         inputs.push({
@@ -107,7 +111,7 @@ export default function FestiveReminderScheduler() {
       if (cancelled) return;
       // A followed vrat with a day-of notice already announces that festival; skip
       // the festive duplicate for the dates the vrat plan actually holds.
-      const followed = followedVratReminderInputs(follows, reminderDefault, today, calendarSystem, scope?.city ?? null);
+      const followed = followedVratReminderInputs(follows, reminderDefault, today, calendarSystem, city);
       const covered = new Set(followed.flatMap(v => v.nextDate && v.pref.dayOf ? [`${v.ruleId}:${toDateKey(v.nextDate)}`] : []));
       festiveTail = festiveTail.then(async () => {
         if (!cancelled) await scheduleFestiveReminders(inputs, now, lang, covered, scope);

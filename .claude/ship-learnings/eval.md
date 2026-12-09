@@ -58,3 +58,9 @@ Learnings are auto-captured after each /ship run. Read before starting the phase
 **Category:** eval
 **Example:** Criteria: (a) read-rejection → no clobber [12 guard tests], (b) empty load still writes [positive controls], (c) no unhandled rejection [UserActivity test], (d) full suite green [npm test exit 0]. All satisfied.
 **Resolution pattern:** Every "must block X" criterion needs a paired "must still allow Y" eval so the fix isn't over-broad.
+### PR-B first-run opt-in: all acceptance criteria met; one criterion dropped by owner mid-plan
+
+**Seen:** 1x — 2026-12-09
+**Category:** scope
+**Example:** The ship-plan PR-B listed 5 changes incl. "reduce launch promo frequency". The owner decided mid-plan ("dont supress") to leave the launch promo untouched, so that criterion was dropped — not failed. Final scope: tour trim 25->7, opt-in gate, reminder reason copy. All remaining criteria verified (tests + native sim). Recording the drop explicitly so a future reader doesn't read it as an incomplete deliverable.
+**Resolution pattern:** When an owner removes a planned item, mark it "dropped per owner" in the eval table rather than silently omitting it — the plan still lists it, and the gap would otherwise look like a miss.

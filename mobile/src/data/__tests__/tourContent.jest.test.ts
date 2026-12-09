@@ -99,13 +99,30 @@ describe('tourSteps content contract', () => {
     });
   });
 
-  test('the walkthrough ends on the Language and Reading Size rows', () => {
-    // The post-tour setup sheet (§47) asks the user to pick exactly these two,
-    // so the last two steps must be the ones that show where they live.
-    const tail = tourSteps.slice(-2).map((s) => s.id);
-    expect(tail).toEqual(['language-row', 'reading-size-row']);
-    expect(tourSteps.at(-2)?.targetId).toBe('languageRow');
-    expect(tourSteps.at(-1)?.targetId).toBe('readingSizeRow');
+  test('is exactly the 7 opt-in core steps, in order (PR-B)', () => {
+    // PR-B (first-run): the 26-step forced tour was trimmed to 7 core steps,
+    // one per core job + the two that pay off the permission asks. See
+    // memory prd-b-firstrun-decisions and design.md §47.
+    expect(tourSteps.map((s) => s.id)).toEqual([
+      'tab-bhakti',
+      'tab-panchang',
+      'tab-vrat',
+      'vrat-follow',
+      'japa',
+      'settings',
+      'routine',
+    ]);
+  });
+
+  test('the 18 removed steps are gone (no Settings-row re-teach, no deep screens)', () => {
+    const ids = new Set(tourSteps.map((s) => s.id));
+    [
+      'tab-home', 'tab-bhajan', 'categories', 'japa-inside', 'theerth',
+      'theerth-inside', 'bhakti-verse', 'bhakti-share', 'panchang-muhurat',
+      'panchang-segment', 'vrat-list', 'my-vrat', 'bhajan-library',
+      'reminder-toggle', 'reminder-times', 'japam-alarm', 'language-row',
+      'reading-size-row',
+    ].forEach((removed) => expect(ids.has(removed)).toBe(false));
   });
 
   test('tab rings follow the five visible slots; settings steps use element targets', () => {
