@@ -6,38 +6,34 @@
 #     for a mantra; on clean state the सीता राम default), with the listing pushed
 #     underneath so Back from the counter lands on the listing, then Home.
 #
-# Selectors use stable English a11y ids/labels (the chevron label is Devanagari,
-# so it is selected by id). japam-counter-mala is the default counter surface.
+# Selectors use stable English a11y ids where possible (the chevron label is
+# Devanagari, so it is selected by id). japam-counter-mala is the default counter
+# surface. The counter disables the iOS edge-swipe, so its header Back is tapped
+# by its a11y label "वापस" (read from the tree, not rendered Devanagari). Each
+# part re-launches (clean state) rather than relying on a swipe-back.
 appId: com.prashantsharma.vedansh
 ---
+# Part 1 — the chevron resumes the counter; the counter's Back lands on the listing.
 - runFlow: _launch.yaml
-
-# Bring the banner on screen.
 - scrollUntilVisible:
     element: { id: home-japa-choose }
     direction: DOWN
     centerElement: true
-
-# 1) The body opens the Japmala listing.
-- tapOn: { id: home-japa-choose }
-- extendedWaitUntil:
-    visible: "Gayatri Mantra\\..*Tap to open\\."
-    timeout: 15000
-- back
-- waitForAnimationToEnd
-- assertVisible: { id: home-japa-resume }
-
-# 2) The chevron resumes the last visited jap (the counter).
 - tapOn: { id: home-japa-resume }
 - extendedWaitUntil:
     visible: { id: japam-counter-mala }
     timeout: 15000
-
-# 3) Back from the counter lands on the Japmala listing (not Home)...
-- back
+- tapOn: { text: "वापस" }
 - waitForAnimationToEnd
 - assertVisible: "Gayatri Mantra\\..*Tap to open\\."
-# ...and Back again returns Home.
-- back
-- waitForAnimationToEnd
-- assertVisible: { id: home-japa-choose }
+
+# Part 2 — the body opens the listing directly (fresh launch to reset the stack).
+- runFlow: _launch.yaml
+- scrollUntilVisible:
+    element: { id: home-japa-choose }
+    direction: DOWN
+    centerElement: true
+- tapOn: { id: home-japa-choose }
+- extendedWaitUntil:
+    visible: "Gayatri Mantra\\..*Tap to open\\."
+    timeout: 15000
