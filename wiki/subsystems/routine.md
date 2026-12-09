@@ -2,7 +2,7 @@
 title: Daily Routine (Nitya Sadhana)
 type: subsystem
 sources: [mobile/src/data/routine/types.ts, mobile/src/data/routine/units.ts, mobile/src/data/routine/useRoutineToday.ts, mobile/src/data/routine/vaar.ts, mobile/src/data/sadhana/progress.ts, mobile/src/data/sadhana/useSadhanaToday.ts, mobile/src/contexts/RoutineContext.tsx, mobile/src/contexts/RoutineSheetProvider.tsx, mobile/src/components/RoutineBanner.tsx, mobile/src/components/SankalpTodayCard.tsx, mobile/src/components/routineBannerView.ts, mobile/src/components/AddToRoutineButton.tsx, mobile/src/components/RoutineCelebration.tsx, mobile/src/components/RoutineReminderScheduler.tsx, mobile/src/notifications/routineReminderPure.ts, mobile/src/notifications/routineScheduler.ts, mobile/src/screens/RoutineDetailScreen.tsx, docs/roadmap/prds/07-daily-routine-sadhana.md, docs/roadmap/prds/07-routine-reminders-phase3.md, docs/roadmap/prds/11-sadhana-programs.md]
-last_verified_date: 2026-10-23
+last_verified_date: 2026-12-09
 confidence: high
 status: current
 ---
@@ -109,6 +109,7 @@ and a संकल्प Home DISCOVER spotlight card — pinned by `screens/__t
 ## Gotchas
 
 - The saved list, manual marks and celebration signature hydrate independently. If storage returns malformed marks or a malformed signature, that daily record is empty in memory. Reading it alone never rewrites it. An already-completed set on launch does not replay the celebration solely because its record was malformed. Storage I/O failures keep writes to the affected record blocked until Retry succeeds.
+- A failed **write** is not silent: the newest write of the list or today's marks decides `saveFailed` (every write stores the whole record, so a later success clears an earlier failure). The edit stays in memory, the storage boundary shows "Your latest routine change could not be saved" above still-editable content, and Retry re-writes the latest value. A failed celebration write is retried but shows no warning — it can only replay one celebration. Detail and Add Content wrap their content in the boundary so the warning appears where the edit happened. Pinned by `RoutineStorageRecovery.test.tsx` + `RoutineSaveFailureSurfaces.test.tsx`.
 - With permission granted, reminders wait for the saved list. While completion is unknown, only disabled/deleted routine slots are pruned. When marks, reading progress and activity are ready, the scheduler refills the window and suppresses today's slot for completed routines. The celebration record does not control reminder scheduling.
 - An unreadable saved list stays protected. The boundary identifies the format problem and directs the user to Settings → Report an Error. Retry re-reads the original bytes. There is no in-app repair or reset for a permanently damaged list. The report needs only the problem category and includes no automatic copy of the stored data.
 

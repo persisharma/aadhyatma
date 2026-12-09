@@ -1663,5 +1663,9 @@ Audited all ten Granth for the Sundarkand defect (number in the pill and again a
 
 The reader wiki records the fixed Hindi speech target, global Katha labels, chapter boundary controls and incremental story search.
 
+## [2026-12-09] ingest | Routine save failures
+
+The routine wiki records that a failed list or marks write now raises a Retry warning on every routine surface instead of being swallowed.
+
 ## [2026-12-09] ingest | Japam and Daan storage guard
 Japam counts/vows and the Daan register no longer hydrate a failed or undecodable read as empty (the next bead or `addEntry` overwrote the saved data). Both contexts expose `storageStatus`/`storageUnreadable`/`retryLoad`, block writes until a read succeeds and keep undecodable bytes; the counter and the Daan ledger/entry screens show the new shared `StorageReadNotice`. Same policy as the routine list. Updated subsystems/japam.md, daan-punya.md, design.md §35.2/§35.3/§73/§73.1, RULEBOOK §6. Follow-ups: same pattern in Pitru, Sadhana, Vrat follow, Muhurat follow, UserActivity contexts and Japam recitations.
