@@ -12,6 +12,7 @@ import CategoryIcon, { type CategoryIconKey } from '@/components/CategoryIcon';
 import { granthThumbnails, vratKathaThumbnail } from '@assets/library-thumbnails';
 import LibraryThumbnail from '@/components/LibraryThumbnail';
 import LibraryCard from '@/components/LibraryCard';
+import ListCard, { CardSingleTitle, CardThumb } from '@/components/ListCard';
 import ListingCard from '@/components/ListingCard';
 import { useLibraryEntryNavigation } from '@/components/useLibraryEntryNavigation';
 import TodayRecommendationsRow from '@/components/TodayRecommendationsRow';
@@ -254,14 +255,14 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
     const columns = covers || fontScale > 1.2 ? 2 : 3;
     const w = Math.floor((width - 2 * spacing.lg - (columns - 1) * 10) / columns);
     return (
-      <View style={styles.group}>
+      <View style={[styles.group, squareTiles && { marginTop: spacing.md, gap: spacing.sm }]}>
         <Text
           accessibilityRole="header"
           style={{ fontFamily: titleFontByLang(lang), fontSize: 16, color: colors.inkSoft }}
         >
           {label(hi, en)}
         </Text>
-        <View style={styles.grid}>
+        <View style={[styles.grid, squareTiles && { rowGap: spacing.sm }]}>
           {items.map((item) => (
             <View key={item.testID ?? item.en} style={{ width: w }}>
               <CategoryCard
@@ -270,7 +271,8 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
                 status={item.status ?? 'active'}
                 nameHi={item.hi}
                 nameEn={item.en}
-                launcherLabelLines={2}
+                launcherLabelLines={squareTiles && fontScale > 1.2 ? 0 : 2}
+                reserveLauncherLabelSpace={squareTiles}
                 launcherHeight={squareTiles ? w : undefined}
                 hasNew={item.hasNew ?? (!!item.category && hasNewInCategory(item.category))}
                 onPress={item.open}
@@ -356,15 +358,14 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
                 <>
                   {group('ग्रन्थ', 'Sacred Books', granths.map(granthTile), { squareTiles: true })}
                   <View style={styles.group}>
-                    <ListingCard
+                    <ListCard
                       testID="library-vrat-kathas"
-                      title={label(kathas.hi, kathas.en)}
-                      meta={null}
-                      wrapTitle
-                      fullHeightThumbnail
-                      thumbnail={<LibraryThumbnail source={vratKathaThumbnail} />}
+                      style={styles.shortcut}
+                      leading={<CardThumb><LibraryThumbnail source={vratKathaThumbnail} borderRadius={radii.md} /></CardThumb>}
                       onPress={kathas.open}
-                    />
+                    >
+                      <CardSingleTitle titleHi={kathas.hi} titleEn={kathas.en} />
+                    </ListCard>
                   </View>
                 </>
               )}
@@ -387,6 +388,7 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
 }
 const styles = StyleSheet.create({
   root: { flex: 1 },
+  shortcut: { marginBottom: 0 },
   group: { marginTop: 20, gap: 10 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
 });

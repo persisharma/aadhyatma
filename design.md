@@ -4411,6 +4411,7 @@ The approved final set matches the saved Style 3 template and is recorded in `do
 - Description (optional): one line, `inkSoft`, `listingBody` 12/20 (English `listingBodyLatin` 13/18), script body face. Copy is at most 32 characters per language and is written to fit a 360 dp phone's ~148 pt column; it is never left to truncation.
 - Meta: the unit count only (`4 पृष्ठ` / `4 pages`), `inkMuted`, body size.
 - Progress (optional): 3 pt track in `saffronTint` with a `saffron` fill, only where the section tracks reading progress (Garud Puran today); exposed as `accessibilityValue`.
+- Full-height artwork (§96): the same 92 pt thumb meets the left, top and bottom card edges. The row reserves the shared two-line title baseline and grows for scaled native text. Progress fits inside the text inset, so saving a position adds no height.
 - Chevron `›` 26 `saffron`.
 - Accessibility: `button`, label `"<eyebrow>. <title>. <meta>. Tap to open."` by default (Maestro selects on this shape); a caller may pass its own (the Durga shelf keeps the form name).
 
@@ -5121,13 +5122,13 @@ The reminder step uses the reminder settings time stepper. Its verse preview ref
 ## 95. Katha Vachan — sourced Hindi kathas (December 2026)
 
 **Purpose.** A Granth collection of 93 kathas narrated in Hindi, each with its scripture/passage
-reference. The manuscript and the read-aloud voice stay Hindi in every interface language (hi/en/gu/kn);
-only the chrome (header, counter, chapter titles, buttons) follows the interface language.
+reference. The manuscript and the read-aloud voice stay Hindi in every interface language.
+The header, counter, chapter titles and buttons follow the interface language.
 
 **Structure.**
 - The `katha-vachan` Granth row (`addedInVersion` 1.5.8, so it carries the NEW badge) opens
   `KathaVachanChapters`: a scope line built from `kathaCount` and one §82 `ListingCard` per chapter
-  (19 chapters) with its Katha range and a progress bar once opened.
+  (19 chapters) with its story count and a progress bar once opened.
 - `KathaVachanReader` reuses the shared reader shell: `ReaderHeader`, `ReaderPageCounter`,
   `ReadingProgressBar`, bookmark/share, auto-slide and the §56 read-aloud control
   (`contentLanguage: 'hi'`). Each story is one `KathaVachanPage` (title, reference, full body) that
@@ -5155,19 +5156,23 @@ only the chrome (header, counter, chapter titles, buttons) follows the interface
 Home's Pustakalay tile opens `ReadingLibrary`, with search followed by the Granth shelf.
 The shelf renders the library's visible Granth entries in catalogue order using the existing
 CategoryCard launcher grid. It uses three columns at default text sizes and two when system
-text is enlarged. Each square tile is filled edge to edge with its existing cover, with
-up to two lines of title below. The first nine occupy the initial three rows at standard
+text is enlarged. Each square tile is filled edge to edge with its cover. Tiles in the
+same row match the tallest caption, up to two lines at default text and flexible at
+enlarged text. The first nine occupy the initial three rows at standard
 text sizes, and the remaining books continue below. Granth search results
 keep the regular LibraryCard frame, compact progress and separate routine action. Both
 surfaces open a fresh book by source ID and use the shared resume sheet when the user has
 a saved reading position beyond the first page. Back returns to the same shelf or search.
-The Vrat and festival katha doorway follows the books. The All Features route continues to
+The Vrat and festival katha doorway follows the books in a §8 ListCard with a 52 pt cover.
+The All Features route continues to
 offer its category launchers.
 
-Granths have individual painted thumbnails. Katha Vachan chapters and the Bhagavat Saptah
-entry and day rows use the same artwork library through `LibraryThumbnail`. Saptah's continue
-card uses the saved day's image. These chapter and day labels wrap within the standard §82
-card. The art fills a 104-point-wide column from top edge to bottom edge and follows the
-row height. The text keeps the standard vertical inset. The static crop registry and its source/export provenance live under
+Granths have individual painted thumbnails. Katha Vachan chapters and Bhagavat Saptah
+days use the §82 ListingCard with the 92 pt full-height artwork column. Their text is a
+sequence, a concise localized title, and a count. The Saptah introduction follows the
+selected reading language. The reader retains the full chapter title or
+the opening day headline. The Saptah entry and Continue action use §8 ListCard with 52 pt
+artwork. The entry depicts Shukadeva and Parikshit. Continue uses the saved day's image.
+The crop registry and source/export provenance live under
 `mobile/assets/library-thumbnails/`. These small crops ship in the app for immediate offline
 display. Reader artwork continues through its own asset manifest.

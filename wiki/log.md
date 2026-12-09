@@ -1692,3 +1692,7 @@ and public editorial fields. The Saptah content parity record lists coverage gap
 
 The citation below a Katha Vachan quotation opens the verified reader directly.
 The Sundarkand citation for story eight opens its quoted chaupai 33·5.
+
+## [2026-12-09] ingest | Pustakalay listing and artwork review
+
+Updated [[subsystems/readers]] and design §82/§96 with 92 pt full-height reading rows, separate navigation shortcuts, short listing titles and square or portrait thumbnail crops.

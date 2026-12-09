@@ -12,8 +12,11 @@ import { bhagavatamVerseTarget, getBhagavatamVerseReference } from '@/data/bhaga
 import { buildVerseScript } from '@/readAloud/verseScript';
 import { toReadableVerse } from '@/readAloud/verseAdapter';
 import BookmarkButton from '@/components/BookmarkButton';
+import { ListingScope } from '@/components/ListingCard';
 import ReaderPageCounter from '@/components/ReaderPageCounter';
+import SaptahStoryPage from '@/components/SaptahStoryPage';
 import { verseLinesByLang } from '@/utils/localize';
+import BhagavatSaptahDaysScreen from '../BhagavatSaptahDaysScreen';
 import DayReader from '../BhagavatSaptahReaderScreen';
 
 jest.mock('@react-navigation/native', () => ({
@@ -22,6 +25,10 @@ jest.mock('@react-navigation/native', () => ({
 
 test('all seven sittings retain their prose, inline recitations and canonical targets', () => {
   expect(saptahDays.map(d => storiesForDay(d.day).length)).toEqual([5, 5, 5, 5, 6, 5, 5]);
+  for (const day of saptahDays) {
+    expect(day.listTitleEn.length).toBeLessThan(day.titleEn.length);
+    expect(day.listTitleHi.length).toBeLessThan(day.titleHi.length);
+  }
   const stories = saptahDays.flatMap(d => storiesForDay(d.day));
   expect(new Set(stories.map(s => s.id)).size).toBe(36);
   const quotes = stories.flatMap(s => s.blocks.filter(b => b.kind === 'shloka'));
@@ -77,5 +84,43 @@ test('a saved prasang reopens at the same day and page through either return pat
     expect(buildBookmarkTarget(saved.bookmarks[0])).toEqual(expected);
     expect(buildProgressTarget(progress.getChapterProgress(SAPTAH_ID, 5)!)).toEqual(expected);
     expect(progress.getProgress('srimad-bhagavatam')).toBeUndefined();
+  } finally { if (tree) act(() => tree.unmount()); }
+});
+
+test('the reader keeps the full day headline on its opening story', async () => {
+  await AsyncStorage.clear();
+  let tree!: TestRenderer.ReactTestRenderer;
+  try {
+    await act(async () => {
+      tree = TestRenderer.create(
+        <SafeAreaInsetsContext.Provider value={{ top: 0, bottom: 0, left: 0, right: 0 }}>
+          <GitaLanguageProvider initialLang="en"><ReadingProgressProvider><BookmarksProvider>
+            <DayReader navigation={{} as never} route={{ params: { chapter: 4 } } as never} />
+          </BookmarksProvider></ReadingProgressProvider></GitaLanguageProvider>
+        </SafeAreaInsetsContext.Provider>,
+      );
+    });
+    expect(tree.root.findAllByType(SaptahStoryPage)[0].props.dayHeading).toBe(saptahDays[3].titleEn);
+  } finally { if (tree) act(() => tree.unmount()); }
+});
+
+test.each([
+  ['mr', 'सात दिवसांत ३६ कथा'],
+  ['te', 'ఏడు రోజుల్లో ౩౬ కథలు'],
+] as const)('the Saptah list renders its introduction in %s', async (lang, introduction) => {
+  let tree!: TestRenderer.ReactTestRenderer;
+  try {
+    await act(async () => {
+      tree = TestRenderer.create(
+        <SafeAreaInsetsContext.Provider value={{ top: 0, bottom: 0, left: 0, right: 0 }}>
+          <GitaLanguageProvider initialLang={lang}>
+            <ReadingProgressProvider>
+              <BhagavatSaptahDaysScreen navigation={{} as never} route={{} as never} />
+            </ReadingProgressProvider>
+          </GitaLanguageProvider>
+        </SafeAreaInsetsContext.Provider>,
+      );
+    });
+    expect(tree.root.findByType(ListingScope).props.children).toContain(introduction);
   } finally { if (tree) act(() => tree.unmount()); }
 });

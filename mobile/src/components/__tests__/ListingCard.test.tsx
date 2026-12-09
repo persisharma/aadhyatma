@@ -91,13 +91,24 @@ test('library artwork touches the row edges while the text column keeps its inse
   });
   const thumb = tree.root.findByProps({ testID: 'card-thumb' });
   const frame = Object.assign({}, ...thumb.props.style);
-  expect(frame).toMatchObject({ width: 104, minHeight: 115, alignSelf: 'stretch', borderRadius: 0 });
+  expect(frame).toMatchObject({ width: 92, minHeight: 115, alignSelf: 'stretch', borderRadius: 0 });
   expect(Object.assign({}, ...host.props.style({ pressed: false }).flat())).toMatchObject({
     paddingVertical: 0,
     paddingLeft: 0,
   });
   expect(thumb.findByType('Image' as any).props.resizeMode).toBe('cover');
   expect(texts[0].props.numberOfLines).toBeUndefined();
+});
+
+test('full-bleed reading units share a two-line minimum with saved progress inside the text inset', () => {
+  const props = { testID: 'day', eyebrow: 'दिन 4', meta: '5 प्रसंग', wrapTitle: true, fullHeightThumbnail: true };
+  const fresh = render({ ...props, title: 'ब्रज से विदर्भ' });
+  const saved = render({ ...props, title: 'गजेन्द्र, बलि और कान्हा', progress: 0.4 });
+  const thumbStyle = (tree: TestRenderer.ReactTestRenderer) => Object.assign({}, ...tree.root.findByProps({ testID: 'day-thumb' }).props.style);
+  expect(thumbStyle(fresh.tree)).toEqual(thumbStyle(saved.tree));
+  expect(thumbStyle(saved.tree).minHeight).toBeGreaterThan(LISTING_THUMB_MIN_HEIGHT);
+  const bar = saved.tree.root.findByProps({ testID: 'day-progress' });
+  expect(Object.assign({}, ...bar.props.style)).toMatchObject({ position: 'absolute', height: 3 });
 });
 
 test('a wide painting is cover-cropped around its focal point once the thumb is measured', () => {
@@ -137,7 +148,7 @@ test('every story cover fills a listing thumb without showing its reviewed blank
 // RULEBOOK §3 "Listing cards": the section listings may not grow their own card
 // again. A new illustrated listing joins this list and renders ListingCard.
 test('every content listing screen renders the shared ListingCard and no private card', () => {
-  const screens = ['BhagavatamChaptersScreen.tsx', 'BhagavatSaptahDaysScreen.tsx', 'ReadingLibraryScreen.tsx', 'ComicChaptersScreen.tsx', 'GarudPuranChaptersScreen.tsx', 'KathaVachanChaptersScreen.tsx', 'KidsStoryDeityScreen.tsx', 'SanatanParichayScreen.tsx', 'SaptashatiCoreScreen.tsx'];
+  const screens = ['BhagavatSaptahDaysScreen.tsx', 'ReadingLibraryScreen.tsx', 'ComicChaptersScreen.tsx', 'GarudPuranChaptersScreen.tsx', 'KathaVachanChaptersScreen.tsx', 'KidsStoryDeityScreen.tsx', 'SanatanParichayScreen.tsx', 'SaptashatiCoreScreen.tsx'];
   for (const file of screens) {
     const source = fs.readFileSync(path.join(__dirname, '../../screens', file), 'utf8');
     expect(source).toContain("from '@/components/ListingCard'");

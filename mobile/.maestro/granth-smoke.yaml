@@ -29,7 +29,7 @@ appId: com.prashantsharma.vedansh
 - tapOn: { id: gita-jump-trigger }
 - tapOn: { id: gita-jump-verse-18 }
 - tapOn: { id: gita-jump-open }
-- assertVisible: "Shloka · 10\\.9\\.18"
+- assertVisible: '(?s)Verse 10\.9\.18\..*'
 - tapOn: "Back to chapters"
 - tapOn: "Back"
 - scrollUntilVisible:
@@ -88,7 +88,7 @@ appId: com.prashantsharma.vedansh
 - waitForAnimationToEnd:
     timeout: 30000
 - extendedWaitUntil:
-    visible: "Shloka · 7\\.1\\.1.*"
+    visible: '(?s)Shloka · 7\.1\.1\..*'
     timeout: 30000
 
 # Reader language toggle test

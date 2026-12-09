@@ -14,9 +14,9 @@ import { meaningToken, titleFontByLang } from '@/utils/langType';
 
 type Props = {
   story: SaptahStory; first: boolean; width: number; onOpenVerse: (target: GitaReaderParams) => void;
-  onFinishDay?: () => void; finishLabel: string;
+  onFinishDay?: () => void; finishLabel: string; dayHeading?: string;
 };
-export default function SaptahStoryPage({ story, first, width, onOpenVerse, onFinishDay, finishLabel }: Props) {
+export default function SaptahStoryPage({ story, first, width, onOpenVerse, onFinishDay, finishLabel, dayHeading }: Props) {
   const { colors, spacing, typography } = useTheme();
   const { lang } = useGitaLanguage();
   const text = (hi: string, en: string) => contentByLang(lang, hi, en);
@@ -27,6 +27,9 @@ export default function SaptahStoryPage({ story, first, width, onOpenVerse, onFi
   const art = story.art ?? (first ? 'category-granth-open-scripture' : undefined);
   return <View style={{ width, flex: 1 }}>
     <AutoSlideScrollView contentContainerStyle={{ paddingHorizontal: spacing.readingGutter, paddingTop: 12, paddingBottom: 40 }}>
+      {dayHeading && <Text style={[typography.listingScope, { color: colors.inkSoft, fontFamily: body.fontFamily }]}>
+        {dayHeading}
+      </Text>}
       <ProseReadingCard illustration={art ? readerIllustrationAsset(art) : undefined}
         heading={<Text accessibilityRole="header" style={[typography.readerTitle, { color: colors.ink, fontFamily: titleFontByLang(lang) }]}>
           {text(story.titleHi, story.titleEn)}

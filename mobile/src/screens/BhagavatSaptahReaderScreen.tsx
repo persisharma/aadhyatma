@@ -36,6 +36,7 @@ function DayReader({ navigation, route, day }: Props & { day: number }) {
   const { lang } = useGitaLanguage();
   const { width } = useWindowDimensions();
   const data = storiesForDay(day);
+  const dayEntry = saptahDays[day - 1];
   const total = data.length;
   const start = Math.max(0, Math.min(total - 1, Math.trunc(route.params.initialIndex || 0)));
   const [index, setIndex] = useState(start);
@@ -86,6 +87,7 @@ function DayReader({ navigation, route, day }: Props & { day: number }) {
       keyExtractor={item => item.id} viewabilityConfig={viewability} onViewableItemsChanged={onViewable}
       CellRendererComponent={autoSlide.Cell}
       renderItem={({ item, index: page }) => <SaptahStoryPage story={item} first={page === 0} width={width}
+        dayHeading={page === 0 ? text(dayEntry.titleHi, dayEntry.titleEn) : undefined}
         onOpenVerse={target => { stop(); navigation.navigate('BhagavatamReader', target); }}
         finishLabel={day < saptahDays.length ? text(`दिन ${day + 1} की कथा`, `Read day ${day + 1}`) : text('सातों दिन देखें', 'View all seven days')}
         onFinishDay={page === total - 1 ? () => {
