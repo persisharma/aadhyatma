@@ -18,11 +18,11 @@ appId: com.prashantsharma.vedansh
 - scrollUntilVisible:
     element: { text: "स्रोत खोलें|Open source" }
     direction: DOWN
-- tapOn: Back
+- tapOn: "Back|वापस"
 - tapOn: { id: 'katha-chapter-1' }
 - assertVisible: '2 / 3'
 - tapOn: Remove bookmark
 - assertVisible: Add bookmark
-- tapOn: Back
-- tapOn: Back
+- tapOn: "Back|वापस"
+- tapOn: "Back|वापस"
 - assertVisible: { id: library-granth-katha-vachan }
