@@ -7,8 +7,8 @@ import StorageReadNotice from '../StorageReadNotice';
 let mockLang: Lang = 'en';
 jest.mock('@/data/gita/language', () => ({ useGitaLanguage: () => ({ lang: mockLang }) }));
 
-const SCRIPT: Record<Lang, RegExp> = { en: /^[\x20-\x7E“”’—]+$/, hi: /[ऀ-ॿ]/, gu: /[઀-૿]/, kn: /[ಀ-೿]/ };
-const REPORT_LABEL: Record<Lang, string> = { en: 'Report an Error', hi: 'त्रुटि सूचित करें', gu: 'ભૂલ જણાવો', kn: 'ದೋಷ ವರದಿ ಮಾಡಿ' };
+const SCRIPT: Record<Lang, RegExp> = { en: /^[\x20-\x7E“”’—]+$/, hi: /[ऀ-ॿ]/, gu: /[઀-૿]/, kn: /[ಀ-೿]/, mr: /[ऀ-ॿ]/, te: /[ఀ-౿]/ };
+const REPORT_LABEL: Record<Lang, string> = { en: 'Report an Error', hi: 'त्रुटि सूचित करें', gu: 'ભૂલ જણાવો', kn: 'ದೋಷ ವರದಿ ಮಾಡಿ', mr: 'त्रुटी कळवा', te: 'లోపాన్ని నివేదించండి' };
 
 function render(kind: 'japam' | 'daan', unreadable: boolean, onRetry = jest.fn()) {
   let tree!: TestRenderer.ReactTestRenderer;
@@ -17,7 +17,7 @@ function render(kind: 'japam' | 'daan', unreadable: boolean, onRetry = jest.fn()
   return { tree, alert: texts[0], retry: texts[1] };
 }
 
-describe.each(['en', 'hi', 'gu', 'kn'] as const)('StorageReadNotice in %s', (lang) => {
+describe.each(['en', 'hi', 'gu', 'kn', 'mr', 'te'] as const)('StorageReadNotice in %s', (lang) => {
   beforeEach(() => { mockLang = lang; });
 
   test.each(['japam', 'daan'] as const)('%s: unreadable copy names the Settings report path; read failure copy does not', (kind) => {

@@ -50,7 +50,7 @@ const page = (number: number) => tree.root.findAllByType(VersePage).find(node =>
 function button(node: TestRenderer.ReactTestInstance, prop: 'testID' | 'accessibilityLabel', value: string) {
   return node.findAll(child => child.props[prop] === value && typeof child.props.onPress === 'function')[0];
 }
-const cases = (['hi', 'en', 'gu', 'kn'] as const).flatMap(lang =>
+const cases = (['hi', 'en', 'gu', 'kn', 'mr', 'te'] as const).flatMap(lang =>
   ['M', 'L'].map(size => ({ lang, size }))
 );
 
@@ -66,6 +66,7 @@ test.each(cases)('Vishnu bookmarks and resume use the printed reference in $lang
     const citation = number ? contentByLang(lang, `श्लोक ${ref}`, `Verse ${ref}`) : contentByLang(lang, 'परिचय', 'Introduction');
     const readerLabel = number ? contentByLang(lang, `श्लोक · ${ref}`, `Shloka · ${ref}`) : pick(lang, {
       en: 'Introduction · परिचय', hi: 'परिचय · Introduction', gu: 'પરિચય · Introduction', kn: 'ಪರಿಚಯ · Introduction',
+      mr: 'परिचय · Introduction', te: 'పరిచయం · Introduction',
     });
 
     await open(reader(chapter, slot), lang);

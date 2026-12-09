@@ -145,11 +145,11 @@ function ChapterReader({ chapter, initialIndex, navigation }: {
             } }}>
             {storyIndex === 0 && previous && <Pressable accessibilityRole="button" style={{ minHeight: 48, justifyContent: 'center' }}
               onPress={() => navigation.replace('KathaVachanReader', { chapter: previous.chapter, initialIndex: previous.verseCount - 1 })}>
-              <Text style={{ color: colors.saffronDeep }}>{pick(lang, { hi: 'पिछला खंड', en: 'Previous chapter', gu: 'પાછલો ખંડ', kn: 'ಹಿಂದಿನ ಅಧ್ಯಾಯ' })}</Text>
+              <Text style={{ color: colors.saffronDeep }}>{pick(lang, { hi: 'पिछला खंड', en: 'Previous chapter', gu: 'પાછલો ખંડ', kn: 'ಹಿಂದಿನ ಅಧ್ಯಾಯ', mr: 'मागील खंड', te: 'మునుపటి అధ్యాయం' })}</Text>
             </Pressable>}
             {storyIndex === chapter.verseCount - 1 && next && <Pressable accessibilityRole="button" style={{ minHeight: 48, justifyContent: 'center' }}
               onPress={() => navigation.replace('KathaVachanReader', { chapter: next.chapter, initialIndex: 0 })}>
-              <Text style={{ color: colors.saffronDeep }}>{pick(lang, { hi: 'अगला खंड', en: 'Next chapter', gu: 'આગલો ખંડ', kn: 'ಮುಂದಿನ ಅಧ್ಯಾಯ' })}</Text>
+              <Text style={{ color: colors.saffronDeep }}>{pick(lang, { hi: 'अगला खंड', en: 'Next chapter', gu: 'આગલો ખંડ', kn: 'ಮುಂದಿನ ಅಧ್ಯಾಯ', mr: 'पुढील खंड', te: 'తదుపరి అధ్యాయం' })}</Text>
             </Pressable>}
           </KathaVachanPage>;
         }} />

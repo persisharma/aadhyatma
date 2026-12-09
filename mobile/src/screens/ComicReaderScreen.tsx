@@ -7,6 +7,7 @@ import ReaderPageCounter from '@/components/ReaderPageCounter';
 import ReadingProgressBar from '@/components/ReadingProgressBar';
 import LanguageToggle from '@/components/LanguageToggle';
 import ComicPage from '@/components/ComicPage';
+import ComicLanguageNotice from '@/components/ComicLanguageNotice';
 import AutoSlideButton from '@/components/AutoSlideButton';
 import { useAutoSlide } from './_useAutoSlide';
 import { comicLanguage, comicPageIndex, comicPages, getComicBook } from '@/data/comicBooks';
@@ -70,6 +71,7 @@ export default function ComicReaderScreen({ route, navigation }: NativeStackScre
         <View pointerEvents="box-none" style={{ position: 'absolute', left: spacing.readingGutter }}><AutoSlideButton control={autoSlide} floating={false} /></View>
         <LanguageToggle />
       </View>
+      <ComicLanguageNotice />
       <View style={{ flex: 1 }} onLayout={event => { if (event.nativeEvent.layout.width > 0) setPageWidth(event.nativeEvent.layout.width); }}>
         <FlatList testID="comic-pager" key={pageWidth} ref={pager} CellRendererComponent={autoSlide.Cell} data={pages} extraData={{ language, typography }} keyExtractor={page => page.id}
           horizontal pagingEnabled directionalLockEnabled showsHorizontalScrollIndicator={false} initialScrollIndex={index}
@@ -79,6 +81,6 @@ export default function ComicReaderScreen({ route, navigation }: NativeStackScre
           renderItem={({ item: page }) => <ComicPage page={page} width={pageWidth} language={language} comicId={route.params.comicId}
             anchor={page === current ? anchor : undefined} onUserScroll={() => setAnchor(undefined)} />} />
       </View>
-    </> : <Text testID="comic-reader-error" style={{ ...meaningToken(lang, typography), color: colors.ink, padding: spacing.readingGutter }}>{pick(lang, { hi: 'कथा नहीं मिली।', en: 'Story not found.', gu: 'વાર્તા મળી નથી.', kn: 'ಕಥೆ ಸಿಗಲಿಲ್ಲ.' })}</Text>}
+    </> : <Text testID="comic-reader-error" style={{ ...meaningToken(lang, typography), color: colors.ink, padding: spacing.readingGutter }}>{pick(lang, { hi: 'कथा नहीं मिली।', en: 'Story not found.', gu: 'વાર્તા મળી નથી.', kn: 'ಕಥೆ ಸಿಗಲಿಲ್ಲ.', mr: 'कथा सापडली नाही.', te: 'కథ దొరకలేదు.' })}</Text>}
   </SafeAreaView>;
 }

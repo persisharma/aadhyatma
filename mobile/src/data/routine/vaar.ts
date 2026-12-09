@@ -48,11 +48,11 @@ export type WeekdayLabel = LocalizedStrings & { short: string; shortHi: string }
 
 /** Index 0 = Sunday … 6 = Saturday. */
 export const WEEKDAY_LABELS: readonly WeekdayLabel[] = [
-  { hi: 'रविवार', en: 'Sunday', gu: 'રવિવાર', kn: 'ಭಾನುವಾರ', short: 'Sun', shortHi: 'रवि' },
-  { hi: 'सोमवार', en: 'Monday', gu: 'સોમવાર', kn: 'ಸೋಮವಾರ', short: 'Mon', shortHi: 'सोम' },
-  { hi: 'मंगलवार', en: 'Tuesday', gu: 'મંગળવાર', kn: 'ಮಂಗಳವಾರ', short: 'Tue', shortHi: 'मंगल' },
-  { hi: 'बुधवार', en: 'Wednesday', gu: 'બુધવાર', kn: 'ಬುಧವಾರ', short: 'Wed', shortHi: 'बुध' },
-  { hi: 'गुरुवार', en: 'Thursday', gu: 'ગુરુવાર', kn: 'ಗುರುವಾರ', short: 'Thu', shortHi: 'गुरु' },
-  { hi: 'शुक्रवार', en: 'Friday', gu: 'શુક્રવાર', kn: 'ಶುಕ್ರವಾರ', short: 'Fri', shortHi: 'शुक्र' },
-  { hi: 'शनिवार', en: 'Saturday', gu: 'શનિવાર', kn: 'ಶನಿವಾರ', short: 'Sat', shortHi: 'शनि' },
+  { hi: 'रविवार', en: 'Sunday', gu: 'રવિવાર', kn: 'ಭಾನುವಾರ', mr: 'रविवार', te: 'ఆదివారం', short: 'Sun', shortHi: 'रवि' },
+  { hi: 'सोमवार', en: 'Monday', gu: 'સોમવાર', kn: 'ಸೋಮವಾರ', mr: 'सोमवार', te: 'సోమవారం', short: 'Mon', shortHi: 'सोम' },
+  { hi: 'मंगलवार', en: 'Tuesday', gu: 'મંગળવાર', kn: 'ಮಂಗಳವಾರ', mr: 'मंगळवार', te: 'మంగళవారం', short: 'Tue', shortHi: 'मंगल' },
+  { hi: 'बुधवार', en: 'Wednesday', gu: 'બુધવાર', kn: 'ಬುಧವಾರ', mr: 'बुधवार', te: 'బుధవారం', short: 'Wed', shortHi: 'बुध' },
+  { hi: 'गुरुवार', en: 'Thursday', gu: 'ગુરુવાર', kn: 'ಗುರುವಾರ', mr: 'गुरुवार', te: 'గురువారం', short: 'Thu', shortHi: 'गुरु' },
+  { hi: 'शुक्रवार', en: 'Friday', gu: 'શુક્રવાર', kn: 'ಶುಕ್ರವಾರ', mr: 'शुक्रवार', te: 'శుక్రవారం', short: 'Fri', shortHi: 'शुक्र' },
+  { hi: 'शनिवार', en: 'Saturday', gu: 'શનિવાર', kn: 'ಶನಿವಾರ', mr: 'शनिवार', te: 'శనివారం', short: 'Sat', shortHi: 'शनि' },
 ];

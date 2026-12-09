@@ -33,6 +33,8 @@ export default function KathaVachanChaptersScreen({ navigation }: Props) {
           en: `${kathaCount} kathas narrated in Hindi, each with its scripture reference`,
           gu: `હિન્દીમાં ${kathaCount} કથાઓ, દરેક સાથે તેનો ગ્રંથસંદર્ભ`,
           kn: `ಹಿಂದಿಯಲ್ಲಿ ${kathaCount} ಕಥೆಗಳು, ಪ್ರತಿಯೊಂದಕ್ಕೂ ಗ್ರಂಥದ ಉಲ್ಲೇಖ`,
+          mr: `हिंदीत ${kathaCount} कथा, प्रत्येकीसोबत तिचा ग्रंथ-संदर्भ`,
+          te: `హిందీలో ${kathaCount} కథలు, ప్రతి దానికీ గ్రంథ ఉల్లేఖనం`,
         })}</ListingScope>}
         renderItem={({ item }) => {
           const saved = getChapterProgress(KATHA_VACHAN, item.chapter);

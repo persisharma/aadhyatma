@@ -163,7 +163,7 @@ it.each(['delete', 'disable', 'revoke'])('clears routine slots on %s during a re
   expect([...mockPending.keys()]).toEqual(action === 'revoke' ? [other] : [other, secondSlot]);
 });
 
-it.each<[Lang, string]>([['en','Retry'], ['hi','फिर प्रयास करें'], ['gu','ફરી પ્રયાસ કરો'], ['kn','ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ']])('allows genuine first creation after Retry in %s', async (lang, label) => {
+it.each<[Lang, string]>([['en','Retry'], ['hi','फिर प्रयास करें'], ['gu','ફરી પ્રયાસ કરો'], ['kn','ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ'], ['mr','पुन्हा प्रयत्न करा'], ['te','మళ్లీ ప్రయత్నించండి']])('allows genuine first creation after Retry in %s', async (lang, label) => {
   mockLang = lang; mockRejected.add(list); mockStore.delete(list);
   await mount();
   mockRejected.clear(); await retry(label);
@@ -178,6 +178,8 @@ it.each<[string, Lang, string, string]>([
   [done, 'hi', 'फिर प्रयास करें', 'साधना में किया गया आपका पिछला बदलाव सहेजा नहीं जा सका।'],
   [list, 'gu', 'ફરી પ્રયાસ કરો', 'સાધનામાં કરેલો તમારો છેલ્લો ફેરફાર સાચવી શકાયો નથી.'],
   [done, 'kn', 'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ', 'ಸಾಧನೆಯಲ್ಲಿ ನೀವು ಮಾಡಿದ ಇತ್ತೀಚಿನ ಬದಲಾವಣೆಯನ್ನು ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.'],
+  [list, 'mr', 'पुन्हा प्रयत्न करा', 'साधनेत केलेला तुमचा शेवटचा बदल जतन होऊ शकला नाही.'],
+  [done, 'te', 'మళ్లీ ప్రయత్నించండి', 'సాధనలో మీరు చేసిన తాజా మార్పును సేవ్ చేయలేకపోయాము.'],
 ])('surfaces a failed %s write in %s and saves the latest value on Retry', async (key, lang, label, message) => {
   mockLang = lang;
   await mount();
@@ -285,6 +287,7 @@ it('preserves a damaged celebration record on cold launch into an already comple
 const actions = {
   en: ['Retry', 'Back'], hi: ['फिर प्रयास करें', 'वापस'],
   gu: ['ફરી પ્રયાસ કરો', 'પાછા'], kn: ['ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ', 'ಹಿಂದೆ'],
+  mr: ['पुन्हा प्रयत्न करा', 'मागे'], te: ['మళ్లీ ప్రయత్నించండి', 'వెనుకకు'],
 };
 const languageSizes = (Object.keys(actions) as Lang[]).flatMap(lang => ['M', 'L'].map(size => ({ lang, size })));
 it.each(languageSizes)('keeps Today navigable during a read failure and restores legacy progress in $lang at $size', async ({ lang, size }) => {

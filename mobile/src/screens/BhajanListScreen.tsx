@@ -163,6 +163,8 @@ export default function BhajanListScreen({ navigation }: Props) {
                 en: 'Bhajans appear here once their text is verified.',
                 gu: 'ભજન ચકાસણી પછી અહીં ઉમેરાશે.',
                 kn: 'ಪಠ್ಯ ಪರಿಶೀಲನೆಯಾದ ನಂತರ ಭಜನೆಗಳು ಇಲ್ಲಿ ಸೇರುತ್ತವೆ.',
+                mr: 'मजकूर तपासल्यानंतर भजने येथे जोडली जातील.',
+                te: 'పాఠం పరిశీలించిన తర్వాత భజనలు ఇక్కడ చేరుతాయి.',
               })}
             </Text>
           ) : (

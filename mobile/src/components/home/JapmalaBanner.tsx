@@ -4,7 +4,7 @@ import Svg, { Defs, LinearGradient as SvgGradient, Path, Stop, Text as SvgText }
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useTilePress } from '@/contexts/TilePressContext';
 import { useJapamCounter } from '@/contexts/JapamCounterContext';
-import { useGitaLanguage } from '@/data/gita/language';
+import { useGitaLanguage, type Lang } from '@/data/gita/language';
 import { findJapamMantra, JAPAM_BEADS_PER_ROUND } from '@/data/japam';
 import { getPracticeHymn } from '@/data/practiceHymn';
 import { library } from '@/data/texts';
@@ -21,7 +21,7 @@ const curve =
 const loopLength = 416.63;
 // ananta-jap.jpg is 1102 × 292.
 export const JAPMALA_ART_RATIO = 1102 / 292;
-const numerals = { hi: 'hi-IN-u-nu-deva', gu: 'gu-IN-u-nu-gujr', kn: 'kn-IN-u-nu-knda', en: 'en-IN' };
+const numerals: Record<Lang, string> = { hi: 'hi-IN-u-nu-deva', gu: 'gu-IN-u-nu-gujr', kn: 'kn-IN-u-nu-knda', en: 'en-IN', mr: 'mr-IN-u-nu-deva', te: 'te-IN-u-nu-telu' };
 
 export default function JapmalaBanner({
   navigation,
@@ -59,7 +59,7 @@ export default function JapmalaBanner({
       ? contentByLang(lang, 'सीता राम', 'Sita Ram')
       : contentByLang(lang, mantra.nameHi, mantra.nameEn);
   // The banner's job is to lead to the Japmala section, so its name is the title.
-  const label = pick(lang, { hi: 'जपमाला', en: 'Japmala', gu: 'જપમાળા', kn: 'ಜಪಮಾಲೆ' });
+  const label = pick(lang, { hi: 'जपमाला', en: 'Japmala', gu: 'જપમાળા', kn: 'ಜಪಮಾಲೆ', mr: 'जपमाळ', te: 'జపమాల' });
   const fontFamily = titleFontByLang(lang);
   const stat = hymn
     ? contentByLang(lang, 'पाठ', 'recitations')
@@ -111,7 +111,7 @@ export default function JapmalaBanner({
         testID="home-japa-choose"
         accessibilityRole="button"
         accessibilityLabel={
-          pick(lang, { hi: 'जपमाला खोलें', en: 'Open Japmala', gu: 'જપમાળા ખોલો', kn: 'ಜಪಮಾಲೆ ತೆರೆಯಿರಿ' }) + ' · ' + title
+          pick(lang, { hi: 'जपमाला खोलें', en: 'Open Japmala', gu: 'જપમાળા ખોલો', kn: 'ಜಪಮಾಲೆ ತೆರೆಯಿರಿ', mr: 'जपमाळ उघडा', te: 'జపమాల తెరవండి' }) + ' · ' + title
         }
         accessibilityValue={{ text: fmt.format(count) + ' ' + stat }}
         style={({ pressed }) => [styles.door, pressed && styles.pressed]}
@@ -188,6 +188,8 @@ export default function JapmalaBanner({
             en: 'Resume last jap',
             gu: 'છેલ્લો જપ ચાલુ રાખો',
             kn: 'ಕೊನೆಯ ಜಪ ಮುಂದುವರಿಸಿ',
+            mr: 'शेवटचा जप पुढे सुरू ठेवा',
+            te: 'చివరి జపం కొనసాగించండి',
           }) +
           ' · ' +
           title

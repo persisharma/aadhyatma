@@ -22,17 +22,21 @@ export default function JanmaReminderPaused({ onDisable }: { onDisable: () => vo
     en: 'Open phone settings',
     gu: 'ફોન સેટિંગ્સ ખોલો',
     kn: 'ಫೋನ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ',
+    mr: 'फोनची सेटिंग्ज उघडा',
+    te: 'ఫోన్ సెట్టింగ్స్ తెరవండి',
   });
   const disable = pick(lang, {
     hi: 'इस व्यक्ति का स्मरण बंद करें',
     en: 'Turn off this person’s reminder',
     gu: 'આ વ્યક્તિનું સ્મરણ બંધ કરો',
     kn: 'ಈ ವ್ಯಕ್ತಿಯ ಜ್ಞಾಪನೆಯನ್ನು ಆಫ್ ಮಾಡಿ',
+    mr: 'या व्यक्तीचे स्मरण बंद करा',
+    te: 'ఈ వ్యక్తి స్మరణను ఆపివేయండి',
   });
   return (
     <View style={[styles.card, { borderRadius: radii.md, borderColor: colors.divider, backgroundColor: colors.parchmentSoft }]}>
       <Text style={{ ...typography.catalogMeta, fontFamily, color: colors.inkMuted }}>
-        {pick(lang, { hi: 'स्मरण', en: 'REMINDER', gu: 'સ્મરણ', kn: 'ಜ್ಞಾಪನೆ' })}
+        {pick(lang, { hi: 'स्मरण', en: 'REMINDER', gu: 'સ્મરણ', kn: 'ಜ್ಞಾಪನೆ', mr: 'स्मरण', te: 'స్మరణ' })}
       </Text>
       <Text accessibilityRole="header" accessibilityLiveRegion="polite" style={{ ...typography.catalogTitle, fontFamily: scriptTitleFont(lang, fontFamilies.devanagariBold), color: colors.saffronDeep }}>
         {pick(lang, {
@@ -40,6 +44,8 @@ export default function JanmaReminderPaused({ onDisable }: { onDisable: () => vo
           en: 'Reminder paused',
           gu: 'સ્મરણ અટકેલું છે',
           kn: 'ಜ್ಞಾಪನೆಯನ್ನು ವಿರಾಮಗೊಳಿಸಲಾಗಿದೆ',
+          mr: 'स्मरण थांबले आहे',
+          te: 'స్మరణ నిలిచిపోయింది',
         })}
       </Text>
       <Text style={{ ...body, color: colors.inkSoft }}>
@@ -48,6 +54,8 @@ export default function JanmaReminderPaused({ onDisable }: { onDisable: () => vo
           en: 'Phone notifications for Vedansh are off.',
           gu: 'ફોનમાં વેદાંશની સૂચનાઓ બંધ છે.',
           kn: 'ಫೋನ್‌ನಲ್ಲಿ ವೇದಾಂಶದ ಅಧಿಸೂಚನೆಗಳು ಆಫ್ ಆಗಿವೆ.',
+          mr: 'फोनमध्ये वेदांशच्या सूचना बंद आहेत.',
+          te: 'ఫోన్‌లో వేదాంశ్ నోటిఫికేషన్లు ఆఫ్‌లో ఉన్నాయి.',
         })}
       </Text>
       <Pressable
