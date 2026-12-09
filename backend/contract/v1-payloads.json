@@ -1,5 +1,17 @@
 {
   "_comment": "Frozen v1 request contracts for the mobile endpoints. These mirror what released app builds send. The compat gate (src/__tests__/contract-compat.test.ts) replays each against the live route handler and asserts it is still accepted (non-4xx). A breaking change must ship as /v2, never by making one of these fail. Add a new key per live app version when a shape changes.",
+  "_events_responses": "POST /api/mobile/events: 204 (no body) when every event is valid; 200 {accepted:number, rejected:[{index:number, name:string|null, reason:string}]} when some or all events were skipped (valid ones are still inserted); 400 only for a structurally invalid request (bad JSON/body/installId/platform/appVersion, events not a 1-200 array). Response fields are additive only. See docs/metrics/events.md.",
+  "events_partial": {
+    "installId": "vd-install-abc",
+    "platform": "android",
+    "appVersion": "1.5.8",
+    "events": [
+      { "name": "app_open", "dayKey": "2026-12-07" },
+      { "name": "event_shipped_by_ota_before_backend", "dayKey": "2026-12-07" },
+      { "name": "app_open", "dayKey": "2026-12-07", "at": 100 },
+      { "name": "screen_view", "screen": "Home", "dayKey": "2026-12-07" }
+    ]
+  },
   "heartbeat": {
     "installId": "vd-install-abc",
     "platform": "ios",
