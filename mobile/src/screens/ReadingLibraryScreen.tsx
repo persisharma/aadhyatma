@@ -335,7 +335,7 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
                       title={label(kathas.hi, kathas.en)}
                       meta={null}
                       wrapTitle
-                      squareThumbnail
+                      fullHeightThumbnail
                       thumbnail={<LibraryThumbnail source={vratKathaThumbnail} />}
                       onPress={kathas.open}
                     />

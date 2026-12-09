@@ -18,7 +18,7 @@ export default function BhagavatamChaptersScreen({ navigation }: Props) {
     title={contentByLang(lang, saptahTitle.hi, saptahTitle.en)}
     meta={contentByLang(lang, '७ दिन · ३६ कथा-प्रसंग', '7 days · 36 narrated stories')}
     wrapTitle
-    squareThumbnail
+    fullHeightThumbnail
     thumbnail={<LibraryThumbnail source={saptahThumbnail} />}
     onPress={() => navigation.navigate('BhagavatSaptahDays')} />;
   return <GitaStyleChapters beforeChapters={entry} isBhagavatam onBack={() => navigation.goBack()}

@@ -42,7 +42,7 @@ export default function KathaVachanChaptersScreen({ navigation }: Props) {
             title={contentByLang(lang, item.titleHi, item.titleEn)}
             meta={contentByLang(lang, `कथाएँ ${range}`, `Kathas ${range}`)}
             wrapTitle
-            squareThumbnail
+            fullHeightThumbnail
             thumbnail={<LibraryThumbnail source={kathaChapterThumbnails[item.chapter] ?? kathaVachanThumbnail} />}
             progress={saved && (saved.verseIndex + 1) / item.verseCount}
             onPress={() => navigation.navigate('KathaVachanReader', {

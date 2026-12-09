@@ -36,7 +36,7 @@ export default function BhagavatSaptahDaysScreen({ navigation }: Props) {
           <ListingCard testID="saptah-resume" title={text('कथा जारी रखें', 'Continue the katha')}
             meta={text(`दिन ${last.chapter} · प्रसंग ${last.verseIndex + 1}`, `Day ${last.chapter} · Story ${last.verseIndex + 1}`)}
             wrapTitle
-            squareThumbnail
+            fullHeightThumbnail
             thumbnail={<LibraryThumbnail source={saptahDayThumbnails[resumeDay] ?? saptahThumbnail} />}
             onPress={() => open(resumeDay, last.verseIndex)} />
         )}
@@ -46,7 +46,7 @@ export default function BhagavatSaptahDaysScreen({ navigation }: Props) {
             eyebrow={text(`दिन ${day.day}`, `Day ${day.day}`)}
             title={text(day.titleHi, day.titleEn)} meta={text(`${day.count} प्रसंग`, `${day.count} stories`)}
             wrapTitle
-            squareThumbnail
+            fullHeightThumbnail
             thumbnail={<LibraryThumbnail source={saptahDayThumbnails[day.day] ?? saptahThumbnail} />}
             progress={saved && (saved.verseIndex + 1) / day.count}
             onPress={() => open(day.day, saved?.verseIndex ?? 0)} />;

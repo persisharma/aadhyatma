@@ -79,20 +79,23 @@ test('the thumb is 92 wide and stretches to the card height from a 4:5 minimum',
   expect(LISTING_THUMB_MIN_HEIGHT / LISTING_THUMB_WIDTH).toBeCloseTo(5 / 4);
 });
 
-test('library artwork fills a 92-point square beside long titles', () => {
+test('library artwork touches the row edges while the text column keeps its inset', () => {
   const { default: LibraryThumbnail } = require('../LibraryThumbnail');
-  const { tree, texts } = render({
+  const { tree, host, texts } = render({
     testID: 'card',
     title: 'From Nanda’s courtyard to the shelter of Govardhan',
     meta: '6 stories',
     wrapTitle: true,
-    squareThumbnail: true,
+    fullHeightThumbnail: true,
     thumbnail: <LibraryThumbnail source={1} />,
   });
   const thumb = tree.root.findByProps({ testID: 'card-thumb' });
   const frame = Object.assign({}, ...thumb.props.style);
-  expect(frame).toMatchObject({ width: 92, height: 92, alignSelf: 'center' });
-  expect(frame.minHeight).toBeUndefined();
+  expect(frame).toMatchObject({ width: 104, minHeight: 115, alignSelf: 'stretch', borderRadius: 0 });
+  expect(Object.assign({}, ...host.props.style({ pressed: false }).flat())).toMatchObject({
+    paddingVertical: 0,
+    paddingLeft: 0,
+  });
   expect(thumb.findByType('Image' as any).props.resizeMode).toBe('cover');
   expect(texts[0].props.numberOfLines).toBeUndefined();
 });
