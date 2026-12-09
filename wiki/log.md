@@ -1677,3 +1677,6 @@ Festive reminders no longer arm before `<VratReminderScheduler>` publishes the c
 ## [2026-12-09] ingest | Pustakalay Granth shelf and bundled artwork registry
 
 Updated [[subsystems/readers]] with direct book navigation, shared resume behavior, and the chapter/day thumbnail registry.
+
+## [2026-12-09] ingest | Japam and Daan storage guard
+Japam counts/vows and the Daan register no longer hydrate a failed or undecodable read as empty (the next bead or `addEntry` overwrote the saved data). Both contexts expose `storageStatus`/`storageUnreadable`/`retryLoad`, block writes until a read succeeds and keep undecodable bytes; the counter and the Daan ledger/entry screens show the new shared `StorageReadNotice`. Same policy as the routine list. Updated subsystems/japam.md, daan-punya.md, design.md §35.2/§35.3/§73/§73.1, RULEBOOK §6. The read-rejection half of this (per-key, counts/vows/recitations + Pitru, Sadhana, Vrat follow, Muhurat follow, UserActivity) shipped separately on main as #802; this branch adds the undecodable-payload handling + retry UI those miss, and keeps #802's recitation guard. Follow-ups: fold Japam/Daan onto #802's per-key flags so a single failed read no longer blocks the sibling record.

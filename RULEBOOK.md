@@ -316,6 +316,8 @@ The app uses a bottom tab bar with **five tabs** (`mobile/src/navigation/TabNavi
 
 Saved Verses may migrate or change bookmarks only after reading and validating the entire stored array. On an unreadable value, preserve the stored bytes and offer Retry on the existing Wishlist screen.
 
+The same rule holds for Japam counts and vows (`@vedansh/japam-counter`, `@vedansh/japam-sankalp`) and the Daan register (`@vedansh/daan-ledger:v1`): no write until the stored value was read and decoded. A failed read, bytes that are not the expected shape, or an unknown/newer payload version keep the bytes, block writes and show `StorageReadNotice` with Retry on the counter and the Daan ledger/entry screens (design.md §35.3, §73.1). Never fall back to an empty map or list that a later write would persist.
+
 New sections are registered in `mobile/src/navigation/HomeStackNavigator.tsx` (not the old `RootNavigator.tsx`). The Home screen dynamically renders categories from `mobile/src/data/categories.ts` and deities from `mobile/src/data/deities.ts` — adding a new section only requires:
 1. Adding the `LibraryEntry` to `texts.ts` (with `category` and `deities` fields)
 2. Registering reader route(s) in `HomeStackNavigator.tsx`

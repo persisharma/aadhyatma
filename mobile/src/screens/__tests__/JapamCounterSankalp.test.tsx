@@ -547,3 +547,27 @@ describe('Japa sankalp on the counter (§35.2)', () => {
     expect(shown).toContain(soFar);
   });
 });
+
+describe('Counter storage guard (§35.3)', () => {
+  test.each<Lang>(['hi', 'en', 'gu', 'kn'])('a failed read in %s shows the notice, blocks taps and Retry recovers', async (lang) => {
+    jest.mocked(AsyncStorage.setItem).mockClear();
+    mockGetItem.mockImplementation((key: string) =>
+      key === '@vedansh/japam-counter' ? Promise.reject(new Error('read failed')) : Promise.resolve(null)
+    );
+    const tree = await renderJapam(lang);
+    expect(tree.root.findAll((n) => n.props.testID === 'storage-read-notice').length).toBeGreaterThan(0);
+    expect(byTestId(tree, 'japam-counter-mala').props.disabled).toBe(true);
+    expect(byTestId(tree, 'japa-sankalp-open').props.disabled).toBe(true);
+    await tap(tree, 2);
+    const japamWrites = jest.mocked(AsyncStorage.setItem).mock.calls
+      .filter(([key]) => key === '@vedansh/japam-counter' || key === '@vedansh/japam-sankalp');
+    expect(japamWrites).toEqual([]);
+    mockGetItem.mockReset().mockImplementation((key: string) =>
+      Promise.resolve(key === '@vedansh/japam-counter' ? JSON.stringify({ [MANTRA]: { count: 7, rounds: 2, updatedAt: 1 } }) : null)
+    );
+    await press(byTestId(tree, 'storage-read-retry'));
+    expect(tree.root.findAll((n) => n.props.testID === 'storage-read-notice')).toHaveLength(0);
+    expect(byTestId(tree, 'japam-counter-mala').props.disabled).toBe(false);
+    expect(String(byTestId(tree, 'japam-counter-mala').props.accessibilityLabel)).toContain('7 of 108 on this mala');
+  });
+});
