@@ -71,8 +71,12 @@ test('Panchang location picker updates its festival card and queued alert togeth
     await act(async () => picker.findByType(TextInput).props.onChangeText('Guwahati'));
     await tap('Guwahati');
     expect(JSON.parse((await AsyncStorage.getItem('@vedansh:panchang-location'))!).cityId).toBe('guwahati');
-    expect(notice()).toBeUndefined();
-    await act(async () => setStoredObservanceYear('guwahati', 'purnimant', 2027, [['holi', '2027-03-23']]));
+    // The queued Ujjain notice is kept until Guwahati's years load, then replaced.
+    expect(notice()?.content.body).toContain('Ujjain');
+    await act(async () => {
+      setStoredObservanceYear('guwahati', 'purnimant', 2027, [['holi', '2027-03-23']]);
+      setStoredObservanceYear('guwahati', 'purnimant', 2028, []);
+    });
     expect(card()?.props.dateLabel).toMatch(/23/);
     await act(async () => tree.root.findByProps({ testID: 'observance-card-holi' }).props.onPress());
     expect(mockNavigator.navigate).toHaveBeenCalledWith('ObservanceDetail', {
