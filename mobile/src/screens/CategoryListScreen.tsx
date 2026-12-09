@@ -1,5 +1,5 @@
 import ReadingLinks from '@/components/ReadingLinks';
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -9,7 +9,7 @@ import { backLabel } from '@/utils/a11yLabels';
 import { contentByLang } from '@/utils/localize';
 import { titleFontByLang } from '@/utils/langType';
 import { orderTitlesByLanguage } from '@/utils/titleByLanguage';
-import { library, type LibraryEntry } from '@/data/texts';
+import { library } from '@/data/texts';
 import { categories } from '@/data/categories';
 import { getCategoryBackground } from '@/data/backgrounds';
 import BackgroundLayer from '@/components/BackgroundLayer';
@@ -18,12 +18,8 @@ import LibraryCard from '@/components/LibraryCard';
 import ShareButton from '@/components/ShareButton';
 import { useShare } from '@/utils/shareVerse';
 import { buildListingShare } from '@/utils/listingShare';
-import ResumeReadingSheet from '@/components/ResumeReadingSheet';
-import { useResumeSheetCoverage } from '@/components/useResumeSheetCoverage';
-import { useReadingProgress } from '@/contexts/ReadingProgressContext';
-import { useNewContent } from '@/contexts/NewContentContext';
-import { navigateReadingLink, isChapteredEntry, navigateToEntryStart, navigateToProgress } from '@/navigation/entryRoutes';
-import { formatLocation } from '@/utils/formatLocation';
+import { useLibraryEntryNavigation } from '@/components/useLibraryEntryNavigation';
+import { navigateReadingLink } from '@/navigation/entryRoutes';
 import type { HomeStackParamList } from '@/navigation/types';
 import { useTourTarget } from '@/components/tour/tourTargets';
 
@@ -37,9 +33,7 @@ export default function CategoryListScreen({ navigation, route }: Props) {
   const { lang } = useGitaLanguage();
   const { share, busy: shareBusy } = useShare();
   const { categoryId } = route.params;
-  const { getProgress, clearProgress, clearChapterProgress, isLoading } = useReadingProgress();
-  const { markSeen } = useNewContent();
-  const [pendingEntry, setPendingEntry] = useState<LibraryEntry | null>(null);
+  const { openEntry, resumeSheet } = useLibraryEntryNavigation(navigation);
 
   const backgroundImage = useMemo(() => getCategoryBackground(categoryId), [categoryId]);
   const categoryMeta = categories.find((c) => c.id === categoryId);
@@ -50,28 +44,6 @@ export default function CategoryListScreen({ navigation, route }: Props) {
     latSecondary: 12,
   });
   const items = library.filter((e) => e.category === categoryId && !e.hidden);
-
-  const handlePress = (entry: LibraryEntry) => {
-    if (isLoading) {
-      markSeen(entry.id);
-      navigateToEntryStart(navigation, entry);
-      return;
-    }
-    const progress = getProgress(entry.id);
-    if (progress && progress.verseIndex > 0) {
-      setPendingEntry(entry);
-      return;
-    }
-    markSeen(entry.id);
-    navigateToEntryStart(navigation, entry);
-  };
-
-  const pendingProgress = pendingEntry ? getProgress(pendingEntry.id) : undefined;
-  const location = pendingProgress ? formatLocation(pendingProgress) : null;
-  const resumeCoverage = useResumeSheetCoverage(pendingEntry, pendingProgress, navigation, () => {
-    if (pendingEntry) markSeen(pendingEntry.id);
-    setPendingEntry(null);
-  });
 
   return (
     <View style={styles.root}>
@@ -152,7 +124,7 @@ export default function CategoryListScreen({ navigation, route }: Props) {
             <ReadingLinks onOpen={(id) => navigateReadingLink(navigation, id)} />
           )}
           {items.map((entry, i) => {
-            const onPress = entry.status === 'active' ? () => handlePress(entry) : undefined;
+            const onPress = entry.status === 'active' ? () => openEntry(entry) : undefined;
             const card = <LibraryCard entry={entry} onPress={onPress} />;
             return i === 0 ? (
               <View key={entry.id} ref={japamInsideRef} collapsable={false}>
@@ -165,38 +137,7 @@ export default function CategoryListScreen({ navigation, route }: Props) {
         </ScrollView>
       </SafeAreaView>
 
-      {pendingEntry && pendingProgress && location && (
-        <ResumeReadingSheet
-          visible
-          titleHi={pendingEntry.nameHi}
-          titleEn={pendingEntry.nameEn}
-          locationHi={location.hi}
-          locationEn={location.en}
-          onResume={() => {
-            const progress = pendingProgress;
-            markSeen(pendingEntry.id);
-            setPendingEntry(null);
-            navigateToProgress(navigation, progress);
-          }}
-          onStartOver={() => {
-            const entry = pendingEntry;
-            const progress = pendingProgress;
-            markSeen(entry.id);
-            setPendingEntry(null);
-            if (isChapteredEntry(entry) && progress?.chapter != null) {
-              // Reset only the chapter being resumed; keep sibling chapters'
-              // bookmarks, and land back on the subsection list via the reader.
-              clearChapterProgress(entry.id, progress.chapter);
-              navigateToProgress(navigation, { ...progress, verseIndex: 0 });
-            } else {
-              clearProgress(entry.id);
-              navigateToEntryStart(navigation, entry);
-            }
-          }}
-          onDismiss={() => setPendingEntry(null)}
-          {...resumeCoverage}
-        />
-      )}
+      {resumeSheet}
     </View>
   );
 }

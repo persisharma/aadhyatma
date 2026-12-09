@@ -12,6 +12,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import ReaderHeader from '@/components/ReaderHeader';
+import StorageReadNotice from '@/components/StorageReadNotice';
 import { useDaanLedger } from '@/contexts/DaanLedgerContext';
 import { useGitaLanguage, type Lang } from '@/data/gita/language';
 import { DAAN_CATEGORY_LABELS, buildLedgerCsv, type DaanLedgerEntry } from '@/data/daan';
@@ -38,7 +39,7 @@ export default function DaanLedgerScreen({ navigation }: Props) {
   const shareWithRating = useRatingShare();
   const { colors, typography, spacing, radii, elevation } = useTheme();
   const { lang } = useGitaLanguage();
-  const { entries, removeEntry } = useDaanLedger();
+  const { entries, removeEntry, storageStatus, storageUnreadable, retryLoad } = useDaanLedger();
   const [pendingId, setPendingId] = useState<string | null>(null);
   // Consume synchronously: two taps before React commits still delete once.
   const pendingRef = useRef<string | null>(null);
@@ -101,6 +102,11 @@ export default function DaanLedgerScreen({ navigation }: Props) {
         onBack={() => navigation.goBack()}
       />
       <ScrollView contentContainerStyle={{ paddingHorizontal: spacing.readingGutter, paddingBottom: spacing.xxl }}>
+        {storageStatus === 'error' ? (
+          <View style={{ marginTop: 12 }}>
+            <StorageReadNotice kind="daan" unreadable={storageUnreadable} onRetry={() => { void retryLoad(); }} />
+          </View>
+        ) : null}
 
         <Pressable
           testID="daan-ledger-add"
@@ -114,7 +120,7 @@ export default function DaanLedgerScreen({ navigation }: Props) {
           </Text>
         </Pressable>
 
-        {entries.length === 0 ? (
+        {storageStatus !== 'ready' ? null : entries.length === 0 ? (
           <View style={[styles.card, { backgroundColor: colors.parchmentSoft, borderColor: colors.divider, borderRadius: radii.lg, marginTop: spacing.lg }, elevation.card]}>
             <Text style={{ fontFamily: bodyFont, fontSize: 13, lineHeight: 21, color: colors.inkSoft, textAlign: 'center' }}>
               {contentByLang(

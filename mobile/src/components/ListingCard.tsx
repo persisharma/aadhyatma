@@ -43,6 +43,7 @@ type ReadingActions = Pick<PressableProps, 'onLongPress' | 'accessibilityActions
 type Props = ReadingActions & {
   testID?: string;
   title: string;
+  wrapTitle?: boolean;
   eyebrow?: string;
   description?: string;
   meta: React.ReactNode;
@@ -57,12 +58,14 @@ type Props = ReadingActions & {
   footer?: React.ReactNode;
   accessibilityValue?: AccessibilityValue;
   thumbnail: React.ReactNode;
+  /** Let artwork touch the top, bottom and left edges of a reading row. */
+  fullHeightThumbnail?: boolean;
   onPress: () => void;
   /** Defaults to `eyebrow. title. meta. Tap to open.` (the Maestro selector shape). */
   accessibilityLabel?: string;
 };
 
-export default function ListingCard({ testID, title, eyebrow, description, meta, progress, thumbnail, onPress, accessibilityLabel, accessibilityValue, footer, onLongPress, accessibilityActions, onAccessibilityAction, secondary, variant = 'standard', language, action, showChevron = true, actionCount = 1 }: Props) {
+export default function ListingCard({ testID, title, wrapTitle, eyebrow, description, meta, progress, thumbnail, fullHeightThumbnail, onPress, accessibilityLabel, accessibilityValue, footer, onLongPress, accessibilityActions, onAccessibilityAction, secondary, variant = 'standard', language, action, showChevron = true, actionCount = 1 }: Props) {
   const { colors, radii, typography } = useTheme();
   const { lang: readingLang } = useGitaLanguage();
   const lang = language ?? readingLang;
@@ -70,6 +73,7 @@ export default function ListingCard({ testID, title, eyebrow, description, meta,
   const observance = variant === 'observance';
   const special = upcoming || observance;
   const readingAction = !special && !!action;
+  const fullHeightArtwork = fullHeightThumbnail && !special && !readingAction;
   const latin = isLatinLang(lang);
   const bodyFont = meaningToken(lang, typography).fontFamily;
   const body = latin ? typography.listingBodyLatin : typography.listingBody;
@@ -85,15 +89,15 @@ export default function ListingCard({ testID, title, eyebrow, description, meta,
       accessibilityValue={accessibilityValue ?? (read === undefined ? undefined : { min: 0, max: 100, now: Math.round(read * 100) })}
       onLongPress={onLongPress} accessibilityActions={accessibilityActions} onAccessibilityAction={onAccessibilityAction}
       action={action} tone={special ? 'catalog' : 'reading'}
-      style={special ? (upcoming ? styles.upcomingCard : [styles.observanceCard, actionCount === 2 && { minHeight: 104 }]) : [styles.card, readingAction && styles.cardWithAction]}
+      style={special ? (upcoming ? styles.upcomingCard : [styles.observanceCard, actionCount === 2 && { minHeight: 104 }]) : [styles.card, fullHeightArtwork && styles.cardWithFullHeightArtwork, readingAction && styles.cardWithAction]}
       contentStyle={special ? (upcoming ? styles.upcomingContent : styles.observanceContent) : readingAction ? styles.readingContent : undefined}>
-      <View testID={testID ? `${testID}-thumb` : undefined} style={[special ? (upcoming ? styles.upcomingThumb : styles.observanceThumb) : styles.thumb, { borderRadius: radii.sm, backgroundColor: colors.parchmentSoft }]}>
+      <View testID={testID ? `${testID}-thumb` : undefined} style={[special ? (upcoming ? styles.upcomingThumb : styles.observanceThumb) : fullHeightArtwork ? styles.fullHeightThumb : styles.thumb, { borderRadius: fullHeightArtwork ? 0 : radii.sm, backgroundColor: colors.parchmentSoft }]}>
         {thumbnail}
       </View>
-      <View style={[styles.body, upcoming && styles.upcomingBody]}>
+      <View style={[styles.body, fullHeightArtwork && styles.fullHeightArtworkBody, upcoming && styles.upcomingBody]}>
         {eyebrow ? <Text style={[eyebrowStyle, { color: colors.saffronDeep }]}>{eyebrow}</Text> : null}
         <Text
-          numberOfLines={special ? undefined : 2}
+          numberOfLines={special || wrapTitle ? undefined : 2}
           style={{ color: special ? colors.catalogAccent : colors.ink, fontFamily: titleFontByLang(lang), fontStyle: latin ? 'italic' : 'normal', ...titleSize, ...(special ? (upcoming ? { fontSize: 15, lineHeight: 25 } : typography.listingTitle) : {}) }}
         >
           {title}
@@ -236,6 +240,15 @@ const styles = StyleSheet.create({
   },
   cardWithAction: { flexDirection: 'column', padding: 0, gap: 0, alignItems: 'stretch' },
   readingContent,
+  cardWithFullHeightArtwork: { paddingVertical: 0, paddingLeft: 0 },
+  fullHeightArtworkBody: { paddingVertical: 14 },
+  fullHeightThumb: {
+    width: 104,
+    minHeight: LISTING_THUMB_MIN_HEIGHT,
+    alignSelf: 'stretch',
+    flexShrink: 0,
+    overflow: 'hidden',
+  },
   thumb: {
     width: LISTING_THUMB_WIDTH,
     minHeight: LISTING_THUMB_MIN_HEIGHT,

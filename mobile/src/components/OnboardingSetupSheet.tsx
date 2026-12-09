@@ -465,6 +465,7 @@ export default function OnboardingSetupSheet() {
       ) : (
         <>
           <QuietReminderBody times={setupTimes} />
+          <Text style={para}>{q(lang, 'reminderWhy')}</Text>
           <Text style={para}>{q(lang, 'reminderTime')}</Text>
           <TimeStepper value={reminderTime} onChange={setChosenTime}
             taken={new Set(prefs.times.slice(1).map(t => t.hour * 60 + t.minute))} />

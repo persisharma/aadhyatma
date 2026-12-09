@@ -404,3 +404,17 @@ from voice settings. Continue Reading uses the global Katha number. Both ends
 of a chapter have the shared swipe card and a button when a neighbour exists.
 Global search indexes each story's title, narration and reference in its own
 resumable step after the containing chapter loads.
+
+## Pustakalay Granth shelf (9 December 2026)
+
+`ReadingLibraryScreen` renders visible Granths from `texts.ts` directly on the landing page
+and in its search results. The shelf reuses the `CategoryCard` launcher grid and the
+existing cover artwork, filling each square tile. Search uses the regular `LibraryCard` frame with one visible
+title and a compact progress bar. `useLibraryEntryNavigation` shares the existing entry dispatch
+and saved-position sheet with `CategoryListScreen`. The stable source IDs keep routine,
+coverage and resume records attached to the same texts.
+
+The bundled `mobile/assets/library-thumbnails` registry owns crops for Granth source IDs,
+Katha Vachan chapter numbers, and Bhagavat Saptah days. Its provenance file records the
+source painting, exact crop and both hashes. These thumbnails paint independently of
+[[integrations/reading-artwork|the reader's remote artwork]]. See design §96 for placement.

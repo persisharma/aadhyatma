@@ -7,11 +7,12 @@ import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
 import { contentByLang, pick } from '@/utils/localize';
 import { kathaChapters, kathaCount, KATHA_VACHAN } from '@/data/katha-vachan';
-import { getCategoryBackground } from '@/data/backgrounds';
+import { kathaChapterThumbnails, kathaVachanThumbnail } from '@assets/library-thumbnails';
+import LibraryThumbnail from '@/components/LibraryThumbnail';
 import { useReadingProgress } from '@/contexts/ReadingProgressContext';
 import ReaderHeader from '@/components/ReaderHeader';
 import LanguageToggle from '@/components/LanguageToggle';
-import ListingCard, { ListingScope, ListingThumbImage } from '@/components/ListingCard';
+import ListingCard, { ListingScope } from '@/components/ListingCard';
 
 type Props = NativeStackScreenProps<HomeStackParamList, 'KathaVachanChapters'>;
 
@@ -42,7 +43,9 @@ export default function KathaVachanChaptersScreen({ navigation }: Props) {
             eyebrow={contentByLang(lang, `खंड ${item.chapter}`, `Chapter ${item.chapter}`)}
             title={contentByLang(lang, item.titleHi, item.titleEn)}
             meta={contentByLang(lang, `कथाएँ ${range}`, `Kathas ${range}`)}
-            thumbnail={<ListingThumbImage source={getCategoryBackground('granth')} />}
+            wrapTitle
+            fullHeightThumbnail
+            thumbnail={<LibraryThumbnail source={kathaChapterThumbnails[item.chapter] ?? kathaVachanThumbnail} />}
             progress={saved && (saved.verseIndex + 1) / item.verseCount}
             onPress={() => navigation.navigate('KathaVachanReader', {
               chapter: item.chapter, initialIndex: saved?.verseIndex ?? 0,

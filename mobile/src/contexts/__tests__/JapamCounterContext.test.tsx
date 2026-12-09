@@ -37,8 +37,9 @@ function Capture() {
   return null;
 }
 
-function mount() {
-  act(() => {
+/** Mounts and waits for the stored counts and vows: no write may precede that read. */
+async function mount() {
+  await act(async () => {
     TestRenderer.create(
       <JapamCounterProvider>
         <Capture />
@@ -66,13 +67,13 @@ describe('JapamCounterContext (PR #40/#93 bead-count logic)', () => {
       return Promise.resolve();
     });
     try {
-      await act(async () => { mount(); });
+      await mount();
       await act(async () => {
         api.increment(MANTRA);
         api.countRecitation('shiva-stotram');
         api.countRecitation('shiva-stotram');
       });
-      await act(async () => { mount(); });
+      await mount();
       expect(api.recitations['shiva-stotram'].count).toBe(2);
       expect(api.getEntry(MANTRA).count).toBe(1);
       expect(api.getEntry('shiva-stotram').count).toBe(0);
@@ -82,23 +83,23 @@ describe('JapamCounterContext (PR #40/#93 bead-count logic)', () => {
     }
   });
 
-  test('increment raises the bead count', () => {
-    mount();
+  test('increment raises the bead count', async () => {
+    await mount();
     inc(3);
     expect(api.getEntry(MANTRA).count).toBe(3);
     expect(api.getEntry(MANTRA).rounds).toBe(0);
   });
 
-  test('reaching JAPAM_BEADS_PER_ROUND rolls over into a completed round', () => {
-    mount();
+  test('reaching JAPAM_BEADS_PER_ROUND rolls over into a completed round', async () => {
+    await mount();
     inc(JAPAM_BEADS_PER_ROUND);
     const e = api.getEntry(MANTRA);
     expect(e.rounds).toBe(1);
     expect(e.count).toBe(0);
   });
 
-  test('resetBeads zeroes the current count but keeps completed rounds', () => {
-    mount();
+  test('resetBeads zeroes the current count but keeps completed rounds', async () => {
+    await mount();
     inc(JAPAM_BEADS_PER_ROUND + 5); // 1 completed round + 5 beads
     expect(api.getEntry(MANTRA).rounds).toBe(1);
     expect(api.getEntry(MANTRA).count).toBe(5);
@@ -110,8 +111,8 @@ describe('JapamCounterContext (PR #40/#93 bead-count logic)', () => {
     expect(api.getEntry(MANTRA).rounds).toBe(1); // rounds preserved
   });
 
-  test('clear wipes both beads and rounds', () => {
-    mount();
+  test('clear wipes both beads and rounds', async () => {
+    await mount();
     inc(JAPAM_BEADS_PER_ROUND + 3);
     act(() => {
       api.clear(MANTRA);
@@ -119,16 +120,16 @@ describe('JapamCounterContext (PR #40/#93 bead-count logic)', () => {
     expect(api.getEntry(MANTRA)).toEqual({ count: 0, rounds: 0, updatedAt: 0 });
   });
 
-  test('a single call can add many beads at once (batched delta)', () => {
-    mount();
+  test('a single call can add many beads at once (batched delta)', async () => {
+    await mount();
     act(() => {
       api.increment(MANTRA, 5);
     });
     expect(api.getEntry(MANTRA).count).toBe(5);
   });
 
-  test('several increments in ONE tick compose instead of clobbering', () => {
-    mount();
+  test('several increments in ONE tick compose instead of clobbering', async () => {
+    await mount();
     act(() => {
       api.increment(MANTRA); // +1
       api.increment(MANTRA, 2); // +2
@@ -138,8 +139,8 @@ describe('JapamCounterContext (PR #40/#93 bead-count logic)', () => {
     expect(api.getEntry(MANTRA).count).toBe(4);
   });
 
-  test('a batch that crosses the round boundary rolls over correctly', () => {
-    mount();
+  test('a batch that crosses the round boundary rolls over correctly', async () => {
+    await mount();
     act(() => {
       api.increment(MANTRA, JAPAM_BEADS_PER_ROUND + 2);
     });

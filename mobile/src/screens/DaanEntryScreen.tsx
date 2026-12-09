@@ -11,6 +11,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import ReaderHeader from '@/components/ReaderHeader';
+import StorageReadNotice from '@/components/StorageReadNotice';
 import TextField from '@/components/TextField';
 import KeyboardAwareScrollView from '@/components/KeyboardAwareScrollView';
 import { parseDaanAmount } from '@/data/daan/amount';
@@ -48,7 +49,7 @@ function localIsoDate(d: Date): string {
 export default function DaanEntryScreen({ navigation, route }: Props) {
   const { colors, typography, spacing, radii } = useTheme();
   const { lang } = useGitaLanguage();
-  const { addEntry, isLoading } = useDaanLedger();
+  const { addEntry, isLoading, storageStatus, storageUnreadable, retryLoad } = useDaanLedger();
   const titleFont = scriptTitleFont(lang, typography.readerTitle.fontFamily);
   const bodyFont = scriptBodyFont(lang, typography.meaning.fontFamily);
 
@@ -158,6 +159,11 @@ export default function DaanEntryScreen({ navigation, route }: Props) {
         contentContainerStyle={{ paddingHorizontal: spacing.readingGutter, paddingBottom: spacing.xxl }}
         keyboardShouldPersistTaps="handled"
       >
+        {storageStatus === 'error' ? (
+          <View style={{ marginTop: 12 }}>
+            <StorageReadNotice kind="daan" unreadable={storageUnreadable} onRetry={() => { void retryLoad(); }} />
+          </View>
+        ) : null}
         <Text style={fieldLabelStyle}>{contentByLang(lang, 'तिथि — स्वतः', 'Tithi — automatic')}</Text>
         <View
           testID="daan-entry-tithi"
