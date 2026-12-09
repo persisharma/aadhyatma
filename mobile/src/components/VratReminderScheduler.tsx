@@ -13,6 +13,7 @@ import { usePanchangLocation } from '@/contexts/PanchangLocationContext';
 import { subscribeObservanceStore } from '@/panchang/observanceStore';
 import { warmObservanceCache } from '@/panchang/observanceCache';
 import { publishReminderScope } from '@/notifications/observanceReminderScope';
+import { exactObservanceYears, isObservanceDataReady } from '@/panchang/festivalEngine';
 import { runWhenIdle } from '@/utils/runWhenIdle';
 
 let vratTail = Promise.resolve();
@@ -33,6 +34,11 @@ function startOfLocalDay(d: Date): Date {
  * PRD-28: a family's chosen visarjan (`arcChoiceStore`) rides this same
  * family as extra inputs — the solved date gets the evening-before and 07:00
  * day-of notices vrat followers already know. No choice ⇒ no input.
+ *
+ * Nothing is armed (so nothing is cancelled) until the selected city's current
+ * and next observance years are loaded; the store's revision re-runs this once
+ * they land. Publishing the scope is what lets `<FestiveReminderScheduler>` arm,
+ * so it is published even when the Vrat arm itself fails.
  */
 export default function VratReminderScheduler() {
   const { follows, reminderDefault, isLoading } = useVratFollows();
@@ -75,10 +81,18 @@ export default function VratReminderScheduler() {
         const now = new Date();
         const today = startOfLocalDay(now);
         const inputs = followedVratReminderInputs(follows, reminderDefault, today, calendarSystem, location);
+        const year = today.getFullYear();
+        // The read starts an uncovered Ujjain year's scan, even with no follows.
+        exactObservanceYears(year, calendarSystem, location);
+        if (![year, year + 1].every(y => isObservanceDataReady(y, calendarSystem, location))) return;
         const covered = new Set<string>();
         inputs.push(...visarjanReminderInputs(arcChoices, today, calendarSystem));
         if (cancelled) return;
-        await scheduleVratReminders(inputs, now, lang, covered);
+        try {
+          await scheduleVratReminders(inputs, now, lang, covered);
+        } catch (error) {
+          console.warn('[VratReminderScheduler] arm failed; publishing the scope anyway', error);
+        }
         if (!cancelled) publishReminderScope({ city: location, system: calendarSystem, covered });
       }).catch(() => undefined);
     });

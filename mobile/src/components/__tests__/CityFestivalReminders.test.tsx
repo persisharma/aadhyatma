@@ -66,6 +66,9 @@ test('the pending festival follows the selected Panchang city, calendar and perm
     const entries: StoredObservanceEntry[] = scanned.map(({ rule, date }) =>
       [rule.id, [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-')]);
     await act(async () => setStoredObservanceYear('guwahati', 'purnimant', 2027, entries));
+    // Reminders wait for both years the city warm loads.
+    expect(holi().map(s => s.identifier)).toEqual(['festive-reminder:holi:2027-03-22']);
+    await act(async () => setStoredObservanceYear('guwahati', 'purnimant', 2028, []));
     expect(getObservancesForDate(new Date(2027, 2, 23), 'purnimant', mockLocation).some(o => o.rule.id === 'holi')).toBe(true);
     expect(holi().map(s => s.identifier)).toEqual(['festive-reminder:holi:2027-03-23']);
     expect(holi()[0].trigger.date.getHours()).toBe(7);
@@ -100,10 +103,14 @@ test('the pending festival follows the selected Panchang city, calendar and perm
     mockDefault.advanceDays = 0;
     mockSystem = 'amanta';
     await render();
-    expect(holi()).toEqual([]);
+    // Until the amanta years load, the queued reminders are kept, not cancelled.
+    expect(holi().map(s => s.identifier).sort()).toEqual(['vrat-reminder:holi:advance:2027-03-23', 'vrat-reminder:holi:dayOf:2027-03-23']);
     mockRejectVrat = true;
-    await act(async () => setStoredObservanceYear('guwahati', 'amanta', 2027, [['holi', '2027-03-23']]));
-    expect(holi().map(s => s.identifier)).toEqual(['festive-reminder:holi:2027-03-23']);
+    await act(async () => {
+      setStoredObservanceYear('guwahati', 'amanta', 2027, [['holi', '2027-03-24']]);
+      setStoredObservanceYear('guwahati', 'amanta', 2028, []);
+    });
+    expect(holi().map(s => s.identifier)).toEqual(['festive-reminder:holi:2027-03-24']);
     mockEnabled = false;
     await render();
     expect(holi()).toEqual([]);
@@ -121,7 +128,10 @@ test('the pending festival follows the selected Panchang city, calendar and perm
     await act(async () => setStoredObservanceYear('delhi', 'amanta', 2027, [['holi', '2027-03-21']]));
     expect(holi()[0].content.body).toContain('Ujjain');
     mockLocation = toPanchangLocation(getCityById('mumbai')!, 'city');
-    await act(async () => setStoredObservanceYear('mumbai', 'amanta', 2027, [['holi', '2027-03-22']]));
+    await act(async () => {
+      setStoredObservanceYear('mumbai', 'amanta', 2027, [['holi', '2027-03-22']]);
+      setStoredObservanceYear('mumbai', 'amanta', 2028, []);
+    });
     await render();
     expect(holi()[0].content.body).toContain('Mumbai');
     mockFollows = [{ ruleId: 'holi', order: 0 }];
