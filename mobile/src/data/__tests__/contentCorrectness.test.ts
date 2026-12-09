@@ -683,8 +683,12 @@ assert.equal(libraryById.get('gayatri-chalisa')?.sub, '40 चौपाई + 3 �
 assert.equal(libraryById.get('durga-chalisa')?.sub, '40 चौपाई + 1 दोहा · अर्थ सहित');
 assert.equal(libraryById.get('khatu-shyam-chalisa')?.sub, '40 चौपाई + 2 दोहा · अर्थ सहित');
 assert.equal(libraryById.get('sundarkand')?.sub, '16 अनुभाग · 354 पद');
-assert.match(libraryById.get('ramcharitmanas')?.nameHi || '', /मंगलाचरण/);
-assert.doesNotMatch(libraryById.get('ramcharitmanas')?.sub || '', /अंश|Excerpt/i);
+const ramcharitmanas = libraryById.get('ramcharitmanas');
+assert.equal(ramcharitmanas?.nameHi, 'रामचरितमानस');
+assert.equal(ramcharitmanas?.nameEn, 'Ramcharitmanas');
+assert.match(ramcharitmanas?.sub || '', /^मंगलाचरण · /);
+assert.match(ramcharitmanas?.subEn || '', /^Mangalacharan · /);
+assert.doesNotMatch(ramcharitmanas?.sub || '', /अंश|Excerpt/i);
 assert.doesNotMatch(libraryById.get('vishnu-sahasranama')?.nameHi || '', /अंश/);
 assert.equal(libraryById.get('vishnu-sahasranama')?.sub, 'पूर्ण सहस्रनाम · आरम्भ और फलश्रुति सहित');
 assert.equal(libraryById.get('vishnu-sahasranama')?.subEn, 'Complete thousand-name hymn with invocation and closing verses');

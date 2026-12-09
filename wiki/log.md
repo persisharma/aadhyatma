@@ -1673,3 +1673,7 @@ integrations/device-registry.md records per-event validation on POST /api/mobile
 
 ## [2026-12-09] ingest | Festival and Vrat reminders survive a cold start
 Festive reminders no longer arm before `<VratReminderScheduler>` publishes the calculation scope (a null city planned zero dates and cancelled the family on every launch). The Vrat scheduler waits for the selected city's current and next observance years before arming, and publishes the scope even when its arm throws. design.md §38 festive bullet + [[notifications]] gotcha synced. Follow-ups not addressed: visarjan reminder inputs still use Ujjain dates; empty calendar years; a city whose year scan fails keeps the previous city's notices (no retry until the next launch).
+
+## [2026-12-09] ingest | Pustakalay Granth shelf and bundled artwork registry
+
+Updated [[subsystems/readers]] with direct book navigation, shared resume behavior, and the chapter/day thumbnail registry.
