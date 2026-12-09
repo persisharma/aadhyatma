@@ -9,10 +9,10 @@ import TextField from '@/components/TextField';
 import FeatureIcon from '@/components/FeatureIcon';
 import CategoryCard from '@/components/CategoryCard';
 import CategoryIcon, { type CategoryIconKey } from '@/components/CategoryIcon';
-import { vratKathaThumbnail } from '@assets/library-thumbnails';
+import { granthThumbnails, vratKathaThumbnail } from '@assets/library-thumbnails';
 import LibraryThumbnail from '@/components/LibraryThumbnail';
 import LibraryCard from '@/components/LibraryCard';
-import ListingCard, { ListingSectionHeader } from '@/components/ListingCard';
+import ListingCard from '@/components/ListingCard';
 import { useLibraryEntryNavigation } from '@/components/useLibraryEntryNavigation';
 import TodayRecommendationsRow from '@/components/TodayRecommendationsRow';
 import DeityDayLinks from '@/components/DeityDayLinks';
@@ -45,6 +45,9 @@ type Shelf = {
   icon: CategoryIconKey | React.ReactElement;
   open: () => void;
   category?: ContentCategory;
+  testID?: string;
+  status?: LibraryEntry['status'];
+  hasNew?: boolean;
 };
 type Row = Pick<Shelf, 'hi' | 'en' | 'open'> & { book?: LibraryEntry };
 const granths = library.filter(entry => entry.category === 'granth' && !entry.hidden);
@@ -58,8 +61,8 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
   const features = route.params?.features;
   const tabs = navigation.getParent<NavigationProp<TabParamList>>();
   const { lang } = useGitaLanguage();
-  const { colors, spacing, typography } = useTheme();
-  const { hasNewInCategory, markSeen } = useNewContent();
+  const { colors, radii, spacing, typography } = useTheme();
+  const { hasNewInCategory, isNew, markSeen } = useNewContent();
   const { openEntry, resumeSheet } = useLibraryEntryNavigation(navigation);
   const { width, fontScale } = useWindowDimensions();
   const [query, setQuery] = useState('');
@@ -215,8 +218,7 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
       ...bhog,
       ...giving,
     ].filter((r) => fold([r.hi, r.en, label(r.hi, r.en)].join(' ')).includes(term));
-  // Match the regular ListCard frame. Give the longer titles the same
-  // two-line budget as their neighbours and let text grow at accessibility sizes.
+  // Mixed search results keep the ListCard reading actions.
   const bookTitle = lang === 'en' ? typography.listingTitleLatin : typography.listingTitle;
   const bookRowMinHeight = Math.max(90, Math.ceil(bookTitle.lineHeight * fontScale * 2) + 46);
   const bookCard = (entry: LibraryEntry, onPress: () => void) => (
@@ -229,6 +231,22 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
       onPress={entry.status === 'active' ? onPress : undefined}
     />
   );
+  const granthTile = (entry: LibraryEntry): Shelf => {
+    const artwork = granthThumbnails[entry.id];
+    return {
+      hi: entry.nameHi,
+      en: entry.nameEn,
+      icon: artwork ? (
+        <View style={styles.granthArtwork}>
+          <LibraryThumbnail source={artwork} borderRadius={radii.md} />
+        </View>
+      ) : 'granth',
+      open: () => openEntry(entry),
+      testID: `library-granth-${entry.id}`,
+      status: entry.status,
+      hasNew: isNew(entry.id),
+    };
+  };
   const group = (hi: string, en: string, items: Shelf[], covers = false) => {
     const columns = covers || fontScale > 1.2 ? 2 : 3;
     const w = Math.floor((width - 2 * spacing.lg - (columns - 1) * 10) / columns);
@@ -242,14 +260,15 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
         </Text>
         <View style={styles.grid}>
           {items.map((item) => (
-            <View key={item.en} style={{ width: w }}>
+            <View key={item.testID ?? item.en} style={{ width: w }}>
               <CategoryCard
+                testID={item.testID}
                 variant="launcher"
-                status="active"
+                status={item.status ?? 'active'}
                 nameHi={item.hi}
                 nameEn={item.en}
                 launcherLabelLines={2}
-                hasNew={!!item.category && hasNewInCategory(item.category)}
+                hasNew={item.hasNew ?? (!!item.category && hasNewInCategory(item.category))}
                 onPress={item.open}
                 icon={
                   covers ? (
@@ -331,10 +350,7 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
               {features && group('सभी सुविधाएँ', 'All features', tools)}
               {features ? group('ग्रन्थ और कथा', 'Books and kathas', [books, kathas], true) : (
                 <>
-                  <View style={[styles.group, { gap: spacing.md }]}>
-                    <ListingSectionHeader>{label('ग्रन्थ', 'Sacred Books')}</ListingSectionHeader>
-                    {granths.map(entry => bookCard(entry, () => openEntry(entry)))}
-                  </View>
+                  {group('ग्रन्थ', 'Sacred Books', granths.map(granthTile))}
                   <View style={styles.group}>
                     <ListingCard
                       testID="library-vrat-kathas"
@@ -368,5 +384,6 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
 const styles = StyleSheet.create({
   root: { flex: 1 },
   group: { marginTop: 20, gap: 10 },
+  granthArtwork: { width: 56, height: 56 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
 });

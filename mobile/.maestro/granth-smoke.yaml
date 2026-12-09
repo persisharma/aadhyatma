@@ -12,10 +12,11 @@ appId: com.prashantsharma.vedansh
 ---
 - runFlow: _launch.yaml
 
-# The Pustakalay landing page lists Granths directly.
+# The Pustakalay landing page opens books directly from its category grid.
 - runFlow: _open-reading-library.yaml
 - assertVisible: { id: library-granth-srimad-bhagavatam }
-- takeScreenshot: granth-shelf
+- assertVisible: { id: library-granth-gita-saar }
+- takeScreenshot: granth-grid
 - tapOn: { id: library-granth-srimad-bhagavatam }
 - tapOn:
     text: "Start over from the beginning"
