@@ -35,8 +35,51 @@ const RECITATION_KEY = "@vedansh/stotram-recitations";
 
 type SankalpMap = Record<string, JapaSankalp>;
 
+/** Counts and vows are written only after both were read and decoded. A failed read
+ *  or an undecodable record keeps the stored bytes and blocks every counter write
+ *  until Retry reads them (design.md §35.3, the routine list's 'block' policy). */
+export type JapamStorageStatus = 'loading' | 'ready' | 'error';
+
+type ReadResult<T> = { ok: true; value: T } | { ok: false; unreadable: boolean };
+
+async function readRecord<T>(key: string, empty: T, decode: (raw: string) => T): Promise<ReadResult<T>> {
+  let raw: string | null;
+  try {
+    raw = await AsyncStorage.getItem(key);
+  } catch {
+    return { ok: false, unreadable: false };
+  }
+  if (raw === null) return { ok: true, value: empty };
+  try {
+    return { ok: true, value: decode(raw) };
+  } catch {
+    return { ok: false, unreadable: true };
+  }
+}
+
+function isPlainMap(value: unknown): value is Record<string, unknown> {
+  return !!value && typeof value === 'object' && !Array.isArray(value);
+}
+
+function decodeCounts(raw: string): EntryMap {
+  const value: unknown = JSON.parse(raw);
+  if (!isPlainMap(value)) throw new Error('Invalid japam counts');
+  return value as EntryMap;
+}
+
+function decodeSankalps(raw: string): SankalpMap {
+  const value: unknown = JSON.parse(raw);
+  if (!isPlainMap(value)) throw new Error('Invalid japa sankalps');
+  return parseJapaSankalps(value);
+}
+
 type JapamCounterContextValue = {
   isLoading: boolean;
+  storageStatus: JapamStorageStatus;
+  /** True when stored counts or vows exist but cannot be decoded. */
+  storageUnreadable: boolean;
+  /** Re-reads counts and vows after a failed or undecodable read. */
+  retryLoad: () => void;
   entries: Readonly<EntryMap>;
   recitations: Readonly<RecitationMap>;
   countRecitation: (sourceId: string) => void;
@@ -61,6 +104,9 @@ const EMPTY: JapamCounterEntry = { count: 0, rounds: 0, updatedAt: 0 };
 
 const JapamCounterContext = createContext<JapamCounterContextValue>({
   isLoading: true,
+  storageStatus: 'loading',
+  storageUnreadable: false,
+  retryLoad: () => {},
   entries: {},
   recitations: {},
   countRecitation: () => {},
@@ -80,7 +126,11 @@ export function JapamCounterProvider({ children }: { children: React.ReactNode }
   const [recitations, setRecitations] = useState<RecitationMap>({});
   const recitationRef = useRef<RecitationMap>({});
   const writeQueue = useRef(Promise.resolve());
-  const [isLoading, setIsLoading] = useState(true);
+  const [hymnsLoading, setHymnsLoading] = useState(true);
+  const [storageStatus, setStorageStatus] = useState<JapamStorageStatus>('loading');
+  const isLoading = hymnsLoading || storageStatus === 'loading';
+  const [storageUnreadable, setStorageUnreadable] = useState(false);
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const { logJapaBead, logJapaRound } = useUserActivity();
 
   // Mirror of `entries` that is updated synchronously by `persist`, so that
@@ -91,38 +141,46 @@ export function JapamCounterProvider({ children }: { children: React.ReactNode }
   entriesRef.current = entries;
   const sankalpsRef = useRef<SankalpMap>({});
   sankalpsRef.current = sankalps;
-  // Sankalp progress is only credited once the stored vows are known; a bead
+  // Counts and vows are only written once both stored records are known; a bead
   // arriving earlier must never be applied to an empty map and then overwritten.
-  const sankalpsHydratedRef = useRef(false);
+  const writableRef = useRef(false);
 
   useEffect(() => {
-    const counts = AsyncStorage.getItem(STORAGE_KEY)
-      .then((raw) => {
-        if (raw) {
-          try {
-            const parsed = JSON.parse(raw);
-            if (parsed && typeof parsed === 'object') setEntries(parsed as EntryMap);
-          } catch {
-            /* corrupted JSON — leave empty */
-          }
-        }
-      })
-      .catch(() => undefined);
-    const vows = AsyncStorage.getItem(SANKALP_STORAGE_KEY)
-      .then((raw) => {
-        if (!raw) return;
-        try {
-          const parsed = parseJapaSankalps(JSON.parse(raw));
-          sankalpsRef.current = parsed;
-          setSankalps(parsed);
-        } catch {
-          /* corrupted JSON — no sankalps */
-        }
-      })
-      .catch(() => undefined)
-      .finally(() => {
-        sankalpsHydratedRef.current = true;
-      });
+    let active = true;
+    setStorageStatus('loading');
+    void Promise.all([
+      readRecord<EntryMap>(STORAGE_KEY, {}, decodeCounts),
+      readRecord<SankalpMap>(SANKALP_STORAGE_KEY, {}, decodeSankalps),
+    ]).then(([counts, vows]) => {
+      if (!active) return;
+      // A record that did read is shown even while the other blocks writes.
+      if (counts.ok) {
+        entriesRef.current = counts.value;
+        setEntries(counts.value);
+      }
+      if (vows.ok) {
+        sankalpsRef.current = vows.value;
+        setSankalps(vows.value);
+      }
+      if (counts.ok && vows.ok) {
+        writableRef.current = true;
+        setStorageUnreadable(false);
+        setStorageStatus('ready');
+      } else {
+        setStorageUnreadable((!counts.ok && counts.unreadable) || (!vows.ok && vows.unreadable));
+        setStorageStatus('error');
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [loadAttempt]);
+
+  const retryLoad = useCallback(() => {
+    if (!writableRef.current && storageStatus === 'error') setLoadAttempt((n) => n + 1);
+  }, [storageStatus]);
+
+  useEffect(() => {
     const hymns = AsyncStorage.getItem(RECITATION_KEY).then(raw => {
       if (!raw) return;
       const saved: RecitationMap = {};
@@ -133,7 +191,7 @@ export function JapamCounterProvider({ children }: { children: React.ReactNode }
       recitationRef.current = saved;
       setRecitations(saved);
     }).catch(() => undefined);
-    Promise.all([counts, vows, hymns]).finally(() => setIsLoading(false));
+    void hymns.finally(() => setHymnsLoading(false));
   }, []);
 
   const countRecitation = useCallback((sourceId: string) => {
@@ -164,8 +222,9 @@ export function JapamCounterProvider({ children }: { children: React.ReactNode }
 
   const increment = useCallback(
     (mantraId: string, beads: number = 1): JapamCounterEntry => {
-      const n = beads > 0 ? Math.floor(beads) : 1;
       const current = entriesRef.current[mantraId] ?? EMPTY;
+      if (!writableRef.current) return current;
+      const n = beads > 0 ? Math.floor(beads) : 1;
       const total = current.count + n;
       const completedRounds = Math.floor(total / JAPAM_BEADS_PER_ROUND);
       const updated: JapamCounterEntry = {
@@ -174,7 +233,7 @@ export function JapamCounterProvider({ children }: { children: React.ReactNode }
         updatedAt: Date.now(),
       };
       persist({ ...entriesRef.current, [mantraId]: updated });
-      const vow = sankalpsHydratedRef.current ? sankalpsRef.current[mantraId] : undefined;
+      const vow = sankalpsRef.current[mantraId];
       if (vow && vow.completedAt === undefined) {
         persistSankalps({ ...sankalpsRef.current, [mantraId]: addSankalpJapa(vow, n, updated.updatedAt) });
       }
@@ -188,7 +247,7 @@ export function JapamCounterProvider({ children }: { children: React.ReactNode }
   const resetBeads = useCallback(
     (mantraId: string) => {
       const current = entriesRef.current[mantraId];
-      if (!current || current.count === 0) return;
+      if (!writableRef.current || !current || current.count === 0) return;
       persist({
         ...entriesRef.current,
         [mantraId]: { ...current, count: 0, updatedAt: Date.now() },
@@ -199,7 +258,7 @@ export function JapamCounterProvider({ children }: { children: React.ReactNode }
 
   const clear = useCallback(
     (mantraId: string) => {
-      if (!(mantraId in entriesRef.current)) return;
+      if (!writableRef.current || !(mantraId in entriesRef.current)) return;
       const next = { ...entriesRef.current };
       delete next[mantraId];
       persist(next);
@@ -214,7 +273,7 @@ export function JapamCounterProvider({ children }: { children: React.ReactNode }
 
   const takeSankalp = useCallback(
     (mantraId: string, unit: JapaSankalpUnit, amount: number): JapaSankalp | null => {
-      if (!sankalpsHydratedRef.current) return null;
+      if (!writableRef.current) return null;
       const next = takeJapaSankalp(sankalpsRef.current[mantraId], unit, amount, Date.now());
       if (next) persistSankalps({ ...sankalpsRef.current, [mantraId]: next });
       return next;
@@ -224,7 +283,7 @@ export function JapamCounterProvider({ children }: { children: React.ReactNode }
 
   const releaseSankalp = useCallback(
     (mantraId: string) => {
-      if (!(mantraId in sankalpsRef.current)) return;
+      if (!writableRef.current || !(mantraId in sankalpsRef.current)) return;
       const next = { ...sankalpsRef.current };
       delete next[mantraId];
       persistSankalps(next);
@@ -236,6 +295,9 @@ export function JapamCounterProvider({ children }: { children: React.ReactNode }
     <JapamCounterContext.Provider
       value={{
         isLoading,
+        storageStatus,
+        storageUnreadable,
+        retryLoad,
         entries,
         recitations,
         countRecitation,

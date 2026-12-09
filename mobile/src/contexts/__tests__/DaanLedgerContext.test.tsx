@@ -120,3 +120,51 @@ test('queued add/removal use the latest durable state, not a stale render', asyn
   expect(JSON.parse(mockSetItem.mock.calls.at(-1)![1]).entries.map((e: DaanLedgerEntry) => e.id)).toEqual(['new']);
   await act(async () => tree.unmount());
 });
+
+// A register the app cannot decode must never be overwritten (design.md §73.1).
+test.each([
+  ['bad JSON', '{not json'],
+  ['a newer payload version', JSON.stringify({ version: 2, entries: [VALID_ENTRY] })],
+  ['a payload without an entries list', JSON.stringify({ version: 1, rows: [VALID_ENTRY] })],
+])('%s is preserved: add and remove refuse to write', async (_label, bytes) => {
+  mockGetItem.mockResolvedValue(bytes);
+  const { tree, value } = await renderWithProvider();
+  let added: boolean | undefined;
+  let removed: boolean | undefined;
+  await act(async () => {
+    added = await value().addEntry({ ...VALID_ENTRY, id: 'new' });
+    removed = await value().removeEntry(VALID_ENTRY.id);
+  });
+  expect(mockSetItem).not.toHaveBeenCalled();
+  expect(added).toBe(false);
+  expect(removed).toBe(false);
+  expect(value().storageStatus).toBe('error');
+  expect(value().storageUnreadable).toBe(true);
+  await act(async () => tree.unmount());
+});
+
+test('a failed read reports an error; Retry re-reads and later adds keep the register', async () => {
+  mockGetItem.mockRejectedValueOnce(new Error('read failed'));
+  const { tree, value } = await renderWithProvider();
+  expect(value().storageStatus).toBe('error');
+  expect(value().storageUnreadable).toBe(false);
+  mockGetItem.mockResolvedValue(JSON.stringify({ version: 1, entries: [VALID_ENTRY] }));
+  await act(async () => { await value().retryLoad(); });
+  expect(value().storageStatus).toBe('ready');
+  expect(value().entries).toEqual([VALID_ENTRY]);
+  await act(async () => { await value().addEntry({ ...VALID_ENTRY, id: 'new' }); });
+  expect(JSON.parse(mockSetItem.mock.calls.at(-1)![1]).entries.map((e: DaanLedgerEntry) => e.id)).toEqual(['new', VALID_ENTRY.id]);
+  await act(async () => tree.unmount());
+});
+
+test('Retry after an unreadable register is repaired loads it', async () => {
+  mockGetItem.mockResolvedValue('{not json');
+  const { tree, value } = await renderWithProvider();
+  expect(value().storageUnreadable).toBe(true);
+  mockGetItem.mockResolvedValue(JSON.stringify({ version: 1, entries: [VALID_ENTRY] }));
+  await act(async () => { await value().retryLoad(); });
+  expect(value().storageStatus).toBe('ready');
+  expect(value().storageUnreadable).toBe(false);
+  expect(value().entries).toEqual([VALID_ENTRY]);
+  await act(async () => tree.unmount());
+});
