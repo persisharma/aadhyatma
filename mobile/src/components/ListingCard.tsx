@@ -58,12 +58,14 @@ type Props = ReadingActions & {
   footer?: React.ReactNode;
   accessibilityValue?: AccessibilityValue;
   thumbnail: React.ReactNode;
+  /** Keep catalogue artwork at a fixed square when the copy makes the row taller. */
+  squareThumbnail?: boolean;
   onPress: () => void;
   /** Defaults to `eyebrow. title. meta. Tap to open.` (the Maestro selector shape). */
   accessibilityLabel?: string;
 };
 
-export default function ListingCard({ testID, title, wrapTitle, eyebrow, description, meta, progress, thumbnail, onPress, accessibilityLabel, accessibilityValue, footer, onLongPress, accessibilityActions, onAccessibilityAction, secondary, variant = 'standard', language, action, showChevron = true, actionCount = 1 }: Props) {
+export default function ListingCard({ testID, title, wrapTitle, eyebrow, description, meta, progress, thumbnail, squareThumbnail, onPress, accessibilityLabel, accessibilityValue, footer, onLongPress, accessibilityActions, onAccessibilityAction, secondary, variant = 'standard', language, action, showChevron = true, actionCount = 1 }: Props) {
   const { colors, radii, typography } = useTheme();
   const { lang: readingLang } = useGitaLanguage();
   const lang = language ?? readingLang;
@@ -88,7 +90,7 @@ export default function ListingCard({ testID, title, wrapTitle, eyebrow, descrip
       action={action} tone={special ? 'catalog' : 'reading'}
       style={special ? (upcoming ? styles.upcomingCard : [styles.observanceCard, actionCount === 2 && { minHeight: 104 }]) : [styles.card, readingAction && styles.cardWithAction]}
       contentStyle={special ? (upcoming ? styles.upcomingContent : styles.observanceContent) : readingAction ? styles.readingContent : undefined}>
-      <View testID={testID ? `${testID}-thumb` : undefined} style={[special ? (upcoming ? styles.upcomingThumb : styles.observanceThumb) : styles.thumb, { borderRadius: radii.sm, backgroundColor: colors.parchmentSoft }]}>
+      <View testID={testID ? `${testID}-thumb` : undefined} style={[special ? (upcoming ? styles.upcomingThumb : styles.observanceThumb) : squareThumbnail ? styles.squareThumb : styles.thumb, { borderRadius: radii.sm, backgroundColor: colors.parchmentSoft }]}>
         {thumbnail}
       </View>
       <View style={[styles.body, upcoming && styles.upcomingBody]}>
@@ -237,6 +239,13 @@ const styles = StyleSheet.create({
   },
   cardWithAction: { flexDirection: 'column', padding: 0, gap: 0, alignItems: 'stretch' },
   readingContent,
+  squareThumb: {
+    width: LISTING_THUMB_WIDTH,
+    height: LISTING_THUMB_WIDTH,
+    alignSelf: 'center',
+    flexShrink: 0,
+    overflow: 'hidden',
+  },
   thumb: {
     width: LISTING_THUMB_WIDTH,
     minHeight: LISTING_THUMB_MIN_HEIGHT,

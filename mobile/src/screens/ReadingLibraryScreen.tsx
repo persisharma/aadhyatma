@@ -253,6 +253,8 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
                           ? require('../../assets/home-readings/gita.jpg')
                           : require('../../assets/sanatan-parichay/basics.webp')
                       }
+                      resizeMode="contain"
+                      accessible={false}
                       style={{ width: w - 2, height: 70, borderRadius: 16 }}
                     />
                   ) : typeof item.icon === 'string' ? (
@@ -333,6 +335,7 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
                       title={label(kathas.hi, kathas.en)}
                       meta={null}
                       wrapTitle
+                      squareThumbnail
                       thumbnail={<LibraryThumbnail source={vratKathaThumbnail} />}
                       onPress={kathas.open}
                     />

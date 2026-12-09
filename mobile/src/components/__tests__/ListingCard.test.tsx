@@ -79,6 +79,24 @@ test('the thumb is 92 wide and stretches to the card height from a 4:5 minimum',
   expect(LISTING_THUMB_MIN_HEIGHT / LISTING_THUMB_WIDTH).toBeCloseTo(5 / 4);
 });
 
+test('library artwork keeps its whole image within a 92-point square beside long titles', () => {
+  const { default: LibraryThumbnail } = require('../LibraryThumbnail');
+  const { tree, texts } = render({
+    testID: 'card',
+    title: 'From Nanda’s courtyard to the shelter of Govardhan',
+    meta: '6 stories',
+    wrapTitle: true,
+    squareThumbnail: true,
+    thumbnail: <LibraryThumbnail source={1} />,
+  });
+  const thumb = tree.root.findByProps({ testID: 'card-thumb' });
+  const frame = Object.assign({}, ...thumb.props.style);
+  expect(frame).toMatchObject({ width: 92, height: 92, alignSelf: 'center' });
+  expect(frame.minHeight).toBeUndefined();
+  expect(thumb.findByType('Image' as any).props.resizeMode).toBe('contain');
+  expect(texts[0].props.numberOfLines).toBeUndefined();
+});
+
 test('a wide painting is cover-cropped around its focal point once the thumb is measured', () => {
   let tree!: TestRenderer.ReactTestRenderer;
   act(() => { tree = TestRenderer.create(<ListingThumbImage source={1} focusX={0.68} />); });

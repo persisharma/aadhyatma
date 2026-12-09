@@ -9,7 +9,7 @@ export default function LibraryThumbnail({ source, borderRadius }: {
     <Image
       source={source}
       style={[styles.fill, { borderRadius }]}
-      resizeMode="cover"
+      resizeMode="contain"
       accessible={false}
       {...PAINTED_ICON_DECODE}
     />
