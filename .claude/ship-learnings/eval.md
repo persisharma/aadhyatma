@@ -51,3 +51,10 @@ Learnings are auto-captured after each /ship run. Read before starting the phase
 **Category:** config
 **Example:** The rating-flywheel plan's original AC #3 (Android usage-only no-first-ask) was dropped during adversarial review because it conflicted with a shipped rule/test. At eval, that criterion is intentionally descoped — not a miss. The remaining ACs (reading-complete fires once + no-floor eligibility, 7-day cooldown, MAX_ASKS=3 cap, 30-day low-star, terminal store hand-off, no PII/copy) all map to passing tests.
 **Resolution pattern:** When adversarial review mutates the plan, annotate which ACs were removed and why, then eval only the surviving set so a descoped item isn't scored as a failure.
+
+### PR-B first-run opt-in: all acceptance criteria met; one criterion dropped by owner mid-plan
+
+**Seen:** 1x — 2026-12-09
+**Category:** scope
+**Example:** The ship-plan PR-B listed 5 changes incl. "reduce launch promo frequency". The owner decided mid-plan ("dont supress") to leave the launch promo untouched, so that criterion was dropped — not failed. Final scope: tour trim 25->7, opt-in gate, reminder reason copy. All remaining criteria verified (tests + native sim). Recording the drop explicitly so a future reader doesn't read it as an incomplete deliverable.
+**Resolution pattern:** When an owner removes a planned item, mark it "dropped per owner" in the eval table rather than silently omitting it — the plan still lists it, and the gap would otherwise look like a miss.

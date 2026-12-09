@@ -129,7 +129,7 @@ describe('FeatureTour', () => {
     const tree = mount();
     expect(mockDispatch).toHaveBeenCalled();
     const first = mockDispatch.mock.calls[0][0];
-    expect(first.payload.name).toBe(tourSteps[0].navigateTo.name); // HomeTab
+    expect(first.payload.name).toBe(tourSteps[0].navigateTo.name); // DailyBhaktiTab
     expect(allText(tree)).toContain(`1 / ${tourSteps.length}`);
     expect(queryA11y(tree, 'Skip tour')).toBeDefined();
   });
@@ -160,7 +160,7 @@ describe('FeatureTour', () => {
 
     expect(allText(tree)).toContain(`2 / ${tourSteps.length}`);
     const nav = mockDispatch.mock.calls.at(-1)![0];
-    expect(nav.payload.name).toBe(tourSteps[1].navigateTo.name); // DailyBhaktiTab
+    expect(nav.payload.name).toBe(tourSteps[1].navigateTo.name); // PanchangTab
   });
 
   test('Back is a no-op on the first step (guarded), Skip completes the tour', () => {

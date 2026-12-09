@@ -3,8 +3,10 @@ import TestRenderer, { act } from 'react-test-renderer';
 import FestiveReminderScheduler from '../FestiveReminderScheduler';
 import { ensurePakshaWindowAsync, hydrateSmaranSolves, persistSmaranSolves } from '@/panchang/pitruSmaranSolves';
 import { schedulePitruPakshaReminders } from '@/notifications/pitruPakshaScheduler';
-import { scheduleFestiveReminders } from '@/notifications/festiveScheduler';
+import { cancelAllFestiveReminders, scheduleFestiveReminders } from '@/notifications/festiveScheduler';
 import { getNextOccurrence, getRuleById } from '@/panchang/vratCatalog';
+import { publishReminderScope } from '@/notifications/observanceReminderScope';
+import { getCityById, toPanchangLocation } from '@/panchang/locations';
 
 jest.mock('react-native', () => ({
   AppState: { currentState: 'active', addEventListener: () => ({ remove: jest.fn() }) },
@@ -36,7 +38,15 @@ jest.mock('@/panchang/pitruSmaranSolves', () => ({
 let tree: TestRenderer.ReactTestRenderer | undefined;
 const window = { purnima: new Date(2026, 8, 26), start: new Date(2026, 8, 27), end: new Date(2026, 9, 10) };
 beforeEach(() => { jest.clearAllMocks(); mockVrat.follows = []; (ensurePakshaWindowAsync as jest.Mock).mockResolvedValue(window); });
-afterEach(() => { act(() => tree?.unmount()); tree = undefined; });
+afterEach(() => { act(() => tree?.unmount()); tree = undefined; publishReminderScope(null); });
+
+test('arms nothing and cancels nothing until the Vrat scheduler publishes its scope', async () => {
+  await act(async () => { tree = TestRenderer.create(<FestiveReminderScheduler />); });
+  expect(scheduleFestiveReminders).not.toHaveBeenCalled();
+  expect(cancelAllFestiveReminders).not.toHaveBeenCalled();
+  await act(async () => publishReminderScope({ city: toPanchangLocation(getCityById('ujjain')!, 'city'), system: 'purnimant', covered: new Set() }));
+  expect(scheduleFestiveReminders).toHaveBeenCalledTimes(1);
+});
 
 test('hydrates annual answers before solving cooperatively and persists before scheduling', async () => {
   await act(async () => { tree = TestRenderer.create(<FestiveReminderScheduler />); });
@@ -73,6 +83,7 @@ test('tells the festive planner which dates a followed vrat already announces (B
   (getRuleById as jest.Mock).mockReturnValue({ id: 'janmashtami', nameHi: 'जन्माष्टमी', nameEn: 'Janmashtami' });
   (getNextOccurrence as jest.Mock).mockReturnValue({ date: occ });
   mockVrat.follows = [{ ruleId: 'janmashtami', order: 0, reminder: { advanceDays: 0, dayOf: true, dayOfTime: { hour: 7, minute: 0 } } }];
+  publishReminderScope({ city: toPanchangLocation(getCityById('ujjain')!, 'city'), system: 'purnimant', covered: new Set() });
   await act(async () => { tree = TestRenderer.create(<FestiveReminderScheduler />); });
   const covered = (scheduleFestiveReminders as jest.Mock).mock.calls[0][3] as Set<string>;
   expect([...covered]).toEqual([`janmashtami:${key}`]);
