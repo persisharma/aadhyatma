@@ -26,10 +26,10 @@ export default function RoutineStorageBoundary({ children, needsMarks = false }:
     ? pick(lang, { en: 'Saved routines could not be loaded.', hi: 'सहेजी गई साधनाएँ लोड नहीं हो सकीं।', gu: 'સાચવેલી સાધનાઓ લોડ થઈ શકી નથી.', kn: 'ಉಳಿಸಿದ ಸಾಧನೆಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.' })
     : !loadFailed
     ? pick(lang, {
-      en: 'Your latest routine change could not be saved on this device.',
-      hi: 'साधना में किया गया आपका पिछला बदलाव इस डिवाइस पर सहेजा नहीं जा सका।',
-      gu: 'સાધનામાં કરેલો તમારો છેલ્લો ફેરફાર આ ઉપકરણ પર સાચવી શકાયો નથી.',
-      kn: 'ಸಾಧನೆಯಲ್ಲಿ ನೀವು ಮಾಡಿದ ಇತ್ತೀಚಿನ ಬದಲಾವಣೆಯನ್ನು ಈ ಸಾಧನದಲ್ಲಿ ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.',
+      en: 'Your latest routine change could not be saved.',
+      hi: 'साधना में किया गया आपका पिछला बदलाव सहेजा नहीं जा सका।',
+      gu: 'સાધનામાં કરેલો તમારો છેલ્લો ફેરફાર સાચવી શકાયો નથી.',
+      kn: 'ಸಾಧನೆಯಲ್ಲಿ ನೀವು ಮಾಡಿದ ಇತ್ತೀಚಿನ ಬದಲಾವಣೆಯನ್ನು ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.',
     })
     : pick(lang, { en: 'Saved practice progress could not be loaded.', hi: 'साधना की सहेजी गई प्रगति लोड नहीं हो सकी।', gu: 'સાધનાની સાચવેલી પ્રગતિ લોડ થઈ શકી નથી.', kn: 'ಉಳಿಸಿದ ಸಾಧನೆಯ ಪ್ರಗತಿಯನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.' });
   return <>

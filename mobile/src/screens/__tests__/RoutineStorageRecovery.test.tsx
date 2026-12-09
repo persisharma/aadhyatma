@@ -174,10 +174,10 @@ it.each<[Lang, string]>([['en','Retry'], ['hi','फिर प्रयास क
 });
 
 it.each<[string, Lang, string, string]>([
-  [list, 'en', 'Retry', 'Your latest routine change could not be saved on this device.'],
-  [done, 'hi', 'फिर प्रयास करें', 'साधना में किया गया आपका पिछला बदलाव इस डिवाइस पर सहेजा नहीं जा सका।'],
-  [list, 'gu', 'ફરી પ્રયાસ કરો', 'સાધનામાં કરેલો તમારો છેલ્લો ફેરફાર આ ઉપકરણ પર સાચવી શકાયો નથી.'],
-  [done, 'kn', 'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ', 'ಸಾಧನೆಯಲ್ಲಿ ನೀವು ಮಾಡಿದ ಇತ್ತೀಚಿನ ಬದಲಾವಣೆಯನ್ನು ಈ ಸಾಧನದಲ್ಲಿ ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.'],
+  [list, 'en', 'Retry', 'Your latest routine change could not be saved.'],
+  [done, 'hi', 'फिर प्रयास करें', 'साधना में किया गया आपका पिछला बदलाव सहेजा नहीं जा सका।'],
+  [list, 'gu', 'ફરી પ્રયાસ કરો', 'સાધનામાં કરેલો તમારો છેલ્લો ફેરફાર સાચવી શકાયો નથી.'],
+  [done, 'kn', 'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ', 'ಸಾಧನೆಯಲ್ಲಿ ನೀವು ಮಾಡಿದ ಇತ್ತೀಚಿನ ಬದಲಾವಣೆಯನ್ನು ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.'],
 ])('surfaces a failed %s write in %s and saves the latest value on Retry', async (key, lang, label, message) => {
   mockLang = lang;
   await mount();

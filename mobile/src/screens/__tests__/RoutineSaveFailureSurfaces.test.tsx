@@ -22,7 +22,7 @@ jest.mock('@/components/RoutineShell', () => ({ RoutineShell: ({ children }: Rea
 jest.mock('@/data/texts', () => ({ library: [{ id: 'hanuman', status: 'active', category: 'chalisa', deities: ['hanuman'], nameHi: 'हनुमान', nameEn: 'Hanuman' }] }));
 
 const key = '@vedansh/routines';
-const message = 'Your latest routine change could not be saved on this device.';
+const message = 'Your latest routine change could not be saved.';
 let ctx!: ReturnType<typeof useRoutines>;
 function Probe() { ctx = useRoutines(); return null; }
 
