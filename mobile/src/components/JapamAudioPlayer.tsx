@@ -362,22 +362,22 @@ function ActiveAudioPlayer({
   }, [player, clearCapTimer]);
 
   const playLabel = isPlaying
-    ? pick(lang, { hi: 'विराम', en: 'Pause', gu: 'વિરામ', kn: 'ವಿರಾಮ' })
-    : pick(lang, { hi: 'चलाएँ', en: 'Play', gu: 'ચલાવો', kn: 'ಚಲಾಯಿಸಿ' });
-  const tempoLabel = pick(lang, { hi: 'गति', en: 'Tempo', gu: 'ગતિ', kn: 'ಗತಿ' });
+    ? pick(lang, { hi: 'विराम', en: 'Pause', gu: 'વિરામ', kn: 'ವಿರಾಮ', mr: 'विराम', te: 'విరామం' })
+    : pick(lang, { hi: 'चलाएँ', en: 'Play', gu: 'ચલાવો', kn: 'ಚಲಾಯಿಸಿ', mr: 'चालवा', te: 'ప్లే చేయండి' });
+  const tempoLabel = pick(lang, { hi: 'गति', en: 'Tempo', gu: 'ગતિ', kn: 'ಗತಿ', mr: 'गती', te: 'గతి' });
   const a11yPlay = isPlaying ? 'Pause auto-chant' : 'Play auto-chant';
   const labelHeadFont =
     lang === 'gu'
       ? fontFamilies.gujaratiBold
       : lang === 'kn'
         ? fontFamilies.kannadaBold
-        : typography.readerTitle.fontFamily;
+        : lang === 'te' ? fontFamilies.teluguBold : typography.readerTitle.fontFamily;
   const labelSubFont =
     lang === 'gu'
       ? fontFamilies.gujarati
       : lang === 'kn'
         ? fontFamilies.kannada
-        : typography.cardLatin.fontFamily;
+        : lang === 'te' ? fontFamilies.telugu : typography.cardLatin.fontFamily;
 
   if (layout === 'rail') {
     return (
@@ -463,12 +463,14 @@ function UnavailableNotice({ lang, rate = 1, onRateChange, layout = 'row', onRet
         en: 'Preparing audio…',
         gu: 'ધ્વનિ તૈયાર થઈ રહી છે…',
         kn: 'ಧ್ವನಿ ಸಿದ್ಧವಾಗುತ್ತಿದೆ…',
+        mr: 'ध्वनी तयार होत आहे…',
+        te: 'ధ్వని సిద్ధమవుతోంది…',
       })
     : pick(lang, {
         hi: 'इस मंत्र की ध्वनि उपलब्ध नहीं है',
         en: 'Audio not available',
         gu: 'આ મંત્રનો ધ્વનિ ઉપલબ્ધ નથી',
-        kn: 'ಈ ಮಂತ್ರದ ಧ್ವನಿ ಲಭ್ಯವಿಲ್ಲ',
+        kn: 'ಈ ಮಂತ್ರದ ಧ್ವನಿ ಲಭ್ಯವಿಲ್ಲ', mr: 'या मंत्राचा ध्वनी उपलब्ध नाही', te: 'ఈ మంత్ర ధ్వని అందుబాటులో లేదు',
       });
   const a11yLabel = variant === 'loading' ? 'Preparing audio' : 'Audio not available';
   const noticeFont =
@@ -476,11 +478,12 @@ function UnavailableNotice({ lang, rate = 1, onRateChange, layout = 'row', onRet
       ? fontFamilies.gujarati
       : lang === 'kn'
         ? fontFamilies.kannada
-        : typography.swipeHint.fontFamily;
+        : lang === 'te' ? fontFamilies.telugu : typography.swipeHint.fontFamily;
   if (onRetry) {
     const label = pick(lang, {
       en: 'Retry audio', hi: 'ध्वनि फिर से लोड करें',
       gu: 'ધ્વનિ ફરી લોડ કરો', kn: 'ಧ್ವನಿಯನ್ನು ಮತ್ತೆ ಲೋಡ್ ಮಾಡಿ',
+      mr: 'ध्वनी पुन्हा लोड करा', te: 'ధ్వనిని మళ్లీ లోడ్ చేయండి',
     });
     const rail = layout === 'rail';
     const tempo = onRateChange && <JapamTempoControl iconOnly={rail} value={rate} onChange={onRateChange} lang={lang} fontFamily={noticeFont} />;

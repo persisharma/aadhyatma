@@ -37,6 +37,7 @@ function Capture() {
   return null;
 }
 
+/** Mounts and waits for the stored counts and vows: no write may precede that read. */
 async function mount() {
   await act(async () => {
     TestRenderer.create(
@@ -44,11 +45,6 @@ async function mount() {
         <Capture />
       </JapamCounterProvider>
     );
-  });
-  // Let the async load settle so the load-success flags are set before mutating —
-  // the real UI disables the counter (`disabled={counterLoading}`) until then.
-  await act(async () => {
-    for (let i = 0; i < 6; i++) await Promise.resolve();
   });
 }
 

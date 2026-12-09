@@ -10,7 +10,7 @@ import { useGitaLanguage } from '@/data/gita/language';
 import { useTheme } from '@/theme/ThemeContext';
 import { titleFontByLang } from '@/utils/langType';
 import { orderTitlesByLanguage } from '@/utils/titleByLanguage';
-import { pick } from '@/utils/localize';
+import { authoredByLang, pick } from '@/utils/localize';
 import type { HomeStackParamList } from '@/navigation/types';
 
 /** The seven-kanda comic shelf (design.md §76.2). Shipped kandas open their
@@ -19,8 +19,8 @@ import type { HomeStackParamList } from '@/navigation/types';
 export default function RamayanComicScreen({ navigation }: NativeStackScreenProps<HomeStackParamList, 'RamayanComic'>) {
   const { lang } = useGitaLanguage();
   const { colors, spacing, typography } = useTheme();
-  const title = pick(lang, { hi: 'रामायण कॉमिक', en: 'Ramayana Comic', gu: 'રામાયણ કોમિક', kn: 'ರಾಮಾಯಣ ಕಾಮಿಕ್' });
-  const prompt = pick(lang, { hi: 'कौन-सा काण्ड पढ़ेंगे?', en: 'Which kanda shall we read?', gu: 'કયો કાંડ વાંચશો?', kn: 'ಯಾವ ಕಾಂಡವನ್ನು ಓದುತ್ತೀರಿ?' });
+  const title = pick(lang, { hi: 'रामायण कॉमिक', en: 'Ramayana Comic', gu: 'રામાયણ કોમિક', kn: 'ರಾಮಾಯಣ ಕಾಮಿಕ್', mr: 'रामायण कॉमिक', te: 'రామాయణ కామిక్' });
+  const prompt = pick(lang, { hi: 'कौन-सा काण्ड पढ़ेंगे?', en: 'Which kanda shall we read?', gu: 'કયો કાંડ વાંચશો?', kn: 'ಯಾವ ಕಾಂಡವನ್ನು ಓದುತ್ತೀರಿ?', mr: 'कोणता कांड वाचूया?', te: 'ఏ కాండ చదువుదాం?' });
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.parchment }} edges={['top', 'left', 'right']}>
       <ReaderHeader title={title} onBack={() => navigation.goBack()} variant="index" />
@@ -29,15 +29,17 @@ export default function RamayanComicScreen({ navigation }: NativeStackScreenProp
         {ramayanaKandas.map(kanda => {
           const comic = kanda.comicId ? comicById(kanda.comicId) : undefined;
           const ordered = orderTitlesByLanguage(lang, kanda.name.hi, kanda.name.en, CARD_TITLE_SIZES);
-          const primary = { ...ordered.primary, text: lang === 'gu' ? kanda.name.gu : lang === 'kn' ? kanda.name.kn : ordered.primary.text };
+          const primary = { ...ordered.primary, text: lang === 'hi' || lang === 'en' ? ordered.primary.text : authoredByLang(lang, kanda.name) };
           const meta = comic
             ? pick(lang, {
                 hi: `${comic.episodeCount} प्रसंग · सचित्र`,
                 en: `${comic.episodeCount} episodes · illustrated`,
                 gu: `${comic.episodeCount} પ્રસંગ · સચિત્ર`,
                 kn: `${comic.episodeCount} ಪ್ರಸಂಗಗಳು · ಚಿತ್ರಸಹಿತ`,
+                mr: `${comic.episodeCount} प्रसंग · सचित्र`,
+                te: `${comic.episodeCount} ప్రసంగాలు · సచిత్రం`,
               })
-            : pick(lang, { hi: 'जल्द आएँगे', en: 'Coming soon', gu: 'જલ્દી આવશે', kn: 'ಶೀಘ್ರದಲ್ಲೇ ಬರಲಿದೆ' });
+            : pick(lang, { hi: 'जल्द आएँगे', en: 'Coming soon', gu: 'જલ્દી આવશે', kn: 'ಶೀಘ್ರದಲ್ಲೇ ಬರಲಿದೆ', mr: 'लवकरच येतील', te: 'త్వరలో వస్తాయి' });
           return (
             <ListCard
               key={kanda.id}

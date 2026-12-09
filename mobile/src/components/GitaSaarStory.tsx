@@ -56,6 +56,8 @@ export function GitaSaarStoryHero({
           en: 'Wisdom through a story',
           gu: 'એક પ્રસંગથી સમજો',
           kn: 'ಒಂದು ಪ್ರಸಂಗದ ಮೂಲಕ ಅರಿಯಿರಿ',
+          mr: 'एका प्रसंगातून समजून घ्या',
+          te: 'ఒక ప్రసంగం ద్వారా తెలుసుకోండి',
         })}
       </ProseParagraph>
       <ProseParagraph
@@ -111,6 +113,8 @@ export function GitaSaarStoryDoor({
             en: 'This theme’s story',
             gu: 'આ વિષયનો પ્રસંગ',
             kn: 'ಈ ವಿಷಯದ ಪ್ರಸಂಗ',
+            mr: 'या विषयाचा प्रसंग',
+            te: 'ఈ విషయపు ప్రసంగం',
           })}
         </ProseParagraph>
         <ProseParagraph style={[heading, { fontSize: 16, lineHeight: 27 }]}>
@@ -127,10 +131,12 @@ export function GitaSaarStoryDetails({
   themeId,
   onOpenGitaRef,
   onOpenRamayanRef,
+  onOpenBhagavatamRef,
 }: {
   themeId: string;
   onOpenGitaRef?: (chapter: number, verse: number) => void;
   onOpenRamayanRef?: (kanda: number, sarga: number) => void;
+  onOpenBhagavatamRef?: (verseRef: string) => void;
 }) {
   const story = gitaSaarStories[themeId];
   const { colors, lang, copy, body, heading, label } = useStoryStyle();
@@ -146,12 +152,16 @@ export function GitaSaarStoryDetails({
                 en: 'From scripture · abridged',
                 gu: 'ગ્રંથ પ્રસંગ · સંક્ષેપ',
                 kn: 'ಗ್ರಂಥ ಪ್ರಸಂಗ · ಸಂಕ್ಷೇಪ',
+                mr: 'ग्रंथ प्रसंग · संक्षेप',
+                te: 'గ్రంథ ప్రసంగం · సంక్షేపం',
               }
             : {
                 hi: 'कथा · संक्षिप्त रूपांतर',
                 en: 'Story · abridged retelling',
                 gu: 'કથા · સંક્ષિપ્ત રૂપાંતર',
                 kn: 'ಕಥೆ · ಸಂಕ್ಷಿಪ್ತ ರೂಪಾಂತರ',
+                mr: 'कथा · संक्षिप्त रूपांतर',
+                te: 'కథ · సంక్షిప్త రూపాంతరం',
               }
         )}
       </ProseParagraph>
@@ -202,6 +212,8 @@ export function GitaSaarStoryDetails({
             en: 'The connection to the Gita',
             gu: 'ગીતા સાથેનો સંબંધ',
             kn: 'ಗೀತೆಯೊಂದಿಗಿನ ಸಂಬಂಧ',
+            mr: 'गीतेशी संबंध',
+            te: 'గీతతో సంబంధం',
           })}
         </ProseParagraph>
         <ProseParagraph style={[body, { color: colors.ink, marginTop: 10 }]}>
@@ -226,6 +238,8 @@ export function GitaSaarStoryDetails({
                     en: `Gita ${ref}`,
                     gu: `ગીતા ${ref}`,
                     kn: `ಗೀತೆ ${ref}`,
+                    mr: `गीता ${ref}`,
+                    te: `గీత ${ref}`,
                   })}
                 </ProseParagraph>
                 <AppIcon name="next" color={colors.saffronDeep} size={14} />
@@ -244,6 +258,8 @@ export function GitaSaarStoryDetails({
             en: 'What this looks like today',
             gu: 'તમારા દિવસમાં આનો અર્થ',
             kn: 'ನಿಮ್ಮ ದಿನದಲ್ಲಿ ಇದರ ರೂಪ',
+            mr: 'तुमच्या दिवसात याचे रूप',
+            te: 'మీ రోజులో దీని రూపం',
           })}
         </ProseParagraph>
         <ProseParagraph style={[body, { marginTop: 10 }]}>
@@ -256,34 +272,30 @@ export function GitaSaarStoryDetails({
           en: 'Related readings in Vedansh',
           gu: 'ઍપમાં સંબંધિત પાઠ',
           kn: 'ಆ್ಯಪ್‌ನಲ್ಲಿ ಸಂಬಂಧಿತ ಪಠ್ಯಗಳು',
+          mr: 'ॲपमधील संबंधित पाठ',
+          te: 'యాప్‌లో సంబంధిత పాఠాలు',
         })}
       </ProseParagraph>
       }
       {story.sources.filter(source => source.inAppRef).map((source) => {
-        const passage = contentByLang(lang, source.passageHi ?? source.passage, source.passage);
         const ref = source.inAppRef;
-        const citation = `${copy(source.title)} · ${passage}`;
         if (!ref) return null;
-        const canOpen =
-          ref.kind === 'gita' ? Boolean(onOpenGitaRef) : Boolean(onOpenRamayanRef);
+        const passage = ref.kind === 'bhagavatam' ? ref.verseRef
+          : contentByLang(lang, source.passageHi ?? source.passage, source.passage);
+        const citation = `${copy(source.title)} · ${passage}`;
+        const [key, open] = ref.kind === 'gita'
+          ? [`gita-${ref.chapter}.${ref.verse}`, onOpenGitaRef && (() => onOpenGitaRef(ref.chapter, ref.verse))]
+          : ref.kind === 'valmiki-ramayan'
+            ? [`valmiki-${ref.kanda}.${ref.sarga}`, onOpenRamayanRef && (() => onOpenRamayanRef(ref.kanda, ref.sarga))]
+            : [`bhagavatam-${ref.verseRef}`, onOpenBhagavatamRef && (() => onOpenBhagavatamRef(ref.verseRef))];
         return (
           <Pressable
-            key={ref.kind === 'gita' ? `gita-${ref.chapter}.${ref.verse}` : `valmiki-${ref.kanda}.${ref.sarga}`}
-            testID={
-              ref.kind === 'gita'
-                ? `gita-saar-source-gita-${ref.chapter}.${ref.verse}`
-                : `gita-saar-source-valmiki-${ref.kanda}.${ref.sarga}`
-            }
+            key={key}
+            testID={`gita-saar-source-${key}`}
             accessibilityRole="button"
-            accessibilityLabel={`Read in Vedansh ${source.passage}`}
-            disabled={!canOpen}
-            onPress={() => {
-              if (ref.kind === 'gita') {
-                onOpenGitaRef?.(ref.chapter, ref.verse);
-              } else {
-                onOpenRamayanRef?.(ref.kanda, ref.sarga);
-              }
-            }}
+            accessibilityLabel={`Read in Vedansh ${passage}`}
+            disabled={!open}
+            onPress={open}
             style={[styles.source, { borderColor: colors.divider }]}
           >
             <AppIcon name="text" color={colors.saffronDeep} size={16} />

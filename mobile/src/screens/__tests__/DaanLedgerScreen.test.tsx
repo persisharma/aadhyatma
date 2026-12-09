@@ -105,3 +105,18 @@ test('a stale confirmation cannot delete a newly selected record', async () => {
   await act(async () => old()); expect(mockSetItem).not.toHaveBeenCalled();
   await press('daan-remove-confirm'); expect(stored()).toEqual([entry]);
 });
+
+test('an unreadable register shows the notice, not the empty state, and Retry loads a repaired one', async () => {
+  const unreadable = JSON.stringify({ version: 2, entries: [entry] });
+  mockStored = unreadable;
+  await mount();
+  expect(node('storage-read-notice')).toBeDefined();
+  expect(node('daan-ledger-empty-katha')).toBeUndefined();
+  expect(node('daan-ledger-export')).toBeUndefined();
+  expect(mockSetItem).not.toHaveBeenCalled();
+  expect(mockStored).toBe(unreadable);
+  mockStored = JSON.stringify({ version: 1, entries: [entry] });
+  await press('storage-read-retry');
+  expect(node('storage-read-notice')).toBeUndefined();
+  expect(node('daan-entry-one')).toBeDefined();
+});

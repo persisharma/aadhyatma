@@ -88,16 +88,29 @@ export function sanitizeLedgerEntry(entry: DaanLedgerEntry): DaanLedgerEntry {
   };
 }
 
-export function parseLedgerPayload(raw: string): DaanLedgerEntry[] {
+/**
+ * Hydration reader: `null` when the stored register cannot be decoded (bad JSON,
+ * another shape, or an unknown/newer payload version). The caller must then keep
+ * the stored bytes and refuse writes (design.md §73.1). Malformed rows inside a
+ * readable register are still dropped (the read-side gupt guarantee).
+ */
+export function readLedgerPayload(raw: string): DaanLedgerEntry[] | null {
+  let parsed: unknown;
   try {
-    const parsed: unknown = JSON.parse(raw);
-    if (!parsed || typeof parsed !== 'object') return [];
-    const payload = parsed as DaanLedgerPayload;
-    if (payload.version !== DAAN_LEDGER_PAYLOAD_VERSION || !Array.isArray(payload.entries)) return [];
-    return payload.entries.filter(isDaanLedgerEntry);
+    parsed = JSON.parse(raw);
   } catch {
-    return []; // corrupted JSON — treat as empty, never throw during hydration
+    return null;
   }
+  if (!parsed || typeof parsed !== 'object') return null;
+  const payload = parsed as DaanLedgerPayload;
+  if (payload.version !== DAAN_LEDGER_PAYLOAD_VERSION || !Array.isArray(payload.entries)) return null;
+  return payload.entries.filter(isDaanLedgerEntry);
+}
+
+/** Lenient read for display/export checks: an undecodable register reads as empty.
+ *  Never use it for hydration — an empty result would be written back over the bytes. */
+export function parseLedgerPayload(raw: string): DaanLedgerEntry[] {
+  return readLedgerPayload(raw) ?? [];
 }
 
 function csvCell(value: string): string {

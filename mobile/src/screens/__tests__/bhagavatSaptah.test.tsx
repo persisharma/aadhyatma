@@ -4,17 +4,19 @@ import { FlatList } from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { GitaLanguageProvider } from '@/data/gita/language';
-import { saptahDays, storiesForDay, selectedVerseTarget, SAPTAH_ID } from '@/data/bhagavat-saptah';
+import { saptahDays, storiesForDay, saptahRelatedVerse, SAPTAH_ID } from '@/data/bhagavat-saptah';
 import { BookmarksProvider, useBookmarks } from '@/contexts/BookmarksContext';
 import { ReadingProgressProvider, useReadingProgress } from '@/contexts/ReadingProgressContext';
 import { buildBookmarkTarget, buildProgressTarget } from '@/navigation/entryRoutes';
-import { getBhagavatamVerseReference } from '@/data/bhagavatam';
+import { bhagavatamVerseTarget, getBhagavatamVerseReference } from '@/data/bhagavatam';
 import { buildVerseScript } from '@/readAloud/verseScript';
 import { toReadableVerse } from '@/readAloud/verseAdapter';
 import BookmarkButton from '@/components/BookmarkButton';
+import { ListingScope } from '@/components/ListingCard';
 import ReaderPageCounter from '@/components/ReaderPageCounter';
 import SaptahStoryPage from '@/components/SaptahStoryPage';
 import { verseLinesByLang } from '@/utils/localize';
+import BhagavatSaptahDaysScreen from '../BhagavatSaptahDaysScreen';
 import DayReader from '../BhagavatSaptahReaderScreen';
 
 jest.mock('@react-navigation/native', () => ({
@@ -44,13 +46,19 @@ test('all seven sittings retain their prose, inline recitations and canonical ta
     }
   }
   const links = quotes.flatMap(q => {
-    const target = selectedVerseTarget(q.ref);
+    const target = bhagavatamVerseTarget(q.ref);
     if (!target) return [];
     expect(getBhagavatamVerseReference(target.chapter, target.initialIndex)).toBe(q.ref);
     return [q.ref];
   });
   expect(links.sort()).toEqual(['10.25.19', '10.9.18', '4.8.54', '8.3.32']);
-  expect(selectedVerseTarget('10.9.17')).toBeUndefined();
+  expect(bhagavatamVerseTarget('10.9.17')).toBeUndefined();
+  const related = stories.flatMap(story => saptahRelatedVerse[story.id] ?? []);
+  expect(related).toHaveLength(6);
+  for (const ref of related) {
+    const target = bhagavatamVerseTarget(ref)!;
+    expect(getBhagavatamVerseReference(target.chapter, target.initialIndex)).toBe(ref);
+  }
 });
 
 test('a saved prasang reopens at the same day and page through either return path', async () => {
@@ -93,5 +101,26 @@ test('the reader keeps the full day headline on its opening story', async () => 
       );
     });
     expect(tree.root.findAllByType(SaptahStoryPage)[0].props.dayHeading).toBe(saptahDays[3].titleEn);
+  } finally { if (tree) act(() => tree.unmount()); }
+});
+
+test.each([
+  ['mr', 'सात दिवसांत ३६ कथा'],
+  ['te', 'ఏడు రోజుల్లో ౩౬ కథలు'],
+] as const)('the Saptah list renders its introduction in %s', async (lang, introduction) => {
+  let tree!: TestRenderer.ReactTestRenderer;
+  try {
+    await act(async () => {
+      tree = TestRenderer.create(
+        <SafeAreaInsetsContext.Provider value={{ top: 0, bottom: 0, left: 0, right: 0 }}>
+          <GitaLanguageProvider initialLang={lang}>
+            <ReadingProgressProvider>
+              <BhagavatSaptahDaysScreen navigation={{} as never} route={{} as never} />
+            </ReadingProgressProvider>
+          </GitaLanguageProvider>
+        </SafeAreaInsetsContext.Provider>,
+      );
+    });
+    expect(tree.root.findByType(ListingScope).props.children).toContain(introduction);
   } finally { if (tree) act(() => tree.unmount()); }
 });

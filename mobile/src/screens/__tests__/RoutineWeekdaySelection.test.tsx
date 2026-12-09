@@ -31,6 +31,7 @@ afterEach(() => { jest.useRealTimers(); jest.restoreAllMocks(); });
 const names = {
   hi: ['मंगलवार', 'शनिवार'], en: ['Tuesday', 'Saturday'],
   gu: ['મંગળવાર', 'શનિવાર'], kn: ['ಮಂಗಳವಾರ', 'ಶನಿವಾರ'],
+  mr: ['मंगळवार', 'शनिवार'], te: ['మంగళవారం', 'శనివారం'],
 };
 const matrix = (Object.keys(names) as Lang[]).flatMap(lang => ['M', 'L'].map(size => ({ lang, size })));
 it.each(matrix)('edits Saturday from both entry points in $lang at $size', async ({ lang, size }) => {

@@ -1,6 +1,8 @@
 import { kathaChapters, kathaCount, getKathaChapter, KATHA_VACHAN } from '../katha-vachan';
 import { buildBookmarkTarget, buildEntryStartTarget, buildProgressTarget } from '@/navigation/entryRoutes';
 import { formatLocation } from '@/utils/formatLocation';
+import { kathaReading } from '../katha-vachan/readings';
+import { getBhagavatamVerseReference } from '../bhagavatam';
 import { library } from '../texts';
 
 test('the Granth index, all 93 saved locations and all 22 recitations match the manuscript', () => {
@@ -37,4 +39,33 @@ test('the Granth index, all 93 saved locations and all 22 recitations match the 
   }
   expect(ids).toEqual(Array.from({ length: 93 }, (_, i) => `katha-${String(i + 1).padStart(2, '0')}`));
   expect(recitations).toBe(22);
+});
+
+
+test('mapped stories open real Vedansh passages and remaining references stay as text', () => {
+  const stories = kathaChapters.flatMap(({ chapter }) => getKathaChapter(chapter).stories);
+  const mapped = stories.flatMap(story => kathaReading(story.id) ?? []);
+  expect(mapped).toHaveLength(51);
+  for (const { label, destination: [screen, params] } of mapped) {
+    const ref = label.match(/\d+\.\d+(?:\.\d+)?/)?.[0];
+    if (screen === 'BhagavatamReader') {
+      expect(getBhagavatamVerseReference(params.chapter, params.initialIndex!)).toBe(ref);
+    }
+    if (screen === 'ValmikiRamayanReader') {
+      const { verses } = require(`../valmiki-ramayan/chapter-0${params.chapter}.json`);
+      expect(verses[params.initialIndex!].id).toBe(`valmiki-${ref!.replace(/\./g, '-')}`);
+    }
+    if (screen === 'SundarkandReader') {
+      const { verses } = require(`../sundarkand/chapter-${String(params.chapter).padStart(2, '0')}.json`);
+      expect(verses[params.initialIndex!].labelHi.replace(' · ', ' ')).toBe(label.split(' · ').at(-1));
+    }
+    if (screen === 'GitaReader') {
+      const { verses } = require(`../gita/chapter-${String(params.chapter).padStart(2, '0')}.json`);
+      expect(verses[params.initialIndex!].id).toBe(`bg-${ref!.replace('.', '-')}`);
+    }
+  }
+  expect(kathaReading('katha-88')?.destination).toEqual(['VishnuSahasranamaReader', { chapter: 1, initialIndex: 8 }]);
+  expect(kathaReading('katha-25')).toBeUndefined();
+  expect(kathaReading('katha-59')).toBeUndefined();
+  expect(stories.every(story => !/https?:|vedabase|लिंक किए गए पाठ|वेङ्कटेश्वर पाठ|आलोचनात्मक पाठ/i.test(story.reference))).toBe(true);
 });

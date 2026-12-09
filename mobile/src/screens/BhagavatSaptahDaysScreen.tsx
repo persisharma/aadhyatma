@@ -36,6 +36,8 @@ export default function BhagavatSaptahDaysScreen({ navigation }: Props) {
           en: 'An original Vedansh narration in seven sittings, with 36 stories and verses from the Bhāgavatam.',
           gu: 'વેદાંશનું કથાવાચન · સાત દિવસમાં ૩૬ પ્રસંગ અને ભાગવતના મૂળ શ્લોકો.',
           kn: 'ವೇದಾಂಶದ ಕಥಾವಾಚನ · ಏಳು ದಿನಗಳಲ್ಲಿ ೩೬ ಕಥೆಗಳು ಮತ್ತು ಭಾಗವತದ ಮೂಲ ಪದ್ಯಗಳು.',
+          mr: 'वेदांशाचे कथावाचन · सात दिवसांत ३६ कथा आणि भागवताचे मूळ श्लोक.',
+          te: 'వేదాంశ్ కథావాచనం · ఏడు రోజుల్లో ౩౬ కథలు, భాగవత మూల శ్లోకాలు.',
         })}</ListingScope>
         {last && resumeDay != null && saptahDays[resumeDay - 1] && (
           <ListCard testID="saptah-resume"

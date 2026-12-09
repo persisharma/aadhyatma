@@ -146,7 +146,7 @@ test('legacy and canonical aarti saves share a filter and preserve exact routes'
   });
 });
 
-test.each(['hi', 'en', 'gu', 'kn'] as Lang[])('localized filters grow without scaling caps in %s', async (lang) => {
+test.each(['hi', 'en', 'gu', 'kn', 'mr', 'te'] as Lang[])('localized filters grow without scaling caps in %s', async (lang) => {
   const tree = await mount(mixed, lang, 'L');
   const filter = control(tree, 'saved-source-bhagavad-gita');
   expect(filter.props.accessibilityLabel).toBe(`${contentByLang(lang, 'भगवद् गीता', 'Bhagavad Gītā')}, 2`);
@@ -213,7 +213,7 @@ test('recreated settings screen retains selection through storage hydration afte
 const recoveryCases = ['rejected', 'broken JSON', 'object', 'mixed array', 'invalid record'] as const;
 test.each(Array.from({ length: 20 }, (_, i) => ({
   fault: recoveryCases[i % recoveryCases.length],
-  lang: (['hi', 'en', 'gu', 'kn'] as Lang[])[i % 4],
+  lang: (['hi', 'en', 'gu', 'kn', 'mr', 'te'] as Lang[])[i % 6],
   size: Math.floor(i / 4) % 2 ? 'L' : 'M',
 })))('$fault preserves bytes through blocked mutations and retry ($lang/$size)', async ({ fault, lang, size }) => {
   const ab = mixed.slice(0, 2);
@@ -229,7 +229,7 @@ test.each(Array.from({ length: 20 }, (_, i) => ({
   try {
     const tree = await mount(undefined, lang, size);
     expect(control(tree, 'saved-retry').findByType(Text).props.children).toBe({
-      en: 'Retry', hi: 'फिर से कोशिश करें', gu: 'ફરી પ્રયાસ કરો', kn: 'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ',
+      en: 'Retry', hi: 'फिर से कोशिश करें', gu: 'ફરી પ્રયાસ કરો', kn: 'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ', mr: 'पुन्हा प्रयत्न करा', te: 'మళ్లీ ప్రయత్నించండి',
     }[lang]);
     expect(tree.root.findAllByType(Text).map(n => n.props.children)).not.toContain('No verses saved yet');
     const retry = control(tree, 'saved-retry').props.onPress;

@@ -12,13 +12,13 @@ const MONTHS_HI = ['जन', 'फ़र', 'मार्च', 'अप्रै', 
 
 export function nextObservanceLabel(lang: Lang): string {
   return pick(lang, {
-    hi: 'अगली तिथि', en: 'Next observance', gu: 'આગામી તિથિ', kn: 'ಮುಂದಿನ ತಿಥಿ',
+    hi: 'अगली तिथि', en: 'Next observance', gu: 'આગામી તિથિ', kn: 'ಮುಂದಿನ ತಿಥಿ', mr: 'पुढील तिथी', te: 'తదుపరి తిథి',
   });
 }
 
 export function followingObservanceLabel(lang: Lang): string {
   return pick(lang, {
-    hi: 'उसके बाद की तिथि', en: 'Following observance', gu: 'ત્યાર પછીની તિથિ', kn: 'ಅದರ ನಂತರದ ತಿಥಿ',
+    hi: 'उसके बाद की तिथि', en: 'Following observance', gu: 'ત્યાર પછીની તિથિ', kn: 'ಅದರ ನಂತರದ ತಿಥಿ', mr: 'त्यानंतरची तिथी', te: 'ఆ తర్వాతి తిథి',
   });
 }
 
@@ -29,7 +29,7 @@ export function startOfLocalDay(d: Date): Date {
 function monthName(monthIndex: number, lang: Lang): string {
   if (lang === 'en') return MONTHS_EN[monthIndex];
   const hi = MONTHS_HI[monthIndex];
-  return lang === 'hi' ? hi : transliterateDevanagari(hi, lang);
+  return lang === 'hi' || lang === 'mr' ? hi : transliterateDevanagari(hi, lang);
 }
 
 /** `21 सित` — the ObservanceList right-column short date. */
@@ -51,10 +51,10 @@ export function observanceDateWithYearCue(date: Date, today: Date, lang: Lang): 
   const label = fullDate(date, lang);
   const yearsAhead = date.getFullYear() - today.getFullYear();
   if (yearsAhead === 0) {
-    return `${label} (${pick(lang, { en: 'This year', hi: 'इस वर्ष', gu: 'આ વર્ષે', kn: 'ಈ ವರ್ಷ' })})`;
+    return `${label} (${pick(lang, { en: 'This year', hi: 'इस वर्ष', gu: 'આ વર્ષે', kn: 'ಈ ವರ್ಷ', mr: 'या वर्षी', te: 'ఈ సంవత్సరం' })})`;
   }
   if (yearsAhead === 1) {
-    return `${label} (${pick(lang, { en: 'Next year', hi: 'अगले वर्ष', gu: 'આવતા વર્ષે', kn: 'ಮುಂದಿನ ವರ್ಷ' })})`;
+    return `${label} (${pick(lang, { en: 'Next year', hi: 'अगले वर्ष', gu: 'આવતા વર્ષે', kn: 'ಮುಂದಿನ ವರ್ಷ', mr: 'पुढील वर्षी', te: 'వచ్చే సంవత్సరం' })})`;
   }
   return label;
 }
@@ -85,7 +85,7 @@ export function entryCaption(entry: Pick<SmaranEntry, 'tithiRule'>, lang: Lang):
     return contentByLang(lang, 'तिथि अज्ञात — सर्वपितृ अमावस्या', 'Tithi unknown — Sarvapitri Amavasya');
   }
   const hi = tithiRuleLabel(entry.tithiRule, 'hi');
-  return lang === 'en' ? tithiRuleLabel(entry.tithiRule, 'en') : lang === 'hi' ? hi : transliterateDevanagari(hi, lang);
+  return lang === 'en' ? tithiRuleLabel(entry.tithiRule, 'en') : lang === 'hi' || lang === 'mr' ? hi : transliterateDevanagari(hi, lang);
 }
 
 /** The row's display name: relation, with the optional personal name appended. */
@@ -93,7 +93,7 @@ export function entryDisplayName(entry: Pick<SmaranEntry, 'relation' | 'name'>, 
   const labels = relationLabels(entry.relation);
   const relation = lang === 'en'
     ? labels.labelEn
-    : lang === 'hi'
+    : lang === 'hi' || lang === 'mr'
       ? labels.labelHi
       : transliterateDevanagari(labels.labelHi, lang);
   const name = entry.name?.trim();

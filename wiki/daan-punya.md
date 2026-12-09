@@ -1,8 +1,8 @@
 ---
 title: Daan Punya
 type: subsystem
-sources: [mobile/src/data/daan/, mobile/src/contexts/DaanLedgerContext.tsx, mobile/src/components/CategoryIcon.tsx, mobile/src/screens/HomeScreen.tsx, mobile/src/screens/DaanPunyaScreen.tsx, mobile/src/screens/DaanJourneyScreen.tsx, mobile/src/screens/DaanLedgerScreen.tsx, mobile/src/screens/DaanEntryScreen.tsx, mobile/src/screens/DaanDirectoryScreen.tsx, mobile/src/screens/DaanDirectoryDetailScreen.tsx, mobile/src/screens/DaanKathaScreen.tsx, mobile/src/screens/ObservanceDetailScreen.tsx, mobile/src/navigation/types.ts, docs/roadmap/prds/26-daan-punya.md, RULEBOOK.md, design.md]
-last_verified_date: 2026-10-06
+sources: [mobile/src/data/daan/, mobile/src/contexts/DaanLedgerContext.tsx, mobile/src/components/StorageReadNotice.tsx, mobile/src/components/CategoryIcon.tsx, mobile/src/screens/HomeScreen.tsx, mobile/src/screens/DaanPunyaScreen.tsx, mobile/src/screens/DaanJourneyScreen.tsx, mobile/src/screens/DaanLedgerScreen.tsx, mobile/src/screens/DaanEntryScreen.tsx, mobile/src/screens/DaanDirectoryScreen.tsx, mobile/src/screens/DaanDirectoryDetailScreen.tsx, mobile/src/screens/DaanKathaScreen.tsx, mobile/src/screens/ObservanceDetailScreen.tsx, mobile/src/navigation/types.ts, docs/roadmap/prds/26-daan-punya.md, RULEBOOK.md, design.md]
+last_verified_date: 2026-12-09
 confidence: high
 status: current
 ---
@@ -36,7 +36,8 @@ content is generated from the registries, so it cannot drift from the code).
   sanitizer, tithi stamp, CSV), `index.ts` (verified-only accessors +
   `getDaanOccasionForRule`).
 - **State** — `DaanLedgerContext` (AsyncStorage `@vedansh/daan-ledger:v1`,
-  versioned payload, PitruSmaran hydration pattern).
+  versioned payload). Hydration uses `readLedgerPayload` (null = undecodable);
+  see "Unreadable register" below.
 - **Screens** — DaanPunya (educate home, Home + More + Panchang stacks,
   **built to the Option B canvas since Nov 2026**: a 440pt painted today card —
   Annapurna painting under a night gradient, today's daan (festival folded in)
@@ -162,3 +163,6 @@ Native iOS/Android layout, screen-reader focus and lifecycle acceptance remain r
 
 ### Audit integration follow-up (18 November 2026)
 #705 was merged at `13e51c10`. #703 at `ac0aec45` includes it with no textual Daan conflict, but had never applied its keyboard wrapper or retry helper to Daan. The follow-up uses both shared utilities, awaits durable adds, preserves failed drafts, and serializes add/removal writes. A failed removal stays visible; its confirmation and stable-ID safeguards remain. Native keyboard/device evidence is still pending.
+
+## Unreadable register (December 2026)
+`parseLedgerPayload` used to return `[]` for bad JSON or an unknown/newer `version`, the context marked itself loaded, and the next `addEntry` wrote a one-entry register over the real one. Hydration now uses `readLedgerPayload` (`null` when undecodable; malformed rows inside a readable payload are still dropped). The context exposes `storageStatus` (`loading | ready | error`), `storageUnreadable` and `retryLoad` (queued behind writes). In `error`, add/remove re-read and return `false` without writing. `DaanLedgerScreen` and `DaanEntryScreen` show the shared `StorageReadNotice` (Retry; unreadable copy points to Settings → Report an Error); the ledger hides the empty state/export. `parseLedgerPayload` survives only as the lenient test/display helper — never hydrate with it. design.md §73.1, RULEBOOK §6.

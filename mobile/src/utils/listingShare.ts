@@ -1,5 +1,6 @@
 import type { BackgroundImage } from '@/data/backgroundAsset';
 import type { Lang } from '@/data/gita/language';
+import { LANG_VALUES } from '@/data/gita/langValues';
 import { contentByLang, type LocalizedStrings } from '@/utils/localize';
 import {
   bodyHeightFor,
@@ -22,17 +23,17 @@ export type ListingShareItem = {
   detailEn?: string;
 };
 
-const LANGUAGES: readonly Lang[] = ['hi', 'en', 'gu', 'kn'];
+const LANGUAGES: readonly Lang[] = LANG_VALUES;
 // Three complete rows leave room for long Indic titles and two-line details at
 // the prose card's fixed reading size. A row is never broken across cards.
 const ITEMS_PER_CARD = 3;
-const ADVANCE: Record<Lang, number> = { hi: 0.41, en: 0.44, gu: 0.43, kn: 0.56 };
+const ADVANCE: Record<Lang, number> = { hi: 0.41, en: 0.44, gu: 0.43, kn: 0.56, mr: 0.41, te: 0.56 };
 
 const LABELS: LocalizedStrings = {
-  hi: 'सूची', en: 'Contents', gu: 'સૂચિ', kn: 'ಪಟ್ಟಿ',
+  hi: 'सूची', en: 'Contents', gu: 'સૂચિ', kn: 'ಪಟ್ಟಿ', mr: 'सूची', te: 'జాబితా',
 };
 const SHEET_TITLES: LocalizedStrings = {
-  hi: 'सूची साझा करें', en: 'Share this list', gu: 'સૂચિ શેર કરો', kn: 'ಪಟ್ಟಿ ಹಂಚಿಕೊಳ್ಳಿ',
+  hi: 'सूची साझा करें', en: 'Share this list', gu: 'સૂચિ શેર કરો', kn: 'ಪಟ್ಟಿ ಹಂಚಿಕೊಳ್ಳಿ', mr: 'सूची शेअर करा', te: 'జాబితాను షేర్ చేయండి',
 };
 
 function pageFor(items: readonly ListingShareItem[], lang: Lang, title: string): ProsePage {

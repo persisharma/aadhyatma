@@ -162,15 +162,20 @@ describe('japa sankalp in JapamCounterProvider', () => {
     expect(api.getSankalp(MANTRA)).toMatchObject({ done: 1000, completedAt: expect.any(Number) });
   });
 
-  test('corrupt storage yields no vows and does not block the counter', async () => {
+  // Superseded 9 Dec 2026 (§35.3): an undecodable vow record used to read as "no vows"
+  // and the next bead overwrote it. It is now preserved and counting waits for Retry.
+  test('corrupt storage keeps the stored vows and blocks the counter', async () => {
     mockStore.set(SANKALP_STORAGE_KEY, '{not json');
     await mount();
     expect(api.isLoading).toBe(false);
-    expect(api.sankalps).toEqual({});
+    expect(api.storageStatus).toBe('error');
+    expect(api.storageUnreadable).toBe(true);
     act(() => {
       api.increment(MANTRA);
     });
-    expect(api.getEntry(MANTRA).count).toBe(1);
+    expect(api.getEntry(MANTRA).count).toBe(0);
+    expect(mockStore.get(SANKALP_STORAGE_KEY)).toBe('{not json');
+    expect(mockSetItem).not.toHaveBeenCalled();
   });
 
   test('nothing is credited or written before the stored vows are known', async () => {
