@@ -6,6 +6,11 @@ const { inspectPublicSource, publicModules } = require('../../../../scripts/cont
 test.each([
   '<Text>Sources & context</Text>',
   '<Text>{source.edition}</Text>',
+  '<Text>Read on Vedabase</Text>',
+  'Linking.openURL(story.sourceUrl)',
+  'Linking.openURL(`https://example.com/${story.sourcePath}`)',
+  'openBrowserAsync(url)',
+  '<Text>{story.researchReference}</Text>',
   '<Text>{story.sourceNote}</Text>',
   '<Text>{sanatanSources[id].title}</Text>',
   "L('स्रोत-सत्यापित (PRD-23)', 'Source-verified (PRD-23)')",

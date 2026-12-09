@@ -6,6 +6,7 @@ import type { HomeStackParamList } from '@/navigation/types';
 import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
 import { getKathaChapter, kathaChapters, KATHA_VACHAN, type KathaStory } from '@/data/katha-vachan';
+import { kathaReading } from '@/data/katha-vachan/readings';
 import { contentByLang, pick } from '@/utils/localize';
 import { clampIndex } from '@/utils/clamp';
 import { useBookmarks } from '@/contexts/BookmarksContext';
@@ -116,7 +117,7 @@ function ChapterReader({ chapter, initialIndex, navigation }: {
           else addBookmark({ id: bookmarkId, sourceId: KATHA_VACHAN, chapter: chapter.chapter, verseIndex: currentIndex,
             savedAt: Date.now(), previewHi: current.titleHi, previewEn: current.titleHi });
         }} />
-        <ShareButton busy={busy} onPress={shareStory} accessibilityLabel="Share katha" accessibilityHint="Share this Hindi story with its source reference" />
+        <ShareButton busy={busy} onPress={shareStory} accessibilityLabel="Share katha" accessibilityHint="Share this Hindi story and its scripture reference" />
         <ReadAloudButton control={readAloud} contentLanguage="hi" />
       </View>
       <FlatList ref={listRef} data={pages} horizontal pagingEnabled showsHorizontalScrollIndicator={false}
@@ -135,7 +136,13 @@ function ChapterReader({ chapter, initialIndex, navigation }: {
               : <NextChapterCard width={width} nextTitle={title} lang={lang} />;
           }
           const storyIndex = index - offset;
-          return <KathaVachanPage story={item} width={width} number={chapter.firstStory + storyIndex}>
+          const reading = kathaReading(item.id);
+          return <KathaVachanPage story={item} width={width} number={chapter.firstStory + storyIndex}
+            reading={reading && { label: reading.label, open: () => {
+              autoSlide.stop();
+              if (readAloud.isSpeaking || readAloud.isPaused) readAloud.stop();
+              navigation.push(...reading.destination);
+            } }}>
             {storyIndex === 0 && previous && <Pressable accessibilityRole="button" style={{ minHeight: 48, justifyContent: 'center' }}
               onPress={() => navigation.replace('KathaVachanReader', { chapter: previous.chapter, initialIndex: previous.verseCount - 1 })}>
               <Text style={{ color: colors.saffronDeep }}>{pick(lang, { hi: 'पिछला खंड', en: 'Previous chapter', gu: 'પાછલો ખંડ', kn: 'ಹಿಂದಿನ ಅಧ್ಯಾಯ' })}</Text>

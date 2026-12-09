@@ -1662,3 +1662,9 @@ Audited all ten Granth for the Sundarkand defect (number in the pill and again a
 ## [2026-12-08] ingest | Katha Vachan reader
 
 The reader wiki records the fixed Hindi speech target, global Katha labels, chapter boundary controls and incremental story search.
+
+## [2026-12-09] ingest | Scripture reference routing and coverage
+
+Katha Vachan, Bhagavat Katha Saptah and Gita Saar open verified Vedansh passages.
+Unmapped references stay plain. The reader policy checks outbound handoff calls
+and public editorial fields. The Saptah content parity record lists coverage gaps.

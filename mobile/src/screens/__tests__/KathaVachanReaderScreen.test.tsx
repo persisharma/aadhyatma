@@ -21,7 +21,7 @@ jest.mock('expo-sharing', () => ({
   shareAsync: jest.fn(() => Promise.resolve()),
 }));
 
-// This suite asserts text, source disclosure and progress clamping — not the R2
+// This suite asserts text, scripture references and progress clamping — not the R2
 // background download. Keep the real cache (InteractionManager-deferred fetch +
 // its timers) out of these synchronous renders: its async would otherwise outlive
 // the tests. The download path itself is covered by BackgroundArtwork/shareBackgroundReady.
@@ -57,7 +57,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { HomeStackParamList } from '@/navigation/types';
 
 type Props = NativeStackScreenProps<HomeStackParamList, 'KathaVachanReader'>;
-const navigation = { goBack: jest.fn(), replace: jest.fn() } as unknown as Props['navigation'];
+const navigation = { goBack: jest.fn(), replace: jest.fn(), push: jest.fn() } as unknown as Props['navigation'];
 const group = getKathaChapter(4);
 const route: Props['route'] = { key: 'reader', name: 'KathaVachanReader', params: { chapter: 4, initialIndex: 99 } };
 let bookmarks: ReturnType<typeof useBookmarks>;
@@ -90,7 +90,10 @@ test.each(cases)('opens and bookmarks the saved Hindi story at compact width und
   const body = tree.root.findAllByType(Text).find(node => node.props.children === group.stories[index].bodyHi[0]);
   expect(StyleSheet.flatten(body?.props.style).fontSize).toBe(Math.round(typography.meaning.fontSize * fontScaleFactor(scale)));
   expect(tree.root.findByType(FlatList).props.getItemLayout(null, 0).length).toBe(320);
-  expect(texts).toContain(`पाठ-सन्दर्भ · ${group.stories[index].reference}`);
+  expect(texts).toContain(group.stories[index].reference);
+  const reading = tree.root.findAll(node => node.props.testID === 'katha-reading-katha-15' && !!node.props.onPress)[0];
+  act(() => reading.props.onPress());
+  expect(navigation.push).toHaveBeenLastCalledWith('BhagavatamReader', { chapter: 6, initialIndex: 2 });
   act(() => tree.root.findByType(BookmarkButton).props.onToggle());
   expect(bookmarks.bookmarks[0]).toMatchObject({ sourceId: KATHA_VACHAN, chapter: 4, verseIndex: index });
   act(() => tree.root.findByType(BookmarkButton).props.onToggle());

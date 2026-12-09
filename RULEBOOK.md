@@ -719,10 +719,12 @@ Removing browser links alone does not satisfy this rule.
   its `source.*` fields never render.
 - `contentSourceUiPolicy.test.ts` runs in the existing reader Jest gate. Its AST
   scanner covers production screens/components, Ask intents and share modules;
-  fixtures prove detection of the known disclosure, publisher and review-field
-  patterns. Rendered-screen and payload tests protect the affected boundaries.
-  Update these checks for any new route or metadata shape; this finite guard is
-  not proof that all future editorial or visual mistakes are impossible.
+  fixtures cover known disclosures, citation-provider copy, review fields and
+  outbound APIs outside the approved app controls. Rendered-screen and payload
+  tests protect the affected boundaries. When a passage is available as a
+  verified in-app reading, open the exact verse or explicitly labelled selected
+  passage. Keep an unavailable passage’s meaningful scripture identity as
+  plain text where needed. Never use the research edition as a fallback.
 
 No content-source control may open an external site. Research URLs remain
 review-only. The existing authorised app-functional hand-offs (store rating,

@@ -63,8 +63,10 @@ afterEach(async () => {
 
 function render(initialIndex = 0, lang: 'hi' | 'en' = 'hi', themeChapter = 1) {
   const navigate = jest.fn();
+  const push = jest.fn();
   const navigation = {} as ReaderProps['navigation'];
   navigation.goBack = () => undefined;
+  navigation.push = push;
   navigation.navigate =
     navigate as unknown as ReaderProps['navigation']['navigate'];
   navigation.replace = (() =>
@@ -91,7 +93,7 @@ function render(initialIndex = 0, lang: 'hi' | 'en' = 'hi', themeChapter = 1) {
     .flat(Number.POSITIVE_INFINITY)
     .join(' ');
   readerTrees.push(tree!);
-  return { tree: tree!, navigate, renderedText };
+  return { tree: tree!, navigate, push, renderedText };
 }
 
 test('leads with the complete Saar and keeps original scripture optional', () => {
@@ -195,6 +197,13 @@ test('Gita passages cited as story sources stay inside the app', () => {
   assert.equal(source.props.accessibilityRole, 'button');
   act(() => source.props.onPress());
   expect(navigate).toHaveBeenCalledWith('GitaReader', { chapter: 17, initialIndex: 19 });
+});
+
+test('Gajendra’s story opens the selected Bhāgavatam verse in Vedansh', () => {
+  const { tree, push } = render(0, 'en', 2);
+  const link = tree.root.findAll(node => node.props.testID === 'gita-saar-source-bhagavatam-8.3.32' && !!node.props.onPress)[0];
+  act(() => link.props.onPress());
+  expect(push).toHaveBeenCalledWith('BhagavatamReader', { chapter: 6, initialIndex: 2 });
 });
 
 test('Bhagiratha story sources open Bala Kanda 43 and 44 inside Vedansh', () => {

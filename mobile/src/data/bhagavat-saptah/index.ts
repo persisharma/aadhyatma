@@ -1,5 +1,4 @@
 import days from './days.json';
-import { bhagavatamChaptersManifest } from '../bhagavatam';
 import { verseLinesByLang } from '@/utils/localize';
 
 export const SAPTAH_ID = 'bhagavat-saptah';
@@ -37,9 +36,13 @@ export function storiesForDay(day: number): SaptahStory[] {
   return stories;
 }
 
-export function selectedVerseTarget(ref: string) {
-  const [canto, chapter, verse] = ref.split('.').map(Number);
-  const reading = bhagavatamChaptersManifest.find(({ scriptureChapter, verseNumbers }) =>
-    scriptureChapter.canto === canto && scriptureChapter.chapter === chapter && verseNumbers.includes(verse));
-  return reading && { chapter: reading.chapter, initialIndex: reading.verseNumbers.indexOf(verse) };
-}
+// Selected passages in the app's six Bhāgavatam readings. Author these by
+// story identity so an edition URL never determines an in-app destination.
+export const saptahRelatedVerse: Readonly<Partial<Record<string, string>>> = {
+  'd2-p3': '4.8.55',
+  'd3-p5': '7.8.17',
+  'd4-p1': '8.3.2',
+  'd5-p3': '10.9.15',
+  'd5-p6': '10.25.20',
+  'd7-p2': '10.81.5',
+};

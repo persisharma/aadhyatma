@@ -2,9 +2,15 @@ appId: com.prashantsharma.vedansh
 ---
 - runFlow: _launch.yaml
 - scrollUntilVisible:
-    element: { text: 'Sacred Books.*Tap to open.' }
+    element: { text: 'Library\..*Tap to open\.' }
     direction: DOWN
-- tapOn: 'Sacred Books.*Tap to open.'
+    centerElement: true
+- tapOn: 'Library\..*Tap to open\.'
+- scrollUntilVisible:
+    element: { text: 'Books\..*Tap to open\.' }
+    direction: DOWN
+    centerElement: true
+- tapOn: 'Books\..*Tap to open\.'
 - scrollUntilVisible:
     element: { text: 'Katha Vachan.*Tap to open.' }
     direction: DOWN
@@ -15,9 +21,16 @@ appId: com.prashantsharma.vedansh
 - assertVisible: '2 / 3'
 - tapOn: Add bookmark
 - assertVisible: Remove bookmark
+- tapOn: { text: Maybe later, optional: true }
 - scrollUntilVisible:
-    element: { text: Open source }
+    element: { id: katha-reading-katha-02 }
     direction: DOWN
+- tapOn: { id: katha-reading-katha-02 }
+- extendedWaitUntil:
+    visible: { text: '(?s)Verse 6\.35\..*' }
+    timeout: 20000
+- tapOn: Back to chapters
+- assertVisible: '2 / 3'
 - tapOn: Back
 - tapOn: { id: 'katha-chapter-1' }
 - assertVisible: '2 / 3'

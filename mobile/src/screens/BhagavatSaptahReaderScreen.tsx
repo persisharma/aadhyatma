@@ -86,7 +86,7 @@ function DayReader({ navigation, route, day }: Props & { day: number }) {
       keyExtractor={item => item.id} viewabilityConfig={viewability} onViewableItemsChanged={onViewable}
       CellRendererComponent={autoSlide.Cell}
       renderItem={({ item, index: page }) => <SaptahStoryPage story={item} first={page === 0} width={width}
-        stopPlayback={stop} onOpenVerse={target => { stop(); navigation.push('BhagavatamReader', target); }}
+        onOpenVerse={target => { stop(); navigation.push('BhagavatamReader', target); }}
         finishLabel={day < saptahDays.length ? text(`दिन ${day + 1} की कथा`, `Read day ${day + 1}`) : text('सातों दिन देखें', 'View all seven days')}
         onFinishDay={page === total - 1 ? () => {
           stop();

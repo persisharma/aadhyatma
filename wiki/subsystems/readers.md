@@ -397,10 +397,19 @@ bookmarks and search resolve the same one-based chapter and zero-based story
 index. Keep existing positions stable when extending the manuscript.
 
 Narration, the 22 original recitations, and the 93 passage references are readable
-offline. The optional source link opens the cited edition online. The manuscript
+offline. When available, a labelled reading opens the verified Vedansh passage
+with Back returning to the story. Editorial references stay private. The manuscript
 and its read-aloud voice use Hindi in every interface language. A silent start
 marks Hindi unavailable for this session. The visible reader can retry on return
 from voice settings. Continue Reading uses the global Katha number. Both ends
 of a chapter have the shared swipe card and a button when a neighbour exists.
 Global search indexes each story's title, narration and reference in its own
 resumable step after the containing chapter loads.
+
+### Bhagavat Katha Saptah
+
+Story citations resolve against the existing Bhāgavatam reader manifest. Four
+embedded quotations can open their exact verses, and six stories offer a
+selected related verse. Unavailable reader verses retain plain citations beside
+the complete quotation. Coverage and the Katha Vachan inventory live in
+[the content parity record](../../docs/content-parity/bhagavat-saptah.md).

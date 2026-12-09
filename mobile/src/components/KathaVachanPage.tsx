@@ -1,25 +1,24 @@
 import React from 'react';
-import { Alert, Linking, Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import AutoSlideScrollView from './AutoSlideScrollView';
 import ProseReadingCard from './ProseReadingCard';
 import ProseParagraph from './ProseParagraph';
 import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
+import { pick } from '@/utils/localize';
 import type { KathaStory } from '@/data/katha-vachan';
 import { meaningToken, scriptTitleFont } from '@/utils/langType';
-import { pick } from '@/utils/localize';
 
-export default function KathaVachanPage({ story, number, width, children }: {
-  story: KathaStory; number: number; width: number; children?: React.ReactNode;
+export default function KathaVachanPage({ story, number, width, reading, children }: {
+  story: KathaStory; number: number; width: number;
+  reading?: { label: string; open: () => void }; children?: React.ReactNode;
 }) {
   const { colors, typography, spacing } = useTheme();
   const { lang } = useGitaLanguage();
+  const readInVedansh = pick(lang, {
+    hi: 'वेदांश में पढ़ें', en: 'Read in Vedansh', gu: 'વેદાંશમાં વાંચો', kn: 'ವೇದಾಂಶದಲ್ಲಿ ಓದಿ',
+  });
   const prose = { ...meaningToken('hi', typography), color: colors.ink, marginBottom: spacing.md };
-  const openSource = () => {
-    void Linking.openURL(story.sourceUrl).catch(() => Alert.alert(pick(lang, {
-      hi: 'स्रोत अभी नहीं खुल पाया', en: 'Unable to open the source', gu: 'સ્રોત ખોલી શકાયો નથી', kn: 'ಮೂಲವನ್ನು ತೆರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ',
-    }), story.reference));
-  };
   return <View style={{ width, flex: 1 }} testID={story.id}>
     <AutoSlideScrollView contentContainerStyle={{ paddingHorizontal: spacing.readingGutter, paddingTop: spacing.md, paddingBottom: 40 }}>
       <ProseReadingCard heading={<>
@@ -30,12 +29,11 @@ export default function KathaVachanPage({ story, number, width, children }: {
           <ProseParagraph style={[prose, i === story.verseIndex && { color: colors.saffronDeep }]}>{paragraph}</ProseParagraph>
           {i === story.verseIndex && story.verseRef ? <Text style={prose}>{story.verseRef}</Text> : null}
         </React.Fragment>)}
-        <ProseParagraph style={{ ...prose, color: colors.inkMuted }}>{`पाठ-सन्दर्भ · ${story.reference}`}</ProseParagraph>
-        <Pressable accessibilityRole="link" onPress={openSource} style={{ minHeight: 48, justifyContent: 'center' }}>
-          <Text style={{ color: colors.saffronDeep, textDecorationLine: 'underline' }}>{pick(lang, {
-            hi: 'स्रोत खोलें', en: 'Open source', gu: 'સ્રોત ખોલો', kn: 'ಮೂಲವನ್ನು ತೆರೆಯಿರಿ',
-          })}</Text>
-        </Pressable>
+        <ProseParagraph style={{ ...prose, color: colors.inkMuted }}>{story.reference}</ProseParagraph>
+        {reading && <Pressable testID={`katha-reading-${story.id}`} accessibilityRole="link" onPress={reading.open}
+          style={{ minHeight: 48, justifyContent: 'center' }}>
+          <Text style={{ ...prose, color: colors.saffronDeep, textDecorationLine: 'underline' }}>{`${readInVedansh} · ${reading.label}`}</Text>
+        </Pressable>}
         {children}
       </ProseReadingCard>
     </AutoSlideScrollView>

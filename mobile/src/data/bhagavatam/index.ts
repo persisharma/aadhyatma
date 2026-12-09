@@ -26,6 +26,18 @@ const loadReadings: readonly (() => VerseBody[])[] = [
 ];
 const cache = new Map<number, GitaChapter>();
 
+/** Resolve an exact canonical verse against the bundled selection. */
+export function bhagavatamVerseTarget(ref: string) {
+  if (!/^\d+\.\d+\.\d+$/.test(ref)) return undefined;
+  const [canto, chapter, verse] = ref.split('.').map(Number);
+  for (const reading of bhagavatamChaptersManifest) {
+    if (reading.scriptureChapter.canto !== canto || reading.scriptureChapter.chapter !== chapter) continue;
+    const initialIndex = reading.verseNumbers.indexOf(verse);
+    if (initialIndex >= 0) return { chapter: reading.chapter, initialIndex };
+  }
+  return undefined;
+}
+
 export function getBhagavatamVerseReference(chapter: number | undefined, verseIndex: number): string | undefined {
   const reading = bhagavatamChaptersManifest[(chapter ?? 0) - 1];
   const number = reading?.verseNumbers[verseIndex];
