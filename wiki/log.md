@@ -1662,3 +1662,7 @@ Audited all ten Granth for the Sundarkand defect (number in the pill and again a
 ## [2026-12-08] ingest | Katha Vachan reader
 
 The reader wiki records the fixed Hindi speech target, global Katha labels, chapter boundary controls and incremental story search.
+
+## [2026-12-09] ingest | Events ingest partial acceptance
+
+integrations/device-registry.md records per-event validation on POST /api/mobile/events: valid events are kept, invalid ones are skipped and listed (200 { accepted, rejected }), 400 only for a structurally invalid request; follow-ups listed.
