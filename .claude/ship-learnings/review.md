@@ -65,6 +65,26 @@ Learnings are auto-captured after each /ship run. Read before starting the phase
 **Example:** reading-complete wiring passed `chapter.stories.length` to KathaVachan's useReadingComplete, but the reader uses `chapter.verseCount` as its page total everywhere (ReaderPageCounter, ReadingProgressBar, the onScroll `index < chapter.verseCount` guard, the `storyIndex === chapter.verseCount - 1` last-page check). They happen to be equal today, but the hook must key off the same total the reader's own navigation does. Fixed to chapter.verseCount.
 **Resolution pattern:** When wiring a shared hook into a family of screens, for each screen read what variable the screen itself treats as "total pages" (the counter/progress/last-page guard) and pass exactly that — don't substitute a different-but-equal expression.
 
+### When a write-blocking guard is added, also block the sibling side-effects, not just the write
+
+**Seen:** 1x — 2026-12-09
+**Category:** correctness
+**Example:** Storage read-failure guard. Guarding `persist` alone left `increment` still calling `logJapaBead`/`logJapaRound` (streak/activity recorded beads that were never counted) and `takeSankalp` returning a non-null vow that `persistSankalps` silently dropped (UI thought the vow was taken). Independent review caught both.
+**Resolution pattern:** After adding a persist guard, grep callers for logging / return values / UI signals that imply the write succeeded, and gate those on the same flag.
+
+### Guards that depend on async hydration break tests that mutate before awaiting the load
+
+**Seen:** 1x — 2026-12-09
+**Category:** test-flake
+**Example:** `JapamCounterContext.test.tsx` mutated synchronously after a non-awaited mount; the new `countsLoadedRef` guard (set in the load `.then`) was still false → writes dropped. The real UI disables the counter (`disabled={counterLoading}`) until loaded, so the fix was to make the test `mount()` await hydration — not to weaken the guard.
+**Resolution pattern:** If a guard needs hydration, tests must await the load before mutating (match the UI's isLoading gate); don't relax the guard to satisfy an unrealistic test.
+### Removing a state-machine branch leaves write-only state + lying comments behind
+
+**Seen:** 1x — 2026-12-09
+**Category:** dead-code
+**Example:** Making the tour opt-in deleted the only reader of `tourCompletedVersion` and `isFreshInstall` in TourContext (the auto-arm `phase==='tour' && tourCompletedVersion===null && isFreshInstall`). The state + 5 setter calls remained, flipping to react-hooks/exhaustive-deps "unnecessary dependency" warnings, and `isFreshInstall`'s doc-comment still claimed "A fresh install gets the full tour" — now false. Removed both state vars, all their setters, and the stale comment; whatsNewSeenVersion (still read) stayed.
+**Resolution pattern:** After deleting a conditional that read state X, grep every `X`/`setX` reference. If the VALUE is now read nowhere (dep arrays don't count), delete the state and its setters, not just the branch — and re-read any comment attached to X, which likely now describes removed behavior.
+
 ### A resume/open-saved-content action must honor saved reading progress, not open verse 0
 
 **Seen:** 1x — 2026-12-09

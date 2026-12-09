@@ -52,6 +52,7 @@ import { getJapamAlarmSoundName } from '@assets/japam-alarm-sounds';
 import { AlarmEditorSheet } from '@/screens/JapamAlarmsScreen';
 import JapaSankalpSheet from '@/components/JapaSankalpSheet';
 import JapaSankalpRow from '@/components/JapaSankalpRow';
+import StorageReadNotice from '@/components/StorageReadNotice';
 import { fitMalaBesideRail, fitMandalaBesideRail, RAIL_CLEARANCE } from '@/components/japamControlRail';
 import { SANKALP_COPY, sankalpA11yLabel } from '@/components/japaSankalpCopy';
 import { useShare } from '@/utils/shareVerse';
@@ -68,7 +69,10 @@ export default function JapamCounterScreen({ navigation, route }: Props) {
   const {
     getEntry, increment, resetBeads, clear, isLoading: counterLoading,
     getSankalp, takeSankalp, releaseSankalp,
+    storageStatus: counterStorage, storageUnreadable: counterUnreadable, retryLoad: retryCounterLoad,
   } = useJapamCounter();
+  // Counting and vows wait until the saved counts and vows were read (§35.3).
+  const counterBlocked = counterLoading || counterStorage !== 'ready';
   const { addAlarm, updateAlarm, removeAlarm } = useJapamAlarms();
   const { share, busy: shareBusy } = useShare();
   const requestRatingAsk = useRatingAsk();
@@ -392,7 +396,7 @@ export default function JapamCounterScreen({ navigation, route }: Props) {
       : pick(lang, { hi: 'जप के लिए स्पर्श करें', en: 'Tap to chant', gu: 'જપ માટે સ્પર્શ કરો', kn: 'ಜಪಕ್ಕಾಗಿ ಸ್ಪರ್ಶಿಸಿ' });
   const resetBeadsLabel = pick(lang, { hi: 'बीज पुनः ०', en: 'Reset Beads', gu: 'મણકા ફરી ૦', kn: 'ಮಣಿ ಮರು ೦' });
   const clearAllLabel = pick(lang, { hi: 'सब साफ़', en: 'Clear All', gu: 'બધું સાફ', kn: 'ಎಲ್ಲ ತೆರವು' });
-  const nothingToReset = entry.count === 0 && entry.rounds === 0;
+  const nothingToReset = counterBlocked || (entry.count === 0 && entry.rounds === 0);
   // Script serif for gu/kn (constrained surface keeps its own sizes); null for hi/en.
   const scriptSerif = lang === 'gu' ? fontFamilies.gujarati : lang === 'kn' ? fontFamilies.kannada : null;
   const scriptSerifBold = lang === 'gu' ? fontFamilies.gujaratiBold : lang === 'kn' ? fontFamilies.kannadaBold : null;
@@ -538,6 +542,10 @@ export default function JapamCounterScreen({ navigation, route }: Props) {
           </View>
         </View>
 
+        {counterStorage === 'error' ? (
+          <StorageReadNotice kind="japam" unreadable={counterUnreadable} onRetry={retryCounterLoad} />
+        ) : null}
+
         <View style={styles.styleChoices} accessibilityRole="radiogroup">
           {(['mala', 'infinity'] as const).map((value: JapamStyle) => {
             const label = value === 'mala'
@@ -570,11 +578,11 @@ export default function JapamCounterScreen({ navigation, route }: Props) {
         >
           <Pressable
             onPress={handleTap}
-            disabled={counterLoading || !styleReady}
+            disabled={counterBlocked || !styleReady}
             testID={`japam-counter-${japaStyle}`}
             accessibilityRole="button"
             accessibilityLabel={`${titleEn}. ${japaStyle === 'infinity' ? infinityHint : 'Tap to count one bead'}. ${entry.count} of ${JAPAM_BEADS_PER_ROUND} on this mala, ${entry.rounds} malas completed.`}
-            accessibilityState={{ disabled: counterLoading || !styleReady }}
+            accessibilityState={{ disabled: counterBlocked || !styleReady }}
             style={({ pressed }) => [
               styles.tapContent,
               { paddingHorizontal: spacing.xxl },
@@ -709,7 +717,7 @@ export default function JapamCounterScreen({ navigation, route }: Props) {
               <JapaSankalpRow
                 sankalp={sankalp}
                 lang={lang}
-                disabled={counterLoading}
+                disabled={counterBlocked}
                 onPress={() => setSankalpSheetOpen(true)}
               />
               {controlsToggle}
@@ -728,8 +736,8 @@ export default function JapamCounterScreen({ navigation, route }: Props) {
                 onPress={() => setSankalpSheetOpen(true)}
                 accessibilityRole="button"
                 accessibilityLabel={sankalp ? `${sankalpA11yLabel(sankalp)}. Take a new sankalp or clear it.` : 'Take a japa sankalp'}
-                accessibilityState={{ disabled: counterLoading }}
-                disabled={counterLoading}
+                accessibilityState={{ disabled: counterBlocked }}
+                disabled={counterBlocked}
                 hitSlop={8}
                 style={({ pressed }) => [
                   styles.resetBtn,
@@ -926,7 +934,7 @@ export default function JapamCounterScreen({ navigation, route }: Props) {
               onPress={handleTap}
               onLongPress={exitFullScreen}
               delayLongPress={550}
-              disabled={counterLoading}
+              disabled={counterBlocked}
               accessibilityRole="button"
               accessibilityLabel={`${titleEn}. ${japaStyle === 'infinity' ? infinityHint : 'Tap to count one bead'}. Press and hold to exit full screen. ${entry.count} of ${JAPAM_BEADS_PER_ROUND} on this mala, ${entry.rounds} malas completed.`}
               style={[styles.fullTap, { paddingTop: insets.top + 16, paddingBottom: insets.bottom + 16 }]}

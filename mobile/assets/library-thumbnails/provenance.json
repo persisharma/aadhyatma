@@ -1,0 +1,355 @@
+{
+  "assets": {
+    "gita-dialogue": {
+      "source": "home-readings/gita.jpg",
+      "sourceSha256": "b0e94e3d6b2ac75b978657bebec479de2f407c5d5a37dae9cf486c735de83400",
+      "crop": [
+        112,
+        0,
+        400,
+        400
+      ],
+      "sha256": "ee60a8e5c9d1ca44483dd76b21219353fb8299766fc36c85e60e0443dbd75a87",
+      "width": 216,
+      "height": 216
+    },
+    "bhagavatam-krishna": {
+      "source": "reader-illustrations/deity-krishna-bansuri.webp",
+      "sourceSha256": "f38054b6023adf221b4de2cf30281dff54fba7a5bd4b007e17277f1cef17b8ae",
+      "crop": [
+        300,
+        0,
+        437,
+        437
+      ],
+      "sha256": "64e3cc5f999b89750d2cd72bd07b06ed8d00fc0ea76d0036ab239e39a4cc8aba",
+      "width": 216,
+      "height": 216
+    },
+    "gita-saar": {
+      "source": "home-readings/saar.jpg",
+      "sourceSha256": "b3518cb4a62e448e260be46f4042a6ab6f83677e25de382a3aeedc3451475e8a",
+      "crop": [
+        112,
+        0,
+        400,
+        400
+      ],
+      "sha256": "06c34592aeb9ec9c269ffba18729854886651bc394ad7336c68ade25f207f183",
+      "width": 216,
+      "height": 216
+    },
+    "katha-ashram": {
+      "source": "sanatan-parichay/rishis.webp",
+      "sourceSha256": "70cfaf1f95ed9c181577e308eb9be17fb3ea93a05abab004ed14fcbd51a8f115",
+      "crop": [
+        170,
+        0,
+        640,
+        640
+      ],
+      "sha256": "913e0e5ce89b7d1dd6af1ce3d214ebfa0f677cc2218fc6d515227d80bbd3118b",
+      "width": 216,
+      "height": 216
+    },
+    "garud-puran": {
+      "source": "garud-puran/cover.webp",
+      "sourceSha256": "1736a66536efe8f8a9351a784f5d01b26edd86b957b378056847933d89c5dda7",
+      "crop": [
+        260,
+        0,
+        480,
+        480
+      ],
+      "sha256": "c1a0a5f68bb6d2bfcfe1f60718705fe01466710d58064de0a89830bb240f1c81",
+      "width": 216,
+      "height": 216
+    },
+    "sundarkand": {
+      "source": "reader-illustrations/hanuman-sea.webp",
+      "sourceSha256": "47df1919b9ee3f38f7592163faf815e1c8ced5545054025efdf0c188ef57f7b6",
+      "crop": [
+        134,
+        0,
+        480,
+        480
+      ],
+      "sha256": "fe78474fa8f216d48d42075e915c3d8bc6634e150c6cef38c0ecb05f1d81f038",
+      "width": 216,
+      "height": 216
+    },
+    "rama-darbar": {
+      "source": "home-readings/rama.jpg",
+      "sourceSha256": "59855ba49eb65d8f00fefcbd26caf07e5bbabf71ae83395f86d90a32fd9c3b6b",
+      "crop": [
+        126,
+        0,
+        318,
+        318
+      ],
+      "sha256": "dacd3644fda5efc5d3f86e32a6323c6a7c1f2cc3225e171c4539db973291527f",
+      "width": 216,
+      "height": 216
+    },
+    "durga-lion": {
+      "source": "reader-illustrations/deity-durga-lion.webp",
+      "sourceSha256": "324b157dc73b990ec996dfd687e08e3a861c77067cfe6d0a0f28237f25855253",
+      "crop": [
+        250,
+        0,
+        480,
+        480
+      ],
+      "sha256": "5facd91e0d939c77ae4f15a07acc180d971efcf629a377d740ac00c768932de8",
+      "width": 216,
+      "height": 216
+    },
+    "valmiki": {
+      "source": "icons/observance-portraits/valmiki.webp",
+      "sourceSha256": "e29c3e01b0a3cc5c73ea645c8d79ceeaf7cae578fc647bef5751c3ce74ace8ec",
+      "crop": [
+        14,
+        0,
+        228,
+        228
+      ],
+      "sha256": "8c59e24bbfd41c86f9ed19a098f8fa92e4e67fc31cea6efe89e0a9469bc981f3",
+      "width": 216,
+      "height": 216
+    },
+    "kabir": {
+      "source": "icons/observance-portraits/kabir.webp",
+      "sourceSha256": "e073ead30bbf659512fdb2f968b691ff92d93daf3fad654a8563a1a90ffa5f93",
+      "crop": [
+        13,
+        0,
+        230,
+        230
+      ],
+      "sha256": "68f903faf8e07acf1945a9b9cb64e0e29ef69514a3e8a420ab3a4a90c65846bc",
+      "width": 216,
+      "height": 216
+    },
+    "doha-manuscripts": {
+      "source": "sanatan-parichay/texts.webp",
+      "sourceSha256": "3ce343c8649a6b44cb8f71637af1665b5c7de2cf631f438c19b7cfe39a4d1db8",
+      "crop": [
+        122,
+        0,
+        640,
+        640
+      ],
+      "sha256": "815fe46fd07cde6c8530025e092b78ddacb3e8642f3d00a4ecb566c192f447fb",
+      "width": 216,
+      "height": 216
+    },
+    "hanuman-sita": {
+      "source": "home-readings/sundar.jpg",
+      "sourceSha256": "bc5a399b3d1e7022878e4188f9d25868df7bfab049cc8fee0b12fa2b9b1fd064",
+      "crop": [
+        138,
+        0,
+        317,
+        317
+      ],
+      "sha256": "37976fd2ca4f0851fa628ac91419a94a79ab3ef95acd2a6c7d5880160d371bff",
+      "width": 216,
+      "height": 216
+    },
+    "hanuman-hymns": {
+      "source": "home-readings/chal.jpg",
+      "sourceSha256": "9d8492ce7ec1af8eaf7f2015a4b3482d9e094461551389db65ff860dbdf868ae",
+      "crop": [
+        100,
+        0,
+        400,
+        400
+      ],
+      "sha256": "1962fad40bc509632a13c8ff125829d6b2cbf0ab6de743658a39578fcf94f2cc",
+      "width": 216,
+      "height": 216
+    },
+    "shiva": {
+      "source": "reader-illustrations/shiva.webp",
+      "sourceSha256": "7cb9287b40c1bbe01c909389d648fc356a9ee9ad499c09924c024a32de36dfda",
+      "crop": [
+        298,
+        0,
+        480,
+        480
+      ],
+      "sha256": "0bc139851d68cb81c50755d85fef41399be20b980d4fda15c0b7f6054df8deea",
+      "width": 216,
+      "height": 216
+    },
+    "vishvarupa": {
+      "source": "reader-illustrations/krishna-arjuna-vishvarupa.webp",
+      "sourceSha256": "8672408d273556b8f991ffba3d0f852fd39332b660414152a7935784e3ed3b4b",
+      "crop": [
+        250,
+        0,
+        480,
+        480
+      ],
+      "sha256": "3d1fe33d5eee993c94bd1ed499e34267edf6976a51246213d9d740615da66024",
+      "width": 216,
+      "height": 216
+    },
+    "rama-hanuman": {
+      "source": "reader-illustrations/ram-hanuman.webp",
+      "sourceSha256": "85bbc10d3b9545e1eb7abf38023e7b6922ea6948bea8da6950e4e52470f28250",
+      "crop": [
+        298,
+        0,
+        480,
+        480
+      ],
+      "sha256": "c4cbc877023664d75e417d86ef64080a1f45029c32ef13a4d78d06cea94b0585",
+      "width": 216,
+      "height": 216
+    },
+    "bhishma": {
+      "source": "icons/observance-portraits/bhishma.webp",
+      "sourceSha256": "cf6e6075013e05e46a65ee711da1b4de0d370cb40a8d0b3cbb049df46c2032c9",
+      "crop": [
+        4,
+        1,
+        248,
+        248
+      ],
+      "sha256": "aaf3c5e209d61e2c47c121c552e59a70ec53dd6a333bc6b238b6fba647e92028",
+      "width": 216,
+      "height": 216
+    },
+    "narada": {
+      "source": "icons/observance-portraits/narada.webp",
+      "sourceSha256": "03ffdc1a2ecb7175e76905104700b7fbfc062b29bdb4142c9397f65eea105a47",
+      "crop": [
+        8,
+        2,
+        241,
+        241
+      ],
+      "sha256": "3f4625954ef7bc3d8f57cb62a36444e25a389de6d830771057a7e8beb47a30f1",
+      "width": 216,
+      "height": 216
+    },
+    "devi-mahatmya": {
+      "source": "kids-stories/dm-12.webp",
+      "sourceSha256": "2db3262d6f5d7bf469a166bf1ea087b00a8b293a8ed53c9c4b7a9b6d71438851",
+      "crop": [
+        28,
+        14,
+        1066,
+        1066
+      ],
+      "sha256": "0495050cb1e2405466f19f83e1e5068522374855e9fe7f3c551fa406a3b4a6b0",
+      "width": 216,
+      "height": 216
+    },
+    "upanishad-scripture": {
+      "source": "sanatan-parichay/basics.webp",
+      "sourceSha256": "ced53a314347a26511ee93b014c21e5e4d8964b4deb83e5a91cca12e56ec1485",
+      "crop": [
+        208,
+        0,
+        640,
+        640
+      ],
+      "sha256": "6ae9177ce2af41701b49a76b7573edbf9f94887c41738e1db51c54f07c1f2619",
+      "width": 216,
+      "height": 216
+    },
+    "home-aarti": {
+      "source": "vidhi-steps/aarti-neutral.webp",
+      "sourceSha256": "4792f1ad501033e216d2805e8790eeed030c4fda35c07161b259fefa11e12277",
+      "crop": [
+        317,
+        0,
+        1024,
+        1024
+      ],
+      "sha256": "605879e2feffe0178683153637caf2f389c00229ee042351784d26f37e132550",
+      "width": 216,
+      "height": 216
+    },
+    "ganga": {
+      "source": "reader-illustrations/deity-ganga.webp",
+      "sourceSha256": "25367a33becc7421405561d8af10c76c5587e7ce6ea6190b18d516faf53b33f1",
+      "crop": [
+        250,
+        0,
+        480,
+        480
+      ],
+      "sha256": "37d74dc65bbe8ad01da2149be00c9d43537fbb5feba1ffe2d839d167932b7b07",
+      "width": 216,
+      "height": 216
+    },
+    "varaha": {
+      "source": "icons/observance-portraits/varaha.webp",
+      "sourceSha256": "33cdfb019af3b7c238d3e01790e468cab04e6ee7003b1d6a7d1b9cc09dedfe65",
+      "crop": [
+        6,
+        1,
+        243,
+        243
+      ],
+      "sha256": "ad819f3882a9ae44269b9b51435fab8fcabbc2e9e696cc27acab91a451565457",
+      "width": 216,
+      "height": 216
+    },
+    "narasimha-prahlada": {
+      "source": "reader-illustrations/deity-narasimha-prahlad.webp",
+      "sourceSha256": "5b4a63956b5202039bfb8b2f8ac171eec684b6bd601ea7fa367c4ffe3d74a051",
+      "crop": [
+        250,
+        0,
+        480,
+        480
+      ],
+      "sha256": "0bd20335e31df89c607d342d5ceab93e34cd697e87cdb25aad2ba3f761ca2ee4",
+      "width": 216,
+      "height": 216
+    },
+    "yamuna-crossing": {
+      "source": "kids-stories/kj-08.webp",
+      "sourceSha256": "2f67cf972fb9a6d25cd8c9e0af96dfa797ae9e9c25b92e9d6be064b9ffb1c733",
+      "crop": [
+        0,
+        0,
+        1122,
+        1122
+      ],
+      "sha256": "3ba205ff9a5d3d5fd87dba8cec63f053c07ac2f501a2814364983ecd96b00991",
+      "width": 216,
+      "height": 216
+    },
+    "govardhan": {
+      "source": "festival-hero/govardhan.webp",
+      "sourceSha256": "43aea39a45e220b01d82d97fbb87a351b865157597ca81af0bf97cb852a3678d",
+      "crop": [
+        271,
+        0,
+        1024,
+        1024
+      ],
+      "sha256": "ce2510e5b3c1e4e9c278a98aa056ed2c67c5d0e1034fa81699e7e9382db60acc",
+      "width": 216,
+      "height": 216
+    },
+    "braj": {
+      "source": "reader-illustrations/deity-radha-krishna.webp",
+      "sourceSha256": "28a425c6391e95f063604f806e5742ce4ccce2ba2b7732a8283f854abed25d4f",
+      "crop": [
+        240,
+        0,
+        480,
+        480
+      ],
+      "sha256": "b65eb6fb1feffb6c551e825c00267db106e0d62f5761f3729f8e9eb9d8243fe8",
+      "width": 216,
+      "height": 216
+    }
+  }
+}

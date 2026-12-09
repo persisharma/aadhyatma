@@ -1,20 +1,14 @@
 appId: com.prashantsharma.vedansh
 ---
 - runFlow: _launch.yaml
+- runFlow: _open-reading-library.yaml
+- takeScreenshot: pustakalay-granths
 - scrollUntilVisible:
-    element: { text: 'Library\..*Tap to open\.' }
+    element: { id: library-granth-katha-vachan }
     direction: DOWN
     centerElement: true
-- tapOn: 'Library\..*Tap to open\.'
-- scrollUntilVisible:
-    element: { text: 'Books\..*Tap to open\.' }
-    direction: DOWN
-    centerElement: true
-- tapOn: 'Books\..*Tap to open\.'
-- scrollUntilVisible:
-    element: { text: 'Katha Vachan.*Tap to open.' }
-    direction: DOWN
-- tapOn: 'Katha Vachan.*Tap to open.'
+- tapOn: { id: library-granth-katha-vachan }
+- takeScreenshot: katha-vachan-chapters
 - tapOn: { id: 'katha-chapter-1' }
 - assertVisible: 'अर्जुन का धनुष क्यों छूटा\?'
 - swipe: { direction: LEFT }
@@ -32,8 +26,11 @@ appId: com.prashantsharma.vedansh
     timeout: 20000
 - tapOn: { text: Back to chapters, retryTapIfNoChange: true }
 - assertVisible: '2 / 3'
-- tapOn: Back
+- tapOn: "Back|वापस"
 - tapOn: { id: 'katha-chapter-1' }
 - assertVisible: '2 / 3'
 - tapOn: Remove bookmark
 - assertVisible: Add bookmark
+- tapOn: "Back|वापस"
+- tapOn: "Back|वापस"
+- assertVisible: { id: library-granth-katha-vachan }

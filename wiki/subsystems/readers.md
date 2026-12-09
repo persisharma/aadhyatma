@@ -389,7 +389,7 @@ Reader bookmark actions require a successful read of the complete local collecti
 
 ### Katha Vachan
 
-Granth → Katha Vachan opens the 93-story Hindi manuscript in 19 ordered chapters.
+Pustakalay → Katha Vachan opens the 93-story Hindi manuscript in 19 ordered chapters.
 The catalog loads the chapter manifest. Entering a chapter loads its two to six
 stories from bundled JSON. Each story is one horizontally paged, vertically
 scrollable unit. The counter opens its chapter's story titles. Progress,
@@ -414,3 +414,17 @@ embedded quotations can open their exact verses, and six stories offer a
 selected related verse. Unavailable reader verses retain plain citations beside
 the complete quotation. Coverage and the Katha Vachan inventory live in
 [the content parity record](../../docs/content-parity/bhagavat-saptah.md).
+
+## Pustakalay Granth shelf (9 December 2026)
+
+`ReadingLibraryScreen` renders visible Granths from `texts.ts` directly on the landing page
+and in its search results. The shelf reuses the `CategoryCard` launcher grid and the
+existing cover artwork, filling each square tile. Search uses the regular `LibraryCard` frame with one visible
+title and a compact progress bar. `useLibraryEntryNavigation` shares the existing entry dispatch
+and saved-position sheet with `CategoryListScreen`. The stable source IDs keep routine,
+coverage and resume records attached to the same texts.
+
+The bundled `mobile/assets/library-thumbnails` registry owns crops for Granth source IDs,
+Katha Vachan chapter numbers, and Bhagavat Saptah days. Its provenance file records the
+source painting, exact crop and both hashes. These thumbnails paint independently of
+[[integrations/reading-artwork|the reader's remote artwork]]. See design §96 for placement.

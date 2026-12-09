@@ -64,14 +64,71 @@ describe("POST /api/mobile/events", () => {
     expect(mockCreateMany).not.toHaveBeenCalled();
   });
 
-  it("rejects a disallowed event or param without writing", async () => {
-    expect(
-      (await POST(makeRequest(JSON.stringify({ ...validBody, events: [{ name: "evil", dayKey: "2026-12-07" }] })))).status
-    ).toBe(400);
-    expect(
-      (await POST(makeRequest(JSON.stringify({ ...validBody, events: [{ name: "screen_view", dayKey: "2026-12-07", params: { email: "a@b.c" } }] })))).status
-    ).toBe(400);
+  it("still rejects a structurally invalid batch with 400 without writing", async () => {
+    for (const bad of [
+      [],
+      { ...validBody, events: "nope" },
+      { ...validBody, events: [] },
+      { ...validBody, platform: "web" },
+      { ...validBody, events: Array.from({ length: 201 }, () => validBody.events[1]) },
+    ]) {
+      expect((await POST(makeRequest(JSON.stringify(bad)))).status).toBe(400);
+    }
     expect(mockCreateMany).not.toHaveBeenCalled();
+  });
+
+  it("keeps the valid events of a mixed batch and reports the rejected ones", async () => {
+    const warn = jest.spyOn(console, "warn").mockImplementation(() => {});
+    const now = Date.now();
+    const res = await POST(
+      makeRequest(
+        JSON.stringify({
+          ...validBody,
+          events: [
+            { name: "screen_view", screen: "GitaReader", dayKey: "2026-12-07", at: now },
+            { name: "brand_new_event", dayKey: "2026-12-07" },
+            { name: "app_open", dayKey: "2026-12-07", at: 100 },
+            { name: "app_open", dayKey: "2026-12-07", at: now + 72 * 3600 * 1000 },
+            { name: "cta_tap", dayKey: "2026-12-07", params: { email: "a@b.c" } },
+            { name: "app_open", dayKey: "2026-12-07", at: now },
+          ],
+        })
+      )
+    );
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({
+      accepted: 2,
+      rejected: [
+        { index: 1, name: "brand_new_event", reason: "unknown_event" },
+        { index: 2, name: "app_open", reason: "invalid_timestamp" },
+        { index: 3, name: "app_open", reason: "invalid_timestamp" },
+        { index: 4, name: "cta_tap", reason: "param_not_allowed" },
+      ],
+    });
+    expect(mockCreateMany).toHaveBeenCalledTimes(1);
+    const rows = mockCreateMany.mock.calls[0][0].data;
+    expect(rows.map((row: { eventName: string }) => row.eventName)).toEqual(["screen_view", "app_open"]);
+    // One aggregate line: reason/name counts only, never the install id.
+    expect(warn).toHaveBeenCalledTimes(1);
+    const logged = warn.mock.calls[0].map(String).join(" ");
+    expect(logged).toContain("unknown_event:brand_new_event=1");
+    expect(logged).toContain("invalid_timestamp:app_open=2");
+    expect(logged).not.toContain("vd-install-1");
+    warn.mockRestore();
+  });
+
+  it("acknowledges a batch whose events are all invalid without writing", async () => {
+    const warn = jest.spyOn(console, "warn").mockImplementation(() => {});
+    const res = await POST(
+      makeRequest(JSON.stringify({ ...validBody, events: [{ name: "evil", dayKey: "2026-12-07" }] }))
+    );
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({
+      accepted: 0,
+      rejected: [{ index: 0, name: "evil", reason: "unknown_event" }],
+    });
+    expect(mockCreateMany).not.toHaveBeenCalled();
+    warn.mockRestore();
   });
 
   it("batch-inserts valid events and returns 204", async () => {

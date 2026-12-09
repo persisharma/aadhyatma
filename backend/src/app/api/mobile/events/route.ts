@@ -2,7 +2,7 @@ import crypto from "crypto";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { BodyTooLargeError, readJsonBody } from "@/lib/request-validation";
-import { parseEventsBatch } from "@/lib/eventTaxonomy";
+import { parseEventsBatch, summariseRejections } from "@/lib/eventTaxonomy";
 
 function credentialsMatch(provided: string, expected: string): boolean {
   const providedHash = crypto.createHash("sha256").update(provided).digest();
@@ -45,19 +45,35 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: parsed.error }, { status: 400 });
   }
 
-  await prisma.appEvent.createMany({
-    data: parsed.rows.map((row) => ({
-      installId: row.installId,
-      eventName: row.eventName,
-      screen: row.screen,
-      tab: row.tab,
-      params: row.params ?? undefined,
-      appVersion: row.appVersion,
-      platform: row.platform,
-      dayKey: row.dayKey,
-      eventAt: row.eventAt,
-    })),
-  });
+  if (parsed.rows.length > 0) {
+    await prisma.appEvent.createMany({
+      data: parsed.rows.map((row) => ({
+        installId: row.installId,
+        eventName: row.eventName,
+        screen: row.screen,
+        tab: row.tab,
+        params: row.params ?? undefined,
+        appVersion: row.appVersion,
+        platform: row.platform,
+        dayKey: row.dayKey,
+        eventAt: row.eventAt,
+      })),
+    });
+  }
 
-  return new NextResponse(null, { status: 204 });
+  // A fully valid batch keeps the original 204 contract. A batch with skipped
+  // events is still acknowledged with 2xx (the client drops a sent batch on any
+  // 2xx), and the body says which events were skipped and why.
+  if (parsed.rejected.length === 0) {
+    return new NextResponse(null, { status: 204 });
+  }
+
+  // Aggregate only: reason + identifier-shaped event name counts, no install id.
+  console.warn(
+    `[events] skipped ${parsed.rejected.length}/${parsed.rows.length + parsed.rejected.length} events: ${summariseRejections(parsed.rejected)}`
+  );
+  return NextResponse.json(
+    { accepted: parsed.rows.length, rejected: parsed.rejected },
+    { status: 200 }
+  );
 }

@@ -25,6 +25,7 @@ import {
   isDaanLedgerEntry,
   sanitizeLedgerEntry,
   parseLedgerPayload,
+  readLedgerPayload,
   type DaanLedgerEntry,
 } from '../ledger';
 import type { DaanSource } from '../types';
@@ -293,6 +294,14 @@ describe('gupt-daan structural guarantee + ledger core', () => {
     expect(parseLedgerPayload(JSON.stringify({ version: 99, entries: [base] }))).toEqual([]);
     const mixed = JSON.stringify({ version: 1, entries: [base, { id: '' }, { ...base, id: 'daan-2', amountInr: -5 }] });
     expect(parseLedgerPayload(mixed)).toEqual([base]);
+  });
+
+  test('hydration reading reports an undecodable register instead of an empty one', () => {
+    for (const raw of ['not json', 'null', '[]', JSON.stringify({ version: 99, entries: [base] }), JSON.stringify({ version: 1 })]) {
+      expect(readLedgerPayload(raw)).toBeNull();
+    }
+    expect(readLedgerPayload(JSON.stringify({ version: 1, entries: [] }))).toEqual([]);
+    expect(readLedgerPayload(JSON.stringify({ version: 1, entries: [base, { id: '' }] }))).toEqual([base]);
   });
 
   test('CSV export keeps the gupt guarantee and escapes fields', () => {

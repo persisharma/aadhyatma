@@ -166,3 +166,19 @@ it('protects earlier daan when storage reads fail, then retries Record with the 
   expect(entries[1]).toEqual(earlier);
   expect(goBack).toHaveBeenCalledTimes(1);
 });
+
+test('an unreadable register shows the notice and Record keeps the stored bytes', async () => {
+  await act(async () => tree.unmount());
+  (AsyncStorage.getItem as jest.Mock).mockResolvedValue(JSON.stringify({ version: 2, entries: [] }));
+  await act(async () => {
+    tree = TestRenderer.create(<DaanLedgerProvider><DaanEntryScreen
+      navigation={{ goBack } as never} route={{ params: {} } as never}
+    /></DaanLedgerProvider>);
+  });
+  expect(node('storage-read-notice')).toBeDefined();
+  await input('daan-entry-note', 'New daan');
+  await save();
+  expect(AsyncStorage.setItem).not.toHaveBeenCalled();
+  expect(goBack).not.toHaveBeenCalled();
+  expect(node('daan-entry-note').props.value).toBe('New daan');
+});

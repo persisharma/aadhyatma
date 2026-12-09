@@ -128,6 +128,27 @@ Learnings are auto-captured after each /ship run. Read before starting the phase
 **Example:** 5A for this Expo app = typecheck (tsc --noEmit, clean) + expo lint (0 errors; 577 pre-existing repo-wide warnings, none in the changed files). Confirmed changed-file cleanliness by grepping lint output for the changed paths.
 **Resolution pattern:** Treat 5A as types+lint green with zero NEW warnings in the diff; native behaviour is a separate phase.
 
+### For RN logic changes, tsc + lint + full jest suite is the verify bar; native-sim can't exercise a storage-read-failure path
+
+**Seen:** 1x — 2026-12-09
+**Category:** verify-scope
+**Example:** The storage read-failure guard only changes behavior when AsyncStorage.getItem REJECTS — not reproducible on a simulator without instrumenting native storage. Happy-path is byte-identical and covered by 315 context tests. tsc 0, eslint 0.
+**Resolution pattern:** Verify un-sim-triggerable failure paths with unit tests that mock the rejection; record the native-sim run as pending rather than claiming it.
+
+### A JS-only onboarding/flow change needs no version bump — keep APP_TOUR_VERSION == app.json
+
+**Seen:** 1x — 2026-12-09
+**Category:** config
+**Example:** The opt-in tour + reason copy is pure JS (no native deps), so it ships over OTA on 1.5.8 with no app.json/APP_TOUR_VERSION bump. The tourContent version-sync gate stays green precisely because neither moved. Bumping would have been wrong (no native change) and would have reshuffled What's New.
+**Resolution pattern:** Before touching app.json version for an onboarding change, check whether any native module changed. JS-only → no bump; the version-sync test confirms it.
+
+### Native sim verify of a first-run flow: clear AsyncStorage + launch the debug build against Metro
+
+**Seen:** 1x — 2026-12-09
+**Category:** config
+**Example:** PR-B (opt-in tour + reason copy) verified on iPhone 17 Pro. The installed .app is a DEBUG build (Vedansh.debug.dylib, no embedded main.jsbundle) so the bundle-swap trick doesn't apply — it loads JS from Metro. Recipe: start Metro in the worktree (`expo start`, NODE_OPTIONS max-old-space-size=12288), `rm -rf` the app's RCTAsyncLocalStorage_V1 dir to force a fresh install, then `simctl launch ... -RCT_jsLocation 127.0.0.1:8081`. The reminder/city steps auto-request OS permission which backgrounds the app to the iOS home screen; just `simctl launch` again — setup resumes at the saved step. Verified fresh→setup(not tour), reminderWhy on-device, setup→Home(no tour), Settings→Show App Tour→"1/7".
+**Resolution pattern:** Check for `*.debug.dylib` / absence of main.jsbundle before choosing swap vs Metro. For multi-step permission flows, expect backgrounding between steps and re-launch to resume rather than driving the whole flow in one Maestro pass. (Corollary: if the installed app instead has an embedded `main.jsbundle`, it's a Release build that ignores Metro — see the bundle-swap entry below.)
+
 ### A fresh Conductor worktree has no node_modules — run `npm ci` before any jest/tsx run
 
 **Seen:** 1x — 2026-12-09
@@ -148,4 +169,3 @@ Learnings are auto-captured after each /ship run. Read before starting the phase
 **Category:** test-flake
 **Example:** In `japam-banner-resume`, `- back` from the counter left it on the counter (swipe gesture consumed), so the "Back → listing" assert failed even though the nav is correct. The listing (CategoryList) also swallowed the swipe.
 **Resolution pattern:** Tap the header Back button by its a11y label (`tapOn: { text: "वापस" }` — an accessibility label Maestro reads from the tree, unlike rendered Devanagari). For multi-screen checks, re-`runFlow: _launch.yaml` between sub-tests rather than chaining swipe-backs.
-
