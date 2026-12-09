@@ -94,10 +94,19 @@ export function JapamCounterProvider({ children }: { children: React.ReactNode }
   // Sankalp progress is only credited once the stored vows are known; a bead
   // arriving earlier must never be applied to an empty map and then overwritten.
   const sankalpsHydratedRef = useRef(false);
+  // Per-key load-success flags. Each is set true only when ITS read resolves
+  // (null/empty/corrupt all count — the bytes were read). A read REJECTION keeps
+  // the flag false so a later write for that key never overwrites stored data
+  // with the empty in-memory state. One flag per key avoids over-blocking when
+  // only one of the three reads fails. Mirrors DaanLedgerContext `hasLoaded`.
+  const countsLoadedRef = useRef(false);
+  const sankalpsLoadedRef = useRef(false);
+  const recitationLoadedRef = useRef(false);
 
   useEffect(() => {
     const counts = AsyncStorage.getItem(STORAGE_KEY)
       .then((raw) => {
+        countsLoadedRef.current = true;
         if (raw) {
           try {
             const parsed = JSON.parse(raw);
@@ -110,6 +119,7 @@ export function JapamCounterProvider({ children }: { children: React.ReactNode }
       .catch(() => undefined);
     const vows = AsyncStorage.getItem(SANKALP_STORAGE_KEY)
       .then((raw) => {
+        sankalpsLoadedRef.current = true;
         if (!raw) return;
         try {
           const parsed = parseJapaSankalps(JSON.parse(raw));
@@ -124,6 +134,7 @@ export function JapamCounterProvider({ children }: { children: React.ReactNode }
         sankalpsHydratedRef.current = true;
       });
     const hymns = AsyncStorage.getItem(RECITATION_KEY).then(raw => {
+      recitationLoadedRef.current = true;
       if (!raw) return;
       const saved: RecitationMap = {};
       for (const [id, value] of Object.entries(JSON.parse(raw) ?? {})) {
@@ -138,6 +149,7 @@ export function JapamCounterProvider({ children }: { children: React.ReactNode }
 
   const countRecitation = useCallback((sourceId: string) => {
     if (isLoading) return;
+    if (!recitationLoadedRef.current) return; // read failed — do not clobber stored recitation counts
     const current = recitationRef.current;
     const next = {...current, [sourceId]: {count: (current[sourceId]?.count ?? 0) + 1, updatedAt: Date.now()}};
     recitationRef.current = next;
@@ -146,12 +158,14 @@ export function JapamCounterProvider({ children }: { children: React.ReactNode }
   }, [isLoading]);
 
   const persist = useCallback((next: EntryMap) => {
+    if (!countsLoadedRef.current) return; // read failed — do not clobber stored counts
     entriesRef.current = next;
     setEntries(next);
     void setItemWithRetry(STORAGE_KEY, JSON.stringify(next));
   }, []);
 
   const persistSankalps = useCallback((next: SankalpMap) => {
+    if (!sankalpsLoadedRef.current) return; // read failed — do not clobber stored vows
     sankalpsRef.current = next;
     setSankalps(next);
     void setItemWithRetry(SANKALP_STORAGE_KEY, JSON.stringify(next));
@@ -164,6 +178,11 @@ export function JapamCounterProvider({ children }: { children: React.ReactNode }
 
   const increment = useCallback(
     (mantraId: string, beads: number = 1): JapamCounterEntry => {
+      // Read failed — the stored counts are unknown. Drop the tap (no persist, no
+      // activity/round logging) rather than count beads that cannot be saved. The
+      // UI disables the counter while isLoading, so this only triggers after a
+      // genuine read rejection.
+      if (!countsLoadedRef.current) return entriesRef.current[mantraId] ?? EMPTY;
       const n = beads > 0 ? Math.floor(beads) : 1;
       const current = entriesRef.current[mantraId] ?? EMPTY;
       const total = current.count + n;
@@ -214,7 +233,10 @@ export function JapamCounterProvider({ children }: { children: React.ReactNode }
 
   const takeSankalp = useCallback(
     (mantraId: string, unit: JapaSankalpUnit, amount: number): JapaSankalp | null => {
-      if (!sankalpsHydratedRef.current) return null;
+      // `sankalpsHydratedRef` is set even on a read rejection (it only gates
+      // progress crediting), so also require a successful vows read before
+      // reporting a vow as taken — else persistSankalps silently drops it.
+      if (!sankalpsHydratedRef.current || !sankalpsLoadedRef.current) return null;
       const next = takeJapaSankalp(sankalpsRef.current[mantraId], unit, amount, Date.now());
       if (next) persistSankalps({ ...sankalpsRef.current, [mantraId]: next });
       return next;

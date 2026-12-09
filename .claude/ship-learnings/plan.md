@@ -120,6 +120,12 @@ Learnings are auto-captured after each /ship run. Read before starting the phase
 **Example:** Rating-flywheel plan proposed an Android "usage-only no first-ask" gate. Codex flagged it conflicts with the shipped RULEBOOK §6.2 rule, design.md §54, and a pinned test asserting usage-alone eligibility. The owner's actual ask (reading-complete trigger + stop nagging) was already met by the 7-day cooldown + MAX_ASKS=3 cap + existing iOS app-engaged suppression. Dropped the gate entirely.
 **Resolution pattern:** When a plan step changes an existing user-protection invariant that has a pinned test + doc, treat it as out-of-scope unless the user asked for exactly that change. Re-derive whether the owner's goal is already satisfied by the other, additive changes before touching the shared gate.
 
+### Replicate the existing house pattern for a bug class instead of inventing infra
+
+**Seen:** 1x — 2026-12-09
+**Category:** design
+**Example:** Storage read-failure overwrite — the repo already had the fix (`DaanLedgerContext` `hasLoaded`, `birthProfileStore` `lastReadFailed`, wiki log [2026-08-24] ②). Plan replicated it across 6 contexts rather than adding a shared hook.
+**Resolution pattern:** Before designing, grep for an already-fixed sibling + check wiki log for the documented ruling; mirror it.
 ### Opt-in onboarding that skips a phase must carry forward the "seen" markers that phase set
 
 **Seen:** 1x — 2026-12-09

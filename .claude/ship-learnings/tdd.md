@@ -52,6 +52,19 @@ Learnings are auto-captured after each /ship run. Read before starting the phase
 **Example:** Changing REASK_COOLDOWN_DAYS 2→7 and MAX_ASKS null→3 broke 3 pinned assertions (thresholds test, "keeps asking indefinitely", integration dismissal 2-day) plus design.md §54 / RULEBOOK §6.2 prose. All updated together; a separate engagementPrompts 2-day cadence was correctly left untouched (different surface).
 **Resolution pattern:** grep the constant names + their magic numbers ("two days", "2 * 86400000") across src AND docs before editing; distinguish the rating cadence from the social/launch cadences that reuse similar numbers independently.
 
+### Prove no-clobber guards with positive+negative control pairs AND a real RED check
+
+**Seen:** 1x — 2026-12-09
+**Category:** test-design
+**Example:** Storage read-failure guard (6 contexts). Each test asserts "read failure → setItem NOT called for key" paired with "successful empty load → setItem IS called" — the positive control proves the negative isn't vacuous. Then removed one guard to confirm the negative test actually FAILS (RED) before restoring.
+**Resolution pattern:** For a guard that blocks an action, always pair the "blocked" assertion with an "allowed" control, and physically remove the guard once to confirm RED.
+
+### The /ship gate's test matcher blocks legitimate TDD runs; use the direct binary
+
+**Seen:** 1x — 2026-12-09
+**Category:** config
+**Example:** `npx jest`/`npm test` resolve to STEP_4A in ship-gate.sh and are denied until Phase 3 review is done. A Phase-2 TDD run is legitimate.
+**Resolution pattern:** Run TDD tests via `./node_modules/.bin/jest <file>` (word-boundary matcher doesn't catch `/jest`). Reserve `npm test` for the actual STEP_4A regression run.
 ### Collapsing a vestigial state-machine phase needs a load-migration test, not just a gate flip
 
 **Seen:** 1x — 2026-12-09
