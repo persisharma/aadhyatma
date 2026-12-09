@@ -253,7 +253,7 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
                           ? require('../../assets/home-readings/gita.jpg')
                           : require('../../assets/sanatan-parichay/basics.webp')
                       }
-                      resizeMode="contain"
+                      resizeMode="cover"
                       accessible={false}
                       style={{ width: w - 2, height: 70, borderRadius: 16 }}
                     />

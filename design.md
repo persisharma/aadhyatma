@@ -5135,7 +5135,8 @@ offer its category launchers.
 
 Granths have individual painted thumbnails. Katha Vachan chapters and the Bhagavat Saptah
 entry and day rows use the same artwork library through `LibraryThumbnail`. Saptah's continue
-card uses the saved day's image. These chapter and day labels wrap within the standard §82 card. The artwork sits in a
-fixed 92-point square and fits its original thumbnail ratio, including for wide scenes. The static crop registry and its source/export provenance live under
+card uses the saved day's image. These chapter and day labels wrap within the standard §82
+card. The crop fills a fixed 92-point square edge to edge, centred beside the copy at any
+row height. The static crop registry and its source/export provenance live under
 `mobile/assets/library-thumbnails/`. These small crops ship in the app for immediate offline
 display. Reader artwork continues through its own asset manifest.

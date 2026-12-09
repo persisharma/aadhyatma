@@ -56,14 +56,14 @@
       "source": "garud-puran/cover.webp",
       "sourceSha256": "1736a66536efe8f8a9351a784f5d01b26edd86b957b378056847933d89c5dda7",
       "crop": [
-        60,
+        260,
         0,
-        830,
+        480,
         480
       ],
-      "sha256": "e57f2113df05f0f5dba9af5224ff35a71542f759ecf24be3145f162aa9726fb4",
+      "sha256": "c1a0a5f68bb6d2bfcfe1f60718705fe01466710d58064de0a89830bb240f1c81",
       "width": 216,
-      "height": 125
+      "height": 216
     },
     "sundarkand": {
       "source": "reader-illustrations/hanuman-sea.webp",
@@ -82,14 +82,14 @@
       "source": "home-readings/rama.jpg",
       "sourceSha256": "59855ba49eb65d8f00fefcbd26caf07e5bbabf71ae83395f86d90a32fd9c3b6b",
       "crop": [
-        18,
+        126,
         0,
-        560,
+        318,
         318
       ],
-      "sha256": "f3dc4b119374794481f83f75dc4a8b769d2878518ac3d849a8d80dde635822d3",
+      "sha256": "dacd3644fda5efc5d3f86e32a6323c6a7c1f2cc3225e171c4539db973291527f",
       "width": 216,
-      "height": 123
+      "height": 216
     },
     "durga-lion": {
       "source": "reader-illustrations/deity-durga-lion.webp",
@@ -147,14 +147,14 @@
       "source": "home-readings/sundar.jpg",
       "sourceSha256": "bc5a399b3d1e7022878e4188f9d25868df7bfab049cc8fee0b12fa2b9b1fd064",
       "crop": [
-        22,
+        138,
         0,
-        556,
+        317,
         317
       ],
-      "sha256": "fe012b403b1eaa9a9e904f0c66c349efde0246a0d54d694b4cca5833a5b312d7",
+      "sha256": "37976fd2ca4f0851fa628ac91419a94a79ab3ef95acd2a6c7d5880160d371bff",
       "width": 216,
-      "height": 124
+      "height": 216
     },
     "hanuman-hymns": {
       "source": "home-readings/chal.jpg",

@@ -79,7 +79,7 @@ test('the thumb is 92 wide and stretches to the card height from a 4:5 minimum',
   expect(LISTING_THUMB_MIN_HEIGHT / LISTING_THUMB_WIDTH).toBeCloseTo(5 / 4);
 });
 
-test('library artwork keeps its whole image within a 92-point square beside long titles', () => {
+test('library artwork fills a 92-point square beside long titles', () => {
   const { default: LibraryThumbnail } = require('../LibraryThumbnail');
   const { tree, texts } = render({
     testID: 'card',
@@ -93,7 +93,7 @@ test('library artwork keeps its whole image within a 92-point square beside long
   const frame = Object.assign({}, ...thumb.props.style);
   expect(frame).toMatchObject({ width: 92, height: 92, alignSelf: 'center' });
   expect(frame.minHeight).toBeUndefined();
-  expect(thumb.findByType('Image' as any).props.resizeMode).toBe('contain');
+  expect(thumb.findByType('Image' as any).props.resizeMode).toBe('cover');
   expect(texts[0].props.numberOfLines).toBeUndefined();
 });
 
