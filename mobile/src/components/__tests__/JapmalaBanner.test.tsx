@@ -104,17 +104,37 @@ test.each(['kanakadhara-stotram', 'aditya-hridayam'] as const)(
     act(() => door.props.onPress());
     expect(navigate.mock.calls).toEqual([['CategoryList', { categoryId: 'stotram', practice: true }]]);
 
-    // The chevron resumes the shown hymn: section list (Hymns) first, then the
-    // stotram reader — so Back lands on the Hymns list, not Home.
+    // The chevron resumes the shown hymn where the user left off (verse 5, not 0):
+    // section list (Hymns) first, then the stotram reader — so Back lands on the
+    // Hymns list, not Home, and the saved position is not overwritten.
     navigate.mockClear();
     const resume = tree.root.findAll(node => node.props.testID === 'home-japa-resume' && typeof node.props.onPress === 'function')[0];
     act(() => resume.props.onPress());
     expect(navigate.mock.calls).toEqual([
       ['CategoryList', { categoryId: 'stotram', practice: true }],
-      ['StutiReader', { initialIndex: 0, stutiId: sourceId }],
+      ['StutiReader', { initialIndex: 5, stutiId: sourceId }],
     ]);
     act(() => tree.unmount());
   });
+
+test('with no saved reading position, the chevron resumes the hymn from its start', () => {
+  const sourceId = 'kanakadhara-stotram';
+  mockRecitations = { [sourceId]: { count: 3, updatedAt: 1 } };
+  mockProgress = undefined; // no reading progress recorded
+  const navigate = jest.fn();
+  let tree!: TestRenderer.ReactTestRenderer;
+  act(() => {
+    tree = TestRenderer.create(<JapmalaBanner navigation={{ navigate } as never} />);
+  });
+  const resume = tree.root.findAll(node => node.props.testID === 'home-japa-resume' && typeof node.props.onPress === 'function')[0];
+  act(() => resume.props.onPress());
+  // Falls back to the entry's start target (verse 0), still under the Hymns list.
+  expect(navigate.mock.calls).toEqual([
+    ['CategoryList', { categoryId: 'stotram', practice: true }],
+    ['StutiReader', { initialIndex: 0, stutiId: sourceId }],
+  ]);
+  act(() => tree.unmount());
+});
 
 test('the banner is titled Japmala and its Indic lines keep 1.65x leading, so no matra is cut off', () => {
   let tree!: TestRenderer.ReactTestRenderer;

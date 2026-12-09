@@ -8,7 +8,8 @@ import { useGitaLanguage } from '@/data/gita/language';
 import { findJapamMantra, JAPAM_BEADS_PER_ROUND } from '@/data/japam';
 import { getPracticeHymn } from '@/data/practiceHymn';
 import { library } from '@/data/texts';
-import { navigateReadingLink, navigateToEntryStart } from '@/navigation/entryRoutes';
+import { navigateReadingLink, navigateToEntryStart, navigateToProgress } from '@/navigation/entryRoutes';
+import { useReadingProgress } from '@/contexts/ReadingProgressContext';
 import type { HomeStackParamList } from '@/navigation/types';
 import { contentByLang, pick } from '@/utils/localize';
 import AppIcon from '@/components/AppIcon';
@@ -31,6 +32,7 @@ export default function JapmalaBanner({
   const press = useTilePress();
   const { fontScale } = useWindowDimensions();
   const { entries, recitations, getEntry } = useJapamCounter();
+  const { getProgress } = useReadingProgress();
   const fmt = React.useMemo(() => new Intl.NumberFormat(numerals[lang]), [lang]);
   const mantraId = React.useMemo(
     () =>
@@ -76,6 +78,14 @@ export default function JapmalaBanner({
     openSection();
     if (hymn) {
       if (navigateReadingLink(navigation, hymn.id)) return;
+      // Resume where the user left off, not verse 0 — otherwise opening the hymn
+      // and auto-saving would overwrite their saved position (same resume rule as
+      // the section's own listing cards).
+      const progress = getProgress(hymn.id);
+      if (progress) {
+        navigateToProgress(navigation, progress);
+        return;
+      }
       const entry = library.find((e) => e.id === hymn.id);
       if (entry) navigateToEntryStart(navigation, entry);
       return;
