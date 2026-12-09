@@ -1,0 +1,43 @@
+# Japam banner navigation smoke (banner chevron resume)
+#
+# The Home Japmala banner has two touch targets (design.md §18):
+#   - body  (home-japa-choose)  -> opens the Japmala listing (CategoryList)
+#   - chevron(home-japa-resume) -> resumes the last visited jap (JapamCounter
+#     for a mantra; on clean state the सीता राम default), with the listing pushed
+#     underneath so Back from the counter lands on the listing, then Home.
+#
+# Selectors use stable English a11y ids/labels (the chevron label is Devanagari,
+# so it is selected by id). japam-counter-mala is the default counter surface.
+appId: com.prashantsharma.vedansh
+---
+- runFlow: _launch.yaml
+
+# Bring the banner on screen.
+- scrollUntilVisible:
+    element: { id: home-japa-choose }
+    direction: DOWN
+    centerElement: true
+
+# 1) The body opens the Japmala listing.
+- tapOn: { id: home-japa-choose }
+- extendedWaitUntil:
+    visible: "Gayatri Mantra\\..*Tap to open\\."
+    timeout: 15000
+- back
+- waitForAnimationToEnd
+- assertVisible: { id: home-japa-resume }
+
+# 2) The chevron resumes the last visited jap (the counter).
+- tapOn: { id: home-japa-resume }
+- extendedWaitUntil:
+    visible: { id: japam-counter-mala }
+    timeout: 15000
+
+# 3) Back from the counter lands on the Japmala listing (not Home)...
+- back
+- waitForAnimationToEnd
+- assertVisible: "Gayatri Mantra\\..*Tap to open\\."
+# ...and Back again returns Home.
+- back
+- waitForAnimationToEnd
+- assertVisible: { id: home-japa-choose }
