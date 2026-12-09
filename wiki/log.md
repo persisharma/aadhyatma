@@ -1668,3 +1668,8 @@ The reader wiki records the fixed Hindi speech target, global Katha labels, chap
 Katha Vachan, Bhagavat Katha Saptah and Gita Saar open verified Vedansh passages.
 Unmapped references stay plain. The reader policy checks outbound handoff calls
 and public editorial fields. The Saptah content parity record lists coverage gaps.
+
+## [2026-12-09] ingest | Katha Vachan links from verse citations
+
+The citation below a Katha Vachan quotation opens the verified reader directly.
+The Sundarkand citation for story eight opens its quoted chaupai 33·5.

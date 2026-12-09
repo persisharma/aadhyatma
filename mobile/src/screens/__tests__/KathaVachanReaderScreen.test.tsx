@@ -92,6 +92,9 @@ test.each(cases)('opens and bookmarks the saved Hindi story at compact width und
   expect(tree.root.findByType(FlatList).props.getItemLayout(null, 0).length).toBe(320);
   expect(texts).toContain(group.stories[index].reference);
   const reading = tree.root.findAll(node => node.props.testID === 'katha-reading-katha-15' && !!node.props.onPress)[0];
+  expect(reading.props.accessibilityRole).toBe('link');
+  expect(reading.findByType(Text).props.children).toBe(group.stories[index].verseRef);
+  expect(texts).not.toContain('Read in Vedansh · श्रीमद्भागवत 8.3.32');
   act(() => reading.props.onPress());
   expect(navigation.navigate).toHaveBeenLastCalledWith('BhagavatamReader', { chapter: 6, initialIndex: 2 });
   act(() => tree.root.findByType(BookmarkButton).props.onToggle());

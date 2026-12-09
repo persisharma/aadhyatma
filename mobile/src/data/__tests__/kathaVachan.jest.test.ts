@@ -55,6 +55,10 @@ test('mapped stories open real Vedansh passages and remaining references stay as
       const { verses } = require(`../valmiki-ramayan/chapter-0${params.chapter}.json`);
       expect(verses[params.initialIndex!].id).toBe(`valmiki-${ref!.replace(/\./g, '-')}`);
     }
+    if (screen === 'SundarkandReader') {
+      const { verses } = require(`../sundarkand/chapter-${String(params.chapter).padStart(2, '0')}.json`);
+      expect(verses[params.initialIndex!].labelHi.replace(' · ', ' ')).toBe(label.split(' · ').at(-1));
+    }
     if (screen === 'GitaReader') {
       const { verses } = require(`../gita/chapter-${String(params.chapter).padStart(2, '0')}.json`);
       expect(verses[params.initialIndex!].id).toBe(`bg-${ref!.replace('.', '-')}`);

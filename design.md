@@ -5117,10 +5117,10 @@ only the chrome (header, counter, chapter titles, buttons) follows the interface
   and links store chapter plus zero-based story index.
 - Search indexes title, story paragraphs and reference, loading one chapter at a time and yielding after
   each story (RULEBOOK §7).
-- A story with a verified reading offers a same-stack “Read in Vedansh” link labelled with the actual
-  destination. Back returns to the story and its position. Plain scripture references provide context
-  for the other stories. Review editions and URLs never appear in reading, search previews or sharing
-  (RULEBOOK §11.16).
+- A quoted verse with a verified reading uses its existing citation as the same-stack link, directly
+  beneath the verse. Where there is no quotation, a related reading is linked by its passage name.
+  Back returns to the story and its position. Plain scripture references provide context for the other
+  stories. Review editions and URLs stay in editorial data (RULEBOOK §11.16).
 
 **Files.** `mobile/src/data/katha-vachan/` (`index.ts`, `chapter-NN.json`),
 `mobile/src/screens/KathaVachanChaptersScreen.tsx`, `mobile/src/screens/KathaVachanReaderScreen.tsx`,

@@ -397,8 +397,9 @@ bookmarks and search resolve the same one-based chapter and zero-based story
 index. Keep existing positions stable when extending the manuscript.
 
 Narration, the 22 original recitations, and the 93 passage references are readable
-offline. When available, a labelled reading opens the verified Vedansh passage
-with Back returning to the story. Editorial references stay private. The manuscript
+offline. A linked verse opens from the citation directly under the quotation.
+Other related readings are named by passage. Back returns to the story.
+Editorial references stay private. The manuscript
 and its read-aloud voice use Hindi in every interface language. A silent start
 marks Hindi unavailable for this session. The visible reader can retry on return
 from voice settings. Continue Reading uses the global Katha number. Both ends

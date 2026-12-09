@@ -37,7 +37,7 @@ const byStory: Readonly<Record<string, Reading | undefined>> = {
   'katha-05': ramayan(3, 2187, '3.68.26'),
   'katha-06': sundarkand(2, 12, 'दोहा २'),
   'katha-07': sundarkand(6, 18, 'दोहा १३'),
-  'katha-08': sundarkand(11, 28, 'चौपाई ३३·३'),
+  'katha-08': sundarkand(11, 30, 'चौपाई ३३·५'),
   'katha-09': { label: 'रामचरितमानस · मंगलाचरण श्लोक १', destination: ['RamcharitmanasReader', { chapter: 1, initialIndex: 0 }] },
   'katha-10': bhagavat('10.9.18'),
   'katha-11': bhagavat('10.25.19'),

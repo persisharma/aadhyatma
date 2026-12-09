@@ -25,7 +25,8 @@ appId: com.prashantsharma.vedansh
 - scrollUntilVisible:
     element: { id: katha-reading-katha-02 }
     direction: DOWN
-- tapOn: { id: katha-reading-katha-02 }
+- assertVisible: '— गीता 6\.35'
+- tapOn: { text: '— गीता 6\.35', retryTapIfNoChange: true }
 - extendedWaitUntil:
     visible: { text: '(?s)Verse 6\.35\..*' }
     timeout: 20000
