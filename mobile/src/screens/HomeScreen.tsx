@@ -1,4 +1,5 @@
 import AppIcon from '@/components/AppIcon';
+import { SEARCH_BAR_FRAME, SEARCH_BAR_ICON_SIZE, searchBarTextStyle } from '@/components/searchBar';
 import React from 'react';
 import {
   useWindowDimensions,
@@ -23,7 +24,7 @@ import HomeWordmark from '@/components/HomeWordmark';
 import { homeLayout } from '@/utils/homeLayout';
 import { useGitaLanguage } from '@/data/gita/language';
 import { pick, contentByLang } from '@/utils/localize';
-import { titleFontByLang, pillTextStyle } from '@/utils/langType';
+import { titleFontByLang } from '@/utils/langType';
 import RoutineBanner from '@/components/RoutineBanner';
 import TodayStrip from '@/components/TodayStrip';
 import FestiveToran from '@/components/FestiveToran';
@@ -370,8 +371,8 @@ export default function HomeScreen({ navigation }: Props) {
               pressed && { opacity: 0.7 },
             ]}
           >
-            <AppIcon name="search" size={24} color={colors.iconInk} />
-            <Text style={[styles.searchText, { color: colors.inkMuted }, pillTextStyle(lang, typography.cardMeta), { fontSize: 14, textTransform: 'none', letterSpacing: 0 }]}>
+            <AppIcon name="search" size={SEARCH_BAR_ICON_SIZE} color={colors.iconInk} />
+            <Text style={[{ color: colors.inkMuted }, searchBarTextStyle(lang, typography.cardMeta)]}>
               {contentByLang(lang, 'श्लोक, मंत्र और ग्रंथ खोजें', 'Search verses, mantras and texts')}
             </Text>
           </Pressable>
@@ -541,18 +542,7 @@ const styles = StyleSheet.create({
   },
   settingsAnchor: { position: 'absolute', top: 0, right: 0 },
   settingsButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-  search: {
-    minHeight: 48,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    borderWidth: 1,
-    borderRadius: 14,
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-    marginBottom: 12,
-  },
-  searchText: { flex: 1, fontSize: 14, textTransform: 'none', letterSpacing: 0 },
+  search: { ...SEARCH_BAR_FRAME, paddingVertical: 8, marginBottom: 12 },
   routineInline: {
     marginTop: 16,
   },
