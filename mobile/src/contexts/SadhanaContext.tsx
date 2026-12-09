@@ -4,6 +4,7 @@ import React, {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -56,6 +57,9 @@ export function SadhanaProvider({ children }: { children: React.ReactNode }) {
   const [dayCelebrated, setDayCelebrated] = useState<string[]>([]);
   const [reminderProgramIds, setReminderProgramIds] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  // True only after all four reads resolve (null/empty counts). A read REJECTION
+  // keeps it false so later writes never overwrite stored sadhana data with empty.
+  const hasLoaded = useRef(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -66,6 +70,7 @@ export function SadhanaProvider({ children }: { children: React.ReactNode }) {
       AsyncStorage.getItem(REMINDERS_KEY),
     ])
       .then(([rawE, rawC, rawD, rawR]) => {
+        hasLoaded.current = true;
         if (cancelled) return;
         if (rawE) {
           try {
@@ -122,16 +127,19 @@ export function SadhanaProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const persist = useCallback((next: SadhanaEnrollment[]) => {
+    if (!hasLoaded.current) return; // read failed — do not clobber stored enrollments
     setEnrollments(next);
     AsyncStorage.setItem(ENROLLMENTS_KEY, JSON.stringify(next)).catch(() => undefined);
   }, []);
 
   const persistCelebrated = useCallback((next: string[]) => {
+    if (!hasLoaded.current) return; // read failed — do not clobber stored data
     setCelebrated(next);
     AsyncStorage.setItem(CELEBRATED_KEY, JSON.stringify(next)).catch(() => undefined);
   }, []);
 
   const persistDayCelebrated = useCallback((next: string[]) => {
+    if (!hasLoaded.current) return; // read failed — do not clobber stored data
     setDayCelebrated(next);
     AsyncStorage.setItem(
       DAY_CELEBRATED_KEY,
@@ -227,6 +235,7 @@ export function SadhanaProvider({ children }: { children: React.ReactNode }) {
   );
 
   const persistReminders = useCallback((next: string[]) => {
+    if (!hasLoaded.current) return; // read failed — do not clobber stored reminders
     setReminderProgramIds(next);
     AsyncStorage.setItem(REMINDERS_KEY, JSON.stringify(next)).catch(() => undefined);
   }, []);

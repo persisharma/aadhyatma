@@ -65,6 +65,19 @@ Learnings are auto-captured after each /ship run. Read before starting the phase
 **Example:** reading-complete wiring passed `chapter.stories.length` to KathaVachan's useReadingComplete, but the reader uses `chapter.verseCount` as its page total everywhere (ReaderPageCounter, ReadingProgressBar, the onScroll `index < chapter.verseCount` guard, the `storyIndex === chapter.verseCount - 1` last-page check). They happen to be equal today, but the hook must key off the same total the reader's own navigation does. Fixed to chapter.verseCount.
 **Resolution pattern:** When wiring a shared hook into a family of screens, for each screen read what variable the screen itself treats as "total pages" (the counter/progress/last-page guard) and pass exactly that — don't substitute a different-but-equal expression.
 
+### When a write-blocking guard is added, also block the sibling side-effects, not just the write
+
+**Seen:** 1x — 2026-12-09
+**Category:** correctness
+**Example:** Storage read-failure guard. Guarding `persist` alone left `increment` still calling `logJapaBead`/`logJapaRound` (streak/activity recorded beads that were never counted) and `takeSankalp` returning a non-null vow that `persistSankalps` silently dropped (UI thought the vow was taken). Independent review caught both.
+**Resolution pattern:** After adding a persist guard, grep callers for logging / return values / UI signals that imply the write succeeded, and gate those on the same flag.
+
+### Guards that depend on async hydration break tests that mutate before awaiting the load
+
+**Seen:** 1x — 2026-12-09
+**Category:** test-flake
+**Example:** `JapamCounterContext.test.tsx` mutated synchronously after a non-awaited mount; the new `countsLoadedRef` guard (set in the load `.then`) was still false → writes dropped. The real UI disables the counter (`disabled={counterLoading}`) until loaded, so the fix was to make the test `mount()` await hydration — not to weaken the guard.
+**Resolution pattern:** If a guard needs hydration, tests must await the load before mutating (match the UI's isLoading gate); don't relax the guard to satisfy an unrealistic test.
 ### Removing a state-machine branch leaves write-only state + lying comments behind
 
 **Seen:** 1x — 2026-12-09

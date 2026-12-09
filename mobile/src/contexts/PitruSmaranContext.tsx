@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { isValidTithiRule, type SmaranEntry, type SmaranRelation } from '@/panchang/pitruSmaran';
 
@@ -62,10 +62,15 @@ function parsePayload(raw: string): SmaranEntry[] {
 export function PitruSmaranProvider({ children }: { children: React.ReactNode }) {
   const [entries, setEntries] = useState<SmaranEntry[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  // Set true only when the read resolves (null/empty counts). A read REJECTION
+  // leaves it false so a later write can never overwrite real stored data with
+  // the empty in-memory state. Mirrors DaanLedgerContext `hasLoaded`.
+  const hasLoaded = useRef(false);
 
   useEffect(() => {
     AsyncStorage.getItem(STORAGE_KEY)
       .then((raw) => {
+        hasLoaded.current = true;
         if (raw) setEntries(parsePayload(raw));
       })
       .catch(() => undefined)
@@ -73,6 +78,7 @@ export function PitruSmaranProvider({ children }: { children: React.ReactNode })
   }, []);
 
   const persist = useCallback((next: SmaranEntry[]) => {
+    if (!hasLoaded.current) return; // read failed — do not clobber stored data
     setEntries(next);
     const payload: StoredPayload = { version: PAYLOAD_VERSION, entries: next };
     AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(payload)).catch(() => undefined);

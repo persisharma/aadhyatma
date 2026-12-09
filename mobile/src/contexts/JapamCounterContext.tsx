@@ -144,6 +144,10 @@ export function JapamCounterProvider({ children }: { children: React.ReactNode }
   // Counts and vows are only written once both stored records are known; a bead
   // arriving earlier must never be applied to an empty map and then overwritten.
   const writableRef = useRef(false);
+  // Recitations load on their own key, independent of counts/vows. Set true only
+  // when that read resolves, so a rejected read never lets countRecitation
+  // overwrite the stored recitation counts with the empty map (#802 guard).
+  const recitationLoadedRef = useRef(false);
 
   useEffect(() => {
     let active = true;
@@ -182,6 +186,7 @@ export function JapamCounterProvider({ children }: { children: React.ReactNode }
 
   useEffect(() => {
     const hymns = AsyncStorage.getItem(RECITATION_KEY).then(raw => {
+      recitationLoadedRef.current = true;
       if (!raw) return;
       const saved: RecitationMap = {};
       for (const [id, value] of Object.entries(JSON.parse(raw) ?? {})) {
@@ -196,6 +201,7 @@ export function JapamCounterProvider({ children }: { children: React.ReactNode }
 
   const countRecitation = useCallback((sourceId: string) => {
     if (isLoading) return;
+    if (!recitationLoadedRef.current) return; // read failed — do not clobber stored recitation counts
     const current = recitationRef.current;
     const next = {...current, [sourceId]: {count: (current[sourceId]?.count ?? 0) + 1, updatedAt: Date.now()}};
     recitationRef.current = next;

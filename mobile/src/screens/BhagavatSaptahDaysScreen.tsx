@@ -2,10 +2,11 @@ import React from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { backgroundImages } from '@assets/backgrounds';
+import { saptahDayThumbnails, saptahThumbnail } from '@assets/library-thumbnails';
+import LibraryThumbnail from '@/components/LibraryThumbnail';
 import ReaderHeader from '@/components/ReaderHeader';
 import LanguageToggle from '@/components/LanguageToggle';
-import ListingCard, { ListingScope, ListingThumbImage } from '@/components/ListingCard';
+import ListingCard, { ListingScope } from '@/components/ListingCard';
 import { useReadingProgress } from '@/contexts/ReadingProgressContext';
 import { SAPTAH_ID, saptahDays, saptahTitle } from '@/data/bhagavat-saptah';
 import { useGitaLanguage } from '@/data/gita/language';
@@ -23,7 +24,7 @@ export default function BhagavatSaptahDaysScreen({ navigation }: Props) {
   const text = (hi: string, en: string) => contentByLang(lang, hi, en);
   const open = (chapter: number, initialIndex: number) =>
     navigation.navigate('BhagavatSaptahReader', { chapter, initialIndex, openedBeforeHydration: isLoading });
-  const thumbnail = <ListingThumbImage source={backgroundImages.category_granth_open_scripture} />;
+  const resumeDay = last?.chapter;
   return (
     <SafeAreaView style={[styles.fill, { backgroundColor: colors.parchment }]}>
       <ReaderHeader title={text(saptahTitle.hi, saptahTitle.en)} onBack={() => navigation.goBack()} variant="index" />
@@ -31,17 +32,23 @@ export default function BhagavatSaptahDaysScreen({ navigation }: Props) {
       <ScrollView contentContainerStyle={{ paddingHorizontal: spacing.readingGutter, paddingBottom: 40, gap: spacing.md }}>
         <ListingScope>{text('वेदांश का मौलिक कथा-वाचन · सात दिन, छत्तीस प्रसंग और बीच-बीच में भागवत के मूल श्लोक।',
           'An original Vedansh narration in seven sittings, with 36 stories and verses from the Bhāgavatam.')}</ListingScope>
-        {last?.chapter != null && saptahDays[last.chapter - 1] && (
+        {last && resumeDay != null && saptahDays[resumeDay - 1] && (
           <ListingCard testID="saptah-resume" title={text('कथा जारी रखें', 'Continue the katha')}
             meta={text(`दिन ${last.chapter} · प्रसंग ${last.verseIndex + 1}`, `Day ${last.chapter} · Story ${last.verseIndex + 1}`)}
-            thumbnail={thumbnail} onPress={() => open(last.chapter!, last.verseIndex)} />
+            wrapTitle
+            fullHeightThumbnail
+            thumbnail={<LibraryThumbnail source={saptahDayThumbnails[resumeDay] ?? saptahThumbnail} />}
+            onPress={() => open(resumeDay, last.verseIndex)} />
         )}
         {saptahDays.map(day => {
           const saved = getChapterProgress(SAPTAH_ID, day.day);
           return <ListingCard key={day.day} testID={`saptah-day-${day.day}`}
             eyebrow={text(`दिन ${day.day}`, `Day ${day.day}`)}
             title={text(day.titleHi, day.titleEn)} meta={text(`${day.count} प्रसंग`, `${day.count} stories`)}
-            thumbnail={thumbnail} progress={saved && (saved.verseIndex + 1) / day.count}
+            wrapTitle
+            fullHeightThumbnail
+            thumbnail={<LibraryThumbnail source={saptahDayThumbnails[day.day] ?? saptahThumbnail} />}
+            progress={saved && (saved.verseIndex + 1) / day.count}
             onPress={() => open(day.day, saved?.verseIndex ?? 0)} />;
         })}
       </ScrollView>

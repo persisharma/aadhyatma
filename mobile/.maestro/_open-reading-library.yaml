@@ -1,0 +1,9 @@
+appId: com.prashantsharma.vedansh
+---
+- scrollUntilVisible:
+    element: { text: 'Library\..*Tap to open\.' }
+    direction: DOWN
+    centerElement: true
+- tapOn: 'Library\..*Tap to open\.'
+- assertVisible: { id: reading-library-search }
+- assertVisible: { id: library-granth-bhagavad-gita }
