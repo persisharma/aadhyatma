@@ -18,7 +18,7 @@ import { contentByLang, pick } from '@/utils/localize';
 type Props = NativeStackScreenProps<RootStackParamList, 'BhagavatSaptahDays'>;
 
 export default function BhagavatSaptahDaysScreen({ navigation }: Props) {
-  const { colors, spacing } = useTheme();
+  const { colors, radii, spacing } = useTheme();
   const { lang } = useGitaLanguage();
   const { getChapterProgress, getProgress, isLoading } = useReadingProgress();
   const last = getProgress(SAPTAH_ID);
@@ -40,7 +40,7 @@ export default function BhagavatSaptahDaysScreen({ navigation }: Props) {
         {last && resumeDay != null && saptahDays[resumeDay - 1] && (
           <ListCard testID="saptah-resume"
             style={styles.shortcut}
-            leading={<CardThumb><LibraryThumbnail source={saptahDayThumbnails[resumeDay] ?? saptahThumbnail} /></CardThumb>}
+            leading={<CardThumb><LibraryThumbnail source={saptahDayThumbnails[resumeDay] ?? saptahThumbnail} borderRadius={radii.md} /></CardThumb>}
             onPress={() => open(resumeDay, last.verseIndex)}>
             <CardSingleTitle titleHi="कथा जारी रखें" titleEn="Continue the katha"
               meta={text(`दिन ${last.chapter} · प्रसंग ${last.verseIndex + 1}`, `Day ${last.chapter} · Story ${last.verseIndex + 1}`)} />

@@ -83,7 +83,7 @@ test('every visible Granth uses the existing category launcher with a cover and 
 test('Vrat kathas uses the regular artwork shortcut and still opens Katha Library', async () => {
   await mount();
   const shortcut = tree.root.findAllByType(ListCard).find(card => card.props.testID === 'library-vrat-kathas')!;
-  expect(shortcut.findByType(CardThumb).findByType(LibraryThumbnail)).toBeDefined();
+  expect(shortcut.findByType(CardThumb).findByType(LibraryThumbnail).props.borderRadius).toBe(radii.md);
   act(() => shortcut.props.onPress());
   expect(navigation.navigate).toHaveBeenCalledWith('KathaLibrary');
 });

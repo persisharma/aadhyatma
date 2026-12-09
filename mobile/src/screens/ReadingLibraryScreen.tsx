@@ -361,7 +361,7 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
                     <ListCard
                       testID="library-vrat-kathas"
                       style={styles.shortcut}
-                      leading={<CardThumb><LibraryThumbnail source={vratKathaThumbnail} /></CardThumb>}
+                      leading={<CardThumb><LibraryThumbnail source={vratKathaThumbnail} borderRadius={radii.md} /></CardThumb>}
                       onPress={kathas.open}
                     >
                       <CardSingleTitle titleHi={kathas.hi} titleEn={kathas.en} />
