@@ -247,7 +247,12 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
       hasNew: isNew(entry.id),
     };
   };
-  const group = (hi: string, en: string, items: Shelf[], covers = false) => {
+  const group = (
+    hi: string,
+    en: string,
+    items: Shelf[],
+    { covers = false, launcherHeight }: { covers?: boolean; launcherHeight?: number } = {},
+  ) => {
     const columns = covers || fontScale > 1.2 ? 2 : 3;
     const w = Math.floor((width - 2 * spacing.lg - (columns - 1) * 10) / columns);
     return (
@@ -268,6 +273,7 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
                 nameHi={item.hi}
                 nameEn={item.en}
                 launcherLabelLines={2}
+                launcherHeight={launcherHeight}
                 hasNew={item.hasNew ?? (!!item.category && hasNewInCategory(item.category))}
                 onPress={item.open}
                 icon={
@@ -348,9 +354,9 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
           ) : (
             <>
               {features && group('सभी सुविधाएँ', 'All features', tools)}
-              {features ? group('ग्रन्थ और कथा', 'Books and kathas', [books, kathas], true) : (
+              {features ? group('ग्रन्थ और कथा', 'Books and kathas', [books, kathas], { covers: true }) : (
                 <>
-                  {group('ग्रन्थ', 'Sacred Books', granths.map(granthTile))}
+                  {group('ग्रन्थ', 'Sacred Books', granths.map(granthTile), { launcherHeight: 62 })}
                   <View style={styles.group}>
                     <ListingCard
                       testID="library-vrat-kathas"

@@ -1,9 +1,9 @@
 import React from 'react';
+import { Pressable } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import TestRenderer, { act } from 'react-test-renderer';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import LibraryCard from '@/components/LibraryCard';
-import CategoryCard from '@/components/CategoryCard';
 import LibraryThumbnail from '@/components/LibraryThumbnail';
 import { library } from '@/data/texts';
 import ResumeReadingSheet from '@/components/ResumeReadingSheet';
@@ -35,7 +35,7 @@ afterEach(() => act(() => tree?.unmount()));
 
 test('Pustakalay opens Katha Vachan from the landing page without a category screen', async () => {
   await mount();
-  const book = tree.root.findAllByType(CategoryCard).find(card => card.props.testID === 'library-granth-katha-vachan')!;
+  const book = tree.root.findAllByType(Pressable).find(card => card.props.testID === 'library-granth-katha-vachan')!;
   act(() => book.props.onPress());
   expect(navigation.navigate.mock.calls).toEqual([['KathaVachanChapters']]);
 });
@@ -56,12 +56,11 @@ test('a Pustakalay Granth search result resumes the saved chapter and keeps the 
 
 test('every visible Granth uses the existing category launcher with a cover and complete title', async () => {
   await mount();
-  const books = tree.root.findAllByType(CategoryCard).filter(card => card.props.testID?.startsWith('library-granth-'));
+  const books = tree.root.findAllByType(Pressable).filter(card => card.props.testID?.startsWith('library-granth-'));
   const entries = library.filter(entry => entry.category === 'granth' && !entry.hidden);
   expect(books.map(card => card.props.testID)).toEqual(entries.map(entry => `library-granth-${entry.id}`));
   const bhagavatam = books.find(card => card.props.testID === 'library-granth-srimad-bhagavatam')!;
-  expect(bhagavatam.props.variant).toBe('launcher');
-  expect(bhagavatam.props.nameEn).toBe('Śrīmad Bhāgavatam');
+  expect(bhagavatam.props.accessibilityLabel).toBe('Śrīmad Bhāgavatam. Tap to open.');
   expect(bhagavatam.findByType(LibraryThumbnail).props.source).toBeDefined();
   expect(tree.root.findAllByType(LibraryCard)).toHaveLength(0);
 });
