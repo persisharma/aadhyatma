@@ -4,7 +4,7 @@ it('ships all Gita chapters without print-edition note locators', () => {
   const affected = [];
   for (const { chapter } of gitaChaptersManifest) {
     for (const verse of getGitaChapter(chapter).verses) {
-      const matches = JSON.stringify(verse).match(/\(टिप्पणी प0 \d+(?:\.\d+)?\)/g);
+      const matches = JSON.stringify(verse).match(/\(\s*टिप्पणी\s*प0\s*\d+(?:\.\d+)?\s*\)/g);
       if (matches) affected.push({ id: verse.id, matches });
     }
   }

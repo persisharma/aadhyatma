@@ -30,8 +30,13 @@ jest.mock('@react-native-async-storage/async-storage', () => ({
     if (mockRejected.has(key)) throw new Error('read failed');
     return mockStore.get(key) ?? null;
   },
-  setItem: async (key: string, value: string) => { mockWrites.push(key); mockStore.set(key, value); },
+  setItem: async (key: string, value: string) => {
+    mockWrites.push(key);
+    if (mockWriteRejected.has(key)) throw new Error('write failed');
+    mockStore.set(key, value);
+  },
 }));
+const mockWriteRejected = new Set<string>();
 jest.mock('expo-notifications', () => ({
   getAllScheduledNotificationsAsync: async () => [...mockPending.values()],
   cancelScheduledNotificationAsync: async (id: string) => { mockPending.delete(id); },
@@ -85,7 +90,7 @@ const retry = async (label = 'Retry') => {
 beforeEach(() => {
   jest.useFakeTimers().setSystemTime(new Date(2026, 11, 7, 6));
   mockListRead = undefined; mockLang = 'en'; mockPermission = 'granted';
-  mockRejected.clear(); mockStore.clear(); mockPending.clear(); mockReads.length = 0; mockWrites.length = 0; mockGoBack.mockClear();
+  mockRejected.clear(); mockWriteRejected.clear(); mockStore.clear(); mockPending.clear(); mockReads.length = 0; mockWrites.length = 0; mockGoBack.mockClear();
   resetNotificationFamiliesForTests();
   mockStore.set(list, JSON.stringify([record]));
   mockStore.set(done, JSON.stringify({ date: '2026-12-07', marks: { 'r:a': 123 } }));
@@ -166,6 +171,43 @@ it.each<[Lang, string]>([['en','Retry'], ['hi','फिर प्रयास क
   expect(ctx.routines).toEqual([]);
   act(() => { ctx.createRoutine('नई', 'First', 'daily'); });
   expect(JSON.parse(mockStore.get(list)!)).toMatchObject([{ nameEn: 'First' }]);
+});
+
+it.each<[string, Lang, string, string]>([
+  [list, 'en', 'Retry', 'Your latest routine change could not be saved.'],
+  [done, 'hi', 'फिर प्रयास करें', 'साधना में किया गया आपका पिछला बदलाव सहेजा नहीं जा सका।'],
+  [list, 'gu', 'ફરી પ્રયાસ કરો', 'સાધનામાં કરેલો તમારો છેલ્લો ફેરફાર સાચવી શકાયો નથી.'],
+  [done, 'kn', 'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ', 'ಸಾಧನೆಯಲ್ಲಿ ನೀವು ಮಾಡಿದ ಇತ್ತೀಚಿನ ಬದಲಾವಣೆಯನ್ನು ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.'],
+])('surfaces a failed %s write in %s and saves the latest value on Retry', async (key, lang, label, message) => {
+  mockLang = lang;
+  await mount();
+  mockWriteRejected.add(key);
+  const original = mockStore.get(key);
+  await act(async () => {
+    if (key === list) ctx.createRoutine('नई', 'New', 'daily'); else ctx.unmarkManualDone('r:a');
+  });
+  expect(mockStore.get(key)).toBe(original);
+  expect(ctx.saveFailed).toBe(true);
+  expect(alerts().map(a => a.props.children)).toEqual([message]);
+  // The edit stays visible in memory so Retry can persist it.
+  if (key === list) expect(ctx.routines).toHaveLength(2); else expect(ctx.isManualDone('r:a')).toBe(false);
+  mockWriteRejected.clear();
+  await retry(label);
+  expect(ctx.saveFailed).toBe(false);
+  expect(alerts()).toHaveLength(0);
+  if (key === list) expect(JSON.parse(mockStore.get(list)!).map((r: typeof record) => r.nameEn)).toEqual(['Morning', 'New']);
+  else expect(JSON.parse(mockStore.get(done)!).marks).toEqual({});
+});
+
+it('clears a save failure once a later full-record write succeeds', async () => {
+  await mount();
+  mockWriteRejected.add(list);
+  await act(async () => { ctx.createRoutine('नई', 'First', 'daily'); });
+  expect(ctx.saveFailed).toBe(true);
+  mockWriteRejected.clear();
+  await act(async () => { ctx.createRoutine('नई', 'Second', 'daily'); });
+  expect(ctx.saveFailed).toBe(false);
+  expect(JSON.parse(mockStore.get(list)!).map((r: typeof record) => r.nameEn)).toEqual(['Morning', 'First', 'Second']);
 });
 
 it('holds writes and pending slots while a slow primary read is unresolved', async () => {

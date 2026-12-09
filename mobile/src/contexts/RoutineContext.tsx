@@ -37,6 +37,9 @@ type RoutineContextValue = {
   doneStatus: LoadStatus;
   celebrationStatus: LoadStatus;
   retryLoad: () => void;
+  /** The newest write of the routine list or today's marks failed; memory is ahead of disk. */
+  saveFailed: boolean;
+  retrySave: () => void;
   routines: Routine[];
   isLoading: boolean;
   createRoutine: (nameHi: string, nameEn: string, mode: RoutineScheduleMode) => string;
@@ -152,27 +155,49 @@ function useRoutineRecord<T>(key: string, empty: T, decode: (raw: string) => T, 
     void load();
     return () => { active = false; ready.current = false; };
   }, [key, empty, decode, invalid, attempt]);
+  // Every write stores the whole record, so only the newest write's outcome
+  // decides whether disk matches memory.
+  const [saveFailed, setSaveFailed] = useState(false);
+  const writeSeq = useRef(0);
+  const write = useCallback((next: T) => {
+    const id = ++writeSeq.current;
+    AsyncStorage.setItem(key, JSON.stringify(next)).then(
+      () => { if (id === writeSeq.current) setSaveFailed(false); },
+      () => { if (id === writeSeq.current) setSaveFailed(true); },
+    );
+  }, [key]);
   const save = useCallback((next: T) => {
     if (!ready.current) return;
     latest.current = next;
     setValue(next);
     setInvalidRecord(false);
-    AsyncStorage.setItem(key, JSON.stringify(next)).catch(() => undefined);
-  }, [key]);
-  return { value, latest, ready, save, status, retry, invalidRecord };
+    write(next);
+  }, [write]);
+  const retrySave = useCallback(() => {
+    if (ready.current && saveFailed) write(latest.current);
+  }, [saveFailed, write]);
+  return { value, latest, ready, save, status, retry, invalidRecord, saveFailed, retrySave };
 }
 
 const EMPTY_ROUTINES: Routine[] = [];
 const EMPTY_DONE: DoneState = { date: '', marks: NO_MARKS };
 
 export function RoutineProvider({ children }: { children: React.ReactNode }) {
-  const { value: routines, latest, ready: listReady, save: persistRoutines, status: listStatus, retry: retryList, invalidRecord: invalidRoutineList } =
+  const { value: routines, latest, ready: listReady, save: persistRoutines, status: listStatus, retry: retryList, invalidRecord: invalidRoutineList,
+    saveFailed: listSaveFailed, retrySave: retryListSave } =
     useRoutineRecord(ROUTINES_KEY, EMPTY_ROUTINES, readRoutines, 'block');
-  const { value: doneState, latest: latestDone, save: saveDone, status: doneStatus, retry: retryDone } =
+  const { value: doneState, latest: latestDone, save: saveDone, status: doneStatus, retry: retryDone,
+    saveFailed: doneSaveFailed, retrySave: retryDoneSave } =
     useRoutineRecord(DONE_KEY, EMPTY_DONE, readDone, 'use-empty');
-  const { value: celebrated, save: saveCelebration, status: celebrationStatus, retry: retryCelebration, invalidRecord: recoveredCelebration } =
+  const { value: celebrated, save: saveCelebration, status: celebrationStatus, retry: retryCelebration, invalidRecord: recoveredCelebration,
+    retrySave: retryCelebrationSave } =
     useRoutineRecord(CELEBRATED_KEY, null, readCelebration, 'use-empty');
   const retryLoad = useCallback(() => { retryList(); retryDone(); retryCelebration(); }, [retryList, retryDone, retryCelebration]);
+  // A lost celebration write can only replay one celebration, so it is retried
+  // alongside the others but does not raise the user-facing save warning.
+  const saveFailed = listSaveFailed || doneSaveFailed;
+  const retrySave = useCallback(() => { retryListSave(); retryDoneSave(); retryCelebrationSave(); },
+    [retryListSave, retryDoneSave, retryCelebrationSave]);
   const isLoading = [listStatus, doneStatus, celebrationStatus].includes('loading');
   useTodayKey();
   const doneMarks = doneState.date === toDateKey(new Date()) ? doneState.marks : NO_MARKS;
@@ -304,7 +329,7 @@ export function RoutineProvider({ children }: { children: React.ReactNode }) {
     () => ({
       routines,
       isLoading,
-      listStatus, doneStatus, celebrationStatus, invalidRoutineList, recoveredCelebration, retryLoad,
+      listStatus, doneStatus, celebrationStatus, invalidRoutineList, recoveredCelebration, retryLoad, saveFailed, retrySave,
       createRoutine,
       deleteRoutine,
       addItem,
@@ -321,7 +346,7 @@ export function RoutineProvider({ children }: { children: React.ReactNode }) {
     [
       routines,
       isLoading,
-      listStatus, doneStatus, celebrationStatus, invalidRoutineList, recoveredCelebration, retryLoad,
+      listStatus, doneStatus, celebrationStatus, invalidRoutineList, recoveredCelebration, retryLoad, saveFailed, retrySave,
       createRoutine,
       deleteRoutine,
       addItem,

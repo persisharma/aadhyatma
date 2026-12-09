@@ -68,3 +68,17 @@ retention / reliability queries live in `ops/analytics.sql`. v1 request contract
 are frozen by `backend/contract/` + the compat gate; breaking changes ship as
 `/api/mobile/v2/...`. CI auto-deploys the backend on change / OTA / build via
 `.github/workflows/backend-deploy.yml`.
+
+**Partial acceptance (Dec 2026).** Events are validated one by one. A fully valid
+batch returns `204`; a batch with invalid events (unknown name, timestamp out of
+range, disallowed param, ...) inserts the valid ones and returns
+`200 { accepted, rejected: [{ index, name, reason }] }`, with one aggregate
+`console.warn` line (`reason:name=count`, no install id). Only a structurally
+invalid request is `400`. Gotcha: the client (`analytics/eventBus.ts`) deletes a
+sent batch on any `2xx` and on `400/413/422` without reading the body, so before
+this change one OTA-shipped event name the backend did not know yet, or one
+wrong phone clock, discarded up to 199 good events. Ship new event names to
+`eventTaxonomy.ts` and deploy the backend before (or with) the OTA that emits
+them, or those events are skipped. Open follow-ups: event-id dedupe (needs a
+schema migration; the deploy runs no `prisma migrate deploy`), `Retry-After`
+handling, push-token ownership, rate limiting.

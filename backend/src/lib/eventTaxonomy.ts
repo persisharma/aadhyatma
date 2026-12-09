@@ -71,9 +71,38 @@ export type AppEventRow = {
   eventAt: Date;
 };
 
+/** Why one event in an otherwise valid batch was skipped. */
+export type EventRejectReason =
+  | "invalid_event"
+  | "unknown_event"
+  | "invalid_screen"
+  | "invalid_tab"
+  | "invalid_day_key"
+  | "invalid_timestamp"
+  | "invalid_params"
+  | "param_not_allowed"
+  | "invalid_param_value";
+
+/**
+ * A skipped event. `name` is echoed only when it has the shape of an event
+ * identifier (so a new OTA-shipped event name is visible in logs/responses), and
+ * is `null` otherwise — arbitrary client text is never reflected or logged.
+ */
+export type RejectedEvent = {
+  index: number;
+  name: string | null;
+  reason: EventRejectReason;
+};
+
 export type ParseResult =
-  | { ok: true; rows: AppEventRow[] }
+  | { ok: true; rows: AppEventRow[]; rejected: RejectedEvent[] }
   | { ok: false; error: string };
+
+const EVENT_NAME_SHAPE = /^[a-z][a-z0-9_]{0,63}$/;
+
+function reportableName(value: unknown): string | null {
+  return typeof value === "string" && EVENT_NAME_SHAPE.test(value) ? value : null;
+}
 
 function isPrintableString(value: unknown, maxLength: number): value is string {
   return (
@@ -100,13 +129,100 @@ function isAllowedParamValue(value: unknown): value is string | number | boolean
   return isPrintableString(value, MAX_STRING_LENGTH);
 }
 
+type ParsedEvent =
+  | { ok: true; row: AppEventRow }
+  | { ok: false; reason: EventRejectReason };
+
+function parseEvent(
+  raw: unknown,
+  shared: { installId: string; platform: string; appVersion: string },
+  now: number
+): ParsedEvent {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    return { ok: false, reason: "invalid_event" };
+  }
+  const e = raw as {
+    name?: unknown;
+    screen?: unknown;
+    tab?: unknown;
+    params?: unknown;
+    dayKey?: unknown;
+    at?: unknown;
+  };
+
+  if (typeof e.name !== "string" || !EVENT_NAMES.has(e.name)) {
+    return { ok: false, reason: "unknown_event" };
+  }
+  if (e.screen !== undefined && !isPrintableString(e.screen, MAX_STRING_LENGTH)) {
+    return { ok: false, reason: "invalid_screen" };
+  }
+  if (e.tab !== undefined && !isPrintableString(e.tab, MAX_STRING_LENGTH)) {
+    return { ok: false, reason: "invalid_tab" };
+  }
+  if (!isValidDayKey(e.dayKey)) {
+    return { ok: false, reason: "invalid_day_key" };
+  }
+
+  let eventAt = now;
+  if (e.at !== undefined) {
+    if (
+      typeof e.at !== "number" ||
+      !Number.isFinite(e.at) ||
+      e.at < MIN_EVENT_AT ||
+      e.at > now + MAX_EVENT_AT_SKEW_MS
+    ) {
+      return { ok: false, reason: "invalid_timestamp" };
+    }
+    eventAt = e.at;
+  }
+
+  let params: Record<string, string | number | boolean> | null = null;
+  if (e.params !== undefined && e.params !== null) {
+    if (typeof e.params !== "object" || Array.isArray(e.params)) {
+      return { ok: false, reason: "invalid_params" };
+    }
+    const allowedKeys = EVENT_PARAM_KEYS[e.name];
+    const entries = Object.entries(e.params as Record<string, unknown>);
+    for (const [key, value] of entries) {
+      if (!allowedKeys.includes(key)) {
+        return { ok: false, reason: "param_not_allowed" };
+      }
+      if (!isAllowedParamValue(value)) {
+        return { ok: false, reason: "invalid_param_value" };
+      }
+    }
+    params = entries.length > 0 ? (Object.fromEntries(entries) as Record<string, string | number | boolean>) : null;
+  }
+
+  return {
+    ok: true,
+    row: {
+      ...shared,
+      eventName: e.name,
+      screen: typeof e.screen === "string" ? e.screen : null,
+      tab: typeof e.tab === "string" ? e.tab : null,
+      params,
+      dayKey: e.dayKey,
+      eventAt: new Date(eventAt),
+    },
+  };
+}
+
 /**
  * Validate and normalise a batch upload into AppEvent rows.
  *
  * Shape: `{ installId, platform, appVersion, events: [{ name, screen?, tab?,
  * params?, dayKey, at? }] }`. installId/platform/appVersion are shared across
- * the batch. Returns an error string on the first problem (the whole batch is
- * rejected — the client retries).
+ * the batch.
+ *
+ * Two levels of validation:
+ * - A structurally invalid request (not an object, bad installId / platform /
+ *   appVersion, `events` not a 1..200 array) returns `ok: false` and the route
+ *   answers 400.
+ * - Each event is then validated on its own. Valid events become `rows`; an
+ *   invalid one (unknown name, bad timestamp, disallowed param, ...) is skipped
+ *   and listed in `rejected` with its index and reason. The mobile client
+ *   deletes a batch on any 2xx or 400, so one bad event must not cost the rest.
  */
 export function parseEventsBatch(body: unknown, now: number = Date.now()): ParseResult {
   if (!body || typeof body !== "object" || Array.isArray(body)) {
@@ -142,78 +258,33 @@ export function parseEventsBatch(body: unknown, now: number = Date.now()): Parse
     };
   }
 
-  const maxEventAt = now + MAX_EVENT_AT_SKEW_MS;
+  const shared = { installId, platform: b.platform, appVersion };
   const rows: AppEventRow[] = [];
+  const rejected: RejectedEvent[] = [];
 
-  for (const raw of b.events) {
-    if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
-      return { ok: false, error: "Every event must be an object" };
+  b.events.forEach((raw: unknown, index: number) => {
+    const parsed = parseEvent(raw, shared, now);
+    if (parsed.ok) {
+      rows.push(parsed.row);
+      return;
     }
-    const e = raw as {
-      name?: unknown;
-      screen?: unknown;
-      tab?: unknown;
-      params?: unknown;
-      dayKey?: unknown;
-      at?: unknown;
-    };
+    const name =
+      raw && typeof raw === "object" ? (raw as { name?: unknown }).name : undefined;
+    rejected.push({ index, name: reportableName(name), reason: parsed.reason });
+  });
 
-    if (typeof e.name !== "string" || !EVENT_NAMES.has(e.name)) {
-      return { ok: false, error: `Unknown event name: ${String(e.name)}` };
-    }
-    if (e.screen !== undefined && !isPrintableString(e.screen, MAX_STRING_LENGTH)) {
-      return { ok: false, error: `Invalid screen for ${e.name}` };
-    }
-    if (e.tab !== undefined && !isPrintableString(e.tab, MAX_STRING_LENGTH)) {
-      return { ok: false, error: `Invalid tab for ${e.name}` };
-    }
-    if (!isValidDayKey(e.dayKey)) {
-      return { ok: false, error: `dayKey must be a valid YYYY-MM-DD for ${e.name}` };
-    }
+  return { ok: true, rows, rejected };
+}
 
-    let eventAt = now;
-    if (e.at !== undefined) {
-      if (
-        typeof e.at !== "number" ||
-        !Number.isFinite(e.at) ||
-        e.at < MIN_EVENT_AT ||
-        e.at > maxEventAt
-      ) {
-        return { ok: false, error: `Invalid timestamp for ${e.name}` };
-      }
-      eventAt = e.at;
-    }
-
-    let params: Record<string, string | number | boolean> | null = null;
-    if (e.params !== undefined && e.params !== null) {
-      if (typeof e.params !== "object" || Array.isArray(e.params)) {
-        return { ok: false, error: `params must be an object for ${e.name}` };
-      }
-      const allowedKeys = EVENT_PARAM_KEYS[e.name];
-      const entries = Object.entries(e.params as Record<string, unknown>);
-      for (const [key, value] of entries) {
-        if (!allowedKeys.includes(key)) {
-          return { ok: false, error: `Param "${key}" not allowed for ${e.name}` };
-        }
-        if (!isAllowedParamValue(value)) {
-          return { ok: false, error: `Param "${key}" has a disallowed value for ${e.name}` };
-        }
-      }
-      params = entries.length > 0 ? (Object.fromEntries(entries) as Record<string, string | number | boolean>) : null;
-    }
-
-    rows.push({
-      installId,
-      eventName: e.name,
-      screen: typeof e.screen === "string" ? e.screen : null,
-      tab: typeof e.tab === "string" ? e.tab : null,
-      params,
-      appVersion,
-      platform: b.platform,
-      dayKey: e.dayKey,
-      eventAt: new Date(eventAt),
-    });
+/**
+ * One aggregate, PII-free summary of a batch's skipped events, e.g.
+ * `unknown_event:brand_new_event=1 invalid_timestamp:app_open=2`.
+ */
+export function summariseRejections(rejected: readonly RejectedEvent[]): string {
+  const counts = new Map<string, number>();
+  for (const r of rejected) {
+    const key = `${r.reason}:${r.name ?? "?"}`;
+    counts.set(key, (counts.get(key) ?? 0) + 1);
   }
-
-  return { ok: true, rows };
+  return Array.from(counts, ([key, count]) => `${key}=${count}`).join(" ");
 }
