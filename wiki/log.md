@@ -1662,3 +1662,6 @@ Audited all ten Granth for the Sundarkand defect (number in the pill and again a
 ## [2026-12-08] ingest | Katha Vachan reader
 
 The reader wiki records the fixed Hindi speech target, global Katha labels, chapter boundary controls and incremental story search.
+
+## [2026-12-09] ingest | Festival and Vrat reminders survive a cold start
+Festive reminders no longer arm before `<VratReminderScheduler>` publishes the calculation scope (a null city planned zero dates and cancelled the family on every launch). The Vrat scheduler waits for the selected city's current and next observance years before arming, and publishes the scope even when its arm throws. design.md §38 festive bullet + [[notifications]] gotcha synced. Follow-ups not addressed: visarjan reminder inputs still use Ujjain dates; empty calendar years; a city whose year scan fails keeps the previous city's notices (no retry until the next launch).
