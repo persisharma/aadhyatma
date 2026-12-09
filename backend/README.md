@@ -44,6 +44,12 @@ retries idempotent. See
 in [`docs/metrics/heartbeat.md`](docs/metrics/heartbeat.md). It upserts on
 `(installId, dayKey)` and returns `204` only after the database write succeeds.
 
+`/api/mobile/events` accepts a batch of up to 200 anonymous app events documented
+in [`docs/metrics/events.md`](docs/metrics/events.md). Events are validated one
+by one: a fully valid batch returns `204`; a batch with invalid events inserts
+the valid ones and returns `200 { accepted, rejected: [{ index, name, reason }] }`.
+Only a structurally invalid request returns `400`.
+
 ## Production layout
 
 | Component | Existing value |

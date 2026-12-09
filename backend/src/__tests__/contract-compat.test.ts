@@ -62,4 +62,13 @@ describe("v1 contract compatibility", () => {
     expect(res.status).toBeLessThan(400);
     expect(mockPrisma.appEvent.createMany).toHaveBeenCalled();
   });
+
+  it("never 4xxs a batch over a bad event: keeps the valid ones (partial acceptance)", async () => {
+    const warn = jest.spyOn(console, "warn").mockImplementation(() => {});
+    const res = await eventsPOST(request(v1.events_partial));
+    expect(res.status).toBe(200);
+    expect(await res.json()).toMatchObject({ accepted: 2, rejected: [{ index: 1 }, { index: 2 }] });
+    expect(mockPrisma.appEvent.createMany.mock.calls[0][0].data).toHaveLength(2);
+    warn.mockRestore();
+  });
 });
