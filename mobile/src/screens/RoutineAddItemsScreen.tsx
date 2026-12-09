@@ -99,6 +99,7 @@ export default function RoutineAddItemsScreen({ navigation, route }: Props) {
       titleEn="Add Content"
       onBack={() => navigation.goBack()}
     >
+      <RoutineStorageBoundary>
       <ScrollView
         contentContainerStyle={{ paddingHorizontal: spacing.xxl, paddingTop: 8, paddingBottom: 40 }}
         showsVerticalScrollIndicator={false}
@@ -266,6 +267,7 @@ export default function RoutineAddItemsScreen({ navigation, route }: Props) {
           })}
         </Text>
       </ScrollView>
+      </RoutineStorageBoundary>
     </RoutineShell>
   );
 }
