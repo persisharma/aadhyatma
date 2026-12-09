@@ -1,3 +1,4 @@
+import { useObservanceScope } from '@/panchang/useObservanceScope';
 import OccasionSection from '@/components/OccasionSection';
 import { isPreDawn } from '@/panchang/preDawn';
 import { useCivilToday } from '@/panchang/useCivilToday';
@@ -71,6 +72,7 @@ import { computeTithiAndMonthSteps, locationKey } from '@/panchang/engine';
 import { runInBackground } from '@/panchang/backgroundWork';
 import { useMinuteTick } from '@/utils/useMinuteTick';
 import { observanceDayNote, type ObservanceDaySolve } from '@/panchang/observanceDayNote';
+import { occurrenceKathaId, supplementaryKatha } from '@/panchang/occurrenceKatha';
 import { sankashtiOccurrenceName } from '@/panchang/sankashtiNames';
 import { getCategoryCounts, getKathaCount, getLensAdditions, getNextOccurrence, type BrowseCategory } from '@/panchang/vratCatalog';
 import { VIDHI_ENTRIES, getVidhiById } from '@/data/vidhi';
@@ -204,7 +206,7 @@ export default function PanchangScreen({ route }: Props) {
   const [catalogQuery, setCatalogQuery] = useState('');
   const calendarSwipeStart = useRef<{ x: number; y: number } | null>(null);
   const [calendarSystem, setCalendarSystem] = usePanchangCalendarSystem();
-  const { location } = usePanchangLocation();
+  const { location, isLoading: locationPending } = usePanchangLocation();
   const [locationPickerVisible, setLocationPickerVisible] = useState(false);
   const {
     profile: kundaliProfile,
@@ -217,6 +219,11 @@ export default function PanchangScreen({ route }: Props) {
     selectPerson: selectKundaliPerson,
   } = useKundali();
   const { panchang: p, observances } = usePanchangForSelection(selectedDate, calendarSystem);
+  const extraReading = useMemo(() => {
+    if (!p || locationPending) return null;
+    const purnima = observances.some(row => row.rule.id === 'purnima-vrat');
+    return supplementaryKatha(selectedDate, calendarSystem, location, p.tithi.index, purnima);
+  }, [p, selectedDate, calendarSystem, location, locationPending, observances]);
   const nextDate = useMemo(() => addDays(selectedDate, 1), [selectedDate]);
   const nextObservances = useObservancesForDate(nextDate, calendarSystem);
   // Before sunrise the Hindu day is still yesterday's, so a festival kept last
@@ -393,9 +400,10 @@ export default function PanchangScreen({ route }: Props) {
   };
   const openVidhiCatalog = () => rootNav.navigate('VidhiCatalog');
 
-  const openObservanceDetail = (ruleId: string) => rootNav.navigate('ObservanceDetail', { ruleId, dateMs: selectedDate.getTime() });
+  const openObservanceDetail = (ruleId: string, occurrence?: Date) => {
+    rootNav.navigate('ObservanceDetail', occurrence ? { ruleId, dateMs: occurrence.getTime() } : { ruleId });
+  };
   const openVratOccasions = () => rootNav.navigate('VratTab', vratOccasionTarget(selectedDate));
-  const openOccasionDetail = (ruleId: string, date: Date) => rootNav.navigate('ObservanceDetail', { ruleId, dateMs: date.getTime() });
   const openCategory = (category: BrowseCategory) => rootNav.navigate('ObservanceList', { category });
   const openKathaLibrary = () => rootNav.navigate('KathaLibrary');
   const openMyVrat = () => rootNav.navigate('MyVrat');
@@ -817,6 +825,16 @@ export default function PanchangScreen({ route }: Props) {
 
           <OccasionSection presentation="summary" onOpenVrat={openVratOccasions} items={occasion.items} date={selectedDate} place={location.labelHi} placeEn={location.labelEn} error={occasion.error} onRetry={occasion.retry} />
 
+          {extraReading && (
+            <Pressable accessibilityRole="button" testID="supplementary-katha" onPress={() => openKatha(extraReading.id)}
+              style={{ paddingVertical: 12, flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+              <AppIcon name="book" size={18} color={colors.saffronDeep} />
+              <Text style={{ flexShrink: 1, color: colors.saffronDeep, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily) }}>
+                {contentByLang(lang, extraReading.titleHi, extraReading.titleEn)}
+              </Text>
+            </Pressable>
+          )}
+
           {/* Daily Muhurat — Choghadiya / Rahu Kaal card (PRD-14). Promoted
               to lead the day panel, above the anga grid: "is now auspicious?" is
               the live, time-sensitive question users open Panchang for. */}
@@ -938,7 +956,7 @@ export default function PanchangScreen({ route }: Props) {
               calendarSystem={calendarSystem}
               query={catalogQuery}
               onChangeQuery={setCatalogQuery}
-              occasionCards={<OccasionSection presentation="illustrated" items={occasion.items} date={selectedDate} place={location.labelHi} placeEn={location.labelEn} error={occasion.error} onRetry={occasion.retry} onOpenVrat={openVratOccasions} onOpenDetail={openOccasionDetail} />}
+              occasionCards={<OccasionSection presentation="illustrated" items={occasion.items} date={selectedDate} place={location.labelHi} placeEn={location.labelEn} error={occasion.error} onRetry={occasion.retry} onOpenVrat={openVratOccasions} onOpenDetail={openObservanceDetail} />}
               replacesTodayCards={isSelectedToday && occasion.items.length > 0}
               colors={colors}
               typography={typography}
@@ -1646,7 +1664,9 @@ function ObservanceCard({ item, daySolve, lang, colors, typography, radii, eleva
   const linkedEntry = item.rule.linkSectionId
     ? library.find((entry) => entry.id === item.rule.linkSectionId)
     : null;
-  const katha = item.rule.kathaId ? getKathaContent(item.rule.kathaId) : null;
+  const { location, isLoading } = usePanchangLocation();
+  const kathaId = occurrenceKathaId(item.rule, item.date, isLoading ? null : location);
+  const katha = kathaId ? getKathaContent(kathaId) : null;
   // PRD-19: the vidhi pill renders only when the rule's vidhiId resolves to a
   // published vidhi — the identical hook mechanism as kathaId.
   const vidhi = item.rule.vidhiId ? getVidhiById(item.rule.vidhiId) : null;
@@ -1662,11 +1682,11 @@ function ObservanceCard({ item, daySolve, lang, colors, typography, radii, eleva
   const sankashtiName = React.useMemo(() => {
     if (item.rule.id !== 'sankashti-chaturthi-vrat') return null;
     try {
-      return sankashtiOccurrenceName(item.date);
+      return sankashtiOccurrenceName(item.date, location);
     } catch {
       return null;
     }
-  }, [item.rule.id, item.date]);
+  }, [item.rule.id, item.date, location]);
   const titleHi = sankashtiName
     ? `${sankashtiName.nameHi}${sankashtiName.isAngarki ? ' (अंगारकी)' : ''} व्रत`
     : item.rule.nameHi;
@@ -1693,15 +1713,15 @@ function ObservanceCard({ item, daySolve, lang, colors, typography, radii, eleva
             </Text>
           </Pressable>
         )}
-        {katha && item.rule.kathaId && (
+        {katha && kathaId && (
           <Pressable
-            onPress={() => onOpenKatha(item.rule.kathaId as string)}
+            onPress={() => onOpenKatha(kathaId)}
             accessibilityRole="button"
             accessibilityLabel={`Read katha ${katha.titleEn}`}
             style={({ pressed }) => [styles.kathaButton, { backgroundColor: colors.goldTint, borderRadius: radii.pill }, pressed && { opacity: 0.7 }]}
           >
             <Text style={{ fontFamily: fontFamilies.interSemiBold, fontSize: 12, color: colors.saffronDeep }}>
-              {contentByLang(lang, 'कथा पढ़ें', 'Read Katha')}
+              {item.rule.id === 'purnima-vrat' ? contentByLang(lang, 'वैकल्पिक कथा पढ़ें', 'Read optional katha') : contentByLang(lang, 'कथा पढ़ें', 'Read Katha')}
             </Text>
           </Pressable>
         )}
@@ -2009,19 +2029,20 @@ function LensAdditionsSection({
   typography: any;
   radii: any;
   elevation: any;
-  onOpenDetail: (ruleId: string) => void;
+  onOpenDetail: (ruleId: string, occurrence?: Date) => void;
   onOpenLenses: () => void;
 }) {
+  const { city, revision } = useObservanceScope();
   const lensKey = serializeLenses(lenses);
   const groups = useMemo(
     () =>
       getLensAdditions(lenses).map((group) => ({
         ...group,
         def: getLensDefinition(group.lens),
-        rules: group.rules.map((rule) => ({ rule, next: getNextOccurrence(rule.id, today, calendarSystem) })),
+        rules: group.rules.map((rule) => ({ rule, next: getNextOccurrence(rule.id, today, calendarSystem, city) })),
       })),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [lensKey, today, calendarSystem]
+    [lensKey, today, calendarSystem, city, revision]
   );
   if (groups.length === 0) return null;
   const addedCount = groups.reduce((sum, group) => sum + group.rules.length, 0);
@@ -2084,7 +2105,7 @@ function LensAdditionsSection({
             rules.map(({ rule, next }) => (
               <Pressable
                 key={rule.id}
-                onPress={() => onOpenDetail(rule.id)}
+                onPress={() => onOpenDetail(rule.id, next?.date)}
                 accessibilityRole="button"
                 accessibilityLabel={`${rule.nameEn}${next ? `, next ${formatShortDate(next.date, 'en')}` : ''}`}
                 style={({ pressed }) => [styles.resultRow, { borderBottomColor: colors.divider }, pressed && { opacity: 0.6 }]}
@@ -2128,7 +2149,7 @@ function CatalogLanding({
   typography: any;
   radii: any;
   elevation: any;
-  onOpenDetail: (ruleId: string) => void;
+  onOpenDetail: (ruleId: string, occurrence?: Date) => void;
   onOpenCategory: (category: BrowseCategory) => void;
   onOpenKathaLibrary: () => void;
   onOpenVidhiCatalog: () => void;
@@ -2151,9 +2172,10 @@ function CatalogLanding({
   const trimmed = query.trim();
   // Search stays lens-blind on purpose — see `searchObservances`.
   const results = useMemo(() => (trimmed ? searchObservances(trimmed) : []), [trimmed]);
+  const { city, revision } = useObservanceScope();
   const lensKey = serializeLenses(lenses);
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const upcomingWindow = useMemo(() => getUpcomingObservances(today, 12, calendarSystem, 150, undefined, lenses), [today, calendarSystem, lensKey]);
+  const upcomingWindow = useMemo(() => city ? getUpcomingObservances(today, 12, calendarSystem, 150, city, lenses, true) : [], [today, calendarSystem, lensKey, city, revision]);
   // Today's observances are lifted out of the rail into their own आज card: an
   // item dated today sitting as one more "upcoming" chip is what today looks
   // like when nothing is in focus.
@@ -2277,7 +2299,7 @@ function CatalogLanding({
                     countdown={observanceCountdown(item.date, today, lang)}
                     following={isFollowing(item.rule.id)}
                     reminderOn={reminderOnFor(item.rule.id)} onToggleReminder={() => toggleReminder(item.rule)}
-                    onPress={() => onOpenDetail(item.rule.id)}
+                    onPress={() => onOpenDetail(item.rule.id, item.date)}
                   />
                 ))}
               </ScrollView>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="380" viewBox="0 0 960 380" role="img" aria-labelledby="title desc">
+  <title id="title">Upcoming observances before and after the label correction</title>
+  <desc id="desc">Comparison of synthetic India fixtures. Each row compares the label applied to the same solved date.</desc>
+  <rect width="960" height="380" rx="10" fill="#fffbf2"/>
+  <g font-family="sans-serif" fill="#352d26">
+    <text x="24" y="39" font-size="24" font-weight="bold">Upcoming observances</text>
+    <text x="24" y="65" font-size="15">Synthetic India fixtures · label and date comparison</text>
+    <text x="24" y="110" font-weight="bold" font-size="16">Detail and viewing date</text>
+    <text x="238" y="110" font-weight="bold" font-size="16">Before</text>
+    <text x="520" y="110" font-weight="bold" font-size="16">After</text>
+    <text x="24" y="151" font-size="15">Janma · viewed 7 Dec 2026</text>
+    <text x="238" y="151" font-size="15">This year · 4 Jan 2027</text>
+    <text x="520" y="151" font-size="15">Next observance · 4 Jan 2027 (Next year)</text>
+    <path d="M24 168 H936" stroke="#d7cbbb"/>
+    <text x="24" y="196" font-size="15">Janma · viewed 1 Jan 2027</text>
+    <text x="238" y="196" font-size="15">This year · 1 Jan 2027</text>
+    <text x="520" y="196" font-size="15">Next observance · 1 Jan 2027 (This year)</text>
+    <text x="238" y="241" font-size="15">NEXT YEAR · 21 Dec 2027</text>
+    <text x="520" y="241" font-size="15">Following observance · 21 Dec 2027 (This year)</text>
+    <path d="M24 258 H936" stroke="#d7cbbb"/>
+    <text x="24" y="286" font-size="15">Pitru · viewed 1 Jan 2027</text>
+    <text x="238" y="286" font-size="15">Next · 3 Jan 2027</text>
+    <text x="520" y="286" font-size="15">Next observance · 3 Jan 2027 (This year)</text>
+    <text x="238" y="331" font-size="15">NEXT YEAR · 23 Dec 2027</text>
+    <text x="520" y="331" font-size="15">Following observance · 23 Dec 2027 (This year)</text>
+  </g>
+</svg>

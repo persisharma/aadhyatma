@@ -1,0 +1,42 @@
+{
+  "id": "ganesh-sharanam",
+  "titleHi": "गणेश शरणम्, शरणम् गणेश",
+  "titleEn": "Ganesh Sharanam",
+  "subtitleHi": "१ पद · अर्थ सहित",
+  "subtitleEn": "1 stanzas · with meaning",
+  "group": "ganesha",
+  "attributionHi": "पारम्परिक",
+  "attributionEn": "Traditional",
+  "language": "sa",
+  "source": {
+    "baseText": "Standalone Ganesh refuge mantra published in full by Kirtans.com (Devanagari and Roman), independently attested as the opening refuge mantra in Sanskrit Documents and Momoyoga. Longer multi-deity and modern performance expansions are distinct chants",
+    "referenceUrls": [
+      "https://kirtans.com/mantras/ganesha-sharanam",
+      "https://sanskritdocuments.org/doc_deities_misc/satsang_bhajans.html",
+      "https://www.momoyoga.com/Indrayani/video/43236"
+    ],
+    "retrievedOn": "2026-12-05",
+    "notes": "Standalone Ganesh refuge mantra published in full by Kirtans.com (Devanagari and Roman), independently attested as the opening refuge mantra in Sanskrit Documents and Momoyoga. Longer multi-deity and modern performance expansions are distinct chants; no audio. Editorial meanings; reviewer sign-off pending."
+  },
+  "counts": {
+    "totalVerses": 1
+  },
+  "verses": [
+    {
+      "id": "ganesh-sharanam-1",
+      "type": "refrain",
+      "section": "body",
+      "number": 1,
+      "labelHi": "ध्रुवपद",
+      "labelEn": "Refrain",
+      "lines": [
+        "गणेश शरणम् शरणम् गणेश"
+      ],
+      "linesEn": [
+        "Ga-ne-sha Sha-ra-nam, Sha-ra-nam Ga-ne-sha"
+      ],
+      "meaningHi": "मैं भगवान गणेश की शरण ग्रहण करता हूँ।",
+      "meaningEn": "I take refuge in Lord Ganesha."
+    }
+  ]
+}

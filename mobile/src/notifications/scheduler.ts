@@ -40,6 +40,8 @@ export type { DayAnga, DayAngaMap } from './dayAnga';
  * Cancel every notification we own. Leaves any third-party scheduled
  * notifications (today: none, but JapamAudioPlayer could grow some) alone.
  */
+export class IncompleteVerseSchedule extends Error {}
+
 export async function cancelAllDailyVerseNotifications(): Promise<void> {
   await settleAfter('dailyVerse', cancelNotificationFamily(NOTIF_IDENTIFIER_PREFIX));
 }
@@ -62,7 +64,8 @@ export async function scheduleDailyVerseRollingWindow(
   config: DailyReminderConfig,
   now: Date = new Date(),
   lang: Lang = 'hi',
-  angas: DayAngaMap = {}
+  angas: DayAngaMap = {},
+  requireComplete = false
 ): Promise<number> {
   // Nothing to schedule still means "hold nothing": an empty plan cancels ours.
   if (!config.enabled || config.times.length === 0) {
@@ -70,6 +73,7 @@ export async function scheduleDailyVerseRollingWindow(
   }
 
   const poolSize = getVersePoolSize();
+  if (requireComplete && !poolSize) throw new Error('No verses available');
   if (poolSize === 0) return settleAfter('dailyVerse', armNotificationFamily(NOTIF_IDENTIFIER_PREFIX, []));
 
   // iOS shares its 64 pending slots with every other family (see `notificationBudget`).
@@ -125,5 +129,7 @@ export async function scheduleDailyVerseRollingWindow(
 
   // Per-slot scheduling failure is non-fatal (see `armNotificationFamily`) — a
   // future PRD-06 diagnostics pass can ingest these via a local crash log.
-  return settleAfter('dailyVerse', armNotificationFamily(NOTIF_IDENTIFIER_PREFIX, requests));
+  const count = await settleAfter('dailyVerse', armNotificationFamily(NOTIF_IDENTIFIER_PREFIX, requests));
+  if (requireComplete && (count === 0 || count !== fires.length)) throw new IncompleteVerseSchedule('Incomplete verse schedule');
+  return count;
 }

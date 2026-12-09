@@ -4,7 +4,6 @@ import {
   NativeScrollEvent,
   NativeSyntheticEvent,
   StyleSheet,
-  Text,
   View,
   useWindowDimensions,
   type ViewToken,
@@ -18,6 +17,7 @@ import { useGitaLanguage } from '@/data/gita/language';
 import { useBookmarks } from '@/contexts/BookmarksContext';
 import { useReadingProgress } from '@/contexts/ReadingProgressContext';
 import { useReadDwell } from './_useReadDwell';
+import { useReadingComplete } from './_useReadingComplete';
 import BackgroundLayer from '@/components/BackgroundLayer';
 import { readingParchment } from '@/data/backgroundAsset';
 import BookmarkButton from '@/components/BookmarkButton';
@@ -32,6 +32,8 @@ import AddToRoutineButton from '@/components/AddToRoutineButton';
 import { clampIndex } from '@/utils/clamp';
 import { contentByLang } from '@/utils/localize';
 import ReaderHeader from '@/components/ReaderHeader';
+import ReaderPageCounter from '@/components/ReaderPageCounter';
+import { useReaderJump } from './_useReaderJump';
 import { garudPuranShareable } from '@/utils/shareContent';
 import { useShare } from '@/utils/shareVerse';
 import { useSafeChapter } from './_useSafeChapter';
@@ -64,10 +66,10 @@ type Props = NativeStackScreenProps<RootStackParamList, 'GarudPuranReader'>;
 const DOT_COUNT = 3;
 
 export default function GarudPuranReaderScreen({ navigation, route }: Props) {
-  const { colors, typography } = useTheme();
+  const { colors } = useTheme();
   const { lang } = useGitaLanguage();
   const { addBookmark, removeBookmark, isBookmarked, bookmarks } = useBookmarks();
-  const { setProgress } = useReadingProgress();
+  const { setProgress } = useReadingProgress(route.params?.initialIndex ?? 0);
   const { share, busy: shareBusy } = useShare();
   const { width } = useWindowDimensions();
 
@@ -127,6 +129,8 @@ export default function GarudPuranReaderScreen({ navigation, route }: Props) {
     listRef,
   });
 
+  const jump = useReaderJump({ listRef, offset, setCurrentIndex, readAloud, autoSlide });
+
   useEffect(() => {
     if (chapter == null) return;
     setProgress({
@@ -137,6 +141,7 @@ export default function GarudPuranReaderScreen({ navigation, route }: Props) {
     });
   }, [chapter, currentIndex, setProgress]);
   useReadDwell('garud-puran', chapter?.chapter, chapter ? currentIndex : -1);
+  useReadingComplete(chapter ? currentIndex : -1, verseCount, initialIndex);
 
   const viewabilityConfig = useRef({ itemVisiblePercentThreshold: 60 }).current;
 
@@ -240,25 +245,17 @@ export default function GarudPuranReaderScreen({ navigation, route }: Props) {
           // Bare counter only — the read-aloud control now lives on the toggle row.
           sideWidth={60}
           right={
-            <Text
-              style={[
-                styles.counter,
-                {
-                  color: colors.inkMuted,
-                  fontFamily: typography.pageCounter.fontFamily,
-                  fontSize: typography.pageCounter.fontSize,
-                  fontStyle: 'italic',
-                },
-              ]}
-            >
-              {currentIndex + 1} / {verseCount}
-            </Text>
+            <ReaderPageCounter current={currentIndex + 1} total={verseCount} {...jump} />
           }
         />
 
         <ReadingProgressBar current={currentIndex + 1} total={verseCount} />
 
         <View style={styles.toggleRow}>
+          {/* स्वतः pinned top-left, inline — the app-wide auto-slide placement. */}
+          <View style={styles.autoSlideSlot}>
+            <AutoSlideButton control={autoSlide} floating={false} />
+          </View>
           <LanguageToggle />
           <AddToRoutineButton sourceId="garud-puran" chapter={chapter.chapter} />
           {/* Pinned to the right edge so the toggle group stays centred; the read-aloud
@@ -350,8 +347,6 @@ export default function GarudPuranReaderScreen({ navigation, route }: Props) {
             onScrollToIndexFailed={() => undefined}
             style={styles.list}
           />
-          <AutoSlideButton control={autoSlide} />
-
           {currentIndex > 0 && <JumpToStartButton onPress={goToStart} lang={lang} />}
           <View style={styles.dotsOverlay}>
             <View style={styles.dots}>
@@ -380,11 +375,6 @@ const styles = StyleSheet.create({
   safe: {
     flex: 1,
   },
-  counter: {
-    includeFontPadding: false,
-    minWidth: 48,
-    textAlign: 'right',
-  },
   toggleRow: {
     flexDirection: 'row',
     justifyContent: 'center',
@@ -400,6 +390,7 @@ const styles = StyleSheet.create({
     bottom: 12,
     justifyContent: 'center',
   },
+  autoSlideSlot: { position: 'absolute', left: 16, top: 6, bottom: 12, justifyContent: 'center' },
   listContainer: {
     flex: 1,
   },

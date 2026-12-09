@@ -31,6 +31,16 @@ const VidhiDetailScreen = lazyScreen('VidhiDetail', 3, () => import('@/screens/V
 const DaanJourneyScreen = lazyScreen('DaanJourney', 4, () => import('@/screens/DaanJourneyScreen'));
 const KundaliReportScreen = lazyScreen('KundaliReport', 4, () => import('@/screens/KundaliReportScreen'));
 const GrahaReferenceScreen = lazyScreen('GrahaReference', 4, () => import('@/screens/GrahaReferenceScreen'));
+const DashaGuideScreen = lazyScreen('DashaGuide', 4, () => import('@/screens/DashaGuideScreen'));
+// The guide's practice doors push in place so Back returns to the guide
+// (RULEBOOK §6.0.1 rule 4; the same components Home mounts).
+const JapamCounterScreen = lazyScreen('JapamCounter', 5, () => import('@/screens/JapamCounterScreen'));
+const ChalisaReaderScreen = lazyScreen('ChalisaReader', 5, () => import('@/screens/ChalisaReaderScreen'));
+const AshtakamReaderScreen = lazyScreen('AshtakamReader', 5, () => import('@/screens/AshtakamReaderScreen'));
+const KavachamReaderScreen = lazyScreen('KavachamReader', 5, () => import('@/screens/KavachamReaderScreen'));
+const VishnuSahasranamaChaptersScreen = lazyScreen('VishnuSahasranamaChapters', 5, () => import('@/screens/VishnuSahasranamaChaptersScreen'));
+const VishnuSahasranamaReaderScreen = lazyScreen('VishnuSahasranamaReader', 6, () => import('@/screens/VishnuSahasranamaReaderScreen'));
+const DaanPunyaScreen = lazyScreen('DaanPunya', 5, () => import('@/screens/DaanPunyaScreen'));
 const MuhuratDayDetailScreen = lazyScreen('MuhuratDayDetail', 4, () => import('@/screens/MuhuratDayDetailScreen'));
 const MuhuratResultsScreen = lazyScreen('MuhuratResults', 4, () => import('@/screens/MuhuratResultsScreen'));
 const NamkaranRashiScreen = lazyScreen('NamkaranRashi', 4, () => import('@/screens/NamkaranRashiScreen'));
@@ -41,6 +51,7 @@ const VidhiConductScreen = lazyScreen('VidhiConduct', 4, () => import('@/screens
 const DaanDirectoryScreen = lazyScreen('DaanDirectory', 5, () => import('@/screens/DaanDirectoryScreen'));
 const DaanEntryScreen = lazyScreen('DaanEntry', 5, () => import('@/screens/DaanEntryScreen'));
 const DaanKathaScreen = lazyScreen('DaanKatha', 5, () => import('@/screens/DaanKathaScreen'));
+const DaanLearnScreen = lazyScreen('DaanLearn', 5, () => import('@/screens/DaanLearnScreen'));
 const VastuDishaScreen = lazyScreen('VastuDisha', 5, () => import('@/screens/VastuDishaScreen'));
 
 // depth 6
@@ -103,13 +114,23 @@ export default function PanchangStackNavigator({ initialMode = 'calendar' }: { i
       />
       {/* दान-पुण्य (PRD-26) — the Observance-Detail daan door pushes the
           journey in place; entry/directory/katha are its terminal pushes.
-          DaanPunya itself stays More-only (the educate home has one door). */}
+          DaanPunya is mounted too so the Mahadasha guide's daan door returns
+          to the guide on Back. */}
+      <Stack.Screen name="DaanPunya" component={DaanPunyaScreen} options={{ animation: 'slide_from_right' }} />
+      {/* Mahadasha guide practice doors (design.md §51e) — Back returns to the guide. */}
+      <Stack.Screen name="JapamCounter" component={JapamCounterScreen} options={{ gestureEnabled: false, animation: 'fade' }} />
+      <Stack.Screen name="ChalisaReader" component={ChalisaReaderScreen} options={{ gestureEnabled: false, animation: 'fade' }} />
+      <Stack.Screen name="AshtakamReader" component={AshtakamReaderScreen} options={{ gestureEnabled: false, animation: 'fade' }} />
+      <Stack.Screen name="KavachamReader" component={KavachamReaderScreen} options={{ gestureEnabled: false, animation: 'fade' }} />
+      <Stack.Screen name="VishnuSahasranamaChapters" component={VishnuSahasranamaChaptersScreen} />
+      <Stack.Screen name="VishnuSahasranamaReader" component={VishnuSahasranamaReaderScreen} options={{ gestureEnabled: false, animation: 'fade' }} />
       <Stack.Screen name="DaanJourney" component={DaanJourneyScreen} options={{ animation: 'slide_from_right' }} />
       <Stack.Screen name="DaanLedger" component={DaanLedgerScreen} options={{ animation: 'slide_from_right' }} />
       <Stack.Screen name="DaanEntry" component={DaanEntryScreen} options={{ animation: 'slide_from_right' }} />
       <Stack.Screen name="DaanDirectory" component={DaanDirectoryScreen} options={{ animation: 'slide_from_right' }} />
       <Stack.Screen name="DaanDirectoryDetail" component={DaanDirectoryDetailScreen} options={{ animation: 'slide_from_right' }} />
       <Stack.Screen name="DaanKatha" component={DaanKathaScreen} options={{ animation: 'slide_from_right' }} />
+      <Stack.Screen name="DaanLearn" component={DaanLearnScreen} options={{ animation: 'slide_from_right' }} />
       {/* मेरा घर (PRD-24 Phase 2) — the griha-pravesh result's door pushes the
        * journey in place here so Back returns to the muhurat result. require()
        * thunks keep the journey off the static launch graph (launchGraph budget). */}
@@ -163,6 +184,12 @@ export default function PanchangStackNavigator({ initialMode = 'calendar' }: { i
       <Stack.Screen
         name="GrahaReference"
         component={GrahaReferenceScreen}
+        options={{ animation: 'slide_from_right' }}
+      />
+      {/* Mahadasha guide (design.md §51e) — pushed from the Dasha tab, so Back returns there. */}
+      <Stack.Screen
+        name="DashaGuide"
+        component={DashaGuideScreen}
         options={{ animation: 'slide_from_right' }}
       />
       {/* प्रश्न (PRD-43) — a require() thunk keeps the composer off the launch graph. */}

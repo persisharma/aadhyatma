@@ -21,6 +21,7 @@ import { getAshtakam, ashtakamIds, type AshtakamId } from './ashtakam';
 import { getSuktam, suktamIds, type SuktamId } from './suktam';
 import { getKavacham, kavachamIds, type KavachamId } from './kavacham';
 import { getStuti, stutiIds, type StutiId } from './stuti';
+import { saptashatiChapterIds } from './saptashatiCore';
 import {
   aartiCollection,
   aartiIdByIndex,
@@ -35,9 +36,10 @@ import {
 import {
   getGitaChapter,
   gitaChaptersManifest,
-  type GitaVerse,
 } from './gita';
+import { getKathaChapter, kathaChapters, KATHA_VACHAN } from './katha-vachan';
 import { getGarudPuranChapter, garudPuranChaptersManifest } from './garud-puran';
+import { BHAGAVATAM_ID, bhagavatamChaptersManifest, getBhagavatamChapter } from './bhagavatam';
 import { getGitaSaarChapter, gitaSaarChaptersManifest, type GitaSaarVerse } from './gita-saar';
 import {
   getSundarkandChapter,
@@ -92,9 +94,11 @@ import {
   type ValmikiRamayanVerse,
 } from './valmiki-ramayan';
 import { getSanskar, sanskarIds } from './sanskar';
+import { getBhajan } from './bhajan';
 import { VIDHI_ENTRIES, type VidhiEntry } from './vidhi';
 import { getPurposeMeta } from './purposes';
 import { purposesForText } from './discoveryMeta';
+import { verseLinesByLang } from '../utils/localize';
 import { MatchRank, normalize, rankAny } from './searchNormalize';
 
 const CHALISA_IDS: readonly ChalisaId[] = [
@@ -153,6 +157,7 @@ export type SearchDeityEntry = {
 };
 
 export type SearchVerseEntry = {
+  templeId?: string;
   type: 'verse';
   id: string;
   sourceId: string;
@@ -359,6 +364,7 @@ function sectionEntry(entry: LibraryEntry): SearchSectionEntry {
     entry.nameEn,
     entry.sub,
     entry.thumb,
+    ...(entry.searchAliases ?? []),
     ...purposeFields,
   ];
   const fieldsNorm = fields.map(normalize);
@@ -394,7 +400,7 @@ function buildDeityEntries(): readonly SearchDeityEntry[] {
 /**
  * Index ONE library entry, as a sequence of small units of work. Each `yield`
  * is a point where the build may pause and hand the thread back. The heavy
- * sources yield inside themselves — once per chapter (the Gītā, Sundarkand and
+ * sources yield inside themselves — per Gita verse, per chapter (Sundarkand and
  * the stotram corpora) or per temple (Theerth) — because an entry-sized unit
  * was far too coarse: the Gītā alone measured ~225 ms, over a dozen frames.
  */
@@ -424,8 +430,34 @@ function* entryUnits(verses: SearchVerseEntry[], entry: LibraryEntry): Generator
     return;
   }
 
-  if (entry.id === 'bhagavad-gita') {
-    yield* pushChapteredGita(verses, entry);
+  if (entry.id === 'bhagavad-gita' || entry.id === BHAGAVATAM_ID) {
+    const isBhagavatam = entry.id === BHAGAVATAM_ID;
+    yield* pushChapteredGita(
+      verses, entry,
+      isBhagavatam ? bhagavatamChaptersManifest : gitaChaptersManifest,
+      isBhagavatam ? getBhagavatamChapter : getGitaChapter,
+    );
+    return;
+  }
+
+  if (entry.id === 'durga-saptashati-core') {
+    yield* pushChapteredSaptashati(verses, entry);
+    return;
+  }
+
+  if (entry.id === KATHA_VACHAN) {
+    for (const group of kathaChapters) {
+      for (const [verseIndex, story] of getKathaChapter(group.chapter).stories.entries()) {
+        verses.push(makeVerseEntry({
+          sourceId: entry.id, chapter: group.chapter, verseIndex,
+          sectionNameHi: group.titleHi, sectionNameEn: group.titleEn,
+          labelHi: `कथा ${group.firstStory + verseIndex}`, labelEn: `Katha ${group.firstStory + verseIndex}`,
+          linesHi: [story.titleHi, ...story.bodyHi], linesEn: [],
+          meaningHi: story.reference, meaningEn: '',
+        }));
+        yield;
+      }
+    }
     return;
   }
 
@@ -543,6 +575,11 @@ function* entryUnits(verses: SearchVerseEntry[], entry: LibraryEntry): Generator
 
   if (entry.category === 'aarti') {
     pushAarti(verses, entry);
+    return;
+  }
+
+  if (entry.category === 'bhajan') {
+    pushBhajan(verses, entry);
     return;
   }
 
@@ -671,10 +708,16 @@ function pushSuktamVerses(out: SearchVerseEntry[], entry: LibraryEntry) {
   });
 }
 
-function* pushChapteredGita(out: SearchVerseEntry[], entry: LibraryEntry) {
-  for (const ch of gitaChaptersManifest) {
-    const chapter = getGitaChapter(ch.chapter);
-    chapter.verses.forEach((v: GitaVerse, idx) => {
+function* pushChapteredGita(
+  out: SearchVerseEntry[],
+  entry: LibraryEntry,
+  manifest: typeof gitaChaptersManifest,
+  getChapter: typeof getGitaChapter,
+) {
+  for (const ch of manifest) {
+    const chapter = getChapter(ch.chapter);
+    for (const [idx, v] of chapter.verses.entries()) {
+      const reference = v.scriptureRef ?? `${ch.chapter}.${v.number}`;
       out.push(
         makeVerseEntry({
           sourceId: entry.id,
@@ -682,10 +725,44 @@ function* pushChapteredGita(out: SearchVerseEntry[], entry: LibraryEntry) {
           sectionNameEn: entry.nameEn,
           chapter: ch.chapter,
           verseIndex: idx,
-          labelHi: `श्लोक ${ch.chapter}.${v.number}`,
-          labelEn: `Verse ${ch.chapter}.${v.number}`,
+          labelHi: `श्लोक ${reference}`,
+          labelEn: `Verse ${reference}`,
           linesHi: v.sanskrit,
           linesEn: v.transliteration,
+          readerLines: entry.id === 'bhagavad-gita'
+            ? (['en', 'gu', 'kn'] as const).flatMap(lang =>
+                verseLinesByLang(lang, v.sanskrit, v.transliteration, reference))
+            : undefined,
+          meaningHi: v.meaningHi,
+          meaningEn: v.meaningEn,
+        })
+      );
+      // Regional rendering and folding run inside the existing lazy build.
+      // Let the scheduler check its time budget between Gita verses.
+      if (entry.id === 'bhagavad-gita') yield;
+    }
+    yield;
+  }
+}
+
+// दुर्गा सप्तशती is one granth card (hidden chapters), so its verses are indexed
+// under the granth sourceId with chapter 1..13 — like the Gita — and a verse hit
+// routes to that chapter's StutiReader (see entryRoutes.buildProgressTarget).
+function* pushChapteredSaptashati(out: SearchVerseEntry[], entry: LibraryEntry) {
+  for (const [i, chapterId] of saptashatiChapterIds.entries()) {
+    const ch = i + 1;
+    getStuti(chapterId).verses.forEach((v, idx) => {
+      out.push(
+        makeVerseEntry({
+          sourceId: entry.id,
+          sectionNameHi: entry.nameHi,
+          sectionNameEn: entry.nameEn,
+          chapter: ch,
+          verseIndex: idx,
+          labelHi: `अध्याय ${ch} · ${v.labelHi}`,
+          labelEn: `Chapter ${ch} · ${v.labelEn}`,
+          linesHi: v.lines,
+          linesEn: v.linesEn,
           meaningHi: v.meaningHi,
           meaningEn: v.meaningEn,
         })
@@ -899,6 +976,28 @@ function pushAarti(out: SearchVerseEntry[], entry: LibraryEntry) {
   });
 }
 
+/** Bhajans share the aarti verse shape (`lines` + `linesEn`) — RULEBOOK §7 Path A. */
+function pushBhajan(out: SearchVerseEntry[], entry: LibraryEntry) {
+  const bhajan = getBhajan(entry.id);
+  if (!bhajan) return;
+  bhajan.verses.forEach((v, verseIdx) => {
+    out.push(
+      makeVerseEntry({
+        sourceId: entry.id,
+        sectionNameHi: entry.nameHi,
+        sectionNameEn: entry.nameEn,
+        verseIndex: verseIdx,
+        labelHi: v.labelHi,
+        labelEn: v.labelEn,
+        linesHi: v.lines,
+        linesEn: v.linesEn,
+        meaningHi: v.meaningHi,
+        meaningEn: v.meaningEn,
+      })
+    );
+  });
+}
+
 const THEERTH_ENTRY_TO_GROUP: Record<string, TheerthGroup | 'all'> = {
   'dvadasha-jyotirlinga': 'jyotirlinga',
   'char-dham': 'char-dham',
@@ -926,6 +1025,7 @@ function* pushTheerth(out: SearchVerseEntry[], entry: LibraryEntry) {
         sectionNameHi: entry.nameHi,
         sectionNameEn: entry.nameEn,
         verseIndex: idx,
+        templeId: t.id,
         labelHi: t.nameHi,
         labelEn: t.nameEn,
         linesHi: [t.nameHi, `${t.cityHi}, ${t.stateHi}`],
@@ -981,6 +1081,7 @@ function pushJapam(out: SearchVerseEntry[], entry: LibraryEntry) {
 }
 
 function makeVerseEntry(p: {
+  templeId?: string;
   sourceId: string;
   sectionNameHi: string;
   sectionNameEn: string;
@@ -990,6 +1091,7 @@ function makeVerseEntry(p: {
   labelEn: string;
   linesHi: readonly string[];
   linesEn: readonly string[];
+  readerLines?: readonly string[];
   meaningHi: string;
   meaningEn: string;
 }): SearchVerseEntry {
@@ -1006,11 +1108,17 @@ function makeVerseEntry(p: {
     p.meaningEn,
   ];
   const fieldsNorm = fields.map(normalize);
+  for (const line of p.readerLines ?? []) {
+    const alias = normalize(line);
+    // Preserve the rank of text already discoverable in its authored spelling.
+    if (alias && !fieldsNorm.some(field => field.includes(alias))) fieldsNorm.push(alias);
+  }
   const id = `verse:${p.sourceId}:${p.chapter ?? '_'}:${p.verseIndex}`;
   return {
     type: 'verse',
     id,
     sourceId: p.sourceId,
+    ...(p.templeId && { templeId: p.templeId }),
     chapter: p.chapter,
     verseIndex: p.verseIndex,
     labelHi: p.labelHi,

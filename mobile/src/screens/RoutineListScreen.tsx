@@ -1,3 +1,4 @@
+import RoutineStorageBoundary from '@/components/RoutineStorageBoundary';
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -23,6 +24,7 @@ export default function RoutineListScreen({ navigation }: Props) {
       titleEn="My Routines"
       onBack={() => navigation.goBack()}
     >
+      <RoutineStorageBoundary>
       <ScrollView
         contentContainerStyle={{ paddingHorizontal: spacing.xxl, paddingTop: 8, paddingBottom: 40 }}
         showsVerticalScrollIndicator={false}
@@ -129,6 +131,7 @@ export default function RoutineListScreen({ navigation }: Props) {
           onPress={() => navigation.navigate('SadhanaPrograms')}
         />
       </ScrollView>
+      </RoutineStorageBoundary>
     </RoutineShell>
   );
 }

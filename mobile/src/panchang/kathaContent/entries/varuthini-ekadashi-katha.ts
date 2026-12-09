@@ -4,7 +4,7 @@ export default fullContent({
     id: 'varuthini-ekadashi-katha',
     titleHi: 'वरूथिनी एकादशी व्रत कथा',
     titleEn: 'Varuthini Ekadashi Katha',
-    sourceUrls: ['https://www.drikpanchang.com/vrat-katha/ekadashi/varuthini-ekadashi-vrat-katha.html'],
+    sourceUrls: ["https://www.wisdomlib.org/hinduism/book/the-padma-purana/d/doc365625.html","https://sanatanshala.com/en/katha/varuthini-ekadashi-vrat-katha"],
     sections: [
       {
         id: 'krishna-instructs-yudhishthira',
@@ -92,6 +92,11 @@ export default fullContent({
           'Krishna said, O Yudhishthira, know from this that this vow bestows fruit equal to that of great gifts. Whoever observes the Varuthini Ekadashi keeping devotion in Janardana receives fearless protection in this world and the next, as though he had clothed himself in an armour of merit.',
           'The faithful one who hears or reads this tale, and who holds this vow with devotion, has his sins removed, his misfortune erased, the boon of unbroken good fortune and protection granted to him, and in the end attains the abode of Vaikuntha.',
         ],
+      },
+      {
+        id: 'uttara-khanda-teaching', titleHi: 'पद्मपुराण में व्रत का माहात्म्य', titleEn: 'The vow in the Padma Purana',
+        bodyHi: ["वरूथिनी के माहात्म्य में श्रीकृष्ण युधिष्ठिर को राजा मान्धाता का स्मरण कराते हैं। फिर वे दान के अनेक रूप गिनाते हैं। इनमें ज्ञान बाँटना विशेष स्थान रखता है। व्रती अपने व्यवहार में भी संयम रखे, किसी दूसरे का अहित न करे और उदार बने।"],
+        bodyEn: ["In the Padma account Krishna recalls Mandhata when Yudhishthira asks about Varuthini. He moves from the king to a discussion of generosity. Of the many gifts a person can make, sharing knowledge holds a special place. Restraint and care for other people belong to the observance."],
       },
     ],
   });

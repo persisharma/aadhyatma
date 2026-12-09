@@ -11,17 +11,19 @@ import DeityIcon from './DeityIcon';
 import type { DeityIconKey } from '@/data/deities';
 
 const PIN_GLYPH_SIZE = 22;
-const HIT_SLOP = { top: 16, bottom: 16, left: 16, right: 16 };
+export const PIN_TARGET_SIZE = PIN_GLYPH_SIZE + 2 * 16;
 
 type Props = {
   x: number;
   y: number;
   label: string;
   deityKey: DeityIconKey;
+  count?: number;
+  targetSize?: number;
   onPress: () => void;
 };
 
-export default function TheerthPin({ x, y, label, deityKey, onPress }: Props) {
+export default function TheerthPin({ x, y, label, deityKey, count, targetSize = PIN_TARGET_SIZE, onPress }: Props) {
   const { colors, typography } = useTheme();
   const [showTooltip, setShowTooltip] = useState(false);
 
@@ -35,8 +37,10 @@ export default function TheerthPin({ x, y, label, deityKey, onPress }: Props) {
       style={[
         styles.anchor,
         {
-          left: x - PIN_GLYPH_SIZE / 2,
-          top: y - PIN_GLYPH_SIZE / 2,
+          width: targetSize,
+          height: targetSize,
+          left: x - targetSize / 2,
+          top: y - targetSize / 2,
         },
       ]}
       pointerEvents="box-none"
@@ -69,7 +73,7 @@ export default function TheerthPin({ x, y, label, deityKey, onPress }: Props) {
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={label}
-        hitSlop={HIT_SLOP}
+        style={styles.touchTarget}
         onPress={handlePress}
         onLongPress={() => setShowTooltip(true)}
         onPressOut={() => setShowTooltip(false)}
@@ -77,7 +81,11 @@ export default function TheerthPin({ x, y, label, deityKey, onPress }: Props) {
       >
         {/* Presiding-deity glyph replaces the old ॥ marker, matching the
             pilgrimage cards' per-temple deity icons (design.md §29). */}
-        <DeityIcon iconKey={deityKey} size={PIN_GLYPH_SIZE} />
+        {count ? (
+          <Text style={[styles.count, { color: colors.ink, backgroundColor: colors.parchmentSoft, borderColor: colors.saffronDeep }]}>
+            {count}
+          </Text>
+        ) : <DeityIcon iconKey={deityKey} size={PIN_GLYPH_SIZE} />}
       </Pressable>
     </View>
   );
@@ -91,6 +99,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  touchTarget: { width: '100%', height: '100%', alignItems: 'center', justifyContent: 'center' },
+  count: { borderWidth: 1, borderRadius: 20, minWidth: 26, paddingHorizontal: 4, textAlign: 'center', fontWeight: '600', fontSize: 16 },
   tooltip: {
     position: 'absolute',
     bottom: PIN_GLYPH_SIZE + 6,

@@ -1595,3 +1595,79 @@ Fixes from the 17 Nov 2026 mobile audit that need no native build: Panchang date
 
 Changes from the 17 Nov 2026 audit that need a new native binary: Expo packages aligned to the SDK 54 expected versions (expo-doctor 18/18), the four patched packages pinned exactly, unused `expo-secure-store` removed (it added a Face ID usage string), storage permissions blocked on Android, `expo-clipboard` added behind a probe so OTAs to older binaries keep the React Native API, the Japam alarm receiver guarded so a failed post cannot end the repeating alarm, config plugins importing `expo/config-plugins`, and a prebuild introspection test. Runbook gotchas added for the Android release gate and the Meta SDK bump. Not built or run on a device.
 ## [2026-11-24] ingest | Telugu + Marathi reading languages: concepts/languages.md + index refreshed (Lang union of six, toTelugu engine + sanscript cross-check, Marathi = Devanagari identity, isDevanagariLang/isRescriptLang/authoredByLang helpers, story/comic/widget fallbacks, Telugu metrics borrowed from Kannada). New spec docs/superpowers/specs/2026-11-24-telugu-marathi-language-support-design.md; RULEBOOK §1/§3/§15 and design.md §3/§3.1/§10/§16/§37/§43 synced. Native visual QA pending.
+
+## [2026-11-12] ingest | Dasha tab — what to do in a Mahadasha
+
+Added `panchang/dashaPractice.ts` (`buildDashaPractice`: the period lord's `GRAHA_UPAY` row, adults only, `dasha` basis) and extracted `components/GrahaUpayPanel.tsx` from the report's graha cards so the Dasha tab and the report share one upay treatment. The Dasha tab gains a `dasha-practice` card under the unchanged beej pill and a collapsed upay toggle per non-running timeline row. No new prescriptive content was authored. Updated [[panchang]], design.md §51/§78, RULEBOOK §14.3.5/§14.4. Maestro steps authored, native run and visual QA pending.
+
+## [2026-11-19] ingest | Mahadasha guide (step-by-step, from the Dasha tab)
+
+Replaced the Dasha tab's inline upay card and expanding timeline rows with a guide per running/upcoming Mahadasha: `panchang/dashaGuide.ts` (`buildDashaGuide`, pure, adults only, ended periods null), `panchang/dashaGuideContent.ts` (draft explanatory copy), `screens/DashaGuideScreen.tsx` (index + five steps, painted art, night panels, Back-to-index on a step). Daan opens the Daan-Punya home; Prashna opens only for a primary-bhava purpose at its min age. Updated [[panchang]], design.md §51/§51e, RULEBOOK §14.3.5/§14.4. Native Maestro run, four-language/Large visual QA and editorial review of the new copy are pending.
+
+## [2026-11-19] ingest | Shared reader counter jump, Sanatan Parichay rebuild, Home notes
+
+`subsystems/readers` gains the page counter + picker contract (`ReaderPageCounter`, `PageJumpSheet`, `useReaderJump`, the screen-scanning guard). `subsystems/sanatan-parichay` records the rebuild on `ListingCard` / `PagerNavBar` / `ImageZoomViewer`, the removed overview route, the text legend, and the 33-devata lesson leading with koti = kinds. Home changes of the same branch (Japmala banner artwork margin and outlined controls, single-language banner cards, the restored shuffled "और जानें" carousel) are in design.md §18/§32 only.
+
+## [2026-11-19] gap | No wiki page for the Home screen
+
+Home's structure lives only in design.md §18, and that section still describes the pre-November layout (Today recommendations row, DISCOVER label, 16-tile grid) apart from the paragraphs updated on 19 Nov. A `subsystems/home` page, written after §18 is brought up to date, would stop the next change from starting at a stale description.
+
+## [2026-11-15] ingest | Bhajan text shelf plumbing
+Added [[subsystems/bhajan-text]]: `bhajan` category placed in the Bhajan tab, door → deity-grouped list → aarti-shell reader, routes on Home + Audio stacks, search Path A, RULEBOOK §34 (renumbered from §32 when main added Sanatan Parichay), design.md §34.1. Catalog ships empty; backlog in docs/content-parity/bhajan-library.md.
+
+## [2026-11-15] gap | No verified bhajan text yet
+Lyrics hosts were blocked by the session network policy, so no bhajan cleared RULEBOOK §11.1. Next: allow the hosts, collate the TODO rows two-source, then add JSON + catalog + library entries.
+
+## [2026-11-21] ingest | Proposal 14 finder and Abujh India-day scans
+
+Documented reactive IST scan starts, keyed result visibility, late callback rejection and explicit warm-up date policy. Native verification remains pending.
+
+## [2026-11-21] ingest | Carry-over verdict metadata follows the surviving best window; future ranking and horizon remain unchanged.
+
+## [2026-11-22] ingest | Proposal 15 Darshan error story shortcut
+Updated live-darshan integration for in-place story scroll/focus and deterministic development E2E; native evidence remains pending.
+
+## [2026-11-24] ingest | Anant jap keep-awake
+A running Anant (Infinity) loop now holds the screen awake outside full screen too (`japam-auto-chant`); pause/blur/style or mantra switch/sankalp completion release it. design.md §35 + subsystems/japam.md synced. Jest and native device checks not run in this session.
+
+## [2026-11-25] ingest | Medium widget height fit
+
+iOS medium Shloka clipped its source/rule: the flourish row was outside `ViewThatFits`. Candidates are now whole columns (full → compact → tight → bounded tap-through) framed to the cell; medium/large Panchang gets a compact column. Updated [[home-widgets]] gotcha and design.md §59. Swift not compiled here; placed-widget device checks pending.
+
+## [2026-11-25] ingest | Widget frame: one rim
+Placed widgets showed three edge lines (OS edge + two inset gold frames). `HeritageFiligree` now draws one gold rim on `ContainerRelativeShape`. The medium overflow regressed in #681 (flourish row outside `ViewThatFits`, larger type). design.md §59 + [[home-widgets]] updated; device check pending.
+
+## [2026-11-26] ingest | Daan-Punya home rebuilt today-first (Option B from the revamp prototype, docs/evaluations/daan-punya-revamp-2026-11-20). Order: festival-daan card (when covered) → today hero (painting, vaar items as tags from `splitVaarItems`, painted `DaanCauseIcon` chip per served live cause → `DaanDirectory {causes:[id]}`) → every-vaar chips (44pt) → 3-up painted seva grid of live causes → verse carousel → two-up katha grid → खाता card (`daan-register-record` → `DaanEntry`). Today is the device date; all copy from the registries; Indic line height ≥1.7×; the filled `दान करें` moved to `saffronDeep` (AA). Standing doors, ledger door and testIDs kept; `DaanScreens.test.tsx` pins the order, the runtime weekday and the cause routing. design.md §73 updated.
+
+## [2026-11-27] ingest | Daan home matched to the Option B canvas
+The #736 build drifted from `OptionB.dc.html`. Rebuilt: 440pt painted today card (night gradient, festival folded in, glass item tiles, painted cause chips), doors directly under it (sticky bar removed), vaar chips in night colours + day card, the missing "Learn daan in three short reads" night cards, night-panel verses, night-band katha cards; faded background plate dropped. design.md §73 + [[daan-punya]] synced. Native visual check pending.
+
+## [2026-11-27] ingest | Daan "three short reads" open the Learn reader
+#738 routed the read cards to the journey / a scroll / the ledger; the design links them to guide steps 1, 2, 5. New `DaanLearnScreen` (`DaanLearn {read}`, Home/More/Panchang stacks): what daan is · how to give · remember it quietly, verses from the principle registry, glosses in `data/daan/learn.ts`, दान-द्वार on every page. Step-1 photo pending (R2). design.md §73 + [[daan-punya]] synced.
+
+## [2026-11-27] ingest | Daan design audit vs the Option B canvas
+Home: eyebrow section labels, Register pill, page wash, 470pt card with icon-led item tiles + one "Serves" line, single night gradient, verse as one night panel (label/dots inside), cream tiles. Learn: six-ways glyphs, star points, sample dates, door glyph. Daan-dwaar cause page rebuilt to CausePage: cause chips, night header, mahatva card, vaar strip, place cards with hand-off line, record door. Not built: per-cause photo heroes, "How this seva reaches people" (no registry content), step-1 photo (R2). design.md §73 + [[daan-punya]] synced.
+
+## [2026-11-28] ingest | Daan Learn guide is five steps, per the design
+The read cards open `Main.dc.html`'s 5-step guide ("Step N of 5"); #739 had built only 3 pages. Added step 3 (today's vaar on the Annapurna painting, pick any vaar, served causes → step 4, "how much should I give?" → Sudama) and step 4 (every live cause, mahatva, places, door into the दान-द्वार on that cause). Route param is now `DaanLearn {step}`; `splitVaarItems` moved to `data/daan/vaar.ts`. design.md §73 + [[daan-punya]] synced.
+
+## [2026-11-28] ingest | Daan Learn guide: no footer — tappable segments + swipe
+The footer (दान-द्वार + Previous/Next) covered too much screen. The progress segments are now the step tabs (44pt targets), the five steps are swipeable pages, and the दान-द्वार door is a compact header pill on every step. design.md §73 updated.
+
+## [2026-12-01] ingest | Sundarkand labels follow the verse's own ॥N॥ (Gita Press 1–60)
+From the sortha at 12 the data merged chaupāī group 13 into "12·7–12·12", so every later label lagged the text by one (`दोहा · २०` over `॥21॥`), the क/ख pairs at 49 and 56 were split into two numbers, and the kāṇḍa ended at "दोहा · ६२". Labels, `stanza` and `numInSection` were re-derived from each verse's closing number; ids are unchanged so favourites/progress/share links survive. Reader-background bounds in `backgrounds.ts` are now dohā numbers (lankadahan plate through dohā 19), keeping every verse's plate identical. Seven `॥N॥` punctuation typos fixed; `Sundarkand/sundarkand-hi-en.md` headings regenerated from the data. New RULEBOOK §11.19 + `contentCorrectness.test.ts` §13a scan every content JSON for label-vs-॥N॥ disagreement (only Sundarkand failed).
+
+## [2026-12-01] ingest | Granth-wide verse-number parity and Sundarkand meaning cleanup
+Audited all ten Granth for the Sundarkand defect (number in the pill and again at the verse's end). Gita/Bhagavatam/Gita Saar already strip it; Vālmīki, Rāmcharitmānas, Durga Saptashati and the Kabir/Rahim dohe carry no closing number; Garud Puran is prose — so after the Sundarkand page fix nothing else repeats it. New gates: `granthVerseParity.test.ts` (data, every active Granth must be mapped) and `granthVerseNumberOnce.test.tsx` (pages, four languages). The audit also found Sundarkand content residue, now removed: 269 Hindi meanings starting with the `भावार्थ:-` hyphen and six क/ख dohā meanings ending `॥39 (क)॥`. Vālmīki's 265 leading `—`/`–` meanings are Gita Press continuation marks and stay.
+
+## [2026-12-08] ingest | Katha Vachan reader
+
+The reader wiki records the fixed Hindi speech target, global Katha labels, chapter boundary controls and incremental story search.
+
+## [2026-12-09] ingest | Routine save failures
+
+The routine wiki records that a failed list or marks write now raises a Retry warning on every routine surface instead of being swallowed.
+
+## [2026-12-09] ingest | Events ingest partial acceptance
+
+integrations/device-registry.md records per-event validation on POST /api/mobile/events: valid events are kept, invalid ones are skipped and listed (200 { accepted, rejected }), 400 only for a structurally invalid request; follow-ups listed.

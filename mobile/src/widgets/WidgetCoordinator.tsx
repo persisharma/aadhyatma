@@ -14,6 +14,11 @@ import { runWhenIdle } from '@/utils/runWhenIdle';
 const LAST_PLAN_KEY = '@vedansh/widget:last-plan-key-v1';
 const THROTTLE_MS = 30_000;
 
+function currentDeviceTimeZone(): string {
+  const resolved = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  return isValidIanaTimeZone(resolved) ? resolved : 'UTC';
+}
+
 /**
  * Invisible, deliberately deferred bridge. Crucially this module does not
  * statically import the verse corpus, Panchang engine, or native planner: those
@@ -29,13 +34,14 @@ export default function WidgetCoordinator() {
   const lastRunAt = useRef(0);
   const generationRef = useRef(0);
   const lastUsedMantraId = Object.entries(entries).sort((a, b) => b[1].updatedAt - a[1].updatedAt)[0]?.[0];
-  const resolvedTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  const deviceTimeZone = isValidIanaTimeZone(resolvedTimeZone) ? resolvedTimeZone : 'UTC';
+
+  const renderTimeZone = currentDeviceTimeZone();
 
   useEffect(() => {
     if (languageLoading || locationLoading || !calendarHydrated || activityLoading || countersLoading) return undefined;
     const generation = ++generationRef.current;
     let cancelled = false;
+    let deviceTimeZone = renderTimeZone;
     let inFlight = false;
     let rerunRequested = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -52,11 +58,11 @@ export default function WidgetCoordinator() {
           try {
             // Dynamic boundary preserves Home first-frame independence.
             launchMarkOnce('widget-plan-start');
-            const { cachedWidgetPlan } = await import('./planCache');
+            const { cachedWidgetPlan }: typeof import('./planCache') = require('./planCache');
             const payload = await cachedWidgetPlan(
               { generatedAt: new Date(), locale: widgetLocale(lang), location, calendarSystem, deviceTimeZone, activity, lastUsedMantraId },
-              async (input, isCancelled) => {
-                const { planWidgetPayload } = await import('./planPayload');
+              (input, isCancelled) => {
+                const { planWidgetPayload }: typeof import('./planPayload') = require('./planPayload');
                 return planWidgetPayload(input, isCancelled);
               },
               () => cancelled || generation !== generationRef.current
@@ -99,9 +105,14 @@ export default function WidgetCoordinator() {
     };
 
     schedule();
-    const sub = AppState.addEventListener('change', (state) => { if (state === 'active') schedule(); });
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state !== 'active') return;
+      // The phone can change zones while suspended without causing a React render.
+      deviceTimeZone = currentDeviceTimeZone();
+      schedule();
+    });
     return () => { cancelled = true; if (timer) clearTimeout(timer); sub.remove(); };
-  }, [activity, activityLoading, calendarHydrated, calendarSystem, countersLoading, deviceTimeZone, lang, languageLoading, location, locationLoading, lastUsedMantraId]);
+  }, [activity, activityLoading, calendarHydrated, calendarSystem, countersLoading, lang, languageLoading, location, locationLoading, lastUsedMantraId, renderTimeZone]);
 
   return null;
 }

@@ -23,9 +23,21 @@
  * `repetitions` is an estimate derived from the recording's length and chant
  * cadence; tune it against the actual audio if a round drifts from 108 beads.
  */
+import japamManifestJson from '@/data/japamAudioAssetManifest.json';
+import { assetBaseUrl, remoteAssetRequest, type RemoteAssetManifest } from '@/data/assetManifest';
+import type { CachedAssetRequest } from '@/utils/assetCache';
+
+const japamManifest = japamManifestJson as RemoteAssetManifest;
+
 export type JapamAudioClip = {
   /** Bundled asset handle (`require(...)`) for the recording. */
-  source: number;
+  source?: number;
+  /**
+   * CDN-served recording: the manifest stem in `japamAudioAssetManifest.json`
+   * (not bundled). Resolved to a download request via `getJapamAudioRemote`.
+   * Used for the longer melodic naam loops so they stay out of the app bundle.
+   */
+  remoteStem?: string;
   /**
    * How many times the mantra is chanted in one full playback of the file.
    * Omit (or `1`) for a single-recitation clip. Musical renditions that repeat
@@ -47,11 +59,33 @@ const japamAudio: Record<string, JapamAudioClip> = {
     source: require('../audio-library/gayatri-mantra.mp3'),
     repetitions: 6,
   },
+  // CDN-served melodic naam loops (seam-matched to an integer name count, so
+  // one loop = `repetitions` beads with a gapless wrap). Not bundled — the
+  // player downloads the file once, then loops the local copy.
+  'radha-naam': { remoteStem: 'radha-naam', repetitions: 83 },
+  'sita-ram-naam': { remoteStem: 'sita-ram-naam', repetitions: 32 },
+  'jai-jai-ram-sitaram': { remoteStem: 'jai-jai-ram-sitaram', repetitions: 4 },
   // 'om-namo-bhagavate-vasudevaya': { source: require('./om-namo-bhagavate-vasudevaya.mp3') },
 };
 
 export function getJapamAudioSource(mantraId: string): number | null {
   return japamAudio[mantraId]?.source ?? null;
+}
+
+/**
+ * The CDN download request for a mantra served off-bundle, or null when it is
+ * bundled / has no audio. Mirrors `audioRemoteRequest` for the Bhajan library.
+ */
+export function getJapamAudioRemote(mantraId: string): CachedAssetRequest | null {
+  const stem = japamAudio[mantraId]?.remoteStem;
+  if (!stem) return null;
+  return remoteAssetRequest(japamManifest, stem, assetBaseUrl());
+}
+
+/** True when a mantra has playable audio (bundled or CDN). */
+export function hasJapamAudio(mantraId: string): boolean {
+  const clip = japamAudio[mantraId];
+  return clip != null && (clip.source != null || clip.remoteStem != null);
 }
 
 /**

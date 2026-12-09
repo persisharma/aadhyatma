@@ -36,22 +36,28 @@ export function DaanLedgerProvider({ children }: { children: React.ReactNode }) 
   const entriesRef = useRef<DaanLedgerEntry[]>([]);
   const writes = useRef<Promise<unknown>>(Promise.resolve());
 
-  useEffect(() => {
-    AsyncStorage.getItem(DAAN_LEDGER_STORAGE_KEY)
-      .then((raw) => {
-        if (raw) {
-          entriesRef.current = parseLedgerPayload(raw);
-          setEntries(entriesRef.current);
-        }
-      })
-      .catch(() => undefined)
-      .finally(() => setIsLoading(false));
+  const hasLoaded = useRef(false);
+  const loadEntries = useCallback(async () => {
+    try {
+      const raw = await AsyncStorage.getItem(DAAN_LEDGER_STORAGE_KEY);
+      entriesRef.current = raw === null ? [] : parseLedgerPayload(raw);
+      setEntries(entriesRef.current);
+      hasLoaded.current = true;
+      return true;
+    } catch {
+      return false;
+    }
   }, []);
+
+  useEffect(() => {
+    void loadEntries().finally(() => setIsLoading(false));
+  }, [loadEntries]);
 
   // Serialize mutations against the last durable state. A failed add must not
   // appear saved, and a queued removal must not be undone by a stale add retry.
   const mutate = useCallback((change: (current: DaanLedgerEntry[]) => DaanLedgerEntry[]) => {
     const result = writes.current.then(async () => {
+      if (!hasLoaded.current && !await loadEntries()) return false;
       const next = change(entriesRef.current);
       const payload: DaanLedgerPayload = { version: DAAN_LEDGER_PAYLOAD_VERSION, entries: next };
       if (!await setItemWithRetry(DAAN_LEDGER_STORAGE_KEY, JSON.stringify(payload))) return false;
@@ -61,7 +67,7 @@ export function DaanLedgerProvider({ children }: { children: React.ReactNode }) 
     });
     writes.current = result.catch(() => undefined);
     return result;
-  }, []);
+  }, [loadEntries]);
 
   const addEntry = useCallback(async (entry: DaanLedgerEntry) => {
     if (isLoading) return false;

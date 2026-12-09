@@ -199,3 +199,98 @@ describe('ReadingProgressContext — per-subsection progress', () => {
     expect(captured.setProgress).toBe(before);
   });
 });
+
+describe('unavailable progress', () => {
+  const storage = require('@react-native-async-storage/async-storage');
+  const entry = { sourceId: 'sundarkand', chapter: 3, verseIndex: 5, updatedAt: 100 };
+  beforeEach(() => jest.useFakeTimers());
+  afterEach(() => jest.useRealTimers());
+
+  test.each(['{', '', 'null', '[]', 'false', '{"bad":null}',
+    JSON.stringify({ sundarkand: entry, bad: { ...entry, verseIndex: -1 } }),
+    JSON.stringify({ bad: { ...entry, sourceId: 4 } }),
+    JSON.stringify({ bad: { ...entry, chapter: '3' } }),
+    JSON.stringify({ bad: { ...entry, updatedAt: 'yesterday' } }),
+  ])('preserves unreadable bytes through all attempts: %s', async raw => {
+    mockStore[STORAGE_KEY] = raw;
+    const tree = await mountAndHydrate();
+    for (const delay of [1000, 3000, 10000]) {
+      act(() => {
+        captured.setProgress(entry);
+        captured.clearProgress('sundarkand');
+        captured.clearChapterProgress('sundarkand', 3);
+        jest.advanceTimersByTime(delay);
+      });
+      await flush();
+    }
+    expect(storage.getItem).toHaveBeenCalledTimes(3);
+    expect(storage.setItem).not.toHaveBeenCalled();
+    expect(mockLogRead).not.toHaveBeenCalled();
+    expect(mockStore[STORAGE_KEY]).toBe(raw);
+    act(() => tree.unmount());
+  });
+
+  test('explicit recheck validates every entry and keeps legacy bytes until a deliberate save', async () => {
+    const mixed = JSON.stringify({ sundarkand: entry, 'unknown-source': { verseIndex: 3 } });
+    mockStore[STORAGE_KEY] = mixed;
+    const tree = await mountAndHydrate();
+    for (const delay of [1000, 3000]) await act(async () => { jest.advanceTimersByTime(delay); });
+    expect(captured.loadState).toBe('unavailable');
+    await act(async () => { captured.retryRead(); captured.retryRead(); });
+    expect(storage.getItem).toHaveBeenCalledTimes(4);
+    expect(captured.loadState).toBe('unavailable');
+    act(() => {
+      captured.setProgress(entry);
+      captured.clearProgress('sundarkand');
+      captured.clearChapterProgress('sundarkand', 3);
+      jest.advanceTimersByTime(30000);
+    });
+    expect(captured.progress).toEqual({});
+    expect(storage.getItem).toHaveBeenCalledTimes(4);
+    expect(mockStore[STORAGE_KEY]).toBe(mixed);
+    const legacy = JSON.stringify({ sundarkand: entry }, null, 2);
+    mockStore[STORAGE_KEY] = legacy;
+    await act(async () => captured.retryRead());
+    expect(captured.getChapterProgress('sundarkand', 3)).toEqual(entry);
+    expect(captured.loadState).toBe('ready');
+    expect(mockStore[STORAGE_KEY]).toBe(legacy);
+    expect(storage.setItem).not.toHaveBeenCalled();
+    expect(mockLogRead).not.toHaveBeenCalled();
+    act(() => tree.unmount());
+  });
+
+
+  test.each([null, '{}'])('first visit can save after a verified empty read (%s)', async raw => {
+    if (raw !== null) mockStore[STORAGE_KEY] = raw;
+    const tree = await mountAndHydrate();
+    act(() => captured.setProgress(entry));
+    expect(JSON.parse(mockStore[STORAGE_KEY])).toEqual({ 'sundarkand::3': entry });
+    act(() => tree.unmount());
+  });
+
+  test('pending retry never overlaps or migrates stale data after unmount', async () => {
+    let resolve!: (raw: string) => void;
+    storage.getItem.mockRejectedValueOnce(new Error('busy'))
+      .mockImplementationOnce(() => new Promise<string>(done => { resolve = done; }));
+    const tree = await mountAndHydrate();
+    act(() => jest.advanceTimersByTime(1000));
+    act(() => jest.advanceTimersByTime(30000));
+    expect(storage.getItem).toHaveBeenCalledTimes(2);
+    act(() => tree.unmount());
+    resolve(JSON.stringify({ sundarkand: entry }));
+    await flush();
+    expect(storage.setItem).not.toHaveBeenCalled();
+  });
+});
+
+test('legacy aarti and canonical keys keep the latest saved page', async () => {
+  const { canonicalSourceId } = require('@/data/sourceIdMigration');
+  const sourceId = canonicalSourceId('aarti-0');
+  const old = { sourceId: 'aarti-0', verseIndex: 2, updatedAt: 50 };
+  const recent = { sourceId, verseIndex: 4, updatedAt: 100 };
+  mockStore[STORAGE_KEY] = JSON.stringify({ 'aarti-0': old, [sourceId]: recent });
+  const tree = await mountAndHydrate();
+  expect(captured.getProgress('aarti-0')).toEqual(recent);
+  expect(JSON.parse(mockStore[STORAGE_KEY])).toEqual({ [sourceId]: recent });
+  act(() => tree.unmount());
+});

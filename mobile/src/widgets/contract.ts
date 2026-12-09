@@ -91,6 +91,8 @@ export type PanchangWidgetDay = {
    * newer native reader still decodes a payload written before it existed.
    */
   tithiSegments?: PanchangWidgetTithi[];
+  /** The previous sunrise's chain can end after civil midnight, before this sunrise. */
+  beforeSunriseTithi?: Required<PanchangWidgetTithi>;
   vrat?: WidgetLocalizedText;
   /** Solved city sunrise/sunset instants; optional together for old binaries. */
   sunriseAt?: string;
@@ -230,6 +232,12 @@ function isPanchangDay(value: unknown): value is PanchangWidgetDay {
   return isRecord(value) && isDateKey(value.dateKey) && isLocalized(value.representedDate) &&
     isLocalized(value.tithi) && (value.vrat === undefined || isLocalized(value.vrat)) &&
     (value.tithiSegments === undefined || isTithiSegments(value.tithiSegments, value.tithi)) &&
+    (value.beforeSunriseTithi === undefined || (
+      value.tithiSegments !== undefined && isRecord(value.beforeSunriseTithi) && isLocalized(value.beforeSunriseTithi.name) &&
+      isLocalized(value.beforeSunriseTithi.till) && isIso(value.beforeSunriseTithi.endsAt) &&
+      isIso(value.sunriseAt) && Date.parse(value.beforeSunriseTithi.endsAt) <= Date.parse(value.sunriseAt) &&
+      widgetDateKey(new Date(value.beforeSunriseTithi.endsAt), WIDGET_TIME_ZONE) === value.dateKey
+    )) &&
     isSolarWindow(value) && isLocalized(value.sunrise) && isLocalized(value.rahuKaal) &&
     (value.abhijit === undefined || isLocalized(value.abhijit)) && typeof value.deepLink === 'string' &&
     value.deepLink === `vedansh://widget/panchang?date=${value.dateKey}`;
@@ -274,7 +282,8 @@ export function stableWidgetPayloadKey(payload: WidgetPayloadV1): string {
   // payload, instead of silently serving stale computed values until the next
   // store release or calendar rollover.
   return [payload.schemaVersion, payload.writerAppVersion, payload.locale, payload.panchang.cityId, payload.panchang.calendarSystem,
-    JSON.stringify(payload.panchang.days[0] ?? null), payload.verses.timeZone, JSON.stringify(payload.verses.days[0] ?? null),
+    JSON.stringify(payload.panchang.days[0] ?? null),
+    JSON.stringify(payload.panchang.days.map(day => day.beforeSunriseTithi)), payload.verses.timeZone, JSON.stringify(payload.verses.days[0] ?? null),
     payload.japam.timeZone, payload.japam.dateKey, payload.japam.totalBeads,
     payload.japam.totalRounds, payload.japam.japaStreak, payload.japam.lastUsedMantraId ?? ''].join('|');
 }

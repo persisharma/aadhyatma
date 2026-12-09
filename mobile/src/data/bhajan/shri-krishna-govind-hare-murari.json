@@ -1,0 +1,44 @@
+{
+  "id": "shri-krishna-govind-hare-murari",
+  "titleHi": "श्री कृष्ण गोविन्द हरे मुरारी",
+  "titleEn": "Shri Krishna Govind Hare Murari",
+  "subtitleHi": "१ पद · अर्थ सहित",
+  "subtitleEn": "1 stanzas · with meaning",
+  "group": "krishna",
+  "attributionHi": "पारम्परिक",
+  "attributionEn": "Traditional",
+  "language": "hi",
+  "source": {
+    "baseText": "Complete traditional two-line name chant, not the expanded modern songs. Bhagavad Gita World documents the traditional dhun",
+    "referenceUrls": [
+      "https://bhagavadgitaworld.com/hi/krishna/aarti-bhajan/shri-krishna-govind-hare-murari",
+      "https://www.youtube.com/watch?v=29KTAR3J1w",
+      "https://www.bhajansangrah.in/lyrics/krishna-krishna-Jagjit-Singh-%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80-%E0%A4%95%E0%A5%83%E0%A4%B7%E0%A5%8D%E0%A4%A3-%E0%A4%97%E0%A5%8B%E0%A4%B5%E0%A4%BF%E0%A4%82%E0%A4%A6-%E0%A4%B9%E0%A4%B0%E0%A5%87-%E0%A4%AE%E0%A5%81%E0%A4%B0%E0%A4%BE%E0%A4%B0%E0%A5%80-Shri-Krishna-Govind-Hare-Murari-mix-hi-en"
+    ],
+    "retrievedOn": "2026-12-05",
+    "notes": "Complete traditional two-line name chant, not the expanded modern songs. Bhagavad Gita World documents the traditional dhun; Jagjit Singh listing credits traditional lyrics; the Wings published Roman refrain confirms pronunciation. वासुदेव/वासुदेवा are sung variants; retain the Jagjit listing Devanagari. Editorial meanings; romanization and dialect spellings require reviewer sign-off."
+  },
+  "counts": {
+    "totalVerses": 1
+  },
+  "verses": [
+    {
+      "id": "shri-krishna-govind-hare-murari-1",
+      "type": "refrain",
+      "section": "body",
+      "number": 1,
+      "labelHi": "ध्रुवपद",
+      "labelEn": "Refrain",
+      "lines": [
+        "श्री कृष्ण गोविंद हरे मुरारी,",
+        "हे नाथ नारायण वासुदेव"
+      ],
+      "linesEn": [
+        "Shri Krishna Govind Hare Murari",
+        "Hey Naath Narayan Vasudev"
+      ],
+      "meaningHi": "हे श्रीकृष्ण, गोविंद, हरि, मुरारी, नारायण और वासुदेव! हे हमारे स्वामी, आपको नमन है।",
+      "meaningEn": "O Krishna, Govinda, Hari, enemy of Mura, Narayana and Vasudeva, salutations to you, our Lord."
+    }
+  ]
+}

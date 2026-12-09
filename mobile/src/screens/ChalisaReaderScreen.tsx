@@ -19,9 +19,12 @@ import { getChalisa, type ChalisaVerse } from '@/data/chalisaRegistry';
 import { useGitaLanguage } from '@/data/gita/language';
 import { contentByLang, pick } from '@/utils/localize';
 import ReaderHeader from '@/components/ReaderHeader';
+import ReaderPageCounter from '@/components/ReaderPageCounter';
+import { useReaderJump } from './_useReaderJump';
 import { useBookmarks } from '@/contexts/BookmarksContext';
 import { useReadingProgress } from '@/contexts/ReadingProgressContext';
 import { useReadDwell } from './_useReadDwell';
+import { useReadingComplete } from './_useReadingComplete';
 import BookmarkButton from '@/components/BookmarkButton';
 import ShareButton from '@/components/ShareButton';
 import LanguageToggle from '@/components/LanguageToggle';
@@ -48,10 +51,10 @@ type Props = NativeStackScreenProps<RootStackParamList, 'ChalisaReader'>;
 const DOT_COUNT = 5;
 
 export default function ChalisaReaderScreen({ navigation, route }: Props) {
-  const { colors, typography } = useTheme();
+  const { colors } = useTheme();
   const { lang } = useGitaLanguage();
   const { addBookmark, removeBookmark, isBookmarked, bookmarks } = useBookmarks();
-  const { setProgress } = useReadingProgress();
+  const { setProgress } = useReadingProgress(route.params?.initialIndex ?? 0);
   const { share, busy: shareBusy } = useShare();
   const { playTrack, openNowPlaying } = useAudioPlayerContext();
   const { width } = useWindowDimensions();
@@ -91,6 +94,8 @@ export default function ChalisaReaderScreen({ navigation, route }: Props) {
     listRef,
   });
 
+  const jump = useReaderJump({ listRef, setCurrentIndex, readAloud, autoSlide });
+
   useEffect(() => {
     setProgress({
       sourceId: chalisaId,
@@ -99,6 +104,7 @@ export default function ChalisaReaderScreen({ navigation, route }: Props) {
     });
   }, [chalisaId, currentIndex, setProgress]);
   useReadDwell(chalisaId, undefined, currentIndex);
+  useReadingComplete(currentIndex, total, initialIndex);
 
   const viewabilityConfig = useRef({
     itemVisiblePercentThreshold: 60,
@@ -193,19 +199,7 @@ export default function ChalisaReaderScreen({ navigation, route }: Props) {
           backAccessibilityLabel="Back to home"
           right={
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-              <Text
-                style={[
-                  styles.counter,
-                  {
-                    color: colors.inkMuted,
-                    fontFamily: typography.pageCounter.fontFamily,
-                    fontSize: typography.pageCounter.fontSize,
-                    fontStyle: 'italic',
-                  },
-                ]}
-              >
-                {currentIndex + 1} / {total}
-              </Text>
+              <ReaderPageCounter current={currentIndex + 1} total={total} {...jump} />
               {audioTrack && (
                 <Pressable
                   onPress={() => {
@@ -241,7 +235,8 @@ export default function ChalisaReaderScreen({ navigation, route }: Props) {
 
         <ReadingProgressBar current={currentIndex + 1} total={total} />
 
-        <ReaderControlRow trailing={<ReadAloudButton control={readAloud} />}>
+        <ReaderControlRow leading={<AutoSlideButton control={autoSlide} floating={false} />}
+          trailing={<ReadAloudButton control={readAloud} />}>
           <LanguageToggle />
           <AddToRoutineButton sourceId={chalisaId} />
         </ReaderControlRow>
@@ -387,8 +382,6 @@ export default function ChalisaReaderScreen({ navigation, route }: Props) {
             onScrollToIndexFailed={() => undefined}
             style={styles.list}
           />
-          <AutoSlideButton control={autoSlide} />
-
           <View style={styles.dotsOverlay}>
             <View style={styles.dots}>
               {dotStyles.map((isCurrent, i) => (
@@ -415,9 +408,6 @@ const styles = StyleSheet.create({
   },
   safe: {
     flex: 1,
-  },
-  counter: {
-    includeFontPadding: false,
   },
   videoCtaRow: {
     flexDirection: 'row',

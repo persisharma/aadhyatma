@@ -1,3 +1,4 @@
+import { useObservanceScope } from '@/panchang/useObservanceScope';
 import { occasionGuidance } from '@/panchang/occasionTimings';
 import { useCivilToday } from '@/panchang/useCivilToday';
 import OccasionTimingsCard from '@/components/OccasionTimingsCard';
@@ -19,6 +20,7 @@ import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
 import { useGitaLanguage, type Lang } from '@/data/gita/language';
 import { usePanchangCalendarSystem } from '@/panchang/usePanchang';
+import { detailKathaId } from '@/panchang/occurrenceKatha';
 import { getKathaContent } from '@/panchang/kathaContent';
 import { getUpvasInfo } from '@/panchang/upvasContent';
 import { getBhogContent } from '@/panchang/bhogContent';
@@ -90,16 +92,32 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
   const rootNav = useNavigation<any>();
   const { share, busy: shareBusy } = useShare();
   const [calendarSystem] = usePanchangCalendarSystem();
+  const { city, revision } = useObservanceScope();
 
   const rule = getRuleById(route.params.ruleId);
   // India's current date, rolled over at midnight and on foreground — a `new Date()`
   // read once at mount left "Today / Tomorrow" a day off after a night in the background.
   const today = useCivilToday();
   const next = useMemo(
-    () => (rule ? (route.params.dateMs !== undefined && Number.isFinite(route.params.dateMs) ? { rule, date: new Date(route.params.dateMs) } : getNextOccurrence(rule.id, today, calendarSystem)) : null),
-    [rule, today, calendarSystem, route.params.dateMs]
+    () => {
+      if (!rule || !city) return null;
+      const anchor = route.params.dateMs;
+      if (anchor === undefined || !Number.isFinite(anchor)) return getNextOccurrence(rule.id, today, calendarSystem, city);
+      // Preserve the occurrence the user opened, including past dates, if a city switch moves it.
+      const start = new Date(anchor);
+      start.setDate(start.getDate() - 1);
+      const next = getNextOccurrence(rule.id, start, calendarSystem, city);
+      const end = new Date(anchor);
+      end.setDate(end.getDate() + 1);
+      return next && next.date <= end ? next : null;
+    },
+    // The observance year store publishes independently of the location object.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [rule, today, calendarSystem, route.params.dateMs, city, revision]
   );
-  const katha = rule?.kathaId ? getKathaContent(rule.kathaId) : null;
+  const kathaId = useMemo(() => rule && detailKathaId(rule, next?.date, route.params.dateMs, calendarSystem, city),
+    [rule, next, route.params.dateMs, calendarSystem, city]);
+  const katha = kathaId ? getKathaContent(kathaId) : null;
   const vidhi = rule ? getVidhiForFestival(rule.id) : null;
   // Verified fasting facts only — a draft entry resolves to null, so the
   // section stays absent with zero status logic here (PRD-09/P4 §8).
@@ -137,8 +155,8 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
   };
 
   const openKatha = () => {
-    if (rule?.kathaId) {
-      rootNav.navigate('HomeTab', { screen: 'VratKathaReader', params: { kathaId: rule.kathaId } });
+    if (kathaId) {
+      rootNav.navigate('HomeTab', { screen: 'VratKathaReader', params: { kathaId } });
     }
   };
 
@@ -253,7 +271,7 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
                 >
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                     <AppIcon name="book" size={18} color={colors.parchment} />
-                    <Text style={{ flexShrink: 1, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 13, lineHeight: 20, color: colors.parchment }}>{contentByLang(lang, 'कथा पढ़ें', 'Read Katha')}</Text>
+                    <Text style={{ flexShrink: 1, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 13, lineHeight: 20, color: colors.parchment }}>{rule.id === 'purnima-vrat' ? contentByLang(lang, 'वैकल्पिक कथा पढ़ें', 'Read optional katha') : contentByLang(lang, 'कथा पढ़ें', 'Read Katha')}</Text>
                   </View>
                 </Pressable>
               )}
@@ -305,7 +323,7 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
                 arc — where today sits, the family's duration choice and solved
                 visarjan, the Kanya-Pujan preparation hand-off, the visarjan
                 vidhi door. Null for every other rule. */}
-            <ArcStrip
+            <ArcStrip city={city} revision={revision}
               rule={rule}
               calendarSystem={calendarSystem}
               onOpenRule={(ruleId) => navigation.push('ObservanceDetail', { ruleId })}
@@ -326,7 +344,7 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
             {katha && (
               <View style={styles.block}>
                 <Text style={[styles.blockHeading, { color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily) }]}>
-                  {contentByLang(lang, 'कथा', 'Story')}
+                  {rule.id === 'purnima-vrat' ? contentByLang(lang, 'पूर्णिमा पर वैकल्पिक पाठ', 'Optional Purnima reading') : contentByLang(lang, 'कथा', 'Story')}
                 </Text>
                 <Pressable
                   onPress={openKatha}

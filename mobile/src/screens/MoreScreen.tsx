@@ -1,6 +1,8 @@
 import { useRatingShare } from '@/utils/useRatingShare';
-import React, { useState } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 import { Alert, Linking, Modal, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { useFocusEffect } from '@react-navigation/native';
+import StoreLinkRetry from '@/components/StoreLinkRetry';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -142,7 +144,20 @@ export default function MoreScreen({ navigation }: Props) {
   const { prefs: notifPrefs } = useNotificationPreferences();
   const { resetTour } = useTour();
   const [showExplore, setShowExplore] = useState(false);
-  const { open: openRatingPrompt } = useRatingPrompt();
+  const { open: openRatingPrompt, storeBusy } = useRatingPrompt();
+  const [storeError, setStoreError] = useState(false);
+  const moreVisit = useRef(0);
+  useFocusEffect(useCallback(() => () => {
+    moreVisit.current++;
+    setStoreError(false);
+  }, []));
+  const openRating = () => {
+    const visit = moreVisit.current;
+    openRatingPrompt({
+      isCurrent: () => moreVisit.current === visit,
+      onResult: opened => setStoreError(!opened),
+    });
+  };
   const { alarms: japamAlarms } = useJapamAlarms();
   const { scale } = useFontScale();
   const { prefs: readAloudPrefs } = useReadAloudPrefs();
@@ -538,9 +553,10 @@ export default function MoreScreen({ navigation }: Props) {
                     te: 'యాప్‌కు రేటింగ్ ఇవ్వండి',
                   })}
                   labelFontFamily={labelFont}
-                  onPress={openRatingPrompt}
+                  onPress={openRating}
                   accessibilityLabel="Rate the app"
                 />
+                {storeError && <StoreLinkRetry busy={storeBusy} onRetry={openRating} />}
                 {/* Leaves the app for the public @vedansh.app profile (§37). */}
                 <SettingsRow
                   icon="instagram"

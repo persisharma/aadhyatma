@@ -1,5 +1,6 @@
 /** Pure ritual windows, distinct from Choghadiya. Source ledger and exclusions:
  * docs/reviews/festival-muhurat.md. No year-table/fallback-city dates. */
+import { sankashtiOccurrenceName } from './sankashtiNames';
 import { OBSERVANCE_RULES } from './festivals';
 import { matchesRuleOnDateSteps } from './festivalEngine';
 import { crossingAfter, elongationAt, tithiSpan, type Span } from './dayRuleInstants';
@@ -8,7 +9,7 @@ import { ruleVisibleForLenses, type ObservanceLens } from './lenses';
 import type { ObservanceRule } from './types';
 
 export type FestivalMotif = 'diya' | 'fire' | 'shastra' | 'kalash' | 'moon' | 'sun' | 'shiva' | 'ganesh' | 'rakhi' | 'lotus';
-type Recipe = 'lakshmi' | 'midday' | 'rama' | 'vijaya' | 'nishita' | 'shiva' | 'holika' | 'moon' | 'karwa' | 'chhath' | 'afternoon' | 'morning' | 'pratah' | 'pradosh' | 'rakhi' | 'ekadashi' | 'ghata' | 'guidance';
+type Recipe = 'lakshmi' | 'midday' | 'rama' | 'vijaya' | 'nishita' | 'shiva' | 'vaikuntha' | 'holika' | 'moon' | 'karwa' | 'chhath' | 'afternoon' | 'morning' | 'pratah' | 'pradosh' | 'rakhi' | 'ekadashi' | 'ghata' | 'guidance';
 export type OccasionProfile = { id: string; ruleId: string; recipe: Recipe; motif: FestivalMotif; nameHi?: string; nameEn?: string; before?: number; source: string; sunriseAnchor?: boolean };
 export type OccasionWindow = Span & { labelHi: string; labelEn: string; event?: boolean };
 export type OccasionTiming = { id: string; ruleId: string; date: Date; nameHi: string; nameEn: string; motif: FestivalMotif; windows: OccasionWindow[]; noteHi?: string; noteEn?: string };
@@ -34,6 +35,7 @@ export const OCCASION_PROFILES: readonly OccasionProfile[] = [
   profile('raksha-bandhan', 'rakhi', 'rakhi', '/festivals/raksha-bandhan/raksha-bandhan-date-time.html'),
   profile('janmashtami', 'nishita', 'lotus', '/dashavatara/lord-krishna/krishna-janmashtami-date-time.html'),
   profile('janmashtami-vaishnava', 'nishita', 'lotus', '/iskcon/lord/krishna-janmashtami-date-time.html'),
+  profile('vaikuntha-chaturdashi', 'vaikuntha', 'lotus', '/festivals/vaikuntha-chaturdashi/vaikuntha-chaturdashi-date-time.html'),
   profile('karwa-chauth', 'karwa', 'moon', '/festivals/karwa-chauth/karwa-chauth-date-time.html'),
   ...uniqueRules.filter(r => r.dayRule === 'chandrodaya' && r.id !== 'karwa-chauth').map(r => profile(r.id, 'moon', 'moon', '/vrats/sankashti-chaturthi-dates.html')),
   ...['chhath-puja', 'chaiti-chhath'].map(id => profile(id, 'chhath', 'sun', '/chhath/chhath-puja-calendar.html')),
@@ -92,11 +94,16 @@ export function* findTimingOccurrences(day: Date, options: ScanOptions, lenses: 
   }
   return found;
 }
-export function solveOccasion({ profile: r, date, rule }: TimingOccurrence, days: readonly DayInputs[]): OccasionTiming {
+export function solveOccasion({ profile: r, date, rule }: TimingOccurrence, days: readonly DayInputs[], location?: ScanOptions['location']): OccasionTiming {
   if (r.recipe === 'guidance') return occasionGuidance(rule, date);
   const at = (offset: number) => days.find(d => +dayAt(d.p.date, 0) === +dayAt(date, offset));
   const current = at(0), tomorrow = at(1);
   const out: OccasionTiming = { id: r.id, ruleId: r.ruleId, date, nameHi: r.nameHi ?? rule.nameHi, nameEn: r.nameEn ?? rule.nameEn, motif: r.motif, windows: [] };
+  if (rule.id === 'sankashti-chaturthi-vrat') {
+    const name = sankashtiOccurrenceName(date, location);
+    out.nameHi = name.isAngarki ? name.nameHi + ' · अंगारकी' : name.nameHi;
+    out.nameEn = name.isAngarki ? name.nameEn + ' · Angarki' : name.nameEn;
+  }
   if (!current || !tomorrow || current.p.sunset <= current.p.sunrise) return out;
   const p = current.p;
   const day = (a: number, b: number) => fraction(p.sunrise, p.sunset, a, b);
@@ -121,6 +128,18 @@ export function solveOccasion({ profile: r, date, rule }: TimingOccurrence, days
       add(night(7 / 15, 8 / 15), 'निशिता पूजा', 'Nishita puja');
       if (r.ruleId === 'maha-shivaratri') for (let i = 0; i < 4; i++) add(night(i / 4, (i + 1) / 4), `रात्रि प्रहर ${i + 1}`, `Night prahar ${i + 1}`);
       break;
+    case 'vaikuntha': {
+      // Published almanacs show the full Nishita even when Chaturdashi
+      // ends earlier. Show both spans so their different boundaries are clear.
+      const nishita = night(7 / 15, 8 / 15);
+      add(nishita, 'निशीथ काल', 'Nishita Kala');
+      add(tithi, 'चतुर्दशी तिथि', 'Chaturdashi tithi');
+      if (tithi && tithi.end < nishita.end) {
+        out.noteHi = 'चतुर्दशी तिथि निशीथ काल की समाप्ति से पहले समाप्त होती है। पूजा का समय अपनी परंपरा के अनुसार तय करें।';
+        out.noteEn = 'Chaturdashi ends before Nishita Kala ends. Follow your tradition for the time of worship.';
+      }
+      break;
+    }
     case 'pradosh': add(intersect(night(0, .2), tithi), 'प्रदोष पूजा', 'Pradosh puja'); break;
     case 'morning': add(intersect(day(0, .5), tithi), 'पूर्वाह्न पूजा', 'Forenoon puja'); break;
     case 'pratah': add(intersect(day(0, .2), tithi), 'प्रातःकाल पूजा', 'Morning puja'); break;

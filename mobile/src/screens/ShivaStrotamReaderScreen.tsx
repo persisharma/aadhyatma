@@ -4,7 +4,6 @@ import {
   NativeScrollEvent,
   NativeSyntheticEvent,
   StyleSheet,
-  Text,
   View,
   useWindowDimensions,
   type ViewToken,
@@ -22,6 +21,7 @@ import { useGitaLanguage } from '@/data/gita/language';
 import { useBookmarks } from '@/contexts/BookmarksContext';
 import { useReadingProgress } from '@/contexts/ReadingProgressContext';
 import { useReadDwell } from './_useReadDwell';
+import { useReadingComplete } from './_useReadingComplete';
 import BookmarkButton from '@/components/BookmarkButton';
 import ShareButton from '@/components/ShareButton';
 import JumpToStartButton from '@/components/JumpToStartButton';
@@ -35,6 +35,8 @@ import StartJapaButton from '@/components/StartJapaButton';
 import { clampIndex } from '@/utils/clamp';
 import { contentByLang } from '@/utils/localize';
 import ReaderHeader from '@/components/ReaderHeader';
+import ReaderPageCounter from '@/components/ReaderPageCounter';
+import { useReaderJump } from './_useReaderJump';
 import { useShare } from '@/utils/shareVerse';
 import { useSafeChapter } from './_useSafeChapter';
 import ReadAloudButton from '@/components/readAloud/ReadAloudButton';
@@ -66,10 +68,10 @@ type Props = NativeStackScreenProps<RootStackParamList, 'ShivaStrotamReader'>;
 const DOT_COUNT = 5;
 
 export default function ShivaStrotamReaderScreen({ navigation, route }: Props) {
-  const { colors, typography } = useTheme();
+  const { colors } = useTheme();
   const { lang } = useGitaLanguage();
   const { addBookmark, removeBookmark, isBookmarked, bookmarks } = useBookmarks();
-  const { setProgress } = useReadingProgress();
+  const { setProgress } = useReadingProgress(route.params?.initialIndex ?? 0);
   const { share, busy: shareBusy } = useShare();
   const { width } = useWindowDimensions();
 
@@ -127,6 +129,8 @@ export default function ShivaStrotamReaderScreen({ navigation, route }: Props) {
     listRef,
   });
 
+  const jump = useReaderJump({ listRef, offset, setCurrentIndex, readAloud, autoSlide });
+
   useEffect(() => {
     if (chapter == null) return;
     setProgress({
@@ -137,6 +141,7 @@ export default function ShivaStrotamReaderScreen({ navigation, route }: Props) {
     });
   }, [chapter, currentIndex, setProgress]);
   useReadDwell('shiva-strotam', chapter?.chapter, chapter ? currentIndex : -1);
+  useReadingComplete(chapter ? currentIndex : -1, verseCount, initialIndex);
 
   const viewabilityConfig = useRef({ itemVisiblePercentThreshold: 60 }).current;
 
@@ -232,19 +237,7 @@ export default function ShivaStrotamReaderScreen({ navigation, route }: Props) {
           onBack={() => navigation.goBack()}
           backAccessibilityLabel="Back to stotram list"
           right={
-            <Text
-              style={[
-                styles.counter,
-                {
-                  color: colors.inkMuted,
-                  fontFamily: typography.pageCounter.fontFamily,
-                  fontSize: typography.pageCounter.fontSize,
-                  fontStyle: 'italic',
-                },
-              ]}
-            >
-              {currentIndex + 1} / {verseCount}
-            </Text>
+            <ReaderPageCounter current={currentIndex + 1} total={verseCount} {...jump} />
           }
         />
 
@@ -390,11 +383,6 @@ const styles = StyleSheet.create({
   },
   safe: {
     flex: 1,
-  },
-  counter: {
-    includeFontPadding: false,
-    minWidth: 48,
-    textAlign: 'right',
   },
   toggleRow: {
     paddingVertical: 6,

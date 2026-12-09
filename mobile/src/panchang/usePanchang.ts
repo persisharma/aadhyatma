@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import {
+  isObservanceDataReady,
   getCachedObservancesForDate,
   getObservancesForDate,
   getObservancesForMonth,
@@ -133,7 +134,7 @@ export function useTodayPanchang(calendarSystem: CalendarSystem = 'purnimant'): 
   useEffect(() => {
     let cancelled = false;
     const handle = setTimeout(() => {
-      const result = getUpcomingObservances(todayDate, UPCOMING_MAX, calendarSystem, UPCOMING_WINDOW_DAYS, location, lenses);
+      const result = getUpcomingObservances(todayDate, UPCOMING_MAX, calendarSystem, UPCOMING_WINDOW_DAYS, location, lenses, true);
       if (!cancelled) setUpcoming(result);
     }, 0);
     return () => {
@@ -170,6 +171,7 @@ export function useObservancesForDate(
   // defer it, exactly as before. Mirrors the cache-only seed in `useMuhurat`.
   const seededKey = useRef<string | null>(null);
   const [observances, setObservances] = useState<ResolvedObservance[]>(() => {
+    if (!isObservanceDataReady(date.getFullYear(), calendarSystem, location)) return [];
     const seed = getCachedObservancesForDate(new Date(dateMs), calendarSystem, location);
     if (seed !== null) seededKey.current = selectionKey;
     return seed ?? [];
@@ -191,7 +193,7 @@ export function useObservancesForDate(
     let handle: ReturnType<typeof setTimeout> | undefined;
     const interaction = runWhenIdle(() => {
       handle = setTimeout(() => {
-        const result = getObservancesForDate(selected, calendarSystem, location, lenses);
+        const result = isObservanceDataReady(selected.getFullYear(), calendarSystem, location) ? getObservancesForDate(selected, calendarSystem, location, lenses) : [];
         if (!cancelled) setObservances(result);
       }, 0);
     });
@@ -263,7 +265,7 @@ export function usePanchangForSelection(
     const selected = new Date(dateMs);
     setUpcoming([]);
     const handle = setTimeout(() => {
-      const result = getUpcomingObservances(selected, UPCOMING_MAX, calendarSystem, UPCOMING_WINDOW_DAYS, location, lenses);
+      const result = getUpcomingObservances(selected, UPCOMING_MAX, calendarSystem, UPCOMING_WINDOW_DAYS, location, lenses, true);
       if (!cancelled) setUpcoming(result);
     }, 0);
     return () => {
@@ -273,12 +275,6 @@ export function usePanchangForSelection(
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dateMs, dateKey, calendarSystem, cityId, storeVersion, lensKey]);
 
-  // While a non-Ujjain location's background scan is still running, observances stand
-  // in on the India-wide (Ujjain/IST) dates, which are correct for the bundled cities
-  // in all but rare tithi-boundary edge cases. When the per-city scan lands and a date
-  // genuinely differs, storeVersion bumps and the list silently upgrades — so we no
-  // longer show a speculative "updating…" spinner that, across Indian cities, almost
-  // always resolved to no visible change.
   return { panchang, observances, upcoming };
 }
 
@@ -300,7 +296,7 @@ export function usePanchangMonthObservances(
     const year = visibleMonth.getFullYear();
     const month = visibleMonth.getMonth();
     const handle = setTimeout(() => {
-      const result = getObservancesForMonth(year, month, calendarSystem, location, lenses);
+      const result = isObservanceDataReady(year, calendarSystem, location) ? getObservancesForMonth(year, month, calendarSystem, location, lenses) : [];
       if (!cancelled) setObservances(result);
     }, 0);
     return () => {

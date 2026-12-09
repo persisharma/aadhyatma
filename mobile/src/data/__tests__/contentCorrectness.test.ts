@@ -686,7 +686,8 @@ assert.equal(libraryById.get('sundarkand')?.sub, '16 अनुभाग · 354 �
 assert.match(libraryById.get('ramcharitmanas')?.nameHi || '', /मंगलाचरण/);
 assert.doesNotMatch(libraryById.get('ramcharitmanas')?.sub || '', /अंश|Excerpt/i);
 assert.doesNotMatch(libraryById.get('vishnu-sahasranama')?.nameHi || '', /अंश/);
-assert.match(libraryById.get('vishnu-sahasranama')?.subEn || '', /selected/i);
+assert.equal(libraryById.get('vishnu-sahasranama')?.sub, 'पूर्ण सहस्रनाम · आरम्भ और फलश्रुति सहित');
+assert.equal(libraryById.get('vishnu-sahasranama')?.subEn, 'Complete thousand-name hymn with invocation and closing verses');
 assert.equal(libraryById.get('durga-stotram')?.nameHi, 'दुर्गा स्तोत्रम्');
 assert.match(libraryById.get('durga-stotram')?.sub || '', /चयनित/);
 
@@ -955,6 +956,72 @@ for (let ch = 1; ch <= 16; ch++) {
   }
 }
 
+// ─── 13a. A verse label's number is the verse's own closing ॥N॥ ──────────────
+// The reader shows the label above text that ends in ॥N॥; when the two
+// disagree the reader contradicts itself (Sundarkand showed "दोहा · २०" over
+// ॥21॥ from the sortha at 12 onward and ended at "दोहा · ६२" of a 60-dohā
+// kāṇḍa). A chaupāī label `G·k` must end ॥k॥; any other label ॥N॥.
+
+{
+  const DEV_DIGITS = '०१२३४५६७८९';
+  const toInt = (s: string) => Number([...s].map((c) => { const i = DEV_DIGITS.indexOf(c); return i < 0 ? c : String(i); }).join(''));
+  const closing = /॥\s*([0-9०-९]+)\s*[कख]?\s*॥\s*$/;
+  const labelNum = /([0-9०-९]+)(?:\s*[·.]\s*([0-9०-९]+))?/;
+  type Labelled = { id?: string; labelHi: string; lines: unknown[] };
+  const walk = (o: unknown, out: Labelled[]) => {
+    if (Array.isArray(o)) { o.forEach((x) => walk(x, out)); return; }
+    if (!o || typeof o !== 'object') return;
+    const r = o as Record<string, unknown>;
+    if (typeof r.labelHi === 'string' && Array.isArray(r.lines)) out.push(r as Labelled);
+    Object.values(r).forEach((x) => walk(x, out));
+  };
+  const mismatches: string[] = [];
+  const scan = (dirRel: string) => {
+    for (const e of readdirSync(join(DATA, dirRel), { withFileTypes: true })) {
+      const rel = dirRel ? `${dirRel}/${e.name}` : e.name;
+      if (e.isDirectory()) { if (e.name !== '__tests__') scan(rel); continue; }
+      if (!e.name.endsWith('.json')) continue;
+      const found: Labelled[] = [];
+      walk(readJson(rel), found);
+      for (const v of found) {
+        const last = v.lines.filter((l): l is string => typeof l === 'string' && l.trim() !== '').at(-1);
+        const end = last?.trim().match(closing);
+        const lab = v.labelHi.match(labelNum);
+        if (!end || !lab) continue;
+        const expected = toInt(lab[2] ?? lab[1]);
+        if (expected !== toInt(end[1])) mismatches.push(`${rel} ${v.id}: "${v.labelHi}" over ॥${end[1]}॥`);
+      }
+    }
+  };
+  scan('');
+  assert.deepEqual(mismatches, [], `verse labels disagree with their ॥N॥:\n${mismatches.join('\n')}`);
+
+  // Sundarkand is Gita Press dohā 1–60 (sortha at 12; क/ख at 39, 49, 56),
+  // and every chaupāī group counts 1..n into the dohā it closes on.
+  const sk = Array.from({ length: 16 }, (_, i) => readJson(`sundarkand/chapter-${String(i + 1).padStart(2, '0')}.json`).verses)
+    .flat()
+    .filter((v: { id: string; section: string }) => !v.id.startsWith('kishkindha-') && v.section !== 'shloka');
+  const closers = sk.filter((v: { section: string }) => v.section === 'doha' || v.section === 'sortha');
+  assert.deepEqual([...new Set(closers.map((v: { stanza: number }) => v.stanza))], Array.from({ length: 60 }, (_, i) => i + 1));
+  assert.deepEqual(
+    closers.filter((v: { subSuffix: string | null }) => v.subSuffix).map((v: { stanza: number; subSuffix: string }) => `${v.stanza}${v.subSuffix}`),
+    ['39क', '39ख', '49क', '49ख', '56क', '56ख']
+  );
+  const groups = new Map<number, number[]>();
+  for (const v of sk.filter((x: { section: string }) => x.section === 'chaupai')) {
+    groups.set(v.stanza, [...(groups.get(v.stanza) ?? []), v.numInSection]);
+  }
+  for (const [g, nums] of groups) {
+    assert.deepEqual(nums, nums.map((_, i) => i + 1), `Sundarkand chaupāī group ${g} is not 1..n: ${nums.join(',')}`);
+  }
+  // §11.12: the romanization carries no verse number (the क/ख dohās shipped ".39(ka)").
+  for (let ch = 1; ch <= 16; ch++) {
+    for (const v of readJson(`sundarkand/chapter-${String(ch).padStart(2, '0')}.json`).verses) {
+      for (const line of v.linesEn as string[]) assert.ok(!/[0-9]/.test(line), `Sundarkand ${v.id} romanization has a number: "${line}"`);
+    }
+  }
+}
+
 // ─── 14. Content JSON declares source provenance ────────────────────────────
 
 function collectJsonFiles(dirRel = ''): string[] {
@@ -978,6 +1045,7 @@ function collectJsonFiles(dirRel = ''): string[] {
       // Generated CDN asset manifests (stem → content hash) carry no editorial
       // `source` — the heavy art/audio they point to is served from R2, not here.
       entry.name !== 'audioAssetManifest.json' &&
+      entry.name !== 'japamAudioAssetManifest.json' &&
       entry.name !== 'kidsStoryAssetManifest.json' &&
       entry.name !== 'comicAssetManifest.json' &&
       entry.name !== 'ayodhyaComicAssetManifest.json' &&
@@ -1007,7 +1075,12 @@ function collectJsonFiles(dirRel = ''): string[] {
       // Text-free festival art hashes, not scripture. OccasionYearCards checks
       // the complete source ledger, SHA-256 and catalog subject coverage.
       rel !== 'festivalHeroManifest.json' &&
-      rel !== 'valmiki-ramayan/daily-selection.json'
+      rel !== 'valmiki-ramayan/daily-selection.json' &&
+      // Śrīmad Bhāgavatam readings are a curated selection of canonical verses;
+      // each reading's provenance is the exact canto/chapter/verse recorded in
+      // bhagavatam/chapters-manifest.json, not a per-file `source` block (same
+      // shape as valmiki-ramayan/daily-selection.json above).
+      !rel.startsWith('bhagavatam/')
     ) {
       files.push(rel);
     }
@@ -1023,10 +1096,36 @@ const MAINTAINER_ATTESTED_SINGLE_SOURCE = new Set([
   'aarti/jay-adhya-shakti.json',
   'aarti/khatu-shyam-aarti.json',
   'khatu-shyam-chalisa/khatu-shyam-chalisa.json',
+  // Explicit owner approval, 2026-12-06; remove after independent collation.
+  'bhajan/jai-bhola-bhandari.json',
 ]);
 
 for (const file of collectJsonFiles()) {
   const data = readJson(file);
+  if (file === 'bhagavat-saptah/days.json') {
+    assert.equal(data.length, 7);
+    for (const day of data) assert.equal(day.count, readJson(`bhagavat-saptah/day-${day.day}.json`).length);
+    continue;
+  }
+  // The Saptah is editorial narration. Its provenance is attached to each
+  // individual prasang and quotation rather than to the day as a whole.
+  if (/^bhagavat-saptah\/day-[1-7]\.json$/.test(file)) {
+    for (const story of data) {
+      assert.match(story.sourcePath, /^\d+\/\d+$/);
+      assert.ok(story.rangeHi && story.blocks.length);
+      for (const block of story.blocks) {
+        if (block.kind !== 'shloka') continue;
+        assert.match(block.ref, /^\d+\.\d+\.\d+$/);
+        const [canto, chapter, verse] = block.ref.split('.');
+        const [sourceCanto, sourceChapter, range] = block.path.split('/');
+        assert.deepEqual([sourceCanto, sourceChapter], [canto, chapter]);
+        const [first, last = first] = range.split('-').map(Number);
+        assert.ok(Number(verse) >= first && Number(verse) <= last);
+        assert.equal(block.hi.length, block.en.length);
+      }
+    }
+    continue;
+  }
   assert.ok(data.source, `${file} should declare source provenance`);
   // This exact collection is original prose, not scripture requiring collation.
   // Require honest authorship rather than inventing two external source URLs.

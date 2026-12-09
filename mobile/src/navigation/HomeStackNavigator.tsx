@@ -40,6 +40,9 @@ const VidhiCatalogScreen = lazyScreen('VidhiCatalog', 2, () => import('@/screens
 
 // depth 3 — reached from a depth-2 screen
 const AartiReaderScreen = lazyScreen('AartiReader', 3, () => import('@/screens/AartiReaderScreen'));
+// Bhajan text shelf — also hosted by the Bhajan tab's stack (RULEBOOK §6.0.1).
+const BhajanListScreen = lazyScreen('BhajanList', 3, () => import('@/screens/BhajanListScreen'));
+const BhajanReaderScreen = lazyScreen('BhajanReader', 3, () => import('@/screens/BhajanReaderScreen'));
 const AshtakamReaderScreen = lazyScreen('AshtakamReader', 3, () => import('@/screens/AshtakamReaderScreen'));
 const BajrangBaanChaptersScreen = lazyScreen('BajrangBaanChapters', 3, () => import('@/screens/BajrangBaanChaptersScreen'));
 const BajrangBaanReaderScreen = lazyScreen('BajrangBaanReader', 3, () => import('@/screens/BajrangBaanReaderScreen'));
@@ -47,6 +50,7 @@ const ChalisaReaderScreen = lazyScreen('ChalisaReader', 3, () => import('@/scree
 const DaanDirectoryScreen = lazyScreen('DaanDirectory', 3, () => import('@/screens/DaanDirectoryScreen'));
 const DaanJourneyScreen = lazyScreen('DaanJourney', 3, () => import('@/screens/DaanJourneyScreen'));
 const DaanKathaScreen = lazyScreen('DaanKatha', 3, () => import('@/screens/DaanKathaScreen'));
+const DaanLearnScreen = lazyScreen('DaanLearn', 3, () => import('@/screens/DaanLearnScreen'));
 const DaanLedgerScreen = lazyScreen('DaanLedger', 3, () => import('@/screens/DaanLedgerScreen'));
 const DeityDetailScreen = lazyScreen('DeityDetail', 3, () => import('@/screens/DeityDetailScreen'));
 const DeityListScreen = lazyScreen('DeityList', 3, () => import('@/screens/DeityListScreen'));
@@ -56,7 +60,13 @@ const GaneshStotramChaptersScreen = lazyScreen('GaneshStotramChapters', 3, () =>
 const GaneshStotramReaderScreen = lazyScreen('GaneshStotramReader', 3, () => import('@/screens/GaneshStotramReaderScreen'));
 const GitaChaptersIndexScreen = lazyScreen('GitaChapters', 3, () => import('@/screens/GitaChaptersIndexScreen'));
 const GitaReaderScreen = lazyScreen('GitaReader', 3, () => import('@/screens/GitaReaderScreen'));
+const BhagavatamChaptersScreen = lazyScreen('BhagavatamChapters', 3, () => import('@/screens/BhagavatamChaptersScreen'));
+const BhagavatamReaderScreen = lazyScreen('BhagavatamReader', 4, () => import('@/screens/GitaReaderScreen'));
+const BhagavatSaptahDaysScreen = lazyScreen('BhagavatSaptahDays', 4, () => import('@/screens/BhagavatSaptahDaysScreen'));
+const BhagavatSaptahReaderScreen = lazyScreen('BhagavatSaptahReader', 5, () => import('@/screens/BhagavatSaptahReaderScreen'));
+const KathaVachanChaptersScreen = lazyScreen('KathaVachanChapters', 3, () => import('@/screens/KathaVachanChaptersScreen'));
 const GarudPuranChaptersScreen = lazyScreen('GarudPuranChapters', 3, () => import('@/screens/GarudPuranChaptersScreen'));
+const KathaVachanReaderScreen = lazyScreen('KathaVachanReader', 4, () => import('@/screens/KathaVachanReaderScreen'));
 const GarudPuranReaderScreen = lazyScreen('GarudPuranReader', 4, () => import('@/screens/GarudPuranReaderScreen'));
 const GitaSaarThemesScreen = lazyScreen('GitaSaarChapters', 3, () => import('@/screens/GitaSaarThemesScreen'));
 const GitaSaarReaderScreen = lazyScreen('GitaSaarReader', 3, () => import('@/screens/GitaSaarReaderScreen'));
@@ -118,18 +128,6 @@ export default function HomeStackNavigator() {
       }}
     >
       <Stack.Screen name="Home" component={HomeScreen} />
-      <Stack.Screen name="DarshanQuick" getComponent={() => {
-        // eslint-disable-next-line @typescript-eslint/no-require-imports
-        return require('@/screens/DarshanQuickScreen').default;
-      }} options={{ presentation: 'transparentModal', animation: 'slide_from_bottom', contentStyle: { backgroundColor: 'transparent' } }} />
-      <Stack.Screen name="DarshanList" getComponent={() => {
-        // eslint-disable-next-line @typescript-eslint/no-require-imports
-        return require('@/screens/DarshanListScreen').default;
-      }} />
-      <Stack.Screen name="DarshanPlayer" getComponent={() => {
-        // eslint-disable-next-line @typescript-eslint/no-require-imports
-        return require('@/screens/DarshanPlayerScreen').default;
-      }} />
       <Stack.Screen name="SanatanParichay" component={SanatanParichayScreen} />
       <Stack.Screen name="SanatanReader" component={SanatanReaderScreen} />
       <Stack.Screen name="GrahaReference" component={GrahaReferenceScreen} />
@@ -160,6 +158,7 @@ export default function HomeStackNavigator() {
       <Stack.Screen name="DaanDirectory" component={DaanDirectoryScreen} />
       <Stack.Screen name="DaanDirectoryDetail" component={DaanDirectoryDetailScreen} />
       <Stack.Screen name="DaanKatha" component={DaanKathaScreen} />
+      <Stack.Screen name="DaanLearn" component={DaanLearnScreen} />
       <Stack.Screen
         name="ChalisaReader"
         component={ChalisaReaderScreen}
@@ -186,12 +185,18 @@ export default function HomeStackNavigator() {
         options={{ gestureEnabled: false, animation: 'fade' }}
       />
       <Stack.Screen name="GitaChapters" component={GitaChaptersIndexScreen} />
+      <Stack.Screen name="BhagavatamChapters" component={BhagavatamChaptersScreen} />
+      <Stack.Screen name="BhagavatamReader" component={BhagavatamReaderScreen} options={{ gestureEnabled: false, animation: 'fade' }} />
       <Stack.Screen
         name="GitaReader"
         component={GitaReaderScreen}
         options={{ gestureEnabled: false, animation: 'fade' }}
       />
+      <Stack.Screen name="BhagavatSaptahDays" component={BhagavatSaptahDaysScreen} />
+      <Stack.Screen name="BhagavatSaptahReader" component={BhagavatSaptahReaderScreen} options={{ gestureEnabled: false }} />
+      <Stack.Screen name="KathaVachanChapters" component={KathaVachanChaptersScreen} />
       <Stack.Screen name="GarudPuranChapters" component={GarudPuranChaptersScreen} />
+      <Stack.Screen name="KathaVachanReader" component={KathaVachanReaderScreen} options={{ gestureEnabled: false, animation: 'fade' }} />
       <Stack.Screen name="GarudPuranReader" component={GarudPuranReaderScreen} options={{ gestureEnabled: false, animation: 'fade' }} />
       <Stack.Screen name="GitaSaarChapters" component={GitaSaarThemesScreen} />
       <Stack.Screen
@@ -274,6 +279,12 @@ export default function HomeStackNavigator() {
       <Stack.Screen
         name="AartiReader"
         component={AartiReaderScreen}
+        options={{ gestureEnabled: false, animation: 'fade' }}
+      />
+      <Stack.Screen name="BhajanList" component={BhajanListScreen} />
+      <Stack.Screen
+        name="BhajanReader"
+        component={BhajanReaderScreen}
         options={{ gestureEnabled: false, animation: 'fade' }}
       />
       <Stack.Screen

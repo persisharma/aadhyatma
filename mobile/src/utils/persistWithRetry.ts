@@ -108,3 +108,20 @@ export async function setItemWithRetry(key: string, value: string): Promise<bool
     return false;
   }
 }
+
+export const bookmarksReadError: LocalizedStrings = {
+  en: 'Could not load your saved verses',
+  hi: 'आपके सहेजे गए श्लोक लोड नहीं हो सके',
+  gu: 'તમારા સાચવેલા શ્લોક લોડ થઈ શક્યા નથી',
+  kn: 'ನೀವು ಉಳಿಸಿದ ಶ್ಲೋಕಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ',
+  mr: 'तुमचे जतन केलेले श्लोक लोड होऊ शकले नाहीत',
+  te: 'మీరు సేవ్ చేసిన శ్లోకాలను లోడ్ చేయలేకపోయాం',
+};
+export const bookmarksRetryHint: LocalizedStrings = {
+  en: 'Open Saved Verses and tap Retry before making changes.',
+  hi: 'बदलाव करने से पहले संग्रह खोलें और फिर से कोशिश करें।',
+  gu: 'ફેરફાર કરતાં પહેલાં સંગ્રહ ખોલો અને ફરી પ્રયાસ કરો.',
+  kn: 'ಬದಲಾವಣೆ ಮಾಡುವ ಮೊದಲು ಸಂಗ್ರಹ ತೆರೆದು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+  mr: 'बदल करण्यापूर्वी संग्रह उघडा आणि पुन्हा प्रयत्न करा.',
+  te: 'మార్పులు చేసే ముందు సంగ్రహం తెరిచి మళ్లీ ప్రయత్నించండి.',
+};

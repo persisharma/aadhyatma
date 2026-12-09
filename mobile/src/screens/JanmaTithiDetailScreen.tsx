@@ -5,6 +5,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import JanmaReminderPaused from '@/components/JanmaReminderPaused';
 import ReaderHeader from '@/components/ReaderHeader';
 import ObservanceDetailHero from '@/components/ObservanceDetailHero';
 import { personLabel } from '@/components/PersonChips';
@@ -18,7 +19,7 @@ import { selectPerson } from '@/panchang/birthProfileStore';
 import { tithiRuleLabel } from '@/panchang/pitruSmaran';
 import { useKulRecord } from '@/panchang/kulParamparaStore';
 import { birthCity } from '@/panchang/birthProfiles';
-import { fullDate, inDaysLabel, startOfLocalDay } from '@/panchang/pitruSmaranDisplay';
+import { followingObservanceLabel, observanceDateWithYearCue, nextObservanceLabel, inDaysLabel, startOfLocalDay } from '@/panchang/pitruSmaranDisplay';
 import { VARA_NAMES_EN, VARA_NAMES_HI } from '@/panchang/names';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
@@ -37,7 +38,7 @@ const MAX_KULDEV_ROWS = 2;
 
 /**
  * Person जन्म तिथि detail (PRD-29 §3.3) — the profile's four lines (birth ·
- * tithi · this year · nakshatra), the day's traditional practice pointing only
+ * tithi · upcoming observance · nakshatra), the day's traditional practice pointing only
  * at shipped sections, and the per-person reminder opt-in. Deliberately no
  * greeting card, no share action, no age arithmetic (§6: devotional, never
  * social). Birth details stay Kundali's to edit (RULEBOOK §14.5).
@@ -50,8 +51,8 @@ export default function JanmaTithiDetailScreen({ navigation, route }: Props) {
   // this stack owns the route, cross-tab to Home otherwise.
   const readerNav = useNavigation<never>();
   const { people } = useJanmaTithiPeople();
-  const { prefs } = useJanmaPrefs();
-  const { permissionStatus, requestPermission } = useNotificationPreferences();
+  const { prefs, hydrated: prefsHydrated } = useJanmaPrefs();
+  const { permissionStatus, requestPermission, isLoading: permissionLoading } = useNotificationPreferences();
   const { record } = useKulRecord();
 
   const match = people.find(({ person }) => person.id === route.params.personId) ?? null;
@@ -187,7 +188,7 @@ export default function JanmaTithiDetailScreen({ navigation, route }: Props) {
                 </Text>
               )}
               nextLabel={solved.next
-                ? `${contentByLang(lang, 'इस वर्ष', 'This year')} · ${fullDate(solved.next, lang)} · ${inDaysLabel(solved.next, today, lang)}`
+                ? `${nextObservanceLabel(lang)} · ${observanceDateWithYearCue(solved.next, today, lang)} · ${inDaysLabel(solved.next, today, lang)}`
                 : null}
             />
 
@@ -210,15 +211,15 @@ export default function JanmaTithiDetailScreen({ navigation, route }: Props) {
               </View>
             </View>
 
-            {/* This year / next year */}
+            {/* Following observance */}
             {solved.following && (
               <View style={[styles.row, { backgroundColor: colors.parchmentSoft, borderColor: colors.divider, borderRadius: radii.md }]}>
                 <View style={styles.rowMain}>
                   <Text style={[styles.rowLabel, { color: colors.inkMuted }]}>
-                    {contentByLang(lang, 'अगले वर्ष', 'NEXT YEAR')}
+                    {followingObservanceLabel(lang)}
                   </Text>
                   <Text style={{ fontFamily: bodyFont, fontSize: 14, color: colors.ink, marginTop: 2 }}>
-                    {weekdayName(solved.following)}, {fullDate(solved.following, lang)}
+                    {weekdayName(solved.following)}, {observanceDateWithYearCue(solved.following, today, lang)}
                   </Text>
                 </View>
               </View>
@@ -242,27 +243,30 @@ export default function JanmaTithiDetailScreen({ navigation, route }: Props) {
               </View>
             )}
 
-            {/* Reminder — default OFF, per person, persisted only after the OS grant. */}
-            <View style={[styles.row, { backgroundColor: colors.parchmentSoft, borderColor: colors.divider, borderRadius: radii.md }]}>
-              <View style={styles.rowMain}>
-                <Text style={[styles.rowLabel, { color: colors.inkMuted }]}>
-                  {contentByLang(lang, 'स्मरण', 'REMINDER')}
-                </Text>
-                <Text style={{ fontFamily: bodyFont, fontSize: 13, lineHeight: 19, color: colors.inkSoft, marginTop: 3 }}>
-                  {contentByLang(lang, 'एक दिन पहले, सायं 18:00 बजे', 'The evening before, at 18:00')}
-                </Text>
+            {prefsHydrated && !permissionLoading && (reminderOn && permissionStatus !== 'granted' ? (
+              <JanmaReminderPaused onDisable={() => setReminderEnabled(false)} />
+            ) : (
+              <View style={[styles.row, { backgroundColor: colors.parchmentSoft, borderColor: colors.divider, borderRadius: radii.md }]}>
+                <View style={styles.rowMain}>
+                  <Text style={[styles.rowLabel, { color: colors.inkMuted }]}>
+                    {contentByLang(lang, 'स्मरण', 'REMINDER')}
+                  </Text>
+                  <Text style={{ fontFamily: bodyFont, fontSize: 13, lineHeight: 19, color: colors.inkSoft, marginTop: 3 }}>
+                    {contentByLang(lang, 'एक दिन पहले, सायं 18:00 बजे', 'The evening before, at 18:00')}
+                  </Text>
+                </View>
+                <Switch
+                  value={reminderOn}
+                  onValueChange={setReminderEnabled}
+                  trackColor={{ false: colors.divider, true: colors.gold }}
+                  thumbColor={colors.parchmentHighlight}
+                  accessibilityRole="switch"
+                  accessibilityLabel="Janma tithi reminder"
+                  accessibilityValue={{ text: reminderOn ? 'On' : 'Off' }}
+                  accessibilityHint="Notifies the evening before this janma tithi"
+                />
               </View>
-              <Switch
-                value={reminderOn}
-                onValueChange={setReminderEnabled}
-                trackColor={{ false: colors.divider, true: colors.gold }}
-                thumbColor={colors.parchmentHighlight}
-                accessibilityRole="switch"
-                accessibilityLabel="Janma tithi reminder"
-                accessibilityValue={{ text: reminderOn ? 'On' : 'Off' }}
-                accessibilityHint="Notifies the evening before this janma tithi"
-              />
-            </View>
+            ))}
 
             {/* इस दिन की परम्परा — shipped sections only. */}
             {practiceRows.length > 0 && (

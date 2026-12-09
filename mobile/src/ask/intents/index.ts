@@ -17,6 +17,7 @@ import { FINDING_CLASS_LABELS, WEIGHT_LABELS, classifyPlacement } from '@/vastu/
 import { BHOG_CONTENT, getBhogContent } from '@/panchang/bhogContent';
 import { EVENT_RULES, DISHA_LABELS } from '@/panchang/eventMuhurat';
 import { getObservancesForDate } from '@/panchang/festivalEngine';
+import { occurrenceKathaId } from '@/panchang/occurrenceKatha';
 import { getKathaContent } from '@/panchang/kathaContent';
 import { classifyNow, computeMuhuratDay } from '@/panchang/muhurat';
 import { formatRange, formatShortDate, formatClock } from '@/panchang/muhuratFormat';
@@ -68,7 +69,7 @@ const observanceAction = (ruleId: string, label = L('विवरण', 'Details'
 function nextOf(entry: LexEntry, ctx: AskContext, from: Date): ResolvedObservance | null {
   let best: ResolvedObservance | null = null;
   for (const id of observanceIdsFor(entry)) {
-    const occ = getNextOccurrence(id, from, ctx.calendarSystem);
+    const occ = getNextOccurrence(id, from, ctx.calendarSystem, ctx.location);
     if (occ && (!best || occ.date.getTime() < best.date.getTime())) best = occ;
   }
   return best;
@@ -267,6 +268,7 @@ const observanceNext: AskIntent = {
     }
     const nxt = nextOf(entry, ctx, dayAt(ctx, 0));
     if (!nxt) return null;
+    const kathaId = occurrenceKathaId(nxt.rule, nxt.date, ctx.location);
     const isToday = nxt.date.getTime() === dayAt(ctx, 0).getTime();
     const upvas = nxt.rule.upvasId ? getUpvasInfo(nxt.rule.upvasId) : null;
     const lines = [
@@ -289,7 +291,7 @@ const observanceNext: AskIntent = {
       ],
       actions: [
         observanceAction(nxt.rule.id, L('व्रत विवरण', 'Details')),
-        ...(nxt.rule.kathaId && getKathaContent(nxt.rule.kathaId) ? [{ label: L('कथा', 'Katha'), target: { tab: 'home', screen: 'VratKathaReader', params: { kathaId: nxt.rule.kathaId } } } as AskAction] : []),
+        ...(kathaId && getKathaContent(kathaId) ? [{ label: L('कथा', 'Katha'), target: { tab: 'home', screen: 'VratKathaReader', params: { kathaId } } } as AskAction] : []),
       ],
       confidence: 'exact',
     };
@@ -311,7 +313,7 @@ function ruleFor(entry: LexEntry, ctx: AskContext, needs?: 'upvasId' | 'kathaId'
   if (!needs) return nxt?.rule ?? getRuleById(ids[0]) ?? null;
   if (nxt?.rule[needs]) return nxt.rule;
   const candidates = ids
-    .map((id) => ({ rule: getRuleById(id), occ: getNextOccurrence(id, dayAt(ctx, 0), ctx.calendarSystem) }))
+    .map((id) => ({ rule: getRuleById(id), occ: getNextOccurrence(id, dayAt(ctx, 0), ctx.calendarSystem, ctx.location) }))
     .filter((c) => c.rule?.[needs])
     .sort((a, b) => (a.occ?.date.getTime() ?? Infinity) - (b.occ?.date.getTime() ?? Infinity));
   return candidates[0]?.rule ?? nxt?.rule ?? getRuleById(ids[0]) ?? null;
@@ -400,7 +402,9 @@ const kathaFind: AskIntent = {
   resolve(ctx, slots) {
     const rule = ruleFor(slots.observance!, ctx, 'kathaId');
     if (!rule?.kathaId) return null;
-    const k = getKathaContent(rule.kathaId);
+    const occurrence = getNextOccurrence(rule.id, dayAt(ctx, 0), ctx.calendarSystem, ctx.location);
+    const kathaId = occurrenceKathaId(rule, occurrence?.date, ctx.location);
+    const k = kathaId ? getKathaContent(kathaId) : null;
     if (!k) return null;
     return {
       intentId: this.id,
@@ -435,7 +439,7 @@ const vidhiHow: AskIntent = {
     }
     if (!v && slots.deity) v = VIDHI_ENTRIES.find((e) => e.deities.includes(slots.deity!.id)) ?? null;
     if (!v) return null;
-    const nxtRule = v.festivalIds.map((id) => getNextOccurrence(id, dayAt(ctx, 0), ctx.calendarSystem)).filter(Boolean).sort((a, b) => a!.date.getTime() - b!.date.getTime())[0] ?? null;
+    const nxtRule = v.festivalIds.map((id) => getNextOccurrence(id, dayAt(ctx, 0), ctx.calendarSystem, ctx.location)).filter(Boolean).sort((a, b) => a!.date.getTime() - b!.date.getTime())[0] ?? null;
     return {
       intentId: this.id,
       family: 'vidhi',

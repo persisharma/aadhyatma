@@ -1,0 +1,28 @@
+# Start with clean app data, save the second selection from Yaśodā and Dāmodara,
+# and reopen it by its scripture reference from Settings → Wishlist.
+appId: com.prashantsharma.vedansh
+---
+- runFlow: _launch.yaml
+- tapOn: "Sacred Books.*Tap to open."
+- scrollUntilVisible:
+    element: { text: "Śrīmad Bhāgavatam\\..*Tap to open\\." }
+    direction: DOWN
+- tapOn: "Śrīmad Bhāgavatam\\..*Tap to open\\."
+- tapOn: "English"
+- tapOn: "Canto 10 · Chapter 9\\. Yaśodā and Dāmodara\\. 3 verses\\. Tap to open\\."
+- tapOn: { id: gita-jump-trigger }
+- tapOn: { id: gita-jump-verse-18 }
+- tapOn: { id: gita-jump-open }
+- assertVisible: "Verse 10\\.9\\.18.*"
+- tapOn: "Add bookmark"
+- tapOn: { text: "Maybe later", optional: true }
+- runFlow: _open-settings.yaml
+- scrollUntilVisible:
+    element: { text: "Wishlist, 1 verse saved" }
+- tapOn: "Wishlist, 1 verse saved"
+- assertVisible: "Śrīmad Bhāgavatam, Shloka 10\\.9\\.18"
+- assertVisible: "Remove: Śrīmad Bhāgavatam, Shloka 10\\.9\\.18"
+- takeScreenshot: saved-bhagavatam-reference
+- tapOn: { id: "saved-verse-srimad-bhagavatam:1:1" }
+- assertVisible: "Verse 10\\.9\\.18.*"
+- assertVisible: "Remove bookmark"

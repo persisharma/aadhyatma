@@ -1,0 +1,135 @@
+[
+  {
+    "chapter": 1,
+    "titleHi": "गीता",
+    "titleEn": "Bhagavad Gita",
+    "verseCount": 3,
+    "firstStory": 1
+  },
+  {
+    "chapter": 2,
+    "titleHi": "वाल्मीकि रामायण",
+    "titleEn": "Valmiki Ramayana",
+    "verseCount": 2,
+    "firstStory": 4
+  },
+  {
+    "chapter": 3,
+    "titleHi": "सुन्दरकाण्ड और मानस",
+    "titleEn": "Sundarkand and the Manas",
+    "verseCount": 4,
+    "firstStory": 6
+  },
+  {
+    "chapter": 4,
+    "titleHi": "श्रीमद्भागवत",
+    "titleEn": "Shrimad Bhagavatam",
+    "verseCount": 6,
+    "firstStory": 10
+  },
+  {
+    "chapter": 5,
+    "titleHi": "देवी माहात्म्य",
+    "titleEn": "Devi Mahatmya",
+    "verseCount": 3,
+    "firstStory": 16
+  },
+  {
+    "chapter": 6,
+    "titleHi": "गरुड़पुराण",
+    "titleEn": "Garud Puran",
+    "verseCount": 2,
+    "firstStory": 19
+  },
+  {
+    "chapter": 7,
+    "titleHi": "दोहे, चालीसा और स्तोत्र",
+    "titleEn": "Dohas, Chalisas and Stotras",
+    "verseCount": 4,
+    "firstStory": 21
+  },
+  {
+    "chapter": 8,
+    "titleHi": "महाभारत, उपनिषद् और शिवपुराण",
+    "titleEn": "Mahabharata, Upanishads and Shiva Purana",
+    "verseCount": 3,
+    "firstStory": 25
+  },
+  {
+    "chapter": 9,
+    "titleHi": "गीता संवाद",
+    "titleEn": "Conversations in the Gita",
+    "verseCount": 6,
+    "firstStory": 28
+  },
+  {
+    "chapter": 10,
+    "titleHi": "अयोध्या से वन तक",
+    "titleEn": "From Ayodhya to the forest",
+    "verseCount": 6,
+    "firstStory": 34
+  },
+  {
+    "chapter": 11,
+    "titleHi": "खोज, मित्रता और वापसी",
+    "titleEn": "The search, friendship and return",
+    "verseCount": 6,
+    "firstStory": 40
+  },
+  {
+    "chapter": 12,
+    "titleHi": "सभा से शान्तिदूत तक",
+    "titleEn": "From the assembly to the peace envoy",
+    "verseCount": 6,
+    "firstStory": 46
+  },
+  {
+    "chapter": 13,
+    "titleHi": "महाभारत के धर्मसंकट",
+    "titleEn": "Dharma in the Mahabharata",
+    "verseCount": 6,
+    "firstStory": 52
+  },
+  {
+    "chapter": 14,
+    "titleHi": "ब्रज से द्वारका",
+    "titleEn": "From Braj to Dwarka",
+    "verseCount": 6,
+    "firstStory": 58
+  },
+  {
+    "chapter": 15,
+    "titleHi": "भक्तों की अपनी आवाज़",
+    "titleEn": "In the voices of devotees",
+    "verseCount": 6,
+    "firstStory": 64
+  },
+  {
+    "chapter": 16,
+    "titleHi": "शिव परिवार और शिवरात्रि",
+    "titleEn": "The Shiva family and Shivaratri",
+    "verseCount": 6,
+    "firstStory": 70
+  },
+  {
+    "chapter": 17,
+    "titleHi": "देवी माहात्म्य",
+    "titleEn": "Devi Mahatmya",
+    "verseCount": 6,
+    "firstStory": 76
+  },
+  {
+    "chapter": 18,
+    "titleHi": "उपनिषद् संवाद",
+    "titleEn": "Conversations in the Upanishads",
+    "verseCount": 6,
+    "firstStory": 82
+  },
+  {
+    "chapter": 19,
+    "titleHi": "पाठ, पर्व और घर की भक्ति",
+    "titleEn": "Worship at home and on festivals",
+    "verseCount": 6,
+    "firstStory": 88
+  }
+]

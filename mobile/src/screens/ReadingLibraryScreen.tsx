@@ -131,7 +131,6 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
     shelf('दान-पुण्य', 'Giving', <FeatureIcon name="daan-punya" size={56} />, () =>
       navigation.navigate('DaanPunya'),
     ),
-    shelf('दर्शन', 'Darshan', 'theerth', () => navigation.navigate('DarshanQuick')),
     shelf('दैनिक भक्ति', 'Daily Bhakti', <FeatureIcon name="daily-bhakti" size={56} />, () =>
       tabs.navigate('DailyBhaktiTab'),
     ),

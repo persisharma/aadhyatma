@@ -97,6 +97,7 @@ test('a first capture POSTs the device id as JSON, bearer-authed, and records it
   expect(init.headers).toEqual({
     'content-type': 'application/json',
     authorization: `Bearer ${API_KEY}`,
+    'x-vedansh-install-link': 'required',
   });
   expect(init.signal).toBeDefined();
 
@@ -209,4 +210,18 @@ test('a hung request is aborted per attempt rather than left holding a socket', 
   expect(result.status).toBe('failed');
   // Each attempt aborts on its own timeout instead of one hanging forever.
   expect(fetchMock).toHaveBeenCalledTimes(3);
+});
+
+test('a tokenless attempt retains the v1 payload and does not require an install link', async () => {
+  readPermission.mockResolvedValue({ status: 'denied', canAskAgain: false });
+  fetchMock.mockResolvedValue({ status: 400 });
+  expect((await syncPushToken()).status).toBe('rejected');
+  expect(getToken).not.toHaveBeenCalled();
+  const init = fetchMock.mock.calls[0][1];
+  expect(init.headers).not.toHaveProperty('x-vedansh-install-link');
+  expect(JSON.parse(init.body)).toEqual({
+    installId: await AsyncStorage.getItem(INSTALL_ID_KEY),
+    platform: 'ios',
+  });
+  expect(await AsyncStorage.getItem(PUSH_TOKEN_SYNC_KEY)).toBeNull();
 });

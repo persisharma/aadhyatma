@@ -43,12 +43,13 @@ jest.mock('@/panchang/usePanchang', () => ({
   ],
 }));
 
-import DaanPunyaScreen from '../DaanPunyaScreen';
+import DaanPunyaScreen, { itemCauseIcon } from '../DaanPunyaScreen';
 import DaanJourneyScreen from '../DaanJourneyScreen';
 import DaanDirectoryScreen from '../DaanDirectoryScreen';
 import DaanDirectoryDetailScreen from '../DaanDirectoryDetailScreen';
 import DaanKathaScreen from '../DaanKathaScreen';
-import { getDaanKathas, getDaanOrg, getDaanOrgs, getDaanVaarEntry } from '@/data/daan';
+import DaanLearnScreen, { clampLearnStep } from '../DaanLearnScreen';
+import { getDaanKathas, getDaanOccasionForRule, getDaanOrg, getDaanOrgs, getDaanVaarEntry } from '@/data/daan';
 
 const has = (tree: TestRenderer.ReactTestRenderer, testID: string) =>
   tree.root.findAllByProps({ testID }).length > 0;
@@ -111,7 +112,7 @@ describe('DaanPunyaScreen — the educate-first home', () => {
     await act(async () => tree.unmount());
   });
 
-  test('both standing doors live in the sticky action bar; the verse spine is a carousel', async () => {
+  test('both standing doors sit right under the today card; the verse spine is a carousel', async () => {
     const navigation = { ...mockNavigation } as never;
     const tree = await renderScreen(<DaanPunyaScreen navigation={navigation} route={{ key: 'k', name: 'DaanPunya' } as never} />);
     const bar = tree.root.findAllByProps({ testID: 'daan-home-actions' })[0];
@@ -121,9 +122,98 @@ describe('DaanPunyaScreen — the educate-first home', () => {
     const carousel = tree.root.findAllByProps({ testID: 'daan-principle-carousel' })[0];
     expect(carousel.findAllByProps({ testID: 'daan-principle-dana-sukta' }).length).toBeGreaterThan(0);
     expect(has(tree, 'daan-principle-meaning-dana-sukta')).toBe(false);
-    // The kathas are a horizontal shelf.
+    // The kathas are a two-up grid of story cards.
     const shelf = tree.root.findAllByProps({ testID: 'daan-katha-shelf' })[0];
     expect(shelf.findAllByProps({ testID: 'daan-katha-karna' }).length).toBeGreaterThan(0);
+    await act(async () => tree.unmount());
+  });
+
+  test('Option B order: painted today card, doors, vaar, three reads, seva, shastra, stories, register', async () => {
+    const navigation = { ...mockNavigation } as never;
+    const tree = await renderScreen(<DaanPunyaScreen navigation={navigation} route={{ key: 'k', name: 'DaanPunya' } as never} />);
+    const ids = tree.root.findAll((node) => typeof node.props.testID === 'string').map((node) => node.props.testID as string);
+    const first = (id: string) => ids.indexOf(id);
+    const order = [
+      'daan-today-hero',
+      'daan-home-actions',
+      'daan-vaar-line',
+      'daan-read-1',
+      'daan-seva-grid',
+      'daan-principle-carousel',
+      'daan-katha-shelf',
+      'daan-register-card',
+    ];
+    for (const id of order) expect(first(id)).toBeGreaterThanOrEqual(0);
+    for (let i = 1; i < order.length; i += 1) expect(first(order[i - 1])).toBeLessThan(first(order[i]));
+    // A festival folds into the today card — no separate occasion section.
+    const hero = tree.root.findAllByProps({ testID: 'daan-today-hero' })[0];
+    expect(hero.findAllByProps({ testID: 'daan-today-card' }).length).toBeGreaterThan(0);
+    await act(async () => tree.unmount());
+  });
+
+  test('today first: the festival daan over the painting, the causes it serves, and the vaar card', async () => {
+    const navigation = { ...mockNavigation } as never;
+    const tree = await renderScreen(<DaanPunyaScreen navigation={navigation} route={{ key: 'k', name: 'DaanPunya' } as never} />);
+    const occasion = getDaanOccasionForRule('makar-sankranti')!;
+    // The suite renders in the default reading language (Hindi).
+    const textIn = (testID: string) =>
+      tree.root
+        .findAllByProps({ testID })[0]
+        .findAll((node) => typeof node.props.children === 'string')
+        .map((node) => node.props.children as string)
+        .join('|');
+    const tagText = textIn('daan-today-items');
+    for (const item of occasion.items) expect(tagText).toContain(item.nameHi);
+    // "Today" is the device's weekday, from the verified vaar table — never hardcoded.
+    const todayRow = getDaanVaarEntry(new Date().getDay());
+    expect(textIn('daan-vaar-line')).toContain(todayRow.itemsHi);
+    // Each served cause that a verified org carries opens its own directory shelf.
+    const live = new Set(getDaanOrgs().flatMap((org) => org.causes));
+    const served = (occasion.causes ?? []).filter((id) => live.has(id));
+    expect(served.length).toBeGreaterThan(0);
+    for (const id of served) {
+      expect(has(tree, `daan-today-cause-icon-${id}`)).toBe(true);
+      await press(tree, `daan-today-cause-${id}`);
+      expect(mockNavigation.navigate).toHaveBeenLastCalledWith('DaanDirectory', { causes: [id] });
+    }
+    await press(tree, 'daan-today-journey');
+    expect(mockNavigation.navigate).toHaveBeenLastCalledWith('DaanJourney', { occasionId: occasion.id });
+    await act(async () => tree.unmount());
+  });
+
+  test('each today item wears a painted seva icon read from its name', async () => {
+    expect(itemCauseIcon('white cloth', 'anna')).toBe('vastra');
+    expect(itemCauseIcon('books', 'anna')).toBe('vidya');
+    expect(itemCauseIcon('green fodder (gau-gras)', 'anna')).toBe('gau');
+    expect(itemCauseIcon('rice', 'anna')).toBe('anna');
+    const tree = await renderScreen(<DaanPunyaScreen navigation={{ ...mockNavigation } as never} route={{ key: 'k', name: 'DaanPunya' } as never} />);
+    expect(has(tree, 'daan-today-item-icon-0')).toBe(true);
+    await act(async () => tree.unmount());
+  });
+
+  test('the three short reads open the five-step Learn guide at steps 1, 2 and 5', async () => {
+    const navigation = { ...mockNavigation } as never;
+    const tree = await renderScreen(<DaanPunyaScreen navigation={navigation} route={{ key: 'k', name: 'DaanPunya' } as never} />);
+    const expected = { 1: 1, 2: 2, 3: 5 } as const;
+    for (const n of [1, 2, 3] as const) {
+      await press(tree, `daan-read-${n}`);
+      expect(mockNavigation.navigate).toHaveBeenLastCalledWith('DaanLearn', { step: expected[n] });
+    }
+    await act(async () => tree.unmount());
+  });
+
+  test('every live cause is a painted seva tile; the register card records a daan', async () => {
+    const navigation = { ...mockNavigation } as never;
+    const tree = await renderScreen(<DaanPunyaScreen navigation={navigation} route={{ key: 'k', name: 'DaanPunya' } as never} />);
+    const live = [...new Set(getDaanOrgs().flatMap((org) => org.causes))];
+    const grid = tree.root.findAllByProps({ testID: 'daan-seva-grid' })[0];
+    for (const id of live) {
+      expect(grid.findAllByProps({ testID: `daan-seva-icon-${id}` }).length).toBeGreaterThan(0);
+    }
+    await press(tree, `daan-seva-${live[0]}`);
+    expect(mockNavigation.navigate).toHaveBeenLastCalledWith('DaanDirectory', { causes: [live[0]] });
+    await press(tree, 'daan-register-record');
+    expect(mockNavigation.navigate).toHaveBeenLastCalledWith('DaanEntry', { occasionId: 'makar-sankranti' });
     await act(async () => tree.unmount());
   });
 });
@@ -283,6 +373,8 @@ describe('दान-द्वार — the cause (प्रयोजन) axis, 
     expect(has(tree, 'daan-directory-grid')).toBe(true);
     for (const id of ['anna', 'gau', 'bal', 'vriddha', 'vidya', 'arogya', 'vastra', 'jeev', 'aapada']) {
       expect(has(tree, `daan-cause-tile-${id}`)).toBe(true);
+      // Each tile carries its painted प्रयोजन icon.
+      expect(has(tree, `daan-cause-tile-icon-${id}`)).toBe(true);
     }
     // The grid names causes, not places — no mahatva/org rows until one is opened.
     expect(has(tree, 'daan-directory-filtered')).toBe(false);
@@ -312,6 +404,21 @@ describe('दान-द्वार — the cause (प्रयोजन) axis, 
     // Filtered to गौ-सेवा: TTD's Gosamrakshana row is in, Goonj (vastra) is out.
     expect(has(tree, 'daan-org-ttd-annaprasadam')).toBe(true);
     expect(has(tree, 'daan-org-goonj')).toBe(false);
+    await act(async () => tree.unmount());
+  });
+
+  test('the cause page: every live cause as a chip, night header, vaar strip, places, record door', async () => {
+    const tree = await renderDirectory({ causes: ['gau'] });
+    expect(has(tree, 'daan-cause-hero-gau')).toBe(true);
+    // Wednesday's gau-gras puts गौ-सेवा on the vaar strip.
+    expect(has(tree, 'daan-cause-days-gau')).toBe(true);
+    for (const id of ['anna', 'vastra', 'vidya']) expect(has(tree, `daan-cause-${id}`)).toBe(true);
+    // Another chip switches the cause in place.
+    await press(tree, 'daan-cause-vastra');
+    expect(has(tree, 'daan-cause-mahatva-vastra')).toBe(true);
+    expect(has(tree, 'daan-org-goonj')).toBe(true);
+    await press(tree, 'daan-cause-record');
+    expect(mockNavigation.navigate).toHaveBeenLastCalledWith('DaanEntry', undefined);
     await act(async () => tree.unmount());
   });
 
@@ -454,5 +561,83 @@ describe('पात्र-परिचय — a place, not a profile (RULEBOOK �
     expect(openURL).toHaveBeenCalledWith(org.officialUrl);
     openURL.mockRestore();
     await act(async () => tree.unmount());
+  });
+});
+
+describe('DaanLearnScreen — the five-step guide, a door on every step', () => {
+  const renderLearn = (step?: number) =>
+    renderScreen(
+      <DaanLearnScreen
+        navigation={{ ...mockNavigation } as never}
+        route={{ key: 'k', name: 'DaanLearn', params: step ? { step } : undefined } as never}
+      />
+    );
+
+  test('opens on the requested step, and an unknown step falls back to the first', async () => {
+    expect(clampLearnStep(4)).toBe(4);
+    expect(clampLearnStep(7)).toBe(1);
+    expect(clampLearnStep(undefined)).toBe(1);
+    const tree = await renderLearn(2);
+    expect(has(tree, 'daan-learn-step-2')).toBe(true);
+    expect(has(tree, 'daan-learn-upanishad')).toBe(true);
+    expect(has(tree, 'daan-learn-gita-panel')).toBe(true);
+    await act(async () => tree.unmount());
+  });
+
+  test('no footer buttons: the five segments are the step tabs, and every step is a page', async () => {
+    const tree = await renderLearn();
+    expect(has(tree, 'daan-learn-next')).toBe(false);
+    expect(has(tree, 'daan-learn-prev')).toBe(false);
+    expect(has(tree, 'daan-learn-pager')).toBe(true);
+    for (const n of [1, 2, 3, 4, 5]) expect(has(tree, `daan-learn-page-${n}`)).toBe(true);
+    expect(has(tree, 'daan-learn-step-1')).toBe(true);
+    expect(has(tree, 'daan-learn-veda')).toBe(true);
+    for (const n of [2, 3, 4, 5, 1]) {
+      await press(tree, `daan-learn-seg-${n}`);
+      expect(has(tree, `daan-learn-step-${n}`)).toBe(true);
+    }
+    // The pages hold every step's content side by side for swiping.
+    expect(has(tree, 'daan-learn-today')).toBe(true);
+    expect(has(tree, 'daan-learn-cause-card')).toBe(true);
+    expect(has(tree, 'daan-learn-gupt')).toBe(true);
+    await act(async () => tree.unmount());
+  });
+
+  test('step 3: a served cause opens step 4 on that cause; any vaar can be picked; Sudama opens', async () => {
+    const tree = await renderLearn(3);
+    // Wednesday's gau-gras serves गौ-सेवा.
+    await press(tree, 'daan-learn-vaar-3');
+    await press(tree, 'daan-learn-serves-gau');
+    expect(has(tree, 'daan-learn-step-4')).toBe(true);
+    expect(has(tree, 'daan-learn-org-ttd-annaprasadam')).toBe(true);
+    await press(tree, 'daan-learn-open-dwaar');
+    expect(mockNavigation.navigate).toHaveBeenLastCalledWith('DaanDirectory', { causes: ['gau'] });
+    await act(async () => tree.unmount());
+    const again = await renderLearn(3);
+    await press(again, 'daan-learn-sudama');
+    expect(mockNavigation.navigate).toHaveBeenLastCalledWith('DaanKatha', { kathaId: 'sudama' });
+    await act(async () => again.unmount());
+  });
+
+  test('step 4: picking a cause shows its places', async () => {
+    const tree = await renderLearn(4);
+    await press(tree, 'daan-learn-cause-vastra');
+    expect(has(tree, 'daan-learn-org-goonj')).toBe(true);
+    await act(async () => tree.unmount());
+  });
+
+  test('the daan-dwaar door sits in the header on every step; step 5 opens the register and a new entry', async () => {
+    for (const step of [1, 2, 3, 4, 5]) {
+      const tree = await renderLearn(step);
+      await press(tree, 'daan-learn-dwaar');
+      expect(mockNavigation.navigate).toHaveBeenLastCalledWith('DaanDirectory', {});
+      if (step === 5) {
+        await press(tree, 'daan-learn-ledger');
+        expect(mockNavigation.navigate).toHaveBeenLastCalledWith('DaanLedger');
+        await press(tree, 'daan-learn-record');
+        expect(mockNavigation.navigate).toHaveBeenLastCalledWith('DaanEntry', undefined);
+      }
+      await act(async () => tree.unmount());
+    }
   });
 });

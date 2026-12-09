@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { AppState, type AppStateStatus } from 'react-native';
 import { useNotificationPreferences } from '@/contexts/NotificationPreferencesContext';
 import { useVratFollows } from '@/contexts/VratFollowContext';
 import { followedVratReminderInputs } from '@/notifications/followedVratInputs';
-import { dayOfCoveredKeys, planVratReminders } from '@/notifications/vratReminderPure';
+import { toDateKey } from '@/notifications/seed';
 import { useGitaLanguage } from '@/data/gita/language';
 import { usePanchangCalendarSystem } from '@/panchang/usePanchang';
 import { getNextOccurrences, getRuleById } from '@/panchang/vratCatalog';
@@ -19,11 +19,13 @@ import {
   cancelAllPitruPakshaReminders,
   schedulePitruPakshaReminders,
 } from '@/notifications/pitruPakshaScheduler';
+import { getReminderScope, subscribeReminderScope } from '@/notifications/observanceReminderScope';
 import { runWhenIdle } from '@/utils/runWhenIdle';
 
 /** Occurrences resolved per rule. Annual festivals need one; the second covers an
  *  adhik-month year that can place the same rule twice inside the window. */
 const OCCURRENCES_PER_RULE = 2;
+let festiveTail = Promise.resolve();
 
 function startOfLocalDay(d: Date): Date {
   return new Date(d.getFullYear(), d.getMonth(), d.getDate());
@@ -40,17 +42,16 @@ function startOfLocalDay(d: Date): Date {
  * Permission is shared with the daily-verse scheduler — we only schedule when it
  * is already granted, and never prompt from here.
  *
- * Festival dates are resolved WITHOUT a location, exactly as vrat reminders are:
- * `resolveObservancesForYear`'s locationless path is the bundled precomputed table,
- * which is cheap and available offline, and a festival's civil date shifts by at
- * most a day across Indian cities. Reading it still runs behind
- * `InteractionManager` so a cold start's first frames are never charged for it.
+ * Use the calculation city of the armed Vrat plan. An unresolved new
+ * scope supplies no dates until exact cached observances are available.
  */
 export default function FestiveReminderScheduler() {
   const { prefs, permissionStatus, isLoading } = useNotificationPreferences();
   const { lang } = useGitaLanguage();
   const { follows, reminderDefault } = useVratFollows();
   const [calendarSystem] = usePanchangCalendarSystem();
+  const snapshot = useSyncExternalStore(subscribeReminderScope, getReminderScope);
+  const scope = snapshot?.system === calendarSystem ? snapshot : null;
   const [foregroundTick, setForegroundTick] = useState(0);
   const appStateRef = useRef<AppStateStatus>(AppState.currentState);
 
@@ -69,8 +70,7 @@ export default function FestiveReminderScheduler() {
     let cancelled = false;
 
     if (!prefs.festiveRemindersEnabled || permissionStatus !== 'granted') {
-      cancelAllFestiveReminders().catch(() => undefined);
-      cancelAllPitruPakshaReminders().catch(() => undefined);
+      festiveTail = festiveTail.then(cancelAllFestiveReminders).catch(() => undefined);
       return () => {
         cancelled = true;
       };
@@ -92,7 +92,7 @@ export default function FestiveReminderScheduler() {
           entry.ruleId,
           today,
           OCCURRENCES_PER_RULE,
-          calendarSystem
+          calendarSystem, scope?.city ?? null
         ).map((o) => o.date);
         if (occurrences.length === 0) continue;
         inputs.push({
@@ -107,24 +107,11 @@ export default function FestiveReminderScheduler() {
       if (cancelled) return;
       // A followed vrat with a day-of notice already announces that festival; skip
       // the festive duplicate for the dates the vrat plan actually holds.
-      const covered = dayOfCoveredKeys(
-        planVratReminders(followedVratReminderInputs(follows, reminderDefault, today, calendarSystem), now).planned
-      );
-      scheduleFestiveReminders(inputs, now, lang, covered).catch(() => undefined);
-      // The Home chip uses this persisted, cooperative path too. A bare
-      // pitruPakshaWindow() here used to block taps for two annual scans.
-      void (async () => {
-        await hydrateSmaranSolves([], today);
-        const windows: { year: number; window: PitruPakshaWindow }[] = [];
-        for (const year of [today.getFullYear(), today.getFullYear() + 1]) {
-          if (cancelled) return;
-          const window = await ensurePakshaWindowAsync(year, () => cancelled);
-          if (window) windows.push({ year, window });
-        }
-        if (cancelled) return;
-        await persistSmaranSolves();
-        if (!cancelled) await schedulePitruPakshaReminders(windows, now, lang);
-      })().catch(() => undefined);
+      const followed = followedVratReminderInputs(follows, reminderDefault, today, calendarSystem, scope?.city ?? null);
+      const covered = new Set(followed.flatMap(v => v.nextDate && v.pref.dayOf ? [`${v.ruleId}:${toDateKey(v.nextDate)}`] : []));
+      festiveTail = festiveTail.then(async () => {
+        if (!cancelled) await scheduleFestiveReminders(inputs, now, lang, covered, scope);
+      }).catch(() => undefined);
     });
 
     return () => {
@@ -140,7 +127,36 @@ export default function FestiveReminderScheduler() {
     follows,
     reminderDefault,
     foregroundTick,
+    scope,
   ]);
+
+  useEffect(() => {
+    if (isLoading) return;
+    let cancelled = false;
+    if (!prefs.festiveRemindersEnabled || permissionStatus !== 'granted') {
+      cancelAllPitruPakshaReminders().catch(() => undefined);
+      return;
+    }
+    const task = runWhenIdle(() => {
+      const now = new Date();
+      const today = startOfLocalDay(now);
+      // The Home chip uses this persisted, cooperative path too. A bare
+      // pitruPakshaWindow() here used to block taps for two annual scans.
+      void (async () => {
+        await hydrateSmaranSolves([], today);
+        const windows: { year: number; window: PitruPakshaWindow }[] = [];
+        for (const year of [today.getFullYear(), today.getFullYear() + 1]) {
+          if (cancelled) return;
+          const window = await ensurePakshaWindowAsync(year, () => cancelled);
+          if (window) windows.push({ year, window });
+        }
+        if (cancelled) return;
+        await persistSmaranSolves();
+        if (!cancelled) await schedulePitruPakshaReminders(windows, now, lang);
+      })().catch(() => undefined);
+    });
+    return () => { cancelled = true; task.cancel(); };
+  }, [isLoading, prefs.festiveRemindersEnabled, permissionStatus, lang, calendarSystem, follows, reminderDefault, foregroundTick]);
 
   return null;
 }

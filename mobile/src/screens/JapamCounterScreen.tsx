@@ -22,7 +22,7 @@ import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
 import { backLabel } from '@/utils/a11yLabels';
 import { fontFamilies } from '@/theme/typography';
-import { contentByLang, pick, verseLinesByLang, isDevanagariLang } from '@/utils/localize';
+import { contentByLang, pick, verseLinesByLang } from '@/utils/localize';
 import { isLatinLang } from '@/utils/langType';
 import { getSourceBackground } from '@/data/backgrounds';
 import {
@@ -48,6 +48,7 @@ import { useJapamControls } from '@/utils/useJapamControls';
 import LanguageToggle from '@/components/LanguageToggle';
 import Ornament from '@/components/Ornament';
 import ShareButton from '@/components/ShareButton';
+import { getJapamAlarmSoundName } from '@assets/japam-alarm-sounds';
 import { AlarmEditorSheet } from '@/screens/JapamAlarmsScreen';
 import JapaSankalpSheet from '@/components/JapaSankalpSheet';
 import JapaSankalpRow from '@/components/JapaSankalpRow';
@@ -349,17 +350,13 @@ export default function JapamCounterScreen({ navigation, route }: Props) {
     hi: 'पहली माला आरम्भ',
     en: 'First mala on its way',
     gu: 'પહેલી માળા શરૂ',
-    kn: 'ಮೊದಲ ಮಾಲೆ ಆರಂಭ',
-    mr: 'पहिली माळ सुरू',
-    te: 'మొదటి మాల ఆరంభం',
+    kn: 'ಮೊದಲ ಮಾಲೆ ಆರಂಭ', mr: 'पहिली माळ सुरू', te: 'మొదటి మాల ఆరంభం',
   });
   const sumeruLabel = pick(lang, {
     hi: 'सुमेरु · माला पलटें',
     en: 'Sumeru · turn the mala',
     gu: 'સુમેરુ · માળા ફેરવો',
-    kn: 'ಸುಮೇರು · ಮಾಲೆ ತಿರುಗಿಸಿ',
-    mr: 'सुमेरू · माळ उलटा',
-    te: 'సుమేరు · మాలను తిప్పండి',
+    kn: 'ಸುಮೇರು · ಮಾಲೆ ತಿರುಗಿಸಿ', mr: 'सुमेरू · माळ उलटा', te: 'సుమేరు · మాలను తిప్పండి',
   });
   const infinityCompleteLabel = pick(lang, {
     hi: 'माला पूर्ण · 108 जप', en: 'Mala complete · 108 chants',
@@ -376,27 +373,21 @@ export default function JapamCounterScreen({ navigation, route }: Props) {
         hi: 'सुनें · मंत्र के साथ मनके आगे बढ़ते हैं',
         en: 'Listening · beads advance with the chant',
         gu: 'સાંભળો · મંત્ર સાથે મણકા આગળ વધે છે',
-        kn: 'ಆಲಿಸಿ · ಮಂತ್ರದೊಂದಿಗೆ ಮಣಿಗಳು ಮುಂದುವರಿಯುತ್ತವೆ',
-        mr: 'ऐका · मंत्रासोबत मणी पुढे सरकतात',
-        te: 'వినండి · మంత్రంతో పాటు పూసలు ముందుకు కదులుతాయి',
+        kn: 'ಆಲಿಸಿ · ಮಂತ್ರದೊಂದಿಗೆ ಮಣಿಗಳು ಮುಂದುವರಿಯುತ್ತವೆ', mr: 'ऐका · मंत्रासोबत मणी पुढे सरकतात', te: 'వినండి · మంత్రంతో పాటు పూసలు ముందుకు కదులుతాయి',
       })
     : sloka
       ? pick(lang, {
           hi: 'स्पर्श करें · हर श्लोक एक मनका',
           en: 'Tap · one bead per shloka',
           gu: 'સ્પર્શ કરો · દરેક શ્લોકે એક મણકો',
-          kn: 'ಸ್ಪರ್ಶಿಸಿ · ಪ್ರತಿ ಶ್ಲೋಕಕ್ಕೆ ಒಂದು ಮಣಿ',
-          mr: 'स्पर्श करा · प्रत्येक श्लोकाला एक मणी',
-          te: 'తాకండి · ప్రతి శ్లోకానికి ఒక పూస',
+          kn: 'ಸ್ಪರ್ಶಿಸಿ · ಪ್ರತಿ ಶ್ಲೋಕಕ್ಕೆ ಒಂದು ಮಣಿ', mr: 'स्पर्श करा · प्रत्येक श्लोकाला एक मणी', te: 'తాకండి · ప్రతి శ్లోకానికి ఒక పూస',
         })
     : naam
       ? pick(lang, {
           hi: 'स्पर्श करें · हर नाम एक मनका',
           en: 'Tap · one bead per name',
           gu: 'સ્પર્શ કરો · દરેક નામે એક મણકો',
-          kn: 'ಸ್ಪರ್ಶಿಸಿ · ಪ್ರತಿ ನಾಮಕ್ಕೆ ಒಂದು ಮಣಿ',
-          mr: 'स्पर्श करा · प्रत्येक नामाला एक मणी',
-          te: 'తాకండి · ప్రతి నామానికి ఒక పూస',
+          kn: 'ಸ್ಪರ್ಶಿಸಿ · ಪ್ರತಿ ನಾಮಕ್ಕೆ ಒಂದು ಮಣಿ', mr: 'स्पर्श करा · प्रत्येक नामाला एक मणी', te: 'తాకండి · ప్రతి నామానికి ఒక పూస',
         })
       : pick(lang, { hi: 'जप के लिए स्पर्श करें', en: 'Tap to chant', gu: 'જપ માટે સ્પર્શ કરો', kn: 'ಜಪಕ್ಕಾಗಿ ಸ್ಪರ್ಶಿಸಿ', mr: 'जपासाठी स्पर्श करा', te: 'జపానికి తాకండి' });
   const resetBeadsLabel = pick(lang, { hi: 'बीज पुनः ०', en: 'Reset Beads', gu: 'મણકા ફરી ૦', kn: 'ಮಣಿ ಮರು ೦', mr: 'मणी पुन्हा ०', te: 'పూసలు మళ్లీ ౦' });
@@ -449,9 +440,7 @@ export default function JapamCounterScreen({ navigation, route }: Props) {
     hi: 'बाहर निकलने के लिए देर तक दबाएँ',
     en: 'Press and hold to exit full screen',
     gu: 'બહાર નીકળવા લાંબું દબાવો',
-    kn: 'ಹೊರಬರಲು ಒತ್ತಿ ಹಿಡಿಯಿರಿ',
-    mr: 'बाहेर पडण्यासाठी दाबून धरा',
-    te: 'బయటకు రావడానికి నొక్కి పట్టుకోండి',
+    kn: 'ಹೊರಬರಲು ಒತ್ತಿ ಹಿಡಿಯಿರಿ', mr: 'बाहेर पडण्यासाठी दाबून धरा', te: 'బయటకు రావడానికి నొక్కి పట్టుకోండి',
   });
 
 
@@ -505,26 +494,28 @@ export default function JapamCounterScreen({ navigation, route }: Props) {
 
           <View style={styles.topRightCluster}>
             <LanguageToggle compact />
-            <Pressable
-              onPress={() => setAlarmEditorOpen(true)}
-              accessibilityRole="button"
-              accessibilityLabel={
-                isDevanagariLang(lang)
-                  ? 'इस मंत्र के लिए स्मरण बनाएँ'
-                  : 'Set an alarm for this mantra'
-              }
-              hitSlop={8}
-              style={({ pressed }) => [
-                styles.alarmBtn,
-                {
-                  backgroundColor: colors.parchmentSoft,
-                  borderColor: colors.divider,
-                },
-                pressed && { opacity: 0.7 },
-              ]}
-            >
-              <Text style={[styles.alarmGlyph, { color: colors.saffronDeep }]}>⏰</Text>
-            </Pressable>
+            {getJapamAlarmSoundName(mantra.id) != null && (
+              <Pressable
+                onPress={() => setAlarmEditorOpen(true)}
+                accessibilityRole="button"
+                accessibilityLabel={pick(lang, {
+                  hi: 'इस मंत्र के लिए स्मरण बनाएँ', en: 'Set an alarm for this mantra',
+                  gu: 'આ મંત્ર માટે અલાર્મ સેટ કરો', kn: 'ಈ ಮಂತ್ರಕ್ಕೆ ಅಲಾರಂ ಹೊಂದಿಸಿ',
+                  mr: 'या मंत्रासाठी अलार्म लावा', te: 'ఈ మంత్రానికి అలారం సెట్ చేయండి',
+                })}
+                hitSlop={8}
+                style={({ pressed }) => [
+                  styles.alarmBtn,
+                  {
+                    backgroundColor: colors.parchmentSoft,
+                    borderColor: colors.divider,
+                  },
+                  pressed && { opacity: 0.7 },
+                ]}
+              >
+                <Text style={[styles.alarmGlyph, { color: colors.saffronDeep }]}>⏰</Text>
+              </Pressable>
+            )}
             <ShareButton
               busy={shareBusy}
               onPress={() => {
@@ -551,7 +542,7 @@ export default function JapamCounterScreen({ navigation, route }: Props) {
         <View style={styles.styleChoices} accessibilityRole="radiogroup">
           {(['mala', 'infinity'] as const).map((value: JapamStyle) => {
             const label = value === 'mala'
-              ? pick(lang, { hi: 'माला', en: 'Mala', gu: 'માળા', kn: 'ಮಾಲೆ', mr: 'माळ', te: 'మాల' })
+              ? pick(lang, { hi: 'माला', en: 'Mala', gu: 'માળા', kn: 'ಮಾಲೆ', mr: 'माळा', te: 'మాల' })
               : pick(lang, { hi: 'अनंत ∞', en: 'Infinity ∞', gu: 'અનંત ∞', kn: 'ಅನಂತ ∞', mr: 'अनंत ∞', te: 'అనంతం ∞' });
             const selected = japaStyle === value;
             return (
@@ -663,6 +654,8 @@ export default function JapamCounterScreen({ navigation, route }: Props) {
           ref={fullEnterRef}
           testID="japam-fullscreen"
           onPress={enterFullScreen}
+          disabled={!styleReady}
+          accessibilityState={{ disabled: !styleReady }}
           accessibilityRole="button"
           accessibilityLabel="Full screen"
           style={({ pressed }) => [styles.fullEnter, pressed && { opacity: 0.3 }]}
@@ -842,9 +835,7 @@ export default function JapamCounterScreen({ navigation, route }: Props) {
                     hi: 'चालू आवृत्ति की गिनती शून्य हो जायेगी। पूर्ण आवृत्तियाँ सुरक्षित रहेंगी।',
                     en: 'The current bead count will reset to 0. Completed rounds are kept.',
                     gu: 'ચાલુ આવૃત્તિની ગણતરી શૂન્ય થઈ જશે. પૂર્ણ આવૃત્તિઓ સચવાશે.',
-                    kn: 'ಪ್ರಸ್ತುತ ಮಣಿ ಎಣಿಕೆ ೦ ಗೆ ಮರುಹೊಂದಿಸಲಾಗುತ್ತದೆ. ಪೂರ್ಣ ಆವೃತ್ತಿಗಳು ಉಳಿಯುತ್ತವೆ.',
-                    mr: 'चालू आवृत्तीची मोजणी शून्य होईल. पूर्ण आवृत्त्या सुरक्षित राहतील.',
-                    te: 'ప్రస్తుత పూసల లెక్క సున్నా అవుతుంది. పూర్తయిన ఆవృత్తులు భద్రంగా ఉంటాయి.',
+                    kn: 'ಪ್ರಸ್ತುತ ಮಣಿ ಎಣಿಕೆ ೦ ಗೆ ಮರುಹೊಂದಿಸಲಾಗುತ್ತದೆ. ಪೂರ್ಣ ಆವೃತ್ತಿಗಳು ಉಳಿಯುತ್ತವೆ.', mr: 'चालू आवृत्तीची मोजणी शून्य होईल. पूर्ण आवृत्त्या सुरक्षित राहतील.', te: 'ప్రస్తుత పూసల లెక్క సున్నా అవుతుంది. పూర్తయిన ఆవృత్తులు భద్రంగా ఉంటాయి.',
                   })}
                 </Text>
               </Pressable>
@@ -885,9 +876,7 @@ export default function JapamCounterScreen({ navigation, route }: Props) {
                     hi: 'बीज तथा सभी आवृत्तियाँ मिट जायेंगी। यह क्रिया पूर्ववत् नहीं की जा सकती।',
                     en: 'Beads and all rounds will be erased. This cannot be undone.',
                     gu: 'મણકા તથા બધી આવૃત્તિઓ ભૂંસાઈ જશે. આ ક્રિયા પાછી લઈ શકાતી નથી.',
-                    kn: 'ಮಣಿ ಮತ್ತು ಎಲ್ಲಾ ಆವೃತ್ತಿಗಳು ಅಳಿಸಲ್ಪಡುತ್ತವೆ. ಇದನ್ನು ರದ್ದುಗೊಳಿಸಲಾಗದು.',
-                    mr: 'मणी आणि सर्व आवृत्त्या पुसल्या जातील. ही क्रिया पूर्ववत करता येणार नाही.',
-                    te: 'పూసలు, అన్ని ఆవృత్తులు తొలగిపోతాయి. దీన్ని రద్దు చేయలేరు.',
+                    kn: 'ಮಣಿ ಮತ್ತು ಎಲ್ಲಾ ಆವೃತ್ತಿಗಳು ಅಳಿಸಲ್ಪಡುತ್ತವೆ. ಇದನ್ನು ರದ್ದುಗೊಳಿಸಲಾಗದು.', mr: 'मणी आणि सर्व आवृत्त्या पुसल्या जातील. ही क्रिया पूर्ववत करता येणार नाही.', te: 'పూసలు, అన్ని ఆవృత్తులు తొలగిపోతాయి. దీన్ని రద్దు చేయలేరు.',
                   })}
                 </Text>
               </Pressable>
@@ -914,6 +903,10 @@ export default function JapamCounterScreen({ navigation, route }: Props) {
         </Pressable>
       </Modal>
 
+      {/* A running Anant loop holds the screen awake; pausing, leaving the screen,
+          switching style/mantra or completing a vow all stop the loop and release it. */}
+      {infinityRunning ? <KeepAwakeWhileMounted tag="japam-auto-chant" /> : null}
+
       {/* Full screen: the view only, no controls. Taps count (Mala) or start/pause
           (Infinity) as usual; the faint corner icon, a long press or Back exits. */}
       <Modal
@@ -926,7 +919,7 @@ export default function JapamCounterScreen({ navigation, route }: Props) {
       >
         {fullScreen ? (
           <View testID="japam-fullscreen-view" style={[StyleSheet.absoluteFill, { backgroundColor: colors.parchment }]}>
-            <KeepAwakeWhileMounted />
+            <KeepAwakeWhileMounted tag="japam-full-screen" />
             <StatusBar hidden animated />
             <BackgroundLayer source={getSourceBackground(sloka?.sourceId ?? mantra.id)} />
             <Pressable
@@ -1035,9 +1028,13 @@ export default function JapamCounterScreen({ navigation, route }: Props) {
 
 const NO_INSETS = { top: 0, bottom: 0, left: 0, right: 0 };
 
-/** Keeps the phone awake only while full screen is shown. */
-function KeepAwakeWhileMounted() {
-  useKeepAwake('japam-full-screen');
+/**
+ * Keeps the phone awake only while mounted: full screen, and a running Anant
+ * loop (nobody touches the screen for minutes, and a lock suspends the loop).
+ * One tag per reason, so releasing one never releases the other.
+ */
+function KeepAwakeWhileMounted({ tag }: { tag: string }) {
+  useKeepAwake(tag);
   return null;
 }
 

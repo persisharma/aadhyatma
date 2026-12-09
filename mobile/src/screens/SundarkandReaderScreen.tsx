@@ -4,7 +4,6 @@ import {
   NativeScrollEvent,
   NativeSyntheticEvent,
   StyleSheet,
-  Text,
   View,
   useWindowDimensions,
   type ViewToken,
@@ -22,10 +21,13 @@ import {
 } from '@/data/sundarkand';
 import { useGitaLanguage } from '@/data/gita/language';
 import ReaderHeader from '@/components/ReaderHeader';
+import ReaderPageCounter from '@/components/ReaderPageCounter';
+import { useReaderJump } from './_useReaderJump';
 import { contentByLang } from '@/utils/localize';
 import { useBookmarks } from '@/contexts/BookmarksContext';
 import { useReadingProgress } from '@/contexts/ReadingProgressContext';
 import { useReadDwell } from './_useReadDwell';
+import { useReadingComplete } from './_useReadingComplete';
 import BookmarkButton from '@/components/BookmarkButton';
 import ShareButton from '@/components/ShareButton';
 import JumpToStartButton from '@/components/JumpToStartButton';
@@ -67,10 +69,10 @@ type Props = NativeStackScreenProps<RootStackParamList, 'SundarkandReader'>;
 const DOT_COUNT = 5;
 
 export default function SundarkandReaderScreen({ navigation, route }: Props) {
-  const { colors, typography } = useTheme();
+  const { colors } = useTheme();
   const { lang } = useGitaLanguage();
   const { addBookmark, removeBookmark, isBookmarked, bookmarks } = useBookmarks();
-  const { setProgress } = useReadingProgress();
+  const { setProgress } = useReadingProgress(route.params?.initialIndex ?? 0, route.params?.openedBeforeHydration);
   const { share, busy: shareBusy } = useShare();
   const { width } = useWindowDimensions();
 
@@ -129,6 +131,8 @@ export default function SundarkandReaderScreen({ navigation, route }: Props) {
     listRef,
   });
 
+  const jump = useReaderJump({ listRef, offset, setCurrentIndex, readAloud, autoSlide });
+
   useEffect(() => {
     if (chapter == null) return;
     setProgress({
@@ -139,6 +143,7 @@ export default function SundarkandReaderScreen({ navigation, route }: Props) {
     });
   }, [chapter, currentIndex, setProgress]);
   useReadDwell('sundarkand', chapter?.chapter, chapter ? currentIndex : -1);
+  useReadingComplete(chapter ? currentIndex : -1, verseCount, initialIndex);
 
   const viewabilityConfig = useRef({ itemVisiblePercentThreshold: 60 }).current;
 
@@ -230,25 +235,17 @@ export default function SundarkandReaderScreen({ navigation, route }: Props) {
           onBack={() => navigation.goBack()}
           backAccessibilityLabel="Back to chapters"
           right={
-            <Text
-              style={[
-                styles.counter,
-                {
-                  color: colors.inkMuted,
-                  fontFamily: typography.pageCounter.fontFamily,
-                  fontSize: typography.pageCounter.fontSize,
-                  fontStyle: 'italic',
-                },
-              ]}
-            >
-              {currentIndex + 1} / {verseCount}
-            </Text>
+            <ReaderPageCounter current={currentIndex + 1} total={verseCount} {...jump} />
           }
         />
 
         <ReadingProgressBar current={currentIndex + 1} total={verseCount} />
 
         <View style={[styles.toggleRow, { flexDirection: 'row', justifyContent: 'center', gap: 18 }]}>
+          {/* स्वतः pinned top-left, inline — the app-wide auto-slide placement. */}
+          <View style={styles.autoSlideSlot}>
+            <AutoSlideButton control={autoSlide} floating={false} />
+          </View>
           <LanguageToggle />
           <AddToRoutineButton sourceId="sundarkand" chapter={chapter.chapter} />
           {/* Pinned right so the toggle group stays centred (design.md §56.2). */}
@@ -353,8 +350,6 @@ export default function SundarkandReaderScreen({ navigation, route }: Props) {
             onScrollToIndexFailed={() => undefined}
             style={styles.list}
           />
-          <AutoSlideButton control={autoSlide} />
-
           {currentIndex > 0 && <JumpToStartButton onPress={goToStart} lang={lang} />}
           <View style={styles.dotsOverlay}>
             <View style={styles.dots}>
@@ -383,11 +378,6 @@ const styles = StyleSheet.create({
   safe: {
     flex: 1,
   },
-  counter: {
-    includeFontPadding: false,
-    minWidth: 56,
-    textAlign: 'right',
-  },
   toggleRow: {
     paddingVertical: 6,
     paddingBottom: 12,
@@ -400,6 +390,7 @@ const styles = StyleSheet.create({
     bottom: 12,
     justifyContent: 'center',
   },
+  autoSlideSlot: { position: 'absolute', left: 16, top: 6, bottom: 12, justifyContent: 'center' },
   listContainer: {
     flex: 1,
   },

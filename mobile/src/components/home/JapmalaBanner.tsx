@@ -4,20 +4,23 @@ import Svg, { Defs, LinearGradient as SvgGradient, Path, Stop, Text as SvgText }
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useTilePress } from '@/contexts/TilePressContext';
 import { useJapamCounter } from '@/contexts/JapamCounterContext';
-import { useReadingProgress } from '@/contexts/ReadingProgressContext';
 import { useGitaLanguage, type Lang } from '@/data/gita/language';
 import { findJapamMantra, JAPAM_BEADS_PER_ROUND } from '@/data/japam';
 import { getPracticeHymn } from '@/data/practiceHymn';
 import { library } from '@/data/texts';
 import { navigateReadingLink, navigateToEntryStart, navigateToProgress } from '@/navigation/entryRoutes';
+import { useReadingProgress } from '@/contexts/ReadingProgressContext';
 import type { HomeStackParamList } from '@/navigation/types';
 import { contentByLang, pick } from '@/utils/localize';
+import AppIcon from '@/components/AppIcon';
 import { titleFontByLang } from '@/utils/langType';
 
 const curve =
   'M86 32 C66 12 54 4 36 5 C-4 6 -4 58 36 59 C55 60 70 48 86 32 C105 13 120 4 137 5 C177 6 177 58 137 59 C117 60 104 49 86 32 Z';
 // Native SVG dash distances use viewBox units, even when rendered at phone size.
 const loopLength = 416.63;
+// ananta-jap.jpg is 1102 × 292.
+export const JAPMALA_ART_RATIO = 1102 / 292;
 const numerals: Record<Lang, string> = { hi: 'hi-IN-u-nu-deva', gu: 'gu-IN-u-nu-gujr', kn: 'kn-IN-u-nu-knda', en: 'en-IN', mr: 'mr-IN-u-nu-deva', te: 'te-IN-u-nu-telu' };
 
 export default function JapmalaBanner({
@@ -28,7 +31,7 @@ export default function JapmalaBanner({
   const { lang } = useGitaLanguage();
   const press = useTilePress();
   const { fontScale } = useWindowDimensions();
-  const { entries, recitations, getEntry, increment, countRecitation, isLoading } = useJapamCounter();
+  const { entries, recitations, getEntry } = useJapamCounter();
   const { getProgress } = useReadingProgress();
   const fmt = React.useMemo(() => new Intl.NumberFormat(numerals[lang]), [lang]);
   const mantraId = React.useMemo(
@@ -55,87 +58,77 @@ export default function JapmalaBanner({
     : mantraId === 'sita-ram-naam'
       ? contentByLang(lang, 'सीता राम', 'Sita Ram')
       : contentByLang(lang, mantra.nameHi, mantra.nameEn);
-  const label = pick(lang, {
-    hi: 'जपमाला | अनंत जप',
-    en: 'Japmala | Anant jap',
-    gu: 'જપમાળા | અનંત જપ',
-    kn: 'ಜಪಮಾಲೆ | ಅನಂತ ಜಪ',
-    mr: 'जपमाळ | अनंत जप',
-    te: 'జపమాల | అనంత జపం',
-  });
+  // The banner's job is to lead to the Japmala section, so its name is the title.
+  const label = pick(lang, { hi: 'जपमाला', en: 'Japmala', gu: 'જપમાળા', kn: 'ಜಪಮಾಲೆ', mr: 'जपमाळ', te: 'జపమాల' });
   const fontFamily = titleFontByLang(lang);
   const stat = hymn
     ? contentByLang(lang, 'पाठ', 'recitations')
     : fmt.format(beads.rounds) + ' ' + contentByLang(lang, 'माला', beads.rounds === 1 ? 'mala' : 'malas');
-  const countHint = hymn
-    ? pick(lang, { hi: 'एक पाठ गिनें', en: 'Count one recitation', gu: 'એક પાઠ ગણો', kn: 'ಒಂದು ಪಠಣ ಎಣಿಸಿ', mr: 'एक पाठ मोजा', te: 'ఒక పఠనం లెక్కించండి' })
-    : pick(lang, { hi: 'एक मनका गिनें', en: 'Count one bead', gu: 'એક મણકો ગણો', kn: 'ಒಂದು ಮಣಿ ಎಣಿಸಿ', mr: 'एक मणी मोजा', te: 'ఒక పూస లెక్కించండి' });
-  const addCount = () => {
-    if (isLoading) return;
-    if (hymn) countRecitation(hymn.id);
-    else increment(mantraId);
-  };
-  const open = () => {
-    if (!hymn) {
-      navigation.navigate('JapamCounter', { mantraId });
+  // The banner shows the last practice and its count, but nothing is counted on
+  // Home. The banner body is one door into the Japmala section (owner's
+  // direction, 19 Nov 2026): choosing and counting happen in the section itself.
+  const openSection = () =>
+    navigation.navigate('CategoryList', { categoryId: hymn ? 'stotram' : 'japam', practice: true });
+  // The round chevron is a resume shortcut (owner's direction, 8 Dec 2026): it
+  // reopens the last visited jap — the JapamCounter for a mantra, or the stotram
+  // reader for a hymn — exactly what the banner previews. The section list is
+  // pushed underneath first, so Back from the resumed jap lands on the Japmala
+  // listing (then Back again to Home) rather than jumping straight to Home.
+  const openLast = () => {
+    openSection();
+    if (hymn) {
+      if (navigateReadingLink(navigation, hymn.id)) return;
+      // Resume where the user left off, not verse 0 — otherwise opening the hymn
+      // and auto-saving would overwrite their saved position (same resume rule as
+      // the section's own listing cards).
+      const progress = getProgress(hymn.id);
+      if (progress) {
+        navigateToProgress(navigation, progress);
+        return;
+      }
+      const entry = library.find((e) => e.id === hymn.id);
+      if (entry) navigateToEntryStart(navigation, entry);
       return;
     }
-    if (navigateReadingLink(navigation, hymn.id)) return;
-    const saved = getProgress(hymn.id);
-    if (saved && navigateToProgress(navigation, saved)) return;
-    const entry = library.find((item) => item.id === hymn.id);
-    if (entry) navigateToEntryStart(navigation, entry);
+    navigation.navigate('JapamCounter', { mantraId });
   };
-  const openLabel = hymn
-    ? pick(lang, { hi: 'पाठ खोलें', en: 'Open reading', gu: 'પાઠ ખોલો', kn: 'ಪಾಠ ತೆರೆಯಿರಿ', mr: 'पाठ उघडा', te: 'పఠనం తెరవండి' })
-    : pick(lang, { hi: 'जप खोलें', en: 'Open practice', gu: 'જપ ખોલો', kn: 'ಜಪ ತೆರೆಯಿರಿ', mr: 'जप उघडा', te: 'జపం తెరవండి' });
   return (
     <View testID="home-japa-banner" style={styles.banner}>
-      <Image
-        source={require('../../../assets/home-readings/ananta-jap.jpg')}
-        resizeMode="stretch"
-        style={styles.artwork}
-        accessible={false}
-        accessibilityIgnoresInvertColors
-      />
-      <View style={styles.info}>
-        <Pressable
-          accessibilityRole="button"
-          testID="home-japa-choose"
-          accessibilityLabel={pick(lang, {
-            hi: 'मंत्र और स्तोत्र चुनें',
-            en: 'Choose a mantra or stotram',
-            gu: 'મંત્ર અથવા સ્તોત્ર પસંદ કરો',
-            kn: 'ಮಂತ್ರ ಅಥವಾ ಸ್ತೋತ್ರ ಆಯ್ಕೆಮಾಡಿ',
-            mr: 'मंत्र किंवा स्तोत्र निवडा',
-            te: 'మంత్రం లేదా స్తోత్రం ఎంచుకోండి',
-          })}
-          style={styles.control}
-          onPress={() =>
-            navigation.navigate('CategoryList', { categoryId: hymn ? 'stotram' : 'japam', practice: true })
-          }
-        >
-          <Text style={{ fontFamily, fontSize: 11, color: '#873c15' }}>{label}</Text>
-          <Text style={{ fontFamily, fontSize: 21, color: '#782b1a' }}>{title} ⌄</Text>
-        </Pressable>
-        <Pressable
-          testID="home-japa-count"
-          accessibilityRole="button"
-          disabled={isLoading}
-          accessibilityLabel={countHint}
-          accessibilityValue={{ text: fmt.format(count) + ' ' + stat }}
-          style={styles.count}
-          onPressIn={() => press.beginTilePress(addCount)}
-          onPressOut={press.finishTilePress}
-          onPress={() => press.activateTile(addCount)}
-        >
-          {!hymn && fontScale <= 1.2 ? (
-            <View pointerEvents="none" accessible={false}>
+      {/* The painting keeps its own proportions: its frame is as tall as the banner,
+          as wide as that height needs (never narrower than the banner) and pinned to
+          the left, so a taller banner crops the sky on the right instead of
+          stretching Hanuman ji. */}
+      <View testID="home-japa-art" pointerEvents="none" style={styles.artFrame}>
+        <Image
+          source={require('../../../assets/home-readings/ananta-jap.jpg')}
+          resizeMode="cover"
+          style={styles.artwork}
+          accessible={false}
+          accessibilityIgnoresInvertColors
+        />
+      </View>
+      <Pressable
+        testID="home-japa-choose"
+        accessibilityRole="button"
+        accessibilityLabel={
+          pick(lang, { hi: 'जपमाला खोलें', en: 'Open Japmala', gu: 'જપમાળા ખોલો', kn: 'ಜಪಮಾಲೆ ತೆರೆಯಿರಿ', mr: 'जपमाळ उघडा', te: 'జపమాల తెరవండి' }) + ' · ' + title
+        }
+        accessibilityValue={{ text: fmt.format(count) + ' ' + stat }}
+        style={({ pressed }) => [styles.door, pressed && styles.pressed]}
+        onPressIn={() => press.beginTilePress(openSection)}
+        onPressOut={press.finishTilePress}
+        onPress={() => press.activateTile(openSection)}
+      >
+        <View style={styles.info}>
+          <Text style={{ fontFamily, fontSize: 21, lineHeight: 35, color: '#782b1a' }}>{label}</Text>
+          <Text style={{ fontFamily, fontSize: 14, lineHeight: 24, color: '#873c15' }}>{title}</Text>
+          <View style={styles.count}>
+            {!hymn && fontScale <= 1.2 ? (
               <Svg width={92} height={34} viewBox="-3 -2 179 68" accessible={false}>
                 <Defs>
                   <SvgGradient id="japGold" x1="0%" y1="0%" x2="70%" y2="100%">
                     <Stop offset="0" stopColor="#af4a16" />
-                    <Stop offset=".4" stopColor="#ffc550" />
+                    <Stop offset="0.4" stopColor="#ffc550" />
                     <Stop offset="1" stopColor="#aa4619" />
                   </SvgGradient>
                 </Defs>
@@ -174,24 +167,39 @@ export default function JapmalaBanner({
                   </SvgText>
                 ))}
               </Svg>
-            </View>
-          ) : (
-            <Text style={{ fontFamily, color: '#762b12' }}>
-              {fmt.format(count)}
-              {hymn ? '' : ' / ' + fmt.format(108)}
-            </Text>
-          )}
-          <Text style={{ fontFamily, fontSize: 12, color: '#694324' }}>{stat}</Text>
-        </Pressable>
-      </View>
+            ) : (
+              <Text style={{ fontFamily, color: '#762b12' }}>
+                {fmt.format(count)}
+                {hymn ? '' : ' / ' + fmt.format(108)}
+              </Text>
+            )}
+            <Text style={{ fontFamily, fontSize: 12, color: '#694324' }}>{stat}</Text>
+          </View>
+        </View>
+      </Pressable>
+      {/* The round chevron is its own button: it resumes the last visited jap,
+          while the banner body opens the section list. */}
       <Pressable
-        onPress={open}
+        testID="home-japa-resume"
         accessibilityRole="button"
-        testID="home-japa-start"
-        accessibilityLabel={openLabel + ' · ' + title}
-        style={styles.play}
+        accessibilityLabel={
+          pick(lang, {
+            hi: 'अंतिम जप जारी रखें',
+            en: 'Resume last jap',
+            gu: 'છેલ્લો જપ ચાલુ રાખો',
+            kn: 'ಕೊನೆಯ ಜಪ ಮುಂದುವರಿಸಿ',
+            mr: 'शेवटचा जप पुढे सुरू ठेवा',
+            te: 'చివరి జపం కొనసాగించండి',
+          }) +
+          ' · ' +
+          title
+        }
+        style={({ pressed }) => [styles.open, pressed && styles.pressed]}
+        onPressIn={() => press.beginTilePress(openLast)}
+        onPressOut={press.finishTilePress}
+        onPress={() => press.activateTile(openLast)}
       >
-        <Text style={{ color: '#fff5d9', fontSize: 19 }}>▶</Text>
+        <AppIcon name="next" size={22} color="#fff5d9" />
       </Pressable>
     </View>
   );
@@ -209,11 +217,13 @@ const styles = StyleSheet.create({
     marginTop: 14,
   },
   // Keep foreground spacing off the frame so the image fills its entire inner bounds.
+  artFrame: { position: 'absolute', left: 0, top: 0, bottom: 0, aspectRatio: JAPMALA_ART_RATIO, minWidth: '100%' },
   artwork: { ...StyleSheet.absoluteFillObject, width: '100%', height: '100%' },
-  info: { marginLeft: '28%', flex: 1, minWidth: 0, paddingLeft: 3, paddingVertical: 4 },
-  control: { minHeight: 44, justifyContent: 'center' },
-  count: { minHeight: 44, flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 5 },
-  play: {
+  door: { flex: 1, minHeight: 98, flexDirection: 'row', alignItems: 'center' },
+  info: { marginLeft: '28%', flex: 1, minWidth: 0, paddingLeft: 3, paddingVertical: 2, justifyContent: 'center' },
+  count: { minHeight: 36, flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 5 },
+  pressed: { opacity: 0.8 },
+  open: {
     width: 44,
     height: 44,
     marginRight: 12,

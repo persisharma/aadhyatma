@@ -1,8 +1,11 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { BookmarksProvider } from '@/contexts/BookmarksContext';
 import React, * as mockReact from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
 import { Text, View as mockView } from 'react-native';
 import { DevotionalHero, DevotionalFooter, DevotionalVerseBody } from '@/components/DevotionalFrame';
 import { devotionalArtForVerse } from '@/data/devotionalShareArt';
+import { meaningByLang } from '@/utils/localize';
 import { findVerse } from '@/data/versePool';
 
 jest.mock('expo-haptics', () => ({
@@ -57,9 +60,11 @@ const { GitaLanguageProvider } = jest.requireActual<typeof import('@/data/gita/l
 const { ShareProvider } = jest.requireActual<typeof import('@/utils/shareVerse')>(
   '@/utils/shareVerse'
 );
-const DailyBhaktiScreen = jest.requireActual<typeof import('../DailyBhaktiScreen')>(
+const { default: DailyBhaktiScreen, dailySourceTarget } = jest.requireActual<typeof import('../DailyBhaktiScreen')>(
   '../DailyBhaktiScreen'
-).default;
+);
+
+const gitaOpeningMeaningHi = 'धृतराष्ट्र बोले - हे संजय! धर्मभूमि कुरुक्षेत्र में युद्ध की इच्छा से इकट्ठे हुए मेरे और पाण्डु के पुत्रों ने भी क्या किया?';
 
 test('Bhakti uses the same deity artwork, framed meaning and footer as export', () => {
   let tree: TestRenderer.ReactTestRenderer;
@@ -68,7 +73,7 @@ test('Bhakti uses the same deity artwork, framed meaning and footer as export', 
   const art = devotionalArtForVerse(verse);
   expect(tree!.root.findByType(DevotionalHero).props.art).toBe(art);
   expect(tree!.root.findByType(DevotionalFooter).props.art).toBe(art);
-  expect(tree!.root.findByType(DevotionalVerseBody).props.meaning).toBe(verse.meaningHi);
+  expect(tree!.root.findByType(DevotionalVerseBody).props.meaning).toBe(gitaOpeningMeaningHi);
   expect(tree!.root.findByType(DevotionalVerseBody).props.verse).toBe(verse.textHi.map(l => l.replace(/।।1\.1।।$/, '।।')).join('\n'));
   expect(tree!.root.findByType(DevotionalVerseBody).props.verseRows).toEqual(verse.textHi.map(l => l.trim().replace(/।।1\.1।।$/, '।।')));
   expect(tree!.root.findByType(DevotionalVerseBody).props.verseStyle).toMatchObject({ fontSize: 23, lineHeight: 36 });
@@ -82,6 +87,16 @@ test('Bhakti uses the same deity artwork, framed meaning and footer as export', 
   expect(flat.some(t => t.includes('नित्य साधना') || t.includes('साधना पूर्ण'))).toBe(false);
   expect(tree!.root.findAll(n => typeof n.props.accessibilityLabel === 'string'
     && /साधना/.test(n.props.accessibilityLabel)).length).toBe(0);
+  act(() => tree!.unmount());
+});
+
+test.each(['en', 'gu', 'kn'] as const)('renders the clean Gita meaning in %s', (lang) => {
+  let tree: TestRenderer.ReactTestRenderer;
+  act(() => {
+    tree = TestRenderer.create(<GitaLanguageProvider initialLang={lang}><ShareProvider><DailyBhaktiScreen /></ShareProvider></GitaLanguageProvider>);
+  });
+  const english = findVerse('bhagavad-gita', 0, 1)!.meaningEn;
+  expect(tree!.root.findByType(DevotionalVerseBody).props.meaning).toBe(meaningByLang(lang, gitaOpeningMeaningHi, english));
   act(() => tree!.unmount());
 });
 
@@ -136,13 +151,48 @@ test('the real Bhakti share button opens illustrated with both card styles and c
 
 test.each(['hi', 'en', 'gu', 'kn'] as const)('BG 2.47 has separate rows and one reference in %s', lang => {
   mockDailyParams = { sourceId: 'bhagavad-gita', chapter: 2, verseIndex: 46 };
+  const open = jest.fn();
   let tree: TestRenderer.ReactTestRenderer;
-  act(() => { tree = TestRenderer.create(<GitaLanguageProvider initialLang={lang}><ShareProvider><DailyBhaktiScreen /></ShareProvider></GitaLanguageProvider>); });
+  act(() => { tree = TestRenderer.create(<GitaLanguageProvider initialLang={lang}><ShareProvider><DailyBhaktiScreen onOpenSource={open} /></ShareProvider></GitaLanguageProvider>); });
   const body = tree!.root.findByProps({ testID: 'devotional-share-verse' }).props.children as string;
   const source = tree!.root.findByProps({ testID: 'devotional-share-source' }).props.children as string;
+  const link = tree!.root.findByProps({ testID: 'daily-bhakti-source-link' });
+  expect(link.props.accessibilityRole).toBe('link');
+  expect(source).toBe(link.props.accessibilityLabel + '\u00a0›');
+  act(() => link.props.onPress());
+  expect(open).toHaveBeenCalledWith({ screen: 'GitaReader', params: { chapter: 2, initialIndex: 46 } });
   expect(body.split('\n')).toHaveLength(2);
   expect(body).not.toContain('2.47');
   expect(source.match(/2\.47/g)).toHaveLength(1);
   expect(tree!.root.findByProps({ testID: 'devotional-share-verse' }).props.numberOfLines).toBeUndefined();
   act(() => tree!.unmount());
+});
+
+test('citation routes use exact chapterless and sparse identities and fail closed', () => {
+  expect(dailySourceTarget({ sourceId: 'lingashtakam', verseIndex: 3 })).toEqual({
+    screen: 'AshtakamReader', params: { ashtakamId: 'lingashtakam', initialIndex: 3 },
+  });
+  expect(dailySourceTarget({ sourceId: 'srimad-bhagavatam', chapter: 4, verseIndex: 1 })).toEqual({
+    screen: 'BhagavatamReader', params: { chapter: 4, initialIndex: 1 },
+  });
+  expect(dailySourceTarget({ sourceId: 'unknown', verseIndex: 0 })).toBeNull();
+  expect(dailySourceTarget({ sourceId: 'bhagavad-gita', verseIndex: 46 })).toBeNull();
+  expect(dailySourceTarget({ sourceId: 'lingashtakam', verseIndex: 90 })).toBeNull();
+});
+
+test.each(['{}', '[]'])('Daily Bhakti heart uses the validated bookmark store (%s)', async raw => {
+  const key = '@vedansh/bookmarks';
+  await AsyncStorage.setItem(key, raw);
+  let tree!: TestRenderer.ReactTestRenderer;
+  await act(async () => { tree = TestRenderer.create(<BookmarksProvider><GitaLanguageProvider initialLang="en"><ShareProvider>
+    <DailyBhaktiScreen /></ShareProvider></GitaLanguageProvider></BookmarksProvider>); });
+  const heart = (label: string) => tree.root.findAll(n => n.props.accessibilityLabel === label && typeof n.props.onPress === 'function')[0];
+  try {
+    await act(async () => heart('Add bookmark').props.onPress());
+    if (raw === '[]') {
+      expect(JSON.parse((await AsyncStorage.getItem(key))!)).toHaveLength(1);
+      await act(async () => heart('Remove bookmark').props.onPress());
+    }
+    expect(await AsyncStorage.getItem(key)).toBe(raw);
+  } finally { act(() => tree.unmount()); }
 });

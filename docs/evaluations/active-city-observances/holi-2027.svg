@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="490" viewBox="0 0 1120 490" role="img" aria-labelledby="title desc">
+<title id="title">Holi 2027 in the Panchang catalog and local reminder queue</title>
+<desc id="desc">Before the fix, selecting Guwahati left the catalog card and notification on March 22. After the fix both use March 23 and the reminder names Guwahati. Ujjain stays on March 22.</desc>
+<style>text{font-family:system-ui,sans-serif;fill:#292522}.heading{font-size:34px;font-weight:650}.small{font-size:18px;fill:#63594d}.col{font-size:17px;font-weight:650}.row{font-size:23px}.good{fill:#216346}.bad{fill:#9a391d}</style>
+<rect width="1120" height="490" fill="#faf7ee"/>
+<text x="40" y="65" class="heading">Holi 2027 · Panchang and festival reminders</text>
+<text x="40" y="108" class="small">March 21 at noon IST · English · festival reminders enabled · simulated notification queue</text>
+<rect x="32" y="148" width="1056" height="255" rx="14" fill="#fff"/>
+<g class="col"><text x="58" y="194">Version</text><text x="272" y="194">Selected city</text><text x="500" y="194">Panchang card</text><text x="730" y="194">07:30 reminder · city in copy</text></g>
+<g class="row"><text x="58" y="253">Before</text><text x="272" y="253">Guwahati</text><text x="500" y="253" class="bad">22 Mar</text><text x="730" y="253" class="bad">22 Mar · no city</text>
+<text x="58" y="313">After</text><text x="272" y="313">Guwahati</text><text x="500" y="313" class="good">23 Mar</text><text x="730" y="313" class="good">23 Mar · Guwahati</text>
+<text x="58" y="374">After</text><text x="272" y="374">Ujjain</text><text x="500" y="374" class="good">22 Mar</text><text x="730" y="374" class="good">22 Mar · Ujjain</text></g>
+<text x="40" y="453" class="small">Component-test evidence from the location picker, catalog card and queued request. Native delivery is pending.</text>
+</svg>

@@ -25,10 +25,13 @@ import {
 } from '@/data/valmiki-ramayan';
 import { useGitaLanguage } from '@/data/gita/language';
 import ReaderHeader from '@/components/ReaderHeader';
+import ReaderPageCounter from '@/components/ReaderPageCounter';
+import { useReaderJump } from './_useReaderJump';
 import { contentByLang } from '@/utils/localize';
 import { useBookmarks } from '@/contexts/BookmarksContext';
 import { useReadingProgress } from '@/contexts/ReadingProgressContext';
 import { useReadDwell } from './_useReadDwell';
+import { useReadingComplete } from './_useReadingComplete';
 import BookmarkButton from '@/components/BookmarkButton';
 import ShareButton from '@/components/ShareButton';
 import JumpToStartButton from '@/components/JumpToStartButton';
@@ -197,10 +200,10 @@ function ChapterPending({
 }
 
 function LoadedReader({ chapter, navigation, route }: Props & { chapter: ValmikiRamayanChapter }) {
-  const { colors, typography } = useTheme();
+  const { colors } = useTheme();
   const { lang } = useGitaLanguage();
   const { addBookmark, removeBookmark, isBookmarked, bookmarks } = useBookmarks();
-  const { setProgress } = useReadingProgress();
+  const { setProgress } = useReadingProgress(route.params?.initialIndex ?? 0);
   const { share, busy: shareBusy } = useShare();
   const { width } = useWindowDimensions();
 
@@ -254,6 +257,8 @@ function LoadedReader({ chapter, navigation, route }: Props & { chapter: Valmiki
     listRef,
   });
 
+  const jump = useReaderJump({ listRef, offset, setCurrentIndex, readAloud, autoSlide });
+
   useEffect(() => {
     setProgress({
       sourceId: SOURCE_ID,
@@ -263,6 +268,7 @@ function LoadedReader({ chapter, navigation, route }: Props & { chapter: Valmiki
     });
   }, [chapter, currentIndex, setProgress]);
   useReadDwell(SOURCE_ID, chapter.chapter, currentIndex);
+  useReadingComplete(currentIndex, verseCount, initialIndex);
 
   // The reader slides straight into the next kāṇḍa from its last page. Start
   // reading that kāṇḍa's parts while the last few verses are on screen, so the
@@ -360,25 +366,17 @@ function LoadedReader({ chapter, navigation, route }: Props & { chapter: Valmiki
           onBack={() => navigation.goBack()}
           backAccessibilityLabel="Back to chapters"
           right={
-            <Text
-              style={[
-                styles.counter,
-                {
-                  color: colors.inkMuted,
-                  fontFamily: typography.pageCounter.fontFamily,
-                  fontSize: typography.pageCounter.fontSize,
-                  fontStyle: 'italic',
-                },
-              ]}
-            >
-              {currentIndex + 1} / {verseCount}
-            </Text>
+            <ReaderPageCounter current={currentIndex + 1} total={verseCount} {...jump} />
           }
         />
 
         <ReadingProgressBar current={currentIndex + 1} total={verseCount} />
 
         <View style={[styles.toggleRow, { flexDirection: 'row', justifyContent: 'center', gap: 18 }]}>
+          {/* स्वतः pinned top-left, inline — the app-wide auto-slide placement. */}
+          <View style={styles.autoSlideSlot}>
+            <AutoSlideButton control={autoSlide} floating={false} />
+          </View>
           <LanguageToggle />
           <AddToRoutineButton sourceId={SOURCE_ID} chapter={chapter.chapter} />
           {/* Pinned right so the toggle group stays centred (design.md §56.2). */}
@@ -483,8 +481,6 @@ function LoadedReader({ chapter, navigation, route }: Props & { chapter: Valmiki
             onScrollToIndexFailed={() => undefined}
             style={styles.list}
           />
-          <AutoSlideButton control={autoSlide} />
-
           {currentIndex > 0 && <JumpToStartButton onPress={goToStart} lang={lang} />}
           <View style={styles.dotsOverlay}>
             <View style={styles.dots}>
@@ -526,11 +522,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 22,
     borderRadius: 999,
   },
-  counter: {
-    includeFontPadding: false,
-    minWidth: 56,
-    textAlign: 'right',
-  },
   toggleRow: {
     paddingVertical: 6,
     paddingBottom: 12,
@@ -543,6 +534,7 @@ const styles = StyleSheet.create({
     bottom: 12,
     justifyContent: 'center',
   },
+  autoSlideSlot: { position: 'absolute', left: 16, top: 6, bottom: 12, justifyContent: 'center' },
   listContainer: {
     flex: 1,
   },

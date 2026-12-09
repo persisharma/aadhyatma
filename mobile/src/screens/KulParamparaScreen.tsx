@@ -1,3 +1,5 @@
+import { useObservanceScope } from '@/panchang/useObservanceScope';
+import { usePanchangCalendarSystem } from '@/panchang/usePanchang';
 import StoryIcon from '@/components/StoryIcon';
 import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -35,6 +37,8 @@ export default function KulParamparaScreen({ navigation }: Props) {
   const { colors, typography, spacing, radii } = useTheme();
   const { lang } = useGitaLanguage();
   const rootNav = useNavigation<NavigationProp<TabParamList>>();
+  const { city, revision } = useObservanceScope();
+  const [system] = usePanchangCalendarSystem();
   const { record, hydrated } = useKulRecord();
 
   const bodyFont = scriptBodyFont(lang, typography.meaning.fontFamily);
@@ -55,14 +59,14 @@ export default function KulParamparaScreen({ navigation }: Props) {
     }
     let cancelled = false;
     const task = runWhenIdle(() => {
-      const next = nextKulVratOccurrence(vratRule.id, startOfLocalDay(new Date()));
+      const next = nextKulVratOccurrence(vratRule.id, startOfLocalDay(new Date()), system, city);
       if (!cancelled) setVratNext(next);
     });
     return () => {
       cancelled = true;
       task.cancel();
     };
-  }, [vratRule]);
+  }, [vratRule, city, revision, system]);
 
   const temple = record.temple?.templeId ? getTempleById(record.temple.templeId) : undefined;
 

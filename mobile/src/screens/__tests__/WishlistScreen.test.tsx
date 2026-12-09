@@ -26,8 +26,8 @@ let language: ReturnType<typeof useGitaLanguage>;
 function Probe() { store = useBookmarks(); language = useGitaLanguage(); return null; }
 const navigation = { goBack: jest.fn() };
 let trees: TestRenderer.ReactTestRenderer[] = [];
-async function mount(items: BookmarkRef[], lang: Lang = 'en', size = 'M') {
-  await AsyncStorage.setItem(KEY, JSON.stringify(items));
+async function mount(items: BookmarkRef[] | undefined, lang: Lang = 'en', size = 'M') {
+  if (items) await AsyncStorage.setItem(KEY, JSON.stringify(items));
   await AsyncStorage.setItem('@vedansh/font-scale', size);
   let tree!: TestRenderer.ReactTestRenderer;
   await act(async () => {
@@ -146,7 +146,7 @@ test('legacy and canonical aarti saves share a filter and preserve exact routes'
   });
 });
 
-test.each(['hi', 'en', 'gu', 'kn'] as Lang[])('localized filters grow without scaling caps in %s', async (lang) => {
+test.each(['hi', 'en', 'gu', 'kn', 'mr', 'te'] as Lang[])('localized filters grow without scaling caps in %s', async (lang) => {
   const tree = await mount(mixed, lang, 'L');
   const filter = control(tree, 'saved-source-bhagavad-gita');
   expect(filter.props.accessibilityLabel).toBe(`${contentByLang(lang, 'भगवद् गीता', 'Bhagavad Gītā')}, 2`);
@@ -208,4 +208,78 @@ test('recreated settings screen retains selection through storage hydration afte
   const reopened = await mount(mixed);
   expect(control(reopened, 'saved-source-bhagavad-gita').props.accessibilityState.selected).toBe(true);
   expect(rows(reopened)).toHaveLength(2);
+});
+
+const recoveryCases = ['rejected', 'broken JSON', 'object', 'mixed array', 'invalid record'] as const;
+test.each(Array.from({ length: 20 }, (_, i) => ({
+  fault: recoveryCases[i % recoveryCases.length],
+  lang: (['hi', 'en', 'gu', 'kn', 'mr', 'te'] as Lang[])[i % 6],
+  size: Math.floor(i / 4) % 2 ? 'L' : 'M',
+})))('$fault preserves bytes through blocked mutations and retry ($lang/$size)', async ({ fault, lang, size }) => {
+  const ab = mixed.slice(0, 2);
+  const c = mixed[2];
+  const valid = JSON.stringify(ab);
+  const raw = { rejected: valid, 'broken JSON': '{', object: '{}', 'mixed array': JSON.stringify([...ab, null]), 'invalid record': JSON.stringify([...ab, { ...c, verseIndex: '2' }]) }[fault];
+  await AsyncStorage.setItem(KEY, raw);
+  const get = AsyncStorage.getItem as jest.Mock;
+  const original = get.getMockImplementation()!;
+  let fail = true;
+  get.mockImplementation((key: string) => key === KEY && fail && fault === 'rejected'
+    ? Promise.reject(new Error('read failed')) : original(key));
+  try {
+    const tree = await mount(undefined, lang, size);
+    expect(control(tree, 'saved-retry').findByType(Text).props.children).toBe({
+      en: 'Retry', hi: 'फिर से कोशिश करें', gu: 'ફરી પ્રયાસ કરો', kn: 'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ', mr: 'पुन्हा प्रयत्न करा', te: 'మళ్లీ ప్రయత్నించండి',
+    }[lang]);
+    expect(tree.root.findAllByType(Text).map(n => n.props.children)).not.toContain('No verses saved yet');
+    const retry = control(tree, 'saved-retry').props.onPress;
+    const { addBookmark, removeBookmark } = store;
+    await act(async () => { addBookmark(c); removeBookmark(ab[0].id); retry(); retry(); addBookmark(c); });
+    expect(control(tree, 'saved-retry')).toBeDefined();
+    expect(await original(KEY)).toBe(raw);
+    fail = false;
+    await AsyncStorage.setItem(KEY, valid);
+    await act(async () => control(tree, 'saved-retry').props.onPress());
+    expect(rows(tree)).toHaveLength(2);
+    await act(async () => { addBookmark(c); retry(); });
+    act(() => tree.unmount());
+    trees = [];
+    const reopened = await mount(undefined, lang, size);
+    expect(store.bookmarks).toEqual([c, ...ab]);
+    expect(rows(reopened)).toHaveLength(3);
+  } finally { get.mockImplementation(original); }
+});
+
+test.each([null, '[]'])('accepts the first save after reading %s', async raw => {
+  if (raw !== null) await AsyncStorage.setItem(KEY, raw);
+  await mount(undefined);
+  await act(async () => { store.addBookmark(mixed[0]); store.addBookmark(mixed[1]); });
+  expect(JSON.parse((await AsyncStorage.getItem(KEY))!)).toEqual([mixed[1], mixed[0]]);
+});
+
+test('a stale read cannot rewrite a legacy save after its provider unmounts', async () => {
+  const get = AsyncStorage.getItem as jest.Mock;
+  const original = get.getMockImplementation()!;
+  const legacy = { ...saved('aarti-0', 2), id: 'aarti:0:2' };
+  let resolve!: (raw: string) => void;
+  get.mockImplementation((key: string) => key === KEY
+    ? new Promise<string>(done => { resolve = done; }) : original(key));
+  try {
+    const old = await mount(undefined);
+    expect(old.root.findAllByType(ActivityIndicator)).toHaveLength(1);
+    act(() => old.unmount());
+    trees = [];
+    get.mockImplementation(original);
+    await mount(mixed);
+    await act(async () => resolve(JSON.stringify([legacy])));
+    expect(JSON.parse((await AsyncStorage.getItem(KEY))!)).toEqual(mixed);
+  } finally { get.mockImplementation(original); }
+});
+
+test('migration retains the newest canonical duplicate and its list position', async () => {
+  const legacy = { ...saved('aarti-0', 2), id: 'aarti:0:2' };
+  const canonical = { ...legacy, sourceId: aartiIdByIndex[0], id: aartiIdByIndex[0] + ':2', savedAt: 200 };
+  await mount([legacy, mixed[0], canonical]);
+  expect(store.bookmarks).toEqual([canonical, mixed[0]]);
+  expect(JSON.parse((await AsyncStorage.getItem(KEY))!)).toEqual(store.bookmarks);
 });

@@ -1,6 +1,6 @@
 import { getVersePool } from '@/data/versePool';
 import { devotionalArtForVerse, devotionalSourceArt, devotionalSubjectArt } from '@/data/devotionalShareArt';
-import { dailyBhaktiShareable } from '../dailyBhaktiShare';
+import { dailyBhaktiShareable, dailyBhaktiVerse, devotionalVerseShareable } from '../dailyBhaktiShare';
 import { devotionalBodyHeight, devotionalCardGeometry, devotionalTextHeight, paginateDevotional } from '../devotionalShareLayout';
 import { contentByLang, meaningByLang, verseLinesByLang } from '../localize';
 import { buildProseShareText } from '../shareText';
@@ -72,4 +72,27 @@ it('keeps the reported Hanuman Ashtak verse and its full meaning together', () =
     expect(pages).toHaveLength(1);
     expect(pages[0].devotional!.meaning).toBe(meaningByLang(lang, v.meaningHi, v.meaningEn));
   }
+});
+
+it('keeps the Gita 1.1 card and share meaning in sync across reading scripts', () => {
+  const v = getVersePool().find(v => v.sourceId === 'bhagavad-gita' && v.chapter === 1 && v.verseIndex === 0)!;
+  const expected = 'धृतराष्ट्र बोले - हे संजय! धर्मभूमि कुरुक्षेत्र में युद्ध की इच्छा से इकट्ठे हुए मेरे और पाण्डु के पुत्रों ने भी क्या किया?';
+  expect(v.meaningHi).toBe(expected);
+  const prepared = dailyBhaktiShareable(v).scopes[0].prepared!;
+  for (const lang of langs) {
+    expect(prepared[lang].pages[0].devotional!.meaning).toBe(meaningByLang(lang, expected, v.meaningEn));
+  }
+  const reader = { ...dailyBhaktiVerse(v), meaningGu: 'અર્થ (૧.૨)', meaningKn: 'ಅರ್ಥ (೧.೨)' };
+  const readerPages = devotionalVerseShareable(reader).scopes[0].prepared!;
+  expect(readerPages.hi.pages[0].devotional!.meaning).toBe(v.meaningHi);
+  expect(readerPages.gu.pages[0].devotional!.meaning).toBe(reader.meaningGu);
+  expect(readerPages.kn.pages[0].devotional!.meaning).toBe(reader.meaningKn);
+});
+
+it('retains the explanatory gloss in Gita 2.16 and the verse range in 1.34', () => {
+  const gita = getVersePool().filter(v => v.sourceId === 'bhagavad-gita');
+  const gloss = gita.find(v => v.chapter === 2 && v.verseIndex === 15)!;
+  expect(gloss.meaningHi).toContain('(सत्ता)');
+  const range = gita.find(v => v.chapter === 1 && v.verseIndex === 33)!;
+  expect(range.meaningHi).toContain('।।1.34 -- 1.35।।');
 });

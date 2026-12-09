@@ -6,6 +6,7 @@ import type { RoutineItem } from '@/data/routine/types';
 import type { BookmarkRef } from '@/contexts/BookmarksContext';
 import type { ReadingProgress } from '@/contexts/ReadingProgressContext';
 import { aartiIndexById } from '@/data/aarti/ids';
+import { bhajanIds } from '@/data/bhajan/ids';
 import { ashtakamIds as ashtakamIdList } from '@/data/ashtakam';
 import { suktamIds as suktamIdList } from '@/data/suktam';
 import { stutiIds as stutiIdList } from '@/data/stuti';
@@ -22,7 +23,9 @@ import { ramcharitmanasChaptersManifest } from '@/data/ramcharitmanas';
 import { valmikiRamayanChaptersManifest } from '@/data/valmiki-ramayan';
 import { sundarkandChaptersManifest } from '@/data/sundarkand';
 import { gitaChaptersManifest } from '@/data/gita';
+import { kathaChapters } from '@/data/katha-vachan';
 import { garudPuranChaptersManifest } from '@/data/garud-puran';
+import { BHAGAVATAM_ID, bhagavatamChaptersManifest } from '@/data/bhagavatam';
 import { gitaSaarChaptersManifest } from '@/data/gita-saar';
 import { canonicalSourceId } from '@/data/sourceIdMigration';
 import type { HomeRoster } from '@/vastu/homeRecord';
@@ -34,9 +37,11 @@ type Nav = Pick<NativeStackNavigationProp<HomeStackParamList>, 'navigate'>;
 export function navigateReadingLink(nav: Nav, id: string): boolean {
   const link = getReadingLink(id);
   if (!link) return false;
-  if (link.sourceId === 'ganesh-stotram') nav.navigate('GaneshStotramReader', { chapter: link.chapter, initialIndex: link.verseIndex });
-  else nav.navigate('SaptashatiCore');
-  return true;
+  if (link.sourceId === 'ganesh-stotram') {
+    nav.navigate('GaneshStotramReader', { chapter: link.chapter, initialIndex: link.verseIndex });
+    return true;
+  }
+  return false;
 }
 
 /**
@@ -188,6 +193,8 @@ const stotramChaptersRouteById: Record<string, keyof HomeStackParamList> = {
   'valmiki-ramayan': 'ValmikiRamayanChapters',
   'sundarkand': 'SundarkandChapters',
   'bhagavad-gita': 'GitaChapters',
+  [BHAGAVATAM_ID]: 'BhagavatamChapters',
+  'katha-vachan': 'KathaVachanChapters',
   'garud-puran': 'GarudPuranChapters',
   'gita-saar': 'GitaSaarChapters',
 };
@@ -219,6 +226,8 @@ const chapterCountBySourceId: Record<string, number> = {
   'valmiki-ramayan': valmikiRamayanChaptersManifest.length,
   'sundarkand': sundarkandChaptersManifest.length,
   'bhagavad-gita': gitaChaptersManifest.length,
+  [BHAGAVATAM_ID]: bhagavatamChaptersManifest.length,
+  'katha-vachan': kathaChapters.length,
   'garud-puran': garudPuranChaptersManifest.length,
   'gita-saar': gitaSaarChaptersManifest.length,
 };
@@ -238,11 +247,19 @@ const stotramReaderRouteBySourceId: Record<string, keyof HomeStackParamList> = {
   'valmiki-ramayan': 'ValmikiRamayanReader',
   'sundarkand': 'SundarkandReader',
   'bhagavad-gita': 'GitaReader',
+  [BHAGAVATAM_ID]: 'BhagavatamReader',
+  'bhagavat-saptah': 'BhagavatSaptahReader',
+  'katha-vachan': 'KathaVachanReader',
   'garud-puran': 'GarudPuranReader',
   'gita-saar': 'GitaSaarReader',
 };
 
 export function buildEntryStartTarget(entry: LibraryEntry): BookmarkTarget | null {
+  if (entry.id === 'durga-saptashati-core') {
+    // The दुर्गा सप्तशती granth opens its chapters index (SaptashatiCore), like
+    // the Gita granth opens its chapters list.
+    return { screen: 'SaptashatiCore', params: {} };
+  }
   if (entry.category === 'japam') {
     return { screen: 'JapamCounter', params: { mantraId: entry.id } };
   }
@@ -270,6 +287,9 @@ export function buildEntryStartTarget(entry: LibraryEntry): BookmarkTarget | nul
   const aartiIndex = (aartiIndexById as Record<string, number>)[entry.id];
   if (aartiIndex != null) {
     return { screen: 'AartiReader', params: { aartiIndex } };
+  }
+  if (bhajanIds.has(entry.id)) {
+    return { screen: 'BhajanReader', params: { bhajanId: entry.id, initialIndex: 0 } };
   }
   const chaptersRoute = stotramChaptersRouteById[entry.id];
   if (chaptersRoute) {
@@ -366,6 +386,10 @@ export function navigateToProgress(nav: Nav, progress: ReadingProgress): boolean
     nav.navigate('AartiReader', { aartiIndex, initialIndex: progress.verseIndex });
     return true;
   }
+  if (bhajanIds.has(sourceId)) {
+    nav.navigate('BhajanReader', { bhajanId: sourceId, initialIndex: progress.verseIndex });
+    return true;
+  }
   const readerRoute = stotramReaderRouteBySourceId[sourceId];
   if (readerRoute && progress.chapter != null) {
     // Push the chapter (subsection) index under the reader so pressing back from
@@ -395,7 +419,7 @@ export function isChapteredEntry(entry: LibraryEntry): boolean {
   return stotramChaptersRouteById[entry.id] != null;
 }
 
-function chapterFromBookmark(bm: BookmarkRef): number | null {
+export function chapterFromBookmark(bm: BookmarkRef): number | null {
   if (typeof bm.chapter === 'number' && bm.chapter > 0) return bm.chapter;
   // Legacy bookmark ids encoded chapter at parts[1]:
   // `<sourceId>:<chapter>:<verseIndex>` for chaptered readers.
@@ -423,6 +447,14 @@ export function buildProgressTarget(p: {
   verseIndex: number;
 }): BookmarkTarget | null {
   const sourceId = canonicalSourceId(p.sourceId);
+  if (sourceId === 'durga-saptashati-core' && p.chapter != null) {
+    // Search indexes सप्तशती verses under the granth sourceId with chapter 1..13;
+    // each chapter is its own StutiReader (durga-saptashati-chapter-N).
+    return {
+      screen: 'StutiReader',
+      params: { initialIndex: p.verseIndex, stutiId: `durga-saptashati-chapter-${p.chapter}` },
+    };
+  }
   if (theerthIds.has(sourceId)) {
     return {
       screen: 'TheerthMap',
@@ -472,6 +504,12 @@ export function buildProgressTarget(p: {
       params: { aartiIndex, initialIndex: p.verseIndex },
     };
   }
+  if (bhajanIds.has(sourceId)) {
+    return {
+      screen: 'BhajanReader',
+      params: { bhajanId: sourceId, initialIndex: p.verseIndex },
+    };
+  }
   const readerRoute = stotramReaderRouteBySourceId[sourceId];
   if (readerRoute && p.chapter != null) {
     return {
@@ -512,6 +550,12 @@ export function buildBookmarkTarget(bm: BookmarkRef): BookmarkTarget | null {
     return {
       screen: 'AartiReader',
       params: { aartiIndex, initialIndex: bm.verseIndex },
+    };
+  }
+  if (bhajanIds.has(sourceId)) {
+    return {
+      screen: 'BhajanReader',
+      params: { bhajanId: sourceId, initialIndex: bm.verseIndex },
     };
   }
   const readerRoute = stotramReaderRouteBySourceId[sourceId];

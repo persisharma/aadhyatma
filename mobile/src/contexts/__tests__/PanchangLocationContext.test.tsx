@@ -1,5 +1,10 @@
 import React from 'react';
-import { InteractionManager } from 'react-native';
+import LocationPickerModal from '@/components/LocationPickerModal';
+import { ThemeProvider } from '@/theme/ThemeContext';
+import { FontScaleProvider } from '@/contexts/FontScaleContext';
+import { contentByLang } from '@/utils/localize';
+import { GitaLanguageProvider, type Lang } from '@/data/gita/language';
+import { Modal, TextInput, InteractionManager } from 'react-native';
 import TestRenderer, { act } from 'react-test-renderer';
 import { PanchangLocationProvider, usePanchangLocation } from '../PanchangLocationContext';
 import { __resetPanchangPrefsForTests } from '@/panchang/panchangPrefs';
@@ -282,4 +287,129 @@ describe('PanchangLocationContext', () => {
     await mountAndHydrate();
     expect(captured.location.cityId).toBe('ujjain');
   });
+});
+
+const mumbaiFix = { coords: { latitude: 19.05, longitude: 72.9 } };
+
+function delayFix() {
+  let resolve!: (value: typeof mumbaiFix | null) => void;
+  const pending = new Promise<typeof mumbaiFix | null>((done) => { resolve = done; });
+  mockCurrent.mockReturnValueOnce(pending);
+  return resolve;
+}
+
+async function openPicker(lang: Lang = 'en') {
+  mockRequestPermissions.mockResolvedValue({ status: 'granted' });
+  mockLastKnown.mockResolvedValue(null);
+  const onClose = jest.fn();
+  let reopen!: () => void;
+  function Screen() {
+    const [visible, setVisible] = React.useState(true);
+    reopen = () => setVisible(true);
+    return <LocationPickerModal visible={visible} onClose={() => { onClose(); setVisible(false); }} />;
+  }
+  let tree!: TestRenderer.ReactTestRenderer;
+  await act(async () => {
+    tree = TestRenderer.create(
+      <FontScaleProvider><ThemeProvider><GitaLanguageProvider initialLang={lang}><PanchangLocationProvider>
+        <Probe /><Screen />
+      </PanchangLocationProvider></GitaLanguageProvider></ThemeProvider></FontScaleProvider>
+    );
+  });
+  mounted.push(tree);
+  const tap = async (label: string) => {
+    const button = tree.root.findAll((node) =>
+      node.props.accessibilityLabel?.startsWith?.(label) && typeof node.props.onPress === 'function'
+    )[0];
+    expect(button).toBeDefined();
+    expect(button.props.disabled).not.toBe(true);
+    await act(async () => { void button.props.onPress(); });
+  };
+  const search = (query: string) => act(async () => {
+    tree.root.findByType(TextInput).props.onChangeText(query);
+  });
+  return { tree, tap, search, onClose, reopen: () => act(async () => reopen()) };
+}
+
+test.each([
+  ['Delhi', 'Delhi', 'delhi'],
+  ['Kothimir', 'Kothimir', 'pin-504273'],
+  ['416001', 'Pincode 416001', 'pin-416001'],
+])('manual row %s owns the saved location after a late GPS fix and relaunch', async (query, label, id) => {
+  const picker = await openPicker();
+  const finish = delayFix();
+  await picker.tap('Use my location');
+  await picker.search(query);
+  await picker.tap(label);
+  await act(async () => finish(mumbaiFix));
+  expect(captured.location.cityId).toBe(id);
+  expect(JSON.parse(mockStore[LOCATION_KEY]).cityId).toBe(id);
+  expect(picker.onClose).toHaveBeenCalledTimes(1);
+  await act(async () => picker.tree.unmount());
+  mounted.pop();
+  __resetPanchangPrefsForTests();
+  await mountAndHydrate();
+  expect(captured.location.cityId).toBe(id);
+});
+
+test.each(['success', 'failure'])('reopened picker retains its new search when old GPS returns %s first', async (outcome) => {
+  const picker = await openPicker();
+  const old = delayFix();
+  await picker.tap('Use my location');
+  await act(async () => picker.tree.root.findByType(Modal).props.onRequestClose());
+  await picker.reopen();
+  const fresh = delayFix();
+  await picker.tap('Use my location');
+  await act(async () => old(outcome === 'success' ? mumbaiFix : null));
+  expect(captured.gpsStatus).toBe('locating');
+  expect(mockStore[LOCATION_KEY]).toBeUndefined();
+  expect(picker.onClose).toHaveBeenCalledTimes(1);
+  await picker.search('999999');
+  await act(async () => fresh(mumbaiFix));
+  expect(captured.gpsStatus).toBe('idle');
+  expect(JSON.parse(mockStore[LOCATION_KEY]).cityId).toBe('pin-400074');
+  expect(picker.onClose).toHaveBeenCalledTimes(2);
+});
+
+test('close button cancels an outstanding permission prompt', async () => {
+  const picker = await openPicker();
+  let deny!: (value: { status: string }) => void;
+  mockRequestPermissions.mockReturnValueOnce(new Promise((resolve) => { deny = resolve; }));
+  await picker.tap('Use my location');
+  await picker.tap('Close');
+  await act(async () => deny({ status: 'denied' }));
+  expect(captured.gpsStatus).toBe('idle');
+  expect(mockStore[LOCATION_KEY]).toBeUndefined();
+  expect(picker.onClose).toHaveBeenCalledTimes(1);
+});
+
+describe.each(['en', 'hi', 'gu', 'kn'] as const)('%s picker controls', (lang) => {
+  test.each(['M', 'L'])('GPS and close remain actionable at size %s', async (scale) => {
+    mockStore['@vedansh/font-scale'] = scale;
+    const picker = await openPicker(lang);
+    const finish = delayFix();
+    await picker.tap(contentByLang(lang, 'मेरा स्थान उपयोग करें', 'Use my location'));
+    expect(captured.gpsStatus).toBe('locating');
+    await picker.tap(contentByLang(lang, 'बंद करें', 'Close'));
+    await act(async () => finish(mumbaiFix));
+    expect(captured.gpsStatus).toBe('idle');
+    expect(mockStore[LOCATION_KEY]).toBeUndefined();
+    expect(picker.onClose).toHaveBeenCalledTimes(1);
+  });
+});
+
+test('current GPS timeout leaves the picker open for a retry', async () => {
+  const picker = await openPicker();
+  const finish = delayFix();
+  jest.useFakeTimers();
+  try {
+    await picker.tap('Use my location');
+    await act(async () => jest.advanceTimersByTimeAsync(10000));
+    expect(captured.gpsStatus).toBe('error');
+    expect(mockStore[LOCATION_KEY]).toBeUndefined();
+    expect(picker.onClose).not.toHaveBeenCalled();
+    await act(async () => finish(mumbaiFix));
+  } finally {
+    jest.useRealTimers();
+  }
 });

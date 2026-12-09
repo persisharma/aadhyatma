@@ -1,0 +1,325 @@
+{
+  "id": "gopala-stotram",
+  "titleHi": "गोपाल स्तोत्रम्",
+  "titleEn": "Gopal Stotram",
+  "deity": "krishna",
+  "source": {
+    "baseText": "The 17 numbered verses of the Gopāla-stotra beginning navīna-nīrada-śyāmam, transmitted in Nārada Pañcarātra 4.6.1–17 and Gautamīya Tantra, collated with Anuśīlana, the Sanskrit Wikisource hymn and Bṛhat Tantrasāra chapter 4, and TransLiteral Foundations.",
+    "referenceUrls": [
+      "https://anusilana.in/gopala-stotra/",
+      "https://sa.wikisource.org/wiki/गोपालस्तोत्रम्",
+      "https://sa.wikisource.org/wiki/बृहत्-तन्त्रसारः/परिच्छेदः_०४",
+      "https://www.transliteral.org/pages/z130123091245/view"
+    ],
+    "retrievedOn": "2026-11-29",
+    "notes": "Includes both phalashruti verses (16–17). Unnumbered invocations, speaker marker and colophon are source apparatus. Verses 3–4 follow the Pañcarātra hymn transcription (कुञ्चितकुन्तलम् and चलिताम्बर); Anuśīlana has काञ्चनकुन्तलम् and वलिताम्बर, and Bṛhat Tantrasāra has काञ्चनकुण्डलम् and वल्गिताम्बर. Verse 7 follows the यौवनोद्भिन्नदेहाभिः reading shared by Anuśīlana and Bṛhat Tantrasāra. Verse 13 uses गोकुलैरभिवीक्षितम् as in the Wikisource hymn and Bṛhat Tantrasāra; Anuśīlana reads गोपालैरभिवीक्षितम्. Line-end punctuation is standardized for the reader. Romanization is derived from the Sanskrit. All four meanings are original editorial explanations."
+  },
+  "verses": [
+    {
+      "id": "gopala-stotram-1",
+      "number": 1,
+      "labelHi": "श्लोक · १",
+      "labelEn": "Verse · 1",
+      "lines": [
+        "नवीननीरदश्यामं नीलेन्दीवरलोचनम्।",
+        "बल्लवीनन्दनं वन्दे कृष्णं गोपालरूपिणम्॥"
+      ],
+      "linesEn": [
+        "navīnanīradaśyāmaṃ nīlendīvaralochanam",
+        "ballavīnandanaṃ vande kṛiṣṇaṃ gopālarūpiṇam"
+      ],
+      "meaningHi": "मैं गोपाल रूप वाले श्रीकृष्ण को प्रणाम करता हूँ, जिनका रंग नए वर्षा-मेघ जैसा श्याम है, जिनके नेत्र नीले कमल जैसे हैं और जो गोपिनी के प्रिय पुत्र हैं। स्तोत्र का आरम्भ कृष्ण के इसी स्नेहभरे रूप के ध्यान से होता है।",
+      "meaningEn": "I bow to Krishna in his cowherd form, dark as a fresh raincloud, with eyes like blue lotuses, the beloved son of a cowherd woman. The hymn begins by inviting us to picture this familiar form of Krishna.",
+      "meaningGu": "નવા વરસાદી વાદળ જેવા શ્યામ, નીલકમળ જેવાં નેત્રવાળા અને ગોપી માતાના લાડલા ગોપાલ શ્રીકૃષ્ણને હું વંદન કરું છું. સ્તોત્રની શરૂઆત કૃષ્ણના આ વહાલા રૂપના ધ્યાનથી થાય છે.",
+      "meaningKn": "ಹೊಸ ಮಳೆಮೋಡದಂತೆ ಶ್ಯಾಮವರ್ಣನೂ, ನೀಲಕಮಲದಂಥ ಕಣ್ಣುಳ್ಳವನೂ, ಗೋಪಿಕೆಯ ಮುದ್ದಿನ ಮಗನೂ ಆದ ಗೋಪಾಲ ರೂಪದ ಕೃಷ್ಣನಿಗೆ ನಮಿಸುತ್ತೇನೆ. ಸ್ತೋತ್ರವು ಕೃಷ್ಣನ ಈ ಆತ್ಮೀಯ ರೂಪದ ಧ್ಯಾನದಿಂದ ಆರಂಭವಾಗುತ್ತದೆ."
+    },
+    {
+      "id": "gopala-stotram-2",
+      "number": 2,
+      "labelHi": "श्लोक · २",
+      "labelEn": "Verse · 2",
+      "lines": [
+        "स्फुरद्बर्हिदलोद्बद्धनीलकुञ्चितमूर्धजम्।",
+        "कदम्बकुसुमोद्बद्धवनमालाविभूषितम्॥"
+      ],
+      "linesEn": [
+        "sphuradbarhidalodbaddhanīlakuñchitamūrdhajam",
+        "kadambakusumodbaddhavanamālāvibhūṣhitam"
+      ],
+      "meaningHi": "उनके गहरे घुँघराले बालों में चमकता मोरपंख बँधा है और कदम्ब के फूलों से गुँथी वनमाला उन्हें सजाती है। ध्यान में ये वन के आभूषण कृष्ण को सीधे व्रज की धरती से जोड़ते हैं।",
+      "meaningEn": "A bright peacock feather is fastened in his dark curls, and a woodland garland woven with kadamba blossoms adorns him. These ornaments help the devotee picture Krishna in the landscape of Vraja.",
+      "meaningGu": "તેમના કાળા વાંકડિયા વાળમાં ચમકતું મોરપીંછ બંધાયેલું છે અને કદંબનાં ફૂલોથી ગૂંથેલી વનમાળા તેમને શોભાવે છે. આ વનનાં આભૂષણોથી ધ્યાનમાં વ્રજનું વાતાવરણ ઊભું થાય છે.",
+      "meaningKn": "ಅವನ ಕಪ್ಪು ಗುಂಗುರು ಕೂದಲಲ್ಲಿ ಹೊಳೆಯುವ ನವಿಲುಗರಿಯಿದೆ. ಕದಂಬದ ಹೂಗಳಿಂದ ಹೆಣೆದ ವನಮಾಲೆ ಅವನನ್ನು ಅಲಂಕರಿಸಿದೆ. ಕಾಡಿನ ಈ ಅಲಂಕಾರಗಳು ಧ್ಯಾನದಲ್ಲಿ ವ್ರಜದ ನೆಲವನ್ನು ನೆನಪಿಸುತ್ತವೆ."
+    },
+    {
+      "id": "gopala-stotram-3",
+      "number": 3,
+      "labelHi": "श्लोक · ३",
+      "labelEn": "Verse · 3",
+      "lines": [
+        "गण्डमण्डलसंसर्गिचलत्कुञ्चितकुन्तलम्।",
+        "स्थूलं मुक्ताफलोदारहारोद्योतितवक्षसम्॥"
+      ],
+      "linesEn": [
+        "gaṇḍamaṇḍalasaṃsargichalatkuñchitakuntalam",
+        "sthūlaṃ muktāphalodārahārodyotitavakṣhasam"
+      ],
+      "meaningHi": "कृष्ण के हिलते हुए घुँघराले केश उनके गालों को छूते हैं और बड़े मोतियों का सुन्दर हार उनके वक्ष को दमकाता है। यह श्लोक ध्यान में उनके मुख और वक्ष की छवि को स्पष्ट करता है।",
+      "meaningEn": "Krishna’s swaying curls brush his cheeks, and a splendid necklace of large pearls brightens his chest. The verse brings his face and chest into focus in the meditation.",
+      "meaningGu": "કૃષ્ણની લહેરાતી વાંકી લટો તેમના ગાલને સ્પર્શે છે અને મોટા મોતીનો સુંદર હાર તેમના વક્ષને તેજસ્વી બનાવે છે. આ શ્લોક ધ્યાનમાં તેમના મુખ અને વક્ષની છબી સ્પષ્ટ કરે છે.",
+      "meaningKn": "ಕೃಷ್ಣನ ತೂಗುವ ಗುಂಗುರುಗಳು ಅವನ ಕೆನ್ನೆಗಳನ್ನು ತಾಕುತ್ತವೆ. ದೊಡ್ಡ ಮುತ್ತುಗಳ ಸುಂದರ ಹಾರ ಅವನ ಎದೆಯನ್ನು ಹೊಳೆಯಿಸುತ್ತದೆ. ಈ ಶ್ಲೋಕವು ಧ್ಯಾನದಲ್ಲಿ ಅವನ ಮುಖ ಮತ್ತು ಎದೆಯ ರೂಪವನ್ನು ಸ್ಪಷ್ಟಗೊಳಿಸುತ್ತದೆ."
+    },
+    {
+      "id": "gopala-stotram-4",
+      "number": 4,
+      "labelHi": "श्लोक · ४",
+      "labelEn": "Verse · 4",
+      "lines": [
+        "हेमाङ्गदतुलाकोटिकिरीटोज्ज्वलविग्रहम्।",
+        "मन्दमारुतसंक्षोभचलिताम्बरसञ्चयम्॥"
+      ],
+      "linesEn": [
+        "hemāṅgadatulākoṭikirīṭojjvalavigraham",
+        "mandamārutasaṃkṣhobhachalitāmbarasañchayam"
+      ],
+      "meaningHi": "सोने के बाजूबन्द, पायल और मुकुट से उनका रूप दमकता है और हल्की हवा उनके वस्त्रों को हिलाती है। हवा का यह स्पर्श ध्यान की छवि में गति भरता है।",
+      "meaningEn": "Gold armlets, anklets and a crown lend radiance to his form, while a soft breeze stirs the folds of his clothes. The movement of the cloth brings the image to life in meditation.",
+      "meaningGu": "સોનાનાં બાજુબંધ, ઝાંઝર અને મુકુટથી તેમનું રૂપ ચમકે છે અને મંદ પવન તેમનાં વસ્ત્રો હલાવે છે. કપડાંની આ હલચલ ધ્યાનની છબીને જીવંત બનાવે છે.",
+      "meaningKn": "ಚಿನ್ನದ ತೋಳ್ಬಳೆಗಳು, ಕಾಲ್ಗೆಜ್ಜೆಗಳು ಮತ್ತು ಕಿರೀಟ ಅವನ ರೂಪವನ್ನು ಬೆಳಗಿಸುತ್ತವೆ. ಮೆಲ್ಲನೆಯ ಗಾಳಿ ಅವನ ಉಡುಪಿನ ಮಡಿಕೆಗಳನ್ನು ಅಲುಗಿಸುತ್ತದೆ. ಈ ಚಲನೆ ಧ್ಯಾನದ ಚಿತ್ರಕ್ಕೆ ಜೀವ ತುಂಬುತ್ತದೆ."
+    },
+    {
+      "id": "gopala-stotram-5",
+      "number": 5,
+      "labelHi": "श्लोक · ५",
+      "labelEn": "Verse · 5",
+      "lines": [
+        "रुचिरौष्ठपुटन्यस्तवंशीमधुरनिःस्वनैः।",
+        "लसद्गोपालिकाचेतो मोहयन्तं पुनः पुनः॥"
+      ],
+      "linesEn": [
+        "ruchirauṣṭhapuṭanyastavaṃśhīmadhuraniḥsvanaiḥ",
+        "lasadgopālikācheto mohayantaṃ punaḥ punaḥ"
+      ],
+      "meaningHi": "कृष्ण के सुन्दर होंठों पर रखी बाँसुरी की मधुर धुन गोपियों का मन बार-बार हर लेती है। यहाँ स्तोत्र कृष्ण के रूप के साथ उनकी बाँसुरी की ध्वनि का भी ध्यान कराता है।",
+      "meaningEn": "The flute at Krishna’s lips plays a sweet melody that captivates the gopis again and again. The hymn asks the devotee to imagine the sound as well as the sight of Krishna.",
+      "meaningGu": "કૃષ્ણના સુંદર હોઠ પરની વાંસળીની મધુર ધૂન ગોપીઓનાં મન વારંવાર મોહી લે છે. અહીં સ્તોત્ર કૃષ્ણના રૂપ સાથે તેમની વાંસળીના સ્વરનું પણ ધ્યાન કરાવે છે.",
+      "meaningKn": "ಕೃಷ್ಣನ ಸುಂದರ ತುಟಿಗಳಿಗೆ ತಾಗಿದ ಕೊಳಲಿನ ಸಿಹಿನಾದವು ಗೋಪಿಕೆಯರ ಮನಸ್ಸನ್ನು ಮತ್ತೆ ಮತ್ತೆ ಸೆಳೆಯುತ್ತದೆ. ಇಲ್ಲಿ ಧ್ಯಾನವು ಕೃಷ್ಣನ ರೂಪದ ಜೊತೆಗೆ ಅವನ ಕೊಳಲಿನ ನಾದವನ್ನೂ ಕಲ್ಪಿಸಿಕೊಳ್ಳಲು ಹೇಳುತ್ತದೆ."
+    },
+    {
+      "id": "gopala-stotram-6",
+      "number": 6,
+      "labelHi": "श्लोक · ६",
+      "labelEn": "Verse · 6",
+      "lines": [
+        "बल्लवीवदनाम्भोजमधुपानमधुव्रतम्।",
+        "क्षोभयन्तं मनस्तासां सस्मेरापाङ्गवीक्षणैः॥"
+      ],
+      "linesEn": [
+        "ballavīvadanāmbhojamadhupānamadhuvratam",
+        "kṣhobhayantaṃ manastāsāṃ sasmerāpāṅgavīkṣhaṇaiḥ"
+      ],
+      "meaningHi": "गोपियों के कमल जैसे मुखों के पास कृष्ण रस पीते भँवरे से लगते हैं। उनके मुस्कराते कटाक्ष गोपियों के मन में हलचल जगाते हैं। यह उपमा व्रज की प्रेमभक्ति का भाव सामने लाती है।",
+      "meaningEn": "Krishna is likened to a bee sipping nectar from the lotus faces of the gopis. His smiling glances stir their hearts. The image conveys the affection at the heart of devotion in Vraja.",
+      "meaningGu": "ગોપીઓનાં કમળ જેવાં મુખ પાસે કૃષ્ણ મધ પીતાં ભમરા જેવા લાગે છે. તેમના સ્મિતભર્યા કટાક્ષ ગોપીઓનાં મનને ચંચળ કરે છે. આ ઉપમા વ્રજની પ્રેમભક્તિનો ભાવ વ્યક્ત કરે છે.",
+      "meaningKn": "ಗೋಪಿಕೆಯರ ಕಮಲದಂಥ ಮುಖಗಳ ಬಳಿಯ ಕೃಷ್ಣನು ಮಕರಂದ ಹೀರುವ ದುಂಬಿಯಂತೆ ಕಾಣುತ್ತಾನೆ. ಅವನ ನಗುವಿನ ಕಿರುನೋಟಗಳು ಅವರ ಮನಗಳನ್ನು ಕಲಕುತ್ತವೆ. ಈ ಉಪಮೆ ವ್ರಜದ ಪ್ರೇಮಭಕ್ತಿಯ ಭಾವವನ್ನು ತೋರುತ್ತದೆ."
+    },
+    {
+      "id": "gopala-stotram-7",
+      "number": 7,
+      "labelHi": "श्लोक · ७",
+      "labelEn": "Verse · 7",
+      "lines": [
+        "यौवनोद्भिन्नदेहाभिः संसक्ताभिः परस्परम्।",
+        "विचित्राम्बरभूषाभिर्गोपनारीभिरावृतम्॥"
+      ],
+      "linesEn": [
+        "yauvanodbhinnadehābhiḥ saṃsaktābhiḥ parasparam",
+        "vichitrāmbarabhūṣhābhirgopanārībhirāvṛitam"
+      ],
+      "meaningHi": "रंग-बिरंगे वस्त्रों और आभूषणों में सजी युवा गोपियाँ, जो आपस में स्नेह से जुड़ी हैं, कृष्ण को घेरे हुए हैं। ध्यान का यह दृश्य व्रज के लोगों के बीच के अपनापे को दिखाता है।",
+      "meaningEn": "Young gopis in colourful dress and ornaments gather around Krishna, drawn close to one another. The scene places the meditation in the midst of Vraja’s close-knit community.",
+      "meaningGu": "રંગબેરંગી વસ્ત્રો અને આભૂષણોથી સજેલી યુવાન ગોપીઓ પરસ્પર સ્નેહથી જોડાઈને કૃષ્ણની આસપાસ ઊભી છે. ધ્યાનનું આ દૃશ્ય વ્રજના લોકો વચ્ચેનો સ્નેહ બતાવે છે.",
+      "meaningKn": "ಬಣ್ಣಬಣ್ಣದ ಬಟ್ಟೆ ಮತ್ತು ಆಭರಣಗಳನ್ನು ತೊಟ್ಟ ಯುವ ಗೋಪಿಕೆಯರು ಪರಸ್ಪರ ಒಡನಾಟದಿಂದ ಕೃಷ್ಣನ ಸುತ್ತ ಸೇರಿದ್ದಾರೆ. ಧ್ಯಾನದ ಈ ದೃಶ್ಯವು ವ್ರಜದ ಜನರ ನಡುವಿನ ಆತ್ಮೀಯತೆಯನ್ನು ತೋರಿಸುತ್ತದೆ."
+    },
+    {
+      "id": "gopala-stotram-8",
+      "number": 8,
+      "labelHi": "श्लोक · ८",
+      "labelEn": "Verse · 8",
+      "lines": [
+        "प्रभिन्नाञ्जनकालिन्दीजलकेलिकलोत्सुकम्।",
+        "योधयन्तं क्वचिद्गोपान् व्याहरन्तं गवां गणम्॥"
+      ],
+      "linesEn": [
+        "prabhinnāñjanakālindījalakelikalotsukam",
+        "yodhayantaṃ kvachidgopān vyāharantaṃ gavāṃ gaṇam"
+      ],
+      "meaningHi": "काजल जैसे गहरे यमुना-जल में कृष्ण खेलने को उत्सुक हैं। कभी वे ग्वालों के साथ खेल की होड़ में लगते हैं, कभी गायों के झुंड को पुकारते हैं। यह गोपाल के रोज़ के जीवन का स्मरण है।",
+      "meaningEn": "Krishna is eager to play in the Yamuna, whose waters are dark as kohl. Sometimes he challenges the cowherds in play, and sometimes he calls the herd. These are scenes from Gopala’s everyday life.",
+      "meaningGu": "કાજળ જેવાં ઘેરાં યમુનાજળમાં કૃષ્ણ રમવા ઉત્સુક છે. ક્યારેક તેઓ ગોવાળો સાથે રમતમાં હરીફાઈ કરે છે અને ક્યારેક ગાયોના ધણને બોલાવે છે. આ ગોપાલના રોજિંદા જીવનનું સ્મરણ છે.",
+      "meaningKn": "ಕಾಡಿಗೆಯಂತೆ ಕಪ್ಪಾದ ಯಮುನೆಯ ನೀರಿನಲ್ಲಿ ಆಡಲು ಕೃಷ್ಣನು ಉತ್ಸುಕನಾಗಿದ್ದಾನೆ. ಒಮ್ಮೆ ಗೋಪಾಲರೊಂದಿಗೆ ಆಟದ ಸೆಣೆಸಾಟದಲ್ಲಿ ತೊಡಗುತ್ತಾನೆ, ಇನ್ನೊಮ್ಮೆ ಹಸುಗಳ ಹಿಂಡನ್ನು ಕರೆಯುತ್ತಾನೆ. ಇದು ಗೋಪಾಲನ ದಿನನಿತ್ಯದ ಬದುಕಿನ ನೆನಪು."
+    },
+    {
+      "id": "gopala-stotram-9",
+      "number": 9,
+      "labelHi": "श्लोक · ९",
+      "labelEn": "Verse · 9",
+      "lines": [
+        "कालिन्दीजलसंसर्गिशीतलानिलसेविते।",
+        "कदम्बपादपच्छाये स्थितं वृन्दावने क्वचित्॥"
+      ],
+      "linesEn": [
+        "kālindījalasaṃsargiśhītalānilasevite",
+        "kadambapādapachchhāye sthitaṃ vṛindāvane kvachit"
+      ],
+      "meaningHi": "कभी कृष्ण वृन्दावन में कदम्ब के पेड़ की छाया में ठहरते हैं, जहाँ यमुना के पानी को छूकर ठंडी हवा आती है। इस श्लोक में वृन्दावन की शान्ति ध्यान का हिस्सा है।",
+      "meaningEn": "At times Krishna rests in Vrindavan in the shade of a kadamba tree, where a cool breeze comes off the Yamuna. The quiet of the grove becomes part of the meditation.",
+      "meaningGu": "ક્યારેક કૃષ્ણ વૃંદાવનમાં કદંબના ઝાડની છાયામાં થોભે છે, જ્યાં યમુનાના જળને અડીને ઠંડો પવન આવે છે. આ શ્લોકમાં વૃંદાવનની શાંતિ પણ ધ્યાનનો ભાગ બને છે.",
+      "meaningKn": "ಕೆಲವೊಮ್ಮೆ ಕೃಷ್ಣನು ವೃಂದಾವನದ ಕದಂಬ ಮರದ ನೆರಳಲ್ಲಿ ನಿಲ್ಲುತ್ತಾನೆ. ಅಲ್ಲಿ ಯಮುನೆಯ ನೀರನ್ನು ಸವರಿಕೊಂಡು ತಂಪು ಗಾಳಿ ಬೀಸುತ್ತದೆ. ವೃಂದಾವನದ ಈ ನೆಮ್ಮದಿಯೂ ಧ್ಯಾನದ ಭಾಗವಾಗುತ್ತದೆ."
+    },
+    {
+      "id": "gopala-stotram-10",
+      "number": 10,
+      "labelHi": "श्लोक · १०",
+      "labelEn": "Verse · 10",
+      "lines": [
+        "रत्नभूधरसंलग्नरत्नासनपरिग्रहम्।",
+        "कल्पपादपमध्यस्थहेममण्डपिकागतम्॥"
+      ],
+      "linesEn": [
+        "ratnabhūdharasaṃlagnaratnāsanaparigraham",
+        "kalpapādapamadhyasthahemamaṇḍapikāgatam"
+      ],
+      "meaningHi": "कल्पवृक्षों के बीच बने स्वर्णमण्डप में, रत्नों वाली पहाड़ी पर रखे रत्नजटित आसन पर कृष्ण विराजते हैं। यह छवि उसी गोपाल के दिव्य ऐश्वर्य का ध्यान कराती है।",
+      "meaningEn": "Krishna takes a jewelled seat on a hill of gems, in a golden pavilion among wish-fulfilling trees. This image draws the devotee’s attention to Gopala’s divine splendour.",
+      "meaningGu": "કલ્પવૃક્ષોની વચ્ચેના સુવર્ણમંડપમાં, રત્નોની ટેકરી પર રાખેલા રત્નજડિત આસન પર કૃષ્ણ બિરાજે છે. આ છબી એ જ ગોપાલના દિવ્ય વૈભવનું ધ્યાન કરાવે છે.",
+      "meaningKn": "ಕಲ್ಪವೃಕ್ಷಗಳ ನಡುವಿನ ಚಿನ್ನದ ಮಂಟಪದಲ್ಲಿ, ರತ್ನಗಳ ಗುಡ್ಡದ ಮೇಲಿರುವ ರತ್ನಖಚಿತ ಆಸನದಲ್ಲಿ ಕೃಷ್ಣನು ಕುಳಿತಿದ್ದಾನೆ. ಈ ಚಿತ್ರವು ಗೋಪಾಲನ ದಿವ್ಯ ವೈಭವವನ್ನು ಧ್ಯಾನಿಸಲು ನೆರವಾಗುತ್ತದೆ."
+    },
+    {
+      "id": "gopala-stotram-11",
+      "number": 11,
+      "labelHi": "श्लोक · ११",
+      "labelEn": "Verse · 11",
+      "lines": [
+        "वसन्तकुसुमामोदसुरभीकृतदिङ्मुखे।",
+        "गोवर्धनगिरौ रम्ये स्थितं रासरसोत्सुकम्॥"
+      ],
+      "linesEn": [
+        "vasantakusumāmodasurabhīkṛitadiṅmukhe",
+        "govardhanagirau ramye sthitaṃ rāsarasotsukam"
+      ],
+      "meaningHi": "वसन्त के फूलों की सुगन्ध से सभी दिशाएँ महक उठी हैं। रमणीय गोवर्धन पर कृष्ण रास के आनन्द के लिए उत्सुक हैं। यह पद व्रज की रासलीला का स्मरण कराता है।",
+      "meaningEn": "The scent of spring flowers fills the air in every direction. On beautiful Govardhan, Krishna looks forward to the joy of the rasa dance. The verse recalls this beloved episode of Vraja.",
+      "meaningGu": "વસંતનાં ફૂલોની સુગંધથી બધી દિશાઓ મહેકે છે. રમણીય ગોવર્ધન પર કૃષ્ણ રાસના આનંદ માટે ઉત્સુક છે. આ પદ વ્રજની રાસલીલાનું સ્મરણ કરાવે છે.",
+      "meaningKn": "ವಸಂತದ ಹೂಗಳ ಪರಿಮಳ ಎಲ್ಲ ದಿಕ್ಕುಗಳನ್ನೂ ತುಂಬಿದೆ. ಸುಂದರ ಗೋವರ್ಧನದಲ್ಲಿ ಕೃಷ್ಣನು ರಾಸನೃತ್ಯದ ಆನಂದವನ್ನು ಎದುರುನೋಡುತ್ತಾನೆ. ಈ ಪದ್ಯವು ವ್ರಜದ ರಾಸಲೀಲೆಯನ್ನು ನೆನಪಿಸುತ್ತದೆ."
+    },
+    {
+      "id": "gopala-stotram-12",
+      "number": 12,
+      "labelHi": "श्लोक · १२",
+      "labelEn": "Verse · 12",
+      "lines": [
+        "सव्यहस्ततलन्यस्तगिरिवर्यातपत्रकम्।",
+        "खण्डिताखण्डलोन्मुक्तमुक्तासारघनाघनम्॥"
+      ],
+      "linesEn": [
+        "savyahastatalanyastagirivaryātapatrakam",
+        "khaṇḍitākhaṇḍalonmuktamuktāsāraghanāghanam"
+      ],
+      "meaningHi": "कृष्ण ने अपनी बायीं हथेली पर गोवर्धन पर्वत को छत्र की तरह उठाया और इन्द्र के भेजे घने मेघों की मूसलाधार वर्षा को निष्फल कर दिया। इस लीला का ध्यान करते हुए भक्त व्रजवासियों को मिली शरण याद करता है।",
+      "meaningEn": "Krishna holds Govardhan like an umbrella on his left palm and breaks the force of the downpour from Indra’s heavy clouds. The devotee remembers the shelter he gave the people of Vraja.",
+      "meaningGu": "કૃષ્ણે ડાબી હથેળી પર ગોવર્ધનને છત્રની જેમ ઉપાડી ઇન્દ્રનાં ઘેરાં વાદળોના ધોધમાર વરસાદનું જોર તોડી નાખ્યું. ભક્ત આ લીલામાં વ્રજવાસીઓને મળેલો આશ્રય યાદ કરે છે.",
+      "meaningKn": "ಕೃಷ್ಣನು ಗೋವರ್ಧನವನ್ನು ತನ್ನ ಎಡ ಅಂಗೈಯಲ್ಲಿ ಕೊಡೆಯಂತೆ ಎತ್ತಿ, ಇಂದ್ರ ಕಳುಹಿಸಿದ ದಟ್ಟ ಮೋಡಗಳ ಧಾರಾಕಾರ ಮಳೆಯ ಬಲವನ್ನು ಮುರಿದನು. ಈ ಲೀಲೆಯನ್ನು ಧ್ಯಾನಿಸುವಾಗ ಭಕ್ತನು ವ್ರಜದ ಜನರಿಗೆ ದೊರೆತ ಆಶ್ರಯವನ್ನು ನೆನಪಿಸಿಕೊಳ್ಳುತ್ತಾನೆ."
+    },
+    {
+      "id": "gopala-stotram-13",
+      "number": 13,
+      "labelHi": "श्लोक · १३",
+      "labelEn": "Verse · 13",
+      "lines": [
+        "वेणुवाद्यमहोल्लासकृतहुङ्कारनिःस्वनैः।",
+        "सवत्सैरुन्मुखैः शश्वद्गोकुलैरभिवीक्षितम्॥"
+      ],
+      "linesEn": [
+        "veṇuvādyamahollāsakṛitahuṅkāraniḥsvanaiḥ",
+        "savatsairunmukhaiḥ śhaśvadgokulairabhivīkṣhitam"
+      ],
+      "meaningHi": "बाँसुरी सुनकर हर्षित गायों के झुंड रँभाते हैं। बछड़ों के साथ वे मुख उठाकर कृष्ण की ओर देखते रहते हैं। यह दृश्य बताता है कि गोपाल के प्रति व्रज का स्नेह पशुओं तक फैला है।",
+      "meaningEn": "Delighted by the flute, the herds low and lift their heads with their calves, keeping their gaze on Krishna. The scene shows that Vraja’s affection for Gopala extends to its animals.",
+      "meaningGu": "વાંસળીના સૂરથી આનંદિત ગાયો ભાંભરે છે અને વાછરડાં સાથે માથું ઊંચું કરીને કૃષ્ણ તરફ જોયા કરે છે. આ દૃશ્યમાં ગોપાલ પ્રત્યેનો વ્રજનો સ્નેહ પશુઓમાં પણ દેખાય છે.",
+      "meaningKn": "ಕೊಳಲಿನ ನಾದಕ್ಕೆ ಸಂತೋಷಗೊಂಡ ಹಸುಗಳ ಹಿಂಡುಗಳು ಅಂಬೆನ್ನುತ್ತವೆ. ಕರುಗಳೊಂದಿಗೆ ತಲೆಯೆತ್ತಿ ಕೃಷ್ಣನನ್ನೇ ನೋಡುತ್ತವೆ. ಗೋಪಾಲನ ಮೇಲಿನ ವ್ರಜದ ಪ್ರೀತಿ ಪ್ರಾಣಿಗಳಲ್ಲಿಯೂ ಕಾಣುತ್ತದೆ."
+    },
+    {
+      "id": "gopala-stotram-14",
+      "number": 14,
+      "labelHi": "श्लोक · १४",
+      "labelEn": "Verse · 14",
+      "lines": [
+        "कृष्णमेवानुगायद्भिस्तच्चेष्टावशवर्तिभिः।",
+        "दण्डपाशोद्यतकरैर्गोपालैरुपशोभितम्॥"
+      ],
+      "linesEn": [
+        "kṛiṣṇamevānugāyadbhistachcheṣṭāvaśhavartibhiḥ",
+        "daṇḍapāśhodyatakarairgopālairupaśhobhitam"
+      ],
+      "meaningHi": "हाथों में लाठी और रस्सी लिए ग्वाले कृष्ण के साथ गाते हैं और उनकी चाल-ढाल का अनुसरण करते हैं। स्तुति में ये साथी गोपाल के जीवन का अभिन्न हिस्सा हैं।",
+      "meaningEn": "Cowherds with staffs and ropes in hand sing along with Krishna and follow his gestures. The hymn gives his companions a place in the devotee’s remembrance of Gopala.",
+      "meaningGu": "હાથમાં લાકડી અને દોરડાં ધરાવતા ગોવાળો કૃષ્ણ સાથે ગાય છે અને તેમની ચેષ્ટાઓને અનુસરે છે. સ્તોત્રમાં આ સાથીઓ પણ ગોપાલના સ્મરણનો ભાગ બને છે.",
+      "meaningKn": "ಕೈಯಲ್ಲಿ ಕೋಲು ಮತ್ತು ಹಗ್ಗ ಹಿಡಿದ ಗೋಪಾಲರು ಕೃಷ್ಣನ ಜೊತೆಗೆ ಹಾಡುತ್ತಾರೆ ಮತ್ತು ಅವನ ಚಲನೆಗಳನ್ನು ಅನುಸರಿಸುತ್ತಾರೆ. ಗೋಪಾಲನ ಸ್ಮರಣೆಯಲ್ಲಿ ಈ ಗೆಳೆಯರಿಗೂ ಸ್ತೋತ್ರವು ಸ್ಥಾನ ನೀಡುತ್ತದೆ."
+    },
+    {
+      "id": "gopala-stotram-15",
+      "number": 15,
+      "labelHi": "श्लोक · १५",
+      "labelEn": "Verse · 15",
+      "lines": [
+        "नारदाद्यैर्मुनिश्रेष्ठैर्वेदवेदाङ्गपारगैः।",
+        "प्रीतिसुस्निग्धया वाचा स्तूयमानं परात्परम्॥"
+      ],
+      "linesEn": [
+        "nāradādyairmuniśreṣṭhairvedavedāṅgapāragaiḥ",
+        "prītisusnigdhayā vāchā stūyamānaṃ parātparam"
+      ],
+      "meaningHi": "वेद और वेदाङ्गों के पारगामी नारद जैसे श्रेष्ठ मुनि, सबसे परम उस कृष्ण की प्रेमभरी वाणी से स्तुति करते हैं। यह श्लोक दिखाता है कि ऋषियों का ज्ञान भी स्नेहपूर्ण भक्ति में व्यक्त होता है।",
+      "meaningEn": "Narada and other great sages, versed in the Vedas and Vedangas, praise Krishna, the highest of all, in words full of affection. Their learning finds expression in loving devotion.",
+      "meaningGu": "વેદ અને વેદાંગોના પારંગત નારદ જેવા શ્રેષ્ઠ ઋષિઓ સર્વોપરી કૃષ્ણની પ્રેમભરી વાણીથી સ્તુતિ કરે છે. તેમનું જ્ઞાન સ્નેહભરી ભક્તિમાં વ્યક્ત થાય છે.",
+      "meaningKn": "ವೇದ ಮತ್ತು ವೇದಾಂಗಗಳನ್ನು ಬಲ್ಲ ನಾರದ ಮೊದಲಾದ ಶ್ರೇಷ್ಠ ಋಷಿಗಳು ಎಲ್ಲರಿಗಿಂತ ಪರಮನಾದ ಕೃಷ್ಣನನ್ನು ಪ್ರೀತಿಯ ಮಾತುಗಳಿಂದ ಸ್ತುತಿಸುತ್ತಾರೆ. ಅವರ ಜ್ಞಾನವು ಪ್ರೀತಿಪೂರ್ಣ ಭಕ್ತಿಯಲ್ಲಿ ವ್ಯಕ್ತವಾಗುತ್ತದೆ."
+    },
+    {
+      "id": "gopala-stotram-16",
+      "number": 16,
+      "labelHi": "श्लोक · १६",
+      "labelEn": "Verse · 16",
+      "lines": [
+        "य एवं चिन्तयेद्देवं भक्त्या संस्तौति मानवः।",
+        "त्रिसन्ध्यं तस्य तुष्टोऽसौ ददाति वरमीप्सितम्॥"
+      ],
+      "linesEn": [
+        "ya evaṃ chintayeddevaṃ bhaktyā saṃstauti mānavaḥ",
+        "trisandhyaṃ tasya tuṣṭo'sau dadāti varamīpsitam"
+      ],
+      "meaningHi": "फलश्रुति कहती है कि जो भक्त सुबह, दोपहर और संध्या में इस रूप का ध्यान कर श्रद्धा से स्तुति करता है, उससे प्रसन्न कृष्ण उसे मनचाहा वर देते हैं। यह स्तोत्र दिन के तीन समयों में भक्ति का स्मरण करने की परम्परा बताता है।",
+      "meaningEn": "The hymn’s closing praise says that Krishna is pleased with those who meditate on him and recite with devotion at dawn, midday and dusk, and grants their chosen boon. The verse describes a tradition of returning to remembrance at three points in the day.",
+      "meaningGu": "ફળશ્રુતિ કહે છે કે જે ભક્ત સવાર, બપોર અને સાંજે આ રૂપનું ધ્યાન કરીને શ્રદ્ધાથી સ્તુતિ કરે છે, તેનાથી પ્રસન્ન કૃષ્ણ તેને ઇચ્છિત વર આપે છે. આ પદ દિવસમાં ત્રણ વખત ભક્તિનું સ્મરણ કરવાની પરંપરા જણાવે છે.",
+      "meaningKn": "ಬೆಳಿಗ್ಗೆ, ಮಧ್ಯಾಹ್ನ ಮತ್ತು ಸಂಜೆ ಈ ರೂಪವನ್ನು ಧ್ಯಾನಿಸಿ ಭಕ್ತಿಯಿಂದ ಸ್ತುತಿಸುವವರಿಗೆ ಪ್ರಸನ್ನನಾದ ಕೃಷ್ಣನು ಬಯಸಿದ ವರ ನೀಡುತ್ತಾನೆ ಎಂದು ಫಲಶ್ರುತಿ ಹೇಳುತ್ತದೆ. ಈ ಪದ್ಯವು ದಿನದ ಮೂರು ಹೊತ್ತು ಭಕ್ತಿಯಿಂದ ಸ್ಮರಿಸುವ ಸಂಪ್ರದಾಯವನ್ನು ತಿಳಿಸುತ್ತದೆ."
+    },
+    {
+      "id": "gopala-stotram-17",
+      "number": 17,
+      "labelHi": "श्लोक · १७",
+      "labelEn": "Verse · 17",
+      "lines": [
+        "राजवल्लभतामेति भवेत्सर्वजनप्रियः।",
+        "अचलां श्रियमाप्नोति स वाग्मी जायते ध्रुवम्॥"
+      ],
+      "linesEn": [
+        "rājavallabhatāmeti bhavetsarvajanapriyaḥ",
+        "achalāṃ śriyamāpnoti sa vāgmī jāyate dhruvam"
+      ],
+      "meaningHi": "अन्तिम फलश्रुति राजसम्मान, जनप्रियता, स्थिर समृद्धि और वाक्पटुता को स्तोत्रपाठ के फल के रूप में गिनाती है। इन पारम्परिक कामनाओं के साथ गोपाल की स्तुति पूरी होती है।",
+      "meaningEn": "The final verse names royal favour, goodwill among people, enduring prosperity and eloquence as fruits of the recitation. These traditional aspirations bring the hymn to a close.",
+      "meaningGu": "અંતિમ ફળશ્રુતિ રાજાનું માન, લોકપ્રિયતા, સ્થિર સમૃદ્ધિ અને વાણીની કુશળતાને સ્તોત્રપાઠનાં ફળ તરીકે ગણાવે છે. આ પરંપરાગત અભિલાષાઓ સાથે ગોપાલની સ્તુતિ પૂરી થાય છે.",
+      "meaningKn": "ಕೊನೆಯ ಫಲಶ್ರುತಿಯು ರಾಜನ ಮನ್ನಣೆ, ಜನರ ಒಲವು, ಸ್ಥಿರ ಸಮೃದ್ಧಿ ಮತ್ತು ಮಾತಿನ ಚಾತುರ್ಯವನ್ನು ಪಠಣದ ಫಲಗಳೆಂದು ಹೇಳುತ್ತದೆ. ಈ ಸಾಂಪ್ರದಾಯಿಕ ಆಶಯಗಳೊಂದಿಗೆ ಗೋಪಾಲನ ಸ್ತುತಿ ಮುಗಿಯುತ್ತದೆ."
+    }
+  ]
+}

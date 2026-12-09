@@ -127,7 +127,7 @@ export function armNotificationFamily(prefix: string, slots: readonly FamilySlot
 }
 
 /** Cancel every pending notification the family owns, leaving the others untouched. */
-export function cancelNotificationFamily(prefix: string): Promise<void> {
+export function cancelNotificationFamily(prefix: string, shouldCancel?: (identifier: string) => boolean): Promise<void> {
   return serially(prefix, async () => {
     if (armed.get(prefix) === NOTHING_ARMED) return;
     armed.delete(prefix);
@@ -136,10 +136,10 @@ export function cancelNotificationFamily(prefix: string): Promise<void> {
     try {
       await Promise.all(
         pending
-          .filter(n => n.identifier.startsWith(prefix))
+          .filter(n => n.identifier.startsWith(prefix) && (!shouldCancel || shouldCancel(n.identifier)))
           .map(n => Notifications.cancelScheduledNotificationAsync(n.identifier))
       );
-      armed.set(prefix, NOTHING_ARMED);
+      if (!shouldCancel) armed.set(prefix, NOTHING_ARMED);
     } finally {
       wrote(prefix);
     }

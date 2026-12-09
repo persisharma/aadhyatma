@@ -27,25 +27,34 @@ import { useRatingAsk } from '@/contexts/ratingAsk';
  */
 export default function RoutineCelebrationOverlay() {
   const { lang } = useGitaLanguage();
-  const { entries, doneCount, total, hasRoutine } = useRoutineToday();
-  const { celebratedSignatureToday, markCelebrated, isLoading } = useRoutines();
+  const { entries, doneCount, total, hasRoutine, completionLoading } = useRoutineToday();
+  const { celebratedSignatureToday, markCelebrated, isLoading, listStatus, doneStatus, celebrationStatus, recoveredCelebration } = useRoutines();
   const requestRatingAsk = useRatingAsk();
 
   const status = bannerStatus({ hasRoutine, doneCount, total });
   const sig = completionSignature(entries.map((e) => e.key));
-  const fire = shouldCelebrateCompletion(status, sig, celebratedSignatureToday, !isLoading);
+  const fire = shouldCelebrateCompletion(status, sig, celebratedSignatureToday, !isLoading && ![listStatus, doneStatus, celebrationStatus].includes('error'));
 
   const [shower, setShower] = useState<{ caption: string; sig: string } | null>(null);
   const firedSig = useRef<string | null>(null);
 
+  // A damaged celebration record cannot tell us whether a completed set
+  // already played. Establish the initial state without replaying or saving it.
+  const initialCompleteSet = useRef<string | null | undefined>(undefined);
   useEffect(() => {
+    if (recoveredCelebration) {
+      if (isLoading || completionLoading || listStatus !== 'ready' || doneStatus !== 'ready') return;
+      if (initialCompleteSet.current === undefined) initialCompleteSet.current = fire ? sig : null;
+      if (fire && initialCompleteSet.current === sig) return;
+      initialCompleteSet.current = null;
+    }
     if (!fire || firedSig.current === sig) return;
     firedSig.current = sig;
     const caption = contentByLang(lang, 'साधना पूर्ण · आज', 'Complete for today');
     setShower({ caption, sig });
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
     markCelebrated(sig);
-  }, [fire, sig, lang, markCelebrated]);
+  }, [fire, sig, lang, markCelebrated, recoveredCelebration, isLoading, completionLoading, listStatus, doneStatus]);
 
   if (!shower) return null;
   return (

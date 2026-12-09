@@ -4,7 +4,7 @@ import { useRoutines } from '@/contexts/RoutineContext';
 import { useNotificationPreferences } from '@/contexts/NotificationPreferencesContext';
 import { useGitaLanguage } from '@/data/gita/language';
 import { useRoutineToday } from '@/data/routine/useRoutineToday';
-import { scheduleRoutineReminders, cancelAllRoutineReminders } from '@/notifications/routineScheduler';
+import { scheduleRoutineReminders, cancelAllRoutineReminders, pruneDisabledRoutineReminders } from '@/notifications/routineScheduler';
 import type { RoutineReminderInput } from '@/notifications/routineReminderPure';
 
 /**
@@ -21,8 +21,8 @@ import type { RoutineReminderInput } from '@/notifications/routineReminderPure';
  * RoutineDetail toggle owns the ask).
  */
 export default function RoutineReminderScheduler() {
-  const { routines, isLoading } = useRoutines();
-  const { permissionStatus } = useNotificationPreferences();
+  const { routines, listStatus, doneStatus } = useRoutines();
+  const { permissionStatus, isLoading: permissionLoading } = useNotificationPreferences();
   const { lang } = useGitaLanguage();
   const today = useRoutineToday();
   const [foregroundTick, setForegroundTick] = useState(0);
@@ -54,14 +54,19 @@ export default function RoutineReminderScheduler() {
   }, [today.entries]);
 
   useEffect(() => {
-    if (isLoading) return undefined;
+    if (permissionLoading) return undefined;
     let cancelled = false;
     (async () => {
-      if (permissionStatus !== 'granted') {
+      if (permissionStatus === 'denied') {
         // Grant revoked (or never given): drop our slots but leave each
         // routine's stored `reminder` intact, so a re-grant restores them
         // without re-setup (§5.2).
         await cancelAllRoutineReminders().catch(() => undefined);
+        return;
+      }
+      if (permissionStatus !== 'granted' || listStatus !== 'ready') return;
+      if (doneStatus !== 'ready' || today.completionLoading) {
+        await pruneDisabledRoutineReminders(new Set(routines.filter(r => r.reminder).map(r => r.id))).catch(() => undefined);
         return;
       }
       const completed = new Set(completedTodaySignature.split('|').filter(Boolean));
@@ -87,12 +92,12 @@ export default function RoutineReminderScheduler() {
         });
       }
       if (cancelled) return;
-      await scheduleRoutineReminders(inputs, new Date(), lang).catch(() => undefined);
+      await scheduleRoutineReminders(inputs, new Date(), lang, () => !cancelled).catch(() => undefined);
     })();
     return () => {
       cancelled = true;
     };
-  }, [isLoading, routines, permissionStatus, completedTodaySignature, lang, foregroundTick]);
+  }, [permissionLoading, listStatus, doneStatus, today.completionLoading, routines, permissionStatus, completedTodaySignature, lang, foregroundTick]);
 
   return null;
 }

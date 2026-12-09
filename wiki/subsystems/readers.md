@@ -2,7 +2,7 @@
 title: Readers
 type: subsystem
 sources: [mobile/src/components/AutoSlideScrollView.tsx, mobile/src/screens/_useAutoSlide.ts, mobile/src/utils/autoSlideStore.ts, mobile/src/components/AutoSlideButton.tsx, mobile/src/screens/GarudPuranReaderScreen.tsx, mobile/src/screens/GarudPuranChaptersScreen.tsx, mobile/src/data/garud-puran/index.ts, mobile/src/screens/DailyBhaktiScreen.tsx, mobile/src/components/ReadingArtwork.tsx, mobile/src/components/ProseReadingCard.tsx, mobile/src/components/ProseParagraph.tsx, mobile/src/components/ReaderHeader.tsx, mobile/src/screens/_useReaderReadAloud.ts, mobile/src/components/readAloud/ReadAloudButton.tsx, mobile/src/data/valmiki-ramayan/index.ts, mobile/src/screens/GitaReaderScreen.tsx, mobile/src/screens/ValmikiRamayanReaderScreen.tsx, mobile/src/screens/ShivaStrotamReaderScreen.tsx, mobile/src/screens/SundarkandReaderScreen.tsx, mobile/src/screens/DurgaStotramReaderScreen.tsx, mobile/src/screens/AshtakamReaderScreen.tsx, mobile/src/data/ashtakam/index.ts, mobile/src/data/aarti/ids.ts, mobile/src/data/aarti/index.ts, mobile/src/data/aarti/shani-aarti.json, mobile/src/data/aarti/dattatreya-aarti.json, mobile/src/data/surya-chalisa/surya-chalisa.json, mobile/src/data/chalisaRegistry.ts, mobile/src/data/texts.ts, mobile/src/screens/_useSafeChapter.ts, mobile/src/components/NextChapterCard.tsx, mobile/src/components/PrevChapterCard.tsx, mobile/src/components/AddToRoutineButton.tsx, mobile/src/screens/__tests__/readerAutoAdvance.test.tsx, mobile/src/screens/__tests__/gitaAutoAdvance.test.tsx, mobile/src/screens/__tests__/AshtakamReaderScreen.test.tsx, scripts/build-valmiki-ramayan.py, mobile/src/data/japam/index.ts, mobile/src/data/backgrounds.ts, RULEBOOK.md]
-last_verified_date: 2026-11-18
+last_verified_date: 2026-12-08
 confidence: high
 status: current
 ---
@@ -179,12 +179,29 @@ the eight other additions contribute 72 pages. Jay Adhya Shakti stays at index 1
 Shani at 11 and Dattatreya at 12; this PR appends nine IDs at positions 13–21.
 Native/test evidence is kept in the integration review linked by the audit.
 
+**Page counter and jump (19 Nov 2026, design.md §94, RULEBOOK §3 "Reader page counter").**
+The `n / total` in every reader's `ReaderHeader` is the shared `ReaderPageCounter`,
+a button that opens `PageJumpSheet` (the Gita verse sheet without the chapter
+field). FlatList readers spread `useReaderJump({ listRef, offset, setCurrentIndex,
+readAloud, autoSlide })` (`screens/_useReaderJump.ts`) onto it: opening stops both
+hands-free modes, and the jump sets the index and calls `scrollToIndex` without
+animation, adding the reader's `offset` where a previous-chapter card is prepended.
+Sanatan, Kids Stories and the comic call their own page function from `onJump`;
+the Gita passes `onPress` and keeps its chapter + verse sheet. The jump stays
+inside the open chapter everywhere except the Gita. The accessibility label is the
+literal counter ("3 / 12") and the action is the hint, because about 630 Maestro
+assertions read the counter text. `components/__tests__/ReaderPageCounter.test.tsx`
+carries a guard that scans every screen: any file styling its own
+`typography.pageCounter`, or a `*ReaderScreen.tsx` without `<ReaderPageCounter`, fails.
+
 **Tests:** `readerAutoAdvance.test.tsx` enforces the auto-advance contract for every
 multi-chapter reader (transition injected at chapter 1's tail, prev-transition at chapter 2's
 head, no trailing transition on the final chapter, and `navigation.replace` fires on the
 transition page). `gitaAutoAdvance.test.tsx` covers the Gita swipe path Maestro can't drive
 (velocity-scrolled, ~47 swipes). Each reader also has a chapter-1 smoke test (RULEBOOK §3
 *Reader smoke test*).
+
+**Saved reading position recovery (design.md §40).** If the initial read and both automatic retries fail, the shared chapter lists and the Gita/Bhāgavatam reader offer Retry. Each tap rechecks the whole map once. A successful check keeps the current page and the original stored bytes. The next page change can save, and the book card can offer its usual resume sheet. A map containing an invalid entry keeps saving paused. See the [rendered examples and reproduction](../../docs/engineering/evidence/reading-position-retry/README.md).
 
 **Read coverage (Oct 2026, design.md §84).** Separate from the saved *position*
 (`ReadingProgressContext`, one cursor per subsection that Start Over rewinds), coverage records
@@ -345,6 +362,16 @@ bookmarks, read-aloud source data and verse IDs remain unchanged. `DevotionalVer
 keeps charan rows at compact/large text sizes, allowing each row to wrap and the
 paper to grow; no layout event or timeout merges rows into a flowing paragraph.
 
+**All Granth, December 2026.** Sundarkand's page did not pass its label, so
+`चौपाई २१·५` sat over a verse ending `॥5॥`; it now does, and the Mānas/Vālmīki
+re-exports inherit it. `granthVerseParity.test.ts` (in `test:data`) walks every
+verse of every active Granth through the label its page passes and fails on a
+repeated number, a number in the romanization or at the end of a meaning, or a
+`भावार्थ:-` hyphen; a new Granth without a `READERS` row fails it.
+`granthVerseNumberOnce.test.tsx` renders the Gita and Mānas pages in four
+languages. Vālmīki's leading `—`/`–` is the Gita Press continuation mark (a
+sentence carried over from the previous verse) and is deliberately kept.
+
 B1 Satyanarayan Aarti (17 Nov 2026) appends index 22 with nine pages from the complete dated 1930 edition. Puja instructions and ref now select this aarti; previous positions are preserved. Existing Vishnu artwork is reused. Source variants and native-pending acceptance: `docs/evaluations/b1-satyanarayan-aarti/review.md`.
 
 
@@ -353,3 +380,27 @@ B1 Satyanarayan Aarti (17 Nov 2026) appends index 22 with nine pages from the co
 `SaptashatiCoreScreen` uses the existing collection route and LibraryCard/ReaderHeader surfaces. It opens three preliminary readings (full Devi Kavacham, Argala, Kilak) followed by all thirteen chapter-specific Stuti sources. `data/saptashatiCore.ts` declares counts totaling 700 traditional numbered units; these include speaker announcements and short salutation units, not only full metrical verses. Ritual procedure is not bundled. Each chapter is a separate stable source, so returning to the collection selects the next chapter; this does not introduce automatic cross-source chapter advance.
 
 `getStuti` requires each chapter payload lazily. Catalog/search, static generated counts, artwork/backgrounds, discovery and verse-to-japa are integrated. New Daily Bhakti entries append to `versePoolFlat.ts`, preserving prior pool offsets. Chapter 1's IDs remain unchanged, as do saved references to the hidden old mixed Durga Kavach selection. Full source collation, original Hindi/English meaning decisions and exact exclusions are recorded in `docs/evaluations/remaining-content/saptashati-completion-sources.md`. Gujarati/Kannada retain the existing script/fallback policy. Browser component evidence and automated tests are distinct from still-pending native lifecycle, sharing, accessibility and performance acceptance. This section describes the PR implementation, not a merged release.
+
+Reader bookmark actions require a successful read of the complete local collection. More → Saved Verses offers Retry when a read fails or a stored record is unsupported.
+
+## Gopal Stotram
+
+`gopala-stotram` is the 17-verse Nārada Pañcarātra hymn beginning नवीननीरदश्यामं, including both phalashruti verses. The lazy payload in `data/stuti/gopala-stotram.json` records the collation and supplies original meanings in Hindi, English, Gujarati and Kannada. The shared Stuti reader opens from Stotram, the Krishna deity list, search and saved readings. Verse japa and Daily Bhakti use the same stable source ID. Krishna artwork comes from the existing reader, share and widget registries.
+
+### Katha Vachan
+
+Granth → Katha Vachan opens the 93-story Hindi manuscript in 19 ordered chapters.
+The catalog loads the chapter manifest. Entering a chapter loads its two to six
+stories from bundled JSON. Each story is one horizontally paged, vertically
+scrollable unit. The counter opens its chapter's story titles. Progress,
+bookmarks and search resolve the same one-based chapter and zero-based story
+index. Keep existing positions stable when extending the manuscript.
+
+Narration, the 22 original recitations, and the 93 passage references are readable
+offline. The optional source link opens the cited edition online. The manuscript
+and its read-aloud voice use Hindi in every interface language. A silent start
+marks Hindi unavailable for this session. The visible reader can retry on return
+from voice settings. Continue Reading uses the global Katha number. Both ends
+of a chapter have the shared swipe card and a button when a neighbour exists.
+Global search indexes each story's title, narration and reference in its own
+resumable step after the containing chapter loads.

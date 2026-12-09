@@ -57,3 +57,17 @@ Learnings are auto-captured after each /ship run. Read before starting the phase
 **Category:** error-handling
 **Example:** NewContentContext's load effect caught AsyncStorage.getItem rejection and left `knownIds=[]` with a comment "nothing is marked new (safe)". But `isNew = discoverableIds.includes(id) && !knownIds.includes(id)` — an empty knownIds marks EVERY entry NEW. The comment lied; the error path flashed NEW on all ~30 entries.
 **Resolution pattern:** For "highlight what's NOT in the seen-set" logic, the safe error fallback is the FULL set (everything seen → nothing highlighted), not the empty set. Write a test that forces the storage rejection and asserts the quiet state.
+
+### Pass a reader's CANONICAL page-total to a new per-reader hook, not a plausible sibling array length
+
+**Seen:** 1x — 2026-12-09
+**Category:** correctness
+**Example:** reading-complete wiring passed `chapter.stories.length` to KathaVachan's useReadingComplete, but the reader uses `chapter.verseCount` as its page total everywhere (ReaderPageCounter, ReadingProgressBar, the onScroll `index < chapter.verseCount` guard, the `storyIndex === chapter.verseCount - 1` last-page check). They happen to be equal today, but the hook must key off the same total the reader's own navigation does. Fixed to chapter.verseCount.
+**Resolution pattern:** When wiring a shared hook into a family of screens, for each screen read what variable the screen itself treats as "total pages" (the counter/progress/last-page guard) and pass exactly that — don't substitute a different-but-equal expression.
+
+### A resume/open-saved-content action must honor saved reading progress, not open verse 0
+
+**Seen:** 1x — 2026-12-09
+**Category:** correctness
+**Example:** JapmalaBanner chevron resumed a hymn via navigateToEntryStart (initialIndex:0), which the reader then auto-saved, overwriting the user's saved verse. Codex caught it.
+**Resolution pattern:** Reuse the listing-card resume path: `const p = getProgress(id); p ? navigateToProgress(nav, p) : navigateToEntryStart(nav, entry)`.

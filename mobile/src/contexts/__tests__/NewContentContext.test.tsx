@@ -79,6 +79,7 @@ describe('NewContentContext', () => {
     // valmiki-ramayan (granth) ships tagged addedInVersion 1.4.5, so it debuts as
     // NEW for upgraders — review finding #2 (previously untagged → silently seeded known).
     expect(captured.isNew('valmiki-ramayan')).toBe(true);
+    expect(captured.isNew('katha-vachan')).toBe(true);
     expect(captured.hasNewInCategory('granth')).toBe(true);
     expect(captured.hasNewInCategory('deity')).toBe(false);
   });
@@ -90,25 +91,25 @@ describe('NewContentContext', () => {
     expect(captured.hasNewInCategory('stotram')).toBe(false);
   });
 
-  test('markSeen clears NEW for one entry, persists, and leaves others new', async () => {
+  test.each(['krishna-stotram', 'katha-vachan'])('markSeen clears NEW for %s, persists, and leaves others new', async id => {
     mockStore['@vedansh/bookmarks'] = '[]';
     const tree1 = await mountAndHydrate();
-    expect(captured.isNew('krishna-stotram')).toBe(true);
+    expect(captured.isNew(id)).toBe(true);
 
     await act(async () => {
-      captured.markSeen('krishna-stotram');
+      captured.markSeen(id);
       await Promise.resolve();
     });
-    expect(captured.isNew('krishna-stotram')).toBe(false);
+    expect(captured.isNew(id)).toBe(false);
     expect(captured.isNew('bajrang-baan')).toBe(true);
-    expect(JSON.parse(mockStore[STORAGE_KEY]).knownIds).toContain('krishna-stotram');
+    expect(JSON.parse(mockStore[STORAGE_KEY]).knownIds).toContain(id);
 
     await act(async () => {
       tree1.unmount();
     });
     // Remount from persisted state.
     await mountAndHydrate();
-    expect(captured.isNew('krishna-stotram')).toBe(false);
+    expect(captured.isNew(id)).toBe(false);
     expect(captured.isNew('bajrang-baan')).toBe(true);
   });
 

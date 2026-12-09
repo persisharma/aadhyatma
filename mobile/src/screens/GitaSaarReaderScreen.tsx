@@ -14,7 +14,6 @@ import {
   NativeScrollEvent,
   NativeSyntheticEvent,
   StyleSheet,
-  Text,
   View,
   useWindowDimensions,
   type ViewToken,
@@ -34,6 +33,7 @@ import { useGitaLanguage } from '@/data/gita/language';
 import { useBookmarks } from '@/contexts/BookmarksContext';
 import { useReadingProgress } from '@/contexts/ReadingProgressContext';
 import { useReadDwell } from './_useReadDwell';
+import { useReadingComplete } from './_useReadingComplete';
 import BookmarkButton from '@/components/BookmarkButton';
 import ShareButton from '@/components/ShareButton';
 import JumpToStartButton from '@/components/JumpToStartButton';
@@ -46,6 +46,8 @@ import AddToRoutineButton from '@/components/AddToRoutineButton';
 import { clampIndex } from '@/utils/clamp';
 import { contentByLang, pick } from '@/utils/localize';
 import ReaderHeader from '@/components/ReaderHeader';
+import ReaderPageCounter from '@/components/ReaderPageCounter';
+import { useReaderJump } from './_useReaderJump';
 import AppIcon from '@/components/AppIcon';
 import ProseParagraph from '@/components/ProseParagraph';
 import { meaningToken } from '@/utils/langType';
@@ -98,8 +100,9 @@ export default function GitaSaarReaderScreen({ navigation, route }: Props) {
     isBookmarked,
     bookmarks,
     isLoading: bookmarksLoading,
+    readFailed,
   } = useBookmarks();
-  const { setProgress } = useReadingProgress();
+  const { setProgress } = useReadingProgress(route.params?.initialIndex ?? 0);
   const learning = useGitaSaarLearning();
   const { share, busy: shareBusy } = useShare();
   const { width } = useWindowDimensions();
@@ -162,6 +165,13 @@ export default function GitaSaarReaderScreen({ navigation, route }: Props) {
     currentIndex,
     listRef,
   });
+  const jump = useReaderJump({
+    listRef,
+    offset,
+    setCurrentIndex,
+    readAloud,
+    autoSlide,
+  });
 
   useEffect(() => {
     if (chapter == null) return;
@@ -173,6 +183,7 @@ export default function GitaSaarReaderScreen({ navigation, route }: Props) {
     });
   }, [chapter, currentIndex, setProgress]);
   useReadDwell(SOURCE_ID, chapter?.chapter, chapter ? currentIndex : -1);
+  useReadingComplete(chapter ? currentIndex : -1, verseCount, initialIndex);
 
   const viewabilityConfig = useRef({ itemVisiblePercentThreshold: 60 }).current;
 
@@ -330,25 +341,26 @@ export default function GitaSaarReaderScreen({ navigation, route }: Props) {
             onBack={() => navigation.goBack()}
             sideWidth={48}
             right={
-              <Text
-                style={[
-                  styles.counter,
-                  {
-                    color: colors.inkMuted,
-                    fontFamily: typography.pageCounter.fontFamily,
-                    fontSize: typography.pageCounter.fontSize,
-                    fontStyle: 'italic',
-                  },
-                ]}
-              >
-                {currentIndex + 1} / {verseCount}
-              </Text>
+              <ReaderPageCounter
+                current={currentIndex + 1}
+                total={verseCount}
+                {...jump}
+                onOpen={() => {
+                  // As every other page move here: a reflection may hold the keyboard.
+                  Keyboard.dismiss();
+                  jump.onOpen();
+                }}
+              />
             }
           />
 
           <ReadingProgressBar current={currentIndex + 1} total={verseCount} />
 
           <View style={styles.toggleRow}>
+            {/* स्वतः pinned top-left, inline — the app-wide auto-slide placement. */}
+            <View style={styles.autoSlideSlot}>
+              <AutoSlideButton control={autoSlide} floating={false} />
+            </View>
             <LanguageToggle />
             <AddToRoutineButton
               sourceId={SOURCE_ID}
@@ -433,8 +445,8 @@ export default function GitaSaarReaderScreen({ navigation, route }: Props) {
                       readAloud.stop();
                     }}
                     onSaveLearning={async (text) => {
-                      if (bookmarksLoading)
-                        throw new Error('Bookmarks are still loading');
+                      if (bookmarksLoading || readFailed)
+                        throw new Error('Saved verses are unavailable');
                       if (text.trim())
                         await learning.save(chapter.chapter, verseIdx, text);
                       else if (
@@ -561,8 +573,6 @@ export default function GitaSaarReaderScreen({ navigation, route }: Props) {
               onScrollToIndexFailed={() => undefined}
               style={styles.list}
             />
-            <AutoSlideButton control={autoSlide} />
-
             {currentIndex > 0 && (
               <JumpToStartButton onPress={goToStart} lang={lang} />
             )}
@@ -684,11 +694,6 @@ const styles = StyleSheet.create({
   safe: {
     flex: 1,
   },
-  counter: {
-    includeFontPadding: false,
-    minWidth: 48,
-    textAlign: 'right',
-  },
   toggleRow: {
     flexDirection: 'row',
     justifyContent: 'center',
@@ -704,6 +709,7 @@ const styles = StyleSheet.create({
     bottom: 12,
     justifyContent: 'center',
   },
+  autoSlideSlot: { position: 'absolute', left: 16, top: 6, bottom: 12, justifyContent: 'center' },
   listContainer: {
     flex: 1,
   },

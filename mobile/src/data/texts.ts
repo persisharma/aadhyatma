@@ -31,9 +31,11 @@ import {
   kalabhairavAshtakamTotal,
   shriSuktamTotal,
   kanakadharaStotramTotal,
+  gopalaStotramTotal,
   adityaHridayamTotal,
   kabirBhaktiDoheTotal,
   rahimBhaktiDoheTotal,
+  kathaCount,
   garudPuranTotal,
   garudPuranReadingCount,
   achyutashtakamTotal,
@@ -91,6 +93,8 @@ import {
   valmikiRamayanTotal,
   vishnuChalisaCounts,
   vishnuSahasranamaTotal,
+  bhagavatamVerseCount,
+  bhagavatamReadingCount,
 } from './verseCounts';
 import { japamMantras } from './japam';
 import { parshuramPublished } from './parshuramAvailability';
@@ -106,7 +110,10 @@ export type ContentCategory =
   | 'sanskar'
   | 'kavacham'
   | 'ashtakam'
-  | 'suktam';
+  | 'suktam'
+  // Bhajan text shelf (भजन संग्रह) — listed inside the Bhajan tab, not on the
+  // Home grid (`categories.ts` placement 'bhajan-tab'). design.md §34.1.
+  | 'bhajan';
 export type Deity =
   | 'rama'
   | 'krishna'
@@ -133,6 +140,7 @@ export type Deity =
   | 'parshuram';
 
 export type LibraryEntry = {
+  searchAliases?: readonly string[];
   id: string;
   nameHi: string;
   nameEn: string;
@@ -155,6 +163,24 @@ export type LibraryEntry = {
 };
 
 export const library: readonly LibraryEntry[] = [
+  { id: 'ganesh-sharanam', nameHi: 'गणेश शरणम्, शरणम् गणेश', nameEn: 'Ganesh Sharanam', sub: '१ पद · अर्थ सहित', subEn: '1 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['ganesha'], verseCount: 1 },
+  { id: 'hari-sundar-nand-mukund', nameHi: 'हरि सुन्दर नन्द मुकुन्द', nameEn: 'Hari Sundar Nand Mukund', sub: '३ पद · अर्थ सहित', subEn: '3 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['krishna', 'vishnu'], verseCount: 3 },
+  { id: 'mere-to-girdhar-gopal', nameHi: 'मेरे तो गिरधर गोपाल दूसरो न कोई', nameEn: 'Mere To Girdhar Gopal', sub: '५ पद · अर्थ सहित', subEn: '5 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['krishna'], verseCount: 5 },
+  { id: 'jai-durge-durgati-pariharini', nameHi: 'जय दुर्गे दुर्गति परिहारिणी', nameEn: 'Jai Durge Durgati Pariharini', sub: '५ पद · अर्थ सहित', subEn: '5 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['durga'], verseCount: 5 },
+  { id: 'aaj-biraj-mein-hori-re-rasiya', nameHi: 'आज बिरज में होरी रे रसिया', nameEn: 'Aaj Biraj Mein Hori Re Rasiya', sub: '४ पद · अर्थ सहित', subEn: '4 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['krishna', 'radha'], verseCount: 4 },
+  { id: 'mhane-chakar-rakho-ji', nameHi: 'म्हाने चाकर राखो जी', nameEn: 'Mhane Chakar Rakho Ji', sub: '७ पद · अर्थ सहित', subEn: '7 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['krishna'], verseCount: 7 },
+  { id: 'jhini-jhini-bini-chadariya', nameHi: 'झीनी झीनी बीनी चदरिया', nameEn: 'Jhini Jhini Bini Chadariya', sub: '७ पद · अर्थ सहित', subEn: '7 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: [], verseCount: 7 },
+  { id: 'jay-jay-bhairavi', nameHi: 'जय जय भैरवि असुर भयाउनि', nameEn: 'Jay Jay Bhairavi', sub: '४ पद · अर्थ सहित', subEn: '4 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['durga', 'kali'], verseCount: 4 },
+  { id: 'raghupati-raghav-rajaram', nameHi: 'रघुपति राघव राजाराम', nameEn: 'Raghupati Raghav Rajaram', sub: '४ पद · अर्थ सहित', subEn: '4 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['rama'], verseCount: 4 },
+  { id: 'payo-ji-maine-ram-ratan-dhan', nameHi: 'पायो जी मैंने राम रतन धन पायो', nameEn: 'Payo Ji Maine Ram Ratan Dhan Payo', sub: '५ पद · अर्थ सहित', subEn: '5 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['rama', 'krishna'], verseCount: 5 },
+  { id: 'pag-ghungroo-bandh-meera-nachi', nameHi: 'पग घुँघरू बाँध मीरा नाची रे', nameEn: 'Pag Ghungroo Bandh Meera Nachi', sub: '५ पद · अर्थ सहित', subEn: '5 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['krishna'], verseCount: 5 },
+  { id: 'man-lago-mero-yaar-fakiri-mein', nameHi: 'मन लागो मेरो यार फकीरी में', nameEn: 'Man Lago Mero Yaar Fakiri Mein', sub: '६ पद · अर्थ सहित', subEn: '6 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['rama'], verseCount: 6 },
+  { id: 'jai-jai-radha-raman-hari-bol', nameHi: 'जय जय राधा रमण हरि बोल', nameEn: 'Jai Jai Radha Raman Hari Bol', sub: '१ पद · अर्थ सहित', subEn: '1 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['krishna', 'radha'], verseCount: 1 },
+  { id: 'shri-krishna-govind-hare-murari', nameHi: 'श्री कृष्ण गोविन्द हरे मुरारी', nameEn: 'Shri Krishna Govind Hare Murari', sub: '१ पद · अर्थ सहित', subEn: '1 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['krishna', 'vishnu'], verseCount: 1 },
+  { id: 'thumak-chalat-ramchandra', nameHi: 'ठुमक चलत रामचन्द्र', nameEn: 'Thumak Chalat Ramchandra', sub: '५ पद · अर्थ सहित', subEn: '5 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['rama'], verseCount: 5 },
+  { id: 'kanch-hi-bans-ke-bahangiya', nameHi: 'काँच ही बाँस के बहँगिया', nameEn: 'Kanch Hi Bans Ke Bahangiya', sub: '८ पद · अर्थ सहित', subEn: '8 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['surya'], verseCount: 8 },
+  { id: 'sundar-te-dhyan', nameHi: 'सुंदर ते ध्यान उभे विटेवरी', nameEn: 'Sundar Te Dhyan', sub: '४ पद · अर्थ सहित', subEn: '4 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['vishnu', 'krishna'], verseCount: 4 },
+  { id: 'vaishnav-jan-to', nameHi: 'वैष्णव जन तो तेने कहिये', nameEn: 'Vaishnav Jan To', sub: '५ पद · अर्थ सहित', subEn: '5 stanzas · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['vishnu', 'rama'], verseCount: 5 },
   {
     id: 'aditya-hridayam',
     nameHi: 'आदित्य हृदयम्',
@@ -193,6 +219,18 @@ export const library: readonly LibraryEntry[] = [
     verseCount: 701,
   },
   {
+    id: 'srimad-bhagavatam',
+    nameHi: 'श्रीमद्भागवतम्',
+    nameEn: 'Śrīmad Bhāgavatam',
+    sub: `${bhagavatamReadingCount} चयनित पाठ · ${bhagavatamVerseCount} श्लोक`,
+    subEn: `${bhagavatamReadingCount} selected readings · ${bhagavatamVerseCount} verses`,
+    thumb: 'भा',
+    status: 'active',
+    category: 'granth',
+    deities: ['krishna', 'vishnu'],
+    verseCount: bhagavatamVerseCount,
+  },
+  {
     // गीता सार — themed readings over the bundled Gita (design.md §77,
     // RULEBOOK §30). Counts come from the manifest, never hand-typed.
     id: 'gita-saar',
@@ -206,6 +244,19 @@ export const library: readonly LibraryEntry[] = [
     deities: ['krishna'],
     verseCount: gitaSaarTotal,
     addedInVersion: '1.4.9',
+  },
+  {
+    id: 'katha-vachan',
+    nameHi: 'कथा वाचन',
+    nameEn: 'Katha Vachan',
+    sub: `${kathaCount} हिन्दी कथाएँ · शास्त्र-सन्दर्भ सहित`,
+    subEn: `${kathaCount} Hindi kathas with scripture references`,
+    thumb: 'क',
+    status: 'active',
+    category: 'granth',
+    deities: [],
+    verseCount: kathaCount,
+    addedInVersion: '1.5.8',
   },
   {
     id: 'garud-puran',
@@ -267,6 +318,28 @@ export const library: readonly LibraryEntry[] = [
     verseCount: ramcharitmanasTotal,
   },
   {
+    // दुर्गा सप्तशती — one granth (like the Gita): its 13 chapters and the anga
+    // stotras (Argala, Kilak, Devi Kavacham) live only here, opened via
+    // SaptashatiCore. The member texts stay in `library` as `hidden` so the
+    // reader, progress and bookmarks keep working but they no longer appear as
+    // standalone Stotram/Kavacham cards.
+    id: 'durga-saptashati-core',
+    nameHi: 'दुर्गा सप्तशती',
+    nameEn: 'Durga Saptashati',
+    sub: '13 अध्याय · 700 श्लोक · अर्थ सहित',
+    subEn: '13 chapters · 700 verses · with meaning',
+    thumb: 'दु',
+    status: 'active',
+    category: 'granth',
+    deities: ['durga'],
+    verseCount:
+      durgaSaptashatiChapterOneTotal + durgaSaptashatiChapter2Total + durgaSaptashatiChapter3Total +
+      durgaSaptashatiChapter4Total + durgaSaptashatiChapter5Total + durgaSaptashatiChapter6Total +
+      durgaSaptashatiChapter7Total + durgaSaptashatiChapter8Total + durgaSaptashatiChapter9Total +
+      durgaSaptashatiChapter10Total + durgaSaptashatiChapter11Total + durgaSaptashatiChapter12Total +
+      durgaSaptashatiChapter13Total,
+  },
+  {
     id: 'valmiki-ramayan',
     nameHi: 'वाल्मीकि रामायण',
     nameEn: 'Valmiki Ramayan',
@@ -320,8 +393,8 @@ export const library: readonly LibraryEntry[] = [
     id: 'vishnu-sahasranama',
     nameHi: 'विष्णु सहस्रनाम',
     nameEn: 'Vishnu Sahasranama',
-    sub: `पूर्ण सहस्रनाम · चयनित आरम्भ और समापन`,
-    subEn: `Complete thousand-name hymn · selected opening and closing`,
+    sub: `पूर्ण सहस्रनाम · आरम्भ और फलश्रुति सहित`,
+    subEn: `Complete thousand-name hymn with invocation and closing verses`,
     thumb: 'वि',
     status: 'active',
     category: 'stotram',
@@ -1408,27 +1481,45 @@ export const library: readonly LibraryEntry[] = [
     verseCount: rahimBhaktiDoheTotal,
   },
 
+  {
+    id: 'gopala-stotram',
+    nameHi: 'गोपाल स्तोत्रम्',
+    nameEn: 'Gopal Stotram',
+    searchAliases: ['Gopala Stotram', 'Gopal Stotra', 'Gopala Stotra', 'गोपालस्तोत्रम्', 'गोपाल स्तोत्र'],
+    sub: `${gopalaStotramTotal} श्लोक · अर्थ सहित`,
+    subEn: `${gopalaStotramTotal} verses · with meaning`,
+    thumb: 'गो',
+    status: 'active',
+    category: 'stotram',
+    deities: ['krishna'],
+    verseCount: gopalaStotramTotal,
+    addedInVersion: '1.5.8',
+  },
+
   { id: 'kanakadhara-stotram', nameHi: 'कनकधारा स्तोत्रम्', nameEn: 'Kanakadhara Stotram', sub: '22 पाठांश · अर्थ सहित', subEn: '22 units · with meaning', thumb: 'क', status: 'active', category: 'stotram', deities: ['lakshmi'], verseCount: kanakadharaStotramTotal, addedInVersion: '1.5.7' },
 
   { id: 'shri-suktam', nameHi: 'श्री सूक्तम्', nameEn: 'Shri Suktam', sub: '16 पाठांश · अर्थ सहित', subEn: '16 units · with meaning', thumb: 'श्री', status: 'active', category: 'suktam', deities: ['lakshmi'], verseCount: shriSuktamTotal, addedInVersion: '1.5.7' },
 
   { id: 'kalabhairav-ashtakam', nameHi: 'कालभैरवाष्टकम्', nameEn: 'Kalabhairav Ashtakam', sub: '9 पाठांश · अर्थ सहित', subEn: '9 units · with meaning', thumb: 'क', status: 'active', category: 'ashtakam', deities: ['shiva'], verseCount: kalabhairavAshtakamTotal, addedInVersion: '1.5.7' },
   { id: 'hanuman-bahuk', nameHi: 'श्री हनुमान बाहुक', nameEn: 'Hanuman Bahuk', sub: '44 पाठांश · अर्थ सहित', subEn: '44 units · with meaning', thumb: 'ह', status: 'active', category: 'stotram', deities: ['hanuman'], verseCount: hanumanBahukTotal, addedInVersion: '1.5.7' },
-  { id: 'durga-argala-stotram', nameHi: 'अर्गला स्तोत्रम्', nameEn: 'Argala Stotram', sub: '27 पाठांश · अर्थ सहित', subEn: '27 units · with meaning', thumb: 'दु', status: 'active', category: 'stotram', deities: ['durga'], verseCount: durgaArgalaTotal, addedInVersion: '1.5.7' },
-  { id: 'durga-kilak-stotram', nameHi: 'कीलक स्तोत्रम्', nameEn: 'Kilak Stotram', sub: '14 पाठांश · अर्थ सहित', subEn: '14 units · with meaning', thumb: 'दु', status: 'active', category: 'stotram', deities: ['durga'], verseCount: durgaKilakTotal, addedInVersion: '1.5.7' },
-  { id: 'durga-saptashati-chapter-1', nameHi: 'दुर्गा सप्तशती · प्रथम अध्याय', nameEn: 'Durga Saptashati · Chapter 1', sub: '104 पाठांश · अर्थ सहित', subEn: '104 units · with meaning', thumb: 'दु', status: 'active', category: 'stotram', deities: ['durga'], verseCount: durgaSaptashatiChapterOneTotal, addedInVersion: '1.5.7' },
-  { id: 'durga-saptashati-chapter-2', nameHi: 'दुर्गा सप्तशती · द्वितीय अध्याय', nameEn: 'Durga Saptashati · Chapter 2', sub: '69 पाठांश · अर्थ सहित', subEn: '69 units · with meaning', thumb: 'दु', status: 'active', category: 'stotram', deities: ['durga'], verseCount: durgaSaptashatiChapter2Total, addedInVersion: '1.5.7' },
-  { id: 'durga-saptashati-chapter-3', nameHi: 'दुर्गा सप्तशती · तृतीय अध्याय', nameEn: 'Durga Saptashati · Chapter 3', sub: '44 पाठांश · अर्थ सहित', subEn: '44 units · with meaning', thumb: 'दु', status: 'active', category: 'stotram', deities: ['durga'], verseCount: durgaSaptashatiChapter3Total, addedInVersion: '1.5.7' },
-  { id: 'durga-saptashati-chapter-4', nameHi: 'दुर्गा सप्तशती · चतुर्थ अध्याय', nameEn: 'Durga Saptashati · Chapter 4', sub: '42 पाठांश · अर्थ सहित', subEn: '42 units · with meaning', thumb: 'दु', status: 'active', category: 'stotram', deities: ['durga'], verseCount: durgaSaptashatiChapter4Total, addedInVersion: '1.5.7' },
-  { id: 'durga-saptashati-chapter-5', nameHi: 'दुर्गा सप्तशती · पञ्चम अध्याय', nameEn: 'Durga Saptashati · Chapter 5', sub: '129 पाठांश · अर्थ सहित', subEn: '129 units · with meaning', thumb: 'दु', status: 'active', category: 'stotram', deities: ['durga'], verseCount: durgaSaptashatiChapter5Total, addedInVersion: '1.5.7' },
-  { id: 'durga-saptashati-chapter-6', nameHi: 'दुर्गा सप्तशती · षष्ठ अध्याय', nameEn: 'Durga Saptashati · Chapter 6', sub: '24 पाठांश · अर्थ सहित', subEn: '24 units · with meaning', thumb: 'दु', status: 'active', category: 'stotram', deities: ['durga'], verseCount: durgaSaptashatiChapter6Total, addedInVersion: '1.5.7' },
-  { id: 'durga-saptashati-chapter-7', nameHi: 'दुर्गा सप्तशती · सप्तम अध्याय', nameEn: 'Durga Saptashati · Chapter 7', sub: '27 पाठांश · अर्थ सहित', subEn: '27 units · with meaning', thumb: 'दु', status: 'active', category: 'stotram', deities: ['durga'], verseCount: durgaSaptashatiChapter7Total, addedInVersion: '1.5.7' },
-  { id: 'durga-saptashati-chapter-8', nameHi: 'दुर्गा सप्तशती · अष्टम अध्याय', nameEn: 'Durga Saptashati · Chapter 8', sub: '63 पाठांश · अर्थ सहित', subEn: '63 units · with meaning', thumb: 'दु', status: 'active', category: 'stotram', deities: ['durga'], verseCount: durgaSaptashatiChapter8Total, addedInVersion: '1.5.7' },
-  { id: 'durga-saptashati-chapter-9', nameHi: 'दुर्गा सप्तशती · नवम अध्याय', nameEn: 'Durga Saptashati · Chapter 9', sub: '41 पाठांश · अर्थ सहित', subEn: '41 units · with meaning', thumb: 'दु', status: 'active', category: 'stotram', deities: ['durga'], verseCount: durgaSaptashatiChapter9Total, addedInVersion: '1.5.7' },
-  { id: 'durga-saptashati-chapter-10', nameHi: 'दुर्गा सप्तशती · दशम अध्याय', nameEn: 'Durga Saptashati · Chapter 10', sub: '32 पाठांश · अर्थ सहित', subEn: '32 units · with meaning', thumb: 'दु', status: 'active', category: 'stotram', deities: ['durga'], verseCount: durgaSaptashatiChapter10Total, addedInVersion: '1.5.7' },
-  { id: 'durga-saptashati-chapter-11', nameHi: 'दुर्गा सप्तशती · एकादश अध्याय', nameEn: 'Durga Saptashati · Chapter 11', sub: '55 पाठांश · अर्थ सहित', subEn: '55 units · with meaning', thumb: 'दु', status: 'active', category: 'stotram', deities: ['durga'], verseCount: durgaSaptashatiChapter11Total, addedInVersion: '1.5.7' },
-  { id: 'durga-saptashati-chapter-12', nameHi: 'दुर्गा सप्तशती · द्वादश अध्याय', nameEn: 'Durga Saptashati · Chapter 12', sub: '41 पाठांश · अर्थ सहित', subEn: '41 units · with meaning', thumb: 'दु', status: 'active', category: 'stotram', deities: ['durga'], verseCount: durgaSaptashatiChapter12Total, addedInVersion: '1.5.7' },
-  { id: 'durga-saptashati-chapter-13', nameHi: 'दुर्गा सप्तशती · त्रयोदश अध्याय', nameEn: 'Durga Saptashati · Chapter 13', sub: '29 पाठांश · अर्थ सहित', subEn: '29 units · with meaning', thumb: 'दु', status: 'active', category: 'stotram', deities: ['durga'], verseCount: durgaSaptashatiChapter13Total, addedInVersion: '1.5.7' },
-  { id: 'durga-devi-kavacham', nameHi: 'श्री देवी कवचम्', nameEn: 'Shri Devi Kavacham', sub: '56 पाठांश · अर्थ सहित', subEn: '56 units · with meaning', thumb: 'दु', status: 'active', category: 'kavacham', deities: ['durga'], verseCount: durgaDeviKavachamTotal, addedInVersion: '1.5.7' },
+  { id: 'durga-argala-stotram', nameHi: 'अर्गला स्तोत्रम्', nameEn: 'Argala Stotram', sub: '27 पाठांश · अर्थ सहित', subEn: '27 units · with meaning', thumb: 'दु', status: 'active', hidden: true, category: 'stotram', deities: ['durga'], verseCount: durgaArgalaTotal, addedInVersion: '1.5.7' },
+  { id: 'durga-kilak-stotram', nameHi: 'कीलक स्तोत्रम्', nameEn: 'Kilak Stotram', sub: '14 पाठांश · अर्थ सहित', subEn: '14 units · with meaning', thumb: 'दु', status: 'active', hidden: true, category: 'stotram', deities: ['durga'], verseCount: durgaKilakTotal, addedInVersion: '1.5.7' },
+  { id: 'durga-saptashati-chapter-1', nameHi: 'दुर्गा सप्तशती · प्रथम अध्याय', nameEn: 'Durga Saptashati · Chapter 1', sub: '104 पाठांश · अर्थ सहित', subEn: '104 units · with meaning', thumb: 'दु', status: 'active', hidden: true, category: 'stotram', deities: ['durga'], verseCount: durgaSaptashatiChapterOneTotal, addedInVersion: '1.5.7' },
+  { id: 'durga-saptashati-chapter-2', nameHi: 'दुर्गा सप्तशती · द्वितीय अध्याय', nameEn: 'Durga Saptashati · Chapter 2', sub: '69 पाठांश · अर्थ सहित', subEn: '69 units · with meaning', thumb: 'दु', status: 'active', hidden: true, category: 'stotram', deities: ['durga'], verseCount: durgaSaptashatiChapter2Total, addedInVersion: '1.5.7' },
+  { id: 'durga-saptashati-chapter-3', nameHi: 'दुर्गा सप्तशती · तृतीय अध्याय', nameEn: 'Durga Saptashati · Chapter 3', sub: '44 पाठांश · अर्थ सहित', subEn: '44 units · with meaning', thumb: 'दु', status: 'active', hidden: true, category: 'stotram', deities: ['durga'], verseCount: durgaSaptashatiChapter3Total, addedInVersion: '1.5.7' },
+  { id: 'durga-saptashati-chapter-4', nameHi: 'दुर्गा सप्तशती · चतुर्थ अध्याय', nameEn: 'Durga Saptashati · Chapter 4', sub: '42 पाठांश · अर्थ सहित', subEn: '42 units · with meaning', thumb: 'दु', status: 'active', hidden: true, category: 'stotram', deities: ['durga'], verseCount: durgaSaptashatiChapter4Total, addedInVersion: '1.5.7' },
+  { id: 'durga-saptashati-chapter-5', nameHi: 'दुर्गा सप्तशती · पञ्चम अध्याय', nameEn: 'Durga Saptashati · Chapter 5', sub: '129 पाठांश · अर्थ सहित', subEn: '129 units · with meaning', thumb: 'दु', status: 'active', hidden: true, category: 'stotram', deities: ['durga'], verseCount: durgaSaptashatiChapter5Total, addedInVersion: '1.5.7' },
+  { id: 'durga-saptashati-chapter-6', nameHi: 'दुर्गा सप्तशती · षष्ठ अध्याय', nameEn: 'Durga Saptashati · Chapter 6', sub: '24 पाठांश · अर्थ सहित', subEn: '24 units · with meaning', thumb: 'दु', status: 'active', hidden: true, category: 'stotram', deities: ['durga'], verseCount: durgaSaptashatiChapter6Total, addedInVersion: '1.5.7' },
+  { id: 'durga-saptashati-chapter-7', nameHi: 'दुर्गा सप्तशती · सप्तम अध्याय', nameEn: 'Durga Saptashati · Chapter 7', sub: '27 पाठांश · अर्थ सहित', subEn: '27 units · with meaning', thumb: 'दु', status: 'active', hidden: true, category: 'stotram', deities: ['durga'], verseCount: durgaSaptashatiChapter7Total, addedInVersion: '1.5.7' },
+  { id: 'durga-saptashati-chapter-8', nameHi: 'दुर्गा सप्तशती · अष्टम अध्याय', nameEn: 'Durga Saptashati · Chapter 8', sub: '63 पाठांश · अर्थ सहित', subEn: '63 units · with meaning', thumb: 'दु', status: 'active', hidden: true, category: 'stotram', deities: ['durga'], verseCount: durgaSaptashatiChapter8Total, addedInVersion: '1.5.7' },
+  { id: 'durga-saptashati-chapter-9', nameHi: 'दुर्गा सप्तशती · नवम अध्याय', nameEn: 'Durga Saptashati · Chapter 9', sub: '41 पाठांश · अर्थ सहित', subEn: '41 units · with meaning', thumb: 'दु', status: 'active', hidden: true, category: 'stotram', deities: ['durga'], verseCount: durgaSaptashatiChapter9Total, addedInVersion: '1.5.7' },
+  { id: 'durga-saptashati-chapter-10', nameHi: 'दुर्गा सप्तशती · दशम अध्याय', nameEn: 'Durga Saptashati · Chapter 10', sub: '32 पाठांश · अर्थ सहित', subEn: '32 units · with meaning', thumb: 'दु', status: 'active', hidden: true, category: 'stotram', deities: ['durga'], verseCount: durgaSaptashatiChapter10Total, addedInVersion: '1.5.7' },
+  { id: 'durga-saptashati-chapter-11', nameHi: 'दुर्गा सप्तशती · एकादश अध्याय', nameEn: 'Durga Saptashati · Chapter 11', sub: '55 पाठांश · अर्थ सहित', subEn: '55 units · with meaning', thumb: 'दु', status: 'active', hidden: true, category: 'stotram', deities: ['durga'], verseCount: durgaSaptashatiChapter11Total, addedInVersion: '1.5.7' },
+  { id: 'durga-saptashati-chapter-12', nameHi: 'दुर्गा सप्तशती · द्वादश अध्याय', nameEn: 'Durga Saptashati · Chapter 12', sub: '41 पाठांश · अर्थ सहित', subEn: '41 units · with meaning', thumb: 'दु', status: 'active', hidden: true, category: 'stotram', deities: ['durga'], verseCount: durgaSaptashatiChapter12Total, addedInVersion: '1.5.7' },
+  { id: 'durga-saptashati-chapter-13', nameHi: 'दुर्गा सप्तशती · त्रयोदश अध्याय', nameEn: 'Durga Saptashati · Chapter 13', sub: '29 पाठांश · अर्थ सहित', subEn: '29 units · with meaning', thumb: 'दु', status: 'active', hidden: true, category: 'stotram', deities: ['durga'], verseCount: durgaSaptashatiChapter13Total, addedInVersion: '1.5.7' },
+  { id: 'durga-devi-kavacham', nameHi: 'श्री देवी कवचम्', nameEn: 'Shri Devi Kavacham', sub: '56 पाठांश · अर्थ सहित', subEn: '56 units · with meaning', thumb: 'दु', status: 'active', hidden: true, category: 'kavacham', deities: ['durga'], verseCount: durgaDeviKavachamTotal, addedInVersion: '1.5.7' },
+  { id: 'gokul-mein-bajat-badhai', nameHi: 'गोकुल में बजत बधाई', nameEn: 'Gokul Mein Bajat Badhai', sub: '७ पद · अर्थ सहित', subEn: '7 units · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['krishna'], verseCount: 7 },
+  { id: 'jag-mein-sundar-hain-do-naam', nameHi: 'जग में सुन्दर हैं दो नाम', nameEn: 'Jag Mein Sundar Hain Do Naam', sub: '५ पद · अर्थ सहित', subEn: '5 units · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['krishna', 'rama'], verseCount: 5 },
+  { id: 'jai-bhola-bhandari', nameHi: 'जय भोला भंडारी शिव हर', nameEn: 'Jai Bhola Bhandari Shiv Har', sub: '५ पद · अर्थ सहित', subEn: '5 units · with meaning', thumb: 'भ', status: 'active', category: 'bhajan', deities: ['shiva'], verseCount: 5 },
 ];
 

@@ -1,3 +1,4 @@
+import { bookmarksReadError } from '@/utils/persistWithRetry';
 import AppIcon from '@/components/AppIcon';
 import React, { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
@@ -13,11 +14,13 @@ import { contentByLang, pick } from '@/utils/localize';
 import { readableRomanization } from '@/utils/readableRomanization';
 import { useBookmarks, type BookmarkRef } from '@/contexts/BookmarksContext';
 import { library } from '@/data/texts';
+import { BHAGAVATAM_ID, getBhagavatamVerseReference } from '@/data/bhagavatam';
 import { aartiCollection, aartiIndexById } from '@/data/aarti';
 import { findJapamMantra } from '@/data/japam';
 import { canonicalSourceId } from '@/data/sourceIdMigration';
 import { titleFontByLang } from '@/utils/langType';
-import { buildBookmarkTarget } from '@/navigation/entryRoutes';
+import { formatVishnuLocation } from '@/data/vishnu-sahasranama';
+import { buildBookmarkTarget, chapterFromBookmark } from '@/navigation/entryRoutes';
 import type { MoreStackParamList } from '@/navigation/types';
 
 type Props = NativeStackScreenProps<MoreStackParamList, 'Wishlist'>;
@@ -28,6 +31,8 @@ let rememberedSource: string | null = null;
 
 function getSourceLabel(bm: BookmarkRef, lang: Lang): string {
   const sourceId = canonicalSourceId(bm.sourceId);
+
+  if (sourceId === 'bhagavat-saptah') return contentByLang(lang, 'भागवत कथा सप्ताह', 'Bhagavat Katha Saptah');
 
   // Library entries (chalisas, granths, stotrams)
   const entry = library.find((e) => e.id === sourceId);
@@ -48,7 +53,19 @@ function getSourceLabel(bm: BookmarkRef, lang: Lang): string {
 }
 
 function getVerseLabel(bm: BookmarkRef, lang: Lang): string {
+  if (bm.sourceId === 'bhagavat-saptah') {
+    return contentByLang(lang, `दिन ${bm.chapter} · प्रसंग ${bm.verseIndex + 1}`, `Day ${bm.chapter} · Story ${bm.verseIndex + 1}`);
+  }
+  if (bm.sourceId === 'vishnu-sahasranama') {
+    const label = formatVishnuLocation(chapterFromBookmark(bm), bm.verseIndex);
+    return contentByLang(lang, label.hi, label.en);
+  }
   const parts = bm.id.split(':');
+  if (bm.sourceId === BHAGAVATAM_ID) {
+    const reference = getBhagavatamVerseReference(bm.chapter ?? Number(parts[1]), bm.verseIndex);
+    if (reference) return contentByLang(lang, `श्लोक ${reference}`, `Shloka ${reference}`);
+    return contentByLang(lang, 'चयनित पाठ', 'Selected reading');
+  }
   if (bm.sourceId === 'bhagavad-gita' || bm.sourceId === 'shiva-strotam') {
     const ref = `${parts[1]}.${Number(parts[2]) + 1}`;
     return contentByLang(lang, `श्लोक ${ref}`, `Shloka ${ref}`);
@@ -67,7 +84,7 @@ export default function WishlistScreen({ navigation }: Props) {
     lang === 'gu' ? fontFamilies.gujaratiBold : lang === 'kn' ? fontFamilies.kannadaBold : lang === 'te' ? fontFamilies.teluguBold : null;
   const removeLabel = pick(lang, { hi: 'हटायें', en: 'Remove', gu: 'દૂર કરો', kn: 'ತೆಗೆದುಹಾಕಿ', mr: 'काढून टाका', te: 'తొలగించండి' });
   const cancelLabel = pick(lang, { hi: 'रद्द करें', en: 'Cancel', gu: 'રદ કરો', kn: 'ರದ್ದುಮಾಡಿ', mr: 'रद्द करा', te: 'రద్దు చేయండి' });
-  const { bookmarks, isLoading, removeBookmark } = useBookmarks();
+  const { bookmarks, isLoading, readFailed, retry, removeBookmark } = useBookmarks();
   const { width } = useWindowDimensions();
   const rootNav = useNavigation<any>();
   const [pendingRemoveId, setPendingRemoveId] = useState<string | null>(null);
@@ -87,12 +104,12 @@ export default function WishlistScreen({ navigation }: Props) {
   const activeSource = sources.size > 1 && selectedSource !== null && sources.has(selectedSource)
     ? selectedSource : null;
   useEffect(() => {
-    if (isLoading) return;
+    if (isLoading || readFailed) return;
     // A removed final source or now-redundant filter returns to All. Derive the
     // effective value above too, so no render flashes a misleading empty state.
     if (selectedSource !== activeSource) setSelectedSource(activeSource);
     rememberedSource = activeSource;
-  }, [selectedSource, activeSource, isLoading]);
+  }, [selectedSource, activeSource, isLoading, readFailed]);
   const visibleBookmarks = activeSource === null ? bookmarks
     : bookmarks.filter((bm) => canonicalSourceId(bm.sourceId) === activeSource);
   const allLabel = pick(lang, { hi: 'सभी', en: 'All', gu: 'બધા', kn: 'ಎಲ್ಲಾ', mr: 'सर्व', te: 'అన్నీ' });
@@ -205,6 +222,18 @@ export default function WishlistScreen({ navigation }: Props) {
           {isLoading ? (
             <View style={styles.empty}>
               <ActivityIndicator color={colors.saffron} />
+            </View>
+          ) : readFailed ? (
+            <View style={styles.empty}>
+              <Text accessibilityRole="alert" style={{ fontFamily: titleFontByLang(lang), fontSize: typography.meaning.fontSize, color: colors.ink, textAlign: 'center' }}>
+                {pick(lang, bookmarksReadError)}
+              </Text>
+              <Pressable accessibilityRole="button" testID="saved-retry" onPress={retry}
+                style={[styles.filterChip, { marginTop: spacing.md, borderRadius: radii.pill, backgroundColor: colors.saffronDeep }]}>
+                <Text style={{ fontFamily: titleFontByLang(lang), color: colors.onPrimary, fontSize: typography.meaning.fontSize }}>
+                  {pick(lang, { en: 'Retry', hi: 'फिर से कोशिश करें', gu: 'ફરી પ્રયાસ કરો', kn: 'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ', mr: 'पुन्हा प्रयत्न करा', te: 'మళ్లీ ప్రయత్నించండి' })}
+                </Text>
+              </Pressable>
             </View>
           ) : bookmarks.length === 0 ? (
             <View style={styles.empty}>

@@ -1,10 +1,10 @@
 import React from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
-import { Switch, Text } from 'react-native';
+import { Linking, Switch, Text } from 'react-native';
 
 /**
  * PRD-29 Part A जन्म तिथि screens — list (living + pitru sections, empty-state
- * Kundali door), detail (tithi caption, this-year pill, nakshatra, practice
+ * Kundali door), detail (tithi caption, next-observance pill, nakshatra, practice
  * rows, per-person reminder opt-in with the OS-grant gate). Solve persistence
  * is mocked — the layer's own behaviour is pinned by `pitruSmaranSolves`'s
  * suites; the derivation itself runs real (pinned by janmaTithi.test.ts).
@@ -71,7 +71,7 @@ jest.mock('@/contexts/NotificationPreferencesContext', () => ({
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ThemeProvider } from '@/theme/ThemeContext';
 import { FontScaleProvider } from '@/contexts/FontScaleContext';
-import { __resetJanmaPrefsForTests, getJanmaPrefsSnapshot } from '@/panchang/janmaTithiPrefs';
+import { __resetJanmaPrefsForTests, getJanmaPrefsSnapshot, setJanmaReminder } from '@/panchang/janmaTithiPrefs';
 import { __resetKulRecordStoreForTests } from '@/panchang/kulParamparaStore';
 import type { PersonProfile } from '@/panchang/birthProfiles';
 
@@ -92,11 +92,11 @@ function withPeople(people: PersonProfile[]) {
   mockRoster = { hydrated: true, roster: { activeId: people[0]?.id ?? null, people }, error: false };
 }
 
-function wrap(children: React.ReactNode) {
+function wrap(children: React.ReactNode, lang: 'hi' | 'en' | 'gu' | 'kn' = 'hi') {
   return (
     <FontScaleProvider>
       <ThemeProvider>
-        <GitaLanguageProvider initialLang="hi">{children}</GitaLanguageProvider>
+        <GitaLanguageProvider initialLang={lang}>{children}</GitaLanguageProvider>
       </ThemeProvider>
     </FontScaleProvider>
   );
@@ -162,7 +162,7 @@ describe('JanmaTithiListScreen', () => {
     );
   });
 
-  test('living rows carry label + tithi + this year; pitru section renders; tap opens detail', async () => {
+  test('living rows carry label + tithi + next occurrence; pitru section renders; tap opens detail', async () => {
     withPeople([MADHU, VEDIKA]);
     mockEntries = [
       { id: 'e-1', relation: 'dadaji', tithiRule: { lunarMonth: 7, paksha: 'krishna', tithi: 10 }, createdAtMs: 1 },
@@ -177,9 +177,10 @@ describe('JanmaTithiListScreen', () => {
     expect(text).toContain('दादाजी');
     const row = tree.root.findAll(
       (n) => typeof n.props.accessibilityLabel === 'string'
-        && n.props.accessibilityLabel.startsWith('Janma tithi मधुसूदन')
+        && n.props.accessibilityLabel.startsWith('मधुसूदन,')
         && typeof n.props.onPress === 'function'
     )[0];
+    expect(row.props.accessibilityLabel).toContain('अगली तिथि 29 अक्टू 2026');
     act(() => row.props.onPress());
     expect(nav.navigate).toHaveBeenCalledWith('JanmaTithiDetail', { personId: 'p-1' });
   });
@@ -188,14 +189,14 @@ describe('JanmaTithiListScreen', () => {
 describe('JanmaTithiDetailScreen', () => {
   const route = { key: 'd', name: 'JanmaTithiDetail', params: { personId: 'p-1' } } as never;
 
-  test('renders the four lines: birth, tithi, this year, nakshatra — and the sunrise-convention note', async () => {
+  test('renders the four lines: birth, tithi, next observance, nakshatra — and the sunrise-convention note', async () => {
     withPeople([MADHU]);
     const nav = { navigate: jest.fn(), goBack: jest.fn() };
     const tree = await render(<JanmaTithiDetailScreen navigation={nav as never} route={route} />);
     const text = allText(tree);
     expect(text).toContain('मधुसूदन');
     expect(text).toContain('कार्तिक'); // the derived tithi (Kartik Shukla Trayodashi for 1988-11-12)
-    expect(text).toContain('इस वर्ष');
+    expect(text).toContain('अगली तिथि');
     expect(text).toContain('जन्म नक्षत्र');
     expect(text).toContain('सूर्योदय तिथि');
     // The dirghayu paath practice row points at the shipped section.
@@ -222,6 +223,41 @@ describe('JanmaTithiDetailScreen', () => {
     });
     expect(mockRequestPermission).toHaveBeenCalled();
     expect(getJanmaPrefsSnapshot().prefs.reminders['p-1']).toBe(true);
+  });
+
+  test.each([
+    ['hi', 'स्मरण रुका है'], ['en', 'Reminder paused'],
+    ['gu', 'સ્મરણ અટકેલું છે'], ['kn', 'ಜ್ಞಾಪನೆಯನ್ನು ವಿರಾಮಗೊಳಿಸಲಾಗಿದೆ'],
+  ] as const)('saved reminder pauses, restores and can be disabled independently in %s', async (lang, title) => {
+    withPeople([MADHU, VEDIKA]);
+    const ids = [MADHU.id, VEDIKA.id];
+    await setJanmaReminder(MADHU.id, true, ids);
+    await setJanmaReminder(VEDIKA.id, true, ids);
+    const openSettings = jest.spyOn(Linking, 'openSettings').mockResolvedValue(undefined);
+    const nav = { navigate: jest.fn(), goBack: jest.fn() };
+    const detail = () => wrap(<JanmaTithiDetailScreen navigation={nav as never} route={route} />, lang);
+    let tree!: TestRenderer.ReactTestRenderer;
+    mockPermissionStatus = 'denied';
+    await act(async () => { tree = TestRenderer.create(detail()); });
+    trees.push(tree);
+    await flush();
+    expect(allText(tree)).toContain(title);
+    expect(tree.root.findAllByType(Switch)).toHaveLength(0);
+    await act(async () => { await tree.root.findByProps({ testID: 'janma-reminder-settings' }).props.onPress(); });
+    expect(openSettings).toHaveBeenCalledTimes(1);
+    expect(mockRequestPermission).not.toHaveBeenCalled();
+    expect(getJanmaPrefsSnapshot().prefs.reminders[MADHU.id]).toBe(true);
+    mockPermissionStatus = 'granted';
+    await act(async () => tree.update(detail()));
+    expect(tree.root.findByType(Switch).props.value).toBe(true);
+    mockPermissionStatus = 'denied';
+    await act(async () => tree.update(detail()));
+    await act(async () => { await tree.root.findByProps({ testID: 'janma-reminder-disable' }).props.onPress(); });
+    expect(getJanmaPrefsSnapshot().prefs.reminders).toEqual({ [VEDIKA.id]: true });
+    mockPermissionStatus = 'granted';
+    await act(async () => tree.update(detail()));
+    expect(tree.root.findByType(Switch).props.value).toBe(false);
+    openSettings.mockRestore();
   });
 
   test('a denied grant leaves the preference honestly off', async () => {

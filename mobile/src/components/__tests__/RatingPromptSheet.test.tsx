@@ -7,7 +7,7 @@
 import React from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { AppState, Linking, Modal, ScrollView, StyleSheet, Text } from 'react-native';
+import { AppState, Platform, Linking, Modal, ScrollView, StyleSheet, Text } from 'react-native';
 import { lightColors } from '@/theme/colors';
 import type { ReactTestInstance } from 'react-test-renderer';
 import { ThemeProvider } from '@/theme/ThemeContext';
@@ -33,6 +33,10 @@ import {
 jest.mock('@/components/launchAskStore',()=>({useLaunchAsks:()=>({ready:true,selectionComplete:true,taken:mockOptInShowing}),claimRatingAsk:()=>true}));
 
 // ── In-memory AsyncStorage so we can assert what the provider persisted ──
+// The custom sheet and its response cadence belong to Android.
+beforeEach(() => { jest.replaceProperty(Platform, 'OS', 'android'); });
+afterEach(() => { jest.restoreAllMocks(); });
+
 const mockStore = new Map<string, string>();
 jest.mock('@react-native-async-storage/async-storage', () => ({
   getItem: jest.fn((k: string) => Promise.resolve(mockStore.get(k) ?? null)),

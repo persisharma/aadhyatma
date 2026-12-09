@@ -55,6 +55,9 @@ env:
 - tapOn: { id: "observance-card-.*", index: 0 }
 - waitForAnimationToEnd
 - assertVisible: { text: "Back|वापस|પાછા|ಹಿಂದೆ" }
+# The resolved detail date is printed between the localized prefix and countdown.
+- assertVisible: { text: ".* · .*20[0-9]{2} · .*" }
+- takeScreenshot: e2e-shots/vrat-type-${LANGUAGE}-${READING_SIZE}-dated-detail
 - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
 - assertVisible: { id: catalog-search }
 - assertVisible: { id: "observance-card-.*" }

@@ -4,7 +4,9 @@
  * (chalisas, aartis, japam, sanskar) return an empty list — they add whole.
  */
 import { gitaChaptersManifest } from '@/data/gita';
+import { kathaChapters } from '@/data/katha-vachan';
 import { garudPuranChaptersManifest } from '@/data/garud-puran';
+import { BHAGAVATAM_ID, bhagavatamChaptersManifest } from '@/data/bhagavatam';
 import { gitaSaarChaptersManifest } from '@/data/gita-saar';
 import { sundarkandChaptersManifest } from '@/data/sundarkand';
 import { shivaStrotamChaptersManifest } from '@/data/shiva-strotam';
@@ -25,6 +27,8 @@ type Manifest = readonly { chapter: number; titleHi: string; titleEn: string }[]
 
 const REGISTRY: Record<string, Manifest> = {
   'bhagavad-gita': gitaChaptersManifest,
+  [BHAGAVATAM_ID]: bhagavatamChaptersManifest,
+  'katha-vachan': kathaChapters,
   'garud-puran': garudPuranChaptersManifest,
   'gita-saar': gitaSaarChaptersManifest,
   sundarkand: sundarkandChaptersManifest,

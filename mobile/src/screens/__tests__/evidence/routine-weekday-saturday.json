@@ -1,0 +1,52 @@
+{
+  "base": "a29362d05c511b74393b1056b1246c272e9399fe",
+  "scenario": "Saturday, one tap on the Hanuman row in the React Native test renderer; initial item scheduled Tuesday. AsyncStorage mock read after the tap.",
+  "main": {
+    "beforeTap": {
+      "accessibilityLabel": "Remove Hanuman",
+      "items": [
+        {
+          "id": "old",
+          "kind": "section",
+          "sourceId": "hanuman",
+          "weekdays": [
+            2
+          ]
+        }
+      ]
+    },
+    "afterTap": {
+      "accessibilityLabel": "Add Hanuman",
+      "items": []
+    }
+  },
+  "fix": {
+    "beforeTap": {
+      "accessibilityLabel": "Add Hanuman",
+      "items": [
+        {
+          "id": "old",
+          "kind": "section",
+          "sourceId": "hanuman",
+          "weekdays": [
+            2
+          ]
+        }
+      ]
+    },
+    "afterTap": {
+      "accessibilityLabel": "Remove Hanuman",
+      "items": [
+        {
+          "id": "old",
+          "kind": "section",
+          "sourceId": "hanuman",
+          "weekdays": [
+            2,
+            6
+          ]
+        }
+      ]
+    }
+  }
+}

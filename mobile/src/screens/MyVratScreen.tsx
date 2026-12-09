@@ -1,3 +1,4 @@
+import { useObservanceScope } from '@/panchang/useObservanceScope';
 import React, { useMemo, useState } from 'react';
 import { useCivilToday } from '@/panchang/useCivilToday';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -55,6 +56,7 @@ export default function MyVratScreen({ navigation }: Props) {
   const isFocused = useIsFocused();
   const myVratRef = useTourTarget('myVrat', undefined, isFocused);
   const [calendarSystem] = usePanchangCalendarSystem();
+  const { city, revision } = useObservanceScope();
   const { follows, followCount, reminderCount, reminderDefault, setReminder, setReminderDefault, unfollow } =
     useVratFollows();
   // Muhurat follows (PRD-16 §6.7) share this screen — one ★ inventory, not two.
@@ -73,7 +75,7 @@ export default function MyVratScreen({ navigation }: Props) {
     for (const follow of follows) {
       const rule = getRuleById(follow.ruleId);
       if (!rule) continue; // a renamed/removed rule id — skip defensively
-      out.push({ follow, rule, next: getNextOccurrence(rule.id, today, calendarSystem) });
+      out.push({ follow, rule, next: getNextOccurrence(rule.id, today, calendarSystem, city) });
     }
     out.sort((a, b) => {
       if (!a.next) return b.next ? 1 : 0;
@@ -81,7 +83,9 @@ export default function MyVratScreen({ navigation }: Props) {
       return a.next.date.getTime() - b.next.date.getTime();
     });
     return out;
-  }, [follows, today, calendarSystem]);
+    // The observance year store publishes independently of the location object.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [follows, today, calendarSystem, city, revision]);
 
   const thisMonthCount = useMemo(
     () =>

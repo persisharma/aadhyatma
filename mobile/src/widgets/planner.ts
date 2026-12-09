@@ -140,6 +140,8 @@ export function twoLineExcerpt(lines: readonly string[], maxCharacters = 88): st
  * existed.
  */
 export function runningTithi(day: PanchangWidgetDay, at: Date): { name: WidgetLocalizedText; till?: WidgetLocalizedText } {
+  const early = day.beforeSunriseTithi;
+  if (early && at.getTime() <= Date.parse(early.endsAt)) return { name: early.name, till: early.till };
   const segments = day.tithiSegments;
   if (!segments || segments.length === 0) return { name: day.tithi };
   const running: PanchangWidgetTithi = segments.find((segment) => segment.endsAt === undefined || at.getTime() <= Date.parse(segment.endsAt))

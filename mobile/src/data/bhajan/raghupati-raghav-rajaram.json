@@ -1,0 +1,98 @@
+{
+  "id": "raghupati-raghav-rajaram",
+  "titleHi": "रघुपति राघव राजाराम",
+  "titleEn": "Raghupati Raghav Rajaram",
+  "subtitleHi": "४ पद · अर्थ सहित",
+  "subtitleEn": "4 stanzas · with meaning",
+  "group": "rama",
+  "attributionHi": "लक्ष्मणाचार्य (परम्परागत)",
+  "attributionEn": "Lakshmanacharya (traditional attribution)",
+  "language": "hi",
+  "source": {
+    "baseText": "S. Aishwarya and S. Saundarya published original Ram-dhun, Sanatan Gaan and Puja Sangrah",
+    "referenceUrls": [
+      "https://www.youtube.com/watch?v=_zTnyvjshC4",
+      "https://www.youtube.com/watch?v=Lm1hnVjoKAw",
+      "https://pujasangrah.com/bhajan/raghupati-raghav-raja-ram"
+    ],
+    "retrievedOn": "2026-12-05",
+    "notes": "S. Aishwarya and S. Saundarya published original Ram-dhun, Sanatan Gaan and Puja Sangrah; both first sources credit Lakshmanacharya. Original four distinct couplets; repeated refrain is printed once. Excludes the Gandhi variant. Editorial meanings; romanization and dialect spellings require reviewer sign-off."
+  },
+  "counts": {
+    "totalVerses": 4
+  },
+  "verses": [
+    {
+      "id": "raghupati-raghav-rajaram-1",
+      "type": "refrain",
+      "section": "body",
+      "number": 1,
+      "labelHi": "ध्रुवपद",
+      "labelEn": "Refrain",
+      "lines": [
+        "रघुपति राघव राजाराम",
+        "पतित पावन सीताराम ॥"
+      ],
+      "linesEn": [
+        "Raghupati Raghava Rajaram",
+        "Patita Paavana Sitaram"
+      ],
+      "meaningHi": "रघुवंश के स्वामी राजा राम और पतितों को पवित्र करने वाले सीताराम की वंदना है।",
+      "meaningEn": "Salutations to King Rama of the Raghu lineage and to Sita-Rama, who purify the fallen."
+    },
+    {
+      "id": "raghupati-raghav-rajaram-2",
+      "type": "stanza",
+      "section": "body",
+      "number": 2,
+      "labelHi": "पद १",
+      "labelEn": "Stanza 1",
+      "lines": [
+        "सुंदर विग्रह मेघश्याम",
+        "गंगा तुलसी शालग्राम ॥"
+      ],
+      "linesEn": [
+        "Sundara Vigraha Meghashyam",
+        "Ganga Tulasi Salagram"
+      ],
+      "meaningHi": "प्रभु का सुंदर मेघ के समान श्याम रूप है; गंगा, तुलसी और शालग्राम उनकी पवित्रता का स्मरण कराते हैं।",
+      "meaningEn": "His lovely form is dark like a raincloud; Ganga, tulsi and Shalagram recall his sanctity."
+    },
+    {
+      "id": "raghupati-raghav-rajaram-3",
+      "type": "stanza",
+      "section": "body",
+      "number": 3,
+      "labelHi": "पद २",
+      "labelEn": "Stanza 2",
+      "lines": [
+        "भद्रगिरीश्वर सीताराम",
+        "भगत-जनप्रिय सीताराम ॥"
+      ],
+      "linesEn": [
+        "Bhadra Girishwara Sitaram",
+        "Bhagat Janapriya Sitaram"
+      ],
+      "meaningHi": "भद्रगिरि के स्वामी सीताराम भक्तों के अत्यंत प्रिय हैं।",
+      "meaningEn": "Sita-Rama, Lord of Bhadragiri, is beloved of devotees."
+    },
+    {
+      "id": "raghupati-raghav-rajaram-4",
+      "type": "stanza",
+      "section": "body",
+      "number": 4,
+      "labelHi": "पद ३",
+      "labelEn": "Stanza 3",
+      "lines": [
+        "जानकीरमणा सीताराम",
+        "जयजय राघव सीताराम ॥"
+      ],
+      "linesEn": [
+        "Janaki Ramana Sitaram",
+        "Jaya Jaya Raghava Sitaram"
+      ],
+      "meaningHi": "जानकी के प्रिय राम की जय हो।",
+      "meaningEn": "Glory to Rama, the beloved of Janaki."
+    }
+  ]
+}

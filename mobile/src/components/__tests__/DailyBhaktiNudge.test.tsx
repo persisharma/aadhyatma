@@ -2,6 +2,7 @@ import React from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
 import { Platform } from 'react-native';
 import DailyBhaktiNudge from '../DailyBhaktiNudge';
+const mockConfigured = jest.fn();
 const mockPin = jest.fn().mockResolvedValue(true),
   mockUpdate = jest.fn(),
   mockNavigate = jest.fn();
@@ -31,7 +32,7 @@ jest.mock('@/components/widgetNudgeStore', () => ({
 }));
 jest.mock('@/components/launchAskStore', () => ({
   localDay: () => '2026-10-31',
-  useLaunchAsks: () => ({ record: { lastDay: null } }),
+  useLaunchAsks: () => ({ selectionComplete: true, record: { lastDay: null } }),
 }));
 jest.mock('@react-navigation/native', () => ({
   useNavigation: () => ({ navigate: mockNavigate }),
@@ -48,13 +49,14 @@ jest.mock('@/notifications/permissionState', () => ({
 }));
 jest.mock('@/widgets/native', () => ({
   hasWidgetHost: () => true,
+  readConfiguredWidgets: () => mockConfigured(),
   readWidgetPayload: () => Promise.resolve({ kind: 'missing' }),
 }));
 let tree: TestRenderer.ReactTestRenderer;
-async function mount() {
+async function mount(home = false) {
   await act(async () => {
     tree = TestRenderer.create(
-      <DailyBhaktiNudge previewLines={['Actual verse preview']} />,
+      <DailyBhaktiNudge home={home} previewLines={['Actual verse preview']} />,
     );
   });
 }
@@ -69,6 +71,7 @@ async function press(id: string) {
 }
 beforeEach(() => {
   jest.clearAllMocks();
+  mockConfigured.mockResolvedValue(null);
   mockRecord = {
     reminderDismissedAt: Date.now(),
     widgetDismissedAt: null,
@@ -129,4 +132,84 @@ test('unsupported launchers fall back to the gallery', async () => {
     screen: 'WidgetGallery',
     initial: false,
   });
+});
+
+test('Home omits registered widgets and keeps placement separate from persistent dismissal', async () => {
+  mockConfigured.mockResolvedValue(new Set(['verse','panchang']));
+  await mount(true);
+  expect(tree.toJSON()).toBeNull();
+});
+
+test('Home sends only the absent provider to the Android placement flow', async () => {
+  Platform.OS = 'android';
+  mockConfigured.mockResolvedValue(new Set(['panchang']));
+  await mount(true);
+  await press('daily-bhakti-nudge-widget-action');
+  expect(mockPin).toHaveBeenCalledWith(['verse']);
+});
+
+test('Home routes setup to reminder settings and retry to the existing schedule', async () => {
+  const original = mockPrefs;
+  try {
+    mockRecord.reminderDismissedAt = null;
+    mockPrefs = { ...original, prefs: { ...original.prefs, dailyVerseEnabled: false } };
+    await mount(true);
+    await press('daily-bhakti-nudge-reminder-action');
+    expect(mockNavigate).toHaveBeenCalledWith('MoreTab', { screen: 'Reminders', initial: false });
+    const retry = jest.fn();
+    mockPrefs = { ...original, verseArmFailed: true, retryVerseSchedule: retry };
+    await act(async () => tree.update(<DailyBhaktiNudge home previewLines={[]} />));
+    await press('daily-bhakti-nudge-retry-action');
+    expect(retry).toHaveBeenCalledTimes(1);
+  } finally { mockPrefs = original; }
+});
+
+test('Home respects intentional off and widget guidance dismissal on older runtimes', async () => {
+  const original = mockPrefs;
+  try {
+    mockPrefs = { ...original, meta: { optedOutAt: 1 }, prefs: { ...original.prefs, dailyVerseEnabled: false } };
+    mockRecord.widgetDismissedAt = 1;
+    await mount(true);
+    expect(tree.toJSON()).toBeNull();
+  } finally { mockPrefs = original; }
+});
+
+describe.each([true, false])('reminder cooldown on home=%s', home => {
+  test.each([true, false])('expires from the latest actual dismissal (strip newer=%s)', async stripNewer => {
+    const day = 86400000;
+    const recent = Date.UTC(2026, 9, 1);
+    const clock = jest.spyOn(Date, 'now').mockReturnValue(recent + 15 * day - 1);
+    const original = mockPrefs;
+    try {
+      mockPrefs = { ...original, prefs: { ...original.prefs, dailyVerseEnabled: false },
+        meta: { lastDeclinedAt: stripNewer ? recent - day : recent } };
+      mockRecord.reminderDismissedAt = stripNewer ? recent : recent - day;
+      mockRecord.widgetDismissedAt = recent;
+      await mount(home);
+      expect(tree.toJSON()).toBeNull();
+      clock.mockReturnValue(recent + 15 * day);
+      await act(async () => tree.update(<DailyBhaktiNudge home={home} previewLines={[]} />));
+      expect(tree.root.findAll(n => n.props.testID === 'daily-bhakti-nudge-reminder-action').length).toBeGreaterThan(0);
+      mockPrefs.meta.optedOutAt = recent - day;
+      await act(async () => tree.update(<DailyBhaktiNudge home={home} previewLines={[]} />));
+      expect(tree.toJSON()).toBeNull();
+    } finally { mockPrefs = original; clock.mockRestore(); }
+  });
+});
+
+test('Home recovery respects a strip dismissal until expiry and ignores the automatic revoke stamp', async () => {
+  const original = mockPrefs;
+  const now = Date.now();
+  try {
+    mockPrefs = { ...original, permissionStatus: 'denied', canAskAgain: false,
+      prefs: { ...original.prefs, dailyVerseEnabled: false },
+      meta: { versePermissionRevoked: true, lastDeclinedAt: now } };
+    mockRecord.widgetDismissedAt = now;
+    mockRecord.reminderDismissedAt = now;
+    await mount(true);
+    expect(tree.toJSON()).toBeNull();
+    mockRecord.reminderDismissedAt = now - 16 * 86400000;
+    await act(async () => tree.update(<DailyBhaktiNudge home previewLines={[]} />));
+    expect(tree.root.findAll(n => n.props.testID === 'daily-bhakti-nudge-reminderBlocked-action').length).toBeGreaterThan(0);
+  } finally { mockPrefs = original; }
 });

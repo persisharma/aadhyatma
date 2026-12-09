@@ -24,6 +24,7 @@ import {
   type PermissionStatus,
 } from '@/notifications/permissionState';
 import { useGitaLanguage } from '@/data/gita/language';
+import { emitEvent } from '@/analytics/eventBus';
 
 const PREFS_KEY = '@vedansh/notif-prefs';
 const META_KEY = '@vedansh/notif-meta';
@@ -55,6 +56,7 @@ type NotificationMeta = {
    * get their first re-offer on the launch after updating).
    */
   lastDeclinedAt: number | null;
+  versePermissionRevoked?: boolean;
   optedOutAt?: number | null;
 };
 
@@ -90,6 +92,8 @@ type NotificationPreferencesContextValue = {
    */
   canAskAgain: boolean;
   isLoading: boolean;
+  verseArmFailed: boolean;
+  retryVerseSchedule: () => void;
   /** Should the first-run opt-in sheet be shown right now? */
   shouldShowOptIn: boolean;
   /** Toggle daily verse on/off. When turning on, also requests permission. */
@@ -115,7 +119,7 @@ type NotificationPreferencesContextValue = {
    * identical key is ignored, so this can never drive a reschedule loop.
    */
   publishDayAngas: (key: string, map: DayAngaMap) => void;
-  enableReminders: () => Promise<boolean>;
+  enableReminders: (setupTimes?: TimeOfDay[]) => Promise<boolean>;
   declineReminders: () => Promise<void>;
 };
 
@@ -196,6 +200,7 @@ function parseMeta(raw: string | null): NotificationMeta {
   try {
     const parsed = JSON.parse(raw) as Partial<NotificationMeta>;
     return {
+      versePermissionRevoked: parsed.versePermissionRevoked === true,
       optedOutAt:
         typeof parsed.optedOutAt === 'number' &&
         Number.isFinite(parsed.optedOutAt)
@@ -264,6 +269,9 @@ export function NotificationPreferencesProvider({
   // state from a setter's closure. Without this, two writes in the same tick
   // (e.g. setTimes + setDailyVerseEnabled from the opt-in modal) clobber each
   // other and the saved time silently reverts to the previous value.
+  const [verseArmFailed, setVerseArmFailed] = useState(false);
+  const retryVerseSchedule = useCallback(() => setForegroundTick(t => t + 1), []);
+  const setupScheduling = useRef(false);
   const prefsRef = useRef<NotificationPreferences>(DEFAULTS);
   const metaRef = useRef<NotificationMeta>(META_DEFAULTS);
 
@@ -317,16 +325,19 @@ export function NotificationPreferencesProvider({
   // Single scheduling path eliminates the race where two concurrent calls to
   // scheduleDailyVerseRollingWindow cancel each other's work.
   useEffect(() => {
-    if (isLoading) return;
+    if (isLoading || setupScheduling.current) return;
     let cancelled = false;
+    setVerseArmFailed(false);
     (async () => {
       if (prefs.dailyVerseEnabled && permissionStatus === 'granted') {
         await scheduleDailyVerseRollingWindow(
           { enabled: true, times: prefs.times },
           new Date(),
           lang,
-          dayAngas,
-        ).catch(() => undefined);
+          dayAngas, true,
+        ).catch(() => {
+          if (!cancelled) setVerseArmFailed(true);
+        });
       } else {
         await cancelAllDailyVerseNotifications().catch(() => undefined);
       }
@@ -385,7 +396,7 @@ export function NotificationPreferencesProvider({
     AsyncStorage.setItem(PREFS_KEY, JSON.stringify(next)).catch(
       () => undefined,
     );
-    const nextMeta = { ...metaRef.current, lastDeclinedAt: Date.now() };
+    const nextMeta = { ...metaRef.current, versePermissionRevoked: prefs.dailyVerseEnabled || metaRef.current.versePermissionRevoked, lastDeclinedAt: Date.now() };
     metaRef.current = nextMeta;
     setMeta(nextMeta);
     AsyncStorage.setItem(META_KEY, JSON.stringify(nextMeta)).catch(
@@ -443,8 +454,10 @@ export function NotificationPreferencesProvider({
   const requestPermission = useCallback<
     NotificationPreferencesContextValue['requestPermission']
   >(async () => {
+    void emitEvent('notif_prompt_seen');
     const next = await requestNotificationPermission();
     setPermission(next);
+    void emitEvent('notif_prompt_result', { params: { result: next.status } });
     return next.status;
   }, []);
 
@@ -459,6 +472,7 @@ export function NotificationPreferencesProvider({
         }
         const granted = status === 'granted';
         await persistPrefs((prev) => ({ ...prev, dailyVerseEnabled: granted }));
+        if (granted) await persistMeta(prev => ({ ...prev, optedOutAt: null, versePermissionRevoked: false }));
         if (status === 'denied') {
           // The enable attempt surfaced the OS prompt and the user refused —
           // that's a "no": snooze the opt-in sheet for the full window.
@@ -474,7 +488,7 @@ export function NotificationPreferencesProvider({
         await persistMeta((prev) => ({
           ...prev,
           lastDeclinedAt: Date.now(),
-          optedOutAt: Date.now(),
+          optedOutAt: Date.now(), versePermissionRevoked: false,
         }));
       }
     },
@@ -532,22 +546,37 @@ export function NotificationPreferencesProvider({
     }));
   }, [persistMeta]);
 
-  const enableReminders = useCallback(async () => {
-    const status =
-      permissionStatus === 'granted' ? 'granted' : await requestPermission();
-    await persistPrefs((prev) => ({
-      ...prev,
-      dailyVerseEnabled: status === 'granted',
-      festiveRemindersEnabled: status === 'granted',
-    }));
-    await persistMeta((prev) => ({
-      ...prev,
-      optedOutAt: null,
-      optInPromptShown: true,
-      lastDeclinedAt: status === 'granted' ? null : Date.now(),
-    }));
-    return status === 'granted';
-  }, [permissionStatus, requestPermission, persistPrefs, persistMeta]);
+  const enableReminders = useCallback(async (setupTimes?: TimeOfDay[]) => {
+    if (setupTimes) setupScheduling.current = true;
+    try {
+      const status =
+        permissionStatus === 'granted' ? 'granted' : await requestPermission();
+      const times = setupTimes && normaliseTimes(setupTimes);
+      if (times && status === 'granted') {
+        try {
+          await scheduleDailyVerseRollingWindow({ enabled: true, times }, new Date(), lang, dayAngas, true);
+        } catch (error) {
+          await cancelAllDailyVerseNotifications();
+          throw error;
+        }
+      }
+      await persistPrefs((prev) => ({
+        ...prev,
+        ...(times && status === 'granted' ? { times } : {}),
+        dailyVerseEnabled: status === 'granted',
+        festiveRemindersEnabled: status === 'granted',
+      }));
+      await persistMeta((prev) => ({
+        ...prev,
+        optedOutAt: null, versePermissionRevoked: false,
+        optInPromptShown: true,
+        lastDeclinedAt: status === 'granted' ? null : Date.now(),
+      }));
+      return status === 'granted';
+    } finally {
+      if (setupTimes) setupScheduling.current = false;
+    }
+  }, [permissionStatus, requestPermission, persistPrefs, persistMeta, lang, dayAngas]);
   const declineReminders = useCallback(async () => {
     await persistPrefs((prev) => ({
       ...prev,
@@ -608,6 +637,7 @@ export function NotificationPreferencesProvider({
       permissionStatus,
       canAskAgain: permission.canAskAgain,
       isLoading,
+      verseArmFailed, retryVerseSchedule,
       shouldShowOptIn,
       setDailyVerseEnabled,
       setFestiveRemindersEnabled,
@@ -624,6 +654,7 @@ export function NotificationPreferencesProvider({
       permissionStatus,
       permission.canAskAgain,
       isLoading,
+      verseArmFailed, retryVerseSchedule,
       shouldShowOptIn,
       setDailyVerseEnabled,
       setFestiveRemindersEnabled,

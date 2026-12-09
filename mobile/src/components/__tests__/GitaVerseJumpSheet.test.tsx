@@ -27,10 +27,10 @@ async function render(lang: Lang = 'hi', size = 'M') {
   return { tree, onOpen, onClose };
 }
 
-test.each(['47', '४७', '૪૭', '೪೭', ' ४7 '])('accepts localized input %s', text => expect(parseVerseNumber(text, 72)).toBe(47));
+test.each(['47', '४७', '૪૭', '೪೭', '౪౭', ' ४7 '])('accepts localized input %s', text => expect(parseVerseNumber(text, 72)).toBe(47));
 test.each(['', '0', '73', '-1', '2.47', '4x', '1e1', 'Infinity', '1 2'])('rejects invalid input %s', text => expect(parseVerseNumber(text, 72)).toBeNull());
 
-test.each(['hi', 'en', 'gu', 'kn'] as Lang[])('%s has script-safe labels at both reading sizes', async lang => {
+test.each(['hi', 'en', 'gu', 'kn', 'mr', 'te'] as Lang[])('%s has script-safe labels at both reading sizes', async lang => {
   for (const size of ['M', 'L']) {
     const { tree } = await render(lang, size);
     const heading = tree.root.findAllByType(Text).find(n => n.props.children === JUMP_LABEL[lang])!;

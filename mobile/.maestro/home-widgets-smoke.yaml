@@ -4,7 +4,12 @@
 appId: com.prashantsharma.vedansh
 ---
 - runFlow: _launch.yaml
+# Dismiss the fresh-install widget prompt if it mounted after _launch.
+- waitForAnimationToEnd
+- tapOn: { text: "Not now|अभी नहीं|હમણાં નહીં|ಈಗ ಬೇಡ", optional: true }
+- waitForAnimationToEnd
 - runFlow: _open-settings.yaml
+- tapOn: { text: "Not now|अभी नहीं|હમણાં નહીં|ಈಗ ಬೇಡ", optional: true }
 - waitForAnimationToEnd
 - scrollUntilVisible:
     element: { id: "more-home-widgets" }
@@ -65,7 +70,7 @@ appId: com.prashantsharma.vedansh
     centerElement: true
     timeout: 60000
 - scrollUntilVisible:
-    element: { id: "devotional-share-source", text: ".*(भगवद् गीता|Bhagavad).*1[.]1$" }
+    element: { id: "devotional-share-source", text: '.*(भगवद् गीता|Bhagavad).*[^0-9]1[.]1(?:[\s\u00A0]*›)?$' }
     direction: DOWN
     centerElement: true
     timeout: 60000
@@ -101,7 +106,7 @@ appId: com.prashantsharma.vedansh
     centerElement: true
     timeout: 60000
 - scrollUntilVisible:
-    element: { id: "devotional-share-source", text: ".*(भगवद् गीता|Bhagavad).*2[.]1$" }
+    element: { id: "devotional-share-source", text: '.*(भगवद् गीता|Bhagavad).*[^0-9]2[.]1(?:[\s\u00A0]*›)?$' }
     direction: DOWN
     centerElement: true
     timeout: 60000

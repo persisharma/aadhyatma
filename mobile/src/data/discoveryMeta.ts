@@ -117,12 +117,14 @@ export const discoveryMeta: Readonly<Record<string, DiscoveryMeta>> = {
     },
     source: `${SOURCE_BUNDLED} Rama Raksha Stotra source references in kavacham/rama-raksha-stotra.json.`,
   },
-  'durga-devi-kavacham': {
-    purposes: ['protection', 'victory', 'courage'],
+  // दुर्गा सप्तशती is one granth; its chapters and anga stotras are hidden, so the
+  // discovery association lives on the granth entry (not per hidden member).
+  'durga-saptashati-core': {
+    purposes: ['protection', 'victory', 'courage', 'devotion'],
     bestDays: [2, 5],
     bestFestivals: ['navratri-start'],
     bestTime: 'sunrise',
-    source: `${SOURCE_BUNDLED} Durga Kavach source references in kavacham/durga-devi-kavacham.json.`,
+    source: `${SOURCE_BUNDLED} दुर्गा सप्तशती — 13 chapters plus the anga stotras (Kavach, Argala, Kilak); source references in stuti/durga-saptashati-chapter-*.json and kavacham/durga-devi-kavacham.json.`,
   },
   'ganesha-kavacham': {
     purposes: ['protection', 'obstacles', 'auspicious-beginnings'],
@@ -132,25 +134,15 @@ export const discoveryMeta: Readonly<Record<string, DiscoveryMeta>> = {
     source: `${SOURCE_BUNDLED} Ganesha Kavacham source references in kavacham/ganesha-kavacham.json.`,
   },
   'hanuman-bahuk': { purposes: ['devotion'], bestTime: 'any', source: `${SOURCE_BUNDLED} stuti/hanuman-bahuk.json; devotional reading, no guaranteed result.` },
-  'durga-argala-stotram': { purposes: ['devotion'], bestTime: 'any', source: `${SOURCE_BUNDLED} stuti/durga-argala-stotram.json; devotional reading, no guaranteed result.` },
-  'durga-kilak-stotram': { purposes: ['devotion'], bestTime: 'any', source: `${SOURCE_BUNDLED} stuti/durga-kilak-stotram.json; devotional reading, no guaranteed result.` },
-  'durga-saptashati-chapter-1': { purposes: ['devotion'], bestTime: 'any', source: `${SOURCE_BUNDLED} stuti/durga-saptashati-chapter-1.json; devotional reading, no guaranteed result.` },
-  'durga-saptashati-chapter-2': { purposes: ['devotion'], bestTime: 'any', source: `${SOURCE_BUNDLED} stuti/durga-saptashati-chapter-2.json; devotional reading, no guaranteed result.` },
-  'durga-saptashati-chapter-3': { purposes: ['devotion'], bestTime: 'any', source: `${SOURCE_BUNDLED} stuti/durga-saptashati-chapter-3.json; devotional reading, no guaranteed result.` },
-  'durga-saptashati-chapter-4': { purposes: ['devotion'], bestTime: 'any', source: `${SOURCE_BUNDLED} stuti/durga-saptashati-chapter-4.json; devotional reading, no guaranteed result.` },
-  'durga-saptashati-chapter-5': { purposes: ['devotion'], bestTime: 'any', source: `${SOURCE_BUNDLED} stuti/durga-saptashati-chapter-5.json; devotional reading, no guaranteed result.` },
-  'durga-saptashati-chapter-6': { purposes: ['devotion'], bestTime: 'any', source: `${SOURCE_BUNDLED} stuti/durga-saptashati-chapter-6.json; devotional reading, no guaranteed result.` },
-  'durga-saptashati-chapter-7': { purposes: ['devotion'], bestTime: 'any', source: `${SOURCE_BUNDLED} stuti/durga-saptashati-chapter-7.json; devotional reading, no guaranteed result.` },
-  'durga-saptashati-chapter-8': { purposes: ['devotion'], bestTime: 'any', source: `${SOURCE_BUNDLED} stuti/durga-saptashati-chapter-8.json; devotional reading, no guaranteed result.` },
-  'durga-saptashati-chapter-9': { purposes: ['devotion'], bestTime: 'any', source: `${SOURCE_BUNDLED} stuti/durga-saptashati-chapter-9.json; devotional reading, no guaranteed result.` },
-  'durga-saptashati-chapter-10': { purposes: ['devotion'], bestTime: 'any', source: `${SOURCE_BUNDLED} stuti/durga-saptashati-chapter-10.json; devotional reading, no guaranteed result.` },
-  'durga-saptashati-chapter-11': { purposes: ['devotion'], bestTime: 'any', source: `${SOURCE_BUNDLED} stuti/durga-saptashati-chapter-11.json; devotional reading, no guaranteed result.` },
-  'durga-saptashati-chapter-12': { purposes: ['devotion'], bestTime: 'any', source: `${SOURCE_BUNDLED} stuti/durga-saptashati-chapter-12.json; devotional reading, no guaranteed result.` },
-  'durga-saptashati-chapter-13': { purposes: ['devotion'], bestTime: 'any', source: `${SOURCE_BUNDLED} stuti/durga-saptashati-chapter-13.json; devotional reading, no guaranteed result.` },
   'aditya-hridayam': {
     purposes: ['devotion'],
     bestTime: 'any',
     source: 'Valmiki Ramayan, Yuddha Kanda. Sanskrit Documents 31-verse reading with original Vedansh meanings.',
+  },
+  'gopala-stotram': {
+    purposes: ['devotion'],
+    bestTime: 'any',
+    source: 'Nārada Pañcarātra 4.6.1–17 and Gautamīya Tantra. Source variants and references are in stuti/gopala-stotram.json.',
   },
   'kanakadhara-stotram': { purposes: ['devotion'], bestTime: 'any', source: `${SOURCE_BUNDLED} stuti/kanakadhara-stotram.json; devotional reading, no guaranteed result.` },
   'shri-suktam': { purposes: ['devotion'], bestTime: 'any', source: `${SOURCE_BUNDLED} suktam/shri-suktam.json; devotional reading, no guaranteed result.` },
@@ -283,6 +275,16 @@ export const discoveryMeta: Readonly<Record<string, DiscoveryMeta>> = {
     bestFestivals: ['gita-jayanti'],
     bestTime: 'any',
     source: `${SOURCE_BUNDLED} Bhagavad Gita source references in gita/*.json.`,
+  },
+  'srimad-bhagavatam': {
+    purposes: ['knowledge', 'devotion'],
+    bestTime: 'any',
+    source: `${SOURCE_BUNDLED} Selected Bhāgavatapurāṇa verses with original explanations.`,
+  },
+  'katha-vachan': {
+    purposes: ['knowledge', 'peace', 'devotion'],
+    bestTime: 'any',
+    source: `${SOURCE_BUNDLED} Original Hindi storytelling with a passage reference for each of the 93 kathas.`,
   },
   'garud-puran': {
     purposes: ['knowledge', 'peace', 'devotion', 'moksha'],
@@ -426,7 +428,7 @@ export type TodayRecommendation = {
  * Within the festival tier: the curated festive-reminder mapping first, then the
  * observance rule's own `linkSectionId`, then `bestFestivals` discovery metadata.
  */
-export function getTodayRecommendationDetails(date: Date): TodayRecommendation[] {
+export function getTodayRecommendationDetails(date: Date, scoped?: ReturnType<typeof getObservancesForDate>): TodayRecommendation[] {
   const recommendations: TodayRecommendation[] = [];
   const seen = new Set<string>();
   const add = (entry: LibraryEntry | undefined, festival?: { hi: string; en: string }) => {
@@ -443,7 +445,7 @@ export function getTodayRecommendationDetails(date: Date): TodayRecommendation[]
   // still produce the weekday recommendations rather than an empty row.
   let observances: ReturnType<typeof getObservancesForDate> = [];
   try {
-    observances = getObservancesForDate(date);
+    observances = scoped ?? getObservancesForDate(date);
   } catch {
     observances = [];
   }
@@ -508,9 +510,9 @@ export type TodayFestival = {
  * names the same festival as the leading FOR TODAY card — and the same one the
  * morning's notification greeted the user with.
  */
-export function getTodayFestival(date: Date): TodayFestival | null {
+export function getTodayFestival(date: Date, scoped?: ReturnType<typeof getObservancesForDate>): TodayFestival | null {
   try {
-    for (const observance of getObservancesForDate(date)) {
+    for (const observance of scoped ?? getObservancesForDate(date)) {
       const festive = getFestiveReminderEntry(observance.rule.id);
       if (!festive) continue;
       return {

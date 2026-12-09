@@ -16,7 +16,7 @@ import { pick } from '@/utils/localize';
  * Panchang alone, for anyone whose verse add flow already ran (an Android chain the
  * launcher interrupted, or a user from before the pair existed).
  */
-export type NudgeKind = 'reminder' | 'reminderBlocked' | 'widget' | 'panchangWidget';
+export type NudgeKind = 'reminder' | 'retry' | 'reminderBlocked' | 'widget' | 'panchangWidget';
 
 /** Strip bookkeeping, epoch ms; `null` = never happened. */
 export type NudgeRecord = {
@@ -73,6 +73,9 @@ export type NudgeInputs = {
   /** Notification prefs AND the strip record have hydrated. */
   ready: boolean;
   dailyVerseEnabled: boolean;
+  optedOut?: boolean;
+  recoverRevoked?: boolean;
+  retryFailedArm?: boolean;
   permissionStatus: PermissionStatus;
   canAskAgain: boolean;
   /** The binary carries the widget extension (`hasWidgetHost`). */
@@ -91,8 +94,10 @@ export type NudgeInputs = {
 export function selectNudge(input: NudgeInputs): NudgeKind | null {
   if (!input.ready) return null;
   const reminderOn = input.dailyVerseEnabled && input.permissionStatus === 'granted';
-  if (!reminderOn) {
-    if (!snoozed(input.record.reminderDismissedAt, input.now)) {
+  if (!input.optedOut && !snoozed(input.record.reminderDismissedAt, input.now)) {
+    if (input.recoverRevoked && input.permissionStatus === 'denied') return 'reminderBlocked';
+    if (reminderOn && input.retryFailedArm) return 'retry';
+    if (!reminderOn) {
       return input.permissionStatus === 'denied' && !input.canAskAgain ? 'reminderBlocked' : 'reminder';
     }
   }
@@ -138,12 +143,12 @@ export function nudgeCopy(kind: NudgeKind, lang: Lang, times: TimeOfDay[]): Nudg
     case 'reminder':
       return {
         title: pick(lang, {
-          hi: 'रोज़ सुबह श्लोक पाएँ',
-          en: 'A verse every morning',
-          gu: 'દરરોજ સવારે શ્લોક મેળવો',
-          kn: 'ಪ್ರತಿ ಬೆಳಗ್ಗೆ ಒಂದು ಶ್ಲೋಕ',
-          mr: 'रोज सकाळी एक श्लोक',
-          te: 'ప్రతి ఉదయం ఒక శ్లోకం',
+          hi: 'रोज़ श्लोक पाएँ',
+          en: 'A verse every day',
+          gu: 'દરરોજ શ્લોક મેળવો',
+          kn: 'ಪ್ರತಿದಿನ ಒಂದು ಶ್ಲೋಕ',
+          mr: 'रोज एक श्लोक',
+          te: 'ప్రతి రోజు ఒక శ్లోకం',
         }),
         subtitle: pick(lang, {
           hi: `हर दिन ${at} बजे`,
@@ -154,6 +159,12 @@ export function nudgeCopy(kind: NudgeKind, lang: Lang, times: TimeOfDay[]): Nudg
           te: `ప్రతిరోజు ${at} కి`,
         }),
         action: pick(lang, { hi: 'चालू करें', en: 'Turn on', gu: 'ચાલુ કરો', kn: 'ಆನ್ ಮಾಡಿ', mr: 'सुरू करा', te: 'ఆన్ చేయండి' }),
+      };
+    case 'retry':
+      return {
+        title: pick(lang, { hi: 'श्लोक स्मरण सेट नहीं हुआ', en: 'Verse reminder needs attention', gu: 'શ્લોક સ્મરણ સેટ થયું નથી', kn: 'ಶ್ಲೋಕದ ನೆನಪನ್ನು ಹೊಂದಿಸಲಾಗಲಿಲ್ಲ', mr: 'श्लोक स्मरण सेट झाले नाही', te: 'శ్లోక స్మరణ సెట్ కాలేదు' }),
+        subtitle: pick(lang, { hi: 'चुने हुए समय पर फिर से सेट करें', en: 'Schedule your selected times again', gu: 'પસંદ કરેલા સમય ફરી સેટ કરો', kn: 'ಆಯ್ದ ಸಮಯವನ್ನು ಮತ್ತೆ ಹೊಂದಿಸಿ', mr: 'निवडलेल्या वेळा पुन्हा सेट करा', te: 'ఎంచుకున్న సమయాలను మళ్లీ సెట్ చేయండి' }),
+        action: pick(lang, { hi: 'फिर कोशिश करें', en: 'Retry', gu: 'ફરી પ્રયાસ કરો', kn: 'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ', mr: 'पुन्हा प्रयत्न करा', te: 'మళ్లీ ప్రయత్నించండి' }),
       };
     case 'reminderBlocked':
       return {

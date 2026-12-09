@@ -6,6 +6,7 @@ import { fontFamilies } from '@/theme/typography';
 import { useGitaLanguage, type Lang } from '@/data/gita/language';
 import { useReadAloudPrefs } from '@/contexts/ReadAloudPrefsContext';
 import { useReadAloud } from '@/contexts/ReadAloudContext';
+import { useVoiceRecovery } from '@/readAloud/useVoiceRecovery';
 import { pick } from '@/utils/localize';
 import { cardFontByLang } from '@/utils/langType';
 import {
@@ -62,6 +63,7 @@ export default function ReadAloudSettingsSheet({ visible, onClose }: Props) {
   const { prefs, setRate, setVoice, setReadMeaning, setReadCommentary } = useReadAloudPrefs();
   const { availability, candidateVoices, target, speakPreview, refreshVoices, ensureVoices } =
     useReadAloud();
+  useVoiceRecovery(target, visible && availability === 'unavailable', refreshVoices);
   // The voice list is probed on first need, not at app start (ReadAloudContext).
   useEffect(() => {
     if (visible) ensureVoices();
@@ -118,7 +120,7 @@ export default function ReadAloudSettingsSheet({ visible, onClose }: Props) {
 
           <ScrollView style={styles.scroll} showsVerticalScrollIndicator={false}>
             {availability === 'unavailable' ? (
-              <UnavailableBlock lang={lang} onRetry={refreshVoices} />
+              <UnavailableBlock lang={lang} onRetry={() => refreshVoices(target)} />
             ) : (
               <>
                 <SectionLabel

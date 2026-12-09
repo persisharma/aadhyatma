@@ -36,6 +36,7 @@ import VidhiStepArtwork from '@/components/VidhiStepArtwork';
 import ReadingProgressBar from '@/components/ReadingProgressBar';
 import { readingParchment } from '@/data/backgroundAsset';
 import ReaderHeader from '@/components/ReaderHeader';
+import ReaderPageCounter from '@/components/ReaderPageCounter';
 import ShareButton from '@/components/ShareButton';
 import { useShare } from '@/utils/shareVerse';
 import { vidhiMantraShareable } from '@/utils/shareContent';
@@ -44,6 +45,7 @@ import ReadAloudButton from '@/components/readAloud/ReadAloudButton';
 import AutoSlideButton from '@/components/AutoSlideButton';
 import AutoSlideScrollView from '@/components/AutoSlideScrollView';
 import { useReaderPlayback } from '@/screens/_useAutoSlide';
+import { useReaderJump } from '@/screens/_useReaderJump';
 import { clampIndex } from '@/utils/clamp';
 import type { VidhiStackParamList } from '@/navigation/types';
 
@@ -94,7 +96,7 @@ type ConductPage =
  * screen readers on entry (design.md §12).
  */
 export default function VidhiConductScreen({ navigation, route }: Props) {
-  const { colors, typography } = useTheme();
+  const { colors } = useTheme();
   const { lang } = useGitaLanguage();
   const vidhi = getVidhiById(route.params.vidhiId);
   const isPersonalTithi = vidhi?.anchor === 'personal-tithi';
@@ -163,7 +165,7 @@ export default function VidhiConductScreen({ navigation, route }: Props) {
       if (!vidhi) return;
       if (index >= steps.length) {
         // Completion reached — clear the resume state so the next entry starts fresh.
-        void clearConductStep(vidhi.id);
+        void clearConductStep(vidhi.id, todayKey);
       } else {
         void saveConductStep(vidhi.id, todayKey, index);
       }
@@ -214,6 +216,10 @@ export default function VidhiConductScreen({ navigation, route }: Props) {
     listRef.current?.scrollToIndex({ index, animated: true });
     setIndex(index);
   }, [pages.length, setIndex]);
+  // Steps are free to visit in any order (swipe, neighbour taps, resume), so the
+  // counter may jump to any of them. Unanimated: an animated run across several
+  // pages would report each one passed as the current step.
+  const jump = useReaderJump({ listRef, setCurrentIndex: setIndex, readAloud, autoSlide });
 
   // A window resize changes every page's offset. Preserve the active step.
   const previousWidth = useRef(width);
@@ -248,16 +254,12 @@ export default function VidhiConductScreen({ navigation, route }: Props) {
             isPersonalTithi ? 'Back to guide overview' : 'Back to puja overview'
           )}
           right={
-            <Text
-              style={{
-                color: colors.inkMuted,
-                fontFamily: typography.pageCounter.fontFamily,
-                fontSize: typography.pageCounter.fontSize,
-                fontStyle: 'italic',
-              }}
-            >
-              {`${counterIndex} / ${steps.length}`}
-            </Text>
+            <ReaderPageCounter
+              current={counterIndex}
+              total={steps.length}
+              titles={steps.map((step) => contentByLang(lang, step.titleHi, step.titleEn))}
+              {...jump}
+            />
           }
           sideWidth={60}
         />
@@ -270,16 +272,16 @@ export default function VidhiConductScreen({ navigation, route }: Props) {
         <View style={styles.readAloudSlot}>
           {onStepPage && (
             <>
+              {/* स्वतः pinned left, सुनें pinned right — the app-wide auto-slide
+                  placement; the phase label sits between them (design.md §85). */}
+              <AutoSlideButton control={autoSlide} floating={false} />
               <Text style={[styles.phase, { color: colors.inkMuted, fontFamily: scriptBodyFont(lang, fontFamilies.devanagari) }]}>
                 {contentByLang(lang,
                   isPersonalTithi && activePhase === 'main' ? 'तर्पण व स्मरण' : PHASE_LABELS[activePhase].hi,
                   isPersonalTithi && activePhase === 'main' ? 'Tarpana & remembrance' : PHASE_LABELS[activePhase].en
                 )}
               </Text>
-              <View style={styles.handsFree}>
-                <AutoSlideButton control={autoSlide} floating={false} />
-                <ReadAloudButton control={readAloud} />
-              </View>
+              <ReadAloudButton control={readAloud} />
             </>
           )}
         </View>
@@ -699,7 +701,6 @@ const styles = StyleSheet.create({
   mantraShare: { position: 'absolute', right: 0, top: 0, bottom: 0, justifyContent: 'center' },
   sectionLabel: { fontSize: 11, textAlign: 'center', textTransform: 'uppercase' },
   readAloudSlot: { minHeight: 46, paddingHorizontal: spacing.readingGutter, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  handsFree: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   handoffCard: { borderWidth: 1.4, padding: 15, marginTop: 14 },
   seal: {
     width: 84,

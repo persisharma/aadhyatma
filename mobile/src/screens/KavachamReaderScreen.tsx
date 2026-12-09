@@ -6,7 +6,6 @@ import {
   NativeSyntheticEvent,
   Pressable,
   StyleSheet,
-  Text,
   View,
   useWindowDimensions,
   type ViewToken,
@@ -19,9 +18,12 @@ import { getKavacham, type KavachamVerse } from '@/data/kavacham';
 import { useGitaLanguage } from '@/data/gita/language';
 import { contentByLang } from '@/utils/localize';
 import ReaderHeader from '@/components/ReaderHeader';
+import ReaderPageCounter from '@/components/ReaderPageCounter';
+import { useReaderJump } from './_useReaderJump';
 import { useBookmarks } from '@/contexts/BookmarksContext';
 import { useReadingProgress } from '@/contexts/ReadingProgressContext';
 import { useReadDwell } from './_useReadDwell';
+import { useReadingComplete } from './_useReadingComplete';
 import BookmarkButton from '@/components/BookmarkButton';
 import ShareButton from '@/components/ShareButton';
 import LanguageToggle from '@/components/LanguageToggle';
@@ -44,10 +46,10 @@ type Props = NativeStackScreenProps<RootStackParamList, 'KavachamReader'>;
 const DOT_COUNT = 5;
 
 export default function KavachamReaderScreen({ navigation, route }: Props) {
-  const { colors, typography } = useTheme();
+  const { colors } = useTheme();
   const { lang } = useGitaLanguage();
   const { addBookmark, removeBookmark, isBookmarked, bookmarks } = useBookmarks();
-  const { setProgress } = useReadingProgress();
+  const { setProgress } = useReadingProgress(route.params?.initialIndex ?? 0);
   const { share, busy: shareBusy } = useShare();
   const { playTrack, openNowPlaying } = useAudioPlayerContext();
   const { width } = useWindowDimensions();
@@ -73,6 +75,8 @@ export default function KavachamReaderScreen({ navigation, route }: Props) {
     listRef,
   });
 
+  const jump = useReaderJump({ listRef, setCurrentIndex, readAloud, autoSlide });
+
   useEffect(() => {
     setProgress({
       sourceId: kavachamId,
@@ -81,6 +85,7 @@ export default function KavachamReaderScreen({ navigation, route }: Props) {
     });
   }, [kavachamId, currentIndex, setProgress]);
   useReadDwell(kavachamId, undefined, currentIndex);
+  useReadingComplete(currentIndex, total, initialIndex);
 
   const viewabilityConfig = useRef({
     itemVisiblePercentThreshold: 60,
@@ -146,19 +151,7 @@ export default function KavachamReaderScreen({ navigation, route }: Props) {
           backAccessibilityLabel="Back to home"
           right={
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-              <Text
-                style={[
-                  styles.counter,
-                  {
-                    color: colors.inkMuted,
-                    fontFamily: typography.pageCounter.fontFamily,
-                    fontSize: typography.pageCounter.fontSize,
-                    fontStyle: 'italic',
-                  },
-                ]}
-              >
-                {currentIndex + 1} / {total}
-              </Text>
+              <ReaderPageCounter current={currentIndex + 1} total={total} {...jump} />
               {audioTrack && (
                 <Pressable
                   onPress={() => {
@@ -183,6 +176,10 @@ export default function KavachamReaderScreen({ navigation, route }: Props) {
         <ReadingProgressBar current={currentIndex + 1} total={total} />
 
         <View style={[styles.toggleRow, { flexDirection: 'row', justifyContent: 'center', gap: width < 360 ? 8 : 18 }]}>
+          {/* स्वतः pinned top-left, inline — the app-wide auto-slide placement. */}
+          <View style={styles.autoSlideSlot}>
+            <AutoSlideButton control={autoSlide} floating={false} />
+          </View>
           <LanguageToggle />
           <AddToRoutineButton sourceId={kavachamId} />
           {/* Keep controls in flow on narrow screens to avoid overlapping routine/listen. */}
@@ -267,8 +264,6 @@ export default function KavachamReaderScreen({ navigation, route }: Props) {
             onScrollToIndexFailed={() => undefined}
             style={styles.list}
           />
-          <AutoSlideButton control={autoSlide} />
-
           <View style={styles.dotsOverlay}>
             <View style={styles.dots}>
               {dotStyles.map((isCurrent, i) => (
@@ -296,9 +291,6 @@ const styles = StyleSheet.create({
   safe: {
     flex: 1,
   },
-  counter: {
-    includeFontPadding: false,
-  },
   toggleRow: {
     paddingVertical: 6,
     paddingBottom: 12,
@@ -311,6 +303,7 @@ const styles = StyleSheet.create({
     bottom: 12,
     justifyContent: 'center',
   },
+  autoSlideSlot: { position: 'absolute', left: 16, top: 6, bottom: 12, justifyContent: 'center' },
   readAloudSlotNarrow: {
     position: 'relative',
     right: 0,

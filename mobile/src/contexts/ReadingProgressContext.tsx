@@ -15,7 +15,11 @@ export type ReadingProgress = {
 
 type ProgressMap = Record<string, ReadingProgress>;
 
+type LoadState = 'loading' | 'ready' | 'unavailable' | 'retrying';
+
 type ReadingProgressContextValue = {
+  loadState: LoadState;
+  retryRead: () => void;
   progress: ProgressMap;
   isLoading: boolean;
   /** Latest position across all subsections of a source (drives the book-level resume sheet). */
@@ -30,6 +34,8 @@ type ReadingProgressContextValue = {
 };
 
 const ReadingProgressContext = createContext<ReadingProgressContextValue>({
+  loadState: 'loading',
+  retryRead: () => {},
   progress: {},
   isLoading: true,
   getProgress: () => undefined,
@@ -49,16 +55,23 @@ function progressKey(sourceId: string, chapter?: number): string {
 }
 
 function migrate(map: unknown): { items: ProgressMap; changed: boolean } {
-  if (!map || typeof map !== 'object' || Array.isArray(map)) return { items: {}, changed: false };
+  if (!map || typeof map !== 'object' || Array.isArray(map)) throw new Error('Invalid progress map');
   let changed = false;
-  const items: ProgressMap = {};
+  const items: ProgressMap = Object.create(null);
   for (const [key, value] of Object.entries(map as Record<string, unknown>)) {
-    if (!value || typeof value !== 'object') {
-      changed = true;
-      continue;
-    }
     const entry = value as ReadingProgress;
+    if (!entry || typeof entry.sourceId !== 'string' || !entry.sourceId.trim() ||
+        !Number.isSafeInteger(entry.verseIndex) || entry.verseIndex < 0 ||
+        !Number.isFinite(entry.updatedAt) || !Number.isFinite(new Date(entry.updatedAt).getTime()) ||
+        (entry.chapter !== undefined && (!Number.isSafeInteger(entry.chapter) || entry.chapter < 0))) {
+      throw new Error('Invalid progress entry');
+    }
     const sid = canonicalSourceId(entry.sourceId);
+    const [keySource, keyChapter, extra] = key.split('::');
+    if (canonicalSourceId(keySource) !== sid || extra !== undefined ||
+        (keyChapter !== undefined && (entry.chapter === undefined || keyChapter !== String(entry.chapter)))) {
+      throw new Error('Progress key does not match entry');
+    }
     const canonicalEntry = sid === entry.sourceId ? entry : { ...entry, sourceId: sid };
     // Re-key to the per-subsection composite key. Legacy stores keyed entries
     // by bare sourceId (one position per book); migrate them to `<sourceId>::<chapter>`.
@@ -78,7 +91,9 @@ function migrate(map: unknown): { items: ProgressMap; changed: boolean } {
 
 export function ReadingProgressProvider({ children }: { children: React.ReactNode }) {
   const [progress, setProgressState] = useState<ProgressMap>({});
-  const [isLoading, setIsLoading] = useState(true);
+  const [loadState, setLoadState] = useState<LoadState>('loading');
+  const manualRead = useRef<(() => void) | null>(null);
+  const retryRead = useCallback(() => manualRead.current?.(), []);
   const { logRead } = useUserActivity();
   // Ref mirrors keep the mutators identity-stable (same pattern as
   // UserActivityContext's activityRef). Every reader screen puts setProgress
@@ -88,28 +103,49 @@ export function ReadingProgressProvider({ children }: { children: React.ReactNod
   const progressRef = useRef<ProgressMap>({});
   const loadingRef = useRef(true);
 
+  const logReadRef = useRef(logRead);
+  useEffect(() => { logReadRef.current = logRead; }, [logRead]);
+
   useEffect(() => {
-    AsyncStorage.getItem(STORAGE_KEY)
-      .then((raw) => {
-        if (raw) {
-          try {
-            const parsed = JSON.parse(raw);
-            const { items, changed } = migrate(parsed);
-            progressRef.current = items;
-            setProgressState(items);
-            if (changed) {
-              AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(items)).catch(() => undefined);
-            }
-          } catch {
-            /* corrupted JSON — leave empty */
-          }
+    let active = true;
+    let timer: ReturnType<typeof setTimeout>;
+    const delays = [1000, 3000];
+    async function hydrate(attempt: number | 'manual') {
+      try {
+        const raw = await AsyncStorage.getItem(STORAGE_KEY);
+        if (!active) return;
+        const { items, changed } = migrate(raw === null ? {} : JSON.parse(raw));
+        // A manual recheck is read-only, even when legacy keys need migrating.
+        if (changed && attempt !== 'manual') {
+          void AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(items)).catch(() => undefined);
         }
-      })
-      .catch(() => undefined)
-      .finally(() => {
+        progressRef.current = items;
         loadingRef.current = false;
-        setIsLoading(false);
-      });
+        setProgressState(items);
+        setLoadState('ready');
+      } catch {
+        // Keep the original bytes and every mutation gated until a whole map is readable.
+        if (!active) return;
+        if (attempt !== 'manual' && attempt < delays.length) {
+          timer = setTimeout(() => void hydrate(attempt + 1), delays[attempt]);
+        } else {
+          setLoadState('unavailable');
+          manualRead.current = () => {
+            // Consume the action synchronously so rapid taps issue only one read.
+            manualRead.current = null;
+            setLoadState('retrying');
+            void hydrate('manual');
+          };
+        }
+      }
+    }
+    void hydrate(0);
+    return () => {
+      active = false;
+      manualRead.current = null;
+      loadingRef.current = true;
+      clearTimeout(timer);
+    };
   }, []);
 
   const persist = useCallback((next: ProgressMap) => {
@@ -137,14 +173,15 @@ export function ReadingProgressProvider({ children }: { children: React.ReactNod
         }
       }
       persist({ ...current, [key]: entry });
-      logRead(entry.sourceId);
+      logReadRef.current(entry.sourceId);
     },
-    [persist, logRead]
+    [persist]
   );
 
   const clearProgress = useCallback(
     (sourceId: string) => {
       const current = progressRef.current;
+      if (loadingRef.current) return;
       const sid = canonicalSourceId(sourceId);
       const keys = Object.keys(current).filter((k) => current[k].sourceId === sid);
       if (keys.length === 0) return;
@@ -158,6 +195,7 @@ export function ReadingProgressProvider({ children }: { children: React.ReactNod
   const clearChapterProgress = useCallback(
     (sourceId: string, chapter?: number) => {
       const current = progressRef.current;
+      if (loadingRef.current) return;
       const key = progressKey(canonicalSourceId(sourceId), chapter);
       if (!(key in current)) return;
       const next = { ...current };
@@ -188,13 +226,44 @@ export function ReadingProgressProvider({ children }: { children: React.ReactNod
 
   return (
     <ReadingProgressContext.Provider
-      value={{ progress, isLoading, getProgress, getChapterProgress, setProgress, clearProgress, clearChapterProgress }}
+      value={{ progress, loadState, retryRead, isLoading: loadState !== 'ready', getProgress, getChapterProgress, setProgress, clearProgress, clearChapterProgress }}
     >
       {children}
     </ReadingProgressContext.Provider>
   );
 }
 
-export function useReadingProgress() {
-  return useContext(ReadingProgressContext);
+const CitationVisitContext = createContext(false);
+const skipCitationProgress = () => {};
+
+export function CitationVisit({ children }: React.PropsWithChildren) {
+  const progress = useContext(ReadingProgressContext);
+  const value = React.useMemo(() => ({ ...progress, setProgress: skipCitationProgress }), [progress]);
+  return <CitationVisitContext.Provider value={true}>
+    <ReadingProgressContext.Provider value={value}>{children}</ReadingProgressContext.Provider>
+  </CitationVisitContext.Provider>;
+}
+
+export function useIsCitationVisit() {
+  return useContext(CitationVisitContext);
+}
+
+export function useReadingProgress(readerStartIndex?: number, openedBeforeHydration = false) {
+  const context = useContext(ReadingProgressContext);
+  const { setProgress, isLoading } = context;
+  // A visit that opened before hydration owns its displayed page. Recovery
+  // must neither reposition the pager nor replay its automatic save effect.
+  const blockedPage = useRef(isLoading || openedBeforeHydration ? readerStartIndex : undefined);
+  const loading = useRef(isLoading);
+  React.useLayoutEffect(() => { loading.current = isLoading; }, [isLoading]);
+  const saveReaderPage = useCallback((entry: ReadingProgress) => {
+    if (loading.current) {
+      blockedPage.current = entry.verseIndex;
+      return;
+    }
+    if (blockedPage.current === entry.verseIndex) return;
+    blockedPage.current = undefined;
+    setProgress(entry);
+  }, [setProgress]);
+  return readerStartIndex === undefined ? context : { ...context, setProgress: saveReaderPage };
 }

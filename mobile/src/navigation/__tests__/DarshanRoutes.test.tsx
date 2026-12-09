@@ -22,29 +22,18 @@ jest.mock("../lazyScreen", () => ({ lazyScreen: () => () => null }));
 jest.mock("@/screens/DarshanPlayerScreen", () => {
   throw new Error("Darshan player evaluated at startup");
 });
-it("keeps Home as the initial screen and all Darshan destinations behind on-demand loaders", () => {
+it("keeps Home available and all hidden Live Darshan routes unregistered", () => {
   let tree!: TestRenderer.ReactTestRenderer;
   act(() => {
     tree = TestRenderer.create(<HomeStackNavigator />);
   });
   expect(mockStack.props?.initialRouteName).toBe("Home");
-  const screens = React.Children.toArray(
-    mockStack.props?.children,
-  ) as React.ReactElement<{
-    name: string;
-    getComponent?: () => unknown;
-    component?: unknown;
-    options?: { presentation?: string };
-  }>[];
-  expect(screens[0].props.name).toBe("Home");
+  const screens = React.Children.toArray(mockStack.props?.children) as React.ReactElement<{ name: string }>[];
+  const names = screens.map((screen) => screen.props.name);
+  expect(names[0]).toBe("Home");
+  expect(names).toContain("TheerthDetail");
   for (const name of ["DarshanQuick", "DarshanList", "DarshanPlayer"]) {
-    const route = screens.find((s) => s.props.name === name)!;
-    expect(route.props.getComponent).toEqual(expect.any(Function));
-    expect(route.props.component).toBeUndefined();
+    expect(names).not.toContain(name);
   }
-  expect(
-    screens.find((s) => s.props.name === "DarshanQuick")?.props.options
-      ?.presentation,
-  ).toBe("transparentModal");
   act(() => tree.unmount());
 });

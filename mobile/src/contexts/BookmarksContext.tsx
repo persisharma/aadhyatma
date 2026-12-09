@@ -1,8 +1,8 @@
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { canonicalBookmarkId, canonicalSourceId } from '@/data/sourceIdMigration';
 import { reportRatingAsk } from '@/contexts/ratingAsk';
-import { setItemWithRetry, showBookmarksLoadingNotice } from '@/utils/persistWithRetry';
+import { setItemWithRetry, showBookmarksLoadingNotice, showNotice, bookmarksReadError, bookmarksRetryHint } from '@/utils/persistWithRetry';
 
 const STORAGE_KEY = '@vedansh/bookmarks';
 
@@ -19,6 +19,8 @@ export type BookmarkRef = {
 type BookmarksContextValue = {
   bookmarks: BookmarkRef[];
   isLoading: boolean;
+  readFailed: boolean;
+  retry: () => void;
   addBookmark: (ref: BookmarkRef) => void;
   removeBookmark: (id: string) => void;
   isBookmarked: (id: string) => boolean;
@@ -27,22 +29,29 @@ type BookmarksContextValue = {
 const BookmarksContext = createContext<BookmarksContextValue>({
   bookmarks: [],
   isLoading: true,
+  readFailed: false,
+  retry: () => {},
   addBookmark: () => {},
   removeBookmark: () => {},
   isBookmarked: () => false,
 });
 
 function migrate(list: unknown): { items: BookmarkRef[]; changed: boolean } {
-  if (!Array.isArray(list)) return { items: [], changed: false };
+  if (!Array.isArray(list)) throw new Error('Expected a bookmark array');
   let changed = false;
   const seenIds = new Set<string>();
   const items: BookmarkRef[] = [];
   for (const raw of list) {
-    if (!raw || typeof raw !== 'object') {
-      changed = true;
-      continue;
+    if (!raw || typeof raw !== 'object' ||
+        typeof raw.id !== 'string' || !raw.id.trim() ||
+        typeof raw.sourceId !== 'string' || !raw.sourceId.trim() ||
+        !Number.isSafeInteger(raw.verseIndex) || raw.verseIndex < 0 ||
+        (raw.chapter !== undefined && !Number.isSafeInteger(raw.chapter)) ||
+        !Number.isFinite(raw.savedAt) ||
+        typeof raw.previewHi !== 'string' || typeof raw.previewEn !== 'string') {
+      throw new Error('Unsupported saved verse');
     }
-    const item = raw as BookmarkRef;
+    const item: BookmarkRef = raw;
     const newSourceId = canonicalSourceId(item.sourceId);
     const newId = canonicalBookmarkId(item.id, newSourceId);
     const rewritten = newSourceId !== item.sourceId || newId !== item.id;
@@ -66,49 +75,68 @@ function migrate(list: unknown): { items: BookmarkRef[]; changed: boolean } {
 
 export function BookmarksProvider({ children }: { children: React.ReactNode }) {
   const [bookmarks, setBookmarks] = useState<BookmarkRef[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  type Status = 'loading' | 'ready' | 'unreadable';
+  const [status, setStatus] = useState<Status>('loading');
+  const phase = useRef<Status>('loading');
+  const latest = useRef(bookmarks);
+  const generation = useRef(0);
 
-  useEffect(() => {
-    AsyncStorage.getItem(STORAGE_KEY)
-      .then((raw) => {
-        if (raw) {
-          try {
-            const parsed = JSON.parse(raw);
-            const { items, changed } = migrate(parsed);
-            setBookmarks(items);
-            if (changed) {
-              AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(items)).catch(() => undefined);
-            }
-          } catch {
-            /* corrupted JSON — leave empty */
-          }
-        }
-      })
-      .catch(() => undefined)
-      .finally(() => setIsLoading(false));
+  const hydrate = useCallback(async () => {
+    const ticket = ++generation.current;
+    phase.current = 'loading';
+    setStatus('loading');
+    try {
+      const raw = await AsyncStorage.getItem(STORAGE_KEY);
+      if (generation.current !== ticket) return;
+      const { items, changed } = migrate(raw === null ? [] : JSON.parse(raw));
+      if (changed) await setItemWithRetry(STORAGE_KEY, JSON.stringify(items));
+      if (generation.current !== ticket) return;
+      latest.current = items;
+      setBookmarks(items);
+      phase.current = 'ready';
+      setStatus('ready');
+    } catch {
+      if (generation.current !== ticket) return;
+      phase.current = 'unreadable';
+      setStatus('unreadable');
+    }
   }, []);
 
+  useEffect(() => {
+    void hydrate();
+    return () => {
+      ++generation.current;
+      phase.current = 'loading';
+    };
+  }, [hydrate]);
+
+  const retry = useCallback(() => {
+    if (phase.current === 'unreadable') void hydrate();
+  }, [hydrate]);
+
+  const canChange = () => {
+    if (phase.current === 'ready') return true;
+    if (phase.current === 'loading') showBookmarksLoadingNotice();
+    else void showNotice(bookmarksReadError, bookmarksRetryHint);
+    return false;
+  };
+
   const persist = useCallback((next: BookmarkRef[]) => {
+    latest.current = next;
     setBookmarks(next);
     void setItemWithRetry(STORAGE_KEY, JSON.stringify(next));
   }, []);
 
-  const addBookmark = useCallback(
-    (ref: BookmarkRef) => {
-      if (isLoading) return showBookmarksLoadingNotice();
-      persist([ref, ...bookmarks.filter((b) => b.id !== ref.id)]);
-      if (!bookmarks.some((b) => b.id === ref.id)) reportRatingAsk('bookmark-saved');
-    },
-    [isLoading, bookmarks, persist]
-  );
+  const addBookmark = useCallback((ref: BookmarkRef) => {
+    if (!canChange()) return;
+    const previous = latest.current;
+    persist([ref, ...previous.filter((b) => b.id !== ref.id)]);
+    if (!previous.some((b) => b.id === ref.id)) reportRatingAsk('bookmark-saved');
+  }, [persist]);
 
-  const removeBookmark = useCallback(
-    (id: string) => {
-      if (isLoading) return showBookmarksLoadingNotice();
-      persist(bookmarks.filter((b) => b.id !== id));
-    },
-    [isLoading, bookmarks, persist]
-  );
+  const removeBookmark = useCallback((id: string) => {
+    if (canChange()) persist(latest.current.filter((b) => b.id !== id));
+  }, [persist]);
 
   const isBookmarked = useCallback(
     (id: string) => bookmarks.some((b) => b.id === id),
@@ -116,7 +144,7 @@ export function BookmarksProvider({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <BookmarksContext.Provider value={{ bookmarks, isLoading, addBookmark, removeBookmark, isBookmarked }}>
+    <BookmarksContext.Provider value={{ bookmarks, isLoading: status === 'loading', readFailed: status === 'unreadable', retry, addBookmark, removeBookmark, isBookmarked }}>
       {children}
     </BookmarksContext.Provider>
   );

@@ -1,3 +1,7 @@
+import RoutineStorageBoundary from '@/components/RoutineStorageBoundary';
+import { confirmRoutineRemoval } from '@/components/confirmRoutineRemoval';
+import { WEEKDAY_LABELS } from '@/data/routine/vaar';
+import { findPractice, itemRunsOn, type RoutineItem } from '@/data/routine/types';
 import React, { useEffect, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '@/theme/ThemeContext';
@@ -11,7 +15,6 @@ import { findJapamMantra } from '@/data/japam';
 import { getVidhiById } from '@/data/vidhi';
 import { chaptersForSource } from '@/data/routine/chapters';
 import { navigationRef } from '@/notifications/deepLink';
-import type { Routine, RoutineItem } from '@/data/routine/types';
 
 type Props = {
   /** Library entry id, japam mantra id, or vidhi id to add; null hides the sheet. */
@@ -21,22 +24,10 @@ type Props = {
   onClose: () => void;
 };
 
-/** The unit currently chosen in the sheet: the whole text or one chapter. */
-type Unit = { kind: 'section' | 'japam' | 'vidhi' } | { kind: 'chapter'; chapter: number };
-
-function findUnitItem(items: RoutineItem[], sourceId: string, unit: Unit): RoutineItem | undefined {
-  if (unit.kind === 'chapter') {
-    return items.find((i) => i.kind === 'chapter' && i.sourceId === sourceId && i.chapter === unit.chapter);
-  }
-  return items.find(
-    (i) => i.sourceId === sourceId && (i.kind === 'section' || i.kind === 'japam' || i.kind === 'vidhi')
-  );
-}
-
 export default function AddToRoutineSheet({ sourceId, initialChapter, onClose }: Props) {
   const { colors, typography, radii, spacing } = useTheme();
   const { lang } = useGitaLanguage();
-  const { routines, addItem, removeItem } = useRoutines();
+  const { routines, togglePractice } = useRoutines();
 
   const entry = sourceId ? library.find((e) => e.id === sourceId) : undefined;
   const mantra = sourceId ? findJapamMantra(sourceId) : null;
@@ -55,28 +46,11 @@ export default function AddToRoutineSheet({ sourceId, initialChapter, onClose }:
     setChapterSel(initialChapter ?? null);
   }, [sourceId, initialChapter]);
 
-  const unit: Unit =
-    chapterSel != null
-      ? { kind: 'chapter', chapter: chapterSel }
-      : { kind: vidhi ? 'vidhi' : isJapam ? 'japam' : 'section' };
-
-  const toggle = (routine: Routine) => {
-    if (!sourceId) return;
-    const existing = findUnitItem(routine.items, sourceId, unit);
-    if (existing) {
-      removeItem(routine.id, existing.id);
-      return;
-    }
-    const weekdayPart = routine.mode === 'weekday' ? { weekdays: [new Date().getDay()] } : {};
-    if (unit.kind === 'chapter') {
-      addItem(routine.id, { kind: 'chapter', sourceId, chapter: unit.chapter, ...weekdayPart });
-    } else if (unit.kind === 'japam') {
-      addItem(routine.id, { kind: 'japam', sourceId, targetRounds: 1, ...weekdayPart });
-    } else if (unit.kind === 'vidhi') {
-      addItem(routine.id, { kind: 'vidhi', sourceId, ...weekdayPart });
-    } else {
-      addItem(routine.id, { kind: 'section', sourceId, ...weekdayPart });
-    }
+  const day = new Date().getDay();
+  const unit: Omit<RoutineItem, 'id'> = {
+    sourceId: sourceId ?? '',
+    ...(chapterSel != null ? { kind: 'chapter', chapter: chapterSel }
+      : vidhi ? { kind: 'vidhi' } : isJapam ? { kind: 'japam', targetRounds: 1 } : { kind: 'section' }),
   };
 
   const startNewRoutine = () => {
@@ -127,7 +101,7 @@ export default function AddToRoutineSheet({ sourceId, initialChapter, onClose }:
               gu: `“${titleEn}” ને સાધનામાં ઉમેરો`,
               kn: `“${titleEn}” ಅನ್ನು ಸಾಧನೆಗೆ ಸೇರಿಸಿ`,
               mr: `“${titleEn}” साधनेत जोडा`,
-              te: `“${titleEn}”ను సాధనకు జోడించండి`,
+              te: `“${titleEn}” ను సాధనకు జోడించండి`,
             })}
           </Text>
 
@@ -154,6 +128,7 @@ export default function AddToRoutineSheet({ sourceId, initialChapter, onClose }:
             </View>
           )}
 
+      <RoutineStorageBoundary>
           <ScrollView style={{ maxHeight: 300 }} showsVerticalScrollIndicator={false}>
             {routines.length === 0 && (
               <Text
@@ -170,11 +145,13 @@ export default function AddToRoutineSheet({ sourceId, initialChapter, onClose }:
             )}
 
             {routines.map((r) => {
-              const added = sourceId ? !!findUnitItem(r.items, sourceId, unit) : false;
+              const item = findPractice(r, unit);
+              const added = !!item && itemRunsOn(r, item, day);
               return (
                 <Pressable
                   key={r.id}
-                  onPress={() => toggle(r)}
+                  accessibilityState={{ selected: added }}
+                  onPress={() => sourceId && confirmRoutineRemoval(lang, togglePractice(r.id, unit, day))}
                   accessibilityRole="button"
                   style={[styles.row, { borderBottomColor: colors.divider }]}
                 >
@@ -196,7 +173,7 @@ export default function AddToRoutineSheet({ sourceId, initialChapter, onClose }:
                   <View style={{ backgroundColor: colors.saffronTint, borderRadius: radii.pill, paddingHorizontal: 8, paddingVertical: 2 }}>
                     <Text style={{ ...pillTextStyle(lang, typography.versePill), color: colors.saffronDeep }}>
                       {r.mode === 'weekday'
-                        ? pick(lang, { hi: 'वार', en: 'WEEKDAY', gu: 'વાર', kn: 'ವಾರ', mr: 'वार', te: 'వారం' })
+                        ? WEEKDAY_LABELS[day][lang]
                         : pick(lang, { hi: 'दैनिक', en: 'DAILY', gu: 'દૈનિક', kn: 'ದೈನಿಕ', mr: 'दैनिक', te: 'రోజువారీ' })}
                     </Text>
                   </View>
@@ -221,6 +198,7 @@ export default function AddToRoutineSheet({ sourceId, initialChapter, onClose }:
               </Text>
             </Pressable>
           </ScrollView>
+      </RoutineStorageBoundary>
         </Pressable>
       </Pressable>
     </Modal>

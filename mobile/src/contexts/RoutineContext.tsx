@@ -4,12 +4,15 @@ import React, {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { toDateKey } from '@/contexts/UserActivityContext';
 import { useTodayKey } from '@/utils/useTodayKey';
 import type { Routine, RoutineItem, RoutineReminder, RoutineScheduleMode } from '@/data/routine/types';
+
+import { findPractice } from '@/data/routine/types';
 
 const ROUTINES_KEY = '@vedansh/routines';
 const DONE_KEY = '@vedansh/routine-done';
@@ -25,12 +28,24 @@ function newId(): string {
 type DoneState = { date: string; marks: Record<string, number> };
 type LegacyDoneState = { date: string; keys: string[] };
 
+type LoadStatus = 'loading' | 'ready' | 'error';
+
 type RoutineContextValue = {
+  listStatus: LoadStatus;
+  invalidRoutineList: boolean;
+  recoveredCelebration: boolean;
+  doneStatus: LoadStatus;
+  celebrationStatus: LoadStatus;
+  retryLoad: () => void;
+  /** The newest write of the routine list or today's marks failed; memory is ahead of disk. */
+  saveFailed: boolean;
+  retrySave: () => void;
   routines: Routine[];
   isLoading: boolean;
   createRoutine: (nameHi: string, nameEn: string, mode: RoutineScheduleMode) => string;
   deleteRoutine: (routineId: string) => void;
   addItem: (routineId: string, item: Omit<RoutineItem, 'id'>) => void;
+  togglePractice: (routineId: string, unit: Omit<RoutineItem, 'id'>, day: number) => (() => void) | undefined;
   removeItem: (routineId: string, itemId: string) => void;
   /** Set or clear the routine's reminder time (PRD-07 P3). Presence of the
    * field is the on/off switch — pass `undefined` to turn the reminder off. */
@@ -53,104 +68,143 @@ const RoutineContext = createContext<RoutineContextValue | null>(null);
 
 const NO_MARKS: Record<string, number> = {};
 
-function isRoutineArray(v: unknown): v is Routine[] {
-  return Array.isArray(v) && v.every((r) => r && typeof r === 'object' && 'id' in r && 'items' in r);
+function inRange(value: number, max: number) {
+  return Number.isInteger(value) && value >= 0 && value <= max;
 }
 
-export function RoutineProvider({ children }: { children: React.ReactNode }) {
-  const [routines, setRoutines] = useState<Routine[]>([]);
-  // The marks WITH the day they belong to. Completion is daily, and the date
-  // used to be checked only when this provider loaded from storage — so a
-  // process that survived midnight kept yesterday's items "done", and the first
-  // new mark then saved them again under today's date.
-  const [doneState, setDoneState] = useState<DoneState>(() => ({ date: toDateKey(new Date()), marks: NO_MARKS }));
-  // Changes at local midnight and when the app returns to the foreground.
-  const dayKey = useTodayKey();
-  const doneMarks = useMemo(
-    () => (doneState.date === toDateKey(new Date()) ? doneState.marks : NO_MARKS),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [doneState, dayKey]
-  );
-  const [celebrated, setCelebrated] = useState<{ date: string; sig: string } | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+function validItem(item: RoutineItem) {
+  return item && typeof item.id === 'string' && typeof item.sourceId === 'string'
+    && ['chapter', 'section', 'vidhi', 'japam'].includes(item.kind)
+    && (item.weekdays === undefined || (Array.isArray(item.weekdays) && item.weekdays.every(d => inRange(d, 6))));
+}
 
+function readRoutines(raw: string): Routine[] {
+  const value = JSON.parse(raw);
+  if (!Array.isArray(value) || !value.every((r: Routine) => r && typeof r.id === 'string'
+    && (r.mode === 'weekday' || r.mode === 'daily') && Array.isArray(r.items) && r.items.every(validItem)
+    && (r.reminder === undefined || (r.reminder && inRange(r.reminder.hour, 23) && inRange(r.reminder.minute, 59))))) {
+    throw new Error('Invalid routines');
+  }
+  return value;
+}
+
+function readDone(raw: string): DoneState {
+  const value = JSON.parse(raw) as Partial<DoneState & LegacyDoneState>;
+  if (typeof value?.date === 'string') {
+    if (value.marks && typeof value.marks === 'object' && !Array.isArray(value.marks)
+      && Object.values(value.marks).every(n => typeof n === 'number')) {
+      return { date: value.date, marks: value.marks };
+    }
+    if (Array.isArray(value.keys) && value.keys.every(k => typeof k === 'string')) {
+      return { date: value.date, marks: Object.fromEntries(value.keys.map(k => [k, 0])) };
+    }
+  }
+  throw new Error('Invalid routine marks');
+}
+
+function readCelebration(raw: string): { date: string; sig: string } | null {
+  if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return null; // Legacy bare date.
+  const value = JSON.parse(raw);
+  if (typeof value?.date !== 'string' || typeof value.sig !== 'string') throw new Error('Invalid celebration');
+  return value;
+}
+
+/** Each record hydrates and retries independently. A successful read is required before writing. */
+function useRoutineRecord<T>(key: string, empty: T, decode: (raw: string) => T, invalid: 'block' | 'use-empty') {
+  const [value, setValue] = useState(empty);
+  const latest = useRef(empty);
+  const [status, setStatus] = useState<LoadStatus>('loading');
+  const [invalidRecord, setInvalidRecord] = useState(false);
+  const ready = useRef(false);
+  const [attempt, setAttempt] = useState(0);
+  const retry = useCallback(() => {
+    if (!ready.current && status === 'error') setAttempt(n => n + 1);
+  }, [status]);
   useEffect(() => {
-    let cancelled = false;
-    Promise.all([
-      AsyncStorage.getItem(ROUTINES_KEY),
-      AsyncStorage.getItem(DONE_KEY),
-      AsyncStorage.getItem(CELEBRATED_KEY),
-    ])
-      .then(([rawR, rawD, rawC]) => {
-        if (cancelled) return;
-        if (rawR) {
-          try {
-            const parsed = JSON.parse(rawR);
-            if (isRoutineArray(parsed)) setRoutines(parsed);
-          } catch {
-            /* corrupted — leave empty */
-          }
+    let active = true;
+    setStatus('loading');
+    async function load() {
+      let raw: string | null;
+      try {
+        raw = await AsyncStorage.getItem(key);
+      } catch {
+        if (active) {
+          setInvalidRecord(false);
+          setStatus('error');
         }
-        if (rawD) {
-          try {
-            const parsed = JSON.parse(rawD) as Partial<DoneState & LegacyDoneState>;
-            // Completion is daily — discard yesterday's marks.
-            if (parsed?.date === toDateKey(new Date())) {
-              if (parsed.marks && typeof parsed.marks === 'object') {
-                setDoneState({ date: parsed.date, marks: { ...parsed.marks } });
-              } else if (Array.isArray(parsed.keys)) {
-                // Legacy `{ date, keys }` — migrate to timestamped marks. The
-                // original time is unknown, so 0 = "offered, time unknown".
-                const migrated: Record<string, number> = {};
-                for (const k of parsed.keys) migrated[k] = 0;
-                setDoneState({ date: parsed.date, marks: migrated });
-              }
-            }
-          } catch {
-            /* corrupted — leave empty */
-          }
-        }
-        // Stored as JSON `{ date, sig }`; staleness is handled by comparing the
-        // date to today at read time (see `celebratedSignatureToday`). A legacy
-        // bare-date value (pre-signature builds) fails JSON.parse and is ignored.
-        if (rawC) {
-          try {
-            const parsed = JSON.parse(rawC);
-            if (
-              parsed &&
-              typeof parsed === 'object' &&
-              typeof parsed.date === 'string' &&
-              typeof parsed.sig === 'string'
-            ) {
-              setCelebrated({ date: parsed.date, sig: parsed.sig });
-            }
-          } catch {
-            /* legacy/corrupted — leave unset */
-          }
-        }
-      })
-      .catch(() => undefined)
-      .finally(() => {
-        if (!cancelled) setIsLoading(false);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+        return;
+      }
+      if (!active) return;
+      let next = empty;
+      let malformed = false;
+      try {
+        if (raw !== null) next = decode(raw);
+      } catch {
+        malformed = true;
+      }
+      setInvalidRecord(malformed);
+      if (malformed && invalid === 'block') {
+        setStatus('error');
+        return;
+      }
+      latest.current = next;
+      ready.current = true;
+      setValue(next);
+      setStatus('ready');
+    }
+    void load();
+    return () => { active = false; ready.current = false; };
+  }, [key, empty, decode, invalid, attempt]);
+  // Every write stores the whole record, so only the newest write's outcome
+  // decides whether disk matches memory.
+  const [saveFailed, setSaveFailed] = useState(false);
+  const writeSeq = useRef(0);
+  const write = useCallback((next: T) => {
+    const id = ++writeSeq.current;
+    AsyncStorage.setItem(key, JSON.stringify(next)).then(
+      () => { if (id === writeSeq.current) setSaveFailed(false); },
+      () => { if (id === writeSeq.current) setSaveFailed(true); },
+    );
+  }, [key]);
+  const save = useCallback((next: T) => {
+    if (!ready.current) return;
+    latest.current = next;
+    setValue(next);
+    setInvalidRecord(false);
+    write(next);
+  }, [write]);
+  const retrySave = useCallback(() => {
+    if (ready.current && saveFailed) write(latest.current);
+  }, [saveFailed, write]);
+  return { value, latest, ready, save, status, retry, invalidRecord, saveFailed, retrySave };
+}
 
-  const persistRoutines = useCallback((next: Routine[]) => {
-    setRoutines(next);
-    AsyncStorage.setItem(ROUTINES_KEY, JSON.stringify(next)).catch(() => undefined);
-  }, []);
+const EMPTY_ROUTINES: Routine[] = [];
+const EMPTY_DONE: DoneState = { date: '', marks: NO_MARKS };
 
-  const persistDone = useCallback((next: Record<string, number>) => {
-    const payload: DoneState = { date: toDateKey(new Date()), marks: next };
-    setDoneState(payload);
-    AsyncStorage.setItem(DONE_KEY, JSON.stringify(payload)).catch(() => undefined);
-  }, []);
+export function RoutineProvider({ children }: { children: React.ReactNode }) {
+  const { value: routines, latest, ready: listReady, save: persistRoutines, status: listStatus, retry: retryList, invalidRecord: invalidRoutineList,
+    saveFailed: listSaveFailed, retrySave: retryListSave } =
+    useRoutineRecord(ROUTINES_KEY, EMPTY_ROUTINES, readRoutines, 'block');
+  const { value: doneState, latest: latestDone, save: saveDone, status: doneStatus, retry: retryDone,
+    saveFailed: doneSaveFailed, retrySave: retryDoneSave } =
+    useRoutineRecord(DONE_KEY, EMPTY_DONE, readDone, 'use-empty');
+  const { value: celebrated, save: saveCelebration, status: celebrationStatus, retry: retryCelebration, invalidRecord: recoveredCelebration,
+    retrySave: retryCelebrationSave } =
+    useRoutineRecord(CELEBRATED_KEY, null, readCelebration, 'use-empty');
+  const retryLoad = useCallback(() => { retryList(); retryDone(); retryCelebration(); }, [retryList, retryDone, retryCelebration]);
+  // A lost celebration write can only replay one celebration, so it is retried
+  // alongside the others but does not raise the user-facing save warning.
+  const saveFailed = listSaveFailed || doneSaveFailed;
+  const retrySave = useCallback(() => { retryListSave(); retryDoneSave(); retryCelebrationSave(); },
+    [retryListSave, retryDoneSave, retryCelebrationSave]);
+  const isLoading = [listStatus, doneStatus, celebrationStatus].includes('loading');
+  useTodayKey();
+  const doneMarks = doneState.date === toDateKey(new Date()) ? doneState.marks : NO_MARKS;
 
   const createRoutine = useCallback(
     (nameHi: string, nameEn: string, mode: RoutineScheduleMode) => {
+      if (!listReady.current) return '';
       const id = newId();
       const routine: Routine = {
         id,
@@ -160,45 +214,78 @@ export function RoutineProvider({ children }: { children: React.ReactNode }) {
         items: [],
         createdAt: Date.now(),
       };
-      persistRoutines([...routines, routine]);
+      persistRoutines([...latest.current, routine]);
       return id;
     },
-    [routines, persistRoutines]
+    [latest, listReady, persistRoutines]
   );
 
   const deleteRoutine = useCallback(
-    (routineId: string) => persistRoutines(routines.filter((r) => r.id !== routineId)),
-    [routines, persistRoutines]
+    (routineId: string) => persistRoutines(latest.current.filter((r) => r.id !== routineId)),
+    [latest, persistRoutines]
   );
 
   const addItem = useCallback(
     (routineId: string, item: Omit<RoutineItem, 'id'>) => {
       persistRoutines(
-        routines.map((r) =>
+        latest.current.map((r) =>
           r.id === routineId ? { ...r, items: [...r.items, { ...item, id: newId() }] } : r
         )
       );
     },
-    [routines, persistRoutines]
+    [latest, persistRoutines]
   );
 
   const removeItem = useCallback(
     (routineId: string, itemId: string) => {
       persistRoutines(
-        routines.map((r) =>
+        latest.current.map((r) =>
           r.id === routineId ? { ...r, items: r.items.filter((i) => i.id !== itemId) } : r
         )
       );
     },
-    [routines, persistRoutines]
+    [latest, persistRoutines]
   );
+
+  const togglePractice = useCallback((routineId: string, unit: Omit<RoutineItem, 'id'>, day: number) => {
+    const routine = latest.current.find(r => r.id === routineId);
+    if (!routine) return;
+    const save = (items: RoutineItem[]) => persistRoutines(latest.current.map(r =>
+      r.id === routineId ? { ...r, items } : r));
+    const item = findPractice(routine, unit);
+    if (!item) {
+      save([...routine.items, { ...unit, id: newId(), ...(routine.mode === 'weekday' ? { weekdays: [day] } : {}) }]);
+      return;
+    }
+    if (routine.mode === 'daily') {
+      save(routine.items.filter(i => i.id !== item.id));
+      return;
+    }
+    const days = new Set(item.weekdays);
+    if (days.delete(day)) {
+      if (!days.size) {
+        // Recheck on confirmation: a different day may have been added meanwhile.
+        return () => {
+          const current = latest.current.find(r => r.id === routineId);
+          const target = current?.items.find(i => i.id === item.id);
+          if (current?.mode === 'weekday' && target?.weekdays?.includes(day)
+            && target.weekdays.every(d => d === day)) {
+            save(current.items.filter(i => i.id !== item.id));
+          }
+        };
+      }
+    } else {
+      days.add(day);
+    }
+    save(routine.items.map(i => i.id === item.id ? { ...i, weekdays: [...days].sort() } : i));
+  }, [latest, persistRoutines]);
 
   const setReminder = useCallback(
     (routineId: string, reminder: RoutineReminder | undefined) => {
       // Delete the key entirely when clearing (rather than storing `undefined`)
       // so persisted JSON stays free of the field — presence is the switch.
       persistRoutines(
-        routines.map((r) => {
+        latest.current.map((r) => {
           if (r.id !== routineId) return r;
           if (!reminder) {
             const { reminder: _off, ...rest } = r;
@@ -208,25 +295,19 @@ export function RoutineProvider({ children }: { children: React.ReactNode }) {
         })
       );
     },
-    [routines, persistRoutines]
+    [latest, persistRoutines]
   );
 
-  const markManualDone = useCallback(
-    (key: string) => {
-      // Record the moment it was offered, so the Today row can show "offered 07:12".
-      persistDone({ ...doneMarks, [key]: Date.now() });
-    },
-    [doneMarks, persistDone]
-  );
-
-  const unmarkManualDone = useCallback(
-    (key: string) => {
-      const next = { ...doneMarks };
-      delete next[key];
-      persistDone(next);
-    },
-    [doneMarks, persistDone]
-  );
+  const updateMark = useCallback((key: string, remove: boolean) => {
+    if (!listReady.current) return;
+    const date = toDateKey(new Date());
+    const marks = latestDone.current.date === date ? { ...latestDone.current.marks } : {};
+    if (remove) delete marks[key];
+    else marks[key] = Date.now();
+    saveDone({ date, marks });
+  }, [listReady, latestDone, saveDone]);
+  const markManualDone = useCallback((key: string) => updateMark(key, false), [updateMark]);
+  const unmarkManualDone = useCallback((key: string) => updateMark(key, true), [updateMark]);
 
   const isManualDone = useCallback(
     (key: string) => Object.prototype.hasOwnProperty.call(doneMarks, key),
@@ -236,10 +317,10 @@ export function RoutineProvider({ children }: { children: React.ReactNode }) {
   const manualDoneAt = useCallback((key: string) => doneMarks[key], [doneMarks]);
 
   const markCelebrated = useCallback((signature: string) => {
+    if (!listReady.current) return;
     const record = { date: toDateKey(new Date()), sig: signature };
-    setCelebrated(record);
-    AsyncStorage.setItem(CELEBRATED_KEY, JSON.stringify(record)).catch(() => undefined);
-  }, []);
+    saveCelebration(record);
+  }, [listReady, saveCelebration]);
 
   const celebratedSignatureToday =
     celebrated && celebrated.date === toDateKey(new Date()) ? celebrated.sig : null;
@@ -248,10 +329,12 @@ export function RoutineProvider({ children }: { children: React.ReactNode }) {
     () => ({
       routines,
       isLoading,
+      listStatus, doneStatus, celebrationStatus, invalidRoutineList, recoveredCelebration, retryLoad, saveFailed, retrySave,
       createRoutine,
       deleteRoutine,
       addItem,
       removeItem,
+      togglePractice,
       setReminder,
       markManualDone,
       unmarkManualDone,
@@ -263,10 +346,12 @@ export function RoutineProvider({ children }: { children: React.ReactNode }) {
     [
       routines,
       isLoading,
+      listStatus, doneStatus, celebrationStatus, invalidRoutineList, recoveredCelebration, retryLoad, saveFailed, retrySave,
       createRoutine,
       deleteRoutine,
       addItem,
       removeItem,
+      togglePractice,
       setReminder,
       markManualDone,
       unmarkManualDone,

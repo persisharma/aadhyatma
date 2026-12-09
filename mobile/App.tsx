@@ -86,6 +86,8 @@ import RoutineReminderScheduler from '@/components/RoutineReminderScheduler';
 import DailyVerseAngaBridge from '@/components/DailyVerseAngaBridge';
 import PushTokenRegistrar from '@/components/PushTokenRegistrar';
 import DeviceHeartbeat from '@/components/DeviceHeartbeat';
+import AnalyticsFlusher from '@/components/AnalyticsFlusher';
+import { emitEvent } from '@/analytics/eventBus';
 import MiniPlayer from '@/components/audio/MiniPlayer';
 import NowPlayingScreen from '@/screens/audio/NowPlayingScreen';
 import { ShareProvider } from '@/utils/shareVerse';
@@ -255,7 +257,10 @@ export default function App() {
    * the user cannot cost the screen they are on.
    */
   const handleRouteChange = useCallback(() => {
-    prioritise(childRoutes(navigationRef.getCurrentRoute()?.name));
+    const current = navigationRef.getCurrentRoute()?.name;
+    prioritise(childRoutes(current));
+    // Fire-and-forget usage analytics (no-throw, no-op until configured).
+    if (current) void emitEvent('screen_view', { screen: current });
   }, []);
 
   const handleNavigationReady = useCallback(() => {
@@ -445,9 +450,8 @@ export default function App() {
                             <MuhuratReminderScheduler />
                             {/* Default-on festival pushes. Below
                                 NotificationPreferencesProvider for the pref +
-                                shared permission grant; needs no panchang
-                                location (festival dates come from the bundled
-                                precomputed table). */}
+                                shared permission grant. Uses the city and
+                                accepted day-of requests from the Vrat scheduler. */}
                             <FestiveReminderScheduler />
                             {/* वापसी स्मरण — default-on, no setting: a ladder
                                 of weekday-deity nudges re-armed from every app
@@ -481,6 +485,10 @@ export default function App() {
                                 uploads nothing until the heartbeat endpoint and
                                 device-registration key are set. */}
                             <DeviceHeartbeat />
+                            {/* Headless usage analytics: app_open/screen_view +
+                                offline/batched flush. No-throw, no-op until the
+                                events endpoint + key are configured. */}
+                            <AnalyticsFlusher />
                             <WidgetCoordinator />
                             <MiniPlayer />
                             <NowPlayingScreen />

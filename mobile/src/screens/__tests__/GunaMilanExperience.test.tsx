@@ -67,11 +67,12 @@ function setDate(tree: TestRenderer.ReactTestRenderer, roleLabel: string, date: 
   });
 }
 
-// Reveal a role's time stepper (commits the default) then emit an exact time.
+// Preview and explicitly confirm an exact time.
 function setTime(tree: TestRenderer.ReactTestRenderer, setLabel: string, timeLabel: string, time: string) {
   act(() => tree.root.findByProps({ accessibilityLabel: setLabel }).props.onPress());
   const picker = tree.root.findAllByType(ClockTimePicker).find((node) => node.props.label === timeLabel);
   act(() => picker!.props.onChange(time));
+  act(() => tree.root.findByProps({ testID: 'birth-time-confirm' }).props.onPress());
 }
 
 test('saved Kundali details can fill either role and exact rows expose expansion state', async () => {
@@ -233,4 +234,17 @@ test('local diagnostic increments are serialized so simultaneous events are not 
   ]);
   const stored = JSON.parse((await AsyncStorage.getItem(GUNA_MILAN_METRICS_STORAGE_KEY)) ?? '{}');
   assert.deepEqual(stored, { started: 2, completed: 1 });
+});
+
+test('a blank time survives cancel and 06:00 can be deliberately confirmed', () => {
+  const tree = render();
+  const press = (label: string) => act(() => tree.root.findAllByProps({ accessibilityLabel: label }).find(node => node.props.onPress)!.props.onPress());
+  press('Set Groom birth time');
+  press('Increase Hour');
+  press('Cancel');
+  press('Set Groom birth time');
+  press('Use 06:00');
+  assert.ok(textOf(tree).includes('06:00'));
+  press('Groom birth time unknown');
+  assert.equal(tree.root.findByProps({ accessibilityLabel: 'Groom birth time unknown' }).props.accessibilityState.checked, true);
 });

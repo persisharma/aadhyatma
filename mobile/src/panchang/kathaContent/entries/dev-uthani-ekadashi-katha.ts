@@ -4,7 +4,7 @@ export default fullContent({
     id: 'dev-uthani-ekadashi-katha',
     titleHi: 'देव उठनी एकादशी व्रत कथा',
     titleEn: 'Dev Uthani Ekadashi Katha',
-    sourceUrls: ['https://www.drikpanchang.com/vrat-katha/ekadashi/dev-uthani-ekadashi-vrat-katha.html'],
+    sourceUrls: ["https://www.wisdomlib.org/hinduism/book/the-padma-purana/d/doc365638.html"],
     sections: [
       {
         id: 'yudhishthira-asks',
@@ -65,6 +65,11 @@ export default fullContent({
           '‘O king,’ Krishna said tenderly, ‘this is the secret of Prabodhini Ekadashi. The vow kept on the day I awaken from four months of Yoga Nidra — the worship of Tulsi and the remembrance of Hari — bears fruit greater than a thousand Ashvamedha sacrifices. For the one who, on this day, gives up food, lights a lamp, and with faith rouses me from my sleep, the sins of many lifetimes are reduced to ash in that very instant.’',
           '‘Such a devotee enjoys happiness, fame, and prosperity in this world, and at the end is freed from the bondage of birth and death and attains that abode of mine from which there is no return — this is the imperishable fruit of Dev Uthani Ekadashi.’ Hearing this sacred story from the lips of Krishna, Yudhishthira’s heart filled with deep contentment and devotion, and in that very moment he resolved to hold this vow for the whole of his life.',
         ],
+      },
+      {
+        id: 'uttara-khanda-teaching', titleHi: 'पद्मपुराण में व्रत का माहात्म्य', titleEn: 'The vow in the Padma Purana',
+        bodyHi: ["कार्तिक शुक्ल एकादशी को प्रबोधिनी कहते हैं। उत्तरखण्ड में नारद ब्रह्मा से इस दिन के बारे में पूछते हैं। ब्रह्मा हरि की कथा सुनने और रात्रि में जागकर उनका स्मरण करने का फल बताते हैं। इस परंपरा में देव-जागरण के उत्सव के साथ भक्त का अपना जागरण भी जुड़ा है।"],
+        bodyEn: ["On Prabodhini, Narada asks Brahma about Kartika’s bright Ekadashi. Brahma speaks of hearing accounts of Hari and remaining awake in devotion through the night. The awakening celebrated in households has a counterpart in the vigil of the worshipper listening to Hari’s stories."],
       },
     ],
   });

@@ -79,6 +79,7 @@ The temple registry includes substantial detail prose. `NewContentContext` loads
 | `mobile/src/readAloud/` | Pure read-aloud layer (no React) | `verseAdapter.ts`, `verseScript.ts`, `voices.ts`, `pronounce.ts`, `prefs.ts` — see [[audio]] |
 | `mobile/src/audio/` | Audio session + cross-source arbitration | `audioSession.ts`, `playbackArbiter.ts` |
 | `mobile/src/utils/` | Helpers | `shareVerse.tsx`, `semverCompare.ts`, `titleByLanguage.ts`, `useMinuteTick.ts` |
+| `backend/` | Oracle-hosted write-only device and heartbeat API | `/api/mobile/devices`, `/api/mobile/heartbeat`, systemd/Caddy deployment |
 
 ## Data Layer
 
@@ -92,7 +93,7 @@ root; `scripts/*.mjs` (Node ESM) transform it into per-text JSON under `mobile/s
 which the reader screens consume. `texts.ts` is the library index (`LibraryEntry`: id, names,
 category, deities, verseCount, `addedInVersion` for the NEW badge). `searchIndex.ts` is the
 full-text search index. `sourceIdMigration.ts` keeps bookmarks/progress stable across content
-ID changes. User language preference, routines (`@vedansh/routines`) and daily done-marks
+ID changes. Bhagavad Gita search also indexes the reader’s displayed recitation lines in all four languages. User language preference, routines (`@vedansh/routines`) and daily done-marks
 (`@vedansh/routine-done`) are persisted in AsyncStorage.
 
 Background artwork is R2-backed with one 3 KB bundled neutral paper fallback.

@@ -215,13 +215,17 @@ export default function SearchScreen({ navigation, route }: Props) {
   const openVerse = useCallback(
     (hit: SearchVerseEntry) => {
       markSeen(hit.sourceId);
+      commitRecent(query);
+      Keyboard.dismiss();
+      if (hit.templeId) {
+        navigation.navigate('TheerthDetail', { templeId: hit.templeId });
+        return;
+      }
       const target = buildProgressTarget({
         sourceId: hit.sourceId,
         chapter: hit.chapter,
         verseIndex: hit.verseIndex,
       });
-      commitRecent(query);
-      Keyboard.dismiss();
       if (target) {
         (navigation as never as { navigate: (n: string, p: object) => void })
           .navigate(target.screen, target.params);

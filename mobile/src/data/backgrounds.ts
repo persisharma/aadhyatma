@@ -4,6 +4,8 @@ import { garudPuranImages } from '@assets/garud-puran';
 import { gitaImages } from '@assets/gita';
 import { shivaStrotamImages } from '@assets/shiva-strotam';
 import { aartiIdByIndex } from './aarti/ids';
+import { BHAGAVATAM_ID } from './bhagavatam';
+import { bhajanGroupOf } from './bhajan/ids';
 import { categories } from './categories';
 import { deities } from './deities';
 import { japamMantras } from './japam';
@@ -34,6 +36,9 @@ const categoryBackgrounds: Record<ContentCategory, BackgroundImage> = {
   // backgrounds resolve by source id below (Lingashtakam → Shiva sketch).
   ashtakam: backgroundImages.category_stotram_hymn_scroll,
   suktam: backgroundImages.category_stotram_hymn_scroll,
+  // Bhajan shelf reuses the diya plate (sung devotion, like aarti). Each
+  // bhajan's reader resolves to its group deity's plate (getSourceBackground).
+  bhajan: backgroundImages.category_aarti_diya,
   // No `stuti` key — स्तुति folded into `stotram` (not a category). Its texts
   // resolve per-id reader backgrounds via sourceBackgrounds below.
 };
@@ -64,6 +69,7 @@ const deityBackgrounds: Record<Deity, BackgroundImage> = {
 };
 
 const sourceBackgrounds: Record<string, BackgroundImage> = {
+  'durga-saptashati-core': backgroundImages.deity_durga_lion,
   'durga-devi-kavacham': backgroundImages.deity_durga_lion,
   'durga-saptashati-chapter-1': backgroundImages.deity_durga_lion,
   'durga-saptashati-chapter-2': backgroundImages.deity_durga_lion,
@@ -87,6 +93,8 @@ const sourceBackgrounds: Record<string, BackgroundImage> = {
   'kalabhairav-ashtakam': shivaStrotamImages.shiva,
   'hanuman-chalisa': chalisaImages.ram_hanuman,
   'bhagavad-gita': gitaImages.krishna_arjuna_vishvarupa,
+  [BHAGAVATAM_ID]: backgroundImages.category_granth_open_scripture,
+  'katha-vachan': backgroundImages.category_granth_open_scripture,
   'garud-puran': garudPuranImages.cover,
   'gita-saar': gitaImages.krishna_arjuna_vishvarupa,
   sundarkand: chalisaImages.hanuman_sea,
@@ -99,6 +107,7 @@ const sourceBackgrounds: Record<string, BackgroundImage> = {
   'radha-naam': backgroundImages.deity_radha_krishna,
   'jai-shri-ram': backgroundImages.deity_rama_darbar,
   'sita-ram-naam': backgroundImages.deity_rama_darbar,
+  'jai-jai-ram-sitaram': backgroundImages.deity_rama_darbar,
   'saraswati-moola-mantra': backgroundImages.deity_saraswati_veena,
   'mahamrityunjaya-mantra': shivaStrotamImages.shiva,
   'rudra-mantra': shivaStrotamImages.shiva,
@@ -195,6 +204,7 @@ const sourceBackgrounds: Record<string, BackgroundImage> = {
   'shiva-kavacham': shivaStrotamImages.shiva,
   'durga-kavach': backgroundImages.deity_durga_lion,
   'krishna-stuti': backgroundImages.deity_krishna_bansuri,
+  'gopala-stotram': backgroundImages.deity_krishna_bansuri,
   'kabir-bhakti-dohe': backgroundImages.category_granth_open_scripture,
   'rahim-bhakti-dohe': backgroundImages.category_granth_open_scripture,
   'durga-stuti-arjuna': backgroundImages.deity_durga_lion,
@@ -297,7 +307,15 @@ export function getDaanBackground(): BackgroundImage {
 }
 
 export function getSourceBackground(sourceId: string): BackgroundImage | null {
-  return sourceBackgrounds[sourceId] ?? null;
+  const own = sourceBackgrounds[sourceId];
+  if (own) return own;
+  // Bhajans take their group deity's plate; regional groups (Rajasthani, lok
+  // geet) have no deity, so they keep the shelf's diya plate.
+  const bhajanGroup = bhajanGroupOf(sourceId);
+  if (bhajanGroup) {
+    return (deityBackgrounds as Record<string, BackgroundImage>)[bhajanGroup] ?? categoryBackgrounds.bhajan;
+  }
+  return null;
 }
 
 export function getReaderBackground(
@@ -318,10 +336,13 @@ export function getReaderBackground(
   }
 
   if (sourceId === 'sundarkand') {
+    // `stanza` is the Gita Press dohā number (chaupāīs take the dohā they close
+    // on), so these bounds are dohā numbers: 1–4 ocean, 5–11 Sītā, 12–19 the
+    // Ashok Vatika fight, 20+ Rām and Hanumān.
     const stanza = verse?.stanza ?? 1;
     if (stanza <= 4) return chalisaImages.hanuman_sea;
     if (stanza <= 11) return chalisaImages.hanuman_sita;
-    if (stanza <= 18) return chalisaImages.hanuman_lankadahan;
+    if (stanza <= 19) return chalisaImages.hanuman_lankadahan;
     return chalisaImages.ram_hanuman;
   }
 

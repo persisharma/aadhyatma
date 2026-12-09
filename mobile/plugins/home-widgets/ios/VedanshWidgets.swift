@@ -1,6 +1,7 @@
 import WidgetKit
 import SwiftUI
 import UIKit
+import ImageIO
 
 private let appGroup = "group.com.prashantsharma.vedansh.widgets"
 private let payloadName = "widget-payload-v1.json"
@@ -69,6 +70,63 @@ enum WidgetArt {
           cg.width * cg.height <= budget else { return nil }
     return image
   }
+  // Downsample once into a bounded image, with its devotional subject in focus.
+  // Source files are copied into the WidgetKit extension by withHomeWidgetsIos.
+  // Cache only the small prepared image, not the full resolution painting.
+  private static let vividCache: NSCache<NSString, UIImage> = {
+    let cache = NSCache<NSString, UIImage>()
+    cache.countLimit = 4
+    cache.totalCostLimit = 6 * 1024 * 1024
+    return cache
+  }()
+  private static let focusX: [String: CGFloat] = [
+    "prayer": 0.5, "vishnu": 0.28, "krishna": 0.5, "shiva": 0.43,
+    "hanuman": 0.42, "rama": 0.5, "ganesha": 0.5, "durga": 0.5,
+    "saraswati": 0.5, "surya": 0.5, "panchang": 0.5
+  ]
+  static func vivid(_ subject: String, _ family: WidgetFamily) -> UIImage? {
+    guard let budget = maxPixels(family) else { return nil }
+    let safe = focusX[subject] == nil ? "prayer" : subject
+    let cacheKey = "\(safe)-\(family)" as NSString
+    if let cached = vividCache.object(forKey: cacheKey) { return cached }
+    guard let url = Bundle.main.url(forResource: "vedansh_heritage_source_\(safe)", withExtension: "webp"),
+          let source = CGImageSourceCreateWithURL(url as CFURL, nil) else { return nil }
+    let maxSize = family == .systemSmall ? 256 : (family == .systemLarge ? 1024 : 768)
+    let opts: [CFString: Any] = [
+      kCGImageSourceCreateThumbnailFromImageAlways: true,
+      kCGImageSourceThumbnailMaxPixelSize: maxSize,
+      kCGImageSourceCreateThumbnailWithTransform: true,
+      kCGImageSourceShouldCacheImmediately: true
+    ]
+    guard let thumb = CGImageSourceCreateThumbnailAtIndex(source, 0, opts as CFDictionary) else { return nil }
+    let aspect: CGFloat = family == .systemLarge ? 0.77 : (family == .systemSmall ? 1.0 : 1.23)
+    let cropWidth = min(thumb.width, max(1, Int(CGFloat(thumb.height) * aspect)))
+    let focus = focusX[safe] ?? 0.5
+    let start = max(0, min(thumb.width - cropWidth, Int(CGFloat(thumb.width) * focus) - cropWidth / 2))
+    guard let crop = thumb.cropping(to: CGRect(x: start, y: 0, width: cropWidth, height: thumb.height)) else { return nil }
+    // Portrait/square source paintings can exceed the rectangular medium-cell
+    // budget after cropping. Downscale them instead of silently losing vivid
+    // artwork for every source other than the landscape Vishnu image.
+    let prepared: UIImage
+    if crop.width * crop.height <= budget {
+      prepared = UIImage(cgImage: crop)
+    } else {
+      let ratio = sqrt(CGFloat(budget) / CGFloat(crop.width * crop.height))
+      let size = CGSize(width: max(1, floor(CGFloat(crop.width) * ratio)),
+                        height: max(1, floor(CGFloat(crop.height) * ratio)))
+      let format = UIGraphicsImageRendererFormat.default()
+      // A 2x/3x device renderer would silently exceed WidgetKit's pixel
+      // archival budget even after our crop math: this is a pixel-sized plate.
+      format.scale = 1
+      let renderer = UIGraphicsImageRenderer(size: size, format: format)
+      prepared = renderer.image { _ in
+        UIImage(cgImage: crop).draw(in: CGRect(origin: .zero, size: size))
+      }
+    }
+    let pixelCost = Int(prepared.size.width * prepared.scale * prepared.size.height * prepared.scale * 4)
+    vividCache.setObject(prepared, forKey: cacheKey, cost: pixelCost)
+    return prepared
+  }
 }
 
 private struct WidgetPalette {
@@ -80,25 +138,113 @@ private struct WidgetPalette {
   var gold: Color { night ? Color(red: 0.851, green: 0.714, blue: 0.431) : WidgetTheme.gold }
 }
 
-private struct WidgetBackdrop: View {
-  let art: UIImage?
-  let night: Bool
+// Ornamentation is native vector drawing, not text baked into a picture.
+// It stays crisp on every iPhone scale and is never decoded from the network.
+//
+// The frame is ONE gold rim on the widget's own edge. It used to be two inset
+// rounded rectangles with fixed radii (21/18) inside the OS edge, which read on
+// a placed widget as three separate borders whose corners did not run parallel
+// (Nov 2026). ContainerRelativeShape follows the system corner on every device.
+private struct HeritageFiligree: View {
+  let palette: WidgetPalette
   var body: some View {
     ZStack {
-      WidgetPalette(night: night).parchment
-      if let art { Image(uiImage: art).resizable().scaledToFill().accessibilityHidden(true) }
+      ContainerRelativeShape()
+        .strokeBorder(palette.gold.opacity(0.80), lineWidth: 1.5)
+      lotus
+    }
+    .accessibilityHidden(true)
+    .allowsHitTesting(false)
+  }
+
+  // Corner swirls were removed at the owner's request (Nov 2026): next to the
+  // rim they read as extra outlines. Only the small lower lotus remains.
+  private var lotus: some View {
+    Canvas { context, size in
+      guard size.width > 35, size.height > 35 else { return }
+      let center = CGPoint(x: size.width * 0.5, y: size.height - 12)
+      for i in 0..<5 {
+        let angle = CGFloat(i) * (.pi / 4) - .pi / 2
+        let px = center.x + cos(angle) * 4
+        let py = center.y + sin(angle) * 4
+        let petal = Path(ellipseIn: CGRect(x: px - 2.1, y: py - 4.1, width: 4.2, height: 8.2))
+        context.stroke(petal, with: .color(palette.gold.opacity(0.68)), lineWidth: 0.7)
+      }
+    }
+    .accessibilityHidden(true)
+    .allowsHitTesting(false)
+  }
+}
+
+private struct FestivalMountain: Shape {
+  func path(in rect: CGRect) -> Path {
+    var outline = Path()
+    outline.move(to: CGPoint(x: 0, y: rect.maxY))
+    outline.addLine(to: CGPoint(x: rect.width * 0.38, y: rect.minY))
+    outline.addLine(to: CGPoint(x: rect.width * 0.65, y: rect.maxY))
+    outline.closeSubpath()
+    outline.move(to: CGPoint(x: rect.width * 0.43, y: rect.maxY))
+    outline.addLine(to: CGPoint(x: rect.width * 0.73, y: rect.height * 0.35))
+    outline.addLine(to: CGPoint(x: rect.maxX, y: rect.maxY))
+    outline.closeSubpath()
+    return outline
+  }
+}
+
+private struct WidgetBackdrop: View {
+  let art: UIImage?
+  let vivid: UIImage?
+  let surface: VedanshSurface
+  let night: Bool
+  var body: some View {
+    GeometryReader { geo in
+      ZStack {
+        WidgetPalette(night: night).parchment
+        // The prewashed original is the safe fallback and protects tinted/legacy
+        // cases. Daytime full-colour mode overlays the approved vivid painting.
+        if let art {
+          Image(uiImage: art).resizable().scaledToFill()
+            .frame(width: geo.size.width, height: geo.size.height)
+            .clipped().accessibilityHidden(true)
+        }
+        if let vivid {
+          let square = surface == .panchang
+          let width = geo.size.width * (square ? 0.38 : 0.59)
+          let height = geo.size.height * (square ? 0.50 : 1)
+          Image(uiImage: vivid).resizable().scaledToFill()
+            .frame(width: width, height: height)
+            .clipped()
+            .mask {
+              LinearGradient(stops: [
+                .init(color: .clear, location: 0),
+                .init(color: .white.opacity(0.35), location: 0.18),
+                .init(color: .white, location: 0.46)
+              ], startPoint: .leading, endPoint: .trailing)
+            }
+            .position(x: geo.size.width - width * 0.50 - 4,
+                      y: square ? height * 0.5 + 4 : geo.size.height * 0.5)
+            .accessibilityHidden(true)
+        }
+        // The vivid almanac painting IS the upper-right scene. A native temple
+        // spire used to be drawn on top of it; on a placed small Panchang the
+        // translucent spire sat over the painting's sun and read as two icons
+        // overlapping (Dec 2026 device report). One emblem only.
+        if art != nil || vivid != nil {
+          HeritageFiligree(palette: WidgetPalette(night: night))
+        }
+      }
+      .frame(width: geo.size.width, height: geo.size.height)
     }
   }
 }
 
 private extension View {
-  @ViewBuilder func vedanshWidgetBackground(_ art: UIImage?, night: Bool) -> some View {
+  @ViewBuilder func vedanshWidgetBackground(_ art: UIImage?, vivid: UIImage?, surface: VedanshSurface, night: Bool) -> some View {
     if #available(iOSApplicationExtension 17.0, *) {
-      containerBackground(for: .widget) { WidgetBackdrop(art: art, night: night) }
-    } else if let art {
-      // iOS 16 has no container background: the art must cover the whole cell, not
-      // just the content's bounds, and scaledToFill must not spill past it.
-      frame(maxWidth: .infinity, maxHeight: .infinity).background(WidgetBackdrop(art: art, night: night)).clipped()
+      containerBackground(for: .widget) { WidgetBackdrop(art: art, vivid: vivid, surface: surface, night: night) }
+    } else if art != nil || vivid != nil {
+      frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(WidgetBackdrop(art: art, vivid: vivid, surface: surface, night: night)).clipped()
     } else { background(WidgetPalette(night: night).parchment) }
   }
 }
@@ -143,7 +289,7 @@ struct VedanshProvider: TimelineProvider {
       for raw in [day.sunriseAt, day.sunsetAt].compactMap({ $0 }) {
         if let solar = widgetInstant(raw), solar > now { dates.insert(solar) }
       }
-      for segment in day.tithiSegments ?? [] {
+      for segment in day.liveTithiSegments {
         if let raw = segment.endsAt, let ends = widgetInstant(raw)?.addingTimeInterval(1), ends > now { dates.insert(ends) }
       }
     }
@@ -182,7 +328,7 @@ struct VedanshWidgetView: View {
       case .expired: recovery("पंचांग ताज़ा करने हेतु वेदांश़ खोलें", "Open Vedansh to refresh")
       case .missing, .invalid: recovery("विजेट तैयार करने हेतु वेदांश़ खोलें", "Open Vedansh to prepare widgets")
       }
-    }.vedanshWidgetBackground(art, night: palette.night)
+    }.vedanshWidgetBackground(art, vivid: vividArt, surface: surface, night: palette.night)
   }
 
   // Art only behind real content in full colour. Recovery cards stay the plain
@@ -203,6 +349,16 @@ struct VedanshWidgetView: View {
     return WidgetArt.heritage(subject, family, night: palette.night)
   }
 
+  private var vividArt: UIImage? {
+    guard surface != .japam, renderingMode == .fullColor, !palette.night,
+          case .ready(let payload) = entry.state, hasContent(payload) else { return nil }
+    if surface == .verse && family == .systemSmall { return nil }
+    let key = widgetDateKey(entry.date, timeZone: payload.verses.timeZone)
+    let source = surface == .panchang ? "panchang"
+      : (payload.verses.days.first(where: { $0.dateKey == key })?.artKey ?? "prayer")
+    return WidgetArt.vivid(source, family)
+  }
+
   /// Whether this entry renders the surface's dated content rather than a refresh card.
   private func hasContent(_ payload: WidgetPayload) -> Bool {
     switch surface {
@@ -218,11 +374,9 @@ struct VedanshWidgetView: View {
   }
 
   // MARK: - आज का श्लोक
-  // Short verses keep a generous illustrated right margin. Longer verses give
-  // back that space and eventually use the full width. ViewThatFits measures
-  // rendered SwiftUI text (including Indic glyph shaping) instead of guessing
-  // from String.count. Full-text candidates cannot silently truncate: their
-  // intrinsic heights decide whether the next composition is needed.
+  // Visual contract: ornate brand centered above a saffron ribbon, readable
+  // Sanskrit in a left ink-safe zone, an integrated scripture credit, and
+  // vibrant deity painting on the right. All visible text remains native.
   @ViewBuilder private func verse(_ payload: WidgetPayload) -> some View {
     let key = widgetDateKey(entry.date, timeZone: payload.verses.timeZone)
     let lang = payload.locale
@@ -231,10 +385,11 @@ struct VedanshWidgetView: View {
         Group {
           if family == .systemSmall {
             VStack(alignment: .leading, spacing: 6) {
-              Text(verseKicker(lang)).font(.custom(fontName(lang, bold: true), size: 10))
+              Text(verseKicker(lang))
+                .font(.custom(fontName(lang, bold: true), size: 11))
                 .foregroundStyle(palette.saffronDeep)
               Text(v.excerpt.value(lang))
-                .font(.custom(fontName(lang, bold: false), size: 13))
+                .font(.custom(fontName(lang, bold: false), size: 14))
                 .foregroundStyle(palette.ink)
                 .lineLimit(4).minimumScaleFactor(0.9)
               Spacer(minLength: 0)
@@ -242,26 +397,40 @@ struct VedanshWidgetView: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
           } else {
-            // The first complete composition that *actually fits* wins.
-            // Long stotras can remain complete on Large even when a medium
-            // widget must explicitly offer a tap-to-read preview.
+            // Every candidate is the COMPLETE column, brand flourish included,
+            // so ViewThatFits measures exactly what will be drawn against the
+            // real cell. It used to measure only the lower composition while
+            // the flourish sat outside it: a 125 pt candidate "fit" the 126 pt
+            // medium cell under a ~38 pt flourish row and the source and rule
+            // were pushed off the bottom edge (Nov 2026). The full approved
+            // chrome cannot hold a two-pada verse in a medium cell at all, so
+            // the compact chrome (flourish folded into the ribbon row, then no
+            // closing rule) comes before the bounded tap-through fallback.
             ViewThatFits(in: .vertical) {
-              verseComposition(v, lang: lang, width: geometry.size.width,
-                               artFraction: 0.32, fontSize: family == .systemLarge ? 19 : 16,
-                               separated: family == .systemLarge, condensed: false)
-              verseComposition(v, lang: lang, width: geometry.size.width,
-                               artFraction: 0.16, fontSize: family == .systemLarge ? 17 : 15,
-                               separated: family == .systemLarge, condensed: false)
-              verseComposition(v, lang: lang, width: geometry.size.width,
-                               artFraction: 0, fontSize: family == .systemLarge ? 16 : 14,
-                               separated: false, condensed: false)
-              verseComposition(v, lang: lang, width: geometry.size.width,
-                               artFraction: 0, fontSize: family == .systemLarge ? 15 : 14,
-                               separated: false, condensed: true)
+              verseColumn(v, lang: lang, width: geometry.size.width,
+                          artFraction: 0.32, fontSize: family == .systemLarge ? 21 : 18,
+                          separated: family == .systemLarge, chrome: .full)
+              verseColumn(v, lang: lang, width: geometry.size.width,
+                          artFraction: 0.16, fontSize: family == .systemLarge ? 18 : 16,
+                          separated: family == .systemLarge, chrome: .full)
+              verseColumn(v, lang: lang, width: geometry.size.width,
+                          artFraction: 0, fontSize: family == .systemLarge ? 16 : 14,
+                          separated: false, chrome: .full)
+              verseColumn(v, lang: lang, width: geometry.size.width,
+                          artFraction: 0.16, fontSize: family == .systemLarge ? 18 : 16,
+                          separated: false, chrome: .compact)
+              verseColumn(v, lang: lang, width: geometry.size.width,
+                          artFraction: 0.16, fontSize: family == .systemLarge ? 18 : 16,
+                          separated: false, chrome: .tight)
+              verseColumn(v, lang: lang, width: geometry.size.width,
+                          artFraction: 0, fontSize: family == .systemLarge ? 16 : 14,
+                          separated: false, chrome: .tight)
+              boundedVerseColumn(v, lang: lang, fontSize: family == .systemLarge ? 15 : 14)
             }
+            .padding(.horizontal, 2)
             // Centre shorter complete verses in the wide canvas instead of
             // leaving a conspicuous unused lower half beneath the artwork.
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
+            .frame(width: geometry.size.width, height: geometry.size.height, alignment: .center)
           }
         }
         .widgetURL(URL(string: v.deepLink))
@@ -271,26 +440,107 @@ struct VedanshWidgetView: View {
     } else { recovery("विजेट ताज़ा करने हेतु वेदांश़ खोलें", "Open Vedansh to refresh") }
   }
 
-  // A compositional variant, not a different verse: source, full lines and
-  // deep-link identity are unchanged. Zero artFraction means the underlying
-  // right-side sketch remains decorative; a parchment wash restores contrast
-  // wherever the text must cross it.
+  // .full is the approved composition: centred flourish row, ribbon, verse,
+  // source, floral rule. .compact folds the flourish into the ribbon row;
+  // .tight also drops the closing rule. Source attribution is never dropped.
+  private enum VerseChrome { case full, compact, tight }
+
+  private func verseFlourish() -> some View {
+    HStack(spacing: 8) {
+      Rectangle().fill(palette.gold.opacity(0.56)).frame(height: 1)
+      Image(systemName: "leaf.fill").font(.system(size: 9, weight: .regular))
+        .foregroundStyle(palette.gold).accessibilityHidden(true)
+      Text("ॐ वेदांश")
+        .font(.custom("NotoSerifDevanagari-SemiBold", size: family == .systemLarge ? 19 : 15))
+        .foregroundStyle(palette.ink)
+        .fixedSize()
+      Image(systemName: "leaf.fill").font(.system(size: 9, weight: .regular))
+        .foregroundStyle(palette.gold).scaleEffect(x: -1, y: 1).accessibilityHidden(true)
+      Rectangle().fill(palette.gold.opacity(0.56)).frame(height: 1)
+    }
+    .padding(.horizontal, family == .systemLarge ? 16 : 36)
+    .accessibilityHidden(true)
+  }
+
+  private func verseRibbon(_ lang: String, compact: Bool) -> some View {
+    HStack(spacing: 5) {
+      Image(systemName: "leaf.fill")
+        .font(.system(size: 10, weight: .regular)).accessibilityHidden(true)
+      Text(verseKicker(lang))
+        .font(.custom(fontName(lang, bold: true), size: 11))
+        .lineLimit(1)
+        .minimumScaleFactor(0.85)
+    }
+    .foregroundStyle(palette.night ? palette.parchment : .white)
+    .padding(.horizontal, 9).padding(.vertical, compact ? 3 : 5)
+    .background(
+      LinearGradient(colors: [palette.saffronDeep, palette.saffronDeep.opacity(0.83)],
+                     startPoint: .leading, endPoint: .trailing),
+      in: RoundedRectangle(cornerRadius: 8)
+    )
+  }
+
+  // Ribbon with the brand mark beside it; the mark is dropped before the
+  // ribbon is ever squeezed (narrow cell, enlarged system text).
+  private func compactVerseHeader(_ lang: String) -> some View {
+    ViewThatFits(in: .horizontal) {
+      HStack(spacing: 8) {
+        verseRibbon(lang, compact: true)
+        Text("ॐ वेदांश")
+          .font(.custom("NotoSerifDevanagari-SemiBold", size: 12))
+          .foregroundStyle(palette.ink)
+          .fixedSize()
+          .accessibilityHidden(true)
+      }
+      verseRibbon(lang, compact: true)
+    }
+  }
+
+  private func verseSource(_ v: VerseDay, lang: String) -> some View {
+    HStack(alignment: .center, spacing: 6) {
+      Image(systemName: "book.closed")
+        .font(.system(size: 12, weight: .regular))
+        .foregroundStyle(palette.saffronDeep).accessibilityHidden(true)
+      Text(v.source.value(lang))
+        .font(.custom(fontName(lang, bold: true), size: 11))
+        .foregroundStyle(palette.inkMuted)
+        .lineLimit(2)
+        .fixedSize(horizontal: false, vertical: true)
+    }
+  }
+
+  private func verseRule() -> some View {
+    HStack(spacing: 4) {
+      Rectangle().fill(palette.gold.opacity(0.62)).frame(height: 1)
+      Image(systemName: "leaf.fill").font(.system(size: 9))
+        .foregroundStyle(palette.gold).accessibilityHidden(true)
+      Rectangle().fill(palette.gold.opacity(0.62)).frame(height: 1)
+    }
+    .padding(.top, 1)
+  }
+
+  private func verseColumn(_ v: VerseDay, lang: String, width: CGFloat,
+                           artFraction: CGFloat, fontSize: CGFloat,
+                           separated: Bool, chrome: VerseChrome) -> some View {
+    VStack(alignment: .leading, spacing: family == .systemLarge ? 8 : 5) {
+      if chrome == .full { verseFlourish() }
+      verseComposition(v, lang: lang, width: width, artFraction: artFraction,
+                       fontSize: fontSize, separated: separated, chrome: chrome)
+    }
+    .fixedSize(horizontal: false, vertical: true)
+  }
+
   private func verseComposition(_ v: VerseDay, lang: String, width: CGFloat,
                                 artFraction: CGFloat, fontSize: CGFloat,
-                                separated: Bool, condensed: Bool) -> some View {
+                                separated: Bool, chrome: VerseChrome) -> some View {
     let reserved = art == nil ? CGFloat(0) : width * artFraction
-    return VStack(alignment: .leading, spacing: 5) {
-      HStack(alignment: .center, spacing: 5) {
-        Text(verseKicker(lang))
-          .font(.custom(fontName(lang, bold: true), size: 10))
-          .foregroundStyle(palette.saffronDeep)
-          .padding(.horizontal, 7).padding(.vertical, 3)
-          .background(palette.saffronDeep.opacity(0.10), in: Capsule())
-        Spacer(minLength: 3)
-        Text("ॐ वेदांश़")
-          .font(.custom("NotoSerifDevanagari-SemiBold", size: 10))
-          .foregroundStyle(palette.gold)
+    return VStack(alignment: .leading, spacing: family == .systemLarge ? 8 : (chrome == .full ? 5 : 4)) {
+      if chrome == .full {
+        verseRibbon(lang, compact: false)
+      } else {
+        compactVerseHeader(lang)
       }
+
       if separated {
         VStack(alignment: .leading, spacing: 3) {
           ForEach(Array(v.lines.value(lang).enumerated()), id: \.offset) { item in
@@ -304,40 +554,48 @@ struct VedanshWidgetView: View {
         Text(flowedVerse(v.lines.value(lang)))
           .font(.custom(fontName(lang, bold: false), size: fontSize))
           .foregroundStyle(palette.ink)
-          .lineLimit(condensed ? (family == .systemLarge ? 10 : 4) : nil)
-          .truncationMode(.tail)
-          .fixedSize(horizontal: false, vertical: !condensed)
-      }
-      HStack(spacing: 5) {
-        Rectangle().fill(palette.gold.opacity(0.42)).frame(height: 1)
-        Image(systemName: "diamond.fill").font(.system(size: 5))
-          .foregroundStyle(palette.gold).accessibilityHidden(true)
-        Rectangle().fill(palette.gold.opacity(0.42)).frame(height: 1)
-      }
-      HStack(alignment: .firstTextBaseline, spacing: 4) {
-        Image(systemName: "book.closed.fill").font(.system(size: 9))
-          .foregroundStyle(palette.saffronDeep).accessibilityHidden(true)
-        Text(v.source.value(lang))
-          .font(.custom(fontName(lang, bold: true), size: 10))
-          .foregroundStyle(palette.inkMuted)
           .fixedSize(horizontal: false, vertical: true)
       }
-      if condensed {
-        Text(readFullVerseKicker(lang))
-          .font(.custom(fontName(lang, bold: true), size: 10))
-          .foregroundStyle(palette.saffronDeep)
-      }
+
+      verseSource(v, lang: lang)
+      if chrome != .tight { verseRule() }
     }
     .padding(.trailing, reserved)
     .padding(.vertical, 2)
     .background {
       if art != nil && artFraction == 0 {
-        // Preserve native contrast on the decorative right side for dense text
-        // in both the daylight and Midnight Temple palettes.
-        palette.parchment.opacity(0.88)
+        palette.parchment.opacity(0.93)
       }
     }
     .fixedSize(horizontal: false, vertical: true)
+  }
+
+  // The last ViewThatFits candidate is used whenever nothing above fits, so
+  // unlike them it is NOT fixed to its ideal height: it fills the cell, the
+  // ribbon, source and tap cue keep their rows, and only the verse yields
+  // height (tail-truncated, padas still on their own lines). The complete
+  // verse stays in VoiceOver and one tap away through the same deep link.
+  private func boundedVerseColumn(_ v: VerseDay, lang: String, fontSize: CGFloat) -> some View {
+    VStack(alignment: .leading, spacing: 4) {
+      compactVerseHeader(lang)
+      Text(flowedVerse(v.lines.value(lang)))
+        .font(.custom(fontName(lang, bold: false), size: fontSize))
+        .foregroundStyle(palette.ink)
+        .truncationMode(.tail)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .layoutPriority(-1)
+      verseSource(v, lang: lang)
+      Text(readFullVerseKicker(lang))
+        .font(.custom(fontName(lang, bold: true), size: 10))
+        .foregroundStyle(palette.saffronDeep)
+        .lineLimit(1)
+        .minimumScaleFactor(0.8)
+    }
+    .padding(.vertical, 2)
+    .background {
+      if art != nil { palette.parchment.opacity(0.93) }
+    }
+    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
   }
 
   private func readFullVerseKicker(_ lang: String) -> String {
@@ -347,80 +605,132 @@ struct VedanshWidgetView: View {
       : "पूरा श्लोक पढ़ने के लिए टैप करें ›"
   }
 
-  // A small Panchang is a devotional glance, not a compressed text list. The
-  // date/city is a quiet masthead; the tithi is the hero; an actual vrat gets
-  // its own saffron-tinted band; sunrise and branding share the footer.
-  // This only formats already-validated, localized payload fields: no native
-  // Panchang calculation, network work or added artwork.
-  private func smallPanchang(_ p: PanchangDay, running: (name: LocalizedText, till: LocalizedText?),
-                             city: String, lang: String, compact: Bool) -> some View {
-    VStack(alignment: .leading, spacing: compact ? 3 : 6) {
-      HStack(spacing: 4) {
-        Image(systemName: "sun.max.fill")
-          .font(.system(size: 9, weight: .semibold))
-          .accessibilityHidden(true)
-        Text("\(p.representedDate.value(lang)) · \(city)")
+  // The decorative crescent is an almanac emblem, NOT a computed Moon phase.
+  // A precise phase would need its own numerical ephemeris field.
+  private struct AlmanacMoonSeal: View {
+    let palette: WidgetPalette
+    var body: some View {
+      ZStack {
+        Circle().fill(palette.gold.opacity(0.10))
+        Circle().strokeBorder(palette.gold.opacity(0.88), lineWidth: 1)
+        Circle().fill(palette.inkMuted.opacity(0.88)).padding(8)
+        Circle().fill(palette.parchment).padding(9)
+          .offset(x: 6, y: -2)
+      }
+      .accessibilityHidden(true)
+    }
+  }
+
+  private func widgetSolarLabel(_ lang: String, sunset: Bool) -> String {
+    if sunset {
+      return lang == "en" ? "Sunset" : lang == "gu" ? "સૂર્યાસ્ત" :
+        lang == "kn" ? "ಸೂರ್ಯಾಸ್ತ" : "सूर्यास्त"
+    }
+    return lang == "en" ? "Sunrise" : lang == "gu" ? "સૂર્યોદય" :
+      lang == "kn" ? "ಸೂರ್ಯೋದಯ" : "सूर्योदय"
+  }
+
+  private func sunsetTime(_ p: PanchangDay) -> String? {
+    guard let raw = p.sunsetAt, let instant = widgetInstant(raw) else { return nil }
+    let formatter = DateFormatter()
+    formatter.timeZone = TimeZone(identifier: widgetIstTimeZone)
+    formatter.locale = Locale(identifier: "en_US_POSIX")
+    formatter.dateFormat = "HH:mm"
+    return formatter.string(from: instant)
+  }
+
+  private func sunriseTime(_ p: PanchangDay, lang: String) -> String {
+    let full = p.sunrise.value(lang)
+    return full.split(separator: " ").last.map(String.init) ?? full
+  }
+
+  private func almanacSolarColumn(_ title: String, time: String, sunset: Bool, lang: String,
+                                  condensed: Bool) -> some View {
+    VStack(alignment: .center, spacing: condensed ? 1 : 3) {
+      HStack(spacing: 3) {
+        Image(systemName: sunset ? "sunset.fill" : "sunrise.fill")
+          .font(.system(size: condensed ? 10 : 11)).accessibilityHidden(true)
+        Text(title)
           .font(.custom(fontName(lang, bold: true), size: 10))
-          .lineLimit(1).minimumScaleFactor(0.85)
+          .lineLimit(1).minimumScaleFactor(0.78)
       }
       .foregroundStyle(palette.saffronDeep)
+      Text(time)
+        .font(.custom(fontName(lang, bold: true), size: condensed ? 13 : 16))
+        .foregroundStyle(palette.ink)
+        .lineLimit(1)
+    }
+    .frame(maxWidth: .infinity)
+  }
 
-      VStack(alignment: .leading, spacing: 1) {
-        Text(running.name.value(lang))
-          .font(.custom(fontName(lang, bold: true), size: compact ? 21 : 25))
-          .foregroundStyle(palette.ink)
-          .lineLimit(2).minimumScaleFactor(0.85)
-          .fixedSize(horizontal: false, vertical: true)
-        if let till = running.till {
-          Text(till.value(lang))
-            .font(.custom(fontName(lang, bold: false), size: compact ? 10 : 11))
-            .foregroundStyle(palette.inkMuted)
-            .lineLimit(1).minimumScaleFactor(0.85)
-        }
-      }
-
-      if let vrat = p.vrat {
-        HStack(spacing: 5) {
-          RoundedRectangle(cornerRadius: 2)
-            .fill(palette.saffronDeep).frame(width: 3)
-            .accessibilityHidden(true)
-          Text(vrat.value(lang))
-            .font(.custom(fontName(lang, bold: true), size: compact ? 10 : 11))
-            .foregroundStyle(palette.ink)
-            .lineLimit(2).minimumScaleFactor(0.85)
-            .fixedSize(horizontal: false, vertical: true)
-        }
-        .padding(.horizontal, compact ? 5 : 7)
-        .padding(.vertical, compact ? 3 : 5)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(palette.saffronDeep.opacity(palette.night ? 0.16 : 0.09),
-                    in: RoundedRectangle(cornerRadius: 8))
-      }
-
+  private func smallPanchang(_ p: PanchangDay,
+                             running: (name: LocalizedText, till: LocalizedText?),
+                             city: String, lang: String, compact: Bool) -> some View {
+    let sunset = sunsetTime(p)
+    return VStack(alignment: .leading, spacing: compact ? 4 : 7) {
       HStack(spacing: 4) {
-        Image(systemName: "sunrise.fill")
-          .font(.system(size: 9, weight: .semibold))
-          .foregroundStyle(palette.saffronDeep)
+        Image(systemName: "calendar").font(.system(size: 11, weight: .semibold))
           .accessibilityHidden(true)
-        Text(p.sunrise.value(lang))
-          .font(.custom(fontName(lang, bold: true), size: 9))
-          .foregroundStyle(palette.inkMuted)
-          .lineLimit(1).minimumScaleFactor(0.85)
-        Spacer(minLength: 1)
-        Text("ॐ वेदांश़")
-          .font(.custom("NotoSerifDevanagari-SemiBold", size: 9))
-          .foregroundStyle(palette.gold)
-          .lineLimit(1).minimumScaleFactor(0.9)
+        Text("\(p.representedDate.value(lang)) · \(city)")
+          .font(.custom(fontName(lang, bold: true), size: 11))
+          .lineLimit(1).minimumScaleFactor(0.8)
       }
-      .padding(.top, compact ? 4 : 7)
-      .overlay(alignment: .top) {
-        Rectangle().fill(palette.gold.opacity(0.55)).frame(height: 1)
-          .accessibilityHidden(true)
+      .foregroundStyle(palette.saffronDeep)
+      .padding(.trailing, 27)
+
+      HStack(alignment: .center, spacing: compact ? 7 : 9) {
+        AlmanacMoonSeal(palette: palette)
+          .frame(width: compact ? 32 : 43, height: compact ? 32 : 43)
+        Text(running.name.value(lang))
+          .font(.custom(fontName(lang, bold: true), size: compact ? 22 : 28))
+          .foregroundStyle(palette.ink)
+          .lineLimit(2).minimumScaleFactor(0.82)
+          .fixedSize(horizontal: false, vertical: true)
+      }
+      if let till = running.till {
+        Text(till.value(lang))
+          .font(.custom(fontName(lang, bold: true), size: 10))
+          .foregroundStyle(palette.inkMuted)
+          .lineLimit(1).minimumScaleFactor(0.8)
+      }
+      if let vrat = p.vrat {
+        HStack(alignment: .firstTextBaseline, spacing: 5) {
+          if vrat.hi.contains("गोवर्धन") {
+            FestivalMountain().fill(palette.saffronDeep)
+              .frame(width: 18, height: 14).accessibilityHidden(true)
+          } else {
+            Image(systemName: "sparkles").font(.system(size: 11))
+              .foregroundStyle(palette.saffronDeep).accessibilityHidden(true)
+          }
+          Text(vrat.value(lang))
+            .font(.custom(fontName(lang, bold: true), size: compact ? 12 : 14))
+            .foregroundStyle(palette.ink)
+            .lineLimit(compact ? 1 : 2)
+            .minimumScaleFactor(0.84)
+        }
+        .padding(.vertical, compact ? 1 : 2)
+      }
+      Spacer(minLength: 0)
+      HStack(spacing: 4) {
+        Rectangle().fill(palette.gold.opacity(0.69)).frame(height: 1)
+        Image(systemName: "leaf.fill").font(.system(size: 8))
+          .foregroundStyle(palette.gold).accessibilityHidden(true)
+        Rectangle().fill(palette.gold.opacity(0.69)).frame(height: 1)
+      }
+      HStack(alignment: .center, spacing: 0) {
+        almanacSolarColumn(widgetSolarLabel(lang, sunset: false),
+                           time: sunriseTime(p, lang: lang),
+                           sunset: false, lang: lang, condensed: compact)
+        if let sunset {
+          Rectangle().fill(palette.gold.opacity(0.6))
+            .frame(width: 1, height: compact ? 22 : 29)
+          almanacSolarColumn(widgetSolarLabel(lang, sunset: true),
+                             time: sunset, sunset: true, lang: lang, condensed: compact)
+        }
       }
     }
-    .padding(.vertical, 2)
-    // Intrinsic height lets WidgetKit select the decorative or compact
-    // composition by real Indic glyph layout, not a character-count guess.
+    .padding(.vertical, 1)
+    .frame(maxWidth: .infinity, alignment: .topLeading)
     .fixedSize(horizontal: false, vertical: true)
   }
 
@@ -447,50 +757,63 @@ struct VedanshWidgetView: View {
           .accessibilityLabel("\(p.representedDate.value(lang)), \(running.name.value(lang))")
       } else if family == .systemSmall {
         ViewThatFits(in: .vertical) {
-          smallPanchang(p, running: running, city: payload.panchang.cityLabel.value(lang), lang: lang, compact: false)
-          smallPanchang(p, running: running, city: payload.panchang.cityLabel.value(lang), lang: lang, compact: true)
+          smallPanchang(p, running: running, city: payload.panchang.cityLabel.value(lang),
+                        lang: lang, compact: false)
+          smallPanchang(p, running: running, city: payload.panchang.cityLabel.value(lang),
+                        lang: lang, compact: true)
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
         .widgetURL(URL(string: p.deepLink))
         .accessibilityElement(children: .combine)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
       } else {
-        VStack(alignment: .leading, spacing: family == .systemLarge ? 7 : 5) {
-          Text("\(p.representedDate.value(lang)) · \(payload.panchang.cityLabel.value(lang))")
-            .font(.custom(fontName(lang, bold: true), size: 10)).foregroundStyle(palette.saffronDeep)
-            .lineLimit(family == .systemSmall ? 2 : 1).minimumScaleFactor(1)
-            .padding(.trailing, art == nil ? 0 : 36)
-          Text(running.name.value(lang))
-            .font(.custom(fontName(lang, bold: true), size: family == .systemLarge ? 32 : family == .systemSmall ? 24 : 24))
-            .foregroundStyle(palette.ink).lineLimit(family == .systemSmall ? 2 : 1).minimumScaleFactor(0.75)
-          // "तक 10:48" — when the headline stops being true, the one fact a
-          // dated tithi glance is useless without. Absent only when this day's
-          // solve does not know the end (the successor's end belongs to
-          // tomorrow's solve), matching the Home glance's own omission.
-          if let till = running.till {
-            Text(till.value(lang)).font(.system(size: family == .systemLarge ? 13 : 10, weight: .semibold))
-              .foregroundStyle(palette.inkMuted).lineLimit(1).minimumScaleFactor(0.8)
-          }
-          if let vrat = p.vrat {
-            Text(vrat.value(lang)).font(.custom(fontName(lang, bold: false), size: 12)).foregroundStyle(palette.inkMuted)
-              .lineLimit(family == .systemSmall ? 2 : 1).minimumScaleFactor(0.85)
-          }
-          if family == .systemSmall {
-            Divider().overlay(palette.gold.opacity(0.5))
-            Text(p.sunrise.value(lang)).font(.system(size: 10, weight: .semibold)).foregroundStyle(palette.inkMuted).lineLimit(1).minimumScaleFactor(0.8)
-          } else if family == .systemLarge {
-            VStack(alignment: .leading, spacing: 4) {
-              Text(p.sunrise.value(lang)); Text(p.rahuKaal.value(lang))
-              if let abhijit = p.abhijit { Text(abhijit.value(lang)) }
-            }.font(.system(size: 13, weight: .semibold)).foregroundStyle(palette.inkMuted)
-          } else {
-            Text("\(p.sunrise.value(lang))   \(p.rahuKaal.value(lang))").font(.system(size: 10, weight: .semibold)).foregroundStyle(palette.inkMuted).lineLimit(1)
-          }
-          brand()
+        // Measured as whole columns, like the verse: on a vrat day the full
+        // medium stack (~136 pt) is taller than the ~126 pt cell, so the
+        // compact column drops the brand mark and eases the tithi first.
+        ViewThatFits(in: .vertical) {
+          widePanchang(p, running: running, city: payload.panchang.cityLabel.value(lang),
+                       lang: lang, compact: false)
+          widePanchang(p, running: running, city: payload.panchang.cityLabel.value(lang),
+                       lang: lang, compact: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .widgetURL(URL(string: p.deepLink)).accessibilityElement(children: .combine)
       }
     } else { recovery("पंचांग ताज़ा करने हेतु वेदांश़ खोलें", "Open Vedansh to refresh") }
+  }
+
+  private func widePanchang(_ p: PanchangDay, running: (name: LocalizedText, till: LocalizedText?), city: String,
+                            lang: String, compact: Bool) -> some View {
+    VStack(alignment: .leading, spacing: family == .systemLarge ? 7 : 5) {
+      Text("\(p.representedDate.value(lang)) · \(city)")
+        .font(.custom(fontName(lang, bold: true), size: 10)).foregroundStyle(palette.saffronDeep)
+        .lineLimit(1).minimumScaleFactor(1)
+        .padding(.trailing, art == nil ? 0 : 36)
+      Text(running.name.value(lang))
+        .font(.custom(fontName(lang, bold: true), size: family == .systemLarge ? (compact ? 28 : 32) : (compact ? 20 : 24)))
+        .foregroundStyle(palette.ink).lineLimit(1).minimumScaleFactor(0.75)
+      // "तक 10:48" — when the headline stops being true, the one fact a
+      // dated tithi glance is useless without. Absent only when this day's
+      // solve does not know the end (the successor's end belongs to
+      // tomorrow's solve), matching the Home glance's own omission.
+      if let till = running.till {
+        Text(till.value(lang)).font(.system(size: family == .systemLarge ? 13 : 10, weight: .semibold))
+          .foregroundStyle(palette.inkMuted).lineLimit(1).minimumScaleFactor(0.8)
+      }
+      if let vrat = p.vrat {
+        Text(vrat.value(lang)).font(.custom(fontName(lang, bold: false), size: 12)).foregroundStyle(palette.inkMuted)
+          .lineLimit(1).minimumScaleFactor(0.85)
+      }
+      if family == .systemLarge {
+        VStack(alignment: .leading, spacing: 4) {
+          Text(p.sunrise.value(lang)); Text(p.rahuKaal.value(lang))
+          if let abhijit = p.abhijit { Text(abhijit.value(lang)) }
+        }.font(.system(size: 13, weight: .semibold)).foregroundStyle(palette.inkMuted)
+      } else {
+        Text("\(p.sunrise.value(lang))   \(p.rahuKaal.value(lang))").font(.system(size: 10, weight: .semibold)).foregroundStyle(palette.inkMuted).lineLimit(1)
+      }
+      if !compact { brand() }
+    }
+    .fixedSize(horizontal: false, vertical: true)
   }
 
   // MARK: - जप-साधना

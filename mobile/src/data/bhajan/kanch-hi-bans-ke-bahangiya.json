@@ -1,0 +1,170 @@
+{
+  "id": "kanch-hi-bans-ke-bahangiya",
+  "titleHi": "काँच ही बाँस के बहँगिया",
+  "titleEn": "Kanch Hi Bans Ke Bahangiya",
+  "subtitleHi": "८ पद · अर्थ सहित",
+  "subtitleEn": "8 stanzas · with meaning",
+  "group": "lok-bhajan",
+  "attributionHi": "पारम्परिक",
+  "attributionEn": "Traditional",
+  "language": "bho",
+  "source": {
+    "baseText": "ViaNet label explicitly credits traditional text and supplies bilingual lyrics",
+    "referenceUrls": [
+      "https://vianetmedia.com/music/track/104",
+      "https://www.youtube.com/watch?v=Vc8wNTgKG1k",
+      "https://www.bhajansangrah.in/lyrics/chhath-chhathi-maiya-Anuradha-Paudwal-%E0%A4%95%E0%A4%BE%E0%A4%82%E0%A4%9A-%E0%A4%B9%E0%A5%80-%E0%A4%AC%E0%A4%BE%E0%A4%82%E0%A4%B8-%E0%A4%95%E0%A5%87-%E0%A4%AC%E0%A4%B9%E0%A4%82%E0%A4%97%E0%A4%BF%E0%A4%AF%E0%A4%BE-hi"
+    ],
+    "retrievedOn": "2026-12-05",
+    "notes": "ViaNet label explicitly credits traditional text and supplies bilingual lyrics; Kalpana Patowary official credits and text corroborate the same folk verses with minor dialect and order differences. Use ViaNet wording and unique stanza sequence, without performance repetitions; no audio. Editorial meanings; romanization and dialect spellings require reviewer sign-off."
+  },
+  "counts": {
+    "totalVerses": 8
+  },
+  "verses": [
+    {
+      "id": "kanch-hi-bans-ke-bahangiya-1",
+      "type": "refrain",
+      "section": "body",
+      "number": 1,
+      "labelHi": "ध्रुवपद",
+      "labelEn": "Refrain",
+      "lines": [
+        "कांच ही बांस के बहंगिया",
+        "बहंगी लचकत जाय"
+      ],
+      "linesEn": [
+        "Kaanch Hi Bans Ke Bahangiya",
+        "Bahangi Lachkat Jaay"
+      ],
+      "meaningHi": "हरे बाँस की बहंगी लचकती हुई घाट की ओर जा रही है।",
+      "meaningEn": "The carrying pole of tender bamboo sways on its way to the riverbank."
+    },
+    {
+      "id": "kanch-hi-bans-ke-bahangiya-2",
+      "type": "stanza",
+      "section": "body",
+      "number": 2,
+      "labelHi": "पद १",
+      "labelEn": "Stanza 1",
+      "lines": [
+        "होई ना बलम जी कहरिया",
+        "बहंगी घाटे पहुंचाए"
+      ],
+      "linesEn": [
+        "Hoyi Naa Balam Ji Kahariya",
+        "Bahangi Ghaate Pahuchaye"
+      ],
+      "meaningHi": "पति से निवेदन है कि बहंगी उठाकर घाट तक पहुँचाएँ।",
+      "meaningEn": "The worshipper asks her husband to carry the offerings to the riverbank."
+    },
+    {
+      "id": "kanch-hi-bans-ke-bahangiya-3",
+      "type": "stanza",
+      "section": "body",
+      "number": 3,
+      "labelHi": "पद २",
+      "labelEn": "Stanza 2",
+      "lines": [
+        "बाट जे पूछेला बटोहिया",
+        "बहंगी केकरा के जाय"
+      ],
+      "linesEn": [
+        "Baat Je Puchhela Batohiya",
+        "Bahanagi Kekra Ke Jaay"
+      ],
+      "meaningHi": "रास्ते का यात्री पूछता है कि बहंगी किसके लिए जा रही है।",
+      "meaningEn": "A passer-by asks whom these offerings are for."
+    },
+    {
+      "id": "kanch-hi-bans-ke-bahangiya-4",
+      "type": "stanza",
+      "section": "body",
+      "number": 4,
+      "labelHi": "पद ३",
+      "labelEn": "Stanza 3",
+      "lines": [
+        "तू तो आन्हर होवे रे बटोहिया",
+        "बहंगी छठ मैया के जाए"
+      ],
+      "linesEn": [
+        "Tu To Aanhar Hove Re Batohiya",
+        "Bahangi Chhath Maiya Ke Jaaye"
+      ],
+      "meaningHi": "यात्री से कहा जाता है कि क्या तुम देख नहीं पा रहे, बहंगी छठी मैया के लिए जा रही है।",
+      "meaningEn": "The traveller is told: can you not see that the offerings are for Mother Chhath?"
+    },
+    {
+      "id": "kanch-hi-bans-ke-bahangiya-5",
+      "type": "stanza",
+      "section": "body",
+      "number": 5,
+      "labelHi": "पद ४",
+      "labelEn": "Stanza 4",
+      "lines": [
+        "औहरे जे बारी छठी मैया",
+        "बहंगी उनके जे जाय"
+      ],
+      "linesEn": [
+        "Auhre Je Baari Chhathi Maiya",
+        "Bahangi Unke Je Jaay"
+      ],
+      "meaningHi": "छठी मैया वहाँ विराजमान हैं; भेंट उन्हीं के लिए जा रही है।",
+      "meaningEn": "Mother Chhath is there; these offerings are being carried to her."
+    },
+    {
+      "id": "kanch-hi-bans-ke-bahangiya-6",
+      "type": "stanza",
+      "section": "body",
+      "number": 6,
+      "labelHi": "पद ५",
+      "labelEn": "Stanza 5",
+      "lines": [
+        "होई ना देवर जी कहरिया",
+        "बहंगी घाटे पहुंचाए"
+      ],
+      "linesEn": [
+        "Hoi Naa Devar Ji Kahariya",
+        "Bahangi Ghaate Pahuchaye"
+      ],
+      "meaningHi": "देवर से भी विनती है कि वह बहंगी को घाट तक पहुँचा दे।",
+      "meaningEn": "The younger brother-in-law is also asked to carry the offerings to the bank."
+    },
+    {
+      "id": "kanch-hi-bans-ke-bahangiya-7",
+      "type": "stanza",
+      "section": "body",
+      "number": 7,
+      "labelHi": "पद ६",
+      "labelEn": "Stanza 6",
+      "lines": [
+        "बाट जे पूछेला बटोहिया",
+        "बहंगी केकरा के जाय"
+      ],
+      "linesEn": [
+        "Baat Je Puchhela Batohiya",
+        "Bahangi Kekara Ke Jaaye"
+      ],
+      "meaningHi": "यात्री फिर पूछता है कि यह बहंगी किसके लिए है।",
+      "meaningEn": "Again the passer-by asks who will receive the offerings."
+    },
+    {
+      "id": "kanch-hi-bans-ke-bahangiya-8",
+      "type": "stanza",
+      "section": "body",
+      "number": 8,
+      "labelHi": "पद ७",
+      "labelEn": "Stanza 7",
+      "lines": [
+        "उनहवे जे बारी छठी मैया",
+        "बहंगी उनके के जाय"
+      ],
+      "linesEn": [
+        "Unhave Je Baari Chhathi Maiay",
+        "Bahangi Unke Ke Jaaye"
+      ],
+      "meaningHi": "उत्तर है कि छठी मैया वहाँ हैं, बहंगी उन्हीं को अर्पित होगी।",
+      "meaningEn": "The answer is that Mother Chhath is there and the offerings are meant for her."
+    }
+  ]
+}

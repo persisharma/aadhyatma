@@ -1,6 +1,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { cachedWidgetPlan, WIDGET_PLAN_CACHE_KEY } from '../planCache';
 import { planWidgetPayload, type WidgetPlanInput } from '../planPayload';
+import { runningTithi } from '../planner';
+import { stableWidgetPayloadKey } from '../contract';
 import { DEFAULT_LOCATION } from '@/panchang/locations';
 import * as festivals from '@/panchang/festivalEngine';
 import { currentBuildFingerprint } from '@/utils/buildFingerprint';
@@ -86,4 +88,24 @@ test('build-change sweeping clears only the derived widget window', async () => 
   await clearDerivedCaches();
   expect(await AsyncStorage.getItem(WIDGET_PLAN_CACHE_KEY)).toBeNull();
   expect(await AsyncStorage.getItem('@vedansh/japam-counter')).toBe('private');
+});
+
+test('a pre-fix Dec 8 cache republishes the Dec 9 handover, then reuses the corrected window', async () => {
+  const dec8 = { ...input, generatedAt: new Date('2026-12-08T08:00:00+05:30'), location: DEFAULT_LOCATION };
+  const compute = jest.fn(planWidgetPayload);
+  const current = await cachedWidgetPlan(dec8, compute);
+  const record = JSON.parse((await AsyncStorage.getItem(WIDGET_PLAN_CACHE_KEY))!);
+  const parts = JSON.parse(record.key);
+  parts[0] = 'solar-heritage-verse-rows-v2';
+  record.key = JSON.stringify(parts);
+  for (const day of record.payload.panchang.days) delete day.beforeSunriseTithi;
+  const oldKey = stableWidgetPayloadKey(record.payload);
+  await AsyncStorage.setItem(WIDGET_PLAN_CACHE_KEY, JSON.stringify(record));
+
+  const refreshed = await cachedWidgetPlan(dec8, compute);
+  const cached = await cachedWidgetPlan(dec8, compute);
+  expect(compute).toHaveBeenCalledTimes(2);
+  expect(stableWidgetPayloadKey(refreshed)).not.toBe(oldKey);
+  expect(cached).toEqual(current);
+  expect(runningTithi(cached.panchang.days[1], new Date('2026-12-09T02:00:00+05:30')).name.en).toBe('Amavasya');
 });

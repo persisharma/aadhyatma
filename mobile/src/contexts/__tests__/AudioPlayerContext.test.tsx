@@ -151,6 +151,7 @@ describe('AudioPlayerContext.playTrack', () => {
     mount();
 
     await playTrack(track);
+    await playTrack(track); // a second tap while loading must share the pending request
     expect(mockPlayer.replace).toHaveBeenCalledTimes(1);
     // play() before the source loads is a no-op in expo-audio, so we must NOT
     // fire it yet — doing so is what left long tracks paused.

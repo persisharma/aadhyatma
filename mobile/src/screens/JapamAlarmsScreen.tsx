@@ -22,7 +22,7 @@ import { contentByLang, pick } from '@/utils/localize';
 import { isLatinLang, scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 import { useJapamAlarms, type AlarmDraft, type AlarmPatch } from '@/contexts/JapamAlarmsContext';
 import { japamMantras, findJapamMantra } from '@/data/japam';
-import { getJapamAudioSource } from '@assets/japam-audio';
+import { getJapamAlarmSoundName } from '@assets/japam-alarm-sounds';
 import { useTourTarget, scrollNodeIntoView } from '@/components/tour/tourTargets';
 import TimeStepper from '@/components/TimeStepper';
 import {
@@ -191,9 +191,7 @@ export default function JapamAlarmsScreen({ navigation }: Props) {
               hi: 'चुने हुए समय पर मंत्र-ध्वनि शुरू हो जायेगी।',
               en: 'Wake to the mantra you chose, at the time you chose.',
               gu: 'પસંદ કરેલા સમયે મંત્ર-ધ્વનિ શરૂ થશે.',
-              kn: 'ಆಯ್ಕೆ ಮಾಡಿದ ಸಮಯದಲ್ಲಿ ಮಂತ್ರ-ಧ್ವನಿ ಆರಂಭವಾಗುತ್ತದೆ.',
-              mr: 'निवडलेल्या वेळी मंत्र-ध्वनी सुरू होईल.',
-              te: 'ఎంచుకున్న సమయంలో మంత్ర-ధ్వని ప్రారంభమవుతుంది.',
+              kn: 'ಆಯ್ಕೆ ಮಾಡಿದ ಸಮಯದಲ್ಲಿ ಮಂತ್ರ-ಧ್ವನಿ ಆರಂಭವಾಗುತ್ತದೆ.', mr: 'निवडलेल्या वेळी मंत्र-ध्वनी सुरू होईल.', te: 'ఎంచుకున్న సమయంలో మంత్ర-ధ్వని ప్రారంభమవుతుంది.',
             })}
           </Text>
 
@@ -222,9 +220,7 @@ export default function JapamAlarmsScreen({ navigation }: Props) {
                   hi: 'सूचना अनुमति बंद है — सेटिंग्स में जाकर खोलें।',
                   en: 'Notifications are disabled. Tap to open Settings.',
                   gu: 'સૂચના પરવાનગી બંધ છે — સેટિંગ્સમાં જઈને ચાલુ કરો.',
-                  kn: 'ಸೂಚನೆ ಅನುಮತಿ ಆಫ್ ಆಗಿದೆ — ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲಿ ಆನ್ ಮಾಡಿ.',
-                  mr: 'सूचना परवानगी बंद आहे — सेटिंग्जमध्ये जाऊन सुरू करा.',
-                  te: 'నోటిఫికేషన్ అనుమతి ఆఫ్‌లో ఉంది — సెట్టింగ్‌లలో ఆన్ చేయండి.',
+                  kn: 'ಸೂಚನೆ ಅನುಮತಿ ಆಫ್ ಆಗಿದೆ — ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲಿ ಆನ್ ಮಾಡಿ.', mr: 'सूचना परवानगी बंद आहे — सेटिंग्जमध्ये जाऊन सुरू करा.', te: 'నోటిఫికేషన్ అనుమతి ఆఫ్‌లో ఉంది — సెట్టింగ్‌లలో ఆన్ చేయండి.',
                 })}
               </Text>
             </Pressable>
@@ -260,9 +256,7 @@ export default function JapamAlarmsScreen({ navigation }: Props) {
                     hi: 'सटीक समय पर जप अलार्म के लिए “अलार्म और रिमाइंडर” की अनुमति दें। अनुमति न होने पर अलार्म देर से बज सकता है।',
                     en: 'Allow “Alarms & reminders” for precise Japam timing. Without it, Android may delay the alarm. Tap to open Settings.',
                     gu: 'ચોક્કસ સમયે જપ અલાર્મ માટે “અલાર્મ અને રિમાઇન્ડર”ની પરવાનગી આપો. પરવાનગી ન હોય તો અલાર્મ મોડું વાગી શકે છે.',
-                    kn: 'ನಿಖರ ಸಮಯದ ಜಪ ಅಲಾರಂಗಾಗಿ “ಅಲಾರಂಗಳು ಮತ್ತು ಜ್ಞಾಪನೆಗಳು” ಅನುಮತಿ ನೀಡಿ. ಅನುಮತಿ ಇಲ್ಲದಿದ್ದರೆ ಅಲಾರಂ ತಡವಾಗಿ ಮೊಳಗಬಹುದು.',
-                    mr: 'अचूक वेळी जप अलार्मसाठी “अलार्म आणि स्मरणपत्रे” परवानगी द्या. परवानगी नसल्यास अलार्म उशिरा वाजू शकतो.',
-                    te: 'ఖచ్చితమైన సమయానికి జప అలారం కోసం “అలారాలు & రిమైండర్‌లు” అనుమతి ఇవ్వండి. అనుమతి లేకపోతే అలారం ఆలస్యంగా మోగవచ్చు.',
+                    kn: 'ನಿಖರ ಸಮಯದ ಜಪ ಅಲಾರಂಗಾಗಿ “ಅಲಾರಂಗಳು ಮತ್ತು ಜ್ಞಾಪನೆಗಳು” ಅನುಮತಿ ನೀಡಿ. ಅನುಮತಿ ಇಲ್ಲದಿದ್ದರೆ ಅಲಾರಂ ತಡವಾಗಿ ಮೊಳಗಬಹುದು.', mr: 'अचूक वेळी जप अलार्मसाठी “अलार्म आणि स्मरणपत्रे” परवानगी द्या. परवानगी नसल्यास अलार्म उशिरा वाजू शकतो.', te: 'ఖచ్చితమైన సమయానికి జప అలారం కోసం “అలారాలు & రిమైండర్‌లు” అనుమతి ఇవ్వండి. అనుమతి లేకపోతే అలారం ఆలస్యంగా మోగవచ్చు.',
                   })}
                 </Text>
               </Pressable>
@@ -297,9 +291,7 @@ export default function JapamAlarmsScreen({ navigation }: Props) {
                   hi: 'पहला जप-स्मरण जोड़ें।',
                   en: 'Add your first Japam alarm to begin.',
                   gu: 'પહેલું જપ-સ્મરણ ઉમેરો.',
-                  kn: 'ಮೊದಲ ಜಪ-ಸ್ಮರಣ ಸೇರಿಸಿ.',
-                  mr: 'पहिले जप-स्मरण जोडा.',
-                  te: 'మొదటి జప-స్మరణను జోడించండి.',
+                  kn: 'ಮೊದಲ ಜಪ-ಸ್ಮರಣ ಸೇರಿಸಿ.', mr: 'पहिले जप-स्मरण जोडा.', te: 'మొదటి జప-స్మరణను జోడించండి.',
                 })}
               </Text>
             </View>
@@ -359,9 +351,7 @@ export default function JapamAlarmsScreen({ navigation }: Props) {
                 hi: `अधिकतम ${MAX_JAPAM_ALARMS} स्मरण।`,
                 en: `Up to ${MAX_JAPAM_ALARMS} alarms.`,
                 gu: `વધુમાં વધુ ${MAX_JAPAM_ALARMS} સ્મરણ.`,
-                kn: `ಗರಿಷ್ಠ ${MAX_JAPAM_ALARMS} ಸ್ಮರಣ.`,
-                mr: `जास्तीत जास्त ${MAX_JAPAM_ALARMS} स्मरण.`,
-                te: `గరిష్ఠంగా ${MAX_JAPAM_ALARMS} స్మరణలు.`,
+                kn: `ಗರಿಷ್ಠ ${MAX_JAPAM_ALARMS} ಸ್ಮರಣ.`, mr: `जास्तीत जास्त ${MAX_JAPAM_ALARMS} स्मरण.`, te: `గరిష్ఠంగా ${MAX_JAPAM_ALARMS} స్మరణలు.`,
               })}
             </Text>
           )}
@@ -535,6 +525,11 @@ export function AlarmEditorSheet({
   // gu/kn get their own script face from scriptBodyFont.
   const chromeFont = latin ? typography.cardLatin.fontFamily : scriptBodyFont(lang, typography.meaning.fontFamily);
 
+  const pickerMantras = useMemo(
+    () => japamMantras.filter((m) => getJapamAlarmSoundName(m.id) != null),
+    []
+  );
+  const preset = pickerMantras.find((m) => m.id === presetMantraId);
   const initial = useMemo<{
     mantraId: string;
     time: TimeOfDay;
@@ -552,13 +547,13 @@ export function AlarmEditorSheet({
       };
     }
     return {
-      mantraId: presetMantraId ?? japamMantras[0]?.id ?? '',
+      mantraId: (presetMantraId == null ? pickerMantras[0] : preset)?.id ?? '',
       time: DEFAULT_TIME,
       label: '',
       days: [...ALL_WEEKDAYS],
       skipNextDate: undefined,
     };
-  }, [state, presetMantraId]);
+  }, [state, presetMantraId, preset, pickerMantras]);
 
   const [mantraId, setMantraId] = useState(initial.mantraId);
   const [time, setTime] = useState(initial.time);
@@ -580,13 +575,14 @@ export function AlarmEditorSheet({
   }, [state, initial]);
 
   const visible = state !== null;
-  const lockedMantra = presetMantraId != null;
-  // A stotra-paath alarm (§35.1) is not in the mantra list; edit it with its
-  // own chip leading the row so the selection stays visible.
-  const pickerMantras = useMemo(() => {
-    const own = findJapamMantra(initial.mantraId);
-    return own && !japamMantras.includes(own) ? [own, ...japamMantras] : japamMantras;
-  }, [initial.mantraId]);
+  const recorded = pickerMantras.some((m) => m.id === mantraId);
+  // An existing alarm can keep its saved mantra, even if it has no alarm clip.
+  const keepLegacy = state?.kind === 'edit' && state.alarm.mantraId === mantraId && !recorded;
+  const canConfirm = recorded || keepLegacy;
+  const legacyMantra = useMemo(
+    () => keepLegacy ? findJapamMantra(mantraId) : undefined,
+    [keepLegacy, mantraId]
+  );
   const nowMs = useNowTick(30_000, visible);
 
   const repeatDaysValue = useMemo(
@@ -636,8 +632,8 @@ export function AlarmEditorSheet({
   }, [skipCandidateTs]);
 
   const onConfirm = useCallback(() => {
-    if (!mantraId) return;
-    if (state?.kind === 'edit') {
+    if (!state || !canConfirm) return;
+    if (state.kind === 'edit') {
       onSave(state.alarm.id, {
         mantraId,
         time,
@@ -653,7 +649,7 @@ export function AlarmEditorSheet({
         ...(repeatDaysValue !== undefined ? { repeatDays: repeatDaysValue } : {}),
       });
     }
-  }, [state, mantraId, time, label, repeatDaysValue, skipNextDate, onCreate, onSave]);
+  }, [state, canConfirm, mantraId, time, label, repeatDaysValue, skipNextDate, onCreate, onSave]);
 
   const dayLetters = dayLettersFor(lang);
 
@@ -773,15 +769,13 @@ export function AlarmEditorSheet({
                     hi: ' — बजने के बाद बंद हो जायेगा',
                     en: ' — turns off after ringing',
                     gu: ' — વાગ્યા પછી બંધ થઈ જશે',
-                    kn: ' — ಮೊಳಗಿದ ನಂತರ ಆಫ್ ಆಗುತ್ತದೆ',
-                    mr: ' — वाजल्यानंतर बंद होईल',
-                    te: ' — మోగిన తర్వాత ఆఫ్ అవుతుంది',
+                    kn: ' — ಮೊಳಗಿದ ನಂತರ ಆಫ್ ಆಗುತ್ತದೆ', mr: ' — वाजल्यानंतर बंद होईल', te: ' — మోగిన తర్వాత ఆఫ్ అవుతుంది',
                   })
                 : ''}
             </Text>
           </View>
 
-          {!lockedMantra && (
+          {!preset && pickerMantras.length > 0 && (
             <View style={styles.editorBlock}>
               <Text
                 style={[
@@ -792,21 +786,17 @@ export function AlarmEditorSheet({
               >
                 {pick(lang, { hi: 'मंत्र', en: 'Mantra', gu: 'મંત્ર', kn: 'ಮಂತ್ರ', mr: 'मंत्र', te: 'మంత్రం' })}
               </Text>
-              <ScrollView
-                horizontal
-                showsHorizontalScrollIndicator={false}
-                contentContainerStyle={styles.mantraChipsRow}
-              >
+              <View style={styles.mantraChipsRow}>
                 {pickerMantras.map((m) => {
                   const selected = m.id === mantraId;
-                  const hasAudio = getJapamAudioSource(m.id) != null;
+                  const name = contentByLang(lang, m.nameHi, m.nameEn);
                   return (
                     <Pressable
                       key={m.id}
                       onPress={() => setMantraId(m.id)}
                       accessibilityRole="radio"
-                      accessibilityState={{ selected }}
-                      accessibilityLabel={contentByLang(lang, m.nameHi, m.nameEn)}
+                      accessibilityState={{ checked: selected }}
+                      accessibilityLabel={name}
                       style={({ pressed }) => [
                         styles.mantraChip,
                         {
@@ -830,27 +820,41 @@ export function AlarmEditorSheet({
                           },
                         ]}
                       >
-                        {contentByLang(lang, m.nameHi, m.nameEn)}
+                        {name}
                       </Text>
-                      {!hasAudio && (
-                        <Text
-                          style={[
-                            styles.mantraChipSub,
-                            {
-                              color: colors.inkMuted,
-                              fontFamily: labelFont,
-                              fontStyle: latin ? 'italic' : 'normal',
-                            },
-                          ]}
-                        >
-                          {pick(lang, { hi: 'ध्वनि शीघ्र', en: 'audio soon', gu: 'ધ્વનિ ટૂંક સમયમાં', kn: 'ಧ್ವನಿ ಶೀಘ್ರದಲ್ಲೇ', mr: 'ध्वनी लवकरच', te: 'ధ్వని త్వరలో' })}
-                        </Text>
-                      )}
                     </Pressable>
                   );
                 })}
-              </ScrollView>
+              </View>
             </View>
+          )}
+
+          {preset && (
+            <Text style={[styles.alarmSound, { color: colors.ink, fontFamily: titleFont }]}>
+              {contentByLang(lang, preset.nameHi, preset.nameEn)}
+            </Text>
+          )}
+          {keepLegacy && (
+            <Text style={[styles.alarmSound, { color: colors.inkMuted, fontFamily: chromeFont }]}>
+              {legacyMantra ? contentByLang(lang, legacyMantra.nameHi, legacyMantra.nameEn) : mantraId}
+              {' · '}
+              {pick(lang, {
+                hi: 'डिफ़ॉल्ट अलार्म ध्वनि', en: 'Default alarm tone',
+                gu: 'ડિફૉલ્ટ અલાર્મ ટોન', kn: 'ಡೀಫಾಲ್ಟ್ ಅಲಾರಂ ಧ್ವನಿ', mr: 'डीफॉल्ट अलार्म ध्वनी', te: 'డిఫాల్ట్ అలారం ధ్వని',
+              })}
+            </Text>
+          )}
+          {pickerMantras.length === 0 && !keepLegacy && (
+            <Text style={[styles.alarmSound, { color: colors.inkMuted, fontFamily: chromeFont }]}>
+              {pick(lang, {
+                hi: 'अलार्म के लिए कोई मंत्र रिकॉर्डिंग उपलब्ध नहीं है।',
+                en: 'No mantra recordings are available for alarms.',
+                gu: 'અલાર્મ માટે કોઈ મંત્રનું રેકોર્ડિંગ ઉપલબ્ધ નથી.',
+                kn: 'ಅಲಾರಂಗೆ ಯಾವುದೇ ಮಂತ್ರದ ರೆಕಾರ್ಡಿಂಗ್ ಲಭ್ಯವಿಲ್ಲ.',
+                mr: 'अलार्मसाठी कोणतेही मंत्र रेकॉर्डिंग उपलब्ध नाही.',
+                te: 'అలారం కోసం ఏ మంత్ర రికార్డింగ్ అందుబాటులో లేదు.',
+              })}
+            </Text>
           )}
 
           <View style={styles.editorBlock}>
@@ -923,9 +927,7 @@ export function AlarmEditorSheet({
                         hi: `छोड़ेंगे: ${date} ✓`,
                         en: `Skipping ${date} ✓`,
                         gu: `છોડશે: ${date} ✓`,
-                        kn: `ಬಿಡಲಾಗುವುದು: ${date} ✓`,
-                        mr: `वगळणार: ${date} ✓`,
-                        te: `దాటవేయబడుతుంది: ${date} ✓`,
+                        kn: `ಬಿಡಲಾಗುವುದು: ${date} ✓`, mr: `वगळणार: ${date} ✓`, te: `దాటవేయబడుతుంది: ${date} ✓`,
                       });
                     })()
                   : (() => {
@@ -934,9 +936,7 @@ export function AlarmEditorSheet({
                         hi: `अगली बार छोड़ें (${date})`,
                         en: `Skip next (${date})`,
                         gu: `આગલી વાર છોડો (${date})`,
-                        kn: `ಮುಂದಿನ ಬಾರಿ ಬಿಡಿ (${date})`,
-                        mr: `पुढच्या वेळी वगळा (${date})`,
-                        te: `తదుపరిసారి దాటవేయండి (${date})`,
+                        kn: `ಮುಂದಿನ ಬಾರಿ ಬಿಡಿ (${date})`, mr: `पुढच्या वेळी वगळा (${date})`, te: `తదుపరిసారి దాటవేయండి (${date})`,
                       });
                     })()}
               </Text>
@@ -957,19 +957,20 @@ export function AlarmEditorSheet({
                 hi: `${at} — ${until} बजेगा`,
                 en: `Rings ${until} — at ${at}`,
                 gu: `${at} — ${until} વાગશે`,
-                kn: `${at} — ${until} ಮೊಳಗುತ್ತದೆ`,
-                mr: `${at} — ${until} वाजेल`,
-                te: `${at} — ${until} మోగుతుంది`,
+                kn: `${at} — ${until} ಮೊಳಗುತ್ತದೆ`, mr: `${at} — ${until} वाजेल`, te: `${at} — ${until} మోగుతుంది`,
               });
             })()}
           </Text>
 
           <Pressable
             onPress={onConfirm}
+            disabled={!canConfirm}
+            accessibilityState={{ disabled: !canConfirm }}
             accessibilityRole="button"
             accessibilityLabel="Confirm alarm"
             style={({ pressed }) => [
               styles.editorPrimary,
+              !canConfirm && { opacity: 0.45 },
               {
                 backgroundColor: colors.saffron,
                 borderRadius: radii.md,
@@ -1187,20 +1188,18 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     includeFontPadding: false,
   },
-  mantraChipsRow: { gap: 8, paddingVertical: 2 },
+  mantraChipsRow: { flexDirection: 'row', flexWrap: 'wrap', alignSelf: 'stretch', gap: 8 },
   mantraChip: {
+    maxWidth: '100%',
+    minHeight: 44,
+    justifyContent: 'center',
     paddingHorizontal: 12,
     paddingVertical: 8,
     borderWidth: 1,
     minWidth: 100,
   },
   mantraChipText: { fontSize: 14, includeFontPadding: false },
-  mantraChipSub: {
-    fontSize: 10,
-    fontStyle: 'italic',
-    marginTop: 2,
-    includeFontPadding: false,
-  },
+  alarmSound: { fontSize: 14, textAlign: 'center' },
   editorPrimary: {
     marginTop: 6,
     paddingVertical: 13,
