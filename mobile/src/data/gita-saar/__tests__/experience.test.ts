@@ -5,6 +5,7 @@ import {
 } from '..';
 import { gitaSaarExperiences } from '../experience';
 import { gitaSaarStories } from '../stories';
+import { bhagavatamVerseTarget, getBhagavatamVerseReference } from '../../bhagavatam';
 import { getGitaChapter } from '../../gita';
 import { loadValmikiRamayanChapter, valmikiSargaStartIndex } from '../../valmiki-ramayan';
 import illustrationManifest from '../../readerIllustrationManifest.json';
@@ -66,7 +67,7 @@ test('every theme has its own published illustration and a source-grounded three
       if (!source.inAppRef) continue;
       if (source.inAppRef.kind === 'gita') {
         expect(getGitaChapter(source.inAppRef.chapter).verses[source.inAppRef.verse - 1]?.number).toBe(source.inAppRef.verse);
-      } else {
+      } else if (source.inAppRef.kind === 'valmiki-ramayan') {
         const { kanda, sarga } = source.inAppRef;
         const firstOfSarga = (await loadValmikiRamayanChapter(kanda)).verses.findIndex((verse) =>
           verse.reference.startsWith(`${kanda}.${sarga}.`)
@@ -75,6 +76,10 @@ test('every theme has its own published illustration and a source-grounded three
         // The reader opens the link from the generated table, without loading
         // the kāṇḍa; it must name the same verse the loaded kāṇḍa does.
         expect(valmikiSargaStartIndex(kanda, sarga)).toBe(firstOfSarga);
+      } else {
+        const target = bhagavatamVerseTarget(source.inAppRef.verseRef);
+        expect(target).toBeDefined();
+        expect(getBhagavatamVerseReference(target!.chapter, target!.initialIndex)).toBe(source.inAppRef.verseRef);
       }
     }
     const refs = theme.groups.flatMap((group) => group.verses.map((verse) => `${verse.ref.chapter}.${verse.ref.verse}`));
