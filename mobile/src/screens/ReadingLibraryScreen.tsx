@@ -58,7 +58,7 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
   const features = route.params?.features;
   const tabs = navigation.getParent<NavigationProp<TabParamList>>();
   const { lang } = useGitaLanguage();
-  const { colors, spacing } = useTheme();
+  const { colors, spacing, typography } = useTheme();
   const { hasNewInCategory, markSeen } = useNewContent();
   const { openEntry, resumeSheet } = useLibraryEntryNavigation(navigation);
   const { width, fontScale } = useWindowDimensions();
@@ -215,11 +215,17 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
       ...bhog,
       ...giving,
     ].filter((r) => fold([r.hi, r.en, label(r.hi, r.en)].join(' ')).includes(term));
+  // Match the regular ListCard frame. Give the longer titles the same
+  // two-line budget as their neighbours and let text grow at accessibility sizes.
+  const bookTitle = lang === 'en' ? typography.listingTitleLatin : typography.listingTitle;
+  const bookRowMinHeight = Math.max(90, Math.ceil(bookTitle.lineHeight * fontScale * 2) + 46);
   const bookCard = (entry: LibraryEntry, onPress: () => void) => (
     <LibraryCard
       key={entry.id}
       testID={`library-granth-${entry.id}`}
       entry={entry}
+      showDetails={false}
+      style={{ minHeight: bookRowMinHeight }}
       onPress={entry.status === 'active' ? onPress : undefined}
     />
   );
@@ -299,7 +305,7 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
             />
           )}
           {rows ? (
-            <>
+            <View style={[styles.group, { gap: spacing.md }]}>
               {rows.map((r, i) => r.book ? bookCard(r.book, r.open) : (
                 <ListingCard
                   thumbnail={<CategoryIcon iconKey="granth" />}
@@ -319,7 +325,7 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
                   onPress={() => navigation.navigate('Search', { initialQuery: query.trim() })}
                 />
               )}
-            </>
+            </View>
           ) : (
             <>
               {features && group('सभी सुविधाएँ', 'All features', tools)}

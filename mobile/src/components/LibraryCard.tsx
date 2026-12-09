@@ -16,15 +16,17 @@ import { useReadCoverage } from '@/utils/readCoverageStore';
 import { useReadingProgress } from '@/contexts/ReadingProgressContext';
 import { useProgressReset } from '@/components/useProgressReset';
 import LibraryCardProgress from '@/components/LibraryCardProgress';
+import ReadProgressBar from '@/components/ReadProgressBar';
 
 type Props = {
   entry: LibraryEntry;
   onPress?: () => void;
   style?: StyleProp<ViewStyle>;
   testID?: string;
+  showDetails?: boolean;
 };
 
-export default function LibraryCard({ entry, onPress, style, testID }: Props) {
+export default function LibraryCard({ entry, onPress, style, testID, showDetails = true }: Props) {
   const { colors, radii } = useTheme();
   const { isNew } = useNewContent();
   const { lang } = useGitaLanguage();
@@ -105,9 +107,16 @@ export default function LibraryCard({ entry, onPress, style, testID }: Props) {
           : undefined}
         overlay={badge}
       >
-        <CardTitles primary={primary} secondary={secondary} meta={meta} />
-        {coverage ? (
+        <CardTitles
+          primary={primary}
+          secondary={showDetails ? secondary : undefined}
+          meta={showDetails ? meta : undefined}
+        />
+        {coverage && (showDetails || reset.undo) ? (
           <LibraryCardProgress coverage={coverage} pin={getProgress(entry.id)} onUndo={reset.undo} />
+        ) : null}
+        {!showDetails && !reset.undo && readCount > 0 && coverage ? (
+          <View style={styles.shelfProgress}><ReadProgressBar pct={coverage.pct} /></View>
         ) : null}
       </ListCard>
       {reset.dialog}
@@ -117,6 +126,7 @@ export default function LibraryCard({ entry, onPress, style, testID }: Props) {
 
 const styles = StyleSheet.create({
   inList: { marginBottom: 0 },
+  shelfProgress: { marginTop: 4 },
   badge: {
     paddingHorizontal: 10,
     paddingVertical: 3,

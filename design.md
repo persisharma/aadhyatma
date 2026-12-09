@@ -5127,7 +5127,11 @@ only the chrome (header, counter, chapter titles, buttons) follows the interface
 
 Home's Pustakalay tile opens `ReadingLibrary`, with search followed by the Granth shelf.
 The shelf renders the library's visible Granth entries in catalogue order using `LibraryCard`.
-The same book rows appear in Pustakalay search. A fresh book opens its reader or chapter index
+The same book rows appear in Pustakalay search. These rows use the regular ListCard
+frame and cover slots with one title in the active language. Each row reserves the height
+of two title lines for consistent spacing, with extra room when accessibility text needs it.
+Reading coverage uses the existing thin bar. The accessible row label includes the book
+description and the separate routine action remains available. A fresh book opens its reader or chapter index
 by source ID. A saved position beyond the first page opens the shared resume sheet, including
 the existing chapter navigation and reset actions. Back returns to the same shelf or search.
 The Vrat and festival katha doorway follows the books. The All Features route continues to

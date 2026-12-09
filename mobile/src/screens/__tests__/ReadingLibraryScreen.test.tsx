@@ -3,6 +3,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import TestRenderer, { act } from 'react-test-renderer';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import LibraryCard from '@/components/LibraryCard';
+import ListCard, { CardRoutineTail, CardTitles } from '@/components/ListCard';
 import ResumeReadingSheet from '@/components/ResumeReadingSheet';
 import TextField from '@/components/TextField';
 import { ReadingProgressProvider } from '@/contexts/ReadingProgressContext';
@@ -49,4 +50,18 @@ test('a Pustakalay Granth search result resumes the saved chapter and keeps the 
   act(() => tree.root.findByType(ResumeReadingSheet).props.onResume());
   expect(navigation.navigate).toHaveBeenCalledWith('KathaVachanReader', { chapter: 1, initialIndex: 1 });
   expect(tree.root.findByType(TextField).props.value).toBe('katha vachan');
+});
+
+test('the Granth shelf gives Śrīmad Bhāgavatam and its neighbours the same title-only row budget', async () => {
+  await mount();
+  const books = tree.root.findAllByType(LibraryCard);
+  const bhagavatam = books.find(card => card.props.entry.id === 'srimad-bhagavatam')!;
+  const gita = books.find(card => card.props.entry.id === 'bhagavad-gita')!;
+  expect(bhagavatam.props.style.minHeight).toBe(gita.props.style.minHeight);
+  const titles = bhagavatam.findByType(CardTitles).props;
+  expect(titles.primary.text).toBe('Śrīmad Bhāgavatam');
+  expect(titles.secondary).toBeUndefined();
+  expect(titles.meta).toBeUndefined();
+  expect(bhagavatam.findByType(ListCard).props.accessibilityLabel).toMatch(/Śrīmad Bhāgavatam.*selected readings/);
+  expect(bhagavatam.findByType(CardRoutineTail).props.sourceId).toBe('srimad-bhagavatam');
 });
