@@ -13,7 +13,7 @@ import { SAPTAH_ID, saptahDays, saptahTitle } from '@/data/bhagavat-saptah';
 import { useGitaLanguage } from '@/data/gita/language';
 import type { RootStackParamList } from '@/navigation/types';
 import { useTheme } from '@/theme/ThemeContext';
-import { contentByLang } from '@/utils/localize';
+import { contentByLang, pick } from '@/utils/localize';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'BhagavatSaptahDays'>;
 
@@ -31,8 +31,12 @@ export default function BhagavatSaptahDaysScreen({ navigation }: Props) {
       <ReaderHeader title={text(saptahTitle.hi, saptahTitle.en)} onBack={() => navigation.goBack()} variant="index" />
       <View style={{ paddingBottom: spacing.md }}><LanguageToggle /></View>
       <ScrollView contentContainerStyle={{ paddingHorizontal: spacing.readingGutter, paddingBottom: 40, gap: spacing.md }}>
-        <ListingScope>{text('वेदांश का मौलिक कथा-वाचन · सात दिन, छत्तीस प्रसंग और बीच-बीच में भागवत के मूल श्लोक।',
-          'An original Vedansh narration in seven sittings, with 36 stories and verses from the Bhāgavatam.')}</ListingScope>
+        <ListingScope>{pick(lang, {
+          hi: 'वेदांश का मौलिक कथा-वाचन · सात दिन, छत्तीस प्रसंग और बीच-बीच में भागवत के मूल श्लोक।',
+          en: 'An original Vedansh narration in seven sittings, with 36 stories and verses from the Bhāgavatam.',
+          gu: 'વેદાંશનું કથાવાચન · સાત દિવસમાં ૩૬ પ્રસંગ અને ભાગવતના મૂળ શ્લોકો.',
+          kn: 'ವೇದಾಂಶದ ಕಥಾವಾಚನ · ಏಳು ದಿನಗಳಲ್ಲಿ ೩೬ ಕಥೆಗಳು ಮತ್ತು ಭಾಗವತದ ಮೂಲ ಶ್ಲೋಕಗಳು.',
+        })}</ListingScope>
         {last && resumeDay != null && saptahDays[resumeDay - 1] && (
           <ListCard testID="saptah-resume"
             style={styles.shortcut}
