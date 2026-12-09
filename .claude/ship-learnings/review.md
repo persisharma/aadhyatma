@@ -71,3 +71,10 @@ Learnings are auto-captured after each /ship run. Read before starting the phase
 **Category:** dead-code
 **Example:** Making the tour opt-in deleted the only reader of `tourCompletedVersion` and `isFreshInstall` in TourContext (the auto-arm `phase==='tour' && tourCompletedVersion===null && isFreshInstall`). The state + 5 setter calls remained, flipping to react-hooks/exhaustive-deps "unnecessary dependency" warnings, and `isFreshInstall`'s doc-comment still claimed "A fresh install gets the full tour" — now false. Removed both state vars, all their setters, and the stale comment; whatsNewSeenVersion (still read) stayed.
 **Resolution pattern:** After deleting a conditional that read state X, grep every `X`/`setX` reference. If the VALUE is now read nowhere (dep arrays don't count), delete the state and its setters, not just the branch — and re-read any comment attached to X, which likely now describes removed behavior.
+
+### A resume/open-saved-content action must honor saved reading progress, not open verse 0
+
+**Seen:** 1x — 2026-12-09
+**Category:** correctness
+**Example:** JapmalaBanner chevron resumed a hymn via navigateToEntryStart (initialIndex:0), which the reader then auto-saved, overwriting the user's saved verse. Codex caught it.
+**Resolution pattern:** Reuse the listing-card resume path: `const p = getProgress(id); p ? navigateToProgress(nav, p) : navigateToEntryStart(nav, entry)`.

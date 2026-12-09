@@ -141,4 +141,26 @@ Learnings are auto-captured after each /ship run. Read before starting the phase
 **Seen:** 1x — 2026-12-09
 **Category:** config
 **Example:** PR-B (opt-in tour + reason copy) verified on iPhone 17 Pro. The installed .app is a DEBUG build (Vedansh.debug.dylib, no embedded main.jsbundle) so the bundle-swap trick doesn't apply — it loads JS from Metro. Recipe: start Metro in the worktree (`expo start`, NODE_OPTIONS max-old-space-size=12288), `rm -rf` the app's RCTAsyncLocalStorage_V1 dir to force a fresh install, then `simctl launch ... -RCT_jsLocation 127.0.0.1:8081`. The reminder/city steps auto-request OS permission which backgrounds the app to the iOS home screen; just `simctl launch` again — setup resumes at the saved step. Verified fresh→setup(not tour), reminderWhy on-device, setup→Home(no tour), Settings→Show App Tour→"1/7".
-**Resolution pattern:** Check for `*.debug.dylib` / absence of main.jsbundle before choosing swap vs Metro. For multi-step permission flows, expect backgrounding between steps and re-launch to resume rather than driving the whole flow in one Maestro pass.
+**Resolution pattern:** Check for `*.debug.dylib` / absence of main.jsbundle before choosing swap vs Metro. For multi-step permission flows, expect backgrounding between steps and re-launch to resume rather than driving the whole flow in one Maestro pass. (Corollary: if the installed app instead has an embedded `main.jsbundle`, it's a Release build that ignores Metro — see the bundle-swap entry below.)
+
+### A fresh Conductor worktree has no node_modules — run `npm ci` before any jest/tsx run
+
+**Seen:** 1x — 2026-12-09
+**Category:** config
+**Example:** `npx jest` failed "Preset react-native not found" until `npm ci` (~517M) was run in mobile/.
+**Resolution pattern:** Check `[ -d mobile/node_modules ]`; if absent, `npm ci` first. Disk had headroom (113Gi).
+
+### The pre-installed sim app is a RELEASE build — it ignores Metro; verify current JS by swapping a fresh export:embed bundle into the installed .app
+
+**Seen:** 1x — 2026-12-09
+**Category:** config
+**Example:** Maestro flows failed at `scrollUntilVisible id: home-japa-choose` and the banner looked absent. Root cause: the installed `com.prashantsharma.vedansh` on the sims is a **Release** build with an embedded `main.jsbundle` (so `RCT_jsLocation`/Metro is ignored), and that embedded bundle was ancient — `grep -c home-japa-choose main.jsbundle` = 0. So every run tested old JS, not the change, and the Metro/origin-main A/B was meaningless (both hit the same embedded bundle). Rebuilding a Debug dev-client (`expo run:ios`) fails in this shell.
+**Resolution pattern:** Verify current JS WITHOUT a native rebuild: `npx expo export:embed --platform ios --dev false --entry-file index.ts --bundle-output /tmp/b.jsbundle --assets-dest /tmp/a`, then `cp` it over `$(xcrun simctl get_app_container <UDID> <bundleid>)/main.jsbundle` (and `cp -R /tmp/a/assets <app>/`), relaunch (no Metro), run Maestro. First check the installed app's embedded bundle: `grep -c -a <uniqueToken> <app>/main.jsbundle`. Back up and restore the original bundle afterward.
+
+### The JapamCounter screen disables the iOS edge-swipe — Maestro `- back` is a no-op there; tap the header Back a11y label instead
+
+**Seen:** 1x — 2026-12-09
+**Category:** test-flake
+**Example:** In `japam-banner-resume`, `- back` from the counter left it on the counter (swipe gesture consumed), so the "Back → listing" assert failed even though the nav is correct. The listing (CategoryList) also swallowed the swipe.
+**Resolution pattern:** Tap the header Back button by its a11y label (`tapOn: { text: "वापस" }` — an accessibility label Maestro reads from the tree, unlike rendered Devanagari). For multi-screen checks, re-`runFlow: _launch.yaml` between sub-tests rather than chaining swipe-backs.
+
