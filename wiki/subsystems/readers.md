@@ -409,7 +409,7 @@ resumable step after the containing chapter loads.
 
 `ReadingLibraryScreen` renders visible Granths from `texts.ts` directly on the landing page
 and in its search results. The shelf reuses the `CategoryCard` launcher grid and the
-existing cover artwork. Search uses the regular `LibraryCard` frame with one visible
+existing cover artwork, filling each square tile. Search uses the regular `LibraryCard` frame with one visible
 title and a compact progress bar. `useLibraryEntryNavigation` shares the existing entry dispatch
 and saved-position sheet with `CategoryListScreen`. The stable source IDs keep routine,
 coverage and resume records attached to the same texts.

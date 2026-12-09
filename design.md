@@ -5128,7 +5128,9 @@ only the chrome (header, counter, chapter titles, buttons) follows the interface
 Home's Pustakalay tile opens `ReadingLibrary`, with search followed by the Granth shelf.
 The shelf renders the library's visible Granth entries in catalogue order using the existing
 CategoryCard launcher grid. It uses three columns at default text sizes and two when system
-text is enlarged, with one cover and up to two lines of title per tile. Granth search results
+text is enlarged. Each square tile is filled edge to edge with its existing cover, with
+up to two lines of title below. The first nine occupy the initial three rows at standard
+text sizes, and the remaining books continue below. Granth search results
 keep the regular LibraryCard frame, compact progress and separate routine action. Both
 surfaces open a fresh book by source ID and use the shared resume sheet when the user has
 a saved reading position beyond the first page. Back returns to the same shelf or search.

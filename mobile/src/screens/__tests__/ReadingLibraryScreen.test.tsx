@@ -5,6 +5,7 @@ import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import LibraryCard from '@/components/LibraryCard';
 import LibraryThumbnail from '@/components/LibraryThumbnail';
 import { library } from '@/data/texts';
+import { radii } from '@/theme/spacing';
 import ResumeReadingSheet from '@/components/ResumeReadingSheet';
 import TextField from '@/components/TextField';
 import { ReadingProgressProvider } from '@/contexts/ReadingProgressContext';
@@ -66,6 +67,13 @@ test('every visible Granth uses the existing category launcher with a cover and 
   expect(books.map(card => card.props.testID)).toEqual(entries.map(entry => `library-granth-${entry.id}`));
   const bhagavatam = books.find(card => card.props.testID === 'library-granth-srimad-bhagavatam')!;
   expect(bhagavatam.props.accessibilityLabel).toBe('Śrīmad Bhāgavatam. Tap to open.');
-  expect(bhagavatam.findByType(LibraryThumbnail).props.source).toBeDefined();
+  expect(bhagavatam.findByType(LibraryThumbnail).props).toEqual({
+    source: expect.anything(),
+    borderRadius: radii.lg - 1,
+  });
+  const launcher = tree.root.findAll(node =>
+    node.props.testID === 'library-granth-srimad-bhagavatam' && node.props.variant === 'launcher',
+  )[0];
+  expect(launcher.props.launcherHeight).toBe(launcher.parent?.props.style.width);
   expect(tree.root.findAllByType(LibraryCard)).toHaveLength(0);
 });

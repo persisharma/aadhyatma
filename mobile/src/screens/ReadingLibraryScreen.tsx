@@ -237,9 +237,7 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
       hi: entry.nameHi,
       en: entry.nameEn,
       icon: artwork ? (
-        <View style={styles.granthArtwork}>
-          <LibraryThumbnail source={artwork} borderRadius={radii.md} />
-        </View>
+        <LibraryThumbnail source={artwork} borderRadius={radii.lg - 1} />
       ) : 'granth',
       open: () => openEntry(entry),
       testID: `library-granth-${entry.id}`,
@@ -251,7 +249,7 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
     hi: string,
     en: string,
     items: Shelf[],
-    { covers = false, launcherHeight }: { covers?: boolean; launcherHeight?: number } = {},
+    { covers = false, squareTiles = false }: { covers?: boolean; squareTiles?: boolean } = {},
   ) => {
     const columns = covers || fontScale > 1.2 ? 2 : 3;
     const w = Math.floor((width - 2 * spacing.lg - (columns - 1) * 10) / columns);
@@ -273,7 +271,7 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
                 nameHi={item.hi}
                 nameEn={item.en}
                 launcherLabelLines={2}
-                launcherHeight={launcherHeight}
+                launcherHeight={squareTiles ? w : undefined}
                 hasNew={item.hasNew ?? (!!item.category && hasNewInCategory(item.category))}
                 onPress={item.open}
                 icon={
@@ -356,7 +354,7 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
               {features && group('सभी सुविधाएँ', 'All features', tools)}
               {features ? group('ग्रन्थ और कथा', 'Books and kathas', [books, kathas], { covers: true }) : (
                 <>
-                  {group('ग्रन्थ', 'Sacred Books', granths.map(granthTile), { launcherHeight: 62 })}
+                  {group('ग्रन्थ', 'Sacred Books', granths.map(granthTile), { squareTiles: true })}
                   <View style={styles.group}>
                     <ListingCard
                       testID="library-vrat-kathas"
@@ -390,6 +388,5 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
 const styles = StyleSheet.create({
   root: { flex: 1 },
   group: { marginTop: 20, gap: 10 },
-  granthArtwork: { width: 56, height: 56 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
 });
