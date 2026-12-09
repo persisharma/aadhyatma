@@ -130,6 +130,9 @@ export function VratFollowProvider({ children }: { children: React.ReactNode }) 
   const [lastReminderPreference, setLastReminderPreference] = useState<VratReminderPref | null>(null);
   const [reminderDefault, setReminderDefaultState] = useState<VratReminderPref>(DEFAULT_REMINDER);
   const [isLoading, setIsLoading] = useState(true);
+  // True only after all three reads resolve (null/empty counts). A read REJECTION
+  // keeps it false so later writes never overwrite stored data with empty defaults.
+  const hasLoaded = useRef(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -140,6 +143,7 @@ export function VratFollowProvider({ children }: { children: React.ReactNode }) 
           AsyncStorage.getItem(REMINDER_DEFAULT_KEY),
           AsyncStorage.getItem(REMINDER_LAST_KEY),
         ]);
+        hasLoaded.current = true;
         let legacyPreference: VratReminderPref | null = null;
         if (!cancelled && rawFollows) {
           try {
@@ -183,12 +187,14 @@ export function VratFollowProvider({ children }: { children: React.ReactNode }) 
   }, []);
 
   const persist = useCallback((next: VratFollow[]) => {
+    if (!hasLoaded.current) return; // read failed — do not clobber stored follows
     followsRef.current = next;
     setFollows(next);
     AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(next)).catch(() => undefined);
   }, []);
 
   const rememberPreference = useCallback((pref: VratReminderPref) => {
+    if (!hasLoaded.current) return; // read failed — do not clobber stored preference
     setLastReminderPreference(pref);
     AsyncStorage.setItem(REMINDER_LAST_KEY, JSON.stringify(pref)).catch(() => undefined);
   }, []);
@@ -220,6 +226,7 @@ export function VratFollowProvider({ children }: { children: React.ReactNode }) 
   );
 
   const setReminderDefault = useCallback((pref: VratReminderPref) => {
+    if (!hasLoaded.current) return; // read failed — do not clobber stored default
     setReminderDefaultState(pref);
     setHasSavedReminderDefault(true);
     AsyncStorage.setItem(REMINDER_DEFAULT_KEY, JSON.stringify(pref)).catch(() => undefined);

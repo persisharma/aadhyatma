@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { OccasionId } from '@/panchang/eventMuhurat';
 import { DEFAULT_REMINDER, type VratReminderPref } from '@/contexts/VratFollowContext';
@@ -168,12 +168,16 @@ export function normalizeFollows(
 export function MuhuratFollowProvider({ children }: { children: React.ReactNode }) {
   const [follows, setFollows] = useState<MuhuratFollow[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  // True only after a successful read (null/empty counts). A read REJECTION keeps
+  // it false so a later write never overwrites stored follows with empty.
+  const hasLoaded = useRef(false);
 
   useEffect(() => {
     let cancelled = false;
     (async () => {
       try {
         const raw = await AsyncStorage.getItem(STORAGE_KEY);
+        hasLoaded.current = true;
         if (!cancelled && raw) {
           try {
             const { items, changed } = normalizeFollows(JSON.parse(raw), followDateKey(new Date()));
@@ -197,6 +201,7 @@ export function MuhuratFollowProvider({ children }: { children: React.ReactNode 
   }, []);
 
   const persist = useCallback((next: MuhuratFollow[]) => {
+    if (!hasLoaded.current) return; // read failed — do not clobber stored follows
     setFollows(next);
     AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(next)).catch(() => undefined);
   }, []);
