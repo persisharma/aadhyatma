@@ -4,11 +4,11 @@ import { FlatList } from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { GitaLanguageProvider } from '@/data/gita/language';
-import { saptahDays, storiesForDay, selectedVerseTarget, SAPTAH_ID } from '@/data/bhagavat-saptah';
+import { saptahDays, storiesForDay, saptahRelatedVerse, SAPTAH_ID } from '@/data/bhagavat-saptah';
 import { BookmarksProvider, useBookmarks } from '@/contexts/BookmarksContext';
 import { ReadingProgressProvider, useReadingProgress } from '@/contexts/ReadingProgressContext';
 import { buildBookmarkTarget, buildProgressTarget } from '@/navigation/entryRoutes';
-import { getBhagavatamVerseReference } from '@/data/bhagavatam';
+import { bhagavatamVerseTarget, getBhagavatamVerseReference } from '@/data/bhagavatam';
 import { buildVerseScript } from '@/readAloud/verseScript';
 import { toReadableVerse } from '@/readAloud/verseAdapter';
 import BookmarkButton from '@/components/BookmarkButton';
@@ -39,13 +39,19 @@ test('all seven sittings retain their prose, inline recitations and canonical ta
     }
   }
   const links = quotes.flatMap(q => {
-    const target = selectedVerseTarget(q.ref);
+    const target = bhagavatamVerseTarget(q.ref);
     if (!target) return [];
     expect(getBhagavatamVerseReference(target.chapter, target.initialIndex)).toBe(q.ref);
     return [q.ref];
   });
   expect(links.sort()).toEqual(['10.25.19', '10.9.18', '4.8.54', '8.3.32']);
-  expect(selectedVerseTarget('10.9.17')).toBeUndefined();
+  expect(bhagavatamVerseTarget('10.9.17')).toBeUndefined();
+  const related = stories.flatMap(story => saptahRelatedVerse[story.id] ?? []);
+  expect(related).toHaveLength(6);
+  for (const ref of related) {
+    const target = bhagavatamVerseTarget(ref)!;
+    expect(getBhagavatamVerseReference(target.chapter, target.initialIndex)).toBe(ref);
+  }
 });
 
 test('a saved prasang reopens at the same day and page through either return path', async () => {

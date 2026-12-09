@@ -131,10 +131,12 @@ export function GitaSaarStoryDetails({
   themeId,
   onOpenGitaRef,
   onOpenRamayanRef,
+  onOpenBhagavatamRef,
 }: {
   themeId: string;
   onOpenGitaRef?: (chapter: number, verse: number) => void;
   onOpenRamayanRef?: (kanda: number, sarga: number) => void;
+  onOpenBhagavatamRef?: (verseRef: string) => void;
 }) {
   const story = gitaSaarStories[themeId];
   const { colors, lang, copy, body, heading, label } = useStoryStyle();
@@ -276,30 +278,24 @@ export function GitaSaarStoryDetails({
       </ProseParagraph>
       }
       {story.sources.filter(source => source.inAppRef).map((source) => {
-        const passage = contentByLang(lang, source.passageHi ?? source.passage, source.passage);
         const ref = source.inAppRef;
-        const citation = `${copy(source.title)} · ${passage}`;
         if (!ref) return null;
-        const canOpen =
-          ref.kind === 'gita' ? Boolean(onOpenGitaRef) : Boolean(onOpenRamayanRef);
+        const passage = ref.kind === 'bhagavatam' ? ref.verseRef
+          : contentByLang(lang, source.passageHi ?? source.passage, source.passage);
+        const citation = `${copy(source.title)} · ${passage}`;
+        const [key, open] = ref.kind === 'gita'
+          ? [`gita-${ref.chapter}.${ref.verse}`, onOpenGitaRef && (() => onOpenGitaRef(ref.chapter, ref.verse))]
+          : ref.kind === 'valmiki-ramayan'
+            ? [`valmiki-${ref.kanda}.${ref.sarga}`, onOpenRamayanRef && (() => onOpenRamayanRef(ref.kanda, ref.sarga))]
+            : [`bhagavatam-${ref.verseRef}`, onOpenBhagavatamRef && (() => onOpenBhagavatamRef(ref.verseRef))];
         return (
           <Pressable
-            key={ref.kind === 'gita' ? `gita-${ref.chapter}.${ref.verse}` : `valmiki-${ref.kanda}.${ref.sarga}`}
-            testID={
-              ref.kind === 'gita'
-                ? `gita-saar-source-gita-${ref.chapter}.${ref.verse}`
-                : `gita-saar-source-valmiki-${ref.kanda}.${ref.sarga}`
-            }
+            key={key}
+            testID={`gita-saar-source-${key}`}
             accessibilityRole="button"
-            accessibilityLabel={`Read in Vedansh ${source.passage}`}
-            disabled={!canOpen}
-            onPress={() => {
-              if (ref.kind === 'gita') {
-                onOpenGitaRef?.(ref.chapter, ref.verse);
-              } else {
-                onOpenRamayanRef?.(ref.kanda, ref.sarga);
-              }
-            }}
+            accessibilityLabel={`Read in Vedansh ${passage}`}
+            disabled={!open}
+            onPress={open}
             style={[styles.source, { borderColor: colors.divider }]}
           >
             <AppIcon name="text" color={colors.saffronDeep} size={16} />

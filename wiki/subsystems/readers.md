@@ -389,7 +389,7 @@ Reader bookmark actions require a successful read of the complete local collecti
 
 ### Katha Vachan
 
-Granth → Katha Vachan opens the 93-story Hindi manuscript in 19 ordered chapters.
+Pustakalay → Katha Vachan opens the 93-story Hindi manuscript in 19 ordered chapters.
 The catalog loads the chapter manifest. Entering a chapter loads its two to six
 stories from bundled JSON. Each story is one horizontally paged, vertically
 scrollable unit. The counter opens its chapter's story titles. Progress,
@@ -397,13 +397,23 @@ bookmarks and search resolve the same one-based chapter and zero-based story
 index. Keep existing positions stable when extending the manuscript.
 
 Narration, the 22 original recitations, and the 93 passage references are readable
-offline. The optional source link opens the cited edition online. The manuscript
+offline. A linked verse opens from the citation directly under the quotation.
+Other related readings are named by passage. Back returns to the story.
+Editorial references stay private. The manuscript
 and its read-aloud voice use Hindi in every interface language. A silent start
 marks Hindi unavailable for this session. The visible reader can retry on return
 from voice settings. Continue Reading uses the global Katha number. Both ends
 of a chapter have the shared swipe card and a button when a neighbour exists.
 Global search indexes each story's title, narration and reference in its own
 resumable step after the containing chapter loads.
+
+### Bhagavat Katha Saptah
+
+Story citations resolve against the existing Bhāgavatam reader manifest. Four
+embedded quotations can open their exact verses, and six stories offer a
+selected related verse. Unavailable reader verses retain plain citations beside
+the complete quotation. Coverage and the Katha Vachan inventory live in
+[the content parity record](../../docs/content-parity/bhagavat-saptah.md).
 
 ## Pustakalay Granth shelf (9 December 2026)
 

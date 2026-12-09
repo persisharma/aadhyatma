@@ -15,9 +15,17 @@ appId: com.prashantsharma.vedansh
 - assertVisible: '2 / 3'
 - tapOn: Add bookmark
 - assertVisible: Remove bookmark
+- tapOn: { text: Maybe later, optional: true }
 - scrollUntilVisible:
-    element: { text: "स्रोत खोलें|Open source" }
+    element: { id: katha-reading-katha-02 }
     direction: DOWN
+- assertVisible: '— गीता 6\.35'
+- tapOn: { text: '— गीता 6\.35', retryTapIfNoChange: true }
+- extendedWaitUntil:
+    visible: { text: '(?s)Verse 6\.35\..*' }
+    timeout: 20000
+- tapOn: { text: Back to chapters, retryTapIfNoChange: true }
+- assertVisible: '2 / 3'
 - tapOn: "Back|वापस"
 - tapOn: { id: 'katha-chapter-1' }
 - assertVisible: '2 / 3'

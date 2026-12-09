@@ -49,6 +49,7 @@ type Props = {
   onOpenInGita?: () => void;
   onOpenGitaRef?: (chapter: number, verse: number) => void;
   onOpenRamayanRef?: (kanda: number, sarga: number) => void;
+  onOpenBhagavatamRef?: (verseRef: string) => void;
   isSaved?: boolean;
   initialReflection?: string;
   onSaveLearning?: (text: string) => Promise<void>;
@@ -67,6 +68,7 @@ export default function GitaSaarVersePage({
   onOpenInGita,
   onOpenGitaRef,
   onOpenRamayanRef,
+  onOpenBhagavatamRef,
   isSaved = false,
   initialReflection = '',
   onSaveLearning,
@@ -212,6 +214,7 @@ export default function GitaSaarVersePage({
             themeId={themeId}
             onOpenGitaRef={onOpenGitaRef}
             onOpenRamayanRef={onOpenRamayanRef}
+            onOpenBhagavatamRef={onOpenBhagavatamRef}
           />
         )}
         <Pressable

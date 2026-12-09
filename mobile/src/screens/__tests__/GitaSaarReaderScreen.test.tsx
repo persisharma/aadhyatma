@@ -197,6 +197,13 @@ test('Gita passages cited as story sources stay inside the app', () => {
   expect(navigate).toHaveBeenCalledWith('GitaReader', { chapter: 17, initialIndex: 19 });
 });
 
+test('Gajendra’s story opens the selected Bhāgavatam verse in Vedansh', () => {
+  const { tree, navigate } = render(0, 'en', 2);
+  const link = tree.root.findAll(node => node.props.testID === 'gita-saar-source-bhagavatam-8.3.32' && !!node.props.onPress)[0];
+  act(() => link.props.onPress());
+  expect(navigate).toHaveBeenCalledWith('BhagavatamReader', { chapter: 6, initialIndex: 2 });
+});
+
 test('Bhagiratha story sources open Bala Kanda 43 and 44 inside Vedansh', () => {
   const { tree, navigate } = render(0, 'en', 5);
   for (const [sarga, initialIndex] of [[43, 1277], [44, 1318]]) {
