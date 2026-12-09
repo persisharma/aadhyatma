@@ -3,6 +3,7 @@ import TestRenderer, { act } from 'react-test-renderer';
 import { Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import OnboardingSetupSheet from '../OnboardingSetupSheet';
+import { quietCopy } from '../quietCompanionCopy';
 import { nudgeSnapshot, updateNudge } from '../widgetNudgeStore';
 const mockPin = jest.fn().mockResolvedValue(true),
   mockSupported = jest.fn().mockResolvedValue(true);
@@ -233,3 +234,18 @@ test('resumed reminder step sends edited time on explicit enable and permits ski
   await act(async () => sheet().props.onSecondary());
   expect(mockComplete).toHaveBeenCalledTimes(1);
 });
+
+test.each(['hi', 'en', 'gu', 'kn'] as const)(
+  'reminder step primes the notification ask with the bring-back reason in %s (PR-B)',
+  async (lang) => {
+    // PR-B: the notification ask is primed with an in-context "why" before the OS
+    // prompt, in all four languages. (The city ask is already primed by cityNote.)
+    Platform.OS = 'android';
+    mockLang = lang;
+    await AsyncStorage.setItem('@vedansh/setup-step-v1', '3');
+    await mount();
+    expect(sheet().props.step).toBe(3);
+    const rendered = JSON.stringify(tree.toJSON());
+    expect(rendered).toContain(quietCopy(lang, 'reminderWhy'));
+  },
+);
