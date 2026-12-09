@@ -64,3 +64,10 @@ Learnings are auto-captured after each /ship run. Read before starting the phase
 **Category:** correctness
 **Example:** reading-complete wiring passed `chapter.stories.length` to KathaVachan's useReadingComplete, but the reader uses `chapter.verseCount` as its page total everywhere (ReaderPageCounter, ReadingProgressBar, the onScroll `index < chapter.verseCount` guard, the `storyIndex === chapter.verseCount - 1` last-page check). They happen to be equal today, but the hook must key off the same total the reader's own navigation does. Fixed to chapter.verseCount.
 **Resolution pattern:** When wiring a shared hook into a family of screens, for each screen read what variable the screen itself treats as "total pages" (the counter/progress/last-page guard) and pass exactly that — don't substitute a different-but-equal expression.
+
+### Removing a state-machine branch leaves write-only state + lying comments behind
+
+**Seen:** 1x — 2026-12-09
+**Category:** dead-code
+**Example:** Making the tour opt-in deleted the only reader of `tourCompletedVersion` and `isFreshInstall` in TourContext (the auto-arm `phase==='tour' && tourCompletedVersion===null && isFreshInstall`). The state + 5 setter calls remained, flipping to react-hooks/exhaustive-deps "unnecessary dependency" warnings, and `isFreshInstall`'s doc-comment still claimed "A fresh install gets the full tour" — now false. Removed both state vars, all their setters, and the stale comment; whatsNewSeenVersion (still read) stayed.
+**Resolution pattern:** After deleting a conditional that read state X, grep every `X`/`setX` reference. If the VALUE is now read nowhere (dep arrays don't count), delete the state and its setters, not just the branch — and re-read any comment attached to X, which likely now describes removed behavior.

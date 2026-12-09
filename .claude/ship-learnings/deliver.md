@@ -16,3 +16,10 @@ Learnings are auto-captured after each /ship run. Read before starting the phase
 **Example:** Shipped the NEW-chip on `sanskar-kids-habits-prd`, whose Sanskar work was already squash-merged to main as #83. `git diff origin/main HEAD` was EMPTY (the branch tree already matches main), yet `git diff origin/main...HEAD` (what a GitHub PR shows = merge-base diff) listed 43 already-merged Sanskar files. A PR from this branch would redundantly display the whole Sanskar diff alongside the new feature.
 **Resolution pattern:** Before creating a PR, compare `git diff origin/main HEAD --stat` (tip-to-tip) with `git diff origin/main...HEAD --stat` (merge-base). If they differ, the branch has squash-merged history → branch fresh off `origin/main` and cherry-pick the feature commit (or rebase onto origin/main) so the PR shows only the new diff. Confirm branch strategy with the user before pushing — it's outward-facing.
 
+
+### JS-only onboarding change ships as an OTA-safe commit — no version bump, no native build
+
+**Seen:** 1x — 2026-12-09
+**Category:** config
+**Example:** PR-B touched only TS/copy/tests/docs — no native modules. Committed without bumping app.json/APP_TOUR_VERSION (the version-sync test stays green) and without an EAS build (sim-only verification, per the EAS-quota memory). The PR description states "JS-only, OTA-compatible" so the reviewer knows it can ship over OTA on 1.5.8.
+**Resolution pattern:** For a JS-only change, say so explicitly in the commit/PR and leave versions untouched; reserve version bumps + builds for native changes.
