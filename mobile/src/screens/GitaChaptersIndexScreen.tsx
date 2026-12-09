@@ -32,8 +32,9 @@ export default function GitaChaptersIndexScreen({ navigation }: Props) {
   return <GitaStyleChapters onBack={() => navigation.goBack()} onOpenChapter={params => navigation.navigate('GitaReader', params)} />;
 }
 
-export function GitaStyleChapters({ isBhagavatam = false, onBack, onOpenChapter }: {
+export function GitaStyleChapters({ isBhagavatam = false, beforeChapters, onBack, onOpenChapter }: {
   isBhagavatam?: boolean;
+  beforeChapters?: React.ReactNode;
   onBack: () => void;
   onOpenChapter: (params: GitaReaderParams) => void;
 }) {
@@ -86,6 +87,7 @@ export function GitaStyleChapters({ isBhagavatam = false, onBack, onOpenChapter 
           ]}
           showsVerticalScrollIndicator={false}
         >
+          {beforeChapters}
           {isBhagavatam && <Text style={[typography.catalogBody, { textAlign: 'center', color: colors.inkMuted, fontFamily: cardFontByLang(lang) }]}>
             {contentByLang(lang, 'चयनित पाठ', 'Selected readings')}
           </Text>}

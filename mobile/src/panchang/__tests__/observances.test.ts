@@ -314,12 +314,14 @@ test('source-backed Sankashti content uses monthly katha episodes', () => {
   assert.ok(item, 'Sankashti Chaturthi katha content should exist');
   assert.ok(item.sourceUrls && item.sourceUrls.length >= 6, 'Sankashti should keep collection and monthly source URLs');
   assert.ok(
-    item.sourceUrls.every((url) => url.startsWith('https://www.drikpanchang.com/vrat-katha/sankashti/')),
-    'Sankashti source URLs should point to verified Sankashti source pages'
+    item.sourceUrls.includes('https://sanskritdocuments.org/doc_purana/mudgalapurANam4.html') &&
+      item.sourceUrls.filter(url => url.startsWith('https://www.drikpanchang.com/vrat-katha/sankashti/')).length === 12,
+    'Sankashti should cite the twelve household accounts and the intercalary Mudgala account'
   );
   assert.deepEqual(
     item.sections.map((section) => section.id),
-    ['monthly-cycle', 'bhalachandra', 'vikata', 'ganadhipa', 'lambodara', 'heramba'],
+    ['monthly-cycle', 'bhalachandra', 'vikata', 'ganadhipa', 'lambodara', 'heramba', 'ekadanta', 'krishnapingala',
+      'gajanana', 'vighnaraja', 'vakratunda', 'akhuratha', 'dwijapriya', 'vibhuvana'],
     'Sankashti should be structured as a monthly katha sangrah'
   );
 

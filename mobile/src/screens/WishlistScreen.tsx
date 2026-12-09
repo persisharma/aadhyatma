@@ -19,7 +19,8 @@ import { aartiCollection, aartiIndexById } from '@/data/aarti';
 import { findJapamMantra } from '@/data/japam';
 import { canonicalSourceId } from '@/data/sourceIdMigration';
 import { titleFontByLang } from '@/utils/langType';
-import { buildBookmarkTarget } from '@/navigation/entryRoutes';
+import { formatVishnuLocation } from '@/data/vishnu-sahasranama';
+import { buildBookmarkTarget, chapterFromBookmark } from '@/navigation/entryRoutes';
 import type { MoreStackParamList } from '@/navigation/types';
 
 type Props = NativeStackScreenProps<MoreStackParamList, 'Wishlist'>;
@@ -30,6 +31,8 @@ let rememberedSource: string | null = null;
 
 function getSourceLabel(bm: BookmarkRef, lang: Lang): string {
   const sourceId = canonicalSourceId(bm.sourceId);
+
+  if (sourceId === 'bhagavat-saptah') return contentByLang(lang, 'भागवत कथा सप्ताह', 'Bhagavat Katha Saptah');
 
   // Library entries (chalisas, granths, stotrams)
   const entry = library.find((e) => e.id === sourceId);
@@ -50,6 +53,13 @@ function getSourceLabel(bm: BookmarkRef, lang: Lang): string {
 }
 
 function getVerseLabel(bm: BookmarkRef, lang: Lang): string {
+  if (bm.sourceId === 'bhagavat-saptah') {
+    return contentByLang(lang, `दिन ${bm.chapter} · प्रसंग ${bm.verseIndex + 1}`, `Day ${bm.chapter} · Story ${bm.verseIndex + 1}`);
+  }
+  if (bm.sourceId === 'vishnu-sahasranama') {
+    const label = formatVishnuLocation(chapterFromBookmark(bm), bm.verseIndex);
+    return contentByLang(lang, label.hi, label.en);
+  }
   const parts = bm.id.split(':');
   if (bm.sourceId === BHAGAVATAM_ID) {
     const reference = getBhagavatamVerseReference(bm.chapter ?? Number(parts[1]), bm.verseIndex);

@@ -72,6 +72,7 @@ import { computeTithiAndMonthSteps, locationKey } from '@/panchang/engine';
 import { runInBackground } from '@/panchang/backgroundWork';
 import { useMinuteTick } from '@/utils/useMinuteTick';
 import { observanceDayNote, type ObservanceDaySolve } from '@/panchang/observanceDayNote';
+import { occurrenceKathaId, supplementaryKatha } from '@/panchang/occurrenceKatha';
 import { sankashtiOccurrenceName } from '@/panchang/sankashtiNames';
 import { getCategoryCounts, getKathaCount, getLensAdditions, getNextOccurrence, type BrowseCategory } from '@/panchang/vratCatalog';
 import { VIDHI_ENTRIES, getVidhiById } from '@/data/vidhi';
@@ -205,7 +206,7 @@ export default function PanchangScreen({ route }: Props) {
   const [catalogQuery, setCatalogQuery] = useState('');
   const calendarSwipeStart = useRef<{ x: number; y: number } | null>(null);
   const [calendarSystem, setCalendarSystem] = usePanchangCalendarSystem();
-  const { location } = usePanchangLocation();
+  const { location, isLoading: locationPending } = usePanchangLocation();
   const [locationPickerVisible, setLocationPickerVisible] = useState(false);
   const {
     profile: kundaliProfile,
@@ -218,6 +219,11 @@ export default function PanchangScreen({ route }: Props) {
     selectPerson: selectKundaliPerson,
   } = useKundali();
   const { panchang: p, observances } = usePanchangForSelection(selectedDate, calendarSystem);
+  const extraReading = useMemo(() => {
+    if (!p || locationPending) return null;
+    const purnima = observances.some(row => row.rule.id === 'purnima-vrat');
+    return supplementaryKatha(selectedDate, calendarSystem, location, p.tithi.index, purnima);
+  }, [p, selectedDate, calendarSystem, location, locationPending, observances]);
   const nextDate = useMemo(() => addDays(selectedDate, 1), [selectedDate]);
   const nextObservances = useObservancesForDate(nextDate, calendarSystem);
   // Before sunrise the Hindu day is still yesterday's, so a festival kept last
@@ -818,6 +824,16 @@ export default function PanchangScreen({ route }: Props) {
           )}
 
           <OccasionSection presentation="summary" onOpenVrat={openVratOccasions} items={occasion.items} date={selectedDate} place={location.labelHi} placeEn={location.labelEn} error={occasion.error} onRetry={occasion.retry} />
+
+          {extraReading && (
+            <Pressable accessibilityRole="button" testID="supplementary-katha" onPress={() => openKatha(extraReading.id)}
+              style={{ paddingVertical: 12, flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+              <AppIcon name="book" size={18} color={colors.saffronDeep} />
+              <Text style={{ flexShrink: 1, color: colors.saffronDeep, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily) }}>
+                {contentByLang(lang, extraReading.titleHi, extraReading.titleEn)}
+              </Text>
+            </Pressable>
+          )}
 
           {/* Daily Muhurat — Choghadiya / Rahu Kaal card (PRD-14). Promoted
               to lead the day panel, above the anga grid: "is now auspicious?" is
@@ -1648,7 +1664,9 @@ function ObservanceCard({ item, daySolve, lang, colors, typography, radii, eleva
   const linkedEntry = item.rule.linkSectionId
     ? library.find((entry) => entry.id === item.rule.linkSectionId)
     : null;
-  const katha = item.rule.kathaId ? getKathaContent(item.rule.kathaId) : null;
+  const { location, isLoading } = usePanchangLocation();
+  const kathaId = occurrenceKathaId(item.rule, item.date, isLoading ? null : location);
+  const katha = kathaId ? getKathaContent(kathaId) : null;
   // PRD-19: the vidhi pill renders only when the rule's vidhiId resolves to a
   // published vidhi — the identical hook mechanism as kathaId.
   const vidhi = item.rule.vidhiId ? getVidhiById(item.rule.vidhiId) : null;
@@ -1664,11 +1682,11 @@ function ObservanceCard({ item, daySolve, lang, colors, typography, radii, eleva
   const sankashtiName = React.useMemo(() => {
     if (item.rule.id !== 'sankashti-chaturthi-vrat') return null;
     try {
-      return sankashtiOccurrenceName(item.date);
+      return sankashtiOccurrenceName(item.date, location);
     } catch {
       return null;
     }
-  }, [item.rule.id, item.date]);
+  }, [item.rule.id, item.date, location]);
   const titleHi = sankashtiName
     ? `${sankashtiName.nameHi}${sankashtiName.isAngarki ? ' (अंगारकी)' : ''} व्रत`
     : item.rule.nameHi;
@@ -1695,15 +1713,15 @@ function ObservanceCard({ item, daySolve, lang, colors, typography, radii, eleva
             </Text>
           </Pressable>
         )}
-        {katha && item.rule.kathaId && (
+        {katha && kathaId && (
           <Pressable
-            onPress={() => onOpenKatha(item.rule.kathaId as string)}
+            onPress={() => onOpenKatha(kathaId)}
             accessibilityRole="button"
             accessibilityLabel={`Read katha ${katha.titleEn}`}
             style={({ pressed }) => [styles.kathaButton, { backgroundColor: colors.goldTint, borderRadius: radii.pill }, pressed && { opacity: 0.7 }]}
           >
             <Text style={{ fontFamily: fontFamilies.interSemiBold, fontSize: 12, color: colors.saffronDeep }}>
-              {contentByLang(lang, 'कथा पढ़ें', 'Read Katha')}
+              {item.rule.id === 'purnima-vrat' ? contentByLang(lang, 'वैकल्पिक कथा पढ़ें', 'Read optional katha') : contentByLang(lang, 'कथा पढ़ें', 'Read Katha')}
             </Text>
           </Pressable>
         )}

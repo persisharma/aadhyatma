@@ -1,3 +1,4 @@
+import { monthlyReadings } from './monthly';
 import type { KathaContentEntry } from '../types';
 import vaikunthaChaturdashi from './entries/vaikuntha-chaturdashi-katha';
 import e0 from './entries/ahoi-ashtami-vrat-katha';
@@ -182,5 +183,6 @@ export const KATHA_CONTENT: KathaContentEntry[] = [
   e87,
   e88,
   e89,
+  ...monthlyReadings,
   vaikunthaChaturdashi,
 ];

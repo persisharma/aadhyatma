@@ -27,7 +27,7 @@ export async function prepareOccasionTimings(date: Date, options: ScanOptions, l
   }
   function* solve(): Generator<void, OccasionTiming[], void> {
     const items: OccasionTiming[] = [];
-    for (const o of occurrences) { items.push(solveOccasion(o, [...days.keys()].map(k => store.get(k)!))); yield; }
+    for (const o of occurrences) { items.push(solveOccasion(o, [...days.keys()].map(k => store.get(k)!), options.location)); yield; }
     return ruleId ? items : timingsOnDay(items, date);
   }
   const result = await runInBackground(solve(), cancelled);

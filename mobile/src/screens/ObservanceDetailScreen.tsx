@@ -20,6 +20,7 @@ import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
 import { useGitaLanguage, type Lang } from '@/data/gita/language';
 import { usePanchangCalendarSystem } from '@/panchang/usePanchang';
+import { detailKathaId } from '@/panchang/occurrenceKatha';
 import { getKathaContent } from '@/panchang/kathaContent';
 import { getUpvasInfo } from '@/panchang/upvasContent';
 import { getBhogContent } from '@/panchang/bhogContent';
@@ -114,7 +115,9 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [rule, today, calendarSystem, route.params.dateMs, city, revision]
   );
-  const katha = rule?.kathaId ? getKathaContent(rule.kathaId) : null;
+  const kathaId = useMemo(() => rule && detailKathaId(rule, next?.date, route.params.dateMs, calendarSystem, city),
+    [rule, next, route.params.dateMs, calendarSystem, city]);
+  const katha = kathaId ? getKathaContent(kathaId) : null;
   const vidhi = rule ? getVidhiForFestival(rule.id) : null;
   // Verified fasting facts only — a draft entry resolves to null, so the
   // section stays absent with zero status logic here (PRD-09/P4 §8).
@@ -152,8 +155,8 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
   };
 
   const openKatha = () => {
-    if (rule?.kathaId) {
-      rootNav.navigate('HomeTab', { screen: 'VratKathaReader', params: { kathaId: rule.kathaId } });
+    if (kathaId) {
+      rootNav.navigate('HomeTab', { screen: 'VratKathaReader', params: { kathaId } });
     }
   };
 
@@ -268,7 +271,7 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
                 >
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                     <AppIcon name="book" size={18} color={colors.parchment} />
-                    <Text style={{ flexShrink: 1, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 13, lineHeight: 20, color: colors.parchment }}>{contentByLang(lang, 'कथा पढ़ें', 'Read Katha')}</Text>
+                    <Text style={{ flexShrink: 1, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 13, lineHeight: 20, color: colors.parchment }}>{rule.id === 'purnima-vrat' ? contentByLang(lang, 'वैकल्पिक कथा पढ़ें', 'Read optional katha') : contentByLang(lang, 'कथा पढ़ें', 'Read Katha')}</Text>
                   </View>
                 </Pressable>
               )}
@@ -341,7 +344,7 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
             {katha && (
               <View style={styles.block}>
                 <Text style={[styles.blockHeading, { color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily) }]}>
-                  {contentByLang(lang, 'कथा', 'Story')}
+                  {rule.id === 'purnima-vrat' ? contentByLang(lang, 'पूर्णिमा पर वैकल्पिक पाठ', 'Optional Purnima reading') : contentByLang(lang, 'कथा', 'Story')}
                 </Text>
                 <Pressable
                   onPress={openKatha}
