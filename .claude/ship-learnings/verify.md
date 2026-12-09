@@ -128,3 +128,24 @@ Learnings are auto-captured after each /ship run. Read before starting the phase
 **Example:** 5A for this Expo app = typecheck (tsc --noEmit, clean) + expo lint (0 errors; 577 pre-existing repo-wide warnings, none in the changed files). Confirmed changed-file cleanliness by grepping lint output for the changed paths.
 **Resolution pattern:** Treat 5A as types+lint green with zero NEW warnings in the diff; native behaviour is a separate phase.
 
+### A fresh Conductor worktree has no node_modules — run `npm ci` before any jest/tsx run
+
+**Seen:** 1x — 2026-12-09
+**Category:** config
+**Example:** `npx jest` failed "Preset react-native not found" until `npm ci` (~517M) was run in mobile/.
+**Resolution pattern:** Check `[ -d mobile/node_modules ]`; if absent, `npm ci` first. Disk had headroom (113Gi).
+
+### The pre-installed sim app is a RELEASE build — it ignores Metro; verify current JS by swapping a fresh export:embed bundle into the installed .app
+
+**Seen:** 1x — 2026-12-09
+**Category:** config
+**Example:** Maestro flows failed at `scrollUntilVisible id: home-japa-choose` and the banner looked absent. Root cause: the installed `com.prashantsharma.vedansh` on the sims is a **Release** build with an embedded `main.jsbundle` (so `RCT_jsLocation`/Metro is ignored), and that embedded bundle was ancient — `grep -c home-japa-choose main.jsbundle` = 0. So every run tested old JS, not the change, and the Metro/origin-main A/B was meaningless (both hit the same embedded bundle). Rebuilding a Debug dev-client (`expo run:ios`) fails in this shell.
+**Resolution pattern:** Verify current JS WITHOUT a native rebuild: `npx expo export:embed --platform ios --dev false --entry-file index.ts --bundle-output /tmp/b.jsbundle --assets-dest /tmp/a`, then `cp` it over `$(xcrun simctl get_app_container <UDID> <bundleid>)/main.jsbundle` (and `cp -R /tmp/a/assets <app>/`), relaunch (no Metro), run Maestro. First check the installed app's embedded bundle: `grep -c -a <uniqueToken> <app>/main.jsbundle`. Back up and restore the original bundle afterward.
+
+### The JapamCounter screen disables the iOS edge-swipe — Maestro `- back` is a no-op there; tap the header Back a11y label instead
+
+**Seen:** 1x — 2026-12-09
+**Category:** test-flake
+**Example:** In `japam-banner-resume`, `- back` from the counter left it on the counter (swipe gesture consumed), so the "Back → listing" assert failed even though the nav is correct. The listing (CategoryList) also swallowed the swipe.
+**Resolution pattern:** Tap the header Back button by its a11y label (`tapOn: { text: "वापस" }` — an accessibility label Maestro reads from the tree, unlike rendered Devanagari). For multi-screen checks, re-`runFlow: _launch.yaml` between sub-tests rather than chaining swipe-backs.
+
