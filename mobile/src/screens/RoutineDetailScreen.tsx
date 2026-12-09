@@ -106,6 +106,7 @@ export default function RoutineDetailScreen({ navigation, route }: Props) {
         </Pressable>
       }
     >
+      <RoutineStorageBoundary>
       <ScrollView
         contentContainerStyle={{ paddingHorizontal: spacing.xxl, paddingTop: 8, paddingBottom: 40 }}
         showsVerticalScrollIndicator={false}
@@ -257,6 +258,7 @@ export default function RoutineDetailScreen({ navigation, route }: Props) {
           }}
         />
       </ScrollView>
+      </RoutineStorageBoundary>
     </RoutineShell>
   );
 }

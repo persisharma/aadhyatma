@@ -8,10 +8,11 @@ import { RoutineButton } from './RoutineShell';
 
 /** Only primary-list uncertainty blocks list edits. Today also depends on completion. */
 export default function RoutineStorageBoundary({ children, needsMarks = false }: React.PropsWithChildren<{ needsMarks?: boolean }>) {
-  const { listStatus, doneStatus, celebrationStatus, invalidRoutineList, retryLoad } = useRoutines();
+  const { listStatus, doneStatus, celebrationStatus, invalidRoutineList, retryLoad, saveFailed, retrySave } = useRoutines();
   const { lang } = useGitaLanguage();
   const { colors, spacing, typography } = useTheme();
-  const failed = [listStatus, doneStatus, celebrationStatus].includes('error');
+  const loadFailed = [listStatus, doneStatus, celebrationStatus].includes('error');
+  const failed = loadFailed || saveFailed;
   const blocked = listStatus === 'loading' || listStatus === 'error'
     || (needsMarks && (doneStatus === 'loading' || doneStatus === 'error'));
   const message = invalidRoutineList && listStatus === 'error'
@@ -23,11 +24,18 @@ export default function RoutineStorageBoundary({ children, needsMarks = false }:
     })
     : listStatus === 'error'
     ? pick(lang, { en: 'Saved routines could not be loaded.', hi: 'सहेजी गई साधनाएँ लोड नहीं हो सकीं।', gu: 'સાચવેલી સાધનાઓ લોડ થઈ શકી નથી.', kn: 'ಉಳಿಸಿದ ಸಾಧನೆಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.' })
+    : !loadFailed
+    ? pick(lang, {
+      en: 'Your latest routine change could not be saved on this device.',
+      hi: 'साधना में किया गया आपका पिछला बदलाव इस डिवाइस पर सहेजा नहीं जा सका।',
+      gu: 'સાધનામાં કરેલો તમારો છેલ્લો ફેરફાર આ ઉપકરણ પર સાચવી શકાયો નથી.',
+      kn: 'ಸಾಧನೆಯಲ್ಲಿ ನೀವು ಮಾಡಿದ ಇತ್ತೀಚಿನ ಬದಲಾವಣೆಯನ್ನು ಈ ಸಾಧನದಲ್ಲಿ ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.',
+    })
     : pick(lang, { en: 'Saved practice progress could not be loaded.', hi: 'साधना की सहेजी गई प्रगति लोड नहीं हो सकी।', gu: 'સાધનાની સાચવેલી પ્રગતિ લોડ થઈ શકી નથી.', kn: 'ಉಳಿಸಿದ ಸಾಧನೆಯ ಪ್ರಗತಿಯನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.' });
   return <>
     {failed && <View style={{ padding: spacing.lg, backgroundColor: colors.parchmentSoft }}>
       <Text accessibilityRole="alert" style={{ ...typography.meaning, color: colors.ink }}>{message}</Text>
-      <RoutineButton label={pick(lang, { en: 'Retry', hi: 'फिर प्रयास करें', gu: 'ફરી પ્રયાસ કરો', kn: 'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ' })} onPress={retryLoad} />
+      <RoutineButton label={pick(lang, { en: 'Retry', hi: 'फिर प्रयास करें', gu: 'ફરી પ્રયાસ કરો', kn: 'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ' })} onPress={() => { retryLoad(); retrySave(); }} />
     </View>}
     {blocked ? (!failed && <ActivityIndicator color={colors.saffron} />) : children}
   </>;
