@@ -83,6 +83,12 @@ export default function ListingCard({ testID, title, wrapTitle, eyebrow, descrip
     : { fontFamily: titleFontByLang(lang), ...typography.listingEyebrow };
   const label = accessibilityLabel ?? `${eyebrow ? `${eyebrow}. ` : ''}${title}. ${typeof meta === 'string' ? meta : ''}. Tap to open.`;
   const read = progress === undefined ? undefined : Math.min(1, Math.max(0, progress));
+  // Reserve the two-line title baseline. Native text can still grow the row.
+  const fullHeightMinimum = fullHeightArtwork && eyebrow && meta
+    ? Math.max(LISTING_THUMB_MIN_HEIGHT, 2 * LISTING_BODY_PADDING + 2 * LISTING_BODY_GAP
+      + (latin ? Math.ceil(typography.sectionLabel.fontSize * 1.3) : typography.listingEyebrow.lineHeight)
+      + 2 * titleSize.lineHeight + body.lineHeight)
+    : LISTING_THUMB_MIN_HEIGHT;
 
   return (
     <ListingCardFrame testID={testID} onPress={onPress} accessibilityLabel={label}
@@ -91,7 +97,7 @@ export default function ListingCard({ testID, title, wrapTitle, eyebrow, descrip
       action={action} tone={special ? 'catalog' : 'reading'}
       style={special ? (upcoming ? styles.upcomingCard : [styles.observanceCard, actionCount === 2 && { minHeight: 104 }]) : [styles.card, fullHeightArtwork && styles.cardWithFullHeightArtwork, readingAction && styles.cardWithAction]}
       contentStyle={special ? (upcoming ? styles.upcomingContent : styles.observanceContent) : readingAction ? styles.readingContent : undefined}>
-      <View testID={testID ? `${testID}-thumb` : undefined} style={[special ? (upcoming ? styles.upcomingThumb : styles.observanceThumb) : fullHeightArtwork ? styles.fullHeightThumb : styles.thumb, { borderRadius: fullHeightArtwork ? 0 : radii.sm, backgroundColor: colors.parchmentSoft }]}>
+      <View testID={testID ? `${testID}-thumb` : undefined} style={[special ? (upcoming ? styles.upcomingThumb : styles.observanceThumb) : fullHeightArtwork ? styles.fullHeightThumb : styles.thumb, { borderRadius: fullHeightArtwork ? 0 : radii.sm, backgroundColor: colors.parchmentSoft }, fullHeightArtwork && { minHeight: fullHeightMinimum }]}>
         {thumbnail}
       </View>
       <View style={[styles.body, fullHeightArtwork && styles.fullHeightArtworkBody, upcoming && styles.upcomingBody]}>
@@ -111,7 +117,7 @@ export default function ListingCard({ testID, title, wrapTitle, eyebrow, descrip
         {typeof meta === 'string' ? <Text style={{ color: colors.inkMuted, fontFamily: bodyFont, ...body }}>{meta}</Text> : meta}
         {footer}
         {read === undefined ? null : (
-          <View testID={testID ? `${testID}-progress` : undefined} style={[styles.track, { backgroundColor: colors.saffronTint }]}>
+          <View testID={testID ? `${testID}-progress` : undefined} style={[styles.track, fullHeightArtwork && styles.fullHeightTrack, { backgroundColor: colors.saffronTint }]}>
             <View style={[styles.fill, { width: `${read * 100}%`, backgroundColor: colors.saffron }]} />
           </View>
         )}
@@ -220,7 +226,9 @@ export function ListingThumbImage({ source, focusX = 0.5 }: { source: Background
   );
 }
 
-const readingContent: ViewStyle = { padding: 14, flexDirection: 'row', alignItems: 'center', gap: 14 };
+const LISTING_BODY_PADDING = 14;
+const LISTING_BODY_GAP = 3;
+const readingContent: ViewStyle = { padding: LISTING_BODY_PADDING, flexDirection: 'row', alignItems: 'center', gap: 14 };
 
 const styles = StyleSheet.create({
   observanceCard: { marginBottom: 6, minHeight: 92 },
@@ -241,10 +249,9 @@ const styles = StyleSheet.create({
   cardWithAction: { flexDirection: 'column', padding: 0, gap: 0, alignItems: 'stretch' },
   readingContent,
   cardWithFullHeightArtwork: { paddingVertical: 0, paddingLeft: 0 },
-  fullHeightArtworkBody: { paddingVertical: 14 },
+  fullHeightArtworkBody: { paddingVertical: LISTING_BODY_PADDING },
   fullHeightThumb: {
-    width: 104,
-    minHeight: LISTING_THUMB_MIN_HEIGHT,
+    width: LISTING_THUMB_WIDTH,
     alignSelf: 'stretch',
     flexShrink: 0,
     overflow: 'hidden',
@@ -259,7 +266,7 @@ const styles = StyleSheet.create({
   body: {
     flex: 1,
     minWidth: 0,
-    gap: 3,
+    gap: LISTING_BODY_GAP,
   },
   track: {
     height: 3,
@@ -267,6 +274,8 @@ const styles = StyleSheet.create({
     marginTop: 5,
     overflow: 'hidden',
   },
+  // Draw inside the existing text inset so saved rows keep their height.
+  fullHeightTrack: { position: 'absolute', left: 0, right: 0, bottom: 5, marginTop: 0 },
   fill: {
     height: 3,
   },

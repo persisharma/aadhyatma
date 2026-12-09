@@ -4,6 +4,7 @@ import TestRenderer, { act } from 'react-test-renderer';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import LibraryCard from '@/components/LibraryCard';
 import LibraryThumbnail from '@/components/LibraryThumbnail';
+import ListCard, { CardThumb } from '@/components/ListCard';
 import { library } from '@/data/texts';
 import { radii } from '@/theme/spacing';
 import ResumeReadingSheet from '@/components/ResumeReadingSheet';
@@ -75,5 +76,14 @@ test('every visible Granth uses the existing category launcher with a cover and 
     node.props.testID === 'library-granth-srimad-bhagavatam' && node.props.variant === 'launcher',
   )[0];
   expect(launcher.props.launcherHeight).toBe(launcher.parent?.props.style.width);
+  expect(launcher.props.reserveLauncherLabelSpace).toBe(true);
   expect(tree.root.findAllByType(LibraryCard)).toHaveLength(0);
+});
+
+test('Vrat kathas uses the regular artwork shortcut and still opens Katha Library', async () => {
+  await mount();
+  const shortcut = tree.root.findAllByType(ListCard).find(card => card.props.testID === 'library-vrat-kathas')!;
+  expect(shortcut.findByType(CardThumb).findByType(LibraryThumbnail)).toBeDefined();
+  act(() => shortcut.props.onPress());
+  expect(navigation.navigate).toHaveBeenCalledWith('KathaLibrary');
 });

@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
+import { titleLeading } from '@/utils/langType';
 import { orderTitlesByLanguage } from '@/utils/titleByLanguage';
 
 type Props = {
@@ -27,7 +28,9 @@ type Props = {
   /** Short English label for the launcher grid; falls back to `nameEn`. */
   displayNameEn?: string;
   /** Compact launchers default to one line; dense named indexes may opt into two. */
-  launcherLabelLines?: 1 | 2;
+  launcherLabelLines?: 0 | 1 | 2;
+  /** Stretch each launcher to the tallest caption in its grid row. */
+  reserveLauncherLabelSpace?: boolean;
   /** Home keeps captions below; dense indexes can place the title inside the tile. */
   launcherLabelPosition?: 'below' | 'tile';
   /** More room for Home's illustrations; dense named indexes remain compact. */
@@ -50,6 +53,7 @@ function CategoryCard({
   variant = 'card',
   displayNameEn,
   launcherLabelLines = 1,
+  reserveLauncherLabelSpace = false,
   launcherLabelPosition = 'below',
   launcherArtwork = 'compact',
   launcherHeight = 72,
@@ -75,6 +79,10 @@ function CategoryCard({
 
   if (isLauncher) {
     const labelInTile = launcherLabelPosition === 'tile';
+    const captionLineHeight = lang === 'en' ? primary.fontSize + 2 : titleLeading(primary.fontSize);
+    const reservedCaption = reserveLauncherLabelSpace && !labelInTile
+      ? { lineHeight: captionLineHeight }
+      : undefined;
     // Deliberately no `adjustsFontSizeToFit`: on iOS a multi-line label with a
     // fixed `lineHeight` shrinks erratically and ignores `minimumFontScale`, so
     // scattered tiles in the 27-tile Namkaran grid collapsed to a few points
@@ -90,13 +98,14 @@ function CategoryCard({
         style={[
           styles.launcherName,
           labelInTile && styles.launcherNameInTile,
+          reservedCaption,
           {
             color: colors.ink,
             fontFamily: primary.fontFamily,
             fontSize: primary.fontSize,
             fontStyle: primary.fontStyle,
             letterSpacing: primary.letterSpacing,
-            lineHeight: labelInTile ? 21 : undefined,
+            ...(labelInTile ? { lineHeight: 21 } : undefined),
           },
         ]}
       >
@@ -107,7 +116,7 @@ function CategoryCard({
     if (!isActive) {
       return (
         <View
-          style={styles.launcher}
+          style={[styles.launcher, reserveLauncherLabelSpace && styles.launcherFill]}
           accessibilityRole="button"
           accessibilityState={{ disabled: true }}
           accessibilityLabel={`${nameEn}. Coming soon.`}
@@ -151,7 +160,7 @@ function CategoryCard({
         onPress={onPress}
         onPressIn={onPressIn}
         onPressOut={onPressOut}
-        style={({ pressed }) => [styles.launcher, pressed && styles.cardPressed]}
+        style={({ pressed }) => [styles.launcher, reserveLauncherLabelSpace && styles.launcherFill, pressed && styles.cardPressed]}
         accessibilityRole="button"
         accessibilityLabel={accessibilityLabel ?? `${nameEn}.${hasNew ? ' New.' : ''} Tap to open.`}
       >
@@ -320,6 +329,7 @@ const styles = StyleSheet.create({
   launcher: {
     alignItems: 'stretch',
   },
+  launcherFill: { flexGrow: 1 },
   launcherTile: {
     height: 72,
     alignItems: 'center',

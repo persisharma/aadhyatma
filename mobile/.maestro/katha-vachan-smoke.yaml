@@ -8,6 +8,9 @@ appId: com.prashantsharma.vedansh
     direction: DOWN
     centerElement: true
 - tapOn: { id: library-granth-katha-vachan }
+- extendedWaitUntil:
+    visible: { id: katha-chapter-1 }
+    timeout: 15000
 - takeScreenshot: katha-vachan-chapters
 - tapOn: { id: 'katha-chapter-1' }
 - assertVisible: 'अर्जुन का धनुष क्यों छूटा\?'

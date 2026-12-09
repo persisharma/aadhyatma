@@ -6,6 +6,7 @@ import { saptahDayThumbnails, saptahThumbnail } from '@assets/library-thumbnails
 import LibraryThumbnail from '@/components/LibraryThumbnail';
 import ReaderHeader from '@/components/ReaderHeader';
 import LanguageToggle from '@/components/LanguageToggle';
+import ListCard, { CardSingleTitle, CardThumb } from '@/components/ListCard';
 import ListingCard, { ListingScope } from '@/components/ListingCard';
 import { useReadingProgress } from '@/contexts/ReadingProgressContext';
 import { SAPTAH_ID, saptahDays, saptahTitle } from '@/data/bhagavat-saptah';
@@ -33,18 +34,19 @@ export default function BhagavatSaptahDaysScreen({ navigation }: Props) {
         <ListingScope>{text('वेदांश का मौलिक कथा-वाचन · सात दिन, छत्तीस प्रसंग और बीच-बीच में भागवत के मूल श्लोक।',
           'An original Vedansh narration in seven sittings, with 36 stories and verses from the Bhāgavatam.')}</ListingScope>
         {last && resumeDay != null && saptahDays[resumeDay - 1] && (
-          <ListingCard testID="saptah-resume" title={text('कथा जारी रखें', 'Continue the katha')}
-            meta={text(`दिन ${last.chapter} · प्रसंग ${last.verseIndex + 1}`, `Day ${last.chapter} · Story ${last.verseIndex + 1}`)}
-            wrapTitle
-            fullHeightThumbnail
-            thumbnail={<LibraryThumbnail source={saptahDayThumbnails[resumeDay] ?? saptahThumbnail} />}
-            onPress={() => open(resumeDay, last.verseIndex)} />
+          <ListCard testID="saptah-resume"
+            style={styles.shortcut}
+            leading={<CardThumb><LibraryThumbnail source={saptahDayThumbnails[resumeDay] ?? saptahThumbnail} /></CardThumb>}
+            onPress={() => open(resumeDay, last.verseIndex)}>
+            <CardSingleTitle titleHi="कथा जारी रखें" titleEn="Continue the katha"
+              meta={text(`दिन ${last.chapter} · प्रसंग ${last.verseIndex + 1}`, `Day ${last.chapter} · Story ${last.verseIndex + 1}`)} />
+          </ListCard>
         )}
         {saptahDays.map(day => {
           const saved = getChapterProgress(SAPTAH_ID, day.day);
           return <ListingCard key={day.day} testID={`saptah-day-${day.day}`}
             eyebrow={text(`दिन ${day.day}`, `Day ${day.day}`)}
-            title={text(day.titleHi, day.titleEn)} meta={text(`${day.count} प्रसंग`, `${day.count} stories`)}
+            title={text(day.listTitleHi, day.listTitleEn)} meta={text(`${day.count} प्रसंग`, `${day.count} stories`)}
             wrapTitle
             fullHeightThumbnail
             thumbnail={<LibraryThumbnail source={saptahDayThumbnails[day.day] ?? saptahThumbnail} />}
@@ -55,4 +57,7 @@ export default function BhagavatSaptahDaysScreen({ navigation }: Props) {
     </SafeAreaView>
   );
 }
-const styles = StyleSheet.create({ fill: { flex: 1 } });
+const styles = StyleSheet.create({
+  fill: { flex: 1 },
+  shortcut: { marginBottom: 0 },
+});

@@ -1677,3 +1677,7 @@ Festive reminders no longer arm before `<VratReminderScheduler>` publishes the c
 ## [2026-12-09] ingest | Pustakalay Granth shelf and bundled artwork registry
 
 Updated [[subsystems/readers]] with direct book navigation, shared resume behavior, and the chapter/day thumbnail registry.
+
+## [2026-12-09] ingest | Pustakalay listing and artwork review
+
+Updated [[subsystems/readers]] and design §82/§96 with 92 pt full-height reading rows, separate navigation shortcuts, short listing titles and square or portrait thumbnail crops.

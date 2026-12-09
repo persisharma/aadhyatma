@@ -17,10 +17,15 @@ const art = {
   homeAarti: require('./home-aarti.webp'),
   kabir: require('./kabir.webp'),
   kathaAshram: require('./katha-ashram.webp'),
+  kathaGarudPretas: require('./katha-garud-pretas.webp'),
+  kathaGitaConversation: require('./katha-gita-conversation.webp'),
+  kathaSavitri: require('./katha-savitri.webp'),
+  kathaVishvamitra: require('./katha-vishvamitra.webp'),
   narada: require('./narada.webp'),
   narasimhaPrahlada: require('./narasimha-prahlada.webp'),
   ramaDarbar: require('./rama-darbar.webp'),
   ramaHanuman: require('./rama-hanuman.webp'),
+  saptahEntry: require('./saptah-entry.webp'),
   shiva: require('./shiva.webp'),
   sundarkand: require('./sundarkand.webp'),
   upanishadScripture: require('./upanishad-scripture.webp'),
@@ -48,19 +53,19 @@ export const granthThumbnails: Readonly<Partial<Record<string, ImageSourcePropTy
 };
 
 export const kathaChapterThumbnails: Readonly<Partial<Record<number, ImageSourcePropType>>> = {
-  1: art.gitaDialogue,
+  1: art.vishvarupa,
   2: art.valmiki,
   3: art.hanumanSita,
   4: art.bhagavatamKrishna,
   5: art.durgaLion,
-  6: art.garudPuran,
+  6: art.kathaGarudPretas,
   7: art.hanumanHymns,
   8: art.dohaManuscripts,
-  9: art.vishvarupa,
-  10: art.ramaDarbar,
+  9: art.kathaGitaConversation,
+  10: art.kathaVishvamitra,
   11: art.ramaHanuman,
   12: art.bhishma,
-  13: art.kathaAshram,
+  13: art.kathaSavitri,
   14: art.yamunaCrossing,
   15: art.narasimhaPrahlada,
   16: art.shiva,
@@ -69,7 +74,7 @@ export const kathaChapterThumbnails: Readonly<Partial<Record<number, ImageSource
   19: art.homeAarti,
 };
 
-export const saptahThumbnail = art.govardhan;
+export const saptahThumbnail = art.saptahEntry;
 
 export const saptahDayThumbnails: Readonly<Partial<Record<number, ImageSourcePropType>>> = {
   1: art.narada,
