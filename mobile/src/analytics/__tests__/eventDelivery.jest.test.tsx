@@ -89,6 +89,24 @@ it('recovers saved events on cold restart and does not replay a confirmed batch'
   expect(await saved()).toEqual([]);
 });
 
+it('treats a 200 partial-acceptance body as delivered: sent once, removed, next batch follows', async () => {
+  // The backend answers 200 { accepted, rejected: [{ index, name, reason }] } when
+  // it skips some events. The skipped ones can never become valid, so the batch is
+  // done; the client must not retry it or read the body as a failure.
+  const events = Array.from({ length: MAX_BATCH + 1 }, (_, at) => ({
+    name: 'app_open', dayKey: '2026-12-07', at,
+  }));
+  await AsyncStorage.setItem(QUEUE_KEY, JSON.stringify(events));
+  const json = jest.fn(async () => ({
+    accepted: MAX_BATCH - 1,
+    rejected: [{ index: 0, name: 'app_open', reason: 'invalid_timestamp' }],
+  }));
+  fetchMock.mockResolvedValueOnce({ status: 200, ok: true, json });
+  await flushEvents();
+  expect(sent().map(batch => batch.length)).toEqual([MAX_BATCH, 1]);
+  expect(await saved()).toEqual([]);
+});
+
 it.each([400, 413, 422])('discards a payload rejected with %i and advances to later events', async status => {
   const events = Array.from({ length: MAX_BATCH + 1 }, (_, at) => ({
     name: 'app_open', dayKey: '2026-12-07', at,

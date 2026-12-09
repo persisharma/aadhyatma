@@ -11,9 +11,39 @@ sync).
 
 - **Auth:** `Authorization: Bearer <DEVICE_REGISTRATION_API_KEY>` (same key as the
   other mobile endpoints; `503` if unset, `401` if missing/wrong).
-- **Success:** `204 No Content`, only after the batch insert completes.
-- **Body limit:** 1 MB (`413`); invalid JSON → `400`; any disallowed event or
-  param → `400` and the whole batch is rejected (client retries).
+- **Success (every event valid):** `204 No Content`, only after the batch
+  insert completes. Unchanged from the original contract.
+- **Partial acceptance (some events invalid):** each event is validated on its
+  own. Valid events are inserted; invalid ones are skipped. The response is
+  `200` with a JSON body (only sent when at least one event was skipped):
+
+  ```json
+  {
+    "accepted": 2,
+    "rejected": [
+      { "index": 1, "name": "brand_new_event", "reason": "unknown_event" },
+      { "index": 2, "name": "app_open", "reason": "invalid_timestamp" }
+    ]
+  }
+  ```
+
+  `index` is the event's position in the request's `events` array. `name` is
+  echoed only when it looks like an event identifier (`^[a-z][a-z0-9_]{0,63}$`),
+  otherwise `null`. `reason` is one of `invalid_event` (not an object),
+  `unknown_event`, `invalid_screen`, `invalid_tab`, `invalid_day_key`,
+  `invalid_timestamp` (before 2026-01-01 or more than 48 h ahead),
+  `invalid_params`, `param_not_allowed`, `invalid_param_value`. If every event is
+  invalid the response is still `200` with `accepted: 0` and nothing is written.
+  The server logs one aggregate `console.warn` line per such batch
+  (`reason:name=count`, no install id).
+- **Whole-request rejection (`400`):** only for a structurally invalid request —
+  invalid JSON, body not an object, bad `installId` / `platform` / `appVersion`,
+  or `events` not a 1–200 array. Body limit is 1 MB (`413`).
+- **Client handling:** the app deletes a sent batch on any `2xx` (and on
+  `400`/`413`/`422`), and does not read the body. Before partial acceptance, one
+  bad event (an OTA-shipped name the backend did not know yet, or a wrong phone
+  clock) turned the whole batch into a `400` and up to 199 good events were
+  lost. The fix is server-side, so it also covers already-shipped app builds.
 
 ## Request body (batched)
 
