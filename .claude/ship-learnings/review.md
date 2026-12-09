@@ -78,3 +78,10 @@ Learnings are auto-captured after each /ship run. Read before starting the phase
 **Category:** test-flake
 **Example:** `JapamCounterContext.test.tsx` mutated synchronously after a non-awaited mount; the new `countsLoadedRef` guard (set in the load `.then`) was still false → writes dropped. The real UI disables the counter (`disabled={counterLoading}`) until loaded, so the fix was to make the test `mount()` await hydration — not to weaken the guard.
 **Resolution pattern:** If a guard needs hydration, tests must await the load before mutating (match the UI's isLoading gate); don't relax the guard to satisfy an unrealistic test.
+
+### A resume/open-saved-content action must honor saved reading progress, not open verse 0
+
+**Seen:** 1x — 2026-12-09
+**Category:** correctness
+**Example:** JapmalaBanner chevron resumed a hymn via navigateToEntryStart (initialIndex:0), which the reader then auto-saved, overwriting the user's saved verse. Codex caught it.
+**Resolution pattern:** Reuse the listing-card resume path: `const p = getProgress(id); p ? navigateToProgress(nav, p) : navigateToEntryStart(nav, entry)`.
