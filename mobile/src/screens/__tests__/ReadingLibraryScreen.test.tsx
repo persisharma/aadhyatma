@@ -1,5 +1,4 @@
 import React from 'react';
-import { Pressable } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import TestRenderer, { act } from 'react-test-renderer';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
@@ -30,12 +29,18 @@ async function mount() {
   });
 }
 
+const granthTiles = () => tree.root.findAll(node =>
+  node.props.accessibilityRole === 'button' &&
+  typeof node.props.onPress === 'function' &&
+  node.props.testID?.startsWith('library-granth-'),
+);
+
 beforeEach(async () => { await AsyncStorage.clear(); navigation.navigate.mockClear(); });
 afterEach(() => act(() => tree?.unmount()));
 
 test('Pustakalay opens Katha Vachan from the landing page without a category screen', async () => {
   await mount();
-  const book = tree.root.findAllByType(Pressable).find(card => card.props.testID === 'library-granth-katha-vachan')!;
+  const book = granthTiles().find(card => card.props.testID === 'library-granth-katha-vachan')!;
   act(() => book.props.onPress());
   expect(navigation.navigate.mock.calls).toEqual([['KathaVachanChapters']]);
 });
@@ -56,7 +61,7 @@ test('a Pustakalay Granth search result resumes the saved chapter and keeps the 
 
 test('every visible Granth uses the existing category launcher with a cover and complete title', async () => {
   await mount();
-  const books = tree.root.findAllByType(Pressable).filter(card => card.props.testID?.startsWith('library-granth-'));
+  const books = granthTiles();
   const entries = library.filter(entry => entry.category === 'granth' && !entry.hidden);
   expect(books.map(card => card.props.testID)).toEqual(entries.map(entry => `library-granth-${entry.id}`));
   const bhagavatam = books.find(card => card.props.testID === 'library-granth-srimad-bhagavatam')!;
