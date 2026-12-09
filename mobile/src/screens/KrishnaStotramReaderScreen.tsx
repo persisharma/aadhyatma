@@ -10,6 +10,7 @@ import { contentByLang } from '@/utils/localize';
 import { useBookmarks } from '@/contexts/BookmarksContext';
 import { useReadingProgress } from '@/contexts/ReadingProgressContext';
 import { useReadDwell } from './_useReadDwell';
+import { useReadingComplete } from './_useReadingComplete';
 import ReaderHeader from '@/components/ReaderHeader';
 import ReaderPageCounter from '@/components/ReaderPageCounter';
 import { useReaderJump } from './_useReaderJump';
@@ -63,6 +64,7 @@ export default function KrishnaStotramReaderScreen({ navigation, route }: Props)
     setProgress({ sourceId: 'krishna-stotram', chapter: chapter.chapter, verseIndex: currentIndex, updatedAt: Date.now() });
   }, [chapter, currentIndex, setProgress]);
   useReadDwell('krishna-stotram', chapter?.chapter, chapter ? currentIndex : -1);
+  useReadingComplete(chapter ? currentIndex : -1, verseCount, initialIndex);
 
   const viewabilityConfig = useRef({ itemVisiblePercentThreshold: 60 }).current;
 

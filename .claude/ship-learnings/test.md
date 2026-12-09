@@ -23,3 +23,10 @@ Learnings are auto-captured after each /ship run. Read before starting the phase
 **Example:** Phase 2 used `tsc --noEmit` as the GREEN proxy (jest gate-blocked). Phase 4A jest run: 27/27 pass across 7 suites, baseline was 3 → zero regressions. The async-provider tests (act + microtask flush ×5) and stateful AsyncStorage mock worked first try.
 **Resolution pattern:** Keep deferring jest to 4A when the gate blocks it, but treat 4A's run as authoritative; write the `.ship-4a-regression-check.json` verdict from the real diff, not the tsc proxy.
 
+
+### `npm test` here is a composite &&-chain; reaching the last group's summary proves the earlier groups passed
+
+**Seen:** 1x — 2026-12-09
+**Category:** test-flake
+**Example:** mobile `npm test` = typecheck && test:widgets && test:readers && test:engine && test:data && test:ask. A plain `| tail` shows only the final (ask) group's 49 tests, which looks alarming vs the 5403 baseline. The && chain means the final group running at all proves every prior group passed; confirm with the overall exit code (0) and grep each group's `fail 0`.
+**Resolution pattern:** For composite test scripts, capture full output to a file, grep all pass/fail tallies, and trust the process exit code — don't judge from the tail of one group. The ask engine also prints `✗ …` near-miss DIAGNOSTICS inside passing tests; those are not failures (group still reports fail 0).

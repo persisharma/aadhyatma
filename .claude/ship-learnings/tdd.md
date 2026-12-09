@@ -37,3 +37,17 @@ Learnings are auto-captured after each /ship run. Read before starting the phase
 **Example:** Plan specified `expo-constants` for app-version detection. After the adversarial pivot to content-ID-set diffing, runtime detection no longer reads the app version at all (debut gate uses a constant baseline + compareSemver), so expo-constants/CURRENT_VERSION were dropped entirely — removing a transitive-dep risk and a package.json change.
 **Resolution pattern:** After changing the core mechanism, re-check each planned dependency/import against the new design; delete the ones the pivot made dead rather than wiring them in out of plan-inertia.
 
+
+### Enforce cross-file wiring of a shared hook with a static-scan test, not per-file hope
+
+**Seen:** 1x — 2026-12-09
+**Category:** test-coverage
+**Example:** reading-complete had to fire from 24 copy-pasted reader screens. Instead of trusting 24 hand edits, added readerReadingComplete.test.ts that scans every `*.tsx` under src/screens containing `useReadDwell(` and asserts it also contains `useReadingComplete(` — mirroring the existing readerReadDwell.test.ts. A future reader scaffolded without the hook fails the suite.
+**Resolution pattern:** When a behavior must be wired into every member of a copy-pasted family, find the existing shared call site (here useReadDwell) and write a filesystem-scan test keyed on it; it also guards future additions for free.
+
+### Keep a policy change's pure logic + its doc/test mirrors in the same change
+
+**Seen:** 1x — 2026-12-09
+**Category:** config
+**Example:** Changing REASK_COOLDOWN_DAYS 2→7 and MAX_ASKS null→3 broke 3 pinned assertions (thresholds test, "keeps asking indefinitely", integration dismissal 2-day) plus design.md §54 / RULEBOOK §6.2 prose. All updated together; a separate engagementPrompts 2-day cadence was correctly left untouched (different surface).
+**Resolution pattern:** grep the constant names + their magic numbers ("two days", "2 * 86400000") across src AND docs before editing; distinguish the rating cadence from the social/launch cadences that reuse similar numbers independently.

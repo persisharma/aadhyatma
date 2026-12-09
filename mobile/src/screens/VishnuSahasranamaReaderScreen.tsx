@@ -10,6 +10,7 @@ import { contentByLang } from '@/utils/localize';
 import { useBookmarks } from '@/contexts/BookmarksContext';
 import { useReadingProgress } from '@/contexts/ReadingProgressContext';
 import { useReadDwell } from './_useReadDwell';
+import { useReadingComplete } from './_useReadingComplete';
 import ReaderHeader from '@/components/ReaderHeader';
 import ReaderPageCounter from '@/components/ReaderPageCounter';
 import { useReaderJump } from './_useReaderJump';
@@ -128,6 +129,7 @@ export default function VishnuSahasranamaReaderScreen({ navigation, route }: Pro
     setProgress({ sourceId: 'vishnu-sahasranama', chapter: chapter.chapter, verseIndex: currentSlot, updatedAt: Date.now() });
   }, [chapter, currentSlot, setProgress]);
   useReadDwell('vishnu-sahasranama', chapter?.chapter, chapter ? currentSlot : -1);
+  useReadingComplete(chapter ? currentSlot : -1, verseCount, initialSlot);
 
   const viewabilityConfig = useRef({ itemVisiblePercentThreshold: 60 }).current;
 

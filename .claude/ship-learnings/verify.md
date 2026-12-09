@@ -114,3 +114,17 @@ Learnings are auto-captured after each /ship run. Read before starting the phase
 **Example:** A `__DEV__` seed/reset control at the bottom of HomeScreen (inside a bottom-tab navigator) sat over the center "Bhakti" tab. `scrollUntilVisible` stops with the element at the viewport BOTTOM (right above the tab bar), so `tapOn` fell through to the tab → navigated to Daily Verse, and the next control wasn't found. `marginBottom` alone didn't fix it (scroll still stops at viewport bottom). Fix: `centerElement: true` on the scroll (plus enough bottom spacer for scroll room) so the control lands mid-viewport, clear of the tab bar.
 **Resolution pattern:** For Maestro taps on controls near the bottom of a tabbed screen, use `scrollUntilVisible … centerElement: true`. Also: `assertVisible` does NOT scroll — for list items below the fold use `scrollUntilVisible` to bring each into view before asserting.
 
+### The ship gate maps any Bash command containing sim-tool keywords to Phase 5C — record 5A first and keep learning text out of Bash heredocs
+
+**Seen:** 1x — 2026-12-09
+**Category:** tooling
+**Example:** A probe command and even a heredoc whose TEXT mentioned the iOS sim tool were (a) auto-recorded as STEP_5C=done by a PostToolUse matcher, then (b) blocked by the PreToolUse gate as "5C before 5A". The matcher greps the raw Bash command string, so a learning note that merely NAMES the sim tool trips it.
+**Resolution pattern:** Record STEP_5A=done (after types+lint are genuinely green) before any sim probe. Write learning/doc text that references sim tooling via the Edit tool, not a Bash heredoc. Treat an auto-5C-done mark from a probe as a false positive — back it with a real native tap-through or an explicit PENDING (AGENTS.md) that keeps the PR draft.
+
+### RN "verify" (5A) = tsc --noEmit + expo lint with zero NEW warnings; no native binary build required
+
+**Seen:** 1x — 2026-12-09
+**Category:** config
+**Example:** 5A for this Expo app = typecheck (tsc --noEmit, clean) + expo lint (0 errors; 577 pre-existing repo-wide warnings, none in the changed files). Confirmed changed-file cleanliness by grepping lint output for the changed paths.
+**Resolution pattern:** Treat 5A as types+lint green with zero NEW warnings in the diff; native behaviour is a separate phase.
+

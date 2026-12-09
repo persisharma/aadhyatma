@@ -19,6 +19,7 @@ import { useGitaLanguage } from '@/data/gita/language';
 import { useBookmarks } from '@/contexts/BookmarksContext';
 import { useIsCitationVisit, useReadingProgress } from '@/contexts/ReadingProgressContext';
 import { useReadDwell } from './_useReadDwell';
+import { useReadingComplete } from './_useReadingComplete';
 import BookmarkButton from '@/components/BookmarkButton';
 import ShareButton from '@/components/ShareButton';
 import JumpToStartButton from '@/components/JumpToStartButton';
@@ -147,6 +148,7 @@ export default function GitaReaderScreen({ navigation, route }: Props) {
     });
   }, [chapter, currentIndex, setProgress, sourceId]);
   useReadDwell(sourceId, chapter?.chapter, chapter && !jumpVisible ? currentIndex : -1);
+  useReadingComplete(chapter && !jumpVisible ? currentIndex : -1, verseCount, initialIndex);
 
   const viewabilityConfig = useRef({ itemVisiblePercentThreshold: 60 }).current;
 

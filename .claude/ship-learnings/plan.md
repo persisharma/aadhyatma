@@ -112,3 +112,10 @@ Learnings are auto-captured after each /ship run. Read before starting the phase
 **Category:** design-mechanism
 **Example:** Plan treated Claude+Codex agreement + self-rated confidence as sufficient to ship native scripture meanings. Codex flagged that two models can agree on the same Hindi-calque or theological error — agreement proves consistency, not correctness.
 **Resolution pattern:** For devotional/legal/medical MT, use inter-model agreement only as an advisory confidence score feeding a reviewer queue. Never auto-ship the agreed output as authoritative; gate live shipping on human/gold-sample review (or ship only a clearly-labelled high-confidence band with transliteration fallback for the rest).
+
+### Adversarial review earns its keep by catching scope-creep that conflicts with shipped rules/tests
+
+**Seen:** 1x — 2026-12-09
+**Category:** design
+**Example:** Rating-flywheel plan proposed an Android "usage-only no first-ask" gate. Codex flagged it conflicts with the shipped RULEBOOK §6.2 rule, design.md §54, and a pinned test asserting usage-alone eligibility. The owner's actual ask (reading-complete trigger + stop nagging) was already met by the 7-day cooldown + MAX_ASKS=3 cap + existing iOS app-engaged suppression. Dropped the gate entirely.
+**Resolution pattern:** When a plan step changes an existing user-protection invariant that has a pinned test + doc, treat it as out-of-scope unless the user asked for exactly that change. Re-derive whether the owner's goal is already satisfied by the other, additive changes before touching the shared gate.

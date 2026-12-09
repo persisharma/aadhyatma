@@ -19,6 +19,7 @@ import type { RootStackParamList } from '@/navigation/types';
 import { useTheme } from '@/theme/ThemeContext';
 import { contentByLang } from '@/utils/localize';
 import { useReadDwell } from './_useReadDwell';
+import { useReadingComplete } from './_useReadingComplete';
 import { useReaderJump } from './_useReaderJump';
 import { useReaderPlayback } from './_useAutoSlide';
 
@@ -57,6 +58,7 @@ function DayReader({ navigation, route, day }: Props & { day: number }) {
     setProgress({ sourceId: SAPTAH_ID, chapter: day, verseIndex: index, updatedAt: Date.now() });
   }, [day, index, setProgress]);
   useReadDwell(SAPTAH_ID, day, index);
+  useReadingComplete(index, total, start);
   const viewability = useRef({ itemVisiblePercentThreshold: 60 }).current;
   const onViewable = useRef(({ viewableItems }: { viewableItems: ViewToken[] }) => {
     if (viewableItems[0]?.index != null) setIndex(viewableItems[0].index);

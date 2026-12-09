@@ -44,3 +44,10 @@ Learnings are auto-captured after each /ship run. Read before starting the phase
 **Example:** The NEW chip shipped green (`#2E7D32`) and passed ALL 27 jest tests + the on-device Maestro flow (they assert the "NEW" text/label, never the color). The user caught the off-theme green by eye ("not aligned with design.md theme"). Fixed to saffron (`rgba(184,98,27,0.16)` / `#8A3E0B`) — a palette token from design.md §2.
 **Resolution pattern:** When a feature adds color/spacing/typography tokens, add an eval grader that greps the new token values against the design.md palette table (every accent must be saffron/gold/ink family, never a net-new hue). Pair it with a Phase-5 simulator screenshot reviewed against design.md. Tests verify behavior; only a token-vs-palette check verifies theme conformance.
 
+
+### Re-check acceptance criteria against the POST-adversarial change set, not the original plan
+
+**Seen:** 1x — 2026-12-09
+**Category:** config
+**Example:** The rating-flywheel plan's original AC #3 (Android usage-only no-first-ask) was dropped during adversarial review because it conflicted with a shipped rule/test. At eval, that criterion is intentionally descoped — not a miss. The remaining ACs (reading-complete fires once + no-floor eligibility, 7-day cooldown, MAX_ASKS=3 cap, 30-day low-star, terminal store hand-off, no PII/copy) all map to passing tests.
+**Resolution pattern:** When adversarial review mutates the plan, annotate which ACs were removed and why, then eval only the surviving set so a descoped item isn't scored as a failure.
