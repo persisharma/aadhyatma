@@ -419,8 +419,11 @@ the complete quotation. Coverage and the Katha Vachan inventory live in
 
 `ReadingLibraryScreen` renders visible Granths from `texts.ts` directly on the landing page
 and in its search results. The shelf reuses the `CategoryCard` launcher grid and the
-wide `granth-tile-*` covers, filling each wide tile in the proportion of Home's featured
-readings (`components/wideTile.ts`). The search field is `SearchBarField`, an in-place filter in
+wide `granth-tile-*` covers at the shared 72pt launcher height (`components/launcherTile.ts`),
+level with the icon launchers below; the 1.9:1 covers fill the tile with `cover`, trimming their
+sides. At two-column enlarged text `libraryTileHeight` grows every Pustakalay tile to the cover
+proportion so no head or crown is cut. Home's featured readings use the same 72pt at
+default text and Home's taller icon height at enlarged text. The search field is `SearchBarField`, an in-place filter in
 the Home search bar frame (`components/searchBar.ts`). Search results use the regular `LibraryCard` frame with one visible
 title and a compact progress bar. `useLibraryEntryNavigation` shares the existing entry dispatch
 and saved-position sheet with `CategoryListScreen`. The stable source IDs keep routine,

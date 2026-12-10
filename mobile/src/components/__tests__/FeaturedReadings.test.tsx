@@ -2,6 +2,7 @@ import React, * as mockReact from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
 import { Pressable as mockPressable } from 'react-native';
 import FeaturedReadings from '@/components/home/FeaturedReadings';
+import { homeLayout } from '@/utils/homeLayout';
 
 jest.mock('@/components/CategoryCard', () => ({
   __esModule: true,
@@ -28,7 +29,7 @@ function pressTile(id: string) {
   let tree!: TestRenderer.ReactTestRenderer;
   act(() => {
     tree = TestRenderer.create(
-      <FeaturedReadings navigation={{ navigate } as never} width={360} largeText={false} />,
+      <FeaturedReadings navigation={{ navigate } as never} width={360} largeText={false} launcherHeight={72} />,
     );
   });
   act(() => {
@@ -44,5 +45,27 @@ describe('FeaturedReadings', () => {
 
   it('opens Gita Saar on its themes listing', () => {
     expect(pressTile('gita-saar')).toHaveBeenCalledWith('GitaSaarChapters');
+  });
+
+  it.each([1, 1.3])('keeps every cover at Home\'s icon-tile height (font scale %s)', (fontScale) => {
+    const layout = homeLayout(393, fontScale, 3);
+    let tree!: TestRenderer.ReactTestRenderer;
+    act(() => {
+      tree = TestRenderer.create(
+        <FeaturedReadings
+          navigation={{ navigate: jest.fn() } as never}
+          width={layout.gridWidth}
+          largeText={layout.largeText}
+          launcherHeight={layout.launcherHeight}
+        />,
+      );
+    });
+    if (fontScale === 1) expect(layout.launcherHeight).toBe(72);
+    const tiles = tree.root.findAll(node => node.props.testID?.startsWith('home-featured-') && node.props.icon);
+    expect(tiles).toHaveLength(6);
+    for (const tile of tiles) {
+      expect(tile.props.launcherHeight).toBe(layout.launcherHeight);
+      expect(tile.props.icon.props.style.height).toBe(layout.launcherHeight - 2);
+    }
   });
 });
