@@ -78,17 +78,28 @@ appId: com.prashantsharma.vedansh
 # Default single reminder → no remove control yet.
 - assertNotVisible: "Remove reminder.*"
 
-# ── Step 4: Add a second reminder time (#70) → a remove control appears ──
-- tapOn: "Add reminder"
-- waitForAnimationToEnd
-- extendedWaitUntil:
-    visible: "Remove reminder 2"
-    timeout: 10000
-
-# ── Step 5: Remove the second time → back to a single reminder ──
-- tapOn: "Remove reminder 2"
-- waitForAnimationToEnd
-- assertNotVisible: "Remove reminder.*"
+# ── Step 4/5: the time rows follow the Daily verse switch (W12) ──
+# Off (the default on a fresh install): the rows are shown but cannot be
+# changed, and a note says why. Turning the switch on would raise the OS
+# permission dialog, so the off state only asserts the note.
+- runFlow:
+    when:
+      visible: "Turn on Daily verse to change these times."
+    commands:
+      - assertVisible: { id: "reminder-times-controls" }
+# On: add a second time (#70) → a remove control appears → remove it again.
+- runFlow:
+    when:
+      notVisible: "Turn on Daily verse to change these times."
+    commands:
+      - tapOn: "Add reminder"
+      - waitForAnimationToEnd
+      - extendedWaitUntil:
+          visible: "Remove reminder 2"
+          timeout: 10000
+      - tapOn: "Remove reminder 2"
+      - waitForAnimationToEnd
+      - assertNotVisible: "Remove reminder.*"
 
 # ── Step 6: Festival reminders card is present and default-on (design.md §38) ──
 # Below the Times card; scroll so it is on screen. Only presence + the toggle's
@@ -99,6 +110,25 @@ appId: com.prashantsharma.vedansh
     centerElement: true
 - assertVisible: "Festival reminders"
 - assertVisible: "Toggle festival reminders"
+
+# ── Step 6b: the read-only overview lists every other reminder family (W12) ──
+- scrollUntilVisible:
+    element: { id: "reminder-family-janma" }
+    centerElement: true
+- assertVisible: "Other reminders"
+- assertVisible: { id: "reminder-family-japam" }
+- assertVisible: { id: "reminder-family-routine" }
+- assertVisible: { id: "reminder-family-sankalp" }
+- assertVisible: { id: "reminder-family-vrat" }
+- assertVisible: { id: "reminder-family-muhurat" }
+- assertVisible: { id: "reminder-family-pitru" }
+# A row is a door to the family's own screen; Back returns here.
+- tapOn: { id: "reminder-family-japam" }
+- waitForAnimationToEnd
+- assertVisible: "Japam Alarms.*"
+- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
+- waitForAnimationToEnd
+- assertVisible: "Other reminders"
 
 # ── Step 7: Back to More (round-trip) ──
 - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"

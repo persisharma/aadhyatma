@@ -1716,3 +1716,7 @@ Updated [[subsystems/kids-stories]], [[decisions/ramayan-comic-character-continu
 ## [2026-12-10] ingest | Panchang month and year jump (W11)
 
 Updated [[subsystems/panchang]] and design §33/§52a: the month title opens `CalendarDatePicker` in month mode (years today ± 10), which moves the visible month only; date cells are 44 pt.
+
+## [2026-12-10] ingest | Reminders overview (W12)
+
+Updated [[subsystems/notifications]] and design §38.1: Reminder Settings lists every other reminder family read-only (state, next time, door) from the OS pending list and the saved Japam alarms; the Times card is disabled while the daily verse is off. No scheduler or planner changed.
