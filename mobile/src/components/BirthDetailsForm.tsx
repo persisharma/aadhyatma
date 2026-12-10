@@ -9,6 +9,7 @@ import type { GunaMilanPersonInput } from '@/panchang/gunaMilan';
 import type { PersonInputErrors } from '@/panchang/gunaMilanState';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
+import { birthFormErrorText } from '@/utils/birthFormErrorText';
 import { contentByLang, meaningByLang } from '@/utils/localize';
 import { scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 
@@ -106,7 +107,7 @@ export default function BirthDetailsForm({
         </Text>
         <Text style={{ color: colors.saffronDeep, fontSize: 16 }}>▾</Text>
       </Pressable>
-      {errors.date ? <Text style={[styles.error, { color: colors.avoidDeep }]}>{errors.date}</Text> : null}
+      {errors.date ? <Text accessibilityRole="alert" style={[styles.error, { color: colors.avoidDeep, fontFamily: scriptBodyFont(lang, fontFamilies.inter) }]}>{birthFormErrorText(lang, errors.date)}</Text> : null}
       <CalendarDatePicker
         visible={datePickerVisible}
         value={value.date}
@@ -156,7 +157,7 @@ export default function BirthDetailsForm({
           onConfirm={(time) => { update({ time }); setTimeOpen(false); }}
         />
       )}
-      {errors.time ? <Text style={[styles.error, { color: colors.avoidDeep }]}>{errors.time}</Text> : null}
+      {errors.time ? <Text accessibilityRole="alert" style={[styles.error, { color: colors.avoidDeep, fontFamily: scriptBodyFont(lang, fontFamilies.inter) }]}>{birthFormErrorText(lang, errors.time)}</Text> : null}
     </View>
   );
 }
@@ -169,7 +170,7 @@ const styles = StyleSheet.create({
   savedText: { fontFamily: fontFamilies.interSemiBold, fontSize: 11 },
   label: { fontFamily: fontFamilies.interSemiBold, fontSize: 11, marginTop: 4 },
   field: { minHeight: 48, borderWidth: 1, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  error: { fontFamily: fontFamilies.inter, fontSize: 11 },
+  error: { fontFamily: fontFamilies.inter, fontSize: 11, lineHeight: 18 },
   timeHeading: { minHeight: 44, flexDirection: 'row', alignItems: 'center' },
   timeLabel: { flex: 1, marginTop: 0 },
   unknown: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 5 },

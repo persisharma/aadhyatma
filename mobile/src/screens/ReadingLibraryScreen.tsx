@@ -31,7 +31,6 @@ import { useNewContent } from '@/contexts/NewContentContext';
 import {
   moreTabTarget,
   navigateReadingLink,
-  navigateToEntryStart,
   panchangTabTarget,
 } from '@/navigation/entryRoutes';
 import type { HomeStackParamList, TabParamList } from '@/navigation/types';
@@ -63,7 +62,7 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
   const tabs = navigation.getParent<NavigationProp<TabParamList>>();
   const { lang } = useGitaLanguage();
   const { colors, radii, spacing, typography } = useTheme();
-  const { hasNewInCategory, isNew, markSeen } = useNewContent();
+  const { hasNewInCategory, isNew } = useNewContent();
   const { openEntry, resumeSheet } = useLibraryEntryNavigation(navigation);
   const { width, fontScale } = useWindowDimensions();
   const [query, setQuery] = useState('');
@@ -182,14 +181,9 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
           hi: e.nameHi,
           en: e.nameEn,
           book: e.category === 'granth' ? e : undefined,
-          open: () => {
-            if (e.category === 'granth') {
-              openEntry(e);
-              return;
-            }
-            markSeen(e.id);
-            navigateToEntryStart(navigation, e);
-          },
+          // Every text keeps its saved place: `openEntry` offers the resume
+          // sheet, or marks seen and opens from the start (design.md §40).
+          open: () => openEntry(e),
         })),
       ...readingLinks.map((r) => ({
         hi: r.titleHi,

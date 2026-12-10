@@ -29,6 +29,11 @@ type Props = {
   onNextUnread?: () => void;
   /** Opens the text's subsection list; set only for texts that have one. */
   onAllChapters?: () => void;
+  /**
+   * Set when the saved place is the end of the text. The sheet then leads with
+   * reading again from the start and offers the last-read place second.
+   */
+  onReadAgain?: () => void;
 };
 
 export default function ResumeReadingSheet({
@@ -47,6 +52,7 @@ export default function ResumeReadingSheet({
   nextUnreadEn,
   onNextUnread,
   onAllChapters,
+  onReadAgain,
 }: Props) {
   const { colors, typography, radii, spacing } = useTheme();
   const { lang } = useGitaLanguage();
@@ -138,7 +144,7 @@ export default function ResumeReadingSheet({
               },
             ]}
           >
-            जहाँ छोड़ा था, वहीं से जारी रखें?
+            {onReadAgain ? 'यह पाठ पूरा हो चुका है। फिर आरंभ से पढ़ें?' : 'जहाँ छोड़ा था, वहीं से जारी रखें?'}
           </Text>
           <Text
             style={[
@@ -150,7 +156,7 @@ export default function ResumeReadingSheet({
               },
             ]}
           >
-            Resume where you left off?
+            {onReadAgain ? 'You have finished this reading. Read it again from the start?' : 'Resume where you left off?'}
           </Text>
 
           <View
@@ -196,9 +202,10 @@ export default function ResumeReadingSheet({
           </View>
 
           <Pressable
-            onPress={onResume}
+            onPress={onReadAgain ?? onResume}
             accessibilityRole="button"
-            accessibilityLabel="Resume reading"
+            accessibilityLabel={onReadAgain ? 'Start over from the beginning' : 'Resume reading'}
+            testID={onReadAgain ? 'resume-start-over' : undefined}
             style={({ pressed }) => [
               styles.primaryBtn,
               {
@@ -217,7 +224,7 @@ export default function ResumeReadingSheet({
                 },
               ]}
             >
-              जारी रखें · Resume
+              {onReadAgain ? 'फिर आरंभ से पढ़ें · Read again' : 'जारी रखें · Resume'}
             </Text>
           </Pressable>
 
@@ -249,10 +256,10 @@ export default function ResumeReadingSheet({
           ) : null}
 
           <Pressable
-            onPress={onStartOver}
+            onPress={onReadAgain ? onResume : onStartOver}
             accessibilityRole="button"
-            accessibilityLabel="Start over from the beginning"
-            testID="resume-start-over"
+            accessibilityLabel={onReadAgain ? undefined : 'Start over from the beginning'}
+            testID={onReadAgain ? 'resume-last-read' : 'resume-start-over'}
             style={({ pressed }) => [
               styles.secondaryBtn,
               {
@@ -271,9 +278,9 @@ export default function ResumeReadingSheet({
                 },
               ]}
             >
-              आरंभ से पढ़ें · Start Over
+              {onReadAgain ? 'अंतिम पठित स्थान खोलें · Open last read place' : 'आरंभ से पढ़ें · Start Over'}
             </Text>
-            {coverageHi ? (
+            {coverageHi && !onReadAgain ? (
               // Start Over moves only the position; read marks are separate (design.md §84).
               <Text style={[styles.btnCaption, { color: colors.inkMuted }]}>
                 पठित चिह्न बने रहेंगे · Read marks stay

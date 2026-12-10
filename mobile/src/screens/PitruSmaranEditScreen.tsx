@@ -23,6 +23,7 @@ import {
 import { LUNAR_MONTH_NAMES_EN, LUNAR_MONTH_NAMES_HI, PAKSHA_NAMES_EN, PAKSHA_NAMES_HI } from '@/panchang/names';
 import { useTheme } from '@/theme/ThemeContext';
 import KeyboardAwareScrollView from '@/components/KeyboardAwareScrollView';
+import { useDiscardGuard } from '@/screens/_useDiscardGuard';
 import { fontFamilies } from '@/theme/typography';
 import { contentByLang } from '@/utils/localize';
 import { scriptBodyFont, scriptTitleFont } from '@/utils/langType';
@@ -100,6 +101,13 @@ export default function PitruSmaranEditScreen({ navigation, route }: Props) {
 
   const parsedDate = useMemo(() => parseCivilDate(dateText), [dateText]);
 
+  // Unsaved-changes guard: what the form opened with, against what it holds now.
+  const [opened] = useState({ relation, name, unknownTithi, lunarMonth, paksha, tithi });
+  const dirty =
+    relation !== opened.relation || name !== opened.name || unknownTithi !== opened.unknownTithi ||
+    lunarMonth !== opened.lunarMonth || paksha !== opened.paksha || tithi !== opened.tithi || dateText !== '';
+  const { allowLeave, discardDialog } = useDiscardGuard(navigation, dirty);
+
   // Deriving the tithi is an astronomy solve — run it off the render path.
   useEffect(() => {
     if (mode !== 'date' || !parsedDate) {
@@ -169,6 +177,7 @@ export default function PitruSmaranEditScreen({ navigation, route }: Props) {
     } finally {
       setIsSaving(false);
     }
+    allowLeave();
     navigation.goBack();
   };
 
@@ -520,6 +529,7 @@ export default function PitruSmaranEditScreen({ navigation, route }: Props) {
           onSelect={(key) => setDateText(civilDateTextFromKey(key))}
           onClose={() => setDatePickerVisible(false)}
         />
+        {discardDialog}
       </SafeAreaView>
     </View>
   );

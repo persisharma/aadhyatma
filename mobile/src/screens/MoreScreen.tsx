@@ -439,16 +439,14 @@ export default function MoreScreen({ navigation }: Props) {
                   }
                   testID="more-janma-tithi"
                 />
-                {/* वास्तु दिशा (PRD-24) — the More-row NEW state for one release,
-                    the widget-gallery pattern. */}
+                {/* वास्तु दिशा (PRD-24). Its launch NEW state was retired with the
+                    Daan and Widgets rows' (December 2026, design.md §37). */}
                 <SettingsRow
                   icon="purpose"
                   label={pick(lang, { hi: 'वास्तु दिशा', en: 'Vastu Disha', gu: 'વાસ્તુ દિશા', kn: 'ವಾಸ್ತು ದಿಶಾ', mr: 'वास्तु दिशा', te: 'వాస్తు దిశ' })}
                   labelFontFamily={labelFont}
-                  state="NEW"
-                  stateFontFamily={fontFamilies.interSemiBold}
                   onPress={() => navigation.navigate('VastuDisha')}
-                  accessibilityLabel="Vastu Disha, new"
+                  accessibilityLabel="Vastu Disha"
                   testID="more-vastu-disha"
                 />
                 {/* दान-पुण्य (PRD-26) — the educate-first giving layer. */}
@@ -456,10 +454,8 @@ export default function MoreScreen({ navigation }: Props) {
                   icon="daan"
                   label={pick(lang, { hi: 'दान-पुण्य', en: 'Daan Punya', gu: 'દાન-પુણ્ય', kn: 'ದಾನ-ಪುಣ್ಯ', mr: 'दान-पुण्य', te: 'దాన-పుణ్యం' })}
                   labelFontFamily={labelFont}
-                  state="NEW"
-                  stateFontFamily={fontFamilies.interSemiBold}
                   onPress={() => navigation.navigate('DaanPunya')}
-                  accessibilityLabel="Daan Punya, new"
+                  accessibilityLabel="Daan Punya"
                   testID="more-daan-punya"
                 />
               </View>
@@ -519,10 +515,8 @@ export default function MoreScreen({ navigation }: Props) {
                   icon="widgets"
                   label={pick(lang, { hi: 'होम-स्क्रीन विजेट', en: 'Home-Screen Widgets', gu: 'હોમ-સ્ક્રીન વિજેટ', kn: 'ಹೋಮ್-ಸ್ಕ್ರೀನ್ ವಿಜೆಟ್', mr: 'होम-स्क्रीन विजेट', te: 'హోమ్-స్క్రీన్ విడ్జెట్‌లు' })}
                   labelFontFamily={labelFont}
-                  state="NEW"
-                  stateFontFamily={fontFamilies.interSemiBold}
                   onPress={() => navigation.navigate('WidgetGallery')}
-                  accessibilityLabel="Home-Screen Widgets, new"
+                  accessibilityLabel="Home-Screen Widgets"
                   testID="more-home-widgets"
                 />
                 <SettingsRow
