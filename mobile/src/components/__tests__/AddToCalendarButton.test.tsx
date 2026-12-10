@@ -49,7 +49,7 @@ test('a device with no share sheet is told so, and nothing is written', async ()
   const tree = render(() => EVENT);
   await act(async () => { button(tree).props.onPress(); });
   expect(mockWrite).not.toHaveBeenCalled();
-  expect(problem(tree).props.children).toBe('Sharing is not available on this device.');
+  expect(problem(tree).props.children).toBe('Sharing is not available right now.');
   act(() => tree.unmount());
 });
 

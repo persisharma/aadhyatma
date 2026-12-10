@@ -77,7 +77,7 @@ export default function JapamAlarmNotice({ outcome, lang, onDismiss }: {
   onDismiss: () => void;
 }) {
   const { colors, spacing, radii, typography } = useTheme();
-  const font = scriptBodyFont(lang, typography.cardLatin.fontFamily);
+  const font = scriptBodyFont(lang, typography.meaning.fontFamily);
   const failed = outcome.kind !== 'set';
   const action = (label: string, onPress: () => void, testID: string) => (
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label} testID={testID} hitSlop={6}

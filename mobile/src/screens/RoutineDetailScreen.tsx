@@ -146,7 +146,7 @@ export default function RoutineDetailScreen({ navigation, route }: Props) {
                     alignItems: 'center',
                   }}
                 >
-                  <Text numberOfLines={1} style={{ fontFamily: scriptTitleFont(lang, typography.cardLatin.fontFamily), fontSize: 10, color: colors.inkMuted }}>
+                  <Text numberOfLines={1} style={{ fontFamily: scriptTitleFont(lang, typography.cardHindi.fontFamily), fontSize: 10, color: colors.inkMuted }}>
                     {weekdayShort(i, lang)}
                   </Text>
                   <Text
