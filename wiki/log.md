@@ -1700,3 +1700,7 @@ Updated [[subsystems/readers]] and design §82/§96 with 92 pt full-height readi
 ## [2026-12-10] ingest | Search feature doors (W7)
 
 Updated [[subsystems/ask]], design §36/§36.1 and RULEBOOK §7: one `navigation/featureDoors.ts` registry feeds Search's Features rows and the Library "All features" grid; settings sheets open in place; deity hits open `DeityDetail`.
+
+## [2026-12-10] ingest | Saved verses: one name, two stacks (W8)
+
+Updated design §24/§37 and RULEBOOK §6/§6.0.1: the feature is "संग्रह / Saved verses" everywhere; `Wishlist` is registered on Home and More from `SavedVersesStackParamList`; Back from a saved verse returns to the list; chaptered rows use `formatLocation`; the empty state is authored in six languages. Bookmark ids unchanged.

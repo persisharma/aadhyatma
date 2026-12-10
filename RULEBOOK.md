@@ -312,7 +312,7 @@ The slash command runs the first three; the human PR author runs the rest.
 
 ## 6. Navigation architecture
 
-The app uses a bottom tab bar with **five tabs** (`mobile/src/navigation/TabNavigator.tsx`): Home, Bhakti (Daily Bhakti), Panchang, Bhajan (Audio), and More. There is no Bookmarks tab — saved verses live at More → Wishlist (design.md §24). The tab bar **stays visible inside readers**; only the routes listed in `IMMERSIVE_HOME_ROUTES` (currently `VratKathaReader`) hide it. See design.md §17 for the full bar spec.
+The app uses a bottom tab bar with **five tabs** (`mobile/src/navigation/TabNavigator.tsx`): Home, Bhakti (Daily Bhakti), Panchang, Bhajan (Audio), and More. There is no Bookmarks tab — saved verses (**संग्रह / Saved verses**, the one user-facing name; `Wishlist` is only the route name) open from Settings, the Library shortcut and the Search door (design.md §24). The tab bar **stays visible inside readers**; only the routes listed in `IMMERSIVE_HOME_ROUTES` (currently `VratKathaReader`) hide it. See design.md §17 for the full bar spec.
 
 Saved Verses may migrate or change bookmarks only after reading and validating the entire stored array. On an unreadable value, preserve the stored bytes and offer Retry on the existing Wishlist screen.
 
@@ -346,6 +346,8 @@ The contract for such a flow:
 2. **Register the same components in every hosting navigator**, and type the screens against the shared list (`NativeStackScreenProps<VidhiStackParamList, …>`), never against one stack — one component serves all mountings.
 3. **Every door pushes in place.** No `navigate('<Other>Tab', …)` from a door on a tab that hosts the flow.
 4. **A genuine cross-stack hop stays runtime-checked.** Where a flow hands off to a screen that may not live on its current stack (vidhi conduct → shipped readers), use `navigateToHomeStackTarget` (`navigation/entryRoutes.ts`): it pushes in place when the enclosing stack registers the target route and falls back to the Home tab when it does not. If the product copy promises return to the current step, mount that reader locally too — the personal-tithi guide therefore registers `GitaReader` on More, and its Back path is test-pinned.
+
+Saved verses is the third such flow: `SavedVersesStackParamList` (`Wishlist`) is intersected into the Home and More param lists and the one `WishlistScreen` is registered on both. Its reader hand-off follows rule 4: push in place where the enclosing stack registers the reader; from the More mounting, open the Home-stack list first and the reader on top, so Back from a saved verse returns to the list (`navigation/__tests__/tabTargets.test.ts`, `screens/__tests__/WishlistScreen.test.tsx`). Saved bookmark ids and the stored array are never touched by navigation.
 
 The bhajan text shelf (§34) is the second such flow: `BhajanStackParamList` is intersected into the Home and Audio param lists, and `BhajanList` / `BhajanReader` are registered on both stacks.
 

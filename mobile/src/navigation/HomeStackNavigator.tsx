@@ -40,6 +40,9 @@ const VidhiCatalogScreen = lazyScreen('VidhiCatalog', 2, () => import('@/screens
 
 // depth 3 — reached from a depth-2 screen
 const AartiReaderScreen = lazyScreen('AartiReader', 3, () => import('@/screens/AartiReaderScreen'));
+// Saved verses — also hosted by the More stack (RULEBOOK §6.0.1), so a saved
+// verse opened from the Library door returns to the list on Back.
+const SavedVersesScreen = lazyScreen('SavedVerses', 3, () => import('@/screens/WishlistScreen'));
 // Bhajan text shelf — also hosted by the Bhajan tab's stack (RULEBOOK §6.0.1).
 const BhajanListScreen = lazyScreen('BhajanList', 3, () => import('@/screens/BhajanListScreen'));
 const BhajanReaderScreen = lazyScreen('BhajanReader', 3, () => import('@/screens/BhajanReaderScreen'));
@@ -281,6 +284,7 @@ export default function HomeStackNavigator() {
         component={AartiReaderScreen}
         options={{ gestureEnabled: false, animation: 'fade' }}
       />
+      <Stack.Screen name="Wishlist" component={SavedVersesScreen} />
       <Stack.Screen name="BhajanList" component={BhajanListScreen} />
       <Stack.Screen
         name="BhajanReader"

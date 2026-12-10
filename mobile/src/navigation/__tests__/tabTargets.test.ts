@@ -95,6 +95,23 @@ describe('cross-tab navigation targets', () => {
     expect(entryRoutes.match(/initial: false \};/g)).toHaveLength(3);
   });
 
+  test('Saved verses is hosted by both stacks that have a door to it (RULEBOOK §6.0.1)', () => {
+    const read = (...rel: string[]) => fs.readFileSync(path.join(SRC, ...rel), 'utf8');
+    expect(read('navigation', 'HomeStackNavigator.tsx')).toContain('name="Wishlist"');
+    expect(read('navigation', 'MoreStackNavigator.tsx')).toContain('name="Wishlist"');
+    const types = read('navigation', 'types.ts');
+    // Declared once, in the shared list, and intersected into both stacks.
+    expect(types.match(/^\s*Wishlist:/gm)).toHaveLength(1);
+    expect(types).toMatch(/export type HomeStackParamList = [^{]*SavedVersesStackParamList &/);
+    expect(types).toMatch(/export type MoreStackParamList = [^{]*SavedVersesStackParamList &/);
+    const screen = read('screens', 'WishlistScreen.tsx');
+    expect(screen).toContain("NativeStackScreenProps<SavedVersesStackParamList, 'Wishlist'>");
+    // The Library door pushes in place; it never hops to the More tab.
+    const library = read('screens', 'ReadingLibraryScreen.tsx');
+    expect(library).toContain("navigation.navigate('Wishlist')");
+    expect(library).not.toMatch(/moreTabTarget\('Wishlist'\)/);
+  });
+
   test('the All features widget shortcut preserves the More stack', () => {
     // The regression that motivated this file: a cold tap on the DISCOVER
     // widgets card made WidgetGallery the More stack's initial route, stranding

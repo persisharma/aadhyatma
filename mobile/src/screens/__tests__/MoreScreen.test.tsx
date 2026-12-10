@@ -107,7 +107,7 @@ describe('MoreScreen (redesign)', () => {
   test('renders the practice/app/info rows with their a11y labels', async () => {
     const tree = await renderMore(makeNav());
     expect(byLabel(tree, 'Open Sadhak profile')).toBeDefined();
-    expect(byLabel(tree, 'Wishlist, 0 verses saved')).toBeDefined();
+    expect(byLabel(tree, 'Saved verses, 0 verses saved')).toBeDefined();
     expect(byLabel(tree, 'Reminders, daily verse on at 07:00')).toBeDefined();
     expect(byLabel(tree, 'Japam alarms, none set')).toBeDefined();
     expect(byLabel(tree, 'Language, Hindi')).toBeDefined();
@@ -143,7 +143,7 @@ describe('MoreScreen (redesign)', () => {
     const tree = await renderMore(nav);
     act(() => byLabel(tree, 'Open Sadhak profile').props.onPress());
     expect(nav.navigate).toHaveBeenCalledWith('Profile');
-    act(() => byLabel(tree, 'Wishlist, 0 verses saved').props.onPress());
+    act(() => byLabel(tree, 'Saved verses, 0 verses saved').props.onPress());
     expect(nav.navigate).toHaveBeenCalledWith('Wishlist');
     act(() => byLabel(tree, 'Reminders, daily verse on at 07:00').props.onPress());
     expect(nav.navigate).toHaveBeenCalledWith('Reminders');
@@ -239,7 +239,7 @@ describe('MoreScreen (redesign)', () => {
       'Open Sadhak profile',
       'Reminders,',
       'Japam alarms,',
-      'Wishlist,',
+      'Saved verses,',
       'Kul Parampara',
       'Pitru Smaran,',
       'Janma Tithi,',

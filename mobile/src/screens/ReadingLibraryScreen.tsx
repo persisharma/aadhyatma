@@ -356,6 +356,16 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
                     >
                       <CardSingleTitle titleHi={kathas.hi} titleEn={kathas.en} />
                     </ListCard>
+                    {/* The Library's door to saved verses (design.md §24): pushes
+                        the list on this stack, so Back from a verse returns to it. */}
+                    <ListCard
+                      testID="library-saved-verses"
+                      style={styles.shortcut}
+                      leading={<CardThumb><CategoryIcon iconKey="granth" /></CardThumb>}
+                      onPress={() => navigation.navigate('Wishlist')}
+                    >
+                      <CardSingleTitle titleHi="संग्रह" titleEn="Saved verses" />
+                    </ListCard>
                   </View>
                 </>
               )}

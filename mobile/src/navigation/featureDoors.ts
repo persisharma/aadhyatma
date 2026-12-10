@@ -72,7 +72,7 @@ export const FEATURE_DOORS: readonly FeatureDoor[] = [
   { id: 'namkaran', hi: 'नामकरण', en: 'Namkaran', icon: 'insight', group: 'tool', target: panchang('Namkaran'), keywords: ['namkaran', 'naamkaran', 'baby name', 'baby names', 'naming'] },
   { id: 'my-vrat', hi: 'मेरे व्रत', en: 'My vrats', icon: 'vrat', group: 'tool', target: panchang('MyVrat'), keywords: ['mere vrat', 'my vrat', 'vrat reminder', 'व्रत स्मरण', 'upvas', 'उपवास'] },
   { id: 'vastu', hi: 'वास्तु दिशा', en: 'Vastu compass', icon: 'purpose', group: 'tool', grid: false, target: more('VastuDisha'), keywords: ['vastu', 'vaastu', 'वास्तु', 'compass', 'disha', 'दिशा'] },
-  { id: 'saved-verses', hi: 'संग्रह', en: 'Saved verses', icon: 'granth', group: 'tool', target: more('Wishlist'), keywords: ['sangrah', 'saved', 'bookmark', 'bookmarks', 'wishlist', 'विशलिस्ट', 'favourites', 'favorites'] },
+  { id: 'saved-verses', hi: 'संग्रह', en: 'Saved verses', icon: 'granth', group: 'tool', target: home('Wishlist'), keywords: ['sangrah', 'saved', 'bookmark', 'bookmarks', 'wishlist', 'विशलिस्ट', 'favourites', 'favorites'] },
   { id: 'bhajan', hi: 'भजन', en: 'Bhajan audio', icon: 'bhajan', group: 'tool', target: { kind: 'tab', tab: 'AudioTab' }, keywords: ['audio', 'music', 'संगीत'], soloKeywords: ['bhajan', 'songs'] },
   // Settings destinations.
   { id: 'reminders', hi: 'स्मरण', en: 'Reminders', icon: 'muhurat', group: 'setting', target: more('Reminders'), keywords: ['reminder', 'reminders', 'smaran', 'notification', 'notifications', 'सूचना', 'नोटिफिकेशन', 'रिमाइंडर', 'daily verse time'] },

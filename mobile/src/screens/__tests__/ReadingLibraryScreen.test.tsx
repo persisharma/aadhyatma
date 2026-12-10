@@ -118,3 +118,10 @@ test('All features renders the shared feature-door registry and its doors open t
   act(() => tree.root.findByType(TextField).props.onChangeText('guna'));
   expect(tree.root.findAll(node => node.props.title === 'Guna Milan').length).toBeGreaterThan(0);
 });
+
+test('the Library has a Saved verses door that pushes the list on the Home stack', async () => {
+  await mount();
+  const door = tree.root.findAllByType(ListCard).find(card => card.props.testID === 'library-saved-verses')!;
+  act(() => door.props.onPress());
+  expect(navigation.navigate).toHaveBeenCalledWith('Wishlist');
+});
