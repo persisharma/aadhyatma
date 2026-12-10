@@ -1712,3 +1712,7 @@ Updated [[japam]], [[japam-alarms]] and design §35/§35.1/§35.2a: the counter 
 ## [2026-12-10] ingest | W16 routine creation and editing
 
 Updated [[routine]] and design §45: a routine can be created without typing a name, Add Content pins Done with a count, weekday chips are localized and 44 pt, a japam item's mala target can be set, and Routine Detail can rename a routine and reorder its items. Stored shape unchanged.
+
+## [2026-12-10] ingest | W17 audio controls
+
+Updated [[audio]] and design §34: Now Playing has a speed chip on the saved rate, a wall-clock sleep timer, a draggable 44 pt seek bar and a minimise caret (✕ now only means stop on the mini-player); next and auto-advance stay within the Bhajan tab's deity filter.

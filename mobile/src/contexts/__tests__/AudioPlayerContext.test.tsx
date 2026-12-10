@@ -528,3 +528,123 @@ describe('AudioPlayerContext position isolation (PERF-02)', () => {
     expect('positionSec' in ctx).toBe(false);
   });
 });
+
+describe('W17: deity queue', () => {
+  const krishna = AUDIO_TRACKS.filter((t) => t.deity === 'krishna');
+  const lastKrishna = krishna[krishna.length - 1];
+
+  test('next and previous stay within the deity the track was started from, wrapping inside it', async () => {
+    mount();
+    expect(krishna.length).toBeGreaterThan(2);
+    await act(async () => { ctx.playTrack(krishna[0], { deity: 'krishna' }); await tick(); });
+    await emitStatus({ isLoaded: true, playing: true, currentTime: 1, duration: 100 });
+    for (let i = 1; i <= krishna.length; i++) {
+      await act(async () => { ctx.skipToNext(); await tick(); });
+      expect(ctx.currentTrack?.id).toBe(krishna[i % krishna.length].id);
+      expect(ctx.currentTrack?.deity).toBe('krishna');
+    }
+    await act(async () => { ctx.skipToPrevious(); await tick(); });
+    expect(ctx.currentTrack?.id).toBe(lastKrishna.id);
+  });
+
+  test('auto-advance stops at the end of the deity instead of rolling into another one', async () => {
+    mount();
+    await act(async () => { ctx.playTrack(lastKrishna, { deity: 'krishna' }); await tick(); });
+    await emitStatus({ isLoaded: true, playing: true, currentTime: 1, duration: lastKrishna.durationSec ?? 100 });
+    await emitFinished(lastKrishna);
+    expect(ctx.currentTrack?.id).toBe(lastKrishna.id);
+    // The same track without a filter rolls on through the whole library.
+    const index = AUDIO_TRACKS.findIndex((t) => t.id === lastKrishna.id);
+    if (index < AUDIO_TRACKS.length - 1) {
+      await act(async () => { ctx.stop(); });
+      await startPlaying(lastKrishna);
+      await emitFinished(lastKrishna);
+      expect(ctx.currentTrack?.id).toBe(AUDIO_TRACKS[index + 1].id);
+    }
+  });
+
+  test('a track started without a filter, or after Stop, uses the whole library', async () => {
+    mount();
+    await act(async () => { ctx.playTrack(krishna[0], { deity: 'krishna' }); await tick(); });
+    await act(async () => { ctx.stop(); });
+    await startPlaying(AUDIO_TRACKS[0]);
+    await act(async () => { ctx.skipToNext(); await tick(); });
+    expect(ctx.currentTrack?.id).toBe(AUDIO_TRACKS[1].id);
+  });
+});
+
+describe('W17: sleep timer', () => {
+  beforeEach(() => { jest.useFakeTimers({ doNotFake: ['setImmediate', 'nextTick'] }).setSystemTime(new Date(2026, 11, 10, 22, 0, 0)); });
+  afterEach(() => { jest.useRealTimers(); });
+  const playing = (t: AudioTrack, currentTime: number) =>
+    emitStatus({ isLoaded: true, playing: true, currentTime, duration: t.durationSec ?? 100 });
+
+  test('pauses on the first status tick at or after the wall-clock deadline, with no timer of its own', async () => {
+    mount();
+    await startPlaying(track);
+    // No long JS timer backs the sleep timer: nothing is scheduled for minutes ahead.
+    const scheduled = jest.spyOn(global, 'setTimeout');
+    await act(async () => { ctx.setSleepTimer(15); });
+    expect(scheduled.mock.calls.filter(([, ms]) => typeof ms === 'number' && ms >= 60_000)).toEqual([]);
+    scheduled.mockRestore();
+    expect(ctx.sleepTimerEndsAt).toBe(Date.now() + 15 * 60_000);
+    mockPlayer.pause.mockClear();
+
+    jest.setSystemTime(Date.now() + 14 * 60_000 + 59_000);
+    await playing(track, 30);
+    expect(mockPlayer.pause).not.toHaveBeenCalled();
+
+    // The clock jumps past the deadline (a suspended app): the next tick still pauses.
+    jest.setSystemTime(Date.now() + 10 * 60_000);
+    await playing(track, 31);
+    expect(mockPlayer.pause).toHaveBeenCalledTimes(1);
+    expect(ctx.sleepTimerEndsAt).toBeNull();
+    expect(ctx.currentTrack?.id).toBe(track.id); // paused, not stopped
+
+    await playing(track, 32);
+    expect(mockPlayer.pause).toHaveBeenCalledTimes(1);
+  });
+
+  test('cancelling, and Stop, clear the deadline', async () => {
+    mount();
+    await startPlaying(track);
+    await act(async () => { ctx.setSleepTimer(30); });
+    await act(async () => { ctx.setSleepTimer(null); });
+    expect(ctx.sleepTimerEndsAt).toBeNull();
+    await act(async () => { ctx.setSleepTimer(30); });
+    await act(async () => { ctx.stop(); });
+    expect(ctx.sleepTimerEndsAt).toBeNull();
+    mockPlayer.pause.mockClear();
+    jest.setSystemTime(Date.now() + 60 * 60_000);
+    await startPlaying(track);
+    await playing(track, 5);
+    expect(mockPlayer.pause).toHaveBeenCalledTimes(1); // only the outgoing-track pause in playTrack
+  });
+
+  test('the timer spans tracks, and an expired one does not cut off a later resume', async () => {
+    mount();
+    await startPlaying(track);
+    await act(async () => { ctx.setSleepTimer(15); });
+    const endsAt = ctx.sleepTimerEndsAt;
+    await act(async () => { ctx.skipToNext(); await tick(); });
+    expect(ctx.sleepTimerEndsAt).toBe(endsAt);
+    // Paused by hand; the deadline passes while nothing ticks; then the user resumes.
+    await emitStatus({ isLoaded: true, playing: false, currentTime: 5, duration: 100 });
+    jest.setSystemTime(Date.now() + 20 * 60_000);
+    mockPlayer.pause.mockClear();
+    await act(async () => { ctx.togglePlay(); });
+    expect(ctx.sleepTimerEndsAt).toBeNull();
+    await emitStatus({ isLoaded: true, playing: true, currentTime: 6, duration: 100 });
+    expect(mockPlayer.pause).not.toHaveBeenCalled();
+  });
+
+  test('nonsense durations are ignored or capped', async () => {
+    mount();
+    await act(async () => { ctx.setSleepTimer(Number.NaN); });
+    expect(ctx.sleepTimerEndsAt).toBeNull();
+    await act(async () => { ctx.setSleepTimer(-5); });
+    expect(ctx.sleepTimerEndsAt).toBeNull();
+    await act(async () => { ctx.setSleepTimer(1e9); });
+    expect(ctx.sleepTimerEndsAt).toBe(Date.now() + 24 * 60 * 60_000);
+  });
+});

@@ -66,6 +66,32 @@ appId: com.prashantsharma.vedansh
 - takeScreenshot: e2e-shots/now-playing-loop-reachable
 - tapOn: "Toggle loop"
 
+# W17 controls (design.md §34): the speed chip steps the saved rate, the sleep
+# chip sets and then cancels a timer, and the seek bar is present.
+- assertVisible:
+    id: "now-playing-seek"
+- tapOn:
+    id: "now-playing-speed"
+- assertVisible: "1.25×"
+- tapOn:
+    id: "now-playing-speed"
+- tapOn:
+    id: "now-playing-speed"
+- tapOn:
+    id: "now-playing-speed"
+- assertVisible: "1×"
+- tapOn:
+    id: "now-playing-sleep"
+- assertVisible: "15 min|15 मि|15 મિ|15 ನಿ|15 ని"
+- tapOn:
+    id: "now-playing-sleep"
+- tapOn:
+    id: "now-playing-sleep"
+- tapOn:
+    id: "now-playing-sleep"
+- tapOn:
+    id: "now-playing-sleep"
+
 # Collapse the player, then stop + close to leave clean state.
 - tapOn: "Minimize player"
 - waitForAnimationToEnd
