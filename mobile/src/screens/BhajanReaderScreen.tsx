@@ -20,6 +20,7 @@ import BookmarkButton from '@/components/BookmarkButton';
 import ShareButton from '@/components/ShareButton';
 import VersePage from '@/components/VersePage';
 import LanguageToggle from '@/components/LanguageToggle';
+import JumpToStartButton from '@/components/JumpToStartButton';
 import ReadingProgressBar from '@/components/ReadingProgressBar';
 import AddToRoutineButton from '@/components/AddToRoutineButton';
 import ReadAloudButton from '@/components/readAloud/ReadAloudButton';
@@ -55,6 +56,10 @@ export default function BhajanReaderScreen({ navigation, route }: Props) {
   const listRef = useRef<FlatList<BhajanVerse>>(null);
   const initialIndex = clampIndex(route.params.initialIndex, verses.length);
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
+  const goToStart = useCallback(() => {
+    listRef.current?.scrollToIndex({ index: 0, animated: true });
+    setCurrentIndex(0);
+  }, []);
 
   // Hooks run before the missing-payload exit below (rules of hooks).
   const { readAloud, autoSlide } = useReaderPlayback({
@@ -130,7 +135,7 @@ export default function BhajanReaderScreen({ navigation, route }: Props) {
 
         <ReadingProgressBar current={currentIndex + 1} total={verses.length} />
 
-        <ReaderControlRow leading={<AutoSlideButton control={autoSlide} floating={false} />}
+        <ReaderControlRow quickSettings leading={<AutoSlideButton control={autoSlide} floating={false} />}
           trailing={<ReadAloudButton control={readAloud} />}>
           <LanguageToggle />
           <AddToRoutineButton sourceId={sourceId} />
@@ -218,6 +223,7 @@ export default function BhajanReaderScreen({ navigation, route }: Props) {
             onScrollToIndexFailed={() => undefined}
             style={styles.list}
           />
+          {currentIndex > 0 && <JumpToStartButton onPress={goToStart} lang={lang} />}
           <View style={styles.dotsOverlay}>
             <View style={styles.dots}>
               {dotStyles.map((isCurrent, i) => (

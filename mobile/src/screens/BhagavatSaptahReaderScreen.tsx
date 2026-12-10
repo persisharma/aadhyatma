@@ -1,11 +1,13 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { FlatList, StyleSheet, View, useWindowDimensions, type ViewToken } from 'react-native';
+import { FlatList, StyleSheet, useWindowDimensions, type ViewToken } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import AutoSlideButton from '@/components/AutoSlideButton';
 import BookmarkButton from '@/components/BookmarkButton';
 import LanguageToggle from '@/components/LanguageToggle';
+import ReaderControlRow from '@/components/ReaderControlRow';
+import ShareButton from '@/components/ShareButton';
 import ReaderHeader from '@/components/ReaderHeader';
 import ReaderPageCounter from '@/components/ReaderPageCounter';
 import ReadingProgressBar from '@/components/ReadingProgressBar';
@@ -17,7 +19,9 @@ import { SAPTAH_ID, saptahDays, storiesForDay, type SaptahStory } from '@/data/b
 import { useGitaLanguage } from '@/data/gita/language';
 import type { RootStackParamList } from '@/navigation/types';
 import { useTheme } from '@/theme/ThemeContext';
-import { contentByLang } from '@/utils/localize';
+import { contentByLang, pick } from '@/utils/localize';
+import { saptahStoryShareable } from '@/utils/shareContent';
+import { useShare } from '@/utils/shareVerse';
 import { useReadDwell } from './_useReadDwell';
 import { useReadingComplete } from './_useReadingComplete';
 import { useReaderJump } from './_useReaderJump';
@@ -42,6 +46,7 @@ function DayReader({ navigation, route, day }: Props & { day: number }) {
   const [index, setIndex] = useState(start);
   const { setProgress } = useReadingProgress(start, route.params.openedBeforeHydration);
   const { addBookmark, removeBookmark, isBookmarked } = useBookmarks();
+  const { share, busy } = useShare();
   const listRef = useRef<FlatList<SaptahStory>>(null);
   const { readAloud, autoSlide } = useReaderPlayback({ sourceId: `${SAPTAH_ID}-${day}`,
     data, offset: 0, verseCount: total, currentIndex: index, listRef });
@@ -71,16 +76,17 @@ function DayReader({ navigation, route, day }: Props & { day: number }) {
     <ReaderHeader title={text(`भागवत · दिन ${day}`, `Bhagavat · Day ${day}`)} onBack={() => navigation.goBack()}
       right={<ReaderPageCounter current={index + 1} total={total} titles={data.map(s => text(s.titleHi, s.titleEn))} {...jump} />} />
     <ReadingProgressBar current={index + 1} total={total} />
-    <View style={styles.toolbar}>
-      <AutoSlideButton control={autoSlide} floating={false} />
+    <ReaderControlRow quickSettings leading={<AutoSlideButton control={autoSlide} floating={false} />}
+      trailing={<ReadAloudButton control={readAloud} />}>
       <LanguageToggle compact />
-      <ReadAloudButton control={readAloud} />
       <BookmarkButton isBookmarked={isBookmarked(bookmarkId)} onToggle={() => {
         if (isBookmarked(bookmarkId)) removeBookmark(bookmarkId);
         else addBookmark({ id: bookmarkId, sourceId: SAPTAH_ID, chapter: day, verseIndex: index,
           savedAt: Date.now(), previewHi: story.titleHi, previewEn: story.titleEn });
       }} />
-    </View>
+      <ShareButton busy={busy} onPress={() => { if (story) void share(saptahStoryShareable(story, dayEntry), lang); }}
+        accessibilityLabel={pick(lang, { hi: 'कथा साझा करें', en: 'Share katha', gu: 'કથા શેર કરો', kn: 'ಕಥೆ ಹಂಚಿಕೊಳ್ಳಿ', mr: 'कथा शेअर करा', te: 'కథను పంచుకోండి' })} />
+    </ReaderControlRow>
     <FlatList key={width} ref={listRef} data={data} horizontal pagingEnabled initialScrollIndex={index}
       initialNumToRender={1} windowSize={3} showsHorizontalScrollIndicator={false}
       getItemLayout={(_, i) => ({ length: width, offset: width * i, index: i })}
@@ -99,5 +105,4 @@ function DayReader({ navigation, route, day }: Props & { day: number }) {
 }
 const styles = StyleSheet.create({
   fill: { flex: 1 },
-  toolbar: { flexDirection: 'row', justifyContent: 'space-evenly', alignItems: 'center', flexWrap: 'wrap', paddingVertical: 6 },
 });

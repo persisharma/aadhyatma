@@ -11,7 +11,7 @@ import { fontFamilies } from '@/theme/typography';
 import { pick, type LocalizedStrings } from '@/utils/localize';
 import { pillTextStyle, scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 import { useRoutines } from '@/contexts/RoutineContext';
-import type { RoutineScheduleMode } from '@/data/routine/types';
+import { suggestRoutineName, type RoutineScheduleMode } from '@/data/routine/types';
 import type { HomeStackParamList } from '@/navigation/types';
 
 type Props = NativeStackScreenProps<HomeStackParamList, 'RoutineCreate'>;
@@ -19,18 +19,22 @@ type Props = NativeStackScreenProps<HomeStackParamList, 'RoutineCreate'>;
 export default function CreateRoutineScreen({ navigation }: Props) {
   const { colors, typography, spacing, radii } = useTheme();
   const { lang } = useGitaLanguage();
-  const { createRoutine } = useRoutines();
+  const { createRoutine, routines } = useRoutines();
+  // A name is optional: left blank, the routine takes this suggestion (W16).
+  const suggested = suggestRoutineName(routines);
 
   const [step, setStep] = useState<'choose' | 'name' | 'mode'>('choose');
   const [nameHi, setNameHi] = useState('');
   const [nameEn, setNameEn] = useState('');
   const [mode, setMode] = useState<RoutineScheduleMode | null>(null);
 
-  const nameReady = nameHi.trim().length > 0 || nameEn.trim().length > 0;
+  const typed = nameHi.trim().length > 0 || nameEn.trim().length > 0;
 
   const create = () => {
-    if (!mode || !nameReady) return;
-    const id = createRoutine(nameHi || nameEn, nameEn || nameHi, mode);
+    if (!mode) return;
+    const id = typed
+      ? createRoutine(nameHi.trim() || nameEn, nameEn.trim() || nameHi, mode)
+      : createRoutine(suggested.hi, suggested.en, mode);
     if (!id) return;
     navigation.replace('RoutineAddItems', { routineId: id });
   };
@@ -109,7 +113,7 @@ export default function CreateRoutineScreen({ navigation }: Props) {
               />
               <Field
                 label={pick(lang, { hi: 'हिंदी नाम', en: 'Hindi name', gu: 'હિન્દી નામ', kn: 'ಹಿಂದಿ ಹೆಸರು', mr: 'हिंदी नाव', te: 'హిందీ పేరు' })}
-                placeholder="प्रातः साधना"
+                placeholder={suggested.hi}
                 value={nameHi}
                 onChangeText={setNameHi}
                 lang={lang}
@@ -120,7 +124,7 @@ export default function CreateRoutineScreen({ navigation }: Props) {
               />
               <Field
                 label={pick(lang, { hi: 'अंग्रेज़ी नाम', en: 'English name', gu: 'અંગ્રેજી નામ', kn: 'ಇಂಗ್ಲಿಷ್ ಹೆಸರು', mr: 'इंग्रजी नाव', te: 'ఇంగ్లీష్ పేరు' })}
-                placeholder="Morning Sadhana"
+                placeholder={suggested.en}
                 value={nameEn}
                 onChangeText={setNameEn}
                 lang={lang}
@@ -129,10 +133,22 @@ export default function CreateRoutineScreen({ navigation }: Props) {
                 radii={radii}
                 spacing={spacing}
               />
+              <Text
+                testID="routine-name-hint"
+                style={{ fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 13, lineHeight: 20, color: colors.inkMuted, marginBottom: spacing.md }}
+              >
+                {pick(lang, {
+                  hi: `नाम लिखना ज़रूरी नहीं — खाली छोड़ने पर “${suggested.hi}” रहेगा। बाद में बदल सकते हैं।`,
+                  en: `A name is optional — left blank, it will be “${suggested.en}”. You can rename it later.`,
+                  gu: `નામ લખવું જરૂરી નથી — ખાલી રાખશો તો “${suggested.hi}” રહેશે. પછી બદલી શકાશે.`,
+                  kn: `ಹೆಸರು ಕಡ್ಡಾಯವಲ್ಲ — ಖಾಲಿ ಬಿಟ್ಟರೆ “${suggested.hi}” ಎಂದಿರುತ್ತದೆ. ನಂತರ ಬದಲಾಯಿಸಬಹುದು.`,
+                  mr: `नाव लिहिणे आवश्यक नाही — रिकामे ठेवल्यास “${suggested.hi}” राहील. नंतर बदलता येईल.`,
+                  te: `పేరు తప్పనిసరి కాదు — ఖాళీగా వదిలితే “${suggested.hi}” ఉంటుంది. తర్వాత మార్చుకోవచ్చు.`,
+                })}
+              </Text>
               <PrimaryButton
                 label={pick(lang, { hi: 'आगे', en: 'Next', gu: 'આગળ', kn: 'ಮುಂದೆ', mr: 'पुढे', te: 'తదుపరి' })}
                 lang={lang}
-                disabled={!nameReady}
                 onPress={() => setStep('mode')}
                 colors={colors}
                 typography={typography}

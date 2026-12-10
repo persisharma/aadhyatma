@@ -16,6 +16,7 @@ import { ListingScope } from '@/components/ListingCard';
 import ReaderPageCounter from '@/components/ReaderPageCounter';
 import SaptahStoryPage from '@/components/SaptahStoryPage';
 import { verseLinesByLang } from '@/utils/localize';
+import { ShareProvider } from '@/utils/shareVerse';
 import BhagavatSaptahDaysScreen from '../BhagavatSaptahDaysScreen';
 import DayReader from '../BhagavatSaptahReaderScreen';
 
@@ -71,9 +72,9 @@ test('a saved prasang reopens at the same day and page through either return pat
   try {
     await act(async () => {
       tree = TestRenderer.create(<SafeAreaInsetsContext.Provider value={{ top: 0, bottom: 0, left: 0, right: 0 }}>
-        <GitaLanguageProvider><ReadingProgressProvider><BookmarksProvider><Probe />
+        <GitaLanguageProvider><ReadingProgressProvider><BookmarksProvider><Probe /><ShareProvider>
           <DayReader navigation={navigation as never} route={{ params: { chapter: 5, initialIndex: 2 } } as never} />
-        </BookmarksProvider></ReadingProgressProvider></GitaLanguageProvider>
+        </ShareProvider></BookmarksProvider></ReadingProgressProvider></GitaLanguageProvider>
       </SafeAreaInsetsContext.Provider>);
     });
     expect(tree.root.findByType(ReaderPageCounter).props.current).toBe(3);
@@ -94,9 +95,9 @@ test('the reader keeps the full day headline on its opening story', async () => 
     await act(async () => {
       tree = TestRenderer.create(
         <SafeAreaInsetsContext.Provider value={{ top: 0, bottom: 0, left: 0, right: 0 }}>
-          <GitaLanguageProvider initialLang="en"><ReadingProgressProvider><BookmarksProvider>
+          <GitaLanguageProvider initialLang="en"><ReadingProgressProvider><BookmarksProvider><ShareProvider>
             <DayReader navigation={{} as never} route={{ params: { chapter: 4 } } as never} />
-          </BookmarksProvider></ReadingProgressProvider></GitaLanguageProvider>
+          </ShareProvider></BookmarksProvider></ReadingProgressProvider></GitaLanguageProvider>
         </SafeAreaInsetsContext.Provider>,
       );
     });

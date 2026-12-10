@@ -5,6 +5,7 @@ import { fontFamilies } from '@/theme/typography';
 
 const HOLD_DELAY_MS = 350;
 const HOLD_INTERVAL_MS = 90;
+const CHEVRON_SLOP = { top: 6, bottom: 6, left: 2, right: 2 };
 
 /**
  * Chevron that steps once per tap and auto-repeats while held — makes
@@ -58,7 +59,9 @@ function RepeatChevron({
       onPressOut={stop}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
-      hitSlop={10}
+      // 44×32 box + 6pt above and below = a 44×44 target (design.md §12). The column's
+      // own padding keeps that slop inside the parent, where Android honours it.
+      hitSlop={CHEVRON_SLOP}
       style={({ pressed }) => [styles.chevron, pressed && { opacity: 0.5 }]}
     >
       <Text style={[styles.chevronText, { color }]}>{glyph}</Text>
@@ -112,10 +115,11 @@ const styles = StyleSheet.create({
   col: {
     alignItems: 'center',
     width: 48,
+    paddingTop: 6,
   },
   chevron: {
-    width: 36,
-    height: 26,
+    width: 44,
+    height: 32,
     alignItems: 'center',
     justifyContent: 'center',
   },

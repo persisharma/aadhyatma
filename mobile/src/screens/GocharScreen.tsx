@@ -13,6 +13,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import JyotishStateCard from '@/components/JyotishStateCard';
 import BirthTimeNeededCard from '@/components/BirthTimeNeededCard';
+import PersonChips from '@/components/PersonChips';
 import { useGitaLanguage, type Lang } from '@/data/gita/language';
 import { backLabel } from '@/utils/a11yLabels';
 import { library } from '@/data/texts';
@@ -89,7 +90,7 @@ export default function GocharScreen({ navigation }: Props) {
   const { colors, typography, spacing, radii, elevation } = useTheme();
   const { lang } = useGitaLanguage();
   const rootNav = useNavigation<any>();
-  const { chart, loadState, profile, people, needsBirthTime } = useKundali();
+  const { chart, loadState, profile, people, needsBirthTime, activeId, selectPerson } = useKundali();
   const today = useMemo(() => new Date(), []);
 
   // Cheap solves render immediately; the ingress scans (day-walks over the
@@ -199,6 +200,19 @@ export default function GocharScreen({ navigation }: Props) {
           }}
           showsVerticalScrollIndicator={false}
         >
+          {/* The person switcher (§51a): with more than one saved person, whose chart
+              this is stays visible and can be changed here. */}
+          {people.length > 1 ? (
+            <PersonChips
+              people={people}
+              activeId={activeId}
+              lang={lang}
+              onSelect={(id) => { if (id !== activeId) void selectPerson(id); }}
+              labelHi="किसका गोचर"
+              labelEn="Whose Gochar"
+              selectAccessibilityLabel={(label) => `Show Gochar for ${label}`}
+            />
+          ) : null}
           <View style={styles.reflectionNote}>
             <View
               style={[

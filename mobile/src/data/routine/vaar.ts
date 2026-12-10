@@ -56,3 +56,18 @@ export const WEEKDAY_LABELS: readonly WeekdayLabel[] = [
   { hi: 'शुक्रवार', en: 'Friday', gu: 'શુક્રવાર', kn: 'ಶುಕ್ರವಾರ', mr: 'शुक्रवार', te: 'శుక్రవారం', short: 'Fri', shortHi: 'शुक्र' },
   { hi: 'शनिवार', en: 'Saturday', gu: 'શનિવાર', kn: 'ಶನಿವಾರ', mr: 'शनिवार', te: 'శనివారం', short: 'Sat', shortHi: 'शनि' },
 ];
+
+/** Three-to-five-letter weekday names in each reading language, Sunday first. */
+const WEEKDAY_SHORT: Readonly<Record<Lang, readonly string[]>> = {
+  hi: ['रवि', 'सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि'],
+  en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+  gu: ['રવિ', 'સોમ', 'મંગળ', 'બુધ', 'ગુરુ', 'શુક્ર', 'શનિ'],
+  kn: ['ಭಾನು', 'ಸೋಮ', 'ಮಂಗಳ', 'ಬುಧ', 'ಗುರು', 'ಶುಕ್ರ', 'ಶನಿ'],
+  mr: ['रवि', 'सोम', 'मंगळ', 'बुध', 'गुरु', 'शुक्र', 'शनि'],
+  te: ['ఆది', 'సోమ', 'మంగళ', 'బుధ', 'గురు', 'శుక్ర', 'శని'],
+};
+
+/** Short weekday label for a chip or a caption; an out-of-range day reads as empty. */
+export function weekdayShort(weekday: number, lang: Lang): string {
+  return WEEKDAY_SHORT[lang]?.[weekday] ?? WEEKDAY_SHORT.en[weekday] ?? '';
+}

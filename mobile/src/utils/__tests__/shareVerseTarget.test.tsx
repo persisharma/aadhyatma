@@ -358,6 +358,22 @@ describe('share target flow', () => {
     expect(mockRequestAsk).toHaveBeenCalledWith('verse-shared');
   });
 
+  test('Copy text puts the full verse on the clipboard, keeps the sheet open and sends nothing', async () => {
+    const tree = await openPicker();
+    await act(async () => byLabel(tree, 'Copy text').props.onPress());
+    expect(setString).toHaveBeenCalledTimes(1);
+    const copied = setString.mock.calls[0][0] as string;
+    expect(copied).toContain('Hanuman Chalisa · Verse 12');
+    expect(copied).toContain('jai hanuman gyan gun sagar');
+    expect(copied).toContain('https://vedansh.app/get');
+    expect(rnShare).not.toHaveBeenCalled();
+    expect(mockCaptureRef).not.toHaveBeenCalled();
+    expect(mockRequestAsk).not.toHaveBeenCalled();
+    // Still open, and the row confirms.
+    expect(byLabel(tree, 'Share on Instagram')).toBeDefined();
+    expect(byLabel(tree, 'Copied')).toBeDefined();
+  });
+
   test('a dismissed text share does not report the moment', async () => {
     rnShare.mockResolvedValueOnce({ action: 'dismissedAction' } as Awaited<ReturnType<typeof Share.share>>);
     const tree = await openPicker();

@@ -71,6 +71,13 @@ appId: com.prashantsharma.vedansh
     element: { text: "Send as text" }
     direction: DOWN
 - assertVisible: "Send as text"
+# Copy text (§39.8): the sheet stays open and the row confirms in place.
+- scrollUntilVisible:
+    element: { id: "share-copy-text" }
+    direction: DOWN
+- tapOn:
+    id: "share-copy-text"
+- assertVisible: "Copied"
 - assertVisible: "Cancel"
 
 # Cancel closes the picker and leaves the reader intact — no native sheet opened.

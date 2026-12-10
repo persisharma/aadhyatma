@@ -53,7 +53,8 @@ export default function AudioLibraryScreen() {
   const allLabel = pick(lang, { hi: 'सभी', en: 'All', gu: 'બધા', kn: 'ಎಲ್ಲಾ', mr: 'सर्व', te: 'అన్నీ' });
 
   const play = (t: AudioTrack) => {
-    playTrack(t);
+    // The active deity filter is the queue: next and auto-advance stay within it.
+    playTrack(t, { deity: filter });
     openNowPlaying();
   };
 

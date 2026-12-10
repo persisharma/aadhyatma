@@ -376,6 +376,7 @@ export default function KundaliScreen({ navigation, route }: Props) {
                 onPress={() => setShareVisible(true)}
                 accessibilityRole="button"
                 accessibilityLabel="Share your Kundali"
+                hitSlop={PILL_SLOP}
                 style={({ pressed }) => [
                   styles.sharePill,
                   {
@@ -1636,7 +1637,7 @@ function CityPicker({
             >
               {contentByLang(lang, 'जन्म नगर चुनें', 'Choose birth city')}
             </Text>
-            <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel="Close city picker">
+            <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel="Close city picker" hitSlop={8} style={styles.cityClose}>
               <Text style={{ color: colors.saffronDeep, fontSize: 24 }}>×</Text>
             </Pressable>
           </View>
@@ -1790,6 +1791,9 @@ function CityPicker({
   );
 }
 
+/** A 34pt pill is deliberate (design.md §12); 5pt above and below make its target 44pt. */
+const PILL_SLOP = { top: 5, bottom: 5, left: 4, right: 4 };
+
 const styles = StyleSheet.create({
   root: { flex: 1 },
   safe: { flex: 1 },
@@ -1800,6 +1804,7 @@ const styles = StyleSheet.create({
   backButton: { width: 44, height: 44, borderRadius: 22, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   headerActions: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   sharePill: { minHeight: 34, paddingHorizontal: 9, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  cityClose: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
   shareText: { fontFamily: fontFamilies.interSemiBold, fontSize: 10 },
   scroll: { paddingTop: 8 },
   loading: { flex: 1, alignItems: 'center', justifyContent: 'center' },

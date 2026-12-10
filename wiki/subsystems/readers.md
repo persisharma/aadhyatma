@@ -32,6 +32,14 @@ parse the complete epic during startup; the platform bundle still carries every 
   reuse `ShivaStrotamVersePage` (Durga/Ganesh/Saraswati/Vishnu) — allowed only because their
   verse shapes match (see RULEBOOK §3 *Type safety on verse pages*; PR #31 Balkand crash origin).
 - Current page tracked via `onViewableItemsChanged` (60% threshold) + `handleScroll`.
+- **Control row (Dec 2026, W13).** Every reader lays its controls out through the measured
+  `ReaderControlRow` (`leading` = auto-slide or the `जप` pill, children = toggle + routine pill,
+  `trailing` = read-aloud); hand-placed `readAloudSlot`/`autoSlideSlot`/`japaSlot` views are gone
+  and `readerControlLayout.test.ts` rejects them. The row stacks the edge controls on a second
+  line when they would overlap the centred group. The mentions of those slots below are historical.
+- **Quick settings (Dec 2026, W14).** `<ReaderControlRow quickSettings>` appends `ReaderQuickSettingsButton`
+  ("Aa"): a menu that opens the More sheets for text size and read-aloud voice. Sheets are `require`d on
+  first open — never import them statically into a reader.
 - The toggle row hosts `LanguageToggle` **and** (since #87) an `AddToRoutineButton` — every
   reader has one; chaptered readers pass the current `chapter` (see [[routine]]).
   The nine stotram readers also pin a `StartJapaButton` (`जप` pill) to the row's **left** edge

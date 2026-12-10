@@ -19,6 +19,8 @@ import type { KathaContentEntry } from '@/panchang/types';
 import type { TempleEntry } from '@/data/theerth/temples';
 import { getTheerthBackground, getDaanBackground } from '@/data/backgrounds';
 import { getKathaBackground } from '@/data/kathaBackgrounds';
+import { readingParchment } from '@/data/backgroundAsset';
+import type { SaptahStory } from '@/data/bhagavat-saptah';
 import type {
   ShareableProse,
   ShareableProseBlock,
@@ -137,6 +139,38 @@ export function vratKathaShareable(katha: KathaContentEntry, sectionIndex: numbe
     tagNameHi: katha.titleHi,
     tagNameEn: katha.titleEn,
     scopes,
+  };
+}
+
+/**
+ * One prasang of भागवत कथा सप्ताह: its narration and quoted shlokas in reading order,
+ * each shloka followed by its Bhāgavatam reference. One scope — the prasang on screen.
+ */
+export function saptahStoryShareable(
+  story: SaptahStory,
+  day: { titleHi: string; titleEn: string },
+): ShareableProse {
+  const blocks = story.blocks.flatMap((block) =>
+    block.kind === 'shloka'
+      ? [para(block.hi.join('\n'), block.en.join('\n')), para(block.labelHi, block.ref)]
+      : pairParagraphs(block.hi, block.en),
+  );
+  return {
+    kind: 'prose',
+    sourceId: 'bhagavat-saptah',
+    background: readingParchment,
+    sectionNameHi: 'भागवत कथा सप्ताह',
+    sectionNameEn: 'Bhagavat Katha Saptah',
+    scopes: [{
+      id: story.id,
+      labelHi: 'यह प्रसंग',
+      labelEn: 'This part',
+      headerHi: day.titleHi,
+      headerEn: day.titleEn,
+      titleHi: story.titleHi,
+      titleEn: story.titleEn,
+      blocks,
+    }],
   };
 }
 

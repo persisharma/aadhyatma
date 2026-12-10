@@ -23,6 +23,7 @@ import BackgroundLayer from '@/components/BackgroundLayer';
 import AutoSlideButton from '@/components/AutoSlideButton';
 import BookmarkButton from '@/components/BookmarkButton';
 import ReadAloudButton from '@/components/readAloud/ReadAloudButton';
+import ReaderControlRow from '@/components/ReaderControlRow';
 import ShareButton from '@/components/ShareButton';
 import { useSafeChapter } from './_useSafeChapter';
 import { useReaderPlayback } from './_useAutoSlide';
@@ -52,7 +53,7 @@ function ChapterReader({ chapter, initialIndex, navigation }: {
   chapter: Chapter; initialIndex: number; navigation: Props['navigation'];
 }) {
   const { width } = useWindowDimensions();
-  const { colors, spacing } = useTheme();
+  const { colors } = useTheme();
   const { lang } = useGitaLanguage();
   const { share, busy } = useShare();
   const { isBookmarked, addBookmark, removeBookmark } = useBookmarks();
@@ -110,16 +111,15 @@ function ChapterReader({ chapter, initialIndex, navigation }: {
       <ReaderHeader title={contentByLang(lang, chapter.titleHi, chapter.titleEn)} onBack={() => navigation.goBack()}
         right={<ReaderPageCounter current={currentIndex + 1} total={chapter.verseCount} titles={chapter.stories.map(s => s.titleHi)} {...jump} />} />
       <ReadingProgressBar current={currentIndex + 1} total={chapter.verseCount} />
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-around', gap: 4, paddingHorizontal: spacing.md }}>
-        <AutoSlideButton control={autoSlide} floating={false} />
+      <ReaderControlRow quickSettings leading={<AutoSlideButton control={autoSlide} floating={false} />}
+        trailing={<ReadAloudButton control={readAloud} contentLanguage="hi" />}>
         <BookmarkButton isBookmarked={isBookmarked(bookmarkId)} onToggle={() => {
           if (isBookmarked(bookmarkId)) removeBookmark(bookmarkId);
           else addBookmark({ id: bookmarkId, sourceId: KATHA_VACHAN, chapter: chapter.chapter, verseIndex: currentIndex,
             savedAt: Date.now(), previewHi: current.titleHi, previewEn: current.titleHi });
         }} />
         <ShareButton busy={busy} onPress={shareStory} accessibilityLabel="Share katha" accessibilityHint="Share this Hindi story and its scripture reference" />
-        <ReadAloudButton control={readAloud} contentLanguage="hi" />
-      </View>
+      </ReaderControlRow>
       <FlatList ref={listRef} data={pages} horizontal pagingEnabled showsHorizontalScrollIndicator={false}
         initialScrollIndex={initialIndex + offset} keyExtractor={s => s.id} windowSize={3} initialNumToRender={1}
         CellRendererComponent={autoSlide.Cell} viewabilityConfig={viewabilityConfig} onViewableItemsChanged={onViewableItemsChanged}

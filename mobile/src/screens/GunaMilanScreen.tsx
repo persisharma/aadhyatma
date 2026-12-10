@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   KeyboardAvoidingView,
+  Modal,
   Platform,
   Pressable,
   ScrollView,
@@ -38,6 +39,8 @@ import {
 } from '@/panchang/gunaMilanState';
 import { useKundali } from '@/panchang/useKundali';
 import { hasBirthTime } from '@/panchang/birthProfiles';
+import type { PersonProfile } from '@/panchang/birthProfiles';
+import { personLabel } from '@/components/PersonChips';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
 import { contentByLang, meaningByLang, pick } from '@/utils/localize';
@@ -90,7 +93,10 @@ function ScoreDial({ result, lang }: { result: ExactGunaMilanResult; lang: Lang 
 export default function GunaMilanScreen({ navigation }: Props) {
   const { colors, typography, radii, spacing, elevation } = useTheme();
   const { lang } = useGitaLanguage();
-  const { profile: savedProfile } = useKundali();
+  const { profile: savedProfile, people } = useKundali();
+  // Role chooser (W18): with several saved people, either role can be filled from any of
+  // them. The choice only fills the on-screen form; nothing more is stored than before.
+  const [choosingFor, setChoosingFor] = useState<'groom' | 'bride' | null>(null);
   const [groom, setGroom] = useState<GunaMilanPersonInput>(EMPTY_PERSON);
   const [bride, setBride] = useState<GunaMilanPersonInput>(EMPTY_PERSON);
   const [groomErrors, setGroomErrors] = useState<PersonInputErrors>({});
@@ -127,19 +133,29 @@ export default function GunaMilanScreen({ navigation }: Props) {
     setNeedsDetails(false);
   }, [groom, bride]);
 
-  const fillFromSaved = useCallback((role: 'groom' | 'bride') => {
-    if (!savedProfile) return;
+  const fillFromPerson = useCallback((role: 'groom' | 'bride', person: Pick<PersonProfile, 'name' | 'date' | 'time' | 'timeUnknown'> | null | undefined) => {
+    if (!person) return;
     const copy: GunaMilanPersonInput = {
-      ...(savedProfile.name ? { name: savedProfile.name } : {}),
-      date: savedProfile.date,
+      ...(person.name ? { name: person.name } : {}),
+      date: person.date,
       // W22: a saved person without a birth time copies as "time unknown" —
       // the whole-day range path this screen already supports.
-      time: hasBirthTime(savedProfile) ? savedProfile.time : null,
+      time: hasBirthTime(person) ? person.time : null,
     };
     if (role === 'groom') setGroom(copy);
     else setBride(copy);
     setResult(null);
-  }, [savedProfile]);
+  }, []);
+  // One saved person fills directly, as before; several open the chooser.
+  const fillFromSaved = useCallback((role: 'groom' | 'bride') => {
+    if (people.length > 1) setChoosingFor(role);
+    else fillFromPerson(role, savedProfile);
+  }, [people.length, savedProfile, fillFromPerson]);
+  const severalSaved = people.length > 1;
+  const savedPillLabel = severalSaved ? contentByLang(lang, 'सहेजे गए व्यक्ति', 'Saved people') : undefined;
+  const savedPillA11y = (roleHi: string, roleEn: string) => (severalSaved
+    ? contentByLang(lang, `${roleHi} के लिए सहेजे गए व्यक्ति में से चुनें`, `Choose a saved person for ${roleEn}`)
+    : undefined);
 
   const calculate = useCallback(() => {
     const nextGroomErrors = validateGunaMilanPerson(groom);
@@ -199,10 +215,10 @@ export default function GunaMilanScreen({ navigation }: Props) {
                 </Text>
               </View>
               <View onLayout={(event) => { cardY.current.groom = event.nativeEvent.layout.y; }}>
-                <BirthDetailsForm role="groom" lang={lang} value={groom} onChange={(value) => { setGroom(value); setResult(null); }} errors={groomErrors} savedAvailable={Boolean(savedProfile)} onUseSaved={() => fillFromSaved('groom')} />
+                <BirthDetailsForm role="groom" lang={lang} value={groom} onChange={(value) => { setGroom(value); setResult(null); }} errors={groomErrors} savedAvailable={Boolean(savedProfile)} onUseSaved={() => fillFromSaved('groom')} useSavedLabel={savedPillLabel} useSavedAccessibilityLabel={savedPillA11y('वर', 'Groom')} />
               </View>
               <View onLayout={(event) => { cardY.current.bride = event.nativeEvent.layout.y; }}>
-                <BirthDetailsForm role="bride" lang={lang} value={bride} onChange={(value) => { setBride(value); setResult(null); }} errors={brideErrors} savedAvailable={Boolean(savedProfile)} onUseSaved={() => fillFromSaved('bride')} />
+                <BirthDetailsForm role="bride" lang={lang} value={bride} onChange={(value) => { setBride(value); setResult(null); }} errors={brideErrors} savedAvailable={Boolean(savedProfile)} onUseSaved={() => fillFromSaved('bride')} useSavedLabel={savedPillLabel} useSavedAccessibilityLabel={savedPillA11y('वधू', 'Bride')} />
               </View>
               <View style={[styles.rememberRow, { borderColor: colors.divider, borderRadius: radii.md }]}>
                 <View style={{ flex: 1 }}>
@@ -333,6 +349,43 @@ export default function GunaMilanScreen({ navigation }: Props) {
           renderCard={(width) => <GunaMilanShareCard width={width} lang={lang} model={shareModel} />}
         />
       ) : null}
+      {choosingFor ? (
+        <Modal visible transparent animationType="slide" onRequestClose={() => setChoosingFor(null)}>
+          <Pressable accessible={false} style={[styles.chooserBackdrop, { backgroundColor: colors.modalBackdrop }]} onPress={() => setChoosingFor(null)}>
+            <Pressable accessible={false} onPress={(e) => e.stopPropagation()} testID="guna-milan-person-chooser"
+              style={[styles.chooserSheet, { backgroundColor: colors.parchmentHighlight, paddingHorizontal: spacing.xxl }]}>
+              <Text accessibilityRole="header" style={{ color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 18, textAlign: 'center' }}>
+                {choosingFor === 'groom'
+                  ? contentByLang(lang, 'वर के लिए किसके विवरण?', 'Whose details for the groom?')
+                  : contentByLang(lang, 'वधू के लिए किसके विवरण?', 'Whose details for the bride?')}
+              </Text>
+              <Text style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 12, lineHeight: 18, textAlign: 'center', marginTop: 4, marginBottom: 8 }}>
+                {contentByLang(lang, 'केवल यह फ़ॉर्म भरेगा — कुछ और सहेजा नहीं जाएगा।', 'This only fills the form — nothing else is saved.')}
+              </Text>
+              <ScrollView style={styles.chooserList} keyboardShouldPersistTaps="handled">
+                {people.map((person) => {
+                  const label = personLabel(person);
+                  return (
+                    <Pressable
+                      key={person.id}
+                      testID={`guna-milan-person-${person.id}`}
+                      onPress={() => { fillFromPerson(choosingFor, person); setChoosingFor(null); }}
+                      accessibilityRole="button"
+                      accessibilityLabel={`Use ${label} as ${choosingFor === 'groom' ? 'Groom' : 'Bride'}`}
+                      style={({ pressed }) => [styles.chooserRow, { borderBottomColor: colors.divider }, pressed && { opacity: 0.7 }]}
+                    >
+                      <Text numberOfLines={1} style={{ color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 16 }}>{label}</Text>
+                    </Pressable>
+                  );
+                })}
+              </ScrollView>
+              <Pressable onPress={() => setChoosingFor(null)} accessibilityRole="button" testID="guna-milan-person-cancel" style={styles.chooserCancel}>
+                <Text style={{ color: colors.inkMuted, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 15 }}>{contentByLang(lang, 'रहने दें', 'Cancel')}</Text>
+              </Pressable>
+            </Pressable>
+          </Pressable>
+        </Modal>
+      ) : null}
     </SafeAreaView>
   );
 }
@@ -364,4 +417,9 @@ const styles = StyleSheet.create({
   kootaScore: { fontFamily: fontFamilies.interSemiBold, fontSize: 13, marginRight: 8 },
   bar: { height: 4, borderRadius: 2, overflow: 'hidden', marginTop: 6 },
   secondary: { minHeight: 48, borderWidth: 1, alignItems: 'center', justifyContent: 'center', marginTop: 10 },
+  chooserBackdrop: { flex: 1, justifyContent: 'flex-end' },
+  chooserSheet: { borderTopLeftRadius: 22, borderTopRightRadius: 22, paddingTop: 18, paddingBottom: 24 },
+  chooserList: { maxHeight: 320, flexGrow: 0 },
+  chooserRow: { minHeight: 52, justifyContent: 'center', borderBottomWidth: StyleSheet.hairlineWidth },
+  chooserCancel: { minHeight: 44, alignItems: 'center', justifyContent: 'center', marginTop: 8 },
 });

@@ -44,6 +44,12 @@ type RoutineContextValue = {
   isLoading: boolean;
   createRoutine: (nameHi: string, nameEn: string, mode: RoutineScheduleMode) => string;
   deleteRoutine: (routineId: string) => void;
+  /** Rename a routine. Blank names are ignored; a blank side falls back to the other. */
+  renameRoutine: (routineId: string, nameHi: string, nameEn: string) => void;
+  /** Move an item one place up (-1) or down (1) in its routine; a no-op at either end. */
+  moveItem: (routineId: string, itemId: string, direction: -1 | 1) => void;
+  /** Set a japam item's mala target, clamped to 1…MAX_ROUTINE_ROUNDS. */
+  setItemRounds: (routineId: string, itemId: string, rounds: number) => void;
   addItem: (routineId: string, item: Omit<RoutineItem, 'id'>) => void;
   togglePractice: (routineId: string, unit: Omit<RoutineItem, 'id'>, day: number) => (() => void) | undefined;
   removeItem: (routineId: string, itemId: string) => void;
@@ -67,6 +73,9 @@ type RoutineContextValue = {
 const RoutineContext = createContext<RoutineContextValue | null>(null);
 
 const NO_MARKS: Record<string, number> = {};
+
+/** Upper bound for a japam item's daily mala target (108 malas). */
+export const MAX_ROUTINE_ROUNDS = 108;
 
 function inRange(value: number, max: number) {
   return Number.isInteger(value) && value >= 0 && value <= max;
@@ -225,6 +234,46 @@ export function RoutineProvider({ children }: { children: React.ReactNode }) {
     [latest, persistRoutines]
   );
 
+  const renameRoutine = useCallback(
+    (routineId: string, nameHi: string, nameEn: string) => {
+      const hi = nameHi.trim();
+      const en = nameEn.trim();
+      if (!hi && !en) return;
+      if (!latest.current.some((r) => r.id === routineId)) return;
+      persistRoutines(latest.current.map((r) =>
+        r.id === routineId ? { ...r, nameHi: hi || en, nameEn: en || hi } : r));
+    },
+    [latest, persistRoutines]
+  );
+
+  const moveItem = useCallback(
+    (routineId: string, itemId: string, direction: -1 | 1) => {
+      const routine = latest.current.find((r) => r.id === routineId);
+      if (!routine) return;
+      const from = routine.items.findIndex((i) => i.id === itemId);
+      const to = from + direction;
+      if (from < 0 || to < 0 || to >= routine.items.length) return;
+      const items = [...routine.items];
+      [items[from], items[to]] = [items[to], items[from]];
+      persistRoutines(latest.current.map((r) => (r.id === routineId ? { ...r, items } : r)));
+    },
+    [latest, persistRoutines]
+  );
+
+  const setItemRounds = useCallback(
+    (routineId: string, itemId: string, rounds: number) => {
+      if (!Number.isFinite(rounds)) return;
+      const target = Math.max(1, Math.min(MAX_ROUTINE_ROUNDS, Math.floor(rounds)));
+      const routine = latest.current.find((r) => r.id === routineId);
+      const item = routine?.items.find((i) => i.id === itemId);
+      if (!routine || !item || item.kind !== 'japam' || (item.targetRounds ?? 1) === target) return;
+      persistRoutines(latest.current.map((r) => (r.id === routineId
+        ? { ...r, items: r.items.map((i) => (i.id === itemId ? { ...i, targetRounds: target } : i)) }
+        : r)));
+    },
+    [latest, persistRoutines]
+  );
+
   const addItem = useCallback(
     (routineId: string, item: Omit<RoutineItem, 'id'>) => {
       persistRoutines(
@@ -332,6 +381,9 @@ export function RoutineProvider({ children }: { children: React.ReactNode }) {
       listStatus, doneStatus, celebrationStatus, invalidRoutineList, recoveredCelebration, retryLoad, saveFailed, retrySave,
       createRoutine,
       deleteRoutine,
+      renameRoutine,
+      moveItem,
+      setItemRounds,
       addItem,
       removeItem,
       togglePractice,
@@ -349,6 +401,9 @@ export function RoutineProvider({ children }: { children: React.ReactNode }) {
       listStatus, doneStatus, celebrationStatus, invalidRoutineList, recoveredCelebration, retryLoad, saveFailed, retrySave,
       createRoutine,
       deleteRoutine,
+      renameRoutine,
+      moveItem,
+      setItemRounds,
       addItem,
       removeItem,
       togglePractice,

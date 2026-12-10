@@ -127,6 +127,42 @@ describe('ShareTargetSheet', () => {
     expect(tree.root.findAll(n => n.props.children === 'Full verse and meaning — no image').length).toBeGreaterThan(0);
   });
 
+  test('Copy text appears only when offered, confirms for two seconds and stays open', async () => {
+    jest.useFakeTimers();
+    try {
+      const without = await renderSheet({ onShareText: jest.fn() });
+      expect(byLabel(without, 'Copy text')).toBeUndefined();
+      const onCopyText = jest.fn();
+      const onClose = jest.fn();
+      const tree = await renderSheet({ fullVerseImage: true, onShareText: jest.fn(), onCopyText, onClose });
+      await act(async () => byLabel(tree, 'Copy text').props.onPress());
+      expect(onCopyText).toHaveBeenCalledTimes(1);
+      expect(onClose).not.toHaveBeenCalled();
+      expect(byLabel(tree, 'Copied')).toBeDefined();
+      expect(byLabel(tree, 'Copy text')).toBeUndefined();
+      await act(async () => { jest.advanceTimersByTime(2000); });
+      expect(byLabel(tree, 'Copy text')).toBeDefined();
+      // Unmounting with a pending confirmation releases its timer.
+      const set = jest.spyOn(global, 'setTimeout');
+      const clear = jest.spyOn(global, 'clearTimeout');
+      await act(async () => byLabel(tree, 'Copy text').props.onPress());
+      const pending = set.mock.results[set.mock.calls.findIndex(([, ms]) => ms === 2000)].value;
+      await act(async () => tree.unmount());
+      expect(clear).toHaveBeenCalledWith(pending);
+      set.mockRestore();
+      clear.mockRestore();
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
+  test('the copy confirmation is localized', async () => {
+    const tree = await renderSheet({ lang: 'hi', onCopyText: jest.fn() });
+    await act(async () => byLabel(tree, 'टेक्स्ट कॉपी करें').props.onPress());
+    expect(byLabel(tree, 'कॉपी हो गया')).toBeDefined();
+    await act(async () => tree.unmount());
+  });
+
   test('card-language chips: six languages, current one selected, a tap reports the pick', async () => {
     const onCardLang = jest.fn();
     const tree = await renderSheet({ cardLang: 'hi', onCardLang });

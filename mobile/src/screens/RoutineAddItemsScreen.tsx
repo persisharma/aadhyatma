@@ -9,10 +9,11 @@ import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
 import { contentByLang, pick } from '@/utils/localize';
 import { pillTextStyle, scriptBodyFont, scriptTitleFont } from '@/utils/langType';
-import { useRoutines } from '@/contexts/RoutineContext';
+import { MAX_ROUTINE_ROUNDS, useRoutines } from '@/contexts/RoutineContext';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { library, type ContentCategory, type LibraryEntry } from '@/data/texts';
 import { categories } from '@/data/categories';
-import { deityForWeekday, WEEKDAY_LABELS } from '@/data/routine/vaar';
+import { deityForWeekday, WEEKDAY_LABELS, weekdayShort } from '@/data/routine/vaar';
 import { filterAddable } from '@/data/routine/addableSearch';
 import { RoutineShell, RoutineButton } from '@/components/RoutineShell';
 import TextField from '@/components/TextField';
@@ -37,7 +38,7 @@ const CHIP_FONT_CAP = 1.25;
 export default function RoutineAddItemsScreen({ navigation, route }: Props) {
   const { colors, typography, spacing, radii } = useTheme();
   const { lang } = useGitaLanguage();
-  const { listStatus, routines, togglePractice } = useRoutines();
+  const { listStatus, routines, togglePractice, setItemRounds } = useRoutines();
 
   const routine = routines.find((r) => r.id === route.params.routineId);
   const isWeekday = routine?.mode === 'weekday';
@@ -84,6 +85,8 @@ export default function RoutineAddItemsScreen({ navigation, route }: Props) {
       })
     : shown;
 
+  const addedCount = routine.items.filter((i) => itemRunsOn(routine, i, day)).length;
+
   const chipOptions: { id: ContentCategory | 'all'; label: string; a11y: string }[] = [
     { id: 'all', label: contentByLang(lang, 'सभी', 'All'), a11y: 'all' },
     ...chipCategories.map((c) => ({
@@ -101,7 +104,7 @@ export default function RoutineAddItemsScreen({ navigation, route }: Props) {
     >
       <RoutineStorageBoundary>
       <ScrollView
-        contentContainerStyle={{ paddingHorizontal: spacing.xxl, paddingTop: 8, paddingBottom: 40 }}
+        contentContainerStyle={{ paddingHorizontal: spacing.xxl, paddingTop: 8, paddingBottom: 24 }}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
@@ -121,7 +124,8 @@ export default function RoutineAddItemsScreen({ navigation, route }: Props) {
                   onPress={() => setDay(i)}
                   style={{
                     flex: 1,
-                    paddingVertical: 8,
+                    minHeight: 44,
+                    justifyContent: 'center',
                     borderRadius: radii.sm,
                     borderWidth: i === day ? 1.5 : 1,
                     borderColor: i === day ? colors.saffron : colors.divider,
@@ -129,8 +133,12 @@ export default function RoutineAddItemsScreen({ navigation, route }: Props) {
                     alignItems: 'center',
                   }}
                 >
-                  <Text style={{ fontFamily: typography.cardLatin.fontFamily, fontSize: 11, color: colors.inkMuted }}>
-                    {w.short}
+                  <Text
+                    numberOfLines={1}
+                    maxFontSizeMultiplier={CHIP_FONT_CAP}
+                    style={{ fontFamily: scriptTitleFont(lang, typography.cardLatin.fontFamily), fontSize: 12, color: i === day ? colors.saffronDeep : colors.inkMuted }}
+                  >
+                    {weekdayShort(i, lang)}
                   </Text>
                 </Pressable>
               ))}
@@ -201,6 +209,26 @@ export default function RoutineAddItemsScreen({ navigation, route }: Props) {
           const item = findPractice(routine, unit);
           const added = !!item && itemRunsOn(routine, item, day);
           const suggested = isWeekday && entry.deities.includes(suggestedDeity);
+          const rounds = item?.kind === 'japam' ? item.targetRounds ?? 1 : 1;
+          const name = contentByLang(lang, entry.nameHi, entry.nameEn);
+          const roundStep = (delta: -1 | 1, glyph: string, label: string) => (
+            <Pressable
+              onPress={() => item && setItemRounds(routine.id, item.id, rounds + delta)}
+              disabled={delta < 0 ? rounds <= 1 : rounds >= MAX_ROUTINE_ROUNDS}
+              accessibilityRole="button"
+              accessibilityLabel={`${label} ${name}`}
+              testID={`routine-rounds-${delta < 0 ? 'minus' : 'plus'}-${entry.id}`}
+              hitSlop={{ top: 8, bottom: 8, left: 4, right: 4 }}
+              style={({ pressed }) => [
+                styles.roundBtn,
+                { borderColor: colors.cardActiveBorder, backgroundColor: colors.parchmentSoft },
+                (delta < 0 ? rounds <= 1 : rounds >= MAX_ROUTINE_ROUNDS) && { opacity: 0.35 },
+                pressed && { opacity: 0.6 },
+              ]}
+            >
+              <Text style={{ color: colors.saffronDeep, fontSize: 18, lineHeight: 20 }}>{glyph}</Text>
+            </Pressable>
+          );
           return (
             <View key={entry.id} style={[styles.row, { borderBottomColor: colors.divider }]}>
               <View style={[styles.thumb, { backgroundColor: colors.saffronTint, borderRadius: radii.sm }]}>
@@ -224,10 +252,19 @@ export default function RoutineAddItemsScreen({ navigation, route }: Props) {
                 </View>
                 <Text style={{ fontFamily: typography.cardLatin.fontFamily, fontSize: 11, color: colors.inkMuted, marginTop: 1 }}>
                   {entry.category === 'japam'
-                    ? pick(lang, { hi: '1 माला · 108', en: '1 mala · 108', gu: '1 માળા · 108', kn: '1 ಮಾಲಾ · 108', mr: '1 माळ · 108', te: '1 మాల · 108' })
+                    ? pick(lang, { hi: `${rounds} माला · ${rounds * 108}`, en: `${rounds} mala · ${rounds * 108}`, gu: `${rounds} માળા · ${rounds * 108}`, kn: `${rounds} ಮಾಲಾ · ${rounds * 108}`, mr: `${rounds} माळ · ${rounds * 108}`, te: `${rounds} మాల · ${rounds * 108}` })
                     : pick(lang, { hi: 'पूरा पाठ', en: 'Whole text', gu: 'આખો પાઠ', kn: 'ಸಂಪೂರ್ಣ ಪಠ್ಯ', mr: 'संपूर्ण पाठ', te: 'పూర్తి పాఠం' })}
                 </Text>
               </View>
+              {added && item?.kind === 'japam' ? (
+                <View style={styles.rounds} accessibilityLabel={`${rounds}`}>
+                  {roundStep(-1, '−', pick(lang, { hi: 'एक माला कम', en: 'One mala fewer for', gu: 'એક માળા ઓછી', kn: 'ಒಂದು ಮಾಲಾ ಕಡಿಮೆ', mr: 'एक माळ कमी', te: 'ఒక మాల తక్కువ' }))}
+                  <Text testID={`routine-rounds-${entry.id}`} style={{ minWidth: 22, textAlign: 'center', fontFamily: typography.cardLatin.fontFamily, fontSize: 15, color: colors.ink }}>
+                    {rounds}
+                  </Text>
+                  {roundStep(1, '＋', pick(lang, { hi: 'एक माला अधिक', en: 'One mala more for', gu: 'એક માળા વધુ', kn: 'ಒಂದು ಮಾಲಾ ಹೆಚ್ಚು', mr: 'एक माळ अधिक', te: 'ఒక మాల ఎక్కువ' }))}
+                </View>
+              ) : null}
               <Pressable
                 accessibilityState={{ selected: added }}
                 onPress={() => confirmRoutineRemoval(lang, togglePractice(routine.id, unit, day))}
@@ -246,10 +283,6 @@ export default function RoutineAddItemsScreen({ navigation, route }: Props) {
           </Text>
         )}
 
-        <RoutineButton
-          label={pick(lang, { hi: 'पूर्ण', en: 'Done', gu: 'પૂર્ણ', kn: 'ಮುಗಿದಿದೆ', mr: 'झाले', te: 'పూర్తయింది' })}
-          onPress={() => navigation.navigate('RoutineToday')}
-        />
         <Text
           style={{
             fontFamily: typography.cardLatin.fontFamily,
@@ -269,6 +302,26 @@ export default function RoutineAddItemsScreen({ navigation, route }: Props) {
           })}
         </Text>
       </ScrollView>
+      {/* Pinned: Done stays in view however long the library list is (W16), with the
+          number of items this routine has — for the chosen day in a weekday routine. */}
+      <SafeAreaView
+        edges={['bottom']}
+        testID="routine-add-footer"
+        style={[styles.footer, {
+          paddingHorizontal: spacing.xxl,
+          backgroundColor: colors.parchmentHighlight, borderTopColor: colors.divider,
+        }]}
+      >
+        <RoutineButton
+          testID="routine-add-done"
+          label={`${pick(lang, { hi: 'पूर्ण', en: 'Done', gu: 'પૂર્ણ', kn: 'ಮುಗಿದಿದೆ', mr: 'झाले', te: 'పూర్తయింది' })} · ${addedCount}`}
+          accessibilityLabel={pick(lang, {
+            hi: `पूर्ण, ${addedCount} जोड़े गए`, en: `Done, ${addedCount} added`, gu: `પૂર્ણ, ${addedCount} ઉમેર્યા`,
+            kn: `ಮುಗಿದಿದೆ, ${addedCount} ಸೇರಿಸಲಾಗಿದೆ`, mr: `झाले, ${addedCount} जोडले`, te: `పూర్తయింది, ${addedCount} జోడించబడ్డాయి`,
+          })}
+          onPress={() => navigation.navigate('RoutineToday')}
+        />
+      </SafeAreaView>
       </RoutineStorageBoundary>
     </RoutineShell>
   );
@@ -283,5 +336,9 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 11, borderBottomWidth: 1 },
   thumb: { width: 34, height: 34, alignItems: 'center', justifyContent: 'center' },
   info: { flex: 1, minWidth: 0 },
+  rounds: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  // 30pt visual, 46pt tall target with hitSlop (design.md §12).
+  roundBtn: { width: 36, height: 30, borderRadius: 15, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  footer: { borderTopWidth: 1, paddingBottom: 12 },
   nameRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
 });

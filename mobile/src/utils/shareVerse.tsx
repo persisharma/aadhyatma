@@ -1135,6 +1135,28 @@ export function ShareProvider({ children }: { children: React.ReactNode }) {
     void sendText(message, 'verse-shared');
   }, [chooser, sendText]);
 
+  // "Copy text" (§39.8): the same message Send as text builds, to the clipboard. The
+  // sheet stays open and confirms on the row; nothing is captured and nothing is sent.
+  const copyVerseText = useCallback(() => {
+    if (!chooser || inFlightRef.current) return;
+    copyToClipboard(buildVerseShareText(chooser.verse, chooser.cardLang));
+  }, [chooser]);
+
+  const copyProseText = useCallback(() => {
+    if (!prose || !activeScope || inFlightRef.current) return;
+    copyToClipboard(buildProseShareText({
+      header: activeScope.header,
+      pages: activeScope.pagination.pages,
+      indices: prose.selected.flatMap((on, i) => (on ? [i] : [])),
+      lang: prose.lang,
+    }));
+  }, [prose, activeScope]);
+
+  const copyCardText = useCallback(() => {
+    if (!cardChooser?.content.text || inFlightRef.current) return;
+    copyToClipboard(withShareLinks(cardChooser.content.text(cardChooser.cardLang), cardChooser.cardLang));
+  }, [cardChooser]);
+
   /** Re-language the prose series; page count can change, so selection resets. */
   const setProseCardLang = useCallback((next: Lang) => {
     setProse((p) => {
@@ -1246,6 +1268,7 @@ export function ShareProvider({ children }: { children: React.ReactNode }) {
           onShareInstagramPost={() => void runCard('instagram', 'post')}
           onShareInstagramStory={() => void runCard('instagram', 'story')}
           onShareText={cardChooser.content.text || cardChooser.content.onShareText ? runCardText : undefined}
+          onCopyText={cardChooser.content.text ? copyCardText : undefined}
           textTitle={cardChooser.content.textRow?.title}
           textSub={cardChooser.content.textRow?.sub}
           textA11y={cardChooser.content.textRow?.accessibilityLabel}
@@ -1271,6 +1294,7 @@ export function ShareProvider({ children }: { children: React.ReactNode }) {
           onShareInstagramPost={() => pickTarget('instagram', 'post')}
           onShareInstagramStory={() => pickTarget('instagram', 'story')}
           onShareText={pickText}
+          onCopyText={copyVerseText}
           cardLang={chooser.cardLang}
           onCardLang={(next) => setChooser((c) => (c ? { ...c, cardLang: next } : c))}
           cardStyle={chooser.style}
@@ -1305,6 +1329,7 @@ export function ShareProvider({ children }: { children: React.ReactNode }) {
           onShareInstagramPost={() => void runProsePage('instagram', 'post')}
           onShareInstagramStory={() => void runProsePage('instagram', 'story')}
           onShareText={runProseText}
+          onCopyText={copyProseText}
           cardLang={prose.lang}
           onCardLang={setProseCardLang}
           onClose={() => {

@@ -13,6 +13,7 @@ import { createAudioPlayer, type AudioPlayer, type AudioStatus } from 'expo-audi
 import { ensureBackgroundAudioMode } from '@/audio/audioSession';
 import { claimPlayback, registerStopper } from '@/audio/playbackArbiter';
 import { AUDIO_TRACKS, type AudioTrack } from '@/data/audio/tracks';
+import type { Deity } from '@/data/texts';
 import { audioRemoteRequest, hasRealAudio } from '@assets/audio-library';
 import { cachedAssetUri, cachedFileUri } from '@/utils/assetCache';
 import { useGitaLanguage } from '@/data/gita/language';
@@ -60,8 +61,16 @@ type AudioPlayerContextValue = {
   rate: number;
   isLooping: boolean;
   nowPlayingOpen: boolean;
-  /** Load (if needed) and play a track, surfacing the mini-player. */
-  playTrack: (track: AudioTrack) => void;
+  /** Wall-clock time (epoch ms) at which playback will pause, or null when no sleep timer is set. */
+  sleepTimerEndsAt: number | null;
+  /** Pause playback `minutes` from now; null (or a non-positive value) cancels. Cleared on stop. */
+  setSleepTimer: (minutes: number | null) => void;
+  /**
+   * Load (if needed) and play a track, surfacing the mini-player. `queue.deity` scopes
+   * next/previous and end-of-track auto-advance to that deity's tracks (the Bhajan tab's
+   * active filter); omitted, the queue is the whole library.
+   */
+  playTrack: (track: AudioTrack, queue?: { deity?: Deity | null }) => void;
   /** Warm a track's on-device cache ahead of a tap, so playback starts instantly. */
   prefetchTrack: (track: AudioTrack) => void;
   togglePlay: () => void;
@@ -107,6 +116,19 @@ export function AudioPlayerProvider({ children }: { children: React.ReactNode })
     statusSubRef.current = created.addListener('playbackStatusUpdate', (s) => {
       statusRef.current = s;
       setStatus(s);
+      // Sleep timer: one comparison against a wall-clock deadline on the tick the
+      // player already sends, so it survives a suspended JS timer and needs none.
+      const deadline = sleepDeadlineRef.current;
+      if (deadline !== null && Date.now() >= deadline) {
+        sleepDeadlineRef.current = null;
+        setSleepTimerEndsAt(null);
+        wantPlayRef.current = false;
+        try {
+          created.pause();
+        } catch {
+          /* player released */
+        }
+      }
     });
     // The saved repeat preference applies to the first player the session makes.
     created.loop = loopRef.current;
@@ -115,6 +137,26 @@ export function AudioPlayerProvider({ children }: { children: React.ReactNode })
     return created;
   }, []);
   const [status, setStatus] = useState<AudioStatus | null>(null);
+  // Sleep timer (W17). The ref is what the status tick reads; the state is for the chip.
+  const sleepDeadlineRef = useRef<number | null>(null);
+  const [sleepTimerEndsAt, setSleepTimerEndsAt] = useState<number | null>(null);
+  const setSleepTimer = useCallback((minutes: number | null) => {
+    const next = minutes !== null && Number.isFinite(minutes) && minutes > 0
+      ? Date.now() + Math.min(minutes, 24 * 60) * 60_000
+      : null;
+    sleepDeadlineRef.current = next;
+    setSleepTimerEndsAt(next);
+  }, []);
+  // A deadline that passed while playback was already paused must not pause the next
+  // play the instant it starts: starting playback drops an expired timer.
+  const dropExpiredSleepTimer = useCallback(() => {
+    if (sleepDeadlineRef.current !== null && Date.now() >= sleepDeadlineRef.current) {
+      sleepDeadlineRef.current = null;
+      setSleepTimerEndsAt(null);
+    }
+  }, []);
+  // The deity whose tracks next/previous/auto-advance stay within; null = whole library.
+  const queueDeityRef = useRef<Deity | null>(null);
   const { lang } = useGitaLanguage();
   const langRef = useRef(lang);
   langRef.current = lang;
@@ -223,11 +265,12 @@ export function AudioPlayerProvider({ children }: { children: React.ReactNode })
     }
   }, []);
 
-  const playTrack = useCallback(
+  const startTrack = useCallback(
     (track: AudioTrack) => {
       // Silence read-aloud / japam first — on iOS the session mixes rather than
       // interrupts, so two sources would otherwise play over each other.
       claimPlayback('recorded');
+      dropExpiredSleepTimer();
       setNowPlayingOpen(false);
       // Re-tapping the current track just resumes (a failed load retries instead).
       if (track.id === currentTrack?.id && noticeRef.current == null) {
@@ -287,12 +330,22 @@ export function AudioPlayerProvider({ children }: { children: React.ReactNode })
         showNotice('loadFailed');
       }, LOAD_STALL_MS);
     },
-    [ensurePlayer, currentTrack?.id, restartIfFinished, clearStallTimer, showNotice]
+    [ensurePlayer, currentTrack?.id, restartIfFinished, clearStallTimer, showNotice, dropExpiredSleepTimer]
+  );
+
+  // The public entry: a tap on a track decides the queue; skips, auto-advance and
+  // retry go through `startTrack` and keep whatever queue that tap chose.
+  const playTrack = useCallback(
+    (track: AudioTrack, queue?: { deity?: Deity | null }) => {
+      queueDeityRef.current = queue?.deity ?? null;
+      startTrack(track);
+    },
+    [startTrack]
   );
 
   const retryPlayback = useCallback(() => {
-    if (currentTrack) playTrack(currentTrack);
-  }, [currentTrack, playTrack]);
+    if (currentTrack) startTrack(currentTrack);
+  }, [currentTrack, startTrack]);
 
   // Warm a track's on-device cache before the user taps it (e.g. on press-in),
   // so a later play is local + offline. Fire-and-forget; `cachedAssetUri` dedups
@@ -310,10 +363,11 @@ export function AudioPlayerProvider({ children }: { children: React.ReactNode })
       playerRef.current?.pause();
       return;
     }
+    dropExpiredSleepTimer();
     const target = ensurePlayer();
     restartIfFinished(target);
     target.play();
-  }, [ensurePlayer, restartIfFinished]);
+  }, [ensurePlayer, restartIfFinished, dropExpiredSleepTimer]);
 
   const seekTo = useCallback((seconds: number) => {
     playerRef.current?.seekTo(Math.max(0, seconds)).catch(() => undefined);
@@ -332,7 +386,13 @@ export function AudioPlayerProvider({ children }: { children: React.ReactNode })
    */
   const trackAtOffset = useCallback(
     (offset: number, wrap: boolean) => {
-      const list = PLAYABLE_TRACKS;
+      // Stay within the chosen deity while the current track belongs to it; a track
+      // from elsewhere (a reader's ▶) falls back to the whole library.
+      const deity = queueDeityRef.current;
+      const scoped = deity && currentTrack?.deity === deity
+        ? PLAYABLE_TRACKS.filter((t) => t.deity === deity)
+        : PLAYABLE_TRACKS;
+      const list = scoped.length > 0 ? scoped : PLAYABLE_TRACKS;
       if (list.length === 0) return null;
       if (!currentTrack) return list[0];
       const i = list.findIndex((t) => t.id === currentTrack.id);
@@ -347,12 +407,12 @@ export function AudioPlayerProvider({ children }: { children: React.ReactNode })
 
   const skipToNext = useCallback(() => {
     const t = trackAtOffset(1, true);
-    if (t) playTrack(t);
-  }, [playTrack, trackAtOffset]);
+    if (t) startTrack(t);
+  }, [startTrack, trackAtOffset]);
   const skipToPrevious = useCallback(() => {
     const t = trackAtOffset(-1, true);
-    if (t) playTrack(t);
-  }, [playTrack, trackAtOffset]);
+    if (t) startTrack(t);
+  }, [startTrack, trackAtOffset]);
 
   // Latches for one full playback of the current source, so the auto-advance
   // below fires exactly once per ending.
@@ -392,8 +452,8 @@ export function AudioPlayerProvider({ children }: { children: React.ReactNode })
     // No wrap — at the end of the library playback simply stops, rather than
     // cycling the catalog indefinitely in the background.
     const next = trackAtOffset(1, false);
-    if (next) playTrack(next);
-  }, [status, currentTrack, player, playTrack, trackAtOffset]);
+    if (next) startTrack(next);
+  }, [status, currentTrack, player, startTrack, trackAtOffset]);
 
   const setRate = useCallback(
     (next: number) => {
@@ -440,6 +500,10 @@ export function AudioPlayerProvider({ children }: { children: React.ReactNode })
     }
     setCurrentTrack(null);
     setNowPlayingOpen(false);
+    // Stopping ends the session: no sleep deadline or deity queue outlives it.
+    sleepDeadlineRef.current = null;
+    setSleepTimerEndsAt(null);
+    queueDeityRef.current = null;
   }, [clearStallTimer, showNotice]);
 
   const openNowPlaying = useCallback(() => setNowPlayingOpen(true), []);
@@ -459,6 +523,8 @@ export function AudioPlayerProvider({ children }: { children: React.ReactNode })
       rate,
       isLooping: status?.loop ?? isLoopPref,
       nowPlayingOpen,
+      sleepTimerEndsAt,
+      setSleepTimer,
       playTrack,
       prefetchTrack,
       togglePlay,
@@ -484,6 +550,8 @@ export function AudioPlayerProvider({ children }: { children: React.ReactNode })
       isLoopPref,
       rate,
       nowPlayingOpen,
+      sleepTimerEndsAt,
+      setSleepTimer,
       playTrack,
       prefetchTrack,
       togglePlay,

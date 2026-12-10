@@ -20,6 +20,7 @@ import ShareButton from '@/components/ShareButton';
 import VersePage from '@/components/VersePage';
 import WhenToRecitePanel from '@/components/WhenToRecitePanel';
 import LanguageToggle from '@/components/LanguageToggle';
+import JumpToStartButton from '@/components/JumpToStartButton';
 import ReadingProgressBar from '@/components/ReadingProgressBar';
 import AddToRoutineButton from '@/components/AddToRoutineButton';
 import ReadAloudButton from '@/components/readAloud/ReadAloudButton';
@@ -52,6 +53,10 @@ export default function AartiReaderScreen({ navigation, route }: Props) {
   const listRef = useRef<FlatList<AartiVerse>>(null);
   const initialIndex = clampIndex(route.params.initialIndex, aarti.verses.length);
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
+  const goToStart = useCallback(() => {
+    listRef.current?.scrollToIndex({ index: 0, animated: true });
+    setCurrentIndex(0);
+  }, []);
 
   // Flat reader: list index === verse index, so no offset.
   const { readAloud, autoSlide } = useReaderPlayback({
@@ -126,7 +131,7 @@ export default function AartiReaderScreen({ navigation, route }: Props) {
 
         <ReadingProgressBar current={currentIndex + 1} total={aarti.verses.length} />
 
-        <ReaderControlRow leading={<AutoSlideButton control={autoSlide} floating={false} />}
+        <ReaderControlRow quickSettings leading={<AutoSlideButton control={autoSlide} floating={false} />}
           trailing={<ReadAloudButton control={readAloud} />}>
           <LanguageToggle />
           <AddToRoutineButton sourceId={sourceId} />
@@ -199,6 +204,7 @@ export default function AartiReaderScreen({ navigation, route }: Props) {
             onScrollToIndexFailed={() => undefined}
             style={styles.list}
           />
+          {currentIndex > 0 && <JumpToStartButton onPress={goToStart} lang={lang} />}
           <View style={styles.dotsOverlay}>
             <View style={styles.dots}>
               {dotStyles.map((isCurrent, i) => (
@@ -216,7 +222,6 @@ const styles = StyleSheet.create({
   root: { flex: 1 },
   safe: { flex: 1 },
   toggleRow: { paddingVertical: 6, paddingBottom: 12, alignItems: 'center' },
-  readAloudSlot: { position: 'absolute', right: 16, top: 6, bottom: 12, justifyContent: 'center' },
   listContainer: { flex: 1 },
   list: { flex: 1 },
   dotsOverlay: { position: 'absolute', bottom: 4, left: 0, right: 0, alignItems: 'center' },

@@ -1768,3 +1768,31 @@ Updated [[subsystems/panchang]] and design §33: tithi, nakshatra, nitya yoga an
 ## [2026-12-10] ingest | W21 screen-reader labels follow the reading language
 
 Updated [[e2e-verification]] and design §12: a guard test with a shrinking baseline blocks new English-only accessibility labels; flows move to testID selectors before a label is localized. First areas localized: Pitru and family records, Jyotish/Panchang statics, Daan, Vastu and settings sheets. TalkBack/VoiceOver passes pending.
+
+## [2026-12-10] ingest | W13 one reader control layout
+
+Updated [[subsystems/readers]], design §9/§35.1/§39/§45/§56.2/§85 and RULEBOOK §3: every reader with read-aloud uses the measured `ReaderControlRow` (leading slot now measured), nine more verse readers carry "आरंभ", the add-to-routine plus has a visible word, Bhagavat Katha Saptah shares through `saptahStoryShareable`, and `ShareButton` no longer announces an unimplemented long-press. Native 360 dp check pending.
+
+## [2026-12-10] ingest | W14 reader quick settings and copy text
+
+Design §39.8/§43/§56.5a: every reader's control row carries the "Aa" circle that lazily opens the existing Reading Size and Read Aloud sheets, and the share sheet gained Copy text with an in-place confirmation. [[share]] and [[subsystems/readers]] updated.
+
+## [2026-12-10] ingest | W15 Japam feedback and undo
+
+Updated [[japam]], [[japam-alarms]] and design §35/§35.1/§35.2a: the counter reports the result of setting an alarm (set, permission with the Settings path, cap, failed), a mantra without a ring tune shows a muted ⏰ that explains why, and the ↺ sheet can undo the last bead together with its sankalp and streak credit. §35 no longer claims the alarm button is on every mantra.
+
+## [2026-12-10] ingest | W16 routine creation and editing
+
+Updated [[routine]] and design §45: a routine can be created without typing a name, Add Content pins Done with a count, weekday chips are localized and 44 pt, a japam item's mala target can be set, and Routine Detail can rename a routine and reorder its items. Stored shape unchanged.
+
+## [2026-12-10] ingest | W17 audio controls
+
+Updated [[audio]] and design §34: Now Playing has a speed chip on the saved rate, a wall-clock sleep timer, a draggable 44 pt seek bar and a minimise caret (✕ now only means stop on the mini-player); next and auto-advance stay within the Bhajan tab's deity filter.
+
+## [2026-12-10] ingest | W18 Jyotish person switching
+
+Updated [[panchang]] and design §51a/§58: the person switcher is on Gochar, Prashna and the Kundali Report, and Guna Milan can fill either role from any saved person through a chooser that persists nothing.
+
+## [2026-12-10] ingest | W19 touch-target sweep
+
+Design §12: StepperColumn chevrons, the docked YouTube strip, Profile range tabs and Back, and the Kundali city-sheet close and Share pills now reach 44 pt (hitSlop where the visual size is deliberate); Profile's selected range is no longer colour-only.

@@ -53,6 +53,8 @@ import { AlarmEditorSheet } from '@/screens/JapamAlarmsScreen';
 import JapaSankalpSheet from '@/components/JapaSankalpSheet';
 import JapaSankalpRow from '@/components/JapaSankalpRow';
 import StorageReadNotice from '@/components/StorageReadNotice';
+import JapamAlarmNotice, { type JapamAlarmOutcome } from '@/components/JapamAlarmNotice';
+import { formatTimeLabel } from '@/notifications/japamAlarms';
 import { fitMalaBesideRail, fitMandalaBesideRail, RAIL_CLEARANCE } from '@/components/japamControlRail';
 import { SANKALP_COPY, sankalpA11yLabel } from '@/components/japaSankalpCopy';
 import { useShare } from '@/utils/shareVerse';
@@ -67,13 +69,13 @@ export default function JapamCounterScreen({ navigation, route }: Props) {
   const { colors, typography, spacing, radii } = useTheme();
   const { lang } = useGitaLanguage();
   const {
-    getEntry, increment, resetBeads, clear, isLoading: counterLoading,
+    getEntry, increment, canUndoBead, undoLastBead, resetBeads, clear, isLoading: counterLoading,
     getSankalp, takeSankalp, releaseSankalp,
     storageStatus: counterStorage, storageUnreadable: counterUnreadable, retryLoad: retryCounterLoad,
   } = useJapamCounter();
   // Counting and vows wait until the saved counts and vows were read (§35.3).
   const counterBlocked = counterLoading || counterStorage !== 'ready';
-  const { addAlarm, updateAlarm, removeAlarm } = useJapamAlarms();
+  const { addAlarm, updateAlarm, removeAlarm, canAdd: canAddAlarm } = useJapamAlarms();
   const { share, busy: shareBusy } = useShare();
   const requestRatingAsk = useRatingAsk();
   const { factor } = useFontScale();
@@ -192,6 +194,21 @@ export default function JapamCounterScreen({ navigation, route }: Props) {
   const [sankalpSheetOpen, setSankalpSheetOpen] = useState(false);
   const [resetSheetOpen, setResetSheetOpen] = useState(false);
   const [alarmEditorOpen, setAlarmEditorOpen] = useState(false);
+  // The alarm sheet closes the same way on every outcome; this says which one it was.
+  // A set alarm confirms for a few seconds; a refusal stays until dismissed.
+  const [alarmOutcome, setAlarmOutcome] = useState<JapamAlarmOutcome | null>(null);
+  const alarmNoticeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const showAlarmOutcome = useCallback((outcome: JapamAlarmOutcome | null) => {
+    if (alarmNoticeTimerRef.current) clearTimeout(alarmNoticeTimerRef.current);
+    alarmNoticeTimerRef.current = null;
+    setAlarmOutcome(outcome);
+    if (outcome?.kind === 'set') {
+      alarmNoticeTimerRef.current = setTimeout(() => setAlarmOutcome(null), 5000);
+    }
+  }, []);
+  useEffect(() => () => {
+    if (alarmNoticeTimerRef.current) clearTimeout(alarmNoticeTimerRef.current);
+  }, []);
   const lastRoundRef = useRef(entry.rounds);
   const [audioPlaying, setAudioPlaying] = useState(false);
   const infinityCycleMs = useMemo(() => infinityRecitationMs(mantra?.lines ?? [], chantRate,
@@ -395,6 +412,10 @@ export default function JapamCounterScreen({ navigation, route }: Props) {
         })
       : pick(lang, { hi: 'जप के लिए स्पर्श करें', en: 'Tap to chant', gu: 'જપ માટે સ્પર્શ કરો', kn: 'ಜಪಕ್ಕಾಗಿ ಸ್ಪರ್ಶಿಸಿ', mr: 'जपासाठी स्पर्श करा', te: 'జపానికి తాకండి' });
   const resetBeadsLabel = pick(lang, { hi: 'बीज पुनः ०', en: 'Reset Beads', gu: 'મણકા ફરી ૦', kn: 'ಮಣಿ ಮರು ೦', mr: 'मणी पुन्हा ०', te: 'పూసలు మళ్లీ ౦' });
+  const undoBeadLabel = pick(lang, { hi: 'अंतिम मनका वापस लें', en: 'Undo last bead', gu: 'છેલ્લો મણકો પાછો લો', kn: 'ಕೊನೆಯ ಮಣಿ ರದ್ದುಮಾಡಿ', mr: 'शेवटचा मणी मागे घ्या', te: 'చివరి పూసను రద్దు చేయండి' });
+  // Read from the provider's ref during this render; the count change that follows a
+  // bead or an undo already re-renders the screen, so this adds no render of its own.
+  const canUndo = !counterBlocked && canUndoBead(mantra.id);
   const clearAllLabel = pick(lang, { hi: 'सब साफ़', en: 'Clear All', gu: 'બધું સાફ', kn: 'ಎಲ್ಲ ತೆರವು', mr: 'सर्व पुसा', te: 'అన్నీ తొలగించండి' });
   const nothingToReset = counterBlocked || (entry.count === 0 && entry.rounds === 0);
   // Script serif for gu/kn (constrained surface keeps its own sizes); null for hi/en.
@@ -498,7 +519,7 @@ export default function JapamCounterScreen({ navigation, route }: Props) {
 
           <View style={styles.topRightCluster}>
             <LanguageToggle compact />
-            {getJapamAlarmSoundName(mantra.id) != null && (
+            {getJapamAlarmSoundName(mantra.id) != null ? (
               <Pressable
                 onPress={() => setAlarmEditorOpen(true)}
                 accessibilityRole="button"
@@ -518,6 +539,26 @@ export default function JapamCounterScreen({ navigation, route }: Props) {
                 ]}
               >
                 <Text style={[styles.alarmGlyph, { color: colors.saffronDeep }]}>⏰</Text>
+              </Pressable>
+            ) : (
+              // No ring tune for this mantra (deliberate since #777): the ⏰ stays, muted,
+              // and says why instead of silently being absent.
+              <Pressable
+                onPress={() => showAlarmOutcome({ kind: 'no-tune' })}
+                accessibilityRole="button"
+                testID="japam-alarm-unavailable"
+                accessibilityLabel={pick(lang, {
+                  hi: 'इस मंत्र के लिए स्मरण उपलब्ध नहीं — कारण जानें', en: 'No alarm for this mantra — find out why',
+                  gu: 'આ મંત્ર માટે સ્મરણ ઉપલબ્ધ નથી — કારણ જાણો', kn: 'ಈ ಮಂತ್ರಕ್ಕೆ ಸ್ಮರಣ ಲಭ್ಯವಿಲ್ಲ — ಕಾರಣ ತಿಳಿಯಿರಿ',
+                  mr: 'या मंत्रासाठी स्मरण उपलब्ध नाही — कारण जाणून घ्या', te: 'ఈ మంత్రానికి స్మరణ అందుబాటులో లేదు — కారణం తెలుసుకోండి',
+                })}
+                hitSlop={8}
+                style={({ pressed }) => [
+                  styles.alarmBtn,
+                  { backgroundColor: 'transparent', borderColor: colors.divider, opacity: pressed ? 0.3 : 0.45 },
+                ]}
+              >
+                <Text style={[styles.alarmGlyph, { color: colors.inkMuted }]}>⏰</Text>
               </Pressable>
             )}
             <ShareButton
@@ -545,6 +586,9 @@ export default function JapamCounterScreen({ navigation, route }: Props) {
 
         {counterStorage === 'error' ? (
           <StorageReadNotice kind="japam" unreadable={counterUnreadable} onRetry={retryCounterLoad} />
+        ) : null}
+        {alarmOutcome ? (
+          <JapamAlarmNotice outcome={alarmOutcome} lang={lang} onDismiss={() => showAlarmOutcome(null)} />
         ) : null}
 
         <View style={styles.styleChoices} accessibilityRole="radiogroup">
@@ -807,6 +851,55 @@ export default function JapamCounterScreen({ navigation, route }: Props) {
 
               <Pressable
                 onPress={() => {
+                  const restored = undoLastBead(mantra.id);
+                  // Keep the sumeru detector on the restored round, so re-chanting the
+                  // bead that completes a mala is announced again.
+                  if (restored) lastRoundRef.current = restored.rounds;
+                  setResetSheetOpen(false);
+                }}
+                accessibilityRole="button"
+                testID="japam-undo-bead"
+                accessibilityLabel={undoBeadLabel}
+                accessibilityState={{ disabled: !canUndo }}
+                disabled={!canUndo}
+                style={({ pressed }) => [
+                  styles.sheetOption,
+                  {
+                    backgroundColor: colors.parchmentSoft,
+                    borderColor: colors.cardActiveBorder,
+                    borderRadius: radii.md,
+                  },
+                  pressed && { opacity: 0.85 },
+                  !canUndo && { opacity: 0.4 },
+                ]}
+              >
+                <Text
+                  style={[
+                    styles.sheetOptionTitle,
+                    { color: colors.saffronDeep, fontFamily: scriptSerifBold ?? typography.readerTitle.fontFamily },
+                  ]}
+                >
+                  {undoBeadLabel}
+                </Text>
+                <Text
+                  style={[
+                    styles.sheetOptionBody,
+                    { color: colors.inkMuted, fontFamily: scriptSerif ?? typography.cardLatin.fontFamily },
+                  ]}
+                >
+                  {pick(lang, {
+                    hi: 'भूल से गिना गया अंतिम मनका हट जाएगा — संकल्प और आज की गिनती से भी।',
+                    en: 'Takes back the last bead counted by mistake — from the sankalp and today’s tally too.',
+                    gu: 'ભૂલથી ગણાયેલો છેલ્લો મણકો દૂર થશે — સંકલ્પ અને આજની ગણતરીમાંથી પણ.',
+                    kn: 'ತಪ್ಪಾಗಿ ಎಣಿಸಿದ ಕೊನೆಯ ಮಣಿ ತೆಗೆಯಲಾಗುತ್ತದೆ — ಸಂಕಲ್ಪ ಮತ್ತು ಇಂದಿನ ಎಣಿಕೆಯಿಂದಲೂ.',
+                    mr: 'चुकून मोजलेला शेवटचा मणी काढला जाईल — संकल्प आणि आजच्या मोजणीतूनही.',
+                    te: 'పొరపాటున లెక్కించిన చివరి పూస తీసివేయబడుతుంది — సంకల్పం మరియు నేటి లెక్క నుండి కూడా.',
+                  })}
+                </Text>
+              </Pressable>
+
+              <Pressable
+                onPress={() => {
                   resetBeads(mantra.id);
                   setResetSheetOpen(false);
                 }}
@@ -1018,8 +1111,20 @@ export default function JapamCounterScreen({ navigation, route }: Props) {
         presetMantraId={mantra.id}
         onClose={() => setAlarmEditorOpen(false)}
         onCreate={async (draft) => {
-          await addAlarm(draft);
+          // `addAlarm` returns null both at the cap and on a refused permission; the cap
+          // is known before the call, so what is left is the refusal.
+          const atCap = !canAddAlarm;
+          let outcome: JapamAlarmOutcome;
+          try {
+            const created = await addAlarm(draft);
+            outcome = created
+              ? { kind: 'set', time: formatTimeLabel(created.time) }
+              : { kind: atCap ? 'cap' : 'permission' };
+          } catch {
+            outcome = { kind: 'failed' };
+          }
           setAlarmEditorOpen(false);
+          showAlarmOutcome(outcome);
         }}
         onSave={async (id, patch) => {
           await updateAlarm(id, patch);

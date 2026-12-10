@@ -19,6 +19,7 @@ import ShareButton from '@/components/ShareButton';
 import JumpToStartButton from '@/components/JumpToStartButton';
 import RamcharitmanasVersePage from '@/components/RamcharitmanasVersePage';
 import LanguageToggle from '@/components/LanguageToggle';
+import ReaderControlRow from '@/components/ReaderControlRow';
 import ReadingProgressBar from '@/components/ReadingProgressBar';
 import AddToRoutineButton from '@/components/AddToRoutineButton';
 import { clampIndex } from '@/utils/clamp';
@@ -128,18 +129,13 @@ export default function RamcharitmanasReaderScreen({ navigation, route }: Props)
 
         <ReadingProgressBar current={currentIndex + 1} total={verseCount} />
 
-        <View style={[styles.toggleRow, { flexDirection: 'row', justifyContent: 'center', gap: 18 }]}>
-          {/* स्वतः pinned top-left, inline — the app-wide auto-slide placement. */}
-          <View style={styles.autoSlideSlot}>
-            <AutoSlideButton control={autoSlide} floating={false} />
-          </View>
+        {/* One measured row for every reader (design.md §56.2): the side controls
+            drop to their own line whenever the centred group needs the room. */}
+        <ReaderControlRow quickSettings leading={<AutoSlideButton control={autoSlide} floating={false} />}
+          trailing={<ReadAloudButton control={readAloud} />}>
           <LanguageToggle />
           <AddToRoutineButton sourceId="ramcharitmanas" chapter={chapter.chapter} />
-          {/* Pinned right so the toggle group stays centred (design.md §56.2). */}
-          <View style={styles.readAloudSlot}>
-            <ReadAloudButton control={readAloud} />
-          </View>
-        </View>
+        </ReaderControlRow>
 
         <View style={styles.listContainer}>
           <FlatList
@@ -223,9 +219,6 @@ export default function RamcharitmanasReaderScreen({ navigation, route }: Props)
 const styles = StyleSheet.create({
   root: { flex: 1 },
   safe: { flex: 1 },
-  toggleRow: { paddingVertical: 6, paddingBottom: 12, alignItems: 'center' },
-  readAloudSlot: { position: 'absolute', right: 16, top: 6, bottom: 12, justifyContent: 'center' },
-  autoSlideSlot: { position: 'absolute', left: 16, top: 6, bottom: 12, justifyContent: 'center' },
   listContainer: { flex: 1 },
   list: { flex: 1 },
   dotsOverlay: { position: 'absolute', bottom: 4, left: 0, right: 0, alignItems: 'center' },

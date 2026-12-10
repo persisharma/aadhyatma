@@ -9,6 +9,7 @@ import BasisChain from '@/components/BasisChain';
 import PrashnaPhaseContent from '@/components/PrashnaPhaseContent';
 import JyotishStateCard from '@/components/JyotishStateCard';
 import BirthTimeNeededCard from '@/components/BirthTimeNeededCard';
+import PersonChips from '@/components/PersonChips';
 import { useGitaLanguage, type Lang } from '@/data/gita/language';
 import { backLabel } from '@/utils/a11yLabels';
 import { library } from '@/data/texts';
@@ -44,7 +45,7 @@ export default function PrashnaScreen({ navigation, route }: Props) {
   const { colors, typography, spacing, radii, elevation } = useTheme();
   const { lang } = useGitaLanguage();
   const rootNav = useNavigation<any>();
-  const { chart, profile, loadState, needsBirthTime, people } = useKundali();
+  const { chart, profile, loadState, needsBirthTime, people, activeId, selectPerson } = useKundali();
   const readingType = { fontFamily: scriptBodyFont(lang, lang === 'en' ? fontFamilies.latin : typography.meaning.fontFamily), fontSize: lang === 'en' ? 18 : 15, lineHeight: 25 };
   const headingType = { fontFamily: scriptTitleFont(lang, lang === 'en' ? fontFamilies.latinSemiBold : typography.readerTitle.fontFamily), fontSize: lang === 'en' ? 20 : 17, lineHeight: 27 };
   const now = useJyotishNow(chart);
@@ -157,6 +158,19 @@ export default function PrashnaScreen({ navigation, route }: Props) {
           contentContainerStyle={{ paddingHorizontal: spacing.xxl, paddingBottom: spacing.xxl * 2 }}
           showsVerticalScrollIndicator={false}
         >
+          {/* The person switcher (§51a): with more than one saved person, whose chart
+              this is stays visible and can be changed here. */}
+          {people.length > 1 ? (
+            <PersonChips
+              people={people}
+              activeId={activeId}
+              lang={lang}
+              onSelect={(id) => { if (id !== activeId) void selectPerson(id); }}
+              labelHi="किसकी कुंडली से पूछें"
+              labelEn="Whose chart to ask"
+              selectAccessibilityLabel={(label) => `Ask the chart of ${label}`}
+            />
+          ) : null}
           {loadState === 'loading' && (
             <JyotishStateCard kind="loading" lang={lang} titleHi="कुंडली पढ़ी जा रही है" titleEn="Reading your chart" bodyHi="सहेजी गई कुंडली से उत्तर बन रहा है।" bodyEn="Composing the answer from your saved chart." />
           )}

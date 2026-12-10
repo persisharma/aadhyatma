@@ -27,6 +27,8 @@ import { useReadingComplete } from './_useReadingComplete';
 import BookmarkButton from '@/components/BookmarkButton';
 import ShareButton from '@/components/ShareButton';
 import LanguageToggle from '@/components/LanguageToggle';
+import ReaderControlRow from '@/components/ReaderControlRow';
+import JumpToStartButton from '@/components/JumpToStartButton';
 import ReadingProgressBar from '@/components/ReadingProgressBar';
 import AddToRoutineButton from '@/components/AddToRoutineButton';
 import StartJapaButton from '@/components/StartJapaButton';
@@ -65,6 +67,10 @@ export default function StutiReaderScreen({ navigation, route }: Props) {
   const listRef = useRef<FlatList<StutiVerse>>(null);
   const initialIndex = clampIndex(route.params?.initialIndex, total);
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
+  const goToStart = useCallback(() => {
+    listRef.current?.scrollToIndex({ index: 0, animated: true });
+    setCurrentIndex(0);
+  }, []);
 
   // Flat reader: list index === verse index, so no offset.
   const { readAloud, autoSlide } = useReaderPlayback({
@@ -176,18 +182,13 @@ export default function StutiReaderScreen({ navigation, route }: Props) {
 
         <ReadingProgressBar current={currentIndex + 1} total={total} />
 
-        <View style={[styles.toggleRow, { flexDirection: 'row', justifyContent: 'center', gap: width < 360 ? 6 : 18 }, width < 360 && styles.toggleRowNarrow]}>
+        {/* One measured row for every reader (design.md §56.2): the side controls
+            drop to their own line whenever the centred group needs the room. */}
+        <ReaderControlRow quickSettings leading={<StartJapaButton navigation={navigation} sourceId={stutiId} verseIndex={currentIndex} />}
+          trailing={<ReadAloudButton control={readAloud} />}>
           <LanguageToggle compact={width < 360} />
           <AddToRoutineButton sourceId={stutiId} />
-          {/* Pinned left, mirroring read-aloud on the right (design.md §35.1). */}
-          <View style={[styles.japaSlot, width < 360 && styles.actionSlotNarrow]}>
-            <StartJapaButton navigation={navigation} sourceId={stutiId} verseIndex={currentIndex} />
-          </View>
-          {/* Pinned right so the toggle group stays centred (design.md §56.2). */}
-          <View style={[styles.readAloudSlot, width < 360 && styles.actionSlotNarrow]}>
-            <ReadAloudButton control={readAloud} />
-          </View>
-        </View>
+        </ReaderControlRow>
 
         <View style={styles.listContainer}>
           <FlatList
@@ -265,6 +266,7 @@ export default function StutiReaderScreen({ navigation, route }: Props) {
             onScrollToIndexFailed={() => undefined}
             style={styles.list}
           />
+          {currentIndex > 0 && <JumpToStartButton onPress={goToStart} lang={lang} />}
           <AutoSlideButton control={autoSlide} />
 
           <View style={styles.dotsOverlay}>
@@ -294,21 +296,6 @@ const styles = StyleSheet.create({
   safe: {
     flex: 1,
   },
-  toggleRow: {
-    paddingVertical: 6,
-    paddingBottom: 12,
-    alignItems: 'center',
-  },
-  japaSlot: { position: 'absolute', left: 16, top: 6, bottom: 12, justifyContent: 'center' },
-  readAloudSlot: {
-    position: 'absolute',
-    right: 16,
-    top: 6,
-    bottom: 12,
-    justifyContent: 'center',
-  },
-  toggleRowNarrow: { flexWrap: 'wrap', paddingHorizontal: 16 },
-  actionSlotNarrow: { position: 'relative', left: 0, right: 0, top: 0, bottom: 0 },
   listContainer: {
     flex: 1,
   },

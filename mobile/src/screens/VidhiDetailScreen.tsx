@@ -184,7 +184,7 @@ export default function VidhiDetailScreen({ navigation, route }: Props) {
           variant="index"
           title={contentByLang(lang, vidhi.titleHi, vidhi.titleEn)}
           onBack={() => navigation.goBack()}
-          right={isRecurring ? <AddToRoutineButton sourceId={vidhi.id} /> : undefined}
+          right={isRecurring ? <AddToRoutineButton compact sourceId={vidhi.id} /> : undefined}
           sideWidth={44}
         />
         <Text

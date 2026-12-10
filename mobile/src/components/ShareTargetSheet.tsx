@@ -1,7 +1,7 @@
 import type { VerseCardStyle } from '@/utils/shareVerse';
 import AppIcon, { type AppIconName } from './AppIcon';
-import React, { useState } from 'react';
-import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { AccessibilityInfo, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useTheme } from '@/theme/ThemeContext';
 import { LANGUAGES, type Lang } from '@/data/gita/language';
 import { pick } from '@/utils/localize';
@@ -108,6 +108,8 @@ type Props = {
   onCardLang?: (lang: Lang) => void;
   /** The reading as one plain message (verse, or every selected page). Absent → no row. */
   onShareText?: () => void;
+  /** Copy the same plain text to the clipboard. The sheet stays open and confirms in place. */
+  onCopyText?: () => void;
 };
 
 type RowProps = {
@@ -122,6 +124,7 @@ type RowProps = {
   divider?: boolean;
   accessibilityLabel: string;
   accessibilityHint?: string;
+  testID?: string;
 };
 
 function TargetRow(p: RowProps) {
@@ -134,6 +137,7 @@ function TargetRow(p: RowProps) {
       accessibilityRole="button"
       accessibilityLabel={p.accessibilityLabel}
       accessibilityHint={p.accessibilityHint}
+      testID={p.testID}
       style={({ pressed }) => [
         styles.row,
         p.divider !== false && { borderBottomWidth: 1, borderBottomColor: colors.divider },
@@ -178,6 +182,7 @@ export default function ShareTargetSheet({
   cardLang,
   onCardLang,
   onShareText,
+  onCopyText,
   singleCardPreview,
   cardStyle,
   renderStylePreview,
@@ -191,6 +196,22 @@ export default function ShareTargetSheet({
 }: Props) {
   const { colors, spacing, radii } = useTheme();
   const [stylePicked, setStylePicked] = useState(false);
+  // Copy confirmation (§39.8): shown on the row for 2 s; the timer is released on
+  // unmount, and a card-language change clears it because the copied text is now stale.
+  const [copied, setCopied] = useState(false);
+  const copiedTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(copiedTimer.current), []);
+  useEffect(() => { clearTimeout(copiedTimer.current); setCopied(false); }, [cardLang]);
+  const copyText = useCallback(() => {
+    if (!onCopyText) return;
+    onCopyText();
+    setCopied(true);
+    AccessibilityInfo.announceForAccessibility(
+      pick(lang, { hi: 'कॉपी हो गया', en: 'Copied', gu: 'કૉપિ થયું', kn: 'ನಕಲಿಸಲಾಗಿದೆ', mr: 'कॉपी झाले', te: 'కాపీ అయింది' }),
+    );
+    clearTimeout(copiedTimer.current);
+    copiedTimer.current = setTimeout(() => setCopied(false), 2000);
+  }, [onCopyText, lang]);
   const { width: windowWidth, fontScale } = useWindowDimensions();
   const choosingStyle = !!cardStyle && !!onCardStyle && !stylePicked;
   const stackedChoices = fontScale > 1.3;
@@ -231,9 +252,29 @@ export default function ShareTargetSheet({
       chips={multi ? [String(selectedCount)] : undefined}
       onPress={onShareText}
       disabled={busy}
-      divider={false}
+      divider={!!onCopyText}
       accessibilityLabel={textA11y ?? 'Send as text'}
       accessibilityHint="Opens the share sheet with the reading as a plain message, without an image"
+    />
+  ) : null;
+
+  const copyRow = onCopyText ? (
+    <TargetRow
+      lang={lang}
+      icon={copied ? 'check' : 'text'}
+      title={copied
+        ? pick(lang, { hi: 'कॉपी हो गया', en: 'Copied', gu: 'કૉપિ થયું', kn: 'ನಕಲಿಸಲಾಗಿದೆ', mr: 'कॉपी झाले', te: 'కాపీ అయింది' })
+        : pick(lang, { hi: 'टेक्स्ट कॉपी करें', en: 'Copy text', gu: 'લખાણ કૉપિ કરો', kn: 'ಪಠ್ಯ ನಕಲಿಸಿ', mr: 'मजकूर कॉपी करा', te: 'టెక్స్ట్ కాపీ చేయండి' })}
+      sub={copied
+        ? pick(lang, { hi: 'अब कहीं भी चिपकाएँ', en: 'Paste it anywhere', gu: 'હવે ગમે ત્યાં પેસ્ટ કરો', kn: 'ಈಗ ಎಲ್ಲಿಯಾದರೂ ಅಂಟಿಸಿ', mr: 'आता कुठेही पेस्ट करा', te: 'ఇప్పుడు ఎక్కడైనా పేస్ట్ చేయండి' })
+        : pick(lang, { hi: 'क्लिपबोर्ड पर — नोट्स या संदेश में चिपकाएँ', en: 'To the clipboard — paste into notes or a message', gu: 'ક્લિપબોર્ડ પર — નોંધ કે સંદેશમાં પેસ્ટ કરો', kn: 'ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ಗೆ — ಟಿಪ್ಪಣಿ ಅಥವಾ ಸಂದೇಶದಲ್ಲಿ ಅಂಟಿಸಿ', mr: 'क्लिपबोर्डवर — नोट्स किंवा संदेशात पेस्ट करा', te: 'క్లిప్‌బోర్డ్‌కు — నోట్స్ లేదా సందేశంలో పేస్ట్ చేయండి' })}
+      onPress={copyText}
+      disabled={busy}
+      divider={false}
+      testID="share-copy-text"
+      accessibilityLabel={copied
+        ? pick(lang, { hi: 'कॉपी हो गया', en: 'Copied', gu: 'કૉપિ થયું', kn: 'ನಕಲಿಸಲಾಗಿದೆ', mr: 'कॉपी झाले', te: 'కాపీ అయింది' })
+        : pick(lang, { hi: 'टेक्स्ट कॉपी करें', en: 'Copy text', gu: 'લખાણ કૉપિ કરો', kn: 'ಪಠ್ಯ ನಕಲಿಸಿ', mr: 'मजकूर कॉपी करा', te: 'టెక్స్ట్ కాపీ చేయండి' })}
     />
   ) : null;
 
@@ -436,11 +477,12 @@ export default function ShareTargetSheet({
               hotChip
               onPress={multi.onInstagramCarousel}
               disabled={allDisabled}
-              divider={!!textRow}
+              divider={!!textRow || !!copyRow}
               accessibilityLabel="Share as Instagram carousel"
               accessibilityHint="Renders every selected page, copies the caption, then opens the share sheet"
             />
             {textRow}
+            {copyRow}
             <Text style={eyebrow}>
               {pick(lang, { hi: `केवल यह पृष्ठ · ${multi.highlighted + 1}`, en: `JUST THIS PAGE · ${multi.highlighted + 1}`, gu: `માત્ર આ પૃષ્ઠ · ${multi.highlighted + 1}`, kn: `ಈ ಪುಟ ಮಾತ್ರ · ${multi.highlighted + 1}`, mr: `फक्त हे पृष्ठ · ${multi.highlighted + 1}`, te: `ఈ పేజీ మాత్రమే · ${multi.highlighted + 1}` })}
             </Text>
@@ -484,11 +526,12 @@ export default function ShareTargetSheet({
           chips={wholeImage ? pageChip : [...pageChip, '9:16']}
           onPress={onShareInstagramStory}
           disabled={busy}
-          divider={!multi && !!textRow}
+          divider={!multi && (!!textRow || !!copyRow)}
           accessibilityLabel="Share as Instagram story or reel"
           accessibilityHint={wholeCard ? 'The whole card in a story frame. Copies the caption and hashtags, then opens the share sheet' : fullVerseImage ? 'Complete verse image in a story frame. Copies the caption and hashtags, then opens the share sheet' : 'Full screen 9 by 16, nothing cropped. Copies the caption and hashtags, then opens the share sheet'}
         />
         {multi ? null : textRow}
+        {multi ? null : copyRow}
 
         {wholeCard ? (
           <Text style={[subLabel, styles.copyNote, { color: colors.inkMuted }]}>

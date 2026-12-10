@@ -115,7 +115,7 @@ function Lesson({ navigation, topic, initialPage }: Props & { topic: SanatanTopi
       <ReadingProgressBar current={page + 1} total={data.length} />
       {/* The shared reader control row: स्वतः pinned top-left, language toggle centred,
           सुनें pinned right — the app-wide auto-slide placement (design.md §56.2/§85/§87). */}
-      <ReaderControlRow leading={<AutoSlideButton control={autoSlide} floating={false} />}
+      <ReaderControlRow quickSettings leading={<AutoSlideButton control={autoSlide} floating={false} />}
         trailing={<ReadAloudButton control={readAloud} />}>
         <LanguageToggle />
       </ReaderControlRow>

@@ -55,7 +55,8 @@ jest.mock('expo-sharing', () => ({
 
 jest.mock('@/panchang/useKundali', () => ({
   ...jest.requireActual('@/panchang/useKundali'),
-  useKundali: () => mockKundaliState,
+  // The real hook always returns the roster; these cases have one person or none.
+  useKundali: () => ({ people: [], activeId: null, selectPerson: jest.fn(), ...mockKundaliState }),
 }));
 
 const KundaliReportScreen = jest.requireActual<typeof import('../KundaliReportScreen')>(

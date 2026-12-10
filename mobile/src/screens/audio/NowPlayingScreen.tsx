@@ -10,6 +10,8 @@ import { getDeityMeta } from '@/data/deities';
 import DeityIcon from '@/components/DeityIcon';
 import { SKIP_SECONDS, useAudioPlayerContext, useAudioPosition } from '@/contexts/AudioPlayerContext';
 import { nowPlayingLabels, playbackNoticeText, retryLabel } from '@/components/audio/audioCopy';
+import { audioControlLabels, nextRate, nextSleepMinutes, rateLabel, seekSeconds, sleepMinutesLeft } from '@/components/audio/audioControls';
+import { scriptBodyFont } from '@/utils/langType';
 
 function fmt(sec: number): string {
   const s = Math.max(0, Math.floor(sec));
@@ -42,10 +44,17 @@ export default function NowPlayingScreen() {
     toggleLoop,
     closeNowPlaying,
     retryPlayback,
+    rate,
+    setRate,
+    sleepTimerEndsAt,
+    setSleepTimer,
   } = useAudioPlayerContext();
   const positionSec = useAudioPosition();
 
   const [barWidth, setBarWidth] = useState(0);
+  // Draggable seek (W17): while a finger is down the bar follows it locally and the
+  // player is asked to seek once, on release — never per move event.
+  const [dragSec, setDragSec] = useState<number | null>(null);
 
   // This is an absolute-fill view at the app root, not a route, so Android's
   // hardware Back would otherwise act on the hidden screen underneath. Subscribed
@@ -67,7 +76,10 @@ export default function NowPlayingScreen() {
   const title = contentByLang(lang, currentTrack.titleHi, currentTrack.titleEn);
   const label = currentTrack.artistEn ?? (currentTrack.kind === 'recitation' ? 'Recitation' : 'Bhajan');
   const subtitle = deity ? `${label} · ${deity.nameEn}` : label;
-  const progress = durationSec > 0 ? Math.min(1, positionSec / durationSec) : 0;
+  const shownSec = dragSec ?? positionSec;
+  const progress = durationSec > 0 ? Math.min(1, shownSec / durationSec) : 0;
+  const minutesLeft = sleepMinutesLeft(sleepTimerEndsAt, Date.now());
+  const controlA11y = audioControlLabels(lang, rate, minutesLeft);
 
   const a11y = nowPlayingLabels(lang, SKIP_SECONDS);
   const headerLabel = pick(lang, { hi: 'अभी बज रहा है', en: 'Now Playing', gu: 'હમણાં વાગે છે', kn: 'ಈಗ ಪ್ಲೇ ಆಗುತ್ತಿದೆ', mr: 'आता वाजत आहे', te: 'ఇప్పుడు ప్లే అవుతోంది' });
@@ -88,7 +100,8 @@ export default function NowPlayingScreen() {
               pressed && { opacity: 0.6 },
             ]}
           >
-            <AppIcon name="close" size={22} color={colors.iconInk} />
+            {/* A down caret, not ✕: here it only minimises. ✕ is the mini-player's stop-and-close. */}
+            <AppIcon name="caretDown" size={22} color={colors.iconInk} />
           </Pressable>
           <Text style={[styles.headerTitle, { color: colors.inkMuted, fontFamily: typography.swipeHint.fontFamily }]}>
             {headerLabel}
@@ -124,24 +137,41 @@ export default function NowPlayingScreen() {
 
           {/* Seek bar */}
           <View style={styles.seekBlock}>
-            <Pressable
+            <View
+              testID="now-playing-seek"
               onLayout={(e) => setBarWidth(e.nativeEvent.layout.width)}
-              onPress={(e) => {
-                if (barWidth > 0 && durationSec > 0) {
-                  seekTo((e.nativeEvent.locationX / barWidth) * durationSec);
-                }
+              // The bar owns the touch from finger-down, so a drag scrubs instead of
+              // scrolling the sheet; a tap is a grant followed by a release.
+              onStartShouldSetResponder={() => barWidth > 0 && durationSec > 0}
+              onMoveShouldSetResponder={() => barWidth > 0 && durationSec > 0}
+              onResponderTerminationRequest={() => false}
+              onResponderGrant={(e) => setDragSec(seekSeconds(e.nativeEvent.locationX, barWidth, durationSec))}
+              onResponderMove={(e) => setDragSec(seekSeconds(e.nativeEvent.locationX, barWidth, durationSec))}
+              onResponderRelease={(e) => {
+                seekTo(seekSeconds(e.nativeEvent.locationX, barWidth, durationSec));
+                setDragSec(null);
               }}
+              onResponderTerminate={() => setDragSec(null)}
+              accessible
               accessibilityRole="adjustable"
               accessibilityLabel={a11y.seek}
+              accessibilityValue={{ min: 0, max: Math.round(durationSec), now: Math.round(shownSec), text: `${fmt(shownSec)} / ${fmt(durationSec)}` }}
+              accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
+              onAccessibilityAction={(e) => skipBy(e.nativeEvent.actionName === 'increment' ? SKIP_SECONDS : -SKIP_SECONDS)}
               style={styles.seekHit}
             >
               <View style={[styles.seekTrack, { backgroundColor: colors.divider }]}>
                 <View style={[styles.seekFill, { backgroundColor: colors.saffron, width: `${progress * 100}%` }]} />
               </View>
-            </Pressable>
+              <View
+                pointerEvents="none"
+                style={[styles.seekThumb, { left: `${progress * 100}%`, backgroundColor: colors.saffron, borderColor: colors.parchment },
+                  dragSec !== null && styles.seekThumbActive]}
+              />
+            </View>
             <View style={styles.timeRow}>
               <Text style={[styles.time, { color: colors.inkSoft, fontFamily: fontFamilies.latinSemiBold }]}>
-                {fmt(positionSec)}
+                {fmt(shownSec)}
               </Text>
               <Text style={[styles.time, { color: colors.inkSoft, fontFamily: fontFamilies.latinSemiBold }]}>
                 {fmt(durationSec)}
@@ -199,8 +229,24 @@ export default function NowPlayingScreen() {
             <ControlButton label={`+${SKIP_SECONDS}`} small onPress={() => skipBy(SKIP_SECONDS)} color={colors.inkSoft} a11y={a11y.forward} />
           </View>
 
-          {/* Secondary row: loop (kept for mantra japa) */}
+          {/* Secondary row: speed · loop (kept for mantra japa) · sleep timer */}
           <View style={styles.secondaryRow}>
+            <Pressable
+              testID="now-playing-speed"
+              onPress={() => setRate(nextRate(rate))}
+              accessibilityRole="button"
+              accessibilityLabel={controlA11y.speed}
+              hitSlop={8}
+              style={({ pressed }) => [
+                styles.chip,
+                { borderColor: rate !== 1 ? colors.saffronDeep : colors.divider, borderRadius: radii.md },
+                pressed && { opacity: 0.7 },
+              ]}
+            >
+              <Text style={[styles.chipText, { color: rate !== 1 ? colors.saffronDeep : colors.iconInk, fontFamily: fontFamilies.latinSemiBold }]}>
+                {rateLabel(rate)}
+              </Text>
+            </Pressable>
             <Pressable
               onPress={toggleLoop}
               accessibilityRole="button"
@@ -218,6 +264,28 @@ export default function NowPlayingScreen() {
               ]}
             >
               <AppIcon name="repeat" size={18} color={isLooping ? colors.onPrimary : colors.iconInk} />
+            </Pressable>
+            <Pressable
+              testID="now-playing-sleep"
+              onPress={() => setSleepTimer(nextSleepMinutes(minutesLeft))}
+              accessibilityRole="button"
+              accessibilityState={{ selected: minutesLeft !== null }}
+              accessibilityLabel={controlA11y.sleep}
+              hitSlop={8}
+              style={({ pressed }) => [
+                styles.chip,
+                {
+                  borderColor: minutesLeft !== null ? colors.saffronDeep : colors.divider,
+                  backgroundColor: minutesLeft !== null ? colors.saffronTint : 'transparent',
+                  borderRadius: radii.md,
+                },
+                pressed && { opacity: 0.7 },
+              ]}
+            >
+              <AppIcon name="moon" size={16} color={minutesLeft !== null ? colors.saffronDeep : colors.iconInk} />
+              <Text numberOfLines={1} style={[styles.chipText, { color: minutesLeft !== null ? colors.saffronDeep : colors.iconInk, fontFamily: scriptBodyFont(lang, fontFamilies.latinSemiBold) }]}>
+                {controlA11y.sleepText}
+              </Text>
             </Pressable>
           </View>
         </ScrollView>
@@ -267,8 +335,11 @@ const styles = StyleSheet.create({
   artwork: { width: 220, height: 220, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   title: { fontSize: 26, textAlign: 'center', includeFontPadding: false },
   subtitle: { fontSize: 14, textAlign: 'center', marginTop: 6 },
-  seekBlock: { marginTop: 28 },
-  seekHit: { paddingVertical: 8 },
+  seekBlock: { marginTop: 12 },
+  // 44pt tall target around the 4pt track (design.md §12); the thumb is centred on it.
+  seekHit: { height: 44, justifyContent: 'center' },
+  seekThumb: { position: 'absolute', top: 15, width: 14, height: 14, marginLeft: -7, borderRadius: 7, borderWidth: 2 },
+  seekThumbActive: { top: 12, width: 20, height: 20, marginLeft: -10, borderRadius: 10 },
   seekTrack: { height: 4, borderRadius: 2, overflow: 'hidden' },
   seekFill: { height: 4, borderRadius: 2 },
   timeRow: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 8 },
@@ -283,7 +354,9 @@ const styles = StyleSheet.create({
   ctrlGlyphSmall: { fontSize: 13, includeFontPadding: false },
   playBtn: { width: 72, height: 72, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   playGlyph: { fontSize: 24, includeFontPadding: false },
-  secondaryRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', marginTop: 32 },
+  secondaryRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 16, marginTop: 32 },
+  chip: { minWidth: 64, height: 44, paddingHorizontal: 12, borderWidth: 1, flexDirection: 'row', gap: 6, alignItems: 'center', justifyContent: 'center' },
+  chipText: { fontSize: 14, includeFontPadding: false },
   loopBtn: { width: 44, height: 44, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   loopGlyph: { fontSize: 20, includeFontPadding: false },
 });

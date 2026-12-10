@@ -37,7 +37,9 @@ jest.mock('react-native-svg', () => {
   const Svg = ({ children, ...props }: React.PropsWithChildren<Record<string, unknown>>) => mockReact.createElement(mockView, props, children);
   return { ...jest.requireActual('react-native-svg'), __esModule: true, default: Svg, Circle: (props: Record<string, unknown>) => mockReact.createElement(mockView, props) };
 });
-jest.mock('@/panchang/useKundali', () => ({ useKundali: () => ({ profile: mockProfile, chart: null, hydrated: true, loadState: 'saved' }) }));
+// `mockPeople` is the saved roster; empty or one person keeps the direct "Use my details" fill.
+let mockPeople: { id: string; name?: string; date: string; time: string | null; cityId: string }[] = [];
+jest.mock('@/panchang/useKundali', () => ({ useKundali: () => ({ profile: mockProfile, people: mockPeople, activeId: mockPeople[0]?.id ?? null, chart: null, hydrated: true, loadState: 'saved' }) }));
 
 const GunaMilanScreen = jest.requireActual<typeof import('../GunaMilanScreen')>('../GunaMilanScreen').default;
 
@@ -277,3 +279,45 @@ test('Calculate with missing details says why, scrolls to the first error and sh
   expect(scrollTo).toHaveBeenLastCalledWith({ y: 428, animated: true });
 });
 
+// W18: with several saved people either role can be filled from any of them.
+test('several saved people: each role opens a chooser and takes the chosen person, privately', async () => {
+  const setItem = jest.spyOn(AsyncStorage, 'setItem');
+  mockPeople = [
+    { id: 'p1', name: 'Aarav', date: '1992-08-14', time: '05:42', cityId: 'ujjain' },
+    { id: 'p2', name: 'Meera', date: '1996-02-03', time: '19:10', cityId: 'jaipur' },
+  ];
+  try {
+    const tree = render();
+    const button = (label: string) => tree.root.findAll((node) => node.props.accessibilityLabel === label && typeof node.props.onPress === 'function')[0];
+    const chooser = () => tree.root.findAll((node) => node.props.testID === 'guna-milan-person-chooser');
+    // The pill no longer says "my details": it names what it opens.
+    assert.equal(button('Use my saved Kundali details for Groom'), undefined);
+    assert.ok(textOf(tree).includes('Saved people'));
+    assert.equal(chooser().length, 0);
+
+    act(() => button('Choose a saved person for Bride').props.onPress());
+    assert.ok(chooser().length > 0);
+    assert.ok(textOf(tree).includes('Whose details for the bride?'));
+    act(() => button('Use Meera as Bride').props.onPress());
+    assert.equal(chooser().length, 0);
+    assert.equal(tree.root.findByProps({ accessibilityLabel: 'Bride name, optional' }).props.value, 'Meera');
+    assert.equal(tree.root.findByProps({ accessibilityLabel: 'Groom name, optional' }).props.value, '');
+
+    act(() => button('Choose a saved person for Groom').props.onPress());
+    assert.ok(textOf(tree).includes('Whose details for the groom?'));
+    act(() => button('Use Aarav as Groom').props.onPress());
+    assert.equal(tree.root.findByProps({ accessibilityLabel: 'Groom name, optional' }).props.value, 'Aarav');
+    assert.equal(tree.root.findByProps({ accessibilityLabel: 'Bride name, optional' }).props.value, 'Meera');
+
+    // Cancel changes nothing.
+    act(() => button('Choose a saved person for Groom').props.onPress());
+    act(() => tree.root.findByProps({ testID: 'guna-milan-person-cancel' }).props.onPress());
+    assert.equal(tree.root.findByProps({ accessibilityLabel: 'Groom name, optional' }).props.value, 'Aarav');
+
+    // Filling a role stores nothing: the remember switch is still the only way inputs persist.
+    assert.equal(setItem.mock.calls.filter(([, value]) => /Meera|Aarav|1996-02-03/.test(String(value))).length, 0);
+  } finally {
+    mockPeople = [];
+    setItem.mockRestore();
+  }
+});

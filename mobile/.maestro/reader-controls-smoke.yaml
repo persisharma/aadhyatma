@@ -1,0 +1,78 @@
+# Reader Controls Smoke Test — one control layout on every reader (design.md §56.2, W13)
+#
+# Every reader lays its controls out through the measured ReaderControlRow: the
+# language toggle and the labelled "＋ साधना / Routine" pill centred, auto-slide
+# (or the japa pill) on the left edge and read-aloud on the right, the edge
+# controls dropping to their own line when the centred group needs the room.
+# This flow opens the Hanuman Chalisa, checks that all four controls are
+# present and tappable, then turns a page and uses the "आरंभ" return that the
+# flat verse readers gained, and opens the reader quick settings (W14).
+#
+# Selectors: the routine pill by testID (its label localizes); the reader's
+# other controls by their stable English a11y labels.
+
+appId: com.prashantsharma.vedansh
+---
+- runFlow: _launch.yaml
+
+- assertVisible: "Chalisa\\..*Tap to open\\."
+- tapOn: "Chalisa\\..*Tap to open\\."
+- waitForAnimationToEnd
+
+- extendedWaitUntil:
+    visible: "Hanuman Chalisa\\..*Tap to open\\."
+    timeout: 15000
+- tapOn: "Hanuman Chalisa\\..*Tap to open\\."
+- waitForAnimationToEnd:
+    timeout: 15000
+- tapOn:
+    text: "Start over from the beginning"
+    optional: true
+- waitForAnimationToEnd
+
+# The control row: language toggle, labelled routine pill, read-aloud.
+- assertVisible:
+    id: "reader-control-row"
+- assertVisible:
+    id: "lang-toggle-en"
+- assertVisible:
+    id: "add-to-routine-button"
+- assertVisible: "Share verse"
+
+# Turn two pages, then return to the first verse with the आरंभ pill.
+- swipe:
+    direction: LEFT
+- waitForAnimationToEnd
+- swipe:
+    direction: LEFT
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Jump to beginning"
+    timeout: 10000
+- tapOn: "Jump to beginning"
+- waitForAnimationToEnd
+- assertNotVisible: "Jump to beginning"
+
+# Quick settings (§56.5a): the "Aa" circle opens the menu, and Reading size opens
+# the same sheet More uses.
+- tapOn:
+    id: "reader-settings-button"
+- waitForAnimationToEnd
+- assertVisible:
+    id: "reader-settings-size"
+- assertVisible:
+    id: "reader-settings-voice"
+- tapOn:
+    id: "reader-settings-size"
+- extendedWaitUntil:
+    visible: "Large"
+    timeout: 5000
+- tapOn: "Large"
+- tapOn: "Standard"
+- back
+- waitForAnimationToEnd
+
+# The routine pill opens the add-to-routine sheet.
+- tapOn:
+    id: "add-to-routine-button"
+- waitForAnimationToEnd

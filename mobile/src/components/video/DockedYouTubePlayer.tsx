@@ -307,7 +307,7 @@ export default function DockedYouTubePlayer({
                 ? pick(uiLang, { hi: 'रोकें', en: 'Pause', gu: 'થોભો', kn: 'ವಿರಾಮ', mr: 'थांबवा', te: 'పాజ్ చేయండి' })
                 : pick(uiLang, { hi: 'चलाएँ', en: 'Play', gu: 'ચલાવો', kn: 'ಪ್ಲೇ', mr: 'प्ले करा', te: 'ప్లే చేయండి' })
             }
-            hitSlop={8}
+            hitSlop={STRIP_SLOP}
             style={[styles.ppBtn, broadcast && styles.broadcastButton, { backgroundColor: colors.saffron }]}
           >
             <AppIcon name={playing ? 'pause' : 'play'} size={13} weight="fill" color={colors.onPrimary} />
@@ -321,7 +321,7 @@ export default function DockedYouTubePlayer({
             onPress={openInYouTube}
             accessibilityRole="link"
             accessibilityLabel={openLabel}
-            hitSlop={8}
+            hitSlop={STRIP_SLOP}
             style={styles.openBtn}
           >
             <Text style={[styles.openArrow, { color: colors.ink }]}>↗</Text>
@@ -330,7 +330,7 @@ export default function DockedYouTubePlayer({
             onPress={onClose}
             accessibilityRole="button"
             accessibilityLabel={pick(uiLang, { hi: 'वीडियो बंद करें', en: 'Close video', gu: 'વિડિઓ બંધ કરો', kn: 'ವೀಡಿಯೊ ಮುಚ್ಚಿ', mr: 'व्हिडिओ बंद करा', te: 'వీడియో మూసివేయండి' })}
-            hitSlop={8}
+            hitSlop={STRIP_SLOP}
             style={[styles.closeBtn, broadcast && styles.broadcastButton]}
           >
             <AppIcon name="close" size={15} color={colors.inkMuted} />
@@ -435,18 +435,22 @@ function fmt(sec: number): string {
   return `${m}:${r < 10 ? '0' : ''}${r}`;
 }
 
+/** Brings each 26pt strip control to a 44pt target; the visual size is deliberate (§12). */
+const STRIP_SLOP = { top: 9, bottom: 9, left: 9, right: 9 };
+
 const styles = StyleSheet.create({
   wrap: { borderBottomWidth: StyleSheet.hairlineWidth },
   stage: { width: '100%' },
   loadingOverlay: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center' },
-  strip: { flexDirection: 'row', alignItems: 'center', gap: 9, paddingHorizontal: 13, paddingVertical: 8, borderBottomWidth: StyleSheet.hairlineWidth },
+  // 9 + 26 + 9 = a 44pt-tall strip, so each control's slop stays inside it (§12).
+  strip: { flexDirection: 'row', alignItems: 'center', gap: 9, paddingHorizontal: 13, paddingVertical: 9, borderBottomWidth: StyleSheet.hairlineWidth },
   ppBtn: { width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
   time: { fontSize: 12, fontStyle: 'italic' },
   broadcastTime: { flexShrink: 1, minWidth: 0 },
   stripSpacer: { flex: 1 },
-  openBtn: { paddingHorizontal: 2 },
+  openBtn: { minWidth: 26, minHeight: 26, alignItems: 'center', justifyContent: 'center' },
   openArrow: { fontSize: 16, fontWeight: '600' },
-  closeBtn: { paddingLeft: 2 },
+  closeBtn: { minWidth: 26, minHeight: 26, alignItems: 'center', justifyContent: 'center' },
   broadcastButton: { minWidth: 48, minHeight: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
   openFailed: { fontSize: 13, fontStyle: 'italic', textAlign: 'center', paddingHorizontal: 15, paddingVertical: 6 },
   meta: { paddingHorizontal: 15, paddingTop: 8, paddingBottom: 10 },

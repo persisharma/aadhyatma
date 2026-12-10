@@ -25,6 +25,8 @@ import { useReadingComplete } from './_useReadingComplete';
 import BookmarkButton from '@/components/BookmarkButton';
 import ShareButton from '@/components/ShareButton';
 import LanguageToggle from '@/components/LanguageToggle';
+import ReaderControlRow from '@/components/ReaderControlRow';
+import JumpToStartButton from '@/components/JumpToStartButton';
 import ReadingProgressBar from '@/components/ReadingProgressBar';
 import AddToRoutineButton from '@/components/AddToRoutineButton';
 import SanskarVersePage from '@/components/SanskarVersePage';
@@ -53,6 +55,10 @@ export default function SanskarReaderScreen({ navigation, route }: Props) {
   const listRef = useRef<FlatList<SanskarVerse>>(null);
   const initialIndex = clampIndex(route.params?.initialIndex, total);
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
+  const goToStart = useCallback(() => {
+    listRef.current?.scrollToIndex({ index: 0, animated: true });
+    setCurrentIndex(0);
+  }, []);
 
   // Flat reader: list index === verse index, so no offset. The adapter speaks the
   // sanskar's `vidhiHi`/`vidhiEn` instructions with the meaning.
@@ -150,18 +156,13 @@ export default function SanskarReaderScreen({ navigation, route }: Props) {
 
         <ReadingProgressBar current={currentIndex + 1} total={total} />
 
-        <View style={[styles.toggleRow, { flexDirection: 'row', justifyContent: 'center', gap: 18 }]}>
-          {/* स्वतः pinned top-left, inline — the app-wide auto-slide placement. */}
-          <View style={styles.autoSlideSlot}>
-            <AutoSlideButton control={autoSlide} floating={false} />
-          </View>
+        {/* One measured row for every reader (design.md §56.2): the side controls
+            drop to their own line whenever the centred group needs the room. */}
+        <ReaderControlRow quickSettings leading={<AutoSlideButton control={autoSlide} floating={false} />}
+          trailing={<ReadAloudButton control={readAloud} />}>
           <LanguageToggle />
           <AddToRoutineButton sourceId={sanskarId} />
-          {/* Pinned right so the toggle group stays centred (design.md §56.2). */}
-          <View style={styles.readAloudSlot}>
-            <ReadAloudButton control={readAloud} />
-          </View>
-        </View>
+        </ReaderControlRow>
 
         <View style={styles.listContainer}>
           <FlatList
@@ -236,6 +237,7 @@ export default function SanskarReaderScreen({ navigation, route }: Props) {
             onScrollToIndexFailed={() => undefined}
             style={styles.list}
           />
+          {currentIndex > 0 && <JumpToStartButton onPress={goToStart} lang={lang} />}
 
           <View style={styles.dotsOverlay}>
             <View style={styles.dots}>
@@ -264,19 +266,6 @@ const styles = StyleSheet.create({
   safe: {
     flex: 1,
   },
-  toggleRow: {
-    paddingVertical: 6,
-    paddingBottom: 12,
-    alignItems: 'center',
-  },
-  readAloudSlot: {
-    position: 'absolute',
-    right: 16,
-    top: 6,
-    bottom: 12,
-    justifyContent: 'center',
-  },
-  autoSlideSlot: { position: 'absolute', left: 16, top: 6, bottom: 12, justifyContent: 'center' },
   listContainer: {
     flex: 1,
   },
