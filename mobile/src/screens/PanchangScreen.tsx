@@ -48,6 +48,7 @@ import TextField from '@/components/TextField';
 import { formatClock, formatEndInstant } from '@/panchang/muhuratFormat';
 import { usePanchangLocation } from '@/contexts/PanchangLocationContext';
 import { buildCalendarMonth, calendarWeeks, dateKey } from '@/panchang/calendarGrid';
+import CalendarDatePicker from '@/components/CalendarDatePicker';
 import { getEventRule } from '@/panchang/eventMuhurat';
 import { namkaranDoorVisible } from '@/panchang/namkaranRelease';
 import {
@@ -81,7 +82,7 @@ import { usePitruSmaran } from '@/contexts/PitruSmaranContext';
 import { nextObservanceForEntry } from '@/panchang/pitruSmaran';
 import { shortDate as shortSmaranDate } from '@/panchang/pitruSmaranDisplay';
 import { captionFont } from '@/utils/scriptFont';
-import { contentByLang, meaningByLang } from '@/utils/localize';
+import { contentByLang, meaningByLang, pick } from '@/utils/localize';
 import { pillTextStyle, scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 import { useTourTarget } from '@/components/tour/tourTargets';
 import { fontFamilies } from '@/theme/typography';
@@ -114,6 +115,8 @@ import type { PanchangHomeMode, PanchangStackParamList } from '@/navigation/type
 import { runWhenIdle } from '@/utils/runWhenIdle';
 
 const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+/** Years either side of today that the month title's jump offers. */
+const MONTH_JUMP_YEARS = 10;
 const MONTHS_FULL_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const MONTHS_HI = ['जन', 'फ़र', 'मार्च', 'अप्रै', 'मई', 'जून', 'जुल', 'अग', 'सित', 'अक्टू', 'नवं', 'दिसं'];
 const MONTHS_FULL_HI = ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'];
@@ -199,6 +202,8 @@ export default function PanchangScreen({ route }: Props) {
     setVisibleMonth((current) => (current.getTime() === startOfMonth(was).getTime() ? startOfMonth(today) : current));
   }, [today]);
   const [calendarExpanded, setCalendarExpanded] = useState(false);
+  // Month-and-year jump opened from the month title (design.md §33).
+  const [monthJumpOpen, setMonthJumpOpen] = useState(false);
   const [panchangTab, setPanchangTab] = useState<PanchangHomeMode>(
     route.params?.initialTab ?? 'calendar'
   );
@@ -707,9 +712,18 @@ export default function PanchangScreen({ route }: Props) {
                   >
                     <Text style={{ color: colors.inkSoft, fontSize: 18 }}>‹</Text>
                   </Pressable>
-                  <Text style={{ fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 15, color: colors.ink }}>
-                    {formatMonthTitle(visibleMonth, lang)}
-                  </Text>
+                  <Pressable
+                    testID="panchang-month-title"
+                    onPress={() => setMonthJumpOpen(true)}
+                    accessibilityRole="button"
+                    accessibilityLabel={`${MONTHS_FULL_EN[visibleMonth.getMonth()]} ${visibleMonth.getFullYear()}`}
+                    accessibilityHint={pick(lang, { hi: 'महीना और वर्ष चुनें', en: 'Choose month and year', gu: 'મહિનો અને વર્ષ પસંદ કરો', kn: 'ತಿಂಗಳು ಮತ್ತು ವರ್ಷ ಆರಿಸಿ', mr: 'महिना आणि वर्ष निवडा', te: 'నెల మరియు సంవత్సరం ఎంచుకోండి' })}
+                    style={({ pressed }) => [styles.monthTitleButton, pressed && { opacity: 0.6 }]}
+                  >
+                    <Text style={{ fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 15, color: colors.ink }}>
+                      {formatMonthTitle(visibleMonth, lang)} ▾
+                    </Text>
+                  </Pressable>
                   <Pressable
                     onPress={() => setVisibleMonth((current) => addMonths(current, 1))}
                     accessibilityRole="button"
@@ -1006,6 +1020,24 @@ export default function PanchangScreen({ route }: Props) {
         </ScrollView>
       </SafeAreaView>
       <LocationPickerModal visible={locationPickerVisible} onClose={() => setLocationPickerVisible(false)} />
+      {/* Mounted only while open, so the hot screen pays nothing for it. It moves
+          the visible month only — the selected day and its panchang are untouched. */}
+      {monthJumpOpen && (
+        <CalendarDatePicker
+          visible
+          mode="month"
+          lang={lang}
+          title={pick(lang, { hi: 'महीना और वर्ष चुनें', en: 'Choose month and year', gu: 'મહિનો અને વર્ષ પસંદ કરો', kn: 'ತಿಂಗಳು ಮತ್ತು ವರ್ಷ ಆರಿಸಿ', mr: 'महिना आणि वर्ष निवडा', te: 'నెల మరియు సంవత్సరం ఎంచుకోండి' })}
+          value={dateKey(visibleMonth)}
+          minDate={`${today.getFullYear() - MONTH_JUMP_YEARS}-01-01`}
+          maxDate={`${today.getFullYear() + MONTH_JUMP_YEARS}-12-31`}
+          onSelect={(key) => {
+            const [year, month] = key.split('-').map(Number);
+            if (Number.isInteger(year) && month >= 1 && month <= 12) setVisibleMonth(new Date(year, month - 1, 1));
+          }}
+          onClose={() => setMonthJumpOpen(false)}
+        />
+      )}
       {lensSheetVisible && (
         <React.Suspense fallback={null}>
           <LensPickerSheet visible onClose={() => setLensSheetVisible(false)} />
@@ -2451,6 +2483,7 @@ const styles = StyleSheet.create({
   // is a different control class and 44 would crowd the month header. The
   // hitSlop={10} at the call site takes the real touch target to 54, clearing
   // the 44 minimum — the size exception is visual only (design.md §12).
+  monthTitleButton: { flex: 1, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
   monthButton: { width: 34, height: 34, borderWidth: 1, borderRadius: 17, alignItems: 'center', justifyContent: 'center' },
   overlayChip: { flexDirection: 'row', alignItems: 'center', gap: 10, borderWidth: 1, paddingHorizontal: 12, paddingVertical: 8, marginBottom: 8, minHeight: 38 },
   // Seven `flex: 1` columns in a fixed row — never a percentage width inside a
@@ -2463,7 +2496,7 @@ const styles = StyleSheet.create({
   dateWeekRow: { flexDirection: 'row' },
   dateCell: {
     flex: 1,
-    minHeight: 38,
+    minHeight: 44,
     borderWidth: 1,
     borderColor: 'transparent',
     alignItems: 'center',

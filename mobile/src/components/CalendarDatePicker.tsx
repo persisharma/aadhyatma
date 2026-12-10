@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Keyboard,
   Modal,
@@ -29,6 +29,13 @@ type Props = {
   maxDate?: string;
   onSelect: (date: string) => void;
   onClose: () => void;
+  /**
+   * `month` is the month-and-year jump the Panchang month title opens
+   * (design.md §33): the sheet shows only the month chips and the year list,
+   * and choosing a month reports its first day (`YYYY-MM-01`) and closes. No
+   * day is chosen here, so there is no day grid and no Confirm.
+   */
+  mode?: 'date' | 'month';
 };
 
 // English month names are the a11y/Maestro anchor (stable across languages, §3.0).
@@ -69,7 +76,9 @@ export default function CalendarDatePicker({
   maxDate,
   onSelect,
   onClose,
+  mode = 'date',
 }: Props) {
+  const monthMode = mode === 'month';
   const { colors, typography, spacing, radii } = useTheme();
   const resolvedMax = maxDate ?? todayKey();
   const minYear = Number(minDate.slice(0, 4));
@@ -79,6 +88,7 @@ export default function CalendarDatePicker({
   const [visibleMonth, setVisibleMonth] = useState(0);
   const [selectedKey, setSelectedKey] = useState('');
   const [yearListOpen, setYearListOpen] = useState(false);
+  const yearListRef = useRef<ScrollView>(null);
 
   // Reset to the value's month each time the sheet opens (empty → land on max).
   useEffect(() => {
@@ -87,8 +97,8 @@ export default function CalendarDatePicker({
     setVisibleYear(anchor.year);
     setVisibleMonth(anchor.month);
     setSelectedKey(parseKey(value) ? value : '');
-    setYearListOpen(false);
-  }, [visible, value, resolvedMax]);
+    setYearListOpen(monthMode);
+  }, [visible, value, resolvedMax, monthMode]);
 
   const cells = useMemo(() => {
     const visibleMonthDate = new Date(visibleYear, visibleMonth, 1);
@@ -157,12 +167,13 @@ export default function CalendarDatePicker({
               </Pressable>
               <Pressable
                 onPress={() => setYearListOpen((open) => !open)}
+                disabled={monthMode}
                 accessibilityRole="button"
-                accessibilityLabel={`${monthTitleEn}, tap to change year`}
+                accessibilityLabel={monthMode ? monthTitleEn : `${monthTitleEn}, tap to change year`}
                 style={({ pressed }) => [styles.monthTitle, pressed && { opacity: 0.6 }]}
               >
                 <Text style={{ color: colors.ink, fontFamily: fontFamilies.interSemiBold, fontSize: 16 }}>
-                  {monthTitle} {yearListOpen ? '▴' : '▾'}
+                  {monthTitle}{monthMode ? '' : yearListOpen ? ' ▴' : ' ▾'}
                 </Text>
               </Pressable>
               <Pressable
@@ -185,12 +196,19 @@ export default function CalendarDatePicker({
                     return (
                       <Pressable
                         key={name}
-                        onPress={() => setVisibleMonth(index)}
+                        testID={`calendar-month-${index + 1}`}
+                        onPress={() => {
+                          setVisibleMonth(index);
+                          if (!monthMode) return;
+                          onSelect(`${visibleYear}-${String(index + 1).padStart(2, '0')}-01`);
+                          onClose();
+                        }}
                         accessibilityRole="button"
                         accessibilityLabel={`Month ${name}`}
                         accessibilityState={{ selected }}
                         style={({ pressed }) => [
                           styles.monthChip,
+                          monthMode && styles.monthChipLarge,
                           { borderColor: selected ? colors.saffron : colors.divider, borderRadius: radii.pill },
                           selected && { backgroundColor: colors.saffronTint },
                           pressed && { opacity: 0.7 },
@@ -209,7 +227,13 @@ export default function CalendarDatePicker({
                     );
                   })}
                 </View>
-                <ScrollView style={styles.yearList} keyboardShouldPersistTaps="handled">
+                <ScrollView
+                  ref={yearListRef}
+                  style={styles.yearList}
+                  keyboardShouldPersistTaps="handled"
+                  // The month jump opens mid-range: bring the shown year into view (48pt rows).
+                  onLayout={monthMode ? () => yearListRef.current?.scrollTo({ y: Math.max(0, (maxYear - visibleYear) * 48 - 86), animated: false }) : undefined}
+                >
                 {Array.from({ length: maxYear - minYear + 1 }, (_, i) => maxYear - i).map((year) => {
                   const selected = year === visibleYear;
                   return (
@@ -218,7 +242,8 @@ export default function CalendarDatePicker({
                       testID={`calendar-year-${year}`}
                       onPress={() => {
                         setVisibleYear(year);
-                        setYearListOpen(false);
+                        // Month mode keeps the list open: the month chip is the choice.
+                        if (!monthMode) setYearListOpen(false);
                       }}
                       accessibilityRole="button"
                       accessibilityLabel={`Year ${year}`}
@@ -308,7 +333,7 @@ export default function CalendarDatePicker({
                   {contentByLang(lang, 'रद्द करें', 'Cancel')}
                 </Text>
               </Pressable>
-              <Pressable
+              {!monthMode && <Pressable
                 onPress={() => {
                   if (!confirmable) return;
                   onSelect(selectedKey);
@@ -326,7 +351,7 @@ export default function CalendarDatePicker({
                 <Text style={{ color: colors.onPrimary, fontFamily: fontFamilies.interSemiBold, fontSize: 14 }}>
                   {contentByLang(lang, 'चुनें', 'Confirm')}
                 </Text>
-              </Pressable>
+              </Pressable>}
             </View>
           </View>
         </SafeAreaView>
@@ -368,6 +393,8 @@ const styles = StyleSheet.create({
   dayPill: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
   monthStrip: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, justifyContent: 'center', marginBottom: 10 },
   monthChip: { minHeight: 36, minWidth: 52, paddingHorizontal: 10, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  // The month jump's chips are the primary action there: a full 44pt target.
+  monthChipLarge: { minHeight: 44, minWidth: 64 },
   yearList: { maxHeight: 220 },
   yearRow: { minHeight: 48, alignItems: 'center', justifyContent: 'center', borderBottomWidth: StyleSheet.hairlineWidth },
   footer: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', gap: 8, marginTop: 12 },

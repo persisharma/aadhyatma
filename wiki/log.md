@@ -1712,3 +1712,7 @@ Updated [[subsystems/readers]] and design §53/§94: `PageJumpSheet` draws at mo
 ## [2026-12-10] ingest | Stories remember your place (W10)
 
 Updated [[subsystems/kids-stories]], [[decisions/ramayan-comic-character-continuity]] and design §76.1: Kids Stories, comic episodes and Vrat Kathas save the page in the existing reading-progress map under namespaced ids and reopen with the shared resume sheet; shelf and episode cards show progress. No new storage key.
+
+## [2026-12-10] ingest | Panchang month and year jump (W11)
+
+Updated [[subsystems/panchang]] and design §33/§52a: the month title opens `CalendarDatePicker` in month mode (years today ± 10), which moves the visible month only; date cells are 44 pt.
