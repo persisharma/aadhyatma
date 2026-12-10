@@ -22,6 +22,8 @@ TextKit glyph positions compared with CoreText (`CTLine`) for every string the a
 | Gujarati derived | 1 (`ર્જો`, a different defect) | 1 — not addressed here |
 | Telugu derived, Devanagari | 0 | 0 |
 
+Enlarged system text: `sanatan-hub-kn-enlarged-system-text.webp` is the Sanatan hub in Kannada, reading size Large, with the simulator's content size set to `accessibility-large` (`xcrun simctl ui <udid> content_size accessibility-large`) on the fixed bundle; the scope line is enlarged below the capture and `ಚಿತ್ರೋಂ` is intact.
+
 SwiftUI `Text` (home-screen widgets) does not have the defect: 404 strings that break in TextKit render to identical bitmaps in the old and the new spelling, in both weights (`ImageRenderer` drawn into a bitmap context inside the simulator).
 
 HarfBuzz, which Android uses, gives identical glyph ids, advances and offsets for the old and the new spelling in 2,592 of 2,592 conjunct clusters, in both weights (`hb-shape --no-glyph-names --no-clusters`).
