@@ -601,7 +601,7 @@ struct VedanshWidgetView: View {
   private func readFullVerseKicker(_ lang: String) -> String {
     lang == "en" ? "Tap to read the complete verse ›"
       : lang == "gu" ? "આખો શ્લોક વાંચવા ટૅપ કરો ›"
-      : lang == "kn" ? "ಪೂರ್ಣ ಶ್ಲೋಕ ಓದಲು ಸ್ಪರ್ಶಿಸಿ ›"
+      : lang == "kn" ? "ಪೂರ್ಣ ಶ್ಲೋಕ ಓದಲು ಸ್ಪರ್ಶಿಸಿ ›"
       : "पूरा श्लोक पढ़ने के लिए टैप करें ›"
   }
 
@@ -627,7 +627,7 @@ struct VedanshWidgetView: View {
         lang == "kn" ? "ಸೂರ್ಯಾಸ್ತ" : "सूर्यास्त"
     }
     return lang == "en" ? "Sunrise" : lang == "gu" ? "સૂર્યોદય" :
-      lang == "kn" ? "ಸೂರ್ಯೋದಯ" : "सूर्योदय"
+      lang == "kn" ? "ಸೂರ್ಯೋದಯ" : "सूर्योदय"
   }
 
   private func sunsetTime(_ p: PanchangDay) -> String? {
@@ -850,7 +850,7 @@ struct VedanshWidgetView: View {
   // Section eyebrows are the one piece of widget copy the payload does not carry,
   // so they are localized here in the same four languages (gu/kn used to fall back
   // to Devanagari inside a Gujarati/Kannada widget).
-  private func verseKicker(_ lang: String) -> String { lang == "en" ? "TODAY'S VERSE" : lang == "gu" ? "આજનો શ્લોક" : lang == "kn" ? "ಇಂದಿನ ಶ್ಲೋಕ" : "आज का श्लोक" }
+  private func verseKicker(_ lang: String) -> String { lang == "en" ? "TODAY'S VERSE" : lang == "gu" ? "આજનો શ્લોક" : lang == "kn" ? "ಇಂದಿನ ಶ್ಲೋಕ" : "आज का श्लोक" }
   private func japamKicker(_ lang: String) -> String { lang == "en" ? "JAPAM PRACTICE" : lang == "gu" ? "જપ સાધના" : lang == "kn" ? "ಜಪ ಸಾಧನೆ" : "जप-साधना" }
   private func fontName(_ lang: String, bold: Bool) -> String { lang == "gu" ? (bold ? "NotoSerifGujarati-SemiBold" : "NotoSerifGujarati-Medium") : lang == "kn" ? (bold ? "NotoSerifKannada-SemiBold" : "NotoSerifKannada-Medium") : lang == "en" ? (bold ? "Inter-SemiBold" : "Inter-Medium") : (bold ? "NotoSerifDevanagari-SemiBold" : "NotoSerifDevanagari-Medium") }
 }

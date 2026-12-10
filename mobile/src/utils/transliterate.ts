@@ -22,10 +22,16 @@
  *   nukta U+0C3C is present in the bundled Noto Serif Telugu cmap (verified).
  * - Devanagari ए/ओ (always long in Sanskrit/Hindi) → the long Kannada/Telugu vowels ಏ/ఏ, ಓ/ఓ.
  * - Devanagari digits ०–९ map to the script's digits (૦–૯ / ೦–೯ / ౦–౯).
+ * - Kannada only: ो after a conjunct is emitted as ೊ + ೕ (U+0CCA U+0CD5), the canonical
+ *   decomposition of ೋ (U+0CCB) — same text, same glyphs, but the one spelling iOS
+ *   TextKit positions correctly. See kannadaTextKitSafe.ts / RULEBOOK §11.20. Compare
+ *   derived Kannada with other text through NFC, never by raw code points.
  *
  * Non-Devanagari input is returned untouched, so the functions are safe on mixed
  * strings and idempotent on their own output.
  */
+
+import { kannadaTextKitSafe } from './kannadaTextKitSafe';
 
 /** Reading languages derived from the Devanagari. 'mr' is Devanagari → identity. */
 export type TargetScript = 'gu' | 'kn' | 'te' | 'mr';
@@ -179,7 +185,8 @@ export function toGujarati(text: string): string {
 }
 
 export function toKannada(text: string): string {
-  return convert(text, KANNADA);
+  // ೋ after a conjunct is spelled ೊ + ೕ: iOS mis-draws the precomposed sign there.
+  return kannadaTextKitSafe(convert(text, KANNADA));
 }
 
 export function toTelugu(text: string): string {

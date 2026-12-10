@@ -288,7 +288,7 @@ export default function ProfileScreen({ navigation }: Props) {
                   {bookmarks.length}
                 </Text>
                 <Text style={[styles.identityFooterLabel, pillTextStyle(lang, { fontSize: 10, fontWeight: '600', letterSpacing: 1.6 }), { color: colors.inkMuted }]}>
-                  {pick(lang, { hi: 'सहेजे श्लोक', en: 'SAVED VERSES', gu: 'સાચવેલા શ્લોક', kn: 'ಉಳಿಸಿದ ಶ್ಲೋಕಗಳು', mr: 'जतन केलेले श्लोक', te: 'సేవ్ చేసిన శ్లోకాలు' })}
+                  {pick(lang, { hi: 'सहेजे श्लोक', en: 'SAVED VERSES', gu: 'સાચવેલા શ્લોક', kn: 'ಉಳಿಸಿದ ಶ್ಲೋಕಗಳು', mr: 'जतन केलेले श्लोक', te: 'సేవ్ చేసిన శ్లోకాలు' })}
                 </Text>
               </View>
             </View>
@@ -353,7 +353,7 @@ export default function ProfileScreen({ navigation }: Props) {
           <View style={styles.statGrid}>
             <StatTile
               valueLabel={String(totals.totalReads)}
-              label={{ hi: 'श्लोक पढ़े', en: 'Verses Read', gu: 'વાંચેલા શ્લોક', kn: 'ಓದಿದ ಶ್ಲೋಕಗಳು', mr: 'वाचलेले श्लोक', te: 'చదివిన శ్లోకాలు' }}
+              label={{ hi: 'श्लोक पढ़े', en: 'Verses Read', gu: 'વાંચેલા શ્લોક', kn: 'ಓದಿದ ಶ್ಲೋಕಗಳು', mr: 'वाचलेले श्लोक', te: 'చదివిన శ్లోకాలు' }}
               colors={colors}
               typography={typography}
               radii={radii}
@@ -580,7 +580,7 @@ export default function ProfileScreen({ navigation }: Props) {
                       marginLeft: 6,
                     }}
                   >
-                    {pick(lang, { hi: 'श्लोक', en: 'verses', gu: 'શ્લોક', kn: 'ಶ್ಲೋಕ', mr: 'श्लोक', te: 'శ్లోకాలు' })}
+                    {pick(lang, { hi: 'श्लोक', en: 'verses', gu: 'શ્લોક', kn: 'ಶ್ಲೋಕ', mr: 'श्लोक', te: 'శ్లోకాలు' })}
                   </Text>
                 </View>
               ))}
