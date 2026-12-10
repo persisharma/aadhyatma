@@ -20,6 +20,9 @@ import {
   type SmaranRelation,
   type TithiRule,
 } from '@/panchang/pitruSmaran';
+import { useSmaranRulePreview } from '@/panchang/useSmaranRulePreview';
+import { fullDate } from '@/panchang/pitruSmaranDisplay';
+import { usePanchangCalendarSystem } from '@/panchang/usePanchang';
 import { LUNAR_MONTH_NAMES_EN, LUNAR_MONTH_NAMES_HI, PAKSHA_NAMES_EN, PAKSHA_NAMES_HI } from '@/panchang/names';
 import { useTheme } from '@/theme/ThemeContext';
 import KeyboardAwareScrollView from '@/components/KeyboardAwareScrollView';
@@ -124,6 +127,19 @@ export default function PitruSmaranEditScreen({ navigation, route }: Props) {
 
   const manualRule: TithiRule | null =
     lunarMonth !== null && tithi !== null ? { lunarMonth, paksha, tithi } : null;
+
+  // W24 — the date this rule will actually be observed on, shown before Save.
+  // Solved off the render path by the existing bounded scan; see the hook.
+  const previewRule: SmaranEntry['tithiRule'] | null =
+    mode === 'tithi'
+      ? unknownTithi
+        ? 'sarvapitri'
+        : manualRule
+      : derived !== null && parsedDate !== null && derived.forMs === parsedDate.getTime()
+        ? derived.rule
+        : null;
+  const preview = useSmaranRulePreview(previewRule);
+  const [calendarSystem] = usePanchangCalendarSystem();
 
   const canSave =
     mode === 'tithi'
@@ -337,6 +353,22 @@ export default function PitruSmaranEditScreen({ navigation, route }: Props) {
                   <Text style={[styles.fieldLabel, { color: colors.inkMuted, marginTop: 12 }]}>
                     {contentByLang(lang, 'मास', 'LUNAR MONTH')}
                   </Text>
+                  {/* W24 — the rule is stored and solved in the purnimant month
+                      convention (pitruSmaran.ts); say so where the month is chosen. */}
+                  <Text testID="smaran-convention-note" style={[styles.conventionNote, { fontFamily: bodyFont, color: colors.inkMuted }]}>
+                    {contentByLang(
+                      lang,
+                      'मास पूर्णिमान्त गणना में चुनें (उज्जैन · पूर्णिमान्त)। अमान्त गणना में कृष्ण पक्ष के मास का नाम भिन्न होता है — पूर्णिमान्त का आश्विन कृष्ण पक्ष अमान्त में भाद्रपद कृष्ण पक्ष है; शुक्ल पक्ष का मास दोनों में एक ही है। सहेजने से पहले नीचे अगली तारीख़ मिला लें।',
+                      'Choose the month in the purnimant reckoning (Ujjain · purnimant). In the amanta reckoning a Krishna-paksha month carries a different name — purnimant Ashwin Krishna paksha is amanta Bhadrapada Krishna paksha; a Shukla-paksha month is the same in both. Check the next date below before saving.'
+                    )}
+                    {calendarSystem === 'amanta'
+                      ? ` ${contentByLang(
+                          lang,
+                          'आपका पंचांग अमान्त पर है; यह प्रविष्टि फिर भी पूर्णिमान्त मास से सहेजी जाती है।',
+                          'Your Panchang is set to amanta; this entry is still saved by its purnimant month.'
+                        )}`
+                      : ''}
+                  </Text>
                   <View style={styles.chipWrap}>
                     {monthNames.map((m, i) => {
                       const selected = lunarMonth === i + 1;
@@ -456,6 +488,27 @@ export default function PitruSmaranEditScreen({ navigation, route }: Props) {
             </>
           )}
 
+          {/* W24 — next date for the rule as entered, before anything is saved. */}
+          {preview.status !== 'idle' && (
+            <View
+              testID="smaran-next-date"
+              accessible
+              accessibilityLiveRegion="polite"
+              style={[styles.nextDate, { borderColor: colors.divider, backgroundColor: colors.parchmentSoft, borderRadius: radii.md }]}
+            >
+              <Text style={[styles.fieldLabel, { color: colors.inkMuted, marginBottom: 0 }]}>
+                {contentByLang(lang, 'अगली तारीख़', 'NEXT DATE')}
+              </Text>
+              <Text style={{ fontFamily: preview.status === 'ready' ? labelFont : bodyFont, fontSize: preview.status === 'ready' ? 16 : 13, color: preview.status === 'ready' ? colors.ink : colors.inkMuted, marginTop: 4 }}>
+                {preview.status === 'ready'
+                  ? fullDate(preview.date, lang)
+                  : preview.status === 'pending'
+                    ? contentByLang(lang, 'तारीख़ निकाली जा रही है…', 'Working out the date…')
+                    : contentByLang(lang, 'इस तिथि की तारीख़ नहीं निकल सकी', 'The date for this tithi could not be worked out')}
+              </Text>
+            </View>
+          )}
+
           {/* Save */}
           {!existing && (
             <View style={[styles.reminderDefault, { backgroundColor: colors.goldTint, borderRadius: radii.md }]}>
@@ -542,6 +595,8 @@ const styles = StyleSheet.create({
   unknownRow: { flexDirection: 'row', alignItems: 'center', gap: 10, borderWidth: 1, paddingHorizontal: 13, paddingVertical: 12, minHeight: 44 },
   confirmCard: { borderWidth: 1, paddingHorizontal: 14, paddingVertical: 13, marginTop: 12 },
   dateField: { minHeight: 52, borderWidth: 1, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
+  conventionNote: { fontSize: 12, lineHeight: 19, marginBottom: 8 },
+  nextDate: { borderWidth: 1, paddingHorizontal: 14, paddingVertical: 11, marginTop: 14 },
   reminderDefault: { paddingHorizontal: 13, paddingVertical: 9, marginTop: 14 },
   saveBtn: { minHeight: 48, alignItems: 'center', justifyContent: 'center', marginTop: 10 },
   ghostBtn: { minHeight: 44, alignItems: 'center', justifyContent: 'center', borderWidth: 1, marginTop: 8 },

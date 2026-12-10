@@ -80,6 +80,12 @@ appId: com.prashantsharma.vedansh
     element:
       text: "Save smaran"
     centerElement: true
+# W24: the convention is stated at the month picker and the next date is solved
+# and shown BEFORE Save (a year suffix proves a real date, not the pending copy).
+- assertVisible: { id: "smaran-next-date" }
+- extendedWaitUntil:
+    visible: ".*20[0-9][0-9].*"
+    timeout: 15000
 - tapOn: "Save smaran"
 - waitForAnimationToEnd
 

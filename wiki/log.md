@@ -1700,3 +1700,7 @@ Updated [[subsystems/readers]] and design §82/§96 with 92 pt full-height readi
 ## [2026-12-10] ingest | W25 Settings reach and City row
 
 Updated [[subsystems/panchang]] and design §17/§37: Bhakti, Panchang/Vrat and Bhajan roots carry the shared `SettingsGearButton`; Settings' Back returns to the originating tab through `MoreHome.returnTab`; the City row in Settings opens the shared location picker over the same stored city. Native checks pending.
+
+## [2026-12-10] ingest | W24 Pitru Smaran convention note and next-date preview
+
+Updated [[subsystems/pitru-shiksha]] and design §63: the edit screen states the purnimant month convention and previews the next date before Save through `useSmaranRulePreview`. Saved-entry dates are pinned. Entry-time amanta conversion is held for domain review; native checks pending.

@@ -164,3 +164,10 @@ Research bibliographies, publisher/verification notes and source actions stay
 internal; meaningful scripture identities, poet attribution and real related
 in-app reading links remain. See `docs/reviews/2026-11-06-content-source-ui.md`
 for the audited callers, preserved provenance and separate native acceptance.
+
+## Edit-screen convention and next-date preview (W24, Dec 2026)
+
+- A stored `TithiRule` is purnimant and has no convention field. `PitruSmaranEditScreen` now says so under the month label and shows the next observance date before Save (`smaran-next-date`), solved by `useSmaranRulePreview` — the existing bounded scan, debounced, cooperative and cancelled on rule change or unmount; it never writes the persisted solve cache, so an unsaved tithi leaves no trace.
+- **Gotcha:** purnimant and amanta agree on every Shukla-paksha month and on an adhik month's Krishna paksha; they differ by one month only for a nija Krishna paksha (`pitruSmaranSavedEntries.test.ts` pins this over 2026–2027). A blanket "+1 month" amanta conversion at entry is therefore wrong in adhik years and is **not shipped**; it waits on domain review (plan Q7).
+- Saved entries must never move: the same test pins twenty rule/date pairs for both reckonings and proves the app-wide amanta setting does not change them.
+
