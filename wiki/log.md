@@ -1704,3 +1704,7 @@ Updated [[subsystems/ask]], design §36/§36.1 and RULEBOOK §7: one `navigation
 ## [2026-12-10] ingest | Saved verses: one name, two stacks (W8)
 
 Updated design §24/§37 and RULEBOOK §6/§6.0.1: the feature is "संग्रह / Saved verses" everywhere; `Wishlist` is registered on Home and More from `SavedVersesStackParamList`; Back from a saved verse returns to the list; chaptered rows use `formatLocation`; the empty state is authored in six languages. Bookmark ids unchanged.
+
+## [2026-12-10] ingest | Valmiki sarga picker and bounded page grid (W9)
+
+Updated [[subsystems/readers]] and design §53/§94: `PageJumpSheet` draws at most 60 page cells for texts over 120 pages and accepts `sections`; the Valmiki reader passes the generated sarga-start table for a sarga + shloka picker without loading more corpus.

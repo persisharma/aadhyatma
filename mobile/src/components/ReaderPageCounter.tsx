@@ -4,7 +4,7 @@ import { useGitaLanguage } from '@/data/gita/language';
 import { useTheme } from '@/theme/ThemeContext';
 import { pick } from '@/utils/localize';
 import AppIcon from './AppIcon';
-import PageJumpSheet, { PAGE_JUMP_LABEL } from './PageJumpSheet';
+import PageJumpSheet, { PAGE_JUMP_LABEL, type PageJumpSections } from './PageJumpSheet';
 
 /**
  * The `n / total` counter in a reader's top bar (design.md §94, RULEBOOK §3
@@ -20,7 +20,7 @@ import PageJumpSheet, { PAGE_JUMP_LABEL } from './PageJumpSheet';
  * hint. Deliberate: the Maestro flows assert `"3 / 12"` literally in every
  * reader, and a label that replaced the text would hide it from them on iOS.
  */
-export default function ReaderPageCounter({ current, total, onJump, onOpen, onPress, titles, testID = 'reader-page-counter', accessibilityLabel, accessibilityValueText }: {
+export default function ReaderPageCounter({ current, total, onJump, onOpen, onPress, titles, sections, testID = 'reader-page-counter', accessibilityLabel, accessibilityValueText }: {
   /** 1-based page on screen. */
   current: number;
   total: number;
@@ -32,6 +32,8 @@ export default function ReaderPageCounter({ current, total, onJump, onOpen, onPr
   onPress?: () => void;
   /** Already localized page names for the built-in picker, one per page. */
   titles?: string[];
+  /** A division + item picker for a long text (Valmiki: sarga + shloka). */
+  sections?: PageJumpSections;
   testID?: string;
   accessibilityLabel?: string;
   accessibilityValueText?: string;
@@ -52,7 +54,7 @@ export default function ReaderPageCounter({ current, total, onJump, onOpen, onPr
       {text}
       <AppIcon name="caretDown" size={12} color={colors.saffronDeep} />
     </Pressable>
-    {open && <PageJumpSheet current={current} total={total} titles={titles} onClose={() => setOpen(false)}
+    {open && <PageJumpSheet current={current} total={total} titles={titles} sections={sections} onClose={() => setOpen(false)}
       onOpen={page => { setOpen(false); onJump?.(page); }} />}
   </>;
 }

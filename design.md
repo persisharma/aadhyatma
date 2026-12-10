@@ -3111,6 +3111,12 @@ already lapsed is not revived, and a failed load drops it — after Retry the sl
 by hand. A `kāṇḍa.sarga` link from Gita Saar is resolved from the generated
 `sargaStarts.ts` and loads nothing until the reader opens.
 
+**Sarga navigation.** The reader's page counter opens the shared picker with a
+**sarga + shloka** section (§94): one cell per sarga of the open kāṇḍa and a shloka
+number inside it, so any sarga is three taps away instead of a page number in a
+2,187–5,569 page kāṇḍa. It is built from the same generated `sargaStarts.ts`
+(`valmikiSargaStartsForKanda`) and loads no more of the corpus.
+
 **Loading and cross-feature budget.** `texts.ts` reads the lightweight manifest total without
 loading scripture. Daily Bhakti and global search deliberately retain the 28 established anchor
 verses from `daily-selection.json`; indexing all 23,289 long-form verses would duplicate their
@@ -5114,13 +5120,36 @@ it without moving the reader. A reader whose pages have names passes `titles` an
 gets one named row per page instead of the number field and grid (Sanatan
 Parichay: "1 · कोटि यानी प्रकार, करोड़ नहीं").
 
+**Long texts — a bounded grid (W9, Dec 2026).** A text of up to `PAGE_GRID_LIMIT`
+(120) pages draws one cell per page. A longer one draws a fixed window of 60
+cells around the chosen page, never one `Pressable` per page: a Valmiki kāṇḍa has
+2,187–5,569 pages, and drawing them all stalled low-end Android when the sheet
+opened. The window stays put while cells inside it are tapped and moves only when
+a typed page leaves it; the number field still reaches every page.
+
+**Sections — sarga + shloka (`sections`).** A reader whose pages fall into named
+divisions passes `sections = { starts, label, itemLabel }` (0-based first page per
+division, −1 for an empty one; both labels authored in six languages). The sheet
+then shows, above the page number: "सर्ग · 1–N" with one 48 dp cell per division in a
+200 dp scroll box (the division holding the page on screen preselected), and
+"श्लोक · 1–count", a number field for the item inside the chosen division. The page
+grid is not drawn. Choosing a division selects its first page; the action reads
+"सर्ग 12 · श्लोक 1 खोलें / Open Sarga 12 · Shloka 1", so any sarga is three taps
+from the reader (counter → sarga → open). An item outside the division disables
+the action with one line of guidance. The page number and the two fields stay in
+step. A missing or malformed table (`resolveSections` drops entries outside the
+text) falls back to the plain page picker. The Valmiki reader passes
+`valmikiSargaStartsForKanda(kāṇḍa)` — the small generated `sargaStarts` table;
+no more of the corpus is loaded to build the picker.
+
 **Wiring.** FlatList readers spread `useReaderJump({ listRef, offset, setCurrentIndex,
 readAloud, autoSlide })` onto the counter: opening the picker stops read-aloud and
 auto-slide, and the jump sets the index and moves the pager without animation
 (`offset` is 1 where a previous-chapter card is prepended). Readers with their own
 page function call it from `onJump`. The Gita reader passes `onPress` and keeps its
 chapter + verse sheet. The jump is within the open chapter; choosing another
-chapter from the picker exists only in the Gita.
+chapter from the picker exists only in the Gita. The Valmiki reader also passes
+`sections` to the counter (above).
 
 **Files.** `mobile/src/components/{ReaderPageCounter,PageJumpSheet}.tsx`,
 `mobile/src/screens/_useReaderJump.ts`. **Tests.**
