@@ -136,7 +136,6 @@ export default function HomeScreen({ navigation }: Props) {
       nameEn: 'Kundali',
       status: 'active',
       icon: iconFor('insight'),
-      hasNew: true,
       onPress: () =>
         rootNav.navigate(
           'PanchangTab',
@@ -149,7 +148,6 @@ export default function HomeScreen({ navigation }: Props) {
       nameEn: 'Muhurat',
       status: 'active',
       icon: iconFor('muhurat'),
-      hasNew: true,
       onPress: () =>
         rootNav.navigate('PanchangTab', panchangTabTarget('MuhuratFinder', undefined)),
     };
@@ -172,7 +170,6 @@ export default function HomeScreen({ navigation }: Props) {
       shortNameEn: 'Giving',
       status: 'active',
       icon: iconFor('daan'),
-      hasNew: true,
       fullWidth: true,
       onPress: () => navigation.navigate('DaanPunya'),
     };

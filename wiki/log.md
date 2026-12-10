@@ -1708,3 +1708,7 @@ Updated [[subsystems/audio]] and design §56. `useReaderReadAloud` holds an `exp
 ## [2026-12-10] ingest | W3 Android Back closes Now Playing
 
 Updated [[subsystems/audio]] and design §34. `NowPlayingScreen` subscribes to hardware Back only while it is showing, closes itself and consumes the press. Android device check pending.
+
+## [2026-12-10] ingest | W4 stale NEW badges retired
+
+Design §18/§37/§44/§51/§59/§66/§69 and RULEBOOK §11 updated. Home's Kundali, Muhurat and Daan tiles and More's Vastu Disha, Daan Punya and Home-Screen Widgets rows no longer hardcode NEW; their accessibility labels dropped ", new". Real new-content badges and the family rows' empty-state NEW are unchanged. `vastu-disha-smoke` asserts the new label.
