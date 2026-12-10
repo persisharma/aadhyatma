@@ -1696,3 +1696,7 @@ The Sundarkand citation for story eight opens its quoted chaupai 33·5.
 ## [2026-12-09] ingest | Pustakalay listing and artwork review
 
 Updated [[subsystems/readers]] and design §82/§96 with 92 pt full-height reading rows, separate navigation shortcuts, short listing titles and square or portrait thumbnail crops.
+
+## [2026-12-10] ingest | Search feature doors (W7)
+
+Updated [[subsystems/ask]], design §36/§36.1 and RULEBOOK §7: one `navigation/featureDoors.ts` registry feeds Search's Features rows and the Library "All features" grid; settings sheets open in place; deity hits open `DeityDetail`.

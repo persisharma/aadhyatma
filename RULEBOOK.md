@@ -425,7 +425,9 @@ For Bhagavad Gita reader text, retain the authored Devanagari and Roman search f
 
 **Section-name + deity-name fields are free.** `nameHi`, `nameEn`, and `sub` from the `LibraryEntry` itself are indexed for the "Sections" result group with zero extra code. Same for deity tags. Adding a section to `library` and `entryRoutes.ts` is enough to make the section name itself searchable; only verse-level search needs the per-shape branch.
 
-**Routing.** Search result taps route through `buildProgressTarget` (verses) or `navigateToEntryStart` (sections) in `entryRoutes.ts`. Both already use the same registries that bookmarks and resume use, so a section already registered in `entryRoutes.ts` is reachable from search results without extra work.
+**Routing.** Search result taps route through `buildProgressTarget` (verses) or `navigateToEntryStart` (sections) in `entryRoutes.ts`. Both already use the same registries that bookmarks and resume use, so a section already registered in `entryRoutes.ts` is reachable from search results without extra work. A deity hit opens `DeityDetail`, the page browsing opens.
+
+**Tools and settings are doors, not index entries.** A new tool, utility screen or settings destination (anything that is not readable text) must be reachable from Search by adding one row to `FEATURE_DOORS` in `mobile/src/navigation/featureDoors.ts` — label (`hi`/`en`), keywords in Hindi, English and Hinglish, and a target built from a registered route. The Library's "All features" grid renders the same registry, so the two cannot drift; do not add a local tool list to either screen. Cross-tab targets go through `openFeatureDoor`, which uses the `*TabTarget` helpers (§6.0). Keep the registry free of React, corpus and engine imports and import it only from lazy screens: `navigation/featureDoors.test.ts` fails a door whose route is not registered, a new importer, or a lost audit keyword. Add the door's motivating query to that test.
 
 ---
 

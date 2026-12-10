@@ -1803,7 +1803,7 @@ Tests: `contexts/__tests__/JapamStorageGuard.test.tsx` (failed/undecodable count
 2. **Empty state** (no query): *Recent* chips (last 6 queries, `@vedansh/search-recent`; pill chips with per-chip ✕ and a `Clear All` action) and a *Popular* 2-up grid of four fallback sections (Hanuman Chalisa, Gita, Sundarkand, Shiva Stotram) as thumb-glyph cells.
 3. **Results** — grouped rows under `sectionLabel`-style headers with counts (`पाठ · Sections`, `देवता · Deities`, `श्लोक · Verses`):
    - *Section row*: Devanagari thumb glyph (`saffron-deep`), name in the active language, Hindi subtitle, `saffron` ›. Tap → the section's start via `navigateToEntryStart` (§38) — chalisa readers, chapters indexes, aarti/sanskar readers, the japam counter, or the Theerth map as appropriate. **Vidhi rows** (PRD-19 Phase 2B) ride this group too — one row per published vidhi (॥ thumb, `पूजा विधि · N चरण` subtitle); their sourceId is the vidhi id and tap opens `VidhiDetail` (§62) instead of a reader — pushed on the Home stack, which registers the vidhi flow alongside the Panchang one, so back returns to the search results.
-   - *Deity row*: `gold` ॐ thumb; tap → `DeityList` filtered by that deity.
+   - *Deity row*: `gold` ॐ thumb; tap → `DeityDetail` (§42), the same full deity page the Deity index opens — never the flat `DeityList`.
    - *Verse row*: the matched verse's first line in the verse face at 17/28, source · label meta in Cormorant italic at 13/20; section/deity row names are 16/26 over a 12/18 subtitle — every single-line row that can carry Devanagari keeps ≥ 1.5× leading so above-shirorekha matras (ि ी) are not sliced off (§3.0; the verse line shipped at 17/24 and clipped, September 2026); tap → **that verse in its reader** via `buildProgressTarget` (chapter + verse index), falling back to the section start.
    - Verse hits are capped at `VERSE_RESULT_CAP = 50`, with an italic "More results — type a more specific query" note when clipped.
 4. **Zero state**: dimmed `॥`, "कोई परिणाम नहीं / No matches found", and a hint to try a Devanagari word or section name.
@@ -1814,6 +1814,18 @@ Tests: `contexts/__tests__/JapamStorageGuard.test.tsx` (failed/undecodable count
 For the Bhagavad Gita, pasting a displayed recitation line in any of the four reader languages opens the matching chapter and verse through the existing result row.
 
 **Normalization** (`data/searchNormalize.ts`) — one pure fold applied to both index and query, so Devanagari and Latin queries meet in the middle: Unicode NFD with the combining nukta stripped (क़ ⇄ क), lowercase, IAST diacritics folded to ASCII (`kṛṣṇa` → `krsna`, so a plain-ASCII query matches the romanized corpus), punctuation dropped **including daṇḍa `।`/`॥`**, whitespace collapsed. Ranking is exact > prefix > substring per field (`MatchRank`), idempotent and unit-tested.
+
+### 36.1 Feature doors — tools and settings in Search and "All features"
+
+**Purpose.** Typing a tool or a setting (Rashifal, Guna Milan, Namkaran, alarm, reminder, widget, language, reading size…) shows a door that opens it. Search and the Library's "All features" grid (`ReadingLibrary` with `features: true`) read one registry, `navigation/featureDoors.ts`, so a tool cannot exist in one and be missing from the other.
+
+**Registry.** `FEATURE_DOORS` — plain data per door: stable `id`, `hi`/`en` label (rendered through `contentByLang`), a painted icon reference (`CategoryIconKey` or a `FeatureIcon` name), `group` (`tool` | `setting`), a `target`, `keywords` (Hindi, English, Hinglish) and optional `soloKeywords` (common words such as "hindi" or "tithi" that match only when typed alone). Targets: a Home-stack route (pushed in place), a Panchang- or More-stack route (through `panchangTabTarget` / `moreTabTarget`, RULEBOOK §6.0), a bare tab, or a `sheet` (language, reading size) that the host screen opens in place. `openFeatureDoor` is the only place a door navigates.
+
+**Search.** `matchFeatureDoors(query)` runs on the registry alone — not the verse index — so doors appear at once, even while the index is still preparing. At most four rows, under a `सुविधाएँ · Features` group header above the library groups and below the Ask answer: the shared result row (icon 32, label 16/26 in the reading language, `सुविधा / Feature` or `सेटिंग / Setting` subtitle, ›), `testID="feature-door-<id>"`, screen-reader label "खोलें / Open <label>" in the reading language. A query that matches a door never shows the zero or preparing state. The language and reading-size doors open `LanguagePickerSheet` / `ReadingSizePickerSheet` over Search (loaded on first use).
+
+**All features.** The grid renders every `tool` door in registry order (`FEATURE_TOOL_DOORS`; a tool another Library shelf already opens sets `grid: false`). Settings doors are Search-only.
+
+**Budget.** The registry is a few kilobytes of strings and is imported only by `SearchScreen` and `ReadingLibraryScreen`, both lazy screens — never by Home, and never by `searchIndex.ts`, so the launch graph and the background index build are unchanged (`navigation/featureDoors.test.ts` pins the importer list, the routes, and the audit's query words).
 
 ---
 

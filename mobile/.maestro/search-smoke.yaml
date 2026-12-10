@@ -97,6 +97,30 @@ appId: com.prashantsharma.vedansh
 - tapOn: "Clear search"
 - waitForAnimationToEnd
 
+# ── Step 6b: A tool name shows a feature door that opens the tool (W7) ──
+- tapOn: "Search input"
+- inputText: "Rashifal"
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Features.*"
+    timeout: 10000
+- assertVisible: "Open Rashifal"
+- tapOn: "Clear search"
+- waitForAnimationToEnd
+- tapOn: "Search input"
+- inputText: "language"
+- waitForAnimationToEnd
+- tapOn: "Open Language"
+- waitForAnimationToEnd
+# The language sheet opens over Search; choosing English keeps the flow's language.
+- extendedWaitUntil:
+    visible: "English"
+    timeout: 10000
+- tapOn: "English"
+- waitForAnimationToEnd
+- tapOn: "Clear search"
+- waitForAnimationToEnd
+
 # ── Step 7: A popular shortcut opens that section's reader ──
 - tapOn: "Open Hanuman Chalisa"
 - waitForAnimationToEnd:

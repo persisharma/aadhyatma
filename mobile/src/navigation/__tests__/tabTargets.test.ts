@@ -99,7 +99,14 @@ describe('cross-tab navigation targets', () => {
     // The regression that motivated this file: a cold tap on the DISCOVER
     // widgets card made WidgetGallery the More stack's initial route, stranding
     // the user with a dead back button and no route to the hub.
-    const home = fs.readFileSync(path.join(SRC, 'screens', 'ReadingLibraryScreen.tsx'), 'utf8');
-    expect(home).toContain("tabs.navigate('MoreTab', moreTabTarget('WidgetGallery'))");
+    // The grid now renders the shared feature-door registry (design.md §36.1);
+    // the registry is the only place a door's target is written.
+    const library = fs.readFileSync(path.join(SRC, 'screens', 'ReadingLibraryScreen.tsx'), 'utf8');
+    expect(library).toContain('openFeatureDoor(navigation, door');
+    const doors = fs.readFileSync(path.join(SRC, 'navigation', 'featureDoors.ts'), 'utf8');
+    expect(doors).toMatch(/id: 'widgets'[^\n]*target: more\('WidgetGallery'\)/);
+    expect(doors).toContain("tabs.navigate('MoreTab', moreTabTarget(t.screen, t.params as never))");
+    expect(doors).toContain("tabs.navigate('PanchangTab', panchangTabTarget(t.screen, t.params as never))");
+    expect(doors).not.toMatch(/navigate\(\s*'\w+Tab'\s*,\s*\{/);
   });
 });
