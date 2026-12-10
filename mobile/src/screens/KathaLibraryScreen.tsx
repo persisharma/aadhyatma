@@ -7,6 +7,7 @@ import CatalogBackground from '@/components/CatalogBackground';
 import ListingCard from '@/components/ListingCard';
 import ObservanceArtwork from '@/components/ObservanceArtwork';
 import ReaderHeader from '@/components/ReaderHeader';
+import { kathaTitle, readKathaLabel } from '@/panchang/kathaLanguage';
 import { kathaBrowseTerms } from '@/panchang/kathaBrowseTerms';
 import { KATHA_CATALOG, OBSERVANCE_RULES } from '@/panchang/festivals';
 import { captionFont } from '@/utils/scriptFont';
@@ -38,7 +39,7 @@ export default function KathaLibraryScreen({ navigation }: Props) {
     if (!q) return library;
     const words = q.split(/\s+/);
     return library.filter(k => {
-      const searchable = [k.titleHi, k.titleEn, contentByLang(lang, k.titleHi, k.titleEn), kathaBrowseTerms(k.id)].join(' ').toLowerCase();
+      const searchable = [k.titleHi, k.titleEn, k.titleGu, k.titleKn, kathaTitle(lang, k), kathaBrowseTerms(k.id)].join(' ').toLowerCase();
       return words.every(word => searchable.includes(word));
     });
   }, [lang, library, query]);
@@ -90,11 +91,11 @@ export default function KathaLibraryScreen({ navigation }: Props) {
             const rule = OBSERVANCE_RULES.find(rule => rule.id === relatedRule || rule.kathaId === katha.id)
               ?? { deityEn: 'Guru Parampara', category: 'vrat' as const };
             return <ListingCard key={katha.id} testID={`katha-card-${katha.id}`} variant="observance" language={lang}
-              title={contentByLang(lang, katha.titleHi, katha.titleEn)}
+              title={kathaTitle(lang, katha)}
               secondary={lang === 'en' ? katha.titleHi : katha.titleEn}
               meta={<Text style={{ fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 12, lineHeight: 20, color: colors.saffronDeep }}>{katha.sections.length} {contentByLang(lang, 'खंड', 'sections')}</Text>}
               thumbnail={<ObservanceArtwork rule={rule} />}
-              onPress={() => openKatha(katha.id)} accessibilityLabel={`Read katha ${katha.titleEn}`} />;
+              onPress={() => openKatha(katha.id)} accessibilityLabel={readKathaLabel(lang, katha)} />;
           })}
           {filtered.length === 0 && (
             <Text style={{ fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 13, color: colors.inkMuted, marginTop: 24, textAlign: 'center' }}>

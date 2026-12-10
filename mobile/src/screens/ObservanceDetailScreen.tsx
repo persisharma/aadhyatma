@@ -21,6 +21,7 @@ import { fontFamilies } from '@/theme/typography';
 import { useGitaLanguage, type Lang } from '@/data/gita/language';
 import { usePanchangCalendarSystem } from '@/panchang/usePanchang';
 import { detailKathaId } from '@/panchang/occurrenceKatha';
+import { kathaTitle, readKathaLabel } from '@/panchang/kathaLanguage';
 import { getKathaContent } from '@/panchang/kathaContent';
 import { getUpvasInfo } from '@/panchang/upvasContent';
 import { getBhogContent } from '@/panchang/bhogContent';
@@ -118,6 +119,11 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
   const kathaId = useMemo(() => rule && detailKathaId(rule, next?.date, route.params.dateMs, calendarSystem, city),
     [rule, next, route.params.dateMs, calendarSystem, city]);
   const katha = kathaId ? getKathaContent(kathaId) : null;
+  const readings = katha ? [katha] : [];
+  for (const id of rule?.alternateKathaIds ?? []) {
+    const alternate = getKathaContent(id);
+    if (alternate) readings.push(alternate);
+  }
   const vidhi = rule ? getVidhiForFestival(rule.id) : null;
   // Verified fasting facts only — a draft entry resolves to null, so the
   // section stays absent with zero status logic here (PRD-09/P4 §8).
@@ -154,10 +160,8 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
     toggleReminder(rule, () => setJustAdded(true));
   };
 
-  const openKatha = () => {
-    if (kathaId) {
-      rootNav.navigate('HomeTab', { screen: 'VratKathaReader', params: { kathaId } });
-    }
+  const openKatha = (kathaId: string) => {
+    rootNav.navigate('HomeTab', { screen: 'VratKathaReader', params: { kathaId } });
   };
 
   return (
@@ -260,9 +264,9 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
               </Pressable>
               {katha && (
                 <Pressable
-                  onPress={openKatha}
+                  onPress={() => openKatha(katha.id)}
                   accessibilityRole="button"
-                  accessibilityLabel={`Read katha ${katha.titleEn}`}
+                  accessibilityLabel={readKathaLabel(lang, katha)}
                   style={({ pressed }) => [
                     styles.actionBtn,
                     { borderRadius: radii.pill, backgroundColor: colors.saffron, borderColor: colors.saffron },
@@ -346,23 +350,26 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
                 <Text style={[styles.blockHeading, { color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily) }]}>
                   {rule.id === 'purnima-vrat' ? contentByLang(lang, 'पूर्णिमा पर वैकल्पिक पाठ', 'Optional Purnima reading') : contentByLang(lang, 'कथा', 'Story')}
                 </Text>
-                <Pressable
-                  onPress={openKatha}
-                  accessibilityRole="button"
-                  accessibilityLabel={`Read katha ${katha.titleEn}`}
-                  style={({ pressed }) => [styles.kathaCard, { backgroundColor: colors.parchmentSoft, borderColor: colors.divider, borderRadius: radii.lg }, elevation.card, pressed && { opacity: 0.8 }]}
-                >
-                  <View style={{ marginRight: 12 }}><CatalogCategoryArtwork name="granth" /></View>
-                  <View style={{ flex: 1 }}>
-                    <Text style={{ fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 15, color: colors.ink }}>
-                      {contentByLang(lang, katha.titleHi, katha.titleEn)}
-                    </Text>
-                    <Text style={{ ...captionFont(lang === 'en' ? katha.titleHi : katha.titleEn), fontSize: 13, color: colors.inkMuted, marginTop: 2 }}>
-                      {lang === 'en' ? katha.titleHi : katha.titleEn} · {katha.sections.length} {contentByLang(lang, 'खंड', 'sections')}
-                    </Text>
-                  </View>
-                  <Text style={{ fontSize: 20, color: colors.inkMuted }}>›</Text>
-                </Pressable>
+                {readings.map(reading => (
+                  <Pressable
+                    key={reading.id}
+                    onPress={() => openKatha(reading.id)}
+                    accessibilityRole="button"
+                    accessibilityLabel={readKathaLabel(lang, reading)}
+                    style={({ pressed }) => [styles.kathaCard, { backgroundColor: colors.parchmentSoft, borderColor: colors.divider, borderRadius: radii.lg }, elevation.card, pressed && { opacity: 0.8 }]}
+                  >
+                    <View style={{ marginRight: 12 }}><CatalogCategoryArtwork name="granth" /></View>
+                    <View style={{ flex: 1 }}>
+                      <Text style={{ fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 15, color: colors.ink }}>
+                        {kathaTitle(lang, reading)}
+                      </Text>
+                      <Text style={{ ...captionFont(lang === 'en' ? reading.titleHi : reading.titleEn), fontSize: 13, color: colors.inkMuted, marginTop: 2 }}>
+                        {lang === 'en' ? reading.titleHi : reading.titleEn} · {reading.sections.length} {contentByLang(lang, 'खंड', 'sections')}
+                      </Text>
+                    </View>
+                    <Text style={{ fontSize: 20, color: colors.inkMuted }}>›</Text>
+                  </Pressable>
+                ))}
               </View>
             )}
             {/* "How to observe" — ONE home, four states (PRD-09/P4 §6.3):
