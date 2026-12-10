@@ -452,6 +452,160 @@
         "tool": "ImageGen",
         "prompt": "Create one square, full-bleed Indian devotional storybook painted icon for Bhagavat Katha Saptah, an illustrated reading in seven days. Scene: youthful ascetic Shukadeva with dark tied matted hair, clean-shaven and wearing a modest saffron shawl, calmly teaching King Parikshit on the banks of the Ganga. Parikshit sits attentively with folded hands in plain cream cloth, a subtle royal armlet, and no oversized crown. Two recognizable faces and teaching/listening silhouettes at equal scale, with a small open palm-leaf manuscript below and soft river and foliage behind. Compact centered triangular composition. Keep both full faces, topknots, all visible hands, and the complete manuscript within the central 58 percent width and 72 percent height, with painterly riverbank/trees filling all four image edges. It will be read at 52 points and cropped square. Hand-painted old Indian storybook, warm ochres and parchment, subtle brush texture, rich naturalistic features, quiet devotional expression, simple large shapes and crisp focal subjects. No text, letters, symbols, frame, margin, watermark, heavy vignette, or empty bands."
       }
+    },
+    "granth-tile-bhagavad-gita": {
+      "source": "home-readings/gita.jpg",
+      "sourceSha256": "b0e94e3d6b2ac75b978657bebec479de2f407c5d5a37dae9cf486c735de83400",
+      "crop": [
+        0,
+        36,
+        600,
+        317
+      ],
+      "sha256": "ae0d48bc51851f3d22bc983df3211effccb7559d138c01d417bcfca677a42e31",
+      "width": 342,
+      "height": 180,
+      "quality": 78
+    },
+    "granth-tile-srimad-bhagavatam": {
+      "source": "reader-illustrations/deity-krishna-bansuri.webp",
+      "sourceSha256": "f38054b6023adf221b4de2cf30281dff54fba7a5bd4b007e17277f1cef17b8ae",
+      "crop": [
+        26,
+        0,
+        909,
+        480
+      ],
+      "sha256": "e6bec90333e517240b2f0fde31baae57f1578d086fa53e5d2b8cff847ee53b57",
+      "width": 342,
+      "height": 180,
+      "quality": 78
+    },
+    "granth-tile-gita-saar": {
+      "source": "home-readings/saar.jpg",
+      "sourceSha256": "b3518cb4a62e448e260be46f4042a6ab6f83677e25de382a3aeedc3451475e8a",
+      "crop": [
+        0,
+        58,
+        600,
+        317
+      ],
+      "sha256": "2656e60a4f8e31a5b0b972c98341e5d352a870c4cf11d2f314bf17f23a53da64",
+      "width": 342,
+      "height": 180,
+      "quality": 78
+    },
+    "granth-tile-katha-vachan": {
+      "source": "garud-puran/viravahana.webp",
+      "sourceSha256": "831017832d6281e56f7eb65fb4dc52e101d09d09e9c1d3fb4a073c72db50582d",
+      "crop": [
+        26,
+        0,
+        909,
+        480
+      ],
+      "sha256": "5f5aec1ac2654b668a9b560cc70a08ac5a2f00beed8b498729386146a5fa1a1d",
+      "width": 342,
+      "height": 180,
+      "quality": 78
+    },
+    "granth-tile-garud-puran": {
+      "source": "garud-puran/cover.webp",
+      "sourceSha256": "1736a66536efe8f8a9351a784f5d01b26edd86b957b378056847933d89c5dda7",
+      "crop": [
+        26,
+        0,
+        909,
+        480
+      ],
+      "sha256": "235d5c5fdb012925afdbcf41ab5e3e529ec77d6ad65d1f2af0fa1595428d599c",
+      "width": 342,
+      "height": 180,
+      "quality": 78
+    },
+    "granth-tile-sundarkand": {
+      "source": "reader-illustrations/hanuman-sea.webp",
+      "sourceSha256": "47df1919b9ee3f38f7592163faf815e1c8ced5545054025efdf0c188ef57f7b6",
+      "crop": [
+        20,
+        0,
+        909,
+        480
+      ],
+      "sha256": "ed08536ef15a5e5f5b393b2297deefa50e40edcf0ee447539b5c8108b8b7974c",
+      "width": 342,
+      "height": 180,
+      "quality": 78
+    },
+    "granth-tile-ramcharitmanas": {
+      "source": "home-readings/rama.jpg",
+      "sourceSha256": "59855ba49eb65d8f00fefcbd26caf07e5bbabf71ae83395f86d90a32fd9c3b6b",
+      "crop": [
+        0,
+        0,
+        600,
+        317
+      ],
+      "sha256": "764029ae088e59a7355a208132fdc9723ba060fe4a498d7837f211d74562d832",
+      "width": 342,
+      "height": 180,
+      "quality": 78
+    },
+    "granth-tile-durga-saptashati-core": {
+      "source": "reader-illustrations/deity-durga-lion.webp",
+      "sourceSha256": "324b157dc73b990ec996dfd687e08e3a861c77067cfe6d0a0f28237f25855253",
+      "crop": [
+        26,
+        0,
+        909,
+        480
+      ],
+      "sha256": "48699c28754c32b614dfa2452b7a7d8d4bb4e380ef4ef32ad9f0413d7f860acc",
+      "width": 342,
+      "height": 180,
+      "quality": 78
+    },
+    "granth-tile-valmiki-ramayan": {
+      "source": "icons/observance-portraits/valmiki.webp",
+      "sourceSha256": "e29c3e01b0a3cc5c73ea645c8d79ceeaf7cae578fc647bef5751c3ce74ace8ec",
+      "crop": [
+        0,
+        6,
+        256,
+        135
+      ],
+      "sha256": "ae09e9338e4c2a15c011f22bf9b0c6b412ebc1dfa26e30c2b3e9230004f2d1e5",
+      "width": 342,
+      "height": 180,
+      "quality": 78
+    },
+    "granth-tile-kabir-bhakti-dohe": {
+      "source": "icons/observance-portraits/kabir.webp",
+      "sourceSha256": "e073ead30bbf659512fdb2f968b691ff92d93daf3fad654a8563a1a90ffa5f93",
+      "crop": [
+        0,
+        1,
+        256,
+        135
+      ],
+      "sha256": "3b3085613554c12420115f05b61500da619261ad28a63ce0bae9a1100487c571",
+      "width": 342,
+      "height": 180,
+      "quality": 78
+    },
+    "granth-tile-rahim-bhakti-dohe": {
+      "source": "sanatan-parichay/texts.webp",
+      "sourceSha256": "3ce343c8649a6b44cb8f71637af1665b5c7de2cf631f438c19b7cfe39a4d1db8",
+      "crop": [
+        0,
+        76,
+        960,
+        507
+      ],
+      "sha256": "4329b6d27e5a8f7d586f2f25e2eec07fb7b218fc32701f8a2773aa36f7ea6729",
+      "width": 342,
+      "height": 180,
+      "quality": 78
     }
   }
 }
