@@ -1,0 +1,457 @@
+{
+  "assets": {
+    "gita-dialogue": {
+      "source": "home-readings/gita.jpg",
+      "sourceSha256": "b0e94e3d6b2ac75b978657bebec479de2f407c5d5a37dae9cf486c735de83400",
+      "crop": [
+        112,
+        0,
+        400,
+        400
+      ],
+      "sha256": "ee60a8e5c9d1ca44483dd76b21219353fb8299766fc36c85e60e0443dbd75a87",
+      "width": 216,
+      "height": 216
+    },
+    "bhagavatam-krishna": {
+      "source": "reader-illustrations/deity-krishna-bansuri.webp",
+      "sourceSha256": "f38054b6023adf221b4de2cf30281dff54fba7a5bd4b007e17277f1cef17b8ae",
+      "crop": [
+        300,
+        0,
+        437,
+        437
+      ],
+      "sha256": "64e3cc5f999b89750d2cd72bd07b06ed8d00fc0ea76d0036ab239e39a4cc8aba",
+      "width": 216,
+      "height": 216
+    },
+    "gita-saar": {
+      "source": "home-readings/saar.jpg",
+      "sourceSha256": "b3518cb4a62e448e260be46f4042a6ab6f83677e25de382a3aeedc3451475e8a",
+      "crop": [
+        112,
+        0,
+        400,
+        400
+      ],
+      "sha256": "06c34592aeb9ec9c269ffba18729854886651bc394ad7336c68ade25f207f183",
+      "width": 216,
+      "height": 216
+    },
+    "katha-ashram": {
+      "source": "garud-puran/viravahana.webp",
+      "sourceSha256": "831017832d6281e56f7eb65fb4dc52e101d09d09e9c1d3fb4a073c72db50582d",
+      "crop": [
+        435,
+        0,
+        480,
+        480
+      ],
+      "sha256": "47b61aa2bae3b9af028d1114460b9d4b073b3f2b7c6dc10b7e60fcc00b215958",
+      "width": 216,
+      "height": 216,
+      "quality": 77
+    },
+    "garud-puran": {
+      "source": "garud-puran/cover.webp",
+      "sourceSha256": "1736a66536efe8f8a9351a784f5d01b26edd86b957b378056847933d89c5dda7",
+      "crop": [
+        260,
+        0,
+        480,
+        480
+      ],
+      "sha256": "c1a0a5f68bb6d2bfcfe1f60718705fe01466710d58064de0a89830bb240f1c81",
+      "width": 216,
+      "height": 216
+    },
+    "sundarkand": {
+      "source": "library-thumbnails/masters/sundarkand.webp",
+      "sourceSha256": "58dd09fe5bdb9d93ea9991e68408cd79380b9f3d79668a67dcab8ba9ad264790",
+      "crop": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "sha256": "c3670c556c2f95b98e158f92ff29b561a377b9c221ff76cb7267a41c6b3a66ad",
+      "width": 216,
+      "height": 216,
+      "quality": 77,
+      "generation": {
+        "tool": "ImageGen",
+        "prompt": "Adapt the referenced wide Vedansh Sundarkand painting into one intentional square cover. Same subject and painted storybook style, Hanuman flying over the ocean toward Lanka, dawn, a small golden fortress in the far right distance. Replace the horizontal extended pose with a compact diagonal flying pose with tucked legs. His open leading hand remains visibly connected to his bent right arm; other hand carries the golden mace over his shoulder. Tail arcs behind him with its tip visible and its curve clear. Keep the full body, crown, both feet, open hand, mace and tail tip within a central safe box from 13% to 87% of both width and height. Leave painted water and sky around the silhouette, reaching all four corners. Make the face and warm red/orange cloth readable at 52 pixels against the blue sea. Authentic golden crown and monkey face, exact anatomy, no duplicate arms. No labels, text, logos, frame, or blank band. This is a small square icon, so nothing important may be at the border.",
+        "reference": "reader-illustrations/hanuman-sea.webp"
+      }
+    },
+    "rama-darbar": {
+      "source": "home-readings/rama.jpg",
+      "sourceSha256": "59855ba49eb65d8f00fefcbd26caf07e5bbabf71ae83395f86d90a32fd9c3b6b",
+      "crop": [
+        126,
+        0,
+        318,
+        318
+      ],
+      "sha256": "dacd3644fda5efc5d3f86e32a6323c6a7c1f2cc3225e171c4539db973291527f",
+      "width": 216,
+      "height": 216
+    },
+    "durga-lion": {
+      "source": "reader-illustrations/deity-durga-lion.webp",
+      "sourceSha256": "324b157dc73b990ec996dfd687e08e3a861c77067cfe6d0a0f28237f25855253",
+      "crop": [
+        220,
+        0,
+        480,
+        480
+      ],
+      "sha256": "1f67eb981785395db62416105dec82f939a16a1e4070440ea5025fa0453623a8",
+      "width": 216,
+      "height": 216,
+      "quality": 79
+    },
+    "valmiki": {
+      "source": "icons/observance-portraits/valmiki.webp",
+      "sourceSha256": "e29c3e01b0a3cc5c73ea645c8d79ceeaf7cae578fc647bef5751c3ce74ace8ec",
+      "crop": [
+        14,
+        0,
+        228,
+        228
+      ],
+      "sha256": "8c59e24bbfd41c86f9ed19a098f8fa92e4e67fc31cea6efe89e0a9469bc981f3",
+      "width": 216,
+      "height": 216
+    },
+    "kabir": {
+      "source": "icons/observance-portraits/kabir.webp",
+      "sourceSha256": "e073ead30bbf659512fdb2f968b691ff92d93daf3fad654a8563a1a90ffa5f93",
+      "crop": [
+        13,
+        0,
+        230,
+        230
+      ],
+      "sha256": "68f903faf8e07acf1945a9b9cb64e0e29ef69514a3e8a420ab3a4a90c65846bc",
+      "width": 216,
+      "height": 216
+    },
+    "doha-manuscripts": {
+      "source": "sanatan-parichay/texts.webp",
+      "sourceSha256": "3ce343c8649a6b44cb8f71637af1665b5c7de2cf631f438c19b7cfe39a4d1db8",
+      "crop": [
+        122,
+        0,
+        640,
+        640
+      ],
+      "sha256": "815fe46fd07cde6c8530025e092b78ddacb3e8642f3d00a4ecb566c192f447fb",
+      "width": 216,
+      "height": 216
+    },
+    "hanuman-sita": {
+      "source": "library-thumbnails/masters/hanuman-sita.webp",
+      "sourceSha256": "63790b1737a3c9302182e2319b1f7da45290a5206621f45d1ccb60bc594adeca",
+      "crop": [
+        0,
+        0,
+        432,
+        540
+      ],
+      "sha256": "fdf17d547ade148b21a48302cbaee19928ff4cc8e5417358465fd55584cbed84",
+      "width": 176,
+      "height": 220,
+      "quality": 73,
+      "generation": {
+        "tool": "ImageGen",
+        "prompt": "Recompose the referenced Vedansh Hanuman–Sita illustration as a new 4:5 upright painted thumbnail. Use the reference only for the Indian storybook style, colors, and the two character designs. Depict the Sundarkand ring exchange: a compact three-quarter view of Hanuman kneeling at left, respectfully offering Rama's small golden ring in his open palm to Sita, who sits on a low stone at right, looking down at it. Ashoka leaves and tiny red blossoms behind them. Bring them physically close so the full crowns/hair, both faces, the offering hand, ring and Sita's receiving hand fit inside the central 60% of the canvas width and the central 68% of its height. Leave foliage and soft painterly earth on all edges for cropping at a tall 92-point artwork slot. Background simple, characters high contrast, jewelry understated, hands and fingers anatomically correct. No text, type, border, empty margin or frame.",
+        "reference": "reader-illustrations/hanuman-sita.webp"
+      }
+    },
+    "hanuman-hymns": {
+      "source": "home-readings/chal.jpg",
+      "sourceSha256": "9d8492ce7ec1af8eaf7f2015a4b3482d9e094461551389db65ff860dbdf868ae",
+      "crop": [
+        100,
+        0,
+        400,
+        400
+      ],
+      "sha256": "1962fad40bc509632a13c8ff125829d6b2cbf0ab6de743658a39578fcf94f2cc",
+      "width": 216,
+      "height": 216
+    },
+    "shiva": {
+      "source": "reader-illustrations/shiva.webp",
+      "sourceSha256": "7cb9287b40c1bbe01c909389d648fc356a9ee9ad499c09924c024a32de36dfda",
+      "crop": [
+        236,
+        0,
+        384,
+        480
+      ],
+      "sha256": "088593ee77298cc9a494ec9bb2e65b14cd73ebc0a67b24c32f153ce791665b14",
+      "width": 176,
+      "height": 220,
+      "quality": 73
+    },
+    "vishvarupa": {
+      "source": "reader-illustrations/krishna-arjuna-vishvarupa.webp",
+      "sourceSha256": "8672408d273556b8f991ffba3d0f852fd39332b660414152a7935784e3ed3b4b",
+      "crop": [
+        340,
+        0,
+        384,
+        480
+      ],
+      "sha256": "049322f7191e075e8219cc093506e5b363b4463f765aa4a8e0e584a64cc7b739",
+      "width": 176,
+      "height": 220,
+      "quality": 73
+    },
+    "rama-hanuman": {
+      "source": "reader-illustrations/ram-hanuman.webp",
+      "sourceSha256": "85bbc10d3b9545e1eb7abf38023e7b6922ea6948bea8da6950e4e52470f28250",
+      "crop": [
+        309,
+        0,
+        384,
+        480
+      ],
+      "sha256": "4179960af9561ee5d9dc991183977e9519bd1e1ef4ce9b242fd79dbe4215bace",
+      "width": 176,
+      "height": 220,
+      "quality": 73
+    },
+    "bhishma": {
+      "source": "icons/observance-portraits/bhishma.webp",
+      "sourceSha256": "cf6e6075013e05e46a65ee711da1b4de0d370cb40a8d0b3cbb049df46c2032c9",
+      "crop": [
+        26,
+        0,
+        200,
+        250
+      ],
+      "sha256": "aa01a8394963ad9bdfd8c3864c0191585b071d5cf380b46d2ad0bba2f40093b3",
+      "width": 176,
+      "height": 220,
+      "quality": 73
+    },
+    "narada": {
+      "source": "library-thumbnails/masters/narada.webp",
+      "sourceSha256": "50182311e3b3fe1d0d7d16bc74685f211f84e1a71486cdd0e5838e2231fe66f7",
+      "crop": [
+        0,
+        0,
+        448,
+        500
+      ],
+      "sha256": "c46ad936ae4882be611989c54531523a320329099cf6eca9401d9697798e6707",
+      "width": 176,
+      "height": 196,
+      "quality": 73,
+      "generation": {
+        "tool": "ImageGen",
+        "prompt": "Recompose this Vedansh portrait of sage Narada as one 4:5 portrait icon for a narrow illustrated story listing. Keep the original gentle elderly face, white beard and topknot, forehead tilak, warm orange robes, rudraksha, small hand cymbals, and one Indian veena. Repose the veena nearly upright next to his face with a believable connected neck and resonator, and move back slightly so the topknot, complete instrument, fingertips, cymbals and resonator all lie within the central 62% of the picture width and central 77% of height. Let the cream-gold painted woodland and river wash fill all four edges without a visible frame. Make recognizable face and instrument silhouette clear at 52 points. Hand-painted Indian devotional storybook style like the reference, authentic anatomy and instrument geometry, quiet warm light. No text, badges, borders, or empty bands.",
+        "reference": "icons/observance-portraits/narada.webp"
+      }
+    },
+    "devi-mahatmya": {
+      "source": "kids-stories/dm-12.webp",
+      "sourceSha256": "2db3262d6f5d7bf469a166bf1ea087b00a8b293a8ed53c9c4b7a9b6d71438851",
+      "crop": [
+        28,
+        14,
+        1066,
+        1066
+      ],
+      "sha256": "0495050cb1e2405466f19f83e1e5068522374855e9fe7f3c551fa406a3b4a6b0",
+      "width": 216,
+      "height": 216
+    },
+    "upanishad-scripture": {
+      "source": "sanatan-parichay/basics.webp",
+      "sourceSha256": "ced53a314347a26511ee93b014c21e5e4d8964b4deb83e5a91cca12e56ec1485",
+      "crop": [
+        208,
+        0,
+        640,
+        640
+      ],
+      "sha256": "6ae9177ce2af41701b49a76b7573edbf9f94887c41738e1db51c54f07c1f2619",
+      "width": 216,
+      "height": 216
+    },
+    "home-aarti": {
+      "source": "vidhi-steps/aarti-neutral.webp",
+      "sourceSha256": "4792f1ad501033e216d2805e8790eeed030c4fda35c07161b259fefa11e12277",
+      "crop": [
+        317,
+        0,
+        1024,
+        1024
+      ],
+      "sha256": "605879e2feffe0178683153637caf2f389c00229ee042351784d26f37e132550",
+      "width": 216,
+      "height": 216
+    },
+    "ganga": {
+      "source": "reader-illustrations/deity-ganga.webp",
+      "sourceSha256": "25367a33becc7421405561d8af10c76c5587e7ce6ea6190b18d516faf53b33f1",
+      "crop": [
+        310,
+        0,
+        384,
+        480
+      ],
+      "sha256": "9b5bbcae1b508de03e48595efa25da619098c7cb9017624b1a425461c0a6203d",
+      "width": 176,
+      "height": 220,
+      "quality": 73
+    },
+    "varaha": {
+      "source": "icons/observance-portraits/varaha.webp",
+      "sourceSha256": "33cdfb019af3b7c238d3e01790e468cab04e6ee7003b1d6a7d1b9cc09dedfe65",
+      "crop": [
+        6,
+        1,
+        243,
+        243
+      ],
+      "sha256": "ad819f3882a9ae44269b9b51435fab8fcabbc2e9e696cc27acab91a451565457",
+      "width": 216,
+      "height": 216
+    },
+    "narasimha-prahlada": {
+      "source": "reader-illustrations/deity-narasimha-prahlad.webp",
+      "sourceSha256": "5b4a63956b5202039bfb8b2f8ac171eec684b6bd601ea7fa367c4ffe3d74a051",
+      "crop": [
+        250,
+        0,
+        480,
+        480
+      ],
+      "sha256": "0bd20335e31df89c607d342d5ceab93e34cd697e87cdb25aad2ba3f761ca2ee4",
+      "width": 216,
+      "height": 216
+    },
+    "yamuna-crossing": {
+      "source": "kids-stories/kj-08.webp",
+      "sourceSha256": "2f67cf972fb9a6d25cd8c9e0af96dfa797ae9e9c25b92e9d6be064b9ffb1c733",
+      "crop": [
+        170,
+        10,
+        816,
+        1020
+      ],
+      "sha256": "e46424bd07ed59adcb94059e4d330fc95dfdacbacb83449f6484993c01bae4a4",
+      "width": 176,
+      "height": 220,
+      "quality": 73
+    },
+    "govardhan": {
+      "source": "festival-hero/govardhan.webp",
+      "sourceSha256": "43aea39a45e220b01d82d97fbb87a351b865157597ca81af0bf97cb852a3678d",
+      "crop": [
+        378,
+        0,
+        800,
+        1000
+      ],
+      "sha256": "3d9c5038409e9eb08c3000b3e2d37bad1e20dd659f8b98fbc745c4d39ed3d79e",
+      "width": 176,
+      "height": 220,
+      "quality": 73
+    },
+    "braj": {
+      "source": "reader-illustrations/deity-radha-krishna.webp",
+      "sourceSha256": "28a425c6391e95f063604f806e5742ce4ccce2ba2b7732a8283f854abed25d4f",
+      "crop": [
+        262,
+        0,
+        384,
+        480
+      ],
+      "sha256": "857e6350530c03c3cfb5341766137de4eab038924a5f3ea85b793daf9ca75c9a",
+      "width": 176,
+      "height": 220,
+      "quality": 73
+    },
+    "katha-gita-conversation": {
+      "source": "reader-illustrations/gita-saar-story-sanshay.webp",
+      "sourceSha256": "575240f136bfff9451f5f19b6a2ad40dfdc04379e338230753a2d07fd34ec603",
+      "crop": [
+        125,
+        0,
+        384,
+        480
+      ],
+      "sha256": "38fd9706d81c74756fdec34754471fa434e5ead839f036e341c68a128cfea5de",
+      "width": 176,
+      "height": 220,
+      "quality": 73
+    },
+    "katha-garud-pretas": {
+      "source": "garud-puran/five-pretas.webp",
+      "sourceSha256": "676fc775f8aa4dd98680de32e50780f5cdaabc28194a11731b070db301d3ef7b",
+      "crop": [
+        68,
+        0,
+        384,
+        480
+      ],
+      "sha256": "2b7ea602f505a77ad21f13308c51a488978f1f127ea34260224212bfa9a072fb",
+      "width": 176,
+      "height": 220,
+      "quality": 73
+    },
+    "katha-vishvamitra": {
+      "source": "../../docs/content-parity/ramayan-comic/balakanda-bilingual-v2/top-dialogue-art/assets/bk-06-01-top-v2.png",
+      "sourceSha256": "df041e6b8dc84dc4d1fa3e7d892c34044343e8f4cfa91b7d62e95e7aeefd3f22",
+      "crop": [
+        32,
+        220,
+        928,
+        1160
+      ],
+      "sha256": "260d450f65614745ee67f579d7e3d434a52012d5df4e3622215d80f0d41610ef",
+      "width": 176,
+      "height": 220,
+      "quality": 73
+    },
+    "katha-savitri": {
+      "source": "icons/observance-portraits/savitri.webp",
+      "sourceSha256": "2a25d33e8b89fa298429a52b3bcbde416575fcb32827deaa948c235a20de66b1",
+      "crop": [
+        28,
+        0,
+        200,
+        250
+      ],
+      "sha256": "4b0af66c7d2493292b8922e642cdcba54c47c78587f1cb5a738f29f10f7a3457",
+      "width": 176,
+      "height": 220,
+      "quality": 73
+    },
+    "saptah-entry": {
+      "source": "library-thumbnails/masters/saptah-entry.webp",
+      "sourceSha256": "71417d7ab16d0453c7014b75430e24e49a0787deee269120d45dd9a5fbfcdc5d",
+      "crop": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "sha256": "a2220424e2bf0448157258a8525e664255cf9da19179faf9462577f75f9c5337",
+      "width": 216,
+      "height": 216,
+      "quality": 77,
+      "generation": {
+        "tool": "ImageGen",
+        "prompt": "Create one square, full-bleed Indian devotional storybook painted icon for Bhagavat Katha Saptah, an illustrated reading in seven days. Scene: youthful ascetic Shukadeva with dark tied matted hair, clean-shaven and wearing a modest saffron shawl, calmly teaching King Parikshit on the banks of the Ganga. Parikshit sits attentively with folded hands in plain cream cloth, a subtle royal armlet, and no oversized crown. Two recognizable faces and teaching/listening silhouettes at equal scale, with a small open palm-leaf manuscript below and soft river and foliage behind. Compact centered triangular composition. Keep both full faces, topknots, all visible hands, and the complete manuscript within the central 58 percent width and 72 percent height, with painterly riverbank/trees filling all four image edges. It will be read at 52 points and cropped square. Hand-painted old Indian storybook, warm ochres and parchment, subtle brush texture, rich naturalistic features, quiet devotional expression, simple large shapes and crisp focal subjects. No text, letters, symbols, frame, margin, watermark, heavy vignette, or empty bands."
+      }
+    }
+  }
+}

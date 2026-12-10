@@ -16,7 +16,8 @@ export type GitaSaarStory = {
     url: string;
     inAppRef?:
       | { kind: 'gita'; chapter: number; verse: number }
-      | { kind: 'valmiki-ramayan'; kanda: number; sarga: number };
+      | { kind: 'valmiki-ramayan'; kanda: number; sarga: number }
+      | { kind: 'bhagavatam'; verseRef: string };
   }[];
 };
 const c = (hi: string, en: string): LearningCopy => ({ hi, en });
@@ -24,10 +25,11 @@ const b = (hi: string, en: string, bodyHi: string, bodyEn: string) => ({
   title: c(hi, en),
   body: c(bodyHi, bodyEn),
 });
-const sb = (passage: string, url: string) => ({
+const sb = (passage: string, url: string, verseRef?: string) => ({
   title: c('श्रीमद्भागवत', 'Srimad Bhagavatam'),
   passage,
   url,
+  inAppRef: verseRef ? { kind: 'bhagavatam' as const, verseRef } : undefined,
 });
 const ram = (passage: string, url: string, kanda: number, sarga: number) => ({
   title: c('वाल्मीकि रामायण', 'Valmiki Ramayana'),
@@ -137,7 +139,7 @@ export const gitaSaarStories: Readonly<Record<string, GitaSaarStory>> = {
     gitaRefs: ['6.35', '9.22'],
     sources: [
       sb('8.2.27', 'https://vedabase.io/en/library/sb/8/2/27/'),
-      sb('8.3.1, 32–33', 'https://vedabase.io/en/library/sb/8/3/32/'),
+      sb('8.3.1, 32–33', 'https://vedabase.io/en/library/sb/8/3/32/', '8.3.32'),
     ],
   },
   shok: {
@@ -671,7 +673,7 @@ export const gitaSaarStories: Readonly<Record<string, GitaSaarStory>> = {
     gitaRefs: ['6.30', '18.61'],
     sources: [
       sb('7.8.12', 'https://vedabase.io/en/library/sb/7/8/12/'),
-      sb('7.8.17', 'https://vedabase.io/en/library/sb/7/8/17/'),
+      sb('7.8.17', 'https://vedabase.io/en/library/sb/7/8/17/', '7.8.17'),
     ],
   },
   daivi: {

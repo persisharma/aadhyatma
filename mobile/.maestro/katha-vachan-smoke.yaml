@@ -1,25 +1,39 @@
 appId: com.prashantsharma.vedansh
 ---
 - runFlow: _launch.yaml
+- runFlow: _open-reading-library.yaml
+- takeScreenshot: pustakalay-granths
 - scrollUntilVisible:
-    element: { text: 'Sacred Books.*Tap to open.' }
+    element: { id: library-granth-katha-vachan }
     direction: DOWN
-- tapOn: 'Sacred Books.*Tap to open.'
-- scrollUntilVisible:
-    element: { text: 'Katha Vachan.*Tap to open.' }
-    direction: DOWN
-- tapOn: 'Katha Vachan.*Tap to open.'
+    centerElement: true
+- tapOn: { id: library-granth-katha-vachan }
+- extendedWaitUntil:
+    visible: { id: katha-chapter-1 }
+    timeout: 15000
+- takeScreenshot: katha-vachan-chapters
 - tapOn: { id: 'katha-chapter-1' }
 - assertVisible: 'अर्जुन का धनुष क्यों छूटा\?'
 - swipe: { direction: LEFT }
 - assertVisible: '2 / 3'
 - tapOn: Add bookmark
 - assertVisible: Remove bookmark
+- tapOn: { text: Maybe later, optional: true }
 - scrollUntilVisible:
-    element: { text: Open source }
+    element: { id: katha-reading-katha-02 }
     direction: DOWN
-- tapOn: Back
+- assertVisible: '— गीता 6\.35'
+- tapOn: { text: '— गीता 6\.35', retryTapIfNoChange: true }
+- extendedWaitUntil:
+    visible: { text: '(?s)Verse 6\.35\..*' }
+    timeout: 20000
+- tapOn: { text: Back to chapters, retryTapIfNoChange: true }
+- assertVisible: '2 / 3'
+- tapOn: "Back|वापस"
 - tapOn: { id: 'katha-chapter-1' }
 - assertVisible: '2 / 3'
 - tapOn: Remove bookmark
 - assertVisible: Add bookmark
+- tapOn: "Back|वापस"
+- tapOn: "Back|वापस"
+- assertVisible: { id: library-granth-katha-vachan }

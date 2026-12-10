@@ -12,12 +12,13 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import ReaderHeader from '@/components/ReaderHeader';
+import StorageReadNotice from '@/components/StorageReadNotice';
 import { useDaanLedger } from '@/contexts/DaanLedgerContext';
 import { useGitaLanguage, type Lang } from '@/data/gita/language';
 import { DAAN_CATEGORY_LABELS, buildLedgerCsv, type DaanLedgerEntry } from '@/data/daan';
 import type { DaanStackParamList } from '@/navigation/types';
 import { useTheme } from '@/theme/ThemeContext';
-import { contentByLang, pick } from '@/utils/localize';
+import { contentByLang, pick, isDevanagariLang } from '@/utils/localize';
 import { scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 import { transliterateDevanagari } from '@/utils/transliterate';
 
@@ -29,7 +30,7 @@ const MONTHS_HI = ['जनवरी', 'फ़रवरी', 'मार्च', '
 function monthLabel(isoMonth: string, lang: Lang): string {
   const [year, month] = isoMonth.split('-').map((n) => parseInt(n, 10));
   const hi = `${MONTHS_HI[month - 1]} ${year}`;
-  if (lang === 'hi') return hi;
+  if (isDevanagariLang(lang)) return hi;
   if (lang === 'en') return `${MONTHS_EN[month - 1]} ${year}`;
   return transliterateDevanagari(hi, lang);
 }
@@ -38,7 +39,7 @@ export default function DaanLedgerScreen({ navigation }: Props) {
   const shareWithRating = useRatingShare();
   const { colors, typography, spacing, radii, elevation } = useTheme();
   const { lang } = useGitaLanguage();
-  const { entries, removeEntry } = useDaanLedger();
+  const { entries, removeEntry, storageStatus, storageUnreadable, retryLoad } = useDaanLedger();
   const [pendingId, setPendingId] = useState<string | null>(null);
   // Consume synchronously: two taps before React commits still delete once.
   const pendingRef = useRef<string | null>(null);
@@ -56,10 +57,10 @@ export default function DaanLedgerScreen({ navigation }: Props) {
     cancelRemove();
     if (id !== null && entries.some((entry) => entry.id === id)) removeEntry(id);
   };
-  const removeLabel = pick(lang, { hi: 'प्रविष्टि हटाएँ', en: 'Remove entry', gu: 'નોંધ દૂર કરો', kn: 'ದಾಖಲೆ ತೆಗೆದುಹಾಕಿ' });
-  const cancelLabel = pick(lang, { hi: 'रद्द करें', en: 'Cancel', gu: 'રદ કરો', kn: 'ರದ್ದುಮಾಡಿ' });
+  const removeLabel = pick(lang, { hi: 'प्रविष्टि हटाएँ', en: 'Remove entry', gu: 'નોંધ દૂર કરો', kn: 'ದಾಖಲೆ ತೆಗೆದುಹಾಕಿ', mr: 'नोंद काढा', te: 'నమోదు తొలగించండి' });
+  const cancelLabel = pick(lang, { hi: 'रद्द करें', en: 'Cancel', gu: 'રદ કરો', kn: 'ರದ್ದುಮಾಡಿ', mr: 'रद्द करा', te: 'రద్దు చేయండి' });
   const entryLabel = (entry: DaanLedgerEntry) => entry.gupt
-    ? pick(lang, { hi: 'गुप्त दान', en: 'Gupt daan', gu: 'ગુપ્ત દાન', kn: 'ಗುಪ್ತ ದಾನ' })
+    ? pick(lang, { hi: 'गुप्त दान', en: 'Gupt daan', gu: 'ગુપ્ત દાન', kn: 'ಗುಪ್ತ ದಾನ', mr: 'गुप्त दान', te: 'గుప్త దానం' })
     : contentByLang(lang, DAAN_CATEGORY_LABELS[entry.category].hi, DAAN_CATEGORY_LABELS[entry.category].en);
   const titleFont = scriptTitleFont(lang, typography.readerTitle.fontFamily);
   const bodyFont = scriptBodyFont(lang, typography.meaning.fontFamily);
@@ -101,6 +102,11 @@ export default function DaanLedgerScreen({ navigation }: Props) {
         onBack={() => navigation.goBack()}
       />
       <ScrollView contentContainerStyle={{ paddingHorizontal: spacing.readingGutter, paddingBottom: spacing.xxl }}>
+        {storageStatus === 'error' ? (
+          <View style={{ marginTop: 12 }}>
+            <StorageReadNotice kind="daan" unreadable={storageUnreadable} onRetry={() => { void retryLoad(); }} />
+          </View>
+        ) : null}
 
         <Pressable
           testID="daan-ledger-add"
@@ -114,7 +120,7 @@ export default function DaanLedgerScreen({ navigation }: Props) {
           </Text>
         </Pressable>
 
-        {entries.length === 0 ? (
+        {storageStatus !== 'ready' ? null : entries.length === 0 ? (
           <View style={[styles.card, { backgroundColor: colors.parchmentSoft, borderColor: colors.divider, borderRadius: radii.lg, marginTop: spacing.lg }, elevation.card]}>
             <Text style={{ fontFamily: bodyFont, fontSize: 13, lineHeight: 21, color: colors.inkSoft, textAlign: 'center' }}>
               {contentByLang(
@@ -194,6 +200,8 @@ export default function DaanLedgerScreen({ navigation }: Props) {
                 en: 'Export (CSV) — via the share sheet',
                 gu: 'નિકાસ કરો (CSV) — share sheet થી',
                 kn: 'ರಫ್ತು ಮಾಡಿ (CSV) — share sheet ಮೂಲಕ',
+                mr: 'निर्यात करा (CSV) — share sheet द्वारे',
+                te: 'ఎగుమతి చేయండి (CSV) — share sheet ద్వారా',
               })}
             </Text>
           </Pressable>
@@ -208,7 +216,7 @@ export default function DaanLedgerScreen({ navigation }: Props) {
               style={[styles.confirmCard, { backgroundColor: colors.parchment, borderColor: colors.cardActiveBorder, borderRadius: radii.lg }]}>
               <ScrollView style={styles.confirmScroll} contentContainerStyle={styles.confirmContent}>
                 <Text accessibilityRole="header" style={[styles.confirmTitle, { fontFamily: titleFont, color: colors.ink }]}>
-                  {pick(lang, { hi: 'यह दान प्रविष्टि हटाएँ?', en: 'Remove this daan entry?', gu: 'આ દાનની નોંધ દૂર કરવી?', kn: 'ಈ ದಾನದ ದಾಖಲೆ ತೆಗೆದುಹಾಕಬೇಕೆ?' })}
+                  {pick(lang, { hi: 'यह दान प्रविष्टि हटाएँ?', en: 'Remove this daan entry?', gu: 'આ દાનની નોંધ દૂર કરવી?', kn: 'ಈ ದಾನದ ದಾಖಲೆ ತೆಗೆದುಹಾಕಬೇಕೆ?', mr: 'ही दानाची नोंद काढायची?', te: 'ఈ దాన నమోదును తొలగించాలా?' })}
                 </Text>
                 <Text testID="daan-remove-identity" style={[styles.confirmIdentity, { fontFamily: titleFont, color: colors.ink }]}>
                   {entryLabel(pendingEntry)} · {pendingEntry.isoDate}
@@ -222,6 +230,8 @@ export default function DaanLedgerScreen({ navigation }: Props) {
                     en: 'This entry will leave your register. There is no undo in the register.',
                     gu: 'આ નોંધ તમારા ખાતામાંથી દૂર થશે. ખાતામાં તેને પાછી લાવવાનો વિકલ્પ નથી.',
                     kn: 'ಈ ದಾಖಲೆ ನಿಮ್ಮ ಖಾತೆಯಿಂದ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ. ಖಾತೆಯಲ್ಲಿ ಇದನ್ನು ಹಿಂದಿರುಗಿಸುವ ಆಯ್ಕೆ ಇಲ್ಲ.',
+                    mr: 'ही नोंद तुमच्या खात्यातून काढली जाईल. खात्यात ती परत आणण्याचा पर्याय नाही.',
+                    te: 'ఈ నమోదు మీ ఖాతా నుండి తొలగిపోతుంది. ఖాతాలో దీన్ని తిరిగి తెచ్చే అవకాశం లేదు.',
                   })}
                 </Text>
               </ScrollView>

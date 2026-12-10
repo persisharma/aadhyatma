@@ -20,6 +20,8 @@ const labels = {
   hi: { hour: 'घंटा', minute: 'मिनट', up: (s: string) => `${s} बढ़ाएँ`, down: (s: string) => `${s} घटाएँ` },
   gu: { hour: 'કલાક', minute: 'મિનિટ', up: (s: string) => `${s} વધારો`, down: (s: string) => `${s} ઘટાડો` },
   kn: { hour: 'ಗಂಟೆ', minute: 'ನಿಮಿಷ', up: (s: string) => `${s} ಹೆಚ್ಚಿಸಿ`, down: (s: string) => `${s} ಕಡಿಮೆ ಮಾಡಿ` },
+  mr: { hour: 'तास', minute: 'मिनिट', up: (s: string) => `${s} वाढवा`, down: (s: string) => `${s} कमी करा` },
+  te: { hour: 'గంట', minute: 'నిమిషం', up: (s: string) => `${s} పెంచండి`, down: (s: string) => `${s} తగ్గించండి` },
 };
 
 const DAY_MINUTES = 24 * 60;

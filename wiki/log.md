@@ -1594,6 +1594,7 @@ Fixes from the 17 Nov 2026 mobile audit that need no native build: Panchang date
 ## [2026-11-18] ingest | Mobile audit fixes (store-build set)
 
 Changes from the 17 Nov 2026 audit that need a new native binary: Expo packages aligned to the SDK 54 expected versions (expo-doctor 18/18), the four patched packages pinned exactly, unused `expo-secure-store` removed (it added a Face ID usage string), storage permissions blocked on Android, `expo-clipboard` added behind a probe so OTAs to older binaries keep the React Native API, the Japam alarm receiver guarded so a failed post cannot end the repeating alarm, config plugins importing `expo/config-plugins`, and a prebuild introspection test. Runbook gotchas added for the Android release gate and the Meta SDK bump. Not built or run on a device.
+## [2026-11-24] ingest | Telugu + Marathi reading languages: concepts/languages.md + index refreshed (Lang union of six, toTelugu engine + sanscript cross-check, Marathi = Devanagari identity, isDevanagariLang/isRescriptLang/authoredByLang helpers, story/comic/widget fallbacks, Telugu metrics borrowed from Kannada). New spec docs/superpowers/specs/2026-11-24-telugu-marathi-language-support-design.md; RULEBOOK §1/§3/§15 and design.md §3/§3.1/§10/§16/§37/§43 synced. Native visual QA pending.
 
 ## [2026-11-12] ingest | Dasha tab — what to do in a Mahadasha
 
@@ -1670,3 +1671,28 @@ The routine wiki records that a failed list or marks write now raises a Retry wa
 ## [2026-12-09] ingest | Events ingest partial acceptance
 
 integrations/device-registry.md records per-event validation on POST /api/mobile/events: valid events are kept, invalid ones are skipped and listed (200 { accepted, rejected }), 400 only for a structurally invalid request; follow-ups listed.
+
+## [2026-12-09] ingest | Festival and Vrat reminders survive a cold start
+Festive reminders no longer arm before `<VratReminderScheduler>` publishes the calculation scope (a null city planned zero dates and cancelled the family on every launch). The Vrat scheduler waits for the selected city's current and next observance years before arming, and publishes the scope even when its arm throws. design.md §38 festive bullet + [[notifications]] gotcha synced. Follow-ups not addressed: visarjan reminder inputs still use Ujjain dates; empty calendar years; a city whose year scan fails keeps the previous city's notices (no retry until the next launch).
+
+## [2026-12-09] ingest | Pustakalay Granth shelf and bundled artwork registry
+
+Updated [[subsystems/readers]] with direct book navigation, shared resume behavior, and the chapter/day thumbnail registry.
+
+## [2026-12-09] ingest | Japam and Daan storage guard
+Japam counts/vows and the Daan register no longer hydrate a failed or undecodable read as empty (the next bead or `addEntry` overwrote the saved data). Both contexts expose `storageStatus`/`storageUnreadable`/`retryLoad`, block writes until a read succeeds and keep undecodable bytes; the counter and the Daan ledger/entry screens show the new shared `StorageReadNotice`. Same policy as the routine list. Updated subsystems/japam.md, daan-punya.md, design.md §35.2/§35.3/§73/§73.1, RULEBOOK §6. The read-rejection half of this (per-key, counts/vows/recitations + Pitru, Sadhana, Vrat follow, Muhurat follow, UserActivity) shipped separately on main as #802; this branch adds the undecodable-payload handling + retry UI those miss, and keeps #802's recitation guard. Follow-ups: fold Japam/Daan onto #802's per-key flags so a single failed read no longer blocks the sibling record.
+
+## [2026-12-09] ingest | Scripture reference routing and coverage
+
+Katha Vachan, Bhagavat Katha Saptah and Gita Saar open verified Vedansh passages.
+Unmapped references stay plain. The reader policy checks outbound handoff calls
+and public editorial fields. The Saptah content parity record lists coverage gaps.
+
+## [2026-12-09] ingest | Katha Vachan links from verse citations
+
+The citation below a Katha Vachan quotation opens the verified reader directly.
+The Sundarkand citation for story eight opens its quoted chaupai 33·5.
+
+## [2026-12-09] ingest | Pustakalay listing and artwork review
+
+Updated [[subsystems/readers]] and design §82/§96 with 92 pt full-height reading rows, separate navigation shortcuts, short listing titles and square or portrait thumbnail crops.

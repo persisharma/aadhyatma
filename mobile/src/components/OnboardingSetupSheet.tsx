@@ -277,7 +277,9 @@ export default function OnboardingSetupSheet() {
                   ? fontFamilies.gujaratiBold
                   : opt.script === 'kannada'
                     ? fontFamilies.kannadaBold
-                    : opt.script === 'latin'
+                    : opt.script === 'telugu'
+                      ? fontFamilies.teluguBold
+                      : opt.script === 'latin'
                       ? fontFamilies.interSemiBold
                       : fontFamilies.devanagariBold;
               return (
@@ -463,6 +465,7 @@ export default function OnboardingSetupSheet() {
       ) : (
         <>
           <QuietReminderBody times={setupTimes} />
+          <Text style={para}>{q(lang, 'reminderWhy')}</Text>
           <Text style={para}>{q(lang, 'reminderTime')}</Text>
           <TimeStepper value={reminderTime} onChange={setChosenTime}
             taken={new Set(prefs.times.slice(1).map(t => t.hour * 60 + t.minute))} />

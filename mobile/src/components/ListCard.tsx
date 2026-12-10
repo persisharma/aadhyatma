@@ -19,7 +19,7 @@ import { useRoutineSheet } from '@/contexts/RoutineSheetContext';
 import { useGitaLanguage } from '@/data/gita/language';
 import { pick } from '@/utils/localize';
 import { metaFont } from '@/utils/scriptFont';
-import type { OrderedTitlePart, TitleSizeScale } from '@/utils/titleByLanguage';
+import { orderTitlesByLanguage, type OrderedTitlePart, type TitleSizeScale } from '@/utils/titleByLanguage';
 
 /**
  * The app's one list-row card (design.md §8). Every list row — library entries,
@@ -139,6 +139,13 @@ export function CardTitles({ primary, secondary, meta }: { primary: TitleLine; s
   );
 }
 
+/** A navigation row with one title in the active reading language. */
+export function CardSingleTitle({ titleHi, titleEn, meta }: { titleHi: string; titleEn: string; meta?: string }) {
+  const { lang } = useGitaLanguage();
+  const { primary } = orderTitlesByLanguage(lang, titleHi, titleEn, CARD_TITLE_SIZES);
+  return <CardTitles primary={primary} meta={meta} />;
+}
+
 /**
  * The ＋ › trailing pair for rows that can join a routine: ＋ opens the
  * add-to-routine sheet for `sourceId` (its own 30dp target, 12dp hit slop); the
@@ -158,6 +165,8 @@ export function CardRoutineTail({ sourceId, nameEn }: { sourceId: string; nameEn
           en: `Add ${nameEn} to a routine`,
           gu: `“${nameEn}” ને સાધનામાં ઉમેરો`,
           kn: `“${nameEn}” ಅನ್ನು ಸಾಧನೆಗೆ ಸೇರಿಸಿ`,
+          mr: `“${nameEn}” साधनेत जोडा`,
+          te: `“${nameEn}”ను సాధనకు జోడించండి`,
         })}
         hitSlop={12}
         style={({ pressed }) => [

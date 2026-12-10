@@ -7,8 +7,8 @@ import { cardFontByLang } from '@/utils/langType';
 import { pick } from '@/utils/localize';
 import { parseVerseNumber } from './GitaVerseJumpSheet';
 
-export const PAGE_JUMP_LABEL = { hi: 'पृष्ठ पर जाएँ', en: 'Go to page', gu: 'પૃષ્ઠ પર જાઓ', kn: 'ಪುಟಕ್ಕೆ ಹೋಗಿ' };
-const PAGE = { hi: 'पृष्ठ', en: 'Page', gu: 'પૃષ્ઠ', kn: 'ಪುಟ' };
+export const PAGE_JUMP_LABEL = { hi: 'पृष्ठ पर जाएँ', en: 'Go to page', gu: 'પૃષ્ઠ પર જાઓ', kn: 'ಪುಟಕ್ಕೆ ಹೋಗಿ', mr: 'पृष्ठावर जा', te: 'పేజీకి వెళ్లండి' };
+const PAGE = { hi: 'पृष्ठ', en: 'Page', gu: 'પૃષ્ઠ', kn: 'ಪುಟ', mr: 'पृष्ठ', te: 'పేజీ' };
 
 /**
  * The page picker every paged reader opens from its counter (design.md §94).
@@ -46,6 +46,7 @@ export default function PageJumpSheet({ current, total, titles, onClose, onOpen 
   const label = { ...body, color: colors.inkMuted };
   const openLabel = selected == null ? pick(lang, PAGE_JUMP_LABEL) : pick(lang, {
     hi: `पृष्ठ ${selected} खोलें`, en: `Open page ${selected}`, gu: `પૃષ્ઠ ${selected} ખોલો`, kn: `ಪುಟ ${selected} ತೆರೆಯಿರಿ`,
+    mr: `पृष्ठ ${selected} उघडा`, te: `పేజీ ${selected} తెరవండి`,
   });
   const open = () => { if (selected != null) onOpen(selected); };
 
@@ -65,6 +66,7 @@ export default function PageJumpSheet({ current, total, titles, onClose, onOpen 
           {selected == null && <Text accessibilityLiveRegion="polite" style={[body, { color: colors.avoidDeep }]}>{pick(lang, {
             hi: `1 से ${total} तक पृष्ठ संख्या डालें।`, en: `Enter a page from 1 to ${total}.`,
             gu: `1 થી ${total} સુધીનો પૃષ્ઠ નંબર લખો.`, kn: `1 ರಿಂದ ${total} ರವರೆಗಿನ ಪುಟ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ.`,
+            mr: `1 ते ${total} पर्यंत पृष्ठ क्रमांक टाका.`, te: `1 నుండి ${total} వరకు పేజీ సంఖ్యను నమోదు చేయండి.`,
           })}</Text>}
           <ScrollView ref={gridRef} nestedScrollEnabled keyboardShouldPersistTaps="handled" style={styles.choices} onContentSizeChange={revealSelection}><View style={styles.grid}>
             {Array.from({ length: total }, (_, index) => index + 1).map(number => {
@@ -82,7 +84,7 @@ export default function PageJumpSheet({ current, total, titles, onClose, onOpen 
             <Text style={[body, { color: colors.onPrimary, textAlign: 'center' }]}>{openLabel}</Text>
           </Pressable>
           <Pressable testID="page-jump-cancel" accessibilityRole="button" onPress={onClose} style={styles.action}>
-            <Text style={[body, { color: colors.saffronDeep }]}>{pick(lang, { hi: 'रद्द करें', en: 'Cancel', gu: 'રદ કરો', kn: 'ರದ್ದುಮಾಡಿ' })}</Text>
+            <Text style={[body, { color: colors.saffronDeep }]}>{pick(lang, { hi: 'रद्द करें', en: 'Cancel', gu: 'રદ કરો', kn: 'ರದ್ದುಮಾಡಿ', mr: 'रद्द करा', te: 'రద్దు చేయండి' })}</Text>
           </Pressable>
         </ScrollView>
       </View>

@@ -52,6 +52,7 @@ import AppIcon from '@/components/AppIcon';
 import ProseParagraph from '@/components/ProseParagraph';
 import { meaningToken } from '@/utils/langType';
 import { useGitaSaarLearning } from '@/data/gita-saar/learningStore';
+import { bhagavatamVerseTarget } from '@/data/bhagavatam';
 import { valmikiSargaStartIndex } from '@/data/valmiki-ramayan';
 import { useShare } from '@/utils/shareVerse';
 import { useSafeChapter } from './_useSafeChapter';
@@ -499,6 +500,13 @@ export default function GitaSaarReaderScreen({ navigation, route }: Props) {
                         initialIndex,
                       });
                     }}
+                    onOpenBhagavatamRef={ref => {
+                      const target = bhagavatamVerseTarget(ref);
+                      if (!target) return;
+                      autoSlide.stop();
+                      readAloud.stop();
+                      navigation.navigate('BhagavatamReader', target);
+                    }}
                     topActions={
                       <>
                         <BookmarkButton
@@ -653,6 +661,8 @@ export default function GitaSaarReaderScreen({ navigation, route }: Props) {
                   en: 'Next teaching',
                   gu: 'આગળની શીખ',
                   kn: 'ಮುಂದಿನ ಕಲಿಕೆ',
+                  mr: 'पुढील शिकवण',
+                  te: 'తదుపరి బోధ',
                 })}
               </ProseParagraph>
               <AppIcon name="next" size={18} color={colors.saffronDeep} />

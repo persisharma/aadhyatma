@@ -19,6 +19,8 @@ export default function MuhuratScanStart({ date }: { date: Date }) {
     hi: `${formatted} से तिथियाँ · IST`,
     gu: `${formatted} થી તારીખો · IST`,
     kn: `${formatted} ರಿಂದ ದಿನಾಂಕಗಳು · IST`,
+    mr: `${formatted} पासून तारखा · IST`,
+    te: `${formatted} నుండి తేదీలు · IST`,
   }[lang];
   return (
     <View style={{ marginBottom: spacing.sm }}>

@@ -158,10 +158,14 @@ async function reachReminderAfterDecliningWidget() {
   expect(mockPin.mock.calls).toEqual([['verse']]);
   mockPin.mockClear();
 }
-async function finishTour() {
-  expect(tour.shouldShowFirstLaunchTour).toBe(true);
-  await act(async () => { await tour.markTourCompleted(); });
+// PR-B: the tour is opt-in, so completing setup lands straight on content — no
+// forced walkthrough, and no What's New ambush (markOnboardingSetupCompleted
+// persisted both version markers). This asserts that steady state; there is no
+// post-setup tour to drive.
+async function landOnContent() {
   await settle();
+  expect(tour.shouldShowFirstLaunchTour).toBe(false);
+  expect(tour.shouldShowOnboardingSetup).toBe(false);
   expect(tour.shouldShowWhatsNew).toBe(false);
 }
 beforeEach(async () => {
@@ -194,7 +198,7 @@ afterEach(async () => {
   jest.useRealTimers();
 });
 
-test('fresh setup commits choices, enables both reminders with one OS ask, then hands off to tour', async () => {
+test('fresh setup commits choices, enables both reminders with one OS ask, then lands on content (tour is opt-in)', async () => {
   await boot();
   expect(visibleModals()).toHaveLength(1);
   expect(mockRequest).not.toHaveBeenCalled();
@@ -216,7 +220,7 @@ test('fresh setup commits choices, enables both reminders with one OS ask, then 
   expect(mockSchedule).toHaveBeenCalled();
   expect(await AsyncStorage.getItem('@vedansh/notif-permission-asked')).toBe('1');
   expect(visibleModals()).toHaveLength(0);
-  await finishTour();
+  await landOnContent();
   await boot();
   expect(visibleModals()).toHaveLength(0);
   expect(await AsyncStorage.getItem('@vedansh/language')).toBe('en');
@@ -249,7 +253,7 @@ test('Not now survives an unrelated OS grant and restart without scheduling or a
   await reachReminder();
   await pressText('Not now');
   expect(mockRequest).not.toHaveBeenCalled();
-  await finishTour();
+  await landOnContent();
   await act(async () => { await prefs.requestPermission(); });
   await settle();
   expect(prefs.permissionStatus).toBe('granted');
@@ -261,7 +265,7 @@ test('Not now survives an unrelated OS grant and restart without scheduling or a
   expect(await stored('@vedansh/launch-asks-v1')).toMatchObject({ declines: 1 });
 });
 
-test('iOS hands off to tour only after the actual setup modal dismissal callback', async () => {
+test('iOS lands on content only after the actual setup modal dismissal callback', async () => {
   await boot({ platform: 'ios' });
   await reachReminder();
   const modal = visibleModals()[0];
@@ -272,14 +276,14 @@ test('iOS hands off to tour only after the actual setup modal dismissal callback
   expect(tour.shouldShowFirstLaunchTour).toBe(false);
   await act(async () => modal.props.onDismiss());
   await settle();
-  await finishTour();
+  await landOnContent();
 });
 
 test('later-day widget offer pins the second widget after foreground even when the host unmounts', async () => {
   await boot();
   await reachReminderAfterDecliningWidget();
   await pressLabel('Enable reminders');
-  await finishTour();
+  await landOnContent();
   jest.setSystemTime(TODAY + DAY);
   await boot();
   expect(visibleModals()).toHaveLength(1);
@@ -302,7 +306,7 @@ test('unsupported Android pinning opens the widget gallery without stamping an a
   await boot();
   await reachReminderAfterDecliningWidget();
   await pressLabel('Enable reminders');
-  await finishTour();
+  await landOnContent();
   jest.setSystemTime(TODAY + DAY);
   mockPinSupported.mockResolvedValue(false);
   await boot();
@@ -319,7 +323,7 @@ test('hard denial persists both reminders off and does not ask permission again 
   await boot();
   await reachReminder();
   await pressLabel('Enable reminders');
-  await finishTour();
+  await landOnContent();
   jest.setSystemTime(TODAY + 30 * DAY);
   await boot();
   expect(prefs.permissionStatus).toBe('denied');
@@ -340,7 +344,7 @@ test('a targeted cold start suppresses setup without consuming the ordinary laun
   expect(tour.shouldShowOnboardingSetup).toBe(true);
 });
 
-test('process death at reminders resumes that step, then resumes the unfinished tour on the next boot', async () => {
+test('process death at reminders resumes that step, then lands on content on the next boot', async () => {
   await boot();
   await reachReminder();
   await boot();
@@ -350,7 +354,7 @@ test('process death at reminders resumes that step, then resumes the unfinished 
   await boot();
   expect(visibleModals()).toHaveLength(0);
   expect(tour.shouldShowOnboardingSetup).toBe(false);
-  await finishTour();
+  await landOnContent();
 });
 
 test('later reminder invitations respect the rest period and persist the third-decline stop choice', async () => {
@@ -359,7 +363,7 @@ test('later reminder invitations respect the rest period and persist the third-d
   await boot();
   await reachReminder();
   await pressText('Not now');
-  await finishTour();
+  await landOnContent();
   jest.setSystemTime(TODAY + DAY);
   await boot();
   expect(visibleModals()).toHaveLength(0);
@@ -386,7 +390,7 @@ test('turning daily reminders off through Settings prevents a later launch invit
   await boot();
   await reachReminder();
   await pressLabel('Enable reminders');
-  await finishTour();
+  await landOnContent();
   await act(async () => { await prefs.setDailyVerseEnabled(false); });
   await settle();
   expect(await stored('@vedansh/notif-meta')).toMatchObject({ optedOutAt: TODAY });
@@ -401,7 +405,7 @@ test('an existing verse flow offers only Panchang, and dismissing it suppresses 
   await boot();
   await reachReminderAfterDecliningWidget();
   await pressLabel('Enable reminders');
-  await finishTour();
+  await landOnContent();
   // The public shared store is also what the Home strip writes after a verse flow.
   await act(async () => {
     const { updateNudge } = require('../widgetNudgeStore') as typeof import('../widgetNudgeStore');

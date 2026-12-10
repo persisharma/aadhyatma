@@ -32,8 +32,8 @@ export type RamcharitmanasChapterSummary = {
   verseCount: number;
 };
 
-export const ramcharitmanasTitleHi = 'रामचरितमानस मंगलाचरण';
-export const ramcharitmanasTitleEn = 'Ramcharitmanas Mangalacharan';
+export const ramcharitmanasTitleHi = 'रामचरितमानस';
+export const ramcharitmanasTitleEn = 'Ramcharitmanas';
 
 export const ramcharitmanasChaptersManifest: readonly RamcharitmanasChapterSummary[] =
   manifest as RamcharitmanasChapterSummary[];
