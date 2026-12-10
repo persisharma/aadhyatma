@@ -29,6 +29,9 @@ type Props = {
   errors?: PersonInputErrors;
   savedAvailable?: boolean;
   onUseSaved?: () => void;
+  /** Overrides the use-saved pill's text and label, e.g. when it opens a chooser of several saved people. */
+  useSavedLabel?: string;
+  useSavedAccessibilityLabel?: string;
   disabled?: boolean;
 };
 
@@ -40,6 +43,8 @@ export default function BirthDetailsForm({
   errors = {},
   savedAvailable,
   onUseSaved,
+  useSavedLabel,
+  useSavedAccessibilityLabel,
   disabled,
 }: Props) {
   const { colors, typography, radii, elevation } = useTheme();
@@ -68,11 +73,11 @@ export default function BirthDetailsForm({
             onPress={onUseSaved}
             disabled={disabled}
             accessibilityRole="button"
-            accessibilityLabel={contentByLang(lang, `${roleHi} के लिए मेरे सहेजे गए कुंडली विवरण का उपयोग करें`, `Use my saved Kundali details for ${roleEn}`)}
+            accessibilityLabel={useSavedAccessibilityLabel ?? contentByLang(lang, `${roleHi} के लिए मेरे सहेजे गए कुंडली विवरण का उपयोग करें`, `Use my saved Kundali details for ${roleEn}`)}
             style={[styles.saved, { borderColor: colors.saffronDeep, borderRadius: radii.pill }]}
           >
             <Text style={[styles.savedText, { color: colors.saffronDeep }]}>
-              {contentByLang(lang, 'मेरे विवरण यहाँ', 'Use my details')}
+              {useSavedLabel ?? contentByLang(lang, 'मेरे विवरण यहाँ', 'Use my details')}
             </Text>
           </Pressable>
         ) : null}

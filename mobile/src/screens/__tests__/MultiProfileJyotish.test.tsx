@@ -31,6 +31,8 @@ const mockNavigation = { goBack: jest.fn(), navigate: jest.fn(), addListener: je
 
 jest.mock('@react-navigation/native', () => ({
   useNavigation: () => mockNavigation,
+  // Prashna and the Kundali Report refresh "now" on focus; a mount is enough here.
+  useFocusEffect: () => {},
 }));
 
 jest.mock('expo-linear-gradient', () => {
@@ -375,4 +377,46 @@ test('Rashifal: with a single person the switcher is absent and the wording stay
   expect(body).toContain('From your Kundali');
   expect(body).not.toContain('From Aarav’s Kundali');
   act(() => tree.unmount());
+});
+
+// ── W18: the same switcher on Gochar, Prashna and the Kundali Report ──────────
+describe('W18: person switcher on Gochar, Prashna and the Kundali Report', () => {
+  const GocharScreen = jest.requireActual<typeof import('../GocharScreen')>('../GocharScreen').default;
+  const PrashnaScreen = jest.requireActual<typeof import('../PrashnaScreen')>('../PrashnaScreen').default;
+  const KundaliReportScreen = jest.requireActual<typeof import('../KundaliReportScreen')>('../KundaliReportScreen').default;
+  const screens: [string, string, React.ReactElement][] = [
+    ['Gochar', 'Show Gochar for', <GocharScreen key="g" navigation={mockNavigation as never} route={{ key: 'Gochar-test', name: 'Gochar' } as never} />],
+    ['Prashna', 'Ask the chart of', <PrashnaScreen key="p" navigation={mockNavigation as never} route={{ key: 'Prashna-test', name: 'Prashna', params: undefined } as never} />],
+    ['Kundali Report', 'Show the report for', <KundaliReportScreen key="r" navigation={mockNavigation as never} route={{ key: 'KundaliReport-test', name: 'KundaliReport' } as never} />],
+  ];
+  const chip = (tree: TestRenderer.ReactTestRenderer, label: string) =>
+    tree.root.findAll((n) => n.props.accessibilityLabel === label && typeof n.props.onPress === 'function')[0];
+  const settle = async () => { for (let i = 0; i < 5; i++) await act(async () => { await new Promise((r) => setTimeout(r, 0)); }); };
+
+  test.each(screens)('%s: lists every saved person and switches the active one', async (_name, verb, node) => {
+    await addPerson(AARAV);
+    await addPerson(MEERA); // adding selects, so Meera is active
+    const tree = render(node);
+    await settle();
+    expect(chip(tree, `${verb} Meera`).props.accessibilityState.selected).toBe(true);
+    expect(chip(tree, `${verb} Aarav`).props.accessibilityState.selected).toBe(false);
+    await act(async () => { chip(tree, `${verb} Aarav`).props.onPress(); });
+    await settle();
+    expect(chip(tree, `${verb} Aarav`).props.accessibilityState.selected).toBe(true);
+    expect(chip(tree, `${verb} Meera`).props.accessibilityState.selected).toBe(false);
+    // The roster itself is untouched by a switch: both people are still saved.
+    const saved = JSON.parse((await AsyncStorage.getItem(BIRTH_PROFILES_STORAGE_KEY))!);
+    expect(JSON.stringify(saved)).toContain('Aarav');
+    expect(JSON.stringify(saved)).toContain('Meera');
+    act(() => tree.unmount());
+  });
+
+  test.each(screens)('%s: with one saved person there is no switcher', async (_name, verb, node) => {
+    await addPerson(AARAV);
+    const tree = render(node);
+    await settle();
+    expect(chip(tree, `${verb} Aarav`)).toBeUndefined();
+    expect(tree.root.findAll((n) => n.props.accessibilityLabel === 'Person switcher')).toHaveLength(0);
+    act(() => tree.unmount());
+  });
 });

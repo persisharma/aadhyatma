@@ -2738,6 +2738,16 @@ one **active** selection — and every personalised surface reads that selection
 the Kundali result, the Jyotish landing's Rashifal card and all four of its §51c
 door tiles, the Rashifal screen, and the muhurat finder's आपके लिए Tarabala/Chandrabala strip.
 
+**Switcher coverage (10 December 2026, W18).** `PersonChips` now also opens the scroll
+content of **Gochar** (§67, `किसका गोचर / Whose Gochar`, chip label `Show Gochar for <name>`),
+**Prashna** (§72, `किसकी कुंडली से पूछें / Whose chart to ask`, `Ask the chart of <name>`) and the
+**Kundali Report** (§68, `किसकी रिपोर्ट / Whose report`, `Show the report for <name>`). As on
+Rashifal it renders only with more than one saved person, has no add chip, and a tap calls
+`selectPerson`, so the choice is the app-wide active person. With it, every personalised
+Jyotish surface can change person without going back to the landing. **Guna Milan** (§58)
+is the deliberate exception: it never follows the active person; it only offers the roster
+as a way to fill a role.
+
 **One selection, one store.** `panchang/birthProfiles.ts` is the pure model
 (validate, parse, add/update/remove/select, `activePerson`) and
 `panchang/birthProfileStore.ts` is its AsyncStorage half with one in-memory
@@ -3520,7 +3530,7 @@ because they are different concerns that happen to agree today.
 
 **Placement.** A card below Kundali and Rashifal on the ज्योतिष landing (`PanchangScreen`'s `JyotishLanding`), with the standard versioned NEW badge. Tap pushes `GunaMilan` inside the **Panchang stack** (`PanchangStackParamList` — not a duplicate root route); back and screen tracking follow the §51 Jyotish screens.
 
-**Input.** Two `BirthDetailsForm` cards keep the directional roles **वर · Groom** and **वधू · Bride** (never assuming the device owner is the groom). Each offers "मेरे विवरण यहाँ" to copy the saved Kundali's name/date/time into that role only. Name uses the §52 `TextField` `form` variant (48); date and time are entered through the shared §52a pickers — the date field-button opens `CalendarDatePicker` and, when the time is known, the inline reminder-style `ClockTimePicker` (24-hour HR/MIN stepper) sits where the field was. Name is optional display-only; date (`YYYY-MM-DD`) and 24-hour `HH:mm` are IST calculation inputs — the pickers still emit exactly those strings, so validation/parsing is untouched. The **"ज्ञात नहीं · Unknown"** time control is preserved verbatim (it stores `null`); when the time is known but not yet set, a "समय चुनें · Select time" field-button reveals the stepper and commits a 06:00 default. No birthplace is requested in v1 (only Moon longitude is needed), and the flow **never** reuses `LocationPickerModal` — it must not mutate the global Panchang location.
+**Input.** Two `BirthDetailsForm` cards keep the directional roles **वर · Groom** and **वधू · Bride** (never assuming the device owner is the groom). Each offers "मेरे विवरण यहाँ" to copy the saved Kundali's name/date/time into that role only. With **more than one saved person** (10 December 2026, W18) the pill reads **सहेजे गए व्यक्ति / Saved people** (a11y `Choose a saved person for Groom|Bride`) and opens a chooser sheet — title `वर के लिए किसके विवरण? / Whose details for the groom?` (or the bride's), the line *This only fills the form — nothing else is saved*, one 52 pt row per saved person (`personLabel`, a11y `Use <name> as Groom|Bride`) and a 44 pt Cancel — so either role can be filled from any saved person, not only the active one. The chooser is mounted only while open, copies name/date/time into that role's on-screen form exactly as the single-person pill does, and persists nothing: Guna Milan inputs remain private and are stored only through the existing opt-in remember switch. Name uses the §52 `TextField` `form` variant (48); date and time are entered through the shared §52a pickers — the date field-button opens `CalendarDatePicker` and, when the time is known, the inline reminder-style `ClockTimePicker` (24-hour HR/MIN stepper) sits where the field was. Name is optional display-only; date (`YYYY-MM-DD`) and 24-hour `HH:mm` are IST calculation inputs — the pickers still emit exactly those strings, so validation/parsing is untouched. The **"ज्ञात नहीं · Unknown"** time control is preserved verbatim (it stores `null`); when the time is known but not yet set, a "समय चुनें · Select time" field-button reveals the stepper and commits a 06:00 default. No birthplace is requested in v1 (only Moon longitude is needed), and the flow **never** reuses `LocationPickerModal` — it must not mutate the global Panchang location.
 
 **Unknown time is an interval, not noon.** "ज्ञात नहीं" never substitutes 12:00 and never persists a fabricated time. The engine enumerates every nakshatra/charana/rashi/Vashya-boundary classification the Moon can occupy across the full `00:00–23:59:59` IST civil day (Cartesian product when both times are unknown). If all possibilities agree, the exact result shows with an "all times checked" note; if any koota changes, a min–max **range** with the varying kootas shows instead — with no single dial fill and no exact-share action.
 

@@ -1716,3 +1716,7 @@ Updated [[routine]] and design §45: a routine can be created without typing a n
 ## [2026-12-10] ingest | W17 audio controls
 
 Updated [[audio]] and design §34: Now Playing has a speed chip on the saved rate, a wall-clock sleep timer, a draggable 44 pt seek bar and a minimise caret (✕ now only means stop on the mini-player); next and auto-advance stay within the Bhajan tab's deity filter.
+
+## [2026-12-10] ingest | W18 Jyotish person switching
+
+Updated [[panchang]] and design §51a/§58: the person switcher is on Gochar, Prashna and the Kundali Report, and Guna Milan can fill either role from any saved person through a chooser that persists nothing.

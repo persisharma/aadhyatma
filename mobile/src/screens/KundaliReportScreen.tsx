@@ -12,6 +12,7 @@ import GrahaReadingList from '@/components/GrahaReadingList';
 import JyotishShareCard from '@/components/JyotishShareCard';
 import JyotishShareSheet from '@/components/JyotishShareSheet';
 import JyotishStateCard from '@/components/JyotishStateCard';
+import PersonChips from '@/components/PersonChips';
 import NorthIndianChart from '@/components/NorthIndianChart';
 import { useGitaLanguage, type Lang } from '@/data/gita/language';
 import { backLabel } from '@/utils/a11yLabels';
@@ -71,7 +72,7 @@ export default function KundaliReportScreen({ navigation, route }: Props) {
   const { colors, typography, spacing, radii, elevation } = useTheme();
   const { lang } = useGitaLanguage();
   const rootNav = useNavigation<any>();
-  const { chart, profile, loadState } = useKundali();
+  const { chart, profile, loadState, people, activeId, selectPerson } = useKundali();
   const [shareVisible, setShareVisible] = useState(false);
   const now = useJyotishNow(chart);
   const city = profile ? birthCity(profile) : null;
@@ -210,6 +211,19 @@ export default function KundaliReportScreen({ navigation, route }: Props) {
           }}
           showsVerticalScrollIndicator={false}
         >
+          {/* The person switcher (§51a): with more than one saved person, whose chart
+              this is stays visible and can be changed here. */}
+          {people.length > 1 ? (
+            <PersonChips
+              people={people}
+              activeId={activeId}
+              lang={lang}
+              onSelect={(id) => { if (id !== activeId) void selectPerson(id); }}
+              labelHi="किसकी रिपोर्ट"
+              labelEn="Whose report"
+              selectAccessibilityLabel={(label) => `Show the report for ${label}`}
+            />
+          ) : null}
           {loadState === 'loading' && (
             <JyotishStateCard
               kind="loading"

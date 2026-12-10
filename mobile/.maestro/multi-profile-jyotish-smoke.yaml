@@ -319,5 +319,24 @@ appId: com.prashantsharma.vedansh
 - assertVisible: "From Aarav’s Kundali"
 - assertVisible: ".*Aquarius.*"
 
+# W18 (design.md §51a): the same switcher on Gochar. Aarav is active after the
+# Rashifal step; switching to Meera here selects her chip.
+- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "Open Gochar"
+    direction: DOWN
+    timeout: 15000
+- tapOn: "Open Gochar"
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Whose Gochar"
+    timeout: 20000
+- assertVisible: "Show Gochar for Aarav"
+- tapOn: "Show Gochar for Meera"
+- waitForAnimationToEnd
+- assertVisible: ".*Meera’s chart.*"
+
 - stopApp:
     appId: com.prashantsharma.vedansh
