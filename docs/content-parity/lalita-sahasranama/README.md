@@ -15,3 +15,11 @@ The Sanskrit comes from the historical hymn already documented in manuscripts an
 ## Reader evidence
 
 The three captures show the production Expo web bundle in Chromium at 390 × 844. The first screen shows the entry alongside Vishnu Sahasranama. The second shows page 1 in English. The third shows page 183 in Hindi. Saving the final page wrote the existing bookmark format with the new source ID and zero-based index 182. Back returned to Hymns. The automated component suite exercises both endpoints in all six reading languages at Standard and Large and checks the Library entry, saved record and Back. Physical-device rendering and gestures require a native installation.
+
+## Hymns catalog comparison
+
+![Previous shelf on the left and revised shelf on the right, both opened from Home through Library and Hymns](catalog-comparison.webp)
+
+At 390 × 844 in English, the Saraswati and Ganesh cards each measured 103 CSS pixels tall with one metadata line. The previous Lalita and Vishnu cards measured 117 and 131 pixels, with two and three lines respectively. Both now show “1,000 names” and measure 103 pixels. Meanings are available in both readers, so the listing gives only the count of names. Lalita still has 183 reader positions, and Vishnu still opens its four-part chapter list. The flower and chakra identify different deities. All four cards use the same thumbnail slot, padding, typography, badge rules, routine button and chevron.
+
+The before/after browser check covered Hindi, English, Gujarati and Kannada at 390 pixels in Standard and Large, and at 320 pixels in Standard and Large. The compact Large run also enlarged rendered text to 150% to exercise wrapping. The name counts on these two cards follow the selected Gujarati or Kannada script. The enlarged browser run exercises reflow; native operating-system font settings and screen-reader touch targets still require device verification.

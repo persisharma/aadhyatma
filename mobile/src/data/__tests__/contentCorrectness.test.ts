@@ -690,8 +690,10 @@ assert.match(ramcharitmanas?.sub || '', /^मंगलाचरण · /);
 assert.match(ramcharitmanas?.subEn || '', /^Mangalacharan · /);
 assert.doesNotMatch(ramcharitmanas?.sub || '', /अंश|Excerpt/i);
 assert.doesNotMatch(libraryById.get('vishnu-sahasranama')?.nameHi || '', /अंश/);
-assert.equal(libraryById.get('vishnu-sahasranama')?.sub, 'पूर्ण सहस्रनाम · आरम्भ और फलश्रुति सहित');
-assert.equal(libraryById.get('vishnu-sahasranama')?.subEn, 'Complete thousand-name hymn with invocation and closing verses');
+for (const id of ['lalita-sahasranama', 'vishnu-sahasranama']) {
+  assert.equal(libraryById.get(id)?.sub, '१,००० नाम');
+  assert.equal(libraryById.get(id)?.subEn, '1,000 names');
+}
 assert.equal(libraryById.get('durga-stotram')?.nameHi, 'दुर्गा स्तोत्रम्');
 assert.match(libraryById.get('durga-stotram')?.sub || '', /चयनित/);
 

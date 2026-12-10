@@ -95,3 +95,15 @@ test('opens from Pustakalay via Hymns, saves the final unit and goes back', asyn
   act(() => tree.root.findByType(ReaderHeader).props.onBack());
   expect(nav.goBack).toHaveBeenCalledTimes(1);
 });
+
+test.each(['hi', 'en', 'gu', 'kn'] as const)('both thousand-name cards show compact metadata in %s', async lang => {
+  await mount(<CategoryListScreen navigation={nav as never} route={{
+    name: 'CategoryList', key: 'hymns', params: { categoryId: 'stotram' },
+  }} />, lang);
+  const cards = tree.root.findAllByType(LibraryCard);
+  const expected = contentByLang(lang, '१,००० नाम', '1,000 names');
+  for (const sourceId of ['lalita-sahasranama', 'vishnu-sahasranama']) {
+    const card = cards.find(row => row.props.entry.id === sourceId)!;
+    expect(card.findAllByType(Text).map(text => text.props.children)).toContain(expected);
+  }
+});
