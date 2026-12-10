@@ -80,7 +80,7 @@ export default function GrahaReferenceScreen({ navigation, route }: Props) {
           {meaningByLang(
             lang,
             'नौ ग्रह और वे किसके कारक हैं — सामान्य परिचय, किसी कुंडली से स्वतंत्र। किसी ग्रह को छूकर उसका विवरण खोलें।',
-            'The nine grahas and what each one governs — a general introduction, independent of any chart. Tap a graha to open its detail.',
+            'The nine grahas and what each one governs — a general introduction, independent of any chart. Tap a graha to open its detail.', { mr: 'नऊ ग्रह आणि ते कशाचे कारक आहेत — सामान्य परिचय, कोणत्याही कुंडलीपासून स्वतंत्र. एखाद्या ग्रहावर टॅप करून त्याचा तपशील उघडा.' },
           )}
         </Text>
 

@@ -51,7 +51,9 @@ const HINDI_ONLY = [
   'सकती', 'चाहिए', 'वाला', 'वाली', 'वाले', 'अभी', 'यहाँ', 'यहां', 'वहाँ', 'सभी', 'पहले', 'फिर',
   'दिखाएँ', 'छिपाएँ', 'सहेजें', 'बनाएँ', 'पूछें',
 ];
-const HINDI_PROSE = new RegExp(`(^|[^\\u0900-\\u097f])(${HINDI_ONLY.join('|')})(?![\\u0900-\\u097f])`);
+// Letters only: the danda (U+0964/5) sits inside the Devanagari block but ends a word.
+const DEVA_LETTER = '\\u0900-\\u0963\\u0966-\\u097f';
+const HINDI_PROSE = new RegExp(`(^|[^${DEVA_LETTER}])(${HINDI_ONLY.join('|')})(?![${DEVA_LETTER}])`);
 
 /**
  * Call sites whose Marathi is produced by a sibling branch instead of the 4th argument.

@@ -332,7 +332,7 @@ export default function DaanDirectoryScreen({ navigation, route }: Props) {
               {meaningByLang(
                 lang,
                 'दान संस्था की अपनी वेबसाइट पर होगा — ऐप किसी लेन-देन का हिस्सा नहीं है।',
-                'The giving happens on the organization’s own website — the app is never part of any transaction.'
+                'The giving happens on the organization’s own website — the app is never part of any transaction.', { mr: 'दान संस्थेच्या स्वतःच्या वेबसाइटवर होईल — ॲप कोणत्याही व्यवहाराचा भाग नाही.' }
               )}
             </Text>
             <View testID="daan-directory-grid" style={styles.grid}>
@@ -347,7 +347,7 @@ export default function DaanDirectoryScreen({ navigation, route }: Props) {
           {meaningByLang(
             lang,
             'ऐप इन संस्थाओं का प्रतिनिधि नहीं है — केवल उनकी आधिकारिक वेबसाइट तक पहुँचाता है।',
-            'The app does not represent these organizations — it only points to their official website.'
+            'The app does not represent these organizations — it only points to their official website.', { mr: 'ॲप या संस्थांचे प्रतिनिधी नाही — फक्त त्यांच्या अधिकृत वेबसाइटपर्यंत पोहोचवते.' }
           )}
         </Text>
       </ScrollView>

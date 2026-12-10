@@ -142,7 +142,7 @@ export default function DaanDirectoryDetailScreen({ navigation, route }: Props) 
                 {meaningByLang(
                   lang,
                   'लौट आए? चाहें तो इसे खाते में दर्ज कर लें — न दर्ज करना भी उतना ही ठीक है।',
-                  'Back? If you wish, record it in your register — not recording is just as fine.'
+                  'Back? If you wish, record it in your register — not recording is just as fine.', { mr: 'परत आलात? हवे असल्यास हे खात्यात नोंदवा — न नोंदवणेही तितकेच योग्य आहे.' }
                 )}
               </Text>
             </View>
@@ -178,12 +178,12 @@ export default function DaanDirectoryDetailScreen({ navigation, route }: Props) 
               ? meaningByLang(
                   lang,
                   'ऐप इस लेन-देन का हिस्सा नहीं है — दान संस्था के अपने दान-पृष्ठ पर, ऐप के बाहर होगा।',
-                  'The app is not part of this transaction — the daan happens on the organization’s own donation page, outside the app.'
+                  'The app is not part of this transaction — the daan happens on the organization’s own donation page, outside the app.', { mr: 'ॲप या व्यवहाराचा भाग नाही — दान संस्थेच्या स्वतःच्या दान-पृष्ठावर, ॲपच्या बाहेर होईल.' }
                 )
               : meaningByLang(
                   lang,
                   'ऐप इस लेन-देन का हिस्सा नहीं है — दान संस्था की अपनी आधिकारिक वेबसाइट पर, ऐप के बाहर होगा।',
-                  'The app is not part of this transaction — the daan happens on the organization’s own official website, outside the app.'
+                  'The app is not part of this transaction — the daan happens on the organization’s own official website, outside the app.', { mr: 'ॲप या व्यवहाराचा भाग नाही — दान संस्थेच्या स्वतःच्या अधिकृत वेबसाइटवर, ॲपच्या बाहेर होईल.' }
                 )}
           </Text>
         </View>

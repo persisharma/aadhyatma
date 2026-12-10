@@ -180,6 +180,7 @@ function RashifalShareCard(props: RashifalProps) {
       marker: '↑',
       hi: 'जिसे स्थान दें',
       en: 'Favour',
+      mr: 'ज्याला स्थान द्यावे',
       bodyHi: props.guidance.favourHi,
       bodyEn: props.guidance.favourEn,
     },
@@ -188,6 +189,7 @@ function RashifalShareCard(props: RashifalProps) {
       marker: '—',
       hi: 'जहाँ ठहरें',
       en: 'Pause',
+      mr: 'जेथे थांबावे',
       bodyHi: props.guidance.pauseHi,
       bodyEn: props.guidance.pauseEn,
     },
@@ -196,6 +198,7 @@ function RashifalShareCard(props: RashifalProps) {
       marker: '?',
       hi: 'चिंतन प्रश्न',
       en: 'Reflect',
+      mr: 'चिंतन प्रश्न',
       bodyHi: props.guidance.reflectionHi,
       bodyEn: props.guidance.reflectionEn,
     },
@@ -310,7 +313,7 @@ function RashifalShareCard(props: RashifalProps) {
                   { color: colors.inkSoft },
                 ]}
               >
-                {contentByLang(props.lang, row.hi, row.en)}
+                {contentByLang(props.lang, row.hi, row.en, row.mr)}
               </Text>
               <Text
                 numberOfLines={3}
@@ -365,7 +368,7 @@ function RashifalShareCard(props: RashifalProps) {
           {meaningByLang(
             props.lang,
             'पारम्परिक मार्गदर्शन चिंतन के लिए है—निश्चित भविष्यवाणी नहीं।',
-            'Traditional guidance for reflection—not a certain prediction.'
+            'Traditional guidance for reflection—not a certain prediction.', { mr: 'पारंपरिक मार्गदर्शन चिंतनासाठी आहे—निश्चित भविष्यवाणी नाही.' }
           )}
         </Text>
         <Text

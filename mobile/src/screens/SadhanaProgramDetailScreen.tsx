@@ -167,7 +167,7 @@ export default function SadhanaProgramDetailScreen({ navigation, route }: Props)
           {meaningByLang(
             lang,
             'कोई दिन छूटे तो संकल्प रुकता है, टूटता नहीं — अगले दिन वहीं से आगे।',
-            'Miss a day and the sankalp pauses, it never breaks — continue the next day.'
+            'Miss a day and the sankalp pauses, it never breaks — continue the next day.', { mr: 'एखादा दिवस चुकला तर संकल्प थांबतो, मोडत नाही — दुसऱ्या दिवशी तिथूनच पुढे.' }
           )}
         </Text>
       </ScrollView>

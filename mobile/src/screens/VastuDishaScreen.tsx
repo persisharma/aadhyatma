@@ -349,7 +349,7 @@ export default function VastuDishaScreen({ navigation }: { navigation: Navigatio
           {meaningByLang(
             lang,
             'जो बदला नहीं जा सकता, उसके लिए परंपरा में ही व्यावहारिक रूप बताए गए हैं।',
-            'Where something cannot change, tradition itself states the practical form.'
+            'Where something cannot change, tradition itself states the practical form.', { mr: 'जे बदलता येत नाही, त्यासाठी परंपरेनेच व्यावहारिक रूप सांगितले आहे.' }
           )}
         </Text>
       </ScrollView>

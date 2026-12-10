@@ -10,6 +10,7 @@ import { panchangDateLabel as fmtDate, panchangElementLine as elementLine } from
 import { computeShubhYogas } from '@/panchang/shubhYoga';
 import type { PanchangData } from '@/panchang/types';
 import type { ChoghadiyaPeriod, KaalWindow, MuhuratDay } from '@/panchang/muhurat';
+import { VARA_NAMES_MR } from '@/utils/dateNamesMr';
 
 /**
  * The reverent, gold-॥-framed "आज का पंचांग" card body (design.md §5). Shared by
@@ -109,7 +110,7 @@ export default function MuhuratCardBody({
           : contentByLang(lang, 'इस दिन का पंचांग', "This Day's Panchang", 'या दिवसाचे पंचांग')}
       </Text>
       <Text style={[styles.dateline, { color: colors.inkMuted, fontFamily: lang === 'en' ? typography.cardLatin.fontFamily : bodyFont }]}>
-        {contentByLang(lang, p.vara.nameHi, p.vara.nameEn)}, {fmtDate(p.date, lang)} · {contentByLang(lang, `संवत ${p.vikramSamvat}`, `Samvat ${p.vikramSamvat}`)}
+        {contentByLang(lang, p.vara.nameHi, p.vara.nameEn, VARA_NAMES_MR[p.vara.index])}, {fmtDate(p.date, lang)} · {contentByLang(lang, `संवत ${p.vikramSamvat}`, `Samvat ${p.vikramSamvat}`)}
       </Text>
 
       <View style={[styles.frame, { borderColor: colors.gold, borderRadius: radii.lg, backgroundColor: colors.parchmentSoft }]}>

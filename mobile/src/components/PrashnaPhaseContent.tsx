@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { Lang } from '@/data/gita/language';
 import type { PrashnaPhase } from '@/panchang/prashnaPhase';
-import { formatIstDateEn, formatIstDateHi } from '@/panchang/reportFormat';
+import { formatIstDateEn, formatIstDateHi, formatIstDateMr } from '@/panchang/reportFormat';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
 import { contentByLang } from '@/utils/localize';
@@ -17,7 +17,7 @@ export default function PrashnaPhaseContent({ phase, lang, children }: { phase: 
   const heading = { fontFamily: scriptTitleFont(lang, lang === 'en' ? fontFamilies.latinSemiBold : typography.readerTitle.fontFamily), fontSize: lang === 'en' ? 22 : 18, lineHeight: 29, color: colors.ink };
   const label = (hi: string, en: string, mr?: string) => <Text style={[pillTextStyle(lang, typography.sectionLabel), { fontSize: lang === 'en' ? 10 : 12, lineHeight: 20, color: colors.saffronDeep }]}>{contentByLang(lang, hi, en, mr)}</Text>;
   const card = [styles.card, { borderRadius: radii.lg, borderColor: colors.divider, backgroundColor: colors.parchmentSoft }];
-  const date = (iso: string) => contentByLang(lang, formatIstDateHi(new Date(iso)), formatIstDateEn(new Date(iso)));
+  const date = (iso: string) => contentByLang(lang, formatIstDateHi(new Date(iso)), formatIstDateEn(new Date(iso)), formatIstDateMr(new Date(iso)));
   // Same-lord maha/antar has one explanation; both named periods remain in the hero.
   const visible = phase.signals.filter(s => s.layer !== 'gochar' || s.houses.length).filter((s, i, all) => !all.slice(0, i).some(other => other.layer === s.layer && other.graha === s.graha && other.meaning.en === s.meaning.en));
   return <>

@@ -39,6 +39,7 @@ import type { Lang } from '@/data/gita/language';
 import type { PanchangStackParamList } from '@/navigation/types';
 import { buildGharVastuDoorTarget } from '@/navigation/entryRoutes';
 import { useHomeRoster } from '@/vastu/homeRecordStore';
+import { MONTHS_MR, VARA_NAMES_MR } from '@/utils/dateNamesMr';
 
 type Props = NativeStackScreenProps<PanchangStackParamList, 'MuhuratResults'>;
 
@@ -48,7 +49,8 @@ const MONTHS_HI = ['जनवरी','फ़रवरी','मार्च','अ
 function weekdayName(dateMs: number, lang: Lang): string {
   const wd = new Date(dateMs).getDay();
   if (lang === 'en') return VARA_NAMES_EN[wd];
-  if (lang === 'hi' || lang === 'mr') return VARA_NAMES_HI[wd];
+  if (lang === 'mr') return VARA_NAMES_MR[wd];
+  if (lang === 'hi') return VARA_NAMES_HI[wd];
   return transliterateDevanagari(VARA_NAMES_HI[wd], lang);
 }
 
@@ -224,7 +226,7 @@ export default function MuhuratResultsScreen({ navigation, route }: Props) {
         }
       >
         <Text style={{ fontFamily: titleFont, fontSize: 16, color: colors.ink, lineHeight: 24 }}>
-          {contentByLang(lang, MONTHS_HI[d.getMonth()], MONTHS_EN[d.getMonth()])} · {weekdayName(v.dateMs, lang)}
+          {contentByLang(lang, MONTHS_HI[d.getMonth()], MONTHS_EN[d.getMonth()], MONTHS_MR[d.getMonth()])} · {weekdayName(v.dateMs, lang)}
         </Text>
         <Text style={{ fontFamily: titleFont, fontSize: 12, color: tier === 'shreshtha' ? colors.saffronDeep : colors.inkMuted, lineHeight: 19, marginTop: 1 }}>
           {contentByLang(lang, TIER_LABELS[tier].hi, TIER_LABELS[tier].en)}
@@ -376,7 +378,7 @@ export default function MuhuratResultsScreen({ navigation, route }: Props) {
                 accessibilityLabel="Open Vastu Disha for the new home"
               >
                 <CardTitles
-                  {...orderTitlesByLanguage(lang, 'नए घर की वास्तु दिशा', 'Vastu directions for the new home', CARD_TITLE_SIZES)}
+                  {...orderTitlesByLanguage(lang, lang === 'mr' ? 'नव्या घराची वास्तु दिशा' : 'नए घर की वास्तु दिशा', 'Vastu directions for the new home', CARD_TITLE_SIZES)}
                   meta={contentByLang(lang, 'मंदिर · रसोई · मुख्य द्वार — दिशा चक्र के साथ', 'Mandir · kitchen · main door — with the disha chakra', 'देवघर · स्वयंपाकघर · मुख्य द्वार — दिशा चक्रासह')}
                 />
               </ListCard>
@@ -399,7 +401,7 @@ export default function MuhuratResultsScreen({ navigation, route }: Props) {
                   accessibilityLabel="Measure the new home on the vastu mandala"
                 >
                   <CardTitles
-                    {...orderTitlesByLanguage(lang, 'नया घर मापें', 'Measure the new home', CARD_TITLE_SIZES)}
+                    {...orderTitlesByLanguage(lang, lang === 'mr' ? 'नवे घर मोजा' : 'नया घर मापें', 'Measure the new home', CARD_TITLE_SIZES)}
                     meta={contentByLang(
                       lang,
                       'कक्ष मंडल पर रखें — विधान के साथ पढ़ें',

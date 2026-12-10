@@ -140,9 +140,9 @@ export default function KulParamparaEditScreen({ navigation }: Props) {
     }
   };
 
-  const sectionHead = (labelHi: string, labelEn: string) => (
+  const sectionHead = (labelHi: string, labelEn: string, labelMr?: string) => (
     <Text style={[styles.sectionHead, { color: colors.inkMuted }]} maxFontSizeMultiplier={CHROME_FONT_CAP}>
-      {contentByLang(lang, labelHi, labelEn)}
+      {contentByLang(lang, labelHi, labelEn, labelMr)}
     </Text>
   );
 
@@ -307,7 +307,7 @@ export default function KulParamparaEditScreen({ navigation }: Props) {
             style={inputStyle}
           />
 
-          {sectionHead('कुल मन्दिर', 'FAMILY TEMPLE')}
+          {sectionHead('कुल मन्दिर', 'FAMILY TEMPLE', 'कुल मंदिर')}
           {selectedTemple ? (
             selectedChip(
               contentByLang(lang, `${selectedTemple.nameHi} · ${selectedTemple.cityHi}`, `${selectedTemple.nameEn} · ${selectedTemple.cityEn}`),
@@ -399,7 +399,7 @@ export default function KulParamparaEditScreen({ navigation }: Props) {
             </>
           )}
 
-          {sectionHead('परिवार की बात', 'IN THE FAMILY’S WORDS')}
+          {sectionHead('परिवार की बात', 'IN THE FAMILY’S WORDS', 'कुटुंबाच्या शब्दांत')}
           <TextInput
             value={notes}
             onChangeText={setNotes}

@@ -126,7 +126,7 @@ export default function GharVastuRosterScreen({ navigation }: { navigation: Navi
                   color: cls === 'forbidden' ? colors.avoidDeep : cls === 'in-keeping' ? colors.saffronDeep : colors.inkSoft,
                 }}
               >
-                {contentByLang(lang, FINDING_CLASS_LABELS[cls].hi, FINDING_CLASS_LABELS[cls].en)}
+                {contentByLang(lang, FINDING_CLASS_LABELS[cls].hi, FINDING_CLASS_LABELS[cls].en, FINDING_CLASS_LABELS[cls].mr)}
                 {` ${model.counts[cls]}`}
               </Text>
             </View>
@@ -205,7 +205,7 @@ export default function GharVastuRosterScreen({ navigation }: { navigation: Navi
             {meaningByLang(
               lang,
               'देखे जा रहे 2–3 घर चुनें — पाठ साथ-साथ दिखेगा।',
-              'Pick 2–3 homes you are viewing — the readings sit side by side.'
+              'Pick 2–3 homes you are viewing — the readings sit side by side.', { mr: 'तुम्ही पाहत असलेली 2–3 घरे निवडा — पाठ शेजारी-शेजारी दिसतील.' }
             )}
           </Text>
         ) : null}
@@ -216,7 +216,7 @@ export default function GharVastuRosterScreen({ navigation }: { navigation: Navi
               {meaningByLang(
                 lang,
                 'अभी कोई घर दर्ज नहीं। जहाँ रहते हैं, या जो फ़्लैट देख रहे हैं — कक्ष मंडल पर रखिए, फिर विधान के साथ पढ़िए।',
-                'Nothing saved yet. The home you live in, or a flat you are viewing — place its rooms on the mandala, then read them with the convention.'
+                'Nothing saved yet. The home you live in, or a flat you are viewing — place its rooms on the mandala, then read them with the convention.', { mr: 'अजून कोणतेही घर नोंदवलेले नाही. तुम्ही राहता ते घर, किंवा पाहत असलेला फ्लॅट — त्याच्या खोल्या मंडलावर ठेवा, मग विधानासह वाचा.' }
               )}
             </Text>
           </View>

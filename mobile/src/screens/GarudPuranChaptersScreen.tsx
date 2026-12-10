@@ -19,9 +19,9 @@ import type { RootStackParamList } from '@/navigation/types';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'GarudPuranChapters'>;
 const groups = [
-  { kind: 'teaching', hi: 'जीवन की सीख', en: 'Teachings for life' },
-  { kind: 'story', hi: 'कथाएँ और उनका अर्थ', en: 'Stories and their meaning' },
-  { kind: 'tradition', hi: 'परम्पराओं को समझें', en: 'Understanding traditions' },
+  { kind: 'teaching', hi: 'जीवन की सीख', en: 'Teachings for life', mr: 'जीवनाची शिकवण' },
+  { kind: 'story', hi: 'कथाएँ और उनका अर्थ', en: 'Stories and their meaning', mr: 'कथा आणि त्यांचा अर्थ' },
+  { kind: 'tradition', hi: 'परम्पराओं को समझें', en: 'Understanding traditions', mr: 'परंपरा समजून घ्या' },
 ];
 
 export default function GarudPuranChaptersScreen({ navigation }: Props) {
@@ -53,7 +53,7 @@ export default function GarudPuranChaptersScreen({ navigation }: Props) {
         </ListingScope>
         {groups.map(group => (
           <View key={group.kind} style={{ gap: spacing.md }}>
-            <ListingSectionHeader>{contentByLang(lang, group.hi, group.en)}</ListingSectionHeader>
+            <ListingSectionHeader>{contentByLang(lang, group.hi, group.en, group.mr)}</ListingSectionHeader>
             {garudPuranChaptersManifest.filter(row => row.kind === group.kind).map(reading => {
               const saved = getChapterProgress('garud-puran', reading.chapter);
               const artId = reading.artId as GarudPuranArtId;

@@ -53,6 +53,7 @@ export default function RoutineTodayScreen({ navigation }: Props) {
     <RoutineShell
       titleHi="आज की साधना"
       titleEn="Today's Practice"
+      titleMr="आजची साधना"
       onBack={() => navigation.goBack()}
       right={right}
     >
@@ -87,7 +88,7 @@ export default function RoutineTodayScreen({ navigation }: Props) {
                 marginTop: 12,
               }}
             >
-              {meaningByLang(lang, 'आज के लिए कोई पाठ निर्धारित नहीं', 'Nothing scheduled for today')}
+              {meaningByLang(lang, 'आज के लिए कोई पाठ निर्धारित नहीं', 'Nothing scheduled for today', { mr: 'आजसाठी कोणताही पाठ ठरलेला नाही' })}
             </Text>
             <RoutineButton
               label={contentByLang(lang, 'साधना जोड़ें', 'Add a routine', 'साधना जोडा')}

@@ -184,7 +184,7 @@ export default function GharVastuScreen({ navigation, route }: { navigation: Nav
                     color: forbidden ? colors.avoidDeep : cls === 'in-keeping' ? colors.saffronDeep : colors.inkSoft,
                   }}
                 >
-                  {contentByLang(lang, FINDING_CLASS_LABELS[cls].hi, FINDING_CLASS_LABELS[cls].en)}
+                  {contentByLang(lang, FINDING_CLASS_LABELS[cls].hi, FINDING_CLASS_LABELS[cls].en, FINDING_CLASS_LABELS[cls].mr)}
                   <Text style={{ fontFamily: typography.meaning.fontFamily }}>{` ${model.counts[cls]}`}</Text>
                 </Text>
               </View>
@@ -201,7 +201,7 @@ export default function GharVastuScreen({ navigation, route }: { navigation: Nav
                 group.cls === 'forbidden' ? { color: colors.avoidDeep } : null,
               ]}
             >
-              {contentByLang(lang, FINDING_CLASS_LABELS[group.cls].hi, FINDING_CLASS_LABELS[group.cls].en)}
+              {contentByLang(lang, FINDING_CLASS_LABELS[group.cls].hi, FINDING_CLASS_LABELS[group.cls].en, FINDING_CLASS_LABELS[group.cls].mr)}
             </Text>
             {group.findings.map((finding) => (
               <FindingRow key={`${finding.roomId}-${finding.ordinal}`} finding={finding} cls={group.cls} />
@@ -213,7 +213,7 @@ export default function GharVastuScreen({ navigation, route }: { navigation: Nav
           {meaningByLang(
             lang,
             'यह शास्त्रीय परंपरा का, भार सहित, पाठ है — घर का नहीं, स्थान का विधान। जो बदला नहीं जा सकता, उसका व्यावहारिक रूप परंपरा ने ही बताया है।',
-            'This is a reading of the classical convention, with its weight — a statement about placement, never a verdict on the home. Where something cannot change, tradition itself states the practical form.'
+            'This is a reading of the classical convention, with its weight — a statement about placement, never a verdict on the home. Where something cannot change, tradition itself states the practical form.', { mr: 'हा शास्त्रीय परंपरेचा, भारासह, पाठ आहे — घराचे नव्हे, स्थानाचे विधान. जे बदलता येत नाही, त्याचे व्यावहारिक रूप परंपरेनेच सांगितले आहे.' }
           )}
         </Text>
 
@@ -298,7 +298,7 @@ function FindingRow({ finding, cls }: { finding: HomeFinding; cls: FindingClass 
             color: cls === 'forbidden' ? colors.avoidDeep : colors.saffronDeep,
           }}
         >
-          {contentByLang(lang, FINDING_CLASS_LABELS[cls].hi, FINDING_CLASS_LABELS[cls].en)}
+          {contentByLang(lang, FINDING_CLASS_LABELS[cls].hi, FINDING_CLASS_LABELS[cls].en, FINDING_CLASS_LABELS[cls].mr)}
         </Text>
       </View>
       <Text style={{ fontFamily: bodyFont, fontSize: 12, lineHeight: 18, color: colors.inkSoft, marginTop: 3 }}>

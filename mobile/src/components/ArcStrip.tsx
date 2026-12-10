@@ -25,6 +25,7 @@ import { VARA_NAMES_EN, VARA_NAMES_HI } from '@/panchang/names';
 import type { CalendarSystem, ObservanceRule, PanchangLocation } from '@/panchang/types';
 import { contentByLang, meaningByLang } from '@/utils/localize';
 import { pillTextStyle, scriptBodyFont, scriptTitleFont } from '@/utils/langType';
+import { VARA_NAMES_MR } from '@/utils/dateNamesMr';
 
 /**
  * पर्व-अर्क strip (PRD-28, design.md §65.2) — where today sits in a multi-day
@@ -52,7 +53,7 @@ function durationLabel(d: ArcDurationDays, lang: Lang): string {
 }
 
 function weekdayDate(date: Date, lang: Lang): string {
-  const vara = contentByLang(lang, VARA_NAMES_HI[date.getDay()], VARA_NAMES_EN[date.getDay()]);
+  const vara = contentByLang(lang, VARA_NAMES_HI[date.getDay()], VARA_NAMES_EN[date.getDay()], VARA_NAMES_MR[date.getDay()]);
   return `${vara} · ${formatShortDate(date, lang)}`;
 }
 

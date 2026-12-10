@@ -25,6 +25,12 @@ import { panchangTabTarget } from '@/navigation/entryRoutes';
 import type { MoreStackParamList, TabParamList } from '@/navigation/types';
 import { runWhenIdle } from '@/utils/runWhenIdle';
 
+/** Marathi for the field labels whose Hindi is not also Marathi. */
+const KUL_LABEL_MR: Readonly<Record<string, string>> = {
+  'कुल मन्दिर': 'कुल मंदिर',
+  'परिवार की बात': 'कुटुंबाच्या शब्दांत',
+};
+
 type Props = NativeStackScreenProps<MoreStackParamList, 'KulParampara'>;
 
 /**
@@ -76,11 +82,11 @@ export default function KulParamparaScreen({ navigation }: Props) {
       : contentByLang(lang, 'कुलदेवता', 'Kuldevta')
     : '';
 
-  const field = (labelHi: string, labelEn: string, children: React.ReactNode, onPress?: () => void, a11y?: string) => {
+  const field = (labelHi: string, labelEn: string, children: React.ReactNode, onPress?: () => void, a11y?: string, labelMr?: string) => {
     const inner = (
       <>
         <Text style={[styles.fieldLabel, { color: colors.inkMuted }]}>
-          {contentByLang(lang, labelHi, labelEn)}
+          {contentByLang(lang, labelHi, labelEn, labelMr ?? KUL_LABEL_MR[labelHi])}
         </Text>
         {children}
       </>

@@ -83,7 +83,7 @@ export default function TodayVidhanScreen({ navigation }: Props) {
             sections.map((s) => (
               <View key={s.key} style={{ marginTop: spacing.lg }}>
                 <Text style={[eyebrowTextStyle(lang, 11, 1.1), { color: colors.inkMuted, marginBottom: spacing.sm }]}>
-                  {contentByLang(lang, s.heading.hi, s.heading.en)}
+                  {contentByLang(lang, s.heading.hi, s.heading.en, s.heading.mr)}
                 </Text>
                 <AskAnswerCard answer={s.answer} lang={lang} onAction={onAction} compact />
               </View>

@@ -29,6 +29,7 @@ import { getNextOccurrence, getRuleById } from '@/panchang/vratCatalog';
 import { fold } from '../fold';
 import { observanceIdsFor } from '../lexicon';
 import type { AskAction, AskContext, AskIntent, AskLine, LexEntry, Localized, ResolvedSlots } from '../types';
+import { VARA_NAMES_MR } from '@/utils/dateNamesMr';
 
 /* ------------------------------------------------------------------ */
 /*  helpers                                                            */
@@ -136,7 +137,7 @@ const panchangDay: AskIntent = {
     return {
       intentId: this.id,
       family: 'panchang',
-      tag: L(`${rel.hi} · ${p.vara.nameHi}`, `${rel.en} · ${p.vara.nameEn}`, rel.mr ? `${rel.mr} · ${p.vara.nameHi}` : undefined),
+      tag: L(`${rel.hi} · ${p.vara.nameHi}`, `${rel.en} · ${p.vara.nameEn}`, rel.mr ? `${rel.mr} · ${VARA_NAMES_MR[p.vara.index]}` : undefined),
       headline: L(`${PAKSHA_NAMES_HI[p.tithi.paksha]} ${p.tithi.nameHi}`, `${PAKSHA_NAMES_EN[p.tithi.paksha]} ${p.tithi.nameEn}`),
       sub: dateLabel(date, ctx),
       lines,
@@ -200,7 +201,7 @@ const muhuratNow: AskIntent = {
     return {
       intentId: this.id,
       family: 'muhurat',
-      tag: L(`${rel.hi} · ${p.vara.nameHi}`, `${rel.en} · ${p.vara.nameEn}`, rel.mr ? `${rel.mr} · ${p.vara.nameHi}` : undefined),
+      tag: L(`${rel.hi} · ${p.vara.nameHi}`, `${rel.en} · ${p.vara.nameEn}`, rel.mr ? `${rel.mr} · ${VARA_NAMES_MR[p.vara.index]}` : undefined),
       headline: L(`राहु काल ${formatRange(md.rahu.start, md.rahu.end)}`, `Rahu Kaal ${formatRange(md.rahu.start, md.rahu.end)}`),
       sub: dateLabel(date, ctx),
       lines,
@@ -209,7 +210,7 @@ const muhuratNow: AskIntent = {
         'Choghadiya · Rahu Kaal · Abhijit — pure, DrikPanchang wheel',
       ],
       basis: [
-        L(`सूर्योदय ${formatClock(p.sunrise)} · सूर्यास्त ${formatClock(p.sunset)} · ${p.vara.nameHi}`, `Sunrise ${formatClock(p.sunrise)} · sunset ${formatClock(p.sunset)} · ${p.vara.nameEn}`),
+        L(`सूर्योदय ${formatClock(p.sunrise)} · सूर्यास्त ${formatClock(p.sunset)} · ${p.vara.nameHi}`, `Sunrise ${formatClock(p.sunrise)} · sunset ${formatClock(p.sunset)} · ${p.vara.nameEn}`, `सूर्योदय ${formatClock(p.sunrise)} · सूर्यास्त ${formatClock(p.sunset)} · ${VARA_NAMES_MR[p.vara.index]}`),
         L('दिन को आठ भागों में बाँटकर वार के क्रम से चौघड़िया, राहु काल और अभिजित निकाले गए', 'Day split into eight parts; choghadiya, Rahu Kaal and Abhijit follow the weekday order', 'दिवसाचे आठ भाग करून वाराच्या क्रमानुसार चौघडिया, राहु काल आणि अभिजित काढले'),
       ],
       actions: [{ label: L('आज का मुहूर्त', 'Daily Muhurat', 'आजचा मुहूर्त'), target: { tab: 'panchang', screen: 'MuhuratDetail', params: { dateMs: date.getTime() } } }],

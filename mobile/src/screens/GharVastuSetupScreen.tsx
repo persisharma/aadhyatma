@@ -509,7 +509,7 @@ export default function GharVastuSetupScreen({ navigation, route }: { navigation
                 {meaningByLang(
                   lang,
                   'घर किस दिशा की ओर देखता है? ब्रोशर में लिखा होता है; द्वार के भीतर खड़े होकर बाहर देखने की दिशा भी यही है।',
-                  'Which way does the home face? Brochures state it; standing inside the main door looking out is the same direction.'
+                  'Which way does the home face? Brochures state it; standing inside the main door looking out is the same direction.', { mr: 'घराचे तोंड कोणत्या दिशेला आहे? ब्रोशरमध्ये लिहिलेले असते; मुख्य दाराच्या आत उभे राहून बाहेर पाहण्याची दिशाही हीच.' }
                 )}
               </Text>
               {/* Live capture (§A5): stand in the door, face out, hold, save.
@@ -649,7 +649,7 @@ export default function GharVastuSetupScreen({ navigation, route }: { navigation
                 {meaningByLang(
                   lang,
                   'उत्तर ऊपर है — ब्रोशर की तरह। कक्ष का चिप उठाकर उस खाने में छोड़ें जहाँ वह अधिकतर है; खाने के भीतर जहाँ छोड़ेंगे, वहीं टिकेगा। बीच का खाना ब्रह्मस्थान है।',
-                  'North is up, like a brochure. Drag a room chip into the cell the room mostly sits in — it rests where you drop it. The middle cell is the ब्रह्मस्थान.'
+                  'North is up, like a brochure. Drag a room chip into the cell the room mostly sits in — it rests where you drop it. The middle cell is the ब्रह्मस्थान.', { mr: 'उत्तर वर आहे — ब्रोशरप्रमाणे. खोलीची चिप उचलून ती ज्या चौकटीत जास्त येते तिथे सोडा; चौकटीत जिथे सोडाल तिथेच ती राहील. मधली चौकट ब्रह्मस्थान आहे.' }
                 )}
               </Text>
               <View ref={gridRef} collapsable={false} style={{ marginTop: spacing.md }}>
@@ -729,7 +729,7 @@ export default function GharVastuSetupScreen({ navigation, route }: { navigation
                 {meaningByLang(
                   lang,
                   'रखा चिप दूसरे खाने में खींचा जा सकता है; सूची में वापस खींचने से हट जाता है। खाने के भीतर की जगह केवल आपका रेखाचित्र है — पाठ नौ क्षेत्रों से ही आता है। हर छोड़ के बाद रिकॉर्ड सुरक्षित।',
-                  'Drag a placed chip to another cell to move it, or back to this list to clear it. Where it sits inside a cell is only your sketch — the reading comes from the nine zones alone. The record saves after every drop.'
+                  'Drag a placed chip to another cell to move it, or back to this list to clear it. Where it sits inside a cell is only your sketch — the reading comes from the nine zones alone. The record saves after every drop.', { mr: 'ठेवलेली चिप दुसऱ्या चौकटीत ओढता येते; यादीत परत ओढल्यास ती काढली जाते. चौकटीतील जागा हे फक्त तुमचे रेखाचित्र आहे — पाठ नऊ क्षेत्रांवरूनच येतो. प्रत्येक वेळी सोडल्यानंतर नोंद जतन होते.' }
                 )}
               </Text>
 

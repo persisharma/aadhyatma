@@ -72,6 +72,11 @@ art maps mr → the Devanagari plate. `utils/__tests__/contentByLangMr.test.ts` 
 non-test source file and fails a 3-argument `contentByLang` whose Hindi argument contains a
 Hindi-only word. Style: तुम्ही forms, `.` not `।`, long final vowels (तिथी/राशी/विधी), anusvara
 (चंद्र/अंतर्दशा), ॲ/ऑ loans (ॲप, टॅब, कॅलेंडर).
+Gotchas met while fixing it: (1) reminder formatters branch on `isDevanagariLang` *before* `contentByLang`, so
+Marathi needs its own `lang === 'mr'` branch there or it silently gets the Hindi sentence; (2) a renderer must
+forward the field — `AskAnswerCard.loc` ignored `Localized.mr` until it passed `l.mr`; (3) the danda `।` is inside
+the Devanagari block, so a `[^\u0900-\u097f]` word boundary misses a word that ends a sentence — use the
+letters-only class `\u0900-\u0963\u0966-\u097f`.
 **Still Hindi for mr** (content, not chrome — needs a Marathi edition and, for scripture, the native
 meaning gate): `meaningHi`/commentary, composed report prose and catalogues in `src/panchang`
 (~3.9k Hindi-prose literals) and `src/data` (~2.1k), kids stories, comic, Suvichar.

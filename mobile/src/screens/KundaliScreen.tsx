@@ -424,6 +424,7 @@ export default function KundaliScreen({ navigation, route }: Props) {
               addAccessibilityLabel="Add another person"
               fullMessageHi={`${MAX_PEOPLE} लोग तक सहेजे जा सकते हैं। नया जोड़ने के लिए किसी को हटाएँ।`}
               fullMessageEn={`Up to ${MAX_PEOPLE} people can be saved. Remove someone to add another.`}
+              fullMessageMr={`${MAX_PEOPLE} व्यक्तींपर्यंत जतन करता येतात. नवीन जोडण्यासाठी एखादी व्यक्ती काढा.`}
             />
             {loadState === 'error' && !editing ? (
               <JyotishStateCard

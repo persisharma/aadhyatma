@@ -17,6 +17,7 @@ import { VARA_NAMES_EN, VARA_NAMES_HI } from '@/panchang/names';
 import { transliterateDevanagari } from '@/utils/transliterate';
 import type { OccasionId, MuhuratWindow } from '@/panchang/eventMuhurat';
 import type { Lang } from '@/data/gita/language';
+import { VARA_NAMES_MR } from '@/utils/dateNamesMr';
 
 /**
  * The follow affordance for one graded day (PRD-16 §6.7, design.md §60).
@@ -45,7 +46,7 @@ function shortWeekday(d: Date, lang: Lang): string {
   const hi = VARA_NAMES_HI[d.getDay()];
   if (lang === 'en') return VARA_NAMES_EN[d.getDay()].slice(0, 3);
   if (isRescriptLang(lang)) return transliterateDevanagari(hi, lang);
-  return hi;
+  return lang === 'mr' ? VARA_NAMES_MR[d.getDay()] : hi;
 }
 
 export default function MuhuratFollowControl({

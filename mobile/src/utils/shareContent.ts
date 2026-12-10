@@ -26,7 +26,7 @@ import type {
   ShareableVerse,
 } from '@/utils/shareVerse';
 
-const para = (hi: string, en: string): ShareableProseBlock => ({ kind: 'para', hi, en });
+const para = (hi: string, en: string, mr?: string): ShareableProseBlock => ({ kind: 'para', hi, en, mr });
 const heading = (hi: string, en: string, mr?: string): ShareableProseBlock => ({ kind: 'heading', hi, en, mr });
 
 /** Split a single prose field on blank lines/newlines into paragraphs, pairing hi with en. */
@@ -297,18 +297,22 @@ export function observanceShareable(params: {
 /** An Ask Vedansh answer: headline, sub-line, each label/value line, and its note. */
 export function askAnswerShareable(answer: {
   intentId: string;
-  tag: { hi: string; en: string };
-  headline: { hi: string; en: string };
-  sub?: { hi: string; en: string };
-  lines: readonly { label: { hi: string; en: string }; value: { hi: string; en: string } }[];
-  note?: { hi: string; en: string };
+  tag: { hi: string; en: string; mr?: string };
+  headline: { hi: string; en: string; mr?: string };
+  sub?: { hi: string; en: string; mr?: string };
+  lines: readonly { label: { hi: string; en: string; mr?: string }; value: { hi: string; en: string; mr?: string } }[];
+  note?: { hi: string; en: string; mr?: string };
 }): ShareableProse {
   const blocks: ShareableProseBlock[] = [];
-  if (answer.sub) blocks.push(para(answer.sub.hi, answer.sub.en));
+  if (answer.sub) blocks.push(para(answer.sub.hi, answer.sub.en, answer.sub.mr));
   for (const line of answer.lines) {
-    blocks.push(para(`${line.label.hi} — ${line.value.hi}`, `${line.label.en} — ${line.value.en}`));
+    blocks.push(para(
+      `${line.label.hi} — ${line.value.hi}`,
+      `${line.label.en} — ${line.value.en}`,
+      line.label.mr || line.value.mr ? `${line.label.mr ?? line.label.hi} — ${line.value.mr ?? line.value.hi}` : undefined,
+    ));
   }
-  if (answer.note) blocks.push(para(answer.note.hi, answer.note.en));
+  if (answer.note) blocks.push(para(answer.note.hi, answer.note.en, answer.note.mr));
   return {
     kind: 'prose',
     sourceId: `ask-${answer.intentId}`,
@@ -327,7 +331,7 @@ export function askAnswerShareable(answer: {
         headerEn: answer.tag.en,
         titleHi: answer.headline.hi,
         titleEn: answer.headline.en,
-        blocks: blocks.length ? blocks : [para(answer.headline.hi, answer.headline.en)],
+        blocks: blocks.length ? blocks : [para(answer.headline.hi, answer.headline.en, answer.headline.mr)],
       },
     ],
   };

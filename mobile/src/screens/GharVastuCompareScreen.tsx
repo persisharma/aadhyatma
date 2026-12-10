@@ -128,7 +128,7 @@ export default function GharVastuCompareScreen({ navigation, route }: { navigati
                       ]}
                     >
                       <Text style={{ fontFamily: titleFont, fontSize: 10, lineHeight: 15, color: clsTextColor(cls) }}>
-                        {contentByLang(lang, FINDING_CLASS_LABELS[cls].hi, FINDING_CLASS_LABELS[cls].en)}
+                        {contentByLang(lang, FINDING_CLASS_LABELS[cls].hi, FINDING_CLASS_LABELS[cls].en, FINDING_CLASS_LABELS[cls].mr)}
                         {` ${models[index]!.counts[cls]}`}
                       </Text>
                     </View>
@@ -149,7 +149,7 @@ export default function GharVastuCompareScreen({ navigation, route }: { navigati
             return (
               <View key={home.id} style={styles.col}>
                 <Text style={{ fontFamily: bodyFont, fontSize: 11.5, lineHeight: 17, color: door ? clsTextColor(door.cls) : colors.inkMuted }}>
-                  {door ? `${zoneText(door.zone)} · ${contentByLang(lang, FINDING_CLASS_LABELS[door.cls].hi, FINDING_CLASS_LABELS[door.cls].en)}` : '—'}
+                  {door ? `${zoneText(door.zone)} · ${contentByLang(lang, FINDING_CLASS_LABELS[door.cls].hi, FINDING_CLASS_LABELS[door.cls].en, FINDING_CLASS_LABELS[door.cls].mr)}` : '—'}
                 </Text>
               </View>
             );
@@ -172,7 +172,7 @@ export default function GharVastuCompareScreen({ navigation, route }: { navigati
                       <Text style={{ fontFamily: bodyFont, fontSize: 11.5, lineHeight: 17, color: clsTextColor(finding.cls) }}>
                         {zoneText(finding.zone)}
                         {' · '}
-                        {contentByLang(lang, FINDING_CLASS_LABELS[finding.cls].hi, FINDING_CLASS_LABELS[finding.cls].en)}
+                        {contentByLang(lang, FINDING_CLASS_LABELS[finding.cls].hi, FINDING_CLASS_LABELS[finding.cls].en, FINDING_CLASS_LABELS[finding.cls].mr)}
                       </Text>
                     ) : (
                       <Text style={{ fontFamily: bodyFont, fontSize: 11.5, lineHeight: 17, color: colors.inkMuted }}>
@@ -192,7 +192,7 @@ export default function GharVastuCompareScreen({ navigation, route }: { navigati
           {meaningByLang(
             lang,
             'यहाँ केवल विधान का पाठ है — हर घर पर वही मापदंड लगाया गया है।',
-            'This is only a reading of the convention — the same measure is applied to every home.'
+            'This is only a reading of the convention — the same measure is applied to every home.', { mr: 'येथे फक्त विधानाचा पाठ आहे — प्रत्येक घराला तोच निकष लावला आहे.' }
           )}
         </Text>
       </ScrollView>

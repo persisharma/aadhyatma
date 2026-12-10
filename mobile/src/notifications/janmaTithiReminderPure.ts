@@ -83,6 +83,12 @@ export function formatJanmaTithiReminderContent(
       body: `Tomorrow is ${item.displayNameEn}’s janma tithi · ${item.tithiEn}`,
     };
   }
+  if (lang === 'mr') {
+    return {
+      title: 'जन्मतिथी',
+      body: `उद्या ${item.displayNameHi} यांची जन्मतिथी आहे · ${item.tithiHi}`,
+    };
+  }
   return {
     title: 'जन्म तिथि',
     body: `कल ${item.displayNameHi} की जन्म तिथि है · ${item.tithiHi}`,

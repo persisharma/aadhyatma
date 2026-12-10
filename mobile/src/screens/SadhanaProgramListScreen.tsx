@@ -103,7 +103,7 @@ export default function SadhanaProgramListScreen({ navigation }: Props) {
   const completed = withStatus.filter((x) => x.e?.status === 'completed');
   const available = withStatus.filter((x) => x.e?.status !== 'active' && x.e?.status !== 'completed');
 
-  const Section = ({ titleHi, titleEn, rows }: { titleHi: string; titleEn: string; rows: typeof withStatus }) =>
+  const Section = ({ titleHi, titleEn, titleMr, rows }: { titleHi: string; titleEn: string; titleMr?: string; rows: typeof withStatus }) =>
     rows.length === 0 ? null : (
       <>
         <Text
@@ -112,7 +112,7 @@ export default function SadhanaProgramListScreen({ navigation }: Props) {
             { color: colors.inkMuted, marginTop: spacing.md, marginBottom: spacing.sm },
           ]}
         >
-          {contentByLang(lang, titleHi, titleEn)}
+          {contentByLang(lang, titleHi, titleEn, titleMr)}
         </Text>
         {rows.map(({ p, e }) => (
           <ProgramCard
@@ -147,7 +147,7 @@ export default function SadhanaProgramListScreen({ navigation }: Props) {
           )}
         </Text>
 
-        <Section titleHi="चल रहा है" titleEn="In progress" rows={inProgress} />
+        <Section titleHi="चल रहा है" titleEn="In progress" titleMr="सुरू आहे" rows={inProgress} />
         <Section titleHi="उपलब्ध" titleEn="Available" rows={available} />
         <Section titleHi="पूर्ण संकल्प" titleEn="Completed sankalps" rows={completed} />
       </ScrollView>

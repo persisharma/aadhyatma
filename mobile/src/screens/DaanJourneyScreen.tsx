@@ -94,7 +94,8 @@ export default function DaanJourneyScreen({ navigation, route }: Props) {
     : meaningByLang(
         lang,
         `${vaar.vaarHi} — ${vaar.grahaHi} का वार। नित्य-परम्परा में इस दिन का दान श्रद्धा और सामर्थ्य से किया जाता है।`,
-        `${vaar.vaarEn} — the vaar of ${vaar.grahaEn}. In the nitya tradition, this day's giving is offered with faith and according to one's means.`
+        `${vaar.vaarEn} — the vaar of ${vaar.grahaEn}. In the nitya tradition, this day's giving is offered with faith and according to one's means.`,
+        { mr: `${vaar.vaarHi === 'मंगलवार' ? 'मंगळवार' : vaar.vaarHi} — ${vaar.grahaHi} ग्रहाचा वार. नित्य-परंपरेत या दिवशीचे दान श्रद्धेने आणि सामर्थ्यानुसार केले जाते.` }
       );
 
   const itemsText = occasion ? null : contentByLang(lang, vaar.itemsHi, vaar.itemsEn);
