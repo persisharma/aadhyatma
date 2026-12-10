@@ -12,10 +12,15 @@ import ResumeReadingSheet from '@/components/ResumeReadingSheet';
 import AppIcon from '@/components/AppIcon';
 import SearchBarField from '@/components/SearchBarField';
 import { SEARCH_BAR_FRAME } from '@/components/searchBar';
-import { wideTileHeight } from '@/components/wideTile';
+import { LAUNCHER_TILE_HEIGHT } from '@/components/launcherTile';
 import { ReadingProgressProvider } from '@/contexts/ReadingProgressContext';
 import { GitaLanguageProvider } from '@/data/gita/language';
 import ReadingLibraryScreen from '../ReadingLibraryScreen';
+
+// React Native's Jest default window (750 × 1334, font scale 2) unless a test overrides it.
+const jestWindow = { width: 750, height: 1334, scale: 2, fontScale: 2 };
+let mockWindow = jestWindow;
+jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({ __esModule: true, default: () => mockWindow }));
 
 const navigation = { navigate: jest.fn(), getParent: jest.fn() };
 const route = { name: 'ReadingLibrary', key: 'library', params: undefined } as const;
@@ -42,7 +47,7 @@ const granthTiles = () => tree.root.findAll(node =>
 );
 
 beforeEach(async () => { await AsyncStorage.clear(); navigation.navigate.mockClear(); });
-afterEach(() => act(() => tree?.unmount()));
+afterEach(() => { act(() => tree?.unmount()); mockWindow = jestWindow; });
 
 test('Pustakalay opens Katha Vachan from the landing page without a category screen', async () => {
   await mount();
@@ -79,9 +84,31 @@ test('every visible Granth uses the existing category launcher with a cover and 
   const launcher = tree.root.findAll(node =>
     node.props.testID === 'library-granth-srimad-bhagavatam' && node.props.variant === 'launcher',
   )[0];
-  expect(launcher.props.launcherHeight).toBe(wideTileHeight(launcher.parent?.props.style.width));
   expect(launcher.props.reserveLauncherLabelSpace).toBe(true);
   expect(tree.root.findAllByType(LibraryCard)).toHaveLength(0);
+});
+
+test.each([
+  [1, 72],
+  // 393pt phone at enlarged text: two 175pt columns grow to the 1.9:1 cover proportion.
+  [1.3, 94],
+])('Granth covers and every icon launcher share one tile height (font scale %s)', async (fontScale, height) => {
+  mockWindow = { width: 393, height: 852, scale: 3, fontScale };
+  await mount();
+  const launchers = tree.root.findAll(node => node.props.variant === 'launcher' && typeof node.type === 'function');
+  const tileHeight = (card: TestRenderer.ReactTestInstance) => {
+    const tile = card.findAll(node => {
+      const style = typeof node.type === 'string' ? StyleSheet.flatten(node.props.style) : undefined;
+      return style?.alignItems === 'center' && typeof style.height === 'number';
+    })[0];
+    return StyleSheet.flatten(tile.props.style).height;
+  };
+  const granth = launchers.filter(card => card.props.testID?.startsWith('library-granth-'));
+  const icons = launchers.filter(card => !card.props.testID?.startsWith('library-granth-'));
+  expect(granth.length).toBeGreaterThan(0);
+  expect(icons.map(card => card.props.nameEn)).toEqual(expect.arrayContaining(['Chalisa', 'Aarti']));
+  expect(new Set([...granth, ...icons].map(tileHeight))).toEqual(new Set([height]));
+  if (fontScale === 1) expect(height).toBe(LAUNCHER_TILE_HEIGHT);
 });
 
 test('Vrat kathas uses the regular artwork shortcut and still opens Katha Library', async () => {
