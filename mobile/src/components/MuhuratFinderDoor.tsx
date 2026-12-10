@@ -21,7 +21,7 @@ export default function MuhuratFinderDoor({ onPress }: { onPress: () => void }) 
   return (
     <ListCard
       testID="muhurat-finder-door"
-      accessibilityLabel={contentByLang(lang, 'शुभ मुहूर्त खोज', 'Find a Muhurat')}
+      accessibilityLabel={contentByLang(lang, 'शुभ मुहूर्त खोज', 'Find a Muhurat', 'शुभ मुहूर्त शोध')}
       onPress={onPress}
       style={styles.door}
       leading={
@@ -41,7 +41,7 @@ export default function MuhuratFinderDoor({ onPress }: { onPress: () => void }) 
               textTransform: 'uppercase',
             }}
           >
-            {contentByLang(lang, 'नया', 'New')}
+            {contentByLang(lang, 'नया', 'New', 'नवीन')}
           </Text>
         </View>
       }

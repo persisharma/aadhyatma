@@ -18,7 +18,7 @@ export default function VratReminderPermissionNotice() {
     style={{ marginVertical: 8, padding: 12, borderWidth: 1, borderColor: colors.catalogBorder, borderRadius: 14, backgroundColor: colors.catalogSurface }}>
     <Text style={{ fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 13, lineHeight: 21, color: colors.inkSoft }}>
       {contentByLang(lang, 'व्रत सहेजे गए हैं। स्मरण पाने के लिए फ़ोन की सेटिंग्स में सूचनाएँ चालू करें।',
-        'Your vrats are saved. Enable notifications in system settings to receive reminders.')}
+        'Your vrats are saved. Enable notifications in system settings to receive reminders.', 'व्रते जतन केली आहेत. स्मरणपत्रे मिळवण्यासाठी फोनच्या सेटिंग्जमध्ये सूचना चालू करा.')}
     </Text>
   </Pressable>;
 }

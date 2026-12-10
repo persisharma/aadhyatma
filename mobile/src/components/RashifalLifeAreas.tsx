@@ -20,7 +20,7 @@ export default function RashifalLifeAreas({ reading, lang }: { reading: Detailed
   return (
     <View>
       <Text style={{ ...labelStyle, marginTop: spacing.xl, marginBottom: spacing.sm }}>
-        {contentByLang(lang, 'जीवन के अलग-अलग पहलू', 'Your day in detail')}
+        {contentByLang(lang, 'जीवन के अलग-अलग पहलू', 'Your day in detail', 'जीवनाचे वेगवेगळे पैलू')}
       </Text>
       <View style={{ borderWidth: 1, borderColor: colors.divider, borderRadius: radii.lg, backgroundColor: colors.parchmentSoft, overflow: 'hidden' }}>
         {reading.areas.map((area, index) => {
@@ -46,7 +46,7 @@ export default function RashifalLifeAreas({ reading, lang }: { reading: Detailed
                 <View testID={`rashifal-body-${area.id}`} style={{ paddingHorizontal: spacing.md, paddingBottom: spacing.md, gap: spacing.md }}>
                   <Text style={bodyStyle}>{prose(area.body)}</Text>
                   <View style={{ borderLeftWidth: spacing.xs, borderLeftColor: colors.gold, padding: spacing.md, backgroundColor: colors.goldTint }}>
-                    <Text style={labelStyle}>{contentByLang(lang, 'आज का छोटा कदम', 'A small step')}</Text>
+                    <Text style={labelStyle}>{contentByLang(lang, 'आज का छोटा कदम', 'A small step', 'आजचे छोटे पाऊल')}</Text>
                     <Text style={bodyStyle}>{prose(area.step)}</Text>
                   </View>
                   {area.personalNote && <Text testID={`rashifal-personal-${area.id}`} style={{ ...bodyStyle, color: colors.inkSoft }}>{prose(area.personalNote)}</Text>}
@@ -58,7 +58,7 @@ export default function RashifalLifeAreas({ reading, lang }: { reading: Detailed
                     onPress={() => setBasis(showBasis ? null : area.id)}
                     style={{ minHeight: 44, justifyContent: 'center' }}
                   >
-                    <Text style={{ ...labelStyle, color: colors.saffronDeep }}>{contentByLang(lang, 'इस मार्गदर्शन का आधार', 'Why this guidance?')} {showBasis ? '−' : '+'}</Text>
+                    <Text style={{ ...labelStyle, color: colors.saffronDeep }}>{contentByLang(lang, 'इस मार्गदर्शन का आधार', 'Why this guidance?', 'या मार्गदर्शनाचा आधार')} {showBasis ? '−' : '+'}</Text>
                   </Pressable>
                   {showBasis && (
                     <View style={{ gap: spacing.md }}>

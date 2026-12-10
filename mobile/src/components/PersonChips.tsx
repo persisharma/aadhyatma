@@ -103,7 +103,7 @@ export default function PersonChips({
               maxFontSizeMultiplier={CHIP_FONT_CAP}
               style={[indicSafeTag(lang, 0), styles.manage, { color: colors.saffronDeep }]}
             >
-              {contentByLang(lang, 'सँभालें', 'Manage')}
+              {contentByLang(lang, 'सँभालें', 'Manage', 'व्यवस्थापन')}
             </Text>
           </Pressable>
         ) : null}
@@ -172,7 +172,7 @@ export default function PersonChips({
                 fontSize: 14,
               }}
             >
-              + {contentByLang(lang, 'जोड़ें', 'Add')}
+              + {contentByLang(lang, 'जोड़ें', 'Add', 'जोडा')}
             </Text>
           </Pressable>
         ) : null}

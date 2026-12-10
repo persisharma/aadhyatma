@@ -53,7 +53,7 @@ export default function SankalpTodayCard({ card }: { card: CardData }) {
   const dayPct = status.totalDays > 0 ? Math.round((daysDone / status.totalDays) * 100) : 0;
   const dayLabel =
     status.kind === 'completed'
-      ? contentByLang(lang, 'पूर्णाहुति', 'Sankalp complete')
+      ? contentByLang(lang, 'पूर्णाहुति', 'Sankalp complete', 'पूर्णाहुती')
       : contentByLang(
           lang,
           `संकल्प · ${daysDone} / ${status.totalDays}`,
@@ -79,8 +79,8 @@ export default function SankalpTodayCard({ card }: { card: CardData }) {
         accessibilityHint={
           hasItems
             ? expanded
-              ? contentByLang(lang, 'पंक्तियाँ छिपाने के लिए टैप करें', 'Tap to hide the readings')
-              : contentByLang(lang, 'पंक्तियाँ देखने के लिए टैप करें', 'Tap to see the readings')
+              ? contentByLang(lang, 'पंक्तियाँ छिपाने के लिए टैप करें', 'Tap to hide the readings', 'ओळी लपवण्यासाठी टॅप करा')
+              : contentByLang(lang, 'पंक्तियाँ देखने के लिए टैप करें', 'Tap to see the readings', 'ओळी पाहण्यासाठी टॅप करा')
             : undefined
         }
       >
@@ -229,7 +229,7 @@ export default function SankalpTodayCard({ card }: { card: CardData }) {
             const committable = status.kind === 'active';
             const title = contentByLang(lang, it.display.titleHi, it.display.titleEn);
             const tail = committable ? offeredTail(it.done, it.doneAt, lang)
-              : contentByLang(lang, 'झलक · पढ़ने के लिए टैप करें', 'Preview · Tap to read');
+              : contentByLang(lang, 'झलक · पढ़ने के लिए टैप करें', 'Preview · Tap to read', 'झलक · वाचण्यासाठी टॅप करा');
             return <PracticeItemRow key={it.key} item={it.item} title={title} done={it.done}
               subtitle={`${contentByLang(lang, it.display.subHi, it.display.subEn)} · ${tail}`}
               onRead={() => navigateToRoutineItem(nav, it.item)}
@@ -237,7 +237,7 @@ export default function SankalpTodayCard({ card }: { card: CardData }) {
               offerDisabled={it.done}
               offerLabel={committable ? it.done
                 ? contentByLang(lang, `अर्पित — ${title}`, `Offered — ${title}`)
-                : contentByLang(lang, `अर्पित चिह्नित करें — ${title}`, `Mark offered — ${title}`) : undefined} />;
+                : contentByLang(lang, `अर्पित चिह्नित करें — ${title}`, `Mark offered — ${title}`, `अर्पित म्हणून नोंदवा — ${title}`) : undefined} />;
           })}
         </View>
       )}

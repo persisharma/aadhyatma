@@ -57,10 +57,10 @@ export default function GharVastuScreen({ navigation, route }: { navigation: Nav
   if (!hydrated || !home) {
     return (
       <SafeAreaView style={[styles.root, { backgroundColor: colors.background }]} edges={['top']} testID="ghar-vastu-screen">
-        <ReaderHeader title={contentByLang(lang, 'मेरा घर', 'My home')} variant="index" onBack={() => navigation.goBack()} />
+        <ReaderHeader title={contentByLang(lang, 'मेरा घर', 'My home', 'माझे घर')} variant="index" onBack={() => navigation.goBack()} />
         {hydrated ? (
           <Text style={{ fontFamily: bodyFont, fontSize: 13, color: colors.inkMuted, textAlign: 'center', marginTop: spacing.xl }}>
-            {contentByLang(lang, 'यह घर अब सूची में नहीं है।', 'This home is no longer on the roster.')}
+            {contentByLang(lang, 'यह घर अब सूची में नहीं है।', 'This home is no longer on the roster.', 'हे घर आता यादीत नाही.')}
           </Text>
         ) : null}
       </SafeAreaView>
@@ -104,19 +104,19 @@ export default function GharVastuScreen({ navigation, route }: { navigation: Nav
           doorPada ? ` · ${contentByLang(lang, `${doorPada.pada.nameHi} पद`, `${doorPada.pada.nameEn} pada`)}` : ''
         }`
       : null,
-    home.role === 'living' ? contentByLang(lang, 'यहाँ रहते हैं', 'We live here') : contentByLang(lang, 'देख रहे हैं', 'Viewing'),
+    home.role === 'living' ? contentByLang(lang, 'यहाँ रहते हैं', 'We live here', 'येथे राहतो') : contentByLang(lang, 'देख रहे हैं', 'Viewing', 'पाहत आहोत'),
   ]
     .filter(Boolean)
     .join(' · ');
 
   const confirmDelete = () => {
     Alert.alert(
-      contentByLang(lang, 'घर हटाएँ?', 'Delete this home?'),
-      contentByLang(lang, 'हटाने के बाद यह रिकॉर्ड वापस नहीं आएगा।', 'Deleting this record cannot be undone.'),
+      contentByLang(lang, 'घर हटाएँ?', 'Delete this home?', 'घर काढायचे?'),
+      contentByLang(lang, 'हटाने के बाद यह रिकॉर्ड वापस नहीं आएगा।', 'Deleting this record cannot be undone.', 'काढल्यानंतर ही नोंद परत येणार नाही.'),
       [
-        { text: contentByLang(lang, 'रहने दें', 'Keep'), style: 'cancel' },
+        { text: contentByLang(lang, 'रहने दें', 'Keep', 'राहू द्या'), style: 'cancel' },
         {
-          text: contentByLang(lang, 'हटाएँ', 'Delete'),
+          text: contentByLang(lang, 'हटाएँ', 'Delete', 'काढा'),
           style: 'destructive',
           onPress: () => {
             void deleteHome(home.id);
@@ -149,13 +149,13 @@ export default function GharVastuScreen({ navigation, route }: { navigation: Nav
       <ScrollView contentContainerStyle={{ paddingHorizontal: spacing.readingGutter, paddingBottom: spacing.xxl }}>
         <Text style={{ fontFamily: bodyFont, fontSize: 12.5, lineHeight: 19, color: colors.inkMuted }}>{subtitle}</Text>
 
-        <Text style={sectionLabelStyle}>{contentByLang(lang, 'वास्तु पुरुष मंडल · आपके कक्ष', 'Vastu Purusha Mandala · your rooms')}</Text>
+        <Text style={sectionLabelStyle}>{contentByLang(lang, 'वास्तु पुरुष मंडल · आपके कक्ष', 'Vastu Purusha Mandala · your rooms', 'वास्तू पुरुष मंडल · तुमच्या खोल्या')}</Text>
         <VastuMandalaGrid
           chips={gridChips}
           facing={home.facing}
           accessibilityLabel={
             gridNarration ||
-            contentByLang(lang, 'मंडल — अभी कोई कक्ष नहीं रखा गया', 'Mandala — no rooms placed yet')
+            contentByLang(lang, 'मंडल — अभी कोई कक्ष नहीं रखा गया', 'Mandala — no rooms placed yet', 'मंडल — अजून एकही खोली ठेवलेली नाही')
           }
         />
 
@@ -230,7 +230,7 @@ export default function GharVastuScreen({ navigation, route }: { navigation: Nav
             style={[styles.action, { borderColor: colors.cardActiveBorder, borderRadius: radii.pill }]}
           >
             <Text style={{ fontFamily: titleFont, fontSize: 12.5, color: colors.saffronDeep }}>
-              {contentByLang(lang, 'साझा करें', 'Share')}
+              {contentByLang(lang, 'साझा करें', 'Share', 'शेअर करा')}
             </Text>
           </Pressable>
           <Pressable
@@ -241,7 +241,7 @@ export default function GharVastuScreen({ navigation, route }: { navigation: Nav
             style={[styles.action, { borderColor: colors.cardActiveBorder, borderRadius: radii.pill }]}
           >
             <Text style={{ fontFamily: titleFont, fontSize: 12.5, color: colors.saffronDeep }}>
-              {contentByLang(lang, 'पुनः मापें', 'Measure again')}
+              {contentByLang(lang, 'पुनः मापें', 'Measure again', 'पुन्हा मोजा')}
             </Text>
           </Pressable>
           <Pressable
@@ -252,7 +252,7 @@ export default function GharVastuScreen({ navigation, route }: { navigation: Nav
             style={[styles.action, { borderColor: colors.divider, borderRadius: radii.pill }]}
           >
             <Text style={{ fontFamily: titleFont, fontSize: 12.5, color: colors.inkMuted }}>
-              {contentByLang(lang, 'हटाएँ', 'Delete')}
+              {contentByLang(lang, 'हटाएँ', 'Delete', 'काढा')}
             </Text>
           </Pressable>
         </View>
@@ -305,7 +305,7 @@ function FindingRow({ finding, cls }: { finding: HomeFinding; cls: FindingClass 
         {contentByLang(lang, 'परंपरा · ', 'Tradition · ')}
         {finding.directions.length > 0 ? dikList(finding.directions) : contentByLang(lang, 'केंद्र', 'Centre')}
         {finding.alternateDirections.length > 0
-          ? ` (${contentByLang(lang, 'विकल्प', 'alternate')} ${dikList(finding.alternateDirections)})`
+          ? ` (${contentByLang(lang, 'विकल्प', 'alternate', 'पर्याय')} ${dikList(finding.alternateDirections)})`
           : ''}
         <Text style={{ fontSize: 10, color: colors.inkMuted }}>
           {`  · ${contentByLang(lang, WEIGHT_LABELS[finding.weight].hi, WEIGHT_LABELS[finding.weight].en)}`}
@@ -313,7 +313,7 @@ function FindingRow({ finding, cls }: { finding: HomeFinding; cls: FindingClass 
       </Text>
       {finding.zone != null ? (
         <Text style={{ fontFamily: bodyFont, fontSize: 12, lineHeight: 18, color: colors.inkSoft, marginTop: 2 }}>
-          {contentByLang(lang, 'आपके घर में · ', 'In your home · ')}
+          {contentByLang(lang, 'आपके घर में · ', 'In your home · ', 'तुमच्या घरात · ')}
           {finding.zone === 'center'
             ? contentByLang(lang, 'ब्रह्मस्थान', 'Centre')
             : contentByLang(lang, DISHA_LABELS[finding.zone as keyof typeof DISHA_LABELS].hi, DISHA_LABELS[finding.zone as keyof typeof DISHA_LABELS].en)}
@@ -322,7 +322,7 @@ function FindingRow({ finding, cls }: { finding: HomeFinding; cls: FindingClass 
       ) : null}
       {(cls === 'forbidden' || cls === 'differs') && finding.accommodationHi ? (
         <Text style={{ fontFamily: bodyFont, fontSize: 11.5, lineHeight: 17, color: colors.inkMuted, marginTop: 4 }}>
-          <Text style={{ color: colors.saffronDeep }}>{contentByLang(lang, 'जहाँ संभव न हो · ', 'Where that is not possible · ')}</Text>
+          <Text style={{ color: colors.saffronDeep }}>{contentByLang(lang, 'जहाँ संभव न हो · ', 'Where that is not possible · ', 'जेथे शक्य नसेल · ')}</Text>
           {meaningByLang(lang, finding.accommodationHi, finding.accommodationEn ?? finding.accommodationHi)}
         </Text>
       ) : null}

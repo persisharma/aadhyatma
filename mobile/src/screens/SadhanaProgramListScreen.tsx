@@ -49,8 +49,8 @@ function ProgramCard({
   const badge = isDone
     ? contentByLang(lang, '✓ पूर्ण', '✓ Complete')
     : isActive
-      ? contentByLang(lang, `दिन ${done} / ${total}`, `Day ${done} / ${total}`)
-      : contentByLang(lang, `${total} दिन`, `${total} days`);
+      ? contentByLang(lang, `दिन ${done} / ${total}`, `Day ${done} / ${total}`, `दिवस ${done} / ${total}`)
+      : contentByLang(lang, `${total} दिन`, `${total} days`, `${total} दिवस`);
 
   return (
     <ListCard
@@ -143,7 +143,7 @@ export default function SadhanaProgramListScreen({ navigation }: Props) {
           {contentByLang(
             lang,
             'एक तैयार संकल्प चुनें — नियत दिनों तक प्रतिदिन का पाठ, पूर्ण होने तक।',
-            'Choose a ready sankalp — a daily reading for a set number of days, all the way to completion.'
+            'Choose a ready sankalp — a daily reading for a set number of days, all the way to completion.', 'एक तयार संकल्प निवडा — ठरलेल्या दिवसांपर्यंत दररोजचा पाठ, पूर्ण होईपर्यंत.'
           )}
         </Text>
 

@@ -51,7 +51,7 @@ export default function JyotishPracticeCard({
             { color: colors.saffronDeep },
           ]}
         >
-          {contentByLang(lang, 'सुझाई गई साधना', 'Recommended practice')}
+          {contentByLang(lang, 'सुझाई गई साधना', 'Recommended practice', 'सुचवलेली साधना')}
         </Text>
         <Text
           style={{

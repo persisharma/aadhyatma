@@ -63,12 +63,12 @@ export default function TodayVidhanScreen({ navigation }: Props) {
       <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
         <ReaderHeader
           variant="index"
-          title={contentByLang(lang, 'आज का विधान', "Today's Vidhan")}
+          title={contentByLang(lang, 'आज का विधान', "Today's Vidhan", 'आजचे विधान')}
           onBack={() => navigation.goBack()}
         />
         <ScrollView contentContainerStyle={[styles.scroll, { paddingHorizontal: spacing.xxl, paddingBottom: spacing.xxl * 2 }]} showsVerticalScrollIndicator={false}>
           <Text style={[styles.lede, { color: colors.inkMuted, fontFamily: lang === 'en' ? fontFamilies.latinItalic : bodyFont }]}>
-            {contentByLang(lang, 'आज के प्रश्न, आपकी ओर से पूछे गए — हर उत्तर अपनी गणना दिखाता है।', 'Today’s questions, asked on your behalf — every answer shows its working.')}
+            {contentByLang(lang, 'आज के प्रश्न, आपकी ओर से पूछे गए — हर उत्तर अपनी गणना दिखाता है।', 'Today’s questions, asked on your behalf — every answer shows its working.', 'आजचे प्रश्न, तुमच्या वतीने विचारलेले — प्रत्येक उत्तर आपली गणना दाखवते.')}
           </Text>
 
           {sections === null ? (
@@ -102,7 +102,7 @@ export default function TodayVidhanScreen({ navigation }: Props) {
           >
             <AppIcon name="search" size={20} color={colors.saffron} />
             <Text style={[styles.askMoreText, { color: colors.inkSoft, fontFamily: bodyFont }]}>
-              {contentByLang(lang, 'कुछ और पूछें — भोग, विधि, दिशा, मुहूर्त…', 'Ask something else — bhog, vidhi, direction, muhurat…')}
+              {contentByLang(lang, 'कुछ और पूछें — भोग, विधि, दिशा, मुहूर्त…', 'Ask something else — bhog, vidhi, direction, muhurat…', 'आणखी काही विचारा — भोग, विधी, दिशा, मुहूर्त…')}
             </Text>
             <AppIcon name="next" size={18} color={colors.saffron} />
           </Pressable>

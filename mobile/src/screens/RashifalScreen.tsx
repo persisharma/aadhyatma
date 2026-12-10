@@ -168,10 +168,10 @@ export default function RashifalScreen({ navigation, route }: Props) {
                 fontSize: 18,
               }}
             >
-              {contentByLang(lang, offset === 0 ? 'आज का राशिफल' : 'दैनिक राशिफल', 'Daily Rashifal')}
+              {contentByLang(lang, offset === 0 ? 'आज का राशिफल' : 'दैनिक राशिफल', 'Daily Rashifal', offset === 0 ? 'आजचे राशीभविष्य' : 'दैनिक राशीभविष्य')}
             </Text>
             <Text style={[styles.caption, { color: colors.inkMuted }]}>
-              {formatToday(today, lang)} · {contentByLang(lang, 'चन्द्र राशि', 'Moon sign')}
+              {formatToday(today, lang)} · {contentByLang(lang, 'चन्द्र राशि', 'Moon sign', 'चंद्र राशी')}
             </Text>
           </View>
           {guidance ? (
@@ -190,7 +190,7 @@ export default function RashifalScreen({ navigation, route }: Props) {
               ]}
             >
               <Text style={[styles.shareText, { color: colors.saffronDeep }]}>
-                ↗ {contentByLang(lang, 'साझा करें', 'Share')}
+                ↗ {contentByLang(lang, 'साझा करें', 'Share', 'शेअर करा')}
               </Text>
             </Pressable>
           ) : (
@@ -311,9 +311,9 @@ export default function RashifalScreen({ navigation, route }: Props) {
                     >
                       {isNatalSelection
                         ? activeName
-                          ? contentByLang(lang, `${activeName} की कुंडली से`, `From ${activeName}’s Kundali`)
-                          : contentByLang(lang, 'आपकी कुंडली से', 'From your Kundali')
-                        : contentByLang(lang, 'चुनी हुई चन्द्र राशि', 'Selected Moon sign')}
+                          ? contentByLang(lang, `${activeName} की कुंडली से`, `From ${activeName}’s Kundali`, `${activeName} यांच्या कुंडलीवरून`)
+                          : contentByLang(lang, 'आपकी कुंडली से', 'From your Kundali', 'तुमच्या कुंडलीवरून')
+                        : contentByLang(lang, 'चुनी हुई चन्द्र राशि', 'Selected Moon sign', 'निवडलेली चंद्र राशी')}
                     </Text>
                     <Text
                       style={{
@@ -372,8 +372,8 @@ export default function RashifalScreen({ navigation, route }: Props) {
                   >
                     <Text style={[styles.changeText, { color: colors.saffronDeep }]}>
                       {signPickerOpen
-                        ? contentByLang(lang, 'हो गया', 'Done')
-                        : contentByLang(lang, 'बदलें', 'Change')}
+                        ? contentByLang(lang, 'हो गया', 'Done', 'झाले')
+                        : contentByLang(lang, 'बदलें', 'Change', 'बदला')}
                     </Text>
                   </Pressable>
                 </View>
@@ -386,7 +386,7 @@ export default function RashifalScreen({ navigation, route }: Props) {
                       { color: colors.saffronDeep },
                     ]}
                   >
-                    {contentByLang(lang, 'अपनी चन्द्र राशि चुनें', 'Choose your Moon sign')}
+                    {contentByLang(lang, 'अपनी चन्द्र राशि चुनें', 'Choose your Moon sign', 'तुमची चंद्र राशी निवडा')}
                   </Text>
                   <Text
                     style={{
@@ -526,17 +526,17 @@ export default function RashifalScreen({ navigation, route }: Props) {
                             ? contentByLang(
                               lang,
                               `चन्द्र राशि · ${activeName} की कुंडली से`,
-                              `Moon sign · From ${activeName}’s Kundali`
+                              `Moon sign · From ${activeName}’s Kundali`, `चंद्र राशी · ${activeName} यांच्या कुंडलीवरून`
                             )
                             : contentByLang(
                               lang,
                               'चन्द्र राशि · आपकी कुंडली से',
-                              'Moon sign · From your Kundali'
+                              'Moon sign · From your Kundali', 'चंद्र राशी · तुमच्या कुंडलीवरून'
                             )
                           : contentByLang(
                             lang,
                             'आज का मार्गदर्शन · चन्द्र राशि',
-                            'Today’s guidance · Moon sign'
+                            'Today’s guidance · Moon sign', 'आजचे मार्गदर्शन · चंद्र राशी'
                           )}
                       </Text>
                       <Text
@@ -607,7 +607,7 @@ export default function RashifalScreen({ navigation, route }: Props) {
                                 { color: colors.inkSoft },
                               ]}
                             >
-                              {contentByLang(lang, 'व्यक्तिगत पाठ', 'Personal reading')}
+                              {contentByLang(lang, 'व्यक्तिगत पाठ', 'Personal reading', 'वैयक्तिक वाचन')}
                             </Text>
                           </View>
                         </View>
@@ -632,7 +632,7 @@ export default function RashifalScreen({ navigation, route }: Props) {
                       style={{ minHeight: 44, padding: spacing.md, borderTopWidth: 1, borderTopColor: colors.divider }}
                     >
                       <Text style={{ ...pillTextStyle(lang, typography.sectionLabel), color: colors.saffronDeep }}>
-                        {contentByLang(lang, 'जिसे स्थान दें · जहाँ ठहरें · चिंतन प्रश्न', 'Favour · Pause · Reflect')} {summaryOpen ? '−' : '+'}
+                        {contentByLang(lang, 'जिसे स्थान दें · जहाँ ठहरें · चिंतन प्रश्न', 'Favour · Pause · Reflect', 'ज्याला स्थान द्यावे · जेथे थांबावे · चिंतन प्रश्न')} {summaryOpen ? '−' : '+'}
                       </Text>
                     </Pressable>
                     {summaryOpen && <JyotishGuidanceRows guidance={guidance} lang={lang} showContext />}
@@ -709,7 +709,7 @@ export default function RashifalScreen({ navigation, route }: Props) {
                     ]}
                   >
                     <Text style={[styles.changeText, { color: colors.saffronDeep }]}>
-                      {contentByLang(lang, 'जन्म कुंडली बनाएँ', 'Create Kundali')}
+                      {contentByLang(lang, 'जन्म कुंडली बनाएँ', 'Create Kundali', 'जन्म कुंडली तयार करा')}
                     </Text>
                   </Pressable>
                 </>

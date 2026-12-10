@@ -122,12 +122,12 @@ export default function LocationPickerModal({ visible, onClose }: {
         <SafeAreaView style={styles.safe} edges={['top', 'left', 'right', 'bottom']}>
           <View style={[styles.header, { borderBottomColor: colors.divider }]}>
             <Text style={[styles.title, { color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily) }]}>
-              {contentByLang(lang, 'स्थान चुनें', 'Choose location')}
+              {contentByLang(lang, 'स्थान चुनें', 'Choose location', 'स्थान निवडा')}
             </Text>
             <Pressable
               onPress={closePicker}
               accessibilityRole="button"
-              accessibilityLabel={contentByLang(lang, 'बंद करें', 'Close')}
+              accessibilityLabel={contentByLang(lang, 'बंद करें', 'Close', 'बंद करा')}
               hitSlop={16}
               style={({ pressed }) => [styles.close, pressed && { opacity: 0.7 }]}
             >
@@ -140,7 +140,7 @@ export default function LocationPickerModal({ visible, onClose }: {
               onPress={onUseMyLocation}
               disabled={gpsStatus === 'locating'}
               accessibilityRole="button"
-              accessibilityLabel={contentByLang(lang, 'मेरा स्थान उपयोग करें', 'Use my location')}
+              accessibilityLabel={contentByLang(lang, 'मेरा स्थान उपयोग करें', 'Use my location', 'माझे स्थान वापरा')}
               style={({ pressed }) => [
                 styles.gpsRow,
                 { borderColor: colors.divider, backgroundColor: colors.parchmentSoft, borderRadius: radii.md },
@@ -151,7 +151,7 @@ export default function LocationPickerModal({ visible, onClose }: {
                 ? <ActivityIndicator size="small" color={colors.saffron} />
                 : <Text style={{ fontSize: 14 }}>📍</Text>}
               <Text style={{ fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 15, color: colors.saffronDeep }}>
-                {contentByLang(lang, 'मेरा स्थान उपयोग करें', 'Use my location')}
+                {contentByLang(lang, 'मेरा स्थान उपयोग करें', 'Use my location', 'माझे स्थान वापरा')}
               </Text>
             </Pressable>
             {gpsStatus === 'denied' && (
@@ -167,13 +167,13 @@ export default function LocationPickerModal({ visible, onClose }: {
               <Pressable
                 onPress={() => { void Linking.openSettings().catch(() => undefined); }}
                 accessibilityRole="button"
-                accessibilityLabel={contentByLang(lang, 'सेटिंग्स खोलें', 'Open Settings')}
+                accessibilityLabel={contentByLang(lang, 'सेटिंग्स खोलें', 'Open Settings', 'सेटिंग्ज उघडा')}
                 hitSlop={10}
                 testID="location-open-settings"
                 style={({ pressed }) => [styles.settingsLink, pressed && { opacity: 0.7 }]}
               >
                 <Text style={{ fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 13, lineHeight: 20, color: colors.saffronDeep }}>
-                  {contentByLang(lang, 'सेटिंग्स खोलें', 'Open Settings')}
+                  {contentByLang(lang, 'सेटिंग्स खोलें', 'Open Settings', 'सेटिंग्ज उघडा')}
                 </Text>
               </Pressable>
             )}
@@ -198,9 +198,9 @@ export default function LocationPickerModal({ visible, onClose }: {
             <TextInput
               value={query}
               onChangeText={setQuery}
-              placeholder={contentByLang(lang, 'शहर, गाँव या पिनकोड खोजें…', 'Search city, village or pincode…')}
+              placeholder={contentByLang(lang, 'शहर, गाँव या पिनकोड खोजें…', 'Search city, village or pincode…', 'शहर, गाव किंवा पिनकोड शोधा…')}
               placeholderTextColor={colors.inkMuted}
-              accessibilityLabel={contentByLang(lang, 'शहर, गाँव या पिनकोड खोजें', 'Search city, village or pincode')}
+              accessibilityLabel={contentByLang(lang, 'शहर, गाँव या पिनकोड खोजें', 'Search city, village or pincode', 'शहर, गाव किंवा पिनकोड शोधा')}
               style={[
                 styles.search,
                 {

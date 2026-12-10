@@ -104,14 +104,14 @@ export default function PitruSmaranListScreen({ navigation }: Props) {
             >
               <Text style={{ fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 14, color: colors.saffronDeep }}>
                 {daysUntil(window_.start, today) > 0
-                  ? contentByLang(lang, '॥ पितृ पक्ष निकट है', '॥ Pitru Paksha approaches')
-                  : contentByLang(lang, '॥ पितृ पक्ष चल रहा है', '॥ Pitru Paksha is underway')}
+                  ? contentByLang(lang, '॥ पितृ पक्ष निकट है', '॥ Pitru Paksha approaches', '॥ पितृ पक्ष जवळ आला आहे')
+                  : contentByLang(lang, '॥ पितृ पक्ष चल रहा है', '॥ Pitru Paksha is underway', '॥ पितृ पक्ष सुरू आहे')}
               </Text>
               <Text style={{ fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 12, lineHeight: 19, color: colors.inkSoft, marginTop: 3 }}>
                 {contentByLang(
                   lang,
                   `${shortDate(window_.start, 'hi')} से — इस पखवाड़े में प्रत्येक की श्राद्ध-तिथि देखें ›`,
-                  `From ${shortDate(window_.start, 'en')} — see each shraddha tithi in the fortnight ›`
+                  `From ${shortDate(window_.start, 'en')} — see each shraddha tithi in the fortnight ›`, `${shortDate(window_.start, 'hi')} पासून — या पंधरवड्यात प्रत्येकाची श्राद्ध-तिथी पाहा ›`
                 )}
               </Text>
             </Pressable>
@@ -125,13 +125,13 @@ export default function PitruSmaranListScreen({ navigation }: Props) {
             <View style={styles.empty}>
               <Text style={{ fontSize: 30, color: colors.gold }}>॥</Text>
               <Text style={{ fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 15, color: colors.ink, textAlign: 'center', marginTop: 10 }}>
-                {contentByLang(lang, 'अपने पितरों की तिथियाँ जोड़ें', 'Add your ancestors’ tithis')}
+                {contentByLang(lang, 'अपने पितरों की तिथियाँ जोड़ें', 'Add your ancestors’ tithis', 'तुमच्या पितरांच्या तिथी जोडा')}
               </Text>
               <Text style={{ fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 13, lineHeight: 21, color: colors.inkSoft, textAlign: 'center', marginTop: 6 }}>
                 {contentByLang(
                   lang,
                   'श्राद्ध व पुण्यतिथि तिथि से मनाई जाती है — एक बार जोड़ें, हर वर्ष की तिथि यह ऐप स्वयं निकालेगा।',
-                  'Shraddha and punyatithi follow the tithi, not the civil date — add each once, and every year’s date is solved for you.'
+                  'Shraddha and punyatithi follow the tithi, not the civil date — add each once, and every year’s date is solved for you.', 'श्राद्ध व पुण्यतिथी तिथीनुसार पाळली जाते — एकदा जोडा, दरवर्षीची तारीख हे ॲप स्वतः काढेल.'
                 )}
               </Text>
             </View>
@@ -185,7 +185,7 @@ export default function PitruSmaranListScreen({ navigation }: Props) {
             ]}
           >
             <Text style={{ fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 14, color: colors.saffronDeep }}>
-              {contentByLang(lang, '+ स्मरण जोड़ें', '+ Add smaran')}
+              {contentByLang(lang, '+ स्मरण जोड़ें', '+ Add smaran', '+ स्मरण जोडा')}
             </Text>
           </Pressable>
 

@@ -85,7 +85,7 @@ export default function RoutineAddItemsScreen({ navigation, route }: Props) {
     : shown;
 
   const chipOptions: { id: ContentCategory | 'all'; label: string; a11y: string }[] = [
-    { id: 'all', label: contentByLang(lang, 'सभी', 'All'), a11y: 'all' },
+    { id: 'all', label: contentByLang(lang, 'सभी', 'All', 'सर्व'), a11y: 'all' },
     ...chipCategories.map((c) => ({
       id: c.id,
       label: contentByLang(lang, c.nameHi, c.shortNameEn ?? c.nameEn),

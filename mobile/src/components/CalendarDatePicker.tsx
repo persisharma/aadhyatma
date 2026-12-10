@@ -136,7 +136,7 @@ export default function CalendarDatePicker({
         >
           <View style={[styles.header, { paddingHorizontal: spacing.xxl, borderBottomColor: colors.divider }]}>
             <Text style={{ color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 18 }}>
-              {title ?? contentByLang(lang, 'जन्म तिथि चुनें', 'Choose birth date')}
+              {title ?? contentByLang(lang, 'जन्म तिथि चुनें', 'Choose birth date', 'जन्मतारीख निवडा')}
             </Text>
             <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel="Close date picker" hitSlop={10}>
               <Text style={{ color: colors.saffronDeep, fontSize: 24 }}>×</Text>
@@ -305,7 +305,7 @@ export default function CalendarDatePicker({
                 style={styles.cancel}
               >
                 <Text style={{ color: colors.saffronDeep, fontFamily: fontFamilies.interSemiBold, fontSize: 14 }}>
-                  {contentByLang(lang, 'रद्द करें', 'Cancel')}
+                  {contentByLang(lang, 'रद्द करें', 'Cancel', 'रद्द करा')}
                 </Text>
               </Pressable>
               <Pressable
@@ -324,7 +324,7 @@ export default function CalendarDatePicker({
                 ]}
               >
                 <Text style={{ color: colors.onPrimary, fontFamily: fontFamilies.interSemiBold, fontSize: 14 }}>
-                  {contentByLang(lang, 'चुनें', 'Confirm')}
+                  {contentByLang(lang, 'चुनें', 'Confirm', 'निवडा')}
                 </Text>
               </Pressable>
             </View>

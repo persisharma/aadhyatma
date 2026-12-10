@@ -210,8 +210,8 @@ export default function PitruSmaranEditScreen({ navigation, route }: Props) {
         <ReaderHeader
           variant="index"
           title={existing
-            ? contentByLang(lang, 'स्मरण सम्पादन', 'Edit Smaran')
-            : contentByLang(lang, 'स्मरण जोड़ें', 'Add Smaran')}
+            ? contentByLang(lang, 'स्मरण सम्पादन', 'Edit Smaran', 'स्मरण संपादन')
+            : contentByLang(lang, 'स्मरण जोड़ें', 'Add Smaran', 'स्मरण जोडा')}
           onBack={() => navigation.goBack()}
         />
         <KeyboardAwareScrollView
@@ -221,7 +221,7 @@ export default function PitruSmaranEditScreen({ navigation, route }: Props) {
         >
           {/* सम्बन्ध */}
           <Text style={[styles.fieldLabel, { color: colors.inkMuted }]}>
-            {contentByLang(lang, 'सम्बन्ध', 'RELATION')}
+            {contentByLang(lang, 'सम्बन्ध', 'RELATION', 'नाते')}
           </Text>
           <View style={styles.chipWrap}>
             {SMARAN_RELATIONS.map((r) => {
@@ -245,14 +245,14 @@ export default function PitruSmaranEditScreen({ navigation, route }: Props) {
 
           {/* नाम (वैकल्पिक) */}
           <Text style={[styles.fieldLabel, { color: colors.inkMuted, marginTop: 14 }]}>
-            {contentByLang(lang, 'नाम (वैकल्पिक)', 'NAME (OPTIONAL)')}
+            {contentByLang(lang, 'नाम (वैकल्पिक)', 'NAME (OPTIONAL)', 'नाव (ऐच्छिक)')}
           </Text>
           <TextField
             variant="form"
             value={name}
             onChangeText={setName}
             maxLength={60}
-            placeholder={contentByLang(lang, 'केवल आपके लिए — कहीं और नहीं दिखेगा', 'Only for you — shown nowhere else')}
+            placeholder={contentByLang(lang, 'केवल आपके लिए — कहीं और नहीं दिखेगा', 'Only for you — shown nowhere else', 'फक्त तुमच्यासाठी — इतर कुठेही दिसणार नाही')}
             accessibilityLabel="Name, optional"
           />
 
@@ -270,8 +270,8 @@ export default function PitruSmaranEditScreen({ navigation, route }: Props) {
           >
             {(
               [
-                ['tithi', contentByLang(lang, 'तिथि ज्ञात है', 'Tithi known')],
-                ['date', contentByLang(lang, 'केवल तारीख़ ज्ञात है', 'Only date known')],
+                ['tithi', contentByLang(lang, 'तिथि ज्ञात है', 'Tithi known', 'तिथी माहीत आहे')],
+                ['date', contentByLang(lang, 'केवल तारीख़ ज्ञात है', 'Only date known', 'फक्त तारीख माहीत आहे')],
               ] as const
             ).map(([value, label]) => {
               const active = mode === value;
@@ -325,7 +325,7 @@ export default function PitruSmaranEditScreen({ navigation, route }: Props) {
                 ]}
               >
                 <Text style={{ fontFamily: bodyFont, fontSize: 13, color: colors.inkSoft, flex: 1 }}>
-                  {contentByLang(lang, 'तिथि अज्ञात — सर्वपितृ अमावस्या पर स्मरण', 'Tithi unknown — remember on Sarvapitri Amavasya')}
+                  {contentByLang(lang, 'तिथि अज्ञात — सर्वपितृ अमावस्या पर स्मरण', 'Tithi unknown — remember on Sarvapitri Amavasya', 'तिथी अज्ञात — सर्वपित्री अमावास्येला स्मरण')}
                 </Text>
                 <Text style={{ fontSize: 15, color: unknownTithi ? colors.saffronDeep : colors.inkMuted }}>
                   {unknownTithi ? '✓' : '○'}
@@ -380,7 +380,7 @@ export default function PitruSmaranEditScreen({ navigation, route }: Props) {
                   </View>
 
                   <Text style={[styles.fieldLabel, { color: colors.inkMuted, marginTop: 12 }]}>
-                    {contentByLang(lang, 'तिथि', 'TITHI')}
+                    {contentByLang(lang, 'तिथि', 'TITHI', 'तिथी')}
                   </Text>
                   <View style={styles.chipWrap}>
                     {Array.from({ length: 15 }, (_, i) => i + 1).map((t) => {
@@ -408,7 +408,7 @@ export default function PitruSmaranEditScreen({ navigation, route }: Props) {
           ) : (
             <>
               <Text style={[styles.fieldLabel, { color: colors.inkMuted }]}>
-                {contentByLang(lang, 'देहावसान तिथि (अंग्रेज़ी)', 'DATE OF PASSING (GREGORIAN)')}
+                {contentByLang(lang, 'देहावसान तिथि (अंग्रेज़ी)', 'DATE OF PASSING (GREGORIAN)', 'देहावसानाची तारीख (इंग्रजी)')}
               </Text>
               <Pressable
                 onPress={() => setDatePickerVisible(true)}
@@ -421,7 +421,7 @@ export default function PitruSmaranEditScreen({ navigation, route }: Props) {
                 ]}
               >
                 <Text style={{ fontFamily: bodyFont, fontSize: 15, color: dateText ? colors.ink : colors.inkMuted }}>
-                  {dateText || contentByLang(lang, 'कैलेंडर से तारीख़ चुनें', 'Choose a date from the calendar')}
+                  {dateText || contentByLang(lang, 'कैलेंडर से तारीख़ चुनें', 'Choose a date from the calendar', 'कॅलेंडरमधून तारीख निवडा')}
                 </Text>
                 <Text style={{ fontFamily: fontFamilies.interSemiBold, fontSize: 18, color: colors.saffronDeep }}>›</Text>
               </Pressable>
@@ -429,7 +429,7 @@ export default function PitruSmaranEditScreen({ navigation, route }: Props) {
               {derived && parsedDate && derived.forMs === parsedDate.getTime() ? (
                 <View style={[styles.confirmCard, { borderColor: colors.gold, backgroundColor: colors.parchmentHighlight, borderRadius: radii.md }]}>
                   <Text style={[styles.fieldLabel, { color: colors.inkMuted, marginBottom: 0 }]}>
-                    {contentByLang(lang, 'पंचांग से निकली तिथि — पुष्टि करें', 'TITHI FROM THE PANCHANG — CONFIRM')}
+                    {contentByLang(lang, 'पंचांग से निकली तिथि — पुष्टि करें', 'TITHI FROM THE PANCHANG — CONFIRM', 'पंचांगावरून काढलेली तिथी — खात्री करा')}
                   </Text>
                   <Text style={{ fontFamily: labelFont, fontSize: 16, color: colors.ink, marginTop: 4 }}>
                     {lang === 'en'
@@ -440,17 +440,17 @@ export default function PitruSmaranEditScreen({ navigation, route }: Props) {
                     {contentByLang(
                       lang,
                       `सूर्योदय-तिथि, ${dateText.trim()} — यही तिथि प्रत्येक वर्ष दोहराई जाएगी`,
-                      `sunrise-tithi of ${dateText.trim()} · this is what repeats every year`
+                      `sunrise-tithi of ${dateText.trim()} · this is what repeats every year`, `सूर्योदय-तिथी, ${dateText.trim()} — हीच तिथी दरवर्षी येईल`
                     )}
                   </Text>
                 </View>
               ) : parsedDate ? (
                 <Text style={{ fontFamily: bodyFont, fontSize: 12, color: colors.inkMuted, marginTop: 8 }}>
-                  {contentByLang(lang, 'तिथि निकाली जा रही है…', 'Deriving the tithi…')}
+                  {contentByLang(lang, 'तिथि निकाली जा रही है…', 'Deriving the tithi…', 'तिथी काढली जात आहे…')}
                 </Text>
               ) : dateText.trim().length > 0 ? (
                 <Text style={{ fontFamily: bodyFont, fontSize: 12, color: colors.inkMuted, marginTop: 8 }}>
-                  {contentByLang(lang, 'पूरी तारीख़ लिखें — दिन/माह/वर्ष', 'Enter a full date — DD/MM/YYYY')}
+                  {contentByLang(lang, 'पूरी तारीख़ लिखें — दिन/माह/वर्ष', 'Enter a full date — DD/MM/YYYY', 'पूर्ण तारीख लिहा — दिवस/महिना/वर्ष')}
                 </Text>
               ) : null}
             </>
@@ -463,7 +463,7 @@ export default function PitruSmaranEditScreen({ navigation, route }: Props) {
                 {contentByLang(
                   lang,
                   'अनुस्मारक डिफ़ॉल्ट रूप से चालू — एक दिन पहले और उसी दिन',
-                  'Reminder on by default — day before and day of'
+                  'Reminder on by default — day before and day of', 'स्मरणपत्र मूळतः चालू — एक दिवस आधी आणि त्याच दिवशी'
                 )}
               </Text>
             </View>
@@ -482,7 +482,7 @@ export default function PitruSmaranEditScreen({ navigation, route }: Props) {
             ]}
           >
             <Text style={{ fontFamily: labelFont, fontSize: 15, color: colors.onPrimary }}>
-              {contentByLang(lang, 'सहेजें', 'Save')}
+              {contentByLang(lang, 'सहेजें', 'Save', 'जतन करा')}
             </Text>
           </Pressable>
 
@@ -498,7 +498,7 @@ export default function PitruSmaranEditScreen({ navigation, route }: Props) {
               ]}
             >
               <Text style={{ fontFamily: labelFont, fontSize: 14, color: colors.saffron }}>
-                {contentByLang(lang, 'तिथि स्वयं चुनें', 'Choose the tithi myself')}
+                {contentByLang(lang, 'तिथि स्वयं चुनें', 'Choose the tithi myself', 'तिथी स्वतः निवडा')}
               </Text>
             </Pressable>
           )}
@@ -507,7 +507,7 @@ export default function PitruSmaranEditScreen({ navigation, route }: Props) {
             {contentByLang(
               lang,
               'तिथि अज्ञात हो तो प्रविष्टि सर्वपितृ अमावस्या पर सहेजी जा सकती है',
-              'If the tithi is unknown, the entry can be saved on Sarvapitri Amavasya'
+              'If the tithi is unknown, the entry can be saved on Sarvapitri Amavasya', 'तिथी अज्ञात असल्यास नोंद सर्वपित्री अमावास्येला जतन करता येते'
             )}
           </Text>
         </KeyboardAwareScrollView>
@@ -515,7 +515,7 @@ export default function PitruSmaranEditScreen({ navigation, route }: Props) {
           visible={datePickerVisible}
           value={parsedDate ? dateKey(parsedDate) : ''}
           lang={lang}
-          title={contentByLang(lang, 'देहावसान तिथि चुनें', 'Choose date of passing')}
+          title={contentByLang(lang, 'देहावसान तिथि चुनें', 'Choose date of passing', 'देहावसानाची तारीख निवडा')}
           minDate="1800-01-01"
           onSelect={(key) => setDateText(civilDateTextFromKey(key))}
           onClose={() => setDatePickerVisible(false)}

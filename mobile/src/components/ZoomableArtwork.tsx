@@ -31,11 +31,11 @@ export default function ZoomableArtwork({ children, source, aspectRatio, title, 
   const { colors, radii, typography } = useTheme();
   const { lang } = useGitaLanguage();
   const [open, setOpen] = useState(false);
-  const action = contentByLang(lang, 'बड़ा करें', 'Enlarge');
+  const action = contentByLang(lang, 'बड़ा करें', 'Enlarge', 'मोठे करा');
   return (
     <>
       <Pressable testID={testID} accessibilityRole="button"
-        accessibilityLabel={`${contentByLang(lang, 'चित्र बड़ा करके देखें', 'View picture larger')}. ${caption ?? title}`}
+        accessibilityLabel={`${contentByLang(lang, 'चित्र बड़ा करके देखें', 'View picture larger', 'चित्र मोठे करून पाहा')}. ${caption ?? title}`}
         onPress={() => { onOpen?.(); setOpen(true); }}
         style={({ pressed }) => [style, pressed && { opacity: 0.86 }]}>
         {children}

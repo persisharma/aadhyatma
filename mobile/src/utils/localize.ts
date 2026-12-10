@@ -9,8 +9,9 @@
  * Which helper to use:
  * - `pick`            — free UI prose (button labels, headings): all six hand-authored.
  * - `contentByLang`   — content-bearing strings (section/chapter titles, verse-pill
- *                       labels, Sanskrit terms): gu/kn/te re-script the Devanagari and
- *                       mr keeps it, which is the correct regional rendering for these.
+ *                       labels, Sanskrit terms): gu/kn/te re-script the Devanagari. mr
+ *                       takes the authored Marathi 4th argument and only falls back to
+ *                       the Devanagari where the two languages genuinely coincide.
  * - `verseLinesByLang`— recitation text: gu/kn/te always re-script the Devanagari lines
  *                       and mr keeps them (never the romanization).
  * - `authoredByLang`  — authored content objects (kids stories, comics) that carry
@@ -64,10 +65,20 @@ export function authoredByLang(lang: Lang, s: AuthoredStrings): string {
   return s[lang];
 }
 
-/** Titles, labels, and other content-bearing strings: gu/kn/te/mr derive from the Devanagari. */
-export function contentByLang(lang: Lang, hi: string, en: string): string {
+/**
+ * Titles, labels, and other content-bearing strings: gu/kn/te re-script the Devanagari.
+ *
+ * Marathi shares Hindi's script, so there is no script conversion to make the switch
+ * visible — a bare `hi` shows a Marathi reader Hindi WORDING. Pass the authored Marathi
+ * as `mr` whenever the Hindi is prose (में/का/करें/नहीं…) or is spelled differently in
+ * Marathi (तिथि → तिथी, चन्द्र → चंद्र). Omit it only where the two languages coincide
+ * (proper nouns, Sanskrit terms) or the string is content data with no Marathi edition.
+ * `contentByLangMr.test.ts` fails a new Hindi-prose call site that leaves it out.
+ */
+export function contentByLang(lang: Lang, hi: string, en: string, mr?: string): string {
   if (lang === 'hi') return hi;
   if (lang === 'en') return en;
+  if (lang === 'mr') return mr || hi;
   return transliterateDevanagari(hi, lang);
 }
 

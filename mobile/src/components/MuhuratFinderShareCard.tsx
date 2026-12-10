@@ -70,7 +70,7 @@ export default function MuhuratFinderShareCard({
       <View style={[styles.tierPill, { backgroundColor: colors.goldChipBg, borderRadius: radii.sm }]}>
         <Text style={{ fontFamily: titleFont, fontSize: 12, color: colors.saffronDeep, lineHeight: 19 }}>
           {contentByLang(lang, tier.hi, tier.en)}
-          {contentByLang(lang, ' · दृक्पंचांग पद्धति', ' · DrikPanchang convention')}
+          {contentByLang(lang, ' · दृक्पंचांग पद्धति', ' · DrikPanchang convention', ' · दृक्पंचांग पद्धत')}
         </Text>
       </View>
 
@@ -86,7 +86,7 @@ export default function MuhuratFinderShareCard({
               textAlign: 'center',
             }}
           >
-            {contentByLang(lang, 'सर्वोत्तम समय', 'Best time')}
+            {contentByLang(lang, 'सर्वोत्तम समय', 'Best time', 'सर्वोत्तम वेळ')}
           </Text>
           <Text style={{ fontFamily: typography.cardHindi.fontFamily, fontSize: 22, color: colors.ink, textAlign: 'center', lineHeight: 33, marginTop: 2 }}>
             {formatRange(best.start, best.end)}
@@ -122,11 +122,11 @@ export default function MuhuratFinderShareCard({
       ))}
 
       <Text style={{ fontFamily: bodyFont, fontSize: 11, color: colors.inkMuted, textAlign: 'center', lineHeight: 17.5, marginTop: 12 }}>
-        {contentByLang(lang, 'परम्परागत मार्गदर्शन — पुरोहित से पुष्टि करें।', 'Traditional guidance — confirm with your purohit.')}
+        {contentByLang(lang, 'परम्परागत मार्गदर्शन — पुरोहित से पुष्टि करें।', 'Traditional guidance — confirm with your purohit.', 'पारंपरिक मार्गदर्शन — पुरोहितांकडून खात्री करून घ्या.')}
       </Text>
 
       <Text style={{ fontFamily: bodyFont, fontSize: 11, color: colors.inkMuted, textAlign: 'center', lineHeight: 17.5, marginTop: 4 }}>
-        {contentByLang(lang, `सभी समय ${cityLabel} के अनुसार`, `All times for ${cityLabel}`)}
+        {contentByLang(lang, `सभी समय ${cityLabel} के अनुसार`, `All times for ${cityLabel}`, `सर्व वेळा ${cityLabel} नुसार`)}
       </Text>
     </View>
   );

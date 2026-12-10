@@ -62,14 +62,14 @@ function formatDate(date: Date, lang: Lang): string {
 function relativeLabel(date: Date, from: Date, lang: Lang): string {
   const days = Math.round((startOfLocalDay(date).getTime() - startOfLocalDay(from).getTime()) / 86400000);
   if (days <= 0) return contentByLang(lang, 'आज', 'Today');
-  if (days === 1) return contentByLang(lang, 'कल', 'Tomorrow');
-  return contentByLang(lang, `${days} दिन में`, `in ${days} days`);
+  if (days === 1) return contentByLang(lang, 'कल', 'Tomorrow', 'उद्या');
+  return contentByLang(lang, `${days} दिन में`, `in ${days} days`, `${days} दिवसांत`);
 }
 
 function categoryLabel(category: string, lang: Lang): string {
   if (category === 'vrat') return contentByLang(lang, 'व्रत', 'Vrat');
   if (category === 'upavas') return contentByLang(lang, 'उपवास', 'Upvas');
-  return contentByLang(lang, 'पर्व', 'Festival');
+  return contentByLang(lang, 'पर्व', 'Festival', 'सण');
 }
 
 /** The fast-type chip's label (design.md — saffron pill language, Devanagari-safe). */
@@ -80,9 +80,9 @@ function fastTypeLabel(fastType: UpvasFastType, lang: Lang): string {
     case 'phalahar':
       return contentByLang(lang, 'फलाहार', 'Phalahar');
     case 'one-meal':
-      return contentByLang(lang, 'एक समय भोजन', 'One meal');
+      return contentByLang(lang, 'एक समय भोजन', 'One meal', 'एक वेळ भोजन');
     case 'night-vigil':
-      return contentByLang(lang, 'रात्रि जागरण', 'Night vigil');
+      return contentByLang(lang, 'रात्रि जागरण', 'Night vigil', 'रात्र जागरण');
   }
 }
 
@@ -164,7 +164,7 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
     <View style={styles.root}>
       <CatalogBackground />
       <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
-        <ReaderHeader title={contentByLang(lang, 'व्रत विवरण', 'Observance')} onBack={() => navigation.goBack()} sideWidth={48}
+        <ReaderHeader title={contentByLang(lang, 'व्रत विवरण', 'Observance', 'व्रत तपशील')} onBack={() => navigation.goBack()} sideWidth={48}
           right={rule ? (
             <ShareButton
               onPress={() =>
@@ -190,7 +190,7 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
         {!rule ? (
           <View style={styles.centered}>
             <Text style={{ fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 14, color: colors.inkMuted }}>
-              {contentByLang(lang, 'यह व्रत नहीं मिला।', 'Observance not found.')}
+              {contentByLang(lang, 'यह व्रत नहीं मिला।', 'Observance not found.', 'हे व्रत सापडले नाही.')}
             </Text>
           </View>
         ) : (
@@ -228,7 +228,7 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
                 </Text>
               )}
               nextLabel={next
-                ? `${contentByLang(lang, 'अगला', 'Next')} · ${formatDate(next.date, lang)} · ${relativeLabel(next.date, today, lang)}`
+                ? `${contentByLang(lang, 'अगला', 'Next', 'पुढील')} · ${formatDate(next.date, lang)} · ${relativeLabel(next.date, today, lang)}`
                 : null}
             />
 
@@ -254,7 +254,7 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 6 }}>
                   <AppIcon name={following && !reminderOnFor(rule.id) ? "bell-off" : "bell"} size={18} color={following ? colors.parchment : colors.saffronDeep} weight={following ? "fill" : "regular"} />
                   <Text style={{ fontFamily: fontFamilies.interSemiBold, fontSize: 13, flexShrink: 1, color: following ? colors.parchment : colors.saffronDeep }}>
-                    {contentByLang(lang, following ? 'मेरे व्रत में सहेजा' : 'स्मरण जोड़ें', following ? 'Saved to My Vrat' : 'Add reminder')}
+                    {contentByLang(lang, following ? 'मेरे व्रत में सहेजा' : 'स्मरण जोड़ें', following ? 'Saved to My Vrat' : 'Add reminder', following ? 'माझी व्रते मध्ये जतन केले' : 'स्मरणपत्र जोडा')}
                   </Text>
                 </View>
               </Pressable>
@@ -271,7 +271,7 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
                 >
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                     <AppIcon name="book" size={18} color={colors.parchment} />
-                    <Text style={{ flexShrink: 1, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 13, lineHeight: 20, color: colors.parchment }}>{rule.id === 'purnima-vrat' ? contentByLang(lang, 'वैकल्पिक कथा पढ़ें', 'Read optional katha') : contentByLang(lang, 'कथा पढ़ें', 'Read Katha')}</Text>
+                    <Text style={{ flexShrink: 1, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 13, lineHeight: 20, color: colors.parchment }}>{rule.id === 'purnima-vrat' ? contentByLang(lang, 'वैकल्पिक कथा पढ़ें', 'Read optional katha', 'ऐच्छिक कथा वाचा') : contentByLang(lang, 'कथा पढ़ें', 'Read Katha', 'कथा वाचा')}</Text>
                   </View>
                 </Pressable>
               )}
@@ -297,10 +297,10 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
             >
               <AppIcon name="search" size={18} color={colors.saffron} />
               <Text style={{ flex: 1, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 13, color: colors.inkSoft }}>
-                {contentByLang(lang, 'इस व्रत के बारे में पूछें — कैसे करें, क्या खाएँ, कथा…', 'Ask about this observance — how, what to eat, katha…')}
+                {contentByLang(lang, 'इस व्रत के बारे में पूछें — कैसे करें, क्या खाएँ, कथा…', 'Ask about this observance — how, what to eat, katha…', 'या व्रताविषयी विचारा — कसे करावे, काय खावे, कथा…')}
               </Text>
               <Text style={{ fontFamily: fontFamilies.interSemiBold, fontSize: 12, color: colors.saffronDeep }}>
-                {contentByLang(lang, 'पूछें', 'Ask')}
+                {contentByLang(lang, 'पूछें', 'Ask', 'विचारा')}
               </Text>
             </Pressable>
             {justAdded && (
@@ -311,10 +311,10 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
                 style={[styles.confirmBar, { backgroundColor: colors.goldTint, borderColor: colors.gold, borderRadius: radii.md }]}
               >
                 <Text style={{ flex: 1, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 13, color: colors.inkSoft }}>
-                  {contentByLang(lang, 'मेरा व्रत में जोड़ा', 'Added to My Vrat')}
+                  {contentByLang(lang, 'मेरा व्रत में जोड़ा', 'Added to My Vrat', 'माझी व्रते मध्ये जोडले')}
                 </Text>
                 <Text style={{ fontFamily: fontFamilies.interSemiBold, fontSize: 12, color: colors.saffronDeep }}>
-                  {contentByLang(lang, 'देखें →', 'View →')}
+                  {contentByLang(lang, 'देखें →', 'View →', 'पाहा →')}
                 </Text>
               </Pressable>
             )}
@@ -333,7 +333,7 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
             {/* About */}
             <View style={styles.block}>
               <Text style={[styles.blockHeading, { color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily) }]}>
-                {contentByLang(lang, 'महत्व', 'About')}
+                {contentByLang(lang, 'महत्व', 'About', 'महत्त्व')}
               </Text>
               <Text style={{ fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 14, lineHeight: 22, color: colors.inkSoft }}>
                 {meaningByLang(lang, rule.shortDescriptionHi, rule.shortDescriptionEn)}
@@ -344,7 +344,7 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
             {katha && (
               <View style={styles.block}>
                 <Text style={[styles.blockHeading, { color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily) }]}>
-                  {rule.id === 'purnima-vrat' ? contentByLang(lang, 'पूर्णिमा पर वैकल्पिक पाठ', 'Optional Purnima reading') : contentByLang(lang, 'कथा', 'Story')}
+                  {rule.id === 'purnima-vrat' ? contentByLang(lang, 'पूर्णिमा पर वैकल्पिक पाठ', 'Optional Purnima reading', 'पौर्णिमेला ऐच्छिक पाठ') : contentByLang(lang, 'कथा', 'Story')}
                 </Text>
                 <Pressable
                   onPress={openKatha}
@@ -374,7 +374,7 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
             {(upvas || vidhi) && (
               <View style={styles.block}>
                 <Text style={[styles.blockHeading, { color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily) }]}>
-                  {contentByLang(lang, upvas ? 'उपवास विधि' : 'पूजा विधि', 'How to observe')}
+                  {contentByLang(lang, upvas ? 'उपवास विधि' : 'पूजा विधि', 'How to observe', upvas ? 'उपवास विधी' : 'पूजा विधी')}
                 </Text>
                 {upvas && (
                   <View
@@ -402,7 +402,7 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
                         maxFontSizeMultiplier={1.25}
                         style={[styles.upvasRowLabel, pillTextStyle(lang, { fontFamily: fontFamilies.interSemiBold, fontSize: 11, letterSpacing: 0.6 }), { color: colors.saffronDeep }]}
                       >
-                        {contentByLang(lang, 'उपवास काल', 'Window')}
+                        {contentByLang(lang, 'उपवास काल', 'Window', 'उपवास काळ')}
                       </Text>
                       <Text style={[styles.upvasRowValueText, { fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), color: colors.inkSoft }]}>
                         {meaningByLang(lang, upvas.window.textHi, upvas.window.textEn)}
@@ -417,7 +417,7 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
                           maxFontSizeMultiplier={1.25}
                           style={[styles.upvasRowLabel, pillTextStyle(lang, { fontFamily: fontFamilies.interSemiBold, fontSize: 11, letterSpacing: 0.6 }), { color: colors.saffronDeep }]}
                         >
-                          {contentByLang(lang, 'पारण', 'Parana')}
+                          {contentByLang(lang, 'पारण', 'Parana', 'पारणे')}
                         </Text>
                         <View style={styles.upvasRowValueCol}>
                           <Text style={{ fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 13, lineHeight: 20, color: colors.inkSoft }}>
@@ -430,7 +430,7 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
                             >
                               <Text maxFontSizeMultiplier={1.25} style={{ fontFamily: fontFamilies.interSemiBold, fontSize: 12, color: colors.saffronDeep }}>
                                 {paranaDisplay.kind === 'window'
-                                  ? `${contentByLang(lang, 'पारण', 'Parana')} · ${formatDate(paranaDisplay.date, lang)} · ${
+                                  ? `${contentByLang(lang, 'पारण', 'Parana', 'पारणे')} · ${formatDate(paranaDisplay.date, lang)} · ${
                                       isSameCivilDay(paranaDisplay.start, paranaDisplay.end)
                                         ? formatRange(paranaDisplay.start, paranaDisplay.end)
                                         : `${formatClock(paranaDisplay.start)} – ${formatEndInstant(paranaDisplay.end, paranaDisplay.date, lang)}`
@@ -442,12 +442,12 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
                                   ? contentByLang(
                                       lang,
                                       `आपके पंचांग स्थान (${location.labelHi}) के सूर्योदय व तिथि-समाप्ति से परिकलित`,
-                                      `Computed from sunrise and tithi end at your Panchang location (${location.labelEn})`
+                                      `Computed from sunrise and tithi end at your Panchang location (${location.labelEn})`, `तुमच्या पंचांग स्थानाच्या (${location.labelHi}) सूर्योदय व तिथी-समाप्तीवरून गणना केलेले`
                                     )
                                   : contentByLang(
                                       lang,
                                       `आपके पंचांग स्थान (${location.labelHi}) के चंद्रोदय से परिकलित`,
-                                      `Computed from moonrise at your Panchang location (${location.labelEn})`
+                                      `Computed from moonrise at your Panchang location (${location.labelEn})`, `तुमच्या पंचांग स्थानाच्या (${location.labelHi}) चंद्रोदयावरून गणना केलेले`
                                     )}
                               </Text>
                             </View>
@@ -483,7 +483,7 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
                           accessibilityLabel={contentByLang(
                             lang,
                             `${vidhi.titleHi} पूजा विधि खोलें`,
-                            `Open ${vidhi.titleEn} puja vidhi`
+                            `Open ${vidhi.titleEn} puja vidhi`, `${vidhi.titleHi} पूजा विधी उघडा`
                           )}
                           style={({ pressed }) => [styles.kathaCard, { backgroundColor: colors.parchment, borderColor: colors.divider, borderRadius: radii.lg }, pressed && { opacity: 0.8 }]}
                         >
@@ -496,7 +496,7 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
                               {contentByLang(
                                 lang,
                                 `पूजा विधि · ${vidhi.steps.length} चरण · लगभग ${vidhi.durationHintMin} मिनट`,
-                                `Puja vidhi · ${vidhi.steps.length} steps · About ${vidhi.durationHintMin} min`
+                                `Puja vidhi · ${vidhi.steps.length} steps · About ${vidhi.durationHintMin} min`, `पूजा विधी · ${vidhi.steps.length} पायऱ्या · सुमारे ${vidhi.durationHintMin} मिनिटे`
                               )}
                             </Text>
                           </View>
@@ -522,7 +522,7 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
                     accessibilityLabel={contentByLang(
                       lang,
                       `${vidhi.titleHi} पूजा विधि खोलें`,
-                      `Open ${vidhi.titleEn} puja vidhi`
+                      `Open ${vidhi.titleEn} puja vidhi`, `${vidhi.titleHi} पूजा विधी उघडा`
                     )}
                     style={({ pressed }) => [styles.kathaCard, { backgroundColor: colors.parchmentSoft, borderColor: colors.divider, borderRadius: radii.lg }, elevation.card, pressed && { opacity: 0.8 }]}
                   >
@@ -535,7 +535,7 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
                         {contentByLang(
                           lang,
                           `${vidhi.steps.length} चरण · लगभग ${vidhi.durationHintMin} मिनट`,
-                          `${vidhi.steps.length} steps · About ${vidhi.durationHintMin} min`
+                          `${vidhi.steps.length} steps · About ${vidhi.durationHintMin} min`, `${vidhi.steps.length} पायऱ्या · सुमारे ${vidhi.durationHintMin} मिनिटे`
                         )}
                       </Text>
                     </View>
@@ -557,13 +557,13 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
             {daan && (
               <View style={styles.block}>
                 <Text style={[styles.blockHeading, { color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily) }]}>
-                  {contentByLang(lang, 'इस दिन का दान', "This day's daan")}
+                  {contentByLang(lang, 'इस दिन का दान', "This day's daan", 'या दिवसाचे दान')}
                 </Text>
                 <Pressable
                   onPress={() => navigation.navigate('DaanJourney', { occasionId: daan.id })}
                   testID="observance-daan-door"
                   accessibilityRole="button"
-                  accessibilityLabel={contentByLang(lang, `${daan.titleHi} — दान-यात्रा खोलें`, `Open the daan journey: ${daan.titleEn}`)}
+                  accessibilityLabel={contentByLang(lang, `${daan.titleHi} — दान-यात्रा खोलें`, `Open the daan journey: ${daan.titleEn}`, `${daan.titleHi} — दान-यात्रा उघडा`)}
                   style={({ pressed }) => [
                     styles.kathaCard,
                     { backgroundColor: colors.parchmentSoft, borderColor: colors.divider, borderRadius: radii.lg },
@@ -577,7 +577,7 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
                       {contentByLang(lang, daan.titleHi, daan.titleEn)}
                     </Text>
                     <Text style={{ ...captionFont(lang === 'en' ? daan.titleHi : daan.titleEn), fontSize: 13, color: colors.inkMuted, marginTop: 2 }}>
-                      {contentByLang(lang, 'महत्व से आरम्भ — दान-यात्रा', 'Begins with why — the daan journey')}
+                      {contentByLang(lang, 'महत्व से आरम्भ — दान-यात्रा', 'Begins with why — the daan journey', 'महत्त्वापासून आरंभ — दान-यात्रा')}
                     </Text>
                   </View>
                   <Text style={{ fontSize: 20, color: colors.inkMuted }}>›</Text>

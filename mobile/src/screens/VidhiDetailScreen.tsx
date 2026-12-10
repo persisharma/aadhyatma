@@ -144,17 +144,17 @@ export default function VidhiDetailScreen({ navigation, route }: Props) {
   const shareList = () => {
     const lines = vidhi.samagri.map((item) => {
       const qty = item.qty ? ` (${item.qty})` : '';
-      const opt = item.optional ? contentByLang(lang, ' — वैकल्पिक', ' — optional') : '';
+      const opt = item.optional ? contentByLang(lang, ' — वैकल्पिक', ' — optional', ' — ऐच्छिक') : '';
       return `• ${contentByLang(lang, item.itemHi, item.itemEn)}${qty}${opt}`;
     });
     const groceryLines = (bhog?.shoppingItems ?? []).map((item) => {
       const qty = item.qty ? ` (${item.qty})` : '';
-      const opt = item.optional ? contentByLang(lang, ' — वैकल्पिक', ' — optional') : '';
+      const opt = item.optional ? contentByLang(lang, ' — वैकल्पिक', ' — optional', ' — ऐच्छिक') : '';
       return `• ${contentByLang(lang, item.itemHi, item.itemEn)}${qty}${opt}`;
     });
     const title = contentByLang(lang, vidhi.titleHi, vidhi.titleEn);
-    const heading = contentByLang(lang, 'सामग्री सूची', 'Samagri list');
-    const groceryHeading = contentByLang(lang, 'भोग और रसोई', 'Bhog & kitchen');
+    const heading = contentByLang(lang, 'सामग्री सूची', 'Samagri list', 'सामग्री यादी');
+    const groceryHeading = contentByLang(lang, 'भोग और रसोई', 'Bhog & kitchen', 'भोग आणि स्वयंपाकघर');
     const grocerySection = groceryLines.length > 0 ? `\n\n${groceryHeading}\n${groceryLines.join('\n')}` : '';
     void shareWithRating(
       { message: withShareLinks(`${title} — ${heading}\n\n${lines.join('\n')}${grocerySection}`, lang) },
@@ -200,7 +200,7 @@ export default function VidhiDetailScreen({ navigation, route }: Props) {
           {contentByLang(
             lang,
             `लगभग ${vidhi.durationHintMin} मिनट`,
-            `About ${vidhi.durationHintMin} min`
+            `About ${vidhi.durationHintMin} min`, `सुमारे ${vidhi.durationHintMin} मिनिटे`
           )}
         </Text>
 
@@ -276,10 +276,10 @@ export default function VidhiDetailScreen({ navigation, route }: Props) {
             >
               <View style={styles.stepMeta}>
                 <Text style={{ fontFamily: titleFont, fontSize: 14.5, color: colors.ink }}>
-                  {contentByLang(lang, 'अपने पितरों की तिथियाँ जोड़ें', 'Add your remembrance dates')}
+                  {contentByLang(lang, 'अपने पितरों की तिथियाँ जोड़ें', 'Add your remembrance dates', 'तुमच्या पितरांच्या तिथी जोडा')}
                 </Text>
                 <Text style={{ fontFamily: bodyFont, fontSize: 12, lineHeight: 18, color: colors.inkMuted, marginTop: 2 }}>
-                  {contentByLang(lang, 'पितृ स्मरण में वार्षिक और पितृ पक्ष की तिथि देखें', 'See the annual and Pitru Paksha dates in Pitru Smaran')}
+                  {contentByLang(lang, 'पितृ स्मरण में वार्षिक और पितृ पक्ष की तिथि देखें', 'See the annual and Pitru Paksha dates in Pitru Smaran', 'पितृ स्मरण मध्ये वार्षिक आणि पितृ पक्षाची तिथी पाहा')}
                 </Text>
               </View>
               <Text style={{ color: colors.inkSoft, fontSize: 17 }}>›</Text>
@@ -300,11 +300,11 @@ export default function VidhiDetailScreen({ navigation, route }: Props) {
                 testID="vidhi-samagri-summary"
                 accessibilityRole="button"
                 accessibilityState={{ expanded: samagriExpanded }}
-                accessibilityLabel={contentByLang(lang, 'सामग्री तैयारी', 'Samagri preparation')}
+                accessibilityLabel={contentByLang(lang, 'सामग्री तैयारी', 'Samagri preparation', 'सामग्री तयारी')}
                 accessibilityHint={contentByLang(
                   lang,
                   samagriExpanded ? 'सूची छिपाने के लिए टैप करें' : 'सूची दिखाने के लिए टैप करें',
-                  samagriExpanded ? 'Tap to hide the checklist' : 'Tap to show the checklist'
+                  samagriExpanded ? 'Tap to hide the checklist' : 'Tap to show the checklist', samagriExpanded ? 'यादी लपवण्यासाठी टॅप करा' : 'यादी दाखवण्यासाठी टॅप करा'
                 )}
                 style={[
                   styles.summary,
@@ -320,16 +320,16 @@ export default function VidhiDetailScreen({ navigation, route }: Props) {
                   {contentByLang(
                     lang,
                     `${checkedCount} / ${samagriTotal} सामग्री तैयार`,
-                    `${checkedCount} / ${samagriTotal} items ready`
+                    `${checkedCount} / ${samagriTotal} items ready`, `${checkedCount} / ${samagriTotal} सामग्री तयार`
                   )}
                 </Text>
                 <Text style={[styles.summarySmall, { color: colors.inkSoft, fontFamily: bodyFont }]}>
                   {remainingCount === 0
-                    ? contentByLang(lang, 'सभी सामग्री तैयार है', 'Everything is ready')
+                    ? contentByLang(lang, 'सभी सामग्री तैयार है', 'Everything is ready', 'सर्व सामग्री तयार आहे')
                     : contentByLang(
                         lang,
                         `${remainingCount} वस्तुएँ बाकी हैं`,
-                        `${remainingCount} items remaining`
+                        `${remainingCount} items remaining`, `${remainingCount} वस्तू बाकी आहेत`
                       )}
                 </Text>
                 <View style={[styles.track, { backgroundColor: colors.parchmentDeep, borderRadius: radii.pill }]}>
@@ -409,7 +409,7 @@ export default function VidhiDetailScreen({ navigation, route }: Props) {
                         {item.optional ? (
                           <View style={[styles.optChip, { borderColor: colors.divider, borderRadius: radii.sm }]}>
                             <Text style={{ fontFamily: bodyFont, fontSize: 10, lineHeight: 15, color: colors.inkMuted }}>
-                              {contentByLang(lang, 'वैकल्पिक', 'optional')}
+                              {contentByLang(lang, 'वैकल्पिक', 'optional', 'ऐच्छिक')}
                             </Text>
                           </View>
                         ) : null}
@@ -421,7 +421,7 @@ export default function VidhiDetailScreen({ navigation, route }: Props) {
               {bhog && bhog.shoppingItems.length > 0 ? (
                 <View testID="vidhi-bhog-shopping-ledger" style={styles.bhogShopping}>
                   <Text style={[styles.phaseLabel, { color: activeColor, fontFamily: titleFont }]}>
-                    {contentByLang(lang, 'भोग और रसोई की खरीदारी', 'Bhog & kitchen shopping')}
+                    {contentByLang(lang, 'भोग और रसोई की खरीदारी', 'Bhog & kitchen shopping', 'भोग आणि स्वयंपाकघराची खरेदी')}
                   </Text>
                   {bhog.shoppingItems.map((item, index) => {
                     const itemKey = `bhog:${bhog.id}:${item.id}`;
@@ -462,7 +462,7 @@ export default function VidhiDetailScreen({ navigation, route }: Props) {
                         {item.optional ? (
                           <View style={[styles.optChip, { borderColor: colors.divider, borderRadius: radii.sm }]}>
                             <Text style={{ fontFamily: bodyFont, fontSize: 10, lineHeight: 15, color: colors.inkMuted }}>
-                              {contentByLang(lang, 'वैकल्पिक', 'optional')}
+                              {contentByLang(lang, 'वैकल्पिक', 'optional', 'ऐच्छिक')}
                             </Text>
                           </View>
                         ) : null}
@@ -475,7 +475,7 @@ export default function VidhiDetailScreen({ navigation, route }: Props) {
                 onPress={shareList}
                 testID="vidhi-share-list"
                 accessibilityRole="button"
-                accessibilityLabel={contentByLang(lang, 'सामग्री सूची साझा करें', 'Share samagri list')}
+                accessibilityLabel={contentByLang(lang, 'सामग्री सूची साझा करें', 'Share samagri list', 'सामग्री यादी शेअर करा')}
                 style={({ pressed }) => [
                   styles.ghostButton,
                   { borderColor: colors.goldTint, borderRadius: radii.md },
@@ -483,7 +483,7 @@ export default function VidhiDetailScreen({ navigation, route }: Props) {
                 ]}
               >
                 <Text style={{ fontFamily: bodyFont, fontSize: 15, color: actionColor }}>
-                  {contentByLang(lang, 'सूची साझा करें', 'Share list')}
+                  {contentByLang(lang, 'सूची साझा करें', 'Share list', 'यादी शेअर करा')}
                 </Text>
               </Pressable>
             </>
@@ -497,7 +497,7 @@ export default function VidhiDetailScreen({ navigation, route }: Props) {
                   accessibilityLabel={contentByLang(
                     lang,
                     `चरण ${resumeStep + 1} से पूजा जारी रखें`,
-                    `Resume puja from step ${resumeStep + 1}`
+                    `Resume puja from step ${resumeStep + 1}`, `पायरी ${resumeStep + 1} पासून पूजा सुरू ठेवा`
                   )}
                   style={({ pressed }) => [
                     styles.resumeRow,
@@ -506,7 +506,7 @@ export default function VidhiDetailScreen({ navigation, route }: Props) {
                   ]}
                 >
                   <Text style={{ fontFamily: bodyFont, fontSize: 14, color: activeColor }}>
-                    {`${contentByLang(lang, 'जहाँ थे वहीं से', 'Resume where you were')} · ${resumeStep + 1}/${vidhi.steps.length} ›`}
+                    {`${contentByLang(lang, 'जहाँ थे वहीं से', 'Resume where you were', 'जेथे होतात तेथूनच')} · ${resumeStep + 1}/${vidhi.steps.length} ›`}
                   </Text>
                 </Pressable>
               )}
@@ -528,7 +528,7 @@ export default function VidhiDetailScreen({ navigation, route }: Props) {
                       accessibilityLabel={contentByLang(
                         lang,
                         `चरण ${index + 1}। ${step.titleHi}`,
-                        `Step ${index + 1}. ${step.titleEn}`
+                        `Step ${index + 1}. ${step.titleEn}`, `पायरी ${index + 1}. ${step.titleHi}`
                       )}
                       style={({ pressed }) => [
                         styles.stepRow,
@@ -560,7 +560,7 @@ export default function VidhiDetailScreen({ navigation, route }: Props) {
                             }}
                           >
                             {step.mantra
-                              ? contentByLang(lang, '॥ मन्त्र सहित', '॥ with mantra')
+                              ? contentByLang(lang, '॥ मन्त्र सहित', '॥ with mantra', '॥ मंत्रासह')
                               : step.ref?.kind === 'katha'
                                 ? contentByLang(lang, 'कथा पाठ', 'Katha reading')
                                 : step.ref?.kind === 'gita'
@@ -584,7 +584,7 @@ export default function VidhiDetailScreen({ navigation, route }: Props) {
                 accessibilityLabel={contentByLang(
                   lang,
                   isPersonalTithi ? 'स्मरण आरम्भ करें' : 'पूजा प्रारम्भ करें',
-                  isPersonalTithi ? 'Begin remembrance' : 'Begin puja'
+                  isPersonalTithi ? 'Begin remembrance' : 'Begin puja', isPersonalTithi ? 'स्मरण आरंभ करा' : 'पूजा प्रारंभ करा'
                 )}
                 style={({ pressed }) => [
                   styles.primaryButton,
@@ -596,7 +596,7 @@ export default function VidhiDetailScreen({ navigation, route }: Props) {
                   {contentByLang(
                     lang,
                     isPersonalTithi ? 'स्मरण आरम्भ करें' : 'पूजा प्रारम्भ करें',
-                    isPersonalTithi ? 'Begin remembrance' : 'Begin the puja'
+                    isPersonalTithi ? 'Begin remembrance' : 'Begin the puja', isPersonalTithi ? 'स्मरण आरंभ करा' : 'पूजा प्रारंभ करा'
                   )}
                 </Text>
               </Pressable>

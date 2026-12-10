@@ -24,7 +24,7 @@ export function panchangElementLine(e: PanchangElement, referenceDay: Date, lang
 type PanchangShare = { p: PanchangData; md: MuhuratDay; lang: Lang; cityLabel: string; isToday: boolean };
 
 const titleFor = (lang: Lang, isToday: boolean) =>
-  isToday ? contentByLang(lang, 'आज का पंचांग', "Today's Panchang") : contentByLang(lang, 'इस दिन का पंचांग', "This Day's Panchang");
+  isToday ? contentByLang(lang, 'आज का पंचांग', "Today's Panchang", 'आजचे पंचांग') : contentByLang(lang, 'इस दिन का पंचांग', "This Day's Panchang", 'या दिवसाचे पंचांग');
 
 /**
  * "Send as text" for the पूर्ण पंचांग card (design.md §33a): the day as plain lines —

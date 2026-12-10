@@ -142,7 +142,7 @@ export default function ObservanceListScreen({ route, navigation }: Props) {
           <TextField testID="observance-list-search"
             value={query}
             onChangeText={setQuery}
-            placeholder={contentByLang(lang, 'इस सूची में खोजें…', 'Search within this list…')}
+            placeholder={contentByLang(lang, 'इस सूची में खोजें…', 'Search within this list…', 'या यादीत शोधा…')}
             style={styles.search}
           />
           <AreaFilterChips
@@ -181,7 +181,7 @@ export default function ObservanceListScreen({ route, navigation }: Props) {
           })}
           {filtered.length === 0 && (
             <Text style={{ fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 13, color: colors.inkMuted, marginTop: 24, textAlign: 'center' }}>
-              {followingOnly ? contentByLang(lang, 'यहाँ कोई सहेजा हुआ व्रत नहीं है। सभी में जाकर स्मरण घंटी दबाएँ।', 'No saved observances here. Choose All and tap its reminder bell to save it.') : contentByLang(lang, 'कोई परिणाम नहीं।', 'No matches.')}
+              {followingOnly ? contentByLang(lang, 'यहाँ कोई सहेजा हुआ व्रत नहीं है। सभी में जाकर स्मरण घंटी दबाएँ।', 'No saved observances here. Choose All and tap its reminder bell to save it.', 'येथे एकही जतन केलेले व्रत नाही. सर्व मध्ये जाऊन स्मरण घंटी दाबा.') : contentByLang(lang, 'कोई परिणाम नहीं।', 'No matches.', 'कोणतेही निकाल नाहीत.')}
             </Text>
           )}
         </ScrollView>

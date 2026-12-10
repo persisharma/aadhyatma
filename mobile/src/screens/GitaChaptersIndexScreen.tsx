@@ -89,7 +89,7 @@ export function GitaStyleChapters({ isBhagavatam = false, beforeChapters, onBack
         >
           {beforeChapters}
           {isBhagavatam && <Text style={[typography.catalogBody, { textAlign: 'center', color: colors.inkMuted, fontFamily: cardFontByLang(lang) }]}>
-            {contentByLang(lang, 'चयनित पाठ', 'Selected readings')}
+            {contentByLang(lang, 'चयनित पाठ', 'Selected readings', 'निवडक पाठ')}
           </Text>}
           <GranthProgressScope sourceId={sourceId}>
             {chapters.map((chapter) => (

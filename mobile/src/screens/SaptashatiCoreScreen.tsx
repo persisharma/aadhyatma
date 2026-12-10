@@ -79,7 +79,7 @@ export default function SaptashatiCoreScreen({ navigation }: NativeStackScreenPr
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingHorizontal: spacing.readingGutter, gap: spacing.md, paddingBottom: 48 }}
       >
-        <ListingScope testID="saptashati-collection-scope">{contentByLang(lang, '१३ अध्याय · ७०० पारम्परिक पाठांश', '13 chapters · 700 traditionally numbered passages')}</ListingScope>
+        <ListingScope testID="saptashati-collection-scope">{contentByLang(lang, '१३ अध्याय · ७०० पारम्परिक पाठांश', '13 chapters · 700 traditionally numbered passages', '१३ अध्याय · ७०० पारंपरिक पाठांश')}</ListingScope>
         {groups.map((group) => (
           <View key={group.en} style={{ gap: spacing.md }}>
             <View testID={group.testID}>

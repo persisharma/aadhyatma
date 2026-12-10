@@ -126,7 +126,7 @@ export default function WidgetGalleryScreen({ navigation }: Props) {
           {pick(lang, { hi: 'हर विजेट का अपना आकार है। चौड़े में श्लोक के लिए अधिक जगह है, लंबे श्लोक टैप करके पूरे पढ़ें। छोटा पंचांग एक नज़र में दिखता है।', en: 'Each widget has its own sizes. Wide gives verses more room, and long verses open fully on tap; Small keeps the Panchang at a glance.', gu: 'દરેક વિજેટ અલગ છે — જે જોઈએ તે, જે કદમાં જોઈએ તે ઉમેરો. પહોળા વિજેટમાં શ્લોકને વધુ જગ્યા મળે છે; લાંબો શ્લોક ટૅપ કરીને આખો વાંચો. પંચાંગ નાનામાં એક નજરનું રહે છે.', kn: 'ಪ್ರತಿ ವಿಜೆಟ್ ಪ್ರತ್ಯೇಕ — ಬೇಕಾದದ್ದನ್ನು, ಬೇಕಾದ ಗಾತ್ರದಲ್ಲಿ ಸೇರಿಸಿ. ಅಗಲದ ವಿಜೆಟ್‌ನಲ್ಲಿ ಶ್ಲೋಕಕ್ಕೆ ಹೆಚ್ಚು ಜಾಗ; ದೀರ್ಘ ಶ್ಲೋಕವನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ ಸಂಪೂರ್ಣ ಓದಿ. ಪಂಚಾಂಗ ಚಿಕ್ಕದರಲ್ಲಿ ಒಂದೇ ನೋಟ.', mr: 'प्रत्येक विजेटचा स्वतःचा आकार आहे. रुंद विजेटमध्ये श्लोकाला अधिक जागा आहे; लांब श्लोक टॅप करून पूर्ण वाचा. लहान पंचांग एका दृष्टीक्षेपात दिसते.', te: 'ప్రతి విడ్జెట్‌కు దాని సొంత పరిమాణాలు ఉన్నాయి. వెడల్పాటి విడ్జెట్‌లో శ్లోకానికి ఎక్కువ చోటు; పొడవైన శ్లోకాన్ని ట్యాప్ చేసి పూర్తిగా చదవండి. చిన్న పంచాంగం ఒక్క చూపులో కనిపిస్తుంది.' })}
         </Text>
         <View style={styles.grid}>
-          <Preview heritageImages={heritageImages} vividImages={vividImages} contentReady={!!verse} appearance={verse ? appearance : 'day'} subject={verse?.artKey ?? 'prayer'} content="verse" title={contentByLang(lang, 'आज का श्लोक', 'Today’s verse')} accessibilityLabel="Daily verse widget preview" verseArtPadding={verseArtPadding} colors={colors} eyebrowStyle={eyebrowStyle} lang={lang} bodyFont={bodyFont} configured={configured} pinSupported={pinSupported} onPin={pin}>
+          <Preview heritageImages={heritageImages} vividImages={vividImages} contentReady={!!verse} appearance={verse ? appearance : 'day'} subject={verse?.artKey ?? 'prayer'} content="verse" title={contentByLang(lang, 'आज का श्लोक', 'Today’s verse', 'आजचा श्लोक')} accessibilityLabel="Daily verse widget preview" verseArtPadding={verseArtPadding} colors={colors} eyebrowStyle={eyebrowStyle} lang={lang} bodyFont={bodyFont} configured={configured} pinSupported={pinSupported} onPin={pin}>
             {/* The facsimile stands in for the recommended (wide) cell, which
                 renders the whole verse with authored line breaks — not the
                 small-cell excerpt (design.md §59). */}
@@ -134,7 +134,7 @@ export default function WidgetGalleryScreen({ navigation }: Props) {
             {verse ? <Text numberOfLines={2} style={[styles.meta, { color: versePalette.inkMuted, fontFamily: bodyFont }]}>{widgetText(verse.source, lang)}</Text> : null}
             {verse && previewVerseDense ? <Text style={[styles.meta, { color: versePalette.accent, fontFamily: bodyFont }]}>{pick(lang, { hi: 'पूरा श्लोक पढ़ें ›', en: 'Tap to read full verse ›', gu: 'આખો શ્લોક વાંચો ›', kn: 'ಪೂರ್ಣ ಶ್ಲೋಕ ಓದಿ ›', mr: 'पूर्ण श्लोक वाचा ›', te: 'పూర్తి శ్లోకం చదవండి ›' })}</Text> : null}
           </Preview>
-          <Preview heritageImages={heritageImages} vividImages={vividImages} contentReady={!!day} appearance={day ? appearance : 'day'} subject="panchang" content="panchang" title={day && payloadState.kind === 'ready' ? `${widgetText(day.representedDate, lang)} · ${widgetText(payloadState.payload.panchang.cityLabel, lang)}` : contentByLang(lang, 'आज का पंचांग', 'Today’s Panchang')} accessibilityLabel="Panchang widget preview" colors={colors} eyebrowStyle={eyebrowStyle} lang={lang} bodyFont={bodyFont} configured={configured} pinSupported={pinSupported} onPin={pin}>
+          <Preview heritageImages={heritageImages} vividImages={vividImages} contentReady={!!day} appearance={day ? appearance : 'day'} subject="panchang" content="panchang" title={day && payloadState.kind === 'ready' ? `${widgetText(day.representedDate, lang)} · ${widgetText(payloadState.payload.panchang.cityLabel, lang)}` : contentByLang(lang, 'आज का पंचांग', 'Today’s Panchang', 'आजचे पंचांग')} accessibilityLabel="Panchang widget preview" colors={colors} eyebrowStyle={eyebrowStyle} lang={lang} bodyFont={bodyFont} configured={configured} pinSupported={pinSupported} onPin={pin}>
             {day && tithi && payloadState.kind === 'ready' ? <View style={{ gap: 6, justifyContent: 'center', flex: 1 }}>
               <Text numberOfLines={1} style={{ color: panchangPalette.accent, fontSize: 11, fontFamily: bodyFont }}>{widgetText(day.representedDate, lang)} · {widgetText(payloadState.payload.panchang.cityLabel, lang)}</Text>
               <View style={{ flexDirection: 'row', gap: 7, alignItems: 'center' }}>
@@ -162,16 +162,16 @@ export default function WidgetGalleryScreen({ navigation }: Props) {
           </Preview>
           <Preview content="japam" title={contentByLang(lang, 'जप-साधना', 'Japam practice')} accessibilityLabel="Japam widget preview" colors={colors} eyebrowStyle={eyebrowStyle} lang={lang} bodyFont={bodyFont} configured={configured} pinSupported={pinSupported} onPin={pin}>
             <Text style={[styles.headline, { color: colors.ink, fontFamily: titleFont }]}>{japam ? `${japam.totalBeads} / 108` : recovery}</Text>
-            {japam ? <Text style={[styles.meta, { color: WIDGET_TEXT_TOKENS.inkMuted }]}>{japam.totalRounds} {contentByLang(lang, 'माला', 'rounds')} · {japam.japaStreak} {contentByLang(lang, 'जप-दिन', 'Japam days')}</Text> : null}
+            {japam ? <Text style={[styles.meta, { color: WIDGET_TEXT_TOKENS.inkMuted }]}>{japam.totalRounds} {contentByLang(lang, 'माला', 'rounds', 'माळा')} · {japam.japaStreak} {contentByLang(lang, 'जप-दिन', 'Japam days', 'जप-दिवस')}</Text> : null}
           </Preview>
         </View>
         <View style={[styles.instructions, { backgroundColor: colors.parchmentSoft, borderColor: colors.divider }]}>
-          <Text style={[styles.instructionsTitle, { color: colors.ink, fontFamily: titleFont }]}>{contentByLang(lang, 'कैसे जोड़ें', 'How to add')}</Text>
+          <Text style={[styles.instructionsTitle, { color: colors.ink, fontFamily: titleFont }]}>{contentByLang(lang, 'कैसे जोड़ें', 'How to add', 'कसे जोडावे')}</Text>
           <Text style={[styles.instruction, { color: colors.inkSoft, fontFamily: bodyFont }]}>{Platform.OS === 'ios'
             ? pick(lang, { hi: '1. होम स्क्रीन को दबाकर रखें  2. संपादित करें या + चुनें  3. “Vedansh” खोजें  4. विजेट चुनें, बग़ल में स्वाइप कर आकार चुनें, फिर जोड़ें', en: '1. Long-press the Home Screen  2. Tap Edit or +  3. Search “Vedansh”  4. Pick a widget, swipe sideways for its size, then add it', gu: '1. હોમ સ્ક્રીન દબાવી રાખો  2. Edit અથવા +  3. “Vedansh” શોધો  4. વિજેટ પસંદ કરો, બાજુમાં સ્વાઇપ કરી કદ પસંદ કરો, પછી ઉમેરો', kn: '1. ಹೋಮ್ ಸ್ಕ್ರೀನ್ ಒತ್ತಿಹಿಡಿಯಿರಿ  2. Edit ಅಥವಾ +  3. “Vedansh” ಹುಡುಕಿ  4. ವಿಜೆಟ್ ಆಯ್ಕೆಮಾಡಿ, ಪಕ್ಕಕ್ಕೆ ಸ್ವೈಪ್ ಮಾಡಿ ಗಾತ್ರ ಆರಿಸಿ, ನಂತರ ಸೇರಿಸಿ', mr: '1. होम स्क्रीन दाबून धरा  2. Edit किंवा + निवडा  3. “Vedansh” शोधा  4. विजेट निवडा, बाजूला स्वाइप करून आकार निवडा, मग जोडा', te: '1. హోమ్ స్క్రీన్‌ను నొక్కి పట్టుకోండి  2. Edit లేదా + నొక్కండి  3. “Vedansh” వెతకండి  4. విడ్జెట్ ఎంచుకుని, పక్కకు స్వైప్ చేసి పరిమాణం ఎంచుకోండి, ఆపై జోడించండి' })
             : pick(lang, { hi: 'होम स्क्रीन को दबाकर रखें, Widgets खोलें और Vedansh चुनें। जोड़ने के बाद विजेट को दबाकर रखें और किनारे खींचकर आकार बदलें।', en: 'Long-press the Home Screen, open Widgets, and choose Vedansh. After adding, long-press the widget and drag its edges to resize.', gu: 'હોમ સ્ક્રીન દબાવી રાખો, Widgets ખોલો અને Vedansh પસંદ કરો. ઉમેર્યા પછી વિજેટ દબાવી રાખી કિનારી ખેંચીને કદ બદલો.', kn: 'ಹೋಮ್ ಸ್ಕ್ರೀನ್ ಒತ್ತಿಹಿಡಿದು Widgets ತೆರೆಯಿರಿ ಮತ್ತು Vedansh ಆಯ್ಕೆಮಾಡಿ. ಸೇರಿಸಿದ ನಂತರ ವಿಜೆಟ್ ಒತ್ತಿಹಿಡಿದು ಅಂಚುಗಳನ್ನು ಎಳೆದು ಗಾತ್ರ ಬದಲಿಸಿ.', mr: 'होम स्क्रीन दाबून धरा, Widgets उघडा आणि Vedansh निवडा. जोडल्यानंतर विजेट दाबून धरा आणि कडा ओढून आकार बदला.', te: 'హోమ్ స్క్రీన్‌ను నొక్కి పట్టుకుని, Widgets తెరిచి Vedansh ఎంచుకోండి. జోడించిన తర్వాత విడ్జెట్‌ను నొక్కి పట్టుకుని అంచులను లాగి పరిమాణం మార్చండి.' })}</Text>
         </View>
-        <Text style={[styles.note, { color: colors.inkMuted, fontFamily: bodyFont }]}>{contentByLang(lang, 'विजेट पुराने आँकड़ों को आज का बताकर नहीं दिखाते।', 'Widgets never present stale information as today’s.')}</Text>
+        <Text style={[styles.note, { color: colors.inkMuted, fontFamily: bodyFont }]}>{contentByLang(lang, 'विजेट पुराने आँकड़ों को आज का बताकर नहीं दिखाते।', 'Widgets never present stale information as today’s.', 'विजेट जुनी माहिती आजची म्हणून दाखवत नाहीत.')}</Text>
       </ScrollView>
     </SafeAreaView>
   );
@@ -246,7 +246,7 @@ function Preview({ heritageImages = {}, vividImages = {}, contentReady = true, a
       })}
     </View>
     {canPin ? <Pressable testID={`widget-add-${content}`} accessibilityRole="button" accessibilityLabel={`Add Vedansh ${content} widget`} onPress={() => onPin(content)} style={({ pressed }) => [styles.button, { backgroundColor: colors.saffronDeep }, pressed && { opacity: .75 }]}>
-      <Text style={[styles.buttonText, { color: colors.onPrimary }]}>{pinSupported ? contentByLang(lang, 'यह विजेट जोड़ें', 'Add this widget') : contentByLang(lang, 'जोड़ने के चरण देखें', 'View add steps')}</Text>
+      <Text style={[styles.buttonText, { color: colors.onPrimary }]}>{pinSupported ? contentByLang(lang, 'यह विजेट जोड़ें', 'Add this widget', 'हे विजेट जोडा') : contentByLang(lang, 'जोड़ने के चरण देखें', 'View add steps', 'जोडण्याच्या पायऱ्या पाहा')}</Text>
     </Pressable> : null}
   </>;
   return <View style={cardStyle}>{body}</View>;

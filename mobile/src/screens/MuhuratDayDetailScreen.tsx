@@ -205,13 +205,13 @@ export default function MuhuratDayDetailScreen({ navigation, route }: Props) {
                 <View style={[styles.tierPill, { backgroundColor: colors.goldChipBg, borderRadius: radii.sm }]}>
                   <Text style={{ fontFamily: titleFont, fontSize: 12, color: colors.saffronDeep, lineHeight: 19 }}>
                     {contentByLang(lang, TIER_LABELS[data.v.tier].hi, TIER_LABELS[data.v.tier].en)}
-                    {contentByLang(lang, ' · दृक्पंचांग पद्धति', ' · DrikPanchang convention')}
+                    {contentByLang(lang, ' · दृक्पंचांग पद्धति', ' · DrikPanchang convention', ' · दृक्पंचांग पद्धत')}
                   </Text>
                 </View>
                 {data.v.windows[0] && (
                   <View style={[styles.best, { borderTopColor: colors.divider }]}>
                     <Text style={[sectionLabelStyle, { marginTop: 0, marginBottom: 2, textAlign: 'center' }]}>
-                      {contentByLang(lang, 'सर्वोत्तम समय', 'Best time')}
+                      {contentByLang(lang, 'सर्वोत्तम समय', 'Best time', 'सर्वोत्तम वेळ')}
                     </Text>
                     <Text style={{ fontFamily: typography.cardHindi.fontFamily, fontSize: 22, color: colors.ink, textAlign: 'center', lineHeight: 33 }}>
                       {formatRange(data.v.windows[0].start, data.v.windows[0].end)}
@@ -231,7 +231,7 @@ export default function MuhuratDayDetailScreen({ navigation, route }: Props) {
               <>
                 <View style={[styles.tierPill, { backgroundColor: colors.avoidChipBg, borderRadius: radii.sm }]}>
                   <Text style={{ fontFamily: titleFont, fontSize: 12, color: colors.avoidDeep, lineHeight: 19 }}>
-                    {contentByLang(lang, 'इस कार्य हेतु उपयुक्त नहीं', 'Not suitable for this occasion')}
+                    {contentByLang(lang, 'इस कार्य हेतु उपयुक्त नहीं', 'Not suitable for this occasion', 'या कार्यासाठी योग्य नाही')}
                   </Text>
                 </View>
                 {/* PRD-27: name the present doshas at the answer (the checklist
@@ -280,11 +280,11 @@ export default function MuhuratDayDetailScreen({ navigation, route }: Props) {
             style={[styles.timingsLink, { borderColor: colors.border, backgroundColor: colors.surface, borderRadius: radii.pill }, elevation.subtle]}
           >
             <Text style={{ fontFamily: titleFont, fontSize: 14, color: colors.saffronDeep, lineHeight: 22 }}>
-              {contentByLang(lang, 'दिन के सभी शुभ समय', "Day's full timings")} ›
+              {contentByLang(lang, 'दिन के सभी शुभ समय', "Day's full timings", 'दिवसातील सर्व शुभ वेळा')} ›
             </Text>
           </Pressable>
 
-          <Text style={sectionLabelStyle}>{contentByLang(lang, 'यह तिथि क्यों?', 'Why this date')}</Text>
+          <Text style={sectionLabelStyle}>{contentByLang(lang, 'यह तिथि क्यों?', 'Why this date', 'ही तारीख का?')}</Text>
           <View style={[styles.evidence, { borderColor: colors.border, backgroundColor: colors.surface, borderRadius: radii.md }, elevation.card]}>
             <KV
               k={contentByLang(lang, 'नक्षत्र', 'Nakshatra')}
@@ -297,7 +297,7 @@ export default function MuhuratDayDetailScreen({ navigation, route }: Props) {
               verdict={data.v.factors.nakshatra ? contentByLang(lang, 'अनुकूल', 'Favourable') : contentByLang(lang, 'सामान्य', 'Neutral')}
             />
             <KV
-              k={contentByLang(lang, 'तिथि', 'Tithi')}
+              k={contentByLang(lang, 'तिथि', 'Tithi', 'तिथी')}
               v={windowAnga ? tithiName(windowAnga.tithiIndex) : contentByLang(lang, data.p.tithi.nameHi, data.p.tithi.nameEn)}
               sub={
                 windowAnga && windowAnga.tithiIndex !== data.v.sunriseAnga.tithiIndex
@@ -318,7 +318,7 @@ export default function MuhuratDayDetailScreen({ navigation, route }: Props) {
               <KV
                 k={contentByLang(lang, 'लग्न', 'Lagna')}
                 v={rashiName(best.lagnaRashiIndex)}
-                sub={contentByLang(lang, 'पूरे समय-खंड पर', 'Prevails over the whole window')}
+                sub={contentByLang(lang, 'पूरे समय-खंड पर', 'Prevails over the whole window', 'संपूर्ण कालखंडात')}
                 verdict={best.factors.lagna ? contentByLang(lang, 'अनुकूल', 'Favourable') : contentByLang(lang, 'सामान्य', 'Neutral')}
               />
             )}
@@ -334,14 +334,14 @@ export default function MuhuratDayDetailScreen({ navigation, route }: Props) {
                       ? HORA_NAMES_HI[best.horaRuler]
                       : transliterateDevanagari(HORA_NAMES_HI[best.horaRuler], lang)
                 } ${contentByLang(lang, 'होरा', 'hora')}`}
-                sub={contentByLang(lang, 'श्रेणी नहीं बदलता', 'Evidence only — never changes the tier')}
-                verdict={contentByLang(lang, 'साक्ष्य', 'Evidence')}
+                sub={contentByLang(lang, 'श्रेणी नहीं बदलता', 'Evidence only — never changes the tier', 'श्रेणी बदलत नाही')}
+                verdict={contentByLang(lang, 'साक्ष्य', 'Evidence', 'पुरावा')}
               />
             )}
           </View>
 
           <Text style={sectionLabelStyle}>
-            {data.v.tier === 'excluded' ? contentByLang(lang, 'दोष', 'Doshas') : contentByLang(lang, 'दोष रहित', 'Clear of doshas')}
+            {data.v.tier === 'excluded' ? contentByLang(lang, 'दोष', 'Doshas') : contentByLang(lang, 'दोष रहित', 'Clear of doshas', 'दोषरहित')}
           </Text>
           <View style={[styles.evidence, { borderColor: colors.border, backgroundColor: colors.surface, borderRadius: radii.md }, elevation.card]}>
             {rule.doshas.map((d) => {
@@ -361,7 +361,7 @@ export default function MuhuratDayDetailScreen({ navigation, route }: Props) {
                       lineHeight: 20,
                     }}
                   >
-                    {hit ? contentByLang(lang, 'उपस्थित', 'Present') : contentByLang(lang, 'नहीं', 'Clear')}
+                    {hit ? contentByLang(lang, 'उपस्थित', 'Present') : contentByLang(lang, 'नहीं', 'Clear', 'नाही')}
                   </Text>
                 </View>
               );
@@ -370,7 +370,7 @@ export default function MuhuratDayDetailScreen({ navigation, route }: Props) {
 
           {(data.v.windows.length > 1 || data.v.bhadra) && (
             <>
-              <Text style={sectionLabelStyle}>{contentByLang(lang, 'दिन के अन्य शुभ समय', 'Other windows that day')}</Text>
+              <Text style={sectionLabelStyle}>{contentByLang(lang, 'दिन के अन्य शुभ समय', 'Other windows that day', 'दिवसातील इतर शुभ वेळा')}</Text>
               {/* भद्रा struck through in place — the Rahu Kaal treatment
                   (design.md §60): the user sees it was considered, and why the
                   morning is gone. */}
@@ -421,7 +421,7 @@ export default function MuhuratDayDetailScreen({ navigation, route }: Props) {
               lineHeight: 18,
             }}
           >
-            {contentByLang(lang, 'परम्पराएँ भिन्न हो सकती हैं। पुरोहित से पुष्टि करें।', 'Traditions may differ — confirm with your purohit.')}
+            {contentByLang(lang, 'परम्पराएँ भिन्न हो सकती हैं। पुरोहित से पुष्टि करें।', 'Traditions may differ — confirm with your purohit.', 'परंपरा वेगवेगळ्या असू शकतात. पुरोहितांकडून खात्री करून घ्या.')}
           </Text>
         </ScrollView>
       )}

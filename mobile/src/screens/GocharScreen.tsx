@@ -184,9 +184,9 @@ export default function GocharScreen({ navigation }: Props) {
                 ? contentByLang(
                   lang,
                   `आज के ग्रह ${profile.name} की कुंडली में`,
-                  `Today’s grahas in ${profile.name}’s chart`
+                  `Today’s grahas in ${profile.name}’s chart`, `आजचे ग्रह ${profile.name} यांच्या कुंडलीत`
                 )
-                : contentByLang(lang, 'आज के ग्रह आपकी कुंडली में', 'Today’s grahas in your chart')}
+                : contentByLang(lang, 'आज के ग्रह आपकी कुंडली में', 'Today’s grahas in your chart', 'आजचे ग्रह तुमच्या कुंडलीत')}
             </Text>
           </View>
         </View>
@@ -294,7 +294,7 @@ export default function GocharScreen({ navigation }: Props) {
                 ]}
               >
                 <Text style={[styles.createText, { color: colors.saffronDeep }]}>
-                  {contentByLang(lang, 'जन्म कुंडली बनाएँ', 'Create Kundali')}
+                  {contentByLang(lang, 'जन्म कुंडली बनाएँ', 'Create Kundali', 'जन्म कुंडली तयार करा')}
                 </Text>
               </Pressable>
             </>
@@ -378,9 +378,9 @@ export default function GocharScreen({ navigation }: Props) {
                 >
                   {[
                     contentByLang(lang, 'ग्रह', 'Graha'),
-                    contentByLang(lang, 'राशि', 'Sign'),
-                    contentByLang(lang, 'चन्द्र से', 'From Moon'),
-                    contentByLang(lang, 'लग्न से', 'From Lagna'),
+                    contentByLang(lang, 'राशि', 'Sign', 'राशी'),
+                    contentByLang(lang, 'चन्द्र से', 'From Moon', 'चंद्रापासून'),
+                    contentByLang(lang, 'लग्न से', 'From Lagna', 'लग्नापासून'),
                   ].map((head, index) => (
                     <Text
                       key={head}
@@ -470,7 +470,7 @@ export default function GocharScreen({ navigation }: Props) {
                     {contentByLang(
                       lang,
                       'पारम्परिक रूप से सहायक भाव में · ℞ वक्री',
-                      'In a traditionally supportive house · ℞ retrograde'
+                      'In a traditionally supportive house · ℞ retrograde', 'पारंपरिकदृष्ट्या सहायक भावात · ℞ वक्री'
                     )}
                   </Text>
                 </View>
@@ -571,7 +571,7 @@ export default function GocharScreen({ navigation }: Props) {
                           {contentByLang(
                             lang,
                             `चन्द्र ${RASHI_NAMES_HI[day.moonRashiIndex]} · ${day.chandraBalaHouse} भाव · ${day.taraBala.nameHi}`,
-                            `Moon ${RASHI_NAMES_EN[day.moonRashiIndex]} · ${ordinal(day.chandraBalaHouse)} · ${day.taraBala.nameEn}`
+                            `Moon ${RASHI_NAMES_EN[day.moonRashiIndex]} · ${ordinal(day.chandraBalaHouse)} · ${day.taraBala.nameEn}`, `चंद्र ${RASHI_NAMES_HI[day.moonRashiIndex]} · ${day.chandraBalaHouse} भाव · ${day.taraBala.nameHi}`
                           )}
                         </Text>
                         <Text
@@ -600,7 +600,7 @@ export default function GocharScreen({ navigation }: Props) {
                       {contentByLang(
                         lang,
                         'आधार: चन्द्र बल व तारा बल — पारम्परिक दृष्टि, अंक या निर्णय नहीं।',
-                        'Basis: chandra bala and tara bala — a traditional lens, not a rating or verdict.'
+                        'Basis: chandra bala and tara bala — a traditional lens, not a rating or verdict.', 'आधार: चंद्र बल व तारा बल — पारंपरिक दृष्टी, गुण किंवा निर्णय नाही.'
                       )}
                     </Text>
                   </View>
@@ -653,7 +653,7 @@ export default function GocharScreen({ navigation }: Props) {
                         {contentByLang(
                           lang,
                           `शनि का अगला राशि-प्रवेश · ${formatDay(sadeSati.nextTransitionAt, lang)}`,
-                          `Saturn’s next sign change · ${formatDay(sadeSati.nextTransitionAt, lang)}`
+                          `Saturn’s next sign change · ${formatDay(sadeSati.nextTransitionAt, lang)}`, `शनीचा पुढील राशी-प्रवेश · ${formatDay(sadeSati.nextTransitionAt, lang)}`
                         )}
                       </Text>
                     )}
@@ -673,7 +673,7 @@ export default function GocharScreen({ navigation }: Props) {
                         ]}
                       >
                         <Text style={[styles.practiceLinkText, { color: colors.saffronDeep }]}>
-                          {contentByLang(lang, 'शनि अष्टकम् पढ़ें', 'Read Shani Ashtakam')} ›
+                          {contentByLang(lang, 'शनि अष्टकम् पढ़ें', 'Read Shani Ashtakam', 'शनि अष्टकम् वाचा')} ›
                         </Text>
                       </Pressable>
                     )}
@@ -694,7 +694,7 @@ export default function GocharScreen({ navigation }: Props) {
                   ]}
                 >
                   <Text style={[styles.legendText, { color: colors.inkMuted }]}>
-                    {contentByLang(lang, 'गणना हो रही है…', 'Calculating…')}
+                    {contentByLang(lang, 'गणना हो रही है…', 'Calculating…', 'गणना सुरू आहे…')}
                   </Text>
                 </View>
               ) : (

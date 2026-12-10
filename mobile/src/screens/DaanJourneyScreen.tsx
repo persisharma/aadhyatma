@@ -132,14 +132,14 @@ export default function DaanJourneyScreen({ navigation, route }: Props) {
           style={styles.skip}
         >
           <Text style={{ fontFamily: bodyFont, fontSize: 12.5, color: colors.inkMuted }}>
-            {contentByLang(lang, 'पहले से जानता हूँ — सीधे दान-द्वार ›', 'Skip to the daan-dwaar ›')}
+            {contentByLang(lang, 'पहले से जानता हूँ — सीधे दान-द्वार ›', 'Skip to the daan-dwaar ›', 'आधीच माहीत आहे — थेट दान-द्वार ›')}
           </Text>
         </Pressable>
 
         {/* महत्व */}
         <ProseReadingCard
           illustration={getDaanBackground()}
-          heading={<Text style={sectionLabelStyle}>{contentByLang(lang, 'महत्व', 'Why')}</Text>}
+          heading={<Text style={sectionLabelStyle}>{contentByLang(lang, 'महत्व', 'Why', 'महत्त्व')}</Text>}
         >
           <Text style={{ fontFamily: bodyFont, fontSize: 13.5, lineHeight: 22, color: colors.inkSoft }}>
             {mahatva}
@@ -183,7 +183,7 @@ export default function DaanJourneyScreen({ navigation, route }: Props) {
                   style={[styles.chipBtn, { borderColor: colors.saffron, borderRadius: radii.pill, alignSelf: 'center' }]}
                 >
                   <Text style={{ fontFamily: titleFont, fontSize: 12.5, color: colors.saffronDeep }}>
-                    {contentByLang(lang, 'गीता में पढ़ें ›', 'Read in the Gita ›')}
+                    {contentByLang(lang, 'गीता में पढ़ें ›', 'Read in the Gita ›', 'गीतेत वाचा ›')}
                   </Text>
                 </Pressable>
               ) : null}
@@ -210,7 +210,7 @@ export default function DaanJourneyScreen({ navigation, route }: Props) {
                     {contentByLang(lang, shippedKatha.titleHi, shippedKatha.titleEn)}
                   </Text>
                   <Text style={{ fontFamily: bodyFont, fontSize: 11.5, lineHeight: 17, color: colors.inkMuted, marginTop: 2 }}>
-                    {contentByLang(lang, 'कथा-कोश में पढ़ें', 'Read in the katha library')}
+                    {contentByLang(lang, 'कथा-कोश में पढ़ें', 'Read in the katha library', 'कथा-कोशात वाचा')}
                   </Text>
                 </View>
                 <Text style={{ fontSize: 18, color: colors.inkMuted }}>›</Text>
@@ -239,7 +239,7 @@ export default function DaanJourneyScreen({ navigation, route }: Props) {
         ) : null}
 
         {/* क्या दें */}
-        <Text style={sectionLabelStyle}>{contentByLang(lang, 'क्या दें', 'What to give')}</Text>
+        <Text style={sectionLabelStyle}>{contentByLang(lang, 'क्या दें', 'What to give', 'काय द्यावे')}</Text>
         {occasion ? (
           occasion.items.map((item) => (
             <View
@@ -266,10 +266,10 @@ export default function DaanJourneyScreen({ navigation, route }: Props) {
         <Text style={sectionLabelStyle}>{contentByLang(lang, 'संकल्प-भाव', 'Sankalp bhaav')}</Text>
         <View style={[styles.card, { backgroundColor: colors.parchmentSoft, borderColor: colors.divider, borderRadius: radii.lg }, elevation.card]}>
           <Text style={{ fontFamily: titleFont, fontSize: 15, lineHeight: 25, color: colors.ink, textAlign: 'center' }}>
-            {contentByLang(lang, 'श्रद्धया देयम् — जो भी दूँ,\nश्रद्धा, सामर्थ्य और विनम्रता से दूँ ॥', 'Shraddhaya deyam — whatever I give,\nmay I give with faith, means and humility.')}
+            {contentByLang(lang, 'श्रद्धया देयम् — जो भी दूँ,\nश्रद्धा, सामर्थ्य और विनम्रता से दूँ ॥', 'Shraddhaya deyam — whatever I give,\nmay I give with faith, means and humility.', 'श्रद्धया देयम् — जे काही देईन,\nश्रद्धा, सामर्थ्य आणि नम्रतेने देईन ॥')}
           </Text>
           <Text style={{ fontFamily: bodyFont, fontSize: 11.5, lineHeight: 17, color: colors.inkMuted, textAlign: 'center', marginTop: 8 }}>
-            {contentByLang(lang, 'भाव-वाक्य — तैत्तिरीय उपनिषद् १.११.३ पर आधारित', 'The bhaav line — after Taittirīya Upaniṣad 1.11.3')}
+            {contentByLang(lang, 'भाव-वाक्य — तैत्तिरीय उपनिषद् १.११.३ पर आधारित', 'The bhaav line — after Taittirīya Upaniṣad 1.11.3', 'भाव-वाक्य — तैत्तिरीय उपनिषद् १.११.३ वर आधारित')}
           </Text>
         </View>
 
@@ -285,7 +285,7 @@ export default function DaanJourneyScreen({ navigation, route }: Props) {
           {recommended.length > 0 ? (
             <View testID="daan-journey-causes" style={styles.recommendedRow}>
               <Text style={{ fontFamily: bodyFont, fontSize: 12.5, lineHeight: 19, color: colors.saffronDeep }}>
-                {contentByLang(lang, occasion ? 'इस दिन का दान —' : 'आज का दान —', occasion ? "This day's daan —" : "Today's daan —")}
+                {contentByLang(lang, occasion ? 'इस दिन का दान —' : 'आज का दान —', occasion ? "This day's daan —" : "Today's daan —", occasion ? 'या दिवसाचे दान —' : 'आजचे दान —')}
               </Text>
               {recommended.map(({ id, meta }) => (
                 <Pressable
@@ -312,7 +312,7 @@ export default function DaanJourneyScreen({ navigation, route }: Props) {
               style={[styles.actionBtn, { backgroundColor: colors.saffron, borderColor: colors.saffron, borderRadius: radii.pill }]}
             >
               <Text style={{ fontFamily: titleFont, fontSize: 13, color: colors.onPrimary }}>
-                {contentByLang(lang, 'खाते में दर्ज करें', 'Record in my register')}
+                {contentByLang(lang, 'खाते में दर्ज करें', 'Record in my register', 'खात्यात नोंदवा')}
               </Text>
             </Pressable>
             <Pressable
@@ -327,7 +327,7 @@ export default function DaanJourneyScreen({ navigation, route }: Props) {
               style={[styles.actionBtn, { borderColor: colors.saffron, borderRadius: radii.pill }]}
             >
               <Text style={{ fontFamily: titleFont, fontSize: 13, color: colors.saffronDeep }}>
-                {contentByLang(lang, 'दान-द्वार (बाहरी)', 'Daan dwaar (external)')}
+                {contentByLang(lang, 'दान-द्वार (बाहरी)', 'Daan dwaar (external)', 'दान-द्वार (बाह्य)')}
               </Text>
             </Pressable>
           </View>

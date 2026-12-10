@@ -98,7 +98,7 @@ export default function PitruSmaranDetailScreen({ navigation, route }: Props) {
     if (!solved.pakshaDay || !entry) return '';
     const dateLabel = shortDateWithYear(solved.pakshaDay, lang);
     if (entry.tithiRule === 'sarvapitri') {
-      return `${contentByLang(lang, 'सर्वपितृ अमावस्या', 'Sarvapitri Amavasya')} — ${dateLabel}`;
+      return `${contentByLang(lang, 'सर्वपितृ अमावस्या', 'Sarvapitri Amavasya', 'सर्वपित्री अमावास्या')} — ${dateLabel}`;
     }
     const shraddha = contentByLang(
       lang,
@@ -129,7 +129,7 @@ export default function PitruSmaranDetailScreen({ navigation, route }: Props) {
                 style={({ pressed }) => pressed && { opacity: 0.6 }}
               >
                 <Text style={{ fontFamily: fontFamilies.interSemiBold, fontSize: 12, color: colors.saffron }}>
-                  {contentByLang(lang, 'सम्पादन', 'Edit')}
+                  {contentByLang(lang, 'सम्पादन', 'Edit', 'संपादन')}
                 </Text>
               </Pressable>
             ) : undefined
@@ -140,7 +140,7 @@ export default function PitruSmaranDetailScreen({ navigation, route }: Props) {
         {!entry ? (
           <View style={styles.centered}>
             <Text style={{ fontFamily: bodyFont, fontSize: 14, color: colors.inkMuted }}>
-              {contentByLang(lang, 'यह प्रविष्टि नहीं मिली।', 'Entry not found.')}
+              {contentByLang(lang, 'यह प्रविष्टि नहीं मिली।', 'Entry not found.', 'ही नोंद सापडली नाही.')}
             </Text>
           </View>
         ) : (
@@ -159,7 +159,7 @@ export default function PitruSmaranDetailScreen({ navigation, route }: Props) {
               title={entryDisplayName(entry, lang)}
               caption={(
                 <Text style={{ fontFamily: bodyFont, fontSize: 13, color: colors.inkSoft, textAlign: 'center' }}>
-                  {contentByLang(lang, 'श्राद्ध तिथि:', 'Shraddha tithi:')} {entryCaption(entry, lang)}
+                  {contentByLang(lang, 'श्राद्ध तिथि:', 'Shraddha tithi:', 'श्राद्ध तिथी:')} {entryCaption(entry, lang)}
                 </Text>
               )}
               nextLabel={solved.next
@@ -186,7 +186,7 @@ export default function PitruSmaranDetailScreen({ navigation, route }: Props) {
               <View style={[styles.row, { backgroundColor: colors.parchmentSoft, borderColor: colors.divider, borderRadius: radii.md }]}>
                 <View style={styles.rowMain}>
                   <Text style={[styles.rowLabel, { color: colors.inkMuted }]}>
-                    {contentByLang(lang, `पितृ पक्ष ${solved.pakshaYear} में`, `IN PITRU PAKSHA ${solved.pakshaYear}`)}
+                    {contentByLang(lang, `पितृ पक्ष ${solved.pakshaYear} में`, `IN PITRU PAKSHA ${solved.pakshaYear}`, `पितृ पक्ष ${solved.pakshaYear} मध्ये`)}
                   </Text>
                   <Text style={{ fontFamily: bodyFont, fontSize: 14, color: colors.ink, marginTop: 2 }}>
                     {pakshaDayLabel()}
@@ -200,10 +200,10 @@ export default function PitruSmaranDetailScreen({ navigation, route }: Props) {
             <View style={[styles.row, { backgroundColor: colors.parchmentSoft, borderColor: colors.divider, borderRadius: radii.md }]}>
               <View style={styles.rowMain}>
                 <Text style={[styles.rowLabel, { color: colors.inkMuted }]}>
-                  {contentByLang(lang, 'स्मरण अनुस्मारक', 'SMARAN REMINDER')}
+                  {contentByLang(lang, 'स्मरण अनुस्मारक', 'SMARAN REMINDER', 'स्मरणपत्र')}
                 </Text>
                 <Text style={{ fontFamily: bodyFont, fontSize: 13, lineHeight: 19, color: colors.inkSoft, marginTop: 3 }}>
-                  {contentByLang(lang, 'एक दिन पहले और उसी दिन', 'Day before and day of')}
+                  {contentByLang(lang, 'एक दिन पहले और उसी दिन', 'Day before and day of', 'एक दिवस आधी आणि त्याच दिवशी')}
                 </Text>
               </View>
               <Switch
@@ -237,13 +237,13 @@ export default function PitruSmaranDetailScreen({ navigation, route }: Props) {
               >
                 <View style={styles.rowMain}>
                   <Text style={[styles.rowLabel, { color: colors.inkMuted }]}>
-                    {contentByLang(lang, 'उस दिन की विधि', 'GUIDE FOR THE DAY')}
+                    {contentByLang(lang, 'उस दिन की विधि', 'GUIDE FOR THE DAY', 'त्या दिवसाचा विधी')}
                   </Text>
                   <Text style={{ fontFamily: bodyFont, fontSize: 14, color: colors.ink, marginTop: 2 }}>
                     ॥ {contentByLang(lang, 'पितृ तिल-तर्पण स्मरण', 'Pitru Tila-Tarpana Remembrance')}
                   </Text>
                   <Text style={{ fontFamily: bodyFont, fontSize: 12, lineHeight: 18, color: colors.inkMuted, marginTop: 2 }}>
-                    {shortDateWithYear(vidhiOccurrence, lang)} · {contentByLang(lang, 'सीमित गृहस्थ मार्गदर्शिका', 'Limited household guide')}
+                    {shortDateWithYear(vidhiOccurrence, lang)} · {contentByLang(lang, 'सीमित गृहस्थ मार्गदर्शिका', 'Limited household guide', 'मर्यादित गृहस्थ मार्गदर्शिका')}
                   </Text>
                 </View>
                 <Text style={{ fontSize: 17, color: colors.inkSoft }}>›</Text>
@@ -266,7 +266,7 @@ export default function PitruSmaranDetailScreen({ navigation, route }: Props) {
                 <View style={styles.rowMain}>
                   <Text style={[styles.rowLabel, { color: colors.inkMuted }]}>
                     {i === 0
-                      ? contentByLang(lang, 'उस दिन पाठ', 'PAATH FOR THE DAY')
+                      ? contentByLang(lang, 'उस दिन पाठ', 'PAATH FOR THE DAY', 'त्या दिवशी पाठ')
                       : contentByLang(lang, 'पाठ', 'PAATH')}
                   </Text>
                   <Text style={{ fontFamily: bodyFont, fontSize: 14, color: colors.ink, marginTop: 2 }}>
@@ -285,7 +285,7 @@ export default function PitruSmaranDetailScreen({ navigation, route }: Props) {
               style={({ pressed }) => [styles.deleteLink, pressed && { opacity: 0.6 }]}
             >
               <Text style={{ fontFamily: bodyFont, fontSize: 13, color: colors.inkMuted, textDecorationLine: 'underline' }}>
-                {contentByLang(lang, 'प्रविष्टि हटाएँ', 'Delete entry')}
+                {contentByLang(lang, 'प्रविष्टि हटाएँ', 'Delete entry', 'नोंद काढा')}
               </Text>
             </Pressable>
           </ScrollView>
@@ -297,13 +297,13 @@ export default function PitruSmaranDetailScreen({ navigation, route }: Props) {
         <View style={[styles.modalBackdrop, { backgroundColor: colors.modalBackdrop }]}>
           <View style={[styles.confirmCard, { backgroundColor: colors.parchmentSoft, borderColor: colors.divider, borderRadius: radii.lg }, elevation.raised]}>
             <Text style={{ fontFamily: titleFont, fontSize: 16, color: colors.ink, textAlign: 'center' }}>
-              {contentByLang(lang, 'प्रविष्टि हटाएँ?', 'Delete this entry?')}
+              {contentByLang(lang, 'प्रविष्टि हटाएँ?', 'Delete this entry?', 'नोंद काढायची?')}
             </Text>
             <Text style={{ fontFamily: bodyFont, fontSize: 13, lineHeight: 21, color: colors.inkSoft, textAlign: 'center', marginTop: 8 }}>
               {contentByLang(
                 lang,
                 'यह स्मरण इस फ़ोन से हट जाएगा। यह क्रिया वापस नहीं होगी।',
-                'This remembrance will be removed from this phone. This cannot be undone.'
+                'This remembrance will be removed from this phone. This cannot be undone.', 'हे स्मरण या फोनमधून काढले जाईल. ही क्रिया परत घेता येणार नाही.'
               )}
             </Text>
             <Pressable
@@ -313,7 +313,7 @@ export default function PitruSmaranDetailScreen({ navigation, route }: Props) {
               style={({ pressed }) => [styles.confirmBtn, { backgroundColor: colors.saffron, borderRadius: radii.md }, pressed && { opacity: 0.85 }]}
             >
               <Text style={{ fontFamily: titleFont, fontSize: 14, color: colors.onPrimary }}>
-                {contentByLang(lang, 'हटाएँ', 'Delete')}
+                {contentByLang(lang, 'हटाएँ', 'Delete', 'काढा')}
               </Text>
             </Pressable>
             <Pressable
@@ -323,7 +323,7 @@ export default function PitruSmaranDetailScreen({ navigation, route }: Props) {
               style={({ pressed }) => [styles.cancelBtn, pressed && { opacity: 0.6 }]}
             >
               <Text style={{ fontFamily: bodyFont, fontSize: 13, color: colors.inkMuted }}>
-                {contentByLang(lang, 'रहने दें', 'Keep it')}
+                {contentByLang(lang, 'रहने दें', 'Keep it', 'राहू द्या')}
               </Text>
             </Pressable>
           </View>

@@ -136,7 +136,7 @@ export default function MuhuratFollowControl({
           <Text style={{ fontFamily: typography.thumb.fontFamily, fontSize: 15, color: colors.gold, lineHeight: 22 }}>★</Text>
           <View style={styles.followedBody}>
             <Text style={{ fontFamily: titleFont, fontSize: 14, color: colors.ink, lineHeight: 22 }}>
-              {contentByLang(lang, 'अनुसरण किया', 'Following')}
+              {contentByLang(lang, 'अनुसरण किया', 'Following', 'अनुसरण सुरू')}
             </Text>
             <Text
               numberOfLines={1}
@@ -148,18 +148,18 @@ export default function MuhuratFollowControl({
                 fontVariant: ['tabular-nums'],
               }}
             >
-              {when || contentByLang(lang, 'कोई सूचना नहीं', 'No notices')}
+              {when || contentByLang(lang, 'कोई सूचना नहीं', 'No notices', 'सूचना नाही')}
             </Text>
           </View>
           <Pressable
             testID="muhurat-follow-edit"
             accessibilityRole="button"
-            accessibilityLabel={contentByLang(lang, 'अनुस्मारक बदलें', 'Change reminders')}
+            accessibilityLabel={contentByLang(lang, 'अनुस्मारक बदलें', 'Change reminders', 'स्मरणपत्रे बदला')}
             hitSlop={10}
             onPress={() => setSheetOpen(true)}
           >
             <Text style={{ fontFamily: titleFont, fontSize: 13.5, color: colors.saffronDeep, lineHeight: 22 }}>
-              {contentByLang(lang, 'बदलें', 'Change')}
+              {contentByLang(lang, 'बदलें', 'Change', 'बदला')}
             </Text>
           </Pressable>
         </View>
@@ -167,7 +167,7 @@ export default function MuhuratFollowControl({
         <Pressable
           testID="muhurat-follow-cta"
           accessibilityRole="button"
-          accessibilityLabel={contentByLang(lang, 'इस मुहूर्त का अनुसरण करें', 'Follow this muhurat')}
+          accessibilityLabel={contentByLang(lang, 'इस मुहूर्त का अनुसरण करें', 'Follow this muhurat', 'या मुहूर्ताचे अनुसरण करा')}
           onPress={onPrimary}
           style={({ pressed }) => [
             styles.cta,
@@ -177,7 +177,7 @@ export default function MuhuratFollowControl({
           ]}
         >
           <Text style={{ fontFamily: titleFont, fontSize: 15, color: colors.onPrimary, lineHeight: 23 }}>
-            ☆ {contentByLang(lang, 'इस मुहूर्त का अनुसरण करें', 'Follow this muhurat')}
+            ☆ {contentByLang(lang, 'इस मुहूर्त का अनुसरण करें', 'Follow this muhurat', 'या मुहूर्ताचे अनुसरण करा')}
           </Text>
         </Pressable>
       )}
@@ -197,7 +197,7 @@ export default function MuhuratFollowControl({
             ? contentByLang(
                 lang,
                 `सूचना मुहूर्त से पहले ही आएगी — यहाँ मुहूर्त ${formatClock(bestWindow.start)} है।`,
-                `The notice always lands before the window — here it opens at ${formatClock(bestWindow.start)}.`
+                `The notice always lands before the window — here it opens at ${formatClock(bestWindow.start)}.`, `सूचना मुहूर्तापूर्वीच येईल — येथे मुहूर्त ${formatClock(bestWindow.start)} आहे.`
               )
             : undefined
         }

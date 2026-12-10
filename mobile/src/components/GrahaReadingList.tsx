@@ -188,7 +188,7 @@ export default function GrahaReadingList({ cards, introHi, introEn, emptyHouses,
                     style={({ pressed }) => [styles.learnLink, pressed && { opacity: 0.7 }]}
                   >
                     <Text style={[styles.learnLinkText, { color: colors.saffron }]}>
-                      {contentByLang(lang, `${card.nameHi} के बारे में जानें →`, `Know ${card.nameEn} →`)}
+                      {contentByLang(lang, `${card.nameHi} के बारे में जानें →`, `Know ${card.nameEn} →`, `${card.nameHi} विषयी जाणून घ्या →`)}
                     </Text>
                   </Pressable>
                 )}
@@ -203,8 +203,8 @@ export default function GrahaReadingList({ cards, introHi, introEn, emptyHouses,
                 >
                   <Text style={[styles.basisToggleText, { color: colors.saffronDeep }]}>
                     {basisOpen.has(card.graha)
-                      ? contentByLang(lang, 'आधार छिपाएँ', 'Hide the basis')
-                      : contentByLang(lang, 'आधार देखें — यह कैसे निकाला गया', 'See the basis — how this was worked out')}
+                      ? contentByLang(lang, 'आधार छिपाएँ', 'Hide the basis', 'आधार लपवा')
+                      : contentByLang(lang, 'आधार देखें — यह कैसे निकाला गया', 'See the basis — how this was worked out', 'आधार पाहा — हे कसे काढले')}
                   </Text>
                 </Pressable>
                 {basisOpen.has(card.graha) && (
@@ -238,8 +238,8 @@ export default function GrahaReadingList({ cards, introHi, introEn, emptyHouses,
           >
             <Text style={[styles.basisToggleText, { color: colors.saffronDeep }]}>
               {emptyBasisOpen
-                ? contentByLang(lang, 'आधार छिपाएँ', 'Hide the basis')
-                : contentByLang(lang, 'आधार देखें — यह कैसे निकाला गया', 'See the basis — how this was worked out')}
+                ? contentByLang(lang, 'आधार छिपाएँ', 'Hide the basis', 'आधार लपवा')
+                : contentByLang(lang, 'आधार देखें — यह कैसे निकाला गया', 'See the basis — how this was worked out', 'आधार पाहा — हे कसे काढले')}
             </Text>
           </Pressable>
           {emptyBasisOpen && (
@@ -371,7 +371,7 @@ function NarrativeReading({ lang, narrative }: { lang: Lang; narrative: NonNulla
           }}
         >
           <Text style={{ color: colors.saffronDeep, fontFamily: scriptBodyFont(lang, fontFamilies.interSemiBold) }}>
-            {contentByLang(lang, 'एक बात का ध्यान: ', 'One thing to tend: ')}
+            {contentByLang(lang, 'एक बात का ध्यान: ', 'One thing to tend: ', 'एका गोष्टीकडे लक्ष: ')}
           </Text>
           {contentByLang(lang, narrative.tendHi, narrative.tendEn)}
         </Text>

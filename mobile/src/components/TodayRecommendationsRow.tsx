@@ -88,7 +88,7 @@ export default function TodayRecommendationsRow({ horizontalGutter }: { horizont
           pillTextStyle(lang, typography.sectionLabel),
         ]}
       >
-        {contentByLang(lang, 'आज के लिए', 'FOR TODAY')}
+        {contentByLang(lang, 'आज के लिए', 'FOR TODAY', 'आजसाठी')}
       </Text>
       <ScrollView
         horizontal

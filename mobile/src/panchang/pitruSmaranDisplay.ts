@@ -67,22 +67,22 @@ export function daysUntil(date: Date, from: Date): number {
 export function relativeDayLabel(date: Date, from: Date, lang: Lang): string {
   const days = daysUntil(date, from);
   if (days <= 0) return contentByLang(lang, 'आज', 'today');
-  if (days === 1) return contentByLang(lang, 'कल', '1d');
-  return contentByLang(lang, `${days}द`, `${days}d`);
+  if (days === 1) return contentByLang(lang, 'कल', '1d', 'उद्या');
+  return contentByLang(lang, `${days}द`, `${days}d`, `${days}दि`);
 }
 
 /** `आज` / `कल` / `173 दिन में` — the detail-hero "in N days" phrasing. */
 export function inDaysLabel(date: Date, from: Date, lang: Lang): string {
   const days = daysUntil(date, from);
   if (days <= 0) return contentByLang(lang, 'आज', 'Today');
-  if (days === 1) return contentByLang(lang, 'कल', 'Tomorrow');
-  return contentByLang(lang, `${days} दिन में`, `in ${days} days`);
+  if (days === 1) return contentByLang(lang, 'कल', 'Tomorrow', 'उद्या');
+  return contentByLang(lang, `${days} दिन में`, `in ${days} days`, `${days} दिवसांत`);
 }
 
 /** The caption line under a person row: tithi in words, or the unknown-tithi form. */
 export function entryCaption(entry: Pick<SmaranEntry, 'tithiRule'>, lang: Lang): string {
   if (entry.tithiRule === 'sarvapitri') {
-    return contentByLang(lang, 'तिथि अज्ञात — सर्वपितृ अमावस्या', 'Tithi unknown — Sarvapitri Amavasya');
+    return contentByLang(lang, 'तिथि अज्ञात — सर्वपितृ अमावस्या', 'Tithi unknown — Sarvapitri Amavasya', 'तिथी अज्ञात — सर्वपित्री अमावास्या');
   }
   const hi = tithiRuleLabel(entry.tithiRule, 'hi');
   return lang === 'en' ? tithiRuleLabel(entry.tithiRule, 'en') : lang === 'hi' || lang === 'mr' ? hi : transliterateDevanagari(hi, lang);

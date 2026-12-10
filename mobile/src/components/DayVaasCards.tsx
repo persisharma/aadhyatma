@@ -68,9 +68,9 @@ export default function DayVaasCards({ p, lang }: { p: PanchangData; lang: Lang 
       ? contentByLang(
           lang,
           `तक ${formatEndInstant(t.agni.element.endTime, p.date, lang)}, फिर ${t.agni.successor.nameHi}`,
-          `till ${formatEndInstant(t.agni.element.endTime, p.date, lang)}, then ${t.agni.successor.nameEn}`,
+          `till ${formatEndInstant(t.agni.element.endTime, p.date, lang)}, then ${t.agni.successor.nameEn}`, `${formatEndInstant(t.agni.element.endTime, p.date, lang)} पर्यंत, मग ${t.agni.successor.nameHi}`,
         )
-      : contentByLang(lang, 'आज पूरे दिन', 'all day today');
+      : contentByLang(lang, 'आज पूरे दिन', 'all day today', 'आज दिवसभर');
 
   // Header row: the label, and the card's chip (when it has one) pushed to the
   // right — the chip rides the header instead of a fourth row, so the card stays
@@ -105,7 +105,7 @@ export default function DayVaasCards({ p, lang }: { p: PanchangData; lang: Lang 
         <PanchangDaySurface
           testID="vaas-surya-card"
           accessible
-          accessibilityLabel={contentByLang(lang, `सूर्य राशि ${p.sunRashi.nameHi}`, `Sun sign ${p.sunRashi.nameEn}`)}
+          accessibilityLabel={contentByLang(lang, `सूर्य राशि ${p.sunRashi.nameHi}`, `Sun sign ${p.sunRashi.nameEn}`, `सूर्य राशी ${p.sunRashi.nameHi}`)}
           style={card}
         >
           <Head icon="gayatri" text={contentByLang(lang, 'सूर्य', 'Sun')} />
@@ -118,11 +118,11 @@ export default function DayVaasCards({ p, lang }: { p: PanchangData; lang: Lang 
           accessibilityLabel={contentByLang(
             lang,
             `चन्द्रमा ${p.moonRashi.nameHi} में, चन्द्र वास ${DIRECTION_LABELS[v.chandra.value].hi}; ${chandraChip}`,
-            `Moon in ${p.moonRashi.nameEn}, Chandra vaas ${DIRECTION_LABELS[v.chandra.value].en}; ${chandraChip}`,
+            `Moon in ${p.moonRashi.nameEn}, Chandra vaas ${DIRECTION_LABELS[v.chandra.value].en}; ${chandraChip}`, `चंद्र ${p.moonRashi.nameHi} मध्ये, चंद्र वास ${DIRECTION_LABELS[v.chandra.value].hi}; ${chandraChip}`,
           )}
           style={card}
         >
-          <Head icon="chandra" text={contentByLang(lang, 'चन्द्रमा', 'Moon')} chip={{ text: chandraChip, bg: colors.goldChipBg, fg: colors.inkSoft }} />
+          <Head icon="chandra" text={contentByLang(lang, 'चन्द्रमा', 'Moon', 'चंद्र')} chip={{ text: chandraChip, bg: colors.goldChipBg, fg: colors.inkSoft }} />
           <Value>
             {contentByLang(
               lang,
@@ -130,7 +130,7 @@ export default function DayVaasCards({ p, lang }: { p: PanchangData; lang: Lang 
               `${p.moonRashi.nameEn} · ${DIRECTION_LABELS[v.chandra.value].en}`,
             )}
           </Value>
-          <Line_>{contentByLang(lang, 'चन्द्र वास', 'Chandra vaas')}</Line_>
+          <Line_>{contentByLang(lang, 'चन्द्र वास', 'Chandra vaas', 'चंद्र वास')}</Line_>
         </PanchangDaySurface>
       </View>
 
@@ -142,13 +142,13 @@ export default function DayVaasCards({ p, lang }: { p: PanchangData; lang: Lang 
           accessibilityLabel={contentByLang(
             lang,
             `दिशा शूल ${t.dishaShool.element.nameHi}; ${vara} को इस दिशा की यात्रा टालें`,
-            `Disha shool ${t.dishaShool.element.nameEn}; avoid travelling this way on ${vara}`,
+            `Disha shool ${t.dishaShool.element.nameEn}; avoid travelling this way on ${vara}`, `दिशा शूल ${t.dishaShool.element.nameHi}; ${vara} रोजी या दिशेचा प्रवास टाळा`,
           )}
           style={card}
         >
-          <Head icon="vastu-disha" text={contentByLang(lang, 'दिशा शूल', 'Disha Shool')} chip={{ text: contentByLang(lang, 'यात्रा टालें', 'avoid travel'), bg: colors.avoidChipBg, fg: colors.avoidDeep }} />
+          <Head icon="vastu-disha" text={contentByLang(lang, 'दिशा शूल', 'Disha Shool')} chip={{ text: contentByLang(lang, 'यात्रा टालें', 'avoid travel', 'प्रवास टाळा'), bg: colors.avoidChipBg, fg: colors.avoidDeep }} />
           <Value color={colors.avoidDeep}>{contentByLang(lang, t.dishaShool.element.nameHi, t.dishaShool.element.nameEn)}</Value>
-          <Line_>{contentByLang(lang, `${vara} — इस दिशा की`, `${vara} — this way`)}</Line_>
+          <Line_>{contentByLang(lang, `${vara} — इस दिशा की`, `${vara} — this way`, `${vara} — या दिशेचा`)}</Line_>
         </PanchangDaySurface>
 
         <PanchangDaySurface
@@ -157,11 +157,11 @@ export default function DayVaasCards({ p, lang }: { p: PanchangData; lang: Lang 
           accessibilityLabel={contentByLang(
             lang,
             `अग्नि वास ${t.agni.element.nameHi}; ${havanFavourable ? 'हवन शुभ' : 'हवन वर्जित'}`,
-            `Agni vaas ${t.agni.element.nameEn}; ${havanFavourable ? 'havan favoured' : 'avoid havan'}`,
+            `Agni vaas ${t.agni.element.nameEn}; ${havanFavourable ? 'havan favoured' : 'avoid havan'}`, `अग्नी वास ${t.agni.element.nameHi}; ${havanFavourable ? 'हवन शुभ' : 'हवन वर्ज्य'}`,
           )}
           style={card}
         >
-          <Head icon="agni-vaas" text={contentByLang(lang, 'अग्नि वास', 'Agni vaas')} chip={havanFavourable ? null : { text: contentByLang(lang, 'हवन वर्जित', 'avoid havan'), bg: colors.avoidChipBg, fg: colors.avoidDeep }} />
+          <Head icon="agni-vaas" text={contentByLang(lang, 'अग्नि वास', 'Agni vaas', 'अग्नी वास')} chip={havanFavourable ? null : { text: contentByLang(lang, 'हवन वर्जित', 'avoid havan', 'हवन वर्ज्य'), bg: colors.avoidChipBg, fg: colors.avoidDeep }} />
           <Value>{contentByLang(lang, t.agni.element.nameHi, t.agni.element.nameEn)}</Value>
           <Line_>{agniLine}</Line_>
         </PanchangDaySurface>

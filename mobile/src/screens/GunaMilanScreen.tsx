@@ -69,7 +69,7 @@ function ScoreDial({ result, lang }: { result: ExactGunaMilanResult; lang: Lang 
   const radius = 48;
   const circumference = 2 * Math.PI * radius;
   return (
-    <View testID="guna-milan-score-dial" accessibilityRole="image" accessibilityLabel={contentByLang(lang, `३६ में से ${result.total}, ${BAND_COPY[result.band][0]}`, `${result.total} out of 36, ${BAND_COPY[result.band][1]}`)} style={styles.dialWrap}>
+    <View testID="guna-milan-score-dial" accessibilityRole="image" accessibilityLabel={contentByLang(lang, `३६ में से ${result.total}, ${BAND_COPY[result.band][0]}`, `${result.total} out of 36, ${BAND_COPY[result.band][1]}`, `३६ पैकी ${result.total}, ${BAND_COPY[result.band][0]}`)} style={styles.dialWrap}>
       <Svg width={118} height={118} viewBox="0 0 118 118">
         <Circle cx="59" cy="59" r={radius} fill="none" stroke={colors.divider} strokeWidth="8" />
         <Circle
@@ -109,7 +109,7 @@ export default function GunaMilanScreen({ navigation }: Props) {
       setBride(draft.bride);
       setRemember(true);
       setHasRememberedDraft(true);
-      setStorageMessage(contentByLang(lang, 'सहेजे गए विवरण लोड किए गए।', 'Saved details loaded.'));
+      setStorageMessage(contentByLang(lang, 'सहेजे गए विवरण लोड किए गए।', 'Saved details loaded.', 'जतन केलेले तपशील लोड केले.'));
     }).catch(() => undefined);
     return () => { active = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- capture mount-time language; the load message is transient.
@@ -141,8 +141,8 @@ export default function GunaMilanScreen({ navigation }: Props) {
     if (remember) {
       void saveRememberedGunaMilanDraft({ groom, bride }).then(() => {
         setHasRememberedDraft(true);
-        setStorageMessage(contentByLang(lang, 'विवरण सहेजे गए।', 'Details saved.'));
-      }).catch(() => setStorageMessage(contentByLang(lang, 'ये विवरण सहेजे नहीं जा सके।', 'Could not remember these details.')));
+        setStorageMessage(contentByLang(lang, 'विवरण सहेजे गए।', 'Details saved.', 'तपशील जतन केले.'));
+      }).catch(() => setStorageMessage(contentByLang(lang, 'ये विवरण सहेजे नहीं जा सके।', 'Could not remember these details.', 'हे तपशील जतन करता आले नाहीत.')));
     } else {
       void clearRememberedGunaMilanDraft();
     }
@@ -152,7 +152,7 @@ export default function GunaMilanScreen({ navigation }: Props) {
     void clearRememberedGunaMilanDraft().then(() => {
       setRemember(false);
       setHasRememberedDraft(false);
-      setStorageMessage(contentByLang(lang, 'सहेजा गया मिलान हटाया गया।', 'Remembered match cleared.'));
+      setStorageMessage(contentByLang(lang, 'सहेजा गया मिलान हटाया गया।', 'Remembered match cleared.', 'जतन केलेले मिलन काढले.'));
     });
   }, [lang]);
 
@@ -160,17 +160,17 @@ export default function GunaMilanScreen({ navigation }: Props) {
     ? buildGunaMilanShareModel(result, { groom: groom.name, bride: bride.name })
     : null, [bride.name, groom.name, result]);
 
-  const title = contentByLang(lang, 'अष्टकूट मिलान', 'Guna Milan');
+  const title = contentByLang(lang, 'अष्टकूट मिलान', 'Guna Milan', 'अष्टकूट मिलन');
   return (
     <SafeAreaView style={[styles.root, { backgroundColor: colors.parchment }]} edges={['top', 'bottom']}>
-      <ReaderHeader title={title} variant="index" onBack={navigation.goBack} backAccessibilityLabel={contentByLang(lang, 'ज्योतिष पर वापस', 'Back to Jyotish')} />
+      <ReaderHeader title={title} variant="index" onBack={navigation.goBack} backAccessibilityLabel={contentByLang(lang, 'ज्योतिष पर वापस', 'Back to Jyotish', 'ज्योतिषकडे परत')} />
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.content, { paddingHorizontal: spacing.readingGutter }]}> 
           {!result ? (
             <>
               <View style={styles.intro}>
                 <Text style={{ color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 25 }}>
-                  {contentByLang(lang, '३६ गुण — पूरा हिसाब सामने', '36 points, with every step visible')}
+                  {contentByLang(lang, '३६ गुण — पूरा हिसाब सामने', '36 points, with every step visible', '३६ गुण — संपूर्ण हिशोब समोर')}
                 </Text>
                 <Text style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 13, lineHeight: 20, marginTop: 5 }}>
                   {meaningByLang(lang, 'जन्म तिथि और समय IST (UTC+5:30) में भरें। स्थान आवश्यक नहीं है।', 'Enter birth date and time in IST (UTC+5:30). No location is needed.')}
@@ -180,7 +180,7 @@ export default function GunaMilanScreen({ navigation }: Props) {
               <BirthDetailsForm role="bride" lang={lang} value={bride} onChange={(value) => { setBride(value); setResult(null); }} errors={brideErrors} savedAvailable={Boolean(savedProfile)} onUseSaved={() => fillFromSaved('bride')} />
               <View style={[styles.rememberRow, { borderColor: colors.divider, borderRadius: radii.md }]}>
                 <View style={{ flex: 1 }}>
-                  <Text style={{ color: colors.ink, fontFamily: fontFamilies.interSemiBold, fontSize: 12 }}>{contentByLang(lang, 'मिलान विवरण याद रखें', 'Remember match details')}</Text>
+                  <Text style={{ color: colors.ink, fontFamily: fontFamilies.interSemiBold, fontSize: 12 }}>{contentByLang(lang, 'मिलान विवरण याद रखें', 'Remember match details', 'मिलन तपशील लक्षात ठेवा')}</Text>
                   <Text style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 11, lineHeight: 16, marginTop: 2 }}>{meaningByLang(lang, 'अगली बार यह फ़ॉर्म पहले से भरा मिलेगा।', 'Prefill this form next time.')}</Text>
                 </View>
                 <Switch
@@ -192,20 +192,20 @@ export default function GunaMilanScreen({ navigation }: Props) {
                   trackColor={{ false: colors.divider, true: colors.saffron }}
                   thumbColor={colors.parchment}
                   ios_backgroundColor={colors.divider}
-                  accessibilityLabel={contentByLang(lang, 'मिलान विवरण याद रखें', 'Remember match details')}
+                  accessibilityLabel={contentByLang(lang, 'मिलान विवरण याद रखें', 'Remember match details', 'मिलन तपशील लक्षात ठेवा')}
                 />
               </View>
-              {hasRememberedDraft ? <Pressable accessibilityRole="button" accessibilityLabel={contentByLang(lang, 'सहेजा गया मिलान हटाएँ', 'Clear remembered match')} onPress={clearSaved} style={styles.clearButton}><Text style={{ color: colors.avoidDeep, fontFamily: fontFamilies.interSemiBold, fontSize: 12 }}>{contentByLang(lang, 'सहेजा गया मिलान हटाएँ', 'Clear remembered match')}</Text></Pressable> : null}
+              {hasRememberedDraft ? <Pressable accessibilityRole="button" accessibilityLabel={contentByLang(lang, 'सहेजा गया मिलान हटाएँ', 'Clear remembered match', 'जतन केलेले मिलन काढा')} onPress={clearSaved} style={styles.clearButton}><Text style={{ color: colors.avoidDeep, fontFamily: fontFamilies.interSemiBold, fontSize: 12 }}>{contentByLang(lang, 'सहेजा गया मिलान हटाएँ', 'Clear remembered match', 'जतन केलेले मिलन काढा')}</Text></Pressable> : null}
               {storageMessage ? <Text accessibilityLiveRegion="polite" style={[styles.storageMessage, { color: colors.inkMuted }]}>{storageMessage}</Text> : null}
               <Pressable
-                testID="guna-milan-calculate" onPress={calculate} accessibilityRole="button" accessibilityLabel={contentByLang(lang, 'गुण मिलान की गणना करें', 'Calculate Guna Milan')}
+                testID="guna-milan-calculate" onPress={calculate} accessibilityRole="button" accessibilityLabel={contentByLang(lang, 'गुण मिलान की गणना करें', 'Calculate Guna Milan', 'गुणमिलनाची गणना करा')}
                 style={({ pressed }) => [styles.primary, { backgroundColor: colors.saffronDeep, borderRadius: radii.pill }, pressed && { opacity: 0.72 }]}
               >
-                <Text style={[styles.primaryText, { color: colors.onPrimary }]}>{contentByLang(lang, 'मिलान करें', 'Calculate match')}</Text>
+                <Text style={[styles.primaryText, { color: colors.onPrimary }]}>{contentByLang(lang, 'मिलान करें', 'Calculate match', 'मिलन करा')}</Text>
               </Pressable>
             </>
           ) : (
-            <View accessibilityLabel={result.kind === 'exact' ? contentByLang(lang, `गुण मिलान परिणाम, ३६ में से ${result.total}`, `Guna Milan result, ${result.total} out of 36`) : contentByLang(lang, `गुण मिलान अंक सीमा, ३६ में से ${result.minTotal} से ${result.maxTotal}`, `Guna Milan score range, ${result.minTotal} to ${result.maxTotal} out of 36`)}>
+            <View accessibilityLabel={result.kind === 'exact' ? contentByLang(lang, `गुण मिलान परिणाम, ३६ में से ${result.total}`, `Guna Milan result, ${result.total} out of 36`, `गुणमिलन निकाल, ३६ पैकी ${result.total}`) : contentByLang(lang, `गुण मिलान अंक सीमा, ३६ में से ${result.minTotal} से ${result.maxTotal}`, `Guna Milan score range, ${result.minTotal} to ${result.maxTotal} out of 36`, `गुणमिलन गुण मर्यादा, ३६ पैकी ${result.minTotal} ते ${result.maxTotal}`)}>
               <View style={[styles.resultHero, { backgroundColor: colors.parchmentSoft, borderColor: colors.divider, borderRadius: radii.lg }, elevation.card]}>
                 {result.kind === 'exact' ? (
                   <>
@@ -213,27 +213,27 @@ export default function GunaMilanScreen({ navigation }: Props) {
                     <Text style={{ color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 22, textAlign: 'center' }}>
                       {contentByLang(lang, BAND_COPY[result.band][0], BAND_COPY[result.band][1])}
                     </Text>
-                    {result.allTimesChecked ? <Text style={[styles.checked, { color: colors.inkMuted }]}>{contentByLang(lang, 'पूरे IST दिन की सभी सम्भावनाओं में यही परिणाम', 'Same result across every checked IST time')}</Text> : null}
+                    {result.allTimesChecked ? <Text style={[styles.checked, { color: colors.inkMuted }]}>{contentByLang(lang, 'पूरे IST दिन की सभी सम्भावनाओं में यही परिणाम', 'Same result across every checked IST time', 'संपूर्ण IST दिवसाच्या सर्व शक्यतांमध्ये हाच निकाल')}</Text> : null}
                   </>
                 ) : (
                   <>
                     <Text style={[styles.range, { color: colors.ink }]}>{result.minTotal}–{result.maxTotal}</Text>
                     <Text style={[styles.rangeMax, { color: colors.inkMuted }]}>/ 36</Text>
-                    <Text style={{ color: colors.avoidDeep, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 17, textAlign: 'center', marginTop: 8 }}>{contentByLang(lang, 'सटीक समय आवश्यक', 'Exact time needed')}</Text>
+                    <Text style={{ color: colors.avoidDeep, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 17, textAlign: 'center', marginTop: 8 }}>{contentByLang(lang, 'सटीक समय आवश्यक', 'Exact time needed', 'अचूक वेळ आवश्यक')}</Text>
                     <Text style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 12, lineHeight: 18, textAlign: 'center', marginTop: 5 }}>{meaningByLang(lang, 'पूरे IST दिन में नक्षत्र या कूट बदलते हैं, इसलिए एकल स्कोर या निष्कर्ष नहीं दिखाया गया।', 'Nakshatra or koota changes across the IST day, so no single score or band is shown.')}</Text>
                   </>
                 )}
               </View>
               {result.unknownTimeRoles.length > 0 ? (
-                <View style={[styles.possibilities, { borderColor: colors.divider, borderRadius: radii.md }]} accessibilityLabel={contentByLang(lang, 'अज्ञात जन्म समय के सम्भावित नक्षत्र', 'Possible nakshatras for unknown birth times')}>
-                  <Text style={{ color: colors.ink, fontFamily: fontFamilies.interSemiBold, fontSize: 12 }}>{contentByLang(lang, 'सम्भावित जन्म नक्षत्र', 'Possible birth nakshatras')}</Text>
+                <View style={[styles.possibilities, { borderColor: colors.divider, borderRadius: radii.md }]} accessibilityLabel={contentByLang(lang, 'अज्ञात जन्म समय के सम्भावित नक्षत्र', 'Possible nakshatras for unknown birth times', 'अज्ञात जन्मवेळेची संभाव्य नक्षत्रे')}>
+                  <Text style={{ color: colors.ink, fontFamily: fontFamilies.interSemiBold, fontSize: 12 }}>{contentByLang(lang, 'सम्भावित जन्म नक्षत्र', 'Possible birth nakshatras', 'संभाव्य जन्म नक्षत्रे')}</Text>
                   {result.unknownTimeRoles.includes('groom') ? (
-                    <Text accessibilityLabel={`${contentByLang(lang, 'वर के सम्भावित नक्षत्र', 'Groom possible nakshatras')}: ${localizedNakshatraList(result.groomNakshatraIndices, lang)}`} style={[styles.possibilityText, { color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily) }]}>
+                    <Text accessibilityLabel={`${contentByLang(lang, 'वर के सम्भावित नक्षत्र', 'Groom possible nakshatras', 'वराची संभाव्य नक्षत्रे')}: ${localizedNakshatraList(result.groomNakshatraIndices, lang)}`} style={[styles.possibilityText, { color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily) }]}>
                       {contentByLang(lang, 'वर', 'Groom')}: {localizedNakshatraList(result.groomNakshatraIndices, lang)}
                     </Text>
                   ) : null}
                   {result.unknownTimeRoles.includes('bride') ? (
-                    <Text accessibilityLabel={`${contentByLang(lang, 'वधू के सम्भावित नक्षत्र', 'Bride possible nakshatras')}: ${localizedNakshatraList(result.brideNakshatraIndices, lang)}`} style={[styles.possibilityText, { color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily) }]}>
+                    <Text accessibilityLabel={`${contentByLang(lang, 'वधू के सम्भावित नक्षत्र', 'Bride possible nakshatras', 'वधूची संभाव्य नक्षत्रे')}: ${localizedNakshatraList(result.brideNakshatraIndices, lang)}`} style={[styles.possibilityText, { color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily) }]}>
                       {contentByLang(lang, 'वधू', 'Bride')}: {localizedNakshatraList(result.brideNakshatraIndices, lang)}
                     </Text>
                   ) : null}
@@ -241,25 +241,25 @@ export default function GunaMilanScreen({ navigation }: Props) {
               ) : null}
               {result.kind === 'range' ? (
                 <View style={[styles.varying, { backgroundColor: colors.avoidTint, borderColor: colors.avoidDeep, borderRadius: radii.md }]}>
-                  <Text style={{ color: colors.avoidDeep, fontFamily: fontFamilies.interSemiBold, fontSize: 12 }}>{contentByLang(lang, 'बदलने वाले कूट', 'Kootas that vary')}</Text>
+                  <Text style={{ color: colors.avoidDeep, fontFamily: fontFamilies.interSemiBold, fontSize: 12 }}>{contentByLang(lang, 'बदलने वाले कूट', 'Kootas that vary', 'बदलणारे कूट')}</Text>
                   <Text style={{ color: colors.avoidDeep, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 12, lineHeight: 18, marginTop: 4 }}>{result.varyingKootas.map((id) => contentByLang(lang, KOOTA_COPY[id].hi, KOOTA_COPY[id].en)).join(' · ')}</Text>
                 </View>
               ) : (
                 <>
                   {result.flags.filter((flag) => flag.present).map((flag) => (
-                    <View key={flag.id} style={[styles.flag, { backgroundColor: colors.avoidTint, borderColor: colors.avoidDeep, borderRadius: radii.md }]} accessibilityLabel={contentByLang(lang, `${flag.id === 'nadi' ? 'नाड़ी' : 'भकूट'} सम्बन्धी, ${flag.cancelled ? 'समर्थित निरस्तीकरण लागू' : 'कोई समर्थित निरस्तीकरण नहीं'}`, `${flag.id} finding, ${flag.cancelled ? 'supported cancellation applies' : 'no supported cancellation'}`)}>
+                    <View key={flag.id} style={[styles.flag, { backgroundColor: colors.avoidTint, borderColor: colors.avoidDeep, borderRadius: radii.md }]} accessibilityLabel={contentByLang(lang, `${flag.id === 'nadi' ? 'नाड़ी' : 'भकूट'} सम्बन्धी, ${flag.cancelled ? 'समर्थित निरस्तीकरण लागू' : 'कोई समर्थित निरस्तीकरण नहीं'}`, `${flag.id} finding, ${flag.cancelled ? 'supported cancellation applies' : 'no supported cancellation'}`, `${flag.id === 'nadi' ? 'नाडी' : 'भकूट'} संबंधी, ${flag.cancelled ? 'समर्थित परिहार लागू' : 'समर्थित परिहार नाही'}`)}>
                       <Text style={{ color: colors.avoidDeep, fontFamily: fontFamilies.interSemiBold, fontSize: 12 }}>{flag.id === 'nadi' ? 'नाड़ी · Nadi' : 'भकूट · Bhakoot'}</Text>
-                      <Text style={{ color: colors.avoidDeep, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 11, lineHeight: 17, marginTop: 3 }}>{flag.cancelled ? contentByLang(lang, 'पिन की गई परम्परा में समर्थित निरस्तीकरण लागू है; मूल अंक नहीं बदले गये।', 'A supported cancellation applies under the pinned convention; the base score is unchanged.') : contentByLang(lang, 'पिन की गई परम्परा में कोई समर्थित निरस्तीकरण लागू नहीं है।', 'No supported cancellation applies under the pinned convention.')}</Text>
+                      <Text style={{ color: colors.avoidDeep, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 11, lineHeight: 17, marginTop: 3 }}>{flag.cancelled ? contentByLang(lang, 'पिन की गई परम्परा में समर्थित निरस्तीकरण लागू है; मूल अंक नहीं बदले गये।', 'A supported cancellation applies under the pinned convention; the base score is unchanged.', 'निश्चित केलेल्या परंपरेत समर्थित परिहार लागू आहे; मूळ गुण बदललेले नाहीत.') : contentByLang(lang, 'पिन की गई परम्परा में कोई समर्थित निरस्तीकरण लागू नहीं है।', 'No supported cancellation applies under the pinned convention.', 'निश्चित केलेल्या परंपरेत कोणताही समर्थित परिहार लागू नाही.')}</Text>
                     </View>
                   ))}
-                  <View style={styles.kootas} accessibilityLabel={contentByLang(lang, 'अष्टकूट के आठ घटक अंक', 'Eight Guna Milan component scores')}>
+                  <View style={styles.kootas} accessibilityLabel={contentByLang(lang, 'अष्टकूट के आठ घटक अंक', 'Eight Guna Milan component scores', 'अष्टकूटाचे आठ घटक गुण')}>
                     {result.kootas.map((row) => {
                       const open = expanded === row.id;
                       const copy = KOOTA_COPY[row.id];
                       return (
                         <Pressable
                           key={row.id} onPress={() => setExpanded(open ? null : row.id)} accessibilityRole="button"
-                          accessibilityState={{ expanded: open }} accessibilityLabel={contentByLang(lang, `${copy.hi}, ${row.max} में से ${row.score}, ${open ? 'खुला' : 'बंद'}`, `${copy.en}, ${row.score} out of ${row.max}, ${open ? 'expanded' : 'collapsed'}`)}
+                          accessibilityState={{ expanded: open }} accessibilityLabel={contentByLang(lang, `${copy.hi}, ${row.max} में से ${row.score}, ${open ? 'खुला' : 'बंद'}`, `${copy.en}, ${row.score} out of ${row.max}, ${open ? 'expanded' : 'collapsed'}`, `${copy.hi}, ${row.max} पैकी ${row.score}, ${open ? 'उघडे' : 'बंद'}`)}
                           style={[styles.kootaRow, { borderBottomColor: colors.divider }]}
                         >
                           <View style={styles.kootaHeading}>
@@ -275,13 +275,13 @@ export default function GunaMilanScreen({ navigation }: Props) {
                       );
                     })}
                   </View>
-                  <Pressable accessibilityRole="button" accessibilityLabel={contentByLang(lang, 'निजता-सुरक्षित शेयर कार्ड देखें', 'Preview privacy-safe Guna Milan share card')} onPress={() => { setShareVisible(true); void incrementGunaMilanMetric('previewGenerated'); }} style={[styles.primary, { backgroundColor: colors.saffronDeep, borderRadius: radii.pill, marginTop: 16 }]}>
-                    <Text style={[styles.primaryText, { color: colors.onPrimary }]}>{contentByLang(lang, 'शेयर कार्ड देखें', 'Preview share card')}</Text>
+                  <Pressable accessibilityRole="button" accessibilityLabel={contentByLang(lang, 'निजता-सुरक्षित शेयर कार्ड देखें', 'Preview privacy-safe Guna Milan share card', 'गोपनीयता-सुरक्षित शेअर कार्ड पाहा')} onPress={() => { setShareVisible(true); void incrementGunaMilanMetric('previewGenerated'); }} style={[styles.primary, { backgroundColor: colors.saffronDeep, borderRadius: radii.pill, marginTop: 16 }]}>
+                    <Text style={[styles.primaryText, { color: colors.onPrimary }]}>{contentByLang(lang, 'शेयर कार्ड देखें', 'Preview share card', 'शेअर कार्ड पाहा')}</Text>
                   </Pressable>
                 </>
               )}
               <Text style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 11, lineHeight: 17, textAlign: 'center', marginTop: 16 }}>{meaningByLang(lang, 'यह पारम्परिक अष्टकूट गणना है — मार्गदर्शन हेतु, निर्णय हेतु नहीं।', 'This is a traditional Ashtakoota calculation — for guidance, not a decision.')}</Text>
-              <Pressable accessibilityRole="button" accessibilityLabel={contentByLang(lang, 'गुण मिलान विवरण बदलें', 'Edit Guna Milan details')} onPress={() => setResult(null)} style={[styles.secondary, { borderColor: colors.divider, borderRadius: radii.pill }]}><Text style={{ color: colors.saffronDeep, fontFamily: fontFamilies.interSemiBold, fontSize: 13 }}>{contentByLang(lang, 'विवरण बदलें', 'Edit details')}</Text></Pressable>
+              <Pressable accessibilityRole="button" accessibilityLabel={contentByLang(lang, 'गुण मिलान विवरण बदलें', 'Edit Guna Milan details', 'गुणमिलन तपशील बदला')} onPress={() => setResult(null)} style={[styles.secondary, { borderColor: colors.divider, borderRadius: radii.pill }]}><Text style={{ color: colors.saffronDeep, fontFamily: fontFamilies.interSemiBold, fontSize: 13 }}>{contentByLang(lang, 'विवरण बदलें', 'Edit details', 'तपशील बदला')}</Text></Pressable>
             </View>
           )}
         </ScrollView>

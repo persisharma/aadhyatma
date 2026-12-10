@@ -35,7 +35,7 @@ export default function AbujhDaysScreen({ navigation }: Props) {
   return (
     <SafeAreaView style={[styles.root, { backgroundColor: colors.background }]} edges={['top']}>
       <ReaderHeader
-        title={contentByLang(lang, 'विशेष शुभ दिन', 'Special auspicious days')}
+        title={contentByLang(lang, 'विशेष शुभ दिन', 'Special auspicious days', 'विशेष शुभ दिवस')}
         variant="index"
         onBack={() => navigation.goBack()}
       />
@@ -59,7 +59,7 @@ export default function AbujhDaysScreen({ navigation }: Props) {
             {contentByLang(
               lang,
               'ये दिन सम्पूर्ण रूप से शुभ माने जाते हैं — कोई शुद्धि आवश्यक नहीं। कोई भी समय उपयुक्त है।',
-              'These days are auspicious in their entirety — no panchang shuddhi is required. Any hour works.'
+              'These days are auspicious in their entirety — no panchang shuddhi is required. Any hour works.', 'हे दिवस संपूर्णपणे शुभ मानले जातात — कोणतीही शुद्धी आवश्यक नाही. कोणतीही वेळ योग्य आहे.'
             )}
           </Text>
 

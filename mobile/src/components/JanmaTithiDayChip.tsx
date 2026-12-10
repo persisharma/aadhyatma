@@ -59,7 +59,7 @@ export default function JanmaTithiDayChip({ date, compact = false }: { date: Dat
               }}
               numberOfLines={1}
             >
-              ✦ {contentByLang(lang, 'जन्म तिथि', 'Janma Tithi')} — {personLabel(person)}
+              ✦ {contentByLang(lang, 'जन्म तिथि', 'Janma Tithi', 'जन्म तिथी')} — {personLabel(person)}
             </Text>
           </Pressable>
         );

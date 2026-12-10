@@ -179,7 +179,7 @@ export default function PitruParichayReaderScreen({ navigation, route }: Props) 
                       <NextChapterCard
                         width={width}
                         lang={lang}
-                        nextTitle={contentByLang(lang, 'पक्ष की सोलह तिथियाँ', 'The fortnight’s sixteen tithis')}
+                        nextTitle={contentByLang(lang, 'पक्ष की सोलह तिथियाँ', 'The fortnight’s sixteen tithis', 'पक्षाच्या सोळा तिथी')}
                       />
                     </View>
                   ) : (

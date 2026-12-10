@@ -42,7 +42,7 @@ export default function RoutineTodayScreen({ navigation }: Props) {
     <Pressable
       onPress={() => navigation.navigate('RoutineList')}
       accessibilityRole="button"
-      accessibilityLabel={contentByLang(lang, 'सभी साधनाएँ', 'All routines')}
+      accessibilityLabel={contentByLang(lang, 'सभी साधनाएँ', 'All routines', 'सर्व साधना')}
       hitSlop={12}
     >
       <Text style={{ color: colors.saffron, fontSize: 22 }}>≡</Text>
@@ -90,7 +90,7 @@ export default function RoutineTodayScreen({ navigation }: Props) {
               {meaningByLang(lang, 'आज के लिए कोई पाठ निर्धारित नहीं', 'Nothing scheduled for today')}
             </Text>
             <RoutineButton
-              label={contentByLang(lang, 'साधना जोड़ें', 'Add a routine')}
+              label={contentByLang(lang, 'साधना जोड़ें', 'Add a routine', 'साधना जोडा')}
               variant="ghost"
               onPress={() => navigation.navigate('RoutineList')}
             />
@@ -117,9 +117,9 @@ export default function RoutineTodayScreen({ navigation }: Props) {
                 onOffer={() => e.done ? unmarkManualDone(e.key) : markManualDone(e.key)}
                 offerDisabled={auto}
                 offerLabel={auto
-                  ? contentByLang(lang, 'पढ़ने से स्वतः अर्पित', 'Offered automatically by reading')
-                  : e.done ? contentByLang(lang, 'अर्पित — चिह्न हटाएँ', 'Offered — tap to undo')
-                    : contentByLang(lang, 'अर्पित चिह्नित करें', 'Mark offered')} />;
+                  ? contentByLang(lang, 'पढ़ने से स्वतः अर्पित', 'Offered automatically by reading', 'वाचल्याने आपोआप अर्पित')
+                  : e.done ? contentByLang(lang, 'अर्पित — चिह्न हटाएँ', 'Offered — tap to undo', 'अर्पित — खूण काढा')
+                    : contentByLang(lang, 'अर्पित चिह्नित करें', 'Mark offered', 'अर्पित म्हणून नोंदवा')} />;
             })}
           </>
         )}

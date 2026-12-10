@@ -52,14 +52,14 @@ export default function GunaMilanShareCard({
         <Text style={{ color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 17 }}>
           {contentByLang(lang, 'वेदांश़', 'Vedansh')}
         </Text>
-        <Text style={[styles.meta, { color: colors.inkMuted }]}>{contentByLang(lang, 'अष्टकूट मिलान', 'GUNA MILAN')}</Text>
+        <Text style={[styles.meta, { color: colors.inkMuted }]}>{contentByLang(lang, 'अष्टकूट मिलान', 'GUNA MILAN', 'अष्टकूट मिलन')}</Text>
       </View>
       <View style={[styles.rule, { backgroundColor: colors.divider }]} />
       <Text style={{ color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 17, textAlign: 'center', marginTop: 10 }}>
         {names.join('  ×  ')}
       </Text>
       <View style={[styles.scoreCircle, { borderColor: colors.saffronDeep, backgroundColor: colors.saffronTint }]}
-        accessibilityLabel={contentByLang(lang, `३६ में से ${model.total}`, `${model.total} out of 36`)}>
+        accessibilityLabel={contentByLang(lang, `३६ में से ${model.total}`, `${model.total} out of 36`, `३६ पैकी ${model.total}`)}>
         <Text style={[styles.total, { color: colors.ink }]}>{model.total}</Text>
         <Text style={[styles.outOf, { color: colors.inkMuted }]}>/ 36</Text>
       </View>

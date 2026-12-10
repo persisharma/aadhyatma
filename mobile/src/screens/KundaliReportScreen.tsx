@@ -176,7 +176,7 @@ export default function KundaliReportScreen({ navigation, route }: Props) {
             </Text>
             {report && (
               <Text style={[styles.caption, { color: colors.inkMuted }]}>
-                {report.name ?? contentByLang(lang, 'आपकी जन्म कुंडली', 'Your birth chart')}
+                {report.name ?? contentByLang(lang, 'आपकी जन्म कुंडली', 'Your birth chart', 'तुमची जन्म कुंडली')}
               </Text>
             )}
           </View>
@@ -197,7 +197,7 @@ export default function KundaliReportScreen({ navigation, route }: Props) {
             >
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
                 <AppIcon name="share" size={15} />
-                <Text style={[styles.shareText, { color: colors.saffronDeep }]}>{contentByLang(lang, 'साझा करें', 'Share')}</Text>
+                <Text style={[styles.shareText, { color: colors.saffronDeep }]}>{contentByLang(lang, 'साझा करें', 'Share', 'शेअर करा')}</Text>
               </View>
             </Pressable>
           )}
@@ -277,7 +277,7 @@ export default function KundaliReportScreen({ navigation, route }: Props) {
                 ]}
               >
                 <Text style={[styles.createText, { color: colors.saffronDeep }]}>
-                  {contentByLang(lang, 'जन्म कुंडली बनाएँ', 'Create Kundali')}
+                  {contentByLang(lang, 'जन्म कुंडली बनाएँ', 'Create Kundali', 'जन्म कुंडली तयार करा')}
                 </Text>
               </Pressable>
             </>
@@ -516,7 +516,7 @@ function ReportSectionCard({
           ]}
         >
           <Text style={[styles.practiceLinkText, { color: colors.saffronDeep }]}>
-            {contentByLang(lang, `${practice.nameHi} पढ़ें`, `Read ${practice.nameEn}`)} ›
+            {contentByLang(lang, `${practice.nameHi} पढ़ें`, `Read ${practice.nameEn}`, `${practice.nameHi} वाचा`)} ›
           </Text>
         </Pressable>
       )}

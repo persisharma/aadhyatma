@@ -126,7 +126,7 @@ export default function BhogGuidancePanel({ entry, testID = 'bhog-guidance-panel
               { color: colors.inkSoft },
             ]}
           >
-            {contentByLang(lang, 'पारण भोजन', 'Parana meal')}
+            {contentByLang(lang, 'पारण भोजन', 'Parana meal', 'पारण्याचे भोजन')}
           </Text>
           <Text style={[styles.note, { color: colors.inkSoft, fontFamily: bodyFont }]}>
             {contentByLang(lang, entry.paranaMealHi, entry.paranaMealEn)}

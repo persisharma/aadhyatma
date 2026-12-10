@@ -151,7 +151,7 @@ export default function DaanEntryScreen({ navigation, route }: Props) {
   return (
     <SafeAreaView style={[styles.root, { backgroundColor: colors.background }]} edges={['top']} testID="daan-entry-screen">
       <ReaderHeader
-        title={contentByLang(lang, 'नया दान', 'New daan')}
+        title={contentByLang(lang, 'नया दान', 'New daan', 'नवीन दान')}
         variant="index"
         onBack={() => navigation.goBack()}
       />
@@ -164,7 +164,7 @@ export default function DaanEntryScreen({ navigation, route }: Props) {
             <StorageReadNotice kind="daan" unreadable={storageUnreadable} onRetry={() => { void retryLoad(); }} />
           </View>
         ) : null}
-        <Text style={fieldLabelStyle}>{contentByLang(lang, 'तिथि — स्वतः', 'Tithi — automatic')}</Text>
+        <Text style={fieldLabelStyle}>{contentByLang(lang, 'तिथि — स्वतः', 'Tithi — automatic', 'तिथी — आपोआप')}</Text>
         <View
           testID="daan-entry-tithi"
           style={[styles.tithiBox, { backgroundColor: colors.parchmentSoft, borderColor: colors.divider, borderRadius: radii.md }]}
@@ -175,7 +175,7 @@ export default function DaanEntryScreen({ navigation, route }: Props) {
         </View>
 
         <Text style={fieldLabelStyle}>
-          {contentByLang(lang, 'प्रकार — बस इतना अनिवार्य है', 'Category — the only required choice')}
+          {contentByLang(lang, 'प्रकार — बस इतना अनिवार्य है', 'Category — the only required choice', 'प्रकार — फक्त एवढेच आवश्यक आहे')}
         </Text>
         <View style={styles.chips}>
           {DAAN_CATEGORIES.map((cat) => {
@@ -212,7 +212,7 @@ export default function DaanEntryScreen({ navigation, route }: Props) {
               {contentByLang(lang, 'गुप्त दान', 'Gupt daan')}
             </Text>
             <Text style={{ fontFamily: bodyFont, fontSize: 11.5, lineHeight: 17, color: colors.inkMuted, marginTop: 2 }}>
-              {contentByLang(lang, 'केवल तिथि दर्ज होगी — राशि, विवरण कुछ नहीं', 'Only the tithi is recorded — no amount, no detail')}
+              {contentByLang(lang, 'केवल तिथि दर्ज होगी — राशि, विवरण कुछ नहीं', 'Only the tithi is recorded — no amount, no detail', 'फक्त तिथी नोंदवली जाईल — रक्कम, तपशील काहीही नाही')}
             </Text>
           </View>
           <Switch
@@ -228,7 +228,7 @@ export default function DaanEntryScreen({ navigation, route }: Props) {
 
         {!gupt ? (
           <View testID="daan-entry-detail-fields">
-            <Text style={fieldLabelStyle}>{contentByLang(lang, 'विवरण — वैकल्पिक', 'Note — optional')}</Text>
+            <Text style={fieldLabelStyle}>{contentByLang(lang, 'विवरण — वैकल्पिक', 'Note — optional', 'तपशील — ऐच्छिक')}</Text>
             <TextField
               variant="form"
               testID="daan-entry-note"
@@ -296,7 +296,7 @@ export default function DaanEntryScreen({ navigation, route }: Props) {
           style={[styles.saveBtn, { backgroundColor: colors.saffron, borderRadius: radii.pill }]}
         >
           <Text style={{ fontFamily: titleFont, fontSize: 13.5, color: colors.onPrimary }}>
-            {contentByLang(lang, 'दर्ज करें', 'Record')}
+            {contentByLang(lang, 'दर्ज करें', 'Record', 'नोंदवा')}
           </Text>
         </Pressable>
 
@@ -304,7 +304,7 @@ export default function DaanEntryScreen({ navigation, route }: Props) {
           {contentByLang(
             lang,
             'गेट पर, हुंडी में, पड़ोस में दिया दान भी यहाँ दर्ज किया जा सकता है।',
-            'Daan given at the gate, in the hundi, or to a neighbour can be recorded here too.'
+            'Daan given at the gate, in the hundi, or to a neighbour can be recorded here too.', 'दारात, हुंडीत किंवा शेजारी दिलेले दानही येथे नोंदवता येते.'
           )}
         </Text>
       </KeyboardAwareScrollView>

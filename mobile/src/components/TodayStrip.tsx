@@ -516,7 +516,7 @@ export default function TodayStrip() {
       >
         <View style={styles.headRow}>
           <Text style={[eyebrowTextStyle(lang, 12), { color: colors.saffronDeep }]}>
-            {festival ? contentByLang(lang,'आज का पर्व','Today’s festival') : contentByLang(lang, 'आज का पंचांग', "Today's Panchang")}
+            {festival ? contentByLang(lang,'आज का पर्व','Today’s festival', 'आजचा सण') : contentByLang(lang, 'आज का पंचांग', "Today's Panchang", 'आजचे पंचांग')}
           </Text>
           <Text style={{ fontFamily: fontFamilies.latinSemiBold, fontSize: 14, color: colors.saffronDeep }}>
             ›

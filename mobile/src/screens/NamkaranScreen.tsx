@@ -53,8 +53,8 @@ export default function NamkaranScreen({ navigation }: Props) {
       setInput(saved);
       setRemember(true);
       setHasSaved(true);
-      setMessage(contentByLang(lang, 'सहेजे गए विवरण लोड हुए।', 'Saved details loaded.'));
-    }).catch(() => { if (active) setMessage(contentByLang(lang, 'सहेजे विवरण पढ़े नहीं जा सके।', 'Remembered details could not be read.')); });
+      setMessage(contentByLang(lang, 'सहेजे गए विवरण लोड हुए।', 'Saved details loaded.', 'जतन केलेले तपशील लोड झाले.'));
+    }).catch(() => { if (active) setMessage(contentByLang(lang, 'सहेजे विवरण पढ़े नहीं जा सके।', 'Remembered details could not be read.', 'जतन केलेले तपशील वाचता आले नाहीत.')); });
     return () => { active = false; };
   }, [lang]);
 
@@ -62,8 +62,8 @@ export default function NamkaranScreen({ navigation }: Props) {
     void clearRememberedNamkaranSession().then(() => {
       setRemember(false);
       setHasSaved(false);
-      setMessage(contentByLang(lang, 'सहेजे जन्म विवरण हटा दिए गए।', 'Remembered birth details cleared.'));
-    }).catch(() => setMessage(contentByLang(lang, 'सहेजे विवरण हटाए नहीं जा सके।', 'Remembered details could not be cleared.')));
+      setMessage(contentByLang(lang, 'सहेजे जन्म विवरण हटा दिए गए।', 'Remembered birth details cleared.', 'जतन केलेले जन्म तपशील काढले.'));
+    }).catch(() => setMessage(contentByLang(lang, 'सहेजे विवरण हटाए नहीं जा सके।', 'Remembered details could not be cleared.', 'जतन केलेले तपशील काढता आले नाहीत.')));
   }, [lang]);
 
   const calculate = useCallback(() => {
@@ -73,7 +73,7 @@ export default function NamkaranScreen({ navigation }: Props) {
     if (remember) {
       void saveRememberedNamkaranSession(input).then(() => {
         setHasSaved(true);
-      }).catch(() => setMessage(contentByLang(lang, 'जन्म विवरण सहेजे नहीं जा सके।', 'Birth details could not be remembered.')));
+      }).catch(() => setMessage(contentByLang(lang, 'जन्म विवरण सहेजे नहीं जा सके।', 'Birth details could not be remembered.', 'जन्म तपशील जतन करता आले नाहीत.')));
     } else {
       void clearRememberedNamkaranSession();
     }
@@ -101,18 +101,18 @@ export default function NamkaranScreen({ navigation }: Props) {
           {browseMode === 'landing' ? (
             <>
               <View>
-                <Text style={{ color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 25 }}>{contentByLang(lang, 'नाम का पारम्परिक आरम्भ', 'A traditional starting sound')}</Text>
+                <Text style={{ color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 25 }}>{contentByLang(lang, 'नाम का पारम्परिक आरम्भ', 'A traditional starting sound', 'नावाचा पारंपरिक आरंभ')}</Text>
                 <Text style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 13, lineHeight: 20, marginTop: 5 }}>{meaningByLang(lang, 'जन्म क्षण के चन्द्र-चरण से नामाक्षर पाएँ, या बिना जन्म विवरण के नक्षत्र से देखें।', 'Find the namakshar from the Moon at birth, or browse by nakshatra without entering birth details.')}</Text>
               </View>
               <BirthDetailsForm role="child" lang={lang} value={input} onChange={(value) => { setInput({ date: value.date, time: value.time }); setErrors({}); }} errors={errors} />
               <View style={[styles.remember, { borderColor: colors.divider, borderRadius: radii.md }]}>
-                <View style={{ flex: 1 }}><Text style={[styles.controlTitle, { color: colors.ink }]}>{contentByLang(lang, 'जन्म विवरण याद रखें', 'Remember birth details')}</Text><Text style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 11, lineHeight: 16 }}>{meaningByLang(lang, 'अगली बार यह फ़ॉर्म पहले से भरा मिलेगा।', 'Prefill this form next time.')}</Text></View>
+                <View style={{ flex: 1 }}><Text style={[styles.controlTitle, { color: colors.ink }]}>{contentByLang(lang, 'जन्म विवरण याद रखें', 'Remember birth details', 'जन्म तपशील लक्षात ठेवा')}</Text><Text style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 11, lineHeight: 16 }}>{meaningByLang(lang, 'अगली बार यह फ़ॉर्म पहले से भरा मिलेगा।', 'Prefill this form next time.')}</Text></View>
                 <Switch value={remember} onValueChange={(next) => { setRemember(next); if (!next) clearSaved(); }} accessibilityLabel="Remember newborn birth details" trackColor={{ false: colors.divider, true: colors.saffron }} thumbColor={colors.parchment} ios_backgroundColor={colors.divider} />
               </View>
-              {hasSaved ? <Pressable onPress={clearSaved} accessibilityRole="button" accessibilityLabel="Clear remembered newborn birth details" style={styles.clear}><Text style={[styles.controlTitle, { color: colors.avoidDeep }]}>{contentByLang(lang, 'सहेजे जन्म विवरण हटाएँ', 'Clear remembered birth details')}</Text></Pressable> : null}
+              {hasSaved ? <Pressable onPress={clearSaved} accessibilityRole="button" accessibilityLabel="Clear remembered newborn birth details" style={styles.clear}><Text style={[styles.controlTitle, { color: colors.avoidDeep }]}>{contentByLang(lang, 'सहेजे जन्म विवरण हटाएँ', 'Clear remembered birth details', 'जतन केलेले जन्म तपशील काढा')}</Text></Pressable> : null}
               {message ? <Text accessibilityLiveRegion="polite" style={[styles.message, { color: colors.inkMuted }]}>{message}</Text> : null}
-              <Pressable onPress={calculate} accessibilityRole="button" accessibilityLabel="Calculate Namkaran syllable" style={({ pressed }) => [styles.primary, { backgroundColor: colors.saffronDeep, borderRadius: radii.pill }, pressed && { opacity: 0.72 }]}><Text style={[styles.primaryText, { color: colors.onPrimary }]}>{contentByLang(lang, 'नामाक्षर निकालें', 'Find namakshar')}</Text></Pressable>
-              <Text style={[styles.section, microLabel, { color: colors.inkMuted }]}>{contentByLang(lang, 'बिना जन्म विवरण', 'WITHOUT BIRTH DETAILS')}</Text>
+              <Pressable onPress={calculate} accessibilityRole="button" accessibilityLabel="Calculate Namkaran syllable" style={({ pressed }) => [styles.primary, { backgroundColor: colors.saffronDeep, borderRadius: radii.pill }, pressed && { opacity: 0.72 }]}><Text style={[styles.primaryText, { color: colors.onPrimary }]}>{contentByLang(lang, 'नामाक्षर निकालें', 'Find namakshar', 'नामाक्षर काढा')}</Text></Pressable>
+              <Text style={[styles.section, microLabel, { color: colors.inkMuted }]}>{contentByLang(lang, 'बिना जन्म विवरण', 'WITHOUT BIRTH DETAILS', 'जन्म तपशिलाशिवाय')}</Text>
               <BrowseDoor icon="nakshatra" titleHi="नक्षत्र से चुनें" titleEn="Choose by nakshatra" bodyHi="नक्षत्र और पद पहले से जानते हैं तो सीधे नाम देखें।" bodyEn="If you know the nakshatra and pada, go straight to names." onPress={() => setBrowseMode('nakshatra')} />
               {/* Rashi is a peer door, not a second answer: many families are
                   told the Moon sign rather than the charana, and a rashi is
@@ -122,7 +122,7 @@ export default function NamkaranScreen({ navigation }: Props) {
             </>
           ) : browseMode === 'nakshatra' ? (
             <>
-              <Text style={[styles.section, microLabel, { color: colors.inkMuted }]}>{contentByLang(lang, 'नक्षत्र चुनें', 'CHOOSE NAKSHATRA')}</Text>
+              <Text style={[styles.section, microLabel, { color: colors.inkMuted }]}>{contentByLang(lang, 'नक्षत्र चुनें', 'CHOOSE NAKSHATRA', 'नक्षत्र निवडा')}</Text>
               {selectedNakshatra === null ? (
                 <View testID="namkaran-nakshatra-grid" style={[styles.nakshatraGrid, { gap: nakshatraGridGap }]}>
                   {NAKSHATRA_NAMES_HI.map((name, index) => (
@@ -151,7 +151,7 @@ export default function NamkaranScreen({ navigation }: Props) {
             </>
           ) : browseMode === 'rashi' ? (
             <>
-              <Text style={[styles.section, microLabel, { color: colors.inkMuted }]}>{contentByLang(lang, 'राशि चुनें', 'CHOOSE RASHI')}</Text>
+              <Text style={[styles.section, microLabel, { color: colors.inkMuted }]}>{contentByLang(lang, 'राशि चुनें', 'CHOOSE RASHI', 'राशी निवडा')}</Text>
               <Text style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 11, lineHeight: 16, marginTop: -6 }}>{meaningByLang(lang, 'हर राशि नौ चरणों की होती है — उसी नक्षत्र-पद तालिका से।', 'Each rashi holds nine charanas of the same nakshatra-pada table.')}</Text>
               <View testID="namkaran-rashi-grid" style={[styles.nakshatraGrid, { gap: nakshatraGridGap }]}>
                 {RASHI_NAMES_HI.map((name, index) => (
@@ -171,7 +171,7 @@ export default function NamkaranScreen({ navigation }: Props) {
             </>
           ) : (
             <>
-              <Text style={[styles.section, microLabel, { color: colors.inkMuted }]}>{contentByLang(lang, 'सभी १०८ नामाक्षर', 'ALL 108 NAMAKSHAR')}</Text>
+              <Text style={[styles.section, microLabel, { color: colors.inkMuted }]}>{contentByLang(lang, 'सभी १०८ नामाक्षर', 'ALL 108 NAMAKSHAR', 'सर्व १०८ नामाक्षरे')}</Text>
               <Text style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 11, lineHeight: 16, marginTop: -6 }}>{meaningByLang(lang, 'कोई जन्म विवरण आवश्यक नहीं — किसी भी अक्षर पर टैप करें।', 'No birth details needed — tap any sound.')}</Text>
               <View testID="namkaran-all-grid" style={styles.allGrid}>
                 {NAKSHATRA_NAMES_HI.map((_, nakshatraIndex) => <NakshatraIndexGroup key={nakshatraIndex} nakshatraIndex={nakshatraIndex} lang={lang} onPick={openManual} />)}

@@ -34,7 +34,7 @@ export default function ObservanceTodaySummary({ rule, titleHi, titleEn, lang, b
             {meaningByLang(lang, rule.shortDescriptionHi, rule.shortDescriptionEn)}
           </Text>
           <Text style={{ fontFamily: scriptTitleFont(lang, typography.cardHindi.fontFamily), fontSize: 11, lineHeight: 19, color: colors.saffronDeep, marginTop: 2 }}>
-            {expanded ? contentByLang(lang, 'कम दिखाएँ', 'Show less') : contentByLang(lang, 'पूरा विवरण पढ़ें', 'Read full description')}
+            {expanded ? contentByLang(lang, 'कम दिखाएँ', 'Show less', 'कमी दाखवा') : contentByLang(lang, 'पूरा विवरण पढ़ें', 'Read full description', 'संपूर्ण वर्णन वाचा')}
           </Text>
         </Pressable>
         {children}

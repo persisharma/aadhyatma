@@ -63,7 +63,7 @@ function contextLabel(
   return contentByLang(
     lang,
     `${GRAHA_NAMES_HI[graha]} · चन्द्र से ${house} भाव · लग्न से ${lagnaHouse} भाव`,
-    `${GRAHA_NAMES_EN[graha]} · ${ordinal(house)} bhava from Moon · ${ordinal(lagnaHouse)} from Lagna`
+    `${GRAHA_NAMES_EN[graha]} · ${ordinal(house)} bhava from Moon · ${ordinal(lagnaHouse)} from Lagna`, `${GRAHA_NAMES_HI[graha]} · चंद्रापासून ${house} भाव · लग्नापासून ${lagnaHouse} भाव`
   );
 }
 

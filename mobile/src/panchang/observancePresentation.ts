@@ -26,7 +26,7 @@ const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July
 const MONTHS_HI = ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'];
 
 export function observanceMonth(date: Date | null, today: Date, lang: Lang): string {
-  if (!date) return contentByLang(lang, 'अन्य व्रत-पर्व', 'Other observances');
+  if (!date) return contentByLang(lang, 'अन्य व्रत-पर्व', 'Other observances', 'इतर व्रत-सण');
   const month = contentByLang(lang, MONTHS_HI[date.getMonth()], MONTHS_EN[date.getMonth()]);
   return date.getFullYear() === today.getFullYear() ? month : `${month} ${date.getFullYear()}`;
 }
@@ -36,6 +36,6 @@ export function observanceCountdown(date: Date, today: Date, lang: Lang): string
   const civil = (d: Date) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
   const days = Math.round((civil(date) - civil(today)) / 86400000);
   if (days <= 0) return contentByLang(lang, 'आज', 'Today');
-  if (days === 1) return contentByLang(lang, 'कल', 'Tomorrow');
-  return contentByLang(lang, `${days} दिन शेष`, `In ${days} days`);
+  if (days === 1) return contentByLang(lang, 'कल', 'Tomorrow', 'उद्या');
+  return contentByLang(lang, `${days} दिन शेष`, `In ${days} days`, `${days} दिवस शिल्लक`);
 }

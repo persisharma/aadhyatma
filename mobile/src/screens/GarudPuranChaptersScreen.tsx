@@ -40,7 +40,7 @@ export default function GarudPuranChaptersScreen({ navigation }: Props) {
   return (
     <SafeAreaView style={[styles.root, { backgroundColor: colors.parchment }]} edges={['top', 'left', 'right']}>
       <ReaderHeader
-        title={contentByLang(lang, 'गरुड़ पुराण', 'Garud Puran')}
+        title={contentByLang(lang, 'गरुड़ पुराण', 'Garud Puran', 'गरुड पुराण')}
         onBack={() => navigation.goBack()}
         variant="index"
         sideWidth={60}
@@ -49,7 +49,7 @@ export default function GarudPuranChaptersScreen({ navigation }: Props) {
       <View style={{ paddingBottom: spacing.md }}><LanguageToggle /></View>
       <ScrollView testID="garud-puran-index" showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: spacing.readingGutter, paddingBottom: 40, gap: spacing.md }}>
         <ListingScope>
-          {contentByLang(lang, '12 चयनित पाठ · छोटी कथाएँ और सरल व्याख्या। यह सम्पूर्ण पुराण या श्लोक-दर-श्लोक अनुवाद नहीं है।', '12 selected readings with short stories and simple explanations. An editorial selection, not the complete Purana or a verse-by-verse translation.')}
+          {contentByLang(lang, '12 चयनित पाठ · छोटी कथाएँ और सरल व्याख्या। यह सम्पूर्ण पुराण या श्लोक-दर-श्लोक अनुवाद नहीं है।', '12 selected readings with short stories and simple explanations. An editorial selection, not the complete Purana or a verse-by-verse translation.', '12 निवडक पाठ · छोट्या कथा आणि सोपे स्पष्टीकरण. हे संपूर्ण पुराण किंवा श्लोकानुसार भाषांतर नाही.')}
         </ListingScope>
         {groups.map(group => (
           <View key={group.kind} style={{ gap: spacing.md }}>
@@ -63,7 +63,7 @@ export default function GarudPuranChaptersScreen({ navigation }: Props) {
                   testID={`garud-puran-reading-${reading.chapter}`}
                   eyebrow={`${contentByLang(lang, 'पाठ', 'Reading')} ${reading.chapter}`}
                   title={contentByLang(lang, reading.titleHi, reading.titleEn)}
-                  meta={`${reading.verseCount} ${contentByLang(lang, 'पृष्ठ', reading.verseCount === 1 ? 'page' : 'pages')}`}
+                  meta={`${reading.verseCount} ${contentByLang(lang, 'पृष्ठ', reading.verseCount === 1 ? 'page' : 'pages', reading.verseCount === 1 ? 'पृष्ठ' : 'पृष्ठे')}`}
                   progress={saved ? (saved.verseIndex + 1) / reading.verseCount : undefined}
                   thumbnail={<ListingThumbImage source={garudPuranImages[artId]} focusX={garudPuranThumbFocus[artId]} />}
                   onPress={() => navigation.navigate('GarudPuranReader', { chapter: reading.chapter, initialIndex: saved?.verseIndex ?? 0 })}

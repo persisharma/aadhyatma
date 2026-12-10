@@ -105,8 +105,8 @@ export default function MuhuratCardBody({
       <Text style={[styles.om, { color: colors.saffron, fontFamily: typography.readerTitle.fontFamily }]}>ॐ</Text>
       <Text style={[styles.title, { color: colors.ink, fontFamily: titleFont }]}>
         {isToday
-          ? contentByLang(lang, 'आज का पंचांग', "Today's Panchang")
-          : contentByLang(lang, 'इस दिन का पंचांग', "This Day's Panchang")}
+          ? contentByLang(lang, 'आज का पंचांग', "Today's Panchang", 'आजचे पंचांग')
+          : contentByLang(lang, 'इस दिन का पंचांग', "This Day's Panchang", 'या दिवसाचे पंचांग')}
       </Text>
       <Text style={[styles.dateline, { color: colors.inkMuted, fontFamily: lang === 'en' ? typography.cardLatin.fontFamily : bodyFont }]}>
         {contentByLang(lang, p.vara.nameHi, p.vara.nameEn)}, {fmtDate(p.date, lang)} · {contentByLang(lang, `संवत ${p.vikramSamvat}`, `Samvat ${p.vikramSamvat}`)}
@@ -117,8 +117,8 @@ export default function MuhuratCardBody({
         <Text style={[styles.ornR, { color: colors.saffron, fontFamily: typography.readerTitle.fontFamily }]}>॥</Text>
 
         <GroupLabel hi="पंचांग" en="Panchang" />
-        <KV k={contentByLang(lang, 'तिथि', 'Tithi')} v={elementLine(p.tithi, p.date, lang)} />
-        {p.kshayaTithi && <KV k={contentByLang(lang, 'क्षय तिथि', 'Kshaya Tithi')} v={elementLine(p.kshayaTithi, p.date, lang)} />}
+        <KV k={contentByLang(lang, 'तिथि', 'Tithi', 'तिथी')} v={elementLine(p.tithi, p.date, lang)} />
+        {p.kshayaTithi && <KV k={contentByLang(lang, 'क्षय तिथि', 'Kshaya Tithi', 'क्षय तिथी')} v={elementLine(p.kshayaTithi, p.date, lang)} />}
         <KV k={contentByLang(lang, 'नक्षत्र', 'Nakshatra')} v={elementLine(p.nakshatra, p.date, lang)} />
         {p.kshayaNakshatra && <KV k={contentByLang(lang, 'क्षय नक्षत्र', 'Kshaya Nakshatra')} v={elementLine(p.kshayaNakshatra, p.date, lang)} />}
         {/* नित्य योग, never bare योग — it must stay distinguishable from the
@@ -172,7 +172,7 @@ export default function MuhuratCardBody({
         {variant === 'full' && <Muh name={kaalName(md.yamaganda)} time={formatRange(md.yamaganda.start, md.yamaganda.end)} quality="avoid" />}
 
         <Text style={[styles.footnote, { color: colors.inkMuted, fontFamily: lang === 'en' ? typography.cardLatin.fontFamily : bodyFont }]}>
-          {contentByLang(lang, `सभी समय ${cityLabel} के अनुसार`, `All times for ${cityLabel}`)}
+          {contentByLang(lang, `सभी समय ${cityLabel} के अनुसार`, `All times for ${cityLabel}`, `सर्व वेळा ${cityLabel} नुसार`)}
         </Text>
       </View>
     </View>

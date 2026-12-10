@@ -185,7 +185,7 @@ export function formatVratReminderContent(
   );
   if (p.kind === 'dayOf') {
     if (isDevanagariLang(lang)) return { title, body: `आज ${p.nameHi} है · ${p.nameEn} today` };
-    return { title, body: contentByLang(lang, `आज ${p.nameHi} है`, `${p.nameEn} today`) };
+    return { title, body: contentByLang(lang, `आज ${p.nameHi} है`, `${p.nameEn} today`, `आज ${p.nameHi} आहे`) };
   }
   const whenHi = p.advanceDays === 1 ? 'कल' : `${p.advanceDays} दिन में`;
   if (isDevanagariLang(lang)) return { title, body: `${whenHi} ${p.nameHi} · ${p.nameEn}` };

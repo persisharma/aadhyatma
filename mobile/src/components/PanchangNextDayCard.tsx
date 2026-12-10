@@ -18,7 +18,7 @@ export default function PanchangNextDayCard({ items, lang, isToday, onOpen }: {
   const { isFollowing } = useVratFollows();
   const { toggleReminder, reminderSheet, reminderOnFor } = useVratReminderAction();
   if (items.length === 0) return null;
-  const dayLabel = contentByLang(lang, isToday ? 'कल' : 'अगले दिन', isToday ? 'Tomorrow' : 'Next day');
+  const dayLabel = contentByLang(lang, isToday ? 'कल' : 'अगले दिन', isToday ? 'Tomorrow' : 'Next day', isToday ? 'उद्या' : 'पुढील दिवस');
   return (
     <View testID="panchang-next-day-card" style={styles.card}>
       {items.map((item) => {

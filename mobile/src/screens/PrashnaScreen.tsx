@@ -147,7 +147,7 @@ export default function PrashnaScreen({ navigation, route }: Props) {
               {contentByLang(lang, 'प्रश्न', 'Prashna')}
             </Text>
             <Text style={[styles.caption, { color: colors.inkMuted, fontFamily: lang === 'en' ? fontFamilies.inter : scriptBodyFont(lang, fontFamilies.devanagari), lineHeight: 21 }]}>
-              {contentByLang(lang, 'अपनी कुंडली से पूछें', 'Ask your chart')}
+              {contentByLang(lang, 'अपनी कुंडली से पूछें', 'Ask your chart', 'तुमच्या कुंडलीला विचारा')}
             </Text>
           </View>
         </View>
@@ -203,7 +203,7 @@ export default function PrashnaScreen({ navigation, route }: Props) {
                 ]}
               >
                 <Text style={[styles.practiceLinkText, { color: colors.saffronDeep, fontFamily: lang === 'en' ? fontFamilies.interSemiBold : scriptTitleFont(lang, fontFamilies.devanagariBold) }]}>
-                  {contentByLang(lang, 'जन्म कुंडली बनाएँ', 'Create Kundali')}
+                  {contentByLang(lang, 'जन्म कुंडली बनाएँ', 'Create Kundali', 'जन्म कुंडली तयार करा')}
                 </Text>
               </Pressable>
             </>
@@ -214,7 +214,7 @@ export default function PrashnaScreen({ navigation, route }: Props) {
               {card(
                 <>
                   {eyebrow('किसके लिए', 'For whom')}
-                  <Text style={[styles.title, headingType, { color: colors.ink }]}>{profile.name || contentByLang(lang, 'आपकी कुंडली', 'Your chart')}</Text>
+                  <Text style={[styles.title, headingType, { color: colors.ink }]}>{profile.name || contentByLang(lang, 'आपकी कुंडली', 'Your chart', 'तुमची कुंडली')}</Text>
                   {bodyText(`आयु ${answer.ageLabelHi} · ${answer.asOfLabelHi}`, `Age ${answer.ageLabelEn} · ${answer.asOfLabelEn}`, undefined, true)}
                 </>,
                 false,
@@ -224,7 +224,7 @@ export default function PrashnaScreen({ navigation, route }: Props) {
 
               {/* Purpose picker — closed purposes stay visible WITH their reason. */}
               <Text style={[pillTextStyle(lang, typography.sectionLabel), styles.sectionLabel, { color: colors.inkMuted }]}>
-                {contentByLang(lang, 'विषय चुनें', 'Choose a purpose')}
+                {contentByLang(lang, 'विषय चुनें', 'Choose a purpose', 'विषय निवडा')}
               </Text>
               <ScrollView ref={purposeScroll} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.grid} accessibilityLabel="Purpose picker">
                 {PRASHNA_PURPOSES.map((purpose) => {
@@ -342,14 +342,14 @@ export default function PrashnaScreen({ navigation, route }: Props) {
                         {eyebrow('समय का संकेत', 'Timing')}
                         {bodyText(guidance.timing.text.hi, guidance.timing.text.en)}
                         {guidance.timing.windowIds.map(id => answer.windows.find(w => w.id === id)!).map(w => <View key={w.id} testID={`prashna-window-${w.id}`} style={[styles.window, { borderLeftColor: colors.gold }]}>
-                          <Text style={[styles.windowDate, { color: colors.ink, fontFamily: lang === 'en' ? fontFamilies.interSemiBold : scriptBodyFont(lang, fontFamilies.devanagari) }]}>{contentByLang(lang, w.labelHi, w.labelEn)}{w.current ? contentByLang(lang, ' · अभी', ' · now') : ''}</Text>
+                          <Text style={[styles.windowDate, { color: colors.ink, fontFamily: lang === 'en' ? fontFamilies.interSemiBold : scriptBodyFont(lang, fontFamilies.devanagari) }]}>{contentByLang(lang, w.labelHi, w.labelEn)}{w.current ? contentByLang(lang, ' · अभी', ' · now', ' · आता') : ''}</Text>
                           {bodyText(w.current ? 'इस विषय से जुड़ी चल रही अवधि; अनुकूलता की पुष्टि नहीं।' : 'इस विषय से जुड़ी आगामी अवधि; परिणाम की तारीख नहीं।', w.current ? 'A current period connected with this topic; favourability is not established.' : 'An upcoming period connected with this topic; not an outcome date.')}
                         </View>)}
                       </>, false, 'timing', 'Timing')}
                       <Pressable testID="prashna-basis-toggle" accessibilityRole="button" accessibilityState={{ expanded: basisOpen }}
-                        accessibilityLabel={contentByLang(lang, basisOpen ? 'ज्योतिषीय आधार छिपाएँ' : 'ज्योतिषीय आधार देखें', basisOpen ? 'Hide Jyotish basis' : 'See Jyotish basis')} onPress={() => setBasisOpen(!basisOpen)}
+                        accessibilityLabel={contentByLang(lang, basisOpen ? 'ज्योतिषीय आधार छिपाएँ' : 'ज्योतिषीय आधार देखें', basisOpen ? 'Hide Jyotish basis' : 'See Jyotish basis', basisOpen ? 'ज्योतिषीय आधार लपवा' : 'ज्योतिषीय आधार पाहा')} onPress={() => setBasisOpen(!basisOpen)}
                         style={[styles.question, { borderColor: colors.divider, borderRadius: radii.md }]}>
-                        <Text style={{ ...readingType, color: colors.saffronDeep }}>{contentByLang(lang, basisOpen ? 'ज्योतिषीय आधार छिपाएँ' : 'ज्योतिषीय आधार देखें', basisOpen ? 'Hide Jyotish basis' : 'See Jyotish basis')}</Text>
+                        <Text style={{ ...readingType, color: colors.saffronDeep }}>{contentByLang(lang, basisOpen ? 'ज्योतिषीय आधार छिपाएँ' : 'ज्योतिषीय आधार देखें', basisOpen ? 'Hide Jyotish basis' : 'See Jyotish basis', basisOpen ? 'ज्योतिषीय आधार लपवा' : 'ज्योतिषीय आधार पाहा')}</Text>
                       </Pressable>
                       {basisOpen && card(<>
                         {eyebrow('ज्योतिषीय आधार', 'Jyotish basis')}
@@ -390,7 +390,7 @@ export default function PrashnaScreen({ navigation, route }: Props) {
                           ]}
                         >
                           <Text style={[styles.practiceLinkText, { color: colors.saffronDeep, fontFamily: lang === 'en' ? fontFamilies.interSemiBold : scriptTitleFont(lang, fontFamilies.devanagariBold) }]}>
-                            {contentByLang(lang, `${practice.nameHi} पढ़ें`, `Read ${practice.nameEn}`)} ›
+                            {contentByLang(lang, `${practice.nameHi} पढ़ें`, `Read ${practice.nameEn}`, `${practice.nameHi} वाचा`)} ›
                           </Text>
                         </Pressable>
                       </>,

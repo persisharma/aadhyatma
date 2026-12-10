@@ -170,7 +170,7 @@ export default function ResumeReadingSheet({
                 { color: colors.inkMuted },
               ]}
             >
-              {contentByLang(lang, 'अंतिम पठित', 'LAST READ')}
+              {contentByLang(lang, 'अंतिम पठित', 'LAST READ', 'शेवटचे वाचलेले')}
             </Text>
             <Text
               style={[

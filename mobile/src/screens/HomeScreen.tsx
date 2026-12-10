@@ -347,7 +347,7 @@ export default function HomeScreen({ navigation }: Props) {
               <Pressable
                 testID="home-settings"
                 accessibilityRole="button"
-                accessibilityLabel={contentByLang(lang, 'सेटिंग्स', 'Settings')}
+                accessibilityLabel={contentByLang(lang, 'सेटिंग्स', 'Settings', 'सेटिंग्ज')}
                 onPress={() => activateTile(openSettings)}
                 onPressIn={() => beginTilePress(openSettings)}
                 onPressOut={finishTilePress}
@@ -372,7 +372,7 @@ export default function HomeScreen({ navigation }: Props) {
           >
             <AppIcon name="search" size={24} color={colors.iconInk} />
             <Text style={[styles.searchText, { color: colors.inkMuted }, pillTextStyle(lang, typography.cardMeta), { fontSize: 14, textTransform: 'none', letterSpacing: 0 }]}>
-              {contentByLang(lang, 'श्लोक, मंत्र और ग्रंथ खोजें', 'Search verses, mantras and texts')}
+              {contentByLang(lang, 'श्लोक, मंत्र और ग्रंथ खोजें', 'Search verses, mantras and texts', 'श्लोक, मंत्र आणि ग्रंथ शोधा')}
             </Text>
           </Pressable>
 

@@ -130,7 +130,7 @@ export default function PitruKathaScreen({ navigation, route }: Props) {
                   marginBottom: 6,
                 }}
               >
-                {contentByLang(lang, 'शिक्षा', 'The teaching')}
+                {contentByLang(lang, 'शिक्षा', 'The teaching', 'शिकवण')}
               </Text>
               <ProseParagraph style={{ fontFamily: titleFont, fontSize: 14, lineHeight: 23, color: colors.saffronDeep }}>
                 {meaningByLang(lang, katha.teachingHi, katha.teachingEn)}
@@ -151,8 +151,8 @@ export default function PitruKathaScreen({ navigation, route }: Props) {
               >
                 <Text style={{ fontFamily: titleFont, fontSize: 12.5, color: colors.saffronDeep }}>
                   {katha.ref.kind === 'gita'
-                    ? contentByLang(lang, 'मूल श्लोक गीता में पढ़ें ›', 'Read the verses in the Gita ›')
-                    : contentByLang(lang, 'मूल श्लोक रामायण में पढ़ें ›', 'Read the verses in the Ramayana ›')}
+                    ? contentByLang(lang, 'मूल श्लोक गीता में पढ़ें ›', 'Read the verses in the Gita ›', 'मूळ श्लोक गीतेत वाचा ›')
+                    : contentByLang(lang, 'मूल श्लोक रामायण में पढ़ें ›', 'Read the verses in the Ramayana ›', 'मूळ श्लोक रामायणात वाचा ›')}
                 </Text>
               </Pressable>
             )}

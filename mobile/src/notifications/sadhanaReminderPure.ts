@@ -110,6 +110,6 @@ export function formatSadhanaReminderContent(
 } {
   return {
     title: contentByLang(lang, 'संकल्प स्मरण', 'Sankalp reminder'),
-    body: `${contentByLang(lang, p.titleHi, p.titleEn)} · ${contentByLang(lang, 'आज की साधना', "Today's practice")}`,
+    body: `${contentByLang(lang, p.titleHi, p.titleEn)} · ${contentByLang(lang, 'आज की साधना', "Today's practice", 'आजची साधना')}`,
   };
 }
