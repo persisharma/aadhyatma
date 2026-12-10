@@ -1800,3 +1800,7 @@ Design §12: StepperColumn chevrons, the docked YouTube strip, Profile range tab
 ## [2026-12-10] ingest | Adversarial review fixes for UX wave 4 and integration
 
 Design §17/§33/§60 updated. The Muhurat card's key/value row is a module-level component, so an open term explainer no longer closes itself on the minute tick. Settings' Back label stops announcing Home when it returns to another tab. The Muhurat results footer asks a person saved without a birth time for the time, not for a Kundali. Integration: the Kundali discard guard counts the time-not-known checkbox; Guna Milan's saved-person chooser copies a timeless person as time-unknown and its row labels are localized. Open risk recorded for release notes: a bundle older than W22 drops people saved without a birth time (an OTA rollback within the same app version would lose them on the next roster write).
+
+## [2026-12-10] ingest | W20 calendar hand-off
+
+Design §27/§33/§60 and [[panchang]]: a muhurat day and an observance occurrence export as a one-event `.ics` file (`utils/calendarExport.ts`, `AddToCalendarButton`) — timed windows as UTC instants, festival dates as floating all-day dates. Theerth directions were not added: the outbound-link policy (RULEBOOK §11.16) does not list `TheerthDetailScreen` as a hand-off owner.

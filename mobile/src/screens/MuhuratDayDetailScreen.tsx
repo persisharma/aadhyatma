@@ -31,6 +31,8 @@ import MuhuratChip from '@/components/MuhuratChip';
 import ShubhYogaCard from '@/components/ShubhYogaCard';
 import MuhuratBalaStrip from '@/components/MuhuratBalaStrip';
 import MuhuratFollowControl from '@/components/MuhuratFollowControl';
+import AddToCalendarButton from '@/components/AddToCalendarButton';
+import { civilDateOf, type CalendarEvent } from '@/utils/calendarExport';
 import ShareButton from '@/components/ShareButton';
 import ReaderHeader from '@/components/ReaderHeader';
 import type { PanchangStackParamList } from '@/navigation/types';
@@ -272,6 +274,34 @@ export default function MuhuratDayDetailScreen({ navigation, route }: Props) {
             tier={data.v.tier}
             bestWindow={data.v.windows[0] ?? null}
           />
+
+          {/* Calendar hand-off (W20): the best window as a timed event at its exact
+              instants; a day with no window as an all-day event on its civil date. */}
+          {data.v.tier !== 'excluded' ? (
+            <View style={{ marginTop: 12 }}>
+              <AddToCalendarButton
+                testID="muhurat-add-to-calendar"
+                lang={lang}
+                slug={rule.id}
+                event={(): CalendarEvent => {
+                  const window = data.v.windows[0];
+                  const place = contentByLang(lang, location.labelHi, location.labelEn);
+                  const name = contentByLang(lang, rule.nameHi, rule.nameEn);
+                  return {
+                    uid: `muhurat-${rule.id}-${data.v.dateMs}@vedansh.app`,
+                    title: contentByLang(lang, `${name} मुहूर्त`, `${name} muhurat`),
+                    location: place,
+                    ...(window
+                      ? {
+                          description: `${contentByLang(lang, window.nameHi, window.nameEn)} · ${formatRange(window.start, window.end)} · ${place}`,
+                          when: { kind: 'timed', start: window.start, end: window.end },
+                        }
+                      : { when: { kind: 'all-day', ...civilDateOf(date) } }),
+                  };
+                }}
+              />
+            </View>
+          ) : null}
 
           <Pressable
             testID="muhurat-day-timings-link"

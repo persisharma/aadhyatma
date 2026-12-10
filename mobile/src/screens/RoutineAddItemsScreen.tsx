@@ -136,7 +136,7 @@ export default function RoutineAddItemsScreen({ navigation, route }: Props) {
                   <Text
                     numberOfLines={1}
                     maxFontSizeMultiplier={CHIP_FONT_CAP}
-                    style={{ fontFamily: scriptTitleFont(lang, typography.cardLatin.fontFamily), fontSize: 12, color: i === day ? colors.saffronDeep : colors.inkMuted }}
+                    style={{ fontFamily: scriptTitleFont(lang, typography.cardHindi.fontFamily), fontSize: 12, color: i === day ? colors.saffronDeep : colors.inkMuted }}
                   >
                     {weekdayShort(i, lang)}
                   </Text>
