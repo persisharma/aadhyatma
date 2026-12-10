@@ -424,7 +424,7 @@ level with the icon launchers below; the 1.9:1 covers fill the tile with `cover`
 sides. At two-column enlarged text `libraryTileHeight` grows every Pustakalay tile to the cover
 proportion so no head or crown is cut. Home's featured readings use the same 72pt at
 default text and Home's taller icon height at enlarged text. The search field is `SearchBarField`, an in-place filter in
-the Home search bar frame (`components/searchBar.ts`). Search results use the regular `LibraryCard` frame with one visible
+a parchment row (`components/searchBar.ts`). Search results use the regular `LibraryCard` frame with one visible
 title and a compact progress bar. `useLibraryEntryNavigation` shares the existing entry dispatch
 and saved-position sheet with `CategoryListScreen`. The stable source IDs keep routine,
 coverage and resume records attached to the same texts.

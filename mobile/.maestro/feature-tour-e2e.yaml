@@ -11,7 +11,7 @@
 #   • the overlay renders step 1 with Skip + Next controls
 #   • Next drives the walk-through forward AND navigates the live app across the
 #     7 core steps — Daily Bhakti / Panchang / Vrat tabs, the vrat-follow
-#     affordance, the Home JapMala tile, the Settings gear, and the Daily
+#     affordance, the Home JapMala tile, the Settings menu, and the Daily
 #     Practice routine card
 #   • Back steps returns to the previous step
 #   • Done on the final step dismisses the tour
@@ -73,6 +73,7 @@ appId: com.prashantsharma.vedansh
 - tapOn: "Next step"
 - waitForAnimationToEnd
 - assertVisible: "Settings"
+- assertVisible: "The menu at the top left of Home opens your profile, reminders, japam alarms, and language."
 
 - tapOn: "Next step"
 - waitForAnimationToEnd

@@ -1706,3 +1706,7 @@ Updated [[subsystems/readers]] and design §18/§96: wide Granth tiles with `gra
 ## [2026-12-10] ingest | Kannada ೋ after a conjunct (iOS TextKit)
 
 Updated [[languages]] Gotchas, design §3 and RULEBOOK §11.20. Root cause of the box and displaced marks in Kannada titles is an iOS TextKit 1 glyph-placement defect on precomposed `U+0CCB` after a conjunct, not the font or the data. `toKannada` now emits the canonically equivalent `U+0CCA U+0CD5`; 88 hand-written occurrences were respelled and a Jest sweep gates new ones. A separate Gujarati `ર્જો` box (one derived line) and a clipped Kannada candrabindu on first lines remain open.
+
+## [2026-12-10] ingest | Home header and Rashifal entry
+
+Home puts Settings and Search on either side of the crest and opens Daily Rashifal in the Home stack from a bundled painted banner. The Panchang entry keeps its own Back path.
