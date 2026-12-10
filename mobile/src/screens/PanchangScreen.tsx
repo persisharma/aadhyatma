@@ -33,6 +33,8 @@ import { buildEntryStartTarget, moreTabTarget } from '@/navigation/entryRoutes';
 import LocationPickerModal from '@/components/LocationPickerModal';
 import SettingsGearButton from '@/components/SettingsGearButton';
 import BirthTimeNeededCard from '@/components/BirthTimeNeededCard';
+import PanchangTermExplainer from '@/components/PanchangTermExplainer';
+import type { PanchangTermId } from '@/panchang/panchangTermIds';
 // Lazy: a sheet that only exists after a tap has no business on the launch
 // graph (`launchGraph.test.ts`), and `React.lazy` is the same treatment
 // `TabNavigator` gives the Panchang stack.
@@ -860,15 +862,15 @@ export default function PanchangScreen({ route }: Props) {
           {/* The four anga tiles retain their two-row layout and use the
               same painted surface and decorative miniature family. */}
           <View style={styles.angaGrid}>
-            <PanchangTile icon="moon" tithiIndex={p.tithi.index} label={contentByLang(lang, 'तिथि', 'Tithi')} element={p.tithi} kshaya={p.kshayaTithi} successor={successorTithiToday(p)} panchangDate={p.date} lang={lang} colors={colors} typography={typography} />
-            <PanchangTile icon="nakshatra" label={contentByLang(lang, 'नक्षत्र', 'Nakshatra')} element={p.nakshatra} kshaya={p.kshayaNakshatra} panchangDate={p.date} lang={lang} colors={colors} typography={typography} />
+            <PanchangTile term="tithi" icon="moon" tithiIndex={p.tithi.index} label={contentByLang(lang, 'तिथि', 'Tithi')} element={p.tithi} kshaya={p.kshayaTithi} successor={successorTithiToday(p)} panchangDate={p.date} lang={lang} colors={colors} typography={typography} />
+            <PanchangTile term="nakshatra" icon="nakshatra" label={contentByLang(lang, 'नक्षत्र', 'Nakshatra')} element={p.nakshatra} kshaya={p.kshayaNakshatra} panchangDate={p.date} lang={lang} colors={colors} typography={typography} />
           </View>
           <View style={styles.angaGridSecondary}>
             {/* नित्य योग, never bare योग — the 27-cycle Sun+Moon yoga must stay
                 distinguishable from the PRD-27 शुभ योग chips below (one nitya
                 yoga is literally named सिद्धि; RULEBOOK §24 naming rule). */}
-            <PanchangTile icon="nitya-yoga" label={contentByLang(lang, 'नित्य योग', 'Nitya Yoga')} element={p.yoga} panchangDate={p.date} lang={lang} colors={colors} typography={typography} />
-            <PanchangTile icon="karana" label={contentByLang(lang, 'करण', 'Karana')} element={p.karana} panchangDate={p.date} lang={lang} colors={colors} typography={typography} />
+            <PanchangTile term="yoga" icon="nitya-yoga" label={contentByLang(lang, 'नित्य योग', 'Nitya Yoga')} element={p.yoga} panchangDate={p.date} lang={lang} colors={colors} typography={typography} />
+            <PanchangTile term="karana" icon="karana" label={contentByLang(lang, 'करण', 'Karana')} element={p.karana} panchangDate={p.date} lang={lang} colors={colors} typography={typography} />
           </View>
           {/* यात्रा (चन्द्रमा · चन्द्र वास · दिशा शूल) + हवन (अग्नि वास) cards —
               pure readings of the solved day (design.md §33). */}
@@ -1587,7 +1589,9 @@ function CalendarSystemToggle({ value, onChange, lang, colors, radii, typography
   );
 }
 
-function PanchangTile({ icon, tithiIndex, label, element, kshaya, successor, panchangDate, lang, colors, typography }: {
+function PanchangTile({ term, icon, tithiIndex, label, element, kshaya, successor, panchangDate, lang, colors, typography }: {
+  /** W23: opens the term's explainer; every tile here has shipped copy. */
+  term: PanchangTermId;
   icon: 'moon' | 'nakshatra' | 'nitya-yoga' | 'karana';
   tithiIndex?: number;
   label: string;
@@ -1664,6 +1668,9 @@ function PanchangTile({ icon, tithiIndex, label, element, kshaya, successor, pan
           {contentByLang(lang, `फिर ${successor.nameHi} — शेष दिन`, `then ${successor.nameEn} — rest of day`)}
         </Text>
       )}
+      {/* Last child, absolutely filled: the whole tile is the tap target and
+          the tile's own layout and testID stay exactly as they were. */}
+      <PanchangTermExplainer term={term} label={label} />
     </PanchangDaySurface>
   );
 }

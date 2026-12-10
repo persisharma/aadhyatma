@@ -1708,3 +1708,7 @@ Updated [[subsystems/pitru-shiksha]] and design §63: the edit screen states the
 ## [2026-12-10] ingest | W22 Save a person without a birth time
 
 Updated [[subsystems/panchang]], design §51a and RULEBOOK §14.5: additive `timeUnknown` on the birth profile, the `hasBirthTime` guard, `needsBirthTime` from `useKundali`, and `BirthTimeNeededCard` on every chart-dependent surface. The open/gated tool list awaits jyotishi review; native checks pending.
+
+## [2026-12-10] ingest | W23 Panchang terms explained
+
+Updated [[subsystems/panchang]] and design §33: tithi, nakshatra, nitya yoga and karana open a lazy explainer sheet that quotes the shipped Sanatan Parichay `time` lesson verbatim. Terms without shipped copy (choghadiya, Rahu Kaal, the calendar-system toggle and others) have no sheet and await authored, reviewed text; native checks pending.

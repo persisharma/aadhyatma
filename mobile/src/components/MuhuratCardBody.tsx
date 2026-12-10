@@ -10,6 +10,8 @@ import { panchangDateLabel as fmtDate, panchangElementLine as elementLine } from
 import { computeShubhYogas } from '@/panchang/shubhYoga';
 import type { PanchangData } from '@/panchang/types';
 import type { ChoghadiyaPeriod, KaalWindow, MuhuratDay } from '@/panchang/muhurat';
+import type { PanchangTermId } from '@/panchang/panchangTermIds';
+import PanchangTermExplainer from './PanchangTermExplainer';
 
 /**
  * The reverent, gold-॥-framed "आज का पंचांग" card body (design.md §5). Shared by
@@ -48,9 +50,17 @@ export default function MuhuratCardBody({
       {contentByLang(lang, hi, en)}
     </Text>
   );
-  const KV = ({ k, v }: { k: string; v: string }) => (
+  // W23: on the interactive card a term with shipped copy opens its explainer.
+  // The share variant is captured as an image and stays plain text.
+  const KV = ({ k, v, term }: { k: string; v: string; term?: PanchangTermId }) => (
     <View style={styles.kv}>
-      <Text style={{ fontFamily: bodyFont, fontSize: 14, color: colors.inkSoft }}>{k}</Text>
+      {term && variant === 'full' ? (
+        <PanchangTermExplainer term={term} label={k} variant="inline">
+          <Text style={{ fontFamily: bodyFont, fontSize: 14, color: colors.inkSoft }}>{k}</Text>
+        </PanchangTermExplainer>
+      ) : (
+        <Text style={{ fontFamily: bodyFont, fontSize: 14, color: colors.inkSoft }}>{k}</Text>
+      )}
       <Text style={{ fontFamily: titleFont, fontSize: 14, color: colors.ink }}>{v}</Text>
     </View>
   );
@@ -117,14 +127,14 @@ export default function MuhuratCardBody({
         <Text style={[styles.ornR, { color: colors.saffron, fontFamily: typography.readerTitle.fontFamily }]}>॥</Text>
 
         <GroupLabel hi="पंचांग" en="Panchang" />
-        <KV k={contentByLang(lang, 'तिथि', 'Tithi')} v={elementLine(p.tithi, p.date, lang)} />
+        <KV term="tithi" k={contentByLang(lang, 'तिथि', 'Tithi')} v={elementLine(p.tithi, p.date, lang)} />
         {p.kshayaTithi && <KV k={contentByLang(lang, 'क्षय तिथि', 'Kshaya Tithi')} v={elementLine(p.kshayaTithi, p.date, lang)} />}
-        <KV k={contentByLang(lang, 'नक्षत्र', 'Nakshatra')} v={elementLine(p.nakshatra, p.date, lang)} />
+        <KV term="nakshatra" k={contentByLang(lang, 'नक्षत्र', 'Nakshatra')} v={elementLine(p.nakshatra, p.date, lang)} />
         {p.kshayaNakshatra && <KV k={contentByLang(lang, 'क्षय नक्षत्र', 'Kshaya Nakshatra')} v={elementLine(p.kshayaNakshatra, p.date, lang)} />}
         {/* नित्य योग, never bare योग — it must stay distinguishable from the
             PRD-27 शुभ योग rows below (RULEBOOK §24 naming rule). */}
-        {variant === 'full' && <KV k={contentByLang(lang, 'नित्य योग', 'Nitya Yoga')} v={elementLine(p.yoga, p.date, lang)} />}
-        {variant === 'full' && <KV k={contentByLang(lang, 'करण', 'Karana')} v={elementLine(p.karana, p.date, lang)} />}
+        {variant === 'full' && <KV term="yoga" k={contentByLang(lang, 'नित्य योग', 'Nitya Yoga')} v={elementLine(p.yoga, p.date, lang)} />}
+        {variant === 'full' && <KV term="karana" k={contentByLang(lang, 'करण', 'Karana')} v={elementLine(p.karana, p.date, lang)} />}
         {/* PRD-27: the day's शुभ योग windows — annotation, present-or-absent.
             End instants go through formatEndInstant (short date past midnight);
             a sunrise-start window keeps the anga rows' end-only convention, a
@@ -187,7 +197,7 @@ const styles = StyleSheet.create({
   ornL: { position: 'absolute', top: 8, left: 12, fontSize: 14, opacity: 0.55 },
   ornR: { position: 'absolute', top: 8, right: 12, fontSize: 14, opacity: 0.55 },
   grplab: { fontSize: 10, letterSpacing: 0.6, textTransform: 'uppercase', textAlign: 'center', marginTop: 6, marginBottom: 8 },
-  kv: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 4, paddingHorizontal: 2 },
+  kv: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 4, paddingHorizontal: 2 },
   rule: { height: 1, marginVertical: 10 },
   muh: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 8, paddingHorizontal: 11, marginBottom: 5 },
   footnote: { fontSize: 11, textAlign: 'center', marginTop: 10, fontStyle: 'italic' },
