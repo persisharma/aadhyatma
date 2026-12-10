@@ -8,7 +8,9 @@ Nothing here is implemented yet. Every finding came from reading code at `b00b29
 
 ## Metadata
 
-- **Base commit**: `b00b29897` (main)
+- **Audited at**: `b00b29897` (main, 9 December)
+- **Work starts from**: `cd90c58` (main, 10 December). #810, #808, #807, #806, #805, #802 and #798 have merged since the audit, which settles Q1 and Q2 and unblocks W5–W25. #811 and #812 reworked the Library listings, so W1, W7 and W8 re-check `ReadingLibraryScreen` first.
+- **Execution**: one session per wave, each on its own branch, then one integration and adversarial review pass.
 - **Open PRs checked**: #810, #808, #807, #806, #805, #802, #798, #564, #553, #411, #398, #81, #73
 - **Rules applied**: `docs/engineering/vedansh-build-checklist.md` (U1–U12, C1–C10), RULEBOOK §0, §0.1, §0.3, §0.5
 - **Size key**: S = one screen or helper; M = several screens or a shared component; L = data shape, many screens, or outside review
@@ -293,8 +295,8 @@ Tick an item only when its PR is merged with no required check PENDING.
 - [ ] X9 Settings reach and City row — W25
 
 ### Gates
-- [ ] Q1 #810 merge order settled
-- [ ] Q2 #806 or #802 chosen
+- [x] Q1 #810 merged (10 December)
+- [x] Q2 #806 and #802 both merged (10 December)
 - [ ] Q3 Native verification owner named
 - [ ] Q4–Q10 answered before their workstream starts
 
