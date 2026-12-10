@@ -875,7 +875,7 @@ The two spellings are canonically equivalent (NFC turns the second into the firs
 - The native widget strings (`plugins/home-widgets/**/*.swift|kt`) are drawn by SwiftUI / Android rather than by React Native. Whether WidgetKit shows the same defect was not measured; they follow the same spelling anyway (it is harmless where it is not needed) and the sweep covers them.
 - A generator or import that writes Kannada into `mobile/src` must pass it through `kannadaTextKitSafe`, and its approved source should carry the same spelling (`docs/content-parity/ramayan-comic/*/book.json` do). Otherwise the regenerated file fails the sweep.
 
-Origin: Dec 2026 — the Sanatan Parichay scope line (`ಚಿತ್ರೋಂ`) and the customs header (`ಐಸಾ ಕ್ಯೋಂ?`) showed a box and displaced marks while the hub door label with the same word rendered correctly. 41,176 of 148,085 derived strings contained the cluster and 31,324 were mis-drawn; 88 hand-written occurrences (`ಶ್ಲೋಕ`, `ಸ್ತೋತ್ರ`, `ಸೂರ್ಯೋದಯ`, `ಜ್ಯೋತಿ` …) were respelled in the same change.
+Origin: Dec 2026 — the Sanatan Parichay scope line (`ಚಿತ್ರೋಂ`) and the customs header (`ಐಸಾ ಕ್ಯೋಂ?`) showed a box and displaced marks while the hub door label with the same word rendered correctly. 41,176 of 148,085 derived strings contained the cluster and 31,324 were mis-drawn; 88 hand-written occurrences (`ಶ್ಲೋಕ`, `ಸ್ತೋತ್ರ`, `ಸೂರ್ಯೋದಯ`, `ಜ್ಯೋತಿ` …) were respelled in the same change. Screenshots, the measurements and the two tools that compare TextKit with CoreText are in `docs/engineering/evidence/kannada-conjunct-oo/`.
 
 ---
 
