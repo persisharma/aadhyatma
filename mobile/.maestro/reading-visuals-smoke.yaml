@@ -29,6 +29,10 @@ appId: com.prashantsharma.vedansh
     visible: "Read katha Shri Satyanarayana Vrat Katha"
     timeout: 15000
 - tapOn: "Read katha Shri Satyanarayana Vrat Katha"
+# A story left part-way reopens with the resume sheet (design.md §76.1).
+- tapOn:
+    text: "Start over from the beginning"
+    optional: true
 - extendedWaitUntil:
     visible: "Share katha"
     timeout: 15000

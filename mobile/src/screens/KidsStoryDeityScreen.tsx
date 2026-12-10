@@ -8,6 +8,8 @@ import KidsStoryArt from '@/components/KidsStoryArt';
 import ListingCard, { ListingScope, ListingSectionHeader } from '@/components/ListingCard';
 import { getStoryDeity, navadurgaReadings, plannedStories, storiesForDeity, storyText, type KidsStory, type NavadurgaReading } from '@/data/kidsStories';
 import { useGitaLanguage } from '@/data/gita/language';
+import { useReadingProgress } from '@/contexts/ReadingProgressContext';
+import { kidsStoryProgressId, storyProgressFraction } from '@/data/storyProgress';
 import { useTheme } from '@/theme/ThemeContext';
 import { titleFontByLang, meaningToken } from '@/utils/langType';
 import { pick } from '@/utils/localize';
@@ -16,6 +18,7 @@ import type { HomeStackParamList } from '@/navigation/types';
 export default function KidsStoryDeityScreen({ navigation, route }: NativeStackScreenProps<HomeStackParamList, 'KidsStoryDeity'>) {
   const { lang } = useGitaLanguage();
   const { colors, typography, spacing, radii } = useTheme();
+  const { getChapterProgress } = useReadingProgress();
   const deity = getStoryDeity(route.params.deityId);
   const stories = storiesForDeity(route.params.deityId);
   const planned = plannedStories.filter(item => item.deityId === route.params.deityId);
@@ -45,6 +48,7 @@ export default function KidsStoryDeityScreen({ navigation, route }: NativeStackS
         title={storyTitle}
         description={storyText(story.description, lang)}
         meta={meta}
+        progress={storyProgressFraction(getChapterProgress(kidsStoryProgressId(story.id)), story.pages.length)}
         // The form name stays in the spoken label: the visible eyebrow drops it because the title already leads with it.
         accessibilityLabel={`${day && form ? `${day} · ${storyText(form.name, lang)}. ` : ''}${storyTitle}. ${meta}.`}
         thumbnail={<KidsStoryArt fill art={story.coverArt} label={storyTitle} />}

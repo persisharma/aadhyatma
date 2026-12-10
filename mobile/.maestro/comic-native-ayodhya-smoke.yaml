@@ -26,6 +26,10 @@ appId: com.prashantsharma.vedansh
 - takeScreenshot: ayodhya-02-chapters
 # Open the first prasang -> reader; wait for the CDN sheet to load.
 - tapOn: { id: "comic-episode-ay-page-001" }
+# A story left part-way reopens with the resume sheet (design.md §76.1).
+- tapOn:
+    text: "Start over from the beginning"
+    optional: true
 - extendedWaitUntil:
     visible: { id: "comic-image-ay-p001-s1" }
     timeout: 60000

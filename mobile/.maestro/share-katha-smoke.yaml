@@ -54,6 +54,10 @@ appId: com.prashantsharma.vedansh
     index: 0
 - waitForAnimationToEnd:
     timeout: 15000
+# A katha left part-way reopens with the resume sheet (design.md §76.1).
+- tapOn:
+    text: "Start over from the beginning"
+    optional: true
 
 # The share circle sits on the toggle row, left of the language toggle.
 - extendedWaitUntil:
@@ -85,6 +89,21 @@ appId: com.prashantsharma.vedansh
 - tapOn: "Cancel"
 - waitForAnimationToEnd
 - assertVisible: "Share katha"
+
+# W10: the katha remembers its part. Move to part 2, leave, reopen → Resume.
+- swipe:
+    start: 85%, 55%
+    end: 15%, 55%
+    duration: 600
+- assertVisible: "2 / .*"
+- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
+- waitForAnimationToEnd
+- tapOn:
+    text: "Read katha.*"
+    index: 0
+- assertVisible: "Resume reading"
+- tapOn: "Resume reading"
+- assertVisible: "2 / .*"
 
 - stopApp:
     appId: com.prashantsharma.vedansh

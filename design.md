@@ -4302,6 +4302,20 @@ The Kids card opens `RamayanComicScreen` — the seven kandas of the Valmiki Ram
 
 **Ayodhyākāṇḍa edition.** Produced from `docs/content-parity/ramayan-comic/ayodhyakanda-preview-v1` into `ayodhyakanda-illustrated-v1` (`book.json` + `asset-manifest.json` + `art-sources.json`), then copied to `comicBooks/ayodhyakanda.json` and `ayodhyaComicAssetManifest.json`; its 81 sheets are uploaded to R2 under `comics/ayodhyakanda-illustrated-v1/` and served from the CDN like Bālakāṇḍa. Because the preview authored no speech-balloon geometry (the per-panel `zone` the bubble layout in §76.1 needs), its 189 speaking panels render speech as **speaker-attributed captions** below the art — the localized speaker name (from the preview's cast table) plus the quoted line, in the ink-bordered cream caption, in all four languages — never an overlaid balloon that could cover the painting. This is a faithful, art-safe rendering of a draft edition (its preview is marked "editorial approval pending"); balloons can follow once the 189 zones are authored.
 
+### 76.1 Stories remember your place (Kids Stories, Ramayan comic, Vrat Katha) — W10, Dec 2026
+
+**Purpose.** The three illustrated story readers used to open on page 1 every time. They now save the page as it is turned and reopen with a choice.
+
+**Saving.** One entry per story in the existing reading-progress map (`@vedansh/reading-progress`, no new key and no new stored shape): `{ sourceId, verseIndex, updatedAt }`, where `verseIndex` is the 0-based page. Source ids are namespaced and built from stable content ids (`data/storyProgress.ts`): `kids-story:<storyId>`, `comic:<comicId>:<episodeId>` (the page within that episode; swiping into the next episode saves under that episode) and `katha:<kathaId>`. Nothing is written for merely opening a story — only for turning a page — and nothing is written before the map has been read or after its read failed (the context's block policy). Story positions are saved with `log: false`, so they do not enter the profile's per-text reading totals.
+
+**Reopening.** When a story opens at its start and a page further in is saved, the reader shows the shared `ResumeReadingSheet` (§40) over itself: the story or episode title, "पृष्ठ 3 / 16 · Page 3 of 16" (Vrat Katha: "भाग / Part"), **Resume**, **Start over** (clears that story's saved page) and dismiss (keeps both). It is asked inside the reader, so every door — shelf, search, Library, Panchang, Ask — behaves the same. No question is asked when the visit names a page (a shared `pageId` / `panelId` link), when the story was finished (saved on its last page), when the reader has already turned a page, or when the saved page no longer exists in the story (treated as nothing saved; the story opens at page 1). Reader chrome is unchanged.
+
+**Cards.** `KidsStoryDeityScreen` story cards and `ComicChaptersScreen` episode cards pass the read fraction to the shared `ListingCard` `progress` bar (§82), with its 0–100 accessibility value; an unread story has no bar.
+
+**Content untouched.** No story text, artwork, frame or hash changes (`kidsStoryArtFrames.json` is not edited).
+
+**Files.** `mobile/src/data/storyProgress.ts`, `mobile/src/screens/_useStoryResume.ts`, the three reader screens and two listing screens. **Tests.** `data/__tests__/storyProgress.test.ts` (ids, stale pages, episode spans tile both comic books), `screens/__tests__/storyResume.test.tsx` (hook, three readers, two card screens, hydration and read-failure guards, old data unchanged).
+
 ## 77. गीता सार — themed readings over the Gita (Gita Saar)
 
 **Purpose and approved direction.** Gita Saar connects a life question with the existing verified Gita selection. The 26 October 2026 prototype review approved a continuous lesson and rejected extra clicks. The follow-up review made distinct story paintings and concrete examples essential across all sixteen themes. One entry tap reaches a theme's illustrated lesson; scrolling reveals three story beats, the Gita connection, a current-day example and optional reflection. There are no required learning tabs, explanation toggles or separate completion screens.

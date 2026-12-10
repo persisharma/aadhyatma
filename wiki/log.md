@@ -1708,3 +1708,7 @@ Updated design §24/§37 and RULEBOOK §6/§6.0.1: the feature is "संग्�
 ## [2026-12-10] ingest | Valmiki sarga picker and bounded page grid (W9)
 
 Updated [[subsystems/readers]] and design §53/§94: `PageJumpSheet` draws at most 60 page cells for texts over 120 pages and accepts `sections`; the Valmiki reader passes the generated sarga-start table for a sarga + shloka picker without loading more corpus.
+
+## [2026-12-10] ingest | Stories remember your place (W10)
+
+Updated [[subsystems/kids-stories]], [[decisions/ramayan-comic-character-continuity]] and design §76.1: Kids Stories, comic episodes and Vrat Kathas save the page in the existing reading-progress map under namespaced ids and reopen with the shared resume sheet; shelf and episode cards show progress. No new storage key.
