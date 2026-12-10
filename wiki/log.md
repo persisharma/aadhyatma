@@ -1704,3 +1704,7 @@ Updated [[subsystems/readers]] and design §18/§36/§40/§50. Home featured til
 ## [2026-12-10] ingest | W2 read-aloud keeps the screen awake
 
 Updated [[subsystems/audio]] and design §56. `useReaderReadAloud` holds an `expo-keep-awake` tag only while its reader is speaking and releases it on pause, stop, end, failure, background and unmount. Device check with a 30-second display timeout is pending.
+
+## [2026-12-10] ingest | W3 Android Back closes Now Playing
+
+Updated [[subsystems/audio]] and design §34. `NowPlayingScreen` subscribes to hardware Back only while it is showing, closes itself and consumes the press. Android device check pending.

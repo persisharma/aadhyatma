@@ -1654,6 +1654,7 @@ artwork and sharing remain. Single-occasion redesign concepts requested on
 **Now Playing** (`screens/audio/NowPlayingScreen.tsx`) — a full-screen `parchment` overlay (absolute-fill, mounted app-wide in `App.tsx`; no navigation plumbing), shown when `nowPlayingOpen`:
 
 - Header: ⌄ minimise circle · uppercase `Now Playing` label (swipe-hint face) · spacer. It stays outside the scrolling body so minimise remains reachable.
+- **Android Back** (December 2026): while the surface is showing it holds a `BackHandler` `hardwareBackPress` listener that calls `closeNowPlaying()` and consumes the press, so Back minimises the player instead of acting on the hidden screen underneath. The listener exists only while `nowPlayingOpen` and a track are set, and is removed on close and unmount. Test: `screens/__tests__/NowPlayingScreen.test.tsx`.
 - Artwork: a 220 px `parchment-soft` framed square with the deity art at 150 (the painted `deity` seal when a track has no deity).
 - Artwork through repeat control forms a vertical `ScrollView` with 24dp bottom clearance. Compact screens and enlarged text can scroll to every control.
 - Title at 26 centred (reader-title face), complete and wrapping without a line cap; subtitle `<artist/kind> · <deity>` in Cormorant italic `ink-muted`.
