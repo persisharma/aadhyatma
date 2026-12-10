@@ -17,8 +17,17 @@ jest.mock('expo-linear-gradient', () => {
 });
 
 const mockRootNavigate = jest.fn();
+// The unsaved-changes guard reaches Back through usePreventRemove: capture what
+// each render registers so a test can play a Back press against it.
+let mockPrevent: { enabled: boolean; onBack: (event: { data: { action: unknown } }) => void } = {
+  enabled: false,
+  onBack: () => undefined,
+};
 jest.mock('@react-navigation/native', () => ({
   useNavigation: () => ({ navigate: mockRootNavigate, goBack: jest.fn(), getState: () => ({ routeNames: [] }) }),
+  usePreventRemove: (enabled: boolean, onBack: (event: { data: { action: unknown } }) => void) => {
+    mockPrevent = { enabled, onBack };
+  },
 }));
 
 jest.mock('@/panchang/kulParamparaShare', () => ({
@@ -195,6 +204,59 @@ describe('KulParamparaEditScreen', () => {
     const saved = getKulRecordSnapshot().record;
     expect(saved.temple?.templeId).toBeTruthy();
     expect(saved.temple?.customName).toBeUndefined();
+  });
+
+  // W5 — Back used to drop typed family details without a word.
+  test('Back on an untouched form leaves at once; a changed form asks first', async () => {
+    const nav = { navigate: jest.fn(), goBack: jest.fn(), dispatch: jest.fn() };
+    const tree = await render(<KulParamparaEditScreen navigation={nav as never} route={route} />);
+    expect(mockPrevent.enabled).toBe(false);
+
+    const gotra = tree.root.findAll(
+      (n) => n.type === TextInput && n.props.accessibilityLabel === 'Gotra, free text'
+    )[0];
+    act(() => gotra.props.onChangeText('कश्यप'));
+    expect(mockPrevent.enabled).toBe(true);
+
+    const action = { type: 'GO_BACK' };
+    act(() => mockPrevent.onBack({ data: { action } }));
+    expect(tree.root.findAll((n) => typeof n.type === 'string' && n.props.testID === 'discard-changes-dialog')).toHaveLength(1);
+    expect(nav.dispatch).not.toHaveBeenCalled();
+
+    // Keep editing: the dialog closes and the typed value is still there.
+    act(() => tree.root.findByProps({ testID: 'discard-changes-cancel' }).props.onPress());
+    expect(tree.root.findAll((n) => typeof n.type === 'string' && n.props.testID === 'discard-changes-dialog')).toHaveLength(0);
+    expect(nav.dispatch).not.toHaveBeenCalled();
+    expect(
+      tree.root.findAll((n) => n.type === TextInput && n.props.accessibilityLabel === 'Gotra, free text')[0].props.value
+    ).toBe('कश्यप');
+
+    // Discard: the original Back action goes through, and nothing was saved.
+    act(() => mockPrevent.onBack({ data: { action } }));
+    act(() => tree.root.findByProps({ testID: 'discard-changes-confirm' }).props.onPress());
+    expect(nav.dispatch).toHaveBeenCalledWith(action);
+    expect(getKulRecordSnapshot().record.gotra).not.toBe('कश्यप');
+
+    // Typing the original value back makes the form clean again.
+    act(() => gotra.props.onChangeText(getKulRecordSnapshot().record.gotra ?? ''));
+    expect(mockPrevent.enabled).toBe(false);
+  });
+
+  test('saving leaves without the discard question', async () => {
+    const nav = { navigate: jest.fn(), goBack: jest.fn(), dispatch: jest.fn() };
+    const tree = await render(<KulParamparaEditScreen navigation={nav as never} route={route} />);
+    const notes = tree.root.findAll((n) => n.type === TextInput && n.props.accessibilityLabel === 'Gotra, free text')[0];
+    act(() => notes.props.onChangeText('वत्स'));
+    await act(async () => {
+      byLabel(tree, 'Save kul parampara record').props.onPress();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+    expect(nav.goBack).toHaveBeenCalled();
+    // The screen's own goBack arrives at the guard as a remove action: it passes straight through.
+    const action = { type: 'GO_BACK' };
+    act(() => mockPrevent.onBack({ data: { action } }));
+    expect(nav.dispatch).toHaveBeenCalledWith(action);
+    expect(tree.root.findAll((n) => typeof n.type === 'string' && n.props.testID === 'discard-changes-dialog')).toHaveLength(0);
   });
 
   test('the stance guard line is on the screen: never inferred, no classification', async () => {

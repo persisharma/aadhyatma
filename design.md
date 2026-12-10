@@ -794,6 +794,17 @@ The app carries a single reading-language preference (`Lang = 'hi' | 'en' | 'gu'
 
 ## 12. Accessibility
 
+- **Unsaved edits are never dropped silently (December 2026).** An edit form with changes asks
+  before it is left — the Kundali birth form (editing or adding a person), Kul Parampara edit and
+  Pitru Smaran add/edit. `screens/_useDiscardGuard.tsx` wraps `usePreventRemove`, so header Back,
+  Android Back and the iOS swipe all reach one shared `ConfirmDialog` ("Discard your changes?" ·
+  `छोड़ दें · Discard` / `संपादन जारी रखें · Keep editing`, testIDs `discard-changes-*`). An
+  untouched form leaves at once; a successful save calls `allowLeave()` first and is never asked.
+- **`ConfirmDialog.tsx`** is the shared confirmation for actions that lose something: the Daan
+  register's remove dialog shape (§78) — centred card, title, optional subject and message in a
+  scroll so both actions stay reachable at large sizes, saffron confirm, plain cancel; backdrop,
+  Android Back and the screen-reader escape all cancel.
+
 - Minimum tap target: 44×44 for back button, card tap, and pager dots.
 - **The 44 minimum is about the *touch* target, which `hitSlop` counts toward; visual
   consistency is a separate rule.** A control smaller than 44 is acceptable only when
@@ -2673,6 +2684,8 @@ Placement is **first verse page only**: `VersePage` exposes a `belowContent` slo
 
 ## 51. Kundali + Daily Rashifal (PRD-C)
 
+**Birth form (December 2026).** Field errors are localized (§52a) and leaving a changed birth form — editing a person or adding one — asks before discarding (§12). A saved chart on screen is never guarded.
+
 **Discovery and landing state.** Kundali is a permanent `CategoryCard variant="launcher"` on Home (`कुंडली · Kundali`, insight glyph; no NEW badge since December 2026), not a shuffled Discover card. It deep-links to `PanchangHome({ initialTab: 'jyotish' })`. Panchang's top peer selector is `Panchang | Vrat & Parv | Jyotish`; it remains the fixed first control in every mode, while location/calendar-system/My Vrat controls appear beneath it only for the two Panchang-derived modes. A guest sees Create Kundali, Daily Rashifal, and one Navagraha practice card. Once a birth profile is saved, the landing becomes daily-first and fits ONE fold (**§51c**): the person switcher (§51a) leads, then the Favour/Pause/Reflect Rashifal card with a single आधार evidence line, then a 2×2 grid of doors that each read out for the active person, then the same single practice card closing the page. There is no page title, no date and no per-item section label — §51c has the measurements and the reasons. Returning from creation must refresh this saved state immediately. Birth city remains independent of the current Panchang location. Since PRD-20, the saved landing's guidance rows are computed by `computePersonalGuidance` from the ACTIVE person's FULL chart: the Favour/Pause/Reflect bodies stay byte-identical to the Moon-sign Rashifal (the superset lock), extended with dual चन्द्र-से/लग्न-से house context — per-row pills on the Rashifal screen, one deduped आधार summary line on the landing (§51c) — and a quiet gold `दशा संकेत · Dasha note` row that appears only when a focus transit belongs to a running Vimshottari lord. The eyebrow follows §51a's naming rule — `आपकी पूरी कुंडली से · From your full chart` with one person saved, `<name> की पूरी कुंडली से · From <name>'s full chart` once the roster holds more than one, because "your" would then be a guess. The compact Kundali card is **gone since §51c**: `पूर्ण कुंडली विवेचन` (§68) is offered by `KundaliScreen` alone, and the Sade Sati teaser (§67) became the live गोचर tile. `गोचर` is the second tile of the 2×2, before Guna Milan/Namkaran. Guest and error landings carry none of these — every PRD-20 surface requires a saved chart.
 
 **Birth input and state.** One card asks for optional name, birth date, birth time, and an Indian birth place — a bundled city, or any town, village or pincode from the shared location search (§33 birth-city sheet). A town/pincode is stored as `cityId: pin-<pincode>` plus a self-describing `place` `{ labelHi, labelEn, latitude, longitude, elevation }` (`birthPlaceFromPincode`); every surface reads the place through `birthCity(profile)` (`panchang/birthProfiles.ts`), so the field-button shows `७८७००१ · असम` / `North Lakhimpur · 787001, Assam` with the Latin label in its `· IST (UTC+5:30)` caption, and the chart is cast at the pincode's own coordinate. Date and time are entered through pickers, not free text: the date field-button opens `CalendarDatePicker` (a parchment month-grid bottom sheet with a month/year overlay for jumping across decades, range `1900-01-01`…today-IST) and the time field-button reveals the inline reminder-style `ClockTimePicker` (24-hour HR/MIN stepper). Both still emit the stored contract — `YYYY-MM-DD` and 24-hour `HH:mm` — so validation, IST→UTC conversion, and persistence are unchanged; the `kundali-date-input`/`kundali-time-input` testIDs move onto the field-buttons. Tapping the time field commits a 06:00 default so the shown value and stored value always agree, and an untouched time still validates as missing. No city or “Default profile” is silently supplied: the city field begins at “Choose an Indian city”, and nearby copy plainly explains that current calculation support covers Indian birth places and their local IST time. Profiles persist on-device in the birth-profile roster under `@vedansh:kundali-profiles:v1` (**§51a** — several people, one active selection; the PRD-C single-profile key migrates into it once); Edit opens the manage form for the active person, where removal is deliberately secondary to Save/Cancel. Copy explains that correct birth time matters for Lagna/houses. Loading, guest, saved, persistence-error, and corrupt-profile recovery are explicit states; a failed save/delete must never masquerade as success. Opening/closing the city picker dismisses its keyboard, and a successful calculation returns the result to its top.
@@ -2976,6 +2989,25 @@ pages. Range is `1900-01-01`…today (the **IST** civil day; range checks are le
 `YYYY-MM-DD` strings, so they are timezone-proof); out-of-range days are muted and non-selectable.
 Days carry English `"<d> <Month> <year>"` accessibility labels for stable Maestro/Jest targeting
 regardless of reading language. Emits `YYYY-MM-DD` on Confirm.
+
+**Month chips, year list and decades (December 2026).** Month chips use authored short names
+(`monthChipLabel`: `जन फ़र मार्च अप्रैल मई जून जुला अग सितं अक्टू नवं दिसं`, re-scripted for gu/kn/te;
+English `Jan…Dec`). The old `monthLabel(...).slice(0, 3)` cut conjuncts (अक्टूबर → `अक्`, a bare
+virama) and dropped anusvaras (सितंबर → `सित`). The year list keeps its one-year 48 pt rows
+(Maestro flows rely on that geometry) but **opens on the year in view**, one row of context above
+it, measured once per opening; with no value it stays at the top (today's year). Above it a
+horizontal strip of **decade chips** (`1990–99`, a11y `Years 1990 to 1999`, testID
+`calendar-decade-1990`, 44 pt high) scrolls the list so that decade's newest year leads, using the
+measured row height. A 1958 birth year is one decade tap and one year tap from a fresh picker.
+Tests: `components/__tests__/CalendarDatePicker.test.tsx`.
+
+**Field errors (December 2026).** The validators (`validateBirthProfile`, `validateGunaMilanPerson`,
+`validateNamkaranInput`) return codes typed by `panchang/birthFormErrorCodes.ts`, not UI copy. Every
+form renders them through `utils/birthFormErrorText.ts`, which holds six-language text in the
+pickers' terms ("Choose the birth date", "Choose a valid birth date", "Choose the birth time, or
+mark it as not known", "Choose an Indian city") in the reading script's body face, as an
+`accessibilityRole="alert"`. The code strings are unchanged, so no stored data, thrown message or
+calculation moves. Test: `utils/__tests__/birthFormErrorText.test.ts`.
 
 **`ClockTimePicker`.** The reminder stepper (§ Japam/Reminders) in 24-hour form (§3.2): HR
 (`00`–`23`) and MIN columns, no AM/PM toggle. HR/MIN step the underlying minute-of-day (so the
@@ -3515,6 +3547,13 @@ because they are different concerns that happen to agree today.
 
 ## 58. Guna Milan (अष्टकूट मिलान) — PRD-16
 
+**Calculate with missing details (December 2026).** Calculate sits below both cards, so a field
+error above the fold read as a dead button. Now a missing or invalid field shows its localized
+error under the field (§52a), the screen scrolls to the first card with an error, and a polite
+alert beside the button (`guna-milan-needs-details`) reads "Fill in the birth details marked in red
+above to calculate the match." Any edit withdraws it. A successful calculation scrolls the result
+in from its top. No calculation changed.
+
 **Purpose.** A traditional 36-guna Ashtakoota marriage-compatibility calculation with every step visible — a calm, private tool, not a verdict. No red-alarm treatment, fear copy, remedy upsell, or hidden noon assumption. PRD: `docs/roadmap/prds/16-guna-milan.md`.
 
 **Placement.** A card below Kundali and Rashifal on the ज्योतिष landing (`PanchangScreen`'s `JyotishLanding`), with the standard versioned NEW badge. Tap pushes `GunaMilan` inside the **Panchang stack** (`PanchangStackParamList` — not a duplicate root route); back and screen tracking follow the §51 Jyotish screens.
@@ -3799,6 +3838,8 @@ Storage is `contexts/MuhuratFollowContext.tsx`, a sibling of the vrat store rath
 
 ## 61. Namkaran (नामकरण) — PRD-17
 
+**Errors (December 2026).** The child's birth card is the shared `BirthDetailsForm`, so its date/time errors are the localized §52a texts, never `Use a valid YYYY-MM-DD date`.
+
 **Purpose and placement.** Namkaran supplies a traditional starting sound from the birth Moon and a shelf of reviewed names; it never ranks names, scores them, or makes claims about the child. It is the fourth shipped `JyotishToolCard`, immediately below Guna Milan in both guest and saved-profile Jyotish landings, and pushes `Namkaran` → `NamkaranResult` (and `Namkaran`/`NamkaranResult` → `NamkaranRashi`) inside the existing Panchang stack. Phase 1 deliberately has no Home tile and no vidhi module.
 
 **Charana is primary; rashi is a peer entry, never a second answer.** The nakshatra charana is the finer calculation — one of 108 cells — and a rashi is exactly nine of those cells derived from the same table (convention §4), so the hero, the name index, the filters, the shortlist, the muhurat door, and the share model all stay charana-keyed. What rashi gets is *reachability*, because families are far more often told the Moon sign than the charana: a third browse door (`राशि से चुनें`) on the entry screen using the same 3-column launcher grid over twelve tiles, and the `NamkaranRashi` detail it lands on. Rashi is never rendered as a competing hero, a ranked alternative, or a second syllable table.
@@ -3864,6 +3905,8 @@ Full-screen, one step per page, a horizontal paged `FlatList` exactly like the r
 ---
 
 ## 63. Pitru Smaran (पितृ स्मरण, PRD-17)
+
+**Unsaved changes (December 2026).** Leaving the add/edit form with a changed relation, name, tithi or date asks first (§12 discard guard). Saving leaves without asking.
 
 **Purpose.** Tithi-based family remembrance: record each departed family member once — by tithi (माघ कृष्ण अष्टमी) or by Gregorian death date — and the app answers **"इस वर्ष कब?"**, **"पितृ पक्ष में किस दिन?"**, and **"उस दिन क्या करें?"** (linked गीता पाठ) permanently. A quiet, private surface under the **More hub**; entries live only in AsyncStorage (`@vedansh/pitru-smaran`, versioned `{version:1, entries:[]}`) and every date is solved on-device by the festival engine's conventions.
 
@@ -4057,6 +4100,8 @@ Roster `मेरे घर`: living home pinned first; each card label · role 
 **Files.** `panchang/shubhYoga.ts` · `panchang/useShubhYoga.ts` · `shubhYogasForDate` in `panchang/muhuratFinderScan.ts` · `formatRangeEndAware` in `panchang/muhuratFormat.ts` · `components/{MuhuratChip,ShubhYogaCard}.tsx` · surfaces in `screens/PanchangScreen.tsx`, `components/MuhuratCardBody.tsx`, `screens/{MuhuratResultsScreen,MuhuratDayDetailScreen}.tsx`. Tests: `panchang/__tests__/shubhYoga.test.ts` (tables vs doc, mechanics, 2026 sweep, purity, the eventMuhurat-must-not-import guard), `components/__tests__/ShubhYogaCard.test.tsx` (tones, absent-is-nothing, the past-midnight suffix); device path `.maestro/shubh-yoga-smoke.yaml` (the stable relabels + journeys; a specific chip is date-dependent, pinned in unit tests instead). See RULEBOOK §24 and `docs/roadmap/prds/27-shubh-yoga.md`.
 
 ## 70. कुल परम्परा — Janma Tithi & the Family Record (PRD-29)
+
+**Unsaved changes (December 2026).** Leaving Kul Parampara edit with any field changed from the record it was seeded with asks first (§12 discard guard). Saving leaves without asking.
 
 **Purpose.** The record-keeping inverse of §63: the app kept the tithis of the dead with real care and not one tithi of the living. Part A surfaces every saved birth profile's **जन्म तिथि** — the Hindu birthday is a tithi, not a Gregorian date — with this year's solved date, one opt-in reminder, and the day's traditional practice pointing only at shipped sections. Part B is the one private **कुल परम्परा** record — kuldevta/kuldevi, family temple, gotra, the family's kept observance, free-text notes — and the export that is its point. Stance, structural: every field is *chosen, never inferred* (no gotra→kuldevta mapping exists in the binary, no caste/community classification, no directory of families); the birthday stays **devotional, never social** — no greeting card, no share prompt, no age arithmetic. Nothing leaves the device except through the explicit export door.
 

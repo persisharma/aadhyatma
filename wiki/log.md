@@ -1712,3 +1712,7 @@ Updated [[subsystems/audio]] and design §34. `NowPlayingScreen` subscribes to h
 ## [2026-12-10] ingest | W4 stale NEW badges retired
 
 Design §18/§37/§44/§51/§59/§66/§69 and RULEBOOK §11 updated. Home's Kundali, Muhurat and Daan tiles and More's Vastu Disha, Daan Punya and Home-Screen Widgets rows no longer hardcode NEW; their accessibility labels dropped ", new". Real new-content badges and the family rows' empty-state NEW are unchanged. `vastu-disha-smoke` asserts the new label.
+
+## [2026-12-10] ingest | W5 birth and family forms
+
+Updated [[subsystems/panchang]] and design §12/§51/§52a/§58/§61/§63/§70. Localized birth-form errors via typed codes; month chips stop on whole aksharas; the year list opens on the selected year with decade chips; Guna Milan explains a refused Calculate; Kundali, Kul Parampara and Pitru Smaran edit forms ask before discarding changes (shared `ConfirmDialog` + `_useDiscardGuard`). Native and visual checks pending.
