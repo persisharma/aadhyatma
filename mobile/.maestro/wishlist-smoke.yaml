@@ -102,19 +102,19 @@ appId: com.prashantsharma.vedansh
     optional: true
 
 # ── Step 5: Open the Wishlist (More tab → Wishlist) ──
-# The More card's a11y label is composed ("Wishlist, N verses saved"), and
+# The More card's a11y label is composed ("Saved verses, N verses saved"), and
 # Maestro matches the full string — anchor with .* not the bare word.
 - runFlow: _open-settings.yaml
 - waitForAnimationToEnd
 - scrollUntilVisible:
     element:
-      text: "Wishlist.*"
+      text: "Saved verses.*"
     direction: UP
     timeout: 15000
 - extendedWaitUntil:
-    visible: "Wishlist.*"
+    visible: "Saved verses.*"
     timeout: 15000
-- tapOn: "Wishlist.*"
+- tapOn: "Saved verses.*"
 - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "Sundarkand.*"
@@ -125,7 +125,7 @@ appId: com.prashantsharma.vedansh
 - assertVisible: { id: "saved-verse-bhagavad-gita:1:0" }
 - assertNotVisible: { id: "saved-verse-sundarkand:1:0" }
 - tapOn: { id: "remove-saved-bhagavad-gita:1:0" }
-- assertVisible: "Remove from wishlist?"
+- assertVisible: "Remove from saved verses?"
 - tapOn: "Cancel"
 - assertVisible: { id: "saved-verse-bhagavad-gita:1:0" }
 
@@ -138,11 +138,34 @@ appId: com.prashantsharma.vedansh
 - tapOn:
     text: "Maybe later"
     optional: true
+# W8: Back from the saved verse returns to the Saved verses list (not Home),
+# with the source filter kept.
+- tapOn: "Back"
+- waitForAnimationToEnd
+- assertVisible: { id: "saved-verse-bhagavad-gita:1:0" }
+- assertNotVisible: { id: "saved-verse-sundarkand:1:0" }
+# W8: the Library's own door opens the same list; a verse opened from it
+# returns to it on Back.
+- tapOn: { id: "tab-home" }
+- tapOn: { id: "tab-home" }
+- waitForAnimationToEnd
+- runFlow: _open-reading-library.yaml
+- scrollUntilVisible:
+    element: { id: "library-saved-verses" }
+- tapOn: { id: "library-saved-verses" }
+- waitForAnimationToEnd
+- assertVisible: { id: "saved-verse-bhagavad-gita:1:0" }
+- tapOn: { id: "saved-verse-bhagavad-gita:1:0" }
+- waitForAnimationToEnd
+- assertVisible: "Verse 1\\.1.*"
+- tapOn: "Back"
+- waitForAnimationToEnd
+- assertVisible: { id: "saved-verse-bhagavad-gita:1:0" }
 - runFlow: _open-settings.yaml
 - scrollUntilVisible:
-    element: { text: "Wishlist.*" }
+    element: { text: "Saved verses.*" }
     direction: UP
-- tapOn: "Wishlist.*"
+- tapOn: "Saved verses.*"
 - waitForAnimationToEnd
 - assertVisible: { id: "saved-verse-bhagavad-gita:1:0" }
 - assertNotVisible: { id: "saved-verse-sundarkand:1:0" }

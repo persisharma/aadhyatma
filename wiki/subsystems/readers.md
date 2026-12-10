@@ -194,6 +194,14 @@ assertions read the counter text. `components/__tests__/ReaderPageCounter.test.t
 carries a guard that scans every screen: any file styling its own
 `typography.pageCounter`, or a `*ReaderScreen.tsx` without `<ReaderPageCounter`, fails.
 
+**Long texts (Dec 2026).** `PageJumpSheet` never draws one `Pressable` per page for a
+text over `PAGE_GRID_LIMIT` (120) pages — it draws a 60-cell window that moves only
+when the typed page leaves it. A reader with named divisions passes `sections`
+(`{ starts, label, itemLabel }`): Valmiki passes `valmikiSargaStartsForKanda(kāṇḍa)`
+from the generated `sargaStarts.ts` and gets a sarga grid + shloka field (three taps
+to any sarga), with no extra corpus load. Gotcha: `starts` are 0-based verse offsets
+and may contain −1; always go through `resolveSections`.
+
 **Tests:** `readerAutoAdvance.test.tsx` enforces the auto-advance contract for every
 multi-chapter reader (transition injected at chapter 1's tail, prev-transition at chapter 2's
 head, no trailing transition on the final chapter, and `navigation.replace` fires on the

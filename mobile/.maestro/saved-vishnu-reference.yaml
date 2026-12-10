@@ -27,8 +27,8 @@ appId: com.prashantsharma.vedansh
 - assertVisible: 'Verse 4\.9\..*'
 - runFlow: _open-settings.yaml
 - scrollUntilVisible:
-    element: { text: 'Wishlist, 1 verse saved' }
-- tapOn: 'Wishlist, 1 verse saved'
+    element: { text: 'Saved verses, 1 verse saved' }
+- tapOn: 'Saved verses, 1 verse saved'
 - assertVisible: 'Vishnu Sahasranama, Verse 4\.9'
 - assertVisible: 'Remove: Vishnu Sahasranama, Verse 4\.9'
 - takeScreenshot: vishnu-saved-reference

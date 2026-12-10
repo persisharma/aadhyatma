@@ -95,6 +95,24 @@ appId: com.prashantsharma.vedansh
 - tapOn: "Hindi"
 - waitForAnimationToEnd
 
+# W9: the counter opens the sarga + shloka picker; a sarga is three taps away
+# (counter → sarga → open), and the picker opens without stalling in a
+# 3,000+ page kāṇḍa.
+- tapOn: "English"
+- waitForAnimationToEnd
+- tapOn: { id: reader-page-counter }
+- extendedWaitUntil:
+    visible: { id: page-jump-section-1 }
+    timeout: 5000
+- assertVisible: { id: page-jump-item-input }
+- tapOn: { id: page-jump-section-12 }
+- assertVisible: "Open Sarga 12 · Shloka 1"
+- tapOn: { id: page-jump-open }
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: '(?s)Shloka · 7\.12\..*'
+    timeout: 15000
+
 # Clean up for the next flow.
 - stopApp:
     appId: com.prashantsharma.vedansh

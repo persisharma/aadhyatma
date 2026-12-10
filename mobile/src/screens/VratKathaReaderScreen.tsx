@@ -27,6 +27,9 @@ import ReadAloudButton from '@/components/readAloud/ReadAloudButton';
 import AutoSlideButton from '@/components/AutoSlideButton';
 import { useReaderPlayback } from '@/screens/_useAutoSlide';
 import { useReaderJump } from '@/screens/_useReaderJump';
+import { useStoryResume } from '@/screens/_useStoryResume';
+import ResumeReadingSheet from '@/components/ResumeReadingSheet';
+import { kathaProgressId } from '@/data/storyProgress';
 import ShareButton from '@/components/ShareButton';
 import { useShare } from '@/utils/shareVerse';
 import { vratKathaShareable } from '@/utils/shareContent';
@@ -61,6 +64,16 @@ export default function VratKathaReaderScreen({ navigation, route }: Props) {
     listRef,
   });
   const jump = useReaderJump({ listRef, setCurrentIndex, readAloud, autoSlide });
+  // Remember the part (design.md §76.1); reopening offers Resume / Start over.
+  const jumpTo = jump.onJump;
+  const resumeAt = useCallback((page: number) => jumpTo(page + 1), [jumpTo]);
+  const storyResume = useStoryResume({
+    openKey: route.params.kathaId,
+    sourceId: katha ? kathaProgressId(route.params.kathaId) : undefined,
+    index: currentIndex,
+    pageCount: total,
+    onResume: resumeAt,
+  });
 
   const getItemLayout = useCallback(
     (_: unknown, index: number) => ({ length: width, offset: width * index, index }),
@@ -175,6 +188,9 @@ export default function VratKathaReaderScreen({ navigation, route }: Props) {
           </>
         )}
       </SafeAreaView>
+      {katha && storyResume.ask !== null && <ResumeReadingSheet visible titleHi={katha.titleHi} titleEn={katha.titleEn}
+        locationHi={`भाग ${storyResume.ask + 1} / ${total}`} locationEn={`Part ${storyResume.ask + 1} of ${total}`}
+        onResume={storyResume.resume} onStartOver={storyResume.startOver} onDismiss={storyResume.dismiss} />}
     </View>
   );
 }

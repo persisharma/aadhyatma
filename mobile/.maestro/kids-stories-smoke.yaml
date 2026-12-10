@@ -19,6 +19,10 @@ appId: com.prashantsharma.vedansh
 - assertVisible: { id: "kids-story-putana-thumb" }
 - takeScreenshot: kids-krishna-shelf
 - tapOn: { id: "kids-story-krishna-janma" }
+# A story left part-way reopens with the resume sheet (design.md §76.1).
+- tapOn:
+    text: "Start over from the beginning"
+    optional: true
 - assertVisible: { id: "story-pager" }
 - assertVisible: "1 / 16"
 # Swipe-only navigation: no Previous/Next buttons, just the horizontal pager.
@@ -138,5 +142,31 @@ appId: com.prashantsharma.vedansh
 - assertVisible: { id: "story-page-safe" }
 - assertVisible: "16 / 16"
 - assertVisible: { id: "story-page-safe" }
+- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
+- assertVisible: { id: "kids-story-krishna-janma" }
+
+# ── W10: the story remembers the page (design.md §76.1) ──
+# The story was just read to its last page, so reopening starts at page 1
+# without a question.
+- tapOn: { id: "kids-story-krishna-janma" }
+- assertVisible: "1 / 16"
+- swipe:
+    start: 85%, 45%
+    end: 15%, 45%
+    duration: 600
+- assertVisible: "2 / 16"
+- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
+# The shelf card now shows progress.
+- assertVisible: { id: "kids-story-krishna-janma-progress" }
+# Left part-way: reopening offers Resume / Start over.
+- tapOn: { id: "kids-story-krishna-janma" }
+- assertVisible: "Resume reading"
+- assertVisible: "Start over from the beginning"
+- tapOn: "Resume reading"
+- assertVisible: "2 / 16"
+- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
+- tapOn: { id: "kids-story-krishna-janma" }
+- tapOn: "Start over from the beginning"
+- assertVisible: "1 / 16"
 - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
 - assertVisible: { id: "kids-story-krishna-janma" }

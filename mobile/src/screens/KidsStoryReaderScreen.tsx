@@ -11,6 +11,9 @@ import ShareButton from '@/components/ShareButton';
 import AutoSlideButton from '@/components/AutoSlideButton';
 import AutoSlideScrollView from '@/components/AutoSlideScrollView';
 import { useAutoSlide } from './_useAutoSlide';
+import { useStoryResume } from './_useStoryResume';
+import ResumeReadingSheet from '@/components/ResumeReadingSheet';
+import { kidsStoryProgressId } from '@/data/storyProgress';
 import { useShare } from '@/utils/shareVerse';
 import { kidsStoryShareable } from '@/utils/shareContent';
 import { getKidsStory, storyPageIndex, storyText, type StoryPage } from '@/data/kidsStories';
@@ -54,6 +57,15 @@ export default function KidsStoryReaderScreen({ navigation, route }: NativeStack
     pageChars,
     goToPage,
     continuesPastEnd: false,
+  });
+  // Remember the page (design.md §76.1). A visit that names a page keeps it.
+  const storyResume = useStoryResume({
+    openKey: `${route.params.storyId}|${route.params.pageId ?? ''}`,
+    sourceId: story ? kidsStoryProgressId(story.id) : undefined,
+    index,
+    pageCount: story?.pages.length ?? 0,
+    skip: route.params.pageId != null,
+    onResume: goToPage,
   });
   const library = pick(lang, { hi: 'कथा संग्रह', en: 'Story library', gu: 'વાર્તા સંગ્રહ', kn: 'ಕಥಾ ಸಂಗ್ರಹ', mr: 'कथा संग्रह', te: 'కథా సంగ్రహం' });
   if (!story) return (
@@ -132,6 +144,9 @@ export default function KidsStoryReaderScreen({ navigation, route }: NativeStack
           }}
         />
       </View>
+      {storyResume.ask !== null && <ResumeReadingSheet visible titleHi={story.title.hi} titleEn={story.title.en}
+        locationHi={`पृष्ठ ${storyResume.ask + 1} / ${story.pages.length}`} locationEn={`Page ${storyResume.ask + 1} of ${story.pages.length}`}
+        onResume={storyResume.resume} onStartOver={storyResume.startOver} onDismiss={storyResume.dismiss} />}
     </SafeAreaView>
   );
 }

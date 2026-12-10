@@ -13,6 +13,10 @@ import { ReadingProgressProvider } from '@/contexts/ReadingProgressContext';
 import { GitaLanguageProvider } from '@/data/gita/language';
 import ReadingLibraryScreen from '../ReadingLibraryScreen';
 
+// All-features-only rows that need a NavigationContainer; not under test here.
+jest.mock('@/components/TodayRecommendationsRow', () => ({ __esModule: true, default: () => null }));
+jest.mock('@/components/DeityDayLinks', () => ({ __esModule: true, default: () => null }));
+
 const navigation = { navigate: jest.fn(), getParent: jest.fn() };
 const route = { name: 'ReadingLibrary', key: 'library', params: undefined } as const;
 let tree: TestRenderer.ReactTestRenderer;
@@ -86,4 +90,38 @@ test('Vrat kathas uses the regular artwork shortcut and still opens Katha Librar
   expect(shortcut.findByType(CardThumb).findByType(LibraryThumbnail).props.borderRadius).toBe(radii.md);
   act(() => shortcut.props.onPress());
   expect(navigation.navigate).toHaveBeenCalledWith('KathaLibrary');
+});
+
+test('All features renders the shared feature-door registry and its doors open through it', async () => {
+  const { FEATURE_TOOL_DOORS } = jest.requireActual<typeof import('@/navigation/featureDoors')>('@/navigation/featureDoors');
+  const tabs = { navigate: jest.fn() };
+  navigation.getParent.mockReturnValue(tabs);
+  await act(async () => {
+    tree = TestRenderer.create(
+      <SafeAreaInsetsContext.Provider value={{ top: 24, bottom: 16, left: 0, right: 0 }}>
+        <GitaLanguageProvider initialLang="en">
+          <ReadingProgressProvider>
+            <ReadingLibraryScreen navigation={navigation as never} route={{ ...route, params: { features: true } } as never} />
+          </ReadingProgressProvider>
+        </GitaLanguageProvider>
+      </SafeAreaInsetsContext.Provider>,
+    );
+  });
+  const tiles = tree.root.findAll(node =>
+    node.props.variant === 'launcher' && node.props.testID?.startsWith('feature-door-'));
+  expect(tiles.map(tile => tile.props.testID)).toEqual(FEATURE_TOOL_DOORS.map(door => `feature-door-${door.id}`));
+  act(() => tiles.find(tile => tile.props.testID === 'feature-door-rashifal')!.props.onPress());
+  expect(tabs.navigate).toHaveBeenCalledWith('PanchangTab', { screen: 'Rashifal', params: undefined, initial: false });
+  act(() => tiles.find(tile => tile.props.testID === 'feature-door-widgets')!.props.onPress());
+  expect(tabs.navigate).toHaveBeenCalledWith('MoreTab', { screen: 'WidgetGallery', params: undefined, initial: false });
+  // Typing a tool name in the features search finds the same door.
+  act(() => tree.root.findByType(TextField).props.onChangeText('guna'));
+  expect(tree.root.findAll(node => node.props.title === 'Guna Milan').length).toBeGreaterThan(0);
+});
+
+test('the Library has a Saved verses door that pushes the list on the Home stack', async () => {
+  await mount();
+  const door = tree.root.findAllByType(ListCard).find(card => card.props.testID === 'library-saved-verses')!;
+  act(() => door.props.onPress());
+  expect(navigation.navigate).toHaveBeenCalledWith('Wishlist');
 });

@@ -21,9 +21,11 @@ import { canonicalSourceId } from '@/data/sourceIdMigration';
 import { titleFontByLang } from '@/utils/langType';
 import { formatVishnuLocation } from '@/data/vishnu-sahasranama';
 import { buildBookmarkTarget, chapterFromBookmark } from '@/navigation/entryRoutes';
-import type { MoreStackParamList } from '@/navigation/types';
+import { formatLocation } from '@/utils/formatLocation';
+import type { SavedVersesStackParamList } from '@/navigation/types';
 
-type Props = NativeStackScreenProps<MoreStackParamList, 'Wishlist'>;
+// One component serves both mountings (Home and More stacks, RULEBOOK §6.0.1).
+type Props = NativeStackScreenProps<SavedVersesStackParamList, 'Wishlist'>;
 
 // Session-only UI preference. Home's settings entry can recreate the More
 // screen after a reader visit; retain its filter without changing saved data.
@@ -69,6 +71,16 @@ function getVerseLabel(bm: BookmarkRef, lang: Lang): string {
   if (bm.sourceId === 'bhagavad-gita' || bm.sourceId === 'shiva-strotam') {
     const ref = `${parts[1]}.${Number(parts[2]) + 1}`;
     return contentByLang(lang, `श्लोक ${ref}`, `Shloka ${ref}`);
+  }
+  // Chaptered sources name the chapter too — the same label the resume sheet
+  // shows — instead of a bare "श्लोक N" that is ambiguous across chapters.
+  const chapter = chapterFromBookmark(bm);
+  const target = buildBookmarkTarget(bm);
+  if (chapter != null && target && 'chapter' in target.params) {
+    const label = formatLocation({
+      sourceId: canonicalSourceId(bm.sourceId), chapter, verseIndex: bm.verseIndex, updatedAt: 0,
+    });
+    return contentByLang(lang, label.hi, label.en);
   }
   const n = bm.verseIndex + 1;
   return contentByLang(lang, `श्लोक ${n}`, `Verse ${n}`);
@@ -123,6 +135,16 @@ export default function WishlistScreen({ navigation }: Props) {
   const handlePress = (bm: BookmarkRef) => {
     const target = buildBookmarkTarget(bm);
     if (!target) return;
+    // Mounted on the stack that owns the reader (the Library door): push in
+    // place, so Back returns to this list.
+    if ((navigation.getState?.()?.routeNames as readonly string[] | undefined)?.includes(target.screen)) {
+      (navigation.navigate as (name: string, params: object) => void)(target.screen, target.params);
+      return;
+    }
+    // Opened from Settings: the reader lives on the Home stack. Put the list
+    // under it there first, so Back from the verse lands on Saved verses and
+    // not on Home. The source filter is remembered across the two mountings.
+    rootNav.navigate('HomeTab', { screen: 'Wishlist' });
     rootNav.navigate('HomeTab', target);
   };
 
@@ -163,7 +185,7 @@ export default function WishlistScreen({ navigation }: Props) {
                 color: colors.ink,
               }}
             >
-              {pick(lang, { hi: 'संग्रह', en: 'Saved Verses', gu: 'સંગ્રહ', kn: 'ಸಂಗ್ರಹ', mr: 'संग्रह', te: 'సంగ్రహం' })}
+              {pick(lang, { hi: 'संग्रह', en: 'Saved verses', gu: 'સંગ્રહ', kn: 'ಸಂಗ್ರಹ', mr: 'संग्रह', te: 'సంగ్రహం' })}
             </Text>
             <Text
               style={{
@@ -174,7 +196,7 @@ export default function WishlistScreen({ navigation }: Props) {
                 color: colors.inkMuted,
               }}
             >
-              {lang === 'en' ? 'संग्रह' : 'Saved Verses'}
+              {lang === 'en' ? 'संग्रह' : 'Saved verses'}
             </Text>
           </View>
         </View>
@@ -238,14 +260,11 @@ export default function WishlistScreen({ navigation }: Props) {
           ) : bookmarks.length === 0 ? (
             <View style={styles.empty}>
               <Text style={{ fontFamily: typography.readerTitle.fontFamily, fontSize: 24, color: colors.inkMuted, opacity: 0.4 }}>॥</Text>
-              <Text style={{ fontFamily: scriptSerif ?? typography.meaning.fontFamily, fontSize: 15, color: colors.inkMuted, textAlign: 'center', marginTop: 12 }}>
-                {contentByLang(lang, 'अभी तक कोई श्लोक सहेजा नहीं', 'अभी तक कोई श्लोक सहेजा नहीं')}
+              <Text testID="saved-empty-title" style={{ fontFamily: lang === 'en' ? fontFamilies.latinItalic : (scriptSerif ?? typography.meaning.fontFamily), fontSize: 15, lineHeight: 24, color: colors.inkMuted, textAlign: 'center', marginTop: 12 }}>
+                {pick(lang, { hi: 'अभी तक कोई श्लोक सहेजा नहीं', en: 'No verses saved yet', gu: 'હજી સુધી કોઈ શ્લોક સાચવ્યો નથી', kn: 'ಇನ್ನೂ ಯಾವುದೇ ಶ್ಲೋಕ ಉಳಿಸಿಲ್ಲ', mr: 'अजून एकही श्लोक जतन केलेला नाही', te: 'ఇంకా ఏ శ్లోకమూ సేవ్ చేయలేదు' })}
               </Text>
-              <Text style={{ fontFamily: fontFamilies.latinItalic, fontSize: 14, color: colors.inkMuted, textAlign: 'center', marginTop: 4 }}>
-                No verses saved yet
-              </Text>
-              <Text style={{ fontFamily: fontFamilies.latinItalic, fontSize: 12, color: colors.inkMuted, textAlign: 'center', marginTop: 8, opacity: 0.6 }}>
-                Tap the ♡ icon while reading to save verses
+              <Text testID="saved-empty-hint" style={{ fontFamily: lang === 'en' ? fontFamilies.latinItalic : (scriptSerif ?? typography.meaning.fontFamily), fontSize: 13, lineHeight: 21, color: colors.inkMuted, textAlign: 'center', marginTop: 8 }}>
+                {pick(lang, { hi: 'पढ़ते समय ♡ दबाकर श्लोक सहेजें', en: 'Tap the ♡ icon while reading to save verses', gu: 'વાંચતી વખતે ♡ દબાવીને શ્લોક સાચવો', kn: 'ಓದುವಾಗ ♡ ಒತ್ತಿ ಶ್ಲೋಕ ಉಳಿಸಿ', mr: 'वाचताना ♡ दाबून श्लोक जतन करा', te: 'చదువుతున్నప్పుడు ♡ నొక్కి శ్లోకాన్ని సేవ్ చేయండి' })}
               </Text>
             </View>
           ) : (
@@ -319,22 +338,22 @@ export default function WishlistScreen({ navigation }: Props) {
           >
             <Text style={[styles.confirmTitle, { color: colors.ink, fontFamily: scriptSerifBold ?? typography.readerTitle.fontFamily }]}>
               {pick(lang, {
-                hi: 'विशलिस्ट से हटायें?',
-                en: 'Remove from wishlist?',
-                gu: 'વિશલિસ્ટમાંથી દૂર કરવું?',
-                kn: 'ವಿಶ್‌ಲಿಸ್ಟ್‌ನಿಂದ ತೆಗೆದುಹಾಕಬೇಕೆ?',
-                mr: 'विशलिस्टमधून काढायचे?',
-                te: 'విష్‌లిస్ట్ నుండి తొలగించాలా?',
+                hi: 'संग्रह से हटायें?',
+                en: 'Remove from saved verses?',
+                gu: 'સંગ્રહમાંથી દૂર કરવું?',
+                kn: 'ಸಂಗ್ರಹದಿಂದ ತೆಗೆದುಹಾಕಬೇಕೆ?',
+                mr: 'संग्रहातून काढायचे?',
+                te: 'సంగ్రహం నుండి తొలగించాలా?',
               })}
             </Text>
             <Text style={[styles.confirmBody, { color: colors.inkSoft, fontFamily: lang === 'en' ? typography.cardLatin.fontFamily : (scriptSerif ?? typography.meaning.fontFamily) }]}>
               {pick(lang, {
-                hi: 'यह श्लोक विशलिस्ट से हटा दिया जायेगा।',
-                en: 'This verse will be removed from your wishlist.',
-                gu: 'આ શ્લોક તમારી વિશલિસ્ટમાંથી દૂર કરવામાં આવશે.',
-                kn: 'ಈ ಶ್ಲೋಕವನ್ನು ನಿಮ್ಮ ವಿಶ್‌ಲಿಸ್ಟ್‌ನಿಂದ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ.',
-                mr: 'हा श्लोक तुमच्या विशलिस्टमधून काढला जाईल.',
-                te: 'ఈ శ్లోకం మీ విష్‌లిస్ట్ నుండి తొలగించబడుతుంది.',
+                hi: 'यह श्लोक संग्रह से हटा दिया जायेगा।',
+                en: 'This verse will be removed from your saved verses.',
+                gu: 'આ શ્લોક તમારા સંગ્રહમાંથી દૂર કરવામાં આવશે.',
+                kn: 'ಈ ಶ್ಲೋಕವನ್ನು ನಿಮ್ಮ ಸಂಗ್ರಹದಿಂದ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ.',
+                mr: 'हा श्लोक तुमच्या संग्रहातून काढला जाईल.',
+                te: 'ఈ శ్లోకం మీ సంగ్రహం నుండి తొలగించబడుతుంది.',
               })}
             </Text>
             <Pressable

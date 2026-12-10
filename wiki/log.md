@@ -1720,3 +1720,27 @@ Updated [[subsystems/panchang]] and design §12/§51/§52a/§58/§61/§63/§70. 
 ## [2026-12-10] ingest | W6 confirm destructive practice actions; honest sankalp reminder
 
 Updated [[subsystems/routine]] and design §45/§46. Routine delete, item remove and sankalp set-aside ask first through `ConfirmDialog`; a set-aside sankalp resumes at its next day (`SadhanaContext.resume`, stored shape unchanged); the sankalp reminder shows its real time and reads ON only with permission. Native permission-state checks pending.
+
+## [2026-12-10] ingest | Search feature doors (W7)
+
+Updated [[subsystems/ask]], design §36/§36.1 and RULEBOOK §7: one `navigation/featureDoors.ts` registry feeds Search's Features rows and the Library "All features" grid; settings sheets open in place; deity hits open `DeityDetail`.
+
+## [2026-12-10] ingest | Saved verses: one name, two stacks (W8)
+
+Updated design §24/§37 and RULEBOOK §6/§6.0.1: the feature is "संग्रह / Saved verses" everywhere; `Wishlist` is registered on Home and More from `SavedVersesStackParamList`; Back from a saved verse returns to the list; chaptered rows use `formatLocation`; the empty state is authored in six languages. Bookmark ids unchanged.
+
+## [2026-12-10] ingest | Valmiki sarga picker and bounded page grid (W9)
+
+Updated [[subsystems/readers]] and design §53/§94: `PageJumpSheet` draws at most 60 page cells for texts over 120 pages and accepts `sections`; the Valmiki reader passes the generated sarga-start table for a sarga + shloka picker without loading more corpus.
+
+## [2026-12-10] ingest | Stories remember your place (W10)
+
+Updated [[subsystems/kids-stories]], [[decisions/ramayan-comic-character-continuity]] and design §76.1: Kids Stories, comic episodes and Vrat Kathas save the page in the existing reading-progress map under namespaced ids and reopen with the shared resume sheet; shelf and episode cards show progress. No new storage key.
+
+## [2026-12-10] ingest | Panchang month and year jump (W11)
+
+Updated [[subsystems/panchang]] and design §33/§52a: the month title opens `CalendarDatePicker` in month mode (years today ± 10), which moves the visible month only; date cells are 44 pt.
+
+## [2026-12-10] ingest | Reminders overview (W12)
+
+Updated [[subsystems/notifications]] and design §38.1: Reminder Settings lists every other reminder family read-only (state, next time, door) from the OS pending list and the saved Japam alarms; the Times card is disabled while the daily verse is off. No scheduler or planner changed.
