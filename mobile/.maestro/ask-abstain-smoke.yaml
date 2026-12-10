@@ -37,7 +37,7 @@ appId: com.prashantsharma.vedansh
 - tapOn: { id: "tab-home" }
 - waitForAnimationToEnd
 
-- tapOn: "Search verses, sections, and mantras"
+- tapOn: { id: home-search }
 - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "Search input"

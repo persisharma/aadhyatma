@@ -1,7 +1,7 @@
 import AppIcon from '@/components/AppIcon';
-import { SEARCH_BAR_FRAME, SEARCH_BAR_ICON_SIZE, searchBarTextStyle } from '@/components/searchBar';
 import React from 'react';
 import {
+  Image,
   useWindowDimensions,
   Pressable,
   ScrollView,
@@ -54,9 +54,11 @@ const TodayRecommendationsRow = React.lazy(() => import('@/components/TodayRecom
 
 type Props = NativeStackScreenProps<HomeStackParamList, 'Home'>;
 
+const rashifalMotif = require('@assets/decorations/rashifal-motif/sun.webp');
+
 export default function HomeScreen({ navigation }: Props) {
   launchMarkOnce('home-render');
-  const { colors, typography, spacing } = useTheme();
+  const { colors, typography, spacing, radii } = useTheme();
   const { hasNewInCategory, devSimulateUpgrade, devResetNewState } = useNewContent();
   // Feature-tour spotlight anchors (design.md §47). Home tiles live in the
   // vertical scroll, so they reveal themselves (scroll into view) before measure.
@@ -84,6 +86,9 @@ export default function HomeScreen({ navigation }: Props) {
   const tilePress = useTilePressController();
   const { beginTilePress, markTileDrag, finishTilePress, activateTile } = tilePress;
   const openSearch = React.useCallback(() => navigation.navigate('Search'), [navigation]);
+  // Open on the Home stack so Back retraces the entry and the Panchang tab
+  // keeps its own history.
+  const openRashifal = React.useCallback(() => navigation.navigate('Rashifal'), [navigation]);
   const openSettings = React.useCallback(
     () => rootNav.navigate('MoreTab', moreTabTarget('MoreHome')),
     [rootNav]
@@ -211,6 +216,14 @@ export default function HomeScreen({ navigation }: Props) {
   const { lang } = useGitaLanguage();
   const { contentWidth, gridWidth, gridPadding, gridGap, tileWidth, launcherHeight, largeText } =
     homeLayout(width - insets.left - insets.right, fontScale);
+  const rashifalTitle = pick(lang, {
+    hi: 'आज का राशिफल',
+    en: 'Daily Rashifal',
+    gu: 'આજનું રાશિફળ',
+    kn: 'ಇಂದಿನ ರಾಶಿಫಲ',
+    mr: 'आजचे राशिफळ',
+    te: 'నేటి రాశిఫలం',
+  });
 
   // "और जानें": wide cards that peek the next one. Width is the viewport minus
   // the side gutter and a sliver of the following card; snap by card + gap.
@@ -355,8 +368,7 @@ export default function HomeScreen({ navigation }: Props) {
           onScrollBeginDrag={markTileDrag}
         >
           <View style={styles.hero}>
-            <HomeWordmark compact={contentWidth - gridPadding * 2 < 350} />
-            <View ref={settingsRef} collapsable={false} style={styles.settingsAnchor}>
+            <View ref={settingsRef} collapsable={false}>
               <Pressable
                 testID="home-settings"
                 accessibilityRole="button"
@@ -364,29 +376,58 @@ export default function HomeScreen({ navigation }: Props) {
                 onPress={() => activateTile(openSettings)}
                 onPressIn={() => beginTilePress(openSettings)}
                 onPressOut={finishTilePress}
-                style={({ pressed }) => [styles.settingsButton, pressed && { opacity: 0.7 }]}
+                style={({ pressed }) => [styles.headerButton, pressed && { opacity: 0.7 }]}
               >
-                <AppIcon name="settings" size={24} color={colors.iconInk} />
+                <AppIcon name="menu" size={24} color={colors.iconInk} />
               </Pressable>
             </View>
+            <View style={styles.heroWordmark}>
+              {/* The full English crest needs 268dp plus the two 44dp targets. */}
+              <HomeWordmark compact={gridWidth < 356} />
+            </View>
+            <Pressable
+              testID="home-search"
+              accessibilityRole="button"
+              accessibilityLabel={contentByLang(lang, 'खोजें', 'Search', 'शोधा')}
+              onPress={() => activateTile(openSearch)}
+              onPressIn={() => beginTilePress(openSearch)}
+              onPressOut={finishTilePress}
+              style={({ pressed }) => [styles.headerButton, pressed && { opacity: 0.7 }]}
+            >
+              <AppIcon name="search" size={24} color={colors.iconInk} />
+            </Pressable>
           </View>
 
           <Pressable
-            onPress={() => activateTile(openSearch)}
-            onPressIn={() => beginTilePress(openSearch)}
-            onPressOut={finishTilePress}
+            testID="home-rashifal"
             accessibilityRole="button"
-            accessibilityLabel="Search verses, sections, and mantras"
+            accessibilityLabel={rashifalTitle}
+            onPress={() => activateTile(openRashifal)}
+            onPressIn={() => beginTilePress(openRashifal)}
+            onPressOut={finishTilePress}
             style={({ pressed }) => [
-              styles.search,
-              { backgroundColor: colors.parchmentSoft, borderColor: colors.divider },
+              styles.rashifalBanner,
+              { backgroundColor: colors.parchmentSoft, borderColor: colors.divider, borderRadius: radii.lg },
               pressed && { opacity: 0.7 },
             ]}
           >
-            <AppIcon name="search" size={SEARCH_BAR_ICON_SIZE} color={colors.iconInk} />
-            <Text style={[{ color: colors.inkMuted }, searchBarTextStyle(lang, typography.cardMeta)]}>
-              {contentByLang(lang, 'श्लोक, मंत्र और ग्रंथ खोजें', 'Search verses, mantras and texts', 'श्लोक, मंत्र आणि ग्रंथ शोधा')}
+            <Image
+              source={rashifalMotif}
+              style={styles.rashifalMotif}
+              resizeMode="contain"
+              fadeDuration={0}
+              accessible={false}
+              accessibilityElementsHidden
+              importantForAccessibility="no"
+            />
+            <Text style={[
+              styles.rashifalTitle,
+              lang === 'en' ? typography.listingTitleLatin : typography.listingTitle,
+              { color: colors.ink, fontFamily: titleFontByLang(lang) },
+            ]}>
+              {rashifalTitle}
             </Text>
+            <AppIcon name="next" size={20} color={colors.iconInk} />
           </Pressable>
 
           {todayFestival && (
@@ -548,13 +589,25 @@ const styles = StyleSheet.create({
     paddingTop: 4,
   },
   hero: {
-    alignItems: 'center',
+    flexDirection: 'row',
+    alignItems: 'flex-start',
     marginTop: 6,
     marginBottom: 12,
   },
-  settingsAnchor: { position: 'absolute', top: 0, right: 0 },
-  settingsButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-  search: { ...SEARCH_BAR_FRAME, paddingVertical: 8, marginBottom: 12 },
+  heroWordmark: { flex: 1, alignItems: 'center' },
+  headerButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  rashifalBanner: {
+    minHeight: 48,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    borderWidth: 1,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    marginBottom: 12,
+  },
+  rashifalMotif: { width: 34, height: 34 },
+  rashifalTitle: { flex: 1 },
   routineInline: {
     marginTop: 16,
   },
