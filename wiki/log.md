@@ -1716,3 +1716,7 @@ Design §18/§37/§44/§51/§59/§66/§69 and RULEBOOK §11 updated. Home's Kund
 ## [2026-12-10] ingest | W5 birth and family forms
 
 Updated [[subsystems/panchang]] and design §12/§51/§52a/§58/§61/§63/§70. Localized birth-form errors via typed codes; month chips stop on whole aksharas; the year list opens on the selected year with decade chips; Guna Milan explains a refused Calculate; Kundali, Kul Parampara and Pitru Smaran edit forms ask before discarding changes (shared `ConfirmDialog` + `_useDiscardGuard`). Native and visual checks pending.
+
+## [2026-12-10] ingest | W6 confirm destructive practice actions; honest sankalp reminder
+
+Updated [[subsystems/routine]] and design §45/§46. Routine delete, item remove and sankalp set-aside ask first through `ConfirmDialog`; a set-aside sankalp resumes at its next day (`SadhanaContext.resume`, stored shape unchanged); the sankalp reminder shows its real time and reads ON only with permission. Native permission-state checks pending.
