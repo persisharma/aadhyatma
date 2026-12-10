@@ -36,7 +36,7 @@ import type { Lang } from '@/data/gita/language';
 
 /** Muhurat day-of choices: the window-anchored one first, then wall-clock. */
 export const MUHURAT_DAY_OF_OPTIONS: readonly DayOfOption[] = [
-  { key: 'window', hour: 7, minute: 0, hi: 'मुहूर्त से 30 मिनट पहले', en: '30 min before', atWindow: true },
+  { key: 'window', hour: 7, minute: 0, hi: 'मुहूर्त से 30 मिनट पहले', en: '30 min before', mr: 'मुहूर्ताच्या 30 मिनिटे आधी', atWindow: true },
   { key: '0700', hour: 7, minute: 0, hi: '07:00', en: '07:00' },
   { key: '0800', hour: 8, minute: 0, hi: '08:00', en: '08:00' },
 ] as const;
@@ -191,7 +191,7 @@ export default function MuhuratFollowControl({
         initial={pref}
         onSave={onSave}
         dayOfOptions={MUHURAT_DAY_OF_OPTIONS}
-        dayOfLabel={{ hi: 'मुहूर्त के दिन', en: 'On the day' }}
+        dayOfLabel={{ hi: 'मुहूर्त के दिन', en: 'On the day', mr: 'मुहूर्ताच्या दिवशी' }}
         footnote={
           bestWindow
             ? contentByLang(

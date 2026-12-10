@@ -47,7 +47,7 @@ export default function MuhuratFinderDoor({ onPress }: { onPress: () => void }) 
       }
     >
       <CardTitles
-        {...orderTitlesByLanguage(lang, 'शुभ मुहूर्त खोज', 'Find a Muhurat', CARD_TITLE_SIZES)}
+        {...orderTitlesByLanguage(lang, lang === 'mr' ? 'शुभ मुहूर्त शोध' : 'शुभ मुहूर्त खोज', 'Find a Muhurat', CARD_TITLE_SIZES)}
         meta={contentByLang(lang, 'गृह प्रवेश · वाहन · नामकरण…', 'Planning something? Griha Pravesh, vehicle, naming…')}
       />
     </ListCard>

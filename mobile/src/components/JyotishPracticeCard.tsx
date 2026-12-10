@@ -12,6 +12,7 @@ type Props = {
   titleEn?: string;
   subtitleHi?: string;
   subtitleEn?: string;
+  subtitleMr?: string;
   accessibilityLabel?: string;
   onPress: () => void;
 };
@@ -21,6 +22,7 @@ export default function JyotishPracticeCard({
   titleEn = 'Navagraha Stotram',
   subtitleHi = 'नवग्रहों की स्तुति का पाठ',
   subtitleEn = 'A prayer to the nine grahas',
+  subtitleMr = subtitleHi === 'नवग्रहों की स्तुति का पाठ' ? 'नवग्रहांच्या स्तुतीचे पठण' : undefined,
   accessibilityLabel = 'Open Navagraha Stotram',
   onPress,
 }: Props) {
@@ -72,7 +74,7 @@ export default function JyotishPracticeCard({
             marginTop: 1,
           }}
         >
-          {meaningByLang(lang, subtitleHi, subtitleEn)}
+          {meaningByLang(lang, subtitleHi, subtitleEn, subtitleMr ? { mr: subtitleMr } : undefined)}
         </Text>
       </View>
       <Text style={{ color: colors.saffronDeep, fontSize: 19 }}>›</Text>

@@ -133,7 +133,7 @@ export default function GocharScreen({ navigation }: Props) {
     if (target) rootNav.navigate('HomeTab', target);
   };
 
-  const sectionLabel = (hi: string, en: string) => (
+  const sectionLabel = (hi: string, en: string, mr?: string) => (
     <Text
       style={[
         pillTextStyle(lang, typography.sectionLabel),
@@ -141,7 +141,7 @@ export default function GocharScreen({ navigation }: Props) {
         { color: colors.inkMuted },
       ]}
     >
-      {contentByLang(lang, hi, en)}
+      {contentByLang(lang, hi, en, mr)}
     </Text>
   );
 
@@ -220,7 +220,8 @@ export default function GocharScreen({ navigation }: Props) {
               {meaningByLang(
                 lang,
                 'पारम्परिक गोचर दृष्टि—निश्चित भविष्यवाणी नहीं।',
-                'A traditional transit view—not a certain prediction.'
+                'A traditional transit view—not a certain prediction.',
+                { mr: 'पारंपरिक गोचर दृष्टी—निश्चित भविष्यवाणी नाही.' }
               )}
             </Text>
           </View>
@@ -231,8 +232,10 @@ export default function GocharScreen({ navigation }: Props) {
               lang={lang}
               titleHi="आपकी कुंडली पढ़ी जा रही है"
               titleEn="Reading your chart"
+              titleMr="तुमची कुंडली वाचली जात आहे"
               bodyHi="गोचर दिखाने से पहले सहेजी गई कुंडली पढ़ी जा रही है।"
               bodyEn="Loading your saved Kundali before showing transits."
+              bodyMr="गोचर दाखवण्यापूर्वी जतन केलेली कुंडली वाचली जात आहे."
             />
           )}
 
@@ -242,10 +245,13 @@ export default function GocharScreen({ navigation }: Props) {
               lang={lang}
               titleHi="जन्म विवरण पढ़े नहीं जा सके"
               titleEn="We couldn’t read your birth details"
+              titleMr="जन्म तपशील वाचता आले नाहीत"
               bodyHi="कुछ हटाया नहीं गया। गोचर के लिए कुंडली फिर बनाएँ।"
               bodyEn="Nothing was deleted. Rebuild your Kundali to see transits."
+              bodyMr="काहीही काढलेले नाही. गोचरासाठी कुंडली पुन्हा तयार करा."
               actionHi="जन्म विवरण फिर भरें"
               actionEn="Re-enter birth details"
+              actionMr="जन्म तपशील पुन्हा भरा"
               actionAccessibilityLabel="Re-enter birth details"
               onAction={() => rootNav.navigate('Kundali')}
             />
@@ -275,7 +281,8 @@ export default function GocharScreen({ navigation }: Props) {
                   {meaningByLang(
                     lang,
                     'गोचर आपकी जन्म कुंडली के सापेक्ष पढ़ा जाता है। एक बार कुंडली बनाने पर यह पृष्ठ प्रतिदिन तैयार मिलेगा।',
-                    'Transits are read against your birth chart. Create your Kundali once and this page is ready every day.'
+                    'Transits are read against your birth chart. Create your Kundali once and this page is ready every day.',
+                    { mr: 'गोचर तुमच्या जन्म कुंडलीच्या संदर्भात वाचले जाते. एकदा कुंडली तयार केली की हे पान दररोज तयार मिळेल.' }
                   )}
                 </Text>
               </View>
@@ -316,11 +323,13 @@ export default function GocharScreen({ navigation }: Props) {
                   {
                     labelHi: 'जन्म राशि (चन्द्र)',
                     labelEn: 'Moon sign',
+                    labelMr: 'जन्म राशी (चंद्र)',
                     index: snapshot.janmaRashiIndex,
                   },
                   {
                     labelHi: 'लग्न',
                     labelEn: 'Lagna',
+                    labelMr: 'लग्न',
                     index: snapshot.lagnaRashiIndex,
                   },
                 ].map((fact) => (
@@ -332,7 +341,7 @@ export default function GocharScreen({ navigation }: Props) {
                         { color: colors.inkMuted },
                       ]}
                     >
-                      {contentByLang(lang, fact.labelHi, fact.labelEn)}
+                      {contentByLang(lang, fact.labelHi, fact.labelEn, fact.labelMr)}
                     </Text>
                     <Text
                       style={{
@@ -357,7 +366,7 @@ export default function GocharScreen({ navigation }: Props) {
                 ))}
               </View>
 
-              {sectionLabel('आज के गोचर', 'Today’s transits')}
+              {sectionLabel('आज के गोचर', 'Today’s transits', 'आजचे गोचर')}
               <View
                 accessibilityLabel={transitSummaryEn(snapshot)}
                 style={[
@@ -513,7 +522,7 @@ export default function GocharScreen({ navigation }: Props) {
 
               {weekly && (
                 <>
-                  {sectionLabel('सप्ताह की झलक', 'Week at a glance')}
+                  {sectionLabel('सप्ताह की झलक', 'Week at a glance', 'आठवड्याची झलक')}
                   <View
                     style={[
                       styles.weeklyStrip,
@@ -609,7 +618,7 @@ export default function GocharScreen({ navigation }: Props) {
 
               {sadeSatiView && (
                 <>
-                  {sectionLabel('साढ़े साती', 'Sade Sati')}
+                  {sectionLabel('साढ़े साती', 'Sade Sati', 'साडेसाती')}
                   <View
                     accessibilityLabel={`${sadeSatiView.headlineEn}. ${sadeSatiView.bodyEn}`}
                     style={[
@@ -681,7 +690,7 @@ export default function GocharScreen({ navigation }: Props) {
                 </>
               )}
 
-              {sectionLabel('आगामी राशि-प्रवेश', 'Upcoming sign changes')}
+              {sectionLabel('आगामी राशि-प्रवेश', 'Upcoming sign changes', 'आगामी राशी-प्रवेश')}
               {ingresses === null ? (
                 <View
                   style={[

@@ -112,6 +112,7 @@ import { getCityById } from '@/panchang/locations';
 import { birthCity } from '@/panchang/birthProfiles';
 import type { PanchangHomeMode, PanchangStackParamList } from '@/navigation/types';
 import { runWhenIdle } from '@/utils/runWhenIdle';
+import { MONTHS_MR, MONTHS_SHORT_MR, VARA_NAMES_MR, WEEKDAYS_SHORT_MR } from '@/utils/dateNamesMr';
 
 const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const MONTHS_FULL_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -140,7 +141,7 @@ function addDays(date: Date, days: number): Date {
 
 function formatShortDate(date: Date, lang: Lang): string {
   const months =
-    lang === 'en' ? MONTHS_EN : (lang === 'hi' || lang === 'mr') ? MONTHS_HI : MONTHS_HI.map((m) => transliterateDevanagari(m, lang));
+    lang === 'en' ? MONTHS_EN : lang === 'mr' ? MONTHS_SHORT_MR : lang === 'hi' ? MONTHS_HI : MONTHS_HI.map((m) => transliterateDevanagari(m, lang));
   return `${date.getDate()} ${months[date.getMonth()]}`;
 }
 
@@ -148,9 +149,11 @@ function formatFullDate(date: Date, lang: Lang): string {
   const months =
     lang === 'en'
       ? MONTHS_FULL_EN
-      : (lang === 'hi' || lang === 'mr')
-        ? MONTHS_FULL_HI
-        : MONTHS_FULL_HI.map((m) => transliterateDevanagari(m, lang));
+      : lang === 'mr'
+        ? MONTHS_MR
+        : lang === 'hi'
+          ? MONTHS_FULL_HI
+          : MONTHS_FULL_HI.map((m) => transliterateDevanagari(m, lang));
   return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
 }
 
@@ -158,9 +161,11 @@ function formatMonthTitle(date: Date, lang: Lang): string {
   const months =
     lang === 'en'
       ? MONTHS_FULL_EN
-      : (lang === 'hi' || lang === 'mr')
-        ? MONTHS_FULL_HI
-        : MONTHS_FULL_HI.map((m) => transliterateDevanagari(m, lang));
+      : lang === 'mr'
+        ? MONTHS_MR
+        : lang === 'hi'
+          ? MONTHS_FULL_HI
+          : MONTHS_FULL_HI.map((m) => transliterateDevanagari(m, lang));
   return `${months[date.getMonth()]} ${date.getFullYear()}`;
 }
 
@@ -741,7 +746,7 @@ export default function PanchangScreen({ route }: Props) {
                   </View>
                 )}
                 <View style={styles.weekdayRow}>
-                  {(lang === 'en' ? WEEKDAYS_EN : (lang === 'hi' || lang === 'mr') ? WEEKDAYS_HI : WEEKDAYS_HI.map((d) => transliterateDevanagari(d, lang))).map((day) => (
+                  {(lang === 'en' ? WEEKDAYS_EN : lang === 'mr' ? WEEKDAYS_SHORT_MR : lang === 'hi' ? WEEKDAYS_HI : WEEKDAYS_HI.map((d) => transliterateDevanagari(d, lang))).map((day) => (
                     <Text key={day} style={[styles.weekdayText, { color: colors.inkMuted }]}>
                       {day}
                     </Text>
@@ -1070,7 +1075,7 @@ function JyotishLanding({
   );
   const city = profile ? birthCity(profile) : null;
 
-  const sectionLabel = (hi: string, en: string) => (
+  const sectionLabel = (hi: string, en: string, mr?: string) => (
     <Text
       style={[
         pillTextStyle(lang, typography.sectionLabel),
@@ -1078,7 +1083,7 @@ function JyotishLanding({
         { color: colors.inkMuted },
       ]}
     >
-      {contentByLang(lang, hi, en)}
+      {contentByLang(lang, hi, en, mr)}
     </Text>
   );
 
@@ -1116,7 +1121,8 @@ function JyotishLanding({
             {meaningByLang(
               lang,
               'सहेजे गए जन्म विवरण पढ़े जा रहे हैं।',
-              'Loading your saved birth details.'
+              'Loading your saved birth details.',
+              { mr: 'जतन केलेले जन्मतपशील वाचले जात आहेत.' }
             )}
           </Text>
         </View>
@@ -1125,8 +1131,10 @@ function JyotishLanding({
           lang={lang}
           titleHi="आपकी कुंडली बन रही है"
           titleEn="Calculating your chart"
+          titleMr="तुमची कुंडली तयार होत आहे"
           bodyHi="कुंडली तैयार होते ही आज का चन्द्र-राशि मार्गदर्शन पहले दिखाई देगा।"
           bodyEn="Today’s Moon-sign guidance will lead as soon as the chart is ready."
+          bodyMr="कुंडली तयार होताच आजचे चंद्र-राशी मार्गदर्शन सर्वप्रथम दिसेल."
         />
       </View>
     );
@@ -1166,7 +1174,8 @@ function JyotishLanding({
             {meaningByLang(
               lang,
               'जन्म विवरण ठीक होने तक पंचांग उपलब्ध रहेगा।',
-              'Your Panchang remains available while birth details are repaired.'
+              'Your Panchang remains available while birth details are repaired.',
+              { mr: 'जन्मतपशील दुरुस्त होईपर्यंत पंचांग उपलब्ध राहील.' }
             )}
           </Text>
         </View>
@@ -1175,19 +1184,24 @@ function JyotishLanding({
           lang={lang}
           titleHi="जन्म विवरण पढ़े नहीं जा सके"
           titleEn="We couldn’t read your birth details"
+          titleMr="जन्मतपशील वाचता आले नाहीत"
           bodyHi="कुछ हटाया नहीं गया। कुंडली फिर बनाने के लिए विवरण दोबारा भरें।"
           bodyEn="Nothing was deleted. Re-enter the details to rebuild your Kundali."
+          bodyMr="काहीही काढलेले नाही. कुंडली पुन्हा तयार करण्यासाठी तपशील पुन्हा भरा."
           actionHi="जन्म विवरण फिर भरें"
+          actionMr="जन्मतपशील पुन्हा भरा"
           actionEn="Re-enter birth details"
           onAction={onOpenKundali}
         />
-        {sectionLabel('अभी उपलब्ध', 'Available now')}
+        {sectionLabel('अभी उपलब्ध', 'Available now', 'आता उपलब्ध')}
         <View style={styles.jyotishTileGrid}>
           <JyotishToolTile
             titleHi="चन्द्र राशि स्वयं चुनें"
             titleEn="Choose a Moon sign"
+            titleMr="चंद्र राशी स्वतः निवडा"
             bodyHi="कुंडली उपलब्ध न होने पर भी दैनिक मार्गदर्शन पढ़ें।"
             bodyEn="Daily guidance still works while your chart is unavailable."
+            bodyMr="कुंडली उपलब्ध नसतानाही दैनिक मार्गदर्शन वाचा."
             glyph="रा"
             onPress={onOpenRashifal}
             accessibilityLabel="Open Daily Rashifal"
@@ -1196,8 +1210,10 @@ function JyotishLanding({
           <JyotishToolTile
             titleHi="अष्टकूट मिलान"
             titleEn="Guna Milan"
+            titleMr="अष्टकूट मिलन"
             bodyHi="वर-वधू के ३६ गुण—हर कूट का निजी हिसाब।"
             bodyEn="A private 36-point match with every koota explained."
+            bodyMr="वर-वधूचे ३६ गुण—प्रत्येक कूटाचा खाजगी हिशोब."
             badge="NEW"
             glyph="मि"
             onPress={onOpenGunaMilan}
@@ -1210,6 +1226,7 @@ function JyotishLanding({
               titleEn="Namkaran"
               bodyHi="नवजात के नामाक्षर, जन्म-चन्द्र या नक्षत्र से।"
               bodyEn="A newborn's namakshar, from the birth Moon or a nakshatra."
+              bodyMr="नवजात बाळाचे नामाक्षर, जन्म-चंद्र किंवा नक्षत्रावरून."
               badge="NEW"
               glyph="ना"
               onPress={onOpenNamkaran}
@@ -1276,6 +1293,7 @@ function JyotishLanding({
           onManage={onManagePerson}
           fullMessageHi={`${MAX_PEOPLE} लोग तक सहेजे जा सकते हैं।`}
           fullMessageEn={`Up to ${MAX_PEOPLE} people can be saved.`}
+          fullMessageMr={`${MAX_PEOPLE} व्यक्तींपर्यंत जतन करता येतात.`}
         />
 
         {/* The day's reading, and the only thing on this screen that leads.
@@ -1384,9 +1402,12 @@ function JyotishLanding({
           lang={lang}
           titleHi={`आज का ${RASHI_NAMES_HI[moon.rashiIndex]} राशिफल साझा करें`}
           titleEn={`Share today’s ${RASHI_NAMES_EN[moon.rashiIndex]} Rashifal`}
+          titleMr={`आजचे ${RASHI_NAMES_HI[moon.rashiIndex]} राशीभविष्य शेअर करा`}
           captionHi={`आज का ${RASHI_NAMES_HI[moon.rashiIndex]} राशिफल`}
           captionEn={`Today’s ${RASHI_NAMES_EN[moon.rashiIndex]} Rashifal`}
+          captionMr={`आजचे ${RASHI_NAMES_HI[moon.rashiIndex]} राशीभविष्य`}
           privacyHi="केवल चन्द्र-राशि मार्गदर्शन साझा होगा। नाम या जन्म विवरण शामिल नहीं हैं।"
+          privacyMr="फक्त चंद्र-राशी मार्गदर्शन शेअर होईल. नाव किंवा जन्मतपशील समाविष्ट नाहीत."
           privacyEn="Only Moon-sign guidance is shared. No name or birth details are included."
           onClose={() => setShareVisible(false)}
           renderCard={(width) => (
@@ -1469,6 +1490,9 @@ function SkyDateButton({ selectedDate, p, live, calendarSystem, location, onPres
   const lineHi = p && tithi && month
     ? `${p.vara.nameHi} · ${month.nameHi}${month.isAdhik ? ' (अधिक)' : ''} ${PAKSHA_NAMES_HI[tithi.paksha]} ${tithi.nameHi}`
     : null;
+  const lineMr = p && tithi && month
+    ? `${VARA_NAMES_MR[p.vara.index]} · ${month.nameHi}${month.isAdhik ? ' (अधिक)' : ''} ${PAKSHA_NAMES_HI[tithi.paksha]} ${tithi.nameHi}`
+    : undefined;
   const lineEn = p && tithi && month
     ? `${p.vara.nameEn} · ${month.nameEn}${month.isAdhik ? ' (Adhik)' : ''} ${PAKSHA_NAMES_EN[tithi.paksha]} ${tithi.nameEn}`
     : null;
@@ -1490,7 +1514,7 @@ function SkyDateButton({ selectedDate, p, live, calendarSystem, location, onPres
         minimumFontScale={0.75}
         style={{ fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 11.5, color: ink.inkSoft, marginTop: 1, textAlign: 'center' }}
       >
-        {lineHi && lineEn ? contentByLang(lang, lineHi, lineEn) : ' '}
+        {lineHi && lineEn ? contentByLang(lang, lineHi, lineEn, lineMr) : ' '}
       </Text>
     </Pressable>
   );
@@ -2219,7 +2243,7 @@ function CatalogLanding({
           </View>
         ) : (
           <Text style={{ fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 13, color: colors.inkMuted, marginTop: 24, textAlign: 'center' }}>
-            {meaningByLang(lang, 'कोई परिणाम नहीं।', 'No matches.')}
+            {meaningByLang(lang, 'कोई परिणाम नहीं।', 'No matches.', { mr: 'कोणताही निकाल नाही.' })}
           </Text>
         )
       ) : (

@@ -216,8 +216,10 @@ export default function KundaliReportScreen({ navigation, route }: Props) {
               lang={lang}
               titleHi="विवेचन तैयार हो रहा है"
               titleEn="Preparing your reading"
+              titleMr="विवेचन तयार होत आहे"
               bodyHi="सहेजी गई कुंडली से पूर्ण विवेचन बन रहा है।"
               bodyEn="Compiling the full reading from your saved chart."
+              bodyMr="जतन केलेल्या कुंडलीवरून पूर्ण विवेचन तयार होत आहे."
             />
           )}
           {loadState === 'error' && (
@@ -226,10 +228,13 @@ export default function KundaliReportScreen({ navigation, route }: Props) {
               lang={lang}
               titleHi="जन्म विवरण पढ़े नहीं जा सके"
               titleEn="We couldn’t read your birth details"
+              titleMr="जन्म तपशील वाचता आले नाहीत"
               bodyHi="कुछ हटाया नहीं गया। विवेचन के लिए कुंडली फिर बनाएँ।"
               bodyEn="Nothing was deleted. Rebuild your Kundali for the reading."
+              bodyMr="काहीही काढलेले नाही. विवेचनासाठी कुंडली पुन्हा तयार करा."
               actionHi="जन्म विवरण फिर भरें"
               actionEn="Re-enter birth details"
+              actionMr="जन्म तपशील पुन्हा भरा"
               actionAccessibilityLabel="Re-enter birth details"
               onAction={() => rootNav.navigate('Kundali')}
             />
@@ -258,7 +263,8 @@ export default function KundaliReportScreen({ navigation, route }: Props) {
                   {meaningByLang(
                     lang,
                     'पूर्ण विवेचन आपकी जन्म कुंडली से बनता है। एक बार कुंडली बनाएँ।',
-                    'The full reading is compiled from your birth chart. Create your Kundali once.'
+                    'The full reading is compiled from your birth chart. Create your Kundali once.',
+                    { mr: 'पूर्ण विवेचन तुमच्या जन्म कुंडलीवरून तयार होते. एकदा कुंडली तयार करा.' }
                   )}
                 </Text>
               </View>
@@ -298,7 +304,8 @@ export default function KundaliReportScreen({ navigation, route }: Props) {
                 {meaningByLang(
                   lang,
                   `${report.asOfLabelHi} की स्थिति · पारम्परिक मार्गदर्शन, निश्चित भविष्यवाणी नहीं · हर खंड अपना आधार दिखाता है`,
-                  `As of ${report.asOfLabelEn} · traditional guidance, not a certain prediction · every section shows its basis`
+                  `As of ${report.asOfLabelEn} · traditional guidance, not a certain prediction · every section shows its basis`,
+                  { mr: `${report.asOfLabelHi} रोजीची स्थिती · पारंपरिक मार्गदर्शन, निश्चित भविष्यवाणी नाही · प्रत्येक विभाग आपला आधार दाखवतो` }
                 )}
               </Text>
               <View
@@ -324,7 +331,8 @@ export default function KundaliReportScreen({ navigation, route }: Props) {
                   {meaningByLang(
                     lang,
                     `ऊपर बीच का रंगीन खाना = पहला भाव (लग्न); बाकी भाव उल्टी घड़ी की दिशा में। छोटे अंक राशि हैं, भाव नहीं — यहाँ ${chart.lagnaRashiIndex + 1} यानी ${RASHI_NAMES_HI[chart.lagnaRashiIndex]}।`,
-                    `Top middle box (tinted) = 1st house, your Lagna; the other houses follow anticlockwise. The small numbers are signs, not houses — ${chart.lagnaRashiIndex + 1} here is ${RASHI_NAMES_EN[chart.lagnaRashiIndex]}.`
+                    `Top middle box (tinted) = 1st house, your Lagna; the other houses follow anticlockwise. The small numbers are signs, not houses — ${chart.lagnaRashiIndex + 1} here is ${RASHI_NAMES_EN[chart.lagnaRashiIndex]}.`,
+                    { mr: `वरचे मधले रंगीत घर = पहिला भाव (लग्न); बाकीचे भाव घड्याळाच्या उलट दिशेने. लहान अंक राशींचे आहेत, भावांचे नाहीत — येथे ${chart.lagnaRashiIndex + 1} म्हणजे ${RASHI_NAMES_HI[chart.lagnaRashiIndex]}.` }
                   )}
                 </Text>
               </View>
@@ -352,14 +360,18 @@ export default function KundaliReportScreen({ navigation, route }: Props) {
           lang={lang}
           titleHi="कुंडली सार साझा करें"
           titleEn="Share the chart summary"
+          titleMr="कुंडली सार शेअर करा"
           captionHi="कुंडली सार"
           captionEn="Kundali summary"
           privacyHi="कार्ड और पूर्ण पाठ में नाम, जन्म तिथि, समय और नगर हैं। पूर्ण पाठ में चुना हुआ प्रश्न और मार्गदर्शन भी होगा। साझा करने से पहले जाँच लें।"
           privacyEn="Both the card and the full text include the chart name, birth date, time, and city. The full text also includes any selected question and guidance. Review before sharing."
+          privacyMr="कार्ड आणि पूर्ण मजकुरात नाव, जन्मतारीख, वेळ आणि शहर आहेत. पूर्ण मजकुरात निवडलेला प्रश्न आणि मार्गदर्शनही असेल. शेअर करण्यापूर्वी तपासून घ्या."
           detailTitleHi="पूर्ण पाठ साझा करें"
           detailTitleEn="Share full text"
+          detailTitleMr="पूर्ण मजकूर शेअर करा"
           detailSubtitleHi="पूरा विवेचन, ग्रह-सारणी व दशा-क्रम पाठ रूप में — नोट्स या AI सहायक के लिए।"
           detailSubtitleEn="The whole reading, graha table, and dasha sequence as text — for notes or an AI assistant."
+          detailSubtitleMr="संपूर्ण विवेचन, ग्रह-तक्ता व दशा-क्रम मजकूर स्वरूपात — नोंदी किंवा AI सहायकासाठी."
           onShareDetail={shareFullText}
           onClose={() => setShareVisible(false)}
           renderCard={(width) => (

@@ -93,7 +93,7 @@ describe('daanKathaShareable', () => {
     for (const k of getDaanKathas()) {
       const blocks = daanKathaShareable(k).scopes[0].blocks;
       const tail = blocks.slice(-3);
-      expect(tail[0]).toEqual({ kind: 'heading', hi: 'शिक्षा', en: 'The teaching' });
+      expect(tail[0]).toEqual({ kind: 'heading', hi: 'शिक्षा', en: 'The teaching', mr: 'शिकवण' });
       expect(tail[1].hi).toBe(k.teachingHi);
       expect(tail[2].hi).toContain(k.canonHi);
     }

@@ -113,13 +113,14 @@ export default function LensPickerSheet({ visible, onClose }: { visible: boolean
               }}
             >
               {activeCount === 0
-                ? meaningByLang(lang, `कोई चयन नहीं · ${availableCount} उपलब्ध`, `None selected · ${availableCount} available`)
+                ? meaningByLang(lang, `कोई चयन नहीं · ${availableCount} उपलब्ध`, `None selected · ${availableCount} available`, { mr: `निवड नाही · ${availableCount} उपलब्ध` })
                 : allSelected
-                  ? meaningByLang(lang, `सभी ${availableCount} सक्रिय`, `All ${availableCount} on`)
+                  ? meaningByLang(lang, `सभी ${availableCount} सक्रिय`, `All ${availableCount} on`, { mr: `सर्व ${availableCount} सक्रिय` })
                   : meaningByLang(
                       lang,
                       `${activeCount} सक्रिय · ${availableCount - activeCount} और उपलब्ध`,
-                      `${activeCount} on · ${availableCount - activeCount} more available`
+                      `${activeCount} on · ${availableCount - activeCount} more available`,
+                      { mr: `${activeCount} सक्रिय · आणखी ${availableCount - activeCount} उपलब्ध` }
                     )}
             </Text>
             {/* Promise 4: bulk controls, each hidden when it would do nothing. */}

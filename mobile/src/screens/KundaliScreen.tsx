@@ -431,10 +431,13 @@ export default function KundaliScreen({ navigation, route }: Props) {
                 lang={lang}
                 titleHi="कुंडली फिर नहीं बन सकी"
                 titleEn="Your chart couldn’t be rebuilt"
+                titleMr="कुंडली पुन्हा तयार करता आली नाही"
                 bodyHi="जन्म विवरण अधूरे हो सकते हैं। नई गणना के लिए उन्हें दोबारा भरें।"
                 bodyEn="The saved birth details may be incomplete. Re-enter them for a fresh calculation."
+                bodyMr="जन्म तपशील अपूर्ण असू शकतात. नवीन गणनेसाठी ते पुन्हा भरा."
                 actionHi="जन्म विवरण फिर भरें"
                 actionEn="Re-enter birth details"
+                actionMr="जन्म तपशील पुन्हा भरा"
                 actionAccessibilityLabel="Re-enter birth details"
                 onAction={startOver}
               />
@@ -502,10 +505,12 @@ export default function KundaliScreen({ navigation, route }: Props) {
           lang={lang}
           titleHi="अपनी कुंडली साझा करें"
           titleEn="Share your Kundali"
+          titleMr="तुमची कुंडली शेअर करा"
           captionHi="जन्म कुंडली"
           captionEn="Kundali"
           privacyHi="इस कार्ड में नाम, जन्म तिथि, समय और नगर शामिल हैं। साझा करने से पहले जाँच लें।"
           privacyEn="This card includes the chart name, birth date, time, and city. Review it before sharing."
+          privacyMr="या कार्डमध्ये नाव, जन्मतारीख, वेळ आणि शहर यांचा समावेश आहे. शेअर करण्यापूर्वी तपासून घ्या."
           onClose={() => setShareVisible(false)}
           renderCard={(width) => (
             <JyotishShareCard
@@ -606,17 +611,19 @@ function BirthInput({
             ? meaningByLang(
               lang,
               'पहले सहेजी कुंडलियाँ यथावत रहेंगी। नाम देने से बाद में चुनना आसान होता है।',
-              'The charts you already saved stay as they are. A name makes switching easier later.'
+              'The charts you already saved stay as they are. A name makes switching easier later.',
+              { mr: 'आधी जतन केलेल्या कुंडल्या जशाच्या तशा राहतील. नाव दिल्यास नंतर निवडणे सोपे जाते.' }
             )
             : meaningByLang(
               lang,
               'सटीक समय से लग्न और भाव की गणना सबसे विश्वसनीय होती है।',
-              'An exact time gives the most reliable Lagna and house calculation.'
+              'An exact time gives the most reliable Lagna and house calculation.',
+              { mr: 'अचूक वेळेमुळे लग्न आणि भावांची गणना सर्वाधिक विश्वसनीय होते.' }
             )}
         </Text>
       </View>
 
-      <FieldLabel hi="नाम (वैकल्पिक)" en="Name (optional)" lang={lang} colors={colors} typography={typography} />
+      <FieldLabel hi="नाम (वैकल्पिक)" en="Name (optional)" mr="नाव (ऐच्छिक)" lang={lang} colors={colors} typography={typography} />
       <TextField
         variant="form"
         testID="kundali-name-input"
@@ -629,7 +636,7 @@ function BirthInput({
 
       <View style={styles.inputRow}>
         <View style={{ flex: 1 }}>
-          <FieldLabel hi="जन्म तिथि" en="Birth date" lang={lang} colors={colors} typography={typography} />
+          <FieldLabel hi="जन्म तिथि" en="Birth date" mr="जन्मतारीख" lang={lang} colors={colors} typography={typography} />
           <Pressable
             testID="kundali-date-input"
             onPress={openDate}
@@ -649,7 +656,7 @@ function BirthInput({
           {errors.date && <Text style={[styles.error, { color: colors.avoidDeep }]}>{errors.date}</Text>}
         </View>
         <View style={{ flex: 0.82 }}>
-          <FieldLabel hi="समय" en="Time" lang={lang} colors={colors} typography={typography} />
+          <FieldLabel hi="समय" en="Time" mr="वेळ" lang={lang} colors={colors} typography={typography} />
           <Pressable
             testID="kundali-time-input"
             onPress={openTime}
@@ -683,7 +690,7 @@ function BirthInput({
         onClose={() => setDatePickerVisible(false)}
       />
 
-      <FieldLabel hi="जन्म नगर" en="Birth city" lang={lang} colors={colors} typography={typography} />
+      <FieldLabel hi="जन्म नगर" en="Birth city" mr="जन्म शहर" lang={lang} colors={colors} typography={typography} />
       <Pressable
         testID="kundali-city-button"
         onPress={onChooseCity}
@@ -742,7 +749,8 @@ function BirthInput({
           {meaningByLang(
             lang,
             'कुंडली की गणना अभी भारत के जन्म स्थानों के लिए उपलब्ध है। चुने हुए स्थान का स्थानीय समय भरें (IST, UTC+5:30)।',
-            'Birth-chart calculation currently supports birth places in India. Enter the local time at the selected place (IST, UTC+5:30).'
+            'Birth-chart calculation currently supports birth places in India. Enter the local time at the selected place (IST, UTC+5:30).',
+            { mr: 'कुंडलीची गणना सध्या भारतातील जन्मस्थानांसाठी उपलब्ध आहे. निवडलेल्या ठिकाणची स्थानिक वेळ भरा (IST, UTC+5:30).' }
           )}
         </Text>
       </View>
@@ -806,12 +814,14 @@ function BirthInput({
 function FieldLabel({
   hi,
   en,
+  mr,
   lang,
   colors,
   typography,
 }: {
   hi: string;
   en: string;
+  mr?: string;
   lang: Lang;
   colors: any;
   typography: any;
@@ -826,7 +836,7 @@ function FieldLabel({
         marginBottom: 6,
       }}
     >
-      {contentByLang(lang, hi, en)}
+      {contentByLang(lang, hi, en, mr)}
     </Text>
   );
 }
@@ -889,9 +899,9 @@ function KundaliResult({
   // leaves `now` outside all nine sub-periods at a boundary.
   const currentWindows = currentDasha
     ? [
-      { key: 'maha', labelHi: 'महादशा', labelEn: 'Mahadasha', period: currentDasha.maha },
+      { key: 'maha', labelHi: 'महादशा', labelEn: 'Mahadasha', labelMr: 'महादशा', period: currentDasha.maha },
       ...(currentDasha.antar
-        ? [{ key: 'antar', labelHi: 'अन्तर्दशा', labelEn: 'Antardasha', period: currentDasha.antar }]
+        ? [{ key: 'antar', labelHi: 'अन्तर्दशा', labelEn: 'Antardasha', labelMr: 'अंतर्दशा', period: currentDasha.antar }]
         : []),
     ]
     : [];
@@ -1015,7 +1025,8 @@ function KundaliResult({
                 {meaningByLang(
                   lang,
                   'लग्न, चन्द्र, जीवन-क्षेत्र और दशा-क्रम — एक संकलित पाठ।',
-                  'Lagna, Moon, life areas, and the dasha sequence — one compiled reading.'
+                  'Lagna, Moon, life areas, and the dasha sequence — one compiled reading.',
+                  { mr: 'लग्न, चंद्र, जीवन-क्षेत्रे आणि दशा-क्रम — एक संकलित वाचन.' }
                 )}
               </Text>
             </View>
@@ -1031,8 +1042,10 @@ function KundaliResult({
           <SectionIntro
             hi="विम्शोत्तरी दशा"
             en="Vimshottari Dasha"
+            mr="विंशोत्तरी दशा"
             bodyHi="चन्द्र नक्षत्र से गणना की गई ग्रह-अवधियाँ। वर्तमान अवधि, उसकी प्रगति और आगे का क्रम देखें।"
             bodyEn="Planetary periods calculated from the Moon’s nakshatra. Explore the current period, its progress, and the timeline ahead."
+            bodyMr="चंद्र नक्षत्रावरून गणना केलेले ग्रह-कालावधी. सध्याचा कालावधी, त्याची प्रगती आणि पुढील क्रम पाहा."
             lang={lang}
             colors={colors}
             typography={typography}
@@ -1095,7 +1108,7 @@ function KundaliResult({
                 return (
                   <View key={window.key} style={{ marginTop: window.key === 'maha' ? 4 : 10 }}>
                     <Text style={[resultStyles.caption, { color: colors.inkMuted }]}>
-                      {contentByLang(lang, window.labelHi, window.labelEn)}{' '}
+                      {contentByLang(lang, window.labelHi, window.labelEn, window.labelMr)}{' '}
                       {formatPeriodDate(window.period.start)} — {formatPeriodDate(window.period.end)}
                     </Text>
                     <View
@@ -1454,16 +1467,20 @@ function KundaliResult({
 function SectionIntro({
   hi,
   en,
+  mr,
   bodyHi,
   bodyEn,
+  bodyMr,
   lang,
   colors,
   typography,
 }: {
   hi: string;
   en: string;
+  mr?: string;
   bodyHi: string;
   bodyEn: string;
+  bodyMr?: string;
   lang: Lang;
   colors: any;
   typography: any;
@@ -1478,7 +1495,7 @@ function SectionIntro({
           fontSize: 18 * factor,
         }}
       >
-        {contentByLang(lang, hi, en)}
+        {contentByLang(lang, hi, en, mr)}
       </Text>
       <Text
         style={{
@@ -1489,7 +1506,7 @@ function SectionIntro({
           marginTop: 4,
         }}
       >
-        {meaningByLang(lang, bodyHi, bodyEn)}
+        {meaningByLang(lang, bodyHi, bodyEn, bodyMr ? { mr: bodyMr } : undefined)}
       </Text>
     </View>
   );
@@ -1626,7 +1643,8 @@ function CityPicker({
                     {meaningByLang(
                       lang,
                       `पिनकोड ${toDevanagariDigits(row.query)} नहीं मिला — कृपया जाँचें, या सूची से निकटतम शहर चुनें।`,
-                      `Pincode ${row.query} was not found — check the digits, or pick the nearest city from the list.`
+                      `Pincode ${row.query} was not found — check the digits, or pick the nearest city from the list.`,
+                      { mr: `पिनकोड ${toDevanagariDigits(row.query)} सापडला नाही — कृपया तपासा, किंवा यादीतून जवळचे शहर निवडा.` }
                     )}
                   </Text>
                 );
@@ -1640,12 +1658,14 @@ function CityPicker({
                       ? meaningByLang(
                           lang,
                           'कस्बों व गाँवों के नाम अंग्रेज़ी अक्षरों में खोजें (जैसे “Shahupuri”), या पिनकोड लिखें।',
-                          'Search towns and villages in English letters (e.g. “Shahupuri”), or type the pincode.'
+                          'Search towns and villages in English letters (e.g. “Shahupuri”), or type the pincode.',
+                          { mr: 'गावे व लहान शहरांची नावे इंग्रजी अक्षरांत शोधा (उदा. “Shahupuri”), किंवा पिनकोड लिहा.' }
                         )
                       : meaningByLang(
                           lang,
                           'यह स्थान नहीं मिला — वर्तनी जाँचें, निकट का कस्बा खोजें, या पिनकोड लिखें।',
-                          'No place found — check the spelling, try a nearby town, or type the pincode.'
+                          'No place found — check the spelling, try a nearby town, or type the pincode.',
+                          { mr: 'हे ठिकाण सापडले नाही — स्पेलिंग तपासा, जवळचे गाव शोधा, किंवा पिनकोड लिहा.' }
                         )}
                   </Text>
                 );

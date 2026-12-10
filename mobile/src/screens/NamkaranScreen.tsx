@@ -102,23 +102,23 @@ export default function NamkaranScreen({ navigation }: Props) {
             <>
               <View>
                 <Text style={{ color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 25 }}>{contentByLang(lang, 'नाम का पारम्परिक आरम्भ', 'A traditional starting sound', 'नावाचा पारंपरिक आरंभ')}</Text>
-                <Text style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 13, lineHeight: 20, marginTop: 5 }}>{meaningByLang(lang, 'जन्म क्षण के चन्द्र-चरण से नामाक्षर पाएँ, या बिना जन्म विवरण के नक्षत्र से देखें।', 'Find the namakshar from the Moon at birth, or browse by nakshatra without entering birth details.')}</Text>
+                <Text style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 13, lineHeight: 20, marginTop: 5 }}>{meaningByLang(lang, 'जन्म क्षण के चन्द्र-चरण से नामाक्षर पाएँ, या बिना जन्म विवरण के नक्षत्र से देखें।', 'Find the namakshar from the Moon at birth, or browse by nakshatra without entering birth details.', { mr: 'जन्मक्षणाच्या चंद्र-चरणावरून नामाक्षर मिळवा, किंवा जन्म तपशिलाशिवाय नक्षत्रावरून पाहा.' })}</Text>
               </View>
               <BirthDetailsForm role="child" lang={lang} value={input} onChange={(value) => { setInput({ date: value.date, time: value.time }); setErrors({}); }} errors={errors} />
               <View style={[styles.remember, { borderColor: colors.divider, borderRadius: radii.md }]}>
-                <View style={{ flex: 1 }}><Text style={[styles.controlTitle, { color: colors.ink }]}>{contentByLang(lang, 'जन्म विवरण याद रखें', 'Remember birth details', 'जन्म तपशील लक्षात ठेवा')}</Text><Text style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 11, lineHeight: 16 }}>{meaningByLang(lang, 'अगली बार यह फ़ॉर्म पहले से भरा मिलेगा।', 'Prefill this form next time.')}</Text></View>
+                <View style={{ flex: 1 }}><Text style={[styles.controlTitle, { color: colors.ink }]}>{contentByLang(lang, 'जन्म विवरण याद रखें', 'Remember birth details', 'जन्म तपशील लक्षात ठेवा')}</Text><Text style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 11, lineHeight: 16 }}>{meaningByLang(lang, 'अगली बार यह फ़ॉर्म पहले से भरा मिलेगा।', 'Prefill this form next time.', { mr: 'पुढच्या वेळी हा फॉर्म आधीच भरलेला मिळेल.' })}</Text></View>
                 <Switch value={remember} onValueChange={(next) => { setRemember(next); if (!next) clearSaved(); }} accessibilityLabel="Remember newborn birth details" trackColor={{ false: colors.divider, true: colors.saffron }} thumbColor={colors.parchment} ios_backgroundColor={colors.divider} />
               </View>
               {hasSaved ? <Pressable onPress={clearSaved} accessibilityRole="button" accessibilityLabel="Clear remembered newborn birth details" style={styles.clear}><Text style={[styles.controlTitle, { color: colors.avoidDeep }]}>{contentByLang(lang, 'सहेजे जन्म विवरण हटाएँ', 'Clear remembered birth details', 'जतन केलेले जन्म तपशील काढा')}</Text></Pressable> : null}
               {message ? <Text accessibilityLiveRegion="polite" style={[styles.message, { color: colors.inkMuted }]}>{message}</Text> : null}
               <Pressable onPress={calculate} accessibilityRole="button" accessibilityLabel="Calculate Namkaran syllable" style={({ pressed }) => [styles.primary, { backgroundColor: colors.saffronDeep, borderRadius: radii.pill }, pressed && { opacity: 0.72 }]}><Text style={[styles.primaryText, { color: colors.onPrimary }]}>{contentByLang(lang, 'नामाक्षर निकालें', 'Find namakshar', 'नामाक्षर काढा')}</Text></Pressable>
               <Text style={[styles.section, microLabel, { color: colors.inkMuted }]}>{contentByLang(lang, 'बिना जन्म विवरण', 'WITHOUT BIRTH DETAILS', 'जन्म तपशिलाशिवाय')}</Text>
-              <BrowseDoor icon="nakshatra" titleHi="नक्षत्र से चुनें" titleEn="Choose by nakshatra" bodyHi="नक्षत्र और पद पहले से जानते हैं तो सीधे नाम देखें।" bodyEn="If you know the nakshatra and pada, go straight to names." onPress={() => setBrowseMode('nakshatra')} />
+              <BrowseDoor icon="nakshatra" titleHi="नक्षत्र से चुनें" titleEn="Choose by nakshatra" titleMr="नक्षत्रावरून निवडा" bodyHi="नक्षत्र और पद पहले से जानते हैं तो सीधे नाम देखें।" bodyEn="If you know the nakshatra and pada, go straight to names." bodyMr="नक्षत्र आणि पद आधीच माहीत असल्यास थेट नावे पाहा." onPress={() => setBrowseMode('nakshatra')} />
               {/* Rashi is a peer door, not a second answer: many families are
                   told the Moon sign rather than the charana, and a rashi is
                   exactly nine charanas of the same table (convention §4). */}
-              <BrowseDoor icon="rashi" titleHi="राशि से चुनें" titleEn="Choose by rashi" bodyHi="चन्द्र राशि पता है तो उसके नौ चरण और अक्षर देखें।" bodyEn="Know the Moon rashi? See its nine charanas and their sounds." onPress={() => setBrowseMode('rashi')} />
-              <BrowseDoor glyph="१०८" titleHi="सभी नामाक्षर" titleEn="Browse all 108" bodyHi="पूरी नक्षत्र-पद तालिका से कोई भी अक्षर चुनें।" bodyEn="Choose any sound from the complete nakshatra-pada index." onPress={() => setBrowseMode('all')} />
+              <BrowseDoor icon="rashi" titleHi="राशि से चुनें" titleEn="Choose by rashi" titleMr="राशीवरून निवडा" bodyHi="चन्द्र राशि पता है तो उसके नौ चरण और अक्षर देखें।" bodyEn="Know the Moon rashi? See its nine charanas and their sounds." bodyMr="चंद्र राशी माहीत असल्यास तिचे नऊ चरण आणि अक्षरे पाहा." onPress={() => setBrowseMode('rashi')} />
+              <BrowseDoor glyph="१०८" titleHi="सभी नामाक्षर" titleEn="Browse all 108" titleMr="सर्व नामाक्षरे" bodyHi="पूरी नक्षत्र-पद तालिका से कोई भी अक्षर चुनें।" bodyEn="Choose any sound from the complete nakshatra-pada index." bodyMr="संपूर्ण नक्षत्र-पद तक्त्यातून कोणतेही अक्षर निवडा." onPress={() => setBrowseMode('all')} />
             </>
           ) : browseMode === 'nakshatra' ? (
             <>
@@ -152,7 +152,7 @@ export default function NamkaranScreen({ navigation }: Props) {
           ) : browseMode === 'rashi' ? (
             <>
               <Text style={[styles.section, microLabel, { color: colors.inkMuted }]}>{contentByLang(lang, 'राशि चुनें', 'CHOOSE RASHI', 'राशी निवडा')}</Text>
-              <Text style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 11, lineHeight: 16, marginTop: -6 }}>{meaningByLang(lang, 'हर राशि नौ चरणों की होती है — उसी नक्षत्र-पद तालिका से।', 'Each rashi holds nine charanas of the same nakshatra-pada table.')}</Text>
+              <Text style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 11, lineHeight: 16, marginTop: -6 }}>{meaningByLang(lang, 'हर राशि नौ चरणों की होती है — उसी नक्षत्र-पद तालिका से।', 'Each rashi holds nine charanas of the same nakshatra-pada table.', { mr: 'प्रत्येक राशी नऊ चरणांची असते — त्याच नक्षत्र-पद तक्त्यातून.' })}</Text>
               <View testID="namkaran-rashi-grid" style={[styles.nakshatraGrid, { gap: nakshatraGridGap }]}>
                 {RASHI_NAMES_HI.map((name, index) => (
                   <View key={name} testID={`namkaran-rashi-${index + 1}`} style={{ width: nakshatraTileWidth }}>
@@ -172,7 +172,7 @@ export default function NamkaranScreen({ navigation }: Props) {
           ) : (
             <>
               <Text style={[styles.section, microLabel, { color: colors.inkMuted }]}>{contentByLang(lang, 'सभी १०८ नामाक्षर', 'ALL 108 NAMAKSHAR', 'सर्व १०८ नामाक्षरे')}</Text>
-              <Text style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 11, lineHeight: 16, marginTop: -6 }}>{meaningByLang(lang, 'कोई जन्म विवरण आवश्यक नहीं — किसी भी अक्षर पर टैप करें।', 'No birth details needed — tap any sound.')}</Text>
+              <Text style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 11, lineHeight: 16, marginTop: -6 }}>{meaningByLang(lang, 'कोई जन्म विवरण आवश्यक नहीं — किसी भी अक्षर पर टैप करें।', 'No birth details needed — tap any sound.', { mr: 'जन्म तपशील आवश्यक नाहीत — कोणत्याही अक्षरावर टॅप करा.' })}</Text>
               <View testID="namkaran-all-grid" style={styles.allGrid}>
                 {NAKSHATRA_NAMES_HI.map((_, nakshatraIndex) => <NakshatraIndexGroup key={nakshatraIndex} nakshatraIndex={nakshatraIndex} lang={lang} onPick={openManual} />)}
               </View>
@@ -184,14 +184,14 @@ export default function NamkaranScreen({ navigation }: Props) {
   );
 }
 
-type BrowseDoorProps = { titleHi: string; titleEn: string; bodyHi: string; bodyEn: string; onPress: () => void } & (
+type BrowseDoorProps = { titleHi: string; titleEn: string; titleMr?: string; bodyHi: string; bodyEn: string; bodyMr?: string; onPress: () => void } & (
   { icon: 'nakshatra' | 'rashi'; glyph?: never } | { glyph: string; icon?: never }
 );
 
-function BrowseDoor({ glyph, icon, titleHi, titleEn, bodyHi, bodyEn, onPress }: BrowseDoorProps) {
+function BrowseDoor({ glyph, icon, titleHi, titleEn, titleMr, bodyHi, bodyEn, bodyMr, onPress }: BrowseDoorProps) {
   const { colors, typography } = useTheme();
   const { lang } = useGitaLanguage();
-  return <ListCard leading={<CardThumb>{icon ? <StoryIcon name={icon} size={40} /> : <Text maxFontSizeMultiplier={1.25} style={{ color: colors.saffronDeep, fontFamily: fontFamilies.devanagariBold, fontSize: glyph.length > 2 ? 12 : 18 }}>{glyph}</Text>}</CardThumb>} onPress={onPress} accessibilityLabel={`${titleEn}. ${bodyEn}`}><Text maxFontSizeMultiplier={1.25} style={{ color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 16 }}>{contentByLang(lang, titleHi, titleEn)}</Text><Text maxFontSizeMultiplier={1.25} numberOfLines={2} style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 11, lineHeight: 17, marginTop: 3 }}>{meaningByLang(lang, bodyHi, bodyEn)}</Text></ListCard>;
+  return <ListCard leading={<CardThumb>{icon ? <StoryIcon name={icon} size={40} /> : <Text maxFontSizeMultiplier={1.25} style={{ color: colors.saffronDeep, fontFamily: fontFamilies.devanagariBold, fontSize: glyph.length > 2 ? 12 : 18 }}>{glyph}</Text>}</CardThumb>} onPress={onPress} accessibilityLabel={`${titleEn}. ${bodyEn}`}><Text maxFontSizeMultiplier={1.25} style={{ color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 16 }}>{contentByLang(lang, titleHi, titleEn, titleMr)}</Text><Text maxFontSizeMultiplier={1.25} numberOfLines={2} style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 11, lineHeight: 17, marginTop: 3 }}>{meaningByLang(lang, bodyHi, bodyEn, { mr: bodyMr })}</Text></ListCard>;
 }
 
 const GANA_LABELS: Record<'dev' | 'manushya' | 'rakshasa', { hi: string; en: string }> = {

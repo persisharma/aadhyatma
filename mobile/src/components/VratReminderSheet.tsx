@@ -24,11 +24,11 @@ import AppIcon from './AppIcon';
 
 type AdvanceValue = 0 | 1 | 2 | 3;
 
-const ADVANCE_OPTIONS: { value: AdvanceValue; hi: string; en: string }[] = [
+const ADVANCE_OPTIONS: { value: AdvanceValue; hi: string; en: string; mr?: string }[] = [
   { value: 0, hi: 'बंद', en: 'Off' },
-  { value: 1, hi: '1 दिन', en: '1 day' },
-  { value: 2, hi: '2 दिन', en: '2 days' },
-  { value: 3, hi: '3 दिन', en: '3 days' },
+  { value: 1, hi: '1 दिन', en: '1 day', mr: '1 दिवस' },
+  { value: 2, hi: '2 दिन', en: '2 days', mr: '2 दिवस' },
+  { value: 3, hi: '3 दिन', en: '3 days', mr: '3 दिवस' },
 ];
 
 /**
@@ -42,6 +42,7 @@ export type DayOfOption = {
   minute: number;
   hi: string;
   en: string;
+  mr?: string;
   atWindow?: boolean;
 };
 
@@ -85,7 +86,7 @@ export default function VratReminderSheet({
   onSave: (pref: VratReminderPref) => void;
   dayOfOptions?: readonly DayOfOption[];
   /** Overrides the "व्रत के दिन / On the day" row label. */
-  dayOfLabel?: { hi: string; en: string };
+  dayOfLabel?: { hi: string; en: string; mr?: string };
   /** Quiet line under the save button — the muhurat sheet explains the clamp. */
   footnote?: string;
   testID?: string;
@@ -177,12 +178,14 @@ export default function VratReminderSheet({
               ? meaningByLang(
                   lang,
                   `${titleName} के लिए`,
-                  `For ${titleName}.`
+                  `For ${titleName}.`,
+                  { mr: `${titleName}साठी` }
                 )
               : meaningByLang(
                   lang,
                   'सभी फ़ॉलो किए व्रतों के लिए डिफ़ॉल्ट',
-                  'Default for all followed vrats.'
+                  'Default for all followed vrats.',
+                  { mr: 'फॉलो केलेल्या सर्व व्रतांसाठी डीफॉल्ट' }
                 )}
         </Text>
 
@@ -204,7 +207,7 @@ export default function VratReminderSheet({
                   accessibilityLabel={o.en}
                   style={pillStyle(sel)}
                 >
-                  <Text style={pillText(sel)}>{contentByLang(lang, o.hi, o.en)}</Text>
+                  <Text style={pillText(sel)}>{contentByLang(lang, o.hi, o.en, o.mr)}</Text>
                 </Pressable>
               );
             })}
@@ -215,7 +218,7 @@ export default function VratReminderSheet({
         <View style={[styles.optRowInline, { borderBottomColor: colors.divider }]}>
           <View>
             <Text style={optLabel}>
-              {contentByLang(lang, dayOfLabel?.hi ?? 'व्रत के दिन', dayOfLabel?.en ?? 'On the day', dayOfLabel?.hi ?? 'व्रताच्या दिवशी')}
+              {contentByLang(lang, dayOfLabel?.hi ?? 'व्रत के दिन', dayOfLabel?.en ?? 'On the day', dayOfLabel ? dayOfLabel.mr : 'व्रताच्या दिवशी')}
             </Text>
             <Text style={optHint}>{contentByLang(lang, 'सुबह का स्मरण', 'morning reminder', 'सकाळचे स्मरण')}</Text>
           </View>
@@ -225,7 +228,7 @@ export default function VratReminderSheet({
             onValueChange={setDayOf}
             trackColor={{ true: colors.saffron, false: colors.divider }}
             thumbColor={colors.parchment}
-            accessibilityLabel={contentByLang(lang, dayOfLabel?.hi ?? 'व्रत के दिन', dayOfLabel?.en ?? 'On the day', dayOfLabel?.hi ?? 'व्रताच्या दिवशी')}
+            accessibilityLabel={contentByLang(lang, dayOfLabel?.hi ?? 'व्रत के दिन', dayOfLabel?.en ?? 'On the day', dayOfLabel ? dayOfLabel.mr : 'व्रताच्या दिवशी')}
           />
         </View>
 
@@ -248,7 +251,7 @@ export default function VratReminderSheet({
                   accessibilityLabel={o.en}
                   style={pillStyle(sel, !dayOf)}
                 >
-                  <Text style={pillText(sel)}>{contentByLang(lang, o.hi, o.en)}</Text>
+                  <Text style={pillText(sel)}>{contentByLang(lang, o.hi, o.en, o.mr)}</Text>
                 </Pressable>
               );
             })}

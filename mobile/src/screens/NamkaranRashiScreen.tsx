@@ -89,7 +89,8 @@ export default function NamkaranRashiScreen({ navigation, route }: Props) {
             {meaningByLang(
               lang,
               'कुछ परिवार चरण के बजाय चन्द्र राशि से नाम रखते हैं; दोनों परम्पराएँ प्रचलित हैं। किसी भी चरण पर टैप करके उसके नाम देखें।',
-              'Some families name by the Moon rashi rather than the charana; both traditions are in use. Tap any charana to see its names.'
+              'Some families name by the Moon rashi rather than the charana; both traditions are in use. Tap any charana to see its names.',
+              { mr: 'काही कुटुंबे चरणाऐवजी चंद्र राशीवरून नाव ठेवतात; दोन्ही परंपरा प्रचलित आहेत. कोणत्याही चरणावर टॅप करून त्याची नावे पाहा.' }
             )}
           </Text>
         </View>
@@ -120,7 +121,8 @@ export default function NamkaranRashiScreen({ navigation, route }: Props) {
           {meaningByLang(
             lang,
             'जन्म के सही चरण से एक ही नामाक्षर मिलता है; राशि उसी तालिका के नौ चरणों को एक साथ दिखाती है।',
-            'The exact charana at birth gives a single sound; a rashi gathers nine charanas of that same table.'
+            'The exact charana at birth gives a single sound; a rashi gathers nine charanas of that same table.',
+            { mr: 'जन्माच्या अचूक चरणावरून एकच नामाक्षर मिळते; राशी त्याच तक्त्यातील नऊ चरण एकत्र दाखवते.' }
           )}
         </Text>
       </ScrollView>
@@ -153,8 +155,8 @@ function CharanaRow({ entry, lang, nameCount, ofDay, onPress }: { entry: Charana
       <Text maxFontSizeMultiplier={1.25} numberOfLines={2} style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 11, lineHeight: 17, marginTop: 3 }}>
         {countLabel ? `${countLabel} · ` : ''}
         {entry.thin
-          ? meaningByLang(lang, 'इस अक्षर से प्रचलित नाम सीमित हैं', 'Common names for this sound are limited')
-          : meaningByLang(lang, 'इस चरण के नाम देखें', 'See the names for this charana')}
+          ? meaningByLang(lang, 'इस अक्षर से प्रचलित नाम सीमित हैं', 'Common names for this sound are limited', { mr: 'या अक्षरावरून प्रचलित नावे मर्यादित आहेत' })
+          : meaningByLang(lang, 'इस चरण के नाम देखें', 'See the names for this charana', { mr: 'या चरणाची नावे पाहा' })}
       </Text>
     </ListCard>
   );

@@ -100,6 +100,7 @@ export default function HomeScreen({ navigation }: Props) {
     key: string;
     nameHi: string;
     nameEn: string;
+    nameMr?: string;
     shortNameEn?: string;
     status: 'active' | 'coming';
     icon?: React.ReactNode;
@@ -115,12 +116,13 @@ export default function HomeScreen({ navigation }: Props) {
       key: 'vrat',
       nameHi: 'आज का व्रत',
       nameEn: 'Today’s vrat',
+      nameMr: 'आजचे व्रत',
       status: 'active',
       icon: iconFor('vrat'),
       onPress: () =>
         occasion ? rootNav.navigate('VratTab',panchangTabTarget('ObservanceDetail',{ruleId:occasion.rule.id,dateMs:today.getTime()})) : rootNav.navigate('PanchangTab',panchangTabTarget('PanchangHome',{initialTab:'calendar',dateMs:today.getTime()})),
     };
-    const libraryTile: TileItem = {key:'library',nameHi:'पुस्तकालय',nameEn:'Library',status:'active',icon:iconFor('granth'),
+    const libraryTile: TileItem = {key:'library',nameHi:'पुस्तकालय',nameEn:'Library',nameMr:'ग्रंथालय',status:'active',icon:iconFor('granth'),
       hasNew: categories.some(c=>c.placement!=='bhajan-tab'&&hasNewInCategory(c.id)),onPress:()=>navigation.navigate('ReadingLibrary')};
     const deityTile: TileItem = {
       key: 'deity',
@@ -157,6 +159,7 @@ export default function HomeScreen({ navigation }: Props) {
       key: 'purpose',
       nameHi: 'उद्देश्य',
       nameEn: 'By Purpose',
+      nameMr: 'उद्देश',
       shortNameEn: 'Purpose',
       status: 'active',
       icon: iconFor('purpose'),
@@ -219,10 +222,11 @@ export default function HomeScreen({ navigation }: Props) {
   const spotlights: (FeatureSpotlight & { onPress: () => void })[] = [
     {
       key: 'puja-vidhi',
-      titleHi: 'पूजा विधि', titleEn: 'Guided pujas',
+      titleHi: 'पूजा विधि', titleEn: 'Guided pujas', titleMr: 'पूजा विधी',
       descHi: 'सत्यनारायण से शिवरात्रि तक—हर चरण, हर मन्त्र साथ।',
       descEn: 'Satyanarayan to Shivaratri — every step, guided in hand.',
-      ctaHi: 'विधि देखें', ctaEn: 'Open',
+      descMr: 'सत्यनारायणापासून शिवरात्रीपर्यंत—प्रत्येक पायरी, प्रत्येक मंत्र सोबत.',
+      ctaHi: 'विधि देखें', ctaEn: 'Open', ctaMr: 'विधी पाहा',
       icon: <FeatureIcon name="puja-vidhi" />,
       onPress: () => navigation.navigate('VidhiCatalog'),
     },
@@ -231,16 +235,18 @@ export default function HomeScreen({ navigation }: Props) {
       titleHi: 'नित्य साधना', titleEn: 'Daily Practice',
       descHi: 'अपनी दैनिक साधना चुनें और निरंतरता बनाए रखें।',
       descEn: 'Pick your daily rituals and keep the streak alive.',
-      ctaHi: 'शुरू करें', ctaEn: 'Begin',
+      descMr: 'तुमची दैनंदिन साधना निवडा आणि सातत्य टिकवा.',
+      ctaHi: 'शुरू करें', ctaEn: 'Begin', ctaMr: 'सुरू करा',
       icon: <FeatureIcon name="routine" />,
       onPress: () => navigation.navigate('RoutineToday'),
     },
     {
       key: 'daily-bhakti',
-      titleHi: 'दैनिक भक्ति', titleEn: 'Daily Verse',
+      titleHi: 'दैनिक भक्ति', titleEn: 'Daily Verse', titleMr: 'दैनिक भक्ती',
       descHi: 'हर दिन एक नया श्लोक चिंतन और भक्ति के लिए।',
       descEn: 'A fresh shloka to reflect on every single day.',
-      ctaHi: 'पढ़ें', ctaEn: 'Read',
+      descMr: 'दररोज एक नवीन श्लोक, चिंतन आणि भक्तीसाठी.',
+      ctaHi: 'पढ़ें', ctaEn: 'Read', ctaMr: 'वाचा',
       icon: <FeatureIcon name="daily-bhakti" />,
       onPress: () => rootNav.navigate('DailyBhaktiTab'),
     },
@@ -249,7 +255,8 @@ export default function HomeScreen({ navigation }: Props) {
       titleHi: 'दान-पुण्य', titleEn: 'Daan Punya',
       descHi: 'जप · व्रत · दान — पहले महत्व, फिर देना। कभी भी।',
       descEn: 'Japa · vrat · daan — understand first, then give. Any day.',
-      ctaHi: 'खोलें', ctaEn: 'Open',
+      descMr: 'जप · व्रत · दान — आधी महत्त्व, मग दान. कधीही.',
+      ctaHi: 'खोलें', ctaEn: 'Open', ctaMr: 'उघडा',
       icon: <FeatureIcon name="daan-punya" />,
       onPress: () => navigation.navigate('DaanPunya'),
     },
@@ -258,7 +265,8 @@ export default function HomeScreen({ navigation }: Props) {
       titleHi: 'संकल्प', titleEn: 'Sadhana Programs',
       descHi: '४१-दिन हनुमान चालीसा जैसे तैयार संकल्प लें।',
       descEn: 'Take a prebuilt vow, like the 41-day Hanuman Chalisa.',
-      ctaHi: 'संकल्प लें', ctaEn: 'Begin',
+      descMr: '४१ दिवसांच्या हनुमान चालीसेसारखे तयार संकल्प घ्या.',
+      ctaHi: 'संकल्प लें', ctaEn: 'Begin', ctaMr: 'संकल्प घ्या',
       icon: <FeatureIcon name="sankalp" />,
       onPress: () => navigation.navigate('SadhanaPrograms'),
     },
@@ -267,16 +275,18 @@ export default function HomeScreen({ navigation }: Props) {
       titleHi: 'पितृ स्मरण', titleEn: 'Pitru Smaran',
       descHi: 'एक बार तिथि जोड़ें—हर वर्ष श्राद्ध की सही तारीख़ जानें।',
       descEn: 'Save a tithi once and know its shraddha date every year.',
-      ctaHi: 'स्मरण जोड़ें', ctaEn: 'Set up',
+      descMr: 'एकदा तिथी जोडा—दरवर्षी श्राद्धाची अचूक तारीख जाणून घ्या.',
+      ctaHi: 'स्मरण जोड़ें', ctaEn: 'Set up', ctaMr: 'स्मरण जोडा',
       icon: <FeatureIcon name="pitru-smaran" />,
       onPress: () => rootNav.navigate('MoreTab', moreTabTarget('PitruSmaranList')),
     },
     {
       key: 'jijnasa',
-      titleHi: 'जिज्ञासा · आज का विधान', titleEn: 'Ask Vedansh',
+      titleHi: 'जिज्ञासा · आज का विधान', titleEn: 'Ask Vedansh', titleMr: 'जिज्ञासा · आजचे विधान',
       descHi: 'आज की तिथि, व्रत, भोग, मुहूर्त—एक प्रश्न में उत्तर।',
       descEn: "Today's tithi, vrat, bhog, muhurat — answered in one line.",
-      ctaHi: 'पूछें', ctaEn: 'Ask',
+      descMr: 'आजची तिथी, व्रत, भोग, मुहूर्त—एका प्रश्नात उत्तर.',
+      ctaHi: 'पूछें', ctaEn: 'Ask', ctaMr: 'विचारा',
       icon: <FeatureIcon name="jijnasa" />,
       onPress: () => navigation.navigate('TodayVidhan'),
     },
@@ -285,7 +295,8 @@ export default function HomeScreen({ navigation }: Props) {
       titleHi: 'तीर्थ यात्रा', titleEn: 'Sacred Journeys',
       descHi: 'भारत के पवित्र मंदिरों और धामों की खोज करें।',
       descEn: 'Explore sacred temples and dhams across Bharat.',
-      ctaHi: 'खोजें', ctaEn: 'Explore',
+      descMr: 'भारतातील पवित्र मंदिरे आणि धामे शोधा.',
+      ctaHi: 'खोजें', ctaEn: 'Explore', ctaMr: 'शोधा',
       icon: <FeatureIcon name="theerth" />,
       onPress: () => navigation.navigate('TheerthMap', {}),
     },
@@ -296,7 +307,8 @@ export default function HomeScreen({ navigation }: Props) {
       titleHi: 'होम-स्क्रीन विजेट', titleEn: 'Home-Screen Widgets',
       descHi: 'आज का श्लोक, पंचांग और जप—होम स्क्रीन पर।',
       descEn: "Today's verse, Panchang, and japa on your home screen.",
-      ctaHi: 'देखें', ctaEn: 'View',
+      descMr: 'आजचा श्लोक, पंचांग आणि जप—होम स्क्रीनवर.',
+      ctaHi: 'देखें', ctaEn: 'View', ctaMr: 'पाहा',
       icon: <FeatureIcon name="home-widgets" />,
       onPress: () => {
         void emitEvent('widget_add_tap');
@@ -405,7 +417,7 @@ export default function HomeScreen({ navigation }: Props) {
                 collapsable={tile.key==='theerth'?false:undefined}
               >
                 <CategoryCard
-                  nameHi={tile.nameHi}
+                  nameHi={(lang === 'mr' && tile.nameMr) || tile.nameHi}
                   nameEn={tile.nameEn}
                   displayNameEn={tile.shortNameEn}
                   status={tile.status}

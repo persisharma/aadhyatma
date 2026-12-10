@@ -64,7 +64,8 @@ export default function RashifalLifeAreas({ reading, lang }: { reading: Detailed
                     <View style={{ gap: spacing.md }}>
                       <Text style={{ ...bodyStyle, color: colors.inkSoft }}>{meaningByLang(lang,
                         'भाव के विषय और ग्रह के पारम्परिक संबंध से संकेत चुने गए हैं। सहज और धैर्य के संकेत साथ हों तो संतुलित ध्यान सुझाया जाता है।',
-                        'Signals are grouped by house themes and traditional planetary associations. When support and patience cues occur together, the reading suggests balanced attention.')}</Text>
+                        'Signals are grouped by house themes and traditional planetary associations. When support and patience cues occur together, the reading suggests balanced attention.',
+                        { mr: 'भावाचे विषय आणि ग्रहांचा पारंपरिक संबंध यांवरून संकेत निवडले आहेत. सहजतेचे आणि संयमाचे संकेत एकत्र आले तर संतुलित लक्ष देण्याचे सुचवले जाते.' })}</Text>
                       {area.evidence.map((item) => <Text key={item.graha} style={bodyStyle}>{prose(item.description)}</Text>)}
                     </View>
                   )}

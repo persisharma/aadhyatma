@@ -227,7 +227,8 @@ export default function RashifalScreen({ navigation, route }: Props) {
               {meaningByLang(
                 lang,
                 'पारम्परिक गोचर-आधारित मार्गदर्शन—निश्चित भविष्यवाणी नहीं।',
-                'Traditional transit-based guidance—not a certain prediction.'
+                'Traditional transit-based guidance—not a certain prediction.',
+                { mr: 'पारंपरिक गोचर-आधारित मार्गदर्शन—निश्चित भविष्यवाणी नाही.' }
               )}
             </Text>
           </View>
@@ -238,8 +239,10 @@ export default function RashifalScreen({ navigation, route }: Props) {
               lang={lang}
               titleHi="चन्द्र राशि खोजी जा रही है"
               titleEn="Finding your Moon sign"
+              titleMr="चंद्र राशी शोधली जात आहे"
               bodyHi="आज का मार्गदर्शन दिखाने से पहले सुरक्षित कुंडली पढ़ी जा रही है।"
               bodyEn="Reading the saved Kundali before showing today’s guidance."
+              bodyMr="आजचे मार्गदर्शन दाखवण्यापूर्वी जतन केलेली कुंडली वाचली जात आहे."
             />
           ) : (
             <>
@@ -268,7 +271,8 @@ export default function RashifalScreen({ navigation, route }: Props) {
                     {meaningByLang(
                       lang,
                       'सुरक्षित चन्द्र राशि नहीं मिली। आज के लिए स्वयं चुनें।',
-                      'Your saved Moon sign couldn’t be loaded. Choose one manually for today.'
+                      'Your saved Moon sign couldn’t be loaded. Choose one manually for today.',
+                      { mr: 'जतन केलेली चंद्र राशी सापडली नाही. आजसाठी स्वतः निवडा.' }
                     )}
                   </Text>
                 </View>
@@ -342,17 +346,20 @@ export default function RashifalScreen({ navigation, route }: Props) {
                           ? meaningByLang(
                             lang,
                             `${activeName} की जन्म चन्द्र राशि प्रतिदिन अपने-आप चुनी जाती है।`,
-                            `${activeName}’s natal Moon sign is selected automatically each day.`
+                            `${activeName}’s natal Moon sign is selected automatically each day.`,
+                            { mr: `${activeName} यांची जन्म चंद्र राशी दररोज आपोआप निवडली जाते.` }
                           )
                           : meaningByLang(
                             lang,
                             'आपकी जन्म चन्द्र राशि प्रतिदिन अपने-आप चुनी जाती है।',
-                            'Your natal Moon sign is selected automatically each day.'
+                            'Your natal Moon sign is selected automatically each day.',
+                            { mr: 'तुमची जन्म चंद्र राशी दररोज आपोआप निवडली जाते.' }
                           )
                         : meaningByLang(
                           lang,
                           'आज के पाठ के लिए चुनी गई। स्वतः चयन के लिए एक बार कुंडली बनाएँ।',
-                          'Selected for today. Create a Kundali once for automatic daily selection.'
+                          'Selected for today. Create a Kundali once for automatic daily selection.',
+                          { mr: 'आजच्या वाचनासाठी निवडली आहे. आपोआप निवड होण्यासाठी एकदा कुंडली तयार करा.' }
                         )}
                     </Text>
                   </View>
@@ -399,7 +406,8 @@ export default function RashifalScreen({ navigation, route }: Props) {
                     {meaningByLang(
                       lang,
                       'पारम्परिक नाम · सरल अंग्रेज़ी अर्थ',
-                      'Traditional name · plain-English equivalent'
+                      'Traditional name · plain-English equivalent',
+                      { mr: 'पारंपरिक नाव · सोपा इंग्रजी अर्थ' }
                     )}
                   </Text>
                 </View>
@@ -470,9 +478,9 @@ export default function RashifalScreen({ navigation, route }: Props) {
               {guidance && (
                 <View style={{ flexDirection: 'row', gap: spacing.sm, marginBottom: spacing.md }}>
                   {([
-                    { value: -1, hi: 'बीता कल', en: 'Yesterday' },
-                    { value: 0, hi: 'आज', en: 'Today' },
-                    { value: 1, hi: 'आने वाला कल', en: 'Tomorrow' },
+                    { value: -1, hi: 'बीता कल', en: 'Yesterday', mr: 'काल' },
+                    { value: 0, hi: 'आज', en: 'Today', mr: 'आज' },
+                    { value: 1, hi: 'आने वाला कल', en: 'Tomorrow', mr: 'उद्या' },
                   ] as const).map((day) => (
                     <Pressable
                       key={day.value}
@@ -486,7 +494,7 @@ export default function RashifalScreen({ navigation, route }: Props) {
                         backgroundColor: offset === day.value ? colors.goldTint : colors.parchmentSoft }}
                     >
                       <Text style={{ ...pillTextStyle(lang, typography.sectionLabel), color: colors.saffronDeep, textAlign: 'center' }}>
-                        {contentByLang(lang, day.hi, day.en)}
+                        {contentByLang(lang, day.hi, day.en, day.mr)}
                       </Text>
                     </Pressable>
                   ))}
@@ -656,6 +664,7 @@ export default function RashifalScreen({ navigation, route }: Props) {
                     titleEn={source?.nameEn}
                     subtitleHi="चन्द्र-राशि मार्गदर्शन के साथ"
                     subtitleEn="Suggested alongside this Moon-sign guidance"
+                    subtitleMr="चंद्र-राशी मार्गदर्शनासोबत"
                     accessibilityLabel={`Open ${source?.nameEn ?? 'traditional'} practice`}
                     onPress={openPractice}
                   />
@@ -684,13 +693,15 @@ export default function RashifalScreen({ navigation, route }: Props) {
                       {meaningByLang(
                         lang,
                         'आज जिसे स्थान दें, जहाँ ठहरें और चिंतन प्रश्न देखने के लिए चन्द्र राशि चुनें।',
-                        'Choose a Moon sign to see today’s Favour, Pause, and Reflect guidance.'
+                        'Choose a Moon sign to see today’s Favour, Pause, and Reflect guidance.',
+                        { mr: 'आज ज्याला स्थान द्यावे, जेथे थांबावे आणि चिंतन प्रश्न पाहण्यासाठी चंद्र राशी निवडा.' }
                       )}
                       {'\n\n'}
                       {meaningByLang(
                         lang,
                         'एक बार कुंडली बनाने पर यह प्रतिदिन अपने-आप चुनी जाएगी।',
-                        'Create your Kundali once for automatic daily selection.'
+                        'Create your Kundali once for automatic daily selection.',
+                        { mr: 'एकदा कुंडली तयार केल्यावर ती दररोज आपोआप निवडली जाईल.' }
                       )}
                     </Text>
                   </View>
@@ -725,10 +736,13 @@ export default function RashifalScreen({ navigation, route }: Props) {
           lang={lang}
           titleHi={`${RASHI_NAMES_HI[rashiIndex]} राशिफल साझा करें`}
           titleEn={`Share ${RASHI_NAMES_EN[rashiIndex]} Rashifal`}
+          titleMr={`${RASHI_NAMES_HI[rashiIndex]} राशीभविष्य शेअर करा`}
           captionHi={`${RASHI_NAMES_HI[rashiIndex]} राशिफल`}
           captionEn={`${RASHI_NAMES_EN[rashiIndex]} Rashifal`}
+          captionMr={`${RASHI_NAMES_HI[rashiIndex]} राशीभविष्य`}
           privacyHi="केवल चन्द्र-राशि मार्गदर्शन साझा होगा। नाम या जन्म विवरण शामिल नहीं हैं।"
           privacyEn="Only Moon-sign guidance is shared. No name or birth details are included."
+          privacyMr="फक्त चंद्र-राशी मार्गदर्शन शेअर होईल. नाव किंवा जन्म तपशील यांचा समावेश नाही."
           onClose={() => setShareVisible(false)}
           renderCard={(width) => (
             <JyotishShareCard

@@ -147,8 +147,10 @@ export default function TodayRecommendationsRow({ horizontalGutter }: { horizont
                   titleEn: abujh.nameEn,
                   descHi: 'अबूझ मुहूर्त — कोई भी समय शुभ',
                   descEn: 'Auspicious all day — no shuddhi needed',
+                  descMr: 'अबूझ मुहूर्त — कोणतीही वेळ शुभ',
                   ctaHi: 'देखें',
                   ctaEn: 'View',
+                  ctaMr: 'पाहा',
                   icon: (
                     <StoryIcon name="muhurat" size={31} />
                   ),
@@ -177,8 +179,10 @@ export default function TodayRecommendationsRow({ horizontalGutter }: { horizont
                       titleEn: daanOccasion.titleEn,
                       descHi: 'आज का दान',
                       descEn: "Today's daan",
+                      descMr: 'आजचे दान',
                       ctaHi: 'खोलें',
                       ctaEn: 'Open',
+                      ctaMr: 'उघडा',
                       icon: (
                         <StoryIcon name="daan" size={31} />
                       ),
@@ -210,8 +214,10 @@ function spotlightForEntry(
     titleEn: entry.nameEn,
     descHi: isFestival ? `आज ${festivalHi} है` : 'आज के लिए अनुशंसित',
     descEn: isFestival ? `Today is ${festivalEn}` : 'Recommended for today',
+    descMr: isFestival ? `आज ${festivalHi} आहे` : 'आजसाठी सुचवलेले',
     ctaHi: 'पढ़ें',
     ctaEn: 'Read',
+    ctaMr: 'वाचा',
     icon: (
       entry.deities?.[0]
         ? <DeityIcon iconKey={deityIconKey(entry.deities[0])} size={32} />

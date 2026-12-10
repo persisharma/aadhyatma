@@ -10,7 +10,7 @@ import type {Pair} from '@/data/sanatan-parichay';
 import {Copy,LinkRow,TermHead,useSanatanText} from './Primitives';
 
 /** A quiet callout: a small ruled label over a soft card. `lead` is the question the body answers. */
-export function LearningNote({title,lead,body}: {title:Pair;lead?:Pair;body:Pair}){
+export function LearningNote({title,lead,body}: {title:readonly [...Pair,string?];lead?:Pair;body:Pair}){
  const t=useSanatanText(),{colors,radii,typography}=useTheme(),{lang}=useGitaLanguage();
  const latin=isLatinLang(lang);
  const rule={flex:1,height:1,backgroundColor:colors.gold,opacity:0.6};
@@ -26,11 +26,11 @@ export function LearningNote({title,lead,body}: {title:Pair;lead?:Pair;body:Pair
   </View>
  </View>;
 }
-export function LessonAnswer({id,question}:{id:string;question:Pair}){return <LearningNote title={['सरल उत्तर','The simple answer']} lead={question} body={experiences[id].answer}/>;}
-export function LessonTakeaway({id}:{id:string}){return <LearningNote title={['याद रखने की बात','One thing to remember']} body={experiences[id].takeaway}/>;}
+export function LessonAnswer({id,question}:{id:string;question:Pair}){return <LearningNote title={['सरल उत्तर','The simple answer','सोपे उत्तर']} lead={question} body={experiences[id].answer}/>;}
+export function LessonTakeaway({id}:{id:string}){return <LearningNote title={['याद रखने की बात','One thing to remember','लक्षात ठेवण्याची गोष्ट']} body={experiences[id].takeaway}/>;}
 export function LessonTerms({id}:{id:string}){
  const t=useSanatanText(),{colors}=useTheme();
- return <View testID={`sanatan-terms-${id}`} style={{gap:4,marginTop:16}}><ListingSectionHeader>{t(['शब्दों को समझें','Understand the terms'])}</ListingSectionHeader>
+ return <View testID={`sanatan-terms-${id}`} style={{gap:4,marginTop:16}}><ListingSectionHeader>{t(['शब्दों को समझें','Understand the terms','शब्द समजून घ्या'])}</ListingSectionHeader>
   {experiences[id].terms.map(term=><View key={term.name[1]} style={{paddingVertical:10,borderBottomWidth:1,borderBottomColor:colors.divider}}>
    <TermHead>{t(term.name)}</TermHead><Copy>{t(term.meaning)}</Copy>
   </View>)}
@@ -38,7 +38,7 @@ export function LessonTerms({id}:{id:string}){
 }
 export function LessonRelated({id,onOpen}:{id:string;onOpen:(link:RelatedLesson)=>void}){
  const t=useSanatanText();
- return <View style={{gap:10}}><ListingSectionHeader>{t(['आगे जानें','Continue exploring'])}</ListingSectionHeader>
+ return <View style={{gap:10}}><ListingSectionHeader>{t(['आगे जानें','Continue exploring','पुढे जाणून घ्या'])}</ListingSectionHeader>
   {experiences[id].related.map(link=><LinkRow key={link.label[1]} label={t(link.label)} onPress={()=>onOpen(link)}/>)}
  </View>;
 }

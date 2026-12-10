@@ -47,10 +47,12 @@ export default function PersonChips({
   canAdd = true,
   labelHi = 'किसके लिए',
   labelEn = 'Showing for',
+  labelMr,
   selectAccessibilityLabel,
   addAccessibilityLabel = 'Add another person',
   fullMessageHi,
   fullMessageEn,
+  fullMessageMr,
   onManage,
   manageAccessibilityLabel = 'Manage birth details',
 }: {
@@ -63,10 +65,12 @@ export default function PersonChips({
   canAdd?: boolean;
   labelHi?: string;
   labelEn?: string;
+  labelMr?: string;
   selectAccessibilityLabel: (label: string) => string;
   addAccessibilityLabel?: string;
   fullMessageHi?: string;
   fullMessageEn?: string;
+  fullMessageMr?: string;
   /**
    * Opens the active person's birth-details form, where they are edited or
    * removed. Omitted where the surface already carries its own Edit (Kundali).
@@ -88,7 +92,7 @@ export default function PersonChips({
             { color: colors.inkMuted },
           ]}
         >
-          {contentByLang(lang, labelHi, labelEn)}
+          {contentByLang(lang, labelHi, labelEn, labelMr ?? (labelHi === 'किसके लिए' ? 'कोणासाठी' : undefined))}
         </Text>
         {onManage ? (
           <Pressable
@@ -182,7 +186,7 @@ export default function PersonChips({
           maxFontSizeMultiplier={CHIP_FONT_CAP}
           style={[styles.full, { color: colors.inkMuted }]}
         >
-          {contentByLang(lang, fullMessageHi, fullMessageEn)}
+          {contentByLang(lang, fullMessageHi, fullMessageEn, fullMessageMr)}
         </Text>
       ) : null}
     </View>

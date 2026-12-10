@@ -43,9 +43,9 @@ export default function MuhuratCardBody({
   const titleFont = scriptTitleFont(lang, typography.cardHindi.fontFamily);
   const bodyFont = scriptBodyFont(lang, typography.meaning.fontFamily);
 
-  const GroupLabel = ({ hi, en }: { hi: string; en: string }) => (
+  const GroupLabel = ({ hi, en, mr }: { hi: string; en: string; mr?: string }) => (
     <Text style={[styles.grplab, { color: colors.saffronDeep, fontFamily: typography.cardLatin.fontFamily }]}>
-      {contentByLang(lang, hi, en)}
+      {contentByLang(lang, hi, en, mr)}
     </Text>
   );
   const KV = ({ k, v }: { k: string; v: string }) => (
@@ -81,7 +81,7 @@ export default function MuhuratCardBody({
               The face carries its own weight (see utils/langType.ts). */}
           {now && (
             <Text style={{ fontFamily: fontFamilies.latinSemiBold, fontSize: 10, color: colors.onPrimary, backgroundColor: colors.saffron, paddingHorizontal: 5, paddingVertical: 1, borderRadius: 5, overflow: 'hidden' }}>
-              अभी
+              {lang === 'mr' ? 'आता' : 'अभी'}
             </Text>
           )}
         </View>
@@ -149,7 +149,7 @@ export default function MuhuratCardBody({
         <KV k={contentByLang(lang, 'सूर्यास्त', 'Sunset')} v={formatClock(md.sunset)} />
         <Rule />
 
-        <GroupLabel hi="शुभ मुहूर्त · चौघड़िया" en="Auspicious · Choghadiya" />
+        <GroupLabel hi="शुभ मुहूर्त · चौघड़िया" en="Auspicious · Choghadiya" mr="शुभ मुहूर्त · चौघडिया" />
         {(variant === 'share' ? auspicious : md.dayChoghadiya).map((c, i) => (
           <Muh key={`d${i}`} name={chogName(c)} time={formatRange(c.start, c.end)} quality={c.quality} now={c.start.getTime() === nowStartMs} />
         ))}
@@ -157,7 +157,7 @@ export default function MuhuratCardBody({
         {variant === 'full' && (
           <>
             <Rule />
-            <GroupLabel hi="रात्रि चौघड़िया" en="Night Choghadiya" />
+            <GroupLabel hi="रात्रि चौघड़िया" en="Night Choghadiya" mr="रात्रीचे चौघडिया" />
             {md.nightChoghadiya.map((c, i) => (
               <Muh key={`n${i}`} name={chogName(c)} time={formatRange(c.start, c.end)} quality={c.quality} now={c.start.getTime() === nowStartMs} />
             ))}

@@ -86,12 +86,12 @@ export default function PrashnaScreen({ navigation, route }: Props) {
     if (target) rootNav.navigate('HomeTab', target);
   };
 
-  const eyebrow = (hi: string, en: string) => (
+  const eyebrow = (hi: string, en: string, mr?: string) => (
     <Text style={[pillTextStyle(lang, typography.sectionLabel), { color: colors.saffronDeep, fontSize: lang === 'en' ? 10 : 12, lineHeight: 20 }]}>
-      {contentByLang(lang, hi, en)}
+      {contentByLang(lang, hi, en, mr)}
     </Text>
   );
-  const bodyText = (hi: string, en: string, key?: string, muted = false) => (
+  const bodyText = (hi: string, en: string, key?: string, muted = false, mr?: string) => (
     <Text
       key={key}
       style={{
@@ -100,7 +100,7 @@ export default function PrashnaScreen({ navigation, route }: Props) {
         marginTop: 6,
       }}
     >
-      {meaningByLang(lang, hi, en)}
+      {meaningByLang(lang, hi, en, mr ? { mr } : undefined)}
     </Text>
   );
   const card = (children: React.ReactNode, active = false, key?: string, label?: string) => (
@@ -157,7 +157,7 @@ export default function PrashnaScreen({ navigation, route }: Props) {
           showsVerticalScrollIndicator={false}
         >
           {loadState === 'loading' && (
-            <JyotishStateCard kind="loading" lang={lang} titleHi="कुंडली पढ़ी जा रही है" titleEn="Reading your chart" bodyHi="सहेजी गई कुंडली से उत्तर बन रहा है।" bodyEn="Composing the answer from your saved chart." />
+            <JyotishStateCard kind="loading" lang={lang} titleHi="कुंडली पढ़ी जा रही है" titleEn="Reading your chart" titleMr="कुंडली वाचली जात आहे" bodyHi="सहेजी गई कुंडली से उत्तर बन रहा है।" bodyEn="Composing the answer from your saved chart." bodyMr="जतन केलेल्या कुंडलीवरून उत्तर तयार होत आहे." />
           )}
           {loadState === 'error' && (
             <JyotishStateCard
@@ -165,10 +165,13 @@ export default function PrashnaScreen({ navigation, route }: Props) {
               lang={lang}
               titleHi="जन्म विवरण पढ़े नहीं जा सके"
               titleEn="We couldn’t read your birth details"
+              titleMr="जन्म तपशील वाचता आले नाहीत"
               bodyHi="कुछ हटाया नहीं गया। प्रश्न के लिए कुंडली फिर बनाएँ।"
               bodyEn="Nothing was deleted. Rebuild your Kundali to ask it a question."
+              bodyMr="काहीही काढलेले नाही. प्रश्नासाठी कुंडली पुन्हा तयार करा."
               actionHi="जन्म विवरण फिर भरें"
               actionEn="Re-enter birth details"
+              actionMr="जन्म तपशील पुन्हा भरा"
               actionAccessibilityLabel="Re-enter birth details"
               onAction={() => rootNav.navigate('Kundali')}
             />
@@ -188,7 +191,8 @@ export default function PrashnaScreen({ navigation, route }: Props) {
                   {meaningByLang(
                     lang,
                     'प्रश्न आपकी जन्म कुंडली से उत्तर देता है। एक बार कुंडली बनाएँ — फिर विद्या, व्यापार, नौकरी जैसे नौ विषयों पर पूछें।',
-                    'Prashna answers from your birth chart. Create your Kundali once — then ask about study, business, work and six more purposes.'
+                    'Prashna answers from your birth chart. Create your Kundali once — then ask about study, business, work and six more purposes.',
+                    { mr: 'प्रश्न तुमच्या जन्म कुंडलीवरून उत्तर देतो. एकदा कुंडली तयार करा — मग विद्या, व्यापार, नोकरी अशा नऊ विषयांवर विचारा.' }
                   )}
                 </Text>
               </View>
@@ -213,9 +217,9 @@ export default function PrashnaScreen({ navigation, route }: Props) {
             <>
               {card(
                 <>
-                  {eyebrow('किसके लिए', 'For whom')}
+                  {eyebrow('किसके लिए', 'For whom', 'कोणासाठी')}
                   <Text style={[styles.title, headingType, { color: colors.ink }]}>{profile.name || contentByLang(lang, 'आपकी कुंडली', 'Your chart', 'तुमची कुंडली')}</Text>
-                  {bodyText(`आयु ${answer.ageLabelHi} · ${answer.asOfLabelHi}`, `Age ${answer.ageLabelEn} · ${answer.asOfLabelEn}`, undefined, true)}
+                  {bodyText(`आयु ${answer.ageLabelHi} · ${answer.asOfLabelHi}`, `Age ${answer.ageLabelEn} · ${answer.asOfLabelEn}`, undefined, true, `वय ${answer.ageLabelHi} · ${answer.asOfLabelHi}`)}
                 </>,
                 false,
                 'who',
@@ -258,7 +262,7 @@ export default function PrashnaScreen({ navigation, route }: Props) {
                         {contentByLang(lang, purpose.nameHi, purpose.nameEn)}
                       </Text>
                       {!open && <Text style={[styles.purposeSub, { color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily) }]}>
-                        {meaningByLang(lang, `${purpose.minAge} वर्ष के बाद`, `From age ${purpose.minAge}`)}
+                        {meaningByLang(lang, `${purpose.minAge} वर्ष के बाद`, `From age ${purpose.minAge}`, { mr: `${purpose.minAge} वर्षांनंतर` })}
                       </Text>}
                     </Pressable>
                   );
@@ -268,7 +272,7 @@ export default function PrashnaScreen({ navigation, route }: Props) {
               {answer.gated ? (
                 card(
                   <>
-                    {eyebrow('अभी नहीं', 'Not yet')}
+                    {eyebrow('अभी नहीं', 'Not yet', 'अजून नाही')}
                     {bodyText(answer.gateReasonHi ?? '', answer.gateReasonEn ?? '')}
                   </>,
                   false,
@@ -281,7 +285,7 @@ export default function PrashnaScreen({ navigation, route }: Props) {
                     <>
                       {questionsForPurpose(purposeId).length > 1 && (
                         <View style={styles.questionList} accessibilityLabel="Your question">
-                          {eyebrow('आपका प्रश्न', 'Your question')}
+                          {eyebrow('आपका प्रश्न', 'Your question', 'तुमचा प्रश्न')}
                           {questionsForPurpose(purposeId).map(question => (
                             <Pressable key={question.id} testID={`question-${question.id}`} accessibilityRole="button"
                               accessibilityState={{ selected: guidance.questionId === question.id }}
@@ -298,13 +302,13 @@ export default function PrashnaScreen({ navigation, route }: Props) {
                       )}
                       {phase ? <PrashnaPhaseContent key={`${chart.input.date.toISOString()}-${chart.input.latitude}-${chart.input.longitude}-${purposeId}-${questionId}`} phase={phase} lang={lang}>
                         <View style={styles.actions}>
-                          {MUHURAT_PURPOSES.includes(purposeId) && <ActionPill lang={lang} hi="मुहूर्त खोजें" en="Find a muhurat" a11y="Open Muhurat finder" onPress={() => rootNav.navigate('MuhuratFinder')} />}
-                          {purposeId === 'vivah' && <ActionPill lang={lang} hi="गुण मिलान" en="Guna Milan" a11y="Open Guna Milan" onPress={() => rootNav.navigate('GunaMilan')} />}
-                          <ActionPill lang={lang} hi="विस्तृत विवेचन और साझा करें" en="Full reading and share" a11y="Open full Kundali reading" onPress={() => rootNav.navigate('KundaliReport', { prashnaContext: { purposeId, questionId: phase.questionId } })} />
+                          {MUHURAT_PURPOSES.includes(purposeId) && <ActionPill lang={lang} hi="मुहूर्त खोजें" en="Find a muhurat" mr="मुहूर्त शोधा" a11y="Open Muhurat finder" onPress={() => rootNav.navigate('MuhuratFinder')} />}
+                          {purposeId === 'vivah' && <ActionPill lang={lang} hi="गुण मिलान" en="Guna Milan" mr="गुणमिलन" a11y="Open Guna Milan" onPress={() => rootNav.navigate('GunaMilan')} />}
+                          <ActionPill lang={lang} hi="विस्तृत विवेचन और साझा करें" en="Full reading and share" mr="सविस्तर विवेचन आणि शेअर करा" a11y="Open full Kundali reading" onPress={() => rootNav.navigate('KundaliReport', { prashnaContext: { purposeId, questionId: phase.questionId } })} />
                         </View>
                       </PrashnaPhaseContent> : <>
                       {card(<>
-                        {eyebrow('आपके प्रश्न का उत्तर', 'Your reading')}
+                        {eyebrow('आपके प्रश्न का उत्तर', 'Your reading', 'तुमच्या प्रश्नाचे उत्तर')}
                         <Text testID="prashna-saar" style={[styles.title, headingType, { color: colors.ink }]}>
                           {meaningByLang(lang, guidance.title.hi, guidance.title.en)}
                         </Text>
@@ -312,15 +316,15 @@ export default function PrashnaScreen({ navigation, route }: Props) {
                         {guidance.parentNote && bodyText(guidance.parentNote.hi, guidance.parentNote.en)}
                       </>, true, 'saar', 'Your reading')}
                       {card(<>
-                        {eyebrow('आपके लिए इसका अर्थ', 'What this means for you')}
+                        {eyebrow('आपके लिए इसका अर्थ', 'What this means for you', 'तुमच्यासाठी याचा अर्थ')}
                         {guidance.insights.map(insight => <View key={insight.id} testID={`insight-${insight.id}`} style={styles.insight}>
                           <Text style={[styles.title, headingType, { color: colors.ink }]}>{meaningByLang(lang, insight.title.hi, insight.title.en)}</Text>
                           {bodyText(insight.meaning.hi, insight.meaning.en)}
                         </View>)}
                       </>, false, 'meaning', 'What this means for you')}
                       {card(<>
-                        {eyebrow('आप क्या कर सकते हैं', 'A practical plan')}
-                        {bodyText('अपने अनुसार कदम चुनें और पूरा होने पर निशान लगाएँ। ये व्यावहारिक सुझाव हैं।', 'Choose what fits and tick it off when done. These are practical suggestions.', undefined, true)}
+                        {eyebrow('आप क्या कर सकते हैं', 'A practical plan', 'तुम्ही काय करू शकता')}
+                        {bodyText('अपने अनुसार कदम चुनें और पूरा होने पर निशान लगाएँ। ये व्यावहारिक सुझाव हैं।', 'Choose what fits and tick it off when done. These are practical suggestions.', undefined, true, 'तुम्हाला योग्य वाटतील त्या पायऱ्या निवडा आणि पूर्ण झाल्यावर खूण करा. या व्यावहारिक सूचना आहेत.')}
                         {guidance.actions.map(action => <Pressable key={action.id} testID={`action-${action.id}`} accessibilityRole="checkbox"
                           accessibilityLabel={meaningByLang(lang, action.text.hi, action.text.en)} accessibilityState={{ checked: completed.includes(action.id) }}
                           onPress={() => setCompleted(old => old.includes(action.id) ? old.filter(id => id !== action.id) : [...old, action.id])}
@@ -330,20 +334,20 @@ export default function PrashnaScreen({ navigation, route }: Props) {
                             {meaningByLang(lang, action.text.hi, action.text.en)}
                           </Text>
                         </Pressable>)}
-                        {eyebrow('ध्यान रखें', 'Keep in mind')}
+                        {eyebrow('ध्यान रखें', 'Keep in mind', 'लक्षात ठेवा')}
                         {bodyText(guidance.caution.hi, guidance.caution.en)}
                         <View style={styles.actions}>
-                          {MUHURAT_PURPOSES.includes(purposeId) && <ActionPill lang={lang} hi="मुहूर्त खोजें" en="Find a muhurat" a11y="Open Muhurat finder" onPress={() => rootNav.navigate('MuhuratFinder')} />}
-                          {purposeId === 'vivah' && <ActionPill lang={lang} hi="गुण मिलान" en="Guna Milan" a11y="Open Guna Milan" onPress={() => rootNav.navigate('GunaMilan')} />}
-                          <ActionPill lang={lang} hi="विस्तृत विवेचन और साझा करें" en="Full reading and share" a11y="Open full Kundali reading" onPress={() => rootNav.navigate('KundaliReport', { prashnaContext: { purposeId, questionId: guidance.questionId } })} />
+                          {MUHURAT_PURPOSES.includes(purposeId) && <ActionPill lang={lang} hi="मुहूर्त खोजें" en="Find a muhurat" mr="मुहूर्त शोधा" a11y="Open Muhurat finder" onPress={() => rootNav.navigate('MuhuratFinder')} />}
+                          {purposeId === 'vivah' && <ActionPill lang={lang} hi="गुण मिलान" en="Guna Milan" mr="गुणमिलन" a11y="Open Guna Milan" onPress={() => rootNav.navigate('GunaMilan')} />}
+                          <ActionPill lang={lang} hi="विस्तृत विवेचन और साझा करें" en="Full reading and share" mr="सविस्तर विवेचन आणि शेअर करा" a11y="Open full Kundali reading" onPress={() => rootNav.navigate('KundaliReport', { prashnaContext: { purposeId, questionId: guidance.questionId } })} />
                         </View>
                       </>, false, 'actions', 'Practical plan')}
                       {card(<>
-                        {eyebrow('समय का संकेत', 'Timing')}
+                        {eyebrow('समय का संकेत', 'Timing', 'वेळेचा संकेत')}
                         {bodyText(guidance.timing.text.hi, guidance.timing.text.en)}
                         {guidance.timing.windowIds.map(id => answer.windows.find(w => w.id === id)!).map(w => <View key={w.id} testID={`prashna-window-${w.id}`} style={[styles.window, { borderLeftColor: colors.gold }]}>
                           <Text style={[styles.windowDate, { color: colors.ink, fontFamily: lang === 'en' ? fontFamilies.interSemiBold : scriptBodyFont(lang, fontFamilies.devanagari) }]}>{contentByLang(lang, w.labelHi, w.labelEn)}{w.current ? contentByLang(lang, ' · अभी', ' · now', ' · आता') : ''}</Text>
-                          {bodyText(w.current ? 'इस विषय से जुड़ी चल रही अवधि; अनुकूलता की पुष्टि नहीं।' : 'इस विषय से जुड़ी आगामी अवधि; परिणाम की तारीख नहीं।', w.current ? 'A current period connected with this topic; favourability is not established.' : 'An upcoming period connected with this topic; not an outcome date.')}
+                          {bodyText(w.current ? 'इस विषय से जुड़ी चल रही अवधि; अनुकूलता की पुष्टि नहीं।' : 'इस विषय से जुड़ी आगामी अवधि; परिणाम की तारीख नहीं।', w.current ? 'A current period connected with this topic; favourability is not established.' : 'An upcoming period connected with this topic; not an outcome date.', undefined, false, w.current ? 'या विषयाशी संबंधित सध्या सुरू असलेला कालावधी; अनुकूलतेची खात्री नाही.' : 'या विषयाशी संबंधित आगामी कालावधी; ही परिणामाची तारीख नाही.')}
                         </View>)}
                       </>, false, 'timing', 'Timing')}
                       <Pressable testID="prashna-basis-toggle" accessibilityRole="button" accessibilityState={{ expanded: basisOpen }}
@@ -360,7 +364,7 @@ export default function PrashnaScreen({ navigation, route }: Props) {
                         {answer.supports.map(f => bodyText(f.textHi, f.textEn, f.id))}
                         {answer.resists.length > 0 && <View style={{ marginTop: 12 }}>{eyebrow('विरोधी संकेत', 'Opposing indications')}</View>}
                         {answer.resists.map(f => bodyText(f.textHi, f.textEn, f.id))}
-                        {answer.qualifies.length > 0 && <View style={{ marginTop: 12 }}>{eyebrow('अन्य संदर्भ', 'Other context')}</View>}
+                        {answer.qualifies.length > 0 && <View style={{ marginTop: 12 }}>{eyebrow('अन्य संदर्भ', 'Other context', 'इतर संदर्भ')}</View>}
                         {answer.qualifies.map(f => bodyText(f.textHi, f.textEn, f.id))}
                         {answer.windows.map(w => bodyText(`${w.labelHi} · ${w.textHi}`, `${w.labelEn} · ${w.textEn}`, w.id))}
                       </>, false, 'basis', 'Jyotish basis')}
@@ -441,7 +445,7 @@ function StrengthPill({ strength, lang }: { strength: PrashnaStrength; lang: Lan
   );
 }
 
-function ActionPill({ lang, hi, en, a11y, onPress }: { lang: Lang; hi: string; en: string; a11y: string; onPress: () => void }) {
+function ActionPill({ lang, hi, en, mr, a11y, onPress }: { lang: Lang; hi: string; en: string; mr?: string; a11y: string; onPress: () => void }) {
   const { colors, radii } = useTheme();
   return (
     <Pressable
@@ -454,7 +458,7 @@ function ActionPill({ lang, hi, en, a11y, onPress }: { lang: Lang; hi: string; e
         pressed && { opacity: 0.7 },
       ]}
     >
-      <Text style={[styles.practiceLinkText, { color: colors.saffronDeep, fontFamily: lang === 'en' ? fontFamilies.interSemiBold : scriptTitleFont(lang, fontFamilies.devanagariBold) }]}>{contentByLang(lang, hi, en)} ›</Text>
+      <Text style={[styles.practiceLinkText, { color: colors.saffronDeep, fontFamily: lang === 'en' ? fontFamilies.interSemiBold : scriptTitleFont(lang, fontFamilies.devanagariBold) }]}>{contentByLang(lang, hi, en, mr)} ›</Text>
     </Pressable>
   );
 }

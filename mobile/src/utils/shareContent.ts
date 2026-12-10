@@ -27,7 +27,7 @@ import type {
 } from '@/utils/shareVerse';
 
 const para = (hi: string, en: string): ShareableProseBlock => ({ kind: 'para', hi, en });
-const heading = (hi: string, en: string): ShareableProseBlock => ({ kind: 'heading', hi, en });
+const heading = (hi: string, en: string, mr?: string): ShareableProseBlock => ({ kind: 'heading', hi, en, mr });
 
 /** Split a single prose field on blank lines/newlines into paragraphs, pairing hi with en. */
 function paragraphs(hi: string, en: string): ShareableProseBlock[] {
@@ -106,6 +106,7 @@ export function vratKathaShareable(katha: KathaContentEntry, sectionIndex: numbe
       id: `section-${section.id}`,
       labelHi: 'यह प्रसंग',
       labelEn: 'This part',
+      labelMr: 'हा प्रसंग',
       headerHi: total > 1 ? `${katha.titleHi} · प्रसंग ${idx + 1}/${total}` : katha.titleHi,
       headerEn: total > 1 ? `${katha.titleEn} · Part ${idx + 1}/${total}` : katha.titleEn,
       titleHi: section.titleHi,
@@ -118,6 +119,7 @@ export function vratKathaShareable(katha: KathaContentEntry, sectionIndex: numbe
       id: 'whole',
       labelHi: 'पूरी कथा',
       labelEn: 'Whole katha',
+      labelMr: 'संपूर्ण कथा',
       headerHi: katha.titleHi,
       headerEn: katha.titleEn,
       titleHi: katha.titleHi,
@@ -155,13 +157,14 @@ export function daanKathaShareable(katha: DaanKathaEntry): ShareableProse {
         id: 'whole',
         labelHi: 'पूरी कथा',
         labelEn: 'Whole katha',
+        labelMr: 'संपूर्ण कथा',
         headerHi: 'कथा',
         headerEn: 'Katha',
         titleHi: katha.titleHi,
         titleEn: katha.titleEn,
         blocks: [
           ...katha.sections.flatMap((s) => pairParagraphs(s.paragraphsHi, s.paragraphsEn)),
-          heading('शिक्षा', 'The teaching'),
+          heading('शिक्षा', 'The teaching', 'शिकवण'),
           para(katha.teachingHi, katha.teachingEn),
           para(katha.canonHi, katha.canonEn || katha.canonHi),
         ],
@@ -199,6 +202,7 @@ export function theerthShareable(temple: TempleEntry): ShareableProse {
       id: 'full',
       labelHi: 'पूरा परिचय',
       labelEn: 'Full reading',
+      labelMr: 'संपूर्ण परिचय',
       ...header,
       titleHi: temple.nameHi,
       titleEn: temple.nameEn,
@@ -279,6 +283,7 @@ export function observanceShareable(params: {
         id: 'day',
         labelHi: 'यह पर्व',
         labelEn: 'This day',
+        labelMr: 'हे पर्व',
         headerHi: date ? date.hi : rule.nameHi,
         headerEn: date ? date.en : rule.nameEn,
         titleHi: rule.nameHi,
@@ -339,7 +344,7 @@ export function garudPuranShareable(chapter: GarudPuranChapter, page: GarudPuran
     sectionNameHi: 'गरुड़ पुराण — चयनित व्याख्या',
     sectionNameEn: 'Garud Puran — selected editorial reading',
     scopes: [{
-      id: page.id, labelHi: 'यह पृष्ठ', labelEn: 'This page',
+      id: page.id, labelHi: 'यह पृष्ठ', labelEn: 'This page', labelMr: 'हे पृष्ठ',
       headerHi: `${chapter.source.citeHi} · पृष्ठ ${page.number}`,
       headerEn: `${chapter.source.citeEn} · Page ${page.number}`,
       titleHi: page.titleHi, titleEn: page.titleEn,

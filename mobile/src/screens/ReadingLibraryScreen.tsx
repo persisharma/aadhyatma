@@ -43,6 +43,7 @@ type Props = NativeStackScreenProps<HomeStackParamList, 'ReadingLibrary'>;
 type Shelf = {
   hi: string;
   en: string;
+  mr?: string;
   icon: CategoryIconKey | React.ReactElement;
   open: () => void;
   category?: ContentCategory;
@@ -50,7 +51,7 @@ type Shelf = {
   status?: LibraryEntry['status'];
   hasNew?: boolean;
 };
-type Row = Pick<Shelf, 'hi' | 'en' | 'open'> & { book?: LibraryEntry };
+type Row = Pick<Shelf, 'hi' | 'en' | 'mr' | 'open'> & { book?: LibraryEntry };
 const granths = library.filter(entry => entry.category === 'granth' && !entry.hidden);
 const fold = (s: string) =>
   s
@@ -68,10 +69,11 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
   const { width, fontScale } = useWindowDimensions();
   const [query, setQuery] = useState('');
   const [detail, setDetail] = useState<'bhog' | 'giving'>();
-  const label = (hi: string, en: string) => contentByLang(lang, hi, en);
-  const shelf = (hi: string, en: string, icon: CategoryIconKey | React.ReactElement, open: () => void): Shelf => ({
+  const label = (hi: string, en: string, mr?: string) => contentByLang(lang, hi, en, mr);
+  const shelf = (hi: string, en: string, icon: CategoryIconKey | React.ReactElement, open: () => void, mr?: string): Shelf => ({
     hi,
     en,
+    mr,
     icon,
     open,
   });
@@ -88,42 +90,49 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
   const books = form('granth');
   const kathas = shelf('व्रत और पर्व कथाएँ', 'Vrat & festival kathas', 'vrat', () =>
     navigation.navigate('KathaLibrary'),
+    'व्रत आणि सणांच्या कथा',
   );
   const recite = (['chalisa', 'aarti', 'stotram', 'kavacham', 'ashtakam', 'suktam', 'japam'] as const).map(form);
   const learning = [
-    shelf('बच्चों की चित्र-कथाएँ', 'Stories for kids', 'sanskar', () => navigation.navigate('KidsStoryLibrary')),
+    shelf('बच्चों की चित्र-कथाएँ', 'Stories for kids', 'sanskar', () => navigation.navigate('KidsStoryLibrary'), 'मुलांच्या चित्रकथा'),
     shelf('रामायण कॉमिक', 'Ramayan comics', 'granth', () => navigation.navigate('RamayanComic')),
     shelf('सनातन परिचय', 'Sanatan Parichay', 'granth', () => navigation.navigate('SanatanParichay')),
     shelf('देवता परिचय', 'Deities', 'deity', () => navigation.navigate('DeityIndex')),
     shelf('तीर्थ और मंदिर', 'Temples & pilgrimages', <FeatureIcon name="theerth" size={56} />, () =>
       navigation.navigate('TheerthMap'),
+      'तीर्थ आणि मंदिरे',
     ),
   ];
   const rituals = [
     shelf('पूजा विधि', 'Guided pujas', <FeatureIcon name="puja-vidhi" size={56} />, () =>
       navigation.navigate('VidhiCatalog'),
+      'पूजा विधी',
     ),
-    shelf('भोग और नैवेद्य', 'Food offerings', 'vrat', () => setDetail('bhog')),
-    shelf('दान कथाएँ', 'Stories of giving', 'daan', () => setDetail('giving')),
+    shelf('भोग और नैवेद्य', 'Food offerings', 'vrat', () => setDetail('bhog'), 'भोग आणि नैवेद्य'),
+    shelf('दान कथाएँ', 'Stories of giving', 'daan', () => setDetail('giving'), 'दान कथा'),
     shelf('पितृ परिचय', 'Ancestor traditions', 'sanskar', () =>
       tabs.navigate('MoreTab', moreTabTarget('PitruParichayReader')),
     ),
     shelf('नवग्रह परिचय', 'Nine grahas', 'insight', () => navigation.navigate('GrahaReference')),
     shelf('व्रत और उपवास', 'Vrat guides', 'vrat', () =>
       tabs.navigate('VratTab', panchangTabTarget('ObservanceList', { category: 'vrat' })),
+      'व्रत आणि उपवास',
     ),
     shelf('वास्तु मार्गदर्शन', 'Vastu guidance', 'purpose', () =>
       tabs.navigate('MoreTab', moreTabTarget('VastuDisha')),
+      'वास्तू मार्गदर्शन',
     ),
     shelf('आज का विधान', 'Today’s guide', <FeatureIcon name="jijnasa" size={56} />, () =>
       navigation.navigate('TodayVidhan'),
+      'आजचे विधान',
     ),
     shelf('सुविचार', 'Devotional reflections', 'granth', () => navigation.navigate('Suvichar')),
   ];
   const tools = [
-    shelf('पुस्तकालय', 'Library', 'granth', () => navigation.push('ReadingLibrary')),
+    shelf('पुस्तकालय', 'Library', 'granth', () => navigation.push('ReadingLibrary'), 'ग्रंथालय'),
     shelf('जपमाला', 'Japmala', 'japam', () =>
       navigation.navigate('CategoryList', { categoryId: 'japam', practice: true }),
+      'जपमाळ',
     ),
     shelf('कुंडली', 'Kundali', 'insight', () =>
       tabs.navigate('PanchangTab', panchangTabTarget('PanchangHome', { initialTab: 'jyotish' })),
@@ -131,7 +140,7 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
     shelf('मुहूर्त', 'Muhurat', 'muhurat', () =>
       tabs.navigate('PanchangTab', panchangTabTarget('MuhuratFinder', undefined)),
     ),
-    shelf('उद्देश्य', 'By purpose', 'purpose', () => navigation.navigate('BrowseByPurpose')),
+    shelf('उद्देश्य', 'By purpose', 'purpose', () => navigation.navigate('BrowseByPurpose'), 'उद्देश'),
     shelf('नित्य साधना', 'Daily routine', <FeatureIcon name="routine" size={56} />, () =>
       navigation.navigate('RoutineToday'),
     ),
@@ -143,6 +152,7 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
     ),
     shelf('दैनिक भक्ति', 'Daily Bhakti', <FeatureIcon name="daily-bhakti" size={56} />, () =>
       tabs.navigate('DailyBhaktiTab'),
+      'दैनिक भक्ती',
     ),
     shelf('पितृ स्मरण', 'Family remembrance', <FeatureIcon name="pitru-smaran" size={56} />, () =>
       tabs.navigate('MoreTab', moreTabTarget('PitruSmaranList')),
@@ -218,7 +228,7 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
       })),
       ...bhog,
       ...giving,
-    ].filter((r) => fold([r.hi, r.en, label(r.hi, r.en)].join(' ')).includes(term));
+    ].filter((r: Row) => fold([r.hi, r.en, label(r.hi, r.en, r.mr)].join(' ')).includes(term));
   // Mixed search results keep the ListCard reading actions.
   const bookTitle = lang === 'en' ? typography.listingTitleLatin : typography.listingTitle;
   const bookRowMinHeight = Math.max(90, Math.ceil(bookTitle.lineHeight * fontScale * 2) + 46);
@@ -250,7 +260,7 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
     hi: string,
     en: string,
     items: Shelf[],
-    { covers = false, squareTiles = false }: { covers?: boolean; squareTiles?: boolean } = {},
+    { covers = false, squareTiles = false, mr }: { covers?: boolean; squareTiles?: boolean; mr?: string } = {},
   ) => {
     const columns = covers || fontScale > 1.2 ? 2 : 3;
     const w = Math.floor((width - 2 * spacing.lg - (columns - 1) * 10) / columns);
@@ -260,7 +270,7 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
           accessibilityRole="header"
           style={{ fontFamily: titleFontByLang(lang), fontSize: 16, color: colors.inkSoft }}
         >
-          {label(hi, en)}
+          {label(hi, en, mr)}
         </Text>
         <View style={[styles.grid, squareTiles && { rowGap: spacing.sm }]}>
           {items.map((item) => (
@@ -269,7 +279,7 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
                 testID={item.testID}
                 variant="launcher"
                 status={item.status ?? 'active'}
-                nameHi={item.hi}
+                nameHi={(lang === 'mr' && item.mr) || item.hi}
                 nameEn={item.en}
                 launcherLabelLines={squareTiles && fontScale > 1.2 ? 0 : 2}
                 reserveLauncherLabelSpace={squareTiles}
@@ -303,12 +313,12 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
   };
   const title =
     detail === 'bhog'
-      ? label('भोग और नैवेद्य', 'Food offerings')
+      ? label('भोग और नैवेद्य', 'Food offerings', 'भोग आणि नैवेद्य')
       : detail === 'giving'
-        ? label('दान कथाएँ', 'Stories of giving')
+        ? label('दान कथाएँ', 'Stories of giving', 'दान कथा')
         : features
-          ? label('सभी सुविधाएँ', 'All features')
-          : label('पुस्तकालय', 'Library');
+          ? label('सभी सुविधाएँ', 'All features', 'सर्व सुविधा')
+          : label('पुस्तकालय', 'Library', 'ग्रंथालय');
   const rows = detail ? (detail === 'bhog' ? bhog : giving) : term ? searchRows() : undefined;
   return (
     <View style={styles.root}>
@@ -325,7 +335,7 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
               testID="reading-library-search"
               value={query}
               onChangeText={setQuery}
-              placeholder={label('पाठ, कथा या संग्रह खोजें', 'Search readings and collections')}
+              placeholder={label('पाठ, कथा या संग्रह खोजें', 'Search readings and collections', 'पाठ, कथा किंवा संग्रह शोधा')}
               style={{ minHeight: 44 }}
             />
           )}
@@ -337,7 +347,7 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
                   meta={null}
                   key={r.en + i}
                   language={lang}
-                  title={label(r.hi, r.en)}
+                  title={label(r.hi, r.en, r.mr)}
                   onPress={r.open}
                 />
               ))}
@@ -345,7 +355,7 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
                 <ListingCard
                   thumbnail={<CategoryIcon iconKey="purpose" />}
                   meta={null}
-                  title={label('पूरे ऐप में खोजें', 'Search the whole app')}
+                  title={label('पूरे ऐप में खोजें', 'Search the whole app', 'संपूर्ण ॲपमध्ये शोधा')}
                   language={lang}
                   onPress={() => navigation.navigate('Search', { initialQuery: query.trim() })}
                 />
@@ -353,10 +363,10 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
             </View>
           ) : (
             <>
-              {features && group('सभी सुविधाएँ', 'All features', tools)}
-              {features ? group('ग्रन्थ और कथा', 'Books and kathas', [books, kathas], { covers: true }) : (
+              {features && group('सभी सुविधाएँ', 'All features', tools, { mr: 'सर्व सुविधा' })}
+              {features ? group('ग्रन्थ और कथा', 'Books and kathas', [books, kathas], { covers: true, mr: 'ग्रंथ आणि कथा' }) : (
                 <>
-                  {group('ग्रन्थ', 'Sacred Books', granths.map(granthTile), { squareTiles: true })}
+                  {group('ग्रन्थ', 'Sacred Books', granths.map(granthTile), { squareTiles: true, mr: 'ग्रंथ' })}
                   <View style={styles.group}>
                     <ListCard
                       testID="library-vrat-kathas"
@@ -364,14 +374,14 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
                       leading={<CardThumb><LibraryThumbnail source={vratKathaThumbnail} borderRadius={radii.md} /></CardThumb>}
                       onPress={kathas.open}
                     >
-                      <CardSingleTitle titleHi={kathas.hi} titleEn={kathas.en} />
+                      <CardSingleTitle titleHi={(lang === 'mr' && kathas.mr) || kathas.hi} titleEn={kathas.en} />
                     </ListCard>
                   </View>
                 </>
               )}
               {group('नित्य पाठ', 'Daily recitation', recite)}
-              {group('कथाएँ और परिचय', 'Stories and learning', learning)}
-              {group('विधि और परंपरा', 'Rituals and traditions', rituals)}
+              {group('कथाएँ और परिचय', 'Stories and learning', learning, { mr: 'कथा आणि परिचय' })}
+              {group('विधि और परंपरा', 'Rituals and traditions', rituals, { mr: 'विधी आणि परंपरा' })}
               {features && (
                 <>
                   <TodayRecommendationsRow />

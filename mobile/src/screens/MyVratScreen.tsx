@@ -138,7 +138,8 @@ export default function MyVratScreen({ navigation }: Props) {
               {meaningByLang(
                 lang,
                 'व्रत पर घंटी दबाकर स्मरण जोड़ें — वह यहाँ अगली तिथि के अनुसार दिखेगा।',
-                'Tap a vrat’s reminder bell to save it here, sorted by its next date.'
+                'Tap a vrat’s reminder bell to save it here, sorted by its next date.',
+                { mr: 'व्रतावरील घंटी दाबून स्मरणपत्र जोडा — ते येथे पुढील तारखेनुसार दिसेल.' }
               )}
             </Text>
             <Pressable

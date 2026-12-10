@@ -57,7 +57,7 @@ export default function BirthDetailsForm({
       <View style={styles.headingRow}>
         <View style={{ flex: 1 }}>
           <Text style={{ color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 20 }}>
-            {contentByLang(lang, roleHi, roleEn)}
+            {contentByLang(lang, roleHi, roleEn, role === 'child' ? 'शिशू' : undefined)}
           </Text>
           {lang !== 'en' ? (
             <Text style={[styles.role, { color: colors.inkMuted }]}>{roleEn.toUpperCase()}</Text>
@@ -131,7 +131,7 @@ export default function BirthDetailsForm({
       </View>
       {value.time === null ? (
         <Text style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 12, lineHeight: 18 }}>
-          {meaningByLang(lang, 'पूरे IST दिन की सभी सम्भावनाएँ जाँची जाएँगी; दोपहर का समय नहीं माना जाएगा।', 'Every possibility across the IST civil day will be checked; noon is never assumed.')}
+          {meaningByLang(lang, 'पूरे IST दिन की सभी सम्भावनाएँ जाँची जाएँगी; दोपहर का समय नहीं माना जाएगा।', 'Every possibility across the IST civil day will be checked; noon is never assumed.', { mr: 'संपूर्ण IST दिवसातील सर्व शक्यता तपासल्या जातील; दुपारची वेळ गृहीत धरली जाणार नाही.' })}
         </Text>
       ) : (
         <Pressable

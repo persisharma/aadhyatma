@@ -39,6 +39,6 @@ export function devotionalVerseShareable(v: ShareableVerse): ShareableProse {
   return { kind: 'prose', sourceId: v.sourceId, background: null,
     sectionNameHi: v.sectionNameHi, sectionNameEn: v.sectionNameEn,
     sheetTitle: { hi: 'भक्ति कार्ड साझा करें', en: 'Share this devotional card', gu: 'ભક્તિ કાર્ડ શેર કરો', kn: 'ಭಕ್ತಿ ಕಾರ್ಡ್ ಹಂಚಿಕೊಳ್ಳಿ', mr: 'भक्ती कार्ड शेअर करा', te: 'భక్తి కార్డ్ షేర్ చేయండి' },
-    scopes: [{ id: 'daily-bhakti', labelHi: 'श्लोक और अर्थ', labelEn: 'Verse and meaning', headerHi: v.verseLabelHi ?? '', headerEn: v.verseLabelEn ?? '', blocks: [], prepared }],
+    scopes: [{ id: 'daily-bhakti', labelHi: 'श्लोक और अर्थ', labelEn: 'Verse and meaning', labelMr: 'श्लोक आणि अर्थ', headerHi: v.verseLabelHi ?? '', headerEn: v.verseLabelEn ?? '', blocks: [], prepared }],
   };
 }

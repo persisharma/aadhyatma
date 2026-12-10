@@ -272,7 +272,8 @@ export default function ArcStrip({ city, revision, rule, calendarSystem, today: 
             {meaningByLang(
               lang,
               'परिवार और क्षेत्र के अनुसार भिन्न — जो आपके घर की परम्परा है, वही चुनें। ऐप केवल तिथि निकालता है, सुझाव नहीं देता।',
-              'Varies by family and region — choose what your household keeps. The app only computes the date; it never recommends one.'
+              'Varies by family and region — choose what your household keeps. The app only computes the date; it never recommends one.',
+              { mr: 'कुटुंब आणि प्रदेशानुसार वेगळे — तुमच्या घराची जी परंपरा आहे, तीच निवडा. ॲप फक्त तारीख काढते, सुचवत नाही.' }
             )}
           </Text>
           <View style={styles.durGrid}>
@@ -333,7 +334,8 @@ export default function ArcStrip({ city, revision, rule, calendarSystem, today: 
                   {meaningByLang(
                     lang,
                     'स्मरण: एक दिन पहले सायं 18:00 बजे और उस दिन प्रातः 07:00 बजे।',
-                    'Reminder: 18:00 the evening before and 07:00 on the day.'
+                    'Reminder: 18:00 the evening before and 07:00 on the day.',
+                    { mr: 'स्मरणपत्र: एक दिवस आधी संध्याकाळी 18:00 वाजता आणि त्या दिवशी सकाळी 07:00 वाजता.' }
                   )}
                 </Text>
               )}

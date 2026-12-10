@@ -15,11 +15,13 @@ type Props = {
 function GuidanceSection({
   labelHi,
   labelEn,
+  labelMr,
   rows,
   tone = 'normal',
 }: {
   labelHi: string;
   labelEn: string;
+  labelMr?: string;
   rows: readonly BhogGuidanceItem[];
   tone?: 'normal' | 'warning';
 }) {
@@ -43,7 +45,7 @@ function GuidanceSection({
           { color: accent },
         ]}
       >
-        {contentByLang(lang, labelHi, labelEn)}
+        {contentByLang(lang, labelHi, labelEn, labelMr)}
       </Text>
       <View style={styles.list}>
         {rows.map((row) => (
@@ -93,21 +95,24 @@ export default function BhogGuidancePanel({ entry, testID = 'bhog-guidance-panel
         {contentByLang(lang, entry.titleHi, entry.titleEn)}
       </Text>
 
-      <GuidanceSection labelHi="अर्पित करें" labelEn="Offer" rows={entry.offerings} />
+      <GuidanceSection labelHi="अर्पित करें" labelEn="Offer" labelMr="अर्पण करा" rows={entry.offerings} />
       <GuidanceSection
         labelHi="व्रत में ग्रहण करें"
         labelEn="During the fast"
+        labelMr="व्रतात ग्रहण करा"
         rows={entry.permittedDuringFast ?? []}
       />
       <GuidanceSection
         labelHi="व्रत में वर्जित"
         labelEn="Avoid during the fast"
+        labelMr="व्रतात वर्ज्य"
         rows={entry.abstainedDuringFast ?? []}
         tone="warning"
       />
       <GuidanceSection
         labelHi="न चढ़ाएँ"
         labelEn="Do not offer"
+        labelMr="अर्पण करू नका"
         rows={entry.doNotOffer ?? []}
         tone="warning"
       />

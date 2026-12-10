@@ -39,6 +39,8 @@ import { contentByLang, meaningByLang } from '@/utils/localize';
 import { isLatinLang, pillTextStyle, scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 
 type Props = NativeStackScreenProps<PanchangStackParamList, 'DashaGuide'>;
+/** Screen-authored copy: a GuideText plus its Marathi (engine copy has none and falls back). */
+type UiText = GuideText & { mr?: string };
 
 const LANDING_ART = {
   hero: require('@assets/jyotish-landing/hero.webp'),
@@ -95,8 +97,8 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
   };
 
   const s = useMemo(() => buildStyles(factor, isLatinLang(lang)), [factor, lang]);
-  const c = (text: GuideText) => contentByLang(lang, text.hi, text.en);
-  const m = (text: GuideText) => meaningByLang(lang, text.hi, text.en);
+  const c = (text: UiText) => contentByLang(lang, text.hi, text.en, text.mr);
+  const m = (text: UiText) => meaningByLang(lang, text.hi, text.en, text.mr ? { mr: text.mr } : undefined);
   const lines = (list: { hi: readonly string[]; en: readonly string[] }) =>
     lang === 'en' ? list.en : list.hi.map((line) => contentByLang(lang, line, line));
   const titleFont = scriptTitleFont(lang, typography.readerTitle.fontFamily);
@@ -148,7 +150,8 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
             {meaningByLang(
               lang,
               'यह मार्गदर्शिका चल रही या आने वाली महादशा के लिए, वयस्क की कुंडली पर खुलती है। चुने हुए व्यक्ति की कुंडली में यह अवधि अब उपलब्ध नहीं है।',
-              'This guide opens for a running or upcoming Mahadasha on an adult’s chart. It is not available for this period in the selected person’s chart.'
+              'This guide opens for a running or upcoming Mahadasha on an adult’s chart. It is not available for this period in the selected person’s chart.',
+              { mr: 'ही मार्गदर्शिका सध्या सुरू असलेल्या किंवा येणाऱ्या महादशेसाठी, प्रौढ व्यक्तीच्या कुंडलीवर उघडते. निवडलेल्या व्यक्तीच्या कुंडलीत हा कालावधी आता उपलब्ध नाही.' }
             )}
           </Text>
           <Pressable onPress={leave} accessibilityRole="button" style={({ pressed }) => [s.secondaryButton, { borderColor: colors.cardActiveBorder, marginTop: 12 }, pressed && s.pressed]}>
@@ -160,26 +163,26 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
   }
 
   const g: DashaGuide = guide;
-  const stepTitles: GuideText[] = [
-    { hi: 'यह अवधि क्या है', en: 'What this period is' },
-    { hi: `${GRAHA_NAMES_HI[g.lord]} का अर्थ`, en: `What ${GRAHA_NAMES_EN[g.lord]} stands for` },
-    { hi: 'आपकी कुंडली में', en: 'In your chart' },
-    g.status === 'current' ? { hi: 'क्या करें', en: 'What to do' } : { hi: 'इस अवधि में क्या करें', en: 'What to do in this period' },
-    { hi: 'यह उपाय क्यों', en: 'Why this practice' },
+  const stepTitles: UiText[] = [
+    { hi: 'यह अवधि क्या है', en: 'What this period is', mr: 'हा कालावधी काय आहे' },
+    { hi: `${GRAHA_NAMES_HI[g.lord]} का अर्थ`, en: `What ${GRAHA_NAMES_EN[g.lord]} stands for`, mr: `${GRAHA_NAMES_HI[g.lord]} ग्रहाचा अर्थ` },
+    { hi: 'आपकी कुंडली में', en: 'In your chart', mr: 'तुमच्या कुंडलीत' },
+    g.status === 'current' ? { hi: 'क्या करें', en: 'What to do', mr: 'काय करावे' } : { hi: 'इस अवधि में क्या करें', en: 'What to do in this period', mr: 'या कालावधीत काय करावे' },
+    { hi: 'यह उपाय क्यों', en: 'Why this practice', mr: 'हा उपाय का' },
   ];
-  const stepLedes: GuideText[] = [
-    { hi: 'महादशा क्या होती है, और यह कब से कब तक है।', en: 'What a Mahadasha is, and when this one runs.' },
+  const stepLedes: UiText[] = [
+    { hi: 'महादशा क्या होती है, और यह कब से कब तक है।', en: 'What a Mahadasha is, and when this one runs.', mr: 'महादशा म्हणजे काय, आणि ही कधीपासून कधीपर्यंत आहे.' },
     DASHA_GUIDE_COPY.standsLede,
-    { hi: 'यही ग्रह आपकी कुंडली में कहाँ है, और इसका क्या अर्थ है।', en: 'Where this graha sits in your own chart, and what that means.' },
-    { hi: 'चार सरल बातें — दिन, दान, सेवा और मंत्र।', en: 'Four simple things — the day, giving, helping and a chant.' },
-    { hi: 'हर बात के पीछे का कारण, प्रश्न-उत्तर में।', en: 'The reason behind each part, as questions and answers.' },
+    { hi: 'यही ग्रह आपकी कुंडली में कहाँ है, और इसका क्या अर्थ है।', en: 'Where this graha sits in your own chart, and what that means.', mr: 'हाच ग्रह तुमच्या कुंडलीत कुठे आहे, आणि त्याचा अर्थ काय.' },
+    { hi: 'चार सरल बातें — दिन, दान, सेवा और मंत्र।', en: 'Four simple things — the day, giving, helping and a chant.', mr: 'चार सोप्या गोष्टी — दिवस, दान, सेवा आणि मंत्र.' },
+    { hi: 'हर बात के पीछे का कारण, प्रश्न-उत्तर में।', en: 'The reason behind each part, as questions and answers.', mr: 'प्रत्येक गोष्टीमागचे कारण, प्रश्नोत्तरांच्या रूपात.' },
   ];
-  const stepSummaries: GuideText[] = [
+  const stepSummaries: UiText[] = [
     { hi: g.datesEn, en: g.datesEn },
     { hi: g.signifies.hi.join(' · '), en: g.signifies.en.join(' · ') },
     { hi: `${g.houseTile.value.hi} · ${g.signTile.value.hi}`, en: `${g.houseTile.value.en} · ${g.signTile.value.en}` },
     { hi: `${g.upay.vaarHi} · दान · सेवा · मंत्र`, en: `${g.upay.vaarEn} · daan · seva · mantra` },
-    { hi: 'पाँच प्रश्न, पाँच सीधे उत्तर', en: 'Five questions, five plain answers' },
+    { hi: 'पाँच प्रश्न, पाँच सीधे उत्तर', en: 'Five questions, five plain answers', mr: 'पाच प्रश्न, पाच सरळ उत्तरे' },
   ];
 
   const banner = (testID: string, source: number | ReturnType<typeof vidhiArtworkAsset>) => (
@@ -202,7 +205,7 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
       {children}
     </LinearGradient>
   );
-  const eyebrow = (text: GuideText, color = colors.saffronDeep) => (
+  const eyebrow = (text: UiText, color = colors.saffronDeep) => (
     <Text style={[label, s.eyebrow, { color, fontSize: labelSize }]}>{c(text)}</Text>
   );
   const bullet = (text: string, key: string, color: string = colors.inkSoft, size = 14) => (
@@ -211,7 +214,7 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
       <Text style={[s.bulletText, { color, fontFamily: bodyFont, fontSize: size * factor, lineHeight: Math.ceil(size * (isLatinLang(lang) ? 1.6 : 1.7) * factor) }]}>{text}</Text>
     </View>
   );
-  const darkTile = (tile: { label: GuideText; value: GuideText; sub: GuideText }, key: string, valueLatin = false) => (
+  const darkTile = (tile: { label: UiText; value: GuideText; sub: GuideText }, key: string, valueLatin = false) => (
     <View key={key} style={[s.darkTile, { backgroundColor: colors.saffronDeep, borderRadius: radii.md }, compact && s.fullWidth]}>
       <Text maxFontSizeMultiplier={1.25} style={[label, { color: colors.nightGold, fontSize: labelSize }]}>{c(tile.label)}</Text>
       <Text style={[s.darkTileValue, { color: colors.cardActiveFrom, fontFamily: valueLatin ? fontFamilies.interSemiBold : titleFont }]}>{c(tile.value)}</Text>
@@ -305,19 +308,19 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
     <View testID="dasha-guide-step-1" style={s.stack}>
       {banner('dasha-guide-banner-1', LANDING_ART.navagraha)}
       {warmCard(<>
-        {eyebrow({ hi: 'सरल शब्दों में', en: 'In simple words' })}
+        {eyebrow({ hi: 'सरल शब्दों में', en: 'In simple words', mr: 'सोप्या शब्दांत' })}
         <Text style={[s.lead, { color: colors.ink, fontFamily: bodyFont }]}>{m(DASHA_GUIDE_COPY.analogy)}</Text>
       </>)}
       {warmCard(<>
-        {eyebrow({ hi: 'नौ बारियाँ · कुल 120 वर्ष', en: 'Nine turns · 120 years in all' })}
+        {eyebrow({ hi: 'नौ बारियाँ · कुल 120 वर्ष', en: 'Nine turns · 120 years in all', mr: 'नऊ पाळ्या · एकूण 120 वर्षे' })}
         <View style={s.grid3}>
           {g.cycle.map((turn, index) => {
             const tone = turn.isThis
               ? { bg: colors.skyNightUpper, border: colors.nightGold, ink: colors.nightInk, sub: colors.nightInkSoft }
               : { bg: colors.catalogSurface, border: turn.isNow ? colors.gold : colors.panchangTileBorder, ink: colors.ink, sub: colors.inkMuted };
             const tag = turn.isThis
-              ? (turn.isNow ? { hi: 'अभी चल रही', en: 'Now' } : { hi: 'यह अवधि', en: 'This one' })
-              : turn.isNow ? { hi: 'अभी', en: 'Now' } : null;
+              ? (turn.isNow ? { hi: 'अभी चल रही', en: 'Now', mr: 'सध्या सुरू' } : { hi: 'यह अवधि', en: 'This one', mr: 'हा कालावधी' })
+              : turn.isNow ? { hi: 'अभी', en: 'Now', mr: 'आता' } : null;
             return (
               <View
                 key={turn.lord}
@@ -381,7 +384,7 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
         </View>
       </View>, 'dasha-guide-graha-panel')}
       {warmCard(<>
-        {eyebrow({ hi: 'सरल शब्दों में', en: 'In simple words' })}
+        {eyebrow({ hi: 'सरल शब्दों में', en: 'In simple words', mr: 'सोप्या शब्दांत' })}
         <Text style={[s.lead, { color: colors.ink, fontFamily: bodyFont }]}>{m(g.nature)}</Text>
       </>)}
       {warmCard(<>
@@ -425,10 +428,10 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
       </>)}
       <View style={[s.row2, compact && s.wrapColumn]}>
         {darkTile({ label: { hi: 'भाव', en: 'House' }, ...g.houseTile }, 'house')}
-        {darkTile({ label: { hi: 'राशि', en: 'Sign' }, ...g.signTile }, 'sign')}
+        {darkTile({ label: { hi: 'राशि', en: 'Sign', mr: 'राशी' }, ...g.signTile }, 'sign')}
       </View>
       {warmCard(<>
-        {eyebrow({ hi: 'आपके लिए इसका अर्थ', en: 'What this means for you' })}
+        {eyebrow({ hi: 'आपके लिए इसका अर्थ', en: 'What this means for you', mr: 'तुमच्यासाठी याचा अर्थ' })}
         {lines(g.reading).map((line, index) => bullet(line, `reading-${index}`, colors.ink))}
         <View style={[s.tendBox, { backgroundColor: colors.saffronDeep, borderRadius: radii.sm }]}>
           <Text style={[s.smallBody, { color: colors.cardActiveFrom, fontFamily: bodyFont }]}>
@@ -438,13 +441,13 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
         </View>
       </>, 'dasha-guide-reading')}
       {g.rules.en.length > 0 && warmCard(<>
-        {eyebrow({ hi: `${GRAHA_NAMES_HI[g.lord]} इन भावों का भी स्वामी है`, en: `${GRAHA_NAMES_EN[g.lord]} also looks after these houses` })}
+        {eyebrow({ hi: `${GRAHA_NAMES_HI[g.lord]} इन भावों का भी स्वामी है`, en: `${GRAHA_NAMES_EN[g.lord]} also looks after these houses`, mr: `${GRAHA_NAMES_HI[g.lord]} या भावांचाही स्वामी आहे` })}
         {lines(g.rules).map((line, index) => bullet(line, `rule-${index}`, colors.inkSoft, 13))}
       </>)}
     </View>
   );
 
-  const practiceHead = (icon: React.ReactNode, title: GuideText, help: GuideText, onNight = false) => (
+  const practiceHead = (icon: React.ReactNode, title: UiText, help: GuideText, onNight = false) => (
     <View style={s.rowCenter}>
       {icon}
       <View style={s.flex}>
@@ -453,8 +456,8 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
       </View>
     </View>
   );
-  const WEEK: GuideText[] = [
-    { hi: 'रवि', en: 'Sun' }, { hi: 'सोम', en: 'Mon' }, { hi: 'मंगल', en: 'Tue' }, { hi: 'बुध', en: 'Wed' },
+  const WEEK: UiText[] = [
+    { hi: 'रवि', en: 'Sun' }, { hi: 'सोम', en: 'Mon' }, { hi: 'मंगल', en: 'Tue', mr: 'मंगळ' }, { hi: 'बुध', en: 'Wed' },
     { hi: 'गुरु', en: 'Thu' }, { hi: 'शुक्र', en: 'Fri' }, { hi: 'शनि', en: 'Sat' },
   ];
   const step4 = (
@@ -480,7 +483,7 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
       {warmCard(<>
         {practiceHead(
           <Image source={storybookSources.daan} style={s.icon} resizeMode="contain" accessible={false} />,
-          { hi: 'दान · देना', en: 'Daan · giving' },
+          { hi: 'दान · देना', en: 'Daan · giving', mr: 'दान · देणे' },
           DASHA_GUIDE_COPY.daanHelp,
         )}
         <View style={s.chips}>
@@ -519,7 +522,7 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
           <View style={[s.iconRound, { borderColor: colors.gold }]}>
             <CachedArtwork source={vidhiArtworkAsset('prayer')} style={StyleSheet.absoluteFill} resizeMode="cover" />
           </View>,
-          { hi: 'सेवा · मदद करना', en: 'Seva · helping' },
+          { hi: 'सेवा · मदद करना', en: 'Seva · helping', mr: 'सेवा · मदत करणे' },
           DASHA_GUIDE_COPY.sevaHelp,
         )}
         <View style={{ marginTop: 8, gap: 6 }}>

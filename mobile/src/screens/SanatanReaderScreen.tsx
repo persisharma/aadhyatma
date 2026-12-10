@@ -41,8 +41,8 @@ export default function SanatanReaderScreen(props: Props) {
   if (!topic || (!learning.ready && props.route.params.initialPage === undefined)) {
     return <SafeAreaView style={{ flex: 1, backgroundColor: colors.parchment }}>
       <ReaderHeader title={t(['सनातन परिचय','Sanatan Parichay'])} onBack={() => props.navigation.goBack()} />
-      <View style={{ padding: 22 }}><Copy>{t(topic ? ['प्रगति लोड हो रही है…','Loading progress…'] : ['यह परिचय उपलब्ध नहीं है।','This introduction is unavailable.'])}</Copy>
-        {learning.error && <Action label={t(['फिर प्रयास करें','Try again'])} onPress={() => void learning.hydrate().catch(() => undefined)} />}</View>
+      <View style={{ padding: 22 }}><Copy>{t(topic ? ['प्रगति लोड हो रही है…','Loading progress…','प्रगती लोड होत आहे…'] : ['यह परिचय उपलब्ध नहीं है।','This introduction is unavailable.','हा परिचय उपलब्ध नाही.'])}</Copy>
+        {learning.error && <Action label={t(['फिर प्रयास करें','Try again','पुन्हा प्रयत्न करा'])} onPress={() => void learning.hydrate().catch(() => undefined)} />}</View>
     </SafeAreaView>;
   }
   const requested = props.route.params.initialPage ?? (learning.resume?.id === topic.id ? learning.resume.page : 0);
@@ -67,7 +67,7 @@ function Lesson({ navigation, topic, initialPage }: Props & { topic: SanatanTopi
   })), [topic]);
   const { readAloud, autoSlide } = useReaderPlayback({ sourceId: `sanatan-${topic.id}`, data,
     offset: 0, verseCount: data.length, currentIndex: page, listRef });
-  const failed = () => Alert.alert(t(['प्रगति सहेजी नहीं गई','Progress was not saved']), t(['फिर प्रयास करें।','Please try again.']));
+  const failed = () => Alert.alert(t(['प्रगति सहेजी नहीं गई','Progress was not saved','प्रगती जतन झाली नाही']), t(['फिर प्रयास करें।','Please try again.','कृपया पुन्हा प्रयत्न करा.']));
   // Opening a lesson records a resume position, never a completed page.
   useEffect(() => { void learning.resumeAt(topic.id, initialPage).catch(failed); }, [topic.id]);
   useEffect(() => { listRef.current?.scrollToOffset({ offset: width * pageRef.current, animated: false }); }, [width]);
@@ -96,7 +96,7 @@ function Lesson({ navigation, topic, initialPage }: Props & { topic: SanatanTopi
     openSanatanRelated(navigation,link);
   };
   const shareLesson = () => {
-    const scope = (whole: boolean) => ({ id: whole ? 'whole' : `page-${page}`, labelHi: whole ? 'पूरा परिचय' : 'यह पृष्ठ', labelEn: whole ? 'Whole introduction' : 'This page',
+    const scope = (whole: boolean) => ({ id: whole ? 'whole' : `page-${page}`, labelHi: whole ? 'पूरा परिचय' : 'यह पृष्ठ', labelEn: whole ? 'Whole introduction' : 'This page', labelMr: whole ? 'संपूर्ण परिचय' : 'हे पृष्ठ',
       headerHi: topic.title[0], headerEn: topic.title[1], titleHi: topic.question[0], titleEn: topic.question[1],
       blocks: (whole ? readingPages : [readingPages[page]]).map(body => ({ kind: 'para' as const, hi: body[0], en: body[1] })),
     });
@@ -130,12 +130,12 @@ function Lesson({ navigation, topic, initialPage }: Props & { topic: SanatanTopi
           <AutoSlideScrollView contentContainerStyle={{ paddingHorizontal: spacing.readingGutter, paddingTop: 4, paddingBottom: 28, gap: 16 }}>
             <ProseReadingCard heading={<>
               <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-                <PagePill>{t(index === 1 ? ['चित्र से समझें', 'Explore visually'] : topic.name)}</PagePill>
+                <PagePill>{t(index === 1 ? ['चित्र से समझें', 'Explore visually', 'चित्रातून समजून घ्या'] : topic.name)}</PagePill>
                 {/* The shared round buttons; -7 sets the 34pt circle, not the 48pt target, on the gutter. */}
                 <View style={{ flexDirection: 'row', flexShrink: 0, marginRight: -7 }}>
                   <BookmarkButton isBookmarked={saved} onToggle={() => void learning.toggleSaved(topic.id).catch(failed)}
-                    accessibilityLabel={t(saved ? ['सहेजा हुआ हटाएँ','Remove saved lesson'] : ['बाद के लिए सहेजें','Save for later'])} />
-                  <ShareButton busy={busy} accessibilityLabel={t(['साझा करें','Share'])} accessibilityHint="Opens share options for this page" onPress={shareLesson} />
+                    accessibilityLabel={t(saved ? ['सहेजा हुआ हटाएँ','Remove saved lesson','जतन केलेले काढा'] : ['बाद के लिए सहेजें','Save for later','नंतरसाठी जतन करा'])} />
+                  <ShareButton busy={busy} accessibilityLabel={t(['साझा करें','Share','शेअर करा'])} accessibilityHint="Opens share options for this page" onPress={shareLesson} />
                 </View>
               </View>
               <Copy heading>{t(titles[index])}</Copy>
@@ -154,8 +154,8 @@ function Lesson({ navigation, topic, initialPage }: Props & { topic: SanatanTopi
         </View>} />
       <PagerNavBar page={page} total={data.length} nextTestID="sanatan-next"
         onPrevious={() => go(page - 1)} onNext={() => page < data.length - 1 ? go(page + 1) : finish()}
-        previousLabel={t(['पिछला पृष्ठ','Previous page'])} nextLabel={t(['अगला पृष्ठ','Next page'])}
-        finishLabel={t(['परिचय पूरा हुआ','Finish introduction'])}
+        previousLabel={t(['पिछला पृष्ठ','Previous page','मागील पृष्ठ'])} nextLabel={t(['अगला पृष्ठ','Next page','पुढील पृष्ठ'])}
+        finishLabel={t(['परिचय पूरा हुआ','Finish introduction','परिचय पूर्ण झाला'])}
         pageLabel={`${t(['पृष्ठ','Page'])} ${page + 1} / ${data.length}`} />
     </SafeAreaView>
   </View>;
