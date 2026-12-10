@@ -1705,5 +1705,7 @@ Updated [[subsystems/readers]] and design §82/§96 with 92 pt full-height readi
 
 Updated [[subsystems/readers]] and design §18/§96: wide Granth tiles with `granth-tile-*` covers at the Home featured proportion, and the Home search bar frame on the Pustakalay search field.
 
+## [2026-12-10] ingest | Launcher tiles: Pustakalay Granth covers and Home featured readings now use the shared 72pt launcher height (`components/launcherTile.ts`, replaces `wideTile.ts`), level with the icon grids; Home follows its taller icon height at enlarged text. readers.md updated.
+
 ## [2026-12-10] ingest | Customs brought onto six-language main
 Merged main (Marathi + Telugu) into the customs branch: share-sheet title carries `mr`/`te`, `matchesPratha` also matches Telugu script, flows tap Back by all six labels, and the customs language × size test runs for six languages. The Sanatan native matrix and its collector still cover four languages, as on main.

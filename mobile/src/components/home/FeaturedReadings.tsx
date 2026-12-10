@@ -2,7 +2,6 @@ import React from 'react';
 import { Image, StyleSheet, View, Text } from 'react-native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import CategoryCard from '@/components/CategoryCard';
-import { wideTileHeight } from '@/components/wideTile';
 import { useNewContent } from '@/contexts/NewContentContext';
 import { useTilePress } from '@/contexts/TilePressContext';
 import { useGitaLanguage } from '@/data/gita/language';
@@ -61,10 +60,13 @@ export default function FeaturedReadings({
   navigation,
   width,
   largeText,
+  launcherHeight,
 }: {
   navigation: Nav;
   width: number;
   largeText: boolean;
+  /** Home's icon-tile height (`homeLayout`): 72pt at default text, taller at enlarged text. */
+  launcherHeight: number;
 }) {
   const { lang } = useGitaLanguage();
   const { colors, radii } = useTheme();
@@ -72,7 +74,7 @@ export default function FeaturedReadings({
   const press = useTilePress();
   const columns = largeText ? 2 : 3;
   const tileWidth = Math.floor((width - (columns - 1) * 10) / columns);
-  const height = Math.min(96, wideTileHeight(tileWidth));
+  const height = launcherHeight;
   return (
     <View style={styles.section}>
       <Text
