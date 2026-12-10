@@ -52,6 +52,21 @@ export const granthThumbnails: Readonly<Partial<Record<string, ImageSourcePropTy
   'rahim-bhakti-dohe': art.dohaManuscripts,
 };
 
+/** Wide covers for the Pustakalay Granth shelf, framed like Home's featured readings. */
+export const granthTileThumbnails: Readonly<Partial<Record<string, ImageSourcePropType>>> = {
+  'bhagavad-gita': require('./granth-tile-bhagavad-gita.webp'),
+  'srimad-bhagavatam': require('./granth-tile-srimad-bhagavatam.webp'),
+  'gita-saar': require('./granth-tile-gita-saar.webp'),
+  'katha-vachan': require('./granth-tile-katha-vachan.webp'),
+  'garud-puran': require('./granth-tile-garud-puran.webp'),
+  sundarkand: require('./granth-tile-sundarkand.webp'),
+  ramcharitmanas: require('./granth-tile-ramcharitmanas.webp'),
+  'durga-saptashati-core': require('./granth-tile-durga-saptashati-core.webp'),
+  'valmiki-ramayan': require('./granth-tile-valmiki-ramayan.webp'),
+  'kabir-bhakti-dohe': require('./granth-tile-kabir-bhakti-dohe.webp'),
+  'rahim-bhakti-dohe': require('./granth-tile-rahim-bhakti-dohe.webp'),
+};
+
 export const kathaChapterThumbnails: Readonly<Partial<Record<number, ImageSourcePropType>>> = {
   1: art.vishvarupa,
   2: art.valmiki,

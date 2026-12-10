@@ -1697,6 +1697,10 @@ The Sundarkand citation for story eight opens its quoted chaupai 33·5.
 
 Updated [[subsystems/readers]] and design §82/§96 with 92 pt full-height reading rows, separate navigation shortcuts, short listing titles and square or portrait thumbnail crops.
 
+## [2026-12-09] ingest | Pustakalay shelf matches Home's featured readings
+
+Updated [[subsystems/readers]] and design §18/§96: wide Granth tiles with `granth-tile-*` covers at the Home featured proportion, and the Home search bar frame on the Pustakalay search field.
+
 ## [2026-12-10] ingest | Kannada ೋ after a conjunct (iOS TextKit)
 
 Updated [[languages]] Gotchas, design §3 and RULEBOOK §11.20. Root cause of the box and displaced marks in Kannada titles is an iOS TextKit 1 glyph-placement defect on precomposed `U+0CCB` after a conjunct, not the font or the data. `toKannada` now emits the canonically equivalent `U+0CCA U+0CD5`; 88 hand-written occurrences were respelled and a Jest sweep gates new ones. A separate Gujarati `ર્જો` box (one derived line) and a clipped Kannada candrabindu on first lines remain open.
