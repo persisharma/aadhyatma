@@ -111,7 +111,7 @@ function ChapterReader({ chapter, initialIndex, navigation }: {
       <ReaderHeader title={contentByLang(lang, chapter.titleHi, chapter.titleEn)} onBack={() => navigation.goBack()}
         right={<ReaderPageCounter current={currentIndex + 1} total={chapter.verseCount} titles={chapter.stories.map(s => s.titleHi)} {...jump} />} />
       <ReadingProgressBar current={currentIndex + 1} total={chapter.verseCount} />
-      <ReaderControlRow leading={<AutoSlideButton control={autoSlide} floating={false} />}
+      <ReaderControlRow quickSettings leading={<AutoSlideButton control={autoSlide} floating={false} />}
         trailing={<ReadAloudButton control={readAloud} contentLanguage="hi" />}>
         <BookmarkButton isBookmarked={isBookmarked(bookmarkId)} onToggle={() => {
           if (isBookmarked(bookmarkId)) removeBookmark(bookmarkId);

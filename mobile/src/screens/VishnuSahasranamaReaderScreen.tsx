@@ -216,7 +216,7 @@ export default function VishnuSahasranamaReaderScreen({ navigation, route }: Pro
 
         {/* One measured row for every reader (design.md §56.2): the side controls
             drop to their own line whenever the centred group needs the room. */}
-        <ReaderControlRow leading={<StartJapaButton navigation={navigation} sourceId="vishnu-sahasranama" chapter={chapter.chapter} verseIndex={currentSlot} />}
+        <ReaderControlRow quickSettings leading={<StartJapaButton navigation={navigation} sourceId="vishnu-sahasranama" chapter={chapter.chapter} verseIndex={currentSlot} />}
           trailing={<ReadAloudButton control={readAloud} />}>
           <LanguageToggle compact={width < 360} />
           <AddToRoutineButton sourceId="vishnu-sahasranama" chapter={chapter.chapter} />

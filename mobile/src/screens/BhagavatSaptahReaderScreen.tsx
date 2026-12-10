@@ -76,7 +76,7 @@ function DayReader({ navigation, route, day }: Props & { day: number }) {
     <ReaderHeader title={text(`भागवत · दिन ${day}`, `Bhagavat · Day ${day}`)} onBack={() => navigation.goBack()}
       right={<ReaderPageCounter current={index + 1} total={total} titles={data.map(s => text(s.titleHi, s.titleEn))} {...jump} />} />
     <ReadingProgressBar current={index + 1} total={total} />
-    <ReaderControlRow leading={<AutoSlideButton control={autoSlide} floating={false} />}
+    <ReaderControlRow quickSettings leading={<AutoSlideButton control={autoSlide} floating={false} />}
       trailing={<ReadAloudButton control={readAloud} />}>
       <LanguageToggle compact />
       <BookmarkButton isBookmarked={isBookmarked(bookmarkId)} onToggle={() => {

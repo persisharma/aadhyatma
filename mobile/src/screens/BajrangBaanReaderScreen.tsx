@@ -132,7 +132,7 @@ export default function BajrangBaanReaderScreen({ navigation, route }: Props) {
 
         {/* One measured row for every reader (design.md §56.2): the side controls
             drop to their own line whenever the centred group needs the room. */}
-        <ReaderControlRow leading={<StartJapaButton navigation={navigation} sourceId="bajrang-baan" chapter={chapter.chapter} verseIndex={currentIndex} />}
+        <ReaderControlRow quickSettings leading={<StartJapaButton navigation={navigation} sourceId="bajrang-baan" chapter={chapter.chapter} verseIndex={currentIndex} />}
           trailing={<ReadAloudButton control={readAloud} />}>
           <LanguageToggle />
           <AddToRoutineButton sourceId="bajrang-baan" chapter={chapter.chapter} />

@@ -1700,3 +1700,7 @@ Updated [[subsystems/readers]] and design §82/§96 with 92 pt full-height readi
 ## [2026-12-10] ingest | W13 one reader control layout
 
 Updated [[subsystems/readers]], design §9/§35.1/§39/§45/§56.2/§85 and RULEBOOK §3: every reader with read-aloud uses the measured `ReaderControlRow` (leading slot now measured), nine more verse readers carry "आरंभ", the add-to-routine plus has a visible word, Bhagavat Katha Saptah shares through `saptahStoryShareable`, and `ShareButton` no longer announces an unimplemented long-press. Native 360 dp check pending.
+
+## [2026-12-10] ingest | W14 reader quick settings and copy text
+
+Design §39.8/§43/§56.5a: every reader's control row carries the "Aa" circle that lazily opens the existing Reading Size and Read Aloud sheets, and the share sheet gained Copy text with an in-place confirmation. [[share]] and [[subsystems/readers]] updated.

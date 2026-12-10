@@ -135,7 +135,7 @@ export default function BhajanReaderScreen({ navigation, route }: Props) {
 
         <ReadingProgressBar current={currentIndex + 1} total={verses.length} />
 
-        <ReaderControlRow leading={<AutoSlideButton control={autoSlide} floating={false} />}
+        <ReaderControlRow quickSettings leading={<AutoSlideButton control={autoSlide} floating={false} />}
           trailing={<ReadAloudButton control={readAloud} />}>
           <LanguageToggle />
           <AddToRoutineButton sourceId={sourceId} />

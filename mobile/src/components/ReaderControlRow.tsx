@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
+import ReaderQuickSettingsButton from './ReaderQuickSettingsButton';
 
 /** Keep a centred control group clear of both edge controls, including hit slop.
  * Start stacked until measured; reflow when locale, font size or width changes.
@@ -7,12 +8,14 @@ import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
  * so a longer label or a larger type scale moves the edge controls to their own
  * line instead of overlapping the centred group.
  */
-export default function ReaderControlRow({ children, trailing, leading }: {
+export default function ReaderControlRow({ children, trailing, leading, quickSettings = false }: {
   children: React.ReactNode;
   trailing: React.ReactNode;
   /** Pinned to the left edge (auto-slide / स्वतः), mirroring `trailing`, so the
    * centred group stays centred. The app-wide top-left auto-slide slot. */
   leading?: React.ReactNode;
+  /** Append the "Aa" reader-settings circle (text size, read-aloud voice) to the centred group. */
+  quickSettings?: boolean;
 }) {
   const [width, setWidth] = useState(0);
   const [group, setGroup] = useState(0);
@@ -31,6 +34,7 @@ export default function ReaderControlRow({ children, trailing, leading }: {
       style={[styles.leading, inline ? styles.leadingInline : styles.leadingStacked]}>{leading}</View>}
     <View testID="reader-control-group" onLayout={measure(setGroup)} style={styles.group}>
       {children}
+      {quickSettings && <ReaderQuickSettingsButton />}
     </View>
     <View testID="reader-control-trailing" onLayout={measure(setAction)}
       style={[styles.trailing, inline ? styles.inline : styles.stacked]}>

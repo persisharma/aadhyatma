@@ -6,7 +6,7 @@
 # controls dropping to their own line when the centred group needs the room.
 # This flow opens the Hanuman Chalisa, checks that all four controls are
 # present and tappable, then turns a page and uses the "आरंभ" return that the
-# flat verse readers gained.
+# flat verse readers gained, and opens the reader quick settings (W14).
 #
 # Selectors: the routine pill by testID (its label localizes); the reader's
 # other controls by their stable English a11y labels.
@@ -52,6 +52,25 @@ appId: com.prashantsharma.vedansh
 - tapOn: "Jump to beginning"
 - waitForAnimationToEnd
 - assertNotVisible: "Jump to beginning"
+
+# Quick settings (§56.5a): the "Aa" circle opens the menu, and Reading size opens
+# the same sheet More uses.
+- tapOn:
+    id: "reader-settings-button"
+- waitForAnimationToEnd
+- assertVisible:
+    id: "reader-settings-size"
+- assertVisible:
+    id: "reader-settings-voice"
+- tapOn:
+    id: "reader-settings-size"
+- extendedWaitUntil:
+    visible: "Large"
+    timeout: 5000
+- tapOn: "Large"
+- tapOn: "Standard"
+- back
+- waitForAnimationToEnd
 
 # The routine pill opens the add-to-routine sheet.
 - tapOn:

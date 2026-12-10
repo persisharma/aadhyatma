@@ -2071,6 +2071,8 @@ Category, deity, purpose, katha, observance and puja-vidhi listings, plus the ch
 
 **Send as text.** One plain message through RN `Share.share({ message })` — no capture, so it works when image capture fails, on low data, and for a recipient who wants to copy a line. Because nothing is captured, the provider waits the same 350 ms sheet-dismiss delay as §39.6 before presenting the OS sheet. Builders are pure (`shareText.ts`, guarded by `utils/__tests__/shareText.test.ts`):
 
+**Copy text (10 December 2026).** Below Send as text the sheet offers **टेक्स्ट कॉपी करें / Copy text** (`onCopyText`, `testID="share-copy-text"`): the provider puts the *same* message Send as text would send on the clipboard through `utils/clipboard.ts` (verse, selected prose pages, or a self-drawn card's `text`; absent for a card that only has an `onShareText` hand-off). Nothing is captured or sent and the sheet stays open; the row turns to a check with **कॉपी हो गया / Copied** · *Paste it anywhere* for 2 s and announces it to the screen reader. The confirmation clears on a card-language change, and its timer is released on unmount. Copying does not report a §54 share moment. Labels are authored in all six languages.
+
 - **Verse** (`buildVerseShareText`) — `<SECTION> · <VERSE LABEL>`, blank, every verse line (`verseLinesByLang`), blank, the optional theme title + complete meaning (`meaningByLang`, honouring `meaningGu/Kn`), blank, then `shareLinkLines(lang)` — the caption's *Read on Vedansh* link and the Instagram line (`shareLinks.ts`). Dispatch (`sharedAction`) reports the §54 `verse-shared` moment; a dismissal does not.
 - **Prose** (`buildProseShareText`) — the scope header, then the **selected** pages' title + blocks in page order, paragraphs separated by a blank line. A paragraph the paginator split across two selected pages is rejoined; one cut by an unselected page keeps the card's `…`. A `quote` is `Speaker: words`; the card-only `link` block is dropped (the footer carries the tappable link). Dispatch reports the §54 `prose-shared` moment (`verse-shared` for devotional pages); a dismissal does not.
 
@@ -2335,7 +2337,7 @@ The exact selected source is `docs/evaluations/storybook-icons-2026-10-06/select
 
 ## 43. Reading Size Setting
 
-**Purpose.** A two-preset reading-text size control (PRD-04, slice 2) — comfort sizing for verse and meaning text without letting UI chrome reflow or clip. `mobile/src/theme/fontScale.ts` + `mobile/src/contexts/FontScaleContext.tsx` + `mobile/src/components/ReadingSizePickerSheet.tsx`.
+**Purpose.** A two-preset reading-text size control (PRD-04, slice 2) — comfort sizing for verse and meaning text without letting UI chrome reflow or clip. Reachable from More and, since 10 December 2026, from every reader's "Aa" quick-settings circle (§56.5a). `mobile/src/theme/fontScale.ts` + `mobile/src/contexts/FontScaleContext.tsx` + `mobile/src/components/ReadingSizePickerSheet.tsx`.
 
 ### Presets
 
@@ -3420,6 +3422,10 @@ other languages keep reading. While a visible reader or the open voice sheet sho
 re-probes for its own language when the app returns to the foreground
 (`readAloud/useVoiceRecovery.ts`), so installing voice data and coming back just works. A retry
 requested while a probe is running is settled by that probe's result, never dropped.
+
+### 56.5a From the reader — quick settings (10 December 2026)
+
+`ReaderQuickSettingsButton` (`components/ReaderQuickSettingsButton.tsx`) is the "Aa" circle at the end of the centred group on every reader's control row (`<ReaderControlRow quickSettings>`): 34 pt, `parchmentSoft` on a `divider` hairline, `textSize` icon 18 in `iconInk`, hitSlop to 46 pt, localized label `पाठ सेटिंग / Reader settings` (`testID="reader-settings-button"`). It opens a two-row bottom sheet in the Reading Size sheet's chrome (22 pt top radius, grabber, `parchmentHighlight`): **पाठ का आकार / Reading size** and **पाठ सुनें — आवाज़ व गति / Read aloud — voice & speed**, each a 60 pt row with icon, title, one-line sub and chevron, then a 44 pt Close. Choosing a row dismisses the menu and, 350 ms later, opens the **same** `ReadingSizePickerSheet` (§43) or `ReadAloudSettingsSheet` (below) that More uses — one modal on screen at a time. Nothing is mounted until opened and the two sheets are `require`d on first use, so the pager pays nothing; the dismissal timer is released on unmount. The More rows are unchanged.
 
 ### 56.5 Settings
 

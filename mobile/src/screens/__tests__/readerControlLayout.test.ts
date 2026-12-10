@@ -26,7 +26,7 @@ test('the reader set is the one this table was written for', () => {
 
 test.each(readers.filter((f) => !OWN_LAYOUT.includes(f)))('%s lays its controls out through ReaderControlRow', (file) => {
   const text = source(file);
-  expect(text).toContain('<ReaderControlRow');
+  expect(text).toContain('<ReaderControlRow quickSettings');
   expect(text).toMatch(/trailing=\{<ReadAloudButton /);
   expect(text).not.toMatch(/readAloudSlot|autoSlideSlot|japaSlot|styles\.toolbar/);
 });

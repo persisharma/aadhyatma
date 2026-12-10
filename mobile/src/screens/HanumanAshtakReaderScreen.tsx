@@ -128,7 +128,7 @@ export default function HanumanAshtakReaderScreen({ navigation, route }: Props) 
 
         {/* One measured row for every reader (design.md §56.2): the side controls
             drop to their own line whenever the centred group needs the room. */}
-        <ReaderControlRow leading={<AutoSlideButton control={autoSlide} floating={false} />}
+        <ReaderControlRow quickSettings leading={<AutoSlideButton control={autoSlide} floating={false} />}
           trailing={<ReadAloudButton control={readAloud} />}>
           <LanguageToggle />
           <AddToRoutineButton sourceId="hanuman-ashtak" chapter={chapter.chapter} />
