@@ -1697,6 +1697,12 @@ The Sundarkand citation for story eight opens its quoted chaupai 33·5.
 
 Updated [[subsystems/readers]] and design §82/§96 with 92 pt full-height reading rows, separate navigation shortcuts, short listing titles and square or portrait thumbnail crops.
 
+## [2026-12-09] ingest | Pustakalay shelf matches Home's featured readings
+
+Updated [[subsystems/readers]] and design §18/§96: wide Granth tiles with `granth-tile-*` covers at the Home featured proportion, and the Home search bar frame on the Pustakalay search field.
+
+## [2026-12-10] ingest | Launcher tiles: Pustakalay Granth covers and Home featured readings now use the shared 72pt launcher height (`components/launcherTile.ts`, replaces `wideTile.ts`), level with the icon grids; Home follows its taller icon height at enlarged text. readers.md updated.
+
 ## [2026-12-10] ingest | Marathi UI strings are authored, not derived
 
 Updated [[languages]]: `contentByLang(lang, hi, en, mr?)`, `utils/dateNamesMr.ts`, the

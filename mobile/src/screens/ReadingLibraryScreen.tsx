@@ -5,12 +5,13 @@ import type { NavigationProp } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import CatalogBackground from '@/components/CatalogBackground';
 import ReaderHeader from '@/components/ReaderHeader';
-import TextField from '@/components/TextField';
+import SearchBarField from '@/components/SearchBarField';
 import FeatureIcon from '@/components/FeatureIcon';
 import CategoryCard from '@/components/CategoryCard';
 import CategoryIcon, { type CategoryIconKey } from '@/components/CategoryIcon';
-import { granthThumbnails, vratKathaThumbnail } from '@assets/library-thumbnails';
+import { granthTileThumbnails, vratKathaThumbnail } from '@assets/library-thumbnails';
 import LibraryThumbnail from '@/components/LibraryThumbnail';
+import { libraryTileHeight } from '@/components/launcherTile';
 import LibraryCard from '@/components/LibraryCard';
 import ListCard, { CardSingleTitle, CardThumb } from '@/components/ListCard';
 import ListingCard from '@/components/ListingCard';
@@ -243,7 +244,7 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
     />
   );
   const granthTile = (entry: LibraryEntry): Shelf => {
-    const artwork = granthThumbnails[entry.id];
+    const artwork = granthTileThumbnails[entry.id];
     return {
       hi: entry.nameHi,
       en: entry.nameEn,
@@ -260,19 +261,20 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
     hi: string,
     en: string,
     items: Shelf[],
-    { covers = false, squareTiles = false, mr }: { covers?: boolean; squareTiles?: boolean; mr?: string } = {},
+    { covers = false, wideTiles = false, mr }: { covers?: boolean; wideTiles?: boolean; mr?: string } = {},
   ) => {
     const columns = covers || fontScale > 1.2 ? 2 : 3;
     const w = Math.floor((width - 2 * spacing.lg - (columns - 1) * 10) / columns);
+    const tileHeight = libraryTileHeight(w, fontScale > 1.2);
     return (
-      <View style={[styles.group, squareTiles && { marginTop: spacing.md, gap: spacing.sm }]}>
+      <View style={[styles.group, wideTiles && { marginTop: spacing.md, gap: spacing.sm }]}>
         <Text
           accessibilityRole="header"
           style={{ fontFamily: titleFontByLang(lang), fontSize: 16, color: colors.inkSoft }}
         >
           {label(hi, en, mr)}
         </Text>
-        <View style={[styles.grid, squareTiles && { rowGap: spacing.sm }]}>
+        <View style={[styles.grid, wideTiles && { rowGap: spacing.sm }]}>
           {items.map((item) => (
             <View key={item.testID ?? item.en} style={{ width: w }}>
               <CategoryCard
@@ -281,9 +283,9 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
                 status={item.status ?? 'active'}
                 nameHi={(lang === 'mr' && item.mr) || item.hi}
                 nameEn={item.en}
-                launcherLabelLines={squareTiles && fontScale > 1.2 ? 0 : 2}
-                reserveLauncherLabelSpace={squareTiles}
-                launcherHeight={squareTiles ? w : undefined}
+                launcherLabelLines={wideTiles && fontScale > 1.2 ? 0 : 2}
+                reserveLauncherLabelSpace={wideTiles}
+                launcherHeight={tileHeight}
                 hasNew={item.hasNew ?? (!!item.category && hasNewInCategory(item.category))}
                 onPress={item.open}
                 icon={
@@ -296,7 +298,7 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
                       }
                       resizeMode="cover"
                       accessible={false}
-                      style={{ width: w - 2, height: 70, borderRadius: 16 }}
+                      style={{ width: w - 2, height: tileHeight - 2, borderRadius: 16 }}
                     />
                   ) : typeof item.icon === 'string' ? (
                     <CategoryIcon iconKey={item.icon} size={59} />
@@ -331,12 +333,11 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
           contentContainerStyle={{ paddingHorizontal: spacing.lg, paddingBottom: 40 }}
         >
           {!detail && (
-            <TextField
+            <SearchBarField
               testID="reading-library-search"
               value={query}
               onChangeText={setQuery}
               placeholder={label('पाठ, कथा या संग्रह खोजें', 'Search readings and collections', 'पाठ, कथा किंवा संग्रह शोधा')}
-              style={{ minHeight: 44 }}
             />
           )}
           {rows ? (
@@ -366,7 +367,7 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
               {features && group('सभी सुविधाएँ', 'All features', tools, { mr: 'सर्व सुविधा' })}
               {features ? group('ग्रन्थ और कथा', 'Books and kathas', [books, kathas], { covers: true, mr: 'ग्रंथ आणि कथा' }) : (
                 <>
-                  {group('ग्रन्थ', 'Sacred Books', granths.map(granthTile), { squareTiles: true, mr: 'ग्रंथ' })}
+                  {group('ग्रन्थ', 'Sacred Books', granths.map(granthTile), { wideTiles: true, mr: 'ग्रंथ' })}
                   <View style={styles.group}>
                     <ListCard
                       testID="library-vrat-kathas"
