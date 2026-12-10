@@ -1025,9 +1025,9 @@ When building new components, pull tokens from the theme — never hard-code a h
 8. Section heading "कथाएँ और परंपराएँ · Stories and traditions" + two illustrated `HomeBannerCard`s (Kids Stories, Sanatan Parichay). **One language per card (19 November 2026):** the second-language line was removed. The picture fills the card's left edge at full height (an 84 dp square, `HOME_BANNER_ART`, clipped to the card's left corners) and the card is only as tall as the picture, growing only when large text needs more room. The cards' own covers fill that slot by pinning to its four edges, never by percentage sizes. The Kids Stories card is one illustrated, deity-neutral card → the children’s story catalog (§76). It uses the active catalog gradient, border and shadow, a bundled open-book illustration, a title in the reading language only, a localized action, and Home’s first-tap controller.
 9. Section heading "और जानें · Explore more" + **Feature Spotlight carousel** (§32) — restored 19 November 2026 with ten cards, Temple Darshan among them, after the November Home redesign had briefly replaced it with two fixed tiles — a full-bleed horizontal row of `FeatureCard`s surfacing the app's cross-cutting sections (Daily Practice, Daily Verse, Sankalp, Pitru Smaran, Guided Pujas/पूजा विधि, Pilgrimage, Home-Screen Widgets — the Panchang card was retired when the Today strip took over that surface). Moved *below* the grid: the prime slot now belongs to today-relevant content; the carousel keeps its per-open shuffle one swipe down.
 10. Footer mantra (Section 7 — token `footerMantra`, 18 @ 55% opacity) at the end of the scroll
-11. **Search** is an inline, minimum-48dp row below the brand lockup, with the shared 24dp search glyph and a localized prompt. Opens the existing Search screen and retains `Search verses, sections, and mantras` as its accessible label. It scrolls with the content and never overlays category artwork.
+11. **Search** is an inline, minimum-48dp row below the brand lockup, with the shared 24dp search glyph and a localized prompt. Opens the existing Search screen and retains `Search verses, sections, and mantras` as its accessible label. It scrolls with the content and never overlays category artwork. Its frame and prompt type live in `components/searchBar.ts`, shared with the Pustakalay search field (§96).
 
-**Featured readings (प्रमुख पाठ).** Below the आज के लिए row, `components/home/FeaturedReadings.tsx` shows six illustrated launcher tiles (3 columns, 2 on large text): गीता सार, भगवद् गीता, सुंदरकाण्ड, वाल्मीकि रामायण, हनुमान चालीसा, आरती. **भगवद् गीता opens its chapter listing** (`GitaChapters`, the same target as `entryRoutes.ts`), not the chapter 1 reader (20 November 2026), so the reader picks a chapter and its per-chapter resume first; गीता सार opens its themes list and आरती its category list. Test: `components/__tests__/FeaturedReadings.test.tsx`.
+**Featured readings (प्रमुख पाठ).** Below the आज के लिए row, `components/home/FeaturedReadings.tsx` shows six illustrated launcher tiles (3 columns, 2 on large text; height `wideTileHeight` capped at 96pt, the proportion the Pustakalay Granth shelf reuses, §96): गीता सार, भगवद् गीता, सुंदरकाण्ड, वाल्मीकि रामायण, हनुमान चालीसा, आरती. **भगवद् गीता opens its chapter listing** (`GitaChapters`, the same target as `entryRoutes.ts`), not the chapter 1 reader (20 November 2026), so the reader picks a chapter and its per-chapter resume first; गीता सार opens its themes list and आरती its category list. Test: `components/__tests__/FeaturedReadings.test.tsx`.
 
 **Home Japmala banner.** The bundled Hanuman panorama spans the entire interior of the 18 dp rounded frame. The frame clips the art and carries its border. The foreground owns the control insets so the artwork reaches every edge at compact widths and when enlarged text makes the banner taller. **Two targets, no counting on Home (banner body 19 November 2026; resume chevron 8 December 2026).** The banner exists so the Japmala section can be found; the owner asked that it stop being a place to count. Counting never happens here. The banner has two touch targets. **The body** (`home-japa-choose`, label "जपमाला खोलें · <practice>") opens the Japmala section — the practice picker, `CategoryList` with `practice: true`, on the Mantras tab or on Hymns when the last practice was a stotram. **The round saffron chevron on the right** (`home-japa-resume`, label "अंतिम जप जारी रखें · <practice>") is its own button: it resumes the last visited jap — the `JapamCounter` for a mantra, or the stotram reader for a hymn — exactly what the banner previews. The chevron pushes the section list underneath first, so **Back from the resumed jap lands on the Japmala listing** (then Back again to Home), never jumping straight to Home. Its title is the section's name, जपमाला (21 pt on a 35 pt line); the last practice's name (14 pt on a 24 pt line) and its count stay below it as read-only status. Every Indic line keeps the 1.65× leading of RULEBOOK §3, so no matra or anusvara is cut off, and a test checks it. The earlier separate picker, tap-to-count and start controls are gone. (The 19 November cut made the whole banner a single door and the chevron a drawn cue; the 8 December change restored the chevron as a dedicated resume shortcut while keeping the body as the section door.)
 
@@ -5213,9 +5213,15 @@ The header, counter, chapter titles and buttons follow the interface language.
 ## 96. Pustakalay Granth listing
 
 Home's Pustakalay tile opens `ReadingLibrary`, with search followed by the Granth shelf.
+Search is `SearchBarField`: an in-place filter inside the Home search bar's frame (§18 item
+11), with the same minimum-48dp parchment row, 14 radius, 24dp search glyph and 14pt
+script-safe prompt. `components/searchBar.ts` holds those values for both screens. Tapping
+anywhere on the row focuses the input.
 The shelf renders the library's visible Granth entries in catalogue order using the existing
 CategoryCard launcher grid. It uses three columns at default text sizes and two when system
-text is enlarged. Each square tile is filled edge to edge with its cover. Tiles in the
+text is enlarged. Each tile is a wide illustrated tile in the proportion of Home's featured
+readings (`wideTileHeight`, 0.53 × tile width, without Home's 96pt cap) and is filled edge to
+edge with a wide cover exported at that proportion, so the painting shows whole. Tiles in the
 same row match the tallest caption, up to two lines at default text and flexible at
 enlarged text. The first nine occupy the initial three rows at standard
 text sizes, and the remaining books continue below. Granth search results
@@ -5226,7 +5232,9 @@ The Vrat and festival katha doorway follows the books in a §8 ListCard with a 5
 The All Features route continues to
 offer its category launchers.
 
-Granths have individual painted thumbnails. Katha Vachan chapters and Bhagavat Saptah
+Granths have individual painted thumbnails: a wide `granth-tile-*` cover for the shelf and
+the square cover for search rows. Valmiki Ramayan and Kabir have square source portraits
+only, so their wide covers frame the head and shoulders until wide paintings exist. Katha Vachan chapters and Bhagavat Saptah
 days use the §82 ListingCard with the 92 pt full-height artwork column. Their text is a
 sequence, a concise localized title, and a count. The Saptah introduction follows the
 selected reading language. The reader retains the full chapter title or

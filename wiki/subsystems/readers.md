@@ -419,7 +419,9 @@ the complete quotation. Coverage and the Katha Vachan inventory live in
 
 `ReadingLibraryScreen` renders visible Granths from `texts.ts` directly on the landing page
 and in its search results. The shelf reuses the `CategoryCard` launcher grid and the
-existing cover artwork, filling each square tile. Search uses the regular `LibraryCard` frame with one visible
+wide `granth-tile-*` covers, filling each wide tile in the proportion of Home's featured
+readings (`components/wideTile.ts`). The search field is `SearchBarField`, an in-place filter in
+the Home search bar frame (`components/searchBar.ts`). Search results use the regular `LibraryCard` frame with one visible
 title and a compact progress bar. `useLibraryEntryNavigation` shares the existing entry dispatch
 and saved-position sheet with `CategoryListScreen`. The stable source IDs keep routine,
 coverage and resume records attached to the same texts.

@@ -1701,5 +1701,9 @@ The Sundarkand citation for story eight opens its quoted chaupai 33·5.
 
 Updated [[subsystems/readers]] and design §82/§96 with 92 pt full-height reading rows, separate navigation shortcuts, short listing titles and square or portrait thumbnail crops.
 
+## [2026-12-09] ingest | Pustakalay shelf matches Home's featured readings
+
+Updated [[subsystems/readers]] and design §18/§96: wide Granth tiles with `granth-tile-*` covers at the Home featured proportion, and the Home search bar frame on the Pustakalay search field.
+
 ## [2026-12-10] ingest | Customs brought onto six-language main
 Merged main (Marathi + Telugu) into the customs branch: share-sheet title carries `mr`/`te`, `matchesPratha` also matches Telugu script, flows tap Back by all six labels, and the customs language × size test runs for six languages. The Sanatan native matrix and its collector still cover four languages, as on main.
