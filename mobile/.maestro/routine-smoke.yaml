@@ -34,7 +34,8 @@
 #     "Set your daily practice" (RoutineBanner.tsx) → opens RoutineCreate.
 #   - The English-name TextInput has no testID; we focus it via its placeholder
 #     "Morning Sadhana" (CreateRoutineScreen Field) then inputText. Only one
-#     name field is required (nameReady = nameHi || nameEn).
+#     name is optional since W16 (a blank name takes the suggestion); this flow
+#     still types one so later steps can match it.
 #   - Each RoutineAddItems row's add toggle is a labelled button
 #     ("Add <NameEn>" / "Remove <NameEn>"); we add Hanuman Chalisa by name so the
 #     item that lands in the routine is deterministic.
@@ -133,17 +134,12 @@ appId: com.prashantsharma.vedansh
     timeout: 60000
 - tapOn: "Add Hanuman Chalisa"
 - waitForAnimationToEnd
-# "Done" sits below the full library list (~30 rows; iOS virtualizes the
-# accessibility tree). centerElement keeps its tap-point mid-screen — at the
-# bottom edge the tap would otherwise land on the tab bar below it.
-- scrollUntilVisible:
-    element:
-      text: "Done"
-    direction: DOWN
-    centerElement: true
-    waitToSettleTimeoutMs: 600
-    timeout: 60000
-- tapOn: "Done"
+# "Done" is pinned below the list with the item count (design.md §45, W16), so
+# it needs no scrolling; its visible text carries the count, hence the testID.
+- assertVisible:
+    id: "routine-add-done"
+- tapOn:
+    id: "routine-add-done"
 - waitForAnimationToEnd:
     timeout: 15000
 
@@ -183,6 +179,15 @@ appId: com.prashantsharma.vedansh
 # ── Step 9: Open the routine's detail and delete it (also resets for re-runs) ──
 - tapOn: "E2E Smoke Routine.*"
 - waitForAnimationToEnd
+# Rename (design.md §45, W16): the detail screen's "Rename" link opens the name
+# field; Cancel leaves the routine as it was.
+- tapOn:
+    id: "routine-rename"
+- assertVisible:
+    id: "routine-rename-input"
+- hideKeyboard
+- tapOn:
+    id: "routine-rename-cancel"
 - scrollUntilVisible:
     element:
       text: "Delete this routine"

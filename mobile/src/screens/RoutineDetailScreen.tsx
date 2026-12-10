@@ -1,5 +1,5 @@
 import RoutineStorageBoundary from '@/components/RoutineStorageBoundary';
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { useIsFocused } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -10,7 +10,8 @@ import { pillTextStyle, scriptBodyFont, scriptTitleFont } from '@/utils/langType
 import { useRoutines } from '@/contexts/RoutineContext';
 import { useNotificationPreferences } from '@/contexts/NotificationPreferencesContext';
 import { resolveRoutineItem } from '@/data/routine/units';
-import { WEEKDAY_LABELS, deityLabelForWeekday } from '@/data/routine/vaar';
+import { WEEKDAY_LABELS, deityLabelForWeekday, weekdayShort } from '@/data/routine/vaar';
+import TextField from '@/components/TextField';
 import { navigateToRoutineItem } from '@/navigation/entryRoutes';
 import { RoutineShell, RoutineButton } from '@/components/RoutineShell';
 import TimeStepper from '@/components/TimeStepper';
@@ -26,7 +27,9 @@ type Props = NativeStackScreenProps<HomeStackParamList, 'RoutineDetail'>;
 export default function RoutineDetailScreen({ navigation, route }: Props) {
   const { colors, typography, spacing, radii } = useTheme();
   const { lang } = useGitaLanguage();
-  const { listStatus, routines, removeItem, deleteRoutine, setReminder } = useRoutines();
+  const { listStatus, routines, removeItem, deleteRoutine, setReminder, renameRoutine, moveItem } = useRoutines();
+  // Rename (W16): null = closed; a string = the draft being edited.
+  const [nameDraft, setNameDraft] = useState<string | null>(null);
   const { permissionStatus, canAskAgain, requestPermission } = useNotificationPreferences();
 
   const routine = routines.find((r) => r.id === route.params.routineId);
@@ -80,6 +83,18 @@ export default function RoutineDetailScreen({ navigation, route }: Props) {
     }
   };
 
+  // The name on screen is the one for the reading language; a rename edits that side,
+  // and carries the other side along while the two were still the same name.
+  const shownName = contentByLang(lang, routine.nameHi || routine.nameEn, routine.nameEn || routine.nameHi);
+  const saveName = () => {
+    const next = (nameDraft ?? '').trim();
+    if (!next) return;
+    const mirrored = !routine.nameHi || !routine.nameEn || routine.nameHi === routine.nameEn;
+    if (lang === 'en') renameRoutine(routine.id, mirrored ? next : routine.nameHi, next);
+    else renameRoutine(routine.id, next, mirrored ? next : routine.nameEn);
+    setNameDraft(null);
+  };
+
   const reminderCaption = !isWeekday
     ? contentByLang(lang, 'प्रतिदिन इसी समय', 'Every day at this time')
     : dayUnion.length === 0
@@ -131,8 +146,8 @@ export default function RoutineDetailScreen({ navigation, route }: Props) {
                     alignItems: 'center',
                   }}
                 >
-                  <Text style={{ fontFamily: typography.cardLatin.fontFamily, fontSize: 10, color: colors.inkMuted }}>
-                    {w.short}
+                  <Text numberOfLines={1} style={{ fontFamily: scriptTitleFont(lang, typography.cardLatin.fontFamily), fontSize: 10, color: colors.inkMuted }}>
+                    {weekdayShort(i, lang)}
                   </Text>
                   <Text
                     numberOfLines={2}
@@ -142,6 +157,52 @@ export default function RoutineDetailScreen({ navigation, route }: Props) {
                   </Text>
                 </View>
               ))}
+            </View>
+          </View>
+        )}
+
+        {nameDraft === null ? (
+          <Pressable
+            onPress={() => setNameDraft(shownName)}
+            accessibilityRole="button"
+            testID="routine-rename"
+            accessibilityLabel={pick(lang, { hi: 'साधना का नाम बदलें', en: 'Rename this routine', gu: 'સાધનાનું નામ બદલો', kn: 'ಸಾಧನೆಯ ಹೆಸರು ಬದಲಿಸಿ', mr: 'साधनेचे नाव बदला', te: 'సాధన పేరు మార్చండి' })}
+            style={({ pressed }) => [styles.renameLink, pressed && { opacity: 0.6 }]}
+          >
+            <Text style={{ fontFamily: scriptTitleFont(lang, typography.cardHindi.fontFamily), fontSize: 14, color: colors.saffronDeep }}>
+              {`✎  ${pick(lang, { hi: 'नाम बदलें', en: 'Rename', gu: 'નામ બદલો', kn: 'ಹೆಸರು ಬದಲಿಸಿ', mr: 'नाव बदला', te: 'పేరు మార్చండి' })}`}
+            </Text>
+          </Pressable>
+        ) : (
+          <View style={{ marginBottom: spacing.md }}>
+            <TextField
+              value={nameDraft}
+              onChangeText={setNameDraft}
+              autoFocus
+              maxLength={60}
+              returnKeyType="done"
+              onSubmitEditing={saveName}
+              testID="routine-rename-input"
+              accessibilityLabel={pick(lang, { hi: 'साधना का नाम', en: 'Routine name', gu: 'સાધનાનું નામ', kn: 'ಸಾಧನೆಯ ಹೆಸರು', mr: 'साधनेचे नाव', te: 'సాధన పేరు' })}
+            />
+            <View style={styles.renameActions}>
+              <Pressable onPress={() => setNameDraft(null)} accessibilityRole="button" testID="routine-rename-cancel" style={styles.renameBtn}>
+                <Text style={{ fontFamily: scriptTitleFont(lang, typography.cardHindi.fontFamily), fontSize: 14, color: colors.inkMuted }}>
+                  {pick(lang, { hi: 'रहने दें', en: 'Cancel', gu: 'રહેવા દો', kn: 'ರದ್ದುಮಾಡಿ', mr: 'राहू द्या', te: 'రద్దు చేయండి' })}
+                </Text>
+              </Pressable>
+              <Pressable
+                onPress={saveName}
+                disabled={!nameDraft.trim()}
+                accessibilityRole="button"
+                accessibilityState={{ disabled: !nameDraft.trim() }}
+                testID="routine-rename-save"
+                style={[styles.renameBtn, { borderWidth: 1, borderColor: colors.cardActiveBorder, borderRadius: radii.pill, opacity: nameDraft.trim() ? 1 : 0.4 }]}
+              >
+                <Text style={{ fontFamily: scriptTitleFont(lang, typography.cardHindi.fontFamily), fontSize: 14, color: colors.saffronDeep }}>
+                  {pick(lang, { hi: 'नाम सहेजें', en: 'Save name', gu: 'નામ સાચવો', kn: 'ಹೆಸರು ಉಳಿಸಿ', mr: 'नाव जतन करा', te: 'పేరు సేవ్ చేయండి' })}
+                </Text>
+              </Pressable>
             </View>
           </View>
         )}
@@ -219,13 +280,37 @@ export default function RoutineDetailScreen({ navigation, route }: Props) {
           </Text>
         )}
 
-        {routine.items.map((item) => {
+        {routine.items.map((item, index) => {
           const d = resolveRoutineItem(item);
           const days = isWeekday
-            ? (item.weekdays ?? []).map((wd) => WEEKDAY_LABELS[wd]?.short).join(' ')
+            ? (item.weekdays ?? []).map((wd) => weekdayShort(wd, lang)).join(' ')
             : '';
           return (
             <View key={item.id} style={[styles.row, { borderBottomColor: colors.divider }]}>
+              {routine.items.length > 1 ? (
+                <View style={styles.order}>
+                  {([-1, 1] as const).map((direction) => {
+                    const blocked = direction < 0 ? index === 0 : index === routine.items.length - 1;
+                    return (
+                      <Pressable
+                        key={direction}
+                        onPress={() => moveItem(routine.id, item.id, direction)}
+                        disabled={blocked}
+                        accessibilityRole="button"
+                        accessibilityState={{ disabled: blocked }}
+                        testID={`routine-move-${direction < 0 ? 'up' : 'down'}-${index}`}
+                        accessibilityLabel={`${direction < 0
+                          ? pick(lang, { hi: 'ऊपर ले जाएँ', en: 'Move up', gu: 'ઉપર ખસેડો', kn: 'ಮೇಲಕ್ಕೆ ಸರಿಸಿ', mr: 'वर हलवा', te: 'పైకి జరపండి' })
+                          : pick(lang, { hi: 'नीचे ले जाएँ', en: 'Move down', gu: 'નીચે ખસેડો', kn: 'ಕೆಳಕ್ಕೆ ಸರಿಸಿ', mr: 'खाली हलवा', te: 'కిందికి జరపండి' })}: ${contentByLang(lang, d.titleHi, d.titleEn)}`}
+                        hitSlop={{ left: 10, right: 10, top: direction < 0 ? 10 : 0, bottom: direction < 0 ? 0 : 10 }}
+                        style={[styles.orderBtn, blocked && { opacity: 0.25 }]}
+                      >
+                        <Text style={{ color: colors.saffronDeep, fontSize: 13, lineHeight: 16 }}>{direction < 0 ? '▲' : '▼'}</Text>
+                      </Pressable>
+                    );
+                  })}
+                </View>
+              ) : null}
               <Pressable style={styles.info} onPress={() => navigateToRoutineItem(navigation, item)}>
                 <Text style={{ fontFamily: typography.cardHindi.fontFamily, fontSize: 15, color: colors.ink }}>
                   {contentByLang(lang, d.titleHi, d.titleEn)}
@@ -269,4 +354,11 @@ const styles = StyleSheet.create({
   reminderTimeWrap: { marginTop: 12, paddingTop: 12, borderTopWidth: 1 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12, borderBottomWidth: 1 },
   info: { flex: 1, minWidth: 0 },
+  renameLink: { alignSelf: 'flex-start', minHeight: 44, justifyContent: 'center', marginBottom: 4 },
+  renameActions: { flexDirection: 'row', justifyContent: 'flex-end', alignItems: 'center', gap: 8, marginTop: 8 },
+  renameBtn: { minHeight: 44, paddingHorizontal: 16, alignItems: 'center', justifyContent: 'center' },
+  // Two 24pt-wide, 22pt-tall arrows stacked; hitSlop gives each a 44×32 target that
+  // does not overlap its twin (design.md §12).
+  order: { gap: 0 },
+  orderBtn: { width: 24, height: 22, alignItems: 'center', justifyContent: 'center' },
 });

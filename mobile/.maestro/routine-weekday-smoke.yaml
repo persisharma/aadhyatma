@@ -108,16 +108,12 @@ appId: com.prashantsharma.vedansh
     timeout: 60000
 - tapOn: "Add Hanuman Chalisa"
 - waitForAnimationToEnd
-# "Done" sits below the full list. centerElement keeps its tap-point mid-screen
-# — at the bottom edge the tap would otherwise land on the tab bar below it.
-- scrollUntilVisible:
-    element:
-      text: "Done"
-    direction: DOWN
-    centerElement: true
-    waitToSettleTimeoutMs: 600
-    timeout: 60000
-- tapOn: "Done"
+# "Done" is pinned below the list with the item count (design.md §45, W16), so
+# it needs no scrolling; its visible text carries the count, hence the testID.
+- assertVisible:
+    id: "routine-add-done"
+- tapOn:
+    id: "routine-add-done"
 - waitForAnimationToEnd:
     timeout: 15000
 

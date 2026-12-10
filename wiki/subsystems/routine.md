@@ -45,6 +45,13 @@ API: `createRoutine(nameHi, nameEn, mode)` / `deleteRoutine` / `addItem` / `remo
 persisted JSON, so presence stays the switch) / `markManualDone` / `unmarkManualDone` /
 `celebratedToday` / `markCelebratedToday`.
 
+**Editing (Dec 2026, W16)**: `renameRoutine(id, nameHi, nameEn)`, `moveItem(id, itemId, ±1)` and
+`setItemRounds(id, itemId, n)` (japam only, 1…`MAX_ROUTINE_ROUNDS` = 108) — all through
+`persistRoutines`, so they obey the list's 'block' policy, and none adds a field: the stored shape is
+unchanged. `suggestRoutineName(routines)` names a routine created without typing; `weekdayShort(day,
+lang)` (vaar.ts) is the six-language short day name for chips and captions — do not use
+`WEEKDAY_LABELS[..].short` (English) in UI. Add Content pins Done in a footer outside its ScrollView.
+
 **Per-routine reminders** (PRD-07 Phase 3 — the final PRD-07 phase; closes the PRD): the स्मरण
 card on `RoutineDetailScreen` (below the weekday strip, above the items) is the opt-in — a
 toggle (off by default), a `TimeStepper` defaulting 07:00 once on, and a weekday-aware caption

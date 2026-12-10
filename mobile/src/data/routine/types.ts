@@ -70,3 +70,20 @@ export function findPractice(routine: Routine, unit: Omit<RoutineItem, 'id'>) {
   return routine.items.find(item => item.sourceId === unit.sourceId && item.kind === unit.kind
     && (unit.kind !== 'chapter' || item.chapter === unit.chapter));
 }
+
+/**
+ * A name for a routine created without typing one: `प्रातः साधना / Morning Sadhana`
+ * first, then `साधना 2 / Routine 2`, … — never one an existing routine already uses.
+ */
+export function suggestRoutineName(existing: readonly Pick<Routine, 'nameHi' | 'nameEn'>[]): { hi: string; en: string } {
+  const taken = new Set(existing.flatMap((r) => [r.nameHi?.trim(), r.nameEn?.trim().toLowerCase()]));
+  const free = (name: { hi: string; en: string }) => !taken.has(name.hi) && !taken.has(name.en.toLowerCase());
+  const first = { hi: 'प्रातः साधना', en: 'Morning Sadhana' };
+  if (free(first)) return first;
+  // Bounded: at most one more candidate than there are routines can be taken.
+  for (let n = 2; n <= existing.length + 2; n += 1) {
+    const next = { hi: `साधना ${n}`, en: `Routine ${n}` };
+    if (free(next)) return next;
+  }
+  return { hi: `साधना ${existing.length + 2}`, en: `Routine ${existing.length + 2}` };
+}

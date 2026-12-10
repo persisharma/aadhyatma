@@ -1708,3 +1708,7 @@ Design §39.8/§43/§56.5a: every reader's control row carries the "Aa" circle t
 ## [2026-12-10] ingest | W15 Japam feedback and undo
 
 Updated [[japam]], [[japam-alarms]] and design §35/§35.1/§35.2a: the counter reports the result of setting an alarm (set, permission with the Settings path, cap, failed), a mantra without a ring tune shows a muted ⏰ that explains why, and the ↺ sheet can undo the last bead together with its sankalp and streak credit. §35 no longer claims the alarm button is on every mantra.
+
+## [2026-12-10] ingest | W16 routine creation and editing
+
+Updated [[routine]] and design §45: a routine can be created without typing a name, Add Content pins Done with a count, weekday chips are localized and 44 pt, a japam item's mala target can be set, and Routine Detail can rename a routine and reorder its items. Stored shape unchanged.
