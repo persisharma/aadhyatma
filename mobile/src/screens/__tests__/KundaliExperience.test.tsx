@@ -568,6 +568,14 @@ test('Back on a changed birth form asks before discarding; an untouched form lea
   expect(nav.dispatch).toHaveBeenCalledWith(action);
 });
 
+test('ticking "Birth time not known" alone counts as an unsaved change', () => {
+  const tree = render(<KundaliScreen navigation={mockNavigation as any} route={{ key: 'unknown', name: 'Kundali', params: { newPerson: true } } as any} />);
+  expect(mockPrevent.enabled).toBe(false);
+  const box = tree.root.findAll((n) => n.props.testID === 'kundali-time-unknown' && typeof n.props.onPress === 'function')[0];
+  act(() => box.props.onPress());
+  expect(mockPrevent.enabled).toBe(true);
+});
+
 test('a saved chart on screen is never guarded', () => {
   render(<KundaliScreen navigation={mockNavigation as any} route={{ key: 'chart', name: 'Kundali', params: {} } as any} />);
   expect(mockPrevent.enabled).toBe(false);

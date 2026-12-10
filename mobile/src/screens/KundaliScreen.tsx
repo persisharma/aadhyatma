@@ -190,7 +190,8 @@ export default function KundaliScreen({ navigation, route }: Props) {
   const draftDirty =
     (editing || creating) &&
     ((draft.name ?? '') !== (draftBase.name ?? '') || draft.date !== draftBase.date ||
-      draft.time !== draftBase.time || draft.cityId !== draftBase.cityId);
+      draft.time !== draftBase.time || draft.cityId !== draftBase.cityId ||
+      (draft.timeUnknown === true) !== (draftBase.timeUnknown === true));
   const { discardDialog } = useDiscardGuard(navigation, draftDirty);
 
   const handleGenerate = async () => {
