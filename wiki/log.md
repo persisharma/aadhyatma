@@ -1696,3 +1696,7 @@ The Sundarkand citation for story eight opens its quoted chaupai 33·5.
 ## [2026-12-09] ingest | Pustakalay listing and artwork review
 
 Updated [[subsystems/readers]] and design §82/§96 with 92 pt full-height reading rows, separate navigation shortcuts, short listing titles and square or portrait thumbnail crops.
+
+## [2026-12-10] ingest | W1 reading position kept on every door
+
+Updated [[subsystems/readers]] and design §18/§36/§40/§50. Home featured tiles, the आज के लिए row, Search section hits and Pustakalay rows open through the shared resume path (`EntryResumeSheet`, `useLibraryEntryNavigation`, launch-graph-safe `useEntryDoor`). A finished text leads with Read again and clears nothing. Other `navigateToEntryStart` doors are listed on the readers page as not yet covered. Native checks pending.
