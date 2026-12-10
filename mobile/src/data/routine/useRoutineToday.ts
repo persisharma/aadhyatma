@@ -26,6 +26,7 @@ export type TodayEntry = {
 
 export type RoutineTodaySummary = {
   entries: TodayEntry[];
+  completionLoading: boolean;
   doneCount: number;
   total: number;
   hasRoutine: boolean;
@@ -33,8 +34,8 @@ export type RoutineTodaySummary = {
 
 export function useRoutineToday(): RoutineTodaySummary {
   const { routines, isManualDone, manualDoneAt } = useRoutines();
-  const { getProgress } = useReadingProgress();
-  const { dayTotals } = useUserActivity();
+  const { getProgress, isLoading: progressLoading } = useReadingProgress();
+  const { dayTotals, isLoading: activityLoading } = useUserActivity();
   // The memo reads `new Date()`: without a day key it kept yesterday's weekday
   // schedule in a process that stayed alive past midnight.
   const dayKey = useTodayKey();
@@ -76,10 +77,11 @@ export function useRoutineToday(): RoutineTodaySummary {
 
     return {
       entries,
+      completionLoading: progressLoading || activityLoading,
       doneCount: entries.filter((e) => e.done).length,
       total: entries.length,
       hasRoutine: routines.length > 0,
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [routines, isManualDone, manualDoneAt, getProgress, dayTotals, dayKey]);
+  }, [routines, isManualDone, manualDoneAt, getProgress, dayTotals, progressLoading, activityLoading, dayKey]);
 }

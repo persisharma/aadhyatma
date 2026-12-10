@@ -27,6 +27,8 @@ theme('kartikeya', ['skanda-sashti-katha']);
 theme('dattatreya', ['dattatreya-jayanti-katha']);
 
 export function getKathaBackground(id: string): BackgroundImage {
+  if (id.endsWith('-sankashti-katha') || id === 'krichchhra-vinayaka-katha' || id === 'ganesha-parikrama-katha') return getDeityBackground('ganesha');
+  if (id === 'bahula-chauth-katha') return getDeityBackground('krishna');
   if (id.includes('ekadashi')) return getDeityBackground('vishnu');
   return themes[id] ?? backgroundImages.category_granth_open_scripture;
 }

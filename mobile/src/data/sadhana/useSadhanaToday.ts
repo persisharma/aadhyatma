@@ -1,3 +1,4 @@
+import { useObservanceScope } from '@/panchang/useObservanceScope';
 /**
  * Composes SadhanaContext + ReadingProgress + UserActivity (+ the panchang
  * engine, for calendar-anchored cadences) into "today's sankalp": for each
@@ -13,7 +14,7 @@ import { useReadingProgress } from '@/contexts/ReadingProgressContext';
 import { useUserActivity, toDateKey } from '@/contexts/UserActivityContext';
 import { usePanchangCalendarSystem } from '@/panchang/usePanchang';
 import { getNextOccurrences } from '@/panchang/vratCatalog';
-import type { CalendarSystem } from '@/panchang/types';
+import type { CalendarSystem, PanchangLocation } from '@/panchang/types';
 import { isItemAutoComplete, resolveRoutineItem, type RoutineItemDisplay } from '@/data/routine/units';
 import type { RoutineItem } from '@/data/routine/types';
 import { getProgram } from './programs';
@@ -57,17 +58,18 @@ function scheduleFor(
   program: SadhanaProgram,
   todayStart: Date,
   todayKey: string,
-  calendarSystem: CalendarSystem
+  calendarSystem: CalendarSystem,
+  city: PanchangLocation | null
 ): SadhanaSchedule | undefined {
   const c = program.cadence;
   if (c.kind === 'weekday') {
-    const occ = getNextOccurrences(c.anchorRuleId, todayStart, 1, calendarSystem)[0];
+    const occ = getNextOccurrences(c.anchorRuleId, todayStart, 1, calendarSystem, city)[0];
     const nextKey = occ ? toDateKey(occ.date) : undefined;
     return { todayEligible: nextKey === todayKey, nextEligibleKey: nextKey };
   }
   if (c.kind === 'festival-window') {
     const from = addDays(todayStart, -(c.days - 1));
-    const occs = getNextOccurrences(c.anchorRuleId, from, 3, calendarSystem);
+    const occs = getNextOccurrences(c.anchorRuleId, from, 3, calendarSystem, city);
     for (const o of occs) {
       const start = startOfLocalDay(o.date);
       const offset = daysBetween(start, todayStart);
@@ -88,6 +90,7 @@ export function useSadhanaToday(): SadhanaTodayCard[] {
   const [calendarSystem] = usePanchangCalendarSystem();
   // The memo reads `new Date()`: without a day key the cards stayed on yesterday
   // in a process that was still running after midnight.
+  const { city, revision } = useObservanceScope();
   const dayKey = useTodayKey();
 
   return useMemo(() => {
@@ -106,7 +109,7 @@ export function useSadhanaToday(): SadhanaTodayCard[] {
     for (const enrollment of activeEnrollments) {
       const program = getProgram(enrollment.programId);
       if (!program) continue;
-      const schedule = scheduleFor(program, todayStart, todayKey, calendarSystem);
+      const schedule = scheduleFor(program, todayStart, todayKey, calendarSystem, city);
       const status = resolveSadhanaToday(enrollment, program, todayKey, schedule);
 
       let items: SadhanaTodayItem[] = [];
@@ -135,5 +138,5 @@ export function useSadhanaToday(): SadhanaTodayCard[] {
     }
     return orderSadhanaCards(cards);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeEnrollments, getProgress, dayTotals, calendarSystem, dayKey]);
+  }, [activeEnrollments, getProgress, dayTotals, calendarSystem, dayKey, city, revision]);
 }

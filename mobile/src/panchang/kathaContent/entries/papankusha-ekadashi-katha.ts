@@ -4,7 +4,7 @@ export default fullContent({
     id: 'papankusha-ekadashi-katha',
     titleHi: 'पापांकुशा एकादशी व्रत कथा',
     titleEn: 'Papankusha Ekadashi Katha',
-    sourceUrls: ['https://www.drikpanchang.com/vrat-katha/ekadashi/papankusha-ekadashi-vrat-katha.html'],
+    sourceUrls: ["https://www.wisdomlib.org/hinduism/book/the-padma-purana/d/doc365636.html","https://www.panchangguru.com/katha/papankusha-ekadashi-katha"],
     sections: [
       {
         id: 'krodhana-the-hunter-of-the-vindhyas',
@@ -82,6 +82,11 @@ export default fullContent({
           'At the final hour, Krodhana\'s defiled heart became pure and clear. The messengers of Yama withdrew in shame, and in their place the attendants of Lord Vishnu came in a divine chariot to bear him away. Even that hunter, who had spent his whole life sunk in violence, attained the highest destiny through the power of this single vow.',
           'From that time on it is said that whoever observes this Papankusha Ekadashi of the bright fortnight of Ashwin with devotion finds his countless sins grow still and perish — like a maddened elephant subdued by the goad; the torment of Yama\'s realm stays far from him, and in the end, by the grace of Lord Vishnu, he attains the supreme abode — this is declared to be the imperishable fruit of the vow.',
         ],
+      },
+      {
+        id: 'uttara-khanda-teaching', titleHi: 'पद्मपुराण में व्रत का माहात्म्य', titleEn: 'The vow in the Padma Purana',
+        bodyHi: ["आश्विन शुक्ल एकादशी पर कृष्ण अपने पद्मनाभ रूप की उपासना बताते हैं। भगवान के नाम लेना, उनको प्रणाम करना और दान देना इस माहात्म्य के विषय हैं। संवाद में तीर्थों का स्मरण आता है और हरि के नाम को ऐसी साधना कहा गया है जिसे मनुष्य जहाँ है वहीं कर सकता है।"],
+        bodyEn: ["In the praise of the bright Ekadashi of Ashvina, Krishna directs worship to Padmanabha. He speaks of bowing before Vishnu, giving in charity and remembering the divine names. The pilgrim may travel among sacred places. The devotee who calls those names can remember them all wherever they happen to be."],
       },
     ],
   });

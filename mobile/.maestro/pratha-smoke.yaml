@@ -31,9 +31,9 @@ appId: com.prashantsharma.vedansh
 - assertNotVisible: 'Sources & context'
 - assertNotVisible: 'https?://.*'
 - takeScreenshot: e2e-shots/sanatan-customs-reader
-- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
+- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ|मागे|వెనుకకు"
 - assertVisible: Yama
-- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
+- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ|मागे|వెనుకకు"
 - scrollUntilVisible:
     element: { id: sanatan-search }
     direction: UP
@@ -62,9 +62,9 @@ appId: com.prashantsharma.vedansh
     timeout: 60000
 - tapOn: 'The story behind Tulasi Vivaha'
 - assertVisible: { id: pratha-reader }
-- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
+- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ|मागे|వెనుకకు"
 - assertVisible: 'The story behind Tulasi Vivaha'
-- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
+- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ|मागे|వెనుకకు"
 - tapOn: { id: tab-panchang }
 - runFlow:
     when: { visible: { id: pratha-month-card } }
@@ -77,7 +77,7 @@ appId: com.prashantsharma.vedansh
           timeout: 60000
       - tapOn: { id: pratha-month-hub }
       - assertVisible: { id: pratha-hub }
-      - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
+      - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ|मागे|వెనుకకు"
       - assertVisible: { id: pratha-month-card }
 # Seasonal block above is not acceptance for months in which it does not execute.
 - tapOn: { id: tab-vrat }
@@ -96,5 +96,5 @@ appId: com.prashantsharma.vedansh
     timeout: 60000
 - tapOn: { id: pratha-context-K10 }
 - assertVisible: { id: pratha-reader }
-- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
+- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ|मागे|వెనుకకు"
 - assertVisible: { id: pratha-observance-card }

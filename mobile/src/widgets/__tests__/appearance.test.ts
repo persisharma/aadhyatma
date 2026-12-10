@@ -103,7 +103,7 @@ test('native transitions cover solar instants for both kinds and retain tithi/mi
   const kotlin=fs.readFileSync(path.join(root,'plugins/home-widgets/android/VedanshWidgetProvider.kt'),'utf8');
   assert.match(swift,/for raw in \[day.sunriseAt, day.sunsetAt\]/);
   assert.match(swift,/widgetIsNight\(payload, at: entry.date\)/);
-  assert.match(swift,/for segment in day.tithiSegments/);
+  assert.match(swift,/for segment in day.liveTithiSegments/);
   assert.match(kotlin,/minOf\(WidgetPayloadContract.nextBoundaryMs\([\s\S]*WidgetPayloadContract.nextSolarBoundaryMs\(root, nowMs\)/);
   const keep=fs.readFileSync(path.join(root,'plugins/home-widgets/android/res/raw/vedansh_widget_keep.xml'),'utf8');
   assert.ok(keep.includes('@drawable/vedansh_widget_bg_heritage_*'));

@@ -88,6 +88,16 @@ describe('scheduleJapamAlarms — expo fallback trigger shapes', () => {
     );
   });
 
+  test.each([
+    ['om-namah-shivaya', 'om_namah_shivaya.wav'],
+    ['hare-krishna-mahamantra', 'hare_krishna_mahamantra.wav'],
+    ['gayatri-mantra', 'gayatri_mantra.wav'],
+    ['radha-naam', 'default'],
+  ])('passes the configured sound for %s to the Expo fallback', async (mantraId, sound) => {
+    await scheduleJapamAlarms([alarm('a1', { mantraId })]);
+    expect(mockSchedule.mock.calls[0][0].content.sound).toBe(sound);
+  });
+
   test('weekly subset → one WEEKLY trigger per day (expo weekday = getDay + 1)', async () => {
     await scheduleJapamAlarms([alarm('a1', { repeatDays: [1, 3] })]);
     expect(mockSchedule).toHaveBeenCalledTimes(2);

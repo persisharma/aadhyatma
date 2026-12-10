@@ -7,12 +7,11 @@ import { computePanchangForDateSteps, sunriseForDate } from '@/panchang/engine';
 import { runInBackground } from '@/panchang/backgroundWork';
 import { getObservancesForDateKey } from '@/panchang/festivalEngine';
 import { computeMuhuratDay } from '@/panchang/muhurat';
-import { tithiChain } from '@/panchang/prevailingTithi';
+import { prevailingTithi, tithiChain } from '@/panchang/prevailingTithi';
 import { transliterateDevanagari } from '@/utils/transliterate';
 import { buildWidgetPayload, shiftDateKey, twoLineExcerpt, type WidgetPlannerInput } from './planner';
-import type { Lang } from '@/data/gita/language';
 import type { PanchangData } from '@/panchang/types';
-import { WIDGET_TIME_ZONE, widgetDateKey, type PanchangWidgetDay, type PanchangWidgetTithi, type VerseWidgetDay, type WidgetLocalizedText, type WidgetPayloadV1 } from './contract';
+import { WIDGET_LANGS, WIDGET_TIME_ZONE, widgetDateKey, type PanchangWidgetDay, type WidgetLang, type PanchangWidgetTithi, type VerseWidgetDay, type WidgetLocalizedText, type WidgetPayloadV1 } from './contract';
 
 const DAYS = 14;
 
@@ -104,13 +103,19 @@ export async function planWidgetPayload(input: WidgetPlanInput, isCancelled: () 
   const panchangStartKey = widgetDateKey(input.generatedAt, WIDGET_TIME_ZONE);
   const verseStartKey = widgetDateKey(input.generatedAt, input.deviceTimeZone);
 
+  const options = { calendarSystem: input.calendarSystem, location: input.location, civilTimeZone: WIDGET_TIME_ZONE };
+  // The first row also needs the chain begun at the preceding sunrise. Reuse each
+  // subsequent day solve as the predecessor for the next row in the offline window.
+  const priorDate = engineDateForCivilKey(shiftDateKey(panchangStartKey, -1));
+  let previous = await runInBackground(computePanchangForDateSteps(priorDate, options), isCancelled);
+  if (!previous) throw new Error('Widget plan cancelled');
+
   for (let offset = 0; offset < DAYS; offset += 1) {
     if (isCancelled()) throw new Error('Widget plan cancelled');
     const key = shiftDateKey(panchangStartKey, offset);
     const nextKey = shiftDateKey(panchangStartKey, offset + 1);
     const day = engineDateForCivilKey(key);
     const nextDay = engineDateForCivilKey(nextKey);
-    const options = { calendarSystem: input.calendarSystem, location: input.location, civilTimeZone: WIDGET_TIME_ZONE };
     const panchang = await runInBackground(computePanchangForDateSteps(day, options), isCancelled);
     if (!panchang || isCancelled()) throw new Error('Widget plan cancelled');
     // The day solve already warmed tomorrow's sunrise for kshaya detection.
@@ -118,11 +123,18 @@ export async function planWidgetPayload(input: WidgetPlanInput, isCancelled: () 
     const nextSunrise = sunriseForDate(nextDay, options);
     const muhurat = computeMuhuratDay(panchang.sunrise, panchang.sunset, nextSunrise, day.getDay());
     const observance = getObservancesForDateKey(key, input.calendarSystem, input.location)[0]?.rule;
+    const midnight = new Date(`${key}T00:00:00+05:30`);
+    const early = prevailingTithi(previous, midnight);
+    const beforeSunriseTithi = early.index !== panchang.tithi.index && early.endTime && early.endTime <= panchang.sunrise
+      ? { name: localizedFromHindi(early.nameHi, early.nameEn), endsAt: early.endTime.toISOString(), till: tillLabel(early.endTime, key) }
+      : undefined;
+    previous = panchang;
     panchangDays.push({
       dateKey: key,
       representedDate: representedDate(key),
       tithi: localizedFromHindi(panchang.tithi.nameHi, panchang.tithi.nameEn),
       tithiSegments: tithiSegments(panchang, key),
+      ...(beforeSunriseTithi ? { beforeSunriseTithi } : {}),
       ...(observance ? { vrat: localizedFromHindi(observance.nameHi, observance.nameEn) } : {}),
       sunriseAt: panchang.sunrise.toISOString(),
       sunsetAt: panchang.sunset.toISOString(),
@@ -137,14 +149,14 @@ export async function planWidgetPayload(input: WidgetPlanInput, isCancelled: () 
     if (!verse) throw new Error('Daily verse pool is empty');
     const hi = [...verseLinesForDisplay(verse.textHi, verse.labelHi)];
     const en = [...verseLinesForDisplay(verse.textEn, verse.labelEn)];
-    const lines: Record<Lang, string[]> = {
+    const lines: Record<WidgetLang, string[]> = {
       hi, en,
       gu: hi.map((line) => transliterateDevanagari(line, 'gu')),
       kn: hi.map((line) => transliterateDevanagari(line, 'kn')),
     };
     const source = sourceLabel(verse.sourceNameHi, verse.sourceNameEn, verse.labelHi, verse.labelEn);
-    const excerpt = Object.fromEntries((['hi', 'en', 'gu', 'kn'] as Lang[]).map((lang) => [lang, twoLineExcerpt(lines[lang])])) as Record<Lang, string>;
-    const accessibilityLabel = Object.fromEntries((['hi', 'en', 'gu', 'kn'] as Lang[]).map((lang) => [lang, `${lines[lang].join(' ')}. ${source[lang]}`])) as Record<Lang, string>;
+    const excerpt = Object.fromEntries(WIDGET_LANGS.map((lang) => [lang, twoLineExcerpt(lines[lang])])) as Record<WidgetLang, string>;
+    const accessibilityLabel = Object.fromEntries(WIDGET_LANGS.map((lang) => [lang, `${lines[lang].join(' ')}. ${source[lang]}`])) as Record<WidgetLang, string>;
     const query = new URLSearchParams({ sourceId: verse.sourceId, verseIndex: String(verse.verseIndex), ...(verse.chapter == null ? {} : { chapter: String(verse.chapter) }) });
     verseDays.push({ dateKey: verseKey, sourceId: verse.sourceId, artKey: widgetVerseSubject(verse.sourceId), ...(verse.chapter == null ? {} : { chapter: verse.chapter }), verseIndex: verse.verseIndex, lines, excerpt, source, accessibilityLabel, deepLink: `vedansh://widget/verse?${query.toString()}` });
     // Avoid monopolising Hermes while preparing the offline window. This is an

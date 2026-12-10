@@ -4,7 +4,7 @@ export default fullContent({
     id: 'apara-ekadashi-katha',
     titleHi: 'अपरा एकादशी व्रत कथा',
     titleEn: 'Apara Ekadashi Katha',
-    sourceUrls: ['https://www.drikpanchang.com/vrat-katha/ekadashi/apara-ekadashi-vrat-katha.html'],
+    sourceUrls: ["https://www.wisdomlib.org/hinduism/book/the-padma-purana/d/doc365627.html","https://www.drikpanchang.com/ekadashis/apara/legends/apara-ekadashi-vrat-katha.html?lang=hi"],
     sections: [
       {
         id: 'do-bhai',
@@ -71,6 +71,11 @@ export default fullContent({
           'Watching that sight, sage Dhaumya bowed within his heart before the glory of Lord Vishnu and the greatness of Apara Ekadashi. He understood that when the merit of a single vow is offered to another, it can carry even a soul seized by untimely death up to the highest worlds.',
           'Such is the boundless fruit of Apara Ekadashi. This vow washes away even grave sins such as false accusation, false witness, and the slaughter of a Brahmin. Whoever keeps this Ekadashi with faith and restraint gains fame in this world and liberation at the last, for the merit of Apara Ekadashi is truly limitless and without end.',
         ],
+      },
+      {
+        id: 'uttara-khanda-teaching', titleHi: 'पद्मपुराण में व्रत का माहात्म्य', titleEn: 'The vow in the Padma Purana',
+        bodyHi: ["अपरा के माहात्म्य में युधिष्ठिर धर्म का परिणाम पूछते हैं। कृष्ण झूठी गवाही और लेन-देन में खोटे बाट रखने जैसे कर्मों का नाम लेते हैं। अपरा का स्मरण अपने व्यवहार की सच्चाई जाँचने का भी अवसर है। इस संवाद में व्रत का फल तीर्थस्नान और दान के फल के साथ रखा गया है।"],
+        bodyEn: ["Yudhishthira’s question draws an answer about the injuries that ordinary people can do. Krishna names false testimony and false weights among the wrongs that stain a life. The praise of Apara places its vow beside pilgrimage and generous giving. It also asks the listener to examine the truthfulness of everyday dealings."],
       },
     ],
   });

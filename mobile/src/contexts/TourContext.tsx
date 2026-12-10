@@ -53,18 +53,9 @@ const TourContext = createContext<TourContextValue | null>(null);
 export function TourProvider({ children }: { children: React.ReactNode }) {
   const [phase, setPhase] = useState<'setup' | 'tour' | 'done'>('done');
   const [isLoading, setIsLoading] = useState(true);
-  const [tourCompletedVersion, setTourCompletedVersion] = useState<
-    string | null
-  >(null);
   const [whatsNewSeenVersion, setWhatsNewSeenVersion] = useState<string | null>(
     null,
   );
-  // Distinguishes a genuine fresh install from a returning user on the debut
-  // release (both lack the tour keys). A fresh install gets the full tour; a
-  // returning user gets the version's What's New instead — matching "install →
-  // tour, update → new-features-only". Detected via deliberate-action keys that
-  // never exist on a clean first boot (see NewContentContext).
-  const [isFreshInstall, setIsFreshInstall] = useState(false);
   // Explicit replay request (More → Show App Tour). Forces the tour regardless
   // of install-vs-upgrade classification or a prior completion.
   const [replayRequested, setReplayRequested] = useState(false);
@@ -93,32 +84,28 @@ export function TourProvider({ children }: { children: React.ReactNode }) {
           freshInstall = false;
         }
         if (cancelled) return;
+        // PR-B: the 'tour' phase is retired (tour is opt-in). A user persisted
+        // mid-'tour', or one who completed setup on an older build, collapses to
+        // 'done' so they land on content and still receive future What's New.
         const nextPhase =
-          savedPhase === 'setup' || savedPhase === 'tour'
-            ? savedPhase
-            : savedPhase === 'done' || tour
+          savedPhase === 'setup'
+            ? 'setup'
+            : savedPhase === 'done' || savedPhase === 'tour' || tour || setup
               ? 'done'
-              : setup
-                ? 'tour'
-                : freshInstall
-                  ? 'setup'
-                  : 'done';
+              : freshInstall
+                ? 'setup'
+                : 'done';
         await AsyncStorage.setItem(PHASE_KEY, nextPhase);
         if (cancelled) return;
         setPhase(nextPhase);
-        freshInstall = nextPhase !== 'done' || freshInstall;
-        setTourCompletedVersion(tour ?? null);
         setWhatsNewSeenVersion(seen ?? null);
-        setIsFreshInstall(freshInstall);
       } catch {
         // AsyncStorage is best-effort. On read failure, default to a fresh
         // install so the user still gets oriented — over-showing the tour is
         // friendlier than missing onboarding entirely.
         if (!cancelled) {
           setPhase('setup');
-          setTourCompletedVersion(null);
           setWhatsNewSeenVersion(null);
-          setIsFreshInstall(true);
         }
       } finally {
         if (!cancelled) setIsLoading(false);
@@ -134,7 +121,6 @@ export function TourProvider({ children }: { children: React.ReactNode }) {
     // a consumer that hides on dismissal can't observe a stale "should show"
     // and bounce back open (mirrors NotificationPreferences.persistMeta).
     setPhase('done');
-    setTourCompletedVersion(APP_TOUR_VERSION);
     setWhatsNewSeenVersion(APP_TOUR_VERSION);
     setReplayRequested(false);
     try {
@@ -149,11 +135,19 @@ export function TourProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const markOnboardingSetupCompleted = useCallback(async () => {
-    setPhase('tour');
+    // PR-B: the tour is opt-in, so finishing setup lands the user on content
+    // (phase 'done') and persists BOTH version markers below. Without the
+    // What's New marker a brand-new user would be ambushed by that modal
+    // instead of the (now removed) forced tour — just moving the forced surface
+    // downstream.
+    setPhase('done');
+    setWhatsNewSeenVersion(APP_TOUR_VERSION);
     try {
       await AsyncStorage.multiSet([
         [SETUP_COMPLETED_KEY, APP_TOUR_VERSION],
-        [PHASE_KEY, 'tour'],
+        [PHASE_KEY, 'done'],
+        [TOUR_COMPLETED_KEY, APP_TOUR_VERSION],
+        [WHATS_NEW_SEEN_KEY, APP_TOUR_VERSION],
       ]);
     } catch {
       /* best-effort — in-memory state already updated */
@@ -173,7 +167,6 @@ export function TourProvider({ children }: { children: React.ReactNode }) {
     // Force the tour on the next render regardless of install-vs-upgrade or a
     // prior completion; clear the persisted markers so it re-shows.
     setReplayRequested(true);
-    setTourCompletedVersion(null);
     setWhatsNewSeenVersion(null);
     try {
       await AsyncStorage.multiRemove([TOUR_COMPLETED_KEY, WHATS_NEW_SEEN_KEY]);
@@ -184,11 +177,10 @@ export function TourProvider({ children }: { children: React.ReactNode }) {
 
   const value = useMemo<TourContextValue>(() => {
     const whatsNewEntry = getWhatsNewForVersion(APP_TOUR_VERSION);
-    // Tour: an explicit replay, or an un-completed genuine fresh install.
-    const shouldShowFirstLaunchTour =
-      !isLoading &&
-      (replayRequested ||
-        (phase === 'tour' && tourCompletedVersion === null && isFreshInstall));
+    // PR-B: the first-launch tour is opt-in — it never auto-shows. It runs only
+    // on an explicit replay ("Show App Tour" in Settings). Setup completion now
+    // lands the user on content (phase 'done'); see markOnboardingSetupCompleted.
+    const shouldShowFirstLaunchTour = !isLoading && replayRequested;
     // Setup owns the fresh-install phase; an explicit replay only re-arms the tour.
     const shouldShowOnboardingSetup =
       !isLoading && phase === 'setup' && !replayRequested;
@@ -214,9 +206,7 @@ export function TourProvider({ children }: { children: React.ReactNode }) {
   }, [
     isLoading,
     phase,
-    tourCompletedVersion,
     whatsNewSeenVersion,
-    isFreshInstall,
     replayRequested,
     markTourCompleted,
     markOnboardingSetupCompleted,

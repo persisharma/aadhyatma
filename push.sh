@@ -42,17 +42,18 @@ if [[ -z "${META_TRACKING_ENABLED:-}" ]]; then
 fi
 export META_TRACKING_ENABLED
 
-# The device-registration key is an EXPO_PUBLIC_ value: Expo inlines it into the
-# bundle from the environment or mobile/.env* at export time, and eas.json `env`
-# is not applied to `eas update`. Published without it, an OTA bundle silently
-# falls back to capture-only registration (no push token, no heartbeat auth).
-# Presence only — the value is never read or printed. Warns; does not stop.
+# The device-registration key is an EXPO_PUBLIC_ value Expo inlines into the bundle
+# at export time. We publish with `--environment "${CHANNEL}"` (below), so EAS
+# resolves it from that EAS environment on every OTA — this is the source of truth
+# (eas.json build-profile `env` is NOT applied to `eas update`). Without it the OTA
+# bundle silently falls back to capture-only (no event delivery / heartbeat auth).
+# A local env var or mobile/.env* only OVERRIDES the EAS environment value.
+# Presence only — the value is never read or printed.
 DEVICE_KEY_NAME="EXPO_PUBLIC_DEVICE_REGISTRATION_API_KEY"
 if [[ -n "${!DEVICE_KEY_NAME:-}" ]] || grep -qs "^${DEVICE_KEY_NAME}=." .env .env.local .env.production .env.production.local; then
-  DEVICE_KEY_STATE="set"
+  DEVICE_KEY_STATE="set locally (overrides EAS env)"
 else
-  DEVICE_KEY_STATE="NOT SET"
-  echo "WARN: ${DEVICE_KEY_NAME} is not set in the environment or mobile/.env*; this OTA will register devices in capture-only mode." >&2
+  DEVICE_KEY_STATE="from EAS '${CHANNEL}' environment (--environment)"
 fi
 
 echo "Channel: ${CHANNEL}"
@@ -70,6 +71,7 @@ echo "Valmiki corpus: ${CORPUS_DELIVERY}"
 exec npx eas-cli update \
   --channel "${CHANNEL}" \
   --platform "${PLATFORM}" \
+  --environment "${CHANNEL}" \
   --message "${MESSAGE}" \
   --non-interactive
 

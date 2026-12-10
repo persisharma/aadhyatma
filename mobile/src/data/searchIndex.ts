@@ -37,6 +37,7 @@ import {
   getGitaChapter,
   gitaChaptersManifest,
 } from './gita';
+import { getKathaChapter, kathaChapters, KATHA_VACHAN } from './katha-vachan';
 import { getGarudPuranChapter, garudPuranChaptersManifest } from './garud-puran';
 import { BHAGAVATAM_ID, bhagavatamChaptersManifest, getBhagavatamChapter } from './bhagavatam';
 import { getGitaSaarChapter, gitaSaarChaptersManifest, type GitaSaarVerse } from './gita-saar';
@@ -156,6 +157,7 @@ export type SearchDeityEntry = {
 };
 
 export type SearchVerseEntry = {
+  templeId?: string;
   type: 'verse';
   id: string;
   sourceId: string;
@@ -440,6 +442,22 @@ function* entryUnits(verses: SearchVerseEntry[], entry: LibraryEntry): Generator
 
   if (entry.id === 'durga-saptashati-core') {
     yield* pushChapteredSaptashati(verses, entry);
+    return;
+  }
+
+  if (entry.id === KATHA_VACHAN) {
+    for (const group of kathaChapters) {
+      for (const [verseIndex, story] of getKathaChapter(group.chapter).stories.entries()) {
+        verses.push(makeVerseEntry({
+          sourceId: entry.id, chapter: group.chapter, verseIndex,
+          sectionNameHi: group.titleHi, sectionNameEn: group.titleEn,
+          labelHi: `कथा ${group.firstStory + verseIndex}`, labelEn: `Katha ${group.firstStory + verseIndex}`,
+          linesHi: [story.titleHi, ...story.bodyHi], linesEn: [],
+          meaningHi: story.reference, meaningEn: '',
+        }));
+        yield;
+      }
+    }
     return;
   }
 
@@ -1007,6 +1025,7 @@ function* pushTheerth(out: SearchVerseEntry[], entry: LibraryEntry) {
         sectionNameHi: entry.nameHi,
         sectionNameEn: entry.nameEn,
         verseIndex: idx,
+        templeId: t.id,
         labelHi: t.nameHi,
         labelEn: t.nameEn,
         linesHi: [t.nameHi, `${t.cityHi}, ${t.stateHi}`],
@@ -1062,6 +1081,7 @@ function pushJapam(out: SearchVerseEntry[], entry: LibraryEntry) {
 }
 
 function makeVerseEntry(p: {
+  templeId?: string;
   sourceId: string;
   sectionNameHi: string;
   sectionNameEn: string;
@@ -1098,6 +1118,7 @@ function makeVerseEntry(p: {
     type: 'verse',
     id,
     sourceId: p.sourceId,
+    ...(p.templeId && { templeId: p.templeId }),
     chapter: p.chapter,
     verseIndex: p.verseIndex,
     labelHi: p.labelHi,

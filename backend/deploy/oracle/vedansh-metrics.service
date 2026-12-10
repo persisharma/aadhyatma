@@ -1,0 +1,31 @@
+# systemd unit for the Vedansh device service on the existing x86_64 Oracle VM.
+# Install to /etc/systemd/system/vedansh-metrics.service, then:
+#   sudo systemctl daemon-reload && sudo systemctl enable --now vedansh-metrics
+#
+# It intentionally reuses /opt/maxify/.env so the database and low-privilege
+# mobile key do not change during the source-ownership move.
+
+[Unit]
+Description=Vedansh metrics Next.js server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/vedansh-metrics/current/backend
+EnvironmentFile=/opt/maxify/.env
+Environment=NODE_ENV=production
+Environment=PORT=3101
+ExecStart=/usr/bin/npm start
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=60
+# Basic hardening.
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=read-only
+ReadWritePaths=/opt/vedansh-metrics
+
+[Install]
+WantedBy=multi-user.target

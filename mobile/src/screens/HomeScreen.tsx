@@ -37,6 +37,7 @@ import { useNewContent } from '@/contexts/NewContentContext';
 import { useTilePressController, TilePressProvider } from '@/contexts/TilePressContext';
 import { moreTabTarget, panchangTabTarget } from '@/navigation/entryRoutes';
 import { useTourTarget, scrollNodeIntoView } from '@/components/tour/tourTargets';
+import { emitEvent } from '@/analytics/eventBus';
 
 // The illustrated card sits below the category grid. Load its art and copy in
 // a separate chunk so the Home launch graph stays within its byte budget.
@@ -90,9 +91,9 @@ export default function HomeScreen({ navigation }: Props) {
   const todayKey = useTodayKey();
   const today = React.useMemo(() => new Date(todayKey), [todayKey]);
   // A catalog festival day hangs the toran under the wordmark (design.md §55).
-  const todayFestival = React.useMemo(() => getTodayFestival(today), [today]);
   const [calendar] = usePanchangCalendarSystem();
   const observances = useObservancesForDate(today,calendar);
+  const todayFestival = React.useMemo(() => getTodayFestival(today, observances), [today, observances]);
   const occasion = observances.find(o => o.rule.category === 'festival') ?? observances[0];
 
   type TileItem = {
@@ -217,15 +218,6 @@ export default function HomeScreen({ navigation }: Props) {
   // (awareness is coverage); only the order changes.
   const spotlights: (FeatureSpotlight & { onPress: () => void })[] = [
     {
-      key: 'darshan',
-      titleHi: 'मंदिर दर्शन', titleEn: 'Temple Darshan',
-      descHi: 'प्रमुख मंदिरों के सीधे दर्शन, घर बैठे।',
-      descEn: 'Live darshan from major temples, wherever you are.',
-      ctaHi: 'दर्शन करें', ctaEn: 'Watch',
-      icon: <CategoryIcon iconKey="theerth" size={32} />,
-      onPress: () => navigation.navigate('DarshanQuick'),
-    },
-    {
       key: 'puja-vidhi',
       titleHi: 'पूजा विधि', titleEn: 'Guided pujas',
       descHi: 'सत्यनारायण से शिवरात्रि तक—हर चरण, हर मन्त्र साथ।',
@@ -306,7 +298,10 @@ export default function HomeScreen({ navigation }: Props) {
       descEn: "Today's verse, Panchang, and japa on your home screen.",
       ctaHi: 'देखें', ctaEn: 'View',
       icon: <FeatureIcon name="home-widgets" />,
-      onPress: () => rootNav.navigate('MoreTab', moreTabTarget('WidgetGallery')),
+      onPress: () => {
+        void emitEvent('widget_add_tap');
+        rootNav.navigate('MoreTab', moreTabTarget('WidgetGallery'));
+      },
     },
   ];
 
@@ -319,7 +314,7 @@ export default function HomeScreen({ navigation }: Props) {
   const heading = (title: string, all = false) => <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',marginTop:14,marginBottom:6}}>
     <Text accessibilityRole="header" style={{fontFamily:titleFontByLang(lang),fontSize:15,color:colors.inkSoft}}>{title}</Text>
     {all && <Pressable testID="home-all-features" accessibilityRole="button" style={{minHeight:44,justifyContent:'center'}} onPress={()=>navigation.navigate('ReadingLibrary',{features:true})}>
-      <Text style={{fontFamily:titleFontByLang(lang),color:colors.saffronDeep}}>{pick(lang,{hi:'सभी देखें',en:'View all',gu:'બધું જુઓ',kn:'ಎಲ್ಲವನ್ನೂ ನೋಡಿ'})} ›</Text>
+      <Text style={{fontFamily:titleFontByLang(lang),color:colors.saffronDeep}}>{pick(lang,{hi:'सभी देखें',en:'View all',gu:'બધું જુઓ',kn:'ಎಲ್ಲವನ್ನೂ ನೋಡಿ', mr: 'सर्व पाहा', te: 'అన్నీ చూడండి'})} ›</Text>
     </Pressable>}
   </View>;
 
@@ -397,7 +392,7 @@ export default function HomeScreen({ navigation }: Props) {
             <RoutineBanner bannerRef={routineCardRef} />
           </View>
 
-          {heading(pick(lang,{hi:'श्रेणियाँ',en:'Categories',gu:'શ્રેણીઓ',kn:'ವರ್ಗಗಳು'}),true)}
+          {heading(pick(lang,{hi:'श्रेणियाँ',en:'Categories',gu:'શ્રેણીઓ',kn:'ವರ್ಗಗಳು', mr: 'श्रेणी', te: 'వర్గాలు'}),true)}
           {/* categoriesGrid tour target rings the whole grid, not one tile. */}
           <View style={[styles.grid, { gap: gridGap }]} ref={categoriesGridRef} collapsable={false}>
             {tiles.map((tile) => (
@@ -428,7 +423,7 @@ export default function HomeScreen({ navigation }: Props) {
             ))}
           </View>
 
-          {heading(pick(lang,{hi:'कथाएँ और परंपराएँ',en:'Stories and traditions',gu:'કથાઓ અને પરંપરાઓ',kn:'ಕಥೆಗಳು ಮತ್ತು ಸಂಪ್ರದಾಯಗಳು'}))}
+          {heading(pick(lang,{hi:'कथाएँ और परंपराएँ',en:'Stories and traditions',gu:'કથાઓ અને પરંપરાઓ',kn:'ಕಥೆಗಳು ಮತ್ತು ಸಂಪ್ರದಾಯಗಳು', mr: 'कथा आणि परंपरा', te: 'కథలు మరియు సంప్రదాయాలు'}))}
           <View style={{ gap: 12, marginBottom: 12 }}>
             <React.Suspense fallback={<View style={{ height: 86 }} />}>
               <KidsStoriesHomeCard
@@ -446,7 +441,7 @@ export default function HomeScreen({ navigation }: Props) {
             </React.Suspense>
           </View>
 
-          {heading(pick(lang,{hi:'और जानें',en:'Explore more',gu:'વધુ જાણો',kn:'ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ'}))}
+          {heading(pick(lang,{hi:'और जानें',en:'Explore more',gu:'વધુ જાણો',kn:'ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ', mr: 'अधिक जाणून घ्या', te: 'మరింత తెలుసుకోండి'}))}
           <ScrollView
             testID="home-discover-carousel"
             horizontal

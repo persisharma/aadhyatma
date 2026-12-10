@@ -21,6 +21,7 @@ import { useGitaLanguage } from '@/data/gita/language';
 import { useBookmarks } from '@/contexts/BookmarksContext';
 import { useReadingProgress } from '@/contexts/ReadingProgressContext';
 import { useReadDwell } from './_useReadDwell';
+import { useReadingComplete } from './_useReadingComplete';
 import BookmarkButton from '@/components/BookmarkButton';
 import ShareButton from '@/components/ShareButton';
 import JumpToStartButton from '@/components/JumpToStartButton';
@@ -140,6 +141,7 @@ export default function ShivaStrotamReaderScreen({ navigation, route }: Props) {
     });
   }, [chapter, currentIndex, setProgress]);
   useReadDwell('shiva-strotam', chapter?.chapter, chapter ? currentIndex : -1);
+  useReadingComplete(chapter ? currentIndex : -1, verseCount, initialIndex);
 
   const viewabilityConfig = useRef({ itemVisiblePercentThreshold: 60 }).current;
 

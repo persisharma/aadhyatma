@@ -1,0 +1,58 @@
+[
+  {
+    "day": 1,
+    "titleHi": "गंगा तट पर यह कथा कैसे पहुँची?",
+    "titleEn": "How did this story reach the banks of the Ganga?",
+    "count": 5,
+    "listTitleHi": "गंगा तट पर कथा",
+    "listTitleEn": "Katha on the Ganga"
+  },
+  {
+    "day": 2,
+    "titleHi": "धरती को उठाने से एक जीव को बचाने तक",
+    "titleEn": "From lifting the earth to caring for one creature",
+    "count": 5,
+    "listTitleHi": "वराह से जड़ भरत",
+    "listTitleEn": "Varaha to Jada Bharata"
+  },
+  {
+    "day": 3,
+    "titleHi": "एक पुकार, एक शोक और एक बालक की भक्ति",
+    "titleEn": "A cry, a grieving household and a child’s devotion",
+    "count": 5,
+    "listTitleHi": "अजामिल और प्रह्लाद",
+    "listTitleEn": "Ajamila and Prahlada"
+  },
+  {
+    "day": 4,
+    "titleHi": "सरोवर का कमल, बलि का वचन और कान्हा का जन्म",
+    "titleEn": "A lotus, Bali’s promise and Krishna’s birth",
+    "count": 5,
+    "listTitleHi": "गजेन्द्र, बलि और कान्हा",
+    "listTitleEn": "Gajendra, Bali and Krishna"
+  },
+  {
+    "day": 5,
+    "titleHi": "नन्द के आँगन से गिरिराज की छाँव तक",
+    "titleEn": "From Nanda’s courtyard to the shelter of Govardhan",
+    "count": 6,
+    "listTitleHi": "कृष्ण और गोवर्धन",
+    "listTitleEn": "Krishna and Govardhan"
+  },
+  {
+    "day": 6,
+    "titleHi": "ब्रज की पुकार, मथुरा की प्रतीक्षा और विदर्भ का पत्र",
+    "titleEn": "Braj calls, Mathura waits and a letter leaves Vidarbha",
+    "count": 5,
+    "listTitleHi": "ब्रज से विदर्भ",
+    "listTitleEn": "From Braj to Vidarbha"
+  },
+  {
+    "day": 7,
+    "titleHi": "द्वारका से फिर उसी गंगा तट तक",
+    "titleEn": "From Dwarka back to the banks of the Ganga",
+    "count": 5,
+    "listTitleHi": "द्वारका से गंगा तट",
+    "listTitleEn": "Dwarka to the Ganga"
+  }
+]

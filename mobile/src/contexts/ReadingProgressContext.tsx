@@ -15,7 +15,11 @@ export type ReadingProgress = {
 
 type ProgressMap = Record<string, ReadingProgress>;
 
+type LoadState = 'loading' | 'ready' | 'unavailable' | 'retrying';
+
 type ReadingProgressContextValue = {
+  loadState: LoadState;
+  retryRead: () => void;
   progress: ProgressMap;
   isLoading: boolean;
   /** Latest position across all subsections of a source (drives the book-level resume sheet). */
@@ -30,6 +34,8 @@ type ReadingProgressContextValue = {
 };
 
 const ReadingProgressContext = createContext<ReadingProgressContextValue>({
+  loadState: 'loading',
+  retryRead: () => {},
   progress: {},
   isLoading: true,
   getProgress: () => undefined,
@@ -85,7 +91,9 @@ function migrate(map: unknown): { items: ProgressMap; changed: boolean } {
 
 export function ReadingProgressProvider({ children }: { children: React.ReactNode }) {
   const [progress, setProgressState] = useState<ProgressMap>({});
-  const [isLoading, setIsLoading] = useState(true);
+  const [loadState, setLoadState] = useState<LoadState>('loading');
+  const manualRead = useRef<(() => void) | null>(null);
+  const retryRead = useCallback(() => manualRead.current?.(), []);
   const { logRead } = useUserActivity();
   // Ref mirrors keep the mutators identity-stable (same pattern as
   // UserActivityContext's activityRef). Every reader screen puts setProgress
@@ -102,28 +110,39 @@ export function ReadingProgressProvider({ children }: { children: React.ReactNod
     let active = true;
     let timer: ReturnType<typeof setTimeout>;
     const delays = [1000, 3000];
-    async function hydrate(attempt: number) {
+    async function hydrate(attempt: number | 'manual') {
       try {
         const raw = await AsyncStorage.getItem(STORAGE_KEY);
         if (!active) return;
         const { items, changed } = migrate(raw === null ? {} : JSON.parse(raw));
-        if (changed) {
+        // A manual recheck is read-only, even when legacy keys need migrating.
+        if (changed && attempt !== 'manual') {
           void AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(items)).catch(() => undefined);
         }
         progressRef.current = items;
         loadingRef.current = false;
         setProgressState(items);
-        setIsLoading(false);
+        setLoadState('ready');
       } catch {
         // Keep the original bytes and every mutation gated until a whole map is readable.
-        if (active && attempt < delays.length) {
+        if (!active) return;
+        if (attempt !== 'manual' && attempt < delays.length) {
           timer = setTimeout(() => void hydrate(attempt + 1), delays[attempt]);
+        } else {
+          setLoadState('unavailable');
+          manualRead.current = () => {
+            // Consume the action synchronously so rapid taps issue only one read.
+            manualRead.current = null;
+            setLoadState('retrying');
+            void hydrate('manual');
+          };
         }
       }
     }
     void hydrate(0);
     return () => {
       active = false;
+      manualRead.current = null;
       loadingRef.current = true;
       clearTimeout(timer);
     };
@@ -207,7 +226,7 @@ export function ReadingProgressProvider({ children }: { children: React.ReactNod
 
   return (
     <ReadingProgressContext.Provider
-      value={{ progress, isLoading, getProgress, getChapterProgress, setProgress, clearProgress, clearChapterProgress }}
+      value={{ progress, loadState, retryRead, isLoading: loadState !== 'ready', getProgress, getChapterProgress, setProgress, clearProgress, clearChapterProgress }}
     >
       {children}
     </ReadingProgressContext.Provider>

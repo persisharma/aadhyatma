@@ -99,3 +99,37 @@ describe.each([31,107,108])('full Vishnu unit %s', position => {
   expect(text).toContain(contentByLang(lang,payload.verses[position].meaningHi,payload.verses[position].meaningEn));
  });
 });
+
+describe('restored recitation and existing saved slots', () => {
+  const cases = [
+    [1, 0, 0], [1, 23, 23], [1, 26, 26],
+    [4, 0, 0], [4, 17, 9], [4, 9, 10], [4, 11, 23], [4, 33, 33],
+  ] as const;
+
+  test.each(['hi', 'en', 'gu', 'kn'] as const)('opens the requested saved slot in %s', lang => {
+    const { contentByLang } = jest.requireActual<typeof import('@/utils/localize')>('@/utils/localize');
+    for (const [chapter, slot, readingPosition] of cases) {
+      const payload = getActualData.getVishnuSahasranamaChapter(chapter);
+      const expected = payload.verses[slot];
+      expect(expected.number).toBe(readingPosition);
+      let tree: TestRenderer.ReactTestRenderer;
+      act(() => {
+        tree = createReader(<GitaLanguageProvider initialLang={lang}><ShareProvider>
+          <VishnuSahasranamaReaderScreen navigation={navigation} route={{ ...route, params: { chapter, initialIndex: slot } }}/>
+        </ShareProvider></GitaLanguageProvider>);
+      });
+      const page = tree!.root.findAllByType(Text).flatMap(node => node.props.children).flat(Infinity).join(' ');
+      expect(page).toContain(contentByLang(lang, expected.meaningHi, expected.meaningEn));
+    }
+  });
+
+  test('old slots retain their IDs and each printed closing verse has one position', () => {
+    const verses = getActualData.getVishnuSahasranamaChapter(4).verses;
+    expect(verses.map(v => v.id)).toEqual(verses.map((_, slot) => `vs-4-${slot}`));
+    expect(verses.map(v => v.number).sort((a, b) => a - b)).toEqual(Array.from({ length: 34 }, (_, i) => i));
+    expect(verses[9].sanskrit[0]).toContain('वासुदेवाश्रयो');
+    expect(verses[11].sanskrit[1]).toContain('पद्मपत्रविशालाक्ष');
+    expect(verses[17].sanskrit[0]).toContain('दुर्गाण्यतितरत्याशु');
+    expect(verses[33].sanskrit.at(-1)).toContain('ॐ तत् सत्');
+  });
+});

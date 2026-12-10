@@ -11,6 +11,7 @@ import { pillTextStyle, meaningToken } from '@/utils/langType';
 import { useBookmarks } from '@/contexts/BookmarksContext';
 import { useReadingProgress } from '@/contexts/ReadingProgressContext';
 import { useReadDwell } from './_useReadDwell';
+import { useReadingComplete } from './_useReadingComplete';
 import ReaderHeader from '@/components/ReaderHeader';
 import ReaderPageCounter from '@/components/ReaderPageCounter';
 import { useReaderJump } from './_useReaderJump';
@@ -73,6 +74,7 @@ export default function BhajanReaderScreen({ navigation, route }: Props) {
     setProgress({ sourceId, verseIndex: currentIndex, updatedAt: Date.now() });
   }, [bhajan, sourceId, currentIndex, setProgress, navigation]);
   useReadDwell(sourceId, undefined, currentIndex);
+  useReadingComplete(currentIndex, verses.length, initialIndex);
 
   const viewabilityConfig = useRef({ itemVisiblePercentThreshold: 60 }).current;
 

@@ -16,7 +16,7 @@ import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
 import { useGitaLanguage, type Lang } from '@/data/gita/language';
 import { backLabel } from '@/utils/a11yLabels';
-import { contentByLang, pick } from '@/utils/localize';
+import { contentByLang, pick, isDevanagariLang } from '@/utils/localize';
 import { cardFontByLang, isLatinLang } from '@/utils/langType';
 import { useNewContent, templeNewKey } from '@/contexts/NewContentContext';
 import BackgroundLayer from '@/components/BackgroundLayer';
@@ -56,6 +56,8 @@ function categoryLabel(key: CategoryKey, lang: Lang): string {
       en: 'Other Famous Temples',
       gu: 'અન્ય પ્રસિદ્ધ તીર્થ',
       kn: 'ಇತರ ಪ್ರಸಿದ್ಧ ತೀರ್ಥ',
+      mr: 'इतर प्रसिद्ध तीर्थ',
+      te: 'ఇతర ప్రసిద్ధ తీర్థాలు',
     });
   const m = groupMeta[key];
   return contentByLang(lang, m.nameHi, m.nameEn);
@@ -97,7 +99,7 @@ export default function TheerthMapScreen({ navigation, route }: Props) {
               ? group
                 ? categoryLabel(group, lang)
                 : drillStateTitle(stateEn!, lang)
-              : pick(lang, { hi: 'तीर्थ', en: 'Theerth', gu: 'તીર્થ', kn: 'ತೀರ್ಥ' })
+              : pick(lang, { hi: 'तीर्थ', en: 'Theerth', gu: 'તીર્થ', kn: 'ತೀರ್ಥ', mr: 'तीर्थ', te: 'తీర్థాలు' })
           }
           onBack={() => navigation.goBack()}
           colors={colors}
@@ -254,7 +256,7 @@ function Listing({
         const card = (
           <BrowseCard
             name={c.label}
-            meta={`${c.count} ${pick(lang, { hi: 'तीर्थ', en: 'temples', gu: 'તીર્થ', kn: 'ತೀರ್ಥ' })}`}
+            meta={`${c.count} ${pick(lang, { hi: 'तीर्थ', en: 'temples', gu: 'તીર્થ', kn: 'ತೀರ್ಥ', mr: 'तीर्थ', te: 'తీర్థాలు' })}`}
             hasNew={c.hasNew}
             lang={lang}
             colors={colors}
@@ -306,7 +308,7 @@ function DrillIn({
     const node = findNodeHandle(titleRef.current);
     if (node != null) AccessibilityInfo.setAccessibilityFocus(node);
   };
-  const chooseTitle = pick(lang, { hi: 'तीर्थ चुनें', en: 'Choose a temple', gu: 'તીર્થ પસંદ કરો', kn: 'ತೀರ್ಥವನ್ನು ಆರಿಸಿ' });
+  const chooseTitle = pick(lang, { hi: 'तीर्थ चुनें', en: 'Choose a temple', gu: 'તીર્થ પસંદ કરો', kn: 'ತೀರ್ಥವನ್ನು ಆರಿಸಿ', mr: 'तीर्थ निवडा', te: 'తీర్థం ఎంచుకోండి' });
   const mapWidth = Math.min(screenWidth - 2 * spacing.xxl, 320);
 
   const pins: IndiaMapPin[] = useMemo(
@@ -349,7 +351,7 @@ function DrillIn({
         width={mapWidth}
         fontScale={fontScale}
         chooser={{
-          label: count => `${chooseTitle} (${count}): ${pick(lang, { en: 'Nearby temples', hi: 'आस-पास के तीर्थ', gu: 'નજીકનાં તીર્થ', kn: 'ಹತ್ತಿರದ ತೀರ್ಥಗಳು' })}`,
+          label: count => `${chooseTitle} (${count}): ${pick(lang, { en: 'Nearby temples', hi: 'आस-पास के तीर्थ', gu: 'નજીકનાં તીર્થ', kn: 'ಹತ್ತಿರದ ತೀರ್ಥಗಳು', mr: 'जवळची तीर्थे', te: 'సమీప తీర్థాలు' })}`,
           open: setSelection,
         }}
         onPinPress={onTemplePress}
@@ -372,6 +374,8 @@ function DrillIn({
           en: 'Tap a pin to read the temple’s story',
           gu: 'પિન સ્પર્શ કરી મંદિરની કથા વાંચો',
           kn: 'ಪಿನ್ ಸ್ಪರ್ಶಿಸಿ ದೇವಸ್ಥಾನದ ಕಥೆ ಓದಿ',
+          mr: 'पिनला स्पर्श करून मंदिराची कथा वाचा',
+          te: 'పిన్‌ను తాకి ఆలయ కథ చదవండి',
         })}
       </Text>
       {list.map(renderRow)}
@@ -473,7 +477,7 @@ function BrowseCard({
         ? fontFamilies.gujaratiBold
         : lang === 'kn'
           ? fontFamilies.kannadaBold
-          : lang === 'hi'
+          : lang === 'te' ? fontFamilies.teluguBold : isDevanagariLang(lang)
             ? typography.cardHindi.fontFamily
             : fontFamilies.latinBold,
     fontSize: isLatinLang(lang) ? 19 : 17,

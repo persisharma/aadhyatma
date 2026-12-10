@@ -34,6 +34,7 @@
     "@expo-google-fonts/noto-serif-devanagari": "^0.4.1",
     "@expo-google-fonts/noto-serif-gujarati": "^0.4.2",
     "@expo-google-fonts/noto-serif-kannada": "^0.4.2",
+    "@expo-google-fonts/noto-serif-telugu": "^0.4.2",
     "@expo-google-fonts/tiro-devanagari-sanskrit": "^0.4.1",
     "@react-native-async-storage/async-storage": "2.2.0",
     "@react-navigation/bottom-tabs": "^7.15.12",
@@ -59,6 +60,7 @@
     "expo-speech": "14.0.8",
     "expo-splash-screen": "31.0.13",
     "expo-status-bar": "~3.0.9",
+    "expo-store-review": "~9.0.9",
     "expo-tracking-transparency": "6.0.8",
     "expo-updates": "~29.0.20",
     "phosphor-react-native": "^3.0.6",
@@ -92,6 +94,7 @@
   "expo": {
     "autolinking": {
       "android": {
+        "exclude": ["expo-store-review"],
         "buildFromSource": [
           "expo-notifications",
           "expo-splash-screen",

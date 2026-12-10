@@ -2,7 +2,7 @@ import React from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
 import { FlatList, Text } from 'react-native';
 import { contentByLang } from '@/utils/localize';
-import { toGujarati, toKannada } from '@/utils/transliterate';
+import { toGujarati, toKannada, toTelugu } from '@/utils/transliterate';
 jest.mock('expo-linear-gradient', () => {
   const React = require('react');
   const { View } = require('react-native');
@@ -112,6 +112,7 @@ test('reader preserves complete teaching and shares it without internal research
     expect(JSON.stringify(share)).not.toMatch(/referenceUrls|verificationNote|https?:/);
     // The sheet names an explanation, and hashtags name the feature rather than the question.
     expect(share.sheetTitle).toEqual(expect.objectContaining({ hi: 'यह परिचय साझा करें', en: 'Share this explanation' }));
+    for (const code of ['hi', 'en', 'gu', 'kn', 'mr', 'te'] as const) expect(share.sheetTitle?.[code]).toBeTruthy();
     expect(share.tagNameHi ?? share.sectionNameHi).toBe('ऐसा क्यों?');
     expect(share.tagNameEn ?? share.sectionNameEn).toBe('Why do we do this?');
   }
@@ -168,7 +169,7 @@ test('month card shows at most three questions and opens month hub; sparse/adhik
   }
 });
 
-for (const lang of ['hi', 'en', 'gu', 'kn'] as const) {
+for (const lang of ['hi', 'en', 'gu', 'kn', 'mr', 'te'] as const) {
   for (const size of ['M', 'L'] as const) {
     test(`${lang}/${size}: customs question, complete story and share retain the selected script`, async () => {
       const entry = getPratha('K6')!;
@@ -200,6 +201,7 @@ test('regional search uses the same script as the displayed question', () => {
   const entry = getPratha('K6')!;
   expect(matchesPratha(entry, toGujarati('तुलसी विवाह'))).toBe(true);
   expect(matchesPratha(entry, toKannada('तुलसी विवाह'))).toBe(true);
+  expect(matchesPratha(entry, toTelugu('तुलसी विवाह'))).toBe(true);
 });
 
 test('every published story keeps its regional/folk context but no research fields in its public projection', () => {

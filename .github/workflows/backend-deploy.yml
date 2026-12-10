@@ -1,0 +1,85 @@
+name: Backend deploy
+
+# Deploys the metrics/analytics backend to the existing Oracle VM whenever it
+# changes, and after an OTA push / new build, so the server is always at least as
+# new as the clients calling it. Runs the test + compat gate first; deploy only
+# if green.
+#
+# Required repo secrets (configured 2026-12-07; values stay in GitHub only):
+#   ORACLE_SSH_KEY     private key for the VM (ubuntu user) — never commit it
+#   ORACLE_SSH_TARGET  e.g. ubuntu@<vm-public-ip>
+#   ORACLE_SSH_HOST    the VM host/ip (for known_hosts)
+#
+# To also fire this after a native build, add that workflow's name to the
+# `workflow_run.workflows` list below, or have it call the GitHub API with a
+# `repository_dispatch` of type `new-build`.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'backend/**'
+      - '.github/workflows/backend-deploy.yml'
+  workflow_dispatch:
+  repository_dispatch:
+    types: [ota-push, new-build]
+  workflow_run:
+    workflows: ['OTA Push']
+    types: [completed]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      - run: npx prisma generate
+      - run: npx tsc --noEmit
+      - run: npx jest # includes the v1 backward-compat gate (contract-compat.test.ts)
+
+  deploy:
+    needs: test
+    # Skip a deploy triggered by a FAILED upstream OTA/build run.
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    concurrency:
+      group: backend-deploy
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up SSH
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s' "${{ secrets.ORACLE_SSH_KEY }}" > ~/.ssh/oracle_key
+          chmod 600 ~/.ssh/oracle_key
+          ssh-keyscan -H "${{ secrets.ORACLE_SSH_HOST }}" >> ~/.ssh/known_hosts 2>/dev/null || true
+      - name: Deploy to Oracle VM
+        env:
+          SSH_TARGET: ${{ secrets.ORACLE_SSH_TARGET }}
+          SSH_KEY: /home/runner/.ssh/oracle_key
+        run: bash backend/deploy/oracle/deploy-existing-vm.sh
+      - name: Public health check
+        run: |
+          for path in heartbeat events; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://api.incardible.in/api/mobile/$path" || true)
+            echo "api.incardible.in GET /api/mobile/$path -> $code (expect 405)"
+            [ "$code" = "405" ] || { echo "Health check failed"; exit 1; }
+          done
+          if getent ahostsv4 api.vedansh.app >/dev/null 2>&1; then
+            code=$(curl -s -o /dev/null -w '%{http_code}' https://api.vedansh.app/api/mobile/heartbeat || true)
+            echo "api.vedansh.app GET /api/mobile/heartbeat -> $code (expect 405)"
+            [ "$code" = "405" ] || { echo "Vedansh host health check failed"; exit 1; }
+          else
+            echo "api.vedansh.app DNS is not live yet; dual-host health check skipped"
+          fi
+          # NOTE: the deploy script switches the `current` symlink atomically. On a
+          # failed health check, roll back by repointing `current` to the previous
+          # release dir and `systemctl restart vedansh-metrics` (manual for now).

@@ -1,0 +1,53 @@
+appId: com.prashantsharma.vedansh
+---
+- runFlow: _launch.yaml
+- runFlow: _open-reading-library.yaml
+- assertVisible: { id: library-granth-katha-vachan }
+- takeScreenshot: pustakalay-granth-grid
+- scrollUntilVisible:
+    element: { id: library-vrat-kathas }
+    direction: DOWN
+    centerElement: true
+- takeScreenshot: pustakalay-vrat-shortcut
+- tapOn: { id: library-vrat-kathas }
+- extendedWaitUntil:
+    visible: { id: katha-search }
+    timeout: 15000
+- tapOn: "Back|वापस"
+- assertVisible: { id: library-vrat-kathas }
+- scrollUntilVisible:
+    element: { id: reading-library-search }
+    direction: UP
+- tapOn: { id: reading-library-search }
+- inputText: Katha Vachan
+- tapOn: { id: library-granth-katha-vachan }
+- extendedWaitUntil:
+    visible: { id: katha-chapter-1 }
+    timeout: 15000
+- assertVisible: { id: katha-chapter-2 }
+- takeScreenshot: pustakalay-katha-fresh
+- tapOn: { id: katha-chapter-1 }
+- assertVisible: 'अर्जुन का धनुष क्यों छूटा\?'
+- swipe: { direction: LEFT }
+- assertVisible: '2 / 3'
+- tapOn: "Back|वापस"
+- assertVisible: { id: katha-chapter-1 }
+- takeScreenshot: pustakalay-katha-progress
+- tapOn: "Back|वापस"
+- assertVisible: Katha Vachan
+- assertVisible: { id: library-granth-katha-vachan }
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: { id: home-settings }
+    timeout: 30000
+- runFlow: _open-reading-library.yaml
+- tapOn: { id: reading-library-search }
+- inputText: Katha Vachan
+- tapOn: { id: library-granth-katha-vachan }
+- tapOn: Resume reading
+- assertVisible: '2 / 3'
+- tapOn: "Back|वापस"
+- assertVisible: { id: katha-chapter-1 }
+- tapOn: "Back|वापस"
+- assertVisible: { id: library-granth-katha-vachan }

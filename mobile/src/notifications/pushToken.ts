@@ -1,12 +1,9 @@
 /**
  * Remote device registration: the glue.
  *
- * One job: on every open, register this install's **device id** (our own
- * permission-free install id), and — once the notification permission is
- * *already* granted — attach the Expo push token to it, so a server can push to
- * a device it captured earlier. Capture runs regardless of permission, so every
- * install is registered, not only the ones that accept push. Registration only
- * happens when an endpoint **and** an API key are configured.
+ * Capture this install's anonymous id and, once permission is granted, its
+ * Expo push token. With an endpoint and API key configured, the v1 registry
+ * accepts registrations containing a non-empty deviceIds array.
  *
  * ## What this module deliberately does NOT do
  *
@@ -43,10 +40,11 @@
  *
  * `installId` and `platform` are always present; `pushToken` (and the kept
  * back-compat `deviceIds`) appear only once notifications are granted. The
- * server joins the push token to the install id. The client re-registers only
- * when the `installId|pushToken` fingerprint changes — i.e. the first open, the
- * token first appearing, or a rotation — and the once-only local-storage guard
- * skips the call otherwise.
+ * token-bearing request sends `x-vedansh-install-link: required`. A supporting
+ * server acknowledges both the legacy token write and the install link. An
+ * older server ignores the header and keeps its v1 status semantics.
+ * A saved `installId|pushToken` fingerprint skips the call on later opens
+ * until the token or install id changes.
  *
  * **The status code is the whole protocol**, because it decides what the client
  * does next (`classifyUploadResponse`):
@@ -83,9 +81,8 @@ import {
 
 /**
  * Outcome of one sync attempt. Every value is a normal, expected end state —
- * none of them is an error the user should ever see. There is no "not-granted"
- * or "no-token" end state anymore: the install id registers on open regardless
- * of permission, and the push token is simply attached when it is available.
+ * none of them is an error the user should ever see. The v1 registry rejects
+ * tokenless requests because they omit deviceIds.
  *
  * - `captured` — install id (and token, if granted) stored locally; no endpoint
  *   or key configured, so nothing left the device.
@@ -165,7 +162,8 @@ async function readExpoPushToken(): Promise<string | null> {
 async function attemptUpload(
   endpoint: string,
   body: string,
-  apiKey: string
+  apiKey: string,
+  requireInstallLink: boolean
 ): Promise<number | null> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), PUSH_SYNC_TIMEOUT_MS);
@@ -175,6 +173,7 @@ async function attemptUpload(
       headers: {
         'content-type': 'application/json',
         authorization: `Bearer ${apiKey}`,
+        ...(requireInstallLink && { 'x-vedansh-install-link': 'required' }),
       },
       body,
       signal: controller.signal,
@@ -224,11 +223,14 @@ async function runSync(now: number): Promise<PushTokenSyncResult> {
   const lastRegistered = await read(PUSH_TOKEN_SYNC_KEY);
   if (!shouldRegisterDevice(lastRegistered, fingerprint)) return { status: 'unchanged', token };
 
-  const body = JSON.stringify(
-    buildDeviceRegistrationBody({ installId, platform: Platform.OS, pushToken: token })
-  );
+  const registration = buildDeviceRegistrationBody({
+    installId,
+    platform: Platform.OS,
+    pushToken: token,
+  });
+  const body = JSON.stringify(registration);
   const { outcome } = await runUploadWithRetry({
-    attempt: () => attemptUpload(endpoint, body, apiKey),
+    attempt: () => attemptUpload(endpoint, body, apiKey, !!registration.pushToken),
     sleep,
     installId,
   });

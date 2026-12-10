@@ -1,5 +1,6 @@
 /** Pure ritual windows, distinct from Choghadiya. Source ledger and exclusions:
  * docs/reviews/festival-muhurat.md. No year-table/fallback-city dates. */
+import { sankashtiOccurrenceName } from './sankashtiNames';
 import { OBSERVANCE_RULES } from './festivals';
 import { matchesRuleOnDateSteps } from './festivalEngine';
 import { crossingAfter, elongationAt, tithiSpan, type Span } from './dayRuleInstants';
@@ -93,11 +94,16 @@ export function* findTimingOccurrences(day: Date, options: ScanOptions, lenses: 
   }
   return found;
 }
-export function solveOccasion({ profile: r, date, rule }: TimingOccurrence, days: readonly DayInputs[]): OccasionTiming {
+export function solveOccasion({ profile: r, date, rule }: TimingOccurrence, days: readonly DayInputs[], location?: ScanOptions['location']): OccasionTiming {
   if (r.recipe === 'guidance') return occasionGuidance(rule, date);
   const at = (offset: number) => days.find(d => +dayAt(d.p.date, 0) === +dayAt(date, offset));
   const current = at(0), tomorrow = at(1);
   const out: OccasionTiming = { id: r.id, ruleId: r.ruleId, date, nameHi: r.nameHi ?? rule.nameHi, nameEn: r.nameEn ?? rule.nameEn, motif: r.motif, windows: [] };
+  if (rule.id === 'sankashti-chaturthi-vrat') {
+    const name = sankashtiOccurrenceName(date, location);
+    out.nameHi = name.isAngarki ? name.nameHi + ' · अंगारकी' : name.nameHi;
+    out.nameEn = name.isAngarki ? name.nameEn + ' · Angarki' : name.nameEn;
+  }
   if (!current || !tomorrow || current.p.sunset <= current.p.sunrise) return out;
   const p = current.p;
   const day = (a: number, b: number) => fraction(p.sunrise, p.sunset, a, b);

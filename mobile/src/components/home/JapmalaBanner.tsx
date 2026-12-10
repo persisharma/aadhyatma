@@ -4,9 +4,12 @@ import Svg, { Defs, LinearGradient as SvgGradient, Path, Stop, Text as SvgText }
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useTilePress } from '@/contexts/TilePressContext';
 import { useJapamCounter } from '@/contexts/JapamCounterContext';
-import { useGitaLanguage } from '@/data/gita/language';
+import { useGitaLanguage, type Lang } from '@/data/gita/language';
 import { findJapamMantra, JAPAM_BEADS_PER_ROUND } from '@/data/japam';
 import { getPracticeHymn } from '@/data/practiceHymn';
+import { library } from '@/data/texts';
+import { navigateReadingLink, navigateToEntryStart, navigateToProgress } from '@/navigation/entryRoutes';
+import { useReadingProgress } from '@/contexts/ReadingProgressContext';
 import type { HomeStackParamList } from '@/navigation/types';
 import { contentByLang, pick } from '@/utils/localize';
 import AppIcon from '@/components/AppIcon';
@@ -18,7 +21,7 @@ const curve =
 const loopLength = 416.63;
 // ananta-jap.jpg is 1102 × 292.
 export const JAPMALA_ART_RATIO = 1102 / 292;
-const numerals = { hi: 'hi-IN-u-nu-deva', gu: 'gu-IN-u-nu-gujr', kn: 'kn-IN-u-nu-knda', en: 'en-IN' };
+const numerals: Record<Lang, string> = { hi: 'hi-IN-u-nu-deva', gu: 'gu-IN-u-nu-gujr', kn: 'kn-IN-u-nu-knda', en: 'en-IN', mr: 'mr-IN-u-nu-deva', te: 'te-IN-u-nu-telu' };
 
 export default function JapmalaBanner({
   navigation,
@@ -29,6 +32,7 @@ export default function JapmalaBanner({
   const press = useTilePress();
   const { fontScale } = useWindowDimensions();
   const { entries, recitations, getEntry } = useJapamCounter();
+  const { getProgress } = useReadingProgress();
   const fmt = React.useMemo(() => new Intl.NumberFormat(numerals[lang]), [lang]);
   const mantraId = React.useMemo(
     () =>
@@ -55,16 +59,39 @@ export default function JapmalaBanner({
       ? contentByLang(lang, 'सीता राम', 'Sita Ram')
       : contentByLang(lang, mantra.nameHi, mantra.nameEn);
   // The banner's job is to lead to the Japmala section, so its name is the title.
-  const label = pick(lang, { hi: 'जपमाला', en: 'Japmala', gu: 'જપમાળા', kn: 'ಜಪಮಾಲೆ' });
+  const label = pick(lang, { hi: 'जपमाला', en: 'Japmala', gu: 'જપમાળા', kn: 'ಜಪಮಾಲೆ', mr: 'जपमाळ', te: 'జపమాల' });
   const fontFamily = titleFontByLang(lang);
   const stat = hymn
     ? contentByLang(lang, 'पाठ', 'recitations')
     : fmt.format(beads.rounds) + ' ' + contentByLang(lang, 'माला', beads.rounds === 1 ? 'mala' : 'malas');
-  // The banner is one door into the Japmala section (owner's direction, 19 Nov
-  // 2026): it shows the last practice and its count, but nothing is counted on
-  // Home. Counting, choosing and starting all happen in the section itself.
+  // The banner shows the last practice and its count, but nothing is counted on
+  // Home. The banner body is one door into the Japmala section (owner's
+  // direction, 19 Nov 2026): choosing and counting happen in the section itself.
   const openSection = () =>
     navigation.navigate('CategoryList', { categoryId: hymn ? 'stotram' : 'japam', practice: true });
+  // The round chevron is a resume shortcut (owner's direction, 8 Dec 2026): it
+  // reopens the last visited jap — the JapamCounter for a mantra, or the stotram
+  // reader for a hymn — exactly what the banner previews. The section list is
+  // pushed underneath first, so Back from the resumed jap lands on the Japmala
+  // listing (then Back again to Home) rather than jumping straight to Home.
+  const openLast = () => {
+    openSection();
+    if (hymn) {
+      if (navigateReadingLink(navigation, hymn.id)) return;
+      // Resume where the user left off, not verse 0 — otherwise opening the hymn
+      // and auto-saving would overwrite their saved position (same resume rule as
+      // the section's own listing cards).
+      const progress = getProgress(hymn.id);
+      if (progress) {
+        navigateToProgress(navigation, progress);
+        return;
+      }
+      const entry = library.find((e) => e.id === hymn.id);
+      if (entry) navigateToEntryStart(navigation, entry);
+      return;
+    }
+    navigation.navigate('JapamCounter', { mantraId });
+  };
   return (
     <View testID="home-japa-banner" style={styles.banner}>
       {/* The painting keeps its own proportions: its frame is as tall as the banner,
@@ -84,7 +111,7 @@ export default function JapmalaBanner({
         testID="home-japa-choose"
         accessibilityRole="button"
         accessibilityLabel={
-          pick(lang, { hi: 'जपमाला खोलें', en: 'Open Japmala', gu: 'જપમાળા ખોલો', kn: 'ಜಪಮಾಲೆ ತೆರೆಯಿರಿ' }) + ' · ' + title
+          pick(lang, { hi: 'जपमाला खोलें', en: 'Open Japmala', gu: 'જપમાળા ખોલો', kn: 'ಜಪಮಾಲೆ ತೆರೆಯಿರಿ', mr: 'जपमाळ उघडा', te: 'జపమాల తెరవండి' }) + ' · ' + title
         }
         accessibilityValue={{ text: fmt.format(count) + ' ' + stat }}
         style={({ pressed }) => [styles.door, pressed && styles.pressed]}
@@ -149,10 +176,30 @@ export default function JapmalaBanner({
             <Text style={{ fontFamily, fontSize: 12, color: '#694324' }}>{stat}</Text>
           </View>
         </View>
-        {/* A drawn cue, not a second button: the whole banner is the target. */}
-        <View style={styles.open}>
-          <AppIcon name="next" size={22} color="#fff5d9" />
-        </View>
+      </Pressable>
+      {/* The round chevron is its own button: it resumes the last visited jap,
+          while the banner body opens the section list. */}
+      <Pressable
+        testID="home-japa-resume"
+        accessibilityRole="button"
+        accessibilityLabel={
+          pick(lang, {
+            hi: 'अंतिम जप जारी रखें',
+            en: 'Resume last jap',
+            gu: 'છેલ્લો જપ ચાલુ રાખો',
+            kn: 'ಕೊನೆಯ ಜಪ ಮುಂದುವರಿಸಿ',
+            mr: 'शेवटचा जप पुढे सुरू ठेवा',
+            te: 'చివరి జపం కొనసాగించండి',
+          }) +
+          ' · ' +
+          title
+        }
+        style={({ pressed }) => [styles.open, pressed && styles.pressed]}
+        onPressIn={() => press.beginTilePress(openLast)}
+        onPressOut={press.finishTilePress}
+        onPress={() => press.activateTile(openLast)}
+      >
+        <AppIcon name="next" size={22} color="#fff5d9" />
       </Pressable>
     </View>
   );

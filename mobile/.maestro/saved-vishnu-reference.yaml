@@ -1,0 +1,37 @@
+appId: com.prashantsharma.vedansh
+---
+- runFlow: _launch.yaml
+- scrollUntilVisible:
+    element: { id: home-japa-banner }
+    direction: DOWN
+- tapOn: { id: home-japa-choose }
+- tapOn: { id: practice-tab-stotram }
+- scrollUntilVisible:
+    element: { text: 'Vishnu Sahasranama\..*Tap to open\.' }
+    direction: DOWN
+- tapOn: 'Vishnu Sahasranama\..*Tap to open\.'
+- tapOn: English
+- tapOn: 'Chapter 4\. Phalashruti and Closing Prayers\. 34 verses\. Tap to open\.'
+- tapOn: { id: reader-page-counter }
+- tapOn: { id: page-jump-page-10 }
+- tapOn: { id: page-jump-open }
+- assertVisible: 'Verse 4\.9\..*'
+- tapOn: Add bookmark
+- tapOn: { text: Maybe later, optional: true }
+- tapOn: Back
+- tapOn: Back
+- tapOn: 'Vishnu Sahasranama\..*Tap to open\.'
+- assertVisible: 'Verse 4\.9'
+- takeScreenshot: vishnu-resume-reference
+- tapOn: Resume reading
+- assertVisible: 'Verse 4\.9\..*'
+- runFlow: _open-settings.yaml
+- scrollUntilVisible:
+    element: { text: 'Wishlist, 1 verse saved' }
+- tapOn: 'Wishlist, 1 verse saved'
+- assertVisible: 'Vishnu Sahasranama, Verse 4\.9'
+- assertVisible: 'Remove: Vishnu Sahasranama, Verse 4\.9'
+- takeScreenshot: vishnu-saved-reference
+- tapOn: { id: 'saved-verse-vishnu-sahasranama:4:17' }
+- assertVisible: 'Verse 4\.9\..*'
+- assertVisible: Remove bookmark

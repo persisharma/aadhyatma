@@ -48,13 +48,13 @@ const MONTHS_HI = ['जनवरी','फ़रवरी','मार्च','अ
 function weekdayName(dateMs: number, lang: Lang): string {
   const wd = new Date(dateMs).getDay();
   if (lang === 'en') return VARA_NAMES_EN[wd];
-  if (lang === 'hi') return VARA_NAMES_HI[wd];
+  if (lang === 'hi' || lang === 'mr') return VARA_NAMES_HI[wd];
   return transliterateDevanagari(VARA_NAMES_HI[wd], lang);
 }
 
 function rashiName(index: number, lang: Lang): string {
   if (lang === 'en') return RASHI_NAMES_EN[index];
-  if (lang === 'hi') return RASHI_NAMES_HI[index];
+  if (lang === 'hi' || lang === 'mr') return RASHI_NAMES_HI[index];
   return transliterateDevanagari(RASHI_NAMES_HI[index], lang);
 }
 

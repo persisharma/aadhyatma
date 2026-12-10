@@ -10,6 +10,7 @@ import { contentByLang } from '@/utils/localize';
 import { useBookmarks } from '@/contexts/BookmarksContext';
 import { useReadingProgress } from '@/contexts/ReadingProgressContext';
 import { useReadDwell } from './_useReadDwell';
+import { useReadingComplete } from './_useReadingComplete';
 import ReaderHeader from '@/components/ReaderHeader';
 import ReaderPageCounter from '@/components/ReaderPageCounter';
 import { useReaderJump } from './_useReaderJump';
@@ -65,7 +66,15 @@ export default function VishnuSahasranamaReaderScreen({ navigation, route }: Pro
   const chapter = useSafeChapter(route.params.chapter, getVishnuSahasranamaChapter, navigation, 'VishnuSahasranamaChapters');
   const listRef = useRef<FlatList<FlatListItem>>(null);
   const verseCount = chapter?.verses.length ?? 0;
-  const initialIndex = clampIndex(route.params.initialIndex, verseCount);
+  // Routes and saved entries address the original array slots. The closing
+  // chapter keeps those slots while displaying the traditional verse order.
+  const slotsInReadingOrder = useMemo(() => {
+    if (!chapter) return [];
+    return chapter.verses.map((_, slot) => slot)
+      .sort((a, b) => chapter.verses[a].number - chapter.verses[b].number);
+  }, [chapter]);
+  const initialSlot = clampIndex(route.params.initialIndex, verseCount);
+  const initialIndex = chapter?.verses[initialSlot]?.number ?? 0;
   const isLastChapter = chapter == null ? true : chapter.chapter >= vishnuSahasranamaChaptersManifest.length;
   const isFirstChapter = chapter == null ? true : chapter.chapter <= 1;
   const data: FlatListItem[] = useMemo(() => {
@@ -84,7 +93,7 @@ export default function VishnuSahasranamaReaderScreen({ navigation, route }: Pro
         });
       }
     }
-    items.push(...chapter.verses);
+    items.push(...slotsInReadingOrder.map((slot) => chapter.verses[slot]));
     if (!isLastChapter) {
       const next = vishnuSahasranamaChaptersManifest[chapter.chapter];
       if (next) {
@@ -98,10 +107,11 @@ export default function VishnuSahasranamaReaderScreen({ navigation, route }: Pro
       }
     }
     return items;
-  }, [chapter, isFirstChapter, isLastChapter]);
+  }, [chapter, isFirstChapter, isLastChapter, slotsInReadingOrder]);
   const offset = isFirstChapter ? 0 : 1;
   const hasNavigatedRef = useRef(false);
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
+  const currentSlot = slotsInReadingOrder[currentIndex] ?? initialSlot;
 
   // Called before the null-chapter early return below, so hook order stays stable;
   // with no chapter it simply has zero pages to speak.
@@ -116,9 +126,10 @@ export default function VishnuSahasranamaReaderScreen({ navigation, route }: Pro
 
   useEffect(() => {
     if (chapter == null) return;
-    setProgress({ sourceId: 'vishnu-sahasranama', chapter: chapter.chapter, verseIndex: currentIndex, updatedAt: Date.now() });
-  }, [chapter, currentIndex, setProgress]);
-  useReadDwell('vishnu-sahasranama', chapter?.chapter, chapter ? currentIndex : -1);
+    setProgress({ sourceId: 'vishnu-sahasranama', chapter: chapter.chapter, verseIndex: currentSlot, updatedAt: Date.now() });
+  }, [chapter, currentSlot, setProgress]);
+  useReadDwell('vishnu-sahasranama', chapter?.chapter, chapter ? currentSlot : -1);
+  useReadingComplete(chapter ? currentSlot : -1, verseCount, initialSlot);
 
   const viewabilityConfig = useRef({ itemVisiblePercentThreshold: 60 }).current;
 
@@ -207,7 +218,7 @@ export default function VishnuSahasranamaReaderScreen({ navigation, route }: Pro
           <AddToRoutineButton sourceId="vishnu-sahasranama" chapter={chapter.chapter} />
           {/* Pinned left, mirroring read-aloud on the right (design.md §35.1). */}
           <View style={[styles.japaSlot, width < 360 && styles.actionSlotNarrow]}>
-            <StartJapaButton navigation={navigation} sourceId="vishnu-sahasranama" chapter={chapter.chapter} verseIndex={currentIndex} />
+            <StartJapaButton navigation={navigation} sourceId="vishnu-sahasranama" chapter={chapter.chapter} verseIndex={currentSlot} />
           </View>
           {/* Pinned right so the toggle group stays centred (design.md §56.2). */}
           <View style={[styles.readAloudSlot, width < 360 && styles.actionSlotNarrow]}>
@@ -228,7 +239,7 @@ export default function VishnuSahasranamaReaderScreen({ navigation, route }: Pro
               if ('__type' in item && item.__type === 'prev-transition') {
                 return <PrevChapterCard width={width} prevTitle={contentByLang(lang, item.prevTitleHi, item.prevTitleEn)} lang={lang} />;
               }
-              const verseIdx = index - offset;
+              const verseIdx = slotsInReadingOrder[index - offset];
               return (
                 <ShivaStrotamVersePage
                   showIllustration={verseIdx === 0}

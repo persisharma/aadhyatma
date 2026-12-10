@@ -1,5 +1,3 @@
-import { useReadingProgress } from '@/contexts/ReadingProgressContext';
-import { useUserActivity } from '@/contexts/UserActivityContext';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AppState, type AppStateStatus } from 'react-native';
 import { useRoutines } from '@/contexts/RoutineContext';
@@ -26,8 +24,6 @@ export default function RoutineReminderScheduler() {
   const { routines, listStatus, doneStatus } = useRoutines();
   const { permissionStatus, isLoading: permissionLoading } = useNotificationPreferences();
   const { lang } = useGitaLanguage();
-  const { isLoading: progressLoading } = useReadingProgress();
-  const { isLoading: activityLoading } = useUserActivity();
   const today = useRoutineToday();
   const [foregroundTick, setForegroundTick] = useState(0);
   const appStateRef = useRef<AppStateStatus>(AppState.currentState);
@@ -69,7 +65,7 @@ export default function RoutineReminderScheduler() {
         return;
       }
       if (permissionStatus !== 'granted' || listStatus !== 'ready') return;
-      if (doneStatus !== 'ready' || progressLoading || activityLoading) {
+      if (doneStatus !== 'ready' || today.completionLoading) {
         await pruneDisabledRoutineReminders(new Set(routines.filter(r => r.reminder).map(r => r.id))).catch(() => undefined);
         return;
       }
@@ -101,7 +97,7 @@ export default function RoutineReminderScheduler() {
     return () => {
       cancelled = true;
     };
-  }, [permissionLoading, listStatus, doneStatus, progressLoading, activityLoading, routines, permissionStatus, completedTodaySignature, lang, foregroundTick]);
+  }, [permissionLoading, listStatus, doneStatus, today.completionLoading, routines, permissionStatus, completedTodaySignature, lang, foregroundTick]);
 
   return null;
 }

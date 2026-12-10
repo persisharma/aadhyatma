@@ -36,8 +36,10 @@ export default function TodayRecommendationsRow({ horizontalGutter }: { horizont
   const { beginTilePress, markTileDrag, finishTilePress, activateTile } = useTilePress();
   const todayKey = useTodayKey();
   const today = React.useMemo(() => new Date(todayKey), [todayKey]);
+  const [calendarSystem] = usePanchangCalendarSystem();
+  const observances = useObservancesForDate(today, calendarSystem);
   const recommendations = React.useMemo(() => {
-    const base = getTodayRecommendationDetails(today);
+    const base = getTodayRecommendationDetails(today, observances);
     // गीता सार is pinned to the lead of the FOR TODAY row every day (design.md
     // §50) — a standing door into the themed Gita readings. Dedupe any copy the
     // vaar tier already produced (गीता सार is a Krishna text, so it surfaces on
@@ -45,7 +47,7 @@ export default function TodayRecommendationsRow({ horizontalGutter }: { horizont
     const gitaSaar = library.find((entry) => entry.id === 'gita-saar');
     if (!gitaSaar || gitaSaar.status !== 'active' || gitaSaar.hidden) return base;
     return [{ entry: gitaSaar }, ...base.filter((r) => r.entry.id !== 'gita-saar')];
-  }, [today]);
+  }, [today, observances]);
   // अबूझ मुहूर्त (PRD-16 §4.2) — resolved off the render path, null on an
   // ordinary day. It rides the ROW rather than `getTodayRecommendationDetails`
   // because that function returns LibraryEntry recommendations and is asserted
@@ -66,8 +68,6 @@ export default function TodayRecommendationsRow({ horizontalGutter }: { horizont
   // occasion, offer the day's दान-यात्रा. Resolved off the same panchang path as
   // DaanPunyaScreen; null (no card) on an ordinary day, so the festival card
   // still leads and the strip is unchanged when there's no covered occasion.
-  const [calendarSystem] = usePanchangCalendarSystem();
-  const observances = useObservancesForDate(today, calendarSystem);
   const daanOccasion = React.useMemo(
     () => observances.map((o) => getDaanOccasionForRule(o.rule.id)).find((occ) => occ != null) ?? null,
     [observances]

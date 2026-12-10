@@ -63,7 +63,7 @@ function dateKey(date: Date): string {
 }
 
 function localizedHi(text: string, lang: Lang): string {
-  return lang === 'hi' || lang === 'en' ? text : transliterateDevanagari(text, lang);
+  return lang === 'hi' || lang === 'mr' || lang === 'en' ? text : transliterateDevanagari(text, lang);
 }
 
 /**

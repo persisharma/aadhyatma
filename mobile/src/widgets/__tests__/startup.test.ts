@@ -5,8 +5,9 @@ import path from 'node:path';
 
 test('startup coordinator keeps planner and Panchang graph behind a dynamic boundary', () => {
   const source = fs.readFileSync(path.join(process.cwd(), 'src/widgets/WidgetCoordinator.tsx'), 'utf8');
-  assert.doesNotMatch(source, /^import .*planPayload/m);
-  assert.match(source, /await import\('\.\/planPayload'\)/);
+  assert.doesNotMatch(source, /^import .*\/(?:planCache|planPayload)/m);
+  assert.match(source, /runWhenIdle\(async \(\) => \{[\s\S]*?require\('\.\/planCache'\)/);
+  assert.match(source, /\(input, isCancelled\) => \{\s*const [^;]*?require\('\.\/planPayload'\)/);
   // Deferred behind the idle queue — through the one helper that wraps
   // `InteractionManager` (`utils/runWhenIdle`, see `runWhenIdleOnly.test.ts`).
   assert.match(source, /runWhenIdle\(/);
@@ -46,7 +47,7 @@ test('both native readers select the running tithi and refresh on its handover',
     assert.match(source, /till/);
   }
   // iOS refreshes by putting a timeline entry ON each solved handover…
-  assert.match(swift, /for segment in day\.tithiSegments \?\? \[\][\s\S]{0,240}dates\.insert/);
+  assert.match(swift, /for segment in day\.liveTithiSegments[\s\S]{0,240}dates\.insert/);
   assert.doesNotMatch(swift, /Text\(p\.tithi\.value\(lang\)\)/);
   // …Android by an AlarmManager wake-up, because updatePeriodMillis is floored
   // at 30 minutes and does not wake a dozing device.

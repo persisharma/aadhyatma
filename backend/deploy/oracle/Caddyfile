@@ -1,0 +1,41 @@
+# Existing production domain. The write-only mobile endpoints are owned by the
+# Vedansh service; all other traffic remains on Maxify for old clients/routes.
+api.incardible.in {
+	encode zstd gzip
+
+	@vedansh_mobile_api path /api/mobile/devices /api/mobile/heartbeat /api/mobile/events
+	handle @vedansh_mobile_api {
+		reverse_proxy 127.0.0.1:3101
+	}
+
+	handle {
+		reverse_proxy 127.0.0.1:3000
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+}
+
+# Primary Vedansh API host. Create a DNS-only A record for api.vedansh.app to
+# the existing Oracle public IP before installing this file; Caddy then obtains
+# and renews its TLS certificate automatically. No unrelated Maxify routes are
+# exposed on the new hostname.
+api.vedansh.app {
+	encode zstd gzip
+
+	@vedansh_mobile_api path /api/mobile/devices /api/mobile/heartbeat /api/mobile/events
+	handle @vedansh_mobile_api {
+		reverse_proxy 127.0.0.1:3101
+	}
+
+	handle {
+		respond 404
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+}

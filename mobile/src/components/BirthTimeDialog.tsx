@@ -10,6 +10,8 @@ const copy = {
   hi: { title: 'जन्म समय · IST', cancel: 'रद्द करें', use: (time: string) => `${time} चुनें` },
   gu: { title: 'જન્મ સમય · IST', cancel: 'રદ કરો', use: (time: string) => `${time} પસંદ કરો` },
   kn: { title: 'ಜನನ ಸಮಯ · IST', cancel: 'ರದ್ದುಮಾಡಿ', use: (time: string) => `${time} ಆಯ್ಕೆಮಾಡಿ` },
+  mr: { title: 'जन्म वेळ · IST', cancel: 'रद्द करा', use: (time: string) => `${time} निवडा` },
+  te: { title: 'జనన సమయం · IST', cancel: 'రద్దు చేయండి', use: (time: string) => `${time} ఎంచుకోండి` },
 };
 
 // Mounted once per edit so dismissing the modal also discards its preview.

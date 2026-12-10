@@ -24,6 +24,7 @@ import {
   type PermissionStatus,
 } from '@/notifications/permissionState';
 import { useGitaLanguage } from '@/data/gita/language';
+import { emitEvent } from '@/analytics/eventBus';
 
 const PREFS_KEY = '@vedansh/notif-prefs';
 const META_KEY = '@vedansh/notif-meta';
@@ -453,8 +454,10 @@ export function NotificationPreferencesProvider({
   const requestPermission = useCallback<
     NotificationPreferencesContextValue['requestPermission']
   >(async () => {
+    void emitEvent('notif_prompt_seen');
     const next = await requestNotificationPermission();
     setPermission(next);
+    void emitEvent('notif_prompt_result', { params: { result: next.status } });
     return next.status;
   }, []);
 

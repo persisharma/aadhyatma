@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { commentaryByLang, meaningByLang, verseLinesByLang } from '@/utils/localize';
 import React, * as mockReact from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
 import { Text, View as mockView } from 'react-native';
@@ -59,12 +60,12 @@ const route = {
   params: { chapter: 1, initialIndex: 0 },
 } as ReaderProps['route'];
 
-test('renders the first Bhagavad Gita verse without throwing', () => {
+test.each(['hi', 'en', 'gu', 'kn'] as const)('renders Gita 1.1 with its meaning and commentary in %s', (lang) => {
   let tree: TestRenderer.ReactTestRenderer | undefined;
 
   act(() => {
     tree = TestRenderer.create(
-      <GitaLanguageProvider initialLang="hi">
+      <GitaLanguageProvider initialLang={lang}>
         <ShareProvider>
           <GitaReaderScreen navigation={navigation} route={route} />
         </ShareProvider>
@@ -78,5 +79,12 @@ test('renders the first Bhagavad Gita verse without throwing', () => {
     .flat(Number.POSITIVE_INFINITY)
     .join(' ');
 
-  assert.ok(renderedText.includes(firstVerse.sanskrit[0]));
+  const verseLine = verseLinesByLang(lang, firstVerse.sanskrit, firstVerse.transliteration, '1.1')[0];
+  const meaning = meaningByLang(lang, 'धृतराष्ट्र बोले - हे संजय! धर्मभूमि', firstVerse.meaningEn);
+  const [commentary] = commentaryByLang(lang, ['कौरव और पाण्डव दोनों आ जाते हैं।'], firstVerse.commentaryEn);
+  assert.ok(renderedText.includes(verseLine));
+  assert.ok(renderedText.includes(meaning));
+  assert.ok(renderedText.includes(commentary));
+  assert.doesNotMatch(renderedText, /\(टिप्पणी प0 \d+(?:\.\d+)?\)/);
+  act(() => tree!.unmount());
 });

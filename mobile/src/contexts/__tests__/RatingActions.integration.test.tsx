@@ -1,11 +1,15 @@
 import React from 'react';
-import { AppState, Linking, Share } from 'react-native';
+import { AppState, Platform, Linking, Share } from 'react-native';
 import TestRenderer, { act } from 'react-test-renderer';
 import { BookmarksProvider, useBookmarks, type BookmarkRef } from '@/contexts/BookmarksContext';
 import { RatingPromptProvider, useRatingPrompt, RATING_PROMPT_DELAY_MS } from '@/contexts/RatingPromptContext';
 import { useRatingShare } from '@/utils/useRatingShare';
 import { beginRatingInteraction, isRatingInteractionActive } from '@/contexts/ratingInteraction';
-import { RATING_PROMPT_STORAGE_KEY } from '@/data/ratingPrompt';
+import { RATING_PROMPT_STORAGE_KEY, REASK_COOLDOWN_DAYS } from '@/data/ratingPrompt';
+
+// The custom sheet and its response cadence belong to Android.
+beforeEach(() => { jest.replaceProperty(Platform, 'OS', 'android'); });
+afterEach(() => { jest.restoreAllMocks(); });
 
 const mockStore = new Map<string, string>();
 let mockTaken = false;
@@ -154,7 +158,7 @@ it('repeats on the next completed action after dismissal, within the same sessio
 it('a low-star Close cannot remove the 30-day pause', async () => {
   await mount();
   act(() => bookmarks.addBookmark(saved)); await settle();
-  act(() => rating.recordLowRating());
+  act(() => { rating.recordLowRating(); });
   act(() => rating.dismiss());
   jest.spyOn(Share, 'share').mockResolvedValue({ action: Share.sharedAction });
   await act(async () => { await share({ message: 'Next action' }); }); await settle();
@@ -176,10 +180,10 @@ it('a store hand-off advances to social on the next action, not on foreground', 
   expect(rating.state.social.askCount).toBe(1);
 });
 
-it('dismissal can return on time alone after exactly two days', async () => {
+it('dismissal can return on time alone after the re-ask cooldown', async () => {
   await mount(); act(() => bookmarks.addBookmark(saved)); await settle();
   act(() => rating.dismiss());
-  await act(async () => { jest.advanceTimersByTime(2 * 86400000); });
+  await act(async () => { jest.advanceTimersByTime(REASK_COOLDOWN_DAYS * 86400000); });
   await settle();
   expect(rating.visible).toBe(true);
 });
@@ -194,4 +198,34 @@ it('cold reload routes legacy store hand-offs to social on a new action', async 
   expect(rating.visible).toBe(true);
   expect(rating.promptKind).toBe('social');
   expect(rating.state.storeHandoffCount).toBe(1);
+});
+
+const mockOptionalModule = jest.fn();
+jest.mock('expo', () => ({ requireOptionalNativeModule: (...args: unknown[]) => mockOptionalModule(...args) }));
+
+it.each(['available', 'suppressed', 'missing', 'failed'])('iOS bookmark save with %s StoreKit', async (mode) => {
+  jest.replaceProperty(Platform, 'OS', 'ios');
+  const previousState = AppState.currentState;
+  AppState.currentState = 'active';
+  const requestReview = jest.fn().mockImplementation(async () => {
+    if (mode === 'failed') throw new Error('No scene');
+  });
+  mockOptionalModule.mockReturnValue(mode === 'missing' ? null : {
+    isAvailableAsync: async () => mode !== 'suppressed', requestReview,
+  });
+  const link = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+  link.mockClear();
+  await mount();
+  act(() => bookmarks.addBookmark(saved)); await settle();
+  expect(mockOptionalModule).toHaveBeenCalledWith('ExpoStoreReview');
+  expect(requestReview).toHaveBeenCalledTimes(['available', 'failed'].includes(mode) ? 1 : 0);
+  expect(rating.visible).toBe(false);
+  expect(rating.state).toMatchObject({ askCount: 1, outcome: 'pending', storeHandoffCount: 0, social: { askCount: 0 } });
+  act(() => bookmarks.addBookmark({ ...saved, id: 'second' })); await settle();
+  expect(rating.state.askCount).toBe(1);
+  expect(link).not.toHaveBeenCalled();
+  await act(async () => rating.open());
+  expect(link).toHaveBeenCalledTimes(1);
+  AppState.currentState = previousState;
+  expect(rating.visible).toBe(false);
 });

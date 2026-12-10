@@ -2,7 +2,7 @@
 title: Readers
 type: subsystem
 sources: [mobile/src/components/AutoSlideScrollView.tsx, mobile/src/screens/_useAutoSlide.ts, mobile/src/utils/autoSlideStore.ts, mobile/src/components/AutoSlideButton.tsx, mobile/src/screens/GarudPuranReaderScreen.tsx, mobile/src/screens/GarudPuranChaptersScreen.tsx, mobile/src/data/garud-puran/index.ts, mobile/src/screens/DailyBhaktiScreen.tsx, mobile/src/components/ReadingArtwork.tsx, mobile/src/components/ProseReadingCard.tsx, mobile/src/components/ProseParagraph.tsx, mobile/src/components/ReaderHeader.tsx, mobile/src/screens/_useReaderReadAloud.ts, mobile/src/components/readAloud/ReadAloudButton.tsx, mobile/src/data/valmiki-ramayan/index.ts, mobile/src/screens/GitaReaderScreen.tsx, mobile/src/screens/ValmikiRamayanReaderScreen.tsx, mobile/src/screens/ShivaStrotamReaderScreen.tsx, mobile/src/screens/SundarkandReaderScreen.tsx, mobile/src/screens/DurgaStotramReaderScreen.tsx, mobile/src/screens/AshtakamReaderScreen.tsx, mobile/src/data/ashtakam/index.ts, mobile/src/data/aarti/ids.ts, mobile/src/data/aarti/index.ts, mobile/src/data/aarti/shani-aarti.json, mobile/src/data/aarti/dattatreya-aarti.json, mobile/src/data/surya-chalisa/surya-chalisa.json, mobile/src/data/chalisaRegistry.ts, mobile/src/data/texts.ts, mobile/src/screens/_useSafeChapter.ts, mobile/src/components/NextChapterCard.tsx, mobile/src/components/PrevChapterCard.tsx, mobile/src/components/AddToRoutineButton.tsx, mobile/src/screens/__tests__/readerAutoAdvance.test.tsx, mobile/src/screens/__tests__/gitaAutoAdvance.test.tsx, mobile/src/screens/__tests__/AshtakamReaderScreen.test.tsx, scripts/build-valmiki-ramayan.py, mobile/src/data/japam/index.ts, mobile/src/data/backgrounds.ts, RULEBOOK.md]
-last_verified_date: 2026-11-19
+last_verified_date: 2026-12-09
 confidence: high
 status: current
 ---
@@ -201,6 +201,8 @@ transition page). `gitaAutoAdvance.test.tsx` covers the Gita swipe path Maestro 
 (velocity-scrolled, ~47 swipes). Each reader also has a chapter-1 smoke test (RULEBOOK §3
 *Reader smoke test*).
 
+**Saved reading position recovery (design.md §40).** If the initial read and both automatic retries fail, the shared chapter lists and the Gita/Bhāgavatam reader offer Retry. Each tap rechecks the whole map once. A successful check keeps the current page and the original stored bytes. The next page change can save, and the book card can offer its usual resume sheet. A map containing an invalid entry keeps saving paused. See the [rendered examples and reproduction](../../docs/engineering/evidence/reading-position-retry/README.md).
+
 **Read coverage (Oct 2026, design.md §84).** Separate from the saved *position*
 (`ReadingProgressContext`, one cursor per subsection that Start Over rewinds), coverage records
 WHICH verse-pages were read: `@vedansh/read-coverage` = `{ v:1, read: { '<sourceId>::<chapter>':
@@ -384,3 +386,50 @@ Reader bookmark actions require a successful read of the complete local collecti
 ## Gopal Stotram
 
 `gopala-stotram` is the 17-verse Nārada Pañcarātra hymn beginning नवीननीरदश्यामं, including both phalashruti verses. The lazy payload in `data/stuti/gopala-stotram.json` records the collation and supplies original meanings in Hindi, English, Gujarati and Kannada. The shared Stuti reader opens from Stotram, the Krishna deity list, search and saved readings. Verse japa and Daily Bhakti use the same stable source ID. Krishna artwork comes from the existing reader, share and widget registries.
+
+### Katha Vachan
+
+Pustakalay → Katha Vachan opens the 93-story Hindi manuscript in 19 ordered chapters.
+The catalog loads the chapter manifest. Entering a chapter loads its two to six
+stories from bundled JSON. Each story is one horizontally paged, vertically
+scrollable unit. The counter opens its chapter's story titles. Progress,
+bookmarks and search resolve the same one-based chapter and zero-based story
+index. Keep existing positions stable when extending the manuscript.
+
+Narration, the 22 original recitations, and the 93 passage references are readable
+offline. A linked verse opens from the citation directly under the quotation.
+Other related readings are named by passage. Back returns to the story.
+Editorial references stay private. The manuscript
+and its read-aloud voice use Hindi in every interface language. A silent start
+marks Hindi unavailable for this session. The visible reader can retry on return
+from voice settings. Continue Reading uses the global Katha number. Both ends
+of a chapter have the shared swipe card and a button when a neighbour exists.
+Global search indexes each story's title, narration and reference in its own
+resumable step after the containing chapter loads.
+
+### Bhagavat Katha Saptah
+
+Story citations resolve against the existing Bhāgavatam reader manifest. Four
+embedded quotations can open their exact verses, and six stories offer a
+selected related verse. Unavailable reader verses retain plain citations beside
+the complete quotation. Coverage and the Katha Vachan inventory live in
+[the content parity record](../../docs/content-parity/bhagavat-saptah.md).
+
+## Pustakalay Granth shelf (9 December 2026)
+
+`ReadingLibraryScreen` renders visible Granths from `texts.ts` directly on the landing page
+and in its search results. The shelf reuses the `CategoryCard` launcher grid and the
+existing cover artwork, filling each square tile. Search uses the regular `LibraryCard` frame with one visible
+title and a compact progress bar. `useLibraryEntryNavigation` shares the existing entry dispatch
+and saved-position sheet with `CategoryListScreen`. The stable source IDs keep routine,
+coverage and resume records attached to the same texts.
+
+The grid aligns captions within each row and reflows to two columns at enlarged system text.
+Katha Vachan and Saptah use short listing titles, counts and 92 pt full-height artwork.
+The full titles stay in the readers. Full-height progress draws inside the existing
+inset. Vrat, Saptah entry and Saptah resume use the regular 52 pt `ListCard` thumbnail.
+
+The bundled `mobile/assets/library-thumbnails` registry owns crops for Granth source IDs,
+Katha Vachan chapter numbers, and Bhagavat Saptah days. Its provenance file records the
+source painting, exact crop and both hashes. These thumbnails paint independently of
+[[integrations/reading-artwork|the reader's remote artwork]]. See design §96 for placement.

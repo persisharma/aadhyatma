@@ -1,3 +1,4 @@
+import { useObservanceScope } from '@/panchang/useObservanceScope';
 import React, { useMemo, useState } from 'react';
 import { useCivilToday } from '@/panchang/useCivilToday';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -21,7 +22,7 @@ import { useVratFollows } from '@/contexts/VratFollowContext';
 import { areasPresent, getObservanceAreas, matchesAreaFilter, type AreaFilter } from '@/panchang/observanceAreas';
 import type { PanchangStackParamList } from '@/navigation/types';
 import { captionFont } from '@/utils/scriptFont';
-import { contentByLang } from '@/utils/localize';
+import { contentByLang, isDevanagariLang } from '@/utils/localize';
 import { scriptTitleFont, scriptBodyFont } from '@/utils/langType';
 import { transliterateDevanagari } from '@/utils/transliterate';
 import { useTourTarget } from '@/components/tour/tourTargets';
@@ -34,7 +35,7 @@ const MONTHS_HI = ['जन', 'फ़र', 'मार्च', 'अप्रै', 
 
 function shortDate(date: Date, lang: Lang): string {
   const months =
-    lang === 'en' ? MONTHS_EN : lang === 'hi' ? MONTHS_HI : MONTHS_HI.map((m) => transliterateDevanagari(m, lang));
+    lang === 'en' ? MONTHS_EN : isDevanagariLang(lang) ? MONTHS_HI : MONTHS_HI.map((m) => transliterateDevanagari(m, lang));
   return `${date.getDate()} ${months[date.getMonth()]}`;
 }
 
@@ -53,6 +54,7 @@ export default function ObservanceListScreen({ route, navigation }: Props) {
   const vratListRef = useTourTarget('vratList', undefined, isFocused);
   const vratFollowRef = useTourTarget('vratFollow', undefined, isFocused);
   const [calendarSystem] = usePanchangCalendarSystem();
+  const { city, revision } = useObservanceScope();
   const [query, setQuery] = useState('');
   const [area, setArea] = useState<AreaFilter>('all');
   const [followingOnly, setFollowingOnly] = useState(false);
@@ -68,7 +70,7 @@ export default function ObservanceListScreen({ route, navigation }: Props) {
     // getRulesForCategory dedupes by id, so keys here are unique.
     const withDates = getRulesForCategory(category).map((rule) => ({
       rule,
-      next: getNextOccurrence(rule.id, today, calendarSystem),
+      next: getNextOccurrence(rule.id, today, calendarSystem, city),
     }));
     // soonest first; rules with no resolved date sink to the bottom
     withDates.sort((a, b) => {
@@ -77,7 +79,9 @@ export default function ObservanceListScreen({ route, navigation }: Props) {
       return at - bt;
     });
     return withDates;
-  }, [category, today, calendarSystem]);
+    // The observance year store publishes independently of the location object.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [category, today, calendarSystem, city, revision]);
 
   const areas = useMemo(() => areasPresent(rows.map(({ rule }) => rule)), [rows]);
 

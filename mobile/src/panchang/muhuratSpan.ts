@@ -14,5 +14,5 @@ export function formatSpan(ms: number, lang: Lang): string {
     h === 0 ? [`${m} मिनट`, `${m} min`]
       : m === 0 ? [`${h} घं`, `${h} h`]
         : [`${h} घं ${m} मि`, `${h} h ${m} m`];
-  return lang === 'en' ? en : lang === 'hi' ? hi : transliterateDevanagari(hi, lang);
+  return lang === 'en' ? en : lang === 'hi' || lang === 'mr' ? hi : transliterateDevanagari(hi, lang);
 }

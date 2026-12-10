@@ -18,7 +18,13 @@ struct VerseSlice: Codable { let timeZone, validThrough: String; let days: [Vers
 /// order, link 0 always the sunrise tithi `PanchangDay.tithi` names. Optional
 /// end: the last link's end belongs to tomorrow's solve, never a guess.
 struct PanchangTithi: Codable { let name: LocalizedText; let endsAt: String?; let till: LocalizedText? }
-struct PanchangDay: Codable { let dateKey: String; let representedDate, tithi: LocalizedText; let tithiSegments: [PanchangTithi]?; let vrat: LocalizedText?; let sunrise, rahuKaal: LocalizedText; let sunriseAt, sunsetAt: String?; let abhijit: LocalizedText?; let deepLink: String }
+struct PanchangDay: Codable { let dateKey: String; let representedDate, tithi: LocalizedText; let tithiSegments: [PanchangTithi]?; let beforeSunriseTithi: PanchangTithi?; let vrat: LocalizedText?; let sunrise, rahuKaal: LocalizedText; let sunriseAt, sunsetAt: String?; let abhijit: LocalizedText?; let deepLink: String }
+extension PanchangDay {
+  var liveTithiSegments: [PanchangTithi] {
+    [beforeSunriseTithi].compactMap { $0 } + (tithiSegments ?? [])
+  }
+}
+
 struct PanchangSlice: Codable { let timeZone, cityId: String; let cityLabel: LocalizedText; let calendarSystem, validThrough: String; let days: [PanchangDay] }
 struct JapamSlice: Codable { let dateKey, timeZone: String; let totalBeads, totalRounds, japaStreak: Int; let lastUsedMantraId: String?; let deepLink: String }
 struct WidgetPayload: Codable { let schemaVersion: Int; let generatedAt, writerAppVersion, locale: String; let panchang: PanchangSlice; let verses: VerseSlice; let japam: JapamSlice }
@@ -46,7 +52,8 @@ func widgetInstant(_ raw: String) -> Date? { widgetIso.date(from: raw) }
 /// before `tithiSegments` existed falls back to the day's sunrise tithi, so an
 /// OTA'd JS writer and this binary never disagree about what is drawable.
 func runningTithi(_ day: PanchangDay, at: Date) -> (name: LocalizedText, till: LocalizedText?) {
-  guard let segments = day.tithiSegments, let last = segments.last else { return (day.tithi, nil) }
+  let segments = day.liveTithiSegments
+  guard let last = segments.last else { return (day.tithi, nil) }
   let running = segments.first { segment in
     guard let raw = segment.endsAt, let ends = widgetInstant(raw) else { return true }
     return at <= ends
@@ -89,6 +96,14 @@ private func validTithiSegments(_ segments: [PanchangTithi]?, sunriseTithi: Loca
   return widgetLanguages.allSatisfy { first.name.value($0) == sunriseTithi.value($0) }
 }
 
+private func validBeforeSunriseTithi(_ day: PanchangDay) -> Bool {
+  guard let early = day.beforeSunriseTithi else { return true }
+  guard day.tithiSegments?.isEmpty == false, early.till != nil,
+        let raw = early.endsAt, let end = widgetInstant(raw),
+        let riseRaw = day.sunriseAt, let rise = widgetInstant(riseRaw) else { return false }
+  return end <= rise && widgetDateKey(end, timeZone: widgetIstTimeZone) == day.dateKey
+}
+
 private func validate(_ value: WidgetPayload) -> Bool {
   guard value.schemaVersion == widgetSupportedSchema, widgetIso.date(from: value.generatedAt) != nil,
         !value.writerAppVersion.isEmpty, widgetLanguages.contains(value.locale), value.panchang.timeZone == widgetIstTimeZone,
@@ -103,7 +118,7 @@ private func validate(_ value: WidgetPayload) -> Bool {
         exactLink(value.japam.deepLink, path: "/japam", query: value.japam.lastUsedMantraId.map { ["mantraId": $0] } ?? [:]) else { return false }
   for day in value.panchang.days {
     guard validDateKey(day.dateKey), day.deepLink == "vedansh://widget/panchang?date=\(day.dateKey)",
-          validTithiSegments(day.tithiSegments, sunriseTithi: day.tithi), validSolarWindow(day) else { return false }
+          validTithiSegments(day.tithiSegments, sunriseTithi: day.tithi), validSolarWindow(day), validBeforeSunriseTithi(day) else { return false }
   }
   for day in value.verses.days {
     guard (day.artKey == nil || day.artKey!.range(of: #"^[a-z]{1,32}$"#, options: .regularExpression) != nil), validDateKey(day.dateKey), !day.sourceId.isEmpty, day.verseIndex >= 0, (day.chapter == nil || day.chapter! >= 1),
@@ -150,6 +165,11 @@ private func validAppearanceFields(_ data: Data) -> Bool {
   guard let root = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any],
         let p = root["panchang"] as? [String: Any], let days = p["days"] as? [[String: Any]],
         let v = root["verses"] as? [String: Any], let verses = v["days"] as? [[String: Any]] else { return false }
+  for day in days where day.keys.contains("beforeSunriseTithi") {
+    guard let early = day["beforeSunriseTithi"] as? [String: Any],
+          let raw = early["endsAt"] as? String,
+          raw.range(of: #"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$"#, options: .regularExpression) != nil else { return false }
+  }
   for day in days where day.keys.contains("sunriseAt") || day.keys.contains("sunsetAt") {
     guard let rise = day["sunriseAt"] as? String, let set = day["sunsetAt"] as? String,
           rise.range(of: #"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$"#, options: .regularExpression) != nil,

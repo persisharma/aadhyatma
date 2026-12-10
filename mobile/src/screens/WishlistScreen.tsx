@@ -14,11 +14,13 @@ import { contentByLang, pick } from '@/utils/localize';
 import { readableRomanization } from '@/utils/readableRomanization';
 import { useBookmarks, type BookmarkRef } from '@/contexts/BookmarksContext';
 import { library } from '@/data/texts';
+import { BHAGAVATAM_ID, getBhagavatamVerseReference } from '@/data/bhagavatam';
 import { aartiCollection, aartiIndexById } from '@/data/aarti';
 import { findJapamMantra } from '@/data/japam';
 import { canonicalSourceId } from '@/data/sourceIdMigration';
 import { titleFontByLang } from '@/utils/langType';
-import { buildBookmarkTarget } from '@/navigation/entryRoutes';
+import { formatVishnuLocation } from '@/data/vishnu-sahasranama';
+import { buildBookmarkTarget, chapterFromBookmark } from '@/navigation/entryRoutes';
 import type { MoreStackParamList } from '@/navigation/types';
 
 type Props = NativeStackScreenProps<MoreStackParamList, 'Wishlist'>;
@@ -29,6 +31,8 @@ let rememberedSource: string | null = null;
 
 function getSourceLabel(bm: BookmarkRef, lang: Lang): string {
   const sourceId = canonicalSourceId(bm.sourceId);
+
+  if (sourceId === 'bhagavat-saptah') return contentByLang(lang, 'भागवत कथा सप्ताह', 'Bhagavat Katha Saptah');
 
   // Library entries (chalisas, granths, stotrams)
   const entry = library.find((e) => e.id === sourceId);
@@ -49,7 +53,19 @@ function getSourceLabel(bm: BookmarkRef, lang: Lang): string {
 }
 
 function getVerseLabel(bm: BookmarkRef, lang: Lang): string {
+  if (bm.sourceId === 'bhagavat-saptah') {
+    return contentByLang(lang, `दिन ${bm.chapter} · प्रसंग ${bm.verseIndex + 1}`, `Day ${bm.chapter} · Story ${bm.verseIndex + 1}`);
+  }
+  if (bm.sourceId === 'vishnu-sahasranama') {
+    const label = formatVishnuLocation(chapterFromBookmark(bm), bm.verseIndex);
+    return contentByLang(lang, label.hi, label.en);
+  }
   const parts = bm.id.split(':');
+  if (bm.sourceId === BHAGAVATAM_ID) {
+    const reference = getBhagavatamVerseReference(bm.chapter ?? Number(parts[1]), bm.verseIndex);
+    if (reference) return contentByLang(lang, `श्लोक ${reference}`, `Shloka ${reference}`);
+    return contentByLang(lang, 'चयनित पाठ', 'Selected reading');
+  }
   if (bm.sourceId === 'bhagavad-gita' || bm.sourceId === 'shiva-strotam') {
     const ref = `${parts[1]}.${Number(parts[2]) + 1}`;
     return contentByLang(lang, `श्लोक ${ref}`, `Shloka ${ref}`);
@@ -63,11 +79,11 @@ export default function WishlistScreen({ navigation }: Props) {
   const { lang } = useGitaLanguage();
   // null for hi/en → callers fall back to the original font (byte-identical); the
   // bundled Noto serif for gu/kn so transliterated text renders in-script.
-  const scriptSerif = lang === 'gu' ? fontFamilies.gujarati : lang === 'kn' ? fontFamilies.kannada : null;
+  const scriptSerif = lang === 'gu' ? fontFamilies.gujarati : lang === 'kn' ? fontFamilies.kannada : lang === 'te' ? fontFamilies.telugu : null;
   const scriptSerifBold =
-    lang === 'gu' ? fontFamilies.gujaratiBold : lang === 'kn' ? fontFamilies.kannadaBold : null;
-  const removeLabel = pick(lang, { hi: 'हटायें', en: 'Remove', gu: 'દૂર કરો', kn: 'ತೆಗೆದುಹಾಕಿ' });
-  const cancelLabel = pick(lang, { hi: 'रद्द करें', en: 'Cancel', gu: 'રદ કરો', kn: 'ರದ್ದುಮಾಡಿ' });
+    lang === 'gu' ? fontFamilies.gujaratiBold : lang === 'kn' ? fontFamilies.kannadaBold : lang === 'te' ? fontFamilies.teluguBold : null;
+  const removeLabel = pick(lang, { hi: 'हटायें', en: 'Remove', gu: 'દૂર કરો', kn: 'ತೆಗೆದುಹಾಕಿ', mr: 'काढून टाका', te: 'తొలగించండి' });
+  const cancelLabel = pick(lang, { hi: 'रद्द करें', en: 'Cancel', gu: 'રદ કરો', kn: 'ರದ್ದುಮಾಡಿ', mr: 'रद्द करा', te: 'రద్దు చేయండి' });
   const { bookmarks, isLoading, readFailed, retry, removeBookmark } = useBookmarks();
   const { width } = useWindowDimensions();
   const rootNav = useNavigation<any>();
@@ -96,7 +112,7 @@ export default function WishlistScreen({ navigation }: Props) {
   }, [selectedSource, activeSource, isLoading, readFailed]);
   const visibleBookmarks = activeSource === null ? bookmarks
     : bookmarks.filter((bm) => canonicalSourceId(bm.sourceId) === activeSource);
-  const allLabel = pick(lang, { hi: 'सभी', en: 'All', gu: 'બધા', kn: 'ಎಲ್ಲಾ' });
+  const allLabel = pick(lang, { hi: 'सभी', en: 'All', gu: 'બધા', kn: 'ಎಲ್ಲಾ', mr: 'सर्व', te: 'అన్నీ' });
   const filters = [
     { id: null, label: allLabel, count: bookmarks.length },
     ...Array.from(sources, ([id, group]) => ({
@@ -147,7 +163,7 @@ export default function WishlistScreen({ navigation }: Props) {
                 color: colors.ink,
               }}
             >
-              {pick(lang, { hi: 'संग्रह', en: 'Saved Verses', gu: 'સંગ્રહ', kn: 'ಸಂಗ್ರಹ' })}
+              {pick(lang, { hi: 'संग्रह', en: 'Saved Verses', gu: 'સંગ્રહ', kn: 'ಸಂಗ್ರಹ', mr: 'संग्रह', te: 'సంగ్రహం' })}
             </Text>
             <Text
               style={{
@@ -215,7 +231,7 @@ export default function WishlistScreen({ navigation }: Props) {
               <Pressable accessibilityRole="button" testID="saved-retry" onPress={retry}
                 style={[styles.filterChip, { marginTop: spacing.md, borderRadius: radii.pill, backgroundColor: colors.saffronDeep }]}>
                 <Text style={{ fontFamily: titleFontByLang(lang), color: colors.onPrimary, fontSize: typography.meaning.fontSize }}>
-                  {pick(lang, { en: 'Retry', hi: 'फिर से कोशिश करें', gu: 'ફરી પ્રયાસ કરો', kn: 'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ' })}
+                  {pick(lang, { en: 'Retry', hi: 'फिर से कोशिश करें', gu: 'ફરી પ્રયાસ કરો', kn: 'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ', mr: 'पुन्हा प्रयत्न करा', te: 'మళ్లీ ప్రయత్నించండి' })}
                 </Text>
               </Pressable>
             </View>
@@ -307,6 +323,8 @@ export default function WishlistScreen({ navigation }: Props) {
                 en: 'Remove from wishlist?',
                 gu: 'વિશલિસ્ટમાંથી દૂર કરવું?',
                 kn: 'ವಿಶ್‌ಲಿಸ್ಟ್‌ನಿಂದ ತೆಗೆದುಹಾಕಬೇಕೆ?',
+                mr: 'विशलिस्टमधून काढायचे?',
+                te: 'విష్‌లిస్ట్ నుండి తొలగించాలా?',
               })}
             </Text>
             <Text style={[styles.confirmBody, { color: colors.inkSoft, fontFamily: lang === 'en' ? typography.cardLatin.fontFamily : (scriptSerif ?? typography.meaning.fontFamily) }]}>
@@ -315,6 +333,8 @@ export default function WishlistScreen({ navigation }: Props) {
                 en: 'This verse will be removed from your wishlist.',
                 gu: 'આ શ્લોક તમારી વિશલિસ્ટમાંથી દૂર કરવામાં આવશે.',
                 kn: 'ಈ ಶ್ಲೋಕವನ್ನು ನಿಮ್ಮ ವಿಶ್‌ಲಿಸ್ಟ್‌ನಿಂದ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ.',
+                mr: 'हा श्लोक तुमच्या विशलिस्टमधून काढला जाईल.',
+                te: 'ఈ శ్లోకం మీ విష్‌లిస్ట్ నుండి తొలగించబడుతుంది.',
               })}
             </Text>
             <Pressable

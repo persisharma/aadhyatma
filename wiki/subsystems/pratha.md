@@ -28,7 +28,7 @@ canon names no text). All 19 visible rows are on the `masa` axis today.
 **Doors.**
 - Sanatan hub: one `LinkRow` (`sanatan-pratha`) under its own section header, above
   the lesson groups, under All and Symbols & worship, never in saved-only → `Pratha`.
-- Sanatan hub search: matching verified questions (`matchesPratha`, four scripts)
+- Sanatan hub search: matching verified questions (`matchesPratha`: Devanagari, Gujarati, Kannada, Telugu, English)
   as `LinkRow`s after the lesson results → `PrathaReader`.
 - Tulasi lesson: `experiences.plants.related` has a `{kind:'pratha',id:'K6'}` link;
   `LessonRelated` hides it while K6 or the pilot is unavailable; `openSanatanRelated`
@@ -77,7 +77,7 @@ links page. Routes mount lazily on both the Home and Panchang stacks
   feature (`#WhyDoWeDoThis`, `#ऐसाक्यों`). A whole question as the tag came out as
   `#WhyDoesYamaSLamp…` because `latinTag` splits on the apostrophe.
 - Maestro: the reader's Back control is labelled in the selected language
-  (`Back|वापस|પાછા|ಹಿಂದೆ`), and a `lang-toggle-*` tap sent while the Sanatan hub is
+  (`Back|वापस|પાછા|ಹಿಂದೆ|मागे|వెనుకకు`), and a `lang-toggle-*` tap sent while the Sanatan hub is
   still sliding in is dropped — wait for `sanatan-search`, then tap with
   `retryTapIfNoChange`.
 - Kannada: the derived cluster `ಕ್ಯೋಂ` (from `क्यों`) breaks in some title-face strings

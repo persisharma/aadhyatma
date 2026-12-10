@@ -1,7 +1,7 @@
 import type { KathaContentSection } from '@/panchang/types';
 import type { PrathaEntry, PrathaTier } from './types';
 import { normalize } from '@/data/searchNormalize';
-import { toGujarati, toKannada } from '@/utils/transliterate';
+import { toGujarati, toKannada, toTelugu } from '@/utils/transliterate';
 
 export const PRATHA_TIERS: Record<PrathaTier, { hi: string; en: string }> = {
   shastra: { hi: 'शास्त्र', en: 'Scripture' },
@@ -39,7 +39,7 @@ export function prathaPages(entry: PrathaEntry): PrathaPage[] {
 export function matchesPratha(entry: PrathaEntry, query: string): boolean {
   const words = normalize(query).split(/\s+/).filter(Boolean);
   const hi = [entry.questionHi, entry.practiceHi, ...entry.kathas.map(s => s.regionHi ?? '')].join(' ');
-  const text = normalize([hi, toGujarati(hi), toKannada(hi), entry.questionEn, entry.practiceEn,
+  const text = normalize([hi, toGujarati(hi), toKannada(hi), toTelugu(hi), entry.questionEn, entry.practiceEn,
     ...entry.kathas.map(s => s.regionEn ?? '')].join(' '));
   return words.every((word) => text.includes(word));
 }

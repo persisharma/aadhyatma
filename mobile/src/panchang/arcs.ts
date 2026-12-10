@@ -29,7 +29,7 @@
  * `arcChoiceStore.ts` and passed in.
  */
 
-import { resolveObservancesForYear } from './festivalEngine';
+import { resolveObservancesForYear, isObservanceDataReady, type ObservanceLocation } from './festivalEngine';
 import { OBSERVANCE_RULES } from './festivals';
 import type { ArcRole, CalendarSystem, ObservanceRule, ResolvedObservance } from './types';
 import type { VratReminderInput } from '../notifications/vratReminderPure';
@@ -158,12 +158,11 @@ export function arcDateKey(date: Date): string {
   return `${date.getFullYear()}-${m}-${d}`;
 }
 
-function occurrencesOf(ruleId: string, aroundYear: number, calendarSystem: CalendarSystem): ResolvedObservance[] {
-  const all = [
-    ...resolveObservancesForYear(aroundYear - 1, calendarSystem),
-    ...resolveObservancesForYear(aroundYear, calendarSystem),
-    ...resolveObservancesForYear(aroundYear + 1, calendarSystem),
-  ];
+function occurrencesOf(ruleId: string, aroundYear: number, calendarSystem: CalendarSystem, city?: ObservanceLocation | null): ResolvedObservance[] {
+  if (city === null) return [];
+  const all = [aroundYear - 1, aroundYear, aroundYear + 1].flatMap(year =>
+    city && !isObservanceDataReady(year, calendarSystem, city) ? [] : resolveObservancesForYear(year, calendarSystem, city)
+  );
   return all
     .filter((item) => item.rule.id === ruleId)
     .sort((a, b) => a.date.getTime() - b.date.getTime());
@@ -174,9 +173,9 @@ function firstOccurrenceWithin(
   ruleId: string,
   from: Date,
   withinDays: number,
-  calendarSystem: CalendarSystem
+  calendarSystem: CalendarSystem, city?: ObservanceLocation | null
 ): Date | null {
-  const hit = occurrencesOf(ruleId, from.getFullYear(), calendarSystem).find((o) => {
+  const hit = occurrencesOf(ruleId, from.getFullYear(), calendarSystem, city).find((o) => {
     const diff = dayDiff(from, o.date);
     return diff >= 0 && diff <= withinDays;
   });
@@ -254,7 +253,7 @@ export function buildArcOccurrence(
   arc: ArcDefinition,
   anchorDate: Date,
   durationDays: ArcDurationDays | null,
-  calendarSystem: CalendarSystem = 'purnimant'
+  calendarSystem: CalendarSystem = 'purnimant', city?: ObservanceLocation | null
 ): ArcOccurrence {
   const start = startOfLocalDay(anchorDate);
   const anchorRule = RULE_BY_ID.get(arc.ruleIds[0]);
@@ -280,7 +279,7 @@ export function buildArcOccurrence(
     // A chooser arc's visarjan rule binds only when the family chose the
     // full customary length; otherwise THEIR visarjan is solved below.
     if (chooser && rule.arcRole === 'visarjan' && chosen !== 10) continue;
-    const date = firstOccurrenceWithin(ruleId, start, arc.maxSpanDays - 1, calendarSystem);
+    const date = firstOccurrenceWithin(ruleId, start, arc.maxSpanDays - 1, calendarSystem, city);
     if (!date) continue;
     bound.push({ ordinal: dayDiff(start, date) + 1, date, role: rule.arcRole ?? 'day', ruleId, ...labelFor(rule) });
   }
@@ -332,13 +331,14 @@ export function resolveArcOccurrence(
   arc: ArcDefinition,
   today: Date,
   calendarSystem: CalendarSystem = 'purnimant',
-  choiceFor: (anchorDateKey: string) => ArcDurationDays | null = () => null
+  choiceFor: (anchorDateKey: string) => ArcDurationDays | null = () => null,
+  city?: ObservanceLocation | null
 ): ArcOccurrence | null {
   const now = startOfLocalDay(today);
-  const anchors = occurrencesOf(arc.ruleIds[0], now.getFullYear(), calendarSystem).map((o) => startOfLocalDay(o.date));
+  const anchors = occurrencesOf(arc.ruleIds[0], now.getFullYear(), calendarSystem, city).map((o) => startOfLocalDay(o.date));
   if (anchors.length === 0) return null;
 
-  const build = (anchor: Date) => buildArcOccurrence(arc, anchor, choiceFor(arcDateKey(anchor)), calendarSystem);
+  const build = (anchor: Date) => buildArcOccurrence(arc, anchor, choiceFor(arcDateKey(anchor)), calendarSystem, city);
 
   const past = anchors.filter((d) => d.getTime() <= now.getTime());
   const latestPast = past[past.length - 1];
@@ -357,10 +357,11 @@ export function resolveArcOccurrenceForRule(
   rule: ObservanceRule | null | undefined,
   today: Date,
   calendarSystem: CalendarSystem = 'purnimant',
-  choiceFor?: (anchorDateKey: string) => ArcDurationDays | null
+  choiceFor?: (anchorDateKey: string) => ArcDurationDays | null,
+  city?: ObservanceLocation | null
 ): ArcOccurrence | null {
   const arc = getArcForRule(rule);
-  return arc ? resolveArcOccurrence(arc, today, calendarSystem, choiceFor) : null;
+  return arc ? resolveArcOccurrence(arc, today, calendarSystem, choiceFor, arc.durationChoices ? undefined : city) : null;
 }
 
 // ─── Where today sits ───────────────────────────────────────────────────────

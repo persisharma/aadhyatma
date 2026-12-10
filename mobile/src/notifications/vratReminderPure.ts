@@ -12,8 +12,9 @@
  * always parameterised.
  */
 
+import type { PanchangLocation } from '@/panchang/types';
 import type { Lang } from '@/data/gita/language';
-import { contentByLang } from '@/utils/localize';
+import { contentByLang, isDevanagariLang } from '@/utils/localize';
 import { ROLLING_WINDOW_DAYS } from './pure';
 
 /** Identifier prefix for all PRD-09 vrat notifications. Lets us cancel just ours. */
@@ -40,6 +41,7 @@ export type ResolvedVratReminder = {
 };
 
 export type VratReminderInput = {
+  city?: Pick<PanchangLocation, 'cityId' | 'labelHi' | 'labelEn'>;
   ruleId: string;
   order: number; // priority; lower = scheduled first when over the cap
   nameHi: string;
@@ -55,6 +57,7 @@ export type VratReminderInput = {
 
 export type PlannedVratNotification = {
   identifier: string;
+  city?: Pick<PanchangLocation, 'cityId' | 'labelHi' | 'labelEn'>;
   ruleId: string;
   kind: 'advance' | 'dayOf';
   fireDate: Date;
@@ -111,6 +114,7 @@ export function planVratReminders(
         candidates.push({
           identifier: `${VRAT_NOTIF_PREFIX}:${it.ruleId}:advance:${occurrenceDateKey}`,
           ruleId: it.ruleId,
+          ...(it.city ? { city: it.city } : {}),
           kind: 'advance',
           fireDate: fire,
           nameHi: it.nameHi,
@@ -130,6 +134,7 @@ export function planVratReminders(
         candidates.push({
           identifier: `${VRAT_NOTIF_PREFIX}:${it.ruleId}:dayOf:${occurrenceDateKey}`,
           ruleId: it.ruleId,
+          ...(it.city ? { city: it.city } : {}),
           kind: 'dayOf',
           fireDate: fire,
           nameHi: it.nameHi,
@@ -179,11 +184,11 @@ export function formatVratReminderContent(
     p.titleHi ? 'Visarjan reminder' : 'Vrat reminder'
   );
   if (p.kind === 'dayOf') {
-    if (lang === 'hi') return { title, body: `आज ${p.nameHi} है · ${p.nameEn} today` };
+    if (isDevanagariLang(lang)) return { title, body: `आज ${p.nameHi} है · ${p.nameEn} today` };
     return { title, body: contentByLang(lang, `आज ${p.nameHi} है`, `${p.nameEn} today`) };
   }
   const whenHi = p.advanceDays === 1 ? 'कल' : `${p.advanceDays} दिन में`;
-  if (lang === 'hi') return { title, body: `${whenHi} ${p.nameHi} · ${p.nameEn}` };
+  if (isDevanagariLang(lang)) return { title, body: `${whenHi} ${p.nameHi} · ${p.nameEn}` };
   const whenEn = p.advanceDays === 1 ? 'tomorrow' : `in ${p.advanceDays} days`;
   return { title, body: contentByLang(lang, `${whenHi} ${p.nameHi}`, `${p.nameEn} ${whenEn}`) };
 }

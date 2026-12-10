@@ -1,6 +1,5 @@
 import { verseLinesForDisplay } from '@/utils/versePresentation';
-import { WIDGET_SCHEMA_VERSION, WIDGET_TIME_ZONE, isValidIanaTimeZone, widgetDateKey, type PanchangWidgetDay, type PanchangWidgetTithi, type VerseWidgetDay, type WidgetLocalizedText, type WidgetPayloadV1 } from './contract';
-import type { Lang } from '@/data/gita/language';
+import { WIDGET_SCHEMA_VERSION, WIDGET_TIME_ZONE, isValidIanaTimeZone, widgetDateKey, type PanchangWidgetDay, type PanchangWidgetTithi, type VerseWidgetDay, type WidgetLang, type WidgetLocalizedText, type WidgetPayloadV1 } from './contract';
 import type { CalendarSystem, PanchangLocation } from '@/panchang/types';
 import type { DailyEntry } from '@/contexts/UserActivityContext';
 import { transliterateDevanagari } from '@/utils/transliterate';
@@ -8,7 +7,7 @@ import { transliterateDevanagari } from '@/utils/transliterate';
 export type WidgetPlannerInput = {
   generatedAt: Date;
   writerAppVersion: string;
-  locale: Lang;
+  locale: WidgetLang;
   location: PanchangLocation;
   calendarSystem: CalendarSystem;
   deviceTimeZone: string;
@@ -141,6 +140,8 @@ export function twoLineExcerpt(lines: readonly string[], maxCharacters = 88): st
  * existed.
  */
 export function runningTithi(day: PanchangWidgetDay, at: Date): { name: WidgetLocalizedText; till?: WidgetLocalizedText } {
+  const early = day.beforeSunriseTithi;
+  if (early && at.getTime() <= Date.parse(early.endsAt)) return { name: early.name, till: early.till };
   const segments = day.tithiSegments;
   if (!segments || segments.length === 0) return { name: day.tithi };
   const running: PanchangWidgetTithi = segments.find((segment) => segment.endsAt === undefined || at.getTime() <= Date.parse(segment.endsAt))

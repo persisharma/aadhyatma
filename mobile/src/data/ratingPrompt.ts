@@ -1,17 +1,8 @@
 /**
  * App-rating prompt — persisted state, eligibility gate, and store review URLs.
  *
- * Bundle-only (roadmap "Operating constraint"): this ships with NO native
- * module. `expo-store-review` / SKStoreReviewController / Play In-App Review
- * would each need a store rebuild, so a rating nudge could never go out over
- * OTA. Instead we show our own themed sheet (`components/RatingPromptSheet`)
- * and hand off to the platform store listing via `Linking.openURL` — pure JS,
- * shippable in a bundle.
- *
- * Trade-off worth knowing: the OS in-app review sheet keeps the user inside the
- * app and is rate-limited by the OS; a `Linking` hand-off leaves the app but
- * works everywhere and needs no rebuild. Because WE own the throttling, the
- * gate below is deliberately conservative — see `isEligibleForRatingPrompt`.
+ * iOS asks through StoreKit after completed actions. Android uses the themed
+ * sheet and opens the store on an explicit tap.
  *
  * All logic here is pure so it can be unit-tested without RN
  * (`__tests__/ratingPrompt.jest.test.ts`); the React wiring lives in
@@ -35,12 +26,13 @@ export const RATING_PROMPT_STORAGE_KEY = '@vedansh/rating-prompt';
 export type RatingPromptOutcome = 'pending' | 'rated' | 'declined';
 
 /**
- * Usage (two cold starts OR two active days), or a completed share/save/practice
- * action, can independently earn the ask. Actions do not require a usage floor.
+ * Usage (two cold starts OR two active days), or a completed action — a
+ * share/save/practice, or finishing a reading ('reading-complete') — can
+ * independently earn the ask. Actions do not require a usage floor.
  * All routes retain outcome, cooldown, foreground and shared-surface guards.
  * Existing trigger IDs stay stable so stored per-moment counts survive upgrades.
  */
-export type RatingAskTrigger = 'app-engaged' | 'bookmark-saved' | 'content-shared' | 'routine-complete' | 'verse-shared' | 'prose-shared' | 'mala-complete';
+export type RatingAskTrigger = 'app-engaged' | 'bookmark-saved' | 'content-shared' | 'routine-complete' | 'verse-shared' | 'prose-shared' | 'mala-complete' | 'reading-complete';
 
 export const RATING_ASK_TRIGGERS: readonly RatingAskTrigger[] = [
   'app-engaged',
@@ -50,6 +42,7 @@ export const RATING_ASK_TRIGGERS: readonly RatingAskTrigger[] = [
   'verse-shared',
   'prose-shared',
   'mala-complete',
+  'reading-complete',
 ];
 
 export type RatingPromptState = {
@@ -99,10 +92,15 @@ export const RATING_PROMPT_DEFAULTS: RatingPromptState = {
 export const MIN_APP_OPENS = 2;
 /** Distinct days with logged reading/japa activity. */
 export const MIN_ACTIVE_DAYS = 2;
-/** Close: time-only repeat after two days; an action can qualify earlier. */
-export const REASK_COOLDOWN_DAYS = 2;
-/** No dismissal-count ceiling; a successful store hand-off ends automatic rating asks. */
-export const MAX_ASKS: number | null = null;
+/** Close: time-only repeat after a week; a completed action can qualify earlier. */
+export const REASK_COOLDOWN_DAYS = 7;
+/**
+ * Lifetime ceiling on automatic asks (any outcome — shown counts, not just
+ * accepted). Matches the OS's own ~3-prompts-a-year restraint so a user who has
+ * dismissed three times is left alone; a successful store hand-off also ends
+ * automatic rating asks. Enforced in isEligibleForRatingPrompt via askCount.
+ */
+export const MAX_ASKS: number | null = 3;
 /**
  * In-app stars at or above this hand off to the store's review page; below it the
  * card thanks the user and offers "Write to us" first. The store link stays on

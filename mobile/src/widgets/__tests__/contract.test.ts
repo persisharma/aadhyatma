@@ -76,3 +76,21 @@ test('dedup key changes for every planner trigger', () => {
   moved.panchang.days[0].tithiSegments![0].endsAt = '2099-01-01T10:54:00.000Z';
   assert.notEqual(stableWidgetPayloadKey(moved), key);
 });
+
+test('validates an optional pre-sunrise handover on its own IST date', () => {
+  const payload = fixture();
+  const day = payload.panchang.days[0];
+  day.sunriseAt = day.dateKey + 'T01:30:00.000Z';
+  day.sunsetAt = day.dateKey + 'T12:30:00.000Z';
+  const early = { name: day.tithi, till: day.sunrise, endsAt: day.dateKey + 'T00:30:00.000Z' };
+  day.beforeSunriseTithi = early;
+  const decode = () => decodeWidgetPayload(payload, Date.parse(day.sunriseAt!)).kind;
+  assert.equal(decode(), 'ready');
+  for (const invalid of [null, { ...early, till: undefined }, { ...early, endsAt: 'invalid' },
+      { ...early, endsAt: '2098-12-31T00:00:00.000Z' }, { ...early, endsAt: day.sunsetAt }]) {
+    Object.assign(day, { beforeSunriseTithi: invalid });
+    assert.equal(decode(), 'corrupt');
+  }
+  delete day.beforeSunriseTithi;
+  assert.equal(decode(), 'ready');
+});

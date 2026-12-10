@@ -1,0 +1,53 @@
+appId: com.prashantsharma.vedansh
+---
+- runFlow: _launch.yaml
+- runFlow: _open-reading-library.yaml
+- tapOn: { id: library-granth-srimad-bhagavatam }
+- tapOn: { id: lang-toggle-en }
+- assertVisible: { id: bhagavat-saptah-entry }
+- takeScreenshot: saptah-entry
+- tapOn: { id: bhagavat-saptah-entry }
+- extendedWaitUntil:
+    visible: { id: saptah-day-1 }
+    timeout: 15000
+- assertNotVisible: { id: saptah-resume }
+- takeScreenshot: saptah-days
+- scrollUntilVisible:
+    element: { id: saptah-day-4 }
+    direction: DOWN
+- tapOn: { id: saptah-day-4 }
+- assertVisible: "A lotus, Bali’s promise and Krishna’s birth"
+- assertVisible: "A lotus in Gajendra’s trunk"
+- tapOn: Hindi
+- assertVisible: "गजेन्द्र की सूँड़ में एक कमल"
+- tapOn: English
+- scrollUntilVisible:
+    element: { text: 'Bhāgavatam 8\.3\.32' }
+    direction: DOWN
+    centerElement: true
+- waitForAnimationToEnd
+- tapOn: 'Bhāgavatam 8\.3\.32'
+# The visually printed pill is grouped for VoiceOver with the canonical
+# reference, Sanskrit and meaning in one accessibility element.
+- extendedWaitUntil:
+    visible: { text: '(?s)Verse 8\.3\.32\..*' }
+    timeout: 20000
+- tapOn: Back to chapters
+- swipe: { direction: LEFT }
+- assertVisible: "Mandara sinks and poison rises"
+- swipe: { direction: RIGHT }
+- assertVisible: "1 / 5"
+- swipe: { direction: LEFT }
+- assertVisible: "Mandara sinks and poison rises"
+- tapOn: Add bookmark
+- tapOn: { text: "Maybe later", optional: true }
+- assertVisible: Remove bookmark
+- tapOn: Back
+- scrollUntilVisible:
+    element: { id: saptah-resume }
+    direction: UP
+- takeScreenshot: saptah-resume-shortcut
+- tapOn: { id: saptah-resume }
+- assertVisible: "2 / 5"
+- assertVisible: Remove bookmark
+- takeScreenshot: saptah-resumed-prasang

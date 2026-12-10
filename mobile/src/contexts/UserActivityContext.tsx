@@ -142,16 +142,21 @@ export function UserActivityProvider({ children }: { children: React.ReactNode }
   const [isLoading, setIsLoading] = useState(true);
   const activityRef = useRef<ActivityMap>({});
   activityRef.current = activity;
+  // True only after the read resolves (null/empty counts). A read REJECTION keeps
+  // it false so the debounced flush never overwrites stored activity with empty.
+  const hasLoaded = useRef(false);
 
   useEffect(() => {
     AsyncStorage.getItem(STORAGE_KEY)
       .then((raw) => {
+        hasLoaded.current = true;
         if (!raw) return;
         try {
           const parsed = JSON.parse(raw) as ActivityMap;
           if (parsed && typeof parsed === 'object') setActivity(parsed);
         } catch {}
       })
+      .catch(() => undefined)
       .finally(() => setIsLoading(false));
   }, []);
 
@@ -159,6 +164,7 @@ export function UserActivityProvider({ children }: { children: React.ReactNode }
 
   /** Write the latest state now, if a write is pending. */
   const flush = useCallback(() => {
+    if (!hasLoaded.current) return; // read failed — do not clobber stored activity
     if (pendingWrite.current === null) return;
     clearTimeout(pendingWrite.current);
     pendingWrite.current = null;

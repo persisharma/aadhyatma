@@ -4,7 +4,7 @@ export default fullContent({
     id: 'kamika-ekadashi-katha',
     titleHi: 'कामिका एकादशी व्रत कथा',
     titleEn: 'Kamika Ekadashi Katha',
-    sourceUrls: ['https://www.drikpanchang.com/vrat-katha/ekadashi/kamika-ekadashi-vrat-katha.html'],
+    sourceUrls: ["https://www.wisdomlib.org/hinduism/book/the-padma-purana/d/doc365631.html","https://www.panchangguru.com/katha/kamika-ekadashi-katha"],
     sections: [
       {
         id: 'krishna-ki-vani',
@@ -87,6 +87,11 @@ export default fullContent({
           'In the end that Kshatriya passed the remainder of his life in devotion to the Lord and attained a high state. Krishna said, O Yudhishthira, this is the glory of Kamika Ekadashi, which removes even the gravest of sins, such as brahmahatya.',
           'Whoever observes this vow with faith and worships the Lord with Tulsi becomes most dear to Vishnu; all his sins are destroyed, and in the end he attains liberation and goes to the supreme abode of the Lord. This is the essence and the truth of this sacred tale.',
         ],
+      },
+      {
+        id: 'uttara-khanda-teaching', titleHi: 'पद्मपुराण में व्रत का माहात्म्य', titleEn: 'The vow in the Padma Purana',
+        bodyHi: ["कामिका पर कृष्ण ब्रह्मा और नारद का संवाद सुनाते हैं। ब्रह्मा बताते हैं कि थोड़ी सी तुलसी भी भक्त प्रेम से विष्णु को अर्पित कर सकता है। दीपदान और हरि का स्मरण भी इस दिन के माहात्म्य में आते हैं। घर में सहज उपलब्ध पत्ती भी पूजा का केन्द्र बन जाती है।"],
+        bodyEn: ["For Kamika, Krishna recalls a conversation between Brahma and Narada. Brahma praises the devotee who offers even a tender leaf of tulsi to Vishnu. The lighting of a lamp and the remembrance of Hari also enter his account. A small, everyday offering carries the devotion of the person who brings it."],
       },
     ],
   });

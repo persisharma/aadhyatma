@@ -20,6 +20,7 @@ import shriSuktam from '../src/data/suktam/shri-suktam.json';
 import adityaHridayam from '../src/data/stuti/aditya-hridayam.json';
 import kanakadharaStotram from '../src/data/stuti/kanakadhara-stotram.json';
 import gopalaStotram from '../src/data/stuti/gopala-stotram.json';
+import { kathaCount } from '../src/data/katha-vachan';
 import { garudPuranTotal, garudPuranReadingCount } from '../src/data/garud-puran';
 import { bhagavatamVerseCount, bhagavatamReadingCount } from '../src/data/bhagavatam';
 import kabirDohe from '../src/data/doha/kabir-bhakti-dohe.json';
@@ -113,6 +114,7 @@ const VALUES: readonly (readonly [string, number | Record<string, number>])[] = 
   ['ganeshaKavachamTotal', ganeshaKavachamTotal],
   ['gangashtakamTotal', gangashtakamTotal],
   ['garudPuranTotal', garudPuranTotal],
+  ['kathaCount', kathaCount],
   ['garudPuranReadingCount', garudPuranReadingCount],
   ['bhagavatamVerseCount', bhagavatamVerseCount],
   ['bhagavatamReadingCount', bhagavatamReadingCount],

@@ -58,8 +58,7 @@ export default function SadhanaReminderScheduler() {
           time: { hour: time.hour, minute: time.minute },
         });
       }
-      if (cancelled) return;
-      await scheduleSadhanaReminders(inputs, new Date(), lang).catch(() => undefined);
+      await scheduleSadhanaReminders(inputs, new Date(), lang, () => !cancelled).catch(() => undefined);
     })();
     return () => {
       cancelled = true;

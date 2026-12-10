@@ -39,7 +39,7 @@ function taraLine(bala: MuhuratBala, lang: Lang): string {
   const name =
     lang === 'en'
       ? TARA_NAMES_EN[bala.tara.tara - 1]
-      : lang === 'hi'
+      : (lang === 'hi' || lang === 'mr')
         ? TARA_NAMES_HI[bala.tara.tara - 1]
         : transliterateDevanagari(TARA_NAMES_HI[bala.tara.tara - 1], lang);
   return `${name} ${contentByLang(lang, 'तारा', 'tara')}`;
@@ -113,13 +113,13 @@ export default function MuhuratBalaStrip({
   const janmaNak =
     lang === 'en'
       ? NAKSHATRA_NAMES_EN[bala.janmaNakshatraIndex]
-      : lang === 'hi'
+      : (lang === 'hi' || lang === 'mr')
         ? NAKSHATRA_NAMES_HI[bala.janmaNakshatraIndex]
         : transliterateDevanagari(NAKSHATRA_NAMES_HI[bala.janmaNakshatraIndex], lang);
   const janmaRashi =
     lang === 'en'
       ? RASHI_NAMES_EN[bala.janmaRashiIndex]
-      : lang === 'hi'
+      : (lang === 'hi' || lang === 'mr')
         ? RASHI_NAMES_HI[bala.janmaRashiIndex]
         : transliterateDevanagari(RASHI_NAMES_HI[bala.janmaRashiIndex], lang);
 

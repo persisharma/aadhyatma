@@ -1,3 +1,5 @@
+import { useObservanceScope } from '@/panchang/useObservanceScope';
+import { usePanchangCalendarSystem } from '@/panchang/usePanchang';
 import StoryIcon from '@/components/StoryIcon';
 import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -16,7 +18,7 @@ import { kulVratRuleById, nextKulVratOccurrence, useKulRecord } from '@/panchang
 import { shortDateWithYear, startOfLocalDay } from '@/panchang/pitruSmaranDisplay';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
-import { contentByLang } from '@/utils/localize';
+import { contentByLang, isRescriptLang } from '@/utils/localize';
 import { transliterateDevanagari } from '@/utils/transliterate';
 import { scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 import { panchangTabTarget } from '@/navigation/entryRoutes';
@@ -35,6 +37,8 @@ export default function KulParamparaScreen({ navigation }: Props) {
   const { colors, typography, spacing, radii } = useTheme();
   const { lang } = useGitaLanguage();
   const rootNav = useNavigation<NavigationProp<TabParamList>>();
+  const { city, revision } = useObservanceScope();
+  const [system] = usePanchangCalendarSystem();
   const { record, hydrated } = useKulRecord();
 
   const bodyFont = scriptBodyFont(lang, typography.meaning.fontFamily);
@@ -42,7 +46,7 @@ export default function KulParamparaScreen({ navigation }: Props) {
 
   const empty = hydrated && isEmptyKulRecord(record);
   // gu/kn re-script the Devanagari at runtime ([[languages]]); en callers pass their own string.
-  const devanagariOr = (hi: string): string => (lang === 'gu' || lang === 'kn' ? transliterateDevanagari(hi, lang) : hi);
+  const devanagariOr = (hi: string): string => (isRescriptLang(lang) ? transliterateDevanagari(hi, lang) : hi);
 
   // The linked kul vrat's next date — a precomputed-table read, but still off
   // the render path (the MoreScreen row's own deferral rule).
@@ -55,14 +59,14 @@ export default function KulParamparaScreen({ navigation }: Props) {
     }
     let cancelled = false;
     const task = runWhenIdle(() => {
-      const next = nextKulVratOccurrence(vratRule.id, startOfLocalDay(new Date()));
+      const next = nextKulVratOccurrence(vratRule.id, startOfLocalDay(new Date()), system, city);
       if (!cancelled) setVratNext(next);
     });
     return () => {
       cancelled = true;
       task.cancel();
     };
-  }, [vratRule]);
+  }, [vratRule, city, revision, system]);
 
   const temple = record.temple?.templeId ? getTempleById(record.temple.templeId) : undefined;
 
