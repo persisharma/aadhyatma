@@ -41,6 +41,7 @@ import GitaSaarVersePage from '@/components/GitaSaarVersePage';
 import NextChapterCard from '@/components/NextChapterCard';
 import PrevChapterCard from '@/components/PrevChapterCard';
 import LanguageToggle from '@/components/LanguageToggle';
+import ReaderControlRow from '@/components/ReaderControlRow';
 import ReadingProgressBar from '@/components/ReadingProgressBar';
 import AddToRoutineButton from '@/components/AddToRoutineButton';
 import { clampIndex } from '@/utils/clamp';
@@ -357,20 +358,13 @@ export default function GitaSaarReaderScreen({ navigation, route }: Props) {
 
           <ReadingProgressBar current={currentIndex + 1} total={verseCount} />
 
-          <View style={styles.toggleRow}>
-            {/* स्वतः pinned top-left, inline — the app-wide auto-slide placement. */}
-            <View style={styles.autoSlideSlot}>
-              <AutoSlideButton control={autoSlide} floating={false} />
-            </View>
+          {/* One measured row for every reader (design.md §56.2): the side controls
+              drop to their own line whenever the centred group needs the room. */}
+          <ReaderControlRow leading={<AutoSlideButton control={autoSlide} floating={false} />}
+            trailing={<ReadAloudButton control={readAloud} />}>
             <LanguageToggle />
-            <AddToRoutineButton
-              sourceId={SOURCE_ID}
-              chapter={chapter.chapter}
-            />
-            <View style={styles.readAloudSlot}>
-              <ReadAloudButton control={readAloud} />
-            </View>
-          </View>
+            <AddToRoutineButton sourceId={SOURCE_ID} chapter={chapter.chapter} />
+          </ReaderControlRow>
 
           <View
             testID="gita-saar-pager"
@@ -702,22 +696,6 @@ const styles = StyleSheet.create({
   safe: {
     flex: 1,
   },
-  toggleRow: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    gap: 18,
-    paddingTop: 6,
-    paddingBottom: 12,
-  },
-  readAloudSlot: {
-    position: 'absolute',
-    right: 16,
-    top: 6,
-    bottom: 12,
-    justifyContent: 'center',
-  },
-  autoSlideSlot: { position: 'absolute', left: 16, top: 6, bottom: 12, justifyContent: 'center' },
   listContainer: {
     flex: 1,
   },

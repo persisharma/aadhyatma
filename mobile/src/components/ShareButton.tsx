@@ -9,7 +9,7 @@ type Props = {
   busy?: boolean;
   /** Defaults to the reader's "Share verse"; override for non-verse surfaces (e.g. Panchang). */
   accessibilityLabel?: string;
-  /** Defaults to the long-press screenshot hint; pass undefined where no long-press exists. */
+  /** No default: a hint is announced only when the caller describes a real behaviour. */
   accessibilityHint?: string;
 };
 
@@ -18,7 +18,7 @@ export default function ShareButton({
   onLongPress,
   busy,
   accessibilityLabel = 'Share verse',
-  accessibilityHint = 'Long-press to share a screenshot of this reader instead',
+  accessibilityHint,
 }: Props) {
   const { colors } = useTheme();
   return (

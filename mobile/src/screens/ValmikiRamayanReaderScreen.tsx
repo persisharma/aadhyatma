@@ -38,6 +38,7 @@ import JumpToStartButton from '@/components/JumpToStartButton';
 import NextChapterCard from '@/components/NextChapterCard';
 import PrevChapterCard from '@/components/PrevChapterCard';
 import LanguageToggle from '@/components/LanguageToggle';
+import ReaderControlRow from '@/components/ReaderControlRow';
 import ReadingProgressBar from '@/components/ReadingProgressBar';
 import AddToRoutineButton from '@/components/AddToRoutineButton';
 import ValmikiRamayanVersePage from '@/components/ValmikiRamayanVersePage';
@@ -372,18 +373,13 @@ function LoadedReader({ chapter, navigation, route }: Props & { chapter: Valmiki
 
         <ReadingProgressBar current={currentIndex + 1} total={verseCount} />
 
-        <View style={[styles.toggleRow, { flexDirection: 'row', justifyContent: 'center', gap: 18 }]}>
-          {/* स्वतः pinned top-left, inline — the app-wide auto-slide placement. */}
-          <View style={styles.autoSlideSlot}>
-            <AutoSlideButton control={autoSlide} floating={false} />
-          </View>
+        {/* One measured row for every reader (design.md §56.2): the side controls
+            drop to their own line whenever the centred group needs the room. */}
+        <ReaderControlRow leading={<AutoSlideButton control={autoSlide} floating={false} />}
+          trailing={<ReadAloudButton control={readAloud} />}>
           <LanguageToggle />
           <AddToRoutineButton sourceId={SOURCE_ID} chapter={chapter.chapter} />
-          {/* Pinned right so the toggle group stays centred (design.md §56.2). */}
-          <View style={styles.readAloudSlot}>
-            <ReadAloudButton control={readAloud} />
-          </View>
-        </View>
+        </ReaderControlRow>
 
         <View style={styles.listContainer}>
           <FlatList
@@ -522,19 +518,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 22,
     borderRadius: 999,
   },
-  toggleRow: {
-    paddingVertical: 6,
-    paddingBottom: 12,
-    alignItems: 'center',
-  },
-  readAloudSlot: {
-    position: 'absolute',
-    right: 16,
-    top: 6,
-    bottom: 12,
-    justifyContent: 'center',
-  },
-  autoSlideSlot: { position: 'absolute', left: 16, top: 6, bottom: 12, justifyContent: 'center' },
   listContainer: {
     flex: 1,
   },

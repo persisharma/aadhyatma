@@ -21,6 +21,7 @@ import NextChapterCard from '@/components/NextChapterCard';
 import PrevChapterCard from '@/components/PrevChapterCard';
 import ShivaStrotamVersePage from '@/components/ShivaStrotamVersePage';
 import LanguageToggle from '@/components/LanguageToggle';
+import ReaderControlRow from '@/components/ReaderControlRow';
 import ReadingProgressBar from '@/components/ReadingProgressBar';
 import AddToRoutineButton from '@/components/AddToRoutineButton';
 import StartJapaButton from '@/components/StartJapaButton';
@@ -213,18 +214,13 @@ export default function VishnuSahasranamaReaderScreen({ navigation, route }: Pro
 
         <ReadingProgressBar current={currentIndex + 1} total={verseCount} />
 
-        <View style={[styles.toggleRow, { flexDirection: 'row', justifyContent: 'center', gap: width < 360 ? 6 : 18 }, width < 360 && styles.toggleRowNarrow]}>
+        {/* One measured row for every reader (design.md §56.2): the side controls
+            drop to their own line whenever the centred group needs the room. */}
+        <ReaderControlRow leading={<StartJapaButton navigation={navigation} sourceId="vishnu-sahasranama" chapter={chapter.chapter} verseIndex={currentSlot} />}
+          trailing={<ReadAloudButton control={readAloud} />}>
           <LanguageToggle compact={width < 360} />
           <AddToRoutineButton sourceId="vishnu-sahasranama" chapter={chapter.chapter} />
-          {/* Pinned left, mirroring read-aloud on the right (design.md §35.1). */}
-          <View style={[styles.japaSlot, width < 360 && styles.actionSlotNarrow]}>
-            <StartJapaButton navigation={navigation} sourceId="vishnu-sahasranama" chapter={chapter.chapter} verseIndex={currentSlot} />
-          </View>
-          {/* Pinned right so the toggle group stays centred (design.md §56.2). */}
-          <View style={[styles.readAloudSlot, width < 360 && styles.actionSlotNarrow]}>
-            <ReadAloudButton control={readAloud} />
-          </View>
-        </View>
+        </ReaderControlRow>
 
         <View style={styles.listContainer}>
           <FlatList
@@ -319,11 +315,6 @@ export default function VishnuSahasranamaReaderScreen({ navigation, route }: Pro
 const styles = StyleSheet.create({
   root: { flex: 1 },
   safe: { flex: 1 },
-  toggleRow: { paddingVertical: 6, paddingBottom: 12, alignItems: 'center' },
-  japaSlot: { position: 'absolute', left: 16, top: 6, bottom: 12, justifyContent: 'center' },
-  readAloudSlot: { position: 'absolute', right: 16, top: 6, bottom: 12, justifyContent: 'center' },
-  toggleRowNarrow: { flexWrap: 'wrap', paddingHorizontal: 16 },
-  actionSlotNarrow: { position: 'relative', left: 0, right: 0, top: 0, bottom: 0 },
   listContainer: { flex: 1 },
   list: { flex: 1 },
   dotsOverlay: { position: 'absolute', bottom: 4, left: 0, right: 0, alignItems: 'center' },

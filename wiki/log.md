@@ -1696,3 +1696,7 @@ The Sundarkand citation for story eight opens its quoted chaupai 33·5.
 ## [2026-12-09] ingest | Pustakalay listing and artwork review
 
 Updated [[subsystems/readers]] and design §82/§96 with 92 pt full-height reading rows, separate navigation shortcuts, short listing titles and square or portrait thumbnail crops.
+
+## [2026-12-10] ingest | W13 one reader control layout
+
+Updated [[subsystems/readers]], design §9/§35.1/§39/§45/§56.2/§85 and RULEBOOK §3: every reader with read-aloud uses the measured `ReaderControlRow` (leading slot now measured), nine more verse readers carry "आरंभ", the add-to-routine plus has a visible word, Bhagavat Katha Saptah shares through `saptahStoryShareable`, and `ShareButton` no longer announces an unimplemented long-press. Native 360 dp check pending.

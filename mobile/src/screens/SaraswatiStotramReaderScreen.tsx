@@ -20,6 +20,8 @@ import NextChapterCard from '@/components/NextChapterCard';
 import PrevChapterCard from '@/components/PrevChapterCard';
 import ShivaStrotamVersePage from '@/components/ShivaStrotamVersePage';
 import LanguageToggle from '@/components/LanguageToggle';
+import ReaderControlRow from '@/components/ReaderControlRow';
+import JumpToStartButton from '@/components/JumpToStartButton';
 import ReadingProgressBar from '@/components/ReadingProgressBar';
 import AddToRoutineButton from '@/components/AddToRoutineButton';
 import StartJapaButton from '@/components/StartJapaButton';
@@ -102,6 +104,10 @@ export default function SaraswatiStotramReaderScreen({ navigation, route }: Prop
   const offset = isFirstChapter ? 0 : 1;
   const hasNavigatedRef = useRef(false);
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
+  const goToStart = useCallback(() => {
+    listRef.current?.scrollToIndex({ index: offset, animated: true });
+    setCurrentIndex(0);
+  }, [offset]);
 
   // Called before the null-chapter early return below, so hook order stays stable;
   // with no chapter it simply has zero pages to speak.
@@ -198,18 +204,13 @@ export default function SaraswatiStotramReaderScreen({ navigation, route }: Prop
 
         <ReadingProgressBar current={currentIndex + 1} total={verseCount} />
 
-        <View style={[styles.toggleRow, { flexDirection: 'row', justifyContent: 'center', gap: 18 }]}>
+        {/* One measured row for every reader (design.md §56.2): the side controls
+            drop to their own line whenever the centred group needs the room. */}
+        <ReaderControlRow leading={<StartJapaButton navigation={navigation} sourceId="saraswati-stotram" chapter={chapter.chapter} verseIndex={currentIndex} />}
+          trailing={<ReadAloudButton control={readAloud} />}>
           <LanguageToggle />
           <AddToRoutineButton sourceId="saraswati-stotram" chapter={chapter.chapter} />
-          {/* Pinned left, mirroring read-aloud on the right (design.md §35.1). */}
-          <View style={styles.japaSlot}>
-            <StartJapaButton navigation={navigation} sourceId="saraswati-stotram" chapter={chapter.chapter} verseIndex={currentIndex} />
-          </View>
-          {/* Pinned right so the toggle group stays centred (design.md §56.2). */}
-          <View style={styles.readAloudSlot}>
-            <ReadAloudButton control={readAloud} />
-          </View>
-        </View>
+        </ReaderControlRow>
 
         <View style={styles.listContainer}>
           <FlatList
@@ -286,6 +287,7 @@ export default function SaraswatiStotramReaderScreen({ navigation, route }: Prop
             onScrollToIndexFailed={() => undefined}
             style={styles.list}
           />
+          {currentIndex > 0 && <JumpToStartButton onPress={goToStart} lang={lang} />}
           <AutoSlideButton control={autoSlide} />
           <View style={styles.dotsOverlay}>
             <View style={styles.dots}>
@@ -303,9 +305,6 @@ export default function SaraswatiStotramReaderScreen({ navigation, route }: Prop
 const styles = StyleSheet.create({
   root: { flex: 1 },
   safe: { flex: 1 },
-  toggleRow: { paddingVertical: 6, paddingBottom: 12, alignItems: 'center' },
-  japaSlot: { position: 'absolute', left: 16, top: 6, bottom: 12, justifyContent: 'center' },
-  readAloudSlot: { position: 'absolute', right: 16, top: 6, bottom: 12, justifyContent: 'center' },
   listContainer: { flex: 1 },
   list: { flex: 1 },
   dotsOverlay: { position: 'absolute', bottom: 4, left: 0, right: 0, alignItems: 'center' },

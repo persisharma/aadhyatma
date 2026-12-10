@@ -43,7 +43,7 @@ function SaptashatiReadingCard({ entry, onPress }: { entry: LibraryEntry; onPres
         title={title}
         meta={contentByLang(lang, `${entry.verseCount} पाठांश`, `${entry.verseCount} passages`)}
         thumbnail={<ListingThumbImage source={getSourceBackground(entry.id) ?? backgroundImages.deity_durga_lion} />}
-        action={<AddToRoutineButton sourceId={entry.id} style={[
+        action={<AddToRoutineButton compact sourceId={entry.id} style={[
           styles.routine, { backgroundColor: colors.parchmentSoft, borderRadius: radii.pill },
         ]} />}
         footer={coverage ? <LibraryCardProgress coverage={coverage} pin={getProgress(entry.id)} onUndo={reset.undo} /> : null}

@@ -7,8 +7,10 @@ import {
   observanceShareable,
   theerthShareable,
   vidhiMantraShareable,
+  saptahStoryShareable,
   vratKathaShareable,
 } from '@/utils/shareContent';
+import { saptahDays, storiesForDay } from '@/data/bhagavat-saptah';
 import { KATHA_CONTENT, getKathaContent } from '@/panchang/kathaContent';
 import { getKathaLibrary } from '@/panchang/vratCatalog';
 import { getDaanKathas, getDaanPrinciples } from '@/data/daan';
@@ -178,4 +180,26 @@ test('all Garud pages share as complete bilingual prose with their source and ed
       }
     }
   }
+});
+
+describe('saptahStoryShareable', () => {
+  test('every prasang keeps its text and references and fits one carousel', () => {
+    for (const day of saptahDays) {
+      for (const story of storiesForDay(day.day)) {
+        const p = saptahStoryShareable(story, day);
+        const scope = p.scopes[0];
+        expect(scope.titleHi).toBe(story.titleHi);
+        expect(scope.headerHi).toBe(day.titleHi);
+        const hi = scope.blocks.map((b) => b.hi).join('\n');
+        for (const block of story.blocks) {
+          for (const line of block.hi) expect(hi).toContain(line);
+          if (block.kind === 'shloka') expect(scope.blocks.some((b) => b.en === block.ref)).toBe(true);
+        }
+        expect(scope.blocks.every((b) => b.hi.trim().length > 0)).toBe(true);
+        for (const lang of ['hi', 'en'] as Lang[]) {
+          expect(defaultPages(p, lang).pages.length).toBeLessThanOrEqual(MAX_SHARE_PAGES);
+        }
+      }
+    }
+  });
 });

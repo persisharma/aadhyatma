@@ -30,6 +30,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import KathaSectionPage from '@/components/KathaSectionPage';
 import LanguageToggle from '@/components/LanguageToggle';
+import ReaderControlRow from '@/components/ReaderControlRow';
 import NextChapterCard from '@/components/NextChapterCard';
 import ReaderHeader from '@/components/ReaderHeader';
 import ReaderPageCounter from '@/components/ReaderPageCounter';
@@ -156,17 +157,12 @@ export default function PitruParichayReaderScreen({ navigation, route }: Props) 
         {total > 0 && (
           <>
             <ReadingProgressBar current={shown} total={total} />
-            <View style={styles.toggleRow}>
-              {/* Inline, not floating: the prose fills the pager to its bottom edge. */}
-              <View style={styles.autoSlideSlot}>
-                <AutoSlideButton control={autoSlide} floating={false} />
-              </View>
+            {/* One measured row for every reader (design.md §56.2): the side controls
+                drop to their own line whenever the centred group needs the room. */}
+            <ReaderControlRow leading={<AutoSlideButton control={autoSlide} floating={false} />}
+              trailing={<ReadAloudButton control={readAloud} />}>
               <LanguageToggle />
-              {/* Pinned right so the toggle stays centred (design.md §56.2). */}
-              <View style={styles.readAloudSlot}>
-                <ReadAloudButton control={readAloud} />
-              </View>
-            </View>
+            </ReaderControlRow>
             <View style={styles.listContainer}>
               <FlatList
                 CellRendererComponent={autoSlide.Cell}
@@ -237,9 +233,6 @@ export default function PitruParichayReaderScreen({ navigation, route }: Props) 
 const styles = StyleSheet.create({
   root: { flex: 1 },
   safe: { flex: 1 },
-  toggleRow: { flexDirection: 'row', justifyContent: 'center', paddingTop: 6, paddingBottom: 6, alignItems: 'center' },
-  readAloudSlot: { position: 'absolute', right: 16, top: 6, bottom: 6, justifyContent: 'center' },
-  autoSlideSlot: { position: 'absolute', left: 16, top: 6, bottom: 6, justifyContent: 'center' },
   listContainer: { flex: 1 },
   list: { flex: 1 },
   // The testID wrapper must fill the FlatList cell: KathaSectionPage's flex:1
