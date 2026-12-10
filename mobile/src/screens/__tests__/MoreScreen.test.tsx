@@ -105,6 +105,8 @@ describe('MoreScreen (redesign)', () => {
   test('Back returns to the tab Settings was opened from', async () => {
     const nav = makeNav();
     const tree = await renderMore(nav, { returnTab: 'PanchangTab' });
+    // The label must not announce Home when Back goes elsewhere.
+    expect(tree.root.findByProps({ testID: 'settings-back' }).props.accessibilityLabel).not.toMatch(/Home|होम/);
     act(() => tree.root.findByProps({ testID: 'settings-back' }).props.onPress());
     expect(nav.parentNavigate).toHaveBeenCalledWith('PanchangTab');
     expect(nav.parentNavigate).not.toHaveBeenCalledWith('HomeTab', expect.anything());
@@ -113,6 +115,7 @@ describe('MoreScreen (redesign)', () => {
   test('an unknown return tab falls back to Home', async () => {
     const nav = makeNav();
     const tree = await renderMore(nav, { returnTab: 'NotATab' });
+    expect(tree.root.findByProps({ testID: 'settings-back' }).props.accessibilityLabel).toMatch(/Home|होम/);
     act(() => tree.root.findByProps({ testID: 'settings-back' }).props.onPress());
     expect(nav.parentNavigate).toHaveBeenCalledWith('HomeTab', { screen: 'Home' });
   });

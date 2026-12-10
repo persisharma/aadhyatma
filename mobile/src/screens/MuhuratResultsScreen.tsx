@@ -108,7 +108,11 @@ export default function MuhuratResultsScreen({ navigation, route }: Props) {
       windowStart: v.windows[0].start,
       nakshatraIndex: v.windows[0].angaAtWindow?.nakshatraIndex ?? v.sunriseAnga.nakshatraIndex,
     }));
-  const { hydrated: balaHydrated, hasProfile, balaByDate } = useMuhuratBala(balaItems);
+  const { hydrated: balaHydrated, hasProfile, balaByDate, needsBirthTime } = useMuhuratBala(balaItems);
+  // A person saved without a birth time already has a Kundali entry: ask for the time instead.
+  const balaFooterText = needsBirthTime
+    ? contentByLang(lang, 'जन्म समय जोड़ने पर हर दिन आपके तारा/चन्द्र बल के साथ दिखेगा', 'Add your birth time to see each day with your Tara/Chandra bala')
+    : contentByLang(lang, 'कुंडली सहेजने पर हर दिन आपके तारा/चन्द्र बल के साथ दिखेगा', 'Save your Kundali to see each day with your Tara/Chandra bala');
 
   // PRD-27 (RULEBOOK §24): the शुभ योग chips are an ANNOTATION computed beside
   // the verdicts, never inside them — ordering, tiers, sections and the empty
@@ -486,11 +490,7 @@ export default function MuhuratResultsScreen({ navigation, route }: Props) {
             <Pressable
               testID="muhurat-bala-footer"
               accessibilityRole="button"
-              accessibilityLabel={contentByLang(
-                lang,
-                'कुंडली सहेजने पर हर दिन आपके तारा/चन्द्र बल के साथ दिखेगा',
-                'Save your Kundali to see each day with your Tara/Chandra bala'
-              )}
+              accessibilityLabel={balaFooterText}
               onPress={() => navigation.navigate('Kundali', undefined)}
             >
               <Text
@@ -506,11 +506,7 @@ export default function MuhuratResultsScreen({ navigation, route }: Props) {
                   textDecorationColor: colors.divider,
                 }}
               >
-                {contentByLang(
-                  lang,
-                  'कुंडली सहेजने पर हर दिन आपके तारा/चन्द्र बल के साथ दिखेगा',
-                  'Save your Kundali to see each day with your Tara/Chandra bala'
-                )}
+                {balaFooterText}
               </Text>
             </Pressable>
           )}

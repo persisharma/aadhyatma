@@ -1796,3 +1796,7 @@ Updated [[panchang]] and design §51a/§58: the person switcher is on Gochar, Pr
 ## [2026-12-10] ingest | W19 touch-target sweep
 
 Design §12: StepperColumn chevrons, the docked YouTube strip, Profile range tabs and Back, and the Kundali city-sheet close and Share pills now reach 44 pt (hitSlop where the visual size is deliberate); Profile's selected range is no longer colour-only.
+
+## [2026-12-10] ingest | Adversarial review fixes for UX wave 4 and integration
+
+Design §17/§33/§60 updated. The Muhurat card's key/value row is a module-level component, so an open term explainer no longer closes itself on the minute tick. Settings' Back label stops announcing Home when it returns to another tab. The Muhurat results footer asks a person saved without a birth time for the time, not for a Kundali. Integration: the Kundali discard guard counts the time-not-known checkbox; Guna Milan's saved-person chooser copies a timeless person as time-unknown and its row labels are localized. Open risk recorded for release notes: a bundle older than W22 drops people saved without a birth time (an OTA rollback within the same app version would lose them on the next roster write).

@@ -65,6 +65,8 @@ export type MuhuratBalaState = {
   /** True only with a valid saved profile; corrupt storage = guest = no strip. */
   hasProfile: boolean;
   balaByDate: ReadonlyMap<number, MuhuratBala> | null;
+  /** A person is saved but without a birth time: the prompt asks for the time, not for a Kundali. */
+  needsBirthTime?: boolean;
 };
 
 // One per-session janma memo, keyed on the profile record (§8.1): removing
@@ -138,5 +140,6 @@ export function useMuhuratBala(items: readonly MuhuratBalaItem[]): MuhuratBalaSt
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [itemsKey, personKey, personName, rosterHydrated, Boolean(profile)]);
 
-  return state;
+  const needsBirthTime = !rosterError && Boolean(person) && !hasBirthTime(person!);
+  return needsBirthTime ? { ...state, needsBirthTime } : state;
 }

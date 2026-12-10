@@ -114,6 +114,25 @@ describe('MuhuratCardBody', () => {
     const share = await render(<MuhuratCardBody p={p as never} md={md as never} variant="share" cityLabel="Ujjain" />);
     expect(share.root.findAll((n) => typeof n.props.testID === 'string' && n.props.testID.startsWith('panchang-term-'))).toHaveLength(0);
   });
+
+  test('an open explainer survives the card re-rendering (the minute tick on Muhurat detail)', async () => {
+    const wrap = (nowStartMs: number) => (
+      <FontScaleProvider><ThemeProvider><GitaLanguageProvider initialLang="en">
+        <MuhuratCardBody p={p as never} md={md as never} variant="full" cityLabel="Ujjain" nowStartMs={nowStartMs} />
+      </GitaLanguageProvider></ThemeProvider></FontScaleProvider>
+    );
+    let tree!: TestRenderer.ReactTestRenderer;
+    await act(async () => { tree = TestRenderer.create(wrap(1)); });
+    trees.push(tree);
+    await act(async () => { button(tree, 'panchang-term-tithi').props.onPress(); });
+    await act(async () => {});
+    expect(button(tree, 'panchang-term-close')).toBeDefined();
+    // The parent renders again with new props; the row must be the same
+    // component, not a fresh one that forgot the sheet was open.
+    await act(async () => { tree.update(wrap(2)); });
+    await act(async () => {});
+    expect(button(tree, 'panchang-term-close')).toBeDefined();
+  });
 });
 
 test('the Panchang day tiles carry the explainer, and it stays off the static import graph', () => {

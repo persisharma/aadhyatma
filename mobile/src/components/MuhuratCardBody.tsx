@@ -19,6 +19,34 @@ import PanchangTermExplainer from './PanchangTermExplainer';
  * (the screen now shares the पूर्ण पंचांग card instead, design.md §33a). Dark `ink` text throughout; the auspicious tint
  * signals quality behind the text, never graying it (design.md §12).
  */
+/**
+ * One key/value row. W23: on the interactive card a term with shipped copy
+ * opens its explainer; the share variant is captured as an image and stays
+ * plain text.
+ *
+ * Declared at module level on purpose. A component created inside the card's
+ * render is a new type on every render, so React remounts the row — and the
+ * explainer inside it lost its open sheet on the next minute tick.
+ */
+function KV({ k, v, term, variant }: { k: string; v: string; term?: PanchangTermId; variant?: 'full' | 'share' }) {
+  const { colors, typography } = useTheme();
+  const { lang } = useGitaLanguage();
+  const titleFont = scriptTitleFont(lang, typography.cardHindi.fontFamily);
+  const bodyFont = scriptBodyFont(lang, typography.meaning.fontFamily);
+  return (
+    <View style={styles.kv}>
+      {term && variant === 'full' ? (
+        <PanchangTermExplainer term={term} label={k} variant="inline">
+          <Text style={{ fontFamily: bodyFont, fontSize: 14, color: colors.inkSoft }}>{k}</Text>
+        </PanchangTermExplainer>
+      ) : (
+        <Text style={{ fontFamily: bodyFont, fontSize: 14, color: colors.inkSoft }}>{k}</Text>
+      )}
+      <Text style={{ fontFamily: titleFont, fontSize: 14, color: colors.ink }}>{v}</Text>
+    </View>
+  );
+}
+
 export default function MuhuratCardBody({
   p,
   md,
@@ -49,20 +77,6 @@ export default function MuhuratCardBody({
     <Text style={[styles.grplab, { color: colors.saffronDeep, fontFamily: typography.cardLatin.fontFamily }]}>
       {contentByLang(lang, hi, en)}
     </Text>
-  );
-  // W23: on the interactive card a term with shipped copy opens its explainer.
-  // The share variant is captured as an image and stays plain text.
-  const KV = ({ k, v, term }: { k: string; v: string; term?: PanchangTermId }) => (
-    <View style={styles.kv}>
-      {term && variant === 'full' ? (
-        <PanchangTermExplainer term={term} label={k} variant="inline">
-          <Text style={{ fontFamily: bodyFont, fontSize: 14, color: colors.inkSoft }}>{k}</Text>
-        </PanchangTermExplainer>
-      ) : (
-        <Text style={{ fontFamily: bodyFont, fontSize: 14, color: colors.inkSoft }}>{k}</Text>
-      )}
-      <Text style={{ fontFamily: titleFont, fontSize: 14, color: colors.ink }}>{v}</Text>
-    </View>
   );
   const Rule = () => <View style={[styles.rule, { backgroundColor: colors.divider }]} />;
 
@@ -127,14 +141,14 @@ export default function MuhuratCardBody({
         <Text style={[styles.ornR, { color: colors.saffron, fontFamily: typography.readerTitle.fontFamily }]}>॥</Text>
 
         <GroupLabel hi="पंचांग" en="Panchang" />
-        <KV term="tithi" k={contentByLang(lang, 'तिथि', 'Tithi')} v={elementLine(p.tithi, p.date, lang)} />
+        <KV variant={variant} term="tithi" k={contentByLang(lang, 'तिथि', 'Tithi')} v={elementLine(p.tithi, p.date, lang)} />
         {p.kshayaTithi && <KV k={contentByLang(lang, 'क्षय तिथि', 'Kshaya Tithi')} v={elementLine(p.kshayaTithi, p.date, lang)} />}
-        <KV term="nakshatra" k={contentByLang(lang, 'नक्षत्र', 'Nakshatra')} v={elementLine(p.nakshatra, p.date, lang)} />
+        <KV variant={variant} term="nakshatra" k={contentByLang(lang, 'नक्षत्र', 'Nakshatra')} v={elementLine(p.nakshatra, p.date, lang)} />
         {p.kshayaNakshatra && <KV k={contentByLang(lang, 'क्षय नक्षत्र', 'Kshaya Nakshatra')} v={elementLine(p.kshayaNakshatra, p.date, lang)} />}
         {/* नित्य योग, never bare योग — it must stay distinguishable from the
             PRD-27 शुभ योग rows below (RULEBOOK §24 naming rule). */}
-        {variant === 'full' && <KV term="yoga" k={contentByLang(lang, 'नित्य योग', 'Nitya Yoga')} v={elementLine(p.yoga, p.date, lang)} />}
-        {variant === 'full' && <KV term="karana" k={contentByLang(lang, 'करण', 'Karana')} v={elementLine(p.karana, p.date, lang)} />}
+        {variant === 'full' && <KV variant={variant} term="yoga" k={contentByLang(lang, 'नित्य योग', 'Nitya Yoga')} v={elementLine(p.yoga, p.date, lang)} />}
+        {variant === 'full' && <KV variant={variant} term="karana" k={contentByLang(lang, 'करण', 'Karana')} v={elementLine(p.karana, p.date, lang)} />}
         {/* PRD-27: the day's शुभ योग windows — annotation, present-or-absent.
             End instants go through formatEndInstant (short date past midnight);
             a sunrise-start window keeps the anga rows' end-only convention, a

@@ -180,6 +180,17 @@ test('no saved Kundali: the strip is absent everywhere; the ONLY trace is the re
   act(() => d.unmount());
 });
 
+test('a person saved without a birth time is asked for the time, not told to save a Kundali', async () => {
+  await addPerson({ ...PROFILE, time: '', timeUnknown: true });
+  const r = render(results);
+  await settle();
+  expect(r.root.findAllByProps({ testID: 'muhurat-bala-row' })).toHaveLength(0);
+  const footer = r.root.findByProps({ testID: 'muhurat-bala-footer' });
+  expect(footer.props.accessibilityLabel).toContain('जन्म समय जोड़ने पर');
+  expect(footer.props.accessibilityLabel).not.toContain('कुंडली सहेजने पर');
+  act(() => r.unmount());
+});
+
 test('with a saved Kundali: the quiet row on result cards, the full strip on the day detail, no footer', async () => {
   await addPerson(PROFILE);
 

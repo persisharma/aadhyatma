@@ -8,6 +8,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { radii } from '@/theme/spacing';
 import { useTheme } from '@/theme/ThemeContext';
+import { backLabel } from '@/utils/a11yLabels';
 import { elevation } from '@/theme/elevation';
 import { useBookmarks } from '@/contexts/BookmarksContext';
 import { useGitaLanguage, LANGUAGES, type Lang } from '@/data/gita/language';
@@ -319,7 +320,11 @@ export default function MoreScreen({ navigation, route }: Props) {
             <Pressable
               testID="settings-back"
               accessibilityRole="button"
-              accessibilityLabel={pick(lang, { hi: 'होम पर वापस जाएँ', en: 'Back to Home', gu: 'હોમ પર પાછા જાઓ', kn: 'ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ', mr: 'होमवर परत जा', te: 'హోమ్‌కు తిరిగి వెళ్లండి' })}
+              // Opened from another tab's gear, Back returns to that tab, so it
+              // must not announce Home.
+              accessibilityLabel={returnTab
+                ? backLabel(lang)
+                : pick(lang, { hi: 'होम पर वापस जाएँ', en: 'Back to Home', gu: 'હોમ પર પાછા જાઓ', kn: 'ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ', mr: 'होमवर परत जा', te: 'హోమ్‌కు తిరిగి వెళ్లండి' })}
               onPress={goBack}
               style={({ pressed }) => [styles.backButton, pressed && { opacity: 0.7 }]}
             >
