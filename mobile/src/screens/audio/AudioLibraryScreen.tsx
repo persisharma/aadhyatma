@@ -15,6 +15,7 @@ import { hasRealAudio } from '@assets/audio-library';
 import { useAudioPlayerContext } from '@/contexts/AudioPlayerContext';
 import TrackCard from '@/components/audio/TrackCard';
 import { useTourTarget } from '@/components/tour/tourTargets';
+import SettingsGearButton from '@/components/SettingsGearButton';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { AudioStackParamList } from '@/navigation/types';
@@ -68,6 +69,7 @@ export default function AudioLibraryScreen() {
           <Text style={[styles.screenTitle, { color: colors.ink, fontFamily: typography.readerTitle.fontFamily }]}>
             {titleLabel}
           </Text>
+          <SettingsGearButton testID="bhajan-settings" size={22} style={[styles.titleGear, { right: spacing.screenGutter - 5 }]} />
         </View>
 
         <ScrollView
@@ -253,6 +255,8 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
   },
   screenTitle: { fontSize: 22, includeFontPadding: false },
+  // Out of flow so the title stays centred; a full 44pt target at the trailing edge.
+  titleGear: { position: 'absolute', top: 0, bottom: 0, width: 44, height: undefined },
   chip: {
     alignItems: 'center',
     width: 64,

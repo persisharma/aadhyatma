@@ -52,10 +52,10 @@ appId: com.prashantsharma.vedansh
 - extendedWaitUntil:
     visible: "अपने पितरों की तिथियाँ जोड़ें"
     timeout: 15000
-- assertVisible: "Add smaran"
+- assertVisible: { id: "smaran-add" }
 
 # ── Add flow (तिथि ज्ञात है): माघ कृष्ण अष्टमी for पिताजी ──
-- tapOn: "Add smaran"
+- tapOn: { id: "smaran-add" }
 - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "स्मरण जोड़ें"
@@ -80,6 +80,12 @@ appId: com.prashantsharma.vedansh
     element:
       text: "Save smaran"
     centerElement: true
+# W24: the convention is stated at the month picker and the next date is solved
+# and shown BEFORE Save (a year suffix proves a real date, not the pending copy).
+- assertVisible: { id: "smaran-next-date" }
+- extendedWaitUntil:
+    visible: ".*20[0-9][0-9].*"
+    timeout: 15000
 - tapOn: "Save smaran"
 - waitForAnimationToEnd
 
@@ -149,9 +155,9 @@ appId: com.prashantsharma.vedansh
     timeout: 15000
 - scrollUntilVisible:
     element:
-      text: "Smaran reminder"
+      id: "smaran-reminder-switch"
     centerElement: true
-- assertVisible: "Smaran reminder"
+- assertVisible: { id: "smaran-reminder-switch" }
 - scrollUntilVisible:
     element:
       text: "Open Gita — Adhyaya 15"
@@ -211,21 +217,21 @@ appId: com.prashantsharma.vedansh
 # ── Delete round-trip: confirm sheet, then back to the empty state ──
 - scrollUntilVisible:
     element:
-      text: "Delete smaran entry"
+      id: "smaran-delete"
     centerElement: true
-- tapOn: "Delete smaran entry"
+- tapOn: { id: "smaran-delete" }
 - waitForAnimationToEnd
 - extendedWaitUntil:
-    visible: "Confirm delete"
+    visible: { id: "smaran-delete-confirm" }
     timeout: 10000
-- tapOn: "Confirm delete"
+- tapOn: { id: "smaran-delete-confirm" }
 - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "अपने पितरों की तिथियाँ जोड़ें"
     timeout: 15000
 
 # ── Civil-date branch reuses the shared calendar sheet ──
-- tapOn: "Add smaran"
+- tapOn: { id: "smaran-add" }
 - waitForAnimationToEnd
 - tapOn: "Only date known"
 - tapOn: "Date of passing"

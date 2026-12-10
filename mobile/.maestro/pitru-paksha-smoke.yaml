@@ -19,7 +19,7 @@
 # ("Open Pitru Paksha overview") renders from 30 days before purnima to
 # amavasya, and the Home Today strip / Panchang day chip only during it
 # (notification taps are the other door, not drivable here). Blocks 2–4 run
-# inside `runFlow: when: visible: "Open Pitru Paksha overview"`; OUT of season
+# inside `runFlow: when: visible: { id: "smaran-paksha-banner" }`; OUT of season
 # they are skipped and a green run proves only blocks 1 and 5. The behaviour
 # itself is pinned date-independently in PitruSmaranScreens.test.tsx and
 # PitruPakshaShikshaScreen.test.tsx (mocked windows, fake timers).
@@ -65,9 +65,9 @@ appId: com.prashantsharma.vedansh
 - tapOn: "Pitru Smaran.*"
 - waitForAnimationToEnd
 - extendedWaitUntil:
-    visible: "Add smaran"
+    visible: { id: "smaran-add" }
     timeout: 15000
-- tapOn: "Add smaran"
+- tapOn: { id: "smaran-add" }
 - waitForAnimationToEnd
 - tapOn: "Relation Father"
 - scrollUntilVisible:
@@ -98,25 +98,25 @@ appId: com.prashantsharma.vedansh
 # ── 2–4. The fortnight journey — in season only (see SEASON GATE) ──
 - runFlow:
     when:
-      visible: "Open Pitru Paksha overview"
+      visible: { id: "smaran-paksha-banner" }
     commands:
       # ── 2. Overview ──
-      - tapOn: "Open Pitru Paksha overview"
+      - tapOn: { id: "smaran-paksha-banner" }
       - waitForAnimationToEnd
       - extendedWaitUntil:
           visible: { id: "pitru-paksha-standing" }
           timeout: 20000
       - assertVisible: { id: "pitru-paksha-actions" }
       # The strip OPENS the family day — one tap, no scroll-then-tap.
-      - tapOn: "Open the first family shraddha day"
+      - tapOn: { id: "pitru-paksha-family-strip" }
       - waitForAnimationToEnd
       - scrollUntilVisible:
           element:
-            text: "Open smaran Father"
+            id: "pitru-paksha-person-.*"
           centerElement: true
           timeout: 15000
       # A name on the day is a door into that person's page.
-      - tapOn: "Open smaran Father"
+      - tapOn: { id: "pitru-paksha-person-.*" }
       - waitForAnimationToEnd
       - scrollUntilVisible:
           element:
@@ -128,10 +128,10 @@ appId: com.prashantsharma.vedansh
       # The day hands off into the reader ON the lesson that answers it.
       - scrollUntilVisible:
           element:
-            text: "Open the lesson on how a tithi is matched"
+            id: "pitru-paksha-day-shiksha"
           centerElement: true
           timeout: 15000
-      - tapOn: "Open the lesson on how a tithi is matched"
+      - tapOn: { id: "pitru-paksha-day-shiksha" }
       - waitForAnimationToEnd
 
       # ── 3. Reader: lesson 6 of 7, then the closing card hands back ──
@@ -154,10 +154,10 @@ appId: com.prashantsharma.vedansh
           timeout: 10000
 
       # ── 4. Hub ──
-      - tapOn: "Open Pitru Paksha introduction"
+      - tapOn: { id: "pitru-paksha-shiksha-door" }
       - waitForAnimationToEnd
       - extendedWaitUntil:
-          visible: "Read the introduction"
+          visible: { id: "pitru-shiksha-read" }
           timeout: 15000
       # Questions: tap one, its answer opens beneath it.
       - scrollUntilVisible:
@@ -190,17 +190,17 @@ appId: com.prashantsharma.vedansh
       # Glossary: looked up behind its door.
       - scrollUntilVisible:
           element:
-            text: "Glossary"
+            id: "pitru-shabd-door"
           centerElement: true
-      - tapOn: "Glossary"
+      - tapOn: { id: "pitru-shabd-door" }
       - assertVisible: { id: "pitru-shabd-list" }
       # The introduction from the top: page 1 of 7.
       - scrollUntilVisible:
           element:
-            text: "Read the introduction"
+            id: "pitru-shiksha-read"
           direction: UP
           centerElement: true
-      - tapOn: "Read the introduction"
+      - tapOn: { id: "pitru-shiksha-read" }
       - waitForAnimationToEnd
       - assertVisible: "1 / 7"
       - assertVisible: "What Pitru Paksha is"
@@ -219,17 +219,17 @@ appId: com.prashantsharma.vedansh
 - waitForAnimationToEnd
 - scrollUntilVisible:
     element:
-      text: "Delete smaran entry"
+      id: "smaran-delete"
     centerElement: true
-- tapOn: "Delete smaran entry"
+- tapOn: { id: "smaran-delete" }
 - waitForAnimationToEnd
 - extendedWaitUntil:
-    visible: "Confirm delete"
+    visible: { id: "smaran-delete-confirm" }
     timeout: 10000
-- tapOn: "Confirm delete"
+- tapOn: { id: "smaran-delete-confirm" }
 - waitForAnimationToEnd
 - extendedWaitUntil:
-    visible: "Add smaran"
+    visible: { id: "smaran-add" }
     timeout: 15000
 
 - stopApp:

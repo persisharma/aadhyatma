@@ -492,7 +492,7 @@ export default function GharVastuSetupScreen({ navigation, route }: { navigation
               <Pressable
                 testID="ghar-setup-next-type"
                 accessibilityRole="button"
-                accessibilityLabel="Next, facing"
+                accessibilityLabel={contentByLang(lang, 'आगे, मुख दिशा', 'Next, facing')}
                 onPress={() => setStep(1)}
                 style={[styles.primaryButton, { backgroundColor: colors.saffron, borderRadius: radii.pill }]}
               >
@@ -547,7 +547,7 @@ export default function GharVastuSetupScreen({ navigation, route }: { navigation
                   <Pressable
                     testID="ghar-facing-capture"
                     accessibilityRole="button"
-                    accessibilityLabel="Hold and save this facing"
+                    accessibilityLabel={contentByLang(lang, 'यह मुख दिशा रोककर सहेजें', 'Hold and save this facing')}
                     disabled={facingCaptured || sensor.heading == null}
                     onPress={captureFacing}
                     style={[
@@ -616,7 +616,7 @@ export default function GharVastuSetupScreen({ navigation, route }: { navigation
               <View style={styles.stepNav}>
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel="Back to type"
+                  accessibilityLabel={contentByLang(lang, 'प्रकार पर वापस', 'Back to type')}
                   onPress={() => setStep(0)}
                   style={[styles.secondaryButton, { borderColor: colors.cardActiveBorder, borderRadius: radii.pill }]}
                 >
@@ -627,7 +627,7 @@ export default function GharVastuSetupScreen({ navigation, route }: { navigation
                 <Pressable
                   testID="ghar-setup-next-facing"
                   accessibilityRole="button"
-                  accessibilityLabel="Next, place rooms"
+                  accessibilityLabel={contentByLang(lang, 'आगे, कमरे रखें', 'Next, place rooms')}
                   disabled={draft.facing == null}
                   onPress={() => setStep(2)}
                   style={[
@@ -736,7 +736,7 @@ export default function GharVastuSetupScreen({ navigation, route }: { navigation
               <View style={styles.stepNav}>
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel="Back to facing"
+                  accessibilityLabel={contentByLang(lang, 'मुख दिशा पर वापस', 'Back to facing')}
                   onPress={() => setStep(1)}
                   style={[styles.secondaryButton, { borderColor: colors.cardActiveBorder, borderRadius: radii.pill }]}
                 >
@@ -747,7 +747,7 @@ export default function GharVastuSetupScreen({ navigation, route }: { navigation
                 <Pressable
                   testID="ghar-setup-finish"
                   accessibilityRole="button"
-                  accessibilityLabel="See the assessment"
+                  accessibilityLabel={contentByLang(lang, 'आकलन देखें', 'See the assessment')}
                   disabled={placedCount < 2}
                   onPress={finish}
                   style={[

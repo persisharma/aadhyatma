@@ -151,7 +151,7 @@ export default function DaanDirectoryDetailScreen({ navigation, route }: Props) 
             <Pressable
               testID="daan-org-record"
               accessibilityRole="button"
-              accessibilityLabel="Record in my daan ledger"
+              accessibilityLabel={contentByLang(lang, 'मेरी दान बही में दर्ज करें', 'Record in my daan ledger')}
               onPress={() => navigation.navigate('DaanEntry', {})}
               style={[styles.actionBtn, { backgroundColor: colors.saffron, borderColor: colors.saffron, borderRadius: radii.pill }]}
             >
@@ -209,7 +209,7 @@ export default function DaanDirectoryDetailScreen({ navigation, route }: Props) 
               <Pressable
                 testID="daan-org-cancel"
                 accessibilityRole="button"
-                accessibilityLabel="Stay in the app"
+                accessibilityLabel={contentByLang(lang, 'ऐप में ही रहें', 'Stay in the app')}
                 onPress={() => setHandOff('idle')}
                 style={[styles.actionBtn, { borderColor: colors.border, borderRadius: radii.pill }]}
               >
@@ -220,7 +220,7 @@ export default function DaanDirectoryDetailScreen({ navigation, route }: Props) 
               <Pressable
                 testID="daan-org-open"
                 accessibilityRole="button"
-                accessibilityLabel="Open the official page"
+                accessibilityLabel={contentByLang(lang, 'आधिकारिक पृष्ठ खोलें', 'Open the official page')}
                 onPress={openOfficial}
                 style={[styles.actionBtn, { backgroundColor: colors.saffron, borderColor: colors.saffron, borderRadius: radii.pill }]}
               >

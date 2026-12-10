@@ -37,6 +37,7 @@ import {
   type PersonInputErrors,
 } from '@/panchang/gunaMilanState';
 import { useKundali } from '@/panchang/useKundali';
+import { hasBirthTime } from '@/panchang/birthProfiles';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
 import { contentByLang, meaningByLang, pick } from '@/utils/localize';
@@ -131,7 +132,9 @@ export default function GunaMilanScreen({ navigation }: Props) {
     const copy: GunaMilanPersonInput = {
       ...(savedProfile.name ? { name: savedProfile.name } : {}),
       date: savedProfile.date,
-      time: savedProfile.time,
+      // W22: a saved person without a birth time copies as "time unknown" —
+      // the whole-day range path this screen already supports.
+      time: hasBirthTime(savedProfile) ? savedProfile.time : null,
     };
     if (role === 'groom') setGroom(copy);
     else setBride(copy);

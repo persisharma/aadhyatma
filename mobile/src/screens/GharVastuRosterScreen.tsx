@@ -176,7 +176,7 @@ export default function GharVastuRosterScreen({ navigation }: { navigation: Navi
               <Pressable
                 testID="ghar-roster-compare-go"
                 accessibilityRole="button"
-                accessibilityLabel="See the selected homes side by side"
+                accessibilityLabel={contentByLang(lang, 'चुने हुए घर साथ-साथ देखें', 'See the selected homes side by side')}
                 disabled={selectedIds.length < 2}
                 onPress={() => {
                   navigation.navigate('GharVastuCompare', { homeIds: selectedIds });

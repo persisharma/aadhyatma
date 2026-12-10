@@ -221,7 +221,7 @@ export default function GharVastuScreen({ navigation, route }: { navigation: Nav
           <Pressable
             testID="ghar-share"
             accessibilityRole="button"
-            accessibilityLabel="Share this reading as text"
+            accessibilityLabel={contentByLang(lang, 'यह आकलन पाठ के रूप में साझा करें', 'Share this reading as text')}
             onPress={() => {
               // Text-only today; when R3 adds record.plan, this switches to the
               // expo-sharing multi-item sheet with the plan image attached.
@@ -236,7 +236,7 @@ export default function GharVastuScreen({ navigation, route }: { navigation: Nav
           <Pressable
             testID="ghar-remeasure"
             accessibilityRole="button"
-            accessibilityLabel="Measure again"
+            accessibilityLabel={contentByLang(lang, 'फिर से नापें', 'Measure again')}
             onPress={() => navigation.navigate('GharVastuSetup', { homeId: home.id })}
             style={[styles.action, { borderColor: colors.cardActiveBorder, borderRadius: radii.pill }]}
           >
@@ -247,7 +247,7 @@ export default function GharVastuScreen({ navigation, route }: { navigation: Nav
           <Pressable
             testID="ghar-delete"
             accessibilityRole="button"
-            accessibilityLabel="Delete this home"
+            accessibilityLabel={contentByLang(lang, 'यह घर हटाएँ', 'Delete this home')}
             onPress={confirmDelete}
             style={[styles.action, { borderColor: colors.divider, borderRadius: radii.pill }]}
           >

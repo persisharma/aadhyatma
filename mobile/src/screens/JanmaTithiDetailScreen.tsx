@@ -18,7 +18,7 @@ import { useJanmaPrefs, useJanmaTithiDetailSolve, useJanmaTithiPeople } from '@/
 import { selectPerson } from '@/panchang/birthProfileStore';
 import { tithiRuleLabel } from '@/panchang/pitruSmaran';
 import { useKulRecord } from '@/panchang/kulParamparaStore';
-import { birthCity } from '@/panchang/birthProfiles';
+import { birthCity, hasBirthTime } from '@/panchang/birthProfiles';
 import { followingObservanceLabel, observanceDateWithYearCue, nextObservanceLabel, inDaysLabel, startOfLocalDay } from '@/panchang/pitruSmaranDisplay';
 import { VARA_NAMES_EN, VARA_NAMES_HI } from '@/panchang/names';
 import { useTheme } from '@/theme/ThemeContext';
@@ -103,7 +103,7 @@ export default function JanmaTithiDetailScreen({ navigation, route }: Props) {
 
   const city = person ? birthCity(person) : undefined;
   const birthLine = person
-    ? `${person.date} · ${person.time}${city ? ` · ${contentByLang(lang, city.nameHi, city.nameEn)}` : ''}`
+    ? `${person.date}${hasBirthTime(person) ? ` · ${person.time}` : ''}${city ? ` · ${contentByLang(lang, city.nameHi, city.nameEn)}` : ''}`
     : '';
 
   const reminderOn = person ? prefs.reminders[person.id] === true : false;
@@ -149,7 +149,7 @@ export default function JanmaTithiDetailScreen({ navigation, route }: Props) {
                   void openKundali();
                 }}
                 accessibilityRole="button"
-                accessibilityLabel="Edit birth details in Kundali"
+                accessibilityLabel={contentByLang(lang, 'कुंडली में जन्म विवरण बदलें', 'Edit birth details in Kundali')}
                 hitSlop={12}
                 style={({ pressed }) => pressed && { opacity: 0.6 }}
               >
@@ -261,7 +261,7 @@ export default function JanmaTithiDetailScreen({ navigation, route }: Props) {
                   trackColor={{ false: colors.divider, true: colors.gold }}
                   thumbColor={colors.parchmentHighlight}
                   accessibilityRole="switch"
-                  accessibilityLabel="Janma tithi reminder"
+                  accessibilityLabel={contentByLang(lang, 'जन्म तिथि अनुस्मारक', 'Janma tithi reminder')}
                   accessibilityValue={{ text: reminderOn ? 'On' : 'Off' }}
                   accessibilityHint="Notifies the evening before this janma tithi"
                 />
@@ -279,7 +279,7 @@ export default function JanmaTithiDetailScreen({ navigation, route }: Props) {
                 key={entry.id}
                 onPress={() => openPractice(entry)}
                 accessibilityRole="button"
-                accessibilityLabel={`Open ${entry.nameEn}`}
+                accessibilityLabel={contentByLang(lang, `${entry.nameHi} खोलें`, `Open ${entry.nameEn}`)}
                 style={({ pressed }) => [
                   styles.row,
                   { backgroundColor: colors.parchmentSoft, borderColor: colors.divider, borderRadius: radii.md },

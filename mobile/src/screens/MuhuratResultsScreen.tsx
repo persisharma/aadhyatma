@@ -373,7 +373,7 @@ export default function MuhuratResultsScreen({ navigation, route }: Props) {
                   </CardThumb>
                 }
                 onPress={() => navigation.navigate('VastuDisha')}
-                accessibilityLabel="Open Vastu Disha for the new home"
+                accessibilityLabel={contentByLang(lang, 'नए घर के लिए वास्तु दिशा खोलें', 'Open Vastu Disha for the new home')}
               >
                 <CardTitles
                   {...orderTitlesByLanguage(lang, 'नए घर की वास्तु दिशा', 'Vastu directions for the new home', CARD_TITLE_SIZES)}
@@ -396,7 +396,7 @@ export default function MuhuratResultsScreen({ navigation, route }: Props) {
                     if (target.screen === 'GharVastu') navigation.navigate('GharVastu', target.params);
                     else navigation.navigate('GharVastuSetup', target.params);
                   }}
-                  accessibilityLabel="Measure the new home on the vastu mandala"
+                  accessibilityLabel={contentByLang(lang, 'वास्तु मण्डल पर नया घर नापें', 'Measure the new home on the vastu mandala')}
                 >
                   <CardTitles
                     {...orderTitlesByLanguage(lang, 'नया घर मापें', 'Measure the new home', CARD_TITLE_SIZES)}

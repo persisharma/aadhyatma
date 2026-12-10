@@ -22,6 +22,7 @@ import { useEffect, useState } from 'react';
 
 import {
   birthProfileToInput,
+  hasBirthTime,
   useBirthProfileRoster,
   type BirthProfile,
 } from './useKundali';
@@ -97,7 +98,9 @@ export function useMuhuratBala(items: readonly MuhuratBalaItem[]): MuhuratBalaSt
   const itemsKey = items.map((i) => `${i.dateMs}:${i.windowStart.getTime()}:${i.nakshatraIndex}`).join(',');
   const person = resolveActivePerson(roster);
   // Corrupt storage = guest = no strip, never a rendered guess.
-  const profile: BirthProfile | null = rosterError ? null : person;
+  // W22: tara/chandra bala need the janma Moon — a person without a birth time
+  // is treated as "no profile" here (no strip, nothing computed).
+  const profile: BirthProfile | null = rosterError || !person || !hasBirthTime(person) ? null : person;
   const personKey = person ? `${person.id}|${person.date}|${person.time}` : '';
   const personName = roster.people.length > 1 ? person?.name?.trim() : undefined;
 

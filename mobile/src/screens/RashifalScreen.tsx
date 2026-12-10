@@ -13,6 +13,7 @@ import JyotishPracticeCard from '@/components/JyotishPracticeCard';
 import JyotishShareCard from '@/components/JyotishShareCard';
 import JyotishShareSheet from '@/components/JyotishShareSheet';
 import JyotishStateCard from '@/components/JyotishStateCard';
+import BirthTimeNeededCard from '@/components/BirthTimeNeededCard';
 import PersonChips from '@/components/PersonChips';
 import { useGitaLanguage, type Lang } from '@/data/gita/language';
 import { backLabel } from '@/utils/a11yLabels';
@@ -71,7 +72,7 @@ export default function RashifalScreen({ navigation, route }: Props) {
   const { colors, typography, spacing, radii, elevation } = useTheme();
   const { lang } = useGitaLanguage();
   const rootNav = useNavigation<any>();
-  const { chart, loadState, profile, people, activeId, selectPerson } = useKundali();
+  const { chart, loadState, profile, people, activeId, selectPerson, needsBirthTime } = useKundali();
   const natalMoon = chart?.grahas.find((position) => position.graha === 'moon')?.rashiIndex;
   const routeSelection = route.params?.rashiIndex;
   const activeName = people.length > 1 ? profile?.name?.trim() : undefined;
@@ -274,6 +275,12 @@ export default function RashifalScreen({ navigation, route }: Props) {
                 </View>
               )}
 
+              {/* W22: the Moon sign needs the birth time. Nothing is derived for
+                  this person; the manual sign picker below still works. */}
+              {loadState === 'saved' && needsBirthTime && routeSelection === undefined ? (
+                <BirthTimeNeededCard lang={lang} compact name={people.length > 1 ? profile?.name : undefined} />
+              ) : null}
+
               {/* Only with more than one person saved, and only when the screen
                   was not opened for an explicit sign — with `rashiIndex` in the
                   route the shown sign is that request, not a person's chart. */}
@@ -408,7 +415,7 @@ export default function RashifalScreen({ navigation, route }: Props) {
               {(rashiIndex === null || signPickerOpen) && (
                 <View
                   accessibilityRole="radiogroup"
-                  accessibilityLabel="Choose your Moon sign"
+                  accessibilityLabel={contentByLang(lang, 'अपनी चन्द्र राशि चुनें', 'Choose your Moon sign')}
                   style={styles.signGrid}
                 >
                   {RASHI_NAMES_EN.map((name, index) => {
@@ -450,7 +457,7 @@ export default function RashifalScreen({ navigation, route }: Props) {
                           </Text>
                           {natal && (
                             <View
-                              accessibilityLabel="Your Moon sign"
+                              accessibilityLabel={contentByLang(lang, 'आपकी चन्द्र राशि', 'Your Moon sign')}
                               style={[
                                 styles.natalDot,
                                 { backgroundColor: colors.saffron },
@@ -626,7 +633,7 @@ export default function RashifalScreen({ navigation, route }: Props) {
                     <Pressable
                       testID="rashifal-summary-toggle"
                       accessibilityRole="button"
-                      accessibilityLabel="Favour, Pause and Reflect summary"
+                      accessibilityLabel={contentByLang(lang, 'अनुकूल, ठहराव और चिंतन का सार', 'Favour, Pause and Reflect summary')}
                       accessibilityState={{ expanded: summaryOpen }}
                       onPress={() => setSummaryOpen((open) => !open)}
                       style={{ minHeight: 44, padding: spacing.md, borderTopWidth: 1, borderTopColor: colors.divider }}

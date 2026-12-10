@@ -112,7 +112,7 @@ appId: com.prashantsharma.vedansh
 - assertVisible: { id: "home-discover-pitru-smaran" }
 - takeScreenshot: discover-pitru
 - tapOn: { id: "home-discover-pitru-smaran" }
-- assertVisible: "Add smaran"
+- assertVisible: { id: "smaran-add" }
 - takeScreenshot: pitru-route
 - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
 - assertVisible: "Open Sadhak profile"

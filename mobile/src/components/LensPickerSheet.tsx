@@ -135,7 +135,7 @@ export default function LensPickerSheet({ visible, onClose }: { visible: boolean
               {activeCount > 0 && (
                 <BulkButton
                   label={contentByLang(lang, 'सभी हटाएँ', 'Clear all')}
-                  accessibilityLabel="Clear all calendars"
+                  accessibilityLabel={contentByLang(lang, 'सभी पंचांग हटाएँ', 'Clear all calendars')}
                   testID="lens-clear-all"
                   onPress={clearAll}
                 />

@@ -95,7 +95,8 @@ export default function PitruSmaranListScreen({ navigation }: Props) {
             <Pressable
               onPress={() => navigation.navigate('PitruPakshaOverview')}
               accessibilityRole="button"
-              accessibilityLabel="Open Pitru Paksha overview"
+              testID="smaran-paksha-banner"
+              accessibilityLabel={contentByLang(lang, 'पितृ पक्ष का विवरण खोलें', 'Open Pitru Paksha overview')}
               style={({ pressed }) => [
                 styles.banner,
                 { borderColor: colors.gold, backgroundColor: colors.parchmentSoft, borderRadius: radii.lg },
@@ -177,7 +178,8 @@ export default function PitruSmaranListScreen({ navigation }: Props) {
           <Pressable
             onPress={() => navigation.navigate('PitruSmaranEdit', {})}
             accessibilityRole="button"
-            accessibilityLabel="Add smaran"
+            testID="smaran-add"
+            accessibilityLabel={contentByLang(lang, 'स्मरण जोड़ें', 'Add smaran')}
             style={({ pressed }) => [
               styles.addBtn,
               { borderColor: colors.gold, backgroundColor: colors.parchmentHighlight, borderRadius: radii.md },

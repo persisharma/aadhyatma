@@ -8,6 +8,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import BasisChain from '@/components/BasisChain';
 import PrashnaPhaseContent from '@/components/PrashnaPhaseContent';
 import JyotishStateCard from '@/components/JyotishStateCard';
+import BirthTimeNeededCard from '@/components/BirthTimeNeededCard';
 import { useGitaLanguage, type Lang } from '@/data/gita/language';
 import { backLabel } from '@/utils/a11yLabels';
 import { library } from '@/data/texts';
@@ -43,7 +44,7 @@ export default function PrashnaScreen({ navigation, route }: Props) {
   const { colors, typography, spacing, radii, elevation } = useTheme();
   const { lang } = useGitaLanguage();
   const rootNav = useNavigation<any>();
-  const { chart, profile, loadState } = useKundali();
+  const { chart, profile, loadState, needsBirthTime, people } = useKundali();
   const readingType = { fontFamily: scriptBodyFont(lang, lang === 'en' ? fontFamilies.latin : typography.meaning.fontFamily), fontSize: lang === 'en' ? 18 : 15, lineHeight: 25 };
   const headingType = { fontFamily: scriptTitleFont(lang, lang === 'en' ? fontFamilies.latinSemiBold : typography.readerTitle.fontFamily), fontSize: lang === 'en' ? 20 : 17, lineHeight: 27 };
   const now = useJyotishNow(chart);
@@ -207,6 +208,15 @@ export default function PrashnaScreen({ navigation, route }: Props) {
                 </Text>
               </Pressable>
             </>
+          )}
+
+          {/* W22: Prashna answers from the natal chart — no time, no answer. */}
+          {loadState === 'saved' && needsBirthTime && (
+            <BirthTimeNeededCard
+              lang={lang}
+              name={people.length > 1 ? profile?.name : undefined}
+              onAddTime={() => rootNav.navigate('Kundali', { editing: true })}
+            />
           )}
 
           {chart && profile && answer && (

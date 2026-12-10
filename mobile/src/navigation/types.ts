@@ -198,7 +198,8 @@ export type DaanStackParamList = {
 };
 
 export type MoreStackParamList = VidhiStackParamList & DaanStackParamList & GharVastuStackParamList & SavedVersesStackParamList & {
-  MoreHome: undefined;
+  /** `returnTab`: the tab whose gear opened Settings; Back returns there (W25). */
+  MoreHome: { returnTab?: keyof TabParamList } | undefined;
   Profile: undefined;
   Reminders: undefined;
   JapamAlarms: undefined;

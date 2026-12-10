@@ -108,7 +108,8 @@ export default function JanmaTithiListScreen({ navigation }: Props) {
               <Pressable
                 onPress={openKundali}
                 accessibilityRole="button"
-                accessibilityLabel="Add birth details in Kundali"
+                testID="janma-tithi-add"
+                accessibilityLabel={contentByLang(lang, 'कुंडली में जन्म विवरण जोड़ें', 'Add birth details in Kundali')}
                 style={({ pressed }) => [
                   styles.addBtn,
                   { borderColor: colors.gold, backgroundColor: colors.parchmentHighlight, borderRadius: radii.md },

@@ -124,6 +124,41 @@ appId: com.prashantsharma.vedansh
     visible: ".*Kothimir · 504273.*"
     timeout: 15000
 
+# ── Step 9 (W25): the same city is a Settings row, opened from Panchang's own gear ──
+# The gear sits in the header row beside My Vrat; Settings' Back must return to
+# the Panchang tab it was opened from, not to Home.
+- scrollUntilVisible:
+    element: { id: "panchang-settings" }
+    direction: UP
+    timeout: 15000
+- tapOn: { id: "panchang-settings" }
+- waitForAnimationToEnd
+- assertVisible: { id: "settings-back" }
+- scrollUntilVisible:
+    element: { id: "more-city" }
+    centerElement: true
+- assertVisible: "City, .*Kothimir · 504273.*"
+- tapOn: { id: "more-city" }
+- waitForAnimationToEnd
+- assertVisible: "Choose location"
+- tapOn: "Search city, village or pincode"
+- inputText: "Delh"
+- hideKeyboard
+- waitForAnimationToEnd
+- tapOn: "Delhi"
+- waitForAnimationToEnd
+- assertVisible: "City, .*Delhi.*"
+- scrollUntilVisible:
+    element: { id: "settings-back" }
+    direction: UP
+- tapOn: { id: "settings-back" }
+- waitForAnimationToEnd
+# Back landed on Panchang (not Home), and the calendar reads the new city.
+- assertNotVisible: { id: "home-settings" }
+- extendedWaitUntil:
+    visible: "Location: .*Delhi.*"
+    timeout: 15000
+
 # No explicit location/language restore needed: the next run's _launch
 # clearState wipes persisted state, so the app defaults back to Ujjain + Hindi.
 # (An in-flow restore here only added a flaky, redundant location-picker round

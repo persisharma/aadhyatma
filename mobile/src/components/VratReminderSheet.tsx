@@ -151,7 +151,7 @@ export default function VratReminderSheet({
         accessible={false}
         style={[StyleSheet.absoluteFill, { backgroundColor: colors.modalBackdrop }]}
         onPress={onClose}
-        accessibilityLabel="Close reminders"
+        accessibilityLabel={contentByLang(lang, 'अनुस्मारक बंद करें', 'Close reminders')}
       />
       <View
         style={[
@@ -165,7 +165,7 @@ export default function VratReminderSheet({
           <Text style={{ flex: 1, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 17, color: colors.ink }}>
             {contentByLang(lang, 'अनुस्मारक', 'Reminders')}
           </Text>
-          <Pressable testID="reminder-sheet-close" accessibilityRole="button" accessibilityLabel="Close reminders"
+          <Pressable testID="reminder-sheet-close" accessibilityRole="button" accessibilityLabel={contentByLang(lang, 'अनुस्मारक बंद करें', 'Close reminders')}
             onPress={onClose} style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}>
             <AppIcon name="close" size={22} color={colors.iconInk} />
           </Pressable>

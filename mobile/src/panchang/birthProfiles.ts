@@ -43,7 +43,14 @@ export type BirthPlace = PincodePlaceRecord;
 export type BirthProfile = {
   name?: string;
   date: string;
+  /** IST `HH:mm`, or `''` when `timeUnknown` is set. */
   time: string;
+  /**
+   * W22 — the birth time is not known. ADDITIVE and optional: absent on every
+   * record written before it existed, and present only as the literal `true`
+   * beside `time: ''`. Ask `hasBirthTime()`; never test `time` directly.
+   */
+  timeUnknown?: true;
   /** A bundled city id (`locations.ts`), or `pin-<6 digits>` with `place` beside it. */
   cityId: string;
   place?: BirthPlace;
@@ -111,6 +118,17 @@ export function birthPlaceFromPincode(
   return { cityId, place: { labelHi, labelEn, latitude, longitude, elevation } };
 }
 
+/**
+ * W22 — does this person have a usable birth time? The ONE guard every consumer
+ * that needs Lagna or an exact Moon position must pass before it parses `HH:mm`.
+ */
+export function hasBirthTime(profile: Pick<BirthProfile, 'time' | 'timeUnknown'>): boolean {
+  return profile.timeUnknown !== true && TIME_PATTERN.test(profile.time);
+}
+
+/** Thrown by `birthProfileToInput` for a person saved without a birth time. */
+export const BIRTH_TIME_REQUIRED = 'A birth time is required';
+
 export function validateBirthProfile(profile: BirthProfile): BirthProfileErrors {
   const errors: BirthProfileErrors = {};
   const dateMatch = DATE_PATTERN.exec(profile.date);
@@ -130,7 +148,9 @@ export function validateBirthProfile(profile: BirthProfile): BirthProfileErrors 
       errors.date = 'Enter a valid date';
     }
   }
-  if (!TIME_PATTERN.test(profile.time)) errors.time = 'Use 24-hour HH:mm';
+  // W22: an explicit "time not known" satisfies the time rule.
+  const timeAccepted = profile.timeUnknown === true || TIME_PATTERN.test(profile.time);
+  if (!timeAccepted) errors.time = 'Use 24-hour HH:mm';
   if (!birthCity(profile)) errors.cityId = 'Choose an Indian city';
   return errors;
 }
@@ -140,6 +160,8 @@ export function birthProfileToInput(profile: BirthProfile): KundaliInput {
   if (Object.keys(errors).length > 0) {
     throw new Error(Object.values(errors)[0]);
   }
+  // W22: a chart needs an instant. Never substitute noon (or any other time).
+  if (!hasBirthTime(profile)) throw new Error(BIRTH_TIME_REQUIRED);
   const city = birthCity(profile)!;
   const [year, month, day] = profile.date.split('-').map(Number);
   const [hour, minute] = profile.time.split(':').map(Number);
@@ -166,7 +188,8 @@ export function normalizeBirthProfile(profile: BirthProfile): BirthProfile {
     : null;
   return {
     date: profile.date,
-    time: profile.time,
+    time: profile.timeUnknown === true ? '' : profile.time,
+    ...(profile.timeUnknown === true ? { timeUnknown: true as const } : {}),
     cityId: profile.cityId,
     ...(place ? { place } : {}),
     ...(profile.name?.trim() ? { name: profile.name.trim() } : {}),
@@ -193,6 +216,7 @@ export function parseStoredBirthProfile(raw: string | null): BirthProfile | null
     const profile = normalizeBirthProfile({
       date: candidate.date,
       time: candidate.time,
+      ...(candidate.timeUnknown === true ? { timeUnknown: true as const } : {}),
       cityId: candidate.cityId,
       ...(candidate.place && typeof candidate.place === 'object' ? { place: candidate.place } : {}),
       ...(candidate.name !== undefined ? { name: candidate.name } : {}),
@@ -248,6 +272,7 @@ export function parseStoredRoster(raw: string | null): ParsedRoster {
       JSON.stringify({
         date: candidate.date,
         time: candidate.time,
+        ...(candidate.timeUnknown === true ? { timeUnknown: true } : {}),
         cityId: candidate.cityId,
         ...(candidate.place !== undefined ? { place: candidate.place } : {}),
         ...(candidate.name !== undefined ? { name: candidate.name } : {}),

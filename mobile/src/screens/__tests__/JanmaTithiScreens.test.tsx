@@ -154,7 +154,7 @@ describe('JanmaTithiListScreen', () => {
       <JanmaTithiListScreen navigation={nav as never} route={{ key: 'l', name: 'JanmaTithiList' } as never} />
     );
     expect(allText(tree)).toContain('जन्म विवरण से तिथि निकलती है');
-    act(() => byLabel(tree, 'Add birth details in Kundali').props.onPress());
+    act(() => byLabel(tree, 'कुंडली में जन्म विवरण जोड़ें').props.onPress());
     // Cross-tab hand-off through the helper: initial:false must ride along.
     expect(mockRootNavigate).toHaveBeenCalledWith(
       'PanchangTab',
@@ -200,7 +200,7 @@ describe('JanmaTithiDetailScreen', () => {
     expect(text).toContain('जन्म नक्षत्र');
     expect(text).toContain('सूर्योदय तिथि');
     // The dirghayu paath practice row points at the shipped section.
-    expect(byLabel(tree, 'Open Vishnu Sahasranama')).toBeTruthy();
+    expect(tree.root.findAll((n) => typeof n.props.onPress === 'function' && /विष्णु सहस्रनाम.* खोलें$/.test(n.props.accessibilityLabel ?? '')).length).toBeGreaterThan(0);
   });
 
   test('a removed person renders the not-found state, never a crash', async () => {

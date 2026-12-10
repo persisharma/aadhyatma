@@ -31,6 +31,10 @@ import { useGitaLanguage, type Lang } from '@/data/gita/language';
 import { library } from '@/data/texts';
 import { buildEntryStartTarget, moreTabTarget } from '@/navigation/entryRoutes';
 import LocationPickerModal from '@/components/LocationPickerModal';
+import SettingsGearButton from '@/components/SettingsGearButton';
+import BirthTimeNeededCard from '@/components/BirthTimeNeededCard';
+import PanchangTermExplainer from '@/components/PanchangTermExplainer';
+import type { PanchangTermId } from '@/panchang/panchangTermIds';
 // Lazy: a sheet that only exists after a tap has no business on the launch
 // graph (`launchGraph.test.ts`), and `React.lazy` is the same treatment
 // `TabNavigator` gives the Panchang stack.
@@ -548,6 +552,7 @@ export default function PanchangScreen({ route }: Props) {
               <MonthGlyph color={calendarExpanded ? sky.glassActiveText : sky.ink} size={16} />
             </Pressable>
             {myVrat}
+            <SettingsGearButton testID="panchang-settings" size={16} color={sky.ink} style={[styles.myVratButton, surface, { borderRadius: radii.pill }]} />
           </View>
         </View>
       );
@@ -575,7 +580,10 @@ export default function PanchangScreen({ route }: Props) {
         {/* My Vrat (right) — a circular icon button so the star reads as
             tappable and distinct from the location chip. */}
         <View style={[styles.headerSide, styles.headerSideRight]}>
-          {myVrat}
+          <View style={styles.headerActions}>
+            {myVrat}
+            <SettingsGearButton testID="panchang-settings" size={16} style={[styles.myVratButton, surface, { borderRadius: radii.pill }]} />
+          </View>
         </View>
       </View>
     );
@@ -868,15 +876,15 @@ export default function PanchangScreen({ route }: Props) {
           {/* The four anga tiles retain their two-row layout and use the
               same painted surface and decorative miniature family. */}
           <View style={styles.angaGrid}>
-            <PanchangTile icon="moon" tithiIndex={p.tithi.index} label={contentByLang(lang, 'तिथि', 'Tithi')} element={p.tithi} kshaya={p.kshayaTithi} successor={successorTithiToday(p)} panchangDate={p.date} lang={lang} colors={colors} typography={typography} />
-            <PanchangTile icon="nakshatra" label={contentByLang(lang, 'नक्षत्र', 'Nakshatra')} element={p.nakshatra} kshaya={p.kshayaNakshatra} panchangDate={p.date} lang={lang} colors={colors} typography={typography} />
+            <PanchangTile term="tithi" icon="moon" tithiIndex={p.tithi.index} label={contentByLang(lang, 'तिथि', 'Tithi')} element={p.tithi} kshaya={p.kshayaTithi} successor={successorTithiToday(p)} panchangDate={p.date} lang={lang} colors={colors} typography={typography} />
+            <PanchangTile term="nakshatra" icon="nakshatra" label={contentByLang(lang, 'नक्षत्र', 'Nakshatra')} element={p.nakshatra} kshaya={p.kshayaNakshatra} panchangDate={p.date} lang={lang} colors={colors} typography={typography} />
           </View>
           <View style={styles.angaGridSecondary}>
             {/* नित्य योग, never bare योग — the 27-cycle Sun+Moon yoga must stay
                 distinguishable from the PRD-27 शुभ योग chips below (one nitya
                 yoga is literally named सिद्धि; RULEBOOK §24 naming rule). */}
-            <PanchangTile icon="nitya-yoga" label={contentByLang(lang, 'नित्य योग', 'Nitya Yoga')} element={p.yoga} panchangDate={p.date} lang={lang} colors={colors} typography={typography} />
-            <PanchangTile icon="karana" label={contentByLang(lang, 'करण', 'Karana')} element={p.karana} panchangDate={p.date} lang={lang} colors={colors} typography={typography} />
+            <PanchangTile term="yoga" icon="nitya-yoga" label={contentByLang(lang, 'नित्य योग', 'Nitya Yoga')} element={p.yoga} panchangDate={p.date} lang={lang} colors={colors} typography={typography} />
+            <PanchangTile term="karana" icon="karana" label={contentByLang(lang, 'करण', 'Karana')} element={p.karana} panchangDate={p.date} lang={lang} colors={colors} typography={typography} />
           </View>
           {/* यात्रा (चन्द्रमा · चन्द्र वास · दिशा शूल) + हवन (अग्नि वास) cards —
               pure readings of the solved day (design.md §33). */}
@@ -1438,6 +1446,35 @@ function JyotishLanding({
     );
   }
 
+  // W22: a person saved without a birth time. No Moon sign, guidance or Sade
+  // Sati is derived; the switcher and the plain state lead the same doors.
+  if (loadState === 'saved' && profile && !chart) {
+    return (
+      <>
+        <PersonChips
+          people={people}
+          activeId={activeId}
+          lang={lang}
+          onSelect={onSelectPerson}
+          onAdd={onAddPerson}
+          canAdd={canAddPerson}
+          labelHi="किसका ज्योतिष"
+          labelEn="Whose Jyotish"
+          selectAccessibilityLabel={(label) => `Show Jyotish for ${label}`}
+          addAccessibilityLabel="Add another person"
+          onManage={onManagePerson}
+          fullMessageHi={`${MAX_PEOPLE} लोग तक सहेजे जा सकते हैं।`}
+          fullMessageEn={`Up to ${MAX_PEOPLE} people can be saved.`}
+        />
+        <BirthTimeNeededCard lang={lang} name={people.length > 1 ? profile.name : undefined} onAddTime={onManagePerson} />
+        <JyotishLandingGallery lang={lang}
+          onOpenKundali={onOpenKundali} onOpenRashifal={onOpenRashifal}
+          onOpenGunaMilan={onOpenGunaMilan} onOpenNamkaran={onOpenNamkaran}
+          onOpenNavagraha={onOpenNavagraha} />
+      </>
+    );
+  }
+
   return <JyotishLandingGallery lang={lang}
     onOpenKundali={onOpenKundali} onOpenRashifal={onOpenRashifal}
     onOpenGunaMilan={onOpenGunaMilan} onOpenNamkaran={onOpenNamkaran}
@@ -1584,7 +1621,9 @@ function CalendarSystemToggle({ value, onChange, lang, colors, radii, typography
   );
 }
 
-function PanchangTile({ icon, tithiIndex, label, element, kshaya, successor, panchangDate, lang, colors, typography }: {
+function PanchangTile({ term, icon, tithiIndex, label, element, kshaya, successor, panchangDate, lang, colors, typography }: {
+  /** W23: opens the term's explainer; every tile here has shipped copy. */
+  term: PanchangTermId;
   icon: 'moon' | 'nakshatra' | 'nitya-yoga' | 'karana';
   tithiIndex?: number;
   label: string;
@@ -1661,6 +1700,9 @@ function PanchangTile({ icon, tithiIndex, label, element, kshaya, successor, pan
           {contentByLang(lang, `फिर ${successor.nameHi} — शेष दिन`, `then ${successor.nameEn} — rest of day`)}
         </Text>
       )}
+      {/* Last child, absolutely filled: the whole tile is the tap target and
+          the tile's own layout and testID stay exactly as they were. */}
+      <PanchangTermExplainer term={term} label={label} />
     </PanchangDaySurface>
   );
 }
@@ -2400,6 +2442,7 @@ const styles = StyleSheet.create({
   // chip hugging the left edge and the star the right.
   headerSide: { flex: 1, alignItems: 'flex-start' },
   headerSideRight: { alignItems: 'flex-end' },
+  headerActions: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   locationChip: { flexDirection: 'row', alignItems: 'center', flexShrink: 1, borderWidth: 1, paddingHorizontal: 10, paddingVertical: 6, minHeight: 34 },
   // Drawn map pin (no emoji, per design.md): a teardrop — a square with three
   // rounded corners and one sharp (bottom-left), rotated -45° so the sharp point

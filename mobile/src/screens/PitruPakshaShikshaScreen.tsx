@@ -135,7 +135,7 @@ export default function PitruPakshaShikshaScreen({ navigation }: Props) {
               <Pressable
                 testID="pitru-shiksha-read"
                 accessibilityRole="button"
-                accessibilityLabel="Read the introduction"
+                accessibilityLabel={contentByLang(lang, 'परिचय पढ़ें', 'Read the introduction')}
                 onPress={() => navigation.navigate('PitruParichayReader')}
                 style={({ pressed }) => [
                   styles.readBtn,
@@ -323,7 +323,7 @@ export default function PitruPakshaShikshaScreen({ navigation }: Props) {
                 <Pressable
                   testID="pitru-shabd-door"
                   accessibilityRole="button"
-                  accessibilityLabel="Glossary"
+                  accessibilityLabel={contentByLang(lang, 'शब्दावली', 'Glossary')}
                   accessibilityState={{ expanded: glossaryOpen }}
                   onPress={() => setGlossaryOpen((o) => !o)}
                   style={({ pressed }) => [
@@ -375,7 +375,7 @@ export default function PitruPakshaShikshaScreen({ navigation }: Props) {
             <Pressable
               onPress={() => navigation.navigate('PitruPakshaOverview')}
               accessibilityRole="button"
-              accessibilityLabel="Open Pitru Paksha overview"
+              accessibilityLabel={contentByLang(lang, 'पितृ पक्ष का विवरण खोलें', 'Open Pitru Paksha overview')}
               testID="pitru-shiksha-overview-door"
               style={({ pressed }) => [styles.doorRow, { backgroundColor: colors.goldTint, borderColor: colors.gold, borderRadius: radii.md }, pressed && { opacity: 0.8 }]}
             >
@@ -397,7 +397,7 @@ export default function PitruPakshaShikshaScreen({ navigation }: Props) {
               <Pressable
                 onPress={() => navigation.navigate('VidhiDetail', { vidhiId: shraddhaVidhi.id })}
                 accessibilityRole="button"
-                accessibilityLabel="Open Tila-Tarpana remembrance guide"
+                accessibilityLabel={contentByLang(lang, 'तिल-तर्पण स्मरण विधि खोलें', 'Open Tila-Tarpana remembrance guide')}
                 testID="pitru-shiksha-vidhi-door"
                 style={({ pressed }) => [styles.doorRow, { backgroundColor: colors.goldTint, borderColor: colors.gold, borderRadius: radii.md }, pressed && { opacity: 0.8 }]}
               >
@@ -415,7 +415,7 @@ export default function PitruPakshaShikshaScreen({ navigation }: Props) {
             <Pressable
               onPress={() => navigation.navigate('PitruSmaranList')}
               accessibilityRole="button"
-              accessibilityLabel="Open Pitru Smaran list"
+              accessibilityLabel={contentByLang(lang, 'पितृ स्मरण सूची खोलें', 'Open Pitru Smaran list')}
               testID="pitru-shiksha-smaran-door"
               style={({ pressed }) => [styles.doorRow, { backgroundColor: colors.goldTint, borderColor: colors.gold, borderRadius: radii.md }, pressed && { opacity: 0.8 }]}
             >

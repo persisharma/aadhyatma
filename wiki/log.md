@@ -1748,3 +1748,23 @@ Updated [[subsystems/notifications]] and design §38.1: Reminder Settings lists 
 ## [2026-12-10] ingest | Adversarial review fixes for UX waves 1–2
 
 Design §12/§24/§38/§46 and RULEBOOK §6.0.1 updated. Saved verses opened from Settings now really puts the list under the reader: `navigation/savedVerseOpen.ts` addresses the Home stack by key from the container's root state, because two `navigate('HomeTab', …)` calls in one tick keep only the last target (covered with the real tab and stack routers). `ConfirmDialog` confirms once per showing. A refused sankalp-reminder permission clears an earlier saved choice. Reminder times stay editable while an active sankalp reminder uses the first time. `RemindersOverview` re-reads once when a refresh arrives mid-read. Native checks pending.
+
+## [2026-12-10] ingest | W25 Settings reach and City row
+
+Updated [[subsystems/panchang]] and design §17/§37: Bhakti, Panchang/Vrat and Bhajan roots carry the shared `SettingsGearButton`; Settings' Back returns to the originating tab through `MoreHome.returnTab`; the City row in Settings opens the shared location picker over the same stored city. Native checks pending.
+
+## [2026-12-10] ingest | W24 Pitru Smaran convention note and next-date preview
+
+Updated [[subsystems/pitru-shiksha]] and design §63: the edit screen states the purnimant month convention and previews the next date before Save through `useSmaranRulePreview`. Saved-entry dates are pinned. Entry-time amanta conversion is held for domain review; native checks pending.
+
+## [2026-12-10] ingest | W22 Save a person without a birth time
+
+Updated [[subsystems/panchang]], design §51a and RULEBOOK §14.5: additive `timeUnknown` on the birth profile, the `hasBirthTime` guard, `needsBirthTime` from `useKundali`, and `BirthTimeNeededCard` on every chart-dependent surface. The open/gated tool list awaits jyotishi review; native checks pending.
+
+## [2026-12-10] ingest | W23 Panchang terms explained
+
+Updated [[subsystems/panchang]] and design §33: tithi, nakshatra, nitya yoga and karana open a lazy explainer sheet that quotes the shipped Sanatan Parichay `time` lesson verbatim. Terms without shipped copy (choghadiya, Rahu Kaal, the calendar-system toggle and others) have no sheet and await authored, reviewed text; native checks pending.
+
+## [2026-12-10] ingest | W21 screen-reader labels follow the reading language
+
+Updated [[e2e-verification]] and design §12: a guard test with a shrinking baseline blocks new English-only accessibility labels; flows move to testID selectors before a label is localized. First areas localized: Pitru and family records, Jyotish/Panchang statics, Daan, Vastu and settings sheets. TalkBack/VoiceOver passes pending.

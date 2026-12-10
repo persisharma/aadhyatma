@@ -226,7 +226,7 @@ export default function DaanKathaScreen({ navigation, route }: Props) {
           <Pressable
             testID="daan-katha-record"
             accessibilityRole="button"
-            accessibilityLabel="Record in my daan ledger"
+            accessibilityLabel={contentByLang(lang, 'मेरी दान बही में दर्ज करें', 'Record in my daan ledger')}
             onPress={() => navigation.navigate('DaanEntry', {})}
             style={styles.quietLink}
           >

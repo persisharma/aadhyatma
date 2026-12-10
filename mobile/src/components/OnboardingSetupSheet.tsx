@@ -398,7 +398,7 @@ export default function OnboardingSetupSheet() {
             value={query}
             onChangeText={setQuery}
             placeholder={q(lang, 'search')}
-            accessibilityLabel="Search onboarding cities"
+            accessibilityLabel={contentByLang(lang, 'शहर खोजें', 'Search onboarding cities')}
           />
           <Pressable
             disabled={busy}

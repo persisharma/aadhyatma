@@ -41,6 +41,7 @@ anything reachable in Expo Go, run green at least once on a simulator (see Verif
 
 ## Authoring rules (the ones that bite)
 
+- **Prefer `id:` (testID) selectors for controls; English labels are being retired (W21).** Screen-reader labels now follow the reading language (design.md §12), so a label localized through `contentByLang`/`pick` reads Hindi in a default-language flow. Before localizing a label, grep `.maestro/` for its text; if a flow selects it, add a `testID` and switch the flow to `id:` in the same change (`pitru-smaran.yaml`, `pitru-paksha-smoke.yaml` and `kul-parampara-smoke.yaml` are the worked examples; `id:` accepts a regex such as `pitru-paksha-person-.*`). `accessibilityLabelLanguage.test.ts` blocks new English-only literals.
 - **Select on stable English accessibility labels, not visible text.** iOS default Hindi renders
   Devanagari, which Maestro's iOS tree can't read; card/tile a11y labels are English by contract.
   Flip to English first when a flow needs to read verse/screen text (`More → Language → English`).

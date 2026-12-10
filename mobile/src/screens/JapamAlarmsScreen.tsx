@@ -199,7 +199,7 @@ export default function JapamAlarmsScreen({ navigation }: Props) {
             <Pressable
               onPress={onOpenSystemSettings}
               accessibilityRole="button"
-              accessibilityLabel="Open system settings"
+              accessibilityLabel={contentByLang(lang, 'सिस्टम सेटिंग्स खोलें', 'Open system settings')}
               style={({ pressed }) => [
                 styles.permissionBanner,
                 {
@@ -232,7 +232,7 @@ export default function JapamAlarmsScreen({ navigation }: Props) {
               <Pressable
                 onPress={onOpenExactAlarmSettings}
                 accessibilityRole="button"
-                accessibilityLabel="Allow precise alarm timing"
+                accessibilityLabel={contentByLang(lang, 'अलार्म के सटीक समय की अनुमति दें', 'Allow precise alarm timing')}
                 style={({ pressed }) => [
                   styles.permissionBanner,
                   {
@@ -667,7 +667,7 @@ export function AlarmEditorSheet({
           style={StyleSheet.absoluteFill}
           onPress={onClose}
           accessibilityRole="button"
-          accessibilityLabel="Close alarm editor"
+          accessibilityLabel={contentByLang(lang, 'अलार्म सम्पादक बंद करें', 'Close alarm editor')}
         />
         <View
           style={[

@@ -46,10 +46,10 @@ export default function NamkaranResultScreen({ navigation, route }: Props) {
   const { colors } = useTheme();
   const { lang } = useGitaLanguage();
   if (computeState.status === 'computing') {
-    return <SafeAreaView style={[styles.root, styles.center, { backgroundColor: colors.parchment }]}><ActivityIndicator color={colors.saffronDeep} accessibilityLabel="Calculating Namkaran syllable" /></SafeAreaView>;
+    return <SafeAreaView style={[styles.root, styles.center, { backgroundColor: colors.parchment }]}><ActivityIndicator color={colors.saffronDeep} accessibilityLabel={contentByLang(lang, 'नामकरण अक्षर निकाला जा रहा है', 'Calculating Namkaran syllable')} /></SafeAreaView>;
   }
   if (computeState.status === 'error') {
-    return <SafeAreaView style={[styles.root, styles.center, { backgroundColor: colors.parchment }]}><Text style={[styles.empty, { color: colors.avoidDeep }]}>{contentByLang(lang, 'नामाक्षर की गणना नहीं हो सकी।', 'The namakshar could not be calculated.')}</Text><Pressable onPress={navigation.goBack} accessibilityRole="button" accessibilityLabel="Back to Namkaran input"><Text style={[styles.primaryText, { color: colors.saffronDeep }]}>{contentByLang(lang, 'वापस जाएँ', 'Go back')}</Text></Pressable></SafeAreaView>;
+    return <SafeAreaView style={[styles.root, styles.center, { backgroundColor: colors.parchment }]}><Text style={[styles.empty, { color: colors.avoidDeep }]}>{contentByLang(lang, 'नामाक्षर की गणना नहीं हो सकी।', 'The namakshar could not be calculated.')}</Text><Pressable onPress={navigation.goBack} accessibilityRole="button" accessibilityLabel={contentByLang(lang, 'नामकरण विवरण पर वापस जाएँ', 'Back to Namkaran input')}><Text style={[styles.primaryText, { color: colors.saffronDeep }]}>{contentByLang(lang, 'वापस जाएँ', 'Go back')}</Text></Pressable></SafeAreaView>;
   }
   return <NamkaranResultContent navigation={navigation} route={route} result={computeState.result} />;
 }
@@ -148,7 +148,7 @@ function NamkaranResultContent({ navigation, route, result }: Props & { result: 
         </View>
       )}
       {result.kind === 'exact' ? <View style={[styles.notice, { borderColor: colors.divider, borderRadius: radii.md }]}>
-        <Pressable onPress={() => setShowDerivation((current) => !current)} accessibilityRole="button" accessibilityState={{ expanded: showDerivation }} accessibilityLabel="How this namakshar was derived" style={styles.disclosure}>
+        <Pressable onPress={() => setShowDerivation((current) => !current)} accessibilityRole="button" accessibilityState={{ expanded: showDerivation }} accessibilityLabel={contentByLang(lang, 'यह नामाक्षर कैसे निकला', 'How this namakshar was derived')} style={styles.disclosure}>
           <Text style={[styles.noticeTitle, microLabel, { color: colors.saffronDeep }]}>{contentByLang(lang, 'कैसे निकला?', 'HOW THIS WAS DERIVED')}</Text>
           <Text style={{ color: colors.saffronDeep, fontSize: 18 }}>{showDerivation ? '−' : '+'}</Text>
         </Pressable>
@@ -162,11 +162,11 @@ function NamkaranResultContent({ navigation, route, result }: Props & { result: 
       <View style={styles.filters}>
         {(['all', 2, 3, 4] as const).map((value) => <FilterButton key={value} selected={count === value} label={value === 'all' ? contentByLang(lang, 'सभी लंबाई', 'Any length') : value === 4 ? contentByLang(lang, '४+ अक्षर', '4+ syllables') : contentByLang(lang, `${value} अक्षर`, `${value} syllables`)} accessibilityLabel={`Filter name length: ${value}`} onPress={() => setCount(value)} />)}
       </View>
-      {loadingNames ? <ActivityIndicator color={colors.saffronDeep} accessibilityLabel="Loading Namkaran names" /> : null}
+      {loadingNames ? <ActivityIndicator color={colors.saffronDeep} accessibilityLabel={contentByLang(lang, 'नामकरण के नाम लोड हो रहे हैं', 'Loading Namkaran names')} /> : null}
       {nameError ? <Text style={[styles.empty, { color: colors.avoidDeep }]}>{contentByLang(lang, 'नाम-संग्रह लोड नहीं हुआ। फिर प्रयास करें।', 'The name corpus could not be loaded. Try again.')}</Text> : null}
       {!loadingNames && !nameError && filtered.length === 0 ? <View style={styles.emptyState}>
         <Text style={[styles.empty, { color: colors.inkMuted }]}>{names.length ? contentByLang(lang, 'चुने फ़िल्टर में नाम नहीं मिला।', 'No names match the selected filters.') : contentByLang(lang, 'इस अक्षर के नाम अभी उपलब्ध नहीं हैं।', 'Names for this sound are not yet available.')}</Text>
-        {names.length && (gender !== 'all' || count !== 'all') ? <Pressable onPress={clearFilters} accessibilityRole="button" accessibilityLabel="Show all available Namkaran names" style={[styles.resetFilters, { borderColor: colors.divider, borderRadius: radii.pill }]}><Text maxFontSizeMultiplier={1.25} style={[styles.resetText, { color: colors.saffronDeep }]}>{contentByLang(lang, 'सभी उपलब्ध नाम देखें', 'Show all available names')}</Text></Pressable> : null}
+        {names.length && (gender !== 'all' || count !== 'all') ? <Pressable onPress={clearFilters} accessibilityRole="button" accessibilityLabel={contentByLang(lang, 'सभी उपलब्ध नामकरण नाम दिखाएँ', 'Show all available Namkaran names')} style={[styles.resetFilters, { borderColor: colors.divider, borderRadius: radii.pill }]}><Text maxFontSizeMultiplier={1.25} style={[styles.resetText, { color: colors.saffronDeep }]}>{contentByLang(lang, 'सभी उपलब्ध नाम देखें', 'Show all available names')}</Text></Pressable> : null}
       </View> : null}
     </View>
   );
@@ -193,12 +193,12 @@ function NamkaranResultContent({ navigation, route, result }: Props & { result: 
       <Text maxFontSizeMultiplier={1.25} style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 11, lineHeight: 17 }}>{meaningByLang(lang, 'कुछ परिवार चरण के बजाय चन्द्र राशि से नाम रखते हैं; दोनों परम्पराएँ प्रचलित हैं।', 'Some families name by Moon rashi rather than charana; both traditions are in use.')}</Text>
       {shareAllowed ? (
         <>
-          {shortlistedNames.length ? <View style={[styles.shareOptIn, { borderColor: colors.divider, borderRadius: radii.md }]}><View style={{ flex: 1 }}><Text style={[styles.noticeTitle, microLabel, { color: colors.ink }]}>{contentByLang(lang, 'चुने नाम शेयर में जोड़ें', 'INCLUDE SHORTLIST')}</Text><Text style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 10, lineHeight: 15 }}>{meaningByLang(lang, 'इसे हर शेयर के लिए अलग से चुनना होगा। जन्म तिथि और समय कभी शामिल नहीं होते।', 'This is a per-share opt-in. Birth date and time are never included.')}</Text></View><Switch value={includeShortlist} onValueChange={setIncludeShortlist} accessibilityLabel="Include shortlisted names in this share" trackColor={{ false: colors.divider, true: colors.saffron }} thumbColor={colors.parchment} /></View> : null}
+          {shortlistedNames.length ? <View style={[styles.shareOptIn, { borderColor: colors.divider, borderRadius: radii.md }]}><View style={{ flex: 1 }}><Text style={[styles.noticeTitle, microLabel, { color: colors.ink }]}>{contentByLang(lang, 'चुने नाम शेयर में जोड़ें', 'INCLUDE SHORTLIST')}</Text><Text style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 10, lineHeight: 15 }}>{meaningByLang(lang, 'इसे हर शेयर के लिए अलग से चुनना होगा। जन्म तिथि और समय कभी शामिल नहीं होते।', 'This is a per-share opt-in. Birth date and time are never included.')}</Text></View><Switch value={includeShortlist} onValueChange={setIncludeShortlist} accessibilityLabel={contentByLang(lang, 'चुने हुए नाम इस साझा कार्ड में जोड़ें', 'Include shortlisted names in this share')} trackColor={{ false: colors.divider, true: colors.saffron }} thumbColor={colors.parchment} /></View> : null}
           <Pressable onPress={() => setShareVisible(true)} accessibilityRole="button" accessibilityLabel="Preview privacy-safe Namkaran share card" style={[styles.primary, { backgroundColor: colors.saffronDeep, borderRadius: radii.pill }]}><Text style={[styles.primaryText, { color: colors.onPrimary }]}>{contentByLang(lang, 'शेयर कार्ड देखें', 'Preview share card')}</Text></Pressable>
         </>
       ) : null}
       <ListCard leading={<CardThumb><StoryIcon name="muhurat" size={40} /></CardThumb>} onPress={() => navigation.navigate('MuhuratResults', { occasionId: 'namkaran' })} accessibilityLabel="Open Namkaran Muhurat"><Text style={{ color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 16 }}>{contentByLang(lang, 'नामकरण मुहूर्त', 'Namkaran Muhurat')}</Text><Text style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 11, lineHeight: 17 }}>{meaningByLang(lang, 'शुभ नामकरण-समारोह दिन देखें।', 'Browse suitable naming-ceremony days.')}</Text></ListCard>
-      <Pressable onPress={() => navigation.goBack()} accessibilityRole="button" accessibilityLabel="Edit Namkaran details" style={[styles.secondary, { borderColor: colors.divider, borderRadius: radii.pill }]}><Text style={[styles.primaryText, { color: colors.saffronDeep }]}>{contentByLang(lang, 'विवरण बदलें', 'Edit details')}</Text></Pressable>
+      <Pressable onPress={() => navigation.goBack()} accessibilityRole="button" accessibilityLabel={contentByLang(lang, 'नामकरण विवरण बदलें', 'Edit Namkaran details')} style={[styles.secondary, { borderColor: colors.divider, borderRadius: radii.pill }]}><Text style={[styles.primaryText, { color: colors.saffronDeep }]}>{contentByLang(lang, 'विवरण बदलें', 'Edit details')}</Text></Pressable>
       {shortlistError ? <Text style={[styles.empty, { color: colors.avoidDeep }]}>{contentByLang(lang, 'चुने नाम सहेजे नहीं जा सके।', 'The shortlist could not be saved.')}</Text> : null}
     </View>
   );

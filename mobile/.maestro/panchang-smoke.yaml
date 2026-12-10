@@ -256,6 +256,21 @@ appId: com.prashantsharma.vedansh
 - waitForAnimationToEnd
 
 # ── Cleanup — Expo Go termination resets navigation for the next flow ──
+# ── W23: a day tile explains its term, and the sheet closes ──
+- scrollUntilVisible:
+    element: { id: "panchang-term-tithi" }
+    direction: UP
+    timeout: 20000
+    centerElement: true
+- tapOn: { id: "panchang-term-tithi" }
+- extendedWaitUntil:
+    visible: { id: "panchang-term-sheet-tithi" }
+    timeout: 15000
+- assertVisible: "Sanatan Parichay.*"
+- tapOn: { id: "panchang-term-close" }
+- waitForAnimationToEnd
+- assertNotVisible: { id: "panchang-term-sheet-tithi" }
+
 - stopApp:
     appId: com.prashantsharma.vedansh
 

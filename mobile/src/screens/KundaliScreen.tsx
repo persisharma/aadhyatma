@@ -74,6 +74,7 @@ import {
   type BirthProfileErrors,
 } from '@/panchang/useKundali';
 import PersonChips from '@/components/PersonChips';
+import BirthTimeNeededCard from '@/components/BirthTimeNeededCard';
 import { useTheme } from '@/theme/ThemeContext';
 import KeyboardAwareScrollView from '@/components/KeyboardAwareScrollView';
 import { fontFamilies } from '@/theme/typography';
@@ -136,6 +137,7 @@ export default function KundaliScreen({ navigation, route }: Props) {
   const {
     profile,
     chart,
+    needsBirthTime,
     hydrated,
     loadState,
     people,
@@ -449,6 +451,14 @@ export default function KundaliScreen({ navigation, route }: Props) {
                 actionAccessibilityLabel="Re-enter birth details"
                 onAction={startOver}
               />
+            ) : needsBirthTime && profile && !creating && !editing ? (
+              // W22: saved without a birth time — no Lagna, houses, grahas or
+              // dasha are computed. The card is the whole result.
+              <BirthTimeNeededCard
+                lang={lang}
+                name={people.length > 1 ? profile.name : undefined}
+                onAddTime={() => setEditing(true)}
+              />
             ) : creating || editing || !chart ? (
               <BirthInput
                 draft={draft}
@@ -463,7 +473,7 @@ export default function KundaliScreen({ navigation, route }: Props) {
                   setCityPickerVisible(true);
                 }}
                 onGenerate={handleGenerate}
-                onCancel={creating || chart ? cancelBirthDetails : undefined}
+                onCancel={creating || chart || needsBirthTime ? cancelBirthDetails : undefined}
                 onDelete={!creating && profile ? confirmRemove : undefined}
                 colors={colors}
                 typography={typography}
@@ -572,7 +582,13 @@ function BirthInput({
   const city = birthCity(draft);
   const [datePickerVisible, setDatePickerVisible] = useState(false);
   const [timeOpen, setTimeOpen] = useState(false);
-  const timeKnownValid = TIME_PATTERN.test(draft.time);
+  const timeUnknown = draft.timeUnknown === true;
+  const timeKnownValid = !timeUnknown && TIME_PATTERN.test(draft.time);
+  // W22: one representation of "unknown" — the flag beside an empty time.
+  const setTimeUnknown = (unknown: boolean) => {
+    const { timeUnknown: _previous, ...rest } = draft;
+    onChange(unknown ? { ...rest, time: '', timeUnknown: true } : { ...rest, time: '' });
+  };
   const openDate = () => {
     Keyboard.dismiss();
     setDatePickerVisible(true);
@@ -665,8 +681,10 @@ function BirthInput({
           <Pressable
             testID="kundali-time-input"
             onPress={openTime}
+            disabled={timeUnknown}
             accessibilityRole="button"
             accessibilityLabel="Birth time"
+            accessibilityState={{ disabled: timeUnknown }}
             style={({ pressed }) => [
               styles.pickerField,
               { backgroundColor: colors.parchmentSoft, borderColor: errors.time ? colors.avoid : colors.divider, borderRadius: radii.md },
@@ -674,14 +692,37 @@ function BirthInput({
             ]}
           >
             <Text style={{ color: timeKnownValid ? colors.ink : colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 15 }}>
-              {timeKnownValid ? formatBirthTime(draft.time) : contentByLang(lang, 'समय', 'Select')}
+              {timeUnknown ? contentByLang(lang, 'ज्ञात नहीं', 'Not known') : timeKnownValid ? formatBirthTime(draft.time) : contentByLang(lang, 'समय', 'Select')}
             </Text>
             <Text style={{ color: colors.saffronDeep, fontSize: 16 }}>{timeOpen ? '▴' : '▾'}</Text>
           </Pressable>
           {errors.time && <Text accessibilityRole="alert" style={[styles.error, { color: colors.avoidDeep, fontFamily: scriptBodyFont(lang, fontFamilies.inter) }]}>{birthFormErrorText(lang, errors.time)}</Text>}
         </View>
       </View>
-      {timeOpen && (
+      {/* W22 — "time not known", the choice Guna Milan and Namkaran already offer. */}
+      <Pressable
+        testID="kundali-time-unknown"
+        onPress={() => setTimeUnknown(!timeUnknown)}
+        accessibilityRole="checkbox"
+        accessibilityState={{ checked: timeUnknown }}
+        accessibilityLabel={contentByLang(lang, 'जन्म समय ज्ञात नहीं', 'Birth time not known')}
+        style={styles.timeUnknownRow}
+      >
+        <Text style={{ color: colors.saffronDeep, fontSize: 18 }}>{timeUnknown ? '☑' : '☐'}</Text>
+        <Text style={{ flex: 1, color: colors.ink, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 13 }}>
+          {contentByLang(lang, 'जन्म समय ज्ञात नहीं', 'Birth time not known')}
+        </Text>
+      </Pressable>
+      {timeUnknown ? (
+        <Text style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 12, lineHeight: 18 }}>
+          {meaningByLang(
+            lang,
+            'व्यक्ति सहेजा जाएगा और जन्म तिथि वाली जानकारी मिलेगी। लग्न, भाव, दशा और चन्द्र राशि जन्म समय से निकलते हैं, इसलिए वे नहीं दिखेंगे; कोई समय मान नहीं लिया जाएगा।',
+            'The person is saved and date-only information works. Lagna, houses, Dasha and the Moon sign are worked out from the birth time, so they will not be shown; no time is ever assumed.'
+          )}
+        </Text>
+      ) : null}
+      {timeOpen && !timeUnknown && (
         <BirthTimeDialog value={draft.time} lang={lang} label="Birth time"
           onClose={() => setTimeOpen(false)}
           onConfirm={(time) => { onChange({ ...draft, time }); setTimeOpen(false); }}
@@ -1765,6 +1806,7 @@ const styles = StyleSheet.create({
   actionText: { fontFamily: fontFamilies.interSemiBold, fontSize: 12 },
   heroCard: { borderWidth: 1, padding: 18 },
   inputRow: { flexDirection: 'row', gap: 12 },
+  timeUnknownRow: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 4 },
   pickerField: { minHeight: 48, borderWidth: 1, paddingHorizontal: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   timePickerHost: { marginTop: 10, alignItems: 'flex-start' },
   error: { fontFamily: fontFamilies.inter, fontSize: 12, lineHeight: 19, marginTop: 4 },

@@ -130,7 +130,7 @@ export default function GitaSaarThemesScreen({ navigation }: Props) {
           right={
             <ShareButton
               busy={shareBusy}
-              accessibilityLabel="Share chapter listing"
+              accessibilityLabel={contentByLang(lang, 'अध्याय सूची साझा करें', 'Share chapter listing')}
               accessibilityHint="Share the complete chapter list"
               onPress={() => void share(listingShare, lang)}
             />
@@ -263,7 +263,7 @@ export default function GitaSaarThemesScreen({ navigation }: Props) {
               <Pressable
                 testID="gita-saar-resume"
                 accessibilityRole="button"
-                accessibilityLabel="Continue your Gita Saar reading"
+                accessibilityLabel={contentByLang(lang, 'अपना गीता सार पाठ जारी रखें', 'Continue your Gita Saar reading')}
                 onPress={() => open(recentTheme.chapter, recent.verseIndex)}
                 style={[styles.resume, { borderColor: colors.divider }]}
               >
@@ -632,7 +632,7 @@ export default function GitaSaarThemesScreen({ navigation }: Props) {
                     >
                       <Pressable
                         accessibilityRole="button"
-                        accessibilityLabel="Open Gita Saar reflection"
+                        accessibilityLabel={contentByLang(lang, 'गीता सार चिंतन खोलें', 'Open Gita Saar reflection')}
                         onPress={() => open(note.chapter, note.verseIndex)}
                       >
                         <ProseParagraph style={bodyType}>
@@ -642,7 +642,7 @@ export default function GitaSaarThemesScreen({ navigation }: Props) {
                       <Pressable
                         style={styles.removeNote}
                         accessibilityRole="button"
-                        accessibilityLabel="Delete Gita Saar reflection"
+                        accessibilityLabel={contentByLang(lang, 'गीता सार चिंतन हटाएँ', 'Delete Gita Saar reflection')}
                         onPress={() => {
                           setRemoveError(false);
                           void learning
