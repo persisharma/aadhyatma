@@ -84,14 +84,12 @@ appId: com.prashantsharma.vedansh
 - extendedWaitUntil:
     visible: "Add Content"
     timeout: 15000
-- scrollUntilVisible:
-    element:
-      text: "Done"
-    direction: DOWN
-    centerElement: true
-    waitToSettleTimeoutMs: 600
-    timeout: 60000
-- tapOn: "Done"
+# "Done" is pinned below the list with the item count (design.md §45, W16), so
+# it needs no scrolling; its visible text carries the count, hence the testID.
+- assertVisible:
+    id: "routine-add-done"
+- tapOn:
+    id: "routine-add-done"
 - waitForAnimationToEnd:
     timeout: 15000
 

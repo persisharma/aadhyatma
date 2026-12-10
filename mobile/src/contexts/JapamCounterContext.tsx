@@ -168,6 +168,8 @@ export function JapamCounterProvider({ children }: { children: React.ReactNode }
     vowAfter?: JapaSankalp;
     beads: number;
     rounds: number;
+    /** Whether the activity log took this bead; undo gives back only what was credited. */
+    logged: boolean;
   } | null>(null);
 
   useEffect(() => {
@@ -267,12 +269,14 @@ export function JapamCounterProvider({ children }: { children: React.ReactNode }
         vowAfter = addSankalpJapa(vow, n, updated.updatedAt);
         persistSankalps({ ...sankalpsRef.current, [mantraId]: vowAfter });
       }
+      // The activity log drops a bead while it is still loading (first moments
+      // after launch). Undoing such a bead must not take credit from an earlier one.
+      const logged = logJapaBead(mantraId, n) !== false;
+      if (completedRounds > 0) logJapaRound(mantraId, completedRounds);
       lastBeadRef.current = {
         mantraId, hadEntry, before: current, after: updated,
-        vowBefore: vowAfter ? vow : undefined, vowAfter, beads: n, rounds: completedRounds,
+        vowBefore: vowAfter ? vow : undefined, vowAfter, beads: n, rounds: completedRounds, logged,
       };
-      logJapaBead(mantraId, n);
-      if (completedRounds > 0) logJapaRound(mantraId, completedRounds);
       return updated;
     },
     [persist, persistSankalps, logJapaBead, logJapaRound]
@@ -301,7 +305,7 @@ export function JapamCounterProvider({ children }: { children: React.ReactNode }
       if (last.vowBefore && sankalpsRef.current[mantraId] === last.vowAfter) {
         persistSankalps({ ...sankalpsRef.current, [mantraId]: last.vowBefore });
       }
-      unlogJapa(mantraId, last.beads, last.rounds, last.after.updatedAt);
+      if (last.logged) unlogJapa(mantraId, last.beads, last.rounds, last.after.updatedAt);
       return last.hadEntry ? last.before : EMPTY;
     },
     [persist, persistSankalps, unlogJapa]

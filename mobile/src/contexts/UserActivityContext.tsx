@@ -49,7 +49,8 @@ export type UserActivityContextValue = {
   /** Log a verse advance on a reader. Called when the user pages forward to a new verse/chapter pair. */
   logRead: (sourceId: string) => void;
   /** Log chanted beads (default 1; pass a count to batch a tick's worth). */
-  logJapaBead: (mantraId: string, beads?: number) => void;
+  /** Returns false when the bead could not be recorded (the log is still loading). */
+  logJapaBead: (mantraId: string, beads?: number) => boolean;
   /** Log completed rounds (default 1; every 108 beads is one round). */
   logJapaRound: (mantraId: string, rounds?: number) => void;
   /** Take back japa logged on the day of `at` (an undone bead): never below zero, and a
@@ -82,7 +83,7 @@ const UserActivityContext = createContext<UserActivityContextValue>({
   activity: {},
   isLoading: true,
   logRead: () => {},
-  logJapaBead: () => {},
+  logJapaBead: () => false,
   logJapaRound: () => {},
   unlogJapa: () => {},
   totalsBetween: () => EMPTY_TOTALS,
@@ -200,8 +201,9 @@ export function UserActivityProvider({ children }: { children: React.ReactNode }
   }, [flush]);
 
   const mutateToday = useCallback(
-    (mutate: (day: DailyEntry) => DailyEntry) => {
-      if (isLoading) return;
+    (mutate: (day: DailyEntry) => DailyEntry): boolean => {
+      // False while the stored log is still loading: nothing was recorded.
+      if (isLoading) return false;
       const key = toDateKey(new Date());
       const cur = activityRef.current[key] ?? emptyDay();
       const next = mutate({
@@ -209,6 +211,7 @@ export function UserActivityProvider({ children }: { children: React.ReactNode }
         japa: { ...cur.japa },
       });
       persist({ ...activityRef.current, [key]: next });
+      return true;
     },
     [isLoading, persist]
   );
@@ -226,7 +229,7 @@ export function UserActivityProvider({ children }: { children: React.ReactNode }
   const logJapaBead = useCallback(
     (mantraId: string, beads: number = 1) => {
       const inc = beads > 0 ? Math.floor(beads) : 1;
-      mutateToday((day) => {
+      return mutateToday((day) => {
         const cur = day.japa[mantraId] ?? { beads: 0, rounds: 0 };
         day.japa[mantraId] = { ...cur, beads: cur.beads + inc };
         return day;

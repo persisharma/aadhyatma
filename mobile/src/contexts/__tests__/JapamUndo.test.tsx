@@ -7,6 +7,7 @@ import TestRenderer, { act } from 'react-test-renderer';
 
 const COUNTER_KEY = '@vedansh/japam-counter';
 const SANKALP_KEY = '@vedansh/japam-sankalp';
+const ACTIVITY_KEY = '@vedansh/user-activity';
 
 const mockStore = new Map<string, string>();
 const mockFailing = new Set<string>();
@@ -134,6 +135,32 @@ test('a vow changed since the bead is left alone', async () => {
   await act(async () => { api.undoLastBead(MANTRA); });
   expect(api.getSankalp(MANTRA)).toMatchObject({ amount: 50, done: 5 });
   expect(api.getEntry(MANTRA).count).toBe(0);
+});
+
+test('a bead the activity log never took gives nothing back when undone', async () => {
+  // First moments after launch: the counter is ready but the activity log is
+  // still loading, so the log drops this bead. Undoing it must not take credit
+  // from a bead recorded earlier today.
+  const storage = jest.requireMock('@react-native-async-storage/async-storage') as { getItem: jest.Mock };
+  const original = storage.getItem.getMockImplementation()!;
+  mockStore.set(ACTIVITY_KEY, JSON.stringify({ [today()]: { reads: {}, japa: { [MANTRA]: { beads: 5, rounds: 0 } } } }));
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => { release = resolve; });
+  storage.getItem.mockImplementation((key: string) =>
+    key === ACTIVITY_KEY ? gate.then(() => mockStore.get(key) ?? null) : original(key));
+  try {
+    await mount();
+    await act(async () => { api.increment(MANTRA); });
+    expect(api.getEntry(MANTRA).count).toBe(1);
+    await act(async () => { release(); await gate; });
+    await act(async () => {});
+    expect(activity.dayTotals(today()).totalBeads).toBe(5);
+    await act(async () => { api.undoLastBead(MANTRA); });
+    expect(api.getEntry(MANTRA).count).toBe(0);
+    expect(activity.dayTotals(today()).totalBeads).toBe(5);
+  } finally {
+    storage.getItem.mockImplementation(original);
+  }
 });
 
 test('reset and clear end the undo window', async () => {

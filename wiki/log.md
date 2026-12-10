@@ -1804,3 +1804,7 @@ Design §17/§33/§60 updated. The Muhurat card's key/value row is a module-leve
 ## [2026-12-10] ingest | W20 calendar hand-off
 
 Design §27/§33/§60 and [[panchang]]: a muhurat day and an observance occurrence export as a one-event `.ics` file (`utils/calendarExport.ts`, `AddToCalendarButton`) — timed windows as UTC instants, festival dates as floating all-day dates. Theerth directions were not added: the outbound-link policy (RULEBOOK §11.16) does not list `TheerthDetailScreen` as a hand-off owner.
+
+## [2026-12-10] ingest | Adversarial review fixes for UX wave 3
+
+Design §35.2a updated. Undoing a bead that the activity ledger never recorded (counted while the ledger was loading) no longer removes credit for another bead: `logJapaBead` returns whether it recorded, and undo calls `unlogJapa` only then. Undoing the mala completed on this visit withdraws that visit's rating prompt. `routine-reminder-smoke.yaml` taps `routine-add-done` (the pinned footer) instead of the removed header Done. Left open for a device decision: with the labelled routine pill and the Aa circle, the reader control row places the edge controls on a second line on phone widths (five controls do not fit one line at 360–430 pt); the lever is `compact` on the routine pill or moving Aa out of the row (design §56.2).

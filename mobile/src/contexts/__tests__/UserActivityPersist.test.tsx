@@ -66,7 +66,7 @@ afterEach(() => {
 test('a mala of beads is one storage write, and every bead counts at once', async () => {
   await mount();
   for (let bead = 1; bead <= 108; bead += 1) {
-    act(() => value.logJapaBead('gayatri'));
+    act(() => { value.logJapaBead('gayatri'); });
     expect(beadsToday()).toBe(bead); // the count on screen never waits for storage
   }
   expect(mockSetItem).not.toHaveBeenCalled();
@@ -80,7 +80,7 @@ test('a mala of beads is one storage write, and every bead counts at once', asyn
 
 test('leaving the foreground writes at once', async () => {
   await mount();
-  act(() => value.logJapaBead('gayatri', 7));
+  act(() => { value.logJapaBead('gayatri', 7); });
   expect(mockSetItem).not.toHaveBeenCalled();
 
   act(() => appStateListeners.forEach((listener) => listener('background')));
@@ -106,11 +106,11 @@ test('unmounting writes what is pending', async () => {
 
 test('later activity after a write starts a new one', async () => {
   await mount();
-  act(() => value.logJapaBead('gayatri'));
+  act(() => { value.logJapaBead('gayatri'); });
   act(() => {
     jest.advanceTimersByTime(ACTIVITY_WRITE_DELAY_MS);
   });
-  act(() => value.logJapaBead('gayatri'));
+  act(() => { value.logJapaBead('gayatri'); });
   act(() => {
     jest.advanceTimersByTime(ACTIVITY_WRITE_DELAY_MS);
   });

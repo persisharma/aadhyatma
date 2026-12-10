@@ -299,6 +299,8 @@ export default function JapamCounterScreen({ navigation, route }: Props) {
   );
   /** Did the user complete at least one full mala while this screen was open? */
   const completedRoundThisVisitRef = useRef(false);
+  /** How many, so an undone mala does not leave the flag set (the rating ask on leaving). */
+  const roundsThisVisitRef = useRef(0);
 
   // Automatic counts (an Infinity loop or a recording's repetition) arrive with
   // no finger on the glass, often seconds apart. iOS (expo-haptics) builds a new
@@ -315,6 +317,7 @@ export default function JapamCounterScreen({ navigation, route }: Props) {
         if (noticeTimerRef.current) clearTimeout(noticeTimerRef.current);
         noticeTimerRef.current = setTimeout(() => setSumeruNotice(false), 2200);
         completedRoundThisVisitRef.current = true;
+        roundsThisVisitRef.current += 1;
         Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(
           () => undefined
         );
@@ -340,6 +343,7 @@ export default function JapamCounterScreen({ navigation, route }: Props) {
         setInfinityRunning(false);
         if (completedRoundThisVisitRef.current) {
           completedRoundThisVisitRef.current = false;
+          roundsThisVisitRef.current = 0;
           requestRatingAskRef.current('mala-complete');
         }
       };
@@ -854,7 +858,15 @@ export default function JapamCounterScreen({ navigation, route }: Props) {
                   const restored = undoLastBead(mantra.id);
                   // Keep the sumeru detector on the restored round, so re-chanting the
                   // bead that completes a mala is announced again.
-                  if (restored) lastRoundRef.current = restored.rounds;
+                  if (restored) {
+                    if (restored.rounds < lastRoundRef.current) {
+                      // The undone bead had completed a mala: that mala no longer counts
+                      // toward "finished one this visit".
+                      roundsThisVisitRef.current = Math.max(0, roundsThisVisitRef.current - 1);
+                      completedRoundThisVisitRef.current = roundsThisVisitRef.current > 0;
+                    }
+                    lastRoundRef.current = restored.rounds;
+                  }
                   setResetSheetOpen(false);
                 }}
                 accessibilityRole="button"
