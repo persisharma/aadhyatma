@@ -2,7 +2,7 @@ import type { KathaContentEntry } from '../../types';
 
 // Meghani, Kankavati, mandal I, chapter 11, pp. 69–74 (1928 edition).
 // The print is the narrative source. Gujarat Samachar corroborates the regional
-// name and misunderstanding. All four versions below are original retellings.
+// name and misunderstanding; Gujarati Jagran also records the pot and reunion. All four versions below are original retellings.
 export default {
   id: 'bol-choth-ghaunlo-katha',
   titleHi: 'गुजरात की बोल चौथ · घउँलो बछड़ा', titleEn: 'Gujarati Bol Choth · Ghaunlo the Calf',
@@ -10,6 +10,7 @@ export default {
   contentStatus: 'original-content-ready', languageAvailability: 'four-language',
   sourceUrls: [
     'https://archive.org/details/dli.ernet.519857/page/n117/mode/1up',
+    'https://www.gujaratijagran.com/astrology/katha/bol-choth-vrat-katha-1971068',
     'https://www.gujaratsamachar.com/news/gujarat/bolchoth-celebrated-with-the-silent-message-of-worship-not-the-slaughter-of-the-life-giving-cow-44481176335',
   ],
   sourceNoteHi: 'झवेरचंद मेघाणी की कंकावटी, मंडल १, कथा ११ पर आधारित स्वतंत्र पुनर्कथन।',
