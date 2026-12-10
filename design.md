@@ -3410,6 +3410,16 @@ boundary (v1). If a scroll never lands within 600 ms the session ends, because
 no mini-player and no lock-screen surface in v1: expo-speech exposes no media-session API, and
 auto-advancing a screen the user cannot see is worse than silence.
 
+**Screen stays awake while speaking (December 2026).** Because backgrounding stops speech, a
+display timeout used to end a recitation mid-text. `useReaderReadAloud` now holds an
+`expo-keep-awake` tag (`read-aloud-<sourceId>`) only while that reader's status is `speaking`.
+The hold follows the status, so it is released on pause, stop, the end of the text, a failed
+utterance, app background and reader unmount; the phone then locks on its normal timeout. A
+paused session holds nothing. The tag is distinct from auto-slide's (§85), so a hand-over
+between the two hands-free modes never releases the other's hold. It lives in the reader hook,
+not the provider, so `expo-keep-awake` stays off the launch graph. Test:
+`screens/__tests__/readerReadAloud.test.tsx` ("keeps the screen awake only while speaking").
+
 ### 56.4 Availability is a first-class state
 
 Both platforms fall back to the device default voice for an unavailable language **silently** —

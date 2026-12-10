@@ -1700,3 +1700,7 @@ Updated [[subsystems/readers]] and design §82/§96 with 92 pt full-height readi
 ## [2026-12-10] ingest | W1 reading position kept on every door
 
 Updated [[subsystems/readers]] and design §18/§36/§40/§50. Home featured tiles, the आज के लिए row, Search section hits and Pustakalay rows open through the shared resume path (`EntryResumeSheet`, `useLibraryEntryNavigation`, launch-graph-safe `useEntryDoor`). A finished text leads with Read again and clears nothing. Other `navigateToEntryStart` doors are listed on the readers page as not yet covered. Native checks pending.
+
+## [2026-12-10] ingest | W2 read-aloud keeps the screen awake
+
+Updated [[subsystems/audio]] and design §56. `useReaderReadAloud` holds an `expo-keep-awake` tag only while its reader is speaking and releases it on pause, stop, end, failure, background and unmount. Device check with a 30-second display timeout is pending.
