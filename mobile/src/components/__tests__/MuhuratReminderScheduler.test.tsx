@@ -13,10 +13,11 @@
  */
 import React from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
+import { AppState } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import MuhuratReminderScheduler from '@/components/MuhuratReminderScheduler';
-import { MuhuratFollowProvider, followDateKey } from '@/contexts/MuhuratFollowContext';
+import { MuhuratFollowProvider, followDateKey, useMuhuratFollows } from '@/contexts/MuhuratFollowContext';
 import { computePanchangForDate } from '@/panchang/engine';
 import { computeMuhuratDay } from '@/panchang/muhurat';
 import { computeAstaFlags, evaluateDay, getEventRule } from '@/panchang/eventMuhurat';
@@ -64,17 +65,19 @@ jest.mock('@/panchang/usePanchang', () => ({
   usePanchangCalendarSystem: () => ['purnimant', jest.fn()],
 }));
 
+const mockQueue = new Set<string>();
 const mockScheduled: { identifier: string; date: Date; body: string }[] = [];
 jest.mock('expo-notifications', () => ({
   SchedulableTriggerInputTypes: { DATE: 'date' },
-  getAllScheduledNotificationsAsync: jest.fn(async () => []),
-  cancelScheduledNotificationAsync: jest.fn(async () => undefined),
+  getAllScheduledNotificationsAsync: jest.fn(async () => [...mockQueue].map(identifier => ({ identifier }))),
+  cancelScheduledNotificationAsync: jest.fn(async (id: string) => { mockQueue.delete(id); }),
   scheduleNotificationAsync: jest.fn(async (req: never) => {
     const r = req as unknown as {
       identifier: string;
       content: { body: string };
       trigger: { date: Date };
     };
+    mockQueue.add(r.identifier);
     mockScheduled.push({ identifier: r.identifier, date: r.trigger.date, body: r.content.body });
     return r.identifier;
   }),
@@ -147,6 +150,7 @@ beforeEach(async () => {
   // Each test is a fresh app process: nothing armed yet. Within one process an
   // identical plan is deliberately not re-armed (`familyArm`).
   resetNotificationFamiliesForTests();
+  mockQueue.clear();
   mockScheduled.length = 0;
   mockLocation = UJJAIN;
   mockPermission = 'granted';
@@ -228,5 +232,73 @@ test('schedules nothing when the only follow is already past', async () => {
   );
   const tree = await mount();
   expect(mockScheduled).toHaveLength(0);
+  await act(async () => tree.unmount());
+});
+
+const key = '@vedansh/muhurat-follows';
+const existingSlot = `muhurat-reminder:vahan:dayOf:${followDateKey(DAY)}`;
+
+test('reload preserves the queue through failed reads, then reconciles and unfollows', async () => {
+  const saved = await AsyncStorage.getItem(key);
+  const staleSlot = 'muhurat-reminder:vahan:advance:2000-01-01';
+  mockQueue.add(existingSlot);
+  mockQueue.add(staleSlot);
+  const read = jest.mocked(AsyncStorage.getItem);
+  read.mockRejectedValueOnce(new Error('unreadable'));
+  const listener = jest.mocked(AppState.addEventListener);
+  const firstListener = listener.mock.calls.length;
+  let follows!: ReturnType<typeof useMuhuratFollows>;
+  function Entry() {
+    follows = useMuhuratFollows();
+    return <MuhuratReminderScheduler />;
+  }
+  let tree!: TestRenderer.ReactTestRenderer;
+  async function foreground() {
+    await act(async () => {
+      for (const state of ['background', 'active'] as const) {
+        for (const [, callback] of listener.mock.calls.slice(firstListener)) callback(state);
+      }
+    });
+  }
+  try {
+    await act(async () => {
+      tree = TestRenderer.create(<MuhuratFollowProvider><Entry /></MuhuratFollowProvider>);
+    });
+    await act(async () => { await new Promise(resolve => setTimeout(resolve, 50)); });
+    expect([...mockQueue]).toEqual([existingSlot, staleSlot]);
+    await act(async () => follows.follow('namkaran', followDateKey(DAY)));
+    expect(await AsyncStorage.getItem(key)).toBe(saved);
+    read.mockRejectedValueOnce(new Error('still unreadable'));
+    await foreground();
+    expect([...mockQueue]).toEqual([existingSlot, staleSlot]);
+    expect(mockScheduled).toHaveLength(0);
+    await foreground();
+    await waitForDayOfNotice();
+    expect(follows.followCount).toBe(1);
+    expect(mockScheduled).toHaveLength(2);
+    expect(mockQueue.has(staleSlot)).toBe(false);
+    expect(mockQueue.size).toBe(2);
+    await act(async () => follows.unfollow('vahan', followDateKey(DAY)));
+    await act(async () => { await new Promise(resolve => setTimeout(resolve, 50)); });
+    expect(mockQueue.size).toBe(0);
+    expect(await AsyncStorage.getItem(key)).toBe('[]');
+  } finally {
+    await act(async () => tree?.unmount());
+  }
+});
+
+test.each(['empty', 'denied'])('%s clears previously queued alerts', async mode => {
+  mockQueue.add(existingSlot);
+  if (mode === 'empty') await AsyncStorage.setItem(key, '[]');
+  else {
+    mockPermission = 'denied';
+    jest.mocked(AsyncStorage.getItem).mockRejectedValueOnce(new Error('unreadable'));
+  }
+  let tree!: TestRenderer.ReactTestRenderer;
+  await act(async () => {
+    tree = TestRenderer.create(<MuhuratFollowProvider><MuhuratReminderScheduler /></MuhuratFollowProvider>);
+  });
+  await act(async () => { await new Promise(resolve => setTimeout(resolve, 50)); });
+  expect(mockQueue.size).toBe(0);
   await act(async () => tree.unmount());
 });
