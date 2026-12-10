@@ -9,10 +9,13 @@ import { GitaLanguageProvider, useGitaLanguage, type Lang } from '@/data/gita/la
 import { aartiIdByIndex } from '@/data/aarti/ids';
 import { contentByLang } from '@/utils/localize';
 import { titleFontByLang } from '@/utils/langType';
+import { NavigationContainerRefContext } from '@react-navigation/native';
 import WishlistScreen from '../WishlistScreen';
 
 const mockNavigate = jest.fn();
-jest.mock('@react-navigation/native', () => ({ useNavigation: () => ({ navigate: mockNavigate }) }));
+jest.mock('@react-navigation/native', () => ({
+  ...jest.requireActual('@react-navigation/native'), useNavigation: () => ({ navigate: mockNavigate }),
+}));
 jest.mock('react-native-safe-area-context', () => ({ SafeAreaView: 'SafeAreaView' }));
 const KEY = '@vedansh/bookmarks';
 const saved = (sourceId: string, verseIndex: number, chapter?: number): BookmarkRef => ({
@@ -287,10 +290,45 @@ test('migration retains the newest canonical duplicate and its list position', a
 // ── W8: one name, Back returns to the list, full location labels, localized empty state ──
 
 test('opened from Settings, a saved verse puts the list under the reader on the Home stack', async () => {
+  await AsyncStorage.setItem(KEY, JSON.stringify(mixed));
+  await AsyncStorage.setItem('@vedansh/font-scale', 'M');
+  const dispatch = jest.fn();
+  const container = {
+    dispatch,
+    getRootState: () => ({ key: 'tab-1', routes: [
+      { name: 'HomeTab', state: { key: 'stack-home', routeNames: ['Home', 'Wishlist', 'GitaReader'], routes: [{ name: 'Home' }] } },
+      { name: 'MoreTab' },
+    ] }),
+  };
+  const moreNavigation = { goBack: jest.fn(), getState: () => ({ routeNames: ['More', 'Wishlist'] }) };
+  let tree!: TestRenderer.ReactTestRenderer;
+  await act(async () => {
+    tree = TestRenderer.create(
+      <NavigationContainerRefContext.Provider value={container as never}>
+        <FontScaleProvider><ThemeProvider><GitaLanguageProvider initialLang="en">
+          <BookmarksProvider><Probe /><WishlistScreen navigation={moreNavigation as never}
+            route={{ key: 'Wishlist', name: 'Wishlist' }} /></BookmarksProvider>
+        </GitaLanguageProvider></ThemeProvider></FontScaleProvider>
+      </NavigationContainerRefContext.Provider>
+    );
+  });
+  trees.push(tree);
+  press(control(tree, `saved-verse-${mixed[1].id}`));
+  // One addressed sequence on the Home stack, never two navigates to the tab
+  // (the tab router keeps only the last one's params, which dropped the list).
+  expect(dispatch.mock.calls.map(([action]) => [action.type, action.payload?.name, action.target])).toEqual([
+    ['PUSH', 'Wishlist', 'stack-home'],
+    ['PUSH', 'GitaReader', 'stack-home'],
+    ['JUMP_TO', 'HomeTab', 'tab-1'],
+  ]);
+  expect(dispatch.mock.calls[1][0].payload.params).toEqual({ chapter: 2, initialIndex: 8 });
+  expect(mockNavigate).not.toHaveBeenCalled();
+});
+
+test('when the Home stack cannot be addressed, a saved verse still opens in its reader', async () => {
   const tree = await mount(mixed);
   press(control(tree, `saved-verse-${mixed[1].id}`));
   expect(mockNavigate.mock.calls).toEqual([
-    ['HomeTab', { screen: 'Wishlist' }],
     ['HomeTab', { screen: 'GitaReader', params: { chapter: 2, initialIndex: 8 } }],
   ]);
 });

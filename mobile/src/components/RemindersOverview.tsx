@@ -44,9 +44,15 @@ export default function RemindersOverview({ navigation }: { navigation: Overview
   const [summary, setSummary] = useState<RemindersSummary | null>(null);
   const mounted = useRef(true);
   const reading = useRef(false);
+  const readAgain = useRef(false);
 
   const refresh = useCallback(async () => {
-    if (reading.current) return;
+    // One read at a time. A refresh asked for meanwhile runs once this one
+    // ends, so a change made just before returning to the screen is not missed.
+    if (reading.current) {
+      readAgain.current = true;
+      return;
+    }
     reading.current = true;
     try {
       const pending = await Notifications.getAllScheduledNotificationsAsync();
@@ -57,7 +63,13 @@ export default function RemindersOverview({ navigation }: { navigation: Overview
     } finally {
       reading.current = false;
     }
+    if (readAgain.current) {
+      readAgain.current = false;
+      if (mounted.current) void refreshRef.current();
+    }
   }, []);
+  const refreshRef = useRef(refresh);
+  refreshRef.current = refresh;
 
   // Read on mount, when the screen regains focus, and when the app returns to
   // the foreground. Both listeners are released on unmount.

@@ -60,7 +60,14 @@ export default function SadhanaProgramDetailScreen({ navigation, route }: Props)
         return;
       }
     }
-    if (status === 'granted') setReminderEnabled(program.id, true);
+    if (status === 'granted') {
+      setReminderEnabled(program.id, true);
+      return;
+    }
+    // Refused: clear a choice saved earlier, so the reminder cannot start on
+    // its own later (permission granted from another screen) while this
+    // switch was last seen OFF.
+    if (isReminderEnabled(program.id)) setReminderEnabled(program.id, false);
   };
 
   const begin = () => {

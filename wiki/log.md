@@ -1744,3 +1744,7 @@ Updated [[subsystems/panchang]] and design §33/§52a: the month title opens `Ca
 ## [2026-12-10] ingest | Reminders overview (W12)
 
 Updated [[subsystems/notifications]] and design §38.1: Reminder Settings lists every other reminder family read-only (state, next time, door) from the OS pending list and the saved Japam alarms; the Times card is disabled while the daily verse is off. No scheduler or planner changed.
+
+## [2026-12-10] ingest | Adversarial review fixes for UX waves 1–2
+
+Design §12/§24/§38/§46 and RULEBOOK §6.0.1 updated. Saved verses opened from Settings now really puts the list under the reader: `navigation/savedVerseOpen.ts` addresses the Home stack by key from the container's root state, because two `navigate('HomeTab', …)` calls in one tick keep only the last target (covered with the real tab and stack routers). `ConfirmDialog` confirms once per showing. A refused sankalp-reminder permission clears an earlier saved choice. Reminder times stay editable while an active sankalp reminder uses the first time. `RemindersOverview` re-reads once when a refresh arrives mid-read. Native checks pending.

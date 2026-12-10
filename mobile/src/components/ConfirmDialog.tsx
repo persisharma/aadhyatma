@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useGitaLanguage } from '@/data/gita/language';
 import { useTheme } from '@/theme/ThemeContext';
@@ -41,6 +41,17 @@ export default function ConfirmDialog({
 }: Props) {
   const { colors, typography, radii, spacing } = useTheme();
   const { lang } = useGitaLanguage();
+  // One confirmation per showing: a second tap that lands before the dialog
+  // has closed must not run the action twice (a repeated Back pops two screens).
+  const confirmed = useRef(false);
+  useEffect(() => {
+    if (visible) confirmed.current = false;
+  }, [visible]);
+  const confirmOnce = () => {
+    if (confirmed.current) return;
+    confirmed.current = true;
+    onConfirm();
+  };
   if (!visible) return null;
   const titleFont = scriptTitleFont(lang, typography.readerTitle.fontFamily);
   const bodyFont = scriptBodyFont(lang, typography.meaning.fontFamily);
@@ -74,7 +85,7 @@ export default function ConfirmDialog({
             testID={`${testID}-confirm`}
             accessibilityRole="button"
             accessibilityLabel={confirmLabel}
-            onPress={onConfirm}
+            onPress={confirmOnce}
             style={({ pressed }) => [styles.primary, { backgroundColor: colors.saffron, borderRadius: radii.md }, pressed && { opacity: 0.85 }]}
           >
             <Text style={{ fontFamily: titleFont, fontSize: 16, color: colors.onPrimary, textAlign: 'center' }}>{confirmLabel}</Text>

@@ -33,6 +33,10 @@ jest.mock('@/contexts/NotificationPreferencesContext', () => ({
   useNotificationPreferences: () => mockPrefs,
 }));
 
+// The times card stays editable while a sankalp reminder uses the first time.
+const mockSadhana: { activeEnrollments: object[]; reminderProgramIds: string[] } = { activeEnrollments: [], reminderProgramIds: [] };
+jest.mock('@/contexts/SadhanaContext', () => ({ useSadhana: () => mockSadhana }));
+
 // The read-only overview (W12) reads the saved alarms and the OS pending list.
 const mockAlarms: { alarms: object[] } = { alarms: [] };
 jest.mock('@/contexts/JapamAlarmsContext', () => ({ useJapamAlarms: () => mockAlarms }));
@@ -195,5 +199,37 @@ test('the time rows cannot be changed while the daily verse is off, and can once
   expect(onTree.root.findAll((n) => n.props.testID === 'reminder-times-off-note')).toHaveLength(0);
   act(() => onTree.unmount());
   mockPrefs.prefs.dailyVerseEnabled = false;
+});
+
+test('with the daily verse off, the times stay editable while a sankalp reminder uses them', async () => {
+  mockPrefs.permissionStatus = 'granted';
+  mockPrefs.prefs.dailyVerseEnabled = false;
+  const controls = (t: TestRenderer.ReactTestRenderer) => t.root.findAll((n) => n.props.testID === 'reminder-times-controls')[0];
+  const note = (t: TestRenderer.ReactTestRenderer, id: string) => t.root.findAll((n) => n.props.testID === id && typeof n.type === 'string');
+  try {
+    // The scheduler sends the sankalp reminder at times[0] whatever the daily
+    // verse switch says, so locking the rows here would strand that time.
+    mockSadhana.activeEnrollments = [{ programId: 'hanuman-41', status: 'active' }];
+    mockSadhana.reminderProgramIds = ['hanuman-41'];
+    const tree = renderWithNav('en').tree;
+    await flush();
+    expect(controls(tree).props).toMatchObject({ pointerEvents: 'auto', accessibilityElementsHidden: false, importantForAccessibility: 'auto' });
+    expect(note(tree, 'reminder-times-off-note')).toHaveLength(0);
+    expect(note(tree, 'reminder-times-sankalp-note')).toHaveLength(1);
+    act(() => tree.unmount());
+
+    // A completed or set-aside vow, or one whose reminder is off, does not use the times.
+    mockSadhana.activeEnrollments = [{ programId: 'hanuman-41', status: 'active' }, { programId: 'shiva-16', status: 'completed' }];
+    mockSadhana.reminderProgramIds = ['shiva-16'];
+    const idle = renderWithNav('en').tree;
+    await flush();
+    expect(controls(idle).props).toMatchObject({ pointerEvents: 'none' });
+    expect(note(idle, 'reminder-times-off-note')).toHaveLength(1);
+    expect(note(idle, 'reminder-times-sankalp-note')).toHaveLength(0);
+    act(() => idle.unmount());
+  } finally {
+    mockSadhana.activeEnrollments = [];
+    mockSadhana.reminderProgramIds = [];
+  }
 });
 

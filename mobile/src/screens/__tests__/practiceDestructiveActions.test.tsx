@@ -116,6 +116,19 @@ describe('setting a sankalp aside', () => {
     expect(Object.keys(sadhana.enrollmentFor(programId)!.completedDays)).toHaveLength(3);
     expect(navigation.goBack).toHaveBeenCalledTimes(1);
   });
+
+  it('a double tap on Confirm acts once (no second Back)', async () => {
+    const navigation = await mountSankalp(active(three));
+    act(() => host('sankalp-set-aside').props.onPress());
+    const confirm = host('sankalp-set-aside-confirm');
+    // Both taps land before the dialog has re-rendered away.
+    act(() => {
+      confirm.props.onPress();
+      confirm.props.onPress();
+    });
+    expect(navigation.goBack).toHaveBeenCalledTimes(1);
+    expect(sadhana.enrollmentFor(programId)!.status).toBe('abandoned');
+  });
 });
 
 describe('resuming a set-aside sankalp', () => {
@@ -172,6 +185,17 @@ describe('the sankalp reminder switch tells the truth', () => {
     expect(mockSettings.requestPermission).toHaveBeenCalledTimes(1);
     expect(sadhana.isReminderEnabled(programId)).toBe(false);
     expect(switchNode().props.value).toBe(false);
+  });
+
+  it('a refusal clears a choice saved earlier, so it cannot start by itself later', async () => {
+    mockSettings.permissionStatus = 'undetermined';
+    mockSettings.requestPermission = jest.fn(async () => 'denied');
+    await mountSankalp(active(), [programId]);
+    expect(sadhana.isReminderEnabled(programId)).toBe(true);
+    expect(switchNode().props.value).toBe(false);
+    await act(async () => switchNode().props.onValueChange(true));
+    expect(sadhana.isReminderEnabled(programId)).toBe(false);
+    expect(JSON.parse((await AsyncStorage.getItem(REMINDERS))!)).toEqual([]);
   });
 
   it('turning it on after a grant saves the reminder', async () => {

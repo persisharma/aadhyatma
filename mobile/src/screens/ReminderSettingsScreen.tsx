@@ -18,6 +18,7 @@ import { pick } from '@/utils/localize';
 import { fontFamilies } from '@/theme/typography';
 import { scriptBodyFont } from '@/utils/langType';
 import { useNotificationPreferences } from '@/contexts/NotificationPreferencesContext';
+import { useSadhana } from '@/contexts/SadhanaContext';
 import { MAX_REMINDER_TIMES, type TimeOfDay } from '@/notifications/pure';
 import { FESTIVE_HOUR, FESTIVE_MINUTE } from '@/notifications/festiveReminderPure';
 import { FESTIVE_REMINDERS } from '@/notifications/festiveReminders';
@@ -52,6 +53,13 @@ export default function ReminderSettingsScreen({ navigation }: Props) {
     setFestiveRemindersEnabled,
     setTimes,
   } = useNotificationPreferences();
+  // The sankalp reminder fires at the first time below even while the daily
+  // verse is off (SadhanaReminderScheduler), so the times stay editable then.
+  const { activeEnrollments, reminderProgramIds } = useSadhana();
+  const sankalpUsesTimes = activeEnrollments.some(
+    (enrollment) => enrollment.status === 'active' && reminderProgramIds.includes(enrollment.programId),
+  );
+  const timesInUse = prefs.dailyVerseEnabled || sankalpUsesTimes;
 
   const scriptSerifBold =
     lang === 'gu' ? fontFamilies.gujaratiBold : lang === 'kn' ? fontFamilies.kannadaBold : lang === 'te' ? fontFamilies.teluguBold : null;
@@ -311,19 +319,25 @@ export default function ReminderSettingsScreen({ navigation }: Props) {
               {pick(lang, { hi: `जब आप रोज़ श्लोक प्राप्त करना चाहें। अधिकतम ${MAX_REMINDER_TIMES} समय जोड़ सकते हैं।`, en: `When the daily verse arrives. Add up to ${MAX_REMINDER_TIMES}.`, gu: `તમે રોજ શ્લોક મેળવવા માગો ત્યારે. વધુમાં વધુ ${MAX_REMINDER_TIMES} સમય ઉમેરી શકો.`, kn: `ನೀವು ಪ್ರತಿದಿನ ಶ್ಲೋಕ ಪಡೆಯಲು ಬಯಸಿದಾಗ. ಗರಿಷ್ಠ ${MAX_REMINDER_TIMES} ಸಮಯ ಸೇರಿಸಬಹುದು.`, mr: `तुम्हाला रोज श्लोक हवा असेल तेव्हा. जास्तीत जास्त ${MAX_REMINDER_TIMES} वेळा जोडू शकता.`, te: `మీకు రోజూ శ్లోకం కావలసిన సమయం. గరిష్ఠంగా ${MAX_REMINDER_TIMES} సమయాలు జోడించవచ్చు.` })}
             </Text>
 
-            {/* The times only matter while the daily verse is on: when it is off
-                the rows are shown but cannot be changed (design.md §38). */}
-            {!prefs.dailyVerseEnabled && (
+            {/* The times matter while the daily verse or a sankalp reminder uses
+                them: with neither, the rows are shown but cannot be changed
+                (design.md §38). */}
+            {!timesInUse && (
               <Text testID="reminder-times-off-note" style={[styles.cardSub, { color: colors.saffronDeep, fontFamily: typography.meaning.fontFamily }]}>
                 {pick(lang, { hi: 'समय बदलने के लिए दैनिक श्लोक चालू करें।', en: 'Turn on Daily verse to change these times.', gu: 'સમય બદલવા માટે દૈનિક શ્લોક ચાલુ કરો.', kn: 'ಸಮಯ ಬದಲಾಯಿಸಲು ದೈನಿಕ ಶ್ಲೋಕ ಆನ್ ಮಾಡಿ.', mr: 'वेळ बदलण्यासाठी दैनिक श्लोक चालू करा.', te: 'సమయాలు మార్చడానికి దైనిక శ్లోకం ఆన్ చేయండి.' })}
               </Text>
             )}
+            {!prefs.dailyVerseEnabled && sankalpUsesTimes && (
+              <Text testID="reminder-times-sankalp-note" style={[styles.cardSub, { color: colors.saffronDeep, fontFamily: typography.meaning.fontFamily }]}>
+                {pick(lang, { hi: 'संकल्प स्मरण पहले समय पर आता है।', en: 'Your sankalp reminder uses the first time.', gu: 'સંકલ્પ સ્મરણ પહેલા સમયે આવે છે.', kn: 'ಸಂಕಲ್ಪ ಸ್ಮರಣ ಮೊದಲ ಸಮಯಕ್ಕೆ ಬರುತ್ತದೆ.', mr: 'संकल्प स्मरण पहिल्या वेळी येते.', te: 'సంకల్ప రిమైండర్ మొదటి సమయానికి వస్తుంది.' })}
+              </Text>
+            )}
             <View
               testID="reminder-times-controls"
-              pointerEvents={prefs.dailyVerseEnabled ? 'auto' : 'none'}
-              accessibilityElementsHidden={!prefs.dailyVerseEnabled}
-              importantForAccessibility={prefs.dailyVerseEnabled ? 'auto' : 'no-hide-descendants'}
-              style={!prefs.dailyVerseEnabled && styles.timesDisabled}
+              pointerEvents={timesInUse ? 'auto' : 'none'}
+              accessibilityElementsHidden={!timesInUse}
+              importantForAccessibility={timesInUse ? 'auto' : 'no-hide-descendants'}
+              style={!timesInUse && styles.timesDisabled}
             >
             <View style={styles.timesList}>
               {prefs.times.map((t, index) => (

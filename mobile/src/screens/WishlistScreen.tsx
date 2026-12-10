@@ -4,7 +4,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useNavigation } from '@react-navigation/native';
+import { NavigationContainerRefContext, useNavigation } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage, type Lang } from '@/data/gita/language';
@@ -21,6 +21,7 @@ import { canonicalSourceId } from '@/data/sourceIdMigration';
 import { titleFontByLang } from '@/utils/langType';
 import { formatVishnuLocation } from '@/data/vishnu-sahasranama';
 import { buildBookmarkTarget, chapterFromBookmark } from '@/navigation/entryRoutes';
+import { openSavedVerseOnHome } from '@/navigation/savedVerseOpen';
 import { formatLocation } from '@/utils/formatLocation';
 import type { SavedVersesStackParamList } from '@/navigation/types';
 
@@ -99,6 +100,7 @@ export default function WishlistScreen({ navigation }: Props) {
   const { bookmarks, isLoading, readFailed, retry, removeBookmark } = useBookmarks();
   const { width } = useWindowDimensions();
   const rootNav = useNavigation<any>();
+  const container = React.useContext(NavigationContainerRefContext);
   const [pendingRemoveId, setPendingRemoveId] = useState<string | null>(null);
   const [selectedSource, setSelectedSource] = useState<string | null>(rememberedSource);
   // Group by identity, never translated labels. Map insertion order follows the
@@ -142,9 +144,9 @@ export default function WishlistScreen({ navigation }: Props) {
       return;
     }
     // Opened from Settings: the reader lives on the Home stack. Put the list
-    // under it there first, so Back from the verse lands on Saved verses and
-    // not on Home. The source filter is remembered across the two mountings.
-    rootNav.navigate('HomeTab', { screen: 'Wishlist' });
+    // under it there, so Back from the verse lands on Saved verses and not on
+    // Home. The source filter is remembered across the two mountings.
+    if (openSavedVerseOnHome(container, target)) return;
     rootNav.navigate('HomeTab', target);
   };
 
