@@ -75,7 +75,7 @@ describe('PitruPakshaDayChip', () => {
       labelEn: 'Pitru Paksha — Sarvapitri Amavasya',
     };
     const tree = await render();
-    const door = tree.root.findByProps({ accessibilityLabel: 'Open Tila-Tarpana remembrance guide' });
+    const door = tree.root.findByProps({ accessibilityLabel: 'तिल-तर्पण स्मरण विधि खोलें' });
     act(() => door.props.onPress());
     expect(mockNavigate).toHaveBeenCalledWith('MoreTab', {
       screen: 'VidhiDetail',
@@ -96,6 +96,6 @@ describe('PitruPakshaDayChip', () => {
       labelEn: 'Pitru Paksha — Ashtami Shraddha',
     };
     const tree = await render();
-    expect(tree.root.findAllByProps({ accessibilityLabel: 'Open Tila-Tarpana remembrance guide' })).toHaveLength(0);
+    expect(tree.root.findAllByProps({ accessibilityLabel: 'तिल-तर्पण स्मरण विधि खोलें' })).toHaveLength(0);
   });
 });

@@ -96,6 +96,7 @@ import {
   pitruPakshaWindow,
   type SmaranEntry,
 } from '@/panchang/pitruSmaran';
+import { shortDate } from '@/panchang/pitruSmaranDisplay';
 import { ThemeProvider } from '@/theme/ThemeContext';
 import { FontScaleProvider } from '@/contexts/FontScaleContext';
 
@@ -217,7 +218,7 @@ describe('PitruSmaranListScreen', () => {
       <PitruSmaranListScreen navigation={nav as never} route={{ key: 'l', name: 'PitruSmaranList' } as never} />
     );
     expect(allText(tree)).toContain('अपने पितरों की तिथियाँ जोड़ें');
-    act(() => byLabel(tree, 'Add smaran').props.onPress());
+    act(() => byLabel(tree, 'स्मरण जोड़ें').props.onPress());
     expect(nav.navigate).toHaveBeenCalledWith('PitruSmaranEdit', {});
   });
 
@@ -260,7 +261,7 @@ describe('PitruSmaranListScreen', () => {
       <PitruSmaranListScreen navigation={nav as never} route={{ key: 'l', name: 'PitruSmaranList' } as never} />
     );
     expect(allText(tree)).toContain('पितृ पक्ष निकट है');
-    act(() => byLabel(tree, 'Open Pitru Paksha overview').props.onPress());
+    act(() => byLabel(tree, 'पितृ पक्ष का विवरण खोलें').props.onPress());
     expect(nav.navigate).toHaveBeenCalledWith('PitruPakshaOverview');
   });
 
@@ -481,7 +482,7 @@ describe('PitruSmaranDetailScreen', () => {
     expect(text).toContain('उसके बाद की तिथि');
     expect(text).toContain('अष्टमी श्राद्ध');
 
-    act(() => byLabel(tree, 'Open Tila-Tarpana remembrance guide').props.onPress());
+    act(() => byLabel(tree, 'तिल-तर्पण स्मरण विधि खोलें').props.onPress());
     expect(nav.navigate).toHaveBeenCalledWith('VidhiDetail', {
       vidhiId: 'shraddha-tarpan-vidhi',
       dateMs: pakshaOccurrence.getTime(),
@@ -508,9 +509,9 @@ describe('PitruSmaranDetailScreen', () => {
         route={{ key: 'd', name: 'PitruSmaranDetail', params: { entryId: 'smaran-father' } } as never}
       />
     );
-    act(() => byLabel(tree, 'Delete smaran entry').props.onPress());
+    act(() => byLabel(tree, 'स्मरण प्रविष्टि हटाएँ').props.onPress());
     expect(mockRemoveEntry).not.toHaveBeenCalled(); // the tap alone never deletes
-    act(() => byLabel(tree, 'Confirm delete').props.onPress());
+    act(() => byLabel(tree, 'हटाने की पुष्टि करें').props.onPress());
     expect(mockRemoveEntry).toHaveBeenCalledWith('smaran-father');
     expect(nav.goBack).toHaveBeenCalled();
   });
@@ -524,7 +525,7 @@ describe('PitruSmaranDetailScreen', () => {
         route={{ key: 'd', name: 'PitruSmaranDetail', params: { entryId: 'smaran-father' } } as never}
       />
     );
-    act(() => byLabel(tree, 'Edit smaran').props.onPress());
+    act(() => byLabel(tree, 'स्मरण सम्पादित करें').props.onPress());
     expect(nav.navigate).toHaveBeenCalledWith('PitruSmaranEdit', { entryId: 'smaran-father' });
   });
 });
@@ -544,7 +545,7 @@ describe('PitruPakshaOverviewScreen', () => {
       />
     );
     await flush();
-    act(() => byLabel(tree, 'Open Tila-Tarpana remembrance guide').props.onPress());
+    act(() => byLabel(tree, 'तिल-तर्पण स्मरण विधि खोलें').props.onPress());
     expect(nav.navigate).toHaveBeenCalledWith('VidhiDetail', {
       vidhiId: 'shraddha-tarpan-vidhi',
       dateMs: matched.getTime(),
@@ -561,7 +562,7 @@ describe('PitruPakshaOverviewScreen', () => {
       />
     );
     await flush();
-    act(() => byLabel(tree, 'Open Pitru Paksha introduction').props.onPress());
+    act(() => byLabel(tree, 'पितृ पक्ष परिचय खोलें').props.onPress());
     expect(nav.navigate).toHaveBeenCalledWith('PitruPakshaShiksha');
   });
 
@@ -576,7 +577,7 @@ describe('PitruPakshaOverviewScreen', () => {
       />
     );
     await flush();
-    expect(byLabel(tree, 'Open Pitru Paksha introduction')).toBeUndefined();
+    expect(byLabel(tree, 'पितृ पक्ष परिचय खोलें')).toBeUndefined();
     expect(allText(tree)).not.toContain('क्यों है');
   });
 
@@ -609,7 +610,7 @@ describe('PitruPakshaOverviewScreen', () => {
     ).toHaveLength(0);
     // allText joins Text children with spaces, so match loosely around the separator.
     expect(allText(tree)).toMatch(new RegExp(`तिल-तर्पण\\s+·\\s+${daysFromNow(0).getDate()} `));
-    act(() => byLabel(tree, 'Open Tila-Tarpana remembrance guide').props.onPress());
+    act(() => byLabel(tree, 'तिल-तर्पण स्मरण विधि खोलें').props.onPress());
     expect(nav.navigate).toHaveBeenCalledWith('VidhiDetail', {
       vidhiId: 'shraddha-tarpan-vidhi',
       dateMs: daysFromNow(0).getTime(),
@@ -632,21 +633,21 @@ describe('PitruPakshaOverviewScreen', () => {
     // पूर्णिमा is one of the two verified tithi teachings, so its row opens.
     const purnimaKey = `${purnima.getFullYear()}-${purnima.getMonth()}-${purnima.getDate()}`;
     expect(allText(tree)).not.toContain('पक्ष का पहला दिन');
-    act(() => byLabel(tree, `Open day ${shortDateEn(purnima)}`).props.onPress());
+    act(() => byLabel(tree, `${shortDate(purnima, 'hi')} का दिन खोलें`).props.onPress());
     expect(allText(tree)).toContain('पक्ष का पहला दिन');
     expect(tree.root.findAll((n) => n.props.testID === `pitru-paksha-day-${purnimaKey}`).length).toBeGreaterThan(0);
 
     // The bar's guide door now follows the open day.
-    act(() => byLabel(tree, 'Open Tila-Tarpana remembrance guide').props.onPress());
+    act(() => byLabel(tree, 'तिल-तर्पण स्मरण विधि खोलें').props.onPress());
     expect(nav.navigate).toHaveBeenCalledWith('VidhiDetail', { vidhiId: 'shraddha-tarpan-vidhi', dateMs: purnima.getTime() });
 
     // From that day, the hand-off lands ON the lesson that explains the mapping.
-    act(() => byLabel(tree, 'Open the lesson on how a tithi is matched').props.onPress());
+    act(() => byLabel(tree, 'तिथि कैसे मिलाई जाती है, यह पाठ खोलें').props.onPress());
     expect(nav.navigate).toHaveBeenCalledWith('PitruParichayReader', { lessonId: 'kis-din-kiska' });
 
     // A day with neither a teaching nor a family name is not a button at all.
     const bare = daysFromNow(9);
-    expect(byLabel(tree, `Open day ${shortDateEn(bare)}`)).toBeUndefined();
+    expect(byLabel(tree, `${shortDate(bare, 'hi')} का दिन खोलें`)).toBeUndefined();
   });
 
   test('before the paksha: a countdown, and no today card', async () => {
@@ -692,7 +693,7 @@ describe('PitruPakshaOverviewScreen', () => {
       />
     );
     await flush();
-    expect(byLabel(empty, 'Open Pitru Smaran list')).toBeDefined();
+    expect(byLabel(empty, 'पितृ स्मरण सूची खोलें')).toBeDefined();
     expect(empty.root.findAll((n) => n.props.testID === 'pitru-paksha-family-strip')).toHaveLength(0);
 
     mockEntries = [FATHER];
@@ -706,7 +707,7 @@ describe('PitruPakshaOverviewScreen', () => {
     await flush();
     expect(filled.root.findAll((n) => n.props.testID === 'pitru-paksha-family-strip').length).toBeGreaterThan(0);
     expect(allText(filled)).toContain('आपके परिवार के 1 दिन');
-    expect(byLabel(filled, 'Open Pitru Smaran list')).toBeUndefined();
+    expect(byLabel(filled, 'पितृ स्मरण सूची खोलें')).toBeUndefined();
   });
 
   test('one tap per intent: the strip OPENS the family day, and a name on it opens that person', async () => {
@@ -722,14 +723,14 @@ describe('PitruPakshaOverviewScreen', () => {
 
     // Before the paksha nothing is open, so the person is not yet a door.
     expect(tree.root.findAll((n) => n.props.testID === 'pitru-paksha-person-smaran-father')).toHaveLength(0);
-    act(() => byLabel(tree, 'Open the first family shraddha day').props.onPress());
+    act(() => byLabel(tree, 'परिवार का पहला श्राद्ध दिन खोलें').props.onPress());
     expect(tree.root.findAll((n) => n.props.testID === 'pitru-paksha-person-smaran-father').length).toBeGreaterThan(0);
 
-    act(() => byLabel(tree, 'Open smaran Father').props.onPress());
+    act(() => byLabel(tree, 'पिताजी का स्मरण खोलें').props.onPress());
     expect(nav.navigate).toHaveBeenCalledWith('PitruSmaranDetail', { entryId: 'smaran-father' });
 
     // And the guide in the bar now follows that opened day.
-    act(() => byLabel(tree, 'Open Tila-Tarpana remembrance guide').props.onPress());
+    act(() => byLabel(tree, 'तिल-तर्पण स्मरण विधि खोलें').props.onPress());
     expect(nav.navigate).toHaveBeenCalledWith('VidhiDetail', { vidhiId: 'shraddha-tarpan-vidhi', dateMs: matched.getTime() });
   });
 

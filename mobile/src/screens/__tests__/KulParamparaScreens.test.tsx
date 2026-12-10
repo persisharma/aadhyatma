@@ -119,7 +119,7 @@ describe('KulParamparaScreen', () => {
       <KulParamparaScreen navigation={nav as never} route={{ key: 'k', name: 'KulParampara' } as never} />
     );
     expect(allText(tree)).toContain('जो एक पीढ़ी में खो जाता है');
-    act(() => byLabel(tree, 'Create kul parampara record').props.onPress());
+    act(() => byLabel(tree, 'कुल परम्परा अभिलेख बनाएँ').props.onPress());
     expect(nav.navigate).toHaveBeenCalledWith('KulParamparaEdit');
   });
 
@@ -137,7 +137,7 @@ describe('KulParamparaScreen', () => {
     expect(text).toContain('माँ दुर्गा');
     expect(text).toContain('भारद्वाज');
     expect(text).toContain('श्री ज्वाला जी');
-    act(() => byLabel(tree, 'Hand the record on').props.onPress());
+    act(() => byLabel(tree, 'अभिलेख आगे सौंपें').props.onPress());
     expect(nav.navigate).toHaveBeenCalledWith('KulParamparaExport');
   });
 });
@@ -148,7 +148,7 @@ test('custom Kuldevta keeps the entered name and uses decorative shared deity ar
   const tree = await render(<KulParamparaScreen navigation={nav as never} route={{ key: 'custom', name: 'KulParampara' } as never} />);
   expect(allText(tree)).toContain('Shri Jwala Dev');
   expect(tree.root.findByProps({ testID: 'storybook-deity' }).props.accessible).toBe(false);
-  act(() => byLabel(tree, 'Edit kul parampara').props.onPress());
+  act(() => byLabel(tree, 'कुल परम्परा सम्पादित करें').props.onPress());
   expect(nav.navigate).toHaveBeenCalledWith('KulParamparaEdit');
 });
 

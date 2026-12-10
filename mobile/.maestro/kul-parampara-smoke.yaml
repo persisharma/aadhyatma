@@ -39,7 +39,7 @@ appId: com.prashantsharma.vedansh
 # ── जन्म तिथि list: empty state + the Kundali door ──
 - tapOn: "Janma Tithi, none saved"
 - waitForAnimationToEnd
-- assertVisible: "Add birth details in Kundali"
+- assertVisible: { id: "janma-tithi-add" }
 - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
 - waitForAnimationToEnd
 
@@ -49,8 +49,8 @@ appId: com.prashantsharma.vedansh
     timeout: 10000
 - tapOn: "Kul Parampara, new"
 - waitForAnimationToEnd
-- assertVisible: "Create kul parampara record"
-- tapOn: "Create kul parampara record"
+- assertVisible: { id: "kul-parampara-create" }
+- tapOn: { id: "kul-parampara-create" }
 - waitForAnimationToEnd
 
 # ── Edit: registry deity + free-text gotra, then save ──
@@ -78,12 +78,12 @@ appId: com.prashantsharma.vedansh
 - waitForAnimationToEnd
 
 # ── Record view: the saved choice, the privacy line, the export door ──
-- assertVisible: "Edit kul parampara"
+- assertVisible: { id: "kul-parampara-edit" }
 - scrollUntilVisible:
     element:
-      text: "Hand the record on"
+      id: "kul-parampara-export-door"
     centerElement: true
-- tapOn: "Hand the record on"
+- tapOn: { id: "kul-parampara-export-door" }
 - waitForAnimationToEnd
 # The export summary names the share action; the OS sheet is not opened.
 - assertVisible: "Share kul parampara file"

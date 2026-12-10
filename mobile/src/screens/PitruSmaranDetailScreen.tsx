@@ -124,7 +124,7 @@ export default function PitruSmaranDetailScreen({ navigation, route }: Props) {
               <Pressable
                 onPress={() => navigation.navigate('PitruSmaranEdit', { entryId: entry.id })}
                 accessibilityRole="button"
-                accessibilityLabel="Edit smaran"
+                accessibilityLabel={contentByLang(lang, 'स्मरण सम्पादित करें', 'Edit smaran')}
                 hitSlop={12}
                 style={({ pressed }) => pressed && { opacity: 0.6 }}
               >
@@ -212,7 +212,8 @@ export default function PitruSmaranDetailScreen({ navigation, route }: Props) {
                 trackColor={{ false: colors.divider, true: colors.gold }}
                 thumbColor={colors.parchmentHighlight}
                 accessibilityRole="switch"
-                accessibilityLabel="Smaran reminder"
+                testID="smaran-reminder-switch"
+                accessibilityLabel={contentByLang(lang, 'स्मरण अनुस्मारक', 'Smaran reminder')}
                 accessibilityValue={{ text: entry.reminderEnabled === true ? 'On' : 'Off' }}
                 accessibilityHint="Notifies the day before and the day of this remembrance"
               />
@@ -228,7 +229,7 @@ export default function PitruSmaranDetailScreen({ navigation, route }: Props) {
                 })}
                 testID="pitru-smaran-vidhi-door"
                 accessibilityRole="button"
-                accessibilityLabel="Open Tila-Tarpana remembrance guide"
+                accessibilityLabel={contentByLang(lang, 'तिल-तर्पण स्मरण विधि खोलें', 'Open Tila-Tarpana remembrance guide')}
                 style={({ pressed }) => [
                   styles.row,
                   { backgroundColor: colors.goldTint, borderColor: colors.gold, borderRadius: radii.md },
@@ -281,7 +282,8 @@ export default function PitruSmaranDetailScreen({ navigation, route }: Props) {
             <Pressable
               onPress={() => setConfirmDelete(true)}
               accessibilityRole="button"
-              accessibilityLabel="Delete smaran entry"
+              testID="smaran-delete"
+              accessibilityLabel={contentByLang(lang, 'स्मरण प्रविष्टि हटाएँ', 'Delete smaran entry')}
               style={({ pressed }) => [styles.deleteLink, pressed && { opacity: 0.6 }]}
             >
               <Text style={{ fontFamily: bodyFont, fontSize: 13, color: colors.inkMuted, textDecorationLine: 'underline' }}>
@@ -309,7 +311,8 @@ export default function PitruSmaranDetailScreen({ navigation, route }: Props) {
             <Pressable
               onPress={deleteEntry}
               accessibilityRole="button"
-              accessibilityLabel="Confirm delete"
+              testID="smaran-delete-confirm"
+              accessibilityLabel={contentByLang(lang, 'हटाने की पुष्टि करें', 'Confirm delete')}
               style={({ pressed }) => [styles.confirmBtn, { backgroundColor: colors.saffron, borderRadius: radii.md }, pressed && { opacity: 0.85 }]}
             >
               <Text style={{ fontFamily: titleFont, fontSize: 14, color: colors.onPrimary }}>
@@ -319,7 +322,7 @@ export default function PitruSmaranDetailScreen({ navigation, route }: Props) {
             <Pressable
               onPress={() => setConfirmDelete(false)}
               accessibilityRole="button"
-              accessibilityLabel="Cancel delete"
+              accessibilityLabel={contentByLang(lang, 'हटाना रद्द करें', 'Cancel delete')}
               style={({ pressed }) => [styles.cancelBtn, pressed && { opacity: 0.6 }]}
             >
               <Text style={{ fontFamily: bodyFont, fontSize: 13, color: colors.inkMuted }}>

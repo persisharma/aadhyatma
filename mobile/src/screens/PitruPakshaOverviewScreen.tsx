@@ -319,7 +319,7 @@ export default function PitruPakshaOverviewScreen({ navigation }: Props) {
                 <Pressable
                   testID="pitru-paksha-family-strip"
                   accessibilityRole="button"
-                  accessibilityLabel="Open the first family shraddha day"
+                  accessibilityLabel={contentByLang(lang, 'परिवार का पहला श्राद्ध दिन खोलें', 'Open the first family shraddha day')}
                   onPress={() => {
                     setChosenKey(familyRows[0].key);
                     if (familyOffset.current !== null) {
@@ -351,7 +351,7 @@ export default function PitruPakshaOverviewScreen({ navigation }: Props) {
                 <Pressable
                   testID="pitru-paksha-smaran-door"
                   accessibilityRole="button"
-                  accessibilityLabel="Open Pitru Smaran list"
+                  accessibilityLabel={contentByLang(lang, 'पितृ स्मरण सूची खोलें', 'Open Pitru Smaran list')}
                   onPress={() => navigation.navigate('PitruSmaranList')}
                   style={({ pressed }) => [
                     styles.strip,
@@ -399,7 +399,7 @@ export default function PitruPakshaOverviewScreen({ navigation }: Props) {
                     >
                       <Pressable
                         accessibilityRole="button"
-                        accessibilityLabel={`Close day ${shortDate(row.date, 'en')}`}
+                        accessibilityLabel={contentByLang(lang, `${shortDate(row.date, 'hi')} का दिन बंद करें`, `Close day ${shortDate(row.date, 'en')}`)}
                         onPress={() => setChosenKey(null)}
                         style={styles.dayHead}
                       >
@@ -415,7 +415,7 @@ export default function PitruPakshaOverviewScreen({ navigation }: Props) {
                           key={member.id}
                           testID={`pitru-paksha-person-${member.id}`}
                           accessibilityRole="button"
-                          accessibilityLabel={`Open smaran ${member.nameEn}`}
+                          accessibilityLabel={contentByLang(lang, `${member.name} का स्मरण खोलें`, `Open smaran ${member.nameEn}`)}
                           onPress={() => navigation.navigate('PitruSmaranDetail', { entryId: member.id })}
                           style={({ pressed }) => [
                             styles.person,
@@ -446,7 +446,7 @@ export default function PitruPakshaOverviewScreen({ navigation }: Props) {
                           <Pressable
                             testID="pitru-paksha-day-shiksha"
                             accessibilityRole="button"
-                            accessibilityLabel="Open the lesson on how a tithi is matched"
+                            accessibilityLabel={contentByLang(lang, 'तिथि कैसे मिलाई जाती है, यह पाठ खोलें', 'Open the lesson on how a tithi is matched')}
                             onPress={() => navigation.navigate('PitruParichayReader', { lessonId: 'kis-din-kiska' })}
                             style={({ pressed }) => [
                               styles.dayAction,
@@ -488,7 +488,7 @@ export default function PitruPakshaOverviewScreen({ navigation }: Props) {
                       <Pressable
                         testID={`pitru-paksha-row-${row.key}`}
                         accessibilityRole="button"
-                        accessibilityLabel={`Open day ${shortDate(row.date, 'en')}`}
+                        accessibilityLabel={contentByLang(lang, `${shortDate(row.date, 'hi')} का दिन खोलें`, `Open day ${shortDate(row.date, 'en')}`)}
                         onPress={() => setChosenKey(row.key)}
                         style={({ pressed }) => (pressed ? { opacity: 0.7 } : undefined)}
                       >
@@ -516,7 +516,7 @@ export default function PitruPakshaOverviewScreen({ navigation }: Props) {
                 <Pressable
                   testID="pitru-paksha-shiksha-door"
                   accessibilityRole="button"
-                  accessibilityLabel="Open Pitru Paksha introduction"
+                  accessibilityLabel={contentByLang(lang, 'पितृ पक्ष परिचय खोलें', 'Open Pitru Paksha introduction')}
                   onPress={() => navigation.navigate('PitruPakshaShiksha')}
                   style={({ pressed }) => [
                     styles.actionBtn,
@@ -533,7 +533,7 @@ export default function PitruPakshaOverviewScreen({ navigation }: Props) {
                 <Pressable
                   testID="pitru-paksha-vidhi-door"
                   accessibilityRole="button"
-                  accessibilityLabel="Open Tila-Tarpana remembrance guide"
+                  accessibilityLabel={contentByLang(lang, 'तिल-तर्पण स्मरण विधि खोलें', 'Open Tila-Tarpana remembrance guide')}
                   onPress={() => navigation.navigate('VidhiDetail', {
                     vidhiId: shraddhaVidhi.id,
                     dateMs: vidhiOccurrence.getTime(),

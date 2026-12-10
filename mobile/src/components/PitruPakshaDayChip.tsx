@@ -57,7 +57,7 @@ export default function PitruPakshaDayChip({ date }: { date: Date }) {
           }))}
           testID="sarvapitri-vidhi-door"
           accessibilityRole="button"
-          accessibilityLabel="Open Tila-Tarpana remembrance guide"
+          accessibilityLabel={contentByLang(lang, 'तिल-तर्पण स्मरण विधि खोलें', 'Open Tila-Tarpana remembrance guide')}
           style={({ pressed }) => [
             styles.chip,
             { backgroundColor: colors.goldTint, borderColor: colors.gold, borderRadius: radii.pill },

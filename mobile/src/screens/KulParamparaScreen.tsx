@@ -125,7 +125,8 @@ export default function KulParamparaScreen({ navigation }: Props) {
               <Pressable
                 onPress={() => navigation.navigate('KulParamparaEdit')}
                 accessibilityRole="button"
-                accessibilityLabel="Edit kul parampara"
+                testID="kul-parampara-edit"
+                accessibilityLabel={contentByLang(lang, 'कुल परम्परा सम्पादित करें', 'Edit kul parampara')}
                 hitSlop={12}
                 style={({ pressed }) => pressed && { opacity: 0.6 }}
               >
@@ -160,7 +161,7 @@ export default function KulParamparaScreen({ navigation }: Props) {
                 onPress={() => navigation.navigate('KulParamparaEdit')}
                 testID="kul-parampara-create"
                 accessibilityRole="button"
-                accessibilityLabel="Create kul parampara record"
+                accessibilityLabel={contentByLang(lang, 'कुल परम्परा अभिलेख बनाएँ', 'Create kul parampara record')}
                 style={({ pressed }) => [
                   styles.primaryBtn,
                   { backgroundColor: colors.saffron, borderRadius: radii.md },
@@ -261,7 +262,7 @@ export default function KulParamparaScreen({ navigation }: Props) {
               onPress={() => navigation.navigate('KulParamparaExport')}
               testID="kul-parampara-export-door"
               accessibilityRole="button"
-              accessibilityLabel="Hand the record on"
+              accessibilityLabel={contentByLang(lang, 'अभिलेख आगे सौंपें', 'Hand the record on')}
               style={({ pressed }) => [
                 styles.exportBtn,
                 { borderColor: colors.gold, backgroundColor: colors.parchmentHighlight, borderRadius: radii.md },

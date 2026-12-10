@@ -114,7 +114,7 @@ describe('PitruPakshaShikshaScreen', () => {
     // The glossary is looked up, so it sits behind a door; open it so its rows
     // are part of the draft-absence sweep below.
     expect(byTestId(tree, 'pitru-shabd-shabd-tarpan')).toBeUndefined();
-    pressByLabel(tree, 'Glossary');
+    pressByLabel(tree, 'शब्दावली');
     const text = allText(tree);
 
     // Verified concept lesson (the intro card) + glossary are present.
@@ -163,7 +163,7 @@ describe('PitruPakshaShikshaScreen', () => {
     expect(tree.root.findAll((n) => typeof n.props.accessibilityLabel === 'string' && n.props.accessibilityLabel.startsWith('Expand lesson'))).toHaveLength(0);
     expect(allText(tree)).toContain(`${VERIFIED_PARICHAY.length} पाठ`);
 
-    pressByLabel(tree, 'Read the introduction');
+    pressByLabel(tree, 'परिचय पढ़ें');
     expect(nav.navigate).toHaveBeenCalledWith('PitruParichayReader');
   });
 
@@ -190,13 +190,13 @@ describe('PitruPakshaShikshaScreen', () => {
     pressByLabel(tree, 'Open katha rama-jalanjali');
     expect(nav.navigate).toHaveBeenCalledWith('PitruKatha', { kathaId: 'rama-jalanjali' });
 
-    pressByLabel(tree, 'Open Pitru Paksha overview');
+    pressByLabel(tree, 'पितृ पक्ष का विवरण खोलें');
     expect(nav.navigate).toHaveBeenCalledWith('PitruPakshaOverview');
 
-    pressByLabel(tree, 'Open Tila-Tarpana remembrance guide');
+    pressByLabel(tree, 'तिल-तर्पण स्मरण विधि खोलें');
     expect(nav.navigate).toHaveBeenCalledWith('VidhiDetail', { vidhiId: 'shraddha-tarpan-vidhi' });
 
-    pressByLabel(tree, 'Open Pitru Smaran list');
+    pressByLabel(tree, 'पितृ स्मरण सूची खोलें');
     expect(nav.navigate).toHaveBeenCalledWith('PitruSmaranList');
   });
 
