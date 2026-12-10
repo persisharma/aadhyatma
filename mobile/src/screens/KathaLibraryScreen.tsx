@@ -39,7 +39,7 @@ export default function KathaLibraryScreen({ navigation }: Props) {
     if (!q) return library;
     const words = q.split(/\s+/);
     return library.filter(k => {
-      const searchable = [k.titleHi, k.titleEn, k.titleGu, k.titleKn, kathaTitle(lang, k), kathaBrowseTerms(k.id)].join(' ').toLowerCase();
+      const searchable = [k.titleHi, k.titleEn, k.titleGu, k.titleKn, ...(k.titleAliases ?? []), kathaTitle(lang, k), kathaBrowseTerms(k.id)].join(' ').toLowerCase();
       return words.every(word => searchable.includes(word));
     });
   }, [lang, library, query]);

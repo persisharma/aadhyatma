@@ -864,11 +864,12 @@ function ResultsList({
         }
         if (item.kind === 'section') {
           const s = item.hit.entry;
+          const nativeTitle = lang === 'gu' ? s.displayGu : lang === 'kn' ? s.displayKn : undefined;
           return (
             <Pressable
               onPress={() => onSectionPress(item.hit)}
               accessibilityRole="button"
-              accessibilityLabel={`Open ${s.displayEn}`}
+              accessibilityLabel={nativeTitle ?? `Open ${s.displayEn}`}
               style={({ pressed }) => [
                 styles.resultRow,
                 {
@@ -885,7 +886,7 @@ function ResultsList({
                   style={[styles.resultPrimary, { color: colors.ink, fontFamily: typography.readerTitle.fontFamily }]}
                   numberOfLines={1}
                 >
-                  {contentByLang(lang, s.displayHi, s.displayEn)}
+                  {nativeTitle ?? contentByLang(lang, s.displayHi, s.displayEn)}
                 </Text>
                 <Text
                   style={[styles.resultSecondary, { color: colors.inkMuted, fontFamily: fontFamilies.inter }]}

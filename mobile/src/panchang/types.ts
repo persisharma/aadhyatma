@@ -321,6 +321,8 @@ export type KathaContentSection = {
 
 export type KathaContentEntry = {
   id: string;
+  /** Alternate titles used in Home Search and the Katha Library. */
+  titleAliases?: string[];
   titleGu?: string;
   titleKn?: string;
   titleHi: string;

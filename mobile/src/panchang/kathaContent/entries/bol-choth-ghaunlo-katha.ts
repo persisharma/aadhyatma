@@ -7,6 +7,7 @@ export default {
   id: 'bol-choth-ghaunlo-katha',
   titleHi: 'गुजरात की बोल चौथ · घउँलो बछड़ा', titleEn: 'Gujarati Bol Choth · Ghaunlo the Calf',
   titleGu: 'બોળ ચોથ · ઘઉંલો વાછડો', titleKn: 'ಗುಜರಾತಿನ ಬೋಳ್ ಚೋಥ್ · ಘಉಂಲೊ ಕರು',
+  titleAliases: ['Bol Choth', 'Bolchoth', 'બોળ ચોથ', 'બોળચોથ'],
   contentStatus: 'original-content-ready', languageAvailability: 'four-language',
   sourceUrls: [
     'https://archive.org/details/dli.ernet.519857/page/n117/mode/1up',
