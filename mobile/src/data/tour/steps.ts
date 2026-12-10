@@ -8,7 +8,7 @@
  * the user to tap them. Copy is bilingual since the user has not yet picked a
  * reading language at first launch (design.md §1, §47).
  *
- * Shape of the walkthrough: the five bottom tabs → Home’s settings gear → the Home routine card &
+ * Shape of the walkthrough: the five bottom tabs → Home’s settings menu → the Home routine card &
  * categories (Japa and Theerth split out with their inside views) → what's
  * inside each section (Bhakti, a Panchang vrat drill, Bhajan, and a More
  * reminder/alarm drill) → the More Language and Reading Size rows, which the
@@ -143,8 +143,8 @@ export const tourSteps: readonly TourStep[] = [
     pointer: 'down',
     titleHi: 'सेटिंग्स',
     titleEn: 'Settings',
-    bodyHi: 'प्रोफ़ाइल, दैनिक स्मरण, जप-अलार्म और भाषा — सब यहाँ।',
-    bodyEn: 'The gear at the top right of Home opens your profile, reminders, japam alarms, and language.',
+    bodyHi: 'होम पर ऊपर बाईं ओर के मेनू से प्रोफ़ाइल, दैनिक स्मरण, जप-अलार्म और भाषा खोलें।',
+    bodyEn: 'The menu at the top left of Home opens your profile, reminders, japam alarms, and language.',
   },
   {
     id: 'routine',

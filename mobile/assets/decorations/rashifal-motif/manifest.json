@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "provenance": "Codex-painted sun and rashi ring, preserved in PR #817.",
+  "master": {
+    "file": "sun-master.png",
+    "dimensions": [1024, 1024],
+    "sha256": "b82165c48111fc0863e2bbb3f75b693955a24267b309aeabdba12184c63043bb"
+  },
+  "asset": {
+    "file": "sun.webp",
+    "dimensions": [102, 102],
+    "bytes": 3314,
+    "sha256": "8433b3266b87d7aeb69b619fc7038cb2b38b49e61e4565b8eb06a6cca13b194e",
+    "exportCommand": "cwebp -resize 102 102 -q 80 -m 6 sun-master.png -o sun.webp"
+  }
+}
