@@ -1,0 +1,2949 @@
+{
+  "id": "lalita-sahasranama",
+  "titleHi": "ललिता सहस्रनाम",
+  "titleEn": "Lalita Sahasranama",
+  "deity": "parvati",
+  "source": {
+    "baseText": "Lalitāsahasranāma, central hymn in the Hayagrīva–Agastya dialogue of the Lalitopākhyāna of the Brahmāṇḍa Purāṇa. Fresh Sanskrit transcription collated from the 1925 Vasanta Press hymn, pp. 8–26, and the Sanskrit verses of the Sampurnanand Sanskrit University edition, with the historical Grantha and manuscript witnesses specified in the notes.",
+    "referenceUrls": [
+      "https://archive.org/details/in.ernet.dli.2015.496263/page/n12/mode/1up",
+      "https://archive.org/details/onri_shri-lalita-sahasra-nama-stotram-batuk-nath-khiste",
+      "https://archive.org/details/in.ernet.dli.2015.496264",
+      "https://eap.bl.uk/archive-file/EAP1023-8-4",
+      "https://digitalcollections.library.upenn.edu/items/0647d8cd-d36a-45e1-8e3f-77d6fd69d35e",
+      "https://www.ifpindia.org/manuscripts/pdf/RE0/RE04199.pdf#page=50",
+      "https://archive.org/details/1155bLalitaSahasranamaManuscriptsByIAMVISIONARYTUNES",
+      "https://archive.org/details/pli.kerala.rare.25882"
+    ],
+    "retrievedOn": "2026-12-10",
+    "notes": "The central hymn contains 1,000 names in 365 half-lines. The final position is the half-verse printed as 182½. The preliminary dialogue, ritual instructions and subsequent phalaśruti are separate. Hindi and English meanings are original. Romanization follows the Vedansh Sanskrit convention. Word spacing and terminal punctuation are normalized. Variant readings follow the independently attested whole half-lines. At 20ab the university, Penn and MS 115-5(b) support siñjāna (Vasanta śiñjāna). At 33ab the earlier Grantha print, Nepal and Vasanta support sainikā (university śūnyakā, also a printed Vasanta alternative). At 40cd both principal prints have mahāsaktiḥ with dental s. At 43cd Nepal and Vasanta have śātodarī (university śāntodarī). At 55cd, 79ab and 179cd Nepal and the university agree on yogeśvara, agni and jñānajñeya (Vasanta yogīśvara, abhi and jñātṛjñeya). At 66ab the university and MS 115-5(b) have bhuvanāvalī (Vasanta bhuvanāvaliḥ). Both principal prints give Oḍyāṇa at 83ab. At 92ab the university, Penn and MS 115-5(b) have madāghūrṇita (Vasanta madaghūrṇita). The complete 1905 Grantha half-line at 98ab reads Viśuddha and rakta. The university has Viśuddhi and rakta, while Vasanta has Viśuddha and ārakta. At 105ab Bandhinī follows the university verse and two independent name lists, Penn fol. 19r and Pondicherry RE04199g fol. 45r. The 1905 print and Vasanta have Bandinī, and the Nepal manuscript has a v-initial spelling. At 110cd the three-syllable name Amati is marked in Vasanta, explained at university p. 195 and separately written in Penn fol. 19v. At 111cd Vasanta, Nepal and MS 115-5(b) support varvarālakā (university barbarālakā, Dhanvantari bandhurālakā, also a Vasanta alternative). At 123ab Penn and Vasanta have vinodinī (university vimodinī). At 123cd Penn and the university have sacāmara (Vasanta sācāmara). At 127ab and 160cd both principal editions identify Avaradā and Akāntā. At 154ab the prints give anityatṛptā (Penn nityatṛptā). At 171cd use pada with Vasanta, Nepal and Penn (university phala). At 173cd Nepal, Penn and the university have parāmodā (Vasanta paramodā). At 176cd Nepal, Penn and Vasanta have śamātmikā. At 178ab both principal editions give āśobhanā."
+  },
+  "verses": [
+    {
+      "id": "lalita-sahasranama-1",
+      "number": 1,
+      "labelHi": "श्लोक · १",
+      "labelEn": "Verse · 1",
+      "lines": [
+        "श्रीमाता श्रीमहाराज्ञी श्रीमत्सिंहासनेश्वरी।",
+        "चिदग्निकुण्डसंभूता देवकार्यसमुद्यता॥"
+      ],
+      "linesEn": [
+        "śrīmātā śrīmahārājñī śrīmatsiṁhāsaneśvarī",
+        "chidagnikuṇḍasaṁbhūtā devakāryasamudyatā"
+      ],
+      "meaningHi": "देवी हमारी पूजनीय माता हैं। वे महारानी हैं और भव्य सिंहासन पर विराजती हैं। चेतना की अग्नि के कुंड से प्रकट होकर वे देवताओं का कार्य करने के लिए उठती हैं।",
+      "meaningEn": "The hymn first calls her Mother, then great Queen and sovereign of a splendid throne. She rises from the altar fire of consciousness, ready to undertake the gods’ work."
+    },
+    {
+      "id": "lalita-sahasranama-2",
+      "number": 2,
+      "labelHi": "श्लोक · २",
+      "labelEn": "Verse · 2",
+      "lines": [
+        "उद्यद्भानुसहस्राभा चतुर्बाहुसमन्विता।",
+        "रागस्वरूपपाशाढ्या क्रोधाकाराङ्कुशोज्ज्वला॥"
+      ],
+      "linesEn": [
+        "udyadbhānusahasrābhā chaturbāhusamanvitā",
+        "rāgasvarūpapāśhāḍhyā krodhākārāṅkuśhojjvalā"
+      ],
+      "meaningHi": "उनकी आभा ऐसी है मानो एक साथ हज़ार सूरज उग आए हों। उनकी चार भुजाएँ हैं। उनके हाथों का पाश राग का रूप है और चमकता अंकुश क्रोध का।",
+      "meaningEn": "She shines like a thousand rising suns and has four arms. Her noose gives form to attachment, and her gleaming elephant goad gives form to anger."
+    },
+    {
+      "id": "lalita-sahasranama-3",
+      "number": 3,
+      "labelHi": "श्लोक · ३",
+      "labelEn": "Verse · 3",
+      "lines": [
+        "मनोरूपेक्षुकोदण्डा पञ्चतन्मात्रसायका।",
+        "निजारुणप्रभापूरमज्जद्ब्रह्माण्डमण्डला॥"
+      ],
+      "linesEn": [
+        "manorūpekṣhukodaṇḍā pañchatanmātrasāyakā",
+        "nijāruṇaprabhāpūramajjadbrahmāṇḍamaṇḍalā"
+      ],
+      "meaningHi": "उनका गन्ने का धनुष मन का रूप है। शब्द, स्पर्श, रूप, रस और गंध के सूक्ष्म तत्त्व उनके पाँच बाण हैं। उनकी अपनी अरुण आभा का प्रवाह पूरे ब्रह्मांड को ढक लेता है।",
+      "meaningEn": "Her sugarcane bow represents the mind. Its five arrows are the subtle elements of sound, touch, visible form, taste and smell. The universe is immersed in the red light that streams from her."
+    },
+    {
+      "id": "lalita-sahasranama-4",
+      "number": 4,
+      "labelHi": "श्लोक · ४",
+      "labelEn": "Verse · 4",
+      "lines": [
+        "चम्पकाशोकपुन्नागसौगन्धिकलसत्कचा।",
+        "कुरुविन्दमणिश्रेणीकनत्कोटीरमण्डिता॥"
+      ],
+      "linesEn": [
+        "champakāśhokapunnāgasaugandhikalasatkachā",
+        "kuruvindamaṇiśreṇīkanatkoṭīramaṇḍitā"
+      ],
+      "meaningHi": "चम्पा, अशोक, पुन्नाग और सौगन्धिक के फूल उनके केशों की शोभा बढ़ाते हैं। उनके मुकुट में जड़े कुरुविन्द मणियों की पंक्ति चमकती है।",
+      "meaningEn": "Champaka, ashoka, punnāga and saugandhika flowers adorn her hair. A row of kuruvinda gems catches the light in her crown."
+    },
+    {
+      "id": "lalita-sahasranama-5",
+      "number": 5,
+      "labelHi": "श्लोक · ५",
+      "labelEn": "Verse · 5",
+      "lines": [
+        "अष्टमीचन्द्रविभ्राजदलिकस्थलशोभिता।",
+        "मुखचन्द्रकलङ्काभमृगनाभिविशेषका॥"
+      ],
+      "linesEn": [
+        "aṣṭamīchandravibhrājadalikasthalaśhobhitā",
+        "mukhachandrakalaṅkābhamṛiganābhiviśheṣhakā"
+      ],
+      "meaningHi": "उनका ललाट अष्टमी के चन्द्रमा की तरह दमकता है। चन्द्रमा पर जैसे एक गहरा चिह्न दिखाई देता है, वैसे ही उनके चन्द्रमुख पर कस्तूरी का तिलक शोभता है।",
+      "meaningEn": "Her forehead has the glow of the moon on the eighth lunar day. A dark mark of musk on her moonlike face recalls the marking on the moon itself."
+    },
+    {
+      "id": "lalita-sahasranama-6",
+      "number": 6,
+      "labelHi": "श्लोक · ६",
+      "labelEn": "Verse · 6",
+      "lines": [
+        "वदनस्मरमाङ्गल्यगृहतोरणचिल्लिका।",
+        "वक्त्रलक्ष्मीपरीवाहचलन्मीनाभलोचना॥"
+      ],
+      "linesEn": [
+        "vadanasmaramāṅgalyagṛihatoraṇachillikā",
+        "vaktralakṣmīparīvāhachalanmīnābhalochanā"
+      ],
+      "meaningHi": "कवि उनके मुख को कामदेव का मंगलमय गृह और उनकी भौंहों को उसके प्रवेश का तोरण मानते हैं। मुख की शोभा एक बहती धारा है, और उसमें उनके नेत्र चलती हुई मछलियों जैसे दिखते हैं।",
+      "meaningEn": "The verse imagines her face as the auspicious home of the god of love, with her brows forming the arch over its door. Her eyes are like fish moving through the flowing beauty of her face."
+    },
+    {
+      "id": "lalita-sahasranama-7",
+      "number": 7,
+      "labelHi": "श्लोक · ७",
+      "labelEn": "Verse · 7",
+      "lines": [
+        "नवचम्पकपुष्पाभनासादण्डविराजिता।",
+        "ताराकान्तितिरस्कारिनासाभरणभासुरा॥"
+      ],
+      "linesEn": [
+        "navachampakapuṣpābhanāsādaṇḍavirājitā",
+        "tārākāntitiraskārināsābharaṇabhāsurā"
+      ],
+      "meaningHi": "उनकी नासिका की सुंदर रेखा ताज़े चम्पा के फूल जैसी है। उसमें पहना हुआ आभूषण इतना चमकता है कि तारों की आभा भी उसके आगे फीकी लगती है।",
+      "meaningEn": "The line of her nose recalls a fresh champaka blossom. Her nose ornament gleams so brightly that it outshines the stars."
+    },
+    {
+      "id": "lalita-sahasranama-8",
+      "number": 8,
+      "labelHi": "श्लोक · ८",
+      "labelEn": "Verse · 8",
+      "lines": [
+        "कदम्बमञ्जरीक्लृप्तकर्णपूरमनोहरा।",
+        "ताटङ्कयुगलीभूततपनोडुपमण्डला॥"
+      ],
+      "linesEn": [
+        "kadambamañjarīklṛiptakarṇapūramanoharā",
+        "tāṭaṅkayugalībhūtatapanoḍupamaṇḍalā"
+      ],
+      "meaningHi": "कदम्ब की मंजरी उनके कानों का फूल बनकर शोभती है। उनके दोनों ताटंक झुमकों में कवि सूर्य और चन्द्रमा के मंडल देखते हैं।",
+      "meaningEn": "A spray of kadamba blossoms adorns her ear. The verse pictures the discs of the sun and moon as her pair of earrings."
+    },
+    {
+      "id": "lalita-sahasranama-9",
+      "number": 9,
+      "labelHi": "श्लोक · ९",
+      "labelEn": "Verse · 9",
+      "lines": [
+        "पद्मरागशिलादर्शपरिभाविकपोलभूः।",
+        "नवविद्रुमबिम्बश्रीन्यक्कारिरदनच्छदा॥"
+      ],
+      "linesEn": [
+        "padmarāgaśhilādarśhaparibhāvikapolabhūḥ",
+        "navavidrumabimbaśrīnyakkāriradanachchhadā"
+      ],
+      "meaningHi": "देवी के कपोलों के सामने पद्मराग मणि का चमकता दर्पण भी फीका लगता है। उनके होंठों की लाली नए मूंगे और पके बिम्बफल से बढ़कर है।",
+      "meaningEn": "Her cheeks outshine a mirror fashioned from a ruby. The red of her lips puts fresh coral and the ripe bimba fruit in the shade."
+    },
+    {
+      "id": "lalita-sahasranama-10",
+      "number": 10,
+      "labelHi": "श्लोक · १०",
+      "labelEn": "Verse · 10",
+      "lines": [
+        "शुद्धविद्याङ्कुराकारद्विजपङ्क्तिद्वयोज्ज्वला।",
+        "कर्पूरवीटिकामोदसमाकर्षिदिगन्तरा॥"
+      ],
+      "linesEn": [
+        "śhuddhavidyāṅkurākāradvijapaṅktidvayojjvalā",
+        "karpūravīṭikāmodasamākarṣhidigantarā"
+      ],
+      "meaningHi": "दाँतों की दो उजली पंक्तियाँ शुद्ध विद्या के अंकुरों जैसी लगती हैं। उनके कर्पूर मिले पान की सुगन्ध दिशाओं में फैलकर सबको अपनी ओर खींचती है।",
+      "meaningEn": "The two bright rows of her teeth resemble shoots of pure knowledge. The scent of the camphor in her betel reaches out in every direction."
+    },
+    {
+      "id": "lalita-sahasranama-11",
+      "number": 11,
+      "labelHi": "श्लोक · ११",
+      "labelEn": "Verse · 11",
+      "lines": [
+        "निजसल्लापमाधुर्यविनिर्भर्त्सितकच्छपी।",
+        "मन्दस्मितप्रभापूरमज्जत्कामेशमानसा॥"
+      ],
+      "linesEn": [
+        "nijasallāpamādhuryavinirbhartsitakachchhapī",
+        "mandasmitaprabhāpūramajjatkāmeśhamānasā"
+      ],
+      "meaningHi": "उनकी बातचीत में ऐसी मिठास है कि सरस्वती की वीणा कच्छपी का स्वर भी उसके आगे फीका पड़ता है। उनकी हल्की मुस्कान के प्रकाश में कामेश का मन डूब जाता है।",
+      "meaningEn": "Even Sarasvatī’s vīṇā, Kacchapī, falls short of the sweetness of her speech. Kāmeśa’s mind is immersed in the light of her gentle smile."
+    },
+    {
+      "id": "lalita-sahasranama-12",
+      "number": 12,
+      "labelHi": "श्लोक · १२",
+      "labelEn": "Verse · 12",
+      "lines": [
+        "अनाकलितसादृश्यचिबुकश्रीविराजिता।",
+        "कामेशबद्धमाङ्गल्यसूत्रशोभितकन्धरा॥"
+      ],
+      "linesEn": [
+        "anākalitasādṛiśyachibukaśrīvirājitā",
+        "kāmeśhabaddhamāṅgalyasūtraśhobhitakandharā"
+      ],
+      "meaningHi": "उनकी ठोड़ी की शोभा के लिए कोई उपमा नहीं मिलती। उनके कंठ में वह मंगलसूत्र शोभता है जिसे कामेश ने बाँधा था।",
+      "meaningEn": "No likeness quite captures the beauty of her chin. At her neck shines the marriage thread that Kāmeśa tied."
+    },
+    {
+      "id": "lalita-sahasranama-13",
+      "number": 13,
+      "labelHi": "श्लोक · १३",
+      "labelEn": "Verse · 13",
+      "lines": [
+        "कनकाङ्गदकेयूरकमनीयभुजान्विता।",
+        "रत्नग्रैवेयचिन्ताकलोलमुक्ताफलान्विता॥"
+      ],
+      "linesEn": [
+        "kanakāṅgadakeyūrakamanīyabhujānvitā",
+        "ratnagraiveyachintākalolamuktāphalānvitā"
+      ],
+      "meaningHi": "सोने के अंगद और केयूर उनकी भुजाओं की शोभा बढ़ाते हैं। गले के रत्नहार के नीचे उनके आभूषण से मोती झूल रहा है।",
+      "meaningEn": "Gold armlets and bracelets adorn her arms. At her throat a pearl swings from the pendant among her jewelled necklaces."
+    },
+    {
+      "id": "lalita-sahasranama-14",
+      "number": 14,
+      "labelHi": "श्लोक · १४",
+      "labelEn": "Verse · 14",
+      "lines": [
+        "कामेश्वरप्रेमरत्नमणिप्रतिपणस्तनी।",
+        "नाभ्यालवालरोमालिलताफलकुचद्वयी॥"
+      ],
+      "linesEn": [
+        "kāmeśvarapremaratnamaṇipratipaṇastanī",
+        "nābhyālavālaromālilatāphalakuchadvayī"
+      ],
+      "meaningHi": "कवि उनके वक्ष को कामेश्वर के अनमोल प्रेम के बदले रखे दो रत्नों की तरह देखते हैं। फिर नाभि को एक क्यारी, उससे उठती रोमावली को लता और वक्ष को उस लता के दो फलों की उपमा देते हैं।",
+      "meaningEn": "The verse imagines her breasts as a pledge offered for the jewel of Kāmeśvara’s love. In a second image, a fine vine rises from the hollow of her navel and bears its two fruits."
+    },
+    {
+      "id": "lalita-sahasranama-15",
+      "number": 15,
+      "labelHi": "श्लोक · १५",
+      "labelEn": "Verse · 15",
+      "lines": [
+        "लक्ष्यरोमलताधारतासमुन्नेयमध्यमा।",
+        "स्तनभारदलन्मध्यपट्टबन्धवलित्रया॥"
+      ],
+      "linesEn": [
+        "lakṣyaromalatādhāratāsamunneyamadhyamā",
+        "stanabhāradalanmadhyapaṭṭabandhavalitrayā"
+      ],
+      "meaningHi": "उनकी कमर इतनी पतली है कि उसका पता रोमावली के सूक्ष्म आधार से चलता है। कवि कमर की तीन रेखाओं को ऐसे बन्ध मानते हैं जो वक्ष का भार सँभाल रहे हैं।",
+      "meaningEn": "The fine line of hair is the only visible sign of her slender waist. The three folds there look like bands supporting the weight of her breasts."
+    },
+    {
+      "id": "lalita-sahasranama-16",
+      "number": 16,
+      "labelHi": "श्लोक · १६",
+      "labelEn": "Verse · 16",
+      "lines": [
+        "अरुणारुणकौसुम्भवस्त्रभास्वत्कटीतटी।",
+        "रत्नकिङ्किणिकारम्यरशनादामभूषिता॥"
+      ],
+      "linesEn": [
+        "aruṇāruṇakausumbhavastrabhāsvatkaṭītaṭī",
+        "ratnakiṅkiṇikāramyaraśhanādāmabhūṣhitā"
+      ],
+      "meaningHi": "उनकी कमर पर कुसुम्भ से रँगा लाल वस्त्र दमकता है। रत्नजटित करधनी में लगी छोटी घंटियाँ उसे और भी सुन्दर बनाती हैं।",
+      "meaningEn": "Her hips glow through a garment dyed red with safflower. Her jewelled girdle is hung with tiny bells."
+    },
+    {
+      "id": "lalita-sahasranama-17",
+      "number": 17,
+      "labelHi": "श्लोक · १७",
+      "labelEn": "Verse · 17",
+      "lines": [
+        "कामेशज्ञातसौभाग्यमार्दवोरुद्वयान्विता।",
+        "माणिक्यमुकुटाकारजानुद्वयविराजिता॥"
+      ],
+      "linesEn": [
+        "kāmeśhajñātasaubhāgyamārdavorudvayānvitā",
+        "māṇikyamukuṭākārajānudvayavirājitā"
+      ],
+      "meaningHi": "उनकी जाँघों की कोमलता का सौभाग्य कामेश ही जानते हैं। उनके दोनों घुटने माणिक्य से गढ़े मुकुटों जैसे दमकते हैं।",
+      "meaningEn": "Kāmeśa alone knows the tender beauty of her thighs. Her knees gleam like crowns fashioned from rubies."
+    },
+    {
+      "id": "lalita-sahasranama-18",
+      "number": 18,
+      "labelHi": "श्लोक · १८",
+      "labelEn": "Verse · 18",
+      "lines": [
+        "इन्द्रगोपपरिक्षिप्तस्मरतूणाभजङ्घिका।",
+        "गूढगुल्फा कूर्मपृष्ठजयिष्णुप्रपदान्विता॥"
+      ],
+      "linesEn": [
+        "indragopaparikṣhiptasmaratūṇābhajaṅghikā",
+        "gūḍhagulphā kūrmapṛiṣṭhajayiṣṇuprapadānvitā"
+      ],
+      "meaningHi": "उनकी पिंडलियाँ कामदेव के तरकशों की याद दिलाती हैं, जिन पर लाल इन्द्रगोप कीट सजे हों। उनकी एड़ियों की गाँठें ढकी हैं और उनके पैरों का ऊपरी उभार कछुए की पीठ की वक्रता को भी मात देता है।",
+      "meaningEn": "Her calves resemble the love-god’s quivers set with scarlet indragopa beetles. Her ankles are concealed, and the arch of each foot surpasses the curve of a tortoise’s shell."
+    },
+    {
+      "id": "lalita-sahasranama-19",
+      "number": 19,
+      "labelHi": "श्लोक · १९",
+      "labelEn": "Verse · 19",
+      "lines": [
+        "नखदीधितिसंछन्ननमज्जनतमोगुणा।",
+        "पदद्वयप्रभाजालपराकृतसरोरुहा॥"
+      ],
+      "linesEn": [
+        "nakhadīdhitisaṁchhannanamajjanatamoguṇā",
+        "padadvayaprabhājālaparākṛitasaroruhā"
+      ],
+      "meaningHi": "जो उनके सामने झुकते हैं, उनके भीतर का अँधेरा देवी के चरण-नखों की किरणों में ढक जाता है। उनके दोनों पैरों की कान्ति कमलों की शोभा से भी बढ़कर है।",
+      "meaningEn": "The rays from her toenails overcome the darkness in those who bow. Even lotuses lose their distinction beside the light of her two feet."
+    },
+    {
+      "id": "lalita-sahasranama-20",
+      "number": 20,
+      "labelHi": "श्लोक · २०",
+      "labelEn": "Verse · 20",
+      "lines": [
+        "सिञ्जानमणिमञ्जीरमण्डितश्रीपदाम्बुजा।",
+        "मरालीमन्दगमना महालावण्यशेवधिः॥"
+      ],
+      "linesEn": [
+        "siñjānamaṇimañjīramaṇḍitaśrīpadāmbujā",
+        "marālīmandagamanā mahālāvaṇyaśhevadhiḥ"
+      ],
+      "meaningHi": "उनके कमल-चरणों में रत्नजटित नूपुर बजते हैं। उनकी चाल हंसिनी की तरह मन्द है। उनमें अपार लावण्य का भंडार है।",
+      "meaningEn": "Jewelled anklets chime at her lotus feet. She walks with the unhurried grace of a swan. In her lies a treasury of beauty."
+    },
+    {
+      "id": "lalita-sahasranama-21",
+      "number": 21,
+      "labelHi": "श्लोक · २१",
+      "labelEn": "Verse · 21",
+      "lines": [
+        "सर्वारुणाऽनवद्याङ्गी सर्वाभरणभूषिता।",
+        "शिवकामेश्वराङ्कस्था शिवा स्वाधीनवल्लभा॥"
+      ],
+      "linesEn": [
+        "sarvāruṇā'navadyāṅgī sarvābharaṇabhūṣhitā",
+        "śhivakāmeśvarāṅkasthā śhivā svādhīnavallabhā"
+      ],
+      "meaningHi": "वे पूरी तरह अरुण आभा से युक्त हैं। उनके अंग निर्दोष हैं और वे सभी आभूषणों से सजी हैं। शिव कामेश्वर की गोद में बैठी शिवा अपने प्रिय का हृदय अपने वश में रखती हैं।",
+      "meaningEn": "Rosy in every limb, flawless and fully adorned, she sits in the lap of Śiva as Kāmeśvara. As Śivā she holds her beloved’s heart in her keeping."
+    },
+    {
+      "id": "lalita-sahasranama-22",
+      "number": 22,
+      "labelHi": "श्लोक · २२",
+      "labelEn": "Verse · 22",
+      "lines": [
+        "सुमेरुमध्यशृङ्गस्था श्रीमन्नगरनायिका।",
+        "चिन्तामणिगृहान्तस्था पञ्चब्रह्मासनस्थिता॥"
+      ],
+      "linesEn": [
+        "sumerumadhyaśhṛiṅgasthā śrīmannagaranāyikā",
+        "chintāmaṇigṛihāntasthā pañchabrahmāsanasthitā"
+      ],
+      "meaningHi": "सुमेरु के बीच के शिखर पर वे अपने दिव्य नगर की अधीश्वरी हैं। चिन्तामणि से बने महल में पाँच ब्रह्म उनका आसन हैं।",
+      "meaningEn": "On the central summit of Mount Sumeru she rules the splendid city. Within the palace of wish-fulfilling jewels, the five forms of Brahman are her seat."
+    },
+    {
+      "id": "lalita-sahasranama-23",
+      "number": 23,
+      "labelHi": "श्लोक · २३",
+      "labelEn": "Verse · 23",
+      "lines": [
+        "महापद्माटवीसंस्था कदम्बवनवासिनी।",
+        "सुधासागरमध्यस्था कामाक्षी कामदायिनी॥"
+      ],
+      "linesEn": [
+        "mahāpadmāṭavīsaṁsthā kadambavanavāsinī",
+        "sudhāsāgaramadhyasthā kāmākṣhī kāmadāyinī"
+      ],
+      "meaningHi": "उनका निवास विशाल कमल-वन में, कदम्बों के उपवन में और अमृत-सागर के मध्य बताया गया है। वे कामाक्षी हैं, जो अभिलाषा पूर्ण करती हैं।",
+      "meaningEn": "The hymn places her in a great lotus forest, in a grove of kadamba trees and at the centre of the ocean of nectar. She is Kāmākṣī, the giver of what is desired."
+    },
+    {
+      "id": "lalita-sahasranama-24",
+      "number": 24,
+      "labelHi": "श्लोक · २४",
+      "labelEn": "Verse · 24",
+      "lines": [
+        "देवर्षिगणसंघातस्तूयमानात्मवैभवा।",
+        "भण्डासुरवधोद्युक्तशक्तिसेनासमन्विता॥"
+      ],
+      "linesEn": [
+        "devarṣhigaṇasaṁghātastūyamānātmavaibhavā",
+        "bhaṇḍāsuravadhodyuktaśhaktisenāsamanvitā"
+      ],
+      "meaningHi": "देवता और ऋषि मिलकर उनके प्रताप का गान करते हैं। भण्डासुर का अन्त करने के लिए उनकी शक्ति-सेना तत्पर है।",
+      "meaningEn": "Gods and sages gather to praise her majesty. Her host of śaktis stands ready for the encounter with Bhaṇḍāsura."
+    },
+    {
+      "id": "lalita-sahasranama-25",
+      "number": 25,
+      "labelHi": "श्लोक · २५",
+      "labelEn": "Verse · 25",
+      "lines": [
+        "सम्पत्करीसमारूढसिन्धुरव्रजसेविता।",
+        "अश्वारूढाधिष्ठिताश्वकोटिकोटिभिरावृता॥"
+      ],
+      "linesEn": [
+        "sampatkarīsamārūḍhasindhuravrajasevitā",
+        "aśvārūḍhādhiṣṭhitāśvakoṭikoṭibhirāvṛitā"
+      ],
+      "meaningHi": "सम्पत्करी के नेतृत्व में हाथियों का दल उनकी सेवा में है। अश्वारूढ़ा के अधीन असंख्य घोड़े उन्हें घेरे हुए हैं।",
+      "meaningEn": "An elephant corps under Sampatkarī attends her. Around her rides the countless cavalry commanded by Aśvārūḍhā."
+    },
+    {
+      "id": "lalita-sahasranama-26",
+      "number": 26,
+      "labelHi": "श्लोक · २६",
+      "labelEn": "Verse · 26",
+      "lines": [
+        "चक्रराजरथारूढसर्वायुधपरिष्कृता।",
+        "गेयचक्ररथारूढमन्त्रिणीपरिसेविता॥"
+      ],
+      "linesEn": [
+        "chakrarājarathārūḍhasarvāyudhapariṣkṛitā",
+        "geyachakrarathārūḍhamantriṇīparisevitā"
+      ],
+      "meaningHi": "देवी सभी आयुधों से सुसज्जित चक्रराज रथ पर हैं। उनकी मन्त्री मन्त्रिणी गेयरथ, अर्थात् गेयचक्र, पर सवार होकर उनकी सेवा करती हैं।",
+      "meaningEn": "She rides the Cakrarāja chariot, equipped with all its weapons. Her minister Mantriṇī attends her from the chariot called Geyacakra."
+    },
+    {
+      "id": "lalita-sahasranama-27",
+      "number": 27,
+      "labelHi": "श्लोक · २७",
+      "labelEn": "Verse · 27",
+      "lines": [
+        "किरिचक्ररथारूढदण्डनाथापुरस्कृता।",
+        "ज्वालामालिनिकाक्षिप्तवह्निप्राकारमध्यगा॥"
+      ],
+      "linesEn": [
+        "kirichakrarathārūḍhadaṇḍanāthāpuraskṛitā",
+        "jvālāmālinikākṣhiptavahniprākāramadhyagā"
+      ],
+      "meaningHi": "किरिचक्र रथ पर दण्डनाथा उनके आगे चलती हैं। देवी उस अग्नि-परकोटे के भीतर विराजती हैं जिसे ज्वालामालिनी ने उनके चारों ओर बनाया है।",
+      "meaningEn": "Daṇḍanāthā goes before her in the Kiricakra chariot. The goddess is within the wall of fire that Jvālāmālinī has drawn around her."
+    },
+    {
+      "id": "lalita-sahasranama-28",
+      "number": 28,
+      "labelHi": "श्लोक · २८",
+      "labelEn": "Verse · 28",
+      "lines": [
+        "भण्डसैन्यवधोद्युक्तशक्तिविक्रमहर्षिता।",
+        "नित्यापराक्रमाटोपनिरीक्षणसमुत्सुका॥"
+      ],
+      "linesEn": [
+        "bhaṇḍasainyavadhodyuktaśhaktivikramaharṣhitā",
+        "nityāparākramāṭopanirīkṣhaṇasamutsukā"
+      ],
+      "meaningHi": "भण्ड की सेना का सामना करने वाली शक्तियों के पराक्रम में देवी की महिमा प्रकट होती है। वे नित्या देवियों का प्रबल शौर्य देखने को उत्सुक हैं।",
+      "meaningEn": "The prowess of the śaktis who face Bhaṇḍa’s army brings her honour. She is eager to witness the bold deeds of the Nityā goddesses."
+    },
+    {
+      "id": "lalita-sahasranama-29",
+      "number": 29,
+      "labelHi": "श्लोक · २९",
+      "labelEn": "Verse · 29",
+      "lines": [
+        "भण्डपुत्रवधोद्युक्तबालाविक्रमनन्दिता।",
+        "मन्त्रिण्यम्बाविरचितविषङ्गवधतोषिता॥"
+      ],
+      "linesEn": [
+        "bhaṇḍaputravadhodyuktabālāvikramananditā",
+        "mantriṇyambāvirachitaviṣhaṅgavadhatoṣhitā"
+      ],
+      "meaningHi": "भण्ड के पुत्रों से लड़ने उठी बाला का पराक्रम उन्हें आनन्द देता है। मन्त्रिणी अम्बा द्वारा विषङ्ग का वध देखकर वे प्रसन्न होती हैं।",
+      "meaningEn": "She rejoices in Bālā’s courage when the young goddess takes on Bhaṇḍa’s sons. She is pleased at Mantriṇī Ambā’s defeat of Viṣaṅga."
+    },
+    {
+      "id": "lalita-sahasranama-30",
+      "number": 30,
+      "labelHi": "श्लोक · ३०",
+      "labelEn": "Verse · 30",
+      "lines": [
+        "विशुक्रप्राणहरणवाराहीवीर्यनन्दिता।",
+        "कामेश्वरमुखालोककल्पितश्रीगणेश्वरा॥"
+      ],
+      "linesEn": [
+        "viśhukraprāṇaharaṇavārāhīvīryananditā",
+        "kāmeśvaramukhālokakalpitaśrīgaṇeśvarā"
+      ],
+      "meaningHi": "विशुक्र का अन्त करने वाली वाराही की वीरता से वे आनन्दित हैं। कामेश्वर के मुख पर उनकी दृष्टि पड़ने से श्री गणेश प्रकट होते हैं।",
+      "meaningEn": "Vārāhī’s valour in overcoming Viśukra delights her. Śrī Gaṇeśa comes forth through her glance at Kāmeśvara’s face."
+    },
+    {
+      "id": "lalita-sahasranama-31",
+      "number": 31,
+      "labelHi": "श्लोक · ३१",
+      "labelEn": "Verse · 31",
+      "lines": [
+        "महागणेशनिर्भिन्नविघ्नयन्त्रप्रहर्षिता।",
+        "भण्डासुरेन्द्रनिर्मुक्तशस्त्रप्रत्यस्त्रवर्षिणी॥"
+      ],
+      "linesEn": [
+        "mahāgaṇeśhanirbhinnavighnayantrapraharṣhitā",
+        "bhaṇḍāsurendranirmuktaśhastrapratyastravarṣhiṇī"
+      ],
+      "meaningHi": "महागणेश ने विघ्न पैदा करने वाला यन्त्र तोड़ दिया, जिससे देवी प्रसन्न हुईं। भण्डासुर की ओर से छोड़े गए अस्त्रों के उत्तर में वे प्रत्यस्त्रों की वर्षा करती हैं।",
+      "meaningEn": "She rejoices when Mahāgaṇeśa breaks the device that creates obstacles. She answers the weapons sent by Bhaṇḍāsura with a shower of her own."
+    },
+    {
+      "id": "lalita-sahasranama-32",
+      "number": 32,
+      "labelHi": "श्लोक · ३२",
+      "labelEn": "Verse · 32",
+      "lines": [
+        "कराङ्गुलिनखोत्पन्ननारायणदशाकृतिः।",
+        "महापाशुपतास्त्राग्निनिर्दग्धासुरसैनिका॥"
+      ],
+      "linesEn": [
+        "karāṅgulinakhotpannanārāyaṇadaśhākṛitiḥ",
+        "mahāpāśhupatāstrāgninirdagdhāsurasainikā"
+      ],
+      "meaningHi": "उनकी उँगलियों के नखों से नारायण के दस रूप प्रकट होते हैं। महापाशुपत अस्त्र की अग्नि में असुरों की सेना भस्म होती है।",
+      "meaningEn": "The ten forms of Nārāyaṇa spring from her fingernails. In the fire of the great Pāśupata weapon the demon host is consumed."
+    },
+    {
+      "id": "lalita-sahasranama-33",
+      "number": 33,
+      "labelHi": "श्लोक · ३३",
+      "labelEn": "Verse · 33",
+      "lines": [
+        "कामेश्वरास्त्रनिर्दग्धसभण्डासुरसैनिका।",
+        "ब्रह्मोपेन्द्रमहेन्द्रादिदेवसंस्तुतवैभवा॥"
+      ],
+      "linesEn": [
+        "kāmeśvarāstranirdagdhasabhaṇḍāsurasainikā",
+        "brahmopendramahendrādidevasaṁstutavaibhavā"
+      ],
+      "meaningHi": "कामेश्वर के अस्त्र से उन्होंने भण्डासुर को उसकी सेना सहित भस्म किया। ब्रह्मा, विष्णु, इन्द्र और दूसरे देवता उनके इस प्रताप की स्तुति करते हैं।",
+      "meaningEn": "With Kāmeśvara’s weapon she burns Bhaṇḍāsura together with his army. Brahmā, Viṣṇu, Indra and the other gods praise her might."
+    },
+    {
+      "id": "lalita-sahasranama-34",
+      "number": 34,
+      "labelHi": "श्लोक · ३४",
+      "labelEn": "Verse · 34",
+      "lines": [
+        "हरनेत्राग्निसंदग्धकामसंजीवनौषधिः।",
+        "श्रीमद्वाग्भवकूटैकस्वरूपमुखपङ्कजा॥"
+      ],
+      "linesEn": [
+        "haranetrāgnisaṁdagdhakāmasaṁjīvanauṣhadhiḥ",
+        "śrīmadvāgbhavakūṭaikasvarūpamukhapaṅkajā"
+      ],
+      "meaningHi": "शिव के नेत्र की अग्नि में भस्म हुए कामदेव के लिए वे जीवन लौटाने वाली औषधि हैं। उनका कमल-मुख मन्त्र के पहले खण्ड, वाग्भवकूट, का साकार रूप है।",
+      "meaningEn": "She is the life-restoring herb for Kāma, burned in the fire of Śiva’s eye. Her lotus face embodies Vāgbhava, the opening section of the mantra."
+    },
+    {
+      "id": "lalita-sahasranama-35",
+      "number": 35,
+      "labelHi": "श्लोक · ३५",
+      "labelEn": "Verse · 35",
+      "lines": [
+        "कण्ठाधःकटिपर्यन्तमध्यकूटस्वरूपिणी।",
+        "शक्तिकूटैकतापन्नकट्यधोभागधारिणी॥"
+      ],
+      "linesEn": [
+        "kaṇṭhādhaḥkaṭiparyantamadhyakūṭasvarūpiṇī",
+        "śhaktikūṭaikatāpannakaṭyadhobhāgadhāriṇī"
+      ],
+      "meaningHi": "कंठ के नीचे से कमर तक उनका शरीर मन्त्र के मध्य खण्ड का रूप है। कमर से नीचे का भाग उसके तीसरे खण्ड शक्तिकूट के साथ एक है।",
+      "meaningEn": "From throat to waist her body embodies the middle section of the mantra. Below the waist it is one with the third section, the Śaktikūṭa."
+    },
+    {
+      "id": "lalita-sahasranama-36",
+      "number": 36,
+      "labelHi": "श्लोक · ३६",
+      "labelEn": "Verse · 36",
+      "lines": [
+        "मूलमन्त्रात्मिका मूलकूटत्रयकलेवरा।",
+        "कुलामृतैकरसिका कुलसंकेतपालिनी॥"
+      ],
+      "linesEn": [
+        "mūlamantrātmikā mūlakūṭatrayakalevarā",
+        "kulāmṛitaikarasikā kulasaṁketapālinī"
+      ],
+      "meaningHi": "वे मूलमन्त्र की आत्मा हैं और उसके तीन खण्ड उनका शरीर हैं। वे कुल-परम्परा के अमृत का विशेष रस लेती हैं और उसके गुप्त संकेतों की रक्षा करती हैं।",
+      "meaningEn": "She is the essence of the root mantra, whose three sections form her body. She delights in the nectar of the Kula tradition and guards its secret signs."
+    },
+    {
+      "id": "lalita-sahasranama-37",
+      "number": 37,
+      "labelHi": "श्लोक · ३७",
+      "labelEn": "Verse · 37",
+      "lines": [
+        "कुलाङ्गना कुलान्तस्था कौलिनी कुलयोगिनी।",
+        "अकुला समयान्तस्था समयाचारतत्परा॥"
+      ],
+      "linesEn": [
+        "kulāṅganā kulāntasthā kaulinī kulayoginī",
+        "akulā samayāntasthā samayāchāratatparā"
+      ],
+      "meaningHi": "वे कुल की देवी और उसके भीतर रहने वाली कुलयोगिनी हैं। वे कुल की सीमा से भी परे हैं। वे समय-परम्परा के अन्तर में हैं और उसकी साधना में तत्पर हैं।",
+      "meaningEn": "She belongs to the Kula, dwells within it and is its yoginī. She also transcends the Kula. She is present in the Samaya tradition and devoted to its observance."
+    },
+    {
+      "id": "lalita-sahasranama-38",
+      "number": 38,
+      "labelHi": "श्लोक · ३८",
+      "labelEn": "Verse · 38",
+      "lines": [
+        "मूलाधारैकनिलया ब्रह्मग्रन्थिविभेदिनी।",
+        "मणिपूरान्तरुदिता विष्णुग्रन्थिविभेदिनी॥"
+      ],
+      "linesEn": [
+        "mūlādhāraikanilayā brahmagranthivibhedinī",
+        "maṇipūrāntaruditā viṣṇugranthivibhedinī"
+      ],
+      "meaningHi": "मूलाधार उनका निवास है। वहाँ से उठती हुई वे ब्रह्मग्रन्थि को भेदती हैं। मणिपूर में प्रकट होकर वे विष्णुग्रन्थि को भेदती हैं।",
+      "meaningEn": "Her dwelling is Mūlādhāra. Rising, she passes through the knot called Brahmā’s. She appears within Maṇipūra and pierces the knot called Viṣṇu’s."
+    },
+    {
+      "id": "lalita-sahasranama-39",
+      "number": 39,
+      "labelHi": "श्लोक · ३९",
+      "labelEn": "Verse · 39",
+      "lines": [
+        "आज्ञाचक्रान्तरालस्था रुद्रग्रन्थिविभेदिनी।",
+        "सहस्राराम्बुजारूढा सुधासाराभिवर्षिणी॥"
+      ],
+      "linesEn": [
+        "ājñāchakrāntarālasthā rudragranthivibhedinī",
+        "sahasrārāmbujārūḍhā sudhāsārābhivarṣhiṇī"
+      ],
+      "meaningHi": "आज्ञाचक्र में पहुँचकर वे रुद्रग्रन्थि को भेदती हैं। सहस्रार के कमल पर आरोहण करके वे अमृत की धारा बरसाती हैं।",
+      "meaningEn": "She reaches the Ājñā centre and pierces Rudra’s knot. Ascending to the thousand-petalled lotus, she pours down a stream of nectar."
+    },
+    {
+      "id": "lalita-sahasranama-40",
+      "number": 40,
+      "labelHi": "श्लोक · ४०",
+      "labelEn": "Verse · 40",
+      "lines": [
+        "तटिल्लतासमरुचिः षट्चक्रोपरि संस्थिता।",
+        "महासक्तिः कुण्डलिनी बिसतन्तुतनीयसी॥"
+      ],
+      "linesEn": [
+        "taṭillatāsamaruchiḥ ṣhaṭchakropari saṁsthitā",
+        "mahāsaktiḥ kuṇḍalinī bisatantutanīyasī"
+      ],
+      "meaningHi": "वे बिजली की लता जैसी चमकती हैं और छह चक्रों से ऊपर स्थित हैं। शिव और शक्ति के मिलन में वे आनन्द पाती हैं। कुण्डलिनी रूप में वे कमल की नाल के रेशे से भी महीन हैं।",
+      "meaningEn": "She shines like lightning and abides above the six centres. She delights in the union of Śiva and Śakti. As Kuṇḍalinī she is finer than a fibre inside a lotus stalk."
+    },
+    {
+      "id": "lalita-sahasranama-41",
+      "number": 41,
+      "labelHi": "श्लोक · ४१",
+      "labelEn": "Verse · 41",
+      "lines": [
+        "भवानी भावनागम्या भवारण्यकुठारिका।",
+        "भद्रप्रिया भद्रमूर्तिर्भक्तसौभाग्यदायिनी॥"
+      ],
+      "linesEn": [
+        "bhavānī bhāvanāgamyā bhavāraṇyakuṭhārikā",
+        "bhadrapriyā bhadramūrtirbhaktasaubhāgyadāyinī"
+      ],
+      "meaningHi": "वे भवानी हैं, जिन तक मनन और ध्यान से पहुँचा जा सकता है। संसाररूपी वन को काटने वाली कुल्हाड़ी भी वही हैं। उन्हें मंगल प्रिय है, वे स्वयं मंगल का रूप हैं और भक्तों को सौभाग्य देती हैं।",
+      "meaningEn": "She is Bhavānī, accessible through contemplation, and the axe that cuts a way through the forest of worldly existence. She loves what is auspicious, embodies it and grants good fortune to her devotees."
+    },
+    {
+      "id": "lalita-sahasranama-42",
+      "number": 42,
+      "labelHi": "श्लोक · ४२",
+      "labelEn": "Verse · 42",
+      "lines": [
+        "भक्तिप्रिया भक्तिगम्या भक्तिवश्या भयापहा।",
+        "शाम्भवी शारदाराध्या शर्वाणी शर्मदायिनी॥"
+      ],
+      "linesEn": [
+        "bhaktipriyā bhaktigamyā bhaktivaśyā bhayāpahā",
+        "śhāmbhavī śhāradārādhyā śharvāṇī śharmadāyinī"
+      ],
+      "meaningHi": "उन्हें भक्ति प्रिय है। भक्ति से वे मिलती हैं और भक्त के प्रेम से बँध जाती हैं। वे भय हरती हैं। शाम्भवी और शर्वाणी के रूप में वे शिव की शक्ति हैं। शारदा उनकी पूजा करती हैं और वे सुख देती हैं।",
+      "meaningEn": "She loves devotion, can be reached by it and yields to her devotees’ love. She dispels fear. As Śāmbhavī and Śarvāṇī she belongs with Śiva. Śāradā worships her, and she grants well-being."
+    },
+    {
+      "id": "lalita-sahasranama-43",
+      "number": 43,
+      "labelHi": "श्लोक · ४३",
+      "labelEn": "Verse · 43",
+      "lines": [
+        "शांकरी श्रीकरी साध्वी शरच्चन्द्रनिभानना।",
+        "शातोदरी शान्तिमती निराधारा निरञ्जना॥"
+      ],
+      "linesEn": [
+        "śhāṁkarī śrīkarī sādhvī śharachchandranibhānanā",
+        "śhātodarī śhāntimatī nirādhārā nirañjanā"
+      ],
+      "meaningHi": "वे शुभ करने वाली शांकरी और श्री देने वाली श्रीकरी हैं। साध्वी देवी का मुख शरद् के चन्द्रमा जैसा है और उनकी कमर पतली है। वे शान्ति हैं, किसी आधार पर आश्रित नहीं हैं और निर्मल हैं।",
+      "meaningEn": "As Śaṅkarī and Śrīkarī she brings blessing and prosperity. She is virtuous, autumn-moon-faced and slender-waisted. Peace is her very nature. She depends on no support and is stainless."
+    },
+    {
+      "id": "lalita-sahasranama-44",
+      "number": 44,
+      "labelHi": "श्लोक · ४४",
+      "labelEn": "Verse · 44",
+      "lines": [
+        "निर्लेपा निर्मला नित्या निराकारा निराकुला।",
+        "निर्गुणा निष्कला शान्ता निष्कामा निरुपप्लवा॥"
+      ],
+      "linesEn": [
+        "nirlepā nirmalā nityā nirākārā nirākulā",
+        "nirguṇā niṣkalā śhāntā niṣkāmā nirupaplavā"
+      ],
+      "meaningHi": "उन पर कोई लेप नहीं चढ़ता। वे निर्मल, नित्य, आकार से रहित और विक्षोभ से परे हैं। वे गुणों से परे हैं, उनके कोई अलग-अलग अंश नहीं हैं। वे शान्त हैं और कामना तथा उपद्रव से मुक्त हैं।",
+      "meaningEn": "Nothing clings to her. Pure and eternal, she has no limiting shape and cannot be disturbed. Beyond the qualities and undivided, she is peaceful, free of desire and beyond affliction."
+    },
+    {
+      "id": "lalita-sahasranama-45",
+      "number": 45,
+      "labelHi": "श्लोक · ४५",
+      "labelEn": "Verse · 45",
+      "lines": [
+        "नित्यमुक्ता निर्विकारा निष्प्रपञ्चा निराश्रया।",
+        "नित्यशुद्धा नित्यबुद्धा निरवद्या निरन्तरा॥"
+      ],
+      "linesEn": [
+        "nityamuktā nirvikārā niṣprapañchā nirāśrayā",
+        "nityaśhuddhā nityabuddhā niravadyā nirantarā"
+      ],
+      "meaningHi": "वे नित्य मुक्त हैं। उनमें विकार नहीं आता और वे जगत के विस्तार से परे हैं। वे किसी अन्य का आश्रय नहीं लेतीं। नित्य शुद्ध, नित्य जागरूक और निर्दोष देवी में कोई अन्तराल नहीं है।",
+      "meaningEn": "She is ever free, unchanging and beyond the world's manifold appearances. She has no dependence. Ever pure and awake, she is without fault or interruption."
+    },
+    {
+      "id": "lalita-sahasranama-46",
+      "number": 46,
+      "labelHi": "श्लोक · ४६",
+      "labelEn": "Verse · 46",
+      "lines": [
+        "निष्कारणा निष्कलङ्का निरुपाधिर्निरीश्वरा।",
+        "नीरागा रागमथना निर्मदा मदनाशिनी॥"
+      ],
+      "linesEn": [
+        "niṣkāraṇā niṣkalaṅkā nirupādhirnirīśvarā",
+        "nīrāgā rāgamathanā nirmadā madanāśhinī"
+      ],
+      "meaningHi": "उनका कोई सीमित कारण नहीं, कोई कलंक नहीं और कोई बाँधने वाली उपाधि नहीं। वे किसी अन्य को अपना स्वामी नहीं मानतीं। वे राग से रहित होकर राग का मथन करती हैं। उनमें अभिमान नहीं और अहंकार भी नहीं।",
+      "meaningEn": "She has no cause, stain, limiting attribute or overlord. Free from attachment, she wears attachment away. She is without pride or the sense of a separate ego."
+    },
+    {
+      "id": "lalita-sahasranama-47",
+      "number": 47,
+      "labelHi": "श्लोक · ४७",
+      "labelEn": "Verse · 47",
+      "lines": [
+        "निश्चिन्ता निरहङ्कारा निर्मोहा मोहनाशिनी।",
+        "निर्ममा ममताहन्त्री निष्पापा पापनाशिनी॥"
+      ],
+      "linesEn": [
+        "niśchintā nirahaṅkārā nirmohā mohanāśhinī",
+        "nirmamā mamatāhantrī niṣpāpā pāpanāśhinī"
+      ],
+      "meaningHi": "वे मोह से परे हैं और मोह मिटाती हैं। उनमें ‘यह मेरा है’ का भाव नहीं है और वे उस पकड़ को छुड़ाती हैं। वे पापरहित हैं, पाप नष्ट करती हैं, क्रोध से मुक्त हैं और क्रोध को शान्त करती हैं।",
+      "meaningEn": "She is free from delusion and dispels it. Having no possessiveness, she breaks the hold of “mine.” She is unstained by wrongdoing and destroys it. Free of anger, she quiets anger."
+    },
+    {
+      "id": "lalita-sahasranama-48",
+      "number": 48,
+      "labelHi": "श्लोक · ४८",
+      "labelEn": "Verse · 48",
+      "lines": [
+        "निष्क्रोधा क्रोधशमनी निर्लोभा लोभनाशिनी।",
+        "निःसंशया संशयघ्नी निर्भवा भवनाशिनी॥"
+      ],
+      "linesEn": [
+        "niṣkrodhā krodhaśhamanī nirlobhā lobhanāśhinī",
+        "niḥsaṁśhayā saṁśhayaghnī nirbhavā bhavanāśhinī"
+      ],
+      "meaningHi": "वे लोभ से परे हैं और लोभ का नाश करती हैं। उनमें कोई सन्देह नहीं है और वे सन्देह दूर करती हैं। वे सांसारिक जन्म से परे हैं और पुनर्जन्म का बन्धन मिटाती हैं। उनमें कोई दूसरा विचार आड़े नहीं आता और वे किसी बाधा से नहीं रुकतीं।",
+      "meaningEn": "She is free of greed and destroys greed, free of doubt and able to end it. Beyond becoming, she releases beings from repeated birth. Undivided by alternatives, she meets no obstruction."
+    },
+    {
+      "id": "lalita-sahasranama-49",
+      "number": 49,
+      "labelHi": "श्लोक · ४९",
+      "labelEn": "Verse · 49",
+      "lines": [
+        "निर्विकल्पा निराबाधा निर्भेदा भेदनाशिनी।",
+        "निर्नाशा मृत्युमथनी निष्क्रिया निष्परिग्रहा॥"
+      ],
+      "linesEn": [
+        "nirvikalpā nirābādhā nirbhedā bhedanāśhinī",
+        "nirnāśhā mṛityumathanī niṣkriyā niṣparigrahā"
+      ],
+      "meaningHi": "उनमें भेद नहीं है और वे भेद की दीवार मिटाती हैं। उनका नाश नहीं होता और वे मृत्यु का मथन करती हैं। वे कर्म करने की विवशता और कुछ अपना बनाकर रखने की आवश्यकता से परे हैं।",
+      "meaningEn": "She knows no division and removes division. Indestructible herself, she overcomes death. She is beyond the need to act or to take possession of anything."
+    },
+    {
+      "id": "lalita-sahasranama-50",
+      "number": 50,
+      "labelHi": "श्लोक · ५०",
+      "labelEn": "Verse · 50",
+      "lines": [
+        "निस्तुला नीलचिकुरा निरपाया निरत्यया।",
+        "दुर्लभा दुर्गमा दुर्गा दुःखहन्त्री सुखप्रदा॥"
+      ],
+      "linesEn": [
+        "nistulā nīlachikurā nirapāyā niratyayā",
+        "durlabhā durgamā durgā duḥkhahantrī sukhapradā"
+      ],
+      "meaningHi": "उनकी कोई बराबरी नहीं और उनके केश गहरे श्याम हैं। न उनका ह्रास होता है न वे किसी मर्यादा के पार भटकती हैं। दुर्लभ और दुर्गम होकर भी दुर्गा दुःख हरती और सुख देती हैं।",
+      "meaningEn": "She is incomparable and dark-haired, beyond loss or transgression. Rare and difficult to approach, she is Durgā, who removes sorrow and grants happiness."
+    },
+    {
+      "id": "lalita-sahasranama-51",
+      "number": 51,
+      "labelHi": "श्लोक · ५१",
+      "labelEn": "Verse · 51",
+      "lines": [
+        "दुष्टदूरा दुराचारशमनी दोषवर्जिता।",
+        "सर्वज्ञा सान्द्रकरुणा समानाधिकवर्जिता॥"
+      ],
+      "linesEn": [
+        "duṣṭadūrā durāchāraśhamanī doṣhavarjitā",
+        "sarvajñā sāndrakaruṇā samānādhikavarjitā"
+      ],
+      "meaningHi": "वे दुष्टता से दूर हैं और दुराचार को शान्त करती हैं। कोई दोष उन्हें छूता नहीं। वे सब जानती हैं, उनकी करुणा गहरी है और उनके समान या उनसे बढ़कर कोई नहीं है।",
+      "meaningEn": "She is far from wickedness and brings harmful conduct to an end. Fault cannot touch her. She knows all, is filled with compassion, and has neither equal nor superior."
+    },
+    {
+      "id": "lalita-sahasranama-52",
+      "number": 52,
+      "labelHi": "श्लोक · ५२",
+      "labelEn": "Verse · 52",
+      "lines": [
+        "सर्वशक्तिमयी सर्वमङ्गला सद्गतिप्रदा।",
+        "सर्वेश्वरी सर्वमयी सर्वमन्त्रस्वरूपिणी॥"
+      ],
+      "linesEn": [
+        "sarvaśhaktimayī sarvamaṅgalā sadgatipradā",
+        "sarveśvarī sarvamayī sarvamantrasvarūpiṇī"
+      ],
+      "meaningHi": "सभी शक्तियाँ उन्हीं में हैं। वे समस्त मंगल की मूर्ति हैं और शुभ गति देती हैं। वे सबकी अधीश्वरी हैं, सब में व्याप्त हैं और हर मन्त्र का स्वरूप हैं।",
+      "meaningEn": "All powers belong to her. She embodies all that is auspicious and grants a worthy destination. Sovereign over all and present as all, she is the form of every mantra."
+    },
+    {
+      "id": "lalita-sahasranama-53",
+      "number": 53,
+      "labelHi": "श्लोक · ५३",
+      "labelEn": "Verse · 53",
+      "lines": [
+        "सर्वयन्त्रात्मिका सर्वतन्त्ररूपा मनोन्मनी।",
+        "माहेश्वरी महादेवी महालक्ष्मीर्मृडप्रिया॥"
+      ],
+      "linesEn": [
+        "sarvayantrātmikā sarvatantrarūpā manonmanī",
+        "māheśvarī mahādevī mahālakṣmīrmṛiḍapriyā"
+      ],
+      "meaningHi": "वे सभी यंत्रों की आत्मा और सभी तंत्रों का स्वरूप हैं। मन को उसकी सामान्य गति से ऊपर ले जाने वाली वे मनोन्मनी हैं। वे माहेश्वरी, महादेवी और महालक्ष्मी हैं, और शिव मृड की प्रिया हैं।",
+      "meaningEn": "She is the inner life of every sacred diagram and the form of every tantra. As Manonmanī she draws the mind beyond its ordinary reach. She is Māheśvarī, Mahādevī, Mahālakṣmī and the beloved of Śiva as Mṛḍa."
+    },
+    {
+      "id": "lalita-sahasranama-54",
+      "number": 54,
+      "labelHi": "श्लोक · ५४",
+      "labelEn": "Verse · 54",
+      "lines": [
+        "महारूपा महापूज्या महापातकनाशिनी।",
+        "महामाया महासत्त्वा महाशक्तिर्महारतिः॥"
+      ],
+      "linesEn": [
+        "mahārūpā mahāpūjyā mahāpātakanāśhinī",
+        "mahāmāyā mahāsattvā mahāśhaktirmahāratiḥ"
+      ],
+      "meaningHi": "उनका रूप महान है और वे महान पूजा की अधिकारिणी हैं। वे घोर पापों का नाश करती हैं। महामाया, महान सत्त्व, महाशक्ति और महान आनन्द उन्हीं के नाम हैं।",
+      "meaningEn": "Great is her form and great the worship due to her. She destroys even grave wrongdoing. The names praise her as great Māyā, great strength of being, great power and great delight."
+    },
+    {
+      "id": "lalita-sahasranama-55",
+      "number": 55,
+      "labelHi": "श्लोक · ५५",
+      "labelEn": "Verse · 55",
+      "lines": [
+        "महाभोगा महैश्वर्या महावीर्या महाबला।",
+        "महाबुद्धिर्महासिद्धिर्महायोगेश्वरेश्वरी॥"
+      ],
+      "linesEn": [
+        "mahābhogā mahaiśvaryā mahāvīryā mahābalā",
+        "mahābuddhirmahāsiddhirmahāyogeśvareśvarī"
+      ],
+      "meaningHi": "भोग की समृद्धि, ऐश्वर्य, पराक्रम और बल उनमें महान हैं। उनकी बुद्धि और सिद्धि भी महान हैं। वे योग के महान स्वामियों की भी अधीश्वरी हैं।",
+      "meaningEn": "She possesses abundant enjoyment, sovereignty, prowess and strength. Great also are her intelligence and attainment. She is sovereign even over the great lords of yoga."
+    },
+    {
+      "id": "lalita-sahasranama-56",
+      "number": 56,
+      "labelHi": "श्लोक · ५६",
+      "labelEn": "Verse · 56",
+      "lines": [
+        "महातन्त्रा महामन्त्रा महायन्त्रा महासना।",
+        "महायागक्रमाराध्या महाभैरवपूजिता॥"
+      ],
+      "linesEn": [
+        "mahātantrā mahāmantrā mahāyantrā mahāsanā",
+        "mahāyāgakramārādhyā mahābhairavapūjitā"
+      ],
+      "meaningHi": "वे महामन्त्र, महायंत्र और महातंत्र का स्वरूप हैं। महान आसन उन्हीं का है। वे महायाग की उपासना-परम्परा से पूजी जाती हैं और महाभैरव भी उनकी पूजा करते हैं।",
+      "meaningEn": "She is the great mantra, sacred diagram and tantra, and hers is the exalted seat. The ordered worship of the great rite is offered to her. Mahābhairava himself honours her."
+    },
+    {
+      "id": "lalita-sahasranama-57",
+      "number": 57,
+      "labelHi": "श्लोक · ५७",
+      "labelEn": "Verse · 57",
+      "lines": [
+        "महेश्वरमहाकल्पमहाताण्डवसाक्षिणी।",
+        "महाकामेशमहिषी महात्रिपुरसुन्दरी॥"
+      ],
+      "linesEn": [
+        "maheśvaramahākalpamahātāṇḍavasākṣhiṇī",
+        "mahākāmeśhamahiṣhī mahātripurasundarī"
+      ],
+      "meaningHi": "महाकल्प के अन्त में महेश्वर के महान ताण्डव की वे साक्षी हैं। वे महाकामेश की महारानी और तीनों पुरों की परम सुन्दरी महात्रिपुरसुन्दरी हैं।",
+      "meaningEn": "She witnesses Maheśvara’s great dance at the end of a cosmic age. She is the queen of Mahākāmeśa and Mahātripurasundarī, the great beauty of the three cities."
+    },
+    {
+      "id": "lalita-sahasranama-58",
+      "number": 58,
+      "labelHi": "श्लोक · ५८",
+      "labelEn": "Verse · 58",
+      "lines": [
+        "चतुःषष्ट्युपचाराढ्या चतुःषष्टिकलामयी।",
+        "महाचतुःषष्टिकोटियोगिनीगणसेविता॥"
+      ],
+      "linesEn": [
+        "chatuḥṣhaṣṭyupachārāḍhyā chatuḥṣhaṣṭikalāmayī",
+        "mahāchatuḥṣhaṣṭikoṭiyoginīgaṇasevitā"
+      ],
+      "meaningHi": "चौंसठ उपचारों से उनकी पूजा होती है और वे चौंसठ कलाओं का स्वरूप हैं। असंख्य योगिनियाँ, जिन्हें स्तोत्र चौंसठ कोटि कहता है, उनकी सेवा करती हैं।",
+      "meaningEn": "She is honoured with sixty-four offerings and embodies the sixty-four arts. The hymn pictures sixty-four crores of yoginīs attending her."
+    },
+    {
+      "id": "lalita-sahasranama-59",
+      "number": 59,
+      "labelHi": "श्लोक · ५९",
+      "labelEn": "Verse · 59",
+      "lines": [
+        "मनुविद्या चन्द्रविद्या चन्द्रमण्डलमध्यगा।",
+        "चारुरूपा चारुहासा चारुचन्द्रकलाधरा॥"
+      ],
+      "linesEn": [
+        "manuvidyā chandravidyā chandramaṇḍalamadhyagā",
+        "chārurūpā chāruhāsā chāruchandrakalādharā"
+      ],
+      "meaningHi": "वे मनु की विद्या और चन्द्र की विद्या हैं तथा चन्द्रमण्डल के मध्य में स्थित हैं। उनका रूप, उनकी हँसी और स्वयं उनकी चन्द्रकला सुन्दर हैं।",
+      "meaningEn": "She is the sacred knowledge associated with Manu and with the Moon, and dwells at the centre of the lunar disc. The verse praises her lovely form, her smile and the beauty of her lunar crescent."
+    },
+    {
+      "id": "lalita-sahasranama-60",
+      "number": 60,
+      "labelHi": "श्लोक · ६०",
+      "labelEn": "Verse · 60",
+      "lines": [
+        "चराचरजगन्नाथा चक्रराजनिकेतना।",
+        "पार्वती पद्मनयना पद्मरागसमप्रभा॥"
+      ],
+      "linesEn": [
+        "charācharajagannāthā chakrarājaniketanā",
+        "pārvatī padmanayanā padmarāgasamaprabhā"
+      ],
+      "meaningHi": "वे चर और अचर, दोनों की स्वामिनी हैं। श्रीचक्र उनका निवास है। वे पार्वती हैं। उनके नेत्र कमल जैसे हैं और उनकी कान्ति पद्मराग मणि जैसी है।",
+      "meaningEn": "She is sovereign over all that moves and all that stands still. Her home is the royal Śrīcakra. She is Pārvatī, lotus-eyed and radiant as a ruby."
+    },
+    {
+      "id": "lalita-sahasranama-61",
+      "number": 61,
+      "labelHi": "श्लोक · ६१",
+      "labelEn": "Verse · 61",
+      "lines": [
+        "पञ्चप्रेतासनासीना पञ्चब्रह्मस्वरूपिणी।",
+        "चिन्मयी परमानन्दा विज्ञानघनरूपिणी॥"
+      ],
+      "linesEn": [
+        "pañchapretāsanāsīnā pañchabrahmasvarūpiṇī",
+        "chinmayī paramānandā vijñānaghanarūpiṇī"
+      ],
+      "meaningHi": "पाँच प्रेत कहे जाने वाले निश्चेष्ट रूप उनके आसन हैं और वे स्वयं पाँच ब्रह्मों का स्वरूप हैं। वे शुद्ध चेतना, परम आनन्द और अखण्ड बोध की मूर्ति हैं।",
+      "meaningEn": "The five forms called pretas, motionless without her power, make up her seat. She herself takes the form of the five Brahmans. She is consciousness, highest bliss and undivided awareness."
+    },
+    {
+      "id": "lalita-sahasranama-62",
+      "number": 62,
+      "labelHi": "श्लोक · ६२",
+      "labelEn": "Verse · 62",
+      "lines": [
+        "ध्यानध्यातृध्येयरूपा धर्माधर्मविवर्जिता।",
+        "विश्वरूपा जागरिणी स्वपन्ती तैजसात्मिका॥"
+      ],
+      "linesEn": [
+        "dhyānadhyātṛidhyeyarūpā dharmādharmavivarjitā",
+        "viśvarūpā jāgariṇī svapantī taijasātmikā"
+      ],
+      "meaningHi": "ध्यान करने वाला, ध्यान की क्रिया और ध्यान का विषय, तीनों उन्हीं का रूप हैं। वे धर्म और अधर्म के द्वन्द्व से परे हैं। वे विश्वरूप हैं, जाग्रत अवस्था भी हैं और स्वप्न में अनुभव करने वाला तैजस भी।",
+      "meaningEn": "Meditation, the one meditating and the object contemplated are all her form. She is beyond the pair of right and wrong. She is the universe in its many forms, wakefulness, and the luminous experiencer in a dream."
+    },
+    {
+      "id": "lalita-sahasranama-63",
+      "number": 63,
+      "labelHi": "श्लोक · ६३",
+      "labelEn": "Verse · 63",
+      "lines": [
+        "सुप्ता प्राज्ञात्मिका तुर्या सर्वावस्थाविवर्जिता।",
+        "सृष्टिकर्त्री ब्रह्मरूपा गोप्त्री गोविन्दरूपिणी॥"
+      ],
+      "linesEn": [
+        "suptā prājñātmikā turyā sarvāvasthāvivarjitā",
+        "sṛiṣṭikartrī brahmarūpā goptrī govindarūpiṇī"
+      ],
+      "meaningHi": "गहरी नींद और उसके प्राज्ञ स्वरूप में भी वे हैं। वे चौथी अवस्था तुरीया हैं और सभी अवस्थाओं से परे भी हैं। सृष्टि करते समय वे ब्रह्मा और पालन करते समय गोविन्द का रूप लेती हैं।",
+      "meaningEn": "She is deep sleep and Prājña, its experiencer. She is the fourth state, Turīya, and transcends every state. In creating she assumes Brahmā’s form, and in sustaining the world she is Govinda."
+    },
+    {
+      "id": "lalita-sahasranama-64",
+      "number": 64,
+      "labelHi": "श्लोक · ६४",
+      "labelEn": "Verse · 64",
+      "lines": [
+        "संहारिणी रुद्ररूपा तिरोधानकरीश्वरी।",
+        "सदाशिवाऽनुग्रहदा पञ्चकृत्यपरायणा॥"
+      ],
+      "linesEn": [
+        "saṁhāriṇī rudrarūpā tirodhānakarīśvarī",
+        "sadāśhivā'nugrahadā pañchakṛityaparāyaṇā"
+      ],
+      "meaningHi": "संहार के समय वे रुद्र हैं। आवरण डालने का काम ईश्वर के रूप में और अनुग्रह देने का काम सदाशिव के रूप में करती हैं। इस तरह सृष्टि से अनुग्रह तक पाँचों कृत्य उन्हीं के हैं।",
+      "meaningEn": "In dissolution she is Rudra. As Īśvara she conceals, and as Sadāśiva she grants grace. Thus all five acts, from creation to grace, are hers."
+    },
+    {
+      "id": "lalita-sahasranama-65",
+      "number": 65,
+      "labelHi": "श्लोक · ६५",
+      "labelEn": "Verse · 65",
+      "lines": [
+        "भानुमण्डलमध्यस्था भैरवी भगमालिनी।",
+        "पद्मासना भगवती पद्मनाभसहोदरी॥"
+      ],
+      "linesEn": [
+        "bhānumaṇḍalamadhyasthā bhairavī bhagamālinī",
+        "padmāsanā bhagavatī padmanābhasahodarī"
+      ],
+      "meaningHi": "सूर्य के मण्डल में विराजती देवी भैरवी और भगमालिनी कहलाती हैं। वे कमल के आसन पर बैठी भगवती हैं। वे पद्मनाभ विष्णु की बहन हैं।",
+      "meaningEn": "In the disc of the sun she is honoured as Bhairavī and Bhagamālinī. The blessed goddess sits on a lotus and is praised as the sister of Padmanābha, Viṣṇu."
+    },
+    {
+      "id": "lalita-sahasranama-66",
+      "number": 66,
+      "labelHi": "श्लोक · ६६",
+      "labelEn": "Verse · 66",
+      "lines": [
+        "उन्मेषनिमिषोत्पन्नविपन्नभुवनावली।",
+        "सहस्रशीर्षवदना सहस्राक्षी सहस्रपात्॥"
+      ],
+      "linesEn": [
+        "unmeṣhanimiṣhotpannavipannabhuvanāvalī",
+        "sahasraśhīrṣhavadanā sahasrākṣhī sahasrapāt"
+      ],
+      "meaningHi": "उनकी आँख खुलने और बन्द होने से जगत की उत्पत्ति और प्रलय का क्रम चलता है। उनके सहस्र सिर, सहस्र नेत्र और सहस्र चरण उनके सर्वव्यापी रूप का वर्णन करते हैं।",
+      "meaningEn": "The opening and closing of her eyes bring the worlds into being and draw them back. A thousand heads, eyes and feet express her presence throughout creation."
+    },
+    {
+      "id": "lalita-sahasranama-67",
+      "number": 67,
+      "labelHi": "श्लोक · ६७",
+      "labelEn": "Verse · 67",
+      "lines": [
+        "आब्रह्मकीटजननी वर्णाश्रमविधायिनी।",
+        "निजाज्ञारूपनिगमा पुण्यापुण्यफलप्रदा॥"
+      ],
+      "linesEn": [
+        "ābrahmakīṭajananī varṇāśramavidhāyinī",
+        "nijājñārūpanigamā puṇyāpuṇyaphalapradā"
+      ],
+      "meaningHi": "ब्रह्मा से लेकर छोटे कीट तक सबकी जननी वही हैं। वर्ण और आश्रम की व्यवस्था उन्होंने स्थापित की है। वेद उनकी आज्ञा का रूप हैं और पुण्य तथा पाप के फल वे ही देती हैं।",
+      "meaningEn": "She is mother to every being, from Brahmā to the smallest insect. She establishes the orders and stages of life. The Vedas express her command, and she gives actions their fruits, whether good or harmful."
+    },
+    {
+      "id": "lalita-sahasranama-68",
+      "number": 68,
+      "labelHi": "श्लोक · ६८",
+      "labelEn": "Verse · 68",
+      "lines": [
+        "श्रुतिसीमन्तसिन्दूरीकृतपादाब्जधूलिका।",
+        "सकलागमसन्दोहशुक्तिसंपुटमौक्तिका॥"
+      ],
+      "linesEn": [
+        "śrutisīmantasindūrīkṛitapādābjadhūlikā",
+        "sakalāgamasandohaśhuktisaṁpuṭamauktikā"
+      ],
+      "meaningHi": "वेदों को यहाँ स्त्रियों जैसा रूप दिया गया है। उनके सिर झुकने पर माँग का सिन्दूर देवी के कमल-चरणों की धूल को लाल कर देता है। सभी आगम यदि सीप हों तो उनके भीतर देवी मोती हैं।",
+      "meaningEn": "The Vedas are pictured bowing like women whose red hair-parting marks colour the dust on her feet. If the collected Āgamas are a pearl oyster, she is the pearl inside."
+    },
+    {
+      "id": "lalita-sahasranama-69",
+      "number": 69,
+      "labelHi": "श्लोक · ६९",
+      "labelEn": "Verse · 69",
+      "lines": [
+        "पुरुषार्थप्रदा पूर्णा भोगिनी भुवनेश्वरी।",
+        "अम्बिकाऽनादिनिधना हरिब्रह्मेन्द्रसेविता॥"
+      ],
+      "linesEn": [
+        "puruṣhārthapradā pūrṇā bhoginī bhuvaneśvarī",
+        "ambikā'nādinidhanā haribrahmendrasevitā"
+      ],
+      "meaningHi": "वे मनुष्य के जीवन के चारों पुरुषार्थ प्रदान करती हैं। वे स्वयं पूर्ण हैं और भोगों की स्वामिनी भुवनेश्वरी हैं। अम्बिका का कोई आदि या अन्त नहीं। हरि, ब्रह्मा और इन्द्र उनकी सेवा करते हैं।",
+      "meaningEn": "She grants the four aims of human life. Complete in herself, she enjoys abundance and rules the worlds as Bhuvaneśvarī. She is Ambikā without beginning or end, attended by Viṣṇu, Brahmā and Indra."
+    },
+    {
+      "id": "lalita-sahasranama-70",
+      "number": 70,
+      "labelHi": "श्लोक · ७०",
+      "labelEn": "Verse · 70",
+      "lines": [
+        "नारायणी नादरूपा नामरूपविवर्जिता।",
+        "ह्रींकारी ह्रीमती हृद्या हेयोपादेयवर्जिता॥"
+      ],
+      "linesEn": [
+        "nārāyaṇī nādarūpā nāmarūpavivarjitā",
+        "hrīṁkārī hrīmatī hṛidyā heyopādeyavarjitā"
+      ],
+      "meaningHi": "वे ‘ह्रीं’ बीज का स्वरूप हैं। उनमें लज्जा की गरिमा और हृदय को प्रिय लगने वाली मधुरता है। क्या ग्रहण किया जाए और क्या छोड़ा जाए, इस भेद से वे परे हैं।",
+      "meaningEn": "She takes the form of the seed syllable Hrīṃ. She possesses modest grace and is dear to the heart. She stands beyond the distinction between what is to be accepted and what is to be discarded."
+    },
+    {
+      "id": "lalita-sahasranama-71",
+      "number": 71,
+      "labelHi": "श्लोक · ७१",
+      "labelEn": "Verse · 71",
+      "lines": [
+        "राजराजार्चिता राज्ञी रम्या राजीवलोचना।",
+        "रञ्जनी रमणी रस्या रणत्किङ्किणिमेखला॥"
+      ],
+      "linesEn": [
+        "rājarājārchitā rājñī ramyā rājīvalochanā",
+        "rañjanī ramaṇī rasyā raṇatkiṅkiṇimekhalā"
+      ],
+      "meaningHi": "राजराज उनकी पूजा करते हैं और वे स्वयं रानी हैं। वे मनोहर और कमलनयनी हैं। वे आनन्द देने वाली, रमणी और रस से भरी हैं। उनकी करधनी की छोटी घंटियाँ बजती हैं।",
+      "meaningEn": "She is worshipped by the king of kings and is herself the queen, lovely and lotus-eyed. She gives delight, charms and is full of rasa. Small bells ring on her girdle."
+    },
+    {
+      "id": "lalita-sahasranama-72",
+      "number": 72,
+      "labelHi": "श्लोक · ७२",
+      "labelEn": "Verse · 72",
+      "lines": [
+        "रमा राकेन्दुवदना रतिरूपा रतिप्रिया।",
+        "रक्षाकरी राक्षसघ्नी रामा रमणलम्पटा॥"
+      ],
+      "linesEn": [
+        "ramā rākenduvadanā ratirūpā ratipriyā",
+        "rakṣhākarī rākṣhasaghnī rāmā ramaṇalampaṭā"
+      ],
+      "meaningHi": "वे रमा हैं और उनका मुख पूर्णिमा के चन्द्रमा जैसा है। वे रति का रूप हैं और रति को प्रिय हैं। वे रक्षा करती हैं, राक्षसों का अन्त करती हैं और अपने प्रिय के साथ आनन्द में मग्न रहती हैं।",
+      "meaningEn": "She is Ramā, with a face like the full moon. She embodies love and is dear to Rati. She protects, destroys the forces called rākṣasas, and delights in the company of her beloved."
+    },
+    {
+      "id": "lalita-sahasranama-73",
+      "number": 73,
+      "labelHi": "श्लोक · ७३",
+      "labelEn": "Verse · 73",
+      "lines": [
+        "काम्या कामकलारूपा कदम्बकुसुमप्रिया।",
+        "कल्याणी जगतीकन्दा करुणारससागरा॥"
+      ],
+      "linesEn": [
+        "kāmyā kāmakalārūpā kadambakusumapriyā",
+        "kalyāṇī jagatīkandā karuṇārasasāgarā"
+      ],
+      "meaningHi": "भक्त उनकी कामना करते हैं। वे कामकला का स्वरूप हैं और उन्हें कदम्ब के फूल प्रिय हैं। कल्याणी जगत की मूल हैं तथा करुणा के रस का सागर हैं।",
+      "meaningEn": "She is sought after, embodies Kāmakalā and loves kadamba blossoms. Auspicious Kalyāṇī is the root from which the world grows and an ocean of compassion."
+    },
+    {
+      "id": "lalita-sahasranama-74",
+      "number": 74,
+      "labelHi": "श्लोक · ७४",
+      "labelEn": "Verse · 74",
+      "lines": [
+        "कलावती कलालापा कान्ता कादम्बरीप्रिया।",
+        "वरदा वामनयना वारुणीमदविह्वला॥"
+      ],
+      "linesEn": [
+        "kalāvatī kalālāpā kāntā kādambarīpriyā",
+        "varadā vāmanayanā vāruṇīmadavihvalā"
+      ],
+      "meaningHi": "वे कलाओं से सम्पन्न हैं। उनकी वाणी कलापूर्ण है और उनका रूप प्रिय है। उन्हें कादम्बरी पेय प्रिय है। वे वर देती हैं। उनके नेत्र सुन्दर हैं और वारुणी के मद से उनकी चाल विह्वल है।",
+      "meaningEn": "She possesses the arts and speaks with grace. Beautiful and fond of the drink called kādambarī, she grants boons. The verse lingers on her lovely eyes and the exhilaration of vāruṇī wine."
+    },
+    {
+      "id": "lalita-sahasranama-75",
+      "number": 75,
+      "labelHi": "श्लोक · ७५",
+      "labelEn": "Verse · 75",
+      "lines": [
+        "विश्वाधिका वेदवेद्या विन्ध्याचलनिवासिनी।",
+        "विधात्री वेदजननी विष्णुमाया विलासिनी॥"
+      ],
+      "linesEn": [
+        "viśvādhikā vedavedyā vindhyāchalanivāsinī",
+        "vidhātrī vedajananī viṣṇumāyā vilāsinī"
+      ],
+      "meaningHi": "वे विश्व से भी परे हैं, फिर भी वेदों द्वारा जानी जाती हैं और विन्ध्य पर्वत में निवास करती हैं। वे जगत की विधात्री, वेदों की जननी, विष्णु की माया और लीला करने वाली विलासिनी हैं।",
+      "meaningEn": "She transcends the universe, is known through the Vedas and lives in the Vindhya mountains. She orders creation, gives birth to the Vedas, is Viṣṇu’s māyā and delights in divine play."
+    },
+    {
+      "id": "lalita-sahasranama-76",
+      "number": 76,
+      "labelHi": "श्लोक · ७६",
+      "labelEn": "Verse · 76",
+      "lines": [
+        "क्षेत्रस्वरूपा क्षेत्रेशी क्षेत्रक्षेत्रज्ञपालिनी।",
+        "क्षयवृद्धिविनिर्मुक्ता क्षेत्रपालसमर्चिता॥"
+      ],
+      "linesEn": [
+        "kṣhetrasvarūpā kṣhetreśhī kṣhetrakṣhetrajñapālinī",
+        "kṣhayavṛiddhivinirmuktā kṣhetrapālasamarchitā"
+      ],
+      "meaningHi": "वे क्षेत्र अर्थात् अनुभव के क्षेत्र का स्वरूप भी हैं और उसकी स्वामिनी भी। वे क्षेत्र और उसे जानने वाले, दोनों की पालक हैं। क्षय और वृद्धि से मुक्त देवी की क्षेत्रपाल पूजा करते हैं।",
+      "meaningEn": "She is both the field of experience and its sovereign. She guards the field and the one who knows it. Free from loss and increase, she is worshipped by the guardian of the sacred field."
+    },
+    {
+      "id": "lalita-sahasranama-77",
+      "number": 77,
+      "labelHi": "श्लोक · ७७",
+      "labelEn": "Verse · 77",
+      "lines": [
+        "विजया विमला वन्द्या वन्दारुजनवत्सला।",
+        "वाग्वादिनी वामकेशी वह्निमण्डलवासिनी॥"
+      ],
+      "linesEn": [
+        "vijayā vimalā vandyā vandārujanavatsalā",
+        "vāgvādinī vāmakeśhī vahnimaṇḍalavāsinī"
+      ],
+      "meaningHi": "वे विजयी, निर्मल और वन्दनीय हैं। प्रणाम करने वालों पर उनका वात्सल्य है। वे वाणी को प्रकट करती हैं, उनके केश सुन्दर हैं और अग्निमण्डल उनका निवास है।",
+      "meaningEn": "Victorious, pure and worthy of reverence, she is tender towards those who bow. She gives voice to speech, bears beautiful hair and dwells in the circle of fire."
+    },
+    {
+      "id": "lalita-sahasranama-78",
+      "number": 78,
+      "labelHi": "श्लोक · ७८",
+      "labelEn": "Verse · 78",
+      "lines": [
+        "भक्तिमत्कल्पलतिका पशुपाशविमोचिनी।",
+        "संहृताशेषपाषण्डा सदाचारप्रवर्तिका॥"
+      ],
+      "linesEn": [
+        "bhaktimatkalpalatikā paśhupāśhavimochinī",
+        "saṁhṛitāśheṣhapāṣhaṇḍā sadāchārapravartikā"
+      ],
+      "meaningHi": "भक्तों के लिए वे मनोकामना पूरी करने वाली लता हैं। जीव को बाँधने वाले पाश वे खोलती हैं। वे पाखण्ड का नाश करती हैं और सदाचार को आगे बढ़ाती हैं।",
+      "meaningEn": "To her devotees she is a wish-fulfilling vine. She frees the bound soul from its bonds, puts false piety to an end and encourages sound conduct."
+    },
+    {
+      "id": "lalita-sahasranama-79",
+      "number": 79,
+      "labelHi": "श्लोक · ७९",
+      "labelEn": "Verse · 79",
+      "lines": [
+        "तापत्रयाग्निसन्तप्तसमाह्लादनचन्द्रिका।",
+        "तरुणी तापसाराध्या तनुमध्या तमोऽपहा॥"
+      ],
+      "linesEn": [
+        "tāpatrayāgnisantaptasamāhlādanachandrikā",
+        "taruṇī tāpasārādhyā tanumadhyā tamo'pahā"
+      ],
+      "meaningHi": "तीनों प्रकार के ताप की अग्नि से झुलसे प्राणियों के लिए वे शीतल चाँदनी हैं। वे सदा तरुणी, तपस्वियों की आराध्या और तनुमध्या हैं। वे अँधकार हरती हैं।",
+      "meaningEn": "For those scorched by the fire of the three kinds of suffering, she is cooling moonlight. Ever youthful and slender-waisted, she is worshipped by ascetics and dispels darkness."
+    },
+    {
+      "id": "lalita-sahasranama-80",
+      "number": 80,
+      "labelHi": "श्लोक · ८०",
+      "labelEn": "Verse · 80",
+      "lines": [
+        "चितिस्तत्पदलक्ष्यार्था चिदेकरसरूपिणी।",
+        "स्वात्मानन्दलवीभूतब्रह्माद्यानन्दसन्ततिः॥"
+      ],
+      "linesEn": [
+        "chitistatpadalakṣyārthā chidekarasarūpiṇī",
+        "svātmānandalavībhūtabrahmādyānandasantatiḥ"
+      ],
+      "meaningHi": "वे स्वयं चिति अर्थात् चेतना हैं। ‘तत्’ शब्द जिस सत्य का संकेत करता है, वह उन्हीं का स्वरूप है। ब्रह्मा आदि के आनन्द का पूरा प्रवाह उनके अपने आनन्द का एक कण भर है।",
+      "meaningEn": "She is consciousness itself, the reality indicated by the word “That.” Her nature is awareness alone. The entire stream of bliss enjoyed by Brahmā and the other gods is a fraction of her own."
+    },
+    {
+      "id": "lalita-sahasranama-81",
+      "number": 81,
+      "labelHi": "श्लोक · ८१",
+      "labelEn": "Verse · 81",
+      "lines": [
+        "परा प्रत्यक्चितीरूपा पश्यन्ती परदेवता।",
+        "मध्यमा वैखरीरूपा भक्तमानसहंसिका॥"
+      ],
+      "linesEn": [
+        "parā pratyakchitīrūpā paśyantī paradevatā",
+        "madhyamā vaikharīrūpā bhaktamānasahaṁsikā"
+      ],
+      "meaningHi": "वे वाणी के परा, पश्यन्ती, मध्यमा और वैखरी चारों रूपों में हैं। अन्तर की चेतना उन्हीं का रूप है और वे परम देवता हैं। वे भक्तों के मनरूपी सरोवर की हंसिनी हैं।",
+      "meaningEn": "She is inward consciousness and the supreme deity. Speech belongs to her in all four modes, from Parā through Paśyantī and Madhyamā to audible Vaikharī. She is the swan upon the lake of her devotees’ hearts."
+    },
+    {
+      "id": "lalita-sahasranama-82",
+      "number": 82,
+      "labelHi": "श्लोक · ८२",
+      "labelEn": "Verse · 82",
+      "lines": [
+        "कामेश्वरप्राणनाडी कृतज्ञा कामपूजिता।",
+        "शृङ्गाररससंपूर्णा जया जालन्धरस्थिता॥"
+      ],
+      "linesEn": [
+        "kāmeśvaraprāṇanāḍī kṛitajñā kāmapūjitā",
+        "śhṛiṅgārarasasaṁpūrṇā jayā jālandharasthitā"
+      ],
+      "meaningHi": "वे कामेश्वर के प्राण की नाड़ी हैं। वे किए हुए कर्म को जानती हैं और काम द्वारा पूजी गई हैं। उनमें शृंगार-रस परिपूर्ण है। वे विजयी जया हैं और जालन्धर पीठ में स्थित हैं।",
+      "meaningEn": "She is the channel of Kāmeśvara’s very life, knows what has been done, and receives Kāma’s worship. Filled with the sentiment of love, she is victorious Jayā and abides at the Jālandhara seat."
+    },
+    {
+      "id": "lalita-sahasranama-83",
+      "number": 83,
+      "labelHi": "श्लोक · ८३",
+      "labelEn": "Verse · 83",
+      "lines": [
+        "ओड्याणपीठनिलया बिन्दुमण्डलवासिनी।",
+        "रहोयागक्रमाराध्या रहस्तर्पणतर्पिता॥"
+      ],
+      "linesEn": [
+        "oḍyāṇapīṭhanilayā bindumaṇḍalavāsinī",
+        "rahoyāgakramārādhyā rahastarpaṇatarpitā"
+      ],
+      "meaningHi": "ओड्याण पीठ और बिन्दु-मण्डल में वे विराजती हैं। एकान्त की पूजा-विधि में उनकी आराधना होती है और गुप्त तर्पण से वे तृप्त होती हैं।",
+      "meaningEn": "She dwells at the Oḍyāṇa seat and in the central circle of the bindu. She is approached through the rite of inward worship and is satisfied by the offering made in secret."
+    },
+    {
+      "id": "lalita-sahasranama-84",
+      "number": 84,
+      "labelHi": "श्लोक · ८४",
+      "labelEn": "Verse · 84",
+      "lines": [
+        "सद्यःप्रसादिनी विश्वसाक्षिणी साक्षिवर्जिता।",
+        "षडङ्गदेवतायुक्ता षाड्गुण्यपरिपूरिता॥"
+      ],
+      "linesEn": [
+        "sadyaḥprasādinī viśvasākṣhiṇī sākṣhivarjitā",
+        "ṣhaḍaṅgadevatāyuktā ṣhāḍguṇyaparipūritā"
+      ],
+      "meaningHi": "वे शीघ्र प्रसन्न होती हैं। वे पूरे विश्व की साक्षी हैं, किन्तु उनके ऊपर कोई दूसरा साक्षी नहीं है। छह अंगों की देवियाँ उनके साथ हैं और छह दिव्य गुण उनमें पूर्ण हैं।",
+      "meaningEn": "She responds readily. Witness of the entire world, she has no witness beyond herself. The deities of the six limbs attend her, and she has the full measure of the six divine excellences."
+    },
+    {
+      "id": "lalita-sahasranama-85",
+      "number": 85,
+      "labelHi": "श्लोक · ८५",
+      "labelEn": "Verse · 85",
+      "lines": [
+        "नित्यक्लिन्ना निरुपमा निर्वाणसुखदायिनी।",
+        "नित्याषोडशिकारूपा श्रीकण्ठार्धशरीरिणी॥"
+      ],
+      "linesEn": [
+        "nityaklinnā nirupamā nirvāṇasukhadāyinī",
+        "nityāṣhoḍaśhikārūpā śrīkaṇṭhārdhaśharīriṇī"
+      ],
+      "meaningHi": "वे नित्यक्लिन्ना हैं, जिनका हृदय सदा द्रवित रहता है। उनकी कोई उपमा नहीं और वे मुक्ति का सुख देती हैं। सोलह नित्या देवियाँ उन्हीं का रूप हैं। वे श्रीकण्ठ शिव के आधे शरीर में विराजती हैं।",
+      "meaningEn": "She is Nityaklinnā, ever moved at heart, incomparable and the giver of liberation’s joy. She embodies the sixteen Nityā goddesses and shares half the body of Śiva as Śrīkaṇṭha."
+    },
+    {
+      "id": "lalita-sahasranama-86",
+      "number": 86,
+      "labelHi": "श्लोक · ८६",
+      "labelEn": "Verse · 86",
+      "lines": [
+        "प्रभावती प्रभारूपा प्रसिद्धा परमेश्वरी।",
+        "मूलप्रकृतिरव्यक्ता व्यक्ताव्यक्तस्वरूपिणी॥"
+      ],
+      "linesEn": [
+        "prabhāvatī prabhārūpā prasiddhā parameśvarī",
+        "mūlaprakṛitiravyaktā vyaktāvyaktasvarūpiṇī"
+      ],
+      "meaningHi": "वे प्रकाश से युक्त भी हैं और स्वयं प्रकाश का रूप भी। परमेश्वरी सर्वविदित हैं। वे मूल प्रकृति और उसका अव्यक्त रूप हैं। जो प्रकट है और जो अप्रकट है, दोनों उन्हीं में हैं।",
+      "meaningEn": "She shines and is radiance itself. Well known as the supreme sovereign, she is primordial nature in its unmanifest condition and comprises both the manifest and the unmanifest."
+    },
+    {
+      "id": "lalita-sahasranama-87",
+      "number": 87,
+      "labelHi": "श्लोक · ८७",
+      "labelEn": "Verse · 87",
+      "lines": [
+        "व्यापिनी विविधाकारा विद्याविद्यास्वरूपिणी।",
+        "महाकामेशनयनकुमुदाह्लादकौमुदी॥"
+      ],
+      "linesEn": [
+        "vyāpinī vividhākārā vidyāvidyāsvarūpiṇī",
+        "mahākāmeśhanayanakumudāhlādakaumudī"
+      ],
+      "meaningHi": "वे सर्वत्र व्याप्त हैं और अनेक रूप लेती हैं। विद्या और अविद्या दोनों उन्हीं के स्वरूप हैं। महाकामेश के नेत्र यदि रात्रि में खिलने वाले कुमुद हों तो देवी उन्हें खिलाने वाली चाँदनी हैं।",
+      "meaningEn": "She pervades everything and takes many forms, including knowledge and its obscuration. If Mahākāmeśa’s eyes are night-blooming lilies, she is the moonlight that opens them."
+    },
+    {
+      "id": "lalita-sahasranama-88",
+      "number": 88,
+      "labelHi": "श्लोक · ८८",
+      "labelEn": "Verse · 88",
+      "lines": [
+        "भक्तहार्दतमोभेदभानुमद्भानुसन्ततिः।",
+        "शिवदूती शिवाराध्या शिवमूर्तिः शिवंकरी॥"
+      ],
+      "linesEn": [
+        "bhaktahārdatamobhedabhānumadbhānusantatiḥ",
+        "śhivadūtī śhivārādhyā śhivamūrtiḥ śhivaṁkarī"
+      ],
+      "meaningHi": "भक्त के हृदय पर छाए अँधेरे को चीरने वाली सूर्य-किरणों की धारा वही हैं। शिव उनके दूत हैं और शिव ही उनकी आराधना करते हैं। वे शिव का रूप हैं और मंगल करती हैं।",
+      "meaningEn": "She is the stream of sunlight that breaks through the darkness in a devotee’s heart. Śiva is her messenger and her worshipper. She embodies Śiva and brings good into being."
+    },
+    {
+      "id": "lalita-sahasranama-89",
+      "number": 89,
+      "labelHi": "श्लोक · ८९",
+      "labelEn": "Verse · 89",
+      "lines": [
+        "शिवप्रिया शिवपरा शिष्टेष्टा शिष्टपूजिता।",
+        "अप्रमेया स्वप्रकाशा मनोवाचामगोचरा॥"
+      ],
+      "linesEn": [
+        "śhivapriyā śhivaparā śhiṣṭeṣṭā śhiṣṭapūjitā",
+        "aprameyā svaprakāśhā manovāchāmagocharā"
+      ],
+      "meaningHi": "वे शिव की प्रिया हैं और शिव में रत हैं। सज्जन उन्हें अपना इष्ट मानते और पूजते हैं। वे माप से परे हैं, स्वयं प्रकाशमान हैं और मन तथा वाणी की पहुँच के बाहर हैं।",
+      "meaningEn": "She is dear to Śiva and devoted to him. The wise cherish and worship her. Beyond measure and shining by her own light, she lies beyond the reach of mind and speech."
+    },
+    {
+      "id": "lalita-sahasranama-90",
+      "number": 90,
+      "labelHi": "श्लोक · ९०",
+      "labelEn": "Verse · 90",
+      "lines": [
+        "चिच्छक्तिश्चेतनारूपा जडशक्तिर्जडात्मिका।",
+        "गायत्री व्याहृतिः सन्ध्या द्विजबृन्दनिषेविता॥"
+      ],
+      "linesEn": [
+        "chichchhaktiśchetanārūpā jaḍaśhaktirjaḍātmikā",
+        "gāyatrī vyāhṛitiḥ sandhyā dvijabṛindaniṣhevitā"
+      ],
+      "meaningHi": "वे चेतना की शक्ति और चेतन स्वरूप हैं। अचेतन पदार्थ की शक्ति और रूप भी वही हैं। वे गायत्री, पवित्र व्याहृतियाँ और सन्ध्या हैं। द्विजों के समूह उनकी उपासना करते हैं।",
+      "meaningEn": "She is the power of awareness and the form of conscious being. She also underlies the power and substance of insentient matter. She is Gāyatrī, the sacred utterances and the twilight observance honoured by the twice-born."
+    },
+    {
+      "id": "lalita-sahasranama-91",
+      "number": 91,
+      "labelHi": "श्लोक · ९१",
+      "labelEn": "Verse · 91",
+      "lines": [
+        "तत्त्वासना तत्त्वमयी पञ्चकोशान्तरस्थिता।",
+        "निःसीममहिमा नित्ययौवना मदशालिनी॥"
+      ],
+      "linesEn": [
+        "tattvāsanā tattvamayī pañchakośhāntarasthitā",
+        "niḥsīmamahimā nityayauvanā madaśhālinī"
+      ],
+      "meaningHi": "तत्त्व उनके आसन हैं और वे स्वयं तत्त्वस्वरूप हैं। वे अन्नमय आदि पाँच कोशों के भीतर विद्यमान हैं। उनकी महिमा असीम है, उनका यौवन नित्य है और वे आनन्द के मद से शोभित हैं।",
+      "meaningEn": "The principles of existence are her seat and her very substance. She is present within the five sheaths of being. Her greatness has no boundary, her youth never fades and she glows with exhilaration."
+    },
+    {
+      "id": "lalita-sahasranama-92",
+      "number": 92,
+      "labelHi": "श्लोक · ९२",
+      "labelEn": "Verse · 92",
+      "lines": [
+        "मदाघूर्णितरक्ताक्षी मदपाटलगण्डभूः।",
+        "चन्दनद्रवदिग्धाङ्गी चाम्पेयकुसुमप्रिया॥"
+      ],
+      "linesEn": [
+        "madāghūrṇitaraktākṣhī madapāṭalagaṇḍabhūḥ",
+        "chandanadravadigdhāṅgī chāmpeyakusumapriyā"
+      ],
+      "meaningHi": "उनके लाल नेत्र आनन्द के मद में घूमते हैं और उनके कपोल गुलाबी हैं। उनके अंगों पर चन्दन का लेप है और उन्हें चम्पा के फूल प्रिय हैं।",
+      "meaningEn": "Her red-tinged eyes move with exhilaration and her cheeks are flushed. Sandal paste anoints her body, and she loves champaka flowers."
+    },
+    {
+      "id": "lalita-sahasranama-93",
+      "number": 93,
+      "labelHi": "श्लोक · ९३",
+      "labelEn": "Verse · 93",
+      "lines": [
+        "कुशला कोमलाकारा कुरुकुल्ला कुलेश्वरी।",
+        "कुलकुण्डालया कौलमार्गतत्परसेविता॥"
+      ],
+      "linesEn": [
+        "kuśhalā komalākārā kurukullā kuleśvarī",
+        "kulakuṇḍālayā kaulamārgatatparasevitā"
+      ],
+      "meaningHi": "वे निपुण और कोमल रूपवाली हैं। कुरुकुल्ला और कुलेश्वरी उनके नाम हैं। वे कुलकुण्ड में निवास करती हैं और कौल मार्ग में एकाग्र साधक उनकी सेवा करते हैं।",
+      "meaningEn": "Skilful and gentle in form, she is Kurukullā and the sovereign of the Kula. She dwells in the Kula reservoir, attended by those devoted to the Kaula path."
+    },
+    {
+      "id": "lalita-sahasranama-94",
+      "number": 94,
+      "labelHi": "श्लोक · ९४",
+      "labelEn": "Verse · 94",
+      "lines": [
+        "कुमारगणनाथाम्बा तुष्टिः पुष्टिर्मतिर्धृतिः।",
+        "शान्तिः स्वस्तिमती कान्तिर्नन्दिनी विघ्ननाशिनी॥"
+      ],
+      "linesEn": [
+        "kumāragaṇanāthāmbā tuṣṭiḥ puṣṭirmatirdhṛitiḥ",
+        "śhāntiḥ svastimatī kāntirnandinī vighnanāśhinī"
+      ],
+      "meaningHi": "वे कुमार और गणनाथ गणेश की माता हैं। सन्तोष, पोषण, बुद्धि, धैर्य, शान्ति, कल्याण और कान्ति के रूपों में उनकी स्तुति है। वे नन्दिनी हैं और विघ्नों को दूर करती हैं।",
+      "meaningEn": "She is mother to Kumāra and to Gaṇeśa, lord of the hosts. The verse calls her contentment, nourishment, understanding, fortitude, peace, well-being and loveliness. She gives joy and removes obstacles."
+    },
+    {
+      "id": "lalita-sahasranama-95",
+      "number": 95,
+      "labelHi": "श्लोक · ९५",
+      "labelEn": "Verse · 95",
+      "lines": [
+        "तेजोवती त्रिनयना लोलाक्षीकामरूपिणी।",
+        "मालिनी हंसिनी माता मलयाचलवासिनी॥"
+      ],
+      "linesEn": [
+        "tejovatī trinayanā lolākṣhīkāmarūpiṇī",
+        "mālinī haṁsinī mātā malayāchalavāsinī"
+      ],
+      "meaningHi": "वे तेजस्विनी और त्रिनयनी हैं। उनके चंचल नेत्र हैं और वे अपनी इच्छा के अनुसार रूप लेती हैं। वे मालाधारी मालिनी, हंसिनी और माता हैं। मलय पर्वत में उनका निवास है।",
+      "meaningEn": "Radiant and three-eyed, she has lively eyes and can take whatever form she wills. She is the garlanded one, the swan and the mother who dwells on Mount Malaya."
+    },
+    {
+      "id": "lalita-sahasranama-96",
+      "number": 96,
+      "labelHi": "श्लोक · ९६",
+      "labelEn": "Verse · 96",
+      "lines": [
+        "सुमुखी नलिनी सुभ्रूः शोभना सुरनायिका।",
+        "कालकण्ठी कान्तिमती क्षोभिणी सूक्ष्मरूपिणी॥"
+      ],
+      "linesEn": [
+        "sumukhī nalinī subhrūḥ śhobhanā suranāyikā",
+        "kālakaṇṭhī kāntimatī kṣhobhiṇī sūkṣmarūpiṇī"
+      ],
+      "meaningHi": "उनका मुख सुन्दर है। वे कमलिनी-सी हैं, उनकी भौंहें मनोहर हैं और देवताओं की वे नायिका हैं। उनका कंठ मधुर है, वे कान्तिमती हैं, जगत में हलचल जगा सकती हैं और स्वयं सूक्ष्म रूप में रहती हैं।",
+      "meaningEn": "She has a lovely face and brows, lotus beauty and a sweet voice. She leads the gods. Full of radiance, she can set things in motion while remaining subtle in form."
+    },
+    {
+      "id": "lalita-sahasranama-97",
+      "number": 97,
+      "labelHi": "श्लोक · ९७",
+      "labelEn": "Verse · 97",
+      "lines": [
+        "वज्रेश्वरी वामदेवी वयोऽवस्थाविवर्जिता।",
+        "सिद्धेश्वरी सिद्धविद्या सिद्धमाता यशस्विनी॥"
+      ],
+      "linesEn": [
+        "vajreśvarī vāmadevī vayo'vasthāvivarjitā",
+        "siddheśvarī siddhavidyā siddhamātā yaśhasvinī"
+      ],
+      "meaningHi": "वे वज्रेश्वरी और वामदेवी हैं। आयु की बदलती अवस्थाएँ उन्हें सीमित नहीं करतीं। वे सिद्धों की स्वामिनी, सिद्धि देने वाली विद्या और सिद्धों की माता हैं। उनका यश दूर तक फैला है।",
+      "meaningEn": "She is Vajreśvarī and Vāmadevī, beyond the changing stages of age. She is sovereign of the accomplished, their sacred knowledge and their mother, renowned for her glory."
+    },
+    {
+      "id": "lalita-sahasranama-98",
+      "number": 98,
+      "labelHi": "श्लोक · ९८",
+      "labelEn": "Verse · 98",
+      "lines": [
+        "विशुद्धचक्रनिलया रक्तवर्णा त्रिलोचना।",
+        "खट्वाङ्गादिप्रहरणा वदनैकसमन्विता॥"
+      ],
+      "linesEn": [
+        "viśhuddhachakranilayā raktavarṇā trilochanā",
+        "khaṭvāṅgādipraharaṇā vadanaikasamanvitā"
+      ],
+      "meaningHi": "विशुद्ध चक्र में उनका निवास है। उनका वर्ण लाल है, उनके तीन नेत्र और एक मुख है। वे खट्वांग सहित आयुध धारण करती हैं।",
+      "meaningEn": "At the Viśuddha centre she has a red complexion, three eyes and one face. Among her emblems is the staff called the khaṭvāṅga."
+    },
+    {
+      "id": "lalita-sahasranama-99",
+      "number": 99,
+      "labelHi": "श्लोक · ९९",
+      "labelEn": "Verse · 99",
+      "lines": [
+        "पायसान्नप्रिया त्वक्स्था पशुलोकभयंकरी।",
+        "अमृतादिमहाशक्तिसंवृता डाकिनीश्वरी॥"
+      ],
+      "linesEn": [
+        "pāyasānnapriyā tvaksthā paśhulokabhayaṁkarī",
+        "amṛitādimahāśhaktisaṁvṛitā ḍākinīśvarī"
+      ],
+      "meaningHi": "उन्हें पायस प्रिय है और त्वचा उनका अधिष्ठान है। बन्धन में पड़े जीवों के लिए उनका रूप भयकारी है। अमृता आदि महाशक्तियाँ उनके साथ हैं। इस रूप में वे डाकिनीश्वरी हैं।",
+      "meaningEn": "She delights in sweet milk-rice and presides over the skin. Formidable to beings in bondage, she is surrounded by Amṛtā and the other great powers. This is her form as Ḍākinīśvarī."
+    },
+    {
+      "id": "lalita-sahasranama-100",
+      "number": 100,
+      "labelHi": "श्लोक · १००",
+      "labelEn": "Verse · 100",
+      "lines": [
+        "अनाहताब्जनिलया श्यामाभा वदनद्वया।",
+        "दंष्ट्रोज्ज्वलाऽक्षमालादिधरा रुधिरसंस्थिता॥"
+      ],
+      "linesEn": [
+        "anāhatābjanilayā śyāmābhā vadanadvayā",
+        "daṁṣṭrojjvalā'kṣhamālādidharā rudhirasaṁsthitā"
+      ],
+      "meaningHi": "अनाहत के कमल में वे श्याम कान्तिवाली और दो मुखों से युक्त हैं। उनके दाँत दमकते हैं, वे जपमाला आदि धारण करती हैं और रक्त उनका अधिष्ठान है।",
+      "meaningEn": "Within the lotus of Anāhata she is dark-hued and two-faced, her fangs gleaming. She carries a rosary among her emblems and presides over the blood."
+    },
+    {
+      "id": "lalita-sahasranama-101",
+      "number": 101,
+      "labelHi": "श्लोक · १०१",
+      "labelEn": "Verse · 101",
+      "lines": [
+        "कालरात्र्यादिशक्त्यौघवृता स्निग्धौदनप्रिया।",
+        "महावीरेन्द्रवरदा राकिण्यम्बास्वरूपिणी॥"
+      ],
+      "linesEn": [
+        "kālarātryādiśhaktyaughavṛitā snigdhaudanapriyā",
+        "mahāvīrendravaradā rākiṇyambāsvarūpiṇī"
+      ],
+      "meaningHi": "कालरात्रि आदि शक्तियाँ उन्हें घेरे रहती हैं। उन्हें स्निग्ध अन्न प्रिय है। महान वीर साधकों को वर देने वाली यह देवी राकिणी अम्बा का रूप हैं।",
+      "meaningEn": "Kālarātri and the other powers encircle her. She favours rich, unctuous food and grants boons to courageous practitioners. Here she is Mother Rākiṇī."
+    },
+    {
+      "id": "lalita-sahasranama-102",
+      "number": 102,
+      "labelHi": "श्लोक · १०२",
+      "labelEn": "Verse · 102",
+      "lines": [
+        "मणिपूराब्जनिलया वदनत्रयसंयुता।",
+        "वज्रादिकायुधोपेता डामर्यादिभिरावृता॥"
+      ],
+      "linesEn": [
+        "maṇipūrābjanilayā vadanatrayasaṁyutā",
+        "vajrādikāyudhopetā ḍāmaryādibhirāvṛitā"
+      ],
+      "meaningHi": "मणिपूर के कमल में उनके तीन मुख हैं। वे वज्र आदि आयुधों से युक्त हैं और डामरी आदि शक्तियाँ उनके चारों ओर हैं।",
+      "meaningEn": "She abides in the lotus of Maṇipūra with three faces. She bears the thunderbolt and other emblems, surrounded by Ḍāmarī and her companion powers."
+    },
+    {
+      "id": "lalita-sahasranama-103",
+      "number": 103,
+      "labelHi": "श्लोक · १०३",
+      "labelEn": "Verse · 103",
+      "lines": [
+        "रक्तवर्णा मांसनिष्ठा गुडान्नप्रीतमानसा।",
+        "समस्तभक्तसुखदा लाकिन्यम्बास्वरूपिणी॥"
+      ],
+      "linesEn": [
+        "raktavarṇā māṁsaniṣṭhā guḍānnaprītamānasā",
+        "samastabhaktasukhadā lākinyambāsvarūpiṇī"
+      ],
+      "meaningHi": "उनका वर्ण लाल है और मांस उनका अधिष्ठान है। उन्हें गुड़ से बना अन्न प्रिय है। वे अपने भक्तों को सुख देती हैं। इस रूप में वे लाकिनी अम्बा हैं।",
+      "meaningEn": "Red in colour, she presides over flesh and enjoys rice sweetened with jaggery. She gives happiness to all her devotees. This is her form as Mother Lākinī."
+    },
+    {
+      "id": "lalita-sahasranama-104",
+      "number": 104,
+      "labelHi": "श्लोक · १०४",
+      "labelEn": "Verse · 104",
+      "lines": [
+        "स्वाधिष्ठानाम्बुजगता चतुर्वक्त्रमनोहरा।",
+        "शूलाद्यायुधसंपन्ना पीतवर्णाऽतिगर्विता॥"
+      ],
+      "linesEn": [
+        "svādhiṣṭhānāmbujagatā chaturvaktramanoharā",
+        "śhūlādyāyudhasaṁpannā pītavarṇā'tigarvitā"
+      ],
+      "meaningHi": "स्वाधिष्ठान के कमल में उनके चार मनोहर मुख हैं। वे शूल आदि आयुधों से युक्त हैं। उनका वर्ण पीला है और वे अपने तेज में गरिमामयी हैं।",
+      "meaningEn": "She dwells in the Svādhiṣṭhāna lotus, lovely with four faces and bearing the spear and other emblems. Yellow in hue, she is proud in her splendour."
+    },
+    {
+      "id": "lalita-sahasranama-105",
+      "number": 105,
+      "labelHi": "श्लोक · १०५",
+      "labelEn": "Verse · 105",
+      "lines": [
+        "मेदोनिष्ठा मधुप्रीता बन्धिन्यादिसमन्विता।",
+        "दध्यन्नासक्तहृदया काकिनीरूपधारिणी॥"
+      ],
+      "linesEn": [
+        "medoniṣṭhā madhuprītā bandhinyādisamanvitā",
+        "dadhyannāsaktahṛidayā kākinīrūpadhāriṇī"
+      ],
+      "meaningHi": "मेद अर्थात् शरीर की वसा उनका अधिष्ठान है। उन्हें मधु प्रिय है और बन्धिनी आदि शक्तियाँ उनके साथ हैं। दही-भात उन्हें भाता है। यहाँ उनका नाम काकिनी है।",
+      "meaningEn": "She presides over the body’s fat and delights in honey. Bandhinī and the other powers attend her. She favours rice with curds. Here her name is Kākinī."
+    },
+    {
+      "id": "lalita-sahasranama-106",
+      "number": 106,
+      "labelHi": "श्लोक · १०६",
+      "labelEn": "Verse · 106",
+      "lines": [
+        "मूलाधाराम्बुजारूढा पञ्चवक्त्राऽस्थिसंस्थिता।",
+        "अङ्कुशादिप्रहरणा वरदादिनिषेविता॥"
+      ],
+      "linesEn": [
+        "mūlādhārāmbujārūḍhā pañchavaktrā'sthisaṁsthitā",
+        "aṅkuśhādipraharaṇā varadādiniṣhevitā"
+      ],
+      "meaningHi": "मूलाधार के कमल में वे पाँच मुखोंवाली हैं और अस्थियों में स्थित हैं। वे अंकुश आदि धारण करती हैं तथा वरदा आदि देवियाँ उनकी सेवा करती हैं।",
+      "meaningEn": "In the Mūlādhāra lotus she has five faces and presides over the bones. She carries the goad and other emblems, attended by Varadā and her companions."
+    },
+    {
+      "id": "lalita-sahasranama-107",
+      "number": 107,
+      "labelHi": "श्लोक · १०७",
+      "labelEn": "Verse · 107",
+      "lines": [
+        "मुद्गौदनासक्तचित्ता साकिन्यम्बास्वरूपिणी।",
+        "आज्ञाचक्राब्जनिलया शुक्लवर्णा षडानना॥"
+      ],
+      "linesEn": [
+        "mudgaudanāsaktachittā sākinyambāsvarūpiṇī",
+        "ājñāchakrābjanilayā śhuklavarṇā ṣhaḍānanā"
+      ],
+      "meaningHi": "मूँग मिले अन्न में प्रीति रखने वाली देवी यहाँ साकिनी अम्बा हैं। इसके बाद आज्ञाचक्र के कमल में वे श्वेत वर्ण और छह मुखों के साथ विराजती हैं।",
+      "meaningEn": "Fond of rice cooked with mung beans, she appears here as Mother Sākinī. The verse then moves to the Ājñā lotus, where she is white in colour and six-faced."
+    },
+    {
+      "id": "lalita-sahasranama-108",
+      "number": 108,
+      "labelHi": "श्लोक · १०८",
+      "labelEn": "Verse · 108",
+      "lines": [
+        "मज्जासंस्था हंसवतीमुख्यशक्तिसमन्विता।",
+        "हरिद्रान्नैकरसिका हाकिनीरूपधारिणी॥"
+      ],
+      "linesEn": [
+        "majjāsaṁsthā haṁsavatīmukhyaśhaktisamanvitā",
+        "haridrānnaikarasikā hākinīrūpadhāriṇī"
+      ],
+      "meaningHi": "मज्जा उनका अधिष्ठान है। हंसवती आदि प्रधान शक्तियाँ उनके साथ हैं। हल्दी से बने अन्न में उनका विशेष अनुराग है। यह उनका हाकिनी रूप है।",
+      "meaningEn": "She presides over the marrow, accompanied by Haṃsavatī and the other leading powers. Her favoured food is rice prepared with turmeric. This is her form as Hākinī."
+    },
+    {
+      "id": "lalita-sahasranama-109",
+      "number": 109,
+      "labelHi": "श्लोक · १०९",
+      "labelEn": "Verse · 109",
+      "lines": [
+        "सहस्रदलपद्मस्था सर्ववर्णोपशोभिता।",
+        "सर्वायुधधरा शुक्लसंस्थिता सर्वतोमुखी॥"
+      ],
+      "linesEn": [
+        "sahasradalapadmasthā sarvavarṇopaśhobhitā",
+        "sarvāyudhadharā śhuklasaṁsthitā sarvatomukhī"
+      ],
+      "meaningHi": "सहस्रदल कमल में वे सभी रंगों से शोभित हैं। उनके हाथों में सभी आयुध हैं। शुक्र धातु उनका अधिष्ठान है और उनके मुख सभी दिशाओं में हैं।",
+      "meaningEn": "In the thousand-petalled lotus she shines with every colour, bearing every divine emblem. She presides over the reproductive essence, her faces turned in every direction."
+    },
+    {
+      "id": "lalita-sahasranama-110",
+      "number": 110,
+      "labelHi": "श्लोक · ११०",
+      "labelEn": "Verse · 110",
+      "lines": [
+        "सर्वौदनप्रीतचित्ता याकिन्यम्बास्वरूपिणी।",
+        "स्वाहा स्वधाऽमतिर्मेधा श्रुतिः स्मृतिरनुत्तमा॥"
+      ],
+      "linesEn": [
+        "sarvaudanaprītachittā yākinyambāsvarūpiṇī",
+        "svāhā svadhā'matirmedhā śrutiḥ smṛitiranuttamā"
+      ],
+      "meaningHi": "याकिनी अम्बा को हर तरह का पका अन्न प्रिय है। देवों को अर्पण में वे स्वाहा हैं और पितरों के अर्पण में स्वधा। अज्ञान और उसे समझने वाली मेधा, श्रुति और स्मृति भी उनके रूप हैं। उनसे बढ़कर कोई नहीं।",
+      "meaningEn": "As Mother Yākinī she delights in every kind of cooked rice. She is Svāhā in offerings to the gods and Svadhā in offerings to the ancestors. Both unknowing and the intelligence that grasps are hers, as are revelation and remembered tradition. None surpasses her."
+    },
+    {
+      "id": "lalita-sahasranama-111",
+      "number": 111,
+      "labelHi": "श्लोक · १११",
+      "labelEn": "Verse · 111",
+      "lines": [
+        "पुण्यकीर्तिः पुण्यलभ्या पुण्यश्रवणकीर्तना।",
+        "पुलोमजार्चिता बन्धमोचनी वर्वरालका॥"
+      ],
+      "linesEn": [
+        "puṇyakīrtiḥ puṇyalabhyā puṇyaśravaṇakīrtanā",
+        "pulomajārchitā bandhamochanī varvarālakā"
+      ],
+      "meaningHi": "उनकी कीर्ति पावन है। पुण्य से उनकी प्राप्ति होती है और उनकी स्तुति सुनना या गाना पुण्य माना जाता है। पुलोमा की पुत्री शची उनकी पूजा करती हैं। वे बन्धन खोलती हैं। उनके बाल घुँघराले हैं।",
+      "meaningEn": "Her fame is sacred. She is reached through merit, and hearing or singing her praise is itself held to be meritorious. Śacī, daughter of Pulomā, worships her. She loosens bonds, and curls frame her face."
+    },
+    {
+      "id": "lalita-sahasranama-112",
+      "number": 112,
+      "labelHi": "श्लोक · ११२",
+      "labelEn": "Verse · 112",
+      "lines": [
+        "विमर्शरूपिणी विद्या वियदादिजगत्प्रसूः।",
+        "सर्वव्याधिप्रशमनी सर्वमृत्युनिवारिणी॥"
+      ],
+      "linesEn": [
+        "vimarśharūpiṇī vidyā viyadādijagatprasūḥ",
+        "sarvavyādhipraśhamanī sarvamṛityunivāriṇī"
+      ],
+      "meaningHi": "वे विमर्श अर्थात् अपने स्वरूप के बोध की शक्ति हैं। विद्या की अधिष्ठात्री देवी जगन्माता हैं और सम्पूर्ण आकाश में व्याप्त हैं। वे सभी व्याधियों को शान्त करने और हर प्रकार की मृत्यु को दूर करने वाली कही गई हैं।",
+      "meaningEn": "She is the power of reflective awareness, the goddess of knowledge and mother of the universe, pervading the whole sky. The hymn invokes her as the one who allays every affliction and wards off death in all its forms."
+    },
+    {
+      "id": "lalita-sahasranama-113",
+      "number": 113,
+      "labelHi": "श्लोक · ११३",
+      "labelEn": "Verse · 113",
+      "lines": [
+        "अग्रगण्याऽचिन्त्यरूपा कलिकल्मषनाशिनी।",
+        "कात्यायनी कालहन्त्री कमलाक्षनिषेविता॥"
+      ],
+      "linesEn": [
+        "agragaṇyā'chintyarūpā kalikalmaṣhanāśhinī",
+        "kātyāyanī kālahantrī kamalākṣhaniṣhevitā"
+      ],
+      "meaningHi": "वे सबसे अग्रगण्य हैं। उनका स्वरूप विचार की पहुँच से परे है। वे कलियुग का कल्मष मिटाती हैं। कात्यायनी के रूप में वे काल का भी अन्त करती हैं। कमलनयन विष्णु उनकी उपासना करते हैं।",
+      "meaningEn": "Foremost among all, she has a form beyond the reach of thought. She dispels the stains of the Kali age. As Kātyāyanī she overcomes time itself. Lotus-eyed Viṣṇu worships her."
+    },
+    {
+      "id": "lalita-sahasranama-114",
+      "number": 114,
+      "labelHi": "श्लोक · ११४",
+      "labelEn": "Verse · 114",
+      "lines": [
+        "ताम्बूलपूरितमुखी दाडिमीकुसुमप्रभा।",
+        "मृगाक्षी मोहिनी मुख्या मृडानी मित्ररूपिणी॥"
+      ],
+      "linesEn": [
+        "tāmbūlapūritamukhī dāḍimīkusumaprabhā",
+        "mṛigākṣhī mohinī mukhyā mṛiḍānī mitrarūpiṇī"
+      ],
+      "meaningHi": "पान से रँगे उनके मुख की आभा अनार के फूल जैसी है। वे मृगनयनी, मन मोहने वाली और शक्ति-देवियों में मुख्य हैं। वे मृड की प्रिया और मित्र का स्वरूप हैं।",
+      "meaningEn": "Her mouth is bright with betel, her colour that of a pomegranate flower. Doe-eyed and enchanting, she is foremost among the powers, beloved of Mṛḍa and present in the form of Mitra."
+    },
+    {
+      "id": "lalita-sahasranama-115",
+      "number": 115,
+      "labelHi": "श्लोक · ११५",
+      "labelEn": "Verse · 115",
+      "lines": [
+        "नित्यतृप्ता भक्तनिधिर्नियन्त्री निखिलेश्वरी।",
+        "मैत्र्यादिवासनालभ्या महाप्रलयसाक्षिणी॥"
+      ],
+      "linesEn": [
+        "nityatṛiptā bhaktanidhirniyantrī nikhileśvarī",
+        "maitryādivāsanālabhyā mahāpralayasākṣhiṇī"
+      ],
+      "meaningHi": "वे नित्य तृप्त हैं और भक्तों के लिए निधि हैं। सबका नियमन उन्हीं के हाथ में है और वे सबकी अधीश्वरी हैं। मैत्री जैसे सद्भावों से वे प्राप्त होती हैं और महाप्रलय की भी साक्षी हैं।",
+      "meaningEn": "Forever content, she is her devotees’ treasure, the one who orders all and is sovereign over all. She is approached through dispositions such as friendship and witnesses even the great dissolution."
+    },
+    {
+      "id": "lalita-sahasranama-116",
+      "number": 116,
+      "labelHi": "श्लोक · ११६",
+      "labelEn": "Verse · 116",
+      "lines": [
+        "परा शक्तिः परा निष्ठा प्रज्ञानघनरूपिणी।",
+        "माध्वीपानालसा मत्ता मातृकावर्णरूपिणी॥"
+      ],
+      "linesEn": [
+        "parā śhaktiḥ parā niṣṭhā prajñānaghanarūpiṇī",
+        "mādhvīpānālasā mattā mātṛikāvarṇarūpiṇī"
+      ],
+      "meaningHi": "वे पराशक्ति, परम निष्ठा और अखण्ड प्रज्ञान का स्वरूप हैं। माध्वी के पान से वे अलस और आनन्दमग्न हैं। मातृका अर्थात् वर्णमाला के अक्षर उन्हीं का रूप हैं।",
+      "meaningEn": "She is the supreme power and ultimate ground, undivided awareness itself. The verse pictures her languid and exhilarated by mādhvī wine. The mother letters of the alphabet are her form."
+    },
+    {
+      "id": "lalita-sahasranama-117",
+      "number": 117,
+      "labelHi": "श्लोक · ११७",
+      "labelEn": "Verse · 117",
+      "lines": [
+        "महाकैलासनिलया मृणालमृदुदोर्लता।",
+        "महनीया दयामूर्तिर्महासाम्राज्यशालिनी॥"
+      ],
+      "linesEn": [
+        "mahākailāsanilayā mṛiṇālamṛidudorlatā",
+        "mahanīyā dayāmūrtirmahāsāmrājyaśhālinī"
+      ],
+      "meaningHi": "वे महाकैलास में विराजती हैं और उनकी भुजाएँ कोमल मृणाल-दण्डों जैसी हैं। वे आराधना के योग्य, करुणा की प्रतिमूर्ति और महासाम्राज्य की दायिनी हैं।",
+      "meaningEn": "She dwells on great Kailāsa, her arms as graceful as lotus stalks. Worthy of worship, she embodies compassion and grants great sovereignty."
+    },
+    {
+      "id": "lalita-sahasranama-118",
+      "number": 118,
+      "labelHi": "श्लोक · ११८",
+      "labelEn": "Verse · 118",
+      "lines": [
+        "आत्मविद्या महाविद्या श्रीविद्या कामसेविता।",
+        "श्रीषोडशाक्षरीविद्या त्रिकूटा कामकोटिका॥"
+      ],
+      "linesEn": [
+        "ātmavidyā mahāvidyā śrīvidyā kāmasevitā",
+        "śrīṣhoḍaśhākṣharīvidyā trikūṭā kāmakoṭikā"
+      ],
+      "meaningHi": "आत्मविद्या, महाविद्या और श्रीविद्या उन्हीं के रूप हैं। कामदेव उनकी सेवा करते हैं। वे श्रीविद्या की सोलह अक्षरों और तीन कूटों वाली मन्त्र-देह से अभिन्न हैं और कामकोटिका कहलाती हैं।",
+      "meaningEn": "Knowledge of the Self, the great sacred knowledge and Śrīvidyā are names of hers. Kāma attends her. She is identified with the sixteen-syllabled mantra, its crowning section and its three divisions, and is called Kāmakoṭikā."
+    },
+    {
+      "id": "lalita-sahasranama-119",
+      "number": 119,
+      "labelHi": "श्लोक · ११९",
+      "labelEn": "Verse · 119",
+      "lines": [
+        "कटाक्षकिङ्करीभूतकमलाकोटिसेविता।",
+        "शिरःस्थिता चन्द्रनिभा भालस्थेन्द्रधनुःप्रभा॥"
+      ],
+      "linesEn": [
+        "kaṭākṣhakiṅkarībhūtakamalākoṭisevitā",
+        "śhiraḥsthitā chandranibhā bhālasthendradhanuḥprabhā"
+      ],
+      "meaningHi": "देवी के एक कटाक्ष से असंख्य लक्ष्मियाँ उनकी सेवा में तत्पर हो जाती हैं। मस्तक में वे चन्द्रमा जैसी शोभती हैं और ललाट में इन्द्रधनुष जैसी दमकती हैं।",
+      "meaningEn": "A single sidelong glance makes countless forms of Lakṣmī her attendants. At the head she shines like the moon, and at the forehead she gleams like a rainbow."
+    },
+    {
+      "id": "lalita-sahasranama-120",
+      "number": 120,
+      "labelHi": "श्लोक · १२०",
+      "labelEn": "Verse · 120",
+      "lines": [
+        "हृदयस्था रविप्रख्या त्रिकोणान्तरदीपिका।",
+        "दाक्षायणी दैत्यहन्त्री दक्षयज्ञविनाशिनी॥"
+      ],
+      "linesEn": [
+        "hṛidayasthā raviprakhyā trikoṇāntaradīpikā",
+        "dākṣhāyaṇī daityahantrī dakṣhayajñavināśhinī"
+      ],
+      "meaningHi": "हृदय में उनकी आभा सूर्य जैसी है। पवित्र त्रिकोण के भीतर वे दीपिका हैं। वे दक्ष की पुत्री दाक्षायणी हैं, जिन्होंने दैत्यों का और दक्ष के यज्ञ का विनाश किया।",
+      "meaningEn": "In the heart she is bright as the sun, and within the sacred triangle she is the lamp. She is Dākṣāyaṇī, daughter of Dakṣa, destroyer of demons and of Dakṣa’s sacrifice."
+    },
+    {
+      "id": "lalita-sahasranama-121",
+      "number": 121,
+      "labelHi": "श्लोक · १२१",
+      "labelEn": "Verse · 121",
+      "lines": [
+        "दरान्दोलितदीर्घाक्षी दरहासोज्ज्वलन्मुखी।",
+        "गुरुमूर्तिर्गुणनिधिर्गोमाता गुहजन्मभूः॥"
+      ],
+      "linesEn": [
+        "darāndolitadīrghākṣhī darahāsojjvalanmukhī",
+        "gurumūrtirguṇanidhirgomātā guhajanmabhūḥ"
+      ],
+      "meaningHi": "उनके लम्बे नेत्र धीरे-से डोलते हैं और मन्द हँसी उनके मुख को उजला कर देती है। वे गुरु का रूप, गुणों की निधि और गोमाता हैं। गुह अर्थात् स्कन्द की जननी भी वही हैं।",
+      "meaningEn": "Her long eyes move gently and a slight smile lights her face. She takes the form of the teacher, is a treasury of virtues and is honoured as the mother-cow. She is the mother of Guha, Skanda."
+    },
+    {
+      "id": "lalita-sahasranama-122",
+      "number": 122,
+      "labelHi": "श्लोक · १२२",
+      "labelEn": "Verse · 122",
+      "lines": [
+        "देवेशी दण्डनीतिस्था दहराकाशरूपिणी।",
+        "प्रतिपन्मुख्यराकान्ततिथिमण्डलपूजिता॥"
+      ],
+      "linesEn": [
+        "deveśhī daṇḍanītisthā daharākāśharūpiṇī",
+        "pratipanmukhyarākāntatithimaṇḍalapūjitā"
+      ],
+      "meaningHi": "वे देवों की अधीश्वरी हैं और दण्डनीति में स्थित हैं। हृदय का सूक्ष्म आकाश उन्हीं का स्वरूप है। प्रतिपदा से पूर्णिमा तक चन्द्रमा की कलाओं में उनका ध्यान किया जाता है।",
+      "meaningEn": "Sovereign of the gods, she upholds just government and is the subtle space within the heart. She is contemplated in the moon’s phases from the first day of the fortnight to the full moon."
+    },
+    {
+      "id": "lalita-sahasranama-123",
+      "number": 123,
+      "labelHi": "श्लोक · १२३",
+      "labelEn": "Verse · 123",
+      "lines": [
+        "कलात्मिका कलानाथा काव्यालापविनोदिनी।",
+        "सचामररमावाणीसव्यदक्षिणसेविता॥"
+      ],
+      "linesEn": [
+        "kalātmikā kalānāthā kāvyālāpavinodinī",
+        "sachāmararamāvāṇīsavyadakṣhiṇasevitā"
+      ],
+      "meaningHi": "वे कलाओं की आत्मा और उनकी अधीश्वरी हैं। उन्हें काव्यालाप में आनन्द आता है। रमा और वाणी दोनों ओर चँवर लेकर उनकी सेवा करती हैं।",
+      "meaningEn": "She is the soul and mistress of the arts and delights in the utterance of poetry. Ramā and Vāṇī, Lakṣmī and Sarasvatī, stand at her sides with flywhisks."
+    },
+    {
+      "id": "lalita-sahasranama-124",
+      "number": 124,
+      "labelHi": "श्लोक · १२४",
+      "labelEn": "Verse · 124",
+      "lines": [
+        "आदिशक्तिरमेयाऽऽत्मा परमा पावनाकृतिः।",
+        "अनेककोटिब्रह्माण्डजननी दिव्यविग्रहा॥"
+      ],
+      "linesEn": [
+        "ādiśhaktirameyā''tmā paramā pāvanākṛitiḥ",
+        "anekakoṭibrahmāṇḍajananī divyavigrahā"
+      ],
+      "meaningHi": "वे आदिशक्ति हैं। उनका स्वरूप माप से परे है। वे सर्वोच्च हैं और उनका रूप पावन करता है। असंख्य ब्रह्माण्डों की जननी का विग्रह दिव्य है।",
+      "meaningEn": "She is the original power, immeasurable in her being, supreme and purifying in form. This divine figure is mother to countless universes."
+    },
+    {
+      "id": "lalita-sahasranama-125",
+      "number": 125,
+      "labelHi": "श्लोक · १२५",
+      "labelEn": "Verse · 125",
+      "lines": [
+        "क्लींकारी केवला गुह्या कैवल्यपददायिनी।",
+        "त्रिपुरा त्रिजगद्वन्द्या त्रिमूर्तिस्त्रिदशेश्वरी॥"
+      ],
+      "linesEn": [
+        "klīṁkārī kevalā guhyā kaivalyapadadāyinī",
+        "tripurā trijagadvandyā trimūrtistridaśheśvarī"
+      ],
+      "meaningHi": "क्लीं बीज की अधिष्ठात्री, केवल सत्य और रहस्य की मूर्ति वही हैं। वे मुक्ति देती हैं। वे त्रिपुरा हैं, तीनों लोकों द्वारा वन्दित हैं, त्रिमूर्ति हैं और देवताओं की भी अधीश्वरी हैं।",
+      "meaningEn": "She presides over the syllable Klīṃ, is the One and the hidden mystery, and grants liberation. She is Tripurā, revered in the three worlds, embodying the three divine forms and sovereign over the gods."
+    },
+    {
+      "id": "lalita-sahasranama-126",
+      "number": 126,
+      "labelHi": "श्लोक · १२६",
+      "labelEn": "Verse · 126",
+      "lines": [
+        "त्र्यक्षरी दिव्यगन्धाढ्या सिन्दूरतिलकाञ्चिता।",
+        "उमा शैलेन्द्रतनया गौरी गन्धर्वसेविता॥"
+      ],
+      "linesEn": [
+        "tryakṣharī divyagandhāḍhyā sindūratilakāñchitā",
+        "umā śhailendratanayā gaurī gandharvasevitā"
+      ],
+      "meaningHi": "वे तीन अक्षरों की विद्या हैं, उनकी सुगन्ध दिव्य है और वे सिन्दूर के तिलक से सुशोभित हैं। वे उमा हैं, शैलेन्द्र की पुत्री और गौरी हैं। गन्धर्व उनकी सेवा करते हैं।",
+      "meaningEn": "She is the three-syllabled sacred knowledge, divinely fragrant and adorned with a vermilion mark. She is Umā, Gaurī, daughter of the mountain king, attended by the celestial musicians."
+    },
+    {
+      "id": "lalita-sahasranama-127",
+      "number": 127,
+      "labelHi": "श्लोक · १२७",
+      "labelEn": "Verse · 127",
+      "lines": [
+        "विश्वगर्भा स्वर्णगर्भाऽवरदा वागधीश्वरी।",
+        "ध्यानगम्याऽपरिच्छेद्या ज्ञानदा ज्ञानविग्रहा॥"
+      ],
+      "linesEn": [
+        "viśvagarbhā svarṇagarbhā'varadā vāgadhīśvarī",
+        "dhyānagamyā'parichchhedyā jñānadā jñānavigrahā"
+      ],
+      "meaningHi": "वे विश्व को अपने गर्भ में धारण करती हैं और स्वर्णगर्भा कहलाती हैं। अवरदा रूप में वे दुष्ट असुरों का दमन करती हैं। वे वाणी की अधीश्वरी हैं। ध्यान में उनका अनुभव होता है। वे असीम हैं, ज्ञान देती हैं और स्वयं ज्ञानस्वरूप हैं।",
+      "meaningEn": "She bears the universe within her and is called the golden womb. As Avaradā she overcomes evil powers. She rules speech and is known through meditation. Boundless, she gives knowledge and is knowledge itself."
+    },
+    {
+      "id": "lalita-sahasranama-128",
+      "number": 128,
+      "labelHi": "श्लोक · १२८",
+      "labelEn": "Verse · 128",
+      "lines": [
+        "सर्ववेदान्तसंवेद्या सत्यानन्दस्वरूपिणी।",
+        "लोपामुद्रार्चिता लीलाक्लृप्तब्रह्माण्डमण्डला॥"
+      ],
+      "linesEn": [
+        "sarvavedāntasaṁvedyā satyānandasvarūpiṇī",
+        "lopāmudrārchitā līlāklṛiptabrahmāṇḍamaṇḍalā"
+      ],
+      "meaningHi": "सभी वेदान्त वाक्यों से जानने योग्य सत्य वही हैं। सत्य, आनन्द और चैतन्य उनका स्वरूप है। लोपामुद्रा ने उनकी आराधना की। जगत की रचना उनके लिए लीला है।",
+      "meaningEn": "She is the reality to which all Vedānta points, whose nature is truth, bliss and consciousness. Lopāmudrā worshipped her. For her, the bringing-forth of the universe is play."
+    },
+    {
+      "id": "lalita-sahasranama-129",
+      "number": 129,
+      "labelHi": "श्लोक · १२९",
+      "labelEn": "Verse · 129",
+      "lines": [
+        "अदृश्या दृश्यरहिता विज्ञात्री वेद्यवर्जिता।",
+        "योगिनी योगदा योग्या योगानन्दा युगन्धरा॥"
+      ],
+      "linesEn": [
+        "adṛiśyā dṛiśyarahitā vijñātrī vedyavarjitā",
+        "yoginī yogadā yogyā yogānandā yugandharā"
+      ],
+      "meaningHi": "वे आँखों से दिखाई नहीं देतीं और दृश्य से परे हैं। वे जानने वाली हैं, जिनके लिए जानने को कोई अलग वस्तु नहीं है। वे योगिनी हैं, योग देती हैं, योग से पाई जाती हैं और योग का आनन्द हैं। वे युगों को धारण करती हैं।",
+      "meaningEn": "She is unseen and beyond the field of sight. She is the knower for whom no separate object of knowledge remains. As yoginī she grants yoga, is reached through it and embodies its joy. She sustains the ages."
+    },
+    {
+      "id": "lalita-sahasranama-130",
+      "number": 130,
+      "labelHi": "श्लोक · १३०",
+      "labelEn": "Verse · 130",
+      "lines": [
+        "इच्छाशक्तिज्ञानशक्तिक्रियाशक्तिस्वरूपिणी।",
+        "सर्वाधारा सुप्रतिष्ठा सदसद्रूपधारिणी॥"
+      ],
+      "linesEn": [
+        "ichchhāśhaktijñānaśhaktikriyāśhaktisvarūpiṇī",
+        "sarvādhārā supratiṣṭhā sadasadrūpadhāriṇī"
+      ],
+      "meaningHi": "इच्छा, ज्ञान और क्रिया की शक्तियाँ उनके स्वरूप हैं। वे सबका आधार और सुप्रतिष्ठित हैं। जो सत् है और जो असत् कहा जाता है, उस भेद को भी उनका स्वरूप समेटता है।",
+      "meaningEn": "The powers of willing, knowing and acting are her forms. She supports all and is firmly established. Her nature includes what is called existent and what is called non-existent."
+    },
+    {
+      "id": "lalita-sahasranama-131",
+      "number": 131,
+      "labelHi": "श्लोक · १३१",
+      "labelEn": "Verse · 131",
+      "lines": [
+        "अष्टमूर्तिरजाजैत्री लोकयात्राविधायिनी।",
+        "एकाकिनी भूमरूपा निर्द्वैता द्वैतवर्जिता॥"
+      ],
+      "linesEn": [
+        "aṣṭamūrtirajājaitrī lokayātrāvidhāyinī",
+        "ekākinī bhūmarūpā nirdvaitā dvaitavarjitā"
+      ],
+      "meaningHi": "वे अष्टमूर्ति, अजन्मा और विजयी हैं। लोकों की व्यवस्था वे ही करती हैं। वे अकेली हैं, पर उनका स्वरूप विराट है और उनमें द्वैत नहीं। वेदान्त जिसका उपदेश करता है, वह अद्वैत उनसे जाना जाता है।",
+      "meaningEn": "She has eight forms, is unborn and victorious, and orders the course of the worlds. Alone yet vast, she is beyond duality. Vedānta reveals her through its teaching of nonduality."
+    },
+    {
+      "id": "lalita-sahasranama-132",
+      "number": 132,
+      "labelHi": "श्लोक · १३२",
+      "labelEn": "Verse · 132",
+      "lines": [
+        "अन्नदा वसुदा वृद्धा ब्रह्मात्मैक्यस्वरूपिणी।",
+        "बृहती ब्राह्मणी ब्राह्मी ब्रह्मानन्दा बलिप्रिया॥"
+      ],
+      "linesEn": [
+        "annadā vasudā vṛiddhā brahmātmaikyasvarūpiṇī",
+        "bṛihatī brāhmaṇī brāhmī brahmānandā balipriyā"
+      ],
+      "meaningHi": "वे अन्न और धन देती हैं। वे पुरातन हैं और ब्रह्म तथा आत्मा की एकता उन्हीं का स्वरूप है। बृहती, ब्राह्मणी और ब्राह्मी उनके नाम हैं। वे ब्रह्मानन्द हैं और बलि-भेंट उन्हें प्रिय है।",
+      "meaningEn": "She gives food and wealth. Ancient and vast, she embodies the unity of Brahman and the self. The verse calls her Bṛhatī, Brāhmaṇī and Brāhmī. She is the bliss of Brahman and delights in the offering called bali."
+    },
+    {
+      "id": "lalita-sahasranama-133",
+      "number": 133,
+      "labelHi": "श्लोक · १३३",
+      "labelEn": "Verse · 133",
+      "lines": [
+        "भाषारूपा बृहत्सेना भावाभावविवर्जिता।",
+        "सुखाराध्या शुभकरी शोभनासुलभागतिः॥"
+      ],
+      "linesEn": [
+        "bhāṣhārūpā bṛihatsenā bhāvābhāvavivarjitā",
+        "sukhārādhyā śhubhakarī śhobhanāsulabhāgatiḥ"
+      ],
+      "meaningHi": "भाषा उनका रूप है, विशाल सेनाएँ उनकी हैं और वे भाव तथा अभाव से परे हैं। उनकी आराधना सहज है। वे कल्याण करती हैं, शोभामयी हैं और उन तक पहुँचना सुलभ है।",
+      "meaningEn": "Speech is her form and vast armies are hers. She is beyond both presence and absence. She is easily worshipped, brings good, and is radiant and readily approached."
+    },
+    {
+      "id": "lalita-sahasranama-134",
+      "number": 134,
+      "labelHi": "श्लोक · १३४",
+      "labelEn": "Verse · 134",
+      "lines": [
+        "राजराजेश्वरी राज्यदायिनी राज्यवल्लभा।",
+        "राजत्कृपा राजपीठनिवेशितनिजाश्रिता॥"
+      ],
+      "linesEn": [
+        "rājarājeśvarī rājyadāyinī rājyavallabhā",
+        "rājatkṛipā rājapīṭhaniveśhitanijāśritā"
+      ],
+      "meaningHi": "वे राजाओं की अधीश्वरी, राज्य देने वाली और राज्य की प्रिय हैं। जिन्हें वे अपना मानती हैं, उन पर कृपा करती हैं। राजसी कृपा उनकी है और अपने आश्रित को वे राजपीठ पर प्रतिष्ठित करती हैं।",
+      "meaningEn": "Queen over kings, she grants sovereignty and cherishes the realm. She loves those whom she accepts as her own. With a sovereign’s favour she seats the one who takes refuge in her upon a throne."
+    },
+    {
+      "id": "lalita-sahasranama-135",
+      "number": 135,
+      "labelHi": "श्लोक · १३५",
+      "labelEn": "Verse · 135",
+      "lines": [
+        "राज्यलक्ष्मीः कोशनाथा चतुरङ्गबलेश्वरी।",
+        "साम्राज्यदायिनी सत्यसन्धा सागरमेखला॥"
+      ],
+      "linesEn": [
+        "rājyalakṣmīḥ kośhanāthā chaturaṅgabaleśvarī",
+        "sāmrājyadāyinī satyasandhā sāgaramekhalā"
+      ],
+      "meaningHi": "वे राज्य की लक्ष्मी, कोष की नाथ और चार अंगों वाली सेना की अधीश्वरी हैं। वे साम्राज्य देती हैं, सत्य की प्रतिज्ञा निभाती हैं और समुद्र को मेखला की तरह धारण करती हैं।",
+      "meaningEn": "She is the prosperity of the realm, mistress of its treasury and sovereign of its fourfold army. She grants empire and is true to her promise. The ocean encircles her like a girdle."
+    },
+    {
+      "id": "lalita-sahasranama-136",
+      "number": 136,
+      "labelHi": "श्लोक · १३६",
+      "labelEn": "Verse · 136",
+      "lines": [
+        "दीक्षिता दैत्यशमनी सर्वलोकवशंकरी।",
+        "सर्वार्थदात्री सावित्री सच्चिदानन्दरूपिणी॥"
+      ],
+      "linesEn": [
+        "dīkṣhitā daityaśhamanī sarvalokavaśhaṁkarī",
+        "sarvārthadātrī sāvitrī sachchidānandarūpiṇī"
+      ],
+      "meaningHi": "वे दीक्षा ग्रहण किए हुए साधना-रूप में हैं और दैत्यों का शमन करती हैं। सभी लोक उनके वश में हैं। वे समस्त पुरुषार्थ देती हैं। सावित्री हैं और सत्, चित् तथा आनन्द उनका स्वरूप है।",
+      "meaningEn": "She is the consecrated one who subdues hostile powers and holds all worlds under her sway. She grants every aim of life. She is Sāvitrī, whose nature is being, consciousness and bliss."
+    },
+    {
+      "id": "lalita-sahasranama-137",
+      "number": 137,
+      "labelHi": "श्लोक · १३७",
+      "labelEn": "Verse · 137",
+      "lines": [
+        "देशकालापरिच्छिन्ना सर्वगा सर्वमोहिनी।",
+        "सरस्वती शास्त्रमयी गुहाम्बा गुह्यरूपिणी॥"
+      ],
+      "linesEn": [
+        "deśhakālāparichchhinnā sarvagā sarvamohinī",
+        "sarasvatī śhāstramayī guhāmbā guhyarūpiṇī"
+      ],
+      "meaningHi": "देश और काल उन्हें सीमित नहीं करते। वे सर्वत्र हैं और सबको मोह लेती हैं। वे सरस्वती, शास्त्रों की मूर्ति और गुह स्कन्द की माता हैं। जो गुह्य है, वह उन्हीं का रूप है।",
+      "meaningEn": "Place and time cannot confine her. She is everywhere and enchants all. She is Sarasvatī, the embodiment of the śāstras, mother of Guha and the very form of mystery."
+    },
+    {
+      "id": "lalita-sahasranama-138",
+      "number": 138,
+      "labelHi": "श्लोक · १३८",
+      "labelEn": "Verse · 138",
+      "lines": [
+        "सर्वोपाधिविनिर्मुक्ता सदाशिवपतिव्रता।",
+        "संप्रदायेश्वरी साध्वी गुरुमण्डलरूपिणी॥"
+      ],
+      "linesEn": [
+        "sarvopādhivinirmuktā sadāśhivapativratā",
+        "saṁpradāyeśvarī sādhvī gurumaṇḍalarūpiṇī"
+      ],
+      "meaningHi": "वे सभी उपाधियों से मुक्त हैं। वे सदाशिव के प्रति अनन्य हैं और साधना के सम्प्रदाय की अधीश्वरी हैं। धर्मनिष्ठ देवी ही गुरु-मण्डल का रूप हैं।",
+      "meaningEn": "Free of every limiting condition, she is wholly devoted to Sadāśiva and is sovereign over the transmitted tradition. Pure in conduct, she takes the form of the circle of teachers."
+    },
+    {
+      "id": "lalita-sahasranama-139",
+      "number": 139,
+      "labelHi": "श्लोक · १३९",
+      "labelEn": "Verse · 139",
+      "lines": [
+        "कुलोत्तीर्णा भगाराध्या माया मधुमती मही।",
+        "गणाम्बा गुह्यकाराध्या कोमलाङ्गी गुरुप्रिया॥"
+      ],
+      "linesEn": [
+        "kulottīrṇā bhagārādhyā māyā madhumatī mahī",
+        "gaṇāmbā guhyakārādhyā komalāṅgī gurupriyā"
+      ],
+      "meaningHi": "वे कुल की मर्यादा से परे हैं और भग में उनकी आराधना होती है। वे माया, मधुमती और पृथ्वी हैं। गणों की माता की गुह्यक उपासना करते हैं। उनके अंग कोमल हैं और वे गुरु को प्रिय हैं।",
+      "meaningEn": "She transcends Kula and is worshipped in the bhaga. The hymn calls her Māyā, Madhumatī and the earth. She is mother of the gaṇas, worshipped by the guhyakas, tender of limb and dear to the teacher."
+    },
+    {
+      "id": "lalita-sahasranama-140",
+      "number": 140,
+      "labelHi": "श्लोक · १४०",
+      "labelEn": "Verse · 140",
+      "lines": [
+        "स्वतन्त्रा सर्वतन्त्रेशी दक्षिणामूर्तिरूपिणी।",
+        "सनकादिसमाराध्या शिवज्ञानप्रदायिनी॥"
+      ],
+      "linesEn": [
+        "svatantrā sarvatantreśhī dakṣhiṇāmūrtirūpiṇī",
+        "sanakādisamārādhyā śhivajñānapradāyinī"
+      ],
+      "meaningHi": "वे स्वतन्त्र हैं और सभी तन्त्रों की अधीश्वरी हैं। दक्षिणामूर्ति उन्हीं का रूप हैं। सनक आदि ऋषि उनकी आराधना करते हैं। शिव का ज्ञान देने वाली भी वही हैं।",
+      "meaningEn": "Free in herself, she is sovereign over all tantras and takes the form of Dakṣiṇāmūrti, the teacher. Sanaka and the other sages worship her. Through her comes knowledge of Śiva."
+    },
+    {
+      "id": "lalita-sahasranama-141",
+      "number": 141,
+      "labelHi": "श्लोक · १४१",
+      "labelEn": "Verse · 141",
+      "lines": [
+        "चित्कलाऽऽनन्दकलिका प्रेमरूपा प्रियंकरी।",
+        "नामपारायणप्रीता नन्दिविद्या नटेश्वरी॥"
+      ],
+      "linesEn": [
+        "chitkalā''nandakalikā premarūpā priyaṁkarī",
+        "nāmapārāyaṇaprītā nandividyā naṭeśvarī"
+      ],
+      "meaningHi": "वे चैतन्य की कला, आनन्द की कली और प्रेम का स्वरूप हैं। वे प्रिय करती हैं और अपने नामों के पाठ से प्रसन्न होती हैं। वे नन्दिविद्या हैं और नृत्य की अधीश्वरी हैं।",
+      "meaningEn": "She is a ray of consciousness, a bud of joy and the embodiment of love. She brings delight and rejoices in the recitation of her names. She is the sacred knowledge of Nandi and mistress of the dance."
+    },
+    {
+      "id": "lalita-sahasranama-142",
+      "number": 142,
+      "labelHi": "श्लोक · १४२",
+      "labelEn": "Verse · 142",
+      "lines": [
+        "मिथ्याजगदधिष्ठाना मुक्तिदा मुक्तिरूपिणी।",
+        "लास्यप्रिया लयकरी लज्जा रम्भादिवन्दिता॥"
+      ],
+      "linesEn": [
+        "mithyājagadadhiṣṭhānā muktidā muktirūpiṇī",
+        "lāsyapriyā layakarī lajjā rambhādivanditā"
+      ],
+      "meaningHi": "जगत मिथ्या आभास की तरह उन्हीं पर आश्रित है। वे मुक्ति देती हैं और स्वयं मुक्ति हैं। उन्हें लास्य नृत्य प्रिय है, वे लय कराती हैं और लज्जा उनका रूप है। रम्भा आदि उनकी वन्दना करती हैं।",
+      "meaningEn": "The world of appearances rests on her. She gives liberation and is liberation itself. She enjoys the graceful lāsya dance, draws things into dissolution and embodies modesty. Rambhā and her companions bow to her."
+    },
+    {
+      "id": "lalita-sahasranama-143",
+      "number": 143,
+      "labelHi": "श्लोक · १४३",
+      "labelEn": "Verse · 143",
+      "lines": [
+        "भवदावसुधावृष्टिः पापारण्यदवानला।",
+        "दौर्भाग्यतूलवातूला जराध्वान्तरविप्रभा॥"
+      ],
+      "linesEn": [
+        "bhavadāvasudhāvṛiṣṭiḥ pāpāraṇyadavānalā",
+        "daurbhāgyatūlavātūlā jarādhvāntaraviprabhā"
+      ],
+      "meaningHi": "संसार के ताप को शान्त करने वाली वे अमृत की वर्षा हैं। पापों के वन के लिए वे दावानल हैं। दुर्भाग्य की रूई के लिए वे प्रचण्ड हवा और बुढ़ापे के अँधेरे के लिए सूर्य की किरण हैं।",
+      "meaningEn": "For the heat of worldly life she is a shower of nectar. For the forest of wrongdoing she is a wildfire. She scatters misfortune like cotton in a gale and lights the darkness of age like a sunbeam."
+    },
+    {
+      "id": "lalita-sahasranama-144",
+      "number": 144,
+      "labelHi": "श्लोक · १४४",
+      "labelEn": "Verse · 144",
+      "lines": [
+        "भाग्याब्धिचन्द्रिका भक्तचित्तकेकिघनाघना।",
+        "रोगपर्वतदम्भोलिर्मृत्युदारुकुठारिका॥"
+      ],
+      "linesEn": [
+        "bhāgyābdhichandrikā bhaktachittakekighanāghanā",
+        "rogaparvatadambholirmṛityudārukuṭhārikā"
+      ],
+      "meaningHi": "भाग्य के चन्द्र-सागर पर वे चाँदनी हैं। भक्त के मनरूपी मयूर को आनन्द देने वाला मेघ भी वही हैं। रोगरूपी पर्वत के लिए वे वज्र हैं और मृत्युरूपी वृक्ष के लिए कुल्हाड़ी।",
+      "meaningEn": "She is moonlight that swells the sea of good fortune and a rain cloud that delights the peacock of a devotee’s heart. The hymn calls her a thunderbolt against the mountain of illness and an axe at the tree of death."
+    },
+    {
+      "id": "lalita-sahasranama-145",
+      "number": 145,
+      "labelHi": "श्लोक · १४५",
+      "labelEn": "Verse · 145",
+      "lines": [
+        "महेश्वरी महाकाली महाग्रासा महाशना।",
+        "अपर्णा चण्डिका चण्डमुण्डासुरनिषूदिनी॥"
+      ],
+      "linesEn": [
+        "maheśvarī mahākālī mahāgrāsā mahāśhanā",
+        "aparṇā chaṇḍikā chaṇḍamuṇḍāsuraniṣhūdinī"
+      ],
+      "meaningHi": "वे महेश्वरी, महाकाली, महान सृष्टि की ग्रासकर्ता और महान अशनवाली हैं। तप में पत्ता तक न लेने वाली अपर्णा भी वही हैं। उग्र चण्डिका के रूप में वे चण्ड और मुण्ड का संहार करती हैं।",
+      "meaningEn": "She is Maheśvarī and Mahākālī, whose vast appetite consumes creation. She is also Aparṇā, who in austerity ate not even a leaf, and fierce Caṇḍikā, who overcame Caṇḍa and Muṇḍa."
+    },
+    {
+      "id": "lalita-sahasranama-146",
+      "number": 146,
+      "labelHi": "श्लोक · १४६",
+      "labelEn": "Verse · 146",
+      "lines": [
+        "क्षराक्षरात्मिका सर्वलोकेशी विश्वधारिणी।",
+        "त्रिवर्गदात्री सुभगा त्र्यम्बका त्रिगुणात्मिका॥"
+      ],
+      "linesEn": [
+        "kṣharākṣharātmikā sarvalokeśhī viśvadhāriṇī",
+        "trivargadātrī subhagā tryambakā triguṇātmikā"
+      ],
+      "meaningHi": "परिवर्तनशील क्षर और अविनाशी अक्षर, दोनों में वे हैं। वे सब लोकों की अधीश्वरी और विश्व को धारण करने वाली हैं। वे त्रिवर्ग देने वाली हैं। सुभगा और त्र्यम्बका कहलाती हैं और उनके स्वभाव में तीनों गुण हैं।",
+      "meaningEn": "She is both the perishable and the imperishable, mistress of all worlds and bearer of the universe. She grants the three worldly aims of life. Blessed and three-eyed, she encompasses the three qualities of nature."
+    },
+    {
+      "id": "lalita-sahasranama-147",
+      "number": 147,
+      "labelHi": "श्लोक · १४७",
+      "labelEn": "Verse · 147",
+      "lines": [
+        "स्वर्गापवर्गदा शुद्धा जपापुष्पनिभाकृतिः।",
+        "ओजोवती द्युतिधरा यज्ञरूपा प्रियव्रता॥"
+      ],
+      "linesEn": [
+        "svargāpavargadā śhuddhā japāpuṣpanibhākṛitiḥ",
+        "ojovatī dyutidharā yajñarūpā priyavratā"
+      ],
+      "meaningHi": "वे स्वर्ग और मोक्ष देती हैं। वे शुद्ध हैं और उनकी आकृति जपा के फूल जैसी है। उनमें ओज और द्युति है। यज्ञ उनका स्वरूप है और उन्हें व्रत प्रिय हैं।",
+      "meaningEn": "She grants heaven and liberation. Pure in form, she resembles the red hibiscus. She has vigour and bears a bright lustre. Sacrifice is her form and vows are dear to her."
+    },
+    {
+      "id": "lalita-sahasranama-148",
+      "number": 148,
+      "labelHi": "श्लोक · १४८",
+      "labelEn": "Verse · 148",
+      "lines": [
+        "दुराराध्या दुराधर्षा पाटलीकुसुमप्रिया।",
+        "महती मेरुनिलया मन्दारकुसुमप्रिया॥"
+      ],
+      "linesEn": [
+        "durārādhyā durādharṣhā pāṭalīkusumapriyā",
+        "mahatī merunilayā mandārakusumapriyā"
+      ],
+      "meaningHi": "उनकी आराधना करना कठिन है और उनका सामना करना भी कठिन है। पाटली के फूल उन्हें प्रिय हैं। वे महती हैं, मेरु पर निवास करती हैं और मन्दार के फूलों से प्रसन्न होती हैं।",
+      "meaningEn": "She is difficult to worship and difficult to withstand. Pāṭalī flowers are dear to her. Great in stature, she dwells on Meru and loves mandāra blossoms."
+    },
+    {
+      "id": "lalita-sahasranama-149",
+      "number": 149,
+      "labelHi": "श्लोक · १४९",
+      "labelEn": "Verse · 149",
+      "lines": [
+        "वीराराध्या विराड्रूपा विरजा विश्वतोमुखी।",
+        "प्रत्यग्रूपा पराकाशा प्राणदा प्राणरूपिणी॥"
+      ],
+      "linesEn": [
+        "vīrārādhyā virāḍrūpā virajā viśvatomukhī",
+        "pratyagrūpā parākāśhā prāṇadā prāṇarūpiṇī"
+      ],
+      "meaningHi": "वीर साधक उनकी आराधना करते हैं और वही विश्व का रूप हैं। वे रज से परे हैं और सब ओर उनका मुख है। अन्तर की चेतना उन्हीं का रूप है। वे परम आकाश, प्राण और प्राण देने वाली हैं।",
+      "meaningEn": "Worshipped by the courageous, she takes the form of the universe. Free of stain, she faces every direction. She is inward consciousness, the highest expanse, life-breath itself and the giver of life."
+    },
+    {
+      "id": "lalita-sahasranama-150",
+      "number": 150,
+      "labelHi": "श्लोक · १५०",
+      "labelEn": "Verse · 150",
+      "lines": [
+        "मार्तण्डभैरवाराध्या मन्त्रिणीन्यस्तराज्यधूः।",
+        "त्रिपुरेशी जयत्सेना निस्त्रैगुण्या परापरा॥"
+      ],
+      "linesEn": [
+        "mārtaṇḍabhairavārādhyā mantriṇīnyastarājyadhūḥ",
+        "tripureśhī jayatsenā nistraiguṇyā parāparā"
+      ],
+      "meaningHi": "मार्तण्ड भैरव उनकी पूजा करते हैं। उन्होंने राज्य का भार मन्त्रिणी को सौंपा है। वे त्रिपुरेशी हैं और उनकी सेना विजयी है। वे तीनों गुणों से परे हैं, और पर तथा अपर दोनों उन्हीं में हैं।",
+      "meaningEn": "Mārtāṇḍa Bhairava worships her. She entrusts her kingdom to Mantriṇī. She is sovereign of the three cities and her host is victorious. She transcends the three qualities, and encompasses both the higher and the lower."
+    },
+    {
+      "id": "lalita-sahasranama-151",
+      "number": 151,
+      "labelHi": "श्लोक · १५१",
+      "labelEn": "Verse · 151",
+      "lines": [
+        "सत्यज्ञानानन्दरूपा सामरस्यपरायणा।",
+        "कपर्दिनी कलामाला कामधुक् कामरूपिणी॥"
+      ],
+      "linesEn": [
+        "satyajñānānandarūpā sāmarasyaparāyaṇā",
+        "kapardinī kalāmālā kāmadhuk kāmarūpiṇī"
+      ],
+      "meaningHi": "सत्य, ज्ञान और आनन्द उनका स्वरूप है। वे सामरस्य में रत हैं। उनके जटाजूट हैं और वे कलाओं की माला हैं। कामधुक् की तरह वे इच्छाएँ पूरी करती हैं और इच्छानुसार रूप धारण करती हैं।",
+      "meaningEn": "Her nature is truth, knowledge and bliss, and she delights in perfect accord. She wears matted locks and is a garland of the arts. Like the wish-giving cow she fulfils desire, and she can take any form."
+    },
+    {
+      "id": "lalita-sahasranama-152",
+      "number": 152,
+      "labelHi": "श्लोक · १५२",
+      "labelEn": "Verse · 152",
+      "lines": [
+        "कलानिधिः काव्यकला रसज्ञा रसशेवधिः।",
+        "पुष्टा पुरातना पूज्या पुष्करा पुष्करेक्षणा॥"
+      ],
+      "linesEn": [
+        "kalānidhiḥ kāvyakalā rasajñā rasaśhevadhiḥ",
+        "puṣṭā purātanā pūjyā puṣkarā puṣkarekṣhaṇā"
+      ],
+      "meaningHi": "वे कलाओं की निधि और काव्य की कला हैं। वे रस को जानती हैं और रस का भण्डार हैं। वे पुष्ट, पुरातन और पूजनीय हैं। वे पुष्कर हैं और उनके नेत्र कमल जैसे हैं।",
+      "meaningEn": "She is a treasury of arts and the art of poetry. She knows aesthetic delight and holds its riches. She flourishes, is ancient and is worthy of reverence. She is called Puṣkara, and her eyes resemble lotuses."
+    },
+    {
+      "id": "lalita-sahasranama-153",
+      "number": 153,
+      "labelHi": "श्लोक · १५३",
+      "labelEn": "Verse · 153",
+      "lines": [
+        "परंज्योतिः परंधाम परमाणुः परात्परा।",
+        "पाशहस्ता पाशहन्त्री परमन्त्रविभेदिनी॥"
+      ],
+      "linesEn": [
+        "paraṁjyotiḥ paraṁdhāma paramāṇuḥ parātparā",
+        "pāśhahastā pāśhahantrī paramantravibhedinī"
+      ],
+      "meaningHi": "वे परम प्रकाश और परम धाम हैं। वे सूक्ष्म परमाणु भी हैं और सर्वोच्च से भी परे हैं। हाथ में पाश धारण करने वाली देवी ही पाशों को काटती और विरोधी मन्त्रों की शक्ति को भेदती हैं।",
+      "meaningEn": "She is the highest light and dwelling, present in the smallest atom and beyond the highest. Holding a noose, she also breaks bonds and pierces the power of opposing mantras."
+    },
+    {
+      "id": "lalita-sahasranama-154",
+      "number": 154,
+      "labelHi": "श्लोक · १५४",
+      "labelEn": "Verse · 154",
+      "lines": [
+        "मूर्तामूर्ताऽनित्यतृप्ता मुनिमानसहंसिका।",
+        "सत्यव्रता सत्यरूपा सर्वान्तर्यामिणी सती॥"
+      ],
+      "linesEn": [
+        "mūrtāmūrtā'nityatṛiptā munimānasahaṁsikā",
+        "satyavratā satyarūpā sarvāntaryāmiṇī satī"
+      ],
+      "meaningHi": "वे साकार भी हैं और निराकार भी। क्षणभंगुर पूजासामग्री से की गई भक्ति उन्हें तृप्त करती है। वे मुनियों के मनरूपी सरोवर में हंसिनी हैं। सत्य उनका व्रत और स्वरूप है। सती के रूप में वे सबके भीतर स्थित हैं।",
+      "meaningEn": "She has form and is also formless. Even a perishable offering can please her when it expresses devotion. She is a swan on the lake of the sages’ minds. Truth is her vow and her nature. As Satī she dwells within all."
+    },
+    {
+      "id": "lalita-sahasranama-155",
+      "number": 155,
+      "labelHi": "श्लोक · १५५",
+      "labelEn": "Verse · 155",
+      "lines": [
+        "ब्रह्माणी ब्रह्मजननी बहुरूपा बुधार्चिता।",
+        "प्रसवित्री प्रचण्डाऽऽज्ञा प्रतिष्ठा प्रकटाकृतिः॥"
+      ],
+      "linesEn": [
+        "brahmāṇī brahmajananī bahurūpā budhārchitā",
+        "prasavitrī prachaṇḍā''jñā pratiṣṭhā prakaṭākṛitiḥ"
+      ],
+      "meaningHi": "वे ब्रह्माणी और ब्रह्म की जननी हैं। उनके अनेक रूप हैं और ज्ञानी उनकी पूजा करते हैं। वे जन्म देने वाली, प्रचण्ड, ईश्वरीय आज्ञा और सबका आधार हैं। वे प्रकट जगत और उसकी आकृति में भी हैं।",
+      "meaningEn": "She is Brahmāṇī, mother of Brahman, manifold in form and worshipped by the wise. She brings forth life, is fierce, and embodies both command and the ground on which things stand. Her form is manifest."
+    },
+    {
+      "id": "lalita-sahasranama-156",
+      "number": 156,
+      "labelHi": "श्लोक · १५६",
+      "labelEn": "Verse · 156",
+      "lines": [
+        "प्राणेश्वरी प्राणदात्री पञ्चाशत्पीठरूपिणी।",
+        "विशृङ्खला विविक्तस्था वीरमाता वियत्प्रसूः॥"
+      ],
+      "linesEn": [
+        "prāṇeśvarī prāṇadātrī pañchāśhatpīṭharūpiṇī",
+        "viśhṛiṅkhalā viviktasthā vīramātā viyatprasūḥ"
+      ],
+      "meaningHi": "वे प्राण की अधीश्वरी और प्राण देने वाली हैं। पचास पीठों में उनका स्वरूप है। वे बन्धन से मुक्त होकर एकान्त में स्थित हैं। वे वीरों की माता हैं और आकाश को भी जन्म देती हैं।",
+      "meaningEn": "She rules the life-breath and grants it. The fifty sacred seats are forms of hers. Unfettered and dwelling in solitude, she is mother to heroes and gives birth even to space."
+    },
+    {
+      "id": "lalita-sahasranama-157",
+      "number": 157,
+      "labelHi": "श्लोक · १५७",
+      "labelEn": "Verse · 157",
+      "lines": [
+        "मुकुन्दा मुक्तिनिलया मूलविग्रहरूपिणी।",
+        "भावज्ञा भवरोगघ्नी भवचक्रप्रवर्तिनी॥"
+      ],
+      "linesEn": [
+        "mukundā muktinilayā mūlavigraharūpiṇī",
+        "bhāvajñā bhavarogaghnī bhavachakrapravartinī"
+      ],
+      "meaningHi": "वे मुक्ति देती हैं और मुक्ति का निवास हैं। वे मूल स्वरूप की मूर्ति हैं। वे मन के भाव जानती हैं, संसाररूपी रोग हरती हैं और स्वयं संसार के चक्र को चलाती हैं।",
+      "meaningEn": "She gives liberation and is its dwelling. She is the primordial form. Knowing inward feeling, she removes the affliction of worldly existence even as she sets its turning wheel in motion."
+    },
+    {
+      "id": "lalita-sahasranama-158",
+      "number": 158,
+      "labelHi": "श्लोक · १५८",
+      "labelEn": "Verse · 158",
+      "lines": [
+        "छन्दःसारा शास्त्रसारा मन्त्रसारा तलोदरी।",
+        "उदारकीर्तिरुद्दामवैभवा वर्णरूपिणी॥"
+      ],
+      "linesEn": [
+        "chhandaḥsārā śhāstrasārā mantrasārā talodarī",
+        "udārakīrtiruddāmavaibhavā varṇarūpiṇī"
+      ],
+      "meaningHi": "छन्द, शास्त्र और मन्त्र, तीनों का सार वे हैं। उनकी कमर पतली है, कीर्ति उदात्त है और वैभव अपार है। वे वर्णों अर्थात् ध्वनि के अक्षरों का स्वरूप हैं।",
+      "meaningEn": "She is the essence of metre, scripture and mantra. Slender-waisted, her fame is noble and her magnificence unbounded. The letters of speech are her form."
+    },
+    {
+      "id": "lalita-sahasranama-159",
+      "number": 159,
+      "labelHi": "श्लोक · १५९",
+      "labelEn": "Verse · 159",
+      "lines": [
+        "जन्ममृत्युजरातप्तजनविश्रान्तिदायिनी।",
+        "सर्वोपनिषदुद्घुष्टा शान्त्यतीतकलात्मिका॥"
+      ],
+      "linesEn": [
+        "janmamṛityujarātaptajanaviśrāntidāyinī",
+        "sarvopaniṣhadudghuṣṭā śhāntyatītakalātmikā"
+      ],
+      "meaningHi": "जन्म, मृत्यु और बुढ़ापे से सन्तप्त लोगों को वे विश्राम देती हैं। सभी उपनिषद् उनकी घोषणा करते हैं। वे शान्त्यतीत नामक कला हैं, जहाँ शान्ति से भी आगे का तत्त्व कहा गया है।",
+      "meaningEn": "She gives rest to people worn by birth, death and age. All the Upaniṣads proclaim her. She embodies the stage called Śāntyatīta, beyond even tranquillity."
+    },
+    {
+      "id": "lalita-sahasranama-160",
+      "number": 160,
+      "labelHi": "श्लोक · १६०",
+      "labelEn": "Verse · 160",
+      "lines": [
+        "गम्भीरा गगनान्तस्था गर्विता गानलोलुपा।",
+        "कल्पनारहिता काष्ठाऽकान्ता कान्तार्धविग्रहा॥"
+      ],
+      "linesEn": [
+        "gambhīrā gaganāntasthā garvitā gānalolupā",
+        "kalpanārahitā kāṣṭhā'kāntā kāntārdhavigrahā"
+      ],
+      "meaningHi": "वे गम्भीर हैं और आकाश के अन्तर में रहती हैं। वे गौरवमयी हैं और उन्हें गान प्रिय है। वे कल्पना से परे परम लक्ष्य हैं। अकान्ता के रूप में वे पाप का अन्त करती हैं। उनके आधे विग्रह में उनके प्रिय शिव हैं।",
+      "meaningEn": "Profound, she abides within the expanse of the sky. Dignified and fond of song, she lies beyond imagining and is the furthest goal. As Akāntā she brings wrongdoing to an end. Her beloved Śiva forms one half of her body."
+    },
+    {
+      "id": "lalita-sahasranama-161",
+      "number": 161,
+      "labelHi": "श्लोक · १६१",
+      "labelEn": "Verse · 161",
+      "lines": [
+        "कार्यकारणनिर्मुक्ता कामकेलितरङ्गिता।",
+        "कनत्कनकताटङ्का लीलाविग्रहधारिणी॥"
+      ],
+      "linesEn": [
+        "kāryakāraṇanirmuktā kāmakelitaraṅgitā",
+        "kanatkanakatāṭaṅkā līlāvigrahadhāriṇī"
+      ],
+      "meaningHi": "वे कार्य और कारण के बन्धन से मुक्त हैं। प्रेम की क्रीड़ा उनमें लहरों की तरह उठती है। उनके कानों में स्वर्ण ताटंक चमकते हैं और लीला के लिए वे साकार रूप धारण करती हैं।",
+      "meaningEn": "Free of the bond of cause and effect, she moves with the waves of love’s play. Golden earrings gleam at her ears, and she assumes bodily form for divine play."
+    },
+    {
+      "id": "lalita-sahasranama-162",
+      "number": 162,
+      "labelHi": "श्लोक · १६२",
+      "labelEn": "Verse · 162",
+      "lines": [
+        "अजा क्षयविनिर्मुक्ता मुग्धा क्षिप्रप्रसादिनी।",
+        "अन्तर्मुखसमाराध्या बहिर्मुखसुदुर्लभा॥"
+      ],
+      "linesEn": [
+        "ajā kṣhayavinirmuktā mugdhā kṣhipraprasādinī",
+        "antarmukhasamārādhyā bahirmukhasudurlabhā"
+      ],
+      "meaningHi": "वे अजन्मा, क्षय से मुक्त और सहज मोहिनी हैं। वे शीघ्र प्रसन्न होती हैं। जो भीतर की ओर मुड़ता है वह उनकी आराधना कर सकता है। केवल बाहर की ओर देखते रहने पर वे बड़ी कठिनाई से मिलती हैं।",
+      "meaningEn": "Unborn, undecaying and guilelessly lovely, she is quick to show favour. She is worshipped by turning inward and is exceedingly hard to find through an outward gaze alone."
+    },
+    {
+      "id": "lalita-sahasranama-163",
+      "number": 163,
+      "labelHi": "श्लोक · १६३",
+      "labelEn": "Verse · 163",
+      "lines": [
+        "त्रयी त्रिवर्गनिलया त्रिस्था त्रिपुरमालिनी।",
+        "निरामया निरालम्बा स्वात्मारामा सुधास्रुतिः॥"
+      ],
+      "linesEn": [
+        "trayī trivarganilayā tristhā tripuramālinī",
+        "nirāmayā nirālambā svātmārāmā sudhāsrutiḥ"
+      ],
+      "meaningHi": "वे तीन वेदों की त्रयी हैं। धर्म, अर्थ और काम का आश्रय हैं, त्रिविध रूपों में स्थित हैं और त्रिपुरमालिनी हैं। वे व्याधि से परे, निरालम्ब और अपने ही आत्मस्वरूप में रमण करने वाली हैं। अमृत की धारा उनका एक नाम है।",
+      "meaningEn": "She is the threefold Veda, home of the three aims of life, present in the triad and praised as Tripuramālinī. Free of affliction and needing no support, she delights in her own Self and is a stream of nectar."
+    },
+    {
+      "id": "lalita-sahasranama-164",
+      "number": 164,
+      "labelHi": "श्लोक · १६४",
+      "labelEn": "Verse · 164",
+      "lines": [
+        "संसारपङ्कनिर्मग्नसमुद्धरणपण्डिता।",
+        "यज्ञप्रिया यज्ञकर्त्री यजमानस्वरूपिणी॥"
+      ],
+      "linesEn": [
+        "saṁsārapaṅkanirmagnasamuddharaṇapaṇḍitā",
+        "yajñapriyā yajñakartrī yajamānasvarūpiṇī"
+      ],
+      "meaningHi": "संसाररूपी कीचड़ में डूबे जन को उबारने में वे कुशल हैं। उन्हें यज्ञ प्रिय है। यज्ञ करने वाली भी वही हैं और यजमान अर्थात् जिसके लिए यज्ञ सम्पन्न होता है, उसका स्वरूप भी वही हैं।",
+      "meaningEn": "She knows how to lift those who have sunk into the mire of worldly life. She delights in sacrifice and is both the one who performs it and the patron on whose behalf it is offered."
+    },
+    {
+      "id": "lalita-sahasranama-165",
+      "number": 165,
+      "labelHi": "श्लोक · १६५",
+      "labelEn": "Verse · 165",
+      "lines": [
+        "धर्माधारा धनाध्यक्षा धनधान्यविवर्धिनी।",
+        "विप्रप्रिया विप्ररूपा विश्वभ्रमणकारिणी॥"
+      ],
+      "linesEn": [
+        "dharmādhārā dhanādhyakṣhā dhanadhānyavivardhinī",
+        "viprapriyā viprarūpā viśvabhramaṇakāriṇī"
+      ],
+      "meaningHi": "वे धर्म का आधार और धन की अधीक्षिका हैं। वे धन और धान्य बढ़ाती हैं। विप्र उन्हें प्रिय हैं और विप्रों में भी उनका रूप है। विश्व का परिभ्रमण वे ही चलाती हैं।",
+      "meaningEn": "She upholds dharma, oversees wealth and brings increase to riches and grain. She cherishes those devoted to sacred learning and takes their form. The turning of the universe is her doing."
+    },
+    {
+      "id": "lalita-sahasranama-166",
+      "number": 166,
+      "labelHi": "श्लोक · १६६",
+      "labelEn": "Verse · 166",
+      "lines": [
+        "विश्वग्रासा विद्रुमाभा वैष्णवी विष्णुरूपिणी।",
+        "अयोनिर्योनिनिलया कूटस्था कुलरूपिणी॥"
+      ],
+      "linesEn": [
+        "viśvagrāsā vidrumābhā vaiṣṇavī viṣṇurūpiṇī",
+        "ayoniryoninilayā kūṭasthā kularūpiṇī"
+      ],
+      "meaningHi": "वे विश्व को अपने में समेटती हैं और उनकी आभा मूंगे जैसी है। वे वैष्णवी और विष्णु का रूप हैं। स्वयं किसी गर्भ से न जन्मी होकर भी वे उत्पत्ति के मूल में रहती हैं। वे अचल हैं और कुल उन्हीं का रूप है।",
+      "meaningEn": "She gathers the universe into herself and glows like coral. As Vaiṣṇavī she takes Viṣṇu’s form. Though herself unborn, she dwells at the source of birth. Unchanging, she embodies the Kula."
+    },
+    {
+      "id": "lalita-sahasranama-167",
+      "number": 167,
+      "labelHi": "श्लोक · १६७",
+      "labelEn": "Verse · 167",
+      "lines": [
+        "वीरगोष्ठीप्रिया वीरा नैष्कर्म्या नादरूपिणी।",
+        "विज्ञानकलना कल्या विदग्धा बैन्दवासना॥"
+      ],
+      "linesEn": [
+        "vīragoṣṭhīpriyā vīrā naiṣkarmyā nādarūpiṇī",
+        "vijñānakalanā kalyā vidagdhā baindavāsanā"
+      ],
+      "meaningHi": "उन्हें वीर साधकों की सभा प्रिय है और वे स्वयं वीरा हैं। कर्म के बन्धन से परे वे नाद का रूप हैं। वे विवेकपूर्ण ज्ञान को प्रकट करती हैं, समर्थ और निपुण हैं और बिन्दु उनका आसन है।",
+      "meaningEn": "She delights in the company of courageous practitioners and is herself heroic. Free of the binding force of action, she is sacred sound. She brings discerning knowledge into expression, is capable and accomplished, and has the bindu for her seat."
+    },
+    {
+      "id": "lalita-sahasranama-168",
+      "number": 168,
+      "labelHi": "श्लोक · १६८",
+      "labelEn": "Verse · 168",
+      "lines": [
+        "तत्त्वाधिका तत्त्वमयी तत्त्वमर्थस्वरूपिणी।",
+        "सामगानप्रिया सौम्या सदाशिवकुटुम्बिनी॥"
+      ],
+      "linesEn": [
+        "tattvādhikā tattvamayī tattvamarthasvarūpiṇī",
+        "sāmagānapriyā saumyā sadāśhivakuṭumbinī"
+      ],
+      "meaningHi": "वे तत्त्वों से परे भी हैं और तत्त्वमयी भी। ‘तत्’ शब्द का अर्थ उन्हीं में साकार है। उन्हें सामवेद का गान प्रिय है, उनका स्वभाव सौम्य है और वे सदाशिव की गृहिणी हैं।",
+      "meaningEn": "She surpasses the principles of existence and also embodies them. She is the reality meant by “That.” She loves the singing of the Sāmaveda, is gentle and is the consort of Sadāśiva."
+    },
+    {
+      "id": "lalita-sahasranama-169",
+      "number": 169,
+      "labelHi": "श्लोक · १६९",
+      "labelEn": "Verse · 169",
+      "lines": [
+        "सव्यापसव्यमार्गस्था सर्वापद्विनिवारिणी।",
+        "स्वस्था स्वभावमधुरा धीरा धीरसमर्चिता॥"
+      ],
+      "linesEn": [
+        "savyāpasavyamārgasthā sarvāpadvinivāriṇī",
+        "svasthā svabhāvamadhurā dhīrā dhīrasamarchitā"
+      ],
+      "meaningHi": "वे दक्षिण और वाम, दोनों उपासना-मार्गों में स्थित हैं और सभी आपदाएँ दूर करती हैं। वे अपने स्वरूप में स्थिर, सहज मधुर और धीर हैं। धैर्यवान साधक उनकी अर्चना करते हैं।",
+      "meaningEn": "She is present in both right-hand and left-hand paths of worship and dispels every peril. At home in herself, naturally sweet and steadfast, she is honoured by the steadfast."
+    },
+    {
+      "id": "lalita-sahasranama-170",
+      "number": 170,
+      "labelHi": "श्लोक · १७०",
+      "labelEn": "Verse · 170",
+      "lines": [
+        "चैतन्यार्घ्यसमाराध्या चैतन्यकुसुमप्रिया।",
+        "सदोदिता सदातुष्टा तरुणादित्यपाटला॥"
+      ],
+      "linesEn": [
+        "chaitanyārghyasamārādhyā chaitanyakusumapriyā",
+        "sadoditā sadātuṣṭā taruṇādityapāṭalā"
+      ],
+      "meaningHi": "उनकी पूजा में चेतना ही अर्घ्य है और चेतना का पुष्प उन्हें प्रिय है। वे सदा उदित, सदा सन्तुष्ट और उगते सूरज की तरह लालिमा लिए हैं।",
+      "meaningEn": "Awareness is the libation in her worship and the flower she loves. Ever risen and ever content, she is ruddy as the morning sun."
+    },
+    {
+      "id": "lalita-sahasranama-171",
+      "number": 171,
+      "labelHi": "श्लोक · १७१",
+      "labelEn": "Verse · 171",
+      "lines": [
+        "दक्षिणादक्षिणाराध्या दरस्मेरमुखाम्बुजा।",
+        "कौलिनीकेवलाऽनर्घकैवल्यपददायिनी॥"
+      ],
+      "linesEn": [
+        "dakṣhiṇādakṣhiṇārādhyā darasmeramukhāmbujā",
+        "kaulinīkevalā'narghakaivalyapadadāyinī"
+      ],
+      "meaningHi": "दक्ष और अदक्ष दोनों उनकी पूजा कर सकते हैं। उनके कमल-मुख पर हल्की मुस्कान है। वे कौलिनी और एकमात्र सत्ता हैं। परम एकत्व का कैवल्य-पद वे प्रदान करती हैं।",
+      "meaningEn": "She receives worship from the skilled and the unskilled. A small smile lights her lotus face. She is Kaulinī, the One, who grants the final state of freedom called kaivalya."
+    },
+    {
+      "id": "lalita-sahasranama-172",
+      "number": 172,
+      "labelHi": "श्लोक · १७२",
+      "labelEn": "Verse · 172",
+      "lines": [
+        "स्तोत्रप्रिया स्तुतिमती श्रुतिसंस्तुतवैभवा।",
+        "मनस्विनी मानवती महेशी मङ्गलाकृतिः॥"
+      ],
+      "linesEn": [
+        "stotrapriyā stutimatī śrutisaṁstutavaibhavā",
+        "manasvinī mānavatī maheśhī maṅgalākṛitiḥ"
+      ],
+      "meaningHi": "उन्हें स्तोत्र प्रिय हैं और वे स्तुति से युक्त हैं। श्रुतियाँ उनके वैभव का गान करती हैं। वे मनस्विनी, गरिमामयी और महान अधीश्वरी हैं। उनका रूप मंगलमय है।",
+      "meaningEn": "She loves hymns, receives praise and has her glory sung by the revealed scriptures. Strong-minded and dignified, she is the great sovereign whose very form is auspicious."
+    },
+    {
+      "id": "lalita-sahasranama-173",
+      "number": 173,
+      "labelHi": "श्लोक · १७३",
+      "labelEn": "Verse · 173",
+      "lines": [
+        "विश्वमाता जगद्धात्री विशालाक्षी विरागिणी।",
+        "प्रगल्भा परमोदारा परामोदा मनोमयी॥"
+      ],
+      "linesEn": [
+        "viśvamātā jagaddhātrī viśhālākṣhī virāgiṇī",
+        "pragalbhā paramodārā parāmodā manomayī"
+      ],
+      "meaningHi": "वे विश्वमाता और जगत को धारण करने वाली हैं। उनके नेत्र विशाल हैं और वे आसक्ति से रहित हैं। वे निर्भीक, अत्यन्त उदार और आनन्दपूर्ण हैं। मन उन्हीं का रूप है।",
+      "meaningEn": "Mother of the universe and sustainer of the world, she is wide-eyed and unattached. Self-assured and supremely generous, she is filled with delight, and mind itself is her form."
+    },
+    {
+      "id": "lalita-sahasranama-174",
+      "number": 174,
+      "labelHi": "श्लोक · १७४",
+      "labelEn": "Verse · 174",
+      "lines": [
+        "व्योमकेशी विमानस्था वज्रिणी वामकेश्वरी।",
+        "पञ्चयज्ञप्रिया पञ्चप्रेतमञ्चाधिशायिनी॥"
+      ],
+      "linesEn": [
+        "vyomakeśhī vimānasthā vajriṇī vāmakeśvarī",
+        "pañchayajñapriyā pañchapretamañchādhiśhāyinī"
+      ],
+      "meaningHi": "आकाश मानो उनके केश हैं। वे दिव्य विमान में स्थित हैं, वज्र धारण करती हैं और वामकेश्वरी हैं। पाँच यज्ञ उन्हें प्रिय हैं। पाँच प्रेत कहे जाने वाले आधारों से बनी शय्या पर वे विराजती हैं।",
+      "meaningEn": "The sky is pictured as her hair. She rides the celestial vehicle, bears the thunderbolt and is Vāmakeśvarī. She loves the five sacrifices and reclines on the couch formed by the five motionless powers called pretas."
+    },
+    {
+      "id": "lalita-sahasranama-175",
+      "number": 175,
+      "labelHi": "श्लोक · १७५",
+      "labelEn": "Verse · 175",
+      "lines": [
+        "पञ्चमी पञ्चभूतेशी पञ्चसंख्योपचारिणी।",
+        "शाश्वती शाश्वतैश्वर्या शर्मदा शंभुमोहिनी॥"
+      ],
+      "linesEn": [
+        "pañchamī pañchabhūteśhī pañchasaṁkhyopachāriṇī",
+        "śhāśvatī śhāśvataiśvaryā śharmadā śhaṁbhumohinī"
+      ],
+      "meaningHi": "वे पञ्चमी और पाँच भूतों की अधीश्वरी हैं। पाँच उपचारों से उनकी पूजा की जाती है। वे शाश्वत हैं और उनका ऐश्वर्य भी शाश्वत है। वे सुख देती हैं और शम्भु का मन मोहती हैं।",
+      "meaningEn": "She is Pañcamī, sovereign of the five elements, worshipped with the five offerings. Eternal herself with everlasting sovereignty, she gives well-being and enchants Śambhu."
+    },
+    {
+      "id": "lalita-sahasranama-176",
+      "number": 176,
+      "labelHi": "श्लोक · १७६",
+      "labelEn": "Verse · 176",
+      "lines": [
+        "धरा धरसुता धन्या धर्मिणी धर्मवर्धिनी।",
+        "लोकातीता गुणातीता सर्वातीता शमात्मिका॥"
+      ],
+      "linesEn": [
+        "dharā dharasutā dhanyā dharmiṇī dharmavardhinī",
+        "lokātītā guṇātītā sarvātītā śhamātmikā"
+      ],
+      "meaningHi": "वे धरा हैं और पर्वत की कन्या हैं। वे धन्य, धर्म को धारण करने वाली और उसे बढ़ाने वाली हैं। वे लोक, गुण और सभी सीमाओं से परे हैं। शान्ति उनका स्वरूप है।",
+      "meaningEn": "She is the earth and the mountain’s daughter, blessed, righteous and fostering dharma. She transcends the worlds, the qualities and every limit. Her nature is tranquillity."
+    },
+    {
+      "id": "lalita-sahasranama-177",
+      "number": 177,
+      "labelHi": "श्लोक · १७७",
+      "labelEn": "Verse · 177",
+      "lines": [
+        "बन्धूककुसुमप्रख्या बाला लीलाविनोदिनी।",
+        "सुमङ्गली सुखकरी सुवेषाढ्या सुवासिनी॥"
+      ],
+      "linesEn": [
+        "bandhūkakusumaprakhyā bālā līlāvinodinī",
+        "sumaṅgalī sukhakarī suveṣhāḍhyā suvāsinī"
+      ],
+      "meaningHi": "वे बन्धूक के फूल की तरह लालिमा लिए बाला हैं और लीला में आनन्द पाती हैं। वे सुमंगली, सुख देने वाली और सुन्दर वेशभूषा से सजी हैं। सुवासिनी के रूप में उन्हें आदर दिया जाता है।",
+      "meaningEn": "Red like the bandhūka blossom, she is the maiden who delights in play. Auspicious, beautifully dressed and a giver of happiness, she is honoured as the married woman, Suvāsinī."
+    },
+    {
+      "id": "lalita-sahasranama-178",
+      "number": 178,
+      "labelHi": "श्लोक · १७८",
+      "labelEn": "Verse · 178",
+      "lines": [
+        "सुवासिन्यर्चनप्रीताऽऽशोभना शुद्धमानसा।",
+        "बिन्दुतर्पणसंतुष्टा पूर्वजा त्रिपुराम्बिका॥"
+      ],
+      "linesEn": [
+        "suvāsinyarchanaprītā''śhobhanā śhuddhamānasā",
+        "bindutarpaṇasaṁtuṣṭā pūrvajā tripurāmbikā"
+      ],
+      "meaningHi": "सुवासिनियों की अर्चना से वे प्रसन्न होती हैं। वे शोभामयी और निर्मल मनवाली हैं। बिन्दु में अर्पित तर्पण उन्हें तृप्त करता है। वे सबसे पहले विद्यमान थीं और त्रिपुराम्बिका, तीनों पुरों की माता हैं।",
+      "meaningEn": "Worship offered to married women delights her. Lovely and pure in mind, she is satisfied by the offering at the bindu. She precedes all and is Tripurāmbikā, mother of the three cities."
+    },
+    {
+      "id": "lalita-sahasranama-179",
+      "number": 179,
+      "labelHi": "श्लोक · १७९",
+      "labelEn": "Verse · 179",
+      "lines": [
+        "दशमुद्रासमाराध्या त्रिपुराश्रीवशंकरी।",
+        "ज्ञानमुद्रा ज्ञानगम्या ज्ञानज्ञेयस्वरूपिणी॥"
+      ],
+      "linesEn": [
+        "daśhamudrāsamārādhyā tripurāśrīvaśhaṁkarī",
+        "jñānamudrā jñānagamyā jñānajñeyasvarūpiṇī"
+      ],
+      "meaningHi": "दस मुद्राओं से उनकी पूजा होती है। त्रिपुरा की श्री उन्हीं के वश में है। वे ज्ञानमुद्रा हैं और ज्ञान से प्राप्त होती हैं। ज्ञान और जो कुछ जाना जाता है, दोनों उन्हीं का स्वरूप हैं।",
+      "meaningEn": "She receives worship through the ten ritual gestures and holds the splendour of Tripurā in her sway. She is the gesture of knowledge and is reached through knowledge. Both knowledge and what is known are her form."
+    },
+    {
+      "id": "lalita-sahasranama-180",
+      "number": 180,
+      "labelHi": "श्लोक · १८०",
+      "labelEn": "Verse · 180",
+      "lines": [
+        "योनिमुद्रा त्रिखण्डेशी त्रिगुणाऽम्बा त्रिकोणगा।",
+        "अनघाऽद्भुतचारित्रा वाञ्छितार्थप्रदायिनी॥"
+      ],
+      "linesEn": [
+        "yonimudrā trikhaṇḍeśhī triguṇā'mbā trikoṇagā",
+        "anaghā'dbhutachāritrā vāñchhitārthapradāyinī"
+      ],
+      "meaningHi": "वे योनिमुद्रा हैं और त्रिखण्ड की अधीश्वरी हैं। वे त्रिगुणमयी माता हैं, जिनका निवास त्रिकोण में है। वे निष्पाप हैं, उनका चरित अद्भुत है और वे वांछित फल देती हैं।",
+      "meaningEn": "She is the yoni gesture and sovereign of the three divisions. Mother in whom the three qualities are present, she abides in the triangle. Faultless, wondrous in her deeds, she grants what is sought."
+    },
+    {
+      "id": "lalita-sahasranama-181",
+      "number": 181,
+      "labelHi": "श्लोक · १८१",
+      "labelEn": "Verse · 181",
+      "lines": [
+        "अभ्यासातिशयज्ञाता षडध्वातीतरूपिणी।",
+        "अव्याजकरुणामूर्तिरज्ञानध्वान्तदीपिका॥"
+      ],
+      "linesEn": [
+        "abhyāsātiśhayajñātā ṣhaḍadhvātītarūpiṇī",
+        "avyājakaruṇāmūrtirajñānadhvāntadīpikā"
+      ],
+      "meaningHi": "गहन और निरन्तर अभ्यास से वे जानी जाती हैं। उनका स्वरूप साधना के छह अध्वाओं अर्थात् मार्गों से परे है। वे निष्कपट करुणा की प्रतिमूर्ति और अज्ञानरूपी अँधेरे में जलता दीपक हैं।",
+      "meaningEn": "She is known through sustained and deep practice. Her form transcends the six paths of manifestation. She embodies compassion without pretence and is a lamp in the darkness of ignorance."
+    },
+    {
+      "id": "lalita-sahasranama-182",
+      "number": 182,
+      "labelHi": "श्लोक · १८२",
+      "labelEn": "Verse · 182",
+      "lines": [
+        "आबालगोपविदिता सर्वानुल्लङ्घ्यशासना।",
+        "श्रीचक्रराजनिलया श्रीमत्त्रिपुरसुन्दरी॥"
+      ],
+      "linesEn": [
+        "ābālagopaviditā sarvānullaṅghyaśhāsanā",
+        "śrīchakrarājanilayā śrīmattripurasundarī"
+      ],
+      "meaningHi": "बालक और गोपाल भी उन्हें जानते हैं। उनका शासन सब पर है और कोई उनकी आज्ञा का उल्लंघन नहीं कर सकता। वे यंत्रों के राजा श्रीचक्र में निवास करती हैं। वे ही पूजनीय त्रिपुरसुन्दरी हैं।",
+      "meaningEn": "Even children and cowherds know her. No one stands outside the reach of her command. Her dwelling is the Śrīcakra, foremost among sacred diagrams, and she is the glorious Tripurasundarī."
+    },
+    {
+      "id": "lalita-sahasranama-183",
+      "number": 183,
+      "labelHi": "अन्तिम अर्धश्लोक · १८२½",
+      "labelEn": "Final half-verse · 182½",
+      "lines": [
+        "श्रीशिवा शिवशक्त्यैक्यरूपिणी ललिताम्बिका॥"
+      ],
+      "linesEn": [
+        "śrīśhivā śhivaśhaktyaikyarūpiṇī lalitāmbikā"
+      ],
+      "meaningHi": "अन्तिम तीन नामों में उनकी स्तुति श्रीशिवा के रूप में होती है। उनका स्वरूप शिव और शक्ति की एकता है। अन्त में भक्त उन्हें ललिताम्बिका, माँ ललिता, कहकर पुकारता है।",
+      "meaningEn": "The last three names praise her as the auspicious Śivā, as the living unity of Śiva and Śakti, and finally as Lalitāmbikā, Mother Lalitā."
+    }
+  ]
+}

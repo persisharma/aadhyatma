@@ -2206,6 +2206,8 @@ A floating pill anchored bottom-right of the verse pager (16/16 inset, clear of 
 
 **Aditya Hridayam (आदित्य हृदयम्).** Library → Hymns opens this Surya stotram directly in the shared verse reader. Its standard Library card shows the Surya icon and the 31-verse count. Verse labels, reading progress, bookmarks and shloka japa use the hymn's own identity.
 
+**Lalita Sahasranama (ललिता सहस्रनाम).** Pustakalay’s Hymns shelf and the Parvati listing open the central thousand-name hymn in the shared Stuti reader. Its 182 full verses and final half-verse occupy 183 stable positions. The reader uses the existing hymn-scroll artwork. Search also accepts Lalitha Sahasranamam. The preliminary rites and the separate phalaśruti fall outside this reading.
+
 **Gopal Stotram (गोपाल स्तोत्रम्).** The Stotram list and Krishna's deity page open the 17-verse Gopāla-stotra in the shared Stuti reader. The standard card shows Krishna's existing artwork and the verse count. Search accepts Gopal and Gopala, and the reader provides Devanagari, Gujarati and Kannada scripts, English romanization and meanings in all four languages. Bookmarks, progress, routine and shloka japa use the hymn's own ID.
 
 **Reading from Japmala.** The Stotram tab uses the Library's reader, chapter list and saved-reading routes. A saved hymn on the Home banner keeps its count there. The banner **body** opens this section (§18) on the Stotram tab when the last practice was a hymn, where the hymn's card opens its reading; since 8 December 2026 the banner's **resume chevron** also reopens that hymn's reader directly (with the Stotram list pushed underneath, so Back returns to the list). Either way the reader resumes a saved verse where available.
