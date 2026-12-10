@@ -127,7 +127,7 @@ export default function DaanJourneyScreen({ navigation, route }: Props) {
         <Pressable
           testID="daan-journey-skip"
           accessibilityRole="button"
-          accessibilityLabel="Skip to the daan directory"
+          accessibilityLabel={contentByLang(lang, 'सीधे दान निर्देशिका पर जाएँ', 'Skip to the daan directory')}
           onPress={scrollToTerminal}
           style={styles.skip}
         >
@@ -173,7 +173,7 @@ export default function DaanJourneyScreen({ navigation, route }: Props) {
               {shastra.gitaRef ? (
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel="Read in the Gita reader"
+                  accessibilityLabel={contentByLang(lang, 'गीता पाठक में पढ़ें', 'Read in the Gita reader')}
                   onPress={() =>
                     rootNav.navigate('HomeTab', {
                       screen: 'GitaReader',
@@ -307,7 +307,7 @@ export default function DaanJourneyScreen({ navigation, route }: Props) {
             <Pressable
               testID="daan-journey-record"
               accessibilityRole="button"
-              accessibilityLabel="Record in my daan ledger"
+              accessibilityLabel={contentByLang(lang, 'मेरी दान बही में दर्ज करें', 'Record in my daan ledger')}
               onPress={() => navigation.navigate('DaanEntry', occasion ? { occasionId: occasion.id } : {})}
               style={[styles.actionBtn, { backgroundColor: colors.saffron, borderColor: colors.saffron, borderRadius: radii.pill }]}
             >
@@ -318,7 +318,7 @@ export default function DaanJourneyScreen({ navigation, route }: Props) {
             <Pressable
               testID="daan-journey-directory"
               accessibilityRole="button"
-              accessibilityLabel="Open the giving directory, external"
+              accessibilityLabel={contentByLang(lang, 'दान निर्देशिका खोलें, बाहरी', 'Open the giving directory, external')}
               onPress={() =>
                 // The door keeps its pre-change contract: an occasion's causes ring
                 // the grid; daily mode opens the full listing (the chips recommend).

@@ -2,7 +2,7 @@ import React from 'react';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
-import { pick } from '@/utils/localize';
+import { contentByLang, pick } from '@/utils/localize';
 import { titleFontByLang } from '@/utils/langType';
 
 type Props = {
@@ -72,7 +72,7 @@ export default function ProgressResetDialog({ visible, targetLabel, readCount, o
           <Pressable
             onPress={onConfirm}
             accessibilityRole="button"
-            accessibilityLabel="Reset progress"
+            accessibilityLabel={contentByLang(lang, 'प्रगति रीसेट करें', 'Reset progress')}
             testID="progress-reset-confirm"
             style={({ pressed }) => [
               styles.confirmBtn,

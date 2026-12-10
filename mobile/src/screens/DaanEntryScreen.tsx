@@ -222,7 +222,7 @@ export default function DaanEntryScreen({ navigation, route }: Props) {
             disabled={saving}
             trackColor={{ false: colors.border, true: colors.saffron }}
             thumbColor={colors.parchment}
-            accessibilityLabel="Gupt daan"
+            accessibilityLabel={contentByLang(lang, 'गुप्त दान', 'Gupt daan')}
           />
         </View>
 
@@ -289,7 +289,7 @@ export default function DaanEntryScreen({ navigation, route }: Props) {
         <Pressable
           testID="daan-entry-save"
           accessibilityRole="button"
-          accessibilityLabel="Save this daan"
+          accessibilityLabel={contentByLang(lang, 'यह दान सहेजें', 'Save this daan')}
           onPress={onSave}
           disabled={isLoading || saving}
           accessibilityState={{ disabled: isLoading || saving, busy: saving }}

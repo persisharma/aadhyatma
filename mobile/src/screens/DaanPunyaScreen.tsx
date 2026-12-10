@@ -185,7 +185,7 @@ export default function DaanPunyaScreen({ navigation }: Props) {
           <Pressable
             testID="daan-ledger-door"
             accessibilityRole="button"
-            accessibilityLabel="Daan ledger"
+            accessibilityLabel={contentByLang(lang, 'दान बही', 'Daan ledger')}
             hitSlop={8}
             onPress={() => navigation.navigate('DaanLedger')}
             style={({ pressed }) => [
@@ -223,7 +223,7 @@ export default function DaanPunyaScreen({ navigation }: Props) {
               <Pressable
                 testID="daan-today-journey"
                 accessibilityRole="button"
-                accessibilityLabel="Open today's daan journey"
+                accessibilityLabel={contentByLang(lang, 'आज की दान यात्रा खोलें', "Open today's daan journey")}
                 onPress={() => navigation.navigate('DaanJourney', { occasionId: todayOccasion.id })}
                 style={styles.heroLink}
               >
@@ -447,7 +447,7 @@ export default function DaanPunyaScreen({ navigation }: Props) {
                   <Pressable
                     testID="daan-gita-link"
                     accessibilityRole="button"
-                    accessibilityLabel="Read in the Gita reader"
+                    accessibilityLabel={contentByLang(lang, 'गीता पाठक में पढ़ें', 'Read in the Gita reader')}
                     onPress={() =>
                       rootNav.navigate('HomeTab', {
                         screen: 'GitaReader',
@@ -537,7 +537,7 @@ export default function DaanPunyaScreen({ navigation }: Props) {
           <Pressable
             testID="daan-register-record"
             accessibilityRole="button"
-            accessibilityLabel="Record a daan"
+            accessibilityLabel={contentByLang(lang, 'दान दर्ज करें', 'Record a daan')}
             onPress={() => navigation.navigate('DaanEntry', todayOccasion ? { occasionId: todayOccasion.id } : undefined)}
             style={({ pressed }) => [styles.recordBtn, { backgroundColor: colors.saffronDeep, borderRadius: radii.pill }, pressed && { opacity: 0.85 }]}
           >

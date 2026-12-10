@@ -111,7 +111,7 @@ export default function DaanLedgerScreen({ navigation }: Props) {
         <Pressable
           testID="daan-ledger-add"
           accessibilityRole="button"
-          accessibilityLabel="Record a new daan"
+          accessibilityLabel={contentByLang(lang, 'नया दान दर्ज करें', 'Record a new daan')}
           onPress={() => navigation.navigate('DaanEntry', {})}
           style={[styles.addBtn, { backgroundColor: colors.saffron, borderRadius: radii.pill }]}
         >
@@ -132,7 +132,7 @@ export default function DaanLedgerScreen({ navigation }: Props) {
             <Pressable
               testID="daan-ledger-empty-katha"
               accessibilityRole="button"
-              accessibilityLabel="Read Sudama's story"
+              accessibilityLabel={contentByLang(lang, 'सुदामा की कथा पढ़ें', "Read Sudama's story")}
               onPress={() => navigation.navigate('DaanKatha', { kathaId: 'sudama' })}
               style={[styles.chipBtn, { borderColor: colors.saffron, borderRadius: radii.pill, alignSelf: 'center' }]}
             >
@@ -190,7 +190,7 @@ export default function DaanLedgerScreen({ navigation }: Props) {
           <Pressable
             testID="daan-ledger-export"
             accessibilityRole="button"
-            accessibilityLabel="Export the ledger as CSV"
+            accessibilityLabel={contentByLang(lang, 'बही को CSV में निर्यात करें', 'Export the ledger as CSV')}
             onPress={onExport}
             style={[styles.exportBtn, { borderColor: colors.saffron, borderRadius: radii.pill }]}
           >
