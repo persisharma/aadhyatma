@@ -21,6 +21,7 @@ import { useTheme } from '@/theme/ThemeContext';
 import { contentByLang, pick, isDevanagariLang } from '@/utils/localize';
 import { scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 import { transliterateDevanagari } from '@/utils/transliterate';
+import { MONTHS_MR } from '@/utils/dateNamesMr';
 
 type Props = NativeStackScreenProps<DaanStackParamList, 'DaanLedger'>;
 
@@ -29,6 +30,7 @@ const MONTHS_HI = ['जनवरी', 'फ़रवरी', 'मार्च', '
 
 function monthLabel(isoMonth: string, lang: Lang): string {
   const [year, month] = isoMonth.split('-').map((n) => parseInt(n, 10));
+  if (lang === 'mr') return `${MONTHS_MR[month - 1]} ${year}`;
   const hi = `${MONTHS_HI[month - 1]} ${year}`;
   if (isDevanagariLang(lang)) return hi;
   if (lang === 'en') return `${MONTHS_EN[month - 1]} ${year}`;

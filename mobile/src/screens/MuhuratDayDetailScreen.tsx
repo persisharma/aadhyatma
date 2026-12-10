@@ -34,6 +34,7 @@ import MuhuratFollowControl from '@/components/MuhuratFollowControl';
 import ShareButton from '@/components/ShareButton';
 import ReaderHeader from '@/components/ReaderHeader';
 import type { PanchangStackParamList } from '@/navigation/types';
+import { MONTHS_MR, VARA_NAMES_MR } from '@/utils/dateNamesMr';
 
 type Props = NativeStackScreenProps<PanchangStackParamList, 'MuhuratDayDetail'>;
 
@@ -105,8 +106,8 @@ export default function MuhuratDayDetailScreen({ navigation, route }: Props) {
   }, [route.params.occasionId, route.params.dateMs, calendarSystem, location]);
 
   const weekday =
-    lang === 'en' ? VARA_NAMES_EN[date.getDay()] : (lang === 'hi' || lang === 'mr') ? VARA_NAMES_HI[date.getDay()] : transliterateDevanagari(VARA_NAMES_HI[date.getDay()], lang);
-  const monthName = lang === 'en' ? MONTHS_EN[date.getMonth()] : (lang === 'hi' || lang === 'mr') ? MONTHS_HI[date.getMonth()] : transliterateDevanagari(MONTHS_HI[date.getMonth()], lang);
+    lang === 'en' ? VARA_NAMES_EN[date.getDay()] : lang === 'mr' ? VARA_NAMES_MR[date.getDay()] : lang === 'hi' ? VARA_NAMES_HI[date.getDay()] : transliterateDevanagari(VARA_NAMES_HI[date.getDay()], lang);
+  const monthName = lang === 'en' ? MONTHS_EN[date.getMonth()] : lang === 'mr' ? MONTHS_MR[date.getMonth()] : lang === 'hi' ? MONTHS_HI[date.getMonth()] : transliterateDevanagari(MONTHS_HI[date.getMonth()], lang);
 
   const sectionLabelStyle = {
     fontFamily: typography.sectionLabel.fontFamily,

@@ -28,6 +28,7 @@ import { transliterateDevanagari } from '@/utils/transliterate';
 import { scriptBodyFont } from '@/utils/langType';
 import { buildEntryStartTarget, navigateToHomeStackTarget, panchangTabTarget } from '@/navigation/entryRoutes';
 import type { MoreStackParamList, TabParamList } from '@/navigation/types';
+import { VARA_NAMES_MR } from '@/utils/dateNamesMr';
 
 type Props = NativeStackScreenProps<MoreStackParamList, 'JanmaTithiDetail'>;
 
@@ -99,7 +100,7 @@ export default function JanmaTithiDetailScreen({ navigation, route }: Props) {
     : contentByLang(lang, 'तिथि नहीं निकल सकी', 'Tithi could not be derived', 'तिथी काढता आली नाही');
 
   const weekdayName = (d: Date): string =>
-    contentByLang(lang, VARA_NAMES_HI[d.getDay()], VARA_NAMES_EN[d.getDay()]);
+    contentByLang(lang, VARA_NAMES_HI[d.getDay()], VARA_NAMES_EN[d.getDay()], VARA_NAMES_MR[d.getDay()]);
 
   const city = person ? birthCity(person) : undefined;
   const birthLine = person

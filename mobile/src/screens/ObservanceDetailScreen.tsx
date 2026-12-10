@@ -43,6 +43,7 @@ import { areaName } from '@/components/AreaFilterChips';
 import ShareButton from '@/components/ShareButton';
 import { useShare } from '@/utils/shareVerse';
 import { observanceShareable } from '@/utils/shareContent';
+import { MONTHS_SHORT_MR } from '@/utils/dateNamesMr';
 
 type Props = NativeStackScreenProps<PanchangStackParamList, 'ObservanceDetail'>;
 
@@ -55,7 +56,7 @@ function startOfLocalDay(d: Date): Date {
 
 function formatDate(date: Date, lang: Lang): string {
   const months =
-    lang === 'en' ? MONTHS_EN : isRescriptLang(lang) ? MONTHS_HI.map((m) => transliterateDevanagari(m, lang)) : MONTHS_HI;
+    lang === 'en' ? MONTHS_EN : lang === 'mr' ? MONTHS_SHORT_MR : isRescriptLang(lang) ? MONTHS_HI.map((m) => transliterateDevanagari(m, lang)) : MONTHS_HI;
   return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
 }
 

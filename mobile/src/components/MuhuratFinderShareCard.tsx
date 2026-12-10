@@ -11,13 +11,15 @@ import { RASHI_NAMES_HI, RASHI_NAMES_EN } from '@/panchang/kundali';
 import { transliterateDevanagari } from '@/utils/transliterate';
 import type { Lang } from '@/data/gita/language';
 import type { PanchangData } from '@/panchang/types';
+import { MONTHS_MR, VARA_NAMES_MR } from '@/utils/dateNamesMr';
 
 const MONTHS_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const MONTHS_HI = ['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्तूबर','नवंबर','दिसंबर'];
 
 function monthName(d: Date, lang: Lang): string {
   if (lang === 'en') return MONTHS_EN[d.getMonth()];
-  if (lang === 'hi' || lang === 'mr') return MONTHS_HI[d.getMonth()];
+  if (lang === 'mr') return MONTHS_MR[d.getMonth()];
+  if (lang === 'hi') return MONTHS_HI[d.getMonth()];
   return transliterateDevanagari(MONTHS_HI[d.getMonth()], lang);
 }
 
@@ -49,7 +51,7 @@ export default function MuhuratFinderShareCard({
   const bodyFont = scriptBodyFont(lang, typography.meaning.fontFamily);
   const date = new Date(verdict.dateMs);
   const weekday =
-    lang === 'en' ? VARA_NAMES_EN[date.getDay()] : lang === 'hi' || lang === 'mr' ? VARA_NAMES_HI[date.getDay()] : transliterateDevanagari(VARA_NAMES_HI[date.getDay()], lang);
+    lang === 'en' ? VARA_NAMES_EN[date.getDay()] : lang === 'mr' ? VARA_NAMES_MR[date.getDay()] : lang === 'hi' ? VARA_NAMES_HI[date.getDay()] : transliterateDevanagari(VARA_NAMES_HI[date.getDay()], lang);
   const tier = verdict.tier === 'shreshtha' ? TIER_LABELS.shreshtha : TIER_LABELS.madhyam;
   const best = verdict.windows[0];
 

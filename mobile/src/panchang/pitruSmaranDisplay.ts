@@ -6,6 +6,7 @@ import type { Lang } from '@/data/gita/language';
 import { contentByLang, pick } from '@/utils/localize';
 import { transliterateDevanagari } from '@/utils/transliterate';
 import { relationLabels, tithiRuleLabel, type SmaranEntry } from './pitruSmaran';
+import { MONTHS_SHORT_MR } from '@/utils/dateNamesMr';
 
 const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const MONTHS_HI = ['जन', 'फ़र', 'मार्च', 'अप्रै', 'मई', 'जून', 'जुल', 'अग', 'सित', 'अक्टू', 'नवं', 'दिसं'];
@@ -28,8 +29,9 @@ export function startOfLocalDay(d: Date): Date {
 
 function monthName(monthIndex: number, lang: Lang): string {
   if (lang === 'en') return MONTHS_EN[monthIndex];
+  if (lang === 'mr') return MONTHS_SHORT_MR[monthIndex];
   const hi = MONTHS_HI[monthIndex];
-  return lang === 'hi' || lang === 'mr' ? hi : transliterateDevanagari(hi, lang);
+  return lang === 'hi' ? hi : transliterateDevanagari(hi, lang);
 }
 
 /** `21 सित` — the ObservanceList right-column short date. */

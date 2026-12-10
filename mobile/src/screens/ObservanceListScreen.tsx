@@ -27,6 +27,7 @@ import { scriptTitleFont, scriptBodyFont } from '@/utils/langType';
 import { transliterateDevanagari } from '@/utils/transliterate';
 import { useTourTarget } from '@/components/tour/tourTargets';
 import { useIsFocused } from '@react-navigation/native';
+import { MONTHS_SHORT_MR } from '@/utils/dateNamesMr';
 
 type Props = NativeStackScreenProps<PanchangStackParamList, 'ObservanceList'>;
 
@@ -35,7 +36,7 @@ const MONTHS_HI = ['जन', 'फ़र', 'मार्च', 'अप्रै', 
 
 function shortDate(date: Date, lang: Lang): string {
   const months =
-    lang === 'en' ? MONTHS_EN : isDevanagariLang(lang) ? MONTHS_HI : MONTHS_HI.map((m) => transliterateDevanagari(m, lang));
+    lang === 'en' ? MONTHS_EN : lang === 'mr' ? MONTHS_SHORT_MR : isDevanagariLang(lang) ? MONTHS_HI : MONTHS_HI.map((m) => transliterateDevanagari(m, lang));
   return `${date.getDate()} ${months[date.getMonth()]}`;
 }
 

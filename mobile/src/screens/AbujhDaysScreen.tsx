@@ -13,6 +13,7 @@ import { useAbujhDays } from '@/panchang/useMuhuratFinder';
 import { formatShortDate } from '@/panchang/muhuratFormat';
 import { VARA_NAMES_HI, VARA_NAMES_EN } from '@/panchang/names';
 import type { PanchangStackParamList } from '@/navigation/types';
+import { MONTHS_MR, VARA_NAMES_MR } from '@/utils/dateNamesMr';
 
 type Props = NativeStackScreenProps<PanchangStackParamList, 'AbujhDays'>;
 
@@ -65,7 +66,7 @@ export default function AbujhDaysScreen({ navigation }: Props) {
 
           {days.map((d) => {
             const date = new Date(d.dateMs);
-            const weekday = contentByLang(lang, VARA_NAMES_HI[date.getDay()], VARA_NAMES_EN[date.getDay()]);
+            const weekday = contentByLang(lang, VARA_NAMES_HI[date.getDay()], VARA_NAMES_EN[date.getDay()], VARA_NAMES_MR[date.getDay()]);
             return (
               <ListCard
                 key={`${d.dateMs}-${d.nameEn}`}
@@ -81,7 +82,7 @@ export default function AbujhDaysScreen({ navigation }: Props) {
                 }
               >
                 <Text style={{ fontFamily: titleFont, fontSize: 16, color: colors.ink, lineHeight: 24 }}>
-                  {contentByLang(lang, MONTHS_HI[date.getMonth()], MONTHS_EN[date.getMonth()])} · {weekday}
+                  {contentByLang(lang, MONTHS_HI[date.getMonth()], MONTHS_EN[date.getMonth()], MONTHS_MR[date.getMonth()])} · {weekday}
                 </Text>
                 <Text style={{ fontFamily: titleFont, fontSize: 14, color: colors.saffronDeep, lineHeight: 22, marginTop: 1 }}>
                   {contentByLang(lang, d.nameHi, d.nameEn)}

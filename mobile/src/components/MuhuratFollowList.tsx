@@ -17,6 +17,7 @@ import { getEventRule, TIER_LABELS, type MuhuratTier, type OccasionId } from '@/
 import { verdictForDate } from '@/panchang/muhuratFinderScan';
 import { formatClock } from '@/panchang/muhuratFormat';
 import { transliterateDevanagari } from '@/utils/transliterate';
+import { MONTHS_SHORT_MR } from '@/utils/dateNamesMr';
 
 const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const MONTHS_HI = ['जन', 'फ़र', 'मार्च', 'अप्रै', 'मई', 'जून', 'जुल', 'अग', 'सित', 'अक्टू', 'नवं', 'दिसं'];
@@ -27,7 +28,7 @@ function startOfLocalDay(d: Date): Date {
 
 function shortDate(date: Date, lang: Lang): string {
   const months =
-    lang === 'en' ? MONTHS_EN : isDevanagariLang(lang) ? MONTHS_HI : MONTHS_HI.map((m) => transliterateDevanagari(m, lang));
+    lang === 'en' ? MONTHS_EN : lang === 'mr' ? MONTHS_SHORT_MR : isDevanagariLang(lang) ? MONTHS_HI : MONTHS_HI.map((m) => transliterateDevanagari(m, lang));
   return `${date.getDate()} ${months[date.getMonth()]}`;
 }
 

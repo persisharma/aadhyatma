@@ -2,6 +2,7 @@ import type { StoryIconName } from '@/components/StoryIcon';
 import type { Lang } from '@/data/gita/language';
 import type { ObservanceRule } from './types';
 import { contentByLang } from '@/utils/localize';
+import { MONTHS_MR } from '@/utils/dateNamesMr';
 
 // Explicit identities only: unknown saints, regional forms and composite deities
 // keep a neutral ritual painting instead of borrowing a different deity's face.
@@ -27,7 +28,7 @@ const MONTHS_HI = ['जनवरी', 'फ़रवरी', 'मार्च', '
 
 export function observanceMonth(date: Date | null, today: Date, lang: Lang): string {
   if (!date) return contentByLang(lang, 'अन्य व्रत-पर्व', 'Other observances', 'इतर व्रत-सण');
-  const month = contentByLang(lang, MONTHS_HI[date.getMonth()], MONTHS_EN[date.getMonth()]);
+  const month = contentByLang(lang, MONTHS_HI[date.getMonth()], MONTHS_EN[date.getMonth()], MONTHS_MR[date.getMonth()]);
   return date.getFullYear() === today.getFullYear() ? month : `${month} ${date.getFullYear()}`;
 }
 

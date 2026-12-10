@@ -29,6 +29,7 @@ import { fontFamilies } from '@/theme/typography';
 import { contentByLang } from '@/utils/localize';
 import { scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 import type { MoreStackParamList, TabParamList } from '@/navigation/types';
+import { VARA_NAMES_MR } from '@/utils/dateNamesMr';
 
 type Props = NativeStackScreenProps<MoreStackParamList, 'PitruSmaranDetail'>;
 
@@ -92,7 +93,7 @@ export default function PitruSmaranDetailScreen({ navigation, route }: Props) {
   };
 
   const weekdayName = (d: Date): string =>
-    contentByLang(lang, VARA_NAMES_HI[d.getDay()], VARA_NAMES_EN[d.getDay()]);
+    contentByLang(lang, VARA_NAMES_HI[d.getDay()], VARA_NAMES_EN[d.getDay()], VARA_NAMES_MR[d.getDay()]);
 
   const pakshaDayLabel = (): string => {
     if (!solved.pakshaDay || !entry) return '';

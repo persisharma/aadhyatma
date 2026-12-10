@@ -17,6 +17,7 @@ import { fontFamilies } from '@/theme/typography';
 import { contentByLang, isDevanagariLang } from '@/utils/localize';
 import { scriptTitleFont } from '@/utils/langType';
 import { transliterateDevanagari } from '@/utils/transliterate';
+import { MONTHS_MR } from '@/utils/dateNamesMr';
 
 type Props = {
   visible: boolean;
@@ -50,6 +51,7 @@ function todayKey(): string {
 
 function monthLabel(monthIndex: number, lang: Lang): string {
   if (lang === 'en') return MONTHS_EN[monthIndex];
+  if (lang === 'mr') return MONTHS_MR[monthIndex];
   if (isDevanagariLang(lang)) return MONTHS_HI[monthIndex];
   return transliterateDevanagari(MONTHS_HI[monthIndex], lang);
 }

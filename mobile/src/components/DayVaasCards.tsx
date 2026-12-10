@@ -16,6 +16,7 @@ import {
   vaasTiles,
 } from '@/panchang/vaas';
 import type { PanchangData } from '@/panchang/types';
+import { VARA_NAMES_MR } from '@/utils/dateNamesMr';
 
 /**
  * The day panel's four vaas cards (design.md §33), under Nitya Yoga · Karana — a
@@ -50,7 +51,7 @@ export default function DayVaasCards({ p, lang }: { p: PanchangData; lang: Lang 
   };
   const card = styles.card;
 
-  const vara = contentByLang(lang, p.vara.nameHi, p.vara.nameEn);
+  const vara = contentByLang(lang, p.vara.nameHi, p.vara.nameEn, VARA_NAMES_MR[p.vara.index]);
   const havanFavourable = AGNI_VAAS_LABELS[v.agni.value].favourableForHavan;
 
   // चन्द्र वास — the Moon's direction, and the two travel directions it marks शुभ

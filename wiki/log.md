@@ -1696,3 +1696,8 @@ The Sundarkand citation for story eight opens its quoted chaupai 33·5.
 ## [2026-12-09] ingest | Pustakalay listing and artwork review
 
 Updated [[subsystems/readers]] and design §82/§96 with 92 pt full-height reading rows, separate navigation shortcuts, short listing titles and square or portrait thumbnail crops.
+
+## [2026-12-10] ingest | Marathi UI strings are authored, not derived
+
+Updated [[languages]]: `contentByLang(lang, hi, en, mr?)`, `utils/dateNamesMr.ts`, the
+`contentByLangMr.test.ts` gate, and the content-layer prose that still reads Hindi for `mr`.
