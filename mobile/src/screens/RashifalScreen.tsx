@@ -179,6 +179,7 @@ export default function RashifalScreen({ navigation, route }: Props) {
               onPress={() => setShareVisible(true)}
               accessibilityRole="button"
               accessibilityLabel={offset === 0 ? 'Share today’s Rashifal' : 'Share selected day’s Rashifal'}
+              hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
               style={({ pressed }) => [
                 styles.sharePill,
                 {

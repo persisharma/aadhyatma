@@ -1720,3 +1720,7 @@ Updated [[audio]] and design §34: Now Playing has a speed chip on the saved rat
 ## [2026-12-10] ingest | W18 Jyotish person switching
 
 Updated [[panchang]] and design §51a/§58: the person switcher is on Gochar, Prashna and the Kundali Report, and Guna Milan can fill either role from any saved person through a chooser that persists nothing.
+
+## [2026-12-10] ingest | W19 touch-target sweep
+
+Design §12: StepperColumn chevrons, the docked YouTube strip, Profile range tabs and Back, and the Kundali city-sheet close and Share pills now reach 44 pt (hitSlop where the visual size is deliberate); Profile's selected range is no longer colour-only.

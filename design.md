@@ -804,6 +804,12 @@ The app carries a single reading-language preference (`Lang = 'hi' | 'en' | 'gu'
   2026; `ReaderHeader` now owns the reader/chapter case). **Documented size exception:** the
   Panchang calendar month stepper stays 34×34 — a stepper is not a back button and 44 crowds
   the month header — with `hitSlop={10}` taking its real target to 54.
+- **Touch-target sweep, 10 December 2026 (W19).** Controls the audit found under 44 pt, and how each now clears it — `components/__tests__/touchTargets.test.tsx` pins them:
+  - `StepperColumn` chevrons (TimeStepper, ClockTimePicker, Japam alarm editor): box 36×26 → **44×32**, `hitSlop` 6 above and below → 44×44. The column has 6 pt top padding so the upper chevron's slop stays inside its parent (Android honours `hitSlop` only within the parent's bounds); the two slops do not meet across the value.
+  - `DockedYouTubePlayer` strip: the 26 pt play/pause, ↗ and ✕ keep their deliberate visual size with `hitSlop` 9 on every side → 44; the strip's vertical padding is 9 so it is itself 44 pt tall and holds that slop.
+  - `ProfileScreen`: range tabs are `minHeight: 44`, carry `tab` role + `selected` state + the localized label, and show a **✓** before the selected label (not colour alone); the Back circle has `button` role and `backLabel(lang)`.
+  - `KundaliScreen`: the city-sheet × is a 44×44 box; the 34 pt Share pill gets `hitSlop` 5 above/below. The same 36 pt pill on the Kundali Report and Rashifal gets `hitSlop` 4.
+  When relying on `hitSlop`, check that the parent leaves room for it.
 - **Chrome never scales, so it has a hard 10 pt floor** (§3.0). The reading-size presets
   multiply reading tokens only, which means an undersized label can never be enlarged by any
   accessibility setting; treat sub-10 chrome as an accessibility defect at authoring time.

@@ -186,6 +186,7 @@ export default function KundaliReportScreen({ navigation, route }: Props) {
               onPress={() => setShareVisible(true)}
               accessibilityRole="button"
               accessibilityLabel="Share chart summary"
+              hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
               style={({ pressed }) => [
                 styles.sharePill,
                 {

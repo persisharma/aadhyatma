@@ -7,6 +7,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage, type Lang } from '@/data/gita/language';
 import { contentByLang, pick, type LocalizedStrings } from '@/utils/localize';
+import { backLabel } from '@/utils/a11yLabels';
 import { titleFontByLang, scriptTitleFont, scriptBodyFont, pillTextStyle } from '@/utils/langType';
 import { useBookmarks } from '@/contexts/BookmarksContext';
 import {
@@ -157,6 +158,8 @@ export default function ProfileScreen({ navigation }: Props) {
         <View style={[styles.topBar, { paddingHorizontal: spacing.xxl }]}>
           <Pressable
             onPress={() => navigation.goBack()}
+            accessibilityRole="button"
+            accessibilityLabel={backLabel(lang)}
             hitSlop={16}
             style={[
               styles.backBtn,
@@ -296,6 +299,7 @@ export default function ProfileScreen({ navigation }: Props) {
 
           {/* Range tabs */}
           <View
+            accessibilityRole="tablist"
             style={[
               styles.tabBar,
               {
@@ -317,6 +321,10 @@ export default function ProfileScreen({ navigation }: Props) {
                 <Pressable
                   key={m}
                   onPress={() => setMode(m)}
+                  accessibilityRole="tab"
+                  accessibilityState={{ selected: active }}
+                  accessibilityLabel={tabLabel}
+                  testID={`profile-range-${m}`}
                   style={[
                     styles.tabItem,
                     active && { backgroundColor: colors.saffron },
@@ -330,6 +338,8 @@ export default function ProfileScreen({ navigation }: Props) {
                       color: active ? colors.onPrimary : colors.ink,
                     }}
                   >
+                    {/* Not colour alone: the selected range carries a check as well. */}
+                    {active ? '✓ ' : ''}
                     {tabLabel}
                   </Text>
                 </Pressable>
@@ -796,6 +806,8 @@ const styles = StyleSheet.create({
   tabItem: {
     flex: 1,
     alignItems: 'center',
+    justifyContent: 'center',
+    minHeight: 44,
     paddingVertical: 10,
   },
   rangeCaption: {
