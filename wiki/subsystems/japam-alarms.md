@@ -61,6 +61,8 @@ Japam Alarms let users schedule timed reminders to chant a mantra, with per-alar
 - `notifications/pure.ts` — shares `TimeOfDay` type with daily-verse reminder scheduler.
 - `expo-notifications` — fallback scheduling tier; also used for Snooze one-shots.
 
+**Counter feedback (Dec 2026, W15).** `addAlarm` returns `null` for both the 8-alarm cap and a refused permission. The counter reads `canAdd` before calling and shows `JapamAlarmNotice` (`set` / `permission` + Open Settings / `cap` / `failed`). The alarms screen still relies on its own permission banner and the hidden Add button.
+
 ## Gotchas
 
 - **Reconcile re-arms in place (Nov 2026 audit, CRASH-03).** `doScheduleJapamAlarms` schedules first and cancels only what is no longer wanted; it used to cancel everything first, leaving a window where a kill or a due alarm found nothing armed, and Android's native `cancelAll` also emptied the list the boot receiver restores from. The native modules have no list call, so `@vedansh/japam-alarms/native-armed` records armed ids (written before scheduling; with no record, or if it cannot be written, the native state is cleared once as before). Device checks still owed: reboot restore, and a kill during a foreground reconcile.

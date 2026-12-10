@@ -1704,3 +1704,7 @@ Updated [[subsystems/readers]], design §9/§35.1/§39/§45/§56.2/§85 and RULE
 ## [2026-12-10] ingest | W14 reader quick settings and copy text
 
 Design §39.8/§43/§56.5a: every reader's control row carries the "Aa" circle that lazily opens the existing Reading Size and Read Aloud sheets, and the share sheet gained Copy text with an in-place confirmation. [[share]] and [[subsystems/readers]] updated.
+
+## [2026-12-10] ingest | W15 Japam feedback and undo
+
+Updated [[japam]], [[japam-alarms]] and design §35/§35.1/§35.2a: the counter reports the result of setting an alarm (set, permission with the Settings path, cap, failed), a mantra without a ring tune shows a muted ⏰ that explains why, and the ↺ sheet can undo the last bead together with its sankalp and streak credit. §35 no longer claims the alarm button is on every mantra.

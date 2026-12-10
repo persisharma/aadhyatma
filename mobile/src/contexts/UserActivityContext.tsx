@@ -52,6 +52,9 @@ export type UserActivityContextValue = {
   logJapaBead: (mantraId: string, beads?: number) => void;
   /** Log completed rounds (default 1; every 108 beads is one round). */
   logJapaRound: (mantraId: string, rounds?: number) => void;
+  /** Take back japa logged on the day of `at` (an undone bead): never below zero, and a
+   *  day left with no activity is removed so it no longer credits the streak. */
+  unlogJapa: (mantraId: string, beads: number, rounds: number, at: number) => void;
   /** Returns aggregated stats over an inclusive [start,end] DateKey window. */
   totalsBetween: (startKey: DateKey, endKey: DateKey) => ActivityTotals;
   /** Lifetime totals across every recorded day. */
@@ -81,6 +84,7 @@ const UserActivityContext = createContext<UserActivityContextValue>({
   logRead: () => {},
   logJapaBead: () => {},
   logJapaRound: () => {},
+  unlogJapa: () => {},
   totalsBetween: () => EMPTY_TOTALS,
   lifetimeTotals: () => EMPTY_TOTALS,
   dayTotals: () => EMPTY_TOTALS,
@@ -243,6 +247,28 @@ export function UserActivityProvider({ children }: { children: React.ReactNode }
     [mutateToday]
   );
 
+  const unlogJapa = useCallback(
+    (mantraId: string, beads: number, rounds: number, at: number) => {
+      if (isLoading) return;
+      const key = toDateKey(new Date(at));
+      const day = activityRef.current[key];
+      const cur = day?.japa[mantraId];
+      if (!day || !cur) return;
+      const left = {
+        beads: Math.max(0, cur.beads - Math.max(0, Math.floor(beads))),
+        rounds: Math.max(0, cur.rounds - Math.max(0, Math.floor(rounds))),
+      };
+      const japa = { ...day.japa };
+      if (left.beads === 0 && left.rounds === 0) delete japa[mantraId];
+      else japa[mantraId] = { ...cur, ...left };
+      const next = { ...activityRef.current };
+      if (Object.keys(japa).length === 0 && Object.keys(day.reads).length === 0) delete next[key];
+      else next[key] = { ...day, japa };
+      persist(next);
+    },
+    [isLoading, persist]
+  );
+
   const totalsBetween = useCallback<UserActivityContextValue['totalsBetween']>(
     (startKey, endKey) => {
       const entries: DailyEntry[] = [];
@@ -302,6 +328,7 @@ export function UserActivityProvider({ children }: { children: React.ReactNode }
       logRead,
       logJapaBead,
       logJapaRound,
+      unlogJapa,
       totalsBetween,
       lifetimeTotals,
       dayTotals,
@@ -315,6 +342,7 @@ export function UserActivityProvider({ children }: { children: React.ReactNode }
       logRead,
       logJapaBead,
       logJapaRound,
+      unlogJapa,
       totalsBetween,
       lifetimeTotals,
       dayTotals,

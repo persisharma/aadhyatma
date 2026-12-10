@@ -88,6 +88,13 @@ type JapamCounterContextValue = {
    *  JAPAM_BEADS_PER_ROUND. Safe to call several times in one synchronous tick
    *  (each call composes on the latest value) and to add many beads at once. */
   increment: (mantraId: string, beads?: number) => JapamCounterEntry;
+  /** True while the last counted bead of `mantraId` can still be taken back. Reads a ref:
+   *  call it during render, it never causes one. */
+  canUndoBead: (mantraId: string) => boolean;
+  /** Takes back the last `increment` of `mantraId`: the counter entry, the sankalp
+   *  progress it added and the activity (streak) it logged. Null when there is nothing
+   *  to undo — no bead this session, or the count changed since (reset, clear, reload). */
+  undoLastBead: (mantraId: string) => JapamCounterEntry | null;
   /** Resets only the current bead count (not round count). */
   resetBeads: (mantraId: string) => void;
   /** Clears the entire entry — beads and rounds. A sankalp is kept. */
@@ -112,6 +119,8 @@ const JapamCounterContext = createContext<JapamCounterContextValue>({
   countRecitation: () => {},
   getEntry: () => EMPTY,
   increment: () => EMPTY,
+  canUndoBead: () => false,
+  undoLastBead: () => null,
   resetBeads: () => {},
   clear: () => {},
   sankalps: {},
@@ -131,7 +140,7 @@ export function JapamCounterProvider({ children }: { children: React.ReactNode }
   const isLoading = hymnsLoading || storageStatus === 'loading';
   const [storageUnreadable, setStorageUnreadable] = useState(false);
   const [loadAttempt, setLoadAttempt] = useState(0);
-  const { logJapaBead, logJapaRound } = useUserActivity();
+  const { logJapaBead, logJapaRound, unlogJapa } = useUserActivity();
 
   // Mirror of `entries` that is updated synchronously by `persist`, so that
   // several mutations in a single tick (e.g. a bead-count delta plus its round
@@ -148,6 +157,18 @@ export function JapamCounterProvider({ children }: { children: React.ReactNode }
   // when that read resolves, so a rejected read never lets countRecitation
   // overwrite the stored recitation counts with the empty map (#802 guard).
   const recitationLoadedRef = useRef(false);
+  // The last counted increment, held in memory only (never stored): what it replaced and
+  // what it produced. Undo applies only while the live entry is still that product.
+  const lastBeadRef = useRef<{
+    mantraId: string;
+    hadEntry: boolean;
+    before: JapamCounterEntry;
+    after: JapamCounterEntry;
+    vowBefore?: JapaSankalp;
+    vowAfter?: JapaSankalp;
+    beads: number;
+    rounds: number;
+  } | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -238,16 +259,52 @@ export function JapamCounterProvider({ children }: { children: React.ReactNode }
         rounds: current.rounds + completedRounds,
         updatedAt: Date.now(),
       };
+      const hadEntry = mantraId in entriesRef.current;
       persist({ ...entriesRef.current, [mantraId]: updated });
       const vow = sankalpsRef.current[mantraId];
+      let vowAfter: JapaSankalp | undefined;
       if (vow && vow.completedAt === undefined) {
-        persistSankalps({ ...sankalpsRef.current, [mantraId]: addSankalpJapa(vow, n, updated.updatedAt) });
+        vowAfter = addSankalpJapa(vow, n, updated.updatedAt);
+        persistSankalps({ ...sankalpsRef.current, [mantraId]: vowAfter });
       }
+      lastBeadRef.current = {
+        mantraId, hadEntry, before: current, after: updated,
+        vowBefore: vowAfter ? vow : undefined, vowAfter, beads: n, rounds: completedRounds,
+      };
       logJapaBead(mantraId, n);
       if (completedRounds > 0) logJapaRound(mantraId, completedRounds);
       return updated;
     },
     [persist, persistSankalps, logJapaBead, logJapaRound]
+  );
+
+  const canUndoBead = useCallback((mantraId: string) => {
+    const last = lastBeadRef.current;
+    return writableRef.current && !!last && last.mantraId === mantraId && entriesRef.current[mantraId] === last.after;
+  }, []);
+
+  const undoLastBead = useCallback(
+    (mantraId: string): JapamCounterEntry | null => {
+      const last = lastBeadRef.current;
+      // The same read-failure block as every other write (design.md §35.3).
+      if (!writableRef.current || !last || last.mantraId !== mantraId) return null;
+      if (entriesRef.current[mantraId] !== last.after) {
+        lastBeadRef.current = null;
+        return null;
+      }
+      lastBeadRef.current = null;
+      const next = { ...entriesRef.current };
+      if (last.hadEntry) next[mantraId] = last.before;
+      else delete next[mantraId];
+      persist(next);
+      // Only the progress this bead added; a vow retargeted or released since is left alone.
+      if (last.vowBefore && sankalpsRef.current[mantraId] === last.vowAfter) {
+        persistSankalps({ ...sankalpsRef.current, [mantraId]: last.vowBefore });
+      }
+      unlogJapa(mantraId, last.beads, last.rounds, last.after.updatedAt);
+      return last.hadEntry ? last.before : EMPTY;
+    },
+    [persist, persistSankalps, unlogJapa]
   );
 
   const resetBeads = useCallback(
@@ -309,6 +366,8 @@ export function JapamCounterProvider({ children }: { children: React.ReactNode }
         countRecitation,
         getEntry,
         increment,
+        canUndoBead,
+        undoLastBead,
         resetBeads,
         clear,
         sankalps,

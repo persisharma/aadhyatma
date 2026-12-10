@@ -21,7 +21,7 @@ jest.mock('@react-native-async-storage/async-storage', () => ({
   setItem: (key: string, value: string) => mockSetItem(key, value),
 }));
 jest.mock('@/contexts/UserActivityContext', () => ({
-  useUserActivity: () => ({ logJapaBead: jest.fn(), logJapaRound: jest.fn() }),
+  useUserActivity: () => ({ logJapaBead: jest.fn(), logJapaRound: jest.fn(), unlogJapa: jest.fn() }),
 }));
 
 const { JapamCounterProvider, useJapamCounter } = jest.requireActual<
@@ -54,6 +54,7 @@ async function attemptEveryWrite() {
   await act(async () => {
     api.increment(MANTRA);
     api.increment(OTHER, 5);
+    api.undoLastBead(OTHER);
     api.resetBeads(OTHER);
     api.clear(OTHER);
     api.takeSankalp(MANTRA, 'mala', 1);
