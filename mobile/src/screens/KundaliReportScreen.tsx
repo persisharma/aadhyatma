@@ -12,6 +12,7 @@ import GrahaReadingList from '@/components/GrahaReadingList';
 import JyotishShareCard from '@/components/JyotishShareCard';
 import JyotishShareSheet from '@/components/JyotishShareSheet';
 import JyotishStateCard from '@/components/JyotishStateCard';
+import BirthTimeNeededCard from '@/components/BirthTimeNeededCard';
 import NorthIndianChart from '@/components/NorthIndianChart';
 import { useGitaLanguage, type Lang } from '@/data/gita/language';
 import { backLabel } from '@/utils/a11yLabels';
@@ -71,7 +72,7 @@ export default function KundaliReportScreen({ navigation, route }: Props) {
   const { colors, typography, spacing, radii, elevation } = useTheme();
   const { lang } = useGitaLanguage();
   const rootNav = useNavigation<any>();
-  const { chart, profile, loadState } = useKundali();
+  const { chart, profile, loadState, needsBirthTime, people } = useKundali();
   const [shareVisible, setShareVisible] = useState(false);
   const now = useJyotishNow(chart);
   const city = profile ? birthCity(profile) : null;
@@ -281,6 +282,15 @@ export default function KundaliReportScreen({ navigation, route }: Props) {
                 </Text>
               </Pressable>
             </>
+          )}
+
+          {/* W22: the report is compiled from the natal chart — no time, no report. */}
+          {loadState === 'saved' && needsBirthTime && (
+            <BirthTimeNeededCard
+              lang={lang}
+              name={people.length > 1 ? profile?.name : undefined}
+              onAddTime={() => rootNav.navigate('Kundali', { editing: true })}
+            />
           )}
 
           {report && chart && (

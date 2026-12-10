@@ -16,7 +16,7 @@ import { deities, getDeityMeta } from '@/data/deities';
 import type { Deity } from '@/data/texts';
 import { tithiRuleLabel, type SmaranEntry } from './pitruSmaran';
 import { janmaTithiRuleFromBirthDate } from './janmaTithi';
-import { birthCity, type PersonProfile } from './birthProfiles';
+import { birthCity, hasBirthTime, type PersonProfile } from './birthProfiles';
 import { isDevanagariLang } from '@/utils/localize';
 
 export const KUL_PARAMPARA_STORAGE_KEY = '@vedansh:kul-parampara:v1';
@@ -167,7 +167,8 @@ export type KulParamparaExport = {
   people: {
     name?: string;
     birthDate: string;
-    birthTime: string;
+    /** Absent for a person saved without a birth time (W22). */
+    birthTime?: string;
     birthCityEn?: string;
     janmaTithiHi?: string;
     janmaTithiEn?: string;
@@ -232,7 +233,7 @@ export function buildKulParamparaExport(input: {
       return {
         ...(person.name ? { name: person.name } : {}),
         birthDate: person.date,
-        birthTime: person.time,
+        ...(hasBirthTime(person) ? { birthTime: person.time } : {}),
         ...(city ? { birthCityEn: city.nameEn } : {}),
         ...(rule
           ? { janmaTithiHi: tithiRuleLabel(rule, 'hi'), janmaTithiEn: tithiRuleLabel(rule, 'en') }

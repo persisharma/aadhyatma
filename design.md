@@ -2785,6 +2785,32 @@ names the person instead — `चन्द्र राशि · <नाम> क
 becomes `<नाम> के लिए · For <name>`. With a single saved person every one of those
 strings is unchanged, so the solo experience is exactly what shipped.
 
+**A person without a birth time (W22, Dec 2026).** The Kundali form carries a
+44 pt checkbox row under the date/time pair — `जन्म समय ज्ञात नहीं / Birth time
+not known` (`kundali-time-unknown`). Checked, the time field is disabled and
+reads `ज्ञात नहीं / Not known`, a 12/18 `inkMuted` line says what will and will
+not be shown, and Save stores `time: ''` with the additive `timeUnknown: true`
+(the only stored-shape change; records without the field load unchanged, no new
+key). Entering a time later clears the flag. `hasBirthTime(profile)` is the one
+guard, and `useKundali().needsBirthTime` reports it for the active person; the
+chart is then `null` on purpose and **no time is ever assumed**. Chart-dependent
+surfaces render `components/BirthTimeNeededCard.tsx` (`needs-birth-time`:
+`parchmentSoft` card, `जन्म समय चाहिए / Needs birth time` header, one plain
+paragraph, outlined 44 pt `जन्म समय जोड़ें / Add birth time` →
+`Kundali { editing: true }`) and compute nothing:
+
+| Surface | With no birth time |
+| --- | --- |
+| Janma Tithi list/detail/reminder, Kul Parampara export (date only) | **Open.** The detail's birth line and the export omit the time; the janma-nakshatra line is absent |
+| Guna Milan "use my details" | **Open** through its existing unknown-time range path: copies name and date, marks the time unknown |
+| Daily Rashifal | Manual sign picker only, with the compact needs-time note; no natal Moon, no personal layer |
+| Kundali result (Overview, Chart, Grahas, Dasha), share card | **Gated** — the card replaces the result |
+| Jyotish landing reading, Sade Sati value | **Gated** — switcher, card, then the guest door gallery |
+| Gochar, Prashna, Kundali Report, Mahadasha guide | **Gated** |
+| Muhurat आपके लिए Tarabala/Chandrabala strip, Ask `prashna.purpose` | **Gated** — treated as no profile (no strip; Ask abstains) |
+
+When in doubt a tool is gated. This list awaits jyotishi review (plan Q6).
+
 **Unchanged by design.** Birth city is still not the Panchang location; Rashifal
 remains guidance, not prediction; the muhurat strip still only annotates (it never
 re-grades a day, and no name reaches a share card or a notification); Guna Milan's

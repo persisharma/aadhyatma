@@ -1,0 +1,82 @@
+# W22 — save a person WITHOUT a birth time (design.md §51a).
+#
+# Covers: the Kundali form's "Birth time not known" choice, saving with a date
+# and city only, the plain "Needs birth time" state on the Kundali screen and
+# on Gochar, and "Add birth time" reopening the form with the choice still set.
+# Nothing here asserts a chart value: the point is that none is shown.
+#
+# Selector notes: the form controls keep their testIDs (kundali-name-input,
+# kundali-date-input, kundali-city-button, kundali-generate-button); the new
+# ones are kundali-time-unknown, needs-birth-time and needs-birth-time-add.
+# The date steps mirror multi-profile-jyotish-smoke.yaml (Year 2024 sits in the
+# year list's first screenful on every phone).
+
+appId: com.prashantsharma.vedansh
+---
+- runFlow: _launch.yaml
+
+- tapOn: { id: "tab-panchang" }
+- waitForAnimationToEnd
+- tapOn: "Jyotish"
+- extendedWaitUntil:
+    visible: { id: "jyotish-illustrated-landing" }
+    timeout: 60000
+- tapOn: "Create Kundali"
+- waitForAnimationToEnd
+
+# ── Name, date and city; the time is marked not known ──
+- tapOn: { id: "kundali-name-input" }
+- inputText: "Dadi"
+- hideKeyboard
+- tapOn: { id: "kundali-date-input" }
+- waitForAnimationToEnd
+- tapOn: ".*tap to change year"
+- tapOn: "Month March"
+- tapOn: "Year 2024"
+- waitForAnimationToEnd
+- tapOn: "21 March 2024.*"
+- tapOn: "Confirm date"
+- waitForAnimationToEnd
+- tapOn: { id: "kundali-time-unknown" }
+- assertVisible: { id: "kundali-time-unknown" }
+- tapOn: { id: "kundali-city-button" }
+- waitForAnimationToEnd
+- tapOn: "Jaipur"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: { id: "kundali-generate-button" }
+    direction: DOWN
+- tapOn: { id: "kundali-generate-button" }
+- waitForAnimationToEnd
+
+# ── The result is the plain state, not a chart ──
+- extendedWaitUntil:
+    visible: { id: "needs-birth-time" }
+    timeout: 15000
+- assertNotVisible: "Share your Kundali"
+- assertNotVisible: "Lagna.*"
+
+# ── Cold restart: the person is still saved, still without a time ──
+- stopApp
+- launchApp:
+    appId: com.prashantsharma.vedansh
+    clearState: false
+    arguments:
+      RCT_jsLocation: "127.0.0.1:8084"
+- tapOn: { id: "tab-panchang" }
+- waitForAnimationToEnd
+- tapOn: "Jyotish"
+- extendedWaitUntil:
+    visible: { id: "needs-birth-time" }
+    timeout: 60000
+
+# ── "Add birth time" opens the form with the choice still set ──
+- tapOn: { id: "needs-birth-time-add" }
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: { id: "kundali-time-unknown" }
+    direction: DOWN
+- assertVisible: { id: "kundali-generate-button" }
+
+- stopApp:
+    appId: com.prashantsharma.vedansh

@@ -32,6 +32,7 @@ import { library } from '@/data/texts';
 import { buildEntryStartTarget, moreTabTarget } from '@/navigation/entryRoutes';
 import LocationPickerModal from '@/components/LocationPickerModal';
 import SettingsGearButton from '@/components/SettingsGearButton';
+import BirthTimeNeededCard from '@/components/BirthTimeNeededCard';
 // Lazy: a sheet that only exists after a tap has no business on the launch
 // graph (`launchGraph.test.ts`), and `React.lazy` is the same treatment
 // `TabNavigator` gives the Panchang stack.
@@ -1408,6 +1409,35 @@ function JyotishLanding({
           )}
         />
       </JyotishLandingGallery>
+    );
+  }
+
+  // W22: a person saved without a birth time. No Moon sign, guidance or Sade
+  // Sati is derived; the switcher and the plain state lead the same doors.
+  if (loadState === 'saved' && profile && !chart) {
+    return (
+      <>
+        <PersonChips
+          people={people}
+          activeId={activeId}
+          lang={lang}
+          onSelect={onSelectPerson}
+          onAdd={onAddPerson}
+          canAdd={canAddPerson}
+          labelHi="किसका ज्योतिष"
+          labelEn="Whose Jyotish"
+          selectAccessibilityLabel={(label) => `Show Jyotish for ${label}`}
+          addAccessibilityLabel="Add another person"
+          onManage={onManagePerson}
+          fullMessageHi={`${MAX_PEOPLE} लोग तक सहेजे जा सकते हैं।`}
+          fullMessageEn={`Up to ${MAX_PEOPLE} people can be saved.`}
+        />
+        <BirthTimeNeededCard lang={lang} name={people.length > 1 ? profile.name : undefined} onAddTime={onManagePerson} />
+        <JyotishLandingGallery lang={lang}
+          onOpenKundali={onOpenKundali} onOpenRashifal={onOpenRashifal}
+          onOpenGunaMilan={onOpenGunaMilan} onOpenNamkaran={onOpenNamkaran}
+          onOpenNavagraha={onOpenNavagraha} />
+      </>
     );
   }
 

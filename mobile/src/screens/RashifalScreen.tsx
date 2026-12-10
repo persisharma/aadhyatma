@@ -13,6 +13,7 @@ import JyotishPracticeCard from '@/components/JyotishPracticeCard';
 import JyotishShareCard from '@/components/JyotishShareCard';
 import JyotishShareSheet from '@/components/JyotishShareSheet';
 import JyotishStateCard from '@/components/JyotishStateCard';
+import BirthTimeNeededCard from '@/components/BirthTimeNeededCard';
 import PersonChips from '@/components/PersonChips';
 import { useGitaLanguage, type Lang } from '@/data/gita/language';
 import { backLabel } from '@/utils/a11yLabels';
@@ -71,7 +72,7 @@ export default function RashifalScreen({ navigation, route }: Props) {
   const { colors, typography, spacing, radii, elevation } = useTheme();
   const { lang } = useGitaLanguage();
   const rootNav = useNavigation<any>();
-  const { chart, loadState, profile, people, activeId, selectPerson } = useKundali();
+  const { chart, loadState, profile, people, activeId, selectPerson, needsBirthTime } = useKundali();
   const natalMoon = chart?.grahas.find((position) => position.graha === 'moon')?.rashiIndex;
   const routeSelection = route.params?.rashiIndex;
   const activeName = people.length > 1 ? profile?.name?.trim() : undefined;
@@ -273,6 +274,12 @@ export default function RashifalScreen({ navigation, route }: Props) {
                   </Text>
                 </View>
               )}
+
+              {/* W22: the Moon sign needs the birth time. Nothing is derived for
+                  this person; the manual sign picker below still works. */}
+              {loadState === 'saved' && needsBirthTime && routeSelection === undefined ? (
+                <BirthTimeNeededCard lang={lang} compact name={people.length > 1 ? profile?.name : undefined} />
+              ) : null}
 
               {/* Only with more than one person saved, and only when the screen
                   was not opened for an explicit sign — with `rashiIndex` in the

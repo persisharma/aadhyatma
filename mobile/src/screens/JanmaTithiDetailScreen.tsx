@@ -18,7 +18,7 @@ import { useJanmaPrefs, useJanmaTithiDetailSolve, useJanmaTithiPeople } from '@/
 import { selectPerson } from '@/panchang/birthProfileStore';
 import { tithiRuleLabel } from '@/panchang/pitruSmaran';
 import { useKulRecord } from '@/panchang/kulParamparaStore';
-import { birthCity } from '@/panchang/birthProfiles';
+import { birthCity, hasBirthTime } from '@/panchang/birthProfiles';
 import { followingObservanceLabel, observanceDateWithYearCue, nextObservanceLabel, inDaysLabel, startOfLocalDay } from '@/panchang/pitruSmaranDisplay';
 import { VARA_NAMES_EN, VARA_NAMES_HI } from '@/panchang/names';
 import { useTheme } from '@/theme/ThemeContext';
@@ -103,7 +103,7 @@ export default function JanmaTithiDetailScreen({ navigation, route }: Props) {
 
   const city = person ? birthCity(person) : undefined;
   const birthLine = person
-    ? `${person.date} · ${person.time}${city ? ` · ${contentByLang(lang, city.nameHi, city.nameEn)}` : ''}`
+    ? `${person.date}${hasBirthTime(person) ? ` · ${person.time}` : ''}${city ? ` · ${contentByLang(lang, city.nameHi, city.nameEn)}` : ''}`
     : '';
 
   const reminderOn = person ? prefs.reminders[person.id] === true : false;

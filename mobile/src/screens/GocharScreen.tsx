@@ -12,6 +12,7 @@ import { useNavigation } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import JyotishStateCard from '@/components/JyotishStateCard';
+import BirthTimeNeededCard from '@/components/BirthTimeNeededCard';
 import { useGitaLanguage, type Lang } from '@/data/gita/language';
 import { backLabel } from '@/utils/a11yLabels';
 import { library } from '@/data/texts';
@@ -88,7 +89,7 @@ export default function GocharScreen({ navigation }: Props) {
   const { colors, typography, spacing, radii, elevation } = useTheme();
   const { lang } = useGitaLanguage();
   const rootNav = useNavigation<any>();
-  const { chart, loadState, profile, people } = useKundali();
+  const { chart, loadState, profile, people, needsBirthTime } = useKundali();
   const today = useMemo(() => new Date(), []);
 
   // Cheap solves render immediately; the ingress scans (day-walks over the
@@ -248,6 +249,15 @@ export default function GocharScreen({ navigation }: Props) {
               actionEn="Re-enter birth details"
               actionAccessibilityLabel="Re-enter birth details"
               onAction={() => rootNav.navigate('Kundali')}
+            />
+          )}
+
+          {/* W22: transits are read against the natal chart — no time, no reading. */}
+          {loadState === 'saved' && needsBirthTime && (
+            <BirthTimeNeededCard
+              lang={lang}
+              name={people.length > 1 ? profile?.name : undefined}
+              onAddTime={() => rootNav.navigate('Kundali', { editing: true })}
             />
           )}
 

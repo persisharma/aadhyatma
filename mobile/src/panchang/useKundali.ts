@@ -19,6 +19,7 @@ import { computeKundali, type KundaliChart } from './kundali';
 import {
   activePerson as resolveActivePerson,
   birthProfileToInput,
+  hasBirthTime,
   canAddPerson as rosterCanAddPerson,
   validateBirthProfile,
   type BirthProfile,
@@ -44,6 +45,7 @@ export {
   birthCity,
   birthPlaceFromPincode,
   birthProfileToInput,
+  hasBirthTime,
   parseStoredBirthProfile,
   validateBirthProfile,
   type BirthPlace,
@@ -83,6 +85,12 @@ export function useKundali(): {
   /** The active person's birth details — the shipped single-profile field. */
   profile: BirthProfile | null;
   chart: KundaliChart | null;
+  /**
+   * W22 — the active person was saved without a birth time, so `chart` is null
+   * on purpose. Chart-dependent surfaces show the "needs birth time" state and
+   * compute nothing; this is NOT the guest state (`profile` is still set).
+   */
+  needsBirthTime: boolean;
   hydrated: boolean;
   loadState: KundaliLoadState;
   people: readonly PersonProfile[];
@@ -136,8 +144,9 @@ export function useKundali(): {
     await loadRoster();
   }, []);
 
+  const needsBirthTime = person !== null && !hasBirthTime(person);
   const chart = useMemo(
-    () => (person ? computeKundali(birthProfileToInput(person)) : null),
+    () => (person && hasBirthTime(person) ? computeKundali(birthProfileToInput(person)) : null),
     [person]
   );
 
@@ -152,6 +161,7 @@ export function useKundali(): {
   return {
     profile: person,
     chart,
+    needsBirthTime,
     hydrated,
     loadState,
     people: roster.people,

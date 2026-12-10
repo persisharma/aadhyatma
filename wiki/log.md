@@ -1704,3 +1704,7 @@ Updated [[subsystems/panchang]] and design §17/§37: Bhakti, Panchang/Vrat and 
 ## [2026-12-10] ingest | W24 Pitru Smaran convention note and next-date preview
 
 Updated [[subsystems/pitru-shiksha]] and design §63: the edit screen states the purnimant month convention and previews the next date before Save through `useSmaranRulePreview`. Saved-entry dates are pinned. Entry-time amanta conversion is held for domain review; native checks pending.
+
+## [2026-12-10] ingest | W22 Save a person without a birth time
+
+Updated [[subsystems/panchang]], design §51a and RULEBOOK §14.5: additive `timeUnknown` on the birth profile, the `hasBirthTime` guard, `needsBirthTime` from `useKundali`, and `BirthTimeNeededCard` on every chart-dependent surface. The open/gated tool list awaits jyotishi review; native checks pending.

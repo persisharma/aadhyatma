@@ -13,7 +13,7 @@ import { usePanchangLocation } from '@/contexts/PanchangLocationContext';
 import { usePanchangCalendarSystem } from '@/panchang/usePanchang';
 import { useGitaLanguage } from '@/data/gita/language';
 import { useSadhanaToday } from '@/data/sadhana/useSadhanaToday';
-import { activePerson, birthProfileToInput } from '@/panchang/birthProfiles';
+import { activePerson, birthProfileToInput, hasBirthTime } from '@/panchang/birthProfiles';
 import { getRosterSnapshot, loadRoster, subscribeRoster, type RosterState } from '@/panchang/birthProfileStore';
 import { useHomeRoster } from '@/vastu/homeRecordStore';
 import type { AskEngine } from './engine';
@@ -73,7 +73,8 @@ export function useAskContextBuilder(): (seed?: AskContext['seed']) => AskContex
   }, []);
   const active = birthRoster.error ? null : activePerson(birthRoster.roster);
   const kundali = useMemo(() => {
-    if (!active) return null;
+    // W22: a person saved without a birth time has no chart input to offer.
+    if (!active || !hasBirthTime(active)) return null;
     try {
       return { input: birthProfileToInput(active), name: active.name || null };
     } catch {
