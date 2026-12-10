@@ -1724,3 +1724,7 @@ Updated [[panchang]] and design §51a/§58: the person switcher is on Gochar, Pr
 ## [2026-12-10] ingest | W19 touch-target sweep
 
 Design §12: StepperColumn chevrons, the docked YouTube strip, Profile range tabs and Back, and the Kundali city-sheet close and Share pills now reach 44 pt (hitSlop where the visual size is deliberate); Profile's selected range is no longer colour-only.
+
+## [2026-12-10] ingest | W20 calendar hand-off
+
+Design §27/§33/§60 and [[panchang]]: a muhurat day and an observance occurrence export as a one-event `.ics` file (`utils/calendarExport.ts`, `AddToCalendarButton`) — timed windows as UTC instants, festival dates as floating all-day dates. Theerth directions were not added: the outbound-link policy (RULEBOOK §11.16) does not list `TheerthDetailScreen` as a hand-off owner.

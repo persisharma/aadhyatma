@@ -231,3 +231,14 @@ appId: com.prashantsharma.vedansh
     commands:
       - assertVisible:
           id: "muhurat-follow-cta"
+
+# W20 (design.md §60): a suitable day's detail offers "Add to calendar". The
+# flow asserts the control only — tapping it opens a native share sheet Maestro
+# cannot drive. Conditional, like the follow CTA above: it needs a result day.
+- runFlow:
+    when:
+      visible:
+        id: "muhurat-add-to-calendar"
+    commands:
+      - assertVisible:
+          id: "muhurat-add-to-calendar"

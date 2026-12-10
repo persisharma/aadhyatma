@@ -32,6 +32,8 @@ import { getVidhiForFestival } from '@/data/vidhi';
 import { usePanchangLocation } from '@/contexts/PanchangLocationContext';
 import { useVratReminderAction } from '@/components/useVratReminderAction';
 import { useVratFollows } from '@/contexts/VratFollowContext';
+import AddToCalendarButton from '@/components/AddToCalendarButton';
+import { civilDateOf } from '@/utils/calendarExport';
 import type { PanchangStackParamList } from '@/navigation/types';
 import { captionFont } from '@/utils/scriptFont';
 import { contentByLang, meaningByLang, isRescriptLang } from '@/utils/localize';
@@ -276,6 +278,23 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
                 </Pressable>
               )}
             </View>
+            {/* Calendar hand-off (W20): the shown occurrence as an all-day event on its
+                civil date — a festival date has no clock time and no time zone. */}
+            {next ? (
+              <View style={{ marginTop: 8 }}>
+                <AddToCalendarButton
+                  testID="observance-add-to-calendar"
+                  lang={lang}
+                  slug={rule.id}
+                  event={() => ({
+                    uid: `observance-${rule.id}-${next.date.getFullYear()}-${next.date.getMonth() + 1}-${next.date.getDate()}@vedansh.app`,
+                    title: contentByLang(lang, rule.nameHi, rule.nameEn),
+                    location: contentByLang(lang, location.labelHi, location.labelEn),
+                    when: { kind: 'all-day', ...civilDateOf(next.date) },
+                  })}
+                />
+              </View>
+            ) : null}
             {/* जिज्ञासा ask-from-context (PRD-41 Phase 3): the question box opens
                 seeded with THIS observance, so "iska bhog kya hai" / "kaise kare"
                 resolve against it without the user naming it again. Search lives
