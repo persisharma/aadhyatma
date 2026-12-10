@@ -1,6 +1,6 @@
 import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { CitationVisit } from '@/contexts/ReadingProgressContext';
+import { CitationVisit, useIsCitationVisit } from '@/contexts/ReadingProgressContext';
 import StackLoadBoundary from './StackLoadBoundary';
 import HomeScreen from '@/screens/HomeScreen';
 import { lazyScreen } from './lazyScreen';
@@ -127,6 +127,7 @@ export function CitationReaderStack() {
 }
 
 export default function HomeStackNavigator() {
+  const citation = useIsCitationVisit();
   return (
     <Stack.Navigator
       initialRouteName="Home"
@@ -136,7 +137,7 @@ export default function HomeStackNavigator() {
       }}
     >
       <Stack.Screen name="Home" component={HomeScreen} />
-      <Stack.Screen name="StoryCitation" component={CitationReaderStack} />
+      {!citation && <Stack.Screen name="StoryCitation" component={CitationReaderStack} />}
       <Stack.Screen name="SanatanParichay" component={SanatanParichayScreen} />
       <Stack.Screen name="SanatanReader" component={SanatanReaderScreen} />
       <Stack.Screen name="GrahaReference" component={GrahaReferenceScreen} />
