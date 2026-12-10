@@ -1,0 +1,96 @@
+import React from 'react';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { Text } from 'react-native';
+import TestRenderer, { act } from 'react-test-renderer';
+import { useNavigation } from '@react-navigation/native';
+import { GitaLanguageProvider } from '@/data/gita/language';
+import { ThemeProvider } from '@/theme/ThemeContext';
+import motif from '@assets/decorations/rashifal-motif/manifest.json';
+import HomeScreen from '../HomeScreen';
+
+// Home's below-the-fold lazy children aren't part of the header contract.
+jest.mock('react', () => ({ ...jest.requireActual('react'), lazy: () => () => null }));
+jest.mock('@react-navigation/native', () => ({
+  useNavigation: jest.fn(),
+  useScrollToTop: jest.fn(),
+}));
+jest.mock('react-native-safe-area-context', () => ({
+  SafeAreaView: require('react-native').View,
+  useSafeAreaInsets: () => ({ top: 0, right: 0, bottom: 0, left: 0 }),
+}));
+jest.mock('@/components/tour/tourTargets', () => ({
+  useTourTarget: jest.fn(),
+}));
+jest.mock('@/panchang/usePanchang', () => ({
+  useObservancesForDate: () => [],
+  usePanchangCalendarSystem: () => ['purnimanta'],
+}));
+jest.mock('@/components/TodayStrip', () => () => null);
+jest.mock('@/components/RoutineBanner', () => () => null);
+
+type HomeProps = React.ComponentProps<typeof HomeScreen>;
+
+const languages = [
+  ['hi', 'आज का राशिफल'],
+  ['en', 'Daily Rashifal'],
+  ['gu', 'આજનું રાશિફળ'],
+  ['kn', 'ಇಂದಿನ ರಾಶಿಫಲ'],
+  ['mr', 'आजचे राशिफळ'],
+  ['te', 'నేటి రాశిఫలం'],
+] as const;
+
+it('ships the transparent Rashifal WebP and pins its artwork hashes and budget', () => {
+  const directory = resolve(__dirname, '../../../assets/decorations/rashifal-motif');
+  const asset = readFileSync(resolve(directory, motif.asset.file));
+  const master = readFileSync(resolve(directory, motif.master.file));
+  const sha256 = (file: Buffer) => createHash('sha256').update(file).digest('hex');
+  expect(asset.length).toBe(motif.asset.bytes);
+  expect(asset.length).toBeLessThan(40000);
+  expect(sha256(asset)).toBe(motif.asset.sha256);
+  expect(sha256(master)).toBe(motif.master.sha256);
+  expect(asset.toString('ascii', 8, 16)).toBe('WEBPVP8X');
+  expect(asset[20] & 0x10).toBe(0x10); // WebP canvas alpha flag
+  expect([asset.readUIntLE(24, 3) + 1, asset.readUIntLE(27, 3) + 1]).toEqual(motif.asset.dimensions);
+});
+
+it.each(languages)('opens Home header destinations and labels Rashifal in %s', async (lang, title) => {
+  const navigate = jest.fn();
+  const navigateTab = jest.fn();
+  jest.mocked(useNavigation).mockReturnValue({ navigate: navigateTab });
+  let page!: TestRenderer.ReactTestRenderer;
+  await act(async () => {
+    page = TestRenderer.create(
+      <ThemeProvider>
+        <GitaLanguageProvider initialLang={lang}>
+          <HomeScreen navigation={{ navigate } as unknown as HomeProps['navigation']} route={{ name: 'Home', key: 'home' }} />
+        </GitaLanguageProvider>
+      </ThemeProvider>,
+    );
+  });
+
+  try {
+    const controls = page.root.findAll(node => typeof node.props.onPress === 'function');
+    const settings = controls.find(node => node.props.testID === 'home-settings');
+    const search = controls.find(node => node.props.testID === 'home-search');
+    const rashifal = controls.find(node => node.props.testID === 'home-rashifal');
+    expect(settings).toBeDefined();
+    expect(search).toBeDefined();
+    expect(rashifal?.props.accessibilityLabel).toBe(title);
+    const bannerCopy = rashifal?.findAllByType(Text).find(node => node.props.children === title);
+    expect(bannerCopy).toBeDefined();
+    expect(bannerCopy?.props.numberOfLines).toBeUndefined();
+    expect(controls.some(node => node.props.accessibilityLabel === 'Search verses, sections, and mantras')).toBe(false);
+
+    act(() => {
+      settings?.props.onPress();
+      search?.props.onPress();
+      rashifal?.props.onPress();
+    });
+    expect(navigateTab).toHaveBeenCalledWith('MoreTab', { screen: 'MoreHome', params: undefined, initial: false });
+    expect(navigate.mock.calls).toEqual([['Search'], ['Rashifal']]);
+  } finally {
+    act(() => page.unmount());
+  }
+});

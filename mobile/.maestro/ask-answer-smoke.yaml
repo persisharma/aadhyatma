@@ -53,7 +53,7 @@ appId: com.prashantsharma.vedansh
 - waitForAnimationToEnd
 
 # ── 1. Ask the question ──
-- tapOn: "Search verses, sections, and mantras"
+- tapOn: { id: home-search }
 - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "Search input"

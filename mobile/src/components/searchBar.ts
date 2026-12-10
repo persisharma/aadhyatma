@@ -3,8 +3,7 @@ import type { Lang } from '@/data/gita/language';
 import { pillTextStyle } from '@/utils/langType';
 
 /**
- * The Home search bar's frame and prompt type (design.md §18 item 11), shared
- * with the Pustakalay search field (§96) so the two cannot drift apart.
+ * The Pustakalay search field's frame and prompt type (design.md §96).
  */
 export const SEARCH_BAR_FRAME: ViewStyle = {
   minHeight: 48,

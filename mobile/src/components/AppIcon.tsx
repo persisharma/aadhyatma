@@ -58,6 +58,7 @@ import { FlagPennantIcon } from 'phosphor-react-native/src/icons/FlagPennant';
 import { BirdIcon } from 'phosphor-react-native/src/icons/Bird';
 import { SparkleIcon } from 'phosphor-react-native/src/icons/Sparkle';
 import { GearSixIcon } from 'phosphor-react-native/src/icons/GearSix';
+import { ListIcon } from 'phosphor-react-native/src/icons/List';
 import { ChatTextIcon } from 'phosphor-react-native/src/icons/ChatText';
 import { PencilSimpleIcon } from 'phosphor-react-native/src/icons/PencilSimple';
 import { TargetIcon } from 'phosphor-react-native/src/icons/Target';
@@ -93,6 +94,7 @@ const icons = {
   calendar: SunHorizonIcon,
   more: DotsThreeIcon,
   settings: GearSixIcon,
+  menu: ListIcon,
   bell: BellIcon,
   'bell-off': BellSlashIcon,
   alarm: AlarmIcon,

@@ -39,7 +39,11 @@ import {
   scriptTitleFont,
 } from '@/utils/langType';
 
-type Props = NativeStackScreenProps<PanchangStackParamList, 'Rashifal'>;
+type RashifalStackProps = NativeStackScreenProps<PanchangStackParamList, 'Rashifal'>;
+type Props = {
+  navigation: Pick<RashifalStackProps['navigation'], 'goBack'>;
+  route: RashifalStackProps['route'];
+};
 
 const DATE_LOCALES: Record<Lang, string> = {
   en: 'en-IN',

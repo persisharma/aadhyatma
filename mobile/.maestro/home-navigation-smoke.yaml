@@ -2,6 +2,9 @@ appId: com.prashantsharma.vedansh
 ---
 - runFlow: _launch.yaml
 - assertVisible: { id: "home-settings" }
+- assertVisible: { id: "home-search" }
+- assertVisible: { id: "home-rashifal" }
+- assertVisible: { id: "home-wordmark-crest" }
 - assertVisible: { id: "tab-vrat" }
 - assertVisible: { id: "tab-bhajan" }
 - assertNotVisible: { id: "tab-more" }
@@ -11,6 +14,20 @@ appId: com.prashantsharma.vedansh
 - takeScreenshot: /tmp/vedansh-navigation-qa/settings
 - tapOn: { id: "settings-back" }
 - assertVisible: { id: "home-settings" }
+- tapOn: { id: "home-search" }
+- extendedWaitUntil:
+    visible: "Search input"
+    timeout: 15000
+- tapOn: "Back|वापस"
+- assertVisible: { id: "home-search" }
+- tapOn: { id: "home-rashifal" }
+- extendedWaitUntil:
+    visible: "Daily Rashifal"
+    timeout: 15000
+- tapOn: { id: "rashifal-sign-0" }
+- assertVisible: { id: "rashifal-day-0" }
+- tapOn: "Back|वापस"
+- assertVisible: { id: "home-rashifal" }
 - tapOn: { id: "tab-vrat" }
 - extendedWaitUntil:
     visible: "मेरा व्रत.*|My Vrat.*"

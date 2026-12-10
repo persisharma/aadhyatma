@@ -129,7 +129,7 @@ appId: com.prashantsharma.vedansh
 - tapOn: "Cancel"
 - assertVisible: { id: "saved-verse-bhagavad-gita:1:0" }
 
-# Exact reader handoff, then re-entry through Home's settings gear.
+# Exact reader handoff, then re-entry through Home's Settings menu.
 - tapOn: { id: "saved-verse-bhagavad-gita:1:0" }
 - waitForAnimationToEnd
 - assertVisible: "Verse 1\\.1.*"
