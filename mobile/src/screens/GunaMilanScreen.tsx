@@ -371,7 +371,9 @@ export default function GunaMilanScreen({ navigation }: Props) {
                       testID={`guna-milan-person-${person.id}`}
                       onPress={() => { fillFromPerson(choosingFor, person); setChoosingFor(null); }}
                       accessibilityRole="button"
-                      accessibilityLabel={`Use ${label} as ${choosingFor === 'groom' ? 'Groom' : 'Bride'}`}
+                      accessibilityLabel={choosingFor === 'groom'
+                        ? contentByLang(lang, `${label} को वर के रूप में चुनें`, `Use ${label} as Groom`)
+                        : contentByLang(lang, `${label} को वधू के रूप में चुनें`, `Use ${label} as Bride`)}
                       style={({ pressed }) => [styles.chooserRow, { borderBottomColor: colors.divider }, pressed && { opacity: 0.7 }]}
                     >
                       <Text numberOfLines={1} style={{ color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 16 }}>{label}</Text>

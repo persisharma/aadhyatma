@@ -303,9 +303,12 @@ export default function RoutineDetailScreen({ navigation, route }: Props) {
                         accessibilityRole="button"
                         accessibilityState={{ disabled: blocked }}
                         testID={`routine-move-${direction < 0 ? 'up' : 'down'}-${index}`}
-                        accessibilityLabel={`${direction < 0
-                          ? pick(lang, { hi: 'ऊपर ले जाएँ', en: 'Move up', gu: 'ઉપર ખસેડો', kn: 'ಮೇಲಕ್ಕೆ ಸರಿಸಿ', mr: 'वर हलवा', te: 'పైకి జరపండి' })
-                          : pick(lang, { hi: 'नीचे ले जाएँ', en: 'Move down', gu: 'નીચે ખસેડો', kn: 'ಕೆಳಕ್ಕೆ ಸರಿಸಿ', mr: 'खाली हलवा', te: 'కిందికి జరపండి' })}: ${contentByLang(lang, d.titleHi, d.titleEn)}`}
+                        accessibilityLabel={[
+                          direction < 0
+                            ? pick(lang, { hi: 'ऊपर ले जाएँ', en: 'Move up', gu: 'ઉપર ખસેડો', kn: 'ಮೇಲಕ್ಕೆ ಸರಿಸಿ', mr: 'वर हलवा', te: 'పైకి జరపండి' })
+                            : pick(lang, { hi: 'नीचे ले जाएँ', en: 'Move down', gu: 'નીચે ખસેડો', kn: 'ಕೆಳಕ್ಕೆ ಸರಿಸಿ', mr: 'खाली हलवा', te: 'కిందికి జరపండి' }),
+                          contentByLang(lang, d.titleHi, d.titleEn),
+                        ].join(': ')}
                         hitSlop={{ left: 10, right: 10, top: direction < 0 ? 10 : 0, bottom: direction < 0 ? 0 : 10 }}
                         style={[styles.orderBtn, blocked && { opacity: 0.25 }]}
                       >
