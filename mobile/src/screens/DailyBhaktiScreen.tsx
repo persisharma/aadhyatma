@@ -26,6 +26,7 @@ import { useBookmarks } from '@/contexts/BookmarksContext';
 import DailyBhaktiNudge from '@/components/DailyBhaktiNudge';
 import SuvicharEntryCard from '@/components/SuvicharEntryCard';
 import LanguageToggle from '@/components/LanguageToggle';
+import SettingsGearButton from '@/components/SettingsGearButton';
 import { useTourTarget } from '@/components/tour/tourTargets';
 
 /**
@@ -183,6 +184,7 @@ export default function DailyBhaktiScreen({ tabRoute, onOpenSource }: {
                 testID="daily-bhakti-next" style={styles.nextBtn}>
                 <Text style={{ fontSize: 24, color: colors.saffronDeep }}>↻</Text>
               </Pressable>
+              <SettingsGearButton testID="bhakti-settings" size={22} style={styles.nextBtn} />
             </View>
           </View>
           <View ref={dailyVerseRef} collapsable={false} testID="daily-bhakti-card" style={[styles.card, { backgroundColor: devotionalFrameColors.paper }]}

@@ -1,6 +1,6 @@
 import { useRatingShare } from '@/utils/useRatingShare';
 import React, { useCallback, useRef, useState } from 'react';
-import { Alert, Linking, Modal, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Alert, BackHandler, Linking, Modal, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import StoreLinkRetry from '@/components/StoreLinkRetry';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -32,6 +32,7 @@ import { useFontScale } from '@/contexts/FontScaleContext';
 import LanguagePickerSheet from '@/components/LanguagePickerSheet';
 import { getLensDefinition } from '@/panchang/lenses';
 import { useLenses } from '@/panchang/useLenses';
+import { usePanchangLocation } from '@/contexts/PanchangLocationContext';
 import ReadingSizePickerSheet, { readingSizeLabel } from '@/components/ReadingSizePickerSheet';
 import ReadAloudSettingsSheet, { readAloudRowLabel } from '@/components/ReadAloudSettingsSheet';
 import AppIcon from '@/components/AppIcon';
@@ -49,6 +50,12 @@ import type { MoreStackParamList } from '@/navigation/types';
 // eslint-disable-next-line @typescript-eslint/no-require-imports -- Evaluate replay only after an explicit Settings tap.
 const ExplorePreview = React.lazy<React.ComponentType<{ onClose: () => void }>>(async () => ({ default: require('@/components/explore/ExplorePreview').default }));
 const LensPickerSheet = React.lazy(() => import('@/components/LensPickerSheet'));
+// The city picker pulls the pincode/place search modules; load it on the row tap only.
+// eslint-disable-next-line @typescript-eslint/no-require-imports -- Evaluate the picker only after the City row is tapped.
+const LocationPickerModal = React.lazy<React.ComponentType<{ visible: boolean; onClose: () => void }>>(async () => ({ default: require('@/components/LocationPickerModal').default }));
+
+/** Tabs a Settings gear can be opened from; anything else returns Home. */
+const RETURN_TABS = ['DailyBhaktiTab', 'PanchangTab', 'VratTab', 'AudioTab'] as const;
 
 function formatReminderTimes(times: TimeOfDay[]): string {
   if (times.length === 0) return '';
@@ -133,7 +140,7 @@ function SettingsRow({
 
 type Props = NativeStackScreenProps<MoreStackParamList, 'MoreHome'>;
 
-export default function MoreScreen({ navigation }: Props) {
+export default function MoreScreen({ navigation, route }: Props) {
   const shareWithRating = useRatingShare();
   const { colors, typography, spacing, radii } = useTheme();
   const { fontScale } = useWindowDimensions();
@@ -172,6 +179,35 @@ export default function MoreScreen({ navigation }: Props) {
   // for the same reason as the ledger row: a count says nothing about where the
   // user's extra dates came from.
   const [lensSheetVisible, setLensSheetVisible] = useState(false);
+  // शहर row (W25): the same stored Panchang city, changed through the same picker.
+  const [cityPickerVisible, setCityPickerVisible] = useState(false);
+  const { location: panchangLocation, isLoading: panchangLocationLoading } = usePanchangLocation();
+  const cityLabel = pick(lang, { hi: 'शहर', en: 'City', gu: 'શહેર', kn: 'ನಗರ', mr: 'शहर', te: 'నగరం' });
+  const cityState = panchangLocationLoading ? undefined : contentByLang(lang, panchangLocation.labelHi, panchangLocation.labelEn);
+  // Back returns to the tab whose gear opened Settings (W25); Home otherwise.
+  const requestedReturnTab = route.params?.returnTab;
+  const returnTab = RETURN_TABS.find((tab) => tab === requestedReturnTab);
+  const goBack = useCallback(() => {
+    const tabs = navigation.getParent();
+    if (returnTab) tabs?.navigate(returnTab);
+    else tabs?.navigate('HomeTab', { screen: 'Home' });
+  }, [navigation, returnTab]);
+  // Android hardware Back follows the same rule while this hub is focused, and
+  // leaving the hidden tab by any route forgets the origin so a later Home-gear
+  // visit cannot inherit a stale one.
+  useFocusEffect(useCallback(() => {
+    if (!returnTab) return undefined;
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      goBack();
+      return true;
+    });
+    return () => sub.remove();
+  }, [returnTab, goBack]));
+  React.useEffect(() => {
+    if (!returnTab) return undefined;
+    const tabs = navigation.getParent() as { addListener?: (e: 'blur', cb: () => void) => () => void } | undefined;
+    return tabs?.addListener?.('blur', () => navigation.setParams({ returnTab: undefined }));
+  }, [navigation, returnTab]);
   const { lenses, availableCount: lensAvailableCount } = useLenses();
   const activeLensCount = lenses.size;
   const lensState =
@@ -284,7 +320,7 @@ export default function MoreScreen({ navigation }: Props) {
               testID="settings-back"
               accessibilityRole="button"
               accessibilityLabel={pick(lang, { hi: 'होम पर वापस जाएँ', en: 'Back to Home', gu: 'હોમ પર પાછા જાઓ', kn: 'ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ', mr: 'होमवर परत जा', te: 'హోమ్‌కు తిరిగి వెళ్లండి' })}
-              onPress={() => navigation.getParent()?.navigate('HomeTab', { screen: 'Home' })}
+              onPress={goBack}
               style={({ pressed }) => [styles.backButton, pressed && { opacity: 0.7 }]}
             >
               <AppIcon name="back" size={24} color={colors.iconInk} />
@@ -516,6 +552,16 @@ export default function MoreScreen({ navigation }: Props) {
                   accessibilityLabel="Read aloud settings"
                 />
                 <SettingsRow
+                  icon="regional"
+                  label={cityLabel}
+                  labelFontFamily={labelFont}
+                  state={cityState}
+                  stateFontFamily={chromeFont}
+                  onPress={() => setCityPickerVisible(true)}
+                  accessibilityLabel={cityState ? `${cityLabel}, ${cityState}` : cityLabel}
+                  testID="more-city"
+                />
+                <SettingsRow
                   icon="widgets"
                   label={pick(lang, { hi: 'होम-स्क्रीन विजेट', en: 'Home-Screen Widgets', gu: 'હોમ-સ્ક્રીન વિજેટ', kn: 'ಹೋಮ್-ಸ್ಕ್ರೀನ್ ವಿಜೆಟ್', mr: 'होम-स्क्रीन विजेट', te: 'హోమ్-స్క్రీన్ విడ్జెట్‌లు' })}
                   labelFontFamily={labelFont}
@@ -618,6 +664,12 @@ export default function MoreScreen({ navigation }: Props) {
       {lensSheetVisible && (
         <React.Suspense fallback={null}>
           <LensPickerSheet visible onClose={() => setLensSheetVisible(false)} />
+        </React.Suspense>
+      )}
+
+      {cityPickerVisible && (
+        <React.Suspense fallback={null}>
+          <LocationPickerModal visible onClose={() => setCityPickerVisible(false)} />
         </React.Suspense>
       )}
 

@@ -115,6 +115,17 @@ appId: com.prashantsharma.vedansh
     optional: true
 - waitForAnimationToEnd
 
+# ── City row (W25): the Panchang city is reachable from Settings ──
+- scrollUntilVisible:
+    element: { id: "more-city" }
+    centerElement: true
+- tapOn: { id: "more-city" }
+- waitForAnimationToEnd
+- assertVisible: "Choose location"
+- tapOn: "Close"
+- waitForAnimationToEnd
+- assertVisible: { id: "more-city" }
+
 # ── About & Disclaimer modal: opens, shows content, closes ──
 # The link Pressable's a11y label is "About and disclaimer" (the visible text is
 # "About & Disclaimer") — match both with a tolerant pattern.

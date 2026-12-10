@@ -31,6 +31,7 @@ import { useGitaLanguage, type Lang } from '@/data/gita/language';
 import { library } from '@/data/texts';
 import { buildEntryStartTarget, moreTabTarget } from '@/navigation/entryRoutes';
 import LocationPickerModal from '@/components/LocationPickerModal';
+import SettingsGearButton from '@/components/SettingsGearButton';
 // Lazy: a sheet that only exists after a tap has no business on the launch
 // graph (`launchGraph.test.ts`), and `React.lazy` is the same treatment
 // `TabNavigator` gives the Panchang stack.
@@ -543,6 +544,7 @@ export default function PanchangScreen({ route }: Props) {
               <MonthGlyph color={calendarExpanded ? sky.glassActiveText : sky.ink} size={16} />
             </Pressable>
             {myVrat}
+            <SettingsGearButton testID="panchang-settings" size={16} color={sky.ink} style={[styles.myVratButton, surface, { borderRadius: radii.pill }]} />
           </View>
         </View>
       );
@@ -570,7 +572,10 @@ export default function PanchangScreen({ route }: Props) {
         {/* My Vrat (right) — a circular icon button so the star reads as
             tappable and distinct from the location chip. */}
         <View style={[styles.headerSide, styles.headerSideRight]}>
-          {myVrat}
+          <View style={styles.headerActions}>
+            {myVrat}
+            <SettingsGearButton testID="panchang-settings" size={16} style={[styles.myVratButton, surface, { borderRadius: radii.pill }]} />
+          </View>
         </View>
       </View>
     );
@@ -2368,6 +2373,7 @@ const styles = StyleSheet.create({
   // chip hugging the left edge and the star the right.
   headerSide: { flex: 1, alignItems: 'flex-start' },
   headerSideRight: { alignItems: 'flex-end' },
+  headerActions: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   locationChip: { flexDirection: 'row', alignItems: 'center', flexShrink: 1, borderWidth: 1, paddingHorizontal: 10, paddingVertical: 6, minHeight: 34 },
   // Drawn map pin (no emoji, per design.md): a teardrop — a square with three
   // rounded corners and one sharp (bottom-left), rotated -45° so the sharp point

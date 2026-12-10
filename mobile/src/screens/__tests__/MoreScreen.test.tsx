@@ -49,6 +49,10 @@ jest.mock('@/contexts/JapamAlarmsContext', () => ({
   useJapamAlarms: () => ({ alarms: [] }),
 }));
 jest.mock('@/components/explore/ExplorePreview', () => ({ __esModule: true, default: ({ onClose }: { onClose: () => void }) => require('react').createElement('ExplorePreview', { onClose }) }));
+jest.mock('@/components/LocationPickerModal', () => ({ __esModule: true, default: (props: Record<string, unknown>) => require('react').createElement('LocationPickerModal', props) }));
+jest.mock('@/contexts/PanchangLocationContext', () => ({
+  usePanchangLocation: () => ({ location: { cityId: 'ujjain', labelHi: 'उज्जैन', labelEn: 'Ujjain' }, isLoading: false }),
+}));
 const mockResetTour = jest.fn();
 jest.mock('@/contexts/TourContext', () => ({
   useTour: () => ({ resetTour: mockResetTour }),
@@ -68,14 +72,14 @@ function makeNav() {
   return { navigate: jest.fn(), goBack: jest.fn(), parentNavigate, getParent: () => ({ navigate: parentNavigate }) };
 }
 
-async function renderMore(nav: ReturnType<typeof makeNav>) {
+async function renderMore(nav: ReturnType<typeof makeNav>, params?: { returnTab?: string }) {
   let tree: TestRenderer.ReactTestRenderer;
   await act(async () => {
     tree = TestRenderer.create(
       <FontScaleProvider>
         <ThemeProvider>
           <GitaLanguageProvider initialLang="hi">
-            <MoreScreen navigation={nav as never} route={{ key: 'MoreHome', name: 'MoreHome' } as never} />
+            <MoreScreen navigation={nav as never} route={{ key: 'MoreHome', name: 'MoreHome', params } as never} />
           </GitaLanguageProvider>
         </ThemeProvider>
       </FontScaleProvider>
@@ -97,6 +101,35 @@ describe('MoreScreen (redesign)', () => {
     act(() => tree.root.findByProps({ testID: 'settings-back' }).props.onPress());
     expect(nav.parentNavigate).toHaveBeenCalledWith('HomeTab', { screen: 'Home' });
   });
+  // W25 — Settings opened from another tab root returns there, not to Home.
+  test('Back returns to the tab Settings was opened from', async () => {
+    const nav = makeNav();
+    const tree = await renderMore(nav, { returnTab: 'PanchangTab' });
+    act(() => tree.root.findByProps({ testID: 'settings-back' }).props.onPress());
+    expect(nav.parentNavigate).toHaveBeenCalledWith('PanchangTab');
+    expect(nav.parentNavigate).not.toHaveBeenCalledWith('HomeTab', expect.anything());
+  });
+
+  test('an unknown return tab falls back to Home', async () => {
+    const nav = makeNav();
+    const tree = await renderMore(nav, { returnTab: 'NotATab' });
+    act(() => tree.root.findByProps({ testID: 'settings-back' }).props.onPress());
+    expect(nav.parentNavigate).toHaveBeenCalledWith('HomeTab', { screen: 'Home' });
+  });
+
+  // W25 — the Panchang city is a setting; it must be reachable from Settings.
+  test('the City row shows the shared Panchang city and opens the same picker', async () => {
+    const tree = await renderMore(makeNav());
+    const row = tree.root.findByProps({ testID: 'more-city' });
+    expect(row.props.accessibilityLabel).toBe('शहर, उज्जैन');
+    expect(tree.root.findAllByType('LocationPickerModal' as never)).toHaveLength(0);
+    await act(async () => { row.props.onPress(); });
+    const picker = tree.root.findByType('LocationPickerModal' as never);
+    expect(picker.props.visible).toBe(true);
+    await act(async () => { picker.props.onClose(); });
+    expect(tree.root.findAllByType('LocationPickerModal' as never)).toHaveLength(0);
+  });
+
   beforeEach(() => {
     mockGetItem.mockReset().mockResolvedValue(null);
     mockSetItem.mockReset().mockResolvedValue(undefined);
