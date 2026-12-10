@@ -1028,7 +1028,7 @@ When building new components, pull tokens from the theme — never hard-code a h
 10. Footer mantra (Section 7 — token `footerMantra`, 18 @ 55% opacity) at the end of the scroll
 11. **Search** uses the top-right 44dp Home header control with the shared 24dp search glyph and a localized accessible label. It opens the existing Home-stack Search screen, including the जिज्ञासा experience. The header and Rashifal banner scroll with Home content.
 
-**Featured readings (प्रमुख पाठ).** Below the आज के लिए row, `components/home/FeaturedReadings.tsx` shows six illustrated launcher tiles (3 columns, 2 on large text): गीता सार, भगवद् गीता, सुंदरकाण्ड, वाल्मीकि रामायण, हनुमान चालीसा, आरती. **भगवद् गीता opens its chapter listing** (`GitaChapters`, the same target as `entryRoutes.ts`), not the chapter 1 reader (20 November 2026), so the reader picks a chapter and its per-chapter resume first; गीता सार opens its themes list and आरती its category list. Test: `components/__tests__/FeaturedReadings.test.tsx`.
+**Featured readings (प्रमुख पाठ).** Below the आज के लिए row, `components/home/FeaturedReadings.tsx` shows six illustrated launcher tiles (3 columns, 2 on large text; height is Home's icon-tile `launcherHeight` from `homeLayout`, so 72pt (`LAUNCHER_TILE_HEIGHT`, `components/launcherTile.ts`) at default text, level with the icon grid and the Pustakalay Granth shelf (§96), and the taller badge-row height at enlarged text, which also keeps heads and crowns uncropped; the 1.9:1 covers fill the tile with `cover`, trimming their sides, 10 December 2026): गीता सार, भगवद् गीता, सुंदरकाण्ड, वाल्मीकि रामायण, हनुमान चालीसा, आरती. **भगवद् गीता opens its chapter listing** (`GitaChapters`, the same target as `entryRoutes.ts`), not the chapter 1 reader (20 November 2026), so the reader picks a chapter and its per-chapter resume first; गीता सार opens its themes list and आरती its category list. Test: `components/__tests__/FeaturedReadings.test.tsx`.
 
 **Home Japmala banner.** The bundled Hanuman panorama spans the entire interior of the 18 dp rounded frame. The frame clips the art and carries its border. The foreground owns the control insets so the artwork reaches every edge at compact widths and when enlarged text makes the banner taller. **Two targets, no counting on Home (banner body 19 November 2026; resume chevron 8 December 2026).** The banner exists so the Japmala section can be found; the owner asked that it stop being a place to count. Counting never happens here. The banner has two touch targets. **The body** (`home-japa-choose`, label "जपमाला खोलें · <practice>") opens the Japmala section — the practice picker, `CategoryList` with `practice: true`, on the Mantras tab or on Hymns when the last practice was a stotram. **The round saffron chevron on the right** (`home-japa-resume`, label "अंतिम जप जारी रखें · <practice>") is its own button: it resumes the last visited jap — the `JapamCounter` for a mantra, or the stotram reader for a hymn — exactly what the banner previews. The chevron pushes the section list underneath first, so **Back from the resumed jap lands on the Japmala listing** (then Back again to Home), never jumping straight to Home. Its title is the section's name, जपमाला (21 pt on a 35 pt line); the last practice's name (14 pt on a 24 pt line) and its count stay below it as read-only status. Every Indic line keeps the 1.65× leading of RULEBOOK §3, so no matra or anusvara is cut off, and a test checks it. The earlier separate picker, tap-to-count and start controls are gone. (The 19 November cut made the whole banner a single door and the chevron a drawn cue; the 8 December change restored the chevron as a dedicated resume shortcut while keeping the body as the section door.)
 
@@ -5155,9 +5155,19 @@ The header, counter, chapter titles and buttons follow the interface language.
 ## 96. Pustakalay Granth listing
 
 Home's Pustakalay tile opens `ReadingLibrary`, with search followed by the Granth shelf.
+Search is `SearchBarField`: an in-place filter with a minimum-48dp parchment row,
+14dp radius, 24dp search glyph and 14pt script-safe prompt defined in `components/searchBar.ts`.
+Tapping anywhere on the row focuses the input.
 The shelf renders the library's visible Granth entries in catalogue order using the existing
 CategoryCard launcher grid. It uses three columns at default text sizes and two when system
-text is enlarged. Each square tile is filled edge to edge with its cover. Tiles in the
+text is enlarged. Each tile is a wide illustrated tile at the shared 72pt launcher height
+(`LAUNCHER_TILE_HEIGHT`, `components/launcherTile.ts`), the same as the नित्य पाठ and other
+icon launchers below it, so both grids keep one row height (10 December 2026). The wide covers
+stay exported at 1.9:1 (`WIDE_COVER_RATIO`) and fill the tile with `cover`, so at three columns
+the sides are trimmed (about 35% of the width on a 320pt phone, 17% at 393pt, 5% at 440pt). At
+two columns (enlarged text) a 72pt tile would trim heads and crowns, so `libraryTileHeight`
+grows every tile on the screen, icons and covers alike, to the cover's own proportion
+(94pt on a 393pt phone) and the painting shows whole. Tiles in the
 same row match the tallest caption, up to two lines at default text and flexible at
 enlarged text. The first nine occupy the initial three rows at standard
 text sizes, and the remaining books continue below. Granth search results
@@ -5168,7 +5178,9 @@ The Vrat and festival katha doorway follows the books in a §8 ListCard with a 5
 The All Features route continues to
 offer its category launchers.
 
-Granths have individual painted thumbnails. Katha Vachan chapters and Bhagavat Saptah
+Granths have individual painted thumbnails: a wide `granth-tile-*` cover for the shelf and
+the square cover for search rows. Valmiki Ramayan and Kabir have square source portraits
+only, so their wide covers frame the head and shoulders until wide paintings exist. Katha Vachan chapters and Bhagavat Saptah
 days use the §82 ListingCard with the 92 pt full-height artwork column. Their text is a
 sequence, a concise localized title, and a count. The Saptah introduction follows the
 selected reading language. The reader retains the full chapter title or
