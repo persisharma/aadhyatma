@@ -182,7 +182,7 @@ test('Shok story references open exact Gita verses inside the app', () => {
   )[0];
   assert.ok(ref);
   act(() => ref.props.onPress());
-  expect(navigate).toHaveBeenCalledWith('GitaReader', { chapter: 2, initialIndex: 12 });
+  expect(navigate).toHaveBeenCalledWith('StoryCitation', { screen: 'GitaReader', params: { chapter: 2, initialIndex: 12 } });
   assert.equal(tree.root.findAll((node) => node.props.accessibilityRole === 'link').length, 0);
 });
 
@@ -194,14 +194,14 @@ test('Gita passages cited as story sources stay inside the app', () => {
   assert.ok(source);
   assert.equal(source.props.accessibilityRole, 'button');
   act(() => source.props.onPress());
-  expect(navigate).toHaveBeenCalledWith('GitaReader', { chapter: 17, initialIndex: 19 });
+  expect(navigate).toHaveBeenCalledWith('StoryCitation', { screen: 'GitaReader', params: { chapter: 17, initialIndex: 19 } });
 });
 
 test('Gajendra’s story opens the selected Bhāgavatam verse in Vedansh', () => {
   const { tree, navigate } = render(0, 'en', 2);
   const link = tree.root.findAll(node => node.props.testID === 'gita-saar-source-bhagavatam-8.3.32' && !!node.props.onPress)[0];
   act(() => link.props.onPress());
-  expect(navigate).toHaveBeenCalledWith('BhagavatamReader', { chapter: 6, initialIndex: 2 });
+  expect(navigate).toHaveBeenCalledWith('StoryCitation', { screen: 'BhagavatamReader', params: { chapter: 6, initialIndex: 2 } });
 });
 
 test('Bhagiratha story sources open Bala Kanda 43 and 44 inside Vedansh', () => {
@@ -213,7 +213,7 @@ test('Bhagiratha story sources open Bala Kanda 43 and 44 inside Vedansh', () => 
     assert.ok(source);
     assert.equal(source.props.accessibilityRole, 'button');
     act(() => source.props.onPress());
-    expect(navigate).toHaveBeenLastCalledWith('ValmikiRamayanReader', { chapter: 1, initialIndex });
+    expect(navigate).toHaveBeenLastCalledWith('StoryCitation', { screen: 'ValmikiRamayanReader', params: { chapter: 1, initialIndex } });
   }
   assert.equal(tree.root.findAll((node) => node.props.accessibilityRole === 'link').length, 0);
 });
@@ -225,7 +225,7 @@ test('Vibhishana story source opens Yuddha Kanda 18 inside Vedansh', () => {
   )[0];
   assert.ok(source);
   act(() => source.props.onPress());
-  expect(navigate).toHaveBeenCalledWith('ValmikiRamayanReader', { chapter: 6, initialIndex: 564 });
+  expect(navigate).toHaveBeenCalledWith('StoryCitation', { screen: 'ValmikiRamayanReader', params: { chapter: 6, initialIndex: 564 } });
 });
 
 test('reader pages receive the measured viewport so long vertical content stays bounded', () => {

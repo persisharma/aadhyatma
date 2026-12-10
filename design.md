@@ -5143,7 +5143,7 @@ The header, counter, chapter titles and buttons follow the interface language.
   each story (RULEBOOK §7).
 - A quoted verse with a verified reading uses its existing citation as the same-stack link, directly
   beneath the verse. Where there is no quotation, a related reading is linked by its passage name.
-  Back returns to the story and its position. Plain scripture references provide context for the other
+  The scripture reader preserves saved reading positions during this visit. Back returns to the story and its position. Plain scripture references provide context for the other
   stories. Review editions and URLs stay in editorial data (RULEBOOK §11.16).
 
 **Files.** `mobile/src/data/katha-vachan/` (`index.ts`, `chapter-NN.json`),
