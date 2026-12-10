@@ -6,7 +6,7 @@ import provenance from '@assets/library-thumbnails/provenance.json';
 import { saptahDays } from '@/data/bhagavat-saptah';
 import { kathaChapters } from '@/data/katha-vachan';
 import { library } from '@/data/texts';
-import { wideTileHeight } from '@/components/wideTile';
+import { WIDE_COVER_RATIO } from '@/components/launcherTile';
 
 test('every visible Granth, Katha Vachan chapter and Saptah day has painted artwork', () => {
   expect(Object.keys(granthThumbnails).sort()).toEqual(
@@ -37,11 +37,11 @@ test('bundled artwork matches its recorded sources and leaves the download budge
   expect(wideTileBytes).toBeLessThan(220_000);
 });
 
-test('wide Granth covers match the tile proportion, so the painting is neither cut nor stretched', () => {
+test('wide Granth covers share one export proportion and are only cropped, never stretched, by the 72pt tile', () => {
   const tiles = Object.entries(provenance.assets).filter(([name]) => name.startsWith('granth-tile-'));
   expect(tiles.map(([name]) => name.slice('granth-tile-'.length)).sort()).toEqual(Object.keys(granthTileThumbnails).sort());
-  const tileWidth = 112;
-  const frame = tileWidth / wideTileHeight(tileWidth);
+  // The 72pt launcher tile crops this proportion with `cover` (design.md §96).
+  const frame = WIDE_COVER_RATIO;
   for (const [, asset] of tiles) {
     const [, , cropWidth, cropHeight] = asset.crop;
     expect(Math.abs(asset.width / asset.height / frame - 1)).toBeLessThan(0.02);

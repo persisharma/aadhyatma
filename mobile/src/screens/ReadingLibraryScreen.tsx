@@ -11,7 +11,7 @@ import CategoryCard from '@/components/CategoryCard';
 import CategoryIcon, { type CategoryIconKey } from '@/components/CategoryIcon';
 import { granthTileThumbnails, vratKathaThumbnail } from '@assets/library-thumbnails';
 import LibraryThumbnail from '@/components/LibraryThumbnail';
-import { wideTileHeight } from '@/components/wideTile';
+import { libraryTileHeight } from '@/components/launcherTile';
 import LibraryCard from '@/components/LibraryCard';
 import ListCard, { CardSingleTitle, CardThumb } from '@/components/ListCard';
 import ListingCard from '@/components/ListingCard';
@@ -255,6 +255,7 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
   ) => {
     const columns = covers || fontScale > 1.2 ? 2 : 3;
     const w = Math.floor((width - 2 * spacing.lg - (columns - 1) * 10) / columns);
+    const tileHeight = libraryTileHeight(w, fontScale > 1.2);
     return (
       <View style={[styles.group, wideTiles && { marginTop: spacing.md, gap: spacing.sm }]}>
         <Text
@@ -274,7 +275,7 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
                 nameEn={item.en}
                 launcherLabelLines={wideTiles && fontScale > 1.2 ? 0 : 2}
                 reserveLauncherLabelSpace={wideTiles}
-                launcherHeight={wideTiles ? wideTileHeight(w) : undefined}
+                launcherHeight={tileHeight}
                 hasNew={item.hasNew ?? (!!item.category && hasNewInCategory(item.category))}
                 onPress={item.open}
                 icon={
@@ -287,7 +288,7 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
                       }
                       resizeMode="cover"
                       accessible={false}
-                      style={{ width: w - 2, height: 70, borderRadius: 16 }}
+                      style={{ width: w - 2, height: tileHeight - 2, borderRadius: 16 }}
                     />
                   ) : typeof item.icon === 'string' ? (
                     <CategoryIcon iconKey={item.icon} size={59} />
