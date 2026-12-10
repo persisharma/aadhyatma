@@ -804,6 +804,7 @@ The app carries a single reading-language preference (`Lang = 'hi' | 'en' | 'gu'
   2026; `ReaderHeader` now owns the reader/chapter case). **Documented size exception:** the
   Panchang calendar month stepper stays 34×34 — a stepper is not a back button and 44 crowds
   the month header — with `hitSlop={10}` taking its real target to 54.
+- **Screen-reader labels follow the reading language (W21, Dec 2026).** An `accessibilityLabel` is written through `contentByLang` / `pick`, like visible chrome; a hard-coded English label under an Indic screen is a defect. `components/__tests__/accessibilityLabelLanguage.test.ts` fails on any new English-only label literal in `screens/` or `components/`, and records today's remaining offenders per file in `accessibilityLabelBaseline.json`, which may only shrink (462 at introduction). Because a localized label is no longer a stable selector, a control a Maestro flow taps gets a `testID` and the flow selects by `id:` before its label is localized. Home grid-tile and category-card labels stay English by contract for the e2e suite and change only together with their flows. Remaining areas (readers, the files owned by the Dec 2026 UX waves, templated labels built from English names) are finished after integration.
 - **Chrome never scales, so it has a hard 10 pt floor** (§3.0). The reading-size presets
   multiply reading tokens only, which means an undersized label can never be enlarged by any
   accessibility setting; treat sub-10 chrome as an accessibility defect at authoring time.

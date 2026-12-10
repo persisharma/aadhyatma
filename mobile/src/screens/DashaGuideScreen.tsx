@@ -123,7 +123,7 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
           testID="dasha-guide-index"
           onPress={() => goTo(0)}
           accessibilityRole="button"
-          accessibilityLabel="Guide index"
+          accessibilityLabel={contentByLang(lang, 'मार्गदर्शिका सूची', 'Guide index')}
           style={({ pressed }) => [s.indexButton, { borderColor: colors.panchangTileBorder, backgroundColor: colors.panchangTileFrom }, pressed && s.pressed]}
         >
           <Text maxFontSizeMultiplier={1.25} style={[s.indexButtonText, { color: colors.saffronDeep }]}>{contentByLang(lang, 'सूची', 'Index')}</Text>
@@ -507,7 +507,7 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
             testID="dasha-guide-open-daan"
             onPress={() => navigateToHomeStackTarget(rootNav, { screen: 'DaanPunya' })}
             accessibilityRole="button"
-            accessibilityLabel="Open Daan-Punya to read about these causes and see verified organisations"
+            accessibilityLabel={contentByLang(lang, 'इन कार्यों के बारे में पढ़ने और सत्यापित संस्थाएँ देखने के लिए दान-पुण्य खोलें', 'Open Daan-Punya to read about these causes and see verified organisations')}
             style={({ pressed }) => [s.secondaryButton, { borderColor: colors.saffron, marginTop: 10 }, pressed && s.pressed]}
           >
             <Text style={[s.secondaryButtonText, { color: colors.saffronDeep }]}>{contentByLang(lang, 'दान-पुण्य खोलें ›', 'Open Daan-Punya ›')}</Text>
@@ -603,7 +603,7 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
                       testID="dasha-guide-prashna"
                       onPress={() => navigation.navigate('Prashna', { purposeId: g.chartQuestion.prashnaPurpose! })}
                       accessibilityRole="button"
-                      accessibilityLabel="Ask about this in Prashna"
+                      accessibilityLabel={contentByLang(lang, 'इस बारे में प्रश्न में पूछें', 'Ask about this in Prashna')}
                       style={({ pressed }) => [s.secondaryButton, { borderColor: colors.saffron, marginTop: 8 }, pressed && s.pressed]}
                     >
                       <Text style={[s.secondaryButtonText, { color: colors.saffronDeep }]}>{contentByLang(lang, 'प्रश्न में इस पर पूछें ›', 'Ask about this in Prashna ›')}</Text>

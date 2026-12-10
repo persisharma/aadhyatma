@@ -415,7 +415,7 @@ export default function RashifalScreen({ navigation, route }: Props) {
               {(rashiIndex === null || signPickerOpen) && (
                 <View
                   accessibilityRole="radiogroup"
-                  accessibilityLabel="Choose your Moon sign"
+                  accessibilityLabel={contentByLang(lang, 'अपनी चन्द्र राशि चुनें', 'Choose your Moon sign')}
                   style={styles.signGrid}
                 >
                   {RASHI_NAMES_EN.map((name, index) => {
@@ -457,7 +457,7 @@ export default function RashifalScreen({ navigation, route }: Props) {
                           </Text>
                           {natal && (
                             <View
-                              accessibilityLabel="Your Moon sign"
+                              accessibilityLabel={contentByLang(lang, 'आपकी चन्द्र राशि', 'Your Moon sign')}
                               style={[
                                 styles.natalDot,
                                 { backgroundColor: colors.saffron },
@@ -633,7 +633,7 @@ export default function RashifalScreen({ navigation, route }: Props) {
                     <Pressable
                       testID="rashifal-summary-toggle"
                       accessibilityRole="button"
-                      accessibilityLabel="Favour, Pause and Reflect summary"
+                      accessibilityLabel={contentByLang(lang, 'अनुकूल, ठहराव और चिंतन का सार', 'Favour, Pause and Reflect summary')}
                       accessibilityState={{ expanded: summaryOpen }}
                       onPress={() => setSummaryOpen((open) => !open)}
                       style={{ minHeight: 44, padding: spacing.md, borderTopWidth: 1, borderTopColor: colors.divider }}

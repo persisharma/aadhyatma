@@ -1712,3 +1712,7 @@ Updated [[subsystems/panchang]], design §51a and RULEBOOK §14.5: additive `tim
 ## [2026-12-10] ingest | W23 Panchang terms explained
 
 Updated [[subsystems/panchang]] and design §33: tithi, nakshatra, nitya yoga and karana open a lazy explainer sheet that quotes the shipped Sanatan Parichay `time` lesson verbatim. Terms without shipped copy (choghadiya, Rahu Kaal, the calendar-system toggle and others) have no sheet and await authored, reviewed text; native checks pending.
+
+## [2026-12-10] ingest | W21 screen-reader labels follow the reading language
+
+Updated [[e2e-verification]] and design §12: a guard test with a shrinking baseline blocks new English-only accessibility labels; flows move to testID selectors before a label is localized. First areas localized: Pitru and family records, Jyotish/Panchang statics, Daan, Vastu and settings sheets. TalkBack/VoiceOver passes pending.

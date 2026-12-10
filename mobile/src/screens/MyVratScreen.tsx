@@ -178,7 +178,7 @@ export default function MyVratScreen({ navigation }: Props) {
             <Pressable
               onPress={() => setSheet({ mode: 'default' })}
               accessibilityRole="button"
-              accessibilityLabel="Vrat reminder timings"
+              accessibilityLabel={contentByLang(lang, 'व्रत अनुस्मारक के समय', 'Vrat reminder timings')}
               style={({ pressed }) => [styles.defaultsRow, pressed && { opacity: 0.6 }]}
             >
               <Text style={{ fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 13, color: colors.saffronDeep }}>

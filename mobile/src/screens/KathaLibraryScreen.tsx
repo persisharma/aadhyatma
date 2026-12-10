@@ -58,7 +58,7 @@ export default function KathaLibraryScreen({ navigation }: Props) {
           </>} right={
           <ShareButton
             busy={shareBusy || filtered.length === 0}
-            accessibilityLabel="Share katha listing"
+            accessibilityLabel={contentByLang(lang, 'कथा सूची साझा करें', 'Share katha listing')}
             accessibilityHint="Share the currently listed kathas as post, Story, or Reel cards"
             onPress={() => void share(buildListingShare({
               sourceId: 'katha-library',

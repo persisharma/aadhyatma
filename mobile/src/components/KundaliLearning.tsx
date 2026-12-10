@@ -107,7 +107,7 @@ function SheetContent({ chart, selection, onClose, onReference }: { chart: Kunda
     <View style={[styles.scrim, { backgroundColor: ui.colors.modalBackdrop }]}>
       <Pressable accessible={false} style={StyleSheet.absoluteFill} onPress={onClose} />
       <View accessibilityViewIsModal style={[styles.sheet, { backgroundColor: ui.colors.parchment, paddingBottom: Math.max(insets.bottom, 12), borderColor: ui.colors.divider }]}>
-        <View style={styles.sheetHeader}><KundaliArtwork name={art} size={64} /><Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel="Close Kundali explanation" style={styles.close}><Text style={ui.title}>×</Text></Pressable></View>
+        <View style={styles.sheetHeader}><KundaliArtwork name={art} size={64} /><Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel={ui.c('कुंडली की व्याख्या बंद करें', 'Close Kundali explanation')} style={styles.close}><Text style={ui.title}>×</Text></Pressable></View>
         <ScrollView key={`${current.kind}-${trail.length}-${title}`} contentContainerStyle={styles.sheetBody}>
           <Text accessibilityRole="header" style={ui.title}>{title}</Text>
           {house && <>
@@ -173,7 +173,7 @@ export function KundaliSummary({ chart, at, onOpenTab }: { chart: KundaliChart; 
     <View style={[ui.card, { marginBottom: 16 }]}>{anchors.map((anchor, index) => <Pressable key={anchor.id} testID={`kundali-summary-${anchor.id}`} accessibilityRole="button" accessibilityLabel={`Explain ${anchor.en}`} onPress={() => select({ kind: 'anchor', anchor: anchor.id })} style={[styles.anchor, index > 0 && { borderTopWidth: 1, borderTopColor: ui.colors.divider }]}>
       <KundaliArtwork name={anchor.id} size={64} /><View style={styles.flexCopy}><Text style={ui.label}>{ui.c(anchor.hi, anchor.en)}</Text><Text style={[ui.title, { fontSize: 18 * ui.factor }]}>{anchor.value}</Text><Text style={ui.body}>{anchor.meaning}</Text></View><Text style={ui.label}>›</Text>
     </Pressable>)}</View>
-    {dasha && <Pressable onPress={() => onOpenTab('dasha')} accessibilityRole="button" accessibilityLabel="Explore current Dasha" style={[ui.card, styles.inset, { marginBottom: 16 }]}>
+    {dasha && <Pressable onPress={() => onOpenTab('dasha')} accessibilityRole="button" accessibilityLabel={ui.c('वर्तमान दशा देखें', 'Explore current Dasha')} style={[ui.card, styles.inset, { marginBottom: 16 }]}>
       <View style={styles.grahaRow}><KundaliArtwork name={dasha.maha.lord} size={64} />{dasha.antar && <KundaliArtwork name={dasha.antar.lord} size={44} />}<Text style={[ui.label, styles.flexCopy]}>{ui.c('अभी चल रही अवधि', 'Your current period')}</Text></View>
       <Text style={ui.title}>{ui.name(dasha.maha.lord)} {ui.c('महादशा', 'Mahadasha')}</Text>{dasha.antar && <Text style={ui.body}>{ui.name(dasha.antar.lord)} {ui.c('अन्तर्दशा', 'Antardasha')}</Text>}
       <Text style={ui.label}>{pick(ui.lang, { hi: 'समयरेखा और अर्थ देखें', en: 'Explore the timeline and meaning', gu: 'સમયરેખા અને અર્થ જુઓ', kn: 'ಕಾಲರೇಖೆ ಮತ್ತು ಅರ್ಥ ನೋಡಿ', mr: 'कालरेषा आणि अर्थ पाहा', te: 'కాలరేఖ మరియు అర్థం చూడండి' })} ›</Text>
