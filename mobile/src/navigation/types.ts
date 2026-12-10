@@ -94,6 +94,7 @@ export type HomeStackParamList = VidhiStackParamList & DaanStackParamList & Bhaj
    * `initialQuery` pre-fills the box (a briefing card's "ask more" door).
    */
   Search: { seed?: { type: AskEntityType; id: string }; initialQuery?: string } | undefined;
+  Rashifal: { rashiIndex?: number } | undefined;
   ReadingLibrary: { features?: boolean } | undefined;
   CategoryList: { categoryId: ContentCategory; practice?: boolean };
   DeityList: { deityId: Deity };
@@ -257,7 +258,7 @@ export type PanchangStackParamList = VidhiStackParamList & DaanStackParamList & 
   // saved (the Jyotish landing's + जोड़ें chip); `editing` still opens the
   // ACTIVE person's details for editing.
   Kundali: { editing?: boolean; newPerson?: boolean } | undefined;
-  Rashifal: { rashiIndex?: number } | undefined;
+  Rashifal: HomeStackParamList['Rashifal'];
   // Gochar (transits vs the saved chart) — PRD-20
   Gochar: undefined;
   // Compiled full-chart reading — PRD-20 Phase 6

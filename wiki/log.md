@@ -1702,3 +1702,7 @@ Updated [[subsystems/readers]] and design §82/§96 with 92 pt full-height readi
 Updated [[subsystems/readers]] and design §18/§96: wide Granth tiles with `granth-tile-*` covers at the Home featured proportion, and the Home search bar frame on the Pustakalay search field.
 
 ## [2026-12-10] ingest | Launcher tiles: Pustakalay Granth covers and Home featured readings now use the shared 72pt launcher height (`components/launcherTile.ts`, replaces `wideTile.ts`), level with the icon grids; Home follows its taller icon height at enlarged text. readers.md updated.
+
+## [2026-12-10] ingest | Home header and Rashifal entry
+
+Home puts Settings and Search on either side of the crest and opens Daily Rashifal in the Home stack from a bundled painted banner. The Panchang entry keeps its own Back path.

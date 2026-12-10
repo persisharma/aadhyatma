@@ -37,7 +37,7 @@ appId: com.prashantsharma.vedansh
 - waitForAnimationToEnd
 
 # ── 1. The door ──
-- tapOn: "Search verses, sections, and mantras"
+- tapOn: { id: home-search }
 - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "Open Today's Vidhan"
