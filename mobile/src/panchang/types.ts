@@ -253,6 +253,7 @@ export type ObservanceRule = {
   detailRoute?: string;
   sourceUrl: string;
   kathaId?: string;
+  alternateKathaIds?: string[];
   /**
    * Published puja-vidhi hook (PRD-19) — id into VIDHI_BY_ID
    * (mobile/src/data/vidhi). Same mechanism as kathaId: the day panel's
@@ -290,7 +291,7 @@ export type KathaContentStatus =
   | 'original-content-ready'
   | 'licensed-content-ready';
 
-export type KathaLanguageAvailability = 'metadata-only' | 'hindi' | 'english' | 'bilingual';
+export type KathaLanguageAvailability = 'metadata-only' | 'hindi' | 'english' | 'bilingual' | 'four-language';
 
 export type KathaCatalogEntry = {
   id: string;
@@ -308,14 +309,22 @@ export type KathaCatalogEntry = {
 
 export type KathaContentSection = {
   id: string;
+  titleGu?: string;
+  titleKn?: string;
   titleHi: string;
   titleEn: string;
   bodyHi: string[];
   bodyEn: string[];
+  bodyGu?: string[];
+  bodyKn?: string[];
 };
 
 export type KathaContentEntry = {
   id: string;
+  /** Alternate titles used in Home Search and the Katha Library. */
+  titleAliases?: string[];
+  titleGu?: string;
+  titleKn?: string;
   titleHi: string;
   titleEn: string;
   contentStatus: KathaContentStatus;

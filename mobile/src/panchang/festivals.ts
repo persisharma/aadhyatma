@@ -98,6 +98,7 @@ function createRule(seed: ObservanceSeed): ObservanceRule {
     detailRoute: seed.detailRoute,
     sourceUrl,
     kathaId: seed.kathaId,
+    ...(seed.alternateKathaIds && { alternateKathaIds: seed.alternateKathaIds }),
     vidhiId: seed.vidhiId,
     upvasId: seed.upvasId,
     bhogId: seed.bhogId,
@@ -141,6 +142,12 @@ export const KATHA_CATALOG: KathaCatalogEntry[] = [
   katha({ id: 'vibhuvana-sankashti-katha', nameHi: 'अधिक मास · विभुवन संकष्टी कथा', nameEn: 'Adhika · Vibhuvana Sankashti Katha', sourceUrl: 'https://www.drikpanchang.com/vrats/sankashti-chaturthi-dates.html', relatedRuleIds: ['sankashti-chaturthi-vrat'] }),
   katha({ id: 'krichchhra-vinayaka-katha', nameHi: 'मार्गशीर्ष · कृच्छ्र विनायक कथा', nameEn: 'Margashirsha · Krichchhra Vinayaka Katha', sourceUrl: 'https://www.drikpanchang.com/vrat-katha/ganesha-chaturthi/krichchhra/krichchhra-chaturthi-vrat-katha.html', relatedRuleIds: ['vinayaka-chaturthi-vrat'] }),
   katha({ id: 'ganesha-parikrama-katha', nameHi: 'सामान्य गणेश कथा · माता-पिता की परिक्रमा', nameEn: 'General Ganesha Katha · The Seven Circuits', sourceUrl: 'https://www.drikpanchang.com/hindu-gods/ganesha/lord-ganesha.html', relatedRuleIds: ['vinayaka-chaturthi-vrat'] }),
+  katha({
+    id: 'bol-choth-ghaunlo-katha', nameHi: 'गुजरात की बोल चौथ · घउँलो बछड़ा', nameEn: 'Gujarati Bol Choth · Ghaunlo the Calf',
+    languageAvailability: 'four-language', relatedRuleIds: ['bahula-chaturthi'],
+    sourceUrl: 'https://www.drikpanchang.com/gujarati/festivals/bol-choth/bol-choth-date-time.html',
+    sourceAttribution: 'Story from Jhaverchand Meghani, Kankavati I, chapter 11. Drik Panchang corroborates the calendar observance.',
+  }),
   katha({ id: 'bahula-chauth-katha', nameHi: 'बहुला चौथ · गाय का वचन', nameEn: 'Bahula Chauth · The Cow’s Promise', sourceUrl: 'https://www.drikpanchang.com/festivals/lunar-month/festivals-bhadrapada.html', relatedRuleIds: ['bahula-chaturthi'] }),
   katha({ id: 'pausha-putrada-ekadashi-katha', nameHi: 'पौष पुत्रदा एकादशी · सुकेतुमान', nameEn: 'Pausha Putrada Ekadashi · Suketuman', sourceUrl: 'https://www.drikpanchang.com/vrat-katha/ekadashi/putrada-ekadashi-vrat-katha.html', relatedRuleIds: ['putrada-ekadashi'] }),
   katha({ id: 'padmini-ekadashi-katha', nameHi: 'अधिक मास · पद्मिनी एकादशी', nameEn: 'Adhika · Padmini Ekadashi', sourceUrl: 'https://www.drikpanchang.com/vrats/ekadashidates.html?year=2026', relatedRuleIds: ['iskcon-ekadashi'] }),
@@ -381,7 +388,7 @@ export const FESTIVAL_RULES: ObservanceRule[] = [
   festival({ id: 'kajari-teej', nameHi: 'कजरी तीज', nameEn: 'Kajari Teej', lunarMonth: 6, paksha: 'krishna', tithi: 3, marker: 'dot', category: 'vrat', deityHi: 'मां पार्वती', deityEn: 'Maa Parvati', shortDescriptionHi: 'भाद्रपद कृष्ण तृतीया का स्त्रियों का बड़ा व्रत — शिव-पार्वती व नीम पूजन और सौभाग्य की कामना; बड़ी तीज, कजली व सातुड़ी तीज भी कहलाती है।', shortDescriptionEn: 'A major women’s vrat on Bhadrapada Krishna Tritiya — Shiva–Parvati and neem worship with prayers for marital well-being; also called Badi Teej, Kajali or Satudi Teej.', searchTerms: ['teej', 'badi teej', 'kajali teej', 'satudi teej'], bhogId: 'kajari-teej-bhog' }),
   // Chandrodaya like the monthly Sankashti it coincides with (RULEBOOK §23.4): the
   // fast concludes in the evening after Godhuli puja and moonrise.
-  festival({ id: 'bahula-chaturthi', nameHi: 'बहुला चतुर्थी', nameEn: 'Bahula Chaturthi', lunarMonth: 6, paksha: 'krishna', tithi: 4, dayRule: 'chandrodaya', marker: 'dot', category: 'vrat', deityHi: 'गौ माता व श्री कृष्ण', deityEn: 'Gau Mata and Shri Krishna', shortDescriptionHi: 'भाद्रपद कृष्ण चतुर्थी का संतान-मंगल व्रत — संध्या गोधूलि बेला में गौ माता और बछड़े का पूजन; गुजरात में बोल चौथ नाम से प्रचलित।', shortDescriptionEn: 'A vrat for children’s well-being on Bhadrapada Krishna Chaturthi — cow and calf worship at the evening Godhuli hour; known as Bol Choth in Gujarat.', searchTerms: ['bahula chauth', 'bol choth', 'chauth', 'gau puja'], kathaId: 'bahula-chauth-katha', bhogId: 'bahula-chaturthi-bhog' }),
+  festival({ id: 'bahula-chaturthi', nameHi: 'बहुला चतुर्थी', nameEn: 'Bahula Chaturthi', lunarMonth: 6, paksha: 'krishna', tithi: 4, dayRule: 'chandrodaya', marker: 'dot', category: 'vrat', deityHi: 'गौ माता व श्री कृष्ण', deityEn: 'Gau Mata and Shri Krishna', shortDescriptionHi: 'भाद्रपद कृष्ण चतुर्थी का संतान-मंगल व्रत — संध्या गोधूलि बेला में गौ माता और बछड़े का पूजन; गुजरात में बोल चौथ नाम से प्रचलित।', shortDescriptionEn: 'A vrat for children’s well-being on Bhadrapada Krishna Chaturthi — cow and calf worship at the evening Godhuli hour; known as Bol Choth in Gujarat.', searchTerms: ['bahula chauth', 'bol choth', 'બોળ ચોથ', 'બોળચોથ', 'chauth', 'gau puja'], kathaId: 'bahula-chauth-katha', alternateKathaIds: ['bol-choth-ghaunlo-katha'], bhogId: 'bahula-chaturthi-bhog' }),
   // The Rajasthani identity of the same tithi (chandrodaya sibling, RULEBOOK §23.4):
   // a suhag vrat to Chauth Mata, concluded with the evening moon arghya.
   festival({ id: 'bhadwa-chauth', nameHi: 'भादवा चौथ (चौथ माता व्रत)', nameEn: 'Bhadwa Chauth (Chauth Mata Vrat)', lunarMonth: 6, paksha: 'krishna', tithi: 4, dayRule: 'chandrodaya', marker: 'dot', category: 'vrat', deityHi: 'चौथ माता व विनायक जी', deityEn: 'Chauth Mata and Vinayak Ji', shortDescriptionHi: 'राजस्थान का सुहाग व्रत — भाद्रपद कृष्ण चतुर्थी को चौथ माता और विनायक जी का पूजन, संध्या चंद्रोदय पर अर्घ्य। भादवा चौथ पर श्रद्धालु चौथ का बरवाड़ा (सवाई माधोपुर) में चौथ माता के दर्शन करते हैं। मंदिर का प्रमुख मेला माघ चौथ से शुरू होता है।', shortDescriptionEn: 'Rajasthan’s marital-well-being vrat — Chauth Mata and Vinayak Ji worship on Bhadrapada Krishna Chaturthi, with arghya at the evening moonrise. Devotees visit the Chauth Mata temple at Chauth Ka Barwara (Sawai Madhopur) on Bhadwa Chauth. The shrine’s main fair begins on Magha Chauth.', searchTerms: ['bhadwa chauth', 'chauth mata', 'bhaduri chauth', 'chauth'], bhogId: 'bhadwa-chauth-bhog' }),

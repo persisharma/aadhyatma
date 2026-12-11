@@ -58,3 +58,40 @@ appId: com.prashantsharma.vedansh
     timeout: 15000
 - tapOn: Back
 - assertVisible: 'Aditya Hridayam\..*Tap to open\.'
+# ── W1: a featured tile keeps the saved place ──
+# Read into Hanuman Chalisa, leave, and tap the Home tile again: it must offer
+# the resume sheet instead of reopening page 1 (which would overwrite the place).
+- tapOn: { id: tab-home }
+- scrollUntilVisible:
+    element: { id: home-featured-hanuman-chalisa }
+    direction: UP
+- tapOn: { id: home-featured-hanuman-chalisa }
+- waitForAnimationToEnd
+# Start clean if an earlier run left a place.
+- tapOn:
+    id: "resume-start-over"
+    optional: true
+- waitForAnimationToEnd
+- swipe:
+    direction: LEFT
+- waitForAnimationToEnd
+- swipe:
+    direction: LEFT
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Jump to beginning"
+    timeout: 10000
+- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
+- waitForAnimationToEnd
+- tapOn: { id: home-featured-hanuman-chalisa }
+- extendedWaitUntil:
+    visible: "Resume reading"
+    timeout: 10000
+- tapOn: "Resume reading"
+- waitForAnimationToEnd
+# Mid-text, so the jump-to-start pill is showing: the reader reopened at the saved page.
+- extendedWaitUntil:
+    visible: "Jump to beginning"
+    timeout: 10000
+# Cleanup: back to page 1 so the next run starts without a saved place.
+- tapOn: "Jump to beginning"

@@ -483,9 +483,8 @@ export default function GitaSaarReaderScreen({ navigation, route }: Props) {
                     onOpenGitaRef={(gitaChapter, gitaVerse) => {
                       autoSlide.stop();
                       readAloud.stop();
-                      navigation.navigate('GitaReader', {
-                        chapter: gitaChapter,
-                        initialIndex: gitaVerse - 1,
+                      navigation.navigate('StoryCitation', {
+                        screen: 'GitaReader', params: { chapter: gitaChapter, initialIndex: gitaVerse - 1 },
                       });
                     }}
                     onOpenRamayanRef={(kanda, sarga) => {
@@ -495,9 +494,8 @@ export default function GitaSaarReaderScreen({ navigation, route }: Props) {
                       if (initialIndex < 0) return;
                       autoSlide.stop();
                       readAloud.stop();
-                      navigation.navigate('ValmikiRamayanReader', {
-                        chapter: kanda,
-                        initialIndex,
+                      navigation.navigate('StoryCitation', {
+                        screen: 'ValmikiRamayanReader', params: { chapter: kanda, initialIndex },
                       });
                     }}
                     onOpenBhagavatamRef={ref => {
@@ -505,7 +503,7 @@ export default function GitaSaarReaderScreen({ navigation, route }: Props) {
                       if (!target) return;
                       autoSlide.stop();
                       readAloud.stop();
-                      navigation.navigate('BhagavatamReader', target);
+                      navigation.navigate('StoryCitation', { screen: 'BhagavatamReader', params: target });
                     }}
                     topActions={
                       <>

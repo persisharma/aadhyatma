@@ -411,7 +411,7 @@ If a new section uses one of the above shapes **and** its data accessor follows 
 
 For Bhagavad Gita reader text, retain the authored Devanagari and Roman search fields and derive additional spellings with the reader’s `verseLinesByLang`. Yield between verses while adding these fields.
 
-**Katha Vachan (Hindi prose).** Keep the approved manuscript and recitations in Hindi in every interface. Read-aloud requests Hindi explicitly. A silent start affects that voice language alone. A visible reader may retry its missing voice on return from system settings. Keep the native voice list off the launch path. Index titles, story paragraphs and references on the existing sliced search path, loading a chapter when its turn arrives and yielding after each story. Store chapter and zero-based story coordinates for links, bookmarks and progress. Display the manuscript-wide Katha number. Keep both chapter boundaries reachable by swipe and by button, including in a single-story middle chapter.
+**Katha Vachan (Hindi prose).** Keep the approved manuscript and recitations in Hindi in every interface. Read-aloud requests Hindi explicitly. A silent start affects that voice language alone. A visible reader may retry its missing voice on return from system settings. Keep the native voice list off the launch path. Index titles, story paragraphs and references on the existing sliced search path, loading a chapter when its turn arrives and yielding after each story. Store chapter and zero-based story coordinates for links, bookmarks and progress. Open story scripture citations within CitationVisit so Back restores the story and the cited scripture retains its saved places. Display the manuscript-wide Katha number. Keep both chapter boundaries reachable by swipe and by button, including in a single-story middle chapter.
 
 **Path C — theerth (no verses).** Sections with `category === 'theerth'` have no verses; they have temples. The integration:
 1. Add a branch to `entryUnits()` in `searchIndex.ts` (formerly `buildVerseEntries()`; theerth's is `pushTheerth`, one unit per temple) that produces one search entry per `TheerthTemple`, with `nameHi/En`, `cityHi/En`, `stateHi/En`, `significanceHi/En`, and `originStoryHi/En` appended to the searchable `fields` array.
@@ -851,6 +851,33 @@ approved as a completed app feature.
 ### 11.19 A verse label agrees with the verse's own number
 When a verse's last line closes with a number (`॥21॥`, `॥39क॥`), its `labelHi`/`labelEn` must carry that number: a chaupāī `G·k` ends `॥k॥` and sits in the group of the dohā/sorṭhā it closes on (Gita Press convention: chaupāīs before dohā 21 are `21·1…21·n`); every other label carries the closing number itself. Derive labels from the text, never from a running counter — a sorṭhā, a क/ख pair or a merged group silently shifts every later label (Sundarkand shipped `दोहा · २०` over `॥21॥` and ended at `दोहा · ६२` of a 60-dohā kāṇḍa). Fix labels and `stanza`/`numInSection` only; verse `id`s stay stable because favourites, progress and share links key on them. Gate: `contentCorrectness.test.ts` §13a scans every content JSON. A reader page passes its label to `verseLinesByLang` so the number is shown once, in the pill; a meaning never repeats it and the romanization never carries it. Gate for every Granth: `granthVerseParity.test.ts` (data) and `granthVerseNumberOnce.test.tsx` (pages); add a new Granth's reader to its `READERS` map.
 
+### 11.20 Kannada ೋ after a conjunct is spelled ೊ + ೕ
+In Kannada text the long-o vowel sign after a **conjunct** must be written as the two code points `U+0CCA U+0CD5` (ೊ then ೕ), never as the single precomposed `U+0CCB` (ೋ). After a single consonant (`ಯೋಗ`, `ಲೋಕ`) the precomposed sign stays.
+
+| | Code points | iOS |
+|---|---|---|
+| Wrong | `ಕ ್ ಯ` + `U+0CCB` | box-like gap, a mark stranded at the left edge of the line |
+| Right | `ಕ ್ ಯ` + `U+0CCA U+0CD5` | drawn correctly |
+
+**Why.** React Native draws iOS text through TextKit 1. After a conjunct, shaping splits the one character `U+0CCB` into glyphs on both sides of the stacked consonant, and TextKit then positions the pieces wrongly — the below-base consonant lands at x = 0 and the rest shifts. Whether a given occurrence breaks depends on the surrounding text (about two in three do), so the same word can be right in one label and wrong in the next. It is **not** a font problem: both bundled Noto Serif Kannada weights and the system Noto Sans Kannada fail identically at every size, while CoreText and HarfBuzz shape the same code points correctly (Android is unaffected). Changing the Kannada face does not fix it.
+
+The two spellings are canonically equivalent (NFC turns the second into the first), shape to the same glyphs at the same positions on both platforms, and differ only in what TextKit can keep track of. So this is a spelling rule for the renderer, not a change to the text: §11.3 and §11.14's "never normalize a defect away" are not in play.
+
+**Scope.** Kannada only. Measured over the whole shipped corpus and a consonant-pair matrix: Telugu and Devanagari have no such case. Gujarati has one unrelated, deterministic case with no equivalent spelling — reph + જ + ૉ/ો/ૌ (`ર્જો`) draws a box — in a single derived line; it is tracked separately and is not covered by this rule.
+
+**Automated gates.**
+1. `mobile/src/utils/kannadaTextKitSafe.ts` — the one canonical rule (`kannadaTextKitSafe` rewrites, `findKannadaTextKitHazards` reports). Do not reimplement the pattern.
+2. Derived Kannada: `toKannada` (`mobile/src/utils/transliterate.ts`) applies the rewrite, so everything `contentByLang` / `meaningByLang` / `verseLinesByLang` produce is safe. `src/utils/__tests__/transliterate.test.ts` pins the emitted code points for `क्यों`, `चित्रों`, `स्तोत्र`, `श्लोक` and every consonant pair.
+3. Hand-written Kannada (`pick` objects, copy tables, `meaningKn`, kids stories, comics): `src/utils/__tests__/kannadaTextKitSafe.test.ts` sweeps every `.ts`/`.tsx`/`.json` under `mobile/src` (outside `__tests__`), `App.tsx` and the native widget sources, and fails on the precomposed spelling, naming the file and the words. Fix the text; never exempt a file.
+
+**Consequences to respect.**
+- Compare Kannada strings through NFC, never by raw code points — typed input and outside text use `U+0CCB`. `searchNormalize.normalize` already recomposes; share hashtags are emitted in NFC (`shareHashtags.ts`) because a tag is an identifier matched by other systems.
+- A precomposed and a decomposed ೋ look identical in an editor. In tests, write the expected value with `\u` escapes.
+- Text that does not come from `mobile/src` (remote content, text a user types) is not covered by the sweep. Route new sources of displayed Kannada through `kannadaTextKitSafe`.
+- The native widget strings (`plugins/home-widgets/**/*.swift|kt`) are drawn by SwiftUI / Android rather than by React Native. SwiftUI text does not have the defect (404 of 404 strings that break in TextKit render to identical bitmaps in both spellings, both weights); the widget strings follow the same spelling anyway, so a label reads identically in the app and on the home screen, and the sweep covers them.
+- A generator or import that writes Kannada into `mobile/src` must pass it through `kannadaTextKitSafe`, and its approved source should carry the same spelling (`docs/content-parity/ramayan-comic/*/book.json` do). Otherwise the regenerated file fails the sweep.
+
+Origin: Dec 2026 — the Sanatan Parichay scope line (`ಚಿತ್ರೋಂ`) and the customs header (`ಐಸಾ ಕ್ಯೋಂ?`) showed a box and displaced marks while the hub door label with the same word rendered correctly. 41,176 of 148,085 derived strings contained the cluster and 31,324 were mis-drawn; 88 hand-written occurrences (`ಶ್ಲೋಕ`, `ಸ್ತೋತ್ರ`, `ಸೂರ್ಯೋದಯ`, `ಜ್ಯೋತಿ` …) were respelled in the same change. Screenshots, the measurements and the two tools that compare TextKit with CoreText are in `docs/engineering/evidence/kannada-conjunct-oo/`.
 
 ---
 
@@ -1212,7 +1239,7 @@ The compiled report reads each of the nine grahas the way a family pandit does �
 
 ### 15.4 Product and verification contract
 
-- Discovery surfaces: the `होम-स्क्रीन विजेट` More row (one-release NEW), the in-app **Widget Gallery** (`WidgetGalleryScreen.tsx`, previews from the same validated payload the native consumers read + accurate platform add-instructions — no promise of a system widget-picker jump), and one launch-release Home Discover spotlight. No new permission prompt is introduced.
+- Discovery surfaces: the `होम-स्क्रीन विजेट` More row (its one-release NEW label is retired), the in-app **Widget Gallery** (`WidgetGalleryScreen.tsx`, previews from the same validated payload the native consumers read + accurate platform add-instructions — no promise of a system widget-picker jump), and one launch-release Home Discover spotlight. No new permission prompt is introduced.
 - Required automatable checks: `npm run typecheck`, the `src/widgets/__tests__/` suites (contract round-trip incl. missing/corrupt/expired/newer-schema; planner streak/>108/TZ-boundary/two-line; deep-link parse+route; coordinator no-static-import), targeted Jest for touched UI, and `.maestro/home-widgets-smoke.yaml`. If Maestro is not run, say so before merge.
 - **Device-only gates** (cannot be closed in CI/worktree; state their status explicitly before shipping): a clean CNG prebuild that reproducibly creates/entitles/signs the extension with no Xcode drift, an EAS build installing every signed target on a physical device, an app-write → widget-reload check, and per-size render / VoiceOver-TalkBack / large-text / Devanagari-matra screenshots. A local Swift module is not accepted as proof of extension-target feasibility.
 

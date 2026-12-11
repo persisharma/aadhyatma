@@ -1,3 +1,4 @@
+import { MatchRank } from '../searchNormalize';
 import { getKathaLibrary } from '../../panchang/vratCatalog';
 import assert from 'node:assert/strict';
 
@@ -85,6 +86,21 @@ for (const [query, sourceId] of [['Kabir', 'kabir-bhakti-dohe'], ['Rahim', 'rahi
       `library entry '${id}' has zero verse entries in the search index — ` +
         `add a new branch in searchIndex.buildVerseEntries() for its shape`
     );
+  }
+}
+
+// Regional title spellings are individual fields so they rank as exact matches.
+{
+  const ghaunlo = getKathaLibrary().find(k => k.id === 'bol-choth-ghaunlo-katha')!;
+  for (const query of [...ghaunlo.titleAliases!, ghaunlo.titleGu!, ghaunlo.titleKn!, ghaunlo.titleHi, ghaunlo.titleEn]) {
+    const [first] = runSearch(query, index).sections;
+    assert.equal(first?.entry.sourceId, 'katha:' + ghaunlo.id, query);
+    assert.equal(first.rank, MatchRank.EXACT, query);
+  }
+  for (const query of ['Bahula', 'बहुला']) {
+    const [first] = runSearch(query, index).sections;
+    assert.equal(first?.entry.sourceId, 'katha:bahula-chauth-katha', query);
+    assert.equal(first.rank, MatchRank.PREFIX, query);
   }
 }
 

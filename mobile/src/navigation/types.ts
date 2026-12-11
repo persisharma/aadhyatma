@@ -44,6 +44,9 @@ export type VidhiStackParamList = {
   VidhiConduct: { vidhiId: string; dateMs?: number; initialStep?: number };
 };
 
+export type StoryScriptureReader = 'GitaReader' | 'BhagavatamReader' | 'ValmikiRamayanReader' | 'SundarkandReader'
+  | 'RamcharitmanasReader' | 'GarudPuranReader' | 'StutiReader' | 'ChalisaReader' | 'VishnuSahasranamaReader';
+
 export type GitaReaderParams = { chapter: number; initialIndex?: number; openedBeforeHydration?: boolean };
 
 /**
@@ -83,6 +86,7 @@ export type HomeStackParamList = VidhiStackParamList & DaanStackParamList & Bhaj
   GrahaReference: {focusGraha?:Graha}|undefined;
   Home: undefined;
   KathaLibrary: undefined;
+  StoryCitation: { [R in StoryScriptureReader]: { screen: R; params: NonNullable<HomeStackParamList[R]> } }[StoryScriptureReader];
   SaptashatiCore: undefined;
   DarshanQuick: undefined;
   DarshanList: undefined;

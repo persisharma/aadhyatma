@@ -82,7 +82,7 @@ export default function ReadingSizePickerSheet({ visible, onClose }: Props) {
               hi: 'श्लोक व अर्थ के अक्षरों का आकार',
               en: 'Verse & meaning text size',
               gu: 'શ્લોક અને અર્થનું કદ',
-              kn: 'ಶ್ಲೋಕ ಮತ್ತು ಅರ್ಥದ ಗಾತ್ರ',
+              kn: 'ಶ್ಲೋಕ ಮತ್ತು ಅರ್ಥದ ಗಾತ್ರ',
               mr: 'श्लोक व अर्थाचा आकार',
               te: 'శ్లోకం మరియు అర్థం పరిమాణం',
             })}

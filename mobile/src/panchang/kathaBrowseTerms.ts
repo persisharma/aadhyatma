@@ -22,6 +22,7 @@ terms.get('heramba-sankashti-katha')!.push('Bhadon', 'Bhado', 'भादों')
 terms.set('ganesha-parikrama-katha', [...fourth, ...bright, 'Vinayaka', 'विनायक']);
 terms.set('krichchhra-vinayaka-katha', [...fourth, ...bright, ...month(8), 'Margsheesh', 'मार्गशीष']);
 terms.set('ganesha-chaturthi-vrat-katha', [...fourth, ...bright, ...month(5), 'Siddhivinayaka', 'सिद्धिविनायक']);
+terms.set('bol-choth-ghaunlo-katha', [...fourth, ...dark, ...month(4), ...month(5), 'ઘઉંલો', 'શ્રાવણ', 'Bahula']);
 terms.set('bahula-chauth-katha', [...fourth, ...dark, ...month(5), ...month(4), 'Bol Choth', 'बहुला']);
 terms.set('karwa-chauth-vrat-katha', [...fourth, ...dark, ...month(7), ...month(6), 'Karva']);
 terms.set('sakat-chauth-vrat-katha', [...fourth, ...dark, ...month(10), ...month(9), 'Tilkut', 'तिलकुट']);
