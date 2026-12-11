@@ -24,6 +24,7 @@ const SuvicharScreen = lazyScreen('Suvichar', 2, () => import('@/screens/Suvicha
 // depth 2 — opened directly from Home
 const BrowseByPurposeScreen = lazyScreen('BrowseByPurpose', 2, () => import('@/screens/BrowseByPurposeScreen'));
 const ReadingLibraryScreen = lazyScreen('ReadingLibrary', 2, () => import('@/screens/ReadingLibraryScreen'));
+const RashifalScreen = lazyScreen('Rashifal', 2, () => import('@/screens/RashifalScreen'));
 const CategoryListScreen = lazyScreen('CategoryList', 2, () => import('@/screens/CategoryListScreen'));
 // दान-पुण्य (PRD-26) — registered here too so the §5.1 purpose door (विद्या /
 // आरोग्य on PurposeList) pushes in place and Back retraces the journey.
@@ -141,6 +142,7 @@ export default function HomeStackNavigator() {
         options={{ animation: 'fade' }}
       />
       <Stack.Screen name="ReadingLibrary" component={ReadingLibraryScreen} />
+      <Stack.Screen name="Rashifal" component={RashifalScreen} />
       <Stack.Screen name="CategoryList" component={CategoryListScreen} />
       <Stack.Screen name="KidsStoryLibrary" component={KidsStoryLibraryScreen} />
       <Stack.Screen name="KidsStoryDeity" component={KidsStoryDeityScreen} />

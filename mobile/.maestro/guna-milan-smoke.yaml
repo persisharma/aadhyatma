@@ -13,7 +13,7 @@ appId: com.prashantsharma.vedansh
 - runFlow: _launch.yaml
 
 # English for stable visible-text assertions. Settings now opens from Home's
-# top-right gear (not a bottom tab), so reuse the shared _open-settings subflow.
+# top-left menu (not a bottom tab), so reuse the shared _open-settings subflow.
 - runFlow: _open-settings.yaml
 - scrollUntilVisible:
     element:

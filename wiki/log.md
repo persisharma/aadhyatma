@@ -1808,3 +1808,17 @@ Design §27/§33/§60 and [[panchang]]: a muhurat day and an observance occurren
 ## [2026-12-10] ingest | Adversarial review fixes for UX wave 3
 
 Design §35.2a updated. Undoing a bead that the activity ledger never recorded (counted while the ledger was loading) no longer removes credit for another bead: `logJapaBead` returns whether it recorded, and undo calls `unlogJapa` only then. Undoing the mala completed on this visit withdraws that visit's rating prompt. `routine-reminder-smoke.yaml` taps `routine-add-done` (the pinned footer) instead of the removed header Done. Left open for a device decision: with the labelled routine pill and the Aa circle, the reader control row places the edge controls on a second line on phone widths (five controls do not fit one line at 360–430 pt); the lever is `compact` on the routine pill or moving Aa out of the row (design §56.2).
+
+## [2026-12-09] ingest | Pustakalay shelf matches Home's featured readings
+
+Updated [[subsystems/readers]] and design §18/§96: wide Granth tiles with `granth-tile-*` covers at the Home featured proportion, and the Home search bar frame on the Pustakalay search field.
+
+## [2026-12-10] ingest | Launcher tiles: Pustakalay Granth covers and Home featured readings now use the shared 72pt launcher height (`components/launcherTile.ts`, replaces `wideTile.ts`), level with the icon grids; Home follows its taller icon height at enlarged text. readers.md updated.
+
+## [2026-12-10] ingest | Home header and Rashifal entry
+
+Home puts Settings and Search on either side of the crest and opens Daily Rashifal in the Home stack from a bundled painted banner. The Panchang entry keeps its own Back path.
+
+## [2026-12-11] ingest | Home first screen: card-shell Rashifal, unpinned FOR TODAY with an All link, untitled featured readings
+
+Owner review of the 10 December Home. The Rashifal banner now wears the active-card shell (gradient, `cardActiveBorder`, `elevation.raised`, sun in a `saffronTint` tile) instead of a flat parchment fill. The hero starts 2dp under the safe area and the प्रमुख पाठ heading is gone, which together bring the whole Japmala banner onto a 390×844 first screen. गीता सार is no longer pinned to the FOR TODAY row (it has a permanent featured tile below); the row is exactly `getTodayRecommendationDetails`. The label's line gains `सभी › · All` (`home-today-all`) → `ReadingLibrary`: a 44dp header row that adds no height because the card band slides up under it (`zIndex` + `box-none`, inset derived from the label leading × font scale). Updated [[overview]] and design §18/§38. Native visual check and the extended `home-navigation-smoke` flow are pending a device run.

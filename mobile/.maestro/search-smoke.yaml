@@ -28,7 +28,7 @@
 #
 # Selector notes (verified against SearchScreen.tsx):
 #   - The floating button's accessibilityLabel is the constant English string
-#     "Search verses, sections, and mantras" (language-independent).
+#     `home-search` (language-independent).
 #   - The query TextInput exposes accessibilityLabel "Search input"; it
 #     auto-focuses on mount, but we tapOn it before each inputText to be safe.
 #   - Group headers render "<Label> · <count>" (e.g. "Sections · 3"), so we
@@ -64,7 +64,7 @@ appId: com.prashantsharma.vedansh
 - waitForAnimationToEnd
 
 # ── Step 3: Open search from the floating button ──
-- tapOn: "Search verses, sections, and mantras"
+- tapOn: { id: home-search }
 - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "Search input"
