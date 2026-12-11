@@ -1697,6 +1697,20 @@ The Sundarkand citation for story eight opens its quoted chaupai 33·5.
 
 Updated [[subsystems/readers]] and design §82/§96 with 92 pt full-height reading rows, separate navigation shortcuts, short listing titles and square or portrait thumbnail crops.
 
+## [2026-12-09] ingest | Pustakalay shelf matches Home's featured readings
+
+Updated [[subsystems/readers]] and design §18/§96: wide Granth tiles with `granth-tile-*` covers at the Home featured proportion, and the Home search bar frame on the Pustakalay search field.
+
+## [2026-12-10] ingest | Launcher tiles: Pustakalay Granth covers and Home featured readings now use the shared 72pt launcher height (`components/launcherTile.ts`, replaces `wideTile.ts`), level with the icon grids; Home follows its taller icon height at enlarged text. readers.md updated.
+
+## [2026-12-10] ingest | Home header and Rashifal entry
+
+Home puts Settings and Search on either side of the crest and opens Daily Rashifal in the Home stack from a bundled painted banner. The Panchang entry keeps its own Back path.
+
+## [2026-12-11] ingest | Home first screen: card-shell Rashifal, unpinned FOR TODAY with an All link, untitled featured readings
+
+Owner review of the 10 December Home. The Rashifal banner now wears the active-card shell (gradient, `cardActiveBorder`, `elevation.raised`, sun in a `saffronTint` tile) instead of a flat parchment fill. The hero starts 2dp under the safe area and the प्रमुख पाठ heading is gone, which together bring the whole Japmala banner onto a 390×844 first screen. गीता सार is no longer pinned to the FOR TODAY row (it has a permanent featured tile below); the row is exactly `getTodayRecommendationDetails`. The label's line gains `सभी › · All` (`home-today-all`) → `ReadingLibrary`: a 44dp header row that adds no height because the card band slides up under it (`zIndex` + `box-none`, inset derived from the label leading × font scale). Updated [[overview]] and design §18/§38. Native visual check and the extended `home-navigation-smoke` flow are pending a device run.
+
 ## [2026-12-10] ingest | W1 reading position kept on every door
 
 Updated [[subsystems/readers]] and design §18/§36/§40/§50. Home featured tiles, the आज के लिए row, Search section hits and Pustakalay rows open through the shared resume path (`EntryResumeSheet`, `useLibraryEntryNavigation`, launch-graph-safe `useEntryDoor`). A finished text leads with Read again and clears nothing. Other `navigateToEntryStart` doors are listed on the readers page as not yet covered. Native checks pending.

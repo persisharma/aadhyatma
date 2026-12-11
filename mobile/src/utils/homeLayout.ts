@@ -1,5 +1,6 @@
 import { PixelRatio } from 'react-native';
 import { spacing } from '../theme/spacing';
+import { LAUNCHER_TILE_HEIGHT } from '../components/launcherTile';
 
 /** Home reflows its controls, never the illustrated subjects, as space changes. */
 export function homeLayout(windowWidth: number, fontScale = 1, pixelRatio = PixelRatio.get()) {
@@ -22,7 +23,7 @@ export function homeLayout(windowWidth: number, fontScale = 1, pixelRatio = Pixe
     tileWidth: (Math.ceil(exactTileWidth * pixelRatio) - 1) / pixelRatio,
     // At enlarged text the whole artwork canvas clears the filled badge row.
     // Every tile has the same height, including tiles without a badge.
-    launcherHeight: largeText ? Math.ceil(63 + 2 * (13 * fontScale + 6)) : 72,
+    launcherHeight: largeText ? Math.ceil(63 + 2 * (13 * fontScale + 6)) : LAUNCHER_TILE_HEIGHT,
     largeText,
   };
 }

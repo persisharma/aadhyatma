@@ -5,6 +5,7 @@ import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
 import { titleLeading } from '@/utils/langType';
 import { orderTitlesByLanguage } from '@/utils/titleByLanguage';
+import { LAUNCHER_TILE_HEIGHT } from './launcherTile';
 
 type Props = {
   testID?: string;
@@ -56,7 +57,7 @@ function CategoryCard({
   reserveLauncherLabelSpace = false,
   launcherLabelPosition = 'below',
   launcherArtwork = 'compact',
-  launcherHeight = 72,
+  launcherHeight = LAUNCHER_TILE_HEIGHT,
 }: Props) {
   const { colors, radii, elevation } = useTheme();
   const { lang } = useGitaLanguage();
@@ -331,7 +332,7 @@ const styles = StyleSheet.create({
   },
   launcherFill: { flexGrow: 1 },
   launcherTile: {
-    height: 72,
+    height: LAUNCHER_TILE_HEIGHT,
     alignItems: 'center',
     justifyContent: 'center',
   },

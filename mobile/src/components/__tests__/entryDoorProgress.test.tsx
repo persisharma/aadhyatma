@@ -123,7 +123,7 @@ describe('Home featured tiles keep the saved place', () => {
   it.each(cases)('$tile: a saved place opens the resume sheet, not page 1', async ({ tile, saved, resume }) => {
     mockStore[PROGRESS_KEY] = JSON.stringify(saved);
     const navigate = jest.fn();
-    const t = await mount(<FeaturedReadings navigation={{ navigate } as never} width={360} largeText={false} />);
+    const t = await mount(<FeaturedReadings navigation={{ navigate } as never} width={360} largeText={false} launcherHeight={72} />);
 
     act(() => t.root.findByProps({ testID: `home-featured-${tile}` }).props.onPress());
 
@@ -142,7 +142,7 @@ describe('Home featured tiles keep the saved place', () => {
     ['sundarkand', 'SundarkandChapters'],
   ])('%s with nothing saved opens its chapter listing, like the Gita tile', async (tile, route) => {
     const navigate = jest.fn();
-    const t = await mount(<FeaturedReadings navigation={{ navigate } as never} width={360} largeText={false} />);
+    const t = await mount(<FeaturedReadings navigation={{ navigate } as never} width={360} largeText={false} launcherHeight={72} />);
     act(() => t.root.findByProps({ testID: `home-featured-${tile}` }).props.onPress());
     expect(navigate.mock.calls).toEqual([[route]]);
     expect(progressWrites()).toHaveLength(0);
@@ -153,14 +153,14 @@ describe('Home featured tiles keep the saved place', () => {
       'sundarkand::9': { sourceId: 'sundarkand', chapter: 9, verseIndex: 0, updatedAt: 9 },
     });
     const navigate = jest.fn();
-    const t = await mount(<FeaturedReadings navigation={{ navigate } as never} width={360} largeText={false} />);
+    const t = await mount(<FeaturedReadings navigation={{ navigate } as never} width={360} largeText={false} launcherHeight={72} />);
     act(() => t.root.findByProps({ testID: 'home-featured-sundarkand' }).props.onPress());
     expect(navigate.mock.calls).toEqual([['SundarkandChapters']]);
   });
 
   it('Hanuman Chalisa with nothing saved still opens the reader at the start', async () => {
     const navigate = jest.fn();
-    const t = await mount(<FeaturedReadings navigation={{ navigate } as never} width={360} largeText={false} />);
+    const t = await mount(<FeaturedReadings navigation={{ navigate } as never} width={360} largeText={false} launcherHeight={72} />);
     act(() => t.root.findByProps({ testID: 'home-featured-hanuman-chalisa' }).props.onPress());
     expect(navigate.mock.calls).toEqual([['ChalisaReader', { initialIndex: 0, chalisaId: 'hanuman-chalisa' }]]);
   });
