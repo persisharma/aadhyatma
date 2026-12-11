@@ -234,7 +234,7 @@ export default function GitaSaarVersePage({
               hi: 'मूल श्लोक और अर्थ',
               en: 'Original verse & meaning',
               gu: 'મૂળ શ્લોક અને અર્થ',
-              kn: 'ಮೂಲ ಶ್ಲೋಕ ಮತ್ತು ಅರ್ಥ',
+              kn: 'ಮೂಲ ಶ್ಲೋಕ ಮತ್ತು ಅರ್ಥ',
               mr: 'मूळ श्लोक आणि अर्थ',
               te: 'మూల శ్లోకం, అర్థం',
             })}

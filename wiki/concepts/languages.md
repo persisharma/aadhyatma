@@ -1,7 +1,7 @@
 ---
 title: Reading Languages (hi/en/gu/kn/mr/te)
 type: concept
-sources: [docs/superpowers/specs/2026-11-24-telugu-marathi-language-support-design.md, mobile/src/widgets/contract.ts, mobile/src/data/comicBooks/index.ts, mobile/src/data/kidsStories/index.ts, mobile/src/data/gita/language.tsx, mobile/src/components/OnboardingSetupSheet.tsx, mobile/src/contexts/TourContext.tsx, mobile/src/utils/transliterate.ts, mobile/src/utils/localize.ts, mobile/src/utils/langType.ts, mobile/src/utils/titleByLanguage.ts, mobile/src/components/LanguageToggle.tsx, mobile/src/theme/typography.ts, mobile/src/data/__tests__/contentCorrectness.test.ts, mobile/.translations/, docs/superpowers/specs/2026-06-13-gujarati-kannada-language-support-design.md, docs/superpowers/specs/2026-06-25-native-gukn-scaleout-progress.md]
+sources: [docs/superpowers/specs/2026-11-24-telugu-marathi-language-support-design.md, mobile/src/widgets/contract.ts, mobile/src/data/comicBooks/index.ts, mobile/src/data/kidsStories/index.ts, mobile/src/data/gita/language.tsx, mobile/src/components/OnboardingSetupSheet.tsx, mobile/src/contexts/TourContext.tsx, mobile/src/utils/transliterate.ts, mobile/src/utils/localize.ts, mobile/src/utils/langType.ts, mobile/src/utils/titleByLanguage.ts, mobile/src/components/LanguageToggle.tsx, mobile/src/theme/typography.ts, mobile/src/data/__tests__/contentCorrectness.test.ts, mobile/.translations/, docs/superpowers/specs/2026-06-13-gujarati-kannada-language-support-design.md, docs/superpowers/specs/2026-06-25-native-gukn-scaleout-progress.md, mobile/src/utils/kannadaTextKitSafe.ts]
 last_verified_date: 2026-12-10
 confidence: high
 status: current
@@ -112,6 +112,21 @@ fallback rather than treating generated prose as verified native translation.
 
 ## Gotchas
 
+- **Kannada ೋ after a conjunct is spelled ೊ + ೕ (`U+0CCA U+0CD5`), never `U+0CCB`.** iOS draws RN text
+  through TextKit 1, which misplaces the glyphs of the precomposed sign after a conjunct: a box-like
+  gap, vowel parts pushed aside, a mark stranded at the left edge of the line (`ಕ್ಯೋಂ`, `ಚಿತ್ರೋಂ`,
+  `ಶ್ಲೋಕ`, `ಸ್ತೋತ್ರ`). It depends on the surrounding text (about two in three occurrences break), so
+  the same word is right in one label and wrong in the next — do not conclude "data" or "font" from
+  that. Every Kannada face fails the same way; CoreText and HarfBuzz shape it correctly, so Android is
+  fine and **swapping the font does nothing**. `toKannada` emits the decomposed spelling for derived
+  text; a Jest sweep (`utils/__tests__/kannadaTextKitSafe.test.ts`) holds hand-written Kannada in
+  `mobile/src`, `App.tsx` and the native widget sources to it. Canonical rule:
+  `utils/kannadaTextKitSafe.ts`, RULEBOOK §11.20. Consequences: compare Kannada through NFC, never raw
+  code points (typed input and outside text are precomposed; `searchNormalize` recomposes; share
+  hashtags are emitted NFC); write expected values in tests with `\u` escapes because the two
+  spellings look identical; lookups keyed by display text (the Japam mandala width fixture) must be
+  keyed by the emitted spelling. Telugu and Devanagari have no such case. Gujarati has one unrelated
+  one with no equivalent spelling — reph + જ + ૉ/ો/ૌ (`ર્જો`) draws a box, one derived line — still open.
 - **A malformed Devanagari cluster breaks three languages, not one.** gu/kn are transliterated from
   the Devanagari at runtime and the mapping is faithful, so a combining mark on an illegal base
   (matra after virama, nukta after matra, …) renders as `◌` U+25CC in hi, gu **and** kn. There is no

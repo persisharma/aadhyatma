@@ -136,6 +136,21 @@ describe('buildVerseHashtags', () => {
     expect(kn.some((t) => /[ಀ-೿]/.test(t))).toBe(true);
   });
 
+  test('a Kannada title tag is NFC: a hashtag is an identifier other systems match', () => {
+    // toKannada spells ೋ after a conjunct as ೊ + ೕ for the iOS renderer (RULEBOOK §11.20).
+    // A tag must use the spelling everyone else types: precomposed U+0CCB.
+    const tags = buildVerseHashtags({
+      sourceId: 'shiva-tandava',
+      sectionNameHi: 'शिव तांडव स्तोत्र',
+      sectionNameEn: 'Shiva Tandava Stotram',
+      verseLabelEn: 'Verse 3',
+      lang: 'kn',
+    });
+    const native = tags.find((t) => /[\u0C80-\u0CFF]/.test(t));
+    expect(native).toBe('\u0CB6\u0CBF\u0CB5\u0CA4\u0CBE\u0C82\u0CA1\u0CB5\u0CB8\u0CCD\u0CA4\u0CCB\u0CA4\u0CCD\u0CB0');
+    expect(native).toBe(native?.normalize('NFC'));
+  });
+
   test('output is deduped, capped, and free of anything Instagram rejects', () => {
     for (const lang of ['hi', 'en', 'gu', 'kn'] as const) {
       const tags = buildVerseHashtags({ ...gita, lang });

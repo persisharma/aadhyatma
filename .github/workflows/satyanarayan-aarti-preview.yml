@@ -9,7 +9,9 @@ permissions:
   contents: read
 jobs:
   web-component-preview:
-    runs-on: ubuntu-latest
+    # Pinned with the Playwright pin below: 1.56.1 has no Chromium build for
+    # Ubuntu 26.04, which ubuntu-latest now resolves to.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4

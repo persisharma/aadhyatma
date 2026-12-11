@@ -1,6 +1,7 @@
 import vibhuvanaSankashtiKatha from './entries/vibhuvana-sankashti-katha';
 import krichchhraVinayakaKatha from './entries/krichchhra-vinayaka-katha';
 import ganeshaParikramaKatha from './entries/ganesha-parikrama-katha';
+import bolChothGhaunloKatha from './entries/bol-choth-ghaunlo-katha';
 import bahulaChauthKatha from './entries/bahula-chauth-katha';
 import paushaPutradaEkadashiKatha from './entries/pausha-putrada-ekadashi-katha';
 import padminiEkadashiKatha from './entries/padmini-ekadashi-katha';
@@ -23,6 +24,7 @@ export const monthlyReadings = [
   krichchhraVinayakaKatha,
   ganeshaParikramaKatha,
   bahulaChauthKatha,
+  bolChothGhaunloKatha,
   paushaPutradaEkadashiKatha,
   padminiEkadashiKatha,
   paramaEkadashiKatha,

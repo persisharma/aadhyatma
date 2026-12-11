@@ -268,7 +268,7 @@ export default function SearchScreen({ navigation, route }: Props) {
   const askExample = askExamples[placeholderIdx % Math.max(1, askExamples.length)];
   const placeholder = askExample
     ? contentByLang(lang, askExample.hi, askExample.en)
-    : pick(lang, { hi: 'श्लोक, पाठ, मंत्र खोजें…', en: 'Search verses, sections, mantras…', gu: 'શ્લોક, પાઠ, મંત્ર શોધો…', kn: 'ಶ್ಲೋಕ, ಪಠ್ಯ, ಮಂತ್ರ ಹುಡುಕಿ…', mr: 'श्लोक, पाठ, मंत्र शोधा…', te: 'శ్లోకం, పాఠం, మంత్రం వెతకండి…' });
+    : pick(lang, { hi: 'श्लोक, पाठ, मंत्र खोजें…', en: 'Search verses, sections, mantras…', gu: 'શ્લોક, પાઠ, મંત્ર શોધો…', kn: 'ಶ್ಲೋಕ, ಪಠ್ಯ, ಮಂತ್ರ ಹುಡುಕಿ…', mr: 'श्लोक, पाठ, मंत्र शोधा…', te: 'శ్లోకం, పాఠం, మంత్రం వెతకండి…' });
 
   // The answer (or, for a question-shaped query, the abstain card) heads the
   // results list. A non-question query with no answer renders exactly as 1.4.6.
@@ -821,7 +821,7 @@ function ResultsList({
       out.push({
         kind: 'header',
         key: 'h-verses',
-        label: pick(lang, { hi: 'श्लोक', en: 'Verses', gu: 'શ્લોક', kn: 'ಶ್ಲೋಕಗಳು', mr: 'श्लोक', te: 'శ్లోకాలు' }),
+        label: pick(lang, { hi: 'श्लोक', en: 'Verses', gu: 'શ્લોક', kn: 'ಶ್ಲೋಕಗಳು', mr: 'श्लोक', te: 'శ్లోకాలు' }),
         count: results.verses.length,
       });
       results.verses.forEach((h) =>
@@ -864,11 +864,12 @@ function ResultsList({
         }
         if (item.kind === 'section') {
           const s = item.hit.entry;
+          const nativeTitle = lang === 'gu' ? s.displayGu : lang === 'kn' ? s.displayKn : undefined;
           return (
             <Pressable
               onPress={() => onSectionPress(item.hit)}
               accessibilityRole="button"
-              accessibilityLabel={`Open ${s.displayEn}`}
+              accessibilityLabel={nativeTitle ?? `Open ${s.displayEn}`}
               style={({ pressed }) => [
                 styles.resultRow,
                 {
@@ -885,7 +886,7 @@ function ResultsList({
                   style={[styles.resultPrimary, { color: colors.ink, fontFamily: typography.readerTitle.fontFamily }]}
                   numberOfLines={1}
                 >
-                  {contentByLang(lang, s.displayHi, s.displayEn)}
+                  {nativeTitle ?? contentByLang(lang, s.displayHi, s.displayEn)}
                 </Text>
                 <Text
                   style={[styles.resultSecondary, { color: colors.inkMuted, fontFamily: fontFamilies.inter }]}

@@ -1,4 +1,4 @@
-import React, { useCallback, useRef, useState } from 'react';
+import React, { useCallback, useMemo, useRef, useState } from 'react';
 import {
   FlatList,
   NativeScrollEvent,
@@ -19,6 +19,7 @@ import KathaSectionPage from '@/components/KathaSectionPage';
 import { getKathaContent } from '@/panchang/kathaContent';
 import type { KathaContentSection } from '@/panchang/types';
 import type { HomeStackParamList } from '@/navigation/types';
+import { kathaTitle } from '@/panchang/kathaLanguage';
 import { contentByLang } from '@/utils/localize';
 import { scriptBodyFont } from '@/utils/langType';
 import ReaderHeader from '@/components/ReaderHeader';
@@ -29,7 +30,7 @@ import { useReaderPlayback } from '@/screens/_useAutoSlide';
 import { useReaderJump } from '@/screens/_useReaderJump';
 import ShareButton from '@/components/ShareButton';
 import { useShare } from '@/utils/shareVerse';
-import { vratKathaShareable } from '@/utils/shareContent';
+import { localizedKathaShareable } from '@/panchang/kathaShare';
 import BackgroundLayer from '@/components/BackgroundLayer';
 import { readingParchment } from '@/data/backgroundAsset';
 import { getKathaBackground } from '@/data/kathaBackgrounds';
@@ -43,7 +44,13 @@ export default function VratKathaReaderScreen({ navigation, route }: Props) {
 
   const katha = getKathaContent(route.params.kathaId);
   const background = getKathaBackground(route.params.kathaId);
-  const sections = katha?.sections ?? [];
+  const sections = useMemo(() => katha?.sections ?? [], [katha]);
+  // The playback adapter uses bodyHi for Indic languages. Give it the authored
+  // paragraphs when available so the voice follows the words on the page.
+  const spokenSections = useMemo(() => {
+    if (katha?.languageAvailability !== 'four-language' || (lang !== 'gu' && lang !== 'kn')) return sections;
+    return sections.map(s => ({ ...s, bodyHi: (lang === 'gu' ? s.bodyGu : s.bodyKn) ?? s.bodyHi }));
+  }, [katha, lang, sections]);
   const total = sections.length;
   const [currentIndex, setCurrentIndex] = useState(0);
   const listRef = useRef<FlatList<KathaContentSection>>(null);
@@ -54,7 +61,7 @@ export default function VratKathaReaderScreen({ navigation, route }: Props) {
   // katha id can never collide with a verse text's sourceId in the controller.
   const { readAloud, autoSlide } = useReaderPlayback({
     sourceId: `katha-${route.params.kathaId}`,
-    data: sections,
+    data: spokenSections,
     offset: 0,
     verseCount: total,
     currentIndex,
@@ -82,7 +89,7 @@ export default function VratKathaReaderScreen({ navigation, route }: Props) {
   );
 
   const title = katha
-    ? contentByLang(lang, katha.titleHi, katha.titleEn)
+    ? kathaTitle(lang, katha)
     : contentByLang(lang, 'कथा', 'Katha');
 
   return (
@@ -98,11 +105,11 @@ export default function VratKathaReaderScreen({ navigation, route }: Props) {
                 <ReaderPageCounter
                   current={currentIndex + 1}
                   total={total}
-                  titles={sections.map((s) => contentByLang(lang, s.titleHi, s.titleEn))}
+                  titles={sections.map((s) => kathaTitle(lang, s))}
                   {...jump}
                 />
                 <ShareButton
-                  onPress={() => void share(vratKathaShareable(katha, currentIndex), lang)}
+                  onPress={() => void share(localizedKathaShareable(katha, currentIndex), lang)}
                   busy={shareBusy}
                   accessibilityLabel="Share katha"
                   accessibilityHint="Opens share options for this part or the whole katha"

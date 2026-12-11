@@ -47,16 +47,16 @@ export default function VratReminderScheduler() {
   const [calendarSystem] = usePanchangCalendarSystem();
   const { location, isLoading: locationLoading } = usePanchangLocation();
   const hydrated = usePanchangCalendarHydrated();
+  const [foregroundTick, setForegroundTick] = useState(0);
   const [revision, setRevision] = useState(0);
   useEffect(() => subscribeObservanceStore(() => setRevision(n => n + 1)), []);
   useEffect(() => {
     if (locationLoading || !hydrated) return;
     const task = runWhenIdle(() => { void warmObservanceCache(location, calendarSystem).catch(() => undefined); });
     return () => task.cancel();
-  }, [locationLoading, hydrated, location, calendarSystem]);
+  }, [locationLoading, hydrated, location, calendarSystem, foregroundTick]);
   useEffect(() => () => publishReminderScope(null), [location, calendarSystem, permissionStatus]);
   const { choices: arcChoices, hydrated: arcHydrated } = useArcChoices();
-  const [foregroundTick, setForegroundTick] = useState(0);
   const appStateRef = useRef<AppStateStatus>(AppState.currentState);
 
   useEffect(() => {

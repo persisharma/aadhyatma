@@ -66,7 +66,63 @@ describe('toKannada', () => {
   });
 
   test('pill label with Devanagari digits', () => {
-    expect(toKannada('श्लोक · १.१')).toBe('ಶ್ಲೋಕ · ೧.೧');
+    // ೋ after the conjunct ಶ್ಲ is spelled ೊ + ೕ — see the TextKit block below.
+    expect(toKannada('श्लोक · १.१')).toBe('\u0CB6\u0CCD\u0CB2\u0CCA\u0CD5\u0C95 · ೧.೧');
+  });
+
+  describe('ो after a conjunct (iOS TextKit glyph-placement defect, RULEBOOK §11.20)', () => {
+    // Precomposed ೋ (U+0CCB) after a conjunct is drawn by iOS with a box-like gap and
+    // a stranded mark. The derivation must emit the canonically equivalent ೊ + ೕ
+    // (U+0CCA U+0CD5) there. Escapes on purpose: the two spellings look identical.
+    const codePoints = (s: string) =>
+      Array.from(s, (c) => (c.codePointAt(0) as number).toString(16).toUpperCase().padStart(4, '0')).join(' ');
+
+    test('क्यों — the customs header', () => {
+      expect(codePoints(toKannada('क्यों'))).toBe('0C95 0CCD 0CAF 0CCA 0CD5 0C82');
+      expect(codePoints(toKannada('ऐसा क्यों?'))).toBe('0C90 0CB8 0CBE 0020 0C95 0CCD 0CAF 0CCA 0CD5 0C82 003F');
+    });
+
+    test('चित्रों — the Sanatan hub scope line', () => {
+      expect(codePoints(toKannada('चित्रों'))).toBe('0C9A 0CBF 0CA4 0CCD 0CB0 0CCA 0CD5 0C82');
+    });
+
+    test('स्तोत्र, श्लोक, three-consonant stacks and nukta consonants', () => {
+      expect(codePoints(toKannada('स्तोत्र'))).toBe('0CB8 0CCD 0CA4 0CCA 0CD5 0CA4 0CCD 0CB0');
+      expect(codePoints(toKannada('श्लोक'))).toBe('0CB6 0CCD 0CB2 0CCA 0CD5 0C95');
+      expect(codePoints(toKannada('स्त्रोत'))).toBe('0CB8 0CCD 0CA4 0CCD 0CB0 0CCA 0CD5 0CA4');
+      // दर्ज़ों: precomposed ज़ → ಜ + nukta, then the vowel
+      expect(codePoints(toKannada('दर्\u095Bों'))).toBe('0CA6 0CB0 0CCD 0C9C 0CBC 0CCA 0CD5 0C82');
+    });
+
+    test('ो on a single consonant stays precomposed', () => {
+      expect(codePoints(toKannada('को'))).toBe('0C95 0CCB');
+      expect(codePoints(toKannada('योग'))).toBe('0CAF 0CCB 0C97');
+      expect(codePoints(toKannada('लोगों'))).toBe('0CB2 0CCB 0C97 0CCB 0C82');
+    });
+
+    test('the output is canonically equivalent to the plain code-point map', () => {
+      // NFC recomposes ೊ + ೕ to ೋ: same text, different spelling.
+      expect(toKannada('क्यों').normalize('NFC')).toBe('\u0C95\u0CCD\u0CAF\u0CCB\u0C82');
+      expect(toKannada('चित्रों').normalize('NFC')).toBe('\u0C9A\u0CBF\u0CA4\u0CCD\u0CB0\u0CCB\u0C82');
+      expect(toKannada('श्लोक · १.१').normalize('NFC')).toBe('\u0CB6\u0CCD\u0CB2\u0CCB\u0C95 · ೧.೧');
+    });
+
+    test('no consonant pair derives to the hazard, through either entry point', () => {
+      const consonants: string[] = [];
+      for (let cp = 0x0915; cp <= 0x0939; cp++) consonants.push(String.fromCodePoint(cp));
+      for (const first of consonants) {
+        for (const second of consonants) {
+          const hi = `${first}\u094D${second}\u094B`;
+          expect(toKannada(hi)).not.toContain('\u0CCB');
+          expect(transliterateDevanagari(hi, 'kn')).toBe(toKannada(hi));
+        }
+      }
+    });
+
+    test('Gujarati and Telugu keep the plain map (not affected)', () => {
+      expect(codePoints(toGujarati('क्यों'))).toBe('0A95 0ACD 0AAF 0ACB 0A82');
+      expect(codePoints(toTelugu('क्यों'))).toBe('0C15 0C4D 0C2F 0C4B 0C02');
+    });
   });
 
   test('candrabindu \u2192 \u0C81 and nukta \u2192 \u0CBC preserved (faithful, matches sanscript)', () => {

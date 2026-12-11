@@ -141,13 +141,14 @@ export function warmObservanceCache(
   years?: number[]
 ): Promise<void> {
   const cityId = locationKey(location);
+  const mySeq = ++warmSeq;
+  latestWarmSeq = mySeq;
   if (cityId === UJJAIN_CITY_ID) return Promise.resolve();
   const currentYear = new Date().getFullYear();
   const targetYears = years ?? [currentYear, currentYear + 1];
-  const mySeq = ++warmSeq;
-  latestWarmSeq = mySeq;
 
-  warmChain = warmChain.then(async () => {
+  const request = warmChain.then(async () => {
+    if (mySeq !== latestWarmSeq) return;
     await hydrateObservanceCache(cityId, [calendarSystem], targetYears);
     for (const year of targetYears) {
       // A newer location switch has superseded this scan — stop spending CPU on a
@@ -169,5 +170,7 @@ export function warmObservanceCache(
       }
     }
   });
-  return warmChain;
+  // Report failure to this caller while allowing the next queued request to run.
+  warmChain = request.catch(() => undefined);
+  return request;
 }

@@ -1,4 +1,5 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { AppState } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { OccasionId } from '@/panchang/eventMuhurat';
 import { DEFAULT_REMINDER, type VratReminderPref } from '@/contexts/VratFollowContext';
@@ -52,6 +53,7 @@ type MuhuratFollowContextValue = {
   /** Always soonest-first — the only sane ranking for dated one-shots. */
   follows: MuhuratFollow[];
   isLoading: boolean;
+  hasLoaded: boolean;
   followCount: number;
   isFollowing: (occasionId: OccasionId, dateKey: string) => boolean;
   getFollow: (occasionId: OccasionId, dateKey: string) => MuhuratFollow | undefined;
@@ -65,6 +67,7 @@ type MuhuratFollowContextValue = {
 const MuhuratFollowContext = createContext<MuhuratFollowContextValue>({
   follows: [],
   isLoading: true,
+  hasLoaded: false,
   followCount: 0,
   isFollowing: () => false,
   getFollow: () => undefined,
@@ -167,44 +170,56 @@ export function normalizeFollows(
 
 export function MuhuratFollowProvider({ children }: { children: React.ReactNode }) {
   const [follows, setFollows] = useState<MuhuratFollow[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  // True only after a successful read (null/empty counts). A read REJECTION keeps
-  // it false so a later write never overwrites stored follows with empty.
-  const hasLoaded = useRef(false);
+  const [loadState, setLoadState] = useState<'loading' | 'failed' | 'ready'>('loading');
+  const isLoading = loadState === 'loading';
+  const hasLoaded = loadState === 'ready';
 
   useEffect(() => {
     let cancelled = false;
-    (async () => {
+    let retryNeeded = false;
+    async function load() {
+      retryNeeded = false;
+      let raw: string | null;
       try {
-        const raw = await AsyncStorage.getItem(STORAGE_KEY);
-        hasLoaded.current = true;
-        if (!cancelled && raw) {
-          try {
-            const { items, changed } = normalizeFollows(JSON.parse(raw), followDateKey(new Date()));
-            setFollows(items);
-            if (changed) {
-              AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(items)).catch(() => undefined);
-            }
-          } catch {
-            /* corrupted JSON — leave empty */
-          }
-        }
+        raw = await AsyncStorage.getItem(STORAGE_KEY);
       } catch {
-        /* storage read failure — safe default (no follows) */
-      } finally {
-        if (!cancelled) setIsLoading(false);
+        if (!cancelled) {
+          retryNeeded = true;
+          setLoadState('failed');
+        }
+        return;
       }
-    })();
+      if (cancelled) return;
+      if (raw) {
+        try {
+          const { items, changed } = normalizeFollows(JSON.parse(raw), followDateKey(new Date()));
+          setFollows(items);
+          if (changed) {
+            AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(items)).catch(() => undefined);
+          }
+        } catch {
+          /* corrupted JSON — preserve the existing empty fallback */
+        }
+      }
+      setLoadState('ready');
+    }
+    void load();
+    let previous = AppState.currentState;
+    const sub = AppState.addEventListener('change', next => {
+      if (previous !== 'active' && next === 'active' && retryNeeded) void load();
+      previous = next;
+    });
     return () => {
       cancelled = true;
+      sub.remove();
     };
   }, []);
 
   const persist = useCallback((next: MuhuratFollow[]) => {
-    if (!hasLoaded.current) return; // read failed — do not clobber stored follows
+    if (!hasLoaded) return;
     setFollows(next);
     AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(next)).catch(() => undefined);
-  }, []);
+  }, [hasLoaded]);
 
   const follow = useCallback(
     (occasionId: OccasionId, dateKey: string, pref?: MuhuratReminderPref) => {
@@ -267,6 +282,7 @@ export function MuhuratFollowProvider({ children }: { children: React.ReactNode 
     () => ({
       follows,
       isLoading,
+      hasLoaded,
       followCount: follows.length,
       isFollowing,
       getFollow,
@@ -275,7 +291,7 @@ export function MuhuratFollowProvider({ children }: { children: React.ReactNode 
       setReminder,
       pruneExpired,
     }),
-    [follows, isLoading, isFollowing, getFollow, follow, unfollow, setReminder, pruneExpired]
+    [follows, isLoading, hasLoaded, isFollowing, getFollow, follow, unfollow, setReminder, pruneExpired]
   );
 
   return <MuhuratFollowContext.Provider value={value}>{children}</MuhuratFollowContext.Provider>;
