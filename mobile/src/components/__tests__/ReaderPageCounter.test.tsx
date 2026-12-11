@@ -2,7 +2,7 @@ import React from 'react';
 import fs from 'node:fs';
 import path from 'node:path';
 import TestRenderer, { act } from 'react-test-renderer';
-import { Modal, ScrollView, StyleSheet, Text, TextInput } from 'react-native';
+import { Modal, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { FontScaleProvider } from '@/contexts/FontScaleContext';
 import type { FontScale } from '@/theme/fontScale';
@@ -64,10 +64,13 @@ describe('ReaderPageCounter', () => {
     act(() => press(tree, 'reader-page-counter').props.onPress());
     const count = () => tree.root.findAll(node => typeof node.type === 'string' && node.props.testID?.startsWith('page-jump-page-')).length;
     const input = () => tree.root.findByType(TextInput);
+    const grid = tree.root.findAllByType(ScrollView).find(node => node.props.testID === 'page-jump-grid');
+    const scrollTo = grid && jest.spyOn(grid.instance, 'scrollTo').mockClear();
     const counts = [count()];
     expect(press(tree, 'page-jump-page-2847').props.accessibilityState.selected).toBe(true);
     act(() => input().props.onChangeText('5694'));
     counts.push(count());
+    if (scrollTo) expect(scrollTo).not.toHaveBeenCalled();
     expect(press(tree, 'page-jump-open').props.disabled).toBe(true);
     act(() => input().props.onSubmitEditing());
     expect(onJump).not.toHaveBeenCalled();
@@ -76,7 +79,34 @@ describe('ReaderPageCounter', () => {
     expect(press(tree, 'page-jump-page-5693').props.accessibilityState.selected).toBe(true);
     act(() => input().props.onSubmitEditing());
     expect(onJump.mock.calls).toEqual([[5693]]);
-    expect(counts).toEqual([12, 12, 12]);
+    expect(Math.max(...counts)).toBeLessThanOrEqual(48);
+    expect(scrollTo).toHaveBeenCalled();
+    const lastOffset = (scrollTo!.mock.calls.at(-1)![0] as { y: number }).y;
+    expect(lastOffset).toBeGreaterThan(0);
+  });
+
+  test.each([100, 5693])('can browse from mid-book to the last page without typing (%i pages)', async total => {
+    const current = Math.ceil(total / 2);
+    const onJump = jest.fn();
+    const tree = await render(<ReaderPageCounter current={current} total={total} onJump={onJump} />);
+    act(() => press(tree, 'reader-page-counter').props.onPress());
+    expect(press(tree, `page-jump-page-${current}`).props.accessibilityState.selected).toBe(true);
+    const grid = tree.root.findAll(node => node.props.testID === 'page-jump-grid' && typeof node.props.onScroll === 'function')[0];
+    const scroller = grid.type === ScrollView ? grid : grid.findByType(ScrollView);
+    const scrollTo = jest.spyOn(scroller.instance, 'scrollTo').mockClear();
+    act(() => grid.props.onContentSizeChange());
+    const initialY = (scrollTo.mock.calls[0][0] as { y: number }).y;
+    const selectedTop = StyleSheet.flatten(press(tree, `page-jump-page-${current}`).props.style).top;
+    expect(selectedTop).toBeGreaterThanOrEqual(initialY);
+    expect(selectedTop).toBeLessThan(initialY + 240);
+    const extent = grid.findAllByType(View).map(node => StyleSheet.flatten(node.props.style)?.height)
+      .find(height => typeof height === 'number' && height > 240);
+    expect(extent).toBeDefined();
+    act(() => grid.props.onScroll({ nativeEvent: { contentOffset: { y: extent - 240 } } }));
+    expect(tree.root.findByType(TextInput).props.value).toBe(String(current));
+    act(() => press(tree, `page-jump-page-${total}`).props.onPress());
+    act(() => press(tree, 'page-jump-open').props.onPress());
+    expect(onJump.mock.calls).toEqual([[total]]);
   });
 
   describe.each(['M', 'L'] as const)('long picker at reading size %s', size => {
@@ -90,8 +120,8 @@ describe('ReaderPageCounter', () => {
       const show = () => act(() => press(tree, 'reader-page-counter').props.onPress());
       show();
       // On compact screens and at enlarged system text the field, cells and actions
-      // share the sheet’s outer scroll, without a fixed-height inner grid.
-      const scroll = tree.root.findByType(ScrollView);
+      // remain reachable via the sheet’s outer scroll.
+      const scroll = tree.root;
       expect(scroll.findByType(TextInput).props.allowFontScaling).not.toBe(false);
       act(() => scroll.findByType(TextInput).props.onChangeText(digits));
       expect(texts(tree)).toContain(label);
