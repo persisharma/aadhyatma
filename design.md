@@ -2999,6 +2999,7 @@ regardless of reading language. Emits `YYYY-MM-DD` on Confirm.
 
 **Month chips, year list and decades (December 2026).** Month chips use authored short names
 (`monthChipLabel`: `जन फ़र मार्च अप्रैल मई जून जुला अग सितं अक्टू नवं दिसं`, re-scripted for gu/kn/te;
+Marathi from `MONTHS_SHORT_MR` — `जाने फेब्रु मार्च एप्रि मे जून जुलै ऑग सप्टें ऑक्टो नोव्हें डिसें`;
 English `Jan…Dec`). The old `monthLabel(...).slice(0, 3)` cut conjuncts (अक्टूबर → `अक्`, a bare
 virama) and dropped anusvaras (सितंबर → `सित`). The year list keeps its one-year 48 pt rows
 (Maestro flows rely on that geometry) but **opens on the year in view**, one row of context above
