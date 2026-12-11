@@ -314,9 +314,9 @@ The slash command runs the first three; the human PR author runs the rest.
 
 ## 6. Navigation architecture
 
-The app uses a bottom tab bar with **five tabs** (`mobile/src/navigation/TabNavigator.tsx`): Home, Bhakti (Daily Bhakti), Panchang, Bhajan (Audio), and More. There is no Bookmarks tab — saved verses live at More → Wishlist (design.md §24). The tab bar **stays visible inside readers**; only the routes listed in `IMMERSIVE_HOME_ROUTES` (currently `VratKathaReader`) hide it. See design.md §17 for the full bar spec.
+The app uses a bottom tab bar with **five tabs** (`mobile/src/navigation/TabNavigator.tsx`): Home, Bhakti (Daily Bhakti), Panchang, Bhajan (Audio), and More. There is no Bookmarks tab — saved verses are shared by Settings → Wishlist, Home’s Categories shortcut and the reader’s View saved action (design.md §24). The tab bar **stays visible inside readers**; only the routes listed in `IMMERSIVE_HOME_ROUTES` (currently `VratKathaReader`) hide it. See design.md §17 for the full bar spec.
 
-Saved Verses may migrate or change bookmarks only after reading and validating the entire stored array. On an unreadable value, preserve the stored bytes and offer Retry on the existing Wishlist screen.
+Saved Verses may migrate or change bookmarks only after reading and validating the entire stored array. On an unreadable value, preserve the stored bytes and offer Retry. Render Browse library only after a successful empty read. A new save can display View saved only after its write succeeds and while the saving route is still current. Keep the same data and bookmark IDs across all entry points.
 
 The same rule holds for Japam counts and vows (`@vedansh/japam-counter`, `@vedansh/japam-sankalp`) and the Daan register (`@vedansh/daan-ledger:v1`): no write until the stored value was read and decoded. A failed read, bytes that are not the expected shape, or an unknown/newer payload version keep the bytes, block writes and show `StorageReadNotice` with Retry on the counter and the Daan ledger/entry screens (design.md §35.3, §73.1). Never fall back to an empty map or list that a later write would persist.
 

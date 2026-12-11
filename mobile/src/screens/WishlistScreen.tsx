@@ -1,10 +1,11 @@
 import { bookmarksReadError } from '@/utils/persistWithRetry';
 import AppIcon from '@/components/AppIcon';
-import React, { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { ActivityIndicator, BackHandler, Modal, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage, type Lang } from '@/data/gita/language';
@@ -20,10 +21,13 @@ import { findJapamMantra } from '@/data/japam';
 import { canonicalSourceId } from '@/data/sourceIdMigration';
 import { titleFontByLang } from '@/utils/langType';
 import { formatVishnuLocation } from '@/data/vishnu-sahasranama';
-import { buildBookmarkTarget, chapterFromBookmark } from '@/navigation/entryRoutes';
-import type { MoreStackParamList } from '@/navigation/types';
+import { buildBookmarkTarget, chapterFromBookmark, navigateToHomeStackTarget } from '@/navigation/entryRoutes';
+import type { HomeStackParamList, MoreStackParamList, TabParamList } from '@/navigation/types';
+import { browseLibraryCopy, emptySavedHint, emptySavedTitle, savedVersesTitle } from '@/data/wishlistCopy';
+import MoreIcon from '@/components/MoreIcon';
 
-type Props = NativeStackScreenProps<MoreStackParamList, 'Wishlist'>;
+type Props = NativeStackScreenProps<MoreStackParamList, 'Wishlist'> |
+  NativeStackScreenProps<HomeStackParamList, 'Wishlist'>;
 
 // Session-only UI preference. Home's settings entry can recreate the More
 // screen after a reader visit; retain its filter without changing saved data.
@@ -74,7 +78,7 @@ function getVerseLabel(bm: BookmarkRef, lang: Lang): string {
   return contentByLang(lang, `श्लोक ${n}`, `Verse ${n}`);
 }
 
-export default function WishlistScreen({ navigation }: Props) {
+export default function WishlistScreen({ navigation, route }: Props) {
   const { colors, typography, spacing, radii } = useTheme();
   const { lang } = useGitaLanguage();
   // null for hi/en → callers fall back to the original font (byte-identical); the
@@ -87,6 +91,20 @@ export default function WishlistScreen({ navigation }: Props) {
   const { bookmarks, isLoading, readFailed, retry, removeBookmark } = useBookmarks();
   const { width } = useWindowDimensions();
   const rootNav = useNavigation<any>();
+  const returnTab = route.params?.returnTab;
+  const goBack = useCallback(() => {
+    const tabs = returnTab ? navigation.getParent<BottomTabNavigationProp<TabParamList>>() : undefined;
+    navigation.goBack();
+    if (returnTab && tabs) tabs.navigate(returnTab);
+  }, [navigation, returnTab]);
+  useFocusEffect(useCallback(() => {
+    if (!returnTab) return;
+    const back = BackHandler.addEventListener('hardwareBackPress', () => {
+      goBack();
+      return true;
+    });
+    return () => back.remove();
+  }, [goBack, returnTab]));
   const [pendingRemoveId, setPendingRemoveId] = useState<string | null>(null);
   const [selectedSource, setSelectedSource] = useState<string | null>(rememberedSource);
   // Group by identity, never translated labels. Map insertion order follows the
@@ -123,7 +141,7 @@ export default function WishlistScreen({ navigation }: Props) {
   const handlePress = (bm: BookmarkRef) => {
     const target = buildBookmarkTarget(bm);
     if (!target) return;
-    rootNav.navigate('HomeTab', target);
+    navigateToHomeStackTarget(rootNav, target);
   };
 
   const confirmRemove = () => {
@@ -142,7 +160,7 @@ export default function WishlistScreen({ navigation }: Props) {
       <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
         <View style={[styles.topBar, { paddingHorizontal: spacing.xxl }]}>
           <Pressable
-            onPress={() => navigation.goBack()}
+            onPress={goBack}
             accessibilityRole="button"
             accessibilityLabel={backLabel(lang)}
             hitSlop={16}
@@ -163,7 +181,7 @@ export default function WishlistScreen({ navigation }: Props) {
                 color: colors.ink,
               }}
             >
-              {pick(lang, { hi: 'संग्रह', en: 'Saved Verses', gu: 'સંગ્રહ', kn: 'ಸಂಗ್ರಹ', mr: 'संग्रह', te: 'సంగ్రహం' })}
+              {pick(lang, savedVersesTitle)}
             </Text>
             <Text
               style={{
@@ -237,16 +255,25 @@ export default function WishlistScreen({ navigation }: Props) {
             </View>
           ) : bookmarks.length === 0 ? (
             <View style={styles.empty}>
-              <Text style={{ fontFamily: typography.readerTitle.fontFamily, fontSize: 24, color: colors.inkMuted, opacity: 0.4 }}>॥</Text>
-              <Text style={{ fontFamily: scriptSerif ?? typography.meaning.fontFamily, fontSize: 15, color: colors.inkMuted, textAlign: 'center', marginTop: 12 }}>
-                {contentByLang(lang, 'अभी तक कोई श्लोक सहेजा नहीं', 'अभी तक कोई श्लोक सहेजा नहीं')}
+              <MoreIcon name="saved" />
+              <Text accessibilityRole="header" style={{ fontFamily: titleFontByLang(lang), color: colors.ink, textAlign: 'center', marginTop: spacing.sm, ...typography.listingTitle }}>
+                {pick(lang, emptySavedTitle)}
               </Text>
-              <Text style={{ fontFamily: fontFamilies.latinItalic, fontSize: 14, color: colors.inkMuted, textAlign: 'center', marginTop: 4 }}>
-                No verses saved yet
+              <Text style={{ ...typography.meaning, fontFamily: scriptSerif ?? typography.meaning.fontFamily, color: colors.inkSoft, textAlign: 'center', marginTop: spacing.xs }}>
+                {pick(lang, emptySavedHint)}
               </Text>
-              <Text style={{ fontFamily: fontFamilies.latinItalic, fontSize: 12, color: colors.inkMuted, textAlign: 'center', marginTop: 8, opacity: 0.6 }}>
-                Tap the ♡ icon while reading to save verses
-              </Text>
+              <Pressable
+                accessibilityRole="button"
+                testID="wishlist-browse-library"
+                onPress={() => navigateToHomeStackTarget(rootNav, { screen: 'ReadingLibrary' })}
+                style={({ pressed }) => [styles.browseLibrary, {
+                  backgroundColor: colors.saffronDeep,
+                  borderRadius: radii.md,
+                  marginTop: spacing.lg,
+                }, pressed && { opacity: 0.8 }]}
+              >
+                <Text style={{ fontFamily: titleFontByLang(lang), color: colors.onPrimary, textAlign: 'center' }}>{pick(lang, browseLibraryCopy)}</Text>
+              </Pressable>
             </View>
           ) : (
             visibleBookmarks.map((bm) => (
@@ -370,6 +397,7 @@ export default function WishlistScreen({ navigation }: Props) {
 }
 
 const styles = StyleSheet.create({
+  browseLibrary: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 16, paddingVertical: 8 },
   filterRail: { flexGrow: 0 },
   filters: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingBottom: 4 },
   filterChip: { minHeight: 44, minWidth: 44, borderWidth: 1, paddingHorizontal: 14, paddingVertical: 8, justifyContent: 'center' },

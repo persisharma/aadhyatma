@@ -1,0 +1,33 @@
+appId: com.prashantsharma.vedansh
+---
+- runFlow: _launch.yaml
+- scrollUntilVisible:
+    element: { id: home-wishlist }
+    direction: DOWN
+- tapOn: { id: home-wishlist }
+- assertVisible: { id: wishlist-browse-library }
+- tapOn: { id: wishlist-browse-library }
+- assertVisible: { id: reading-library-search }
+- tapOn: "Back|वापस"
+- assertVisible: { id: wishlist-browse-library }
+- tapOn: "Back|वापस"
+- assertVisible: { id: home-wishlist }
+- scrollUntilVisible:
+    element: { id: home-featured-bhagavad-gita }
+    direction: UP
+- tapOn: { id: home-featured-bhagavad-gita }
+- extendedWaitUntil:
+    visible: "Chapter 1.*Tap to open.*"
+    timeout: 15000
+- tapOn: "Chapter 1.*Tap to open.*"
+- extendedWaitUntil:
+    visible: "Add bookmark"
+    timeout: 15000
+- tapOn: "Add bookmark"
+- tapOn: { id: bookmark-view-saved }
+- assertVisible: { id: "saved-verse-bhagavad-gita:1:0" }
+- tapOn:
+    text: "Maybe later"
+    optional: true
+- tapOn: "Back|वापस"
+- assertVisible: "Remove bookmark"

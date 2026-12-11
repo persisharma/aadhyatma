@@ -44,7 +44,7 @@ visible Home frame stable instead of moving the launcher grid immediately after 
 1. **Home** → `HomeStackNavigator` (native-stack, 30+ reader screens: Gita, chalisas,
    Sundarkand, stotrams, sanskar, japam, search — plus 5 Daily-Routine screens:
    RoutineToday/List/Create/Detail/AddItems). HomeScreen shows the ॐ वेदांश़ ॐ `HomeWordmark`
-   between Settings and Search, then a painted Daily Rashifal banner in the shared active-card shell, the Panchang-backed Today strip, the unpinned FOR TODAY row (its `All` link opens the Library), six untitled featured-reading tiles and an inline `RoutineBanner`. Search and Rashifal push inside the Home stack so Back returns to the same Home page.
+   between Settings and Search, then a painted Daily Rashifal banner in the shared active-card shell, the Panchang-backed Today strip, the unpinned FOR TODAY row (its `All` link opens the Library), six untitled featured-reading tiles and an inline `RoutineBanner`. Search, Rashifal and the Categories Saved Verses shortcut push inside the Home stack so Back returns to the same Home page.
 2. **DailyBhakti** → `DailyBhaktiScreen`.
 3. **Panchang** → lazy `PanchangStackNavigator` (PanchangScreen, observances, katha library,
    vrat, Kundali, Rashifal). Its modules are evaluated only when the tab/launcher first opens,

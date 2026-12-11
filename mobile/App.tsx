@@ -27,6 +27,7 @@ import { ThemeProvider } from '@/theme/ThemeContext';
 import { FontScaleProvider, useFontScale } from '@/contexts/FontScaleContext';
 import { GitaLanguageProvider, useGitaLanguage } from '@/data/gita/language';
 import { BookmarksProvider } from '@/contexts/BookmarksContext';
+import BookmarkSaveToast, { getBookmarkSaveOrigin } from '@/components/BookmarkSaveToast';
 import { VratFollowProvider } from '@/contexts/VratFollowContext';
 import { MuhuratFollowProvider } from '@/contexts/MuhuratFollowContext';
 import { PitruSmaranProvider } from '@/contexts/PitruSmaranContext';
@@ -379,7 +380,7 @@ export default function App() {
                 arbiter that keeps recorded audio and TTS mutually exclusive. */}
             <ReadAloudPrefsProvider>
             <ReadAloudProvider>
-            <BookmarksProvider>
+            <BookmarksProvider getSaveOrigin={getBookmarkSaveOrigin}>
               <VratFollowProvider>
               {/* Dated one-shot muhurat follows (PRD-16 §6.7). Sibling of the
                   vrat store, not a reuse: the key is (occasion, civil day). */}
@@ -491,6 +492,7 @@ export default function App() {
                             <AnalyticsFlusher />
                             <WidgetCoordinator />
                             <MiniPlayer />
+                            <BookmarkSaveToast />
                             <NowPlayingScreen />
                             {/* Top-level so the spotlight overlays the tab bar +
                                 mini-player, and is in-tree (not a Modal) so it can

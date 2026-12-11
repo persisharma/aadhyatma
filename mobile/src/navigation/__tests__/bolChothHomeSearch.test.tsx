@@ -62,12 +62,12 @@ test.each([
           </ShareProvider></GitaLanguageProvider>
         </SafeAreaProvider>);
     });
-    const press = async (label: string) => {
-      const row = tree.root.findAll(n => n.props.accessibilityLabel === label && typeof n.props.onPress === 'function')[0];
+    const press = async (value: string, attribute: 'accessibilityLabel' | 'testID' = 'accessibilityLabel') => {
+      const row = tree.root.findAll(n => n.props[attribute] === value && typeof n.props.onPress === 'function')[0];
       expect(row).toBeDefined();
       await act(async () => row.props.onPress());
     };
-    await press('Search verses, sections, and mantras');
+    await press('home-search', 'testID');
     expect(ref.getCurrentRoute()?.name).toBe('Search');
     await act(async () => tree.root.findByType(TextInput).props.onChangeText(query));
     await press(title);

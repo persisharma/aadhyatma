@@ -1174,7 +1174,7 @@ The legacy Deity List is the plain filtered-list fallback: same as Section 21, b
 
 ## 24. Screen: Wishlist (saved verses)
 
-**Purpose.** Displays user-saved verses for quick re-access. Persisted locally via AsyncStorage (`BookmarksContext`). There is **no Bookmarks tab** — the screen is reached via **More → Wishlist** (`MoreStackNavigator` → `WishlistScreen.tsx`).
+**Purpose.** Displays verses stored locally by `BookmarksContext`. Home’s Categories heading includes a painted **संग्रह · Saved Verses** shortcut with a 44pt tap target. It opens `WishlistScreen` on the Home stack. Settings → Wishlist opens the same screen and collection on the More stack. **View saved** in the reader’s save toast opens the Home route. Back from a toast-origin visit returns to the originating reader or tab.
 
 **Structure:**
 
@@ -1193,15 +1193,10 @@ The legacy Deity List is the plain filtered-list fallback: same as Section 21, b
      - Meta row below the preview: verse pill (`श्लोक N` / `Shloka N.M`, Cormorant SemiBold 10 on saffron-tint, radius 999) + source line (Cormorant 12 400 italic, `ink-muted`, e.g. "हनुमान चालीसा")
      - **♥ remove button**: a sibling of the verse-opening Pressable, with a localized Remove + source/verse accessibility label; `saffron`, 21px glyph inside a 44×44 tap target — opens a **confirm modal** ("Remove from wishlist?" with Remove / Cancel, both ≥44px tall) rather than deleting immediately
      - Chevron: `›`, `saffron`, right-aligned (decorative — hidden from a11y)
-   - Row tap → navigates to that verse in its reader via `buildBookmarkTarget` (`mobile/src/navigation/entryRoutes.ts`), bubbling up to the Home tab stack
+   - Row tap opens the exact saved verse via `buildBookmarkTarget` (`mobile/src/navigation/entryRoutes.ts`). Home pushes the reader in place. Settings uses the existing handoff into the Home stack.
    - Vishnu Sahasranama rows and the Stotram resume sheet use the chapter and printed verse number (for example, “Verse 4.9”), or “Introduction” for the opening page. Bookmarks and progress retain the original array slot for reopening.
 5. **Hydration:** show the existing spinner while reading. If storage is unreadable, show a localized failure and Retry in the parchment screen. Block bookmark changes until the complete collection can be read.
-6. **Empty state** (when no bookmarks):
-   - Centered
-   - `॥` ornament (24px, ink-muted, 40% opacity)
-   - Text: "अभी तक कोई श्लोक सहेजा नहीं" (15, ink-muted, centered — script serif for gu/kn)
-   - Subtext: "No verses saved yet" (Cormorant 14 400 italic, ink-muted)
-   - Hint: "Tap the ♡ icon while reading to save verses" (Cormorant 12 400 italic, ink-muted, 60% opacity)
+6. **Empty state** follows a successful read of an empty collection. It uses the painted Saved Verses icon, a localized heading and a localized hint about ♡. **पुस्तकालय देखें · Browse library** is a 44pt action to Pustakalay. When opened from Home’s saved list, Back from Pustakalay returns to that list.
 
 **Gradient background:** same as Home.
 
@@ -1214,7 +1209,7 @@ The legacy Deity List is the plain filtered-list fallback: same as Section 21, b
 - Position: **in-page**, in each verse page's header row (verse pill left, actions right — the `topActions` slot, §9), next to the Share button. Not in the reader top bar.
 - Shape: 34×34 circle, `parchment-soft` fill, `divider` border
 - Icon rendered as text: **"♡"** (unsaved, `ink-muted`) / **"♥"** (saved, `saffron`), 16px
-- Tap: toggles bookmark state via BookmarksContext
+- Tap toggles bookmark state via BookmarksContext. After a newly added verse is saved to storage, a parchment toast above the reader’s bottom controls announces **Verse saved** and offers **View saved**. It expires after six seconds, respects the Android accessibility timeout and clears when the reader loses focus or the app goes to the background. The save-triggered rating ask waits until the toast closes.
 - Animation: light scale pulse (1.0 → 1.15 → 1.0, 200ms) **on save only** — removal stays quiet; the pulse collapses to the final frame under reduce-motion (§12)
 - Haptic: `Haptics.ImpactFeedbackStyle.Light` on every toggle
 - Hit slop: 12px all sides (lifts the 34px visual past the 44×44 target)

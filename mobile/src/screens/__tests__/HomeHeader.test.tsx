@@ -6,6 +6,7 @@ import { Image, StyleSheet, Text } from 'react-native';
 import TestRenderer, { act } from 'react-test-renderer';
 import { useNavigation } from '@react-navigation/native';
 import { GitaLanguageProvider } from '@/data/gita/language';
+import { savedVersesTitle } from '@/data/wishlistCopy';
 import { ThemeProvider } from '@/theme/ThemeContext';
 import { lightColors } from '@/theme/colors';
 import { elevation } from '@/theme/elevation';
@@ -58,7 +59,7 @@ it('ships the transparent Rashifal WebP and pins its artwork hashes and budget',
   expect([asset.readUIntLE(24, 3) + 1, asset.readUIntLE(27, 3) + 1]).toEqual(motif.asset.dimensions);
 });
 
-it.each(languages)('opens Home header destinations and labels Rashifal in %s', async (lang, title) => {
+it.each(languages)('opens Home header destinations and Saved Verses in %s', async (lang, title) => {
   const navigate = jest.fn();
   const navigateTab = jest.fn();
   jest.mocked(useNavigation).mockReturnValue({ navigate: navigateTab });
@@ -78,8 +79,11 @@ it.each(languages)('opens Home header destinations and labels Rashifal in %s', a
     const settings = controls.find(node => node.props.testID === 'home-settings');
     const search = controls.find(node => node.props.testID === 'home-search');
     const rashifal = controls.find(node => node.props.testID === 'home-rashifal');
+    const wishlist = controls.find(node => node.props.testID === 'home-wishlist');
     expect(settings).toBeDefined();
     expect(search).toBeDefined();
+    expect(wishlist?.findByType(Text).props.children).toBe(savedVersesTitle[lang]);
+    expect(StyleSheet.flatten(wishlist?.props.style({ pressed: false })).minHeight).toBe(44);
     expect(rashifal?.props.accessibilityLabel).toBe(title);
     const bannerCopy = rashifal?.findAllByType(Text).find(node => node.props.children === title);
     expect(bannerCopy).toBeDefined();
@@ -110,9 +114,10 @@ it.each(languages)('opens Home header destinations and labels Rashifal in %s', a
       settings?.props.onPress();
       search?.props.onPress();
       rashifal?.props.onPress();
+      wishlist?.props.onPress();
     });
     expect(navigateTab).toHaveBeenCalledWith('MoreTab', { screen: 'MoreHome', params: undefined, initial: false });
-    expect(navigate.mock.calls).toEqual([['Search'], ['Rashifal']]);
+    expect(navigate.mock.calls).toEqual([['Search'], ['Rashifal'], ['Wishlist']]);
   } finally {
     act(() => page.unmount());
   }

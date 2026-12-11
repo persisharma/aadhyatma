@@ -21,9 +21,11 @@ import FeatureIcon from '@/components/FeatureIcon';
 import FeatureCard, { type FeatureSpotlight } from '@/components/FeatureCard';
 import { shuffleBySeed } from '@/utils/shuffleBySeed';
 import HomeWordmark from '@/components/HomeWordmark';
+import MoreIcon from '@/components/MoreIcon';
 import { homeLayout } from '@/utils/homeLayout';
 import { useGitaLanguage } from '@/data/gita/language';
 import { pick, contentByLang } from '@/utils/localize';
+import { savedVersesTitle } from '@/data/wishlistCopy';
 import { titleFontByLang } from '@/utils/langType';
 import RoutineBanner from '@/components/RoutineBanner';
 import TodayStrip from '@/components/TodayStrip';
@@ -86,6 +88,7 @@ export default function HomeScreen({ navigation }: Props) {
   const tilePress = useTilePressController();
   const { beginTilePress, markTileDrag, finishTilePress, activateTile } = tilePress;
   const openSearch = React.useCallback(() => navigation.navigate('Search'), [navigation]);
+  const openWishlist = React.useCallback(() => navigation.navigate('Wishlist'), [navigation]);
   // Open on the Home stack so Back retraces the entry and the Panchang tab
   // keeps its own history.
   const openRashifal = React.useCallback(() => navigation.navigate('Rashifal'), [navigation]);
@@ -322,12 +325,31 @@ export default function HomeScreen({ navigation }: Props) {
   const shuffleSeed = React.useMemo(() => Date.now(), []);
   const orderedSpotlights = shuffleBySeed(spotlights, shuffleSeed);
 
-  const heading = (title: string, all = false) => <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',marginTop:14,marginBottom:6}}>
-    <Text accessibilityRole="header" style={{fontFamily:titleFontByLang(lang),fontSize:15,color:colors.inkSoft}}>{title}</Text>
-    {all && <Pressable testID="home-all-features" accessibilityRole="button" style={{minHeight:44,justifyContent:'center'}} onPress={()=>navigation.navigate('ReadingLibrary',{features:true})}>
-      <Text style={{fontFamily:titleFontByLang(lang),color:colors.saffronDeep}}>{pick(lang,{hi:'सभी देखें',en:'View all',gu:'બધું જુઓ',kn:'ಎಲ್ಲವನ್ನೂ ನೋಡಿ', mr: 'सर्व पाहा', te: 'అన్నీ చూడండి'})} ›</Text>
-    </Pressable>}
-  </View>;
+  const heading = (title: string, categoryActions = false) => (
+    <View style={styles.sectionHeader}>
+      <Text accessibilityRole="header" style={{ fontFamily: titleFontByLang(lang), fontSize: 15, color: colors.inkSoft }}>{title}</Text>
+      {categoryActions && (
+        <View style={styles.sectionActions}>
+          <Pressable
+            testID="home-wishlist"
+            accessibilityRole="button"
+            onPress={() => activateTile(openWishlist)}
+            onPressIn={() => beginTilePress(openWishlist)}
+            onPressOut={finishTilePress}
+            style={({ pressed }) => [styles.wishlistShortcut, pressed && { opacity: 0.7 }]}
+          >
+            <MoreIcon name="saved" />
+            <Text style={{ flexShrink: 1, fontFamily: titleFontByLang(lang), color: colors.saffronDeep }}>{pick(lang, savedVersesTitle)}</Text>
+          </Pressable>
+          <Pressable testID="home-all-features" accessibilityRole="button" style={styles.sectionLink} onPress={() => navigation.navigate('ReadingLibrary', { features: true })}>
+            <Text style={{ fontFamily: titleFontByLang(lang), color: colors.saffronDeep }}>
+              {pick(lang, { hi: 'सभी देखें', en: 'View all', gu: 'બધું જુઓ', kn: 'ಎಲ್ಲವನ್ನೂ ನೋಡಿ', mr: 'सर्व पाहा', te: 'అన్నీ చూడండి' })} ›
+            </Text>
+          </Pressable>
+        </View>
+      )}
+    </View>
+  );
 
   return (
     <View style={styles.root}>
@@ -614,6 +636,10 @@ const styles = StyleSheet.create({
   routineInline: {
     marginTop: 16,
   },
+  sectionHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', marginTop: 14, marginBottom: 6 },
+  sectionActions: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 12 },
+  sectionLink: { minHeight: 44, justifyContent: 'center' },
+  wishlistShortcut: { minHeight: 44, minWidth: 44, flexDirection: 'row', alignItems: 'center', flexShrink: 1, gap: 4 },
   grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',

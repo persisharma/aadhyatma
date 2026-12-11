@@ -1738,3 +1738,7 @@ Updated [[subsystems/panchang]] and design §12/§51/§52a/§58/§61/§63/§70. 
 ## [2026-12-10] ingest | W6 confirm destructive practice actions; honest sankalp reminder
 
 Updated [[subsystems/routine]] and design §45/§46. Routine delete, item remove and sankalp set-aside ask first through `ConfirmDialog`; a set-aside sankalp resumes at its next day (`SadhanaContext.resume`, stored shape unchanged); the sankalp reminder shows its real time and reads ON only with permission. Native permission-state checks pending.
+
+## [2026-12-11] ingest | Saved Verses access from Home and readers
+
+Home’s Categories shortcut and the reader’s post-save action use the existing bookmark collection. A successful empty read offers Browse library. A failed read keeps Retry and never renders the empty state.
