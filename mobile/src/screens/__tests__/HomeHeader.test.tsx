@@ -2,11 +2,14 @@ import React from 'react';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { Text } from 'react-native';
+import { Image, StyleSheet, Text } from 'react-native';
 import TestRenderer, { act } from 'react-test-renderer';
 import { useNavigation } from '@react-navigation/native';
 import { GitaLanguageProvider } from '@/data/gita/language';
 import { ThemeProvider } from '@/theme/ThemeContext';
+import { lightColors } from '@/theme/colors';
+import { elevation } from '@/theme/elevation';
+import { radii } from '@/theme/spacing';
 import motif from '@assets/decorations/rashifal-motif/manifest.json';
 import HomeScreen from '../HomeScreen';
 
@@ -81,6 +84,26 @@ it.each(languages)('opens Home header destinations and labels Rashifal in %s', a
     const bannerCopy = rashifal?.findAllByType(Text).find(node => node.props.children === title);
     expect(bannerCopy).toBeDefined();
     expect(bannerCopy?.props.numberOfLines).toBeUndefined();
+    // The banner wears the shared active-card shell (gradient, warm border,
+    // raised shadow) like the Today strip and FOR TODAY cards beside it, not a
+    // flat parchment fill.
+    const shell = StyleSheet.flatten(rashifal?.props.style({ pressed: false }));
+    expect(shell).toMatchObject({
+      ...elevation.raised,
+      borderColor: lightColors.cardActiveBorder,
+      backgroundColor: lightColors.cardActiveFrom,
+      borderRadius: radii.lg,
+      minHeight: 48,
+    });
+    expect(shell.overflow).toBeUndefined(); // clipping would cut the iOS shadow
+    const wash = rashifal?.findAll(node => Array.isArray(node.props.colors))[0];
+    expect(wash?.props.colors).toEqual([lightColors.cardActiveFrom, lightColors.cardActiveTo]);
+    expect(StyleSheet.flatten(wash?.props.style).borderRadius).toBe(radii.lg);
+    const sun = rashifal?.findByType(Image);
+    expect(StyleSheet.flatten(sun?.props.style)).toEqual({ width: 30, height: 30 });
+    const tile = rashifal?.findAll(node => StyleSheet.flatten(node.props.style)?.backgroundColor === lightColors.saffronTint)[0];
+    expect(StyleSheet.flatten(tile?.props.style)).toMatchObject({ width: 34, height: 34, borderRadius: radii.md });
+    expect(tile?.findAllByType(Image)).toHaveLength(1);
     expect(controls.some(node => node.props.accessibilityLabel === 'Search verses, sections, and mantras')).toBe(false);
 
     act(() => {
