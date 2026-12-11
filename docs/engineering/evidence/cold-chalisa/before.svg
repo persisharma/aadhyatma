@@ -8,7 +8,7 @@
     <path d="M20 88h320" stroke="#d8c8b5"/>
     <text x="20" y="125" font-size="22" font-family="Georgia, serif">Reader · page 1</text>
     <text x="20" y="162" font-size="18">1 / 43</text>
-    
+
     <path d="M20 234h320" stroke="#d8c8b5"/>
     <text x="20" y="260" font-size="14">Stored index changed from 12 to 0</text>
   </g>
