@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="470" viewBox="0 0 980 470" role="img" aria-labelledby="title desc">
+<title id="title">Yuddha Kanda page picker before and after</title><desc id="desc">At page 2847 of 5693, the original picker mounted 5693 buttons. The bounded picker mounts 12 on opening and while validating typed page numbers.</desc>
+<rect width="980" height="470" fill="#fffaf1"/>
+<text x="35" y="51" font-family="DejaVu Sans,sans-serif" font-size="29" font-weight="700" fill="#3a2e25">Valmiki Ramayan  /  Yuddha Kanda</text>
+<text x="35" y="86" font-family="DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#3a2e25">Tap the counter at 2847 / 5693, edit the page number, then submit.</text>
+<rect x="35" y="110" width="440" height="280" rx="14" fill="#fff" stroke="#d8c9b8"/>
+<text x="57" y="146" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="700" fill="#3a2e25">Before</text>
+<text x="57" y="189" font-family="DejaVu Sans,sans-serif" font-size="35" font-weight="700" fill="#934300">5,693</text>
+<text x="57" y="217" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#3a2e25">mounted page buttons at each step</text>
+<text x="57" y="254" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#3a2e25">Open counter</text>
+<text x="238" y="254" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="700" fill="#3a2e25">2847 selected</text>
+<text x="57" y="284" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#3a2e25">Enter 5694</text>
+<text x="238" y="284" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="700" fill="#3a2e25">Open disabled</text>
+<text x="57" y="314" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#3a2e25">Enter 5693</text>
+<text x="238" y="314" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="700" fill="#3a2e25">5693 selected</text>
+<text x="57" y="344" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#3a2e25">Submit</text>
+<text x="238" y="344" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="700" fill="#3a2e25">Jump to 5693</text>
+<text x="35" y="416" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#3a2e25">Full numeric grid with per-page layout handlers</text>
+<rect x="505" y="110" width="440" height="280" rx="14" fill="#fff" stroke="#d8c9b8"/>
+<text x="527" y="146" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="700" fill="#3a2e25">After</text>
+<text x="527" y="189" font-family="DejaVu Sans,sans-serif" font-size="35" font-weight="700" fill="#934300">12</text>
+<text x="527" y="217" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#3a2e25">mounted page buttons at each step</text>
+<text x="527" y="254" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#3a2e25">Open counter</text>
+<text x="708" y="254" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="700" fill="#3a2e25">2847 selected</text>
+<text x="527" y="284" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#3a2e25">Enter 5694</text>
+<text x="708" y="284" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="700" fill="#3a2e25">Open disabled</text>
+<text x="527" y="314" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#3a2e25">Enter 5693</text>
+<text x="708" y="314" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="700" fill="#3a2e25">5693 selected</text>
+<text x="527" y="344" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#3a2e25">Submit</text>
+<text x="708" y="344" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="700" fill="#3a2e25">Jump to 5693</text>
+<text x="505" y="416" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#3a2e25">Nearby pages in the existing numeric grid</text>
+<text x="35" y="452" font-family="DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#3a2e25">React renderer measurements from the shared counter. Native frame time and layout are pending.</text>
+</svg>

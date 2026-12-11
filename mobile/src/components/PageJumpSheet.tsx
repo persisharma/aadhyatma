@@ -8,6 +8,9 @@ import { pick } from '@/utils/localize';
 import { parseVerseNumber } from './GitaVerseJumpSheet';
 
 export const PAGE_JUMP_LABEL = { hi: 'पृष्ठ पर जाएँ', en: 'Go to page', gu: 'પૃષ્ઠ પર જાઓ', kn: 'ಪುಟಕ್ಕೆ ಹೋಗಿ', mr: 'पृष्ठावर जा', te: 'పేజీకి వెళ్లండి' };
+// Keep short readers fully browsable. Long numeric readers show three rows of nearby pages.
+const FULL_GRID_LIMIT = 48;
+const NEARBY_PAGES = 12;
 const PAGE = { hi: 'पृष्ठ', en: 'Page', gu: 'પૃષ્ઠ', kn: 'ಪುಟ', mr: 'पृष्ठ', te: 'పేజీ' };
 
 /**
@@ -37,6 +40,11 @@ export default function PageJumpSheet({ current, total, titles, onClose, onOpen 
   const positions = useRef(new Map<number, number>());
   const named = titles != null && titles.length === total;
   const selected = parseVerseNumber(input, total);
+  const windowed = !named && total > FULL_GRID_LIMIT;
+  const count = windowed ? NEARBY_PAGES : total;
+  const first = windowed
+    ? Math.max(1, Math.min((selected ?? current) - Math.floor(count / 2), total - count + 1))
+    : 1;
   const revealSelection = useCallback(() => {
     const y = selected == null ? undefined : positions.current.get(selected);
     if (y != null) gridRef.current?.scrollTo({ y: Math.max(0, y - 60), animated: false });
@@ -49,6 +57,20 @@ export default function PageJumpSheet({ current, total, titles, onClose, onOpen 
     mr: `पृष्ठ ${selected} उघडा`, te: `పేజీ ${selected} తెరవండి`,
   });
   const open = () => { if (selected != null) onOpen(selected); };
+
+  const grid = <View style={styles.grid}>
+    {Array.from({ length: count }, (_, index) => {
+      const number = first + index;
+      const active = selected === number;
+      return <Pressable key={number} testID={`page-jump-page-${number}`}
+        onLayout={windowed ? undefined : event => { positions.current.set(number, event.nativeEvent.layout.y); if (active) revealSelection(); }}
+        accessibilityRole="button" accessibilityLabel={named ? `${pick(lang, PAGE)} ${number}. ${titles[number - 1]}` : `${pick(lang, PAGE)} ${number}`}
+        accessibilityState={{ selected: active }} onPress={() => setInput(String(number))}
+        style={[named ? styles.row : styles.cell, { borderColor: colors.divider, backgroundColor: active ? colors.saffronDeep : colors.parchmentSoft }]}>
+        <Text style={[body, { color: active ? colors.onPrimary : colors.ink }]}>{named ? `${number} · ${titles[number - 1]}` : number}</Text>
+      </Pressable>;
+    })}
+  </View>;
 
   return <Modal transparent animationType="fade" onRequestClose={onClose} onShow={() => {
     const node = findNodeHandle(titleRef.current);
@@ -68,18 +90,7 @@ export default function PageJumpSheet({ current, total, titles, onClose, onOpen 
             gu: `1 થી ${total} સુધીનો પૃષ્ઠ નંબર લખો.`, kn: `1 ರಿಂದ ${total} ರವರೆಗಿನ ಪುಟ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ.`,
             mr: `1 ते ${total} पर्यंत पृष्ठ क्रमांक टाका.`, te: `1 నుండి ${total} వరకు పేజీ సంఖ్యను నమోదు చేయండి.`,
           })}</Text>}
-          <ScrollView ref={gridRef} nestedScrollEnabled keyboardShouldPersistTaps="handled" style={styles.choices} onContentSizeChange={revealSelection}><View style={styles.grid}>
-            {Array.from({ length: total }, (_, index) => index + 1).map(number => {
-              const active = selected === number;
-              return <Pressable key={number} testID={`page-jump-page-${number}`}
-                onLayout={event => { positions.current.set(number, event.nativeEvent.layout.y); if (active) revealSelection(); }}
-                accessibilityRole="button" accessibilityLabel={named ? `${pick(lang, PAGE)} ${number}. ${titles[number - 1]}` : `${pick(lang, PAGE)} ${number}`}
-                accessibilityState={{ selected: active }} onPress={() => setInput(String(number))}
-                style={[named ? styles.row : styles.cell, { borderColor: colors.divider, backgroundColor: active ? colors.saffronDeep : colors.parchmentSoft }]}>
-                <Text style={[body, { color: active ? colors.onPrimary : colors.ink }]}>{named ? `${number} · ${titles[number - 1]}` : number}</Text>
-              </Pressable>;
-            })}
-          </View></ScrollView>
+          {windowed ? grid : <ScrollView ref={gridRef} nestedScrollEnabled keyboardShouldPersistTaps="handled" style={styles.choices} onContentSizeChange={revealSelection}>{grid}</ScrollView>}
           <Pressable testID="page-jump-open" accessibilityRole="button" accessibilityState={{ disabled: selected == null }} disabled={selected == null} onPress={open} style={[styles.action, { backgroundColor: colors.saffronDeep, opacity: selected == null ? 0.5 : 1 }]}>
             <Text style={[body, { color: colors.onPrimary, textAlign: 'center' }]}>{openLabel}</Text>
           </Pressable>

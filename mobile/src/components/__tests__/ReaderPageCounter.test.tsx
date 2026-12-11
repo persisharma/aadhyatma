@@ -2,21 +2,26 @@ import React from 'react';
 import fs from 'node:fs';
 import path from 'node:path';
 import TestRenderer, { act } from 'react-test-renderer';
-import { Modal, StyleSheet, Text, TextInput } from 'react-native';
+import { Modal, ScrollView, StyleSheet, Text, TextInput } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { FontScaleProvider } from '@/contexts/FontScaleContext';
+import type { FontScale } from '@/theme/fontScale';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { GitaLanguageProvider, type Lang } from '@/data/gita/language';
 import { ThemeProvider } from '@/theme/ThemeContext';
+import chapters from '@/data/valmiki-ramayan/chapters-manifest.json';
 import ReaderPageCounter from '../ReaderPageCounter';
 import PageJumpSheet from '../PageJumpSheet';
 import { useReaderJump } from '@/screens/_useReaderJump';
 
 const trees: TestRenderer.ReactTestRenderer[] = [];
 afterEach(() => { act(() => trees.splice(0).forEach(tree => tree.unmount())); });
-async function render(node: React.ReactNode, lang: Lang = 'en') {
+async function render(node: React.ReactNode, lang: Lang = 'en', size: FontScale = 'M') {
+  await AsyncStorage.setItem('@vedansh/font-scale', size);
   let tree!: TestRenderer.ReactTestRenderer;
   await act(async () => {
     tree = TestRenderer.create(<SafeAreaInsetsContext.Provider value={{ top: 47, bottom: 34, left: 0, right: 0 }}>
-      <GitaLanguageProvider initialLang={lang}><ThemeProvider>{node}</ThemeProvider></GitaLanguageProvider>
+      <GitaLanguageProvider initialLang={lang}><FontScaleProvider><ThemeProvider>{node}</ThemeProvider></FontScaleProvider></GitaLanguageProvider>
     </SafeAreaInsetsContext.Provider>);
   });
   trees.push(tree);
@@ -49,6 +54,57 @@ describe('ReaderPageCounter', () => {
     act(() => press(tree, 'page-jump-open').props.onPress());
     expect(onJump).toHaveBeenCalledWith(9);
     expect(tree.root.findAllByType(Modal)).toHaveLength(0);
+  });
+
+  test('bounds Yuddha Kanda page buttons on open and edit while preserving the exact jump', async () => {
+    const total = chapters.find(chapter => chapter.titleEn === 'Yuddha Kanda')!.verseCount;
+    expect(total).toBe(5693);
+    const onJump = jest.fn();
+    const tree = await render(<ReaderPageCounter current={2847} total={total} onJump={onJump} />);
+    act(() => press(tree, 'reader-page-counter').props.onPress());
+    const count = () => tree.root.findAll(node => typeof node.type === 'string' && node.props.testID?.startsWith('page-jump-page-')).length;
+    const input = () => tree.root.findByType(TextInput);
+    const counts = [count()];
+    expect(press(tree, 'page-jump-page-2847').props.accessibilityState.selected).toBe(true);
+    act(() => input().props.onChangeText('5694'));
+    counts.push(count());
+    expect(press(tree, 'page-jump-open').props.disabled).toBe(true);
+    act(() => input().props.onSubmitEditing());
+    expect(onJump).not.toHaveBeenCalled();
+    act(() => input().props.onChangeText('5693'));
+    counts.push(count());
+    expect(press(tree, 'page-jump-page-5693').props.accessibilityState.selected).toBe(true);
+    act(() => input().props.onSubmitEditing());
+    expect(onJump.mock.calls).toEqual([[5693]]);
+    expect(counts).toEqual([12, 12, 12]);
+  });
+
+  describe.each(['M', 'L'] as const)('long picker at reading size %s', size => {
+    test.each([
+      ['en', '5693', 'Open page 5693'], ['hi', '५६९३', 'पृष्ठ 5693 खोलें'],
+      ['gu', '૫૬૯૩', 'પૃષ્ઠ 5693 ખોલો'], ['kn', '೫೬೯೩', 'ಪುಟ 5693 ತೆರೆಯಿರಿ'],
+      ['mr', '५६९३', 'पृष्ठ 5693 उघडा'], ['te', '౫౬౯౩', 'పేజీ 5693 తెరవండి'],
+    ] as const)('keeps the selected page, actions and dismissal available in %s', async (lang, digits, label) => {
+      const onJump = jest.fn();
+      const tree = await render(<ReaderPageCounter current={1} total={5693} onJump={onJump} />, lang, size);
+      const show = () => act(() => press(tree, 'reader-page-counter').props.onPress());
+      show();
+      // On compact screens and at enlarged system text the field, cells and actions
+      // share the sheet’s outer scroll, without a fixed-height inner grid.
+      const scroll = tree.root.findByType(ScrollView);
+      expect(scroll.findByType(TextInput).props.allowFontScaling).not.toBe(false);
+      act(() => scroll.findByType(TextInput).props.onChangeText(digits));
+      expect(texts(tree)).toContain(label);
+      const nearby = press(tree, 'page-jump-page-5692');
+      act(() => nearby.props.onPress());
+      expect(press(tree, 'page-jump-page-5692').props.accessibilityState.selected).toBe(true);
+      act(() => tree.root.findByType(Modal).props.onRequestClose());
+      show();
+      expect(tree.root.findByType(TextInput).props.value).toBe('1');
+      act(() => tree.root.findByProps({ accessibilityViewIsModal: true }).props.onAccessibilityEscape());
+      expect(tree.root.findAllByType(Modal)).toHaveLength(0);
+      expect(onJump).not.toHaveBeenCalled();
+    });
   });
 
   test('cancel and the backdrop close without moving the reader', async () => {
