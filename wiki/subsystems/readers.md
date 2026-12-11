@@ -180,6 +180,12 @@ Shani at 11 and Dattatreya at 12; this PR appends nine IDs at positions 13–21.
 Native/test evidence is kept in the integration review linked by the audit.
 
 **Page counter and jump (19 Nov 2026, design.md §94, RULEBOOK §3 "Reader page counter").**
+Numeric page grids remain scrollable from the first page to the last. For more than
+48 numeric pages, the sheet keeps a full-height scroll surface and mounts only rows
+around its viewport. Opening reveals the current page. A valid typed number reveals
+that page, while scrolling alone leaves the draft and reading position intact.
+Named prose rows and smaller numeric grids retain their per-cell layout.
+
 The `n / total` in every reader's `ReaderHeader` is the shared `ReaderPageCounter`,
 a button that opens `PageJumpSheet` (the Gita verse sheet without the chapter
 field). FlatList readers spread `useReaderJump({ listRef, offset, setCurrentIndex,
