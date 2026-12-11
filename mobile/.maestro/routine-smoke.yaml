@@ -192,6 +192,10 @@ appId: com.prashantsharma.vedansh
     timeout: 15000
 - tapOn: "Delete this routine"
 - waitForAnimationToEnd
+# W6: delete asks first; only the dialog's Delete removes the routine.
+- assertVisible: { id: "routine-delete-dialog" }
+- tapOn: { id: "routine-delete-confirm" }
+- waitForAnimationToEnd
 # Delete pops once back to My Routines, now empty. (Previously it double-popped
 # to the empty Today screen — RoutineDetailScreen's missing-routine guard called
 # goBack() during render on top of the button's own goBack(). Now the guard runs

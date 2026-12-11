@@ -1714,3 +1714,27 @@ Home puts Settings and Search on either side of the crest and opens Daily Rashif
 ## [2026-12-11] ingest | Home first screen: card-shell Rashifal, unpinned FOR TODAY with an All link, untitled featured readings
 
 Owner review of the 10 December Home. The Rashifal banner now wears the active-card shell (gradient, `cardActiveBorder`, `elevation.raised`, sun in a `saffronTint` tile) instead of a flat parchment fill. The hero starts 2dp under the safe area and the प्रमुख पाठ heading is gone, which together bring the whole Japmala banner onto a 390×844 first screen. गीता सार is no longer pinned to the FOR TODAY row (it has a permanent featured tile below); the row is exactly `getTodayRecommendationDetails`. The label's line gains `सभी › · All` (`home-today-all`) → `ReadingLibrary`: a 44dp header row that adds no height because the card band slides up under it (`zIndex` + `box-none`, inset derived from the label leading × font scale). Updated [[overview]] and design §18/§38. Native visual check and the extended `home-navigation-smoke` flow are pending a device run.
+
+## [2026-12-10] ingest | W1 reading position kept on every door
+
+Updated [[subsystems/readers]] and design §18/§36/§40/§50. Home featured tiles, the आज के लिए row, Search section hits and Pustakalay rows open through the shared resume path (`EntryResumeSheet`, `useLibraryEntryNavigation`, launch-graph-safe `useEntryDoor`). A finished text leads with Read again and clears nothing. Other `navigateToEntryStart` doors are listed on the readers page as not yet covered. Native checks pending.
+
+## [2026-12-10] ingest | W2 read-aloud keeps the screen awake
+
+Updated [[subsystems/audio]] and design §56. `useReaderReadAloud` holds an `expo-keep-awake` tag only while its reader is speaking and releases it on pause, stop, end, failure, background and unmount. Device check with a 30-second display timeout is pending.
+
+## [2026-12-10] ingest | W3 Android Back closes Now Playing
+
+Updated [[subsystems/audio]] and design §34. `NowPlayingScreen` subscribes to hardware Back only while it is showing, closes itself and consumes the press. Android device check pending.
+
+## [2026-12-10] ingest | W4 stale NEW badges retired
+
+Design §18/§37/§44/§51/§59/§66/§69 and RULEBOOK §11 updated. Home's Kundali, Muhurat and Daan tiles and More's Vastu Disha, Daan Punya and Home-Screen Widgets rows no longer hardcode NEW; their accessibility labels dropped ", new". Real new-content badges and the family rows' empty-state NEW are unchanged. `vastu-disha-smoke` asserts the new label.
+
+## [2026-12-10] ingest | W5 birth and family forms
+
+Updated [[subsystems/panchang]] and design §12/§51/§52a/§58/§61/§63/§70. Localized birth-form errors via typed codes; month chips stop on whole aksharas; the year list opens on the selected year with decade chips; Guna Milan explains a refused Calculate; Kundali, Kul Parampara and Pitru Smaran edit forms ask before discarding changes (shared `ConfirmDialog` + `_useDiscardGuard`). Native and visual checks pending.
+
+## [2026-12-10] ingest | W6 confirm destructive practice actions; honest sankalp reminder
+
+Updated [[subsystems/routine]] and design §45/§46. Routine delete, item remove and sankalp set-aside ask first through `ConfirmDialog`; a set-aside sankalp resumes at its next day (`SadhanaContext.resume`, stored shape unchanged); the sankalp reminder shows its real time and reads ON only with permission. Native permission-state checks pending.
