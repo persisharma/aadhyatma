@@ -1,6 +1,7 @@
 import React from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { useHomeReadingEntry } from './useHomeReadingEntry';
 import CategoryCard from '@/components/CategoryCard';
 import { useNewContent } from '@/contexts/NewContentContext';
 import { useTilePress } from '@/contexts/TilePressContext';
@@ -70,6 +71,7 @@ export default function FeaturedReadings({
   const { lang } = useGitaLanguage();
   const { radii } = useTheme();
   const { isNew, hasNewInCategory, markSeen } = useNewContent();
+  const reading = useHomeReadingEntry(navigation);
   const press = useTilePress();
   const columns = largeText ? 2 : 3;
   const tileWidth = Math.floor((width - (columns - 1) * 10) / columns);
@@ -81,6 +83,11 @@ export default function FeaturedReadings({
         {readings.map((r) => {
           const newReading = r.id === 'aarti' ? hasNewInCategory('aarti') : isNew(r.id);
           const open = () => {
+            if (r.id === 'hanuman-chalisa' || r.id === 'sundarkand' || r.id === 'valmiki-ramayan') {
+              const { library } = require('@/data/texts') as typeof import('@/data/texts');
+              const entry = library.find(item => item.id === r.id);
+              if (entry) return reading.open(entry, () => r.open(navigation));
+            }
             if (r.id !== 'aarti') markSeen(r.id);
             r.open(navigation);
           };
@@ -117,6 +124,7 @@ export default function FeaturedReadings({
           );
         })}
       </View>
+      {reading.sheet}
     </View>
   );
 }
