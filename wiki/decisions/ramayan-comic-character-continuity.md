@@ -131,3 +131,7 @@ The local `docs/content-parity/ramayan-comic/aranyakanda-plan-v1/` plan maps all
 The outline ends at Pampa before the Kishkindha/Hanuman meeting. The planning-only package is submitted separately from the merged Ayodhyakanda PR540; no art, app code or CDN object is included. Whole-source contents and critical passages were checked, but full two-publication collation and four full narrative readings remain pending. Local2439-record versus Hindi-index2440 count is recorded for edition reconciliation. See the plan README, source manifest and pacing review for the full evidence boundary.
 
 Planning audit clarification: `aranyakanda-plan-v1/RULES-AUDIT.md` marks the full agreed gate set PARTIAL. A second outline pass added `ar-p065-s1b` (Ravana sets Sita aside before Jatayu falls), fixing the missing spatial bridge before Sita approaches him. Full source reading/collation and four complete scripts remain open; the plan is not cleared for illustration.
+
+## Reading position — 2026-12-10
+
+The native comic reader saves the page per episode (`comic:<comicId>:<episodeId>`, page offset inside the episode; `comicEpisodeSpans` in `data/storyProgress.ts`) and offers Resume / Start over when an episode is reopened; episode cards show progress. Episode ids and panel ids are the identity — never an ordinal. Content, art and frames are unchanged (design §76.1).

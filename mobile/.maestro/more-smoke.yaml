@@ -16,7 +16,7 @@
 #
 # Selector notes:
 #   • The More redesign uses single-language row labels, so rows are matched by
-#     their composed English a11y labels: "Wishlist, N verses saved",
+#     their composed English a11y labels: "Saved verses, N verses saved",
 #     "Reminders, …", "Language, <current>", the Profile row is "Open Sadhak
 #     profile", and About is "About and disclaimer".
 #   • Language & Reading-size are no longer inline — the row opens a bottom-sheet
@@ -54,14 +54,14 @@ appId: com.prashantsharma.vedansh
 - waitForAnimationToEnd
 
 # ── Assert the More cards render (Pressables expose composed a11y labels —
-#    "Wishlist, N verses saved", "Reminders, daily verse …" — so match with .*) ──
+#    "Saved verses, N verses saved", "Reminders, daily verse …" — so match with .*) ──
 - scrollUntilVisible:
     element:
-      text: "Wishlist.*"
+      text: "Saved verses.*"
     direction: UP
     centerElement: true
     timeout: 15000
-- assertVisible: "Wishlist.*"
+- assertVisible: "Saved verses.*"
 - assertVisible: "Reminders.*"
 # The Instagram row is present but never tapped — tapping leaves the app for the
 # Instagram profile (browser or installed app), which the flow can't come back from.
@@ -97,7 +97,7 @@ appId: com.prashantsharma.vedansh
 - tapOn: "‹"
 - waitForAnimationToEnd
 - extendedWaitUntil:
-    visible: "Wishlist.*"
+    visible: "Saved verses.*"
     timeout: 15000
 
 # ── Restore Hindi (best-effort): reopen the Language sheet and pick Hindi ──

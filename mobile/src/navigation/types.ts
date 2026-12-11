@@ -74,7 +74,16 @@ export type BhajanStackParamList = {
   BhajanReader: { bhajanId: string; initialIndex?: number };
 };
 
-export type HomeStackParamList = VidhiStackParamList & DaanStackParamList & BhajanStackParamList & {
+/**
+ * Saved verses (design.md §24). Doors on two tabs — Settings' संग्रह row on More,
+ * and the Library shortcut / Search door on Home — so both stacks host the
+ * list (RULEBOOK §6.0.1) and Back from a saved verse returns to it.
+ */
+export type SavedVersesStackParamList = {
+  Wishlist: undefined;
+};
+
+export type HomeStackParamList = VidhiStackParamList & DaanStackParamList & BhajanStackParamList & SavedVersesStackParamList & {
   SanatanParichay: undefined;
   SanatanReader: { topicId: string; initialPage?: number };
   GrahaReference: {focusGraha?:Graha}|undefined;
@@ -193,9 +202,8 @@ export type DaanStackParamList = {
   DaanLearn: { step?: 1 | 2 | 3 | 4 | 5 } | undefined;
 };
 
-export type MoreStackParamList = VidhiStackParamList & DaanStackParamList & GharVastuStackParamList & {
+export type MoreStackParamList = VidhiStackParamList & DaanStackParamList & GharVastuStackParamList & SavedVersesStackParamList & {
   MoreHome: undefined;
-  Wishlist: undefined;
   Profile: undefined;
   Reminders: undefined;
   JapamAlarms: undefined;

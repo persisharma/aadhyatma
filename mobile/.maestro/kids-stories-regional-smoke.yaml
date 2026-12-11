@@ -24,6 +24,10 @@ appId: com.prashantsharma.vedansh
     element: { id: "kids-story-putana" }
     centerElement: true
 - tapOn: { id: "kids-story-putana" }
+# A story left part-way reopens with the resume sheet (design.md §76.1).
+- tapOn:
+    text: "Start over from the beginning"
+    optional: true
 - tapOn: { id: "lang-toggle-gu" }
 - assertVisible: "1 / 10"
 - assertVisible: { id: "story-page-little-krishna-in-gokul" }
@@ -156,6 +160,10 @@ appId: com.prashantsharma.vedansh
     element: { id: "kids-story-kaliya-nag" }
     centerElement: true
 - tapOn: { id: "kids-story-kaliya-nag" }
+# A story left part-way reopens with the resume sheet (design.md §76.1).
+- tapOn:
+    text: "Start over from the beginning"
+    optional: true
 - tapOn: { id: "lang-toggle-gu" }
 - assertVisible: "1 / 8"
 - assertVisible: { id: "story-page-a-cowherds-day" }
@@ -264,6 +272,10 @@ appId: com.prashantsharma.vedansh
     element: { id: "kids-story-ganesha-birth" }
     centerElement: true
 - tapOn: { id: "kids-story-ganesha-birth" }
+# A story left part-way reopens with the resume sheet (design.md §76.1).
+- tapOn:
+    text: "Start over from the beginning"
+    optional: true
 - tapOn: { id: "lang-toggle-gu" }
 - assertVisible: "1 / 11"
 - assertVisible: { id: "story-page-a-wish-on-kailasa" }
@@ -411,6 +423,10 @@ appId: com.prashantsharma.vedansh
     element: { id: "kids-story-hanuman-sun" }
     centerElement: true
 - tapOn: { id: "kids-story-hanuman-sun" }
+# A story left part-way reopens with the resume sheet (design.md §76.1).
+- tapOn:
+    text: "Start over from the beginning"
+    optional: true
 - tapOn: { id: "lang-toggle-gu" }
 - assertVisible: "1 / 10"
 - assertVisible: { id: "story-page-meet-little-hanuman" }
@@ -563,6 +579,10 @@ appId: com.prashantsharma.vedansh
     element: { id: "kids-story-putana" }
     centerElement: true
 - tapOn: { id: "kids-story-putana" }
+# A story left part-way reopens with the resume sheet (design.md §76.1).
+- tapOn:
+    text: "Start over from the beginning"
+    optional: true
 - tapOn: { id: "lang-toggle-kn" }
 - assertVisible: "1 / 10"
 - assertVisible: { id: "story-page-little-krishna-in-gokul" }
@@ -695,6 +715,10 @@ appId: com.prashantsharma.vedansh
     element: { id: "kids-story-kaliya-nag" }
     centerElement: true
 - tapOn: { id: "kids-story-kaliya-nag" }
+# A story left part-way reopens with the resume sheet (design.md §76.1).
+- tapOn:
+    text: "Start over from the beginning"
+    optional: true
 - tapOn: { id: "lang-toggle-kn" }
 - assertVisible: "1 / 8"
 - assertVisible: { id: "story-page-a-cowherds-day" }
@@ -803,6 +827,10 @@ appId: com.prashantsharma.vedansh
     element: { id: "kids-story-ganesha-birth" }
     centerElement: true
 - tapOn: { id: "kids-story-ganesha-birth" }
+# A story left part-way reopens with the resume sheet (design.md §76.1).
+- tapOn:
+    text: "Start over from the beginning"
+    optional: true
 - tapOn: { id: "lang-toggle-kn" }
 - assertVisible: "1 / 11"
 - assertVisible: { id: "story-page-a-wish-on-kailasa" }
@@ -950,6 +978,10 @@ appId: com.prashantsharma.vedansh
     element: { id: "kids-story-hanuman-sun" }
     centerElement: true
 - tapOn: { id: "kids-story-hanuman-sun" }
+# A story left part-way reopens with the resume sheet (design.md §76.1).
+- tapOn:
+    text: "Start over from the beginning"
+    optional: true
 - tapOn: { id: "lang-toggle-kn" }
 - assertVisible: "1 / 10"
 - assertVisible: { id: "story-page-meet-little-hanuman" }

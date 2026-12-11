@@ -1,6 +1,7 @@
 import DeityIcon from '@/components/DeityIcon';
 import StoryIcon from '@/components/StoryIcon';
 import CategoryIcon from '@/components/CategoryIcon';
+import FeatureIcon from '@/components/FeatureIcon';
 import { deities, deityIconKey } from '@/data/deities';
 import AppIcon from '@/components/AppIcon';
 import { getReadingLink } from '@/data/readingLinks';
@@ -46,6 +47,7 @@ import { orderTitlesByLanguage } from '@/utils/titleByLanguage';
 import { contentByLang, pick } from '@/utils/localize';
 import { pillTextStyle } from '@/utils/langType';
 import { navigateReadingLink, buildProgressTarget, navigateToEntryStart } from '@/navigation/entryRoutes';
+import { matchFeatureDoors, openFeatureDoor, type FeatureDoor } from '@/navigation/featureDoors';
 import type { HomeStackParamList } from '@/navigation/types';
 import { useAsk } from '@/ask/useAsk';
 import { navigateAskTarget } from '@/ask/actions';
@@ -57,6 +59,14 @@ import { askAnswerShareable } from '@/utils/shareContent';
 // Resolve on the Search surface only; compatible with the native Jest runtime.
 const SanatanSearchResults = React.lazy<typeof import('@/components/SanatanSearchResults').default>(
   async () => ({ default: require('@/components/SanatanSearchResults').default })
+);
+
+// Settings sheets a feature door opens in place; loaded on the first such tap.
+const LanguagePickerSheet = React.lazy<typeof import('@/components/LanguagePickerSheet').default>(
+  async () => ({ default: require('@/components/LanguagePickerSheet').default })
+);
+const ReadingSizePickerSheet = React.lazy<typeof import('@/components/ReadingSizePickerSheet').default>(
+  async () => ({ default: require('@/components/ReadingSizePickerSheet').default })
 );
 
 type Props = NativeStackScreenProps<HomeStackParamList, 'Search'>;
@@ -125,6 +135,11 @@ export default function SearchScreen({ navigation, route }: Props) {
   const index = useSearchIndex();
 
   const results = useMemo(() => runSearch(query, index ?? EMPTY_SEARCH_INDEX), [query, index]);
+
+  // Feature doors (design.md §36.1): tools and settings matched from the small
+  // shared registry — independent of the verse index, so they show at once.
+  const doors = useMemo(() => matchFeatureDoors(query), [query]);
+  const [doorSheet, setDoorSheet] = useState<'language' | 'reading-size' | null>(null);
 
   const trimmed = query.trim();
   const hasQuery = trimmed.length > 0;
@@ -244,8 +259,19 @@ export default function SearchScreen({ navigation, route }: Props) {
     (deityId: string) => {
       commitRecent(query);
       Keyboard.dismiss();
+      // The same page browsing opens (Deity index → DeityDetail), not the flat list.
       (navigation as never as { navigate: (n: string, p: object) => void })
-        .navigate('DeityList', { deityId });
+        .navigate('DeityDetail', { deityId });
+    },
+    [navigation, query, commitRecent]
+  );
+
+  const openDoor = useCallback(
+    (door: FeatureDoor) => {
+      commitRecent(query);
+      Keyboard.dismiss();
+      if (door.target.kind === 'sheet') setDoorSheet(door.target.sheet);
+      else openFeatureDoor(navigation as never, door);
     },
     [navigation, query, commitRecent]
   );
@@ -403,10 +429,10 @@ export default function SearchScreen({ navigation, route }: Props) {
             spacing={spacing}
             radii={radii}
             lang={lang}
-            header={<>{askHeader}<React.Suspense fallback={null}><SanatanSearchResults query={query}
+            header={<>{askHeader}<FeatureDoorRows doors={doors} lang={lang} colors={colors} typography={typography} radii={radii} onOpen={openDoor} /><React.Suspense fallback={null}><SanatanSearchResults query={query}
               onOpen={(topicId, initialPage) => navigation.navigate('SanatanReader', { topicId, initialPage })} /></React.Suspense></>}
             empty={
-              askHeader ? null : index ? (
+              askHeader || doors.length > 0 ? null : index ? (
                 <ZeroState colors={colors} typography={typography} lang={lang} />
               ) : (
                 <PreparingState colors={colors} typography={typography} lang={lang} />
@@ -418,6 +444,15 @@ export default function SearchScreen({ navigation, route }: Props) {
           />
         )}
       </SafeAreaView>
+      {doorSheet ? (
+        <React.Suspense fallback={null}>
+          {doorSheet === 'language' ? (
+            <LanguagePickerSheet visible onClose={() => setDoorSheet(null)} />
+          ) : (
+            <ReadingSizePickerSheet visible onClose={() => setDoorSheet(null)} />
+          )}
+        </React.Suspense>
+      ) : null}
       {resumeSheet}
     </View>
   );
@@ -426,6 +461,78 @@ export default function SearchScreen({ navigation, route }: Props) {
 /* ============================================================ */
 /*                         Subcomponents                        */
 /* ============================================================ */
+
+/** Tools and settings that match the query — one row each, above the library groups. */
+function FeatureDoorRows({
+  doors,
+  lang,
+  colors,
+  typography,
+  radii,
+  onOpen,
+}: {
+  doors: readonly FeatureDoor[];
+  lang: Lang;
+  colors: Theme['colors'];
+  typography: Theme['typography'];
+  radii: Theme['radii'];
+  onOpen: (door: FeatureDoor) => void;
+}) {
+  if (doors.length === 0) return null;
+  const openWord = pick(lang, { hi: 'खोलें', en: 'Open', gu: 'ખોલો', kn: 'ತೆರೆಯಿರಿ', mr: 'उघडा', te: 'తెరవండి' });
+  return (
+    <View testID="search-feature-doors">
+      <GroupHeader
+        label={pick(lang, { hi: 'सुविधाएँ', en: 'Features', gu: 'સુવિધાઓ', kn: 'ಸೌಲಭ್ಯಗಳು', mr: 'सुविधा', te: 'సౌకర్యాలు' })}
+        count={doors.length}
+        lang={lang}
+        colors={colors}
+        typography={typography}
+      />
+      {doors.map((door) => (
+        <Pressable
+          key={door.id}
+          testID={`feature-door-${door.id}`}
+          onPress={() => onOpen(door)}
+          accessibilityRole="button"
+          accessibilityLabel={`${openWord} ${contentByLang(lang, door.hi, door.en)}`}
+          style={({ pressed }) => [
+            styles.resultRow,
+            {
+              backgroundColor: colors.parchmentSoft,
+              borderColor: colors.divider,
+              borderRadius: radii.md,
+              opacity: pressed ? 0.85 : 1,
+            },
+          ]}
+        >
+          {typeof door.icon === 'string' ? (
+            <CategoryIcon iconKey={door.icon} size={32} />
+          ) : (
+            <FeatureIcon name={door.icon.feature} size={32} />
+          )}
+          <View style={styles.resultBody}>
+            <Text
+              style={[styles.resultPrimary, { color: colors.ink, fontFamily: typography.readerTitle.fontFamily }]}
+              numberOfLines={1}
+            >
+              {contentByLang(lang, door.hi, door.en)}
+            </Text>
+            <Text
+              style={[styles.resultSecondary, { color: colors.inkMuted, fontFamily: fontFamilies.inter }]}
+              numberOfLines={1}
+            >
+              {door.group === 'setting'
+                ? pick(lang, { hi: 'सेटिंग', en: 'Setting', gu: 'સેટિંગ', kn: 'ಸೆಟ್ಟಿಂಗ್', mr: 'सेटिंग', te: 'సెట్టింగ్' })
+                : pick(lang, { hi: 'सुविधा', en: 'Feature', gu: 'સુવિધા', kn: 'ಸೌಲಭ್ಯ', mr: 'सुविधा', te: 'సౌకర్యం' })}
+            </Text>
+          </View>
+          <AppIcon name="next" size={17} color={colors.iconInk} />
+        </Pressable>
+      ))}
+    </View>
+  );
+}
 
 type Theme = ReturnType<typeof useTheme>;
 

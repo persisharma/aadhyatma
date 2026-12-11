@@ -7,7 +7,7 @@ import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { GitaLanguageProvider, type Lang } from '@/data/gita/language';
 import { ThemeProvider } from '@/theme/ThemeContext';
 import ReaderPageCounter from '../ReaderPageCounter';
-import PageJumpSheet from '../PageJumpSheet';
+import PageJumpSheet, { resolveSections } from '../PageJumpSheet';
 import { useReaderJump } from '@/screens/_useReaderJump';
 
 const trees: TestRenderer.ReactTestRenderer[] = [];
@@ -120,6 +120,104 @@ describe('PageJumpSheet', () => {
       const tree = await render(<PageJumpSheet current={1} total={8} onOpen={jest.fn()} onClose={jest.fn()} />, lang);
       expect(texts(tree)).toEqual(expect.arrayContaining([heading, cancel]));
     });
+});
+
+// W9: a Valmiki kāṇḍa has thousands of pages. One Pressable per page froze
+// low-end Android when the sheet opened; long texts draw a bounded window and
+// offer a sarga + shloka picker instead.
+describe('PageJumpSheet on a long text', () => {
+  const pageCells = (tree: TestRenderer.ReactTestRenderer) => [...new Set(tree.root
+    .findAll(node => typeof node.props.testID === 'string' && /^page-jump-page-\d+$/.test(node.props.testID))
+    .map(node => node.props.testID as string))];
+
+  test('never draws one button per page: 5,693 pages render a bounded window around the page on screen', async () => {
+    const onOpen = jest.fn();
+    const tree = await render(<PageJumpSheet current={3000} total={5693} onOpen={onOpen} onClose={jest.fn()} />);
+    expect(pageCells(tree).length).toBeLessThanOrEqual(60);
+    expect(press(tree, 'page-jump-page-3000').props.accessibilityState).toEqual({ selected: true });
+    // Tapping inside the window does not move it.
+    const before = pageCells(tree);
+    act(() => press(tree, 'page-jump-page-3010').props.onPress());
+    expect(pageCells(tree)).toEqual(before);
+    // A typed page outside the window brings its own window; the edges clamp.
+    act(() => tree.root.findByProps({ testID: 'page-jump-input' }).props.onChangeText('5693'));
+    expect(pageCells(tree).length).toBeLessThanOrEqual(60);
+    expect(pageCells(tree).at(-1)).toBe('page-jump-page-5693');
+    act(() => tree.root.findByProps({ testID: 'page-jump-input' }).props.onChangeText('1'));
+    expect(pageCells(tree)[0]).toBe('page-jump-page-1');
+    act(() => press(tree, 'page-jump-open').props.onPress());
+    expect(onOpen).toHaveBeenCalledWith(1);
+  });
+
+  test('a short text still draws every page', async () => {
+    const tree = await render(<PageJumpSheet current={2} total={120} onOpen={jest.fn()} onClose={jest.fn()} />);
+    expect(pageCells(tree)).toHaveLength(120);
+  });
+
+  const sections = {
+    starts: [0, 100, 143, -1, 212], // sarga 4 has no verse
+    label: { hi: 'सर्ग', en: 'Sarga', gu: 'સર્ગ', kn: 'ಸರ್ಗ', mr: 'सर्ग', te: 'సర్గ' },
+    itemLabel: { hi: 'श्लोक', en: 'Shloka', gu: 'શ્લોક', kn: 'ಶ್ಲೋಕ', mr: 'श्लोक', te: 'శ్లోకం' },
+  };
+
+  test('any sarga is three taps away: counter, sarga, open', async () => {
+    const onJump = jest.fn();
+    const tree = await render(<ReaderPageCounter current={120} total={2187} sections={sections} onJump={onJump} />);
+    act(() => press(tree, 'reader-page-counter').props.onPress());
+    // The sarga holding the page on screen is preselected, with its shloka.
+    expect(press(tree, 'page-jump-section-2').props.accessibilityState).toEqual({ selected: true });
+    expect(tree.root.findByProps({ testID: 'page-jump-item-input' }).props.value).toBe('20');
+    expect(pageCells(tree)).toHaveLength(0);
+    expect(tree.root.findAll(node => node.props.testID === 'page-jump-section-4')).toHaveLength(0);
+    act(() => press(tree, 'page-jump-section-5').props.onPress());
+    expect(texts(tree)).toContain('Open Sarga 5 · Shloka 1');
+    act(() => press(tree, 'page-jump-open').props.onPress());
+    expect(onJump).toHaveBeenCalledWith(213);
+  });
+
+  test('a shloka inside the sarga opens that page; one outside it is refused', async () => {
+    const onOpen = jest.fn();
+    const tree = await render(<PageJumpSheet current={1} total={2187} sections={sections} onOpen={onOpen} onClose={jest.fn()} />, 'hi');
+    const item = () => tree.root.findByProps({ testID: 'page-jump-item-input' });
+    act(() => press(tree, 'page-jump-section-3').props.onPress());
+    expect(texts(tree)).toContain('श्लोक · 1–69');
+    act(() => item().props.onChangeText('७०'));
+    expect(press(tree, 'page-jump-open').props.disabled).toBe(true);
+    expect(texts(tree)).toContain('1 से 69 तक श्लोक संख्या डालें।');
+    act(() => press(tree, 'page-jump-open').props.onPress());
+    expect(onOpen).not.toHaveBeenCalled();
+    act(() => item().props.onChangeText('१२'));
+    expect(texts(tree)).toContain('सर्ग 3 · श्लोक 12 खोलें');
+    act(() => press(tree, 'page-jump-open').props.onPress());
+    expect(onOpen).toHaveBeenCalledWith(155);
+    // The page number still works beside it, and keeps the sarga in step.
+    act(() => tree.root.findByProps({ testID: 'page-jump-input' }).props.onChangeText('101'));
+    expect(press(tree, 'page-jump-section-2').props.accessibilityState).toEqual({ selected: true });
+    expect(item().props.value).toBe('1');
+  });
+
+  test('a broken or empty sarga table falls back to the page picker', async () => {
+    expect(resolveSections([5000, -1, Number.NaN, 0.5], 100)).toEqual([]);
+    expect(resolveSections([0, 10, 10, 30], 40)).toEqual([
+      { number: 1, start: 0, count: 10 }, { number: 3, start: 10, count: 20 }, { number: 4, start: 30, count: 10 },
+    ]);
+    const tree = await render(<PageJumpSheet current={7} total={500} sections={{ ...sections, starts: [] }} onOpen={jest.fn()} onClose={jest.fn()} />);
+    expect(tree.root.findAll(node => node.props.testID === 'page-jump-item-input')).toHaveLength(0);
+    expect(press(tree, 'page-jump-page-7').props.accessibilityState).toEqual({ selected: true });
+  });
+
+  test('the real sarga table covers every kāṇḍa without loading the corpus', () => {
+    const { valmikiSargaStartsForKanda, valmikiRamayanChaptersManifest } = jest.requireActual<typeof import('@/data/valmiki-ramayan')>('@/data/valmiki-ramayan');
+    for (const kanda of valmikiRamayanChaptersManifest) {
+      const resolved = resolveSections(valmikiSargaStartsForKanda(kanda.chapter), kanda.verseCount);
+      expect(resolved).toHaveLength(kanda.sargaCount);
+      expect(resolved.reduce((sum, sarga) => sum + sarga.count, 0)).toBe(kanda.verseCount);
+    }
+    expect(valmikiSargaStartsForKanda(99)).toEqual([]);
+    const index = fs.readFileSync(path.resolve(__dirname, '..', '..', 'data', 'valmiki-ramayan', 'index.ts'), 'utf8');
+    const accessor = index.slice(index.indexOf('export function valmikiSargaStartsForKanda'));
+    expect(accessor.slice(0, accessor.indexOf('\n}'))).not.toMatch(/loadValmiki|getValmiki|corpusSource|parts/);
+  });
 });
 
 describe('useReaderJump', () => {

@@ -22,6 +22,7 @@ import { MAX_REMINDER_TIMES, type TimeOfDay } from '@/notifications/pure';
 import { FESTIVE_HOUR, FESTIVE_MINUTE } from '@/notifications/festiveReminderPure';
 import { FESTIVE_REMINDERS } from '@/notifications/festiveReminders';
 import TimeStepper from '@/components/TimeStepper';
+import RemindersOverview from '@/components/RemindersOverview';
 import { orderTitlesByLanguage } from '@/utils/titleByLanguage';
 import type { MoreStackParamList } from '@/navigation/types';
 import { useTourTarget, scrollNodeIntoView } from '@/components/tour/tourTargets';
@@ -310,6 +311,20 @@ export default function ReminderSettingsScreen({ navigation }: Props) {
               {pick(lang, { hi: `जब आप रोज़ श्लोक प्राप्त करना चाहें। अधिकतम ${MAX_REMINDER_TIMES} समय जोड़ सकते हैं।`, en: `When the daily verse arrives. Add up to ${MAX_REMINDER_TIMES}.`, gu: `તમે રોજ શ્લોક મેળવવા માગો ત્યારે. વધુમાં વધુ ${MAX_REMINDER_TIMES} સમય ઉમેરી શકો.`, kn: `ನೀವು ಪ್ರತಿದಿನ ಶ್ಲೋಕ ಪಡೆಯಲು ಬಯಸಿದಾಗ. ಗರಿಷ್ಠ ${MAX_REMINDER_TIMES} ಸಮಯ ಸೇರಿಸಬಹುದು.`, mr: `तुम्हाला रोज श्लोक हवा असेल तेव्हा. जास्तीत जास्त ${MAX_REMINDER_TIMES} वेळा जोडू शकता.`, te: `మీకు రోజూ శ్లోకం కావలసిన సమయం. గరిష్ఠంగా ${MAX_REMINDER_TIMES} సమయాలు జోడించవచ్చు.` })}
             </Text>
 
+            {/* The times only matter while the daily verse is on: when it is off
+                the rows are shown but cannot be changed (design.md §38). */}
+            {!prefs.dailyVerseEnabled && (
+              <Text testID="reminder-times-off-note" style={[styles.cardSub, { color: colors.saffronDeep, fontFamily: typography.meaning.fontFamily }]}>
+                {pick(lang, { hi: 'समय बदलने के लिए दैनिक श्लोक चालू करें।', en: 'Turn on Daily verse to change these times.', gu: 'સમય બદલવા માટે દૈનિક શ્લોક ચાલુ કરો.', kn: 'ಸಮಯ ಬದಲಾಯಿಸಲು ದೈನಿಕ ಶ್ಲೋಕ ಆನ್ ಮಾಡಿ.', mr: 'वेळ बदलण्यासाठी दैनिक श्लोक चालू करा.', te: 'సమయాలు మార్చడానికి దైనిక శ్లోకం ఆన్ చేయండి.' })}
+              </Text>
+            )}
+            <View
+              testID="reminder-times-controls"
+              pointerEvents={prefs.dailyVerseEnabled ? 'auto' : 'none'}
+              accessibilityElementsHidden={!prefs.dailyVerseEnabled}
+              importantForAccessibility={prefs.dailyVerseEnabled ? 'auto' : 'no-hide-descendants'}
+              style={!prefs.dailyVerseEnabled && styles.timesDisabled}
+            >
             <View style={styles.timesList}>
               {prefs.times.map((t, index) => (
                 <View key={`${t.hour}-${t.minute}-${index}`} style={styles.timeRow}>
@@ -398,6 +413,7 @@ export default function ReminderSettingsScreen({ navigation }: Props) {
                 {pick(lang, { hi: `अधिकतम ${MAX_REMINDER_TIMES} समय जोड़े जा सकते हैं।`, en: `Up to ${MAX_REMINDER_TIMES} reminders.`, gu: `વધુમાં વધુ ${MAX_REMINDER_TIMES} સમય ઉમેરી શકાય.`, kn: `ಗರಿಷ್ಠ ${MAX_REMINDER_TIMES} ಸಮಯ ಸೇರಿಸಬಹುದು.`, mr: `जास्तीत जास्त ${MAX_REMINDER_TIMES} वेळा जोडता येतात.`, te: `గరిష్ఠంగా ${MAX_REMINDER_TIMES} సమయాలు జోడించవచ్చు.` })}
               </Text>
             )}
+            </View>
           </View>
 
           {/* Festive reminders — default on, no setup, one push per famous
@@ -451,6 +467,9 @@ export default function ReminderSettingsScreen({ navigation }: Props) {
 
             {permissionStatus === 'denied' && permissionBanner(onFixFestivePermission)}
           </View>
+
+          {/* Read-only overview of every other reminder family (design.md §38.1). */}
+          <RemindersOverview navigation={navigation} />
         </ScrollView>
       </SafeAreaView>
     </View>
@@ -530,6 +549,7 @@ const styles = StyleSheet.create({
     includeFontPadding: false,
     marginTop: 2,
   },
+  timesDisabled: { opacity: 0.45 },
   timesList: {
     marginTop: 4,
     gap: 12,
