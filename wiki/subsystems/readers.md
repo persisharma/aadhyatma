@@ -397,7 +397,7 @@ bookmarks and search resolve the same one-based chapter and zero-based story
 index. Keep existing positions stable when extending the manuscript.
 
 Narration, the 22 original recitations, and the 93 passage references are readable
-offline. A linked verse opens from the citation directly under the quotation.
+offline. A linked verse opens from the citation directly under the quotation. Katha Vachan, Bhagavat Saptah and Gita Saar story citations use the same CitationVisit scope as Daily Bhakti. The visited scripture keeps its chapter checkpoints, Resume timestamp and read coverage through reader replacements and Back.
 Other related readings are named by passage. Back returns to the story.
 Editorial references stay private. The manuscript
 and its read-aloud voice use Hindi in every interface language. A silent start

@@ -1,5 +1,7 @@
 import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { CitationVisit, useIsCitationVisit } from '@/contexts/ReadingProgressContext';
+import StackLoadBoundary from './StackLoadBoundary';
 import HomeScreen from '@/screens/HomeScreen';
 import { lazyScreen } from './lazyScreen';
 import type { HomeStackParamList } from './types';
@@ -119,7 +121,14 @@ const RoutineAddItemsScreen = lazyScreen('RoutineAddItems', 5, () => import('@/s
 
 const Stack = createNativeStackNavigator<HomeStackParamList>();
 
+export function CitationReaderStack() {
+  // The nested navigator starts directly at the canonical reader. Its first
+  // Back bubbles to this stack, where the original scroll view is still mounted.
+  return <CitationVisit><StackLoadBoundary><HomeStackNavigator /></StackLoadBoundary></CitationVisit>;
+}
+
 export default function HomeStackNavigator() {
+  const citation = useIsCitationVisit();
   return (
     <Stack.Navigator
       initialRouteName="Home"
@@ -129,6 +138,7 @@ export default function HomeStackNavigator() {
       }}
     >
       <Stack.Screen name="Home" component={HomeScreen} />
+      {!citation && <Stack.Screen name="StoryCitation" component={CitationReaderStack} />}
       <Stack.Screen name="SanatanParichay" component={SanatanParichayScreen} />
       <Stack.Screen name="SanatanReader" component={SanatanReaderScreen} />
       <Stack.Screen name="GrahaReference" component={GrahaReferenceScreen} />
