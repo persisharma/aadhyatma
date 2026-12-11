@@ -3,14 +3,14 @@ import { deityIconKey } from '@/data/deities';
 import CategoryIcon from './CategoryIcon';
 import StoryIcon from './StoryIcon';
 import React from 'react';
-import { ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
 import { useTilePress } from '@/contexts/TilePressContext';
-import { contentByLang } from '@/utils/localize';
-import { pillTextStyle } from '@/utils/langType';
+import { contentByLang, pick } from '@/utils/localize';
+import { pillTextStyle, titleLeading } from '@/utils/langType';
 import { useTodayKey } from '@/utils/useTodayKey';
 import {
   getTodayRecommendationDetails,
@@ -21,10 +21,14 @@ import { navigateToEntryStart } from '@/navigation/entryRoutes';
 import { useTodayAbujh } from '@/panchang/useMuhuratFinder';
 import { usePanchangCalendarSystem, useObservancesForDate } from '@/panchang/usePanchang';
 import { getDaanOccasionForRule } from '@/data/daan';
-import { library } from '@/data/texts';
 import type { HomeStackParamList } from '@/navigation/types';
 
 type Nav = NativeStackNavigationProp<HomeStackParamList>;
+
+/** Height of the header row: the "All" link is a full-size touch target. */
+const HEADER_TARGET = 44;
+/** The 12pt the section keeps above its label. */
+const LABEL_TOP_GAP = 12;
 
 export default function TodayRecommendationsRow({ horizontalGutter }: { horizontalGutter?: number } = {}) {
   const { colors, typography, spacing } = useTheme();
@@ -38,30 +42,25 @@ export default function TodayRecommendationsRow({ horizontalGutter }: { horizont
   const today = React.useMemo(() => new Date(todayKey), [todayKey]);
   const [calendarSystem] = usePanchangCalendarSystem();
   const observances = useObservancesForDate(today, calendarSystem);
-  const recommendations = React.useMemo(() => {
-    const base = getTodayRecommendationDetails(today, observances);
-    // गीता सार is pinned to the lead of the FOR TODAY row every day (design.md
-    // §50) — a standing door into the themed Gita readings. Dedupe any copy the
-    // vaar tier already produced (गीता सार is a Krishna text, so it surfaces on
-    // its own on Krishna's weekday) before pinning it to front.
-    const gitaSaar = library.find((entry) => entry.id === 'gita-saar');
-    if (!gitaSaar || gitaSaar.status !== 'active' || gitaSaar.hidden) return base;
-    return [{ entry: gitaSaar }, ...base.filter((r) => r.entry.id !== 'gita-saar')];
-  }, [today, observances]);
+  // The row is the day's own picks: the vaar deity's texts and, on a festival
+  // day, the festival's reading. गीता सार was pinned to the lead until 11 Dec
+  // 2026; it now has a permanent tile in the readings grid just below
+  // (FeaturedReadings), so the pin would show it twice on one screen.
+  const recommendations = React.useMemo(
+    () => getTodayRecommendationDetails(today, observances),
+    [today, observances]
+  );
   // अबूझ मुहूर्त (PRD-16 §4.2) — resolved off the render path, null on an
   // ordinary day. It rides the ROW rather than `getTodayRecommendationDetails`
   // because that function returns LibraryEntry recommendations and is asserted
   // on by festiveReminders.test.ts; keeping it entry-only leaves the notification
   // ⇄ FOR TODAY contract exactly as it is.
   const abujh = useTodayAbujh(today);
-  // अबूझ follows गीता सार, which holds slot 0, so it slots in second. It only
-  // leads when nothing is pinned there — e.g. the गीता सार entry is unavailable
-  // and no festival card leads on an abujh day (Guru/Ravi Pushya).
+  // अबूझ leads the row on an ordinary day and follows the festival card when
+  // one holds slot 0 (Guru/Ravi Pushya are not festival days, so it leads there).
   const abujhIndex = React.useMemo(() => {
     if (!abujh) return -1;
-    const lead = recommendations[0];
-    const pinned = Boolean(lead?.festivalHi) || lead?.entry.id === 'gita-saar';
-    return pinned ? 1 : 0;
+    return recommendations[0]?.festivalHi ? 1 : 0;
   }, [abujh, recommendations]);
 
   // दान-पुण्य (PRD-26) FOR-TODAY card — on a day whose observance carries a daan
@@ -75,26 +74,48 @@ export default function TodayRecommendationsRow({ horizontalGutter }: { horizont
 
   if (recommendations.length === 0) return null;
 
+  const openLibrary = () => navigation.navigate('ReadingLibrary');
+  const allLabel = pick(lang, { hi: 'सभी', en: 'All', gu: 'બધું', kn: 'ಎಲ್ಲಾ', mr: 'सर्व', te: 'అన్నీ' });
+  // sectionLabel is a Latin token (Inter + 2.4 tracking + uppercase). On
+  // hi/gu/kn that face has no glyphs (silent system fallback) and the
+  // tracking splits the shirorekha, so route through pillTextStyle to
+  // swap to the script serif and drop tracking/case. (design.md §3)
+  const labelType = pillTextStyle(lang, typography.sectionLabel);
+  const labelSize = typography.sectionLabel.fontSize;
+  const labelLeading = titleLeading(labelSize);
+  const linkLeading = titleLeading(labelSize + 1);
+  // The header row is 44pt tall so "All" is a full touch target, yet the section
+  // is no taller than its label alone: the row takes over the gap above the
+  // label and the card band slides up under the row's lower half. The row sits
+  // above that band (zIndex) and passes every touch except "All" through to it.
+  const rowHeight = Math.max(HEADER_TARGET, linkLeading * fontScale);
+  const labelInset = Math.max(0, (rowHeight - labelLeading * fontScale) / 2);
+
   return (
-    <View style={styles.wrap}>
-      <Text
-        style={[
-          styles.sectionLabel,
-          { color: colors.inkMuted },
-          // sectionLabel is a Latin token (Inter + 2.4 tracking + uppercase). On
-          // hi/gu/kn that face has no glyphs (silent system fallback) and the
-          // tracking splits the shirorekha, so route through pillTextStyle to
-          // swap to the script serif and drop tracking/case. (design.md §3)
-          pillTextStyle(lang, typography.sectionLabel),
-        ]}
-      >
-        {contentByLang(lang, 'आज के लिए', 'FOR TODAY', 'आजसाठी')}
-      </Text>
+    <View style={[styles.wrap, { marginTop: Math.max(0, LABEL_TOP_GAP - labelInset) }]}>
+      <View style={[styles.headRow, { minHeight: HEADER_TARGET }]} pointerEvents="box-none">
+        <Text style={[styles.sectionLabel, { color: colors.inkMuted, lineHeight: labelLeading }, labelType]}>
+          {contentByLang(lang, 'आज के लिए', 'FOR TODAY', 'आजसाठी')}
+        </Text>
+        <Pressable
+          testID="home-today-all"
+          accessibilityRole="button"
+          accessibilityLabel={`${allLabel} · ${pick(lang, { hi: 'पुस्तकालय', en: 'Library', gu: 'પુસ્તકાલય', kn: 'ಗ್ರಂಥಾಲಯ', mr: 'ग्रंथालय', te: 'గ్రంథాలయం' })}`}
+          onPress={() => activateTile(openLibrary)}
+          onPressIn={() => beginTilePress(openLibrary)}
+          onPressOut={finishTilePress}
+          style={({ pressed }) => [styles.allLink, { minHeight: HEADER_TARGET }, pressed && styles.allLinkPressed]}
+        >
+          <Text style={[labelType, { color: colors.saffronDeep, fontSize: labelSize + 1, lineHeight: linkLeading }]}>
+            {allLabel} ›
+          </Text>
+        </Pressable>
+      </View>
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
         decelerationRate="fast"
-        style={{ marginHorizontal: -gutter }}
+        style={{ marginHorizontal: -gutter, marginTop: -labelInset }}
         contentContainerStyle={{
           paddingHorizontal: gutter,
           gap: spacing.sm,
@@ -228,13 +249,26 @@ function spotlightForEntry(
 
 const styles = StyleSheet.create({
   wrap: {
-    marginTop: 12,
-    // The scroll band below now carries its own top padding (the touch-band fix),
-    // so the label sits right above it without an extra gap on top of that.
+    // marginTop is set inline: the header row owns most of the gap above the label.
     gap: 0,
+  },
+  headRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    zIndex: 1,
   },
   sectionLabel: {
     // textTransform/letterSpacing/fontFamily are owned by pillTextStyle (script-aware).
+    flexShrink: 1,
     paddingHorizontal: 4,
   },
+  allLink: {
+    minWidth: 44,
+    paddingLeft: 16,
+    paddingRight: 4,
+    alignItems: 'flex-end',
+    justifyContent: 'center',
+  },
+  allLinkPressed: { opacity: 0.6 },
 });
