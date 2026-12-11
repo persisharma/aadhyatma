@@ -14,7 +14,7 @@ function fixture(t) {
   const names = [];
   for (const language of ['Hindi', 'English', 'Gujarati', 'Kannada']) {
     for (const size of ['Standard', 'Large']) {
-      for (const surface of ['home-frame-', 'hub-', '', 'diagram-', 'legend-']) {
+      for (const surface of ['home-frame-', 'hub-', '', 'diagram-', 'legend-', 'customs-', 'customs-story-']) {
         const name = `sanatan-${surface}${language}-${size}-android-standard.png`;
         fs.writeFileSync(path.join(captures, name), `capture:${name}`);
         names.push(name);
@@ -28,7 +28,7 @@ test('collects every language/size/surface from pinned Maestro artifact paths, e
   const f = fixture(t);
   fs.writeFileSync(path.join(f.captures, 'sanatan-hub-Hindi-Standard-android-enlarged.png'), 'other setting');
   const collected = collectSanatanMatrixScreenshots(path.join(f.root, 'tests'), f.output, 'android-standard');
-  assert.equal(collected.length, 40);
+  assert.equal(collected.length, 56);
   assert.deepEqual(fs.readdirSync(f.output).sort(), f.names.sort());
   for (const name of f.names) assert.equal(fs.readFileSync(path.join(f.output, name), 'utf8'), `capture:${name}`);
 });

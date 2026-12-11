@@ -119,6 +119,10 @@ const VidhiConductScreen = lazyScreen('VidhiConduct', 4, () => import('@/screens
 // depth 5 — reached from a depth-4 screen
 const RoutineAddItemsScreen = lazyScreen('RoutineAddItems', 5, () => import('@/screens/RoutineAddItemsScreen'));
 
+// Sanatan customs (प्रथा और मान्यता): hub from the Sanatan hub, reader one step further.
+const PrathaScreen = lazyScreen('Pratha', 3, () => import('@/screens/PrathaScreen'));
+const PrathaReaderScreen = lazyScreen('PrathaReader', 4, () => import('@/screens/PrathaReaderScreen'));
+
 const Stack = createNativeStackNavigator<HomeStackParamList>();
 
 export function CitationReaderStack() {
@@ -141,6 +145,8 @@ export default function HomeStackNavigator() {
       {!citation && <Stack.Screen name="StoryCitation" component={CitationReaderStack} />}
       <Stack.Screen name="SanatanParichay" component={SanatanParichayScreen} />
       <Stack.Screen name="SanatanReader" component={SanatanReaderScreen} />
+      <Stack.Screen name="Pratha" component={PrathaScreen} />
+      <Stack.Screen name="PrathaReader" component={PrathaReaderScreen} options={{ gestureEnabled: false, animation: 'fade' }} />
       <Stack.Screen name="GrahaReference" component={GrahaReferenceScreen} />
       <Stack.Screen name="Suvichar" component={SuvicharScreen} />
       <Stack.Screen

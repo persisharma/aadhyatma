@@ -17,6 +17,8 @@ import { garudPuranImages } from '@assets/garud-puran';
 import type { DaanKathaEntry, DaanPrincipleEntry } from '@/data/daan/types';
 import type { KathaContentEntry } from '@/panchang/types';
 import type { TempleEntry } from '@/data/theerth/temples';
+import type { PrathaEntry } from '@/data/pratha/types';
+import { prathaPages } from '@/data/pratha/presentation';
 import { getTheerthBackground, getDaanBackground } from '@/data/backgrounds';
 import { getKathaBackground } from '@/data/kathaBackgrounds';
 import type {
@@ -28,6 +30,24 @@ import type {
 
 const para = (hi: string, en: string): ShareableProseBlock => ({ kind: 'para', hi, en });
 const heading = (hi: string, en: string): ShareableProseBlock => ({ kind: 'heading', hi, en });
+
+/** Authored customs teaching uses the shared prose export; research stays internal. */
+export function prathaShareable(entry: PrathaEntry, pageIndex: number): ShareableProse {
+  const pages = prathaPages(entry);
+  const page = pages[Math.max(0, Math.min(pages.length - 1, pageIndex))];
+  return {
+    kind: 'prose', sourceId: `pratha-${entry.id}`, background: null,
+    // No tag name: hashtags name the feature. A whole question makes a tag nobody searches.
+    sectionNameHi: 'ऐसा क्यों?', sectionNameEn: 'Why do we do this?',
+    sheetTitle: { hi: 'यह परिचय साझा करें', en: 'Share this explanation', gu: 'આ પરિચય શેર કરો', kn: 'ಈ ಪರಿಚಯವನ್ನು ಹಂಚಿಕೊಳ್ಳಿ', mr: 'हा परिचय शेअर करा', te: 'ఈ పరిచయం షేర్ చేయండి' },
+    scopes: [{
+      id: page.id, labelHi: 'यह पृष्ठ', labelEn: 'This page',
+      headerHi: entry.questionHi, headerEn: entry.questionEn,
+      titleHi: page.titleHi, titleEn: page.titleEn,
+      blocks: pairParagraphs(page.bodyHi, page.bodyEn),
+    }],
+  };
+}
 
 /** Split a single prose field on blank lines/newlines into paragraphs, pairing hi with en. */
 function paragraphs(hi: string, en: string): ShareableProseBlock[] {

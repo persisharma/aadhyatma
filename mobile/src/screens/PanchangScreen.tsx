@@ -1,3 +1,4 @@
+import { PrathaMonthCard } from '@/components/PrathaCards';
 import { useObservanceScope } from '@/panchang/useObservanceScope';
 import OccasionSection from '@/components/OccasionSection';
 import { isPreDawn } from '@/panchang/preDawn';
@@ -690,6 +691,11 @@ export default function PanchangScreen({ route }: Props) {
               {panchangTab !== 'jyotish' && renderSystemHeader(null)}
             </>
           )}
+
+          {/* ऐसा क्यों? — this lunar month's verified customs questions (RULEBOOK §35). */}
+          {panchangTab === 'calendar' && p && <PrathaMonthCard month={p.lunarMonth}
+            onOpen={(prathaId) => rootNav.navigate('PrathaReader', { prathaId })}
+            onHub={() => rootNav.navigate('Pratha', { masa: p.lunarMonth.index, isAdhik: p.lunarMonth.isAdhik })} />}
 
           {panchangTab === 'calendar' ? (
             <>

@@ -18,6 +18,11 @@ on:
       - 'mobile/src/components/FramedPainting.tsx'
       - 'mobile/src/screens/Sanatan*.tsx'
       - 'mobile/src/data/sanatan-parichay/**'
+      - 'mobile/src/screens/Pratha*.tsx'
+      - 'mobile/src/components/PrathaCards.tsx'
+      - 'mobile/src/components/KathaSectionPage.tsx'
+      - 'mobile/src/data/pratha/**'
+      - 'mobile/.maestro/pratha-smoke.yaml'
 permissions:
   contents: read
   actions: read

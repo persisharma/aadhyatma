@@ -2,7 +2,7 @@
 title: Sanatan Parichay
 type: subsystem
 sources: [mobile/src/data/sanatan-parichay/index.ts, mobile/src/data/sanatan-parichay/store.ts, mobile/src/data/sanatan-parichay/knowledge.ts, mobile/src/data/sanatan-parichay/content.json, mobile/src/screens/SanatanParichayScreen.tsx, mobile/src/screens/SanatanReaderScreen.tsx, mobile/src/components/sanatan/LessonPanels.tsx, mobile/src/components/PagerNavBar.tsx, mobile/src/components/ImageZoomViewer.tsx, mobile/src/components/ReaderPageCounter.tsx]
-last_verified_date: 2026-11-19
+last_verified_date: 2026-12-07
 confidence: high
 status: current
 ---
@@ -141,3 +141,18 @@ Gotchas: the question lives in the page-1 "सरल उत्तर" card, not 
 fixed `sanatan-next`, and `sanatan-page-counter`. The viewer's zoom readout is
 labelled "Zoom 1×" for accessibility, so flows assert that string, not "1×".
 
+
+## Customs door and shared hub primitives — 7 December 2026
+
+The hub hosts the customs collection ([[subsystems/pratha]], RULEBOOK §35). One
+`LinkRow` (`sanatan-pratha`) sits under its own section header between the resume row
+and the lesson groups, under All and Symbols & worship only; a query replaces it with
+matching verified customs after the lesson results. Saved-only never shows customs.
+The Tulasi lesson's related list gained a `pratha` target (K6), hidden while customs
+are closed.
+
+The hub's filter chip and search field moved into `components/sanatan/Primitives` as
+`FilterChip` and `ListingSearchField` so the customs hub reuses them; the hub's own
+test IDs (`sanatan-filter-*`, `sanatan-search`) are unchanged. `RelatedLesson` now has
+seven target kinds; a new kind needs a case in `navigation/sanatanRelated.ts` and in
+the resolvable-links test (`data/__tests__/sanatanVisualLearning.jest.test.ts`).

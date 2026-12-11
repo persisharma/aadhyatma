@@ -1537,7 +1537,7 @@ The single horizontal **area/saved filter** (`AreaFilterChips`) retains All, Pan
 
 **Opening a catalog result.** An Upcoming card and a dated row under From your calendars open the occurrence printed on the row. An undated search result opens the next occurrence for the active city and calendar system. Back returns to the catalog with the search query intact.
 
-**Observance Detail** (`ObservanceDetailScreen`) — hero (category pill + deity + a **क्षेत्र pill** for a tagged rule (1 pt `divider` outline, 11 pt `saffron-deep` area names; the tag row wraps and centres at phone width), name at 24 pt centred, other-language caption, and a `saffron-tint` "अगला · Next · date · in N days" pill), then an action row: **Add reminder / Saved to My Vrat** (bell with outline `saffron` pill; fills `saffron` with `parchment` text when saved — uses the same first-use/reuse flow as the cards, §38) and **॥ Read Katha** (filled `saffron`). Following shows a transient (3.5 s) `gold-tint` "Added to My Vrat — View →" bar. For rules inside a **festival arc** (PRD-28 — `ganesh-chaturthi`/`anant-chaturdashi`, `navratri-start`/`dussehra`, the four Diwali days) the **पर्व-अर्क strip** (§65.2) sits directly under the ask row; every other rule renders nothing there. Below: **महत्व · About** prose, a katha card, and — **last on the page** — the single **"How to observe" home** (PRD-09 Phase 4 §65 composed with PRD-19 Phase 2B), in four states keyed off a verified upvas entry (`upvasId` → `getUpvasInfo`, verified-only) and a resolving `vidhiId`: **(1) upvas only** → `उपवास विधि · How to observe` heading + the §65 fast-facts panel; **(2) vidhi only** → exactly the shipped `पूजा विधि · How to observe` block, unchanged — the same card shell as the katha card (`parchment-soft`, `divider`, `radii.lg`, `elevation.card`) with a saffron ॥ glyph, the vidhi's bilingual title, a `N चरण · लगभग M मिनट` meta line, and › — tap → `VidhiDetail` (§62) carrying the next occurrence's `dateMs` so the samagri checklist keys to the right festival date; **(3) both** → the `उपवास विधि` heading, fast facts first, and the vidhi card beneath them inside the same panel, its meta line prefixed `पूजा विधि · ` so the card keeps its own identity; **(4) neither** → no section at all. There is never a "coming soon" placeholder here — the parent PRD-09 §6.2 placeholder slot is retired. The top bar's right slot is the §39 share circle (`Share this day`): a one-scope prose card with the name, the next date as its header, and only the verified content this screen itself shows — deity, the fast's rule, bhog offerings, the katha's opening paragraph (§39.4).
+**Observance Detail** (`ObservanceDetailScreen`) — hero (category pill + deity + a **क्षेत्र pill** for a tagged rule (1 pt `divider` outline, 11 pt `saffron-deep` area names; the tag row wraps and centres at phone width), name at 24 pt centred, other-language caption, and a `saffron-tint` "अगला · Next · date · in N days" pill), then an action row: **Add reminder / Saved to My Vrat** (bell with outline `saffron` pill; fills `saffron` with `parchment` text when saved — uses the same first-use/reuse flow as the cards, §38) and **॥ Read Katha** (filled `saffron`). Following shows a transient (3.5 s) `gold-tint` "Added to My Vrat — View →" bar. For rules inside a **festival arc** (PRD-28 — `ganesh-chaturthi`/`anant-chaturdashi`, `navratri-start`/`dussehra`, the four Diwali days) the **पर्व-अर्क strip** (§65.2) sits directly under the ask row; every other rule renders nothing there. Below: **महत्व · About** prose, a katha card, the **यह क्यों?** customs card when a verified question is anchored to the rule (§87 "Customs & traditions"), and — **last on the page** — the single **"How to observe" home** (PRD-09 Phase 4 §65 composed with PRD-19 Phase 2B), in four states keyed off a verified upvas entry (`upvasId` → `getUpvasInfo`, verified-only) and a resolving `vidhiId`: **(1) upvas only** → `उपवास विधि · How to observe` heading + the §65 fast-facts panel; **(2) vidhi only** → exactly the shipped `पूजा विधि · How to observe` block, unchanged — the same card shell as the katha card (`parchment-soft`, `divider`, `radii.lg`, `elevation.card`) with a saffron ॥ glyph, the vidhi's bilingual title, a `N चरण · लगभग M मिनट` meta line, and › — tap → `VidhiDetail` (§62) carrying the next occurrence's `dateMs` so the samagri checklist keys to the right festival date; **(3) both** → the `उपवास विधि` heading, fast facts first, and the vidhi card beneath them inside the same panel, its meta line prefixed `पूजा विधि · ` so the card keeps its own identity; **(4) neither** → no section at all. There is never a "coming soon" placeholder here — the parent PRD-09 §6.2 placeholder slot is retired. The top bar's right slot is the §39 share circle (`Share this day`): a one-scope prose card with the name, the next date as its header, and only the verified content this screen itself shows — deity, the fast's rule, bhog offerings, the katha's opening paragraph (§39.4).
 
 **My Vrat** (`MyVratScreen`) — the personal ledger: shared cream metric band (`Saved vrats · Reminders on · This month`, Inter22 `saffronDeep` values), a Vrat reminder timings row, and the **My priority** list in saved order using the same illustrated calendar rows. Each row has the save/reminder bell and a separate gear for timing. A followed-muhurat section appears when applicable. Empty state uses the existing muted Karwa ritual painting, explains the bell and offers Browse Vrat & Parv. An inline OS settings notice explains undeliverable enabled reminders without changing Daily Bhakti settings.
 
@@ -4832,6 +4832,65 @@ reads "ईशान (शिव) / Ishana (Shiva)". Full alternate avatar lists s
 Onward readings remain on the final page, on the same stack to preserve Back and
 position. Native fidelity, exports and device performance remain required pending
 acceptance; see `docs/content-parity/sanatan-parichay/visual-learning/README.md`.
+
+### Customs & traditions (प्रथा और मान्यता · ऐसा क्यों?) — 7 December 2026
+
+**Purpose.** The "why do we do this?" behind a custom: what is done, the story or
+stories told about it, and what it means. A collection inside Sanatan Parichay
+(RULEBOOK §35), rebuilt on the 19 November shared components from PR #564.
+
+**Hub door.** One row in the Sanatan hub, directly under the resume row and above the
+lesson groups: `ListingSectionHeader` **प्रथा और मान्यता / Customs & traditions**, then a
+`LinkRow` — title **ऐसा क्यों करते हैं? / Why do we do this?**, one description line, the
+saffron chevron, 56pt minimum. It shows under All and Symbols & worship, never in the
+saved-only view. With a query the door gives way to a **प्रथा और मान्यता · ऐसा क्यों?**
+group of matching verified questions (`LinkRow`: question, complete practice) placed
+after the lesson results; each opens its reader. No new painting, Home spotlight or
+More row.
+
+**Customs hub (`PrathaScreen`).** The Sanatan hub's frame: `ReaderHeader` (index
+variant) titled **ऐसा क्यों?**, the `LanguageToggle`, one `ListingScope` line
+(`N प्रश्न · परम्परा के पीछे की कथा और भाव`), `ListingSearchField`, then `FilterChip`
+rows in an edge-to-edge horizontal scroller — **सभी प्रश्न** (the year-round default),
+**इस मास** only when the current lunar month has three verified questions, and a
+category chip per populated axis once more than one is populated. Choosing **इस मास**
+adds a second chip row of qualifying months. Rows are `LinkRow`s with the complete
+question and practice text: no ellipsis, thumbnail or research badge. The header
+scrolls with the list. Empty states are one `Copy` line.
+
+**Reader (`PrathaReaderScreen`).** The vrat katha shell (§33): header **ऐसा क्यों?**
+with the shared `ReaderPageCounter` (page names in the picker, §94) and `ShareButton`
+(§39 sheet titled **यह परिचय साझा करें / Share this explanation**; hashtags name the
+feature, never the whole question);
+`ReadingProgressBar`; `ReaderControlRow` (स्वतः left, language centre, सुनें right);
+a horizontal pager of `KathaSectionPage`s with the pill **परिचय · n/N**; the dots rail
+beneath. Pages: practice (titled with the question) → each complete story → भाव →
+optional बोध → **आगे पढ़ें**. `KathaSectionPage` gains an optional `footer` that scrolls
+inside the reading card; other callers are unchanged. On the last page the footer
+lists real in-app hand-offs (Gita/Ramayana verse, full vrat katha, puja guide, temple,
+related question, more questions) as 48pt hairline rows in the reading size,
+`saffron-deep`, with a chevron. A lok story opens with its **लोक-परम्परा · region**
+line. Research locators and tier pills never appear (§89). The counter follows settled
+pages.
+
+**Contextual cards (`PrathaCards`).** One `ListingCardFrame` (catalog tone, 16pt
+padding): a listing-title heading, then up to three question rows (48pt, hairline
+dividers, chevron). Row text uses `listingTitle` / `listingTitleLatin` in the
+meaning face and `saffronDeep` — the listing scale, not the reading-size scale, so
+the card keeps its height at Large like the hub rows. On Observance Detail — **यह क्यों? / Why this custom?** — it sits
+between the story card and How to observe (§33). On the Panchang calendar tab —
+**इस मास की प्रथाएँ · <month>** — it sits beneath the sky, with a last row
+**इस मास के सभी प्रश्न** that opens the customs hub on that month. Both are absent when
+no verified question applies.
+
+**Onward link.** The Tulasi lesson's last page lists **तुलसी विवाह के पीछे की कथा** in
+its "आगे जानें" rows; it opens K6 on the same stack.
+
+**Files.** `mobile/src/screens/{PrathaScreen,PrathaReaderScreen,SanatanParichayScreen}.tsx` ·
+`components/{PrathaCards,KathaSectionPage}.tsx` · `components/sanatan/{Primitives,LessonPanels}.tsx` ·
+`data/pratha/*` · `data/sanatan-parichay/experience.ts` · `navigation/{types,sanatanRelated,HomeStackNavigator,PanchangStackNavigator}` ·
+`utils/shareContent.ts` (`prathaShareable`). Native acceptance: `.maestro/pratha-smoke.yaml`
+and the Sanatan language-size matrix.
 
 ## 88. भक्तिमय दोहे — selected Kabir and Rahim readings
 

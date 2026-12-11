@@ -74,7 +74,13 @@ export type BhajanStackParamList = {
   BhajanReader: { bhajanId: string; initialIndex?: number };
 };
 
-export type HomeStackParamList = VidhiStackParamList & DaanStackParamList & BhajanStackParamList & {
+/** Sanatan customs and the contextual Vrat/Panchang journey keep Back local. */
+export type PrathaStackParamList = {
+  Pratha: { masa?: number; isAdhik?: boolean } | undefined;
+  PrathaReader: { prathaId: string };
+};
+
+export type HomeStackParamList = VidhiStackParamList & DaanStackParamList & BhajanStackParamList & PrathaStackParamList & {
   SanatanParichay: undefined;
   SanatanReader: { topicId: string; initialPage?: number };
   GrahaReference: {focusGraha?:Graha}|undefined;
@@ -239,7 +245,7 @@ export type JyotishPracticeRoutes = Pick<
   'JapamCounter' | 'ChalisaReader' | 'AshtakamReader' | 'KavachamReader' | 'VishnuSahasranamaChapters' | 'VishnuSahasranamaReader' | 'DaanPunya'
 >;
 
-export type PanchangStackParamList = VidhiStackParamList & DaanStackParamList & GharVastuStackParamList & JyotishPracticeRoutes & {
+export type PanchangStackParamList = VidhiStackParamList & DaanStackParamList & GharVastuStackParamList & JyotishPracticeRoutes & PrathaStackParamList & {
   PanchangHome:
     | {
         initialTab?: PanchangHomeMode;
