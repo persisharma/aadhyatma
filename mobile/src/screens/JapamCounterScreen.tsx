@@ -61,6 +61,7 @@ import { useReducedMotion } from '@/utils/useReducedMotion';
 import type { RootStackParamList } from '@/navigation/types';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'JapamCounter'>;
+const NEW_ALARM = { kind: 'new' } as const;
 const japaWordWeight = (word: string) => recitationUnits([word]);
 
 export default function JapamCounterScreen({ navigation, route }: Props) {
@@ -73,7 +74,7 @@ export default function JapamCounterScreen({ navigation, route }: Props) {
   } = useJapamCounter();
   // Counting and vows wait until the saved counts and vows were read (§35.3).
   const counterBlocked = counterLoading || counterStorage !== 'ready';
-  const { addAlarm, updateAlarm, removeAlarm } = useJapamAlarms();
+  const { canAdd, addAlarm, updateAlarm, removeAlarm } = useJapamAlarms();
   const { share, busy: shareBusy } = useShare();
   const requestRatingAsk = useRatingAsk();
   const { factor } = useFontScale();
@@ -1014,13 +1015,11 @@ export default function JapamCounterScreen({ navigation, route }: Props) {
       />
 
       <AlarmEditorSheet
-        state={alarmEditorOpen ? { kind: 'new' } : null}
+        state={alarmEditorOpen ? NEW_ALARM : null}
         presetMantraId={mantra.id}
         onClose={() => setAlarmEditorOpen(false)}
-        onCreate={async (draft) => {
-          await addAlarm(draft);
-          setAlarmEditorOpen(false);
-        }}
+        onCreate={addAlarm}
+        canAdd={canAdd}
         onSave={async (id, patch) => {
           await updateAlarm(id, patch);
           setAlarmEditorOpen(false);
