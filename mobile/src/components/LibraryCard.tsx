@@ -34,8 +34,10 @@ export default function LibraryCard({ entry, onPress, style, testID, showDetails
   const isActive = entry.status === 'active';
   const showNew = isActive && isNew(entry.id);
   const isGranth = entry.category === 'granth';
-  const sub = lang === 'en' ? entry.subEn : entry.sub;
-  const meta = isGranth ? contentByLang(lang, entry.sub, entry.subEn) : sub;
+  const isSahasranama = entry.id === 'lalita-sahasranama' || entry.id === 'vishnu-sahasranama';
+  const meta = isGranth || isSahasranama
+    ? contentByLang(lang, entry.sub, entry.subEn)
+    : lang === 'en' ? entry.subEn : entry.sub;
 
   // Read coverage (design.md §84): only on active cards.
   const reset = useProgressReset();

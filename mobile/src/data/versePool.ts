@@ -96,6 +96,7 @@ const GITA_ID = 'bhagavad-gita';
  * thousand-name recitation chapter (a chapter-level hold-out, below).
  */
 export const DAILY_POOL_EXCLUDED_SOURCES: ReadonlySet<string> = new Set<string>([
+  'lalita-sahasranama', // Continuous thousand-name recitation, as in the Vishnu core.
   'ganesha-kavacham',
   'shiva-kavacham',
   'durga-devi-kavacham',

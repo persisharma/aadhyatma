@@ -126,6 +126,7 @@ const SOURCES: readonly SlokaSource[] = [
       return { titleHi: m.ganeshStotramTitleHi, titleEn: m.ganeshStotramTitleEn, chapters: m.ganeshStotramChaptersManifest, chapter: m.getGaneshStotramChapter };
     },
   },
+  { sourceId: 'lalita-sahasranama', deities: ['parvati'], unit: 'whole', corpus: stuti('lalita-sahasranama') },
   {
     sourceId: 'vishnu-sahasranama',
     deities: ['vishnu'],
