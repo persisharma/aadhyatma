@@ -553,19 +553,33 @@ export function NotificationPreferencesProvider({
         permissionStatus === 'granted' ? 'granted' : await requestPermission();
       const times = setupTimes && normaliseTimes(setupTimes);
       if (times && status === 'granted') {
+        // The first-run sheet can finish only after both the queue and the
+        // preference that reconciles it on the next launch have accepted.
         try {
           await scheduleDailyVerseRollingWindow({ enabled: true, times }, new Date(), lang, dayAngas, true);
+          const next = { ...prefsRef.current, times, dailyVerseEnabled: true, festiveRemindersEnabled: true };
+          await AsyncStorage.setItem(PREFS_KEY, JSON.stringify(next));
+          prefsRef.current = next;
+          setPrefs(next);
         } catch (error) {
-          await cancelAllDailyVerseNotifications();
+          // A replay may already have working alerts at a different time.
+          const previous = prefsRef.current;
+          if (previous.dailyVerseEnabled) {
+            await scheduleDailyVerseRollingWindow(
+              { enabled: true, times: previous.times }, new Date(), lang, dayAngas, true,
+            ).catch(() => setVerseArmFailed(true));
+          } else {
+            await cancelAllDailyVerseNotifications();
+          }
           throw error;
         }
+      } else {
+        await persistPrefs((prev) => ({
+          ...prev,
+          dailyVerseEnabled: status === 'granted',
+          festiveRemindersEnabled: status === 'granted',
+        }));
       }
-      await persistPrefs((prev) => ({
-        ...prev,
-        ...(times && status === 'granted' ? { times } : {}),
-        dailyVerseEnabled: status === 'granted',
-        festiveRemindersEnabled: status === 'granted',
-      }));
       await persistMeta((prev) => ({
         ...prev,
         optedOutAt: null, versePermissionRevoked: false,
