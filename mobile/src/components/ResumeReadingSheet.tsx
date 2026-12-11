@@ -15,17 +15,21 @@ type Props = {
   /** Pre-formatted location label for the saved progress, e.g. "Chapter 3 · Verse 5". */
   locationHi: string;
   locationEn: string;
+  /** Authored Marathi for the location / coverage / next-unread lines; each falls back to its Hindi. */
+  locationMr?: string;
   onResume: () => void;
   onStartOver: () => void;
   onDismiss: () => void;
   /** Read-coverage line inside the location card, e.g. "23 / 43 पठित · कुल 25%" (design.md §84). */
   coverageHi?: string;
   coverageEn?: string;
+  coverageMr?: string;
   /** Fill of the bar under the coverage line, 0–100. */
   coveragePct?: number;
   /** The first unread verse; shows the "Next unread" action when set. */
   nextUnreadHi?: string;
   nextUnreadEn?: string;
+  nextUnreadMr?: string;
   onNextUnread?: () => void;
   /** Opens the text's subsection list; set only for texts that have one. */
   onAllChapters?: () => void;
@@ -42,14 +46,17 @@ export default function ResumeReadingSheet({
   titleEn,
   locationHi,
   locationEn,
+  locationMr,
   onResume,
   onStartOver,
   onDismiss,
   coverageHi,
   coverageEn,
+  coverageMr,
   coveragePct,
   nextUnreadHi,
   nextUnreadEn,
+  nextUnreadMr,
   onNextUnread,
   onAllChapters,
   onReadAgain,
@@ -176,7 +183,7 @@ export default function ResumeReadingSheet({
                 { color: colors.inkMuted },
               ]}
             >
-              {contentByLang(lang, 'अंतिम पठित', 'LAST READ')}
+              {contentByLang(lang, 'अंतिम पठित', 'LAST READ', 'शेवटचे वाचलेले')}
             </Text>
             <Text
               style={[
@@ -189,13 +196,13 @@ export default function ResumeReadingSheet({
                 },
               ]}
             >
-              {contentByLang(lang, locationHi, locationEn)}
+              {contentByLang(lang, locationHi, locationEn, locationMr)}
             </Text>
             {coverageHi && coverageEn ? (
               <View style={styles.coverage} testID="resume-coverage">
                 {coveragePct != null ? <ReadProgressBar pct={coveragePct} /> : null}
                 <Text style={[styles.coverageText, { color: colors.inkSoft }]}>
-                  {contentByLang(lang, coverageHi, coverageEn)}
+                  {contentByLang(lang, coverageHi, coverageEn, coverageMr)}
                 </Text>
               </View>
             ) : null}
@@ -250,7 +257,7 @@ export default function ResumeReadingSheet({
                 अगला अपठित · Next unread
               </Text>
               <Text style={[styles.btnCaption, { color: colors.inkMuted }]}>
-                {contentByLang(lang, nextUnreadHi, nextUnreadEn)}
+                {contentByLang(lang, nextUnreadHi, nextUnreadEn, nextUnreadMr)}
               </Text>
             </Pressable>
           ) : null}

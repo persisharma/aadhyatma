@@ -30,13 +30,13 @@ export const FINDING_CLASS_ORDER: readonly FindingClass[] = [
   'unmeasured',
 ];
 
-export const FINDING_CLASS_LABELS: Readonly<Record<FindingClass, { hi: string; en: string }>> = {
+export const FINDING_CLASS_LABELS: Readonly<Record<FindingClass, { hi: string; en: string; mr?: string }>> = {
   forbidden: { hi: 'निषिद्ध स्थान', en: 'Proscribed place' },
-  differs: { hi: 'विधान से भिन्न', en: 'Differs from the prescription' },
+  differs: { hi: 'विधान से भिन्न', en: 'Differs from the prescription', mr: 'विधानापेक्षा भिन्न' },
   'preferred-unmet': { hi: 'श्रेयस् अनुपलब्ध', en: 'Preferred, not met' },
-  alternate: { hi: 'परंपरागत विकल्प', en: 'Traditional alternate' },
-  'in-keeping': { hi: 'मेल', en: 'In keeping' },
-  unmeasured: { hi: 'अभी मापा नहीं', en: 'Not yet measured' },
+  alternate: { hi: 'परंपरागत विकल्प', en: 'Traditional alternate', mr: 'परंपरागत पर्याय' },
+  'in-keeping': { hi: 'मेल', en: 'In keeping', mr: 'मेळ' },
+  unmeasured: { hi: 'अभी मापा नहीं', en: 'Not yet measured', mr: 'अजून मोजलेले नाही' },
 };
 
 export const WEIGHT_LABELS: Readonly<Record<VastuWeight, { hi: string; en: string }>> = {

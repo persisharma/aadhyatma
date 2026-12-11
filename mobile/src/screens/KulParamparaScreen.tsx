@@ -25,6 +25,12 @@ import { panchangTabTarget } from '@/navigation/entryRoutes';
 import type { MoreStackParamList, TabParamList } from '@/navigation/types';
 import { runWhenIdle } from '@/utils/runWhenIdle';
 
+/** Marathi for the field labels whose Hindi is not also Marathi. */
+const KUL_LABEL_MR: Readonly<Record<string, string>> = {
+  'कुल मन्दिर': 'कुल मंदिर',
+  'परिवार की बात': 'कुटुंबाच्या शब्दांत',
+};
+
 type Props = NativeStackScreenProps<MoreStackParamList, 'KulParampara'>;
 
 /**
@@ -76,11 +82,11 @@ export default function KulParamparaScreen({ navigation }: Props) {
       : contentByLang(lang, 'कुलदेवता', 'Kuldevta')
     : '';
 
-  const field = (labelHi: string, labelEn: string, children: React.ReactNode, onPress?: () => void, a11y?: string) => {
+  const field = (labelHi: string, labelEn: string, children: React.ReactNode, onPress?: () => void, a11y?: string, labelMr?: string) => {
     const inner = (
       <>
         <Text style={[styles.fieldLabel, { color: colors.inkMuted }]}>
-          {contentByLang(lang, labelHi, labelEn)}
+          {contentByLang(lang, labelHi, labelEn, labelMr ?? KUL_LABEL_MR[labelHi])}
         </Text>
         {children}
       </>
@@ -118,7 +124,7 @@ export default function KulParamparaScreen({ navigation }: Props) {
       <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
         <ReaderHeader
           variant="index"
-          title={contentByLang(lang, 'कुल परम्परा', 'Kul Parampara')}
+          title={contentByLang(lang, 'कुल परम्परा', 'Kul Parampara', 'कुल परंपरा')}
           onBack={() => navigation.goBack()}
           right={
             hydrated && !empty ? (
@@ -130,7 +136,7 @@ export default function KulParamparaScreen({ navigation }: Props) {
                 style={({ pressed }) => pressed && { opacity: 0.6 }}
               >
                 <Text style={{ fontFamily: fontFamilies.interSemiBold, fontSize: 12, color: colors.saffron }}>
-                  {contentByLang(lang, 'सम्पादन', 'Edit')}
+                  {contentByLang(lang, 'सम्पादन', 'Edit', 'संपादन')}
                 </Text>
               </Pressable>
             ) : undefined
@@ -147,13 +153,13 @@ export default function KulParamparaScreen({ navigation }: Props) {
             <View style={styles.empty}>
               <Text style={{ fontSize: 30, color: colors.gold }}>॥</Text>
               <Text style={{ fontFamily: titleFont, fontSize: 15, color: colors.ink, textAlign: 'center', marginTop: 10 }}>
-                {contentByLang(lang, 'जो एक पीढ़ी में खो जाता है', 'What a family loses in one generation')}
+                {contentByLang(lang, 'जो एक पीढ़ी में खो जाता है', 'What a family loses in one generation', 'जे एका पिढीत हरवते')}
               </Text>
               <Text style={{ fontFamily: bodyFont, fontSize: 13, lineHeight: 21, color: colors.inkSoft, textAlign: 'center', marginTop: 6 }}>
                 {contentByLang(
                   lang,
                   'कुलदेवता-कुलदेवी, कुल मन्दिर, गोत्र, कुल का व्रत — परिवार की स्मृति का अभिलेख। सब कुछ आप स्वयं लिखते हैं; ऐप कोई अनुमान नहीं लगाता।',
-                  'Kuldevta or kuldevi, the family temple, the gotra, the observance the family keeps — a record of family memory. You enter everything yourself; the app infers nothing.'
+                  'Kuldevta or kuldevi, the family temple, the gotra, the observance the family keeps — a record of family memory. You enter everything yourself; the app infers nothing.', 'कुलदेवता-कुलदेवी, कुल मंदिर, गोत्र, कुळाचे व्रत — कुटुंबाच्या स्मृतीची नोंद. सर्व काही तुम्ही स्वतः लिहिता; ॲप कोणताही अंदाज लावत नाही.'
                 )}
               </Text>
               <Pressable
@@ -168,7 +174,7 @@ export default function KulParamparaScreen({ navigation }: Props) {
                 ]}
               >
                 <Text style={{ fontFamily: titleFont, fontSize: 14, color: colors.onPrimary }}>
-                  {contentByLang(lang, 'अभिलेख बनाएँ', 'Create the record')}
+                  {contentByLang(lang, 'अभिलेख बनाएँ', 'Create the record', 'नोंद तयार करा')}
                 </Text>
               </Pressable>
             </View>
@@ -188,7 +194,7 @@ export default function KulParamparaScreen({ navigation }: Props) {
                   {kuldevKindLabel} · {lang === 'en' ? kuldevDisplayName(record.kuldev, 'en') : devanagariOr(kuldevDisplayName(record.kuldev, 'hi'))}
                 </Text>
                 <Text style={{ fontFamily: fontFamilies.latinItalic, fontSize: 11.5, color: colors.inkMuted, marginTop: 3 }}>
-                  {contentByLang(lang, 'जैसा परिवार में कहा जाता है', 'As the family has always said it')}
+                  {contentByLang(lang, 'जैसा परिवार में कहा जाता है', 'As the family has always said it', 'जसे कुटुंबात सांगितले जाते')}
                 </Text>
               </View>
             )}
@@ -205,7 +211,7 @@ export default function KulParamparaScreen({ navigation }: Props) {
                   </Text>
                   {temple && (
                     <Text style={[styles.chip, { color: colors.saffronDeep, backgroundColor: colors.goldTint, fontFamily: bodyFont }]}>
-                      {contentByLang(lang, `तीर्थ सूची से · ${temple.cityHi}`, `From the Theerth registry · ${temple.cityEn}`)}
+                      {contentByLang(lang, `तीर्थ सूची से · ${temple.cityHi}`, `From the Theerth registry · ${temple.cityEn}`, `तीर्थ यादीतून · ${temple.cityHi}`)}
                     </Text>
                   )}
                 </>,
@@ -237,8 +243,8 @@ export default function KulParamparaScreen({ navigation }: Props) {
                   {vratRule && (
                     <Text style={[styles.chip, { color: colors.saffronDeep, backgroundColor: colors.goldTint, fontFamily: bodyFont }]}>
                       {vratNext
-                        ? contentByLang(lang, `अगली तिथि · ${shortDateWithYear(vratNext, 'hi')}`, `Next · ${shortDateWithYear(vratNext, 'en')}`)
-                        : contentByLang(lang, 'पर्व नियम से जुड़ा — हर वर्ष तिथि निकलेगी', 'Linked to a vrat rule — dates itself every year')}
+                        ? contentByLang(lang, `अगली तिथि · ${shortDateWithYear(vratNext, 'hi')}`, `Next · ${shortDateWithYear(vratNext, 'en')}`, `पुढील तिथी · ${shortDateWithYear(vratNext, 'hi')}`)
+                        : contentByLang(lang, 'पर्व नियम से जुड़ा — हर वर्ष तिथि निकलेगी', 'Linked to a vrat rule — dates itself every year', 'सण नियमाशी जोडलेले — दरवर्षी तिथी निघेल')}
                     </Text>
                   )}
                 </>,
@@ -269,7 +275,7 @@ export default function KulParamparaScreen({ navigation }: Props) {
               ]}
             >
               <Text style={{ fontFamily: titleFont, fontSize: 14, color: colors.saffronDeep }}>
-                {contentByLang(lang, 'आगे सौंपें ›', 'Hand it on ›')}
+                {contentByLang(lang, 'आगे सौंपें ›', 'Hand it on ›', 'पुढे सोपवा ›')}
               </Text>
             </Pressable>
 

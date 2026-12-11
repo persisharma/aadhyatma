@@ -42,7 +42,7 @@ export default function WhenToRecitePanel({ sourceId }: Props) {
       <Pressable
         onPress={() => setExpanded((value) => !value)}
         accessibilityRole="button"
-        accessibilityLabel={`${contentByLang(lang, 'कब पाठ करें', 'When to Recite')}. Toggle details.`}
+        accessibilityLabel={`${contentByLang(lang, 'कब पाठ करें', 'When to Recite', 'पाठ कधी करावा')}. Toggle details.`}
         style={styles.header}
       >
         <Text
@@ -54,7 +54,7 @@ export default function WhenToRecitePanel({ sourceId }: Props) {
             pillTextStyle(lang, typography.sectionLabel),
           ]}
         >
-          {contentByLang(lang, 'कब पाठ करें', 'When to Recite')}
+          {contentByLang(lang, 'कब पाठ करें', 'When to Recite', 'पाठ कधी करावा')}
         </Text>
         <Text style={{ color: colors.saffronDeep, fontSize: 16 }}>
           {expanded ? '⌃' : '⌄'}
@@ -65,19 +65,19 @@ export default function WhenToRecitePanel({ sourceId }: Props) {
         <View style={styles.body}>
           {bestDays.length > 0 && (
             <MetaRow
-              label={contentByLang(lang, 'श्रेष्ठ दिन', 'Best Days')}
+              label={contentByLang(lang, 'श्रेष्ठ दिन', 'Best Days', 'उत्तम दिवस')}
               value={bestDays.map((day) => contentByLang(lang, day.hi, day.en)).join(' · ')}
             />
           )}
           {festivals.length > 0 && (
             <MetaRow
-              label={contentByLang(lang, 'पर्व', 'Festival')}
+              label={contentByLang(lang, 'पर्व', 'Festival', 'सण')}
               value={festivals.map((rule) => contentByLang(lang, rule.nameHi, rule.nameEn)).join(' · ')}
             />
           )}
           {bestTime && (
             <MetaRow
-              label={contentByLang(lang, 'समय', 'Best Time')}
+              label={contentByLang(lang, 'समय', 'Best Time', 'वेळ')}
               value={contentByLang(lang, bestTime.hi, bestTime.en)}
             />
           )}
@@ -117,11 +117,11 @@ export default function WhenToRecitePanel({ sourceId }: Props) {
                 {contentByLang(lang, 'विनियोग', 'Viniyog')}
               </Text>
               <MetaRow
-                label={contentByLang(lang, 'ऋषि', 'Rishi')}
+                label={contentByLang(lang, 'ऋषि', 'Rishi', 'ऋषी')}
                 value={contentByLang(lang, meta.viniyog.rishiHi, meta.viniyog.rishiEn)}
               />
               <MetaRow
-                label={contentByLang(lang, 'छन्द', 'Chandas')}
+                label={contentByLang(lang, 'छन्द', 'Chandas', 'छंद')}
                 value={contentByLang(lang, meta.viniyog.chandasHi, meta.viniyog.chandasEn)}
               />
               <MetaRow

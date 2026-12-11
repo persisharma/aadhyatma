@@ -83,7 +83,7 @@ export default function LensPickerSheet({ visible, onClose }: { visible: boolean
               accessibilityRole="header"
               style={{ fontFamily: titleFont, fontSize: 18, color: colors.ink, textAlign: 'center' }}
             >
-              {contentByLang(lang, 'क्षेत्रीय पंचांग', 'Regional calendars')}
+              {contentByLang(lang, 'क्षेत्रीय पंचांग', 'Regional calendars', 'प्रादेशिक पंचांग')}
             </Text>
             {/* Promise 1, stated where the decision is made. */}
             <Text
@@ -99,7 +99,7 @@ export default function LensPickerSheet({ visible, onClose }: { visible: boolean
               {contentByLang(
                 lang,
                 'अपने क्षेत्र या परंपरा का पंचांग चुनें — तिथियाँ केवल जुड़ती हैं, कुछ हटता नहीं।',
-                'Choose your region’s or tradition’s calendar — days are only ever added, never removed.'
+                'Choose your region’s or tradition’s calendar — days are only ever added, never removed.', 'तुमच्या प्रदेशाचे किंवा परंपरेचे पंचांग निवडा — तिथी फक्त जोडल्या जातात, काहीही काढले जात नाही.'
               )}
             </Text>
             <Text
@@ -113,20 +113,21 @@ export default function LensPickerSheet({ visible, onClose }: { visible: boolean
               }}
             >
               {activeCount === 0
-                ? meaningByLang(lang, `कोई चयन नहीं · ${availableCount} उपलब्ध`, `None selected · ${availableCount} available`)
+                ? meaningByLang(lang, `कोई चयन नहीं · ${availableCount} उपलब्ध`, `None selected · ${availableCount} available`, { mr: `निवड नाही · ${availableCount} उपलब्ध` })
                 : allSelected
-                  ? meaningByLang(lang, `सभी ${availableCount} सक्रिय`, `All ${availableCount} on`)
+                  ? meaningByLang(lang, `सभी ${availableCount} सक्रिय`, `All ${availableCount} on`, { mr: `सर्व ${availableCount} सक्रिय` })
                   : meaningByLang(
                       lang,
                       `${activeCount} सक्रिय · ${availableCount - activeCount} और उपलब्ध`,
-                      `${activeCount} on · ${availableCount - activeCount} more available`
+                      `${activeCount} on · ${availableCount - activeCount} more available`,
+                      { mr: `${activeCount} सक्रिय · आणखी ${availableCount - activeCount} उपलब्ध` }
                     )}
             </Text>
             {/* Promise 4: bulk controls, each hidden when it would do nothing. */}
             <View style={styles.bulkRow}>
               {!allSelected && (
                 <BulkButton
-                  label={contentByLang(lang, 'सभी चुनें', 'Select all')}
+                  label={contentByLang(lang, 'सभी चुनें', 'Select all', 'सर्व निवडा')}
                   accessibilityLabel={`Select all ${availableCount} calendars`}
                   testID="lens-select-all"
                   onPress={selectAll}
@@ -134,7 +135,7 @@ export default function LensPickerSheet({ visible, onClose }: { visible: boolean
               )}
               {activeCount > 0 && (
                 <BulkButton
-                  label={contentByLang(lang, 'सभी हटाएँ', 'Clear all')}
+                  label={contentByLang(lang, 'सभी हटाएँ', 'Clear all', 'सर्व काढा')}
                   accessibilityLabel="Clear all calendars"
                   testID="lens-clear-all"
                   onPress={clearAll}
@@ -216,7 +217,7 @@ function additionsLine(lens: LensDefinition, lang: Lang): { text: string; en: st
   const names = rules.map((rule) => contentByLang(lang, rule.nameHi, rule.nameEn)).join(' · ');
   const namesEn = rules.map((rule) => rule.nameEn).join(', ');
   return {
-    text: contentByLang(lang, `जोड़ता है: ${names}`, `Adds: ${names}`),
+    text: contentByLang(lang, `जोड़ता है: ${names}`, `Adds: ${names}`, `जोडते: ${names}`),
     en: `Adds ${rules.length}: ${namesEn}`,
   };
 }

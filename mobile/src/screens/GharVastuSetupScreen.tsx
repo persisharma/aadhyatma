@@ -270,9 +270,9 @@ export default function GharVastuSetupScreen({ navigation, route }: { navigation
   };
 
   const stepTitle = [
-    contentByLang(lang, 'घर का प्रकार', 'Home type'),
-    contentByLang(lang, 'घर का मुख', 'Facing'),
-    contentByLang(lang, 'मंडल पर रखें', 'Place on the mandala'),
+    contentByLang(lang, 'घर का प्रकार', 'Home type', 'घराचा प्रकार'),
+    contentByLang(lang, 'घर का मुख', 'Facing', 'घराचे मुख'),
+    contentByLang(lang, 'मंडल पर रखें', 'Place on the mandala', 'मंडलावर ठेवा'),
   ][step];
 
   const sectionLabelStyle = {
@@ -352,7 +352,7 @@ export default function GharVastuSetupScreen({ navigation, route }: { navigation
   const finish = () => {
     const label =
       draft.label.trim() ||
-      contentByLang(lang, draft.role === 'living' ? 'हमारा घर' : 'देखा गया घर', draft.role === 'living' ? 'Our home' : 'A home we saw');
+      contentByLang(lang, draft.role === 'living' ? 'हमारा घर' : 'देखा गया घर', draft.role === 'living' ? 'Our home' : 'A home we saw', draft.role === 'living' ? 'आमचे घर' : 'पाहिलेले घर');
     const finished = { ...draft, label, updatedAt: new Date().toISOString() };
     void loadHomeRoster().then(() => saveHome(finished));
     navigation.replace('GharVastu', { homeId: draft.id });
@@ -361,7 +361,7 @@ export default function GharVastuSetupScreen({ navigation, route }: { navigation
   return (
     <SafeAreaView style={[styles.root, { backgroundColor: colors.background }]} edges={['top']} testID="ghar-vastu-setup-screen">
       <ReaderHeader
-        title={contentByLang(lang, 'नया घर', 'New home')}
+        title={contentByLang(lang, 'नया घर', 'New home', 'नवीन घर')}
         variant="index"
         onBack={() => navigation.goBack()}
       />
@@ -385,12 +385,12 @@ export default function GharVastuSetupScreen({ navigation, route }: { navigation
 
           {step === 0 ? (
             <>
-              <Text style={sectionLabelStyle}>{contentByLang(lang, 'यह घर', 'This home')}</Text>
+              <Text style={sectionLabelStyle}>{contentByLang(lang, 'यह घर', 'This home', 'हे घर')}</Text>
               <View style={styles.chipRow}>
                 {(
                   [
-                    ['living', contentByLang(lang, 'यहाँ रहते हैं', 'We live here')],
-                    ['considering', contentByLang(lang, 'देख रहे हैं · खरीद/किराया', 'Viewing · buy/rent')],
+                    ['living', contentByLang(lang, 'यहाँ रहते हैं', 'We live here', 'येथे राहतो')],
+                    ['considering', contentByLang(lang, 'देख रहे हैं · खरीद/किराया', 'Viewing · buy/rent', 'पाहत आहोत · खरेदी/भाडे')],
                   ] as [HomeRole, string][]
                 ).map(([role, label]) => (
                   <Pressable
@@ -407,7 +407,7 @@ export default function GharVastuSetupScreen({ navigation, route }: { navigation
                 ))}
               </View>
 
-              <Text style={sectionLabelStyle}>{contentByLang(lang, 'घर का प्रकार', 'Home type')}</Text>
+              <Text style={sectionLabelStyle}>{contentByLang(lang, 'घर का प्रकार', 'Home type', 'घराचा प्रकार')}</Text>
               <View style={styles.chipRow}>
                 {HOME_TEMPLATES.map((template) => (
                   <Pressable
@@ -426,7 +426,7 @@ export default function GharVastuSetupScreen({ navigation, route }: { navigation
                 ))}
               </View>
 
-              <Text style={sectionLabelStyle}>{contentByLang(lang, 'कक्ष गिनती', 'Room counts')}</Text>
+              <Text style={sectionLabelStyle}>{contentByLang(lang, 'कक्ष गिनती', 'Room counts', 'खोल्यांची संख्या')}</Text>
               <View style={{ gap: 6 }}>
                 {getVastuRoomEntries()
                   .filter((entry) => !entry.isCenter)
@@ -440,7 +440,7 @@ export default function GharVastuSetupScreen({ navigation, route }: { navigation
                         </Text>
                         {fixed ? (
                           <Text style={{ fontFamily: bodyFont, fontSize: 12, color: colors.inkMuted }}>
-                            {contentByLang(lang, '1 · सदैव', '1 · always')}
+                            {contentByLang(lang, '1 · सदैव', '1 · always', '1 · नेहमी')}
                           </Text>
                         ) : (
                           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
@@ -475,13 +475,13 @@ export default function GharVastuSetupScreen({ navigation, route }: { navigation
                   })}
               </View>
 
-              <Text style={sectionLabelStyle}>{contentByLang(lang, 'नाम', 'Label')}</Text>
+              <Text style={sectionLabelStyle}>{contentByLang(lang, 'नाम', 'Label', 'नाव')}</Text>
               <TextInput
                 testID="ghar-label-input"
                 value={draft.label}
                 onChangeText={(label) => setDraft({ ...draft, label })}
                 onEndEditing={() => persist(draft)}
-                placeholder={contentByLang(lang, 'जैसे — Prestige 3BHK, 7वाँ तल', 'e.g. Prestige 3BHK, 7th floor')}
+                placeholder={contentByLang(lang, 'जैसे — Prestige 3BHK, 7वाँ तल', 'e.g. Prestige 3BHK, 7th floor', 'उदा. — Prestige 3BHK, 7वा मजला')}
                 placeholderTextColor={colors.inkMuted}
                 style={[
                   styles.input,
@@ -497,7 +497,7 @@ export default function GharVastuSetupScreen({ navigation, route }: { navigation
                 style={[styles.primaryButton, { backgroundColor: colors.saffron, borderRadius: radii.pill }]}
               >
                 <Text style={{ fontFamily: titleFont, fontSize: 13.5, lineHeight: 20, color: '#FFF8EC' }}>
-                  {contentByLang(lang, 'आगे · मुख ›', 'Next · facing ›')}
+                  {contentByLang(lang, 'आगे · मुख ›', 'Next · facing ›', 'पुढे · मुख ›')}
                 </Text>
               </Pressable>
             </>
@@ -509,7 +509,7 @@ export default function GharVastuSetupScreen({ navigation, route }: { navigation
                 {meaningByLang(
                   lang,
                   'घर किस दिशा की ओर देखता है? ब्रोशर में लिखा होता है; द्वार के भीतर खड़े होकर बाहर देखने की दिशा भी यही है।',
-                  'Which way does the home face? Brochures state it; standing inside the main door looking out is the same direction.'
+                  'Which way does the home face? Brochures state it; standing inside the main door looking out is the same direction.', { mr: 'घराचे तोंड कोणत्या दिशेला आहे? ब्रोशरमध्ये लिहिलेले असते; मुख्य दाराच्या आत उभे राहून बाहेर पाहण्याची दिशाही हीच.' }
                 )}
               </Text>
               {/* Live capture (§A5): stand in the door, face out, hold, save.
@@ -537,12 +537,12 @@ export default function GharVastuSetupScreen({ navigation, route }: { navigation
                     }}
                   >
                     {facingCaptured
-                      ? contentByLang(lang, 'मुख सहेजा गया — नीचे बदल भी सकते हैं।', 'Facing saved — the chips below can change it.')
+                      ? contentByLang(lang, 'मुख सहेजा गया — नीचे बदल भी सकते हैं।', 'Facing saved — the chips below can change it.', 'मुख जतन केले — खाली बदलताही येईल.')
                       : sensor.status === 'tilted'
-                        ? contentByLang(lang, 'फ़ोन समतल रखें — झुका हुआ फ़ोन दिशा बदल देता है।', 'Hold the phone flat — a tilted phone shifts the direction.')
+                        ? contentByLang(lang, 'फ़ोन समतल रखें — झुका हुआ फ़ोन दिशा बदल देता है।', 'Hold the phone flat — a tilted phone shifts the direction.', 'फोन सपाट धरा — तिरका फोन दिशा बदलतो.')
                         : sensor.status === 'unreliable'
-                          ? contentByLang(lang, 'रीडिंग अस्थिर है — धातु से दूर, ∞ आकार में घुमाएँ।', 'Reading is unsteady — move from metal, sweep a figure-8.')
-                          : contentByLang(lang, 'द्वार के भीतर खड़े होकर बाहर की ओर देखें।', 'Stand inside the main door, face outward.')}
+                          ? contentByLang(lang, 'रीडिंग अस्थिर है — धातु से दूर, ∞ आकार में घुमाएँ।', 'Reading is unsteady — move from metal, sweep a figure-8.', 'रीडिंग अस्थिर आहे — धातूपासून दूर, ∞ आकारात फिरवा.')
+                          : contentByLang(lang, 'द्वार के भीतर खड़े होकर बाहर की ओर देखें।', 'Stand inside the main door, face outward.', 'दाराच्या आत उभे राहून बाहेरच्या दिशेने पाहा.')}
                   </Text>
                   <Pressable
                     testID="ghar-facing-capture"
@@ -561,7 +561,7 @@ export default function GharVastuSetupScreen({ navigation, route }: { navigation
                     ]}
                   >
                     <Text style={{ fontFamily: titleFont, fontSize: 12.5, color: colors.saffronDeep }}>
-                      {contentByLang(lang, 'दिशा रोकें और सहेजें', 'Hold and save')}
+                      {contentByLang(lang, 'दिशा रोकें और सहेजें', 'Hold and save', 'दिशा स्थिर करा आणि जतन करा')}
                     </Text>
                   </Pressable>
                 </View>
@@ -636,7 +636,7 @@ export default function GharVastuSetupScreen({ navigation, route }: { navigation
                   ]}
                 >
                   <Text style={{ fontFamily: titleFont, fontSize: 13.5, lineHeight: 20, color: '#FFF8EC' }}>
-                    {contentByLang(lang, 'आगे · कक्ष ›', 'Next · rooms ›')}
+                    {contentByLang(lang, 'आगे · कक्ष ›', 'Next · rooms ›', 'पुढे · खोल्या ›')}
                   </Text>
                 </Pressable>
               </View>
@@ -649,7 +649,7 @@ export default function GharVastuSetupScreen({ navigation, route }: { navigation
                 {meaningByLang(
                   lang,
                   'उत्तर ऊपर है — ब्रोशर की तरह। कक्ष का चिप उठाकर उस खाने में छोड़ें जहाँ वह अधिकतर है; खाने के भीतर जहाँ छोड़ेंगे, वहीं टिकेगा। बीच का खाना ब्रह्मस्थान है।',
-                  'North is up, like a brochure. Drag a room chip into the cell the room mostly sits in — it rests where you drop it. The middle cell is the ब्रह्मस्थान.'
+                  'North is up, like a brochure. Drag a room chip into the cell the room mostly sits in — it rests where you drop it. The middle cell is the ब्रह्मस्थान.', { mr: 'उत्तर वर आहे — ब्रोशरप्रमाणे. खोलीची चिप उचलून ती ज्या चौकटीत जास्त येते तिथे सोडा; चौकटीत जिथे सोडाल तिथेच ती राहील. मधली चौकट ब्रह्मस्थान आहे.' }
                 )}
               </Text>
               <View ref={gridRef} collapsable={false} style={{ marginTop: spacing.md }}>
@@ -665,13 +665,13 @@ export default function GharVastuSetupScreen({ navigation, route }: { navigation
                   accessibilityLabel={contentByLang(
                     lang,
                     `मंडल — ${placedCount} कक्ष रखे गए`,
-                    `Mandala — ${placedCount} rooms placed`
+                    `Mandala — ${placedCount} rooms placed`, `मंडल — ${placedCount} खोल्या ठेवल्या`
                   )}
                 />
               </View>
 
               <Text style={sectionLabelStyle}>
-                {contentByLang(lang, 'कक्ष — चिप उठाएँ, खाने में छोड़ें', 'Rooms — pick a chip, drop it in a cell')}
+                {contentByLang(lang, 'कक्ष — चिप उठाएँ, खाने में छोड़ें', 'Rooms — pick a chip, drop it in a cell', 'खोल्या — चिप उचला, चौकटीत सोडा')}
               </Text>
               <View ref={trayRef} collapsable={false} style={styles.chipRow} testID="ghar-room-tray">
                 {draft.rooms.map((p) => {
@@ -694,7 +694,7 @@ export default function GharVastuSetupScreen({ navigation, route }: { navigation
                         <Text style={{ fontFamily: titleFont, fontSize: 12, lineHeight: 19, color: colors.saffronDeep }}>
                           {`✓ ${roomLabel(p)}`}
                           <Text style={{ fontSize: 10.5, color: colors.inkMuted }}>
-                            {zoneText ? `  ${zoneText} · ${contentByLang(lang, 'मुख से', 'from facing')}` : ''}
+                            {zoneText ? `  ${zoneText} · ${contentByLang(lang, 'मुख से', 'from facing', 'मुखापासून')}` : ''}
                           </Text>
                         </Text>
                       </View>
@@ -729,7 +729,7 @@ export default function GharVastuSetupScreen({ navigation, route }: { navigation
                 {meaningByLang(
                   lang,
                   'रखा चिप दूसरे खाने में खींचा जा सकता है; सूची में वापस खींचने से हट जाता है। खाने के भीतर की जगह केवल आपका रेखाचित्र है — पाठ नौ क्षेत्रों से ही आता है। हर छोड़ के बाद रिकॉर्ड सुरक्षित।',
-                  'Drag a placed chip to another cell to move it, or back to this list to clear it. Where it sits inside a cell is only your sketch — the reading comes from the nine zones alone. The record saves after every drop.'
+                  'Drag a placed chip to another cell to move it, or back to this list to clear it. Where it sits inside a cell is only your sketch — the reading comes from the nine zones alone. The record saves after every drop.', { mr: 'ठेवलेली चिप दुसऱ्या चौकटीत ओढता येते; यादीत परत ओढल्यास ती काढली जाते. चौकटीतील जागा हे फक्त तुमचे रेखाचित्र आहे — पाठ नऊ क्षेत्रांवरूनच येतो. प्रत्येक वेळी सोडल्यानंतर नोंद जतन होते.' }
                 )}
               </Text>
 
@@ -756,7 +756,7 @@ export default function GharVastuSetupScreen({ navigation, route }: { navigation
                   ]}
                 >
                   <Text style={{ fontFamily: titleFont, fontSize: 13.5, lineHeight: 20, color: '#FFF8EC' }}>
-                    {contentByLang(lang, 'सारांश देखें ›', 'See the assessment ›')}
+                    {contentByLang(lang, 'सारांश देखें ›', 'See the assessment ›', 'सारांश पाहा ›')}
                   </Text>
                 </Pressable>
               </View>

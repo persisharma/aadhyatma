@@ -28,6 +28,7 @@ import { transliterateDevanagari } from '@/utils/transliterate';
 import { scriptBodyFont } from '@/utils/langType';
 import { buildEntryStartTarget, navigateToHomeStackTarget, panchangTabTarget } from '@/navigation/entryRoutes';
 import type { MoreStackParamList, TabParamList } from '@/navigation/types';
+import { VARA_NAMES_MR } from '@/utils/dateNamesMr';
 
 type Props = NativeStackScreenProps<MoreStackParamList, 'JanmaTithiDetail'>;
 
@@ -96,10 +97,10 @@ export default function JanmaTithiDetailScreen({ navigation, route }: Props) {
       : isDevanagariLang(lang)
         ? tithiRuleLabel(rule, 'hi')
         : transliterateDevanagari(tithiRuleLabel(rule, 'hi'), lang)
-    : contentByLang(lang, 'तिथि नहीं निकल सकी', 'Tithi could not be derived');
+    : contentByLang(lang, 'तिथि नहीं निकल सकी', 'Tithi could not be derived', 'तिथी काढता आली नाही');
 
   const weekdayName = (d: Date): string =>
-    contentByLang(lang, VARA_NAMES_HI[d.getDay()], VARA_NAMES_EN[d.getDay()]);
+    contentByLang(lang, VARA_NAMES_HI[d.getDay()], VARA_NAMES_EN[d.getDay()], VARA_NAMES_MR[d.getDay()]);
 
   const city = person ? birthCity(person) : undefined;
   const birthLine = person
@@ -140,7 +141,7 @@ export default function JanmaTithiDetailScreen({ navigation, route }: Props) {
       <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
         <ReaderHeader
           variant="index"
-          title={contentByLang(lang, 'जन्म तिथि', 'Janma Tithi')}
+          title={contentByLang(lang, 'जन्म तिथि', 'Janma Tithi', 'जन्म तिथी')}
           onBack={() => navigation.goBack()}
           right={
             person ? (
@@ -154,7 +155,7 @@ export default function JanmaTithiDetailScreen({ navigation, route }: Props) {
                 style={({ pressed }) => pressed && { opacity: 0.6 }}
               >
                 <Text style={{ fontFamily: fontFamilies.interSemiBold, fontSize: 12, color: colors.saffron }}>
-                  {contentByLang(lang, 'सम्पादन', 'Edit')}
+                  {contentByLang(lang, 'सम्पादन', 'Edit', 'संपादन')}
                 </Text>
               </Pressable>
             ) : undefined
@@ -165,7 +166,7 @@ export default function JanmaTithiDetailScreen({ navigation, route }: Props) {
         {!person ? (
           <View style={styles.centered}>
             <Text style={{ fontFamily: bodyFont, fontSize: 14, color: colors.inkMuted }}>
-              {contentByLang(lang, 'यह व्यक्ति नहीं मिला।', 'Person not found.')}
+              {contentByLang(lang, 'यह व्यक्ति नहीं मिला।', 'Person not found.', 'ही व्यक्ती सापडली नाही.')}
             </Text>
           </View>
         ) : (
@@ -184,7 +185,7 @@ export default function JanmaTithiDetailScreen({ navigation, route }: Props) {
               title={personLabel(person)}
               caption={(
                 <Text style={{ fontFamily: bodyFont, fontSize: 13, color: colors.inkSoft, textAlign: 'center' }}>
-                  {contentByLang(lang, 'जन्म तिथि:', 'Janma tithi:')} {tithiCaption}
+                  {contentByLang(lang, 'जन्म तिथि:', 'Janma tithi:', 'जन्म तिथी:')} {tithiCaption}
                 </Text>
               )}
               nextLabel={solved.next
@@ -205,7 +206,7 @@ export default function JanmaTithiDetailScreen({ navigation, route }: Props) {
                   {contentByLang(
                     lang,
                     'तिथि जन्म-दिनांक की सूर्योदय तिथि है (उज्जैन · पूर्णिमान्त)',
-                    'The tithi is the birth date’s sunrise tithi (Ujjain · purnimant)'
+                    'The tithi is the birth date’s sunrise tithi (Ujjain · purnimant)', 'तिथी ही जन्मतारखेची सूर्योदय तिथी आहे (उज्जैन · पूर्णिमांत)'
                   )}
                 </Text>
               </View>
@@ -252,7 +253,7 @@ export default function JanmaTithiDetailScreen({ navigation, route }: Props) {
                     {contentByLang(lang, 'स्मरण', 'REMINDER')}
                   </Text>
                   <Text style={{ fontFamily: bodyFont, fontSize: 13, lineHeight: 19, color: colors.inkSoft, marginTop: 3 }}>
-                    {contentByLang(lang, 'एक दिन पहले, सायं 18:00 बजे', 'The evening before, at 18:00')}
+                    {contentByLang(lang, 'एक दिन पहले, सायं 18:00 बजे', 'The evening before, at 18:00', 'एक दिवस आधी, सायंकाळी 18:00 वाजता')}
                   </Text>
                 </View>
                 <Switch
@@ -271,7 +272,7 @@ export default function JanmaTithiDetailScreen({ navigation, route }: Props) {
             {/* इस दिन की परम्परा — shipped sections only. */}
             {practiceRows.length > 0 && (
               <Text style={[styles.sectionHead, { color: colors.inkMuted }]}>
-                {contentByLang(lang, 'इस दिन की परम्परा', 'TRADITION FOR THE DAY')}
+                {contentByLang(lang, 'इस दिन की परम्परा', 'TRADITION FOR THE DAY', 'या दिवसाची परंपरा')}
               </Text>
             )}
             {practiceRows.map((entry, i) => (
@@ -292,8 +293,8 @@ export default function JanmaTithiDetailScreen({ navigation, route }: Props) {
                   </Text>
                   <Text style={{ fontFamily: bodyFont, fontSize: 12, lineHeight: 18, color: colors.inkMuted, marginTop: 2 }}>
                     {i === 0 && entry.id === DIRGHAYU_PAATH_ID
-                      ? contentByLang(lang, 'दीर्घायु हेतु पारम्परिक पाठ', 'The traditional dirghayu paath')
-                      : contentByLang(lang, 'कुलदेव का पाठ', 'The kuldev’s paath')}
+                      ? contentByLang(lang, 'दीर्घायु हेतु पारम्परिक पाठ', 'The traditional dirghayu paath', 'दीर्घायुष्यासाठी पारंपरिक पाठ')
+                      : contentByLang(lang, 'कुलदेव का पाठ', 'The kuldev’s paath', 'कुलदेवतेचा पाठ')}
                   </Text>
                 </View>
                 <Text style={{ fontSize: 17, color: colors.saffron }}>›</Text>
@@ -304,7 +305,7 @@ export default function JanmaTithiDetailScreen({ navigation, route }: Props) {
               {contentByLang(
                 lang,
                 'तिथि हर वर्ष अलग अंग्रेज़ी तारीख़ पर आती है — यही कारण है कि यह भूल जाती है।',
-                'The tithi falls on a different civil date each year — which is exactly why it gets forgotten.'
+                'The tithi falls on a different civil date each year — which is exactly why it gets forgotten.', 'तिथी दरवर्षी वेगळ्या इंग्रजी तारखेला येते — म्हणूनच ती विसरली जाते.'
               )}
             </Text>
           </ScrollView>

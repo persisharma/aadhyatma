@@ -13,6 +13,7 @@ import { useAbujhDays } from '@/panchang/useMuhuratFinder';
 import { formatShortDate } from '@/panchang/muhuratFormat';
 import { VARA_NAMES_HI, VARA_NAMES_EN } from '@/panchang/names';
 import type { PanchangStackParamList } from '@/navigation/types';
+import { MONTHS_MR, VARA_NAMES_MR } from '@/utils/dateNamesMr';
 
 type Props = NativeStackScreenProps<PanchangStackParamList, 'AbujhDays'>;
 
@@ -35,7 +36,7 @@ export default function AbujhDaysScreen({ navigation }: Props) {
   return (
     <SafeAreaView style={[styles.root, { backgroundColor: colors.background }]} edges={['top']}>
       <ReaderHeader
-        title={contentByLang(lang, 'विशेष शुभ दिन', 'Special auspicious days')}
+        title={contentByLang(lang, 'विशेष शुभ दिन', 'Special auspicious days', 'विशेष शुभ दिवस')}
         variant="index"
         onBack={() => navigation.goBack()}
       />
@@ -59,13 +60,13 @@ export default function AbujhDaysScreen({ navigation }: Props) {
             {contentByLang(
               lang,
               'ये दिन सम्पूर्ण रूप से शुभ माने जाते हैं — कोई शुद्धि आवश्यक नहीं। कोई भी समय उपयुक्त है।',
-              'These days are auspicious in their entirety — no panchang shuddhi is required. Any hour works.'
+              'These days are auspicious in their entirety — no panchang shuddhi is required. Any hour works.', 'हे दिवस संपूर्णपणे शुभ मानले जातात — कोणतीही शुद्धी आवश्यक नाही. कोणतीही वेळ योग्य आहे.'
             )}
           </Text>
 
           {days.map((d) => {
             const date = new Date(d.dateMs);
-            const weekday = contentByLang(lang, VARA_NAMES_HI[date.getDay()], VARA_NAMES_EN[date.getDay()]);
+            const weekday = contentByLang(lang, VARA_NAMES_HI[date.getDay()], VARA_NAMES_EN[date.getDay()], VARA_NAMES_MR[date.getDay()]);
             return (
               <ListCard
                 key={`${d.dateMs}-${d.nameEn}`}
@@ -81,7 +82,7 @@ export default function AbujhDaysScreen({ navigation }: Props) {
                 }
               >
                 <Text style={{ fontFamily: titleFont, fontSize: 16, color: colors.ink, lineHeight: 24 }}>
-                  {contentByLang(lang, MONTHS_HI[date.getMonth()], MONTHS_EN[date.getMonth()])} · {weekday}
+                  {contentByLang(lang, MONTHS_HI[date.getMonth()], MONTHS_EN[date.getMonth()], MONTHS_MR[date.getMonth()])} · {weekday}
                 </Text>
                 <Text style={{ fontFamily: titleFont, fontSize: 14, color: colors.saffronDeep, lineHeight: 22, marginTop: 1 }}>
                   {contentByLang(lang, d.nameHi, d.nameEn)}

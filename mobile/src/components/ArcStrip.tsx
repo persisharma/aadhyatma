@@ -25,6 +25,7 @@ import { VARA_NAMES_EN, VARA_NAMES_HI } from '@/panchang/names';
 import type { CalendarSystem, ObservanceRule, PanchangLocation } from '@/panchang/types';
 import { contentByLang, meaningByLang } from '@/utils/localize';
 import { pillTextStyle, scriptBodyFont, scriptTitleFont } from '@/utils/langType';
+import { VARA_NAMES_MR } from '@/utils/dateNamesMr';
 
 /**
  * पर्व-अर्क strip (PRD-28, design.md §65.2) — where today sits in a multi-day
@@ -47,12 +48,12 @@ function scriptNumber(n: number, lang: Lang): string {
 }
 
 function durationLabel(d: ArcDurationDays, lang: Lang): string {
-  if (d === 1.5) return contentByLang(lang, 'डेढ़ दिन', '1½ days');
-  return contentByLang(lang, `${scriptNumber(d, 'hi')} दिन`, `${d} days`);
+  if (d === 1.5) return contentByLang(lang, 'डेढ़ दिन', '1½ days', 'दीड दिवस');
+  return contentByLang(lang, `${scriptNumber(d, 'hi')} दिन`, `${d} days`, `${scriptNumber(d, 'hi')} दिवस`);
 }
 
 function weekdayDate(date: Date, lang: Lang): string {
-  const vara = contentByLang(lang, VARA_NAMES_HI[date.getDay()], VARA_NAMES_EN[date.getDay()]);
+  const vara = contentByLang(lang, VARA_NAMES_HI[date.getDay()], VARA_NAMES_EN[date.getDay()], VARA_NAMES_MR[date.getDay()]);
   return `${vara} · ${formatShortDate(date, lang)}`;
 }
 
@@ -124,22 +125,22 @@ export default function ArcStrip({ city, revision, rule, calendarSystem, today: 
   const statusLine = (() => {
     if (day.phase === 'before') {
       const when = day.daysUntilStart === 1
-        ? contentByLang(lang, 'कल से', 'from tomorrow')
-        : contentByLang(lang, `${scriptNumber(day.daysUntilStart, lang)} दिन में`, `in ${day.daysUntilStart} days`);
-      return `${contentByLang(lang, 'प्रारम्भ', 'Begins')} · ${weekdayDate(occ.startDate, lang)} · ${when}`;
+        ? contentByLang(lang, 'कल से', 'from tomorrow', 'उद्यापासून')
+        : contentByLang(lang, `${scriptNumber(day.daysUntilStart, lang)} दिन में`, `in ${day.daysUntilStart} days`, `${scriptNumber(day.daysUntilStart, lang)} दिवसांत`);
+      return `${contentByLang(lang, 'प्रारम्भ', 'Begins', 'प्रारंभ')} · ${weekdayDate(occ.startDate, lang)} · ${when}`;
     }
     if (day.phase === 'during') {
       const parts = [
         occ.open
-          ? contentByLang(lang, `आज दिन ${scriptNumber(day.ordinal, lang)}`, `Today is day ${day.ordinal}`)
+          ? contentByLang(lang, `आज दिन ${scriptNumber(day.ordinal, lang)}`, `Today is day ${day.ordinal}`, `आज दिवस ${scriptNumber(day.ordinal, lang)}`)
           : contentByLang(
               lang,
               `आज दिन ${scriptNumber(day.ordinal, lang)} / ${scriptNumber(occ.totalDays, lang)}`,
-              `Today is day ${day.ordinal} of ${occ.totalDays}`
+              `Today is day ${day.ordinal} of ${occ.totalDays}`, `आज दिवस ${scriptNumber(day.ordinal, lang)} / ${scriptNumber(occ.totalDays, lang)}`
             ),
       ];
       if (day.daysRemaining != null && day.daysRemaining > 0) {
-        parts.push(contentByLang(lang, `${scriptNumber(day.daysRemaining, lang)} दिन शेष`, `${day.daysRemaining} left`));
+        parts.push(contentByLang(lang, `${scriptNumber(day.daysRemaining, lang)} दिन शेष`, `${day.daysRemaining} left`, `${scriptNumber(day.daysRemaining, lang)} दिवस शिल्लक`));
       }
       if (visarjan) {
         parts.push(
@@ -181,7 +182,7 @@ export default function ArcStrip({ city, revision, rule, calendarSystem, today: 
               maxFontSizeMultiplier={1.15}
               style={[pillTextStyle(lang, { fontFamily: fontFamilies.interSemiBold, fontSize: 11 }), { color: colors.saffronDeep }]}
             >
-              {contentByLang(lang, `दिन ${scriptNumber(day.ordinal, lang)}`, `Day ${day.ordinal}`)}
+              {contentByLang(lang, `दिन ${scriptNumber(day.ordinal, lang)}`, `Day ${day.ordinal}`, `दिवस ${scriptNumber(day.ordinal, lang)}`)}
             </Text>
           </View>
         )}
@@ -266,13 +267,14 @@ export default function ArcStrip({ city, revision, rule, calendarSystem, today: 
       {arc.durationChoices && rule.arcRole === 'sthapana' && day.phase !== 'after' && (
         <View style={[styles.section, { borderTopColor: colors.divider }]} testID="arc-duration-chooser">
           <Text style={{ fontFamily: titleFont, fontSize: 15, color: colors.ink }}>
-            {contentByLang(lang, 'कितने दिन विराजेंगे?', 'How many days will the murti stay?')}
+            {contentByLang(lang, 'कितने दिन विराजेंगे?', 'How many days will the murti stay?', 'किती दिवस विराजमान राहतील?')}
           </Text>
           <Text style={{ fontFamily: bodyFont, fontSize: 12, lineHeight: 18, color: colors.inkMuted, marginTop: 3 }}>
             {meaningByLang(
               lang,
               'परिवार और क्षेत्र के अनुसार भिन्न — जो आपके घर की परम्परा है, वही चुनें। ऐप केवल तिथि निकालता है, सुझाव नहीं देता।',
-              'Varies by family and region — choose what your household keeps. The app only computes the date; it never recommends one.'
+              'Varies by family and region — choose what your household keeps. The app only computes the date; it never recommends one.',
+              { mr: 'कुटुंब आणि प्रदेशानुसार वेगळे — तुमच्या घराची जी परंपरा आहे, तीच निवडा. ॲप फक्त तारीख काढते, सुचवत नाही.' }
             )}
           </Text>
           <View style={styles.durGrid}>
@@ -298,7 +300,7 @@ export default function ArcStrip({ city, revision, rule, calendarSystem, today: 
                   </Text>
                   {d === 10 && (
                     <Text maxFontSizeMultiplier={1.2} style={{ fontFamily: bodyFont, fontSize: 10, color: on ? colors.parchment : colors.inkMuted, marginTop: 2 }}>
-                      {contentByLang(lang, 'अनन्त चतुर्दशी', 'Anant Chaturdashi')}
+                      {contentByLang(lang, 'अनन्त चतुर्दशी', 'Anant Chaturdashi', 'अनंत चतुर्दशी')}
                     </Text>
                   )}
                 </Pressable>
@@ -313,7 +315,7 @@ export default function ArcStrip({ city, revision, rule, calendarSystem, today: 
               style={({ pressed }) => [styles.durTile, { borderColor: colors.goldTint, borderRadius: radii.md }, pressed && { opacity: 0.8 }]}
             >
               <Text maxFontSizeMultiplier={1.2} style={{ fontFamily: titleFont, fontSize: 13, color: colors.inkMuted }}>
-                {contentByLang(lang, 'बाद में', 'Decide later')}
+                {contentByLang(lang, 'बाद में', 'Decide later', 'नंतर')}
               </Text>
             </Pressable>
           </View>
@@ -325,7 +327,7 @@ export default function ArcStrip({ city, revision, rule, calendarSystem, today: 
                 <Text style={{ fontFamily: titleFont, fontSize: 13.5, color: colors.ink }}>{weekdayDate(occ.startDate, lang)}</Text>
               </View>
               <View style={[styles.kvRow, { marginTop: 6 }]}>
-                <Text style={{ fontFamily: bodyFont, fontSize: 12.5, color: colors.inkMuted }}>{contentByLang(lang, 'आपका विसर्जन', 'Your visarjan')}</Text>
+                <Text style={{ fontFamily: bodyFont, fontSize: 12.5, color: colors.inkMuted }}>{contentByLang(lang, 'आपका विसर्जन', 'Your visarjan', 'तुमचे विसर्जन')}</Text>
                 <Text style={{ fontFamily: titleFont, fontSize: 13.5, color: colors.saffronDeep }}>{weekdayDate(visarjan.date, lang)}</Text>
               </View>
               {permissionStatus === 'granted' && (
@@ -333,7 +335,8 @@ export default function ArcStrip({ city, revision, rule, calendarSystem, today: 
                   {meaningByLang(
                     lang,
                     'स्मरण: एक दिन पहले सायं 18:00 बजे और उस दिन प्रातः 07:00 बजे।',
-                    'Reminder: 18:00 the evening before and 07:00 on the day.'
+                    'Reminder: 18:00 the evening before and 07:00 on the day.',
+                    { mr: 'स्मरणपत्र: एक दिवस आधी संध्याकाळी 18:00 वाजता आणि त्या दिवशी सकाळी 07:00 वाजता.' }
                   )}
                 </Text>
               )}
@@ -383,7 +386,7 @@ export default function ArcStrip({ city, revision, rule, calendarSystem, today: 
               {contentByLang(
                 lang,
                 `${visarjanVidhi.steps.length} चरण · लगभग ${visarjanVidhi.durationHintMin} मिनट`,
-                `${visarjanVidhi.steps.length} steps · About ${visarjanVidhi.durationHintMin} min`
+                `${visarjanVidhi.steps.length} steps · About ${visarjanVidhi.durationHintMin} min`, `${visarjanVidhi.steps.length} पायऱ्या · सुमारे ${visarjanVidhi.durationHintMin} मिनिटे`
               )}
             </Text>
           </View>

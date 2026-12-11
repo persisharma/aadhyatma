@@ -57,7 +57,7 @@ export default function GitaChapterCard({
   );
   const scripture = chapter.scriptureChapter;
   const chapterTag = scripture
-    ? contentByLang(lang, `स्कन्ध ${scripture.canto} · अध्याय ${scripture.chapter}`, `Canto ${scripture.canto} · Chapter ${scripture.chapter}`)
+    ? contentByLang(lang, `स्कन्ध ${scripture.canto} · अध्याय ${scripture.chapter}`, `Canto ${scripture.canto} · Chapter ${scripture.chapter}`, `स्कंध ${scripture.canto} · अध्याय ${scripture.chapter}`)
     : `${chapterLabel} ${chapter.chapter}`;
   const verseMeta = `${chapter.verseCount} ${unitLabel}`;
 

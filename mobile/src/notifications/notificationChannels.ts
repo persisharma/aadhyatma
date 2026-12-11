@@ -47,36 +47,42 @@ export const FAMILY_CHANNEL_IDS: Readonly<Record<ChannelFamily, string>> = {
 export const LEGACY_SHARED_CHANNEL_ID = 'default';
 export const LEGACY_CHANNEL_RETIRED_KEY = '@vedansh/notif-legacy-channel-retired';
 
-const COPY: Readonly<Record<ChannelFamily, { nameHi: string; nameEn: string; descHi: string; descEn: string }>> = {
+const COPY: Readonly<Record<ChannelFamily, { nameHi: string; nameEn: string; descHi: string; descEn: string; nameMr?: string; descMr: string }>> = {
   dailyVerse: {
     nameHi: 'दैनिक भक्ति स्मरण',
     nameEn: 'Daily verse reminders',
     descHi: 'हर दिन का एक श्लोक',
     descEn: 'One verse each day',
+    nameMr: 'दैनिक भक्ती स्मरण',
+    descMr: 'दररोज एक श्लोक',
   },
   vrat: {
     nameHi: 'व्रत स्मरण',
     nameEn: 'Vrat reminders',
     descHi: 'आपके चुने हुए व्रतों की सूचना',
     descEn: 'Notices for the vrats you follow',
+    descMr: 'तुम्ही निवडलेल्या व्रतांची सूचना',
   },
   sadhana: {
     nameHi: 'संकल्प स्मरण',
     nameEn: 'Sankalp reminders',
     descHi: 'आपके संकल्प की दैनिक याद',
     descEn: 'A daily nudge for your sankalp',
+    descMr: 'तुमच्या संकल्पाची दैनिक आठवण',
   },
   routine: {
     nameHi: 'नित्य साधना स्मरण',
     nameEn: 'Daily practice reminders',
     descHi: 'आपकी नित्य साधना की याद',
     descEn: 'A nudge for your daily routine',
+    descMr: 'तुमच्या नित्य साधनेची आठवण',
   },
   muhurat: {
     nameHi: 'मुहूर्त स्मरण',
     nameEn: 'Muhurat reminders',
     descHi: 'आपके चुने हुए मुहूर्त की सूचना',
     descEn: 'Notices for the muhurats you follow',
+    descMr: 'तुम्ही निवडलेल्या मुहूर्तांची सूचना',
   },
 };
 
@@ -102,8 +108,8 @@ export async function ensureFamilyChannel(
   const c = COPY[family];
   try {
     await Notifications.setNotificationChannelAsync(id, {
-      name: contentByLang(lang, c.nameHi, c.nameEn),
-      description: contentByLang(lang, c.descHi, c.descEn),
+      name: contentByLang(lang, c.nameHi, c.nameEn, c.nameMr),
+      description: contentByLang(lang, c.descHi, c.descEn, c.descMr),
       // Pinned at creation, so it must match what these reminders had until now
       // (see the header): HIGH, vibrating, badged. The reader can lower it per
       // family in system settings — which is the point of separate channels.

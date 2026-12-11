@@ -21,8 +21,8 @@ import { contentByLang } from '@/utils/localize';
 import { useReadCoverage } from '@/utils/readCoverageStore';
 
 const groups = [
-  { ids: saptashatiPreliminaryIds, hi: 'प्रारम्भिक पाठ', en: 'Preparatory readings' },
-  { ids: saptashatiChapterIds, hi: 'सभी १३ अध्याय', en: 'All 13 chapters', testID: 'saptashati-chapter-list-heading' },
+  { ids: saptashatiPreliminaryIds, hi: 'प्रारम्भिक पाठ', en: 'Preparatory readings', mr: 'प्रारंभिक पाठ' },
+  { ids: saptashatiChapterIds, hi: 'सभी १३ अध्याय', en: 'All 13 chapters', mr: 'सर्व १३ अध्याय', testID: 'saptashati-chapter-list-heading' },
 ];
 
 function SaptashatiReadingCard({ entry, onPress }: { entry: LibraryEntry; onPress: () => void }) {
@@ -79,11 +79,11 @@ export default function SaptashatiCoreScreen({ navigation }: NativeStackScreenPr
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingHorizontal: spacing.readingGutter, gap: spacing.md, paddingBottom: 48 }}
       >
-        <ListingScope testID="saptashati-collection-scope">{contentByLang(lang, '१३ अध्याय · ७०० पारम्परिक पाठांश', '13 chapters · 700 traditionally numbered passages')}</ListingScope>
+        <ListingScope testID="saptashati-collection-scope">{contentByLang(lang, '१३ अध्याय · ७०० पारम्परिक पाठांश', '13 chapters · 700 traditionally numbered passages', '१३ अध्याय · ७०० पारंपरिक पाठांश')}</ListingScope>
         {groups.map((group) => (
           <View key={group.en} style={{ gap: spacing.md }}>
             <View testID={group.testID}>
-              <ListingSectionHeader>{contentByLang(lang, group.hi, group.en)}</ListingSectionHeader>
+              <ListingSectionHeader>{contentByLang(lang, group.hi, group.en, group.mr)}</ListingSectionHeader>
             </View>
             {group.ids.map((id) => {
               const entry = library.find((item) => item.id === id);

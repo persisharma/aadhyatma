@@ -85,13 +85,13 @@ export default function RoutineDetailScreen({ navigation, route }: Props) {
   };
 
   const reminderCaption = !isWeekday
-    ? contentByLang(lang, 'प्रतिदिन इसी समय', 'Every day at this time')
+    ? contentByLang(lang, 'प्रतिदिन इसी समय', 'Every day at this time', 'दररोज याच वेळी')
     : dayUnion.length === 0
-      ? contentByLang(lang, 'कोई दिन निर्धारित नहीं — पहले सामग्री जोड़ें', 'No days scheduled — add content first')
+      ? contentByLang(lang, 'कोई दिन निर्धारित नहीं — पहले सामग्री जोड़ें', 'No days scheduled — add content first', 'कोणताही दिवस ठरलेला नाही — आधी सामग्री जोडा')
       : contentByLang(
           lang,
           `केवल ${dayUnion.map((d) => WEEKDAY_LABELS[d].shortHi).join(' · ')} — इस साधना के दिनों पर`,
-          `Only ${dayUnion.map((d) => WEEKDAY_LABELS[d].short).join(' · ')} — this sadhana's days`
+          `Only ${dayUnion.map((d) => WEEKDAY_LABELS[d].short).join(' · ')} — this sadhana's days`, `फक्त ${dayUnion.map((d) => WEEKDAY_LABELS[d].shortHi).join(' · ')} — या साधनेच्या दिवशी`
         );
 
   return (
@@ -170,7 +170,7 @@ export default function RoutineDetailScreen({ navigation, route }: Props) {
                 accessibilityLabel="Open system settings"
               >
                 <Text style={{ fontFamily: typography.meaning.fontFamily, fontSize: 13, lineHeight: 20, color: colors.inkSoft }}>
-                  {contentByLang(lang, 'सूचनाएँ बंद हैं — Settings में सक्षम करें', 'Notifications are disabled. Tap to open Settings.')}
+                  {contentByLang(lang, 'सूचनाएँ बंद हैं — Settings में सक्षम करें', 'Notifications are disabled. Tap to open Settings.', 'सूचना बंद आहेत — Settings मध्ये चालू करा')}
                 </Text>
               </Pressable>
             ) : (
@@ -184,8 +184,8 @@ export default function RoutineDetailScreen({ navigation, route }: Props) {
                     </Text>
                     <Text style={{ fontFamily: lang === 'en' ? typography.cardMeta.fontFamily : scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: typography.cardMeta.fontSize, color: colors.inkMuted, marginTop: 2 }}>
                       {reminderOn
-                        ? contentByLang(lang, 'इस साधना के लिए सूचना', 'A nudge for this sadhana')
-                        : contentByLang(lang, 'बंद — चालू करने पर समय चुनें', 'Off by default — turn on to pick a time')}
+                        ? contentByLang(lang, 'इस साधना के लिए सूचना', 'A nudge for this sadhana', 'या साधनेसाठी सूचना')
+                        : contentByLang(lang, 'बंद — चालू करने पर समय चुनें', 'Off by default — turn on to pick a time', 'बंद — चालू केल्यावर वेळ निवडा')}
                     </Text>
                   </View>
                   <Switch

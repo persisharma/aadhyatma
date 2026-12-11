@@ -41,7 +41,7 @@ export default function KathaVachanChaptersScreen({ navigation }: Props) {
           return <ListingCard testID={`katha-chapter-${item.chapter}`}
             eyebrow={contentByLang(lang, `खंड ${item.chapter}`, `Chapter ${item.chapter}`)}
             title={contentByLang(lang, item.listTitleHi ?? item.titleHi, item.listTitleEn ?? item.titleEn)}
-            meta={contentByLang(lang, `${item.verseCount} कथाएँ`, `${item.verseCount} kathas`)}
+            meta={contentByLang(lang, `${item.verseCount} कथाएँ`, `${item.verseCount} kathas`, `${item.verseCount} कथा`)}
             wrapTitle
             fullHeightThumbnail
             thumbnail={<LibraryThumbnail source={kathaChapterThumbnails[item.chapter] ?? kathaVachanThumbnail} />}

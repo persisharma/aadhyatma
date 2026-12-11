@@ -157,10 +157,10 @@ export default function PurposeListScreen({ navigation, route }: Props) {
               <View style={{ marginRight: 12 }}><StoryIcon name="daan" size={36} /></View>
               <View style={{ flex: 1 }}>
                 <Text style={{ fontFamily: scriptTitleFont(lang, fontFamilies.devanagari), fontSize: 14.5, color: colors.ink }}>
-                  {contentByLang(lang, `${daanCause.nameHi} — इसका दान`, `${daanCause.nameEn} — the daan for it`)}
+                  {contentByLang(lang, `${daanCause.nameHi} — इसका दान`, `${daanCause.nameEn} — the daan for it`, `${daanCause.nameHi} — याचे दान`)}
                 </Text>
                 <Text style={{ fontFamily: scriptBodyFont(lang, fontFamilies.devanagari), fontSize: 12, color: colors.inkMuted, marginTop: 2 }}>
-                  {contentByLang(lang, 'महत्व से आरम्भ — दान-पुण्य', 'Begins with why — Daan Punya')}
+                  {contentByLang(lang, 'महत्व से आरम्भ — दान-पुण्य', 'Begins with why — Daan Punya', 'महत्त्वापासून आरंभ — दान-पुण्य')}
                 </Text>
               </View>
               <Text style={{ fontSize: 18, color: colors.inkMuted }}>›</Text>

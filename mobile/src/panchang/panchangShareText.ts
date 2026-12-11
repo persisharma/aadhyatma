@@ -4,6 +4,7 @@ import { transliterateDevanagari } from '@/utils/transliterate';
 import { formatClock, formatEndInstant, formatRange } from './muhuratFormat';
 import type { MuhuratDay } from './muhurat';
 import type { PanchangData, PanchangElement } from './types';
+import { MONTHS_MR, VARA_NAMES_MR } from '@/utils/dateNamesMr';
 
 const MONTHS_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const MONTHS_HI = ['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्तूबर','नवंबर','दिसंबर'];
@@ -11,7 +12,7 @@ const MONTHS_HI = ['जनवरी','फ़रवरी','मार्च','अ
 /** `26 अक्तूबर 2026`; gu/kn re-script the Devanagari month, matching the other Panchang screens. */
 export function panchangDateLabel(d: Date, lang: Lang): string {
   const months =
-    lang === 'en' ? MONTHS_EN : isDevanagariLang(lang) ? MONTHS_HI : MONTHS_HI.map((m) => transliterateDevanagari(m, lang));
+    lang === 'en' ? MONTHS_EN : lang === 'mr' ? MONTHS_MR : isDevanagariLang(lang) ? MONTHS_HI : MONTHS_HI.map((m) => transliterateDevanagari(m, lang));
   return `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
 }
 
@@ -24,7 +25,7 @@ export function panchangElementLine(e: PanchangElement, referenceDay: Date, lang
 type PanchangShare = { p: PanchangData; md: MuhuratDay; lang: Lang; cityLabel: string; isToday: boolean };
 
 const titleFor = (lang: Lang, isToday: boolean) =>
-  isToday ? contentByLang(lang, 'आज का पंचांग', "Today's Panchang") : contentByLang(lang, 'इस दिन का पंचांग', "This Day's Panchang");
+  isToday ? contentByLang(lang, 'आज का पंचांग', "Today's Panchang", 'आजचे पंचांग') : contentByLang(lang, 'इस दिन का पंचांग', "This Day's Panchang", 'या दिवसाचे पंचांग');
 
 /**
  * "Send as text" for the पूर्ण पंचांग card (design.md §33a): the day as plain lines —
@@ -32,10 +33,10 @@ const titleFor = (lang: Lang, isToday: boolean) =>
  * provider appends the download lines.
  */
 export function buildPanchangShareText({ p, md, lang, cityLabel, isToday }: PanchangShare): string {
-  const t = (hi: string, en: string) => contentByLang(lang, hi, en);
+  const t = (hi: string, en: string, mr?: string) => contentByLang(lang, hi, en, mr);
   const lines = [
     titleFor(lang, isToday),
-    `${t(p.vara.nameHi, p.vara.nameEn)}, ${panchangDateLabel(p.date, lang)} · ${t(`संवत ${p.vikramSamvat}`, `Samvat ${p.vikramSamvat}`)}`,
+    `${t(p.vara.nameHi, p.vara.nameEn, VARA_NAMES_MR[p.vara.index])}, ${panchangDateLabel(p.date, lang)} · ${t(`संवत ${p.vikramSamvat}`, `Samvat ${p.vikramSamvat}`)}`,
     '',
     `${t('तिथि', 'Tithi')}: ${panchangElementLine(p.tithi, p.date, lang)}`,
   ];

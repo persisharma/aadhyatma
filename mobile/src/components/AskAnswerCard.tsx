@@ -22,7 +22,7 @@ import type { AskAnswer, AskSuggestion, AskTarget, Localized } from '@/ask/types
 import ShareButton from './ShareButton';
 
 function loc(lang: Lang, l: Localized): string {
-  return contentByLang(lang, l.hi, l.en);
+  return contentByLang(lang, l.hi, l.en, l.mr);
 }
 
 type AnswerProps = {

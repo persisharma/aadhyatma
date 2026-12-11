@@ -19,6 +19,7 @@ import { library } from '@/data/texts';
 import { findJapamMantra } from '@/data/japam';
 import { orderTitlesByLanguage } from '@/utils/titleByLanguage';
 import type { MoreStackParamList } from '@/navigation/types';
+import { MONTHS_MR } from '@/utils/dateNamesMr';
 
 type Props = NativeStackScreenProps<MoreStackParamList, 'Profile'>;
 
@@ -122,7 +123,7 @@ export default function ProfileScreen({ navigation }: Props) {
     mode === 'lifetime'
       ? pick(lang, { hi: 'सर्वकालिक', en: 'Lifetime', gu: 'સર્વકાલિક', kn: 'ಸಾರ್ವಕಾಲಿಕ', mr: 'सार्वकालिक', te: 'సార్వకాలికం' })
       : mode === 'monthly'
-        ? `${contentByLang(lang, HI_MONTHS[today.getMonth()], EN_MONTHS[today.getMonth()])} ${today.getFullYear()}`
+        ? `${contentByLang(lang, HI_MONTHS[today.getMonth()], EN_MONTHS[today.getMonth()], MONTHS_MR[today.getMonth()])} ${today.getFullYear()}`
         : pick(lang, { hi: 'आज', en: 'Today', gu: 'આજ', kn: 'ಇಂದು', mr: 'आज', te: 'ఈరోజు' });
 
   const streak = currentStreak();

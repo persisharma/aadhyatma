@@ -21,6 +21,7 @@ import { useTheme } from '@/theme/ThemeContext';
 import { contentByLang, pick, isDevanagariLang } from '@/utils/localize';
 import { scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 import { transliterateDevanagari } from '@/utils/transliterate';
+import { MONTHS_MR } from '@/utils/dateNamesMr';
 
 type Props = NativeStackScreenProps<DaanStackParamList, 'DaanLedger'>;
 
@@ -29,6 +30,7 @@ const MONTHS_HI = ['जनवरी', 'फ़रवरी', 'मार्च', '
 
 function monthLabel(isoMonth: string, lang: Lang): string {
   const [year, month] = isoMonth.split('-').map((n) => parseInt(n, 10));
+  if (lang === 'mr') return `${MONTHS_MR[month - 1]} ${year}`;
   const hi = `${MONTHS_HI[month - 1]} ${year}`;
   if (isDevanagariLang(lang)) return hi;
   if (lang === 'en') return `${MONTHS_EN[month - 1]} ${year}`;
@@ -97,7 +99,7 @@ export default function DaanLedgerScreen({ navigation }: Props) {
   return (
     <SafeAreaView style={[styles.root, { backgroundColor: colors.background }]} edges={['top']} testID="daan-ledger-screen">
       <ReaderHeader
-        title={contentByLang(lang, 'दान-पुण्य खाता', 'Daan Punya register')}
+        title={contentByLang(lang, 'दान-पुण्य खाता', 'Daan Punya register', 'दान-पुण्य खाते')}
         variant="index"
         onBack={() => navigation.goBack()}
       />
@@ -116,7 +118,7 @@ export default function DaanLedgerScreen({ navigation }: Props) {
           style={[styles.addBtn, { backgroundColor: colors.saffron, borderRadius: radii.pill }]}
         >
           <Text style={{ fontFamily: titleFont, fontSize: 13.5, color: colors.onPrimary }}>
-            {contentByLang(lang, 'नया दान दर्ज करें', 'Record a new daan')}
+            {contentByLang(lang, 'नया दान दर्ज करें', 'Record a new daan', 'नवीन दान नोंदवा')}
           </Text>
         </Pressable>
 
@@ -126,7 +128,7 @@ export default function DaanLedgerScreen({ navigation }: Props) {
               {contentByLang(
                 lang,
                 'अभी कोई दान दर्ज नहीं है। ऊपर से पहला दान दर्ज करें, या सुदामा की कथा पढ़ें।',
-                'No daan recorded yet. Record your first one above, or read Sudama’s story.'
+                'No daan recorded yet. Record your first one above, or read Sudama’s story.', 'अजून कोणतेही दान नोंदवलेले नाही. वरून पहिले दान नोंदवा, किंवा सुदाम्याची कथा वाचा.'
               )}
             </Text>
             <Pressable
@@ -137,7 +139,7 @@ export default function DaanLedgerScreen({ navigation }: Props) {
               style={[styles.chipBtn, { borderColor: colors.saffron, borderRadius: radii.pill, alignSelf: 'center' }]}
             >
               <Text style={{ fontFamily: titleFont, fontSize: 12.5, color: colors.saffronDeep }}>
-                {contentByLang(lang, 'सुदामा का पोहा ›', 'Sudama’s poha ›')}
+                {contentByLang(lang, 'सुदामा का पोहा ›', 'Sudama’s poha ›', 'सुदाम्याचे पोहे ›')}
               </Text>
             </Pressable>
           </View>

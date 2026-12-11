@@ -37,6 +37,9 @@ import { runWhenIdle } from '@/utils/runWhenIdle';
 
 const DEVANAGARI = /[\u0900-\u097F]/;
 
+/** Marathi for the group headers (`locationSearch.ts` rows carry hi/en only), keyed by row id. */
+const HEADER_MR: Record<string, string | undefined> = { 'h-cities': 'प्रमुख शहरे', 'h-places': 'नगरे व गावे' };
+
 /**
  * City/village/pincode/GPS picker for the panchang reference location.
  *
@@ -122,12 +125,12 @@ export default function LocationPickerModal({ visible, onClose }: {
         <SafeAreaView style={styles.safe} edges={['top', 'left', 'right', 'bottom']}>
           <View style={[styles.header, { borderBottomColor: colors.divider }]}>
             <Text style={[styles.title, { color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily) }]}>
-              {contentByLang(lang, 'स्थान चुनें', 'Choose location')}
+              {contentByLang(lang, 'स्थान चुनें', 'Choose location', 'स्थान निवडा')}
             </Text>
             <Pressable
               onPress={closePicker}
               accessibilityRole="button"
-              accessibilityLabel={contentByLang(lang, 'बंद करें', 'Close')}
+              accessibilityLabel={contentByLang(lang, 'बंद करें', 'Close', 'बंद करा')}
               hitSlop={16}
               style={({ pressed }) => [styles.close, pressed && { opacity: 0.7 }]}
             >
@@ -140,7 +143,7 @@ export default function LocationPickerModal({ visible, onClose }: {
               onPress={onUseMyLocation}
               disabled={gpsStatus === 'locating'}
               accessibilityRole="button"
-              accessibilityLabel={contentByLang(lang, 'मेरा स्थान उपयोग करें', 'Use my location')}
+              accessibilityLabel={contentByLang(lang, 'मेरा स्थान उपयोग करें', 'Use my location', 'माझे स्थान वापरा')}
               style={({ pressed }) => [
                 styles.gpsRow,
                 { borderColor: colors.divider, backgroundColor: colors.parchmentSoft, borderRadius: radii.md },
@@ -151,7 +154,7 @@ export default function LocationPickerModal({ visible, onClose }: {
                 ? <ActivityIndicator size="small" color={colors.saffron} />
                 : <Text style={{ fontSize: 14 }}>📍</Text>}
               <Text style={{ fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 15, color: colors.saffronDeep }}>
-                {contentByLang(lang, 'मेरा स्थान उपयोग करें', 'Use my location')}
+                {contentByLang(lang, 'मेरा स्थान उपयोग करें', 'Use my location', 'माझे स्थान वापरा')}
               </Text>
             </Pressable>
             {gpsStatus === 'denied' && (
@@ -159,7 +162,8 @@ export default function LocationPickerModal({ visible, onClose }: {
                 {meaningByLang(
                   lang,
                   'स्थान की अनुमति नहीं मिली — नीचे अपना शहर या गाँव खोजें।',
-                  'Location permission was denied — search for your town or village below.'
+                  'Location permission was denied — search for your town or village below.',
+                  { mr: 'स्थानाची परवानगी मिळाली नाही — खाली तुमचे शहर किंवा गाव शोधा.' }
                 )}
               </Text>
             )}
@@ -167,13 +171,13 @@ export default function LocationPickerModal({ visible, onClose }: {
               <Pressable
                 onPress={() => { void Linking.openSettings().catch(() => undefined); }}
                 accessibilityRole="button"
-                accessibilityLabel={contentByLang(lang, 'सेटिंग्स खोलें', 'Open Settings')}
+                accessibilityLabel={contentByLang(lang, 'सेटिंग्स खोलें', 'Open Settings', 'सेटिंग्ज उघडा')}
                 hitSlop={10}
                 testID="location-open-settings"
                 style={({ pressed }) => [styles.settingsLink, pressed && { opacity: 0.7 }]}
               >
                 <Text style={{ fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 13, lineHeight: 20, color: colors.saffronDeep }}>
-                  {contentByLang(lang, 'सेटिंग्स खोलें', 'Open Settings')}
+                  {contentByLang(lang, 'सेटिंग्स खोलें', 'Open Settings', 'सेटिंग्ज उघडा')}
                 </Text>
               </Pressable>
             )}
@@ -182,7 +186,8 @@ export default function LocationPickerModal({ visible, onClose }: {
                 {meaningByLang(
                   lang,
                   'आपका स्थान भारत के बाहर है। पंचांग भारत के किसी स्थान के लिए बनता है — नीचे अपना शहर या गाँव खोजें।',
-                  'Your location is outside India. The Panchang is calculated for a place in India — search for your town or village below.'
+                  'Your location is outside India. The Panchang is calculated for a place in India — search for your town or village below.',
+                  { mr: 'तुमचे स्थान भारताबाहेर आहे. पंचांग भारतातील स्थानासाठी तयार होते — खाली तुमचे शहर किंवा गाव शोधा.' }
                 )}
               </Text>
             )}
@@ -191,16 +196,17 @@ export default function LocationPickerModal({ visible, onClose }: {
                 {meaningByLang(
                   lang,
                   'स्थान प्राप्त नहीं हो सका — नीचे अपना शहर या गाँव खोजें।',
-                  'Could not get your location — search for your town or village below.'
+                  'Could not get your location — search for your town or village below.',
+                  { mr: 'स्थान मिळू शकले नाही — खाली तुमचे शहर किंवा गाव शोधा.' }
                 )}
               </Text>
             )}
             <TextInput
               value={query}
               onChangeText={setQuery}
-              placeholder={contentByLang(lang, 'शहर, गाँव या पिनकोड खोजें…', 'Search city, village or pincode…')}
+              placeholder={contentByLang(lang, 'शहर, गाँव या पिनकोड खोजें…', 'Search city, village or pincode…', 'शहर, गाव किंवा पिनकोड शोधा…')}
               placeholderTextColor={colors.inkMuted}
-              accessibilityLabel={contentByLang(lang, 'शहर, गाँव या पिनकोड खोजें', 'Search city, village or pincode')}
+              accessibilityLabel={contentByLang(lang, 'शहर, गाँव या पिनकोड खोजें', 'Search city, village or pincode', 'शहर, गाव किंवा पिनकोड शोधा')}
               style={[
                 styles.search,
                 {
@@ -216,7 +222,8 @@ export default function LocationPickerModal({ visible, onClose }: {
               {meaningByLang(
                 lang,
                 'कोई भी शहर, कस्बा, गाँव (अंग्रेज़ी अक्षरों में) या पिनकोड लिखें — सूर्योदय व तिथि की गणना इसी स्थान के लिए होगी।',
-                'Type any town, village or Indian pincode — sunrise and tithi are computed for this place.'
+                'Type any town, village or Indian pincode — sunrise and tithi are computed for this place.',
+                { mr: 'कोणतेही शहर, गाव (इंग्रजी अक्षरांत) किंवा पिनकोड लिहा — सूर्योदय व तिथीची गणना याच स्थानासाठी होईल.' }
               )}
             </Text>
           </View>
@@ -233,7 +240,8 @@ export default function LocationPickerModal({ visible, onClose }: {
                     {meaningByLang(
                       lang,
                       `पिनकोड ${toDevanagariDigits(row.query)} नहीं मिला — कृपया जाँचें, या सूची से निकटतम शहर चुनें।`,
-                      `Pincode ${row.query} was not found — check the digits, or pick the nearest city from the list.`
+                      `Pincode ${row.query} was not found — check the digits, or pick the nearest city from the list.`,
+                      { mr: `पिनकोड ${toDevanagariDigits(row.query)} सापडला नाही — कृपया तपासा, किंवा यादीतून जवळचे शहर निवडा.` }
                     )}
                   </Text>
                 );
@@ -248,12 +256,14 @@ export default function LocationPickerModal({ visible, onClose }: {
                       ? meaningByLang(
                           lang,
                           'कस्बों व गाँवों के नाम अंग्रेज़ी अक्षरों में खोजें (जैसे “Shahupuri”), या पिनकोड लिखें।',
-                          'Search towns and villages in English letters (e.g. “Shahupuri”), or type the pincode.'
+                          'Search towns and villages in English letters (e.g. “Shahupuri”), or type the pincode.',
+                          { mr: 'शहरांची व गावांची नावे इंग्रजी अक्षरांत शोधा (उदा. “Shahupuri”), किंवा पिनकोड लिहा.' }
                         )
                       : meaningByLang(
                           lang,
                           'यह स्थान नहीं मिला — वर्तनी जाँचें, निकट का कस्बा खोजें, या पिनकोड लिखें।',
-                          'No place found — check the spelling, try a nearby town, or type the pincode.'
+                          'No place found — check the spelling, try a nearby town, or type the pincode.',
+                          { mr: 'हे स्थान सापडले नाही — स्पेलिंग तपासा, जवळचे शहर शोधा, किंवा पिनकोड लिहा.' }
                         )}
                   </Text>
                 );
@@ -337,7 +347,7 @@ export default function LocationPickerModal({ visible, onClose }: {
                       },
                     ]}
                   >
-                    {contentByLang(lang, row.hi, row.en)}
+                    {contentByLang(lang, row.hi, row.en, HEADER_MR[row.id])}
                   </Text>
                 );
               }

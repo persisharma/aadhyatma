@@ -79,7 +79,7 @@ export type ShareableVerse = {
 };
 
 /** One block of shareable prose; `en` may be empty, in which case `hi` is used. */
-export type ShareableProseBlock = { kind: 'heading' | 'para'; hi: string; en: string };
+export type ShareableProseBlock = { kind: 'heading' | 'para'; hi: string; en: string; mr?: string };
 
 /**
  * One choice of how much to share — "this part" or "the whole katha" (design.md §39.5).
@@ -90,6 +90,8 @@ export type ShareableProseScope = {
   /** Segment label in the sheet (`यह प्रसंग` / `This part`). */
   labelHi: string;
   labelEn: string;
+  /** Authored Marathi segment label; Marathi falls back to `labelHi` when omitted. */
+  labelMr?: string;
   /** Right half of the card's header band and the caption label (`छठ पूजा कथा · प्रसंग 1/4`). */
   headerHi: string;
   headerEn: string;
@@ -452,7 +454,7 @@ function defaultSelection(count: number): boolean[] {
 }
 
 function resolveScopes(content: ShareableProse, lang: Lang): ResolvedScope[] {
-  const t = (hi: string, en?: string) => contentByLang(lang, hi, en?.trim() ? en : hi);
+  const t = (hi: string, en?: string, mr?: string) => contentByLang(lang, hi, en?.trim() ? en : hi, mr);
   const section = t(content.sectionNameHi, content.sectionNameEn);
   return content.scopes.map((scope) => {
     const firstPara = scope.blocks.find((b) => b.kind === 'para');
@@ -462,12 +464,12 @@ function resolveScopes(content: ShareableProse, lang: Lang): ResolvedScope[] {
     return {
       raw: scope,
       header: prepared ? `${(content.sectionName ? pick(lang, content.sectionName) : contentByLang(lang, content.sectionNameHi, content.sectionNameEn))} · ${prepared.header}` : `${section} · ${t(scope.headerHi, scope.headerEn)}`,
-      labelText: prepared?.label ?? t(scope.labelHi, scope.labelEn),
+      labelText: prepared?.label ?? t(scope.labelHi, scope.labelEn, scope.labelMr),
       firstLineHi: scope.titleHi ?? fallbackHi,
       firstLineEn: scope.titleEn?.trim() ? scope.titleEn : (scope.titleHi ?? fallbackEn),
       pagination: prepared ? { pages: prepared.pages, truncated: false, budgetDp: 0 } : paginateProse({
         title: scope.titleHi ? t(scope.titleHi, scope.titleEn) : null,
-        blocks: scope.blocks.map((b) => ({ kind: b.kind, text: t(b.hi, b.en) })),
+        blocks: scope.blocks.map((b) => ({ kind: b.kind, text: t(b.hi, b.en, b.mr) })),
         lang,
       }),
     };

@@ -9,22 +9,22 @@ import { fontFamilies } from '@/theme/typography';
 import { contentByLang, meaningByLang } from '@/utils/localize';
 import { scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 
-const KOOTA_NAMES: Record<string, [string, string]> = {
+const KOOTA_NAMES: Record<string, [string, string, string?]> = {
   varna: ['वर्ण', 'Varna'],
   vashya: ['वश्य', 'Vashya'],
   tara: ['तारा', 'Tara'],
-  yoni: ['योनि', 'Yoni'],
-  grahaMaitri: ['ग्रह मैत्री', 'Graha Maitri'],
+  yoni: ['योनि', 'Yoni', 'योनी'],
+  grahaMaitri: ['ग्रह मैत्री', 'Graha Maitri', 'ग्रहमैत्री'],
   gana: ['गण', 'Gana'],
   bhakoot: ['भकूट', 'Bhakoot'],
-  nadi: ['नाड़ी', 'Nadi'],
+  nadi: ['नाड़ी', 'Nadi', 'नाडी'],
 };
 
-const BAND_NAMES: Record<string, [string, string]> = {
-  excellent: ['अति उत्तम', 'Excellent'],
-  'very-good': ['बहुत अच्छा', 'Very good'],
+const BAND_NAMES: Record<string, [string, string, string?]> = {
+  excellent: ['अति उत्तम', 'Excellent', 'अत्युत्तम'],
+  'very-good': ['बहुत अच्छा', 'Very good', 'खूप चांगले'],
   middling: ['मध्यम', 'Middling'],
-  'below-reference': ['पारम्परिक सीमा से कम', 'Below reference threshold'],
+  'below-reference': ['पारम्परिक सीमा से कम', 'Below reference threshold', 'पारंपरिक मर्यादेपेक्षा कमी'],
 };
 
 export default function GunaMilanShareCard({
@@ -52,19 +52,19 @@ export default function GunaMilanShareCard({
         <Text style={{ color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 17 }}>
           {contentByLang(lang, 'वेदांश़', 'Vedansh')}
         </Text>
-        <Text style={[styles.meta, { color: colors.inkMuted }]}>{contentByLang(lang, 'अष्टकूट मिलान', 'GUNA MILAN')}</Text>
+        <Text style={[styles.meta, { color: colors.inkMuted }]}>{contentByLang(lang, 'अष्टकूट मिलान', 'GUNA MILAN', 'अष्टकूट मिलन')}</Text>
       </View>
       <View style={[styles.rule, { backgroundColor: colors.divider }]} />
       <Text style={{ color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 17, textAlign: 'center', marginTop: 10 }}>
         {names.join('  ×  ')}
       </Text>
       <View style={[styles.scoreCircle, { borderColor: colors.saffronDeep, backgroundColor: colors.saffronTint }]}
-        accessibilityLabel={contentByLang(lang, `३६ में से ${model.total}`, `${model.total} out of 36`)}>
+        accessibilityLabel={contentByLang(lang, `३६ में से ${model.total}`, `${model.total} out of 36`, `३६ पैकी ${model.total}`)}>
         <Text style={[styles.total, { color: colors.ink }]}>{model.total}</Text>
         <Text style={[styles.outOf, { color: colors.inkMuted }]}>/ 36</Text>
       </View>
       <Text style={{ color: colors.saffronDeep, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 14, textAlign: 'center' }}>
-        {contentByLang(lang, band[0], band[1])}
+        {contentByLang(lang, band[0], band[1], band[2])}
       </Text>
       <View style={styles.grid}>
         {model.scores.map((row) => {
@@ -72,7 +72,7 @@ export default function GunaMilanShareCard({
           return (
             <View key={row.id} style={[styles.row, { borderBottomColor: colors.divider }]}>
               <Text numberOfLines={1} style={{ flex: 1, color: colors.ink, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 10 }}>
-                {contentByLang(lang, name[0], name[1])}
+                {contentByLang(lang, name[0], name[1], name[2])}
               </Text>
               <Text style={[styles.rowScore, { color: colors.ink }]}>{row.score}/{row.max}</Text>
             </View>
@@ -80,7 +80,7 @@ export default function GunaMilanShareCard({
         })}
       </View>
       <Text style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 10, lineHeight: 15, textAlign: 'center', marginTop: 'auto' }}>
-        {meaningByLang(lang, 'पारम्परिक गणना — मार्गदर्शन हेतु, निर्णय हेतु नहीं।', 'Traditional calculation — for guidance, not a decision.')}
+        {meaningByLang(lang, 'पारम्परिक गणना — मार्गदर्शन हेतु, निर्णय हेतु नहीं।', 'Traditional calculation — for guidance, not a decision.', { mr: 'पारंपरिक गणना — मार्गदर्शनासाठी, निर्णयासाठी नाही.' })}
       </Text>
       <Text style={[styles.footer, { color: colors.saffronDeep }]}>ॐ वेदांश़</Text>
     </LinearGradient>

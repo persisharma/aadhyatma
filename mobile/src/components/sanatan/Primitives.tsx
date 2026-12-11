@@ -13,7 +13,8 @@ import type { Pair } from '@/data/sanatan-parichay';
 
 export function useSanatanText() {
   const { lang } = useGitaLanguage();
-  return (pair: Pair) => contentByLang(lang, pair[0], pair[1]);
+  // Optional third slot: authored Marathi for screen chrome (lesson content has none).
+  return (pair: readonly [...Pair, string?]) => contentByLang(lang, pair[0], pair[1], pair[2]);
 }
 
 /** A page heading sits one step above the reading size; section heads use `ListingSectionHeader`. */

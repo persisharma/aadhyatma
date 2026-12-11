@@ -5,6 +5,7 @@ import { ThemeProvider } from '@/theme/ThemeContext';
 import { ScrollView } from 'react-native';
 import CalendarDatePicker, { decadeStarts, monthChipLabel } from '../CalendarDatePicker';
 import { transliterateDevanagari } from '@/utils/transliterate';
+import { MONTHS_MR } from '@/utils/dateNamesMr';
 
 /**
  * The birth-date calendar emits the same `YYYY-MM-DD` string the old text field
@@ -164,8 +165,10 @@ describe('CalendarDatePicker', () => {
     'जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून',
     'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर',
   ];
+  // Marathi shares the script but not the month names (जानेवारी, not जनवरी).
   const fullMonth = (index: number, lang: 'hi' | 'mr' | 'gu' | 'kn' | 'te') =>
-    lang === 'hi' || lang === 'mr' ? MONTHS_HI[index] : transliterateDevanagari(MONTHS_HI[index], lang);
+    lang === 'mr' ? MONTHS_MR[index]
+      : lang === 'hi' ? MONTHS_HI[index] : transliterateDevanagari(MONTHS_HI[index], lang);
 
   test.each(['hi', 'mr', 'gu', 'kn', 'te'] as const)(
     'month chips in %s never stop inside a letter',
@@ -192,6 +195,8 @@ describe('CalendarDatePicker', () => {
     expect(monthChipLabel(9, 'hi')).toBe('अक्टू');
     expect(monthChipLabel(8, 'hi')).toBe('सितं');
     expect(monthChipLabel(0, 'en')).toBe('Jan');
+    expect(monthChipLabel(0, 'mr')).toBe('जाने');
+    expect(monthChipLabel(9, 'mr')).toBe('ऑक्टो');
   });
 
   function yearList(tree: TestRenderer.ReactTestRenderer) {

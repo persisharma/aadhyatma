@@ -29,9 +29,9 @@ export default function NamkaranShareCard({ width, lang, model }: { width: numbe
       </Text>
       {shown.length ? (
         <View style={[styles.shortlist, { borderColor: colors.divider }]}>
-          <Text style={[styles.eyebrow, pillTextStyle(lang, typography.sectionLabel), { color: colors.saffronDeep }]}>{contentByLang(lang, 'चुने हुए नाम', 'SHORTLIST')}</Text>
+          <Text style={[styles.eyebrow, pillTextStyle(lang, typography.sectionLabel), { color: colors.saffronDeep }]}>{contentByLang(lang, 'चुने हुए नाम', 'SHORTLIST', 'निवडलेली नावे')}</Text>
           {shown.map((name) => <Text key={name.hi} numberOfLines={1} style={{ color: colors.ink, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 12, lineHeight: 18 }}>{name.hi} · {name.latin}</Text>)}
-          {overflow > 0 ? <Text style={[styles.aid, { color: colors.inkMuted }]}>+{overflow} {contentByLang(lang, 'और', 'more')}</Text> : null}
+          {overflow > 0 ? <Text style={[styles.aid, { color: colors.inkMuted }]}>+{overflow} {contentByLang(lang, 'और', 'more', 'आणखी')}</Text> : null}
         </View>
       ) : null}
       <View style={{ flex: 1 }} />

@@ -184,8 +184,12 @@ export function formatVratReminderContent(
     p.titleHi ? 'Visarjan reminder' : 'Vrat reminder'
   );
   if (p.kind === 'dayOf') {
+    if (lang === 'mr') return { title, body: `आज ${p.nameHi} आहे · ${p.nameEn} today` };
     if (isDevanagariLang(lang)) return { title, body: `आज ${p.nameHi} है · ${p.nameEn} today` };
-    return { title, body: contentByLang(lang, `आज ${p.nameHi} है`, `${p.nameEn} today`) };
+    return { title, body: contentByLang(lang, `आज ${p.nameHi} है`, `${p.nameEn} today`, `आज ${p.nameHi} आहे`) };
+  }
+  if (lang === 'mr') {
+    return { title, body: `${p.advanceDays === 1 ? 'उद्या' : `${p.advanceDays} दिवसांत`} ${p.nameHi} · ${p.nameEn}` };
   }
   const whenHi = p.advanceDays === 1 ? 'कल' : `${p.advanceDays} दिन में`;
   if (isDevanagariLang(lang)) return { title, body: `${whenHi} ${p.nameHi} · ${p.nameEn}` };

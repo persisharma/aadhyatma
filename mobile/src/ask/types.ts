@@ -15,7 +15,8 @@ import type {
   PanchangStackParamList,
 } from '@/navigation/types';
 
-export type Localized = { hi: string; en: string };
+/** `mr` is the authored Marathi; absent ⇒ Marathi reads the Devanagari `hi`. */
+export type Localized = { hi: string; en: string; mr?: string };
 
 /**
  * Structurally identical to `panchang/kundali.ts`'s `KundaliInput`, declared

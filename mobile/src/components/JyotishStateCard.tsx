@@ -12,10 +12,13 @@ type Props = {
   lang: Lang;
   titleHi: string;
   titleEn: string;
+  titleMr?: string;
   bodyHi: string;
   bodyEn: string;
+  bodyMr?: string;
   actionHi?: string;
   actionEn?: string;
+  actionMr?: string;
   actionAccessibilityLabel?: string;
   onAction?: () => void;
 };
@@ -25,10 +28,13 @@ export default function JyotishStateCard({
   lang,
   titleHi,
   titleEn,
+  titleMr,
   bodyHi,
   bodyEn,
+  bodyMr,
   actionHi,
   actionEn,
+  actionMr,
   actionAccessibilityLabel,
   onAction,
 }: Props) {
@@ -68,7 +74,7 @@ export default function JyotishStateCard({
           textAlign: 'center',
         }}
       >
-        {contentByLang(lang, titleHi, titleEn)}
+        {contentByLang(lang, titleHi, titleEn, titleMr)}
       </Text>
       <Text
         style={{
@@ -80,7 +86,7 @@ export default function JyotishStateCard({
           textAlign: 'center',
         }}
       >
-        {meaningByLang(lang, bodyHi, bodyEn)}
+        {meaningByLang(lang, bodyHi, bodyEn, bodyMr ? { mr: bodyMr } : undefined)}
       </Text>
       {kind === 'loading' ? (
         <View style={styles.skeletons}>
@@ -100,7 +106,7 @@ export default function JyotishStateCard({
           ]}
         >
           <Text style={[styles.actionText, { color: colors.onPrimary }]}>
-            {contentByLang(lang, actionHi, actionEn)}
+            {contentByLang(lang, actionHi, actionEn, actionMr)}
           </Text>
         </Pressable>
       ) : null}

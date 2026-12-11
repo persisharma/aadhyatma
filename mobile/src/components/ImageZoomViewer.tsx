@@ -40,7 +40,7 @@ export default function ImageZoomViewer({ visible, onClose, source, aspectRatio 
   const { lang } = useGitaLanguage();
   const insets = useSafeAreaInsets();
   const reduceMotion = useReducedMotion();
-  const t = (hi: string, en: string) => contentByLang(lang, hi, en);
+  const t = (hi: string, en: string, mr?: string) => contentByLang(lang, hi, en, mr);
 
   const [view, setView] = useState<Size>({ width: 0, height: 0 });
   const [level, setLevel] = useState(MIN_ZOOM);
@@ -161,12 +161,12 @@ export default function ImageZoomViewer({ visible, onClose, source, aspectRatio 
         {/* Light clock and battery on the night stage; restored when the viewer closes. */}
         <StatusBar barStyle="light-content" />
         <View style={styles.bar}>
-          {round('image-viewer-close', 'close', t('चित्र बन्द करें', 'Close picture'), onClose)}
+          {round('image-viewer-close', 'close', t('चित्र बन्द करें', 'Close picture', 'चित्र बंद करा'), onClose)}
           <Text accessibilityRole="header" maxFontSizeMultiplier={1.25} style={[styles.title, {
             color: colors.nightInk, fontFamily: titleFontByLang(lang), fontSize: typography.readerTitle.fontSize,
             fontStyle: isLatinLang(lang) ? 'italic' : 'normal',
           }]}>{title}</Text>
-          <Text testID="image-viewer-zoom-level" accessibilityLabel={`${t('ज़ूम', 'Zoom')} ${zoomLabel(level)}`} accessibilityLiveRegion="polite"
+          <Text testID="image-viewer-zoom-level" accessibilityLabel={`${t('ज़ूम', 'Zoom', 'झूम')} ${zoomLabel(level)}`} accessibilityLiveRegion="polite"
             style={[styles.level, { color: colors.nightInkSoft, fontFamily: typography.pageCounter.fontFamily, fontSize: typography.pageCounter.fontSize }]}>
             {zoomLabel(level)}
           </Text>
@@ -193,11 +193,11 @@ export default function ImageZoomViewer({ visible, onClose, source, aspectRatio 
         <View style={styles.footer}>
           {caption ? <Text style={{ color: colors.nightInkSoft, fontFamily: body, textAlign: 'center', ...typography.listingScope }}>{caption}</Text> : null}
           <View style={styles.controls}>
-            {round('image-viewer-zoom-out', 'minus', t('चित्र छोटा करें', 'Zoom out'), () => step(-1), level <= MIN_ZOOM + 0.01)}
+            {round('image-viewer-zoom-out', 'minus', t('चित्र छोटा करें', 'Zoom out', 'चित्र लहान करा'), () => step(-1), level <= MIN_ZOOM + 0.01)}
             <Text style={[styles.hint, { color: colors.nightInkMuted, fontFamily: body, ...(isLatinLang(lang) ? typography.listingBodyLatin : typography.listingBody) }]}>
-              {t('चुटकी या दो बार टैप से बड़ा करें', 'Pinch or double-tap to zoom')}
+              {t('चुटकी या दो बार टैप से बड़ा करें', 'Pinch or double-tap to zoom', 'पिंच करून किंवा दोनदा टॅप करून मोठे करा')}
             </Text>
-            {round('image-viewer-zoom-in', 'plus', t('चित्र बड़ा करें', 'Zoom in'), () => step(1), level >= MAX_ZOOM - 0.01)}
+            {round('image-viewer-zoom-in', 'plus', t('चित्र बड़ा करें', 'Zoom in', 'चित्र मोठे करा'), () => step(1), level >= MAX_ZOOM - 0.01)}
           </View>
         </View>
       </View>

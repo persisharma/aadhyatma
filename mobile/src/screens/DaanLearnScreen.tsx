@@ -188,11 +188,11 @@ export default function DaanLearnScreen({ navigation, route }: Props) {
         colors={[colors.cardActiveFrom, colors.cardActiveTo]}
         style={[styles.oneLine, { borderColor: colors.cardActiveBorder, borderRadius: radii.xl }, elevation.card]}
       >
-        <Text style={label(colors.saffronDeep)}>{contentByLang(lang, 'एक पंक्ति में', 'In one line')}</Text>
+        <Text style={label(colors.saffronDeep)}>{contentByLang(lang, 'एक पंक्ति में', 'In one line', 'एका ओळीत')}</Text>
         <Text style={{ fontFamily: titleFont, fontSize: 21, lineHeight: lead(21, 30), color: colors.ink, marginTop: 6 }}>{t(DAAN_LEARN_ONE_LINE)}</Text>
       </LinearGradient>
       <View>
-        <Text style={h3}>{contentByLang(lang, 'छोटे दान, जो आप शायद जानते हैं', 'Small daans you may already know')}</Text>
+        <Text style={h3}>{contentByLang(lang, 'छोटे दान, जो आप शायद जानते हैं', 'Small daans you may already know', 'छोटी दाने, जी तुम्हाला कदाचित माहीत असतील')}</Text>
         <View style={{ gap: 10 }}>
           {DAAN_LEARN_EXAMPLES.map((example) => (
             <LinearGradient key={example.cause} colors={[colors.panchangTileFrom, colors.panchangTileTo]} style={[styles.exampleRow, ...tile]}>
@@ -206,7 +206,7 @@ export default function DaanLearnScreen({ navigation, route }: Props) {
         </View>
       </View>
       <View>
-        <Text style={h3}>{contentByLang(lang, 'दान केवल धन नहीं', 'Daan is not only money')}</Text>
+        <Text style={h3}>{contentByLang(lang, 'दान केवल धन नहीं', 'Daan is not only money', 'दान म्हणजे केवळ धन नाही')}</Text>
         <View style={styles.grid3}>
           {DAAN_LEARN_NOT_MONEY.map((item) => (
             <LinearGradient key={item.label.en} colors={[colors.panchangTileFrom, colors.panchangTileTo]} style={[styles.notMoneyTile, ...tile]}>
@@ -220,7 +220,7 @@ export default function DaanLearnScreen({ navigation, route }: Props) {
           ))}
         </View>
       </View>
-      <VersePanel testID="daan-learn-veda" entry={principle('dana-sukta')} title={contentByLang(lang, 'वेद क्या कहता है', 'What the Veda says')}>
+      <VersePanel testID="daan-learn-veda" entry={principle('dana-sukta')} title={contentByLang(lang, 'वेद क्या कहता है', 'What the Veda says', 'वेद काय सांगतो')}>
         {principle('dana-sukta') ? (
           <Text style={[styles.panelMeaning, { fontFamily: bodyFont, lineHeight: lead(14, 22), color: colors.nightInkSoft }]}>
             {meaningByLang(lang, principle('dana-sukta')!.meaningHi, principle('dana-sukta')!.meaningEn)}
@@ -233,9 +233,9 @@ export default function DaanLearnScreen({ navigation, route }: Props) {
   const sattvik = principle('sattvik-daan');
   const stepTwo = (
     <>
-      <VersePanel testID="daan-learn-upanishad" entry={principle('shraddhaya-deyam')} icon={storybookSources.suktam} title={contentByLang(lang, 'उपनिषद् के छह वचन', 'The Upanishad’s six words')} />
+      <VersePanel testID="daan-learn-upanishad" entry={principle('shraddhaya-deyam')} icon={storybookSources.suktam} title={contentByLang(lang, 'उपनिषद् के छह वचन', 'The Upanishad’s six words', 'उपनिषदाची सहा वचने')} />
       <View>
-        <Text style={h3}>{contentByLang(lang, 'देने के छह ढंग, सरल शब्दों में', 'Six ways to give, in plain words')}</Text>
+        <Text style={h3}>{contentByLang(lang, 'देने के छह ढंग, सरल शब्दों में', 'Six ways to give, in plain words', 'देण्याच्या सहा पद्धती, सोप्या शब्दांत')}</Text>
         <View style={styles.grid2}>
           {DAAN_LEARN_SIX_WAYS.map((way, i) => (
             <LinearGradient
@@ -264,7 +264,7 @@ export default function DaanLearnScreen({ navigation, route }: Props) {
             <Text style={[styles.panelMeaning, { fontFamily: bodyFont, lineHeight: lead(14, 22), color: colors.nightInkSoft }]}>
               {meaningByLang(lang, sattvik.meaningHi, sattvik.meaningEn)}
             </Text>
-            <Text style={[label(colors.nightGold), { marginTop: 14 }]}>{contentByLang(lang, 'देने से पहले तीन बातें', 'Three checks before you give')}</Text>
+            <Text style={[label(colors.nightGold), { marginTop: 14 }]}>{contentByLang(lang, 'देने से पहले तीन बातें', 'Three checks before you give', 'देण्यापूर्वी तीन गोष्टी')}</Text>
             <View style={[styles.grid3, { marginTop: 8 }]}>
               {DAAN_LEARN_CHECKS.map((check) => (
                 <View key={check.word.en} style={[styles.checkTile, { backgroundColor: colors.nightGlass, borderColor: colors.nightGlassBorder, borderRadius: radii.md }]}>
@@ -277,7 +277,7 @@ export default function DaanLearnScreen({ navigation, route }: Props) {
         ) : null}
       </VersePanel>
       <View>
-        <Text style={h3}>{contentByLang(lang, 'दान के तीन प्रकार · गीता 17.20–22', 'Three kinds of giving · Gita 17.20–22')}</Text>
+        <Text style={h3}>{contentByLang(lang, 'दान के तीन प्रकार · गीता 17.20–22', 'Three kinds of giving · Gita 17.20–22', 'दानाचे तीन प्रकार · गीता 17.20–22')}</Text>
         <View style={{ gap: 8 }}>
           {DAAN_LEARN_KINDS.map((kind) => {
             const tint = kind.id === 'sattvik' ? colors.goldTint : kind.id === 'rajasik' ? colors.saffronTint : colors.avoidTint;
@@ -306,7 +306,7 @@ export default function DaanLearnScreen({ navigation, route }: Props) {
             style={({ pressed }) => [styles.outlineBtn, { borderColor: colors.saffron, borderRadius: radii.pill, marginTop: 12 }, pressed && { opacity: 0.7 }]}
           >
             <Text style={{ fontFamily: titleFont, fontSize: 14.5, lineHeight: lead(14.5, 20), color: colors.saffronDeep }}>
-              {contentByLang(lang, 'गीता 17.20–22 पढ़ें', 'Read Gita 17.20–22')}
+              {contentByLang(lang, 'गीता 17.20–22 पढ़ें', 'Read Gita 17.20–22', 'गीता 17.20–22 वाचा')}
             </Text>
           </Pressable>
         ) : null}
@@ -331,7 +331,7 @@ export default function DaanLearnScreen({ navigation, route }: Props) {
         <View style={{ paddingHorizontal: 16, paddingTop: 14, paddingBottom: 16 }}>
           <Text style={label(colors.saffronDeep)}>
             {(vaarIdx === todayIdx ? contentByLang(lang, 'आज · ', 'Today · ') : '') +
-              contentByLang(lang, `${vaar.vaarHi} · ${vaar.grahaHi} का वार`, `${vaar.vaarEn} · ${vaar.grahaEn}’s day`)}
+              contentByLang(lang, `${vaar.vaarHi} · ${vaar.grahaHi} का वार`, `${vaar.vaarEn} · ${vaar.grahaEn}’s day`, `${vaar.vaarHi} · ${vaar.grahaHi} चा वार`)}
           </Text>
           <View style={styles.itemChips}>
             {vaarSplit.tags.map((tag) => (
@@ -513,7 +513,7 @@ export default function DaanLearnScreen({ navigation, route }: Props) {
         </View>
       </LinearGradient>
       <View>
-        <Text style={h3}>{contentByLang(lang, 'प्रविष्टियाँ ऐसी दिखती हैं', 'How entries look')}</Text>
+        <Text style={h3}>{contentByLang(lang, 'प्रविष्टियाँ ऐसी दिखती हैं', 'How entries look', 'नोंदी अशा दिसतात')}</Text>
         <View style={[styles.sample, { backgroundColor: colors.parchmentSoft, borderRadius: radii.lg }]}>
           <View style={styles.sampleHead}>
             <Text style={{ fontFamily: titleFont, fontSize: 15, lineHeight: lead(15, 22), color: colors.ink }}>{t(R.sampleCat)}</Text>
@@ -548,7 +548,7 @@ export default function DaanLearnScreen({ navigation, route }: Props) {
           onPress={() => navigation.navigate('DaanLedger')}
           style={({ pressed }) => [styles.outlineBtn, { flex: 1, borderColor: colors.saffron, borderRadius: radii.pill }, pressed && { opacity: 0.7 }]}
         >
-          <Text style={{ fontFamily: titleFont, fontSize: 14.5, lineHeight: lead(14.5, 20), color: colors.saffronDeep }}>{contentByLang(lang, 'खाता खोलें', 'Open register')}</Text>
+          <Text style={{ fontFamily: titleFont, fontSize: 14.5, lineHeight: lead(14.5, 20), color: colors.saffronDeep }}>{contentByLang(lang, 'खाता खोलें', 'Open register', 'खाते उघडा')}</Text>
         </Pressable>
         <Pressable
           testID="daan-learn-record"
@@ -556,7 +556,7 @@ export default function DaanLearnScreen({ navigation, route }: Props) {
           onPress={() => navigation.navigate('DaanEntry', undefined)}
           style={({ pressed }) => [styles.outlineBtn, { flex: 1.2, backgroundColor: colors.saffronDeep, borderColor: colors.saffronDeep, borderRadius: radii.pill }, pressed && { opacity: 0.85 }]}
         >
-          <Text style={{ fontFamily: titleFont, fontSize: 15, lineHeight: lead(15, 21), color: colors.onPrimary }}>{contentByLang(lang, 'दान दर्ज करें', 'Record a daan')}</Text>
+          <Text style={{ fontFamily: titleFont, fontSize: 15, lineHeight: lead(15, 21), color: colors.onPrimary }}>{contentByLang(lang, 'दान दर्ज करें', 'Record a daan', 'दान नोंदवा')}</Text>
         </Pressable>
       </View>
     </>
@@ -565,7 +565,7 @@ export default function DaanLearnScreen({ navigation, route }: Props) {
   return (
     <SafeAreaView style={[styles.root, { backgroundColor: colors.parchment }]} edges={['top']} testID="daan-learn-screen">
       <ReaderHeader
-        title={contentByLang(lang, 'दान को समझें', 'Learn daan')}
+        title={contentByLang(lang, 'दान को समझें', 'Learn daan', 'दान समजून घ्या')}
         variant="index"
         onBack={() => navigation.goBack()}
         sideWidth={104}
@@ -574,7 +574,7 @@ export default function DaanLearnScreen({ navigation, route }: Props) {
           <Pressable
             testID="daan-learn-dwaar"
             accessibilityRole="button"
-            accessibilityLabel={contentByLang(lang, 'दान-द्वार — सत्यापित संस्थाएँ', 'Daan-dwaar — verified orgs')}
+            accessibilityLabel={contentByLang(lang, 'दान-द्वार — सत्यापित संस्थाएँ', 'Daan-dwaar — verified orgs', 'दान-द्वार — पडताळलेल्या संस्था')}
             hitSlop={6}
             onPress={() => navigation.navigate('DaanDirectory', {})}
             style={({ pressed }) => [styles.dwaar, { backgroundColor: colors.panchangTileFrom, borderColor: colors.gold, borderRadius: radii.pill }, pressed && { opacity: 0.7 }]}
@@ -600,7 +600,7 @@ export default function DaanLearnScreen({ navigation, route }: Props) {
                 testID={`daan-learn-seg-${n}`}
                 accessibilityRole="tab"
                 accessibilityState={{ selected: n === step }}
-                accessibilityLabel={`${contentByLang(lang, `चरण ${n}`, `Step ${n}`)}: ${t(entry.title)}`}
+                accessibilityLabel={`${contentByLang(lang, `चरण ${n}`, `Step ${n}`, `पायरी ${n}`)}: ${t(entry.title)}`}
                 onPress={() => goTo(n)}
                 hitSlop={{ top: 8, bottom: 8 }}
                 style={styles.segmentHit}
@@ -613,7 +613,7 @@ export default function DaanLearnScreen({ navigation, route }: Props) {
         <View style={styles.readHead}>
           <Image source={STEP_ICONS[step - 1]} style={styles.readIcon} resizeMode="contain" accessibilityElementsHidden importantForAccessibility="no" />
           <View style={{ flex: 1, minWidth: 0 }}>
-            <Text style={label(colors.saffronDeep)}>{contentByLang(lang, `चरण ${step} / ${STEP_COUNT}`, `Step ${step} of ${STEP_COUNT}`)}</Text>
+            <Text style={label(colors.saffronDeep)}>{contentByLang(lang, `चरण ${step} / ${STEP_COUNT}`, `Step ${step} of ${STEP_COUNT}`, `पायरी ${step} / ${STEP_COUNT}`)}</Text>
             <Text testID={`daan-learn-step-${step}`} accessibilityRole="header" style={{ fontFamily: titleFont, fontSize: 24, lineHeight: lead(24, 32), color: colors.ink }}>
               {t(meta.title)}
             </Text>

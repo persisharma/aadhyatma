@@ -52,13 +52,13 @@ export default function BirthDetailsForm({
   const timeKnownValid = value.time !== null && TIME_PATTERN.test(value.time);
   return (
     <View
-      accessibilityLabel={contentByLang(lang, `${roleHi} जन्म विवरण, समय IST में`, `${roleEn} birth details, time in IST`)}
+      accessibilityLabel={contentByLang(lang, `${roleHi} जन्म विवरण, समय IST में`, `${roleEn} birth details, time in IST`, `${roleHi} जन्म तपशील, वेळ IST मध्ये`)}
       style={[styles.card, { backgroundColor: colors.parchmentSoft, borderColor: colors.divider, borderRadius: radii.lg }, elevation.card]}
     >
       <View style={styles.headingRow}>
         <View style={{ flex: 1 }}>
           <Text style={{ color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 20 }}>
-            {contentByLang(lang, roleHi, roleEn)}
+            {contentByLang(lang, roleHi, roleEn, role === 'child' ? 'शिशू' : undefined)}
           </Text>
           {lang !== 'en' ? (
             <Text style={[styles.role, { color: colors.inkMuted }]}>{roleEn.toUpperCase()}</Text>
@@ -69,41 +69,41 @@ export default function BirthDetailsForm({
             onPress={onUseSaved}
             disabled={disabled}
             accessibilityRole="button"
-            accessibilityLabel={contentByLang(lang, `${roleHi} के लिए मेरे सहेजे गए कुंडली विवरण का उपयोग करें`, `Use my saved Kundali details for ${roleEn}`)}
+            accessibilityLabel={contentByLang(lang, `${roleHi} के लिए मेरे सहेजे गए कुंडली विवरण का उपयोग करें`, `Use my saved Kundali details for ${roleEn}`, `${roleHi}साठी माझे जतन केलेले कुंडली तपशील वापरा`)}
             style={[styles.saved, { borderColor: colors.saffronDeep, borderRadius: radii.pill }]}
           >
             <Text style={[styles.savedText, { color: colors.saffronDeep }]}>
-              {contentByLang(lang, 'मेरे विवरण यहाँ', 'Use my details')}
+              {contentByLang(lang, 'मेरे विवरण यहाँ', 'Use my details', 'माझे तपशील वापरा')}
             </Text>
           </Pressable>
         ) : null}
       </View>
       {role !== 'child' ? (
         <>
-          <Text style={[styles.label, { color: colors.inkMuted }]}>{contentByLang(lang, 'नाम · वैकल्पिक', 'Name · optional')}</Text>
+          <Text style={[styles.label, { color: colors.inkMuted }]}>{contentByLang(lang, 'नाम · वैकल्पिक', 'Name · optional', 'नाव · ऐच्छिक')}</Text>
           <TextField
             variant="form"
             value={value.name ?? ''}
             onChangeText={(name) => update({ name })}
             editable={!disabled}
-            placeholder={contentByLang(lang, 'नाम', 'Name')}
-            accessibilityLabel={contentByLang(lang, `${roleHi} का नाम, वैकल्पिक`, `${roleEn} name, optional`)}
+            placeholder={contentByLang(lang, 'नाम', 'Name', 'नाव')}
+            accessibilityLabel={contentByLang(lang, `${roleHi} का नाम, वैकल्पिक`, `${roleEn} name, optional`, `${roleHi}चे नाव, ऐच्छिक`)}
           />
         </>
       ) : null}
-      <Text style={[styles.label, { color: colors.inkMuted }]}>{contentByLang(lang, 'जन्म तिथि', 'Birth date')}</Text>
+      <Text style={[styles.label, { color: colors.inkMuted }]}>{contentByLang(lang, 'जन्म तिथि', 'Birth date', 'जन्मतारीख')}</Text>
       <Pressable
         onPress={() => setDatePickerVisible(true)}
         disabled={disabled}
         accessibilityRole="button"
-        accessibilityLabel={contentByLang(lang, `${roleHi} की जन्म तिथि`, `${roleEn} birth date`)}
+        accessibilityLabel={contentByLang(lang, `${roleHi} की जन्म तिथि`, `${roleEn} birth date`, `${roleHi}ची जन्मतारीख`)}
         style={[
           styles.field,
           { backgroundColor: colors.parchmentSoft, borderColor: errors.date ? colors.avoid : colors.divider, borderRadius: radii.md },
         ]}
       >
         <Text style={{ color: value.date ? colors.ink : colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 15 }}>
-          {value.date ? formatBirthDate(value.date) : contentByLang(lang, 'तिथि चुनें', 'Select date')}
+          {value.date ? formatBirthDate(value.date) : contentByLang(lang, 'तिथि चुनें', 'Select date', 'तारीख निवडा')}
         </Text>
         <Text style={{ color: colors.saffronDeep, fontSize: 16 }}>▾</Text>
       </Pressable>
@@ -117,42 +117,42 @@ export default function BirthDetailsForm({
       />
       {/* The picker's `label` distinguishes the two roles for tests/a11y. */}
       <View style={styles.timeHeading}>
-        <Text style={[styles.label, styles.timeLabel, { color: colors.inkMuted }]}>{contentByLang(lang, 'जन्म समय · IST', 'Birth time · IST')}</Text>
+        <Text style={[styles.label, styles.timeLabel, { color: colors.inkMuted }]}>{contentByLang(lang, 'जन्म समय · IST', 'Birth time · IST', 'जन्मवेळ · IST')}</Text>
         <Pressable
           onPress={() => update({ time: value.time === null ? '' : null })}
           disabled={disabled}
           accessibilityRole="checkbox"
           accessibilityState={{ checked: value.time === null }}
-          accessibilityLabel={contentByLang(lang, `${roleHi} का जन्म समय ज्ञात नहीं`, `${roleEn} birth time unknown`)}
+          accessibilityLabel={contentByLang(lang, `${roleHi} का जन्म समय ज्ञात नहीं`, `${roleEn} birth time unknown`, `${roleHi}ची जन्मवेळ माहीत नाही`)}
           style={styles.unknown}
         >
           <Text style={[styles.check, { color: colors.saffronDeep }]}>{value.time === null ? '☑' : '☐'}</Text>
-          <Text style={[styles.unknownText, { color: colors.ink }]}>{contentByLang(lang, 'ज्ञात नहीं', 'Unknown')}</Text>
+          <Text style={[styles.unknownText, { color: colors.ink }]}>{contentByLang(lang, 'ज्ञात नहीं', 'Unknown', 'माहीत नाही')}</Text>
         </Pressable>
       </View>
       {value.time === null ? (
         <Text style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 12, lineHeight: 18 }}>
-          {meaningByLang(lang, 'पूरे IST दिन की सभी सम्भावनाएँ जाँची जाएँगी; दोपहर का समय नहीं माना जाएगा।', 'Every possibility across the IST civil day will be checked; noon is never assumed.')}
+          {meaningByLang(lang, 'पूरे IST दिन की सभी सम्भावनाएँ जाँची जाएँगी; दोपहर का समय नहीं माना जाएगा।', 'Every possibility across the IST civil day will be checked; noon is never assumed.', { mr: 'संपूर्ण IST दिवसातील सर्व शक्यता तपासल्या जातील; दुपारची वेळ गृहीत धरली जाणार नाही.' })}
         </Text>
       ) : (
         <Pressable
           onPress={() => setTimeOpen(true)}
           disabled={disabled}
           accessibilityRole="button"
-          accessibilityLabel={contentByLang(lang, `${roleHi} का जन्म समय चुनें`, `Set ${roleEn} birth time`)}
+          accessibilityLabel={contentByLang(lang, `${roleHi} का जन्म समय चुनें`, `Set ${roleEn} birth time`, `${roleHi}ची जन्मवेळ निवडा`)}
           style={[
             styles.field,
             { backgroundColor: colors.parchmentSoft, borderColor: errors.time ? colors.avoid : colors.divider, borderRadius: radii.md },
           ]}
         >
           <Text style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 15 }}>
-            {timeKnownValid ? value.time : contentByLang(lang, 'समय चुनें', 'Select time')}
+            {timeKnownValid ? value.time : contentByLang(lang, 'समय चुनें', 'Select time', 'वेळ निवडा')}
           </Text>
           <Text style={{ color: colors.saffronDeep, fontSize: 16 }}>▾</Text>
         </Pressable>
       )}
       {timeOpen && value.time !== null && (
-        <BirthTimeDialog value={value.time} lang={lang} label={contentByLang(lang, `${roleHi} का जन्म समय`, `${roleEn} birth time`)}
+        <BirthTimeDialog value={value.time} lang={lang} label={contentByLang(lang, `${roleHi} का जन्म समय`, `${roleEn} birth time`, `${roleHi}ची जन्मवेळ`)}
           onClose={() => setTimeOpen(false)}
           onConfirm={(time) => { update({ time }); setTimeOpen(false); }}
         />

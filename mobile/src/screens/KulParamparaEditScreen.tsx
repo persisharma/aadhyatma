@@ -151,9 +151,9 @@ export default function KulParamparaEditScreen({ navigation }: Props) {
     }
   };
 
-  const sectionHead = (labelHi: string, labelEn: string) => (
+  const sectionHead = (labelHi: string, labelEn: string, labelMr?: string) => (
     <Text style={[styles.sectionHead, { color: colors.inkMuted }]} maxFontSizeMultiplier={CHROME_FONT_CAP}>
-      {contentByLang(lang, labelHi, labelEn)}
+      {contentByLang(lang, labelHi, labelEn, labelMr)}
     </Text>
   );
 
@@ -221,7 +221,7 @@ export default function KulParamparaEditScreen({ navigation }: Props) {
       <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
         <ReaderHeader
           variant="index"
-          title={contentByLang(lang, 'कुल परम्परा — सम्पादन', 'Kul Parampara — Edit')}
+          title={contentByLang(lang, 'कुल परम्परा — सम्पादन', 'Kul Parampara — Edit', 'कुल परंपरा — संपादन')}
           onBack={() => navigation.goBack()}
         />
         <KeyboardAwareScrollView
@@ -234,7 +234,7 @@ export default function KulParamparaEditScreen({ navigation }: Props) {
             {contentByLang(
               lang,
               'जो आपके परिवार में कहा जाता है, वही चुनें। ऐप अनुमान नहीं लगाता।',
-              'Choose what your family has always said. The app never guesses.'
+              'Choose what your family has always said. The app never guesses.', 'तुमच्या कुटुंबात जे सांगितले जाते, तेच निवडा. ॲप अंदाज लावत नाही.'
             )}
           </Text>
           <View style={styles.kindRow}>
@@ -312,13 +312,13 @@ export default function KulParamparaEditScreen({ navigation }: Props) {
               setKuldevCustom(text);
               if (text.trim()) setDeityId(undefined);
             }}
-            placeholder={contentByLang(lang, 'सूची में नहीं हैं — नाम स्वयं लिखें', 'Not in the list — write the name yourself')}
+            placeholder={contentByLang(lang, 'सूची में नहीं हैं — नाम स्वयं लिखें', 'Not in the list — write the name yourself', 'यादीत नाही — नाव स्वतः लिहा')}
             placeholderTextColor={colors.inkMuted}
             accessibilityLabel="Kuldev name, free text"
             style={inputStyle}
           />
 
-          {sectionHead('कुल मन्दिर', 'FAMILY TEMPLE')}
+          {sectionHead('कुल मन्दिर', 'FAMILY TEMPLE', 'कुल मंदिर')}
           {selectedTemple ? (
             selectedChip(
               contentByLang(lang, `${selectedTemple.nameHi} · ${selectedTemple.cityHi}`, `${selectedTemple.nameEn} · ${selectedTemple.cityEn}`),
@@ -330,7 +330,7 @@ export default function KulParamparaEditScreen({ navigation }: Props) {
               <TextInput
                 value={templeQuery}
                 onChangeText={setTempleQuery}
-                placeholder={contentByLang(lang, 'तीर्थ सूची में खोजें, या नाम स्वयं लिखें', 'Search the Theerth registry, or write the name')}
+                placeholder={contentByLang(lang, 'तीर्थ सूची में खोजें, या नाम स्वयं लिखें', 'Search the Theerth registry, or write the name', 'तीर्थ यादीत शोधा, किंवा नाव स्वतः लिहा')}
                 placeholderTextColor={colors.inkMuted}
                 accessibilityLabel="Family temple, search or free text"
                 style={inputStyle}
@@ -352,7 +352,7 @@ export default function KulParamparaEditScreen({ navigation }: Props) {
                   {contentByLang(
                     lang,
                     'सूची में न मिले तो लिखा हुआ नाम ही सहेजा जाएगा।',
-                    'If it is not in the registry, the typed name is saved as-is.'
+                    'If it is not in the registry, the typed name is saved as-is.', 'यादीत न मिळाल्यास लिहिलेले नावच जतन केले जाईल.'
                   )}
                 </Text>
               )}
@@ -363,7 +363,7 @@ export default function KulParamparaEditScreen({ navigation }: Props) {
           <TextInput
             value={gotra}
             onChangeText={setGotra}
-            placeholder={contentByLang(lang, 'जैसे — भारद्वाज (वैकल्पिक)', 'e.g. Bharadwaj (optional)')}
+            placeholder={contentByLang(lang, 'जैसे — भारद्वाज (वैकल्पिक)', 'e.g. Bharadwaj (optional)', 'उदा. — भारद्वाज (ऐच्छिक)')}
             placeholderTextColor={colors.inkMuted}
             accessibilityLabel="Gotra, free text"
             style={inputStyle}
@@ -381,7 +381,7 @@ export default function KulParamparaEditScreen({ navigation }: Props) {
               <TextInput
                 value={vratQuery}
                 onChangeText={setVratQuery}
-                placeholder={contentByLang(lang, 'व्रत-पर्व सूची में खोजें, या स्वयं लिखें', 'Search the vrat catalog, or write it yourself')}
+                placeholder={contentByLang(lang, 'व्रत-पर्व सूची में खोजें, या स्वयं लिखें', 'Search the vrat catalog, or write it yourself', 'व्रत-सण यादीत शोधा, किंवा स्वतः लिहा')}
                 placeholderTextColor={colors.inkMuted}
                 accessibilityLabel="Family observance, search or free text"
                 style={inputStyle}
@@ -403,21 +403,21 @@ export default function KulParamparaEditScreen({ navigation }: Props) {
                   {contentByLang(
                     lang,
                     'नियम से जुड़ने पर हर वर्ष की तिथि स्वयं निकलेगी; लिखा हुआ पाठ बिना तिथि के सहेजा जाएगा।',
-                    'Linked to a rule it dates itself every year; free text is saved un-dated.'
+                    'Linked to a rule it dates itself every year; free text is saved un-dated.', 'नियमाशी जोडल्यास दरवर्षीची तिथी आपोआप निघेल; लिहिलेला मजकूर तिथीशिवाय जतन केला जाईल.'
                   )}
                 </Text>
               )}
             </>
           )}
 
-          {sectionHead('परिवार की बात', 'IN THE FAMILY’S WORDS')}
+          {sectionHead('परिवार की बात', 'IN THE FAMILY’S WORDS', 'कुटुंबाच्या शब्दांत')}
           <TextInput
             value={notes}
             onChangeText={setNotes}
             placeholder={contentByLang(
               lang,
               'जो केवल परिवार जानता है — मन्नत, रीति, कोई बात…',
-              'What only the family knows — a vow, a custom, a story…'
+              'What only the family knows — a vow, a custom, a story…', 'जे फक्त कुटुंबाला माहीत आहे — नवस, रीत, एखादी गोष्ट…'
             )}
             placeholderTextColor={colors.inkMuted}
             multiline
@@ -427,7 +427,7 @@ export default function KulParamparaEditScreen({ navigation }: Props) {
 
           {saveError && (
             <Text style={{ fontFamily: bodyFont, fontSize: 13, color: colors.saffronDeep, marginTop: 10, textAlign: 'center' }}>
-              {contentByLang(lang, 'सहेजा नहीं जा सका — फिर प्रयास करें।', 'Could not save — try again.')}
+              {contentByLang(lang, 'सहेजा नहीं जा सका — फिर प्रयास करें।', 'Could not save — try again.', 'जतन करता आले नाही — पुन्हा प्रयत्न करा.')}
             </Text>
           )}
 
@@ -444,7 +444,7 @@ export default function KulParamparaEditScreen({ navigation }: Props) {
             ]}
           >
             <Text style={{ fontFamily: titleFont, fontSize: 14, color: colors.onPrimary }}>
-              {contentByLang(lang, saving ? 'सहेजा जा रहा है…' : 'सहेजें', saving ? 'Saving…' : 'Save')}
+              {contentByLang(lang, saving ? 'सहेजा जा रहा है…' : 'सहेजें', saving ? 'Saving…' : 'Save', saving ? 'जतन होत आहे…' : 'जतन करा')}
             </Text>
           </Pressable>
 
@@ -452,7 +452,7 @@ export default function KulParamparaEditScreen({ navigation }: Props) {
             {contentByLang(
               lang,
               'गोत्र से कुलदेवता का अनुमान कभी नहीं लगाया जाता — न जाति, न समुदाय का कोई वर्गीकरण।',
-              'The kuldev is never guessed from the gotra — no caste or community classification exists here.'
+              'The kuldev is never guessed from the gotra — no caste or community classification exists here.', 'गोत्रावरून कुलदेवतेचा अंदाज कधीच लावला जात नाही — जात किंवा समुदायाचे कोणतेही वर्गीकरण नाही.'
             )}
           </Text>
         </KeyboardAwareScrollView>

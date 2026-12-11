@@ -29,12 +29,13 @@ import { getNextOccurrence, getRuleById } from '@/panchang/vratCatalog';
 import { fold } from '../fold';
 import { observanceIdsFor } from '../lexicon';
 import type { AskAction, AskContext, AskIntent, AskLine, LexEntry, Localized, ResolvedSlots } from '../types';
+import { VARA_NAMES_MR } from '@/utils/dateNamesMr';
 
 /* ------------------------------------------------------------------ */
 /*  helpers                                                            */
 /* ------------------------------------------------------------------ */
 
-const L = (hi: string, en: string): Localized => ({ hi, en });
+const L = (hi: string, en: string, mr?: string): Localized => (mr ? { hi, en, mr } : { hi, en });
 
 function dayAt(ctx: AskContext, offset = 0): Date {
   const d = new Date(ctx.now);
@@ -51,16 +52,16 @@ function panchangFor(ctx: AskContext, date: Date): PanchangData {
 }
 
 function dateLabel(d: Date, ctx: AskContext): Localized {
-  return L(formatShortDate(d, 'hi'), formatShortDate(d, 'en'));
+  return L(formatShortDate(d, 'hi'), formatShortDate(d, 'en'), formatShortDate(d, 'mr'));
 }
 
 function relDay(offset: number | undefined): Localized {
-  if (offset === 1) return L('कल', 'Tomorrow');
-  if (offset === 2) return L('परसों', 'Day after tomorrow');
+  if (offset === 1) return L('कल', 'Tomorrow', 'उद्या');
+  if (offset === 2) return L('परसों', 'Day after tomorrow', 'परवा');
   return L('आज', 'Today');
 }
 
-const observanceAction = (ruleId: string, label = L('विवरण', 'Details')): AskAction => ({
+const observanceAction = (ruleId: string, label = L('विवरण', 'Details', 'तपशील')): AskAction => ({
   label,
   target: { tab: 'panchang', screen: 'ObservanceDetail', params: { ruleId } },
 });
@@ -124,19 +125,19 @@ const panchangDay: AskIntent = {
     const p = panchangFor(ctx, date);
     const obs = getObservancesForDate(date, ctx.calendarSystem, ctx.location);
     const lines = [
-      { label: L('तिथि', 'Tithi'), value: L(`${PAKSHA_NAMES_HI[p.tithi.paksha]} ${p.tithi.nameHi}`, `${PAKSHA_NAMES_EN[p.tithi.paksha]} ${p.tithi.nameEn}`) },
-      { label: L('नक्षत्र', 'Nakshatra'), value: L(p.nakshatra.endTime ? `${p.nakshatra.nameHi} · ${formatClock(p.nakshatra.endTime)} तक` : p.nakshatra.nameHi, p.nakshatra.endTime ? `${p.nakshatra.nameEn} · until ${formatClock(p.nakshatra.endTime)}` : p.nakshatra.nameEn) },
+      { label: L('तिथि', 'Tithi', 'तिथी'), value: L(`${PAKSHA_NAMES_HI[p.tithi.paksha]} ${p.tithi.nameHi}`, `${PAKSHA_NAMES_EN[p.tithi.paksha]} ${p.tithi.nameEn}`) },
+      { label: L('नक्षत्र', 'Nakshatra'), value: L(p.nakshatra.endTime ? `${p.nakshatra.nameHi} · ${formatClock(p.nakshatra.endTime)} तक` : p.nakshatra.nameHi, p.nakshatra.endTime ? `${p.nakshatra.nameEn} · until ${formatClock(p.nakshatra.endTime)}` : p.nakshatra.nameEn, p.nakshatra.endTime ? `${p.nakshatra.nameHi} · ${formatClock(p.nakshatra.endTime)} पर्यंत` : undefined) },
       { label: L('मास', 'Month'), value: L(`${p.lunarMonth.nameHi}${p.lunarMonth.isAdhik ? ' (अधिक)' : ''}`, `${p.lunarMonth.nameEn}${p.lunarMonth.isAdhik ? ' (Adhik)' : ''}`) },
       { label: L('संवत्', 'Samvat'), value: L(`विक्रम ${p.vikramSamvat}`, `Vikram ${p.vikramSamvat}`) },
     ];
     if (obs.length > 0) {
-      lines.push({ label: L('पर्व', 'Observance'), value: L(obs.map((o) => o.rule.nameHi).join(' · '), obs.map((o) => o.rule.nameEn).join(' · ')) });
+      lines.push({ label: L('पर्व', 'Observance', 'सण'), value: L(obs.map((o) => o.rule.nameHi).join(' · '), obs.map((o) => o.rule.nameEn).join(' · ')) });
     }
     const rel = relDay(offset);
     return {
       intentId: this.id,
       family: 'panchang',
-      tag: L(`${rel.hi} · ${p.vara.nameHi}`, `${rel.en} · ${p.vara.nameEn}`),
+      tag: L(`${rel.hi} · ${p.vara.nameHi}`, `${rel.en} · ${p.vara.nameEn}`, rel.mr ? `${rel.mr} · ${VARA_NAMES_MR[p.vara.index]}` : undefined),
       headline: L(`${PAKSHA_NAMES_HI[p.tithi.paksha]} ${p.tithi.nameHi}`, `${PAKSHA_NAMES_EN[p.tithi.paksha]} ${p.tithi.nameEn}`),
       sub: dateLabel(date, ctx),
       lines,
@@ -145,10 +146,10 @@ const panchangDay: AskIntent = {
         `sunrise ${formatClock(p.sunrise)} · tithi at sunrise · astronomy-engine`,
       ],
       basis: [
-        L(`${ctx.location.cityId ? 'आपके शहर' : 'आपके स्थान'} के सूर्योदय (${formatClock(p.sunrise)}) के समय की तिथि`, `Tithi prevailing at local sunrise (${formatClock(p.sunrise)})`),
+        L(`${ctx.location.cityId ? 'आपके शहर' : 'आपके स्थान'} के सूर्योदय (${formatClock(p.sunrise)}) के समय की तिथि`, `Tithi prevailing at local sunrise (${formatClock(p.sunrise)})`, `${ctx.location.cityId ? 'तुमच्या शहरातील' : 'तुमच्या ठिकाणच्या'} सूर्योदयाच्या (${formatClock(p.sunrise)}) वेळची तिथी`),
       ],
       actions: [
-        { label: L('पंचांग खोलें', 'Open Panchang'), target: { tab: 'panchang', screen: 'PanchangHome', params: { dateMs: date.getTime() } } },
+        { label: L('पंचांग खोलें', 'Open Panchang', 'पंचांग उघडा'), target: { tab: 'panchang', screen: 'PanchangHome', params: { dateMs: date.getTime() } } },
         ...obs.slice(0, 1).map((o) => observanceAction(o.rule.id, L(o.rule.nameHi, o.rule.nameEn))),
       ],
       confidence: 'exact',
@@ -188,19 +189,19 @@ const muhuratNow: AskIntent = {
       const { nowChoghadiya, nowKaal } = classifyNow(md, ctx.now);
       if (nowChoghadiya) {
         lines.unshift({
-          label: L('अभी', 'Now'),
-          value: L(`${nowChoghadiya.nameHi} चौघड़िया · ${formatClock(nowChoghadiya.end)} तक`, `${nowChoghadiya.nameEn} choghadiya · until ${formatClock(nowChoghadiya.end)}`),
+          label: L('अभी', 'Now', 'आता'),
+          value: L(`${nowChoghadiya.nameHi} चौघड़िया · ${formatClock(nowChoghadiya.end)} तक`, `${nowChoghadiya.nameEn} choghadiya · until ${formatClock(nowChoghadiya.end)}`, `${nowChoghadiya.nameHi} चौघडिया · ${formatClock(nowChoghadiya.end)} पर्यंत`),
           tone: nowChoghadiya.quality === 'avoid' ? 'avoid' : 'neutral',
         });
       }
       if (nowKaal) {
-        lines.unshift({ label: L('सावधान', 'Note'), value: L(`अभी ${nowKaal.nameHi} चल रहा है · ${formatClock(nowKaal.end)} तक`, `${nowKaal.nameEn} is running · until ${formatClock(nowKaal.end)}`), tone: 'avoid' as const });
+        lines.unshift({ label: L('सावधान', 'Note'), value: L(`अभी ${nowKaal.nameHi} चल रहा है · ${formatClock(nowKaal.end)} तक`, `${nowKaal.nameEn} is running · until ${formatClock(nowKaal.end)}`, `आता ${nowKaal.nameHi} सुरू आहे · ${formatClock(nowKaal.end)} पर्यंत`), tone: 'avoid' as const });
       }
     }
     return {
       intentId: this.id,
       family: 'muhurat',
-      tag: L(`${rel.hi} · ${p.vara.nameHi}`, `${rel.en} · ${p.vara.nameEn}`),
+      tag: L(`${rel.hi} · ${p.vara.nameHi}`, `${rel.en} · ${p.vara.nameEn}`, rel.mr ? `${rel.mr} · ${VARA_NAMES_MR[p.vara.index]}` : undefined),
       headline: L(`राहु काल ${formatRange(md.rahu.start, md.rahu.end)}`, `Rahu Kaal ${formatRange(md.rahu.start, md.rahu.end)}`),
       sub: dateLabel(date, ctx),
       lines,
@@ -209,10 +210,10 @@ const muhuratNow: AskIntent = {
         'Choghadiya · Rahu Kaal · Abhijit — pure, DrikPanchang wheel',
       ],
       basis: [
-        L(`सूर्योदय ${formatClock(p.sunrise)} · सूर्यास्त ${formatClock(p.sunset)} · ${p.vara.nameHi}`, `Sunrise ${formatClock(p.sunrise)} · sunset ${formatClock(p.sunset)} · ${p.vara.nameEn}`),
-        L('दिन को आठ भागों में बाँटकर वार के क्रम से चौघड़िया, राहु काल और अभिजित निकाले गए', 'Day split into eight parts; choghadiya, Rahu Kaal and Abhijit follow the weekday order'),
+        L(`सूर्योदय ${formatClock(p.sunrise)} · सूर्यास्त ${formatClock(p.sunset)} · ${p.vara.nameHi}`, `Sunrise ${formatClock(p.sunrise)} · sunset ${formatClock(p.sunset)} · ${p.vara.nameEn}`, `सूर्योदय ${formatClock(p.sunrise)} · सूर्यास्त ${formatClock(p.sunset)} · ${VARA_NAMES_MR[p.vara.index]}`),
+        L('दिन को आठ भागों में बाँटकर वार के क्रम से चौघड़िया, राहु काल और अभिजित निकाले गए', 'Day split into eight parts; choghadiya, Rahu Kaal and Abhijit follow the weekday order', 'दिवसाचे आठ भाग करून वाराच्या क्रमानुसार चौघडिया, राहु काल आणि अभिजित काढले'),
       ],
-      actions: [{ label: L('आज का मुहूर्त', 'Daily Muhurat'), target: { tab: 'panchang', screen: 'MuhuratDetail', params: { dateMs: date.getTime() } } }],
+      actions: [{ label: L('आज का मुहूर्त', 'Daily Muhurat', 'आजचा मुहूर्त'), target: { tab: 'panchang', screen: 'MuhuratDetail', params: { dateMs: date.getTime() } } }],
       confidence: 'exact',
     };
   },
@@ -243,12 +244,12 @@ const observanceNext: AskIntent = {
         return {
           intentId: this.id,
           family: 'observance',
-          tag: L(rel.hi, rel.en),
-          headline: L(`हाँ — ${rel.hi} ${on.rule.nameHi} है`, `Yes — ${on.rule.nameEn} is ${rel.en.toLowerCase()}`),
+          tag: L(rel.hi, rel.en, rel.mr),
+          headline: L(`हाँ — ${rel.hi} ${on.rule.nameHi} है`, `Yes — ${on.rule.nameEn} is ${rel.en.toLowerCase()}`, `होय — ${rel.mr ?? rel.hi} ${on.rule.nameHi} आहे`),
           sub: dateLabel(date, ctx),
-          lines: [{ label: L('पर्व', 'Observance'), value: L(on.rule.nameHi, on.rule.nameEn) }],
+          lines: [{ label: L('पर्व', 'Observance', 'सण'), value: L(on.rule.nameHi, on.rule.nameEn) }],
           working: [`getObservancesForDate(${date.toDateString()}) ∋ ${on.rule.id}`],
-          actions: [observanceAction(on.rule.id, L('व्रत विवरण', 'Details'))],
+          actions: [observanceAction(on.rule.id, L('व्रत विवरण', 'Details', 'व्रत तपशील'))],
           confidence: 'exact',
         };
       }
@@ -257,10 +258,10 @@ const observanceNext: AskIntent = {
       return {
         intentId: this.id,
         family: 'observance',
-        tag: L(rel.hi, rel.en),
-        headline: L(`नहीं — अगली ${entry.label} ${formatShortDate(nxt.date, 'hi')} को है`, `No — the next ${entry.isClass ? entry.label : nxt.rule.nameEn} is on ${formatShortDate(nxt.date, 'en')}`),
+        tag: L(rel.hi, rel.en, rel.mr),
+        headline: L(`नहीं — अगली ${entry.label} ${formatShortDate(nxt.date, 'hi')} को है`, `No — the next ${entry.isClass ? entry.label : nxt.rule.nameEn} is on ${formatShortDate(nxt.date, 'en')}`, `नाही — पुढील ${entry.label} ${formatShortDate(nxt.date, 'mr')} रोजी आहे`),
         sub: L(nxt.rule.nameHi, nxt.rule.nameEn),
-        lines: [{ label: L('तिथि', 'Date'), value: dateLabel(nxt.date, ctx) }],
+        lines: [{ label: L('तिथि', 'Date', 'तारीख'), value: dateLabel(nxt.date, ctx) }],
         working: [`getObservancesForDate(${date.toDateString()}) ∌ ${observanceIdsFor(entry).length} rule(s)`, `getNextOccurrence → ${nxt.rule.id} @ ${nxt.date.toDateString()}`],
         actions: [observanceAction(nxt.rule.id)],
         confidence: 'exact',
@@ -272,14 +273,14 @@ const observanceNext: AskIntent = {
     const isToday = nxt.date.getTime() === dayAt(ctx, 0).getTime();
     const upvas = nxt.rule.upvasId ? getUpvasInfo(nxt.rule.upvasId) : null;
     const lines = [
-      { label: L('तिथि', 'Date'), value: L(`${formatShortDate(nxt.date, 'hi')} · ${panchangFor(ctx, nxt.date).vara.nameHi}`, `${formatShortDate(nxt.date, 'en')} · ${panchangFor(ctx, nxt.date).vara.nameEn}`) },
+      { label: L('तिथि', 'Date', 'तारीख'), value: L(`${formatShortDate(nxt.date, 'hi')} · ${panchangFor(ctx, nxt.date).vara.nameHi}`, `${formatShortDate(nxt.date, 'en')} · ${panchangFor(ctx, nxt.date).vara.nameEn}`, `${formatShortDate(nxt.date, 'mr')} · ${panchangFor(ctx, nxt.date).vara.nameHi}`) },
     ];
-    if (upvas?.parana) lines.push({ label: L('पारण', 'Parana'), value: L(upvas.parana.textHi, upvas.parana.textEn) });
+    if (upvas?.parana) lines.push({ label: L('पारण', 'Parana', 'पारणे'), value: L(upvas.parana.textHi, upvas.parana.textEn) });
     return {
       intentId: this.id,
       family: 'observance',
-      tag: L(entry.isClass ? 'अगली' : 'तिथि', entry.isClass ? 'Next' : 'Date'),
-      headline: L(isToday ? `आज — ${nxt.rule.nameHi}` : `${nxt.rule.nameHi} — ${formatShortDate(nxt.date, 'hi')}`, isToday ? `Today — ${nxt.rule.nameEn}` : `${nxt.rule.nameEn} — ${formatShortDate(nxt.date, 'en')}`),
+      tag: L(entry.isClass ? 'अगली' : 'तिथि', entry.isClass ? 'Next' : 'Date', entry.isClass ? 'पुढील' : 'तारीख'),
+      headline: L(isToday ? `आज — ${nxt.rule.nameHi}` : `${nxt.rule.nameHi} — ${formatShortDate(nxt.date, 'hi')}`, isToday ? `Today — ${nxt.rule.nameEn}` : `${nxt.rule.nameEn} — ${formatShortDate(nxt.date, 'en')}`, isToday ? undefined : `${nxt.rule.nameHi} — ${formatShortDate(nxt.date, 'mr')}`),
       sub: nxt.rule.shortDescriptionHi ? L(nxt.rule.shortDescriptionHi, nxt.rule.shortDescriptionEn) : undefined,
       lines,
       working: [
@@ -287,10 +288,10 @@ const observanceNext: AskIntent = {
         `getNextOccurrence(from ${dayAt(ctx, 0).toDateString()}, ${ctx.calendarSystem}) → ${nxt.date.toDateString()}`,
       ],
       basis: [
-        L(`आज से आगे पंचांग में ${nxt.rule.nameHi} की अगली तिथि खोजी गई (${ctx.calendarSystem === 'amanta' ? 'अमांत' : 'पूर्णिमांत'} पद्धति)`, `Searched the panchang forward from today for the next ${nxt.rule.nameEn} (${ctx.calendarSystem === 'amanta' ? 'amanta' : 'purnimanta'} calendar)`),
+        L(`आज से आगे पंचांग में ${nxt.rule.nameHi} की अगली तिथि खोजी गई (${ctx.calendarSystem === 'amanta' ? 'अमांत' : 'पूर्णिमांत'} पद्धति)`, `Searched the panchang forward from today for the next ${nxt.rule.nameEn} (${ctx.calendarSystem === 'amanta' ? 'amanta' : 'purnimanta'} calendar)`, `आजपासून पुढे पंचांगात ${nxt.rule.nameHi}साठी पुढील तिथी शोधली (${ctx.calendarSystem === 'amanta' ? 'अमांत' : 'पूर्णिमांत'} पद्धत)`),
       ],
       actions: [
-        observanceAction(nxt.rule.id, L('व्रत विवरण', 'Details')),
+        observanceAction(nxt.rule.id, L('व्रत विवरण', 'Details', 'व्रत तपशील')),
         ...(kathaId && getKathaContent(kathaId) ? [{ label: L('कथा', 'Katha'), target: { tab: 'home', screen: 'VratKathaReader', params: { kathaId } } } as AskAction] : []),
       ],
       confidence: 'exact',
@@ -338,18 +339,18 @@ const vratHow: AskIntent = {
     if (!u) return null; // draft — never answerable
     const lines = [
       { label: L('उपवास', 'Fast'), value: L(u.fastTypeNoteHi, u.fastTypeNoteEn) },
-      { label: L('अवधि', 'Window'), value: L(u.window.textHi, u.window.textEn) },
-      ...(u.parana ? [{ label: L('पारण', 'Parana'), value: L(u.parana.textHi, u.parana.textEn) }] : []),
+      { label: L('अवधि', 'Window', 'कालावधी'), value: L(u.window.textHi, u.window.textEn) },
+      ...(u.parana ? [{ label: L('पारण', 'Parana', 'पारणे'), value: L(u.parana.textHi, u.parana.textEn) }] : []),
       { label: L('कठोरता', 'Strictness'), value: L(u.strictnessHi, u.strictnessEn) },
     ];
     return {
       intentId: this.id,
       family: 'observance',
-      tag: L('उपवास विधि', 'Fasting guidance'),
+      tag: L('उपवास विधि', 'Fasting guidance', 'उपवास विधी'),
       headline: L(rule.nameHi, rule.nameEn),
       lines,
       working: [`rule ${rule.id} → upvasId ${u.id} (status: verified)`],
-      actions: [observanceAction(rule.id, L('पूरा विवरण', 'Full details'))],
+      actions: [observanceAction(rule.id, L('पूरा विवरण', 'Full details', 'संपूर्ण तपशील'))],
       confidence: 'exact',
     };
   },
@@ -377,17 +378,17 @@ const vratFood: AskIntent = {
     if (!b || (!b.permittedDuringFast?.length && !b.abstainedDuringFast?.length)) return null;
     const lines = [
       ...(b.permittedDuringFast ?? []).map((i) => ({ label: L('ग्राह्य', 'Allowed'), value: L(i.textHi, i.textEn) })),
-      ...(b.abstainedDuringFast ?? []).map((i) => ({ label: L('वर्जित', 'Abstained'), value: L(i.textHi, i.textEn), tone: 'avoid' as const })),
+      ...(b.abstainedDuringFast ?? []).map((i) => ({ label: L('वर्जित', 'Abstained', 'वर्ज्य'), value: L(i.textHi, i.textEn), tone: 'avoid' as const })),
     ];
     return {
       intentId: this.id,
       family: 'bhog',
-      tag: L('व्रत भोजन', 'Fasting food'),
+      tag: L('व्रत भोजन', 'Fasting food', 'उपवासाचा आहार'),
       headline: L(b.titleHi, b.titleEn),
       lines,
       working: [`${rule ? `rule ${rule.id} → ` : 'default → '}bhogId ${b.id} (status: verified)`],
       note: L(b.traditionNoteHi, b.traditionNoteEn),
-      actions: rule ? [observanceAction(rule.id, L('व्रत विवरण', 'Details'))] : [{ label: L('व्रत सूची', 'Vrat catalog'), target: { tab: 'panchang', screen: 'ObservanceList', params: { category: 'upavas' } } }],
+      actions: rule ? [observanceAction(rule.id, L('व्रत विवरण', 'Details', 'व्रत तपशील'))] : [{ label: L('व्रत सूची', 'Vrat catalog', 'व्रतांची यादी'), target: { tab: 'panchang', screen: 'ObservanceList', params: { category: 'upavas' } } }],
       confidence: entry ? 'exact' : 'likely',
     };
   },
@@ -412,9 +413,9 @@ const kathaFind: AskIntent = {
       tag: L('कथा', 'Katha'),
       headline: L(k.titleHi, k.titleEn),
       sub: L(rule.nameHi, rule.nameEn),
-      lines: [{ label: L('पाठ', 'Reading'), value: L(`${k.sections.length} खण्ड`, `${k.sections.length} sections`) }],
+      lines: [{ label: L('पाठ', 'Reading', 'वाचन'), value: L(`${k.sections.length} खण्ड`, `${k.sections.length} sections`, `${k.sections.length} खंड`) }],
       working: [`rule ${rule.id} → kathaId ${k.id}`],
-      actions: [{ label: L('कथा पढ़ें', 'Read katha'), target: { tab: 'home', screen: 'VratKathaReader', params: { kathaId: k.id } } }],
+      actions: [{ label: L('कथा पढ़ें', 'Read katha', 'कथा वाचा'), target: { tab: 'home', screen: 'VratKathaReader', params: { kathaId: k.id } } }],
       confidence: 'exact',
     };
   },
@@ -443,16 +444,16 @@ const vidhiHow: AskIntent = {
     return {
       intentId: this.id,
       family: 'vidhi',
-      tag: L('पूजा विधि', 'Guided puja'),
+      tag: L('पूजा विधि', 'Guided puja', 'पूजा विधी'),
       headline: L(v.titleHi, v.titleEn),
-      sub: nxtRule ? L(`अगली तिथि ${formatShortDate(nxtRule.date, 'hi')}`, `Next on ${formatShortDate(nxtRule.date, 'en')}`) : undefined,
+      sub: nxtRule ? L(`अगली तिथि ${formatShortDate(nxtRule.date, 'hi')}`, `Next on ${formatShortDate(nxtRule.date, 'en')}`, `पुढील तिथी ${formatShortDate(nxtRule.date, 'mr')}`) : undefined,
       lines: [
-        { label: L('चरण', 'Steps'), value: L(`${v.steps.length} चरण · लगभग ${v.durationHintMin} मिनट`, `${v.steps.length} steps · about ${v.durationHintMin} min`) },
-        { label: L('सामग्री', 'Samagri'), value: L(`${v.samagri.length} वस्तुएँ — तैयारी में सूची`, `${v.samagri.length} items — checklist in preparation`) },
+        { label: L('चरण', 'Steps', 'पायऱ्या'), value: L(`${v.steps.length} चरण · लगभग ${v.durationHintMin} मिनट`, `${v.steps.length} steps · about ${v.durationHintMin} min`, `${v.steps.length} पायऱ्या · सुमारे ${v.durationHintMin} मिनिटे`) },
+        { label: L('सामग्री', 'Samagri'), value: L(`${v.samagri.length} वस्तुएँ — तैयारी में सूची`, `${v.samagri.length} items — checklist in preparation`, `${v.samagri.length} वस्तू — तयारीमध्ये यादी`) },
       ],
       working: [`vidhi ${v.id}${slots.observance ? ` ← observance ${slots.observance.id}` : ''}`],
       actions: [
-        { label: L('विधि खोलें', 'Open vidhi'), target: { tab: 'home', screen: 'VidhiDetail', params: { vidhiId: v.id, ...(nxtRule ? { dateMs: nxtRule.date.getTime() } : {}) } } },
+        { label: L('विधि खोलें', 'Open vidhi', 'विधी उघडा'), target: { tab: 'home', screen: 'VidhiDetail', params: { vidhiId: v.id, ...(nxtRule ? { dateMs: nxtRule.date.getTime() } : {}) } } },
       ],
       confidence: 'exact',
     };
@@ -492,8 +493,8 @@ const bhogOffer: AskIntent = {
     if (!hit) return null;
     const { b, via } = hit;
     const lines = [
-      ...b.offerings.map((i) => ({ label: L('अर्पित', 'Offer'), value: L(i.textHi, i.textEn) })),
-      ...(b.doNotOffer ?? []).map((i) => ({ label: L('न चढ़ाएँ', 'Do not offer'), value: L(i.textHi, i.textEn), tone: 'avoid' as const })),
+      ...b.offerings.map((i) => ({ label: L('अर्पित', 'Offer', 'अर्पण'), value: L(i.textHi, i.textEn) })),
+      ...(b.doNotOffer ?? []).map((i) => ({ label: L('न चढ़ाएँ', 'Do not offer', 'अर्पण करू नका'), value: L(i.textHi, i.textEn), tone: 'avoid' as const })),
     ];
     return {
       intentId: this.id,
@@ -504,8 +505,8 @@ const bhogOffer: AskIntent = {
       working: [`${via} → bhogId ${b.id} (status: verified)`],
       note: L(b.traditionNoteHi, b.traditionNoteEn),
       actions: [
-        ...(b.observanceIds[0] ? [observanceAction(b.observanceIds[0], L('व्रत/पर्व विवरण', 'Observance'))] : []),
-        ...(b.vidhiIds[0] ? [{ label: L('पूजा विधि', 'Puja vidhi'), target: { tab: 'home', screen: 'VidhiDetail', params: { vidhiId: b.vidhiIds[0] } } } as AskAction] : []),
+        ...(b.observanceIds[0] ? [observanceAction(b.observanceIds[0], L('व्रत/पर्व विवरण', 'Observance', 'व्रत/सण तपशील'))] : []),
+        ...(b.vidhiIds[0] ? [{ label: L('पूजा विधि', 'Puja vidhi', 'पूजा विधी'), target: { tab: 'home', screen: 'VidhiDetail', params: { vidhiId: b.vidhiIds[0] } } } as AskAction] : []),
       ],
       confidence: 'exact',
     };
@@ -533,11 +534,11 @@ const bhogAvoid: AskIntent = {
       intentId: this.id,
       family: 'bhog',
       tag: L('निषेध', 'Not offered'),
-      headline: L(`${slots.deity?.label ?? b.titleHi} — क्या न चढ़ाएँ`, `${b.titleEn} — what not to offer`),
-      lines: avoidRows.map((i) => ({ label: L('न चढ़ाएँ', 'Do not offer'), value: L(i.textHi, i.textEn), tone: 'avoid' as const })),
+      headline: L(`${slots.deity?.label ?? b.titleHi} — क्या न चढ़ाएँ`, `${b.titleEn} — what not to offer`, `${slots.deity?.label ?? b.titleHi} — काय अर्पण करू नये`),
+      lines: avoidRows.map((i) => ({ label: L('न चढ़ाएँ', 'Do not offer', 'अर्पण करू नका'), value: L(i.textHi, i.textEn), tone: 'avoid' as const })),
       working: [`${via} → bhogId ${b.id}.doNotOffer (status: verified)`],
       note: L(b.traditionNoteHi, b.traditionNoteEn),
-      actions: [...(b.observanceIds[0] ? [observanceAction(b.observanceIds[0], L('क्या चढ़ाएँ', 'What to offer'))] : [])],
+      actions: [...(b.observanceIds[0] ? [observanceAction(b.observanceIds[0], L('क्या चढ़ाएँ', 'What to offer', 'काय अर्पण करावे'))] : [])],
       confidence: 'exact',
     };
   },
@@ -564,14 +565,14 @@ const muhuratEvent: AskIntent = {
       intentId: this.id,
       family: 'muhurat',
       tag: L('शुभ मुहूर्त', 'Muhurat'),
-      headline: L(`${rule.nameHi} — शुभ दिन खोजें`, `${rule.nameEn} — find auspicious days`),
-      sub: L('नक्षत्र · वार · तिथि · मास के नियमों से', 'By nakshatra, weekday, tithi and month rules'),
+      headline: L(`${rule.nameHi} — शुभ दिन खोजें`, `${rule.nameEn} — find auspicious days`, `${rule.nameHi} — शुभ दिवस शोधा`),
+      sub: L('नक्षत्र · वार · तिथि · मास के नियमों से', 'By nakshatra, weekday, tithi and month rules', 'नक्षत्र · वार · तिथी · मास यांच्या नियमांनुसार'),
       lines: [
-        { label: L('टाले जाते', 'Avoided'), value: L(rule.doshas.slice(0, 5).join(' · '), rule.doshas.slice(0, 5).join(' · ')), tone: 'avoid' as const },
+        { label: L('टाले जाते', 'Avoided', 'टाळले जातात'), value: L(rule.doshas.slice(0, 5).join(' · '), rule.doshas.slice(0, 5).join(' · ')), tone: 'avoid' as const },
       ],
       working: [`EVENT_RULES[${rule.id}] · nakshatras ${rule.nakshatras.length} · tithis ${rule.tithis.length} · varas ${rule.varas.length}`],
       actions: [
-        { label: L('शुभ दिन देखें', 'See dates'), target: { tab: 'panchang', screen: 'MuhuratResults', params: { occasionId: rule.id } } },
+        { label: L('शुभ दिन देखें', 'See dates', 'शुभ दिवस पाहा'), target: { tab: 'panchang', screen: 'MuhuratResults', params: { occasionId: rule.id } } },
         ...(rule.id === 'griha-pravesh' ? [{ label: L('वास्तु दिशा', 'Vastu'), target: { tab: 'panchang', screen: 'VastuDisha' } } as AskAction] : []),
       ],
       confidence: 'exact',
@@ -616,21 +617,21 @@ const vastuMyHome: AskIntent = {
           entry.directions.map((d) => DISHA_LABELS[d].hi).join(' · '),
           entry.directions.map((d) => DISHA_LABELS[d].en).join(' · ')
         );
-    const weight = WEIGHT_LABELS[entry.weight ?? 'vidhana'];
+    const weight: Localized = WEIGHT_LABELS[entry.weight ?? 'vidhana'];
 
     const lines: AskLine[] = [
       { label: L('परंपरा', 'Convention'), value: L(`${ideal.hi} · ${weight.hi}`, `${ideal.en} · ${weight.en}`) },
       ...placements.map((placement) => {
         const cls = classifyPlacement(entry, (placement.zone ?? null) as VastuZone | null);
-        const clsLabel = FINDING_CLASS_LABELS[cls];
+        const clsLabel: Localized = FINDING_CLASS_LABELS[cls];
         const where =
           placement.zone != null
             ? L(zoneLabel(placement.zone as VastuZone, 'hi'), zoneLabel(placement.zone as VastuZone, 'en'))
-            : L('अभी मापा नहीं', 'Not yet measured');
+            : L('अभी मापा नहीं', 'Not yet measured', 'अजून मोजले नाही');
         const ordinal = placements.length > 1 ? ` ${placement.ordinal}` : '';
         return {
-          label: L(`आपके घर में${ordinal}`, `In your home${ordinal}`),
-          value: L(`${where.hi} — ${clsLabel.hi}`, `${where.en} — ${clsLabel.en}`),
+          label: L(`आपके घर में${ordinal}`, `In your home${ordinal}`, `तुमच्या घरात${ordinal}`),
+          value: L(`${where.hi} — ${clsLabel.hi}`, `${where.en} — ${clsLabel.en}`, clsLabel.mr ? `${where.mr ?? where.hi} — ${clsLabel.mr}` : undefined),
           ...(cls === 'forbidden' ? { tone: 'avoid' as const } : {}),
         };
       }),
@@ -639,16 +640,17 @@ const vastuMyHome: AskIntent = {
     return {
       intentId: this.id,
       family: 'vastu',
-      tag: L('मेरा घर · वास्तु', 'My home · Vastu'),
+      tag: L('मेरा घर · वास्तु', 'My home · Vastu', 'माझे घर · वास्तू'),
       headline: L(entry.titleHi, entry.titleEn),
       sub: L(home.label, home.label),
       lines,
       working: [`homeRoster.living(${home.homeId}).rooms[${entry.id}]`, 'classifyPlacement ← verified registry'],
       provenance: L(
         'आपका अपना रिकॉर्ड, शास्त्रीय परंपरा के साथ पढ़ा गया — घर पर निर्णय नहीं',
-        'Your own record, read with the classical convention — never a verdict on the home'
+        'Your own record, read with the classical convention — never a verdict on the home',
+        'तुमची स्वतःची नोंद, शास्त्रीय परंपरेनुसार वाचलेली — घराबद्दल निर्णय नाही'
       ),
-      actions: [{ label: L('मेरा घर खोलें', 'Open my home'), target: { tab: 'more', screen: 'GharVastu', params: { homeId: home.homeId } } }],
+      actions: [{ label: L('मेरा घर खोलें', 'Open my home', 'माझे घर उघडा'), target: { tab: 'more', screen: 'GharVastu', params: { homeId: home.homeId } } }],
       confidence: 'exact',
     };
   },
@@ -677,9 +679,9 @@ const vastuDirection: AskIntent = {
     const dirs = room.directions.map((d) => DISHA_LABELS[d]);
     const lines = [
       { label: L('दिशा', 'Direction'), value: L(room.isCenter ? 'ब्रह्मस्थान (केंद्र)' : dirs.map((d) => d.hi).join(' · '), room.isCenter ? 'Brahmasthan (centre)' : dirs.map((d) => d.en).join(' · ')) },
-      { label: L('परम्परा', 'Convention'), value: L(room.conventionHi, room.conventionEn) },
+      { label: L('परम्परा', 'Convention', 'परंपरा'), value: L(room.conventionHi, room.conventionEn) },
       { label: L('कारण', 'Reason'), value: L(room.reasonHi, room.reasonEn) },
-      ...(room.accommodationHi ? [{ label: L('समायोजन', 'If not possible'), value: L(room.accommodationHi, room.accommodationEn ?? '') }] : []),
+      ...(room.accommodationHi ? [{ label: L('समायोजन', 'If not possible', 'शक्य नसल्यास'), value: L(room.accommodationHi, room.accommodationEn ?? '') }] : []),
     ];
     return {
       intentId: this.id,
@@ -688,8 +690,8 @@ const vastuDirection: AskIntent = {
       headline: L(room.titleHi, room.titleEn),
       lines,
       working: [`VASTU_ROOM_ENTRIES[${room.id}] (status: verified)`],
-      provenance: L('शास्त्रीय परम्परा, कारण सहित — आपके घर पर निर्णय नहीं', 'Classical convention with its reason — never a verdict on your home'),
-      actions: [{ label: L('दिशा चक्र खोलें', 'Open compass'), target: { tab: 'panchang', screen: 'VastuDisha' } }],
+      provenance: L('शास्त्रीय परम्परा, कारण सहित — आपके घर पर निर्णय नहीं', 'Classical convention with its reason — never a verdict on your home', 'शास्त्रीय परंपरा, कारणासह — तुमच्या घराबद्दल निर्णय नाही'),
+      actions: [{ label: L('दिशा चक्र खोलें', 'Open compass', 'दिशा चक्र उघडा'), target: { tab: 'panchang', screen: 'VastuDisha' } }],
       confidence: 'exact',
     };
   },
@@ -719,9 +721,9 @@ const japamMantra: AskIntent = {
       tag: L('जप', 'Japa'),
       headline: L(m.nameHi, m.nameEn),
       sub: L(m.sub, m.subEn),
-      lines: [{ label: L('माला', 'Mala'), value: L('१०८ मनके · जप काउंटर स्वयं गिनता है', '108 beads · the counter keeps count') }],
+      lines: [{ label: L('माला', 'Mala', 'माळ'), value: L('१०८ मनके · जप काउंटर स्वयं गिनता है', '108 beads · the counter keeps count', '१०८ मणी · जप काउंटर स्वतः मोजतो') }],
       working: [`japamMantras[${m.id}]${slots.deity ? ` ← deity ${slots.deity.id}` : ''}`],
-      actions: [{ label: L('जप शुरू करें', 'Start japa'), target: { tab: 'home', screen: 'JapamCounter', params: { mantraId: m.id } } }],
+      actions: [{ label: L('जप शुरू करें', 'Start japa', 'जप सुरू करा'), target: { tab: 'home', screen: 'JapamCounter', params: { mantraId: m.id } } }],
       confidence: slots.mantra ? 'exact' : 'likely',
     };
   },
@@ -748,15 +750,15 @@ const sadhanaProgress: AskIntent = {
     return {
       intentId: this.id,
       family: 'sadhana',
-      tag: L('आपका संकल्प', 'Your sankalp'),
-      headline: L(`${s.titleHi} · दिन ${s.dayIndex} / ${s.total}`, `${s.titleEn} · day ${s.dayIndex} of ${s.total}`),
+      tag: L('आपका संकल्प', 'Your sankalp', 'तुमचा संकल्प'),
+      headline: L(`${s.titleHi} · दिन ${s.dayIndex} / ${s.total}`, `${s.titleEn} · day ${s.dayIndex} of ${s.total}`, `${s.titleHi} · दिवस ${s.dayIndex} / ${s.total}`),
       lines: [
-        { label: L('आज', 'Today'), value: s.doneToday ? L('पूर्ण हुआ', 'Done') : L('अभी बाकी', 'Not yet') },
-        { label: L('शेष', 'Remaining'), value: L(`${Math.max(0, s.total - s.dayIndex)} दिन`, `${Math.max(0, s.total - s.dayIndex)} days`) },
-        ...active.slice(1).map((o) => ({ label: L('साथ में', 'Also'), value: L(`${o.titleHi} · दिन ${o.dayIndex}/${o.total}`, `${o.titleEn} · day ${o.dayIndex}/${o.total}`) })),
+        { label: L('आज', 'Today'), value: s.doneToday ? L('पूर्ण हुआ', 'Done', 'पूर्ण झाले') : L('अभी बाकी', 'Not yet', 'अजून बाकी') },
+        { label: L('शेष', 'Remaining', 'शिल्लक'), value: L(`${Math.max(0, s.total - s.dayIndex)} दिन`, `${Math.max(0, s.total - s.dayIndex)} days`, `${Math.max(0, s.total - s.dayIndex)} दिवस`) },
+        ...active.slice(1).map((o) => ({ label: L('साथ में', 'Also', 'सोबत'), value: L(`${o.titleHi} · दिन ${o.dayIndex}/${o.total}`, `${o.titleEn} · day ${o.dayIndex}/${o.total}`, `${o.titleHi} · दिवस ${o.dayIndex}/${o.total}`) })),
       ],
       working: [`SadhanaContext.activeEnrollments (${active.length})`],
-      actions: [{ label: L('आज का पाठ', "Today's unit"), target: { tab: 'home', screen: 'SadhanaProgramDetail', params: { programId: s.programId } } }],
+      actions: [{ label: L('आज का पाठ', "Today's unit", 'आजचा पाठ'), target: { tab: 'home', screen: 'SadhanaProgramDetail', params: { programId: s.programId } } }],
       confidence: 'exact',
     };
   },

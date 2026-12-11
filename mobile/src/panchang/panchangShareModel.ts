@@ -22,6 +22,7 @@ import {
 import { DISHA_LABELS } from './eventMuhurat';
 import { AGNI_VAAS_LABELS, DIRECTION_LABELS, chandraVaasFavourableDirections, dayVaas, havanVerdict } from './vaas';
 import type { CalendarSystem, PanchangData, PanchangElement, ResolvedObservance } from './types';
+import { MONTHS_MR, VARA_NAMES_MR } from '@/utils/dateNamesMr';
 
 const MONTHS_FULL_HI = ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'];
 const MONTHS_FULL_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -67,7 +68,7 @@ export type PanchangShareModel = {
 };
 
 const span = (a: Date, b: Date) => `${formatClock(a)} – ${formatClock(b)}`;
-const name = (lang: Lang, hi: string, en: string) => contentByLang(lang, hi, en);
+const name = (lang: Lang, hi: string, en: string, mr?: string) => contentByLang(lang, hi, en, mr);
 
 /** The tithi running at `at` — the sunrise tithi, its kshaya follower, or the next. */
 function tithiIndexAt(p: PanchangData, at: Date): number {
@@ -169,6 +170,7 @@ export function buildPanchangShareModel(input: {
       lang,
       `${p.vara.nameHi}, ${day.getDate()} ${MONTHS_FULL_HI[day.getMonth()]} ${day.getFullYear()}`,
       `${p.vara.nameEn}, ${day.getDate()} ${MONTHS_FULL_EN[day.getMonth()]} ${day.getFullYear()}`,
+      `${VARA_NAMES_MR[p.vara.index]}, ${day.getDate()} ${MONTHS_MR[day.getMonth()]} ${day.getFullYear()}`,
     ),
     identity: name(
       lang,

@@ -63,7 +63,7 @@ export default function JapmalaBanner({
   const fontFamily = titleFontByLang(lang);
   const stat = hymn
     ? contentByLang(lang, 'पाठ', 'recitations')
-    : fmt.format(beads.rounds) + ' ' + contentByLang(lang, 'माला', beads.rounds === 1 ? 'mala' : 'malas');
+    : fmt.format(beads.rounds) + ' ' + contentByLang(lang, 'माला', beads.rounds === 1 ? 'mala' : 'malas', beads.rounds === 1 ? 'माळ' : 'माळा');
   // The banner shows the last practice and its count, but nothing is counted on
   // Home. The banner body is one door into the Japmala section (owner's
   // direction, 19 Nov 2026): choosing and counting happen in the section itself.

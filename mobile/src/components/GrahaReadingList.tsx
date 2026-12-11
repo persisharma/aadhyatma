@@ -65,7 +65,7 @@ export default function GrahaReadingList({ cards, introHi, introEn, emptyHouses,
           lineHeight: 17,
         }}
       >
-        {meaningByLang(lang, 'किसी ग्रह को छूकर उसका पूरा विवेचन खोलें।', 'Tap a graha to open its full reading.')}
+        {meaningByLang(lang, 'किसी ग्रह को छूकर उसका पूरा विवेचन खोलें।', 'Tap a graha to open its full reading.', { mr: 'कोणत्याही ग्रहाला स्पर्श करून त्याचे संपूर्ण विवेचन उघडा.' })}
       </Text>
       {cards.map((card) => {
         const expanded = open.has(card.graha);
@@ -118,7 +118,7 @@ export default function GrahaReadingList({ cards, introHi, introEn, emptyHouses,
                   <NarrativeReading lang={lang} narrative={card.narrative} />
                 ) : (
                 <>
-                <Label lang={lang} hi="इस ग्रह के बारे में" en="About this graha" />
+                <Label lang={lang} hi="इस ग्रह के बारे में" en="About this graha" mr="या ग्रहाविषयी" />
                 <Bullets
                   lang={lang}
                   hi={[`${card.nameHi} — ${card.meaningHi}`, card.strengthHi, ...card.notesHi, card.karakaHi]}
@@ -126,7 +126,7 @@ export default function GrahaReadingList({ cards, introHi, introEn, emptyHouses,
                 />
                 {card.maitri && (
                   <>
-                    <Label lang={lang} hi="मित्र और शत्रु" en="Friends and enemies" />
+                    <Label lang={lang} hi="मित्र और शत्रु" en="Friends and enemies" mr="मित्र आणि शत्रू" />
                     <Bullets
                       lang={lang}
                       hi={[
@@ -142,7 +142,7 @@ export default function GrahaReadingList({ cards, introHi, introEn, emptyHouses,
                     />
                   </>
                 )}
-                <Label lang={lang} hi={`‘${card.toneLabelHi}’ क्यों`} en={`Why “${card.toneLabelEn}”`} />
+                <Label lang={lang} hi={`‘${card.toneLabelHi}’ क्यों`} en={`Why “${card.toneLabelEn}”`} mr={`‘${card.toneLabelHi}’ का`} />
                 {card.reasons.length > 0 ? (
                   card.reasons.map((reason) => (
                     <Bullet
@@ -157,13 +157,13 @@ export default function GrahaReadingList({ cards, introHi, introEn, emptyHouses,
                 ) : (
                   <Bullets lang={lang} hi={[card.toneLineHi]} en={[card.toneLineEn]} />
                 )}
-                <Label lang={lang} hi="क्या देता है" en="What it gives" />
+                <Label lang={lang} hi="क्या देता है" en="What it gives" mr="काय देतो" />
                 <Bullets lang={lang} hi={card.givesHi} en={card.givesEn} />
-                <Label lang={lang} hi="कहाँ सावधानी रखें" en="Where to take care" />
+                <Label lang={lang} hi="कहाँ सावधानी रखें" en="Where to take care" mr="कुठे काळजी घ्यावी" />
                 <Bullets lang={lang} hi={card.careHi} en={card.careEn} />
                 {card.rulesEn.length > 0 && (
                   <>
-                    <Label lang={lang} hi="आपके लग्न के लिए इन भावों का स्वामी भी" en="For your Lagna it also rules" />
+                    <Label lang={lang} hi="आपके लग्न के लिए इन भावों का स्वामी भी" en="For your Lagna it also rules" mr="तुमच्या लग्नासाठी या भावांचाही स्वामी" />
                     <Bullets lang={lang} hi={card.rulesHi} en={card.rulesEn} />
                   </>
                 )}
@@ -188,7 +188,7 @@ export default function GrahaReadingList({ cards, introHi, introEn, emptyHouses,
                     style={({ pressed }) => [styles.learnLink, pressed && { opacity: 0.7 }]}
                   >
                     <Text style={[styles.learnLinkText, { color: colors.saffron }]}>
-                      {contentByLang(lang, `${card.nameHi} के बारे में जानें →`, `Know ${card.nameEn} →`)}
+                      {contentByLang(lang, `${card.nameHi} के बारे में जानें →`, `Know ${card.nameEn} →`, `${card.nameHi} विषयी जाणून घ्या →`)}
                     </Text>
                   </Pressable>
                 )}
@@ -203,8 +203,8 @@ export default function GrahaReadingList({ cards, introHi, introEn, emptyHouses,
                 >
                   <Text style={[styles.basisToggleText, { color: colors.saffronDeep }]}>
                     {basisOpen.has(card.graha)
-                      ? contentByLang(lang, 'आधार छिपाएँ', 'Hide the basis')
-                      : contentByLang(lang, 'आधार देखें — यह कैसे निकाला गया', 'See the basis — how this was worked out')}
+                      ? contentByLang(lang, 'आधार छिपाएँ', 'Hide the basis', 'आधार लपवा')
+                      : contentByLang(lang, 'आधार देखें — यह कैसे निकाला गया', 'See the basis — how this was worked out', 'आधार पाहा — हे कसे काढले')}
                   </Text>
                 </Pressable>
                 {basisOpen.has(card.graha) && (
@@ -222,7 +222,7 @@ export default function GrahaReadingList({ cards, introHi, introEn, emptyHouses,
         >
           <Label lang={lang} hi={emptyHouses.titleHi} en={emptyHouses.titleEn} />
           <Bullets lang={lang} hi={emptyHouses.introHi} en={emptyHouses.introEn} />
-          <Label lang={lang} hi="आपकी कुंडली में" en="In your chart" />
+          <Label lang={lang} hi="आपकी कुंडली में" en="In your chart" mr="तुमच्या कुंडलीत" />
           <Bullets
             lang={lang}
             hi={emptyHouses.houses.map((entry) => entry.lineHi)}
@@ -238,8 +238,8 @@ export default function GrahaReadingList({ cards, introHi, introEn, emptyHouses,
           >
             <Text style={[styles.basisToggleText, { color: colors.saffronDeep }]}>
               {emptyBasisOpen
-                ? contentByLang(lang, 'आधार छिपाएँ', 'Hide the basis')
-                : contentByLang(lang, 'आधार देखें — यह कैसे निकाला गया', 'See the basis — how this was worked out')}
+                ? contentByLang(lang, 'आधार छिपाएँ', 'Hide the basis', 'आधार लपवा')
+                : contentByLang(lang, 'आधार देखें — यह कैसे निकाला गया', 'See the basis — how this was worked out', 'आधार पाहा — हे कसे काढले')}
             </Text>
           </Pressable>
           {emptyBasisOpen && (
@@ -275,7 +275,7 @@ function TonePill({ tone, label, lang }: { tone: KundaliGrahaTone; label: string
   );
 }
 
-function Label({ lang, hi, en }: { lang: Lang; hi: string; en: string }) {
+function Label({ lang, hi, en, mr }: { lang: Lang; hi: string; en: string; mr?: string }) {
   const { colors, typography } = useTheme();
   return (
     <Text
@@ -285,7 +285,7 @@ function Label({ lang, hi, en }: { lang: Lang; hi: string; en: string }) {
         { color: colors.saffronDeep, fontSize: lang === 'en' ? 10 : 12 },
       ]}
     >
-      {contentByLang(lang, hi, en)}
+      {contentByLang(lang, hi, en, mr)}
     </Text>
   );
 }
@@ -371,7 +371,7 @@ function NarrativeReading({ lang, narrative }: { lang: Lang; narrative: NonNulla
           }}
         >
           <Text style={{ color: colors.saffronDeep, fontFamily: scriptBodyFont(lang, fontFamilies.interSemiBold) }}>
-            {contentByLang(lang, 'एक बात का ध्यान: ', 'One thing to tend: ')}
+            {contentByLang(lang, 'एक बात का ध्यान: ', 'One thing to tend: ', 'एका गोष्टीकडे लक्ष: ')}
           </Text>
           {contentByLang(lang, narrative.tendHi, narrative.tendEn)}
         </Text>

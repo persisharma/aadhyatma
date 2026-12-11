@@ -22,11 +22,11 @@ export default function PracticeHero({ doneCount, total }: { doneCount: number; 
       <View style={{ padding: spacing.lg, gap: spacing.xs }}>
         <Text style={{ ...typography.practiceHeroTitle, color: colors.ink,
           fontFamily: scriptTitleFont(lang, typography.cardHindi.fontFamily) }}>
-          {contentByLang(lang, 'भक्ति से आरम्भ करें', 'Begin with devotion')}
+          {contentByLang(lang, 'भक्ति से आरम्भ करें', 'Begin with devotion', 'भक्तीने आरंभ करा')}
         </Text>
         <Text style={{ ...typography.practiceItemMeta, color: colors.inkSoft,
           fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily) }}>
-          {total > 0 ? `${summary.big} · ${summary.sub}` : contentByLang(lang, 'आज अपनी साधना को समय दें', 'Make time for your practice today')}
+          {total > 0 ? `${summary.big} · ${summary.sub}` : contentByLang(lang, 'आज अपनी साधना को समय दें', 'Make time for your practice today', 'आज तुमच्या साधनेला वेळ द्या')}
         </Text>
       </View>
     </View>

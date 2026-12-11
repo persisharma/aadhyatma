@@ -48,7 +48,7 @@ export default function SanskarVersePage({ verse, sourceId, width, topActions, s
     if (isStep) {
       const label = contentByLang(lang, verse.labelHi, verse.labelEn);
       const stepNum = verse.number - 1; // subtract 1 because intro is verse 1
-      const prefix = contentByLang(lang, `चरण ${stepNum}`, `Step ${stepNum}`);
+      const prefix = contentByLang(lang, `चरण ${stepNum}`, `Step ${stepNum}`, `पायरी ${stepNum}`);
       return `${prefix} · ${label}`;
     }
     return contentByLang(lang, verse.labelHi, verse.labelEn);

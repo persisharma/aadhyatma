@@ -52,6 +52,11 @@ export function formatPitruPakshaReminderContent(
       ? { title: 'Pitru Paksha', body: 'Pitru Paksha begins tomorrow · Remember your ancestors · Gita paath' }
       : { title: 'Sarvapitri Amavasya', body: 'Tomorrow is the final day of Pitru Paksha · Gita paath' };
   }
+  if (lang === 'mr') {
+    return item.kind === 'seasonStart'
+      ? { title: 'पितृ पक्ष', body: 'उद्यापासून पितृ पक्ष — आपल्या पितरांचे स्मरण करा · गीता पाठ' }
+      : { title: 'सर्वपितृ अमावास्या', body: 'उद्या सर्वपितृ अमावास्या — पितृ पक्षाचा शेवटचा दिवस · गीता पाठ' };
+  }
   return item.kind === 'seasonStart'
     ? { title: 'पितृ पक्ष', body: 'कल से पितृ पक्ष — अपने पितरों का स्मरण करें · गीता पाठ' }
     : { title: 'सर्वपितृ अमावस्या', body: 'कल सर्वपितृ अमावस्या — पितृ पक्ष का अंतिम दिन · गीता पाठ' };

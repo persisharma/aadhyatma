@@ -22,7 +22,7 @@ export default function BhagavatSaptahDaysScreen({ navigation }: Props) {
   const { lang } = useGitaLanguage();
   const { getChapterProgress, getProgress, isLoading } = useReadingProgress();
   const last = getProgress(SAPTAH_ID);
-  const text = (hi: string, en: string) => contentByLang(lang, hi, en);
+  const text = (hi: string, en: string, mr?: string) => contentByLang(lang, hi, en, mr);
   const open = (chapter: number, initialIndex: number) =>
     navigation.navigate('BhagavatSaptahReader', { chapter, initialIndex, openedBeforeHydration: isLoading });
   const resumeDay = last?.chapter;
@@ -44,14 +44,14 @@ export default function BhagavatSaptahDaysScreen({ navigation }: Props) {
             style={styles.shortcut}
             leading={<CardThumb><LibraryThumbnail source={saptahDayThumbnails[resumeDay] ?? saptahThumbnail} borderRadius={radii.md} /></CardThumb>}
             onPress={() => open(resumeDay, last.verseIndex)}>
-            <CardSingleTitle titleHi="कथा जारी रखें" titleEn="Continue the katha"
-              meta={text(`दिन ${last.chapter} · प्रसंग ${last.verseIndex + 1}`, `Day ${last.chapter} · Story ${last.verseIndex + 1}`)} />
+            <CardSingleTitle titleHi={lang === 'mr' ? 'कथा सुरू ठेवा' : 'कथा जारी रखें'} titleEn="Continue the katha"
+              meta={text(`दिन ${last.chapter} · प्रसंग ${last.verseIndex + 1}`, `Day ${last.chapter} · Story ${last.verseIndex + 1}`, `दिवस ${last.chapter} · प्रसंग ${last.verseIndex + 1}`)} />
           </ListCard>
         )}
         {saptahDays.map(day => {
           const saved = getChapterProgress(SAPTAH_ID, day.day);
           return <ListingCard key={day.day} testID={`saptah-day-${day.day}`}
-            eyebrow={text(`दिन ${day.day}`, `Day ${day.day}`)}
+            eyebrow={text(`दिन ${day.day}`, `Day ${day.day}`, `दिवस ${day.day}`)}
             title={text(day.listTitleHi, day.listTitleEn)} meta={text(`${day.count} प्रसंग`, `${day.count} stories`)}
             wrapTitle
             fullHeightThumbnail

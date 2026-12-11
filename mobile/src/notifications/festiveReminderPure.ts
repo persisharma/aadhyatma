@@ -65,8 +65,10 @@ export type PlannedFestiveNotification = {
   nameEn: string;
   greetingHi: string;
   greetingEn: string;
+  greetingMr?: string;
   inviteHi: string;
   inviteEn: string;
+  inviteMr?: string;
 };
 
 function startOfLocalDay(d: Date): Date {
@@ -134,8 +136,10 @@ export function planFestiveReminders(
         nameEn: it.nameEn,
         greetingHi: it.entry.greetingHi,
         greetingEn: it.entry.greetingEn,
+        ...(it.entry.greetingMr ? { greetingMr: it.entry.greetingMr } : {}),
         inviteHi: it.entry.inviteHi,
         inviteEn: it.entry.inviteEn,
+        ...(it.entry.inviteMr ? { inviteMr: it.entry.inviteMr } : {}),
         order,
       });
     }
@@ -168,7 +172,7 @@ export function formatFestiveReminderContent(
   lang: Lang = 'hi'
 ): { title: string; body: string } {
   const title = contentByLang(lang, p.nameHi, p.nameEn);
-  const greeting = contentByLang(lang, p.greetingHi, p.greetingEn);
-  const invite = contentByLang(lang, p.inviteHi, p.inviteEn);
+  const greeting = contentByLang(lang, p.greetingHi, p.greetingEn, p.greetingMr);
+  const invite = contentByLang(lang, p.inviteHi, p.inviteEn, p.inviteMr);
   return { title, body: `${greeting} · ${invite}` };
 }

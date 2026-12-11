@@ -180,6 +180,7 @@ function RashifalShareCard(props: RashifalProps) {
       marker: '↑',
       hi: 'जिसे स्थान दें',
       en: 'Favour',
+      mr: 'ज्याला स्थान द्यावे',
       bodyHi: props.guidance.favourHi,
       bodyEn: props.guidance.favourEn,
     },
@@ -188,6 +189,7 @@ function RashifalShareCard(props: RashifalProps) {
       marker: '—',
       hi: 'जहाँ ठहरें',
       en: 'Pause',
+      mr: 'जेथे थांबावे',
       bodyHi: props.guidance.pauseHi,
       bodyEn: props.guidance.pauseEn,
     },
@@ -196,6 +198,7 @@ function RashifalShareCard(props: RashifalProps) {
       marker: '?',
       hi: 'चिंतन प्रश्न',
       en: 'Reflect',
+      mr: 'चिंतन प्रश्न',
       bodyHi: props.guidance.reflectionHi,
       bodyEn: props.guidance.reflectionEn,
     },
@@ -232,7 +235,7 @@ function RashifalShareCard(props: RashifalProps) {
         lang={props.lang}
         right={(
           <CardMeta lang={props.lang}>
-            {contentByLang(props.lang, 'दैनिक राशिफल', 'Daily Rashifal')}
+            {contentByLang(props.lang, 'दैनिक राशिफल', 'Daily Rashifal', 'दैनिक राशीभविष्य')}
             {'\n'}
             {formatDate(props.date)}
           </CardMeta>
@@ -261,7 +264,7 @@ function RashifalShareCard(props: RashifalProps) {
               { color: colors.saffronDeep },
             ]}
           >
-            {contentByLang(props.lang, 'चन्द्र-राशि मार्गदर्शन', 'Moon-sign guidance')}
+            {contentByLang(props.lang, 'चन्द्र-राशि मार्गदर्शन', 'Moon-sign guidance', 'चंद्र-राशी मार्गदर्शन')}
           </Text>
           <Text
             style={{
@@ -310,7 +313,7 @@ function RashifalShareCard(props: RashifalProps) {
                   { color: colors.inkSoft },
                 ]}
               >
-                {contentByLang(props.lang, row.hi, row.en)}
+                {contentByLang(props.lang, row.hi, row.en, row.mr)}
               </Text>
               <Text
                 numberOfLines={3}
@@ -365,7 +368,7 @@ function RashifalShareCard(props: RashifalProps) {
           {meaningByLang(
             props.lang,
             'पारम्परिक मार्गदर्शन चिंतन के लिए है—निश्चित भविष्यवाणी नहीं।',
-            'Traditional guidance for reflection—not a certain prediction.'
+            'Traditional guidance for reflection—not a certain prediction.', { mr: 'पारंपरिक मार्गदर्शन चिंतनासाठी आहे—निश्चित भविष्यवाणी नाही.' }
           )}
         </Text>
         <Text
@@ -429,7 +432,7 @@ function KundaliShareCard(props: KundaliProps) {
           <CardMeta lang={props.lang}>
             {contentByLang(props.lang, 'जन्म कुंडली', 'Birth Kundali')}
             {'\n'}
-            {contentByLang(props.lang, 'लाहिरी · पूर्ण राशि भाव', 'Lahiri · Whole-sign houses')}
+            {contentByLang(props.lang, 'लाहिरी · पूर्ण राशि भाव', 'Lahiri · Whole-sign houses', 'लाहिरी · पूर्ण राशी भाव')}
           </CardMeta>
         )}
       />
@@ -452,7 +455,7 @@ function KundaliShareCard(props: KundaliProps) {
             marginTop: 1,
           }}
         >
-          {props.profile.name || contentByLang(props.lang, 'आपकी कुंडली', 'Your Kundali')}
+          {props.profile.name || contentByLang(props.lang, 'आपकी कुंडली', 'Your Kundali', 'तुमची कुंडली')}
         </Text>
         {/* One line inside the fixed chrome budget (KUNDALI_CHROME_HEIGHT): a wrapped
             meta line pushes the method footer out of the 4:5 box. */}
@@ -467,7 +470,7 @@ function KundaliShareCard(props: KundaliProps) {
       <View style={styles.chips}>
         {[
           `${lagna.primary} ${contentByLang(props.lang, 'लग्न', 'Lagna')}`,
-          `${moonSign.primary} ${contentByLang(props.lang, 'चन्द्र', 'Moon')}`,
+          `${moonSign.primary} ${contentByLang(props.lang, 'चन्द्र', 'Moon', 'चंद्र')}`,
           currentDasha
             ? `${contentByLang(
               props.lang,
@@ -508,14 +511,14 @@ function KundaliShareCard(props: KundaliProps) {
           {contentByLang(
             props.lang,
             'लाहिरी अयनांश · पूर्ण राशि भाव',
-            'Lahiri ayanamsa · Whole-sign houses'
+            'Lahiri ayanamsa · Whole-sign houses', 'लाहिरी अयनांश · पूर्ण राशी भाव'
           )}
           {'\n'}
           <Text style={{ color: colors.inkSoft }}>
             {contentByLang(
               props.lang,
               'वेदांश · पंचांग और ज्योतिष',
-              'Vedansh · Panchang & Jyotish'
+              'Vedansh · Panchang & Jyotish', 'वेदांश · पंचांग आणि ज्योतिष'
             )}
           </Text>
         </Text>

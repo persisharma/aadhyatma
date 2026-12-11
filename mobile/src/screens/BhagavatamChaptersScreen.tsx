@@ -21,7 +21,7 @@ export default function BhagavatamChaptersScreen({ navigation }: Props) {
     leading={<CardThumb><LibraryThumbnail source={saptahThumbnail} borderRadius={radii.md} /></CardThumb>}
     onPress={() => navigation.navigate('BhagavatSaptahDays')}>
     <CardSingleTitle titleHi={saptahTitle.hi} titleEn={saptahTitle.en}
-      meta={contentByLang(lang, '७ दिन · ३६ कथा-प्रसंग', '7 days · 36 narrated stories')} />
+      meta={contentByLang(lang, '७ दिन · ३६ कथा-प्रसंग', '7 days · 36 narrated stories', '७ दिवस · ३६ कथा-प्रसंग')} />
   </ListCard>;
   return <GitaStyleChapters beforeChapters={entry} isBhagavatam onBack={() => navigation.goBack()}
     onOpenChapter={params => navigation.navigate('BhagavatamReader', params)} />;

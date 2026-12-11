@@ -49,7 +49,8 @@ confirming Noto Serif Kannada renders U+0C81/U+0CBC.
 **Selection helpers** (`utils/localize.ts`) — the API every UI site uses (never a bare
 `lang === 'hi' ? … : …`):
 - `pick(lang, {hi,en,gu,kn})` — hand-authored UI prose (all four required).
-- `contentByLang(lang, hi, en)` — titles/labels/Sanskrit terms; gu/kn re-script `hi`.
+- `contentByLang(lang, hi, en, mr?)` — titles/labels/Sanskrit terms; gu/kn/te re-script `hi`. Marathi
+  returns `mr || hi` — see **Marathi is authored, not derived** below.
 - `meaningByLang(lang, hi, en, native?)` — **meaning policy**: English stays English, Hindi stays
   Hindi, and gu/kn first use verified native `native.gu` / `native.kn` fields when present. If a
   native field is absent or empty, gu/kn re-script the Hindi meaning into the selected script.
@@ -57,6 +58,28 @@ confirming Noto Serif Kannada renders U+0C81/U+0CBC.
 - `commentaryByLang` still only follows the fallback policy: en stays English; gu/kn re-script
   Hindi commentary. Gita commentary is explicitly out of native gu/kn meaning scale-out scope.
 - `verseLinesByLang(lang, deva, latin)` — recitation lines; gu/kn re-script the Devanagari.
+
+**Marathi is authored, not derived** (2026-12-10). `transliterateDevanagari(x, 'mr')` is the identity, so
+unlike gu/kn/te there is no script change to make a language switch visible: wherever no Marathi is
+authored, a Marathi reader sees Hindi *wording* and the app looks as if the language did not change
+(the Dec 2026 bug report — the tab bar read सेटिंग्स, Home's search bar श्लोक, मंत्र और ग्रंथ खोजें).
+`pick` already required `mr`; the gap was every string routed through `contentByLang` and its local
+wrappers. The fix is call-site authoring, not a dictionary: `contentByLang(lang, hi, en, mr?)` takes the
+Marathi as an optional 4th argument, and local helpers (`t(hi,en)`, `label(...)`, `{hi,en}` tables,
+`…Hi`/`…En` props, the Ask engine's `L(hi,en)` pairs, notification copy) forward an optional `mr`.
+Month and weekday names live in `utils/dateNamesMr.ts`; `formatSpan` has Marathi units; Sanatan lesson
+art maps mr → the Devanagari plate. `utils/__tests__/contentByLangMr.test.ts` walks the AST of every
+non-test source file and fails a 3-argument `contentByLang` whose Hindi argument contains a
+Hindi-only word. Style: तुम्ही forms, `.` not `।`, long final vowels (तिथी/राशी/विधी), anusvara
+(चंद्र/अंतर्दशा), ॲ/ऑ loans (ॲप, टॅब, कॅलेंडर).
+Gotchas met while fixing it: (1) reminder formatters branch on `isDevanagariLang` *before* `contentByLang`, so
+Marathi needs its own `lang === 'mr'` branch there or it silently gets the Hindi sentence; (2) a renderer must
+forward the field — `AskAnswerCard.loc` ignored `Localized.mr` until it passed `l.mr`; (3) the danda `।` is inside
+the Devanagari block, so a `[^\u0900-\u097f]` word boundary misses a word that ends a sentence — use the
+letters-only class `\u0900-\u0963\u0966-\u097f`.
+**Still Hindi for mr** (content, not chrome — needs a Marathi edition and, for scripture, the native
+meaning gate): `meaningHi`/commentary, composed report prose and catalogues in `src/panchang`
+(~3.9k Hindi-prose literals) and `src/data` (~2.1k), kids stories, comic, Suvichar.
 
 **Native meaning override gate** (2026-06-26): Completed sections carry optional `meaningGu` and
 `meaningKn` in content JSON, with provenance in `mobile/.translations/<section>.fusion.json`.

@@ -128,7 +128,7 @@ export default function DaanPunyaScreen({ navigation }: Props) {
   const vaarItems = splitVaarItems(contentByLang(lang, todayVaar.itemsHi, todayVaar.itemsEn));
   const heroEyebrow = todayOccasion
     ? contentByLang(lang, `आज · ${todayOccasion.titleHi}`, `Today · ${todayOccasion.titleEn}`)
-    : contentByLang(lang, `आज · ${todayVaar.vaarHi} · ${todayVaar.grahaHi} का वार`, `Today · ${todayVaar.vaarEn} · ${todayVaar.grahaEn}’s day`);
+    : contentByLang(lang, `आज · ${todayVaar.vaarHi} · ${todayVaar.grahaHi} का वार`, `Today · ${todayVaar.vaarEn} · ${todayVaar.grahaEn}’s day`, `आज · ${todayVaar.vaarHi} · ${todayVaar.grahaHi} चा वार`);
   const heroTags = todayOccasion
     ? todayOccasion.items.map((item) => contentByLang(lang, item.nameHi, item.nameEn))
     : vaarItems.tags.map(cap);
@@ -195,7 +195,7 @@ export default function DaanPunyaScreen({ navigation }: Props) {
             ]}
           >
             <Text numberOfLines={1} style={{ fontFamily: typography.sectionLabel.fontFamily, fontSize: 12.5, lineHeight: lead(12.5, 17), color: colors.saffronDeep }}>
-              {contentByLang(lang, 'खाता', 'Register')}
+              {contentByLang(lang, 'खाता', 'Register', 'खाते')}
             </Text>
           </Pressable>
         }
@@ -228,7 +228,7 @@ export default function DaanPunyaScreen({ navigation }: Props) {
                 style={styles.heroLink}
               >
                 <Text style={{ fontFamily: titleFont, fontSize: 14, lineHeight: lead(14, 20), color: colors.nightGold }}>
-                  {contentByLang(lang, 'इस दिन की दान-यात्रा ›', "This day's daan journey ›")}
+                  {contentByLang(lang, 'इस दिन की दान-यात्रा ›', "This day's daan journey ›", 'या दिवसाची दान-यात्रा ›')}
                 </Text>
               </Pressable>
             ) : null}
@@ -273,7 +273,7 @@ export default function DaanPunyaScreen({ navigation }: Props) {
           <Pressable
             testID="daan-home-dwaar"
             accessibilityRole="button"
-            accessibilityLabel={contentByLang(lang, 'दान-द्वार — सत्यापित संस्थाएँ', 'Daan-dwaar — verified orgs')}
+            accessibilityLabel={contentByLang(lang, 'दान-द्वार — सत्यापित संस्थाएँ', 'Daan-dwaar — verified orgs', 'दान-द्वार — पडताळलेल्या संस्था')}
             onPress={() => navigation.navigate('DaanDirectory', {})}
             style={({ pressed }) => [styles.door, { flex: 1, borderColor: colors.saffron, borderRadius: radii.pill }, pressed && { opacity: 0.7 }]}
           >
@@ -284,7 +284,7 @@ export default function DaanPunyaScreen({ navigation }: Props) {
           <Pressable
             testID="daan-home-donate"
             accessibilityRole="button"
-            accessibilityLabel={contentByLang(lang, 'दान करें', 'Give today')}
+            accessibilityLabel={contentByLang(lang, 'दान करें', 'Give today', 'दान करा')}
             onPress={() => navigation.navigate('DaanJourney', todayOccasion ? { occasionId: todayOccasion.id } : {})}
             style={({ pressed }) => [
               styles.door,
@@ -294,14 +294,14 @@ export default function DaanPunyaScreen({ navigation }: Props) {
             ]}
           >
             <Text style={{ fontFamily: titleFont, fontSize: 15.5, lineHeight: lead(15.5, 21), color: colors.onPrimary }}>
-              {contentByLang(lang, 'दान करें', 'Give today')}
+              {contentByLang(lang, 'दान करें', 'Give today', 'दान करा')}
             </Text>
           </Pressable>
         </View>
 
         {/* ── 3. Every day has its daan ─────────────────────────────────── */}
         <View>
-          <Text style={[eyebrow(colors.saffronDeep), { marginBottom: 10 }]}>{contentByLang(lang, 'हर वार का दान', 'Every day has its daan')}</Text>
+          <Text style={[eyebrow(colors.saffronDeep), { marginBottom: 10 }]}>{contentByLang(lang, 'हर वार का दान', 'Every day has its daan', 'प्रत्येक वाराचे दान')}</Text>
           <View style={styles.vaarRow}>
             {DAAN_VAAR_ENTRIES.map((entry) => {
               const active = entry.weekday === vaarIdx;
@@ -340,7 +340,7 @@ export default function DaanPunyaScreen({ navigation }: Props) {
             <View style={{ flex: 1, minWidth: 0 }}>
               <Text style={eyebrow(colors.saffronDeep)}>
                 {(vaarIdx === todayIdx ? contentByLang(lang, 'आज · ', 'Today · ') : '') +
-                  contentByLang(lang, `${vaar.vaarHi} · ${vaar.grahaHi} का वार`, `${vaar.vaarEn} · ${vaar.grahaEn}’s day`)}
+                  contentByLang(lang, `${vaar.vaarHi} · ${vaar.grahaHi} का वार`, `${vaar.vaarEn} · ${vaar.grahaEn}’s day`, `${vaar.vaarHi} · ${vaar.grahaHi} चा वार`)}
               </Text>
               <Text style={{ fontFamily: titleFont, fontSize: 15, lineHeight: lead(15, 22), color: colors.ink }}>
                 {cap(contentByLang(lang, vaar.itemsHi, vaar.itemsEn))}
@@ -351,7 +351,7 @@ export default function DaanPunyaScreen({ navigation }: Props) {
 
         {/* ── 4. Learn daan in three short reads ────────────────────────── */}
         <View>
-          <Text style={[eyebrow(colors.saffronDeep), { marginBottom: 10 }]}>{contentByLang(lang, 'दान को तीन छोटे पाठों में समझें', 'Learn daan in three short reads')}</Text>
+          <Text style={[eyebrow(colors.saffronDeep), { marginBottom: 10 }]}>{contentByLang(lang, 'दान को तीन छोटे पाठों में समझें', 'Learn daan in three short reads', 'दान तीन छोट्या पाठांत समजून घ्या')}</Text>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -spacing.readingGutter }} contentContainerStyle={{ paddingHorizontal: spacing.readingGutter, gap: 10 }}>
             {reads.map((read) => (
               <Pressable
@@ -377,8 +377,8 @@ export default function DaanPunyaScreen({ navigation }: Props) {
         <View>
           <Text style={[eyebrow(colors.saffronDeep), { marginBottom: 10 }]}>
             {liveCauses.length === 9
-              ? contentByLang(lang, 'नौ प्रकार की सेवा', 'Nine kinds of seva')
-              : contentByLang(lang, 'सेवा के प्रकार', 'Kinds of seva')}
+              ? contentByLang(lang, 'नौ प्रकार की सेवा', 'Nine kinds of seva', 'नऊ प्रकारची सेवा')
+              : contentByLang(lang, 'सेवा के प्रकार', 'Kinds of seva', 'सेवेचे प्रकार')}
           </Text>
           <View testID="daan-seva-grid" style={styles.sevaGrid}>
             {liveCauses.map((cause) => (
@@ -425,7 +425,7 @@ export default function DaanPunyaScreen({ navigation }: Props) {
               style={[styles.versePanel, { width: cardWidth, borderRadius: radii.xl }]}
             >
               <Text style={[eyebrow(colors.nightGold), { textAlign: 'center' }]}>
-                {contentByLang(lang, `शास्त्र क्या कहते हैं · ${index + 1} / ${principles.length}`, `What the shastra says · ${index + 1} of ${principles.length}`)}
+                {contentByLang(lang, `शास्त्र क्या कहते हैं · ${index + 1} / ${principles.length}`, `What the shastra says · ${index + 1} of ${principles.length}`, `शास्त्र काय सांगते · ${index + 1} / ${principles.length}`)}
               </Text>
               {entry.verseLines ? (
                 <Text style={{ fontFamily: titleFont, fontSize: 17, lineHeight: lead(17, 30), color: colors.moonLight, textAlign: 'center', marginTop: 10 }}>
@@ -457,7 +457,7 @@ export default function DaanPunyaScreen({ navigation }: Props) {
                     style={[styles.chip, { borderColor: colors.nightGlassBorder, borderRadius: radii.pill }]}
                   >
                     <Text style={{ fontFamily: titleFont, fontSize: 12.5, lineHeight: lead(12.5, 18), color: colors.nightGold }}>
-                      {contentByLang(lang, 'गीता में पढ़ें ›', 'Read in the Gita ›')}
+                      {contentByLang(lang, 'गीता में पढ़ें ›', 'Read in the Gita ›', 'गीतेत वाचा ›')}
                     </Text>
                   </Pressable>
                 ) : null}
@@ -481,7 +481,7 @@ export default function DaanPunyaScreen({ navigation }: Props) {
 
         {/* ── 7. Stories of giving — two-up cards ──────────────────────── */}
         <View>
-          <Text style={[eyebrow(colors.saffronDeep), { marginBottom: 10 }]}>{contentByLang(lang, 'दान की कथाएँ', 'Stories of giving')}</Text>
+          <Text style={[eyebrow(colors.saffronDeep), { marginBottom: 10 }]}>{contentByLang(lang, 'दान की कथाएँ', 'Stories of giving', 'दानाच्या कथा')}</Text>
           <View testID="daan-katha-shelf" style={styles.kathaGrid}>
             {kathas.map((katha, index) => (
               <Pressable
@@ -524,13 +524,13 @@ export default function DaanPunyaScreen({ navigation }: Props) {
           <Image source={storybookSources.granth} style={styles.registerIcon} resizeMode="contain" accessibilityElementsHidden importantForAccessibility="no" />
           <View style={{ flex: 1, minWidth: 0 }}>
             <Text style={{ fontFamily: titleFont, fontSize: 16, lineHeight: lead(16, 23), color: colors.ink }}>
-              {contentByLang(lang, 'आपका दान-खाता', 'Your daan register')}
+              {contentByLang(lang, 'आपका दान-खाता', 'Your daan register', 'तुमचे दान-खाते')}
             </Text>
             <Text style={{ fontFamily: bodyFont, fontSize: 12.5, lineHeight: lead(12.5, 19), color: colors.inkSoft, marginTop: 2 }}>
               {contentByLang(
                 lang,
                 'जो दिया, लिखें — उस दिन की तिथि अपने-आप जुड़ती है। गुप्त प्रविष्टि में केवल तिथि रहती है।',
-                'Write down what you gave; the day’s tithi is added for you. A gupt entry keeps only the date.'
+                'Write down what you gave; the day’s tithi is added for you. A gupt entry keeps only the date.', 'जे दिले ते लिहा — त्या दिवसाची तिथी आपोआप जोडली जाते. गुप्त नोंदीत फक्त तिथी राहते.'
               )}
             </Text>
           </View>
@@ -542,7 +542,7 @@ export default function DaanPunyaScreen({ navigation }: Props) {
             style={({ pressed }) => [styles.recordBtn, { backgroundColor: colors.saffronDeep, borderRadius: radii.pill }, pressed && { opacity: 0.85 }]}
           >
             <Text style={{ fontFamily: titleFont, fontSize: 13.5, lineHeight: lead(13.5, 19), color: colors.onPrimary }}>
-              {contentByLang(lang, 'दर्ज करें', 'Record')}
+              {contentByLang(lang, 'दर्ज करें', 'Record', 'नोंदवा')}
             </Text>
           </Pressable>
         </View>

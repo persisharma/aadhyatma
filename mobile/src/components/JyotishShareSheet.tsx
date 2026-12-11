@@ -15,6 +15,10 @@ type Props = {
   /** What the caption and hashtags call the card (`कुंडली`, `मेष राशिफल`) — never personal data. */
   captionHi: string;
   captionEn: string;
+  /** Authored Marathi for the title / privacy line / caption; each falls back to the Hindi. */
+  titleMr?: string;
+  privacyMr?: string;
+  captionMr?: string;
   renderCard: (width: number) => React.ReactNode;
   onClose: () => void;
   onShareSheetOpened?: () => void;
@@ -26,6 +30,8 @@ type Props = {
   detailTitleEn?: string;
   detailSubtitleHi?: string;
   detailSubtitleEn?: string;
+  detailTitleMr?: string;
+  detailSubtitleMr?: string;
   onShareDetail?: () => void;
 };
 
@@ -52,8 +58,8 @@ function JyotishShareOpener(props: Props) {
     const p = latest.current;
     const detail = p.onShareDetail && p.detailTitleHi && p.detailTitleEn
       ? {
-          title: contentByLang(p.lang, p.detailTitleHi, p.detailTitleEn),
-          sub: p.detailSubtitleHi && p.detailSubtitleEn ? meaningByLang(p.lang, p.detailSubtitleHi, p.detailSubtitleEn) : undefined,
+          title: contentByLang(p.lang, p.detailTitleHi, p.detailTitleEn, p.detailTitleMr),
+          sub: p.detailSubtitleHi && p.detailSubtitleEn ? meaningByLang(p.lang, p.detailSubtitleHi, p.detailSubtitleEn, { mr: p.detailSubtitleMr }) : undefined,
           accessibilityLabel: 'Share the full reading as text',
         }
       : undefined;
@@ -62,14 +68,14 @@ function JyotishShareOpener(props: Props) {
       sourceId: 'jyotish',
       width: CARD_WIDTH,
       previewLabel: `${p.titleEn} image preview`,
-      title: { hi: p.titleHi, en: p.titleEn, gu: contentByLang('gu', p.titleHi, p.titleEn), kn: contentByLang('kn', p.titleHi, p.titleEn), mr: contentByLang('mr', p.titleHi, p.titleEn), te: contentByLang('te', p.titleHi, p.titleEn) },
-      note: meaningByLang(p.lang, p.privacyHi, p.privacyEn),
+      title: { hi: p.titleHi, en: p.titleEn, gu: contentByLang('gu', p.titleHi, p.titleEn), kn: contentByLang('kn', p.titleHi, p.titleEn), mr: contentByLang('mr', p.titleHi, p.titleEn, p.titleMr), te: contentByLang('te', p.titleHi, p.titleEn) },
+      note: meaningByLang(p.lang, p.privacyHi, p.privacyEn, { mr: p.privacyMr }),
       tagNameHi: p.captionHi,
       tagNameEn: p.captionEn,
       render: () => (
         <View style={{ width: CARD_WIDTH, aspectRatio: 4 / 5 }}>{latest.current.renderCard(CARD_WIDTH)}</View>
       ),
-      caption: (lang) => ({ sectionName: contentByLang(lang, p.captionHi, p.captionEn), label: '', firstLine: '' }),
+      caption: (lang) => ({ sectionName: contentByLang(lang, p.captionHi, p.captionEn, p.captionMr), label: '', firstLine: '' }),
       onShareText: p.onShareDetail ? () => latest.current.onShareDetail?.() : undefined,
       textRow: detail,
       onShared: () => latest.current.onShareSheetOpened?.(),

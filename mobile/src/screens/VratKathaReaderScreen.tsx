@@ -123,7 +123,7 @@ export default function VratKathaReaderScreen({ navigation, route }: Props) {
         {!katha ? (
           <View style={styles.empty}>
             <Text style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 14 }}>
-              {contentByLang(lang, 'यह कथा अभी उपलब्ध नहीं है।', 'This katha is not available yet.')}
+              {contentByLang(lang, 'यह कथा अभी उपलब्ध नहीं है।', 'This katha is not available yet.', 'ही कथा अजून उपलब्ध नाही.')}
             </Text>
           </View>
         ) : (

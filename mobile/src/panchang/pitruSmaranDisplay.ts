@@ -6,6 +6,7 @@ import type { Lang } from '@/data/gita/language';
 import { contentByLang, pick } from '@/utils/localize';
 import { transliterateDevanagari } from '@/utils/transliterate';
 import { relationLabels, tithiRuleLabel, type SmaranEntry } from './pitruSmaran';
+import { MONTHS_SHORT_MR } from '@/utils/dateNamesMr';
 
 const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const MONTHS_HI = ['जन', 'फ़र', 'मार्च', 'अप्रै', 'मई', 'जून', 'जुल', 'अग', 'सित', 'अक्टू', 'नवं', 'दिसं'];
@@ -28,8 +29,9 @@ export function startOfLocalDay(d: Date): Date {
 
 function monthName(monthIndex: number, lang: Lang): string {
   if (lang === 'en') return MONTHS_EN[monthIndex];
+  if (lang === 'mr') return MONTHS_SHORT_MR[monthIndex];
   const hi = MONTHS_HI[monthIndex];
-  return lang === 'hi' || lang === 'mr' ? hi : transliterateDevanagari(hi, lang);
+  return lang === 'hi' ? hi : transliterateDevanagari(hi, lang);
 }
 
 /** `21 सित` — the ObservanceList right-column short date. */
@@ -67,22 +69,22 @@ export function daysUntil(date: Date, from: Date): number {
 export function relativeDayLabel(date: Date, from: Date, lang: Lang): string {
   const days = daysUntil(date, from);
   if (days <= 0) return contentByLang(lang, 'आज', 'today');
-  if (days === 1) return contentByLang(lang, 'कल', '1d');
-  return contentByLang(lang, `${days}द`, `${days}d`);
+  if (days === 1) return contentByLang(lang, 'कल', '1d', 'उद्या');
+  return contentByLang(lang, `${days}द`, `${days}d`, `${days}दि`);
 }
 
 /** `आज` / `कल` / `173 दिन में` — the detail-hero "in N days" phrasing. */
 export function inDaysLabel(date: Date, from: Date, lang: Lang): string {
   const days = daysUntil(date, from);
   if (days <= 0) return contentByLang(lang, 'आज', 'Today');
-  if (days === 1) return contentByLang(lang, 'कल', 'Tomorrow');
-  return contentByLang(lang, `${days} दिन में`, `in ${days} days`);
+  if (days === 1) return contentByLang(lang, 'कल', 'Tomorrow', 'उद्या');
+  return contentByLang(lang, `${days} दिन में`, `in ${days} days`, `${days} दिवसांत`);
 }
 
 /** The caption line under a person row: tithi in words, or the unknown-tithi form. */
 export function entryCaption(entry: Pick<SmaranEntry, 'tithiRule'>, lang: Lang): string {
   if (entry.tithiRule === 'sarvapitri') {
-    return contentByLang(lang, 'तिथि अज्ञात — सर्वपितृ अमावस्या', 'Tithi unknown — Sarvapitri Amavasya');
+    return contentByLang(lang, 'तिथि अज्ञात — सर्वपितृ अमावस्या', 'Tithi unknown — Sarvapitri Amavasya', 'तिथी अज्ञात — सर्वपित्री अमावास्या');
   }
   const hi = tithiRuleLabel(entry.tithiRule, 'hi');
   return lang === 'en' ? tithiRuleLabel(entry.tithiRule, 'en') : lang === 'hi' || lang === 'mr' ? hi : transliterateDevanagari(hi, lang);

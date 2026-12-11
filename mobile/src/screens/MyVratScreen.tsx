@@ -29,6 +29,7 @@ import type { ObservanceRule } from '@/panchang/types';
 import type { PanchangStackParamList } from '@/navigation/types';
 import { useTourTarget } from '@/components/tour/tourTargets';
 import { useIsFocused } from '@react-navigation/native';
+import { MONTHS_SHORT_MR } from '@/utils/dateNamesMr';
 
 type Props = NativeStackScreenProps<PanchangStackParamList, 'MyVrat'>;
 
@@ -37,7 +38,7 @@ const MONTHS_HI = ['जन', 'फ़र', 'मार्च', 'अप्रै', 
 
 function shortDate(date: Date, lang: Lang): string {
   const months =
-    lang === 'en' ? MONTHS_EN : (lang === 'hi' || lang === 'mr') ? MONTHS_HI : MONTHS_HI.map((m) => transliterateDevanagari(m, lang));
+    lang === 'en' ? MONTHS_EN : lang === 'mr' ? MONTHS_SHORT_MR : lang === 'hi' ? MONTHS_HI : MONTHS_HI.map((m) => transliterateDevanagari(m, lang));
   return `${date.getDate()} ${months[date.getMonth()]}`;
 }
 
@@ -111,9 +112,9 @@ export default function MyVratScreen({ navigation }: Props) {
     <View style={styles.root}>
       <CatalogBackground />
       <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
-        <ReaderHeader title={contentByLang(lang, 'मेरा व्रत', 'My Vrat')} onBack={() => navigation.goBack()}
+        <ReaderHeader title={contentByLang(lang, 'मेरा व्रत', 'My Vrat', 'माझी व्रते')} onBack={() => navigation.goBack()}
           titleContent={<>
-            <Text style={{ ...typography.cardHindi, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), color: colors.ink }}>{contentByLang(lang, 'मेरा व्रत', 'My Vrat')}</Text>
+            <Text style={{ ...typography.cardHindi, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), color: colors.ink }}>{contentByLang(lang, 'मेरा व्रत', 'My Vrat', 'माझी व्रते')}</Text>
             <Text style={{ ...captionFont(lang === 'en' ? 'मेरा व्रत' : 'My Vrat'), fontSize: 13, lineHeight: 20, color: colors.inkMuted }}>{lang === 'en' ? 'मेरा व्रत' : 'My Vrat'} · {followCount + muhuratFollowCount}</Text>
           </>} />
 
@@ -122,7 +123,7 @@ export default function MyVratScreen({ navigation }: Props) {
             <View ref={myVratRef} collapsable={false} style={{ width: '100%', alignItems: 'center' }}>
             <CachedArtwork source={require("@assets/icons/observance-scenes/karwa-chauth-puja-muted.webp")} style={{ width: 200, height: 100, marginBottom: 16 }} />
             <Text style={{ fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 18, color: colors.ink, textAlign: 'center' }}>
-              {contentByLang(lang, 'अभी कोई व्रत नहीं', 'No vrats yet')}
+              {contentByLang(lang, 'अभी कोई व्रत नहीं', 'No vrats yet', 'अजून एकही व्रत नाही')}
             </Text>
             <Text
               style={{
@@ -138,7 +139,8 @@ export default function MyVratScreen({ navigation }: Props) {
               {meaningByLang(
                 lang,
                 'व्रत पर घंटी दबाकर स्मरण जोड़ें — वह यहाँ अगली तिथि के अनुसार दिखेगा।',
-                'Tap a vrat’s reminder bell to save it here, sorted by its next date.'
+                'Tap a vrat’s reminder bell to save it here, sorted by its next date.',
+                { mr: 'व्रतावरील घंटी दाबून स्मरणपत्र जोडा — ते येथे पुढील तारखेनुसार दिसेल.' }
               )}
             </Text>
             <Pressable
@@ -152,7 +154,7 @@ export default function MyVratScreen({ navigation }: Props) {
               ]}
             >
               <Text style={{ fontFamily: fontFamilies.interSemiBold, fontSize: 14, color: colors.parchment }}>
-                {contentByLang(lang, 'व्रत-पर्व देखें →', 'Browse व्रत-पर्व →')}
+                {contentByLang(lang, 'व्रत-पर्व देखें →', 'Browse व्रत-पर्व →', 'व्रत-सण पाहा →')}
               </Text>
             </Pressable>
             </View>
@@ -167,11 +169,11 @@ export default function MyVratScreen({ navigation }: Props) {
                 followed — this screen can now be reached with muhurat follows
                 and none of its own. */}
             <View ref={myVratRef} collapsable={false}><ListingCardFrame tone="catalog" style={styles.metricBand}>
-              <Metric value={followCount} label={contentByLang(lang, 'सहेजे व्रत', 'Saved vrats')} lang={lang} colors={colors} />
+              <Metric value={followCount} label={contentByLang(lang, 'सहेजे व्रत', 'Saved vrats', 'जतन केलेली व्रते')} lang={lang} colors={colors} />
               <View style={[styles.metricDivider, { backgroundColor: colors.divider }]} />
-              <Metric value={reminderCount} label={contentByLang(lang, 'अनुस्मारक', 'Reminders on')} lang={lang} colors={colors} />
+              <Metric value={reminderCount} label={contentByLang(lang, 'अनुस्मारक', 'Reminders on', 'स्मरणपत्रे')} lang={lang} colors={colors} />
               <View style={[styles.metricDivider, { backgroundColor: colors.divider }]} />
-              <Metric value={thisMonthCount} label={contentByLang(lang, 'इस माह', 'This month')} lang={lang} colors={colors} />
+              <Metric value={thisMonthCount} label={contentByLang(lang, 'इस माह', 'This month', 'या महिन्यात')} lang={lang} colors={colors} />
             </ListingCardFrame></View>
 
             {followCount > 0 && (
@@ -182,7 +184,7 @@ export default function MyVratScreen({ navigation }: Props) {
               style={({ pressed }) => [styles.defaultsRow, pressed && { opacity: 0.6 }]}
             >
               <Text style={{ fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 13, color: colors.saffronDeep }}>
-                {contentByLang(lang, 'व्रत स्मरण का समय', 'Vrat reminder timings')}
+                {contentByLang(lang, 'व्रत स्मरण का समय', 'Vrat reminder timings', 'व्रत स्मरणपत्राची वेळ')}
               </Text>
               <AppIcon name="bell" size={20} color={colors.saffronDeep} />
             </Pressable>
@@ -192,7 +194,7 @@ export default function MyVratScreen({ navigation }: Props) {
             {followCount > 0 && (
             <>
             <Text style={[styles.sectionHeading, { color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily) }]}>
-              {contentByLang(lang, 'मेरी प्राथमिकता', 'My priority')}
+              {contentByLang(lang, 'मेरी प्राथमिकता', 'My priority', 'माझे प्राधान्य')}
             </Text>
             {items.map((it) => (
               <ObservancePreviewCard key={it.rule.id} rule={it.rule} lang={lang} following
@@ -222,7 +224,7 @@ export default function MyVratScreen({ navigation }: Props) {
           visible
           onClose={() => setSheet(null)}
           titleName={sheet.mode === 'vrat' ? sheet.name : null}
-          footnote={contentByLang(lang, 'व्रत के स्मरण और दैनिक भक्ति के स्मरण अलग हैं।', 'Vrat reminders are separate from Daily Bhakti reminders.')}
+          footnote={contentByLang(lang, 'व्रत के स्मरण और दैनिक भक्ति के स्मरण अलग हैं।', 'Vrat reminders are separate from Daily Bhakti reminders.', 'व्रताची स्मरणपत्रे आणि दैनिक भक्तीची स्मरणपत्रे वेगळी आहेत.')}
           initial={sheet.mode === 'vrat' ? sheet.initial : reminderDefault}
           onSave={(pref) => {
             if (sheet.mode === 'vrat') setReminder(sheet.ruleId, pref);

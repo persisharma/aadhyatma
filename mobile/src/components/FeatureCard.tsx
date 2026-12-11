@@ -29,12 +29,16 @@ export type FeatureSpotlight = {
   /** Section name — the prominent title, shown next to the icon. */
   titleHi: string;
   titleEn: string;
+  /** Authored Marathi title; Marathi falls back to `titleHi` when omitted. */
+  titleMr?: string;
   /** One-line supporting blurb explaining the section. */
   descHi: string;
   descEn: string;
+  descMr?: string;
   /** Call-to-action label rendered in the bottom pill. */
   ctaHi: string;
   ctaEn: string;
+  ctaMr?: string;
   /** Decorative feature artwork — wrapped in the icon tile by the card. */
   icon: React.ReactNode;
   /** When true, a saffron "NEW" badge shows at the end of the title row. */
@@ -78,15 +82,15 @@ export default function FeatureCard({
   // the icon and the chevron rather than owning a full line.
   const { primary } = orderTitlesByLanguage(
     lang,
-    item.titleHi,
+    (lang === 'mr' && item.titleMr) || item.titleHi,
     item.titleEn,
     compact
       ? { devPrimary: 17, devSecondary: 13, latPrimary: 18, latSecondary: 13 }
       : { devPrimary: 19, devSecondary: 13, latPrimary: 21, latSecondary: 13 }
   );
 
-  const desc = isHi ? item.descHi : item.descEn;
-  const cta = isHi ? item.ctaHi : item.ctaEn;
+  const desc = isHi ? (lang === 'mr' && item.descMr) || item.descHi : item.descEn;
+  const cta = isHi ? (lang === 'mr' && item.ctaMr) || item.ctaHi : item.ctaEn;
 
   const titleText = (
     <Text

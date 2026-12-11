@@ -65,7 +65,7 @@ export default function PitruPakshaDayChip({ date }: { date: Date }) {
           ]}
         >
           <Text style={{ fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 12, color: colors.inkSoft }}>
-            ॥ {contentByLang(lang, 'तिल-तर्पण विधि', 'Tila-Tarpana guide')}
+            ॥ {contentByLang(lang, 'तिल-तर्पण विधि', 'Tila-Tarpana guide', 'तिल-तर्पण विधी')}
           </Text>
         </Pressable>
       )}

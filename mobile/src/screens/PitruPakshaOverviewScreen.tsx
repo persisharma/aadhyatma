@@ -229,7 +229,7 @@ export default function PitruPakshaOverviewScreen({ navigation }: Props) {
     if (!state) return '';
     const { standing } = state;
     if (standing.kind === 'during') return contentByLang(lang, standing.row.heroHi, standing.row.heroEn);
-    if (standing.kind === 'before') return contentByLang(lang, 'पितृ पक्ष आरम्भ', 'The paksha begins');
+    if (standing.kind === 'before') return contentByLang(lang, 'पितृ पक्ष आरम्भ', 'The paksha begins', 'पितृ पक्ष आरंभ');
     return contentByLang(lang, `पितृ पक्ष ${state.year}`, `Pitru Paksha ${state.year}`);
   })();
 
@@ -240,16 +240,16 @@ export default function PitruPakshaOverviewScreen({ navigation }: Props) {
       return contentByLang(
         lang,
         `दिन ${standing.dayNumber} / ${standing.total} · आज`,
-        `Day ${standing.dayNumber} of ${standing.total} · today`
+        `Day ${standing.dayNumber} of ${standing.total} · today`, `दिवस ${standing.dayNumber} / ${standing.total} · आज`
       );
     }
     if (standing.kind === 'before') {
       const start = shortDate(state.rows[0].date, lang);
       return standing.daysUntil === 1
-        ? contentByLang(lang, `कल से · ${start}`, `From tomorrow · ${start}`)
-        : contentByLang(lang, `${standing.daysUntil} दिन शेष · ${start}`, `In ${standing.daysUntil} days · ${start}`);
+        ? contentByLang(lang, `कल से · ${start}`, `From tomorrow · ${start}`, `उद्यापासून · ${start}`)
+        : contentByLang(lang, `${standing.daysUntil} दिन शेष · ${start}`, `In ${standing.daysUntil} days · ${start}`, `${standing.daysUntil} दिवस शिल्लक · ${start}`);
     }
-    return contentByLang(lang, `अगले वर्ष · ${shortDate(state.start, lang)} से`, `Next year · from ${shortDate(state.start, lang)}`);
+    return contentByLang(lang, `अगले वर्ष · ${shortDate(state.start, lang)} से`, `Next year · from ${shortDate(state.start, lang)}`, `पुढील वर्षी · ${shortDate(state.start, lang)} पासून`);
   })();
 
   return (
@@ -307,7 +307,7 @@ export default function PitruPakshaOverviewScreen({ navigation }: Props) {
                     {contentByLang(
                       lang,
                       `इस वर्ष का पक्ष ${shortDate(state.standing.previousEnd, lang)} को पूर्ण हुआ`,
-                      `This year’s paksha ended ${shortDate(state.standing.previousEnd, lang)}`
+                      `This year’s paksha ended ${shortDate(state.standing.previousEnd, lang)}`, `या वर्षीचा पक्ष ${shortDate(state.standing.previousEnd, lang)} रोजी पूर्ण झाला`
                     )}
                   </Text>
                 )}
@@ -338,7 +338,7 @@ export default function PitruPakshaOverviewScreen({ navigation }: Props) {
                       {contentByLang(
                         lang,
                         `आपके परिवार के ${familyRows.length} दिन`,
-                        familyRows.length === 1 ? 'Your family’s day' : `Your family’s ${familyRows.length} days`
+                        familyRows.length === 1 ? 'Your family’s day' : `Your family’s ${familyRows.length} days`, `तुमच्या कुटुंबाचे ${familyRows.length} दिवस`
                       )}
                     </Text>
                     <Text style={{ fontFamily: bodyFont, fontSize: 11.5, lineHeight: 17, color: colors.inkMuted, marginTop: 1 }}>
@@ -362,10 +362,10 @@ export default function PitruPakshaOverviewScreen({ navigation }: Props) {
                   <View style={[styles.stripDot, { backgroundColor: colors.gold }]} />
                   <View style={styles.stripMain}>
                     <Text style={{ fontFamily: titleFont, fontSize: 14, color: colors.ink }}>
-                      {contentByLang(lang, 'अपने पितरों की तिथियाँ जोड़ें', 'Add your ancestors’ tithis')}
+                      {contentByLang(lang, 'अपने पितरों की तिथियाँ जोड़ें', 'Add your ancestors’ tithis', 'तुमच्या पितरांच्या तिथी जोडा')}
                     </Text>
                     <Text style={{ fontFamily: bodyFont, fontSize: 11.5, lineHeight: 17, color: colors.inkMuted, marginTop: 1 }}>
-                      {contentByLang(lang, 'तिथि सहेजने पर उनका दिन यहाँ चिह्नित होगा', 'A saved tithi marks their day in this table')}
+                      {contentByLang(lang, 'तिथि सहेजने पर उनका दिन यहाँ चिह्नित होगा', 'A saved tithi marks their day in this table', 'तिथी जतन केल्यावर त्यांचा दिवस येथे चिन्हांकित होईल')}
                     </Text>
                   </View>
                   <Text style={{ color: colors.inkSoft, fontSize: 17 }}>›</Text>
@@ -455,7 +455,7 @@ export default function PitruPakshaOverviewScreen({ navigation }: Props) {
                             ]}
                           >
                             <Text style={{ fontFamily: titleFont, fontSize: 12.5, color: colors.saffronDeep }}>
-                              {contentByLang(lang, 'किस दिन किसका ›', 'Whose day is which ›')}
+                              {contentByLang(lang, 'किस दिन किसका ›', 'Whose day is which ›', 'कोणता दिवस कोणाचा ›')}
                             </Text>
                           </Pressable>
                         )}

@@ -11,9 +11,11 @@ type Nav = Parameters<typeof navigateToProgress>[0];
 export type ResumeSheetCoverage = {
   coverageHi?: string;
   coverageEn?: string;
+  coverageMr?: string;
   coveragePct?: number;
   nextUnreadHi?: string;
   nextUnreadEn?: string;
+  nextUnreadMr?: string;
   onNextUnread?: () => void;
   onAllChapters?: () => void;
   /** Set only when the saved place is the end of the text: start again from its first page. */
@@ -79,11 +81,13 @@ export function useResumeSheetCoverage(
     ? {
         coverageHi: `इस भाग में ${chapter.read} / ${chapter.total} पठित · कुल ${source.pct}%${paathHi}`,
         coverageEn: `${chapter.read} / ${chapter.total} read here · ${source.pct}% overall${paathEn}`,
+        coverageMr: `या भागात ${chapter.read} / ${chapter.total} वाचलेले · एकूण ${source.pct}%${paathHi}`,
         coveragePct: (chapter.read / chapter.total) * 100,
       }
     : {
         coverageHi: `${source.read} / ${source.total} पठित${paathHi}`,
         coverageEn: `${source.read} / ${source.total} read${paathEn}`,
+        coverageMr: `${source.read} / ${source.total} वाचलेले${paathHi}`,
         coveragePct: source.pct,
       };
 
@@ -106,6 +110,7 @@ export function useResumeSheetCoverage(
           return {
             nextUnreadHi: where.hi,
             nextUnreadEn: where.en,
+            nextUnreadMr: where.mr,
             onNextUnread: () => {
               close();
               navigateToProgress(navigation, target);

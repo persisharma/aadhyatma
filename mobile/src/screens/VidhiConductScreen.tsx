@@ -106,7 +106,7 @@ export default function VidhiConductScreen({ navigation, route }: Props) {
       contentByLang(
         lang,
         isPersonalTithi ? 'विधि के दौरान स्क्रीन जागृत रहेगी।' : 'पूजा के दौरान स्क्रीन जागृत रहेगी।',
-        isPersonalTithi ? 'The screen will stay awake during the guide.' : 'The screen will stay awake during the puja.'
+        isPersonalTithi ? 'The screen will stay awake during the guide.' : 'The screen will stay awake during the puja.', isPersonalTithi ? 'विधीदरम्यान स्क्रीन जागृत राहील.' : 'पूजेदरम्यान स्क्रीन जागृत राहील.'
       )
     );
     // Announce once per conduct session, in the language active on entry.
@@ -251,7 +251,7 @@ export default function VidhiConductScreen({ navigation, route }: Props) {
           backAccessibilityLabel={contentByLang(
             lang,
             isPersonalTithi ? 'विधि विवरण पर वापस जाएँ' : 'पूजा विवरण पर वापस जाएँ',
-            isPersonalTithi ? 'Back to guide overview' : 'Back to puja overview'
+            isPersonalTithi ? 'Back to guide overview' : 'Back to puja overview', isPersonalTithi ? 'विधी तपशिलाकडे परत जा' : 'पूजा तपशिलाकडे परत जा'
           )}
           right={
             <ReaderPageCounter
@@ -480,7 +480,7 @@ function StepPage({
             style={[styles.finish, { borderColor: colors.divider }]}
           >
             <Text style={{ color: tint, fontFamily: titleFont, fontSize: 16 }}>
-              {contentByLang(lang, isPersonalTithi ? 'स्मरण पूर्ण करें' : 'पूजा पूर्ण करें', isPersonalTithi ? 'Conclude remembrance' : 'Conclude puja')}
+              {contentByLang(lang, isPersonalTithi ? 'स्मरण पूर्ण करें' : 'पूजा पूर्ण करें', isPersonalTithi ? 'Conclude remembrance' : 'Conclude puja', isPersonalTithi ? 'स्मरण पूर्ण करा' : 'पूजा पूर्ण करा')}
             </Text>
           </Pressable>
         )}
@@ -511,8 +511,8 @@ function TimelineNeighbour({ page, vidhiId, onPress }: {
     <Pressable
       testID={`vidhi-timeline-step-${page.stepIndex}`}
       accessibilityRole="button"
-      accessibilityLabel={contentByLang(lang, `चरण ${page.stepIndex + 1}: ${title}`, `Step ${page.stepIndex + 1}: ${title}`)}
-      accessibilityHint={contentByLang(lang, 'इस चरण पर जाएँ', 'Open this step')}
+      accessibilityLabel={contentByLang(lang, `चरण ${page.stepIndex + 1}: ${title}`, `Step ${page.stepIndex + 1}: ${title}`, `पायरी ${page.stepIndex + 1}: ${title}`)}
+      accessibilityHint={contentByLang(lang, 'इस चरण पर जाएँ', 'Open this step', 'या पायरीवर जा')}
       onPress={onPress}
       style={({ pressed }) => [styles.neighbour, pressed && { opacity: 0.7 }]}
     >
@@ -580,7 +580,7 @@ function StepHandoffCard({ step, muted }: { step: ConductStep; muted: boolean })
       onPress={open}
       testID={`vidhi-handoff-${step.id}`}
       accessibilityRole="button"
-      accessibilityLabel={contentByLang(lang, `${titleHi} खोलें`, `Open ${titleEn}`)}
+      accessibilityLabel={contentByLang(lang, `${titleHi} खोलें`, `Open ${titleEn}`, `${titleHi} उघडा`)}
       style={({ pressed }) => [
         styles.handoffCard,
         { borderColor: muted ? colors.gold : colors.saffron, backgroundColor: colors.parchmentSoft, borderRadius: radii.lg },
@@ -607,7 +607,7 @@ function StepHandoffCard({ step, muted }: { step: ConductStep; muted: boolean })
             ? 'Read the katha, then return here'
             : isAarti
               ? 'Complete the aarti, then return here'
-              : 'Complete the recitation, then return here'
+              : 'Complete the recitation, then return here', isKatha ? 'कथा वाचून येथेच परत या' : isAarti ? 'आरती पूर्ण करून येथेच परत या' : 'पाठ पूर्ण करून येथेच परत या'
         )}
       </Text>
     </Pressable>
@@ -650,7 +650,7 @@ function CompletionPage({
           {contentByLang(
             lang,
             isPersonalTithi ? 'स्मरण पूर्ण' : 'पूजा सम्पन्न',
-            isPersonalTithi ? 'Remembrance complete' : 'Puja complete'
+            isPersonalTithi ? 'Remembrance complete' : 'Puja complete', isPersonalTithi ? 'स्मरण पूर्ण' : 'पूजा संपन्न'
           )}
         </Text>
         <Text
@@ -667,7 +667,7 @@ function CompletionPage({
           {`${contentByLang(lang, vidhiTitleHi, vidhiTitleEn)} · ${contentByLang(
             lang,
             `${stepCount} चरण पूर्ण`,
-            `${stepCount} steps complete`
+            `${stepCount} steps complete`, `${stepCount} पायऱ्या पूर्ण`
           )}`}
         </Text>
       </ScrollView>

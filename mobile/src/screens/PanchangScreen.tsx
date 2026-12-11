@@ -112,6 +112,7 @@ import { getCityById } from '@/panchang/locations';
 import { birthCity } from '@/panchang/birthProfiles';
 import type { PanchangHomeMode, PanchangStackParamList } from '@/navigation/types';
 import { runWhenIdle } from '@/utils/runWhenIdle';
+import { MONTHS_MR, MONTHS_SHORT_MR, VARA_NAMES_MR, WEEKDAYS_SHORT_MR } from '@/utils/dateNamesMr';
 
 const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const MONTHS_FULL_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -140,7 +141,7 @@ function addDays(date: Date, days: number): Date {
 
 function formatShortDate(date: Date, lang: Lang): string {
   const months =
-    lang === 'en' ? MONTHS_EN : (lang === 'hi' || lang === 'mr') ? MONTHS_HI : MONTHS_HI.map((m) => transliterateDevanagari(m, lang));
+    lang === 'en' ? MONTHS_EN : lang === 'mr' ? MONTHS_SHORT_MR : lang === 'hi' ? MONTHS_HI : MONTHS_HI.map((m) => transliterateDevanagari(m, lang));
   return `${date.getDate()} ${months[date.getMonth()]}`;
 }
 
@@ -148,9 +149,11 @@ function formatFullDate(date: Date, lang: Lang): string {
   const months =
     lang === 'en'
       ? MONTHS_FULL_EN
-      : (lang === 'hi' || lang === 'mr')
-        ? MONTHS_FULL_HI
-        : MONTHS_FULL_HI.map((m) => transliterateDevanagari(m, lang));
+      : lang === 'mr'
+        ? MONTHS_MR
+        : lang === 'hi'
+          ? MONTHS_FULL_HI
+          : MONTHS_FULL_HI.map((m) => transliterateDevanagari(m, lang));
   return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
 }
 
@@ -158,15 +161,17 @@ function formatMonthTitle(date: Date, lang: Lang): string {
   const months =
     lang === 'en'
       ? MONTHS_FULL_EN
-      : (lang === 'hi' || lang === 'mr')
-        ? MONTHS_FULL_HI
-        : MONTHS_FULL_HI.map((m) => transliterateDevanagari(m, lang));
+      : lang === 'mr'
+        ? MONTHS_MR
+        : lang === 'hi'
+          ? MONTHS_FULL_HI
+          : MONTHS_FULL_HI.map((m) => transliterateDevanagari(m, lang));
   return `${months[date.getMonth()]} ${date.getFullYear()}`;
 }
 
 function calendarTagLabel(tag: ObservanceCalendarTag, lang: Lang): string {
   if (tag === 'vrat') return contentByLang(lang, 'व्रत', 'Vrat');
-  if (tag === 'festival') return contentByLang(lang, 'पर्व', 'Fest');
+  if (tag === 'festival') return contentByLang(lang, 'पर्व', 'Fest', 'सण');
   return contentByLang(lang, 'व्रत+', 'Both');
 }
 
@@ -727,12 +732,12 @@ export default function PanchangScreen({ route }: Props) {
                   >
                     <Text style={{ flex: 1, fontFamily: scriptTitleFont(lang, typography.cardHindi.fontFamily), fontSize: 12.5, color: colors.saffronDeep, lineHeight: 20 }}>
                       {contentByLang(lang, overlayRule.nameHi, overlayRule.nameEn)}
-                      {contentByLang(lang, ' — शुभ दिन घेरे में', ' — muhurat days ringed')}
+                      {contentByLang(lang, ' — शुभ दिन घेरे में', ' — muhurat days ringed', ' — शुभ दिवस वर्तुळात')}
                     </Text>
                     <Pressable
                       testID="muhurat-overlay-clear"
                       accessibilityRole="button"
-                      accessibilityLabel={contentByLang(lang, 'घेरा हटाएँ', 'Clear muhurat overlay')}
+                      accessibilityLabel={contentByLang(lang, 'घेरा हटाएँ', 'Clear muhurat overlay', 'वर्तुळ काढा')}
                       hitSlop={12}
                       onPress={() => rootNav.setParams({ muhuratOverlay: undefined })}
                     >
@@ -741,7 +746,7 @@ export default function PanchangScreen({ route }: Props) {
                   </View>
                 )}
                 <View style={styles.weekdayRow}>
-                  {(lang === 'en' ? WEEKDAYS_EN : (lang === 'hi' || lang === 'mr') ? WEEKDAYS_HI : WEEKDAYS_HI.map((d) => transliterateDevanagari(d, lang))).map((day) => (
+                  {(lang === 'en' ? WEEKDAYS_EN : lang === 'mr' ? WEEKDAYS_SHORT_MR : lang === 'hi' ? WEEKDAYS_HI : WEEKDAYS_HI.map((d) => transliterateDevanagari(d, lang))).map((day) => (
                     <Text key={day} style={[styles.weekdayText, { color: colors.inkMuted }]}>
                       {day}
                     </Text>
@@ -854,7 +859,7 @@ export default function PanchangScreen({ route }: Props) {
           {/* The four anga tiles retain their two-row layout and use the
               same painted surface and decorative miniature family. */}
           <View style={styles.angaGrid}>
-            <PanchangTile icon="moon" tithiIndex={p.tithi.index} label={contentByLang(lang, 'तिथि', 'Tithi')} element={p.tithi} kshaya={p.kshayaTithi} successor={successorTithiToday(p)} panchangDate={p.date} lang={lang} colors={colors} typography={typography} />
+            <PanchangTile icon="moon" tithiIndex={p.tithi.index} label={contentByLang(lang, 'तिथि', 'Tithi', 'तिथी')} element={p.tithi} kshaya={p.kshayaTithi} successor={successorTithiToday(p)} panchangDate={p.date} lang={lang} colors={colors} typography={typography} />
             <PanchangTile icon="nakshatra" label={contentByLang(lang, 'नक्षत्र', 'Nakshatra')} element={p.nakshatra} kshaya={p.kshayaNakshatra} panchangDate={p.date} lang={lang} colors={colors} typography={typography} />
           </View>
           <View style={styles.angaGridSecondary}>
@@ -925,7 +930,7 @@ export default function PanchangScreen({ route }: Props) {
                     .join(' · ')} पंचांग जोड़ा गया — बदलें`,
                   `Added the ${seededLenses
                     .map((id) => getLensDefinition(id)?.nameEn ?? id)
-                    .join(' · ')} calendar for ${location.labelEn} — change`
+                    .join(' · ')} calendar for ${location.labelEn} — change`, `${contentByLang(lang, location.labelHi, location.labelEn)} चे ${seededLenses.map((id) => getLensDefinition(id)?.nameHi ?? id).join(' · ')} पंचांग जोडले — बदला`
                 )}
               </Text>
               <Pressable
@@ -1070,7 +1075,7 @@ function JyotishLanding({
   );
   const city = profile ? birthCity(profile) : null;
 
-  const sectionLabel = (hi: string, en: string) => (
+  const sectionLabel = (hi: string, en: string, mr?: string) => (
     <Text
       style={[
         pillTextStyle(lang, typography.sectionLabel),
@@ -1078,7 +1083,7 @@ function JyotishLanding({
         { color: colors.inkMuted },
       ]}
     >
-      {contentByLang(lang, hi, en)}
+      {contentByLang(lang, hi, en, mr)}
     </Text>
   );
 
@@ -1102,7 +1107,7 @@ function JyotishLanding({
               marginTop: 4,
             }}
           >
-            {contentByLang(lang, 'आपका दृश्य तैयार हो रहा है', 'Preparing your view')}
+            {contentByLang(lang, 'आपका दृश्य तैयार हो रहा है', 'Preparing your view', 'तुमचे दृश्य तयार होत आहे')}
           </Text>
           <Text
             style={{
@@ -1116,7 +1121,8 @@ function JyotishLanding({
             {meaningByLang(
               lang,
               'सहेजे गए जन्म विवरण पढ़े जा रहे हैं।',
-              'Loading your saved birth details.'
+              'Loading your saved birth details.',
+              { mr: 'जतन केलेले जन्मतपशील वाचले जात आहेत.' }
             )}
           </Text>
         </View>
@@ -1125,8 +1131,10 @@ function JyotishLanding({
           lang={lang}
           titleHi="आपकी कुंडली बन रही है"
           titleEn="Calculating your chart"
+          titleMr="तुमची कुंडली तयार होत आहे"
           bodyHi="कुंडली तैयार होते ही आज का चन्द्र-राशि मार्गदर्शन पहले दिखाई देगा।"
           bodyEn="Today’s Moon-sign guidance will lead as soon as the chart is ready."
+          bodyMr="कुंडली तयार होताच आजचे चंद्र-राशी मार्गदर्शन सर्वप्रथम दिसेल."
         />
       </View>
     );
@@ -1152,7 +1160,7 @@ function JyotishLanding({
               marginTop: 4,
             }}
           >
-            {contentByLang(lang, 'अपना दृश्य फिर से बनाएँ', 'Let’s restore your view')}
+            {contentByLang(lang, 'अपना दृश्य फिर से बनाएँ', 'Let’s restore your view', 'तुमचे दृश्य पुन्हा तयार करा')}
           </Text>
           <Text
             style={{
@@ -1166,7 +1174,8 @@ function JyotishLanding({
             {meaningByLang(
               lang,
               'जन्म विवरण ठीक होने तक पंचांग उपलब्ध रहेगा।',
-              'Your Panchang remains available while birth details are repaired.'
+              'Your Panchang remains available while birth details are repaired.',
+              { mr: 'जन्मतपशील दुरुस्त होईपर्यंत पंचांग उपलब्ध राहील.' }
             )}
           </Text>
         </View>
@@ -1175,19 +1184,24 @@ function JyotishLanding({
           lang={lang}
           titleHi="जन्म विवरण पढ़े नहीं जा सके"
           titleEn="We couldn’t read your birth details"
+          titleMr="जन्मतपशील वाचता आले नाहीत"
           bodyHi="कुछ हटाया नहीं गया। कुंडली फिर बनाने के लिए विवरण दोबारा भरें।"
           bodyEn="Nothing was deleted. Re-enter the details to rebuild your Kundali."
+          bodyMr="काहीही काढलेले नाही. कुंडली पुन्हा तयार करण्यासाठी तपशील पुन्हा भरा."
           actionHi="जन्म विवरण फिर भरें"
+          actionMr="जन्मतपशील पुन्हा भरा"
           actionEn="Re-enter birth details"
           onAction={onOpenKundali}
         />
-        {sectionLabel('अभी उपलब्ध', 'Available now')}
+        {sectionLabel('अभी उपलब्ध', 'Available now', 'आता उपलब्ध')}
         <View style={styles.jyotishTileGrid}>
           <JyotishToolTile
             titleHi="चन्द्र राशि स्वयं चुनें"
             titleEn="Choose a Moon sign"
+            titleMr="चंद्र राशी स्वतः निवडा"
             bodyHi="कुंडली उपलब्ध न होने पर भी दैनिक मार्गदर्शन पढ़ें।"
             bodyEn="Daily guidance still works while your chart is unavailable."
+            bodyMr="कुंडली उपलब्ध नसतानाही दैनिक मार्गदर्शन वाचा."
             glyph="रा"
             onPress={onOpenRashifal}
             accessibilityLabel="Open Daily Rashifal"
@@ -1196,8 +1210,10 @@ function JyotishLanding({
           <JyotishToolTile
             titleHi="अष्टकूट मिलान"
             titleEn="Guna Milan"
+            titleMr="अष्टकूट मिलन"
             bodyHi="वर-वधू के ३६ गुण—हर कूट का निजी हिसाब।"
             bodyEn="A private 36-point match with every koota explained."
+            bodyMr="वर-वधूचे ३६ गुण—प्रत्येक कूटाचा खाजगी हिशोब."
             badge="NEW"
             glyph="मि"
             onPress={onOpenGunaMilan}
@@ -1210,6 +1226,7 @@ function JyotishLanding({
               titleEn="Namkaran"
               bodyHi="नवजात के नामाक्षर, जन्म-चन्द्र या नक्षत्र से।"
               bodyEn="A newborn's namakshar, from the birth Moon or a nakshatra."
+              bodyMr="नवजात बाळाचे नामाक्षर, जन्म-चंद्र किंवा नक्षत्रावरून."
               badge="NEW"
               glyph="ना"
               onPress={onOpenNamkaran}
@@ -1248,12 +1265,12 @@ function JyotishLanding({
             accessibilityValue={{ text: sadeSatiValue?.en ?? 'Today’s nine grahas in your chart.' }}
             style={[styles.prashnaDoor, { borderColor: colors.catalogBorder, backgroundColor: colors.catalogSurface, borderRadius: radii.lg }]}>
             <View style={{ flex: 1 }}><Text style={{ color: colors.catalogAccent, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 17 }}>{contentByLang(lang, 'गोचर', 'Gochar')}</Text>
-              <Text style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 13, lineHeight: 21 }}>{sadeSatiValue ? contentByLang(lang, sadeSatiValue.hi, sadeSatiValue.en) : contentByLang(lang, 'आज के नौ ग्रह आपकी कुंडली में।', 'Today’s nine grahas in your chart.')}</Text>
+              <Text style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 13, lineHeight: 21 }}>{sadeSatiValue ? contentByLang(lang, sadeSatiValue.hi, sadeSatiValue.en) : contentByLang(lang, 'आज के नौ ग्रह आपकी कुंडली में।', 'Today’s nine grahas in your chart.', 'आजचे नऊ ग्रह तुमच्या कुंडलीत.')}</Text>
             </View><AppIcon name="next" size={20} />
           </Pressable>
           <Pressable onPress={onOpenPrashna} accessibilityRole="button" accessibilityLabel="Open Prashna"
             testID="jyotish-prashna-door" style={[styles.prashnaDoor, { borderColor: colors.catalogBorder, backgroundColor: colors.catalogSurface, borderRadius: radii.lg }]}>
-            <View style={{ flex: 1 }}><Text style={{ color: colors.catalogAccent, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 17 }}>{contentByLang(lang, 'प्रश्न · अपनी कुंडली से पूछें', 'Prashna · ask your chart')}</Text></View><AppIcon name="next" size={20} />
+            <View style={{ flex: 1 }}><Text style={{ color: colors.catalogAccent, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 17 }}>{contentByLang(lang, 'प्रश्न · अपनी कुंडली से पूछें', 'Prashna · ask your chart', 'प्रश्न · तुमच्या कुंडलीला विचारा')}</Text></View><AppIcon name="next" size={20} />
           </Pressable>
         </View>}
       >
@@ -1276,6 +1293,7 @@ function JyotishLanding({
           onManage={onManagePerson}
           fullMessageHi={`${MAX_PEOPLE} लोग तक सहेजे जा सकते हैं।`}
           fullMessageEn={`Up to ${MAX_PEOPLE} people can be saved.`}
+          fullMessageMr={`${MAX_PEOPLE} व्यक्तींपर्यंत जतन करता येतात.`}
         />
 
         {/* The day's reading, and the only thing on this screen that leads.
@@ -1316,12 +1334,12 @@ function JyotishLanding({
                   ? contentByLang(
                     lang,
                     `${profile.name} की पूरी कुंडली से`,
-                    `From ${profile.name}’s full chart`
+                    `From ${profile.name}’s full chart`, `${profile.name} यांच्या संपूर्ण कुंडलीवरून`
                   )
                   : contentByLang(
                     lang,
                     'आपकी पूरी कुंडली से',
-                    'From your full chart'
+                    'From your full chart', 'तुमच्या संपूर्ण कुंडलीवरून'
                   )}
               </Text>
               <Text
@@ -1354,7 +1372,7 @@ function JyotishLanding({
             >
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
                 <AppIcon name="share" size={15} />
-                <Text style={[styles.jyotishShareText, { color: colors.saffronDeep }]}>{contentByLang(lang, 'साझा करें', 'Share')}</Text>
+                <Text style={[styles.jyotishShareText, { color: colors.saffronDeep }]}>{contentByLang(lang, 'साझा करें', 'Share', 'शेअर करा')}</Text>
               </View>
             </Pressable>
           </View>
@@ -1373,7 +1391,7 @@ function JyotishLanding({
               accessibilityLabel="Open Daily Rashifal"
             >
               <Text style={[styles.jyotishInlineLink, { color: colors.saffronDeep }]}>
-                {contentByLang(lang, 'पूरा राशिफल खोलें', 'Open Daily Rashifal')} ›
+                {contentByLang(lang, 'पूरा राशिफल खोलें', 'Open Daily Rashifal', 'संपूर्ण राशीभविष्य उघडा')} ›
               </Text>
             </Pressable>
           </View>
@@ -1384,9 +1402,12 @@ function JyotishLanding({
           lang={lang}
           titleHi={`आज का ${RASHI_NAMES_HI[moon.rashiIndex]} राशिफल साझा करें`}
           titleEn={`Share today’s ${RASHI_NAMES_EN[moon.rashiIndex]} Rashifal`}
+          titleMr={`आजचे ${RASHI_NAMES_HI[moon.rashiIndex]} राशीभविष्य शेअर करा`}
           captionHi={`आज का ${RASHI_NAMES_HI[moon.rashiIndex]} राशिफल`}
           captionEn={`Today’s ${RASHI_NAMES_EN[moon.rashiIndex]} Rashifal`}
+          captionMr={`आजचे ${RASHI_NAMES_HI[moon.rashiIndex]} राशीभविष्य`}
           privacyHi="केवल चन्द्र-राशि मार्गदर्शन साझा होगा। नाम या जन्म विवरण शामिल नहीं हैं।"
+          privacyMr="फक्त चंद्र-राशी मार्गदर्शन शेअर होईल. नाव किंवा जन्मतपशील समाविष्ट नाहीत."
           privacyEn="Only Moon-sign guidance is shared. No name or birth details are included."
           onClose={() => setShareVisible(false)}
           renderCard={(width) => (
@@ -1469,6 +1490,9 @@ function SkyDateButton({ selectedDate, p, live, calendarSystem, location, onPres
   const lineHi = p && tithi && month
     ? `${p.vara.nameHi} · ${month.nameHi}${month.isAdhik ? ' (अधिक)' : ''} ${PAKSHA_NAMES_HI[tithi.paksha]} ${tithi.nameHi}`
     : null;
+  const lineMr = p && tithi && month
+    ? `${VARA_NAMES_MR[p.vara.index]} · ${month.nameHi}${month.isAdhik ? ' (अधिक)' : ''} ${PAKSHA_NAMES_HI[tithi.paksha]} ${tithi.nameHi}`
+    : undefined;
   const lineEn = p && tithi && month
     ? `${p.vara.nameEn} · ${month.nameEn}${month.isAdhik ? ' (Adhik)' : ''} ${PAKSHA_NAMES_EN[tithi.paksha]} ${tithi.nameEn}`
     : null;
@@ -1490,7 +1514,7 @@ function SkyDateButton({ selectedDate, p, live, calendarSystem, location, onPres
         minimumFontScale={0.75}
         style={{ fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 11.5, color: ink.inkSoft, marginTop: 1, textAlign: 'center' }}
       >
-        {lineHi && lineEn ? contentByLang(lang, lineHi, lineEn) : ' '}
+        {lineHi && lineEn ? contentByLang(lang, lineHi, lineEn, lineMr) : ' '}
       </Text>
     </Pressable>
   );
@@ -1612,7 +1636,9 @@ function PanchangTile({ icon, tithiIndex, label, element, kshaya, successor, pan
               midnight — a bare "तक 02:04" would read as this morning. */}
           {row.endTime && (
             <Text style={{ fontFamily: lang === 'en' ? fontFamilies.latinSemiBold : scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 15, color: colors.inkSoft, marginTop: i === 0 ? 5 : 3 }}>
-              {contentByLang(lang, 'तक ', 'till ')}{formatEndInstant(row.endTime, panchangDate, lang)}
+              {lang === 'mr'
+                ? `${formatEndInstant(row.endTime, panchangDate, lang)} पर्यंत`
+                : `${contentByLang(lang, 'तक ', 'till ')}${formatEndInstant(row.endTime, panchangDate, lang)}`}
             </Text>
           )}
         </React.Fragment>
@@ -1626,7 +1652,7 @@ function PanchangTile({ icon, tithiIndex, label, element, kshaya, successor, pan
           minimumFontScale={0.8}
           style={{ fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 12, color: colors.inkMuted, marginTop: 3 }}
         >
-          {contentByLang(lang, `फिर ${successor.nameHi} — शेष दिन`, `then ${successor.nameEn} — rest of day`)}
+          {contentByLang(lang, `फिर ${successor.nameHi} — शेष दिन`, `then ${successor.nameEn} — rest of day`, `मग ${successor.nameHi} — उरलेला दिवस`)}
         </Text>
       )}
     </PanchangDaySurface>
@@ -1704,12 +1730,12 @@ function ObservanceCard({ item, daySolve, lang, colors, typography, radii, eleva
             accessibilityLabel={contentByLang(
               lang,
               `${vidhi.titleHi} पूजा विधि`,
-              `Puja vidhi for ${vidhi.titleEn}`
+              `Puja vidhi for ${vidhi.titleEn}`, `${vidhi.titleHi} पूजा विधी`
             )}
             style={({ pressed }) => [styles.kathaButton, { backgroundColor: colors.saffron, borderRadius: radii.pill }, pressed && { opacity: 0.7 }]}
           >
             <Text style={{ fontFamily: lang === 'en' ? fontFamilies.interSemiBold : scriptBodyFont(lang, typography.cardHindi.fontFamily), fontSize: 12, color: colors.parchment }}>
-              ॥ {contentByLang(lang, 'पूजा विधि', 'Puja Vidhi')}
+              ॥ {contentByLang(lang, 'पूजा विधि', 'Puja Vidhi', 'पूजा विधी')}
             </Text>
           </Pressable>
         )}
@@ -1721,7 +1747,7 @@ function ObservanceCard({ item, daySolve, lang, colors, typography, radii, eleva
             style={({ pressed }) => [styles.kathaButton, { backgroundColor: colors.goldTint, borderRadius: radii.pill }, pressed && { opacity: 0.7 }]}
           >
             <Text style={{ fontFamily: fontFamilies.interSemiBold, fontSize: 12, color: colors.saffronDeep }}>
-              {item.rule.id === 'purnima-vrat' ? contentByLang(lang, 'वैकल्पिक कथा पढ़ें', 'Read optional katha') : contentByLang(lang, 'कथा पढ़ें', 'Read Katha')}
+              {item.rule.id === 'purnima-vrat' ? contentByLang(lang, 'वैकल्पिक कथा पढ़ें', 'Read optional katha', 'ऐच्छिक कथा वाचा') : contentByLang(lang, 'कथा पढ़ें', 'Read Katha', 'कथा वाचा')}
             </Text>
           </Pressable>
         )}
@@ -1733,7 +1759,7 @@ function ObservanceCard({ item, daySolve, lang, colors, typography, radii, eleva
             style={({ pressed }) => [styles.linkButton, { borderColor: colors.divider }, pressed && { opacity: 0.7 }]}
           >
             <Text style={{ fontFamily: fontFamilies.interSemiBold, fontSize: 12, color: colors.saffronDeep }}>
-              {contentByLang(lang, `पढ़ें: ${linkedEntry.nameHi}`, `Read: ${linkedEntry.nameEn}`)}
+              {contentByLang(lang, `पढ़ें: ${linkedEntry.nameHi}`, `Read: ${linkedEntry.nameEn}`, `वाचा: ${linkedEntry.nameHi}`)}
             </Text>
           </Pressable>
         )}
@@ -1742,7 +1768,7 @@ function ObservanceCard({ item, daySolve, lang, colors, typography, radii, eleva
   const badge = (
     <View style={[styles.categoryPill, { alignSelf: 'flex-start', marginBottom: 2, backgroundColor: item.rule.category === 'vrat' ? colors.goldTint : colors.saffronTint, borderRadius: radii.pill }]}>
       <Text style={{ fontFamily: scriptBodyFont(lang, typography.cardHindi.fontFamily), fontSize: 10, color: colors.saffronDeep }}>
-        {item.rule.category === 'vrat' ? contentByLang(lang, 'व्रत', 'Vrat') : contentByLang(lang, 'पर्व', 'Festival')}
+        {item.rule.category === 'vrat' ? contentByLang(lang, 'व्रत', 'Vrat') : contentByLang(lang, 'पर्व', 'Festival', 'सण')}
       </Text>
     </View>
   );
@@ -1753,7 +1779,7 @@ function ObservanceCard({ item, daySolve, lang, colors, typography, radii, eleva
       {!compact && <View style={styles.observanceTop}>
         <View style={[styles.categoryPill, { backgroundColor: item.rule.category === 'vrat' ? colors.goldTint : colors.saffronTint, borderRadius: radii.pill }]}>
           <Text style={{ fontFamily: lang === 'en' ? fontFamilies.interSemiBold : scriptBodyFont(lang, typography.cardHindi.fontFamily), fontSize: 10, color: colors.saffronDeep }}>
-            {item.rule.category === 'vrat' ? contentByLang(lang, 'व्रत', 'Vrat') : contentByLang(lang, 'पर्व', 'Festival')}
+            {item.rule.category === 'vrat' ? contentByLang(lang, 'व्रत', 'Vrat') : contentByLang(lang, 'पर्व', 'Festival', 'सण')}
           </Text>
         </View>
         {!compact && <Text style={{ fontFamily: lang === 'en' ? fontFamilies.latin : scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 12, color: colors.inkMuted }}>
@@ -1832,13 +1858,13 @@ function LensDiscoveryRow({
       <View style={{ marginRight: 10 }}><MoreIcon name="regional" /></View>
       <View style={{ flex: 1 }}>
         <Text style={{ fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 13, color: colors.ink }}>
-          {contentByLang(lang, 'क्षेत्रीय पंचांग जोड़ें', 'Add a regional calendar')}
+          {contentByLang(lang, 'क्षेत्रीय पंचांग जोड़ें', 'Add a regional calendar', 'प्रादेशिक पंचांग जोडा')}
         </Text>
         <Text style={{ fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 11, color: colors.inkMuted, marginTop: 2 }}>
           {contentByLang(
             lang,
             `अपने क्षेत्र या परंपरा की तिथियाँ · ${availableCount} उपलब्ध`,
-            `Your region’s or tradition’s days · ${availableCount} available`
+            `Your region’s or tradition’s days · ${availableCount} available`, `तुमच्या प्रदेशाच्या किंवा परंपरेच्या तिथी · ${availableCount} उपलब्ध`
           )}
         </Text>
       </View>
@@ -1931,13 +1957,13 @@ function CatalogLedgerBar({
   }, [entries]);
 
   const vratState = followCount > 0
-    ? contentByLang(lang, `${followCount} सहेजे`, `${followCount} saved`)
-    : contentByLang(lang, 'जोड़ें', 'Add');
+    ? contentByLang(lang, `${followCount} सहेजे`, `${followCount} saved`, `${followCount} जतन केले`)
+    : contentByLang(lang, 'जोड़ें', 'Add', 'जोडा');
 
   const smaranState = entries.length === 0
-    ? contentByLang(lang, 'जोड़ें', 'Add')
+    ? contentByLang(lang, 'जोड़ें', 'Add', 'जोडा')
     : soonest
-      ? contentByLang(lang, `अगला ${shortSmaranDate(soonest, lang)}`, `Next ${shortSmaranDate(soonest, lang)}`)
+      ? contentByLang(lang, `अगला ${shortSmaranDate(soonest, lang)}`, `Next ${shortSmaranDate(soonest, lang)}`, `पुढील ${shortSmaranDate(soonest, lang)}`)
       : contentByLang(lang, `${entries.length} स्मरण`, `${entries.length} saved`);
 
   const lensNames = [...lenses]
@@ -1949,7 +1975,7 @@ function CatalogLedgerBar({
   const lensState = lensNames.length === 0
     ? contentByLang(lang, `${lensAvailableCount} उपलब्ध`, `${lensAvailableCount} available`)
     : lensNames.length === lensAvailableCount
-      ? contentByLang(lang, `सभी ${lensAvailableCount}`, `All ${lensAvailableCount}`)
+      ? contentByLang(lang, `सभी ${lensAvailableCount}`, `All ${lensAvailableCount}`, `सर्व ${lensAvailableCount}`)
       : lensNames.length === 1
         ? lensNames[0]
         : `${lensNames[0]} +${lensNames.length - 1}`;
@@ -1961,7 +1987,7 @@ function CatalogLedgerBar({
         colors={colors}
         typography={typography}
         glyph="★"
-        label={contentByLang(lang, 'मेरा व्रत', 'My Vrat')}
+        label={contentByLang(lang, 'मेरा व्रत', 'My Vrat', 'माझी व्रते')}
         state={vratState}
         accessibilityLabel={followCount > 0 ? `My Vrat, ${followCount} saved` : 'My Vrat'}
         onPress={onOpenMyVrat}
@@ -1986,7 +2012,7 @@ function CatalogLedgerBar({
           colors={colors}
           typography={typography}
           glyph="❖"
-          label={contentByLang(lang, 'क्षेत्र', 'Regional')}
+          label={contentByLang(lang, 'क्षेत्र', 'Regional', 'प्रदेश')}
           state={lensState}
           accessibilityLabel={
             lensNames.length === lensAvailableCount
@@ -2059,15 +2085,15 @@ function LensAdditionsSection({
       <View style={styles.additionsHead}>
         <View style={{ flex: 1 }}>
           <Text style={{ fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 14, color: colors.ink }}>
-            {contentByLang(lang, 'आपके पंचांग से', 'From your calendars')}
+            {contentByLang(lang, 'आपके पंचांग से', 'From your calendars', 'तुमच्या पंचांगांमधून')}
           </Text>
           <Text style={{ fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 11, color: colors.inkMuted, marginTop: 2 }}>
             {addedCount === 0
-              ? contentByLang(lang, 'चुने हुए पंचांग अभी कोई विशेष तिथि नहीं जोड़ते', 'Your chosen calendars add no dates of their own yet')
+              ? contentByLang(lang, 'चुने हुए पंचांग अभी कोई विशेष तिथि नहीं जोड़ते', 'Your chosen calendars add no dates of their own yet', 'निवडलेली पंचांगे अजून कोणतीही विशेष तिथी जोडत नाहीत')
               : contentByLang(
                   lang,
                   `${addedCount} ${addedCount === 1 ? 'तिथि' : 'तिथियाँ'} जो केवल इन पंचांगों से आती ${addedCount === 1 ? 'है' : 'हैं'}`,
-                  `${addedCount} ${addedCount === 1 ? 'observance' : 'observances'} that only these calendars bring`
+                  `${addedCount} ${addedCount === 1 ? 'observance' : 'observances'} that only these calendars bring`, `फक्त या पंचांगांमधून येणाऱ्या ${addedCount} तिथी`
                 )}
           </Text>
         </View>
@@ -2079,7 +2105,7 @@ function LensAdditionsSection({
           style={({ pressed }) => [pressed && { opacity: 0.6 }]}
         >
           <Text style={{ fontFamily: fontFamilies.interSemiBold, fontSize: 12, color: colors.saffronDeep }}>
-            {contentByLang(lang, 'बदलें', 'Change')}
+            {contentByLang(lang, 'बदलें', 'Change', 'बदला')}
           </Text>
         </Pressable>
       </View>
@@ -2099,7 +2125,7 @@ function LensAdditionsSection({
           </Text>
           {rules.length === 0 ? (
             <Text style={{ fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 12, color: colors.inkMuted, paddingVertical: 6 }}>
-              {contentByLang(lang, 'अभी कोई विशेष तिथि नहीं — आगामी अद्यतन में', 'No dates of its own yet — coming in a later update')}
+              {contentByLang(lang, 'अभी कोई विशेष तिथि नहीं — आगामी अद्यतन में', 'No dates of its own yet — coming in a later update', 'अजून कोणतीही विशेष तिथी नाही — पुढील अपडेटमध्ये')}
             </Text>
           ) : (
             rules.map(({ rule, next }) => (
@@ -2199,7 +2225,7 @@ function CatalogLanding({
     <View style={{ marginTop: 12 }}>
       <View style={styles.catalogSearch}>
         <TextField testID="catalog-search" value={query} onChangeText={onChangeQuery}
-          placeholder={contentByLang(lang, 'व्रत, पर्व, उपवास, कथा खोजें…', 'Search vrat, festival, upvas, katha…')}
+          placeholder={contentByLang(lang, 'व्रत, पर्व, उपवास, कथा खोजें…', 'Search vrat, festival, upvas, katha…', 'व्रत, सण, उपवास, कथा शोधा…')}
           style={{ height: undefined, minHeight: 44, paddingVertical: 8, paddingLeft: 42, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), borderColor: colors.catalogBorder, backgroundColor: colors.catalogSurface }}
         />
         <View pointerEvents="none" style={styles.catalogSearchIcon}><AppIcon name="search" size={20} color={colors.inkMuted} /></View>
@@ -2217,7 +2243,7 @@ function CatalogLanding({
           </View>
         ) : (
           <Text style={{ fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 13, color: colors.inkMuted, marginTop: 24, textAlign: 'center' }}>
-            {meaningByLang(lang, 'कोई परिणाम नहीं।', 'No matches.')}
+            {meaningByLang(lang, 'कोई परिणाम नहीं।', 'No matches.', { mr: 'कोणताही निकाल नाही.' })}
           </Text>
         )
       ) : (
@@ -2308,7 +2334,7 @@ function CatalogLanding({
 
           <View style={{ marginTop: 12 }}>
             <Text style={{ fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 17, lineHeight: 26, color: colors.ink, marginBottom: 8 }}>
-              {contentByLang(lang, 'श्रेणी से देखें', 'Browse by type')}
+              {contentByLang(lang, 'श्रेणी से देखें', 'Browse by type', 'श्रेणीनुसार पाहा')}
             </Text>
             <View style={styles.tileGrid}>
               {counts.map(({ category, count }) => {
@@ -2316,22 +2342,22 @@ function CatalogLanding({
                 return <CatalogCategoryTile
                   key={category} lang={lang} artwork={meta.art}
                   title={contentByLang(lang, meta.hi, meta.en)}
-                  subtitle={`${count} ${contentByLang(lang, 'व्रत-पर्व', category === 'vrat' ? 'vrats' : category === 'festival' ? 'festivals' : 'fasts')}`}
+                  subtitle={`${count} ${contentByLang(lang, 'व्रत-पर्व', category === 'vrat' ? 'vrats' : category === 'festival' ? 'festivals' : 'fasts', 'व्रत-सण')}`}
                   accessibilityLabel={`${meta.en}, ${count}`}
                   onPress={() => onOpenCategory(category)}
                 />;
               })}
               <CatalogCategoryTile lang={lang} artwork="granth"
                 title={contentByLang(lang, 'कथा', 'Katha')}
-                subtitle={`${kathaCount} ${contentByLang(lang, 'कथाएँ', 'stories')}`}
+                subtitle={`${kathaCount} ${contentByLang(lang, 'कथाएँ', 'stories', 'कथा')}`}
                 accessibilityLabel={`Katha library, ${kathaCount}`} onPress={onOpenKathaLibrary}
               />
             </View>
             <View style={styles.finalTileRow}>
               <CatalogCategoryTile lang={lang} artwork="vrat" wide testID="vidhi-catalog-tile"
-                title={contentByLang(lang, 'पूजा विधि', 'Puja Vidhi')}
-                subtitle={contentByLang(lang, `${VIDHI_ENTRIES.length} ${VIDHI_ENTRIES.length === 1 ? 'विधि' : 'विधियाँ'}`, `${VIDHI_ENTRIES.length} ${VIDHI_ENTRIES.length === 1 ? 'vidhi' : 'vidhis'}`)}
-                accessibilityLabel={contentByLang(lang, `पूजा विधि सूची, ${VIDHI_ENTRIES.length}`, `Puja vidhi catalog, ${VIDHI_ENTRIES.length}`)}
+                title={contentByLang(lang, 'पूजा विधि', 'Puja Vidhi', 'पूजा विधी')}
+                subtitle={contentByLang(lang, `${VIDHI_ENTRIES.length} ${VIDHI_ENTRIES.length === 1 ? 'विधि' : 'विधियाँ'}`, `${VIDHI_ENTRIES.length} ${VIDHI_ENTRIES.length === 1 ? 'vidhi' : 'vidhis'}`, `${VIDHI_ENTRIES.length} विधी`)}
+                accessibilityLabel={contentByLang(lang, `पूजा विधि सूची, ${VIDHI_ENTRIES.length}`, `Puja vidhi catalog, ${VIDHI_ENTRIES.length}`, `पूजा विधी यादी, ${VIDHI_ENTRIES.length}`)}
                 onPress={onOpenVidhiCatalog}
               />
             </View>

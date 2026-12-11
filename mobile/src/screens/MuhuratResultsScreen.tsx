@@ -39,6 +39,7 @@ import type { Lang } from '@/data/gita/language';
 import type { PanchangStackParamList } from '@/navigation/types';
 import { buildGharVastuDoorTarget } from '@/navigation/entryRoutes';
 import { useHomeRoster } from '@/vastu/homeRecordStore';
+import { MONTHS_MR, VARA_NAMES_MR } from '@/utils/dateNamesMr';
 
 type Props = NativeStackScreenProps<PanchangStackParamList, 'MuhuratResults'>;
 
@@ -48,7 +49,8 @@ const MONTHS_HI = ['जनवरी','फ़रवरी','मार्च','अ
 function weekdayName(dateMs: number, lang: Lang): string {
   const wd = new Date(dateMs).getDay();
   if (lang === 'en') return VARA_NAMES_EN[wd];
-  if (lang === 'hi' || lang === 'mr') return VARA_NAMES_HI[wd];
+  if (lang === 'mr') return VARA_NAMES_MR[wd];
+  if (lang === 'hi') return VARA_NAMES_HI[wd];
   return transliterateDevanagari(VARA_NAMES_HI[wd], lang);
 }
 
@@ -210,8 +212,8 @@ export default function MuhuratResultsScreen({ navigation, route }: Props) {
             : null,
           bala
             ? bala.personName
-              ? contentByLang(lang, `${bala.personName} के लिए`, `For ${bala.personName}`)
-              : contentByLang(lang, 'आपके लिए', 'For you')
+              ? contentByLang(lang, `${bala.personName} के लिए`, `For ${bala.personName}`, `${bala.personName} यांच्यासाठी`)
+              : contentByLang(lang, 'आपके लिए', 'For you', 'तुमच्यासाठी')
             : null,
         ].filter(Boolean).join('. ')}
         onPress={() => navigation.navigate('MuhuratDayDetail', { occasionId: rule.id, dateMs: v.dateMs })}
@@ -224,7 +226,7 @@ export default function MuhuratResultsScreen({ navigation, route }: Props) {
         }
       >
         <Text style={{ fontFamily: titleFont, fontSize: 16, color: colors.ink, lineHeight: 24 }}>
-          {contentByLang(lang, MONTHS_HI[d.getMonth()], MONTHS_EN[d.getMonth()])} · {weekdayName(v.dateMs, lang)}
+          {contentByLang(lang, MONTHS_HI[d.getMonth()], MONTHS_EN[d.getMonth()], MONTHS_MR[d.getMonth()])} · {weekdayName(v.dateMs, lang)}
         </Text>
         <Text style={{ fontFamily: titleFont, fontSize: 12, color: tier === 'shreshtha' ? colors.saffronDeep : colors.inkMuted, lineHeight: 19, marginTop: 1 }}>
           {contentByLang(lang, TIER_LABELS[tier].hi, TIER_LABELS[tier].en)}
@@ -257,7 +259,7 @@ export default function MuhuratResultsScreen({ navigation, route }: Props) {
                 marginTop: 1,
               }}
             >
-              {contentByLang(lang, 'लग्न सीमा पर विभाजित', 'Split at a lagna boundary')}
+              {contentByLang(lang, 'लग्न सीमा पर विभाजित', 'Split at a lagna boundary', 'लग्न सीमेवर विभागलेले')}
             </Text>
           </>
         )}
@@ -279,13 +281,13 @@ export default function MuhuratResultsScreen({ navigation, route }: Props) {
       >
         <Text style={{ fontFamily: typography.readerTitle.fontFamily, fontSize: 20, color: colors.gold, textAlign: 'center', lineHeight: 30 }}>॥</Text>
         <Text style={{ fontFamily: titleFont, fontSize: 15, color: colors.ink, textAlign: 'center', lineHeight: 24, marginTop: 4 }}>
-          {contentByLang(lang, 'अगले 3 महीनों में कोई शुभ मुहूर्त नहीं', 'No auspicious muhurat in the next 3 months')}
+          {contentByLang(lang, 'अगले 3 महीनों में कोई शुभ मुहूर्त नहीं', 'No auspicious muhurat in the next 3 months', 'पुढील 3 महिन्यांत शुभ मुहूर्त नाही')}
         </Text>
         <Text style={{ fontFamily: typography.cardLatin.fontFamily, fontSize: 13, color: colors.inkSoft, textAlign: 'center', lineHeight: 21, marginTop: 6 }}>
           {contentByLang(
             lang,
             'यह उत्तर सही है — आँकड़ों की कमी नहीं।',
-            'That is the correct answer, not a gap in the data.'
+            'That is the correct answer, not a gap in the data.', 'हे उत्तर बरोबर आहे — माहितीची कमतरता नाही.'
           )}
         </Text>
         {reasons.map((k) => (
@@ -299,9 +301,9 @@ export default function MuhuratResultsScreen({ navigation, route }: Props) {
                 : ''}
             </Text>
             <Text style={{ fontFamily: typography.cardLatin.fontFamily, fontSize: 12.5, color: colors.inkSoft, lineHeight: 20 }}>
-              {contentByLang(lang, 'इस अवधि के ', 'Applies to ')}
+              {contentByLang(lang, 'इस अवधि के ', 'Applies to ', 'या कालावधीतील ')}
               {doshaDays[k]}
-              {contentByLang(lang, ' दिनों पर लागू', ' days of this window')}
+              {contentByLang(lang, ' दिनों पर लागू', ' days of this window', ' दिवसांना लागू')}
             </Text>
           </View>
         ))}
@@ -376,8 +378,8 @@ export default function MuhuratResultsScreen({ navigation, route }: Props) {
                 accessibilityLabel="Open Vastu Disha for the new home"
               >
                 <CardTitles
-                  {...orderTitlesByLanguage(lang, 'नए घर की वास्तु दिशा', 'Vastu directions for the new home', CARD_TITLE_SIZES)}
-                  meta={contentByLang(lang, 'मंदिर · रसोई · मुख्य द्वार — दिशा चक्र के साथ', 'Mandir · kitchen · main door — with the disha chakra')}
+                  {...orderTitlesByLanguage(lang, lang === 'mr' ? 'नव्या घराची वास्तु दिशा' : 'नए घर की वास्तु दिशा', 'Vastu directions for the new home', CARD_TITLE_SIZES)}
+                  meta={contentByLang(lang, 'मंदिर · रसोई · मुख्य द्वार — दिशा चक्र के साथ', 'Mandir · kitchen · main door — with the disha chakra', 'देवघर · स्वयंपाकघर · मुख्य द्वार — दिशा चक्रासह')}
                 />
               </ListCard>
               {/* मेरा घर (PRD-24 Phase 2 §C4/US-16): measure the home being
@@ -399,11 +401,11 @@ export default function MuhuratResultsScreen({ navigation, route }: Props) {
                   accessibilityLabel="Measure the new home on the vastu mandala"
                 >
                   <CardTitles
-                    {...orderTitlesByLanguage(lang, 'नया घर मापें', 'Measure the new home', CARD_TITLE_SIZES)}
+                    {...orderTitlesByLanguage(lang, lang === 'mr' ? 'नवे घर मोजा' : 'नया घर मापें', 'Measure the new home', CARD_TITLE_SIZES)}
                     meta={contentByLang(
                       lang,
                       'कक्ष मंडल पर रखें — विधान के साथ पढ़ें',
-                      'Place the rooms on the mandala — read them with the convention'
+                      'Place the rooms on the mandala — read them with the convention', 'खोल्या मंडलावर ठेवा — विधानासह वाचा'
                     )}
                   />
                 </ListCard>
@@ -415,7 +417,7 @@ export default function MuhuratResultsScreen({ navigation, route }: Props) {
             <>
               {summary!.shreshtha.length > 0 && (
                 <>
-                  <Text style={sectionLabelStyle}>{contentByLang(lang, 'सर्वोत्तम तिथियाँ', 'Best dates')}</Text>
+                  <Text style={sectionLabelStyle}>{contentByLang(lang, 'सर्वोत्तम तिथियाँ', 'Best dates', 'सर्वोत्तम तारखा')}</Text>
                   {summary!.shreshtha.slice(0, 5).map((v) => (
                     <Card key={v.dateMs} v={v} />
                   ))}
@@ -423,7 +425,7 @@ export default function MuhuratResultsScreen({ navigation, route }: Props) {
               )}
               {summary!.madhyam.length > 0 && (
                 <>
-                  <Text style={sectionLabelStyle}>{contentByLang(lang, 'अन्य उपयुक्त तिथियाँ', 'More suitable dates')}</Text>
+                  <Text style={sectionLabelStyle}>{contentByLang(lang, 'अन्य उपयुक्त तिथियाँ', 'More suitable dates', 'इतर योग्य तारखा')}</Text>
                   {summary!.madhyam.slice(0, 6).map((v) => (
                     <Card key={v.dateMs} v={v} />
                   ))}
@@ -432,7 +434,7 @@ export default function MuhuratResultsScreen({ navigation, route }: Props) {
               <Pressable
                 testID="muhurat-view-on-calendar"
                 accessibilityRole="button"
-                accessibilityLabel={contentByLang(lang, 'कैलेंडर में देखें', 'View on calendar')}
+                accessibilityLabel={contentByLang(lang, 'कैलेंडर में देखें', 'View on calendar', 'कॅलेंडरमध्ये पाहा')}
                 onPress={() =>
                   navigation.navigate('PanchangHome', {
                     muhuratOverlay: {
@@ -448,7 +450,7 @@ export default function MuhuratResultsScreen({ navigation, route }: Props) {
                 ]}
               >
                 <Text style={{ fontFamily: titleFont, fontSize: 14, color: colors.saffronDeep, lineHeight: 22 }}>
-                  {contentByLang(lang, 'कैलेंडर में देखें', 'View on calendar')} ›
+                  {contentByLang(lang, 'कैलेंडर में देखें', 'View on calendar', 'कॅलेंडरमध्ये पाहा')} ›
                 </Text>
               </Pressable>
             </>
@@ -470,7 +472,7 @@ export default function MuhuratResultsScreen({ navigation, route }: Props) {
                     tier={firstAfter[0].tier}
                     bestWindow={firstAfter[0].windows[0] ?? null}
                   />
-                  <Text style={sectionLabelStyle}>{contentByLang(lang, 'इसके बाद पहली तिथियाँ', 'First dates after')}</Text>
+                  <Text style={sectionLabelStyle}>{contentByLang(lang, 'इसके बाद पहली तिथियाँ', 'First dates after', 'यानंतरच्या पहिल्या तारखा')}</Text>
                   {firstAfter.map((v) => (
                     <Card key={v.dateMs} v={v} />
                   ))}
@@ -489,7 +491,7 @@ export default function MuhuratResultsScreen({ navigation, route }: Props) {
               accessibilityLabel={contentByLang(
                 lang,
                 'कुंडली सहेजने पर हर दिन आपके तारा/चन्द्र बल के साथ दिखेगा',
-                'Save your Kundali to see each day with your Tara/Chandra bala'
+                'Save your Kundali to see each day with your Tara/Chandra bala', 'कुंडली जतन केल्यावर प्रत्येक दिवस तुमच्या तारा/चंद्र बलासह दिसेल'
               )}
               onPress={() => navigation.navigate('Kundali', undefined)}
             >
@@ -509,7 +511,7 @@ export default function MuhuratResultsScreen({ navigation, route }: Props) {
                 {contentByLang(
                   lang,
                   'कुंडली सहेजने पर हर दिन आपके तारा/चन्द्र बल के साथ दिखेगा',
-                  'Save your Kundali to see each day with your Tara/Chandra bala'
+                  'Save your Kundali to see each day with your Tara/Chandra bala', 'कुंडली जतन केल्यावर प्रत्येक दिवस तुमच्या तारा/चंद्र बलासह दिसेल'
                 )}
               </Text>
             </Pressable>
@@ -524,7 +526,7 @@ export default function MuhuratResultsScreen({ navigation, route }: Props) {
               lineHeight: 18,
             }}
           >
-            {contentByLang(lang, 'परम्परागत मार्गदर्शन। पुरोहित से पुष्टि करें।', 'Traditional guidance — confirm with your purohit.')}
+            {contentByLang(lang, 'परम्परागत मार्गदर्शन। पुरोहित से पुष्टि करें।', 'Traditional guidance — confirm with your purohit.', 'पारंपरिक मार्गदर्शन. पुरोहितांकडून खात्री करून घ्या.')}
           </Text>
         </ScrollView>
       )}
