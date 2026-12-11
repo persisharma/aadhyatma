@@ -28,6 +28,14 @@ appId: com.prashantsharma.vedansh
 - assertVisible: { id: "rashifal-day-0" }
 - tapOn: "Back|वापस"
 - assertVisible: { id: "home-rashifal" }
+# "All" on the FOR TODAY line opens the Library on the Home stack; Back returns to Home.
+- assertVisible: { id: "home-today-all" }
+- tapOn: { id: "home-today-all" }
+- extendedWaitUntil:
+    visible: { id: "reading-library-search" }
+    timeout: 15000
+- tapOn: "Back|वापस"
+- assertVisible: { id: "home-today-all" }
 - tapOn: { id: "tab-vrat" }
 - extendedWaitUntil:
     visible: "मेरा व्रत.*|My Vrat.*"

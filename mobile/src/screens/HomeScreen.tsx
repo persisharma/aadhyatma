@@ -58,7 +58,7 @@ const rashifalMotif = require('@assets/decorations/rashifal-motif/sun.webp');
 
 export default function HomeScreen({ navigation }: Props) {
   launchMarkOnce('home-render');
-  const { colors, typography, spacing, radii } = useTheme();
+  const { colors, typography, spacing, radii, elevation } = useTheme();
   const { hasNewInCategory, devSimulateUpgrade, devResetNewState } = useNewContent();
   // Feature-tour spotlight anchors (design.md §47). Home tiles live in the
   // vertical scroll, so they reveal themselves (scroll into view) before measure.
@@ -395,19 +395,35 @@ export default function HomeScreen({ navigation }: Props) {
             onPressOut={finishTilePress}
             style={({ pressed }) => [
               styles.rashifalBanner,
-              { backgroundColor: colors.parchmentSoft, borderColor: colors.divider, borderRadius: radii.lg },
+              elevation.raised,
+              {
+                borderColor: colors.cardActiveBorder,
+                borderRadius: radii.lg,
+                // Opaque base so the Android shadow renders; the gradient carries
+                // its own radius instead of clipping the iOS shadow (design.md §4).
+                backgroundColor: colors.cardActiveFrom,
+              },
               pressed && { opacity: 0.7 },
             ]}
           >
-            <Image
-              source={rashifalMotif}
-              style={styles.rashifalMotif}
-              resizeMode="contain"
-              fadeDuration={0}
-              accessible={false}
-              accessibilityElementsHidden
-              importantForAccessibility="no"
+            {/* Same active-card shell as the Today strip and the FOR TODAY cards below. */}
+            <LinearGradient
+              colors={[colors.cardActiveFrom, colors.cardActiveTo]}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 1 }}
+              style={[StyleSheet.absoluteFill, { borderRadius: radii.lg }]}
             />
+            <View style={[styles.rashifalIconTile, { backgroundColor: colors.saffronTint, borderRadius: radii.md }]}>
+              <Image
+                source={rashifalMotif}
+                style={styles.rashifalMotif}
+                resizeMode="contain"
+                fadeDuration={0}
+                accessible={false}
+                accessibilityElementsHidden
+                importantForAccessibility="no"
+              />
+            </View>
             <Text style={[
               styles.rashifalTitle,
               lang === 'en' ? typography.listingTitleLatin : typography.listingTitle,
@@ -415,7 +431,7 @@ export default function HomeScreen({ navigation }: Props) {
             ]}>
               {rashifalTitle}
             </Text>
-            <AppIcon name="next" size={20} color={colors.iconInk} />
+            <AppIcon name="next" size={20} color={colors.saffronDeep} />
           </Pressable>
 
           {todayFestival && (
@@ -573,14 +589,15 @@ const styles = StyleSheet.create({
   safe: {
     flex: 1,
   },
+  // The crest sits right under the safe area so more of Home fits the first screen.
   scroll: {
-    paddingTop: 4,
+    paddingTop: 0,
   },
   hero: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    marginTop: 6,
-    marginBottom: 12,
+    marginTop: 2,
+    marginBottom: 10,
   },
   heroWordmark: { flex: 1, alignItems: 'center' },
   headerButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
@@ -588,13 +605,14 @@ const styles = StyleSheet.create({
     minHeight: 48,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
+    gap: 10,
     borderWidth: 1,
-    paddingHorizontal: 14,
+    paddingHorizontal: 12,
     paddingVertical: 8,
     marginBottom: 12,
   },
-  rashifalMotif: { width: 34, height: 34 },
+  rashifalIconTile: { width: 34, height: 34, alignItems: 'center', justifyContent: 'center' },
+  rashifalMotif: { width: 30, height: 30 },
   rashifalTitle: { flex: 1 },
   routineInline: {
     marginTop: 16,
