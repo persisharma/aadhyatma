@@ -197,3 +197,28 @@ test.each(['hi', 'en', 'gu', 'kn', 'mr', 'te'])('resume action renders in %s at 
     expect(label.props.numberOfLines).toBeUndefined();
   }
 });
+
+test('a failed Bala save preserves both books and a later jump saves the new Bala panel', async () => {
+  await storage.clear();
+  const otherId = 'ayodhyakanda-v1';
+  const otherKey = 'ramayana:reading-position:' + otherId;
+  const other = mount({ comicId: otherId });
+  const bala = mount({ comicId });
+  act(() => other.find('comic-progress').props.onJump(5));
+  act(() => bala.find('comic-progress').props.onJump(3));
+  await act(async () => {});
+  const otherSaved = await storage.getItem(otherKey);
+  const balaSaved = await storage.getItem(positionKey);
+  expect(JSON.parse(otherSaved).comicId).toBe(otherId);
+  expect(JSON.parse(balaSaved).panelId).toBe(comicPages(book)[2].panel.id);
+  storage.setItem.mockRejectedValueOnce(new Error('temporarily unavailable'));
+  act(() => bala.find('comic-progress').props.onJump(6));
+  await act(async () => {});
+  expect(await storage.getItem(positionKey)).toBe(balaSaved);
+  expect(await storage.getItem(otherKey)).toBe(otherSaved);
+  act(() => bala.find('comic-progress').props.onJump(7));
+  await act(async () => {});
+  const page = comicPages(book)[6];
+  expect(JSON.parse(await storage.getItem(positionKey))).toEqual({ comicId, episodeId: page.episode.id, panelId: page.panel.id });
+  expect(await storage.getItem(otherKey)).toBe(otherSaved);
+});
