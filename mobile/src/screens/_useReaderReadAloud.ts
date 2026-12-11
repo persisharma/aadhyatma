@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo, type FlatList } from 'react-native';
 import * as Speech from 'expo-speech';
+import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import { useGitaLanguage, type Lang } from '@/data/gita/language';
 import { useReadAloud, type ReadAloudSession } from '@/contexts/ReadAloudContext';
 import { useReadAloudPrefs } from '@/contexts/ReadAloudPrefsContext';
@@ -130,6 +131,30 @@ export function useReaderReadAloud<T>(args: ReaderPagerArgs<T>): ReadAloudContro
   const isActive = readAloud.activeSourceId === sourceId;
   const isSpeaking = isActive && readAloud.status === 'speaking';
   const isPaused = isActive && readAloud.status === 'paused';
+
+  // Hold the screen awake only while this reader's speech is actually playing.
+  // The controller stops speech when the app leaves the foreground, so a display
+  // timeout mid-recitation would otherwise cut it off (design.md §56). `isSpeaking`
+  // falls on pause, stop, the end of the text, a failed utterance and background,
+  // and the cleanup also runs on unmount — each releases the tag. Same per-owner
+  // tag pattern as `_useAutoSlide`; the tag is distinct, so a hand-over between
+  // the two hands-free modes never releases the other's hold.
+  useEffect(() => {
+    if (!isSpeaking) return undefined;
+    const tag = `read-aloud-${sourceId}`;
+    try {
+      activateKeepAwakeAsync(tag).catch(() => undefined);
+    } catch {
+      // Keep-awake is a comfort, never a reason for speech to fail.
+    }
+    return () => {
+      try {
+        deactivateKeepAwake(tag).catch(() => undefined);
+      } catch {
+        // See above.
+      }
+    };
+  }, [isSpeaking, sourceId]);
 
   const clearTimers = useCallback(() => {
     if (settleTimerRef.current) {

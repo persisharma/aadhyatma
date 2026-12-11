@@ -22,6 +22,7 @@ import type { KulRecord, KuldevKind } from '@/panchang/kulParampara';
 import type { Deity } from '@/data/texts';
 import { useTheme } from '@/theme/ThemeContext';
 import KeyboardAwareScrollView from '@/components/KeyboardAwareScrollView';
+import { useDiscardGuard } from '@/screens/_useDiscardGuard';
 import { fontFamilies } from '@/theme/typography';
 import { contentByLang } from '@/utils/localize';
 import { scriptBodyFont, scriptTitleFont } from '@/utils/langType';
@@ -103,6 +104,15 @@ export default function KulParamparaEditScreen({ navigation }: Props) {
       .slice(0, MAX_SEARCH_ROWS);
   }, [vratQuery, vratRuleId, vratCatalogRules]);
 
+  // Unsaved-changes guard: the fields against the record they were seeded from.
+  const dirty =
+    kind !== (seededFrom.kuldev?.kind ?? 'kuldevi') || deityId !== seededFrom.kuldev?.deityId ||
+    kuldevCustom !== (seededFrom.kuldev?.customName ?? '') || templeId !== seededFrom.temple?.templeId ||
+    templeQuery !== (seededFrom.temple?.customName ?? '') || gotra !== (seededFrom.gotra ?? '') ||
+    vratRuleId !== seededFrom.kulVrat?.ruleId || vratQuery !== (seededFrom.kulVrat?.customText ?? '') ||
+    notes !== (seededFrom.notes ?? '');
+  const { allowLeave, discardDialog } = useDiscardGuard(navigation, dirty);
+
   const selectedTemple = templeId ? temples.find((t) => t.id === templeId) : undefined;
   const selectedVrat = vratRuleId ? vratCatalogRules.find((r) => r.id === vratRuleId) : undefined;
 
@@ -132,6 +142,7 @@ export default function KulParamparaEditScreen({ navigation }: Props) {
     };
     try {
       await saveKulRecord(draft);
+      allowLeave();
       navigation.goBack();
     } catch {
       setSaveError(true); // a failed write stays visible and recoverable (RULEBOOK §14.4)
@@ -445,6 +456,7 @@ export default function KulParamparaEditScreen({ navigation }: Props) {
             )}
           </Text>
         </KeyboardAwareScrollView>
+        {discardDialog}
       </SafeAreaView>
     </View>
   );

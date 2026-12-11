@@ -2,7 +2,10 @@ import React from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
 import { FontScaleProvider } from '@/contexts/FontScaleContext';
 import { ThemeProvider } from '@/theme/ThemeContext';
-import CalendarDatePicker from '../CalendarDatePicker';
+import { ScrollView } from 'react-native';
+import CalendarDatePicker, { decadeStarts, monthChipLabel } from '../CalendarDatePicker';
+import { transliterateDevanagari } from '@/utils/transliterate';
+import { MONTHS_MR } from '@/utils/dateNamesMr';
 
 /**
  * The birth-date calendar emits the same `YYYY-MM-DD` string the old text field
@@ -153,6 +156,107 @@ describe('CalendarDatePicker', () => {
     const { tree } = await renderPicker({ value: key, maxDate: key });
     const labels = tree.root.findAll((n) => typeof n.props.accessibilityLabel === 'string').map((n) => n.props.accessibilityLabel);
     expect(labels.some((label) => label.endsWith(', Today'))).toBe(true);
+    await act(async () => tree.unmount());
+  });
+
+  // ── W5: month chips and the year list ──────────────────────────────────────
+
+  const MONTHS_HI = [
+    'जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून',
+    'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर',
+  ];
+  // Marathi shares the script but not the month names (जानेवारी, not जनवरी).
+  const fullMonth = (index: number, lang: 'hi' | 'mr' | 'gu' | 'kn' | 'te') =>
+    lang === 'mr' ? MONTHS_MR[index]
+      : lang === 'hi' ? MONTHS_HI[index] : transliterateDevanagari(MONTHS_HI[index], lang);
+
+  test.each(['hi', 'mr', 'gu', 'kn', 'te'] as const)(
+    'month chips in %s never stop inside a letter',
+    (lang) => {
+      for (let index = 0; index < 12; index += 1) {
+        const chip = monthChipLabel(index, lang);
+        const full = fullMonth(index, lang);
+        expect(chip.length).toBeGreaterThan(0);
+        // The chip is the start of the month's own name…
+        expect(full.startsWith(chip)).toBe(true);
+        // …and it ends on a whole akshara: no dangling virama, and the next
+        // character of the full name is not a vowel sign, anusvara or nukta that
+        // belongs to the chip's last consonant.
+        expect(/\p{M}/u.test(chip.at(-1)!) && /[\u094D\u0ACD\u0CCD\u0C4D]/.test(chip.at(-1)!)).toBe(false);
+        const next = full.slice(chip.length, chip.length + 1);
+        expect(next === '' || !/\p{M}/u.test(next)).toBe(true);
+      }
+    }
+  );
+
+  test('the old three-character slice is exactly what the chips no longer do', () => {
+    // अक्टूबर cut to "अक्" (a bare virama) and सितंबर to "सित" (anusvara dropped).
+    expect(MONTHS_HI[9].slice(0, 3)).toBe('अक्');
+    expect(monthChipLabel(9, 'hi')).toBe('अक्टू');
+    expect(monthChipLabel(8, 'hi')).toBe('सितं');
+    expect(monthChipLabel(0, 'en')).toBe('Jan');
+    expect(monthChipLabel(0, 'mr')).toBe('जाने');
+    expect(monthChipLabel(9, 'mr')).toBe('ऑक्टो');
+  });
+
+  function yearList(tree: TestRenderer.ReactTestRenderer) {
+    // The host ScrollView instance behind the picker's ref.
+    return tree.root.findAll((n) => n.type === ScrollView && n.props.testID === 'calendar-year-list')[0];
+  }
+
+  test('the year list opens on the selected year, not the current one', async () => {
+    const { tree } = await renderPicker();
+    await act(async () => find(tree, 'August 1992, tap to change year')!.props.onPress());
+    const scrollTo = jest.spyOn(yearList(tree).instance as { scrollTo: (o: object) => void }, 'scrollTo');
+    const selectedRow = tree.root.findAll(
+      (n) => n.props.testID === 'calendar-year-1992' && typeof n.props.onLayout === 'function'
+    )[0];
+    expect(selectedRow).toBeTruthy();
+    // Only the selected row measures itself.
+    expect(
+      tree.root.findAll((n) => n.props.testID === 'calendar-year-1991' && typeof n.props.onLayout === 'function')
+    ).toHaveLength(0);
+    // 1992 is 34 rows below 2026.
+    await act(async () => selectedRow.props.onLayout({ nativeEvent: { layout: { y: 34 * 48, height: 48 } } }));
+    expect(scrollTo).toHaveBeenCalledWith({ y: 33 * 48, animated: false });
+    // A later layout pass must not pull the list back while it is being scrolled.
+    await act(async () => selectedRow.props.onLayout({ nativeEvent: { layout: { y: 34 * 48, height: 48 } } }));
+    expect(scrollTo).toHaveBeenCalledTimes(1);
+    await act(async () => tree.unmount());
+  });
+
+  test('with no date yet the list stays at the top (the current year)', async () => {
+    const { tree } = await renderPicker({ value: '' });
+    await act(async () => find(tree, 'August 2026, tap to change year')!.props.onPress());
+    const scrollTo = jest.spyOn(yearList(tree).instance as { scrollTo: (o: object) => void }, 'scrollTo');
+    const selectedRow = tree.root.findAll(
+      (n) => n.props.testID === 'calendar-year-2026' && typeof n.props.onLayout === 'function'
+    )[0];
+    await act(async () => selectedRow.props.onLayout({ nativeEvent: { layout: { y: 0, height: 48 } } }));
+    expect(scrollTo).toHaveBeenCalledWith({ y: 0, animated: false });
+    await act(async () => tree.unmount());
+  });
+
+  test('a decade chip brings a far birth year into view in one tap', async () => {
+    const { tree } = await renderPicker({ value: '' });
+    await act(async () => find(tree, 'August 2026, tap to change year')!.props.onPress());
+    const scrollTo = jest.spyOn(yearList(tree).instance as { scrollTo: (o: object) => void }, 'scrollTo');
+    await act(async () => find(tree, 'Years 1950 to 1959')!.props.onPress());
+    // 1959 heads the visible list: 2026 − 1959 = 67 rows down.
+    expect(scrollTo).toHaveBeenLastCalledWith({ y: 67 * 48, animated: false });
+    // 1958 is then the second row; choosing it works as before.
+    await act(async () => find(tree, 'Year 1958')!.props.onPress());
+    expect(exists(tree, 'August 1958, tap to change year')).toBe(true);
+    await act(async () => tree.unmount());
+  });
+
+  test('decades cover the whole range, newest first, clipped to the limits', async () => {
+    expect(decadeStarts(1900, 2026)).toEqual([2020, 2010, 2000, 1990, 1980, 1970, 1960, 1950, 1940, 1930, 1920, 1910, 1900]);
+    expect(decadeStarts(1995, 2003)).toEqual([2000, 1990]);
+    const { tree } = await renderPicker({ value: '' });
+    await act(async () => find(tree, 'August 2026, tap to change year')!.props.onPress());
+    expect(exists(tree, 'Years 2020 to 2026')).toBe(true);
+    expect(exists(tree, 'Years 1900 to 1909')).toBe(true);
     await act(async () => tree.unmount());
   });
 });

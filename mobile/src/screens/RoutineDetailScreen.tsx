@@ -1,5 +1,5 @@
 import RoutineStorageBoundary from '@/components/RoutineStorageBoundary';
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { useIsFocused } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -13,6 +13,7 @@ import { resolveRoutineItem } from '@/data/routine/units';
 import { WEEKDAY_LABELS, deityLabelForWeekday } from '@/data/routine/vaar';
 import { navigateToRoutineItem } from '@/navigation/entryRoutes';
 import { RoutineShell, RoutineButton } from '@/components/RoutineShell';
+import ConfirmDialog from '@/components/ConfirmDialog';
 import TimeStepper from '@/components/TimeStepper';
 import type { HomeStackParamList } from '@/navigation/types';
 
@@ -30,6 +31,9 @@ export default function RoutineDetailScreen({ navigation, route }: Props) {
   const { permissionStatus, canAskAgain, requestPermission } = useNotificationPreferences();
 
   const routine = routines.find((r) => r.id === route.params.routineId);
+  // Delete and remove lose saved practice, so each asks first (design.md §12).
+  const [pendingRemoval, setPendingRemoval] = useState<{ itemId: string; label: string } | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const isFocused = useIsFocused();
 
   // Missing routine — either a stale deep-link or, more commonly, the routine
@@ -236,7 +240,8 @@ export default function RoutineDetailScreen({ navigation, route }: Props) {
                 </Text>
               </Pressable>
               <Pressable
-                onPress={() => removeItem(routine.id, item.id)}
+                testID={`routine-remove-${item.id}`}
+                onPress={() => setPendingRemoval({ itemId: item.id, label: contentByLang(lang, d.titleHi, d.titleEn) })}
                 accessibilityRole="button"
                 accessibilityLabel={pick(lang, { hi: 'हटाएँ', en: 'Remove', gu: 'દૂર કરો', kn: 'ತೆಗೆದುಹಾಕಿ', mr: 'काढा', te: 'తీసివేయండి' })}
                 hitSlop={10}
@@ -250,14 +255,56 @@ export default function RoutineDetailScreen({ navigation, route }: Props) {
         <RoutineButton
           label={pick(lang, { hi: 'इस साधना को हटाएँ', en: 'Delete this routine', gu: 'આ સાધના કાઢી નાખો', kn: 'ಈ ಸಾಧನೆ ಅಳಿಸಿ', mr: 'ही साधना हटवा', te: 'ఈ సాధనను తొలగించండి' })}
           variant="ghost"
-          onPress={() => {
-            // Don't goBack() here: deleting drops `routine` to undefined, and the
-            // effect above pops once to My Routines. A goBack() here would pop a
-            // second time, landing on the empty Today screen.
-            deleteRoutine(routine.id);
-          }}
+          testID="routine-delete"
+          onPress={() => setConfirmDelete(true)}
         />
       </ScrollView>
+      <ConfirmDialog
+        visible={pendingRemoval !== null}
+        testID="routine-remove-item"
+        title={pick(lang, { hi: 'इसे साधना से हटाएँ?', en: 'Remove this from the routine?', gu: 'આને સાધનામાંથી દૂર કરવું?', kn: 'ಇದನ್ನು ಸಾಧನೆಯಿಂದ ತೆಗೆದುಹಾಕಬೇಕೇ?', mr: 'हे साधनेतून काढायचे?', te: 'దీన్ని సాధన నుండి తీసివేయాలా?' })}
+        subject={pendingRemoval?.label}
+        message={pick(lang, {
+          hi: 'यह पाठ इस साधना से हट जाएगा। आपकी पढ़ने की प्रगति बनी रहेगी।',
+          en: 'It leaves this routine. Your reading progress stays.',
+          gu: 'તે આ સાધનામાંથી દૂર થશે. તમારી વાંચનની પ્રગતિ રહેશે.',
+          kn: 'ಇದು ಈ ಸಾಧನೆಯಿಂದ ಹೊರಗುಳಿಯುತ್ತದೆ. ನಿಮ್ಮ ಓದಿನ ಪ್ರಗತಿ ಉಳಿಯುತ್ತದೆ.',
+          mr: 'हे या साधनेतून निघेल. तुमची वाचनाची प्रगती राहील.',
+          te: 'ఇది ఈ సాధన నుండి తొలగిపోతుంది. మీ పఠన పురోగతి ఉంటుంది.',
+        })}
+        confirmLabel={pick(lang, { hi: 'हटाएँ', en: 'Remove', gu: 'દૂર કરો', kn: 'ತೆಗೆದುಹಾಕಿ', mr: 'काढा', te: 'తీసివేయండి' })}
+        cancelLabel={pick(lang, { hi: 'रहने दें', en: 'Keep it', gu: 'રહેવા દો', kn: 'ಹಾಗೆಯೇ ಇರಲಿ', mr: 'राहू द्या', te: 'ఉంచండి' })}
+        onCancel={() => setPendingRemoval(null)}
+        onConfirm={() => {
+          const pending = pendingRemoval;
+          setPendingRemoval(null);
+          if (pending) removeItem(routine.id, pending.itemId);
+        }}
+      />
+      <ConfirmDialog
+        visible={confirmDelete}
+        testID="routine-delete"
+        title={pick(lang, { hi: 'यह साधना हटाएँ?', en: 'Delete this routine?', gu: 'આ સાધના કાઢી નાખવી?', kn: 'ಈ ಸಾಧನೆಯನ್ನು ಅಳಿಸಬೇಕೇ?', mr: 'ही साधना हटवायची?', te: 'ఈ సాధనను తొలగించాలా?' })}
+        subject={routine.nameHi || routine.nameEn ? contentByLang(lang, routine.nameHi || routine.nameEn, routine.nameEn || routine.nameHi) : undefined}
+        message={pick(lang, {
+          hi: 'इसकी सूची और स्मरण हट जाएँगे। इसे वापस लाने का विकल्प नहीं है। आपकी पढ़ने की प्रगति बनी रहेगी।',
+          en: 'Its list and reminder will be removed. There is no undo. Your reading progress stays.',
+          gu: 'તેની યાદી અને સ્મરણ દૂર થશે. તેને પાછું લાવવાનો વિકલ્પ નથી. તમારી વાંચનની પ્રગતિ રહેશે.',
+          kn: 'ಇದರ ಪಟ್ಟಿ ಮತ್ತು ಸ್ಮರಣ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ. ಹಿಂದಿರುಗಿಸುವ ಆಯ್ಕೆ ಇಲ್ಲ. ನಿಮ್ಮ ಓದಿನ ಪ್ರಗತಿ ಉಳಿಯುತ್ತದೆ.',
+          mr: 'तिची यादी आणि स्मरण काढले जाईल. ती परत आणण्याचा पर्याय नाही. तुमची वाचनाची प्रगती राहील.',
+          te: 'దీని జాబితా, రిమైండర్ తొలగిపోతాయి. తిరిగి తెచ్చే అవకాశం లేదు. మీ పఠన పురోగతి ఉంటుంది.',
+        })}
+        confirmLabel={pick(lang, { hi: 'हटाएँ', en: 'Delete', gu: 'કાઢી નાખો', kn: 'ಅಳಿಸಿ', mr: 'हटवा', te: 'తొలగించండి' })}
+        cancelLabel={pick(lang, { hi: 'रहने दें', en: 'Keep it', gu: 'રહેવા દો', kn: 'ಹಾಗೆಯೇ ಇರಲಿ', mr: 'राहू द्या', te: 'ఉంచండి' })}
+        onCancel={() => setConfirmDelete(false)}
+        onConfirm={() => {
+          setConfirmDelete(false);
+          // Don't goBack() here: deleting drops `routine` to undefined, and the
+          // effect above pops once to My Routines. A goBack() here would pop a
+          // second time, landing on the empty Today screen.
+          deleteRoutine(routine.id);
+        }}
+      />
       </RoutineStorageBoundary>
     </RoutineShell>
   );

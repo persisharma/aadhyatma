@@ -77,6 +77,8 @@ import PersonChips from '@/components/PersonChips';
 import { useTheme } from '@/theme/ThemeContext';
 import KeyboardAwareScrollView from '@/components/KeyboardAwareScrollView';
 import { fontFamilies } from '@/theme/typography';
+import { useDiscardGuard } from '@/screens/_useDiscardGuard';
+import { birthFormErrorText } from '@/utils/birthFormErrorText';
 import { contentByLang, meaningByLang } from '@/utils/localize';
 import { isLatinLang, pillTextStyle, scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 import { runWhenIdle } from '@/utils/runWhenIdle';
@@ -179,6 +181,15 @@ export default function KundaliScreen({ navigation, route }: Props) {
     if (!hydrated || editing || !chart) return;
     contentScrollRef.current?.scrollTo({ y: 0, animated: false });
   }, [activeTab, chart, editing, hydrated]);
+
+  // Unsaved-changes guard for the birth form: the draft against the details it
+  // opened with (the saved person when editing, a blank form when adding).
+  const draftBase = creating || !profile ? EMPTY_PROFILE : profile;
+  const draftDirty =
+    (editing || creating) &&
+    ((draft.name ?? '') !== (draftBase.name ?? '') || draft.date !== draftBase.date ||
+      draft.time !== draftBase.time || draft.cityId !== draftBase.cityId);
+  const { discardDialog } = useDiscardGuard(navigation, draftDirty);
 
   const handleGenerate = async () => {
     Keyboard.dismiss();
@@ -484,6 +495,7 @@ export default function KundaliScreen({ navigation, route }: Props) {
             )}
           </KeyboardAwareScrollView>
         )}
+        {discardDialog}
       </SafeAreaView>
       <CityPicker
         visible={cityPickerVisible}
@@ -654,7 +666,7 @@ function BirthInput({
             </Text>
             <Text style={{ color: colors.saffronDeep, fontSize: 16 }}>▾</Text>
           </Pressable>
-          {errors.date && <Text style={[styles.error, { color: colors.avoidDeep }]}>{errors.date}</Text>}
+          {errors.date && <Text accessibilityRole="alert" style={[styles.error, { color: colors.avoidDeep, fontFamily: scriptBodyFont(lang, fontFamilies.inter) }]}>{birthFormErrorText(lang, errors.date)}</Text>}
         </View>
         <View style={{ flex: 0.82 }}>
           <FieldLabel hi="समय" en="Time" mr="वेळ" lang={lang} colors={colors} typography={typography} />
@@ -674,7 +686,7 @@ function BirthInput({
             </Text>
             <Text style={{ color: colors.saffronDeep, fontSize: 16 }}>{timeOpen ? '▴' : '▾'}</Text>
           </Pressable>
-          {errors.time && <Text style={[styles.error, { color: colors.avoidDeep }]}>{errors.time}</Text>}
+          {errors.time && <Text accessibilityRole="alert" style={[styles.error, { color: colors.avoidDeep, fontFamily: scriptBodyFont(lang, fontFamilies.inter) }]}>{birthFormErrorText(lang, errors.time)}</Text>}
         </View>
       </View>
       {timeOpen && (
@@ -728,7 +740,7 @@ function BirthInput({
         <Text style={{ color: colors.saffronDeep, fontSize: 18 }}>⌄</Text>
       </Pressable>
       {errors.cityId && (
-        <Text style={[styles.error, { color: colors.avoidDeep }]}>{errors.cityId}</Text>
+        <Text accessibilityRole="alert" style={[styles.error, { color: colors.avoidDeep, fontFamily: scriptBodyFont(lang, fontFamilies.inter) }]}>{birthFormErrorText(lang, errors.cityId)}</Text>
       )}
 
       <View
@@ -1776,7 +1788,7 @@ const styles = StyleSheet.create({
   inputRow: { flexDirection: 'row', gap: 12 },
   pickerField: { minHeight: 48, borderWidth: 1, paddingHorizontal: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   timePickerHost: { marginTop: 10, alignItems: 'flex-start' },
-  error: { fontFamily: fontFamilies.inter, fontSize: 12, marginTop: 4 },
+  error: { fontFamily: fontFamilies.inter, fontSize: 12, lineHeight: 19, marginTop: 4 },
   saveError: { fontFamily: fontFamilies.inter, fontSize: 12, lineHeight: 18, marginTop: 8, textAlign: 'center' },
   cityButton: { minHeight: 56, borderWidth: 1, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   note: { flexDirection: 'row', gap: 10, borderWidth: 1, padding: 12, marginTop: 16 },

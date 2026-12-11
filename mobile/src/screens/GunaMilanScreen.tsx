@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
@@ -39,7 +39,7 @@ import {
 import { useKundali } from '@/panchang/useKundali';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
-import { contentByLang, meaningByLang } from '@/utils/localize';
+import { contentByLang, meaningByLang, pick } from '@/utils/localize';
 import { scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 
 type Props = NativeStackScreenProps<PanchangStackParamList, 'GunaMilan'>;
@@ -100,6 +100,12 @@ export default function GunaMilanScreen({ navigation }: Props) {
   const [expanded, setExpanded] = useState<KootaId | null>(null);
   const [shareVisible, setShareVisible] = useState(false);
   const [storageMessage, setStorageMessage] = useState('');
+  // Calculate sits below both forms, so a field error above the fold used to
+  // look like a dead button. The screen scrolls to the first card with an error
+  // and says why beside the button.
+  const [needsDetails, setNeedsDetails] = useState(false);
+  const scrollRef = useRef<ScrollView>(null);
+  const cardY = useRef<{ groom: number; bride: number }>({ groom: 0, bride: 0 });
 
   useEffect(() => {
     let active = true;
@@ -114,6 +120,11 @@ export default function GunaMilanScreen({ navigation }: Props) {
     return () => { active = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- capture mount-time language; the load message is transient.
   }, []);
+
+  // Any edit withdraws the "fill these in" notice; the next press re-checks.
+  useEffect(() => {
+    setNeedsDetails(false);
+  }, [groom, bride]);
 
   const fillFromSaved = useCallback((role: 'groom' | 'bride') => {
     if (!savedProfile) return;
@@ -132,11 +143,19 @@ export default function GunaMilanScreen({ navigation }: Props) {
     const nextBrideErrors = validateGunaMilanPerson(bride);
     setGroomErrors(nextGroomErrors);
     setBrideErrors(nextBrideErrors);
-    if (Object.keys(nextGroomErrors).length || Object.keys(nextBrideErrors).length) return;
+    if (Object.keys(nextGroomErrors).length || Object.keys(nextBrideErrors).length) {
+      setNeedsDetails(true);
+      const first = Object.keys(nextGroomErrors).length ? cardY.current.groom : cardY.current.bride;
+      scrollRef.current?.scrollTo({ y: Math.max(0, first - 12), animated: true });
+      return;
+    }
+    setNeedsDetails(false);
     void incrementGunaMilanMetric('started');
     const next = calculateGunaMilan(groom, bride);
     setResult(next);
     setExpanded(null);
+    // The result replaces the form in the same scroller: show it from its top.
+    scrollRef.current?.scrollTo({ y: 0, animated: false });
     void incrementGunaMilanMetric('completed');
     if (remember) {
       void saveRememberedGunaMilanDraft({ groom, bride }).then(() => {
@@ -165,7 +184,7 @@ export default function GunaMilanScreen({ navigation }: Props) {
     <SafeAreaView style={[styles.root, { backgroundColor: colors.parchment }]} edges={['top', 'bottom']}>
       <ReaderHeader title={title} variant="index" onBack={navigation.goBack} backAccessibilityLabel={contentByLang(lang, 'ज्योतिष पर वापस', 'Back to Jyotish', 'ज्योतिषकडे परत')} />
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.content, { paddingHorizontal: spacing.readingGutter }]}> 
+        <ScrollView ref={scrollRef} keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.content, { paddingHorizontal: spacing.readingGutter }]}> 
           {!result ? (
             <>
               <View style={styles.intro}>
@@ -176,8 +195,12 @@ export default function GunaMilanScreen({ navigation }: Props) {
                   {meaningByLang(lang, 'जन्म तिथि और समय IST (UTC+5:30) में भरें। स्थान आवश्यक नहीं है।', 'Enter birth date and time in IST (UTC+5:30). No location is needed.', { mr: 'जन्मतारीख आणि जन्मवेळ IST (UTC+5:30) मध्ये भरा. स्थान आवश्यक नाही.' })}
                 </Text>
               </View>
-              <BirthDetailsForm role="groom" lang={lang} value={groom} onChange={(value) => { setGroom(value); setResult(null); }} errors={groomErrors} savedAvailable={Boolean(savedProfile)} onUseSaved={() => fillFromSaved('groom')} />
-              <BirthDetailsForm role="bride" lang={lang} value={bride} onChange={(value) => { setBride(value); setResult(null); }} errors={brideErrors} savedAvailable={Boolean(savedProfile)} onUseSaved={() => fillFromSaved('bride')} />
+              <View onLayout={(event) => { cardY.current.groom = event.nativeEvent.layout.y; }}>
+                <BirthDetailsForm role="groom" lang={lang} value={groom} onChange={(value) => { setGroom(value); setResult(null); }} errors={groomErrors} savedAvailable={Boolean(savedProfile)} onUseSaved={() => fillFromSaved('groom')} />
+              </View>
+              <View onLayout={(event) => { cardY.current.bride = event.nativeEvent.layout.y; }}>
+                <BirthDetailsForm role="bride" lang={lang} value={bride} onChange={(value) => { setBride(value); setResult(null); }} errors={brideErrors} savedAvailable={Boolean(savedProfile)} onUseSaved={() => fillFromSaved('bride')} />
+              </View>
               <View style={[styles.rememberRow, { borderColor: colors.divider, borderRadius: radii.md }]}>
                 <View style={{ flex: 1 }}>
                   <Text style={{ color: colors.ink, fontFamily: fontFamilies.interSemiBold, fontSize: 12 }}>{contentByLang(lang, 'मिलान विवरण याद रखें', 'Remember match details', 'मिलन तपशील लक्षात ठेवा')}</Text>
@@ -197,6 +220,18 @@ export default function GunaMilanScreen({ navigation }: Props) {
               </View>
               {hasRememberedDraft ? <Pressable accessibilityRole="button" accessibilityLabel={contentByLang(lang, 'सहेजा गया मिलान हटाएँ', 'Clear remembered match', 'जतन केलेले मिलन काढा')} onPress={clearSaved} style={styles.clearButton}><Text style={{ color: colors.avoidDeep, fontFamily: fontFamilies.interSemiBold, fontSize: 12 }}>{contentByLang(lang, 'सहेजा गया मिलान हटाएँ', 'Clear remembered match', 'जतन केलेले मिलन काढा')}</Text></Pressable> : null}
               {storageMessage ? <Text accessibilityLiveRegion="polite" style={[styles.storageMessage, { color: colors.inkMuted }]}>{storageMessage}</Text> : null}
+              {needsDetails ? (
+                <Text testID="guna-milan-needs-details" accessibilityRole="alert" accessibilityLiveRegion="polite" style={[styles.storageMessage, { color: colors.avoidDeep, fontFamily: scriptBodyFont(lang, fontFamilies.inter), lineHeight: 19 }]}>
+                  {pick(lang, {
+                    hi: 'मिलान के लिए ऊपर लाल रेखा वाले जन्म विवरण भरें।',
+                    en: 'Fill in the birth details marked in red above to calculate the match.',
+                    gu: 'મિલાન માટે ઉપર લાલ રેખાવાળી જન્મ વિગતો ભરો.',
+                    kn: 'ಮಿಲನಕ್ಕಾಗಿ ಮೇಲೆ ಕೆಂಪು ಗೆರೆಯಿರುವ ಜನ್ಮ ವಿವರಗಳನ್ನು ತುಂಬಿ.',
+                    mr: 'मिलनासाठी वर लाल रेषेतील जन्म तपशील भरा.',
+                    te: 'మేళనం కోసం పైన ఎరుపు గీతతో ఉన్న జన్మ వివరాలను నింపండి.',
+                  })}
+                </Text>
+              ) : null}
               <Pressable
                 testID="guna-milan-calculate" onPress={calculate} accessibilityRole="button" accessibilityLabel={contentByLang(lang, 'गुण मिलान की गणना करें', 'Calculate Guna Milan', 'गुणमिलनाची गणना करा')}
                 style={({ pressed }) => [styles.primary, { backgroundColor: colors.saffronDeep, borderRadius: radii.pill }, pressed && { opacity: 0.72 }]}

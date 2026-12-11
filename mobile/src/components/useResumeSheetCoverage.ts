@@ -1,5 +1,6 @@
 import type { LibraryEntry } from '@/data/texts';
 import type { ReadingProgress } from '@/contexts/ReadingProgressContext';
+import { getCoverageShape } from '@/data/readCoverage';
 import { navigateToEntryStart, navigateToProgress } from '@/navigation/entryRoutes';
 import { formatLocation } from '@/utils/formatLocation';
 import { useReadCoverage } from '@/utils/readCoverageStore';
@@ -17,7 +18,23 @@ export type ResumeSheetCoverage = {
   nextUnreadMr?: string;
   onNextUnread?: () => void;
   onAllChapters?: () => void;
+  /** Set only when the saved place is the end of the text: start again from its first page. */
+  onReadAgain?: () => void;
 };
+
+/**
+ * True when the saved place is the last page of the text's last subsection —
+ * "Resume" would only reopen the final verse, so the sheet leads with reading
+ * again instead (design.md §40). Unknown or uncountable sources are never
+ * finished.
+ */
+export function isFinishedPosition(progress: ReadingProgress): boolean {
+  const shape = getCoverageShape(progress.sourceId);
+  const last = shape?.[shape.length - 1];
+  if (!last || last.verseCount <= 1) return false;
+  if (progress.chapter != null && progress.chapter !== last.chapter) return false;
+  return progress.verseIndex >= last.verseCount - 1;
+}
 
 /**
  * The read-coverage additions to ResumeReadingSheet (design.md §84), shared by
@@ -33,8 +50,21 @@ export function useResumeSheetCoverage(
 ): ResumeSheetCoverage {
   const { getSourceCoverage, getChapterCoverage, firstUnread } = useReadCoverage();
   if (!entry || !progress) return {};
+  // A finished text starts again from page 1 of its first subsection. Nothing
+  // is cleared: the reader saves the new place itself once it opens, and the
+  // other subsections keep theirs (routine/sankalp completion reads them).
+  const onReadAgain = isFinishedPosition(progress)
+    ? () => {
+        close();
+        const first = getCoverageShape(progress.sourceId)?.[0];
+        const opened =
+          progress.chapter != null && first != null &&
+          navigateToProgress(navigation, { ...progress, chapter: first.chapter, verseIndex: 0 });
+        if (!opened) navigateToEntryStart(navigation, entry);
+      }
+    : undefined;
   const source = getSourceCoverage(entry.id);
-  if (!source) return {};
+  if (!source) return { onReadAgain };
 
   const onAllChapters = source.hasChapters
     ? () => {
@@ -42,7 +72,7 @@ export function useResumeSheetCoverage(
         navigateToEntryStart(navigation, entry);
       }
     : undefined;
-  if (source.read === 0 && source.paath === 0) return { onAllChapters };
+  if (source.read === 0 && source.paath === 0) return { onAllChapters, onReadAgain };
 
   const paathHi = source.paath > 0 ? ` · ${source.paath} पाठ` : '';
   const paathEn = source.paath > 0 ? ` · ${source.paath} ${source.paath === 1 ? 'reading' : 'readings'}` : '';
@@ -89,5 +119,5 @@ export function useResumeSheetCoverage(
         })()
       : {};
 
-  return { ...coverage, ...next, onAllChapters };
+  return { ...coverage, ...next, onAllChapters, onReadAgain };
 }
