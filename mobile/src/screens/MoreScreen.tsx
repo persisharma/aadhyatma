@@ -326,7 +326,7 @@ export default function MoreScreen({ navigation }: Props) {
                     <Text style={{ marginTop: 3, fontFamily: chromeFont, fontSize: 14, color: colors.inkMuted }} numberOfLines={largeText ? undefined : 1}>
                       <Text style={{ color: colors.saffron, fontFamily: fontFamilies.interSemiBold }}>{profileTotals.totalReads}</Text>
                       {' '}
-                      {pick(lang, { hi: 'श्लोक', en: 'verses', gu: 'શ્લોક', kn: 'ಶ್ಲೋಕ', mr: 'श्लोक', te: 'శ్లోకాలు' })}
+                      {pick(lang, { hi: 'श्लोक', en: 'verses', gu: 'શ્લોક', kn: 'ಶ್ಲೋಕ', mr: 'श्लोक', te: 'శ్లోకాలు' })}
                       {'    ·    '}
                       <Text style={{ color: colors.saffron, fontFamily: fontFamilies.interSemiBold }}>{streak}</Text>
                       {' '}

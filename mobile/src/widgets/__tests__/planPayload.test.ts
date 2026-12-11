@@ -17,7 +17,7 @@ test('real bundle planner produces a dated, validated 14-day Panchang and verse 
   assert.ok(payload.panchang.days.every((day) => day.deepLink.endsWith(day.dateKey)));
   assert.ok(payload.panchang.days.every((day) => !!day.sunriseAt && !!day.sunsetAt && Date.parse(day.sunriseAt) < Date.parse(day.sunsetAt)));
   assert.ok(payload.verses.days.every((day) => !!day.artKey));
-  assert.ok(payload.panchang.days.every((day) => day.sunrise.kn.startsWith('ಸೂರ್ಯೋದಯ')));
+  assert.ok(payload.panchang.days.every((day) => day.sunrise.kn.startsWith('ಸೂರ್ಯೋದಯ')));
 });
 
 // The reported bug (Sept 2026): the placed Panchang widget still read षष्ठी

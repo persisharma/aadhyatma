@@ -43,6 +43,7 @@ export function CachedArtwork({source,style,imageStyle,resizeMode='cover',fallba
 // Only native services are adapted; AartiReaderScreen and its visual children are production imports.
 export const useAudioPlayerContext=()=>({playTrack:()=>{},openNowPlaying:()=>{}});
 export const useReadingProgress=()=>({setProgress:()=>{}});
+export const useIsCitationVisit=()=>false;
 export const useReadDwell=()=>{};
 export const useRoutineSheet=()=>({openAddToRoutine:()=>alert('Routine persistence needs native verification.')});
 export const useBookmarks=()=>({bookmarks:[],addBookmark:()=>{},removeBookmark:()=>{},isBookmarked:()=>false});

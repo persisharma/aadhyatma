@@ -146,7 +146,7 @@ export function nudgeCopy(kind: NudgeKind, lang: Lang, times: TimeOfDay[]): Nudg
           hi: 'रोज़ श्लोक पाएँ',
           en: 'A verse every day',
           gu: 'દરરોજ શ્લોક મેળવો',
-          kn: 'ಪ್ರತಿದಿನ ಒಂದು ಶ್ಲೋಕ',
+          kn: 'ಪ್ರತಿದಿನ ಒಂದು ಶ್ಲೋಕ',
           mr: 'रोज एक श्लोक',
           te: 'ప్రతి రోజు ఒక శ్లోకం',
         }),
@@ -162,7 +162,7 @@ export function nudgeCopy(kind: NudgeKind, lang: Lang, times: TimeOfDay[]): Nudg
       };
     case 'retry':
       return {
-        title: pick(lang, { hi: 'श्लोक स्मरण सेट नहीं हुआ', en: 'Verse reminder needs attention', gu: 'શ્લોક સ્મરણ સેટ થયું નથી', kn: 'ಶ್ಲೋಕದ ನೆನಪನ್ನು ಹೊಂದಿಸಲಾಗಲಿಲ್ಲ', mr: 'श्लोक स्मरण सेट झाले नाही', te: 'శ్లోక స్మరణ సెట్ కాలేదు' }),
+        title: pick(lang, { hi: 'श्लोक स्मरण सेट नहीं हुआ', en: 'Verse reminder needs attention', gu: 'શ્લોક સ્મરણ સેટ થયું નથી', kn: 'ಶ್ಲೋಕದ ನೆನಪನ್ನು ಹೊಂದಿಸಲಾಗಲಿಲ್ಲ', mr: 'श्लोक स्मरण सेट झाले नाही', te: 'శ్లోక స్మరణ సెట్ కాలేదు' }),
         subtitle: pick(lang, { hi: 'चुने हुए समय पर फिर से सेट करें', en: 'Schedule your selected times again', gu: 'પસંદ કરેલા સમય ફરી સેટ કરો', kn: 'ಆಯ್ದ ಸಮಯವನ್ನು ಮತ್ತೆ ಹೊಂದಿಸಿ', mr: 'निवडलेल्या वेळा पुन्हा सेट करा', te: 'ఎంచుకున్న సమయాలను మళ్లీ సెట్ చేయండి' }),
         action: pick(lang, { hi: 'फिर कोशिश करें', en: 'Retry', gu: 'ફરી પ્રયાસ કરો', kn: 'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ', mr: 'पुन्हा प्रयत्न करा', te: 'మళ్లీ ప్రయత్నించండి' }),
       };
@@ -200,7 +200,7 @@ export function nudgeCopy(kind: NudgeKind, lang: Lang, times: TimeOfDay[]): Nudg
           hi: 'आज की तिथि और सूर्योदय, एक नज़र में',
           en: 'Today’s tithi and sunrise at a glance',
           gu: 'આજની તિથિ અને સૂર્યોદય, એક નજરમાં',
-          kn: 'ಇಂದಿನ ತಿಥಿ ಮತ್ತು ಸೂರ್ಯೋದಯ, ಒಂದೇ ನೋಟದಲ್ಲಿ',
+          kn: 'ಇಂದಿನ ತಿಥಿ ಮತ್ತು ಸೂರ್ಯೋದಯ, ಒಂದೇ ನೋಟದಲ್ಲಿ',
           mr: 'आजची तिथी आणि सूर्योदय, एका दृष्टीक्षेपात',
           te: 'ఈరోజు తిథి మరియు సూర్యోదయం, ఒక్క చూపులో',
         }),
@@ -213,7 +213,7 @@ export function nudgeCopy(kind: NudgeKind, lang: Lang, times: TimeOfDay[]): Nudg
           hi: 'श्लोक और पंचांग विजेट',
           en: 'Verse & Panchang widgets',
           gu: 'શ્લોક અને પંચાંગ વિજેટ',
-          kn: 'ಶ್ಲೋಕ ಮತ್ತು ಪಂಚಾಂಗ ವಿಜೆಟ್',
+          kn: 'ಶ್ಲೋಕ ಮತ್ತು ಪಂಚಾಂಗ ವಿಜೆಟ್',
           mr: 'श्लोक आणि पंचांग विजेट',
           te: 'శ్లోకం & పంచాంగం విడ్జెట్‌లు',
         }),
@@ -221,7 +221,7 @@ export function nudgeCopy(kind: NudgeKind, lang: Lang, times: TimeOfDay[]): Nudg
           hi: 'ऐप खोले बिना आज का श्लोक और तिथि',
           en: 'Today’s verse and tithi without opening the app',
           gu: 'એપ ખોલ્યા વિના આજનો શ્લોક અને તિથિ',
-          kn: 'ಆಪ್ ತೆರೆಯದೆ ಇಂದಿನ ಶ್ಲೋಕ ಮತ್ತು ತಿಥಿ',
+          kn: 'ಆಪ್ ತೆರೆಯದೆ ಇಂದಿನ ಶ್ಲೋಕ ಮತ್ತು ತಿಥಿ',
           mr: 'ॲप न उघडता आजचा श्लोक आणि तिथी',
           te: 'యాప్ తెరవకుండానే ఈరోజు శ్లోకం మరియు తిథి',
         }),
