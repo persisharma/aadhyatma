@@ -69,5 +69,21 @@ appId: com.prashantsharma.vedansh
 # Collapse the player, then stop + close to leave clean state.
 - tapOn: "Minimize player"
 - waitForAnimationToEnd
+
+# W3 (Android): hardware Back closes Now Playing and leaves the screen underneath
+# (the Bhajan library, mini-player docked) exactly where it was.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn: ".*Now playing: Govinda Hari Govinda.*Open player.*"
+      - waitForAnimationToEnd:
+          timeout: 15000
+      - assertVisible: "Now Playing|अभी बज रहा है"
+      - pressKey: back
+      - waitForAnimationToEnd
+      - assertNotVisible: "Now Playing|अभी बज रहा है"
+      - assertVisible: ".*Now playing: Govinda Hari Govinda.*Open player.*"
+
 - tapOn: "Stop and close player"
 - waitForAnimationToEnd

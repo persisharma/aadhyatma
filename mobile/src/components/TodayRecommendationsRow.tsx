@@ -17,7 +17,7 @@ import {
   type TodayRecommendation,
 } from '@/data/discoveryMeta';
 import FeatureCard, { type FeatureSpotlight } from '@/components/FeatureCard';
-import { useHomeReadingEntry } from '@/components/home/useHomeReadingEntry';
+import { useEntryDoor } from '@/components/useEntryDoor';
 import { useTodayAbujh } from '@/panchang/useMuhuratFinder';
 import { usePanchangCalendarSystem, useObservancesForDate } from '@/panchang/usePanchang';
 import { getDaanOccasionForRule } from '@/data/daan';
@@ -37,7 +37,7 @@ export default function TodayRecommendationsRow({ horizontalGutter }: { horizont
   const gutter = horizontalGutter ?? spacing.lg;
   const cardWidth = fontScale > 1.2 ? Math.min(width - 2 * gutter, 196 * fontScale) : 196;
   const navigation = useNavigation<Nav>();
-  const reading = useHomeReadingEntry(navigation);
+  const { openEntry, resumeSheet } = useEntryDoor(navigation);
   const { beginTilePress, markTileDrag, finishTilePress, activateTile } = useTilePress();
   const todayKey = useTodayKey();
   const today = React.useMemo(() => new Date(todayKey), [todayKey]);
@@ -137,7 +137,7 @@ export default function TodayRecommendationsRow({ horizontalGutter }: { horizont
       >
         {recommendations.slice(0, 6).flatMap((recommendation, i) => {
           const { entry } = recommendation;
-          const open = () => reading.open(entry);
+          const open = () => openEntry(entry);
           const card = (
             <View key={entry.id} style={{ width: cardWidth }}>
               <FeatureCard
@@ -215,7 +215,7 @@ export default function TodayRecommendationsRow({ horizontalGutter }: { horizont
             })()
           : null}
       </ScrollView>
-      {reading.sheet}
+      {resumeSheet}
     </View>
   );
 }

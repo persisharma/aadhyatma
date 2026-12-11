@@ -41,6 +41,7 @@ import { library, type LibraryEntry } from '@/data/texts';
 import { useSearchIndex } from './_useSearchIndex';
 import { getVidhiById } from '@/data/vidhi';
 import { useNewContent } from '@/contexts/NewContentContext';
+import { useLibraryEntryNavigation } from '@/components/useLibraryEntryNavigation';
 import { orderTitlesByLanguage } from '@/utils/titleByLanguage';
 import { contentByLang, pick } from '@/utils/localize';
 import { pillTextStyle } from '@/utils/langType';
@@ -75,6 +76,7 @@ export default function SearchScreen({ navigation, route }: Props) {
   const { lang } = useGitaLanguage();
   const { share, busy: shareBusy } = useShare();
   const { markSeen } = useNewContent();
+  const { openEntry, resumeSheet } = useLibraryEntryNavigation(navigation as never);
   const inputRef = useRef<TextInput>(null);
   const [query, setQuery] = useState(route.params?.initialQuery ?? '');
   const [recent, setRecent] = useState<string[]>([]);
@@ -204,12 +206,12 @@ export default function SearchScreen({ navigation, route }: Props) {
       }
       const entry = library.find((e) => e.id === sourceId);
       if (!entry) return;
-      markSeen(sourceId);
       commitRecent(query);
       Keyboard.dismiss();
-      navigateToEntryStart(navigation as never, entry);
+      // A title hit keeps the saved place: resume sheet, else mark seen + open (§40).
+      openEntry(entry);
     },
-    [navigation, query, commitRecent, markSeen]
+    [navigation, query, commitRecent, openEntry]
   );
 
   const openVerse = useCallback(
@@ -416,6 +418,7 @@ export default function SearchScreen({ navigation, route }: Props) {
           />
         )}
       </SafeAreaView>
+      {resumeSheet}
     </View>
   );
 }

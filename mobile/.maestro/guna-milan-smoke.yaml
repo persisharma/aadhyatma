@@ -94,6 +94,21 @@ appId: com.prashantsharma.vedansh
 - assertVisible: "Bride birth details, time in IST"
 - assertVisible: '.*IST \(UTC\+5:30\).*No location is needed.*'
 
+# W5: Calculate with empty details explains itself and scrolls back to the
+# first incomplete card, in words (never a storage format like YYYY-MM-DD).
+- scrollUntilVisible:
+    element: "Calculate Guna Milan"
+    direction: DOWN
+    timeout: 10000
+- tapOn: "Calculate Guna Milan"
+- waitForAnimationToEnd
+- assertVisible: "Choose a valid birth date"
+- assertNotVisible: ".*YYYY-MM-DD.*"
+- scrollUntilVisible:
+    element: "Use my saved Kundali details for Groom"
+    direction: UP
+    timeout: 10000
+
 # The owner can be either role; exercise both explicit controls.
 - tapOn: "Use my saved Kundali details for Groom"
 - tapOn: "Use my saved Kundali details for Bride"

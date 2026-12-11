@@ -1,6 +1,6 @@
 import React from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
-import { ScrollView, Text } from 'react-native';
+import { BackHandler, ScrollView, Text } from 'react-native';
 import { GitaLanguageProvider } from '@/data/gita/language';
 import type { AudioTrack } from '@/data/audio/tracks';
 
@@ -169,5 +169,79 @@ describe('NowPlayingScreen', () => {
     const tree = render('en');
     expect(textOf(tree)).toContain('isn’t available yet');
     expect(tree.root.findAllByProps({ testID: 'now-playing-retry' })).toHaveLength(0);
+  });
+});
+
+// W3 — the surface is an absolute-fill view at the app root, not a route, so
+// Android's hardware Back used to act on the hidden screen underneath.
+describe('NowPlayingScreen — Android hardware Back', () => {
+  type Handler = () => boolean | null | undefined;
+  let handlers: Handler[] = [];
+  let addSpy: jest.SpyInstance;
+
+  beforeEach(() => {
+    handlers = [];
+    addSpy = jest.spyOn(BackHandler, 'addEventListener').mockImplementation(((_event: string, handler: Handler) => {
+      handlers.push(handler);
+      return {
+        remove: () => {
+          handlers = handlers.filter((h) => h !== handler);
+        },
+      };
+    }) as never);
+  });
+  afterEach(() => addSpy.mockRestore());
+
+  it('closes the surface and consumes the press while open', () => {
+    const closeNowPlaying = jest.fn();
+    mockUse.mockReturnValue(state({ closeNowPlaying }));
+    const tree = render();
+    expect(handlers).toHaveLength(1);
+    expect(addSpy).toHaveBeenCalledWith('hardwareBackPress', expect.any(Function));
+    // `true` stops the press reaching the navigator underneath.
+    expect(handlers[0]()).toBe(true);
+    expect(closeNowPlaying).toHaveBeenCalledTimes(1);
+    act(() => tree.unmount());
+  });
+
+  it('does not listen while closed, so Back reaches the screen underneath', () => {
+    mockUse.mockReturnValue(state({ nowPlayingOpen: false }));
+    const tree = render();
+    expect(handlers).toHaveLength(0);
+    act(() => tree.unmount());
+  });
+
+  it('does not listen when there is no track to show', () => {
+    mockUse.mockReturnValue(state({ currentTrack: null }));
+    const tree = render();
+    expect(handlers).toHaveLength(0);
+    act(() => tree.unmount());
+  });
+
+  it('unsubscribes when the surface closes and when it unmounts', () => {
+    mockUse.mockReturnValue(state());
+    const tree = render();
+    expect(handlers).toHaveLength(1);
+    mockUse.mockReturnValue(state({ nowPlayingOpen: false }));
+    act(() =>
+      tree.update(
+        <GitaLanguageProvider initialLang="en">
+          <NowPlayingScreen />
+        </GitaLanguageProvider>
+      )
+    );
+    expect(handlers).toHaveLength(0);
+
+    mockUse.mockReturnValue(state());
+    act(() =>
+      tree.update(
+        <GitaLanguageProvider initialLang="en">
+          <NowPlayingScreen />
+        </GitaLanguageProvider>
+      )
+    );
+    expect(handlers).toHaveLength(1);
+    act(() => tree.unmount());
+    expect(handlers).toHaveLength(0);
   });
 });

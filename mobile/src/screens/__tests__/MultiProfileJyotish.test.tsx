@@ -31,6 +31,7 @@ const mockNavigation = { goBack: jest.fn(), navigate: jest.fn(), addListener: je
 
 jest.mock('@react-navigation/native', () => ({
   useNavigation: () => mockNavigation,
+  usePreventRemove: () => undefined,
 }));
 
 jest.mock('expo-linear-gradient', () => {
