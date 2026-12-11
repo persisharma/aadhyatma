@@ -26,13 +26,42 @@ export type WhatsNewEntry = {
  * Current app version. Must match `expo.version` in `mobile/app.json`. This is
  * the key against which the user's "last seen what's new" is compared.
  */
-export const APP_TOUR_VERSION = '1.5.8';
+export const APP_TOUR_VERSION = '1.6.0';
 
 /**
  * Per-version what's-new content. The latest entry is shown when the user
  * first opens this version of the app after updating.
  */
 export const whatsNew: Readonly<Record<string, WhatsNewEntry>> = {
+  '1.6.0': {
+    version: '1.6.0',
+    items: [
+      {
+        titleHi: 'नया होम · आज का राशिफल',
+        titleEn: 'A fresher Home · today’s Rashifal',
+        bodyHi:
+          'होम अब और सरल — ऊपर ही "आज का राशिफल" का सचित्र बैनर, आज की पंचांग झलक, और जहाँ पढ़ना छोड़ा था वहीं से आगे। खोज और सेटिंग्स अब सिरे पर एक स्पर्श दूर।',
+        bodyEn:
+          'A cleaner Home — a painted “Today’s Rashifal” banner up top, today’s Panchang at a glance, and your reading right where you left it. Search and Settings now sit a tap away in the header.',
+      },
+      {
+        titleHi: 'और पढ़ने को · श्रीमद्भागवत, ललिता सहस्रनाम व कथाएँ',
+        titleEn: 'More to read · Bhāgavatam, Lalita Sahasranama & kathas',
+        bodyHi:
+          'पुस्तकालय में श्रीमद्भागवत, सम्पूर्ण ललिता सहस्रनाम, कथा वाचन की सैकड़ों सचित्र कहानियाँ और नया भजन संग्रह जुड़े — स्रोत एवं अर्थ सहित।',
+        bodyEn:
+          'The library adds the Śrīmad Bhāgavatam, the complete Lalita Sahasranama, scores of illustrated Katha Vachan stories and a new bhajan collection — each with sources and meanings.',
+      },
+      {
+        titleHi: 'तेलुगु एवं मराठी में भी पढ़ें',
+        titleEn: 'Now read in Telugu & Marathi',
+        bodyHi:
+          'पढ़ने की भाषाओं में अब तेलुगु और मराठी भी जुड़ीं। "अन्य" → भाषा से चुनें।',
+        bodyEn:
+          'Reading languages now include Telugu and Marathi. Pick them from More → Language.',
+      },
+    ],
+  },
   '1.5.8': {
     version: '1.5.8',
     items: [{
