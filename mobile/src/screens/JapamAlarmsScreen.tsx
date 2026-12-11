@@ -361,10 +361,8 @@ export default function JapamAlarmsScreen({ navigation }: Props) {
       <AlarmEditorSheet
         state={editor}
         onClose={() => setEditor(null)}
-        onCreate={async (draft) => {
-          await addAlarm(draft);
-          setEditor(null);
-        }}
+        onCreate={addAlarm}
+        canAdd={canAdd}
         onSave={async (id, patch) => {
           await updateAlarm(id, patch);
           setEditor(null);
@@ -502,7 +500,8 @@ type EditorProps = {
   state: EditorState;
   presetMantraId?: string;
   onClose: () => void;
-  onCreate: (draft: AlarmDraft) => void;
+  canAdd?: boolean;
+  onCreate: (draft: AlarmDraft) => Promise<JapamAlarm | null>;
   onSave: (id: string, patch: AlarmPatch) => void;
   onDelete?: (id: string) => void;
 };
@@ -510,6 +509,7 @@ type EditorProps = {
 export function AlarmEditorSheet({
   state,
   presetMantraId,
+  canAdd = true,
   onClose,
   onCreate,
   onSave,
@@ -631,8 +631,18 @@ export function AlarmEditorSheet({
     );
   }, [skipCandidateTs]);
 
-  const onConfirm = useCallback(() => {
-    if (!state || !canConfirm) return;
+  const attempt = React.useRef<symbol | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [refused, setRefused] = useState(false);
+  const close = () => {
+    attempt.current = null;
+    setRefused(false);
+    setSubmitting(false);
+    onClose();
+  };
+
+  const onConfirm = async () => {
+    if (!state || !canConfirm || attempt.current) return;
     if (state.kind === 'edit') {
       onSave(state.alarm.id, {
         mantraId,
@@ -642,14 +652,27 @@ export function AlarmEditorSheet({
         skipNextDate: skipNextDate ?? null,
       });
     } else {
-      onCreate({
-        mantraId,
-        time,
-        ...(label.trim() ? { label: label.trim() } : {}),
-        ...(repeatDaysValue !== undefined ? { repeatDays: repeatDaysValue } : {}),
-      });
+      const token = Symbol();
+      attempt.current = token;
+      setSubmitting(true);
+      try {
+        const alarm = await onCreate({
+          mantraId,
+          time,
+          ...(label.trim() ? { label: label.trim() } : {}),
+          ...(repeatDaysValue !== undefined ? { repeatDays: repeatDaysValue } : {}),
+        });
+        if (attempt.current !== token) return;
+        if (alarm === null) setRefused(true);
+        else close();
+      } finally {
+        if (attempt.current === token) {
+          attempt.current = null;
+          setSubmitting(false);
+        }
+      }
     }
-  }, [state, canConfirm, mantraId, time, label, repeatDaysValue, skipNextDate, onCreate, onSave]);
+  };
 
   const dayLetters = dayLettersFor(lang);
 
@@ -658,14 +681,14 @@ export function AlarmEditorSheet({
       visible={visible}
       transparent
       animationType="fade"
-      onRequestClose={onClose}
+      onRequestClose={close}
     >
       <View
         style={[styles.backdrop, { backgroundColor: colors.modalBackdrop }]}
       >
         <Pressable
           style={StyleSheet.absoluteFill}
-          onPress={onClose}
+          onPress={close}
           accessibilityRole="button"
           accessibilityLabel="Close alarm editor"
         />
@@ -962,10 +985,41 @@ export function AlarmEditorSheet({
             })()}
           </Text>
 
+          {refused && (
+            <View style={styles.editorBlock}>
+              <Text accessibilityRole="alert" accessibilityLiveRegion="polite"
+                style={[styles.permissionText, { color: colors.ink, fontFamily: labelFont }]}>
+                {canAdd ? pick(lang, {
+                  en: 'Open Settings and allow alarms or notifications, then tap Add again.',
+                  hi: 'सेटिंग्स में अलार्म या सूचनाओं की अनुमति दें, फिर जोड़ें दबाएँ।',
+                  gu: 'સેટિંગ્સમાં અલાર્મ અથવા સૂચનાઓની પરવાનગી આપો, પછી ફરી ઉમેરો દબાવો.',
+                  kn: 'ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲಿ ಅಲಾರಂ ಅಥವಾ ಸೂಚನೆಗಳಿಗೆ ಅನುಮತಿ ನೀಡಿ, ನಂತರ ಮತ್ತೆ ಸೇರಿಸಿ ಒತ್ತಿ.',
+                  mr: 'सेटिंग्जमध्ये अलार्म किंवा सूचनांना परवानगी द्या, मग पुन्हा जोडा दाबा.',
+                  te: 'సెట్టింగ్‌లలో అలారాలు లేదా నోటిఫికేషన్‌లను అనుమతించి, మళ్లీ జోడించండి నొక్కండి.',
+                }) : pick(lang, {
+                  en: 'You have 8 alarms. Remove one before adding another.',
+                  hi: 'आपके 8 स्मरण हैं। नया जोड़ने से पहले एक हटाएँ।',
+                  gu: 'તમારી પાસે 8 સ્મરણ છે. નવું ઉમેરતાં પહેલાં એક દૂર કરો.',
+                  kn: 'ನಿಮ್ಮ ಬಳಿ 8 ಸ್ಮರಣಗಳಿವೆ. ಹೊಸದನ್ನು ಸೇರಿಸುವ ಮೊದಲು ಒಂದನ್ನು ತೆಗೆದುಹಾಕಿ.',
+                  mr: 'तुमचे 8 स्मरण आहेत. नवीन जोडण्यापूर्वी एक काढा.',
+                  te: 'మీకు 8 స్మరణలు ఉన్నాయి. కొత్తది జోడించే ముందు ఒకటి తీసివేయండి.',
+                })}
+              </Text>
+              {canAdd && (
+                <Pressable accessibilityRole="button" onPress={() => Linking.openSettings().catch(() => undefined)}
+                  style={styles.editorCancel}>
+                  <Text style={[styles.editorCancelText, { color: colors.saffronDeep, fontFamily: labelFont }]}>
+                    {pick(lang, { en: 'Open Settings', hi: 'सेटिंग्स खोलें', gu: 'સેટિંગ્સ ખોલો', kn: 'ಸೆಟ್ಟಿಂಗ್ಸ್ ತೆರೆಯಿರಿ', mr: 'सेटिंग्ज उघडा', te: 'సెట్టింగ్‌లు తెరవండి' })}
+                  </Text>
+                </Pressable>
+              )}
+            </View>
+          )}
+
           <Pressable
             onPress={onConfirm}
-            disabled={!canConfirm}
-            accessibilityState={{ disabled: !canConfirm }}
+            disabled={!canConfirm || submitting}
+            accessibilityState={{ disabled: !canConfirm || submitting }}
             accessibilityRole="button"
             accessibilityLabel="Confirm alarm"
             style={({ pressed }) => [
@@ -1010,7 +1064,7 @@ export function AlarmEditorSheet({
             </Pressable>
           )}
 
-          <Pressable onPress={onClose} style={styles.editorCancel} hitSlop={8}>
+          <Pressable onPress={close} style={styles.editorCancel} hitSlop={8}>
             <Text
               style={[
                 styles.editorCancelText,
