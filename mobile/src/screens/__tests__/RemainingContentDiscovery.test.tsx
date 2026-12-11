@@ -2,6 +2,7 @@ import React from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
 import { Text } from 'react-native';
 import { GitaLanguageProvider } from '@/data/gita/language';
+import { ReadingProgressProvider } from '@/contexts/ReadingProgressContext';
 import { ShareProvider } from '@/utils/shareVerse';
 import { getKathaLibrary } from '@/panchang/vratCatalog';
 import { buildEntryStartTarget } from '@/navigation/entryRoutes';
@@ -31,10 +32,10 @@ test('katha hub opens its selected canonical story in the local Home stack',asyn
  expect(mockNavigate).toHaveBeenCalledWith('VratKathaReader',{kathaId:story.id});
 });
 test.each([false, true])('Stotram cards use the normal reading routes (Japmala mode: %s)', async (practice) => {
-  await mount(<CategoryListScreen
+  await mount(<ReadingProgressProvider><CategoryListScreen
     navigation={mockNavigation as never}
     route={{ name: 'CategoryList', key: 'test', params: { categoryId: 'stotram', practice } }}
-  />);
+  /></ReadingProgressProvider>);
   expect(tree.root.findAllByType(ListingCard)).toHaveLength(0);
   const shortcuts = tree.root.findAllByType(ListCard);
   for (const [id, expected] of [

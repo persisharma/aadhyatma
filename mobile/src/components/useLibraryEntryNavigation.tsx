@@ -4,7 +4,7 @@ import { useResumeSheetCoverage } from '@/components/useResumeSheetCoverage';
 import { useNewContent } from '@/contexts/NewContentContext';
 import { useReadingProgress } from '@/contexts/ReadingProgressContext';
 import type { LibraryEntry } from '@/data/texts';
-import { isChapteredEntry, navigateToEntryStart, navigateToProgress } from '@/navigation/entryRoutes';
+import { buildEntryStartTarget, isChapteredEntry, navigateToEntryStart, navigateToProgress } from '@/navigation/entryRoutes';
 import { formatLocation } from '@/utils/formatLocation';
 
 type Navigation = Parameters<typeof navigateToEntryStart>[0] & {
@@ -20,8 +20,12 @@ export function useLibraryEntryNavigation(navigation: Navigation, requestedEntry
   const [waiting, setWaiting] = useState<LibraryEntry | null>(requestedEntry ?? null);
   const openEntry = useCallback((entry: LibraryEntry) => {
     if (loadState === 'loading' || loadState === 'retrying') {
-      setWaiting(entry);
-      return;
+      // Chapter listings can open while storage is unavailable. Their own
+      // reader doors carry the existing pre-hydration guard (see #778).
+      if (requestedEntry || buildEntryStartTarget(entry)?.screen.endsWith('Reader')) {
+        setWaiting(entry);
+        return;
+      }
     }
     const progress = getProgress(entry.id);
     if (progress && progress.verseIndex > 0) {
@@ -31,7 +35,7 @@ export function useLibraryEntryNavigation(navigation: Navigation, requestedEntry
     markSeen(entry.id);
     if (openFresh) openFresh();
     else navigateToEntryStart(navigation, entry);
-  }, [getProgress, loadState, markSeen, navigation, openFresh]);
+  }, [getProgress, loadState, markSeen, navigation, openFresh, requestedEntry]);
 
   // A slow first read must finish before a whole-book tap chooses page one.
   // Never replay a tap after the user has left its originating screen.
