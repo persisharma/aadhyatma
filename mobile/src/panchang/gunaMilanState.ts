@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { parseIstMoment, type GunaMilanPersonInput } from './gunaMilan';
+import type { IstInputErrorCode } from './birthFormErrorCodes';
 
 export const GUNA_MILAN_DRAFT_STORAGE_KEY = '@vedansh:guna-milan-draft:v1';
 export const GUNA_MILAN_METRICS_STORAGE_KEY = '@vedansh:guna-milan-metrics:v1';
@@ -26,7 +27,7 @@ export type GunaMilanStoredDraft = {
   draft: GunaMilanDraft;
 };
 
-export type PersonInputErrors = Partial<Record<'date' | 'time', string>>;
+export type PersonInputErrors = Partial<Record<'date' | 'time', IstInputErrorCode>>;
 
 export function validateGunaMilanPerson(input: GunaMilanPersonInput): PersonInputErrors {
   const errors: PersonInputErrors = {};

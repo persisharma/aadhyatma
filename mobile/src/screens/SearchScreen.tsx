@@ -42,6 +42,7 @@ import { library, type LibraryEntry } from '@/data/texts';
 import { useSearchIndex } from './_useSearchIndex';
 import { getVidhiById } from '@/data/vidhi';
 import { useNewContent } from '@/contexts/NewContentContext';
+import { useLibraryEntryNavigation } from '@/components/useLibraryEntryNavigation';
 import { orderTitlesByLanguage } from '@/utils/titleByLanguage';
 import { contentByLang, pick } from '@/utils/localize';
 import { pillTextStyle } from '@/utils/langType';
@@ -85,6 +86,7 @@ export default function SearchScreen({ navigation, route }: Props) {
   const { lang } = useGitaLanguage();
   const { share, busy: shareBusy } = useShare();
   const { markSeen } = useNewContent();
+  const { openEntry, resumeSheet } = useLibraryEntryNavigation(navigation as never);
   const inputRef = useRef<TextInput>(null);
   const [query, setQuery] = useState(route.params?.initialQuery ?? '');
   const [recent, setRecent] = useState<string[]>([]);
@@ -219,12 +221,12 @@ export default function SearchScreen({ navigation, route }: Props) {
       }
       const entry = library.find((e) => e.id === sourceId);
       if (!entry) return;
-      markSeen(sourceId);
       commitRecent(query);
       Keyboard.dismiss();
-      navigateToEntryStart(navigation as never, entry);
+      // A title hit keeps the saved place: resume sheet, else mark seen + open (§40).
+      openEntry(entry);
     },
-    [navigation, query, commitRecent, markSeen]
+    [navigation, query, commitRecent, openEntry]
   );
 
   const openVerse = useCallback(
@@ -294,7 +296,7 @@ export default function SearchScreen({ navigation, route }: Props) {
   const askExample = askExamples[placeholderIdx % Math.max(1, askExamples.length)];
   const placeholder = askExample
     ? contentByLang(lang, askExample.hi, askExample.en)
-    : pick(lang, { hi: 'श्लोक, पाठ, मंत्र खोजें…', en: 'Search verses, sections, mantras…', gu: 'શ્લોક, પાઠ, મંત્ર શોધો…', kn: 'ಶ್ಲೋಕ, ಪಠ್ಯ, ಮಂತ್ರ ಹುಡುಕಿ…', mr: 'श्लोक, पाठ, मंत्र शोधा…', te: 'శ్లోకం, పాఠం, మంత్రం వెతకండి…' });
+    : pick(lang, { hi: 'श्लोक, पाठ, मंत्र खोजें…', en: 'Search verses, sections, mantras…', gu: 'શ્લોક, પાઠ, મંત્ર શોધો…', kn: 'ಶ್ಲೋಕ, ಪಠ್ಯ, ಮಂತ್ರ ಹುಡುಕಿ…', mr: 'श्लोक, पाठ, मंत्र शोधा…', te: 'శ్లోకం, పాఠం, మంత్రం వెతకండి…' });
 
   // The answer (or, for a question-shaped query, the abstain card) heads the
   // results list. A non-question query with no answer renders exactly as 1.4.6.
@@ -451,6 +453,7 @@ export default function SearchScreen({ navigation, route }: Props) {
           )}
         </React.Suspense>
       ) : null}
+      {resumeSheet}
     </View>
   );
 }
@@ -928,7 +931,7 @@ function ResultsList({
       out.push({
         kind: 'header',
         key: 'h-verses',
-        label: pick(lang, { hi: 'श्लोक', en: 'Verses', gu: 'શ્લોક', kn: 'ಶ್ಲೋಕಗಳು', mr: 'श्लोक', te: 'శ్లోకాలు' }),
+        label: pick(lang, { hi: 'श्लोक', en: 'Verses', gu: 'શ્લોક', kn: 'ಶ್ಲೋಕಗಳು', mr: 'श्लोक', te: 'శ్లోకాలు' }),
         count: results.verses.length,
       });
       results.verses.forEach((h) =>
@@ -971,11 +974,12 @@ function ResultsList({
         }
         if (item.kind === 'section') {
           const s = item.hit.entry;
+          const nativeTitle = lang === 'gu' ? s.displayGu : lang === 'kn' ? s.displayKn : undefined;
           return (
             <Pressable
               onPress={() => onSectionPress(item.hit)}
               accessibilityRole="button"
-              accessibilityLabel={`Open ${s.displayEn}`}
+              accessibilityLabel={nativeTitle ?? `Open ${s.displayEn}`}
               style={({ pressed }) => [
                 styles.resultRow,
                 {
@@ -992,7 +996,7 @@ function ResultsList({
                   style={[styles.resultPrimary, { color: colors.ink, fontFamily: typography.readerTitle.fontFamily }]}
                   numberOfLines={1}
                 >
-                  {contentByLang(lang, s.displayHi, s.displayEn)}
+                  {nativeTitle ?? contentByLang(lang, s.displayHi, s.displayEn)}
                 </Text>
                 <Text
                   style={[styles.resultSecondary, { color: colors.inkMuted, fontFamily: fontFamilies.inter }]}

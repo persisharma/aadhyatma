@@ -113,12 +113,36 @@ describe('MoreScreen (redesign)', () => {
     expect(byLabel(tree, 'Language, Hindi')).toBeDefined();
     expect(byLabel(tree, 'Reading size, Standard')).toBeDefined();
     expect(byLabel(tree, 'Read aloud settings')).toBeDefined();
-    expect(byLabel(tree, 'Home-Screen Widgets, new')).toBeDefined();
+    expect(byLabel(tree, 'Home-Screen Widgets')).toBeDefined();
     expect(byLabel(tree, 'Rate the app')).toBeDefined();
     expect(byLabel(tree, 'Follow on Instagram')).toBeDefined();
     expect(byLabel(tree, 'About and disclaimer')).toBeDefined();
     expect(byLabel(tree, 'Report an error')).toBeDefined();
     expect(byLabel(tree, 'Show App Tour')).toBeDefined();
+  });
+
+  // W4 — Vastu Disha, Daan Punya and Home-Screen Widgets showed a permanent NEW
+  // state "for one release". It is retired; the three family rows keep NEW as
+  // their empty-state cue.
+  test('launch NEW states are retired; the empty-state NEW cues remain', async () => {
+    const tree = await renderMore(makeNav());
+    const rowText = (testID: string) =>
+      tree.root
+        .findByProps({ testID })
+        .findAllByType(Text)
+        .map((n) => [n.props.children].flat(Number.POSITIVE_INFINITY).join(''));
+    for (const [testID, label] of [
+      ['more-vastu-disha', 'Vastu Disha'],
+      ['more-daan-punya', 'Daan Punya'],
+      ['more-home-widgets', 'Home-Screen Widgets'],
+    ] as const) {
+      expect(rowText(testID)).not.toContain('NEW');
+      expect(byLabel(tree, label)).toBeDefined();
+      expect(byLabel(tree, `${label}, new`)).toBeUndefined();
+    }
+    // Nothing saved yet in this render, so each family row still invites a first entry.
+    expect(byLabel(tree, 'Kul Parampara, new')).toBeDefined();
+    expect(rowText('more-kul-parampara')).toContain('NEW');
   });
 
   test('Explore is a replay action with no preference toggle', async () => {
@@ -149,7 +173,7 @@ describe('MoreScreen (redesign)', () => {
     expect(nav.navigate).toHaveBeenCalledWith('Reminders');
     act(() => byLabel(tree, 'Japam alarms, none set').props.onPress());
     expect(nav.navigate).toHaveBeenCalledWith('JapamAlarms');
-    act(() => byLabel(tree, 'Home-Screen Widgets, new').props.onPress());
+    act(() => byLabel(tree, 'Home-Screen Widgets').props.onPress());
     expect(nav.navigate).toHaveBeenCalledWith('WidgetGallery');
   });
 
@@ -243,7 +267,7 @@ describe('MoreScreen (redesign)', () => {
       'Kul Parampara',
       'Pitru Smaran,',
       'Janma Tithi,',
-      'Vastu Disha,',
+      'Vastu Disha',
     ].map(idx);
     expect(order.every((i) => i >= 0)).toBe(true);
     expect(order).toEqual([...order].sort((a, b) => a - b));

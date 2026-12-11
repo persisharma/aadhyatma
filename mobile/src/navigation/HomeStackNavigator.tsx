@@ -1,5 +1,7 @@
 import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { CitationVisit, useIsCitationVisit } from '@/contexts/ReadingProgressContext';
+import StackLoadBoundary from './StackLoadBoundary';
 import HomeScreen from '@/screens/HomeScreen';
 import { lazyScreen } from './lazyScreen';
 import type { HomeStackParamList } from './types';
@@ -24,6 +26,7 @@ const SuvicharScreen = lazyScreen('Suvichar', 2, () => import('@/screens/Suvicha
 // depth 2 — opened directly from Home
 const BrowseByPurposeScreen = lazyScreen('BrowseByPurpose', 2, () => import('@/screens/BrowseByPurposeScreen'));
 const ReadingLibraryScreen = lazyScreen('ReadingLibrary', 2, () => import('@/screens/ReadingLibraryScreen'));
+const RashifalScreen = lazyScreen('Rashifal', 2, () => import('@/screens/RashifalScreen'));
 const CategoryListScreen = lazyScreen('CategoryList', 2, () => import('@/screens/CategoryListScreen'));
 // दान-पुण्य (PRD-26) — registered here too so the §5.1 purpose door (विद्या /
 // आरोग्य on PurposeList) pushes in place and Back retraces the journey.
@@ -121,7 +124,14 @@ const RoutineAddItemsScreen = lazyScreen('RoutineAddItems', 5, () => import('@/s
 
 const Stack = createNativeStackNavigator<HomeStackParamList>();
 
+export function CitationReaderStack() {
+  // The nested navigator starts directly at the canonical reader. Its first
+  // Back bubbles to this stack, where the original scroll view is still mounted.
+  return <CitationVisit><StackLoadBoundary><HomeStackNavigator /></StackLoadBoundary></CitationVisit>;
+}
+
 export default function HomeStackNavigator() {
+  const citation = useIsCitationVisit();
   return (
     <Stack.Navigator
       initialRouteName="Home"
@@ -131,6 +141,7 @@ export default function HomeStackNavigator() {
       }}
     >
       <Stack.Screen name="Home" component={HomeScreen} />
+      {!citation && <Stack.Screen name="StoryCitation" component={CitationReaderStack} />}
       <Stack.Screen name="SanatanParichay" component={SanatanParichayScreen} />
       <Stack.Screen name="SanatanReader" component={SanatanReaderScreen} />
       <Stack.Screen name="GrahaReference" component={GrahaReferenceScreen} />
@@ -141,6 +152,7 @@ export default function HomeStackNavigator() {
         options={{ animation: 'fade' }}
       />
       <Stack.Screen name="ReadingLibrary" component={ReadingLibraryScreen} />
+      <Stack.Screen name="Rashifal" component={RashifalScreen} />
       <Stack.Screen name="CategoryList" component={CategoryListScreen} />
       <Stack.Screen name="KidsStoryLibrary" component={KidsStoryLibraryScreen} />
       <Stack.Screen name="KidsStoryDeity" component={KidsStoryDeityScreen} />

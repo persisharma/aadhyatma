@@ -1,17 +1,26 @@
 import React from 'react';
-import { Image, StyleSheet, View, Text } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import CategoryCard from '@/components/CategoryCard';
+import { useEntryDoor } from '@/components/useEntryDoor';
 import { useNewContent } from '@/contexts/NewContentContext';
 import { useTilePress } from '@/contexts/TilePressContext';
 import { useGitaLanguage } from '@/data/gita/language';
+import { library } from '@/data/texts';
 import type { HomeStackParamList } from '@/navigation/types';
 import { useTheme } from '@/theme/ThemeContext';
 import { contentByLang, pick } from '@/utils/localize';
-import { titleFontByLang } from '@/utils/langType';
 
 type Nav = NativeStackNavigationProp<HomeStackParamList, 'Home'>;
-const readings = [
+type Reading = {
+  id: string;
+  hi: string;
+  en: string;
+  art: number;
+  /** A fixed listing. Omitted for a text: it opens through `useEntryDoor`, which keeps its saved place. */
+  open?: (n: Nav) => void;
+};
+const readings: Reading[] = [
   {
     id: 'gita-saar',
     hi: 'गीता सार',
@@ -31,21 +40,18 @@ const readings = [
     hi: 'सुंदरकाण्ड',
     en: 'Sundarkand',
     art: require('../../../assets/home-readings/sundar.jpg'),
-    open: (n: Nav) => n.navigate('SundarkandReader', { chapter: 1, initialIndex: 0 }),
   },
   {
     id: 'valmiki-ramayan',
     hi: 'वाल्मीकि रामायण',
     en: 'Valmiki Ramayan',
     art: require('../../../assets/home-readings/rama.jpg'),
-    open: (n: Nav) => n.navigate('ValmikiRamayanReader', { chapter: 1, initialIndex: 0 }),
   },
   {
     id: 'hanuman-chalisa',
     hi: 'हनुमान चालीसा',
     en: 'Hanuman Chalisa',
     art: require('../../../assets/home-readings/chal.jpg'),
-    open: (n: Nav) => n.navigate('ChalisaReader', { chalisaId: 'hanuman-chalisa', initialIndex: 0 }),
   },
   {
     id: 'aarti',
@@ -60,32 +66,36 @@ export default function FeaturedReadings({
   navigation,
   width,
   largeText,
+  launcherHeight,
 }: {
   navigation: Nav;
   width: number;
   largeText: boolean;
+  /** Home's icon-tile height (`homeLayout`): 72pt at default text, taller at enlarged text. */
+  launcherHeight: number;
 }) {
   const { lang } = useGitaLanguage();
-  const { colors, radii } = useTheme();
+  const { radii } = useTheme();
   const { isNew, hasNewInCategory, markSeen } = useNewContent();
   const press = useTilePress();
+  const { openEntry, resumeSheet } = useEntryDoor(navigation);
   const columns = largeText ? 2 : 3;
   const tileWidth = Math.floor((width - (columns - 1) * 10) / columns);
-  const height = Math.min(96, Math.round(tileWidth * 0.53));
+  const height = launcherHeight;
   return (
+    // No section heading: each painted tile carries its own caption.
     <View style={styles.section}>
-      <Text
-        accessibilityRole="header"
-        style={{ fontFamily: titleFontByLang(lang), fontSize: 15, color: colors.inkSoft }}
-      >
-        {pick(lang, { hi: 'प्रमुख पाठ', en: 'Featured readings', gu: 'મુખ્ય પાઠ', kn: 'ಪ್ರಮುಖ ಪಾಠಗಳು', mr: 'प्रमुख पाठ', te: 'ప్రముఖ పాఠాలు' })}
-      </Text>
       <View style={styles.grid}>
         {readings.map((r) => {
           const newReading = r.id === 'aarti' ? hasNewInCategory('aarti') : isNew(r.id);
           const open = () => {
             if (r.id !== 'aarti') markSeen(r.id);
-            r.open(navigation);
+            if (r.open) {
+              r.open(navigation);
+              return;
+            }
+            const entry = library.find((e) => e.id === r.id);
+            if (entry) openEntry(entry);
           };
           return (
             <View key={r.id} style={{ width: tileWidth }}>
@@ -120,10 +130,11 @@ export default function FeaturedReadings({
           );
         })}
       </View>
+      {resumeSheet}
     </View>
   );
 }
 const styles = StyleSheet.create({
-  section: { marginTop: 12, gap: 7 },
+  section: { marginTop: 12 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
 });

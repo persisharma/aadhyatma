@@ -13,7 +13,7 @@ appId: com.prashantsharma.vedansh
 - runFlow: _launch.yaml
 
 # English for stable visible-text assertions. Settings now opens from Home's
-# top-right gear (not a bottom tab), so reuse the shared _open-settings subflow.
+# top-left menu (not a bottom tab), so reuse the shared _open-settings subflow.
 - runFlow: _open-settings.yaml
 - scrollUntilVisible:
     element:
@@ -93,6 +93,21 @@ appId: com.prashantsharma.vedansh
 - assertVisible: "Groom birth details, time in IST"
 - assertVisible: "Bride birth details, time in IST"
 - assertVisible: '.*IST \(UTC\+5:30\).*No location is needed.*'
+
+# W5: Calculate with empty details explains itself and scrolls back to the
+# first incomplete card, in words (never a storage format like YYYY-MM-DD).
+- scrollUntilVisible:
+    element: "Calculate Guna Milan"
+    direction: DOWN
+    timeout: 10000
+- tapOn: "Calculate Guna Milan"
+- waitForAnimationToEnd
+- assertVisible: "Choose a valid birth date"
+- assertNotVisible: ".*YYYY-MM-DD.*"
+- scrollUntilVisible:
+    element: "Use my saved Kundali details for Groom"
+    direction: UP
+    timeout: 10000
 
 # The owner can be either role; exercise both explicit controls.
 - tapOn: "Use my saved Kundali details for Groom"

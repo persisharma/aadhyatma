@@ -77,7 +77,7 @@ type Props = NativeStackScreenProps<RootStackParamList, 'ValmikiRamayanReader'>;
 const SOURCE_ID = 'valmiki-ramayan';
 const DOT_COUNT = 5;
 const SARGA_LABEL = { hi: 'सर्ग', en: 'Sarga', gu: 'સર્ગ', kn: 'ಸರ್ಗ', mr: 'सर्ग', te: 'సర్గ' };
-const SHLOKA_LABEL = { hi: 'श्लोक', en: 'Shloka', gu: 'શ્લોક', kn: 'ಶ್ಲೋಕ', mr: 'श्लोक', te: 'శ్లోకం' };
+const SHLOKA_LABEL = { hi: 'श्लोक', en: 'Shloka', gu: 'શ્લોક', kn: 'ಶ್ಲೋಕ', mr: 'श्लोक', te: 'శ్లోకం' };
 
 /** How close to the end of a kāṇḍa the next one starts loading. */
 const PRELOAD_NEXT_WITHIN = 8;

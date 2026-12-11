@@ -62,6 +62,8 @@ jest.mock('expo-speech', () => {
 });
 
 import * as Speech from 'expo-speech';
+import { AppState } from 'react-native';
+import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import { GitaLanguageProvider } from '@/data/gita/language';
 import { ShareProvider } from '@/utils/shareVerse';
 import { ReadAloudPrefsProvider } from '@/contexts/ReadAloudPrefsContext';
@@ -556,6 +558,100 @@ describe('voice probe timing', () => {
     } finally {
       jest.useRealTimers();
     }
+  });
+});
+
+// W2 — speech stops when the app leaves the foreground, so the display timeout
+// used to end a recitation mid-text. The screen is held awake only while speech
+// is actually playing, and every way speech can stop must release the hold.
+describe('read-aloud keeps the screen awake only while speaking', () => {
+  const activate = jest.mocked(activateKeepAwakeAsync);
+  const deactivate = jest.mocked(deactivateKeepAwake);
+  const TAG = 'read-aloud-hanuman-chalisa';
+  const held = () =>
+    activate.mock.calls.filter(([tag]) => tag === TAG).length -
+    deactivate.mock.calls.filter(([tag]) => tag === TAG).length;
+  const chalisa = READERS.find((r) => r.routeName === 'ChalisaReader')!;
+
+  beforeEach(() => {
+    activate.mockClear();
+    deactivate.mockClear();
+  });
+
+  async function startSpeaking() {
+    const t = await mount(chalisa);
+    expect(held()).toBe(0);
+    await act(async () => {
+      findByA11y(t, 'Read aloud')[0].props.onPress();
+      await Promise.resolve();
+    });
+    expect(held()).toBe(1);
+    return t;
+  }
+
+  it('holds nothing until speech starts, then holds one tag', async () => {
+    await startSpeaking();
+    expect(activate).toHaveBeenCalledWith(TAG);
+    expect(held()).toBe(1);
+  });
+
+  it('releases on pause and holds again on resume', async () => {
+    const t = await startSpeaking();
+    await act(async () => {
+      findByA11y(t, 'Pause reading aloud')[0].props.onPress();
+      await Promise.resolve();
+    });
+    expect(held()).toBe(0);
+    await act(async () => {
+      findByA11y(t, 'Read aloud')[0].props.onPress();
+      await Promise.resolve();
+    });
+    expect(held()).toBe(1);
+  });
+
+  it('releases when the engine fails mid-text', async () => {
+    await startSpeaking();
+    const last = speechMock.__calls[speechMock.__calls.length - 1];
+    await act(async () => {
+      (last.options.onError as () => void)();
+      await Promise.resolve();
+    });
+    expect(held()).toBe(0);
+  });
+
+  it('releases when the last page finishes', async () => {
+    await startSpeaking();
+    // Drain the chunk loop: every utterance finishes until the text runs out.
+    for (let i = 0; i < 5000 && held() > 0; i += 1) {
+      const last = speechMock.__calls[speechMock.__calls.length - 1];
+      await act(async () => {
+        (last.options.onDone as () => void)();
+        await Promise.resolve();
+      });
+    }
+    expect(held()).toBe(0);
+  });
+
+  it('releases when the app leaves the foreground', async () => {
+    // The preset's AppState is a jest.fn registry: take only this mount's listeners.
+    const add = AppState.addEventListener as unknown as jest.Mock;
+    const before = add.mock.calls.length;
+    await startSpeaking();
+    expect(held()).toBe(1);
+    const listeners = add.mock.calls
+      .slice(before)
+      .filter(([type]) => type === 'change')
+      .map(([, listener]) => listener as (state: string) => void);
+    expect(listeners.length).toBeGreaterThan(0);
+    act(() => listeners.forEach((listener) => listener('background')));
+    expect(held()).toBe(0);
+  });
+
+  it('releases when the reader closes while speaking', async () => {
+    await startSpeaking();
+    act(() => tree!.unmount());
+    tree = null;
+    expect(held()).toBe(0);
   });
 });
 

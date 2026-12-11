@@ -2,7 +2,7 @@
 title: Readers
 type: subsystem
 sources: [mobile/src/components/AutoSlideScrollView.tsx, mobile/src/screens/_useAutoSlide.ts, mobile/src/utils/autoSlideStore.ts, mobile/src/components/AutoSlideButton.tsx, mobile/src/screens/GarudPuranReaderScreen.tsx, mobile/src/screens/GarudPuranChaptersScreen.tsx, mobile/src/data/garud-puran/index.ts, mobile/src/screens/DailyBhaktiScreen.tsx, mobile/src/components/ReadingArtwork.tsx, mobile/src/components/ProseReadingCard.tsx, mobile/src/components/ProseParagraph.tsx, mobile/src/components/ReaderHeader.tsx, mobile/src/screens/_useReaderReadAloud.ts, mobile/src/components/readAloud/ReadAloudButton.tsx, mobile/src/data/valmiki-ramayan/index.ts, mobile/src/screens/GitaReaderScreen.tsx, mobile/src/screens/ValmikiRamayanReaderScreen.tsx, mobile/src/screens/ShivaStrotamReaderScreen.tsx, mobile/src/screens/SundarkandReaderScreen.tsx, mobile/src/screens/DurgaStotramReaderScreen.tsx, mobile/src/screens/AshtakamReaderScreen.tsx, mobile/src/data/ashtakam/index.ts, mobile/src/data/aarti/ids.ts, mobile/src/data/aarti/index.ts, mobile/src/data/aarti/shani-aarti.json, mobile/src/data/aarti/dattatreya-aarti.json, mobile/src/data/surya-chalisa/surya-chalisa.json, mobile/src/data/chalisaRegistry.ts, mobile/src/data/texts.ts, mobile/src/screens/_useSafeChapter.ts, mobile/src/components/NextChapterCard.tsx, mobile/src/components/PrevChapterCard.tsx, mobile/src/components/AddToRoutineButton.tsx, mobile/src/screens/__tests__/readerAutoAdvance.test.tsx, mobile/src/screens/__tests__/gitaAutoAdvance.test.tsx, mobile/src/screens/__tests__/AshtakamReaderScreen.test.tsx, scripts/build-valmiki-ramayan.py, mobile/src/data/japam/index.ts, mobile/src/data/backgrounds.ts, RULEBOOK.md]
-last_verified_date: 2026-12-09
+last_verified_date: 2026-12-10
 confidence: high
 status: current
 ---
@@ -209,6 +209,8 @@ transition page). `gitaAutoAdvance.test.tsx` covers the Gita swipe path Maestro 
 (velocity-scrolled, ~47 swipes). Each reader also has a chapter-1 smoke test (RULEBOOK §3
 *Reader smoke test*).
 
+**Doors keep the saved place (W1, 10 Dec 2026; design.md §40).** A reader's mount effect saves the page it opens on, so any door that pushes a reader at page 1 overwrites a saved place. Every whole-text door now goes through one path: `useLibraryEntryNavigation` (listings, Search section hits, Pustakalay rows) or `useEntryDoor` (Home featured tiles and the आज के लिए row — same contract, but it `require()`s `EntryResumeSheet` only when a sheet is due, keeping the sheet and coverage store off Home's launch graph). Both show the resume sheet when `getProgress(id).verseIndex > 0`. At the last page of the last subsection (`isFinishedPosition`) the sheet leads with Read again, which opens page 1 of the first subsection and clears nothing. Still opening at page 1 without the sheet: `DeityDayLinks`, `DarshanPlayerScreen` readings, `TheerthDetailScreen`, `SaptashatiCoreScreen`, `BhajanListScreen`, the Japmala banner fallback and the Jyotish/Panchang reading hand-offs built on `buildEntryStartTarget`. Regression: `components/__tests__/entryDoorProgress.test.tsx`.
+
 **Saved reading position recovery (design.md §40).** If the initial read and both automatic retries fail, the shared chapter lists and the Gita/Bhāgavatam reader offer Retry. Each tap rechecks the whole map once. A successful check keeps the current page and the original stored bytes. The next page change can save, and the book card can offer its usual resume sheet. A map containing an invalid entry keeps saving paused. See the [rendered examples and reproduction](../../docs/engineering/evidence/reading-position-retry/README.md).
 
 **Read coverage (Oct 2026, design.md §84).** Separate from the saved *position*
@@ -405,7 +407,7 @@ bookmarks and search resolve the same one-based chapter and zero-based story
 index. Keep existing positions stable when extending the manuscript.
 
 Narration, the 22 original recitations, and the 93 passage references are readable
-offline. A linked verse opens from the citation directly under the quotation.
+offline. A linked verse opens from the citation directly under the quotation. Katha Vachan, Bhagavat Saptah and Gita Saar story citations use the same CitationVisit scope as Daily Bhakti. The visited scripture keeps its chapter checkpoints, Resume timestamp and read coverage through reader replacements and Back.
 Other related readings are named by passage. Back returns to the story.
 Editorial references stay private. The manuscript
 and its read-aloud voice use Hindi in every interface language. A silent start
@@ -427,7 +429,12 @@ the complete quotation. Coverage and the Katha Vachan inventory live in
 
 `ReadingLibraryScreen` renders visible Granths from `texts.ts` directly on the landing page
 and in its search results. The shelf reuses the `CategoryCard` launcher grid and the
-existing cover artwork, filling each square tile. Search uses the regular `LibraryCard` frame with one visible
+wide `granth-tile-*` covers at the shared 72pt launcher height (`components/launcherTile.ts`),
+level with the icon launchers below; the 1.9:1 covers fill the tile with `cover`, trimming their
+sides. At two-column enlarged text `libraryTileHeight` grows every Pustakalay tile to the cover
+proportion so no head or crown is cut. Home's featured readings use the same 72pt at
+default text and Home's taller icon height at enlarged text. The search field is `SearchBarField`, an in-place filter in
+a parchment row (`components/searchBar.ts`). Search results use the regular `LibraryCard` frame with one visible
 title and a compact progress bar. `useLibraryEntryNavigation` shares the existing entry dispatch
 and saved-position sheet with `CategoryListScreen`. The stable source IDs keep routine,
 coverage and resume records attached to the same texts.

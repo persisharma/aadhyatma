@@ -1,12 +1,13 @@
 import React from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
-import { InteractionManager, TextInput } from 'react-native';
+import { AppState, InteractionManager, TextInput, type AppStateStatus } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ThemeProvider } from '@/theme/ThemeContext';
 import { GitaLanguageProvider } from '@/data/gita/language';
 import { PanchangLocationProvider } from '@/contexts/PanchangLocationContext';
-import { setStoredObservanceYear } from '@/panchang/observanceStore';
+import { resolveObservancesForYearLiveChunked } from '@/panchang/festivalEngine';
+import { getRuleById } from '@/panchang/vratCatalog';
 import { __resetPanchangPrefsForTests } from '@/panchang/panchangPrefs';
 import PanchangScreen from '@/screens/PanchangScreen';
 import VratReminderScheduler from '../VratReminderScheduler';
@@ -20,7 +21,9 @@ jest.mock('@react-navigation/native', () => ({
 }));
 jest.mock('@/utils/shareVerse', () => ({ useShare: () => ({ share: jest.fn(), busy: false }) }));
 jest.mock('expo-location', () => ({ requestForegroundPermissionsAsync: jest.fn() }));
-jest.mock('@/panchang/observanceCache', () => ({ hydrateObservanceCache: async () => {}, warmObservanceCache: async () => {} }));
+jest.mock('@/panchang/festivalEngine', () => ({
+  ...jest.requireActual('@/panchang/festivalEngine'), resolveObservancesForYearLiveChunked: jest.fn(),
+}));
 const mockFollows = { follows: [], followCount: 0, isFollowing: () => false, reminderDefault: { advanceDays: 1, dayOf: true }, isLoading: false };
 jest.mock('@/contexts/VratFollowContext', () => ({ useVratFollows: () => mockFollows }));
 jest.mock('@/contexts/NotificationPreferencesContext', () => ({ useNotificationPreferences: () => ({
@@ -45,6 +48,14 @@ test('Panchang location picker updates its festival card and queued alert togeth
     if (typeof task === 'function') task();
     return { then: jest.fn(), done: jest.fn(), cancel: jest.fn() };
   });
+  const listeners = new Set<(state: AppStateStatus) => void>();
+  jest.spyOn(AppState, 'addEventListener').mockImplementation((type, cb) => {
+    const listener = cb as (state: AppStateStatus) => void;
+    if (type === 'change') listeners.add(listener);
+    return { remove: () => listeners.delete(listener) };
+  });
+  const scan = jest.mocked(resolveObservancesForYearLiveChunked);
+  scan.mockRejectedValue(new Error('date lookup unavailable'));
   let tree!: TestRenderer.ReactTestRenderer;
   try {
     await act(async () => {
@@ -73,10 +84,24 @@ test('Panchang location picker updates its festival card and queued alert togeth
     expect(JSON.parse((await AsyncStorage.getItem('@vedansh:panchang-location'))!).cityId).toBe('guwahati');
     // The queued Ujjain notice is kept until Guwahati's years load, then replaced.
     expect(notice()?.content.body).toContain('Ujjain');
-    await act(async () => {
-      setStoredObservanceYear('guwahati', 'purnimant', 2027, [['holi', '2027-03-23']]);
-      setStoredObservanceYear('guwahati', 'purnimant', 2028, []);
-    });
+    expect(scan).toHaveBeenCalled();
+    scan.mockClear();
+    const changeState = async (state: AppStateStatus) => {
+      await act(async () => { listeners.forEach(listener => listener(state)); });
+    };
+    await changeState('background');
+    await changeState('active');
+    expect(scan).toHaveBeenCalledTimes(1);
+    await changeState('active');
+    expect(scan).toHaveBeenCalledTimes(1);
+    expect(notice()?.content.body).toContain('Ujjain');
+    scan.mockClear();
+    scan.mockImplementation(async year => year === 2027
+      ? [{ rule: getRuleById('holi')!, date: new Date(2027, 2, 23) }]
+      : []);
+    await changeState('background');
+    await changeState('active');
+    expect(scan.mock.calls.map(([year]) => year)).toEqual([2027, 2028]);
     expect(card()?.props.dateLabel).toMatch(/23/);
     await act(async () => tree.root.findByProps({ testID: 'observance-card-holi' }).props.onPress());
     expect(mockNavigator.navigate).toHaveBeenCalledWith('ObservanceDetail', {

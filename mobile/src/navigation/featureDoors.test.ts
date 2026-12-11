@@ -80,8 +80,11 @@ test('cross-tab doors keep the destination stack root (RULEBOOK §6.0)', () => {
   assert.deepEqual(calls.pop(), ['MoreTab', { screen: 'WidgetGallery', params: undefined, initial: false }]);
   assert.equal(openFeatureDoor(nav as never, door('pitru-smaran')), true);
   assert.deepEqual(calls.pop(), ['MoreTab', { screen: 'PitruSmaranList', params: undefined, initial: false }]);
+  assert.equal(openFeatureDoor(nav as never, door('guna-milan')), true);
+  assert.deepEqual(calls.pop(), ['PanchangTab', { screen: 'GunaMilan', params: undefined, initial: false }]);
+  // Rashifal is hosted on the Home stack too, so its door pushes in place.
   assert.equal(openFeatureDoor(nav as never, door('rashifal')), true);
-  assert.deepEqual(calls.pop(), ['PanchangTab', { screen: 'Rashifal', params: undefined, initial: false }]);
+  assert.deepEqual(stackCalls.pop(), ['Rashifal', undefined]);
   assert.equal(openFeatureDoor(nav as never, door('kundali')), true);
   assert.deepEqual(calls.pop(), ['PanchangTab', { screen: 'PanchangHome', params: { initialTab: 'jyotish' }, initial: false }]);
   assert.equal(openFeatureDoor(nav as never, door('daily-bhakti')), true);

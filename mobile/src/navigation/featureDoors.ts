@@ -67,7 +67,7 @@ export const FEATURE_DOORS: readonly FeatureDoor[] = [
   { id: 'widgets', hi: 'विजेट', en: 'Widgets', icon: { feature: 'home-widgets' }, group: 'tool', target: more('WidgetGallery'), keywords: ['widget', 'vijet', 'home screen', 'lock screen', 'होम स्क्रीन'] },
   // Tools that had no door from Search or the grid before (audit W7).
   { id: 'panchang', hi: 'पंचांग', en: 'Panchang', icon: 'vrat', group: 'tool', target: panchang('PanchangHome', { initialTab: 'calendar' }), keywords: ['panchang', 'panchangam', 'पञ्चाङ्ग', 'कैलेंडर'], soloKeywords: ['calendar', 'tithi', 'तिथि'] },
-  { id: 'rashifal', hi: 'राशिफल', en: 'Rashifal', icon: 'insight', group: 'tool', target: panchang('Rashifal'), keywords: ['rashifal', 'rashi', 'राशि', 'rasifal', 'daily horoscope', 'zodiac'] },
+  { id: 'rashifal', hi: 'राशिफल', en: 'Rashifal', icon: 'insight', group: 'tool', target: home('Rashifal'), keywords: ['rashifal', 'rashi', 'राशि', 'rasifal', 'daily horoscope', 'zodiac'] },
   { id: 'guna-milan', hi: 'गुण मिलान', en: 'Guna Milan', icon: 'insight', group: 'tool', target: panchang('GunaMilan'), keywords: ['guna milan', 'gun milan', 'gunmilan', 'kundali milan', 'कुंडली मिलान', 'matching', 'match making', 'vivah milan'] },
   { id: 'namkaran', hi: 'नामकरण', en: 'Namkaran', icon: 'insight', group: 'tool', target: panchang('Namkaran'), keywords: ['namkaran', 'naamkaran', 'baby name', 'baby names', 'naming'] },
   { id: 'my-vrat', hi: 'मेरे व्रत', en: 'My vrats', icon: 'vrat', group: 'tool', target: panchang('MyVrat'), keywords: ['mere vrat', 'my vrat', 'vrat reminder', 'व्रत स्मरण', 'upvas', 'उपवास'] },

@@ -261,10 +261,10 @@ export default function WishlistScreen({ navigation }: Props) {
             <View style={styles.empty}>
               <Text style={{ fontFamily: typography.readerTitle.fontFamily, fontSize: 24, color: colors.inkMuted, opacity: 0.4 }}>॥</Text>
               <Text testID="saved-empty-title" style={{ fontFamily: lang === 'en' ? fontFamilies.latinItalic : (scriptSerif ?? typography.meaning.fontFamily), fontSize: 15, lineHeight: 24, color: colors.inkMuted, textAlign: 'center', marginTop: 12 }}>
-                {pick(lang, { hi: 'अभी तक कोई श्लोक सहेजा नहीं', en: 'No verses saved yet', gu: 'હજી સુધી કોઈ શ્લોક સાચવ્યો નથી', kn: 'ಇನ್ನೂ ಯಾವುದೇ ಶ್ಲೋಕ ಉಳಿಸಿಲ್ಲ', mr: 'अजून एकही श्लोक जतन केलेला नाही', te: 'ఇంకా ఏ శ్లోకమూ సేవ్ చేయలేదు' })}
+                {pick(lang, { hi: 'अभी तक कोई श्लोक सहेजा नहीं', en: 'No verses saved yet', gu: 'હજી સુધી કોઈ શ્લોક સાચવ્યો નથી', kn: 'ಇನ್ನೂ ಯಾವುದೇ ಶ್ಲೋಕ ಉಳಿಸಿಲ್ಲ', mr: 'अजून एकही श्लोक जतन केलेला नाही', te: 'ఇంకా ఏ శ్లోకమూ సేవ్ చేయలేదు' })}
               </Text>
               <Text testID="saved-empty-hint" style={{ fontFamily: lang === 'en' ? fontFamilies.latinItalic : (scriptSerif ?? typography.meaning.fontFamily), fontSize: 13, lineHeight: 21, color: colors.inkMuted, textAlign: 'center', marginTop: 8 }}>
-                {pick(lang, { hi: 'पढ़ते समय ♡ दबाकर श्लोक सहेजें', en: 'Tap the ♡ icon while reading to save verses', gu: 'વાંચતી વખતે ♡ દબાવીને શ્લોક સાચવો', kn: 'ಓದುವಾಗ ♡ ಒತ್ತಿ ಶ್ಲೋಕ ಉಳಿಸಿ', mr: 'वाचताना ♡ दाबून श्लोक जतन करा', te: 'చదువుతున్నప్పుడు ♡ నొక్కి శ్లోకాన్ని సేవ్ చేయండి' })}
+                {pick(lang, { hi: 'पढ़ते समय ♡ दबाकर श्लोक सहेजें', en: 'Tap the ♡ icon while reading to save verses', gu: 'વાંચતી વખતે ♡ દબાવીને શ્લોક સાચવો', kn: 'ಓದುವಾಗ ♡ ಒತ್ತಿ ಶ್ಲೋಕ ಉಳಿಸಿ', mr: 'वाचताना ♡ दाबून श्लोक जतन करा', te: 'చదువుతున్నప్పుడు ♡ నొక్కి శ్లోకాన్ని సేవ్ చేయండి' })}
               </Text>
             </View>
           ) : (
@@ -351,7 +351,7 @@ export default function WishlistScreen({ navigation }: Props) {
                 hi: 'यह श्लोक संग्रह से हटा दिया जायेगा।',
                 en: 'This verse will be removed from your saved verses.',
                 gu: 'આ શ્લોક તમારા સંગ્રહમાંથી દૂર કરવામાં આવશે.',
-                kn: 'ಈ ಶ್ಲೋಕವನ್ನು ನಿಮ್ಮ ಸಂಗ್ರಹದಿಂದ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ.',
+                kn: 'ಈ ಶ್ಲೋಕವನ್ನು ನಿಮ್ಮ ಸಂಗ್ರಹದಿಂದ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ.',
                 mr: 'हा श्लोक तुमच्या संग्रहातून काढला जाईल.',
                 te: 'ఈ శ్లోకం మీ సంగ్రహం నుండి తొలగించబడుతుంది.',
               })}

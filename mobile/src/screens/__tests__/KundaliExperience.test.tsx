@@ -47,8 +47,17 @@ const mockChart = computeKundali({
 
 // Opening a share mounts the provider's festival-tag resolver; it reads the panchang engine this suite mocks.
 jest.mock('@/components/TimelyTagsResolver', () => ({ __esModule: true, default: () => null }));
+// The unsaved-changes guard reaches Back through usePreventRemove: capture what
+// each render registers so a test can play a Back press against it.
+let mockPrevent: { enabled: boolean; onBack: (event: { data: { action: unknown } }) => void } = {
+  enabled: false,
+  onBack: () => undefined,
+};
 jest.mock('@react-navigation/native', () => ({
   useNavigation: () => mockNavigation,
+  usePreventRemove: (enabled: boolean, onBack: (event: { data: { action: unknown } }) => void) => {
+    mockPrevent = { enabled, onBack };
+  },
 }));
 
 jest.mock('expo-linear-gradient', () => ({
@@ -525,3 +534,42 @@ test('opening the clock for a new Ujjain profile requires explicit confirmation'
   await act(async () => tree.root.findByProps({ testID: 'kundali-generate-button' }).props.onPress());
   expect(mockAddPerson).toHaveBeenCalledWith(expect.objectContaining({ date: '1992-08-14', cityId: 'ujjain', time: '06:00' }));
 });
+
+// W5 — the birth form.
+test('birth-form errors are shown in the reading language, never as developer text', async () => {
+  const tree = render(<KundaliScreen navigation={mockNavigation as any} route={{ key: 'errors', name: 'Kundali', params: { newPerson: true } } as any} />);
+  await act(async () => tree.root.findByProps({ testID: 'kundali-generate-button' }).props.onPress());
+  const shown = tree.root.findAllByType(Text).map((node) => [node.props.children].flat(Infinity).join(''));
+  for (const raw of ['Use YYYY-MM-DD', 'Use 24-hour HH:mm', 'Enter a valid date']) {
+    expect(shown).not.toContain(raw);
+  }
+  // One alert per missing field: date, time and city.
+  const alerts = tree.root.findAllByType(Text).filter((node) => node.props.accessibilityRole === 'alert');
+  expect(alerts).toHaveLength(3);
+  for (const alert of alerts) expect(String(alert.props.children)).not.toMatch(/YYYY|HH:mm/);
+});
+
+test('Back on a changed birth form asks before discarding; an untouched form leaves at once', () => {
+  const nav = { ...mockNavigation, dispatch: jest.fn() };
+  const tree = render(<KundaliScreen navigation={nav as any} route={{ key: 'guard', name: 'Kundali', params: { editing: true } } as any} />);
+  // Editing the saved person, nothing changed yet.
+  expect(mockPrevent.enabled).toBe(false);
+
+  act(() => tree.root.findByProps({ testID: 'kundali-date-input' }).props.onPress());
+  act(() => tree.root.findByType(CalendarDatePicker).props.onSelect('1990-01-02'));
+  act(() => tree.root.findByType(CalendarDatePicker).props.onClose());
+  expect(mockPrevent.enabled).toBe(true);
+
+  const action = { type: 'GO_BACK' };
+  act(() => mockPrevent.onBack({ data: { action } }));
+  expect(tree.root.findAll((n) => typeof n.type === 'string' && n.props.testID === 'discard-changes-dialog')).toHaveLength(1);
+  expect(nav.dispatch).not.toHaveBeenCalled();
+  act(() => tree.root.findByProps({ testID: 'discard-changes-confirm' }).props.onPress());
+  expect(nav.dispatch).toHaveBeenCalledWith(action);
+});
+
+test('a saved chart on screen is never guarded', () => {
+  render(<KundaliScreen navigation={mockNavigation as any} route={{ key: 'chart', name: 'Kundali', params: {} } as any} />);
+  expect(mockPrevent.enabled).toBe(false);
+});
+

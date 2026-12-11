@@ -37,7 +37,7 @@ export default function ComicChaptersScreen({ navigation, route }: NativeStackSc
     hi: `${episodes.length} प्रसंग · वाल्मीकि रामायण के ${kanda.hi} की चित्र-कथा। श्लोक-दर-श्लोक अनुवाद नहीं है।`,
     en: `${episodes.length} episodes · A picture retelling of the ${kanda.en} of the Valmiki Ramayana. Not a verse-by-verse translation.`,
     gu: `${episodes.length} પ્રસંગ · વાલ્મીકિ રામાયણના ${kanda.gu}ની ચિત્રકથા. શ્લોક-દર-શ્લોક અનુવાદ નથી.`,
-    kn: `${episodes.length} ಪ್ರಸಂಗಗಳು · ವಾಲ್ಮೀಕಿ ರಾಮಾಯಣದ ${kanda.kn} ಚಿತ್ರಕಥೆ. ಶ್ಲೋಕ-ದರ-ಶ್ಲೋಕ ಅನುವಾದವಲ್ಲ.`,
+    kn: `${episodes.length} ಪ್ರಸಂಗಗಳು · ವಾಲ್ಮೀಕಿ ರಾಮಾಯಣದ ${kanda.kn} ಚಿತ್ರಕಥೆ. ಶ್ಲೋಕ-ದರ-ಶ್ಲೋಕ ಅನುವಾದವಲ್ಲ.`,
     mr: `${episodes.length} प्रसंग · वाल्मीकी रामायणातील ${authoredByLang('mr', kanda)}ची चित्रकथा. श्लोकशः अनुवाद नाही.`,
     te: `${episodes.length} ప్రసంగాలు · వాల్మీకి రామాయణంలోని ${authoredByLang('te', kanda)} చిత్రకథ. శ్లోకానుశ్లోక అనువాదం కాదు.`,
   }) : '';

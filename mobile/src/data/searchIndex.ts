@@ -136,6 +136,8 @@ export type SearchSectionEntry = {
   sourceId: string;
   displayHi: string;
   displayEn: string;
+  displayGu?: string;
+  displayKn?: string;
   /** Optional small subtitle e.g. "40 चौपाई · अर्थ सहित". */
   subtitleHi: string;
   /** Single-glyph Devanagari thumbnail. */
@@ -311,9 +313,14 @@ function buildSectionEntries(): readonly SearchSectionEntry[] {
   // entries). SearchScreen routes vidhi sourceIds to VidhiDetail.
   return [...library.filter(entry => !entry.hidden).map((entry) => sectionEntry(entry)), ...VIDHI_ENTRIES.map(vidhiSectionEntry),
     ...getKathaLibrary().map((katha): SearchSectionEntry => {
-      const fieldsNorm = [katha.titleHi, katha.titleEn, 'कथा', 'Katha story'].map(normalize);
+      const fields = [katha.titleHi, katha.titleEn, 'कथा', 'Katha story'];
+      if (katha.titleGu) fields.push(katha.titleGu);
+      if (katha.titleKn) fields.push(katha.titleKn);
+      if (katha.titleAliases) fields.push(...katha.titleAliases);
+      const fieldsNorm = fields.map(normalize);
       return { type: 'section', id: `section:katha:${katha.id}`, sourceId: `katha:${katha.id}`,
-        displayHi: katha.titleHi, displayEn: katha.titleEn, subtitleHi: 'कथा संग्रह',
+        displayHi: katha.titleHi, displayEn: katha.titleEn, displayGu: katha.titleGu, displayKn: katha.titleKn,
+        subtitleHi: 'कथा संग्रह',
         thumb: 'क', norm: fieldsNorm.join(' '), fieldsNorm };
     }),
     ...readingLinks.map((link): SearchSectionEntry => {

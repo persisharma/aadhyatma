@@ -58,8 +58,6 @@ let tree: TestRenderer.ReactTestRenderer | undefined;
 afterEach(async () => { await act(async () => { tree?.unmount(); }); tree = undefined; });
 
 it.each([
-  ['Rashifal', 'rashifal', 'PanchangTab', { screen: 'Rashifal', params: undefined, initial: false }],
-  ['राशिफल', 'rashifal', 'PanchangTab', { screen: 'Rashifal', params: undefined, initial: false }],
   ['guna milan', 'guna-milan', 'PanchangTab', { screen: 'GunaMilan', params: undefined, initial: false }],
   ['namkaran', 'namkaran', 'PanchangTab', { screen: 'Namkaran', params: undefined, initial: false }],
   ['alarm', 'japam-alarms', 'MoreTab', { screen: 'JapamAlarms', params: undefined, initial: false }],
@@ -76,6 +74,15 @@ it.each([
   await act(async () => { row.props.onPress(); });
   expect(r.tabs.navigate).toHaveBeenCalledWith(tab, target);
   expect(r.navigation.navigate).not.toHaveBeenCalled();
+});
+
+it.each(['Rashifal', 'राशिफल'])('typing "%s" opens Daily Rashifal in place on the Home stack, so Back returns to Search', async (query) => {
+  mockIndex = null;
+  const r = await searchFor(query);
+  tree = r.tree;
+  await act(async () => { doorRow(r.tree, 'rashifal').props.onPress(); });
+  expect(r.navigation.navigate).toHaveBeenCalledWith('Rashifal', undefined);
+  expect(r.tabs.navigate).not.toHaveBeenCalled();
 });
 
 it('a settings door for language and reading size opens its sheet in place', async () => {

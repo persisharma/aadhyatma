@@ -584,6 +584,7 @@ for(const [id,screen,key,last] of [
  ['aditya-hridayam','StutiReader','stutiId',30],
  ['kanakadhara-stotram','StutiReader','stutiId',21],
  ['gopala-stotram','StutiReader','stutiId',16],
+ ['lalita-sahasranama','StutiReader','stutiId',182],
  ['hanuman-bahuk','StutiReader','stutiId',43],
  ['shri-suktam','SuktamReader','suktamId',15],
  ['kalabhairav-ashtakam','AshtakamReader','ashtakamId',8],

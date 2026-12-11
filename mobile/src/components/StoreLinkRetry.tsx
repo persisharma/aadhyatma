@@ -17,7 +17,7 @@ export default function StoreLinkRetry({ onRetry, busy = false }: { onRetry: () 
     <View style={styles.notice}>
       <Text accessibilityRole="alert" accessibilityLiveRegion="polite" style={[styles.center, text]}>
         {pick(lang, { en: 'Could not open the store.', hi: 'स्टोर नहीं खुला।',
-          gu: 'સ્ટોર ખુલ્યો નહીં.', kn: 'ಸ್ಟೋರ್ ತೆರೆಯಲಾಗಲಿಲ್ಲ.',
+          gu: 'સ્ટોર ખુલ્યો નહીં.', kn: 'ಸ್ಟೋರ್ ತೆರೆಯಲಾಗಲಿಲ್ಲ.',
           mr: 'स्टोअर उघडले नाही.', te: 'స్టోర్ తెరవలేకపోయాం.' })}
       </Text>
       <Pressable accessibilityRole="button" accessibilityLabel={retry} disabled={busy}

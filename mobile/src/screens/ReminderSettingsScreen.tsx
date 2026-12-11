@@ -253,7 +253,7 @@ export default function ReminderSettingsScreen({ navigation }: Props) {
                     { color: colors.ink, fontFamily: scriptSerifBold ?? typography.readerTitle.fontFamily },
                   ]}
                 >
-                  {pick(lang, { hi: 'दैनिक श्लोक', en: 'Daily verse', gu: 'દૈનિક શ્લોક', kn: 'ದೈನಿಕ ಶ್ಲೋಕ', mr: 'दैनिक श्लोक', te: 'దైనిక శ్లోకం' })}
+                  {pick(lang, { hi: 'दैनिक श्लोक', en: 'Daily verse', gu: 'દૈનિક શ્લોક', kn: 'ದೈನಿಕ ಶ್ಲೋಕ', mr: 'दैनिक श्लोक', te: 'దైనిక శ్లోకం' })}
                 </Text>
                 <Text
                   style={[
@@ -264,7 +264,7 @@ export default function ReminderSettingsScreen({ navigation }: Props) {
                     },
                   ]}
                 >
-                  {pick(lang, { hi: 'चुने हुए समयों पर श्लोक स्क्रीन पर आएँगे।', en: 'A verse at every time you choose.', gu: 'પસંદ કરેલા સમયે શ્લોક સ્ક્રીન પર આવશે.', kn: 'ಆಯ್ಕೆಮಾಡಿದ ಸಮಯಗಳಲ್ಲಿ ಶ್ಲೋಕ ಪರದೆಯಲ್ಲಿ ಬರುತ್ತದೆ.', mr: 'निवडलेल्या वेळी श्लोक स्क्रीनवर येईल.', te: 'ఎంచుకున్న సమయాల్లో శ్లోకం స్క్రీన్‌పై వస్తుంది.' })}
+                  {pick(lang, { hi: 'चुने हुए समयों पर श्लोक स्क्रीन पर आएँगे।', en: 'A verse at every time you choose.', gu: 'પસંદ કરેલા સમયે શ્લોક સ્ક્રીન પર આવશે.', kn: 'ಆಯ್ಕೆಮಾಡಿದ ಸಮಯಗಳಲ್ಲಿ ಶ್ಲೋಕ ಪರದೆಯಲ್ಲಿ ಬರುತ್ತದೆ.', mr: 'निवडलेल्या वेळी श्लोक स्क्रीनवर येईल.', te: 'ఎంచుకున్న సమయాల్లో శ్లోకం స్క్రీన్‌పై వస్తుంది.' })}
                 </Text>
               </View>
               <Switch
@@ -274,7 +274,7 @@ export default function ReminderSettingsScreen({ navigation }: Props) {
                 trackColor={{ false: colors.divider, true: colors.saffron }}
                 thumbColor={colors.parchment}
                 ios_backgroundColor={colors.divider}
-                accessibilityLabel={pick(lang, { hi: 'दैनिक श्लोक चालू / बंद', en: 'Toggle daily verse', gu: 'દૈનિક શ્લોક ચાલુ / બંધ', kn: 'ದೈನಿಕ ಶ್ಲೋಕ ಆನ್ / ಆಫ್', mr: 'दैनिक श्लोक चालू / बंद', te: 'దైనిక శ్లోకం ఆన్ / ఆఫ్' })}
+                accessibilityLabel={pick(lang, { hi: 'दैनिक श्लोक चालू / बंद', en: 'Toggle daily verse', gu: 'દૈનિક શ્લોક ચાલુ / બંધ', kn: 'ದೈನಿಕ ಶ್ಲೋಕ ಆನ್ / ಆಫ್', mr: 'दैनिक श्लोक चालू / बंद', te: 'దైనిక శ్లోకం ఆన్ / ఆఫ్' })}
               />
             </View>
 
@@ -308,14 +308,14 @@ export default function ReminderSettingsScreen({ navigation }: Props) {
                 { color: colors.inkMuted, fontFamily: typography.meaning.fontFamily },
               ]}
             >
-              {pick(lang, { hi: `जब आप रोज़ श्लोक प्राप्त करना चाहें। अधिकतम ${MAX_REMINDER_TIMES} समय जोड़ सकते हैं।`, en: `When the daily verse arrives. Add up to ${MAX_REMINDER_TIMES}.`, gu: `તમે રોજ શ્લોક મેળવવા માગો ત્યારે. વધુમાં વધુ ${MAX_REMINDER_TIMES} સમય ઉમેરી શકો.`, kn: `ನೀವು ಪ್ರತಿದಿನ ಶ್ಲೋಕ ಪಡೆಯಲು ಬಯಸಿದಾಗ. ಗರಿಷ್ಠ ${MAX_REMINDER_TIMES} ಸಮಯ ಸೇರಿಸಬಹುದು.`, mr: `तुम्हाला रोज श्लोक हवा असेल तेव्हा. जास्तीत जास्त ${MAX_REMINDER_TIMES} वेळा जोडू शकता.`, te: `మీకు రోజూ శ్లోకం కావలసిన సమయం. గరిష్ఠంగా ${MAX_REMINDER_TIMES} సమయాలు జోడించవచ్చు.` })}
+              {pick(lang, { hi: `जब आप रोज़ श्लोक प्राप्त करना चाहें। अधिकतम ${MAX_REMINDER_TIMES} समय जोड़ सकते हैं।`, en: `When the daily verse arrives. Add up to ${MAX_REMINDER_TIMES}.`, gu: `તમે રોજ શ્લોક મેળવવા માગો ત્યારે. વધુમાં વધુ ${MAX_REMINDER_TIMES} સમય ઉમેરી શકો.`, kn: `ನೀವು ಪ್ರತಿದಿನ ಶ್ಲೋಕ ಪಡೆಯಲು ಬಯಸಿದಾಗ. ಗರಿಷ್ಠ ${MAX_REMINDER_TIMES} ಸಮಯ ಸೇರಿಸಬಹುದು.`, mr: `तुम्हाला रोज श्लोक हवा असेल तेव्हा. जास्तीत जास्त ${MAX_REMINDER_TIMES} वेळा जोडू शकता.`, te: `మీకు రోజూ శ్లోకం కావలసిన సమయం. గరిష్ఠంగా ${MAX_REMINDER_TIMES} సమయాలు జోడించవచ్చు.` })}
             </Text>
 
             {/* The times only matter while the daily verse is on: when it is off
                 the rows are shown but cannot be changed (design.md §38). */}
             {!prefs.dailyVerseEnabled && (
               <Text testID="reminder-times-off-note" style={[styles.cardSub, { color: colors.saffronDeep, fontFamily: typography.meaning.fontFamily }]}>
-                {pick(lang, { hi: 'समय बदलने के लिए दैनिक श्लोक चालू करें।', en: 'Turn on Daily verse to change these times.', gu: 'સમય બદલવા માટે દૈનિક શ્લોક ચાલુ કરો.', kn: 'ಸಮಯ ಬದಲಾಯಿಸಲು ದೈನಿಕ ಶ್ಲೋಕ ಆನ್ ಮಾಡಿ.', mr: 'वेळ बदलण्यासाठी दैनिक श्लोक चालू करा.', te: 'సమయాలు మార్చడానికి దైనిక శ్లోకం ఆన్ చేయండి.' })}
+                {pick(lang, { hi: 'समय बदलने के लिए दैनिक श्लोक चालू करें।', en: 'Turn on Daily verse to change these times.', gu: 'સમય બદલવા માટે દૈનિક શ્લોક ચાલુ કરો.', kn: 'ಸಮಯ ಬದಲಾಯಿಸಲು ದೈನಿಕ ಶ್ಲೋಕ ಆನ್ ಮಾಡಿ.', mr: 'वेळ बदलण्यासाठी दैनिक श्लोक चालू करा.', te: 'సమయాలు మార్చడానికి దైనిక శ్లోకం ఆన్ చేయండి.' })}
               </Text>
             )}
             <View

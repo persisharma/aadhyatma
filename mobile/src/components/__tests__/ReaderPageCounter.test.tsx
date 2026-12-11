@@ -157,7 +157,7 @@ describe('PageJumpSheet on a long text', () => {
   const sections = {
     starts: [0, 100, 143, -1, 212], // sarga 4 has no verse
     label: { hi: 'सर्ग', en: 'Sarga', gu: 'સર્ગ', kn: 'ಸರ್ಗ', mr: 'सर्ग', te: 'సర్గ' },
-    itemLabel: { hi: 'श्लोक', en: 'Shloka', gu: 'શ્લોક', kn: 'ಶ್ಲೋಕ', mr: 'श्लोक', te: 'శ్లోకం' },
+    itemLabel: { hi: 'श्लोक', en: 'Shloka', gu: 'શ્લોક', kn: 'ಶ್ಲೋಕ', mr: 'श्लोक', te: 'శ్లోకం' },
   };
 
   test('any sarga is three taps away: counter, sarga, open', async () => {

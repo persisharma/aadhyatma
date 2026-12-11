@@ -47,6 +47,13 @@ const MONTHS_HI = [
   'जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून',
   'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर',
 ];
+// Authored short names for the month chips. Each stops on a whole akshara: a
+// fixed-length slice of the full name cut conjuncts in half (अक्टूबर → "अक्")
+// and dropped the anusvara from its syllable (सितंबर → "सित").
+const MONTHS_SHORT_HI = [
+  'जन', 'फ़र', 'मार्च', 'अप्रैल', 'मई', 'जून',
+  'जुला', 'अग', 'सितं', 'अक्टू', 'नवं', 'दिसं',
+];
 const WEEKDAYS_EN = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
 const WEEKDAYS_HI = ['र', 'सो', 'मं', 'बु', 'गु', 'शु', 'श'];
 
@@ -59,6 +66,20 @@ function monthLabel(monthIndex: number, lang: Lang): string {
   if (lang === 'en') return MONTHS_EN[monthIndex];
   if (isDevanagariLang(lang)) return MONTHS_HI[monthIndex];
   return transliterateDevanagari(MONTHS_HI[monthIndex], lang);
+}
+
+/** The label on a month chip in the month-and-year view. */
+export function monthChipLabel(monthIndex: number, lang: Lang): string {
+  if (lang === 'en') return MONTHS_EN[monthIndex].slice(0, 3);
+  if (isDevanagariLang(lang)) return MONTHS_SHORT_HI[monthIndex];
+  return transliterateDevanagari(MONTHS_SHORT_HI[monthIndex], lang);
+}
+
+/** The first year of each decade in range, newest first — the year list's jump chips. */
+export function decadeStarts(minYear: number, maxYear: number): number[] {
+  const decades: number[] = [];
+  for (let decade = Math.floor(maxYear / 10) * 10; decade + 9 >= minYear; decade -= 10) decades.push(decade);
+  return decades;
 }
 
 function parseKey(key: string): { year: number; month: number; day: number } | null {
@@ -88,7 +109,16 @@ export default function CalendarDatePicker({
   const [visibleMonth, setVisibleMonth] = useState(0);
   const [selectedKey, setSelectedKey] = useState('');
   const [yearListOpen, setYearListOpen] = useState(false);
+  const decades = useMemo(() => decadeStarts(minYear, maxYear), [minYear, maxYear]);
+  // Measured, not assumed: a row grows with enlarged system text.
+  const yearRowHeight = useRef(48);
   const yearListRef = useRef<ScrollView>(null);
+  // The list opens on the year in view. One jump per opening: a later layout
+  // pass (rotation, font change) must not pull the list back while it is used.
+  const yearListPlaced = useRef(false);
+  useEffect(() => {
+    if (!yearListOpen) yearListPlaced.current = false;
+  }, [yearListOpen]);
 
   // Reset to the value's month each time the sheet opens (empty → land on max).
   useEffect(() => {
@@ -221,19 +251,53 @@ export default function CalendarDatePicker({
                             fontSize: 12,
                           }}
                         >
-                          {monthLabel(index, lang).slice(0, 3)}
+                          {monthChipLabel(index, lang)}
                         </Text>
                       </Pressable>
                     );
                   })}
                 </View>
+                {/* A birth year decades back is one tap away instead of a long scroll. */}
                 <ScrollView
-                  ref={yearListRef}
-                  style={styles.yearList}
+                  horizontal
+                  showsHorizontalScrollIndicator={false}
                   keyboardShouldPersistTaps="handled"
-                  // The month jump opens mid-range: bring the shown year into view (48pt rows).
-                  onLayout={monthMode ? () => yearListRef.current?.scrollTo({ y: Math.max(0, (maxYear - visibleYear) * 48 - 86), animated: false }) : undefined}
+                  style={styles.decadeStrip}
+                  contentContainerStyle={styles.decadeStripContent}
                 >
+                  {decades.map((decade) => {
+                    const from = Math.max(decade, minYear);
+                    const to = Math.min(decade + 9, maxYear);
+                    const selected = visibleYear >= from && visibleYear <= to;
+                    return (
+                      <Pressable
+                        key={decade}
+                        testID={`calendar-decade-${decade}`}
+                        onPress={() => yearListRef.current?.scrollTo({ y: (maxYear - to) * yearRowHeight.current, animated: false })}
+                        accessibilityRole="button"
+                        accessibilityLabel={`Years ${from} to ${to}`}
+                        accessibilityState={{ selected }}
+                        style={({ pressed }) => [
+                          styles.decadeChip,
+                          { borderColor: selected ? colors.saffron : colors.divider, borderRadius: radii.pill },
+                          selected && { backgroundColor: colors.saffronTint },
+                          pressed && { opacity: 0.7 },
+                        ]}
+                      >
+                        <Text
+                          style={{
+                            color: selected ? colors.saffronDeep : colors.inkMuted,
+                            fontFamily: fontFamilies.interSemiBold,
+                            fontSize: 12,
+                          }}
+                        >
+                          {`${from}–${String(to).slice(2)}`}
+                        </Text>
+                      </Pressable>
+                    );
+                  })}
+                </ScrollView>
+                <ScrollView ref={yearListRef} testID="calendar-year-list" style={styles.yearList} keyboardShouldPersistTaps="handled">
                 {Array.from({ length: maxYear - minYear + 1 }, (_, i) => maxYear - i).map((year) => {
                   const selected = year === visibleYear;
                   return (
@@ -245,6 +309,14 @@ export default function CalendarDatePicker({
                         // Month mode keeps the list open: the month chip is the choice.
                         if (!monthMode) setYearListOpen(false);
                       }}
+                      onLayout={selected ? (event) => {
+                        const { y, height } = event.nativeEvent.layout;
+                        if (height > 0) yearRowHeight.current = height;
+                        if (yearListPlaced.current) return;
+                        yearListPlaced.current = true;
+                        // Open on the year in view, with one row of context above it.
+                        yearListRef.current?.scrollTo({ y: Math.max(0, y - height), animated: false });
+                      } : undefined}
                       accessibilityRole="button"
                       accessibilityLabel={`Year ${year}`}
                       accessibilityState={{ selected }}
@@ -396,6 +468,9 @@ const styles = StyleSheet.create({
   // The month jump's chips are the primary action there: a full 44pt target.
   monthChipLarge: { minHeight: 44, minWidth: 64 },
   yearList: { maxHeight: 220 },
+  decadeStrip: { flexGrow: 0, marginBottom: 8 },
+  decadeStripContent: { gap: 6, paddingRight: 6 },
+  decadeChip: { minHeight: 44, minWidth: 68, paddingHorizontal: 10, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   yearRow: { minHeight: 48, alignItems: 'center', justifyContent: 'center', borderBottomWidth: StyleSheet.hairlineWidth },
   footer: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', gap: 8, marginTop: 12 },
   cancel: { minHeight: 44, paddingHorizontal: 16, alignItems: 'center', justifyContent: 'center' },
