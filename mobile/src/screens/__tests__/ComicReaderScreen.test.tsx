@@ -2,6 +2,7 @@ import React from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
 let mockLang = 'hi';
 let mockLarge = false;
+let mockAutoAdvance: (index: number) => void;
 const mockScroll = jest.fn();
 const mockShare = jest.fn();
 jest.mock('react-native', () => {
@@ -29,7 +30,10 @@ jest.mock('@/components/ReaderPageCounter', () => ({ __esModule: true, default: 
 // wholesale, so stub it like the other reader controls.
 jest.mock('@/components/AutoSlideButton', () => ({ __esModule: true, default: 'AutoSlideButton' }));
 jest.mock('@/screens/_useAutoSlide', () => ({
-  useAutoSlide: () => ({ visible: false, playing: false, toggle: jest.fn(), stop: jest.fn(), cycleSpeed: jest.fn() }),
+  useAutoSlide: ({ goToPage }: { goToPage: (index: number) => void }) => {
+    mockAutoAdvance = goToPage;
+    return { visible: false, playing: false, toggle: jest.fn(), stop: jest.fn(), cycleSpeed: jest.fn() };
+  },
 }));
 jest.mock('@/utils/shareVerse', () => ({ useShare: () => ({ share: mockShare, busy: false }) }));
 jest.mock('@/components/ReadingProgressBar', () => ({ __esModule: true, default: 'ReadingProgressBar' }));
@@ -46,13 +50,14 @@ const Shelf = require('../ComicChaptersScreen').default;
 const { getComicBook, comicPages, comicPageIndex } = require('@/data/comicBooks');
 const book = getComicBook('balakanda-v1');
 const trees: TestRenderer.ReactTestRenderer[] = [];
-function mount(params: any = { comicId: 'balakanda-v1' }, Component = Screen) {
-  const navigation = { goBack: jest.fn(), navigate: jest.fn() };
+function mount(params: any = { comicId: 'balakanda-v1' }, Component = Screen, onBack = jest.fn()) {
+  let focus = () => {};
+  const navigation = { goBack: onBack, navigate: jest.fn(), addListener: (_event: string, listener: () => void) => { focus = listener; return () => {}; } };
   const props = { navigation, route: { params } };
   let tree!: TestRenderer.ReactTestRenderer;
   act(() => { tree = TestRenderer.create(<Component {...props} />); });
   trees.push(tree);
-  return { tree, props, navigation, find: (testID: string) => tree.root.findByProps({ testID }) };
+  return { tree, props, navigation, focus: () => focus(), find: (testID: string) => tree.root.findByProps({ testID }) };
 }
 afterEach(() => { trees.splice(0).forEach(tree => act(() => tree.unmount())); mockLang = 'hi'; mockLarge = false; });
 test('29 native episode cards open the selected scene in the reader', () => {
@@ -221,4 +226,64 @@ test('a failed Bala save preserves both books and a later jump saves the new Bal
   const page = comicPages(book)[6];
   expect(JSON.parse(await storage.getItem(positionKey))).toEqual({ comicId, episodeId: page.episode.id, panelId: page.panel.id });
   expect(await storage.getItem(otherKey)).toBe(otherSaved);
+});
+
+test.each([false, true])('failed page six save then Back resumes six (storage still failing: %s)', async persistent => {
+  await storage.clear();
+  const shelf = mount({ comicId }, Shelf);
+  await act(async () => {});
+  const reader = mount({ comicId }, Screen, jest.fn(shelf.focus));
+  act(() => reader.find('comic-progress').props.onJump(3));
+  await act(async () => {});
+  const previous = await storage.getItem(positionKey);
+  storage.setItem.mockRejectedValueOnce(new Error('write failed'));
+  if (persistent) storage.setItem.mockRejectedValueOnce(new Error('retry failed'));
+  act(() => {
+    reader.find('comic-pager').props.onScrollBeginDrag();
+    reader.find('comic-pager').props.onMomentumScrollEnd({ nativeEvent: { contentOffset: { x: 5 * 390 } } });
+  });
+  await act(async () => {});
+  expect(await storage.getItem(positionKey)).toBe(previous);
+  act(() => reader.tree.root.findByType('ReaderHeader' as any).props.onBack());
+  await act(async () => {});
+  act(() => shelf.find('comic-resume').props.onPress());
+  const target = shelf.navigation.navigate.mock.lastCall[1];
+  expect(mount(target).find('comic-progress').props.current).toBe(6);
+  expect(JSON.parse(await storage.getItem(positionKey)).panelId).toBe(comicPages(book)[persistent ? 2 : 5].panel.id);
+  // Fresh module instance shares only the native storage bytes.
+  let coldRead!: typeof import('@/data/comicBooks/position').readComicPosition;
+  jest.isolateModules(() => { coldRead = require('@/data/comicBooks/position').readComicPosition; });
+  expect((await coldRead(comicId, book))?.panelId).toBe(comicPages(book)[persistent ? 2 : 5].panel.id);
+  if (persistent) {
+    await act(async () => { shelf.focus(); });
+    expect(JSON.parse(await storage.getItem(positionKey)).panelId).toBe(target.panelId);
+  }
+});
+
+test('a slow retry allows immediate Resume and independent Ayodhya saves; newest autoplay page wins', async () => {
+  await storage.clear();
+  const shelf = mount({ comicId }, Shelf);
+  const reader = mount({ comicId });
+  const advance = mockAutoAdvance;
+  await act(async () => {});
+  storage.setItem.mockRejectedValueOnce(new Error('full'));
+  act(() => reader.find('comic-progress').props.onJump(6));
+  await act(async () => {});
+  const write = storage.setItem.getMockImplementation();
+  let finish!: () => void;
+  storage.setItem.mockImplementationOnce((k: string, v: string) => new Promise<void>(resolve => {
+    finish = () => { write(k, v); resolve(); };
+  }));
+  await act(async () => { shelf.focus(); });
+  act(() => shelf.find('comic-resume').props.onPress());
+  expect(shelf.navigation.navigate.mock.lastCall[1].panelId).toBe(comicPages(book)[5].panel.id);
+  act(() => { advance(6); advance(7); });
+  const otherId = 'ayodhyakanda-v1';
+  const other = mount({ comicId: otherId });
+  act(() => other.find('comic-progress').props.onJump(4));
+  await act(async () => {});
+  expect(JSON.parse(await storage.getItem('ramayana:reading-position:' + otherId)).panelId)
+    .toBe(comicPages(getComicBook(otherId))[3].panel.id);
+  await act(async () => { finish(); });
+  expect(JSON.parse(await storage.getItem(positionKey)).panelId).toBe(comicPages(book)[7].panel.id);
 });
