@@ -96,6 +96,7 @@ import {
   vishnuSahasranamaTotal,
   bhagavatamVerseCount,
   bhagavatamReadingCount,
+  bhagavatamSkandhaCount,
 } from './verseCounts';
 import { japamMantras } from './japam';
 import { parshuramPublished } from './parshuramAvailability';
@@ -223,8 +224,8 @@ export const library: readonly LibraryEntry[] = [
     id: 'srimad-bhagavatam',
     nameHi: 'श्रीमद्भागवतम्',
     nameEn: 'Śrīmad Bhāgavatam',
-    sub: `${bhagavatamReadingCount} चयनित पाठ · ${bhagavatamVerseCount} श्लोक`,
-    subEn: `${bhagavatamReadingCount} selected readings · ${bhagavatamVerseCount} verses`,
+    sub: `${bhagavatamSkandhaCount} स्कन्ध · ${bhagavatamReadingCount} अध्याय`,
+    subEn: `${bhagavatamSkandhaCount} cantos · ${bhagavatamReadingCount} chapters`,
     thumb: 'भा',
     status: 'active',
     category: 'granth',

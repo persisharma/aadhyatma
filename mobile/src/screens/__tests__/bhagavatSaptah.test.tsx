@@ -11,13 +11,18 @@ import { buildBookmarkTarget, buildProgressTarget } from '@/navigation/entryRout
 import { bhagavatamVerseTarget, getBhagavatamVerseReference } from '@/data/bhagavatam';
 import { buildVerseScript } from '@/readAloud/verseScript';
 import { toReadableVerse } from '@/readAloud/verseAdapter';
+import GitaChapterCard from '@/components/GitaChapterCard';
+import { ShareProvider } from '@/utils/shareVerse';
 import BookmarkButton from '@/components/BookmarkButton';
 import { ListingScope } from '@/components/ListingCard';
 import ReaderPageCounter from '@/components/ReaderPageCounter';
 import SaptahStoryPage from '@/components/SaptahStoryPage';
 import { verseLinesByLang } from '@/utils/localize';
+import BhagavatamChaptersScreen from '../BhagavatamChaptersScreen';
 import BhagavatSaptahDaysScreen from '../BhagavatSaptahDaysScreen';
 import DayReader from '../BhagavatSaptahReaderScreen';
+
+jest.mock('@/components/FocusedLightStatusBar', () => () => null);
 
 jest.mock('@react-navigation/native', () => ({
   ...jest.requireActual('@react-navigation/native'), useFocusEffect: () => {},
@@ -51,8 +56,9 @@ test('all seven sittings retain their prose, inline recitations and canonical ta
     expect(getBhagavatamVerseReference(target.chapter, target.initialIndex)).toBe(q.ref);
     return [q.ref];
   });
-  expect(links.sort()).toEqual(['10.25.19', '10.9.18', '4.8.54', '8.3.32']);
-  expect(bhagavatamVerseTarget('10.9.17')).toBeUndefined();
+  expect(links).toHaveLength(quotes.length);
+  expect(bhagavatamVerseTarget('10.9.17')?.chapter).toBeGreaterThan(6);
+  expect(bhagavatamVerseTarget('10.9.999')).toBeUndefined();
   const related = stories.flatMap(story => saptahRelatedVerse[story.id] ?? []);
   expect(related).toHaveLength(6);
   for (const ref of related) {
@@ -122,5 +128,32 @@ test.each([
       );
     });
     expect(tree.root.findByType(ListingScope).props.children).toContain(introduction);
+  } finally { if (tree) act(() => tree.unmount()); }
+});
+
+test('the Bhāgavatam catalog opens the first canonical chapter under its skandha', async () => {
+  await AsyncStorage.clear();
+  const navigation = { navigate: jest.fn(), goBack: jest.fn() };
+  let tree!: TestRenderer.ReactTestRenderer;
+  try {
+    await act(async () => {
+      tree = TestRenderer.create(
+        <SafeAreaInsetsContext.Provider value={{ top: 0, bottom: 0, left: 0, right: 0 }}>
+          <GitaLanguageProvider initialLang="en"><ReadingProgressProvider><ShareProvider>
+            <BhagavatamChaptersScreen navigation={navigation as never} route={{} as never} />
+          </ShareProvider></ReadingProgressProvider></GitaLanguageProvider>
+        </SafeAreaInsetsContext.Provider>,
+      );
+    });
+    const list = tree.root.findByType(FlatList);
+    expect(list.props.data).toHaveLength(12);
+    const firstCanto = tree.root.findAll(node => node.props.testID === 'bhagavatam-canto-1'
+      && typeof node.props.onPress === 'function')[0];
+    act(() => firstCanto.props.onPress());
+    expect(list.props.data).toHaveLength(31);
+    const firstChapter = bhagavatamVerseTarget('1.1.1')!;
+    const card = tree.root.findAllByType(GitaChapterCard).find(item => item.props.chapter.chapter === firstChapter.chapter)!;
+    act(() => card.props.onPress());
+    expect(navigation.navigate).toHaveBeenCalledWith('BhagavatamReader', firstChapter);
   } finally { if (tree) act(() => tree.unmount()); }
 });

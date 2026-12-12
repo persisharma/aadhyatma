@@ -284,7 +284,7 @@ export const discoveryMeta: Readonly<Record<string, DiscoveryMeta>> = {
   'srimad-bhagavatam': {
     purposes: ['knowledge', 'devotion'],
     bestTime: 'any',
-    source: `${SOURCE_BUNDLED} Selected Bhāgavatapurāṇa verses with original explanations.`,
+    source: `${SOURCE_BUNDLED} Sanskrit Bhāgavatapurāṇa and selected verses with original explanations.`,
   },
   'katha-vachan': {
     purposes: ['knowledge', 'peace', 'devotion'],

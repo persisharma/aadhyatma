@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 
 import { deities } from '../deities';
 import { library } from '../texts';
-import { BHAGAVATAM_ID, bhagavatamChaptersManifest, getBhagavatamChapter } from '../bhagavatam';
+import { BHAGAVATAM_ID, bhagavatamSelections, bhagavatamVerseCount, getBhagavatamChapter, getBhagavatamVerseReference } from '../bhagavatam';
 import { findVerse } from '../versePool';
 import { buildEntryStartTarget, buildProgressTarget } from '../../navigation/entryRoutes';
 import { readingLinks } from '../readingLinks';
@@ -21,13 +21,13 @@ const index = getSearchIndex();
 
 {
   const entry = library.find(row => row.id === BHAGAVATAM_ID)!;
-  assert.equal(entry.verseCount, 18);
-  assert.equal(bhagavatamChaptersManifest.length, 6);
+  assert.equal(entry.verseCount, bhagavatamVerseCount);
+  assert.equal(bhagavatamSelections.length, 6);
   const rows = index.verses.filter(row => row.sourceId === BHAGAVATAM_ID);
   assert.equal(rows.length, 18);
   assert.equal(new Set(rows.map(row => row.labelEn)).size, 18);
   assert.deepEqual(buildEntryStartTarget(entry), { screen: 'BhagavatamChapters', params: {} });
-  for (const reading of bhagavatamChaptersManifest) {
+  for (const reading of bhagavatamSelections) {
     getBhagavatamChapter(reading.chapter).verses.forEach((verse, verseIndex) => {
       assert.equal(findVerse(BHAGAVATAM_ID, verseIndex, reading.chapter)?.labelEn, `Shloka ${verse.scriptureRef}`);
       assert.equal(verse.sanskrit.length, verse.transliteration.length);
@@ -41,6 +41,11 @@ const index = getSearchIndex();
   assert.ok(sudama);
   assert.deepEqual(buildProgressTarget(sudama), { screen: 'BhagavatamReader', params: { chapter: 3, initialIndex: 1 } });
   assert.equal(getBhagavatamChapter(3).verses[sudama.verseIndex].scriptureRef, '10.81.5');
+  const lastCanto = runSearch('१२.१३.२३', index).verses.find(hit => hit.entry.sourceId === BHAGAVATAM_ID)?.entry;
+  assert.ok(lastCanto);
+  assert.equal(getBhagavatamVerseReference(lastCanto.chapter, lastCanto.verseIndex), '12.13.23');
+  assert.equal(findVerse(BHAGAVATAM_ID, lastCanto.verseIndex, lastCanto.chapter)?.labelEn, 'Shloka 12.13.23');
+
 }
 
 // Poet titles and exact doha wording remain discoverable with the correct page.

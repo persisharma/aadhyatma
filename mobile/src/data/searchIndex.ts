@@ -39,7 +39,7 @@ import {
 } from './gita';
 import { getKathaChapter, kathaChapters, KATHA_VACHAN } from './katha-vachan';
 import { getGarudPuranChapter, garudPuranChaptersManifest } from './garud-puran';
-import { BHAGAVATAM_ID, bhagavatamChaptersManifest, getBhagavatamChapter } from './bhagavatam';
+import { BHAGAVATAM_ID, bhagavatamSelections, bhagavatamTitleHi, bhagavatamTitleEn, bhagavatamVerseTarget, getBhagavatamChapter } from './bhagavatam';
 import { getGitaSaarChapter, gitaSaarChaptersManifest, type GitaSaarVerse } from './gita-saar';
 import {
   getSundarkandChapter,
@@ -441,7 +441,7 @@ function* entryUnits(verses: SearchVerseEntry[], entry: LibraryEntry): Generator
     const isBhagavatam = entry.id === BHAGAVATAM_ID;
     yield* pushChapteredGita(
       verses, entry,
-      isBhagavatam ? bhagavatamChaptersManifest : gitaChaptersManifest,
+      isBhagavatam ? bhagavatamSelections : gitaChaptersManifest,
       isBhagavatam ? getBhagavatamChapter : getGitaChapter,
     );
     return;
@@ -1162,6 +1162,29 @@ export function runSearch(rawQuery: string, index = getSearchIndex()): SearchRes
   const sections = scoreList(index.sections, q);
   const deities = scoreList(index.deities, q);
   const versesAll = scoreList(index.verses, q);
+  // Exact references need only one chapter; the background index keeps the curated readings.
+  const canonicalQuery = rawQuery.trim().replace(/[०-९૦-૯౦-౯೦-೯]/g, digit => {
+    const localizedDigits = '०१२३४५६७८९૦૧૨૩૪૫૬૭૮૯౦౧౨౩౪౫౬౭౮౯೦೧೨೩೪೫೬೭೮೯';
+    return String(localizedDigits.indexOf(digit) % 10);
+  });
+  const target = bhagavatamVerseTarget(canonicalQuery);
+  if (target && target.chapter > bhagavatamSelections.length) {
+    const verse = getBhagavatamChapter(target.chapter).verses[target.initialIndex];
+    const entry = makeVerseEntry({
+      sourceId: BHAGAVATAM_ID,
+      sectionNameHi: bhagavatamTitleHi,
+      sectionNameEn: bhagavatamTitleEn,
+      chapter: target.chapter,
+      verseIndex: target.initialIndex,
+      labelHi: `श्लोक ${canonicalQuery}`,
+      labelEn: `Verse ${canonicalQuery}`,
+      linesHi: verse.sanskrit,
+      linesEn: verse.transliteration,
+      meaningHi: verse.meaningHi,
+      meaningEn: verse.meaningEn,
+    });
+    versesAll.unshift({ entry, rank: MatchRank.EXACT });
+  }
   const versesCapped = versesAll.length > VERSE_RESULT_CAP;
   const verses = versesAll.slice(0, VERSE_RESULT_CAP);
 
