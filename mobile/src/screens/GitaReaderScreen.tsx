@@ -14,7 +14,7 @@ import * as Haptics from 'expo-haptics';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useTheme } from '@/theme/ThemeContext';
 import { getGitaChapter, gitaChaptersManifest, gitaTitleEn, gitaTitleHi, type GitaVerse } from '@/data/gita';
-import { BHAGAVATAM_ID, bhagavatamChaptersManifest, bhagavatamTitleHi, bhagavatamTitleEn, getBhagavatamChapter } from '@/data/bhagavatam';
+import { BHAGAVATAM_ID, bhagavatamChaptersManifest, bhagavatamSelections, bhagavatamSkandhas, bhagavatamTitleHi, bhagavatamTitleEn, getBhagavatamChapter } from '@/data/bhagavatam';
 import { useGitaLanguage } from '@/data/gita/language';
 import { useBookmarks } from '@/contexts/BookmarksContext';
 import { useIsCitationVisit, useReadingProgress } from '@/contexts/ReadingProgressContext';
@@ -81,9 +81,15 @@ export default function GitaReaderScreen({ navigation, route }: Props) {
   const chapter = useSafeChapter(route.params.chapter, getChapter, navigation, isBhagavatam ? 'BhagavatamChapters' : 'GitaChapters');
   const verseCount = chapter?.verses.length ?? 0;
   const initialIndex = clampIndex(route.params.initialIndex, verseCount);
-  const isLastChapter =
-    chapter == null ? true : chapter.chapter >= chapters.length;
-  const isFirstChapter = chapter == null ? true : chapter.chapter <= 1;
+  const chapterId = chapter?.chapter ?? 0;
+  const firstCanonicalChapter = bhagavatamSelections.length + 1;
+  const isCanonicalBhagavatam = isBhagavatam && chapterId >= firstCanonicalChapter;
+  const isLastChapter = chapter == null || chapterId >= (isBhagavatam && !isCanonicalBhagavatam
+    ? bhagavatamSelections.length : chapters.length);
+  const isFirstChapter = chapter == null || chapterId <= (isCanonicalBhagavatam ? firstCanonicalChapter : 1);
+  const canto = isBhagavatam ? bhagavatamChaptersManifest[chapterId - 1]?.scriptureChapter.canto : undefined;
+  const jumpChapters = isCanonicalBhagavatam && canto ? bhagavatamSkandhas[canto - 1]
+    : isBhagavatam ? bhagavatamSelections : chapters;
   const data: FlatListItem[] = useMemo(() => {
     if (chapter == null) return [];
     const items: FlatListItem[] = [];
@@ -212,8 +218,8 @@ export default function GitaReaderScreen({ navigation, route }: Props) {
   const topTitle = chapter
     ? contentByLang(
         lang,
-        isBhagavatam ? chapter.titleHi : `अध्याय ${chapter.chapter} · ${chapter.titleHi}`,
-        isBhagavatam ? chapter.titleEn : `Chapter ${chapter.chapter} · ${chapter.titleEn}`
+        isCanonicalBhagavatam ? `स्कन्ध ${canto} · ${chapter.titleHi}` : isBhagavatam ? chapter.titleHi : `अध्याय ${chapter.chapter} · ${chapter.titleHi}`,
+        isCanonicalBhagavatam ? `Canto ${canto} · ${chapter.titleEn}` : isBhagavatam ? chapter.titleEn : `Chapter ${chapter.chapter} · ${chapter.titleEn}`
       )
     : '';
 
@@ -418,7 +424,7 @@ export default function GitaReaderScreen({ navigation, route }: Props) {
           </View>
         </View>
       </SafeAreaView>
-      {jumpVisible && <GitaVerseJumpSheet chapter={chapter.chapter} chapters={chapters}
+      {jumpVisible && <GitaVerseJumpSheet chapter={chapter.chapter} chapters={jumpChapters}
         verse={chapter.verses[currentIndex].number} onClose={closeJump} onOpen={jumpToVerse} />}
     </View>
   );

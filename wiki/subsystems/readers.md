@@ -411,11 +411,22 @@ resumable step after the containing chapter loads.
 
 ### Bhagavat Katha Saptah
 
-Story citations resolve against the existing Bhāgavatam reader manifest. Four
-embedded quotations can open their exact verses, and six stories offer a
-selected related verse. Unavailable reader verses retain plain citations beside
-the complete quotation. Coverage and the Katha Vachan inventory live in
-[the content parity record](../../docs/content-parity/bhagavat-saptah.md).
+Story citations resolve against the selected readings first and the full Sanskrit
+edition next. The story still holds its full quotation and reference. Coverage and
+the Katha Vachan inventory live in [the content parity record](../../docs/content-parity/bhagavat-saptah.md).
+
+### Śrīmad Bhāgavatam
+
+Pustakalay → Śrīmad Bhāgavatam opens the seven-day reader shortcut and a
+virtualized catalog of the 12 skandhas. One skandha expands at a time. The six
+legacy readings with meanings keep their existing chapter IDs and destinations.
+The 335 Sanskrit chapters load individually from the bundle and use the same
+reader, bookmark, resume, routine and read-coverage paths. Back returns to the
+expanded listing, and swiping continues to the next canonical chapter, including
+across skandhas. The counter's chapter choices are scoped to the current skandha.
+Exact verse searches resolve from the manifest on demand. Daily Bhakti and
+ordinary text search continue to use the curated readings.
+See [source and review notes](../../docs/content-parity/bhagavatam-edition.md).
 
 ## Pustakalay Granth shelf (9 December 2026)
 
