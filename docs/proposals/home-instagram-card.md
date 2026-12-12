@@ -1,0 +1,41 @@
+# A new Instagram post or reel on Home
+
+Show the latest publicly shared post or reel from [@vedansh.app](https://www.instagram.com/vedansh.app/) as a compact Home card. Show it only while the item is recent and the reader has yet to open or dismiss it.
+
+## Home placement and appearance
+
+The current [Home screen](../../mobile/src/screens/HomeScreen.tsx#L438) renders the Today strip, the setup nudge when applicable, deity-day links and recommendations. Place the card directly after the setup nudge, or directly after the Today strip when the nudge is absent. Use the Home card palette, a small square preview, and the existing localized fonts and tap affordances. The card is one row at ordinary text sizes and grows at larger settings.
+
+> **New on Instagram** · @vedansh.app  
+> Reel cover · **Watch reel ↗** · Dismiss ×
+
+Use **View post** for a photo or carousel. Open the specific HTTPS permalink using the app's existing approach to [Instagram links](../../mobile/src/data/shareLinks.ts#L17). The OS can open the Instagram app or browser. The thumbnail is optional. If the cover is missing or fails to load, show the Instagram icon within the same tile. Give the link and dismiss control separate accessible names and targets.
+
+## When the card appears
+
+| State | Expected Home behavior |
+| --- | --- |
+| A newer, publicly shared post or reel is eligible | Show one card on the next successful Home refresh after the sync publishes it. |
+| Several eligible items arrive between refreshes | Show the most recently published eligible item. |
+| The reader opens the link successfully or dismisses the card | Hide that item on the device across restarts. A failed link handoff keeps the card available. A different eligible item can appear. |
+| The newest item is over 48 hours old | Hide the card. The 48-hour window uses when it became publicly available, where verified. |
+| Trial reel, draft, Story, or item without a valid public permalink | Skip it. A trial reel becomes eligible only when shared with everyone. |
+| The current item is removed, disabled or absent from a successful snapshot | Hide it at the next refresh. A failed sync keeps the last verified state only until its freshness deadline. |
+| Offline, malformed response, or missing snapshot | Use a still-valid local snapshot if available. Otherwise the card takes up no space. |
+
+## Sync and CloudFront delivery
+
+1. Connect the verified `@vedansh.app` account once with Meta's Instagram Login and the basic media-read permission. The [account setup notes](../../marketing/instagram/account-setup.md#12-is-it-a-professional-account---yes-creator) record a Creator account. Obtain and maintain the token outside the mobile app. Verify the account ID and read a real post and reel before enabling the feature.
+2. Use a scheduled GitHub Actions job to check for new media about every 30 minutes. This is a target cadence and scheduled runs can be delayed. Choose the newest publicly shared item by publish time. Validate canonical Instagram post and reel URLs. Check how the live API treats trial reels and their publish times after being shared with everyone. Use operator confirmation for reels with unverified public status until the account check establishes a reliable rule.
+3. Publish a small versioned snapshot to CloudFront KeyValueStore for a dedicated read-only JSON route served by a CloudFront Function. A snapshot has a last-verified time and at most one item with its media ID, kind, permalink and timing. Include a vetted thumbnail URL when available and within the value limit. Keep the account token and configuration private and give the sync job access only to the feed store. Support clearing the card from the snapshot.
+4. Refresh the snapshot in the app after Home renders and when the app returns to the foreground, with a cache interval and one in-flight request. Set a two-hour limit on displaying the last verified snapshot after sync failures and enforce the 48-hour item expiry separately. Remember tapped and dismissed IDs locally for the display window to avoid reviving an item if the latest post is removed. App users open the link using their existing Instagram or browser session.
+
+CloudFront serves the public feed. The scheduled job updates it without a new app backend service, and the mobile feature can keep the card hidden while production credentials and route configuration are pending.
+
+## Before enabling the card
+
+- Verify a normal photo, carousel and reel from the connected account. Check trial-only and shared-with-everyone behavior, content removal, an absent thumbnail and sync failure. Verify the actual CloudFront route, freshness and empty-state behavior before enabling the app.
+- Cover the Home entry on iOS and Android, the Instagram app and browser handoff, cold restart, foreground refresh, dismiss, cache expiry and missing metadata. Verify supported languages, Standard and Large reading sizes, compact widths, enlarged system text, and screen-reader labels.
+- Test URL validation, age boundaries, state persistence, repeated syncs, competing requests and startup impact. Update the matching design and integration documentation with the implementation.
+
+Sources: [Meta Instagram Login](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login), [Meta media reference](https://developers.facebook.com/documentation/instagram-platform/reference/instagram-media), [Meta trial reels](https://about.fb.com/news/2024/12/trial-reels-try-content-non-followers-first-see-what-perfoms-best/), [AWS CloudFront KeyValueStore](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/kvs-with-functions.html), [GitHub Actions scheduling](https://docs.github.com/en/actions/how-tos/troubleshoot-workflows).
