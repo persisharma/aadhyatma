@@ -2,6 +2,7 @@ import React from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
 let mockLang = 'hi';
 let mockLarge = false;
+let mockAutoAdvance: (index: number) => void;
 const mockScroll = jest.fn();
 const mockShare = jest.fn();
 jest.mock('react-native', () => {
@@ -13,7 +14,7 @@ jest.mock('react-native', () => {
     useWindowDimensions: () => ({ width: 390, height: 844 }),
     FlatList: React.forwardRef(function MockList(props: any, ref: any) {
       React.useImperativeHandle(ref, () => ({ scrollToIndex: mockScroll }));
-      return React.createElement('FlatList', props, props.data.map((item: any, index: number) =>
+      return React.createElement('FlatList', props, props.ListHeaderComponent, props.data.map((item: any, index: number) =>
         React.createElement(React.Fragment, { key: props.keyExtractor(item) }, props.renderItem({ item, index }))));
     }),
   };
@@ -29,7 +30,10 @@ jest.mock('@/components/ReaderPageCounter', () => ({ __esModule: true, default: 
 // wholesale, so stub it like the other reader controls.
 jest.mock('@/components/AutoSlideButton', () => ({ __esModule: true, default: 'AutoSlideButton' }));
 jest.mock('@/screens/_useAutoSlide', () => ({
-  useAutoSlide: () => ({ visible: false, playing: false, toggle: jest.fn(), stop: jest.fn(), cycleSpeed: jest.fn() }),
+  useAutoSlide: ({ goToPage }: { goToPage: (index: number) => void }) => {
+    mockAutoAdvance = goToPage;
+    return { visible: false, playing: false, toggle: jest.fn(), stop: jest.fn(), cycleSpeed: jest.fn() };
+  },
 }));
 jest.mock('@/utils/shareVerse', () => ({ useShare: () => ({ share: mockShare, busy: false }) }));
 jest.mock('@/components/ReadingProgressBar', () => ({ __esModule: true, default: 'ReadingProgressBar' }));
@@ -46,13 +50,14 @@ const Shelf = require('../ComicChaptersScreen').default;
 const { getComicBook, comicPages, comicPageIndex } = require('@/data/comicBooks');
 const book = getComicBook('balakanda-v1');
 const trees: TestRenderer.ReactTestRenderer[] = [];
-function mount(params: any = { comicId: 'balakanda-v1' }, Component = Screen) {
-  const navigation = { goBack: jest.fn(), navigate: jest.fn() };
+function mount(params: any = { comicId: 'balakanda-v1' }, Component = Screen, onBack = jest.fn()) {
+  let focus = () => {};
+  const navigation = { goBack: onBack, navigate: jest.fn(), addListener: (_event: string, listener: () => void) => { focus = listener; return () => {}; } };
   const props = { navigation, route: { params } };
   let tree!: TestRenderer.ReactTestRenderer;
   act(() => { tree = TestRenderer.create(<Component {...props} />); });
   trees.push(tree);
-  return { tree, props, navigation, find: (testID: string) => tree.root.findByProps({ testID }) };
+  return { tree, props, navigation, focus: () => focus(), find: (testID: string) => tree.root.findByProps({ testID }) };
 }
 afterEach(() => { trees.splice(0).forEach(tree => act(() => tree.unmount())); mockLang = 'hi'; mockLarge = false; });
 test('29 native episode cards open the selected scene in the reader', () => {
@@ -130,4 +135,155 @@ test('the counter jumps straight to a chosen page', () => {
   act(() => find('comic-progress').props.onJump(40));
   expect(find('comic-progress').props.current).toBe(40);
   expect(mockScroll).toHaveBeenLastCalledWith(expect.objectContaining({ index: 39 }));
+});
+
+test.each(['balakanda-v1', 'ayodhyakanda-v1'])('a deliberate jump stores a durable panel in %s', async comicId => {
+  const storage = require('@react-native-async-storage/async-storage');
+  await storage.clear();
+  const { find } = mount({ comicId });
+  const key = 'ramayana:reading-position:' + comicId;
+  expect(await storage.getItem(key)).toBeNull();
+  act(() => find('comic-progress').props.onJump(5));
+  await act(async () => {});
+  const page = comicPages(getComicBook(comicId))[4];
+  expect(JSON.parse(await storage.getItem(key))).toEqual({ comicId, episodeId: page.episode.id, panelId: page.panel.id });
+});
+
+const storage = require('@react-native-async-storage/async-storage');
+const comicId = 'balakanda-v1';
+const positionKey = 'ramayana:reading-position:' + comicId;
+
+test('Back and cold reopen resume the last swipe, while direct links and episode starts retain their targets', async () => {
+  storage.clear();
+  const reader = mount({ comicId });
+  const pages = comicPages(book);
+  for (const index of [2, 4, 6]) {
+    act(() => {
+      reader.find('comic-pager').props.onScrollBeginDrag();
+      reader.find('comic-pager').props.onMomentumScrollEnd({ nativeEvent: { contentOffset: { x: index * 390 } } });
+    });
+  }
+  act(() => reader.tree.root.findByType('ReaderHeader' as any).props.onBack());
+  expect(reader.navigation.goBack).toHaveBeenCalled();
+  const expected = { comicId, episodeId: pages[6].episode.id, panelId: pages[6].panel.id };
+  const shelf = mount({ comicId }, Shelf);
+  await act(async () => {});
+  act(() => shelf.find('comic-resume').props.onPress());
+  expect(shelf.navigation.navigate).toHaveBeenCalledWith('ComicReader', expected);
+  expect(mount(expected).find('comic-progress').props.current).toBe(7);
+  for (const params of [{ comicId, episodeId: 'bk-01' }, { comicId, panelId: pages[8].panel.id }]) {
+    const linked = mount(params);
+    expect(linked.find('comic-progress').props.current).toBe(comicPageIndex(book, params.episodeId, params.panelId) + 1);
+    await act(async () => {});
+    expect(JSON.parse(await storage.getItem(positionKey))).toEqual(expected);
+  }
+});
+
+test.each(['missing', 'stale', 'unreadable'])('%s bookmark keeps the episode listing usable', async state => {
+  await storage.clear();
+  if (state === 'stale') await storage.setItem(positionKey, JSON.stringify({ comicId, episodeId: 'bk-01', panelId: 'retired' }));
+  if (state === 'unreadable') storage.getItem.mockRejectedValueOnce(new Error('unavailable'));
+  const shelf = mount({ comicId }, Shelf);
+  await act(async () => {});
+  expect(shelf.tree.root.findAllByProps({ testID: 'comic-resume' })).toHaveLength(0);
+  expect(shelf.find('comic-episodes').props.data).toHaveLength(29);
+});
+
+test.each(['hi', 'en', 'gu', 'kn', 'mr', 'te'])('resume action renders in %s at each reading size', async lang => {
+  mockLang = lang;
+  const page = comicPages(book)[4];
+  await storage.setItem(positionKey, JSON.stringify({ comicId, episodeId: page.episode.id, panelId: page.panel.id }));
+  for (const large of [false, true]) {
+    mockLarge = large;
+    const shelf = mount({ comicId }, Shelf);
+    await act(async () => {});
+    const label = shelf.find('comic-resume').findByType('Text' as any);
+    expect(label.props.children).toBe(({ hi: 'आगे पढ़ें', en: 'Resume reading', gu: 'આગળ વાંચો', kn: 'ಓದುವುದನ್ನು ಮುಂದುವರಿಸಿ', mr: 'पुढे वाचा', te: 'చదవడం కొనసాగించండి' } as Record<string,string>)[lang]);
+    expect(label.props.numberOfLines).toBeUndefined();
+  }
+});
+
+test('a failed Bala save preserves both books and a later jump saves the new Bala panel', async () => {
+  await storage.clear();
+  const otherId = 'ayodhyakanda-v1';
+  const otherKey = 'ramayana:reading-position:' + otherId;
+  const other = mount({ comicId: otherId });
+  const bala = mount({ comicId });
+  act(() => other.find('comic-progress').props.onJump(5));
+  act(() => bala.find('comic-progress').props.onJump(3));
+  await act(async () => {});
+  const otherSaved = await storage.getItem(otherKey);
+  const balaSaved = await storage.getItem(positionKey);
+  expect(JSON.parse(otherSaved).comicId).toBe(otherId);
+  expect(JSON.parse(balaSaved).panelId).toBe(comicPages(book)[2].panel.id);
+  storage.setItem.mockRejectedValueOnce(new Error('temporarily unavailable'));
+  act(() => bala.find('comic-progress').props.onJump(6));
+  await act(async () => {});
+  expect(await storage.getItem(positionKey)).toBe(balaSaved);
+  expect(await storage.getItem(otherKey)).toBe(otherSaved);
+  act(() => bala.find('comic-progress').props.onJump(7));
+  await act(async () => {});
+  const page = comicPages(book)[6];
+  expect(JSON.parse(await storage.getItem(positionKey))).toEqual({ comicId, episodeId: page.episode.id, panelId: page.panel.id });
+  expect(await storage.getItem(otherKey)).toBe(otherSaved);
+});
+
+test.each([false, true])('failed page six save then Back resumes six (storage still failing: %s)', async persistent => {
+  await storage.clear();
+  const shelf = mount({ comicId }, Shelf);
+  await act(async () => {});
+  const reader = mount({ comicId }, Screen, jest.fn(shelf.focus));
+  act(() => reader.find('comic-progress').props.onJump(3));
+  await act(async () => {});
+  const previous = await storage.getItem(positionKey);
+  storage.setItem.mockRejectedValueOnce(new Error('write failed'));
+  if (persistent) storage.setItem.mockRejectedValueOnce(new Error('retry failed'));
+  act(() => {
+    reader.find('comic-pager').props.onScrollBeginDrag();
+    reader.find('comic-pager').props.onMomentumScrollEnd({ nativeEvent: { contentOffset: { x: 5 * 390 } } });
+  });
+  await act(async () => {});
+  expect(await storage.getItem(positionKey)).toBe(previous);
+  act(() => reader.tree.root.findByType('ReaderHeader' as any).props.onBack());
+  await act(async () => {});
+  act(() => shelf.find('comic-resume').props.onPress());
+  const target = shelf.navigation.navigate.mock.lastCall[1];
+  expect(mount(target).find('comic-progress').props.current).toBe(6);
+  expect(JSON.parse(await storage.getItem(positionKey)).panelId).toBe(comicPages(book)[persistent ? 2 : 5].panel.id);
+  // Fresh module instance shares only the native storage bytes.
+  let coldRead!: typeof import('@/data/comicBooks/position').readComicPosition;
+  jest.isolateModules(() => { coldRead = require('@/data/comicBooks/position').readComicPosition; });
+  expect((await coldRead(comicId, book))?.panelId).toBe(comicPages(book)[persistent ? 2 : 5].panel.id);
+  if (persistent) {
+    await act(async () => { shelf.focus(); });
+    expect(JSON.parse(await storage.getItem(positionKey)).panelId).toBe(target.panelId);
+  }
+});
+
+test('a slow retry allows immediate Resume and independent Ayodhya saves; newest autoplay page wins', async () => {
+  await storage.clear();
+  const shelf = mount({ comicId }, Shelf);
+  const reader = mount({ comicId });
+  const advance = mockAutoAdvance;
+  await act(async () => {});
+  storage.setItem.mockRejectedValueOnce(new Error('full'));
+  act(() => reader.find('comic-progress').props.onJump(6));
+  await act(async () => {});
+  const write = storage.setItem.getMockImplementation();
+  let finish!: () => void;
+  storage.setItem.mockImplementationOnce((k: string, v: string) => new Promise<void>(resolve => {
+    finish = () => { write(k, v); resolve(); };
+  }));
+  await act(async () => { shelf.focus(); });
+  act(() => shelf.find('comic-resume').props.onPress());
+  expect(shelf.navigation.navigate.mock.lastCall[1].panelId).toBe(comicPages(book)[5].panel.id);
+  act(() => { advance(6); advance(7); });
+  const otherId = 'ayodhyakanda-v1';
+  const other = mount({ comicId: otherId });
+  act(() => other.find('comic-progress').props.onJump(4));
+  await act(async () => {});
+  expect(JSON.parse(await storage.getItem('ramayana:reading-position:' + otherId)).panelId)
+    .toBe(comicPages(getComicBook(otherId))[3].panel.id);
+  await act(async () => { finish(); });
+  expect(JSON.parse(await storage.getItem(positionKey)).panelId).toBe(comicPages(book)[7].panel.id);
 });

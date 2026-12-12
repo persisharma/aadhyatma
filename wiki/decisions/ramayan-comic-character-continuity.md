@@ -131,3 +131,11 @@ The local `docs/content-parity/ramayan-comic/aranyakanda-plan-v1/` plan maps all
 The outline ends at Pampa before the Kishkindha/Hanuman meeting. The planning-only package is submitted separately from the merged Ayodhyakanda PR540; no art, app code or CDN object is included. Whole-source contents and critical passages were checked, but full two-publication collation and four full narrative readings remain pending. Local2439-record versus Hindi-index2440 count is recorded for edition reconciliation. See the plan README, source manifest and pacing review for the full evidence boundary.
 
 Planning audit clarification: `aranyakanda-plan-v1/RULES-AUDIT.md` marks the full agreed gate set PARTIAL. A second outline pass added `ar-p065-s1b` (Ravana sets Sita aside before Jatayu falls), fixing the missing spatial bridge before Sita approaches him. Full source reading/collation and four complete scripts remain open; the plan is not cleared for illustration.
+
+## Returning to a comic
+
+The episode list offers one localized Resume reading action when the open kanda has a valid local bookmark. One tap must reopen the same stable book, episode and panel. Episode cards open at the selected episode’s beginning. An explicit panel link opens its own anchor. Opening either route preserves the bookmark until the reader changes page. A swipe, picker jump or autoplay advance saves the first panel on the reached page. Retired panels and unavailable storage leave the episode list usable. Each kanda owns its saved position independently of the scripture readers.
+
+[Episode list before and after, with the resumed panel (design mockup)](../../docs/content-parity/ramayan-comic/resume-comparison.webp)
+
+If a page turn cannot be written, Resume can still open that panel during the current app session. Focusing the episode list retries the newest pending position for that kanda in the background. Restarting the app restores only the last successful write. A failed write leaves the previous durable bookmark intact.
