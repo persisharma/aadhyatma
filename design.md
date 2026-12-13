@@ -936,7 +936,26 @@ When building new components, pull tokens from the theme — never hard-code a h
 
 ## 15. Screen: Chapters Index (Gita-style modules)
 
-**Purpose.** Let the reader pick a chapter and set their reading language before entering the Reader. Used by modules whose natural unit is a chapter (Gita's 18 adhyāyas; Vālmīki Rāmāyaṇa's 7 kāṇḍas, §53; future Ramcharitmanas kāṇḍas).
+**Illustrated Granth index.** Bhagavad Gita, Sundarkand, Śrīmad Bhāgavatam and
+Valmiki Ramayan use `GranthChapterListing` and §82 `ListingCard`. The index opens on
+readable units. Use the index header with Back and listing share, language toggle,
+plain parchment, 22 pt reading gutters, 12 pt gaps and full-height 92 pt paintings.
+Show the sequence, an active-language wrapping title, the verse count and a bar
+for actual read coverage. A check marks a completed unit. Scroll the §84 progress
+summary with the list and leave Undo reachable after a long press.
+
+- Gita and Sundarkand show all 18 and 16 chapters respectively, without a selector.
+- Bhāgavatam opens on the first skandha and retains its selected-readings shortcut.
+- Valmiki opens on Bala Kanda’s Sargas. See §53 for range and resume semantics.
+- In the two hierarchical books a control above the list switches to illustrated
+  group choices. Choosing one opens its first row at the top. Back from the reader
+  returns to the active list. Share uses the complete top-level contents.
+- The reading pin and actual read coverage remain independent. A tap resumes only
+  within the requested unit. Keep a pre-hydration opening from overwriting a pin
+  recovered before an asynchronous reader mounts.
+
+**Other chapter indexes.** The regular chapter card below remains for modules
+outside these four illustrated indexes.
 
 **Layer stack:** same as Reader (Section 9, parchment + background sketch + gradient overlay + content column).
 
@@ -957,7 +976,7 @@ When building new components, pull tokens from the theme — never hard-code a h
 - Thumb: 52×52 gradient `CardThumb` holding the chapter number (Noto Serif Devanagari 22 `parchment-soft`) — a numeral is data, like a date tile, so it is exempt from the painted-thumb rule.
 - Text: chapter title in the reading language, the other language's title beneath, then meta `अध्याय N · 47 श्लोक` / `Chapter N · 47 verses`. The unit label moved from its own eyebrow into the meta line (Oct 2026) because the thumb already shows the number.
 - Right: saffron `›` chevron.
-- **Read coverage (§84)** — only inside a `GranthProgressScope` (all 13 `GitaChapterCard` chapters screens wrap their list in one): once any verse of the chapter is read, the meta becomes `अध्याय N · 23 / 43 श्लोक · अंतिम 5` (read / total in the screen's own unit, then the chapter's saved verse) over a 4 pt `ReadProgressBar` (6 pt below the meta); a **fully read** chapter swaps the numbered thumb for `CardThumb done` — a solid `saffronDeep` square with a Phosphor check (22, bold, `parchment-soft`) — and drops the bar. Long-press (or the "Reset progress" a11y action) asks to reset just that chapter. The a11y label is unchanged; coverage rides on `accessibilityValue` (`23 of 43 read` / `Complete`). Outside a scope the card shows no progress.
+- **Read coverage (§84)** — only inside a `GranthProgressScope` (the chapter screens wrap their list in one): once any verse of the chapter is read, the meta becomes `अध्याय N · 23 / 43 श्लोक · अंतिम 5` (read / total in the screen's own unit, then the chapter's saved verse) over a 4 pt `ReadProgressBar` (6 pt below the meta); a **fully read** chapter swaps the numbered thumb for `CardThumb done` — a solid `saffronDeep` square with a Phosphor check (22, bold, `parchment-soft`) — and drops the bar. Long-press (or the "Reset progress" a11y action) asks to reset just that chapter. The a11y label is unchanged; coverage rides on `accessibilityValue` (`23 of 43 read` / `Complete`). Outside a scope the card shows no progress.
 - Tap → Reader **resumes at the chapter's last-read verse** (`getChapterProgress` from the reading-progress context, `GitaChaptersIndexScreen.tsx`); a chapter with no prior progress opens at verse 1. Read coverage never changes where a chapter opens.
 
 **Ordering.** Chapters appear in numerical order 1–18. No sorting.
@@ -1027,6 +1046,7 @@ When building new components, pull tokens from the theme — never hard-code a h
    - The title-only **आज का राशिफल · Daily Rashifal** banner sits immediately below the wordmark and above the festival toran. It uses the shared 16dp outer gutter and the **active-card shell** of the Today strip and the आज के लिए cards beside it (11 December 2026; it launched a day earlier as a flat `parchmentSoft` fill with a `divider` border, which read as plain next to them): `cardActiveFrom → cardActiveTo` diagonal gradient over an opaque `cardActiveFrom` base, `cardActiveBorder`, `radii.lg`, `elevation.raised`, and no `overflow: hidden` (the gradient carries the radius so the iOS shadow survives, §4). The 30dp painted sun/rashi motif sits in a 34dp `saffronTint` tile (`radii.md`), the same icon tile as `FeatureCard compact`, with a 10dp gap to the title and a trailing `saffronDeep` chevron; padding is 8dp vertical, 12dp horizontal, and the height is unchanged (minimum 48dp). The localized title wraps at enlarged system sizes. A tap pushes the existing Rashifal screen on the Home stack, so Back returns directly to Home.
    - **On a catalog festival day only** (the 18 festivals of `notifications/festiveReminders.ts`): the **Festive Toran** (§55) hangs directly below the lockup — a marigold garland with the day's greeting chip. Absent every other day.
 3. **आज · Today strip** (§48) — a one-card daily-panchang glance (vara + tithi headline, one horizontal-scroll row of observance / Abhijit / Rahu Kaal chips). Tap → Panchang tab.
+   - **New on Instagram** appears directly after the Daily Bhakti setup nudge, or after Today when the nudge is absent. The rose-parchment card uses the Home card radius and shadow. A 40dp square cover sits alongside the localized title and a shared line for the media action and age. The cover carries a play mark for reels or falls back to the Instagram icon if the preview is absent. The 48dp-minimum content row opens the exact post or reel in the OS, and its separate 44dp close button dismisses that item. The footer splits the available width between independent 44dp-minimum **Follow on Instagram** and **Follow on Facebook** links. Labels can wrap inside each target, and a platform already confirmed in the social prompt (§54) is omitted. Both rows grow for system text. The CloudFront switch controls both rows together. Measure the card and each offered Follow button separately when visible, without changing their tap behavior or prompting for a follow confirmation. Disabled, empty, expired, opened and dismissed updates take up no space. See the [feed and rollout contract](docs/proposals/home-instagram-card.md).
 4. **आज के लिए · For Today recommendations** (§50) — a compact horizontal row of name-only `FeatureCard compact` strips (196×56, the same shell the DISCOVER carousel uses in its taller default form) chosen from today's vaar deity and active festival metadata. This keeps PRD-B's By-Day/By-Festival surfacing on Home without adding another calendar engine. **Nothing is pinned (11 December 2026).** गीता सार used to hold slot 0 every day as a standing door; it now has a permanent tile in the readings grid directly below, so the pin showed the same door twice on one screen and was removed. The row is exactly what `getTodayRecommendationDetails` returns (the festival's reading first on a festival day, then the vaar deity's texts), so गीता सार appears here only when the day itself names it (Gita Jayanti). The अबूझ card leads on an ordinary day and follows a festival card. **सभी › · All** (`home-today-all`) sits on the label's line at the right edge, in `saffronDeep` one point above the label size with the same script-aware type, and pushes `ReadingLibrary` (§96) on the Home stack, so Back returns to Home. It is a 44dp target that adds no height: the header row is 44dp tall and takes over the 12dp that used to sit above the label, while the card band slides up under the row's lower half by the same amount the label is inset; the row is above the band (`zIndex`) with `pointerEvents="box-none"`, so only “All” takes touches there and the band keeps its 10dp drag padding. The inset is derived from the label's own leading and the system font scale, so the label, the link and the cards keep their spacing at enlarged text. Card tap → the text itself through `useEntryDoor` (§40): a text with a saved place offers the resume sheet, otherwise it opens via `navigateToEntryStart` (§38) — single-chapter texts open their reader directly rather than a one-row chapters index.
 5. **Routine banner** (§30), **inline** (not docked) on Home — the नित्य साधना nudge / progress / complete chip, sitting directly under the Today strip / recommendations cluster (16px gap each side). It moved out of the bottom overlay (July 2026) so it no longer floats over — and clips — the DISCOVER carousel; the "today" cluster (panchang → today's recommendations → today's practice) now reads as one block above the library. Home is the banner's **only** surface — Daily Bhakti (§23) dropped its docked copy in Nov 2026.
 6. Section label "CATEGORIES" (Inter 11, uppercase, ink-muted, 0.22em tracking)
@@ -3062,10 +3082,13 @@ read-aloud and bookmarks always receive a real meaning. A Hindi/gu/kn reader the
 English meaning on those 80 verses until the Gita Press Hindi is captured; never fill them from
 memory or machine translation (§11.3/§11.13).
 
-**Structure.** Standard chaptered-Granth pipeline (§15 chapters index → §9 reader), one chapter
-per kāṇḍa. The chapters index passes `chapterLabelHi/En="काण्ड"/"Kanda"` and
-`unitLabelHi/En="श्लोक"/"shlokas"` (plus `unitLabelEnSingular="shloka"`) to `GitaChapterCard` — the
-card's defaults are the Gita's अध्याय / verses, which would mislabel a kāṇḍa:
+**Structure.** The reader, bookmarks and progress store use one chapter per
+kāṇḍa. The illustrated index (§15) uses the existing sarga start table to show a
+chapter list inside that kāṇḍa. Each row spans its own start through the verse
+before the next start, or through the final verse of the kāṇḍa. A pin outside
+that range opens the row at its start. The sarga long press clears only that
+range. Long pressing the kāṇḍa in the picker still resets the whole kāṇḍa.
+Neither operation clears a saved position or full-reading count.
 
 | # | `titleHi` | `titleEn` | Sargas | Verse records |
 |---|---|---|---:|---:|
@@ -5191,8 +5214,16 @@ The header, counter, chapter titles and buttons follow the interface language.
 
 **Structure.**
 - The `katha-vachan` Granth row (`addedInVersion` 1.5.8, so it carries the NEW badge) opens
-  `KathaVachanChapters`: a scope line built from `kathaCount` and one §82 `ListingCard` per chapter
-  (19 chapters) with its story count and a progress bar once opened.
+  `KathaVachanChapters`. The first §8 ListCard opens Bhagavat Katha Saptah (7 days,
+  36 stories). The scope line below it counts the separate Hindi manuscript.
+  Its 19 chapters use §82 ListingCard with a story count and saved progress.
+  Śrīmad Bhāgavatam shows the first skandha’s chapter cards immediately.
+  Above the list, the skandha control opens 12 illustrated choices and the
+  adjacent control switches to the six selected readings with meanings.
+  Selecting a skandha starts its virtualized list at the first chapter.
+  Returning from selected readings restores the chosen skandha. Use §82
+  full-height thumbnails, wrapping topic titles and counts on all three lists.
+  Both reading modes continue to use the shared verse reader. Story citations open a reading within the same stack.
 - `KathaVachanReader` reuses the shared reader shell: `ReaderHeader`, `ReaderPageCounter`,
   `ReadingProgressBar`, bookmark/share, auto-slide and the §56 read-aloud control
   (`contentLanguage: 'hi'`). Each story is one `KathaVachanPage` (title, reference, full body) that

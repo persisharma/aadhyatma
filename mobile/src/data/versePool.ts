@@ -1,6 +1,6 @@
 import { library } from './texts';
 import { getGitaChapter, gitaChaptersManifest } from './gita';
-import { BHAGAVATAM_ID, bhagavatamChaptersManifest, getBhagavatamChapter } from './bhagavatam';
+import { BHAGAVATAM_ID, bhagavatamSelections, getBhagavatamChapter, getBhagavatamVerseReference } from './bhagavatam';
 import { getSundarkandChapter, sundarkandChaptersManifest } from './sundarkand';
 import { getShivaStrotamChapter, shivaStrotamChaptersManifest } from './shiva-strotam';
 import { getDurgaStotramChapter, durgaStotramChaptersManifest } from './durga-stotram';
@@ -373,7 +373,7 @@ function buildPoolSegments(): PoolSegment[] {
   );
 
   if (isActive(BHAGAVATAM_ID)) {
-    for (const reading of bhagavatamChaptersManifest) {
+    for (const reading of bhagavatamSelections) {
       const getAt = (index: number) => commentaryVerse(reading.chapter, index, BHAGAVATAM_ID);
       segments.push({
         sourceId: BHAGAVATAM_ID,
@@ -472,6 +472,11 @@ export function findVerse(
   verseIndex: number,
   chapter?: number
 ): UniformVerse | null {
+  // Direct lookups include the whole edition. Daily Bhakti uses the curated readings.
+  if (sourceId === BHAGAVATAM_ID && chapter && chapter > bhagavatamSelections.length) {
+    return isActive(sourceId) && getBhagavatamVerseReference(chapter, verseIndex)
+      ? commentaryVerse(chapter, verseIndex, sourceId) : null;
+  }
   for (const segment of segments()) {
     if (segment.sourceId !== sourceId) continue;
     const verse = segment.find(verseIndex, chapter);

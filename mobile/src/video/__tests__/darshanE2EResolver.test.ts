@@ -1,5 +1,5 @@
 // Pin the deterministic native fixture to explicit development resolution only.
-jest.mock('expo/metro-config', () => ({ getDefaultConfig: () => ({ resolver: { assetExts: [] } }) }));
+jest.mock('expo/metro-config', () => ({ getDefaultConfig: () => ({ transformer: {}, transformerPath: 'expo-worker', resolver: { assetExts: [] } }) }));
 const config = require('../../../metro.config');
 const resolve = config.resolver.resolveRequest;
 const original = process.env.VEDANSH_DARSHAN_E2E;

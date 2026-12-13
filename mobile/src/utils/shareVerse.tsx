@@ -54,6 +54,8 @@ export type ShareableVerse = {
   sourceId: string;
   /** Zero-based position in the source chapter; preserves per-verse devotional artwork. */
   verseIndex?: number;
+  /** Chapter in the reader and daily pool. A stanza can be a different subsection. */
+  chapter?: number;
   /**
    * Reader-background subsection key (optional) — the kāṇḍa/stanza number
    * `getReaderBackground` uses for sources whose plate varies per subsection

@@ -27,6 +27,14 @@ test('allows canonical identity, author credit, actual reader links and factual 
     <Image source={painting} />;`)).toEqual([]);
 });
 
+test('the Instagram card owns its external handoff and still rejects research links', () => {
+  const owner = 'mobile/src/components/home/HomeInstagramUpdate.tsx';
+  expect(inspectPublicSource('Linking.openURL(item.permalink)', owner)).toEqual([]);
+  expect(inspectPublicSource('Linking.openURL(item.sourceUrl)', owner)).toEqual([
+    `${owner}:1: review-only field sourceUrl`,
+  ]);
+});
+
 test('all public screen, component, Ask intent and share modules keep research metadata internal', () => {
   const root = path.resolve(__dirname, '../../../..');
   const files: string[] = publicModules(root);

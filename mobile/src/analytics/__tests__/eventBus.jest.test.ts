@@ -62,6 +62,15 @@ describe('analytics eventBus', () => {
     delete process.env.EXPO_PUBLIC_DEVICE_REGISTRATION_API_KEY;
   });
 
+  it('delivers a banner action without media or social identifiers', async () => {
+    await emitEvent('home_social', { screen: 'Home', tab: 'home', params: { action: 'instagram_tap', mediaId: '123' } }, NOW);
+    const events = await readQueue();
+    expect(events[0].params).toEqual({ action: 'instagram_tap' });
+    await flushEvents();
+    const body = JSON.parse((global.fetch as jest.Mock).mock.calls[0][1].body);
+    expect(body.events[0]).toMatchObject({ name: 'home_social', screen: 'Home', params: { action: 'instagram_tap' } });
+  });
+
   it('queues a valid event and ignores an unknown one', async () => {
     await emitEvent('screen_view', { screen: 'Home', tab: 'home' }, NOW);
     await emitEvent('not_a_real_event', {}, NOW);

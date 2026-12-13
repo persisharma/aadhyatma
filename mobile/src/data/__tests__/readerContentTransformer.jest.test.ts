@@ -1,0 +1,74 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+const root = path.resolve(__dirname, '../../..');
+const { readerContent } = require('../../../readerContentTransformer');
+const bundleInput = (file: string) =>
+  readerContent(file, fs.readFileSync(path.join(root, file))).toString('utf8');
+
+test('Metro removes the review data and preserves every passage, story and licence credit', () => {
+  let chapters = 0, credits = 0, kathas = 0, days = 0;
+  for (const book of ['bhagavatam', 'bhagavat-saptah', 'katha-vachan']) {
+    const dir = 'src/data/' + book;
+    for (const name of fs.readdirSync(path.join(root, dir), { recursive: true, encoding: 'utf8' })) {
+      if (!name.endsWith('.json')) continue;
+      const file = dir + '/' + name;
+      const raw = JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
+      const text = bundleInput(file);
+      expect(text).not.toMatch(/https?:|www\.|sourceUrl|referenceUrls|sourceSha256|baseText/i);
+      const bundled = JSON.parse(text);
+      if (raw.passages) {
+        chapters++;
+        expect(bundled.passages).toEqual(raw.passages);
+        if (raw.source.attribution) {
+          credits++;
+          expect(bundled.credit).toEqual({
+            attribution: raw.source.attribution, license: 'CC BY-SA 4.0', notes: raw.source.notes,
+          });
+        }
+      } else if (raw.stories) {
+        for (const story of raw.stories) delete story.sourceUrl;
+        kathas += raw.stories.length;
+        expect(bundled.stories).toEqual(raw.stories);
+      } else {
+        if (name.startsWith('day-')) days++;
+        expect(bundled).toEqual(raw);
+      }
+    }
+  }
+  expect({ chapters, credits, kathas, days }).toEqual({ chapters: 335, credits: 44, kathas: 93, days: 7 });
+});
+
+test('review URLs repeated by other story collections stay out, while functional hand-offs are unchanged', () => {
+  for (const file of [
+    'src/data/kidsStories/krishna-govardhan.json', 'src/data/gita-saar/stories.ts',
+    'src/data/daan/kathas.ts', 'src/data/suvichar-content/catalogue.json',
+    'src/panchang/kathaContent/entries/ganesha-parikrama-katha.ts',
+  ]) expect(bundleInput(file)).not.toMatch(/https?:\/\//i);
+  for (const file of ['src/data/shareLinks.ts', 'src/data/daan/directory.ts', 'src/data/assetManifest.ts']) {
+    expect(bundleInput(file)).toEqual(fs.readFileSync(path.join(root, file), 'utf8'));
+  }
+});
+
+test('unexpected URLs in reader text stop the build', () => {
+  const text = Buffer.from(JSON.stringify({ stories: [{ bodyHi: ['https://example.org/'] }] }));
+  expect(() => readerContent('src/data/katha-vachan/chapter-01.json', text)).toThrow('External link');
+});
+
+test('Metro compiles the projected manuscript through the original Expo worker', () => {
+  jest.isolateModules(() => {
+    jest.doMock('expo/metro-config', () => ({
+      getDefaultConfig: () => ({
+        transformer: {}, transformerPath: 'expo-worker', resolver: { assetExts: [] }, cacheVersion: 'test',
+      }),
+    }));
+    const transform = jest.fn();
+    jest.doMock('expo-worker', () => ({ transform }), { virtual: true });
+    const config = require('../../../metro.config.js');
+    expect(config.cacheVersion).toMatch(/^test-reader-[a-f0-9]{64}$/);
+    const worker = require(config.transformerPath);
+    const file = 'src/data/katha-vachan/chapter-01.json';
+    worker.transform(config.transformer, root, file, fs.readFileSync(path.join(root, file)), { dev: false });
+    expect(transform).toHaveBeenCalledWith(config.transformer, root, file, Buffer.from(bundleInput(file)), { dev: false });
+  });
+});

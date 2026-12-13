@@ -28,6 +28,7 @@ export const EVENT_PARAM_KEYS = {
   share_tap: ['surface'],
   search_run: [],
   cta_tap: ['id'],
+  home_social: ['action'],
   widget_promo_seen: ['surface'],
   widget_add_tap: [],
   widget_setup_opened: [],

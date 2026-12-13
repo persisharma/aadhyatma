@@ -76,7 +76,7 @@ describe('the one request Metro answers differently', () => {
     try {
       jest.isolateModules(() => {
         jest.doMock('expo/metro-config', () => ({
-          getDefaultConfig: () => ({ resolver: { assetExts: ['png'], resolveRequest: resolveBefore } }),
+          getDefaultConfig: () => ({ transformer: {}, transformerPath: 'expo-worker', resolver: { assetExts: ['png'], resolveRequest: resolveBefore } }),
         }));
         // eslint-disable-next-line @typescript-eslint/no-require-imports
         config = require('../../../metro.config.js');

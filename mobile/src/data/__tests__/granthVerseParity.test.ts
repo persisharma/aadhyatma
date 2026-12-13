@@ -19,7 +19,7 @@ import { join } from 'node:path';
 import { library } from '../texts';
 import { verseLinesByLang } from '../../utils/localize';
 import { getGitaChapter, gitaChaptersManifest } from '../gita';
-import { getBhagavatamChapter, bhagavatamChaptersManifest } from '../bhagavatam';
+import { bhagavatamAdhyayas, bhagavatamSkandhas, getBhagavatamChapter, bhagavatamChaptersManifest, getBhagavatamVerseReference } from '../bhagavatam';
 import { getSundarkandChapter, sundarkandChaptersManifest } from '../sundarkand';
 import { getRamcharitmanasChapter, ramcharitmanasChaptersManifest } from '../ramcharitmanas';
 import { getStuti, type StutiId } from '../stuti';
@@ -130,3 +130,24 @@ for (const id of granths) {
     assert.deepEqual(bad.slice(0, 10), [], `${bad.length} meanings start with "-"`);
   });
 }
+
+test('Bhagavatam has every adhyaya with ordered canonical references and bundled Sanskrit', () => {
+  assert.deepEqual(bhagavatamSkandhas.map(skandha => skandha.length), [
+    19, 10, 33, 31, 26, 19, 15, 24, 24, 90, 31, 13,
+  ]);
+  let previousId = 6;
+  for (const chapter of bhagavatamAdhyayas) {
+    const { canto, chapter: adhyaya } = chapter.scriptureChapter;
+    assert.equal(chapter.chapter, ++previousId);
+    const loaded = getBhagavatamChapter(chapter.chapter);
+    assert.equal(loaded.verses.length, chapter.verseCount);
+    for (const [index, verse] of loaded.verses.entries()) {
+      const reference = `${canto}.${adhyaya}.${index + 1}`;
+      assert.equal(verse.scriptureRef, reference);
+      assert.equal(getBhagavatamVerseReference(chapter.chapter, index), reference);
+      assert.ok(verse.sanskrit.length > 0);
+      assert.equal(verse.sanskrit.length, verse.transliteration.length);
+      assert.ok(verse.transliteration.every(line => !/[\u0900-\u097f]/.test(line)));
+    }
+  }
+});
