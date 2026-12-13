@@ -189,17 +189,21 @@ test('CloudFront serves the contract, with separate absence and error responses'
   let enabled;
   let available = true;
   let snapshotReads = 0;
+  let calendar;
   let fail = false;
   const handler = vm.runInNewContext(source + '\nhandler', {
+    Date: { now: () => now },
     cf: { kvs: () => ({
       exists: async key => {
         if (fail) throw new Error('read unavailable');
+        if (key === 'home-social-holdouts-v1') return calendar !== undefined;
         if (key === BANNER_ENABLED_KEY) return enabled !== undefined;
         assert.equal(key, INSTAGRAM_FEED_KEY);
         snapshotReads += 1;
         return available;
       },
       get: async key => {
+        if (key === 'home-social-holdouts-v1') return calendar;
         if (key === BANNER_ENABLED_KEY) return enabled;
         assert.equal(key, INSTAGRAM_FEED_KEY);
         return snapshot;
@@ -227,6 +231,18 @@ test('CloudFront serves the contract, with separate absence and error responses'
   assert.equal((await call('GET')).statusCode, 204);
   enabled = 'true';
   assert.equal((await call('GET')).statusCode, 200);
+  const epoch = now / 1000;
+  calendar = epoch + '-' + (epoch + 3600);
+  assert.equal((await call('GET')).statusCode, 204);
+  assert.equal((await call('HEAD')).statusCode, 204);
+  calendar = (epoch - 3600) + '-' + epoch;
+  assert.equal((await call('GET')).statusCode, 200);
+  enabled = 'false';
+  assert.equal((await call('GET')).statusCode, 204);
+  enabled = 'true';
+  calendar = 'invalid';
+  assert.equal((await call('GET')).statusCode, 204);
+  calendar = undefined;
   available = false;
   assert.equal((await call('GET')).statusCode, 204);
   fail = true;

@@ -9,6 +9,7 @@ import { useTilePress } from '@/contexts/TilePressContext';
 import { pendingSocialPlatforms, socialFollowLabel, socialPageUrl, socialPlatformName, type SocialPlatform } from '@/data/engagementPrompts';
 import { useGitaLanguage, type Lang } from '@/data/gita/language';
 import { INSTAGRAM_FEED_ENABLED, useInstagramFeed } from '@/social/useInstagramFeed';
+import type { HomeSocialTracker } from '@/social/homeSocialTracker';
 import type { InstagramItem } from '@/social/instagramFeedContract';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
@@ -80,27 +81,38 @@ function Cover({ item }: { item: InstagramItem }) {
   );
 }
 
-function InstagramUpdate() {
-  const { item, markSeen } = useInstagramFeed();
+type Props = { tracker?: HomeSocialTracker; day?: string };
+
+function InstagramUpdate({ tracker, day }: Props) {
+  const { item, markSeen, active } = useInstagramFeed();
   const { lang } = useGitaLanguage();
   const { state } = useRatingPrompt();
   const { colors, typography, radii, elevation, spacing } = useTheme();
   const { activateTile, beginTilePress, finishTilePress } = useTilePress();
   const opening = React.useRef(false);
+  const followPlatforms = React.useMemo(() => pendingSocialPlatforms(state.social), [state.social]);
+  const itemKey = item ? `${day}-${item.id}` : undefined;
+  React.useLayoutEffect(() => {
+    tracker?.update(itemKey, active, followPlatforms);
+  }, [tracker, itemKey, active, followPlatforms]);
+  React.useLayoutEffect(() => () => tracker?.update(undefined, false, []), [tracker]);
   if (!item) return null;
 
   const title = pick(lang, copy.title);
   const action = pick(lang, copy[item.kind]);
   const age = itemAge(lang, item.publicSince);
-  const followPlatforms = pendingSocialPlatforms(state.social);
   const openLink = (url: string, platform: SocialPlatform, onOpened?: () => void) => {
     if (opening.current) return;
     opening.current = true;
+    const target = onOpened ? 'media' : platform;
+    tracker?.tap(target);
     void (async () => {
       try {
         await Linking.openURL(url);
+        tracker?.result(target, true);
         onOpened?.();
       } catch {
+        tracker?.result(target, false);
         Alert.alert(socialPlatformName(platform), pick(lang, copy.openFailed));
       } finally {
         opening.current = false;
@@ -108,13 +120,17 @@ function InstagramUpdate() {
     })();
   };
   const open = () => openLink(item.permalink, 'instagram', () => markSeen(item));
-  const dismiss = () => markSeen(item);
+  const dismiss = () => {
+    tracker?.tap('dismiss');
+    markSeen(item);
+  };
   const bodyToken = lang === 'en' ? typography.listingBodyLatin : typography.listingBody;
   const actionFont = scriptTitleFont(lang, fontFamilies.interSemiBold);
 
   return (
     <View
       testID="home-instagram-update"
+      onLayout={tracker?.onCard}
       style={[styles.card, elevation.raised, {
         borderColor: colors.instagramCardBorder,
         backgroundColor: colors.instagramCardFrom,
@@ -177,7 +193,7 @@ function InstagramUpdate() {
         </Pressable>
       </View>
       {followPlatforms.length > 0 && (
-        <View style={[styles.followRow, {
+        <View testID="home-social-footer" onLayout={tracker?.onFooter} style={[styles.followRow, {
           marginHorizontal: spacing.sm, gap: spacing.xs, borderTopColor: colors.divider,
         }]}>
           {followPlatforms.map(platform => {
@@ -210,8 +226,8 @@ function InstagramUpdate() {
   );
 }
 
-export default function HomeInstagramUpdate() {
-  return INSTAGRAM_FEED_ENABLED ? <InstagramUpdate /> : null;
+export default function HomeInstagramUpdate(props: Props) {
+  return INSTAGRAM_FEED_ENABLED ? <InstagramUpdate {...props} /> : null;
 }
 
 const styles = StyleSheet.create({

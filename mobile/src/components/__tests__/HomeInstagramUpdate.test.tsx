@@ -1,11 +1,12 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React from 'react';
-import { AppState, Alert, Linking, StyleSheet, type AppStateStatus } from 'react-native';
+import { AppState, Alert, Linking, StyleSheet, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent, type AppStateStatus } from 'react-native';
 import TestRenderer, { act } from 'react-test-renderer';
 
 import HomeInstagramUpdate from '@/components/home/HomeInstagramUpdate';
 import { ENGAGEMENT_PROMPTS, newSocialPromptState } from '@/data/engagementPrompts';
 import type { Lang } from '@/data/gita/language';
+import { createHomeSocialTracker } from '@/social/homeSocialTracker';
 import { getVisibleInstagramItem, type InstagramSnapshot } from '@/social/instagramFeedContract';
 
 let mockLang: Lang = 'en';
@@ -57,8 +58,15 @@ const feed = (item: InstagramSnapshot['item'], verifiedAt = Date.now()) => ({
 const openUrl = jest.spyOn(Linking, 'openURL');
 const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
 
+const recorded = jest.fn();
+let tracker: ReturnType<typeof createHomeSocialTracker>;
+const layout = (y: number, height: number) => ({ nativeEvent: { layout: { y, height } } } as LayoutChangeEvent);
+function scroll(y: number) {
+  tracker.onScroll({ nativeEvent: { contentOffset: { y }, layoutMeasurement: { height: 500 } } } as NativeSyntheticEvent<NativeScrollEvent>);
+}
 async function mount() {
-  await act(async () => { tree = TestRenderer.create(<HomeInstagramUpdate />); });
+  tracker = createHomeSocialTracker(recorded);
+  await act(async () => { tree = TestRenderer.create(<HomeInstagramUpdate tracker={tracker} day="2026-12-13" />); });
 }
 
 async function unmount() {
@@ -81,6 +89,7 @@ async function tick(ms: number) {
 beforeEach(async () => {
   jest.useFakeTimers({ now: NOW });
   await AsyncStorage.clear();
+  recorded.mockClear();
   mockLang = 'en';
   mockFocused = true;
   mockSocial = newSocialPromptState();
@@ -321,4 +330,54 @@ test.each([
 test('an item hits its own 48-hour boundary even when freshly synced', () => {
   const item = { ...first, publicSince: NOW - 48 * HOUR };
   expect(getVisibleInstagramItem({ version: 1, verifiedAt: NOW, item }, new Map(), NOW)).toBeUndefined();
+});
+
+
+test('tracks real viewport exposure, deduplicates refresh and counts the footer only when visible', async () => {
+  await mount();
+  tracker.onViewport(layout(0, 500));
+  found('home-instagram-update')[0].props.onLayout(layout(600, 100));
+  found('home-social-footer')[0].props.onLayout(layout(56, 44));
+  expect(recorded).not.toHaveBeenCalled();
+  scroll(150);
+  expect(recorded.mock.calls.flat()).toEqual(['banner_view']);
+  await act(async () => notifyAppState('background'));
+  scroll(200);
+  expect(recorded).toHaveBeenCalledTimes(1);
+  await act(async () => notifyAppState('active'));
+  scroll(200);
+  await tick(5 * 60 * 1000);
+  expect(recorded.mock.calls.flat()).toEqual(['banner_view', 'instagram_view', 'facebook_view']);
+  testFetch.mockResolvedValueOnce({ status: 204 });
+  await tick(5 * 60 * 1000);
+  scroll(200);
+  expect(recorded).toHaveBeenCalledTimes(3);
+});
+
+test('counts only offered buttons and separates attempts, failed links, handoffs and media', async () => {
+  mockSocial.confirmed = { instagram: true };
+  await mount();
+  tracker.onViewport(layout(0, 500));
+  tracker.onCard(layout(10, 100));
+  tracker.onFooter(layout(56, 44));
+  openUrl.mockRejectedValueOnce(new Error('unavailable'));
+  await act(async () => control('home-follow-facebook').props.onPress());
+  await act(async () => control('home-follow-facebook').props.onPress());
+  await act(async () => control('home-instagram-open').props.onPress());
+  expect(recorded.mock.calls.flat()).toEqual([
+    'banner_view', 'facebook_view', 'facebook_tap', 'facebook_failed',
+    'facebook_tap', 'facebook_opened', 'media_tap', 'media_opened',
+  ]);
+});
+
+test('accessibility taps before layout count one view, and a new item can earn another', async () => {
+  await mount();
+  await act(async () => control('home-follow-instagram').props.onPress());
+  await act(async () => control('home-instagram-dismiss').props.onPress());
+  testFetch.mockResolvedValueOnce(feed(second));
+  await tick(5 * 60 * 1000);
+  await act(async () => control('home-instagram-dismiss').props.onPress());
+  expect(recorded.mock.calls.flat()).toEqual([
+    'banner_view', 'instagram_view', 'instagram_tap', 'instagram_opened', 'dismiss', 'banner_view', 'dismiss',
+  ]);
 });

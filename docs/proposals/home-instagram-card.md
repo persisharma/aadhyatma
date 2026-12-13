@@ -70,7 +70,13 @@ After verifying the fixture and the live JSON response, set `EXPO_PUBLIC_INSTAGR
 
 ### Meta request budget
 
-Home reads CloudFront. A routine 30-minute sync makes two Meta requests, one to confirm the account and one to read its media. Pagination and owner-confirmed lookups share a maximum of five Meta requests per run. The job reserves a 25-minute interval in KeyValueStore before calling Meta, including when manually rerun. If Meta returns rate-limit errors or usage at 80% or higher, the job pauses Meta calls for at least one hour and respects a longer Meta retry hint. The cooldown persists across runs. A failed or deferred sync leaves the last verified snapshot in place, subject to the app's two-hour freshness limit. The viewer-request function reads only the switch and the public snapshot. [Meta rate-limit headers](https://developers.facebook.com/docs/graph-api/overview/rate-limiting)
+Home reads CloudFront. A routine 30-minute sync makes two Meta requests, one to confirm the account and one to read its media. Pagination and owner-confirmed lookups share a maximum of five Meta requests per run. The job reserves a 25-minute interval in KeyValueStore before calling Meta, including when manually rerun. If Meta returns rate-limit errors or usage at 80% or higher, the job pauses Meta calls for at least one hour and respects a longer Meta retry hint. The cooldown persists across runs. A failed or deferred sync leaves the last verified snapshot in place, subject to the app's two-hour freshness limit. The viewer-request function reads the switch, the optional experiment calendar and the public snapshot. [Meta rate-limit headers](https://developers.facebook.com/docs/graph-api/overview/rate-limiting)
+
+## Measure the banner
+
+The [report and comparison guide](../../backend/docs/metrics/events.md#home-social-banner) describes anonymous button exposure, taps, successful and failed link handoffs, and dismissals. Deploy the updated event allowlist first. Keep the native layout and links unchanged. Run the report against a read-only metrics database. It never counts a tap as a follow.
+
+The optional experiment calendar suppresses delivery on randomly selected control days while the publisher keeps the snapshot current. The single backend switch remains authoritative. Generate a plan only for a future approved run and use the same reporting time zone as Insights. Without a plan and aggregate new follow counts, follower estimates stay pending.
 
 ## Before enabling the card
 

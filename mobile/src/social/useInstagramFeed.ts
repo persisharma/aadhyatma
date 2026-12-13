@@ -181,5 +181,5 @@ export function useInstagramFeed() {
 
   const displayTime = Math.max(now, Date.now());
   const allowed = snapshot && displayTime >= snapshot.checkedAt && displayTime - snapshot.checkedAt < REFRESH_MS;
-  return { item: allowed ? getVisibleInstagramItem(snapshot, seen, displayTime) : undefined, markSeen };
+  return { item: allowed ? getVisibleInstagramItem(snapshot, seen, displayTime) : undefined, markSeen, active: focused && foreground };
 }

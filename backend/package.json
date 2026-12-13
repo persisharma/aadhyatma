@@ -8,6 +8,7 @@
     "build": "next build",
     "start": "next start",
     "test": "jest",
+    "test:home-social": "node --test ops/home-social.test.mjs",
     "prisma:generate": "prisma generate",
     "prisma:validate": "prisma validate"
   },
@@ -18,6 +19,7 @@
     "react-dom": "19.2.6"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.6.3",
     "@types/jest": "^30.0.0",
     "@types/node": "^20",
     "@types/react": "^19",

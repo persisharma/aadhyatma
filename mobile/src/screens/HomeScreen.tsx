@@ -38,6 +38,7 @@ import { useNewContent } from '@/contexts/NewContentContext';
 import { useTilePressController, TilePressProvider } from '@/contexts/TilePressContext';
 import { moreTabTarget, panchangTabTarget } from '@/navigation/entryRoutes';
 import { useTourTarget, scrollNodeIntoView } from '@/components/tour/tourTargets';
+import { createHomeSocialTracker } from '@/social/homeSocialTracker';
 import { emitEvent } from '@/analytics/eventBus';
 
 // The illustrated card sits below the category grid. Load its art and copy in
@@ -98,6 +99,12 @@ export default function HomeScreen({ navigation }: Props) {
   );
 
   const todayKey = useTodayKey();
+  const socialTracker = React.useMemo(() => {
+    if (!hasInstagramFeed || (__DEV__ && process.env.EXPO_PUBLIC_E2E_INSTAGRAM_FEED === '1')) return;
+    return createHomeSocialTracker(action => {
+      void emitEvent('home_social', { screen: 'Home', tab: 'home', params: { action } });
+    });
+  }, []);
   const today = React.useMemo(() => new Date(todayKey), [todayKey]);
   // A catalog festival day hangs the toran under the wordmark (design.md §55).
   const [calendar] = usePanchangCalendarSystem();
@@ -342,6 +349,9 @@ export default function HomeScreen({ navigation }: Props) {
         <TilePressProvider value={tilePress}>
         <ScrollView
           ref={homeScrollRef}
+          onLayout={socialTracker?.onViewport}
+          onScroll={socialTracker?.onScroll}
+          scrollEventThrottle={socialTracker ? 100 : undefined}
           contentContainerStyle={[
             styles.scroll,
             {
@@ -440,7 +450,7 @@ export default function HomeScreen({ navigation }: Props) {
 
           <TodayStrip />
           <React.Suspense fallback={null}><HomeSetupNudge home previewLines={[]} /></React.Suspense>
-          {hasInstagramFeed && <React.Suspense fallback={null}><HomeInstagramUpdate /></React.Suspense>}
+          {hasInstagramFeed && <React.Suspense fallback={null}><HomeInstagramUpdate tracker={socialTracker} day={todayKey} /></React.Suspense>}
           <React.Suspense fallback={null}><DeityDayLinks /></React.Suspense>
           <React.Suspense fallback={null}><TodayRecommendationsRow horizontalGutter={gridPadding} /></React.Suspense>
           <React.Suspense fallback={<View style={{minHeight:198}} />}><FeaturedReadings navigation={navigation} width={gridWidth} largeText={largeText} launcherHeight={launcherHeight}/></React.Suspense>

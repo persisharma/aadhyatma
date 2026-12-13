@@ -15,6 +15,8 @@ on:
       - '.github/workflows/instagram-feed.yml'
       - 'mobile/src/social/instagramFeedContract.ts'
       - 'scripts/instagram/**'
+      - 'backend/ops/home-social*'
+      - 'backend/src/lib/eventTaxonomy.ts'
 
 permissions:
   contents: read
@@ -32,6 +34,8 @@ jobs:
         with:
           node-version: 22
       - run: node --test scripts/instagram/*.test.mjs
+      - run: npm ci --ignore-scripts && npm run test:home-social
+        working-directory: backend
 
   publish:
     if: >-

@@ -36,6 +36,7 @@ export const EVENT_PARAM_KEYS: Record<string, readonly string[]> = {
   share_tap: ["surface"],
   search_run: [],
   cta_tap: ["id"],
+  home_social: ["action"],
   // Widget funnel
   widget_promo_seen: ["surface"],
   widget_add_tap: [],
@@ -192,6 +193,11 @@ function parseEvent(
       }
     }
     params = entries.length > 0 ? (Object.fromEntries(entries) as Record<string, string | number | boolean>) : null;
+  }
+
+  if (e.name === "home_social" && (typeof params?.action !== "string" ||
+      !/^(?:banner_view|dismiss|(?:instagram|facebook)_view|(?:instagram|facebook|media)_(?:tap|opened|failed))$/.test(params.action))) {
+    return { ok: false, reason: "invalid_param_value" };
   }
 
   return {
