@@ -2,7 +2,11 @@ appId: com.prashantsharma.vedansh
 ---
 - runFlow: _launch.yaml
 - runFlow: _open-reading-library.yaml
-- tapOn: { id: library-granth-srimad-bhagavatam }
+- scrollUntilVisible:
+    element: { id: library-granth-katha-vachan }
+    direction: DOWN
+    centerElement: true
+- tapOn: { id: library-granth-katha-vachan }
 - tapOn: { id: lang-toggle-en }
 - assertVisible: { id: bhagavat-saptah-entry }
 - takeScreenshot: saptah-entry

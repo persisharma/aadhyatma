@@ -172,6 +172,7 @@ export default function BajrangBaanReaderScreen({ navigation, route }: Props) {
                         share(
                           {
                             sourceId: 'bajrang-baan',
+                            chapter: chapter.chapter,
                             verseIndex: index,
                             sectionNameHi: chapter.titleHi,
                             sectionNameEn: chapter.titleEn,

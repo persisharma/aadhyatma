@@ -149,6 +149,12 @@ test('every story cover fills a listing thumb without showing its reviewed blank
 // again. A new illustrated listing joins this list and renders ListingCard.
 test('every content listing screen renders the shared ListingCard and no private card', () => {
   const screens = ['BhagavatSaptahDaysScreen.tsx', 'ReadingLibraryScreen.tsx', 'ComicChaptersScreen.tsx', 'GarudPuranChaptersScreen.tsx', 'KathaVachanChaptersScreen.tsx', 'KidsStoryDeityScreen.tsx', 'SanatanParichayScreen.tsx', 'SaptashatiCoreScreen.tsx'];
+  for (const file of ['GitaChaptersIndex', 'SundarkandChapters', 'BhagavatamChapters', 'ValmikiRamayanChapters']) {
+    const source = fs.readFileSync(path.join(__dirname, '../../screens', file + 'Screen.tsx'), 'utf8');
+    expect(source).toContain('<GranthChapterListing');
+    expect(source).not.toMatch(/LinearGradient|orderTitlesByLanguage|GitaChapterCard/);
+  }
+  screens.push('../components/GranthChapterListing.tsx');
   for (const file of screens) {
     const source = fs.readFileSync(path.join(__dirname, '../../screens', file), 'utf8');
     expect(source).toContain("from '@/components/ListingCard'");

@@ -34,7 +34,10 @@ it('gives every pooled named-subject its distinct portrait', () => {
     for (const sourceId of sources) {
       const verses = pool.filter(v => v.sourceId === sourceId);
       expect(verses.length).toBeGreaterThan(0);
-      for (const verse of verses) expect(devotionalArtForVerse(verse)).toBe(art);
+      for (const verse of verses) {
+        const planet = sourceId === 'navagraha-stotram' && ({ 0: 'surya', 6: 'shani' } as Record<number, string>)[verse.verseIndex];
+        expect(devotionalArtForVerse(verse)).toBe(planet || art);
+      }
     }
   }
 });

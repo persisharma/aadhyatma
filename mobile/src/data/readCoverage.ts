@@ -277,6 +277,18 @@ function aggregateSaptashatiCoverage(state: CoverageState): SourceCoverage {
   };
 }
 
+/** Number of marked verses in [start, end), without expanding stored runs. */
+export function countReadInRange(
+  state: CoverageState, sourceId: string, chapter: number, start: number, end: number
+): number {
+  let count = 0;
+  for (const [a, b] of state.read[coverageKey(sourceId, chapter)] ?? []) {
+    if (a >= end) break;
+    if (b >= start) count += Math.min(b + 1, end) - Math.max(a, start);
+  }
+  return count;
+}
+
 export function isVerseRead(state: CoverageState, sourceId: string, chapter: number | undefined, verseIndex: number): boolean {
   return rangesHas(state.read[coverageKey(sourceId, chapter)], verseIndex);
 }
@@ -360,13 +372,28 @@ export type CoverageSnapshot = { read: CoverageState['read'] };
 export function resetChapterCoverage(
   state: CoverageState,
   sourceId: string,
-  chapter?: number
+  chapter?: number,
+  range?: VerseRange
 ): { state: CoverageState; snapshot: CoverageSnapshot } {
   const key = coverageKey(sourceId, chapter);
   if (!(key in state.read)) return { state, snapshot: { read: {} } };
   const read = { ...state.read };
-  const removed = read[key];
-  delete read[key];
+  // A Sarga shares its Kanda's key. Preserve both sides of a straddling run.
+  const removed: VerseRange[] = [];
+  const kept: VerseRange[] = [];
+  const [start, last] = range ?? [0, Infinity];
+  for (const [a, b] of read[key]) {
+    if (b < start || a > last) {
+      kept.push([a, b]);
+      continue;
+    }
+    if (a < start) kept.push([a, start - 1]);
+    removed.push([Math.max(a, start), Math.min(b, last)]);
+    if (b > last) kept.push([last + 1, b]);
+  }
+  if (!removed.length) return { state, snapshot: { read: {} } };
+  if (kept.length) read[key] = kept;
+  else delete read[key];
   return { state: { ...state, read }, snapshot: { read: { [key]: removed } } };
 }
 

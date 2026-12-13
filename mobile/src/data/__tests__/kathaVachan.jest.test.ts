@@ -14,12 +14,14 @@ test('the Granth index, all 93 saved locations and all 22 recitations match the 
   let recitations = 0;
   for (const summary of kathaChapters) {
     const group = getKathaChapter(summary.chapter);
+    const manuscript = require(`../katha-vachan/chapter-${String(summary.chapter).padStart(2, '0')}.json`);
     expect(group.stories).toHaveLength(summary.verseCount);
     expect(summary.firstStory).toBe(ids.length + 1);
     group.stories.forEach((story, verseIndex) => {
       ids.push(story.id);
       expect(story.titleHi).toBeTruthy();
-      expect(story.sourceUrl).toMatch(/^https:\/\//);
+      expect(story).not.toHaveProperty('sourceUrl');
+      expect(manuscript.stories[verseIndex].sourceUrl).toMatch(/^https:\/\//);
       expect(story.reference.length).toBeGreaterThan(8);
       expect(story.bodyHi).toHaveLength(story.verseRef ? 4 : 3);
       if (story.verseIndex !== undefined) {

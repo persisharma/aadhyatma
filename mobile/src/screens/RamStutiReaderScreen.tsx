@@ -170,6 +170,7 @@ export default function RamStutiReaderScreen({ navigation, route }: Props) {
                         share(
                           {
                             sourceId: 'ram-stuti',
+                            chapter: chapter.chapter,
                             verseIndex: index,
                             sectionNameHi: chapter.titleHi,
                             sectionNameEn: chapter.titleEn,

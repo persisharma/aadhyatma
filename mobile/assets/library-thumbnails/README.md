@@ -1,5 +1,12 @@
 # Pustakalay artwork thumbnails
 
+The four illustrated scripture indexes use `granthArt` through
+`src/data/granthListingArt.ts`. Every row has a bundled fallback from the
+library or observance registries. Selected rows also display approved scenes
+from the existing reader and devotional manifests once cached. No new master
+is shipped. Repeated subjects and generic manuscript paintings remain pending
+chapter-specific art review.
+
 The registry in `index.ts` maps stable Granth IDs, Katha Vachan chapter numbers, and Bhagavat Saptah day numbers to bundled paintings. Add or replace an image in the registry and record the source, crop and SHA-256 hashes in `provenance.json`. The artwork is decorative. Card titles carry the reading's accessible name.
 
 Square covers are 216 × 216 WebP. The Granth shelf uses wide `granth-tile-<granth id>` covers, 342 × 180 at quality 78, in the proportion of Home's featured reading tiles; export them with `python scripts/build-granth-tiles.py`, which reads the `granth-tile-*` crops from provenance and writes their hashes back. Crop a wide cover from the full width or height of a wide painting so no figure is cut. Valmiki Ramayan and Kabir have square portraits only, so theirs frame the head and shoulders until wide paintings exist. Tall reading rows use portrait crops when they keep the important figures in view. Review an image in each frame that uses it: the wide Granth tile, the 52-point book or shortcut thumb, and the 92-point-wide, full-height chapter/day column at default and enlarged system text. Use a scene or object from the actual text. The Saptah entry uses Shukadeva and Parikshit. Its Continue row uses the saved day's art.

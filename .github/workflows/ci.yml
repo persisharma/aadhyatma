@@ -98,6 +98,12 @@ jobs:
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: npx expo export --platform android --dump-assetmap --output-dir ../tmp/ci-kids-story-android
 
+      - name: Check both production bundles for Bhāgavatam and Katha Vachan research links
+        if: ${{ !cancelled() && steps.ios_export.outcome == 'success' && steps.android_export.outcome == 'success' }}
+        run: |
+          node scripts/check-reader-bundle.cjs ../tmp/ci-kids-story-ios
+          node scripts/check-reader-bundle.cjs ../tmp/ci-kids-story-android
+
       - name: Kids Stories CDN availability and no bundled artwork
         if: ${{ !cancelled() && steps.ios_export.outcome == 'success' && steps.android_export.outcome == 'success' }}
         working-directory: .
