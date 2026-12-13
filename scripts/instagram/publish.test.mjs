@@ -7,6 +7,7 @@ import {
   parseInstagramSnapshot,
 } from '../../mobile/src/social/instagramFeedContract.ts';
 import { encodeSnapshot, makeSnapshot, readAccountMedia, readConfirmedReels } from './publish.mjs';
+import { MAX_META_REQUESTS_PER_SYNC, MetaCooldown, metaCooldownUntil, syncWithMetaCooldown } from './metaRateLimit.mjs';
 
 const now = Date.parse('2026-12-13T06:00:00Z');
 const minute = 60_000;
@@ -90,7 +91,62 @@ test('account mismatch or upstream error fails sync without a replacement snapsh
   }), /does not match/);
   await assert.rejects(readAccountMedia({
     ...options, fetcher: async () => new Response(null, { status: 429 }),
-  }), /HTTP 429/);
+  }), MetaCooldown);
+});
+
+test('media paging and missing reel confirmations share a hard five-call budget', async () => {
+  let requests = 0;
+  const pending = new Map([['500', now - minute], ['501', now - minute], ['502', now - minute]]);
+  await assert.rejects(readAccountMedia({
+    fetcher: async url => {
+      requests += 1;
+      if (url.pathname.endsWith('/me')) return Response.json({ id: '999', username: 'vedansh.app' });
+      if (url.pathname.endsWith('/media')) return Response.json({ data: [] });
+      return Response.json({ error: { code: 100, error_subcode: 33 } }, { status: 400 });
+    },
+    accountId: '999', version: 'v26.0', token: 'fixture-token', now,
+    confirmations: new Map([...pending, ['503', now - minute]]),
+  }), /request budget/);
+  assert.equal(requests, MAX_META_REQUESTS_PER_SYNC);
+});
+
+test('Meta pressure and retry instructions extend a persisted cooldown across runs', async () => {
+  assert.equal(metaCooldownUntil(new Response(null, {
+    headers: { 'x-business-use-case-usage': JSON.stringify({ '999': [{ call_count: 79 }] }) },
+  }), null, now), undefined);
+
+  const overBudget = new Response(null, {
+    headers: {
+      'x-business-use-case-usage': JSON.stringify({ '999': [{
+        call_count: 88, estimated_time_to_regain_access: 90,
+      }] }),
+    },
+  });
+  assert.equal(metaCooldownUntil(overBudget, null, now), now + 90 * minute);
+  const rejected = new Response(null, { status: 429, headers: { 'retry-after': '7200' } });
+  assert.equal(metaCooldownUntil(rejected, null, now), now + 120 * minute);
+  assert.equal(metaCooldownUntil(new Response(null, { status: 400 }), { error: { code: 613 } }, now), now + 60 * minute);
+
+  let until = 0;
+  let calls = 0;
+  const store = { readNextMetaSync: () => until, writeNextMetaSync: next => { until = next; } };
+  const sync = async () => { calls += 1; throw new MetaCooldown(now + 90 * minute); };
+  assert.deepEqual(await syncWithMetaCooldown(store, sync, () => now), { nextSyncAt: now + 90 * minute });
+  assert.deepEqual(await syncWithMetaCooldown(store, sync, () => now + 30 * minute), { nextSyncAt: now + 90 * minute });
+  assert.equal(calls, 1);
+});
+
+test('reserves 25 minutes before calling Meta and does not call if the guard is unavailable', async () => {
+  let until = 0;
+  let calls = 0;
+  const store = { readNextMetaSync: () => until, writeNextMetaSync: next => { until = next; } };
+  const sync = async () => { calls += 1; return 'fresh'; };
+  assert.deepEqual(await syncWithMetaCooldown(store, sync, () => now), { snapshot: 'fresh' });
+  assert.deepEqual(await syncWithMetaCooldown(store, sync, () => now + minute), { nextSyncAt: now + 25 * minute });
+  await assert.rejects(syncWithMetaCooldown({
+    ...store, writeNextMetaSync: () => { throw new Error('guard unavailable'); },
+  }, sync, () => now + 26 * minute), /guard unavailable/);
+  assert.equal(calls, 1);
 });
 
 test('CloudFront serves the contract, with separate absence and error responses', async () => {

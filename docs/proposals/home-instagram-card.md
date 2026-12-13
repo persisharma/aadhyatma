@@ -36,7 +36,7 @@ CloudFront serves the public feed. The scheduled job updates it without a new ap
 
 1. In Meta for Developers, connect the public Creator account to Instagram Login with `instagram_business_basic`. Confirm that `/me?fields=user_id,username` returns the expected account and that its media collection returns the needed fields. Put the access token in the GitHub `instagram-feed` environment secret `INSTAGRAM_ACCESS_TOKEN`. Record its expiry and rotate the secret before expiry. The app does not receive the token.
 2. Create a dedicated CloudFront KeyValueStore and associate it with [the CloudFront Function](../../scripts/instagram/cloudfront-function.js) using JavaScript runtime 2.0. Publish the function, then associate it with a viewer-request behavior for `/mobile/social/instagram-latest.json` on the intended distribution. Configure the behavior for HTTPS GET/HEAD. The function returns the snapshot from `instagram-latest-v1`, 204 when the key is absent, and 503 on a store failure. Test the function with a staged value and verify the real distribution URL.
-3. Configure a GitHub OIDC role trusted by the `persisharma/aadhyatma` repository's `instagram-feed` environment. Restrict that environment to `main`. Give the role `cloudfront-keyvaluestore:DescribeKeyValueStore` and `cloudfront-keyvaluestore:PutKey` on the dedicated store. Set the environment variables below. The scheduled workflow targets roughly 30-minute intervals.
+3. Configure a GitHub OIDC role trusted by the `persisharma/aadhyatma` repository's `instagram-feed` environment. Restrict that environment to `main`. Give the role `cloudfront-keyvaluestore:DescribeKeyValueStore`, `cloudfront-keyvaluestore:GetKey`, and `cloudfront-keyvaluestore:PutKey` on the dedicated store. Set the environment variables below. The scheduled workflow targets roughly 30-minute intervals.
 
 | GitHub setting | Value |
 | --- | --- |
@@ -51,6 +51,10 @@ CloudFront serves the public feed. The scheduled job updates it without a new ap
 The sync uses the same 48-hour cutoff independently of CloudFront's 60-second response cache. A recent owner-confirmed reel can be looked up by ID if it was created outside the account-media window. Meta's timestamp is the media creation time. Switch to `verified-account-media` only if a normal reel appears, an unpublished trial stays out, and a promoted trial's timing is handled correctly. If the API cannot make that distinction, keep `confirmed-only` and confirm each public reel. Photos and carousels continue to sync automatically in both modes.
 
 After verifying the fixture and the live JSON response, set `EXPO_PUBLIC_INSTAGRAM_FEED_URL` to that exact HTTPS route in the intended app build or update environment. A missing URL leaves the mobile card disabled. To turn off a live feed, disable `INSTAGRAM_FEED_PUBLISH_ENABLED` and run the workflow's `clear` mode on `main`. This publishes an empty snapshot. Home checks after mounting, on foreground within its five-minute fetch interval, and every five minutes while focused.
+
+### Meta request budget
+
+Home reads CloudFront. A routine 30-minute sync makes two Meta requests, one to confirm the account and one to read its media. Pagination and owner-confirmed lookups share a maximum of five Meta requests per run. The job reserves a 25-minute interval in KeyValueStore before calling Meta, including when manually rerun. If Meta returns rate-limit errors or usage at 80% or higher, the job pauses Meta calls for at least one hour and respects a longer Meta retry hint. The cooldown persists across runs. A failed or deferred sync leaves the last verified snapshot in place, subject to the app's two-hour freshness limit. The viewer-request function reads only the public snapshot key. [Meta rate-limit headers](https://developers.facebook.com/docs/graph-api/overview/rate-limiting)
 
 ## Before enabling the card
 

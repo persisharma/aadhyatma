@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
+import { MAX_META_REQUESTS_PER_SYNC, MetaCooldown, metaCooldownUntil, syncWithMetaCooldown } from './metaRateLimit.mjs';
 import {
   INSTAGRAM_FEED_KEY,
   INSTAGRAM_FEED_MAX_BYTES,
@@ -12,9 +13,10 @@ import {
 const ACCOUNT_HANDLE = 'vedansh.app';
 const GRAPH = 'https://graph.instagram.com';
 const MEDIA_FIELDS = 'id,media_type,permalink,media_url,thumbnail_url,timestamp,username';
-const MAX_MEDIA_PAGES = 4;
+const MAX_MEDIA_PAGES = 3;
 const MAX_CONFIRMED_REELS = 20;
 const PAGE_SIZE = 50;
+const RATE_KEY = 'instagram-meta-next-sync-v1';
 
 function canonicalPermalink(raw) {
   if (typeof raw !== 'string') return undefined;
@@ -81,7 +83,9 @@ export function encodeSnapshot(snapshot) {
   return compact;
 }
 
-async function queryGraph({ fetcher, version, token }, path, params, { allowRemoved = false } = {}) {
+async function queryGraph({ fetcher, version, token, requestBudget }, path, params, { allowRemoved = false } = {}) {
+  if (requestBudget.left === 0) throw new Error('Instagram sync exceeded its request budget');
+  requestBudget.left -= 1;
   const url = new URL(`/${version}/${path}`, GRAPH);
   url.search = new URLSearchParams(params);
   let response;
@@ -94,9 +98,13 @@ async function queryGraph({ fetcher, version, token }, path, params, { allowRemo
   } catch {
     throw new Error('Instagram API request failed');
   }
+  const cooldown = metaCooldownUntil(response);
+  if (cooldown !== undefined) throw new MetaCooldown(cooldown);
   if (!response.ok) {
+    const failure = await response.json().catch(() => null);
+    const rateError = metaCooldownUntil(response, failure);
+    if (rateError !== undefined) throw new MetaCooldown(rateError);
     if (allowRemoved && response.status === 400) {
-      const failure = await response.json().catch(() => null);
       if (failure?.error?.code === 100 && failure.error.error_subcode === 33) return undefined;
     }
     throw new Error(`Instagram API returned HTTP ${response.status}`);
@@ -105,12 +113,12 @@ async function queryGraph({ fetcher, version, token }, path, params, { allowRemo
 }
 
 export async function readAccountMedia({
-  fetcher = fetch, accountId, token, version, now, confirmations,
+  fetcher = fetch, accountId, token, version, now, confirmations, reelVisibility = 'confirmed-only',
 }) {
   if (!isInstagramId(accountId) || !/^v\d{1,3}\.0$/.test(version) || !token) {
     throw new Error('Set a valid Instagram API version, account ID, and access token');
   }
-  const connection = { fetcher, version, token };
+  const connection = { fetcher, version, token, requestBudget: { left: MAX_META_REQUESTS_PER_SYNC } };
   const account = await queryGraph(connection, 'me', { fields: 'user_id,username' });
   if ((account?.username ?? '').toLowerCase() !== ACCOUNT_HANDLE ||
       ![account?.id, account?.user_id].some(id => String(id) === accountId)) {
@@ -138,15 +146,22 @@ export async function readAccountMedia({
 
   // A trial can be made public more than 48h after its original creation.
   // Fetch explicitly confirmed recent IDs outside the account's creation window.
-  for (const [id, publicSince] of confirmations) {
+  const knownTime = makeSnapshot(records.values(), { now, confirmations, reelVisibility }).item?.publicSince ?? 0;
+  const latestConfirmations = [...confirmations].sort((a, b) => b[1] - a[1] || b[0].localeCompare(a[0]));
+  for (const [id, publicSince] of latestConfirmations) {
+    if (publicSince < knownTime) break;
     if (records.has(id) || publicSince > now || now - publicSince >= INSTAGRAM_ITEM_MAX_AGE_MS) continue;
     const media = await queryGraph(connection, id, { fields: MEDIA_FIELDS }, { allowRemoved: true });
-    if (media?.id === id && media.username?.toLowerCase() === ACCOUNT_HANDLE) records.set(id, media);
+    if (media?.id === id && media.username?.toLowerCase() === ACCOUNT_HANDLE &&
+        makeSnapshot([media], { now, confirmations, reelVisibility }).item?.kind === 'reel') {
+      records.set(id, media);
+      break;
+    }
   }
   return [...records.values()];
 }
 
-function publishValue(arn, value) {
+function createCloudFrontStore(arn) {
   if (!/^arn:aws:cloudfront::\d{12}:key-value-store\/[\w-]+$/.test(arn ?? '')) {
     throw new Error('Set a valid CloudFront KeyValueStore ARN');
   }
@@ -154,23 +169,54 @@ function publishValue(arn, value) {
     'cloudfront-keyvaluestore', command, '--kvs-arn', arn, '--no-cli-pager', '--region', 'us-east-1', ...options,
   ], { encoding: 'utf8', timeout: 20000, stdio: ['ignore', 'pipe', 'pipe'] });
 
-  for (let attempt = 0; attempt < 3; attempt += 1) {
-    const description = JSON.parse(aws('describe-key-value-store', ['--output', 'json']));
-    if (typeof description.ETag !== 'string' || !description.ETag) throw new Error('CloudFront returned no ETag');
+  const get = key => {
     try {
-      aws('put-key', ['--if-match', description.ETag, '--key', INSTAGRAM_FEED_KEY, '--value', value]);
-      return;
+      return JSON.parse(aws('get-key', ['--key', key, '--output', 'json'])).Value;
     } catch (error) {
-      if (attempt === 2 || !/PreconditionFailed|ConflictException/.test(String(error.stderr))) {
-        throw new Error('CloudFront snapshot update failed');
+      if (/ResourceNotFoundException/.test(String(error.stderr))) return undefined;
+      throw new Error('CloudFront rate state could not be read');
+    }
+  };
+
+  const put = (key, value) => {
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      let description;
+      try {
+        description = JSON.parse(aws('describe-key-value-store', ['--output', 'json']));
+      } catch {
+        throw new Error('CloudFront KeyValueStore could not be described');
+      }
+      if (typeof description.ETag !== 'string' || !description.ETag) throw new Error('CloudFront returned no ETag');
+      try {
+        aws('put-key', ['--if-match', description.ETag, '--key', key, '--value', value]);
+        return;
+      } catch (error) {
+        if (attempt === 2 || !/PreconditionFailed|ConflictException/.test(String(error.stderr))) {
+          throw new Error('CloudFront KeyValueStore update failed');
+        }
       }
     }
-  }
+  };
+
+  return {
+    readNextMetaSync() {
+      const raw = get(RATE_KEY);
+      if (raw === undefined) return 0;
+      const value = Number(raw);
+      if (!Number.isSafeInteger(value) || value <= 0 || value > 8_640_000_000_000_000) {
+        throw new Error('CloudFront Meta rate state is invalid');
+      }
+      return value;
+    },
+    writeNextMetaSync: until => put(RATE_KEY, String(until)),
+    publish: snapshot => put(INSTAGRAM_FEED_KEY, encodeSnapshot(snapshot)),
+  };
 }
 
 async function main() {
   const now = Date.now();
   const mode = process.env.INSTAGRAM_SYNC_MODE || 'sync';
+  const store = createCloudFrontStore(process.env.INSTAGRAM_KVS_ARN);
   let snapshot;
   if (mode === 'clear') {
     snapshot = { version: 1, verifiedAt: now, item: null };
@@ -180,18 +226,26 @@ async function main() {
     if (!['confirmed-only', 'verified-account-media'].includes(reelVisibility)) {
       throw new Error('Invalid Instagram reel visibility mode');
     }
-    const records = await readAccountMedia({
-      accountId: process.env.INSTAGRAM_ACCOUNT_ID,
-      version: process.env.INSTAGRAM_API_VERSION,
-      token: process.env.INSTAGRAM_ACCESS_TOKEN,
-      now,
-      confirmations,
+    const result = await syncWithMetaCooldown(store, async () => {
+      const records = await readAccountMedia({
+        accountId: process.env.INSTAGRAM_ACCOUNT_ID,
+        version: process.env.INSTAGRAM_API_VERSION,
+        token: process.env.INSTAGRAM_ACCESS_TOKEN,
+        now,
+        confirmations,
+        reelVisibility,
+      });
+      return makeSnapshot(records, { now, confirmations, reelVisibility });
     });
-    snapshot = makeSnapshot(records, { now, confirmations, reelVisibility });
+    if (result.nextSyncAt !== undefined) {
+      console.log(`Meta sync deferred until ${new Date(result.nextSyncAt).toISOString()}`);
+      return;
+    }
+    snapshot = result.snapshot;
   } else {
     throw new Error('Invalid Instagram sync mode');
   }
-  publishValue(process.env.INSTAGRAM_KVS_ARN, encodeSnapshot(snapshot));
+  store.publish(snapshot);
   console.log(snapshot.item ? `Synced latest Instagram ${snapshot.item.kind}` : 'Published empty Instagram snapshot');
 }
 
