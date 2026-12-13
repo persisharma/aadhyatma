@@ -730,6 +730,15 @@ Removing browser links alone does not satisfy this rule.
   passage. Keep an unavailable passage’s meaningful scripture identity as
   plain text where needed. Never use the research edition as a fallback.
 
+**Bhāgavatam and Katha Vachan.** Keep the seven-day Saptah in Katha Vachan.
+The Śrīmad Bhāgavatam index leads with the 12 skandhas and retains the six
+selected readings with meanings. Use the existing independent saved locations.
+Keep research URLs in the editorial records only. Metro must remove them before
+compiling reader data, including duplicate citations in other collections.
+Keep the offline text credit and licence name. Run
+`node scripts/check-reader-bundle.cjs <export-directory>` from mobile on both
+production exports. This check complements the public UI and share policy tests.
+
 No content-source control may open an external site. Research URLs remain
 review-only. The existing authorised app-functional hand-offs (store rating,
 Instagram, feedback email) and Daan directory organisation channels remain under

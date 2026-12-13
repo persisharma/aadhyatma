@@ -22,8 +22,18 @@ appId: com.prashantsharma.vedansh
     text: "Start over from the beginning"
     optional: true
 - tapOn: { id: lang-toggle-en, retryTapIfNoChange: true }
-- extendedWaitUntil:
-    visible: "Canto 10 · Chapter 9\\. Yaśodā and Dāmodara\\. 3 verses\\. Tap to open\\."
+- assertVisible: { id: bhagavatam-canto-1 }
+- assertNotVisible: { id: bhagavat-saptah-entry }
+- tapOn: { id: bhagavatam-canto-1 }
+- tapOn: 'Canto 1 · Chapter 1\. Chapter 1\. 23 verses\. Tap to open\.'
+- assertVisible: '(?s)Verse 1\.1\.1\..*'
+- swipe: { direction: LEFT }
+- assertVisible: '(?s)Verse 1\.1\.2\..*'
+- tapOn: "Back to chapters"
+- tapOn: { id: bhagavatam-canto-1 }
+- scrollUntilVisible:
+    direction: DOWN
+    element: "Canto 10 · Chapter 9\\. Yaśodā and Dāmodara\\. 3 verses\\. Tap to open\\."
     timeout: 15000
 - tapOn: "Canto 10 · Chapter 9\\. Yaśodā and Dāmodara\\. 3 verses\\. Tap to open\\."
 - tapOn: { id: gita-jump-trigger }

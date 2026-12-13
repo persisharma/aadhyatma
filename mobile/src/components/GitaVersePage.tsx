@@ -94,10 +94,8 @@ export default function GitaVersePage({ verse, sourceId, width, topActions, show
   const a11yLabel = [
     `Verse ${reference}`,
     ...displayedLines,
-    meaningLabel,
-    meaning,
-    commentaryLabel,
-    ...commentary,
+    ...(meaning ? [meaningLabel, meaning] : []),
+    ...(hasCommentary ? [commentaryLabel, ...commentary] : []),
   ].join('. ');
 
   return (
@@ -159,22 +157,26 @@ export default function GitaVersePage({ verse, sourceId, width, topActions, show
           })}
         </View>
 
-        <Ornament />
+        {!!meaning && (
+          <>
+            <Ornament />
 
-        <Text
-          style={[
-            styles.sectionLabel,
-            {
-              color: colors.saffronDeep,
-              fontFamily: lang === 'en' ? typography.meaningLabel.fontFamily : scriptTitleFont(lang, typography.readerTitle.fontFamily),
-              fontSize: typography.meaningLabel.fontSize,
-              letterSpacing: lang === 'en' ? typography.meaningLabel.letterSpacing : 0,
-            },
-          ]}
-        >
-          {meaningLabel}
-        </Text>
-        <ProseParagraph style={[styles.body, bodyStyle]}>{meaning}</ProseParagraph>
+            <Text
+              style={[
+                styles.sectionLabel,
+                {
+                  color: colors.saffronDeep,
+                  fontFamily: lang === 'en' ? typography.meaningLabel.fontFamily : scriptTitleFont(lang, typography.readerTitle.fontFamily),
+                  fontSize: typography.meaningLabel.fontSize,
+                  letterSpacing: lang === 'en' ? typography.meaningLabel.letterSpacing : 0,
+                },
+              ]}
+            >
+              {meaningLabel}
+            </Text>
+            <ProseParagraph style={[styles.body, bodyStyle]}>{meaning}</ProseParagraph>
+          </>
+        )}
 
         {hasCommentary || commentaryFallbackNote ? (
           <>
