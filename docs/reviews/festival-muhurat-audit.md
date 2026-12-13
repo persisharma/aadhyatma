@@ -1,5 +1,7 @@
 # Occasion timing source audit — 6 November 2026
 
+> Update, 13 December 2026. [Ahmedabad follow-up](ahmedabad-observances.md) supersedes the original Bahula, Holika and Diwali conventions and fixture counts below.
+
 ## Scope and result
 
 Reviewed all **53 registered profiles** against Drik Panchang's own festival,

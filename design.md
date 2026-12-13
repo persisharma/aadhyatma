@@ -1602,6 +1602,10 @@ The list is **two browsable tiers**, rendered as one `FlatList` under group head
 ---
 
 
+### Occasion timings — 13 December 2026
+
+The existing ritual card and text share lead with Pradosh during Amavasya for Diwali and retain the narrower Vrishabha interval. Holika names the Bhadra exception on its time label. The Bol Choth cow-worship card gives the Chaturthi portion of Sayankala. Date rules and source checks are in [the Ahmedabad follow-up](docs/reviews/ahmedabad-observances.md).
+
 ### Occasion timings — 6 November 2026
 
 Date selection precedes clock solving. Ganga Dussehra uses its exclusive Adhik-Jyeshtha exception; Rishi Panchami uses Madhyahna coverage; Purnima fasting requires Madhyahna for its previous-day qualification; monthly Krishna Ashtami uses midnight/Rohini priorities. Midnight means the exact night midpoint, correcting annual Janmashtami 2029 as well. Coincident traditions render one date. All consumers share regenerated 2024–2031 tables and observance cache v12. Other vrats retain their conventions. Sources and limits: docs/reviews/occasion-date-corrections.md.

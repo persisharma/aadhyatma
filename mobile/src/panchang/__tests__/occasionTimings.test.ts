@@ -31,7 +31,8 @@ for (const [id, month, day, start, end, city] of [
   ['govardhan-puja', 11, 10, '06:40', '08:50', delhi],
 ] as const) test(`published: ${id} ${city.cityId} ${month}/${day}`, () => {
   const date = new Date(2026, month - 1, day), { items } = solved(date, city);
-  const w = items.find(i => i.ruleId === id)?.windows[0];
+  // Delhi/Bengaluru 2026 publish the fixed-lagna preference.
+  const w = items.find(i => i.ruleId === id)?.windows[id === 'diwali' ? 1 : 0];
   assert.ok(w, 'must match exact published day');
   for (const [instant, clock] of [[w.start, start], [w.end, end]] as const) {
     const minutes = instant.getHours() * 60 + instant.getMinutes();
@@ -46,7 +47,9 @@ for (const fixture of PUBLISHED_OCCASIONS) test(`source audit: ${fixture.id} ${f
     // Test the actual occurrence lookup, without injecting a profile on an
     // engine-chosen date. Monthly Ganesh may be hidden by its annual sibling
     // in timingsOnDay, so inspect the raw source-backed occurrence here.
-    const options = { calendarSystem, location: delhi };
+    const location = fixture.city === 'ahmedabad'
+      ? { cityId: 'ahmedabad', latitude: 23.0225, longitude: 72.5714, elevation: 53 } : delhi;
+    const options = { calendarSystem, location };
     const found = runSynchronously(findTimingOccurrences(date, options, new Set(), fixture.id));
     assert.equal(found.length, 1, `${calendarSystem}: exact source date ${fixture.source}`);
     const item = solveOccasion(found[0], [0, 1].map(i => computeDayInputs(dayAt(date, i), options)));
@@ -102,10 +105,14 @@ test('the vrat day also shows its next-day parana, with both endpoint dates', ()
   assert.ok(item);
   assert.match(occasionRange(item.windows[0], date, 'en'), /06:3[5-9], 6 Nov – 08:4[6-9], 6 Nov/);
 });
-test('Holika 2026 uses the shifted evening; exceptional 2027 never fabricates a clock', () => {
+test('Holika 2026 uses the shifted evening and Delhi 2027 uses published exceptional Pradosh', () => {
   assert.ok(solved(new Date(2026, 2, 3)).items.some(i => i.ruleId === 'holi' && i.windows.length));
   const exceptional = solved(new Date(2027, 2, 21)).items.find(i => i.ruleId === 'holi');
-  assert.ok(exceptional?.noteHi); assert.equal(exceptional.windows.length, 0);
+  assert.ok(exceptional?.noteHi);
+  assert.equal(exceptional.windows.length, 1);
+  const [w] = exceptional.windows;
+  assert.ok(Math.abs(+w.start - +new Date(2027, 2, 21, 18, 33)) <= 180000);
+  assert.ok(Math.abs(+w.end - +new Date(2027, 2, 21, 20, 55)) <= 180000);
 });
 test('Hari Vasara clips morning; no positive overlap at touching boundaries', () => {
   const d = (hour: number) => new Date(2026, 0, 1, hour);
@@ -129,7 +136,7 @@ test('Diwali leads its share strip over the previous night Shivratri carryover',
 });
 test('registry is unique, catalog-backed and source-bearing; Vaishnava parana stays absent', () => {
   assert.equal(new Set(OCCASION_PROFILES.map(p => p.id)).size, OCCASION_PROFILES.length);
-  assert.ok(OCCASION_PROFILES.every(p => p.source.startsWith('https://www.drikpanchang.com/')));
+  assert.ok(OCCASION_PROFILES.every(p => p.source.startsWith(p.recipe === 'sayankala' ? 'https://www.mypanchang.com/' : 'https://www.drikpanchang.com/')));
   assert.ok(OCCASION_PROFILES.every(p => !p.ruleId.includes('vaishnava') || p.recipe !== 'ekadashi'));
 });
 test('share model retains all existing sections and receives exact same solved windows', () => {
