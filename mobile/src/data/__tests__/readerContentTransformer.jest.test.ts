@@ -54,3 +54,21 @@ test('unexpected URLs in reader text stop the build', () => {
   const text = Buffer.from(JSON.stringify({ stories: [{ bodyHi: ['https://example.org/'] }] }));
   expect(() => readerContent('src/data/katha-vachan/chapter-01.json', text)).toThrow('External link');
 });
+
+test('Metro compiles the projected manuscript through the original Expo worker', () => {
+  jest.isolateModules(() => {
+    jest.doMock('expo/metro-config', () => ({
+      getDefaultConfig: () => ({
+        transformer: {}, transformerPath: 'expo-worker', resolver: { assetExts: [] }, cacheVersion: 'test',
+      }),
+    }));
+    const transform = jest.fn();
+    jest.doMock('expo-worker', () => ({ transform }), { virtual: true });
+    const config = require('../../../metro.config.js');
+    expect(config.cacheVersion).toMatch(/^test-reader-[a-f0-9]{64}$/);
+    const worker = require(config.transformerPath);
+    const file = 'src/data/katha-vachan/chapter-01.json';
+    worker.transform(config.transformer, root, file, fs.readFileSync(path.join(root, file)), { dev: false });
+    expect(transform).toHaveBeenCalledWith(config.transformer, root, file, Buffer.from(bundleInput(file)), { dev: false });
+  });
+});
