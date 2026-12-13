@@ -1,8 +1,8 @@
-import type { bhagavatamArt } from '@assets/library-thumbnails';
+import type { granthArt } from '@assets/library-thumbnails';
 
 // Editorial navigation labels only, indexed by canonical canto + chapter.
 // Keep storage IDs and the lazy verse payloads independent of the listing.
-type Topic = readonly [hi: string, en: string, painting: keyof typeof bhagavatamArt];
+type Topic = readonly [hi: string, en: string, painting: keyof typeof granthArt];
 type Canto = { heading: Topic; chapters: readonly Topic[] };
 
 export const bhagavatamTopics: readonly Canto[] = [

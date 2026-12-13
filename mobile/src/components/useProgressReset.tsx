@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import ProgressResetDialog from '@/components/ProgressResetDialog';
 import { resetChapter, resetSource, restore } from '@/utils/readCoverageStore';
-import type { CoverageSnapshot } from '@/data/readCoverage';
+import type { CoverageSnapshot, VerseRange } from '@/data/readCoverage';
 
 /** How long the inline undo stays offered after a reset. */
 export const RESET_UNDO_MS = 6000;
@@ -10,6 +10,7 @@ export type ResetTarget = {
   sourceId: string;
   /** Omit to reset every subsection of the text. */
   chapter?: number;
+  range?: VerseRange;
   /** Localized name shown in the confirmation (chapter tag + title, or the text name). */
   label: string;
   /** Read marks the reset would clear, for the confirmation copy. */
@@ -35,7 +36,7 @@ export function useProgressReset() {
 
   const confirm = useCallback(() => {
     if (!target) return;
-    const removed = target.chapter == null ? resetSource(target.sourceId) : resetChapter(target.sourceId, target.chapter);
+    const removed = target.chapter == null ? resetSource(target.sourceId) : resetChapter(target.sourceId, target.chapter, target.range);
     setTarget(null);
     clearTimeout(timer.current);
     setUndoSnapshot(removed);

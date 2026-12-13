@@ -102,7 +102,8 @@ export const saptahDayThumbnails: Readonly<Partial<Record<number, ImageSourcePro
 };
 
 /** Reuse offline miniatures only. Never import the full-size reader or share masters here. */
-export const bhagavatamArt = {
+export const granthArt = {
+  ashoka: require('../icons/observance-thumbnails/hanuman-sita.webp'),
   ...art,
   vishnu: require('../icons/observance-thumbnails/source-vishnu-narayana.webp'),
   flute: require('../icons/observance-thumbnails/deity-krishna-bansuri.webp'),

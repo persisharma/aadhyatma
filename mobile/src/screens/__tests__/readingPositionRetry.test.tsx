@@ -10,7 +10,7 @@ import { ShareProvider } from '@/utils/shareVerse';
 import CategoryListScreen from '../CategoryListScreen';
 import LibraryCard from '@/components/LibraryCard';
 import ResumeReadingSheet from '@/components/ResumeReadingSheet';
-import GitaChapterCard from '@/components/GitaChapterCard';
+import ListingCard from '@/components/ListingCard';
 import ReaderPageCounter from '@/components/ReaderPageCounter';
 import type { GitaReaderParams } from '@/navigation/types';
 import GitaChaptersIndexScreen from '../GitaChaptersIndexScreen';
@@ -76,8 +76,8 @@ test('recover the saved map in the open chapter, then persist the next swipe', a
   };
   const openBook = () => act(() => tree.root.findAllByType(LibraryCard)
     .find(card => card.props.entry.id === 'bhagavad-gita')!.props.onPress!());
-  const open = () => act(() => tree.root.findAllByType(GitaChapterCard)
-    .find(card => card.props.chapter.chapter === 2)!.props.onPress());
+  const open = () => act(() => tree.root.findAllByType(ListingCard)
+    .find(card => card.props.testID === 'gita-chapter-2')!.props.onPress());
   const page = () => tree.root.findByType(ReaderPageCounter).props.current;
   const swipe = (index: number) => {
     const list = tree.root.findByType(FlatList);

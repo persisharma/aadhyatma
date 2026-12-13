@@ -13,7 +13,7 @@ import { buildVerseScript } from '@/readAloud/verseScript';
 import { toReadableVerse } from '@/readAloud/verseAdapter';
 import { bhagavatamTopics } from '@/data/bhagavatam/listing';
 import { bhagavatamSkandhas } from '@/data/bhagavatam';
-import { bhagavatamArt } from '@assets/library-thumbnails';
+import { granthArt } from '@assets/library-thumbnails';
 import { ShareProvider } from '@/utils/shareVerse';
 import BookmarkButton from '@/components/BookmarkButton';
 import { FontScaleProvider } from '@/contexts/FontScaleContext';
@@ -147,13 +147,13 @@ test('every canonical chapter has a bilingual topic and local painting in script
   bhagavatamSkandhas.forEach((readings, index) => {
     const { chapters, heading } = bhagavatamTopics[index];
     expect(chapters).toHaveLength(readings.length);
-    expect(bhagavatamArt[heading[2]]).toBeDefined();
+    expect(granthArt[heading[2]]).toBeDefined();
     readings.forEach(({ scriptureChapter }, offset) => {
       expect(scriptureChapter).toEqual({ canto: index + 1, chapter: offset + 1 });
       const [hi, en, key] = chapters[offset];
       expect(hi).toMatch(/[अ-ह]/);
       expect(en).toMatch(/[a-z]/i);
-      expect(bhagavatamArt[key]).toBeDefined();
+      expect(granthArt[key]).toBeDefined();
     });
   });
   expect(JSON.stringify(bhagavatamTopics)).not.toMatch(/https?:|www\./i);
@@ -183,7 +183,7 @@ test.each(languages.flatMap(lang => (['M', 'L'] as const).map(size => ({ lang, s
       expect(first.props.testID).toBe('bhagavatam-chapter-1-1');
       expect(first.props.wrapTitle).toBe(true);
       expect(first.props.fullHeightThumbnail).toBe(true);
-      expect(first.findByType(LibraryThumbnail).props.source).toBe(bhagavatamArt.kathaAshram);
+      expect(first.findByType(LibraryThumbnail).props.source).toBe(granthArt.kathaAshram);
       if (lang === 'en') expect(first.props.title).toBe('The sages question Suta');
       if (lang === 'hi') expect(first.props.title).toBe('ऋषियों के प्रश्न');
       tap('bhagavatam-chapter-1-1');

@@ -265,7 +265,7 @@ test.each([false, true])('opening chapter two during recovery preserves both che
   write.mockClear();
   const progressWrites = () => write.mock.calls.filter(([k]) => k === key);
   const { GitaStyleChapters } = require('../GitaChaptersIndexScreen');
-  const Card = require('@/components/GitaChapterCard').default;
+  const Card = require('@/components/ListingCard').default;
   function ChaptersJourney() {
     const [params, open] = useState<{chapter: number; initialIndex?: number}>();
     return params
@@ -280,7 +280,7 @@ test.each([false, true])('opening chapter two during recovery preserves both che
       </ReadingProgressProvider></GitaLanguageProvider>
     </SafeAreaInsetsContext.Provider>);
   });
-  const open = () => act(() => tree.root.findAllByType(Card).find(n => n.props.chapter.chapter === 2)!.props.onPress());
+  const open = () => act(() => tree.root.findAllByType(Card).find(n => n.props.testID === 'gita-chapter-2')!.props.onPress());
   const reader = () => tree.root.findByType(GitaReaderScreen);
   open();
   expect(reader().props.route.params.initialIndex).toBe(0);
@@ -313,7 +313,7 @@ test('Sundarkand chapter tap before recovery and native reader mount after recov
   act(() => tree.unmount());
   const Chapters = require('../SundarkandChaptersScreen').default;
   const Reader = require('../SundarkandReaderScreen').default;
-  const Card = require('@/components/GitaChapterCard').default;
+  const Card = require('@/components/ListingCard').default;
   const key = '@vedansh/reading-progress';
   const raw = JSON.stringify({
     'sundarkand::3': { sourceId: 'sundarkand', chapter: 3, verseIndex: 7, updatedAt: Date.now() },
@@ -333,7 +333,7 @@ test('Sundarkand chapter tap before recovery and native reader mount after recov
     </SafeAreaInsetsContext.Provider>
   );
   await act(async () => { tree = TestRenderer.create(render(<Chapters navigation={{ navigate }} />)); });
-  act(() => tree.root.findAllByType(Card).find(n => n.props.chapter.chapter === 3)!.props.onPress());
+  act(() => tree.root.findAllByType(Card).find(n => n.props.testID === 'sundarkand-chapter-3')!.props.onPress());
   const [name, params] = navigate.mock.calls[0];
   expect(params.initialIndex).toBe(0);
   available = true;

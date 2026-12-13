@@ -12,7 +12,7 @@ import ReadProgressBar from '@/components/ReadProgressBar';
 
 type ScopeValue = { sourceId: string; askReset: (target: ResetTarget) => void };
 
-/** Present only inside a chapters screen; GitaChapterCard reads it to show per-chapter progress. */
+/** Present only inside a chapters screen; Rows use it to request scoped resets. */
 export const GranthProgressContext = createContext<ScopeValue | null>(null);
 
 export function useGranthProgressScope(): ScopeValue | null {
@@ -25,14 +25,27 @@ export function useGranthProgressScope(): ScopeValue | null {
  * and owns the reset confirmation + undo for both. Renders no extra View, so
  * the cards stay direct children of the list's gap container.
  */
-export default function GranthProgressScope({ sourceId, children }: { sourceId: string; children: React.ReactNode }) {
+export default function GranthProgressScope({ sourceId, children }: {
+  sourceId: string;
+  /** Virtualized lists scroll the summary with their rows and keep Undo reachable when far down the list. */
+  children: React.ReactNode | ((summary: React.ReactNode) => React.ReactNode);
+}) {
   const reset = useProgressReset();
   const value = useMemo(() => ({ sourceId, askReset: reset.ask }), [sourceId, reset.ask]);
   return (
     <GranthProgressContext.Provider value={value}>
       <ReadingPositionNotice />
-      <GranthProgressSummary sourceId={sourceId} onReset={reset.ask} onUndo={reset.undo} />
-      {children}
+      {typeof children === 'function' ? (
+        <>
+          {children(<GranthProgressSummary sourceId={sourceId} onReset={reset.ask} onUndo={null} />)}
+          {reset.undo && <ResetUndoPill onUndo={reset.undo} />}
+        </>
+      ) : (
+        <>
+          <GranthProgressSummary sourceId={sourceId} onReset={reset.ask} onUndo={reset.undo} />
+          {children}
+        </>
+      )}
       {reset.dialog}
     </GranthProgressContext.Provider>
   );

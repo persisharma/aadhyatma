@@ -147,7 +147,7 @@ export type HomeStackParamList = VidhiStackParamList & DaanStackParamList & Bhaj
   RamcharitmanasChapters: undefined;
   RamcharitmanasReader: { chapter: number; initialIndex?: number };
   ValmikiRamayanChapters: undefined;
-  ValmikiRamayanReader: { chapter: number; initialIndex?: number };
+  ValmikiRamayanReader: { chapter: number; initialIndex?: number; openedBeforeHydration?: boolean };
   AartiReader: { aartiIndex: number; initialIndex?: number };
   SanskarReader: { sanskarId: string; initialIndex?: number };
   JapamCounter: { mantraId: string; autoPlay?: boolean };

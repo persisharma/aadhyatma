@@ -220,7 +220,7 @@ is read its `paath` (full readings) goes up and its marks clear. First launch se
 saved positions (everything up to each saved verse; a text seeded complete becomes one पाठ).
 Surfaces: `LibraryCardProgress` under library cards (bar `NN% · C.V` for multi-subsection texts,
 `✓ N पाठ` chip for single texts), `GitaChapterCard` inside `<GranthProgressScope sourceId>` on the
-13 chapters screens (✓ thumb, `read / total · अंतिम N`, whole-text summary + reset), and
+regular chapter screens, `GranthChapterListing` on the four illustrated indexes (coverage bars, completion check and reset), and
 `useResumeSheetCoverage` → ResumeReadingSheet (coverage line, Next unread, All chapters, "read
 marks stay" under Start Over). Reset (long-press a library/chapter card, or the summary link) →
 `ProgressResetDialog` → clears marks only (never पाठ, never the position) → inline 6 s undo.
@@ -416,6 +416,24 @@ resumable step after the containing chapter loads.
 Story citations resolve against the selected readings first and the full Sanskrit
 edition next. The story still holds its full quotation and reference. Coverage and
 the Katha Vachan inventory live in [the content parity record](../../docs/content-parity/bhagavat-saptah.md).
+
+### Shared illustrated Granth index
+
+Gita and Sundarkand supply flat chapter arrays. Bhāgavatam and Valmiki Ramayan
+supply group descriptors. Only the selected group builds its rows. Valmiki
+uses the 648 short editorial labels in `data/valmiki-ramayan/listing.ts`, paired
+in order with `sargaStarts.ts`. Each tap resolves a kāṇḍa plus an absolute
+zero-based offset. No new progress or bookmark keys are created. A previously
+saved offset must belong to that sarga before it can resume there. The existing
+asynchronous loader owns the actual text and retry state. The read store clips
+ranges on sarga reset and preserves adjacent marks and the existing undo flow.
+
+The shared art registry pairs bundled miniatures with optional published scenes
+through the app’s existing cache. Some chapters still use general manuscript or
+recurring character paintings. These remain a §3 artwork gap. Review individual
+scenes and the Hindi and English topic labels against the bundled edition before
+release. Use `granth-smoke.yaml` for both group pickers and the Gita and wishlist
+flows for flat indexes.
 
 ### Śrīmad Bhāgavatam
 
