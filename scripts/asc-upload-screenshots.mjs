@@ -28,8 +28,12 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const API = 'https://api.appstoreconnect.apple.com';
 
 // device folder -> ASC screenshotDisplayType
-// iPhone frames are 1242×2688 (6.5") to match the existing listing slot.
-const DISPLAY = { ios: 'APP_IPHONE_65', ipad: 'APP_IPAD_PRO_3GEN_129' };
+// iPhone frames are 1320×2868 (6.9" display); iPad frames are 2064×2752 (13").
+// Overridable via env for legacy slots (e.g. ASC_IOS_DISPLAY=APP_IPHONE_65).
+const DISPLAY = {
+  ios: process.env.ASC_IOS_DISPLAY || 'APP_IPHONE_67',
+  ipad: process.env.ASC_IPAD_DISPLAY || 'APP_IPAD_PRO_3GEN_129',
+};
 
 // ── args ──
 const argv = process.argv.slice(2);

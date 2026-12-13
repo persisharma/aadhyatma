@@ -67,7 +67,14 @@ test.each([
       expect(row).toBeDefined();
       await act(async () => row.props.onPress());
     };
-    await press('Search verses, sections, and mantras');
+    const pressTestId = async (testID: string) => {
+      const row = tree.root.findAll(n => n.props.testID === testID && typeof n.props.onPress === 'function')[0];
+      expect(row).toBeDefined();
+      await act(async () => row.props.onPress());
+    };
+    // Home opens Search from the header search button (PR-C Home header);
+    // its label is re-scripted per language, so key off the stable testID.
+    await pressTestId('home-search');
     expect(ref.getCurrentRoute()?.name).toBe('Search');
     await act(async () => tree.root.findByType(TextInput).props.onChangeText(query));
     await press(title);

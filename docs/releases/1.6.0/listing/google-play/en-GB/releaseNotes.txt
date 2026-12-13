@@ -1,0 +1,7 @@
+• New Home — a painted “Today’s Rashifal” banner, today’s Panchang at a glance, and your reading right where you left off. Search and Settings now in the header.
+• Śrīmad Bhāgavatam joins the library, with the Bhāgavat Katha week.
+• The complete Lalita Sahasranama, now in Hymns.
+• Katha Vachan — sourced, illustrated Hindi stories.
+• A new text bhajan library, plus the Gopal Stotram.
+• Now read in Telugu and Marathi too.
+• A gentler first run, plus stability fixes.
