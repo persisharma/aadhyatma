@@ -542,6 +542,11 @@ function matchesNakshatraRuleOnDate(
 ): boolean {
   if (rule.nakshatra === undefined) return false;
   const opts = { location };
+  if (rule.id === 'thai-pusam') {
+    // Only January/February can lie in Thai. Avoid loading the special
+    // rules or solving a sunset on unrelated calendar days.
+    return date.getMonth() <= 1 && special().matchesThaiPusam(date, opts);
+  }
   const target = rule.nakshatra;
   const inSolarMonth = rule.solarMonth === undefined
     || solarMonthAtSunrise(date, opts) === rule.solarMonth;
@@ -568,8 +573,14 @@ export function matchesLunarTithiRuleOnDate(
   location?: ObservanceLocation
 ): boolean {
   if (!rule.paksha || rule.tithi === undefined) return false;
-  if (rule.dayRule === 'rishi-panchami' || rule.dayRule === 'purnima-vrat') {
-    const selectDay = rule.dayRule === 'rishi-panchami' ? special().rishiPanchamiDay : special().purnimaVratDay;
+  if (rule.dayRule === 'rishi-panchami' || rule.dayRule === 'purnima-vrat'
+      || rule.dayRule === 'durva-ashtami' || rule.dayRule === 'bol-choth') {
+    const selectDay = {
+      'rishi-panchami': special().rishiPanchamiDay,
+      'purnima-vrat': special().purnimaVratDay,
+      'durva-ashtami': special().durvaAshtamiDay,
+      'bol-choth': special().bolChothDay,
+    }[rule.dayRule];
     return [addDays(date, 1), date, addDays(date, -1)].some((sunriseDay) =>
       matchesUdayaTithiRuleOnDate(rule, sunriseDay, calendarSystem, location)
       && sameDay(selectDay(sunriseDay, { calendarSystem: computationSystemForRule(rule, calendarSystem), location }), date));

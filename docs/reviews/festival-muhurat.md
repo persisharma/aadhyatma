@@ -1,5 +1,7 @@
 # Festival-specific timings and festive share strip
 
+> Update, 13 December 2026. [Ahmedabad follow-up](ahmedabad-observances.md) supersedes the original Bahula, Holika and Diwali conventions and fixture counts below.
+
 **Current source-audit status (6 November 2026):** see
 [the complete Drik comparison](festival-muhurat-audit.md). All 53 registered
 profiles are accounted for in 115 published reference cases. After fixing

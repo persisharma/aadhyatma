@@ -369,21 +369,12 @@ test('the three Teej land in order: Hariyali, then Kajari, then Hartalika', () =
 });
 
 // ─── Bahula Chaturthi / Bol Choth ─────────────────────────────────────────────
-// The named women's vrat for children on Bhadrapada Krishna Chaturthi — the
-// generic monthly Sankashti card alone did not convey it (Aug 2026 report,
-// "Chauth too"). Chandrodaya like its Sankashti sibling: the fast concludes
-// after the evening Godhuli puja and moonrise. Published dates, NOT engine output.
-test('Bahula Chaturthi matches its published dates and rides the Sankashti day', () => {
-  assert.equal(engineDates('bahula-chaturthi', 2025)[0], '2025-08-12');
-  assert.equal(engineDates('bahula-chaturthi', 2026)[0], '2026-08-31');
-  for (const year of [2024, 2025, 2026, 2027, 2028]) {
-    const dates = engineDates('bahula-chaturthi', year);
-    assert.equal(dates.length, 1, `${year}: exactly one Bahula Chaturthi, got ${dates.join(' ')}`);
-    assert.ok(
-      engineDates('sankashti-chaturthi-vrat', year).includes(dates[0]),
-      `${year}: Bahula Chaturthi ${dates[0]} is not that month's Sankashti day (RULEBOOK §23.4)`
-    );
+// Gujarati cow worship uses Sayankala. Sankashti remains on moonrise.
+test('Bol Choth uses the evening span and keeps a single named date', () => {
+  for (const date of ['2025-08-12', '2026-08-31', '2027-08-21', '2028-08-09']) {
+    assert.deepEqual(engineDates('bahula-chaturthi', Number(date.slice(0, 4))), [date]);
   }
+  assert.equal(engineDates('bahula-chaturthi', 2024).length, 1);
 });
 
 // ─── Madhyahna (midday-vyapini) day selection ─────────────────────────────────
@@ -413,17 +404,12 @@ test('the monthly Vinayaka Chaturthi rides the Ganesh Chaturthi day (RULEBOOK §
   }
 });
 
-test('Bhadwa Chauth (Chauth Mata vrat) rides the same moonrise day as Bahula Chaturthi', () => {
-  // The Rajasthani identity of Bhadrapada Krishna Chaturthi: the fast ends with
-  // the evening moon arghya, so it shares the chandrodaya day with its Gujarati
-  // (Bahula/Bol Choth) and Sankashti siblings (RULEBOOK §23.4).
-  assert.equal(engineDates('bhadwa-chauth', 2026)[0], '2026-08-31');
+test('Bhadwa Chauth stays with Sankashti even when Bol Choth moves', () => {
+  assert.deepEqual(engineDates('bhadwa-chauth', 2026), ['2026-08-31']);
   for (const year of [2024, 2025, 2026, 2027, 2028]) {
-    assert.deepEqual(
-      engineDates('bhadwa-chauth', year),
-      engineDates('bahula-chaturthi', year),
-      `${year}: Bhadwa Chauth and Bahula Chaturthi diverged`
-    );
+    const dates = engineDates('bhadwa-chauth', year);
+    assert.equal(dates.length, 1);
+    assert.ok(engineDates('sankashti-chaturthi-vrat', year).includes(dates[0]));
   }
 });
 
@@ -654,6 +640,9 @@ const WAVE_2_PUBLISHED: Record<string, string> = {
   // Solar — rides Kanya Sankranti
   'vishwakarma-puja:2026': '2026-09-17',
   // Tamil & Malayalam
+  'thai-pusam:2025': '2025-02-11', // Two Poosams in Thai, take the latter.
+  'thai-pusam:2027': '2027-01-22',
+  'thai-pusam:2033': '2033-02-12',
   'thai-pusam:2026': '2026-02-01',
   'panguni-uthiram:2026': '2026-04-01',
   'chitra-pournami:2026': '2026-05-01',
@@ -695,7 +684,8 @@ test('every wave-2 rule resolves exactly once a year, 2024-2031', () => {
 // Jayanti (2026: 1 May vs 2 Apr). That non-coincidence is asserted below.
 test('wave-2 rules ride the shipped rule that shares their tithi', () => {
   for (const year of [2024, 2025, 2026, 2027, 2028]) {
-    assert.equal(engineDate('radha-ashtami', year), engineDate('durva-ashtami', year), `${year}: Radhashtami ≠ Durva Ashtami`);
+    const gap = dayDiff(engineDate('radha-ashtami', year)!, engineDate('durva-ashtami', year)!);
+    assert.equal(gap, year === 2026 || year === 2027 ? 1 : 0, `${year}: Durva and Radha Ashtami`);
     // Equal only while Bhadra leaves Rakhi on the sunrise day — true 2024–2028; in
     // 2029 and 2031 Rakhi moves to the eve (RULEBOOK §23.15) and the Upakarma does not.
     assert.equal(engineDate('avani-avittam', year), engineDate('raksha-bandhan', year), `${year}: Avani Avittam ≠ Raksha Bandhan`);
