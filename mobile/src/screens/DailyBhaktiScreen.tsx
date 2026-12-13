@@ -149,6 +149,7 @@ export default function DailyBhaktiScreen({ tabRoute, onOpenSource }: {
     );
   }
 
+  const art = devotionalArtForVerse(verse);
   return (
     <View style={styles.root}>
       <LinearGradient
@@ -187,18 +188,18 @@ export default function DailyBhaktiScreen({ tabRoute, onOpenSource }: {
           </View>
           <View ref={dailyVerseRef} collapsable={false} testID="daily-bhakti-card" style={[styles.card, { backgroundColor: devotionalFrameColors.paper }]}
             onLayout={e => { const { width } = e.nativeEvent.layout; if (Number.isFinite(width) && width > 0) setCardWidth(width); }}>
-            <DevotionalHero art={devotionalArtForVerse(verse)} lang={lang} width={cardWidth} />
-            <DevotionalVerseBody
+            <DevotionalHero art={art} lang={lang} width={cardWidth} />
+            <DevotionalVerseBody key={art}
               width={cardWidth} inset={cardWidth * 55 / 1080}
               onSourcePress={sourceTarget && onOpenSource ? () => onOpenSource(sourceTarget) : undefined}
               header={[contentByLang(lang, verse.sourceNameHi, verse.sourceNameEn), contentByLang(lang, verse.labelHi ?? '', verse.labelEn ?? '')].filter(Boolean).join(' · ')}
               // Preserve charan boundaries; long rows wrap and the paper grows.
               verse={verseLines.join('\n')} verseRows={devotionalCharanRows(lang, verse.textHi, verseLines)}
               meaning={meaningByLang(lang, verse.meaningHi, verse.meaningEn)}
-              lang={lang} art={devotionalArtForVerse(verse)}
+              lang={lang} art={art}
               verseStyle={{ ...verseType, lineHeight: isDevanagariLang(lang) ? devotionalReaderVerseLeading(verseType.fontSize) : verseType.lineHeight, color: colors.ink }}
               meaningStyle={{ ...meaningToken(lang, typography), color: colors.inkSoft }} />
-            <DevotionalFooter art={devotionalArtForVerse(verse)} width={cardWidth} />
+            <DevotionalFooter art={art} width={cardWidth} />
           </View>
         </ScrollView>
       </SafeAreaView>

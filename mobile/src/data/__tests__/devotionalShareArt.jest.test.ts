@@ -5,10 +5,12 @@ import manifest from '../../../assets/devotional-share/manifest.json';
 import { devotionalArtRequest, devotionalSubjectArt, type DevotionalSubjectArt } from '../devotionalShareArt';
 import type { DevotionalArt } from '@/utils/devotionalShareLayout';
 import { devotionalFrameSpec } from '../devotionalFrameSpec';
-it('retains nineteen complete portrait masters with pinned provenance within the combined budget', () => {
+import { devotionalSceneArt } from '../devotionalScenes';
+
+it('retains complete portrait masters with pinned provenance within the combined budget', () => {
   expect(Object.keys(manifest.subjects).sort()).toEqual(Object.keys(devotionalSubjectArt).sort());
   const prompts = JSON.parse(fs.readFileSync(path.join(__dirname, '../../../../docs/evaluations/daily-bhakti-full-masters/prompts.json'), 'utf8'));
-  let bytes = 0;
+  let bytes = 0, sceneBytes = 0;
   for (const [art, a] of Object.entries(manifest.subjects)) {
     const b = fs.readFileSync(path.join(__dirname, '../../../assets/devotional-share', a.file));
     expect(a.file).toBe(`master-${art}.webp`);
@@ -18,7 +20,14 @@ it('retains nineteen complete portrait masters with pinned provenance within the
     expect(a.bodyPlate).toBe(art);
     expect(devotionalFrameSpec(art as DevotionalSubjectArt)).toEqual(a.frameSpec);
     const f = a.frameSpec;
-    expect([0, f.hero, f.sourceEnd, f.verseEnd, f.meaningTop, f.meaningBottom, f.commentTop, 1296, 1456]).toEqual(art === 'mahakaal'
+    if (art in devotionalSceneArt) {
+      const edges = [0, f.hero, f.sourceEnd, f.verseEnd, f.meaningTop, f.meaningBottom, f.commentTop, 1296, 1456];
+      expect(edges.slice(1).every((edge, i) => edge > edges[i])).toBe(true);
+      expect(f.meaningBottom - f.meaningTop).toBeGreaterThan(128 + 48);
+      expect(f.sourceEnd - f.hero).toBeGreaterThan(28);
+      expect(b.length).toBeLessThan(336 * 1024);
+      sceneBytes += b.length;
+    } else expect([0, f.hero, f.sourceEnd, f.verseEnd, f.meaningTop, f.meaningBottom, f.commentTop, 1296, 1456]).toEqual(art === 'mahakaal'
       ? [0, 550, 650, 785, 855, 1075, 1124, 1296, 1456]
       : art === 'parshuram' ? [0, 660, 710, 810, 880, 1115, 1150, 1296, 1456]
       : [0, 560, 683, 815, 886, 1106, 1164, 1296, 1456]);
@@ -26,8 +35,9 @@ it('retains nineteen complete portrait masters with pinned provenance within the
     expect(prompts.prompts[art].length).toBeGreaterThan(100);
     expect(fs.existsSync(path.join(__dirname, '../../../assets/devotional-share', `hero-${art}.webp`))).toBe(false);
     if (art === 'parshuram') expect(b.length).toBeLessThan(250 * 1024);
-    else bytes += b.length;
+    else if (!(art in devotionalSceneArt)) bytes += b.length;
   }
+  expect(sceneBytes).toBeLessThan(4.5 * 1024 * 1024);
   expect(bytes + Object.values(manifest.assets).reduce((sum, a) => sum + a.bytes, 0)).toBeLessThan(9 * 1024 * 1024);
 });
 

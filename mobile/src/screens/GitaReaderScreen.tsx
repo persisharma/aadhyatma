@@ -364,6 +364,7 @@ export default function GitaReaderScreen({ navigation, route }: Props) {
                           share(
                             {
                               sourceId,
+                              chapter: chapter.chapter,
                               verseIndex: verseIdx,
                               sectionNameHi: isBhagavatam ? bhagavatamTitleHi : gitaTitleHi,
                               sectionNameEn: isBhagavatam ? bhagavatamTitleEn : gitaTitleEn,

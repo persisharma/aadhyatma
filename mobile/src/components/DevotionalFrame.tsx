@@ -2,6 +2,7 @@ import { verseLinesForDisplay } from '@/utils/versePresentation';
 import React, { useEffect, useState } from 'react';
 import { Image, PixelRatio, Pressable, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import type { Lang } from '@/data/gita/language';
+import { devotionalSceneArt } from '@/data/devotionalScenes';
 import { devotionalArtRequest, devotionalPlateArt } from '@/data/devotionalShareArt';
 import { evictBackgroundAsset, subscribeBackgroundAsset } from '@/utils/backgroundAssetCache';
 import { devotionalFrameSpec, devotionalFrameCanvas as canvas } from '@/data/devotionalFrameSpec';
@@ -54,10 +55,11 @@ export function DevotionalSlice({ art, width, top, bottom, height, testID, onLoa
   testID?: string; onLoad?: () => void; onError?: () => void;
 }) {
   const displayHeight = height ?? (bottom - top) * width / canvas.width;
-  const verticalScale = displayHeight / (bottom - top);
+  // At natural scale every crop must use identical master dimensions, regardless of its height.
+  const scaled = (px: number) => height == null ? px * width / canvas.width : px * height / (bottom - top);
   return <View pointerEvents="none" accessible={false} style={{ width, height: displayHeight, overflow: 'hidden' }}>
     <MasterImage art={devotionalPlateArt(art)} testID={testID} resizeMode="stretch"
-      style={{ position: 'absolute', left: 0, top: -top * verticalScale, width, height: canvas.height * verticalScale }}
+      style={{ position: 'absolute', left: 0, top: scaled(-top), width, height: scaled(canvas.height) }}
       onLoad={onLoad} onError={onError} />
   </View>;
 }
@@ -180,6 +182,10 @@ export function DevotionalVerseBody({ header, onSourcePress, verse, verseRows, m
   // One calibrated size + one script-correct face for every header; long source
   // lines shrink-to-fit inside two lines instead of jumping size/face (which read
   // as the header flicking big↔small) or wrapping unbounded into the hero/divider.
+  // Preserve the feather under the title at native height when the text wraps.
+  const feather = art === 'vishvarupa' || art === 'krishna-arjuna' || art === 'krishna-sudama';
+  const sourceCap = feather ? 60 : 28;
+  const sourceGap = art in devotionalSceneArt ? sourceCap + 4 : 22;
   const sourceSize = spec.sourceFont * width / 540;
   const reading = { fontFamily: face, textAlign: 'center' as const, includeFontPadding: false };
   const bodyFace = isDevanagariLang(lang) ? shortMeaning ? fontFamilies.devanagari : type.bodyFace : face;
@@ -191,8 +197,8 @@ export function DevotionalVerseBody({ header, onSourcePress, verse, verseRows, m
   const linked = !exportMode && !!onSourcePress;
   const sourceLabel = <Text testID="devotional-share-source" allowFontScaling={!exportMode} adjustsFontSizeToFit numberOfLines={2} minimumFontScale={0.6} style={fit([reading, { fontSize: sourceSize, lineHeight: sourceSize * 1.3, color: '#7C210D', fontFamily: isDevanagariLang(lang) ? type.verseFace : face }])}>{linked ? header + '\u00a0›' : header}</Text>;
   return <View>
-    <Panel art={art} width={width} top={spec.hero} bottom={spec.sourceEnd} bottomCap={28} testID="devotional-source-panel"
-      contentStyle={{ paddingTop: spec.sourceTop * scale, paddingHorizontal: 120 * scale, paddingBottom: 22 * scale }} onLoad={() => mark('source')} onError={onError}>
+    <Panel art={art} width={width} top={spec.hero} bottom={spec.sourceEnd} bottomCap={sourceCap} testID="devotional-source-panel"
+      contentStyle={{ paddingTop: spec.sourceTop * scale, paddingHorizontal: 120 * scale, paddingBottom: sourceGap * scale }} onLoad={() => mark('source')} onError={onError}>
       {linked ? <Pressable testID="daily-bhakti-source-link" accessibilityRole="link" accessibilityLabel={header}
         onPress={onSourcePress} style={{ minHeight: 44, justifyContent: 'center' }}>
         {sourceLabel}
