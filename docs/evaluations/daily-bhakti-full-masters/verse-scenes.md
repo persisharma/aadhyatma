@@ -31,3 +31,11 @@ Use these zero-based reader positions when testing a build with the new objects 
 | Shiva Strotam | 4 | 3 | Shiva and Parvati |
 
 Check a cold miss on paper, failed fetch with capture blocked, cached offline reopen, switching chapters at the same index, script changes and the final shared PNG. On Suvichar, switch among all three Tirupati frames and reopen a saved Bhakti Patra with a sender. Native checks and public object verification are pending.
+
+## Label fit after #838
+
+The Telugu meaning label అర్థం needs space below the baseline. Both the meaning and commentary headings sit in the normal text flow, starting at the original painted gap. Keep their minimum band height and let the frame grow at larger font scales. The English, Kannada and Telugu commentary labels have longer advances than the corresponding meaning labels. Preserve all words in the fixed ornament gap.
+
+For browser review, use the production components and fonts with the local painting adapter described in the Daily Bhakti flute branding evaluation. Select the rows of getVersePool() that match devotionalScenes by source, chapter and inclusive verse index. Check each prepared share in all six languages at 540 dp. For each new scene, also test the passage with the longest Hindi meaning in all six languages at 288 and 358 dp with both M and L reader type. Let fonts, images and layout settle before measuring. Check text bounds, label-to-paragraph clearance, lower marks and footer position. Compare screenshots of the label region with and without clipping enabled to detect lost glyphs.
+
+On a device, repeat with Ram Stuti 1.8 (both labels), Ramcharitmanas chapter 1 index 9 (Vishnu frame) and the Gajendra passage (Telugu). Inspect the actual PNG and reader at enlarged system text. Browser measurements do not establish native glyph rendering.
