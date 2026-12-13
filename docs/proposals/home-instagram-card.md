@@ -48,6 +48,23 @@ Allow time for CloudFront propagation and the next Home refresh. A 204 clears th
 
 CloudFront serves the public feed. The scheduled job updates it without a new app backend service, and the mobile feature can keep the card hidden while production credentials and route configuration are pending.
 
+## Provision the feed for the first time
+
+Use [feed-stack.yaml](../../scripts/instagram/feed-stack.yaml) for a **new** feed store. If the route and publisher role already exist, verify them before considering a second stack. The template creates no API tokens and does not turn on publication. CloudFront usage can incur AWS charges.
+
+1. Protect the [instagram-feed environment](https://github.com/persisharma/aadhyatma/settings/environments) with a selected deployment branch rule for `main` only, without tag rules. Check this before granting the publisher role. Leave the repository variable `INSTAGRAM_FEED_PUBLISH_ENABLED` unset during staging. Confirm no existing production job is publishing to the target store.
+2. In AWS CloudFormation in us-east-1, upload the template as stack `vedansh-instagram`. Reuse the GitHub OIDC provider if it exists and supports the audience `sts.amazonaws.com`. Choose create only if missing. A created provider is retained on stack deletion. Choose the [GitHub OIDC subject format](https://docs.github.com/en/actions/reference/security/oidc) actually used by the repository. The role trusts only this environment and can describe the dedicated store and read or write its keys. No AWS access keys are required.
+3. Choose **dedicated** for a new CloudFront domain. The default behavior handles every request at the edge and returns 404 on other paths. The required placeholder origin has no application behind it. Choose **existing** to skip creating a distribution. In that case associate the published FunctionArn only with a dedicated viewer-request behavior for `/mobile/social/instagram-latest.json`, HTTPS only, GET and HEAD, caching disabled. Never attach this function to an existing default behavior or replace an existing association. Review the change set and IAM permissions before creating the stack.
+4. Save StoreArn and RoleArn to the matching GitHub environment variables below. For an existing distribution use its HTTPS domain plus the exact path instead of the FeedUrl output. Use Node 22.18+ or 24 from the repository root for the checks below.
+
+### Verify before publishing an app update
+
+Set `FEED_URL` locally to the public FeedUrl, with no query string. Run `node scripts/instagram/check-feed.mjs "$FEED_URL" hidden`. For a **new, unused store only**, run [Instagram Home Feed](https://github.com/persisharma/aadhyatma/actions/workflows/instagram-feed.yml) on main in `clear` mode to stage a valid empty snapshot. This overwrites the snapshot. Set `home-social-banner-enabled` to `true`, check `empty` in place of `hidden`, then set it to `false` and check `hidden` again. Allow for propagation. A 204 alone cannot distinguish a missing snapshot from a working switch.
+
+Complete the account checks below. Leave reel mode at `confirmed-only` until verified. After staging, enable the repository variable and switch, run `sync` on main, and check `visible` with an eligible real post or confirmed public reel. Check the account and link manually. If the endpoint returns 200 with no item, check the public time and reel confirmation before troubleshooting the app. Respect the cooldown. On failure turn the switch off and verify `hidden`.
+
+Only after verification, set [Expo production](https://expo.dev/accounts/prashant.sharma/projects/vedansh/environment-variables) `EXPO_PUBLIC_INSTAGRAM_FEED_URL` to the public HTTPS feed route. Confirm the variable name appears in the intended OTA export and verify Home on the target runtime. Account credentials never belong in Expo. To roll back, set the CloudFront switch to `false` and verify `hidden`. Disable the publisher variable as well if retiring the feed.
+
 ## Configure the live feed
 
 1. In Meta for Developers, connect the public Creator account to Instagram Login with `instagram_business_basic`. Confirm that `/me?fields=user_id,username` returns the expected account and that its media collection returns the needed fields. Put the access token in the GitHub `instagram-feed` environment secret `INSTAGRAM_ACCESS_TOKEN`. Record its expiry and rotate the secret before expiry. The app does not receive the token.
