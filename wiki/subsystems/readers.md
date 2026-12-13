@@ -391,7 +391,9 @@ Reader bookmark actions require a successful read of the complete local collecti
 
 ### Katha Vachan
 
-Pustakalay → Katha Vachan opens the 93-story Hindi manuscript in 19 ordered chapters.
+Pustakalay → Katha Vachan opens with a Bhagavat Katha Saptah shortcut for the
+36 stories in seven sittings, followed by the 93 Hindi kathas in 19 chapters.
+Saptah retains its own saved positions and Continue action.
 The catalog loads the chapter manifest. Entering a chapter loads its two to six
 stories from bundled JSON. Each story is one horizontally paged, vertically
 scrollable unit. The counter opens its chapter's story titles. Progress,
@@ -417,7 +419,7 @@ the Katha Vachan inventory live in [the content parity record](../../docs/conten
 
 ### Śrīmad Bhāgavatam
 
-Pustakalay → Śrīmad Bhāgavatam opens the seven-day reader shortcut and a
+Pustakalay → Śrīmad Bhāgavatam opens a
 virtualized catalog of the 12 skandhas. One skandha expands at a time. The six
 legacy readings with meanings keep their existing chapter IDs and destinations.
 The 335 Sanskrit chapters load individually from the bundle and use the same

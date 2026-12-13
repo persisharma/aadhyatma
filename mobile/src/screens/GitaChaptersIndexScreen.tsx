@@ -34,9 +34,8 @@ export default function GitaChaptersIndexScreen({ navigation }: Props) {
   return <GitaStyleChapters onBack={() => navigation.goBack()} onOpenChapter={params => navigation.navigate('GitaReader', params)} />;
 }
 
-export function GitaStyleChapters({ isBhagavatam = false, beforeChapters, onBack, onOpenChapter }: {
+export function GitaStyleChapters({ isBhagavatam = false, onBack, onOpenChapter }: {
   isBhagavatam?: boolean;
-  beforeChapters?: React.ReactNode;
   onBack: () => void;
   onOpenChapter: (params: GitaReaderParams) => void;
 }) {
@@ -109,13 +108,10 @@ export function GitaStyleChapters({ isBhagavatam = false, beforeChapters, onBack
               showsVerticalScrollIndicator={false}
               data={editionRows}
               keyExtractor={item => 'canto' in item ? `canto-${item.canto}` : `chapter-${item.chapter}`}
-              ListHeaderComponent={<View style={{ gap: spacing.md }}>
-                {beforeChapters}
-                <Text accessibilityRole="header" style={sectionLabel}>{pick(lang, {
-                  hi: 'सम्पूर्ण संस्कृत पाठ', en: 'Complete Sanskrit text', gu: 'સંપૂર્ણ સંસ્કૃત પાઠ',
-                  kn: 'ಸಂಪೂರ್ಣ ಸಂಸ್ಕೃತ ಪಾಠ', mr: 'संपूर्ण संस्कृत पाठ', te: 'సంపూర్ణ సంస్కృత పాఠం',
-                })}</Text>
-              </View>}
+              ListHeaderComponent={<Text accessibilityRole="header" style={sectionLabel}>{pick(lang, {
+                hi: 'सम्पूर्ण संस्कृत पाठ', en: 'Complete Sanskrit text', gu: 'સંપૂર્ણ સંસ્કૃત પાઠ',
+                kn: 'ಸಂಪೂರ್ಣ ಸಂಸ್ಕೃತ ಪಾಠ', mr: 'संपूर्ण संस्कृत पाठ', te: 'సంపూర్ణ సంస్కృత పాఠం',
+              })}</Text>}
               renderItem={({ item }) => 'canto' in item ? (
                 <ListCard
                   testID={`bhagavatam-canto-${item.canto}`}

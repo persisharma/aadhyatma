@@ -3,12 +3,12 @@
 appId: com.prashantsharma.vedansh
 ---
 - runFlow: _launch.yaml
-- tapOn: "Sacred Books.*Tap to open."
+- runFlow: _open-reading-library.yaml
+- tapOn: { id: library-granth-srimad-bhagavatam }
+- tapOn: { id: lang-toggle-en }
 - scrollUntilVisible:
-    element: { text: "Śrīmad Bhāgavatam\\..*Tap to open\\." }
     direction: DOWN
-- tapOn: "Śrīmad Bhāgavatam\\..*Tap to open\\."
-- tapOn: "English"
+    element: "Canto 10 · Chapter 9\\. Yaśodā and Dāmodara\\. 3 verses\\. Tap to open\\."
 - tapOn: "Canto 10 · Chapter 9\\. Yaśodā and Dāmodara\\. 3 verses\\. Tap to open\\."
 - tapOn: { id: gita-jump-trigger }
 - tapOn: { id: gita-jump-verse-18 }

@@ -33,6 +33,17 @@ of the recited verses, attaching Maitreya's speaker cue to verse 45.
 Rebuild from saved chapter HTML with `mobile/scripts/build-bhagavatam.py`.
 The generator checks the chapter grid and sequential references before writing
 the offline payloads. Each output records the source page hash and acquisition date.
+These records are authoring inputs. `mobile/readerContentTransformer.js` strips
+the source blocks and Katha Vachan story URLs before Metro compiles the app.
+The offline credit for the 44 Wikisource chapters retains the contributor name,
+CC BY-SA 4.0 designation and adaptation note. Review licence compliance before
+release. The reader uses only canonical verse numbers for in-app navigation.
+
+From mobile, run `node scripts/check-reader-bundle.cjs <export-directory>` on
+the iOS and Android exports. The check looks for the reader and credit in
+compiled output, then rejects the editorial URLs, including duplicates from
+sibling collections. Functional app endpoints remain outside this check.
+
 Remaining editorial review is a verse-by-verse assessment of the witness
 variants. Native reader, share and accessibility checks on iOS and Android
 are required before release.

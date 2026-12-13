@@ -14,7 +14,13 @@ import { toReadableVerse } from '@/readAloud/verseAdapter';
 import GitaChapterCard from '@/components/GitaChapterCard';
 import { ShareProvider } from '@/utils/shareVerse';
 import BookmarkButton from '@/components/BookmarkButton';
-import { ListingScope } from '@/components/ListingCard';
+import { FontScaleProvider } from '@/contexts/FontScaleContext';
+import { ThemeProvider } from '@/theme/ThemeContext';
+import { saptahThumbnail, kathaChapterThumbnails } from '@assets/library-thumbnails';
+import LibraryThumbnail from '@/components/LibraryThumbnail';
+import ListCard from '@/components/ListCard';
+import KathaVachanChaptersScreen from '../KathaVachanChaptersScreen';
+import ListingCard, { ListingScope } from '@/components/ListingCard';
 import ReaderPageCounter from '@/components/ReaderPageCounter';
 import SaptahStoryPage from '@/components/SaptahStoryPage';
 import { verseLinesByLang } from '@/utils/localize';
@@ -146,6 +152,7 @@ test('the Bhāgavatam catalog opens the first canonical chapter under its skandh
       );
     });
     const list = tree.root.findByType(FlatList);
+    expect(tree.root.findAllByProps({ testID: 'bhagavat-saptah-entry' })).toHaveLength(0);
     expect(list.props.data).toHaveLength(12);
     const firstCanto = tree.root.findAll(node => node.props.testID === 'bhagavatam-canto-1'
       && typeof node.props.onPress === 'function')[0];
@@ -157,3 +164,36 @@ test('the Bhāgavatam catalog opens the first canonical chapter under its skandh
     expect(navigation.navigate).toHaveBeenCalledWith('BhagavatamReader', firstChapter);
   } finally { if (tree) act(() => tree.unmount()); }
 });
+
+
+const languages = ['hi', 'en', 'gu', 'kn', 'mr', 'te'] as const;
+test.each(languages.flatMap(lang => (['M', 'L'] as const).map(size => ({ lang, size }))))(
+  'Katha Vachan opens Saptah separately from chapter 1 in $lang at $size', async ({ lang, size }) => {
+    await AsyncStorage.clear();
+    await AsyncStorage.setItem('@vedansh/font-scale', size);
+    const navigation = { navigate: jest.fn(), goBack: jest.fn() };
+    let tree!: TestRenderer.ReactTestRenderer;
+    try {
+      await act(async () => {
+        tree = TestRenderer.create(
+          <SafeAreaInsetsContext.Provider value={{ top: 0, bottom: 0, left: 0, right: 0 }}>
+            <FontScaleProvider><ThemeProvider><GitaLanguageProvider initialLang={lang}><ReadingProgressProvider>
+              <KathaVachanChaptersScreen navigation={navigation as never} route={{} as never} />
+            </ReadingProgressProvider></GitaLanguageProvider></ThemeProvider></FontScaleProvider>
+          </SafeAreaInsetsContext.Provider>,
+        );
+      });
+      const shortcuts = tree.root.findAllByType(ListCard).filter(n => n.props.testID === 'bhagavat-saptah-entry');
+      expect(shortcuts).toHaveLength(1);
+      const firstChapter = tree.root.findAllByType(ListingCard)[0];
+      expect(firstChapter.props.testID).toBe('katha-chapter-1');
+      expect(firstChapter.props.fullHeightThumbnail).toBe(true);
+      expect(firstChapter.findByType(LibraryThumbnail).props.source).toBe(kathaChapterThumbnails[1]);
+      expect(shortcuts[0].findByType(LibraryThumbnail).props.source).toBe(saptahThumbnail);
+      act(() => shortcuts[0].props.onPress());
+      expect(navigation.navigate).toHaveBeenCalledWith('BhagavatSaptahDays');
+      act(() => firstChapter.props.onPress());
+      expect(navigation.navigate).toHaveBeenLastCalledWith('KathaVachanReader', { chapter: 1, initialIndex: 0 });
+    } finally { if (tree) act(() => tree.unmount()); }
+  },
+);

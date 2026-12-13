@@ -11,7 +11,6 @@ export type KathaStory = {
   verseIndex?: number;
   verseRef?: string;
   reference: string;
-  sourceUrl: string;
 };
 
 // Only the selected group is parsed on reader entry. The catalog imports the manifest.
@@ -40,5 +39,9 @@ const loaders: (() => { stories: KathaStory[] })[] = [
 export function getKathaChapter(chapter: number) {
   const load = loaders[chapter - 1];
   if (!load) throw new RangeError('Unknown katha chapter');
-  return { ...manifest[chapter - 1], stories: load().stories };
+  // Only manuscript fields may reach narration, search, sharing or renderers,
+  // even in tools that load the editorial JSON without Metro.
+  const stories = load().stories.map(({ id, titleHi, bodyHi, verseIndex, verseRef, reference }) =>
+    ({ id, titleHi, bodyHi, verseIndex, verseRef, reference }));
+  return { ...manifest[chapter - 1], stories };
 }

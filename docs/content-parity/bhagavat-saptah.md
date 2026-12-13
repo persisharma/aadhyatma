@@ -4,6 +4,12 @@ Vedansh’s Hindi manuscript, *श्रीमद्भागवत कथा �
 
 The manuscript draws on the [Shri Krishna Kishori Dham programme](https://krishnakishoridham.com/index.html) for the occasions celebrated over the week, and compares a [seven-day parayana schedule](https://www.saranaagathi-margam.org/sampoorna-srimad-bhagavatha-saptaham-parayanam.html). Bhaishri Rameshbhai Oza’s Sandipani accounts informed the treatment of [Yashoda churning](https://sandipani.org/ten-facts-about-maa-yashoda-in-damodar-leela/) and [Rukmini hearing about Krishna](https://sandipani.org/devka-gujarat-bhagavat-katha-7th-day/). The narrative voice and dialogue are Vedansh’s own. The app reads the text with its existing on-device speech control.
 
+## Current reading paths
+
+Pustakalay → Katha Vachan → Bhagavat Katha Saptah retains all seven days and
+36 stories. All 21 recitations open their verse in Vedansh. Back restores the
+story. Pustakalay → Śrīmad Bhāgavatam opens the verse catalog directly.
+
 ## In-app passage coverage at the seven-day reader launch
 
 The library’s Śrīmad Bhāgavatam reader contains 18 selected verses across six

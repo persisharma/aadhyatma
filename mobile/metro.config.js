@@ -3,6 +3,8 @@ const { getDefaultConfig } = require('expo/metro-config');
 const { valmikiCorpusDelivery, corpusSourceRequest } = require('./corpusDelivery');
 
 const config = getDefaultConfig(__dirname);
+config.transformer.expoWorkerPath = config.transformerPath;
+config.transformerPath = require.resolve('./readerContentTransformer');
 
 // The Valmiki Ramayan corpus can ship as bundled ASSET files (`assets/valmiki-ramayan/*.txt`,
 // written by `scripts/build-valmiki-assets.mjs`) instead of as JS: 27 MB that would otherwise be
