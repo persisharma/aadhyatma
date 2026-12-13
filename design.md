@@ -5200,9 +5200,13 @@ The header, counter, chapter titles and buttons follow the interface language.
   `KathaVachanChapters`. The first §8 ListCard opens Bhagavat Katha Saptah (7 days,
   36 stories). The scope line below it counts the separate Hindi manuscript.
   Its 19 chapters use §82 ListingCard with a story count and saved progress.
-  The Śrīmad Bhāgavatam entry opens a verse catalog with 12 expandable skandhas
-  and six selected readings with meanings beneath them. Both continue to use
-  the shared verse reader. Story citations open a reading within the same stack.
+  Śrīmad Bhāgavatam shows the first skandha’s chapter cards immediately.
+  Above the list, the skandha control opens 12 illustrated choices and the
+  adjacent control switches to the six selected readings with meanings.
+  Selecting a skandha starts its virtualized list at the first chapter.
+  Returning from selected readings restores the chosen skandha. Use §82
+  full-height thumbnails, wrapping topic titles and counts on all three lists.
+  Both reading modes continue to use the shared verse reader. Story citations open a reading within the same stack.
 - `KathaVachanReader` reuses the shared reader shell: `ReaderHeader`, `ReaderPageCounter`,
   `ReadingProgressBar`, bookmark/share, auto-slide and the §56 read-aloud control
   (`contentLanguage: 'hi'`). Each story is one `KathaVachanPage` (title, reference, full body) that

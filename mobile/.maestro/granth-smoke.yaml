@@ -22,15 +22,22 @@ appId: com.prashantsharma.vedansh
     text: "Start over from the beginning"
     optional: true
 - tapOn: { id: lang-toggle-en, retryTapIfNoChange: true }
-- assertVisible: { id: bhagavatam-canto-1 }
+- assertVisible: { id: bhagavatam-chapter-1-1 }
 - assertNotVisible: { id: bhagavat-saptah-entry }
-- tapOn: { id: bhagavatam-canto-1 }
-- tapOn: 'Canto 1 · Chapter 1\. Chapter 1\. 23 verses\. Tap to open\.'
+- takeScreenshot: bhagavatam-chapters
+- tapOn: { id: bhagavatam-chapter-1-1 }
 - assertVisible: '(?s)Verse 1\.1\.1\..*'
 - swipe: { direction: LEFT }
 - assertVisible: '(?s)Verse 1\.1\.2\..*'
 - tapOn: "Back to chapters"
-- tapOn: { id: bhagavatam-canto-1 }
+- tapOn: { id: bhagavatam-canto-picker }
+- takeScreenshot: bhagavatam-cantos
+- scrollUntilVisible:
+    direction: DOWN
+    element: { id: bhagavatam-canto-12 }
+- tapOn: { id: bhagavatam-canto-12 }
+- assertVisible: { id: bhagavatam-chapter-12-1 }
+- tapOn: { id: bhagavatam-selections }
 - scrollUntilVisible:
     direction: DOWN
     element: "Canto 10 · Chapter 9\\. Yaśodā and Dāmodara\\. 3 verses\\. Tap to open\\."

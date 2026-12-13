@@ -733,8 +733,9 @@ Removing browser links alone does not satisfy this rule.
   plain text where needed. Never use the research edition as a fallback.
 
 **Bhāgavatam and Katha Vachan.** Keep the seven-day Saptah in Katha Vachan.
-The Śrīmad Bhāgavatam index leads with the 12 skandhas and retains the six
-selected readings with meanings. Use the existing independent saved locations.
+The Śrīmad Bhāgavatam index shows the first skandha’s chapters on entry.
+Keep all 12 skandhas and the six selected readings with meanings reachable
+above the list. Use §3 illustrated listing cards at both levels. Use the existing independent saved locations.
 Keep research URLs in the editorial records only. Metro must remove them before
 compiling reader data, including duplicate citations in other collections.
 Keep the offline text credit and licence name. Run

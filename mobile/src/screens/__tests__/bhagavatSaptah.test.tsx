@@ -11,7 +11,9 @@ import { buildBookmarkTarget, buildProgressTarget } from '@/navigation/entryRout
 import { bhagavatamVerseTarget, getBhagavatamVerseReference } from '@/data/bhagavatam';
 import { buildVerseScript } from '@/readAloud/verseScript';
 import { toReadableVerse } from '@/readAloud/verseAdapter';
-import GitaChapterCard from '@/components/GitaChapterCard';
+import { bhagavatamTopics } from '@/data/bhagavatam/listing';
+import { bhagavatamSkandhas } from '@/data/bhagavatam';
+import { bhagavatamArt } from '@assets/library-thumbnails';
 import { ShareProvider } from '@/utils/shareVerse';
 import BookmarkButton from '@/components/BookmarkButton';
 import { FontScaleProvider } from '@/contexts/FontScaleContext';
@@ -137,36 +139,72 @@ test.each([
   } finally { if (tree) act(() => tree.unmount()); }
 });
 
-test('the Bhāgavatam catalog opens the first canonical chapter under its skandha', async () => {
-  await AsyncStorage.clear();
-  const navigation = { navigate: jest.fn(), goBack: jest.fn() };
-  let tree!: TestRenderer.ReactTestRenderer;
-  try {
-    await act(async () => {
-      tree = TestRenderer.create(
-        <SafeAreaInsetsContext.Provider value={{ top: 0, bottom: 0, left: 0, right: 0 }}>
-          <GitaLanguageProvider initialLang="en"><ReadingProgressProvider><ShareProvider>
-            <BhagavatamChaptersScreen navigation={navigation as never} route={{} as never} />
-          </ShareProvider></ReadingProgressProvider></GitaLanguageProvider>
-        </SafeAreaInsetsContext.Provider>,
-      );
+const languages = ['hi', 'en', 'gu', 'kn', 'mr', 'te'] as const;
+
+test('every canonical chapter has a bilingual topic and local painting in scripture order', () => {
+  expect(bhagavatamTopics).toHaveLength(12);
+  expect(new Set(bhagavatamTopics.map(t => t.heading[2])).size).toBe(12);
+  bhagavatamSkandhas.forEach((readings, index) => {
+    const { chapters, heading } = bhagavatamTopics[index];
+    expect(chapters).toHaveLength(readings.length);
+    expect(bhagavatamArt[heading[2]]).toBeDefined();
+    readings.forEach(({ scriptureChapter }, offset) => {
+      expect(scriptureChapter).toEqual({ canto: index + 1, chapter: offset + 1 });
+      const [hi, en, key] = chapters[offset];
+      expect(hi).toMatch(/[अ-ह]/);
+      expect(en).toMatch(/[a-z]/i);
+      expect(bhagavatamArt[key]).toBeDefined();
     });
-    const list = tree.root.findByType(FlatList);
-    expect(tree.root.findAllByProps({ testID: 'bhagavat-saptah-entry' })).toHaveLength(0);
-    expect(list.props.data).toHaveLength(12);
-    const firstCanto = tree.root.findAll(node => node.props.testID === 'bhagavatam-canto-1'
-      && typeof node.props.onPress === 'function')[0];
-    act(() => firstCanto.props.onPress());
-    expect(list.props.data).toHaveLength(31);
-    const firstChapter = bhagavatamVerseTarget('1.1.1')!;
-    const card = tree.root.findAllByType(GitaChapterCard).find(item => item.props.chapter.chapter === firstChapter.chapter)!;
-    act(() => card.props.onPress());
-    expect(navigation.navigate).toHaveBeenCalledWith('BhagavatamReader', firstChapter);
-  } finally { if (tree) act(() => tree.unmount()); }
+  });
+  expect(JSON.stringify(bhagavatamTopics)).not.toMatch(/https?:|www\./i);
 });
 
+test.each(languages.flatMap(lang => (['M', 'L'] as const).map(size => ({ lang, size }))))(
+  'Bhāgavatam shows illustrated chapters immediately in $lang at $size', async ({ lang, size }) => {
+    await AsyncStorage.clear();
+    await AsyncStorage.setItem('@vedansh/font-scale', size);
+    const navigation = { navigate: jest.fn(), goBack: jest.fn() };
+    let tree!: TestRenderer.ReactTestRenderer;
+    try {
+      await act(async () => {
+        tree = TestRenderer.create(
+          <SafeAreaInsetsContext.Provider value={{ top: 0, bottom: 0, left: 0, right: 0 }}>
+            <FontScaleProvider><ThemeProvider><GitaLanguageProvider initialLang={lang}><ReadingProgressProvider><ShareProvider>
+              <BhagavatamChaptersScreen navigation={navigation as never} route={{} as never} />
+            </ShareProvider></ReadingProgressProvider></GitaLanguageProvider></ThemeProvider></FontScaleProvider>
+          </SafeAreaInsetsContext.Provider>,
+        );
+      });
+      const list = () => tree.root.findByType(FlatList);
+      const tap = (id: string) => act(() => tree.root.findAll(n => n.props.testID === id && !!n.props.onPress)[0].props.onPress());
+      expect(tree.root.findAllByProps({ testID: 'bhagavat-saptah-entry' })).toHaveLength(0);
+      expect(list().props.data).toHaveLength(19);
+      const first = tree.root.findAllByType(ListingCard)[0];
+      expect(first.props.testID).toBe('bhagavatam-chapter-1-1');
+      expect(first.props.wrapTitle).toBe(true);
+      expect(first.props.fullHeightThumbnail).toBe(true);
+      expect(first.findByType(LibraryThumbnail).props.source).toBe(bhagavatamArt.kathaAshram);
+      if (lang === 'en') expect(first.props.title).toBe('The sages question Suta');
+      if (lang === 'hi') expect(first.props.title).toBe('ऋषियों के प्रश्न');
+      tap('bhagavatam-chapter-1-1');
+      expect(navigation.navigate).toHaveBeenLastCalledWith('BhagavatamReader', bhagavatamVerseTarget('1.1.1'));
+      if (lang !== 'en') return;
+      tap('bhagavatam-canto-picker');
+      expect(list().props.data).toHaveLength(12);
+      tap('bhagavatam-canto-10');
+      expect(list().props.data).toHaveLength(90);
+      tap('bhagavatam-chapter-10-9');
+      expect(navigation.navigate).toHaveBeenLastCalledWith('BhagavatamReader', bhagavatamVerseTarget('10.9.1'));
+      tap('bhagavatam-selections');
+      expect(list().props.data).toHaveLength(6);
+      tap('bhagavatam-selection-1');
+      expect(navigation.navigate).toHaveBeenLastCalledWith('BhagavatamReader', { chapter: 1, initialIndex: 0 });
+      tap('bhagavatam-selections');
+      expect(list().props.data).toHaveLength(90);
+    } finally { if (tree) act(() => tree.unmount()); }
+  },
+);
 
-const languages = ['hi', 'en', 'gu', 'kn', 'mr', 'te'] as const;
 test.each(languages.flatMap(lang => (['M', 'L'] as const).map(size => ({ lang, size }))))(
   'Katha Vachan opens Saptah separately from chapter 1 in $lang at $size', async ({ lang, size }) => {
     await AsyncStorage.clear();

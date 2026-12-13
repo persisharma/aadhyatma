@@ -419,12 +419,15 @@ the Katha Vachan inventory live in [the content parity record](../../docs/conten
 
 ### Śrīmad Bhāgavatam
 
-Pustakalay → Śrīmad Bhāgavatam opens a
-virtualized catalog of the 12 skandhas. One skandha expands at a time. The six
-legacy readings with meanings keep their existing chapter IDs and destinations.
+Pustakalay → Śrīmad Bhāgavatam opens directly on the first skandha’s
+virtualized chapter list. The skandha picker switches among all 12 lists.
+A separate control opens the six readings with meanings and returns to the
+chosen skandha. These readings keep their existing chapter IDs and destinations.
+The screen joins the editorial labels in `data/bhagavatam/listing.ts` by canonical
+skandha and chapter. Navigation and progress still use the stored chapter ID.
 The 335 Sanskrit chapters load individually from the bundle and use the same
 reader, bookmark, resume, routine and read-coverage paths. Back returns to the
-expanded listing, and swiping continues to the next canonical chapter, including
+active listing, and swiping continues to the next canonical chapter, including
 across skandhas. The counter's chapter choices are scoped to the current skandha.
 Exact verse searches resolve from the manifest on demand. Daily Bhakti and
 ordinary text search continue to use the curated readings.
