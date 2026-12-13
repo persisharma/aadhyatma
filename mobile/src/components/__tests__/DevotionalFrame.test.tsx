@@ -146,7 +146,7 @@ it('keeps the source header one calibrated size and script-correct face, long or
   expect(short.size).toBe(long.size); expect(short.face).toBe(long.face);
   expect(long.fit).toBe(true); expect(long.lines).toBe(2);
 });
-it.each(['hi', 'en', 'gu', 'kn'] as const)('gives every %s first line room for the marks above it', lang => {
+it.each(['hi', 'en', 'gu', 'kn', 'mr', 'te'] as const)('gives every %s first line room for the marks above it', lang => {
   const meaning = 'हे लक्ष्मण! धनुष-बाण लाओ, मैं अग्निबाण से समुद्र को सोख डालूँ। '.repeat(3) + '\n\nमूर्ख से विनय।';
   let tree: ReactTestRenderer; act(() => { tree = create(<DevotionalVerseBody header="सुंदरकाण्ड · चौपाई ५८·१" verse="लछिमन बान सरासन आनू।" meaning={meaning} lang={lang} art="hanuman" verseStyle={{}} meaningStyle={{}} exportMode />); });
   for (const id of ['source', 'verse', 'meaning', 'commentary'].map(k => `devotional-share-${k}`).concat('devotional-meaning-label')) {
@@ -154,6 +154,46 @@ it.each(['hi', 'en', 'gu', 'kn'] as const)('gives every %s first line room for t
     expect(s.paddingTop ?? 0).toBeGreaterThanOrEqual(1.53 * s.fontSize - s.lineHeight);
     expect((s.paddingTop ?? 0) + (s.marginTop ?? 0)).toBe(0);
   }
+  act(() => tree!.unmount());
+});
+
+it.each([288, 358, 540])('keeps lower Telugu marks inside both label boxes at %s dp', width => {
+  let tree: ReactTestRenderer;
+  act(() => { tree = create(<DevotionalVerseBody header="భగవద్గీత" verse="ఓం" meaning={'అర్థం\n\nవివరణ'}
+    lang="te" art="gajendra" width={width} verseStyle={{}} meaningStyle={{}} exportMode={width === 540} />); });
+  for (const id of ['devotional-meaning-label', 'devotional-commentary-label']) {
+    const label = tree!.root.findByProps({ testID: id });
+    const s = StyleSheet.flatten(label.props.style);
+    // The smaller commentary face already has extra leading. The full-size
+    // meaning needs additional room below its otherwise clipped last mark.
+    const lowerSpace = (s.lineHeight - s.fontSize) / 2 + (s.paddingBottom ?? 0);
+    expect(lowerSpace).toBeGreaterThanOrEqual(0.3 * s.fontSize);
+    if (id === 'devotional-meaning-label') expect(s.fontSize).toBeCloseTo(42 * width / 1080);
+    else expect(s.width).toBeGreaterThanOrEqual(3.6 * s.fontSize);
+    expect(s.position).not.toBe('absolute');
+    expect(label.props.numberOfLines).toBe(1);
+    const slot = StyleSheet.flatten(label.parent!.props.style);
+    expect(slot.minHeight).toBeCloseTo(devotionalFrameSpec('gajendra').meaningPad * width / 1080);
+    expect(slot.paddingBottom).toBeGreaterThan(0);
+  }
+  act(() => tree!.unmount());
+});
+
+it.each([
+  ['en', 'Significance', 5.45],
+  ['kn', 'ಮಹತ್ತ್ವ', 3],
+  ['te', 'మహత్త్వం', 3.6],
+] as const)('fits the full %s commentary heading between the painted ornaments', (lang, heading, ems) => {
+  let tree: ReactTestRenderer;
+  act(() => { tree = create(<DevotionalVerseBody header="Ram Stuti" verse="Om" meaning={'Meaning.\n\nCommentary.'}
+    lang={lang} art="gauri" width={540} verseStyle={{}} meaningStyle={{}} exportMode />); });
+  const label = tree!.root.findByProps({ testID: 'devotional-commentary-label' });
+  const style = StyleSheet.flatten(label.props.style);
+  expect(label.props.children).toBe(heading);
+  // Full untruncated advances measured with the app fonts at 540 dp.
+  expect(style.width).toBe(50);
+  expect(style.fontSize * ems).toBeLessThanOrEqual(style.width);
+  expect(tree!.root.findByProps({ testID: 'devotional-share-commentary' }).props.children).toBe('Commentary.');
   act(() => tree!.unmount());
 });
 

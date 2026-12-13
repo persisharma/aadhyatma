@@ -138,9 +138,9 @@ function Tiles({ art, width, top, bottom, height, stretch, testID, onLoad, onErr
 }
 /** Both decorated caps stay intact while the middle paper/vertical rules grow: stretched, or
  * mirror-tiled at `tile`× when the middle is a clean band and the box may grow very tall. */
-function Panel({ art, width, top, bottom, topCap = 0, bottomCap = 0, tile, children, overlay, testID, contentStyle, onLoad, onError }: {
+function Panel({ art, width, top, bottom, topCap = 0, bottomCap = 0, tile, children, testID, contentStyle, onLoad, onError }: {
   art: DevotionalArt; width: number; top: number; bottom: number; topCap?: number; bottomCap?: number; tile?: number;
-  children?: React.ReactNode; overlay?: React.ReactNode; testID: string; contentStyle?: ViewStyle; onLoad?: () => void; onError?: () => void;
+  children?: React.ReactNode; testID: string; contentStyle?: ViewStyle; onLoad?: () => void; onError?: () => void;
 }) {
   const scale = width / canvas.width, minimum = (bottom - top) * scale;
   const [height, setHeight] = React.useState(minimum);
@@ -156,7 +156,7 @@ function Panel({ art, width, top, bottom, topCap = 0, bottomCap = 0, tile, child
           height={middle} testID={`${testID}-image`} onLoad={() => paintedPart('middle')} onError={onError} />}
       {bottomCap ? <DevotionalSlice art={art} width={width} top={bottom - bottomCap} bottom={bottom} onLoad={() => paintedPart('bottom')} onError={onError} /> : null}
     </View>
-    <View style={contentStyle}>{children}</View>{overlay}
+    <View style={contentStyle}>{children}</View>
   </View>;
 }
 /** Rows below the meaning box's 68px top cap that hold only paper and rules on every master
@@ -189,11 +189,34 @@ export function DevotionalVerseBody({ header, onSourcePress, verse, verseRows, m
   const sourceSize = spec.sourceFont * width / 540;
   const reading = { fontFamily: face, textAlign: 'center' as const, includeFontPadding: false };
   const bodyFace = isDevanagariLang(lang) ? shortMeaning ? fontFamilies.devanagari : type.bodyFace : face;
-  const fit = (style: StyleProp<TextStyle>) => withMarkHeadroom(style, exportMode ? 1 : PixelRatio.getFontScale());
-  // A box label sits in the gap its master leaves between the top-cap dashes.
-  const boxLabel = (testID: string, label: string) => <Text testID={testID} allowFontScaling={!exportMode} adjustsFontSizeToFit minimumFontScale={0.7} numberOfLines={1}
-    style={fit([reading, { position: 'absolute', top: (art === 'vishnu' ? 31 : 30) * scale, left: 490 * scale, width: 100 * scale, fontSize: (lang === 'en' ? 21 : art === 'vishnu' ? 30 : 42) * scale, lineHeight: 44 * scale, color: '#7C210D' }])}>{label}</Text>;
-  const boxContent = { paddingTop: spec.meaningPad * scale, paddingBottom: 22 * scale, paddingHorizontal: 86 * scale };
+  const fontScale = exportMode ? 1 : PixelRatio.getFontScale();
+  const fit = (style: StyleProp<TextStyle>, label = false): StyleProp<TextStyle> => {
+    const flat = StyleSheet.flatten(style);
+    const padded = withMarkHeadroom(flat, fontScale);
+    if (!flat?.lineHeight || !flat.fontSize || lang === 'en') return padded;
+    // Tight lines can clip marks below the baseline (notably the lower conjunct in అర్థం).
+    // Reserve the lower half of the missing leading. Offset it in flow so the next
+    // divider stays put. Keep the full space under labels.
+    const below = Math.ceil((1.65 * flat.fontSize - flat.lineHeight) * fontScale / 2);
+    if (below <= 0) return padded;
+    return [padded, { paddingBottom: below, marginBottom: label ? 0 : -below }];
+  };
+  // The label starts in the painted gap. Keep it in normal flow so larger text
+  // and below-baseline marks push the paragraph down instead of covering it.
+  const boxLabel = (kind: 'meaning' | 'commentary', label: string, paragraph: StyleProp<TextStyle>) => {
+    const baseSize = lang === 'en' ? 21 : art === 'vishnu' ? 30 : 42;
+    // The longer commentary names must fit the same 100-unit gap between ornaments.
+    const size = kind === 'meaning' ? baseSize : Math.min(baseSize, { hi: 42, mr: 42, gu: 42, kn: 32, te: 26, en: 17 }[lang]);
+    const headroom = StyleSheet.flatten(paragraph)?.paddingTop;
+    return <View style={{ alignItems: 'center', paddingTop: (art === 'vishnu' ? 31 : 30) * scale,
+      minHeight: spec.meaningPad * scale, paddingBottom: (typeof headroom === 'number' ? headroom : 0) + 2 * scale }}>
+      <Text testID={`devotional-${kind}-label`} allowFontScaling={!exportMode} adjustsFontSizeToFit minimumFontScale={0.7} numberOfLines={1}
+        style={fit([reading, { width: 100 * scale, fontSize: size * scale, lineHeight: 44 * scale, color: '#7C210D' }], true)}>{label}</Text>
+    </View>;
+  };
+  const boxContent = { paddingBottom: 22 * scale, paddingHorizontal: 86 * scale };
+  const meaningText = fit([reading, meaningStyle, exportMode && { fontSize: shortMeaning ? 28 : lang === 'en' ? 23 : type.meaningSize, lineHeight: lang === 'kn' || lang === 'te' ? 38 : lang === 'gu' ? 34 : shortMeaning ? 34 : type.meaningLeading }, { color: '#602D0E', fontFamily: bodyFace }]);
+  const commentaryText = fit([reading, meaningStyle, exportMode && { fontSize: shortMeaning || lang === 'en' ? 23 : type.commentarySize, lineHeight: lang === 'kn' || lang === 'te' ? 38 : lang === 'gu' ? 34 : type.commentaryLeading }, { color: '#602D0E', fontFamily: bodyFace }]);
   const linked = !exportMode && !!onSourcePress;
   const sourceLabel = <Text testID="devotional-share-source" allowFontScaling={!exportMode} adjustsFontSizeToFit numberOfLines={2} minimumFontScale={0.6} style={fit([reading, { fontSize: sourceSize, lineHeight: sourceSize * 1.3, color: '#7C210D', fontFamily: isDevanagariLang(lang) ? type.verseFace : face }])}>{linked ? header + '\u00a0›' : header}</Text>;
   return <View>
@@ -214,10 +237,10 @@ export function DevotionalVerseBody({ header, onSourcePress, verse, verseRows, m
     </Panel>
     <DevotionalSlice art={art} width={width} top={spec.verseEnd} bottom={spec.meaningTop} testID="devotional-divider-image" onLoad={() => mark('divider')} onError={onError} />
     <Panel art={art} width={width} top={spec.meaningTop} bottom={spec.meaningBottom} topCap={68} bottomCap={48} testID="devotional-meaning-frame"
-      overlay={boxLabel('devotional-meaning-label', pick(lang, { hi: 'अर्थ', en: 'Meaning', gu: 'અર્થ', kn: 'ಅರ್ಥ', mr: 'अर्थ', te: 'అర్థం' }))}
       onLoad={() => mark('meaning')} onError={onError} contentStyle={boxContent}>
+      {boxLabel('meaning', pick(lang, { hi: 'अर्थ', en: 'Meaning', gu: 'અર્થ', kn: 'ಅರ್ಥ', mr: 'अर्थ', te: 'అర్థం' }), meaningText)}
       <Text testID="devotional-share-meaning" allowFontScaling={!exportMode}
-        style={fit([reading, meaningStyle, exportMode && { fontSize: shortMeaning ? 28 : lang === 'en' ? 23 : type.meaningSize, lineHeight: lang === 'kn' || lang === 'te' ? 38 : lang === 'gu' ? 34 : shortMeaning ? 34 : type.meaningLeading }, { color: '#602D0E', fontFamily: bodyFace }])}>{parts.meaning}</Text>
+        style={meaningText}>{parts.meaning}</Text>
     </Panel>
     {/* The explanation gets a twin of the meaning box behind the same lotus divider: its caps stay
         intact and its clean middle mirror-tiles, so any length keeps undistorted corners. Absent,
@@ -225,10 +248,11 @@ export function DevotionalVerseBody({ header, onSourcePress, verse, verseRows, m
     {parts.commentary ? <>
       <DevotionalSlice art={art} width={width} top={spec.verseEnd} bottom={spec.meaningTop} testID="devotional-commentary-divider-image" onLoad={() => mark('commentLead')} onError={onError} />
       <Panel art={art} width={width} top={spec.meaningTop} bottom={spec.meaningBottom} topCap={BOX_TILE[0]} bottomCap={spec.meaningBottom - spec.meaningTop - BOX_TILE[1]} tile={3}
-        testID="devotional-commentary-panel" overlay={boxLabel('devotional-commentary-label', pick(lang, { hi: 'महत्त्व', en: 'Significance', gu: 'મહત્ત્વ', kn: 'ಮಹತ್ತ್ವ', mr: 'महत्त्व', te: 'మహత్త్వం' }))}
+        testID="devotional-commentary-panel"
         onLoad={() => mark('comment')} onError={onError} contentStyle={boxContent}>
+        {boxLabel('commentary', pick(lang, { hi: 'महत्त्व', en: 'Significance', gu: 'મહત્ત્વ', kn: 'ಮಹತ್ತ್ವ', mr: 'महत्त्व', te: 'మహత్త్వం' }), commentaryText)}
         <Text testID="devotional-share-commentary" allowFontScaling={!exportMode}
-          style={fit([reading, meaningStyle, exportMode && { fontSize: shortMeaning || lang === 'en' ? 23 : type.commentarySize, lineHeight: lang === 'kn' || lang === 'te' ? 38 : lang === 'gu' ? 34 : type.commentaryLeading }, { color: '#602D0E', fontFamily: bodyFace }])}>{parts.commentary}</Text>
+          style={commentaryText}>{parts.commentary}</Text>
       </Panel>
     </> : null}
     <DevotionalSlice art={art} width={width} top={spec.meaningBottom} bottom={spec.commentTop} testID="devotional-comment-divider-image" onLoad={() => mark('commentDivider')} onError={onError} />
