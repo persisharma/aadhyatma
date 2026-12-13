@@ -318,6 +318,7 @@ export default function ShivaStrotamReaderScreen({ navigation, route }: Props) {
                           share(
                             {
                               sourceId: 'shiva-strotam',
+                              chapter: chapter.chapter,
                               verseIndex,
                               sectionNameHi: chapter.titleHi,
                               sectionNameEn: chapter.titleEn,

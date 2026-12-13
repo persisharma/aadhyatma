@@ -171,6 +171,7 @@ export default function RamcharitmanasReaderScreen({ navigation, route }: Props)
                         share(
                           {
                             sourceId: 'ramcharitmanas',
+                            chapter: chapter.chapter,
                             verseIndex: index,
                             sectionNameHi: chapter.titleHi,
                             sectionNameEn: chapter.titleEn,

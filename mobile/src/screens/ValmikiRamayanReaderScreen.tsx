@@ -444,6 +444,7 @@ function LoadedReader({ chapter, navigation, route }: Props & { chapter: Valmiki
                           share(
                             {
                               sourceId: SOURCE_ID,
+                              chapter: chapter.chapter,
                               verseIndex: verseIdx,
                               stanza: item.stanza,
                               sectionNameHi: chapter.titleHi,

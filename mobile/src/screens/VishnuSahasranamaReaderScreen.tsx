@@ -265,6 +265,7 @@ export default function VishnuSahasranamaReaderScreen({ navigation, route }: Pro
                           share(
                             {
                               sourceId: 'vishnu-sahasranama',
+                              chapter: chapter.chapter,
                               verseIndex: verseIdx,
                               sectionNameHi: chapter.titleHi,
                               sectionNameEn: chapter.titleEn,
