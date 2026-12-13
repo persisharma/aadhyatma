@@ -67,7 +67,11 @@ test.each([
       expect(row).toBeDefined();
       await act(async () => row.props.onPress());
     };
-    await press('Search verses, sections, and mantras');
+    const search = tree.root.findAll(n => n.props.testID === 'home-search' && typeof n.props.onPress === 'function')[0];
+    expect(search).toBeDefined();
+    expect(search.props.accessibilityRole).toBe('button');
+    expect(search.props.accessibilityLabel).toEqual(expect.stringMatching(/\S/));
+    await act(async () => search.props.onPress());
     expect(ref.getCurrentRoute()?.name).toBe('Search');
     await act(async () => tree.root.findByType(TextInput).props.onChangeText(query));
     await press(title);
