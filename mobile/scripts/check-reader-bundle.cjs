@@ -21,6 +21,10 @@ for (const book of ['bhagavatam', 'bhagavat-saptah', 'katha-vachan']) {
   }
 }
 
+// Scan each bundle once. Hermes can store strings as UTF-8 or UTF-16LE.
+const patterns = [...forbidden].flatMap(term => ['utf8', 'utf16le'].map(encoding =>
+  Buffer.from(term, encoding).toString('latin1').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+const links = new RegExp(patterns.join('|'));
 let checked = 0;
 for (const input of process.argv.slice(2)) {
   for (const file of files(input)) {
@@ -29,11 +33,8 @@ for (const input of process.argv.slice(2)) {
     if (!bytes.includes('bhagavat-saptah-entry')) continue;
     assert(bytes.includes('bhagavatam-canto-'), 'Missing the verse catalog');
     assert(bytes.includes('CC BY-SA 4.0'), 'Missing the offline licence credit');
-    for (const term of forbidden) {
-      for (const encoding of ['utf8', 'utf16le']) {
-        assert(!bytes.includes(Buffer.from(term, encoding)), 'Reader research URL in ' + file + ': ' + term);
-      }
-    }
+    const hit = links.exec(bytes.toString('latin1'));
+    assert(!hit, 'Reader research URL in ' + file + ': ' + hit?.[0]);
     console.log('PASS', file, forbidden.size, 'excluded research URLs and patterns');
     checked++;
   }

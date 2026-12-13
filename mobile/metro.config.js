@@ -5,6 +5,11 @@ const { valmikiCorpusDelivery, corpusSourceRequest } = require('./corpusDelivery
 const config = getDefaultConfig(__dirname);
 config.transformer.expoWorkerPath = config.transformerPath;
 config.transformerPath = require.resolve('./readerContentTransformer');
+// Rebuild cached modules when the editorial filter changes, even if their
+// underlying manuscript files have not changed since the previous export.
+const readerVersion = require('node:crypto').createHash('sha256')
+  .update(require('node:fs').readFileSync(config.transformerPath)).digest('hex');
+config.cacheVersion = `${config.cacheVersion}-reader-${readerVersion}`;
 
 // The Valmiki Ramayan corpus can ship as bundled ASSET files (`assets/valmiki-ramayan/*.txt`,
 // written by `scripts/build-valmiki-assets.mjs`) instead of as JS: 27 MB that would otherwise be
