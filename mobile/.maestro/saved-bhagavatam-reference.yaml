@@ -6,6 +6,7 @@ appId: com.prashantsharma.vedansh
 - runFlow: _open-reading-library.yaml
 - tapOn: { id: library-granth-srimad-bhagavatam }
 - tapOn: { id: lang-toggle-en }
+- tapOn: { id: bhagavatam-selections }
 - scrollUntilVisible:
     direction: DOWN
     element: "Canto 10 · Chapter 9\\. Yaśodā and Dāmodara\\. 3 verses\\. Tap to open\\."

@@ -220,7 +220,7 @@ is read its `paath` (full readings) goes up and its marks clear. First launch se
 saved positions (everything up to each saved verse; a text seeded complete becomes one पाठ).
 Surfaces: `LibraryCardProgress` under library cards (bar `NN% · C.V` for multi-subsection texts,
 `✓ N पाठ` chip for single texts), `GitaChapterCard` inside `<GranthProgressScope sourceId>` on the
-13 chapters screens (✓ thumb, `read / total · अंतिम N`, whole-text summary + reset), and
+regular chapter screens, `GranthChapterListing` on the four illustrated indexes (coverage bars, completion check and reset), and
 `useResumeSheetCoverage` → ResumeReadingSheet (coverage line, Next unread, All chapters, "read
 marks stay" under Start Over). Reset (long-press a library/chapter card, or the summary link) →
 `ProgressResetDialog` → clears marks only (never पाठ, never the position) → inline 6 s undo.
@@ -417,14 +417,35 @@ Story citations resolve against the selected readings first and the full Sanskri
 edition next. The story still holds its full quotation and reference. Coverage and
 the Katha Vachan inventory live in [the content parity record](../../docs/content-parity/bhagavat-saptah.md).
 
+### Shared illustrated Granth index
+
+Gita and Sundarkand supply flat chapter arrays. Bhāgavatam and Valmiki Ramayan
+supply group descriptors. Only the selected group builds its rows. Valmiki
+uses the 648 short editorial labels in `data/valmiki-ramayan/listing.ts`, paired
+in order with `sargaStarts.ts`. Each tap resolves a kāṇḍa plus an absolute
+zero-based offset. No new progress or bookmark keys are created. A previously
+saved offset must belong to that sarga before it can resume there. The existing
+asynchronous loader owns the actual text and retry state. The read store clips
+ranges on sarga reset and preserves adjacent marks and the existing undo flow.
+
+The shared art registry pairs bundled miniatures with optional published scenes
+through the app’s existing cache. Some chapters still use general manuscript or
+recurring character paintings. These remain a §3 artwork gap. Review individual
+scenes and the Hindi and English topic labels against the bundled edition before
+release. Use `granth-smoke.yaml` for both group pickers and the Gita and wishlist
+flows for flat indexes.
+
 ### Śrīmad Bhāgavatam
 
-Pustakalay → Śrīmad Bhāgavatam opens a
-virtualized catalog of the 12 skandhas. One skandha expands at a time. The six
-legacy readings with meanings keep their existing chapter IDs and destinations.
+Pustakalay → Śrīmad Bhāgavatam opens directly on the first skandha’s
+virtualized chapter list. The skandha picker switches among all 12 lists.
+A separate control opens the six readings with meanings and returns to the
+chosen skandha. These readings keep their existing chapter IDs and destinations.
+The screen joins the editorial labels in `data/bhagavatam/listing.ts` by canonical
+skandha and chapter. Navigation and progress still use the stored chapter ID.
 The 335 Sanskrit chapters load individually from the bundle and use the same
 reader, bookmark, resume, routine and read-coverage paths. Back returns to the
-expanded listing, and swiping continues to the next canonical chapter, including
+active listing, and swiping continues to the next canonical chapter, including
 across skandhas. The counter's chapter choices are scoped to the current skandha.
 Exact verse searches resolve from the manifest on demand. Daily Bhakti and
 ordinary text search continue to use the curated readings.

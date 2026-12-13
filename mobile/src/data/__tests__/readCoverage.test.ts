@@ -7,6 +7,7 @@ import {
   addRange,
   backfillFromProgress,
   coverageKey,
+  countReadInRange,
   findFirstUnread,
   firstGap,
   getChapterCoverage,
@@ -202,4 +203,15 @@ test('parseCoverage drops malformed data instead of throwing', () => {
   assert.deepEqual(parsed.read, { 'bhagavad-gita::1': [[0, 4]] });
   assert.deepEqual(parsed.paath, { 'hanuman-chalisa': 2 });
   assert.deepEqual(parsed.paathAt, { 'hanuman-chalisa': 9 });
+});
+
+test('Sarga coverage, reset and undo stay inside the selected Kanda range', () => {
+  const id = 'valmiki-ramayan';
+  const state = readAll(EMPTY_COVERAGE, id, 1, 98, 145);
+  assert.equal(countReadInRange(state, id, 1, 100, 143), 43);
+  const result = resetChapterCoverage(state, id, 1, [100, 142]);
+  assert.deepEqual(result.state.read[coverageKey(id, 1)], [[98, 99], [143, 145]]);
+  assert.equal(countReadInRange(result.state, id, 1, 100, 143), 0);
+  assert.deepEqual(result.snapshot.read[coverageKey(id, 1)], [[100, 142]]);
+  assert.deepEqual(restoreCoverage(result.state, result.snapshot), state);
 });

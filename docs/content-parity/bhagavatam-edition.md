@@ -47,3 +47,17 @@ sibling collections. Functional app endpoints remain outside this check.
 Remaining editorial review is a verse-by-verse assessment of the witness
 variants. Native reader, share and accessibility checks on iOS and Android
 are required before release.
+
+## Chapter index
+
+The Hindi and English topics are short editorial navigation labels. The subject
+order was checked against the twelve [canto indexes](https://vedabase.io/en/library/sb/)
+and the local edition’s chapter counts. The labels do not change verse text,
+reader titles, search keys, credits, or the six selections. Other reading scripts
+use the same transliteration path as Katha Vachan.
+
+All twelve skandhas have distinct offline thumbnails. Chapter rows currently use
+existing paintings of principal figures, places and scripture. Repeated paintings
+and general manuscript images remain an artwork gap under RULEBOOK §3. Replace
+these with reviewed chapter scenes as they become available. Keep the miniatures
+offline and the source links in editorial records only.

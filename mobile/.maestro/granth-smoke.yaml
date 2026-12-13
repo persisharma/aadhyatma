@@ -22,15 +22,22 @@ appId: com.prashantsharma.vedansh
     text: "Start over from the beginning"
     optional: true
 - tapOn: { id: lang-toggle-en, retryTapIfNoChange: true }
-- assertVisible: { id: bhagavatam-canto-1 }
+- assertVisible: { id: bhagavatam-chapter-1-1 }
 - assertNotVisible: { id: bhagavat-saptah-entry }
-- tapOn: { id: bhagavatam-canto-1 }
-- tapOn: 'Canto 1 · Chapter 1\. Chapter 1\. 23 verses\. Tap to open\.'
+- takeScreenshot: bhagavatam-chapters
+- tapOn: { id: bhagavatam-chapter-1-1 }
 - assertVisible: '(?s)Verse 1\.1\.1\..*'
 - swipe: { direction: LEFT }
 - assertVisible: '(?s)Verse 1\.1\.2\..*'
 - tapOn: "Back to chapters"
-- tapOn: { id: bhagavatam-canto-1 }
+- tapOn: { id: bhagavatam-canto-picker }
+- takeScreenshot: bhagavatam-cantos
+- scrollUntilVisible:
+    direction: DOWN
+    element: { id: bhagavatam-canto-12 }
+- tapOn: { id: bhagavatam-canto-12 }
+- assertVisible: { id: bhagavatam-chapter-12-1 }
+- tapOn: { id: bhagavatam-selections }
 - scrollUntilVisible:
     direction: DOWN
     element: "Canto 10 · Chapter 9\\. Yaśodā and Dāmodara\\. 3 verses\\. Tap to open\\."
@@ -78,23 +85,23 @@ appId: com.prashantsharma.vedansh
     optional: true
 - waitForAnimationToEnd
 
-# Switch the index to English so Maestro can read the kāṇḍa accessibility labels.
+# Enter on the first Sarga, then switch Kandas without traversing all the Sargas.
 - tapOn: { id: lang-toggle-en, retryTapIfNoChange: true }
-- waitForAnimationToEnd
 - extendedWaitUntil:
-    visible: "Kanda 1\\. Bala Kanda\\. 2217 shlokas\\. Tap to open\\."
+    visible: { id: valmiki-sarga-1-1 }
     timeout: 15000
-- assertVisible: "Kanda 2\\. Ayodhya Kanda\\. 4262 shlokas\\. Tap to open\\."
-
-# Scroll through the complete seven-kāṇḍa manifest and load Uttara Kāṇḍa.
+- takeScreenshot: valmiki-bala-sargas
+- tapOn: { id: valmiki-kanda-picker }
+- assertVisible: { id: valmiki-kanda-1 }
+- takeScreenshot: valmiki-kandas
 - scrollUntilVisible:
-    element:
-      text: "Kanda 7\\. Uttara Kanda\\. 3461 shlokas\\. Tap to open\\."
+    element: { id: valmiki-kanda-7 }
     direction: DOWN
     visibilityPercentage: 60
     timeout: 15000
-    centerElement: true
-- tapOn: "Kanda 7\\. Uttara Kanda\\. 3461 shlokas\\. Tap to open\\."
+- tapOn: { id: valmiki-kanda-7 }
+- assertVisible: { id: valmiki-sarga-7-1 }
+- tapOn: { id: valmiki-sarga-7-1 }
 - waitForAnimationToEnd:
     timeout: 30000
 - extendedWaitUntil:

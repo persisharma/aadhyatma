@@ -936,7 +936,26 @@ When building new components, pull tokens from the theme — never hard-code a h
 
 ## 15. Screen: Chapters Index (Gita-style modules)
 
-**Purpose.** Let the reader pick a chapter and set their reading language before entering the Reader. Used by modules whose natural unit is a chapter (Gita's 18 adhyāyas; Vālmīki Rāmāyaṇa's 7 kāṇḍas, §53; future Ramcharitmanas kāṇḍas).
+**Illustrated Granth index.** Bhagavad Gita, Sundarkand, Śrīmad Bhāgavatam and
+Valmiki Ramayan use `GranthChapterListing` and §82 `ListingCard`. The index opens on
+readable units. Use the index header with Back and listing share, language toggle,
+plain parchment, 22 pt reading gutters, 12 pt gaps and full-height 92 pt paintings.
+Show the sequence, an active-language wrapping title, the verse count and a bar
+for actual read coverage. A check marks a completed unit. Scroll the §84 progress
+summary with the list and leave Undo reachable after a long press.
+
+- Gita and Sundarkand show all 18 and 16 chapters respectively, without a selector.
+- Bhāgavatam opens on the first skandha and retains its selected-readings shortcut.
+- Valmiki opens on Bala Kanda’s Sargas. See §53 for range and resume semantics.
+- In the two hierarchical books a control above the list switches to illustrated
+  group choices. Choosing one opens its first row at the top. Back from the reader
+  returns to the active list. Share uses the complete top-level contents.
+- The reading pin and actual read coverage remain independent. A tap resumes only
+  within the requested unit. Keep a pre-hydration opening from overwriting a pin
+  recovered before an asynchronous reader mounts.
+
+**Other chapter indexes.** The regular chapter card below remains for modules
+outside these four illustrated indexes.
 
 **Layer stack:** same as Reader (Section 9, parchment + background sketch + gradient overlay + content column).
 
@@ -957,7 +976,7 @@ When building new components, pull tokens from the theme — never hard-code a h
 - Thumb: 52×52 gradient `CardThumb` holding the chapter number (Noto Serif Devanagari 22 `parchment-soft`) — a numeral is data, like a date tile, so it is exempt from the painted-thumb rule.
 - Text: chapter title in the reading language, the other language's title beneath, then meta `अध्याय N · 47 श्लोक` / `Chapter N · 47 verses`. The unit label moved from its own eyebrow into the meta line (Oct 2026) because the thumb already shows the number.
 - Right: saffron `›` chevron.
-- **Read coverage (§84)** — only inside a `GranthProgressScope` (all 13 `GitaChapterCard` chapters screens wrap their list in one): once any verse of the chapter is read, the meta becomes `अध्याय N · 23 / 43 श्लोक · अंतिम 5` (read / total in the screen's own unit, then the chapter's saved verse) over a 4 pt `ReadProgressBar` (6 pt below the meta); a **fully read** chapter swaps the numbered thumb for `CardThumb done` — a solid `saffronDeep` square with a Phosphor check (22, bold, `parchment-soft`) — and drops the bar. Long-press (or the "Reset progress" a11y action) asks to reset just that chapter. The a11y label is unchanged; coverage rides on `accessibilityValue` (`23 of 43 read` / `Complete`). Outside a scope the card shows no progress.
+- **Read coverage (§84)** — only inside a `GranthProgressScope` (the chapter screens wrap their list in one): once any verse of the chapter is read, the meta becomes `अध्याय N · 23 / 43 श्लोक · अंतिम 5` (read / total in the screen's own unit, then the chapter's saved verse) over a 4 pt `ReadProgressBar` (6 pt below the meta); a **fully read** chapter swaps the numbered thumb for `CardThumb done` — a solid `saffronDeep` square with a Phosphor check (22, bold, `parchment-soft`) — and drops the bar. Long-press (or the "Reset progress" a11y action) asks to reset just that chapter. The a11y label is unchanged; coverage rides on `accessibilityValue` (`23 of 43 read` / `Complete`). Outside a scope the card shows no progress.
 - Tap → Reader **resumes at the chapter's last-read verse** (`getChapterProgress` from the reading-progress context, `GitaChaptersIndexScreen.tsx`); a chapter with no prior progress opens at verse 1. Read coverage never changes where a chapter opens.
 
 **Ordering.** Chapters appear in numerical order 1–18. No sorting.
@@ -3068,10 +3087,13 @@ read-aloud and bookmarks always receive a real meaning. A Hindi/gu/kn reader the
 English meaning on those 80 verses until the Gita Press Hindi is captured; never fill them from
 memory or machine translation (§11.3/§11.13).
 
-**Structure.** Standard chaptered-Granth pipeline (§15 chapters index → §9 reader), one chapter
-per kāṇḍa. The chapters index passes `chapterLabelHi/En="काण्ड"/"Kanda"` and
-`unitLabelHi/En="श्लोक"/"shlokas"` (plus `unitLabelEnSingular="shloka"`) to `GitaChapterCard` — the
-card's defaults are the Gita's अध्याय / verses, which would mislabel a kāṇḍa:
+**Structure.** The reader, bookmarks and progress store use one chapter per
+kāṇḍa. The illustrated index (§15) uses the existing sarga start table to show a
+chapter list inside that kāṇḍa. Each row spans its own start through the verse
+before the next start, or through the final verse of the kāṇḍa. A pin outside
+that range opens the row at its start. The sarga long press clears only that
+range. Long pressing the kāṇḍa in the picker still resets the whole kāṇḍa.
+Neither operation clears a saved position or full-reading count.
 
 | # | `titleHi` | `titleEn` | Sargas | Verse records |
 |---|---|---|---:|---:|
@@ -5200,9 +5222,13 @@ The header, counter, chapter titles and buttons follow the interface language.
   `KathaVachanChapters`. The first §8 ListCard opens Bhagavat Katha Saptah (7 days,
   36 stories). The scope line below it counts the separate Hindi manuscript.
   Its 19 chapters use §82 ListingCard with a story count and saved progress.
-  The Śrīmad Bhāgavatam entry opens a verse catalog with 12 expandable skandhas
-  and six selected readings with meanings beneath them. Both continue to use
-  the shared verse reader. Story citations open a reading within the same stack.
+  Śrīmad Bhāgavatam shows the first skandha’s chapter cards immediately.
+  Above the list, the skandha control opens 12 illustrated choices and the
+  adjacent control switches to the six selected readings with meanings.
+  Selecting a skandha starts its virtualized list at the first chapter.
+  Returning from selected readings restores the chosen skandha. Use §82
+  full-height thumbnails, wrapping topic titles and counts on all three lists.
+  Both reading modes continue to use the shared verse reader. Story citations open a reading within the same stack.
 - `KathaVachanReader` reuses the shared reader shell: `ReaderHeader`, `ReaderPageCounter`,
   `ReadingProgressBar`, bookmark/share, auto-slide and the §56 read-aloud control
   (`contentLanguage: 'hi'`). Each story is one `KathaVachanPage` (title, reference, full body) that
