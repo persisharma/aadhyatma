@@ -2,6 +2,7 @@ import cf from 'cloudfront';
 
 const store = cf.kvs();
 const path = '/mobile/social/instagram-latest.json';
+const enabledKey = 'home-social-banner-enabled';
 const key = 'instagram-latest-v1';
 
 async function handler(event) {
@@ -11,14 +12,15 @@ async function handler(event) {
     return { statusCode: 405, headers: { allow: { value: 'GET, HEAD' } } };
   }
   try {
-    if (!(await store.exists(key))) {
+    if (!(await store.exists(enabledKey)) || (await store.get(enabledKey)) !== 'true' ||
+        !(await store.exists(key))) {
       return { statusCode: 204, headers: { 'cache-control': { value: 'no-store' } } };
     }
     const value = await store.get(key);
     const response = {
       statusCode: 200,
       headers: {
-        'cache-control': { value: 'public, max-age=60' },
+        'cache-control': { value: 'no-store' },
         'content-type': { value: 'application/json; charset=utf-8' },
       },
     };

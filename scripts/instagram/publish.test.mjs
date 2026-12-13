@@ -6,7 +6,7 @@ import {
   getVisibleInstagramItem, INSTAGRAM_FEED_KEY, INSTAGRAM_FEED_PATH, INSTAGRAM_ITEM_MAX_AGE_MS,
   parseInstagramSnapshot,
 } from '../../mobile/src/social/instagramFeedContract.ts';
-import { encodeSnapshot, makeSnapshot, readAccountMedia, readConfirmedReels } from './publish.mjs';
+import { BANNER_ENABLED_KEY, encodeSnapshot, makeSnapshot, readAccountMedia, readConfirmedReels, runPublisher } from './publish.mjs';
 import { MAX_META_REQUESTS_PER_SYNC, MetaCooldown, metaCooldownUntil, syncWithMetaCooldown } from './metaRateLimit.mjs';
 
 const now = Date.parse('2026-12-13T06:00:00Z');
@@ -149,31 +149,84 @@ test('reserves 25 minutes before calling Meta and does not call if the guard is 
   assert.equal(calls, 1);
 });
 
+test('one operator key gates Meta calls and does not reset the cooldown or block manual clearing', async () => {
+  let enabled;
+  let calls = 0;
+  let writes = 0;
+  let reservedUntil = 0;
+  const store = {
+    get(key) {
+      assert.equal(key, BANNER_ENABLED_KEY);
+      return enabled;
+    },
+    readNextMetaSync: () => reservedUntil,
+    writeNextMetaSync: until => { reservedUntil = until; },
+    publish: () => { writes += 1; },
+  };
+  const env = { INSTAGRAM_ACCOUNT_ID: '999', INSTAGRAM_API_VERSION: 'v26.0', INSTAGRAM_ACCESS_TOKEN: 'fixture' };
+  const fetcher = async url => {
+    calls += 1;
+    return Response.json(url.pathname.endsWith('/me') ? { id: '999', username: 'vedansh.app' } : { data: [] });
+  };
+  for (enabled of [undefined, 'false', 'TRUE', '1']) await runPublisher(store, env, fetcher);
+  assert.deepEqual([calls, writes, reservedUntil], [0, 0, 0]);
+  await runPublisher(store, { INSTAGRAM_SYNC_MODE: 'clear' }, fetcher);
+  assert.deepEqual([calls, writes], [0, 1]);
+  enabled = 'true';
+  await runPublisher(store, env, fetcher);
+  assert.deepEqual([calls, writes], [2, 2]);
+  enabled = 'false';
+  await runPublisher(store, env, fetcher);
+  enabled = 'true';
+  await runPublisher(store, env, fetcher);
+  assert.deepEqual([calls, writes], [2, 2]);
+});
+
 test('CloudFront serves the contract, with separate absence and error responses', async () => {
   const source = readFileSync(new URL('./cloudfront-function.js', import.meta.url), 'utf8')
     .replace("import cf from 'cloudfront';", '');
   const snapshot = encodeSnapshot(makeSnapshot([reel], selection));
+  let enabled;
   let available = true;
+  let snapshotReads = 0;
   let fail = false;
   const handler = vm.runInNewContext(source + '\nhandler', {
     cf: { kvs: () => ({
       exists: async key => {
-        assert.equal(key, INSTAGRAM_FEED_KEY);
         if (fail) throw new Error('read unavailable');
+        if (key === BANNER_ENABLED_KEY) return enabled !== undefined;
+        assert.equal(key, INSTAGRAM_FEED_KEY);
+        snapshotReads += 1;
         return available;
       },
       get: async key => {
+        if (key === BANNER_ENABLED_KEY) return enabled;
         assert.equal(key, INSTAGRAM_FEED_KEY);
         return snapshot;
       },
     }) },
   });
   const call = method => handler({ request: { method, uri: INSTAGRAM_FEED_PATH } });
+  for (enabled of [undefined, 'false', 'TRUE', '1']) {
+    for (const method of ['GET', 'HEAD']) {
+      const hidden = await call(method);
+      assert.equal(hidden.statusCode, 204);
+      assert.equal(hidden.body, undefined);
+      assert.equal(hidden.headers['cache-control'].value, 'no-store');
+    }
+  }
+  assert.equal(snapshotReads, 0);
+  enabled = 'true';
   const get = await call('GET');
+  assert.equal(get.headers['cache-control'].value, 'no-store');
   assert.equal(get.statusCode, 200);
   assert.equal(parseInstagramSnapshot(get.body.data)?.item?.id, reel.id);
   assert.equal((await call('HEAD')).body, undefined);
   assert.equal((await call('DELETE')).statusCode, 405);
+  enabled = 'false';
+  assert.equal((await call('GET')).statusCode, 204);
+  enabled = 'true';
+  assert.equal((await call('GET')).statusCode, 200);
   available = false;
   assert.equal((await call('GET')).statusCode, 204);
   fail = true;

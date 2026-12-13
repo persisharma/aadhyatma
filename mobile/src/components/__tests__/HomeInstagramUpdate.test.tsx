@@ -194,13 +194,74 @@ test('a failed Facebook profile handoff leaves the button available to retry', a
   expect(control('home-instagram-open')).toBeDefined();
 });
 
-test('keeps a fresh cached card offline, then hides it when last verification expires', async () => {
+test('disabling hides the whole card, clears its cache and allows an unseen item after re-enable', async () => {
+  await mount();
+  expect(control('home-follow-facebook')).toBeDefined();
+  testFetch.mockResolvedValueOnce({ status: 204 });
+  await tick(5 * 60 * 1000);
+  for (const id of ['home-instagram-update', 'home-instagram-open', 'home-follow-instagram', 'home-follow-facebook']) {
+    expect(found(id)).toHaveLength(0);
+  }
+  expect(await AsyncStorage.getItem('vedansh:home-instagram:v1:snapshot')).toBeNull();
+  await unmount();
+  testFetch.mockRejectedValueOnce(new Error('offline'));
+  await mount();
+  expect(found('home-instagram-update')).toHaveLength(0);
+  await tick(5 * 60 * 1000);
+  expect(control('home-instagram-open')).toBeDefined();
+  expect(control('home-follow-instagram')).toBeDefined();
+  expect(control('home-follow-facebook')).toBeDefined();
+});
+
+test('a cold start waits for the switch check and preserves dismissed IDs across toggles', async () => {
+  await mount();
+  await act(async () => control('home-instagram-dismiss').props.onPress());
+  testFetch.mockResolvedValueOnce(feed(second));
+  await tick(5 * 60 * 1000);
+  await unmount();
+  let disable = () => {};
+  testFetch.mockImplementationOnce(() => new Promise(resolve => { disable = () => resolve({ status: 204 }); }));
+  await mount();
+  expect(found('home-instagram-open')).toHaveLength(0);
+  await act(async () => disable());
+  await tick(5 * 60 * 1000);
+  expect(found('home-instagram-open')).toHaveLength(0);
+  expect(testFetch).toHaveBeenCalledTimes(4);
+});
+
+test('offline visibility ends five minutes after the last successful check even across restarts', async () => {
   await mount();
   await unmount();
   testFetch.mockRejectedValue(new Error('offline'));
   await mount();
   expect(control('home-instagram-open')).toBeDefined();
-  await tick(2 * HOUR);
+  await tick(5 * 60 * 1000 - 1);
+  expect(control('home-instagram-open')).toBeDefined();
+  await tick(1);
+  expect(found('home-instagram-open')).toHaveLength(0);
+  await unmount();
+  await mount();
+  expect(found('home-instagram-open')).toHaveLength(0);
+});
+
+test('a slow refresh keeps the row stable until the switch expires and cannot extend it offline', async () => {
+  await mount();
+  testFetch.mockImplementationOnce((_url, { signal }) => new Promise((_resolve, reject) => {
+    signal.addEventListener('abort', () => reject(new Error('timed out')));
+  }));
+  await tick(5 * 60 * 1000 - 1);
+  expect(testFetch).toHaveBeenCalledTimes(2);
+  expect(control('home-instagram-open')).toBeDefined();
+  await tick(1);
+  expect(found('home-instagram-update')).toHaveLength(0);
+});
+
+test('repeated successful checks cannot extend the two-hour verification window', async () => {
+  testFetch.mockImplementation(async () => feed({ ...first, publicSince: NOW - 3 * HOUR }, NOW - 2 * HOUR + 6 * 60 * 1000));
+  await mount();
+  await tick(5 * 60 * 1000);
+  expect(control('home-instagram-open')).toBeDefined();
+  await tick(60 * 1000);
   expect(found('home-instagram-open')).toHaveLength(0);
 });
 

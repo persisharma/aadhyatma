@@ -16,6 +16,7 @@ const MEDIA_FIELDS = 'id,media_type,permalink,media_url,thumbnail_url,timestamp,
 const MAX_MEDIA_PAGES = 3;
 const MAX_CONFIRMED_REELS = 20;
 const PAGE_SIZE = 50;
+export const BANNER_ENABLED_KEY = 'home-social-banner-enabled';
 const RATE_KEY = 'instagram-meta-next-sync-v1';
 
 function canonicalPermalink(raw) {
@@ -174,7 +175,7 @@ function createCloudFrontStore(arn) {
       return JSON.parse(aws('get-key', ['--key', key, '--output', 'json'])).Value;
     } catch (error) {
       if (/ResourceNotFoundException/.test(String(error.stderr))) return undefined;
-      throw new Error('CloudFront rate state could not be read');
+      throw new Error('CloudFront key could not be read');
     }
   };
 
@@ -199,6 +200,7 @@ function createCloudFrontStore(arn) {
   };
 
   return {
+    get,
     readNextMetaSync() {
       const raw = get(RATE_KEY);
       if (raw === undefined) return 0;
@@ -213,24 +215,29 @@ function createCloudFrontStore(arn) {
   };
 }
 
-async function main() {
+export async function runPublisher(store, env, fetcher = fetch) {
   const now = Date.now();
-  const mode = process.env.INSTAGRAM_SYNC_MODE || 'sync';
-  const store = createCloudFrontStore(process.env.INSTAGRAM_KVS_ARN);
+  const mode = env.INSTAGRAM_SYNC_MODE || 'sync';
   let snapshot;
   if (mode === 'clear') {
     snapshot = { version: 1, verifiedAt: now, item: null };
   } else if (mode === 'sync') {
-    const confirmations = readConfirmedReels(process.env.INSTAGRAM_PUBLIC_REELS);
-    const reelVisibility = process.env.INSTAGRAM_REEL_VISIBILITY || 'confirmed-only';
+    // The operator owns this key. Sync and clear never overwrite it.
+    if (store.get(BANNER_ENABLED_KEY) !== 'true') {
+      console.log('Home social banner disabled. Skipping Meta sync.');
+      return;
+    }
+    const confirmations = readConfirmedReels(env.INSTAGRAM_PUBLIC_REELS);
+    const reelVisibility = env.INSTAGRAM_REEL_VISIBILITY || 'confirmed-only';
     if (!['confirmed-only', 'verified-account-media'].includes(reelVisibility)) {
       throw new Error('Invalid Instagram reel visibility mode');
     }
     const result = await syncWithMetaCooldown(store, async () => {
       const records = await readAccountMedia({
-        accountId: process.env.INSTAGRAM_ACCOUNT_ID,
-        version: process.env.INSTAGRAM_API_VERSION,
-        token: process.env.INSTAGRAM_ACCESS_TOKEN,
+        fetcher,
+        accountId: env.INSTAGRAM_ACCOUNT_ID,
+        version: env.INSTAGRAM_API_VERSION,
+        token: env.INSTAGRAM_ACCESS_TOKEN,
         now,
         confirmations,
         reelVisibility,
@@ -250,6 +257,7 @@ async function main() {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const main = async () => runPublisher(createCloudFrontStore(process.env.INSTAGRAM_KVS_ARN), process.env);
   main().catch(error => {
     // Log only safe messages; Graph errors can carry credentials in request details.
     console.error(error instanceof Error ? error.message : 'Instagram sync failed');
