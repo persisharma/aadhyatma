@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { InstagramLogoIcon } from 'phosphor-react-native/src/icons/InstagramLogo';
 import { FacebookLogoIcon } from 'phosphor-react-native/src/icons/FacebookLogo';
-import { pendingSocialPlatforms } from '@/data/engagementPrompts';
+import { pendingSocialPlatforms, socialFollowLabel, socialPlatformName } from '@/data/engagementPrompts';
 import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
 import { pick, isDevanagariLang } from '@/utils/localize';
@@ -232,7 +232,7 @@ export default function RatingPromptSheet() {
           kn: 'ದಿನದ ಸುವಿಚಾರಗಳು, ಹಬ್ಬದ ಕಥೆಗಳು ಮತ್ತು ಭಕ್ತಿಗಾಗಿ ನಮ್ಮ ಪುಟಗಳನ್ನು ಫಾಲೋ ಮಾಡಿ.', mr: 'रोजचे सुविचार, सणांच्या कथा आणि भक्तीसाठी आमची पेजेस फॉलो करा.', te: 'రోజువారీ సువిచారాలు, పండుగ కథలు మరియు భక్తి కోసం మా పేజీలను ఫాలో చేయండి.' })}
       </Text>
       {pendingSocialPlatforms(state.social).map((platform) => {
-        const name = platform === 'instagram' ? 'Instagram' : 'Facebook';
+        const name = socialPlatformName(platform);
         const Icon = platform === 'instagram' ? InstagramLogoIcon : FacebookLogoIcon;
         return (
           <View key={platform} style={[styles.socialRow, { borderColor: colors.divider, borderRadius: radii.md }]}>
@@ -246,8 +246,7 @@ export default function RatingPromptSheet() {
                 <Icon size={24} color={colors.onPrimary} />
               </View>
               <Text style={[styles.primaryText, styles.socialLabel, { color: colors.onPrimary, fontFamily: titleFont }]}>
-                {pick(lang, { hi: `${name} पर फ़ॉलो करें`, en: `Follow on ${name}`,
-                  gu: `${name} પર ફૉલો કરો`, kn: `${name} ನಲ್ಲಿ ಫಾಲೋ ಮಾಡಿ`, mr: `${name} वर फॉलो करा`, te: `${name}లో ఫాలో చేయండి` })}
+                {socialFollowLabel(lang, platform)}
               </Text>
             </Pressable>
             <Pressable accessibilityRole="button" accessibilityLabel={`I already follow Vedansh on ${name}`}

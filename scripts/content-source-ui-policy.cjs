@@ -11,6 +11,7 @@ const internalCopy = /(?:\bPRD-\d+|source[- ]verified|स्रोत[- ](?:स�
 const handoffOwners = new Set([
   'mobile/src/screens/MoreScreen.tsx',
   'mobile/src/screens/DaanDirectoryDetailScreen.tsx',
+  'mobile/src/components/home/HomeInstagramUpdate.tsx',
   'mobile/src/components/video/DockedYouTubePlayer.tsx',
   'mobile/src/contexts/RatingPromptContext.tsx',
 ]);
