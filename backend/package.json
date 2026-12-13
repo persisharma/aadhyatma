@@ -8,7 +8,7 @@
     "build": "next build",
     "start": "next start",
     "test": "jest",
-    "test:home-social": "node --test ops/home-social.test.mjs",
+    "test:home-social": "node --test ops/home-social.checks.mjs",
     "prisma:generate": "prisma generate",
     "prisma:validate": "prisma validate"
   },
