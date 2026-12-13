@@ -43,6 +43,9 @@ import { emitEvent } from '@/analytics/eventBus';
 // The illustrated card sits below the category grid. Load its art and copy in
 // a separate chunk so the Home launch graph stays within its byte budget.
 const HomeSetupNudge = React.lazy(() => import('@/components/DailyBhaktiNudge'));
+const HomeInstagramUpdate = React.lazy(() => import('@/components/home/HomeInstagramUpdate'));
+const hasInstagramFeed = !!process.env.EXPO_PUBLIC_INSTAGRAM_FEED_URL ||
+  (__DEV__ && process.env.EXPO_PUBLIC_E2E_INSTAGRAM_FEED === '1');
 const SanatanHomeCard = React.lazy(() => import('@/components/SanatanHomeCard'));
 const KidsStoriesHomeCard = React.lazy(() => import('@/components/KidsStoriesHomeCard'));
 
@@ -437,6 +440,7 @@ export default function HomeScreen({ navigation }: Props) {
 
           <TodayStrip />
           <React.Suspense fallback={null}><HomeSetupNudge home previewLines={[]} /></React.Suspense>
+          {hasInstagramFeed && <React.Suspense fallback={null}><HomeInstagramUpdate /></React.Suspense>}
           <React.Suspense fallback={null}><DeityDayLinks /></React.Suspense>
           <React.Suspense fallback={null}><TodayRecommendationsRow horizontalGutter={gridPadding} /></React.Suspense>
           <React.Suspense fallback={<View style={{minHeight:198}} />}><FeaturedReadings navigation={navigation} width={gridWidth} largeText={largeText} launcherHeight={launcherHeight}/></React.Suspense>

@@ -1,0 +1,127 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import vm from 'node:vm';
+import {
+  getVisibleInstagramItem, INSTAGRAM_FEED_KEY, INSTAGRAM_FEED_PATH, INSTAGRAM_ITEM_MAX_AGE_MS,
+  parseInstagramSnapshot,
+} from '../../mobile/src/social/instagramFeedContract.ts';
+import { encodeSnapshot, makeSnapshot, readAccountMedia, readConfirmedReels } from './publish.mjs';
+
+const now = Date.parse('2026-12-13T06:00:00Z');
+const minute = 60_000;
+const photo = {
+  id: '100', media_type: 'IMAGE', timestamp: new Date(now - 10 * minute).toISOString(),
+  permalink: 'https://www.instagram.com/p/publicPost/?igsh=example',
+  media_url: 'https://scontent.cdninstagram.com/path/photo.jpg?test=1',
+};
+const reel = {
+  id: '101', media_type: 'VIDEO', timestamp: new Date(now - 5 * minute).toISOString(),
+  permalink: 'https://www.instagram.com/reel/publicReel/',
+  thumbnail_url: 'https://scontent.cdninstagram.com/path/reel.jpg',
+};
+const selection = { now, confirmations: new Map(), reelVisibility: 'verified-account-media' };
+
+test('latest eligible media wins even when an older pinned item arrives first', () => {
+  const older = { ...photo, id: '90', timestamp: new Date(now - INSTAGRAM_ITEM_MAX_AGE_MS).toISOString() };
+  const result = makeSnapshot([older, reel, photo], selection);
+  assert.equal(result.item?.id, reel.id);
+  const syncAgain = makeSnapshot([photo, reel], { ...selection, now: now + 30 * minute });
+  assert.equal(syncAgain.item?.id, result.item?.id);
+  assert.equal(syncAgain.item?.publicSince, result.item?.publicSince);
+  assert.equal(syncAgain.verifiedAt, now + 30 * minute);
+  const newerPost = { ...photo, timestamp: new Date(now).toISOString() };
+  assert.equal(makeSnapshot([reel, newerPost], selection).item?.id, photo.id);
+});
+
+test('confirmed-only skips unverified video and accepts owner-confirmed public time', () => {
+  const legacyVideo = { ...reel, permalink: 'https://www.instagram.com/p/legacyVideo/' };
+  const defaultSelection = { ...selection, reelVisibility: 'confirmed-only' };
+  assert.equal(makeSnapshot([legacyVideo, photo], defaultSelection).item?.id, photo.id);
+  const trial = { ...reel, timestamp: new Date(now - 2 * INSTAGRAM_ITEM_MAX_AGE_MS).toISOString() };
+  const confirmations = readConfirmedReels(JSON.stringify({ [trial.id]: new Date(now - minute).toISOString() }));
+  const { item } = makeSnapshot([trial, photo], { ...defaultSelection, confirmations });
+  assert.equal(item?.kind, 'reel');
+  assert.equal(item?.publicSince, now - minute);
+});
+
+test('invalid or expired entries are skipped and oversized covers are optional', () => {
+  const future = { ...reel, timestamp: new Date(now + 1).toISOString() };
+  const external = { ...photo, permalink: 'https://www.instagram.com.example.com/p/example/' };
+  const old = { ...photo, timestamp: new Date(now - INSTAGRAM_ITEM_MAX_AGE_MS).toISOString() };
+  assert.deepEqual(makeSnapshot([future, external, old], selection), { version: 1, verifiedAt: now, item: null });
+  const cover = 'https://scontent.cdninstagram.com/' + 'x'.repeat(955);
+  const raw = makeSnapshot([{ ...photo, media_url: cover }], selection);
+  assert.equal(raw.item?.thumbnailUrl, cover);
+  const compact = parseInstagramSnapshot(encodeSnapshot(raw));
+  assert.equal(compact?.item?.thumbnailUrl, undefined);
+  assert.equal(compact?.item?.permalink, 'https://www.instagram.com/p/publicPost/');
+  assert.equal(getVisibleInstagramItem(compact, new Map(), now)?.id, photo.id);
+});
+
+test('Graph paging stays on the official origin and confirms a promoted trial outside the creation window', async () => {
+  const urls = [];
+  const data = [
+    { user_id: '999', username: 'vedansh.app' },
+    { data: [photo], paging: { next: 'https://example.test/outside', cursors: { after: 'safe-cursor' } } },
+    { data: [] },
+    { ...reel, username: 'vedansh.app' },
+  ];
+  const found = await readAccountMedia({
+    fetcher: async (url, options) => {
+      urls.push(url);
+      assert.equal(options.headers.Authorization, 'Bearer fixture-token');
+      assert.equal(url.origin, 'https://graph.instagram.com');
+      assert.equal(url.searchParams.has('access_token'), false);
+      return Response.json(data.shift());
+    },
+    accountId: '999', version: 'v26.0', token: 'fixture-token', now,
+    confirmations: new Map([[reel.id, now - minute]]),
+  });
+  assert.equal(urls[2].searchParams.get('after'), 'safe-cursor');
+  assert.equal(urls[3].pathname, '/v26.0/101');
+  assert.deepEqual(found.map(item => item.id), ['100', '101']);
+});
+
+test('account mismatch or upstream error fails sync without a replacement snapshot', async () => {
+  const options = { accountId: '999', version: 'v26.0', token: 'fixture-token', now, confirmations: new Map() };
+  await assert.rejects(readAccountMedia({
+    ...options, fetcher: async () => Response.json({ user_id: '999', username: 'other' }),
+  }), /does not match/);
+  await assert.rejects(readAccountMedia({
+    ...options, fetcher: async () => new Response(null, { status: 429 }),
+  }), /HTTP 429/);
+});
+
+test('CloudFront serves the contract, with separate absence and error responses', async () => {
+  const source = readFileSync(new URL('./cloudfront-function.js', import.meta.url), 'utf8')
+    .replace("import cf from 'cloudfront';", '');
+  const snapshot = encodeSnapshot(makeSnapshot([reel], selection));
+  let available = true;
+  let fail = false;
+  const handler = vm.runInNewContext(source + '\nhandler', {
+    cf: { kvs: () => ({
+      exists: async key => {
+        assert.equal(key, INSTAGRAM_FEED_KEY);
+        if (fail) throw new Error('read unavailable');
+        return available;
+      },
+      get: async key => {
+        assert.equal(key, INSTAGRAM_FEED_KEY);
+        return snapshot;
+      },
+    }) },
+  });
+  const call = method => handler({ request: { method, uri: INSTAGRAM_FEED_PATH } });
+  const get = await call('GET');
+  assert.equal(get.statusCode, 200);
+  assert.equal(parseInstagramSnapshot(get.body.data)?.item?.id, reel.id);
+  assert.equal((await call('HEAD')).body, undefined);
+  assert.equal((await call('DELETE')).statusCode, 405);
+  available = false;
+  assert.equal((await call('GET')).statusCode, 204);
+  fail = true;
+  assert.equal((await call('GET')).statusCode, 503);
+  const other = { uri: '/other', method: 'GET' };
+  assert.equal(await handler({ request: other }), other);
+});

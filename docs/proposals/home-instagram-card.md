@@ -32,10 +32,36 @@ Use **View post** for a photo or carousel. Open the specific HTTPS permalink usi
 
 CloudFront serves the public feed. The scheduled job updates it without a new app backend service, and the mobile feature can keep the card hidden while production credentials and route configuration are pending.
 
+## Configure the live feed
+
+1. In Meta for Developers, connect the public Creator account to Instagram Login with `instagram_business_basic`. Confirm that `/me?fields=user_id,username` returns the expected account and that its media collection returns the needed fields. Put the access token in the GitHub `instagram-feed` environment secret `INSTAGRAM_ACCESS_TOKEN`. Record its expiry and rotate the secret before expiry. The app does not receive the token.
+2. Create a dedicated CloudFront KeyValueStore and associate it with [the CloudFront Function](../../scripts/instagram/cloudfront-function.js) using JavaScript runtime 2.0. Publish the function, then associate it with a viewer-request behavior for `/mobile/social/instagram-latest.json` on the intended distribution. Configure the behavior for HTTPS GET/HEAD. The function returns the snapshot from `instagram-latest-v1`, 204 when the key is absent, and 503 on a store failure. Test the function with a staged value and verify the real distribution URL.
+3. Configure a GitHub OIDC role trusted by the `persisharma/aadhyatma` repository's `instagram-feed` environment. Restrict that environment to `main`. Give the role `cloudfront-keyvaluestore:DescribeKeyValueStore` and `cloudfront-keyvaluestore:PutKey` on the dedicated store. Set the environment variables below. The scheduled workflow targets roughly 30-minute intervals.
+
+| GitHub setting | Value |
+| --- | --- |
+| Environment variable `INSTAGRAM_KVS_ARN` | Dedicated CloudFront KeyValueStore ARN |
+| Environment variable `INSTAGRAM_KVS_ROLE_ARN` | Role used by the workflow through OIDC |
+| Environment variable `INSTAGRAM_ACCOUNT_ID` | Account ID returned by Instagram Login for `@vedansh.app` |
+| Environment variable `INSTAGRAM_API_VERSION` | Tested Graph API version, in `vNN.0` form |
+| Environment variable `INSTAGRAM_REEL_VISIBILITY` | `confirmed-only` by default. Change to `verified-account-media` only after the live acceptance check below. |
+| Environment variable `INSTAGRAM_PUBLIC_REELS` | Optional JSON map from numeric media ID to the confirmed first-public time in UTC ISO format. Use it for owner-confirmed reels, including promotions outside the creation window. Remove entries after they expire. |
+| Repository variable `INSTAGRAM_FEED_PUBLISH_ENABLED` | Set to `true` after staging verification to allow scheduled and manual sync on `main`. |
+
+The sync uses the same 48-hour cutoff independently of CloudFront's 60-second response cache. A recent owner-confirmed reel can be looked up by ID if it was created outside the account-media window. Meta's timestamp is the media creation time. Switch to `verified-account-media` only if a normal reel appears, an unpublished trial stays out, and a promoted trial's timing is handled correctly. If the API cannot make that distinction, keep `confirmed-only` and confirm each public reel. Photos and carousels continue to sync automatically in both modes.
+
+After verifying the fixture and the live JSON response, set `EXPO_PUBLIC_INSTAGRAM_FEED_URL` to that exact HTTPS route in the intended app build or update environment. A missing URL leaves the mobile card disabled. To turn off a live feed, disable `INSTAGRAM_FEED_PUBLISH_ENABLED` and run the workflow's `clear` mode on `main`. This publishes an empty snapshot. Home checks after mounting, on foreground within its five-minute fetch interval, and every five minutes while focused.
+
 ## Before enabling the card
 
 - Verify a normal photo, carousel and reel from the connected account. Check trial-only and shared-with-everyone behavior, content removal, an absent thumbnail and sync failure. Verify the actual CloudFront route, freshness and empty-state behavior before enabling the app.
 - Cover the Home entry on iOS and Android, the Instagram app and browser handoff, cold restart, foreground refresh, dismiss, cache expiry and missing metadata. Verify supported languages, Standard and Large reading sizes, compact widths, enlarged system text, and screen-reader labels.
 - Test URL validation, age boundaries, state persistence, repeated syncs, competing requests and startup impact. Update the matching design and integration documentation with the implementation.
+
+### Verification commands
+
+- Publisher and function contract: `node --test scripts/instagram/*.test.mjs` from the repository root with current Node 22 or later.
+- Mobile interaction, lifecycle and persistence: `npx jest --config jest.config.js --runInBand src/components/__tests__/HomeInstagramUpdate.test.tsx` from `mobile/`.
+- Native fixture: from `mobile/`, start the isolated development Metro process with `EXPO_PUBLIC_E2E_INSTAGRAM_FEED=1`. Run `maestro test -e INSTAGRAM_FEED_FIXTURE=1 -e METRO_PORT=8084 .maestro/home-instagram-smoke.yaml` against the device attached to that process. The fixture uses its own storage keys and is available only in a development bundle. Use a real test post for the external app/browser handoff, cover download, and visual checks.
 
 Sources: [Meta Instagram Login](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login), [Meta media reference](https://developers.facebook.com/documentation/instagram-platform/reference/instagram-media), [Meta trial reels](https://about.fb.com/news/2024/12/trial-reels-try-content-non-followers-first-see-what-perfoms-best/), [AWS CloudFront KeyValueStore](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/kvs-with-functions.html), [GitHub Actions scheduling](https://docs.github.com/en/actions/how-tos/troubleshoot-workflows).

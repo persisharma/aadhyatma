@@ -53,6 +53,8 @@ Celestial decorations use the separate `CelestialChakra.tsx` registry: one detai
 
 **Home Rashifal motif.** `mobile/assets/decorations/rashifal-motif/` preserves the source PNG and ships the 102px transparent WebP in Home’s 34dp decorative frame. Its local manifest records source and export hashes, dimensions, byte count and export command. The banner needs no CDN lookup, and its localized title owns the accessible label.
 
+**Home Instagram update.** Only the scheduled publisher reads Meta. The app consumes one bounded, versioned CloudFront snapshot with a canonical Instagram HTTPS media link, a media ID, an optional Meta cover URL and separate public and verification times. Hide items at 48 hours and discard cached snapshots at two hours. A successful open or dismissal is recorded locally by media ID. Hydrate that state before showing the card. An unavailable cover falls back to the Instagram icon. Keep the publish job and mobile feed opt-in until the connected account, CloudFront route and public reel eligibility have been verified. See [the rollout contract](docs/proposals/home-instagram-card.md) and design.md §18.
+
 ## 0.3 Never cut a build, release, or OTA without explicit approval
 
 Native builds and store/OTA releases are outward-facing and quota-limited — never start one on your own initiative. Ask first, every time.

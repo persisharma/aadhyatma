@@ -1,0 +1,29 @@
+# For the card journey, run the development Metro bundle with
+# EXPO_PUBLIC_E2E_INSTAGRAM_FEED=1 and pass -e INSTAGRAM_FEED_FIXTURE=1.
+# With a normal unconfigured bundle the card is absent.
+appId: com.prashantsharma.vedansh
+---
+- runFlow: _launch.yaml
+- runFlow:
+    when:
+      true: "${typeof INSTAGRAM_FEED_FIXTURE === 'undefined'}"
+    commands:
+      - assertNotVisible: { id: home-instagram-open }
+- runFlow:
+    when:
+      true: "${typeof INSTAGRAM_FEED_FIXTURE !== 'undefined' && INSTAGRAM_FEED_FIXTURE === '1'}"
+    commands:
+      - extendedWaitUntil:
+          visible: { id: home-instagram-open }
+          timeout: 15000
+      - assertVisible: { id: home-instagram-dismiss }
+      - tapOn: { id: home-instagram-dismiss }
+      - assertNotVisible: { id: home-instagram-open }
+      - stopApp
+      - launchApp:
+          arguments:
+            RCT_jsLocation: "${typeof METRO_PORT === 'undefined' ? '127.0.0.1:8084' : '127.0.0.1:' + METRO_PORT}"
+      - extendedWaitUntil:
+          visible: { id: home-rashifal }
+          timeout: 30000
+      - assertNotVisible: { id: home-instagram-open }
