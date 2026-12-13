@@ -4,15 +4,20 @@ import { AppState, Alert, Linking, type AppStateStatus } from 'react-native';
 import TestRenderer, { act } from 'react-test-renderer';
 
 import HomeInstagramUpdate from '@/components/home/HomeInstagramUpdate';
+import { ENGAGEMENT_PROMPTS, newSocialPromptState } from '@/data/engagementPrompts';
 import type { Lang } from '@/data/gita/language';
 import { getVisibleInstagramItem, type InstagramSnapshot } from '@/social/instagramFeedContract';
 
 let mockLang: Lang = 'en';
 let mockFocused = true;
+let mockSocial = newSocialPromptState();
 jest.mock('expo/virtual/env', () => ({
   env: { EXPO_PUBLIC_INSTAGRAM_FEED_URL: 'https://cdn.example.test/mobile/social/instagram-latest.json' },
 }));
 jest.mock('@/data/gita/language', () => ({ useGitaLanguage: () => ({ lang: mockLang }) }));
+jest.mock('@/contexts/RatingPromptContext', () => ({
+  useRatingPrompt: () => ({ state: { social: mockSocial } }),
+}));
 jest.mock('@react-navigation/native', () => ({ useIsFocused: () => mockFocused }));
 jest.mock('@/utils/runWhenIdle', () => ({
   runWhenIdle: (task: () => void) => {
@@ -42,6 +47,7 @@ const second: NonNullable<InstagramSnapshot['item']> = {
 const testFetch = jest.fn();
 const previousFetch = global.fetch;
 const initialAppState = AppState.currentState;
+const facebookPage = ENGAGEMENT_PROMPTS.facebookUrl;
 let tree: TestRenderer.ReactTestRenderer | undefined;
 let notifyAppState: (state: AppStateStatus) => void;
 const feed = (item: InstagramSnapshot['item'], verifiedAt = Date.now()) => ({
@@ -77,6 +83,8 @@ beforeEach(async () => {
   await AsyncStorage.clear();
   mockLang = 'en';
   mockFocused = true;
+  mockSocial = newSocialPromptState();
+  ENGAGEMENT_PROMPTS.facebookUrl = facebookPage;
   global.fetch = testFetch.mockReset().mockImplementation(async () => feed(first));
   openUrl.mockReset().mockResolvedValue(undefined);
   alert.mockClear();
@@ -89,6 +97,7 @@ beforeEach(async () => {
 
 afterEach(async () => {
   await unmount();
+  ENGAGEMENT_PROMPTS.facebookUrl = facebookPage;
   jest.spyOn(AppState, 'addEventListener').mockRestore();
   jest.useRealTimers();
 });
@@ -126,6 +135,52 @@ test('links the exact media and marks it seen only after a successful handoff', 
   await unmount();
   await mount();
   expect(found('home-instagram-open')).toHaveLength(0);
+});
+
+test('separate profile links keep the card and both unconfirmed actions available', async () => {
+  await mount();
+  await act(async () => control('home-follow-instagram').props.onPress());
+  expect(openUrl).toHaveBeenNthCalledWith(1, ENGAGEMENT_PROMPTS.instagramUrl);
+  await act(async () => control('home-follow-facebook').props.onPress());
+  expect(openUrl).toHaveBeenNthCalledWith(2, ENGAGEMENT_PROMPTS.facebookUrl);
+  expect(control('home-follow-instagram')).toBeDefined();
+  expect(control('home-follow-facebook')).toBeDefined();
+  expect(control('home-instagram-open')).toBeDefined();
+  await unmount();
+  await mount();
+  expect(control('home-follow-instagram')).toBeDefined();
+  expect(control('home-follow-facebook')).toBeDefined();
+  await act(async () => control('home-instagram-open').props.onPress());
+  expect(openUrl).toHaveBeenNthCalledWith(3, first.permalink);
+  expect(found('home-instagram-update')).toHaveLength(0);
+});
+
+test('each platform uses its own explicit confirmation and respects missing links', async () => {
+  mockSocial.confirmed = { instagram: true };
+  await mount();
+  expect(found('home-follow-instagram')).toHaveLength(0);
+  expect(control('home-follow-facebook')).toBeDefined();
+  await unmount();
+  mockSocial.confirmed = { facebook: true };
+  await mount();
+  expect(control('home-follow-instagram')).toBeDefined();
+  expect(found('home-follow-facebook')).toHaveLength(0);
+  await unmount();
+  mockSocial.confirmed = {};
+  ENGAGEMENT_PROMPTS.facebookUrl = null;
+  await mount();
+  expect(control('home-follow-instagram')).toBeDefined();
+  expect(found('home-follow-facebook')).toHaveLength(0);
+});
+
+test('a failed Facebook profile handoff leaves the button available to retry', async () => {
+  openUrl.mockRejectedValueOnce(new Error('profile failed'));
+  await mount();
+  await act(async () => control('home-follow-facebook').props.onPress());
+  expect(alert).toHaveBeenCalledWith('Facebook', expect.stringContaining('Try again'));
+  await act(async () => control('home-follow-facebook').props.onPress());
+  expect(openUrl).toHaveBeenCalledTimes(2);
+  expect(control('home-instagram-open')).toBeDefined();
 });
 
 test('keeps a fresh cached card offline, then hides it when last verification expires', async () => {
@@ -179,13 +234,16 @@ test('an image load failure keeps the link available with an Instagram icon', as
 });
 
 test.each([
-  ['hi', 'रील देखें', 'छिपाएँ'], ['en', 'Watch reel', 'Dismiss'], ['gu', 'રીલ જુઓ', 'છુપાવો'],
-  ['kn', 'ರೀಲ್ ನೋಡಿ', 'ಮರೆಮಾಡಿ'], ['mr', 'रील पाहा', 'लपवा'], ['te', 'రీల్ చూడండి', 'దాచండి'],
-] as const)('localizes the %s open and dismiss actions', async (lang, action, dismiss) => {
+  ['hi', 'रील देखें', 'छिपाएँ', 'पर फ़ॉलो करें'], ['en', 'Watch reel', 'Dismiss', 'Follow on'],
+  ['gu', 'રીલ જુઓ', 'છુપાવો', 'પર ફૉલો કરો'], ['kn', 'ರೀಲ್ ನೋಡಿ', 'ಮರೆಮಾಡಿ', 'ನಲ್ಲಿ ಫಾಲೋ ಮಾಡಿ'],
+  ['mr', 'रील पाहा', 'लपवा', 'वर फॉलो करा'], ['te', 'రీల్ చూడండి', 'దాచండి', 'ఫాలో చేయండి'],
+] as const)('localizes the %s media and profile controls', async (lang, action, dismiss, follow) => {
   mockLang = lang;
   await mount();
   expect(control('home-instagram-open').props.accessibilityLabel).toContain(action);
   expect(control('home-instagram-dismiss').props.accessibilityLabel).toContain(dismiss);
+  expect(control('home-follow-instagram').props.accessibilityLabel).toContain(follow);
+  expect(control('home-follow-facebook').props.accessibilityLabel).toContain(follow);
 });
 
 test('an item hits its own 48-hour boundary even when freshly synced', () => {

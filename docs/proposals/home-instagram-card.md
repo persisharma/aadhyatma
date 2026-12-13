@@ -6,10 +6,13 @@ Show the latest publicly shared post or reel from [@vedansh.app](https://www.ins
 
 The current [Home screen](../../mobile/src/screens/HomeScreen.tsx#L438) renders the Today strip, the setup nudge when applicable, deity-day links and recommendations. Place the card directly after the setup nudge, or directly after the Today strip when the nudge is absent. Use the Home card palette, a small square preview, and the existing localized fonts and tap affordances. The card is one row at ordinary text sizes and grows at larger settings.
 
-> **New on Instagram** · @vedansh.app  
-> Reel cover · **Watch reel ↗** · Dismiss ×
+> **New on Instagram** · @vedansh.app\
+> Reel cover · **Watch reel ↗** · Dismiss ×\
+> **Follow on Instagram ↗** · **Follow on Facebook ↗**
 
 Use **View post** for a photo or carousel. Open the specific HTTPS permalink using the app's existing approach to [Instagram links](../../mobile/src/data/shareLinks.ts#L17). The OS can open the Instagram app or browser. The thumbnail is optional. If the cover is missing or fails to load, show the Instagram icon within the same tile. Give the link and dismiss control separate accessible names and targets.
+
+Each Follow link uses the corresponding configured profile from [engagement prompts](../../mobile/src/data/engagementPrompts.ts). The reader follows the page inside Instagram or Facebook. Vedansh uses the existing **Already following** confirmation in the social prompt to remember each platform independently on the device. Opening a profile leaves both the media card and the confirmation state as they are. These links add zero Meta API requests.
 
 ## When the card appears
 
@@ -59,7 +62,7 @@ Home reads CloudFront. A routine 30-minute sync makes two Meta requests, one to 
 ## Before enabling the card
 
 - Verify a normal photo, carousel and reel from the connected account. Check trial-only and shared-with-everyone behavior, content removal, an absent thumbnail and sync failure. Verify the actual CloudFront route, freshness and empty-state behavior before enabling the app.
-- Cover the Home entry on iOS and Android, the Instagram app and browser handoff, cold restart, foreground refresh, dismiss, cache expiry and missing metadata. Verify supported languages, Standard and Large reading sizes, compact widths, enlarged system text, and screen-reader labels.
+- Cover the Home entry on iOS and Android, the post and both social profile app/browser handoffs, cold restart, foreground refresh, dismiss, cache expiry and missing metadata. Verify supported languages, Standard and Large reading sizes, compact widths, enlarged system text, and screen-reader labels.
 - Test URL validation, age boundaries, state persistence, repeated syncs, competing requests and startup impact. Update the matching design and integration documentation with the implementation.
 
 ### Verification commands

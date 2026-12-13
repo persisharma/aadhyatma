@@ -4,7 +4,9 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { ArrowUpRightIcon } from 'phosphor-react-native/src/icons/ArrowUpRight';
 
 import AppIcon from '@/components/AppIcon';
+import { useRatingPrompt } from '@/contexts/RatingPromptContext';
 import { useTilePress } from '@/contexts/TilePressContext';
+import { pendingSocialPlatforms, socialFollowLabel, socialPageUrl, socialPlatformName, type SocialPlatform } from '@/data/engagementPrompts';
 import { useGitaLanguage, type Lang } from '@/data/gita/language';
 import { INSTAGRAM_HANDLE } from '@/data/shareLinks';
 import { INSTAGRAM_FEED_ENABLED, useInstagramFeed } from '@/social/useInstagramFeed';
@@ -82,6 +84,7 @@ function Cover({ item }: { item: InstagramItem }) {
 function InstagramUpdate() {
   const { item, markSeen } = useInstagramFeed();
   const { lang } = useGitaLanguage();
+  const { state } = useRatingPrompt();
   const { colors, typography, radii, elevation, spacing } = useTheme();
   const { activateTile, beginTilePress, finishTilePress } = useTilePress();
   const opening = React.useRef(false);
@@ -90,20 +93,22 @@ function InstagramUpdate() {
   const title = pick(lang, copy.title);
   const action = pick(lang, copy[item.kind]);
   const age = itemAge(lang, item.publicSince);
-  const open = () => {
+  const followPlatforms = pendingSocialPlatforms(state.social);
+  const openLink = (url: string, platform: SocialPlatform, onOpened?: () => void) => {
     if (opening.current) return;
     opening.current = true;
     void (async () => {
       try {
-        await Linking.openURL(item.permalink);
-        markSeen(item);
+        await Linking.openURL(url);
+        onOpened?.();
       } catch {
-        Alert.alert('Instagram', pick(lang, copy.openFailed));
+        Alert.alert(socialPlatformName(platform), pick(lang, copy.openFailed));
       } finally {
         opening.current = false;
       }
     })();
   };
+  const open = () => openLink(item.permalink, 'instagram', () => markSeen(item));
   const dismiss = () => markSeen(item);
   const bodyToken = lang === 'en' ? typography.listingBodyLatin : typography.listingBody;
 
@@ -125,47 +130,82 @@ function InstagramUpdate() {
         pointerEvents="none"
         style={[StyleSheet.absoluteFill, { borderRadius: radii.lg }]}
       />
-      <Pressable
-        testID="home-instagram-open"
-        accessibilityRole="link"
-        accessibilityLabel={`${title}. ${action}. ${age}.`}
-        onPress={() => activateTile(open)}
-        onPressIn={() => beginTilePress(open)}
-        onPressOut={finishTilePress}
-        style={({ pressed }) => [
-          styles.open, { gap: spacing.sm, padding: spacing.sm, paddingRight: 0 }, pressed && styles.pressed,
-        ]}
-      >
-        <Cover key={item.id + (item.thumbnailUrl ?? '')} item={item} />
-        <View style={styles.labels}>
-          <Text style={[
-            lang === 'en' ? typography.listingTitleLatin : typography.listingTitle,
-            { color: colors.ink, fontFamily: titleFontByLang(lang) },
-          ]}>{title}</Text>
-          <Text style={[bodyToken, { color: colors.inkMuted, fontFamily: scriptBodyFont(lang, fontFamilies.inter) }]}>
-            @{INSTAGRAM_HANDLE} · {age}
-          </Text>
-          <View style={[styles.action, { gap: spacing.xs }]}>
-            <Text style={[styles.actionText, bodyToken, {
-              color: colors.instagramAction, fontFamily: scriptTitleFont(lang, fontFamilies.interSemiBold),
-            }]}>{action}</Text>
-            <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-              <ArrowUpRightIcon size={13} color={colors.instagramAction} />
+      <View style={styles.contentRow}>
+        <Pressable
+          testID="home-instagram-open"
+          accessibilityRole="link"
+          accessibilityLabel={`${title}. ${action}. ${age}.`}
+          onPress={() => activateTile(open)}
+          onPressIn={() => beginTilePress(open)}
+          onPressOut={finishTilePress}
+          style={({ pressed }) => [
+            styles.open, { gap: spacing.sm, padding: spacing.sm, paddingRight: 0 }, pressed && styles.pressed,
+          ]}
+        >
+          <Cover key={item.id + (item.thumbnailUrl ?? '')} item={item} />
+          <View style={styles.labels}>
+            <Text style={[
+              lang === 'en' ? typography.listingTitleLatin : typography.listingTitle,
+              { color: colors.ink, fontFamily: titleFontByLang(lang) },
+            ]}>{title}</Text>
+            <Text style={[bodyToken, { color: colors.inkMuted, fontFamily: scriptBodyFont(lang, fontFamilies.inter) }]}>
+              @{INSTAGRAM_HANDLE} · {age}
+            </Text>
+            <View style={[styles.action, { gap: spacing.xs }]}>
+              <Text style={[styles.actionText, bodyToken, {
+                color: colors.instagramAction, fontFamily: scriptTitleFont(lang, fontFamilies.interSemiBold),
+              }]}>{action}</Text>
+              <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+                <ArrowUpRightIcon size={13} color={colors.instagramAction} />
+              </View>
             </View>
           </View>
+        </Pressable>
+        <Pressable
+          testID="home-instagram-dismiss"
+          accessibilityRole="button"
+          accessibilityLabel={pick(lang, copy.dismiss)}
+          onPress={() => activateTile(dismiss)}
+          onPressIn={() => beginTilePress(dismiss)}
+          onPressOut={finishTilePress}
+          style={({ pressed }) => [styles.dismiss, pressed && styles.pressed]}
+        >
+          <AppIcon name="close" size={17} color={colors.inkSoft} />
+        </Pressable>
+      </View>
+      {followPlatforms.length > 0 && (
+        <View style={[styles.followRow, {
+          marginHorizontal: spacing.sm, paddingBottom: spacing.xs, gap: spacing.xs, borderTopColor: colors.divider,
+        }]}>
+          {followPlatforms.map(platform => {
+            const follow = () => {
+              const url = socialPageUrl(platform);
+              if (url) openLink(url, platform);
+            };
+            const label = socialFollowLabel(lang, platform);
+            return (
+              <Pressable
+                key={platform}
+                testID={`home-follow-${platform}`}
+                accessibilityRole="link"
+                accessibilityLabel={label}
+                onPress={() => activateTile(follow)}
+                onPressIn={() => beginTilePress(follow)}
+                onPressOut={finishTilePress}
+                style={({ pressed }) => [styles.follow, { paddingHorizontal: spacing.xs, gap: spacing.xs },
+                  pressed && styles.pressed]}
+              >
+                <Text style={[styles.actionText, bodyToken, {
+                  color: colors.instagramAction, fontFamily: scriptTitleFont(lang, fontFamilies.interSemiBold),
+                }]}>{label}</Text>
+                <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+                  <ArrowUpRightIcon size={13} color={colors.instagramAction} />
+                </View>
+              </Pressable>
+            );
+          })}
         </View>
-      </Pressable>
-      <Pressable
-        testID="home-instagram-dismiss"
-        accessibilityRole="button"
-        accessibilityLabel={pick(lang, copy.dismiss)}
-        onPress={() => activateTile(dismiss)}
-        onPressIn={() => beginTilePress(dismiss)}
-        onPressOut={finishTilePress}
-        style={({ pressed }) => [styles.dismiss, pressed && styles.pressed]}
-      >
-        <AppIcon name="close" size={17} color={colors.inkSoft} />
-      </Pressable>
+      )}
     </View>
   );
 }
@@ -175,7 +215,8 @@ export default function HomeInstagramUpdate() {
 }
 
 const styles = StyleSheet.create({
-  card: { flexDirection: 'row', alignItems: 'flex-start', borderWidth: 1 },
+  card: { borderWidth: 1 },
+  contentRow: { flexDirection: 'row', alignItems: 'flex-start' },
   open: { flex: 1, flexDirection: 'row', alignItems: 'center', minHeight: 72 },
   labels: { flex: 1 },
   cover: { width: 54, height: 54, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
@@ -184,5 +225,7 @@ const styles = StyleSheet.create({
   actionText: { flexShrink: 1 },
   play: { position: 'absolute', bottom: 3, right: 3, borderRadius: 4, padding: 2 },
   dismiss: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  followRow: { flexDirection: 'row', flexWrap: 'wrap', borderTopWidth: StyleSheet.hairlineWidth },
+  follow: { minHeight: 44, maxWidth: '100%', flexDirection: 'row', alignItems: 'center' },
   pressed: { opacity: 0.7 },
 });

@@ -17,8 +17,12 @@ appId: com.prashantsharma.vedansh
           visible: { id: home-instagram-open }
           timeout: 15000
       - assertVisible: { id: home-instagram-dismiss }
+      - assertVisible: { id: home-follow-instagram }
+      - assertVisible: { id: home-follow-facebook }
       - tapOn: { id: home-instagram-dismiss }
       - assertNotVisible: { id: home-instagram-open }
+      - assertNotVisible: { id: home-follow-instagram }
+      - assertNotVisible: { id: home-follow-facebook }
       - stopApp
       - launchApp:
           arguments:
