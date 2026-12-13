@@ -3737,6 +3737,52 @@ Medium / Large screenshots in four languages, Standard and enlarged system text,
 day/night/tinted and iPhone SE / Pro / Pro Max sizes remain pending.
 `adaptiveVerseLayout.test.ts` pins the column measurement and candidate order.
 
+### Shloka column placement and wash — 9 December 2026
+
+A placed iPhone medium Shloka at night (रात्रि श्लोक · शान्ति मन्त्र, three short
+padas, Hindi) drew its text in the **middle** of the cell on a dark box that cut
+into the painting, with the left third of the widget empty. Two faults met in
+the tight chrome above.
+
+**Placement.** The flourish and the closing rule are the only rows that stretch
+a column to the cell's width, and the tight chrome draws neither, so its column
+was only as wide as its longest pada. The cell frame's `.center` alignment, added
+on 15 November to centre short verses *vertically*, then centred that narrow
+column horizontally as well. Every measured column now spans the cell with its
+text at the leading edge (`.frame(maxWidth: .infinity, alignment: .leading)` in
+`verseColumn`), and the cell frame aligns `.leading`, which still centres the
+column vertically. The Shloka always starts in the left ink-safe zone.
+
+**Wash.** The 93% parchment wash sat on the text stack, so it was a hard-edged
+box the size of the text, and it was drawn for every text-first (0%) and bounded
+column. A verse reaches those columns when it is *tall* (three short padas, a
+chalisa quatrain, a single line under the full chrome in a medium cell) as well
+as when its lines are long, and a tall verse of short lines never touches the
+painting. This replaces the unconditional "parchment-backed" text-first column
+of 10 November:
+
+- The wash is one panel behind the **whole column** at the cell's width
+  (`verseWash()`: continuous 10 pt corners, a 6 pt horizontal bleed that stays
+  inside the system content margin, parchment at 93%).
+- It is drawn only when the text reaches the painting. `reachesPainting`
+  measures the authored lines unwrapped, and the source label, in the font and
+  Dynamic Type size about to be drawn, against the unpainted width of the cell:
+  `width × (1 − 0.29) − 4`. 0.29 is the plate's painted strip
+  (`build-widget-heritage.mjs`, manifest `textSafeRight` 0.69) and the reserve
+  Android already pads. A font UIKit cannot load keeps the wash.
+- An unwashed text-first column under the full chrome ends its closing rule at
+  the strip, as the art tiers do.
+
+The candidate order, type sizes and measured heights are unchanged, so no verse
+moves to another tier and no line wraps differently; only the column's position
+and its backing change. Android is unaffected: its verse text is always padded
+clear of the strip and it draws no wash.
+
+No payload, plate or kind change; it needs a **new iOS binary**. Placed Medium /
+Large screenshots in four languages, Standard and enlarged system text and
+day/night remain pending. `adaptiveVerseLayout.test.ts` pins the alignment, the
+full-width column, the single conditional wash and the shared 0.29.
+
 ### Android Heritage / Midnight composition parity — 13 November 2026
 
 Android had the solar palettes and plates but not the iOS composition around them, so a placed Android widget read as the older design. The RemoteViews layouts now carry it: **verse** wide/large has a header row with the eyebrow in a capsule (`vedansh_widget_pill` — saffronDeep at 10%; `vedansh_widget_pill_night` — `#EBC784` at 10%, padding 7×3 dp) and the `ॐ वेदांश़` mark at its end (`widget_brand_header`), the verse, a 1 dp gold rule (`widget_rule`, gold at 42%), then the source. The **small** verse cell (<180 dp wide) drops the capsule, rule and source and keeps the mark in its footer, as iOS `systemSmall` does. **Panchang** small shows the divided sunrise row (rule at 50%); large uses a 32 sp tithi and 13 sp तक / timing text with sunrise, Rahu Kaal and Abhijit on their own lines; wide is unchanged. The rule is a 1 dp `ImageView` because RemoteViews cannot inflate a plain `View`; its colour, the capsule and the header mark colour follow the solar appearance in `applyAppearance`. Recovery clears the capsule, hides the rule and header mark and restores the XML title size, because a launcher reapplies a same-layout RemoteViews over the previous view tree. Art still shows on API 31+ only. No payload, plate or kind change; it needs a new Android binary. `appearance.test.ts` pins the layout, the reset paths and the size branches. Native launcher screenshots in four languages, Standard/Large and enlarged system text remain pending.

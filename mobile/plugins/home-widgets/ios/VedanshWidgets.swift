@@ -314,6 +314,10 @@ enum VedanshSurface: String { case verse, panchang, japam }
 struct VedanshWidgetView: View {
   @Environment(\.widgetFamily) var family
   @Environment(\.widgetRenderingMode) var renderingMode
+  // 100 pt as `.custom(_:size:)` text scales it under the user's text size, so
+  // `reachesPainting` measures the verse at the size that is actually drawn.
+  // (100 rather than 1 keeps the pixel rounding of the scaled value negligible.)
+  @ScaledMetric(relativeTo: .body) var scaledHundred: CGFloat = 100
   let entry: VedanshEntry
   let surface: VedanshSurface
   var body: some View {
@@ -425,12 +429,16 @@ struct VedanshWidgetView: View {
               verseColumn(v, lang: lang, width: geometry.size.width,
                           artFraction: 0, fontSize: family == .systemLarge ? 16 : 14,
                           separated: false, chrome: .tight)
-              boundedVerseColumn(v, lang: lang, fontSize: family == .systemLarge ? 15 : 14)
+              boundedVerseColumn(v, lang: lang, width: geometry.size.width,
+                                 fontSize: family == .systemLarge ? 15 : 14)
             }
             .padding(.horizontal, 2)
-            // Centre shorter complete verses in the wide canvas instead of
-            // leaving a conspicuous unused lower half beneath the artwork.
-            .frame(width: geometry.size.width, height: geometry.size.height, alignment: .center)
+            // Centre shorter complete verses VERTICALLY in the canvas instead
+            // of leaving a conspicuous unused lower half beneath the artwork.
+            // Horizontally the column always starts at the leading ink-safe
+            // edge: `.center` here floated any column narrower than the cell
+            // into the middle of the widget, over the painting (Dec 2026).
+            .frame(width: geometry.size.width, height: geometry.size.height, alignment: .leading)
           }
         }
         .widgetURL(URL(string: v.deepLink))
@@ -519,20 +527,77 @@ struct VedanshWidgetView: View {
     .padding(.top, 1)
   }
 
+  // The contrast wash behind a text-first column whose lines run onto the
+  // painted side of the plate. It backs the WHOLE column at the cell's width
+  // as one soft-cornered panel. It used to sit on the text stack alone, so it
+  // was only as wide as the longest pada and drew a hard-edged box wherever
+  // that stack happened to land (Dec 2026). The 6 pt bleed stays inside the
+  // system content margin, clear of the gold rim.
+  private func verseWash() -> some View {
+    RoundedRectangle(cornerRadius: 10, style: .continuous)
+      .fill(palette.parchment.opacity(0.93))
+      .padding(.horizontal, -6)
+  }
+
+  // The share of the cell's width the plate paints: build-widget-heritage.mjs
+  // draws the art 29% wide (`textSafeRight` 0.69 in heritage-manifest.json),
+  // and Android pads its verse text by the same reserve.
+  private static let paintedStrip: CGFloat = 0.29
+
+  // Whether a text-first column really runs onto the painting. A verse lands
+  // in that column when it is TALL (three short padas, or a single line under
+  // the full chrome) as well as when its lines are long, and a tall verse of
+  // short lines never touches the art: washing it only hid the painting behind
+  // a box (Dec 2026). The authored lines and the source are measured unwrapped,
+  // in the font and size about to be drawn, against the part of the cell the
+  // plate leaves unpainted. A font UIKit cannot load answers "reaches": the
+  // wash is the safe side.
+  private func reachesPainting(_ v: VerseDay, lang: String, fontSize: CGFloat, width: CGFloat) -> Bool {
+    let scale = scaledHundred / 100
+    guard let verseFont = UIFont(name: fontName(lang, bold: false), size: fontSize * scale),
+          let sourceFont = UIFont(name: fontName(lang, bold: true), size: 11 * scale) else { return true }
+    func run(_ text: String, _ font: UIFont) -> CGFloat {
+      (text as NSString).size(withAttributes: [.font: font]).width
+    }
+    let widest = flowedVerse(v.lines.value(lang)).components(separatedBy: "\n")
+      .map { run($0, verseFont) }.max() ?? 0
+    // The source label follows a 12 pt book glyph and a 6 pt gap.
+    let source = run(v.source.value(lang), sourceFont) + 20
+    // The column is inset 2 pt on each side of the cell, as an art tier's is;
+    // 1 pt absorbs rounding between UIKit's measurement and SwiftUI's layout.
+    let unpainted = width * (1 - Self.paintedStrip) - 4
+    return max(widest, source) + 1 > unpainted
+  }
+
   private func verseColumn(_ v: VerseDay, lang: String, width: CGFloat,
                            artFraction: CGFloat, fontSize: CGFloat,
                            separated: Bool, chrome: VerseChrome) -> some View {
-    VStack(alignment: .leading, spacing: family == .systemLarge ? 8 : 5) {
+    let textFirst = artFraction == 0 && art != nil
+    let washed = textFirst && reachesPainting(v, lang: lang, fontSize: fontSize, width: width)
+    return VStack(alignment: .leading, spacing: family == .systemLarge ? 8 : 5) {
       if chrome == .full { verseFlourish() }
       verseComposition(v, lang: lang, width: width, artFraction: artFraction,
-                       fontSize: fontSize, separated: separated, chrome: chrome)
+                       fontSize: fontSize, separated: separated, chrome: chrome,
+                       // An unwashed text-first column sits beside the painting
+                       // like the art tiers, so its closing rule stops there too.
+                       ruleReserve: textFirst && !washed ? width * Self.paintedStrip : 0)
+    }
+    // Every column spans the cell and holds its text at the leading edge.
+    // Only the flourish and the closing rule stretch a column on their own,
+    // and the tight chrome draws neither: its stack was just as wide as its
+    // longest pada, so short padas left it narrower than the cell and the
+    // cell frame centred it over the painting (Dec 2026).
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .background {
+      if washed { verseWash() }
     }
     .fixedSize(horizontal: false, vertical: true)
   }
 
   private func verseComposition(_ v: VerseDay, lang: String, width: CGFloat,
                                 artFraction: CGFloat, fontSize: CGFloat,
-                                separated: Bool, chrome: VerseChrome) -> some View {
+                                separated: Bool, chrome: VerseChrome,
+                                ruleReserve: CGFloat) -> some View {
     let reserved = art == nil ? CGFloat(0) : width * artFraction
     return VStack(alignment: .leading, spacing: family == .systemLarge ? 8 : (chrome == .full ? 5 : 4)) {
       if chrome == .full {
@@ -558,15 +623,10 @@ struct VedanshWidgetView: View {
       }
 
       verseSource(v, lang: lang)
-      if chrome != .tight { verseRule() }
+      if chrome != .tight { verseRule().padding(.trailing, ruleReserve) }
     }
     .padding(.trailing, reserved)
     .padding(.vertical, 2)
-    .background {
-      if art != nil && artFraction == 0 {
-        palette.parchment.opacity(0.93)
-      }
-    }
     .fixedSize(horizontal: false, vertical: true)
   }
 
@@ -575,8 +635,11 @@ struct VedanshWidgetView: View {
   // ribbon, source and tap cue keep their rows, and only the verse yields
   // height (tail-truncated, padas still on their own lines). The complete
   // verse stays in VoiceOver and one tap away through the same deep link.
-  private func boundedVerseColumn(_ v: VerseDay, lang: String, fontSize: CGFloat) -> some View {
-    VStack(alignment: .leading, spacing: 4) {
+  private func boundedVerseColumn(_ v: VerseDay, lang: String, width: CGFloat, fontSize: CGFloat) -> some View {
+    // Many verses end here for their LENGTH in short lines (a chalisa
+    // quatrain): the same test spares their painting too.
+    let washed = art != nil && reachesPainting(v, lang: lang, fontSize: fontSize, width: width)
+    return VStack(alignment: .leading, spacing: 4) {
       compactVerseHeader(lang)
       Text(flowedVerse(v.lines.value(lang)))
         .font(.custom(fontName(lang, bold: false), size: fontSize))
@@ -593,7 +656,7 @@ struct VedanshWidgetView: View {
     }
     .padding(.vertical, 2)
     .background {
-      if art != nil { palette.parchment.opacity(0.93) }
+      if washed { verseWash() }
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
   }
