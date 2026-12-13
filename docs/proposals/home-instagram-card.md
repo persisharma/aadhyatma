@@ -6,8 +6,8 @@ Show the latest publicly shared post or reel from [@vedansh.app](https://www.ins
 
 The current [Home screen](../../mobile/src/screens/HomeScreen.tsx#L438) renders the Today strip, the setup nudge when applicable, deity-day links and recommendations. Place the card directly after the setup nudge, or directly after the Today strip when the nudge is absent. Use the Home card palette, a small square preview, and the existing localized fonts and tap affordances. The card is one row at ordinary text sizes and grows at larger settings.
 
-> **New on Instagram** · @vedansh.app\
-> Reel cover · **Watch reel ↗** · Dismiss ×\
+> **New on Instagram** · Dismiss ×\
+> 40dp cover · **Watch reel ↗** · 2h ago\
 > **Follow on Instagram ↗** · **Follow on Facebook ↗**
 
 Use **View post** for a photo or carousel. Open the specific HTTPS permalink using the app's existing approach to [Instagram links](../../mobile/src/data/shareLinks.ts#L17). The OS can open the Instagram app or browser. The thumbnail is optional. If the cover is missing or fails to load, show the Instagram icon within the same tile. Give the link and dismiss control separate accessible names and targets.

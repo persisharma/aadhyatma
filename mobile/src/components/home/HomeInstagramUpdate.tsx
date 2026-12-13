@@ -8,7 +8,6 @@ import { useRatingPrompt } from '@/contexts/RatingPromptContext';
 import { useTilePress } from '@/contexts/TilePressContext';
 import { pendingSocialPlatforms, socialFollowLabel, socialPageUrl, socialPlatformName, type SocialPlatform } from '@/data/engagementPrompts';
 import { useGitaLanguage, type Lang } from '@/data/gita/language';
-import { INSTAGRAM_HANDLE } from '@/data/shareLinks';
 import { INSTAGRAM_FEED_ENABLED, useInstagramFeed } from '@/social/useInstagramFeed';
 import type { InstagramItem } from '@/social/instagramFeedContract';
 import { useTheme } from '@/theme/ThemeContext';
@@ -76,7 +75,7 @@ function Cover({ item }: { item: InstagramItem }) {
             </View>
           )}
         </>
-      ) : <AppIcon name="instagram" size={26} color={colors.instagramAction} />}
+      ) : <AppIcon name="instagram" size={21} color={colors.instagramAction} />}
     </View>
   );
 }
@@ -111,6 +110,7 @@ function InstagramUpdate() {
   const open = () => openLink(item.permalink, 'instagram', () => markSeen(item));
   const dismiss = () => markSeen(item);
   const bodyToken = lang === 'en' ? typography.listingBodyLatin : typography.listingBody;
+  const actionFont = scriptTitleFont(lang, fontFamilies.interSemiBold);
 
   return (
     <View
@@ -139,7 +139,8 @@ function InstagramUpdate() {
           onPressIn={() => beginTilePress(open)}
           onPressOut={finishTilePress}
           style={({ pressed }) => [
-            styles.open, { gap: spacing.sm, padding: spacing.sm, paddingRight: 0 }, pressed && styles.pressed,
+            styles.open, { gap: spacing.sm, paddingLeft: spacing.sm, paddingVertical: spacing.xs },
+            pressed && styles.pressed,
           ]}
         >
           <Cover key={item.id + (item.thumbnailUrl ?? '')} item={item} />
@@ -148,16 +149,18 @@ function InstagramUpdate() {
               lang === 'en' ? typography.listingTitleLatin : typography.listingTitle,
               { color: colors.ink, fontFamily: titleFontByLang(lang) },
             ]}>{title}</Text>
-            <Text style={[bodyToken, { color: colors.inkMuted, fontFamily: scriptBodyFont(lang, fontFamilies.inter) }]}>
-              @{INSTAGRAM_HANDLE} · {age}
-            </Text>
-            <View style={[styles.action, { gap: spacing.xs }]}>
-              <Text style={[styles.actionText, bodyToken, {
-                color: colors.instagramAction, fontFamily: scriptTitleFont(lang, fontFamilies.interSemiBold),
-              }]}>{action}</Text>
-              <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-                <ArrowUpRightIcon size={13} color={colors.instagramAction} />
+            <View style={[styles.details, { columnGap: spacing.xs }]}>
+              <View style={[styles.action, { gap: spacing.xs }]}>
+                <Text style={[styles.actionText, bodyToken, {
+                  color: colors.instagramAction, fontFamily: actionFont,
+                }]}>{action}</Text>
+                <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+                  <ArrowUpRightIcon size={12} color={colors.instagramAction} />
+                </View>
               </View>
+              <Text style={[styles.actionText, bodyToken, {
+                color: colors.inkMuted, fontFamily: scriptBodyFont(lang, fontFamilies.inter),
+              }]}>· {age}</Text>
             </View>
           </View>
         </Pressable>
@@ -175,7 +178,7 @@ function InstagramUpdate() {
       </View>
       {followPlatforms.length > 0 && (
         <View style={[styles.followRow, {
-          marginHorizontal: spacing.sm, paddingBottom: spacing.xs, gap: spacing.xs, borderTopColor: colors.divider,
+          marginHorizontal: spacing.sm, gap: spacing.xs, borderTopColor: colors.divider,
         }]}>
           {followPlatforms.map(platform => {
             const follow = () => {
@@ -192,15 +195,12 @@ function InstagramUpdate() {
                 onPress={() => activateTile(follow)}
                 onPressIn={() => beginTilePress(follow)}
                 onPressOut={finishTilePress}
-                style={({ pressed }) => [styles.follow, { paddingHorizontal: spacing.xs, gap: spacing.xs },
+                style={({ pressed }) => [styles.follow, { paddingHorizontal: spacing.xs },
                   pressed && styles.pressed]}
               >
-                <Text style={[styles.actionText, bodyToken, {
-                  color: colors.instagramAction, fontFamily: scriptTitleFont(lang, fontFamilies.interSemiBold),
+                <Text style={[styles.followLabel, bodyToken, {
+                  color: colors.instagramAction, fontFamily: actionFont,
                 }]}>{label}</Text>
-                <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-                  <ArrowUpRightIcon size={13} color={colors.instagramAction} />
-                </View>
               </Pressable>
             );
           })}
@@ -217,15 +217,17 @@ export default function HomeInstagramUpdate() {
 const styles = StyleSheet.create({
   card: { borderWidth: 1 },
   contentRow: { flexDirection: 'row', alignItems: 'flex-start' },
-  open: { flex: 1, flexDirection: 'row', alignItems: 'center', minHeight: 72 },
+  open: { flex: 1, flexDirection: 'row', alignItems: 'center', minHeight: 48 },
   labels: { flex: 1 },
-  cover: { width: 54, height: 54, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  cover: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   coverImage: { width: '100%', height: '100%' },
-  action: { flexDirection: 'row', alignItems: 'center' },
+  details: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap' },
+  action: { flexDirection: 'row', alignItems: 'center', maxWidth: '100%' },
   actionText: { flexShrink: 1 },
   play: { position: 'absolute', bottom: 3, right: 3, borderRadius: 4, padding: 2 },
   dismiss: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-  followRow: { flexDirection: 'row', flexWrap: 'wrap', borderTopWidth: StyleSheet.hairlineWidth },
-  follow: { minHeight: 44, maxWidth: '100%', flexDirection: 'row', alignItems: 'center' },
+  followRow: { flexDirection: 'row', borderTopWidth: StyleSheet.hairlineWidth },
+  follow: { flex: 1, minHeight: 44, justifyContent: 'center' },
+  followLabel: { textAlign: 'center' },
   pressed: { opacity: 0.7 },
 });

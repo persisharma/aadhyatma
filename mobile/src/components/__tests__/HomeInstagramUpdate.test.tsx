@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React from 'react';
-import { AppState, Alert, Linking, type AppStateStatus } from 'react-native';
+import { AppState, Alert, Linking, StyleSheet, type AppStateStatus } from 'react-native';
 import TestRenderer, { act } from 'react-test-renderer';
 
 import HomeInstagramUpdate from '@/components/home/HomeInstagramUpdate';
@@ -153,6 +153,17 @@ test('separate profile links keep the card and both unconfirmed actions availabl
   await act(async () => control('home-instagram-open').props.onPress());
   expect(openUrl).toHaveBeenNthCalledWith(3, first.permalink);
   expect(found('home-instagram-update')).toHaveLength(0);
+});
+
+test('fits the media in a shorter row and keeps both follow targets at least 44dp tall', async () => {
+  await mount();
+  const styleFor = (id: string) => StyleSheet.flatten(control(id).props.style({ pressed: false }));
+  expect(styleFor('home-instagram-open').minHeight).toBe(48);
+  for (const platform of ['instagram', 'facebook']) {
+    const style = styleFor(`home-follow-${platform}`);
+    expect(style.minHeight).toBeGreaterThanOrEqual(44);
+    expect(style.flex).toBe(1);
+  }
 });
 
 test('each platform uses its own explicit confirmation and respects missing links', async () => {
