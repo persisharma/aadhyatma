@@ -44,10 +44,12 @@ List affected routes and states, data/asset dependencies, relevant conditional c
 - [ ] Verified with evidence.
 Reuse the existing typography, artwork registries, cards, reader shells, sheets and interaction helpers. Compare the actual installed screen with the approved reference for hierarchy, proportions, spacing, colour, icons, artwork, copy and motion. Explain any required deviation. In a mixed listing, inspect the first shortcut beside ordinary rows and the first unit of each group. Identify the shared card and variant for each, and add the affected screen to its existing card regression test. A generated mockup or browser reconstruction does not prove native fidelity.
 
+For every UI change, include a side-by-side comparison in the review. Show the current UI, the approved design when available, and the revised implementation using equivalent content and state. Label platform, locale, viewport, text size and whether each capture is native or simulated. Record intentional deviations. Review the diff for regressions, add failing tests for reproduced bugs, repair gaps, then repeat the visual comparison and automated checks against the final revision. Keep missing device evidence pending.
+
 ### U4. Verify language, typography and responsive layout.
 
 - [ ] Verified with evidence.
-For changed UI, check Hindi, English, Gujarati and Kannada at Standard and Large reading sizes, plus a compact viewport and enlarged system text. Use current script/font helpers. Include long real labels and content. Confirm complete matras, reph, anusvara, conjuncts and diacritics. Text must grow or scroll appropriately; primary actions stay reachable. Do not solve overflow by silently removing content, disabling accessibility scaling in interactive UI or shrinking readable text. Fixed image exports follow their separate output contract.
+For changed UI, check all supported languages (currently Hindi, English, Gujarati, Kannada, Marathi and Telugu) at Standard and Large reading sizes, plus a compact viewport and enlarged system text. Use current script/font helpers. Include long real labels and content. Confirm complete matras, reph, anusvara, conjuncts and diacritics. Text must grow or scroll appropriately; primary actions stay reachable. Do not solve overflow by silently removing content, disabling accessibility scaling in interactive UI or shrinking readable text. Fixed image exports follow their separate output contract.
 
 ### U5. Verify the complete reachable journey.
 

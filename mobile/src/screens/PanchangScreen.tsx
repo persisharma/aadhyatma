@@ -32,6 +32,7 @@ import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage, type Lang } from '@/data/gita/language';
 import { library } from '@/data/texts';
 import { buildEntryStartTarget, moreTabTarget } from '@/navigation/entryRoutes';
+import {CityTime} from '@/components/study/CalendarPanels';
 import LocationPickerModal from '@/components/LocationPickerModal';
 // Lazy: a sheet that only exists after a tap has no business on the launch
 // graph (`launchGraph.test.ts`), and `React.lazy` is the same treatment
@@ -209,6 +210,7 @@ export default function PanchangScreen({ route }: Props) {
   const calendarSwipeStart = useRef<{ x: number; y: number } | null>(null);
   const [calendarSystem, setCalendarSystem] = usePanchangCalendarSystem();
   const { location, isLoading: locationPending } = usePanchangLocation();
+  const [showClocks,setShowClocks]=useState(false);
   const [locationPickerVisible, setLocationPickerVisible] = useState(false);
   const {
     profile: kundaliProfile,
@@ -477,7 +479,7 @@ export default function PanchangScreen({ route }: Props) {
     const behind = sky ? (sky.tone === 'night' ? colors.skyNightLower : colors.skyDayLower) : colors.parchment;
     const locationChip = (
       <Pressable
-        onPress={() => setLocationPickerVisible(true)}
+        onPress={() => setShowClocks(true)}
         accessibilityRole="button"
         accessibilityLabel={contentByLang(lang, `स्थान: ${location.labelHi}`, `Location: ${location.labelEn}`)}
         hitSlop={8}
@@ -1022,6 +1024,7 @@ export default function PanchangScreen({ route }: Props) {
           )}
         </ScrollView>
       </SafeAreaView>
+      {showClocks && <CityTime close={()=>setShowClocks(false)} change={()=>{setShowClocks(false);setLocationPickerVisible(true)}}/>}
       <LocationPickerModal visible={locationPickerVisible} onClose={() => setLocationPickerVisible(false)} />
       {lensSheetVisible && (
         <React.Suspense fallback={null}>

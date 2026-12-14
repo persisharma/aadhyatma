@@ -23,6 +23,9 @@ appId: com.prashantsharma.vedansh
 - tapOn: { id: settings-back }
 - tapOn: { id: tab-panchang }
 - tapOn: 'Location: .*'
+- waitForAnimationToEnd
+- tapOn: "Change city"
+- waitForAnimationToEnd
 - tapOn: 'Search city, village or pincode'
 - inputText: Delh
 # No hideKeyboard: on iOS it flicks at screen centre, which on the iPhone SE is

@@ -1963,6 +1963,16 @@ The devotional export reports settled geometry before artwork readiness, allowin
 
 B1 Satyanarayan Aarti (17 November 2026): the complete selected 1930 edition is appended at aarti index 22, with nine pages, original Hindi/English meanings and existing Vishnu art. Satyanarayan Puja instructions and handoff select this composition, not Om Jai Jagdish. Earlier indices stay fixed. Edition differences, rights basis, verification and native-pending evidence are recorded in `docs/evaluations/b1-satyanarayan-aarti/review.md`.
 
+### Compact reading and calendar journeys (04–12, 14 December 2026)
+
+- Keep Home and tab navigation stable. A followed Ekadashi occupies one list row. Open its stages on the detail route only. Show a Parana time only when the existing calculation supplies a verified window for that date and place.
+- Treat Panchang dates as India civil labels. Use the selected city for Vrat and festival alerts and the phone clock for personal practice. Report only what the operating system has scheduled. Show unknown timing explicitly and keep permission recovery separate from a schedule retry.
+- Keep backup and restore under one Settings entry. Default family records off, exclude private study data and device identifiers, check the file before preview, keep this device's conflicting records by default, and confirm the final selection before writing. Reload the running bundle after restore.
+- Persist picture story and katha positions by stable page identifier. Citation visits must leave the reading position alone. Script options never modify the underlying verse. Keep private reflections and linked references outside the bookmark, clipboard, sharing and narration payloads.
+
+#### Regression checks for compact reading and calendar journeys
+
+Dismissing a Katha resume prompt preserves the saved chapter. Explicit restart and actual page changes may update it. Merge backup passages by stable story or Katha ID, preserve visited pages and ask only when saved positions differ. Reject invalid routine records and Vrat reminder settings before writing. A saved reminder preference does not establish notification permission. Test first enable, cancellation, denial and settings recovery on both entry routes. Keep the source of calculation data internal.
 
 ## 35. Sanatan Parichay — प्रथा और मान्यता (ऐसा क्यों?)
 

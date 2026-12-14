@@ -4,7 +4,8 @@
 
 Before implementing or revising Vedansh, read [the shared build checklist](docs/engineering/vedansh-build-checklist.md) and applicable RULEBOOK.md, design.md and wiki/PRD sections. Apply universal checks U1–U12 and relevant conditional checks C1–C10; preserve the existing instructions below.
 
-- Match the approved design and check all four languages, Standard/Large, compact screens and enlarged system text for changed UI.
+- Match the approved design and check all supported languages, Standard/Large, compact screens and enlarged system text for changed UI.
+- For every UI change, compare the previous screen, approved design and implementation side by side. Review the code and rendered states, fix mismatches and regressions, then repeat the visual review and regression checks on the revised head. Include evidence in the PR. Label previews separately from native captures and keep missing checks pending.
 - Verify the whole app journey, saved/fresh states, Back behaviour, persistence and relevant failure/lifecycle paths. Check actual content/artwork/manifest/CDN integration.
 - Inspect sibling surfaces for the same defect; protect startup performance, platform accessibility and stable data IDs.
 - Preserve work: commit and push coherent checkpoints early, open a draft PR when requested, and verify the remote branch before any worktree cleanup. Reconcile untracked required assets; never delete the only copy of unfinished work.

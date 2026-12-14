@@ -14,6 +14,8 @@ import type { Routine, RoutineItem, RoutineReminder, RoutineScheduleMode } from 
 
 import { findPractice } from '@/data/routine/types';
 
+import { readRoutines, readDone, readCelebration, type DoneState } from '@/data/routine/decode';
+
 const ROUTINES_KEY = '@vedansh/routines';
 const DONE_KEY = '@vedansh/routine-done';
 const CELEBRATED_KEY = '@vedansh/routine-celebrated';
@@ -21,12 +23,6 @@ const CELEBRATED_KEY = '@vedansh/routine-celebrated';
 function newId(): string {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 }
-
-/** Persisted shape. `marks` maps an item key → epoch-ms of when it was offered
- * today. Legacy builds stored `keys: string[]` (no time); those migrate to
- * `marks` with timestamp 0 (= "offered, time unknown"). */
-type DoneState = { date: string; marks: Record<string, number> };
-type LegacyDoneState = { date: string; keys: string[] };
 
 type LoadStatus = 'loading' | 'ready' | 'error';
 
@@ -67,47 +63,6 @@ type RoutineContextValue = {
 const RoutineContext = createContext<RoutineContextValue | null>(null);
 
 const NO_MARKS: Record<string, number> = {};
-
-function inRange(value: number, max: number) {
-  return Number.isInteger(value) && value >= 0 && value <= max;
-}
-
-function validItem(item: RoutineItem) {
-  return item && typeof item.id === 'string' && typeof item.sourceId === 'string'
-    && ['chapter', 'section', 'vidhi', 'japam'].includes(item.kind)
-    && (item.weekdays === undefined || (Array.isArray(item.weekdays) && item.weekdays.every(d => inRange(d, 6))));
-}
-
-function readRoutines(raw: string): Routine[] {
-  const value = JSON.parse(raw);
-  if (!Array.isArray(value) || !value.every((r: Routine) => r && typeof r.id === 'string'
-    && (r.mode === 'weekday' || r.mode === 'daily') && Array.isArray(r.items) && r.items.every(validItem)
-    && (r.reminder === undefined || (r.reminder && inRange(r.reminder.hour, 23) && inRange(r.reminder.minute, 59))))) {
-    throw new Error('Invalid routines');
-  }
-  return value;
-}
-
-function readDone(raw: string): DoneState {
-  const value = JSON.parse(raw) as Partial<DoneState & LegacyDoneState>;
-  if (typeof value?.date === 'string') {
-    if (value.marks && typeof value.marks === 'object' && !Array.isArray(value.marks)
-      && Object.values(value.marks).every(n => typeof n === 'number')) {
-      return { date: value.date, marks: value.marks };
-    }
-    if (Array.isArray(value.keys) && value.keys.every(k => typeof k === 'string')) {
-      return { date: value.date, marks: Object.fromEntries(value.keys.map(k => [k, 0])) };
-    }
-  }
-  throw new Error('Invalid routine marks');
-}
-
-function readCelebration(raw: string): { date: string; sig: string } | null {
-  if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return null; // Legacy bare date.
-  const value = JSON.parse(raw);
-  if (typeof value?.date !== 'string' || typeof value.sig !== 'string') throw new Error('Invalid celebration');
-  return value;
-}
 
 /** Each record hydrates and retries independently. A successful read is required before writing. */
 function useRoutineRecord<T>(key: string, empty: T, decode: (raw: string) => T, invalid: 'block' | 'use-empty') {

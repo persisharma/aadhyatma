@@ -46,7 +46,11 @@ function isLang(v: unknown): v is Lang {
   return LANGUAGES.some((l) => l.value === v);
 }
 
+export type ReadingOptions={script:Lang;meaning:Lang;fallback:'hi'|'en'};
+const READING_OPTIONS_KEY='@vedansh/reading-options-v1';
 type GitaLanguageContextValue = {
+  reading?:ReadingOptions;
+  setReading:(value?:ReadingOptions)=>void;
   lang: Lang;
   /** User's chosen regional language (any non-English). Used by the 2-segment reader toggle. */
   regionalLang: RegionalLang;
@@ -75,6 +79,12 @@ export function GitaLanguageProvider({ initialLang, children }: ProviderProps) {
   const [regionalLang, setRegionalLangState] = useState<RegionalLang>(
     resolvedInitialLang !== 'en' ? resolvedInitialLang : 'hi'
   );
+  const [reading,setOptions]=useState<ReadingOptions>();
+  function setReading(value?:ReadingOptions){
+    setOptions(value);
+    if(value)void AsyncStorage.setItem(READING_OPTIONS_KEY,JSON.stringify(value)).catch(()=>{});
+    else void AsyncStorage.removeItem(READING_OPTIONS_KEY).catch(()=>{});
+  }
   const [isLoading, setIsLoading] = useState(initialLang == null);
 
   useEffect(() => {
@@ -83,6 +93,11 @@ export function GitaLanguageProvider({ initialLang, children }: ProviderProps) {
     if (initialLang != null) return undefined;
 
     let cancelled = false;
+    AsyncStorage.getItem(READING_OPTIONS_KEY).then(raw=>{
+      if(!raw||cancelled)return;
+      const options=JSON.parse(raw);
+      if(isLang(options?.script)&&isLang(options.meaning)&&(options.fallback==='hi'||options.fallback==='en'))setOptions(options);
+    }).catch(()=>{});
     Promise.all([
       AsyncStorage.getItem(LANG_STORAGE_KEY),
       AsyncStorage.getItem(REGIONAL_LANG_STORAGE_KEY),
@@ -110,8 +125,8 @@ export function GitaLanguageProvider({ initialLang, children }: ProviderProps) {
   };
 
   const value = useMemo<GitaLanguageContextValue>(
-    () => ({ lang, regionalLang, isLoading, setLang }),
-    [lang, regionalLang, isLoading]
+    () => ({ lang, regionalLang, isLoading, setLang,reading,setReading }),
+    [lang, regionalLang, isLoading,reading]
   );
   return <GitaLanguageContext.Provider value={value}>{children}</GitaLanguageContext.Provider>;
 }

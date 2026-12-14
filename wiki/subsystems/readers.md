@@ -484,3 +484,5 @@ The bundled `mobile/assets/library-thumbnails` registry owns crops for Granth so
 Katha Vachan chapter numbers, and Bhagavat Saptah days. Its provenance file records the
 source painting, exact crop and both hashes. These thumbnails paint independently of
 [[integrations/reading-artwork|the reader's remote artwork]]. See design §96 for placement.
+
+**14 December 2026, PR 854 review.** A dismissed Katha prompt preserves the former page. Restore combines passage visits by story ID. Custom reading languages are edited independently from the reader. Saved & notes → Collections creates a collection from an existing bookmark while keeping its private note. See the regression tests under mobile/src/backup and the reading-options-and-backup Maestro journey.
