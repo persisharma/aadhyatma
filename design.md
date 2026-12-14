@@ -1827,6 +1827,8 @@ Tests: `contexts/__tests__/JapamStorageGuard.test.tsx` (failed/undecodable count
 
 ## 36. Search
 
+**Protected Android runtimes.** Search opens the same title directory and ranked results from authenticated local chunks. At first launch without a network, the embedded readers and search work without account setup or activation. The loader preserves the same partial-result, retry and navigation paths. No new prompt or screen is introduced. See RULEBOOK §2.
+
 **Purpose.** Search the library offline using the same content as the readers. A production export compiles the multilingual fields and inverted index into a versioned part of the installed bundle. No server request or new user storage is required. The title and deity directory can answer a query before any verse loads. A shared job unpacks verse rows in the background (§75) or starts when Search opens on constrained devices. Opening Search gives the job a foreground pace. The list accumulates matches for the current query without restarting the job.
 
 **Home entry point.** The 44dp top-right magnifier opens `Search` on the Home stack (§18).

@@ -31,6 +31,7 @@ try {
     ['export', '--platform', 'android', '--dump-assetmap', '--output-dir', out, '--max-workers', '2'],
     { cwd, stdio: 'inherit', env: { ...process.env, NODE_ENV: 'production', VEDANSH_PACK_KEY: key.toString('hex') } });
   audit(out, key);
+  if (process.argv[2]) fs.cpSync(out, path.resolve(process.argv[2]), { recursive: true, force: false, errorOnExist: true });
 } finally {
   fs.rmSync(sandbox, { recursive: true, force: true });
 }
