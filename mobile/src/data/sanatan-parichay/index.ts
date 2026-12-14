@@ -24,8 +24,15 @@ export const getSanatanTopic=(id:string)=>getSanatanTopics().find(t=>t.id===id);
 // Build a small concept index once, behind the existing lazy section boundary.
 // Prose is deliberately not duplicated/transliterated into an unbounded full-text corpus.
 type SearchMatch={topic:SanatanTopic;page:number};
+// Additional spoken spellings. Keep reviewed lesson content and page-specific matches intact.
+const spoken: Readonly<Record<string, readonly string[]>> = {
+  symbols: ['swastick', 'svastik', 'svastika', 'swastik', 'swastika', 'swasthik'],
+  graha: ['nav grah', 'nav graha', 'nau grah'], dikpal: ['dikpaal', 'digpal', 'dash disha'],
+  thirty: ['33 koti devata', 'taintees koti'], forms: ['das avatar', 'dash avtar', 'dashavtar'],
+  elements: ['panch tatva', 'panch tatwa'], temples: ['garbh griha'], rishis: ['gaargi'],
+};
 const searchDocuments=topics.filter(t=>t.status==='published').map(topic=>{
- const fields=[...topic.name,...topic.title,...topic.question,...topic.aliases,topic.id];
+ const fields=[...topic.name,...topic.title,...topic.question,...topic.aliases,...(spoken[topic.id] ?? []),topic.id];
  const expand=(values:readonly string[])=>[...new Set(values.flatMap(v=>/[\u0900-\u097F]/.test(v)?[v,toGujarati(v),toKannada(v),toTelugu(v)]:[v]).map(normalize))];
  return {topic,fields:expand(fields),pages:topic.pages.map((_,page)=>expand([
   ...(topic.pageTitles?.[page]??[]),
@@ -56,3 +63,15 @@ export function getSanatanReadingPages(topic:SanatanTopic):readonly Pair[]{
  });narrated.set(topic.id,pages);return pages;
 }
 export function validSanatanPage(id:string,page:number){const t=getSanatanTopic(id);return !!t&&Number.isInteger(page)&&page>=0&&page<t.pages.length;}
+
+// Approximate reading time, including the open page. Cache only the two authored texts.
+const wordCounts = new Map<string, number[]>();
+export function readingMinutes(topic: SanatanTopic, english: boolean, from = 0) {
+  const key = topic.id + (english ? ':en' : ':hi');
+  let counts = wordCounts.get(key);
+  if (!counts) {
+    counts = getSanatanReadingPages(topic).map(pair => pair[english ? 1 : 0].trim().split(/\s+/).length);
+    wordCounts.set(key, counts);
+  }
+  return Math.max(1, Math.ceil(counts.slice(from).reduce((n, count) => n + count, 0) / 150));
+}

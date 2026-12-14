@@ -1,4 +1,5 @@
 import { useObservanceScope } from '@/panchang/useObservanceScope';
+import { remainingRibbon } from '@/panchang/occasionSummary';
 import OccasionSection from '@/components/OccasionSection';
 import { isPreDawn } from '@/panchang/preDawn';
 import { useCivilToday } from '@/panchang/useCivilToday';
@@ -239,6 +240,7 @@ export default function PanchangScreen({ route }: Props) {
   const { muhurat: shareMd } = useMuhurat(selectedDate, calendarSystem, { live: false });
   const { share: sharePanchang, busy: shareBusy } = usePanchangShare();
   const occasion = useOccasionTimings(isFocused && panchangTab !== 'jyotish' ? selectedDate : null, calendarSystem);
+  const ribbonItems = ribbonTonight ? carryOver : remainingRibbon(observances, occasion.items, selectedDate);
   const shareUnavailable = shareBusy || !p || !shareMd || occasion.loading || occasion.error;
   const shareDay = useCallback(() => {
     if (!p || !shareMd || occasion.loading || occasion.error) return;
@@ -811,10 +813,10 @@ export default function PanchangScreen({ route }: Props) {
 
           {/* The day's observance (or last night's, before sunrise) above the
               fold — the व्रत और पर्व section below stays the full list. */}
-          {(ribbonTonight || observances.length > 0) && (
+          {ribbonItems.length > 0 && (
             <View style={{ marginTop: 8 }}>
               <ObservanceNowRibbon
-                items={ribbonTonight ? carryOver : observances}
+                items={ribbonItems}
                 tonight={ribbonTonight}
                 sunrise={p.sunrise}
                 tithiIndex={p.tithi.index}
@@ -823,7 +825,16 @@ export default function PanchangScreen({ route }: Props) {
             </View>
           )}
 
-          <OccasionSection presentation="summary" onOpenVrat={openVratOccasions} items={occasion.items} date={selectedDate} place={location.labelHi} placeEn={location.labelEn} error={occasion.error} onRetry={occasion.retry} />
+          <OccasionSection presentation="summary" summary={{
+            p, rows: observances, active: isFocused, place: contentByLang(lang, location.labelHi, location.labelEn),
+            onDetail: openObservanceDetail,
+            onKatha: (rule, date) => {
+              // Compute month-specific readings only for an explicit tap, as in detail.
+              const id = occurrenceKathaId(rule, date, location);
+              if (id && (require('@/panchang/kathaContent') as typeof import('@/panchang/kathaContent')).getKathaContent(id)) openKatha(id);
+              else openObservanceDetail(rule.id, date);
+            },
+          }} onOpenVrat={openVratOccasions} items={occasion.items} date={selectedDate} place={location.labelHi} placeEn={location.labelEn} error={occasion.error} onRetry={occasion.retry} />
 
           {extraReading && (
             <Pressable accessibilityRole="button" testID="supplementary-katha" onPress={() => openKatha(extraReading.id)}

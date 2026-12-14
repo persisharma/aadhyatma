@@ -210,3 +210,37 @@ test('occasion minute precision: event instants are not rounded up and short win
   assert.equal(+occasionDisplayEndpoints(tooNarrow).end!, +tooNarrow.end, 'must not move the end before the real start');
   assert.equal(occasionRange(narrow, date, 'en'), '18:03 – 18:04');
 });
+
+import { UJJAIN_CITY_ID, UJJAIN_GEO } from '../engine';
+import { prevailingTithi } from '../prevailingTithi';
+import { combinedRule, remainingRibbon, occasionReason, windowState } from '../occasionSummary';
+import { MONTHLY_VRAT_RULES } from '../festivals';
+import { occurrenceKathaId } from '../occurrenceKatha';
+
+test('Ujjain on 13 Dec 2026 separates the midday Chaturthi vrat from evening Panchami', () => {
+  const date = new Date(2026, 11, 13);
+  const city = { ...UJJAIN_GEO, cityId: UJJAIN_CITY_ID };
+  const { items, days } = solved(date, city);
+  const p = days[1].p;
+  const rule = MONTHLY_VRAT_RULES.find(r => r.id === 'vinayaka-chaturthi-vrat')!;
+  const item = items.find(i => i.ruleId === rule.id)!;
+  const row = { rule, date };
+  assert.equal(combinedRule(item, date, [row]), rule);
+  assert.deepEqual(remainingRibbon([row], items, date), []);
+  assert.deepEqual(remainingRibbon([row], [{ ...item, date: dayAt(date, -1) }], date), [row]);
+  assert.deepEqual(remainingRibbon([row], [{ ...item, windows: [] }], date), [row]);
+  const at = new Date('2026-12-13T18:46:00+05:30');
+  assert.equal(prevailingTithi(p, at).nameEn, 'Panchami');
+  assert.match(occasionReason(rule, p, 'en')!, /local midday .*Chaturthi.*16:47/);
+  assert.equal(occasionReason({ ...rule, dayRule: 'ratri' }, p, 'en'), undefined);
+  assert.equal(occasionReason({ ...rule, tithi: 5 }, p, 'en'), undefined);
+  assert.equal(occurrenceKathaId(rule, date, city), 'krichchhra-vinayaka-katha');
+  const slot = item.windows[0];
+  assert.equal(occasionRange(slot, date, 'en'), '11:16 – 13:25');
+  assert.equal(windowState(slot, at), 'ended');
+  assert.equal(windowState(slot, new Date(+slot.start - 60000)), 'upcoming');
+  assert.equal(windowState(slot, slot.start), 'active');
+  assert.equal(windowState(slot, slot.end), 'ended');
+  assert.equal(windowState({ ...slot, event: true }, slot.start), 'now');
+  assert.equal(windowState({ ...slot, event: true }, at), 'passed');
+});

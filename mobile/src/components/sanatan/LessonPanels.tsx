@@ -1,5 +1,6 @@
 import React from 'react';
 import {View,Text,useWindowDimensions} from 'react-native';
+import {fontFamilies} from '@/theme/typography';
 import {useTheme} from '@/theme/ThemeContext';
 import {useGitaLanguage} from '@/data/gita/language';
 import {isLatinLang,titleFontByLang} from '@/utils/langType';
@@ -21,7 +22,7 @@ export function LearningNote({title,lead,body}: {title:Pair;lead?:Pair;body:Pair
    <View style={rule}/>
   </View>
   <View style={{backgroundColor:colors.parchmentSoft,borderWidth:1,borderColor:colors.divider,borderRadius:radii.md,paddingHorizontal:16,paddingVertical:4}}>
-   {lead&&<Text style={{...(latin?typography.listingTitleLatin:typography.listingTitle),fontFamily:titleFontByLang(lang),fontStyle:latin?'italic':'normal',color:colors.ink,marginTop:8}}>{t(lead)}</Text>}
+   {lead&&<Text style={{...(latin?typography.listingTitleLatin:typography.listingTitle),fontFamily:latin?fontFamilies.latinBold:titleFontByLang(lang),color:colors.ink,marginTop:8}}>{t(lead)}</Text>}
    <Copy>{t(body)}</Copy>
   </View>
  </View>;

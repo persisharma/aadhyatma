@@ -249,3 +249,17 @@ test.each(['hi', 'en', 'gu', 'kn'] as const)(
     expect(rendered).toContain(quietCopy(lang, 'reminderWhy'));
   },
 );
+
+test.each(['hi', 'en', 'gu', 'kn'] as const)('reading preview follows the selected script and size in %s', async lang => {
+  mockLang = lang;
+  await mount();
+  const preview = () => tree.root.findByProps({ testID: 'setup-reading-preview' }).props;
+  expect(preview().children).toMatch({ hi: /पाठ/, en: /passage/, gu: /પાઠ/, kn: /ಪಾಠ/ }[lang]);
+  expect(preview().style.fontSize).toBe(20);
+  act(() => tree.root.findByProps({ accessibilityLabel: 'Large reading size' }).props.onPress());
+  expect(mockScale).toHaveBeenCalledWith('L');
+  mockSize = 'L';
+  act(() => tree.update(<OnboardingSetupSheet />));
+  expect(preview().style.fontSize).toBe(23);
+  expect(sheet().props.step).toBe(1);
+});

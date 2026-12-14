@@ -18,7 +18,13 @@ export function createSanatanLearningStore(storage:Storage){
  return {getSnapshot:()=>snapshot,subscribe:(f:()=>void)=>{listeners.add(f);return()=>{listeners.delete(f);};},hydrate,
  toggleSaved:(id:string)=>getSanatanTopic(id)?update(d=>({...d,saved:d.saved.includes(id)?d.saved.filter(x=>x!==id):[...d.saved,id]})):Promise.reject(Error('Unknown lesson')),
  resumeAt:(id:string,page:number)=>validSanatanPage(id,page)?update(d=>({...d,resume:{id,page}})):Promise.reject(Error('Invalid page')),
- readPage:(id:string,page:number,done=false)=>validSanatanPage(id,page)?update(d=>({...d,read:{...d.read,[id]:[...new Set([...(d.read[id]??[]),page])]},resume:done?null:{id,page}})):Promise.reject(Error('Invalid page'))};
+ // Store the page left and the new position together. A delayed second write
+ // could otherwise overwrite a later Back turn or explicit Finish.
+ readPage:(id:string,page:number,done=false,next=page)=>
+  validSanatanPage(id,page)&&validSanatanPage(id,next)?update(d=>({
+   ...d,read:{...d.read,[id]:[...new Set([...(d.read[id]??[]),page])]},
+   resume:done?null:{id,page:next},
+  })):Promise.reject(Error('Invalid page'))};
 }
 const store=createSanatanLearningStore(AsyncStorage);
 export function useSanatanLearning(){const state=useSyncExternalStore(store.subscribe,store.getSnapshot,store.getSnapshot);useEffect(()=>{void store.hydrate().catch(()=>undefined);},[]);return {...state,hydrate:store.hydrate,toggleSaved:store.toggleSaved,resumeAt:store.resumeAt,readPage:store.readPage};}

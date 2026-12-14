@@ -2584,6 +2584,10 @@ One enrolled sankalp's card on the Today's Practice ledger (§31) — flat `parc
 
 ### First-run setup sheet (`mobile/src/components/OnboardingSetupSheet.tsx`)
 
+**14 December 2026.** The language step replaces the small settings hint with
+a live example in the selected script. Standard and Large use the existing
+reader multiplier. Keep the primary action and the setup sequence unchanged.
+
 **Purpose.** This sheet is the **first surface a fresh install sees** (the tour is now opt-in, §47 Purpose). It collects the opening preferences, then hands the user to Home content.
 
 > **Current shape (Dec 2026) — the numbered Structure list below is superseded.** The live sheet is a **4-step quiet-companion flow** (`QuietCompanionSheet`, driven by `quietCopy(lang, key)` in `quietCompanionCopy.ts`, step persisted at `@vedansh/setup-step-v1`): **(1) reading language**, **(2) your city** (powers the Home Panchang — GPS or a city pick), **(3) daily reminder** (requests the notification permission and sets the time), plus an iOS-only **(widgets)** step. Both permission-adjacent asks carry a **one-line in-context "why"** so the ask is never context-free: the city step shows `cityNote` ("so your Panchang matches your city") and the reminder step shows `reminderWhy` ("so we can gently bring you back to your practice"), each localized hi/en/gu/kn. All four setup steps and both OS permission prompts are preserved — nothing was removed when the tour went opt-in; only the reminder reason line was added. On completion `markOnboardingSetupCompleted()` takes the onboarding phase straight to `done`. The language+reading-size `Modal` described next predates the quiet-companion rework and is retained only for the card/token specs it still shares.
@@ -4726,6 +4730,24 @@ unchanged. `docs/reviews/2026-11-05-screen-clipping.md` records regression and v
 
 ## 87. Sanatan Parichay — one painted family, question-led learning
 
+**14 December 2026 · Reading continuity.** The unfiltered hub shows the saved
+page and remaining time. Count completed pages separately. A forward turn
+persists the page left and the destination together. Preserve saved state and
+stable page IDs. Estimate minutes from the authored reading text at 150 words
+per minute. Latin variants use the same search index. Single hits offer curated
+related links and an empty view offers a filter reset.
+
+The Aa control opens the existing size picker with the current page's first
+sentence. On compact screens it sits beside the bookmark. The focus control
+replaces the old category pill. In focus mode hide playback, language, share,
+bookmark and the tab bar while keeping exit, page jumps and navigation.
+Store personal notes locally per lesson and page. Never include them in share
+or narration. The drawing page shows one of three steps at a time with manual
+navigation and replay, respecting reduced motion. Its final action uses the
+same Finish handler as the fixed pager. These controls supersede the previous
+static diagram and page toolbar descriptions.
+
+
 Approved Site: `appgprj_6ae948c65bdc81918c94293b69719cba`, reference
 `e4a01fe0fac7b9637fa71e536d76612fa0c39c1c`. Home has one landscape painting card.
 Do not reintroduce isolated gold glyphs, emoji or another icon style among these
@@ -4939,6 +4961,21 @@ establish rendering or low-end performance. See
 
 
 ### Compact Panchang muhurats and illustrated Vrat cards — 7 November 2026
+
+**14 December 2026 · Illustrated Panchang summary (Option A).** For a timed
+occasion matching the selected civil date and resolved rule ID, the following
+layout supersedes the small motif and duplicate ribbon. Keep the double gold
+border, painted marigolds, centred title and deity/city line. The title opens
+the dated Vrat catalog. The offline square ObservanceArtwork sits beside
+all ritual windows, or above them at narrow widths and large sizes. Use the
+displayed IST minutes for status. Distinguish one-time events from intervals.
+Show the prevailing tithi today after sunrise and label the sunrise tithi
+elsewhere. Show the date explanation only for a confirmed local anchor
+(sunrise, midday or moonrise). Fall back to Details for unsupported cases.
+Resolve Katha on tap for the occurrence and city. Keep pre-dawn carry-over,
+unmatched and guidance-only rows, retry, every endpoint date and the share
+path. The compact motif treatment below remains the fallback.
+
 Panchang shows one CompactOccasionCard with the approved parchment/double-gold
 frame and painted motifs. The fitted revision uses 14dp padding, 42dp corners and
 a 17/29 heading, without a redundant subtitle. Each occasion has one 28dp motif

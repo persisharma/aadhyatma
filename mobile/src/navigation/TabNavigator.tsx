@@ -1,3 +1,4 @@
+import { ReaderFocus } from './ReaderFocus';
 import React, { Suspense } from 'react';
 import { ActivityIndicator, Text, View, useWindowDimensions } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
@@ -46,6 +47,7 @@ function MoreTabRoot() {
 const IMMERSIVE_ROUTES = ['VratKathaReader', 'VidhiConduct'];
 
 export default function TabNavigator() {
+  const [readerFocus, setReaderFocus] = React.useState(false);
   const { colors } = useTheme();
   const { lang } = useGitaLanguage();
   const insets = useSafeAreaInsets();
@@ -100,6 +102,7 @@ export default function TabNavigator() {
     });
   };
   return (
+    <ReaderFocus.Provider value={setReaderFocus}>
     <Tab.Navigator
       initialRouteName="HomeTab"
       screenOptions={{
@@ -124,7 +127,7 @@ export default function TabNavigator() {
             tabBarIcon: ({ focused, size }) => (
               <HomeIcon color={focused ? colors.iconAccent : colors.iconInk} size={size} />
             ),
-            tabBarStyle: IMMERSIVE_ROUTES.includes(focused)
+            tabBarStyle: IMMERSIVE_ROUTES.includes(focused) || (focused === 'SanatanReader' && readerFocus)
               ? { display: 'none' as const }
               : tabBarStyle,
           };
@@ -201,6 +204,7 @@ export default function TabNavigator() {
         })}
       />
     </Tab.Navigator>
+    </ReaderFocus.Provider>
   );
 }
 

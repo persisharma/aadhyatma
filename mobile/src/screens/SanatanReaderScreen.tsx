@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Alert, FlatList, View, useWindowDimensions } from 'react-native';
+import { Alert, FlatList, Pressable, Text, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { HomeStackParamList } from '@/navigation/types';
@@ -7,6 +7,9 @@ import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
 import { getSanatanTopic, getSanatanPageTitles, getSanatanReadingPages, validSanatanPage, type SanatanTopic } from '@/data/sanatan-parichay';
 import { useSanatanLearning } from '@/data/sanatan-parichay/store';
+import { ReaderFocus } from '@/navigation/ReaderFocus';
+import ReadingSizePickerSheet from '@/components/ReadingSizePickerSheet';
+import PageNote from '@/components/sanatan/PageNote';
 import ReaderHeader from '@/components/ReaderHeader';
 import ReadingProgressBar from '@/components/ReadingProgressBar';
 import LanguageToggle from '@/components/LanguageToggle';
@@ -53,9 +56,19 @@ function Lesson({ navigation, topic, initialPage }: Props & { topic: SanatanTopi
   const t = useSanatanText();
   const { lang } = useGitaLanguage();
   const { colors, spacing } = useTheme();
-  const { width } = useWindowDimensions();
+  const { width, fontScale } = useWindowDimensions();
+  const compact = width < 380 || fontScale > 1.1;
   const learning = useSanatanLearning();
   const [page, setPage] = useState(initialPage);
+  const [focus, setFocus] = useState(false);
+  const [showSize, setShowSize] = useState(false);
+  const immersive = React.useContext(ReaderFocus);
+  useEffect(() => {
+    if (!focus) return;
+    immersive(true);
+    const remove = navigation.addListener?.('blur', () => setFocus(false));
+    return () => { remove?.(); immersive(false); };
+  }, [focus, immersive, navigation]);
   const pageRef = useRef(initialPage);
   const listRef = useRef<FlatList<KathaContentSection>>(null);
   const { share, busy } = useShare();
@@ -77,7 +90,7 @@ function Lesson({ navigation, topic, initialPage }: Props & { topic: SanatanTopi
     pageRef.current = next;
     setPage(next);
     // Mark only the page left by a forward turn; backwards navigation is not completion.
-    const persist = next > previous ? learning.readPage(topic.id, previous).then(() => learning.resumeAt(topic.id, next)) : learning.resumeAt(topic.id, next);
+    const persist = next > previous ? learning.readPage(topic.id, previous, false, next) : learning.resumeAt(topic.id, next);
     void persist.catch(failed);
   };
   const go = (next: number) => {
@@ -85,10 +98,24 @@ function Lesson({ navigation, topic, initialPage }: Props & { topic: SanatanTopi
     listRef.current?.scrollToIndex({ index: next, animated: true });
   };
   // Finishing is explicit: it records the last page and clears the resume position.
+  const finishing = useRef(false);
   const finish = () => {
+    if (finishing.current || pageRef.current !== data.length - 1) return;
+    finishing.current = true;
     readAloud.stop(); autoSlide.stop();
-    void learning.readPage(topic.id, pageRef.current, true).then(() => navigation.goBack()).catch(failed);
+    void learning.readPage(topic.id, pageRef.current, true).then(() => {
+      if (navigation.isFocused?.() !== false) navigation.goBack();
+    }).catch(() => { finishing.current = false; failed(); });
   };
+  const pause = () => { readAloud.stop(); autoSlide.stop(); };
+  const passage = t(topic.pages[page]).trim().split(/\n/)[0];
+  const firstSentence = passage.match(/^.*?[।.!?](?:\s|$)/)?.[0].trim() || passage;
+  const sizeButton = <Pressable testID="sanatan-size" accessibilityRole="button" accessibilityLabel={t(['पढ़ने का आकार','Reading size'])}
+            style={{ minWidth: 48, minHeight: 48, justifyContent: 'center', alignItems: 'center' }}
+            onPress={() => { pause(); setShowSize(true); }}>
+            <Text style={{ color: colors.saffronDeep, fontSize: 18, fontWeight: '600' }}>Aa</Text>
+          </Pressable>;
+  const toggleFocus = () => { pause(); setFocus(active => !active); };
   const saved = learning.saved.includes(topic.id);
   const openRelated=(link:import('@/data/sanatan-parichay/experience').RelatedLesson)=>{
     readAloud.stop();autoSlide.stop();
@@ -107,18 +134,23 @@ function Lesson({ navigation, topic, initialPage }: Props & { topic: SanatanTopi
   };
   return <View style={{ flex: 1, backgroundColor: colors.parchment }}>
     <BackgroundLayer source={readingParchment} />
-    {/* The tab bar below owns the bottom inset, as in the other readers. */}
-    <SafeAreaView style={{ flex: 1 }} edges={['top', 'left', 'right']}>
+    <SafeAreaView style={{ flex: 1 }} edges={focus ? ['top', 'left', 'right', 'bottom'] : ['top', 'left', 'right']}>
+      {showSize && <ReadingSizePickerSheet visible onClose={() => setShowSize(false)}
+        passage={firstSentence} />}
       <ReaderHeader title={t(topic.title)} onBack={() => navigation.goBack()} sideWidth={60}
-        right={<ReaderPageCounter testID="sanatan-page-counter" current={page + 1} total={data.length} titles={titles.map(title => t(title))}
-          onOpen={() => { readAloud.stop(); autoSlide.stop(); }} onJump={next => go(next - 1)} />} />
+        right={<View style={{ flexDirection: 'row', alignItems: 'center' }}>
+          {!focus && !compact && sizeButton}
+          <ReaderPageCounter testID="sanatan-page-counter" current={page + 1} total={data.length} titles={titles.map(title => t(title))}
+          onOpen={() => { readAloud.stop(); autoSlide.stop(); }} onJump={next => go(next - 1)} /></View>} />
       <ReadingProgressBar current={page + 1} total={data.length} />
       {/* The shared reader control row: स्वतः pinned top-left, language toggle centred,
           सुनें pinned right — the app-wide auto-slide placement (design.md §56.2/§85/§87). */}
-      <ReaderControlRow leading={<AutoSlideButton control={autoSlide} floating={false} />}
+      {!focus && <ReaderControlRow leading={<AutoSlideButton control={autoSlide} floating={false} />}
         trailing={<ReadAloudButton control={readAloud} />}>
         <LanguageToggle />
-      </ReaderControlRow>
+      </ReaderControlRow>}
+      {focus && <Action testID="sanatan-exit-focus" label={t(['सामान्य दृश्य','Exit focus'])}
+        style={{ alignSelf: 'flex-start', marginLeft: spacing.readingGutter, padding: 6 }} onPress={toggleFocus} />}
       <FlatList ref={listRef} data={data} keyExtractor={item => item.id} horizontal pagingEnabled style={{ flex: 1 }}
         initialScrollIndex={initialPage} extraData={lang} CellRendererComponent={autoSlide.Cell}
         showsHorizontalScrollIndicator={false} getItemLayout={(_, index) => ({ length: width, offset: width * index, index })}
@@ -129,26 +161,31 @@ function Lesson({ navigation, topic, initialPage }: Props & { topic: SanatanTopi
           importantForAccessibility={index === page ? 'auto' : 'no-hide-descendants'}>
           <AutoSlideScrollView contentContainerStyle={{ paddingHorizontal: spacing.readingGutter, paddingTop: 4, paddingBottom: 28, gap: 16 }}>
             <ProseReadingCard heading={<>
-              <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-                <PagePill>{t(index === 1 ? ['चित्र से समझें', 'Explore visually'] : topic.name)}</PagePill>
+              {!focus && <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                <Pressable accessibilityRole="button" testID={index === page ? 'sanatan-focus' : undefined}
+                  onPress={toggleFocus} style={{ minHeight: 48, justifyContent: 'center', flexShrink: 1 }}>
+                  <PagePill>{t(['एकाग्र होकर पढ़ें', 'Focus mode'])}</PagePill>
+                </Pressable>
                 {/* The shared round buttons; -7 sets the 34pt circle, not the 48pt target, on the gutter. */}
                 <View style={{ flexDirection: 'row', flexShrink: 0, marginRight: -7 }}>
+                  {compact && index === page && sizeButton}
                   <BookmarkButton isBookmarked={saved} onToggle={() => void learning.toggleSaved(topic.id).catch(failed)}
                     accessibilityLabel={t(saved ? ['सहेजा हुआ हटाएँ','Remove saved lesson'] : ['बाद के लिए सहेजें','Save for later'])} />
                   <ShareButton busy={busy} accessibilityLabel={t(['साझा करें','Share'])} accessibilityHint="Opens share options for this page" onPress={shareLesson} />
                 </View>
-              </View>
+              </View>}
               <Copy heading>{t(titles[index])}</Copy>
             </>}>
               {index === 0 && <ZoomableArtwork testID={`sanatan-painting-${topic.id}`} source={sanatanArtwork[topic.id]} aspectRatio={1.5}
                 title={t(topic.title)} caption={t(topic.question)} onOpen={autoSlide.stop}><Painting id={topic.id} /></ZoomableArtwork>}
               {index === 0 && <LessonAnswer id={topic.id} question={topic.question}/>}
               {index === 1 && <ExploreDiagram topic={topic} onOpenPicture={autoSlide.stop}/>}
-              {topic.kind === 'swastika' && index === 2 && <SwastikaGuide mode="drawing" />}
+              {topic.kind === 'swastika' && index === 2 && <SwastikaGuide mode="drawing" active={index === page} onInteract={pause} onFinish={finish} />}
               {index !== 1 && <ReadingBlocks body={topic.pages[index]}/>}
               {index===0&&<LessonTerms id={topic.id}/>}
               {index===data.length-1&&<LessonTakeaway id={topic.id}/>}
             </ProseReadingCard>
+            {index === page && <PageNote key={topic.id + ':' + index} topicId={topic.id} page={index} onEdit={pause} />}
             {index===data.length-1&&<LessonRelated id={topic.id} onOpen={openRelated}/>}
           </AutoSlideScrollView>
         </View>} />
