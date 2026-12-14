@@ -36,15 +36,41 @@ and Gita reference together, since a single verse can have different summaries.
 The original Gita verse and meaning remain independent. These 64 new meanings
 are additional to the 2,086 new fields in the complete readings.
 
+## Remaining meanings in the development preview
+
+All 33,023 remaining sourced passages have four languages available in the
+preview. The 61 groups are ordered by the size of the source reading. The
+editor shows only the 131,727 missing fields. It leaves the 365 existing
+regional meanings in the app untouched.
+
+| Reading | Passages | Gujarati | Kannada | Marathi | Telugu |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Other 59 groups, including Gita and Gita Saar | 3,573 | 3,380 | 3,401 | 3,573 | 3,573 |
+| Ramcharitmanas | 6,161 | 6,161 | 6,161 | 6,161 | 6,161 |
+| Valmiki Ramayana | 23,289 | 23,289 | 23,289 | 23,289 | 23,289 |
+| Total drafts | 33,023 | 32,830 | 32,851 | 33,023 | 33,023 |
+
+These counts exclude the 580 passages already covered in the app data above.
+They cover the supplied meanings, including the 18 Bhagavatam selections.
+The scope excludes commentary, standalone narratives, and verses without
+a source gloss. Katha Vachan keeps its Hindi manuscript.
+
 ## Local language review
 
 The regional-drafts directory beside this guide holds **unverified machine
 translations** for editorial review. IndicTrans2 translated supplied English
-glosses locally. Where only Hindi was supplied, it used an intermediate
-English translation. The drafts may misread names, reverse a negative or
+glosses locally. For 5,805 passages with only Hindi supplied, it used an
+intermediate English translation. The editor identifies those passages.
+Valmiki closing formulas with Sanskrit alongside the English use regional
+wording and the sarga number from the source passage ID. The drafts may misread names, reverse a negative or
 omit details. Verify each translation against the original and independent
-sources before import. Katha Vachan retains its Hindi manuscript. Where a full
-Bhagavatam verse has no sourced gloss, do not invent one.
+sources before import.
+
+The review page flags 36 numerical differences for inspection. A number
+written as words in one language may appear as digits in another. In particular
+the supplied English citation at Valmiki 3.11.58 reads [4-11-58]. Check it
+against the source edition. The draft leaves out that conflicting citation and
+the source file stays intact.
 
 Each gzip file holds a JSON array of rows. A row contains the reading ID, source
 file, zero-based index, source fingerprint, language drafts and review warnings.
@@ -62,8 +88,8 @@ VEDANSH_REGIONAL_PREVIEW="$HOME/Vedansh-review/preview" npx expo start --dev-cli
 ```
 
 Open `Vedansh-Regional-Review.html` from that folder in a modern browser.
-Select a title, passage and language. Check and edit each meaning before
-marking it reviewed. Save a progress file to resume work across sessions.
+Select a title, passage and language. Use **Next flagged** to inspect possible issues within
+that reading and language. Check every meaning before marking it reviewed. Save a progress file to resume work across sessions.
 A reviewer name is required to export checked edits.
 
 The preview uses a manifest of source and translation checksums. Only development
@@ -111,7 +137,7 @@ Script and fallback tests cannot establish accuracy or fluency.
   search, Daily Bhakti or sharing, preserve the fields with `regionalMeanings`.
   Keep recitation on `verseLinesByLang`.
 - For shared static labels, match the complete Hindi and English pair. Keep
-  dynamic grammar in six-language `pick` calls. Unlisted labels, longer texts,
+  dynamic grammar in six-language `pick` calls. Unlisted labels, unreviewed longer texts,
   commentary and other content can still use existing fallbacks.
 - From `mobile`, run `node --import tsx scripts/regional-reading-order.mts 14`
   to verify the current groups and print the four 14-passage titles. Omit the number
