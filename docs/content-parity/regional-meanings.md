@@ -16,17 +16,62 @@ recitation lines as they are.
 | Eight passages | 19 | 152 | 592 | 0 |
 | Nine passages (including one alias) | 9 | 72 | 270 | 0 |
 | Ten passages | 2 | 20 | 80 | 0 |
+| Twelve passages | 5 | 60 | 216 | 0 |
+| Thirteen passages | 2 | 26 | 104 | 48 |
 | Hanuman Chalisa | 1 | 43 | 86 | 0 |
 
 Passages are counted once per source. Ram Aarti and Ram Stuti share the same
-nine passages. Both routes are checked, so the catalog check reports 71 entries
-and 487 passage positions. There are 70 distinct readings with 478 passages and
-1,912 regional meanings.
+nine passages. Both routes are checked, so the catalog check reports 78 entries
+and 573 passage positions. There are 77 distinct readings with 564 passages and
+2,256 regional meanings.
 
-Hanuman Chalisa, Kunj Bihari Aarti, Jai Ganesh Deva, Saraswati Aarti and Om Jai
-Jagdish already had 146 Gujarati and Kannada meanings in total. These five
-readings gained Marathi and Telugu. The other 65 readings gained all four
-languages. All six sets of practice instructions have four translations each.
+Hanuman Chalisa, Kunj Bihari Aarti, Jai Ganesh Deva, Saraswati Aarti, Om Jai
+Jagdish and Om Jai Shiv Omkara already had 170 Gujarati and Kannada meanings
+in total. These six readings gained Marathi and Telugu. The other 71 readings
+gained all four languages. All 18 instruction blocks have four translations each.
+
+Gita Saar is partially translated. Its two shortest themes, fear and anxiety
+and success and failure, add 16 summaries in four languages. Use the theme ID
+and Gita reference together, since a single verse can have different summaries.
+The original Gita verse and meaning remain independent. These 64 new meanings
+are additional to the 2,086 new fields in the complete readings.
+
+## Local language review
+
+The separate review archive contains machine drafts of outstanding meanings.
+Drafts may mistranslate negatives, names and devotional context. Check every
+translation against the source with a fluent reviewer. Keep the archive
+outside the app. Katha Vachan retains its Hindi manuscript. Where a full
+Bhagavatam verse has no sourced gloss, do not invent one.
+
+From `mobile/`, start a development session with the extracted preview folder.
+
+```sh
+VEDANSH_REGIONAL_PREVIEW="/absolute/path/to/preview" npx expo start --dev-client --clear
+```
+
+The preview uses a manifest of source and translation checksums. Only development
+requests can add missing regional meaning fields. Valmiki uses the JSON chapters
+for these requests so a prebuilt asset cannot mask the edits. Normal sessions
+and release requests retain the configured corpus delivery. Restart without
+the variable before testing reviewed changes. The browser editor operates
+independently of Metro. Save progress there before closing the page.
+
+Export just the reviewed passages from the editor. Run the validation command
+on the export and inspect its totals. On a clean branch, repeat with `--write`
+to apply the checked rows in one operation.
+
+```sh
+node --import tsx scripts/import-regional-meanings.mts /path/to/Vedansh-reviewed.json
+node --import tsx scripts/import-regional-meanings.mts /path/to/Vedansh-reviewed.json --write
+```
+
+The importer checks source fingerprints, script, existing editions, duplicates
+and the two-paragraph Garud Puran structure before writing. Preserve the signed
+review export with the editorial records. Reapply after regenerating source
+chapters, resolving stale fingerprints against the new source. Rebuild Valmiki
+assets for the target runtime and verify them when publishing reviewed edits.
+The importer does not publish, change the store runtime or generate an OTA.
 
 ## Editorial checks
 
@@ -52,8 +97,8 @@ Script and fallback tests cannot establish accuracy or fluency.
 - For shared static labels, match the complete Hindi and English pair. Keep
   dynamic grammar in six-language `pick` calls. Unlisted labels, longer texts,
   commentary and other content can still use existing fallbacks.
-- From `mobile`, run `node --import tsx scripts/regional-reading-order.mts 12`
-  to verify the current groups and print the five 12-passage titles. Omit the number
+- From `mobile`, run `node --import tsx scripts/regional-reading-order.mts 14`
+  to verify the current groups and print the four 14-passage titles. Omit the number
   for all later groups. Extend the edition resolver and the checked upper bound
   in `scripts/regionalEditions.ts` together when completing a group.
 - Run `node --import tsx --test src/data/__tests__/searchIndex.test.ts` to check

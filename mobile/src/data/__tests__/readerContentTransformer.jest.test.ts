@@ -95,3 +95,45 @@ test('other readers citing the same Manas editions cannot reintroduce the resear
     expect(JSON.parse(bundleInput(file))).toEqual(reading);
   }
 });
+
+test('a local language pack affects only development requests, including the Valmiki resolver', () => {
+  const old = process.env.VEDANSH_REGIONAL_PREVIEW;
+  const pack = { version: 'test-pack', files: {} };
+  process.env.VEDANSH_REGIONAL_PREVIEW = 'test-pack';
+  try {
+    jest.isolateModules(() => {
+      jest.doMock('expo/metro-config', () => ({
+        getDefaultConfig: () => ({
+          transformer: {}, transformerPath: 'expo-worker', resolver: { assetExts: [] }, cacheVersion: 'test',
+        }),
+      }));
+      const transform = jest.fn();
+      const previewContent = jest.fn(() => Buffer.from('{"meaningMr":"अर्थ"}'));
+      jest.doMock('expo-worker', () => ({ transform }), { virtual: true });
+      jest.doMock('../../../scripts/regionalPreview.cjs', () => ({ loadPreview: () => pack, previewContent }));
+      jest.doMock('../../../corpusDelivery', () => ({
+        ...jest.requireActual('../../../corpusDelivery'), valmikiCorpusDelivery: () => 'assets',
+      }));
+      const config = require('../../../metro.config.js');
+      expect(config.cacheVersion).toMatch(/-regional-test-pack$/);
+      const worker = require(config.transformerPath);
+      const file = 'src/data/gita/chapter-01.json';
+      const data = Buffer.from('{}');
+      const originModulePath = path.join(root, 'src/data/valmiki-ramayan/index.ts');
+      const resolveRequest = (_context: unknown, request: string) => request;
+      for (const dev of [false, true, false]) {
+        worker.transform(config.transformer, root, file, data, { dev });
+        const result = transform.mock.calls[transform.mock.calls.length - 1][3];
+        expect(JSON.parse(result.toString())).toEqual(dev ? { meaningMr: 'अर्थ' } : {});
+        expect(config.resolver.resolveRequest({ dev, originModulePath, resolveRequest }, './corpusSource', 'ios'))
+          .toBe(dev ? './corpusSource.inbundle' : './corpusSource');
+      }
+      expect(previewContent).toHaveBeenCalledTimes(1);
+    });
+  } finally {
+    if (old === undefined) delete process.env.VEDANSH_REGIONAL_PREVIEW;
+    else process.env.VEDANSH_REGIONAL_PREVIEW = old;
+    jest.dontMock('../../../scripts/regionalPreview.cjs');
+    jest.dontMock('../../../corpusDelivery');
+  }
+});

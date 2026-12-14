@@ -11,6 +11,14 @@ const readerVersion = require('node:crypto').createHash('sha256')
   .update(require('node:fs').readFileSync(config.transformerPath)).digest('hex');
 config.cacheVersion = `${config.cacheVersion}-reader-${readerVersion}`;
 
+// An optional, local review pack is projected only for dev requests. Keep
+// the pack outside the app tree so Metro never bundles raw draft files.
+if (process.env.VEDANSH_REGIONAL_PREVIEW) {
+  const pack = require('./scripts/regionalPreview.cjs').loadPreview(process.env.VEDANSH_REGIONAL_PREVIEW);
+  config.transformer.regionalPreview = pack;
+  config.cacheVersion += '-regional-' + pack.version;
+}
+
 // The Valmiki Ramayan corpus can ship as bundled ASSET files (`assets/valmiki-ramayan/*.txt`,
 // written by `scripts/build-valmiki-assets.mjs`) instead of as JS: 27 MB that would otherwise be
 // compiled into the Hermes bundle and re-downloaded by every OTA update. Metro decides
@@ -32,7 +40,9 @@ config.resolver.resolveRequest = (context, moduleName, platform) => {
     if (moduleName === '@/video/darshanSource')
       return { type: 'sourceFile', filePath: path.join(__dirname, '.maestro/fixtures/darshan-source.ts') };
   }
-  const request = corpusSourceRequest(delivery, context.originModulePath, moduleName);
+  // A preview must read the JSON masters, not the store binary's prebuilt parts.
+  const preview = context.dev === true && config.transformer.regionalPreview;
+  const request = corpusSourceRequest(preview ? 'bundle' : delivery, context.originModulePath, moduleName);
   return (resolveBefore ?? context.resolveRequest)(context, request, platform);
 };
 

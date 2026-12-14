@@ -36,5 +36,9 @@ function readerContent(filename, data) {
 }
 
 exports.readerContent = readerContent;
-exports.transform = (config, root, filename, data, options) =>
-  require(config.expoWorkerPath).transform(config, root, filename, readerContent(filename, data), options);
+exports.transform = (config, root, filename, data, options) => {
+  const input = options.dev === true && config.regionalPreview
+    ? require('./scripts/regionalPreview.cjs').previewContent(config.regionalPreview, filename, data, true)
+    : data;
+  return require(config.expoWorkerPath).transform(config, root, filename, readerContent(filename, input), options);
+};
