@@ -1,7 +1,7 @@
 # Single-Chapter Open Smoke Test
 #
 # Regression guard: a "chaptered" text that ships exactly ONE chapter
-# (bajrang-baan, hanuman-ashtak, ram-stuti/ram-aarti, ramcharitmanas) used to
+# (bajrang-baan, hanuman-ashtak, ram-stuti/ram-aarti) used to
 # route through its Chapters screen, which rendered a list with a single
 # "Section 1" row. Reaching the verses therefore took TWO taps from every entry
 # surface — the Home आज के लिए row, By-Purpose discovery lists, search, and the

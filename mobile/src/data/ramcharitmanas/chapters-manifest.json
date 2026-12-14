@@ -1,8 +1,1092 @@
 [
   {
     "chapter": 1,
-    "titleHi": "मंगलाचरण",
-    "titleEn": "Mangalacharan",
-    "verseCount": 19
+    "kanda": 1,
+    "part": 1,
+    "titleHi": "बालकाण्ड · मंगलाचरण",
+    "titleEn": "Bal Kand · Mangalacharan",
+    "verseCount": 18,
+    "first": 0,
+    "last": 0
+  },
+  {
+    "chapter": 2,
+    "kanda": 1,
+    "part": 2,
+    "titleHi": "बालकाण्ड · दोहा १–१०",
+    "titleEn": "Bal Kand · Dohas 1–10",
+    "verseCount": 67,
+    "first": 1,
+    "last": 10
+  },
+  {
+    "chapter": 3,
+    "kanda": 1,
+    "part": 3,
+    "titleHi": "बालकाण्ड · दोहा ११–२०",
+    "titleEn": "Bal Kand · Dohas 11–20",
+    "verseCount": 64,
+    "first": 11,
+    "last": 20
+  },
+  {
+    "chapter": 4,
+    "kanda": 1,
+    "part": 4,
+    "titleHi": "बालकाण्ड · दोहा २१–३०",
+    "titleEn": "Bal Kand · Dohas 21–30",
+    "verseCount": 54,
+    "first": 21,
+    "last": 30
+  },
+  {
+    "chapter": 5,
+    "kanda": 1,
+    "part": 5,
+    "titleHi": "बालकाण्ड · दोहा ३१–४०",
+    "titleEn": "Bal Kand · Dohas 31–40",
+    "verseCount": 67,
+    "first": 31,
+    "last": 40
+  },
+  {
+    "chapter": 6,
+    "kanda": 1,
+    "part": 6,
+    "titleHi": "बालकाण्ड · दोहा ४१–५०",
+    "titleEn": "Bal Kand · Dohas 41–50",
+    "verseCount": 52,
+    "first": 41,
+    "last": 50
+  },
+  {
+    "chapter": 7,
+    "kanda": 1,
+    "part": 7,
+    "titleHi": "बालकाण्ड · दोहा ५१–६०",
+    "titleEn": "Bal Kand · Dohas 51–60",
+    "verseCount": 52,
+    "first": 51,
+    "last": 60
+  },
+  {
+    "chapter": 8,
+    "kanda": 1,
+    "part": 8,
+    "titleHi": "बालकाण्ड · दोहा ६१–७०",
+    "titleEn": "Bal Kand · Dohas 61–70",
+    "verseCount": 50,
+    "first": 61,
+    "last": 70
+  },
+  {
+    "chapter": 9,
+    "kanda": 1,
+    "part": 9,
+    "titleHi": "बालकाण्ड · दोहा ७१–८०",
+    "titleEn": "Bal Kand · Dohas 71–80",
+    "verseCount": 50,
+    "first": 71,
+    "last": 80
+  },
+  {
+    "chapter": 10,
+    "kanda": 1,
+    "part": 10,
+    "titleHi": "बालकाण्ड · दोहा ८१–९०",
+    "titleEn": "Bal Kand · Dohas 81–90",
+    "verseCount": 54,
+    "first": 81,
+    "last": 90
+  },
+  {
+    "chapter": 11,
+    "kanda": 1,
+    "part": 11,
+    "titleHi": "बालकाण्ड · दोहा ९१–१००",
+    "titleEn": "Bal Kand · Dohas 91–100",
+    "verseCount": 58,
+    "first": 91,
+    "last": 100
+  },
+  {
+    "chapter": 12,
+    "kanda": 1,
+    "part": 12,
+    "titleHi": "बालकाण्ड · दोहा १०१–११०",
+    "titleEn": "Bal Kand · Dohas 101–110",
+    "verseCount": 53,
+    "first": 101,
+    "last": 110
+  },
+  {
+    "chapter": 13,
+    "kanda": 1,
+    "part": 13,
+    "titleHi": "बालकाण्ड · दोहा १११–१२०",
+    "titleEn": "Bal Kand · Dohas 111–120",
+    "verseCount": 53,
+    "first": 111,
+    "last": 120
+  },
+  {
+    "chapter": 14,
+    "kanda": 1,
+    "part": 14,
+    "titleHi": "बालकाण्ड · दोहा १२१–१३०",
+    "titleEn": "Bal Kand · Dohas 121–130",
+    "verseCount": 51,
+    "first": 121,
+    "last": 130
+  },
+  {
+    "chapter": 15,
+    "kanda": 1,
+    "part": 15,
+    "titleHi": "बालकाण्ड · दोहा १३१–१४०",
+    "titleEn": "Bal Kand · Dohas 131–140",
+    "verseCount": 50,
+    "first": 131,
+    "last": 140
+  },
+  {
+    "chapter": 16,
+    "kanda": 1,
+    "part": 16,
+    "titleHi": "बालकाण्ड · दोहा १४१–१५०",
+    "titleEn": "Bal Kand · Dohas 141–150",
+    "verseCount": 50,
+    "first": 141,
+    "last": 150
+  },
+  {
+    "chapter": 17,
+    "kanda": 1,
+    "part": 17,
+    "titleHi": "बालकाण्ड · दोहा १५१–१६०",
+    "titleEn": "Bal Kand · Dohas 151–160",
+    "verseCount": 51,
+    "first": 151,
+    "last": 160
+  },
+  {
+    "chapter": 18,
+    "kanda": 1,
+    "part": 18,
+    "titleHi": "बालकाण्ड · दोहा १६१–१७०",
+    "titleEn": "Bal Kand · Dohas 161–170",
+    "verseCount": 51,
+    "first": 161,
+    "last": 170
+  },
+  {
+    "chapter": 19,
+    "kanda": 1,
+    "part": 19,
+    "titleHi": "बालकाण्ड · दोहा १७१–१८०",
+    "titleEn": "Bal Kand · Dohas 171–180",
+    "verseCount": 51,
+    "first": 171,
+    "last": 180
+  },
+  {
+    "chapter": 20,
+    "kanda": 1,
+    "part": 20,
+    "titleHi": "बालकाण्ड · दोहा १८१–१९०",
+    "titleEn": "Bal Kand · Dohas 181–190",
+    "verseCount": 57,
+    "first": 181,
+    "last": 190
+  },
+  {
+    "chapter": 21,
+    "kanda": 1,
+    "part": 21,
+    "titleHi": "बालकाण्ड · दोहा १९१–२००",
+    "titleEn": "Bal Kand · Dohas 191–200",
+    "verseCount": 52,
+    "first": 191,
+    "last": 200
+  },
+  {
+    "chapter": 22,
+    "kanda": 1,
+    "part": 22,
+    "titleHi": "बालकाण्ड · दोहा २०१–२१०",
+    "titleEn": "Bal Kand · Dohas 201–210",
+    "verseCount": 56,
+    "first": 201,
+    "last": 210
+  },
+  {
+    "chapter": 23,
+    "kanda": 1,
+    "part": 23,
+    "titleHi": "बालकाण्ड · दोहा २११–२२०",
+    "titleEn": "Bal Kand · Dohas 211–220",
+    "verseCount": 50,
+    "first": 211,
+    "last": 220
+  },
+  {
+    "chapter": 24,
+    "kanda": 1,
+    "part": 24,
+    "titleHi": "बालकाण्ड · दोहा २२१–२३०",
+    "titleEn": "Bal Kand · Dohas 221–230",
+    "verseCount": 50,
+    "first": 221,
+    "last": 230
+  },
+  {
+    "chapter": 25,
+    "kanda": 1,
+    "part": 25,
+    "titleHi": "बालकाण्ड · दोहा २३१–२४०",
+    "titleEn": "Bal Kand · Dohas 231–240",
+    "verseCount": 52,
+    "first": 231,
+    "last": 240
+  },
+  {
+    "chapter": 26,
+    "kanda": 1,
+    "part": 26,
+    "titleHi": "बालकाण्ड · दोहा २४१–२५०",
+    "titleEn": "Bal Kand · Dohas 241–250",
+    "verseCount": 50,
+    "first": 241,
+    "last": 250
+  },
+  {
+    "chapter": 27,
+    "kanda": 1,
+    "part": 27,
+    "titleHi": "बालकाण्ड · दोहा २५१–२६०",
+    "titleEn": "Bal Kand · Dohas 251–260",
+    "verseCount": 50,
+    "first": 251,
+    "last": 260
+  },
+  {
+    "chapter": 28,
+    "kanda": 1,
+    "part": 28,
+    "titleHi": "बालकाण्ड · दोहा २६१–२७०",
+    "titleEn": "Bal Kand · Dohas 261–270",
+    "verseCount": 51,
+    "first": 261,
+    "last": 270
+  },
+  {
+    "chapter": 29,
+    "kanda": 1,
+    "part": 29,
+    "titleHi": "बालकाण्ड · दोहा २७१–२८०",
+    "titleEn": "Bal Kand · Dohas 271–280",
+    "verseCount": 50,
+    "first": 271,
+    "last": 280
+  },
+  {
+    "chapter": 30,
+    "kanda": 1,
+    "part": 30,
+    "titleHi": "बालकाण्ड · दोहा २८१–२९०",
+    "titleEn": "Bal Kand · Dohas 281–290",
+    "verseCount": 50,
+    "first": 281,
+    "last": 290
+  },
+  {
+    "chapter": 31,
+    "kanda": 1,
+    "part": 31,
+    "titleHi": "बालकाण्ड · दोहा २९१–३००",
+    "titleEn": "Bal Kand · Dohas 291–300",
+    "verseCount": 50,
+    "first": 291,
+    "last": 300
+  },
+  {
+    "chapter": 32,
+    "kanda": 1,
+    "part": 32,
+    "titleHi": "बालकाण्ड · दोहा ३०१–३१०",
+    "titleEn": "Bal Kand · Dohas 301–310",
+    "verseCount": 50,
+    "first": 301,
+    "last": 310
+  },
+  {
+    "chapter": 33,
+    "kanda": 1,
+    "part": 33,
+    "titleHi": "बालकाण्ड · दोहा ३११–३२०",
+    "titleEn": "Bal Kand · Dohas 311–320",
+    "verseCount": 56,
+    "first": 311,
+    "last": 320
+  },
+  {
+    "chapter": 34,
+    "kanda": 1,
+    "part": 34,
+    "titleHi": "बालकाण्ड · दोहा ३२१–३३०",
+    "titleEn": "Bal Kand · Dohas 321–330",
+    "verseCount": 72,
+    "first": 321,
+    "last": 330
+  },
+  {
+    "chapter": 35,
+    "kanda": 1,
+    "part": 35,
+    "titleHi": "बालकाण्ड · दोहा ३३१–३४०",
+    "titleEn": "Bal Kand · Dohas 331–340",
+    "verseCount": 51,
+    "first": 331,
+    "last": 340
+  },
+  {
+    "chapter": 36,
+    "kanda": 1,
+    "part": 36,
+    "titleHi": "बालकाण्ड · दोहा ३४१–३५०",
+    "titleEn": "Bal Kand · Dohas 341–350",
+    "verseCount": 51,
+    "first": 341,
+    "last": 350
+  },
+  {
+    "chapter": 37,
+    "kanda": 1,
+    "part": 37,
+    "titleHi": "बालकाण्ड · दोहा ३५१–३६१",
+    "titleEn": "Bal Kand · Dohas 351–361",
+    "verseCount": 57,
+    "first": 351,
+    "last": 361
+  },
+  {
+    "chapter": 38,
+    "kanda": 2,
+    "part": 1,
+    "titleHi": "अयोध्याकाण्ड · मंगलाचरण एवं दोहा १–१०",
+    "titleEn": "Ayodhya Kand · Invocation & Dohas 1–10",
+    "verseCount": 54,
+    "first": 0,
+    "last": 10
+  },
+  {
+    "chapter": 39,
+    "kanda": 2,
+    "part": 2,
+    "titleHi": "अयोध्याकाण्ड · दोहा ११–२०",
+    "titleEn": "Ayodhya Kand · Dohas 11–20",
+    "verseCount": 50,
+    "first": 11,
+    "last": 20
+  },
+  {
+    "chapter": 40,
+    "kanda": 2,
+    "part": 3,
+    "titleHi": "अयोध्याकाण्ड · दोहा २१–३०",
+    "titleEn": "Ayodhya Kand · Dohas 21–30",
+    "verseCount": 52,
+    "first": 21,
+    "last": 30
+  },
+  {
+    "chapter": 41,
+    "kanda": 2,
+    "part": 4,
+    "titleHi": "अयोध्याकाण्ड · दोहा ३१–४०",
+    "titleEn": "Ayodhya Kand · Dohas 31–40",
+    "verseCount": 50,
+    "first": 31,
+    "last": 40
+  },
+  {
+    "chapter": 42,
+    "kanda": 2,
+    "part": 5,
+    "titleHi": "अयोध्याकाण्ड · दोहा ४१–५०",
+    "titleEn": "Ayodhya Kand · Dohas 41–50",
+    "verseCount": 51,
+    "first": 41,
+    "last": 50
+  },
+  {
+    "chapter": 43,
+    "kanda": 2,
+    "part": 6,
+    "titleHi": "अयोध्याकाण्ड · दोहा ५१–६०",
+    "titleEn": "Ayodhya Kand · Dohas 51–60",
+    "verseCount": 50,
+    "first": 51,
+    "last": 60
+  },
+  {
+    "chapter": 44,
+    "kanda": 2,
+    "part": 7,
+    "titleHi": "अयोध्याकाण्ड · दोहा ६१–७०",
+    "titleEn": "Ayodhya Kand · Dohas 61–70",
+    "verseCount": 50,
+    "first": 61,
+    "last": 70
+  },
+  {
+    "chapter": 45,
+    "kanda": 2,
+    "part": 8,
+    "titleHi": "अयोध्याकाण्ड · दोहा ७१–८०",
+    "titleEn": "Ayodhya Kand · Dohas 71–80",
+    "verseCount": 51,
+    "first": 71,
+    "last": 80
+  },
+  {
+    "chapter": 46,
+    "kanda": 2,
+    "part": 9,
+    "titleHi": "अयोध्याकाण्ड · दोहा ८१–९०",
+    "titleEn": "Ayodhya Kand · Dohas 81–90",
+    "verseCount": 50,
+    "first": 81,
+    "last": 90
+  },
+  {
+    "chapter": 47,
+    "kanda": 2,
+    "part": 10,
+    "titleHi": "अयोध्याकाण्ड · दोहा ९१–१००",
+    "titleEn": "Ayodhya Kand · Dohas 91–100",
+    "verseCount": 51,
+    "first": 91,
+    "last": 100
+  },
+  {
+    "chapter": 48,
+    "kanda": 2,
+    "part": 11,
+    "titleHi": "अयोध्याकाण्ड · दोहा १०१–११०",
+    "titleEn": "Ayodhya Kand · Dohas 101–110",
+    "verseCount": 50,
+    "first": 101,
+    "last": 110
+  },
+  {
+    "chapter": 49,
+    "kanda": 2,
+    "part": 12,
+    "titleHi": "अयोध्याकाण्ड · दोहा १११–१२०",
+    "titleEn": "Ayodhya Kand · Dohas 111–120",
+    "verseCount": 50,
+    "first": 111,
+    "last": 120
+  },
+  {
+    "chapter": 50,
+    "kanda": 2,
+    "part": 13,
+    "titleHi": "अयोध्याकाण्ड · दोहा १२१–१३०",
+    "titleEn": "Ayodhya Kand · Dohas 121–130",
+    "verseCount": 51,
+    "first": 121,
+    "last": 130
+  },
+  {
+    "chapter": 51,
+    "kanda": 2,
+    "part": 14,
+    "titleHi": "अयोध्याकाण्ड · दोहा १३१–१४०",
+    "titleEn": "Ayodhya Kand · Dohas 131–140",
+    "verseCount": 50,
+    "first": 131,
+    "last": 140
+  },
+  {
+    "chapter": 52,
+    "kanda": 2,
+    "part": 15,
+    "titleHi": "अयोध्याकाण्ड · दोहा १४१–१५०",
+    "titleEn": "Ayodhya Kand · Dohas 141–150",
+    "verseCount": 50,
+    "first": 141,
+    "last": 150
+  },
+  {
+    "chapter": 53,
+    "kanda": 2,
+    "part": 16,
+    "titleHi": "अयोध्याकाण्ड · दोहा १५१–१६०",
+    "titleEn": "Ayodhya Kand · Dohas 151–160",
+    "verseCount": 51,
+    "first": 151,
+    "last": 160
+  },
+  {
+    "chapter": 54,
+    "kanda": 2,
+    "part": 17,
+    "titleHi": "अयोध्याकाण्ड · दोहा १६१–१७०",
+    "titleEn": "Ayodhya Kand · Dohas 161–170",
+    "verseCount": 50,
+    "first": 161,
+    "last": 170
+  },
+  {
+    "chapter": 55,
+    "kanda": 2,
+    "part": 18,
+    "titleHi": "अयोध्याकाण्ड · दोहा १७१–१८०",
+    "titleEn": "Ayodhya Kand · Dohas 171–180",
+    "verseCount": 51,
+    "first": 171,
+    "last": 180
+  },
+  {
+    "chapter": 56,
+    "kanda": 2,
+    "part": 19,
+    "titleHi": "अयोध्याकाण्ड · दोहा १८१–१९०",
+    "titleEn": "Ayodhya Kand · Dohas 181–190",
+    "verseCount": 50,
+    "first": 181,
+    "last": 190
+  },
+  {
+    "chapter": 57,
+    "kanda": 2,
+    "part": 20,
+    "titleHi": "अयोध्याकाण्ड · दोहा १९१–२००",
+    "titleEn": "Ayodhya Kand · Dohas 191–200",
+    "verseCount": 50,
+    "first": 191,
+    "last": 200
+  },
+  {
+    "chapter": 58,
+    "kanda": 2,
+    "part": 21,
+    "titleHi": "अयोध्याकाण्ड · दोहा २०१–२१०",
+    "titleEn": "Ayodhya Kand · Dohas 201–210",
+    "verseCount": 52,
+    "first": 201,
+    "last": 210
+  },
+  {
+    "chapter": 59,
+    "kanda": 2,
+    "part": 22,
+    "titleHi": "अयोध्याकाण्ड · दोहा २११–२२०",
+    "titleEn": "Ayodhya Kand · Dohas 211–220",
+    "verseCount": 50,
+    "first": 211,
+    "last": 220
+  },
+  {
+    "chapter": 60,
+    "kanda": 2,
+    "part": 23,
+    "titleHi": "अयोध्याकाण्ड · दोहा २२१–२३०",
+    "titleEn": "Ayodhya Kand · Dohas 221–230",
+    "verseCount": 51,
+    "first": 221,
+    "last": 230
+  },
+  {
+    "chapter": 61,
+    "kanda": 2,
+    "part": 24,
+    "titleHi": "अयोध्याकाण्ड · दोहा २३१–२४०",
+    "titleEn": "Ayodhya Kand · Dohas 231–240",
+    "verseCount": 50,
+    "first": 231,
+    "last": 240
+  },
+  {
+    "chapter": 62,
+    "kanda": 2,
+    "part": 25,
+    "titleHi": "अयोध्याकाण्ड · दोहा २४१–२५०",
+    "titleEn": "Ayodhya Kand · Dohas 241–250",
+    "verseCount": 50,
+    "first": 241,
+    "last": 250
+  },
+  {
+    "chapter": 63,
+    "kanda": 2,
+    "part": 26,
+    "titleHi": "अयोध्याकाण्ड · दोहा २५१–२६०",
+    "titleEn": "Ayodhya Kand · Dohas 251–260",
+    "verseCount": 51,
+    "first": 251,
+    "last": 260
+  },
+  {
+    "chapter": 64,
+    "kanda": 2,
+    "part": 27,
+    "titleHi": "अयोध्याकाण्ड · दोहा २६१–२७०",
+    "titleEn": "Ayodhya Kand · Dohas 261–270",
+    "verseCount": 49,
+    "first": 261,
+    "last": 270
+  },
+  {
+    "chapter": 65,
+    "kanda": 2,
+    "part": 28,
+    "titleHi": "अयोध्याकाण्ड · दोहा २७१–२८०",
+    "titleEn": "Ayodhya Kand · Dohas 271–280",
+    "verseCount": 50,
+    "first": 271,
+    "last": 280
+  },
+  {
+    "chapter": 66,
+    "kanda": 2,
+    "part": 29,
+    "titleHi": "अयोध्याकाण्ड · दोहा २८१–२९०",
+    "titleEn": "Ayodhya Kand · Dohas 281–290",
+    "verseCount": 50,
+    "first": 281,
+    "last": 290
+  },
+  {
+    "chapter": 67,
+    "kanda": 2,
+    "part": 30,
+    "titleHi": "अयोध्याकाण्ड · दोहा २९१–३००",
+    "titleEn": "Ayodhya Kand · Dohas 291–300",
+    "verseCount": 50,
+    "first": 291,
+    "last": 300
+  },
+  {
+    "chapter": 68,
+    "kanda": 2,
+    "part": 31,
+    "titleHi": "अयोध्याकाण्ड · दोहा ३०१–३१०",
+    "titleEn": "Ayodhya Kand · Dohas 301–310",
+    "verseCount": 51,
+    "first": 301,
+    "last": 310
+  },
+  {
+    "chapter": 69,
+    "kanda": 2,
+    "part": 32,
+    "titleHi": "अयोध्याकाण्ड · दोहा ३११–३२०",
+    "titleEn": "Ayodhya Kand · Dohas 311–320",
+    "verseCount": 50,
+    "first": 311,
+    "last": 320
+  },
+  {
+    "chapter": 70,
+    "kanda": 2,
+    "part": 33,
+    "titleHi": "अयोध्याकाण्ड · दोहा ३२१–३२६",
+    "titleEn": "Ayodhya Kand · Dohas 321–326",
+    "verseCount": 31,
+    "first": 321,
+    "last": 326
+  },
+  {
+    "chapter": 71,
+    "kanda": 3,
+    "part": 1,
+    "titleHi": "अरण्यकाण्ड · मंगलाचरण एवं दोहा १–१०",
+    "titleEn": "Aranya Kand · Invocation & Dohas 1–10",
+    "verseCount": 82,
+    "first": 0,
+    "last": 10
+  },
+  {
+    "chapter": 72,
+    "kanda": 3,
+    "part": 2,
+    "titleHi": "अरण्यकाण्ड · दोहा ११–२०",
+    "titleEn": "Aranya Kand · Dohas 11–20",
+    "verseCount": 93,
+    "first": 11,
+    "last": 20
+  },
+  {
+    "chapter": 73,
+    "kanda": 3,
+    "part": 3,
+    "titleHi": "अरण्यकाण्ड · दोहा २१–३०",
+    "titleEn": "Aranya Kand · Dohas 21–30",
+    "verseCount": 79,
+    "first": 21,
+    "last": 30
+  },
+  {
+    "chapter": 74,
+    "kanda": 3,
+    "part": 4,
+    "titleHi": "अरण्यकाण्ड · दोहा ३१–४०",
+    "titleEn": "Aranya Kand · Dohas 31–40",
+    "verseCount": 64,
+    "first": 31,
+    "last": 40
+  },
+  {
+    "chapter": 75,
+    "kanda": 3,
+    "part": 5,
+    "titleHi": "अरण्यकाण्ड · दोहा ४१–४६",
+    "titleEn": "Aranya Kand · Dohas 41–46",
+    "verseCount": 37,
+    "first": 41,
+    "last": 46
+  },
+  {
+    "chapter": 76,
+    "kanda": 4,
+    "part": 1,
+    "titleHi": "किष्किन्धाकाण्ड · मंगलाचरण एवं दोहा १–१०",
+    "titleEn": "Kishkindha Kand · Invocation & Dohas 1–10",
+    "verseCount": 72,
+    "first": 0,
+    "last": 10
+  },
+  {
+    "chapter": 77,
+    "kanda": 4,
+    "part": 2,
+    "titleHi": "किष्किन्धाकाण्ड · दोहा ११–२०",
+    "titleEn": "Kishkindha Kand · Dohas 11–20",
+    "verseCount": 57,
+    "first": 11,
+    "last": 20
+  },
+  {
+    "chapter": 78,
+    "kanda": 4,
+    "part": 3,
+    "titleHi": "किष्किन्धाकाण्ड · दोहा २१–३०",
+    "titleEn": "Kishkindha Kand · Dohas 21–30",
+    "verseCount": 64,
+    "first": 21,
+    "last": 30
+  },
+  {
+    "chapter": 79,
+    "kanda": 5,
+    "part": 1,
+    "titleHi": "सुन्दरकाण्ड · मंगलाचरण एवं दोहा १–१०",
+    "titleEn": "Sundar Kand · Invocation & Dohas 1–10",
+    "verseCount": 63,
+    "first": 0,
+    "last": 10
+  },
+  {
+    "chapter": 80,
+    "kanda": 5,
+    "part": 2,
+    "titleHi": "सुन्दरकाण्ड · दोहा ११–२०",
+    "titleEn": "Sundar Kand · Dohas 11–20",
+    "verseCount": 59,
+    "first": 11,
+    "last": 20
+  },
+  {
+    "chapter": 81,
+    "kanda": 5,
+    "part": 3,
+    "titleHi": "सुन्दरकाण्ड · दोहा २१–३०",
+    "titleEn": "Sundar Kand · Dohas 21–30",
+    "verseCount": 54,
+    "first": 21,
+    "last": 30
+  },
+  {
+    "chapter": 82,
+    "kanda": 5,
+    "part": 4,
+    "titleHi": "सुन्दरकाण्ड · दोहा ३१–४०",
+    "titleEn": "Sundar Kand · Dohas 31–40",
+    "verseCount": 58,
+    "first": 31,
+    "last": 40
+  },
+  {
+    "chapter": 83,
+    "kanda": 5,
+    "part": 5,
+    "titleHi": "सुन्दरकाण्ड · दोहा ४१–५०",
+    "titleEn": "Sundar Kand · Dohas 41–50",
+    "verseCount": 54,
+    "first": 41,
+    "last": 50
+  },
+  {
+    "chapter": 84,
+    "kanda": 5,
+    "part": 6,
+    "titleHi": "सुन्दरकाण्ड · दोहा ५१–६०",
+    "titleEn": "Sundar Kand · Dohas 51–60",
+    "verseCount": 55,
+    "first": 51,
+    "last": 60
+  },
+  {
+    "chapter": 85,
+    "kanda": 6,
+    "part": 1,
+    "titleHi": "लंकाकाण्ड · मंगलाचरण एवं दोहा १–१०",
+    "titleEn": "Lanka Kand · Invocation & Dohas 1–10",
+    "verseCount": 64,
+    "first": 0,
+    "last": 10
+  },
+  {
+    "chapter": 86,
+    "kanda": 6,
+    "part": 2,
+    "titleHi": "लंकाकाण्ड · दोहा ११–२०",
+    "titleEn": "Lanka Kand · Dohas 11–20",
+    "verseCount": 58,
+    "first": 11,
+    "last": 20
+  },
+  {
+    "chapter": 87,
+    "kanda": 6,
+    "part": 3,
+    "titleHi": "लंकाकाण्ड · दोहा २१–३०",
+    "titleEn": "Lanka Kand · Dohas 21–30",
+    "verseCount": 63,
+    "first": 21,
+    "last": 30
+  },
+  {
+    "chapter": 88,
+    "kanda": 6,
+    "part": 4,
+    "titleHi": "लंकाकाण्ड · दोहा ३१–४०",
+    "titleEn": "Lanka Kand · Dohas 31–40",
+    "verseCount": 70,
+    "first": 31,
+    "last": 40
+  },
+  {
+    "chapter": 89,
+    "kanda": 6,
+    "part": 5,
+    "titleHi": "लंकाकाण्ड · दोहा ४१–५०",
+    "titleEn": "Lanka Kand · Dohas 41–50",
+    "verseCount": 57,
+    "first": 41,
+    "last": 50
+  },
+  {
+    "chapter": 90,
+    "kanda": 6,
+    "part": 6,
+    "titleHi": "लंकाकाण्ड · दोहा ५१–६०",
+    "titleEn": "Lanka Kand · Dohas 51–60",
+    "verseCount": 51,
+    "first": 51,
+    "last": 60
+  },
+  {
+    "chapter": 91,
+    "kanda": 6,
+    "part": 7,
+    "titleHi": "लंकाकाण्ड · दोहा ६१–७०",
+    "titleEn": "Lanka Kand · Dohas 61–70",
+    "verseCount": 62,
+    "first": 61,
+    "last": 70
+  },
+  {
+    "chapter": 92,
+    "kanda": 6,
+    "part": 8,
+    "titleHi": "लंकाकाण्ड · दोहा ७१–८०",
+    "titleEn": "Lanka Kand · Dohas 71–80",
+    "verseCount": 77,
+    "first": 71,
+    "last": 80
+  },
+  {
+    "chapter": 93,
+    "kanda": 6,
+    "part": 9,
+    "titleHi": "लंकाकाण्ड · दोहा ८१–९०",
+    "titleEn": "Lanka Kand · Dohas 81–90",
+    "verseCount": 65,
+    "first": 81,
+    "last": 90
+  },
+  {
+    "chapter": 94,
+    "kanda": 6,
+    "part": 10,
+    "titleHi": "लंकाकाण्ड · दोहा ९१–१००",
+    "titleEn": "Lanka Kand · Dohas 91–100",
+    "verseCount": 72,
+    "first": 91,
+    "last": 100
+  },
+  {
+    "chapter": 95,
+    "kanda": 6,
+    "part": 11,
+    "titleHi": "लंकाकाण्ड · दोहा १०१–११०",
+    "titleEn": "Lanka Kand · Dohas 101–110",
+    "verseCount": 76,
+    "first": 101,
+    "last": 110
+  },
+  {
+    "chapter": 96,
+    "kanda": 6,
+    "part": 12,
+    "titleHi": "लंकाकाण्ड · दोहा १११–१२१",
+    "titleEn": "Lanka Kand · Dohas 111–121",
+    "verseCount": 85,
+    "first": 111,
+    "last": 121
+  },
+  {
+    "chapter": 97,
+    "kanda": 7,
+    "part": 1,
+    "titleHi": "उत्तरकाण्ड · मंगलाचरण एवं दोहा १–१०",
+    "titleEn": "Uttar Kand · Invocation & Dohas 1–10",
+    "verseCount": 78,
+    "first": 0,
+    "last": 10
+  },
+  {
+    "chapter": 98,
+    "kanda": 7,
+    "part": 2,
+    "titleHi": "उत्तरकाण्ड · दोहा ११–२०",
+    "titleEn": "Uttar Kand · Dohas 11–20",
+    "verseCount": 72,
+    "first": 11,
+    "last": 20
+  },
+  {
+    "chapter": 99,
+    "kanda": 7,
+    "part": 3,
+    "titleHi": "उत्तरकाण्ड · दोहा २१–३०",
+    "titleEn": "Uttar Kand · Dohas 21–30",
+    "verseCount": 56,
+    "first": 21,
+    "last": 30
+  },
+  {
+    "chapter": 100,
+    "kanda": 7,
+    "part": 4,
+    "titleHi": "उत्तरकाण्ड · दोहा ३१–४०",
+    "titleEn": "Uttar Kand · Dohas 31–40",
+    "verseCount": 51,
+    "first": 31,
+    "last": 40
+  },
+  {
+    "chapter": 101,
+    "kanda": 7,
+    "part": 5,
+    "titleHi": "उत्तरकाण्ड · दोहा ४१–५०",
+    "titleEn": "Uttar Kand · Dohas 41–50",
+    "verseCount": 50,
+    "first": 41,
+    "last": 50
+  },
+  {
+    "chapter": 102,
+    "kanda": 7,
+    "part": 6,
+    "titleHi": "उत्तरकाण्ड · दोहा ५१–६०",
+    "titleEn": "Uttar Kand · Dohas 51–60",
+    "verseCount": 56,
+    "first": 51,
+    "last": 60
+  },
+  {
+    "chapter": 103,
+    "kanda": 7,
+    "part": 7,
+    "titleHi": "उत्तरकाण्ड · दोहा ६१–७०",
+    "titleEn": "Uttar Kand · Dohas 61–70",
+    "verseCount": 59,
+    "first": 61,
+    "last": 70
+  },
+  {
+    "chapter": 104,
+    "kanda": 7,
+    "part": 8,
+    "titleHi": "उत्तरकाण्ड · दोहा ७१–८०",
+    "titleEn": "Uttar Kand · Dohas 71–80",
+    "verseCount": 61,
+    "first": 71,
+    "last": 80
+  },
+  {
+    "chapter": 105,
+    "kanda": 7,
+    "part": 9,
+    "titleHi": "उत्तरकाण्ड · दोहा ८१–९०",
+    "titleEn": "Uttar Kand · Dohas 81–90",
+    "verseCount": 60,
+    "first": 81,
+    "last": 90
+  },
+  {
+    "chapter": 106,
+    "kanda": 7,
+    "part": 10,
+    "titleHi": "उत्तरकाण्ड · दोहा ९१–१००",
+    "titleEn": "Uttar Kand · Dohas 91–100",
+    "verseCount": 63,
+    "first": 91,
+    "last": 100
+  },
+  {
+    "chapter": 107,
+    "kanda": 7,
+    "part": 11,
+    "titleHi": "उत्तरकाण्ड · दोहा १०१–११०",
+    "titleEn": "Uttar Kand · Dohas 101–110",
+    "verseCount": 85,
+    "first": 101,
+    "last": 110
+  },
+  {
+    "chapter": 108,
+    "kanda": 7,
+    "part": 12,
+    "titleHi": "उत्तरकाण्ड · दोहा १११–१२०",
+    "titleEn": "Uttar Kand · Dohas 111–120",
+    "verseCount": 97,
+    "first": 111,
+    "last": 120
+  },
+  {
+    "chapter": 109,
+    "kanda": 7,
+    "part": 13,
+    "titleHi": "उत्तरकाण्ड · दोहा १२१–१३०",
+    "titleEn": "Uttar Kand · Dohas 121–130",
+    "verseCount": 84,
+    "first": 121,
+    "last": 130
   }
 ]

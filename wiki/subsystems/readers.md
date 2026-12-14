@@ -2,12 +2,19 @@
 title: Readers
 type: subsystem
 sources: [mobile/src/components/AutoSlideScrollView.tsx, mobile/src/screens/_useAutoSlide.ts, mobile/src/utils/autoSlideStore.ts, mobile/src/components/AutoSlideButton.tsx, mobile/src/screens/GarudPuranReaderScreen.tsx, mobile/src/screens/GarudPuranChaptersScreen.tsx, mobile/src/data/garud-puran/index.ts, mobile/src/screens/DailyBhaktiScreen.tsx, mobile/src/components/ReadingArtwork.tsx, mobile/src/components/ProseReadingCard.tsx, mobile/src/components/ProseParagraph.tsx, mobile/src/components/ReaderHeader.tsx, mobile/src/screens/_useReaderReadAloud.ts, mobile/src/components/readAloud/ReadAloudButton.tsx, mobile/src/data/valmiki-ramayan/index.ts, mobile/src/screens/GitaReaderScreen.tsx, mobile/src/screens/ValmikiRamayanReaderScreen.tsx, mobile/src/screens/ShivaStrotamReaderScreen.tsx, mobile/src/screens/SundarkandReaderScreen.tsx, mobile/src/screens/DurgaStotramReaderScreen.tsx, mobile/src/screens/AshtakamReaderScreen.tsx, mobile/src/data/ashtakam/index.ts, mobile/src/data/aarti/ids.ts, mobile/src/data/aarti/index.ts, mobile/src/data/aarti/shani-aarti.json, mobile/src/data/aarti/dattatreya-aarti.json, mobile/src/data/surya-chalisa/surya-chalisa.json, mobile/src/data/chalisaRegistry.ts, mobile/src/data/texts.ts, mobile/src/screens/_useSafeChapter.ts, mobile/src/components/NextChapterCard.tsx, mobile/src/components/PrevChapterCard.tsx, mobile/src/components/AddToRoutineButton.tsx, mobile/src/screens/__tests__/readerAutoAdvance.test.tsx, mobile/src/screens/__tests__/gitaAutoAdvance.test.tsx, mobile/src/screens/__tests__/AshtakamReaderScreen.test.tsx, scripts/build-valmiki-ramayan.py, mobile/src/data/japam/index.ts, mobile/src/data/backgrounds.ts, RULEBOOK.md]
-last_verified_date: 2026-12-10
+last_verified_date: 2026-12-14
 confidence: high
 status: current
 ---
 
 ## Summary
+
+Ramcharitmanas uses 109 lazy chapter payloads under seven kand groups. The shelf,
+search, routine and reading progress all use `ramcharitmanas` plus the global part ID.
+The selector and the printed doha numbers are display coordinates. Episode titles
+and distinct offline paintings live in `assets/library-thumbnails/manas`. See
+`docs/content-parity/ramcharitmanas.md` for collation, the legacy final page mapping,
+meaning fallback and release checks. Sundarkand retains separate saved positions.
 
 Each devotional text is read through its own `<Pascal>ReaderScreen.tsx` — a horizontally-paged
 `FlatList` (`pagingEnabled`, one verse page per screen width) with a language-aware top bar,
@@ -79,8 +86,8 @@ stubbed in `jest.setup.js` because every reader now reaches it.
 
 **Who has it:** Gita (18), Sundarkand (16), Shiva Strotam (4), Durga (3), Ganesh (3),
 Saraswati (3), Vishnu Sahasranama (4) — the last four added 2026-06-09 — and, as of 2026-07-31,
-Valmiki Ramayan (7 kāṇḍas). Single-chapter texts (Hanuman Ashtak, Krishna Stotram, Ram Stuti,
-Ramcharitmanas — 1 chapter file each today) render verses only; they need no transition because
+Valmiki Ramayan (7 kāṇḍas). Ramcharitmanas now supports all 109 parts across 7 kāṇḍas.
+Single-chapter texts (Hanuman Ashtak and Ram Stuti) render verses only; they need no transition because
 there is no next subsection yet.
 
 **Prose readers on the katha shell.** `VratKathaReaderScreen` + `KathaSectionPage` is the house
@@ -299,9 +306,8 @@ measured popularity ranking, and every item remains ineligible for release.
   visible and a future shape change breaks at the re-export instead of on first paint (the PR #31
   Balkand crash). The reader also carries `stanza = kāṇḍa`, which is what `getReaderBackground`
   keys the per-kāṇḍa sketch off.
-- **Latent gap in single-chapter readers** — Ramcharitmanas loads only `chapter-01` today
-  (conceptually 7 kāṇḍas); the moment a 2nd chapter file is added it needs the auto-advance
-  pattern or it will dead-end. The test auto-covers it once its manifest length exceeds 1.
+- **Ramcharitmanas** — transitions follow global part order, including between kands.
+  A blur, unmount or return to the verse cancels a pending transition.
 - **`navigation.replace`, not `push`** — chapters swap in place; the back button returns to the
   chapter list, not the previous chapter.
 - **A reader missing read-aloud is invisible at runtime.** `useReadAloud()` is a lenient hook whose

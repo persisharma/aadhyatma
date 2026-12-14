@@ -15,6 +15,7 @@ import { valmikiRamayanChaptersManifest, valmikiRamayanTotal } from '@/data/valm
 import { granthPainting } from '@/data/granthListingArt';
 import Gita from '../GitaChaptersIndexScreen';
 import Sundarkand from '../SundarkandChaptersScreen';
+import Manas from '../RamcharitmanasChaptersScreen';
 import Valmiki from '../ValmikiRamayanChaptersScreen';
 
 jest.mock('@/components/FocusedLightStatusBar', () => () => null);
@@ -48,13 +49,14 @@ test('all Sargas have titles, local art, consecutive offsets and the original Ka
 });
 
 const books = [
+  { Screen: Manas, id: 'manas-part-1-1', reader: 'RamcharitmanasReader', count: 37 },
   { Screen: Gita, id: 'gita-chapter-1', reader: 'GitaReader', count: 18 },
   { Screen: Sundarkand, id: 'sundarkand-chapter-1', reader: 'SundarkandReader', count: 16 },
   { Screen: Valmiki, id: 'valmiki-sarga-1-1', reader: 'ValmikiRamayanReader', count: 77 },
 ];
 const languages = ['hi', 'en', 'gu', 'kn', 'mr', 'te'] as const;
 test.each(books.flatMap(book => languages.flatMap(lang => (['M', 'L'] as const).map(size => ({ ...book, lang, size })))))(
-  '$id opens directly in $lang at $size and only Valmiki offers a Kanda picker', async ({ Screen, id, reader, count, lang, size }) => {
+  '$id opens directly in $lang at $size with the appropriate group selector', async ({ Screen, id, reader, count, lang, size }) => {
     await AsyncStorage.clear();
     await AsyncStorage.setItem('@vedansh/font-scale', size);
     await AsyncStorage.setItem('@vedansh/reading-progress', JSON.stringify({
@@ -83,6 +85,22 @@ test.each(books.flatMap(book => languages.flatMap(lang => (['M', 'L'] as const).
       expect(first.findByType(LibraryThumbnail).props.source).toBeDefined();
       tap(id);
       expect(navigation.navigate).toHaveBeenLastCalledWith(reader, { chapter: 1, initialIndex: 0 });
+      if (Screen === Manas) {
+        if (lang === 'hi' || lang === 'en') {
+          const second = tree.root.findAllByType(ListingCard)[1];
+          expect(second.props.title).toBe(lang === 'hi' ? 'गुरु और संत वंदना' : 'Homage to the Guru and Saints');
+          expect(second.props.eyebrow).toBe(lang === 'hi' ? 'भाग 2 · दोहा १–१०' : 'Part 2 · Dohas 1–10');
+        }
+        for (const [i, chapter] of [1, 38, 71, 76, 79, 85, 97].entries()) {
+          tap('manas-kanda-picker');
+          expect(rows()).toHaveLength(7);
+          tap(`manas-kanda-${i + 1}`);
+          expect(rows()[0].chapter).toBe(chapter);
+          tap(`manas-part-${i + 1}-1`);
+          expect(navigation.navigate).toHaveBeenLastCalledWith(reader, { chapter, initialIndex: 0 });
+        }
+        return;
+      }
       if (Screen !== Valmiki) {
         expect(tree.root.findAll(n => n.props.testID?.endsWith?.('-picker'))).toHaveLength(0);
         return;

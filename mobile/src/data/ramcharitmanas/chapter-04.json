@@ -1,0 +1,1219 @@
+{
+  "chapter": 4,
+  "kanda": 1,
+  "part": 4,
+  "titleHi": "बालकाण्ड · दोहा २१–३०",
+  "titleEn": "Bal Kand · Dohas 21–30",
+  "verseCount": 54,
+  "first": 21,
+  "last": 30,
+  "source": {
+    "baseText": "Goswami Tulsidas, Shri Ramcharitmanas. Hindi bhavarth transcription collated with Gita Press scan and IIT Kanpur text via WirelessAlien. Editorial repairs documented in docs/content-parity/ramcharitmanas.md.",
+    "retrievedOn": "2026-12-14",
+    "referenceUrls": [
+      "https://archive.org/details/shri-ramcharitmanas-gita-press-hindi",
+      "https://github.com/WirelessAlien/Ramcharitmanas/tree/a8734282b3f95648032a53447f08ad77acb2ecd4/main/data/verses",
+      "https://github.com/qtpjugul/ramcharitmanasData/blob/06205c45024127227b0615e3eac7354cfc5b8119/balkand.json"
+    ]
+  },
+  "verses": [
+    {
+      "id": "manas-1-0147",
+      "section": "chaupai",
+      "stanza": 21,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २१·१",
+      "labelEn": "Chaupai · 21·1",
+      "lines": [
+        "समुझत सरिस नाम अरु नामी।",
+        "प्रीति परसपर प्रभु अनुगामी॥",
+        "नाम रूप दुइ ईस उपाधी।",
+        "अकथ अनादि सुसामुझि साधी॥"
+      ],
+      "linesEn": [
+        "Samujhat saris naam aru naamee",
+        "Preeti parasapar prabhu anugaamee",
+        "Naam roop dui ees upaadhee",
+        "Akath anaadi susaamujhi saadhee"
+      ],
+      "meaningHi": "समझने में नाम और नामी दोनों एक से हैं, किन्तु दोनों में परस्पर स्वामी और सेवक के समान प्रीति है (अर्थात् नाम और नामी में पूर्ण एकता होने पर भी जैसे स्वामी के पीछे सेवक चलता है, उसी प्रकार नाम के पीछे नामी चलते हैं। प्रभु श्री रामजी अपने ‘राम’ नाम का ही अनुगमन करते हैं (नाम लेते ही वहाँ आ जाते हैं)। नाम और रूप दोनों ईश्वर की उपाधि हैं, ये (भगवान के नाम और रूप) दोनों अनिर्वचनीय हैं, अनादि हैं और सुंदर (शुद्ध भक्तियुक्त) बुद्धि से ही इनका (दिव्य अविनाशी) स्वरूप जानने में आता है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0148",
+      "section": "chaupai",
+      "stanza": 21,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २१·२",
+      "labelEn": "Chaupai · 21·2",
+      "lines": [
+        "को बड़ छोट कहत अपराधू।",
+        "सुनि गुन भेदु समुझिहहिं साधू॥",
+        "देखिअहिं रूप नाम आधीना।",
+        "रूप ग्यान नहिं नाम बिहीना॥"
+      ],
+      "linesEn": [
+        "Ko bar chhot kahat aparaadhoo",
+        "Suni gun bhedu samujhihahin saadhoo",
+        "Dekhiahin roop naam aadheenaa",
+        "Roop gyaan nahin naam biheenaa"
+      ],
+      "meaningHi": "इन (नाम और रूप) में कौन बड़ा है, कौन छोटा, यह कहना तो अपराध है। इनके गुणों का तारतम्य (कमी-बेशी) सुनकर साधु पुरुष स्वयं ही समझ लेंगे। रूप नाम के अधीन देखे जाते हैं, नाम के बिना रूप का ज्ञान नहीं हो सकता।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0149",
+      "section": "chaupai",
+      "stanza": 21,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २१·३",
+      "labelEn": "Chaupai · 21·3",
+      "lines": [
+        "रूप बिसेष नाम बिनु जानें।",
+        "करतल गत न परहिं पहिचानें॥",
+        "सुमिरिअ नाम रूप बिनु देखें।",
+        "आवत हृदयँ सनेह बिसेषें॥"
+      ],
+      "linesEn": [
+        "Roop bisesh naam binu jaanen",
+        "Karatal gat na parahin pahichaanen",
+        "Sumiria naam roop binu dekhen",
+        "Aavat hridayan saneh biseshen"
+      ],
+      "meaningHi": "कोई सा विशेष रूप बिना उसका नाम जाने हथेली पर रखा हुआ भी पहचाना नहीं जा सकता और रूप के बिना देखे भी नाम का स्मरण किया जाए तो विशेष प्रेम के साथ वह रूप हृदय में आ जाता है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0150",
+      "section": "chaupai",
+      "stanza": 21,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २१·४",
+      "labelEn": "Chaupai · 21·4",
+      "lines": [
+        "नाम रूप गति अकथ कहानी।",
+        "समुझत सुखद न परति बखानी॥",
+        "अगुन सगुन बिच नाम सुसाखी।",
+        "उभय प्रबोधक चतुर दुभाषी॥"
+      ],
+      "linesEn": [
+        "Naam roop gati akath kahaanee",
+        "Samujhat sukhad na parati bakhaanee",
+        "Agun sagun bich naam susaakhee",
+        "Ubhaya prabodhak chatur dubhaashee"
+      ],
+      "meaningHi": "नाम और रूप की गति की कहानी (विशेषता की कथा) अकथनीय है। वह समझने में सुखदायक है, परन्तु उसका वर्णन नहीं किया जा सकता। निर्गुण और सगुण के बीच में नाम सुंदर साक्षी है और दोनों का यथार्थ ज्ञान कराने वाला चतुर दुभाषिया है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0151",
+      "section": "doha",
+      "stanza": 21,
+      "numInSection": 21,
+      "subSuffix": "",
+      "labelHi": "दोहा · २१",
+      "labelEn": "Doha · 21",
+      "lines": [
+        "राम नाम मनिदीप धरु जीह देहरीं द्वार।",
+        "तुलसी भीतर बाहेरहुँ जौं चाहसि उजिआर॥"
+      ],
+      "linesEn": [
+        "Raam naam manideep dharu jeeh dehareen dvaar",
+        "Tulasee bheetar baaherahun jaun chaahasi ujiaar"
+      ],
+      "meaningHi": "तुलसीदासजी कहते हैं, यदि तू भीतर और बाहर दोनों ओर उजाला चाहता है, तो मुख रूपी द्वार की जीभ रूपी देहली पर रामनाम रूपी मणि-दीपक को रख।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0152",
+      "section": "chaupai",
+      "stanza": 22,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २२·१",
+      "labelEn": "Chaupai · 22·1",
+      "lines": [
+        "नाम जीहँ जपि जागहिं जोगी।",
+        "बिरति बिरंचि प्रपंच बियोगी॥",
+        "ब्रह्मसुखहि अनुभवहिं अनूपा।",
+        "अकथ अनामय नाम न रूपा॥"
+      ],
+      "linesEn": [
+        "Naam jeehan japi jaagahin jogee",
+        "Birati biranchi prapanch biyogee",
+        "Brahmasukhahi anubhavahin anoopaa",
+        "Akath anaamaya naam na roopaa"
+      ],
+      "meaningHi": "ब्रह्मा के बनाए हुए इस प्रपंच (दृश्य जगत) से भलीभाँति छूटे हुए वैराग्यवान् मुक्त योगी पुरुष इस नाम को ही जीभ से जपते हुए (तत्व ज्ञान रूपी दिन में) जागते हैं और नाम तथा रूप से रहित अनुपम, अनिर्वचनीय, अनामय ब्रह्मसुख का अनुभव करते हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0153",
+      "section": "chaupai",
+      "stanza": 22,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २२·२",
+      "labelEn": "Chaupai · 22·2",
+      "lines": [
+        "जाना चहहिं गूढ़ गति जेऊ।",
+        "नाम जीहँ जपि जानहिं तेऊ॥",
+        "साधक नाम जपहिं लय लाएँ।",
+        "होहिं सिद्ध अनिमादिक पाएँ॥"
+      ],
+      "linesEn": [
+        "Jaanaa chahahin goorh gati jeoo",
+        "Naam jeehan japi jaanahin teoo",
+        "Saadhak naam japahin laya laaen",
+        "Hohin siddh animaadik paaen"
+      ],
+      "meaningHi": "जो परमात्मा के गूढ़ रहस्य को (यथार्थ महिमा को) जानना चाहते हैं, वे (जिज्ञासु) भी नाम को जीभ से जपकर उसे जान लेते हैं। (लौकिक सिद्धियों के चाहने वाले अर्थार्थी) साधक लौ लगाकर नाम का जप करते हैं और अणिमादि (आठों) सिद्धियों को पाकर सिद्ध हो जाते हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0154",
+      "section": "chaupai",
+      "stanza": 22,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २२·३",
+      "labelEn": "Chaupai · 22·3",
+      "lines": [
+        "जपहिं नामु जन आरत भारी।",
+        "मिटहिं कुसंकट होहिं सुखारी॥",
+        "राम भगत जग चारि प्रकारा।",
+        "सुकृती चारिउ अनघ उदारा॥"
+      ],
+      "linesEn": [
+        "Japahin naamu jan aarat bhaaree",
+        "Mitahin kusankat hohin sukhaaree",
+        "Raam bhagat jag chaari prakaaraa",
+        "Sukritee chaariu anagh udaaraa"
+      ],
+      "meaningHi": "(संकट से घबड़ाए हुए) आर्त भक्त नाम जप करते हैं, तो उनके बड़े भारी बुरे-बुरे संकट मिट जाते हैं और वे सुखी हो जाते हैं। जगत में चार प्रकार के (1- अर्थार्थी-धनादि की चाह से भजने वाले, 2-आर्त संकट की निवृत्ति के लिए भजने वाले, 3-जिज्ञासु-भगवान को जानने की इच्छा से भजने वाले, 4-ज्ञानी-भगवान को तत्व से जानकर स्वाभाविक ही प्रेम से भजने वाले) रामभक्त हैं और चारों ही पुण्यात्मा, पापरहित और उदार हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0155",
+      "section": "chaupai",
+      "stanza": 22,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २२·४",
+      "labelEn": "Chaupai · 22·4",
+      "lines": [
+        "चहू चतुर कहुँ नाम अधारा।",
+        "ग्यानी प्रभुहि बिसेषि पिआरा॥",
+        "चहुँ जुग चहुँ श्रुति नाम प्रभाऊ।",
+        "कलि बिसेषि नहिं आन उपाऊ॥"
+      ],
+      "linesEn": [
+        "Chahoo chatur kahun naam adhaaraa",
+        "Gyaanee prabhuhi biseshi piaaraa",
+        "Chahun jug chahun shruti naam prabhaaoo",
+        "Kali biseshi nahin aan upaaoo"
+      ],
+      "meaningHi": "चारों ही चतुर भक्तों को नाम का ही आधार है, इनमें ज्ञानी भक्त प्रभु को विशेष रूप से प्रिय हैं। यों तो चारों युगों में और चारों ही वेदों में नाम का प्रभाव है, परन्तु कलियुग में विशेष रूप से है। इसमें तो (नाम को छोड़कर) दूसरा कोई उपाय ही नहीं है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0156",
+      "section": "doha",
+      "stanza": 22,
+      "numInSection": 22,
+      "subSuffix": "",
+      "labelHi": "दोहा · २२",
+      "labelEn": "Doha · 22",
+      "lines": [
+        "सकल कामना हीन जे राम भगति रस लीन।",
+        "नाम सुप्रेम पियूष ह्रद तिन्हहुँ किए मन मीन॥"
+      ],
+      "linesEn": [
+        "Sakal kaamanaa heen je raam bhagati ras leen",
+        "Naam suprem piyoosh hrad tinhahun kie man meen"
+      ],
+      "meaningHi": "जो सब प्रकार की (भोग और मोक्ष की भी) कामनाओं से रहित और श्री रामभक्ति के रस में लीन हैं, उन्होंने भी नाम के सुंदर प्रेम रूपी अमृत के सरोवर में अपने मन को मछली बना रखा है (अर्थात् वे नाम रूपी सुधा का निरंतर आस्वादन करते रहते हैं, क्षणभर भी उससे अलग होना नहीं चाहते)",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0157",
+      "section": "chaupai",
+      "stanza": 23,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २३·१",
+      "labelEn": "Chaupai · 23·1",
+      "lines": [
+        "अगुन सगुन दुइ ब्रह्म सरूपा।",
+        "अकथ अगाध अनादि अनूपा॥",
+        "मोरें मत बड़ नामु दुहू तें।",
+        "किए जेहिं जुग निज बस निज बूतें॥"
+      ],
+      "linesEn": [
+        "Agun sagun dui brahm saroopaa",
+        "Akath agaadh anaadi anoopaa",
+        "Moren mat bar naamu duhoo ten",
+        "Kie jehin jug nij bas nij booten"
+      ],
+      "meaningHi": "निर्गुण और सगुण ब्रह्म के दो स्वरूप हैं। ये दोनों ही अकथनीय, अथाह, अनादि और अनुपम हैं। मेरी सम्मति में नाम इन दोनों से बड़ा है, जिसने अपने बल से दोनों को अपने वश में कर रखा है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0158",
+      "section": "chaupai",
+      "stanza": 23,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २३·२",
+      "labelEn": "Chaupai · 23·2",
+      "lines": [
+        "प्रौढ़ि सुजन जनि जानहिं जन की।",
+        "कहउँ प्रतीति प्रीति रुचि मन की॥",
+        "एकु दारुगत देखिअ एकू।",
+        "पावक सम जुग ब्रह्म बिबेकू॥"
+      ],
+      "linesEn": [
+        "Praurhi sujan jani jaanahin jan kee",
+        "Kahaun prateeti preeti ruchi man kee",
+        "Eku daarugat dekhia ekoo",
+        "Paavak sam jug brahm bibekoo"
+      ],
+      "meaningHi": "सज्जन व्यक्ति इस बात को मुझ दास की धृष्टता या कल्पना न समझें, मैं अपने मन के विश्वास, प्रेम और रुचि की बात कहता हूँ। निर्गुण ब्रह्म का ज्ञान उस अप्रकट अग्नि के समान है, जो लकड़ी के अंदर है परन्तु दिखती नहीं है और सगुण ब्रह्म उस प्रकट अग्नि के समान है, जो प्रत्यक्ष दिखलाई देती है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0159",
+      "section": "chaupai",
+      "stanza": 23,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २३·३",
+      "labelEn": "Chaupai · 23·3",
+      "lines": [
+        "उभय अगम जुग सुगम नाम तें।",
+        "कहेउँ नामु बड़ ब्रह्म राम तें॥",
+        "ब्यापकु एकु ब्रह्म अबिनासी।",
+        "सत चेतन घन आनँद रासी॥"
+      ],
+      "linesEn": [
+        "Ubhaya agam jug sugam naam ten",
+        "Kaheun naamu bar brahm raam ten",
+        "Byaapaku eku brahm abinaasee",
+        "Sat chetan ghan aanand raasee"
+      ],
+      "meaningHi": "निर्गुण और सगुण ब्रह्म दोनों ही जानने में सुगम नहीं हैं, लेकिन नाम जप से दोनों को आसानी से जाना जा सकता हैं, इसी कारण मैंने, राम नाम को निर्गुण ब्रह्म और सगुण ब्रह्म राम से बड़ा कहा है, जबकि ब्रह्म एक ही है जो कि व्यापक, अविनाशी, सत्य, चेतन और आनंद की खान है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0160",
+      "section": "chaupai",
+      "stanza": 23,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २३·४",
+      "labelEn": "Chaupai · 23·4",
+      "lines": [
+        "अस प्रभु हृदयँ अछत अबिकारी।",
+        "सकल जीव जग दीन दुखारी॥",
+        "नाम निरूपन नाम जतन तें।",
+        "सोउ प्रगटत जिमि मोल रतन तें॥"
+      ],
+      "linesEn": [
+        "As prabhu hridayan achhat abikaaree",
+        "Sakal jeev jag deen dukhaaree",
+        "Naam niroopan naam jatan ten",
+        "Sou pragatat jimi mol ratan ten"
+      ],
+      "meaningHi": "ऐसे विकाररहित प्रभु के हृदय में रहते भी जगत के सब जीव दीन और दुःखी हैं। नाम का निरूपण करके (नाम के यथार्थ स्वरूप, महिमा, रहस्य और प्रभाव को जानकर) नाम का जतन करने से (श्रद्धापूर्वक नाम जप रूपी साधन करने से) वही ब्रह्म ऐसे प्रकट हो जाता है, जैसे रत्न के जानने से उसका मूल्य।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0161",
+      "section": "doha",
+      "stanza": 23,
+      "numInSection": 23,
+      "subSuffix": "",
+      "labelHi": "दोहा · २३",
+      "labelEn": "Doha · 23",
+      "lines": [
+        "निरगुन तें एहि भाँति बड़ नाम प्रभाउ अपार।",
+        "कहउँ नामु बड़ राम तें निज बिचार अनुसार॥"
+      ],
+      "linesEn": [
+        "Niragun ten ehi bhaanti bar naam prabhaau apaar",
+        "Kahaun naamu bar raam ten nij bichaar anusaar"
+      ],
+      "meaningHi": "इस प्रकार निर्गुण से नाम का प्रभाव अत्यंत बड़ा है। अब अपने विचार के अनुसार कहता हूँ, कि नाम (सगुण) राम से भी बड़ा है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0162",
+      "section": "chaupai",
+      "stanza": 24,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २४·१",
+      "labelEn": "Chaupai · 24·1",
+      "lines": [
+        "राम भगत हित नर तनु धारी।",
+        "सहि संकट किए साधु सुखारी॥",
+        "नामु सप्रेम जपत अनयासा।",
+        "भगत होहिं मुद मंगल बासा॥"
+      ],
+      "linesEn": [
+        "Raam bhagat hit nar tanu dhaaree",
+        "Sahi sankat kie saadhu sukhaaree",
+        "Naamu saprem japat anayaasaa",
+        "Bhagat hohin mud mangal baasaa"
+      ],
+      "meaningHi": "श्री रामचन्द्रजी ने भक्तों के हित के लिए मनुष्य शरीर धारण करके स्वयं कष्ट सहकर साधुओं को सुखी किया, परन्तु भक्तगण प्रेम के साथ नाम का जप करते हुए सहज ही में आनन्द और कल्याण के घर हो जाते हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0163",
+      "section": "chaupai",
+      "stanza": 24,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २४·२–३",
+      "labelEn": "Chaupai · 24·2–3",
+      "lines": [
+        "राम एक तापस तिय तारी।",
+        "नाम कोटि खल कुमति सुधारी॥",
+        "रिषि हित राम सुकेतुसुता की।",
+        "सहित सेन सुत कीन्हि बिबाकी॥",
+        "सहित दोष दुख दास दुरासा।",
+        "दलइ नामु जिमि रबि निसि नासा॥",
+        "भंजेउ राम आपु भव चापू।",
+        "भव भय भंजन नाम प्रतापू॥"
+      ],
+      "linesEn": [
+        "Raam ek taapas tiya taaree",
+        "Naam koti khal kumati sudhaaree",
+        "Rishi hit raam suketusutaa kee",
+        "Sahit sen sut keenhi bibaakee",
+        "Sahit dosh dukh daas duraasaa",
+        "Dalai naamu jimi rabi nisi naasaa",
+        "Bhanjeu raam aapu bhav chaapoo",
+        "Bhav bhaya bhanjan naam prataapoo"
+      ],
+      "meaningHi": "श्री रामजी ने एक तपस्वी की स्त्री (अहिल्या) को ही तारा, परन्तु नाम ने करोड़ों दुष्टों की बिगड़ी बुद्धि को सुधार दिया। श्री रामजी ने ऋषि विश्वामिश्र के हित के लिए एक सुकेतु यक्ष की कन्या ताड़का की सेना और पुत्र (सुबाहु) सहित समाप्ति की, परन्तु नाम अपने भक्तों के दोष, दुःख और दुराशाओं का इस तरह नाश कर देता है जैसे सूर्य रात्रि का। श्री रामजी ने तो स्वयं शिवजी के धनुष को तोड़ा, परन्तु नाम का प्रताप ही संसार के सब भयों का नाश करने वाला है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0164",
+      "section": "chaupai",
+      "stanza": 24,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २४·४",
+      "labelEn": "Chaupai · 24·4",
+      "lines": [
+        "दंडक बन प्रभु कीन्ह सुहावन।",
+        "जन मन अमित नाम किए पावन॥",
+        "निसिचर निकर दले रघुनंदन।",
+        "नामु सकल कलि कलुष निकंदन॥"
+      ],
+      "linesEn": [
+        "Dandak ban prabhu keenh suhaavan",
+        "Jan man amit naam kie paavan",
+        "Nisichar nikar dale raghunandan",
+        "Naamu sakal kali kalush nikandan"
+      ],
+      "meaningHi": "प्रभु श्री रामजी ने (भयानक) दण्डक वन को सुहावना बनाया, परन्तु नाम ने असंख्य मनुष्यों के मनों को पवित्र कर दिया। श्री रघुनाथजी ने राक्षसों के समूह को मारा, परन्तु नाम तो कलियुग के सारे पापों की जड़ उखाड़ने वाला है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0165",
+      "section": "doha",
+      "stanza": 24,
+      "numInSection": 24,
+      "subSuffix": "",
+      "labelHi": "दोहा · २४",
+      "labelEn": "Doha · 24",
+      "lines": [
+        "सबरी गीध सुसेवकनि सुगति दीन्हि रघुनाथ।",
+        "नाम उधारे अमित खल बेद बिदित गुन गाथ॥"
+      ],
+      "linesEn": [
+        "Sabaree geedh susevakani sugati deenhi raghunaath",
+        "Naam udhaare amit khal bed bidit gun gaath"
+      ],
+      "meaningHi": "श्री रघुनाथजी ने तो शबरी, जटायु आदि उत्तम सेवकों को ही मुक्ति दी, परन्तु नाम ने अगनित दुष्टों का उद्धार किया। नाम के गुणों की कथा वेदों में प्रसिद्ध है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0166",
+      "section": "chaupai",
+      "stanza": 25,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २५·१",
+      "labelEn": "Chaupai · 25·1",
+      "lines": [
+        "राम सुकंठ बिभीषन दोऊ।",
+        "राखे सरन जान सबु कोऊ ॥",
+        "नाम गरीब अनेक नेवाजे।",
+        "लोक बेद बर बिरिद बिराजे॥"
+      ],
+      "linesEn": [
+        "Raam sukanth bibheeshan dooo",
+        "Raakhe saran jaan sabu kooo",
+        "Naam gareeb anek nevaaje",
+        "Lok bed bar birid biraaje"
+      ],
+      "meaningHi": "श्री रामजी ने सुग्रीव और विभीषण दोनों को ही अपनी शरण में रखा, यह सब कोई जानते हैं, परन्तु नाम ने अनेक गरीबों पर कृपा की है। नाम का यह सुंदर विरद लोक और वेद में विशेष रूप से प्रकाशित है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0167",
+      "section": "chaupai",
+      "stanza": 25,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २५·२",
+      "labelEn": "Chaupai · 25·2",
+      "lines": [
+        "राम भालु कपि कटुक बटोरा।",
+        "सेतु हेतु श्रमु कीन्ह न थोरा॥",
+        "नामु लेत भवसिन्धु सुखाहीं।",
+        "करहु बिचारु सुजन मन माहीं॥"
+      ],
+      "linesEn": [
+        "Raam bhaalu kapi katuk batoraa",
+        "Setu hetu shramu keenh na thoraa",
+        "Naamu let bhavasindhu sukhaaheen",
+        "Karahu bichaaru sujan man maaheen"
+      ],
+      "meaningHi": "श्री रामजी ने तो भालू और बंदरों की सेना बटोरी और समुद्र पर पुल बाँधने के लिए थोड़ा परिश्रम नहीं किया, परन्तु नाम लेते ही संसार समुद्र सूख जाता है। सज्जनगण! मन में विचार कीजिए (कि दोनों में कौन बड़ा है)",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0168",
+      "section": "chaupai",
+      "stanza": 25,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २५·३–४",
+      "labelEn": "Chaupai · 25·3–4",
+      "lines": [
+        "राम सकुल रन रावनु मारा।",
+        "सीय सहित निज पुर पगु धारा॥",
+        "राजा रामु अवध रजधानी।",
+        "गावत गुन सुर मुनि बर बानी॥",
+        "सेवक सुमिरत नामु सप्रीती।",
+        "बिनु श्रम प्रबल मोह दलु जीती॥",
+        "फिरत सनेहँ मगन सुख अपनें।",
+        "नाम प्रसाद सोच नहिं सपनें॥"
+      ],
+      "linesEn": [
+        "Raam sakul ran raavanu maaraa",
+        "Seeya sahit nij pur pagu dhaaraa",
+        "Raajaa raamu avadh rajadhaanee",
+        "Gaavat gun sur muni bar baanee",
+        "Sevak sumirat naamu sapreetee",
+        "Binu shram prabal moh dalu jeetee",
+        "Phirat sanehan magan sukh apanen",
+        "Naam prasaad soch nahin sapanen"
+      ],
+      "meaningHi": "श्री रामचन्द्रजी ने कुटुम्ब सहित रावण को युद्ध में मारा, तब सीता सहित उन्होंने अपने नगर (अयोध्या) में प्रवेश किया। राम राजा हुए, अवध उनकी राजधानी हुई, देवता और मुनि सुंदर वाणी से जिनके गुण गाते हैं, परन्तु सेवक (भक्त) प्रेमपूर्वक नाम के स्मरण मात्र से बिना परिश्रम मोह की प्रबल सेना को जीतकर प्रेम में मग्न हुए अपने ही सुख में विचरते हैं, नाम के प्रसाद से उन्हें सपने में भी कोई चिन्ता नहीं सताती।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0169",
+      "section": "doha",
+      "stanza": 25,
+      "numInSection": 25,
+      "subSuffix": "",
+      "labelHi": "दोहा · २५",
+      "labelEn": "Doha · 25",
+      "lines": [
+        "ब्रह्म राम तें नामु बड़ बर दायक बर दानि।",
+        "रामचरित सत कोटि महँ लिय महेस जियँ जानि॥"
+      ],
+      "linesEn": [
+        "Brahm raam ten naamu bar bar daayak bar daani",
+        "Raamacharit sat koti mahan liya mahes jiyan jaani"
+      ],
+      "meaningHi": "इस प्रकार नाम (निर्गुण) ब्रह्म और (सगुण) राम दोनों से बड़ा है। यह वरदान देने वालों को भी वर देने वाला है। श्री शिवजी ने अपने हृदय में यह जानकर ही सौ करोड़ राम चरित्र में से इस ‘राम’ नाम को (साररूप से चुनकर) ग्रहण किया है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0170",
+      "section": "chaupai",
+      "stanza": 26,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २६·१",
+      "labelEn": "Chaupai · 26·1",
+      "lines": [
+        "नाम प्रसाद संभु अबिनासी।",
+        "साजु अमंगल मंगल रासी॥",
+        "सुक सनकादि सिद्ध मुनि जोगी।",
+        "नाम प्रसाद ब्रह्मसुख भोगी॥"
+      ],
+      "linesEn": [
+        "Naam prasaad sanbhu abinaasee",
+        "Saaju amangal mangal raasee",
+        "Suk sanakaadi siddh muni jogee",
+        "Naam prasaad brahmasukh bhogee"
+      ],
+      "meaningHi": "नाम ही के प्रसाद से शिवजी अविनाशी हैं और अमंगल वेष वाले होने पर भी मंगल की राशि हैं। शुकदेवजी और सनकादि सिद्ध, मुनि, योगी गण नाम के ही प्रसाद से ब्रह्मानन्द को भोगते हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0171",
+      "section": "chaupai",
+      "stanza": 26,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २६·२",
+      "labelEn": "Chaupai · 26·2",
+      "lines": [
+        "नारद जानेउ नाम प्रतापू।",
+        "जग प्रिय हरि हरि हर प्रिय आपू॥",
+        "नामु जपत प्रभु कीन्ह प्रसादू।",
+        "भगत सिरोमनि भे प्रहलादू॥"
+      ],
+      "linesEn": [
+        "Naarad jaaneu naam prataapoo",
+        "Jag priya hari hari har priya aapoo",
+        "Naamu japat prabhu keenh prasaadoo",
+        "Bhagat siromani bhe prahalaadoo"
+      ],
+      "meaningHi": "नारदजी ने नाम के प्रताप को जाना है। हरि सारे संसार को प्यारे हैं, (हरि को हर प्यारे हैं) और आप (श्री नारदजी) हरि और हर दोनों को प्रिय हैं। नाम के जपने से प्रभु ने कृपा की, जिससे प्रह्लाद, भक्त शिरोमणि हो गए।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0172",
+      "section": "chaupai",
+      "stanza": 26,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २६·३",
+      "labelEn": "Chaupai · 26·3",
+      "lines": [
+        "ध्रुवँ सगलानि जपेउ हरि नाऊँ।",
+        "पायउ अचल अनूपम ठाऊँ॥",
+        "सुमिरि पवनसुत पावन नामू।",
+        "अपने बस करि राखे रामू॥"
+      ],
+      "linesEn": [
+        "Dhruvan sagalaani japeu hari naaoon",
+        "Paayau achal anoopam thaaoon",
+        "Sumiri pavanasut paavan naamoo",
+        "Apane bas kari raakhe raamoo"
+      ],
+      "meaningHi": "ध्रुवजी ने ग्लानि से (विमाता के वचनों से दुःखी होकर सकाम भाव से) हरि नाम को जपा और उसके प्रताप से अचल अनुपम स्थान (ध्रुवलोक) प्राप्त किया। हनुमान्जी ने पवित्र नाम का स्मरण करके श्री रामजी को अपने वश में कर रखा है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0173",
+      "section": "chaupai",
+      "stanza": 26,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २६·४",
+      "labelEn": "Chaupai · 26·4",
+      "lines": [
+        "अपतु अजामिलु गजु गनिकाऊ।",
+        "भए मुकुत हरि नाम प्रभाऊ॥",
+        "कहौं कहाँ लगि नाम बड़ाई।",
+        "रामु न सकहिं नाम गुन गाई॥"
+      ],
+      "linesEn": [
+        "Apatu ajaamilu gaju ganikaaoo",
+        "Bhae mukut hari naam prabhaaoo",
+        "Kahaun kahaan lagi naam baraaee",
+        "Raamu na sakahin naam gun gaaee"
+      ],
+      "meaningHi": "नीच अजामिल, गज और गणिका (वेश्या) भी श्री हरि के नाम के प्रभाव से मुक्त हो गए। मैं नाम की बड़ाई कहाँ तक कहूँ, राम भी नाम के गुणों को नहीं गा सकते।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0174",
+      "section": "doha",
+      "stanza": 26,
+      "numInSection": 26,
+      "subSuffix": "",
+      "labelHi": "दोहा · २६",
+      "labelEn": "Doha · 26",
+      "lines": [
+        "नामु राम को कलपतरु कलि कल्यान निवासु।",
+        "जो सुमिरत भयो भाँग तें तुलसी तुलसीदासु॥"
+      ],
+      "linesEn": [
+        "Naamu raam ko kalapataru kali kalyaan nivaasu",
+        "Jo sumirat bhayo bhaang ten tulasee tulaseedaasu"
+      ],
+      "meaningHi": "कलियुग में राम का नाम कल्पतरु (मन चाहा पदार्थ देने वाला) और कल्याण का निवास (मुक्ति का घर) है, जिसको स्मरण करने से भाँग सा (निकृष्ट) तुलसीदास तुलसी के समान (पवित्र) हो गया।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0175",
+      "section": "chaupai",
+      "stanza": 27,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २७·१",
+      "labelEn": "Chaupai · 27·1",
+      "lines": [
+        "चहुँ जुग तीनि काल तिहुँ लोका।",
+        "भए नाम जपि जीव बिसोका॥",
+        "बेद पुरान संत मत एहू।",
+        "सकल सुकृत फल राम सनेहू॥"
+      ],
+      "linesEn": [
+        "Chahun jug teeni kaal tihun lokaa",
+        "Bhae naam japi jeev bisokaa",
+        "Bed puraan sant mat ehoo",
+        "Sakal sukrit phal raam sanehoo"
+      ],
+      "meaningHi": "(केवल कलियुग की ही बात नहीं है,) चारों युगों में, तीनों काल में और तीनों लोकों में नाम को जपकर जीव शोकरहित हुए हैं। वेद, पुराण और संतों का मत यही है कि समस्त पुण्यों का फल श्री रामजी में (या राम नाम में) प्रेम होना है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0176",
+      "section": "chaupai",
+      "stanza": 27,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २७·२",
+      "labelEn": "Chaupai · 27·2",
+      "lines": [
+        "ध्यानु प्रथम जुग मख बिधि दूजें।",
+        "द्वापर परितोषत प्रभु पूजें॥",
+        "कलि केवल मल मूल मलीना।",
+        "पाप पयोनिधि जन मन मीना॥"
+      ],
+      "linesEn": [
+        "Dhyaanu pratham jug makh bidhi doojen",
+        "Dvaapar paritoshat prabhu poojen",
+        "Kali keval mal mool maleenaa",
+        "Paap payonidhi jan man meenaa"
+      ],
+      "meaningHi": "पहले (सत्य) युग में ध्यान से, दूसरे (त्रेता) युग में यज्ञ से और द्वापर में पूजन से भगवान प्रसन्न होते हैं, परन्तु कलियुग केवल पाप की जड़ और मलिन है, इसमें मनुष्यों का मन पाप रूपी समुद्र में मछली बना हुआ है (अर्थात पाप से कभी अलग होना ही नहीं चाहता, इससे ध्यान, यज्ञ और पूजन नहीं बन सकते)",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0177",
+      "section": "chaupai",
+      "stanza": 27,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २७·३",
+      "labelEn": "Chaupai · 27·3",
+      "lines": [
+        "नाम कामतरु काल कराला।",
+        "सुमिरत समन सकल जग जाला॥",
+        "राम नाम कलि अभिमत दाता।",
+        "हित परलोक लोक पितु माता॥"
+      ],
+      "linesEn": [
+        "Naam kaamataru kaal karaalaa",
+        "Sumirat saman sakal jag jaalaa",
+        "Raam naam kali abhimat daataa",
+        "Hit paralok lok pitu maataa"
+      ],
+      "meaningHi": "ऐसे कराल (कलियुग के) काल में तो नाम ही कल्पवृक्ष है, जो स्मरण करते ही संसार के सब जंजालों को नाश कर देने वाला है। कलियुग में यह राम नाम मनोवांछित फल देने वाला है, परलोक का परम हितैषी और इस लोक का माता-पिता है (अर्थात परलोक में भगवान का परमधाम देता है और इस लोक में माता-पिता के समान सब प्रकार से पालन और रक्षण करता है।)",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0178",
+      "section": "chaupai",
+      "stanza": 27,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २७·४",
+      "labelEn": "Chaupai · 27·4",
+      "lines": [
+        "नहिं कलि करम न भगति बिबेकू।",
+        "राम नाम अवलंबन एकू॥",
+        "कालनेमि कलि कपट निधानू।",
+        "नाम सुमति समरथ हनुमानू॥"
+      ],
+      "linesEn": [
+        "Nahin kali karam na bhagati bibekoo",
+        "Raam naam avalanban ekoo",
+        "Kaalanemi kali kapat nidhaanoo",
+        "Naam sumati samarath hanumaanoo"
+      ],
+      "meaningHi": "कलियुग में न कर्म है, न भक्ति है और न ज्ञान ही है, राम नाम ही एक आधार है। कपट की खान कलियुग रूपी कालनेमि के (मारने के) लिए राम नाम ही बुद्धिमान और समर्थ श्री हनुमान्जी हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0179",
+      "section": "doha",
+      "stanza": 27,
+      "numInSection": 27,
+      "subSuffix": "",
+      "labelHi": "दोहा · २७",
+      "labelEn": "Doha · 27",
+      "lines": [
+        "राम नाम नरकेसरी कनककसिपु कलिकाल।",
+        "जापक जन प्रहलाद जिमि पालिहि दलि सुरसाल॥"
+      ],
+      "linesEn": [
+        "Raam naam narakesaree kanakakasipu kalikaal",
+        "Jaapak jan prahalaad jimi paalihi dali surasaal"
+      ],
+      "meaningHi": "राम नाम श्री नृसिंह भगवान है, कलियुग हिरण्यकशिपु है और जप करने वाले जन प्रह्लाद के समान हैं, यह राम नाम देवताओं के शत्रु (कलियुग रूपी दैत्य) को मारकर जप करने वालों की रक्षा करेगा।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0180",
+      "section": "chaupai",
+      "stanza": 28,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २८·१",
+      "labelEn": "Chaupai · 28·1",
+      "lines": [
+        "भायँ कुभायँ अनख आलस हूँ।",
+        "नाम जपत मंगल दिसि दसहूँ॥",
+        "सुमिरि सो नाम राम गुन गाथा।",
+        "करउँ नाइ रघुनाथहि माथा॥"
+      ],
+      "linesEn": [
+        "Bhaayan kubhaayan anakh aalas hoon",
+        "Naam japat mangal disi dasahoon",
+        "Sumiri so naam raam gun gaathaa",
+        "Karaun naai raghunaathahi maathaa"
+      ],
+      "meaningHi": "अच्छे भाव (प्रेम) से, बुरे भाव (बैर) से, क्रोध से या आलस्य से, किसी तरह से भी नाम जपने से दसों दिशाओं में कल्याण होता है। उसी (परम कल्याणकारी) राम नाम का स्मरण करके और श्री रघुनाथजी को मस्तक नवाकर मैं रामजी के गुणों का वर्णन करता हूँ।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0181",
+      "section": "chaupai",
+      "stanza": 28,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २८·२",
+      "labelEn": "Chaupai · 28·2",
+      "lines": [
+        "मोरि सुधारिहि सो सब भाँती।",
+        "जासु कृपा नहिं कृपाँ अघाती॥",
+        "राम सुस्वामि कुसेवकु मोसो।",
+        "निज दिसि देखि दयानिधि पोसो॥"
+      ],
+      "linesEn": [
+        "Mori sudhaarihi so sab bhaantee",
+        "Jaasu kripaa nahin kripaan aghaatee",
+        "Raam susvaami kusevaku moso",
+        "Nij disi dekhi dayaanidhi poso"
+      ],
+      "meaningHi": "वे (श्री रामजी) मेरी (बिगड़ी) सब तरह से सुधार लेंगे, जिनकी कृपा कृपा करने से नहीं अघाती। राम से उत्तम स्वामी और मुझ सरीखा बुरा सेवक! इतने पर भी उन दयानिधि ने अपनी ओर देखकर मेरा पालन किया है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0182",
+      "section": "chaupai",
+      "stanza": 28,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २८·३",
+      "labelEn": "Chaupai · 28·3",
+      "lines": [
+        "लोकहुँ बेद सुसाहिब रीती।",
+        "बिनय सुनत पहिचानत प्रीती॥",
+        "गनी गरीब ग्राम नर नागर।",
+        "पंडित मूढ़ मलीन उजागर॥"
+      ],
+      "linesEn": [
+        "Lokahun bed susaahib reetee",
+        "Binaya sunat pahichaanat preetee",
+        "Ganee gareeb graam nar naagar",
+        "Pandit moorh maleen ujaagar"
+      ],
+      "meaningHi": "लोक और वेद में भी अच्छे स्वामी की यही रीति प्रसिद्ध है कि वह विनय सुनते ही प्रेम को पहचान लेता है। अमीर-गरीब, गँवार-नगर निवासी, पण्डित-मूर्ख, बदनाम-यशस्वी।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0183",
+      "section": "chaupai",
+      "stanza": 28,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २८·४",
+      "labelEn": "Chaupai · 28·4",
+      "lines": [
+        "सुकबि कुकबि निज मति अनुहारी।",
+        "नृपहि सराहत सब नर नारी॥",
+        "साधु सुजान सुसील नृपाला।",
+        "ईस अंस भव परम कृपाला॥"
+      ],
+      "linesEn": [
+        "Sukabi kukabi nij mati anuhaaree",
+        "Nripahi saraahat sab nar naaree",
+        "Saadhu sujaan suseel nripaalaa",
+        "Ees ans bhav param kripaalaa"
+      ],
+      "meaningHi": "सुकवि-कुकवि, सभी नर-नारी अपनी-अपनी बुद्धि के अनुसार राजा की सराहना करते हैं और साधु, बुद्धिमान, सुशील, ईश्वर के अंश से उत्पन्न कृपालु राजा-",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0184",
+      "section": "chaupai",
+      "stanza": 28,
+      "numInSection": 5,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २८·५",
+      "labelEn": "Chaupai · 28·5",
+      "lines": [
+        "सुनि सनमानहिं सबहि सुबानी।",
+        "भनिति भगति नति गति पहिचानी॥",
+        "यह प्राकृत महिपाल सुभाऊ।",
+        "जान सिरोमनि कोसलराऊ॥"
+      ],
+      "linesEn": [
+        "Suni sanamaanahin sabahi subaanee",
+        "Bhaniti bhagati nati gati pahichaanee",
+        "Yah praakrit mahipaal subhaaoo",
+        "Jaan siromani kosalaraaoo"
+      ],
+      "meaningHi": "सबकी सुनकर और उनकी वाणी, भक्ति, विनय और चाल को पहचानकर सुंदर (मीठी) वाणी से सबका यथायोग्य सम्मान करते हैं। यह स्वभाव तो संसारी राजाओं का है, कोसलनाथ श्री रामचन्द्रजी तो चतुरशिरोमणि हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0185",
+      "section": "chaupai",
+      "stanza": 28,
+      "numInSection": 6,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २८·६",
+      "labelEn": "Chaupai · 28·6",
+      "lines": [
+        "रीझत राम सनेह निसोतें।",
+        "को जग मंद मलिनमति मोतें॥"
+      ],
+      "linesEn": [
+        "Reejhat raam saneh nisoten",
+        "Ko jag mand malinamati moten"
+      ],
+      "meaningHi": "श्री रामजी तो विशुद्ध प्रेम से ही रीझते हैं, पर जगत में मुझसे बढ़कर मूर्ख और मलिन बुद्धि और कौन होगा?",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0186",
+      "section": "doha",
+      "stanza": 28,
+      "numInSection": 28,
+      "subSuffix": "क",
+      "labelHi": "दोहा · २८क",
+      "labelEn": "Doha · 28a",
+      "lines": [
+        "सठ सेवक की प्रीति रुचि रखिहहिं राम कृपालु।",
+        "उपल किए जलजान जेहिं सचिव सुमति कपि भालु॥"
+      ],
+      "linesEn": [
+        "Sath sevak kee preeti ruchi rakhihahin raam kripaalu",
+        "Upal kie jalajaan jehin sachiv sumati kapi bhaalu"
+      ],
+      "meaningHi": "तथापि कृपालु श्री रामचन्द्रजी मुझ दुष्ट सेवक की प्रीति और रुचि को अवश्य रखेंगे, जिन्होंने पत्थरों को जहाज और बंदर-भालुओं को बुद्धिमान मंत्री बना लिया।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0187",
+      "section": "doha",
+      "stanza": 28,
+      "numInSection": 28,
+      "subSuffix": "ख",
+      "labelHi": "दोहा · २८ख",
+      "labelEn": "Doha · 28b",
+      "lines": [
+        "हौंहु कहावत सबु कहत राम सहत उपहास।",
+        "साहिब सीतानाथ सो सेवक तुलसीदास॥"
+      ],
+      "linesEn": [
+        "Haunhu kahaavat sabu kahat raam sahat upahaas",
+        "Saahib seetaanaath so sevak tulaseedaas"
+      ],
+      "meaningHi": "सब लोग मुझे श्री रामजी का सेवक कहते हैं और मैं भी (बिना लज्जा-संकोच के) कहलाता हूँ (कहने वालों का विरोध नहीं करता), कृपालु श्री रामजी इस निन्दा को सहते हैं कि श्री सीतानाथजी, जैसे स्वामी का तुलसीदास सा सेवक है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0188",
+      "section": "chaupai",
+      "stanza": 29,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २९·१",
+      "labelEn": "Chaupai · 29·1",
+      "lines": [
+        "अति बड़ि मोरि ढिठाई खोरी।",
+        "सुनि अघ नरकहुँ नाक सकोरी॥",
+        "समुझि सहम मोहि अपडर अपनें।",
+        "सो सुधि राम कीन्हि नहिं सपनें॥"
+      ],
+      "linesEn": [
+        "Ati bari mori dhithaaee khoree",
+        "Suni agh narakahun naak sakoree",
+        "Samujhi saham mohi apadar apanen",
+        "So sudhi raam keenhi nahin sapanen"
+      ],
+      "meaningHi": "यह मेरी बहुत बड़ी ढिठाई और दोष है, मेरे पाप को सुनकर नरक ने भी नाक सिकोड़ ली है (अर्थात नरक में भी मेरे लिए ठौर नहीं है)। यह समझकर मुझे अपने ही कल्पित डर से डर हो रहा है, किन्तु भगवान श्री रामचन्द्रजी ने तो स्वप्न में भी इस पर (मेरी इस ढिठाई और दोष पर) ध्यान नहीं दिया।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0189",
+      "section": "chaupai",
+      "stanza": 29,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २९·२",
+      "labelEn": "Chaupai · 29·2",
+      "lines": [
+        "सुनि अवलोकि सुचित चख चाही।",
+        "भगति मोरि मति स्वामि सराही॥",
+        "कहत नसाइ होइ हियँ नीकी।",
+        "रीझत राम जानि जन जी की॥"
+      ],
+      "linesEn": [
+        "Suni avaloki suchit chakh chaahee",
+        "Bhagati mori mati svaami saraahee",
+        "Kahat nasaai hoi hiyan neekee",
+        "Reejhat raam jaani jan jee kee"
+      ],
+      "meaningHi": "वरन मेरे प्रभु श्री रामचन्द्रजी ने तो इस बात को सुनकर, देखकर और अपने सुचित्त रूपी चक्षु से निरीक्षण कर मेरी भक्ति और बुद्धि की (उलटे) सराहना की, क्योंकि कहने में चाहे बिगड़ जाए (अर्थात् मैं चाहे अपने को भगवान का सेवक कहता-कहलाता रहूँ), परन्तु हृदय में अच्छापन होना चाहिए। (हृदय में तो अपने को उनका सेवक बनने योग्य नहीं मानकर पापी और दीन ही मानता हूँ, यह अच्छापन है।) श्री रामचन्द्रजी भी दास के हृदय की (अच्छी) स्थिति जानकर रीझ जाते हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0190",
+      "section": "chaupai",
+      "stanza": 29,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २९·३",
+      "labelEn": "Chaupai · 29·3",
+      "lines": [
+        "रहति न प्रभु चित चूक किए की।",
+        "करत सुरति सय बार हिए की॥",
+        "जेहिं अघ बधेउ ब्याध जिमि बाली।",
+        "फिरि सुकंठ सोइ कीन्हि कुचाली॥"
+      ],
+      "linesEn": [
+        "Rahati na prabhu chit chook kie kee",
+        "Karat surati saya baar hie kee",
+        "Jehin agh badheu byaadh jimi baalee",
+        "Phiri sukanth soi keenhi kuchaalee"
+      ],
+      "meaningHi": "प्रभु के चित्त में अपने भक्तों की हुई भूल-चूक याद नहीं रहती (वे उसे भूल जाते हैं) और उनके हृदय (की अच्छाई-नेकी) को सौ-सौ बार याद करते रहते हैं। जिस पाप के कारण उन्होंने बालि को व्याध की तरह मारा था, वैसी ही कुचाल फिर सुग्रीव ने चली।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0191",
+      "section": "chaupai",
+      "stanza": 29,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २९·४",
+      "labelEn": "Chaupai · 29·4",
+      "lines": [
+        "सोइ करतूति बिभीषन केरी।",
+        "सपनेहूँ सो न राम हियँ हेरी॥",
+        "ते भरतहि भेंटत सनमाने।",
+        "राजसभाँ रघुबीर बखाने॥"
+      ],
+      "linesEn": [
+        "Soi karatooti bibheeshan keree",
+        "Sapanehoon so na raam hiyan heree",
+        "Te bharatahi bhentat sanamaane",
+        "Raajasabhaan raghubeer bakhaane"
+      ],
+      "meaningHi": "वही करनी विभीषण की थी, परन्तु श्री रामचन्द्रजी ने स्वप्न में भी उसका मन में विचार नहीं किया। उलटे भरतजी से मिलने के समय श्री रघुनाथजी ने उनका सम्मान किया और राजसभा में भी उनके गुणों का बखान किया।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0192",
+      "section": "doha",
+      "stanza": 29,
+      "numInSection": 29,
+      "subSuffix": "क",
+      "labelHi": "दोहा · २९क",
+      "labelEn": "Doha · 29a",
+      "lines": [
+        "प्रभु तरु तर कपि डार पर ते किए आपु समान।",
+        "तुलसी कहूँ न राम से साहिब सील निधान॥"
+      ],
+      "linesEn": [
+        "Prabhu taru tar kapi daar par te kie aapu samaan",
+        "Tulasee kahoon na raam se saahib seel nidhaan"
+      ],
+      "meaningHi": "प्रभु (श्री रामचन्द्रजी) तो वृक्ष के नीचे और बंदर डाली पर (अर्थात कहाँ मर्यादा पुरुषोत्तम सच्चिदानन्दघन परमात्मा श्री रामजी और कहाँ पेड़ों की शाखाओं पर कूदने वाले बंदर), परन्तु ऐसे बंदरों को भी उन्होंने अपने समान बना लिया। तुलसीदासजी कहते हैं कि श्री रामचन्द्रजी सरीखे शीलनिधान स्वामी कहीं भी नहीं हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0193",
+      "section": "doha",
+      "stanza": 29,
+      "numInSection": 29,
+      "subSuffix": "ख",
+      "labelHi": "दोहा · २९ख",
+      "labelEn": "Doha · 29b",
+      "lines": [
+        "राम निकाईं रावरी है सबही को नीक।",
+        "जौं यह साँची है सदा तौ नीको तुलसीक॥"
+      ],
+      "linesEn": [
+        "Raam nikaaeen raavaree hai sabahee ko neek",
+        "Jaun yah saanchee hai sadaa tau neeko tulaseek"
+      ],
+      "meaningHi": "हे श्री रामजी! आपकी अच्छाई से सभी का भला है (अर्थात आपका कल्याणमय स्वभाव सभी का कल्याण करने वाला है) यदि यह बात सच है तो तुलसीदास का भी सदा कल्याण ही होगा।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0194",
+      "section": "doha",
+      "stanza": 29,
+      "numInSection": 29,
+      "subSuffix": "ग",
+      "labelHi": "दोहा · २९ग",
+      "labelEn": "Doha · 29c",
+      "lines": [
+        "एहि बिधि निज गुन दोष कहि सबहि बहुरि सिरु नाइ।",
+        "बरनउँ रघुबर बिसद जसु सुनि कलि कलुष नसाइ॥"
+      ],
+      "linesEn": [
+        "Ehi bidhi nij gun dosh kahi sabahi bahuri siru naai",
+        "Baranaun raghubar bisad jasu suni kali kalush nasaai"
+      ],
+      "meaningHi": "इस प्रकार अपने गुण-दोषों को कहकर और सबको फिर सिर नवाकर मैं श्री रघुनाथजी का निर्मल यश वर्णन करता हूँ, जिसके सुनने से कलियुग के पाप नष्ट हो जाते हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0195",
+      "section": "chaupai",
+      "stanza": 30,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ३०·१",
+      "labelEn": "Chaupai · 30·1",
+      "lines": [
+        "जागबलिक जो कथा सुहाई।",
+        "भरद्वाज मुनिबरहि सुनाई॥",
+        "कहिहउँ सोइ संबाद बखानी।",
+        "सुनहुँ सकल सज्जन सुखु मानी॥"
+      ],
+      "linesEn": [
+        "Jaagabalik jo kathaa suhaaee",
+        "Bharadvaaj munibarahi sunaaee",
+        "Kahihaun soi sanbaad bakhaanee",
+        "Sunahun sakal sajjan sukhu maanee"
+      ],
+      "meaningHi": "मुनि याज्ञवल्क्यजी ने जो सुहावनी कथा मुनिश्रेष्ठ भरद्वाजजी को सुनाई थी, उसी संवाद को मैं बखानकर कहूँगा, सब सज्जन सुख का अनुभव करते हुए उसे सुनें।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0196",
+      "section": "chaupai",
+      "stanza": 30,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ३०·२",
+      "labelEn": "Chaupai · 30·2",
+      "lines": [
+        "संभु कीन्ह यह चरित सुहावा।",
+        "बहुरि कृपा करि उमहि सुनावा॥",
+        "सोइ सिव कागभुसुंडिहि दीन्हा।",
+        "राम भगत अधिकारी चीन्हा॥"
+      ],
+      "linesEn": [
+        "Sanbhu keenh yah charit suhaavaa",
+        "Bahuri kripaa kari umahi sunaavaa",
+        "Soi siv kaagabhusundihi deenhaa",
+        "Raam bhagat adhikaaree cheenhaa"
+      ],
+      "meaningHi": "शिवजी ने पहले इस सुहावने चरित्र को रचा, फिर कृपा करके पार्वतीजी को सुनाया। वही चरित्र शिवजी ने काकभुशुण्डिजी को रामभक्त और अधिकारी पहचानकर दिया।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0197",
+      "section": "chaupai",
+      "stanza": 30,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ३०·३",
+      "labelEn": "Chaupai · 30·3",
+      "lines": [
+        "तेहि सन जागबलिक पुनि पावा।",
+        "तिन्ह पुनि भरद्वाज प्रति गावा॥",
+        "ते श्रोता बकता समसीला।",
+        "सवँदरसी जानहिं हरिलीला॥"
+      ],
+      "linesEn": [
+        "Tehi san jaagabalik puni paavaa",
+        "Tinh puni bharadvaaj prati gaavaa",
+        "Te shrotaa bakataa samaseelaa",
+        "Savandarasee jaanahin harileelaa"
+      ],
+      "meaningHi": "उन काकभुशुण्डिजी से फिर याज्ञवल्क्यजी ने पाया और उन्होंने फिर उसे भरद्वाजजी को गाकर सुनाया। वे दोनों वक्ता और श्रोता (याज्ञवल्क्य और भरद्वाज) समान शील वाले और समदर्शी हैं और श्री हरि की लीला को जानते हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0198",
+      "section": "chaupai",
+      "stanza": 30,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ३०·४",
+      "labelEn": "Chaupai · 30·4",
+      "lines": [
+        "जानहिं तीनि काल निज ग्याना।",
+        "करतल गत आमलक समाना॥",
+        "औरउ जे हरिभगत सुजाना।",
+        "कहहिं सुनहिं समुझहिं बिधि नाना॥"
+      ],
+      "linesEn": [
+        "Jaanahin teeni kaal nij gyaanaa",
+        "Karatal gat aamalak samaanaa",
+        "Aurau je haribhagat sujaanaa",
+        "Kahahin sunahin samujhahin bidhi naanaa"
+      ],
+      "meaningHi": "वे अपने ज्ञान से तीनों कालों की बातों को हथेली पर रखे हुए आँवले के समान (प्रत्यक्ष) जानते हैं। और भी जो सुजान (भगवान की लीलाओं का रहस्य जानने वाले) हरि भक्त हैं, वे इस चरित्र को नाना प्रकार से कहते, सुनते और समझते हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0199",
+      "section": "doha",
+      "stanza": 30,
+      "numInSection": 30,
+      "subSuffix": "क",
+      "labelHi": "दोहा · ३०क",
+      "labelEn": "Doha · 30a",
+      "lines": [
+        "मैं पुनि निज गुर सन सुनी कथा सो सूकरखेत।",
+        "समुझी नहिं तसि बालपन तब अति रहेउँ अचेत॥"
+      ],
+      "linesEn": [
+        "Main puni nij gur san sunee kathaa so sookarakhet",
+        "Samujhee nahin tasi baalapan tab ati raheun achet"
+      ],
+      "meaningHi": "फिर वही कथा मैंने वाराह क्षेत्र में अपने गुरुजी से सुनी, परन्तु उस समय मैं लड़कपन के कारण बहुत बेसमझ था, इससे उसको उस प्रकार (अच्छी तरह) समझा नहीं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0200",
+      "section": "doha",
+      "stanza": 30,
+      "numInSection": 30,
+      "subSuffix": "ख",
+      "labelHi": "दोहा · ३०ख",
+      "labelEn": "Doha · 30b",
+      "lines": [
+        "श्रोता बकता ग्याननिधि कथा राम कै गूढ़।",
+        "किमि समुझौं मैं जीव जड़ कलि मल ग्रसित बिमूढ़॥"
+      ],
+      "linesEn": [
+        "Shrotaa bakataa gyaananidhi kathaa raam kai goorh",
+        "Kimi samujhaun main jeev jar kali mal grasit bimoorh"
+      ],
+      "meaningHi": "श्री रामजी की गूढ़ कथा के वक्ता (कहने वाले) और श्रोता (सुनने वाले) दोनों ज्ञान के खजाने (पूरे ज्ञानी) होते हैं। मैं कलियुग के पापों से ग्रसा हुआ महामूढ़ जड़ जीव भला उसको कैसे समझ सकता था?",
+      "meaningEn": ""
+    }
+  ]
+}

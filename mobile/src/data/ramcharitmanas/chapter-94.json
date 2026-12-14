@@ -1,0 +1,1625 @@
+{
+  "chapter": 94,
+  "kanda": 6,
+  "part": 10,
+  "titleHi": "लंकाकाण्ड · दोहा ९१–१००",
+  "titleEn": "Lanka Kand · Dohas 91–100",
+  "verseCount": 72,
+  "first": 91,
+  "last": 100,
+  "source": {
+    "baseText": "Goswami Tulsidas, Shri Ramcharitmanas. Hindi bhavarth transcription collated with Gita Press scan and IIT Kanpur text via WirelessAlien. Editorial repairs documented in docs/content-parity/ramcharitmanas.md.",
+    "retrievedOn": "2026-12-14",
+    "referenceUrls": [
+      "https://archive.org/details/shri-ramcharitmanas-gita-press-hindi",
+      "https://github.com/WirelessAlien/Ramcharitmanas/tree/a8734282b3f95648032a53447f08ad77acb2ecd4/main/data/verses",
+      "https://github.com/qtpjugul/ramcharitmanasData/blob/06205c45024127227b0615e3eac7354cfc5b8119/lankakand.json"
+    ]
+  },
+  "verses": [
+    {
+      "id": "manas-6-0568",
+      "section": "chaupai",
+      "stanza": 91,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९१·१",
+      "labelEn": "Chaupai · 91·1",
+      "lines": [
+        "कहि दुर्बचन क्रुद्ध दसकंधर।",
+        "कुलिस समान लाग छाँड़ै सर॥",
+        "नानाकार सिलीमुख धाए।",
+        "दिसि अरु बिदिसि गगन महि छाए॥"
+      ],
+      "linesEn": [
+        "Kahi durbachan kruddh dasakandhar",
+        "Kulis samaan laag chhaanrai sar",
+        "Naanaakaar sileemukh dhaae",
+        "Disi aru bidisi gagan mahi chhaae"
+      ],
+      "meaningHi": "दुर्वचन कहकर रावण क्रुद्ध होकर वज्र के समान बाण छोड़ने लगा। अनेकों आकार के बाण दौड़े और दिशा, विदिशा तथा आकाश और पृथ्वी में, सब जगह छा गए।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0569",
+      "section": "chaupai",
+      "stanza": 91,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९१·२",
+      "labelEn": "Chaupai · 91·2",
+      "lines": [
+        "पावक सर छाँड़ेउ रघुबीरा।",
+        "छन महुँ जरे निसाचर तीरा॥",
+        "छाड़िसि तीब्र सक्ति खिसिआई।",
+        "बान संग प्रभु फेरि चलाई॥"
+      ],
+      "linesEn": [
+        "Paavak sar chhaanreu raghubeeraa",
+        "Chhan mahun jare nisaachar teeraa",
+        "Chhaarisi teebr sakti khisiaaee",
+        "Baan sang prabhu pheri chalaaee"
+      ],
+      "meaningHi": "श्री रघुवीर ने अग्निबाण छोड़ा, (जिससे) रावण के सब बाण क्षणभर में भस्म हो गए। तब उसने खिसियाकर तीक्ष्ण शक्ति छोड़ी, (किन्तु) श्री रामचंद्रजी ने उसको बाण के साथ वापस भेज दिया।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0570",
+      "section": "chaupai",
+      "stanza": 91,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९१·३",
+      "labelEn": "Chaupai · 91·3",
+      "lines": [
+        "कोटिन्ह चक्र त्रिसूल पबारै।",
+        "बिनु प्रयास प्रभु काटि निवारै॥",
+        "निफल होहिं रावन सर कैसें।",
+        "खल के सकल मनोरथ जैसें॥"
+      ],
+      "linesEn": [
+        "Kotinh chakr trisool pabaarai",
+        "Binu prayaas prabhu kaati nivaarai",
+        "Niphal hohin raavan sar kaisen",
+        "Khal ke sakal manorath jaisen"
+      ],
+      "meaningHi": "वह करोड़ों चक्र और त्रिशूल चलाता है, परन्तु प्रभु उन्हें बिना ही परिश्रम काटकर हटा देते हैं। रावण के बाण किस प्रकार निष्फल होते हैं, जैसे दुष्ट मनुष्य के सब मनोरथ!",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0571",
+      "section": "chaupai",
+      "stanza": 91,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९१·४",
+      "labelEn": "Chaupai · 91·4",
+      "lines": [
+        "तब सत बान सारथी मारेसि।",
+        "परेउ भूमि जय राम पुकारेसि॥",
+        "राम कृपा करि सूत उठावा।",
+        "तब प्रभु परम क्रोध कहुँ पावा॥"
+      ],
+      "linesEn": [
+        "Tab sat baan saarathee maaresi",
+        "Pareu bhoomi jaya raam pukaaresi",
+        "Raam kripaa kari soot uthaavaa",
+        "Tab prabhu param krodh kahun paavaa"
+      ],
+      "meaningHi": "तब उसने श्री रामजी के सारथी को सौ बाण मारे। वह श्री रामजी की जय पुकारकर पृथ्वी पर गिर पड़ा। श्री रामजी ने कृपा करके सारथी को उठाया। तब प्रभु अत्यंत क्रोध को प्राप्त हुए।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0572",
+      "section": "chhand",
+      "stanza": 91,
+      "numInSection": 0,
+      "subSuffix": "",
+      "labelHi": "छन्द",
+      "labelEn": "Chhand",
+      "lines": [
+        "भए क्रुद्ध जुद्ध बिरुद्ध रघुपति त्रोन सायक कसमसे।",
+        "कोदंड धुनि अति चंड सुनि मनुजाद सब मारुत ग्रसे॥",
+        "मंदोदरी उर कंप कंपति कमठ भू भूधर त्रसे।",
+        "चिक्करहिं दिग्गज दसन गहि महि देखि कौतुक सुर हँसे॥"
+      ],
+      "linesEn": [
+        "Bhae kruddh juddh biruddh raghupati tron saayak kasamase",
+        "Kodand dhuni ati chand suni manujaad sab maarut grase",
+        "Mandodaree ur kanp kanpati kamath bhoo bhoodhar trase",
+        "Chikkarahin diggaj dasan gahi mahi dekhi kautuk sur hanse"
+      ],
+      "meaningHi": "युद्ध में शत्रु के विरुद्ध श्री रघुनाथजी क्रोधित हुए, तब तरकस में बाण कसमसाने लगे (बाहर निकलने को आतुर होने लगे)। उनके धनुष का अत्यंत प्रचण्ड शब्द (टंकार) सुनकर मनुष्यभक्षी सब राक्षस वातग्रस्त हो गए (अत्यंत भयभीत हो गए)। मंदोदरी का हृदय काँप उठा, समुद्र, कच्छप, पृथ्वी और पर्वत डर गए। दिशाओं के हाथी पृथ्वी को दाँतों से पकड़कर चिग्घाड़ने लगे। यह कौतुक देखकर देवता हँसे।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0573",
+      "section": "doha",
+      "stanza": 91,
+      "numInSection": 91,
+      "subSuffix": "",
+      "labelHi": "दोहा · ९१",
+      "labelEn": "Doha · 91",
+      "lines": [
+        "तानेउ चाप श्रवन लगि छाँड़े बिसिख कराल।",
+        "राम मारगन गन चले लहलहात जनु ब्याल॥"
+      ],
+      "linesEn": [
+        "Taaneu chaap shravan lagi chhaanre bisikh karaal",
+        "Raam maaragan gan chale lahalahaat janu byaal"
+      ],
+      "meaningHi": "धनुष को कान तक तानकर श्री रामचंद्रजी ने भयानक बाण छोड़े। श्री रामजी के बाण समूह ऐसे चले मानो सर्प लहलहाते (लहराते) हुए जा रहे हों।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0574",
+      "section": "chaupai",
+      "stanza": 92,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९२·१",
+      "labelEn": "Chaupai · 92·1",
+      "lines": [
+        "चले बान सपच्छ जनु उरगा।",
+        "प्रथमहिं हतेउ सारथी तुरगा॥",
+        "रथ बिभंजि हति केतु पताका।",
+        "गर्जा अति अंतर बल थाका॥"
+      ],
+      "linesEn": [
+        "Chale baan sapachchh janu uragaa",
+        "Prathamahin hateu saarathee turagaa",
+        "Rath bibhanji hati ketu pataakaa",
+        "Garjaa ati antar bal thaakaa"
+      ],
+      "meaningHi": "बाण ऐसे चले मानो पंख वाले सर्प उड़ रहे हों। उन्होंने पहले सारथी और घोड़ों को मार डाला। फिर रथ को चूर-चूर करके ध्वजा और पताकाओं को गिरा दिया। तब रावण बड़े जोर से गरजा, पर भीतर से उसका बल थक गया था।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0575",
+      "section": "chaupai",
+      "stanza": 92,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९२·२",
+      "labelEn": "Chaupai · 92·2",
+      "lines": [
+        "तुरत आन रथ चढ़ि खिसिआना।",
+        "अस्त्र सस्त्र छाँड़ेसि बिधि नाना॥",
+        "बिफल होहिं सब उद्यम ताके।",
+        "जिमि परद्रोह निरत मनसा के॥"
+      ],
+      "linesEn": [
+        "Turat aan rath charhi khisiaanaa",
+        "Astr sastr chhaanresi bidhi naanaa",
+        "Biphal hohin sab udyam taake",
+        "Jimi paradroh nirat manasaa ke"
+      ],
+      "meaningHi": "तुरंत दूसरे रथ पर चढ़कर खिसियाकर उसने नाना प्रकार के अस्त्र-शस्त्र छोड़े। उसके सब उद्योग वैसे ही निष्फल हो गए, जैसे परद्रोह में लगे हुए चित्त वाले मनुष्य के होते हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0576",
+      "section": "chaupai",
+      "stanza": 92,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९२·३",
+      "labelEn": "Chaupai · 92·3",
+      "lines": [
+        "तब रावन दस सूल चलावा।",
+        "बाजि चारि महि मारि गिरावा॥",
+        "तुरग उठाइ कोपि रघुनायक।",
+        "खैंचि सरासन छाँड़े सायक॥"
+      ],
+      "linesEn": [
+        "Tab raavan das sool chalaavaa",
+        "Baaji chaari mahi maari giraavaa",
+        "Turag uthaai kopi raghunaayak",
+        "Khainchi saraasan chhaanre saayak"
+      ],
+      "meaningHi": "तब रावण ने दस त्रिशूल चलाए और श्री रामजी के चारों घोड़ों को मारकर पृथ्वी पर गिरा दिया। घोड़ों को उठाकर श्री रघुनाथजी ने क्रोध करके धनुष खींचकर बाण छोड़े।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0577",
+      "section": "chaupai",
+      "stanza": 92,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९२·४",
+      "labelEn": "Chaupai · 92·4",
+      "lines": [
+        "रावन सिर सरोज बनचारी।",
+        "चलि रघुबीर सिलीमुख धारी॥",
+        "दस दस बान भाल दस मारे।",
+        "निसरि गए चले रुधिर पनारे॥"
+      ],
+      "linesEn": [
+        "Raavan sir saroj banachaaree",
+        "Chali raghubeer sileemukh dhaaree",
+        "Das das baan bhaal das maare",
+        "Nisari gae chale rudhir panaare"
+      ],
+      "meaningHi": "रावण के सिर रूपी कमल वन में विचरण करने वाले श्री रघुवीर के बाण रूपी भ्रमरों की पंक्ति चली। श्री रामचंद्रजी ने उसके दसों सिरों में दस-दस बाण मारे, जो आर-पार हो गए और सिरों से रक्त के पनाले बह चले।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0578",
+      "section": "chaupai",
+      "stanza": 92,
+      "numInSection": 5,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९२·५",
+      "labelEn": "Chaupai · 92·5",
+      "lines": [
+        "स्रवत रुधिर धायउ बलवाना।",
+        "प्रभु पुनि कृत धनु सर संधाना॥",
+        "तीस तीर रघुबीर पबारे।",
+        "भुजन्हि समेत सीस महि पारे॥"
+      ],
+      "linesEn": [
+        "Sravat rudhir dhaayau balavaanaa",
+        "Prabhu puni krit dhanu sar sandhaanaa",
+        "Tees teer raghubeer pabaare",
+        "Bhujanhi samet sees mahi paare"
+      ],
+      "meaningHi": "रुधिर बहते हुए ही बलवान् रावण दौड़ा। प्रभु ने फिर धनुष पर बाण संधान किया। श्री रघुवीर ने तीस बाण मारे और बीसों भुजाओं समेत दसों सिर काटकर पृथ्वी पर गिरा दिए।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0579",
+      "section": "chaupai",
+      "stanza": 92,
+      "numInSection": 6,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९२·६",
+      "labelEn": "Chaupai · 92·6",
+      "lines": [
+        "काटतहीं पुनि भए नबीने।",
+        "राम बहोरि भुजा सिर छीने॥",
+        "प्रभु बहु बार बाहु सिर हए।",
+        "कटत झटिति पुनि नूतन भए॥"
+      ],
+      "linesEn": [
+        "Kaatataheen puni bhae nabeene",
+        "Raam bahori bhujaa sir chheene",
+        "Prabhu bahu baar baahu sir hae",
+        "Katat jhatiti puni nootan bhae"
+      ],
+      "meaningHi": "(सिर और हाथ) काटते ही फिर नए हो गए। श्री रामजी ने फिर भुजाओं और सिरों को काट गिराया। इस तरह प्रभु ने बहुत बार भुजाएँ और सिर काटे, परन्तु काटते ही वे तुरंत फिर नए हो गए।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0580",
+      "section": "chaupai",
+      "stanza": 92,
+      "numInSection": 7,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९२·७",
+      "labelEn": "Chaupai · 92·7",
+      "lines": [
+        "पुनि पुनि प्रभु काटत भुज सीसा।",
+        "अति कौतुकी कोसलाधीसा॥",
+        "रहे छाइ नभ सिर अरु बाहू।",
+        "मानहुँ अमित केतु अरु राहू॥"
+      ],
+      "linesEn": [
+        "Puni puni prabhu kaatat bhuj seesaa",
+        "Ati kautukee kosalaadheesaa",
+        "Rahe chhaai nabh sir aru baahoo",
+        "Maanahun amit ketu aru raahoo"
+      ],
+      "meaningHi": "प्रभु बार-बार उसकी भुजा और सिरों को काट रहे हैं, क्योंकि कोसलपति श्री रामजी बड़े कौतुकी हैं। आकाश में सिर और बाहु ऐसे छा गए हैं, मानो असंख्य केतु और राहु हों।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0581",
+      "section": "chhand",
+      "stanza": 92,
+      "numInSection": 0,
+      "subSuffix": "",
+      "labelHi": "छन्द",
+      "labelEn": "Chhand",
+      "lines": [
+        "जनु राहु केतु अनेक नभ पथ स्रवत सोनित धावहीं।",
+        "रघुबीर तीर प्रचंड लागहिं भूमि गिरत न पावहीं॥",
+        "एक एक सर सिर निकर छेदे नभ उड़त इमि सोहहीं।",
+        "जनु कोपि दिनकर कर निकर जहँ तहँ बिधुंतुद पोहहीं॥"
+      ],
+      "linesEn": [
+        "Janu raahu ketu anek nabh path sravat sonit dhaavaheen",
+        "Raghubeer teer prachand laagahin bhoomi girat na paavaheen",
+        "Ek ek sar sir nikar chhede nabh urat imi sohaheen",
+        "Janu kopi dinakar kar nikar jahan tahan bidhuntud pohaheen"
+      ],
+      "meaningHi": "मानो अनेकों राहु और केतु रुधिर बहाते हुए आकाश मार्ग से दौड़ रहे हों। श्री रघुवीर के प्रचण्ड बाणों के (बार-बार) लगने से वे पृथ्वी पर गिरने नहीं पाते। एक-एक बाण से समूह के समूह सिर छिदे हुए आकाश में उड़ते ऐसे शोभा दे रहे हैं मानो सूर्य की किरणें क्रोध करके जहाँ-तहाँ राहुओं को पिरो रही हों।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0582",
+      "section": "doha",
+      "stanza": 92,
+      "numInSection": 92,
+      "subSuffix": "",
+      "labelHi": "दोहा · ९२",
+      "labelEn": "Doha · 92",
+      "lines": [
+        "जिमि जिमि प्रभु हर तासु सिर तिमि होहिं अपार।",
+        "सेवत बिषय बिबर्ध जिमि नित नित नूतन मार॥"
+      ],
+      "linesEn": [
+        "Jimi jimi prabhu har taasu sir timi hohin apaar",
+        "Sevat bishaya bibardh jimi nit nit nootan maar"
+      ],
+      "meaningHi": "जैसे-जैसे प्रभु उसके सिरों को काटते हैं, वैसे ही वैसे वे अपार होते जाते हैं। जैसे विषयों का सेवन करने से काम (उन्हें भोगने की इच्छा) दिन-प्रतिदिन नया-नया बढ़ता जाता है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0583",
+      "section": "chaupai",
+      "stanza": 93,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९३·१",
+      "labelEn": "Chaupai · 93·1",
+      "lines": [
+        "दसमुख देखि सिरन्ह कै बाढ़ी।",
+        "बिसरा मरन भई रिस गाढ़ी॥",
+        "गर्जेउ मूढ़ महा अभिमानी।",
+        "धायउ दसहु सरासन तानी॥"
+      ],
+      "linesEn": [
+        "Dasamukh dekhi siranh kai baarhee",
+        "Bisaraa maran bhaee ris gaarhee",
+        "Garjeu moorh mahaa abhimaanee",
+        "Dhaayau dasahu saraasan taanee"
+      ],
+      "meaningHi": "सिरों की बाढ़ देखकर रावण को अपना मरण भूल गया और बड़ा गहरा क्रोध हुआ। वह महान् अभिमानी मूर्ख गरजा और दसों धनुषों को तानकर दौड़ा।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0584",
+      "section": "chaupai",
+      "stanza": 93,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९३·२",
+      "labelEn": "Chaupai · 93·2",
+      "lines": [
+        "समर भूमि दसकंधर कोप्यो।",
+        "बरषि बान रघुपति रथ तोप्यो॥",
+        "दंड एक रथ देखि न परेउ।",
+        "जनु निहार महुँ दिनकर दुरेऊ॥"
+      ],
+      "linesEn": [
+        "Samar bhoomi dasakandhar kopyo",
+        "Barashi baan raghupati rath topyo",
+        "Dand ek rath dekhi na pareu",
+        "Janu nihaar mahun dinakar dureoo"
+      ],
+      "meaningHi": "रणभूमि में रावण ने क्रोध किया और बाण बरसाकर श्री रघुनाथजी के रथ को ढँक दिया। एक दण्ड (घड़ी) तक रथ दिखलाई न पड़ा, मानो कुहरे में सूर्य छिप गया हो।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0585",
+      "section": "chaupai",
+      "stanza": 93,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९३·३",
+      "labelEn": "Chaupai · 93·3",
+      "lines": [
+        "हाहाकार सुरन्ह जब कीन्हा।",
+        "तब प्रभु कोपि कारमुक लीन्हा॥",
+        "सर निवारि रिपु के सिर काटे।",
+        "ते दिसि बिदिसि गगन महि पाटे॥"
+      ],
+      "linesEn": [
+        "Haahaakaar suranh jab keenhaa",
+        "Tab prabhu kopi kaaramuk leenhaa",
+        "Sar nivaari ripu ke sir kaate",
+        "Te disi bidisi gagan mahi paate"
+      ],
+      "meaningHi": "जब देवताओं ने हाहाकार किया, तब प्रभु ने क्रोध करके धनुष उठाया और शत्रु के बाणों को हटाकर उन्होंने शत्रु के सिर काटे और उनसे दिशा, विदिशा, आकाश और पृथ्वी सबको पाट दिया।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0586",
+      "section": "chaupai",
+      "stanza": 93,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९३·४",
+      "labelEn": "Chaupai · 93·4",
+      "lines": [
+        "काटे सिर नभ मारग धावहिं।",
+        "जय जय धुनि करि भय उपजावहिं॥",
+        "कहँ लछिमन सुग्रीव कपीसा।",
+        "कहँ रघुबीर कोसलाधीसा॥"
+      ],
+      "linesEn": [
+        "Kaate sir nabh maarag dhaavahin",
+        "Jaya jaya dhuni kari bhaya upajaavahin",
+        "Kahan lachhiman sugreev kapeesaa",
+        "Kahan raghubeer kosalaadheesaa"
+      ],
+      "meaningHi": "काटे हुए सिर आकाश मार्ग से दौड़ते हैं और जय-जय की ध्वनि करके भय उत्पन्न करते हैं। ‘लक्ष्मण और वानरराज सुग्रीव कहाँ हैं? कोसलपति रघुवीर कहाँ हैं?’",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0587",
+      "section": "chhand",
+      "stanza": 93,
+      "numInSection": 0,
+      "subSuffix": "",
+      "labelHi": "छन्द",
+      "labelEn": "Chhand",
+      "lines": [
+        "कहँ रामु कहि सिर निकर धाए देखि मर्कट भजि चले।",
+        "संधानि धनु रघुबंसमनि हँसि सरन्हि सिर बेधे भले॥",
+        "सिर मालिका कर कालिका गहि बृंद बृंदन्हि बहु मिलीं।",
+        "करि रुधिर सरि मज्जनु मनहुँ संग्राम बट पूजन चलीं॥"
+      ],
+      "linesEn": [
+        "Kahan raamu kahi sir nikar dhaae dekhi markat bhaji chale",
+        "Sandhaani dhanu raghubansamani hansi saranhi sir bedhe bhale",
+        "Sir maalikaa kar kaalikaa gahi brind brindanhi bahu mileen",
+        "Kari rudhir sari majjanu manahun sangraam bat poojan chaleen"
+      ],
+      "meaningHi": "‘राम कहाँ हैं?’ यह कहकर सिरों के समूह दौड़े, उन्हें देखकर वानर भाग चले। तब धनुष सन्धान करके रघुकुलमणि श्री रामजी ने हँसकर बाणों से उन सिरों को भलीभाँति बेध डाला। हाथों में मुण्डों की मालाएँ लेकर बहुत सी कालिकाएँ झुंड की झुंड मिलकर इकट्ठी हुईं और वे रुधिर की नदी में स्नान करके चलीं। मानो संग्राम रूपी वटवृक्ष की पूजा करने जा रही हों।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0588",
+      "section": "doha",
+      "stanza": 93,
+      "numInSection": 93,
+      "subSuffix": "",
+      "labelHi": "दोहा · ९३",
+      "labelEn": "Doha · 93",
+      "lines": [
+        "पुनि दसकंठ क्रुद्ध होइ छाँड़ी सक्ति प्रचंड।",
+        "चली बिभीषन सन्मुख मनहुँ काल कर दंड॥"
+      ],
+      "linesEn": [
+        "Puni dasakanth kruddh hoi chhaanree sakti prachand",
+        "Chalee bibheeshan sanmukh manahun kaal kar dand"
+      ],
+      "meaningHi": "फिर रावण ने क्रोधित होकर प्रचण्ड शक्ति छोड़ी। वह विभीषण के सामने ऐसी चली जैसे काल (यमराज) का दण्ड हो।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0589",
+      "section": "chaupai",
+      "stanza": 94,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९४·१",
+      "labelEn": "Chaupai · 94·1",
+      "lines": [
+        "आवत देखि सक्ति अति घोरा।",
+        "प्रनतारति भंजन पन मोरा॥",
+        "तुरत बिभीषन पाछें मेला।",
+        "सन्मुख राम सहेउ सोइ सेला॥"
+      ],
+      "linesEn": [
+        "Aavat dekhi sakti ati ghoraa",
+        "Pranataarati bhanjan pan moraa",
+        "Turat bibheeshan paachhen melaa",
+        "Sanmukh raam saheu soi selaa"
+      ],
+      "meaningHi": "अत्यंत भयानक शक्ति को आती देख और यह विचार कर कि मेरा प्रण शरणागत के दुःख का नाश करना है, श्री रामजी ने तुरंत ही विभीषण को पीछे कर लिया और सामने होकर वह शक्ति स्वयं सह ली।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0590",
+      "section": "chaupai",
+      "stanza": 94,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९४·२",
+      "labelEn": "Chaupai · 94·2",
+      "lines": [
+        "लागि सक्ति मुरुछा कछु भई।",
+        "प्रभु कृत खेल सुरन्ह बिकलई॥",
+        "देखि बिभीषन प्रभु श्रम पायो।",
+        "गहि कर गदा क्रुद्ध होइ धायो॥"
+      ],
+      "linesEn": [
+        "Laagi sakti muruchhaa kachhu bhaee",
+        "Prabhu krit khel suranh bikalaee",
+        "Dekhi bibheeshan prabhu shram paayo",
+        "Gahi kar gadaa kruddh hoi dhaayo"
+      ],
+      "meaningHi": "शक्ति लगने से उन्हें कुछ मूर्छा हो गई। प्रभु ने तो यह लीला की, पर देवताओं को व्याकुलता हुई। प्रभु को श्रम (शारीरिक कष्ट) प्राप्त हुआ देखकर विभीषण क्रोधित हो हाथ में गदा लेकर दौड़े।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0591",
+      "section": "chaupai",
+      "stanza": 94,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९४·३",
+      "labelEn": "Chaupai · 94·3",
+      "lines": [
+        "रे कुभाग्य सठ मंद कुबुद्धे।",
+        "तैं सुर नर मुनि नाग बिरुद्धे॥",
+        "सादर सिव कहुँ सीस चढ़ाए।",
+        "एक एक के कोटिन्ह पाए॥"
+      ],
+      "linesEn": [
+        "Re kubhaagya sath mand kubuddhe",
+        "Tain sur nar muni naag biruddhe",
+        "Saadar siv kahun sees charhaae",
+        "Ek ek ke kotinh paae"
+      ],
+      "meaningHi": "(और बोले-) अरे अभागे! मूर्ख, नीच दुर्बुद्धि! तूने देवता, मनुष्य, मुनि, नाग सभी से विरोध किया। तूने आदर सहित शिवजी को सिर चढ़ाए। इसी से एक-एक के बदले में करोड़ों पाए।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0592",
+      "section": "chaupai",
+      "stanza": 94,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९४·४",
+      "labelEn": "Chaupai · 94·4",
+      "lines": [
+        "तेहि कारन खल अब लगि बाँच्यो।",
+        "अब तव कालु सीस पर नाच्यो॥",
+        "राम बिमुख सठ चहसि संपदा।",
+        "अस कहि हनेसि माझ उर गदा॥"
+      ],
+      "linesEn": [
+        "Tehi kaaran khal ab lagi baanchyo",
+        "Ab tav kaalu sees par naachyo",
+        "Raam bimukh sath chahasi sanpadaa",
+        "As kahi hanesi maajh ur gadaa"
+      ],
+      "meaningHi": "उसी कारण से अरे दुष्ट! तू अब तक बचा है, (किन्तु) अब काल तेरे सिर पर नाच रहा है। अरे मूर्ख! तू राम विमुख होकर सम्पत्ति (सुख) चाहता है? ऐसा कहकर विभीषण ने रावण की छाती के बीचों-बीच गदा मारी।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0593",
+      "section": "chhand",
+      "stanza": 94,
+      "numInSection": 0,
+      "subSuffix": "",
+      "labelHi": "छन्द",
+      "labelEn": "Chhand",
+      "lines": [
+        "उर माझ गदा प्रहार घोर कठोर लागत महि पर्यो।",
+        "दस बदन सोनित स्रवत पुनि संभारि धायो रिस भर्यो॥",
+        "द्वौ भिरे अतिबल मल्लजुद्ध बिरुद्ध एकु एकहि हनै।",
+        "रघुबीर बल दर्पित बिभीषनु घालि नहिं ता कहुँ गनै॥"
+      ],
+      "linesEn": [
+        "Ur maajh gadaa prahaar ghor kathor laagat mahi paryo",
+        "Das badan sonit sravat puni sanbhaari dhaayo ris bharyo",
+        "Dvau bhire atibal mallajuddh biruddh eku ekahi hanai",
+        "Raghubeer bal darpit bibheeshanu ghaali nahin taa kahun ganai"
+      ],
+      "meaningHi": "बीच छाती में कठोर गदा की घोर और कठिन चोट लगते ही वह पृथ्वी पर गिर पड़ा। उसके दसों मुखों से रुधिर बहने लगा, वह अपने को फिर संभालकर क्रोध में भरा हुआ दौड़ा। दोनों अत्यंत बलवान् योद्धा भिड़ गए और मल्लयुद्ध में एक-दूसरे के विरुद्ध होकर मारने लगे। श्री रघुवीर के बल से गर्वित विभीषण उसको (रावण जैसे जगद्विजयी योद्धा को) पासंग के बराबर भी नहीं समझते।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0594",
+      "section": "doha",
+      "stanza": 94,
+      "numInSection": 94,
+      "subSuffix": "",
+      "labelHi": "दोहा · ९४",
+      "labelEn": "Doha · 94",
+      "lines": [
+        "उमा बिभीषनु रावनहि सन्मुख चितव कि काउ।",
+        "सो अब भिरत काल ज्यों श्री रघुबीर प्रभाउ॥"
+      ],
+      "linesEn": [
+        "Umaa bibheeshanu raavanahi sanmukh chitav ki kaau",
+        "So ab bhirat kaal jyon shree raghubeer prabhaau"
+      ],
+      "meaningHi": "(शिवजी कहते हैं-) हे उमा! विभीषण क्या कभी रावण के सामने आँख उठाकर भी देख सकता था? परन्तु अब वही काल के समान उससे भिड़ रहा है। यह श्री रघुवीर का ही प्रभाव है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0595",
+      "section": "chaupai",
+      "stanza": 95,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९५·१",
+      "labelEn": "Chaupai · 95·1",
+      "lines": [
+        "देखा श्रमित बिभीषनु भारी।",
+        "धायउ हनूमान गिरि धारी॥",
+        "रथ तुरंग सारथी निपाता।",
+        "हृदय माझ तेहि मारेसि लाता॥"
+      ],
+      "linesEn": [
+        "Dekhaa shramit bibheeshanu bhaaree",
+        "Dhaayau hanoomaan giri dhaaree",
+        "Rath turang saarathee nipaataa",
+        "Hridaya maajh tehi maaresi laataa"
+      ],
+      "meaningHi": "विभीषण को बहुत ही थका हुआ देखकर हनुमान्जी पर्वत धारण किए हुए दौड़े। उन्होंने उस पर्वत से रावण के रथ, घोड़े और सारथी का संहार कर डाला और उसके सीने पर लात मारी।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0596",
+      "section": "chaupai",
+      "stanza": 95,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९५·२",
+      "labelEn": "Chaupai · 95·2",
+      "lines": [
+        "ठाढ़ रहा अति कंपित गाता।",
+        "गयउ बिभीषनु जहँ जनत्राता॥",
+        "पुनि रावन कपि हतेउ पचारी।",
+        "चलेउ गगन कपि पूँछ पसारी॥"
+      ],
+      "linesEn": [
+        "Thaarh rahaa ati kanpit gaataa",
+        "Gayau bibheeshanu jahan janatraataa",
+        "Puni raavan kapi hateu pachaaree",
+        "Chaleu gagan kapi poonchh pasaaree"
+      ],
+      "meaningHi": "रावण खड़ा रहा, पर उसका शरीर अत्यंत काँपने लगा। विभीषण वहाँ गए, जहाँ सेवकों के रक्षक श्री रामजी थे। फिर रावण ने ललकारकर हनुमान्जी को मारा। वे पूँछ फैलाकर आकाश में चले गए।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0597",
+      "section": "chaupai",
+      "stanza": 95,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९५·३",
+      "labelEn": "Chaupai · 95·3",
+      "lines": [
+        "गहिसि पूँछ कपि सहित उड़ाना।",
+        "पुनि फिरि भिरेउ प्रबल हनुमाना॥",
+        "लरत अकास जुगल सम जोधा।",
+        "एकहि एकु हनत करि क्रोधा॥"
+      ],
+      "linesEn": [
+        "Gahisi poonchh kapi sahit uraanaa",
+        "Puni phiri bhireu prabal hanumaanaa",
+        "Larat akaas jugal sam jodhaa",
+        "Ekahi eku hanat kari krodhaa"
+      ],
+      "meaningHi": "रावण ने पूँछ पकड़ ली, हनुमान्जी उसको साथ लिए ऊपर उड़े। फिर लौटकर महाबलवान् हनुमान्जी उससे भिड़ गए। दोनों समान योद्धा आकाश में लड़ते हुए एक-दूसरे को क्रोध करके मारने लगे।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0598",
+      "section": "chaupai",
+      "stanza": 95,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९५·४",
+      "labelEn": "Chaupai · 95·4",
+      "lines": [
+        "सोहहिं नभ छल बल बहु करहीं।",
+        "कज्जलगिरि सुमेरु जनु लरहीं॥",
+        "बुधि बल निसिचर परइ न पारयो।",
+        "तब मारुतसुत प्रभु संभार्यो॥"
+      ],
+      "linesEn": [
+        "Sohahin nabh chhal bal bahu karaheen",
+        "Kajjalagiri sumeru janu laraheen",
+        "Budhi bal nisichar parai na paarayo",
+        "Tab maarutasut prabhu sanbhaaryo"
+      ],
+      "meaningHi": "दोनों बहुत से छल-बल करते हुए आकाश में ऐसे शोभित हो रहे हैं मानो कज्जलगिरि और सुमेरु पर्वत लड़ रहे हों। जब बुद्धि और बल से राक्षस गिराए न गिरा तब मारुति श्री हनुमान्जी ने प्रभु को स्मरण किया।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0599",
+      "section": "chhand",
+      "stanza": 95,
+      "numInSection": 0,
+      "subSuffix": "",
+      "labelHi": "छन्द",
+      "labelEn": "Chhand",
+      "lines": [
+        "संभारि श्रीरघुबीर धीर पचारि कपि रावनु हन्यो।",
+        "महि परत पुनि उठि लरत देवन्ह जुगल कहुँ जय जय भन्यो॥",
+        "हनुमंत संकट देखि मर्कट भालु क्रोधातुर चले।",
+        "रन मत्त रावन सकल सुभट प्रचण्ड भुज बल दलमले॥"
+      ],
+      "linesEn": [
+        "Sanbhaari shreeraghubeer dheer pachaari kapi raavanu hanyo",
+        "Mahi parat puni uthi larat devanh jugal kahun jaya jaya bhanyo",
+        "Hanumant sankat dekhi markat bhaalu krodhaatur chale",
+        "Ran matt raavan sakal subhat prachand bhuj bal dalamale"
+      ],
+      "meaningHi": "श्री रघुवीर का स्मरण करके धीर हनुमान्जी ने ललकारकर रावण को मारा। वे दोनों पृथ्वी पर गिरते और फिर उठकर लड़ते हैं, देवताओं ने दोनों की ‘जय-जय’ पुकारी। हनुमान्जी पर संकट देखकर वानर-भालू क्रोधातुर होकर दौड़े, किन्तु रण-मद-माते रावण ने सब योद्धाओं को अपनी प्रचण्ड भुजाओं के बल से कुचल और मसल डाला।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0600",
+      "section": "doha",
+      "stanza": 95,
+      "numInSection": 95,
+      "subSuffix": "",
+      "labelHi": "दोहा · ९५",
+      "labelEn": "Doha · 95",
+      "lines": [
+        "तब रघुबीर पचारे धाए कीस प्रचंड।",
+        "कपि बल प्रबल देखि तेहिं कीन्ह प्रगट पाषंड॥"
+      ],
+      "linesEn": [
+        "Tab raghubeer pachaare dhaae kees prachand",
+        "Kapi bal prabal dekhi tehin keenh pragat paashand"
+      ],
+      "meaningHi": "तब श्री रघुवीर के ललकारने पर प्रचण्ड वीर वानर दौड़े। वानरों के प्रबल दल को देखकर रावण ने माया प्रकट की।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0601",
+      "section": "chaupai",
+      "stanza": 96,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९६·१",
+      "labelEn": "Chaupai · 96·1",
+      "lines": [
+        "अंतरधान भयउ छन एका।",
+        "पुनि प्रगटे खल रूप अनेका॥",
+        "रघुपति कटक भालु कपि जेते।",
+        "जहँ तहँ प्रगट दसानन तेते॥"
+      ],
+      "linesEn": [
+        "Antaradhaan bhayau chhan ekaa",
+        "Puni pragate khal roop anekaa",
+        "Raghupati katak bhaalu kapi jete",
+        "Jahan tahan pragat dasaanan tete"
+      ],
+      "meaningHi": "क्षणभर के लिए वह अदृश्य हो गया। फिर उस दुष्ट ने अनेकों रूप प्रकट किए। श्री रघुनाथजी की सेना में जितने रीछ-वानर थे, उतने ही रावण जहाँ-तहाँ (चारों ओर) प्रकट हो गए।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0602",
+      "section": "chaupai",
+      "stanza": 96,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९६·२",
+      "labelEn": "Chaupai · 96·2",
+      "lines": [
+        "देखे कपिन्ह अमित दससीसा।",
+        "जहँ तहँ भजे भालु अरु कीसा॥",
+        "भागे बानर धरहिं न धीरा।",
+        "त्राहि त्राहि लछिमन रघुबीरा॥"
+      ],
+      "linesEn": [
+        "Dekhe kapinh amit dasaseesaa",
+        "Jahan tahan bhaje bhaalu aru keesaa",
+        "Bhaage baanar dharahin na dheeraa",
+        "Traahi traahi lachhiman raghubeeraa"
+      ],
+      "meaningHi": "वानरों ने अपरिमित रावण देखे। भालू और वानर सब जहाँ-तहाँ (इधर-उधर) भाग चले। वानर धीरज नहीं धरते। हे लक्ष्मणजी! हे रघुवीर! बचाइए, बचाइए, यों पुकारते हुए वे भागे जा रहे हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0603",
+      "section": "chaupai",
+      "stanza": 96,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९६·३",
+      "labelEn": "Chaupai · 96·3",
+      "lines": [
+        "दहँ दिसि धावहिं कोटिन्ह रावन।",
+        "गर्जहिं घोर कठोर भयावन॥",
+        "डरे सकल सुर चले पराई।",
+        "जय कै आस तजहु अब भाई॥"
+      ],
+      "linesEn": [
+        "Dahan disi dhaavahin kotinh raavan",
+        "Garjahin ghor kathor bhayaavan",
+        "Dare sakal sur chale paraaee",
+        "Jaya kai aas tajahu ab bhaaee"
+      ],
+      "meaningHi": "दसों दिशाओं में करोड़ों रावण दौड़ते हैं और घोर, कठोर भयानक गर्जन कर रहे हैं। सब देवता डर गए और ऐसा कहते हुए भाग चले कि हे भाई! अब जय की आशा छोड़ दो!",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0604",
+      "section": "chaupai",
+      "stanza": 96,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९६·४",
+      "labelEn": "Chaupai · 96·4",
+      "lines": [
+        "सब सुर जिते एक दसकंधर।",
+        "अब बहु भए तकहु गिरि कंदर॥",
+        "रहे बिरंचि संभु मुनि ग्यानी।",
+        "जिन्ह जिन्ह प्रभु महिमा कछु जानी॥"
+      ],
+      "linesEn": [
+        "Sab sur jite ek dasakandhar",
+        "Ab bahu bhae takahu giri kandar",
+        "Rahe biranchi sanbhu muni gyaanee",
+        "Jinh jinh prabhu mahimaa kachhu jaanee"
+      ],
+      "meaningHi": "एक ही रावण ने सब देवताओं को जीत लिया था, अब तो बहुत से रावण हो गए हैं। इससे अब पहाड़ की गुफाओं का आश्रय लो (अर्थात् उनमें छिप रहो)। वहाँ ब्रह्मा, शम्भु और ज्ञानी मुनि ही डटे रहे, जिन्होंने प्रभु की कुछ महिमा जानी थी।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0605",
+      "section": "chhand",
+      "stanza": 96,
+      "numInSection": 0,
+      "subSuffix": "",
+      "labelHi": "छन्द",
+      "labelEn": "Chhand",
+      "lines": [
+        "जाना प्रताप ते रहे निर्भय कपिन्ह रिपु माने फुरे।",
+        "चले बिचलि मर्कट भालु सकल कृपाल पाहि भयातुरे॥",
+        "हनुमंत अंगद नील नल अतिबल लरत रन बाँकुरे।",
+        "मर्दहिं दसानन कोटि कोटिन्ह कपट भू भट अंकुरे॥"
+      ],
+      "linesEn": [
+        "Jaanaa prataap te rahe nirbhaya kapinh ripu maane phure",
+        "Chale bichali markat bhaalu sakal kripaal paahi bhayaature",
+        "Hanumant angad neel nal atibal larat ran baankure",
+        "Mardahin dasaanan koti kotinh kapat bhoo bhat ankure"
+      ],
+      "meaningHi": "जो प्रभु का प्रताप जानते थे, वे निर्भय डटे रहे। वानरों ने शत्रुओं (बहुत से रावणों) को सच्चा ही मान लिया। (इससे) सब वानर-भालू विचलित होकर ‘हे कृपालु! रक्षा कीजिए’ (यों पुकारते हुए) भय से व्याकुल होकर भाग चले। अत्यंत बलवान् रणबाँकुरे हनुमान्जी, अंगद, नील और नल लड़ते हैं और कपट रूपी भूमि से अंकुर की भाँति उपजे हुए कोटि-कोटि योद्धा रावणों को मसलते हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0606",
+      "section": "doha",
+      "stanza": 96,
+      "numInSection": 96,
+      "subSuffix": "",
+      "labelHi": "दोहा · ९६",
+      "labelEn": "Doha · 96",
+      "lines": [
+        "सुर बानर देखे बिकल हँस्यो कोसलाधीस।",
+        "सजि सारंग एक सर हते सकल दससीस॥"
+      ],
+      "linesEn": [
+        "Sur baanar dekhe bikal hansyo kosalaadhees",
+        "Saji saarang ek sar hate sakal dasasees"
+      ],
+      "meaningHi": "देवताओं और वानरों को विकल देखकर कोसलपति श्री रामजी हँसे और शार्गं धनुष पर एक बाण चढ़ाकर (माया के बने हुए) सब रावणों को मार डाला।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0607",
+      "section": "chaupai",
+      "stanza": 97,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९७·१",
+      "labelEn": "Chaupai · 97·1",
+      "lines": [
+        "प्रभु छन महुँ माया सब काटी।",
+        "जिमि रबि उएँ जाहिं तम फाटी॥",
+        "रावनु एकु देखि सुर हरषे।",
+        "फिरे सुमन बहु प्रभु पर बरषे॥"
+      ],
+      "linesEn": [
+        "Prabhu chhan mahun maayaa sab kaatee",
+        "Jimi rabi uen jaahin tam phaatee",
+        "Raavanu eku dekhi sur harashe",
+        "Phire suman bahu prabhu par barashe"
+      ],
+      "meaningHi": "प्रभु ने क्षणभर में सब माया काट डाली। जैसे सूर्य के उदय होते ही अंधकार की राशि फट जाती है (नष्ट हो जाती है)। अब एक ही रावण को देखकर देवता हर्षित हुए और उन्होंने लौटकर प्रभु पर बहुत से पुष्प बरसाए।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0608",
+      "section": "chaupai",
+      "stanza": 97,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९७·२",
+      "labelEn": "Chaupai · 97·2",
+      "lines": [
+        "भुज उठाइ रघुपति कपि फेरे।",
+        "फिरे एक एकन्ह तब टेरे॥",
+        "प्रभु बलु पाइ भालु कपि धाए।",
+        "तरल तमकि संजुग महि आए॥"
+      ],
+      "linesEn": [
+        "Bhuj uthaai raghupati kapi phere",
+        "Phire ek ekanh tab tere",
+        "Prabhu balu paai bhaalu kapi dhaae",
+        "Taral tamaki sanjug mahi aae"
+      ],
+      "meaningHi": "श्री रघुनाथजी ने भुजा उठाकर सब वानरों को लौटाया। तब वे एक-दूसरे को पुकार-पुकार कर लौट आए। प्रभु का बल पाकर रीछ-वानर दौड़ पड़े। जल्दी से कूदकर वे रणभूमि में आ गए।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0609",
+      "section": "chaupai",
+      "stanza": 97,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९७·३",
+      "labelEn": "Chaupai · 97·3",
+      "lines": [
+        "अस्तुति करत देवतन्हि देखें।",
+        "भयउँ एक मैं इन्ह के लेखें॥",
+        "सठहु सदा तुम्ह मोर मरायल।",
+        "अस कहि कोपि गगन पर धायल॥"
+      ],
+      "linesEn": [
+        "Astuti karat devatanhi dekhen",
+        "Bhayaun ek main inh ke lekhen",
+        "Sathahu sadaa tumh mor maraayal",
+        "As kahi kopi gagan par dhaayal"
+      ],
+      "meaningHi": "देवताओं को श्री रामजी की स्तुति करते देख कर रावण ने सोचा, मैं इनकी समझ में एक हो गया, (परन्तु इन्हें यह पता नहीं कि इनके लिए मैं एक ही बहुत हूँ) और कहा- अरे मूर्खों! तुम तो सदा के ही मेरे मरैल (मेरी मार खाने वाले) हो। ऐसा कहकर वह क्रोध करके आकाश पर (देवताओं की ओर) दौड़ा।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0610",
+      "section": "chaupai",
+      "stanza": 97,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९७·४",
+      "labelEn": "Chaupai · 97·4",
+      "lines": [
+        "हाहाकार करत सुर भागे।",
+        "खलहु जाहु कहँ मोरें आगे॥",
+        "देखि बिकल सुर अंगद धायो।",
+        "कूदि चरन गहि भूमि गिरायो॥"
+      ],
+      "linesEn": [
+        "Haahaakaar karat sur bhaage",
+        "Khalahu jaahu kahan moren aage",
+        "Dekhi bikal sur angad dhaayo",
+        "Koodi charan gahi bhoomi giraayo"
+      ],
+      "meaningHi": "देवता हाहाकार करते हुए भागे। (रावण ने कहा-) दुष्टों! मेरे आगे से कहाँ जा सकोगे? देवताओं को व्याकुल देखकर अंगद दौड़े और उछलकर रावण का पैर पकड़कर (उन्होंने) उसको पृथ्वी पर गिरा दिया।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0611",
+      "section": "chhand",
+      "stanza": 97,
+      "numInSection": 0,
+      "subSuffix": "",
+      "labelHi": "छन्द",
+      "labelEn": "Chhand",
+      "lines": [
+        "गहि भूमि पार्यो लात मार्यो बालिसुत प्रभु पहिं गयो।",
+        "संभारि उठि दसकंठ घोर कठोर रव गर्जत भयो॥",
+        "करि दाप चाप चढ़ाइ दस संधानि सर बहु बरषई।",
+        "किए सकल भट घायल भयाकुल देखि निज बल हरषई॥"
+      ],
+      "linesEn": [
+        "Gahi bhoomi paaryo laat maaryo baalisut prabhu pahin gayo",
+        "Sanbhaari uthi dasakanth ghor kathor rav garjat bhayo",
+        "Kari daap chaap charhaai das sandhaani sar bahu barashaee",
+        "Kie sakal bhat ghaayal bhayaakul dekhi nij bal harashaee"
+      ],
+      "meaningHi": "उसे पकड़कर पृथ्वी पर गिराकर लात मारकर बालिपुत्र अंगद प्रभु के पास चले गए। रावण संभलकर उठा और बड़े भंयकर कठोर शब्द से गरजने लगा। वह दर्प करके दसों धनुष चढ़ाकर उन पर बहुत से बाण संधान करके बरसाने लगा। उसने सब योद्धाओं को घायल और भय से व्याकुल कर दिया और अपना बल देखकर वह हर्षित होने लगा।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0612",
+      "section": "doha",
+      "stanza": 97,
+      "numInSection": 97,
+      "subSuffix": "",
+      "labelHi": "दोहा · ९७",
+      "labelEn": "Doha · 97",
+      "lines": [
+        "तब रघुपति रावन के सीस भुजा सर चाप।",
+        "काटे बहुत बढ़े पुनि जिमि तीरथ कर पाप॥"
+      ],
+      "linesEn": [
+        "Tab raghupati raavan ke sees bhujaa sar chaap",
+        "Kaate bahut barhe puni jimi teerath kar paap"
+      ],
+      "meaningHi": "तब श्री रघुनाथजी ने रावण के सिर, भुजाएँ, बाण और धनुष काट डाले। पर वे फिर बहुत बढ़ गए, जैसे तीर्थ में किए हुए पाप बढ़ जाते हैं (कई गुना अधिक भयानक फल उत्पन्न करते हैं)!",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0613",
+      "section": "chaupai",
+      "stanza": 98,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९८·१",
+      "labelEn": "Chaupai · 98·1",
+      "lines": [
+        "सिर भुज बाढ़ि देखि रिपु केरी।",
+        "भालु कपिन्ह रिस भई घनेरी॥",
+        "मरत न मूढ़ कटेहुँ भुज सीसा।",
+        "धाए कोपि भालु भट कीसा॥"
+      ],
+      "linesEn": [
+        "Sir bhuj baarhi dekhi ripu keree",
+        "Bhaalu kapinh ris bhaee ghaneree",
+        "Marat na moorh katehun bhuj seesaa",
+        "Dhaae kopi bhaalu bhat keesaa"
+      ],
+      "meaningHi": "शत्रु के सिर और भुजाओं की बढ़ती देखकर रीछ-वानरों को बहुत ही क्रोध हुआ। यह मूर्ख भुजाओं के और सिरों के कटने पर भी नहीं मरता, (ऐसा कहते हुए) भालू और वानर योद्धा क्रोध करके दौड़े।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0614",
+      "section": "chaupai",
+      "stanza": 98,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९८·२",
+      "labelEn": "Chaupai · 98·2",
+      "lines": [
+        "बालितनय मारुति नल नीला।",
+        "बानरराज दुबिद बलसीला॥",
+        "बिटप महीधर करहिं प्रहारा।",
+        "सोइ गिरि तरु गहि कपिन्ह सो मारा॥"
+      ],
+      "linesEn": [
+        "Baalitanaya maaruti nal neelaa",
+        "Baanararaaj dubid balaseelaa",
+        "Bitap maheedhar karahin prahaaraa",
+        "Soi giri taru gahi kapinh so maaraa"
+      ],
+      "meaningHi": "बालिपुत्र अंगद, मारुति हनुमान्जी, नल, नील, वानरराज सुग्रीव और द्विविद आदि बलवान् उस पर वृक्ष और पर्वतों का प्रहार करते हैं। वह उन्हीं पर्वतों और वृक्षों को पकड़कर वानरों को मारता है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0615",
+      "section": "chaupai",
+      "stanza": 98,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९८·३",
+      "labelEn": "Chaupai · 98·3",
+      "lines": [
+        "एक नखन्हि रिपु बपुष बिदारी।",
+        "भागि चलहिं एक लातन्ह मारी।",
+        "तब नल नील सिरन्हि चढ़ि गयऊ।",
+        "नखन्हि लिलार बिदारत भयऊ॥"
+      ],
+      "linesEn": [
+        "Ek nakhanhi ripu bapush bidaaree",
+        "Bhaagi chalahin ek laatanh maaree",
+        "Tab nal neel siranhi charhi gayaoo",
+        "Nakhanhi lilaar bidaarat bhayaoo"
+      ],
+      "meaningHi": "कोई एक वानर नखों से शत्रु के शरीर को फाड़कर भाग जाते हैं, तो कोई उसे लातों से मारकर। तब नल और नील रावण के सिरों पर चढ़ गए और नखों से उसके ललाट को फाड़ने लगे।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0616",
+      "section": "chaupai",
+      "stanza": 98,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९८·४",
+      "labelEn": "Chaupai · 98·4",
+      "lines": [
+        "रुधिर देखि बिषाद उर भारी।",
+        "तिन्हहि धरन कहुँ भुजा पसारी॥",
+        "गहे न जाहिं करन्हि पर फिरहीं।",
+        "जनु जुग मधुप कमल बन चरहीं॥"
+      ],
+      "linesEn": [
+        "Rudhir dekhi bishaad ur bhaaree",
+        "Tinhahi dharan kahun bhujaa pasaaree",
+        "Gahe na jaahin karanhi par phiraheen",
+        "Janu jug madhup kamal ban charaheen"
+      ],
+      "meaningHi": "खून देखकर उसे हृदय में बड़ा दुःख हुआ। उसने उनको पकड़ने के लिए हाथ फैलाए, पर वे पकड़ में नहीं आते, हाथों के ऊपर-ऊपर ही फिरते हैं मानो दो भौंरे कमलों के वन में विचरण कर रहे हों।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0617",
+      "section": "chaupai",
+      "stanza": 98,
+      "numInSection": 5,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९८·५",
+      "labelEn": "Chaupai · 98·5",
+      "lines": [
+        "कोपि कूदि द्वौ धरेसि बहोरी।",
+        "महि पटकत भजे भुजा मरोरी॥",
+        "पुनि सकोप दस धनु कर लीन्हे।",
+        "सरन्हि मारि घायल कपि कीन्हे॥"
+      ],
+      "linesEn": [
+        "Kopi koodi dvau dharesi bahoree",
+        "Mahi patakat bhaje bhujaa maroree",
+        "Puni sakop das dhanu kar leenhe",
+        "Saranhi maari ghaayal kapi keenhe"
+      ],
+      "meaningHi": "तब उसने क्रोध करके उछलकर दोनों को पकड़ लिया। पृथ्वी पर पटकते समय वे उसकी भुजाओं को मरोड़कर भाग छूटे। फिर उसने क्रोध करके हाथों में दसों धनुष लिए और वानरों को बाणों से मारकर घायल कर दिया।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0618",
+      "section": "chaupai",
+      "stanza": 98,
+      "numInSection": 6,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९८·६",
+      "labelEn": "Chaupai · 98·6",
+      "lines": [
+        "हनुमदादि मुरुछित करि बंदर।",
+        "पाइ प्रदोष हरष दसकंधर॥",
+        "मुरुछित देखि सकल कपि बीरा।",
+        "जामवंत धायउ रनधीरा॥"
+      ],
+      "linesEn": [
+        "Hanumadaadi muruchhit kari bandar",
+        "Paai pradosh harash dasakandhar",
+        "Muruchhit dekhi sakal kapi beeraa",
+        "Jaamavant dhaayau ranadheeraa"
+      ],
+      "meaningHi": "हनुमान्जी आदि सब वानरों को मूर्च्छित करके और संध्या का समय पाकर रावण हर्षित हुआ। समस्त वानर-वीरों को मूर्च्छित देखकर रणधीर जाम्बवत् दौड़े।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0619",
+      "section": "chaupai",
+      "stanza": 98,
+      "numInSection": 7,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९८·७",
+      "labelEn": "Chaupai · 98·7",
+      "lines": [
+        "संग भालु भूधर तरु धारी।",
+        "मारन लगे पचारि पचारी॥",
+        "भयउ क्रुद्ध रावन बलवाना।",
+        "गहि पद महि पटकइ भट नाना॥"
+      ],
+      "linesEn": [
+        "Sang bhaalu bhoodhar taru dhaaree",
+        "Maaran lage pachaari pachaaree",
+        "Bhayau kruddh raavan balavaanaa",
+        "Gahi pad mahi patakai bhat naanaa"
+      ],
+      "meaningHi": "जाम्बवान् के साथ जो भालू थे, वे पर्वत और वृक्ष धारण किए रावण को ललकार-ललकार कर मारने लगे। बलवान् रावण क्रोधित हुआ और पैर पकड़-पकड़कर वह अनेकों योद्धाओं को पृथ्वी पर पटकने लगा।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0620",
+      "section": "chaupai",
+      "stanza": 98,
+      "numInSection": 8,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९८·८",
+      "labelEn": "Chaupai · 98·8",
+      "lines": [
+        "देखि भालुपति निज दल घाता।",
+        "कोपि माझ उर मारेसि लाता॥"
+      ],
+      "linesEn": [
+        "Dekhi bhaalupati nij dal ghaataa",
+        "Kopi maajh ur maaresi laataa"
+      ],
+      "meaningHi": "जाम्बवान् ने अपने दल का विध्वंस देखकर क्रोध करके रावण की छाती में लात मारी।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0621",
+      "section": "chhand",
+      "stanza": 98,
+      "numInSection": 0,
+      "subSuffix": "",
+      "labelHi": "छन्द",
+      "labelEn": "Chhand",
+      "lines": [
+        "उर लात घात प्रचंड लागत बिकल रथ ते महि परा।",
+        "गहि भालु बीसहुँ कर मनहुँ कमलन्हि बसे निसि मधुकरा॥",
+        "मुरुछित बिलोकि बहोरि पद हति भालुपति प्रभु पहिं गयो॥",
+        "निसि जानि स्यंदन घालि तेहि तब सूत जतनु करय भयो॥"
+      ],
+      "linesEn": [
+        "Ur laat ghaat prachand laagat bikal rath te mahi paraa",
+        "Gahi bhaalu beesahun kar manahun kamalanhi base nisi madhukaraa",
+        "Muruchhit biloki bahori pad hati bhaalupati prabhu pahin gayo",
+        "Nisi jaani syandan ghaali tehi tab soot jatanu karaya bhayo"
+      ],
+      "meaningHi": "छाती में लात का प्रचण्ड आघात लगते ही रावण व्याकुल होकर रथ से पृथ्वी पर गिर पड़ा। उसने बीसों हाथों में भालुओं को पकड़ रखा था। (ऐसा जान पड़ता था) मानो रात्रि के समय भौंरे कमलों में बसे हुए हों। उसे मूर्च्छित देखकर, फिर लात मारकर ऋक्षराज जाम्बवान् प्रभु के पास चले। रात्रि जानकर सारथी रावण को रथ में डालकर उसे होश में लाने का उपाय करने लगा॥",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0622",
+      "section": "doha",
+      "stanza": 98,
+      "numInSection": 98,
+      "subSuffix": "",
+      "labelHi": "दोहा · ९८",
+      "labelEn": "Doha · 98",
+      "lines": [
+        "मुरुछा बिगत भालु कपि सब आए प्रभु पास।",
+        "निसिचर सकल रावनहि घेरि रहे अति त्रास॥"
+      ],
+      "linesEn": [
+        "Muruchhaa bigat bhaalu kapi sab aae prabhu paas",
+        "Nisichar sakal raavanahi gheri rahe ati traas"
+      ],
+      "meaningHi": "मूर्च्छा दूर होने पर सब रीछ-वानर प्रभु के पास आए। उधर सब राक्षसों ने बहुत ही भयभीत होकर रावण को घेर लिया।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0623",
+      "section": "chaupai",
+      "stanza": 99,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९९·१",
+      "labelEn": "Chaupai · 99·1",
+      "lines": [
+        "तेही निसि सीता पहिं जाई।",
+        "त्रिजटा कहि सब कथा सुनाई॥",
+        "सिर भुज बाढ़ि सुनत रिपु केरी।",
+        "सीता उर भइ त्रास घनेरी॥"
+      ],
+      "linesEn": [
+        "Tehee nisi seetaa pahin jaaee",
+        "Trijataa kahi sab kathaa sunaaee",
+        "Sir bhuj baarhi sunat ripu keree",
+        "Seetaa ur bhai traas ghaneree"
+      ],
+      "meaningHi": "उसी रात त्रिजटा ने सीताजी के पास जाकर उन्हें सब कथा कह सुनाई। शत्रु के सिर और भुजाओं की बढ़ती का संवाद सुनकर सीताजी के हृदय में बड़ा भय हुआ।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0624",
+      "section": "chaupai",
+      "stanza": 99,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९९·२",
+      "labelEn": "Chaupai · 99·2",
+      "lines": [
+        "मुख मलीन उपजी मन चिंता।",
+        "त्रिजटा सन बोली तब सीता॥",
+        "होइहि कहा कहसि किन माता।",
+        "केहि बिधि मरिहि बिस्व दुखदाता॥"
+      ],
+      "linesEn": [
+        "Mukh maleen upajee man chintaa",
+        "Trijataa san bolee tab seetaa",
+        "Hoihi kahaa kahasi kin maataa",
+        "Kehi bidhi marihi bisv dukhadaataa"
+      ],
+      "meaningHi": "(उनका) मुख उदास हो गया, मन में चिंता उत्पन्न हो गई। तब सीताजी त्रिजटा से बोलीं- हे माता! बताती क्यों नहीं? क्या होगा? संपूर्ण विश्व को दुःख देने वाला यह किस प्रकार मरेगा?",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0625",
+      "section": "chaupai",
+      "stanza": 99,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९९·३",
+      "labelEn": "Chaupai · 99·3",
+      "lines": [
+        "रघुपति सर सिर कटेहुँ न मरई।",
+        "बिधि बिपरीत चरित सब करई॥",
+        "मोर अभाग्य जिआवत ओही।",
+        "जेहिं हौं हरि पद कमल बिछोही॥"
+      ],
+      "linesEn": [
+        "Raghupati sar sir katehun na maraee",
+        "Bidhi bipareet charit sab karaee",
+        "Mor abhaagya jiaavat ohee",
+        "Jehin haun hari pad kamal bichhohee"
+      ],
+      "meaningHi": "श्री रघुनाथजी के बाणों से सिर कटने पर भी नहीं मरता। विधाता सारे चरित्र विपरीत (उलटे) ही कर रहा है। (सच बात तो यह है कि) मेरा दुर्भाग्य ही उसे जिला रहा है, जिसने मुझे भगवान् के चरणकमलों से अलग कर दिया है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0626",
+      "section": "chaupai",
+      "stanza": 99,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९९·४",
+      "labelEn": "Chaupai · 99·4",
+      "lines": [
+        "जेहिं कृत कपट कनक मृग झूठा।",
+        "अजहुँ सो दैव मोहि पर रूठा॥",
+        "जेहिं बिधि मोहि दुख दुसह सहाए।",
+        "लछिमन कहुँ कटु बचन कहाए॥"
+      ],
+      "linesEn": [
+        "Jehin krit kapat kanak mrig jhoothaa",
+        "Ajahun so daiv mohi par roothaa",
+        "Jehin bidhi mohi dukh dusah sahaae",
+        "Lachhiman kahun katu bachan kahaae"
+      ],
+      "meaningHi": "जिसने कपट का झूठा स्वर्ण मृग बनाया था, वही दैव अब भी मुझ पर रूठा हुआ है, जिस विधाता ने मुझसे दुःसह दुःख सहन कराए और लक्ष्मण को कड़ुवे वचन कहलाए,",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0627",
+      "section": "chaupai",
+      "stanza": 99,
+      "numInSection": 5,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९९·५",
+      "labelEn": "Chaupai · 99·5",
+      "lines": [
+        "रघुपति बिरह सबिष सर भारी।",
+        "तकि तकि मार बार बहु मारी॥",
+        "ऐसेहुँ दुख जो राख मम प्राना।",
+        "सोइ बिधि ताहि जिआव न आना॥"
+      ],
+      "linesEn": [
+        "Raghupati birah sabish sar bhaaree",
+        "Taki taki maar baar bahu maaree",
+        "Aisehun dukh jo raakh mam praanaa",
+        "Soi bidhi taahi jiaav na aanaa"
+      ],
+      "meaningHi": "जो श्री रघुनाथजी के विरह रूपी बड़े विषैले बाणों से तक-तककर मुझे बहुत बार मारकर, अब भी मार रहा है और ऐसे दुःख में भी जो मेरे प्राणों को रख रहा है, वही विधाता उस (रावण) को जिला रहा है, दूसरा कोई नहीं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0628",
+      "section": "chaupai",
+      "stanza": 99,
+      "numInSection": 6,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९९·६",
+      "labelEn": "Chaupai · 99·6",
+      "lines": [
+        "बहु बिधि कर बिलाप जानकी।",
+        "करि करि सुरति कृपानिधान की॥",
+        "कह त्रिजटा सुनु राजकुमारी।",
+        "उर सर लागत मरइ सुरारी॥"
+      ],
+      "linesEn": [
+        "Bahu bidhi kar bilaap jaanakee",
+        "Kari kari surati kripaanidhaan kee",
+        "Kah trijataa sunu raajakumaaree",
+        "Ur sar laagat marai suraaree"
+      ],
+      "meaningHi": "कृपानिधान श्री रामजी की याद कर-करके जानकीजी बहुत प्रकार से विलाप कर रही हैं। त्रिजटा ने कहा- हे राजकुमारी! सुनो, देवताओं का शत्रु रावण हृदय में बाण लगते ही मर जाएगा।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0629",
+      "section": "chaupai",
+      "stanza": 99,
+      "numInSection": 7,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ९९·७",
+      "labelEn": "Chaupai · 99·7",
+      "lines": [
+        "प्रभु ताते उर हतइ न तेही।",
+        "एहि के हृदयँ बसति बैदेही॥"
+      ],
+      "linesEn": [
+        "Prabhu taate ur hatai na tehee",
+        "Ehi ke hridayan basati baidehee"
+      ],
+      "meaningHi": "परन्तु प्रभु उसके हृदय में बाण इसलिए नहीं मारते कि इसके हृदय में जानकीजी (आप) बसती हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0630",
+      "section": "chhand",
+      "stanza": 99,
+      "numInSection": 0,
+      "subSuffix": "",
+      "labelHi": "छन्द",
+      "labelEn": "Chhand",
+      "lines": [
+        "एहि के हृदयँ बस जानकी जानकी उर मम बास है।",
+        "मम उदर भुअन अनेक लागत बान सब कर नास है॥",
+        "सुनि बचन हरष बिषाद मन अति देखि पुनि त्रिजटाँ कहा।",
+        "अब मरिहि रिपु एहि बिधि सुनहि सुंदरि तजहि संसय महा॥"
+      ],
+      "linesEn": [
+        "Ehi ke hridayan bas jaanakee jaanakee ur mam baas hai",
+        "Mam udar bhuan anek laagat baan sab kar naas hai",
+        "Suni bachan harash bishaad man ati dekhi puni trijataan kahaa",
+        "Ab marihi ripu ehi bidhi sunahi sundari tajahi sansaya mahaa"
+      ],
+      "meaningHi": "वे यही सोचकर रह जाते हैं कि) इसके हृदय में जानकी का निवास है, जानकी के हृदय में मेरा निवास है और मेरे उदर में अनेकों भुवन हैं। अतः रावण के हृदय में बाण लगते ही सब भुवनों का नाश हो जाएगा। यह वचन सुनकर सीताजी के मन में अत्यंत हर्ष और विषाद हुआ देखकर त्रिजटा ने फिर कहा- हे सुंदरी! महान् संदेह का त्याग कर दो, अब सुनो, शत्रु इस प्रकार मरेगा-",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0631",
+      "section": "doha",
+      "stanza": 99,
+      "numInSection": 99,
+      "subSuffix": "",
+      "labelHi": "दोहा · ९९",
+      "labelEn": "Doha · 99",
+      "lines": [
+        "काटत सिर होइहि बिकल छुटि जाइहि तव ध्यान।",
+        "तब रावनहि हृदय महुँ मरिहहिं रामु सुजान॥"
+      ],
+      "linesEn": [
+        "Kaatat sir hoihi bikal chhuti jaaihi tav dhyaan",
+        "Tab raavanahi hridaya mahun marihahin raamu sujaan"
+      ],
+      "meaningHi": "सिरों के बार-बार काटे जाने से जब वह व्याकुल हो जाएगा और उसके हृदय से तुम्हारा ध्यान छूट जाएगा, तब सुजान (अंतर्यामी) श्री रामजी रावण के हृदय में बाण मारेंगे।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0632",
+      "section": "chaupai",
+      "stanza": 100,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १००·१",
+      "labelEn": "Chaupai · 100·1",
+      "lines": [
+        "अस कहि बहुत भाँति समुझाई।",
+        "पुनि त्रिजटा निज भवन सिधाई॥",
+        "राम सुभाउ सुमिरि बैदेही।",
+        "उपजी बिरह बिथा अति तेही॥"
+      ],
+      "linesEn": [
+        "As kahi bahut bhaanti samujhaaee",
+        "Puni trijataa nij bhavan sidhaaee",
+        "Raam subhaau sumiri baidehee",
+        "Upajee birah bithaa ati tehee"
+      ],
+      "meaningHi": "ऐसा कहकर और सीताजी को बहुत प्रकार से समझाकर फिर त्रिजटा अपने घर चली गई। श्री रामचंद्रजी के स्वभाव का स्मरण करके जानकीजी को अत्यंत विरह व्यथा उत्पन्न हुई।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0633",
+      "section": "chaupai",
+      "stanza": 100,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १००·२",
+      "labelEn": "Chaupai · 100·2",
+      "lines": [
+        "निसिहि ससिहि निंदति बहु भाँति।",
+        "जुग सम भई सिराति न राती॥",
+        "करति बिलाप मनहिं मन भारी।",
+        "राम बिरहँ जानकी दुखारी॥"
+      ],
+      "linesEn": [
+        "Nisihi sasihi nindati bahu bhaanti",
+        "Jug sam bhaee siraati na raatee",
+        "Karati bilaap manahin man bhaaree",
+        "Raam birahan jaanakee dukhaaree"
+      ],
+      "meaningHi": "वे रात्रि की और चंद्रमा की बहुत प्रकार से निंदा कर रही हैं (और कह रही हैं-) रात युग के समान बड़ी हो गई, वह बीतती ही नहीं। जानकीजी श्री रामजी के विरह में दुःखी होकर मन ही मन भारी विलाप कर रही हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0634",
+      "section": "chaupai",
+      "stanza": 100,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १००·३",
+      "labelEn": "Chaupai · 100·3",
+      "lines": [
+        "जब अति भयउ बिरह उर दाहू।",
+        "फरकेउ बाम नयन अरु बाहू॥",
+        "सगुन बिचारि धरी मन धीरा।",
+        "अब मिलिहहिं कृपाल रघुबीरा॥"
+      ],
+      "linesEn": [
+        "Jab ati bhayau birah ur daahoo",
+        "Pharakeu baam nayan aru baahoo",
+        "Sagun bichaari dharee man dheeraa",
+        "Ab milihahin kripaal raghubeeraa"
+      ],
+      "meaningHi": "जब विरह के मारे हृदय में दारुण दाह हो गया, तब उनका बायाँ नेत्र और बाहु फड़क उठे। शकुन समझकर उन्होंने मन में धैर्य धारण किया कि अब कृपालु श्री रघुवीर अवश्य मिलेंगे।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0635",
+      "section": "chaupai",
+      "stanza": 100,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १००·४",
+      "labelEn": "Chaupai · 100·4",
+      "lines": [
+        "इहाँ अर्धनिसि रावनु जागा।",
+        "निज सारथि सन खीझन लागा।",
+        "सठ रनभूमि छड़ाइसि मोही।",
+        "धिग धिग अधम मंदमति तोही॥"
+      ],
+      "linesEn": [
+        "Ihaan ardhanisi raavanu jaagaa",
+        "Nij saarathi san kheejhan laagaa",
+        "Sath ranabhoomi chharaaisi mohee",
+        "Dhig dhig adham mandamati tohee"
+      ],
+      "meaningHi": "यहाँ आधी रात को रावण (मूर्च्छा से) जागा और अपने सारथी पर रुष्ट होकर कहने लगा- अरे मूर्ख! तूने मुझे रणभूमि से अलग कर दिया। अरे अधम! अरे मंदबुद्धि! तुझे धिक्कार है, धिक्कार है!",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0636",
+      "section": "chaupai",
+      "stanza": 100,
+      "numInSection": 5,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १००·५",
+      "labelEn": "Chaupai · 100·5",
+      "lines": [
+        "तेहिं पद गहि बहु बिधि समुझावा।",
+        "भोरु भएँ रथ चढ़ि पुनि धावा॥",
+        "सुनि आगवनु दसानन केरा।",
+        "कपि दल खरभर भयउ घनेरा॥"
+      ],
+      "linesEn": [
+        "Tehin pad gahi bahu bidhi samujhaavaa",
+        "Bhoru bhaen rath charhi puni dhaavaa",
+        "Suni aagavanu dasaanan keraa",
+        "Kapi dal kharabhar bhayau ghaneraa"
+      ],
+      "meaningHi": "सारथि ने चरण पकड़कर रावण को बहुत प्रकार से समझाया। सबेरा होते ही वह रथ पर चढ़कर फिर दौड़ा। रावण का आना सुनकर वानरों की सेना में बड़ी खलबली मच गई।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0637",
+      "section": "chaupai",
+      "stanza": 100,
+      "numInSection": 6,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १००·६",
+      "labelEn": "Chaupai · 100·6",
+      "lines": [
+        "जहँ तहँ भूधर बिटप उपारी।",
+        "धाए कटकटाइ भट भारी॥"
+      ],
+      "linesEn": [
+        "Jahan tahan bhoodhar bitap upaaree",
+        "Dhaae katakataai bhat bhaaree"
+      ],
+      "meaningHi": "वे भारी योद्धा जहाँ-तहाँ से पर्वत और वृक्ष उखाड़कर (क्रोध से) दाँत कटकटाकर दौड़े।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0638",
+      "section": "chhand",
+      "stanza": 100,
+      "numInSection": 0,
+      "subSuffix": "",
+      "labelHi": "छन्द",
+      "labelEn": "Chhand",
+      "lines": [
+        "धाए जो मर्कट बिकट भालु कराल कर भूधर धरा।",
+        "अति कोप करहिं प्रहार मारत भजि चले रजनीचरा॥",
+        "बिचलाइ दल बलवंत कीसन्ह घेरि पुनि रावनु लियो।",
+        "चहुँ दिसि चपेटन्हि मारि नखन्हि बिदारि तन ब्याकुल कियो॥"
+      ],
+      "linesEn": [
+        "Dhaae jo markat bikat bhaalu karaal kar bhoodhar dharaa",
+        "Ati kop karahin prahaar maarat bhaji chale rajaneecharaa",
+        "Bichalaai dal balavant keesanh gheri puni raavanu liyo",
+        "Chahun disi chapetanhi maari nakhanhi bidaari tan byaakul kiyo"
+      ],
+      "meaningHi": "विकट और विकराल वानर-भालू हाथों में पर्वत लिए दौड़े। वे अत्यंत क्रोध करके प्रहार करते हैं। उनके मारने से राक्षस भाग चले। बलवान् वानरों ने शत्रु की सेना को विचलित करके फिर रावण को घेर लिया। चारों ओर से चपेटे मारकर और नखों से शरीर विदीर्ण कर वानरों ने उसको व्याकुल कर दिया॥",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-6-0639",
+      "section": "doha",
+      "stanza": 100,
+      "numInSection": 100,
+      "subSuffix": "",
+      "labelHi": "दोहा · १००",
+      "labelEn": "Doha · 100",
+      "lines": [
+        "देखि महा मर्कट प्रबल रावन कीन्ह बिचार।",
+        "अंतरहित होइ निमिष महुँ कृत माया बिस्तार॥"
+      ],
+      "linesEn": [
+        "Dekhi mahaa markat prabal raavan keenh bichaar",
+        "Antarahit hoi nimish mahun krit maayaa bistaar"
+      ],
+      "meaningHi": "वानरों को बड़ा ही प्रबल देखकर रावण ने विचार किया और अंतर्धान होकर क्षणभर में उसने माया फैलाई।",
+      "meaningEn": ""
+    }
+  ]
+}

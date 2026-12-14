@@ -1,0 +1,1167 @@
+{
+  "chapter": 6,
+  "kanda": 1,
+  "part": 6,
+  "titleHi": "बालकाण्ड · दोहा ४१–५०",
+  "titleEn": "Bal Kand · Dohas 41–50",
+  "verseCount": 52,
+  "first": 41,
+  "last": 50,
+  "source": {
+    "baseText": "Goswami Tulsidas, Shri Ramcharitmanas. Hindi bhavarth transcription collated with Gita Press scan and IIT Kanpur text via WirelessAlien. Editorial repairs documented in docs/content-parity/ramcharitmanas.md.",
+    "retrievedOn": "2026-12-14",
+    "referenceUrls": [
+      "https://archive.org/details/shri-ramcharitmanas-gita-press-hindi",
+      "https://github.com/WirelessAlien/Ramcharitmanas/tree/a8734282b3f95648032a53447f08ad77acb2ecd4/main/data/verses",
+      "https://github.com/qtpjugul/ramcharitmanasData/blob/06205c45024127227b0615e3eac7354cfc5b8119/balkand.json"
+    ]
+  },
+  "verses": [
+    {
+      "id": "manas-1-0268",
+      "section": "chaupai",
+      "stanza": 41,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ४१·१",
+      "labelEn": "Chaupai · 41·1",
+      "lines": [
+        "सीय स्वयंबर कथा सुहाई।",
+        "सरित सुहावनि सो छबि छाई॥",
+        "नदी नाव पटु प्रस्न अनेका।",
+        "केवट कुसल उतर सबिबेका॥"
+      ],
+      "linesEn": [
+        "Seeya svayanbar kathaa suhaaee",
+        "Sarit suhaavani so chhabi chhaaee",
+        "Nadee naav patu prasn anekaa",
+        "Kevat kusal utar sabibekaa"
+      ],
+      "meaningHi": "श्री सीताजी के स्वयंवर की जो सुन्दर कथा है, वह इस नदी में सुहावनी छबि छा रही है। अनेकों सुंदर विचारपूर्ण प्रश्न ही इस नदी की नावें हैं और उनके विवेकयुक्त उत्तर ही चतुर केवट हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0269",
+      "section": "chaupai",
+      "stanza": 41,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ४१·२",
+      "labelEn": "Chaupai · 41·2",
+      "lines": [
+        "सुनि अनुकथन परस्पर होई।",
+        "पथिक समाज सोह सरि सोई॥",
+        "घोर धार भृगुनाथ रिसानी।",
+        "घाट सुबद्ध राम बर बानी॥"
+      ],
+      "linesEn": [
+        "Suni anukathan paraspar hoee",
+        "Pathik samaaj soh sari soee",
+        "Ghor dhaar bhrigunaath risaanee",
+        "Ghaat subaddh raam bar baanee"
+      ],
+      "meaningHi": "इस कथा को सुनकर पीछे जो आपस में चर्चा होती है, वही इस नदी के सहारे-सहारे चलने वाले यात्रियों का समाज शोभा पा रहा है। परशुरामजी का क्रोध इस नदी की भयानक धारा है और श्री रामचंद्रजी के श्रेष्ठ वचन ही सुंदर बँधे हुए घाट हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0270",
+      "section": "chaupai",
+      "stanza": 41,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ४१·३",
+      "labelEn": "Chaupai · 41·3",
+      "lines": [
+        "सानुज राम बिबाह उछाहू।",
+        "सो सुभ उमग सुखद सब काहू॥",
+        "कहत सुनत हरषहिं पुलकाहीं।",
+        "ते सुकृती मन मुदित नहाहीं॥"
+      ],
+      "linesEn": [
+        "Saanuj raam bibaah uchhaahoo",
+        "So subh umag sukhad sab kaahoo",
+        "Kahat sunat harashahin pulakaaheen",
+        "Te sukritee man mudit nahaaheen"
+      ],
+      "meaningHi": "भाइयों सहित श्री रामचंद्रजी के विवाह का उत्साह ही इस कथा नदी की कल्याणकारिणी बाढ़ है, जो सभी को सुख देने वाली है। इसके कहने-सुनने में जो हर्षित और पुलकित होते हैं, वे ही पुण्यात्मा पुरुष हैं, जो प्रसन्न मन से इस नदी में नहाते हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0271",
+      "section": "chaupai",
+      "stanza": 41,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ४१·४",
+      "labelEn": "Chaupai · 41·4",
+      "lines": [
+        "राम तिलक हित मंगल साजा।",
+        "परब जोग जनु जुरे समाजा।",
+        "काई कुमति केकई केरी।",
+        "परी जासु फल बिपति घनेरी॥"
+      ],
+      "linesEn": [
+        "Raam tilak hit mangal saajaa",
+        "Parab jog janu jure samaajaa",
+        "Kaaee kumati kekaee keree",
+        "Paree jaasu phal bipati ghaneree"
+      ],
+      "meaningHi": "श्री रामचंद्रजी के राजतिलक के लिए जो मंगल साज सजाया गया, वही मानो पर्व के समय इस नदी पर यात्रियों के समूह इकट्ठे हुए हैं। कैकेयी की कुबुद्धि ही इस नदी में काई है, जिसके फलस्वरूप बड़ी भारी विपत्ति आ पड़ी।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0272",
+      "section": "doha",
+      "stanza": 41,
+      "numInSection": 41,
+      "subSuffix": "",
+      "labelHi": "दोहा · ४१",
+      "labelEn": "Doha · 41",
+      "lines": [
+        "समन अमित उतपात सब भरत चरित जपजाग।",
+        "कलि अघ खल अवगुन कथन ते जलमल बग काग॥"
+      ],
+      "linesEn": [
+        "Saman amit utapaat sab bharat charit japajaag",
+        "Kali agh khal avagun kathan te jalamal bag kaag"
+      ],
+      "meaningHi": "संपूर्ण अनगिनत उत्पातों को शांत करने वाला भरतजी का चरित्र नदी तट पर किया जाने वाला जपयज्ञ है। कलियुग के पापों और दुष्टों के अवगुणों के जो वर्णन हैं, वे ही इस नदी के जल का कीचड़ और बगुले-कौए हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0273",
+      "section": "chaupai",
+      "stanza": 42,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ४२·१",
+      "labelEn": "Chaupai · 42·1",
+      "lines": [
+        "कीरति सरित छहूँ रितु रूरी।",
+        "समय सुहावनि पावनि भूरी॥",
+        "हिम हिमसैलसुता सिव ब्याहू।",
+        "सिसिर सुखद प्रभु जनम उछाहू॥"
+      ],
+      "linesEn": [
+        "Keerati sarit chhahoon ritu rooree",
+        "Samaya suhaavani paavani bhooree",
+        "Him himasailasutaa siv byaahoo",
+        "Sisir sukhad prabhu janam uchhaahoo"
+      ],
+      "meaningHi": "यह कीर्तिरूपिणी नदी छहों ऋतुओं में सुंदर है। सभी समय यह परम सुहावनी और अत्यंत पवित्र है। इसमें शिव-पार्वती का विवाह हेमंत ऋतु है। श्री रामचंद्रजी के जन्म का उत्सव सुखदायी शिशिर ऋतु है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0274",
+      "section": "chaupai",
+      "stanza": 42,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ४२·२",
+      "labelEn": "Chaupai · 42·2",
+      "lines": [
+        "बरनब राम बिबाह समाजू।",
+        "सो मुद मंगलमय रितुराजू॥",
+        "ग्रीषम दुसह राम बनगवनू।",
+        "पंथकथा खर आतप पवनू॥"
+      ],
+      "linesEn": [
+        "Baranab raam bibaah samaajoo",
+        "So mud mangalamaya rituraajoo",
+        "Greesham dusah raam banagavanoo",
+        "Panthakathaa khar aatap pavanoo"
+      ],
+      "meaningHi": "श्री रामचंद्रजी के विवाह समाज का वर्णन ही आनंद-मंगलमय ऋतुराज वसंत है। श्री रामजी का वनगमन दुःसह ग्रीष्म ऋतु है और मार्ग की कथा ही कड़ी धूप और लू है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0275",
+      "section": "chaupai",
+      "stanza": 42,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ४२·३",
+      "labelEn": "Chaupai · 42·3",
+      "lines": [
+        "बरषा घोर निसाचर रारी।",
+        "सुरकुल सालि सुमंगलकारी॥",
+        "राम राज सुख बिनय बड़ाई।",
+        "बिसद सुखद सोइ सरद सुहाई॥"
+      ],
+      "linesEn": [
+        "Barashaa ghor nisaachar raaree",
+        "Surakul saali sumangalakaaree",
+        "Raam raaj sukh binaya baraaee",
+        "Bisad sukhad soi sarad suhaaee"
+      ],
+      "meaningHi": "राक्षसों के साथ घोर युद्ध ही वर्षा ऋतु है, जो देवकुल रूपी धान के लिए सुंदर कल्याण करने वाली है। रामचंद्रजी के राज्यकाल का जो सुख, विनम्रता और बड़ाई है, वही निर्मल सुख देने वाली सुहावनी शरद् ऋतु है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0276",
+      "section": "chaupai",
+      "stanza": 42,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ४२·४",
+      "labelEn": "Chaupai · 42·4",
+      "lines": [
+        "सती सिरोमनि सिय गुन गाथा।",
+        "सोइ गुन अमल अनूपम पाथा॥",
+        "भरत सुभाउ सुसीतलताई।",
+        "सदा एकरस बरनि न जाई॥"
+      ],
+      "linesEn": [
+        "Satee siromani siya gun gaathaa",
+        "Soi gun amal anoopam paathaa",
+        "Bharat subhaau suseetalataaee",
+        "Sadaa ekaras barani na jaaee"
+      ],
+      "meaningHi": "सती-शिरोमणि श्री सीताजी के गुणों की जो कथा है, वही इस जल का निर्मल और अनुपम गुण है। श्री भरतजी का स्वभाव इस नदी की सुंदर शीतलता है, जो सदा एक सी रहती है और जिसका वर्णन नहीं किया जा सकता।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0277",
+      "section": "doha",
+      "stanza": 42,
+      "numInSection": 42,
+      "subSuffix": "",
+      "labelHi": "दोहा · ४२",
+      "labelEn": "Doha · 42",
+      "lines": [
+        "अवलोकनि बोलनि मिलनि प्रीति परसपर हास।",
+        "भायप भलि चहु बंधु की जल माधुरी सुबास॥"
+      ],
+      "linesEn": [
+        "Avalokani bolani milani preeti parasapar haas",
+        "Bhaayap bhali chahu bandhu kee jal maadhuree subaas"
+      ],
+      "meaningHi": "चारों भाइयों का परस्पर देखना, बोलना, मिलना, एक-दूसरे से प्रेम करना, हँसना और सुंदर भाईपना इस जल की मधुरता और सुगंध है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0278",
+      "section": "chaupai",
+      "stanza": 43,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ४३·१",
+      "labelEn": "Chaupai · 43·1",
+      "lines": [
+        "आरति बिनय दीनता मोरी।",
+        "लघुता ललित सुबारि न थोरी॥",
+        "अदभुत सलिल सुनत गुनकारी।",
+        "आस पिआस मनोमल हारी॥"
+      ],
+      "linesEn": [
+        "Aarati binaya deenataa moree",
+        "Laghutaa lalit subaari na thoree",
+        "Adabhut salil sunat gunakaaree",
+        "Aas piaas manomal haaree"
+      ],
+      "meaningHi": "मेरा आर्तभाव, विनय और दीनता इस सुंदर और निर्मल जल का कम हलकापन नहीं है (अर्थात् अत्यंत हलकापन है)। यह जल बड़ा ही अनोखा है, जो सुनने से ही गुण करता है और आशा रूपी प्यास को और मन के मैल को दूर कर देता है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0279",
+      "section": "chaupai",
+      "stanza": 43,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ४३·२",
+      "labelEn": "Chaupai · 43·2",
+      "lines": [
+        "राम सुप्रेमहि पोषत पानी।",
+        "हरत सकल कलि कलुष गलानी॥",
+        "भव श्रम सोषक तोषक तोषा।",
+        "समन दुरित दुख दारिद दोषा॥"
+      ],
+      "linesEn": [
+        "Raam supremahi poshat paanee",
+        "Harat sakal kali kalush galaanee",
+        "Bhav shram soshak toshak toshaa",
+        "Saman durit dukh daarid doshaa"
+      ],
+      "meaningHi": "यह जल श्री रामचंद्रजी के सुंदर प्रेम को पुष्ट करता है, कलियुग के समस्त पापों और उनसे होने वाली ग्लानि को हर लेता है। (संसार के जन्म-मृत्यु रूप) श्रम को सोख लेता है, संतोष को भी संतुष्ट करता है और पाप, दरिद्रता और दोषों को नष्ट कर देता है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0280",
+      "section": "chaupai",
+      "stanza": 43,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ४३·३",
+      "labelEn": "Chaupai · 43·3",
+      "lines": [
+        "काम कोह मद मोह नसावन।",
+        "बिमल बिबेक बिराग बढ़ावन॥",
+        "सादर मज्जन पान किए तें।",
+        "मिटहिं पाप परिताप हिए तें॥"
+      ],
+      "linesEn": [
+        "Kaam koh mad moh nasaavan",
+        "Bimal bibek biraag barhaavan",
+        "Saadar majjan paan kie ten",
+        "Mitahin paap paritaap hie ten"
+      ],
+      "meaningHi": "यह जल काम, क्रोध, मद और मोह का नाश करने वाला और निर्मल ज्ञान और वैराग्य को बढ़ाने वाला है। इसमें आदरपूर्वक स्नान करने से और इसे पीने से हृदय में रहने वाले सब पाप-ताप मिट जाते हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0281",
+      "section": "chaupai",
+      "stanza": 43,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ४३·४",
+      "labelEn": "Chaupai · 43·4",
+      "lines": [
+        "जिन्ह एहिं बारि न मानस धोए।",
+        "ते कायर कलिकाल बिगोए॥",
+        "तृषित निरखि रबि कर भव बारी।",
+        "फिरिहहिं मृग जिमि जीव दुखारी॥"
+      ],
+      "linesEn": [
+        "Jinh ehin baari na maanas dhoe",
+        "Te kaayar kalikaal bigoe",
+        "Trishit nirakhi rabi kar bhav baaree",
+        "Phirihahin mrig jimi jeev dukhaaree"
+      ],
+      "meaningHi": "जिन्होंने इस (राम सुयश रूपी) जल से अपने हृदय को नहीं धोया, वे कायर कलिकाल के द्वारा ठगे गए। जैसे प्यासा हिरन सूर्य की किरणों के रेत पर पड़ने से उत्पन्न हुए जल के भ्रम को वास्तविक जल समझकर पीने को दौड़ता है और जल न पाकर दुःखी होता है, वैसे ही वे (कलियुग से ठगे हुए) जीव भी (विषयों के पीछे भटककर) दुःखी होंगे।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0282",
+      "section": "doha",
+      "stanza": 43,
+      "numInSection": 43,
+      "subSuffix": "क",
+      "labelHi": "दोहा · ४३क",
+      "labelEn": "Doha · 43a",
+      "lines": [
+        "मति अनुहारि सुबारि गुन गन गनि मन अन्हवाइ।",
+        "सुमिरि भवानी संकरहि कह कबि कथा सुहाइ॥"
+      ],
+      "linesEn": [
+        "Mati anuhaari subaari gun gan gani man anhavaai",
+        "Sumiri bhavaanee sankarahi kah kabi kathaa suhaai"
+      ],
+      "meaningHi": "अपनी बुद्धि के अनुसार इस सुंदर जल के गुणों को विचार कर, उसमें अपने मन को स्नान कराकर और श्री भवानी-शंकर को स्मरण करके कवि (तुलसीदास) सुंदर कथा कहता है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0283",
+      "section": "doha",
+      "stanza": 43,
+      "numInSection": 43,
+      "subSuffix": "ख",
+      "labelHi": "दोहा · ४३ख",
+      "labelEn": "Doha · 43b",
+      "lines": [
+        "अब रघुपति पद पंकरुह हियँ धरि पाइ प्रसाद।",
+        "कहउँ जुगल मुनिबर्य कर मिलन सुभग संबाद॥"
+      ],
+      "linesEn": [
+        "Ab raghupati pad pankaruh hiyan dhari paai prasaad",
+        "Kahaun jugal munibarya kar milan subhag sanbaad"
+      ],
+      "meaningHi": "मैं अब श्री रघुनाथजी के चरण कमलों को हृदय में धारण कर और उनका प्रसाद पाकर दोनों श्रेष्ठ मुनियों के मिलन का सुंदर संवाद वर्णन करता हूँ।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0284",
+      "section": "chaupai",
+      "stanza": 44,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ४४·१",
+      "labelEn": "Chaupai · 44·1",
+      "lines": [
+        "भरद्वाज मुनि बसहिं प्रयागा।",
+        "तिन्हहि राम पद अति अनुरागा॥",
+        "तापस सम दम दया निधाना।",
+        "परमारथ पथ परम सुजाना॥"
+      ],
+      "linesEn": [
+        "Bharadvaaj muni basahin prayaagaa",
+        "Tinhahi raam pad ati anuraagaa",
+        "Taapas sam dam dayaa nidhaanaa",
+        "Paramaarath path param sujaanaa"
+      ],
+      "meaningHi": "भरद्वाज मुनि प्रयाग में बसते हैं, उनका श्री रामजी के चरणों में अत्यंत प्रेम है। वे तपस्वी, निगृहीत चित्त, जितेन्द्रिय, दया के निधान और परमार्थ के मार्ग में बड़े ही चतुर हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0285",
+      "section": "chaupai",
+      "stanza": 44,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ४४·२",
+      "labelEn": "Chaupai · 44·2",
+      "lines": [
+        "माघ मकरगत रबि जब होई।",
+        "तीरथपतिहिं आव सब कोई॥",
+        "देव दनुज किंनर नर श्रेनीं।",
+        "सादर मज्जहिं सकल त्रिबेनीं॥"
+      ],
+      "linesEn": [
+        "Maagh makaragat rabi jab hoee",
+        "Teerathapatihin aav sab koee",
+        "Dev danuj kinnar nar shreneen",
+        "Saadar majjahin sakal tribeneen"
+      ],
+      "meaningHi": "माघ में जब सूर्य मकर राशि पर जाते हैं, तब सब लोग तीर्थराज प्रयाग को आते हैं। देवता, दैत्य, किन्नर और मनुष्यों के समूह सब आदरपूर्वक त्रिवेणी में स्नान करते हैं॥",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0286",
+      "section": "chaupai",
+      "stanza": 44,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ४४·३",
+      "labelEn": "Chaupai · 44·3",
+      "lines": [
+        "पूजहिं माधव पद जलजाता।",
+        "परसि अखय बटु हरषहिं गाता॥",
+        "भरद्वाज आश्रम अति पावन।",
+        "परम रम्य मुनिबर मन भावन॥"
+      ],
+      "linesEn": [
+        "Poojahin maadhav pad jalajaataa",
+        "Parasi akhaya batu harashahin gaataa",
+        "Bharadvaaj aashram ati paavan",
+        "Param ramya munibar man bhaavan"
+      ],
+      "meaningHi": "श्री वेणीमाधवजी के चरणकमलों को पूजते हैं और अक्षयवट का स्पर्श कर उनके शरीर पुलकित होते हैं। भरद्वाजजी का आश्रम बहुत ही पवित्र, परम रमणीय और श्रेष्ठ मुनियों के मन को भाने वाला है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0287",
+      "section": "chaupai",
+      "stanza": 44,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ४४·४",
+      "labelEn": "Chaupai · 44·4",
+      "lines": [
+        "तहाँ होइ मुनि रिषय समाजा।",
+        "जाहिं जे मज्जन तीरथराजा॥",
+        "मज्जहिं प्रात समेत उछाहा।",
+        "कहहिं परसपर हरि गुन गाहा॥"
+      ],
+      "linesEn": [
+        "Tahaan hoi muni rishaya samaajaa",
+        "Jaahin je majjan teeratharaajaa",
+        "Majjahin praat samet uchhaahaa",
+        "Kahahin parasapar hari gun gaahaa"
+      ],
+      "meaningHi": "तीर्थराज प्रयाग में जो स्नान करने जाते हैं, उन ऋषि-मुनियों का समाज वहाँ (भरद्वाज के आश्रम में) जुटता है। प्रातःकाल सब उत्साहपूर्वक स्नान करते हैं और फिर परस्पर भगवान् के गुणों की कथाएँ कहते हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0288",
+      "section": "doha",
+      "stanza": 44,
+      "numInSection": 44,
+      "subSuffix": "",
+      "labelHi": "दोहा · ४४",
+      "labelEn": "Doha · 44",
+      "lines": [
+        "ब्रह्म निरूपन धरम बिधि बरनहिं तत्त्व बिभाग।",
+        "ककहिं भगति भगवंत कै संजुत ग्यान बिराग॥"
+      ],
+      "linesEn": [
+        "Brahm niroopan dharam bidhi baranahin tattv bibhaag",
+        "Kakahin bhagati bhagavant kai sanjut gyaan biraag"
+      ],
+      "meaningHi": "ब्रह्म का निरूपण, धर्म का विधान और तत्त्वों के विभाग का वर्णन करते हैं तथा ज्ञान-वैराग्य से युक्त भगवान् की भक्ति का कथन करते हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0289",
+      "section": "chaupai",
+      "stanza": 45,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ४५·१",
+      "labelEn": "Chaupai · 45·1",
+      "lines": [
+        "एहि प्रकार भरि माघ नहाहीं।",
+        "पुनि सब निज निज आश्रम जाहीं॥",
+        "प्रति संबत अति होइ अनंदा।",
+        "मकर मज्जि गवनहिं मुनिबृंदा॥"
+      ],
+      "linesEn": [
+        "Ehi prakaar bhari maagh nahaaheen",
+        "Puni sab nij nij aashram jaaheen",
+        "Prati sanbat ati hoi anandaa",
+        "Makar majji gavanahin munibrindaa"
+      ],
+      "meaningHi": "इसी प्रकार माघ के महीनेभर स्नान करते हैं और फिर सब अपने-अपने आश्रमों को चले जाते हैं। हर साल वहाँ इसी तरह बड़ा आनंद होता है। मकर में स्नान करके मुनिगण चले जाते हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0290",
+      "section": "chaupai",
+      "stanza": 45,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ४५·२",
+      "labelEn": "Chaupai · 45·2",
+      "lines": [
+        "एक बार भरि मकर नहाए।",
+        "सब मुनीस आश्रमन्ह सिधाए॥",
+        "जागबलिक मुनि परम बिबेकी।",
+        "भरद्वाज राखे पद टेकी॥"
+      ],
+      "linesEn": [
+        "Ek baar bhari makar nahaae",
+        "Sab munees aashramanh sidhaae",
+        "Jaagabalik muni param bibekee",
+        "Bharadvaaj raakhe pad tekee"
+      ],
+      "meaningHi": "एक बार पूरे मकरभर स्नान करके सब मुनीश्वर अपने-अपने आश्रमों को लौट गए। परम ज्ञानी याज्ञवल्क्य मुनि को चरण पकड़कर भरद्वाजजी ने रख लिया।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0291",
+      "section": "chaupai",
+      "stanza": 45,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ४५·३",
+      "labelEn": "Chaupai · 45·3",
+      "lines": [
+        "सादर चरन सरोज पखारे।",
+        "अति पुनीत आसन बैठारे॥",
+        "करि पूजा मुनि सुजसु बखानी।",
+        "बोले अति पुनीत मृदु बानी॥"
+      ],
+      "linesEn": [
+        "Saadar charan saroj pakhaare",
+        "Ati puneet aasan baithaare",
+        "Kari poojaa muni sujasu bakhaanee",
+        "Bole ati puneet mridu baanee"
+      ],
+      "meaningHi": "आदरपूर्वक उनके चरण कमल धोए और बड़े ही पवित्र आसन पर उन्हें बैठाया। पूजा करके मुनि याज्ञवल्क्यजी के सुयश का वर्णन किया और फिर अत्यंत पवित्र और कोमल वाणी से बोले-",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0292",
+      "section": "chaupai",
+      "stanza": 45,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ४५·४",
+      "labelEn": "Chaupai · 45·4",
+      "lines": [
+        "नाथ एक संसउ बड़ मोरें।",
+        "करगत बेदतत्त्व सबु तोरें॥",
+        "कहत सो मोहि लागत भय लाजा।",
+        "जौं न कहउँ बड़ होइ अकाजा॥"
+      ],
+      "linesEn": [
+        "Naath ek sansau bar moren",
+        "Karagat bedatattv sabu toren",
+        "Kahat so mohi laagat bhaya laajaa",
+        "Jaun na kahaun bar hoi akaajaa"
+      ],
+      "meaningHi": "हे नाथ! मेरे मन में एक बड़ा संदेह है, वेदों का तत्त्व सब आपकी मुट्ठी में है (अर्थात् आप ही वेद का तत्त्व जानने वाले होने के कारण मेरा संदेह निवारण कर सकते हैं) पर उस संदेह को कहते मुझे भय और लाज आती है (भय इसलिए कि कहीं आप यह न समझें कि मेरी परीक्षा ले रहा है, लाज इसलिए कि इतनी आयु बीत गई, अब तक ज्ञान न हुआ) और यदि नहीं कहता तो बड़ी हानि होती है (क्योंकि अज्ञानी बना रहता हूँ)",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0293",
+      "section": "doha",
+      "stanza": 45,
+      "numInSection": 45,
+      "subSuffix": "",
+      "labelHi": "दोहा · ४५",
+      "labelEn": "Doha · 45",
+      "lines": [
+        "संत कहहिं असि नीति प्रभु श्रुति पुरान मुनि गाव।",
+        "होइ न बिमल बिबेक उर गुर सन किएँ दुराव॥"
+      ],
+      "linesEn": [
+        "Sant kahahin asi neeti prabhu shruti puraan muni gaav",
+        "Hoi na bimal bibek ur gur san kien duraav"
+      ],
+      "meaningHi": "हे प्रभो! संत लोग ऐसी नीति कहते हैं और वेद, पुराण तथा मुनिजन भी यही बतलाते हैं कि गुरु के साथ छिपाव करने से हृदय में निर्मल ज्ञान नहीं होता।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0294",
+      "section": "chaupai",
+      "stanza": 46,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ४६·१",
+      "labelEn": "Chaupai · 46·1",
+      "lines": [
+        "अस बिचारि प्रगटउँ निज मोहू।",
+        "हरहु नाथ करि जन पर छोहू॥",
+        "राम नाम कर अमित प्रभावा।",
+        "संत पुरान उपनिषद गावा॥"
+      ],
+      "linesEn": [
+        "As bichaari pragataun nij mohoo",
+        "Harahu naath kari jan par chhohoo",
+        "Raam naam kar amit prabhaavaa",
+        "Sant puraan upanishad gaavaa"
+      ],
+      "meaningHi": "यही सोचकर मैं अपना अज्ञान प्रकट करता हूँ। हे नाथ! सेवक पर कृपा करके इस अज्ञान का नाश कीजिए। संतों, पुराणों और उपनिषदों ने राम नाम के असीम प्रभाव का गान किया है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0295",
+      "section": "chaupai",
+      "stanza": 46,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ४६·२",
+      "labelEn": "Chaupai · 46·2",
+      "lines": [
+        "संतत जपत संभु अबिनासी।",
+        "सिव भगवान ग्यान गुन रासी॥",
+        "आकर चारि जीव जग अहहीं।",
+        "कासीं मरत परम पद लहहीं॥"
+      ],
+      "linesEn": [
+        "Santat japat sanbhu abinaasee",
+        "Siv bhagavaan gyaan gun raasee",
+        "Aakar chaari jeev jag ahaheen",
+        "Kaaseen marat param pad lahaheen"
+      ],
+      "meaningHi": "कल्याण स्वरूप, ज्ञान और गुणों की राशि, अविनाशी भगवान् शम्भु निरंतर राम नाम का जप करते रहते हैं। संसार में चार जाति के जीव हैं, काशी में मरने से सभी परम पद को प्राप्त करते हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0296",
+      "section": "chaupai",
+      "stanza": 46,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ४६·३",
+      "labelEn": "Chaupai · 46·3",
+      "lines": [
+        "सोपि राम महिमा मुनिराया।",
+        "सिव उपदेसु करत करि दाया॥",
+        "रामु कवन प्रभु पूछउँ तोही।",
+        "कहिअ बुझाइ कृपानिधि मोही॥"
+      ],
+      "linesEn": [
+        "Sopi raam mahimaa muniraayaa",
+        "Siv upadesu karat kari daayaa",
+        "Raamu kavan prabhu poochhaun tohee",
+        "Kahia bujhaai kripaanidhi mohee"
+      ],
+      "meaningHi": "हे मुनिराज! वह भी राम (नाम) की ही महिमा है, क्योंकि शिवजी महाराज दया करके (काशी में मरने वाले जीव को) राम नाम का ही उपदेश करते हैं (इसी से उनको परम पद मिलता है)। हे प्रभो! मैं आपसे पूछता हूँ कि वे राम कौन हैं? हे कृपानिधान! मुझे समझाकर कहिए।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0297",
+      "section": "chaupai",
+      "stanza": 46,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ४६·४",
+      "labelEn": "Chaupai · 46·4",
+      "lines": [
+        "एक राम अवधेस कुमारा।",
+        "तिन्ह कर चरित बिदित संसारा॥",
+        "नारि बिरहँ दुखु लहेउ अपारा।",
+        "भयउ रोषु रन रावनु मारा॥"
+      ],
+      "linesEn": [
+        "Ek raam avadhes kumaaraa",
+        "Tinh kar charit bidit sansaaraa",
+        "Naari birahan dukhu laheu apaaraa",
+        "Bhayau roshu ran raavanu maaraa"
+      ],
+      "meaningHi": "एक राम तो अवध नरेश दशरथजी के कुमार हैं, उनका चरित्र सारा संसार जानता है। उन्होंने स्त्री के विरह में अपार दुःख उठाया और क्रोध आने पर युद्ध में रावण को मार डाला।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0298",
+      "section": "doha",
+      "stanza": 46,
+      "numInSection": 46,
+      "subSuffix": "",
+      "labelHi": "दोहा · ४६",
+      "labelEn": "Doha · 46",
+      "lines": [
+        "प्रभु सोइ राम कि अपर कोउ जाहि जपत त्रिपुरारि।",
+        "सत्यधाम सर्बग्य तुम्ह कहहु बिबेकु बिचारि॥"
+      ],
+      "linesEn": [
+        "Prabhu soi raam ki apar kou jaahi japat tripuraari",
+        "Satyadhaam sarbagya tumh kahahu bibeku bichaari"
+      ],
+      "meaningHi": "हे प्रभो! वही राम हैं या और कोई दूसरे हैं, जिनको शिवजी जपते हैं? आप सत्य के धाम हैं और सब कुछ जानते हैं, ज्ञान विचार कर कहिए।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0299",
+      "section": "chaupai",
+      "stanza": 47,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ४७·१",
+      "labelEn": "Chaupai · 47·1",
+      "lines": [
+        "जैसें मिटै मोर भ्रम भारी।",
+        "कहहु सो कथा नाथ बिस्तारी॥",
+        "जागबलिक बोले मुसुकाई।",
+        "तुम्हहि बिदित रघुपति प्रभुताई॥"
+      ],
+      "linesEn": [
+        "Jaisen mitai mor bhram bhaaree",
+        "Kahahu so kathaa naath bistaaree",
+        "Jaagabalik bole musukaaee",
+        "Tumhahi bidit raghupati prabhutaaee"
+      ],
+      "meaningHi": "हे नाथ! जिस प्रकार से मेरा यह भारी भ्रम मिट जाए, आप वही कथा विस्तारपूर्वक कहिए। इस पर याज्ञवल्क्यजी मुस्कुराकर बोले, श्री रघुनाथजी की प्रभुता को तुम जानते हो।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0300",
+      "section": "chaupai",
+      "stanza": 47,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ४७·२",
+      "labelEn": "Chaupai · 47·2",
+      "lines": [
+        "रामभगत तुम्ह मन क्रम बानी।",
+        "चतुराई तुम्हारि मैं जानी॥",
+        "चाहहु सुनै राम गुन गूढ़ा कीन्हिहु प्रस्न मनहुँ अति मूढ़ा॥"
+      ],
+      "linesEn": [
+        "Raamabhagat tumh man kram baanee",
+        "Chaturaaee tumhaari main jaanee",
+        "Chaahahu sunai raam gun goorhaa keenhihu prasn manahun ati moorhaa"
+      ],
+      "meaningHi": "तुम मन, वचन और कर्म से श्री रामजी के भक्त हो। तुम्हारी चतुराई को मैं जान गया। तुम श्री रामजी के रहस्यमय गुणों को सुनना चाहते हो, इसी से तुमने ऐसा प्रश्न किया है मानो बड़े ही मूढ़ हो।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0301",
+      "section": "chaupai",
+      "stanza": 47,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ४७·३",
+      "labelEn": "Chaupai · 47·3",
+      "lines": [
+        "तात सुनहु सादर मनु लाई।",
+        "कहउँ राम कै कथा सुहाई॥",
+        "महामोहु महिषेसु बिसाला।",
+        "रामकथा कालिका कराला॥"
+      ],
+      "linesEn": [
+        "Taat sunahu saadar manu laaee",
+        "Kahaun raam kai kathaa suhaaee",
+        "Mahaamohu mahishesu bisaalaa",
+        "Raamakathaa kaalikaa karaalaa"
+      ],
+      "meaningHi": "हे तात! तुम आदरपूर्वक मन लगाकर सुनो, मैं श्री रामजी की सुंदर कथा कहता हूँ। बड़ा भारी अज्ञान विशाल महिषासुर है और श्री रामजी की कथा (उसे नष्ट कर देने वाली) भयंकर कालीजी हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0302",
+      "section": "chaupai",
+      "stanza": 47,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ४७·४",
+      "labelEn": "Chaupai · 47·4",
+      "lines": [
+        "रामकथा ससि किरन समाना।",
+        "संत चकोर करहिं जेहि पाना॥",
+        "ऐसेइ संसय कीन्ह भवानी।",
+        "महादेव तब कहा बखानी॥"
+      ],
+      "linesEn": [
+        "Raamakathaa sasi kiran samaanaa",
+        "Sant chakor karahin jehi paanaa",
+        "Aisei sansaya keenh bhavaanee",
+        "Mahaadev tab kahaa bakhaanee"
+      ],
+      "meaningHi": "श्री रामजी की कथा चंद्रमा की किरणों के समान है, जिसे संत रूपी चकोर सदा पान करते हैं। ऐसा ही संदेह पार्वतीजी ने किया था, तब महादेवजी ने विस्तार से उसका उत्तर दिया था।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0303",
+      "section": "doha",
+      "stanza": 47,
+      "numInSection": 47,
+      "subSuffix": "",
+      "labelHi": "दोहा · ४७",
+      "labelEn": "Doha · 47",
+      "lines": [
+        "कहउँ सो मति अनुहारि अब उमा संभु संबाद।",
+        "भयउ समय जेहि हेतु जेहि सुनु मुनि मिटिहि बिषाद॥"
+      ],
+      "linesEn": [
+        "Kahaun so mati anuhaari ab umaa sanbhu sanbaad",
+        "Bhayau samaya jehi hetu jehi sunu muni mitihi bishaad"
+      ],
+      "meaningHi": "अब मैं अपनी बुद्धि के अनुसार वही उमा और शिवजी का संवाद कहता हूँ। वह जिस समय और जिस हेतु से हुआ, उसे हे मुनि! तुम सुनो, तुम्हारा विषाद मिट जाएगा।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0304",
+      "section": "chaupai",
+      "stanza": 48,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ४८·१",
+      "labelEn": "Chaupai · 48·1",
+      "lines": [
+        "एक बार त्रेता जुग माहीं।",
+        "संभु गए कुंभज रिषि पाहीं॥",
+        "संग सती जगजननि भवानी।",
+        "पूजे रिषि अखिलेस्वर जानी॥"
+      ],
+      "linesEn": [
+        "Ek baar tretaa jug maaheen",
+        "Sanbhu gae kunbhaj rishi paaheen",
+        "Sang satee jagajanani bhavaanee",
+        "Pooje rishi akhilesvar jaanee"
+      ],
+      "meaningHi": "एक बार त्रेता युग में शिवजी अगस्त्य ऋषि के पास गए। उनके साथ जगज्जननी भवानी सतीजी भी थीं। ऋषि ने संपूर्ण जगत् के ईश्वर जानकर उनका पूजन किया।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0305",
+      "section": "chaupai",
+      "stanza": 48,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ४८·२",
+      "labelEn": "Chaupai · 48·2",
+      "lines": [
+        "रामकथा मुनिबर्ज बखानी।",
+        "सुनी महेस परम सुखु मानी॥",
+        "रिषि पूछी हरिभगति सुहाई।",
+        "कही संभु अधिकारी पाई॥"
+      ],
+      "linesEn": [
+        "Raamakathaa munibarj bakhaanee",
+        "Sunee mahes param sukhu maanee",
+        "Rishi poochhee haribhagati suhaaee",
+        "Kahee sanbhu adhikaaree paaee"
+      ],
+      "meaningHi": "मुनिवर अगस्त्यजी ने रामकथा विस्तार से कही, जिसको महेश्वर ने परम सुख मानकर सुना। फिर ऋषि ने शिवजी से सुंदर हरिभक्ति पूछी और शिवजी ने उनको अधिकारी पाकर (रहस्य सहित) भक्ति का निरूपण किया।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0306",
+      "section": "chaupai",
+      "stanza": 48,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ४८·३",
+      "labelEn": "Chaupai · 48·3",
+      "lines": [
+        "कहत सुनत रघुपति गुन गाथा।",
+        "कछु दिन तहाँ रहे गिरिनाथा॥",
+        "मुनि सन बिदा मागि त्रिपुरारी।",
+        "चले भवन सँग दच्छकुमारी॥"
+      ],
+      "linesEn": [
+        "Kahat sunat raghupati gun gaathaa",
+        "Kachhu din tahaan rahe girinaathaa",
+        "Muni san bidaa maagi tripuraaree",
+        "Chale bhavan sang dachchhakumaaree"
+      ],
+      "meaningHi": "श्री रघुनाथजी के गुणों की कथाएँ कहते-सुनते कुछ दिनों तक शिवजी वहाँ रहे। फिर मुनि से विदा माँगकर शिवजी दक्षकुमारी सतीजी के साथ घर (कैलास) को चले।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0307",
+      "section": "chaupai",
+      "stanza": 48,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ४८·४",
+      "labelEn": "Chaupai · 48·4",
+      "lines": [
+        "तेहि अवसर भंजन महिभारा।",
+        "हरि रघुबंस लीन्ह अवतारा॥",
+        "पिता बचन तजि राजु उदासी।",
+        "दंडक बन बिचरत अबिनासी॥"
+      ],
+      "linesEn": [
+        "Tehi avasar bhanjan mahibhaaraa",
+        "Hari raghubans leenh avataaraa",
+        "Pitaa bachan taji raaju udaasee",
+        "Dandak ban bicharat abinaasee"
+      ],
+      "meaningHi": "उन्हीं दिनों पृथ्वी का भार उतारने के लिए श्री हरि ने रघुवंश में अवतार लिया था। वे अविनाशी भगवान् उस समय पिता के वचन से राज्य का त्याग करके तपस्वी या साधु वेश में दण्डकवन में विचर रहे थे।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0308",
+      "section": "doha",
+      "stanza": 48,
+      "numInSection": 48,
+      "subSuffix": "क",
+      "labelHi": "दोहा · ४८क",
+      "labelEn": "Doha · 48a",
+      "lines": [
+        "हृदयँ बिचारत जात हर केहि बिधि दरसनु होइ।",
+        "गुप्त रूप अवतरेउ प्रभु गएँ जान सबु कोइ॥"
+      ],
+      "linesEn": [
+        "Hridayan bichaarat jaat har kehi bidhi darasanu hoi",
+        "Gupt roop avatareu prabhu gaen jaan sabu koi"
+      ],
+      "meaningHi": "शिवजी हृदय में विचारते जा रहे थे कि भगवान् के दर्शन मुझे किस प्रकार हों। प्रभु ने गुप्त रूप से अवतार लिया है, मेरे जाने से सब लोग जान जाएँगे।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0309",
+      "section": "sortha",
+      "stanza": 48,
+      "numInSection": 48,
+      "subSuffix": "ख",
+      "labelHi": "सोरठा · ४८ख",
+      "labelEn": "Soratha · 48b",
+      "lines": [
+        "संकर उर अति छोभु सती न जानहिं मरमु सोइ।",
+        "तुलसी दरसन लोभु मन डरु लोचन लालची॥"
+      ],
+      "linesEn": [
+        "Sankar ur ati chhobhu satee na jaanahin maramu soi",
+        "Tulasee darasan lobhu man daru lochan laalachee"
+      ],
+      "meaningHi": "श्री शंकरजी के हृदय में इस बात को लेकर बड़ी खलबली उत्पन्न हो गई, परन्तु सतीजी इस भेद को नहीं जानती थीं। तुलसीदासजी कहते हैं कि शिवजी के मन में (भेद खुलने का) डर था, परन्तु दर्शन के लोभ से उनके नेत्र ललचा रहे थे।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0310",
+      "section": "chaupai",
+      "stanza": 49,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ४९·१",
+      "labelEn": "Chaupai · 49·1",
+      "lines": [
+        "रावन मरन मनुज कर जाचा।",
+        "प्रभु बिधि बचनु कीन्ह चह साचा॥",
+        "जौं नहिं जाउँ रहइ पछितावा।",
+        "करत बिचारु न बनत बनावा॥"
+      ],
+      "linesEn": [
+        "Raavan maran manuj kar jaachaa",
+        "Prabhu bidhi bachanu keenh chah saachaa",
+        "Jaun nahin jaaun rahai pachhitaavaa",
+        "Karat bichaaru na banat banaavaa"
+      ],
+      "meaningHi": "रावण ने (ब्रह्माजी से) अपनी मृत्यु मनुष्य के हाथ से माँगी थी। ब्रह्माजी के वचनों को प्रभु सत्य करना चाहते हैं। मैं जो पास नहीं जाता हूँ तो बड़ा पछतावा रह जाएगा। इस प्रकार शिवजी विचार करते थे, परन्तु कोई भी युक्ति ठीक नहीं बैठती थी।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0311",
+      "section": "chaupai",
+      "stanza": 49,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ४९·२",
+      "labelEn": "Chaupai · 49·2",
+      "lines": [
+        "ऐहि बिधि भए सोचबस ईसा।",
+        "तेही समय जाइ दससीसा॥",
+        "लीन्ह नीच मारीचहि संगा।",
+        "भयउ तुरउ सोइ कपट कुरंगा॥"
+      ],
+      "linesEn": [
+        "Aihi bidhi bhae sochabas eesaa",
+        "Tehee samaya jaai dasaseesaa",
+        "Leenh neech maareechahi sangaa",
+        "Bhayau turau soi kapat kurangaa"
+      ],
+      "meaningHi": "इस प्रकार महादेवजी चिन्ता के वश हो गए। उसी समय नीच रावण ने जाकर मारीच को साथ लिया और वह (मारीच) तुरंत कपट मृग बन गया।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0312",
+      "section": "chaupai",
+      "stanza": 49,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ४९·३",
+      "labelEn": "Chaupai · 49·3",
+      "lines": [
+        "करि छलु मूढ़ हरी बैदेही।",
+        "प्रभु प्रभाउ तस बिदित न तेही॥",
+        "मृग बधि बंधु सहित हरि आए।",
+        "आश्रमु देखि नयन जल छाए॥"
+      ],
+      "linesEn": [
+        "Kari chhalu moorh haree baidehee",
+        "Prabhu prabhaau tas bidit na tehee",
+        "Mrig badhi bandhu sahit hari aae",
+        "Aashramu dekhi nayan jal chhaae"
+      ],
+      "meaningHi": "मूर्ख (रावण) ने छल करके सीताजी को हर लिया। उसे श्री रामचंद्रजी के वास्तविक प्रभाव का कुछ भी पता न था। मृग को मारकर भाई लक्ष्मण सहित श्री हरि आश्रम में आए और उसे खाली देखकर (अर्थात् वहाँ सीताजी को न पाकर) उनके नेत्रों में आँसू भर आए।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0313",
+      "section": "chaupai",
+      "stanza": 49,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ४९·४",
+      "labelEn": "Chaupai · 49·4",
+      "lines": [
+        "बिरह बिकल नर इव रघुराई।",
+        "खोजत बिपिन फिरत दोउ भाई॥",
+        "कबहूँ जोग बियोग न जाकें।",
+        "देखा प्रगट बिरह दुखु ताकें॥"
+      ],
+      "linesEn": [
+        "Birah bikal nar iv raghuraaee",
+        "Khojat bipin phirat dou bhaaee",
+        "Kabahoon jog biyog na jaaken",
+        "Dekhaa pragat birah dukhu taaken"
+      ],
+      "meaningHi": "श्री रघुनाथजी मनुष्यों की भाँति विरह से व्याकुल हैं और दोनों भाई वन में सीता को खोजते हुए फिर रहे हैं। जिनके कभी कोई संयोग-वियोग नहीं है, उनमें प्रत्यक्ष विरह का दुःख देखा गया।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0314",
+      "section": "doha",
+      "stanza": 49,
+      "numInSection": 49,
+      "subSuffix": "",
+      "labelHi": "दोहा · ४९",
+      "labelEn": "Doha · 49",
+      "lines": [
+        "अति बिचित्र रघुपति चरित जानहिं परम सुजान।",
+        "जे मतिमंद बिमोह बस हृदयँ धरहिं कछु आन॥"
+      ],
+      "linesEn": [
+        "Ati bichitr raghupati charit jaanahin param sujaan",
+        "Je matimand bimoh bas hridayan dharahin kachhu aan"
+      ],
+      "meaningHi": "श्री रघुनाथजी का चरित्र बड़ा ही विचित्र है, उसको पहुँचे हुए ज्ञानीजन ही जानते हैं। जो मंदबुद्धि हैं, वे तो विशेष रूप से मोह के वश होकर हृदय में कुछ दूसरी ही बात समझ बैठते हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0315",
+      "section": "chaupai",
+      "stanza": 50,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ५०·१",
+      "labelEn": "Chaupai · 50·1",
+      "lines": [
+        "संभु समय तेहि रामहि देखा।",
+        "उपजा हियँ अति हरषु बिसेषा ॥",
+        "भरि लोचन छबिसिंधु निहारी।",
+        "कुसमय जानि न कीन्हि चिन्हारी॥"
+      ],
+      "linesEn": [
+        "Sanbhu samaya tehi raamahi dekhaa",
+        "Upajaa hiyan ati harashu biseshaa",
+        "Bhari lochan chhabisindhu nihaaree",
+        "Kusamaya jaani na keenhi chinhaaree"
+      ],
+      "meaningHi": "श्री शिवजी ने उसी अवसर पर श्री रामजी को देखा और उनके हृदय में बहुत भारी आनंद उत्पन्न हुआ। उन शोभा के समुद्र (श्री रामचंद्रजी) को शिवजी ने नेत्र भरकर देखा, परन्तु अवसर ठीक न जानकर परिचय नहीं किया।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0316",
+      "section": "chaupai",
+      "stanza": 50,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ५०·२",
+      "labelEn": "Chaupai · 50·2",
+      "lines": [
+        "जय सच्चिदानंद जग पावन।",
+        "अस कहि चलेउ मनोज नसावन॥",
+        "चले जात सिव सती समेता।",
+        "पुनि पुनि पुलकत कृपानिकेता॥"
+      ],
+      "linesEn": [
+        "Jaya sachchidaanand jag paavan",
+        "As kahi chaleu manoj nasaavan",
+        "Chale jaat siv satee sametaa",
+        "Puni puni pulakat kripaaniketaa"
+      ],
+      "meaningHi": "जगत् को पवित्र करने वाले सच्चिदानंद की जय हो, इस प्रकार कहकर कामदेव का नाश करने वाले श्री शिवजी चल पड़े। कृपानिधान शिवजी बार-बार आनंद से पुलकित होते हुए सतीजी के साथ चले जा रहे थे।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0317",
+      "section": "chaupai",
+      "stanza": 50,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ५०·३",
+      "labelEn": "Chaupai · 50·3",
+      "lines": [
+        "सतीं सो दसा संभु कै देखी।",
+        "उर उपजा संदेहु बिसेषी॥",
+        "संकरु जगतबंद्य जगदीसा।",
+        "सुर नर मुनि सब नावत सीसा॥"
+      ],
+      "linesEn": [
+        "Sateen so dasaa sanbhu kai dekhee",
+        "Ur upajaa sandehu biseshee",
+        "Sankaru jagatabandya jagadeesaa",
+        "Sur nar muni sab naavat seesaa"
+      ],
+      "meaningHi": "सतीजी ने शंकरजी की वह दशा देखी तो उनके मन में बड़ा संदेह उत्पन्न हो गया। (वे मन ही मन कहने लगीं कि) शंकरजी की सारा जगत् वंदना करता है, वे जगत् के ईश्वर हैं, देवता, मनुष्य, मुनि सब उनके प्रति सिर नवाते हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0318",
+      "section": "chaupai",
+      "stanza": 50,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ५०·४",
+      "labelEn": "Chaupai · 50·4",
+      "lines": [
+        "तिन्ह नृपसुतहि कीन्ह परनामा।",
+        "कहि सच्चिदानंद परधामा॥",
+        "भए मगन छबि तासु बिलोकी।",
+        "अजहुँ प्रीति उर रहति न रोकी॥"
+      ],
+      "linesEn": [
+        "Tinh nripasutahi keenh paranaamaa",
+        "Kahi sachchidaanand paradhaamaa",
+        "Bhae magan chhabi taasu bilokee",
+        "Ajahun preeti ur rahati na rokee"
+      ],
+      "meaningHi": "उन्होंने एक राजपुत्र को सच्चिदानंद परधाम कहकर प्रणाम किया और उसकी शोभा देखकर वे इतने प्रेममग्न हो गए कि अब तक उनके हृदय में प्रीति रोकने से भी नहीं रुकती।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-0319",
+      "section": "doha",
+      "stanza": 50,
+      "numInSection": 50,
+      "subSuffix": "",
+      "labelHi": "दोहा · ५०",
+      "labelEn": "Doha · 50",
+      "lines": [
+        "ब्रह्म जो ब्यापक बिरज अज अकल अनीह अभेद।",
+        "सो कि देह धरि होइ नर जाहि न जानत बेद॥"
+      ],
+      "linesEn": [
+        "Brahm jo byaapak biraj aj akal aneeh abhed",
+        "So ki deh dhari hoi nar jaahi na jaanat bed"
+      ],
+      "meaningHi": "जो ब्रह्म सर्वव्यापक, मायारहित, अजन्मा, अगोचर, इच्छारहित और भेदरहित है और जिसे वेद भी नहीं जानते, क्या वह देह धारण करके मनुष्य हो सकता है?",
+      "meaningEn": ""
+    }
+  ]
+}

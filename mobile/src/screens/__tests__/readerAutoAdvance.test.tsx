@@ -83,6 +83,12 @@ type ReaderCase = {
 // Every multi-subsection reader. Adding a new chaptered reader? Add it here so
 // the auto-advance contract is enforced for it too.
 const READERS: ReaderCase[] = [
+  {
+    name: 'Ramcharitmanas',
+    routeName: 'RamcharitmanasReader',
+    Screen: require('../RamcharitmanasReaderScreen').default,
+    chapterCount: require('@/data/ramcharitmanas').ramcharitmanasChaptersManifest.length,
+  },
   { name: 'Garud Puran', routeName: 'GarudPuranReader', Screen: require('../GarudPuranReaderScreen').default, chapterCount: 12 },
   {
     name: 'Durga Stotram',
@@ -195,6 +201,26 @@ test('reaching the next-transition page auto-navigates to the next chapter', () 
     const [routeName, params] = navigation.replace.mock.calls[0];
     assert.equal(routeName, 'DurgaStotramReader');
     assert.equal(params.chapter, 2);
+  } finally {
+    jest.useRealTimers();
+  }
+});
+
+test('Manas cancels a pending jump across kand boundaries on reversal or Back', () => {
+  jest.useFakeTimers();
+  const Screen = require('../RamcharitmanasReaderScreen').default;
+  const { list, data, navigation, tree } = renderAt(Screen, 'RamcharitmanasReader', 37);
+  const show = (index: number) => list.props.onViewableItemsChanged({ viewableItems: [{ index, item: data[index] }] });
+  try {
+    expect(data.at(-1)).toMatchObject({ nextChapter: 38 });
+    act(() => show(data.length - 1));
+    act(() => show(data.length - 2));
+    act(() => jest.advanceTimersByTime(500));
+    expect(navigation.replace).not.toHaveBeenCalled();
+    act(() => show(data.length - 1));
+    act(() => tree.unmount());
+    act(() => jest.advanceTimersByTime(500));
+    expect(navigation.replace).not.toHaveBeenCalled();
   } finally {
     jest.useRealTimers();
   }

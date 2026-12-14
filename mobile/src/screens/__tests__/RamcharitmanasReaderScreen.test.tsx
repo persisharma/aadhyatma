@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import React, * as mockReact from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
-import { Text, View as mockView } from 'react-native';
+import { FlatList, Text, View as mockView } from 'react-native';
 
 jest.mock('expo-haptics', () => ({
   ImpactFeedbackStyle: { Light: 'Light', Medium: 'Medium' },
@@ -79,4 +79,26 @@ test('renders the first Ramcharitmanas verse without throwing', () => {
     .join(' ');
 
   assert.ok(renderedText.includes(firstVerse.lines[0]));
+});
+
+test('reaches the final Uttar Kand shloka with its meaning and no next transition', () => {
+  const last = getActualData.getRamcharitmanasChapter(109);
+  const page = last.verses[last.verseCount - 1];
+  const finalRoute = { ...route, params: { chapter: 109, initialIndex: last.verseCount - 1 } };
+  let tree!: TestRenderer.ReactTestRenderer;
+  act(() => {
+    tree = TestRenderer.create(
+      <GitaLanguageProvider initialLang="hi">
+        <ShareProvider><RamcharitmanasReaderScreen navigation={navigation} route={finalRoute} /></ShareProvider>
+      </GitaLanguageProvider>,
+    );
+  });
+  const list = tree.root.findByType(FlatList);
+  expect(list.props.data.at(-1)).toBe(page);
+  expect(list.props.initialScrollIndex).toBe(last.verseCount);
+  expect(list.props.data[0]).toMatchObject({ prevChapter: 108 });
+  const rendered = tree.root.findAllByType(Text).flatMap(n => n.props.children).join(' ');
+  expect(rendered).toContain(page.lines[0]);
+  expect(rendered).toContain(page.meaningHi.slice(0, 24));
+  act(() => tree.unmount());
 });

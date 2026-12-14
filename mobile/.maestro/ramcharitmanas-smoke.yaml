@@ -1,0 +1,25 @@
+appId: com.prashantsharma.vedansh
+---
+- runFlow: _launch.yaml
+- runFlow: _open-reading-library.yaml
+- scrollUntilVisible:
+    element: { id: library-granth-ramcharitmanas }
+    direction: DOWN
+- tapOn: { id: library-granth-ramcharitmanas }
+- tapOn: { text: "Start over from the beginning", optional: true }
+- tapOn: { id: lang-toggle-en }
+- tapOn: { id: manas-part-1-1 }
+- assertVisible: '(?s).*varnānāmarthasanghānām.*'
+- tapOn: "Back to chapters"
+- tapOn: { id: manas-kanda-picker }
+- scrollUntilVisible:
+    element: { id: manas-kanda-7 }
+    direction: DOWN
+- tapOn: { id: manas-kanda-7 }
+- scrollUntilVisible:
+    element: { id: manas-part-7-13 }
+    direction: DOWN
+- tapOn: { id: manas-part-7-13 }
+- assertVisible: '(?s).*Hindi meaning.*'
+- tapOn: "Back to chapters"
+- assertVisible: { id: manas-part-7-13 }

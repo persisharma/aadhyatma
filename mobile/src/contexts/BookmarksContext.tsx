@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { canonicalBookmarkId, canonicalSourceId } from '@/data/sourceIdMigration';
+import { canonicalBookmarkId, canonicalSourceId, migrateManasPosition } from '@/data/sourceIdMigration';
 import { reportRatingAsk } from '@/contexts/ratingAsk';
 import { setItemWithRetry, showBookmarksLoadingNotice, showNotice, bookmarksReadError, bookmarksRetryHint } from '@/utils/persistWithRetry';
 import type { TabParamList } from '@/navigation/types';
@@ -59,10 +59,11 @@ function migrate(list: unknown): { items: BookmarkRef[]; changed: boolean } {
         typeof raw.previewHi !== 'string' || typeof raw.previewEn !== 'string') {
       throw new Error('Unsupported saved verse');
     }
-    const item: BookmarkRef = raw;
+    const item = migrateManasPosition<BookmarkRef>(raw);
     const newSourceId = canonicalSourceId(item.sourceId);
-    const newId = canonicalBookmarkId(item.id, newSourceId);
-    const rewritten = newSourceId !== item.sourceId || newId !== item.id;
+    const newId = item === raw ? canonicalBookmarkId(item.id, newSourceId)
+      : `${newSourceId}:${item.chapter}:${item.verseIndex}`;
+    const rewritten = item !== raw || newSourceId !== item.sourceId || newId !== item.id;
     if (rewritten) changed = true;
     // De-dup: if migration produces an id that already exists (because the
     // user re-bookmarked the same verse under the canonical id after install),

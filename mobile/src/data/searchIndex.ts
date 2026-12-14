@@ -87,7 +87,6 @@ import {
 import {
   getRamcharitmanasChapter,
   ramcharitmanasChaptersManifest,
-  type RamcharitmanasVerse,
 } from './ramcharitmanas';
 import {
   valmikiRamayanDailySelection,
@@ -915,25 +914,29 @@ function* pushChapteredRamcharitmanas(
 ) {
   for (const ch of ramcharitmanasChaptersManifest) {
     const chapter = getRamcharitmanasChapter(ch.chapter);
-    chapter.verses.forEach((v: RamcharitmanasVerse, idx) => {
-      out.push(
-        makeVerseEntry({
-          sourceId: entry.id,
-          sectionNameHi: entry.nameHi,
-          sectionNameEn: entry.nameEn,
-          chapter: ch.chapter,
-          verseIndex: idx,
-          labelHi: v.labelHi,
-          labelEn: v.labelEn,
-          linesHi: v.lines,
-          linesEn: v.linesEn,
-          meaningHi: v.meaningHi,
-          meaningEn: v.meaningEn,
-        })
-      );
-    });
-    // One chapter per unit: a whole corpus in one go is a dropped frame.
-    yield;
+    // Doha numbers restart within each Kand. Display that context while
+    // routing to the actual part and zero-based page, including late parts.
+    const kandHi = ch.titleHi.split(' · ')[0];
+    const kandEn = ch.titleEn.split(' · ')[0];
+    for (const [idx, v] of chapter.verses.entries()) {
+      out.push(makeVerseEntry({
+        sourceId: entry.id,
+        sectionNameHi: entry.nameHi,
+        sectionNameEn: entry.nameEn,
+        chapter: ch.chapter,
+        verseIndex: idx,
+        labelHi: `${kandHi} · ${v.labelHi}`,
+        labelEn: `${kandEn} · ${v.labelEn}`,
+        linesHi: v.lines,
+        linesEn: v.linesEn,
+        readerLines: (['en', 'gu', 'kn', 'te'] as const).flatMap(lang =>
+          verseLinesByLang(lang, v.lines, v.linesEn, v.labelHi)),
+        meaningHi: v.meaningHi,
+        // The reader falls back to Hindi. Index that explanation only once.
+        meaningEn: v.meaningEn === v.meaningHi ? '' : v.meaningEn,
+      }));
+      yield;
+    }
   }
 }
 

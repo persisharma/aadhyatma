@@ -686,8 +686,8 @@ assert.equal(libraryById.get('sundarkand')?.sub, '16 अनुभाग · 354 �
 const ramcharitmanas = libraryById.get('ramcharitmanas');
 assert.equal(ramcharitmanas?.nameHi, 'रामचरितमानस');
 assert.equal(ramcharitmanas?.nameEn, 'Ramcharitmanas');
-assert.match(ramcharitmanas?.sub || '', /^मंगलाचरण · /);
-assert.match(ramcharitmanas?.subEn || '', /^Mangalacharan · /);
+assert.match(ramcharitmanas?.sub || '', /^७ काण्ड · /);
+assert.match(ramcharitmanas?.subEn || '', /^7 Kands · /);
 assert.doesNotMatch(ramcharitmanas?.sub || '', /अंश|Excerpt/i);
 assert.doesNotMatch(libraryById.get('vishnu-sahasranama')?.nameHi || '', /अंश/);
 for (const id of ['lalita-sahasranama', 'vishnu-sahasranama']) {

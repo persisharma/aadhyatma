@@ -59,7 +59,7 @@ export const devotionalScenes: Readonly<Record<string, readonly SceneRange[]>> =
   ramcharitmanas: [
     inChapter(1, 'shiva-parvati', 1), inChapter(1, 'shiva', 2),
     inChapter(1, 'ganesha', 7), inChapter(1, 'vishnu', 9), inChapter(1, 'shiva', 10),
-    inChapter(1, 'ram-darbar', 18),
+    inChapter(2, 'ram-darbar', 44),
   ],
   'rama-raksha-stotra': [
     scene('rama-sita-lakshmana', 1), scene('shiva', 14), scene('rama-lakshmana', 16, 21),

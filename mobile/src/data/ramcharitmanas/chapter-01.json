@@ -1,21 +1,26 @@
 {
   "chapter": 1,
-  "titleHi": "मंगलाचरण",
-  "titleEn": "Mangalacharan",
-  "verseCount": 19,
+  "kanda": 1,
+  "part": 1,
+  "titleHi": "बालकाण्ड · मंगलाचरण",
+  "titleEn": "Bal Kand · Mangalacharan",
+  "verseCount": 18,
+  "first": 0,
+  "last": 0,
   "source": {
-    "baseText": "Ramcharitmanas Balkand Mangalacharan by Goswami Tulsidas.",
+    "baseText": "Goswami Tulsidas, Shri Ramcharitmanas. Hindi bhavarth transcription collated with Gita Press scan and IIT Kanpur text via WirelessAlien. Editorial repairs documented in docs/content-parity/ramcharitmanas.md.",
+    "retrievedOn": "2026-12-14",
     "referenceUrls": [
-      "https://hi.wikisource.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%9A%E0%A4%B0%E0%A4%BF%E0%A4%A4%E0%A4%AE%E0%A4%BE%E0%A4%A8%E0%A4%B8",
-      "https://www.ramcharitmanas.iitk.ac.in/"
-    ],
-    "retrievedOn": "2026-05-30"
+      "https://archive.org/details/shri-ramcharitmanas-gita-press-hindi",
+      "https://github.com/WirelessAlien/Ramcharitmanas/tree/a8734282b3f95648032a53447f08ad77acb2ecd4/main/data/verses",
+      "https://github.com/qtpjugul/ramcharitmanasData/blob/06205c45024127227b0615e3eac7354cfc5b8119/balkand.json"
+    ]
   },
   "verses": [
     {
       "id": "shloka-01",
       "section": "shloka",
-      "stanza": 1,
+      "stanza": 0,
       "numInSection": 1,
       "subSuffix": "",
       "labelHi": "श्लोक · १",
@@ -34,7 +39,7 @@
     {
       "id": "shloka-02",
       "section": "shloka",
-      "stanza": 2,
+      "stanza": 0,
       "numInSection": 2,
       "subSuffix": "",
       "labelHi": "श्लोक · २",
@@ -53,7 +58,7 @@
     {
       "id": "shloka-03",
       "section": "shloka",
-      "stanza": 3,
+      "stanza": 0,
       "numInSection": 3,
       "subSuffix": "",
       "labelHi": "श्लोक · ३",
@@ -72,7 +77,7 @@
     {
       "id": "shloka-04",
       "section": "shloka",
-      "stanza": 4,
+      "stanza": 0,
       "numInSection": 4,
       "subSuffix": "",
       "labelHi": "श्लोक · ४",
@@ -91,7 +96,7 @@
     {
       "id": "shloka-05",
       "section": "shloka",
-      "stanza": 5,
+      "stanza": 0,
       "numInSection": 5,
       "subSuffix": "",
       "labelHi": "श्लोक · ५",
@@ -110,7 +115,7 @@
     {
       "id": "shloka-06",
       "section": "shloka",
-      "stanza": 6,
+      "stanza": 0,
       "numInSection": 6,
       "subSuffix": "",
       "labelHi": "श्लोक · ६",
@@ -133,7 +138,7 @@
     {
       "id": "shloka-07",
       "section": "shloka",
-      "stanza": 7,
+      "stanza": 0,
       "numInSection": 7,
       "subSuffix": "",
       "labelHi": "श्लोक · ७",
@@ -156,7 +161,7 @@
     {
       "id": "sortha-01",
       "section": "sortha",
-      "stanza": 1,
+      "stanza": 0,
       "numInSection": 1,
       "subSuffix": "",
       "labelHi": "सोरठा · १",
@@ -175,7 +180,7 @@
     {
       "id": "sortha-02",
       "section": "sortha",
-      "stanza": 2,
+      "stanza": 0,
       "numInSection": 2,
       "subSuffix": "",
       "labelHi": "सोरठा · २",
@@ -194,7 +199,7 @@
     {
       "id": "sortha-03",
       "section": "sortha",
-      "stanza": 3,
+      "stanza": 0,
       "numInSection": 3,
       "subSuffix": "",
       "labelHi": "सोरठा · ३",
@@ -213,7 +218,7 @@
     {
       "id": "sortha-04",
       "section": "sortha",
-      "stanza": 4,
+      "stanza": 0,
       "numInSection": 4,
       "subSuffix": "",
       "labelHi": "सोरठा · ४",
@@ -231,12 +236,12 @@
     },
     {
       "id": "doha-01",
-      "section": "doha",
-      "stanza": 1,
-      "numInSection": 1,
+      "section": "sortha",
+      "stanza": 0,
+      "numInSection": 5,
       "subSuffix": "",
-      "labelHi": "दोहा",
-      "labelEn": "Doha",
+      "labelHi": "सोरठा · ५",
+      "labelEn": "Soratha · 5",
       "lines": [
         "बंदउँ गुरु पद कंज कृपा सिंधु नररूप हरि।",
         "महामोह तम पुंज जासु बचन रबि कर निकर॥"
@@ -254,8 +259,8 @@
       "stanza": 1,
       "numInSection": 1,
       "subSuffix": "",
-      "labelHi": "चौपाई · १",
-      "labelEn": "Chaupai · 1",
+      "labelHi": "चौपाई · १·१क",
+      "labelEn": "Chaupai · 1·1a",
       "lines": [
         "बंदउँ गुरु पद पदुम परागा।",
         "सुरुचि सुबास सरस अनुरागा॥"
@@ -270,11 +275,11 @@
     {
       "id": "chaupai-02",
       "section": "chaupai",
-      "stanza": 2,
+      "stanza": 1,
       "numInSection": 2,
       "subSuffix": "",
-      "labelHi": "चौपाई · २",
-      "labelEn": "Chaupai · 2",
+      "labelHi": "चौपाई · १·१ख",
+      "labelEn": "Chaupai · 1·1b",
       "lines": [
         "अमिअ मूरिमय चूरन चारू।",
         "समन सकल भव रुज परिवारू॥"
@@ -289,11 +294,11 @@
     {
       "id": "chaupai-03",
       "section": "chaupai",
-      "stanza": 3,
+      "stanza": 1,
       "numInSection": 3,
       "subSuffix": "",
-      "labelHi": "चौपाई · ३",
-      "labelEn": "Chaupai · 3",
+      "labelHi": "चौपाई · १·२क",
+      "labelEn": "Chaupai · 1·2a",
       "lines": [
         "सुकृति संभु तन बिमल बिभूती।",
         "मंजुल मंगल मोद प्रसूती॥"
@@ -308,11 +313,11 @@
     {
       "id": "chaupai-04",
       "section": "chaupai",
-      "stanza": 4,
+      "stanza": 1,
       "numInSection": 4,
       "subSuffix": "",
-      "labelHi": "चौपाई · ४",
-      "labelEn": "Chaupai · 4",
+      "labelHi": "चौपाई · १·२ख",
+      "labelEn": "Chaupai · 1·2b",
       "lines": [
         "जन मन मंजु मुकुर मल हरनी।",
         "किएँ तिलक गुन गन बस करनी॥"
@@ -327,11 +332,11 @@
     {
       "id": "chaupai-05",
       "section": "chaupai",
-      "stanza": 5,
+      "stanza": 1,
       "numInSection": 5,
       "subSuffix": "",
-      "labelHi": "चौपाई · ५",
-      "labelEn": "Chaupai · 5",
+      "labelHi": "चौपाई · १·३क",
+      "labelEn": "Chaupai · 1·3a",
       "lines": [
         "श्रीगुरु पद नख मनि गन जोती।",
         "सुमिरत दिव्य दृष्टि हिय होती॥"
@@ -346,11 +351,11 @@
     {
       "id": "chaupai-06",
       "section": "chaupai",
-      "stanza": 6,
+      "stanza": 1,
       "numInSection": 6,
       "subSuffix": "",
-      "labelHi": "चौपाई · ६",
-      "labelEn": "Chaupai · 6",
+      "labelHi": "चौपाई · १·३ख",
+      "labelEn": "Chaupai · 1·3b",
       "lines": [
         "दलन मोह तम सो सप्रकासू।",
         "बड़े भाग उर आवइ जासू॥"
@@ -361,25 +366,6 @@
       ],
       "meaningHi": "मोह-अन्धकार को दलन (नष्ट) करने वाला वह प्रकाश — बड़े भाग्य से ही हृदय में आता है।",
       "meaningEn": "That radiance which destroys the darkness of delusion — comes into the heart only by great fortune."
-    },
-    {
-      "id": "doha-02",
-      "section": "doha",
-      "stanza": 2,
-      "numInSection": 2,
-      "subSuffix": "",
-      "labelHi": "दोहा",
-      "labelEn": "Doha",
-      "lines": [
-        "सिय राममय सब जग जानी।",
-        "करउँ प्रनाम जोरि जुग पानी॥"
-      ],
-      "linesEn": [
-        "Siya raamamay sab jag jaanee",
-        "Karau pranaam jori jug paanee"
-      ],
-      "meaningHi": "सम्पूर्ण जगत को सीता-राममय जानकर दोनों हाथ जोड़कर प्रणाम करता हूँ।",
-      "meaningEn": "Knowing the entire world to be pervaded by Sita and Rama, I bow with both hands joined."
     }
   ]
 }
