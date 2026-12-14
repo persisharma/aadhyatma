@@ -1,0 +1,58 @@
+# Open the approved additions without exporting private data.
+appId: com.prashantsharma.vedansh
+---
+- runFlow: _launch.yaml
+- runFlow: _open-settings.yaml
+- scrollUntilVisible:
+    element: { id: more-backup }
+    centerElement: true
+- tapOn: { id: more-backup }
+- assertVisible: { id: backup-family }
+- scrollUntilVisible:
+    element: { id: backup-export }
+- takeScreenshot: 'e2e-shots/study-backup'
+- assertVisible: { id: backup-export }
+- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ|मागे|వెనుకకు"
+- scrollUntilVisible:
+    element: { id: more-language }
+    centerElement: true
+- tapOn: { id: more-language }
+- assertVisible: { id: save-language }
+- takeScreenshot: 'e2e-shots/study-language'
+- tapOn: "English"
+- waitForAnimationToEnd
+- tapOn: { id: tab-home }
+- waitForAnimationToEnd
+- tapOn: "Sacred Books\\..*Tap to open\\."
+- waitForAnimationToEnd
+- tapOn: "Bhagavad Gītā\\..*Tap to open\\."
+- waitForAnimationToEnd
+- tapOn:
+    text: "Start over from the beginning"
+    optional: true
+- tapOn: "Chapter 1\\..*Tap to open\\."
+- extendedWaitUntil:
+    visible: { id: reading-options }
+    timeout: 15000
+- tapOn: { id: reading-options }
+- assertVisible: { id: reader-focus }
+- takeScreenshot: 'e2e-shots/study-reader'
+- tapOn: "Continuous"
+- scrollUntilVisible:
+    element: { id: reader-focus }
+- tapOn: { id: reader-focus }
+- assertVisible: { id: continuous-verses }
+- tapOn: { id: exit-focus }
+- tapOn: { id: reading-options }
+- tapOn: "Paged"
+- scrollUntilVisible:
+    element: { id: reader-note }
+- tapOn: { id: reader-note }
+- tapOn: { id: private-text }
+- inputText: "Study reminder"
+- takeScreenshot: 'e2e-shots/study-note-keyboard'
+- hideKeyboard
+- scrollUntilVisible:
+    element: { id: save-private-note }
+- tapOn: { id: save-private-note }
+- assertVisible: { id: gita-jump-trigger }

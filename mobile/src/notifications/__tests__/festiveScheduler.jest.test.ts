@@ -70,6 +70,7 @@ describe('scheduleFestiveReminders', () => {
     expect(req.content.title).toBe('दीपावली');
     expect(req.content.body).toContain('महालक्ष्म्यष्टकम्');
     expect(req.content.data).toEqual({
+      fireAt: req.trigger.date.getTime(),
       type: 'festive-reminder',
       ruleId: 'diwali',
       // Baked in, so the deep link cannot be re-pointed by a later catalog edit.

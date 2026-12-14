@@ -63,6 +63,9 @@ appId: com.prashantsharma.vedansh
 # ── Step 4: Open the location picker from the reference line ──
 - tapOn: "Location: .*"
 - waitForAnimationToEnd
+- tapOn: "Change city"
+- waitForAnimationToEnd
+- waitForAnimationToEnd
 - assertVisible: "Choose location"
 - assertVisible: "Use my location"
 - assertVisible: "Search city, village or pincode"
@@ -111,6 +114,9 @@ appId: com.prashantsharma.vedansh
 
 # ── Step 8: A village is found by name (not in the city list, no pincode typed) ──
 - tapOn: "Location: .*"
+- waitForAnimationToEnd
+- tapOn: "Change city"
+- waitForAnimationToEnd
 - waitForAnimationToEnd
 - tapOn: "Search city, village or pincode"
 # Partial again, so the field's value never equals the row's title text.

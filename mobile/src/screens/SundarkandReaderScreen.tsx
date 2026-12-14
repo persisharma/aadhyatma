@@ -33,7 +33,7 @@ import ShareButton from '@/components/ShareButton';
 import JumpToStartButton from '@/components/JumpToStartButton';
 import NextChapterCard from '@/components/NextChapterCard';
 import PrevChapterCard from '@/components/PrevChapterCard';
-import LanguageToggle from '@/components/LanguageToggle';
+import ReaderLanguage from '@/components/study/ReaderLanguage';
 import ReadingProgressBar from '@/components/ReadingProgressBar';
 import AddToRoutineButton from '@/components/AddToRoutineButton';
 import SundarkandVersePage from '@/components/SundarkandVersePage';
@@ -246,7 +246,7 @@ export default function SundarkandReaderScreen({ navigation, route }: Props) {
           <View style={styles.autoSlideSlot}>
             <AutoSlideButton control={autoSlide} floating={false} />
           </View>
-          <LanguageToggle />
+          <ReaderLanguage pause={jump.onOpen} />
           <AddToRoutineButton sourceId="sundarkand" chapter={chapter.chapter} />
           {/* Pinned right so the toggle group stays centred (design.md §56.2). */}
           <View style={styles.readAloudSlot}>

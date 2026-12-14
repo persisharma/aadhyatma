@@ -28,7 +28,7 @@ export function windowState(slot: OccasionWindow, at: Date) {
 
 // Give a reason only for an anchor actually covered by the target tithi.
 // A fallback day, a special multi-clause convention or an unknown rule gets Details.
-export function occasionReason(rule: ObservanceRule, p: PanchangData, lang: Lang) {
+export function occasionAnchor(rule: ObservanceRule, p: PanchangData) {
   if (rule.ruleType !== 'lunar-tithi' || !rule.tithi || !rule.paksha) return;
   const anchor = rule.dayRule === 'madhyahna' ? new Date((+p.sunrise + +p.sunset) / 2)
     : rule.dayRule === 'chandrodaya' ? p.moonrise
@@ -37,6 +37,13 @@ export function occasionReason(rule: ObservanceRule, p: PanchangData, lang: Lang
   const tithi = prevailingTithi(p, anchor);
   const wanted = (rule.paksha === 'krishna' ? 15 : 0) + rule.tithi - 1;
   if (tithi.index !== wanted) return;
+  return {anchor,tithi};
+}
+
+export function occasionReason(rule: ObservanceRule, p: PanchangData, lang: Lang) {
+  const info = occasionAnchor(rule,p);
+  if (!info) return;
+  const {anchor,tithi}=info;
   const [hi, en] = rule.dayRule === 'madhyahna' ? ['मध्याह्न', 'local midday']
     : rule.dayRule === 'chandrodaya' ? ['चंद्रोदय', 'moonrise']
     : ['सूर्योदय', 'sunrise'];

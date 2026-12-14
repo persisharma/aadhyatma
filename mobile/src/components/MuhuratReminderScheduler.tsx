@@ -1,3 +1,4 @@
+import {onScheduleRefresh} from '@/notifications/scheduleAudit';
 import { useEffect, useRef, useState } from 'react';
 import { AppState, type AppStateStatus } from 'react-native';
 import {
@@ -37,6 +38,7 @@ export default function MuhuratReminderScheduler() {
   const { location } = usePanchangLocation();
   const [calendarSystem] = usePanchangCalendarSystem();
   const [foregroundTick, setForegroundTick] = useState(0);
+  useEffect(()=>onScheduleRefresh(()=>setForegroundTick(n=>n+1)),[]);
   const appStateRef = useRef<AppStateStatus>(AppState.currentState);
 
   useEffect(() => {
