@@ -17,6 +17,8 @@ export type HanumanChalisaVerse = {
   /** Authored native meaning translations (native-only; absent/empty → runtime transliteration fallback). */
   meaningGu?: string;
   meaningKn?: string;
+  meaningMr?: string;
+  meaningTe?: string;
 };
 
 export type HanumanChalisaSource = {

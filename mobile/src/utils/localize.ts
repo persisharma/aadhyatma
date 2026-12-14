@@ -131,3 +131,13 @@ export function verseLinesByLang(
   if (lang === 'en') return readableRomanization(verseLinesForDisplay(latinLines, referenceLabel));
   return deva.map((l) => transliterateDevanagari(l, lang));
 }
+
+/** The visible page, read-aloud and both share formats must select identical prose. */
+export function verseMeaningByLang(
+  lang: Lang,
+  verse: import('./regionalMeanings').RegionalMeanings & { meaningHi?: string; meaningEn?: string }
+): string {
+  return meaningByLang(lang, verse.meaningHi ?? '', verse.meaningEn ?? '', {
+    gu: verse.meaningGu, kn: verse.meaningKn, mr: verse.meaningMr, te: verse.meaningTe,
+  });
+}

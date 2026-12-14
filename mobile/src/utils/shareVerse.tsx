@@ -72,9 +72,11 @@ export type ShareableVerse = {
   linesEn: string[];
   meaningHi?: string;
   meaningEn?: string;
-  /** Verified native meaning overrides; when present, gu/kn use these instead of transliterating meaningHi. */
+  /** Verified native meaning overrides; when present, regional languages use these instead of transliterating meaningHi. */
   meaningGu?: string;
   meaningKn?: string;
+  meaningMr?: string;
+  meaningTe?: string;
   /** Title line above the meaning (Gita Saar's theme line); see `ShareCardProps`. */
   meaningTitleHi?: string;
   meaningTitleEn?: string;
@@ -1382,6 +1384,8 @@ export function ShareProvider({ children }: { children: React.ReactNode }) {
                 meaningEn={pending.verse.meaningEn}
                 meaningGu={pending.verse.meaningGu}
                 meaningKn={pending.verse.meaningKn}
+                meaningMr={pending.verse.meaningMr}
+                meaningTe={pending.verse.meaningTe}
                 meaningTitleHi={pending.verse.meaningTitleHi}
                 meaningTitleEn={pending.verse.meaningTitleEn}
                 lang={pending.lang}
@@ -1401,6 +1405,8 @@ export function ShareProvider({ children }: { children: React.ReactNode }) {
                 meaningEn={pending.verse.meaningEn}
                 meaningGu={pending.verse.meaningGu}
                 meaningKn={pending.verse.meaningKn}
+                meaningMr={pending.verse.meaningMr}
+                meaningTe={pending.verse.meaningTe}
                 meaningTitleHi={pending.verse.meaningTitleHi}
                 meaningTitleEn={pending.verse.meaningTitleEn}
                 lang={pending.lang}

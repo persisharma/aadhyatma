@@ -16,7 +16,7 @@
  */
 
 import type { Lang } from '@/data/gita/language';
-import { commentaryByLang, meaningByLang, verseLinesByLang } from '@/utils/localize';
+import { commentaryByLang, verseMeaningByLang, meaningByLang, verseLinesByLang } from '@/utils/localize';
 import { prepareForSpeech } from './pronounce';
 import type { ReadableVerse } from './verseAdapter';
 
@@ -133,10 +133,7 @@ export function buildVerseScript(
     // Gujarati/Kannada prose the page shows rather than a re-scripted fallback.
     push(
       'meaning',
-      meaningByLang(lang, verse.meaningHi, verse.meaningEn, {
-        gu: verse.meaningGu,
-        kn: verse.meaningKn,
-      })
+      verseMeaningByLang(lang, verse)
     );
     if (verse.extraHi || verse.extraEn) {
       push('meaning', meaningByLang(lang, verse.extraHi ?? '', verse.extraEn ?? ''));

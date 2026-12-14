@@ -1,6 +1,6 @@
 import type { UniformVerse } from '@/data/versePool';
 import { devotionalArtForVerse } from '@/data/devotionalShareArt';
-import { contentByLang, meaningByLang, pick, verseLinesByLang } from './localize';
+import { contentByLang, verseMeaningByLang, pick, verseLinesByLang } from './localize';
 import { devotionalCharanRows, paginateDevotional } from './devotionalShareLayout';
 import type { ShareableProse, ShareableProseScope, ShareableVerse } from './shareVerse';
 import { LANG_VALUES } from '@/data/gita/langValues';
@@ -28,7 +28,7 @@ export function devotionalVerseShareable(v: ShareableVerse): ShareableProse {
     const lines = verseLinesByLang(lang, v.linesHi, v.linesEn, v.verseLabelHi), rows = devotionalCharanRows(lang, v.linesHi, lines);
     const parts = paginateDevotional({ art, header, lang,
       verse: lines.join('\n'), verseRows: rows.length > lines.length ? rows : undefined, meaning: [contentByLang(lang, v.meaningTitleHi ?? '', v.meaningTitleEn ?? ''),
-        meaningByLang(lang, v.meaningHi ?? '', v.meaningEn ?? '', { gu: v.meaningGu, kn: v.meaningKn })].filter(Boolean).join('\n') });
+        verseMeaningByLang(lang, v)].filter(Boolean).join('\n') });
     prepared[lang] = { label, header: label, firstLine: lines[0] ?? '', pages: parts.map(part => ({
       title: null, usedDp: 0, devotional: part,
       blocks: [

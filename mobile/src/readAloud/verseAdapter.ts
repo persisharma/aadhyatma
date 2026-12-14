@@ -22,6 +22,8 @@ export type ReadableVerse =
       meaningEn: string;
       meaningGu?: string;
       meaningKn?: string;
+      meaningMr?: string;
+      meaningTe?: string;
       commentaryHi?: readonly string[];
       commentaryEn?: readonly string[];
       /** Sanskar `vidhiHi`/`vidhiEn` — ritual instructions, spoken with the meaning. */
@@ -92,6 +94,8 @@ export function toReadableVerse(item: unknown): ReadableVerse | null {
     meaningEn: str(item.meaningEn),
     meaningGu: optionalStr(item.meaningGu),
     meaningKn: optionalStr(item.meaningKn),
+    meaningMr: optionalStr(item.meaningMr),
+    meaningTe: optionalStr(item.meaningTe),
     commentaryHi: 'commentaryHi' in item ? stringArray(item.commentaryHi) : undefined,
     commentaryEn: 'commentaryEn' in item ? stringArray(item.commentaryEn) : undefined,
     extraHi: optionalStr(item.vidhiHi),

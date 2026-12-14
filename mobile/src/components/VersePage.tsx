@@ -5,7 +5,7 @@ import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
 import {
   verseLinesByLang,
-  meaningByLang,
+  verseMeaningByLang,
   meaningSourceLang,
   contentByLang,
   pick,
@@ -29,6 +29,8 @@ export type VersePageVerse = {
   /** Authored native meaning translations (native-only; absent → transliteration fallback). */
   meaningGu?: string;
   meaningKn?: string;
+  meaningMr?: string;
+  meaningTe?: string;
 };
 
 type Props = {
@@ -50,10 +52,7 @@ export default function VersePage({ verse, sourceId, width, topActions, belowCon
   const bg = useMemo(() => getReaderBackground(sourceId, verse), [sourceId, verse]);
 
   const verseLines = verseLinesByLang(lang, verse.lines, verse.linesEn, verse.labelHi);
-  const meaning = meaningByLang(lang, verse.meaningHi, verse.meaningEn, {
-    gu: verse.meaningGu,
-    kn: verse.meaningKn,
-  });
+  const meaning = verseMeaningByLang(lang, verse);
   const meaningLabel = pick(lang, { hi: 'भावार्थ', en: 'Meaning', gu: 'ભાવાર્થ', kn: 'ಭಾವಾರ್ಥ', mr: 'भावार्थ', te: 'భావార్థం' });
   const pillText = contentByLang(lang, verse.labelHi, verse.labelEn);
   const verseTok = verseToken(lang, typography);

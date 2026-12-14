@@ -461,3 +461,13 @@ for (const [query, id] of [['Ganesh Atharvashirsha', 'ganesh-atharvashirsha'], [
   assert.ok(runSearch(query, index).sections.some((hit) => hit.entry.sourceId === id));
   assert.equal(index.verses.some((verse) => verse.sourceId === id), false);
 }
+
+for (const query of ['મનને નિર્મળ', 'ಮನಸ್ಸನ್ನು ನಿರ್ಮಲಗೊಳಿಸಿ', 'मनाचा आरसा उजळून', 'మనసనే అద్దాన్ని']) {
+  const hit = runSearch(query, index).verses.find(row => row.entry.sourceId === 'hanuman-chalisa');
+  assert.equal(hit?.entry.verseIndex, 0, query);
+}
+
+for (const query of ['ગણપતિના શરણે', 'ಗಣಪತಿಯ ಮೊರೆ', 'गणरायाला शरण', 'గణపతిని శరణు']) {
+  const hit = runSearch(query, index).verses.find(row => row.entry.sourceId === 'ganesh-sharanam');
+  assert.equal(hit?.entry.verseIndex, 0, query);
+}

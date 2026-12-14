@@ -1,3 +1,4 @@
+import { regionalMeanings } from '@/utils/regionalMeanings';
 /**
  * On-device search index for the entire Vedansh library (PRD-03).
  *
@@ -629,6 +630,7 @@ function pushChalisaVerses(out: SearchVerseEntry[], entry: LibraryEntry) {
         linesEn: v.linesEn,
         meaningHi: v.meaningHi,
         meaningEn: v.meaningEn,
+        regional: Object.values(regionalMeanings(v)),
       })
     );
   });
@@ -981,6 +983,7 @@ function pushAarti(out: SearchVerseEntry[], entry: LibraryEntry) {
         linesEn: v.linesEn,
         meaningHi: v.meaningHi,
         meaningEn: v.meaningEn,
+        regional: Object.values(regionalMeanings(v)),
       })
     );
   });
@@ -1003,6 +1006,7 @@ function pushBhajan(out: SearchVerseEntry[], entry: LibraryEntry) {
         linesEn: v.linesEn,
         meaningHi: v.meaningHi,
         meaningEn: v.meaningEn,
+        regional: Object.values(regionalMeanings(v)),
       })
     );
   });
@@ -1104,6 +1108,7 @@ function makeVerseEntry(p: {
   readerLines?: readonly string[];
   meaningHi: string;
   meaningEn: string;
+  regional?: readonly string[];
 }): SearchVerseEntry {
   const linesHi = [...p.linesHi];
   const linesEn = [...p.linesEn];
@@ -1116,6 +1121,7 @@ function makeVerseEntry(p: {
     ...linesEn,
     p.meaningHi,
     p.meaningEn,
+    ...(p.regional ?? []),
   ];
   const fieldsNorm = fields.map(normalize);
   for (const line of p.readerLines ?? []) {
