@@ -12,8 +12,14 @@ export type SanskarVerse = {
   meaningEn: string;
   meaningGu?: string;
   meaningKn?: string;
+  meaningMr?: string;
+  meaningTe?: string;
   vidhiHi?: string;
   vidhiEn?: string;
+  vidhiGu?: string;
+  vidhiKn?: string;
+  vidhiMr?: string;
+  vidhiTe?: string;
 };
 
 export type SanskarData = {

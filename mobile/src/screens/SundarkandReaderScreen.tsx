@@ -1,3 +1,4 @@
+import { regionalMeanings } from '@/utils/regionalMeanings';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   FlatList,
@@ -324,6 +325,7 @@ export default function SundarkandReaderScreen({ navigation, route }: Props) {
                               linesEn: [...item.linesEn],
                               meaningHi: item.meaningHi,
                               meaningEn: item.meaningEn,
+                              ...regionalMeanings(item),
                             },
                             lang
                           );

@@ -42,3 +42,30 @@ test('missing fields stay absent and do not borrow another language', () => {
   expect(regionalMeanings({ meaningMr: ' ', meaningKn: 5, meaningTe: 'తెలుగు' })).toEqual({ meaningTe: 'తెలుగు' });
   expect(verseMeaningByLang('mr', { meaningHi: 'अर्थ', meaningTe: 'తెలుగు' })).toBe('अर्थ');
 });
+
+describe('four-page Sanskar readings', () => {
+  it.each(['gau-seva', 'prabhati-shloka', 'bhojan-mantra', 'ratri-shloka', 'sandhya-deepam'])(
+    '%s carries all meanings and method steps into speech', id => {
+      const { getSanskar } = require('@/data/sanskar') as typeof import('@/data/sanskar');
+      const verses = getSanskar(id).verses;
+      expect(verses).toHaveLength(4);
+      for (const verse of verses) {
+        const instructions = { gu: verse.vidhiGu, kn: verse.vidhiKn, mr: verse.vidhiMr, te: verse.vidhiTe };
+        for (const lang of Object.keys(languages) as (keyof typeof languages)[]) {
+          const meaning = verse[languages[lang]]!;
+          expect(meaning).toMatch(scripts[lang]);
+          expect(verseMeaningByLang(lang, verse)).toBe(meaning);
+          const expected = [meaning];
+          if (verse.vidhiHi) {
+            expect(instructions[lang]).toMatch(scripts[lang]);
+            expected.push(instructions[lang]!);
+          }
+          const speech = buildVerseScript(toReadableVerse(verse), lang, {
+            readMeaning: true, readCommentary: false, maxChars: 3000,
+          }).filter(c => c.part === 'meaning').map(c => c.text);
+          expect(speech).toEqual(expected.map(text => prepareForSpeech(text, lang)));
+        }
+      }
+    }
+  );
+});

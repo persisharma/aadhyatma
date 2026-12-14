@@ -6,7 +6,7 @@ import { fontFamilies } from '@/theme/typography';
 import { useGitaLanguage } from '@/data/gita/language';
 import {
   verseLinesByLang,
-  meaningByLang,
+  verseMeaningByLang,
   commentaryByLang,
   meaningSourceLang,
   contentByLang,
@@ -34,7 +34,7 @@ export default function GitaVersePage({ verse, sourceId, width, topActions, show
   const { lang } = useGitaLanguage();
   const bg = getReaderBackground(sourceId, verse);
 
-  const meaning = meaningByLang(lang, verse.meaningHi, verse.meaningEn, { gu: verse.meaningGu, kn: verse.meaningKn });
+  const meaning = verseMeaningByLang(lang, verse);
   const commentary = commentaryByLang(lang, verse.commentaryHi, verse.commentaryEn);
   // The fallback source is the language the meaning is NOT drawn from: hi/gu read the
   // Devanagari source, so their fallback is English; en/kn read English, fallback is Hindi.

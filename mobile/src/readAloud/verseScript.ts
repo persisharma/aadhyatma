@@ -136,7 +136,7 @@ export function buildVerseScript(
       verseMeaningByLang(lang, verse)
     );
     if (verse.extraHi || verse.extraEn) {
-      push('meaning', meaningByLang(lang, verse.extraHi ?? '', verse.extraEn ?? ''));
+      push('meaning', meaningByLang(lang, verse.extraHi ?? '', verse.extraEn ?? '', verse.extraNative));
     }
   }
 

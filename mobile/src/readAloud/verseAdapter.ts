@@ -29,6 +29,7 @@ export type ReadableVerse =
       /** Sanskar `vidhiHi`/`vidhiEn` — ritual instructions, spoken with the meaning. */
       extraHi?: string;
       extraEn?: string;
+      extraNative?: import('@/utils/localize').NativeMeaning;
     }
   | {
       kind: 'prose';
@@ -100,5 +101,11 @@ export function toReadableVerse(item: unknown): ReadableVerse | null {
     commentaryEn: 'commentaryEn' in item ? stringArray(item.commentaryEn) : undefined,
     extraHi: optionalStr(item.vidhiHi),
     extraEn: optionalStr(item.vidhiEn),
+    ...(item.vidhiGu || item.vidhiKn || item.vidhiMr || item.vidhiTe ? {
+      extraNative: {
+        gu: optionalStr(item.vidhiGu), kn: optionalStr(item.vidhiKn),
+        mr: optionalStr(item.vidhiMr), te: optionalStr(item.vidhiTe),
+      },
+    } : {}),
   };
 }
