@@ -25,8 +25,6 @@
  */
 
 import { Platform } from 'react-native';
-import * as SecureStore from 'expo-secure-store';
-import * as Application from 'expo-application';
 import { DURABLE_INSTALL_ID_KEY } from './pushTokenPure';
 
 /** The durable OS sources `getInstallId` consults on a cold/reinstalled start. */
@@ -39,17 +37,27 @@ export type DurableInstallIdIO = {
   readAndroidSeed: () => string | null;
 };
 
-const KEYCHAIN_OPTS: SecureStore.SecureStoreOptions = {
-  // Readable while the device is locked after the first unlock, so the headless
-  // heartbeat/registrar can resolve the id in the background on an early open.
-  keychainAccessible: SecureStore.AFTER_FIRST_UNLOCK,
-};
+// OTA bundles also run on older binaries (including iOS 1.5.8). Both Expo
+// wrappers require their native module at import time. Probe before evaluating
+// either wrapper, including its constants, inside the caller's try block.
+function hasNativeModule(name: string): boolean {
+  const core = require('expo-modules-core') as typeof import('expo-modules-core');
+  return !!core.requireOptionalNativeModule(name);
+}
+
+function keychain() {
+  if (!hasNativeModule('ExpoSecureStore')) return null;
+  const store = require('expo-secure-store') as typeof import('expo-secure-store');
+  return { store, options: { keychainAccessible: store.AFTER_FIRST_UNLOCK } };
+}
 
 export const defaultDurableInstallIdIO: DurableInstallIdIO = {
   async readKeychain() {
     if (Platform.OS !== 'ios') return null;
     try {
-      return await SecureStore.getItemAsync(DURABLE_INSTALL_ID_KEY, KEYCHAIN_OPTS);
+      const provider = keychain();
+      if (!provider) return null;
+      return await provider.store.getItemAsync(DURABLE_INSTALL_ID_KEY, provider.options);
     } catch {
       return null;
     }
@@ -57,7 +65,9 @@ export const defaultDurableInstallIdIO: DurableInstallIdIO = {
   async writeKeychain(id: string) {
     if (Platform.OS !== 'ios') return;
     try {
-      await SecureStore.setItemAsync(DURABLE_INSTALL_ID_KEY, id, KEYCHAIN_OPTS);
+      const provider = keychain();
+      if (!provider) return;
+      await provider.store.setItemAsync(DURABLE_INSTALL_ID_KEY, id, provider.options);
     } catch {
       // Non-fatal: a later open backfills it.
     }
@@ -65,7 +75,9 @@ export const defaultDurableInstallIdIO: DurableInstallIdIO = {
   readAndroidSeed() {
     if (Platform.OS !== 'android') return null;
     try {
-      const value = Application.getAndroidId();
+      if (!hasNativeModule('ExpoApplication')) return null;
+      const application = require('expo-application') as typeof import('expo-application');
+      const value = application.getAndroidId();
       return typeof value === 'string' && value.length > 0 ? value : null;
     } catch {
       return null;
