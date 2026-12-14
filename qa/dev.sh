@@ -20,9 +20,10 @@ if (__DEV__) {
 JS
 sed -i '1i import "./preview-clock";' index.ts
 trap 'kill "$server" || true; git restore index.ts; rm -f preview-clock.js' EXIT
-node_modules/.bin/expo start --localhost --port 8081 --offline > "$RUNNER_TEMP/metro.log" 2>&1 &
+EXPO_OFFLINE=1 node_modules/.bin/expo start --localhost --port 8081 > "$RUNNER_TEMP/metro.log" 2>&1 &
 server=$!
 for i in $(seq 1 60); do
+  if ! kill -0 "$server" 2>/dev/null; then tail -22 "$RUNNER_TEMP/metro.log"; exit 1; fi
   if curl -fsS http://localhost:8081/status | grep -q 'running'; then break; fi
   sleep 2
 done

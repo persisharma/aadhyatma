@@ -44,7 +44,7 @@ jobs:
           unzip -q "$RUNNER_TEMP/maestro.zip" -d "$RUNNER_TEMP/tools"
           echo "$RUNNER_TEMP/tools/maestro/bin" >> "$GITHUB_PATH"
 
-      - name: Prepare isolated debug emulator
+      - name: Prepare Metro debug emulator
         working-directory: baseline/mobile
         run: |
           set -euo pipefail
