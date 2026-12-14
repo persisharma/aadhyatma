@@ -97,6 +97,20 @@ appId: com.prashantsharma.vedansh
 - tapOn: "Clear search"
 - waitForAnimationToEnd
 
+# The final Manas page lives in part 109. A result must bypass any
+# saved reading position, open that exact verse, and return to the query.
+- tapOn: "Search input"
+- inputText: "punyam papaharam"
+- extendedWaitUntil:
+    visible: "Open Ramcharitmanas Uttar Kand .*Shloka .*2"
+    timeout: 30000
+- tapOn: "Open Ramcharitmanas Uttar Kand .*Shloka .*2"
+- assertVisible: '(?s).*punyam pāpaharam.*Hindi meaning.*'
+- tapOn: "Back to chapters"
+- assertVisible: "Open Ramcharitmanas Uttar Kand .*Shloka .*2"
+- tapOn: "Clear search"
+- waitForAnimationToEnd
+
 # ── Step 7: A popular shortcut opens that section's reader ──
 - tapOn: "Open Hanuman Chalisa"
 - waitForAnimationToEnd:

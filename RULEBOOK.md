@@ -53,6 +53,8 @@ Celestial decorations use the separate `CelestialChakra.tsx` registry: one detai
 
 **Home Rashifal motif.** `mobile/assets/decorations/rashifal-motif/` preserves the source PNG and ships the 102px transparent WebP in Home’s 34dp decorative frame. Its local manifest records source and export hashes, dimensions, byte count and export command. The banner needs no CDN lookup, and its localized title owns the accessible label.
 
+**Home Instagram update.** Only the scheduled publisher reads Meta. The app consumes one bounded, versioned Cloudflare KV snapshot, served by a Cloudflare Worker, with a canonical Instagram HTTPS media link, a media ID, an optional Meta cover URL and separate public and verification times. The Cloudflare KV key `home-social-banner-enabled` must be exactly `true` for both Home delivery and new Meta syncs. A 204 clears the entire cached card while preserving seen IDs and follow confirmations. Expire display permission after five minutes, publisher verification after two hours and items after 48 hours. A successful media open or dismissal is recorded locally by media ID. Hydrate that state before showing the card. An unavailable cover falls back to the Instagram icon. The independent profile links share the existing platform URLs and the per-platform user confirmations from §6.2. Keep each profile target at least 44dp tall and let its label wrap. Keep both the media ID and the confirmation state unchanged when opening a profile. Record only the [fixed anonymous Home actions](backend/docs/metrics/events.md#home-social-banner). Count offered buttons in the viewport, keep link handoffs separate from follower estimates and let the switch override any comparison calendar. Keep the publish job and mobile feed opt-in until the connected account, Cloudflare route and public reel eligibility have been verified. See [the rollout contract](docs/proposals/home-instagram-card.md) and design.md §18.
+
 ## 0.3 Never cut a build, release, or OTA without explicit approval
 
 Native builds and store/OTA releases are outward-facing and quota-limited — never start one on your own initiative. Ask first, every time.
@@ -247,6 +249,7 @@ These are **non-negotiable** rules. The rulebook exists to keep them honest.
 - **Chaptered readers auto-advance across subsection boundaries.** A reader whose text has more than one subsection (`<section>ChaptersManifest.length > 1`) must let the user cross chapter/kāṇḍa boundaries **by swiping** — it must never dead-end on the last page of a subsection. Match `GitaReaderScreen.tsx` / `ShivaStrotamReaderScreen.tsx`: inject a `NextChapterCard` after the last verse (unless it is the last chapter) and a `PrevChapterCard` before the first verse (unless it is the first chapter) into the `FlatList` `data`; detect those `__type: 'transition' | 'prev-transition'` items in `onViewableItemsChanged` and `navigation.replace(<thisRoute>, { chapter })` (the prev case lands on the previous chapter's last verse via `initialIndex`). The prepended prev card shifts indices by one, so carry an `offset` through `initialScrollIndex`, `handleScroll`, and the viewable-index math. `mobile/src/screens/__tests__/readerAutoAdvance.test.tsx` enforces this for every multi-chapter reader — add a new chaptered reader to its table when you create one. (Origin: Durga / Ganesh / Saraswati / Vishnu Sahasranama readers rendered only `chapter.verses`, so swiping past a chapter's last verse dead-ended instead of advancing to the next subsection.)
 - **Top-bar title rule.** Reader screens, counter screens, and chapter index screens must **swap** the title to the active reading language — never render both stacked. Use `contentByLang(lang, titleHi, titleEn)` (gu/kn re-script `titleHi`); pick the font with `titleFontByLang(lang)`. Do **not** hand-write `lang === 'hi' ? titleHi : titleEn` — that silently shows English for gu/kn. Listing screens (Home, CategoryList, DeityList) still show **both** languages, but the active reading language now decides **order and focus**: the primary language leads in the prominent slot (top line on cards, first on the `·`-joined top bar) with the larger/heavier font, and the other language follows as a supporting line. This is computed by the shared `orderTitlesByLanguage()` helper (`mobile/src/utils/titleByLanguage.ts`) so category names and catalog/deity titles flip together everywhere; do not re-derive the order inline or hardcode Devanagari-first. Default `'hi'` preserves the historic Devanagari-first layout. (`design.md` §9, §15)
 - **List thumbnails are painted art.** A card or row thumbnail shows the Storybook painting for what it represents — `DeityIcon` for its deity, `CategoryIcon` for its category, `StoryIcon` for a feature — never a Devanagari letter or initials in a tile. The single-akshara `thumb` data stays only as `DeityIcon`'s text fallback. A subject with no painting yet goes into a brief under `docs/icon-briefs/` (style reference, shared prompt, acceptance checks) and its screen is listed in `LETTER_TILE_EXCEPTIONS` in `components/__tests__/paintedThumbs.test.ts` until the art lands; that test fails on any other letter tile. Letters that are the content itself (Namkaran syllables and name-index initials), the 108 count and dates are not icons and stay. Muhurat occasions and Vastu doors now have paintings and need no screen-level exception. Namkaran browse doors, Daan links, custom Kuldevta, Panchang reading doors and Kundali overview reuse the shared registries. (Origin: Oct 2026 — Sankalp, Puja Vidhi and Routine › Add still drew letter tiles after the rest of the app moved to painted art.)
+- **Granth chapter indexes.** Use `GranthChapterListing` (§15 and §82) for Gita, Sundarkand, Bhāgavatam and Valmiki Ramayan and for new illustrated scripture indexes. Show the first readable units immediately. Offer a group selector only where the scripture has another level (skandha → chapter or kāṇḍa → sarga). Use stable reader IDs. Derive Valmiki ranges from `sargaStarts.ts`, keep read coverage and reset within the tapped range and leave corpus loading to the reader. Preserve long-press reset and Undo. Use existing approved paintings with local fallbacks. Keep the unique-scene requirement and record any remaining repeated art.
 - **Listing cards — every section listing renders `ListingCard`.** A screen that lists the units of one section (comic episodes, Garud Puran readings, a kids-story shelf, the Sanatan Parichay hub, any future illustrated list) renders `mobile/src/components/ListingCard.tsx`, with `ListingSectionHeader` for groups and `ListingScope` for the one centred line that says what the list is. A hand-rolled card (`LinearGradient` + a local text stack) is a hard reject. (Origin: Oct 2026 — three listings had grown three cards with three gutters, three thumbnail shapes, three meta formats, a missing language toggle and a 13 pt description carrying the 34 pt reading line height.) The contract (`design.md` §82):
   1. **One language per card.** The title is the reading language only (`contentByLang` / `storyText`); the toggle above the list switches language. No second-language subtitle on section listings — it doubled card height. (Home, CategoryList and DeityList keep the bilingual pairing above.)
      The Home banner cards (`HomeBannerCard`: Kids Stories, Sanatan Parichay) follow the same rule since 19 November 2026 — a second-language line made each card 138 dp tall for no gain. Test: `components/__tests__/KidsStoriesHomeCard.test.tsx`.
@@ -314,9 +317,9 @@ The slash command runs the first three; the human PR author runs the rest.
 
 ## 6. Navigation architecture
 
-The app uses a bottom tab bar with **five tabs** (`mobile/src/navigation/TabNavigator.tsx`): Home, Bhakti (Daily Bhakti), Panchang, Bhajan (Audio), and More. There is no Bookmarks tab — saved verses live at More → Wishlist (design.md §24). The tab bar **stays visible inside readers**; only the routes listed in `IMMERSIVE_HOME_ROUTES` (currently `VratKathaReader`) hide it. See design.md §17 for the full bar spec.
+The app uses a bottom tab bar with **five tabs** (`mobile/src/navigation/TabNavigator.tsx`): Home, Bhakti (Daily Bhakti), Panchang, Bhajan (Audio), and More. There is no Bookmarks tab — saved verses are shared by Settings → Wishlist, Home’s Categories shortcut and the reader’s View saved action (design.md §24). The tab bar **stays visible inside readers**; only the routes listed in `IMMERSIVE_HOME_ROUTES` (currently `VratKathaReader`) hide it. See design.md §17 for the full bar spec.
 
-Saved Verses may migrate or change bookmarks only after reading and validating the entire stored array. On an unreadable value, preserve the stored bytes and offer Retry on the existing Wishlist screen.
+Saved Verses may migrate or change bookmarks only after reading and validating the entire stored array. On an unreadable value, preserve the stored bytes and offer Retry. Render Browse library only after a successful empty read. A new save can display View saved only after its write succeeds and while the saving route is still current. Keep the same data and bookmark IDs across all entry points.
 
 The same rule holds for Japam counts and vows (`@vedansh/japam-counter`, `@vedansh/japam-sankalp`) and the Daan register (`@vedansh/daan-ledger:v1`): no write until the stored value was read and decoded. A failed read, bytes that are not the expected shape, or an unknown/newer payload version keep the bytes, block writes and show `StorageReadNotice` with Retry on the counter and the Daan ledger/entry screens (design.md §35.3, §73.1). Never fall back to an empty map or list that a later write would persist.
 
@@ -356,6 +359,9 @@ The Mahadasha guide (design.md §51e) applies rule 4: its japa, paath and Daan-P
 Do **not** apply this to a flow with doors on one tab: a duplicate registration there is pure surface area. Guarded by `src/navigation/__tests__/vidhiBackNavigation.test.ts`.
 
 ### 6.1 Onboarding surfaces — feature tour, first-run setup & What's New (contract)
+
+The first-run reading preview must follow both the language and size presets.
+Keep it in the existing scrollable first step without a new permission or prompt.
 
 The **feature tour** (`FeatureTour.tsx`), the **first-run setup sheet** (`OnboardingSetupSheet.tsx` — the 4-step quiet-companion flow: language / city / daily reminder / iOS widgets), and the post-update **What's New sheet** (`WhatsNewModal.tsx`) are gated by `TourContext.tsx` and driven by data in `mobile/src/data/tour/{steps,whatsNew}.ts` (design.md §47). **First-run order (Dec 2026): setup sheet → app, landing on Home content.** The guided tour is **opt-in**, not part of first run — a fresh install is never forced through it; it runs on demand from More ▸ *Show App Tour* (`resetTour()`). A returning user gets What's New only. Three contract rules bind them to releases and navigation:
 
@@ -398,6 +404,8 @@ Tests must cover both OR eligibility routes, all response/time/action boundaries
 ## 7. Search index integration for new sections
 
 Every new section must also be reachable from global search (`SearchScreen`). The on-device index is built by `mobile/src/data/searchIndex.ts` from the same data the readers consume — there is no parallel content source. New sections must satisfy one of two integration paths:
+
+Production exports run `mobile/scripts/build-search.ts` over the same index. Keep the generator and the live fallback equivalent. Only user-visible search fields belong in the snapshot. Rebuild on every export, version the emitted module by content hash, and bump `SEARCH_SCHEMA` when changing the wire format. Keep generated files out of git. A corpus update must preserve the rank, cap, reader targets and localized search aliases tested in `warmSearchIndex.test.ts`.
 
 **Path A — standard verse shapes (no code change required).** The index already handles three verse shapes:
 
@@ -695,6 +703,13 @@ devotional reader that can read as disrespectful rather than merely imperfect. S
 
 ### 11.16 Research provenance stays internal — no public source feature
 
+Ramcharitmanas preserves editorial source blocks in the repository. Strip them before
+Metro transforms the book, standalone Sundarkand, Ram Stuti and Rudrashtakam, including
+duplicate research URLs from other reading paths. Recheck both Hermes exports. For text
+changes run the two-direction check in `scripts/audit-ramcharitmanas.py` and review
+flagged passages using `docs/content-parity/ramcharitmanas.md`. Keep the numbered groups
+continuous, the existing part identifiers stable, and the final two Uttar shlokas.
+
 **User clarification, 6 November 2026.** Source verification is an authoring and
 review obligation. It does not authorise a bibliography, source screen, source
 button, publisher footer, verification badge or reference dump in the product.
@@ -729,6 +744,16 @@ Removing browser links alone does not satisfy this rule.
   verified in-app reading, open the exact verse or explicitly labelled selected
   passage. Keep an unavailable passage’s meaningful scripture identity as
   plain text where needed. Never use the research edition as a fallback.
+
+**Bhāgavatam and Katha Vachan.** Keep the seven-day Saptah in Katha Vachan.
+The Śrīmad Bhāgavatam index shows the first skandha’s chapters on entry.
+Keep all 12 skandhas and the six selected readings with meanings reachable
+above the list. Use §3 illustrated listing cards at both levels. Use the existing independent saved locations.
+Keep research URLs in the editorial records only. Metro must remove them before
+compiling reader data, including duplicate citations in other collections.
+Keep the offline text credit and licence name. Run
+`node scripts/check-reader-bundle.cjs <export-directory>` from mobile on both
+production exports. This check complements the public UI and share policy tests.
 
 No content-source control may open an external site. Research URLs remain
 review-only. The existing authorised app-functional hand-offs (store rating,
@@ -1380,9 +1405,9 @@ A vastu entry is **source-reviewed classical convention with its stated reason**
 A lunar rule names a **tithi**, not a date. The civil day it lands on depends on which instant of that day the tithi must cover — the vyapini convention. `ObservanceRule.dayRule` (`panchang/types.ts`) declares it; the matcher lives in `festivalEngine.ts` and nowhere else.
 
 1. **`udaya` is the default and stays implicit.** A rule with no `dayRule` matches the tithi running at **sunrise** — correct for the large majority (Ekadashi, Amavasya, Navratri, most jayantis), and the convention the whole Panchang tab labels days by. Do not add `dayRule: 'udaya'` to a rule; absence *is* the declaration.
-2. **`chandrodaya` is for the moonrise vrats.** A vrat whose defining act is the evening moon that ends the fast is fixed at **moonrise**: `sankashti-chaturthi-vrat`, `karwa-chauth`, `bahula-chaturthi` (Bol Choth, concluded after Godhuli puja and moonrise), and `bhadwa-chauth` (the Rajasthani Chauth Mata vrat on the same tithi, concluded with the evening moon arghya). Krishna Chaturthi typically opens mid-morning and closes before the next mid-morning, so sunrise matching named the day AFTER the night the moon is worshipped (Bhadrapada 2026: 1 Sep, whose 9:22 PM moonrise falls in Panchami, instead of 31 Aug's 8:39 PM moonrise inside Chaturthi). Over 2025–2026 moonrise matching agrees with published dates in 23 of 25 lunations against sunrise's 12.
+2. **`chandrodaya` is for the moonrise vrats.** A vrat whose defining act is the evening moon that ends the fast is fixed at **moonrise**: `sankashti-chaturthi-vrat`, `karwa-chauth`, and `bhadwa-chauth` (the Rajasthani Chauth Mata vrat on the same tithi, concluded with the evening moon arghya). Krishna Chaturthi typically opens mid-morning and closes before the next mid-morning, so sunrise matching named the day AFTER the night the moon is worshipped (Bhadrapada 2026: 1 Sep, whose 9:22 PM moonrise falls in Panchami, instead of 31 Aug's 8:39 PM moonrise inside Chaturthi). Over 2025–2026 moonrise matching agrees with published dates in 23 of 25 lunations against sunrise's 12.
 3. **Three cases, in this order, and all three are load-bearing.** (a) This day's moonrise falls inside the target tithi ⇒ this is the day, *unless* yesterday's did too — a tithi spanning two moonrises is kept on the **first** (the same "first of two" convention udaya matching uses for vriddhi; Mar 2025, Jun 2026). (b) Yesterday's moonrise fell inside it ⇒ yesterday owns this lunation. (c) **No** moonrise falls inside it at all (Kartik 2025: Chaturthi ran 9 Oct 10:54 PM → 10 Oct 7:38 PM) ⇒ fall back to the udaya matcher, which is what published almanacs do there too. Dropping (a)'s dedupe emits the vrat twice; dropping (c) deletes a lunation's vrat outright.
-4. **Sibling rules on one tithi must share a `dayRule`.** Karwa Chauth *is* its month's Sankashti Chaturthi (both Kartik Krishna Chaturthi), and Bahula Chaturthi is Bhadrapada's; a day apart would put the same tithi's vrats on different nights. `observanceDates.test.ts` asserts both coincidences for 2024–2028.
+4. **Match the rite as well as the tithi.** Karwa Chauth and Bhadwa Chauth follow their respective Sankashti moonrises. Gujarati Bol Choth uses Sayankala. Durva Ashtami uses its earlier-day rule independently of Radhashtami. See §23.20.
 5. **Moonrise solves are gated, never swept.** `tithiAtMoonrise` (`engine.ts`) takes the expected tithi index as a **required** argument and answers `null` without a rise/set root-find whenever that index is neither the day's sunrise tithi nor its successor — a moonrise can carry no other. A year scan therefore pays ~50 moonrise solves, not 365 per rule. Both it and `computePanchangForDate` read the shared `moonriseCache` memo.
 6. **Regenerate the precomputed table in the same commit.** Observance dates ship baked (`scripts/gen-precomputed-observances.mts` → `precomputedObservances.ts`, 2024–2035 × purnimant/amanta); a matcher change that skips `TZ=Asia/Kolkata npx tsx scripts/gen-precomputed-observances.mts` leaves the app on the old dates. Diff the regenerated table by rule id and state in the PR which rules moved and by how much — nothing but the rules you retagged may change. The table must also stay ahead of the calendar: `precomputedCoverage.test.ts` (`test:engine`) fails once it covers less than the current year + 2, because a missing year falls back to a synchronous full-year scan (~1.5 s desktop) on callers that read next year. Extend `YEARS` and regenerate; existing years must come out byte-identical.
 7. **`madhyahna` is for the midday worship.** Ganesh Chaturthi (sthapana), Ram Navami (janma) and the monthly `vinayaka-chaturthi-vrat` are fixed by the tithi at the sunrise–sunset midpoint, through the same three-case instant matcher as chandrodaya (`matchesInstantVyapiniRuleOnDate` with `tithiAtMadhyahna`). Udaya matching named the day after the worshipped midday whenever the tithi opens shortly after sunrise — Ganesh Chaturthi 2026 resolved to 15 Sep against every published almanac's 14 Sep, Ram Navami 2026 to 27 Mar against 26 Mar. Every further convention (§23.12) is the same three-part job: a `dayRule` value, its instant solver, and published-date tests across several years — never a per-rule date override (§23.8 is the worked example).
@@ -1399,6 +1424,8 @@ A lunar rule names a **tithi**, not a date. The civil day it lands on depends on
 18. **An annual rule recurs, it does not stop.** `findObservanceDates` used to `break` at an annual rule's first match in a civil year; a lunar month that opens in early January comes round again in late December, so Saphala Ekadashi 26 Dec 2024 / 23 Dec 2027 and Pausha Putrada 30 Dec 2025 / 27 Dec 2028 never showed. It now skips 340 days and keeps scanning. Observance `CACHE_VERSION` → 10 for §23.14–23.18.
 
 19. **Occasion corrections (6 November 2026) are explicit exceptions.** Ganga Dussehra alone prefers Adhik Jyeshtha once. Rishi Panchami uses Madhyahna-span coverage (both/neither → earlier). Purnima fasting permits the previous Chaturdashi day only with Madhyahna coverage. Monthly Krishna Ashtami uses the shared Smarta midnight/Rohini selection; Dharmasindhu defines Nishita as the exact night midpoint. Partial eighth-muhurta overlap cannot choose the fasting day. Annual Janmashtami 2029 is 1 September, with the coincident Vaishnava row suppressed. Other conventions retain their rules. Regenerate 2024–2031 tables and invalidate observance cache v12. Keep published fixtures, independent astronomy and BEFORE-change controls separate. See `docs/reviews/occasion-date-corrections.md`.
+
+20. **Regional date and window corrections (13 December 2026).** Follow [the Ahmedabad source ledger](docs/reviews/ahmedabad-observances.md) for Durva Ashtami, Bol Choth and Thai Pusam, the late-Punchha Holika Pradosh exception and both Diwali intervals. Preserve the identity of saved follows, regenerate 2024–2035 and advance the observance cache to v15.
 
 ### Occasion timing windows
 
@@ -1698,6 +1725,24 @@ Explore history reset is an explicit, confirmed replay-only action. Serialize `r
 
 ## 32. Sanatan Parichay — illustrated introductory learning
 
+**14 December 2026 · Reading continuity.** The unfiltered hub shows the saved
+page and remaining time. Count completed pages separately. A forward turn
+persists the page left and the destination together. Preserve saved state and
+stable page IDs. Estimate minutes from the authored reading text at 150 words
+per minute. Latin variants use the same search index. Single hits offer curated
+related links and an empty view offers a filter reset.
+
+The Aa control opens the existing size picker with the current page's first
+sentence. On compact screens it sits beside the bookmark. The focus control
+replaces the old category pill. In focus mode hide playback, language, share,
+bookmark and the tab bar while keeping exit, page jumps and navigation.
+Store personal notes locally per lesson and page. Never include them in share
+or narration. The drawing page shows one of three steps at a time with manual
+navigation and replay, respecting reduced motion. Its final action uses the
+same Finish handler as the fixed pager. These controls supersede the previous
+static diagram and page toolbar descriptions.
+
+
 The approved native scope is thirteen introductions, each with three authored
 Hindi/English prose pages, a topic-specific visual explanation and internal review provenance. It is not the complete 201-topic research catalogue (#605), a scripture
 collection or a ritual manual. Keep unreviewed research seeds out of app discovery.
@@ -1755,6 +1800,10 @@ list, text Save/Share links, or Previous/Next buttons at the end of a page.
   own section header, shown under All and Symbols & worship — not a headline or
   feature block. `FilterChip` and `ListingSearchField` (`components/sanatan/Primitives`)
   are the hub's chip and search field, shared with the customs hub.
+  Hub search treats lessons and matching customs as one result list: the count covers
+  both, the reset and empty message show only when neither matches, and a lesson's
+  onward links come from `lessonRelatedLinks` (`components/sanatan/LessonPanels`) in
+  the lesson and the hub alike, so a closed or already-listed custom is never offered.
 - Turning pages never depends on scrolling to the end of a page: `PagerNavBar` is
   fixed under the pages. Its last-page action is the explicit Finish that records
   the final page and clears resume; forward turns still record the page left.
@@ -1832,6 +1881,21 @@ The stable `parshuram` deity uses the `parashu` painted attribute and its own st
 **Individual timing text shares (Proposal 08, 13 November 2026).** `OccasionTimingsCard` opts into a civil-date line after the occasion name in `occasionShareText`. It uses the existing localized short month plus the year (for example, `8 Nov 2026`), and exactly the `occasionCardReference` passed to the image. Adjacent ceremonies retain their own reference; parana visible on the selected day retains that day. Undated catalog guidance omits the date, while dated guidance keeps it. Individual text endpoints crossing the reference year explicitly include both endpoint years. Location, windows, notes, provider-added download links, image design and astronomical instants are unchanged. Full Panchang retains the default date-heading-free formatter because its body already carries the date. No extra interaction, storage, timer, asset or solver work is introduced.
 
 ### Compact Panchang muhurats and illustrated Vrat cards — 7 November 2026
+
+**14 December 2026 · Illustrated Panchang summary (Option A).** For a timed
+occasion matching the selected civil date and resolved rule ID, the following
+layout supersedes the small motif and duplicate ribbon. Keep the double gold
+border, painted marigolds, centred title and deity/city line. The title opens
+the dated Vrat catalog. The offline square ObservanceArtwork sits beside
+all ritual windows, or above them at narrow widths and large sizes. Use the
+displayed IST minutes for status. Distinguish one-time events from intervals.
+Show the prevailing tithi today after sunrise and label the sunrise tithi
+elsewhere. Show the date explanation only for a confirmed local anchor
+(sunrise, midday or moonrise). Fall back to Details for unsupported cases.
+Resolve Katha on tap for the occurrence and city. Keep pre-dawn carry-over,
+unmatched and guidance-only rows, retry, every endpoint date and the share
+path. The compact motif treatment below remains the fallback.
+
 
 For catalog navigation to `ObservanceDetail`, supply `dateMs` from the occurrence displayed on a dated card or regional row. Omit it for undated results so the detail resolves the next occurrence in the active city. Exercise both through the mounted catalog and detail screens.
 

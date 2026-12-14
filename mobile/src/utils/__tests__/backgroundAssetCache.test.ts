@@ -24,6 +24,7 @@ type MockTask = {
 const mockTasks: MockTask[] = [];
 jest.mock('../assetIntegrity', () => ({ verifyDownloadedAsset: jest.fn(async () => undefined) }));
 jest.mock('expo-file-system/legacy', () => ({
+  FileSystemSessionType: { FOREGROUND: 1 },
   documentDirectory: 'file:///docs/',
   getInfoAsync: jest.fn(async (path: string) => mockFiles.has(path) ? { exists: true, size: mockFiles.get(path), isDirectory: false } : { exists: false }),
   makeDirectoryAsync: jest.fn(async () => undefined),
@@ -62,6 +63,19 @@ beforeEach(() => { jest.useFakeTimers(); mockFiles.clear(); mockTasks.length = 0
 afterEach(async () => { subscriptions.splice(0).forEach(release => release()); await flush(); jest.restoreAllMocks(); jest.useRealTimers(); });
 /** The platform is read once per process, so a test picks it as it would a device. */
 const onAndroid = () => resetResumableDownloadsForTests({ resumable: true });
+
+test('iOS festival artwork can bypass the background daemon without changing other downloads', async () => {
+  const listener = jest.fn();
+  subscriptions.push(subscribeBackgroundAsset(request('lakshmi'), listener, { foregroundIOS: true }));
+  subscribe('default');
+  await flush();
+  const calls = jest.mocked(FileSystem.createDownloadResumable).mock.calls;
+  expect(calls.map(call => call[2])).toEqual([{ sessionType: FileSystem.FileSystemSessionType.FOREGROUND }, {}]);
+  mockTasks.forEach(task => task.finish());
+  await flush();
+  expect(verifyDownloadedAsset).toHaveBeenCalledWith(mockTasks[0].path, 'lakshmi');
+  expect(listener).toHaveBeenCalledWith('file:///docs/reading-backgrounds/lakshmi.webp');
+});
 
 test('returns a persisted image asynchronously without downloading it again', async () => {
   mockFiles.set('file:///docs/reading-backgrounds/cached.webp', 20);

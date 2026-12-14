@@ -25,6 +25,12 @@
       "width": 1080,
       "height": 1456
     },
+    "gajendra": {
+      "hash": "464b6dbea9d36824",
+      "ext": "webp",
+      "width": 1080,
+      "height": 1456
+    },
     "ganesha": {
       "hash": "997c8980d07c00c3",
       "ext": "webp",
@@ -37,14 +43,32 @@
       "width": 1080,
       "height": 1456
     },
+    "gauri": {
+      "hash": "85aa1293ff55d13a",
+      "ext": "webp",
+      "width": 1080,
+      "height": 1456
+    },
     "gayatri": {
       "hash": "cabaa07a07ac600e",
       "ext": "webp",
       "width": 1080,
       "height": 1456
     },
+    "govardhan": {
+      "hash": "f9ab5835a5a93dfb",
+      "ext": "webp",
+      "width": 1080,
+      "height": 1456
+    },
     "hanuman": {
       "hash": "96732be9e4a66bba",
+      "ext": "webp",
+      "width": 1080,
+      "height": 1456
+    },
+    "hanuman-ocean": {
+      "hash": "f76a6e258eb020b4",
       "ext": "webp",
       "width": 1080,
       "height": 1456
@@ -73,6 +97,18 @@
       "width": 1080,
       "height": 1456
     },
+    "krishna-arjuna": {
+      "hash": "a5d01d5fb625893f",
+      "ext": "webp",
+      "width": 1080,
+      "height": 1456
+    },
+    "krishna-sudama": {
+      "hash": "fbc3a3c41dca0632",
+      "ext": "webp",
+      "width": 1080,
+      "height": 1456
+    },
     "kubera": {
       "hash": "71cf0e5cb3712706",
       "ext": "webp",
@@ -81,6 +117,18 @@
     },
     "lakshmi": {
       "hash": "42d5befa57320c9c",
+      "ext": "webp",
+      "width": 1080,
+      "height": 1456
+    },
+    "lakshmi-narayana": {
+      "hash": "de9bf46078ab1643",
+      "ext": "webp",
+      "width": 1080,
+      "height": 1456
+    },
+    "mahakaal": {
+      "hash": "8d909c45775f6491",
       "ext": "webp",
       "width": 1080,
       "height": 1456
@@ -97,6 +145,12 @@
       "width": 1080,
       "height": 1456
     },
+    "parshuram": {
+      "hash": "54c3c9bcc6e4bbaf",
+      "ext": "webp",
+      "width": 1080,
+      "height": 1456
+    },
     "prayer": {
       "hash": "f0039a88ac310b2c",
       "ext": "webp",
@@ -109,8 +163,32 @@
       "width": 1080,
       "height": 1456
     },
+    "ram-darbar": {
+      "hash": "d1533aba3faaacbc",
+      "ext": "webp",
+      "width": 1080,
+      "height": 1456
+    },
     "rama": {
       "hash": "dbc292b082b5848c",
+      "ext": "webp",
+      "width": 1080,
+      "height": 1456
+    },
+    "rama-lakshmana": {
+      "hash": "7dc14d93562b22db",
+      "ext": "webp",
+      "width": 1080,
+      "height": 1456
+    },
+    "rama-lakshmana-hanuman": {
+      "hash": "411d327e426d1b78",
+      "ext": "webp",
+      "width": 1080,
+      "height": 1456
+    },
+    "rama-sita-lakshmana": {
+      "hash": "c51ff63936517c93",
       "ext": "webp",
       "width": 1080,
       "height": 1456
@@ -145,8 +223,26 @@
       "width": 1080,
       "height": 1456
     },
+    "shiva-parvati": {
+      "hash": "648d74f986b8da7d",
+      "ext": "webp",
+      "width": 1080,
+      "height": 1456
+    },
+    "sita-hanuman": {
+      "hash": "f43f950e4d54513c",
+      "ext": "webp",
+      "width": 1080,
+      "height": 1456
+    },
     "surya": {
       "hash": "210b2032318cffb9",
+      "ext": "webp",
+      "width": 1080,
+      "height": 1456
+    },
+    "tirupati-namam": {
+      "hash": "c9bfccbadbf6bb83",
       "ext": "webp",
       "width": 1080,
       "height": 1456
@@ -169,14 +265,14 @@
       "width": 1080,
       "height": 1456
     },
-    "mahakaal": {
-      "hash": "8d909c45775f6491",
+    "vishvarupa": {
+      "hash": "a6045c90c02ee4aa",
       "ext": "webp",
       "width": 1080,
       "height": 1456
     },
-    "parshuram": {
-      "hash": "54c3c9bcc6e4bbaf",
+    "yashoda-damodara": {
+      "hash": "cbd6024f923753ac",
       "ext": "webp",
       "width": 1080,
       "height": 1456

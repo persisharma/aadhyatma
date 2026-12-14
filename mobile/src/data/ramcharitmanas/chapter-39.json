@@ -1,0 +1,1127 @@
+{
+  "chapter": 39,
+  "kanda": 2,
+  "part": 2,
+  "titleHi": "अयोध्याकाण्ड · दोहा ११–२०",
+  "titleEn": "Ayodhya Kand · Dohas 11–20",
+  "verseCount": 50,
+  "first": 11,
+  "last": 20,
+  "source": {
+    "baseText": "Goswami Tulsidas, Shri Ramcharitmanas. Hindi bhavarth transcription collated with Gita Press scan and IIT Kanpur text via WirelessAlien. Editorial repairs documented in docs/content-parity/ramcharitmanas.md.",
+    "retrievedOn": "2026-12-14",
+    "referenceUrls": [
+      "https://archive.org/details/shri-ramcharitmanas-gita-press-hindi",
+      "https://github.com/WirelessAlien/Ramcharitmanas/tree/a8734282b3f95648032a53447f08ad77acb2ecd4/main/data/verses",
+      "https://github.com/qtpjugul/ramcharitmanasData/blob/06205c45024127227b0615e3eac7354cfc5b8119/ayodhyakand.json"
+    ]
+  },
+  "verses": [
+    {
+      "id": "manas-2-0055",
+      "section": "chaupai",
+      "stanza": 11,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ११·१",
+      "labelEn": "Chaupai · 11·1",
+      "lines": [
+        "बाजहिं बाजने बिबिध बिधाना।",
+        "पुर प्रमोदु नहिं जाइ बखाना॥",
+        "भरत आगमनु सकल मनावहिं।",
+        "आवहुँ बेगि नयन फलु पावहिं॥"
+      ],
+      "linesEn": [
+        "Baajahin baajane bibidh bidhaanaa",
+        "Pur pramodu nahin jaai bakhaanaa",
+        "Bharat aagamanu sakal manaavahin",
+        "Aavahun begi nayan phalu paavahin"
+      ],
+      "meaningHi": "बहुत प्रकार के बाजे बज रहे हैं। नगर के अतिशय आनंद का वर्णन नहीं हो सकता। सब लोग भरतजी का आगमन मना रहे हैं और कह रहे हैं कि वे भी शीघ्र आवें और (राज्याभिषेक का उत्सव देखकर) नेत्रों का फल प्राप्त करें।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0056",
+      "section": "chaupai",
+      "stanza": 11,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ११·२",
+      "labelEn": "Chaupai · 11·2",
+      "lines": [
+        "हाट बाट घर गलीं अथाईं।",
+        "कहहिं परसपर लोग लोगाईं॥",
+        "कालि लगन भलि केतिक बारा।",
+        "पूजिहि बिधि अभिलाषु हमारा॥"
+      ],
+      "linesEn": [
+        "Haat baat ghar galeen athaaeen",
+        "Kahahin parasapar log logaaeen",
+        "Kaali lagan bhali ketik baaraa",
+        "Poojihi bidhi abhilaashu hamaaraa"
+      ],
+      "meaningHi": "बाजार, रास्ते, घर, गली और चबूतरों पर (जहाँ-तहाँ) पुरुष और स्त्री आपस में यही कहते हैं कि कल वह शुभ लग्न (मुहूर्त) कितने समय है, जब विधाता हमारी अभिलाषा पूरी करेंगे।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0057",
+      "section": "chaupai",
+      "stanza": 11,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ११·३",
+      "labelEn": "Chaupai · 11·3",
+      "lines": [
+        "कनक सिंघासन सीय समेता।",
+        "बैठहिं रामु होइ चित चेता॥",
+        "सकल कहहिं कब होइहि काली।",
+        "बिघन मनावहिं देव कुचाली॥"
+      ],
+      "linesEn": [
+        "Kanak singhaasan seeya sametaa",
+        "Baithahin raamu hoi chit chetaa",
+        "Sakal kahahin kab hoihi kaalee",
+        "Bighan manaavahin dev kuchaalee"
+      ],
+      "meaningHi": "जब सीताजी सहित श्री रामचन्द्रजी सुवर्ण के सिंहासन पर विराजेंगे और हमारा मनचीता होगा (मनःकामना पूरी होगी)। इधर तो सब यह कह रहे हैं कि कल कब होगा, उधर कुचक्री देवता विघ्न मना रहे हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0058",
+      "section": "chaupai",
+      "stanza": 11,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · ११·४",
+      "labelEn": "Chaupai · 11·4",
+      "lines": [
+        "तिन्हहि सोहाइ न अवध बधावा।",
+        "चोरहि चंदिनि राति न भावा॥",
+        "सारद बोलि बिनय सुर करहीं।",
+        "बारहिं बार पाय लै परहीं॥"
+      ],
+      "linesEn": [
+        "Tinhahi sohaai na avadh badhaavaa",
+        "Chorahi chandini raati na bhaavaa",
+        "Saarad boli binaya sur karaheen",
+        "Baarahin baar paaya lai paraheen"
+      ],
+      "meaningHi": "उन्हें (देवताओं को) अवध के बधावे नहीं सुहाते, जैसे चोर को चाँदनी रात नहीं भाती। सरस्वतीजी को बुलाकर देवता विनय कर रहे हैं और बार-बार उनके पैरों को पकड़कर उन पर गिरते हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0059",
+      "section": "doha",
+      "stanza": 11,
+      "numInSection": 11,
+      "subSuffix": "",
+      "labelHi": "दोहा · ११",
+      "labelEn": "Doha · 11",
+      "lines": [
+        "बिपति हमारि बिलोकि बड़ि मातु करिअ सोइ आजु।",
+        "रामु जाहिं बन राजु तजि होइ सकल सुरकाजु॥"
+      ],
+      "linesEn": [
+        "Bipati hamaari biloki bari maatu karia soi aaju",
+        "Raamu jaahin ban raaju taji hoi sakal surakaaju"
+      ],
+      "meaningHi": "(वे कहते हैं-) हे माता! हमारी बड़ी विपत्ति को देखकर आज वही कीजिए जिससे श्री रामचन्द्रजी राज्य त्यागकर वन को चले जाएँ और देवताओं का सब कार्य सिद्ध हो।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0060",
+      "section": "chaupai",
+      "stanza": 12,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १२·१",
+      "labelEn": "Chaupai · 12·1",
+      "lines": [
+        "सुनि सुर बिनय ठाढ़ि पछिताती।",
+        "भइउँ सरोज बिपिन हिमराती॥",
+        "देखि देव पुनि कहहिं निहोरी।",
+        "मातु तोहि नहिं थोरिउ खोरी॥"
+      ],
+      "linesEn": [
+        "Suni sur binaya thaarhi pachhitaatee",
+        "Bhaiun saroj bipin himaraatee",
+        "Dekhi dev puni kahahin nihoree",
+        "Maatu tohi nahin thoriu khoree"
+      ],
+      "meaningHi": "देवताओं की विनती सुनकर सरस्वतीजी खड़ी-खड़ी पछता रही हैं कि (हाय!) मैं कमलवन के लिए हेमंत ऋतु की रात हुई। उन्हें इस प्रकार पछताते देखकर देवता विनय करके कहने लगे- हे माता! इसमें आपको जरा भी दोष न लगेगा।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0061",
+      "section": "chaupai",
+      "stanza": 12,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १२·२",
+      "labelEn": "Chaupai · 12·2",
+      "lines": [
+        "बिसमय हरष रहित रघुराऊ।",
+        "तुम्ह जानहु सब राम प्रभाऊ॥",
+        "जीव करम बस सुख दुख भागी।",
+        "जाइअ अवध देव हित लागी॥"
+      ],
+      "linesEn": [
+        "Bisamaya harash rahit raghuraaoo",
+        "Tumh jaanahu sab raam prabhaaoo",
+        "Jeev karam bas sukh dukh bhaagee",
+        "Jaaia avadh dev hit laagee"
+      ],
+      "meaningHi": "श्री रघुनाथजी विषाद और हर्ष से रहित हैं। आप तो श्री रामजी के सब प्रभाव को जानती ही हैं। जीव अपने कर्मवश ही सुख-दुःख का भागी होता है। अतएव देवताओं के हित के लिए आप अयोध्या जाइए।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0062",
+      "section": "chaupai",
+      "stanza": 12,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १२·३",
+      "labelEn": "Chaupai · 12·3",
+      "lines": [
+        "बार बार गहि चरन सँकोची।",
+        "चली बिचारि बिबुध मति पोची॥",
+        "ऊँच निवासु नीचि करतूती।",
+        "देखि न सकहिं पराइ बिभूती॥"
+      ],
+      "linesEn": [
+        "Baar baar gahi charan sankochee",
+        "Chalee bichaari bibudh mati pochee",
+        "Oonch nivaasu neechi karatootee",
+        "Dekhi na sakahin paraai bibhootee"
+      ],
+      "meaningHi": "बार-बार चरण पकड़कर देवताओं ने सरस्वती को संकोच में डाल दिया। तब वे यह विचारकर चलीं कि देवताओं की बुद्धि ओछी है। इनका निवास तो ऊँचा है, पर इनकी करनी नीची है। ये दूसरे का ऐश्वर्य नहीं देख सकते।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0063",
+      "section": "chaupai",
+      "stanza": 12,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १२·४",
+      "labelEn": "Chaupai · 12·4",
+      "lines": [
+        "आगिल काजु बिचारि बहोरी।",
+        "करिहहिं चाह कुसल कबि मोरी॥",
+        "हरषि हृदयँ दसरथ पुर आई।",
+        "जनु ग्रह दसा दुसह दुखदाई॥"
+      ],
+      "linesEn": [
+        "Aagil kaaju bichaari bahoree",
+        "Karihahin chaah kusal kabi moree",
+        "Harashi hridayan dasarath pur aaee",
+        "Janu grah dasaa dusah dukhadaaee"
+      ],
+      "meaningHi": "परन्तु आगे के काम का विचार करके (श्री रामजी के वन जाने से राक्षसों का वध होगा, जिससे सारा जगत सुखी हो जाएगा) चतुर कवि (श्री रामजी के वनवास के चरित्रों का वर्णन करने के लिए) मेरी चाह (कामना) करेंगे। ऐसा विचार कर सरस्वती हृदय में हर्षित होकर दशरथजी की पुरी अयोध्या में आईं, मानो दुःसह दुःख देने वाली कोई ग्रहदशा आई हो।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0064",
+      "section": "doha",
+      "stanza": 12,
+      "numInSection": 12,
+      "subSuffix": "",
+      "labelHi": "दोहा · १२",
+      "labelEn": "Doha · 12",
+      "lines": [
+        "नामु मंथरा मंदमति चेरी कैकइ केरि।",
+        "अजस पेटारी ताहि करि गई गिरा मति फेरि॥"
+      ],
+      "linesEn": [
+        "Naamu mantharaa mandamati cheree kaikai keri",
+        "Ajas petaaree taahi kari gaee giraa mati pheri"
+      ],
+      "meaningHi": "मन्थरा नाम की कैकेई की एक मंदबुद्धि दासी थी, उसे अपयश की पिटारी बनाकर सरस्वती उसकी बुद्धि को फेरकर चली गईं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0065",
+      "section": "chaupai",
+      "stanza": 13,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १३·१",
+      "labelEn": "Chaupai · 13·1",
+      "lines": [
+        "दीख मंथरा नगरु बनावा।",
+        "मंजुल मंगल बाज बधावा॥",
+        "पूछेसि लोगन्ह काह उछाहू।",
+        "राम तिलकु सुनि भा उर दाहू॥"
+      ],
+      "linesEn": [
+        "Deekh mantharaa nagaru banaavaa",
+        "Manjul mangal baaj badhaavaa",
+        "Poochhesi loganh kaah uchhaahoo",
+        "Raam tilaku suni bhaa ur daahoo"
+      ],
+      "meaningHi": "मंथरा ने देखा कि नगर सजाया हुआ है। सुंदर मंगलमय बधावे बज रहे हैं। उसने लोगों से पूछा कि कैसा उत्सव है? (उनसे) श्री रामचन्द्रजी के राजतिलक की बात सुनते ही उसका हृदय जल उठा।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0066",
+      "section": "chaupai",
+      "stanza": 13,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १३·२",
+      "labelEn": "Chaupai · 13·2",
+      "lines": [
+        "करइ बिचारु कुबुद्धि कुजाती।",
+        "होइ अकाजु कवनि बिधि राती॥",
+        "देखि लागि मधु कुटिल किराती।",
+        "जिमि गवँ तकइ लेउँ केहि भाँती॥"
+      ],
+      "linesEn": [
+        "Karai bichaaru kubuddhi kujaatee",
+        "Hoi akaaju kavani bidhi raatee",
+        "Dekhi laagi madhu kutil kiraatee",
+        "Jimi gavan takai leun kehi bhaantee"
+      ],
+      "meaningHi": "वह दुर्बुद्धि, नीच जाति वाली दासी विचार करने लगी कि किस प्रकार से यह काम रात ही रात में बिगड़ जाए, जैसे कोई कुटिल भीलनी शहद का छत्ता लगा देखकर घात लगाती है कि इसको किस तरह से उखाड़ लूँ।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0067",
+      "section": "chaupai",
+      "stanza": 13,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १३·३",
+      "labelEn": "Chaupai · 13·3",
+      "lines": [
+        "भरत मातु पहिं गइ बिलखानी।",
+        "का अनमनि हसि कह हँसि रानी॥",
+        "ऊतरु देइ न लेइ उसासू।",
+        "नारि चरित करि ढारइ आँसू॥"
+      ],
+      "linesEn": [
+        "Bharat maatu pahin gai bilakhaanee",
+        "Kaa anamani hasi kah hansi raanee",
+        "Ootaru dei na lei usaasoo",
+        "Naari charit kari dhaarai aansoo"
+      ],
+      "meaningHi": "वह उदास होकर भरतजी की माता कैकेयी के पास गई। रानी कैकेयी ने हँसकर कहा- तू उदास क्यों है? मंथरा कुछ उत्तर नहीं देती, केवल लंबी साँस ले रही है और त्रियाचरित्र करके आँसू ढरका रही है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0068",
+      "section": "chaupai",
+      "stanza": 13,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १३·४",
+      "labelEn": "Chaupai · 13·4",
+      "lines": [
+        "हँसि कह रानि गालु बड़ तोरें।",
+        "दीन्ह लखन सिख अस मन मोरें॥",
+        "तबहुँ न बोल चेरि बड़ि पापिनि।",
+        "छाड़इ स्वास कारि जनु साँपिनि॥"
+      ],
+      "linesEn": [
+        "Hansi kah raani gaalu bar toren",
+        "Deenh lakhan sikh as man moren",
+        "Tabahun na bol cheri bari paapini",
+        "Chhaarai svaas kaari janu saanpini"
+      ],
+      "meaningHi": "रानी हँसकर कहने लगी कि तेरे बड़े गाल हैं (तू बहुत बढ़-बढ़कर बोलने वाली है)। मेरा मन कहता है कि लक्ष्मण ने तुझे कुछ सीख दी है (दण्ड दिया है)। तब भी वह महापापिनी दासी कुछ भी नहीं बोलती। ऐसी लंबी साँस छोड़ रही है, मानो काली नागिन (फुफकार छोड़ रही) हो।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0069",
+      "section": "doha",
+      "stanza": 13,
+      "numInSection": 13,
+      "subSuffix": "",
+      "labelHi": "दोहा · १३",
+      "labelEn": "Doha · 13",
+      "lines": [
+        "सभय रानि कह कहसि किन कुसल रामु महिपालु।",
+        "लखनु भरतु रिपुदमनु सुनि भा कुबरी उर सालु॥"
+      ],
+      "linesEn": [
+        "Sabhaya raani kah kahasi kin kusal raamu mahipaalu",
+        "Lakhanu bharatu ripudamanu suni bhaa kubaree ur saalu"
+      ],
+      "meaningHi": "तब रानी ने डरकर कहा- अरी! कहती क्यों नहीं? श्री रामचन्द्र, राजा, लक्ष्मण, भरत और शत्रुघ्न कुशल से तो हैं? यह सुनकर कुबरी मंथरा के हृदय में बड़ी ही पीड़ा हुई।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0070",
+      "section": "chaupai",
+      "stanza": 14,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १४·१",
+      "labelEn": "Chaupai · 14·1",
+      "lines": [
+        "कत सिख देइ हमहि कोउ माई।",
+        "गालु करब केहि कर बलु पाई॥",
+        "रामहि छाड़ि कुसल केहि आजू।",
+        "जेहि जनेसु देइ जुबराजू॥"
+      ],
+      "linesEn": [
+        "Kat sikh dei hamahi kou maaee",
+        "Gaalu karab kehi kar balu paaee",
+        "Raamahi chhaari kusal kehi aajoo",
+        "Jehi janesu dei jubaraajoo"
+      ],
+      "meaningHi": "(वह कहने लगी-) हे माई! हमें कोई क्यों सीख देगा और मैं किसका बल पाकर गाल करूँगी (बढ़-बढ़कर बोलूँगी)। रामचन्द्र को छोड़कर आज और किसकी कुशल है, जिन्हें राजा युवराज पद दे रहे हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0071",
+      "section": "chaupai",
+      "stanza": 14,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १४·२",
+      "labelEn": "Chaupai · 14·2",
+      "lines": [
+        "भयउ कौसिलहि बिधि अति दाहिन।",
+        "देखत गरब रहत उर नाहिन॥",
+        "देखहु कस न जाइ सब सोभा।",
+        "जो अवलोकि मोर मनु छोभा॥"
+      ],
+      "linesEn": [
+        "Bhayau kausilahi bidhi ati daahin",
+        "Dekhat garab rahat ur naahin",
+        "Dekhahu kas na jaai sab sobhaa",
+        "Jo avaloki mor manu chhobhaa"
+      ],
+      "meaningHi": "आज कौसल्या को विधाता बहुत ही दाहिने (अनुकूल) हुए हैं, यह देखकर उनके हृदय में गर्व समाता नहीं। तुम स्वयं जाकर सब शोभा क्यों नहीं देख लेतीं, जिसे देखकर मेरे मन में क्षोभ हुआ है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0072",
+      "section": "chaupai",
+      "stanza": 14,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १४·३",
+      "labelEn": "Chaupai · 14·3",
+      "lines": [
+        "पूतु बिदेस न सोचु तुम्हारें।",
+        "जानति हहु बस नाहु हमारें॥",
+        "नीद बहुत प्रिय सेज तुराई।",
+        "लखहु न भूप कपट चतुराई॥"
+      ],
+      "linesEn": [
+        "Pootu bides na sochu tumhaaren",
+        "Jaanati hahu bas naahu hamaaren",
+        "Need bahut priya sej turaaee",
+        "Lakhahu na bhoop kapat chaturaaee"
+      ],
+      "meaningHi": "तुम्हारा पुत्र परदेस में है, तुम्हें कुछ सोच नहीं। जानती हो कि स्वामी हमारे वश में हैं। तुम्हें तो तोशक-पलँग पर पड़े-पड़े नींद लेना ही बहुत प्यारा लगता है, राजा की कपटभरी चतुराई तुम नहीं देखतीं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0073",
+      "section": "chaupai",
+      "stanza": 14,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १४·४",
+      "labelEn": "Chaupai · 14·4",
+      "lines": [
+        "सुनि प्रिय बचन मलिन मनु जानी।",
+        "झुकी रानि अब रहु अरगानी॥",
+        "पुनि अस कबहुँ कहसि घरफोरी।",
+        "तब धरि जीभ कढ़ावउँ तोरी॥"
+      ],
+      "linesEn": [
+        "Suni priya bachan malin manu jaanee",
+        "Jhukee raani ab rahu aragaanee",
+        "Puni as kabahun kahasi gharaphoree",
+        "Tab dhari jeebh karhaavaun toree"
+      ],
+      "meaningHi": "मन्थरा के प्रिय वचन सुनकर, किन्तु उसको मन की मैली जानकर रानी झुककर (डाँटकर) बोली- बस, अब चुप रह घरफोड़ी कहीं की! जो फिर कभी ऐसा कहा तो तेरी जीभ पकड़कर निकलवा लूँगी।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0074",
+      "section": "doha",
+      "stanza": 14,
+      "numInSection": 14,
+      "subSuffix": "",
+      "labelHi": "दोहा · १४",
+      "labelEn": "Doha · 14",
+      "lines": [
+        "काने खोरे कूबरे कुटिल कुचाली जानि।",
+        "तिय बिसेषि पुनिचेरि कहि भरतमातु मुसुकानि॥"
+      ],
+      "linesEn": [
+        "Kaane khore koobare kutil kuchaalee jaani",
+        "Tiya biseshi punicheri kahi bharatamaatu musukaani"
+      ],
+      "meaningHi": "कानों, लंगड़ों और कुबड़ों को कुटिल और कुचाली जानना चाहिए। उनमें भी स्त्री और खासकर दासी! इतना कहकर भरतजी की माता कैकेयी मुस्कुरा दीं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0075",
+      "section": "chaupai",
+      "stanza": 15,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १५·१",
+      "labelEn": "Chaupai · 15·1",
+      "lines": [
+        "प्रियबादिनि सिख दीन्हिउँ तोही।",
+        "सपनेहुँ तो पर कोपु न मोही॥",
+        "सुदिनु सुमंगल दायकु सोई।",
+        "तोर कहा फुर जेहि दिन होई॥"
+      ],
+      "linesEn": [
+        "Priyabaadini sikh deenhiun tohee",
+        "Sapanehun to par kopu na mohee",
+        "Sudinu sumangal daayaku soee",
+        "Tor kahaa phur jehi din hoee"
+      ],
+      "meaningHi": "(और फिर बोलीं-) हे प्रिय वचन कहने वाली मंथरा! मैंने तुझको यह सीख दी है (शिक्षा के लिए इतनी बात कही है)। मुझे तुझ पर स्वप्न में भी क्रोध नहीं है। सुंदर मंगलदायक शुभ दिन वही होगा, जिस दिन तेरा कहना सत्य होगा (अर्थात श्री राम का राज्यतिलक होगा)",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0076",
+      "section": "chaupai",
+      "stanza": 15,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १५·२",
+      "labelEn": "Chaupai · 15·2",
+      "lines": [
+        "जेठ स्वामि सेवक लघु भाई।",
+        "यह दिनकर कुल रीति सुहाई॥",
+        "राम तिलकु जौं साँचेहुँ काली।",
+        "देउँ मागु मन भावत आली॥"
+      ],
+      "linesEn": [
+        "Jeth svaami sevak laghu bhaaee",
+        "Yah dinakar kul reeti suhaaee",
+        "Raam tilaku jaun saanchehun kaalee",
+        "Deun maagu man bhaavat aalee"
+      ],
+      "meaningHi": "बड़ा भाई स्वामी और छोटा भाई सेवक होता है। यह सूर्यवंश की सुहावनी रीति ही है। यदि सचमुच कल ही श्री राम का तिलक है, तो हे सखी! तेरे मन को अच्छी लगे वही वस्तु माँग ले, मैं दूँगी।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0077",
+      "section": "chaupai",
+      "stanza": 15,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १५·३",
+      "labelEn": "Chaupai · 15·3",
+      "lines": [
+        "कौसल्या सम सब महतारी।",
+        "रामहि सहज सुभायँ पिआरी॥",
+        "मो पर करहिं सनेहु बिसेषी।",
+        "मैं करि प्रीति परीछा देखी॥"
+      ],
+      "linesEn": [
+        "Kausalyaa sam sab mahataaree",
+        "Raamahi sahaj subhaayan piaaree",
+        "Mo par karahin sanehu biseshee",
+        "Main kari preeti pareechhaa dekhee"
+      ],
+      "meaningHi": "राम को सहज स्वभाव से सब माताएँ कौसल्या के समान ही प्यारी हैं। मुझ पर तो वे विशेष प्रेम करते हैं। मैंने उनकी प्रीति की परीक्षा करके देख ली है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0078",
+      "section": "chaupai",
+      "stanza": 15,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १५·४",
+      "labelEn": "Chaupai · 15·4",
+      "lines": [
+        "जौं बिधि जनमु देइ करि छोहू।",
+        "होहुँ राम सिय पूत पुतोहू॥",
+        "प्रान तें अधिक रामु प्रिय मोरें।",
+        "तिन्ह कें तिलक छोभु कस तोरें॥"
+      ],
+      "linesEn": [
+        "Jaun bidhi janamu dei kari chhohoo",
+        "Hohun raam siya poot putohoo",
+        "Praan ten adhik raamu priya moren",
+        "Tinh ken tilak chhobhu kas toren"
+      ],
+      "meaningHi": "जो विधाता कृपा करके जन्म दें तो (यह भी दें कि) श्री रामचन्द्र पुत्र और सीता बहू हों। श्री राम मुझे प्राणों से भी अधिक प्रिय हैं। उनके तिलक से (उनके तिलक की बात सुनकर) तुझे क्षोभ कैसा?",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0079",
+      "section": "doha",
+      "stanza": 15,
+      "numInSection": 15,
+      "subSuffix": "",
+      "labelHi": "दोहा · १५",
+      "labelEn": "Doha · 15",
+      "lines": [
+        "भरत सपथ तोहि सत्य कहु परिहरि कपट दुराउ।",
+        "हरष समय बिसमउ करसि कारन मोहि सुनाउ॥"
+      ],
+      "linesEn": [
+        "Bharat sapath tohi satya kahu parihari kapat duraau",
+        "Harash samaya bisamau karasi kaaran mohi sunaau"
+      ],
+      "meaningHi": "तुझे भरत की सौगंध है, छल-कपट छोड़कर सच-सच कह। तू हर्ष के समय विषाद कर रही है, मुझे इसका कारण सुना।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0080",
+      "section": "chaupai",
+      "stanza": 16,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १६·१",
+      "labelEn": "Chaupai · 16·1",
+      "lines": [
+        "एकहिं बार आस सब पूजी।",
+        "अब कछु कहब जीभ करि दूजी॥",
+        "फोरै जोगु कपारु अभागा।",
+        "भलेउ कहत दुख रउरेहि लागा॥"
+      ],
+      "linesEn": [
+        "Ekahin baar aas sab poojee",
+        "Ab kachhu kahab jeebh kari doojee",
+        "Phorai jogu kapaaru abhaagaa",
+        "Bhaleu kahat dukh raurehi laagaa"
+      ],
+      "meaningHi": "(मंथरा ने कहा-) सारी आशाएँ तो एक ही बार कहने में पूरी हो गईं। अब तो दूसरी जीभ लगाकर कुछ कहूँगी। मेरा अभागा कपाल तो फोड़ने ही योग्य है, जो अच्छी बात कहने पर भी आपको दुःख होता है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0081",
+      "section": "chaupai",
+      "stanza": 16,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १६·२",
+      "labelEn": "Chaupai · 16·2",
+      "lines": [
+        "कहहिं झूठि फुरि बात बनाई।",
+        "ते प्रिय तुम्हहि करुइ मैं माई॥",
+        "हमहुँ कहबि अब ठकुरसोहाती।",
+        "नाहिं त मौन रहब दिनु राती॥"
+      ],
+      "linesEn": [
+        "Kahahin jhoothi phuri baat banaaee",
+        "Te priya tumhahi karui main maaee",
+        "Hamahun kahabi ab thakurasohaatee",
+        "Naahin ta maun rahab dinu raatee"
+      ],
+      "meaningHi": "जो झूठी-सच्ची बातें बनाकर कहते हैं, हे माई! वे ही तुम्हें प्रिय हैं और मैं कड़वी लगती हूँ! अब मैं भी ठकुरसुहाती (मुँह देखी) कहा करूँगी। नहीं तो दिन-रात चुप रहूँगी।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0082",
+      "section": "chaupai",
+      "stanza": 16,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १६·३",
+      "labelEn": "Chaupai · 16·3",
+      "lines": [
+        "करि कुरूप बिधि परबस कीन्हा।",
+        "बवा सो लुनिअ लहिअ जो दीन्हा॥",
+        "कोउ नृप होउ हमहि का हानी।",
+        "चेरि छाड़ि अब होब कि रानी॥"
+      ],
+      "linesEn": [
+        "Kari kuroop bidhi parabas keenhaa",
+        "Bavaa so lunia lahia jo deenhaa",
+        "Kou nrip hou hamahi kaa haanee",
+        "Cheri chhaari ab hob ki raanee"
+      ],
+      "meaningHi": "विधाता ने कुरूप बनाकर मुझे परवश कर दिया! (दूसरे को क्या दोष) जो बोया सो काटती हूँ, दिया सो पाती हूँ। कोई भी राजा हो, हमारी क्या हानि है? दासी छोड़कर क्या अब मैं रानी होऊँगी! (अर्थात रानी तो होने से रही)",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0083",
+      "section": "chaupai",
+      "stanza": 16,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १६·४",
+      "labelEn": "Chaupai · 16·4",
+      "lines": [
+        "जारै जोगु सुभाउ हमारा।",
+        "अनभल देखि न जाइ तुम्हारा॥",
+        "तातें कछुक बात अनुसारी।",
+        "छमिअ देबि बड़ि चूक हमारी॥"
+      ],
+      "linesEn": [
+        "Jaarai jogu subhaau hamaaraa",
+        "Anabhal dekhi na jaai tumhaaraa",
+        "Taaten kachhuk baat anusaaree",
+        "Chhamia debi bari chook hamaaree"
+      ],
+      "meaningHi": "हमारा स्वभाव तो जलाने ही योग्य है, क्योंकि तुम्हारा अहित मुझसे देखा नहीं जाता, इसलिए कुछ बात चलाई थी, किन्तु हे देवी! हमारी बड़ी भूल हुई, क्षमा करो।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0084",
+      "section": "doha",
+      "stanza": 16,
+      "numInSection": 16,
+      "subSuffix": "",
+      "labelHi": "दोहा · १६",
+      "labelEn": "Doha · 16",
+      "lines": [
+        "गूढ़ कपट प्रिय बचन सुनि तीय अधरबुधि रानि।",
+        "सुरमाया बस बैरिनिहि सुहृद जानि पतिआनि॥"
+      ],
+      "linesEn": [
+        "Goorh kapat priya bachan suni teeya adharabudhi raani",
+        "Suramaayaa bas bairinihi suhrid jaani patiaani"
+      ],
+      "meaningHi": "आधाररहित (अस्थिर) बुद्धि की स्त्री और देवताओं की माया के वश में होने के कारण रहस्ययुक्त कपट भरे प्रिय वचनों को सुनकर रानी कैकेयी ने बैरिन मन्थरा को अपनी सुहृद् (अहैतुक हित करने वाली) जानकर उसका विश्वास कर लिया।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0085",
+      "section": "chaupai",
+      "stanza": 17,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १७·१",
+      "labelEn": "Chaupai · 17·1",
+      "lines": [
+        "सादर पुनि पुनि पूँछति ओही।",
+        "सबरी गान मृगी जनु मोही॥",
+        "तसि मति फिरी अहइ जसि भाबी।",
+        "रहसी चेरि घात जनु फाबी॥"
+      ],
+      "linesEn": [
+        "Saadar puni puni poonchhati ohee",
+        "Sabaree gaan mrigee janu mohee",
+        "Tasi mati phiree ahai jasi bhaabee",
+        "Rahasee cheri ghaat janu phaabee"
+      ],
+      "meaningHi": "बार-बार रानी उससे आदर के साथ पूछ रही है, मानो भीलनी के गान से हिरनी मोहित हो गई हो। जैसी भावी (होनहार) है, वैसी ही बुद्धि भी फिर गई। दासी अपना दाँव लगा जानकर हर्षित हुई।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0086",
+      "section": "chaupai",
+      "stanza": 17,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १७·२",
+      "labelEn": "Chaupai · 17·2",
+      "lines": [
+        "तुम्ह पूँछहु मैं कहत डेराउँ।",
+        "धरेहु मोर घरफोरी नाऊँ॥",
+        "सजि प्रतीति बहुबिधि गढ़ि छोली।",
+        "अवध साढ़साती तब बोली॥"
+      ],
+      "linesEn": [
+        "Tumh poonchhahu main kahat deraaun",
+        "Dharehu mor gharaphoree naaoon",
+        "Saji prateeti bahubidhi garhi chholee",
+        "Avadh saarhasaatee tab bolee"
+      ],
+      "meaningHi": "तुम पूछती हो, किन्तु मैं कहते डरती हूँ, क्योंकि तुमने पहले ही मेरा नाम घरफोड़ी रख दिया है। बहुत तरह से गढ़-छोलकर, खूब विश्वास जमाकर, तब वह अयोध्या की साढ़ साती (शनि की साढ़े साती वर्ष की दशा रूपी मंथरा) बोली-",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0087",
+      "section": "chaupai",
+      "stanza": 17,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १७·३",
+      "labelEn": "Chaupai · 17·3",
+      "lines": [
+        "प्रिय सिय रामु कहा तुम्ह रानी।",
+        "रामहि तुम्ह प्रिय सो फुरि बानी॥",
+        "रहा प्रथम अब ते दिन बीते।",
+        "समउ फिरें रिपु होहिं पिरीते॥"
+      ],
+      "linesEn": [
+        "Priya siya raamu kahaa tumh raanee",
+        "Raamahi tumh priya so phuri baanee",
+        "Rahaa pratham ab te din beete",
+        "Samau phiren ripu hohin pireete"
+      ],
+      "meaningHi": "हे रानी! तुमने जो कहा कि मुझे सीता-राम प्रिय हैं और राम को तुम प्रिय हो, सो यह बात सच्ची है, परन्तु यह बात पहले थी, वे दिन अब बीत गए। समय फिर जाने पर मित्र भी शत्रु हो जाते हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0088",
+      "section": "chaupai",
+      "stanza": 17,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १७·४",
+      "labelEn": "Chaupai · 17·4",
+      "lines": [
+        "भानु कमल कुल पोषनिहारा।",
+        "बिनु जल जारि करइ सोइ छारा॥",
+        "जरि तुम्हारि चह सवति उखारी।",
+        "रूँधहु करि उपाउ बर बारी॥"
+      ],
+      "linesEn": [
+        "Bhaanu kamal kul poshanihaaraa",
+        "Binu jal jaari karai soi chhaaraa",
+        "Jari tumhaari chah savati ukhaaree",
+        "Roondhahu kari upaau bar baaree"
+      ],
+      "meaningHi": "सूर्य कमल के कुल का पालन करने वाला है, पर बिना जल के वही सूर्य उनको (कमलों को) जलाकर भस्म कर देता है। सौत कौसल्या तुम्हारी जड़ उखाड़ना चाहती है। अतः उपाय रूपी श्रेष्ठ बाड़ (घेरा) लगाकर उसे रूँध दो (सुरक्षित कर दो)",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0089",
+      "section": "doha",
+      "stanza": 17,
+      "numInSection": 17,
+      "subSuffix": "",
+      "labelHi": "दोहा · १७",
+      "labelEn": "Doha · 17",
+      "lines": [
+        "तुम्हहि न सोचु सोहाग बल निज बस जानहु राउ।",
+        "मन मलीन मुँह मीठ नृपु राउर सरल सुभाउ॥"
+      ],
+      "linesEn": [
+        "Tumhahi na sochu sohaag bal nij bas jaanahu raau",
+        "Man maleen munh meeth nripu raaur saral subhaau"
+      ],
+      "meaningHi": "तुमको अपने सुहाग के (झूठे) बल पर कुछ भी सोच नहीं है, राजा को अपने वश में जानती हो, किन्तु राजा मन के मैले और मुँह के मीठे हैं! और आपका सीधा स्वभाव है (आप कपट-चतुराई जानती ही नहीं)",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0090",
+      "section": "chaupai",
+      "stanza": 18,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १८·१",
+      "labelEn": "Chaupai · 18·1",
+      "lines": [
+        "चतुर गँभीर राम महतारी।",
+        "बीचु पाइ निज बात सँवारी॥",
+        "पठए भरतु भूप ननिअउरें।",
+        "राम मातु मत जानब रउरें॥"
+      ],
+      "linesEn": [
+        "Chatur ganbheer raam mahataaree",
+        "Beechu paai nij baat sanvaaree",
+        "Pathae bharatu bhoop naniauren",
+        "Raam maatu mat jaanab rauren"
+      ],
+      "meaningHi": "राम की माता (कौसल्या) बड़ी चतुर और गंभीर है (उसकी थाह कोई नहीं पाता)। उसने मौका पाकर अपनी बात बना ली। राजा ने जो भरत को ननिहाल भेज दिया, उसमें आप बस राम की माता की ही सलाह समझिए!",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0091",
+      "section": "chaupai",
+      "stanza": 18,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १८·२",
+      "labelEn": "Chaupai · 18·2",
+      "lines": [
+        "सेवहिं सकल सवति मोहि नीकें।",
+        "गरबित भरत मातु बल पी कें॥",
+        "सालु तुमर कौसिलहि माई।",
+        "कपट चतुर नहिं होई जनाई॥"
+      ],
+      "linesEn": [
+        "Sevahin sakal savati mohi neeken",
+        "Garabit bharat maatu bal pee ken",
+        "Saalu tumar kausilahi maaee",
+        "Kapat chatur nahin hoee janaaee"
+      ],
+      "meaningHi": "(कौसल्या समझती है कि) और सब सौतें तो मेरी अच्छी तरह सेवा करती हैं, एक भरत की माँ पति के बल पर गर्वित रहती है! इसी से हे माई! कौसल्या को तुम बहुत ही साल (खटक) रही हो, किन्तु वह कपट करने में चतुर है, अतः उसके हृदय का भाव जानने में नहीं आता (वह उसे चतुरता से छिपाए रखती है)",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0092",
+      "section": "chaupai",
+      "stanza": 18,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १८·३",
+      "labelEn": "Chaupai · 18·3",
+      "lines": [
+        "राजहि तुम्ह पर प्रेमु बिसेषी।",
+        "सवति सुभाउ सकइ नहिं देखी॥",
+        "रचि प्रपंचु भूपहि अपनाई।",
+        "राम तिलक हित लगन धराई॥"
+      ],
+      "linesEn": [
+        "Raajahi tumh par premu biseshee",
+        "Savati subhaau sakai nahin dekhee",
+        "Rachi prapanchu bhoopahi apanaaee",
+        "Raam tilak hit lagan dharaaee"
+      ],
+      "meaningHi": "राजा का तुम पर विशेष प्रेम है। कौसल्या सौत के स्वभाव से उसे देख नहीं सकती, इसलिए उसने जाल रचकर राजा को अपने वश में करके, (भरत की अनुपस्थिति में) राम के राजतिलक के लिए लग्न निश्चय करा लिया।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0093",
+      "section": "chaupai",
+      "stanza": 18,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १८·४",
+      "labelEn": "Chaupai · 18·4",
+      "lines": [
+        "यह कुल उचित राम कहुँ टीका।",
+        "सबहि सोहाइ मोहि सुठि नीका॥",
+        "आगिलि बात समुझि डरु मोही।",
+        "देउ दैउ फिरि सो फलु ओही॥"
+      ],
+      "linesEn": [
+        "Yah kul uchit raam kahun teekaa",
+        "Sabahi sohaai mohi suthi neekaa",
+        "Aagili baat samujhi daru mohee",
+        "Deu daiu phiri so phalu ohee"
+      ],
+      "meaningHi": "राम को तिलक हो, यह कुल (रघुकुल) के उचित ही है और यह बात सभी को सुहाती है और मुझे तो बहुत ही अच्छी लगती है, परन्तु मुझे तो आगे की बात विचारकर डर लगता है। दैव उलटकर इसका फल उसी (कौसल्या) को दे।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0094",
+      "section": "doha",
+      "stanza": 18,
+      "numInSection": 18,
+      "subSuffix": "",
+      "labelHi": "दोहा · १८",
+      "labelEn": "Doha · 18",
+      "lines": [
+        "रचि पचि कोटिक कुटिलपन कीन्हेसि कपट प्रबोधु।",
+        "कहिसि कथा सत सवति कै जेहि बिधि बाढ़ बिरोधु॥"
+      ],
+      "linesEn": [
+        "Rachi pachi kotik kutilapan keenhesi kapat prabodhu",
+        "Kahisi kathaa sat savati kai jehi bidhi baarh birodhu"
+      ],
+      "meaningHi": "इस तरह करोड़ों कुटिलपन की बातें गढ़-छोलकर मन्थरा ने कैकेयी को उलटा-सीधा समझा दिया और सैकड़ों सौतों की कहानियाँ इस प्रकार (बना-बनाकर) कहीं जिस प्रकार विरोध बढ़े।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0095",
+      "section": "chaupai",
+      "stanza": 19,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १९·१",
+      "labelEn": "Chaupai · 19·1",
+      "lines": [
+        "भावी बस प्रतीति उर आई।",
+        "पूँछ रानि पुनि सपथ देवाई॥",
+        "का पूँछहु तुम्ह अबहुँ न जाना।",
+        "निज हित अनहित पसु पहिचाना॥"
+      ],
+      "linesEn": [
+        "Bhaavee bas prateeti ur aaee",
+        "Poonchh raani puni sapath devaaee",
+        "Kaa poonchhahu tumh abahun na jaanaa",
+        "Nij hit anahit pasu pahichaanaa"
+      ],
+      "meaningHi": "होनहार वश कैकेयी के मन में विश्वास हो गया। रानी फिर सौगंध दिलाकर पूछने लगी। (मंथरा बोली-) क्या पूछती हो? अरे, तुमने अब भी नहीं समझा? अपने भले-बुरे को (अथवा मित्र-शत्रु को) तो पशु भी पहचान लेते हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0096",
+      "section": "chaupai",
+      "stanza": 19,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १९·२",
+      "labelEn": "Chaupai · 19·2",
+      "lines": [
+        "भयउ पाखु दिन सजत समाजू।",
+        "तुम्ह पाई सुधि मोहि सन आजू॥",
+        "खाइअ पहिरिअ राज तुम्हारें।",
+        "सत्य कहें नहिं दोषु हमारें॥"
+      ],
+      "linesEn": [
+        "Bhayau paakhu din sajat samaajoo",
+        "Tumh paaee sudhi mohi san aajoo",
+        "Khaaia pahiria raaj tumhaaren",
+        "Satya kahen nahin doshu hamaaren"
+      ],
+      "meaningHi": "पूरा पखवाड़ा बीत गया सामान सजते और तुमने खबर पाई है आज मुझसे! मैं तुम्हारे राज में खाती-पहनती हूँ, इसलिए सच कहने में मुझे कोई दोष नहीं है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0097",
+      "section": "chaupai",
+      "stanza": 19,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १९·३",
+      "labelEn": "Chaupai · 19·3",
+      "lines": [
+        "जौं असत्य कछु कहब बनाई।",
+        "तौ बिधि देइहि हमहि सजाई॥",
+        "रामहि तिलक कालि जौं भयऊ।",
+        "तुम्ह कहुँ बिपति बीजु बिधि बयऊ॥"
+      ],
+      "linesEn": [
+        "Jaun asatya kachhu kahab banaaee",
+        "Tau bidhi deihi hamahi sajaaee",
+        "Raamahi tilak kaali jaun bhayaoo",
+        "Tumh kahun bipati beeju bidhi bayaoo"
+      ],
+      "meaningHi": "यदि मैं कुछ बनाकर झूठ कहती होऊँगी तो विधाता मुझे दंड देगा। यदि कल राम को राजतिलक हो गया तो (समझ रखना कि) तुम्हारे लिए विधाता ने विपत्ति का बीज बो दिया।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0098",
+      "section": "chaupai",
+      "stanza": 19,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १९·४",
+      "labelEn": "Chaupai · 19·4",
+      "lines": [
+        "रेख खँचाइ कहउँ बलु भाषी।",
+        "भामिनि भइहु दूध कइ माखी॥",
+        "जौं सुत सहित करहु सेवकाई।",
+        "तौ घर रहहु न आन उपाई॥"
+      ],
+      "linesEn": [
+        "Rekh khanchaai kahaun balu bhaashee",
+        "Bhaamini bhaihu doodh kai maakhee",
+        "Jaun sut sahit karahu sevakaaee",
+        "Tau ghar rahahu na aan upaaee"
+      ],
+      "meaningHi": "मैं यह बात लकीर खींचकर बलपूर्वक कहती हूँ, हे भामिनी! तुम तो अब दूध की मक्खी हो गई! (जैसे दूध में पड़ी हुई मक्खी को लोग निकालकर फेंक देते हैं, वैसे ही तुम्हें भी लोग घर से निकाल बाहर करेंगे) जो पुत्र सहित (कौसल्या की) चाकरी बजाओगी तो घर में रह सकोगी, (अन्यथा घर में रहने का) दूसरा उपाय नहीं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0099",
+      "section": "doha",
+      "stanza": 19,
+      "numInSection": 19,
+      "subSuffix": "",
+      "labelHi": "दोहा · १९",
+      "labelEn": "Doha · 19",
+      "lines": [
+        "कद्रूँ बिनतहि दीन्ह दुखु तुम्हहि कौसिलाँ देब।",
+        "भरतु बंदिगृह सेइहहिं लखनु राम के नेब॥"
+      ],
+      "linesEn": [
+        "Kadroon binatahi deenh dukhu tumhahi kausilaan deb",
+        "Bharatu bandigrih seihahin lakhanu raam ke neb"
+      ],
+      "meaningHi": "कद्रू ने विनता को दुःख दिया था, तुम्हें कौसल्या देगी। भरत कारागार का सेवन करेंगे (जेल की हवा खाएँगे) और लक्ष्मण राम के नायब (सहकारी) होंगे।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0100",
+      "section": "chaupai",
+      "stanza": 20,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २०·१",
+      "labelEn": "Chaupai · 20·1",
+      "lines": [
+        "कैकयसुता सुनत कटु बानी।",
+        "कहि न सकइ कछु सहमि सुखानी॥",
+        "तन पसेउ कदली जिमि काँपी।",
+        "कुबरीं दसन जीभ तब चाँपी॥"
+      ],
+      "linesEn": [
+        "Kaikayasutaa sunat katu baanee",
+        "Kahi na sakai kachhu sahami sukhaanee",
+        "Tan paseu kadalee jimi kaanpee",
+        "Kubareen dasan jeebh tab chaanpee"
+      ],
+      "meaningHi": "कैकेयी मन्थरा की कड़वी वाणी सुनते ही डरकर सूख गई, कुछ बोल नहीं सकती। शरीर में पसीना हो आया और वह केले की तरह काँपने लगी। तब कुबरी (मंथरा) ने अपनी जीभ दाँतों तले दबाई (उसे भय हुआ कि कहीं भविष्य का अत्यन्त डरावना चित्र सुनकर कैकेयी के हृदय की गति न रुक जाए, जिससे उलटा सारा काम ही बिगड़ जाए)",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0101",
+      "section": "chaupai",
+      "stanza": 20,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २०·२",
+      "labelEn": "Chaupai · 20·2",
+      "lines": [
+        "कहि कहि कोटिक कपट कहानी।",
+        "धीरजु धरहु प्रबोधिसि रानी॥",
+        "फिरा करमु प्रिय लागि कुचाली।",
+        "बकिहि सराहइ मानि मराली॥"
+      ],
+      "linesEn": [
+        "Kahi kahi kotik kapat kahaanee",
+        "Dheeraju dharahu prabodhisi raanee",
+        "Phiraa karamu priya laagi kuchaalee",
+        "Bakihi saraahai maani maraalee"
+      ],
+      "meaningHi": "फिर कपट की करोड़ों कहानियाँ कह-कहकर उसने रानी को खूब समझाया कि धीरज रखो! कैकेयी का भाग्य पलट गया, उसे कुचाल प्यारी लगी। वह बगुली को हंसिनी मानकर (वैरिन को हित मानकर) उसकी सराहना करने लगी।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0102",
+      "section": "chaupai",
+      "stanza": 20,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २०·३",
+      "labelEn": "Chaupai · 20·3",
+      "lines": [
+        "सुनु मंथरा बात फुरि तोरी।",
+        "दहिनि आँखि नित फरकइ मोरी॥",
+        "दिन प्रति देखउँ राति कुसपने।",
+        "कहउँ न तोहि मोह बस अपने॥"
+      ],
+      "linesEn": [
+        "Sunu mantharaa baat phuri toree",
+        "Dahini aankhi nit pharakai moree",
+        "Din prati dekhaun raati kusapane",
+        "Kahaun na tohi moh bas apane"
+      ],
+      "meaningHi": "कैकेयी ने कहा- मन्थरा! सुन, तेरी बात सत्य है। मेरी दाहिनी आँख नित्य फड़का करती है। मैं प्रतिदिन रात को बुरे स्वप्न देखती हूँ, किन्तु अपने अज्ञानवश तुझसे कहती नहीं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0103",
+      "section": "chaupai",
+      "stanza": 20,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २०·४",
+      "labelEn": "Chaupai · 20·4",
+      "lines": [
+        "काह करौं सखि सूध सुभाऊ।",
+        "दाहिन बाम न जानउँ काऊ॥"
+      ],
+      "linesEn": [
+        "Kaah karaun sakhi soodh subhaaoo",
+        "Daahin baam na jaanaun kaaoo"
+      ],
+      "meaningHi": "सखी! क्या करूँ, मेरा तो सीधा स्वभाव है। मैं दायाँ-बायाँ कुछ भी नहीं जानती।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0104",
+      "section": "doha",
+      "stanza": 20,
+      "numInSection": 20,
+      "subSuffix": "",
+      "labelHi": "दोहा · २०",
+      "labelEn": "Doha · 20",
+      "lines": [
+        "अपनें चलत न आजु लगि अनभल काहुक कीन्ह।",
+        "केहिं अघ एकहि बार मोहि दैअँ दुसह दुखु दीन्ह॥"
+      ],
+      "linesEn": [
+        "Apanen chalat na aaju lagi anabhal kaahuk keenh",
+        "Kehin agh ekahi baar mohi daian dusah dukhu deenh"
+      ],
+      "meaningHi": "अपनी चलते (जहाँ तक मेरा वश चला) मैंने आज तक कभी किसी का बुरा नहीं किया। फिर न जाने किस पाप से दैव ने मुझे एक ही साथ यह दुःसह दुःख दिया।",
+      "meaningEn": ""
+    }
+  ]
+}

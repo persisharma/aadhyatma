@@ -1,9 +1,9 @@
 /** Manually transcribed primary-source references, checked 2026-11-06.
- * All dates/clocks are New Delhi, Asia/Kolkata (not engine-generated answers).
+ * Unless a city is specified, dates/clocks are New Delhi, Asia/Kolkata (not engine-generated answers).
  * +1 explicitly means the following civil date. Sources and audit limitations:
  * docs/reviews/festival-muhurat-audit.md. Clock tolerance is 3 minutes; dates exact.
  */
-export type PublishedOccasion = { id: string; date: string; clocks: readonly (readonly [string, string])[]; source: string; guidanceOnly?: boolean };
+export type PublishedOccasion = { city?: 'ahmedabad'; id: string; date: string; clocks: readonly (readonly [string, string])[]; source: string; guidanceOnly?: boolean };
 const drik = 'https://www.drikpanchang.com';
 const entry = (id: string, date: string, start: string, end: string, path: string): PublishedOccasion => ({ id, date, clocks: [[start, end]], source: `${drik}${path}?year=${date.slice(0, 4)}` });
 const ekadashi = (id: string, date: string, start: string, end: string, slug = id.replace('-ekadashi', '')) => entry(id, date, start + '+1', end + '+1', `/ekadashis/${slug}/${slug}-ekadashi-date-time.html`);
@@ -18,7 +18,8 @@ const vaikuntha = (date: string, nishita: [string, string], tithi: [string, stri
 });
 
 export const PUBLISHED_OCCASIONS: readonly PublishedOccasion[] = [
-  entry('diwali', '2026-11-08', '17:54', '19:50', '/festivals/lakshmipuja/festivals-lakshmipuja-timings.html'),
+  { ...entry('diwali', '2026-11-08', '17:54', '19:50', '/festivals/lakshmipuja/festivals-lakshmipuja-timings.html'),
+    clocks: [['17:31', '20:09'], ['17:54', '19:50']] },
   entry('dhanteras', '2026-11-06', '18:02', '19:57', '/festivals/dhanteras/festivals-dhanteras-puja-timings.html'),
   entry('ganesh-chaturthi', '2026-09-14', '11:02', '13:31', '/hindu-festivals/ganesha-chaturthi/ganesha-chaturthi.html'),
   entry('ganesh-jayanti', '2026-01-22', '11:29', '13:37', '/hindu-gods/ganesha/ganesha-jayanti/ganesha-jayanti-date-time.html'),
@@ -37,7 +38,8 @@ export const PUBLISHED_OCCASIONS: readonly PublishedOccasion[] = [
   vaikuntha('2027-11-12', ['23:39', '00:32+1'], ['10:20', '09:55+1']),
   { ...entry('karwa-chauth', '2026-10-29', '17:38', '18:56', '/festivals/karwa-chauth/karwa-chauth-date-time.html'), clocks: [['17:38', '18:56'], ['20:17', '20:17']] },
   moon('sakat-chauth', '2026-01-06', '20:59'),
-  moon('bahula-chaturthi', '2026-08-31', '20:29'),
+  { id: 'bahula-chaturthi', city: 'ahmedabad', date: '2027-08-21', clocks: [['16:33', '19:07']],
+    source: 'https://www.mypanchang.com/hi/bahulachaturthi/ahmedabad?yr=2027' },
   // Bhadwa is the regional moonrise sibling; only the astronomical event is certified.
   moon('bhadwa-chauth', '2026-08-31', '20:29'),
   { ...entry('chhath-puja', '2026-11-15', '17:28', '17:28', '/chhath/chhath-puja-calendar.html'), clocks: [['17:28', '17:28'], ['06:44+1', '06:44+1']] },

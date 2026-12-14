@@ -66,6 +66,8 @@ export type ResumableDownloadRequest = {
   scratchBase: string;
   /** Abandon the attempt when no byte arrives for this long. */
   stallMs: number;
+  /** Visible iOS artwork only. Preserve the default background session for audio and other downloads. */
+  foregroundIOS?: boolean;
   /** Abandon the attempt after this long regardless (the bytes are kept). */
   maxMs?: number;
   /** Called with the function that abandons this attempt, then with `undefined`. */
@@ -80,6 +82,7 @@ export type ResumableDownloadRequest = {
  * can outlive whatever asked for it (a stall timer, a queued attempt); nothing
  * on those paths may be the first thing to touch it.
  */
+const ios = Platform.OS === 'ios';
 let resumablePlatform = Platform.OS === 'android';
 
 async function remove(uri: string): Promise<void> {
@@ -143,7 +146,7 @@ async function run(request: ResumableDownloadRequest, resumable: boolean): Promi
   const download = FileSystem.createDownloadResumable(
     url,
     scratch,
-    {},
+    ios && request.foregroundIOS ? { sessionType: FileSystem.FileSystemSessionType.FOREGROUND } : {},
     ({ totalBytesExpectedToWrite }) => {
       watch();
       if (totalBytesExpectedToWrite <= 0) return;

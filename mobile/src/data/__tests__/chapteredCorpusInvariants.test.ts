@@ -129,3 +129,35 @@ test('vishnu-sahasranama: each chapter numbers verses 0-based and gap-free', () 
     );
   });
 });
+
+test('Manas has continuous numbered groups, including split dohas, through the final Uttar shlokas', () => {
+  const totals = [1951, 1647, 355, 193, 343, 800, 872];
+  const closes = [361, 326, 46, 30, 60, 121, 130];
+  const chapters = ramcharitmanasChaptersManifest;
+  assert.equal(chapters.length, 109);
+  for (const [index, last] of closes.entries()) {
+    const parts = chapters.filter(c => c.kanda === index + 1);
+    assert.deepEqual(parts.map(c => c.part), parts.map((_, i) => i + 1));
+    let next = 0;
+    const verses = parts.flatMap(c => {
+      assert.equal(c.first, next);
+      next = c.last + 1;
+      const pages = getRamcharitmanasChapter(c.chapter).verses;
+      for (const v of pages) {
+        assert.ok(v.meaningHi.trim() && v.meaningEn.trim(), v.id);
+        assert.equal(v.lines.length, v.linesEn.length, v.id);
+        assert.ok(v.linesEn.every(l => l.trim() && !/[ऀ-ॿ0-9|]/u.test(l)), v.id);
+        assert.ok(v.lines.every(l => l.trim() && !/[A-Za-z0-9]/u.test(l)), v.id);
+        assert.doesNotMatch(JSON.stringify(v), /https?:|www\.|referenceUrls|baseText/i);
+      }
+      return pages;
+    });
+    assert.equal(next, last + 1);
+    assert.equal(verses.length, totals[index]);
+    const numbered = verses.filter(v => (v.section === 'doha' || v.section === 'sortha') && v.stanza > 0 && v.numInSection);
+    assert.deepEqual([...new Set(numbered.map(v => v.numInSection))], Array.from({ length: last }, (_, i) => i + 1));
+    assert.ok(numbered.every(v => v.numInSection === v.stanza));
+  }
+  assert.match(getRamcharitmanasChapter(2).verses[44].lines.join(' '), /सीय राममय सब जग जानी/);
+  assert.match(getRamcharitmanasChapter(109).verses.at(-1)!.lines.join(' '), /पुण्यं पापहरं/);
+});

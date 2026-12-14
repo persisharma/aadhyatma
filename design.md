@@ -936,7 +936,26 @@ When building new components, pull tokens from the theme — never hard-code a h
 
 ## 15. Screen: Chapters Index (Gita-style modules)
 
-**Purpose.** Let the reader pick a chapter and set their reading language before entering the Reader. Used by modules whose natural unit is a chapter (Gita's 18 adhyāyas; Vālmīki Rāmāyaṇa's 7 kāṇḍas, §53; future Ramcharitmanas kāṇḍas).
+**Illustrated Granth index.** Bhagavad Gita, Sundarkand, Śrīmad Bhāgavatam,
+Valmiki Ramayan and Ramcharitmanas use `GranthChapterListing` and §82 `ListingCard`. The index opens on
+readable units. Use the index header with Back and listing share, language toggle,
+plain parchment, 22 pt reading gutters, 12 pt gaps and full-height 92 pt paintings.
+Show the sequence, an active-language wrapping title, the verse count and a bar
+for actual read coverage. A check marks a completed unit. Scroll the §84 progress
+summary with the list and leave Undo reachable after a long press.
+
+- Gita and Sundarkand show all 18 and 16 chapters respectively, without a selector.
+- Bhāgavatam opens on the first skandha and retains its selected-readings shortcut.
+- Valmiki opens on Bala Kanda’s Sargas. See §53 for range and resume semantics.
+- In hierarchical books a control above the list switches to illustrated
+  group choices. Choosing one opens its first row at the top. Back from the reader
+  returns to the active list. Share uses the complete top-level contents.
+- The reading pin and actual read coverage remain independent. A tap resumes only
+  within the requested unit. Keep a pre-hydration opening from overwriting a pin
+  recovered before an asynchronous reader mounts.
+
+**Other chapter indexes.** The regular chapter card below remains for modules
+outside these illustrated indexes.
 
 **Layer stack:** same as Reader (Section 9, parchment + background sketch + gradient overlay + content column).
 
@@ -957,7 +976,7 @@ When building new components, pull tokens from the theme — never hard-code a h
 - Thumb: 52×52 gradient `CardThumb` holding the chapter number (Noto Serif Devanagari 22 `parchment-soft`) — a numeral is data, like a date tile, so it is exempt from the painted-thumb rule.
 - Text: chapter title in the reading language, the other language's title beneath, then meta `अध्याय N · 47 श्लोक` / `Chapter N · 47 verses`. The unit label moved from its own eyebrow into the meta line (Oct 2026) because the thumb already shows the number.
 - Right: saffron `›` chevron.
-- **Read coverage (§84)** — only inside a `GranthProgressScope` (all 13 `GitaChapterCard` chapters screens wrap their list in one): once any verse of the chapter is read, the meta becomes `अध्याय N · 23 / 43 श्लोक · अंतिम 5` (read / total in the screen's own unit, then the chapter's saved verse) over a 4 pt `ReadProgressBar` (6 pt below the meta); a **fully read** chapter swaps the numbered thumb for `CardThumb done` — a solid `saffronDeep` square with a Phosphor check (22, bold, `parchment-soft`) — and drops the bar. Long-press (or the "Reset progress" a11y action) asks to reset just that chapter. The a11y label is unchanged; coverage rides on `accessibilityValue` (`23 of 43 read` / `Complete`). Outside a scope the card shows no progress.
+- **Read coverage (§84)** — only inside a `GranthProgressScope` (the chapter screens wrap their list in one): once any verse of the chapter is read, the meta becomes `अध्याय N · 23 / 43 श्लोक · अंतिम 5` (read / total in the screen's own unit, then the chapter's saved verse) over a 4 pt `ReadProgressBar` (6 pt below the meta); a **fully read** chapter swaps the numbered thumb for `CardThumb done` — a solid `saffronDeep` square with a Phosphor check (22, bold, `parchment-soft`) — and drops the bar. Long-press (or the "Reset progress" a11y action) asks to reset just that chapter. The a11y label is unchanged; coverage rides on `accessibilityValue` (`23 of 43 read` / `Complete`). Outside a scope the card shows no progress.
 - Tap → Reader **resumes at the chapter's last-read verse** (`getChapterProgress` from the reading-progress context, `GitaChaptersIndexScreen.tsx`); a chapter with no prior progress opens at verse 1. Read coverage never changes where a chapter opens.
 
 **Ordering.** Chapters appear in numerical order 1–18. No sorting.
@@ -1027,6 +1046,7 @@ When building new components, pull tokens from the theme — never hard-code a h
    - The title-only **आज का राशिफल · Daily Rashifal** banner sits immediately below the wordmark and above the festival toran. It uses the shared 16dp outer gutter and the **active-card shell** of the Today strip and the आज के लिए cards beside it (11 December 2026; it launched a day earlier as a flat `parchmentSoft` fill with a `divider` border, which read as plain next to them): `cardActiveFrom → cardActiveTo` diagonal gradient over an opaque `cardActiveFrom` base, `cardActiveBorder`, `radii.lg`, `elevation.raised`, and no `overflow: hidden` (the gradient carries the radius so the iOS shadow survives, §4). The 30dp painted sun/rashi motif sits in a 34dp `saffronTint` tile (`radii.md`), the same icon tile as `FeatureCard compact`, with a 10dp gap to the title and a trailing `saffronDeep` chevron; padding is 8dp vertical, 12dp horizontal, and the height is unchanged (minimum 48dp). The localized title wraps at enlarged system sizes. A tap pushes the existing Rashifal screen on the Home stack, so Back returns directly to Home.
    - **On a catalog festival day only** (the 18 festivals of `notifications/festiveReminders.ts`): the **Festive Toran** (§55) hangs directly below the lockup — a marigold garland with the day's greeting chip. Absent every other day.
 3. **आज · Today strip** (§48) — a one-card daily-panchang glance (vara + tithi headline, one horizontal-scroll row of observance / Abhijit / Rahu Kaal chips). Tap → Panchang tab.
+   - **New on Instagram** appears directly after the Daily Bhakti setup nudge, or after Today when the nudge is absent. The rose-parchment card uses the Home card radius and shadow. A 40dp square cover sits alongside the localized title and a shared line for the media action and age. The cover carries a play mark for reels or falls back to the Instagram icon if the preview is absent. The 48dp-minimum content row opens the exact post or reel in the OS, and its separate 44dp close button dismisses that item. The footer splits the available width between independent 44dp-minimum **Follow on Instagram** and **Follow on Facebook** links. Labels can wrap inside each target, and a platform already confirmed in the social prompt (§54) is omitted. Both rows grow for system text. The Cloudflare KV switch controls both rows together. Measure the card and each offered Follow button separately when visible, without changing their tap behavior or prompting for a follow confirmation. Disabled, empty, expired, opened and dismissed updates take up no space. See the [feed and rollout contract](docs/proposals/home-instagram-card.md).
 4. **आज के लिए · For Today recommendations** (§50) — a compact horizontal row of name-only `FeatureCard compact` strips (196×56, the same shell the DISCOVER carousel uses in its taller default form) chosen from today's vaar deity and active festival metadata. This keeps PRD-B's By-Day/By-Festival surfacing on Home without adding another calendar engine. **Nothing is pinned (11 December 2026).** गीता सार used to hold slot 0 every day as a standing door; it now has a permanent tile in the readings grid directly below, so the pin showed the same door twice on one screen and was removed. The row is exactly what `getTodayRecommendationDetails` returns (the festival's reading first on a festival day, then the vaar deity's texts), so गीता सार appears here only when the day itself names it (Gita Jayanti). The अबूझ card leads on an ordinary day and follows a festival card. **सभी › · All** (`home-today-all`) sits on the label's line at the right edge, in `saffronDeep` one point above the label size with the same script-aware type, and pushes `ReadingLibrary` (§96) on the Home stack, so Back returns to Home. It is a 44dp target that adds no height: the header row is 44dp tall and takes over the 12dp that used to sit above the label, while the card band slides up under the row's lower half by the same amount the label is inset; the row is above the band (`zIndex`) with `pointerEvents="box-none"`, so only “All” takes touches there and the band keeps its 10dp drag padding. The inset is derived from the label's own leading and the system font scale, so the label, the link and the cards keep their spacing at enlarged text. Card tap → the text itself through `useEntryDoor` (§40): a text with a saved place offers the resume sheet, otherwise it opens via `navigateToEntryStart` (§38) — single-chapter texts open their reader directly rather than a one-row chapters index.
 5. **Routine banner** (§30), **inline** (not docked) on Home — the नित्य साधना nudge / progress / complete chip, sitting directly under the Today strip / recommendations cluster (16px gap each side). It moved out of the bottom overlay (July 2026) so it no longer floats over — and clips — the DISCOVER carousel; the "today" cluster (panchang → today's recommendations → today's practice) now reads as one block above the library. Home is the banner's **only** surface — Daily Bhakti (§23) dropped its docked copy in Nov 2026.
 6. Section label "CATEGORIES" (Inter 11, uppercase, ink-muted, 0.22em tracking)
@@ -1174,7 +1194,7 @@ The legacy Deity List is the plain filtered-list fallback: same as Section 21, b
 
 ## 24. Screen: Wishlist (saved verses)
 
-**Purpose.** Displays user-saved verses for quick re-access. Persisted locally via AsyncStorage (`BookmarksContext`). There is **no Bookmarks tab** — the screen is reached via **More → Wishlist** (`MoreStackNavigator` → `WishlistScreen.tsx`).
+**Purpose.** Displays verses stored locally by `BookmarksContext`. Home’s Categories heading includes a painted **संग्रह · Saved Verses** shortcut with a 44pt tap target. It opens `WishlistScreen` on the Home stack. Settings → Wishlist opens the same screen and collection on the More stack. **View saved** in the reader’s save toast opens the Home route. Back from a toast-origin visit returns to the originating reader or tab.
 
 **Structure:**
 
@@ -1193,15 +1213,10 @@ The legacy Deity List is the plain filtered-list fallback: same as Section 21, b
      - Meta row below the preview: verse pill (`श्लोक N` / `Shloka N.M`, Cormorant SemiBold 10 on saffron-tint, radius 999) + source line (Cormorant 12 400 italic, `ink-muted`, e.g. "हनुमान चालीसा")
      - **♥ remove button**: a sibling of the verse-opening Pressable, with a localized Remove + source/verse accessibility label; `saffron`, 21px glyph inside a 44×44 tap target — opens a **confirm modal** ("Remove from wishlist?" with Remove / Cancel, both ≥44px tall) rather than deleting immediately
      - Chevron: `›`, `saffron`, right-aligned (decorative — hidden from a11y)
-   - Row tap → navigates to that verse in its reader via `buildBookmarkTarget` (`mobile/src/navigation/entryRoutes.ts`), bubbling up to the Home tab stack
+   - Row tap opens the exact saved verse via `buildBookmarkTarget` (`mobile/src/navigation/entryRoutes.ts`). Home pushes the reader in place. Settings uses the existing handoff into the Home stack.
    - Vishnu Sahasranama rows and the Stotram resume sheet use the chapter and printed verse number (for example, “Verse 4.9”), or “Introduction” for the opening page. Bookmarks and progress retain the original array slot for reopening.
 5. **Hydration:** show the existing spinner while reading. If storage is unreadable, show a localized failure and Retry in the parchment screen. Block bookmark changes until the complete collection can be read.
-6. **Empty state** (when no bookmarks):
-   - Centered
-   - `॥` ornament (24px, ink-muted, 40% opacity)
-   - Text: "अभी तक कोई श्लोक सहेजा नहीं" (15, ink-muted, centered — script serif for gu/kn)
-   - Subtext: "No verses saved yet" (Cormorant 14 400 italic, ink-muted)
-   - Hint: "Tap the ♡ icon while reading to save verses" (Cormorant 12 400 italic, ink-muted, 60% opacity)
+6. **Empty state** follows a successful read of an empty collection. It uses the painted Saved Verses icon, a localized heading and a localized hint about ♡. **पुस्तकालय देखें · Browse library** is a 44pt action to Pustakalay. When opened from Home’s saved list, Back from Pustakalay returns to that list.
 
 **Gradient background:** same as Home.
 
@@ -1214,7 +1229,7 @@ The legacy Deity List is the plain filtered-list fallback: same as Section 21, b
 - Position: **in-page**, in each verse page's header row (verse pill left, actions right — the `topActions` slot, §9), next to the Share button. Not in the reader top bar.
 - Shape: 34×34 circle, `parchment-soft` fill, `divider` border
 - Icon rendered as text: **"♡"** (unsaved, `ink-muted`) / **"♥"** (saved, `saffron`), 16px
-- Tap: toggles bookmark state via BookmarksContext
+- Tap toggles bookmark state via BookmarksContext. After a newly added verse is saved to storage, a parchment toast above the reader’s bottom controls announces **Verse saved** and offers **View saved**. It expires after six seconds, respects the Android accessibility timeout and clears when the reader loses focus or the app goes to the background. The save-triggered rating ask waits until the toast closes.
 - Animation: light scale pulse (1.0 → 1.15 → 1.0, 200ms) **on save only** — removal stays quiet; the pulse collapses to the final frame under reduce-motion (§12)
 - Haptic: `Haptics.ImpactFeedbackStyle.Light` on every toggle
 - Hit slop: 12px all sides (lifts the 34px visual past the 44×44 target)
@@ -1582,6 +1597,10 @@ The list is **two browsable tiers**, rendered as one `FlatList` under group head
 ---
 
 
+### Occasion timings — 13 December 2026
+
+The existing ritual card and text share lead with Pradosh during Amavasya for Diwali and retain the narrower Vrishabha interval. Holika names the Bhadra exception on its time label. The Bol Choth cow-worship card gives the Chaturthi portion of Sayankala. Date rules and source checks are in [the Ahmedabad follow-up](docs/reviews/ahmedabad-observances.md).
+
 ### Occasion timings — 6 November 2026
 
 Date selection precedes clock solving. Ganga Dussehra uses its exclusive Adhik-Jyeshtha exception; Rishi Panchami uses Madhyahna coverage; Purnima fasting requires Madhyahna for its previous-day qualification; monthly Krishna Ashtami uses midnight/Rohini priorities. Midnight means the exact night midpoint, correcting annual Janmashtami 2029 as well. Coincident traditions render one date. All consumers share regenerated 2024–2031 tables and observance cache v12. Other vrats retain their conventions. Sources and limits: docs/reviews/occasion-date-corrections.md.
@@ -1808,7 +1827,7 @@ Tests: `contexts/__tests__/JapamStorageGuard.test.tsx` (failed/undecodable count
 
 ## 36. Search
 
-**Purpose.** On-device search across the entire library — sections, deities, and every verse — built from the same bundled data the readers load. No network, no service, no query logging. The index (`data/searchIndex.ts`) is built **in the background after launch** — ~8 ms slices of one chapter or one temple each, alongside the screen warm-up (§75) — so it is normally ready before Search is ever opened. Opening Search never blocks on it (`screens/_useSearchIndex.ts`): if the build is still running, the screen renders at once and takes the same job over at a foreground pace.
+**Purpose.** Search the library offline using the same content as the readers. A production export compiles the multilingual fields and inverted index into a versioned part of the installed bundle. No server request or new user storage is required. The title and deity directory can answer a query before any verse loads. A shared job unpacks verse rows in the background (§75) or starts when Search opens on constrained devices. Opening Search gives the job a foreground pace. The list accumulates matches for the current query without restarting the job.
 
 **Home entry point.** The 44dp top-right magnifier opens `Search` on the Home stack (§18).
 
@@ -1822,7 +1841,7 @@ Tests: `contexts/__tests__/JapamStorageGuard.test.tsx` (failed/undecodable count
    - *Verse row*: the matched verse's first line in the verse face at 17/28, source · label meta in Cormorant italic at 13/20; section/deity row names are 16/26 over a 12/18 subtitle — every single-line row that can carry Devanagari keeps ≥ 1.5× leading so above-shirorekha matras (ि ी) are not sliced off (§3.0; the verse line shipped at 17/24 and clipped, September 2026); tap → **that verse in its reader** via `buildProgressTarget` (chapter + verse index), falling back to the section start.
    - Verse hits are capped at `VERSE_RESULT_CAP = 50`, with an italic "More results — type a more specific query" note when clipped.
 4. **Zero state**: dimmed `॥`, "कोई परिणाम नहीं / No matches found", and a hint to try a Devanagari word or section name.
-5. **Preparing state** — only when a query is typed before the index has finished building (a search within seconds of a cold launch): a `saffron` `ActivityIndicator` over "खोज तैयार हो रही है… / Preparing search…" in the zero state's `ink-muted` meaning face, in the zero state's slot. It must never read "no matches" — nothing has been searched yet — and the Ask abstain card likewise does not claim the library is empty while it shows. Announced as a polite live-region progress bar. Replaced by results (or the zero state) the moment the index lands.
+5. **Preparing state** — when a query arrives before all verses are available, show actionable matches immediately. Keep the existing localized progress indicator below partial results or in the empty slot. The progress bar is a polite live region. Wait for the final batch before showing the zero state or allowing Ask to declare the library empty.
 
 **Index coverage.** Sections (every active library entry **plus one row per published vidhi** — vidhis are procedures, so they contribute no verse entries), deities, and verses from every text module — the twelve chalisas, aartis, japam mantras, Gita, Sundarkand, all stotram modules, Ramcharitmanas, Valmiki Ramayan, sanskar items, and the Theerth temples. Standard `lines`/`linesEn` shapes are picked up automatically when a section is added (RULEBOOK §7).
 
@@ -1911,7 +1930,8 @@ For the Bhagavad Gita, pasting a displayed recitation line in any of the four re
 **Japam alarms** — see §35 for the scheduling tiers; they participate in deep-linking below.
 
 **Remote push groundwork — device-id registration** (`notifications/pushTokenPure.ts` pure half + `pushToken.ts` glue, armed by the headless `<PushTokenRegistrar>` in `App.tsx`). Every family above is local and on-device; this is the one piece of *remote*-push plumbing, and it has **no visual surface at all** — no screen, no copy, no setting, no notification of its own. It registers this install's device id with the registry so a server can address a single install.
-- **The device id is the Expo push token.** `ExponentPushToken[…]` is the address a server pushes to, and — since the app captures no phone number or account — the only handle it has on one install. No OS identifier is used: IDFV and `ANDROID_ID` both carry privacy-disclosure weight this needs none of. The token can *rotate* (reinstall, device restore, an FCM refresh); the once-only guard keys on the token value itself, so a rotated token is a new device id and registers afresh. A separate **install id** (`@vedansh/install-id`), derived once from the first token via the repo's FNV-1a hash, is ours alone — never sent — and serves only as the stable per-device seed for the retry-backoff jitter.
+- **The push address is the Expo push token.** `ExponentPushToken[…]` is the address a server pushes to; it can *rotate* (reinstall, device restore, an FCM refresh) and the once-only guard keys on the token value, so a rotated token registers afresh.
+- **The identity handle is the install id** (`@vedansh/install-id`), minted on first open independent of any notification grant (`notifications/installId.ts`, `getInstallId`). It is the permission-free handle a server joins the push token to, and the key the heartbeat/analytics count one user by. `getInstallId` resolves it **reinstall-stably** so one physical device maps to one id across both update *and* reinstall, first hit wins: ① AsyncStorage (survives updates); ② the iOS **Keychain** (SecureStore `vedansh.install-id`, our own UUID, outlives an uninstall — recovered on reinstall, and backfilled for already-known installs); ③ Android **`ANDROID_ID`** hashed via `deriveInstallIdFromSeed` into a `vd-d-…` id (same device → same id after reinstall; raw SSAID never leaves the device); ④ a fresh `Crypto.randomUUID()` mint written to both AsyncStorage and the Keychain. The durable sources (`durableInstallId.ts`) are injected into `getInstallId` for test determinism. The adopted device identifiers (`ANDROID_ID`, the persisted Keychain id) must stay covered by the app's privacy / data-safety disclosure alongside the device/push token; no contact PII is read. Adds `expo-secure-store` + `expo-application` — takes effect only in a new native build.
 - **Additive by construction**, which is the whole design constraint. It **never prompts** (it reads `permissionState.ts` and stands down unless the grant already exists — the permission moment stays with §38's opt-in flow and §7's routine card), **never schedules or cancels** anything (so the shared iOS 64-pending budget is untouched), and **never throws or blocks** (every path returns a status; the work runs behind `InteractionManager`). Deleting `<PushTokenRegistrar />` restores the previous behaviour exactly.
 - **No network call until an endpoint *and* an API key are both configured.** The endpoint is pinned in source (`PUSH_REGISTRY_ENDPOINT = https://api.incardible.in/api/mobile/devices`), overridable per build profile via `EXPO_PUBLIC_PUSH_REGISTRY_URL` (`resolvePushEndpoint`); either source must be `https:`. Registration additionally needs `EXPO_PUBLIC_DEVICE_REGISTRATION_API_KEY` — with no key the app is **capture-only**: the token is stored locally (`@vedansh/push-token`, readable via `getCapturedPushToken()`) but nothing leaves the device, so the plumbing is verifiable on a real device *before* the key is switched on. ⚠️ Because babel inlines `EXPO_PUBLIC_*` at build time the API key **ships inside the app bundle and is extractable** — keep it a low-privilege key scoped to device registration only; the read must stay the full literal, and Jest needs `expo/virtual/env` stubbed (`jest.config.js` `moduleNameMapper`) for the same reason `expo-speech` is.
 - **Registered once, keyed on the device id.** The last successfully-registered token is stored (`@vedansh/push-token-sync`); `shouldRegisterDeviceId` skips the call entirely while it matches the current token, so a settled install costs no request. Only a rotation (a different token) registers again.
@@ -1949,7 +1969,7 @@ Routing by payload type:
 
 **Route mapping — `navigation/entryRoutes.ts`.** The single source of truth for "open this content": `buildEntryStartTarget(entry)` maps any library entry to its start route (japam → `JapamCounter`; theerth entries → `TheerthMap` with a group filter; the ten chalisas → `ChalisaReader`; sanskar → `SanskarReader`; aartis → `AartiReader`; a **multi**-chapter text → its Chapters screen — including the `ram-aarti` alias, which maps to the `ram-stuti` reader routes), with `navigateToRoutineItem`, `buildProgressTarget` (resume / search verse hits), and `buildBookmarkTarget` (Wishlist rows, §24) layered on top. Panchang's "Read: <section>" links, search results, routine items, wishlist, and the Home spotlight all route through this one module, so adding a section's route once wires every surface.
 
-**Single-chapter texts skip the index (July 2026).** A "chaptered" text that ships exactly **one** chapter — `hanuman-ashtak`, `bajrang-baan`, `ram-stuti` (and its `ram-aarti` alias), `ramcharitmanas` — used to open a Chapters screen listing that single row, so reaching the verses took **two taps** from every entry surface (the Home आज के लिए row, By-Purpose discovery lists, search, category/deity lists, Rashifal). `buildEntryStartTarget` now sends those straight to their reader at `{ chapter: 1, initialIndex: 0 }`; a text with 2+ chapters keeps its index, because there is a real choice to make. Chapter counts are read off each text's shipped `*ChaptersManifest` (`chapterCountBySourceId` in `entryRoutes.ts`) — never mirrored by hand — so a text that gains a second chapter regains its index with no code change, and one that loses chapters stops showing a one-row list. `navigateToProgress()` follows the same rule: it normally pushes the chapters index *under* the reader so back reaches sibling chapters, and now skips that push for single-chapter texts, which have no siblings and would otherwise strand the user on the one-row list. `isChapteredEntry()` is unchanged: it still reports the **progress-key** shape (`<sourceId>::<chapter>`), which single-chapter texts keep. Pinned by `mobile/src/navigation/entryRoutes.test.ts` and `.maestro/single-chapter-open-smoke.yaml`.
+**Single-chapter texts skip the index (July 2026).** A "chaptered" text that ships exactly **one** chapter — `hanuman-ashtak`, `bajrang-baan`, `ram-stuti` (and its `ram-aarti` alias) — used to open a Chapters screen listing that single row, so reaching the verses took **two taps** from every entry surface (the Home आज के लिए row, By-Purpose discovery lists, search, category/deity lists, Rashifal). `buildEntryStartTarget` now sends those straight to their reader at `{ chapter: 1, initialIndex: 0 }`; a text with 2+ chapters keeps its index, because there is a real choice to make. Chapter counts are read off each text's shipped `*ChaptersManifest` (`chapterCountBySourceId` in `entryRoutes.ts`) — never mirrored by hand — so a text that gains a second chapter regains its index with no code change, and one that loses chapters stops showing a one-row list. `navigateToProgress()` follows the same rule: it normally pushes the chapters index *under* the reader so back reaches sibling chapters, and now skips that push for single-chapter texts, which have no siblings and would otherwise strand the user on the one-row list. `isChapteredEntry()` is unchanged: it still reports the **progress-key** shape (`<sourceId>::<chapter>`), which single-chapter texts keep. Pinned by `mobile/src/navigation/entryRoutes.test.ts` and `.maestro/single-chapter-open-smoke.yaml`.
 
 ---
 
@@ -2285,7 +2305,7 @@ Twenty-two catalog deities (Parshuram is hidden until publication), each `{ id, 
 ### Data-shape families (one directory per module under `mobile/src/data/`)
 
 - **Linear `lines`/`linesEn` verses (swap-on-toggle, §3.1/§10)** — one JSON, one `Verse[]`, no chapters. Three registry-driven *multi-instance* readers dispatch on a route param instead of importing one section's data (RULEBOOK §3): **chalisas** (`chalisaRegistry.ts` → hanuman/shiv/durga/ganesh/gayatri/ram/krishna/vishnu/saraswati/khatu-shyam/lakshmi chalisa dirs — eleven total; `khatu-shyam-chalisa` (Oct 2026, 1 doha + 40 chaupais + 1 doha) is tagged `krishna` and shares the Khatu Shyam temple plate with the aarti below; `lakshmi-chalisa` (1.5.0) is the Ramdas recension with 39 verified chaupais, deliberately not padded to 40), **aartis** (`aarti/index.ts` `aartiCollection`, 22 aartis, appended only because the index is persisted in legacy `aarti-N` ids — the id order itself lives in the payload-free `aarti/ids.ts`, which is all the launch path (`sourceIdMigration`, `entryRoutes`, `backgrounds`) may import, `refrain`/`stanza` verse types; the 9th, `khatu-shyam-aarti` (श्री खाटू श्याम जी की आरती, Oct 2026), is tagged `krishna` rather than a new deity and reads on the commissioned Khatu Shyam temple plate (`theerth_khatu_shyam`) instead of Krishna's bansuri art; the 10th, `om-jai-lakshmi-mata` (1.5.0), is tagged `lakshmi`; the 11th, `jay-adhya-shakti` (जय आद्या शक्ति, 1.5.2), is Shivanand Swami's Gujarati Amba aarti with the familiar extended ending: 21 stanzas (the first seventeen stanzas remain in place; closing positions 18–21 follow the maintainer's order: unity (`jas-19`), signature (`jas-18`), devotional-service (`jas-20`), mandap (`jas-21`); IDs retain their text identity while display numbers/labels follow position; variant and attribution notes live in `source.closingStanzas`), all `stanza` type, each keeping its printed cue `॥ ॐ जयो जयो मा जगदंबे ॥` as its last line, stored in Devanagari so the `gu` reading language restores the Gujarati letter for letter (§3.1; stanza-ending full stops are dandas, per the maintainer's Devanagari copy), with authored `meaningGu`, tagged `durga` on the Durga lion plate; the 12th, `shani-aarti` (1.5.2), has five verified stanzas, is tagged `shani`, and uses the Shani deity plate; the 13th, `dattatreya-aarti` (1.5.2), preserves Sant Eknath's Marathi text (four stanzas and a refrain), names that source language explicitly and uses the Datta deity plate; the Aarti *category* also lists the `ram-aarti` card, which is an alias that opens the existing `ram-stuti` Stotram content rather than an `aartiCollection` entry), **sanskar** (9 practice modules — prabhati-shloka, surya-namaskar, tulsi-puja, bhojan-mantra, gau-seva, sandhya-deepam, ratri-shloka, vidyarambha-prarthana, matribhumi-vandana — whose `SanskarVerse` adds `vidhiHi/En` method prose and `intro`/`mantra`/`step`/`vidhi` types).
-- **Chaptered `chapter-NN.json` + `chapters-manifest.json`** — the Gita pattern (§10, §15): `gita/` (18 chapters, sanskrit + transliteration + meaning + commentary), `sundarkand/` (16 sargas), `shiva-strotam/` (4), `durga-stotram/` (3), `ganesh-stotram/` (3), `saraswati-stotram/` (3), `vishnu-sahasranama/` (4), `krishna-stotram/` (2), `ramcharitmanas/` (1 — Mangalacharan only today), `valmiki-ramayan/` (7 kāṇḍas / 648 sargas / 23,289 verified verse records, §53), plus single-chapter `hanuman-ashtak/`, `bajrang-baan/`, `ram-stuti/`. Each `index.ts` is a typed loader with module-load invariants; the Valmiki corpus is the exception — too large for the JS bundle, it ships as bundled asset parts and is loaded and validated asynchronously per kāṇḍa (§53).
+- **Chaptered `chapter-NN.json` + `chapters-manifest.json`** — the Gita pattern (§10, §15): `gita/` (18 chapters, sanskrit + transliteration + meaning + commentary), `sundarkand/` (16 sargas), `shiva-strotam/` (4), `durga-stotram/` (3), `ganesh-stotram/` (3), `saraswati-stotram/` (3), `vishnu-sahasranama/` (4), `krishna-stotram/` (2), `ramcharitmanas/` (109 parts across 7 kāṇḍas), `valmiki-ramayan/` (7 kāṇḍas / 648 sargas / 23,289 verified verse records, §53), plus single-chapter `hanuman-ashtak/`, `bajrang-baan/`, `ram-stuti/`. Each `index.ts` is a typed loader with module-load invariants; the Valmiki corpus is the exception — too large for the JS bundle, it ships as bundled asset parts and is loaded and validated asynchronously per kāṇḍa (§53).
 - **Themed readings over a bundled corpus (`gita-saar/`, §75)** — a chapter is a *theme*, a verse is a `{chapter, verse}` **ref** into `gita/` plus the theme's own plain-language सार. The loader pulls the Sanskrit/IAST from the corpus at open time; the theme files carry no scripture (RULEBOOK §29). Routes, bookmarks, progress, search and the routine picker treat it as one more chaptered text.
 - **Japam** (`japam/japam.json`) — mantras with round targets; routes to the counter, not a verse pager.
 - **Theerth** (`theerth/temples.ts`) — the prose-per-temple shape of §26–27 / RULEBOOK §12; no verse pages. Temples carry their own `addedInVersion` for NEW tracking (§44).
@@ -2563,6 +2583,10 @@ One enrolled sankalp's card on the Today's Practice ledger (§31) — flat `parc
 **Steps (7), in order** (`mobile/src/data/tour/steps.ts` — each: `id`, `navigateTo`, optional `targetId`, `anchor`/`pointer` fallback, bilingual title/body). Trimmed from 25 to the 7 highest-value stops in **Dec 2026** (the opt-in rework): a core orientation that reaches the daily surfaces and the key save/practice affordances without the 25-step forced march. In order: **(1) Daily Bhakti** tab (`DailyBhaktiTab`, tab-ring, no element target); **(2) Panchang** tab (`PanchangTab`, tab-ring); **(3) Vrat** tab (`VratTab`, tab-ring); **(4) Save a Vrat reminder** — the ★ follow affordance on the vrat list (`PanchangTab/ObservanceList{vrat}`, `vratFollow`); **(5) JapMala** — the Japa tile on Home (`HomeTab/Home`, `japaTile`); **(6) Settings** — Home's top-left menu (`HomeTab/Home`, `settingsButton`); **(7) Daily Practice** — the routine card (`HomeTab/Home`, `routineCard`, the inline `RoutineBanner` under the Today strip). Each step self-navigates via its own `navigateTo`, so the trim is a clean array edit — no kept step depended on a removed step to reach its surface. The removed 18 (the five-tab sweep's Home/Bhajan rings, the categories/Japa-inside/Theerth drills, Daily Verse/Share, muhurat/segment/vrat-list/My-Vrat, the Bhajan library, the reminder-toggle/times, the Japam add-alarm button, and the Language/Reading-Size rows) are gone; their screens still register `useTourTarget` anchors harmlessly (unused by the tour, used elsewhere). A compile-time check pins every `navigateTo.name` to a real `TabParamList` tab; `TAB_ORDER` maps only the five visible tabs to bar indices; hidden routes use their measured element or a header fallback. Shared Panchang/Vrat screens register tour anchors only while focused. `TourNavTarget` allows a nested `{ screen, params }` for `HomeTab`, `MoreTab`, and `PanchangTab` (the last widened to reach `ObservanceList`). The kept element targets register via `useTourTarget(id, reveal?)` in `HomeScreen` (`japaTile`, `settingsButton`, `routineCard`) and `ObservanceListScreen` (`vratFollow`).
 
 ### First-run setup sheet (`mobile/src/components/OnboardingSetupSheet.tsx`)
+
+**14 December 2026.** The language step replaces the small settings hint with
+a live example in the selected script. Standard and Large use the existing
+reader multiplier. Keep the primary action and the setup sequence unchanged.
 
 **Purpose.** This sheet is the **first surface a fresh install sees** (the tour is now opt-in, §47 Purpose). It collects the opening preferences, then hands the user to Home content.
 
@@ -3067,10 +3091,13 @@ read-aloud and bookmarks always receive a real meaning. A Hindi/gu/kn reader the
 English meaning on those 80 verses until the Gita Press Hindi is captured; never fill them from
 memory or machine translation (§11.3/§11.13).
 
-**Structure.** Standard chaptered-Granth pipeline (§15 chapters index → §9 reader), one chapter
-per kāṇḍa. The chapters index passes `chapterLabelHi/En="काण्ड"/"Kanda"` and
-`unitLabelHi/En="श्लोक"/"shlokas"` (plus `unitLabelEnSingular="shloka"`) to `GitaChapterCard` — the
-card's defaults are the Gita's अध्याय / verses, which would mislabel a kāṇḍa:
+**Structure.** The reader, bookmarks and progress store use one chapter per
+kāṇḍa. The illustrated index (§15) uses the existing sarga start table to show a
+chapter list inside that kāṇḍa. Each row spans its own start through the verse
+before the next start, or through the final verse of the kāṇḍa. A pin outside
+that range opens the row at its start. The sarga long press clears only that
+range. Long pressing the kāṇḍa in the picker still resets the whole kāṇḍa.
+Neither operation clears a saved position or full-reading count.
 
 | # | `titleHi` | `titleEn` | Sargas | Verse records |
 |---|---|---|---:|---:|
@@ -3324,7 +3351,7 @@ most texts have no audio at all and commissioning more costs money, licensing an
 
 **Scope.** **Every reader** — all 21 `<Pascal>ReaderScreen`s: Gita, the registry readers (Chalisa,
 Aarti, Ashtakam, Kavacham, Stuti, Suktam, Sanskar), the single-chapter texts (Bajrang Baan, Hanuman
-Ashtak, Krishna Stotram, Ram Stuti, Ramcharitmanas), the chaptered texts (Sundarkand, Shiva /
+Ashtak, Ram Stuti), the chaptered texts (Ramcharitmanas, Krishna Stotram, Sundarkand, Shiva /
 Durga / Ganesh / Saraswati Stotram, Vishnu Sahasranama, Vālmīki Rāmāyaṇ) and the prose **Vrat
 Katha** reader — plus the Puja Vidhi conduct screen (§62). v1 (July 2026) shipped Gita + Chalisa
 only; the September 2026 fan-out wired the other 19 through the same hook, since the adapter
@@ -4593,7 +4620,7 @@ Files: `mobile/src/utils/suvicharPhoto.ts`, `data/suvichar.ts` (`photo`, `isSend
 
 **Pacing.** A page holds for its reading time, not a fixed interval: `autoSlideDurationMs(chars, speed)` = clamp(3 s + 55 ms × characters, 6 s, 120 s) × pace factor (slow 1.6, normal 1, fast 0.6, very fast 0.3 — half of fast, e.g. a Hanuman Chalisa chaupai holds 10.4 s / 6.2 s / 3.1 s at normal / fast / very fast; very fast spans 1.8–36 s). Readers count what the page shows in the reading language — verse lines, meaning and commentary (the same text `buildVerseScript` would speak with everything on); prose pages count their paragraphs; Kids Stories count title, narration and dialogue (plus takeaway and source on the last page); comic pages count every panel's words plus a 40-character allowance per panel for the art. Vidhi steps are paced by their text, not by how long the ritual action takes — the user pauses for a longer step.
 
-**Long pages scroll first, then turn.** A page taller than the screen is read top to bottom before it turns: the visible part holds for its share of the page's time (by height), then the page scrolls down 70% of a screen (keeping 30% on screen for context) and holds for the newly revealed share (never under 1.5 s), until the bottom is on screen — only then does the pager move right. Touching the page pauses the slideshow (countdown hidden); 2 s after letting go (or one step's reading time, if longer) it carries on from wherever the user left the page. A page that fits holds for its whole time. Pages without a vertical scroll view (Krishna Stotram, Ramcharitmanas) just hold.
+**Long pages scroll first, then turn.** A page taller than the screen is read top to bottom before it turns: the visible part holds for its share of the page's time (by height), then the page scrolls down 70% of a screen (keeping 30% on screen for context) and holds for the newly revealed share (never under 1.5 s), until the bottom is on screen — only then does the pager move right. Touching the page pauses the slideshow (countdown hidden); 2 s after letting go (or one step's reading time, if longer) it carries on from wherever the user left the page. A page that fits holds for its whole time. Pages without a vertical scroll view just hold.
 
 **Behaviour.** Tap ▶ to start from the current page (on the final page it starts over from the first). A manual swipe restarts the countdown on the page swiped to. On the last page of a chapter it moves onto the next-chapter card and, after the reader's `navigation.replace`, the new chapter keeps playing (an in-memory hand-off in `autoSlideStore`, valid 3 s); on the last chapter, a single text, or the Vidhi completion page it stops. Starting read-aloud stops auto-slide and vice versa. While it plays the screen stays awake (`expo-keep-awake`, per-instance tag); backgrounding the app stops it. It is hidden under a screen reader (moving focus would be a defect) and on a single-page text.
 
@@ -4702,6 +4729,24 @@ unchanged. `docs/reviews/2026-11-05-screen-clipping.md` records regression and v
 
 
 ## 87. Sanatan Parichay — one painted family, question-led learning
+
+**14 December 2026 · Reading continuity.** The unfiltered hub shows the saved
+page and remaining time. Count completed pages separately. A forward turn
+persists the page left and the destination together. Preserve saved state and
+stable page IDs. Estimate minutes from the authored reading text at 150 words
+per minute. Latin variants use the same search index. Single hits offer curated
+related links and an empty view offers a filter reset.
+
+The Aa control opens the existing size picker with the current page's first
+sentence. On compact screens it sits beside the bookmark. The focus control
+replaces the old category pill. In focus mode hide playback, language, share,
+bookmark and the tab bar while keeping exit, page jumps and navigation.
+Store personal notes locally per lesson and page. Never include them in share
+or narration. The drawing page shows one of three steps at a time with manual
+navigation and replay, respecting reduced motion. Its final action uses the
+same Finish handler as the fixed pager. These controls supersede the previous
+static diagram and page toolbar descriptions.
+
 
 Approved Site: `appgprj_6ae948c65bdc81918c94293b69719cba`, reference
 `e4a01fe0fac7b9637fa71e536d76612fa0c39c1c`. Home has one landscape painting card.
@@ -4848,6 +4893,16 @@ group of matching verified questions (`LinkRow`: question, complete practice) pl
 after the lesson results; each opens its reader. No new painting, Home spotlight or
 More row.
 
+**With the hub's search aids (§87, 14 December 2026).** Lessons and matching customs
+are one list of results. The hub's **सहेजे हुए (N) / Saved (N)** toggle sits below the
+door, directly above the lessons it filters, so it never reads as "saved customs". The
+result count (`N परिणाम · first lesson`) counts the customs listed as well. When one
+lesson matches, its **इससे जुड़े विषय / Related topics** links follow the customs group
+and use the lesson's own rule (`lessonRelatedLinks`): a customs link shows only while
+that explanation is published, and not when the same custom is already listed as a
+result. **सभी परिचय दिखाएँ / Show all introductions** and "No introductions found"
+appear only when neither a lesson nor a custom matches.
+
 **Customs hub (`PrathaScreen`).** The Sanatan hub's frame: `ReaderHeader` (index
 variant) titled **ऐसा क्यों?**, the `LanguageToggle`, one `ListingScope` line
 (`N प्रश्न · परम्परा के पीछे की कथा और भाव`), `ListingSearchField`, then `FilterChip`
@@ -4975,6 +5030,21 @@ establish rendering or low-end performance. See
 
 
 ### Compact Panchang muhurats and illustrated Vrat cards — 7 November 2026
+
+**14 December 2026 · Illustrated Panchang summary (Option A).** For a timed
+occasion matching the selected civil date and resolved rule ID, the following
+layout supersedes the small motif and duplicate ribbon. Keep the double gold
+border, painted marigolds, centred title and deity/city line. The title opens
+the dated Vrat catalog. The offline square ObservanceArtwork sits beside
+all ritual windows, or above them at narrow widths and large sizes. Use the
+displayed IST minutes for status. Distinguish one-time events from intervals.
+Show the prevailing tithi today after sunrise and label the sunrise tithi
+elsewhere. Show the date explanation only for a confirmed local anchor
+(sunrise, midday or moonrise). Fall back to Details for unsupported cases.
+Resolve Katha on tap for the occurrence and city. Keep pre-dawn carry-over,
+unmatched and guidance-only rows, retry, every endpoint date and the share
+path. The compact motif treatment below remains the fallback.
+
 Panchang shows one CompactOccasionCard with the approved parchment/double-gold
 frame and painted motifs. The fitted revision uses 14dp padding, 42dp corners and
 a 17/29 heading, without a redundant subtitle. Each occasion has one 28dp motif
@@ -5255,8 +5325,16 @@ The header, counter, chapter titles and buttons follow the interface language.
 
 **Structure.**
 - The `katha-vachan` Granth row (`addedInVersion` 1.5.8, so it carries the NEW badge) opens
-  `KathaVachanChapters`: a scope line built from `kathaCount` and one §82 `ListingCard` per chapter
-  (19 chapters) with its story count and a progress bar once opened.
+  `KathaVachanChapters`. The first §8 ListCard opens Bhagavat Katha Saptah (7 days,
+  36 stories). The scope line below it counts the separate Hindi manuscript.
+  Its 19 chapters use §82 ListingCard with a story count and saved progress.
+  Śrīmad Bhāgavatam shows the first skandha’s chapter cards immediately.
+  Above the list, the skandha control opens 12 illustrated choices and the
+  adjacent control switches to the six selected readings with meanings.
+  Selecting a skandha starts its virtualized list at the first chapter.
+  Returning from selected readings restores the chosen skandha. Use §82
+  full-height thumbnails, wrapping topic titles and counts on all three lists.
+  Both reading modes continue to use the shared verse reader. Story citations open a reading within the same stack.
 - `KathaVachanReader` reuses the shared reader shell: `ReaderHeader`, `ReaderPageCounter`,
   `ReadingProgressBar`, bookmark/share, auto-slide and the §56 read-aloud control
   (`contentLanguage: 'hi'`). Each story is one `KathaVachanPage` (title, reference, full body) that
@@ -5280,6 +5358,15 @@ The header, counter, chapter titles and buttons follow the interface language.
 `mobile/src/data/searchIndex.ts`. Content contract: RULEBOOK §7 (Katha Vachan paragraph).
 
 ## 96. Pustakalay Granth listing
+
+**Ramcharitmanas.** Keep the wide shelf cover and square search portrait. The illustrated
+§15 index opens at Bal Kand. The selector lists seven kands and their part and page
+counts. Each of the 109 parts has a distinct painting and an episode title. Show the
+part number, doha range and read coverage. Use a separate painting for each of the
+seven kands. Use the bundled 92 pt paintings and wrapping titles. Section changes follow
+the previous/next card pattern. Retain the active list on Back and the independent
+Sundarkand shortcut. English reading shows a Hindi meaning label when the original Hindi
+explanation is the available reading. Research details stay outside the product.
 
 Home's Pustakalay tile opens `ReadingLibrary`, with search followed by the Granth shelf.
 Search is `SearchBarField`: an in-place filter with a minimum-48dp parchment row,

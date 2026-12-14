@@ -14,6 +14,8 @@ import {
   restoreCoverage,
   type CoverageSnapshot,
   type CoverageState,
+  type VerseRange,
+  countReadInRange,
 } from '@/data/readCoverage';
 
 // ── The read-coverage store ─────────────────────────────────────────────────
@@ -92,8 +94,8 @@ export function markRead(sourceId: string, chapter: number | undefined, verseInd
 }
 
 /** Clear one subsection's read marks (the पाठ count is untouched); returns what an undo needs. */
-export function resetChapter(sourceId: string, chapter?: number): CoverageSnapshot {
-  const { state, snapshot: removed } = resetChapterCoverage(snapshot.state, sourceId, chapter);
+export function resetChapter(sourceId: string, chapter?: number, range?: VerseRange): CoverageSnapshot {
+  const { state, snapshot: removed } = resetChapterCoverage(snapshot.state, sourceId, chapter, range);
   commit(state);
   return removed;
 }
@@ -123,6 +125,8 @@ export function useReadCoverage() {
       isLoading: phase !== 'ready',
       getSourceCoverage: (sourceId: string) => getSourceCoverage(state, sourceId),
       getChapterCoverage: (sourceId: string, chapter?: number) => getChapterCoverage(state, sourceId, chapter),
+      countReadInRange: (sourceId: string, chapter: number, start: number, end: number) =>
+        countReadInRange(state, sourceId, chapter, start, end),
       isVerseRead: (sourceId: string, chapter: number | undefined, verseIndex: number) =>
         isVerseRead(state, sourceId, chapter, verseIndex),
       firstUnread: (sourceId: string, fromChapter?: number) => findFirstUnread(state, sourceId, fromChapter),

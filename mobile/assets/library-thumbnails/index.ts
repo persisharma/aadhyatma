@@ -100,3 +100,30 @@ export const saptahDayThumbnails: Readonly<Partial<Record<number, ImageSourcePro
   6: art.braj,
   7: art.ganga,
 };
+
+/** Reuse offline miniatures only. Never import the full-size reader or share masters here. */
+export const granthArt = {
+  ashoka: require('../icons/observance-thumbnails/hanuman-sita.webp'),
+  ...art,
+  vishnu: require('../icons/observance-thumbnails/source-vishnu-narayana.webp'),
+  flute: require('../icons/observance-thumbnails/deity-krishna-bansuri.webp'),
+  radha: require('../icons/observance-thumbnails/deity-radha-krishna.webp'),
+  prahlad: require('../icons/observance-thumbnails/deity-narasimha-prahlad.webp'),
+  parvati: require('../icons/observance-thumbnails/deity-parvati-bhavani.webp'),
+  sun: require('../icons/observance-thumbnails/deity-surya.webp'),
+  shiv: require('../icons/observance-thumbnails/shiva.webp'),
+  child: require('../icons/observance-scenes/bal-krishna-makhan-muted.webp'),
+  herd: require('../icons/observance-scenes/krishna-gau-mata.webp'),
+  sage: require('../icons/observance-portraits/narada.webp'),
+  boar: require('../icons/observance-portraits/varaha.webp'),
+  cow: require('../icons/observance-portraits/gau-mata.webp'),
+  moon: require('../icons/observance-portraits/chandra.webp'),
+  yama: require('../icons/observance-portraits/yama.webp'),
+  kalki: require('../icons/observance-portraits/kalki.webp'),
+  matsya: require('../icons/observance-portraits/matsya.webp'),
+  vamana: require('../icons/observance-portraits/vamana.webp'),
+  parashurama: require('../icons/observance-portraits/parashurama.webp'),
+  balarama: require('../icons/observance-portraits/balarama.webp'),
+  dhanvantari: require('../icons/observance-portraits/dhanvantari.webp'),
+  naga: require('../icons/observance-portraits/naga.webp'),
+} as const satisfies Record<string, ImageSourcePropType>;

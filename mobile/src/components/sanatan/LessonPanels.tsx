@@ -1,5 +1,6 @@
 import React from 'react';
 import {View,Text,useWindowDimensions} from 'react-native';
+import {fontFamilies} from '@/theme/typography';
 import {useTheme} from '@/theme/ThemeContext';
 import {useGitaLanguage} from '@/data/gita/language';
 import {isLatinLang,titleFontByLang} from '@/utils/langType';
@@ -22,7 +23,7 @@ export function LearningNote({title,lead,body}: {title:Pair;lead?:Pair;body:Pair
    <View style={rule}/>
   </View>
   <View style={{backgroundColor:colors.parchmentSoft,borderWidth:1,borderColor:colors.divider,borderRadius:radii.md,paddingHorizontal:16,paddingVertical:4}}>
-   {lead&&<Text style={{...(latin?typography.listingTitleLatin:typography.listingTitle),fontFamily:titleFontByLang(lang),fontStyle:latin?'italic':'normal',color:colors.ink,marginTop:8}}>{t(lead)}</Text>}
+   {lead&&<Text style={{...(latin?typography.listingTitleLatin:typography.listingTitle),fontFamily:latin?fontFamilies.latinBold:titleFontByLang(lang),color:colors.ink,marginTop:8}}>{t(lead)}</Text>}
    <Copy>{t(body)}</Copy>
   </View>
  </View>;
@@ -37,11 +38,12 @@ export function LessonTerms({id}:{id:string}){
   </View>)}
  </View>;
 }
+/** A lesson's onward links. A customs link shows only while that explanation is published. */
+export const lessonRelatedLinks=(id:string)=>(experiences[id]?.related??[]).filter(link=>link.target.kind!=='pratha'||(hasPratha()&&!!getPratha(link.target.id)));
 export function LessonRelated({id,onOpen}:{id:string;onOpen:(link:RelatedLesson)=>void}){
  const t=useSanatanText();
  return <View style={{gap:10}}><ListingSectionHeader>{t(['आगे जानें','Continue exploring'])}</ListingSectionHeader>
-  {experiences[id].related.filter(link=>link.target.kind!=='pratha'||(hasPratha()&&!!getPratha(link.target.id)))
-   .map(link=><LinkRow key={link.label[1]} label={t(link.label)} onPress={()=>onOpen(link)}/>)}
+  {lessonRelatedLinks(id).map(link=><LinkRow key={link.label[1]} label={t(link.label)} onPress={()=>onOpen(link)}/>)}
  </View>;
 }
 /**

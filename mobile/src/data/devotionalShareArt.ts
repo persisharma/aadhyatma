@@ -1,12 +1,14 @@
 import type { DevotionalArt } from '@/utils/devotionalShareLayout';
 import type { CachedAssetRequest } from '@/utils/assetCache';
 import { assetBaseUrl, remoteAssetRequest, type RemoteAssetManifest } from './assetManifest';
+import { devotionalSceneArt, devotionalScenes } from './devotionalScenes';
 import devotionalShareManifestJson from './devotionalShareManifest.json';
 
 const devotionalShareManifest: RemoteAssetManifest = devotionalShareManifestJson;
 
 /** Complete portrait paintings; every card slice uses its own master. */
 export const devotionalSubjectArt = {
+  ...devotionalSceneArt,
   parshuram: 'parshuram',
   'mahakaal': 'mahakaal',
   'lakshmi': 'lakshmi',
@@ -109,7 +111,12 @@ const verseArt: Readonly<Record<string, DevotionalArt>> = {
   'ratri-shloka:3': 'prayer', 'gau-seva:1': 'krishna',
   'bhojan-mantra:2': 'prayer', 'bhojan-mantra:3': 'prayer',
 };
-export function devotionalArtForVerse(v: { sourceId: string; verseIndex?: number }): DevotionalArt {
+export function devotionalArtForVerse(v: { sourceId: string; chapter?: number; verseIndex?: number }): DevotionalArt {
+  const { verseIndex, chapter, sourceId } = v;
+  if (verseIndex != null && Number.isInteger(verseIndex) && Object.prototype.hasOwnProperty.call(devotionalScenes, sourceId)) {
+    const match = devotionalScenes[sourceId].find(r => r.chapter === chapter && r.from <= verseIndex && verseIndex <= r.through);
+    if (match && devotionalShareManifest.assets[match.art]) return match.art;
+  }
   const art = verseArt[`${v.sourceId}:${v.verseIndex}`] ?? devotionalSourceArt[v.sourceId] ?? 'prayer';
   // Keep the existing Shiva painting until Mahakaal's public object is byte-verified.
   return art === 'mahakaal' && !devotionalShareManifest.assets.mahakaal ? 'shiva' : art;

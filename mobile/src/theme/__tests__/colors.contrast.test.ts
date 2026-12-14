@@ -99,6 +99,12 @@ describe('signal text readability on card surfaces (design.md §12)', () => {
   }
 });
 
+test.each(['instagramCardFrom', 'instagramCardTo'] as const)('Instagram copy clears WCAG AA on %s', surface => {
+  for (const color of ['ink', 'inkMuted', 'instagramAction'] as const) {
+    expect(contrastRatio(lightColors[color], lightColors[surface])).toBeGreaterThanOrEqual(4.5);
+  }
+});
+
 describe('chip text readability on COMPOSITED chip tints (design.md §3/§12)', () => {
   // The quality/muhurat chips (Muhurat glance card, Home Today strip §48) render
   // text on an rgba tint stacked over the cardActive gradient. The effective

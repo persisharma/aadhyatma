@@ -31,6 +31,7 @@ import { hasWidgetHost, readConfiguredWidgets } from '@/widgets/native';
 import { loadNudgeRecord, nudgeSnapshot, startWidgetPinFlow, updateNudge } from './widgetNudgeStore';
 import { nudgeWidgets, widgetAddedPatch } from './dailyBhaktiNudgeView';
 import { WidgetHowToBody } from './DailyBhaktiNudge';
+import { fontScaleFactor } from '@/theme/fontScale';
 import QuietCompanionSheet from './QuietCompanionSheet';
 import TimeStepper from './TimeStepper';
 import type { TimeOfDay } from '@/notifications/pure';
@@ -193,7 +194,7 @@ export default function OnboardingSetupSheet() {
     }
   }
   const body = scriptBodyFont(lang, typography.cardHindi.fontFamily),
-    factor = scale === 'L' ? 1.15 : 1;
+    factor = fontScaleFactor(scale);
   const para = {
     fontFamily: body,
     fontSize: 15 * factor,
@@ -254,9 +255,7 @@ export default function OnboardingSetupSheet() {
       }}
       busy={busy || (step === 3 && isLoading)}
       meta={
-        step === 1
-          ? q(lang, 'settings')
-          : step === 3 && permissionStatus !== 'granted' && canAskAgain
+        step === 3 && permissionStatus !== 'granted' && canAskAgain
             ? q(lang, 'os')
             : undefined
       }
@@ -373,6 +372,17 @@ export default function OnboardingSetupSheet() {
               </Pressable>
             ))}
           </View>
+          <Text
+            testID="setup-reading-preview"
+            accessibilityLiveRegion="polite"
+            style={{ fontFamily: body, color: colors.ink, textAlign: 'center', marginTop: 12,
+              fontSize: 20 * factor, lineHeight: 34 * factor }}
+          >
+            {({
+              hi: 'आज का पाठ पढ़ें।', en: 'Read today’s passage.', gu: 'આજનો પાઠ વાંચો.',
+              kn: 'ಇಂದಿನ ಪಾಠ ಓದಿ.', mr: 'आजचा पाठ वाचा.', te: 'నేటి పాఠం చదవండి.',
+            })[lang]}
+          </Text>
         </>
       ) : step === 2 ? (
         <>

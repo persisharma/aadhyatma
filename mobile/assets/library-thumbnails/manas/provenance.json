@@ -1,0 +1,1205 @@
+{
+  "styleReferences": [
+    "../narada.webp",
+    "../rama-darbar.webp"
+  ],
+  "masters": {
+    "masters/sheet-1.webp": {
+      "sha256": "0e2352a3a41291fb925e0af3ace55a7768c857d446470013854874437c359242",
+      "prompt": "Generate a production SPRITE SHEET in portrait ratio 2:3. EXACTLY 4 columns by 4 rows = SIXTEEN separate tall narrow rectangular miniatures, all equal. No margins, no gutters, no dividers, no frames, no text or letters anywhere. Edge-to-edge grid dividing canvas at exactly 25%, 50%, 75% horizontally and vertically. Strict geometric layout critical as each will be used separately as an app icon. Use the reference paintings only as style reference. All sixteen are original warm hand-painted Indian devotional Ramcharitmanas storybook miniatures in matching finely modelled vintage Indian calendar art style with luminous faces, rich jewel pigments, honey gold sunlight, pale blue skies, lush green foliage, saffron, soft gouache shading. Each panel a DIFFERENT centered composition with one bold legible subject or tightly grouped pair filling their individual cell, faces well inside their cell, devotional and respectful, complete anatomy. Rama is a handsome youthful clean-shaven blue-skinned man with tilak, no peacock feather. In exile he wears saffron, high topknot and no crown. Sita wears red and gold. No modern things. No captions, no writing or UI. Paint these sixteen cell subjects in reading order. Row 1 column 1 — Lord Ganesh holding a quill above a manuscript. Row 1 column 2 — a white bearded saint blesses a young devotee under a banyan tree. Row 1 column 3 — Hanuman with both hands folded in prayer, marigold garland. Row 1 column 4 — a brass lamp blazing on a temple threshold beside a mala. Row 2 column 1 — a tranquil sacred lake with pink lotuses, white swans and four stone ghats. Row 2 column 2 — sage Bharadwaj with folded hands listening to sage Yajnavalkya at Prayag. Row 2 column 3 — Sati in a gold sari quietly observes blue Rama in exile from behind a tree. Row 2 column 4 — sage Narada with veena visiting the child Parvati and her mother in the Himalayas. Row 3 column 1 — young Parvati alone meditating in ochre robes on a Himalayan mountain. Row 3 column 2 — Shiva meditating with crescent moon and Ganga in his matted hair amidst spring flowers. Row 3 column 3 — Shiva riding white bull Nandi to his wedding. Row 3 column 4 — Shiva and Parvati seated together at their sacred wedding fire. Row 4 column 1 — Shiva explaining the mystery of Rama to Parvati under a broad tree. Row 4 column 2 — Narada absorbed in meditation by a waterfall. Row 4 column 3 — a princess carrying a flower garland in a royal court while Narada looks on. Row 4 column 4 — elderly royal couple Manu and Shatarupa in simple robes worshipping radiant blue Vishnu"
+    },
+    "masters/sheet-2.webp": {
+      "sha256": "bb0822367bca9d28230a1e2eaf58c937c7f63a11107e0d5db81dab9beecbff9a",
+      "prompt": "Generate a production SPRITE SHEET in portrait ratio 2:3. EXACTLY 4 columns by 4 rows = SIXTEEN separate tall narrow rectangular miniatures, all equal. No margins, no gutters, no dividers, no frames, no text or letters anywhere. Edge-to-edge grid dividing canvas at exactly 25%, 50%, 75% horizontally and vertically. Strict geometric layout critical as each will be used separately as an app icon. Use the reference paintings only as style reference. All sixteen are original warm hand-painted Indian devotional Ramcharitmanas storybook miniatures in matching finely modelled vintage Indian calendar art style with luminous faces, rich jewel pigments, honey gold sunlight, pale blue skies, lush green foliage, saffron, soft gouache shading. Each panel a DIFFERENT centered composition with one bold legible subject or tightly grouped pair filling their individual cell, faces well inside their cell, devotional and respectful, complete anatomy. Rama is a handsome youthful clean-shaven blue-skinned man with tilak, no peacock feather. In exile he wears saffron, high topknot and no crown. Sita wears red and gold. No modern things. No captions, no writing or UI. Paint these sixteen cell subjects in reading order. Row 1 column 1 — King Pratapbhanu on horseback lost in the woods. Row 1 column 2 — a forest hermit talking secretly to the thirsty king. Row 1 column 3 — golden Lanka citadel on cliff above the sea. Row 1 column 4 — white sacred cow in front of praying devas and radiant skies. Row 2 column 1 — Queen Kausalya cradling infant blue Rama. Row 2 column 2 — Vishvamitra and young prince Rama leaving a city gate. Row 2 column 3 — sage king Janaka greets Rama and Lakshmana in Mithila. Row 2 column 4 — young Sita peeking through flowering vines at Rama. Row 3 column 1 — Sita praying before a beautiful statue of Gauri. Row 3 column 2 — Janaka addressing his royal assembly. Row 3 column 3 — prince Rama standing up at his guru’s command. Row 3 column 4 — Sita putting a flower garland around Rama’s neck. Row 4 column 1 — stern bearded Parashurama confronting prince Lakshmana. Row 4 column 2 — Parashurama bowing reverently before blue Rama. Row 4 column 3 — Dasharatha reading a scroll from Janaka without lettering. Row 4 column 4 — ornamented elephant leading a festive wedding procession"
+    },
+    "masters/sheet-3.webp": {
+      "sha256": "d17d804d0774fd29410280802349a59e600112e9ca733c02908b4334600be91a",
+      "prompt": "Generate a production SPRITE SHEET in portrait ratio 2:3. EXACTLY 4 columns by 4 rows = SIXTEEN separate tall narrow rectangular miniatures, all equal. No margins, no gutters, no dividers, no frames, no text or letters anywhere. Edge-to-edge grid dividing canvas at exactly 25%, 50%, 75% horizontally and vertically. Strict geometric layout critical as each will be used separately as an app icon. Use the reference paintings only as style reference. All sixteen are original warm hand-painted Indian devotional Ramcharitmanas storybook miniatures in matching finely modelled vintage Indian calendar art style with luminous faces, rich jewel pigments, honey gold sunlight, pale blue skies, lush green foliage, saffron, soft gouache shading. Each panel a DIFFERENT centered composition with one bold legible subject or tightly grouped pair filling their individual cell, faces well inside their cell, devotional and respectful, complete anatomy. Rama is a handsome youthful clean-shaven blue-skinned man with tilak, no peacock feather. In exile he wears saffron, high topknot and no crown. Sita wears red and gold. No modern things. No captions, no writing or UI. Paint these sixteen cell subjects in reading order. Row 1 column 1 — blue prince Rama on a white decorated horse in Mithila. Row 1 column 2 — Rama and Sita at the marriage fire in a golden mandap. Row 1 column 3 — Queen Sunayana embracing her daughter bride Sita. Row 1 column 4 — a curtained bridal palanquin leaving Mithila. Row 2 column 1 — Ayodhya queens welcoming the newlyweds with a diya platter. Row 2 column 2 — grey bearded King Dasharatha in gold crown consulting white-haired sage Vasistha. Row 2 column 3 — elderly maid Manthara whispering to royal Kaikeyi. Row 2 column 4 — queen Kaikeyi in plain clothes seated on the floor, discarded gold jewelry. Row 3 column 1 — Queen Kaikeyi holding up two fingers before distressed elder King Dasharatha. Row 3 column 2 — prince Rama folding hands before Kaikeyi. Row 3 column 3 — mother Kausalya sadly blesses young blue Rama. Row 3 column 4 — Sita holding Rama’s hand pleading to join him. Row 4 column 1 — mother Sumitra blesses prince Lakshmana. Row 4 column 2 — Rama and Sita leaving the ancient city in chariot. Row 4 column 3 — Kevat the boatman beside his little wooden boat greeting Rama by Ganga. Row 4 column 4 — a small wooden ferry crossing the wide river with Rama, Sita and Lakshmana"
+    },
+    "masters/sheet-4.webp": {
+      "sha256": "120a5c1f610cd55e6a23b411a5512347354d4509fb4b349c1b31dfe0d56a3428",
+      "prompt": "Generate a production SPRITE SHEET in portrait ratio 2:3. EXACTLY 4 columns by 4 rows = SIXTEEN separate tall narrow rectangular miniatures, all equal. No margins, no gutters, no dividers, no frames, no text or letters anywhere. Edge-to-edge grid dividing canvas at exactly 25%, 50%, 75% horizontally and vertically. Strict geometric layout critical as each will be used separately as an app icon. Use the reference paintings only as style reference. All sixteen are original warm hand-painted Indian devotional Ramcharitmanas storybook miniatures in matching finely modelled vintage Indian calendar art style with luminous faces, rich jewel pigments, honey gold sunlight, pale blue skies, lush green foliage, saffron, soft gouache shading. Each panel a DIFFERENT centered composition with one bold legible subject or tightly grouped pair filling their individual cell, faces well inside their cell, devotional and respectful, complete anatomy. Rama is a handsome youthful clean-shaven blue-skinned man with tilak, no peacock feather. In exile he wears saffron, high topknot and no crown. Sita wears red and gold. No modern things. No captions, no writing or UI. Paint these sixteen cell subjects in reading order. Row 1 column 1 — village women in colorful saris greeting Sita on a woodland path. Row 1 column 2 — Rama and Sita listen to Valmiki writing on palm leaves. Row 1 column 3 — leaf hut with deer at the foot of Chitrakoot hills. Row 1 column 4 — empty return chariot with grief-stricken minister Sumantra. Row 2 column 1 — elderly king Dasharatha lying sadly in palace bed. Row 2 column 2 — prince Bharat questioning his mother Kaikeyi. Row 2 column 3 — Bharat folding hands before Kausalya. Row 2 column 4 — Bharat in white declines a golden crown in the court. Row 3 column 1 — Bharat embracing the boatman chief Guha on the river bank. Row 3 column 2 — Bharat praying at Triveni where rivers meet. Row 3 column 3 — elderly Bharadwaj receiving Bharat warmly at his hermitage. Row 3 column 4 — white clad Bharat walking barefoot through a green forest. Row 4 column 1 — Lakshmana atop a hill looking down at a procession. Row 4 column 2 — Rama in exile embracing Bharat in white robes at Chitrakoot. Row 4 column 3 — sage Vasistha leading council beneath a tree. Row 4 column 4 — Bharat kneeling at Rama’s feet with tears of joy"
+    },
+    "masters/sheet-5.webp": {
+      "sha256": "0b09f5d24db289664a5f6622013284fc362ecfb92e457dd566ba0f74ccc262f1",
+      "prompt": "Generate a production SPRITE SHEET in portrait ratio 2:3. EXACTLY 4 columns by 4 rows = SIXTEEN separate tall narrow rectangular miniatures, all equal. No margins, no gutters, no dividers, no frames, no text or letters anywhere. Edge-to-edge grid dividing canvas at exactly 25%, 50%, 75% horizontally and vertically. Strict geometric layout critical as each will be used separately as an app icon. Use the reference paintings only as style reference. All sixteen are original warm hand-painted Indian devotional Ramcharitmanas storybook miniatures in matching finely modelled vintage Indian calendar art style with luminous faces, rich jewel pigments, honey gold sunlight, pale blue skies, lush green foliage, saffron, soft gouache shading. Each panel a DIFFERENT centered composition with one bold legible subject or tightly grouped pair filling their individual cell, faces well inside their cell, devotional and respectful, complete anatomy. Rama is a handsome youthful clean-shaven blue-skinned man with tilak, no peacock feather. In exile he wears saffron, high topknot and no crown. Sita wears red and gold. No modern things. No captions, no writing or UI. Paint these sixteen cell subjects in reading order. Row 1 column 1 — king Janaka visiting the forest hermitage. Row 1 column 2 — Sunayana speaking to Kausalya by lantern light. Row 1 column 3 — Sita in saffron meeting father Janaka in exile. Row 1 column 4 — ancient stone well with brass water pots in forest. Row 2 column 1 — Rama giving wooden sandals to Bharat. Row 2 column 2 — a pair of wooden sandals on an ornate throne, small lamps. Row 2 column 3 — elderly ascetic woman Anasuya blessing Sita. Row 2 column 4 — Rama and Lakshmana sitting under a huge tree at Panchavati. Row 3 column 1 — a magical golden stag in a forest clearing. Row 3 column 2 — elderly Shabari offering berries to blue Rama in saffron. Row 3 column 3 — Narada singing with veena before Rama by a lake. Row 3 column 4 — Hanuman kneeling before Rama at Rishyamukha. Row 4 column 1 — Rama and Lakshmana in a mountain cave watching monsoon clouds. Row 4 column 2 — old vulture Sampati spreading wings on seaside cliff. Row 4 column 3 — Hanuman flying over waves towards a golden island. Row 4 column 4 — Hanuman giving Rama’s ring to sad Sita under an Ashoka tree"
+    },
+    "masters/sheet-6.webp": {
+      "sha256": "9cb33b4e8bc5c6483571015965117a9a118c0ebed90e0c43c287417da9efde20",
+      "prompt": "Generate a production SPRITE SHEET in portrait ratio 2:3. EXACTLY 4 columns by 4 rows = SIXTEEN separate tall narrow rectangular miniatures, all equal. No margins, no gutters, no dividers, no frames, no text or letters anywhere. Edge-to-edge grid dividing canvas at exactly 25%, 50%, 75% horizontally and vertically. Strict geometric layout critical as each will be used separately as an app icon. Use the reference paintings only as style reference. All sixteen are original warm hand-painted Indian devotional Ramcharitmanas storybook miniatures in matching finely modelled vintage Indian calendar art style with luminous faces, rich jewel pigments, honey gold sunlight, pale blue skies, lush green foliage, saffron, soft gouache shading. Each panel a DIFFERENT centered composition with one bold legible subject or tightly grouped pair filling their individual cell, faces well inside their cell, devotional and respectful, complete anatomy. Rama is a handsome youthful clean-shaven blue-skinned man with tilak, no peacock feather. In exile he wears saffron, high topknot and no crown. Sita wears red and gold. No modern things. No captions, no writing or UI. Paint these sixteen cell subjects in reading order. Row 1 column 1 — Hanuman leaping above glowing golden city of Lanka at night with flames below. Row 1 column 2 — Hanuman presents Sita’s golden head jewel to Rama. Row 1 column 3 — Rama lovingly welcoming Vibhishana near the sea. Row 1 column 4 — sea god emerging from waves with folded hands before Rama. Row 2 column 1 — vanaras carrying boulders to build stone bridge across sea. Row 2 column 2 — Ravana in a gold crown listening to queen Mandodari. Row 2 column 3 — monkey prince Angada in Lanka’s lavish assembly. Row 2 column 4 — close up of Angada’s firmly planted foot on palace floor. Row 3 column 1 — vanaras climbing a fortress wall at twilight. Row 3 column 2 — Hanuman soaring through the night carrying a green mountain. Row 3 column 3 — giant Kumbhakarna waking in his palace. Row 3 column 4 — Lakshmana standing with monkey prince Angada. Row 4 column 1 — Rama explaining the chariot of righteousness to Vibhishana. Row 4 column 2 — a divine golden chariot drawn by white horses. Row 4 column 3 — blue Rama in saffron standing victorious under a rain of flower petals. Row 4 column 4 — Rama Sita in Pushpaka golden flying palace above clouds"
+    },
+    "masters/sheet-7.webp": {
+      "sha256": "34703a773dc35b18d0af8253f721b3a0394c7607aa1d97d5513c5e5ff4d37cd9",
+      "prompt": "Generate a production SPRITE SHEET in portrait ratio 2:3. EXACTLY 4 columns by 4 rows = SIXTEEN separate tall narrow rectangular miniatures, all equal. No margins, no gutters, no dividers, no frames, no text or letters anywhere. Edge-to-edge grid dividing canvas at exactly 25%, 50%, 75% horizontally and vertically. Strict geometric layout critical as each will be used separately as an app icon. Use the reference paintings only as style reference. All sixteen are original warm hand-painted Indian devotional Ramcharitmanas storybook miniatures in matching finely modelled vintage Indian calendar art style with luminous faces, rich jewel pigments, honey gold sunlight, pale blue skies, lush green foliage, saffron, soft gouache shading. Each panel a DIFFERENT centered composition with one bold legible subject or tightly grouped pair filling their individual cell, faces well inside their cell, devotional and respectful, complete anatomy. Rama is a handsome youthful clean-shaven blue-skinned man with tilak, no peacock feather. In exile he wears saffron, high topknot and no crown. Sita wears red and gold. No modern things. No captions, no writing or UI. Paint these sixteen cell subjects in reading order. Row 1 column 1 — Hanuman telling white-robed Bharat that Rama is coming home. Row 1 column 2 — Rama and Sita crowned on Ayodhya throne. Row 1 column 3 — a peaceful market in beautiful golden Ayodhya with happy families. Row 1 column 4 — Rama welcoming four child sages in a garden. Row 2 column 1 — Rama teaching his people in an open court. Row 2 column 2 — golden eagle Garuda visiting Shiva on Kailash. Row 2 column 3 — a black crow teaching a golden eagle under a green tree. Row 2 column 4 — baby blue Rama reaching toward a flying black crow. Row 3 column 1 — a small black crow in an immense colorful starry cosmos. Row 3 column 2 — a wise black crow seated on high tree branch overlooking an ancient city. Row 3 column 3 — a kneeling sage worshipping a Shiva lingam with white flowers. Row 3 column 4 — a single golden lamp burning brightly within a carved niche. Row 4 column 1 — Tulsidas with tilak writing a sacred book on the riverbank. Row 4 column 2 — blue infant Rama lying in an ornate golden cradle with flowers. Row 4 column 3 — Bharat walking with wooden sandals held reverently on head. Row 4 column 4 — Rama Sita Lakshmana walking through tall woodland trees in exile"
+    },
+    "masters/sheet-8.webp": {
+      "sha256": "05e987142bdfcef4c1ca05904093d7d6e794135202e15b57231749c3f5f96886",
+      "prompt": "Generate a production sprite sheet of exactly FOUR premium Indian devotional miniatures for the Ramcharitmanas, 2 columns by 2 rows, tall portrait 2:3 canvas. Four completely separate vertical paintings, arranged in a strict 2x2 equal rectangular grid. Edge to edge touching at exact halfway points. No margins, no borders, no lines, no words anywhere. Use the two reference images ONLY as style guide. Warm detailed devotional handpainted calendar art in luminous vintage storybook gouache, jewel pigments, affectionate faces, Indian devotional clothing, gentle feeling. Subjects should fill their own miniatures and faces should be near center, far from any edges. Rama is blue skinned youthful clean shaven with gentle eyes. TOP LEFT Rama in exile, simple ochre robes, hair up in topknot with no crown, embracing monkey-faced Hanuman in close friendship under a green tree in Kishkindha hills. TOP RIGHT modest and serene Sita in her red sari seated at a lush Ashoka tree with red flowers listening to little Hanuman kneeling in namaste under the moonlit sky, Lanka in background. BOTTOM LEFT Rama in exile in his saffron dhoti and high topknot, no crown, standing on a sea cliff looking towards a long curving bridge of boulders stretching across a sapphire ocean to faraway golden Lanka, saffron flag fluttering at sunrise. BOTTOM RIGHT Rama and Sita crowned in gold together seated in Ayodhya with golden parasol overhead, garlands and regal silk, royal court, celebratory flower petals. Ensure exactly four panels. Each is its own independent painting, centered and clear, warm light. Two arms per person, no extra figures."
+    }
+  },
+  "width": 152,
+  "height": 226,
+  "quality": 58,
+  "assets": {
+    "001.webp": {
+      "source": "masters/sheet-1.webp",
+      "crop": [
+        6,
+        10,
+        244,
+        364
+      ],
+      "sha256": "1ca00e92c40ace6c3e6c84938db60843fb7c0bb27053579a4c723380fa4e515a"
+    },
+    "002.webp": {
+      "source": "masters/sheet-1.webp",
+      "crop": [
+        262,
+        10,
+        244,
+        364
+      ],
+      "sha256": "fac79d6d16e904327cfe4440cc5ee1b0fa819232f3e6430c87590c33530a6e32"
+    },
+    "003.webp": {
+      "source": "masters/sheet-1.webp",
+      "crop": [
+        518,
+        10,
+        244,
+        364
+      ],
+      "sha256": "28f71967ffe9fac202f935a5cc98e8095417bbbe0a6721ef82a71b5d8c2e5c18"
+    },
+    "004.webp": {
+      "source": "masters/sheet-1.webp",
+      "crop": [
+        774,
+        10,
+        244,
+        364
+      ],
+      "sha256": "73beed85855160829ee1db4e32a2f28e4dcf1f5f1ebee759d01a7cb2941409fa"
+    },
+    "005.webp": {
+      "source": "masters/sheet-1.webp",
+      "crop": [
+        6,
+        394,
+        244,
+        364
+      ],
+      "sha256": "6b12007f92d7437fc33fa117d1c3e3893dba93e07297f309fb38061aa3088162"
+    },
+    "006.webp": {
+      "source": "masters/sheet-1.webp",
+      "crop": [
+        262,
+        394,
+        244,
+        364
+      ],
+      "sha256": "0a2ed6ad5b8d58c6b91b9bccc4f84abaa684163fbbfb7ae468f4379b72a5347b"
+    },
+    "007.webp": {
+      "source": "masters/sheet-1.webp",
+      "crop": [
+        518,
+        394,
+        244,
+        364
+      ],
+      "sha256": "2878e4fd16071d45e0ffe8e46694ac59f5091800927676d8277c9cc9dce051c6"
+    },
+    "008.webp": {
+      "source": "masters/sheet-1.webp",
+      "crop": [
+        774,
+        394,
+        244,
+        364
+      ],
+      "sha256": "b1ca27ae83adb9bda85bc62d9b4f335b0c01aa735d9402f911dc4336dc5b97b0"
+    },
+    "009.webp": {
+      "source": "masters/sheet-1.webp",
+      "crop": [
+        6,
+        778,
+        244,
+        364
+      ],
+      "sha256": "e8c801e1d7c4a727258d40629be7dd86d157b375fc7eacf6a9f99fc746d5915a"
+    },
+    "010.webp": {
+      "source": "masters/sheet-1.webp",
+      "crop": [
+        262,
+        778,
+        244,
+        364
+      ],
+      "sha256": "9ff1135af8bd05f7fb96f6662443fa1da837331ecfc46b3e433b371e5a9fc9a2"
+    },
+    "011.webp": {
+      "source": "masters/sheet-1.webp",
+      "crop": [
+        518,
+        778,
+        244,
+        364
+      ],
+      "sha256": "21f7a382743e502da4c29ee5c52946d73fa7c830331882906ce05c0fd2f0862e"
+    },
+    "012.webp": {
+      "source": "masters/sheet-1.webp",
+      "crop": [
+        774,
+        778,
+        244,
+        364
+      ],
+      "sha256": "c16c376b6539884be4a745162ef3bdd86c56a48b03562fabaf90eac2461f8f51"
+    },
+    "013.webp": {
+      "source": "masters/sheet-1.webp",
+      "crop": [
+        6,
+        1162,
+        244,
+        364
+      ],
+      "sha256": "3f629328b95587797dc30c2878bda748eaecc3c864bb186ef13cb9a0c543050a"
+    },
+    "014.webp": {
+      "source": "masters/sheet-1.webp",
+      "crop": [
+        262,
+        1162,
+        244,
+        364
+      ],
+      "sha256": "e623a92d5ad911287a079f291ecbac14e0d2628d4b7803c4a7120ff3ebcddf4a"
+    },
+    "015.webp": {
+      "source": "masters/sheet-1.webp",
+      "crop": [
+        518,
+        1162,
+        244,
+        364
+      ],
+      "sha256": "82d8e35d0287f379a07e4b4651a1d074a70b8aae85426084e7ff82bf8d34205a"
+    },
+    "016.webp": {
+      "source": "masters/sheet-1.webp",
+      "crop": [
+        774,
+        1162,
+        244,
+        364
+      ],
+      "sha256": "e580b0a5116ced62653ae3d97bea64cdceacc2892f9625accd34318c45d7855b"
+    },
+    "017.webp": {
+      "source": "masters/sheet-2.webp",
+      "crop": [
+        6,
+        10,
+        244,
+        364
+      ],
+      "sha256": "e2914aa386e22c62023feadc79cdb59b4f64e58b8006fcc088a657fb12e12604"
+    },
+    "018.webp": {
+      "source": "masters/sheet-2.webp",
+      "crop": [
+        262,
+        10,
+        244,
+        364
+      ],
+      "sha256": "903b43341da5a83fd953e34225fad0f08e44d2a659125b482a77b61576c00dc5"
+    },
+    "019.webp": {
+      "source": "masters/sheet-2.webp",
+      "crop": [
+        518,
+        10,
+        244,
+        364
+      ],
+      "sha256": "d0aff51ecd8d1d3bd4b5fc15690bc41150a4db3081f138e74efb68869ddaafb2"
+    },
+    "020.webp": {
+      "source": "masters/sheet-2.webp",
+      "crop": [
+        774,
+        10,
+        244,
+        364
+      ],
+      "sha256": "a5a8a9b25a7c609442ac1f87feb4bcc478aaa55310a13c072344f8dd67418805"
+    },
+    "021.webp": {
+      "source": "masters/sheet-2.webp",
+      "crop": [
+        6,
+        394,
+        244,
+        364
+      ],
+      "sha256": "6707c8d17d463de6ee8c22cbb111f80ed1ff7a02338365b68cc79ebcb8432d61"
+    },
+    "022.webp": {
+      "source": "masters/sheet-2.webp",
+      "crop": [
+        262,
+        394,
+        244,
+        364
+      ],
+      "sha256": "e26fc80734e724b3455570f23dbbf9a9cc0e986397771fcb2323365b467fd64f"
+    },
+    "023.webp": {
+      "source": "masters/sheet-2.webp",
+      "crop": [
+        518,
+        394,
+        244,
+        364
+      ],
+      "sha256": "fccabfb23db48d5be9d958c6e89bac5ebad02bb0b2d6f551cbe8c3386a0b3eab"
+    },
+    "024.webp": {
+      "source": "masters/sheet-2.webp",
+      "crop": [
+        774,
+        394,
+        244,
+        364
+      ],
+      "sha256": "fdf4f57503c7526ae140f35b667084158acfdab0927d6e8352d72208111aad20"
+    },
+    "025.webp": {
+      "source": "masters/sheet-2.webp",
+      "crop": [
+        6,
+        778,
+        244,
+        364
+      ],
+      "sha256": "0f7845b7ec689195080ee8fa78f54ca601dbc30c391c64a96a468fcc4a73b0e6"
+    },
+    "026.webp": {
+      "source": "masters/sheet-2.webp",
+      "crop": [
+        262,
+        778,
+        244,
+        364
+      ],
+      "sha256": "604f35bffb9076290e8e421d3b5cc2cc7675e41cd443d08a1215667b369dd577"
+    },
+    "027.webp": {
+      "source": "masters/sheet-2.webp",
+      "crop": [
+        518,
+        778,
+        244,
+        364
+      ],
+      "sha256": "e2efaaefe477da82ecde8f71eca12bd099bb76256d30d3054627111908a5dc7d"
+    },
+    "028.webp": {
+      "source": "masters/sheet-2.webp",
+      "crop": [
+        774,
+        778,
+        244,
+        364
+      ],
+      "sha256": "046194ed2721724be6865f5b8ce9fb054714a45723a4226d21eceea84f4ef8bb"
+    },
+    "029.webp": {
+      "source": "masters/sheet-2.webp",
+      "crop": [
+        6,
+        1162,
+        244,
+        364
+      ],
+      "sha256": "4978d7b9ed3a0f680c51fd7a2644faba15bc9706ffa999c6bdf9348630e2a817"
+    },
+    "030.webp": {
+      "source": "masters/sheet-2.webp",
+      "crop": [
+        262,
+        1162,
+        244,
+        364
+      ],
+      "sha256": "9e87f263cdfee4aafbf9c630ff140f9dfb05332fc67deb2bbefc9268f34bc4a9"
+    },
+    "031.webp": {
+      "source": "masters/sheet-2.webp",
+      "crop": [
+        518,
+        1162,
+        244,
+        364
+      ],
+      "sha256": "0811032d417ec5405569cb76da339c54f3be942c474350da851d7535aff32cfd"
+    },
+    "032.webp": {
+      "source": "masters/sheet-2.webp",
+      "crop": [
+        774,
+        1162,
+        244,
+        364
+      ],
+      "sha256": "210c56b014ce428f050c4fbbea1792c1d12e3f1cf40cb543cf7d31df59fd30db"
+    },
+    "033.webp": {
+      "source": "masters/sheet-3.webp",
+      "crop": [
+        6,
+        10,
+        244,
+        364
+      ],
+      "sha256": "ca7828c2b94ad867df651409e752c95f9eace02577e920613be9b1af9dad5dcc"
+    },
+    "034.webp": {
+      "source": "masters/sheet-3.webp",
+      "crop": [
+        262,
+        10,
+        244,
+        364
+      ],
+      "sha256": "58001127ed346bddb8039fbcc47f573385da1d357578cb9e089caa92fb31142f"
+    },
+    "035.webp": {
+      "source": "masters/sheet-3.webp",
+      "crop": [
+        518,
+        10,
+        244,
+        364
+      ],
+      "sha256": "57b48f48591b95adea840d46250b35ec88c27b0275a93f858c50000b22644abc"
+    },
+    "036.webp": {
+      "source": "masters/sheet-3.webp",
+      "crop": [
+        774,
+        10,
+        244,
+        364
+      ],
+      "sha256": "8cb61caf913a66bfaf58b1291c3e6a3fdaf8cdceb8f2df4cfbde7e12181b67b0"
+    },
+    "037.webp": {
+      "source": "masters/sheet-3.webp",
+      "crop": [
+        6,
+        394,
+        244,
+        364
+      ],
+      "sha256": "59bdbb944210c4a87ec71596e6291d43b9411d1437c307c65a172e1956696d8a"
+    },
+    "038.webp": {
+      "source": "masters/sheet-3.webp",
+      "crop": [
+        262,
+        394,
+        244,
+        364
+      ],
+      "sha256": "5121303f7305c2fb50603ad809c5ef008d73295b20492a90c1c9447c5037d8d7"
+    },
+    "039.webp": {
+      "source": "masters/sheet-3.webp",
+      "crop": [
+        518,
+        394,
+        244,
+        364
+      ],
+      "sha256": "4ce4876f98305d1845dab3bb08370823a52533bbf5b1df1367ccbfca09778cb7"
+    },
+    "040.webp": {
+      "source": "masters/sheet-3.webp",
+      "crop": [
+        774,
+        394,
+        244,
+        364
+      ],
+      "sha256": "56e9727cbe72eee0a14d79e758f245563f1d8e29503dcd5374e837f5d3ea19b5"
+    },
+    "041.webp": {
+      "source": "masters/sheet-3.webp",
+      "crop": [
+        6,
+        778,
+        244,
+        364
+      ],
+      "sha256": "d3061afd83862e369179499af5aae6a6de3ce83d890c2f07cfcccf26a44ab6f9"
+    },
+    "042.webp": {
+      "source": "masters/sheet-3.webp",
+      "crop": [
+        262,
+        778,
+        244,
+        364
+      ],
+      "sha256": "6289211851d4b3653c8fcadf93601239d9827f61339db8d1643837f27f851ff6"
+    },
+    "043.webp": {
+      "source": "masters/sheet-3.webp",
+      "crop": [
+        518,
+        778,
+        244,
+        364
+      ],
+      "sha256": "ab11da6e80c291cf7c5bc3ab4ec9ab765d7b9cd4bec7d00d8e74f214505d1ec4"
+    },
+    "044.webp": {
+      "source": "masters/sheet-3.webp",
+      "crop": [
+        774,
+        778,
+        244,
+        364
+      ],
+      "sha256": "8b55c6714eab85d4de8be470886eb8fdfada5648d79e022ed76eca521fa1407c"
+    },
+    "045.webp": {
+      "source": "masters/sheet-3.webp",
+      "crop": [
+        6,
+        1162,
+        244,
+        364
+      ],
+      "sha256": "c4aa8c759de89f96b03db69907c7b0c5057114e4f35e068082a754edf063cce0"
+    },
+    "046.webp": {
+      "source": "masters/sheet-3.webp",
+      "crop": [
+        262,
+        1162,
+        244,
+        364
+      ],
+      "sha256": "db53745764cfccac022527675f420bb2fc6b12378aea9ca6abc141a0c00c7d64"
+    },
+    "047.webp": {
+      "source": "masters/sheet-3.webp",
+      "crop": [
+        518,
+        1162,
+        244,
+        364
+      ],
+      "sha256": "c92fd354fa6872e82004b3f4b034113fbdb23f02531b16881b9f2e69e0238154"
+    },
+    "048.webp": {
+      "source": "masters/sheet-3.webp",
+      "crop": [
+        774,
+        1162,
+        244,
+        364
+      ],
+      "sha256": "054a30e3ac317601607007cc5b265d1b3184dd8ed6726353ee9b3917324830ad"
+    },
+    "049.webp": {
+      "source": "masters/sheet-4.webp",
+      "crop": [
+        6,
+        10,
+        244,
+        364
+      ],
+      "sha256": "d6e95e28ad9df9a0019e70043acfa1d7ce9880ab18488e1086119605efec1695"
+    },
+    "050.webp": {
+      "source": "masters/sheet-4.webp",
+      "crop": [
+        262,
+        10,
+        244,
+        364
+      ],
+      "sha256": "e48a9f85ef05ea67d052ce174ed33f76e49ffdbaad153625eb62acdc7a75643e"
+    },
+    "051.webp": {
+      "source": "masters/sheet-4.webp",
+      "crop": [
+        518,
+        10,
+        244,
+        364
+      ],
+      "sha256": "b3b3e6018427d3b409e1b3ca39737217f1d0de4a2c42a74bbf877c57a2f67089"
+    },
+    "052.webp": {
+      "source": "masters/sheet-4.webp",
+      "crop": [
+        774,
+        10,
+        244,
+        364
+      ],
+      "sha256": "1b12ad883d91d9ae16a00bf33024277abba934377a3633905648c2a010b60d20"
+    },
+    "053.webp": {
+      "source": "masters/sheet-4.webp",
+      "crop": [
+        6,
+        394,
+        244,
+        364
+      ],
+      "sha256": "665fe8e3d9460f21942bc5a74b1d45b2369ed734c92a8ef8bba072095a6f379a"
+    },
+    "054.webp": {
+      "source": "masters/sheet-4.webp",
+      "crop": [
+        262,
+        394,
+        244,
+        364
+      ],
+      "sha256": "60ce25d9463eabd911e7554d9bddfc0cb6e073db415d31fc0e945cc5b47baf83"
+    },
+    "055.webp": {
+      "source": "masters/sheet-4.webp",
+      "crop": [
+        518,
+        394,
+        244,
+        364
+      ],
+      "sha256": "f7166764064ade6e27a7c1e024aaf6e4b16bf0ddaab76d30ad8b5e1da605cc58"
+    },
+    "056.webp": {
+      "source": "masters/sheet-4.webp",
+      "crop": [
+        774,
+        394,
+        244,
+        364
+      ],
+      "sha256": "5e02dfafbcb112d6a4a977b649bec05bc6600c0b3f2e78386141e2dd8c5834c9"
+    },
+    "057.webp": {
+      "source": "masters/sheet-4.webp",
+      "crop": [
+        6,
+        778,
+        244,
+        364
+      ],
+      "sha256": "c03f9efaea5211663767b5cbd0f2acd2d1abdd394ecf5cf541fd61b52d1292f4"
+    },
+    "058.webp": {
+      "source": "masters/sheet-4.webp",
+      "crop": [
+        262,
+        778,
+        244,
+        364
+      ],
+      "sha256": "d351f070e608018179ca7792f52ba469f0e1ebeeda5d8c72dccbb85b6aa4a755"
+    },
+    "059.webp": {
+      "source": "masters/sheet-4.webp",
+      "crop": [
+        518,
+        778,
+        244,
+        364
+      ],
+      "sha256": "18d28fa527cdeec27aa788e88885a9b8d3374e4f1c9ea6f1162ddc06858d61dd"
+    },
+    "060.webp": {
+      "source": "masters/sheet-4.webp",
+      "crop": [
+        774,
+        778,
+        244,
+        364
+      ],
+      "sha256": "6e0852c70f210143c5b977b8ad8f7330c3b01c205cc779c2fd14610f6d51bcc4"
+    },
+    "061.webp": {
+      "source": "masters/sheet-4.webp",
+      "crop": [
+        6,
+        1162,
+        244,
+        364
+      ],
+      "sha256": "177a378ec929d53d8f328fdb18fb953ea2fbd2b2d38ef325bab761ee1ad702c4"
+    },
+    "062.webp": {
+      "source": "masters/sheet-4.webp",
+      "crop": [
+        262,
+        1162,
+        244,
+        364
+      ],
+      "sha256": "7c762de22b2d863c723b49953b3649fb06546346ce8171c2fac753ce3099fc28"
+    },
+    "063.webp": {
+      "source": "masters/sheet-4.webp",
+      "crop": [
+        518,
+        1162,
+        244,
+        364
+      ],
+      "sha256": "99d6f2e095cc85ffbbd3df6d536986a636650f4bab1bbb8c665121222d4f4447"
+    },
+    "064.webp": {
+      "source": "masters/sheet-4.webp",
+      "crop": [
+        774,
+        1162,
+        244,
+        364
+      ],
+      "sha256": "891ee8dd71a66ffac9e31180d807766ef42be9a4eefcecd6cdb4171fd9d04a19"
+    },
+    "065.webp": {
+      "source": "masters/sheet-5.webp",
+      "crop": [
+        6,
+        10,
+        244,
+        364
+      ],
+      "sha256": "be8a9d682c6457f2dcab4dbd64b7b00e054e68e927f8cd35723856e5112ce751"
+    },
+    "066.webp": {
+      "source": "masters/sheet-5.webp",
+      "crop": [
+        262,
+        10,
+        244,
+        364
+      ],
+      "sha256": "25c23c180f8879fbc433529981df1c4483b44a9a480ac925081178f657006859"
+    },
+    "067.webp": {
+      "source": "masters/sheet-5.webp",
+      "crop": [
+        518,
+        10,
+        244,
+        364
+      ],
+      "sha256": "768093d487a8aad137f5408f07f394c2e57bbee3af88fb5f4739126a367e3b1e"
+    },
+    "068.webp": {
+      "source": "masters/sheet-5.webp",
+      "crop": [
+        774,
+        10,
+        244,
+        364
+      ],
+      "sha256": "d85fc1fcd0eeb3ddfbef4ab59fa67e2369ef8d91f1afc0b28c7f2b190621003e"
+    },
+    "069.webp": {
+      "source": "masters/sheet-5.webp",
+      "crop": [
+        6,
+        394,
+        244,
+        364
+      ],
+      "sha256": "5db01323cda239acfe543fcb6708239e3223d817ee3787e6185fdb519ea7915a"
+    },
+    "070.webp": {
+      "source": "masters/sheet-5.webp",
+      "crop": [
+        262,
+        394,
+        244,
+        364
+      ],
+      "sha256": "5670164927b9367ec7d1dd365ff72c5515101e544dedad57fcab38ecbb58553a"
+    },
+    "071.webp": {
+      "source": "masters/sheet-5.webp",
+      "crop": [
+        518,
+        394,
+        244,
+        364
+      ],
+      "sha256": "7473bcd55ccf913b6e7db0acb103a6ba56401463fc308d21d4d607d601a919fe"
+    },
+    "072.webp": {
+      "source": "masters/sheet-5.webp",
+      "crop": [
+        774,
+        394,
+        244,
+        364
+      ],
+      "sha256": "993e7402766c60ab2366532780e46b0e8f2f6217505e31e2254355ca70f5a361"
+    },
+    "073.webp": {
+      "source": "masters/sheet-5.webp",
+      "crop": [
+        6,
+        778,
+        244,
+        364
+      ],
+      "sha256": "034355ee2f4680b0edbae0262a74a96e2b4930c4823e81d031b93985f4ec19dc"
+    },
+    "074.webp": {
+      "source": "masters/sheet-5.webp",
+      "crop": [
+        262,
+        778,
+        244,
+        364
+      ],
+      "sha256": "ca7eec5a65e5f4a1fccdba18abe9eff3c18f51e01d48074d55dac4a09a16196b"
+    },
+    "075.webp": {
+      "source": "masters/sheet-5.webp",
+      "crop": [
+        518,
+        778,
+        244,
+        364
+      ],
+      "sha256": "7ac2cfd51d57d6f59f72c04095cd2bd31e897eb17fc468c782731c8dd1ca953f"
+    },
+    "076.webp": {
+      "source": "masters/sheet-5.webp",
+      "crop": [
+        774,
+        778,
+        244,
+        364
+      ],
+      "sha256": "d0d4dd230d4cdfb10a10d4b38c94dcf77da2bee18367bce2cb797122d57625ab"
+    },
+    "077.webp": {
+      "source": "masters/sheet-5.webp",
+      "crop": [
+        6,
+        1162,
+        244,
+        364
+      ],
+      "sha256": "06d6865d0c91f15a29389f0b6edc5567630c6ee26aeea1a49916456f44e1948f"
+    },
+    "078.webp": {
+      "source": "masters/sheet-5.webp",
+      "crop": [
+        262,
+        1162,
+        244,
+        364
+      ],
+      "sha256": "06233b8914014749f23bb3aa58d2448e85f56e6c5982a6aa28e46db1a352c432"
+    },
+    "079.webp": {
+      "source": "masters/sheet-5.webp",
+      "crop": [
+        518,
+        1162,
+        244,
+        364
+      ],
+      "sha256": "728698243b60ccc2596ed9a291b7b9c81500396a3455749fb16ae24feebc7617"
+    },
+    "080.webp": {
+      "source": "masters/sheet-5.webp",
+      "crop": [
+        774,
+        1162,
+        244,
+        364
+      ],
+      "sha256": "01fe05174db886b43b7b24be6a629ddb8dc316ac22d1dec12e344ac8656f59aa"
+    },
+    "081.webp": {
+      "source": "masters/sheet-6.webp",
+      "crop": [
+        6,
+        10,
+        244,
+        364
+      ],
+      "sha256": "de33c065482c381f509954a5bedfc60a49dd95d35ce7e392efb529439b28c984"
+    },
+    "082.webp": {
+      "source": "masters/sheet-6.webp",
+      "crop": [
+        262,
+        10,
+        244,
+        364
+      ],
+      "sha256": "78408092a593a6d3f6ca287c94f24f014be6cf2ecf7e2c23020d88028e51fd04"
+    },
+    "083.webp": {
+      "source": "masters/sheet-6.webp",
+      "crop": [
+        518,
+        10,
+        244,
+        364
+      ],
+      "sha256": "ac4cd67e2308ba9948c4e82f828c7f64f03295bac6bcad9bdf8298f65d887d21"
+    },
+    "084.webp": {
+      "source": "masters/sheet-6.webp",
+      "crop": [
+        774,
+        10,
+        244,
+        364
+      ],
+      "sha256": "a51d4a63afd2845204a3a2c42260ff35e12fbe8c823c4dd4f7988ab1ff07f6cc"
+    },
+    "085.webp": {
+      "source": "masters/sheet-6.webp",
+      "crop": [
+        6,
+        394,
+        244,
+        364
+      ],
+      "sha256": "fc04ab023221a347348215987124a092561d71eebc8c554a409151adf0491b87"
+    },
+    "086.webp": {
+      "source": "masters/sheet-6.webp",
+      "crop": [
+        262,
+        394,
+        244,
+        364
+      ],
+      "sha256": "e29502985a79b48b7cc3c7046df56acf59cc7d0ca66edb3f3ffa04792e7fbd28"
+    },
+    "087.webp": {
+      "source": "masters/sheet-6.webp",
+      "crop": [
+        518,
+        394,
+        244,
+        364
+      ],
+      "sha256": "4900b985bbdb45e552577f0a0d433d46a7f169e7daf36ddd5726f6023f81a6b4"
+    },
+    "088.webp": {
+      "source": "masters/sheet-6.webp",
+      "crop": [
+        774,
+        394,
+        244,
+        364
+      ],
+      "sha256": "d366f526b584e6ffc38d09a1d3d68f622e4f49ecd7f068e8b4cfb4afcd18bab9"
+    },
+    "089.webp": {
+      "source": "masters/sheet-6.webp",
+      "crop": [
+        6,
+        778,
+        244,
+        364
+      ],
+      "sha256": "6129c0b863f08a653e422065e24120b06768a790a3ce28dc79d117497f837c18"
+    },
+    "090.webp": {
+      "source": "masters/sheet-6.webp",
+      "crop": [
+        262,
+        778,
+        244,
+        364
+      ],
+      "sha256": "be718c23dc1457dd261dfa2311d3969c7fb4b0d19daf119f2a6f5dabb4504d6b"
+    },
+    "091.webp": {
+      "source": "masters/sheet-6.webp",
+      "crop": [
+        518,
+        778,
+        244,
+        364
+      ],
+      "sha256": "58c155591b722707c93815958bab4a03ecac9955bbfaeda02f928c0b0d781576"
+    },
+    "092.webp": {
+      "source": "masters/sheet-6.webp",
+      "crop": [
+        774,
+        778,
+        244,
+        364
+      ],
+      "sha256": "7af3ca9db4af83c0950cf5beb769a6a83274122dfad4bc7ff17a932c67567967"
+    },
+    "093.webp": {
+      "source": "masters/sheet-6.webp",
+      "crop": [
+        6,
+        1162,
+        244,
+        364
+      ],
+      "sha256": "b7c66c8be61f88a6d6215a52ddda83c84d56def90bc16f12e0b0ad7c8469aae8"
+    },
+    "094.webp": {
+      "source": "masters/sheet-6.webp",
+      "crop": [
+        262,
+        1162,
+        244,
+        364
+      ],
+      "sha256": "029cd57c15bacdef2e7bf0128146a042d8daf3bde24a97d20f846b4b4f05f478"
+    },
+    "095.webp": {
+      "source": "masters/sheet-6.webp",
+      "crop": [
+        518,
+        1162,
+        244,
+        364
+      ],
+      "sha256": "9a1958d381dcead204a1067d502c2c39cd3e397c8862866b92272e81b236bbb3"
+    },
+    "096.webp": {
+      "source": "masters/sheet-6.webp",
+      "crop": [
+        774,
+        1162,
+        244,
+        364
+      ],
+      "sha256": "37dc9645dc1370631cd6be86e72def1103c2c04179e8a04a17dfddc5806b95b9"
+    },
+    "097.webp": {
+      "source": "masters/sheet-7.webp",
+      "crop": [
+        6,
+        10,
+        244,
+        364
+      ],
+      "sha256": "36ccaa7d14f8d010a93a6a3469974435d3890ca3387c8367ec1bdd8faef392a4"
+    },
+    "098.webp": {
+      "source": "masters/sheet-7.webp",
+      "crop": [
+        262,
+        10,
+        244,
+        364
+      ],
+      "sha256": "7e7c4ce8f10f6e4e59b8eccdd3115124f8de8db4dff540faf3df8c0505ca16cd"
+    },
+    "099.webp": {
+      "source": "masters/sheet-7.webp",
+      "crop": [
+        518,
+        10,
+        244,
+        364
+      ],
+      "sha256": "0d02005c58d1139fffad0b6943963dc2b0c814fe1d12a091d062340217dd8a09"
+    },
+    "100.webp": {
+      "source": "masters/sheet-7.webp",
+      "crop": [
+        774,
+        10,
+        244,
+        364
+      ],
+      "sha256": "2b89d0e0dde5686614edd8f6bcd1c6ec22f9605c829a8486dfd5abfe03be6f2c"
+    },
+    "101.webp": {
+      "source": "masters/sheet-7.webp",
+      "crop": [
+        6,
+        394,
+        244,
+        364
+      ],
+      "sha256": "5500f32036ca746101774368162ac46c3223a359af31668808808547189e7284"
+    },
+    "102.webp": {
+      "source": "masters/sheet-7.webp",
+      "crop": [
+        262,
+        394,
+        244,
+        364
+      ],
+      "sha256": "e9ce35dd0b553936fbd6b8912d705e77d2d7c0352c22d735973583044d1b426a"
+    },
+    "103.webp": {
+      "source": "masters/sheet-7.webp",
+      "crop": [
+        518,
+        394,
+        244,
+        364
+      ],
+      "sha256": "a851f7d8c73f5630b892d96731e9b3e691eb8aef01c0ab069a00fbf18338457d"
+    },
+    "104.webp": {
+      "source": "masters/sheet-7.webp",
+      "crop": [
+        774,
+        394,
+        244,
+        364
+      ],
+      "sha256": "f04ee617524b2089053bad892d2e9413def192812a0fae5f4842bde4a7fea7cc"
+    },
+    "105.webp": {
+      "source": "masters/sheet-7.webp",
+      "crop": [
+        6,
+        778,
+        244,
+        364
+      ],
+      "sha256": "0b62bf7f457beba6c77349a05dcba529176568b7e000a31d34c23daff142a9fd"
+    },
+    "106.webp": {
+      "source": "masters/sheet-7.webp",
+      "crop": [
+        262,
+        778,
+        244,
+        364
+      ],
+      "sha256": "fc7ba0425ba0a25cc48bb797b66bae7b6bcc9f8a08b2a604db3f74ad9b457bed"
+    },
+    "107.webp": {
+      "source": "masters/sheet-7.webp",
+      "crop": [
+        518,
+        778,
+        244,
+        364
+      ],
+      "sha256": "0b65b4d6c86e247659faac93c6368f7c96bf993a52abfcb0cc00a052fe0ee372"
+    },
+    "108.webp": {
+      "source": "masters/sheet-7.webp",
+      "crop": [
+        774,
+        778,
+        244,
+        364
+      ],
+      "sha256": "989b39766d1caf7f4ac062724fef5faec5149f056110776bec034dab112fb388"
+    },
+    "109.webp": {
+      "source": "masters/sheet-7.webp",
+      "crop": [
+        6,
+        1162,
+        244,
+        364
+      ],
+      "sha256": "499c21d69fe8876cfcccedb66023aae396f75bd3529c6889498868322128c14c"
+    },
+    "110.webp": {
+      "source": "masters/sheet-7.webp",
+      "crop": [
+        262,
+        1162,
+        244,
+        364
+      ],
+      "sha256": "21c7aca0ded4a3614ef236aa03a9848aa1029a05f234073f006ef8574a2d36cc"
+    },
+    "111.webp": {
+      "source": "masters/sheet-7.webp",
+      "crop": [
+        518,
+        1162,
+        244,
+        364
+      ],
+      "sha256": "4d25f1b5500ff85d116bf300c346ff1f68b26b9060b1369621fdae0e34ab3229"
+    },
+    "112.webp": {
+      "source": "masters/sheet-7.webp",
+      "crop": [
+        774,
+        1162,
+        244,
+        364
+      ],
+      "sha256": "95c842ace09b0146db669a06f9be4b0656ea488c977fbf4d7e4aac917eb55719"
+    },
+    "113.webp": {
+      "source": "masters/sheet-8.webp",
+      "crop": [
+        12,
+        20,
+        488,
+        728
+      ],
+      "sha256": "920bdffb5f7dea371f927112e542f036be316f0e2704edfb704bac652ebe161b"
+    },
+    "114.webp": {
+      "source": "masters/sheet-8.webp",
+      "crop": [
+        524,
+        20,
+        488,
+        728
+      ],
+      "sha256": "07bbb8861bb7e96f9bee17fb320a09c3bf479bef1c33c26788e8016e7cf15893"
+    },
+    "115.webp": {
+      "source": "masters/sheet-8.webp",
+      "crop": [
+        12,
+        788,
+        488,
+        728
+      ],
+      "sha256": "09869aeb1440b43cb6a3f2efbfd7e8ae68332179311601d5fc6dbc5ed1a811fd"
+    },
+    "116.webp": {
+      "source": "masters/sheet-8.webp",
+      "crop": [
+        524,
+        788,
+        488,
+        728
+      ],
+      "sha256": "9284126b77ab0c6add5ea93123b34ca2cb30c898f20ba65fdb48b58779dca028"
+    }
+  }
+}

@@ -59,6 +59,17 @@ it('while the index is still building, a query shows "preparing" — never "no m
   const { tree } = await searchFor('hanuman');
   expect(tree.root.findAllByProps({ testID: 'search-preparing' }).length).toBeGreaterThan(0);
   expect(text(tree)).not.toContain('No matches found');
+  expect(tree.root.findAll(node => /^Open .*Hanum/i.test(node.props.accessibilityLabel ?? '')).length)
+    .toBeGreaterThan(0);
+  await act(async () => { tree.unmount(); });
+});
+
+it('partial results do not show an empty library for an unmatched query', async () => {
+  mockIndex = { ...EMPTY_SEARCH_INDEX, partial: true };
+  const { tree } = await searchFor('zzzqqq');
+  expect(tree.root.findAllByProps({ testID: 'search-preparing' }).length).toBeGreaterThan(0);
+  expect(text(tree)).not.toContain('No matches found');
+  await act(async () => { tree.unmount(); });
 });
 
 it('once the index is ready, a query with no hits says "no matches" as before', async () => {

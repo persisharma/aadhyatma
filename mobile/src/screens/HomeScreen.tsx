@@ -21,9 +21,11 @@ import FeatureIcon from '@/components/FeatureIcon';
 import FeatureCard, { type FeatureSpotlight } from '@/components/FeatureCard';
 import { shuffleBySeed } from '@/utils/shuffleBySeed';
 import HomeWordmark from '@/components/HomeWordmark';
+import MoreIcon from '@/components/MoreIcon';
 import { homeLayout } from '@/utils/homeLayout';
 import { useGitaLanguage } from '@/data/gita/language';
 import { pick, contentByLang } from '@/utils/localize';
+import { savedVersesTitle } from '@/data/wishlistCopy';
 import { titleFontByLang } from '@/utils/langType';
 import RoutineBanner from '@/components/RoutineBanner';
 import TodayStrip from '@/components/TodayStrip';
@@ -38,11 +40,15 @@ import { useNewContent } from '@/contexts/NewContentContext';
 import { useTilePressController, TilePressProvider } from '@/contexts/TilePressContext';
 import { moreTabTarget, panchangTabTarget } from '@/navigation/entryRoutes';
 import { useTourTarget, scrollNodeIntoView } from '@/components/tour/tourTargets';
+import { createHomeSocialTracker } from '@/social/homeSocialTracker';
 import { emitEvent } from '@/analytics/eventBus';
 
 // The illustrated card sits below the category grid. Load its art and copy in
 // a separate chunk so the Home launch graph stays within its byte budget.
 const HomeSetupNudge = React.lazy(() => import('@/components/DailyBhaktiNudge'));
+const HomeInstagramUpdate = React.lazy(() => import('@/components/home/HomeInstagramUpdate'));
+const hasInstagramFeed = !!process.env.EXPO_PUBLIC_INSTAGRAM_FEED_URL ||
+  (__DEV__ && process.env.EXPO_PUBLIC_E2E_INSTAGRAM_FEED === '1');
 const SanatanHomeCard = React.lazy(() => import('@/components/SanatanHomeCard'));
 const KidsStoriesHomeCard = React.lazy(() => import('@/components/KidsStoriesHomeCard'));
 
@@ -86,6 +92,7 @@ export default function HomeScreen({ navigation }: Props) {
   const tilePress = useTilePressController();
   const { beginTilePress, markTileDrag, finishTilePress, activateTile } = tilePress;
   const openSearch = React.useCallback(() => navigation.navigate('Search'), [navigation]);
+  const openWishlist = React.useCallback(() => navigation.navigate('Wishlist'), [navigation]);
   // Open on the Home stack so Back retraces the entry and the Panchang tab
   // keeps its own history.
   const openRashifal = React.useCallback(() => navigation.navigate('Rashifal'), [navigation]);
@@ -95,6 +102,12 @@ export default function HomeScreen({ navigation }: Props) {
   );
 
   const todayKey = useTodayKey();
+  const socialTracker = React.useMemo(() => {
+    if (!hasInstagramFeed || (__DEV__ && process.env.EXPO_PUBLIC_E2E_INSTAGRAM_FEED === '1')) return;
+    return createHomeSocialTracker(action => {
+      void emitEvent('home_social', { screen: 'Home', tab: 'home', params: { action } });
+    });
+  }, []);
   const today = React.useMemo(() => new Date(todayKey), [todayKey]);
   // A catalog festival day hangs the toran under the wordmark (design.md §55).
   const [calendar] = usePanchangCalendarSystem();
@@ -322,12 +335,31 @@ export default function HomeScreen({ navigation }: Props) {
   const shuffleSeed = React.useMemo(() => Date.now(), []);
   const orderedSpotlights = shuffleBySeed(spotlights, shuffleSeed);
 
-  const heading = (title: string, all = false) => <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',marginTop:14,marginBottom:6}}>
-    <Text accessibilityRole="header" style={{fontFamily:titleFontByLang(lang),fontSize:15,color:colors.inkSoft}}>{title}</Text>
-    {all && <Pressable testID="home-all-features" accessibilityRole="button" style={{minHeight:44,justifyContent:'center'}} onPress={()=>navigation.navigate('ReadingLibrary',{features:true})}>
-      <Text style={{fontFamily:titleFontByLang(lang),color:colors.saffronDeep}}>{pick(lang,{hi:'सभी देखें',en:'View all',gu:'બધું જુઓ',kn:'ಎಲ್ಲವನ್ನೂ ನೋಡಿ', mr: 'सर्व पाहा', te: 'అన్నీ చూడండి'})} ›</Text>
-    </Pressable>}
-  </View>;
+  const heading = (title: string, categoryActions = false) => (
+    <View style={styles.sectionHeader}>
+      <Text accessibilityRole="header" style={{ fontFamily: titleFontByLang(lang), fontSize: 15, color: colors.inkSoft }}>{title}</Text>
+      {categoryActions && (
+        <View style={styles.sectionActions}>
+          <Pressable
+            testID="home-wishlist"
+            accessibilityRole="button"
+            onPress={() => activateTile(openWishlist)}
+            onPressIn={() => beginTilePress(openWishlist)}
+            onPressOut={finishTilePress}
+            style={({ pressed }) => [styles.wishlistShortcut, pressed && { opacity: 0.7 }]}
+          >
+            <MoreIcon name="saved" />
+            <Text style={{ flexShrink: 1, fontFamily: titleFontByLang(lang), color: colors.saffronDeep }}>{pick(lang, savedVersesTitle)}</Text>
+          </Pressable>
+          <Pressable testID="home-all-features" accessibilityRole="button" style={styles.sectionLink} onPress={() => navigation.navigate('ReadingLibrary', { features: true })}>
+            <Text style={{ fontFamily: titleFontByLang(lang), color: colors.saffronDeep }}>
+              {pick(lang, { hi: 'सभी देखें', en: 'View all', gu: 'બધું જુઓ', kn: 'ಎಲ್ಲವನ್ನೂ ನೋಡಿ', mr: 'सर्व पाहा', te: 'అన్నీ చూడండి' })} ›
+            </Text>
+          </Pressable>
+        </View>
+      )}
+    </View>
+  );
 
   return (
     <View style={styles.root}>
@@ -339,6 +371,9 @@ export default function HomeScreen({ navigation }: Props) {
         <TilePressProvider value={tilePress}>
         <ScrollView
           ref={homeScrollRef}
+          onLayout={socialTracker?.onViewport}
+          onScroll={socialTracker?.onScroll}
+          scrollEventThrottle={socialTracker ? 100 : undefined}
           contentContainerStyle={[
             styles.scroll,
             {
@@ -437,6 +472,7 @@ export default function HomeScreen({ navigation }: Props) {
 
           <TodayStrip />
           <React.Suspense fallback={null}><HomeSetupNudge home previewLines={[]} /></React.Suspense>
+          {hasInstagramFeed && <React.Suspense fallback={null}><HomeInstagramUpdate tracker={socialTracker} day={todayKey} /></React.Suspense>}
           <React.Suspense fallback={null}><DeityDayLinks /></React.Suspense>
           <React.Suspense fallback={null}><TodayRecommendationsRow horizontalGutter={gridPadding} /></React.Suspense>
           <React.Suspense fallback={<View style={{minHeight:198}} />}><FeaturedReadings navigation={navigation} width={gridWidth} largeText={largeText} launcherHeight={launcherHeight}/></React.Suspense>
@@ -614,6 +650,10 @@ const styles = StyleSheet.create({
   routineInline: {
     marginTop: 16,
   },
+  sectionHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', marginTop: 14, marginBottom: 6 },
+  sectionActions: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 12 },
+  sectionLink: { minHeight: 44, justifyContent: 'center' },
+  wishlistShortcut: { minHeight: 44, minWidth: 44, flexDirection: 'row', alignItems: 'center', flexShrink: 1, gap: 4 },
   grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',

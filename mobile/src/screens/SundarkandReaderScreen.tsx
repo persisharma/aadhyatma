@@ -313,6 +313,7 @@ export default function SundarkandReaderScreen({ navigation, route }: Props) {
                           share(
                             {
                               sourceId: 'sundarkand',
+                              chapter: chapter.chapter,
                               verseIndex: verseIdx,
                               stanza: item.stanza,
                               sectionNameHi: chapter.titleHi,

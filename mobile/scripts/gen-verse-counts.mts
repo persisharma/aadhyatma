@@ -23,7 +23,7 @@ import gopalaStotram from '../src/data/stuti/gopala-stotram.json';
 import lalitaSahasranama from '../src/data/stuti/lalita-sahasranama.json';
 import { kathaCount } from '../src/data/katha-vachan';
 import { garudPuranTotal, garudPuranReadingCount } from '../src/data/garud-puran';
-import { bhagavatamVerseCount, bhagavatamReadingCount } from '../src/data/bhagavatam';
+import { bhagavatamVerseCount, bhagavatamReadingCount, bhagavatamSkandhaCount } from '../src/data/bhagavatam';
 import kabirDohe from '../src/data/doha/kabir-bhakti-dohe.json';
 import rahimDohe from '../src/data/doha/rahim-bhakti-dohe.json';
 import { aartiIdByIndex, getAarti } from '../src/data/aarti';
@@ -120,6 +120,7 @@ const VALUES: readonly (readonly [string, number | Record<string, number>])[] = 
   ['garudPuranReadingCount', garudPuranReadingCount],
   ['bhagavatamVerseCount', bhagavatamVerseCount],
   ['bhagavatamReadingCount', bhagavatamReadingCount],
+  ['bhagavatamSkandhaCount', bhagavatamSkandhaCount],
   ['gayatriChalisaCounts', gayatriChalisaCounts],
   ['hanumanAshtakTotal', hanumanAshtakTotal],
   ['hanumanChalisaTotal', hanumanChalisaTotal],

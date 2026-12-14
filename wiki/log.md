@@ -1743,5 +1743,20 @@ Updated [[subsystems/panchang]] and design §12/§51/§52a/§58/§61/§63/§70. 
 
 Updated [[subsystems/routine]] and design §45/§46. Routine delete, item remove and sankalp set-aside ask first through `ConfirmDialog`; a set-aside sankalp resumes at its next day (`SadhanaContext.resume`, stored shape unchanged); the sankalp reminder shows its real time and reads ON only with permission. Native permission-state checks pending.
 
+## [2026-12-11] ingest | Saved Verses access from Home and readers
+
+Home’s Categories shortcut and the reader’s post-save action use the existing bookmark collection. A successful empty read offers Browse library. A failed read keeps Retry and never renders the empty state.
+
+## [2026-12-14] ingest | Home Instagram feed moved to Cloudflare
+
+The Home Instagram feed is served by a Cloudflare Worker (`scripts/instagram/feed-worker.mjs`, route `vedansh.app/mobile/social/instagram-latest.json`) reading the KV namespace `vedansh-instagram-feed`. The project has no AWS account; the website, CDN and this feed all sit in one Cloudflare account. The GitHub publisher writes KV through the Cloudflare REST API. Switch, snapshot, calendar and cooldown key names are unchanged. See [the rollout contract](../docs/proposals/home-instagram-card.md).
+
+## [2026-12-14] ingest | Instagram feed token renews itself
+
+The feed publisher renews the 60-day Instagram token weekly and keeps the newest one AES-256-GCM encrypted in the feed KV namespace (`instagram-token-v1`, key from the `INSTAGRAM_TOKEN_KEY` environment secret). The GitHub secret `INSTAGRAM_ACCESS_TOKEN` only seeds the first run. See [Token renewal](../docs/proposals/home-instagram-card.md#token-renewal).
+
 ## [2026-12-10] ingest | Customs brought onto six-language main
 Merged main (Marathi + Telugu) into the customs branch: share-sheet title carries `mr`/`te`, `matchesPratha` also matches Telugu script, flows tap Back by all six labels, and the customs language × size test runs for six languages. The Sanatan native matrix and its collector still cover four languages, as on main.
+
+## [2026-12-14] ingest | Customs and the hub's search aids share one result list
+Merged main's Sanatan reading-continuity work into the customs branch. Updated [[subsystems/sanatan-parichay]], design §87 (Customs & traditions) and RULEBOOK §32: the hub counts matching customs with lessons, shows the reset and empty message only when neither matches, and takes a lesson's onward links from `lessonRelatedLinks` so a closed or already-listed custom is not offered.

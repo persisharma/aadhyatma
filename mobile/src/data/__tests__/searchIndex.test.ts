@@ -4,7 +4,9 @@ import assert from 'node:assert/strict';
 
 import { deities } from '../deities';
 import { library } from '../texts';
-import { BHAGAVATAM_ID, bhagavatamChaptersManifest, getBhagavatamChapter } from '../bhagavatam';
+import { BHAGAVATAM_ID, bhagavatamSelections, bhagavatamVerseCount, getBhagavatamChapter, getBhagavatamVerseReference } from '../bhagavatam';
+import { getRamcharitmanasChapter, ramcharitmanasChaptersManifest } from '../ramcharitmanas';
+import { verseLinesByLang } from '../../utils/localize';
 import { findVerse } from '../versePool';
 import { buildEntryStartTarget, buildProgressTarget } from '../../navigation/entryRoutes';
 import { readingLinks } from '../readingLinks';
@@ -21,13 +23,13 @@ const index = getSearchIndex();
 
 {
   const entry = library.find(row => row.id === BHAGAVATAM_ID)!;
-  assert.equal(entry.verseCount, 18);
-  assert.equal(bhagavatamChaptersManifest.length, 6);
+  assert.equal(entry.verseCount, bhagavatamVerseCount);
+  assert.equal(bhagavatamSelections.length, 6);
   const rows = index.verses.filter(row => row.sourceId === BHAGAVATAM_ID);
   assert.equal(rows.length, 18);
   assert.equal(new Set(rows.map(row => row.labelEn)).size, 18);
   assert.deepEqual(buildEntryStartTarget(entry), { screen: 'BhagavatamChapters', params: {} });
-  for (const reading of bhagavatamChaptersManifest) {
+  for (const reading of bhagavatamSelections) {
     getBhagavatamChapter(reading.chapter).verses.forEach((verse, verseIndex) => {
       assert.equal(findVerse(BHAGAVATAM_ID, verseIndex, reading.chapter)?.labelEn, `Shloka ${verse.scriptureRef}`);
       assert.equal(verse.sanskrit.length, verse.transliteration.length);
@@ -41,6 +43,11 @@ const index = getSearchIndex();
   assert.ok(sudama);
   assert.deepEqual(buildProgressTarget(sudama), { screen: 'BhagavatamReader', params: { chapter: 3, initialIndex: 1 } });
   assert.equal(getBhagavatamChapter(3).verses[sudama.verseIndex].scriptureRef, '10.81.5');
+  const lastCanto = runSearch('१२.१३.२३', index).verses.find(hit => hit.entry.sourceId === BHAGAVATAM_ID)?.entry;
+  assert.ok(lastCanto);
+  assert.equal(getBhagavatamVerseReference(lastCanto.chapter, lastCanto.verseIndex), '12.13.23');
+  assert.equal(findVerse(BHAGAVATAM_ID, lastCanto.verseIndex, lastCanto.chapter)?.labelEn, 'Shloka 12.13.23');
+
 }
 
 // Poet titles and exact doha wording remain discoverable with the correct page.
@@ -300,6 +307,49 @@ for (const [query, sourceId] of [['Kabir', 'kabir-bhakti-dohe'], ['Rahim', 'rahi
   assert.ok(chalisaVerses.length > 0);
   // Chalisas have no chapter — should be undefined, not 0.
   assert.equal(chalisaVerses[0]!.chapter, undefined);
+}
+
+// Manas uses part numbers as reader chapters. The same stanza numbers recur
+// across Kands and Sundarkand has its own, independent reader.
+{
+  const sourceId = 'ramcharitmanas';
+  const hits = index.verses.filter(v => v.sourceId === sourceId);
+  assert.equal(hits.length, 6161);
+  let cursor = 0;
+  for (const part of ramcharitmanasChaptersManifest) {
+    const { chapter } = part;
+    getRamcharitmanasChapter(chapter).verses.forEach((verse, initialIndex) => {
+      const hit = hits[cursor++];
+      assert.equal(hit.firstLineHi, verse.lines[0]);
+      assert.equal(hit.labelEn, `${part.titleEn.split(' · ')[0]} · ${verse.labelEn}`);
+      assert.deepEqual(buildProgressTarget(hit), {
+        screen: 'RamcharitmanasReader', params: { chapter, initialIndex },
+      });
+    });
+  }
+  assert.equal(cursor, hits.length);
+  for (const [chapter, initialIndex, query] of [
+    [22, 55, 'गौतम नारि श्राप बस'],
+    [53, 50, 'भरतहि बिसरेउ पितु मरन'],
+    [74, 63, 'फल भारन नमि बिटप'],
+    [78, 63, 'नीलोत्पल तन स्याम'],
+    [81, 53, 'नाम पाहरू दिवस निसि'],
+    [93, 64, 'मोहि सिखावत ग्यान'],
+    [109, 83, 'पुण्यं पापहरं सदा'],
+    [109, 83, 'punyam papaharam'],
+    [109, 83, 'परम निर्मल प्रेम रूपी जल'],
+  ] as const) {
+    const v = getRamcharitmanasChapter(chapter).verses[initialIndex];
+    const aliases = (['en', 'gu', 'kn', 'te'] as const).map(lang =>
+      verseLinesByLang(lang, v.lines, v.linesEn, v.labelHi)[0]);
+    for (const text of [query, ...aliases]) {
+      const hit = runSearch(text, index).verses.find(h => h.entry.sourceId === sourceId)?.entry;
+      assert.ok(hit, text);
+      assert.deepEqual(buildProgressTarget(hit), {
+        screen: 'RamcharitmanasReader', params: { chapter, initialIndex },
+      }, text);
+    }
+  }
 }
 
 // Vālmīki Rāmāyaṇa verses are searchable in Devanagari and in IAST, and every

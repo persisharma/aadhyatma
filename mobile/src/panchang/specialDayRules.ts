@@ -17,6 +17,7 @@ import {
   dayFractionSpan,
   elongationAt,
   hinduMidnight,
+  moonLongitudeAt,
   nakshatraSpan,
   overlapMs,
   tithiSpan,
@@ -45,6 +46,89 @@ export function followsAdhikJyeshtha(dashamiDay: Date, options: PanchangComputat
   if (!previous) throw new Error('Missing preceding Jyeshtha conjunction');
   const sign = (instant: Date) => Math.floor(getSiderealSunLng(instant, civilFieldsOf(instant).year) / 30);
   return sign(previous) === sign(current);
+}
+
+// The sunrise matcher already resolved the named month and skipped/repeated
+// tithis. Compare actual intervals on neighbouring days, never device midnight.
+export function bolChothDay(anchor: Date, options: PanchangComputationOptions): Date {
+  const fourth = tithiSpan(18, sunriseForDate(addDays(anchor, -1), options));
+  if (!fourth) return anchor;
+  const coverage = (d: Date) => overlapMs(fourth, dayFractionSpan(d, .8, 1, options));
+  // The cow-and-calf rite uses the final three daylight muhurtas. Retain
+  // the sunrise anchor on a tie or if neither evening is covered.
+  let best = anchor;
+  let longest = coverage(anchor);
+  for (const other of [addDays(anchor, -1), addDays(anchor, 1)]) {
+    const ms = coverage(other);
+    if (ms > longest) {
+      best = other;
+      longest = ms;
+    }
+  }
+  return best;
+}
+
+export function durvaAshtamiDay(anchor: Date, options: PanchangComputationOptions): Date {
+  const eighth = tithiSpan(7, sunriseForDate(addDays(anchor, -1), options));
+  if (!eighth) return anchor;
+  // Nirnaya Sindhu, Bhadrapada. Prefer the Saptami-joined day when
+  // Ashtami reaches Rauhina (9th daylight muhurta). If Jyeshtha/Mula
+  // obstruct it, prefer a clear interval. Keep the vrata if both are
+  // obstructed (ekabhakta exception). An overnight onset alone is insufficient.
+  const days = [addDays(anchor, -1), anchor, addDays(anchor, 1)];
+  let first: Date | undefined;
+  for (const day of days) {
+    const period = dayFractionSpan(day, 8 / 15, 9 / 15, options);
+    if (!overlapMs(eighth, period)) continue;
+    first ??= day;
+    const start = Math.max(+period.start, +eighth.start);
+    const end = Math.min(+period.end, +eighth.end);
+    const clear = (ms: number) => {
+      const star = Math.floor(moonLongitudeAt(new Date(ms)) * 27 / 360);
+      return star !== 17 && star !== 18;
+    };
+    if (clear(start) || clear(end - 1)) return day;
+  }
+  return first ?? anchor;
+}
+
+// Thai is the Tamil solar month of Makara. An ingress after sunset
+// starts the next civil day. A second Poosam in Thai takes precedence.
+function inThai(day: Date, options: PanchangComputationOptions): boolean {
+  const sunset = sunsetForDate(day, options);
+  return Math.floor(getSiderealSunLng(sunset, civilFieldsOf(sunset).year) / 30) === 9;
+}
+
+export function thaiPusamDay(pushya: Span, options: PanchangComputationOptions): Date | null {
+  const start = civilDateOf(pushya.start);
+  const candidates = [start, addDays(start, 1), addDays(start, 2)].filter(d =>
+    inThai(d, options) && overlapMs(pushya, dayFractionSpan(d, 0, 1, options)) > 0);
+  if (!candidates.length) return null;
+  const nextSearch = addDays(start, 26);
+  if (inThai(nextSearch, options)) {
+    const next = nakshatraSpan(7, sunriseForDate(nextSearch, options));
+    if (next && [nextSearch, addDays(start, 27), addDays(start, 28), addDays(start, 29)].some(d =>
+      inThai(d, options) && overlapMs(next, dayFractionSpan(d, 0, 1, options)) > 0)) return null;
+  }
+  const full = tithiSpan(SHUKLA_PURNIMA, pushya.start);
+  if (full && candidates.length > 1) {
+    const conjunction = { start: new Date(Math.max(+pushya.start, +full.start)),
+      end: new Date(Math.min(+pushya.end, +full.end)) };
+    const hits = candidates.filter(d => overlapMs(conjunction, dayFractionSpan(d, 0, 1, options)) > 0);
+    if (hits.length === 1) return hits[0];
+  }
+  return candidates.find(d => contains(pushya, sunriseForDate(d, options))) ?? candidates[0];
+}
+
+export function matchesThaiPusam(date: Date, options: PanchangComputationOptions): boolean {
+  if (!inThai(date, options)) return false;
+  const sunrise = sunriseForDate(date, options);
+  const star = Math.floor(moonLongitudeAt(sunrise) * 27 / 360);
+  if (star !== 6 && star !== 7) return false;
+  const pushya = nakshatraSpan(7, sunrise);
+  if (!pushya || !overlapMs(pushya, dayFractionSpan(date, 0, 1, options))) return false;
+  const selected = thaiPusamDay(pushya, options);
+  return !!selected && +startOfDay(selected) === +startOfDay(date);
 }
 
 /** Madhyahna-vyapini Panchami; both/neither midday covered → earlier day. */

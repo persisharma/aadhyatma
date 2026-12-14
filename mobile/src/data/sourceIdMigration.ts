@@ -36,3 +36,12 @@ export function canonicalBookmarkId(rawId: string, canonicalSource: string): str
   }
   return rawId;
 }
+
+// The old excerpt jumped from Guru Vandana to “सिय राममय सब जग जानी”.
+// Its first 18 pages keep their positions. Page 19 is now in canonical order
+// in the next part. The old address is out of range, so this is idempotent.
+export const manasLegacyLastPage = { chapter: 2, verseIndex: 44 } as const;
+export function migrateManasPosition<T extends { sourceId: string; chapter?: number; verseIndex: number }>(item: T): T {
+  return item.sourceId === 'ramcharitmanas' && (item.chapter ?? 1) === 1 && item.verseIndex === 18
+    ? { ...item, ...manasLegacyLastPage } : item;
+}

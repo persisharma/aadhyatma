@@ -1,17 +1,21 @@
 import React, { useState } from 'react';
-import { Alert, ScrollView, View } from 'react-native';
+import { Alert, Keyboard, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { HomeStackParamList } from '@/navigation/types';
+import { useGitaLanguage } from '@/data/gita/language';
+import { titleFontByLang } from '@/utils/langType';
 import { useTheme } from '@/theme/ThemeContext';
-import { getSanatanTopic, getSanatanTopics, searchSanatanMatches, type SanatanTopic } from '@/data/sanatan-parichay';
+import { getSanatanTopic, getSanatanTopics, readingMinutes, searchSanatanMatches, type SanatanTopic } from '@/data/sanatan-parichay';
 import { sanatanArtwork, sanatanThumbFocus } from '@/data/sanatan-parichay/artwork';
 import { useSanatanLearning } from '@/data/sanatan-parichay/store';
+import { openSanatanRelated } from '@/navigation/sanatanRelated';
 import ReaderHeader from '@/components/ReaderHeader';
 import LanguageToggle from '@/components/LanguageToggle';
 import BookmarkButton from '@/components/BookmarkButton';
 import ListingCard, { ListingScope, ListingSectionHeader, ListingThumbImage } from '@/components/ListingCard';
 import { Action, Copy, FilterChip, LinkRow, ListingSearchField, useSanatanText } from '@/components/sanatan/Primitives';
+import { lessonRelatedLinks } from '@/components/sanatan/LessonPanels';
 import { getAllPratha, hasPratha } from '@/data/pratha';
 import { matchesPratha } from '@/data/pratha/presentation';
 
@@ -30,7 +34,8 @@ type Props = NativeStackScreenProps<HomeStackParamList, 'SanatanParichay'>;
 /** The Sanatan Parichay hub: the shared listing frame (design.md §82) over thirteen lessons. */
 export default function SanatanParichayScreen({ navigation }: Props) {
   const t = useSanatanText();
-  const { colors, spacing } = useTheme();
+  const { lang } = useGitaLanguage();
+  const { colors, radii, spacing, typography } = useTheme();
   const learning = useSanatanLearning();
   const [query, setQuery] = useState('');
   const [savedOnly, setSavedOnly] = useState(false);
@@ -46,17 +51,36 @@ export default function SanatanParichayScreen({ navigation }: Props) {
   // search also returns the verified questions it matches. Saved-only never implies them.
   const showCustoms = !savedOnly && (!group || group === 'Symbols & worship') && hasPratha();
   const customs = showCustoms && search ? getAllPratha().filter(entry => matchesPratha(entry, query)) : [];
+  // One matching lesson also offers its onward links, minus a custom already listed as a result.
+  const related = search && topics.length === 1 && !savedOnly ? lessonRelatedLinks(topics[0].id)
+    .filter(({ target }) => target.kind !== 'pratha' || !customs.some(entry => entry.id === target.id)) : [];
+  const found = topics.length + customs.length;
   const resume = learning.resume && getSanatanTopic(learning.resume.id);
   const thumb = (id: string) => <ListingThumbImage source={sanatanArtwork[id]} focusX={sanatanThumbFocus[id]} />;
   const pages = (count: number) => `${count} ${t(['पृष्ठ', count === 1 ? 'page' : 'pages'])}`;
   // The shared card contract (RULEBOOK §3): eyebrow = the sequence, one-line description
   // (the collection, ≤32 characters), meta = the unit count, progress as a bar.
   const card = (topic: SanatanTopic, resumeAt?: number) => {
-    const done = resumeAt === undefined ? learning.read[topic.id]?.length ?? 0 : resumeAt + 1;
+    const done = learning.read[topic.id]?.length ?? 0;
+    const saved = learning.saved.includes(topic.id);
+    const minutes = readingMinutes(topic, lang === 'en', resumeAt);
+    const status = [
+      saved && t(['सहेजा हुआ', 'Saved']),
+      done === topic.pages.length && t(['पढ़ लिया', 'Completed']),
+      resumeAt === undefined ? t([`लगभग ${minutes} मिनट`, `~${minutes} min`])
+        : t([`लगभग ${minutes} मिनट शेष`, `~${minutes} min left`]),
+    ].filter(Boolean).join(' · ');
     const page = resumeAt ?? matches.find(match => match.topic === topic)?.page ?? 0;
     return <ListingCard key={topic.id} testID={resumeAt === undefined ? `sanatan-collection-${topic.id}` : 'sanatan-resume'}
       eyebrow={`${t(['परिचय', 'Introduction'])} ${getSanatanTopics().indexOf(topic) + 1}`}
-      title={t(topic.title)} description={t(topic.name)} meta={pages(topic.pages.length)}
+      wrapTitle title={t(topic.title)} description={resumeAt === undefined ? t(topic.name) : undefined}
+      meta={resumeAt === undefined ? pages(topic.pages.length) : t([`पृष्ठ ${page + 1} / ${topic.pages.length}`, `Page ${page + 1} of ${topic.pages.length}`])}
+      footer={<View style={{ gap: 6 }}>
+        <Text style={{ ...typography.listingBody, fontFamily: titleFontByLang(lang), color: colors.saffronDeep }}>{status}</Text>
+        {resumeAt !== undefined && <Text style={{ ...typography.listingBody, backgroundColor: colors.saffronDeep, color: colors.brandIvory,
+          textAlign: 'center', padding: 8, borderRadius: radii.sm, overflow: 'hidden', fontFamily: titleFontByLang(lang) }}>{t(['आगे पढ़ें', 'Continue'])}</Text>}
+      </View>}
+      accessibilityValue={{ text: [status, done > 0 && `${done}/${topic.pages.length}`].filter(Boolean).join('. ') }}
       progress={done ? done / topic.pages.length : undefined}
       accessibilityLabel={resumeAt === undefined ? undefined : `${t(['जहाँ छोड़ा था','Continue reading'])}. ${t(topic.title)}. ${resumeAt + 1}/${topic.pages.length}`}
       thumbnail={thumb(topic.id)} onPress={() => read(topic.id, page)} />;
@@ -81,7 +105,7 @@ export default function SanatanParichayScreen({ navigation }: Props) {
         {FILTERS.map(([hi, en, value, a11y]) => <FilterChip key={value} testID={`sanatan-filter-${value ? value.split(' ')[0].toLowerCase() : 'all'}`}
           label={t([hi, en])} accessibilityLabel={a11y} selected={group === value} onPress={() => setGroup(value)} />)}
       </ScrollView>
-      {resume && learning.resume && <View style={{ gap: spacing.md }}>
+      {!search && !group && !savedOnly && resume && learning.resume && <View style={{ gap: spacing.md }}>
         <ListingSectionHeader>{t(['जहाँ छोड़ा था','Continue reading'])}</ListingSectionHeader>
         {card(resume, learning.resume.page)}
       </View>}
@@ -91,6 +115,16 @@ export default function SanatanParichayScreen({ navigation }: Props) {
           description={t(['दीपदान, तुलसी विवाह, अन्नकूट… परम्पराओं के पीछे की कथा और भाव', 'Deepdaan, Tulasi Vivaha, Annakoot… the stories and meanings behind customs'])}
           onPress={() => navigation.navigate('Pratha')} />
       </View>}
+      {/* The saved toggle stays next to the lessons it filters, below the customs door. */}
+      {!!learning.saved.length && !search && <Pressable accessibilityRole="button" accessibilityState={{ selected: savedOnly }}
+        testID="sanatan-saved-count" style={{ alignSelf: 'flex-end', minHeight: 44, justifyContent: 'center' }} onPress={() => setSavedOnly(x => !x)}>
+        <Text style={{ ...typography.listingScope, color: colors.saffronDeep, fontFamily: titleFontByLang(lang) }}>
+          {savedOnly ? t(['सभी परिचय','All introductions']) : t(['सहेजे हुए','Saved']) + ' (' + learning.saved.length + ')'}
+        </Text>
+      </Pressable>}
+      {/* The count covers everything listed: lessons and the customs that matched. */}
+      {!!search && topics.length > 0 && <Copy testID="sanatan-result-count">{t([`${found} परिणाम · ${t(topics[0].title)}`,
+        `${found} ${found === 1 ? 'result' : 'results'} · ${t(topics[0].title)}`])}</Copy>}
       {learning.error && <Action label={t(['सहेजी प्रगति फिर लोड करें','Retry loading progress'])} onPress={() => void learning.hydrate().catch(failed)} />}
       {[...new Set(topics.map(x => x.group[1]))].map(key => <View key={key} style={{ gap: spacing.md }}>
         <ListingSectionHeader>{t(topics.find(x => x.group[1] === key)!.group)}</ListingSectionHeader>
@@ -101,7 +135,13 @@ export default function SanatanParichayScreen({ navigation }: Props) {
         {customs.map(entry => <LinkRow key={entry.id} testID={`sanatan-pratha-${entry.id}`} label={t([entry.questionHi, entry.questionEn])}
           description={t([entry.practiceHi, entry.practiceEn])} onPress={() => navigation.navigate('PrathaReader', { prathaId: entry.id })} />)}
       </View>}
-      {!topics.length && !customs.length && <Copy>{t(['कोई परिचय नहीं मिला। दूसरा शब्द आज़माएँ।','No introductions found. Try another word.'])}</Copy>}
+      {related.length > 0 && <View testID="sanatan-suggestions" style={{ gap: 8 }}>
+        <ListingSectionHeader>{t(['इससे जुड़े विषय','Related topics'])}</ListingSectionHeader>
+        {related.map(link => <LinkRow key={link.label[1]} label={t(link.label)} onPress={() => openSanatanRelated(navigation, link)} />)}
+      </View>}
+      {!found && <Action testID="sanatan-reset" label={t(['सभी परिचय दिखाएँ','Show all introductions'])}
+        onPress={() => { Keyboard.dismiss(); setSavedOnly(false); setGroup(''); setQuery(''); }} />}
+      {!found && <Copy>{t(['कोई परिचय नहीं मिला। दूसरा शब्द आज़माएँ।','No introductions found. Try another word.'])}</Copy>}
       {!savedOnly && (!search || SANSKAR_LABELS.some(label => label.toLowerCase().includes(search.toLowerCase()))) && <View style={{ gap: spacing.md }}>
         <ListingSectionHeader>{t(['यह भी देखें','See also'])}</ListingSectionHeader>
         <LinkRow testID="sanatan-sanskar" label={t(['संस्कार','Sanskar'])}

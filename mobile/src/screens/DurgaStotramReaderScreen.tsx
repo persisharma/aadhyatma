@@ -256,6 +256,7 @@ export default function DurgaStotramReaderScreen({ navigation, route }: Props) {
                           share(
                             {
                               sourceId: 'durga-stotram',
+                              chapter: chapter.chapter,
                               verseIndex: verseIdx,
                               sectionNameHi: chapter.titleHi,
                               sectionNameEn: chapter.titleEn,

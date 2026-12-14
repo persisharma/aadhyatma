@@ -169,6 +169,7 @@ export default function HanumanAshtakReaderScreen({ navigation, route }: Props) 
                         share(
                           {
                             sourceId: 'hanuman-ashtak',
+                            chapter: chapter.chapter,
                             verseIndex: index,
                             sectionNameHi: chapter.titleHi,
                             sectionNameEn: chapter.titleEn,

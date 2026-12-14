@@ -11,6 +11,18 @@ jest.mock('@react-native-async-storage/async-storage', () =>
   require('@react-native-async-storage/async-storage/jest/async-storage-mock')
 );
 
+// expo-secure-store / expo-application ship untranspiled ESM and register native
+// modules, so any suite that transitively imports the install-id resolver
+// (`installId.ts` -> `durableInstallId.ts`) would crash on import. These are the
+// durable reinstall-stable sources; stub them to inert no-ops globally. Suites
+// that exercise the durable paths inject a fake IO into getInstallId instead.
+jest.mock('expo-secure-store', () => ({
+  getItemAsync: jest.fn(async () => null),
+  setItemAsync: jest.fn(async () => undefined),
+  AFTER_FIRST_UNLOCK: 'afterFirstUnlock',
+}));
+jest.mock('expo-application', () => ({ getAndroidId: jest.fn(() => null) }));
+
 // The Valmiki corpus is read from bundled asset parts through expo-asset, which
 // has no native module here. `jest/textAssetTransformer.js` makes each part's
 // asset handle its own path, so this stand-in can read the real published file.

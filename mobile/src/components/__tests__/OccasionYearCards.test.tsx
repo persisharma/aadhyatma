@@ -12,11 +12,12 @@ import { occasionHeroSubject, occasionIdentityPaintings } from '@/panchang/occas
 import { observanceSubjects } from '@/panchang/observancePortraits';
 import reviewed from '@/panchang/__tests__/fixtures/occasionCards.json';
 import manifest from '@/data/festivalHeroManifest.json';
+import { subscribeBackgroundAsset } from '@/utils/backgroundAssetCache';
 import OccasionTimingsCard from '../OccasionTimingsCard';
 import OccasionShareCard from '../OccasionShareCard';
 const mockShare = jest.fn();
 jest.mock('@/utils/shareVerse', () => ({ useShare: () => ({ share: mockShare, busy: false }) }));
-jest.mock('@/utils/backgroundAssetCache', () => ({ subscribeBackgroundAsset: (_request: unknown, callback: (uri: string) => void) => { callback('file:///hero.webp'); return () => {}; }, evictBackgroundAsset: jest.fn() }));
+jest.mock('@/utils/backgroundAssetCache', () => ({ subscribeBackgroundAsset: jest.fn((_request: unknown, callback: (uri: string) => void) => { callback('file:///hero.webp'); return () => {}; }), evictBackgroundAsset: jest.fn() }));
 jest.mock('expo-linear-gradient', () => ({ LinearGradient: require('react-native').View }));
 jest.mock('react-native-svg', () => ({ __esModule: true, default: 'Svg', Circle: 'Circle', Path: 'Path', Ellipse: 'Ellipse', G: 'G', Defs: 'Defs', LinearGradient: 'Gradient', Stop: 'Stop' }));
 const date = new Date(2026, 10, 6);
@@ -102,4 +103,17 @@ test('a decoded hero that later fails cannot remain capture-ready', async () => 
   expect(onReady).toHaveBeenLastCalledWith(true);
   act(() => tree.root.findAllByType(Image).find(n => n.props.testID === 'occasion-hero-image')!.props.onError());
   expect(onReady).toHaveBeenLastCalledWith(false);
+});
+
+test('Diwali export requests a foreground iOS transfer and still waits for Lakshmi to decode', async () => {
+  jest.mocked(subscribeBackgroundAsset).mockClear();
+  const item = occasionGuidance(rules.find(r => r.id === 'diwali')!, date);
+  const onReady = jest.fn();
+  const tree = await mount(<OccasionShareCard items={[item]} date={date} placeHi="दिल्ली" placeEn="Delhi" lang="hi" onReady={onReady} />);
+  expect(subscribeBackgroundAsset).toHaveBeenCalledWith(expect.objectContaining({
+    remoteUrl: expect.stringContaining('/reader-illustrations/'),
+  }), expect.any(Function), { foregroundIOS: true });
+  expect(onReady).not.toHaveBeenCalledWith(true);
+  act(() => tree.root.findAllByType(Image).forEach(n => n.props.onLoad?.()));
+  expect(onReady).toHaveBeenLastCalledWith(true);
 });

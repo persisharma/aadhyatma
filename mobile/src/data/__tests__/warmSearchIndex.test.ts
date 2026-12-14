@@ -3,6 +3,8 @@ import { test } from 'node:test';
 import {
   getSearchIndex,
   peekSearchIndex,
+  searchProgress,
+  type SearchIndex,
   warmSearchIndex,
   runSearch,
   _resetSearchIndexForTest,
@@ -112,4 +114,104 @@ test('search works off a warmed index', async () => {
   const index = await warmSearchIndex();
   const res = runSearch('हनुमान', index);
   assert.ok(res.sections.length > 0, 'expected section hits from the warmed index');
+});
+
+test('release snapshot preserves all search fields, rankings, caps and progressive lookup', async () => {
+  const { compileSearch } = await import('../../../scripts/build-search');
+  const { mkdtempSync, writeFileSync, rmSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const folder = mkdtempSync(join(tmpdir(), 'vedansh-search-'));
+  try {
+    _resetSearchIndexForTest(null);
+    const original = getSearchIndex();
+    const built = compileSearch(original);
+    const path = join(folder, 'snapshot.cjs');
+    writeFileSync(path, built.source);
+    const data: import('../searchPostings').SearchSnapshot = require(path).snapshot;
+    const { gzipSync, deflateRawSync, inflateRawSync } = await import('node:zlib');
+    const { inflateSync } = await import('fflate');
+    // Exercise every bitmap with the app inflater, including rarely queried
+    // spellings. Compare against the previous fixed strategy on the same bytes.
+    let savings = 0;
+    for (const encoded of data.postings) {
+      const packed = Buffer.from(encoded, 'base64');
+      const raw = inflateRawSync(packed);
+      assert.equal(raw.length, Math.ceil(data.count / 32) * 4);
+      assert.deepEqual(Buffer.from(inflateSync(packed)), raw);
+      const previous = deflateRawSync(raw, { level: 9 });
+      assert.ok(packed.length <= previous.length);
+      savings += previous.length - packed.length;
+    }
+    assert.ok(savings > 0, 'expected smaller posting lists');
+    // Release modules are also checked in real Hermes exports. This cheap
+    // source budget detects accidental reintroduction of full reader copies.
+    assert.ok(gzipSync(built.source).length < 2_800_000, 'compressed search module exceeded 2.8 MB');
+    const { unpack, createFold } = await import('../searchPostings');
+    const chunks = data.chunks.flatMap(chunk => unpack<unknown[]>(chunk()));
+    assert.equal(chunks.length, original.verses.length);
+    assert.equal(chunks.filter(Array.isArray).length, original.verses.filter(row =>
+      ['sundarkand', 'ramcharitmanas', 'durga-saptashati-core'].includes(row.sourceId)).length);
+    assert.ok(chunks.some(row => (row as { reuseBody?: boolean }).reuseBody));
+    const fold = createFold(data.maps[0]);
+    assert.equal(fold('   ' + 'a'.repeat(4096) + '    b '), 'a'.repeat(4096) + ' b');
+    assert.equal(data.version, built.version);
+    _resetSearchIndexForTest(data);
+    const titles = searchProgress();
+    assert.equal(titles.verses.length, 0);
+    assert.deepEqual(titles.sections, JSON.parse(JSON.stringify(original.sections)));
+    assert.deepEqual(titles.deities, JSON.parse(JSON.stringify(original.deities)));
+    assert.ok(runSearch('hanuman chalisa', titles).sections.length);
+    assert.ok(runSearch('हनुमान', titles).deities.length);
+    let partial: SearchIndex | undefined;
+    const ready = await warmSearchIndex(async () => {}, 0, p => { partial ??= p; });
+    assert.ok(partial?.partial);
+    assert.equal(partial.verses.length, 1);
+    assert.ok(runSearch(original.verses[0].labelEn, partial).verses.length);
+    assert.equal(ready, peekSearchIndex());
+    assert.ok(ready.lookup);
+    assert.equal(ready.verses.length, original.verses.length);
+    original.verses.forEach((row, i) => {
+      const stored = ready.verses[i];
+      assert.equal(stored.id, row.id);
+      assert.equal(stored.norm, row.norm);
+      assert.deepEqual(stored.fieldsNorm, row.fieldsNorm);
+      assert.equal(stored.firstLineHi, row.firstLineHi);
+      assert.equal(stored.firstLineEn, row.firstLineEn);
+      assert.equal(stored.labelHi, row.labelHi);
+      assert.equal(stored.labelEn, row.labelEn);
+      assert.equal(stored.templeId, row.templeId);
+      assert.equal(stored.chapter, row.chapter);
+      assert.equal(stored.verseIndex, row.verseIndex);
+    });
+    const summary = (q: string, index: SearchIndex) => {
+      const { verses, versesCapped } = runSearch(q, index);
+      return { hits: verses.map(h => [h.entry.id, h.rank]), versesCapped };
+    };
+    const manas = original.verses.filter(v => v.sourceId === 'ramcharitmanas');
+    assert.ok(manas.length >= 6161);
+    for (const q of ['', 'r', 'ra', 'ram', 'राम', 'रामचरितमानस', 'हनुमान', 'કૃષ્ણ', 'ರಾಮ', 'రామ',
+      'Somnath', 'गौतम नारि श्राप बस', 'गणेश', 'कर्म', 'Kṛṣṇa', '4.8.55', '१०.८१.५', 'गाण्डीव हाथ से सरक रहा है', 'zzzqqq',
+      ...[31, 32, 63, 64, 1023, 1024].map(i => original.verses[i].firstLineHi),
+      ...manas[4000].fieldsNorm.filter(f => /[\u0a80-\u0cff]/.test(f)),
+      manas[0].firstLineHi, manas[3456].fieldsNorm[6], manas[manas.length - 1].firstLineEn]) {
+      assert.deepEqual(summary(q, ready), summary(q, original), q);
+    }
+    // An unreadable postings list falls back to the canonical scorer.
+    _resetSearchIndexForTest({ ...data, postings: [] });
+    assert.deepEqual(summary('राम', getSearchIndex()), summary('राम', original));
+    const modified = { ...original, verses: original.verses.map(v => v === manas[0]
+      ? { ...v, firstLineHi: v.firstLineHi + '!' } : v) };
+    assert.notEqual(compileSearch(modified).version, built.version);
+    _resetSearchIndexForTest({ ...data, schema: data.schema + 1 });
+    assert.equal(searchProgress().lookup, undefined);
+    _resetSearchIndexForTest({ ...data, chunks: [data.chunks[0], () => 'bad'] });
+    const recovered = getSearchIndex();
+    assert.equal(recovered.lookup, undefined);
+    assert.equal(recovered.verses.length, original.verses.length);
+    assert.deepEqual(summary('राम', recovered), summary('राम', original));
+  } finally {
+    _resetSearchIndexForTest();
+    rmSync(folder, { recursive: true, force: true });
+  }
 });

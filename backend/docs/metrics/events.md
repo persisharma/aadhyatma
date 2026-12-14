@@ -76,6 +76,7 @@ stay aggregate.
 |---|---|---|
 | Nav / retention | `app_open`, `app_start`, `app_foreground`, `screen_view`, `screen_dwell`, `tab_switch` | `type`, `ms_bucket`, `from`, `to` |
 | Key taps | `content_open`, `play_audio`, `share_tap`, `search_run`, `cta_tap` | `section`, `item_type`, `surface`, `id` |
+| Home social banner | `home_social` | `action` (fixed values below) |
 | Widget funnel | `widget_promo_seen`, `widget_add_tap`, `widget_setup_opened` | `surface` |
 | Notification funnel | `notif_prompt_seen`, `notif_prompt_result`, `notif_settings_opened` | `surface`, `result` |
 | Rating funnel | `rating_trigger_eligible`, `rating_prompt_shown`, `in_app_sentiment`, `store_review_requested` | `trigger`, `value` |
@@ -90,3 +91,85 @@ stay aggregate.
 `Install.pushToken`). It is populated additively by `POST /api/mobile/devices`.
 `phone` / `email` are **reserved, nullable, and NOT collected yet** — present
 only so future contact-capture is an additive change.
+
+## Home social banner
+
+The `home_social` event uses the existing batched endpoint, anonymous install ID,
+`screen=Home`, `tab=home` and a single fixed `action`. Deploy the server allowlist
+before shipping the client. An older server skips the new event. No migration,
+third-party analytics SDK, new account permission or per-device Meta call is needed.
+
+| Action | Meaning |
+| --- | --- |
+| `banner_view` | At least half the card or its footer entered the focused, foreground Home viewport, or a control was activated. |
+| `instagram_view`, `facebook_view` | At least half the shared footer was visible and that button was offered, or the button was activated. |
+| `instagram_tap`, `facebook_tap`, `media_tap` | An accepted tap on a profile or the exact media link. |
+| Same three prefixes with `_opened` or `_failed` | The OS accepted or rejected the URL handoff. |
+| `dismiss` | The close control was activated. |
+
+The client deduplicates views while the same item and local day remain on Home.
+Layout is a proxy for exposure. It cannot detect overlays or attention. The
+development fixture is excluded. No URL, media ID, handle, profile, follow
+confirmation or message is sent. A successful handoff does not establish a follow.
+
+### Run the report
+
+From `backend/` with the generated Prisma client and a read-only `DATABASE_URL`
+in the environment, run the following command with an inclusive range of up to 90 days.
+
+```sh
+node ops/home-social.mjs 2027-01-01 2027-01-28
+```
+
+The Markdown report gives daily and whole-period **distinct install** counts.
+A repeat tap or a retried batch counts once. One install tapping both buttons
+counts once in the combined column. A retry can put an install in both the
+failure and successful handoff columns. The tap rate divides installs tapping
+that button by installs exposed to it. A tap implies exposure. No denominator
+produces a dash. Missing days have no recorded activity. Allow for late uploads.
+Only aggregates leave PostgreSQL. Do not run the unrelated cutover SQL.
+
+### Optional comparison with Insights
+
+1. Choose the same time zone as the daily Insights totals. The default is
+   `Asia/Kolkata`. Set `SOCIAL_REPORT_TZ` for both calendar and report commands
+   if needed. For platforms with different day boundaries, run separate experiments.
+2. Before the start date, generate and retain one plan. The example covers
+   two fortnights. Each weekday pair is one week apart with the enabled day
+   chosen randomly. These commands do not change Cloudflare.
+
+```sh
+node ops/home-social.mjs plan 2027-01-01 2 > /tmp/social-plan.json
+node ops/home-social.mjs calendar /tmp/social-plan.json
+```
+
+3. To start a comparison after rollout approval, paste the calendar output
+   into the feed's optional Cloudflare KV key `home-social-holdouts-v1` once.
+   Leave `home-social-banner-enabled` set to `true`. The calendar only hides the
+   card on control days, beginning six minutes before midnight for cache expiry.
+   The publisher maintains its regular refresh cadence. The master switch still
+   overrides everything. The calendar ends automatically. Delete its key to
+   cancel early. Invalid ranges suppress display.
+4. Check the feed and analytics delivery for each day. Mark `confirmed` true
+   only for completed, correctly assigned days. Record each platform's **gross
+   new follows** from Insights in the `instagram` and `facebook` fields. Use
+   `null` for missing data. Do not substitute net growth or profile opens.
+   Exclude outages and exceptional campaigns according to criteria set before
+   the experiment. Keep the completed file private and outside the repository.
+5. Run the same report with the completed plan as the third argument.
+
+```sh
+node ops/home-social.mjs 2027-01-01 2027-01-28 /tmp/social-plan.json
+```
+
+The report skips incomplete pairs, enabled days without recorded exposure and
+control days with exposure. For each platform, it sums new follows on enabled
+days minus new follows on their paired control days. It also gives the mean
+difference per enabled day. Negative results are retained. Estimates remain
+pending below seven usable pairs. This is a descriptive comparison of days
+with visible content. Variation in reach, posting, ads and delayed follows can
+bias it. It cannot attribute a particular follow or establish significance.
+The commands use manually supplied Insights totals and make zero Meta API calls.
+
+Run `npm run test:home-social` to exercise the actual migration and aggregate SQL
+in temporary PostgreSQL, along with the matching and calendar rules.

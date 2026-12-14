@@ -1,0 +1,71 @@
+name: Instagram Home Feed
+
+on:
+  schedule:
+    - cron: '11,41 * * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Sync the latest public item or clear the card
+        type: choice
+        default: sync
+        options: [sync, clear]
+  pull_request:
+    paths:
+      - '.github/workflows/instagram-feed.yml'
+      - 'mobile/src/social/instagramFeedContract.ts'
+      - 'scripts/instagram/**'
+      - 'backend/ops/home-social*'
+      - 'backend/src/lib/eventTaxonomy.ts'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test scripts/instagram/*.test.mjs
+      - run: npm ci --ignore-scripts && npm run test:home-social
+        working-directory: backend
+
+  publish:
+    if: >-
+      github.ref == 'refs/heads/main' && github.event_name != 'pull_request' &&
+      (vars.INSTAGRAM_FEED_PUBLISH_ENABLED == 'true' || inputs.mode == 'clear')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: instagram-feed
+    concurrency:
+      group: instagram-home-feed
+      cancel-in-progress: false
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Publish the latest verified Instagram snapshot
+        env:
+          INSTAGRAM_SYNC_MODE: ${{ inputs.mode || 'sync' }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          INSTAGRAM_KV_NAMESPACE_ID: ${{ vars.INSTAGRAM_KV_NAMESPACE_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          INSTAGRAM_ACCOUNT_ID: ${{ vars.INSTAGRAM_ACCOUNT_ID }}
+          INSTAGRAM_API_VERSION: ${{ vars.INSTAGRAM_API_VERSION }}
+          INSTAGRAM_PUBLIC_REELS: ${{ vars.INSTAGRAM_PUBLIC_REELS }}
+          INSTAGRAM_REEL_VISIBILITY: ${{ vars.INSTAGRAM_REEL_VISIBILITY }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSTAGRAM_TOKEN_KEY: ${{ secrets.INSTAGRAM_TOKEN_KEY }}
+        run: node scripts/instagram/publish.mjs

@@ -2,7 +2,7 @@ import type {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import type {HomeStackParamList} from './types';
 import type {RelatedLesson} from '@/data/sanatan-parichay/experience';
 /** Push into the same Home stack so Back restores the mounted lesson and page. */
-export function openSanatanRelated(navigation:NativeStackNavigationProp<HomeStackParamList>,link:RelatedLesson){
+export function openSanatanRelated(navigation:Pick<NativeStackNavigationProp<HomeStackParamList>, 'push'>,link:RelatedLesson){
  const target=link.target;
  switch(target.kind){
   case 'lesson':navigation.push('SanatanReader',{topicId:target.id,initialPage:target.page??0});return;

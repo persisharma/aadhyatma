@@ -2,12 +2,14 @@
 title: Sanatan Parichay
 type: subsystem
 sources: [mobile/src/data/sanatan-parichay/index.ts, mobile/src/data/sanatan-parichay/store.ts, mobile/src/data/sanatan-parichay/knowledge.ts, mobile/src/data/sanatan-parichay/content.json, mobile/src/screens/SanatanParichayScreen.tsx, mobile/src/screens/SanatanReaderScreen.tsx, mobile/src/components/sanatan/LessonPanels.tsx, mobile/src/components/PagerNavBar.tsx, mobile/src/components/ImageZoomViewer.tsx, mobile/src/components/ReaderPageCounter.tsx]
-last_verified_date: 2026-12-07
+last_verified_date: 2026-12-14
 confidence: high
 status: current
 ---
 
 ## Summary
+
+**14 December 2026.** SanatanParichayScreen shows real page completion, time estimates and saved state. Search aliases and suggestions use published topics. SanatanReaderScreen shares ReadingSizePickerSheet, toggles ReaderFocus while mounted and keeps per-page notes under `@vedansh/sanatan-note-v1/`. PageNote is separate from authored prose, audio and share payloads. SwastikaGuide presents one drawing step at a time. Forward turns update progress and resume atomically.
 
 > **Gotcha / update (18 Nov 2026):** the figure page's visual is a **painted teaching
 > plate** (R2, prefix `sanatan-learning`), not an SVG schematic. 13 concepts × {hi,en}
@@ -150,6 +152,13 @@ and the lesson groups, under All and Symbols & worship only; a query replaces it
 matching verified customs after the lesson results. Saved-only never shows customs.
 The Tulasi lesson's related list gained a `pratha` target (K6), hidden while customs
 are closed.
+
+**14 December 2026 (merge with the hub's search aids).** `lessonRelatedLinks(id)` in
+`components/sanatan/LessonPanels.tsx` is the one rule for a lesson's onward links; the
+lesson and the hub's single-hit "Related topics" both use it, and the hub also drops a
+custom that is already listed as a result. The hub's `found` (lessons + matching
+customs) drives the result count, the reset action and the empty message. The Saved (N)
+toggle renders after the customs door, directly above the lesson groups.
 
 The hub's filter chip and search field moved into `components/sanatan/Primitives` as
 `FilterChip` and `ListingSearchField` so the customs hub reuses them; the hub's own

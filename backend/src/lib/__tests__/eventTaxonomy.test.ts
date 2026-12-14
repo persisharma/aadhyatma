@@ -99,3 +99,21 @@ describe("parseEventsBatch", () => {
     expect(result.ok && result.rejected).toEqual([]);
   });
 });
+
+it("accepts fixed Home banner actions and rejects identifiers and invented conversions", () => {
+  const actions = ["banner_view", "dismiss", "instagram_view", "facebook_view",
+    ...["instagram", "facebook", "media"].flatMap(target =>
+      ["tap", "opened", "failed"].map(action => target + "_" + action))];
+  const social = { name: "home_social", dayKey: "2026-12-07", screen: "Home" };
+  const parsed = parseEventsBatch(batch([
+    ...actions.map(action => ({ ...social, params: { action } })),
+    { ...social, params: { action: "instagram_followed" } },
+    { ...social, params: { action: "banner_view", mediaId: "123" } },
+    { ...social, params: { action: "someone@example.org" } },
+    social,
+  ]), NOW);
+  expect(parsed.ok).toBe(true);
+  if (!parsed.ok) return;
+  expect(parsed.rows.map(row => row.params?.action)).toEqual(actions);
+  expect(parsed.rejected).toHaveLength(4);
+});

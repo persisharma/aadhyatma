@@ -112,7 +112,7 @@ export type ObservanceRelativeRule = 'friday-before-purnima';
  *   and Ekadashi have their own multi-clause rules below.
  * - `chandrodaya` — the tithi running at MOONRISE. Correct for vrats whose
  *   defining act is the evening moon that ends the fast: Sankashti Chaturthi,
- *   Karwa Chauth, Bahula Chaturthi. Their tithi typically begins mid-morning
+ *   Karwa Chauth, Bhadwa Chauth. Their tithi typically begins mid-morning
  *   and ends before the next day's mid-morning, so the sunrise answer names
  *   the day AFTER the night on which the vrat is actually kept.
  * - `madhyahna` — the tithi running at MIDDAY (the sunrise–sunset midpoint).
@@ -161,7 +161,7 @@ export type ObservanceDayRule =
   // Multi-clause published rules (`specialDayRules.ts`, RULEBOOK §23.14–23.17):
   | 'ekadashi' | 'ekadashi-vaishnava' | 'shravani' | 'holika-dahan-next'
   | 'janmashtami-smarta' | 'janmashtami-vaishnava'
-  | 'rishi-panchami' | 'purnima-vrat';
+  | 'rishi-panchami' | 'purnima-vrat' | 'durva-ashtami' | 'bol-choth';
 
 /**
  * Where a rule sits inside a multi-day festival arc (PRD-28, पर्व-अर्क).

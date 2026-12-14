@@ -5,8 +5,9 @@ import { devotionalBodyHeight, devotionalCardGeometry, devotionalTextHeight, pag
 import { contentByLang, meaningByLang, verseLinesByLang } from '../localize';
 import { buildProseShareText } from '../shareText';
 import type { Lang } from '@/data/gita/language';
-const langs: Lang[] = ['hi', 'en', 'gu', 'kn'];
-it('preserves every Daily Bhakti verse and meaning in all four languages in one complete readable image', () => {
+import { LANG_VALUES as langs } from '@/data/gita/langValues';
+import { devotionalSceneArt } from '@/data/devotionalScenes';
+it('preserves every Daily Bhakti verse and meaning in all supported languages in one complete readable image', () => {
   const pool = getVersePool(); expect(pool.length).toBeGreaterThan(1300);
   for (const v of pool) {
     expect(devotionalSourceArt[v.sourceId]).toBeDefined();
@@ -37,7 +38,7 @@ it('maps deity families and per-verse exceptions conservatively', () => {
   // Compare identities, not yesterday's count: an added subject cannot mask a missing one.
   expect([...new Set(Object.values(devotionalSourceArt))].sort()).toEqual([
     'krishna', 'shiva', 'durga', 'saraswati', 'ganesha', 'vishnu', 'hanuman', 'rama', 'surya', 'prayer',
-    ...Object.keys(devotionalSubjectArt),
+    ...Object.keys(devotionalSubjectArt).filter(key => !(key in devotionalSceneArt)),
   ].sort());
   expect(devotionalArtForVerse({ sourceId: 'unknown', verseIndex: 0 })).toBe('prayer');
   expect(devotionalArtForVerse({ sourceId: 'gayatri-mantra', verseIndex: 0 })).toBe('surya');

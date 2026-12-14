@@ -24,6 +24,11 @@ export const lightColors = {
   festivalInk: '#70251B',
   saffron: '#B8621B',
   saffronDeep: '#8A3E0B',
+  instagramCardFrom: '#FFF3E8',
+  instagramCardTo: '#F5DED3',
+  instagramCardBorder: '#D8A199',
+  instagramCoverFallback: '#EAD0C7',
+  instagramAction: '#873644',
   gold: '#A67C34',
   // Selected Darshan floating pill (Option C). Artwork stays in its registry.
   darshanFrom: '#A65217',
