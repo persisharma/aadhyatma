@@ -129,7 +129,21 @@ test('release snapshot preserves all search fields, rankings, caps and progressi
     const path = join(folder, 'snapshot.cjs');
     writeFileSync(path, built.source);
     const data: import('../searchPostings').SearchSnapshot = require(path).snapshot;
-    const { gzipSync } = await import('node:zlib');
+    const { gzipSync, deflateRawSync, inflateRawSync } = await import('node:zlib');
+    const { inflateSync } = await import('fflate');
+    // Exercise every bitmap with the app inflater, including rarely queried
+    // spellings. Compare against the previous fixed strategy on the same bytes.
+    let savings = 0;
+    for (const encoded of data.postings) {
+      const packed = Buffer.from(encoded, 'base64');
+      const raw = inflateRawSync(packed);
+      assert.equal(raw.length, Math.ceil(data.count / 32) * 4);
+      assert.deepEqual(Buffer.from(inflateSync(packed)), raw);
+      const previous = deflateRawSync(raw, { level: 9 });
+      assert.ok(packed.length <= previous.length);
+      savings += previous.length - packed.length;
+    }
+    assert.ok(savings > 0, 'expected smaller posting lists');
     // Release modules are also checked in real Hermes exports. This cheap
     // source budget detects accidental reintroduction of full reader copies.
     assert.ok(gzipSync(built.source).length < 2_800_000, 'compressed search module exceeded 2.8 MB');

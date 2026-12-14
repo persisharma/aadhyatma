@@ -4,7 +4,7 @@
 import { createHash } from 'node:crypto';
 import { mkdirSync, renameSync, writeFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
-import { deflateRawSync } from 'node:zlib';
+import { constants, deflateRawSync } from 'node:zlib';
 import {
   getSearchIndex, type SearchIndex, verseFields, versePreview, sharedSearchSources, type VerseSource,
 } from '../src/data/searchIndex';
@@ -15,8 +15,19 @@ import {
 import { normalize } from '../src/data/searchNormalize';
 import { transliterateDevanagari } from '../src/utils/transliterate';
 
-const pack = (buffer: Buffer) => deflateRawSync(buffer, { level: 9 }).toString('base64');
-const encode = (s: string) => pack(Buffer.from(s));
+const encode = (s: string) => deflateRawSync(Buffer.from(s), { level: 9 }).toString('base64');
+
+// A rare spelling leaves long zero runs. Common prefixes produce denser
+// bitmaps. Pick the smallest lossless DEFLATE stream for each at build time.
+// All use the same inflater on device, with no format flag or extra lookup.
+function packPosting(bitmap: Buffer) {
+  let best = deflateRawSync(bitmap, { level: 9 });
+  for (const strategy of [constants.Z_RLE, constants.Z_FILTERED, constants.Z_HUFFMAN_ONLY]) {
+    const candidate = deflateRawSync(bitmap, { level: 9, strategy });
+    if (candidate.length < best.length) best = candidate;
+  }
+  return best.toString('base64');
+}
 
 // Learn compact per-character substitutions, including whitespace inside
 // fields. Each proposed reference must round-trip against the actual reader.
@@ -110,7 +121,7 @@ export function compileSearch({ sections, deities, verses }: SearchIndex) {
   flush();
   // Only the projection exposed by Search is eligible. No reader metadata.
   const directory = encode(JSON.stringify({ sections, deities }));
-  const postings = buckets.map(pack);
+  const postings = buckets.map(packPosting);
   const body = `schema:${SEARCH_SCHEMA},count:${verses.length},directory:()=>"${directory}",` +
     `maps:${JSON.stringify(maps)},chunks:[${chunks.map(c => '()=>"' + c + '"').join(',\n')}],postings:${JSON.stringify(postings)}`;
   // A shared reader field can change without changing the stored references.
