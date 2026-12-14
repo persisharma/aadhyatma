@@ -1,0 +1,68 @@
+name: Android content pack bridge
+
+on:
+  pull_request:
+    paths:
+      - 'mobile/modules/content-packs/**'
+      - 'mobile/protection/**'
+      - 'mobile/plugins/withAndroidReleaseShrink.js'
+      - 'mobile/app.config.js'
+      - 'mobile/package-lock.json'
+      - '.github/workflows/android-packs.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-packs-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: mobile
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: npm ci
+      - name: Compile the enrolled release library with disposable credentials
+        run: |
+          set -euo pipefail
+          export VEDANSH_PACK_KEY="$(node -p "require('node:crypto').randomBytes(32).toString('hex')")"
+          echo "::add-mask::$VEDANSH_PACK_KEY"
+          trap 'git restore -- protection/runtimes.json' EXIT
+          node <<'JS'
+          const { enrol } = require('./protection/enrol');
+          const { version } = require('./app.json').expo;
+          const signer = require('node:crypto').randomBytes(32).toString('hex');
+          const entry = enrol(version, [signer], process.env.VEDANSH_PACK_KEY);
+          require('node:fs').writeFileSync('protection/runtimes.json', JSON.stringify({ [version]: entry }));
+          JS
+          npx expo prebuild --platform android --no-install --template "$PWD/node_modules/expo/template.tgz"
+          grep -Fq -- '-packs1-' android/app/src/main/res/values/strings.xml
+          grep -Fq 'expo.modules.vedanshpacks' android/app/proguard-rules.pro
+          # Compile the autolinked release module only. No store APK, signing or OTA upload.
+          (
+            cd android
+            ./gradlew :vedansh-content-packs:compileReleaseKotlin :vedansh-content-packs:compileReleaseJavaWithJavac \
+              --no-daemon --max-workers=2 --console=plain \
+              '-Dorg.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=2g -XX:+ExitOnOutOfMemoryError' \
+              -Pkotlin.compiler.execution.strategy=in-process
+          )
+          for class in ContentPacksModule PackReader; do
+            test -n "$(find modules/content-packs/android/build -name "$class.class" -print -quit)"
+          done
