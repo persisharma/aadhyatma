@@ -2002,6 +2002,11 @@ cards require three matching entries.
   appendix. `prathaPages` is the one screen/speech/share projection: practice → each
   complete story (with concise folk/regional context) → meaning → optional bodh → real
   in-app hand-offs and the family-tradition footer.
+  The reference links stay out of the bundle as well: `readerContentTransformer.js`
+  blanks every quoted URL in `src/data/pratha/*.ts` before Metro compiles it (each
+  `referenceUrls` list keeps its shape), `readerContentTransformer.jest.test.ts` sweeps
+  the folder so a new axis file is covered, and `scripts/check-reader-bundle.cjs`
+  rechecks both production exports. Nothing at runtime reads those links.
 - **Launch graph.** Only `data/pratha/index.ts` and `types.ts` may be statically
   reachable from the app entry; the corpus loads through the `require()` thunks
   (`data/__tests__/launchGraph.test.ts`).

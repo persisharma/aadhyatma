@@ -2,7 +2,7 @@
 title: प्रथा और मान्यता — Sanatan Parichay customs
 type: subsystem
 sources: [mobile/src/data/pratha/index.ts, mobile/src/data/pratha/registry.ts, mobile/src/data/pratha/presentation.ts, mobile/src/data/pratha/verification.ts, mobile/src/screens/PrathaScreen.tsx, mobile/src/screens/PrathaReaderScreen.tsx, mobile/src/components/PrathaCards.tsx, mobile/src/screens/SanatanParichayScreen.tsx, mobile/src/components/sanatan/LessonPanels.tsx, mobile/src/navigation/sanatanRelated.ts]
-last_verified_date: 2026-12-07
+last_verified_date: 2026-12-14
 confidence: high
 status: current
 ---
@@ -58,6 +58,11 @@ links page. Routes mount lazily on both the Home and Panchang stacks
   entries while its month card and chip stay absent.
 - Tier, canon and reference URLs are editorial only (RULEBOOK §11.16); the tests fail
   if they reach pages or share payloads. A lok story keeps its "लोक-परम्परा · region" line.
+- The reference URLs must not reach the bundle either: CI's `check-reader-bundle.cjs`
+  fails any production export that contains a Bhāgavatam research link, and several
+  customs cite those pages. `mobile/readerContentTransformer.js` blanks every quoted URL
+  in `src/data/pratha/*.ts` at bundle time; the axis files themselves stay untouched.
+  Jest reads the files directly, so `prathaVerificationIssues` still sees the links.
 - `PrathaCards.tsx` must not import `components/sanatan/Primitives`: that module
   imports the Sanatan artwork registry, and the cards load with the Panchang stack.
 - `launchGraph.test.ts` forbids any `data/pratha/*` module except `index.ts`/`types.ts`

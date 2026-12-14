@@ -1760,3 +1760,6 @@ Merged main (Marathi + Telugu) into the customs branch: share-sheet title carrie
 
 ## [2026-12-14] ingest | Customs and the hub's search aids share one result list
 Merged main's Sanatan reading-continuity work into the customs branch. Updated [[subsystems/sanatan-parichay]], design §87 (Customs & traditions) and RULEBOOK §32: the hub counts matching customs with lessons, shows the reset and empty message only when neither matches, and takes a lesson's onward links from `lessonRelatedLinks` so a closed or already-listed custom is not offered.
+
+## [2026-12-14] ingest | Customs reference links stripped at bundle time
+Updated [[subsystems/pratha]] and RULEBOOK §35: main's production-bundle check (`check-reader-bundle.cjs`) rejects Bhāgavatam research links, which several customs cite in `referenceUrls`. `readerContentTransformer.js` now blanks quoted URLs in `src/data/pratha/*.ts` before Metro compiles them; the folder is swept in `readerContentTransformer.jest.test.ts`.

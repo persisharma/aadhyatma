@@ -29,7 +29,8 @@ function readerContent(filename, data) {
     for (const citation of collection.sources ?? []) delete citation.url;
     return Buffer.from(JSON.stringify(collection));
   }
-  if (/(?:^|\/)src\/(?:data\/(?:gita-saar\/stories|daan\/kathas)|panchang\/kathaContent\/entries\/ganesha-parikrama-katha)\.ts$/.test(path)) {
+  // Customs (src/data/pratha) list the sources opened for each story; none is a hand-off.
+  if (/(?:^|\/)src\/(?:data\/(?:gita-saar\/stories|daan\/kathas|pratha\/[^/]+)|panchang\/kathaContent\/entries\/ganesha-parikrama-katha)\.ts$/.test(path)) {
     return Buffer.from(data.toString('utf8').replace(/(['"])https?:\/\/[^'"\s]+\1/g, "''"));
   }
   return data;
