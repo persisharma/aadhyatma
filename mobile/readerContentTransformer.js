@@ -36,5 +36,11 @@ function readerContent(filename, data) {
 }
 
 exports.readerContent = readerContent;
-exports.transform = (config, root, filename, data, options) =>
-  require(config.expoWorkerPath).transform(config, root, filename, readerContent(filename, data), options);
+exports.transform = (config, root, filename, data, options) => {
+  let source = readerContent(filename, data);
+  if (config.packRuntime && !options.dev && options.platform === 'android' && filename.endsWith('.ts')) {
+    source = require('./protection/transform').transform(filename, source,
+      Buffer.from(process.env.VEDANSH_PACK_KEY, 'hex'));
+  }
+  return require(config.expoWorkerPath).transform(config, root, filename, source, options);
+};

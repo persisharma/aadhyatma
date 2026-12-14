@@ -215,3 +215,12 @@ test('the static launch graph stays inside its byte budget', () => {
     `Static launch graph is ${total.toLocaleString()} bytes across ${graph.size} modules, over the ${LAUNCH_GRAPH_BUDGET_BYTES.toLocaleString()} budget.\n    Largest members:\n${largest}`
   );
 });
+
+test('no encrypted chapter or native pack reader is imported before the first frame', () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { eligible } = require('../../../protection/generate');
+  const eager = [...graph.keys()].map(file => path.relative(ROOT, file).replace(/\\/g, '/'));
+  assert.deepEqual(eager.filter(file => file.startsWith('src/data/') && eligible(file.slice(9))), []);
+  assert.ok(!eager.includes('src/panchang/kundaliYoga.ts'));
+  assert.ok(!eager.includes('src/data/valmiki-ramayan/protectedPartReader.ts'));
+});

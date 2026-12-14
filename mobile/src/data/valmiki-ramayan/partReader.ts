@@ -18,7 +18,7 @@
 import { Asset } from 'expo-asset';
 import * as FileSystem from 'expo-file-system/legacy';
 
-export async function readValmikiPart(source: number): Promise<string> {
+export async function readValmikiPart(source: number, _id?: string): Promise<string> {
   const asset = Asset.fromModule(source);
   await asset.downloadAsync();
   const uri = asset.localUri ?? asset.uri;

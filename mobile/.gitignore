@@ -55,3 +55,4 @@ e2e-shots/*.png
 
 # Immutable search snapshot compiled by Metro from this checkout
 /generated-search/
+/generated-packs/

@@ -40,3 +40,6 @@ mobile/**/*.pem
 
 # Misc
 .DS_Store
+
+mobile/generated-packs/
+mobile/generated-search/

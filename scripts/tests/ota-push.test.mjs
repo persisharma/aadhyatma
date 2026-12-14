@@ -12,6 +12,10 @@ function run(platform, channel = 'production', { version = '1.5.6', extraEnv = {
   try {
     mkdirSync(join(dir, 'mobile'));
     mkdirSync(join(dir, 'bin'));
+    mkdirSync(join(dir, 'mobile/protection'));
+    for (const file of ['config.js', 'runtimes.json']) {
+      copyFileSync(join(root, 'mobile/protection', file), join(dir, 'mobile/protection', file));
+    }
     copyFileSync(join(root, 'push.sh'), join(dir, 'push.sh'));
     // push.sh reads the runtime it is publishing to and how the Valmiki corpus travels to it.
     copyFileSync(join(root, 'mobile/corpusDelivery.js'), join(dir, 'mobile/corpusDelivery.js'));
