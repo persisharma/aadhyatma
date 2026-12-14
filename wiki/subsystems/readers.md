@@ -383,7 +383,7 @@ B1 Satyanarayan Aarti (17 Nov 2026) appends index 22 with nine pages from the co
 
 `getStuti` requires each chapter payload lazily. Catalog/search, static generated counts, artwork/backgrounds, discovery and verse-to-japa are integrated. New Daily Bhakti entries append to `versePoolFlat.ts`, preserving prior pool offsets. Chapter 1's IDs remain unchanged, as do saved references to the hidden old mixed Durga Kavach selection. Full source collation, original Hindi/English meaning decisions and exact exclusions are recorded in `docs/evaluations/remaining-content/saptashati-completion-sources.md`. Gujarati/Kannada retain the existing script/fallback policy. Browser component evidence and automated tests are distinct from still-pending native lifecycle, sharing, accessibility and performance acceptance. This section describes the PR implementation, not a merged release.
 
-Reader bookmark actions require a successful read of the complete local collection. More → Saved Verses offers Retry when a read fails or a stored record is unsupported.
+Reader bookmark actions require a successful read of the complete local collection. Home’s Categories shortcut, Settings → Wishlist and the save toast share that collection. The toast follows a successful new write and only appears on its originating route. An unreadable list offers Retry. A verified empty list offers Browse library.
 
 ## Gopal Stotram
 

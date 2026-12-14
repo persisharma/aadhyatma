@@ -3,6 +3,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { canonicalBookmarkId, canonicalSourceId } from '@/data/sourceIdMigration';
 import { reportRatingAsk } from '@/contexts/ratingAsk';
 import { setItemWithRetry, showBookmarksLoadingNotice, showNotice, bookmarksReadError, bookmarksRetryHint } from '@/utils/persistWithRetry';
+import type { TabParamList } from '@/navigation/types';
 
 const STORAGE_KEY = '@vedansh/bookmarks';
 
@@ -16,6 +17,9 @@ export type BookmarkRef = {
   previewEn: string;
 };
 
+export type BookmarkSaveOrigin = { routeKey: string; tab: keyof TabParamList };
+type BookmarkSaveNotice = BookmarkSaveOrigin & { bookmarkId: string };
+
 type BookmarksContextValue = {
   bookmarks: BookmarkRef[];
   isLoading: boolean;
@@ -24,6 +28,8 @@ type BookmarksContextValue = {
   addBookmark: (ref: BookmarkRef) => void;
   removeBookmark: (id: string) => void;
   isBookmarked: (id: string) => boolean;
+  saveNotice: BookmarkSaveNotice | null;
+  dismissSaveNotice: () => void;
 };
 
 const BookmarksContext = createContext<BookmarksContextValue>({
@@ -34,6 +40,8 @@ const BookmarksContext = createContext<BookmarksContextValue>({
   addBookmark: () => {},
   removeBookmark: () => {},
   isBookmarked: () => false,
+  saveNotice: null,
+  dismissSaveNotice: () => {},
 });
 
 function migrate(list: unknown): { items: BookmarkRef[]; changed: boolean } {
@@ -73,8 +81,14 @@ function migrate(list: unknown): { items: BookmarkRef[]; changed: boolean } {
   return { items, changed };
 }
 
-export function BookmarksProvider({ children }: { children: React.ReactNode }) {
+export function BookmarksProvider({ children, getSaveOrigin }: {
+  children: React.ReactNode;
+  getSaveOrigin?: () => BookmarkSaveOrigin | undefined;
+}) {
   const [bookmarks, setBookmarks] = useState<BookmarkRef[]>([]);
+  const [saveNotice, setSaveNotice] = useState<BookmarkSaveNotice | null>(null);
+  const visibleSaveNotice = useRef<BookmarkSaveNotice | null>(null);
+  const latestSave = useRef(0);
   type Status = 'loading' | 'ready' | 'unreadable';
   const [status, setStatus] = useState<Status>('loading');
   const phase = useRef<Status>('loading');
@@ -124,19 +138,47 @@ export function BookmarksProvider({ children }: { children: React.ReactNode }) {
   const persist = useCallback((next: BookmarkRef[]) => {
     latest.current = next;
     setBookmarks(next);
-    void setItemWithRetry(STORAGE_KEY, JSON.stringify(next));
+    return setItemWithRetry(STORAGE_KEY, JSON.stringify(next));
+  }, []);
+
+  const dismissSaveNotice = useCallback(() => {
+    if (!visibleSaveNotice.current) return;
+    visibleSaveNotice.current = null;
+    setSaveNotice(null);
+    // The explicit save action gets its window before a rating ask can appear.
+    reportRatingAsk('bookmark-saved');
   }, []);
 
   const addBookmark = useCallback((ref: BookmarkRef) => {
     if (!canChange()) return;
     const previous = latest.current;
-    persist([ref, ...previous.filter((b) => b.id !== ref.id)]);
-    if (!previous.some((b) => b.id === ref.id)) reportRatingAsk('bookmark-saved');
-  }, [persist]);
+    const saved = persist([ref, ...previous.filter((b) => b.id !== ref.id)]);
+    if (previous.some((b) => b.id === ref.id)) return;
+    const origin = getSaveOrigin?.();
+    if (!origin) {
+      reportRatingAsk('bookmark-saved');
+      return;
+    }
+    const ticket = ++latestSave.current;
+    const storageGeneration = generation.current;
+    void saved.then((success) => {
+      if (!success || ticket !== latestSave.current || generation.current !== storageGeneration ||
+          !latest.current.some((bookmark) => bookmark.id === ref.id)) return;
+      if (getSaveOrigin?.()?.routeKey !== origin.routeKey) {
+        reportRatingAsk('bookmark-saved');
+        return;
+      }
+      const notice = { ...origin, bookmarkId: ref.id };
+      visibleSaveNotice.current = notice;
+      setSaveNotice(notice);
+    });
+  }, [getSaveOrigin, persist]);
 
   const removeBookmark = useCallback((id: string) => {
-    if (canChange()) persist(latest.current.filter((b) => b.id !== id));
-  }, [persist]);
+    if (!canChange()) return;
+    void persist(latest.current.filter((b) => b.id !== id));
+    if (visibleSaveNotice.current?.bookmarkId === id) dismissSaveNotice();
+  }, [dismissSaveNotice, persist]);
 
   const isBookmarked = useCallback(
     (id: string) => bookmarks.some((b) => b.id === id),
@@ -144,7 +186,7 @@ export function BookmarksProvider({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <BookmarksContext.Provider value={{ bookmarks, isLoading: status === 'loading', readFailed: status === 'unreadable', retry, addBookmark, removeBookmark, isBookmarked }}>
+    <BookmarksContext.Provider value={{ bookmarks, isLoading: status === 'loading', readFailed: status === 'unreadable', retry, addBookmark, removeBookmark, isBookmarked, saveNotice, dismissSaveNotice }}>
       {children}
     </BookmarksContext.Provider>
   );

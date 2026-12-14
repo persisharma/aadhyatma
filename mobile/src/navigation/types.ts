@@ -24,6 +24,8 @@ export type TabParamList = {
   MoreTab: NavigatorScreenParams<MoreStackParamList> | undefined;
 };
 
+export type WishlistReturnTab = Exclude<keyof TabParamList, 'HomeTab'>;
+
 /**
  * Guided household flows (PRD-19). `dateMs` is the festival or personal-tithi
  * occurrence the vidhi was opened for — the samagri checklist persists per date.
@@ -100,6 +102,7 @@ export type HomeStackParamList = VidhiStackParamList & DaanStackParamList & Bhaj
   Search: { seed?: { type: AskEntityType; id: string }; initialQuery?: string } | undefined;
   Rashifal: { rashiIndex?: number } | undefined;
   ReadingLibrary: { features?: boolean } | undefined;
+  Wishlist: { returnTab?: WishlistReturnTab } | undefined;
   CategoryList: { categoryId: ContentCategory; practice?: boolean };
   DeityList: { deityId: Deity };
   DeityIndex: undefined;

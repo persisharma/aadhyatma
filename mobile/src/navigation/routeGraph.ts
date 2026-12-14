@@ -35,7 +35,7 @@ export const routeGraph: Readonly<Record<string, readonly string[]>> = {
   "GitaSaarReader": ["GitaReader", "StoryCitation"],
   "Gochar": ["Kundali"],
   "HanumanAshtakChapters": ["HanumanAshtakReader"],
-  "Home": ["BrowseByPurpose", "CategoryList", "DaanPunya", "DeityIndex", "KidsStoryLibrary", "Rashifal", "ReadingLibrary", "RoutineToday", "SadhanaPrograms", "SanatanParichay", "Search", "TheerthMap", "TodayVidhan", "VidhiCatalog"],
+  "Home": ["BrowseByPurpose", "CategoryList", "DaanPunya", "DeityIndex", "KidsStoryLibrary", "Rashifal", "ReadingLibrary", "RoutineToday", "SadhanaPrograms", "SanatanParichay", "Search", "TheerthMap", "TodayVidhan", "VidhiCatalog", "Wishlist"],
   "JanmaTithiList": ["JanmaTithiDetail", "PitruSmaranDetail"],
   "KathaVachanChapters": ["BhagavatSaptahDays", "KathaVachanReader"],
   "KathaVachanReader": ["StoryCitation"],
