@@ -41,14 +41,14 @@ export function metaCooldownUntil(response, body, now = Date.now()) {
 // scheduled and manual runs, so re-runs also respect the last reservation.
 export async function syncWithMetaCooldown(store, sync, clock = Date.now) {
   const now = clock();
-  const reservedUntil = store.readNextMetaSync();
+  const reservedUntil = await store.readNextMetaSync();
   if (reservedUntil > now) return { nextSyncAt: reservedUntil };
-  store.writeNextMetaSync(now + MIN_SYNC_SPACING_MS);
+  await store.writeNextMetaSync(now + MIN_SYNC_SPACING_MS);
   try {
     return { snapshot: await sync() };
   } catch (error) {
     if (!(error instanceof MetaCooldown)) throw error;
-    store.writeNextMetaSync(error.until);
+    await store.writeNextMetaSync(error.until);
     return { nextSyncAt: error.until };
   }
 }

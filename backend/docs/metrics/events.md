@@ -136,7 +136,7 @@ Only aggregates leave PostgreSQL. Do not run the unrelated cutover SQL.
    if needed. For platforms with different day boundaries, run separate experiments.
 2. Before the start date, generate and retain one plan. The example covers
    two fortnights. Each weekday pair is one week apart with the enabled day
-   chosen randomly. These commands do not change CloudFront.
+   chosen randomly. These commands do not change Cloudflare.
 
 ```sh
 node ops/home-social.mjs plan 2027-01-01 2 > /tmp/social-plan.json
@@ -144,7 +144,7 @@ node ops/home-social.mjs calendar /tmp/social-plan.json
 ```
 
 3. To start a comparison after rollout approval, paste the calendar output
-   into the feed's optional CloudFront key `home-social-holdouts-v1` once.
+   into the feed's optional Cloudflare KV key `home-social-holdouts-v1` once.
    Leave `home-social-banner-enabled` set to `true`. The calendar only hides the
    card on control days, beginning six minutes before midnight for cache expiry.
    The publisher maintains its regular refresh cadence. The master switch still
