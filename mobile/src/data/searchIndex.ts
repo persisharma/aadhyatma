@@ -878,6 +878,7 @@ function* pushChapteredShivaStrotamShape(
           linesEn: v.linesEn,
           meaningHi: v.meaningHi,
           meaningEn: v.meaningEn,
+          regional: Object.values(regionalMeanings(v)),
         })
       );
     });

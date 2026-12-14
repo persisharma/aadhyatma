@@ -471,3 +471,11 @@ for (const query of ['ગણપતિના શરણે', 'ಗಣಪತಿಯ �
   const hit = runSearch(query, index).verses.find(row => row.entry.sourceId === 'ganesh-sharanam');
   assert.equal(hit?.entry.verseIndex, 0, query);
 }
+
+// Medha Suktam appears in the third chapter. A meaning hit must reopen the
+// exact passage, even when another chapter uses the same local verse index.
+for (const query of ['કમળની માળા પહેરેલા', 'ಕಮಲದ ಮಾಲೆ ಧರಿಸಿದ', 'कमळांच्या माळा घातलेले', 'తామరపూల దండలు ధరించిన']) {
+  const hit = runSearch(query, index).verses.find(row => row.entry.sourceId === 'saraswati-stotram');
+  assert.equal(hit?.entry.chapter, 3, query);
+  assert.equal(hit?.entry.verseIndex, 1, query);
+}

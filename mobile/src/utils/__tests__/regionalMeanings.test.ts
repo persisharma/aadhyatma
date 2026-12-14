@@ -47,10 +47,11 @@ test('missing fields stay absent and do not borrow another language', () => {
 });
 
 describe('short Sanskar readings', () => {
-  it.each(['gau-seva', 'prabhati-shloka', 'bhojan-mantra', 'ratri-shloka', 'sandhya-deepam', 'matribhumi-vandana', 'tulsi-puja'])(
+  it.each(['gau-seva', 'prabhati-shloka', 'bhojan-mantra', 'ratri-shloka', 'sandhya-deepam', 'matribhumi-vandana', 'tulsi-puja', 'vidyarambha-prarthana'])(
     '%s carries all meanings and method steps into speech', id => {
       const verses = getSanskar(id).verses;
-      expect(verses).toHaveLength(['matribhumi-vandana', 'tulsi-puja'].includes(id) ? 5 : 4);
+      const counts: Record<string, number> = { 'matribhumi-vandana': 5, 'tulsi-puja': 5, 'vidyarambha-prarthana': 6 };
+      expect(verses).toHaveLength(counts[id] ?? 4);
       for (const verse of verses) {
         const instructions = { gu: verse.vidhiGu, kn: verse.vidhiKn, mr: verse.vidhiMr, te: verse.vidhiTe };
         for (const lang of Object.keys(languages) as (keyof typeof languages)[]) {

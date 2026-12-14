@@ -39,7 +39,11 @@
         "aeri mai main sun ke aayi"
       ],
       "meaningHi": "हे माँ, मैं सुनकर आई हूँ कि गोकुल में कृष्ण के जन्म की बधाइयाँ बज रही हैं।",
-      "meaningEn": "Mother, I have heard that celebrations are resounding in Gokul."
+      "meaningEn": "Mother, I have heard that celebrations are resounding in Gokul.",
+      "meaningGu": "મા, મેં સાંભળ્યું છે કે ગોકુળમાં કૃષ્ણજન્મનાં વધામણાં ગવાય છે.",
+      "meaningKn": "ಅಮ್ಮಾ, ಗೋಕುಲದಲ್ಲಿ ಕೃಷ್ಣನ ಜನನದ ಸಂಭ್ರಮದ ಹಾಡುಗಳು ಮೊಳಗುತ್ತಿವೆ ಎಂದು ಕೇಳಿ ಬಂದೆ.",
+      "meaningMr": "आई, गोकुळात कृष्णजन्माचा आनंदोत्सव सुरू आहे असं ऐकून मी आले.",
+      "meaningTe": "అమ్మా, గోకులంలో కృష్ణుడి పుట్టుకను జరుపుకుంటూ మంగళగీతాలు పాడుతున్నారని విని వచ్చాను."
     },
     {
       "id": "gokul-mein-bajat-badhai-2",
@@ -57,7 +61,11 @@
         "pragate hain krishna kanhayi"
       ],
       "meaningHi": "माता यशोदा बार-बार बलिहारी जाती हैं; कृष्ण कन्हैया प्रकट हुए हैं।",
-      "meaningEn": "Mother Yashoda is filled with loving devotion; Krishna Kanhaiya has appeared."
+      "meaningEn": "Mother Yashoda is filled with loving devotion; Krishna Kanhaiya has appeared.",
+      "meaningGu": "કાનુડાનો જન્મ થયો છે. જશોદામા વારંવાર એનાં ઓવારણાં લે છે.",
+      "meaningKn": "ಕೃಷ್ಣ ಕಂದ ಹುಟ್ಟಿದ್ದಾನೆ. ತಾಯಿ ಯಶೋದೆ ಮತ್ತೆ ಮತ್ತೆ ಅವನ ದೃಷ್ಟಿ ತೆಗೆಯುತ್ತಿದ್ದಾಳೆ.",
+      "meaningMr": "कान्हा जन्मला आहे. यशोदामाई पुन्हा पुन्हा त्याची दृष्ट काढते.",
+      "meaningTe": "కన్నయ్య పుట్టాడు. తల్లి యశోద మురిసిపోతూ పదేపదే దిష్టి తీస్తోంది."
     },
     {
       "id": "gokul-mein-bajat-badhai-3",
@@ -75,7 +83,11 @@
         "ratna bhumi sab chhayi"
       ],
       "meaningHi": "द्वार पर गोप और गोपियों की भीड़ है; भूमि रत्नों से सुशोभित है।",
-      "meaningEn": "Cowherds and gopis crowd the doorway; jewels adorn the ground."
+      "meaningEn": "Cowherds and gopis crowd the doorway; jewels adorn the ground.",
+      "meaningGu": "દ્વારે ગોપગોપીઓની ભીડ છે. ધરતી રત્નોથી શોભે છે.",
+      "meaningKn": "ಬಾಗಿಲಲ್ಲಿ ಗೋಪಗೋಪಿಯರ ದಟ್ಟಣೆ. ನೆಲವು ರತ್ನಗಳಿಂದ ಕಂಗೊಳಿಸುತ್ತಿದೆ.",
+      "meaningMr": "दाराशी गोपगोपिकांची गर्दी आहे. जमीन रत्नांनी सजली आहे.",
+      "meaningTe": "వాకిట్లో గోపగోపికలు గుమిగూడారు. నేల రత్నాలతో మెరిసిపోతోంది."
     },
     {
       "id": "gokul-mein-bajat-badhai-4",
@@ -93,7 +105,11 @@
         "ratna bhumi sab chhayi"
       ],
       "meaningHi": "वृद्ध, युवक और बच्चे नाच रहे हैं; भूमि रत्नों से सुशोभित है।",
-      "meaningEn": "Elders, young people and children dance; jewels adorn the ground."
+      "meaningEn": "Elders, young people and children dance; jewels adorn the ground.",
+      "meaningGu": "વડીલો, યુવાનો અને બાળકો નાચે છે. ધરતી રત્નોથી શોભે છે.",
+      "meaningKn": "ಹಿರಿಯರು, ಯುವಕರು ಮತ್ತು ಮಕ್ಕಳು ಕುಣಿಯುತ್ತಿದ್ದಾರೆ. ನೆಲವು ರತ್ನಗಳಿಂದ ಕಂಗೊಳಿಸುತ್ತಿದೆ.",
+      "meaningMr": "वृद्ध, तरुण आणि मुलं नाचत आहेत. जमीन रत्नांनी सजली आहे.",
+      "meaningTe": "పెద్దలు, యువకులు, పిల్లలు నాట్యమాడుతున్నారు. నేల రత్నాలతో మెరిసిపోతోంది."
     },
     {
       "id": "gokul-mein-bajat-badhai-5",
@@ -111,7 +127,11 @@
         "aur bajat shehnayi"
       ],
       "meaningHi": "झाँझ, मृदंग, मंजीरे और शहनाई बज रहे हैं।",
-      "meaningEn": "Cymbals, mridang drums, manjiras and shehnais resound."
+      "meaningEn": "Cymbals, mridang drums, manjiras and shehnais resound.",
+      "meaningGu": "ઝાંઝ, મૃદંગ, મંજીરાં અને શરણાઈ વાગે છે.",
+      "meaningKn": "ಝಾಂಜ್, ಮೃದಂಗ, ಕಿರು ತಾಳ ಮತ್ತು ಶಹನಾಯಿ ಮೊಳಗುತ್ತಿವೆ.",
+      "meaningMr": "झांजा, मृदंग, टाळ आणि सनई वाजत आहेत.",
+      "meaningTe": "ఝాంఝలు, మృదంగాలు, చిరుతాళాలు, సన్నాయిలు మోగుతున్నాయి."
     },
     {
       "id": "gokul-mein-bajat-badhai-6",
@@ -129,7 +149,11 @@
         "mahima barani na jayi"
       ],
       "meaningHi": "गोकुल का आनंद इतना अधिक है कि उसकी महिमा का वर्णन नहीं हो सकता।",
-      "meaningEn": "The joy in Gokul is beyond description."
+      "meaningEn": "The joy in Gokul is beyond description.",
+      "meaningGu": "ગોકુળનો આનંદ એટલો અપાર છે કે શબ્દોમાં વર્ણવી શકાય તેમ નથી.",
+      "meaningKn": "ಗೋಕುಲದ ಆನಂದವನ್ನು ಮಾತಿನಲ್ಲಿ ವರ್ಣಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.",
+      "meaningMr": "गोकुळातला आनंद इतका अपार आहे की तो शब्दांत सांगता येत नाही.",
+      "meaningTe": "గోకులంలోని ఆనందాన్ని మాటల్లో వర్ణించలేం."
     },
     {
       "id": "gokul-mein-bajat-badhai-7",
@@ -147,7 +171,11 @@
         "sundar shyam kanhayi"
       ],
       "meaningHi": "सूरदास के स्वामी सुंदर श्याम कन्हैया आनंद के सागर हैं।",
-      "meaningEn": "The beautiful dark Kanhaiya, Lord of Surdas, is an ocean of joy."
+      "meaningEn": "The beautiful dark Kanhaiya, Lord of Surdas, is an ocean of joy.",
+      "meaningGu": "સૂરદાસના સ્વામી, સુંદર શ્યામ કાનુડા આનંદના સાગર છે.",
+      "meaningKn": "ಸೂರದಾಸರ ಸ್ವಾಮಿ, ಸುಂದರ ಶ್ಯಾಮ ಕನ್ನಯ್ಯ ಆನಂದದ ಸಾಗರ.",
+      "meaningMr": "सूरदासांचा स्वामी, सुंदर सावळा कान्हा आनंदाचा सागर आहे.",
+      "meaningTe": "సూరదాసు స్వామి అయిన అందాల నల్లని కన్నయ్య ఆనందసాగరుడు."
     }
   ]
 }

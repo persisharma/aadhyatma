@@ -6,6 +6,8 @@
 import assert from 'node:assert/strict';
 import { library } from '../src/data/texts';
 import { aartiIdByIndex, getAarti } from '../src/data/aarti';
+import { getStuti, stutiIds } from '../src/data/stuti';
+import { getSaraswatiStotramChapter, saraswatiStotramChaptersManifest } from '../src/data/saraswati-stotram';
 import { getBhajan } from '../src/data/bhajan';
 import { getSanskar, sanskarIds } from '../src/data/sanskar';
 import { getDoha, isDohaId } from '../src/data/doha';
@@ -21,6 +23,10 @@ const readings = library
 
 function completedEdition(id: string) {
   if (id === 'hanuman-chalisa') return getChalisa(id);
+  if (id === 'saraswati-stotram') {
+    return { verses: saraswatiStotramChaptersManifest.flatMap(c => getSaraswatiStotramChapter(c.chapter).verses) };
+  }
+  if (stutiIds.some(s => s === id)) return getStuti(id);
   if (isDohaId(id)) return getDoha(id);
   if (sanskarIds.some(s => s === id)) return getSanskar(id);
   const aartiIndex = aartiIdByIndex.findIndex(aarti => aarti === id);
@@ -31,7 +37,7 @@ function completedEdition(id: string) {
 let complete = 0;
 let pages = 0;
 for (const { id, verseCount } of readings) {
-  if (verseCount <= 6 || id === 'hanuman-chalisa') {
+  if (verseCount <= 7 || id === 'hanuman-chalisa') {
     const edition = completedEdition(id);
     assert.ok(edition, 'No reader registered for ' + id);
     assert.equal(edition.verses.length, verseCount, id);
