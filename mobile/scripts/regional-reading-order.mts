@@ -12,7 +12,7 @@ import { transliterateDevanagari } from '../src/utils/transliterate';
 const limit = Number(process.argv[2] ?? Infinity);
 assert.ok(limit > 0, 'Expected a positive maximum size');
 const readings = library
-  .filter(r => r.status === 'active' && r.verseCount > 0)
+  .filter((r): r is typeof r & { verseCount: number } => r.status === 'active' && (r.verseCount ?? 0) > 0)
   .sort((a, b) => a.verseCount - b.verseCount || a.id.localeCompare(b.id, 'en'));
 
 let complete = 0;

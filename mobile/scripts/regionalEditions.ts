@@ -8,7 +8,7 @@ import { getSanskar, sanskarIds } from '../src/data/sanskar';
 import { getDoha, isDohaId } from '../src/data/doha';
 import { getChalisa } from '../src/data/chalisaRegistry';
 
-export function hasRegionalEdition(id: string, verseCount: number) {
+export function hasRegionalEdition(id: string, verseCount = 0) {
   return (verseCount > 0 && verseCount <= 8) || id === 'hanuman-chalisa';
 }
 
