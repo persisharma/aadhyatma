@@ -9,7 +9,7 @@ appId: com.prashantsharma.vedansh
 - tapOn: { text: "Start over from the beginning", optional: true }
 - tapOn: { id: lang-toggle-en }
 - tapOn: { id: manas-part-1-1 }
-- assertVisible: '(?s).*varṇānāmarthasaṅghānāṁ.*'
+- assertVisible: '(?s).*varnānāmarthasanghānām.*'
 - tapOn: "Back to chapters"
 - tapOn: { id: manas-kanda-picker }
 - scrollUntilVisible:
