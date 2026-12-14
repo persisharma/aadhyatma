@@ -195,6 +195,15 @@ export const EAS_PROJECT_ID = 'c83547c2-423c-4902-9087-a9ec9879a1f9';
 /** Our own stable per-install id. Minted once, never rotated. */
 export const INSTALL_ID_KEY = '@vedansh/install-id';
 
+/**
+ * Keychain (iOS SecureStore) copy of the install id. Keychain entries survive
+ * an app uninstall/reinstall, so storing the id here lets a reinstalled app
+ * recover its original handle instead of minting a new one. SecureStore keys
+ * must be alphanumeric with `.`, `-`, `_` only — so this is NOT the AsyncStorage
+ * key (`@vedansh/install-id`), which SecureStore would reject.
+ */
+export const DURABLE_INSTALL_ID_KEY = 'vedansh.install-id';
+
 /** Last captured push token, verbatim. */
 export const PUSH_TOKEN_KEY = '@vedansh/push-token';
 
@@ -308,6 +317,22 @@ export function makeInstallId(seed: string, now: number): string {
   const a = fnv1a(seed).toString(36);
   const b = fnv1a(`${stamp}:${seed}`).toString(36);
   return `vd-${stamp}-${a}${b}`;
+}
+
+/**
+ * Mint an install id from a *stable OS seed* (e.g. Android's `ANDROID_ID`).
+ *
+ * Unlike {@link makeInstallId} this folds in NO timestamp, so the same seed
+ * always maps to the same id. That is the whole point of the derived path: a
+ * reinstall on the same device reads the same hardware seed and recovers the
+ * same handle, instead of minting a fresh random id that double-counts the
+ * device as a new install. Hashed twice (with a fixed domain tag on the second
+ * pass) so the output never exposes the raw OS identifier.
+ */
+export function deriveInstallIdFromSeed(seed: string): string {
+  const a = fnv1a(seed).toString(36);
+  const b = fnv1a(`vd-stable:${seed}`).toString(36);
+  return `vd-d-${a}${b}`;
 }
 
 /** Does a stored value look like a usable install id? */
