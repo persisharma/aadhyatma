@@ -1,3 +1,6 @@
+import { aartiIdByIndex, getAarti } from '@/data/aarti';
+import { getBhajan } from '@/data/bhajan';
+import { getSanskar } from '@/data/sanskar';
 import { getChalisa } from '@/data/chalisaRegistry';
 import { toReadableVerse } from '@/readAloud/verseAdapter';
 import { buildVerseScript } from '@/readAloud/verseScript';
@@ -43,12 +46,11 @@ test('missing fields stay absent and do not borrow another language', () => {
   expect(verseMeaningByLang('mr', { meaningHi: 'अर्थ', meaningTe: 'తెలుగు' })).toBe('अर्थ');
 });
 
-describe('four-page Sanskar readings', () => {
-  it.each(['gau-seva', 'prabhati-shloka', 'bhojan-mantra', 'ratri-shloka', 'sandhya-deepam'])(
+describe('short Sanskar readings', () => {
+  it.each(['gau-seva', 'prabhati-shloka', 'bhojan-mantra', 'ratri-shloka', 'sandhya-deepam', 'matribhumi-vandana', 'tulsi-puja'])(
     '%s carries all meanings and method steps into speech', id => {
-      const { getSanskar } = require('@/data/sanskar') as typeof import('@/data/sanskar');
       const verses = getSanskar(id).verses;
-      expect(verses).toHaveLength(4);
+      expect(verses).toHaveLength(['matribhumi-vandana', 'tulsi-puja'].includes(id) ? 5 : 4);
       for (const verse of verses) {
         const instructions = { gu: verse.vidhiGu, kn: verse.vidhiKn, mr: verse.vidhiMr, te: verse.vidhiTe };
         for (const lang of Object.keys(languages) as (keyof typeof languages)[]) {
@@ -68,4 +70,27 @@ describe('four-page Sanskar readings', () => {
       }
     }
   );
+});
+
+it('keeps every five-passage aarti and bhajan in the selected language', () => {
+  const aartis = aartiIdByIndex.map((_, index) => getAarti(index)).filter(a => a.verses.length === 5);
+  expect(aartis).toHaveLength(5);
+  const bhajans = [
+    'jag-mein-sundar-hain-do-naam', 'jai-bhola-bhandari', 'jai-durge-durgati-pariharini',
+    'mere-to-girdhar-gopal', 'pag-ghungroo-bandh-meera-nachi', 'payo-ji-maine-ram-ratan-dhan',
+    'thumak-chalat-ramchandra', 'vaishnav-jan-to',
+  ].map(id => getBhajan(id)!);
+  for (const reading of [...aartis, ...bhajans]) {
+    expect(reading.verses).toHaveLength(5);
+    for (const verse of reading.verses) {
+      expect(verseMeaningByLang('hi', verse)).toBe(verse.meaningHi);
+      expect(verseMeaningByLang('en', verse)).toBe(verse.meaningEn);
+      for (const lang of Object.keys(languages) as (keyof typeof languages)[]) {
+        const meaning = verse[languages[lang]];
+        expect(meaning).toMatch(scripts[lang]);
+        expect(meaning).not.toBe(transliterateDevanagari(verse.meaningHi, lang));
+        expect(verseMeaningByLang(lang, verse)).toBe(meaning);
+      }
+    }
+  }
 });

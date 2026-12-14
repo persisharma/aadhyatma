@@ -8,9 +8,8 @@
  *
  * Which helper to use:
  * - `pick`            — free UI prose (button labels, headings): all six hand-authored.
- * - `contentByLang`   — content-bearing strings (section/chapter titles, verse-pill
- *                       labels, Sanskrit terms): gu/kn/te re-script the Devanagari and
- *                       mr keeps it, which is the correct regional rendering for these.
+ * - `contentByLang`   — exact bilingual label pairs use regionalLabels. Other titles
+ *                       and terms keep their existing regional script rendering.
  * - `verseLinesByLang`— recitation text: gu/kn/te always re-script the Devanagari lines
  *                       and mr keeps them (never the romanization).
  * - `authoredByLang`  — authored content objects (kids stories, comics) that carry
@@ -18,11 +17,9 @@
  *                       text, te to the Hindi text re-scripted into Telugu.
  * - `meaningByLang` / `commentaryByLang` — prose meaning policy (see below).
  *
- * Meaning policy: every reading language renders in its OWN script. Gujarati, Kannada
- * and Telugu show the Hindi meaning re-scripted into their script (Hindi wording in
- * the regional script) unless a verified native translation exists; Marathi shows the
- * Hindi meaning as-is (same script) unless a native `meaningMr` exists. English shows the English meaning. Encoded only here, so when native
- * `meaningGu`/`meaningKn` fields are added later this is the single place to prefer them.
+ * Use verseMeaningByLang with the complete row to retain all authored meanings.
+ * For a missing regional field, Gujarati, Kannada and Telugu use the Hindi gloss
+ * in the selected script, and Marathi uses the Hindi gloss in Devanagari.
  * `meaningSourceLang` reports which language's typography the meaning body should use
  * (now identity — each language styles in its own script).
  */
@@ -84,11 +81,8 @@ export function meaningSourceLang(lang: Lang): Lang {
 export type NativeMeaning = { gu?: string; kn?: string; mr?: string; te?: string };
 
 /**
- * Meaning prose. en stays English; hi stays Hindi. For gu/kn, prefer an authored
- * native translation (`native.gu`/`native.kn`) when present; otherwise fall back to
- * re-scripting the Hindi meaning into that script (transliteration). The native
- * fields are native-only — an absent or empty string falls back, so the app never
- * mistakes a transliterated Hindi meaning for an authored translation.
+ * Select only the requested language's authored meaning. The script fallback
+ * is computed for display and must never be written back into content.
  */
 export function meaningByLang(
   lang: Lang,

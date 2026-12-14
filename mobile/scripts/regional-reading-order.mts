@@ -5,6 +5,7 @@
  */
 import assert from 'node:assert/strict';
 import { library } from '../src/data/texts';
+import { aartiIdByIndex, getAarti } from '../src/data/aarti';
 import { getBhajan } from '../src/data/bhajan';
 import { getSanskar, sanskarIds } from '../src/data/sanskar';
 import { getDoha, isDohaId } from '../src/data/doha';
@@ -22,13 +23,15 @@ function completedEdition(id: string) {
   if (id === 'hanuman-chalisa') return getChalisa(id);
   if (isDohaId(id)) return getDoha(id);
   if (sanskarIds.some(s => s === id)) return getSanskar(id);
+  const aartiIndex = aartiIdByIndex.findIndex(aarti => aarti === id);
+  if (aartiIndex >= 0) return getAarti(aartiIndex);
   return getBhajan(id);
 }
 
 let complete = 0;
 let pages = 0;
 for (const { id, verseCount } of readings) {
-  if (verseCount <= 4 || id === 'hanuman-chalisa') {
+  if (verseCount <= 5 || id === 'hanuman-chalisa') {
     const edition = completedEdition(id);
     assert.ok(edition, 'No reader registered for ' + id);
     assert.equal(edition.verses.length, verseCount, id);
