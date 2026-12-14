@@ -6,6 +6,7 @@
 import assert from 'node:assert/strict';
 import { library } from '../src/data/texts';
 import { aartiIdByIndex, getAarti } from '../src/data/aarti';
+import { getAshtakam, ashtakamIds } from '../src/data/ashtakam';
 import { getStuti, stutiIds } from '../src/data/stuti';
 import { getSaraswatiStotramChapter, saraswatiStotramChaptersManifest } from '../src/data/saraswati-stotram';
 import { getBhajan } from '../src/data/bhajan';
@@ -26,6 +27,7 @@ function completedEdition(id: string) {
   if (id === 'saraswati-stotram') {
     return { verses: saraswatiStotramChaptersManifest.flatMap(c => getSaraswatiStotramChapter(c.chapter).verses) };
   }
+  if (ashtakamIds.some(s => s === id)) return getAshtakam(id);
   if (stutiIds.some(s => s === id)) return getStuti(id);
   if (isDohaId(id)) return getDoha(id);
   if (sanskarIds.some(s => s === id)) return getSanskar(id);
@@ -37,8 +39,12 @@ function completedEdition(id: string) {
 let complete = 0;
 let pages = 0;
 for (const { id, verseCount } of readings) {
-  if (verseCount <= 7 || id === 'hanuman-chalisa') {
-    const edition = completedEdition(id);
+  const edition = verseCount <= 8 || id === 'hanuman-chalisa' ? completedEdition(id) : undefined;
+  const started = edition?.verses.some(v => {
+    const fields = regionalMeanings(v);
+    return fields.meaningMr || fields.meaningTe;
+  });
+  if (verseCount <= 7 || id === 'hanuman-chalisa' || started) {
     assert.ok(edition, 'No reader registered for ' + id);
     assert.equal(edition.verses.length, verseCount, id);
     for (const row of edition.verses) {

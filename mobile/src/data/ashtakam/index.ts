@@ -29,6 +29,8 @@ export type AshtakamVerse = {
   meaningEn: string;
   meaningGu?: string;
   meaningKn?: string;
+  meaningMr?: string;
+  meaningTe?: string;
 };
 
 export type AshtakamId =

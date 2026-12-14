@@ -651,6 +651,7 @@ function pushAshtakamVerses(out: SearchVerseEntry[], entry: LibraryEntry) {
         linesEn: v.linesEn,
         meaningHi: v.meaningHi,
         meaningEn: v.meaningEn,
+        regional: Object.values(regionalMeanings(v)),
       })
     );
   });
