@@ -11,12 +11,16 @@ recitation lines as they are.
 | --- | ---: | ---: | ---: | ---: |
 | One to four passages | 15 | 50 | 200 | 12 |
 | Five passages | 15 | 75 | 300 | 8 |
+| Six passages | 4 | 24 | 84 | 4 |
+| Seven passages | 6 | 42 | 154 | 0 |
+| Eight passages | 19 | 152 | 592 | 0 |
 | Hanuman Chalisa | 1 | 43 | 86 | 0 |
 
-Hanuman Chalisa already had Gujarati and Kannada meanings. This draft adds
-Marathi and Telugu. The other groups have new prose in all four languages.
-The total is 672 regional meanings across 168 passages, including the 86 existing
-ones. The five sets of practice instructions have four translations each.
+Hanuman Chalisa, Kunj Bihari Aarti, Jai Ganesh Deva and Saraswati Aarti
+already had Gujarati and Kannada meanings. These four readings gained Marathi
+and Telugu. The other 56 readings gained all four languages. Across 60 titles,
+386 passages now have 1,544 regional meanings, including 128 existing ones.
+All six sets of practice instructions have four translations each.
 
 ## Editorial checks
 
@@ -42,10 +46,13 @@ Script and fallback tests cannot establish accuracy or fluency.
 - For shared static labels, match the complete Hindi and English pair. Keep
   dynamic grammar in six-language `pick` calls. Unlisted labels, longer texts,
   commentary and other content can still use existing fallbacks.
-- From `mobile`, run `node --import tsx scripts/regional-reading-order.mts 6`
-  to verify the current groups and print the six-passage group. Omit the number
+- From `mobile`, run `node --import tsx scripts/regional-reading-order.mts 9`
+  to verify the current groups and print the nine-passage group. Omit the number
   for all later groups. Extend the edition resolver and the checked upper bound
-  together when completing a group.
+  in `scripts/regionalEditions.ts` together when completing a group.
+- Run `node --import tsx --test src/data/__tests__/searchIndex.test.ts` to check
+  every regional meaning against its indexed title, chapter and verse offset.
+  Saraswati Stotram has three chapters whose verse offsets each start at zero.
 - Compare each edited source record with main after excluding only newly added
   regional fields. Verify search, text and image shares, speech and method steps.
   Check compact iOS and Android screens, both reading sizes, larger system text,

@@ -1,4 +1,7 @@
-import { MatchRank } from '../searchNormalize';
+import { completedEdition, hasRegionalEdition } from '../../../scripts/regionalEditions';
+import { regionalMeanings } from '../../utils/regionalMeanings';
+import { transliterateDevanagari } from '../../utils/transliterate';
+import { MatchRank, normalize } from '../searchNormalize';
 import { getKathaLibrary } from '../../panchang/vratCatalog';
 import assert from 'node:assert/strict';
 
@@ -478,4 +481,32 @@ for (const query of ['કમળની માળા પહેરેલા', 'ಕ�
   const hit = runSearch(query, index).verses.find(row => row.entry.sourceId === 'saraswati-stotram');
   assert.equal(hit?.entry.chapter, 3, query);
   assert.equal(hit?.entry.verseIndex, 1, query);
+}
+
+// Use the actual edition and the exact chapter-local position. A matching
+// phrase in a different verse must not hide a dropped adapter field.
+for (const { id, status, verseCount } of library) {
+  if (status !== 'active' || !hasRegionalEdition(id, verseCount)) continue;
+  const edition = completedEdition(id);
+  assert.ok(edition, id);
+  assert.equal(edition.verses.length, verseCount, id);
+  const hits = index.verses.filter(v => v.sourceId === id);
+  const offsets = new Map<number | undefined, number>();
+  for (const verse of edition.verses) {
+    const chapter = 'chapter' in verse ? verse.chapter : undefined;
+    const offset = offsets.get(chapter) ?? 0;
+    offsets.set(chapter, offset + 1);
+    const hit = hits.find(v => v.chapter === chapter && v.verseIndex === offset);
+    assert.ok(hit, id + '/' + verse.id);
+    const regional = regionalMeanings(verse);
+    for (const [lang, key] of [
+      ['gu', 'meaningGu'], ['kn', 'meaningKn'], ['mr', 'meaningMr'], ['te', 'meaningTe'],
+    ] as const) {
+      const label = id + '/' + verse.id + ' ' + lang;
+      const meaning = regional[key];
+      assert.ok(meaning, label);
+      assert.notEqual(meaning, transliterateDevanagari(verse.meaningHi, lang), label);
+      assert.ok(hit.fieldsNorm.includes(normalize(meaning)), label);
+    }
+  }
 }
