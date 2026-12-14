@@ -119,7 +119,7 @@ export function buildVerseScript(
   if (verse.kind === 'prose') {
     // The katha body IS the text, so it is 'verse' and must not sit behind readMeaning —
     // gating it there would make every katha page silent.
-    const body = commentaryByLang(lang, verse.bodyHi, verse.bodyEn);
+    const body = commentaryByLang(lang, verse.bodyHi, verse.bodyEn, verse.nativeBody);
     for (const paragraph of body) push('verse', paragraph);
     return chunks;
   }

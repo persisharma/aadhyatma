@@ -36,7 +36,7 @@ export type GitaSaarChapterSummary = {
 };
 
 /** One page of the saar reader — a Gita verse read inside a theme. */
-export type GitaSaarVerse = {
+export type GitaSaarVerse = import('../../utils/regionalMeanings').RegionalMeanings & {
   /** `saar-<theme>-<gitaChapter>-<gitaVerse>` — stable across reorders inside a theme. */
   id: string;
   /** The theme's chapter number (position in the manifest). */
@@ -147,12 +147,16 @@ export function getGitaSaarChapter(chapter: number): GitaSaarChapter {
   if (!theme) {
     throw new Error(`gita-saar: theme '${summary.id}' is not in the verified registry`);
   }
+  // The same Gita verse can have a different summary in each theme.
+  const summaries: Record<string, import('../../utils/regionalMeanings').RegionalMeanings> = require('./meanings.json').summaries;
   const verses: GitaSaarVerse[] = [];
   theme.groups.forEach((group, groupIndex) => {
     group.verses.forEach((entry, i) => {
       const corpus = resolveGitaSaarRef(entry.ref);
+      const id = `saar-${theme.id}-${entry.ref.chapter}-${entry.ref.verse}`;
       verses.push({
-        id: `saar-${theme.id}-${entry.ref.chapter}-${entry.ref.verse}`,
+        id,
+        ...summaries[id],
         chapter,
         number: verses.length + 1,
         gitaChapter: entry.ref.chapter,

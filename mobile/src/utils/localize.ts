@@ -108,9 +108,11 @@ export function meaningByLang(
 export function commentaryByLang(
   lang: Lang,
   commentaryHi: readonly string[],
-  commentaryEn: readonly string[]
+  commentaryEn: readonly string[],
+  native?: import('./regionalMeanings').RegionalBody
 ): readonly string[] {
   if (lang === 'en') return commentaryEn;
+  if (lang !== 'hi' && native?.[lang]) return native[lang];
   if (isRescriptLang(lang)) return commentaryHi.map((p) => transliterateDevanagari(p, lang));
   return commentaryHi; // 'hi'
 }

@@ -83,7 +83,7 @@ export type ShareableVerse = {
 };
 
 /** One block of shareable prose; `en` may be empty, in which case `hi` is used. */
-export type ShareableProseBlock = { kind: 'heading' | 'para'; hi: string; en: string };
+export type ShareableProseBlock = { kind: 'heading' | 'para'; hi: string; en: string } & Partial<LocalizedStrings>;
 
 /**
  * One choice of how much to share — "this part" or "the whole katha" (design.md §39.5).
@@ -471,7 +471,7 @@ function resolveScopes(content: ShareableProse, lang: Lang): ResolvedScope[] {
       firstLineEn: scope.titleEn?.trim() ? scope.titleEn : (scope.titleHi ?? fallbackEn),
       pagination: prepared ? { pages: prepared.pages, truncated: false, budgetDp: 0 } : paginateProse({
         title: scope.titleHi ? t(scope.titleHi, scope.titleEn) : null,
-        blocks: scope.blocks.map((b) => ({ kind: b.kind, text: t(b.hi, b.en) })),
+        blocks: scope.blocks.map((b) => ({ kind: b.kind, text: ((lang !== 'hi' && lang !== 'en') && b[lang]) || t(b.hi, b.en) })),
         lang,
       }),
     };

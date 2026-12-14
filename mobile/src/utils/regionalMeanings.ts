@@ -16,3 +16,27 @@ export function regionalMeanings(row: object): RegionalMeanings {
   }
   return fields;
 }
+
+export type RegionalBody = Partial<Record<'gu' | 'kn' | 'mr' | 'te', readonly string[]>>;
+
+/** Garud Puran stores its paragraphs twice. Only project a meaning onto the
+ * actual body when both source fields and every paragraph boundary agree. */
+export function regionalBody(
+  row: object,
+  hi: readonly string[],
+  en: readonly string[]
+): RegionalBody {
+  const source = row as { meaningHi?: string; meaningEn?: string };
+  if (source.meaningHi !== hi.join('\n\n') || source.meaningEn !== en.join('\n\n')) return {};
+  const fields = regionalMeanings(row);
+  const body: RegionalBody = {};
+  for (const [lang, text] of [
+    ['gu', fields.meaningGu], ['kn', fields.meaningKn], ['mr', fields.meaningMr], ['te', fields.meaningTe],
+  ] as const) {
+    const parts = text?.split('\n\n');
+    if (parts && parts.length === hi.length && parts.length === en.length && parts.every(p => p.trim())) {
+      body[lang] = parts;
+    }
+  }
+  return body;
+}

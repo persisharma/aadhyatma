@@ -1,7 +1,7 @@
 import manifest from './chapters-manifest.json';
 
 export type GarudPuranArtId = 'cover' | 'daan' | 'babhruvahana' | 'five-pretas' | 'viravahana' | 'sita-ancestors' | 'ancestors' | 'yama' | 'vaitarani';
-export type GarudPuranPage = {
+export type GarudPuranPage = import('../../utils/regionalMeanings').RegionalMeanings & {
   id: string;
   chapter: number;
   number: number;

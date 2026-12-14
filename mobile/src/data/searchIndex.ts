@@ -1104,6 +1104,7 @@ function pushJapam(out: SearchVerseEntry[], entry: LibraryEntry) {
       linesEn: mantra.linesEn,
       meaningHi: mantra.meaningHi,
       meaningEn: mantra.meaningEn,
+      regional: Object.values(regionalMeanings(mantra)),
     })
   );
 }

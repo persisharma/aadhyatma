@@ -44,7 +44,8 @@ import LanguageToggle from '@/components/LanguageToggle';
 import ReadingProgressBar from '@/components/ReadingProgressBar';
 import AddToRoutineButton from '@/components/AddToRoutineButton';
 import { clampIndex } from '@/utils/clamp';
-import { contentByLang, pick } from '@/utils/localize';
+import { regionalMeanings } from '@/utils/regionalMeanings';
+import { contentByLang, pick, meaningByLang } from '@/utils/localize';
 import ReaderHeader from '@/components/ReaderHeader';
 import ReaderPageCounter from '@/components/ReaderPageCounter';
 import { useReaderJump } from './_useReaderJump';
@@ -530,8 +531,19 @@ export default function GitaSaarReaderScreen({ navigation, route }: Props) {
                         <ShareButton
                           busy={shareBusy}
                           onPress={() => {
+                            const summaries = regionalMeanings(item);
+                            if (isLastPage) {
+                              for (const [key, language] of [
+                                ['meaningGu', 'gu'], ['meaningKn', 'kn'], ['meaningMr', 'mr'], ['meaningTe', 'te'],
+                              ] as const) {
+                                if (summaries[key]) {
+                                  summaries[key] += '\n\n' + meaningByLang(language, chapter.closingHi, chapter.closingEn);
+                                }
+                              }
+                            }
                             share(
                               {
+                                ...summaries,
                                 sourceId: SOURCE_ID,
                                 verseIndex: verseIdx,
                                 sectionNameHi: `${gitaSaarTitleHi} · ${chapter.titleHi}`,

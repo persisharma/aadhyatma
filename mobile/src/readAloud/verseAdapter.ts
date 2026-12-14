@@ -10,6 +10,8 @@
  * crash.
  */
 
+import { regionalBody, type RegionalBody } from '../utils/regionalMeanings';
+
 /** A verse (or prose section) reduced to the fields speech cares about. */
 export type ReadableVerse =
   | {
@@ -36,6 +38,7 @@ export type ReadableVerse =
       /** Vrat-katha body paragraphs — the section *is* the text. */
       bodyHi: readonly string[];
       bodyEn: readonly string[];
+      nativeBody?: RegionalBody;
     };
 
 function isRecord(v: unknown): v is Record<string, unknown> {
@@ -70,7 +73,8 @@ export function toReadableVerse(item: unknown): ReadableVerse | null {
     const bodyHi = stringArray(item.bodyHi);
     const bodyEn = stringArray(item.bodyEn);
     if (bodyHi.length === 0 && bodyEn.length === 0) return null;
-    return { kind: 'prose', bodyHi, bodyEn };
+    const nativeBody = regionalBody(item, bodyHi, bodyEn);
+    return { kind: 'prose', bodyHi, bodyEn, ...(Object.keys(nativeBody).length ? { nativeBody } : {}) };
   }
 
   // Devanagari lines live under `sanskrit` (Gita, stotrams) or `lines` (everything else).
