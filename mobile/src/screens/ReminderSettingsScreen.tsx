@@ -1,3 +1,4 @@
+import ReminderCentre from '@/components/study/ReminderCentre';
 import React, { useCallback } from 'react';
 import {
   Linking,
@@ -47,6 +48,7 @@ export default function ReminderSettingsScreen({ navigation }: Props) {
     permissionStatus,
     canAskAgain,
     isLoading,
+    retryVerseSchedule,
     setDailyVerseEnabled,
     setFestiveRemindersEnabled,
     setTimes,
@@ -231,6 +233,8 @@ export default function ReminderSettingsScreen({ navigation }: Props) {
           ]}
           showsVerticalScrollIndicator={false}
         >
+          <ReminderCentre blocked={permissionStatus!=='granted'} daily={prefs.dailyVerseEnabled} festive={prefs.festiveRemindersEnabled}
+            retry={retryVerseSchedule} alarms={()=>navigation.navigate('JapamAlarms')} edit={()=>scrollNodeIntoView(remindersScrollRef,reminderToggleRef)}/>
           {/* Daily verse toggle */}
           <View
             ref={reminderToggleRef}

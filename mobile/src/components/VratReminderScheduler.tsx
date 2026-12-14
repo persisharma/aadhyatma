@@ -1,3 +1,4 @@
+import {onScheduleRefresh} from '@/notifications/scheduleAudit';
 import { civilToday } from "@/panchang/civilTime";
 import { useEffect, useRef, useState } from 'react';
 import { AppState, type AppStateStatus } from 'react-native';
@@ -46,6 +47,7 @@ export default function VratReminderScheduler() {
   const { location, isLoading: locationLoading } = usePanchangLocation();
   const hydrated = usePanchangCalendarHydrated();
   const [foregroundTick, setForegroundTick] = useState(0);
+  useEffect(()=>onScheduleRefresh(()=>setForegroundTick(n=>n+1)),[]);
   const [revision, setRevision] = useState(0);
   useEffect(() => subscribeObservanceStore(() => setRevision(n => n + 1)), []);
   useEffect(() => {

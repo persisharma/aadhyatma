@@ -1,6 +1,6 @@
 import React from 'react';
 import { Modal, Pressable, ScrollView, Text, View, KeyboardAvoidingView, Platform } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
 import { scriptTitleFont, scriptBodyFont } from '@/utils/langType';
@@ -121,7 +121,7 @@ export function Sheet({
 }) {
   const { colors } = useTheme();
   const t = useCopy();
-  const insets = useSafeAreaInsets();
+  const insets = React.useContext(SafeAreaInsetsContext) ?? { bottom: 0 };
   return (
     <Modal transparent animationType="slide" onRequestClose={close} visible>
       <KeyboardAvoidingView

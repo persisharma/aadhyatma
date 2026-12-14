@@ -1,3 +1,4 @@
+import {onScheduleRefresh} from '@/notifications/scheduleAudit';
 import { civilToday } from "@/panchang/civilTime";
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { AppState, type AppStateStatus } from 'react-native';
@@ -52,6 +53,7 @@ export default function FestiveReminderScheduler() {
   const snapshot = useSyncExternalStore(subscribeReminderScope, getReminderScope);
   const scope = snapshot?.system === calendarSystem ? snapshot : null;
   const [foregroundTick, setForegroundTick] = useState(0);
+  useEffect(()=>onScheduleRefresh(()=>setForegroundTick(n=>n+1)),[]);
   const appStateRef = useRef<AppStateStatus>(AppState.currentState);
 
   useEffect(() => {

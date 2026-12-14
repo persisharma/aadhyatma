@@ -22,6 +22,7 @@ const GitaReaderScreen = lazyScreen('GitaReader', 3, () => import('@/screens/Git
 // keeps enrolment to exactly once and leaves `getComponent` a plain reference,
 // so rendering the navigator still evaluates no destination module.
 const loadProfileRoute = prefetchedRoute('Profile', 3, () => require('@/screens/ProfileScreen').default);
+const loadBackupRoute = () => require('@/screens/BackupScreen').default;
 const loadWishlistRoute = prefetchedRoute('Wishlist', 3, () => require('@/screens/WishlistScreen').default);
 const loadRemindersRoute = prefetchedRoute('Reminders', 3, () => require('@/screens/ReminderSettingsScreen').default);
 const loadJapamAlarmsRoute = prefetchedRoute('JapamAlarms', 3, () => require('@/screens/JapamAlarmsScreen').default);
@@ -67,6 +68,7 @@ export default function MoreStackNavigator() {
     >
       <Stack.Screen name="MoreHome" component={MoreScreen} />
       <Stack.Screen name="Profile" getComponent={loadProfileRoute} />
+      <Stack.Screen name="Backup" getComponent={loadBackupRoute} />
       <Stack.Screen name="Wishlist" getComponent={loadWishlistRoute} />
       <Stack.Screen name="Reminders" getComponent={loadRemindersRoute} />
       <Stack.Screen name="JapamAlarms" getComponent={loadJapamAlarmsRoute} />
