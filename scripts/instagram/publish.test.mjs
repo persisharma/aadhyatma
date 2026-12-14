@@ -220,6 +220,10 @@ test('Cloudflare KV store reads, writes and reports failures without leaking the
   assert.equal(await store.readNextMetaSync(), now + minute);
   await store.publish(makeSnapshot([photo], selection));
   assert.equal(parseInstagramSnapshot(values.get(INSTAGRAM_FEED_KEY))?.item?.id, photo.id);
+  assert.equal(await store.readToken(), undefined);
+  await store.writeToken('v1.sealed.value');
+  assert.equal(await store.readToken(), 'v1.sealed.value');
+  assert.equal(values.get('instagram-token-v1'), 'v1.sealed.value');
   values.set('instagram-meta-next-sync-v1', 'soon');
   await assert.rejects(store.readNextMetaSync(), /rate state is invalid/);
 

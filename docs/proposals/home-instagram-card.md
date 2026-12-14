@@ -50,13 +50,14 @@ Cloudflare serves the public feed from the existing `vedansh.app` zone. The sche
 
 ## Configure the live feed
 
-1. In Meta for Developers, connect the public Creator account to Instagram Login with `instagram_business_basic`. Confirm that `/me?fields=user_id,username` returns the expected account and that its media collection returns the needed fields. Put the access token in the GitHub `instagram-feed` environment secret `INSTAGRAM_ACCESS_TOKEN`. Record its expiry and rotate the secret before expiry. The app does not receive the token.
+1. In Meta for Developers, connect the public Creator account to Instagram Login with `instagram_business_basic`. Confirm that `/me?fields=user_id,username` returns the expected account and that its media collection returns the needed fields. Put the access token in the GitHub `instagram-feed` environment secret `INSTAGRAM_ACCESS_TOKEN`. The token lasts 60 days, so the publisher renews it weekly (see [Token renewal](#token-renewal)) and the secret only seeds the first run. The app does not receive the token.
 2. The feed runs on Cloudflare, in the same account as the website and CDN. [wrangler.toml](../../scripts/instagram/wrangler.toml) binds [the Worker](../../scripts/instagram/feed-worker.mjs) to the KV namespace `vedansh-instagram-feed` and routes only `vedansh.app/mobile/social/instagram-latest.json` to it. The website keeps every other path. After changing the Worker, deploy from `scripts/instagram/` with `npx wrangler@4 deploy` and re-run the probe below. The Worker reads `home-social-banner-enabled` before the calendar and `instagram-latest-v1`. Expect 204 when disabled or empty, 200 when enabled with a snapshot and 503 on a KV failure.
 3. Create the GitHub `instagram-feed` environment and restrict it to `main`. The publisher writes KV through the Cloudflare REST API with `CLOUDFLARE_API_TOKEN`, which needs **Workers KV Storage: Edit** on the account. An environment secret of that name overrides the repository secret, so a token limited to KV can replace a broader one without a code change. Set the values below. The scheduled workflow targets roughly 30-minute intervals.
 
 | GitHub setting | Value |
 | --- | --- |
-| Environment secret `INSTAGRAM_ACCESS_TOKEN` | Instagram Login token for `@vedansh.app` |
+| Environment secret `INSTAGRAM_ACCESS_TOKEN` | Instagram Login token for `@vedansh.app`. Seeds the first run; replace it only if renewal has lapsed. |
+| Environment secret `INSTAGRAM_TOKEN_KEY` | 32 random bytes in base64 (`openssl rand -base64 32`). Encrypts the renewed token in KV. Without it the publisher uses `INSTAGRAM_ACCESS_TOKEN` unchanged and the token expires after 60 days. |
 | Secret `CLOUDFLARE_API_TOKEN` | Cloudflare API token with Workers KV Storage: Edit |
 | Repository variable `CLOUDFLARE_ACCOUNT_ID` | Cloudflare account that owns the namespace |
 | Environment variable `INSTAGRAM_KV_NAMESPACE_ID` | ID of the `vedansh-instagram-feed` namespace, as in wrangler.toml |
@@ -83,6 +84,16 @@ On the Workers Free plan the account gets 100,000 Worker requests and 100,000 KV
 The sync uses the same 48-hour cutoff as Home. A recent owner-confirmed reel can be looked up by ID if it was created outside the account-media window. Meta's timestamp is the media creation time. In `verified-account-media` mode a reel is public only when Meta reports `is_shared_to_feed` as `true`; an owner confirmation still overrides it. On 14 Dec 2026 the account's 22 most recent items were compared with the public Reels tab: all 10 reels on the tab reported `true`, and all 8 reels absent from it, including a logged trial, reported `false`. A trial promoted to everyone reported `true` and keeps its creation time, so it shows only for what is left of its 48 hours. Repeat this comparison if a trial reel ever appears on Home, and fall back to `confirmed-only` meanwhile. Photos and carousels continue to sync automatically in both modes.
 
 After verifying the fixture and the live JSON response, set `EXPO_PUBLIC_INSTAGRAM_FEED_URL` to that exact HTTPS route in the intended app build or update environment. A missing URL leaves the mobile card disabled. Use the [Cloudflare KV switch](#switch-the-entire-home-banner-on-or-off) for day-to-day control. The workflow's optional `clear` mode empties the snapshot without changing the switch.
+
+### Token renewal
+
+Meta's long-lived Instagram token expires after 60 days, and renewing it returns a different token (checked on 14 Dec 2026; the earlier token keeps working until its own expiry). GitHub Actions cannot rewrite its own secrets, so the publisher keeps the newest token in the feed's KV namespace under `instagram-token-v1`, encrypted with AES-256-GCM using `INSTAGRAM_TOKEN_KEY`. The Worker never reads that key, and the KV dashboard shows only ciphertext.
+
+- Each sync uses the stored token. When it is seven days old the publisher renews it first, one extra Meta request a week inside the same cooldown guard.
+- A failed renewal keeps the current token and retries on the next run. Renewal has about seven weeks of retries before a token expires.
+- Replacing `INSTAGRAM_ACCESS_TOKEN` in GitHub takes over from the stored token on the next run. Do this only if the sync starts failing with an Instagram authorization error.
+- Changing or losing `INSTAGRAM_TOKEN_KEY` makes the stored token unreadable; the publisher then starts again from `INSTAGRAM_ACCESS_TOKEN`.
+- Meta accepts the token for renewal only as a query parameter. The publisher never logs that URL.
 
 ### Meta request budget
 
