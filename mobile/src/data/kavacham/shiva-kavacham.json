@@ -18,63 +18,99 @@
       "lines": ["शिरो मे ईश्वरः पातु ललाटं पार्वतीपतिः।", "नेत्रे मे त्रिपुरारिश्च हृदयं विश्वनाथकः॥"],
       "linesEn": ["śiro me īśvaraḥ pātu lalāṭaṃ pārvatī-patiḥ", "netre me tripurāriśca hṛdayaṃ viśvanāthakaḥ"],
       "meaningHi": "ईश्वर मेरे शिर की रक्षा करें, पार्वतीपति ललाट की; त्रिपुरारि मेरे नेत्रों की और विश्वनाथ मेरे हृदय की रक्षा करें।",
-      "meaningEn": "May Ishvara protect my head, Parvati's Lord my forehead; may Tripurari guard my eyes and Vishvanatha my heart."
+      "meaningEn": "May Ishvara protect my head, Parvati's Lord my forehead; may Tripurari guard my eyes and Vishvanatha my heart.",
+      "meaningGu": "ઈશ્વર મારા માથાનું, પાર્વતીપતિ કપાળનું, ત્રિપુરારિ આંખોનું અને વિશ્વનાથ હૃદયનું રક્ષણ કરે.",
+      "meaningKn": "ಈಶ್ವರನು ನನ್ನ ತಲೆಯನ್ನು, ಪಾರ್ವತೀಪತಿ ಹಣೆಯನ್ನು, ತ್ರಿಪುರಾರಿ ಕಣ್ಣುಗಳನ್ನು ಮತ್ತು ವಿಶ್ವನಾಥನು ಹೃದಯವನ್ನು ಕಾಪಾಡಲಿ.",
+      "meaningMr": "ईश्वर माझ्या मस्तकाचे, पार्वतीपती कपाळाचे, त्रिपुरारी डोळ्यांचे आणि विश्वनाथ हृदयाचे रक्षण करोत.",
+      "meaningTe": "ఈశ్వరుడు నా తలను, పార్వతీపతి నుదుటిని, త్రిపురారి కళ్లను, విశ్వనాథుడు హృదయాన్ని కాపాడుగాక."
     },
     {
       "id": "shiva-kavacham-2", "number": 2, "labelHi": "श्लोक · २", "labelEn": "Shloka · 2",
       "lines": ["कण्ठं पातु वृषध्वजः स्कन्धौ मे भूतनायकः।", "बाहू मे पातु शूलीशः कक्षौ कालभैरवः॥"],
       "linesEn": ["kaṇṭhaṃ pātu vṛṣadhvajaḥ skandhau me bhūta-nāyakaḥ", "bāhū me pātu śūlīśaḥ kakṣau kāla-bhairavaḥ"],
       "meaningHi": "वृषध्वज मेरे कण्ठ की रक्षा करें, भूतनायक मेरे कन्धों की; शूली (शूलधारी) मेरी भुजाओं की और कालभैरव मेरी काखों (कक्षों) की रक्षा करें।",
-      "meaningEn": "May the bull-bannered One protect my throat, the Lord of beings my shoulders; may the trident-bearer guard my arms and Kala-bhairava my sides."
+      "meaningEn": "May the bull-bannered One protect my throat, the Lord of beings my shoulders; may the trident-bearer guard my arms and Kala-bhairava my sides.",
+      "meaningGu": "વૃષધ્વજ મારા કંઠનું, ભૂતનાયક ખભાનું, શૂલધારી ભુજાઓનું અને કાળભૈરવ બગલોનું રક્ષણ કરે.",
+      "meaningKn": "ವೃಷಧ್ವಜನು ನನ್ನ ಕಂಠವನ್ನು, ಭೂತನಾಯಕ ಹೆಗಲುಗಳನ್ನು, ಶೂಲಧಾರಿ ತೋಳುಗಳನ್ನು ಮತ್ತು ಕಾಲಭೈರವನು ಕಂಕುಳಗಳನ್ನು ಕಾಪಾಡಲಿ.",
+      "meaningMr": "वृषध्वज माझ्या कंठाचे, भूतनायक खांद्यांचे, शूलधारी बाहूंचे आणि काळभैरव काखांचे रक्षण करोत.",
+      "meaningTe": "వృషధ్వజుడు నా కంఠాన్ని, భూతనాయకుడు భుజాలను, శూలధారి బాహువులను, కాలభైరవుడు చంకలను కాపాడుగాక."
     },
     {
       "id": "shiva-kavacham-3", "number": 3, "labelHi": "श्लोक · ३", "labelEn": "Shloka · 3",
       "lines": ["हस्तौ मे पातु गिरिशः उदरं भैरवः सदा।", "नाभिं पातु विरूपाक्षः कटिं मे सर्वगोऽव्ययः॥"],
       "linesEn": ["hastau me pātu giriśaḥ udaraṃ bhairavaḥ sadā", "nābhiṃ pātu virūpākṣaḥ kaṭiṃ me sarvago'vyayaḥ"],
       "meaningHi": "गिरिश मेरे हाथों की रक्षा करें, भैरव सदा मेरे उदर की; विरूपाक्ष मेरी नाभि की और सर्वव्यापी अव्यय मेरी कटि की रक्षा करें।",
-      "meaningEn": "May Girisha protect my hands, Bhairava ever my belly; may Virupaksha guard my navel and the all-pervading imperishable One my waist."
+      "meaningEn": "May Girisha protect my hands, Bhairava ever my belly; may Virupaksha guard my navel and the all-pervading imperishable One my waist.",
+      "meaningGu": "ગિરિશ મારા હાથનું, ભૈરવ સદા પેટનું, વિરૂપાક્ષ નાભિનું અને સર્વવ્યાપી અવિનાશી પ્રભુ કમરનું રક્ષણ કરે.",
+      "meaningKn": "ಗಿರೀಶನು ನನ್ನ ಕೈಗಳನ್ನು, ಭೈರವನು ಸದಾ ಹೊಟ್ಟೆಯನ್ನು, ವಿರೂಪಾಕ್ಷನು ಹೊಕ್ಕುಳನ್ನು ಮತ್ತು ಸರ್ವವ್ಯಾಪಿಯಾದ ಅವಿನಾಶಿ ಪ್ರಭು ಸೊಂಟವನ್ನು ಕಾಪಾಡಲಿ.",
+      "meaningMr": "गिरीश माझ्या हातांचे, भैरव सदैव पोटाचे, विरूपाक्ष नाभीचे आणि सर्वव्यापी अविनाशी प्रभू कमरेचे रक्षण करोत.",
+      "meaningTe": "గిరీశుడు నా చేతులను, భైరవుడు ఎల్లప్పుడూ కడుపును, విరూపాక్షుడు నాభిని, సర్వవ్యాపి అయిన అవినాశి నడుమును కాపాడుగాక."
     },
     {
       "id": "shiva-kavacham-4", "number": 4, "labelHi": "श्लोक · ४", "labelEn": "Shloka · 4",
       "lines": ["ऊरू मे पातु कूर्माङ्गः जानुनी सर्वतोमुखः।", "जङ्घे मे पातु डमरुधारी पादौ मृत्युञ्जयः॥"],
       "linesEn": ["ūrū me pātu kūrmāṅgaḥ jānunī sarvatomukhaḥ", "jaṅghe me pātu ḍamaru-dhārī pādau mṛtyuñjayaḥ"],
       "meaningHi": "कूर्माङ्ग मेरी ऊरुओं की रक्षा करें, सर्वतोमुख घुटनों की; डमरुधारी मेरी पिंडलियों की और मृत्युञ्जय मेरे चरणों की रक्षा करें।",
-      "meaningEn": "May Kurmanga protect my thighs, the all-facing One my knees; may the drum-bearer guard my shanks and Mrityunjaya my feet."
+      "meaningEn": "May Kurmanga protect my thighs, the all-facing One my knees; may the drum-bearer guard my shanks and Mrityunjaya my feet.",
+      "meaningGu": "કૂર્માંગ મારી સાથળોનું, સર્વતોમુખ ઘૂંટણનું, ડમરુધારી પિંડીઓનું અને મૃત્યુંજય ચરણોનું રક્ષણ કરે.",
+      "meaningKn": "ಕೂರ್ಮಾಂಗನು ನನ್ನ ತೊಡೆಗಳನ್ನು, ಸರ್ವತೋಮುಖನು ಮೊಣಕಾಲುಗಳನ್ನು, ಡಮರುಧಾರಿ ಮೀನಖಂಡಗಳನ್ನು ಮತ್ತು ಮೃತ್ಯುಂಜಯನು ಪಾದಗಳನ್ನು ಕಾಪಾಡಲಿ.",
+      "meaningMr": "कूर्मांग माझ्या मांड्यांचे, सर्वतोमुख गुडघ्यांचे, डमरूधारी पोटऱ्यांचे आणि मृत्युंजय पावलांचे रक्षण करोत.",
+      "meaningTe": "కూర్మాంగుడు నా తొడలను, సర్వతోముఖుడు మోకాళ్లను, ఢమరుకధారి పిక్కలను, మృత్యుంజయుడు పాదాలను కాపాడుగాక."
     },
     {
       "id": "shiva-kavacham-5", "number": 5, "labelHi": "श्लोक · ५", "labelEn": "Shloka · 5",
       "lines": ["सर्वाङ्गं पातु कालाग्निरुद्रः सर्वत्र सर्वदा।", "प्राच्यां पातु महादेवः आग्नेय्यां पातु भैरवः॥"],
       "linesEn": ["sarvāṅgaṃ pātu kālāgni-rudraḥ sarvatra sarvadā", "prācyāṃ pātu mahādevaḥ āgneyyāṃ pātu bhairavaḥ"],
       "meaningHi": "कालाग्निरुद्र मेरे सम्पूर्ण शरीर की सर्वत्र और सर्वदा रक्षा करें। पूर्व दिशा में महादेव रक्षा करें और आग्नेय कोण में भैरव।",
-      "meaningEn": "May Kalagni-rudra protect my whole body, everywhere and always. In the east may Mahadeva protect me, and in the south-east Bhairava."
+      "meaningEn": "May Kalagni-rudra protect my whole body, everywhere and always. In the east may Mahadeva protect me, and in the south-east Bhairava.",
+      "meaningGu": "કાલાગ્નિરુદ્ર મારા આખા શરીરનું સર્વત્ર અને સદા રક્ષણ કરે. પૂર્વમાં મહાદેવ અને અગ્નિ ખૂણામાં ભૈરવ મારી રક્ષા કરે.",
+      "meaningKn": "ಕಾಲಾಗ್ನಿರುದ್ರನು ನನ್ನ ಇಡೀ ದೇಹವನ್ನು ಎಲ್ಲೆಡೆ ಸದಾ ಕಾಪಾಡಲಿ. ಪೂರ್ವದಲ್ಲಿ ಮಹಾದೇವನು ಮತ್ತು ಆಗ್ನೇಯದಲ್ಲಿ ಭೈರವನು ನನ್ನನ್ನು ರಕ್ಷಿಸಲಿ.",
+      "meaningMr": "कालाग्निरुद्र माझ्या संपूर्ण देहाचे सर्वत्र आणि सदैव रक्षण करोत. पूर्वेला महादेव आणि आग्नेयेला भैरव माझे रक्षण करोत.",
+      "meaningTe": "కాలాగ్నిరుద్రుడు నా శరీరమంతటినీ అన్నిచోట్లా ఎల్లప్పుడూ కాపాడుగాక. తూర్పున మహాదేవుడు, ఆగ్నేయంలో భైరవుడు నన్ను రక్షించుగాక."
     },
     {
       "id": "shiva-kavacham-6", "number": 6, "labelHi": "श्लोक · ६", "labelEn": "Shloka · 6",
       "lines": ["दक्षिणे पातु वीरेशः नैरृत्यां पातु भूतपः।", "पश्चिमे पातु गिरिशः वायव्यां पातु शंकरः॥"],
       "linesEn": ["dakṣiṇe pātu vīreśaḥ nairṛtyāṃ pātu bhūtapaḥ", "paścime pātu giriśaḥ vāyavyāṃ pātu śaṅkaraḥ"],
       "meaningHi": "दक्षिण में वीरेश रक्षा करें, नैरृत्य कोण में भूतप; पश्चिम में गिरिश और वायव्य कोण में शंकर रक्षा करें।",
-      "meaningEn": "In the south may Viresha protect me, in the south-west Bhutapa; in the west Girisha, and in the north-west Shankara."
+      "meaningEn": "In the south may Viresha protect me, in the south-west Bhutapa; in the west Girisha, and in the north-west Shankara.",
+      "meaningGu": "દક્ષિણમાં વીરેશ, નૈર્ઋત્યમાં ભૂતપ, પશ્ચિમમાં ગિરિશ અને વાયવ્યમાં શંકર મારું રક્ષણ કરે.",
+      "meaningKn": "ದಕ್ಷಿಣದಲ್ಲಿ ವೀರೇಶನು, ನೈಋತ್ಯದಲ್ಲಿ ಭೂತಪನು, ಪಶ್ಚಿಮದಲ್ಲಿ ಗಿರೀಶನು ಮತ್ತು ವಾಯವ್ಯದಲ್ಲಿ ಶಂಕರನು ನನ್ನನ್ನು ಕಾಪಾಡಲಿ.",
+      "meaningMr": "दक्षिणेला वीरेश, नैऋत्येला भूतप, पश्चिमेला गिरीश आणि वायव्येला शंकर माझे रक्षण करोत.",
+      "meaningTe": "దక్షిణాన వీరేశుడు, నైరుతిలో భూతపుడు, పడమరన గిరీశుడు, వాయవ్యంలో శంకరుడు నన్ను కాపాడుగాక."
     },
     {
       "id": "shiva-kavacham-7", "number": 7, "labelHi": "श्लोक · ७", "labelEn": "Shloka · 7",
       "lines": ["उत्तरे पातु विश्वेशः ऐशान्यां पातु ईश्वरः।", "ऊर्ध्वं पातु विरूपाक्षः अधः पातु महेश्वरः॥"],
       "linesEn": ["uttare pātu viśveśaḥ aiśānyāṃ pātu īśvaraḥ", "ūrdhvaṃ pātu virūpākṣaḥ adhaḥ pātu maheśvaraḥ"],
       "meaningHi": "उत्तर में विश्वेश रक्षा करें, ईशान कोण में ईश्वर; ऊपर की ओर विरूपाक्ष और नीचे की ओर महेश्वर रक्षा करें।",
-      "meaningEn": "In the north may Vishvesha protect me, in the north-east Ishvara; above may Virupaksha, and below Maheshvara, guard me."
+      "meaningEn": "In the north may Vishvesha protect me, in the north-east Ishvara; above may Virupaksha, and below Maheshvara, guard me.",
+      "meaningGu": "ઉત્તરમાં વિશ્વેશ, ઈશાનમાં ઈશ્વર, ઉપર વિરૂપાક્ષ અને નીચે મહેશ્વર મારું રક્ષણ કરે.",
+      "meaningKn": "ಉತ್ತರದಲ್ಲಿ ವಿಶ್ವೇಶನು, ಈಶಾನ್ಯದಲ್ಲಿ ಈಶ್ವರನು, ಮೇಲೆ ವಿರೂಪಾಕ್ಷನು ಮತ್ತು ಕೆಳಗೆ ಮಹೇಶ್ವರನು ನನ್ನನ್ನು ಕಾಪಾಡಲಿ.",
+      "meaningMr": "उत्तरेला विश्वेश, ईशान्येला ईश्वर, वर विरूपाक्ष आणि खाली महेश्वर माझे रक्षण करोत.",
+      "meaningTe": "ఉత్తరాన విశ్వేశుడు, ఈశాన్యంలో ఈశ్వరుడు, పైన విరూపాక్షుడు, కింద మహేశ్వరుడు నన్ను కాపాడుగాక."
     },
     {
       "id": "shiva-kavacham-8", "number": 8, "labelHi": "श्लोक · ८", "labelEn": "Shloka · 8",
       "lines": ["एतत्ते कवचं पुण्यं देवानामपि दुर्लभम्।", "यः पठेच्छिवभक्तश्च सिद्ध्यन्ति कवचं ध्रुवम्॥"],
       "linesEn": ["etat-te kavacaṃ puṇyaṃ devānām-api durlabham", "yaḥ paṭhec-chiva-bhaktaśca sidhyanti kavacaṃ dhruvam"],
       "meaningHi": "यह पवित्र कवच देवताओं के लिए भी दुर्लभ है। जो शिवभक्त इसका पाठ करता है, उसे यह कवच निश्चय ही सिद्ध होता है।",
-      "meaningEn": "This holy armour is hard to obtain even for the gods. The devotee of Shiva who recites it — for him the armour surely becomes efficacious."
+      "meaningEn": "This holy armour is hard to obtain even for the gods. The devotee of Shiva who recites it — for him the armour surely becomes efficacious.",
+      "meaningGu": "આ પવિત્ર કવચ દેવોને પણ દુર્લભ છે. તેનો પાઠ કરનાર શિવભક્તને કવચ અવશ્ય સિદ્ધ થાય છે એવું સ્તોત્ર કહે છે.",
+      "meaningKn": "ಈ ಪವಿತ್ರ ಕವಚ ದೇವತೆಗಳಿಗೂ ದುರ್ಲಭ. ಇದನ್ನು ಪಠಿಸುವ ಶಿವಭಕ್ತನಿಗೆ ಕವಚವು ಖಂಡಿತ ಸಿದ್ಧಿಸುತ್ತದೆ ಎಂದು ಸ್ತೋತ್ರ ಹೇಳುತ್ತದೆ.",
+      "meaningMr": "हे पवित्र कवच देवांनाही दुर्लभ आहे. याचे पठण करणाऱ्या शिवभक्ताला कवच नक्की सिद्ध होते असे स्तोत्र सांगते.",
+      "meaningTe": "ఈ పవిత్ర కవచం దేవతలకు కూడా దుర్లభం. దీన్ని పఠించే శివభక్తునికి కవచం తప్పక సిద్ధిస్తుందని స్తోత్రం చెబుతుంది."
     },
     {
       "id": "shiva-kavacham-9", "number": 9, "labelHi": "श्लोक · ९", "labelEn": "Shloka · 9",
       "lines": ["महादेवप्रसादेन सर्वरक्षाफलं लभेत्।", "यं यं कामयते कामं तं तं प्राप्नोत्यसंशयम्॥"],
       "linesEn": ["mahādeva-prasādena sarva-rakṣā-phalaṃ labhet", "yaṃ yaṃ kāmayate kāmaṃ taṃ taṃ prāpnoty-asaṃśayam"],
       "meaningHi": "महादेव की कृपा से (साधक) सर्व रक्षा का फल प्राप्त करता है। वह जो-जो कामना करता है, उन-उन कामनाओं को निःसन्देह प्राप्त करता है।",
-      "meaningEn": "By the grace of Mahadeva one obtains the fruit of all-round protection. Whatever desire he cherishes, that he attains without doubt."
+      "meaningEn": "By the grace of Mahadeva one obtains the fruit of all-round protection. Whatever desire he cherishes, that he attains without doubt.",
+      "meaningGu": "ફળશ્રુતિ અનુસાર મહાદેવની કૃપાથી સાધકને ચારે તરફથી રક્ષણ મળે છે અને તેની દરેક મનોકામના અવશ્ય પૂરી થાય છે.",
+      "meaningKn": "ಫಲಶ್ರುತಿಯ ಪ್ರಕಾರ ಮಹಾದೇವನ ಕೃಪೆಯಿಂದ ಸಾಧಕನಿಗೆ ಎಲ್ಲ ಕಡೆಯಿಂದ ರಕ್ಷಣೆ ದೊರೆಯುತ್ತದೆ ಮತ್ತು ಅವನ ಎಲ್ಲ ಇಚ್ಛೆಗಳೂ ಖಂಡಿತ ಈಡೇರುತ್ತವೆ.",
+      "meaningMr": "फलश्रुतीनुसार महादेवाच्या कृपेने साधकाला सर्व बाजूंनी संरक्षण लाभते आणि त्याच्या सर्व मनोकामना निश्चित पूर्ण होतात.",
+      "meaningTe": "ఫలశ్రుతి ప్రకారం మహాదేవుని కృపతో సాధకునికి అన్ని వైపులా రక్షణ లభిస్తుంది. అతని కోరికలన్నీ తప్పక నెరవేరుతాయి."
     }
   ]
 }

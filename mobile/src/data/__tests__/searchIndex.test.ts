@@ -483,6 +483,16 @@ for (const query of ['કમળની માળા પહેરેલા', 'ಕ�
   assert.equal(hit?.entry.verseIndex, 1, query);
 }
 
+// The two library routes share a text but must keep distinct search destinations.
+for (const query of ['હૃદયના કુંજમાં', 'ಹೃದಯದ ಕುಂಜದಲ್ಲಿ', 'माझ्या हृदयकुंजात', 'నా హృదయవనంలో']) {
+  const { verses } = runSearch(query, index);
+  for (const id of ['ram-stuti', 'ram-aarti']) {
+    const hit = verses.find(row => row.entry.sourceId === id);
+    assert.equal(hit?.entry.chapter, 1, id + ' ' + query);
+    assert.equal(hit?.entry.verseIndex, 5, id + ' ' + query);
+  }
+}
+
 // Use the actual edition and the exact chapter-local position. A matching
 // phrase in a different verse must not hide a dropped adapter field.
 for (const { id, status, verseCount } of library) {

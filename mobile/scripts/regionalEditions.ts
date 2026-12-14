@@ -6,13 +6,19 @@ import { getSaraswatiStotramChapter, saraswatiStotramChaptersManifest } from '..
 import { getBhajan } from '../src/data/bhajan';
 import { getSanskar, sanskarIds } from '../src/data/sanskar';
 import { getDoha, isDohaId } from '../src/data/doha';
+import { getHanumanAshtakChapter } from '../src/data/hanuman-ashtak';
+import { getRamStutiChapter } from '../src/data/ram-stuti';
+import { getKavacham, kavachamIds } from '../src/data/kavacham';
 import { getChalisa } from '../src/data/chalisaRegistry';
 
 export function hasRegionalEdition(id: string, verseCount = 0) {
-  return (verseCount > 0 && verseCount <= 8) || id === 'hanuman-chalisa';
+  return (verseCount > 0 && verseCount <= 9) || id === 'hanuman-chalisa';
 }
 
 export function completedEdition(id: string) {
+  if (id === 'hanuman-ashtak') return getHanumanAshtakChapter(1);
+  if (id === 'ram-stuti' || id === 'ram-aarti') return getRamStutiChapter(1);
+  if (kavachamIds.some(s => s === id)) return getKavacham(id);
   if (id === 'hanuman-chalisa') return getChalisa(id);
   if (id === 'saraswati-stotram') {
     return { verses: saraswatiStotramChaptersManifest.flatMap(c => getSaraswatiStotramChapter(c.chapter).verses) };
