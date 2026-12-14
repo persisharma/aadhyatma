@@ -1,0 +1,1131 @@
+{
+  "chapter": 52,
+  "kanda": 2,
+  "part": 15,
+  "titleHi": "अयोध्याकाण्ड · दोहा १४१–१५०",
+  "titleEn": "Ayodhya Kand · Dohas 141–150",
+  "verseCount": 50,
+  "first": 141,
+  "last": 150,
+  "source": {
+    "baseText": "Goswami Tulsidas, Shri Ramcharitmanas. Hindi bhavarth transcription collated with Gita Press scan and IIT Kanpur text via WirelessAlien. Editorial repairs documented in docs/content-parity/ramcharitmanas.md.",
+    "retrievedOn": "2026-12-14",
+    "referenceUrls": [
+      "https://archive.org/details/shri-ramcharitmanas-gita-press-hindi",
+      "https://github.com/WirelessAlien/Ramcharitmanas/tree/a8734282b3f95648032a53447f08ad77acb2ecd4/main/data/verses",
+      "https://github.com/qtpjugul/ramcharitmanasData/blob/06205c45024127227b0615e3eac7354cfc5b8119/ayodhyakand.json"
+    ]
+  },
+  "verses": [
+    {
+      "id": "manas-2-0711",
+      "section": "chaupai",
+      "stanza": 141,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १४१·१",
+      "labelEn": "Chaupai · 141·1",
+      "lines": [
+        "सीय लखन जेहि बिधि सुखु लहहीं।",
+        "सोइ रघुनाथ करहिं सोइ कहहीं॥",
+        "कहहिं पुरातन कथा कहानी।",
+        "सुनहिं लखनु सिय अति सुखु मानी॥"
+      ],
+      "linesEn": [
+        "Seeya lakhan jehi bidhi sukhu lahaheen",
+        "Soi raghunaath karahin soi kahaheen",
+        "Kahahin puraatan kathaa kahaanee",
+        "Sunahin lakhanu siya ati sukhu maanee"
+      ],
+      "meaningHi": "सीताजी और लक्ष्मणजी को जिस प्रकार सुख मिले, श्री रघुनाथजी वही करते और वही कहते हैं। भगवान प्राचीन कथाएँ और कहानियाँ कहते हैं और लक्ष्मणजी तथा सीताजी अत्यन्त सुख मानकर सुनते हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0712",
+      "section": "chaupai",
+      "stanza": 141,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १४१·२",
+      "labelEn": "Chaupai · 141·2",
+      "lines": [
+        "जब जब रामु अवध सुधि करहीं।",
+        "तब तब बारि बिलोचन भरहीं॥",
+        "सुमिरि मातु पितु परिजन भाई।",
+        "भरत सनेहु सीलु सेवकाई॥"
+      ],
+      "linesEn": [
+        "Jab jab raamu avadh sudhi karaheen",
+        "Tab tab baari bilochan bharaheen",
+        "Sumiri maatu pitu parijan bhaaee",
+        "Bharat sanehu seelu sevakaaee"
+      ],
+      "meaningHi": "जब-जब श्री रामचन्द्रजी अयोध्या की याद करते हैं, तब-तब उनके नेत्रों में जल भर आता है। माता-पिता, कुटुम्बियों और भाइयों तथा भरत के प्रेम, शील और सेवाभाव को याद करके-",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0713",
+      "section": "chaupai",
+      "stanza": 141,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १४१·३",
+      "labelEn": "Chaupai · 141·3",
+      "lines": [
+        "कृपासिंधु प्रभु होहिं दुखारी।",
+        "धीरजु धरहिं कुसमउ बिचारी॥",
+        "लखि सिय लखनु बिकल होइ जाहीं।",
+        "जिमि पुरुषहि अनुसर परिछाहीं॥"
+      ],
+      "linesEn": [
+        "Kripaasindhu prabhu hohin dukhaaree",
+        "Dheeraju dharahin kusamau bichaaree",
+        "Lakhi siya lakhanu bikal hoi jaaheen",
+        "Jimi purushahi anusar parichhaaheen"
+      ],
+      "meaningHi": "कृपा के समुद्र प्रभु श्री रामचन्द्रजी दुःखी हो जाते हैं, किन्तु फिर कुसमय समझकर धीरज धारण कर लेते हैं। श्री रामचन्द्रजी को दुःखी देखकर सीताजी और लक्ष्मणजी भी व्याकुल हो जाते हैं, जैसे किसी मनुष्य की परछाहीं उस मनुष्य के समान ही चेष्टा करती है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0714",
+      "section": "chaupai",
+      "stanza": 141,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १४१·४",
+      "labelEn": "Chaupai · 141·4",
+      "lines": [
+        "प्रिया बंधु गति लखि रघुनंदनु।",
+        "धीर कृपाल भगत उर चंदनु॥",
+        "लगे कहन कछु कथा पुनीता।",
+        "सुनि सुखु लहहिं लखनु अरु सीता॥"
+      ],
+      "linesEn": [
+        "Priyaa bandhu gati lakhi raghunandanu",
+        "Dheer kripaal bhagat ur chandanu",
+        "Lage kahan kachhu kathaa puneetaa",
+        "Suni sukhu lahahin lakhanu aru seetaa"
+      ],
+      "meaningHi": "तब धीर, कृपालु और भक्तों के हृदयों को शीतल करने के लिए चंदन रूप रघुकुल को आनंदित करने वाले श्री रामचन्द्रजी प्यारी पत्नी और भाई लक्ष्मण की दशा देखकर कुछ पवित्र कथाएँ कहने लगते हैं, जिन्हें सुनकर लक्ष्मणजी और सीताजी सुख प्राप्त करते हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0715",
+      "section": "doha",
+      "stanza": 141,
+      "numInSection": 141,
+      "subSuffix": "",
+      "labelHi": "दोहा · १४१",
+      "labelEn": "Doha · 141",
+      "lines": [
+        "रामु लखन सीता सहित सोहत परन निकेत।",
+        "जिमि बासव बस अमरपुर सची जयंत समेत॥"
+      ],
+      "linesEn": [
+        "Raamu lakhan seetaa sahit sohat paran niket",
+        "Jimi baasav bas amarapur sachee jayant samet"
+      ],
+      "meaningHi": "लक्ष्मणजी और सीताजी सहित श्री रामचन्द्रजी पर्णकुटी में ऐसे सुशोभित हैं, जैसे अमरावती में इन्द्र अपनी पत्नी शची और पुत्र जयंत सहित बसता है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0716",
+      "section": "chaupai",
+      "stanza": 142,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १४२·१",
+      "labelEn": "Chaupai · 142·1",
+      "lines": [
+        "जोगवहिं प्रभुसिय लखनहि कैसें।",
+        "पलक बिलोचन गोलक जैसें॥",
+        "सेवहिं लखनु सीय रघुबीरहि।",
+        "जिमि अबिबेकी पुरुष सरीरहि॥"
+      ],
+      "linesEn": [
+        "Jogavahin prabhusiya lakhanahi kaisen",
+        "Palak bilochan golak jaisen",
+        "Sevahin lakhanu seeya raghubeerahi",
+        "Jimi abibekee purush sareerahi"
+      ],
+      "meaningHi": "प्रभु श्री रामचन्द्रजी सीताजी और लक्ष्मणजी की कैसी सँभाल रखते हैं, जैसे पलकें नेत्रों के गोलकों की। इधर लक्ष्मणजी श्री सीताजी और श्री रामचन्द्रजी की (अथवा लक्ष्मणजी और सीताजी श्री रामचन्द्रजी की) ऐसी सेवा करते हैं, जैसे अज्ञानी मनुष्य शरीर की करते हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0717",
+      "section": "chaupai",
+      "stanza": 142,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १४२·२",
+      "labelEn": "Chaupai · 142·2",
+      "lines": [
+        "एहि बिधि प्रभु बन बसहिं सुखारी।",
+        "खग मृग सुर तापस हितकारी॥",
+        "कहेउँ राम बन गवनु सुहावा।",
+        "सुनहु सुमंत्र अवध जिमि आवा॥"
+      ],
+      "linesEn": [
+        "Ehi bidhi prabhu ban basahin sukhaaree",
+        "Khag mrig sur taapas hitakaaree",
+        "Kaheun raam ban gavanu suhaavaa",
+        "Sunahu sumantr avadh jimi aavaa"
+      ],
+      "meaningHi": "पक्षी, पशु, देवता और तपस्वियों के हितकारी प्रभु इस प्रकार सुखपूर्वक वन में निवास कर रहे हैं। तुलसीदासजी कहते हैं- मैंने श्री रामचन्द्रजी का सुंदर वनगमन कहा। अब जिस तरह सुमन्त्र अयोध्या में आए वह (कथा) सुनो।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0718",
+      "section": "chaupai",
+      "stanza": 142,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १४२·३",
+      "labelEn": "Chaupai · 142·3",
+      "lines": [
+        "फिरेउ निषादु प्रभुहि पहुँचाई।",
+        "सचिव सहित रथ देखेसि आई॥",
+        "मंत्री बिकल बिलोकि निषादू।",
+        "कहि न जाइ जस भयउ बिषादू॥"
+      ],
+      "linesEn": [
+        "Phireu nishaadu prabhuhi pahunchaaee",
+        "Sachiv sahit rath dekhesi aaee",
+        "Mantree bikal biloki nishaadoo",
+        "Kahi na jaai jas bhayau bishaadoo"
+      ],
+      "meaningHi": "प्रभु श्री रामचन्द्रजी को पहुँचाकर जब निषादराज लौटा, तब आकर उसने रथ को मंत्री (सुमंत्र) सहित देखा। मंत्री को व्याकुल देखकर निषाद को जैसा दुःख हुआ, वह कहा नहीं जाता।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0719",
+      "section": "chaupai",
+      "stanza": 142,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १४२·४",
+      "labelEn": "Chaupai · 142·4",
+      "lines": [
+        "राम राम सिय लखन पुकारी।",
+        "परेउ धरनितल ब्याकुल भारी॥",
+        "देखि दखिन दिसि हय हिहिनाहीं।",
+        "जनु बिनु पंख बिहग अकुलाहीं॥"
+      ],
+      "linesEn": [
+        "Raam raam siya lakhan pukaaree",
+        "Pareu dharanital byaakul bhaaree",
+        "Dekhi dakhin disi haya hihinaaheen",
+        "Janu binu pankh bihag akulaaheen"
+      ],
+      "meaningHi": "(निषाद को अकेले आया देखकर) सुमंत्र हा राम! हा राम! हा सीते! हा लक्ष्मण! पुकारते हुए, बहुत व्याकुल होकर धरती पर गिर पड़े। (रथ के) घोड़े दक्षिण दिशा की ओर (जिधर श्री रामचन्द्रजी गए थे) देख-देखकर हिनहिनाते हैं। मानो बिना पंख के पक्षी व्याकुल हो रहे हों।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0720",
+      "section": "doha",
+      "stanza": 142,
+      "numInSection": 142,
+      "subSuffix": "",
+      "labelHi": "दोहा · १४२",
+      "labelEn": "Doha · 142",
+      "lines": [
+        "नहिं तृन चरहिं न पिअहिं जलु मोचहिं लोचन बारि।",
+        "ब्याकुल भए निषाद सब रघुबर बाजि निहारि॥"
+      ],
+      "linesEn": [
+        "Nahin trin charahin na piahin jalu mochahin lochan baari",
+        "Byaakul bhae nishaad sab raghubar baaji nihaari"
+      ],
+      "meaningHi": "वे न तो घास चरते हैं, न पानी पीते हैं। केवल आँखों से जल बहा रहे हैं। श्री रामचन्द्रजी के घोड़ों को इस दशा में देखकर सब निषाद व्याकुल हो गए।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0721",
+      "section": "chaupai",
+      "stanza": 143,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १४३·१",
+      "labelEn": "Chaupai · 143·1",
+      "lines": [
+        "धरि धीरजु तब कहइ निषादू।",
+        "अब सुमंत्र परिहरहु बिषादू॥",
+        "तुम्ह पंडित परमारथ ग्याता।",
+        "धरहु धीर लखि बिमुख बिधाता॥"
+      ],
+      "linesEn": [
+        "Dhari dheeraju tab kahai nishaadoo",
+        "Ab sumantr pariharahu bishaadoo",
+        "Tumh pandit paramaarath gyaataa",
+        "Dharahu dheer lakhi bimukh bidhaataa"
+      ],
+      "meaningHi": "तब धीरज धरकर निषादराज कहने लगा- हे सुमंत्रजी! अब विषाद को छोड़िए। आप पंडित और परमार्थ के जानने वाले हैं। विधाता को प्रतिकूल जानकर धैर्य धारण कीजिए।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0722",
+      "section": "chaupai",
+      "stanza": 143,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १४३·२",
+      "labelEn": "Chaupai · 143·2",
+      "lines": [
+        "बिबिधि कथा कहि कहि मृदु बानी।",
+        "रथ बैठारेउ बरबस आनी॥",
+        "सोक सिथिल रथु सकइ न हाँकी।",
+        "रघुबर बिरह पीर उर बाँकी॥"
+      ],
+      "linesEn": [
+        "Bibidhi kathaa kahi kahi mridu baanee",
+        "Rath baithaareu barabas aanee",
+        "Sok sithil rathu sakai na haankee",
+        "Raghubar birah peer ur baankee"
+      ],
+      "meaningHi": "कोमल वाणी से भाँति-भाँति की कथाएँ कहकर निषाद ने जबर्दस्ती लाकर सुमंत्र को रथ पर बैठाया, परन्तु शोक के मारे वे इतने शिथिल हो गए कि रथ को हाँक नहीं सकते। उनके हृदय में श्री रामचन्द्रजी के विरह की बड़ी तीव्र वेदना है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0723",
+      "section": "chaupai",
+      "stanza": 143,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १४३·३",
+      "labelEn": "Chaupai · 143·3",
+      "lines": [
+        "चरफराहिं मग चलहिं न घोरे।",
+        "बन मृग मनहुँ आनि रथ जोरे॥",
+        "अढ़ुकि परहिं फिरि हेरहिं पीछें।",
+        "राम बियोगि बिकल दुख तीछें॥"
+      ],
+      "linesEn": [
+        "Charapharaahin mag chalahin na ghore",
+        "Ban mrig manahun aani rath jore",
+        "Arhuki parahin phiri herahin peechhen",
+        "Raam biyogi bikal dukh teechhen"
+      ],
+      "meaningHi": "घोड़े तड़फड़ाते हैं और (ठीक) रास्ते पर नहीं चलते। मानो जंगली पशु लाकर रथ में जोत दिए गए हों। वे श्री रामचन्द्रजी के वियोगी घोड़े कभी ठोकर खाकर गिर पड़ते हैं, कभी घूमकर पीछे की ओर देखने लगते हैं। वे तीक्ष्ण दुःख से व्याकुल हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0724",
+      "section": "chaupai",
+      "stanza": 143,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १४३·४",
+      "labelEn": "Chaupai · 143·4",
+      "lines": [
+        "जो कह रामु लखनु बैदेही।",
+        "हिंकरि हिंकरि हित हेरहिं तेही॥",
+        "बाजि बिरह गति कहि किमि जाती।",
+        "बिनु मनि फनिक बिकल जेहिं भाँती॥"
+      ],
+      "linesEn": [
+        "Jo kah raamu lakhanu baidehee",
+        "Hinkari hinkari hit herahin tehee",
+        "Baaji birah gati kahi kimi jaatee",
+        "Binu mani phanik bikal jehin bhaantee"
+      ],
+      "meaningHi": "जो कोई राम, लक्ष्मण या जानकी का नाम ले लेता है, घोड़े हिकर-हिकरकर उसकी ओर प्यार से देखने लगते हैं। घोड़ों की विरह दशा कैसे कही जा सकती है? वे ऐसे व्याकुल हैं, जैसे मणि के बिना साँप व्याकुल होता है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0725",
+      "section": "doha",
+      "stanza": 143,
+      "numInSection": 143,
+      "subSuffix": "",
+      "labelHi": "दोहा · १४३",
+      "labelEn": "Doha · 143",
+      "lines": [
+        "भयउ निषादु बिषादबस देखत सचिव तुरंग।",
+        "बोलि सुसेवक चारि तब दिए सारथी संग॥"
+      ],
+      "linesEn": [
+        "Bhayau nishaadu bishaadabas dekhat sachiv turang",
+        "Boli susevak chaari tab die saarathee sang"
+      ],
+      "meaningHi": "मंत्री और घोड़ों की यह दशा देखकर निषादराज विषाद के वश हो गया। तब उसने अपने चार उत्तम सेवक बुलाकर सारथी के साथ कर दिए।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0726",
+      "section": "chaupai",
+      "stanza": 144,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १४४·१",
+      "labelEn": "Chaupai · 144·1",
+      "lines": [
+        "गुह सारथिहि फिरेउ पहुँचाई।",
+        "बिरहु बिषादु बरनि नहिं जाई॥",
+        "चले अवध लेइ रथहि निषादा।",
+        "होहिं छनहिं छन मगन बिषादा॥"
+      ],
+      "linesEn": [
+        "Guh saarathihi phireu pahunchaaee",
+        "Birahu bishaadu barani nahin jaaee",
+        "Chale avadh lei rathahi nishaadaa",
+        "Hohin chhanahin chhan magan bishaadaa"
+      ],
+      "meaningHi": "निषादराज गुह सारथी (सुमंत्रजी) को पहुँचाकर (विदा करके) लौटा। उसके विरह और दुःख का वर्णन नहीं किया जा सकता। वे चारों निषाद रथ लेकर अवध को चले। (सुमंत्र और घोड़ों को देख-देखकर) वे भी क्षण-क्षणभर विषाद में डूबे जाते थे।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0727",
+      "section": "chaupai",
+      "stanza": 144,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १४४·२",
+      "labelEn": "Chaupai · 144·2",
+      "lines": [
+        "सोच सुमंत्र बिकल दुख दीना।",
+        "धिग जीवन रघुबीर बिहीना॥",
+        "रहिहि न अंतहुँ अधम सरीरू।",
+        "जसु न लहेउ बिछुरत रघुबीरू॥"
+      ],
+      "linesEn": [
+        "Soch sumantr bikal dukh deenaa",
+        "Dhig jeevan raghubeer biheenaa",
+        "Rahihi na antahun adham sareeroo",
+        "Jasu na laheu bichhurat raghubeeroo"
+      ],
+      "meaningHi": "व्याकुल और दुःख से दीन हुए सुमंत्रजी सोचते हैं कि श्री रघुवीर के बिना जीना धिक्कार है। आखिर यह अधम शरीर रहेगा तो है ही नहीं। अभी श्री रामचन्द्रजी के बिछुड़ते ही छूटकर इसने यश (क्यों) नहीं ले लिया।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0728",
+      "section": "chaupai",
+      "stanza": 144,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १४४·३",
+      "labelEn": "Chaupai · 144·3",
+      "lines": [
+        "भए अजस अघ भाजन प्राना।",
+        "कवन हेतु नहिं करत पयाना॥",
+        "अहह मंद मनु अवसर चूका।",
+        "अजहुँ न हृदय होत दुइ टूका॥"
+      ],
+      "linesEn": [
+        "Bhae ajas agh bhaajan praanaa",
+        "Kavan hetu nahin karat payaanaa",
+        "Ahah mand manu avasar chookaa",
+        "Ajahun na hridaya hot dui tookaa"
+      ],
+      "meaningHi": "ये प्राण अपयश और पाप के भाँडे हो गए। अब ये किस कारण कूच नहीं करते (निकलते नहीं)? हाय! नीच मन (बड़ा अच्छा) मौका चूक गया। अब भी तो हृदय के दो टुकड़े नहीं हो जाते!",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0729",
+      "section": "chaupai",
+      "stanza": 144,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १४४·४",
+      "labelEn": "Chaupai · 144·4",
+      "lines": [
+        "मीजि हाथ सिरु धुनि पछिताई।",
+        "मनहुँ कृपन धन रासि गवाँई॥",
+        "बिरिद बाँधि बर बीरु कहाई।",
+        "चलेउ समर जनु सुभट पराई॥"
+      ],
+      "linesEn": [
+        "Meeji haath siru dhuni pachhitaaee",
+        "Manahun kripan dhan raasi gavaanee",
+        "Birid baandhi bar beeru kahaaee",
+        "Chaleu samar janu subhat paraaee"
+      ],
+      "meaningHi": "सुमंत्र हाथ मल-मलकर और सिर पीट-पीटकर पछताते हैं। मानो कोई कंजूस धन का खजाना खो बैठा हो। वे इस प्रकार चले मानो कोई बड़ा योद्धा वीर का बाना पहनकर और उत्तम शूरवीर कहलाकर युद्ध से भाग चला हो!",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0730",
+      "section": "doha",
+      "stanza": 144,
+      "numInSection": 144,
+      "subSuffix": "",
+      "labelHi": "दोहा · १४४",
+      "labelEn": "Doha · 144",
+      "lines": [
+        "बिप्र बिबेकी बेदबिद संमत साधु सुजाति।",
+        "जिमि धोखें मदपान कर सचिव सोच तेहि भाँति॥"
+      ],
+      "linesEn": [
+        "Bipr bibekee bedabid sanmat saadhu sujaati",
+        "Jimi dhokhen madapaan kar sachiv soch tehi bhaanti"
+      ],
+      "meaningHi": "जैसे कोई विवेकशील, वेद का ज्ञाता, साधुसम्मत आचरणों वाला और उत्तम जाति का (कुलीन) ब्राह्मण धोखे से मदिरा पी ले और पीछे पछतावे, उसी प्रकार मंत्री सुमंत्र सोच कर रहे (पछता रहे) हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0731",
+      "section": "chaupai",
+      "stanza": 145,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १४५·१",
+      "labelEn": "Chaupai · 145·1",
+      "lines": [
+        "जिमि कुलीन तिय साधु सयानी।",
+        "पतिदेवता करम मन बानी॥",
+        "रहै करम बस परिहरि नाहू।",
+        "सचिव हृदयँ तिमि दारुन दाहू॥"
+      ],
+      "linesEn": [
+        "Jimi kuleen tiya saadhu sayaanee",
+        "Patidevataa karam man baanee",
+        "Rahai karam bas parihari naahoo",
+        "Sachiv hridayan timi daarun daahoo"
+      ],
+      "meaningHi": "जैसे किसी उत्तम कुलवाली, साधु स्वाभाव की, समझदार और मन, वचन, कर्म से पति को ही देवता मानने वाली पतिव्रता स्त्री को भाग्यवश पति को छोड़कर (पति से अलग) रहना पड़े, उस समय उसके हृदय में जैसे भयानक संताप होता है, वैसे ही मंत्री के हृदय में हो रहा है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0732",
+      "section": "chaupai",
+      "stanza": 145,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १४५·२",
+      "labelEn": "Chaupai · 145·2",
+      "lines": [
+        "लोचन सजल डीठि भइ थोरी।",
+        "सुनइ न श्रवन बिकल मति भोरी॥",
+        "सूखहिं अधर लागि मुहँ लाटी।",
+        "जिउ न जाइ उर अवधि कपाटी॥"
+      ],
+      "linesEn": [
+        "Lochan sajal deethi bhai thoree",
+        "Sunai na shravan bikal mati bhoree",
+        "Sookhahin adhar laagi muhan laatee",
+        "Jiu na jaai ur avadhi kapaatee"
+      ],
+      "meaningHi": "नेत्रों में जल भरा है, दृष्टि मंद हो गई है। कानों से सुनाई नहीं पड़ता, व्याकुल हुई बुद्धि बेठिकाने हो रही है। होठ सूख रहे हैं, मुँह में लाटी लग गई है, किन्तु (ये सब मृत्यु के लक्षण हो जाने पर भी) प्राण नहीं निकलते, क्योंकि हृदय में अवधि रूपी किवाड़ लगे हैं (अर्थात चौदह वर्ष बीत जाने पर भगवान फिर मिलेंगे, यही आशा रुकावट डाल रही है)",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0733",
+      "section": "chaupai",
+      "stanza": 145,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १४५·३",
+      "labelEn": "Chaupai · 145·3",
+      "lines": [
+        "बिबरन भयउ न जाइ निहारी।",
+        "मारेसि मनहुँ पिता महतारी॥",
+        "हानि गलानि बिपुल मन ब्यापी।",
+        "जमपुर पंथ सोच जिमि पापी॥"
+      ],
+      "linesEn": [
+        "Bibaran bhayau na jaai nihaaree",
+        "Maaresi manahun pitaa mahataaree",
+        "Haani galaani bipul man byaapee",
+        "Jamapur panth soch jimi paapee"
+      ],
+      "meaningHi": "सुमंत्रजी के मुख का रंग बदल गया है, जो देखा नहीं जाता। ऐसा मालूम होता है मानो इन्होंने माता-पिता को मार डाला हो। उनके मन में रामवियोग रूपी हानि की महान ग्लानि (पीड़ा) छा रही है, जैसे कोई पापी मनुष्य नरक को जाता हुआ रास्ते में सोच कर रहा हो।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0734",
+      "section": "chaupai",
+      "stanza": 145,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १४५·४",
+      "labelEn": "Chaupai · 145·4",
+      "lines": [
+        "बचनु न आव हृदयँ पछिताई।",
+        "अवध काह मैं देखब जाई॥",
+        "राम रहित रथ देखिहि जोई।",
+        "सकुचिहि मोहि बिलोकत सोई॥"
+      ],
+      "linesEn": [
+        "Bachanu na aav hridayan pachhitaaee",
+        "Avadh kaah main dekhab jaaee",
+        "Raam rahit rath dekhihi joee",
+        "Sakuchihi mohi bilokat soee"
+      ],
+      "meaningHi": "मुँह से वचन नहीं निकलते। हृदय में पछताते हैं कि मैं अयोध्या में जाकर क्या देखूँगा? श्री रामचन्द्रजी से शून्य रथ को जो भी देखेगा, वही मुझे देखने में संकोच करेगा (अर्थात मेरा मुँह नहीं देखना चाहेगा)",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0735",
+      "section": "doha",
+      "stanza": 145,
+      "numInSection": 145,
+      "subSuffix": "",
+      "labelHi": "दोहा · १४५",
+      "labelEn": "Doha · 145",
+      "lines": [
+        "धाइ पूँछिहहिं मोहि जब बिकल नगर नर नारि।",
+        "उतरु देब मैं सबहि तब हृदयँ बज्रु बैठारि॥"
+      ],
+      "linesEn": [
+        "Dhaai poonchhihahin mohi jab bikal nagar nar naari",
+        "Utaru deb main sabahi tab hridayan bajru baithaari"
+      ],
+      "meaningHi": "नगर के सब व्याकुल स्त्री-पुरुष जब दौड़कर मुझसे पूछेंगे, तब मैं हृदय पर वज्र रखकर सबको उत्तर दूँगा।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0736",
+      "section": "chaupai",
+      "stanza": 146,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १४६·१",
+      "labelEn": "Chaupai · 146·1",
+      "lines": [
+        "पुछिहहिं दीन दुखित सब माता।",
+        "कहब काह मैं तिन्हहि बिधाता।",
+        "पूछिहि जबहिं लखन महतारी।",
+        "कहिहउँ कवन सँदेस सुखारी॥"
+      ],
+      "linesEn": [
+        "Puchhihahin deen dukhit sab maataa",
+        "Kahab kaah main tinhahi bidhaataa",
+        "Poochhihi jabahin lakhan mahataaree",
+        "Kahihaun kavan sandes sukhaaree"
+      ],
+      "meaningHi": "जब दीन-दुःखी सब माताएँ पूछेंगी, तब हे विधाता! मैं उन्हें क्या कहूँगा? जब लक्ष्मणजी की माता मुझसे पूछेंगी, तब मैं उन्हें कौन सा सुखदायी सँदेसा कहूँगा?",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0737",
+      "section": "chaupai",
+      "stanza": 146,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १४६·२",
+      "labelEn": "Chaupai · 146·2",
+      "lines": [
+        "राम जननि जब आइहि धाई।",
+        "सुमिरि बच्छु जिमि धेनु लवाई॥",
+        "पूँछत उतरु देब मैं तेही।",
+        "गे बनु राम लखनु बैदेही॥"
+      ],
+      "linesEn": [
+        "Raam janani jab aaihi dhaaee",
+        "Sumiri bachchhu jimi dhenu lavaaee",
+        "Poonchhat utaru deb main tehee",
+        "Ge banu raam lakhanu baidehee"
+      ],
+      "meaningHi": "श्री रामजी की माता जब इस प्रकार दौड़ी आवेंगी जैसे नई ब्यायी हुई गौ बछड़े को याद करके दौड़ी आती है, तब उनके पूछने पर मैं उन्हें यह उत्तर दूँगा कि श्री राम, लक्ष्मण, सीता वन को चले गए!",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0738",
+      "section": "chaupai",
+      "stanza": 146,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १४६·३",
+      "labelEn": "Chaupai · 146·3",
+      "lines": [
+        "जोई पूँछिहि तेहि ऊतरु देबा।",
+        "जाइ अवध अब यहु सुखु लेबा॥",
+        "पूँछिहि जबहिं राउ दुख दीना।",
+        "जिवनु जासु रघुनाथ अधीना॥"
+      ],
+      "linesEn": [
+        "Joee poonchhihi tehi ootaru debaa",
+        "Jaai avadh ab yahu sukhu lebaa",
+        "Poonchhihi jabahin raau dukh deenaa",
+        "Jivanu jaasu raghunaath adheenaa"
+      ],
+      "meaningHi": "जो भी पूछेगा उसे यही उत्तर देना पड़ेगा! हाय! अयोध्या जाकर अब मुझे यही सुख लेना है! जब दुःख से दीन महाराज, जिनका जीवन श्री रघुनाथजी के (दर्शन के) ही अधीन है, मुझसे पूछेंगे,",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0739",
+      "section": "chaupai",
+      "stanza": 146,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १४६·४",
+      "labelEn": "Chaupai · 146·4",
+      "lines": [
+        "देहउँ उतरु कौनु मुहु लाई।",
+        "आयउँ कुसल कुअँर पहुँचाई॥",
+        "सुनत लखन सिय राम सँदेसू।",
+        "तृन जिमि तनु परिहरिहि नरेसू॥"
+      ],
+      "linesEn": [
+        "Dehaun utaru kaunu muhu laaee",
+        "Aayaun kusal kuanr pahunchaaee",
+        "Sunat lakhan siya raam sandesoo",
+        "Trin jimi tanu pariharihi naresoo"
+      ],
+      "meaningHi": "तब मैं कौन सा मुँह लेकर उन्हें उत्तर दूँगा कि मैं राजकुमारों को कुशल पूर्वक पहुँचा आया हूँ! लक्ष्मण, सीता और श्रीराम का समाचार सुनते ही महाराज तिनके की तरह शरीर को त्याग देंगे।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0740",
+      "section": "doha",
+      "stanza": 146,
+      "numInSection": 146,
+      "subSuffix": "",
+      "labelHi": "दोहा · १४६",
+      "labelEn": "Doha · 146",
+      "lines": [
+        "हृदउ न बिदरेउ पंक जिमि बिछुरत प्रीतमु नीरु।",
+        "जानत हौं मोहि दीन्ह बिधि यहु जातना सरीरु॥"
+      ],
+      "linesEn": [
+        "Hridau na bidareu pank jimi bichhurat preetamu neeru",
+        "Jaanat haun mohi deenh bidhi yahu jaatanaa sareeru"
+      ],
+      "meaningHi": "प्रियतम (श्री रामजी) रूपी जल के बिछुड़ते ही मेरा हृदय कीचड़ की तरह फट नहीं गया, इससे मैं जानता हूँ कि विधाता ने मुझे यह ‘यातना शरीर’ ही दिया है (जो पापी जीवों को नरक भोगने के लिए मिलता है)",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0741",
+      "section": "chaupai",
+      "stanza": 147,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १४७·१",
+      "labelEn": "Chaupai · 147·1",
+      "lines": [
+        "एहि बिधि करत पंथ पछितावा।",
+        "तमसा तीर तुरत रथु आवा॥",
+        "बिदा किए करि बिनय निषादा।",
+        "फिरे पायँ परि बिकल बिषादा॥"
+      ],
+      "linesEn": [
+        "Ehi bidhi karat panth pachhitaavaa",
+        "Tamasaa teer turat rathu aavaa",
+        "Bidaa kie kari binaya nishaadaa",
+        "Phire paayan pari bikal bishaadaa"
+      ],
+      "meaningHi": "सुमंत्र इस प्रकार मार्ग में पछतावा कर रहे थे, इतने में ही रथ तुरंत तमसा नदी के तट पर आ पहुँचा। मंत्री ने विनय करके चारों निषादों को विदा किया। वे विषाद से व्याकुल होते हुए सुमंत्र के पैरों पड़कर लौटे।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0742",
+      "section": "chaupai",
+      "stanza": 147,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १४७·२",
+      "labelEn": "Chaupai · 147·2",
+      "lines": [
+        "पैठत नगर सचिव सकुचाई।",
+        "जनु मारेसि गुर बाँभन गाई॥",
+        "बैठि बिटप तर दिवसु गवाँवा।",
+        "साँझ समय तब अवसरु पावा॥"
+      ],
+      "linesEn": [
+        "Paithat nagar sachiv sakuchaaee",
+        "Janu maaresi gur baanbhan gaaee",
+        "Baithi bitap tar divasu gavaanvaa",
+        "Saanjh samaya tab avasaru paavaa"
+      ],
+      "meaningHi": "नगर में प्रवेश करते मंत्री (ग्लानि के कारण) ऐसे सकुचाते हैं, मानो गुरु, ब्राह्मण या गौ को मारकर आए हों। सारा दिन एक पेड़ के नीचे बैठकर बिताया। जब संध्या हुई तब मौका मिला।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0743",
+      "section": "chaupai",
+      "stanza": 147,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १४७·३",
+      "labelEn": "Chaupai · 147·3",
+      "lines": [
+        "अवध प्रबेसु कीन्ह अँधिआरें।",
+        "पैठ भवन रथु राखि दुआरें॥",
+        "जिन्ह जिन्ह समाचार सुनि पाए।",
+        "भूप द्वार रथु देखन आए॥"
+      ],
+      "linesEn": [
+        "Avadh prabesu keenh andhiaaren",
+        "Paith bhavan rathu raakhi duaaren",
+        "Jinh jinh samaachaar suni paae",
+        "Bhoop dvaar rathu dekhan aae"
+      ],
+      "meaningHi": "अँधेरा होने पर उन्होंने अयोध्या में प्रवेश किया और रथ को दरवाजे पर खड़ा करके वे (चुपके से) महल में घुसे। जिन-जिन लोगों ने यह समाचार सुना पाया, वे सभी रथ देखने को राजद्वार पर आए।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0744",
+      "section": "chaupai",
+      "stanza": 147,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १४७·४",
+      "labelEn": "Chaupai · 147·4",
+      "lines": [
+        "रथु पहिचानि बिकल लखि घोरे।",
+        "गरहिं गात जिमि आतप ओरे॥",
+        "नगर नारि नर ब्याकुल कैसें।",
+        "निघटत नीर मीनगन जैसें॥"
+      ],
+      "linesEn": [
+        "Rathu pahichaani bikal lakhi ghore",
+        "Garahin gaat jimi aatap ore",
+        "Nagar naari nar byaakul kaisen",
+        "Nighatat neer meenagan jaisen"
+      ],
+      "meaningHi": "रथ को पहचानकर और घोड़ों को व्याकुल देखकर उनके शरीर ऐसे गले जा रहे हैं (क्षीण हो रहे हैं) जैसे घाम में ओले! नगर के स्त्री-पुरुष कैसे व्याकुल हैं, जैसे जल के घटने पर मछलियाँ (व्याकुल होती हैं)",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0745",
+      "section": "doha",
+      "stanza": 147,
+      "numInSection": 147,
+      "subSuffix": "",
+      "labelHi": "दोहा · १४७",
+      "labelEn": "Doha · 147",
+      "lines": [
+        "सचिव आगमनु सुनत सबु बिकल भयउ रनिवासु।",
+        "भवनु भयंकरु लाग तेहि मानहुँ प्रेत निवासु॥"
+      ],
+      "linesEn": [
+        "Sachiv aagamanu sunat sabu bikal bhayau ranivaasu",
+        "Bhavanu bhayankaru laag tehi maanahun pret nivaasu"
+      ],
+      "meaningHi": "मंत्री का (अकेले ही) आना सुनकर सारा रनिवास व्याकुल हो गया। राजमहल उनको ऐसा भयानक लगा मानो प्रेतों का निवास स्थान (श्मशान) हो।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0746",
+      "section": "chaupai",
+      "stanza": 148,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १४८·१",
+      "labelEn": "Chaupai · 148·1",
+      "lines": [
+        "अति आरति सब पूँछहिं रानी।",
+        "उतरु न आव बिकल भइ बानी॥",
+        "सुनइ न श्रवन नयन नहिं सूझा।",
+        "कहहु कहाँ नृपु तेहि तेहि बूझा॥"
+      ],
+      "linesEn": [
+        "Ati aarati sab poonchhahin raanee",
+        "Utaru na aav bikal bhai baanee",
+        "Sunai na shravan nayan nahin soojhaa",
+        "Kahahu kahaan nripu tehi tehi boojhaa"
+      ],
+      "meaningHi": "अत्यन्त आर्त होकर सब रानियाँ पूछती हैं, पर सुमंत्र को कुछ उत्तर नहीं आता, उनकी वाणी विकल हो गई (रुक गई) है। न कानों से सुनाई पड़ता है और न आँखों से कुछ सूझता है। वे जो भी सामने आता है उस-उससे पूछते हैं कहो, राजा कहाँ हैं ?",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0747",
+      "section": "chaupai",
+      "stanza": 148,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १४८·२",
+      "labelEn": "Chaupai · 148·2",
+      "lines": [
+        "दासिन्ह दीख सचिव बिकलाई।",
+        "कौसल्या गृहँ गईं लवाई॥",
+        "जाइ सुमंत्र दीख कस राजा।",
+        "अमिअ रहित जनु चंदु बिराजा॥"
+      ],
+      "linesEn": [
+        "Daasinh deekh sachiv bikalaaee",
+        "Kausalyaa grihan gaeen lavaaee",
+        "Jaai sumantr deekh kas raajaa",
+        "Amia rahit janu chandu biraajaa"
+      ],
+      "meaningHi": "दासियाँ मंत्री को व्याकुल देखकर उन्हें कौसल्याजी के महल में लिवा गईं। सुमंत्र ने जाकर वहाँ राजा को कैसा (बैठे) देखा मानो बिना अमृत का चन्द्रमा हो।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0748",
+      "section": "chaupai",
+      "stanza": 148,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १४८·३",
+      "labelEn": "Chaupai · 148·3",
+      "lines": [
+        "आसन सयन बिभूषन हीना।",
+        "परेउ भूमितल निपट मलीना॥",
+        "लेइ उसासु सोच एहि भाँती।",
+        "सुरपुर तें जनु खँसेउ जजाती॥"
+      ],
+      "linesEn": [
+        "Aasan sayan bibhooshan heenaa",
+        "Pareu bhoomital nipat maleenaa",
+        "Lei usaasu soch ehi bhaantee",
+        "Surapur ten janu khanseu jajaatee"
+      ],
+      "meaningHi": "राजा आसन, शय्या और आभूषणों से रहित बिलकुल मलिन (उदास) पृथ्वी पर पड़े हुए हैं। वे लंबी साँसें लेकर इस प्रकार सोच करते हैं, मानो राजा ययाति स्वर्ग से गिरकर सोच कर रहे हों।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0749",
+      "section": "chaupai",
+      "stanza": 148,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १४८·४",
+      "labelEn": "Chaupai · 148·4",
+      "lines": [
+        "लेत सोच भरि छिनु छिनु छाती।",
+        "जनु जरि पंख परेउ संपाती॥",
+        "राम राम कह राम सनेही।",
+        "पुनि कह राम लखन बैदेही॥"
+      ],
+      "linesEn": [
+        "Let soch bhari chhinu chhinu chhaatee",
+        "Janu jari pankh pareu sanpaatee",
+        "Raam raam kah raam sanehee",
+        "Puni kah raam lakhan baidehee"
+      ],
+      "meaningHi": "राजा क्षण-क्षण में सोच से छाती भर लेते हैं। ऐसी विकल दशा है मानो (गीध राज जटायु का भाई) सम्पाती पंखों के जल जाने पर गिर पड़ा हो। राजा (बार-बार) ‘राम, राम’ ‘हा स्नेही (प्यारे) राम!’ कहते हैं, फिर ‘हा राम, हा लक्ष्मण, हा जानकी’ ऐसा कहने लगते हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0750",
+      "section": "doha",
+      "stanza": 148,
+      "numInSection": 148,
+      "subSuffix": "",
+      "labelHi": "दोहा · १४८",
+      "labelEn": "Doha · 148",
+      "lines": [
+        "देखि सचिवँ जय जीव कहि कीन्हेउ दंड प्रनामु।",
+        "सुनत उठेउ ब्याकुल नृपति कहु सुमंत्र कहँ रामु॥"
+      ],
+      "linesEn": [
+        "Dekhi sachivan jaya jeev kahi keenheu dand pranaamu",
+        "Sunat utheu byaakul nripati kahu sumantr kahan raamu"
+      ],
+      "meaningHi": "मंत्री ने देखकर ‘जयजीव’ कहकर दण्डवत् प्रणाम किया। सुनते ही राजा व्याकुल होकर उठे और बोले- सुमंत्र! कहो, राम कहाँ हैं ?",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0751",
+      "section": "chaupai",
+      "stanza": 149,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १४९·१",
+      "labelEn": "Chaupai · 149·1",
+      "lines": [
+        "भूप सुमंत्रु लीन्ह उर लाई।",
+        "बूड़त कछु अधार जनु पाई॥",
+        "सहित सनेह निकट बैठारी।",
+        "पूँछत राउ नयन भरि बारी॥"
+      ],
+      "linesEn": [
+        "Bhoop sumantru leenh ur laaee",
+        "Boorat kachhu adhaar janu paaee",
+        "Sahit saneh nikat baithaaree",
+        "Poonchhat raau nayan bhari baaree"
+      ],
+      "meaningHi": "राजा ने सुमंत्र को हृदय से लगा लिया। मानो डूबते हुए आदमी को कुछ सहारा मिल गया हो। मंत्री को स्नेह के साथ पास बैठाकर नेत्रों में जल भरकर राजा पूछने लगे-",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0752",
+      "section": "chaupai",
+      "stanza": 149,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १४९·२",
+      "labelEn": "Chaupai · 149·2",
+      "lines": [
+        "राम कुसल कहु सखा सनेही।",
+        "कहँ रघुनाथु लखनु बैदेही॥",
+        "आने फेरि कि बनहि सिधाए।",
+        "सुनत सचिव लोचन जल छाए॥"
+      ],
+      "linesEn": [
+        "Raam kusal kahu sakhaa sanehee",
+        "Kahan raghunaathu lakhanu baidehee",
+        "Aane pheri ki banahi sidhaae",
+        "Sunat sachiv lochan jal chhaae"
+      ],
+      "meaningHi": "हे मेरे प्रेमी सखा! श्री राम की कुशल कहो। बताओ, श्री राम, लक्ष्मण और जानकी कहाँ हैं? उन्हें लौटा लाए हो कि वे वन को चले गए? यह सुनते ही मंत्री के नेत्रों में जल भर आया।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0753",
+      "section": "chaupai",
+      "stanza": 149,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १४९·३",
+      "labelEn": "Chaupai · 149·3",
+      "lines": [
+        "सोक बिकल पुनि पूँछ नरेसू।",
+        "कहु सिय राम लखन संदेसू॥",
+        "राम रूप गुन सील सुभाऊ।",
+        "सुमिरि सुमिरि उर सोचत राऊ॥"
+      ],
+      "linesEn": [
+        "Sok bikal puni poonchh naresoo",
+        "Kahu siya raam lakhan sandesoo",
+        "Raam roop gun seel subhaaoo",
+        "Sumiri sumiri ur sochat raaoo"
+      ],
+      "meaningHi": "शोक से व्याकुल होकर राजा फिर पूछने लगे- सीता, राम और लक्ष्मण का संदेसा तो कहो। श्री रामचन्द्रजी के रूप, गुण, शील और स्वभाव को याद कर-करके राजा हृदय में सोच करते हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0754",
+      "section": "chaupai",
+      "stanza": 149,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १४९·४",
+      "labelEn": "Chaupai · 149·4",
+      "lines": [
+        "राउ सुनाइ दीन्ह बनबासू।",
+        "सुनि मन भयउ न हरषु हराँसू॥",
+        "सो सुत बिछुरत गए न प्राना।",
+        "को पापी बड़ मोहि समाना॥"
+      ],
+      "linesEn": [
+        "Raau sunaai deenh banabaasoo",
+        "Suni man bhayau na harashu haraansoo",
+        "So sut bichhurat gae na praanaa",
+        "Ko paapee bar mohi samaanaa"
+      ],
+      "meaningHi": "(और कहते हैं-) मैंने राजा होने की बात सुनाकर वनवास दे दिया, यह सुनकर भी जिस (राम) के मन में हर्ष और विषाद नहीं हुआ, ऐसे पुत्र के बिछुड़ने पर भी मेरे प्राण नहीं गए, तब मेरे समान बड़ा पापी कौन होगा ?",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0755",
+      "section": "doha",
+      "stanza": 149,
+      "numInSection": 149,
+      "subSuffix": "",
+      "labelHi": "दोहा · १४९",
+      "labelEn": "Doha · 149",
+      "lines": [
+        "सखा रामु सिय लखनु जहँ तहाँ मोहि पहुँचाउ।",
+        "नाहिं त चाहत चलन अब प्रान कहउँ सतिभाउ॥"
+      ],
+      "linesEn": [
+        "Sakhaa raamu siya lakhanu jahan tahaan mohi pahunchaau",
+        "Naahin ta chaahat chalan ab praan kahaun satibhaau"
+      ],
+      "meaningHi": "हे सखा! श्री राम, जानकी और लक्ष्मण जहाँ हैं, मुझे भी वहीं पहुँचा दो। नहीं तो मैं सत्य भाव से कहता हूँ कि मेरे प्राण अब चलना ही चाहते हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0756",
+      "section": "chaupai",
+      "stanza": 150,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १५०·१",
+      "labelEn": "Chaupai · 150·1",
+      "lines": [
+        "पुनि पुनि पूँछत मंत्रिहि राऊ।",
+        "प्रियतम सुअन सँदेस सुनाऊ॥",
+        "करहि सखा सोइ बेगि उपाऊ।",
+        "रामु लखनु सिय नयन देखाऊ॥"
+      ],
+      "linesEn": [
+        "Puni puni poonchhat mantrihi raaoo",
+        "Priyatam suan sandes sunaaoo",
+        "Karahi sakhaa soi begi upaaoo",
+        "Raamu lakhanu siya nayan dekhaaoo"
+      ],
+      "meaningHi": "राजा बार-बार मंत्री से पूछते हैं- मेरे प्रियतम पुत्रों का संदेसा सुनाओ। हे सखा! तुम तुरंत वही उपाय करो जिससे श्री राम, लक्ष्मण और सीता को मुझे आँखों दिखा दो।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0757",
+      "section": "chaupai",
+      "stanza": 150,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १५०·२",
+      "labelEn": "Chaupai · 150·2",
+      "lines": [
+        "सचिव धीर धरि कह मृदु बानी।",
+        "महाराज तुम्ह पंडित ग्यानी॥",
+        "बीर सुधीर धुरंधर देवा।",
+        "साधु समाजु सदा तुम्ह सेवा॥"
+      ],
+      "linesEn": [
+        "Sachiv dheer dhari kah mridu baanee",
+        "Mahaaraaj tumh pandit gyaanee",
+        "Beer sudheer dhurandhar devaa",
+        "Saadhu samaaju sadaa tumh sevaa"
+      ],
+      "meaningHi": "मंत्री धीरज धरकर कोमल वाणी बोले- महाराज! आप पंडित और ज्ञानी हैं। हे देव! आप शूरवीर तथा उत्तम धैर्यवान पुरुषों में श्रेष्ठ हैं। आपने सदा साधुओं के समाज की सेवा की है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0758",
+      "section": "chaupai",
+      "stanza": 150,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १५०·३",
+      "labelEn": "Chaupai · 150·3",
+      "lines": [
+        "जनम मरन सब दुख सुख भोगा।",
+        "हानि लाभु प्रिय मिलन बियोगा॥",
+        "काल करम बस होहिं गोसाईं।",
+        "बरबस राति दिवस की नाईं॥"
+      ],
+      "linesEn": [
+        "Janam maran sab dukh sukh bhogaa",
+        "Haani laabhu priya milan biyogaa",
+        "Kaal karam bas hohin gosaaeen",
+        "Barabas raati divas kee naaeen"
+      ],
+      "meaningHi": "जन्म-मरण, सुख-दुःख के भोग, हानि-लाभ, प्यारों का मिलना-बिछुड़ना, ये सब हे स्वामी! काल और कर्म के अधीन रात और दिन की तरह बरबस होते रहते हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0759",
+      "section": "chaupai",
+      "stanza": 150,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · १५०·४",
+      "labelEn": "Chaupai · 150·4",
+      "lines": [
+        "सुख हरषहिं जड़ दुख बिलखाहीं।",
+        "दोउ सम धीर धरहिं मन माहीं॥",
+        "धीरज धरहु बिबेकु बिचारी।",
+        "छाड़िअ सोच सकल हितकारी॥"
+      ],
+      "linesEn": [
+        "Sukh harashahin jar dukh bilakhaaheen",
+        "Dou sam dheer dharahin man maaheen",
+        "Dheeraj dharahu bibeku bichaaree",
+        "Chhaaria soch sakal hitakaaree"
+      ],
+      "meaningHi": "मूर्ख लोग सुख में हर्षित होते और दुःख में रोते हैं, पर धीर पुरुष अपने मन में दोनों को समान समझते हैं। हे सबके हितकारी (रक्षक)! आप विवेक विचारकर धीरज धरिए और शोक का परित्याग कीजिए।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-2-0760",
+      "section": "doha",
+      "stanza": 150,
+      "numInSection": 150,
+      "subSuffix": "",
+      "labelHi": "दोहा · १५०",
+      "labelEn": "Doha · 150",
+      "lines": [
+        "प्रथम बासु तमसा भयउ दूसर सुरसरि तीर।",
+        "न्हाइ रहे जलपानु करि सिय समेत दोउ बीर॥"
+      ],
+      "linesEn": [
+        "Pratham baasu tamasaa bhayau doosar surasari teer",
+        "Nhaai rahe jalapaanu kari siya samet dou beer"
+      ],
+      "meaningHi": "श्री रामजी का पहला निवास (मुकाम) तमसा के तट पर हुआ, दूसरा गंगातीर पर। सीताजी सहित दोनों भाई उस दिन स्नान करके जल पीकर ही रहे।",
+      "meaningEn": ""
+    }
+  ]
+}

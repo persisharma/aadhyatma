@@ -1,0 +1,1129 @@
+{
+  "chapter": 23,
+  "kanda": 1,
+  "part": 23,
+  "titleHi": "बालकाण्ड · दोहा २११–२२०",
+  "titleEn": "Bal Kand · Dohas 211–220",
+  "verseCount": 50,
+  "first": 211,
+  "last": 220,
+  "source": {
+    "baseText": "Goswami Tulsidas, Shri Ramcharitmanas. Hindi bhavarth transcription collated with Gita Press scan and IIT Kanpur text via WirelessAlien. Editorial repairs documented in docs/content-parity/ramcharitmanas.md.",
+    "retrievedOn": "2026-12-14",
+    "referenceUrls": [
+      "https://archive.org/details/shri-ramcharitmanas-gita-press-hindi",
+      "https://github.com/WirelessAlien/Ramcharitmanas/tree/a8734282b3f95648032a53447f08ad77acb2ecd4/main/data/verses",
+      "https://github.com/qtpjugul/ramcharitmanasData/blob/06205c45024127227b0615e3eac7354cfc5b8119/balkand.json"
+    ]
+  },
+  "verses": [
+    {
+      "id": "manas-1-1159",
+      "section": "chhand",
+      "stanza": 211,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "छन्द · १",
+      "labelEn": "Chhand · 1",
+      "lines": [
+        "परसत पद पावन सोकनसावन प्रगट भई तपपुंज सही।",
+        "देखत रघुनायक जन सुखदायक सनमुख होइ कर जोरि रही॥",
+        "अति प्रेम अधीरा पुलक शरीरा मुख नहिं आवइ बचन कही।",
+        "अतिसय बड़भागी चरनन्हि लागी जुगल नयन जलधार बही॥"
+      ],
+      "linesEn": [
+        "Parasat pad paavan sokanasaavan pragat bhaee tapapunj sahee",
+        "Dekhat raghunaayak jan sukhadaayak sanamukh hoi kar jori rahee",
+        "Ati prem adheeraa pulak shareeraa mukh nahin aavai bachan kahee",
+        "Atisaya barabhaagee charananhi laagee jugal nayan jaladhaar bahee"
+      ],
+      "meaningHi": "श्री रामजी के पवित्र और शोक को नाश करने वाले चरणों का स्पर्श पाते ही सचमुच वह तपोमूर्ति अहल्या प्रकट हो गई। भक्तों को सुख देने वाले श्री रघुनाथजी को देखकर वह हाथ जोड़कर सामने खड़ी रह गई। अत्यन्त प्रेम के कारण वह अधीर हो गई। उसका शरीर पुलकित हो उठा, मुख से वचन कहने में नहीं आते थे। वह अत्यन्त बड़भागिनी अहल्या प्रभु के चरणों से लिपट गई और उसके दोनों नेत्रों से जल (प्रेम और आनंद के आँसुओं) की धारा बहने लगी।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1160",
+      "section": "chhand",
+      "stanza": 211,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "छन्द · २",
+      "labelEn": "Chhand · 2",
+      "lines": [
+        "धीरजु मन कीन्हा प्रभु कहुँ चीन्हा रघुपति कृपाँ भगति पाई।",
+        "अति निर्मल बानी अस्तुति ठानी ग्यानगम्य जय रघुराई॥",
+        "मैं नारि अपावन प्रभु जग पावन रावन रिपु जन सुखदाई।",
+        "राजीव बिलोचन भव भय मोचन पाहि पाहि सरनहिं आई॥"
+      ],
+      "linesEn": [
+        "Dheeraju man keenhaa prabhu kahun cheenhaa raghupati kripaan bhagati paaee",
+        "Ati nirmal baanee astuti thaanee gyaanagamya jaya raghuraaee",
+        "Main naari apaavan prabhu jag paavan raavan ripu jan sukhadaaee",
+        "Raajeev bilochan bhav bhaya mochan paahi paahi saranahin aaee"
+      ],
+      "meaningHi": "फिर उसने मन में धीरज धरकर प्रभु को पहचाना और श्री रघुनाथजी की कृपा से भक्ति प्राप्त की। तब अत्यन्त निर्मल वाणी से उसने (इस प्रकार) स्तुति प्रारंभ की- हे ज्ञान से जानने योग्य श्री रघुनाथजी! आपकी जय हो! मैं (सहज ही) अपवित्र स्त्री हूँ, और हे प्रभो! आप जगत को पवित्र करने वाले, भक्तों को सुख देने वाले और रावण के शत्रु हैं। हे कमलनयन! हे संसार (जन्म-मृत्यु) के भय से छुड़ाने वाले! मैं आपकी शरण आई हूँ, (मेरी) रक्षा कीजिए, रक्षा कीजिए।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1161",
+      "section": "chhand",
+      "stanza": 211,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "छन्द · ३",
+      "labelEn": "Chhand · 3",
+      "lines": [
+        "मुनि श्राप जो दीन्हा अति भल कीन्हा परम अनुग्रह मैं माना।",
+        "देखेउँ भरि लोचन हरि भव मोचन इहइ लाभ संकर जाना॥",
+        "बिनती प्रभु मोरी मैं मति भोरी नाथ न मागउँ बर आना।",
+        "पद कमल परागा रस अनुरागा मम मन मधुप करै पाना॥"
+      ],
+      "linesEn": [
+        "Muni shraap jo deenhaa ati bhal keenhaa param anugrah main maanaa",
+        "Dekheun bhari lochan hari bhav mochan ihai laabh sankar jaanaa",
+        "Binatee prabhu moree main mati bhoree naath na maagaun bar aanaa",
+        "Pad kamal paraagaa ras anuraagaa mam man madhup karai paanaa"
+      ],
+      "meaningHi": "मुनि ने जो मुझे शाप दिया, सो बहुत ही अच्छा किया। मैं उसे अत्यन्त अनुग्रह (करके) मानती हूँ कि जिसके कारण मैंने संसार से छुड़ाने वाले श्री हरि (आप) को नेत्र भरकर देखा। इसी (आपके दर्शन) को शंकरजी सबसे बड़ा लाभ समझते हैं। हे प्रभो! मैं बुद्धि की बड़ी भोली हूँ, मेरी एक विनती है। हे नाथ ! मैं और कोई वर नहीं माँगती, केवल यही चाहती हूँ कि मेरा मन रूपी भौंरा आपके चरण-कमल की रज के प्रेमरूपी रस का सदा पान करता रहे।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1162",
+      "section": "chhand",
+      "stanza": 211,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "छन्द · ४",
+      "labelEn": "Chhand · 4",
+      "lines": [
+        "जेहिं पद सुरसरिता परम पुनीता प्रगट भई सिव सीस धरी।",
+        "सोई पद पंकज जेहि पूजत अज मम सिर धरेउ कृपाल हरी॥",
+        "एहि भाँति सिधारी गौतम नारी बार बार हरि चरन परी।",
+        "जो अति मन भावा सो बरु पावा गै पति लोक अनंद भरी॥"
+      ],
+      "linesEn": [
+        "Jehin pad surasaritaa param puneetaa pragat bhaee siv sees dharee",
+        "Soee pad pankaj jehi poojat aj mam sir dhareu kripaal haree",
+        "Ehi bhaanti sidhaaree gautam naaree baar baar hari charan paree",
+        "Jo ati man bhaavaa so baru paavaa gai pati lok anand bharee"
+      ],
+      "meaningHi": "जिन चरणों से परमपवित्र देवनदी गंगाजी प्रकट हुईं, जिन्हें शिवजी ने सिर पर धारण किया और जिन चरणकमलों को ब्रह्माजी पूजते हैं, कृपालु हरि (आप) ने उन्हीं को मेरे सिर पर रखा। इस प्रकार (स्तुति करती हुई) बार-बार भगवान के चरणों में गिरकर, जो मन को बहुत ही अच्छा लगा, उस वर को पाकर गौतम की स्त्री अहल्या आनंद में भरी हुई पतिलोक को चली गई।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1163",
+      "section": "doha",
+      "stanza": 211,
+      "numInSection": 211,
+      "subSuffix": "",
+      "labelHi": "दोहा · २११",
+      "labelEn": "Doha · 211",
+      "lines": [
+        "अस प्रभु दीनबंधु हरि कारन रहित दयाल।",
+        "तुलसिदास सठ तेहि भजु छाड़ि कपट जंजाल॥"
+      ],
+      "linesEn": [
+        "As prabhu deenabandhu hari kaaran rahit dayaal",
+        "Tulasidaas sath tehi bhaju chhaari kapat janjaal"
+      ],
+      "meaningHi": "प्रभु श्री रामचन्द्रजी ऐसे दीनबंधु और बिना ही कारण दया करने वाले हैं। तुलसीदासजी कहते हैं, हे शठ (मन)! तू कपट-जंजाल छोड़कर उन्हीं का भजन कर।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1164",
+      "section": "chaupai",
+      "stanza": 212,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २१२·१",
+      "labelEn": "Chaupai · 212·1",
+      "lines": [
+        "चले राम लछिमन मुनि संगा।",
+        "गए जहाँ जग पावनि गंगा॥",
+        "गाधिसूनु सब कथा सुनाई।",
+        "जेहि प्रकार सुरसरि महि आई॥"
+      ],
+      "linesEn": [
+        "Chale raam lachhiman muni sangaa",
+        "Gae jahaan jag paavani gangaa",
+        "Gaadhisoonu sab kathaa sunaaee",
+        "Jehi prakaar surasari mahi aaee"
+      ],
+      "meaningHi": "श्री रामजी और लक्ष्मणजी मुनि के साथ चले। वे वहाँ गए, जहाँ जगत को पवित्र करने वाली गंगाजी थीं। महाराज गाधि के पुत्र विश्वामित्रजी ने वह सब कथा कह सुनाई जिस प्रकार देवनदी गंगाजी पृथ्वी पर आई थीं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1165",
+      "section": "chaupai",
+      "stanza": 212,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २१२·२",
+      "labelEn": "Chaupai · 212·2",
+      "lines": [
+        "तब प्रभु रिषिन्ह समेत नहाए।",
+        "बिबिध दान महिदेवन्हि पाए॥",
+        "हरषि चले मुनि बृंद सहाया।",
+        "बेगि बिदेह नगर निअराया॥"
+      ],
+      "linesEn": [
+        "Tab prabhu rishinh samet nahaae",
+        "Bibidh daan mahidevanhi paae",
+        "Harashi chale muni brind sahaayaa",
+        "Begi bideh nagar niaraayaa"
+      ],
+      "meaningHi": "तब प्रभु ने ऋषियों सहित (गंगाजी में) स्नान किया। ब्राह्मणों ने भाँति-भाँति के दान पाए। फिर मुनिवृन्द के साथ वे प्रसन्न होकर चले और शीघ्र ही जनकपुर के निकट पहुँच गए।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1166",
+      "section": "chaupai",
+      "stanza": 212,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २१२·३",
+      "labelEn": "Chaupai · 212·3",
+      "lines": [
+        "पुर रम्यता राम जब देखी।",
+        "हरषे अनुज समेत बिसेषी॥",
+        "बापीं कूप सरित सर नाना।",
+        "सलिल सुधासम मनि सोपाना॥"
+      ],
+      "linesEn": [
+        "Pur ramyataa raam jab dekhee",
+        "Harashe anuj samet biseshee",
+        "Baapeen koop sarit sar naanaa",
+        "Salil sudhaasam mani sopaanaa"
+      ],
+      "meaningHi": "श्री रामजी ने जब जनकपुर की शोभा देखी, तब वे छोटे भाई लक्ष्मण सहित अत्यन्त हर्षित हुए। वहाँ अनेकों बावलियाँ, कुएँ, नदी और तालाब हैं, जिनमें अमृत के समान जल है और मणियों की सीढ़ियाँ (बनी हुई) हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1167",
+      "section": "chaupai",
+      "stanza": 212,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २१२·४",
+      "labelEn": "Chaupai · 212·4",
+      "lines": [
+        "गुंजत मंजु मत्त रस भृंगा।",
+        "कूजत कल बहुबरन बिहंगा॥",
+        "बरन बरन बिकसे बनजाता।",
+        "त्रिबिध समीर सदा सुखदाता॥"
+      ],
+      "linesEn": [
+        "Gunjat manju matt ras bhringaa",
+        "Koojat kal bahubaran bihangaa",
+        "Baran baran bikase banajaataa",
+        "Tribidh sameer sadaa sukhadaataa"
+      ],
+      "meaningHi": "मकरंद रस से मतवाले होकर भौंरे सुंदर गुंजार कर रहे हैं। रंग-बिरंगे (बहुत से) पक्षी मधुर शब्द कर रहे हैं। रंग-रंग के कमल खिले हैं। सदा (सब ऋतुओं में) सुख देने वाला शीतल, मंद, सुगंध पवन बह रहा है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1168",
+      "section": "doha",
+      "stanza": 212,
+      "numInSection": 212,
+      "subSuffix": "",
+      "labelHi": "दोहा · २१२",
+      "labelEn": "Doha · 212",
+      "lines": [
+        "सुमन बाटिका बाग बन बिपुल बिहंग निवास।",
+        "फूलत फलत सुपल्लवत सोहत पुर चहुँ पास॥"
+      ],
+      "linesEn": [
+        "Suman baatikaa baag ban bipul bihang nivaas",
+        "Phoolat phalat supallavat sohat pur chahun paas"
+      ],
+      "meaningHi": "पुष्प वाटिका (फुलवारी), बाग और वन, जिनमें बहुत से पक्षियों का निवास है, फूलते, फलते और सुंदर पत्तों से लदे हुए नगर के चारों ओर सुशोभित हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1169",
+      "section": "chaupai",
+      "stanza": 213,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २१३·१",
+      "labelEn": "Chaupai · 213·1",
+      "lines": [
+        "बनइ न बरनत नगर निकाई।",
+        "जहाँ जाइ मन तहँइँ लोभाई॥",
+        "चारु बजारु बिचित्र अँबारी।",
+        "मनिमय बिधि जनु स्वकर सँवारी॥"
+      ],
+      "linesEn": [
+        "Banai na baranat nagar nikaaee",
+        "Jahaan jaai man tahanin lobhaaee",
+        "Chaaru bajaaru bichitr anbaaree",
+        "Manimaya bidhi janu svakar sanvaaree"
+      ],
+      "meaningHi": "नगर की सुंदरता का वर्णन करते नहीं बनता। मन जहाँ जाता है, वहीं लुभा जाता (रम जाता) है। सुंदर बाजार है, मणियों से बने हुए विचित्र छज्जे हैं, मानो ब्रह्मा ने उन्हें अपने हाथों से बनाया है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1170",
+      "section": "chaupai",
+      "stanza": 213,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २१३·२",
+      "labelEn": "Chaupai · 213·2",
+      "lines": [
+        "धनिक बनिक बर धनद समाना।",
+        "बैठे सकल बस्तु लै नाना।",
+        "चौहट सुंदर गलीं सुहाई।",
+        "संतत रहहिं सुगंध सिंचाई॥"
+      ],
+      "linesEn": [
+        "Dhanik banik bar dhanad samaanaa",
+        "Baithe sakal bastu lai naanaa",
+        "Chauhat sundar galeen suhaaee",
+        "Santat rahahin sugandh sinchaaee"
+      ],
+      "meaningHi": "कुबेर के समान श्रेष्ठ धनी व्यापारी सब प्रकार की अनेक वस्तुएँ लेकर (दुकानों में) बैठे हैं। सुंदर चौराहे और सुहावनी गलियाँ सदा सुगंध से सिंची रहती हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1171",
+      "section": "chaupai",
+      "stanza": 213,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २१३·३",
+      "labelEn": "Chaupai · 213·3",
+      "lines": [
+        "मंगलमय मंदिर सब केरें।",
+        "चित्रित जनु रतिनाथ चितेरें॥",
+        "पुर नर नारि सुभग सुचि संता।",
+        "धरमसील ग्यानी गुनवंता॥"
+      ],
+      "linesEn": [
+        "Mangalamaya mandir sab keren",
+        "Chitrit janu ratinaath chiteren",
+        "Pur nar naari subhag suchi santaa",
+        "Dharamaseel gyaanee gunavantaa"
+      ],
+      "meaningHi": "सबके घर मंगलमय हैं और उन पर चित्र कढ़े हुए हैं, जिन्हें मानो कामदेव रूपी चित्रकार ने अंकित किया है। नगर के (सभी) स्त्री-पुरुष सुंदर, पवित्र, साधु स्वभाव वाले, धर्मात्मा, ज्ञानी और गुणवान हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1172",
+      "section": "chaupai",
+      "stanza": 213,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २१३·४",
+      "labelEn": "Chaupai · 213·4",
+      "lines": [
+        "अति अनूप जहँ जनक निवासू।",
+        "बिथकहिं बिबुध बिलोकि बिलासू॥",
+        "होत चकित चित कोट बिलोकी।",
+        "सकल भुवन सोभा जनु रोकी॥"
+      ],
+      "linesEn": [
+        "Ati anoop jahan janak nivaasoo",
+        "Bithakahin bibudh biloki bilaasoo",
+        "Hot chakit chit kot bilokee",
+        "Sakal bhuvan sobhaa janu rokee"
+      ],
+      "meaningHi": "जहाँ जनकजी का अत्यन्त अनुपम (सुंदर) निवास स्थान (महल) है, वहाँ के विलास (ऐश्वर्य) को देखकर देवता भी थकित (स्तम्भित) हो जाते हैं (मनुष्यों की तो बात ही क्या!)। कोट (राजमहल के परकोटे) को देखकर चित्त चकित हो जाता है, (ऐसा मालूम होता है) मानो उसने समस्त लोकों की शोभा को रोक (घेर) रखा है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1173",
+      "section": "doha",
+      "stanza": 213,
+      "numInSection": 213,
+      "subSuffix": "",
+      "labelHi": "दोहा · २१३",
+      "labelEn": "Doha · 213",
+      "lines": [
+        "धवल धाम मनि पुरट पट सुघटित नाना भाँति।",
+        "सिय निवास सुंदर सदन सोभा किमि कहि जाति॥"
+      ],
+      "linesEn": [
+        "Dhaval dhaam mani purat pat sughatit naanaa bhaanti",
+        "Siya nivaas sundar sadan sobhaa kimi kahi jaati"
+      ],
+      "meaningHi": "उज्ज्वल महलों में अनेक प्रकार के सुंदर रीति से बने हुए मणि जटित सोने की जरी के परदे लगे हैं। सीताजी के रहने के सुंदर महल की शोभा का वर्णन किया ही कैसे जा सकता है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1174",
+      "section": "chaupai",
+      "stanza": 214,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २१४·१",
+      "labelEn": "Chaupai · 214·1",
+      "lines": [
+        "सुभग द्वार सब कुलिस कपाटा।",
+        "भूप भीर नट मागध भाटा॥",
+        "बनी बिसाल बाजि गज साला।",
+        "हय गय रख संकुल सब काला॥"
+      ],
+      "linesEn": [
+        "Subhag dvaar sab kulis kapaataa",
+        "Bhoop bheer nat maagadh bhaataa",
+        "Banee bisaal baaji gaj saalaa",
+        "Haya gaya rakh sankul sab kaalaa"
+      ],
+      "meaningHi": "राजमहल के सब दरवाजे (फाटक) सुंदर हैं, जिनमें वज्र के (मजबूत अथवा हीरों के चमकते हुए) किवाड़ लगे हैं। वहाँ (मातहत) राजाओं, नटों, मागधों और भाटों की भीड़ लगी रहती है। घोड़ों और हाथियों के लिए बहुत बड़ी-बड़ी घुड़सालें और गजशालाएँ (फीलखाने) बनी हुई हैं, जो सब समय घोड़े, हाथी और रथों से भरी रहती हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1175",
+      "section": "chaupai",
+      "stanza": 214,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २१४·२",
+      "labelEn": "Chaupai · 214·2",
+      "lines": [
+        "सूर सचिव सेनप बहुतेरे।",
+        "नृपगृह सरिस सदन सब केरे॥",
+        "पुर बाहेर सर सरित समीपा।",
+        "उतरे जहँ तहँ बिपुल महीपा॥"
+      ],
+      "linesEn": [
+        "Soor sachiv senap bahutere",
+        "Nripagrih saris sadan sab kere",
+        "Pur baaher sar sarit sameepaa",
+        "Utare jahan tahan bipul maheepaa"
+      ],
+      "meaningHi": "बहुत से शूरवीर, मंत्री और सेनापति हैं। उन सबके घर भी राजमहल सरीखे ही हैं। नगर के बाहर तालाब और नदी के निकट जहाँ-तहाँ बहुत से राजा लोग उतरे हुए (डेरा डाले हुए) हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1176",
+      "section": "chaupai",
+      "stanza": 214,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २१४·३",
+      "labelEn": "Chaupai · 214·3",
+      "lines": [
+        "देखि अनूप एक अँवराई।",
+        "सब सुपास सब भाँति सुहाई।",
+        "कौसिक कहेउ मोर मनु माना।",
+        "इहाँ रहिअ रघुबीर सुजाना॥"
+      ],
+      "linesEn": [
+        "Dekhi anoop ek anvaraaee",
+        "Sab supaas sab bhaanti suhaaee",
+        "Kausik kaheu mor manu maanaa",
+        "Ihaan rahia raghubeer sujaanaa"
+      ],
+      "meaningHi": "(वहीं) आमों का एक अनुपम बाग देखकर, जहाँ सब प्रकार के सुभीते थे और जो सब तरह से सुहावना था, विश्वामित्रजी ने कहा- हे सुजान रघुवीर! मेरा मन कहता है कि यहीं रहा जाए।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1177",
+      "section": "chaupai",
+      "stanza": 214,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २१४·४",
+      "labelEn": "Chaupai · 214·4",
+      "lines": [
+        "भलेहिं नाथ कहि कृपानिकेता।",
+        "उतरे तहँ मुनि बृंद समेता॥",
+        "बिस्वामित्र महामुनि आए।",
+        "समाचार मिथिलापति पाए॥"
+      ],
+      "linesEn": [
+        "Bhalehin naath kahi kripaaniketaa",
+        "Utare tahan muni brind sametaa",
+        "Bisvaamitr mahaamuni aae",
+        "Samaachaar mithilaapati paae"
+      ],
+      "meaningHi": "कृपा के धाम श्री रामचन्द्रजी ‘बहुत अच्छा स्वामिन्!’ कहकर वहीं मुनियों के समूह के साथ ठहर गए। मिथिलापति जनकजी ने जब यह समाचार पाया कि महामुनि विश्वामित्र आए हैं,",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1178",
+      "section": "doha",
+      "stanza": 214,
+      "numInSection": 214,
+      "subSuffix": "",
+      "labelHi": "दोहा · २१४",
+      "labelEn": "Doha · 214",
+      "lines": [
+        "संग सचिव सुचि भूरि भट भूसुर बर गुर ग्याति।",
+        "चले मिलन मुनिनायकहि मुदित राउ एहि भाँति॥"
+      ],
+      "linesEn": [
+        "Sang sachiv suchi bhoori bhat bhoosur bar gur gyaati",
+        "Chale milan muninaayakahi mudit raau ehi bhaanti"
+      ],
+      "meaningHi": "तब उन्होंने पवित्र हृदय के (ईमानदार, स्वामिभक्त) मंत्री बहुत से योद्धा, श्रेष्ठ ब्राह्मण, गुरु (शतानंदजी) और अपनी जाति के श्रेष्ठ लोगों को साथ लिया और इस प्रकार प्रसन्नता के साथ राजा मुनियों के स्वामी विश्वामित्रजी से मिलने चले।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1179",
+      "section": "chaupai",
+      "stanza": 215,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २१५·१",
+      "labelEn": "Chaupai · 215·1",
+      "lines": [
+        "कीन्ह प्रनामु चरन धरि माथा।",
+        "दीन्हि असीस मुदित मुनिनाथा॥",
+        "बिप्रबृंद सब सादर बंदे।",
+        "जानि भाग्य बड़ राउ अनंदे॥"
+      ],
+      "linesEn": [
+        "Keenh pranaamu charan dhari maathaa",
+        "Deenhi asees mudit muninaathaa",
+        "Biprabrind sab saadar bande",
+        "Jaani bhaagya bar raau anande"
+      ],
+      "meaningHi": "राजा ने मुनि के चरणों पर मस्तक रखकर प्रणाम किया। मुनियों के स्वामी विश्वामित्रजी ने प्रसन्न होकर आशीर्वाद दिया। फिर सारी ब्राह्मणमंडली को आदर सहित प्रणाम किया और अपना बड़ा भाग्य जानकर राजा आनंदित हुए।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1180",
+      "section": "chaupai",
+      "stanza": 215,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २१५·२",
+      "labelEn": "Chaupai · 215·2",
+      "lines": [
+        "कुसल प्रस्न कहि बारहिं बारा।",
+        "बिस्वामित्र नृपहि बैठारा॥",
+        "तेहि अवसर आए दोउ भाई।",
+        "गए रहे देखन फुलवाई॥"
+      ],
+      "linesEn": [
+        "Kusal prasn kahi baarahin baaraa",
+        "Bisvaamitr nripahi baithaaraa",
+        "Tehi avasar aae dou bhaaee",
+        "Gae rahe dekhan phulavaaee"
+      ],
+      "meaningHi": "बार-बार कुशल प्रश्न करके विश्वामित्रजी ने राजा को बैठाया। उसी समय दोनों भाई आ पहुँचे, जो फुलवाड़ी देखने गए थे।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1181",
+      "section": "chaupai",
+      "stanza": 215,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २१५·३",
+      "labelEn": "Chaupai · 215·3",
+      "lines": [
+        "स्याम गौर मृदु बयस किसोरा।",
+        "लोचन सुखद बिस्व चित चोरा॥",
+        "उठे सकल जब रघुपति आए।",
+        "बिस्वामित्र निकट बैठाए॥"
+      ],
+      "linesEn": [
+        "Syaam gaur mridu bayas kisoraa",
+        "Lochan sukhad bisv chit choraa",
+        "Uthe sakal jab raghupati aae",
+        "Bisvaamitr nikat baithaae"
+      ],
+      "meaningHi": "सुकुमार किशोर अवस्था वाले श्याम और गौर वर्ण के दोनों कुमार नेत्रों को सुख देने वाले और सारे विश्व के चित्त को चुराने वाले हैं। जब रघुनाथजी आए तब सभी (उनके रूप एवं तेज से प्रभावित होकर) उठकर खड़े हो गए। विश्वामित्रजी ने उनको अपने पास बैठा लिया।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1182",
+      "section": "chaupai",
+      "stanza": 215,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २१५·४",
+      "labelEn": "Chaupai · 215·4",
+      "lines": [
+        "भए सब सुखी देखि दोउ भ्राता।",
+        "बारि बिलोचन पुलकित गाता॥",
+        "मूरति मधुर मनोहर देखी भयउ बिदेहु बिदेहु बिसेषी॥"
+      ],
+      "linesEn": [
+        "Bhae sab sukhee dekhi dou bhraataa",
+        "Baari bilochan pulakit gaataa",
+        "Moorati madhur manohar dekhee bhayau bidehu bidehu biseshee"
+      ],
+      "meaningHi": "दोनों भाइयों को देखकर सभी सुखी हुए। सबके नेत्रों में जल भर आया (आनंद और प्रेम के आँसू उमड़ पड़े) और शरीर रोमांचित हो उठे। रामजी की मधुर मनोहर मूर्ति को देखकर विदेह (जनक) विशेष रूप से विदेह (देह की सुध-बुध से रहित) हो गए।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1183",
+      "section": "doha",
+      "stanza": 215,
+      "numInSection": 215,
+      "subSuffix": "",
+      "labelHi": "दोहा · २१५",
+      "labelEn": "Doha · 215",
+      "lines": [
+        "प्रेम मगन मनु जानि नृपु करि बिबेकु धरि धीर।",
+        "बोलेउ मुनि पद नाइ सिरु गदगद गिरा गभीर॥"
+      ],
+      "linesEn": [
+        "Prem magan manu jaani nripu kari bibeku dhari dheer",
+        "Boleu muni pad naai siru gadagad giraa gabheer"
+      ],
+      "meaningHi": "मन को प्रेम में मग्न जान राजा जनक ने विवेक का आश्रय लेकर धीरज धारण किया और मुनि के चरणों में सिर नवाकर गद्गद् (प्रेमभरी) गंभीर वाणी से कहा-",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1184",
+      "section": "chaupai",
+      "stanza": 216,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २१६·१",
+      "labelEn": "Chaupai · 216·1",
+      "lines": [
+        "कहहु नाथ सुंदर दोउ बालक।",
+        "मुनिकुल तिलक कि नृपकुल पालक॥",
+        "ब्रह्म जो निगम नेति कहि गावा।",
+        "उभय बेष धरि की सोइ आवा॥"
+      ],
+      "linesEn": [
+        "Kahahu naath sundar dou baalak",
+        "Munikul tilak ki nripakul paalak",
+        "Brahm jo nigam neti kahi gaavaa",
+        "Ubhaya besh dhari kee soi aavaa"
+      ],
+      "meaningHi": "हे नाथ! कहिए, ये दोनों सुंदर बालक मुनिकुल के आभूषण हैं या किसी राजवंश के पालक? अथवा जिसका वेदों ने ‘नेति’ कहकर गान किया है कहीं वह ब्रह्म तो युगल रूप धरकर नहीं आया है?",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1185",
+      "section": "chaupai",
+      "stanza": 216,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २१६·२",
+      "labelEn": "Chaupai · 216·2",
+      "lines": [
+        "सहज बिरागरूप मनु मोरा।",
+        "थकित होत जिमि चंद चकोरा॥",
+        "ताते प्रभु पूछउँ सतिभाऊ।",
+        "कहहु नाथ जनि करहु दुराऊ॥"
+      ],
+      "linesEn": [
+        "Sahaj biraagaroop manu moraa",
+        "Thakit hot jimi chand chakoraa",
+        "Taate prabhu poochhaun satibhaaoo",
+        "Kahahu naath jani karahu duraaoo"
+      ],
+      "meaningHi": "मेरा मन जो स्वभाव से ही वैराग्य रूप (बना हुआ) है, (इन्हें देखकर) इस तरह मुग्ध हो रहा है, जैसे चन्द्रमा को देखकर चकोर। हे प्रभो! इसलिए मैं आपसे सत्य (निश्छल) भाव से पूछता हूँ। हे नाथ! बताइए, छिपाव न कीजिए।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1186",
+      "section": "chaupai",
+      "stanza": 216,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २१६·३",
+      "labelEn": "Chaupai · 216·3",
+      "lines": [
+        "इन्हहि बिलोकत अति अनुरागा।",
+        "बरबस ब्रह्मसुखहि मन त्यागा॥",
+        "कह मुनि बिहसि कहेहु नृप नीका।",
+        "बचन तुम्हार न होइ अलीका॥"
+      ],
+      "linesEn": [
+        "Inhahi bilokat ati anuraagaa",
+        "Barabas brahmasukhahi man tyaagaa",
+        "Kah muni bihasi kahehu nrip neekaa",
+        "Bachan tumhaar na hoi aleekaa"
+      ],
+      "meaningHi": "इनको देखते ही अत्यन्त प्रेम के वश होकर मेरे मन ने जबर्दस्ती ब्रह्मसुख को त्याग दिया है। मुनि ने हँसकर कहा- हे राजन्! आपने ठीक (यथार्थ ही) कहा। आपका वचन मिथ्या नहीं हो सकता।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1187",
+      "section": "chaupai",
+      "stanza": 216,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २१६·४",
+      "labelEn": "Chaupai · 216·4",
+      "lines": [
+        "ए प्रिय सबहि जहाँ लगि प्रानी।",
+        "मन मुसुकाहिं रामु सुनि बानी॥",
+        "रघुकुल मनि दसरथ के जाए।",
+        "मम हित लागि नरेस पठाए॥"
+      ],
+      "linesEn": [
+        "E priya sabahi jahaan lagi praanee",
+        "Man musukaahin raamu suni baanee",
+        "Raghukul mani dasarath ke jaae",
+        "Mam hit laagi nares pathaae"
+      ],
+      "meaningHi": "जगत में जहाँ तक (जितने भी) प्राणी हैं, ये सभी को प्रिय हैं। मुनि की (रहस्य भरी) वाणी सुनकर श्री रामजी मन ही मन मुस्कुराते हैं (हँसकर मानो संकेत करते हैं कि रहस्य खोलिए नहीं)। (तब मुनि ने कहा-) ये रघुकुल मणि महाराज दशरथ के पुत्र हैं। मेरे हित के लिए राजा ने इन्हें मेरे साथ भेजा है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1188",
+      "section": "doha",
+      "stanza": 216,
+      "numInSection": 216,
+      "subSuffix": "",
+      "labelHi": "दोहा · २१६",
+      "labelEn": "Doha · 216",
+      "lines": [
+        "रामु लखनु दोउ बंधुबर रूप सील बल धाम।",
+        "मख राखेउ सबु साखि जगु जिते असुर संग्राम॥"
+      ],
+      "linesEn": [
+        "Raamu lakhanu dou bandhubar roop seel bal dhaam",
+        "Makh raakheu sabu saakhi jagu jite asur sangraam"
+      ],
+      "meaningHi": "ये राम और लक्ष्मण दोनों श्रेष्ठ भाई रूप, शील और बल के धाम हैं। सारा जगत (इस बात का) साक्षी है कि इन्होंने युद्ध में असुरों को जीतकर मेरे यज्ञ की रक्षा की है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1189",
+      "section": "chaupai",
+      "stanza": 217,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २१७·१",
+      "labelEn": "Chaupai · 217·1",
+      "lines": [
+        "मुनि तव चरन देखि कह राऊ।",
+        "कहि न सकउँ निज पुन्य प्रभाऊ॥",
+        "सुंदर स्याम गौर दोउ भ्राता।",
+        "आनँदहू के आनँद दाता॥"
+      ],
+      "linesEn": [
+        "Muni tav charan dekhi kah raaoo",
+        "Kahi na sakaun nij punya prabhaaoo",
+        "Sundar syaam gaur dou bhraataa",
+        "Aanandahoo ke aanand daataa"
+      ],
+      "meaningHi": "राजा ने कहा- हे मुनि! आपके चरणों के दर्शन कर मैं अपना पुण्य प्रभाव कह नहीं सकता। ये सुंदर श्याम और गौर वर्ण के दोनों भाई आनंद को भी आनंद देने वाले हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1190",
+      "section": "chaupai",
+      "stanza": 217,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २१७·२",
+      "labelEn": "Chaupai · 217·2",
+      "lines": [
+        "इन्ह कै प्रीति परसपर पावनि।",
+        "कहि न जाइ मन भाव सुहावनि॥",
+        "सुनहु नाथ कह मुदित बिदेहू।",
+        "ब्रह्म जीव इव सहज सनेहू॥"
+      ],
+      "linesEn": [
+        "Inh kai preeti parasapar paavani",
+        "Kahi na jaai man bhaav suhaavani",
+        "Sunahu naath kah mudit bidehoo",
+        "Brahm jeev iv sahaj sanehoo"
+      ],
+      "meaningHi": "इनकी आपस की प्रीति बड़ी पवित्र और सुहावनी है, वह मन को बहुत भाती है, पर (वाणी से) कही नहीं जा सकती। विदेह (जनकजी) आनंदित होकर कहते हैं- हे नाथ! सुनिए, ब्रह्म और जीव की तरह इनमें स्वाभाविक प्रेम है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1191",
+      "section": "chaupai",
+      "stanza": 217,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २१७·३",
+      "labelEn": "Chaupai · 217·3",
+      "lines": [
+        "पुनि पुनि प्रभुहि चितव नरनाहू।",
+        "पुलक गात उर अधिक उछाहू॥",
+        "मुनिहि प्रसंसि नाइ पद सीसू।",
+        "चलेउ लवाइ नगर अवनीसू॥"
+      ],
+      "linesEn": [
+        "Puni puni prabhuhi chitav naranaahoo",
+        "Pulak gaat ur adhik uchhaahoo",
+        "Munihi prasansi naai pad seesoo",
+        "Chaleu lavaai nagar avaneesoo"
+      ],
+      "meaningHi": "राजा बार-बार प्रभु को देखते हैं (दृष्टि वहाँ से हटना ही नहीं चाहती)। (प्रेम से) शरीर पुलकित हो रहा है और हृदय में बड़ा उत्साह है। (फिर) मुनि की प्रशंसा करके और उनके चरणों में सिर नवाकर राजा उन्हें नगर में लिवा चले।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1192",
+      "section": "chaupai",
+      "stanza": 217,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २१७·४",
+      "labelEn": "Chaupai · 217·4",
+      "lines": [
+        "सुंदर सदनु सुखद सब काला।",
+        "तहाँ बासु लै दीन्ह भुआला॥",
+        "करि पूजा सब बिधि सेवकाई।",
+        "गयउ राउ गृह बिदा कराई॥"
+      ],
+      "linesEn": [
+        "Sundar sadanu sukhad sab kaalaa",
+        "Tahaan baasu lai deenh bhuaalaa",
+        "Kari poojaa sab bidhi sevakaaee",
+        "Gayau raau grih bidaa karaaee"
+      ],
+      "meaningHi": "एक सुंदर महल जो सब समय (सभी ऋतुओं में) सुखदायक था, वहाँ राजा ने उन्हें ले जाकर ठहराया। तदनन्तर सब प्रकार से पूजा और सेवा करके राजा विदा माँगकर अपने घर गए।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1193",
+      "section": "doha",
+      "stanza": 217,
+      "numInSection": 217,
+      "subSuffix": "",
+      "labelHi": "दोहा · २१७",
+      "labelEn": "Doha · 217",
+      "lines": [
+        "रिषय संग रघुबंस मनि करि भोजनु बिश्रामु।",
+        "बैठे प्रभु भ्राता सहित दिवसु रहा भरि जामु॥"
+      ],
+      "linesEn": [
+        "Rishaya sang raghubans mani kari bhojanu bishraamu",
+        "Baithe prabhu bhraataa sahit divasu rahaa bhari jaamu"
+      ],
+      "meaningHi": "रघुकुल के शिरोमणि प्रभु श्री रामचन्द्रजी ऋषियों के साथ भोजन और विश्राम करके भाई लक्ष्मण समेत बैठे। उस समय पहरभर दिन रह गया था।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1194",
+      "section": "chaupai",
+      "stanza": 218,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २१८·१",
+      "labelEn": "Chaupai · 218·1",
+      "lines": [
+        "लखन हृदयँ लालसा बिसेषी।",
+        "जाइ जनकपुर आइअ देखी॥",
+        "प्रभु भय बहुरि मुनिहि सकुचाहीं।",
+        "प्रगट न कहहिं मनहिं मुसुकाहीं॥"
+      ],
+      "linesEn": [
+        "Lakhan hridayan laalasaa biseshee",
+        "Jaai janakapur aaia dekhee",
+        "Prabhu bhaya bahuri munihi sakuchaaheen",
+        "Pragat na kahahin manahin musukaaheen"
+      ],
+      "meaningHi": "लक्ष्मणजी के हृदय में विशेष लालसा है कि जाकर जनकपुर देख आवें, परन्तु प्रभु श्री रामचन्द्रजी का डर है और फिर मुनि से भी सकुचाते हैं, इसलिए प्रकट में कुछ नहीं कहते, मन ही मन मुस्कुरा रहे हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1195",
+      "section": "chaupai",
+      "stanza": 218,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २१८·२",
+      "labelEn": "Chaupai · 218·2",
+      "lines": [
+        "राम अनुज मन की गति जानी।",
+        "भगत बछलता हियँ हुलसानी॥",
+        "परम बिनीत सकुचि मुसुकाई।",
+        "बोले गुर अनुसासन पाई॥"
+      ],
+      "linesEn": [
+        "Raam anuj man kee gati jaanee",
+        "Bhagat bachhalataa hiyan hulasaanee",
+        "Param bineet sakuchi musukaaee",
+        "Bole gur anusaasan paaee"
+      ],
+      "meaningHi": "(अन्तर्यामी) श्री रामचन्द्रजी ने छोटे भाई के मन की दशा जान ली, (तब) उनके हृदय में भक्तवत्सलता उमड़ आई। वे गुरु की आज्ञा पाकर बहुत ही विनय के साथ सकुचाते हुए मुस्कुराकर बोले।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1196",
+      "section": "chaupai",
+      "stanza": 218,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २१८·३",
+      "labelEn": "Chaupai · 218·3",
+      "lines": [
+        "नाथ लखनु पुरु देखन चहहीं।",
+        "प्रभु सकोच डर प्रगट न कहहीं॥",
+        "जौं राउर आयसु मैं पावौं।",
+        "नगर देखाइ तुरत लै आवौं॥"
+      ],
+      "linesEn": [
+        "Naath lakhanu puru dekhan chahaheen",
+        "Prabhu sakoch dar pragat na kahaheen",
+        "Jaun raaur aayasu main paavaun",
+        "Nagar dekhaai turat lai aavaun"
+      ],
+      "meaningHi": "हे नाथ! लक्ष्मण नगर देखना चाहते हैं, किन्तु प्रभु (आप) के डर और संकोच के कारण स्पष्ट नहीं कहते। यदि आपकी आज्ञा पाऊँ, तो मैं इनको नगर दिखलाकर तुरंत ही (वापस) ले आऊँ।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1197",
+      "section": "chaupai",
+      "stanza": 218,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २१८·४",
+      "labelEn": "Chaupai · 218·4",
+      "lines": [
+        "सुनि मुनीसु कह बचन सप्रीती।",
+        "कस न राम तुम्ह राखहु नीती॥",
+        "धरम सेतु पालक तुम्ह ताता।",
+        "प्रेम बिबस सेवक सुखदाता॥"
+      ],
+      "linesEn": [
+        "Suni muneesu kah bachan sapreetee",
+        "Kas na raam tumh raakhahu neetee",
+        "Dharam setu paalak tumh taataa",
+        "Prem bibas sevak sukhadaataa"
+      ],
+      "meaningHi": "यह सुनकर मुनीश्वर विश्वामित्रजी ने प्रेम सहित वचन कहे- हे राम! तुम नीति की रक्षा कैसे न करोगे, हे तात! तुम धर्म की मर्यादा का पालन करने वाले और प्रेम के वशीभूत होकर सेवकों को सुख देने वाले हो।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1198",
+      "section": "doha",
+      "stanza": 218,
+      "numInSection": 218,
+      "subSuffix": "",
+      "labelHi": "दोहा · २१८",
+      "labelEn": "Doha · 218",
+      "lines": [
+        "जाइ देखि आवहु नगरु सुख निधान दोउ भाइ।",
+        "करहु सुफल सब के नयन सुंदर बदन देखाइ॥"
+      ],
+      "linesEn": [
+        "Jaai dekhi aavahu nagaru sukh nidhaan dou bhaai",
+        "Karahu suphal sab ke nayan sundar badan dekhaai"
+      ],
+      "meaningHi": "सुख के निधान दोनों भाई जाकर नगर देख आओ। अपने सुंदर मुख दिखलाकर सब (नगर निवासियों) के नेत्रों को सफल करो।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1199",
+      "section": "chaupai",
+      "stanza": 219,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २१९·१",
+      "labelEn": "Chaupai · 219·1",
+      "lines": [
+        "मुनि पद कमल बंदि दोउ भ्राता।",
+        "चले लोक लोचन सुख दाता॥",
+        "बालक बृंद देखि अति सोभा।",
+        "लगे संग लोचन मनु लोभा॥"
+      ],
+      "linesEn": [
+        "Muni pad kamal bandi dou bhraataa",
+        "Chale lok lochan sukh daataa",
+        "Baalak brind dekhi ati sobhaa",
+        "Lage sang lochan manu lobhaa"
+      ],
+      "meaningHi": "सब लोकों के नेत्रों को सुख देने वाले दोनों भाई मुनि के चरणकमलों की वंदना करके चले। बालकों के झुंड इन (के सौंदर्य) की अत्यन्त शोभा देखकर साथ लग गए। उनके नेत्र और मन (इनकी माधुरी पर) लुभा गए।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1200",
+      "section": "chaupai",
+      "stanza": 219,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २१९·२",
+      "labelEn": "Chaupai · 219·2",
+      "lines": [
+        "पीत बसन परिकर कटि भाथा।",
+        "चारु चाप सर सोहत हाथा॥",
+        "तन अनुहरत सुचंदन खोरी।",
+        "स्यामल गौर मनोहर जोरी॥"
+      ],
+      "linesEn": [
+        "Peet basan parikar kati bhaathaa",
+        "Chaaru chaap sar sohat haathaa",
+        "Tan anuharat suchandan khoree",
+        "Syaamal gaur manohar joree"
+      ],
+      "meaningHi": "(दोनों भाइयों के) पीले रंग के वस्त्र हैं, कमर के (पीले) दुपट्टों में तरकस बँधे हैं। हाथों में सुंदर धनुष-बाण सुशोभित हैं। (श्याम और गौर वर्ण के) शरीरों के अनुकूल (अर्थात् जिस पर जिस रंग का चंदन अधिक फबे उस पर उसी रंग के) सुंदर चंदन की खौर लगी है। साँवरे और गोरे (रंग) की मनोहर जोड़ी है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1201",
+      "section": "chaupai",
+      "stanza": 219,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २१९·३",
+      "labelEn": "Chaupai · 219·3",
+      "lines": [
+        "केहरि कंधर बाहु बिसाला।",
+        "उर अति रुचिर नागमनि माला॥",
+        "सुभग सोन सरसीरुह लोचन।",
+        "बदन मयंक तापत्रय मोचन॥"
+      ],
+      "linesEn": [
+        "Kehari kandhar baahu bisaalaa",
+        "Ur ati ruchir naagamani maalaa",
+        "Subhag son saraseeruh lochan",
+        "Badan mayank taapatraya mochan"
+      ],
+      "meaningHi": "सिंह के समान (पुष्ट) गर्दन (गले का पिछला भाग) है, विशाल भुजाएँ हैं। (चौड़ी) छाती पर अत्यन्त सुंदर गजमुक्ता की माला है। सुंदर लाल कमल के समान नेत्र हैं। तीनों तापों से छुड़ाने वाला चन्द्रमा के समान मुख है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1202",
+      "section": "chaupai",
+      "stanza": 219,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २१९·४",
+      "labelEn": "Chaupai · 219·4",
+      "lines": [
+        "कानन्हि कनक फूल छबि देहीं।",
+        "चितवत चितहि चोरि जनु लेहीं॥",
+        "चितवनि चारु भृकुटि बर बाँकी।",
+        "तिलक रेख सोभा जनु चाँकी॥"
+      ],
+      "linesEn": [
+        "Kaananhi kanak phool chhabi deheen",
+        "Chitavat chitahi chori janu leheen",
+        "Chitavani chaaru bhrikuti bar baankee",
+        "Tilak rekh sobhaa janu chaankee"
+      ],
+      "meaningHi": "कानों में सोने के कर्णफूल (अत्यन्त) शोभा दे रहे हैं और देखते ही (देखने वाले के) चित्त को मानो चुरा लेते हैं। उनकी चितवन (दृष्टि) बड़ी मनोहर है और भौंहें तिरछी एवं सुंदर हैं। (माथे पर) तिलक की रेखाएँ ऐसी सुंदर हैं, मानो (मूर्तिमती) शोभा पर मुहर लगा दी गई है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1203",
+      "section": "doha",
+      "stanza": 219,
+      "numInSection": 219,
+      "subSuffix": "",
+      "labelHi": "दोहा · २१९",
+      "labelEn": "Doha · 219",
+      "lines": [
+        "रुचिर चौतनीं सुभग सिर मेचक कुंचित केस।",
+        "नख सिख सुंदर बंधु दोउ सोभा सकल सुदेस॥"
+      ],
+      "linesEn": [
+        "Ruchir chautaneen subhag sir mechak kunchit kes",
+        "Nakh sikh sundar bandhu dou sobhaa sakal sudes"
+      ],
+      "meaningHi": "सिर पर सुंदर चौकोनी टोपियाँ (दिए) हैं, काले और घुँघराले बाल हैं। दोनों भाई नख से लेकर शिखा तक (एड़ी से चोटी तक) सुंदर हैं और सारी शोभा जहाँ जैसी चाहिए वैसी ही है।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1204",
+      "section": "chaupai",
+      "stanza": 220,
+      "numInSection": 1,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २२०·१",
+      "labelEn": "Chaupai · 220·1",
+      "lines": [
+        "देखन नगरु भूपसुत आए।",
+        "समाचार पुरबासिन्ह पाए॥",
+        "धाए धाम काम सब त्यागी।",
+        "मनहुँ रंक निधि लूटन लागी॥"
+      ],
+      "linesEn": [
+        "Dekhan nagaru bhoopasut aae",
+        "Samaachaar purabaasinh paae",
+        "Dhaae dhaam kaam sab tyaagee",
+        "Manahun rank nidhi lootan laagee"
+      ],
+      "meaningHi": "जब पुरवासियों ने यह समाचार पाया कि दोनों राजकुमार नगर देखने के लिए आए हैं, तब वे सब घर-बार और सब काम-काज छोड़कर ऐसे दौड़े मानो दरिद्री (धन का) खजाना लूटने दौड़े हों।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1205",
+      "section": "chaupai",
+      "stanza": 220,
+      "numInSection": 2,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २२०·२",
+      "labelEn": "Chaupai · 220·2",
+      "lines": [
+        "निरखि सहज सुंदर दोउ भाई।",
+        "होहिं सुखी लोचन फल पाई॥",
+        "जुबतीं भवन झरोखन्हि लागीं।",
+        "निरखहिं राम रूप अनुरागीं॥"
+      ],
+      "linesEn": [
+        "Nirakhi sahaj sundar dou bhaaee",
+        "Hohin sukhee lochan phal paaee",
+        "Jubateen bhavan jharokhanhi laageen",
+        "Nirakhahin raam roop anuraageen"
+      ],
+      "meaningHi": "स्वभाव ही से सुंदर दोनों भाइयों को देखकर वे लोग नेत्रों का फल पाकर सुखी हो रहे हैं। युवती स्त्रियाँ घर के झरोखों से लगी हुई प्रेम सहित श्री रामचन्द्रजी के रूप को देख रही हैं।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1206",
+      "section": "chaupai",
+      "stanza": 220,
+      "numInSection": 3,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २२०·३",
+      "labelEn": "Chaupai · 220·3",
+      "lines": [
+        "कहहिं परसपर बचन सप्रीती।",
+        "सखि इन्ह कोटि काम छबि जीती॥",
+        "सुर नर असुर नाग मुनि माहीं।",
+        "सोभा असि कहुँ सुनिअति नाहीं॥"
+      ],
+      "linesEn": [
+        "Kahahin parasapar bachan sapreetee",
+        "Sakhi inh koti kaam chhabi jeetee",
+        "Sur nar asur naag muni maaheen",
+        "Sobhaa asi kahun suniati naaheen"
+      ],
+      "meaningHi": "वे आपस में बड़े प्रेम से बातें कर रही हैं- हे सखी! इन्होंने करोड़ों कामदेवों की छबि को जीत लिया है। देवता, मनुष्य, असुर, नाग और मुनियों में ऐसी शोभा तो कहीं सुनने में भी नहीं आती।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1207",
+      "section": "chaupai",
+      "stanza": 220,
+      "numInSection": 4,
+      "subSuffix": "",
+      "labelHi": "चौपाई · २२०·४",
+      "labelEn": "Chaupai · 220·4",
+      "lines": [
+        "बिष्नु चारि भुज बिधि मुख चारी।",
+        "बिकट बेष मुख पंच पुरारी॥",
+        "अपर देउ अस कोउ ना आही।",
+        "यह छबि सखी पटतरिअ जाही॥"
+      ],
+      "linesEn": [
+        "Bishnu chaari bhuj bidhi mukh chaaree",
+        "Bikat besh mukh panch puraaree",
+        "Apar deu as kou naa aahee",
+        "Yah chhabi sakhee patataria jaahee"
+      ],
+      "meaningHi": "भगवान विष्णु के चार भुजाएँ हैं, ब्रह्माजी के चार मुख हैं, शिवजी का विकट (भयानक) वेष है और उनके पाँच मुँह हैं। हे सखी! दूसरा देवता भी कोई ऐसा नहीं है, जिसके साथ इस छबि की उपमा दी जाए।",
+      "meaningEn": ""
+    },
+    {
+      "id": "manas-1-1208",
+      "section": "doha",
+      "stanza": 220,
+      "numInSection": 220,
+      "subSuffix": "",
+      "labelHi": "दोहा · २२०",
+      "labelEn": "Doha · 220",
+      "lines": [
+        "बय किसोर सुषमा सदन स्याम गौर सुख धाम।",
+        "अंग अंग पर वारिअहिं कोटि कोटि सत काम॥"
+      ],
+      "linesEn": [
+        "Baya kisor sushamaa sadan syaam gaur sukh dhaam",
+        "Ang ang par vaariahin koti koti sat kaam"
+      ],
+      "meaningHi": "इनकी किशोर अवस्था है, ये सुंदरता के घर, साँवले और गोरे रंग के तथा सुख के धाम हैं। इनके अंग-अंग पर करोड़ों-अरबों कामदेवों को निछावर कर देना चाहिए।",
+      "meaningEn": ""
+    }
+  ]
+}
