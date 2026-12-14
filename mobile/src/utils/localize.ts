@@ -91,6 +91,12 @@ export function meaningByLang(
   native?: NativeMeaning
 ): string {
   if (lang === 'en') return meaningEn;
+  // Some older screens pass static help and error copy to this helper.
+  // Never reinterpret a verse as a label, even when its meaning is missing.
+  if (!native && lang !== 'hi') {
+    const message = regionalLabel(lang, meaningHi, meaningEn);
+    if (message !== undefined) return message;
+  }
   if (lang === 'gu') return native?.gu || transliterateDevanagari(meaningHi, 'gu');
   if (lang === 'kn') return native?.kn || transliterateDevanagari(meaningHi, 'kn');
   if (lang === 'te') return native?.te || transliterateDevanagari(meaningHi, 'te');
