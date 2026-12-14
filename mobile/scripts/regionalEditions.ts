@@ -12,7 +12,7 @@ import { getKavacham, kavachamIds } from '../src/data/kavacham';
 import { getChalisa } from '../src/data/chalisaRegistry';
 
 export function hasRegionalEdition(id: string, verseCount = 0) {
-  return (verseCount > 0 && verseCount <= 9) || id === 'hanuman-chalisa';
+  return (verseCount > 0 && verseCount <= 10) || id === 'hanuman-chalisa';
 }
 
 export function completedEdition(id: string) {
