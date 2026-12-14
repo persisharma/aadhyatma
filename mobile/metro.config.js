@@ -11,10 +11,13 @@ const readerVersion = require('node:crypto').createHash('sha256')
   .update(require('node:fs').readFileSync(config.transformerPath)).digest('hex');
 config.cacheVersion = `${config.cacheVersion}-reader-${readerVersion}`;
 
-// An optional, local review pack is projected only for dev requests. Keep
-// the pack outside the app tree so Metro never bundles raw draft files.
-if (process.env.VEDANSH_REGIONAL_PREVIEW) {
-  const pack = require('./scripts/regionalPreview.cjs').loadPreview(process.env.VEDANSH_REGIONAL_PREVIEW);
+// A normal development checkout can review every draft offline. An explicit
+// folder overrides the checked-in data. 'off' tests the release fallback in dev.
+const selection = process.env.VEDANSH_REGIONAL_PREVIEW;
+const pack = selection === 'off' || process.env.NODE_ENV === 'production' ? null
+  : selection ? require('./scripts/regionalPreview.cjs').loadPreview(selection)
+    : require('./scripts/bundledRegionalPreview.cjs').bundledPreview();
+if (pack) {
   config.transformer.regionalPreview = pack;
   config.cacheVersion += '-regional-' + pack.version;
 }

@@ -76,7 +76,19 @@ Each gzip file holds a JSON array of rows. A row contains the reading ID, source
 file, zero-based index, source fingerprint, language drafts and review warnings.
 The manifest lists counts by reading and language, plus SHA-256 for each part.
 A zero in a language column means those passages already have that edition.
-Only the review tool reads these files. They are outside the mobile project.
+A full checkout automatically includes this draft text in Metro development
+requests. No export, download or environment variable is required. A mobile-only
+checkout continues to work without the editorial directory. The preview index
+identifies the compressed parts for each source file and checks their hashes.
+Regenerate the index after a reviewed source refresh by adding
+`--refresh-index` to the editor command below. To simulate the release fallback
+in a development build, run `VEDANSH_REGIONAL_PREVIEW=off npx expo start --dev-client --clear`.
+
+The 18 selected Bhagavatam commentaries and 18 Gita chapter titles have separate
+native translations in the app data. Both source languages and the exact paragraph
+boundaries identify each entry. Changing either source invalidates the match.
+Narration in Bhagavat Saptah follows the prose language, while recitations
+stay on the existing verse path even in read-aloud mode.
 
 Run from `mobile/`. Choose a new folder outside the repository. This command
 verifies every source fingerprint, checks that all four meanings are accounted
@@ -94,9 +106,8 @@ A reviewer name is required to export checked edits.
 
 The preview uses a manifest of source and translation checksums. Only development
 requests can add missing regional meaning fields. Valmiki uses the JSON chapters
-for these requests so a prebuilt asset cannot mask the edits. Normal sessions
-and release requests retain the configured corpus delivery. Restart without
-the variable before testing reviewed changes. Edits in the browser stay separate
+for these requests so a prebuilt asset cannot mask the edits. Release requests retain the configured corpus delivery. Use the explicit
+opt-out above before testing the release fallback. Edits in the browser stay separate
 from Metro until exported and imported.
 
 Export just the reviewed passages from the editor. Run the validation command

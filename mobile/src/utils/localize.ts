@@ -24,6 +24,7 @@
  * (now identity — each language styles in its own script).
  */
 
+import { regionalParagraphs, regionalText } from './regionalProse';
 import { regionalLabel } from './regionalLabels';
 import type { Lang } from '@/data/gita/language';
 import { verseLinesForDisplay } from './versePresentation';
@@ -66,7 +67,7 @@ export function authoredByLang(lang: Lang, s: AuthoredStrings): string {
 export function contentByLang(lang: Lang, hi: string, en: string): string {
   if (lang === 'hi') return hi;
   if (lang === 'en') return en;
-  return regionalLabel(lang, hi, en) ?? transliterateDevanagari(hi, lang);
+  return regionalLabel(lang, hi, en) ?? regionalText(lang, hi, en) ?? transliterateDevanagari(hi, lang);
 }
 
 /**
@@ -94,7 +95,7 @@ export function meaningByLang(
   // Some older screens pass static help and error copy to this helper.
   // Never reinterpret a verse as a label, even when its meaning is missing.
   if (!native && lang !== 'hi') {
-    const message = regionalLabel(lang, meaningHi, meaningEn);
+    const message = regionalLabel(lang, meaningHi, meaningEn) ?? regionalText(lang, meaningHi, meaningEn);
     if (message !== undefined) return message;
   }
   if (lang === 'gu') return native?.gu || transliterateDevanagari(meaningHi, 'gu');
@@ -112,7 +113,9 @@ export function commentaryByLang(
   native?: import('./regionalMeanings').RegionalBody
 ): readonly string[] {
   if (lang === 'en') return commentaryEn;
-  if (lang !== 'hi' && native?.[lang]) return native[lang];
+  if (lang === 'hi') return commentaryHi;
+  const translated = native?.[lang] ?? regionalParagraphs(lang, commentaryHi, commentaryEn);
+  if (translated?.length) return translated;
   if (isRescriptLang(lang)) return commentaryHi.map((p) => transliterateDevanagari(p, lang));
   return commentaryHi; // 'hi'
 }

@@ -65,7 +65,13 @@ test('Metro compiles the projected manuscript through the original Expo worker',
     const transform = jest.fn();
     jest.doMock('expo-worker', () => ({ transform }), { virtual: true });
     const config = require('../../../metro.config.js');
-    expect(config.cacheVersion).toMatch(/^test-reader-[a-f0-9]{64}$/);
+    const hasReviewData = fs.existsSync(path.join(root, '../docs/content-parity/regional-drafts/preview-index.json'));
+    if (hasReviewData && process.env.VEDANSH_REGIONAL_PREVIEW !== 'off') {
+      expect(config.transformer.regionalPreview.bundled).toBe(true);
+      expect(config.cacheVersion).toMatch(/^test-reader-[a-f0-9]{64}-regional-[a-f0-9]{64}$/);
+    } else {
+      expect(config.cacheVersion).toMatch(/^test-reader-[a-f0-9]{64}$/);
+    }
     const worker = require(config.transformerPath);
     const file = 'src/data/katha-vachan/chapter-01.json';
     worker.transform(config.transformer, root, file, fs.readFileSync(path.join(root, file)), { dev: false });
@@ -135,5 +141,27 @@ test('a local language pack affects only development requests, including the Val
     else process.env.VEDANSH_REGIONAL_PREVIEW = old;
     jest.dontMock('../../../scripts/regionalPreview.cjs');
     jest.dontMock('../../../corpusDelivery');
+  }
+});
+
+
+test('production and explicit opt-out never open review data', () => {
+  const original = process.env;
+  try {
+    for (const [env, choice] of [['development', 'off'], ['production', 'does-not-exist']]) {
+      process.env = { ...original, NODE_ENV: env, VEDANSH_REGIONAL_PREVIEW: choice };
+      jest.isolateModules(() => {
+        jest.doMock('expo/metro-config', () => ({
+          getDefaultConfig: () => ({
+            transformer: {}, transformerPath: 'expo-worker', resolver: { assetExts: [] }, cacheVersion: 'test',
+          }),
+        }));
+        const config = require('../../../metro.config.js');
+        expect(config.transformer.regionalPreview).toBeUndefined();
+        expect(config.cacheVersion).toMatch(/^test-reader-[a-f0-9]{64}$/);
+      });
+    }
+  } finally {
+    process.env = original;
   }
 });

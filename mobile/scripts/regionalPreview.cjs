@@ -23,12 +23,20 @@ const script = {
 function previewContent(pack, filename, original, dev) {
   if (!dev || !pack) return original;
   const name = filename.replace(/\\/g, '/').match(/(?:^|\/)src\/data\/([a-z0-9-]+\/[a-z0-9-]+\.json)$/)?.[1];
-  if (!name || name.startsWith('katha-vachan/') || !Object.hasOwn(pack.files, name)) return original;
-  const entry = pack.files[name];
+  if (!name || name.startsWith('katha-vachan/')) return original;
+  const bundled = pack.bundled && require('./bundledRegionalPreview.cjs');
+  const index = bundled ? bundled.indexFor(pack) : pack;
+  if (!Object.hasOwn(index.files, name)) return original;
+  const entry = index.files[name];
   if (digest(original) !== entry.source) throw new Error('Review pack is stale for ' + name);
-  const file = path.join(pack.root, name);
-  if (fs.realpathSync(file) !== file) throw new Error('Unexpected link in review pack');
-  const bytes = fs.readFileSync(file);
+  let bytes;
+  if (bundled) {
+    bytes = bundled.unpack(pack, name, entry, index);
+  } else {
+    const file = path.join(pack.root, name);
+    if (fs.realpathSync(file) !== file) throw new Error('Unexpected link in review pack');
+    bytes = fs.readFileSync(file);
+  }
   if (digest(bytes) !== entry.sha256) throw new Error('Review pack changed for ' + name);
   const data = JSON.parse(original.toString('utf8'));
   const saar = name === 'gita-saar/meanings.json';

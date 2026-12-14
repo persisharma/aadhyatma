@@ -10,6 +10,7 @@
  * crash.
  */
 
+import { commentaryByLang, verseLinesByLang } from '../utils/localize';
 import { regionalBody, type RegionalBody } from '../utils/regionalMeanings';
 
 /** A verse (or prose section) reduced to the fields speech cares about. */
@@ -74,6 +75,22 @@ export function toReadableVerse(item: unknown): ReadableVerse | null {
     const bodyEn = stringArray(item.bodyEn);
     if (bodyHi.length === 0 && bodyEn.length === 0) return null;
     const nativeBody = regionalBody(item, bodyHi, bodyEn);
+    for (const [lang, key] of [['gu', 'bodyGu'], ['kn', 'bodyKn'], ['mr', 'bodyMr'], ['te', 'bodyTe']] as const) {
+      const existing = stringArray(item[key]);
+      if (existing.length) nativeBody[lang] = existing;
+    }
+    // Saptah alternates narration and recitation. Resolve each block exactly
+    // as the page does so a prose translation cannot replace a shloka.
+    const blocks = item.blocks;
+    if (Array.isArray(blocks) && blocks.length && blocks.every(block =>
+      isRecord(block) && (block.kind === 'shloka' || block.kind === 'narration')
+      && Array.isArray(block.hi) && Array.isArray(block.en))) {
+      for (const lang of ['gu', 'kn', 'mr', 'te'] as const) {
+        nativeBody[lang] = blocks.flatMap(block => block.kind === 'shloka'
+          ? verseLinesByLang(lang, block.hi, block.en)
+          : commentaryByLang(lang, block.hi, block.en));
+      }
+    }
     return { kind: 'prose', bodyHi, bodyEn, ...(Object.keys(nativeBody).length ? { nativeBody } : {}) };
   }
 

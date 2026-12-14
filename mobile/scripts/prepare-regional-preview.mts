@@ -22,12 +22,14 @@ const repository = realpathSync('..');
 const assets = join(repository, 'docs/content-parity/regional-drafts');
 const batch: Batch = JSON.parse(readFileSync(join(assets, 'manifest.json'), 'utf8'));
 assert.equal(batch.format, 'vedansh-drafts-v1');
-assert.ok(process.argv.length === 3, 'Use a new directory outside the repository');
+const refreshIndex = process.argv[3] === '--refresh-index';
+assert.ok(process.argv.length === (refreshIndex ? 4 : 3), 'Expected OUTPUT [--refresh-index]');
 const folder = resolve(process.argv[2]);
 const parent = realpathSync(dirname(folder));
 assert.ok(parent !== repository && !parent.startsWith(repository + sep), 'Keep drafts outside the repository');
 const saar = gitaSaarChaptersManifest.flatMap(c => getGitaSaarChapter(c.chapter).verses);
 const files: Record<string, { source: string; sha256: string }> = {};
+const sources: Record<string, { parts: string[]; ids?: Record<number, string> }> = {};
 const changes = new Map<string, Overlay>();
 const seen = new Set<string>();
 const actual: Record<string, Counts> = {};
@@ -63,11 +65,14 @@ for (const [name, checksum] of Object.entries(batch.parts)) {
       rows = summary ? saar : Array.isArray(data) ? data : data.verses ?? data.mantras;
       lastFile = file;
     }
+    const mapping = sources[file] ??= { parts: [] };
+    if (!mapping.parts.includes(name)) mapping.parts.push(name);
     const row = rows[index];
     assert.ok(row && (row.meaningHi || row.meaningEn), file);
     assert.equal(sourceHash(file, index, row), fingerprint, 'Stale source in ' + file + ' at ' + index);
     assert.ok(!seen.has(fingerprint), 'Duplicate passage in ' + file);
     seen.add(fingerprint);
+    if (summary) (mapping.ids ??= {})[index] = row.id!;
     const fields: Record<string, string> = {};
     const current = actual[book] ??= counts();
     for (const key of Object.keys(draft)) assert.ok(Object.hasOwn(languages, key));
@@ -119,3 +124,13 @@ writeFileSync(join(folder, 'Vedansh-Regional-Review.html'), template
   .replace('/*INDEX*/', JSON.stringify(books))
   .replace('/*PACKS*/', JSON.stringify(packs)));
 console.log('Validated preview', { files: changes.size, ...total });
+
+// Keep lookup metadata small and independent of the app bundle. Each generated
+// overlay must match the bytes from this separately validated export.
+if (refreshIndex) {
+  const index = Object.fromEntries(Object.entries(files).map(([name, hashes]) =>
+    [name, { ...hashes, ...sources[name] }]));
+  writeFileSync(join(assets, 'preview-index.json'), JSON.stringify({
+    format: 'vedansh-preview-index-v1', files: index, parts: batch.parts,
+  }, null, 2) + '\n');
+}
