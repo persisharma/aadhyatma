@@ -38,6 +38,7 @@ import {
   persistSmaranSolves,
 } from '@/panchang/pitruSmaranSolves';
 import { runWhenIdle, type IdleTask } from '@/utils/runWhenIdle';
+import { VARA_NAMES_MR } from '@/utils/dateNamesMr';
 
 /**
  * Home "आज · Today" strip (design.md §48): a one-card daily-panchang glance —
@@ -214,7 +215,8 @@ export default function TodayStrip() {
     ? contentByLang(
         lang,
         `${panchang.vara.nameHi} · ${PAKSHA_NAMES_HI[liveTithi.paksha]} ${liveTithi.nameHi}`,
-        `${panchang.vara.nameEn} · ${liveTithi.nameEn} (${PAKSHA_NAMES_EN[liveTithi.paksha]})`
+        `${panchang.vara.nameEn} · ${liveTithi.nameEn} (${PAKSHA_NAMES_EN[liveTithi.paksha]})`,
+        `${VARA_NAMES_MR[panchang.vara.index]} · ${PAKSHA_NAMES_HI[liveTithi.paksha]} ${liveTithi.nameHi}`
       )
     : '—';
 
@@ -237,6 +239,8 @@ export default function TodayStrip() {
       ? contentByLang(lang, 'आज', 'Today')
       : lang === 'en'
         ? VARA_NAMES_EN[d.getDay()].slice(0, 3)
+        : lang === 'mr'
+          ? VARA_NAMES_MR[d.getDay()]
         : isDevanagariLang(lang)
           ? wdHi
           : transliterateDevanagari(wdHi, lang);
@@ -516,7 +520,7 @@ export default function TodayStrip() {
       >
         <View style={styles.headRow}>
           <Text style={[eyebrowTextStyle(lang, 12), { color: colors.saffronDeep }]}>
-            {festival ? contentByLang(lang,'आज का पर्व','Today’s festival') : contentByLang(lang, 'आज का पंचांग', "Today's Panchang")}
+            {festival ? contentByLang(lang,'आज का पर्व','Today’s festival', 'आजचा सण') : contentByLang(lang, 'आज का पंचांग', "Today's Panchang", 'आजचे पंचांग')}
           </Text>
           <Text style={{ fontFamily: fontFamilies.latinSemiBold, fontSize: 14, color: colors.saffronDeep }}>
             ›

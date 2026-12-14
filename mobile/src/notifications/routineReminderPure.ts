@@ -146,6 +146,6 @@ export function formatRoutineReminderContent(
         : p.nameEn;
   return {
     title: contentByLang(lang, 'नित्य साधना स्मरण', 'Daily practice reminder'),
-    body: `${name} · ${contentByLang(lang, 'आज की साधना', "Today's practice")}`,
+    body: `${name} · ${contentByLang(lang, 'आज की साधना', "Today's practice", 'आजची साधना')}`,
   };
 }

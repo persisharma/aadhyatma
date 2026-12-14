@@ -96,7 +96,7 @@ function ScreenLoadFallback() {
       // screen is on its way rather than silence (StackLoadBoundary does the same).
       accessible
       accessibilityRole="progressbar"
-      accessibilityLabel={contentByLang(lang, "खुल रहा है", "Opening")}
+      accessibilityLabel={contentByLang(lang, "खुल रहा है", "Opening", "उघडत आहे")}
       style={{
         flex: 1,
         alignItems: "center",

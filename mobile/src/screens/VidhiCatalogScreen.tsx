@@ -38,7 +38,7 @@ export default function VidhiCatalogScreen({ navigation }: Props) {
       <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
         <ReaderHeader
           variant="index"
-          title={contentByLang(lang, 'पूजा विधियाँ', 'Puja Vidhis')}
+          title={contentByLang(lang, 'पूजा विधियाँ', 'Puja Vidhis', 'पूजा विधी')}
           onBack={() => navigation.goBack()}
           sideWidth={60}
           right={<ShareButton busy={shareBusy} accessibilityLabel="Share puja vidhi listing" accessibilityHint="Share the complete list as post, Story, or Reel cards" onPress={() => void share(buildListingShare({
@@ -75,7 +75,7 @@ function VidhiCard({ entry, onPress }: { entry: VidhiEntry; onPress: () => void 
   const sub = contentByLang(
     lang,
     `${entry.steps.length} चरण · लगभग ${entry.durationHintMin} मिनट${hasKatha ? ' · कथा सहित' : ''}`,
-    `${entry.steps.length} steps · About ${entry.durationHintMin} min${hasKatha ? ' · with katha' : ''}`
+    `${entry.steps.length} steps · About ${entry.durationHintMin} min${hasKatha ? ' · with katha' : ''}`, `${entry.steps.length} पायऱ्या · सुमारे ${entry.durationHintMin} मिनिटे${hasKatha ? ' · कथेसह' : ''}`
   );
 
   return (
@@ -85,7 +85,7 @@ function VidhiCard({ entry, onPress }: { entry: VidhiEntry; onPress: () => void 
       accessibilityLabel={contentByLang(
         lang,
         `${entry.titleHi}। ${entry.steps.length} चरण। खोलने के लिए टैप करें।`,
-        `${entry.titleEn}. ${entry.steps.length} steps. Tap to open.`
+        `${entry.titleEn}. ${entry.steps.length} steps. Tap to open.`, `${entry.titleHi}. ${entry.steps.length} पायऱ्या. उघडण्यासाठी टॅप करा.`
       )}
       leading={
         <CardThumb>

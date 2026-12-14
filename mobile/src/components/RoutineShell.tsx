@@ -16,6 +16,7 @@ import BackgroundLayer from '@/components/BackgroundLayer';
 export function RoutineShell({
   titleHi,
   titleEn,
+  titleMr,
   onBack,
   right,
   background,
@@ -23,6 +24,8 @@ export function RoutineShell({
 }: {
   titleHi: string;
   titleEn: string;
+  /** Authored Marathi title; Marathi falls back to `titleHi` when omitted. */
+  titleMr?: string;
   onBack: () => void;
   right?: React.ReactNode;
   background?: BackgroundImage | null;
@@ -47,7 +50,7 @@ export function RoutineShell({
           <Text
             style={{ flex: 1, fontFamily: titleFontByLang(lang), fontSize: 16, color: colors.ink }}
           >
-            {contentByLang(lang, titleHi, titleEn)}
+            {contentByLang(lang, titleHi, titleEn, titleMr)}
           </Text>
           {right}
         </View>

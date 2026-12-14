@@ -98,7 +98,7 @@ function ChapterReader({ chapter, initialIndex, navigation }: {
     void share({
       kind: 'prose', sourceId: KATHA_VACHAN, background: readingParchment,
       sectionNameHi: 'कथा वाचन', sectionNameEn: 'Katha Vachan',
-      scopes: [{ id: current.id, labelHi: 'यह कथा', labelEn: 'This katha', headerHi: chapter.titleHi,
+      scopes: [{ id: current.id, labelHi: 'यह कथा', labelEn: 'This katha', labelMr: 'ही कथा', headerHi: chapter.titleHi,
         headerEn: chapter.titleEn, titleHi: current.titleHi, titleEn: current.titleHi,
         blocks: [...blocks, current.reference].map(hi => ({ kind: 'para', hi, en: '' })) }],
     }, 'hi');

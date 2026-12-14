@@ -65,7 +65,7 @@ function BrandControls(props: React.ComponentProps<typeof ShareBrandControlsComp
  */
 export function panchangShareable(input: ShareInput): ShareableCard {
   const model = (lang: Lang) => buildPanchangShareModel({ ...input, lang });
-  const title = (lang: Lang) => contentByLang(lang, 'पूर्ण पंचांग', 'Full Panchang');
+  const title = (lang: Lang) => contentByLang(lang, 'पूर्ण पंचांग', 'Full Panchang', 'संपूर्ण पंचांग');
   return {
     kind: 'card',
     sourceId: 'panchang.today',

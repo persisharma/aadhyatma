@@ -8,12 +8,12 @@ import { basisLabelEn, basisLabelHi } from '@/panchang/kundaliBasis';
 import { computeKundali, type KundaliChart, type KundaliInput } from '@/panchang/kundali';
 import { buildPrashnaReading } from '@/panchang/prashnaGuidance';
 import { getPurpose, isPurposeId } from '@/panchang/prashnaPurposes';
-import { formatIstDateEn, formatIstDateHi } from '@/panchang/reportFormat';
+import { formatIstDateEn, formatIstDateHi, formatIstDateMr } from '@/panchang/reportFormat';
 import { fold } from '../fold';
 import type { AskAction, AskAnswer, AskContext, Localized, ResolvedSlots } from '../types';
 import { isDevanagariLang } from '@/utils/localize';
 
-const L = (hi: string, en: string): Localized => ({ hi, en });
+const L = (hi: string, en: string, mr?: string): Localized => (mr ? { hi, en, mr } : { hi, en });
 
 /** One-entry chart memo keyed on the birth input — the same person asks many
  * questions in a session; no wall clock, no storage. */
@@ -54,8 +54,8 @@ export function resolvePrashna(intentId: string, ctx: AskContext, slots: Resolve
   // Skip future ingress scanning; retain today's transits for screen parity.
   const questionId = questionChoice(id, question);
   const { analysis: answer, guidance, phase } = buildPrashnaReading(chartFor(saved.input), id, ctx.now, { gocharScanDays: 0, questionId });
-  const open: AskAction = { label: L('पूरा उत्तर', 'Full answer'), target: { tab: 'panchang', screen: 'Prashna', params: { purposeId: id, ...(questionId ? { questionId } : {}) } } };
-  const who = saved.name ? L(`${saved.name} की कुंडली से`, `From ${saved.name}’s chart`) : L('आपकी कुंडली से', 'From your chart');
+  const open: AskAction = { label: L('पूरा उत्तर', 'Full answer', 'संपूर्ण उत्तर'), target: { tab: 'panchang', screen: 'Prashna', params: { purposeId: id, ...(questionId ? { questionId } : {}) } } };
+  const who = saved.name ? L(`${saved.name} की कुंडली से`, `From ${saved.name}’s chart`, `${saved.name} यांच्या कुंडलीवरून`) : L('आपकी कुंडली से', 'From your chart', 'तुमच्या कुंडलीवरून');
   if (answer.gated) {
     return {
       intentId,
@@ -73,18 +73,18 @@ export function resolvePrashna(intentId: string, ctx: AskContext, slots: Resolve
     intentId, family: 'jyotish', tag: L(`प्रश्न · ${purpose.nameHi}`, `Prashna · ${purpose.nameEn}`),
     headline: phase.decision?.headline ?? phase.title, sub: who,
     lines: phase.decision ? [
-      { label: L('पक्ष में', 'In favour'), value: phase.decision.inFavour[0]
+      { label: L('पक्ष में', 'In favour', 'अनुकूल बाजू'), value: phase.decision.inFavour[0]
         ? L(`${phase.decision.inFavour[0].text.hi} ${phase.decision.inFavour[0].reference.hi}`, `${phase.decision.inFavour[0].text.en} ${phase.decision.inFavour[0].reference.en}`)
-        : L('जाँचे गए संकेतों में स्पष्ट सहारा नहीं।', 'No clear support in the checked factors.') },
-      { label: L('सावधानी का कारण', 'Reasons to pause'), value: phase.decision.against[0]
+        : L('जाँचे गए संकेतों में स्पष्ट सहारा नहीं।', 'No clear support in the checked factors.', 'तपासलेल्या संकेतांमध्ये स्पष्ट आधार नाही.') },
+      { label: L('सावधानी का कारण', 'Reasons to pause', 'सावधगिरीचे कारण'), value: phase.decision.against[0]
         ? L(`${phase.decision.against[0].text.hi} ${phase.decision.against[0].reference.hi}`, `${phase.decision.against[0].text.en} ${phase.decision.against[0].reference.en}`)
-        : L('जाँचे गए संकेतों में अलग से विरोधी संकेत नहीं।', 'No separate opposing signal in the checked factors.') },
-      { label: L('अब क्या करें', 'What to do now'), value: phase.decision.nextStep },
-      ...(phase.currentPeriod ? [{ label: L('चल रही अवधि', 'Running period'), value: L(`${phase.currentPeriod.label.hi} · ${formatIstDateHi(new Date(phase.currentPeriod.end))} तक`, `${phase.currentPeriod.label.en} · until ${formatIstDateEn(new Date(phase.currentPeriod.end))}`) }] : []),
+        : L('जाँचे गए संकेतों में अलग से विरोधी संकेत नहीं।', 'No separate opposing signal in the checked factors.', 'तपासलेल्या संकेतांमध्ये वेगळा विरोधी संकेत नाही.') },
+      { label: L('अब क्या करें', 'What to do now', 'आता काय करावे'), value: phase.decision.nextStep },
+      ...(phase.currentPeriod ? [{ label: L('चल रही अवधि', 'Running period', 'चालू कालावधी'), value: L(`${phase.currentPeriod.label.hi} · ${formatIstDateHi(new Date(phase.currentPeriod.end))} तक`, `${phase.currentPeriod.label.en} · until ${formatIstDateEn(new Date(phase.currentPeriod.end))}`, `${phase.currentPeriod.label.hi} · ${formatIstDateMr(new Date(phase.currentPeriod.end))} पर्यंत`) }] : []),
     ] : [
-      { label: L('अभी का समय', 'Current phase'), value: phase.summary },
-      { label: L('इस समय दिशा', 'Direction now'), value: phase.directions[0].text },
-      ...(phase.currentPeriod ? [{ label: L('चल रही अवधि', 'Running period'), value: L(`${phase.currentPeriod.label.hi} · ${formatIstDateHi(new Date(phase.currentPeriod.end))} तक`, `${phase.currentPeriod.label.en} · until ${formatIstDateEn(new Date(phase.currentPeriod.end))}`) }] : []),
+      { label: L('अभी का समय', 'Current phase', 'सध्याचा काळ'), value: phase.summary },
+      { label: L('इस समय दिशा', 'Direction now', 'सध्याची दिशा'), value: phase.directions[0].text },
+      ...(phase.currentPeriod ? [{ label: L('चल रही अवधि', 'Running period', 'चालू कालावधी'), value: L(`${phase.currentPeriod.label.hi} · ${formatIstDateHi(new Date(phase.currentPeriod.end))} तक`, `${phase.currentPeriod.label.en} · until ${formatIstDateEn(new Date(phase.currentPeriod.end))}`, `${phase.currentPeriod.label.hi} · ${formatIstDateMr(new Date(phase.currentPeriod.end))} पर्यंत`) }] : []),
     ],
     working: phase.signals.map(s => isDevanagariLang(ctx.lang)
       ? `${s.title.hi}: ${s.basis.map(basisLabelHi).join(' → ')}`
@@ -101,8 +101,8 @@ export function resolvePrashna(intentId: string, ctx: AskContext, slots: Resolve
     sub: who,
     lines: [
       { label: L('अर्थ', 'Meaning'), value: L(guidance!.summary.hi, guidance!.summary.en) },
-      { label: L('अगला कदम', 'Next step'), value: L(guidance!.actions[0].text.hi, guidance!.actions[0].text.en) },
-      ...(first && guidance!.timing.status === 'relevant' ? [{ label: L('अवधि', 'Window'), value: L(`${first.labelHi} · अनुकूलता की पुष्टि नहीं`, `${first.labelEn} · relevance, not confirmed favourability`) }] : []),
+      { label: L('अगला कदम', 'Next step', 'पुढची पायरी'), value: L(guidance!.actions[0].text.hi, guidance!.actions[0].text.en) },
+      ...(first && guidance!.timing.status === 'relevant' ? [{ label: L('अवधि', 'Window', 'कालावधी'), value: L(`${first.labelHi} · अनुकूलता की पुष्टि नहीं`, `${first.labelEn} · relevance, not confirmed favourability`, `${first.labelHi} · अनुकूलतेची पुष्टी नाही`) }] : []),
     ],
     // The आधार chain of the leading factors IS the working (§25.6 / §14.3.1).
     working: answer.chains.slice(0, 2).map(chain => isDevanagariLang(ctx.lang)

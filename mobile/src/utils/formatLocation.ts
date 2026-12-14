@@ -3,7 +3,7 @@ import { BHAGAVATAM_ID, getBhagavatamVerseReference } from '@/data/bhagavatam';
 import { formatVishnuLocation } from '@/data/vishnu-sahasranama';
 import { kathaChapters, KATHA_VACHAN } from '@/data/katha-vachan';
 
-export function formatLocation(progress: ReadingProgress): { hi: string; en: string } {
+export function formatLocation(progress: ReadingProgress): { hi: string; en: string; mr?: string } {
   const verseNum = progress.verseIndex + 1;
   switch (progress.sourceId) {
     case 'hanuman-chalisa':
@@ -12,7 +12,7 @@ export function formatLocation(progress: ReadingProgress): { hi: string; en: str
     case 'ganesh-chalisa':
       return { hi: `पद ${verseNum}`, en: `Verse ${verseNum}` };
     case 'bhagavat-saptah':
-      return { hi: `दिन ${progress.chapter} · प्रसंग ${verseNum}`, en: `Day ${progress.chapter} · Story ${verseNum}` };
+      return { hi: `दिन ${progress.chapter} · प्रसंग ${verseNum}`, en: `Day ${progress.chapter} · Story ${verseNum}`, mr: `दिवस ${progress.chapter} · प्रसंग ${verseNum}` };
     case KATHA_VACHAN: {
       const chapter = kathaChapters[(progress.chapter ?? 0) - 1];
       if (!chapter || progress.verseIndex < 0 || verseNum > chapter.verseCount) {
@@ -33,7 +33,7 @@ export function formatLocation(progress: ReadingProgress): { hi: string; en: str
       };
     case BHAGAVATAM_ID: {
       const reference = getBhagavatamVerseReference(progress.chapter, progress.verseIndex);
-      return reference ? { hi: `श्लोक ${reference}`, en: `Verse ${reference}` } : { hi: 'चयनित पाठ', en: 'Selected reading' };
+      return reference ? { hi: `श्लोक ${reference}`, en: `Verse ${reference}` } : { hi: 'चयनित पाठ', en: 'Selected reading', mr: 'निवडक पाठ' };
     }
     case 'sundarkand':
       return {

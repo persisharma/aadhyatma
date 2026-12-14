@@ -175,7 +175,7 @@ export default function TheerthDetailScreen({ route, navigation }: Props) {
               testID="theerth-illustration"
               accessible
               accessibilityRole="image"
-              accessibilityLabel={contentByLang(lang, 'पठन चित्र', 'Reading illustration')}
+              accessibilityLabel={contentByLang(lang, 'पठन चित्र', 'Reading illustration', 'वाचन चित्र')}
               style={[
                 styles.illustrationFrame,
                 {

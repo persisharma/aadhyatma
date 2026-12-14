@@ -43,11 +43,11 @@ export default function NamaksharCard({ candidate, lang }: { candidate: CharanaC
       <Text maxFontSizeMultiplier={1.25} style={{ color: colors.ink, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 13, lineHeight: 20, textAlign: 'center', marginTop: 10 }}>
         {contentByLang(lang, NAKSHATRA_NAMES_HI[candidate.entry.nakshatraIndex], NAKSHATRA_NAMES_EN[candidate.entry.nakshatraIndex])}
         {' · '}{contentByLang(lang, `पद ${candidate.entry.pada}`, `Pada ${candidate.entry.pada}`)}
-        {' · '}{contentByLang(lang, `${RASHI_NAMES_HI[candidate.rashiIndex]} राशि`, `${RASHI_NAMES_EN[candidate.rashiIndex]} rashi`)}
+        {' · '}{contentByLang(lang, `${RASHI_NAMES_HI[candidate.rashiIndex]} राशि`, `${RASHI_NAMES_EN[candidate.rashiIndex]} rashi`, `${RASHI_NAMES_HI[candidate.rashiIndex]} राशी`)}
       </Text>
       {alternates.length ? (
         <Text maxFontSizeMultiplier={1.25} style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 11, lineHeight: 17, textAlign: 'center', marginTop: 4 }}>
-          {contentByLang(lang, 'अन्य विकल्प', 'Alternates')}: {alternates.map((value) => `${value.hi} · ${value.latin}`).join(', ')}
+          {contentByLang(lang, 'अन्य विकल्प', 'Alternates', 'इतर पर्याय')}: {alternates.map((value) => `${value.hi} · ${value.latin}`).join(', ')}
         </Text>
       ) : null}
     </LinearGradient>

@@ -2,6 +2,7 @@ import type { StoryIconName } from '@/components/StoryIcon';
 import type { Lang } from '@/data/gita/language';
 import type { ObservanceRule } from './types';
 import { contentByLang } from '@/utils/localize';
+import { MONTHS_MR } from '@/utils/dateNamesMr';
 
 // Explicit identities only: unknown saints, regional forms and composite deities
 // keep a neutral ritual painting instead of borrowing a different deity's face.
@@ -26,8 +27,8 @@ const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July
 const MONTHS_HI = ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'];
 
 export function observanceMonth(date: Date | null, today: Date, lang: Lang): string {
-  if (!date) return contentByLang(lang, 'अन्य व्रत-पर्व', 'Other observances');
-  const month = contentByLang(lang, MONTHS_HI[date.getMonth()], MONTHS_EN[date.getMonth()]);
+  if (!date) return contentByLang(lang, 'अन्य व्रत-पर्व', 'Other observances', 'इतर व्रत-सण');
+  const month = contentByLang(lang, MONTHS_HI[date.getMonth()], MONTHS_EN[date.getMonth()], MONTHS_MR[date.getMonth()]);
   return date.getFullYear() === today.getFullYear() ? month : `${month} ${date.getFullYear()}`;
 }
 
@@ -36,6 +37,6 @@ export function observanceCountdown(date: Date, today: Date, lang: Lang): string
   const civil = (d: Date) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
   const days = Math.round((civil(date) - civil(today)) / 86400000);
   if (days <= 0) return contentByLang(lang, 'आज', 'Today');
-  if (days === 1) return contentByLang(lang, 'कल', 'Tomorrow');
-  return contentByLang(lang, `${days} दिन शेष`, `In ${days} days`);
+  if (days === 1) return contentByLang(lang, 'कल', 'Tomorrow', 'उद्या');
+  return contentByLang(lang, `${days} दिन शेष`, `In ${days} days`, `${days} दिवस शिल्लक`);
 }

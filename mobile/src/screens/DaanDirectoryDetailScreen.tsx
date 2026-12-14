@@ -91,7 +91,7 @@ export default function DaanDirectoryDetailScreen({ navigation, route }: Props) 
 
         {org.descriptionHi && org.descriptionEn ? (
           <>
-            <Text style={sectionLabelStyle}>{contentByLang(lang, 'इनके बारे में', 'About this work')}</Text>
+            <Text style={sectionLabelStyle}>{contentByLang(lang, 'इनके बारे में', 'About this work', 'यांच्याविषयी')}</Text>
             <Text
               testID="daan-org-description"
               style={{ fontFamily: bodyFont, fontSize: 13, lineHeight: 22, color: colors.inkSoft }}
@@ -111,7 +111,7 @@ export default function DaanDirectoryDetailScreen({ navigation, route }: Props) 
 
         {relatedKatha ? (
           <>
-            <Text style={sectionLabelStyle}>{contentByLang(lang, 'इनसे जुड़ी शिक्षा', 'The teaching behind this')}</Text>
+            <Text style={sectionLabelStyle}>{contentByLang(lang, 'इनसे जुड़ी शिक्षा', 'The teaching behind this', 'याच्याशी संबंधित शिकवण')}</Text>
             <Pressable
               testID="daan-org-katha"
               accessibilityRole="button"
@@ -142,7 +142,7 @@ export default function DaanDirectoryDetailScreen({ navigation, route }: Props) 
                 {meaningByLang(
                   lang,
                   'लौट आए? चाहें तो इसे खाते में दर्ज कर लें — न दर्ज करना भी उतना ही ठीक है।',
-                  'Back? If you wish, record it in your register — not recording is just as fine.'
+                  'Back? If you wish, record it in your register — not recording is just as fine.', { mr: 'परत आलात? हवे असल्यास हे खात्यात नोंदवा — न नोंदवणेही तितकेच योग्य आहे.' }
                 )}
               </Text>
             </View>
@@ -156,7 +156,7 @@ export default function DaanDirectoryDetailScreen({ navigation, route }: Props) 
               style={[styles.actionBtn, { backgroundColor: colors.saffron, borderColor: colors.saffron, borderRadius: radii.pill }]}
             >
               <Text style={{ fontFamily: titleFont, fontSize: 13, color: colors.onPrimary }}>
-                {contentByLang(lang, 'खाते में दर्ज करें', 'Record in my register')}
+                {contentByLang(lang, 'खाते में दर्ज करें', 'Record in my register', 'खात्यात नोंदवा')}
               </Text>
             </Pressable>
             <Pressable
@@ -169,7 +169,7 @@ export default function DaanDirectoryDetailScreen({ navigation, route }: Props) 
               <Text style={{ fontFamily: titleFont, fontSize: 13, color: colors.saffronDeep }}>
                 {org.directPay
                   ? contentByLang(lang, 'दान-पृष्ठ', 'Donation page')
-                  : contentByLang(lang, 'आधिकारिक वेबसाइट', 'Official website')}
+                  : contentByLang(lang, 'आधिकारिक वेबसाइट', 'Official website', 'अधिकृत वेबसाइट')}
               </Text>
             </Pressable>
           </View>
@@ -178,12 +178,12 @@ export default function DaanDirectoryDetailScreen({ navigation, route }: Props) 
               ? meaningByLang(
                   lang,
                   'ऐप इस लेन-देन का हिस्सा नहीं है — दान संस्था के अपने दान-पृष्ठ पर, ऐप के बाहर होगा।',
-                  'The app is not part of this transaction — the daan happens on the organization’s own donation page, outside the app.'
+                  'The app is not part of this transaction — the daan happens on the organization’s own donation page, outside the app.', { mr: 'ॲप या व्यवहाराचा भाग नाही — दान संस्थेच्या स्वतःच्या दान-पृष्ठावर, ॲपच्या बाहेर होईल.' }
                 )
               : meaningByLang(
                   lang,
                   'ऐप इस लेन-देन का हिस्सा नहीं है — दान संस्था की अपनी आधिकारिक वेबसाइट पर, ऐप के बाहर होगा।',
-                  'The app is not part of this transaction — the daan happens on the organization’s own official website, outside the app.'
+                  'The app is not part of this transaction — the daan happens on the organization’s own official website, outside the app.', { mr: 'ॲप या व्यवहाराचा भाग नाही — दान संस्थेच्या स्वतःच्या अधिकृत वेबसाइटवर, ॲपच्या बाहेर होईल.' }
                 )}
           </Text>
         </View>
@@ -195,14 +195,14 @@ export default function DaanDirectoryDetailScreen({ navigation, route }: Props) 
           >
             <Text style={{ fontFamily: titleFont, fontSize: 14.5, lineHeight: 22, color: colors.ink, textAlign: 'center' }}>
               {org.directPay
-                ? contentByLang(lang, 'दान-पृष्ठ पर जा रहे हैं', 'Leaving for the donation page')
-                : contentByLang(lang, 'आधिकारिक वेबसाइट पर जा रहे हैं', 'Leaving for the official website')}
+                ? contentByLang(lang, 'दान-पृष्ठ पर जा रहे हैं', 'Leaving for the donation page', 'दान-पृष्ठावर जात आहात')
+                : contentByLang(lang, 'आधिकारिक वेबसाइट पर जा रहे हैं', 'Leaving for the official website', 'अधिकृत वेबसाइटवर जात आहात')}
             </Text>
             <Text style={{ fontFamily: bodyFont, fontSize: 12.5, lineHeight: 19, color: colors.inkSoft, textAlign: 'center', marginTop: 6 }}>
               {contentByLang(
                 lang,
                 `${officialHost} आपके ब्राउज़र में खुलेगा। यह ऐप न राशि लेता है, न पुष्टि कर सकता है, न कोई अंश पाता है।`,
-                `${officialHost} opens in your browser. This app takes no money, cannot confirm anything, and receives no share.`
+                `${officialHost} opens in your browser. This app takes no money, cannot confirm anything, and receives no share.`, `${officialHost} तुमच्या ब्राउझरमध्ये उघडेल. हे ॲप रक्कम घेत नाही, खात्री करू शकत नाही आणि कोणताही वाटा घेत नाही.`
               )}
             </Text>
             <View style={[styles.actionRow, { marginTop: 12 }]}>
@@ -214,7 +214,7 @@ export default function DaanDirectoryDetailScreen({ navigation, route }: Props) 
                 style={[styles.actionBtn, { borderColor: colors.border, borderRadius: radii.pill }]}
               >
                 <Text style={{ fontFamily: titleFont, fontSize: 13, color: colors.inkMuted }}>
-                  {contentByLang(lang, 'रहने दें', 'Not now')}
+                  {contentByLang(lang, 'रहने दें', 'Not now', 'राहू द्या')}
                 </Text>
               </Pressable>
               <Pressable
@@ -225,7 +225,7 @@ export default function DaanDirectoryDetailScreen({ navigation, route }: Props) 
                 style={[styles.actionBtn, { backgroundColor: colors.saffron, borderColor: colors.saffron, borderRadius: radii.pill }]}
               >
                 <Text style={{ fontFamily: titleFont, fontSize: 13, color: colors.onPrimary }}>
-                  {contentByLang(lang, 'खोलें ↗', 'Open ↗')}
+                  {contentByLang(lang, 'खोलें ↗', 'Open ↗', 'उघडा ↗')}
                 </Text>
               </Pressable>
             </View>

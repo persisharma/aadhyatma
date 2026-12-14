@@ -42,7 +42,7 @@ export default function BasisChain({
     <View
       testID={testID}
       accessible
-      accessibilityLabel={`${contentByLang(lang, labelHi, labelEn)}: ${labels.join(contentByLang(lang, ', फिर ', ', then '))}`}
+      accessibilityLabel={`${contentByLang(lang, labelHi, labelEn)}: ${labels.join(contentByLang(lang, ', फिर ', ', then ', ', मग '))}`}
       style={[
         styles.root,
         {

@@ -93,8 +93,8 @@ function StackLoadFallback({
 }) {
   const colors = useSafeColors();
   const lang = useSafeLang();
-  const text = contentByLang(lang, 'कुछ खुल नहीं सका', 'Something could not open');
-  const retry = contentByLang(lang, 'पुनः प्रयास', 'Retry');
+  const text = contentByLang(lang, 'कुछ खुल नहीं सका', 'Something could not open', 'काहीतरी उघडू शकले नाही');
+  const retry = contentByLang(lang, 'पुनः प्रयास', 'Retry', 'पुन्हा प्रयत्न करा');
   const home = contentByLang(lang, 'होम', 'Home');
   const labelFont = lang === 'en' ? fontFamilies.inter : scriptTitleFont(lang, fontFamilies.devanagariBold);
   return (

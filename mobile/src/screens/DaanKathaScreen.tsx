@@ -147,7 +147,7 @@ export default function DaanKathaScreen({ navigation, route }: Props) {
           style={[styles.teaching, { backgroundColor: colors.goldTint, borderColor: colors.gold, borderRadius: radii.lg }, elevation.card]}
         >
           <Text style={{ fontFamily: titleFont, fontSize: 12.5, color: colors.saffronDeep, marginBottom: 6 }}>
-            {contentByLang(lang, 'शिक्षा', 'The teaching')}
+            {contentByLang(lang, 'शिक्षा', 'The teaching', 'शिकवण')}
           </Text>
           <ProseParagraph style={{ fontFamily: titleFont, fontSize: 16, lineHeight: 26, color: colors.saffronDeep }}>
             {meaningByLang(lang, katha.teachingHi, katha.teachingEn)}
@@ -166,7 +166,7 @@ export default function DaanKathaScreen({ navigation, route }: Props) {
           {next ? (
             <>
               <View style={styles.labelRow}>
-                <Text style={sectionLabelStyle}>{contentByLang(lang, 'अगली कथा', 'Next story')}</Text>
+                <Text style={sectionLabelStyle}>{contentByLang(lang, 'अगली कथा', 'Next story', 'पुढील कथा')}</Text>
                 <View style={styles.dots} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
                   {kathas.map((k, i) => (
                     <View
@@ -205,12 +205,12 @@ export default function DaanKathaScreen({ navigation, route }: Props) {
           ) : null}
 
           <Text style={[sectionLabelStyle, { marginTop: spacing.xl, marginBottom: spacing.sm }]}>
-            {contentByLang(lang, 'इस भाव से', 'In this bhaav')}
+            {contentByLang(lang, 'इस भाव से', 'In this bhaav', 'या भावाने')}
           </Text>
           <Pressable
             testID="daan-katha-donate"
             accessibilityRole="button"
-            accessibilityLabel={contentByLang(lang, 'दान करें', 'Donate')}
+            accessibilityLabel={contentByLang(lang, 'दान करें', 'Donate', 'दान करा')}
             onPress={() => navigation.navigate('DaanJourney', {})}
             style={({ pressed }) => [
               styles.donateBtn,
@@ -220,7 +220,7 @@ export default function DaanKathaScreen({ navigation, route }: Props) {
             ]}
           >
             <Text style={{ fontFamily: titleFont, fontSize: 16, color: colors.onPrimary }}>
-              {contentByLang(lang, 'दान करें', 'Donate')}
+              {contentByLang(lang, 'दान करें', 'Donate', 'दान करा')}
             </Text>
           </Pressable>
           <Pressable
@@ -231,7 +231,7 @@ export default function DaanKathaScreen({ navigation, route }: Props) {
             style={styles.quietLink}
           >
             <Text style={{ fontFamily: titleFont, fontSize: 13.5, color: colors.saffronDeep }}>
-              {contentByLang(lang, 'खाते में दर्ज करें', 'Record in my register')}
+              {contentByLang(lang, 'खाते में दर्ज करें', 'Record in my register', 'खात्यात नोंदवा')}
             </Text>
           </Pressable>
         </View>

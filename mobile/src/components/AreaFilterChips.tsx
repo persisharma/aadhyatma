@@ -44,8 +44,8 @@ export default function AreaFilterChips({
   if (areas.length === 0 && !onFollowingOnlyChange) return null;
 
   const options: { id: AreaFilter | 'following'; label: string; a11y: string }[] = [
-    { id: 'all', label: contentByLang(lang, 'सभी', 'All'), a11y: 'Area: all' },
-    ...(onFollowingOnlyChange ? [{ id: 'following' as const, label: contentByLang(lang, '★ मेरे व्रत', '★ My Vrat'), a11y: 'Show saved observances' }] : []),
+    { id: 'all', label: contentByLang(lang, 'सभी', 'All', 'सर्व'), a11y: 'Area: all' },
+    ...(onFollowingOnlyChange ? [{ id: 'following' as const, label: contentByLang(lang, '★ मेरे व्रत', '★ My Vrat', '★ माझी व्रते'), a11y: 'Show saved observances' }] : []),
     ...(areas.length > 0 ? [{ id: 'pan-india' as const, label: contentByLang(lang, 'सर्वत्र', 'Pan-India'), a11y: 'Area: pan-India' }] : []),
     ...areas.map((area) => ({
       id: area as AreaFilter,

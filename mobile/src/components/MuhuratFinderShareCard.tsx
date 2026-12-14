@@ -11,13 +11,15 @@ import { RASHI_NAMES_HI, RASHI_NAMES_EN } from '@/panchang/kundali';
 import { transliterateDevanagari } from '@/utils/transliterate';
 import type { Lang } from '@/data/gita/language';
 import type { PanchangData } from '@/panchang/types';
+import { MONTHS_MR, VARA_NAMES_MR } from '@/utils/dateNamesMr';
 
 const MONTHS_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const MONTHS_HI = ['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्तूबर','नवंबर','दिसंबर'];
 
 function monthName(d: Date, lang: Lang): string {
   if (lang === 'en') return MONTHS_EN[d.getMonth()];
-  if (lang === 'hi' || lang === 'mr') return MONTHS_HI[d.getMonth()];
+  if (lang === 'mr') return MONTHS_MR[d.getMonth()];
+  if (lang === 'hi') return MONTHS_HI[d.getMonth()];
   return transliterateDevanagari(MONTHS_HI[d.getMonth()], lang);
 }
 
@@ -49,7 +51,7 @@ export default function MuhuratFinderShareCard({
   const bodyFont = scriptBodyFont(lang, typography.meaning.fontFamily);
   const date = new Date(verdict.dateMs);
   const weekday =
-    lang === 'en' ? VARA_NAMES_EN[date.getDay()] : lang === 'hi' || lang === 'mr' ? VARA_NAMES_HI[date.getDay()] : transliterateDevanagari(VARA_NAMES_HI[date.getDay()], lang);
+    lang === 'en' ? VARA_NAMES_EN[date.getDay()] : lang === 'mr' ? VARA_NAMES_MR[date.getDay()] : lang === 'hi' ? VARA_NAMES_HI[date.getDay()] : transliterateDevanagari(VARA_NAMES_HI[date.getDay()], lang);
   const tier = verdict.tier === 'shreshtha' ? TIER_LABELS.shreshtha : TIER_LABELS.madhyam;
   const best = verdict.windows[0];
 
@@ -70,7 +72,7 @@ export default function MuhuratFinderShareCard({
       <View style={[styles.tierPill, { backgroundColor: colors.goldChipBg, borderRadius: radii.sm }]}>
         <Text style={{ fontFamily: titleFont, fontSize: 12, color: colors.saffronDeep, lineHeight: 19 }}>
           {contentByLang(lang, tier.hi, tier.en)}
-          {contentByLang(lang, ' · दृक्पंचांग पद्धति', ' · DrikPanchang convention')}
+          {contentByLang(lang, ' · दृक्पंचांग पद्धति', ' · DrikPanchang convention', ' · दृक्पंचांग पद्धत')}
         </Text>
       </View>
 
@@ -86,7 +88,7 @@ export default function MuhuratFinderShareCard({
               textAlign: 'center',
             }}
           >
-            {contentByLang(lang, 'सर्वोत्तम समय', 'Best time')}
+            {contentByLang(lang, 'सर्वोत्तम समय', 'Best time', 'सर्वोत्तम वेळ')}
           </Text>
           <Text style={{ fontFamily: typography.cardHindi.fontFamily, fontSize: 22, color: colors.ink, textAlign: 'center', lineHeight: 33, marginTop: 2 }}>
             {formatRange(best.start, best.end)}
@@ -122,11 +124,11 @@ export default function MuhuratFinderShareCard({
       ))}
 
       <Text style={{ fontFamily: bodyFont, fontSize: 11, color: colors.inkMuted, textAlign: 'center', lineHeight: 17.5, marginTop: 12 }}>
-        {contentByLang(lang, 'परम्परागत मार्गदर्शन — पुरोहित से पुष्टि करें।', 'Traditional guidance — confirm with your purohit.')}
+        {contentByLang(lang, 'परम्परागत मार्गदर्शन — पुरोहित से पुष्टि करें।', 'Traditional guidance — confirm with your purohit.', 'पारंपरिक मार्गदर्शन — पुरोहितांकडून खात्री करून घ्या.')}
       </Text>
 
       <Text style={{ fontFamily: bodyFont, fontSize: 11, color: colors.inkMuted, textAlign: 'center', lineHeight: 17.5, marginTop: 4 }}>
-        {contentByLang(lang, `सभी समय ${cityLabel} के अनुसार`, `All times for ${cityLabel}`)}
+        {contentByLang(lang, `सभी समय ${cityLabel} के अनुसार`, `All times for ${cityLabel}`, `सर्व वेळा ${cityLabel} नुसार`)}
       </Text>
     </View>
   );

@@ -15,6 +15,7 @@ import { offeredTail } from '@/data/routine/practiceView';
 import { navigateToRoutineItem } from '@/navigation/entryRoutes';
 import type { SadhanaTodayCard as CardData } from '@/data/sadhana/useSadhanaToday';
 import type { HomeStackParamList } from '@/navigation/types';
+import { MONTHS_SHORT_MR } from '@/utils/dateNamesMr';
 
 /**
  * One enrolled sankalp's card in the Today's Practice screen. Shows the current
@@ -53,7 +54,7 @@ export default function SankalpTodayCard({ card }: { card: CardData }) {
   const dayPct = status.totalDays > 0 ? Math.round((daysDone / status.totalDays) * 100) : 0;
   const dayLabel =
     status.kind === 'completed'
-      ? contentByLang(lang, 'पूर्णाहुति', 'Sankalp complete')
+      ? contentByLang(lang, 'पूर्णाहुति', 'Sankalp complete', 'पूर्णाहुती')
       : contentByLang(
           lang,
           `संकल्प · ${daysDone} / ${status.totalDays}`,
@@ -79,8 +80,8 @@ export default function SankalpTodayCard({ card }: { card: CardData }) {
         accessibilityHint={
           hasItems
             ? expanded
-              ? contentByLang(lang, 'पंक्तियाँ छिपाने के लिए टैप करें', 'Tap to hide the readings')
-              : contentByLang(lang, 'पंक्तियाँ देखने के लिए टैप करें', 'Tap to see the readings')
+              ? contentByLang(lang, 'पंक्तियाँ छिपाने के लिए टैप करें', 'Tap to hide the readings', 'ओळी लपवण्यासाठी टॅप करा')
+              : contentByLang(lang, 'पंक्तियाँ देखने के लिए टैप करें', 'Tap to see the readings', 'ओळी पाहण्यासाठी टॅप करा')
             : undefined
         }
       >
@@ -155,7 +156,8 @@ export default function SankalpTodayCard({ card }: { card: CardData }) {
               {meaningByLang(
                 lang,
                 `${status.totalDays} दिनों का संकल्प पूर्ण हुआ। 🙏`,
-                `Your ${status.totalDays}-day sankalp is complete. 🙏`
+                `Your ${status.totalDays}-day sankalp is complete. 🙏`,
+                { mr: `${status.totalDays} दिवसांचा संकल्प पूर्ण झाला. 🙏` }
               )}
             </Text>
           </View>
@@ -174,7 +176,7 @@ export default function SankalpTodayCard({ card }: { card: CardData }) {
             {meaningByLang(
               lang,
               'आज का पाठ पूर्ण। कल पुनः पधारें 🌅',
-              "Today's reading is done. Come back tomorrow 🌅"
+              "Today's reading is done. Come back tomorrow 🌅", { mr: 'आजचा पाठ पूर्ण. उद्या पुन्हा या 🌅' }
             )}
           </Text>
         )}
@@ -197,7 +199,12 @@ export default function SankalpTodayCard({ card }: { card: CardData }) {
                     : 'संकल्प उत्सव आरम्भ होते ही जागृत होगा। 🪔',
                   status.whenKey
                     ? `Your sankalp begins ${formatShortDate(status.whenKey, lang)}. 🪔`
-                    : 'Your sankalp awakens when the festival begins. 🪔'
+                    : 'Your sankalp awakens when the festival begins. 🪔',
+                  {
+                    mr: status.whenKey
+                      ? `संकल्प ${formatShortDate(status.whenKey, lang)} पासून आरंभ. 🪔`
+                      : 'उत्सव सुरू होताच संकल्प जागृत होईल. 🪔',
+                  }
                 )
               : meaningByLang(
                   lang,
@@ -206,7 +213,12 @@ export default function SankalpTodayCard({ card }: { card: CardData }) {
                     : 'आज विश्राम — अगले नियत दिन पर। 🌙',
                   status.whenKey
                     ? `Resting today — your next practice is ${formatShortDate(status.whenKey, lang)}. 🌙`
-                    : 'Resting today — until the next eligible day. 🌙'
+                    : 'Resting today — until the next eligible day. 🌙',
+                  {
+                    mr: status.whenKey
+                      ? `आज विश्रांती — पुढचा पाठ ${formatShortDate(status.whenKey, lang)}. 🌙`
+                      : 'आज विश्रांती — पुढील नियत दिवशी. 🌙',
+                  }
                 )}
           </Text>
         )}
@@ -229,7 +241,7 @@ export default function SankalpTodayCard({ card }: { card: CardData }) {
             const committable = status.kind === 'active';
             const title = contentByLang(lang, it.display.titleHi, it.display.titleEn);
             const tail = committable ? offeredTail(it.done, it.doneAt, lang)
-              : contentByLang(lang, 'झलक · पढ़ने के लिए टैप करें', 'Preview · Tap to read');
+              : contentByLang(lang, 'झलक · पढ़ने के लिए टैप करें', 'Preview · Tap to read', 'झलक · वाचण्यासाठी टॅप करा');
             return <PracticeItemRow key={it.key} item={it.item} title={title} done={it.done}
               subtitle={`${contentByLang(lang, it.display.subHi, it.display.subEn)} · ${tail}`}
               onRead={() => navigateToRoutineItem(nav, it.item)}
@@ -237,7 +249,7 @@ export default function SankalpTodayCard({ card }: { card: CardData }) {
               offerDisabled={it.done}
               offerLabel={committable ? it.done
                 ? contentByLang(lang, `अर्पित — ${title}`, `Offered — ${title}`)
-                : contentByLang(lang, `अर्पित चिह्नित करें — ${title}`, `Mark offered — ${title}`) : undefined} />;
+                : contentByLang(lang, `अर्पित चिह्नित करें — ${title}`, `Mark offered — ${title}`, `अर्पित म्हणून नोंदवा — ${title}`) : undefined} />;
           })}
         </View>
       )}
@@ -252,7 +264,7 @@ const MONTHS_HI = ['जन', 'फ़र', 'मार्च', 'अप्रैल
 function formatShortDate(key: string, lang: string): string {
   const [, m, d] = key.split('-').map((n) => parseInt(n, 10));
   if (!m || !d) return key;
-  const months = lang === 'en' ? MONTHS_EN : MONTHS_HI;
+  const months = lang === 'en' ? MONTHS_EN : lang === 'mr' ? MONTHS_SHORT_MR : MONTHS_HI;
   return `${d} ${months[m - 1] ?? ''}`.trim();
 }
 

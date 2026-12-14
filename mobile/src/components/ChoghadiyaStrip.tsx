@@ -72,7 +72,7 @@ export default function ChoghadiyaStrip({
   return (
     <View style={styles.wrap}>
       <Text style={{ fontFamily: titleFont, fontSize: 14, color: colors.ink }}>
-        {night ? contentByLang(lang, 'रात्रि के चौघड़िया', 'Night choghadiya') : contentByLang(lang, 'दिन के चौघड़िया', 'Day choghadiya')}
+        {night ? contentByLang(lang, 'रात्रि के चौघड़िया', 'Night choghadiya', 'रात्रीचे चौघडिया') : contentByLang(lang, 'दिन के चौघड़िया', 'Day choghadiya', 'दिवसाचे चौघडिया')}
       </Text>
       <View style={styles.row} onLayout={(e) => setSegmentWidth((e.nativeEvent.layout.width - ROW_GAP * 7) / 8)}>
         {periods.map((p, i) => {
@@ -142,10 +142,10 @@ export default function ChoghadiyaStrip({
           {nowIndex != null && shown != null && (
             <Text style={{ fontFamily: bodyFont, fontSize: 11, color: colors.inkMuted }}>
               {shown === nowIndex
-                ? contentByLang(lang, `अभी · ${pct}% बीता`, `now · ${pct}% gone`)
+                ? contentByLang(lang, `अभी · ${pct}% बीता`, `now · ${pct}% gone`, `आता · ${pct}% सरले`)
                 : shown < nowIndex
-                  ? contentByLang(lang, 'बीत चुका', 'passed')
-                  : contentByLang(lang, 'आगे', 'later')}
+                  ? contentByLang(lang, 'बीत चुका', 'passed', 'होऊन गेले')
+                  : contentByLang(lang, 'आगे', 'later', 'पुढे')}
             </Text>
           )}
           <Text

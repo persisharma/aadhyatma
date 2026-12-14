@@ -99,8 +99,8 @@ export default function GharVastuRosterScreen({ navigation }: { navigation: Navi
           <Text style={{ flex: 1, fontFamily: titleFont, fontSize: 15, lineHeight: 22, color: colors.ink }}>{home.label}</Text>
           <Text style={{ fontFamily: bodyFont, fontSize: 11.5, lineHeight: 22, color: colors.inkMuted }}>
             {home.role === 'living'
-              ? contentByLang(lang, 'यहाँ रहते हैं', 'We live here')
-              : contentByLang(lang, 'देख रहे हैं', 'Viewing')}
+              ? contentByLang(lang, 'यहाँ रहते हैं', 'We live here', 'येथे राहतो')
+              : contentByLang(lang, 'देख रहे हैं', 'Viewing', 'पाहत आहोत')}
           </Text>
         </View>
         <Text style={{ fontFamily: bodyFont, fontSize: 12, lineHeight: 18, color: colors.inkMuted, marginTop: 2 }}>{caption}</Text>
@@ -126,7 +126,7 @@ export default function GharVastuRosterScreen({ navigation }: { navigation: Navi
                   color: cls === 'forbidden' ? colors.avoidDeep : cls === 'in-keeping' ? colors.saffronDeep : colors.inkSoft,
                 }}
               >
-                {contentByLang(lang, FINDING_CLASS_LABELS[cls].hi, FINDING_CLASS_LABELS[cls].en)}
+                {contentByLang(lang, FINDING_CLASS_LABELS[cls].hi, FINDING_CLASS_LABELS[cls].en, FINDING_CLASS_LABELS[cls].mr)}
                 {` ${model.counts[cls]}`}
               </Text>
             </View>
@@ -139,7 +139,7 @@ export default function GharVastuRosterScreen({ navigation }: { navigation: Navi
   return (
     <SafeAreaView style={[styles.root, { backgroundColor: colors.background }]} edges={['top']} testID="ghar-vastu-roster-screen">
       <ReaderHeader
-        title={contentByLang(lang, 'मेरे घर', 'My homes')}
+        title={contentByLang(lang, 'मेरे घर', 'My homes', 'माझी घरे')}
         variant="index"
         onBack={() => navigation.goBack()}
       />
@@ -168,8 +168,8 @@ export default function GharVastuRosterScreen({ navigation }: { navigation: Navi
             >
               <Text style={{ fontFamily: titleFont, fontSize: 12, lineHeight: 19, color: selecting ? colors.saffronDeep : colors.inkSoft }}>
                 {selecting
-                  ? contentByLang(lang, 'रहने दें', 'Cancel')
-                  : contentByLang(lang, 'तुलना करें', 'Compare')}
+                  ? contentByLang(lang, 'रहने दें', 'Cancel', 'राहू द्या')
+                  : contentByLang(lang, 'तुलना करें', 'Compare', 'तुलना करा')}
               </Text>
             </Pressable>
             {selecting ? (
@@ -194,7 +194,7 @@ export default function GharVastuRosterScreen({ navigation }: { navigation: Navi
                 ]}
               >
                 <Text style={{ fontFamily: titleFont, fontSize: 12, lineHeight: 19, color: '#FFF8EC' }}>
-                  {contentByLang(lang, 'साथ-साथ देखें', 'See side by side')}
+                  {contentByLang(lang, 'साथ-साथ देखें', 'See side by side', 'शेजारी-शेजारी पाहा')}
                 </Text>
               </Pressable>
             ) : null}
@@ -205,7 +205,7 @@ export default function GharVastuRosterScreen({ navigation }: { navigation: Navi
             {meaningByLang(
               lang,
               'देखे जा रहे 2–3 घर चुनें — पाठ साथ-साथ दिखेगा।',
-              'Pick 2–3 homes you are viewing — the readings sit side by side.'
+              'Pick 2–3 homes you are viewing — the readings sit side by side.', { mr: 'तुम्ही पाहत असलेली 2–3 घरे निवडा — पाठ शेजारी-शेजारी दिसतील.' }
             )}
           </Text>
         ) : null}
@@ -216,7 +216,7 @@ export default function GharVastuRosterScreen({ navigation }: { navigation: Navi
               {meaningByLang(
                 lang,
                 'अभी कोई घर दर्ज नहीं। जहाँ रहते हैं, या जो फ़्लैट देख रहे हैं — कक्ष मंडल पर रखिए, फिर विधान के साथ पढ़िए।',
-                'Nothing saved yet. The home you live in, or a flat you are viewing — place its rooms on the mandala, then read them with the convention.'
+                'Nothing saved yet. The home you live in, or a flat you are viewing — place its rooms on the mandala, then read them with the convention.', { mr: 'अजून कोणतेही घर नोंदवलेले नाही. तुम्ही राहता ते घर, किंवा पाहत असलेला फ्लॅट — त्याच्या खोल्या मंडलावर ठेवा, मग विधानासह वाचा.' }
               )}
             </Text>
           </View>
@@ -233,12 +233,12 @@ export default function GharVastuRosterScreen({ navigation }: { navigation: Navi
             style={[styles.newButton, { backgroundColor: colors.saffron, borderRadius: radii.pill }]}
           >
             <Text style={{ fontFamily: titleFont, fontSize: 13.5, lineHeight: 20, color: '#FFF8EC' }}>
-              {contentByLang(lang, '+ नया घर', '+ New home')}
+              {contentByLang(lang, '+ नया घर', '+ New home', '+ नवीन घर')}
             </Text>
           </Pressable>
         ) : (
           <Text style={{ fontFamily: bodyFont, fontSize: 12, lineHeight: 18, color: colors.inkMuted, textAlign: 'center', marginTop: spacing.lg }}>
-            {contentByLang(lang, 'सूची पूरी है (12) — नया जोड़ने से पहले कोई घर हटाएँ।', 'The roster is full (12) — delete a home before adding another.')}
+            {contentByLang(lang, 'सूची पूरी है (12) — नया जोड़ने से पहले कोई घर हटाएँ।', 'The roster is full (12) — delete a home before adding another.', 'यादी भरली आहे (12) — नवीन जोडण्यापूर्वी एखादे घर काढा.')}
           </Text>
         )}
 

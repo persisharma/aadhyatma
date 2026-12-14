@@ -21,10 +21,10 @@ const LINING = ['lining-nums', 'tabular-nums'] as const;
 function windowState(start: Date, end: Date, at: number, lang: Lang): string {
   if (at < start.getTime()) {
     const span = formatSpan(start.getTime() - at, lang);
-    return contentByLang(lang, `${span} में`, `in ${span}`);
+    return contentByLang(lang, `${span} में`, `in ${span}`, `${span} नंतर`);
   }
-  if (at < end.getTime()) return contentByLang(lang, 'अभी चल रहा', 'running now');
-  return contentByLang(lang, 'बीत गया', 'passed');
+  if (at < end.getTime()) return contentByLang(lang, 'अभी चल रहा', 'running now', 'आता सुरू');
+  return contentByLang(lang, 'बीत गया', 'passed', 'होऊन गेला');
 }
 
 /**
@@ -61,10 +61,10 @@ export default function MuhuratGlanceCard({
         colors={[colors.cardActiveFrom, colors.cardActiveTo]}
         style={[styles.card, { borderColor: colors.cardActiveBorder, borderRadius: radii.lg, padding: spacing.lg }, elevation.raised]}
         accessibilityRole="progressbar"
-        accessibilityLabel={contentByLang(lang, 'मुहूर्त लोड हो रहा है', 'Loading timings')}
+        accessibilityLabel={contentByLang(lang, 'मुहूर्त लोड हो रहा है', 'Loading timings', 'मुहूर्त लोड होत आहे')}
       >
         <Text style={[eyebrowTextStyle(lang, 12), { color: colors.saffronDeep }]}>
-          {contentByLang(lang, 'आज का मुहूर्त', "Today's Timings")}
+          {contentByLang(lang, 'आज का मुहूर्त', "Today's Timings", 'आजचा मुहूर्त')}
         </Text>
         <View style={styles.skelStrip}>
           {bar(110, 12)}
@@ -142,7 +142,7 @@ export default function MuhuratGlanceCard({
           tile below stays the canonical sunrise-tithi + kshaya detail. */}
       <View style={styles.kickerRow}>
         <Text style={[eyebrowTextStyle(lang, 12), { color: colors.saffronDeep }]}>
-          {contentByLang(lang, 'आज का मुहूर्त', "Today's Timings")}
+          {contentByLang(lang, 'आज का मुहूर्त', "Today's Timings", 'आजचा मुहूर्त')}
         </Text>
         {kickerTithi && panchang && (
           // A column, not one line: the handover sits UNDER the तक line rather
@@ -150,7 +150,7 @@ export default function MuhuratGlanceCard({
           <View style={styles.kickerTithi}>
             <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} style={styles.kickerTithiLine}>
               <Text style={[eyebrowTextStyle(lang, 10, 0.6), { color: colors.saffronDeep }]}>
-                {contentByLang(lang, 'तिथि · ', 'Tithi · ')}
+                {contentByLang(lang, 'तिथि · ', 'Tithi · ', 'तिथी · ')}
               </Text>
               <Text style={{ fontFamily: titleFont, fontSize: 14.5, color: colors.ink }}>
                 {contentByLang(lang, kickerTithi.nameHi, kickerTithi.nameEn)}
@@ -161,8 +161,10 @@ export default function MuhuratGlanceCard({
                 // glyphs, and formatEndInstant's short-date suffix is Devanagari
                 // in hi (§3).
                 <Text style={{ fontFamily: lang === 'en' ? fontFamilies.latinSemiBold : bodyFont, fontSize: 11, color: colors.inkSoft, fontVariant: [...LINING] }}>
-                  {contentByLang(lang, ' तक ', ' till ')}
-                  {formatEndInstant(kickerTithi.endTime, panchang.date, lang)}
+                  {/* Marathi puts पर्यंत after the time, so it cannot share the prefix slot. */}
+                  {lang === 'mr'
+                    ? ` ${formatEndInstant(kickerTithi.endTime, panchang.date, lang)} पर्यंत`
+                    : `${contentByLang(lang, ' तक ', ' till ')}${formatEndInstant(kickerTithi.endTime, panchang.date, lang)}`}
                 </Text>
               )}
             </Text>
@@ -173,7 +175,7 @@ export default function MuhuratGlanceCard({
                 minimumFontScale={0.8}
                 style={{ fontFamily: bodyFont, fontSize: 10.5, color: colors.inkMuted, textAlign: 'right', marginTop: 1 }}
               >
-                {contentByLang(lang, `फिर ${handover.nameHi} — शेष दिन`, `then ${handover.nameEn} — rest of day`)}
+                {contentByLang(lang, `फिर ${handover.nameHi} — शेष दिन`, `then ${handover.nameEn} — rest of day`, `मग ${handover.nameHi} — उरलेला दिवस`)}
               </Text>
             )}
           </View>
@@ -224,7 +226,7 @@ export default function MuhuratGlanceCard({
 
       <Pressable onPress={onViewAll} accessibilityRole="button" style={[styles.viewAll, { borderTopColor: colors.divider }]}>
         <Text style={{ fontFamily: titleFont, fontSize: 13, color: colors.saffron }}>
-          {contentByLang(lang, 'सभी मुहूर्त व चौघड़िया', 'All timings & choghadiya')}
+          {contentByLang(lang, 'सभी मुहूर्त व चौघड़िया', 'All timings & choghadiya', 'सर्व मुहूर्त व चौघडिया')}
         </Text>
         <Text style={{ color: colors.saffron, fontSize: 18 }}>›</Text>
       </Pressable>

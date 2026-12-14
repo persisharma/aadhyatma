@@ -335,7 +335,7 @@ export default function OnboardingSetupSheet() {
             })}
           </View>
           <Text style={para}>
-            {contentByLang(lang, 'पढ़ने का आकार', 'Reading size')}
+            {contentByLang(lang, 'पढ़ने का आकार', 'Reading size', 'वाचन आकार')}
           </Text>
           <View style={styles.sizes}>
             {(['M', 'L'] as const).map((value) => (
@@ -367,7 +367,7 @@ export default function OnboardingSetupSheet() {
                   {contentByLang(
                     lang,
                     value === 'M' ? 'मानक' : 'बड़ा',
-                    value === 'M' ? 'Standard' : 'Large',
+                    value === 'M' ? 'Standard' : 'Large', value === 'M' ? 'मानक' : 'मोठा',
                   )}
                 </Text>
               </Pressable>
@@ -458,7 +458,7 @@ export default function OnboardingSetupSheet() {
             ))}
           </View>
           <Text style={[para, { fontSize: 12 * factor }]}>
-            {contentByLang(lang, 'अभी चुना हुआ शहर: ', 'Selected city: ')}
+            {contentByLang(lang, 'अभी चुना हुआ शहर: ', 'Selected city: ', 'सध्या निवडलेले शहर: ')}
             {contentByLang(lang, choice.labelHi, choice.labelEn)}
           </Text>
         </>

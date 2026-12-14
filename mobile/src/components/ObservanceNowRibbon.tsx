@@ -45,9 +45,9 @@ export default function ObservanceNowRibbon({
   const meta = [
     deity,
     tonight
-      ? contentByLang(lang, `सूर्योदय ${formatClock(sunrise)} तक`, `until sunrise ${formatClock(sunrise)}`)
+      ? contentByLang(lang, `सूर्योदय ${formatClock(sunrise)} तक`, `until sunrise ${formatClock(sunrise)}`, `सूर्योदय ${formatClock(sunrise)} पर्यंत`)
       : rule.kathaId
-        ? contentByLang(lang, 'कथा पढ़ें', 'Read the katha')
+        ? contentByLang(lang, 'कथा पढ़ें', 'Read the katha', 'कथा वाचा')
         : null,
   ].filter(Boolean).join(' · ');
 

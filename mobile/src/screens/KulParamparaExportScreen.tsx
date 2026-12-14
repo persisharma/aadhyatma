@@ -55,7 +55,7 @@ export default function KulParamparaExportScreen({ navigation }: Props) {
     }
     if (record.temple) {
       list.push({
-        k: contentByLang(lang, 'कुल मन्दिर', 'Family temple'),
+        k: contentByLang(lang, 'कुल मन्दिर', 'Family temple', 'कुल मंदिर'),
         v: temple
           ? (lang === 'en' ? temple.nameEn : reScript(temple.nameHi))
           : record.temple.customName ?? '',
@@ -69,15 +69,15 @@ export default function KulParamparaExportScreen({ navigation }: Props) {
       });
     }
     if (record.notes) {
-      list.push({ k: contentByLang(lang, 'परिवार की बात', 'Family notes'), v: contentByLang(lang, 'सम्मिलित', 'Included') });
+      list.push({ k: contentByLang(lang, 'परिवार की बात', 'Family notes', 'कुटुंबाची गोष्ट'), v: contentByLang(lang, 'सम्मिलित', 'Included', 'समाविष्ट') });
     }
     list.push({
-      k: contentByLang(lang, 'जन्म तिथियाँ', 'Janma tithis'),
+      k: contentByLang(lang, 'जन्म तिथियाँ', 'Janma tithis', 'जन्म तिथी'),
       v: contentByLang(lang, `${roster.people.length} सदस्य`, `${roster.people.length} people`),
     });
     list.push({
-      k: contentByLang(lang, 'पितृ तिथियाँ', 'Pitru tithis'),
-      v: contentByLang(lang, `${entries.length} प्रविष्टि`, `${entries.length} entries`),
+      k: contentByLang(lang, 'पितृ तिथियाँ', 'Pitru tithis', 'पितृ तिथी'),
+      v: contentByLang(lang, `${entries.length} प्रविष्टि`, `${entries.length} entries`, `${entries.length} नोंदी`),
     });
     return list;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -130,13 +130,13 @@ export default function KulParamparaExportScreen({ navigation }: Props) {
       <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
         <ReaderHeader
           variant="index"
-          title={contentByLang(lang, 'आगे सौंपें', 'Hand It On')}
+          title={contentByLang(lang, 'आगे सौंपें', 'Hand It On', 'पुढे सोपवा')}
           onBack={() => navigation.goBack()}
         />
         <ScrollView contentContainerStyle={[styles.scroll, { paddingHorizontal: spacing.xxl }]} showsVerticalScrollIndicator={false}>
           <View style={[styles.card, { backgroundColor: colors.parchmentSoft, borderColor: colors.divider, borderRadius: radii.lg }]}>
             <Text style={{ fontFamily: titleFont, fontSize: 15.5, color: colors.ink }}>
-              {contentByLang(lang, 'कुल परम्परा · निर्यात', 'Kul Parampara · Export')}
+              {contentByLang(lang, 'कुल परम्परा · निर्यात', 'Kul Parampara · Export', 'कुल परंपरा · निर्यात')}
             </Text>
             <View style={[styles.divider, { backgroundColor: colors.divider }]} />
             {rows.map(({ k, v }) => (
@@ -150,12 +150,12 @@ export default function KulParamparaExportScreen({ navigation }: Props) {
 
             {failed === 'unavailable' && (
               <Text style={{ fontFamily: bodyFont, fontSize: 13, color: colors.saffronDeep, marginTop: 10, textAlign: 'center' }}>
-                {contentByLang(lang, 'साझा-पत्रक उपलब्ध नहीं है।', 'The share sheet is not available here.')}
+                {contentByLang(lang, 'साझा-पत्रक उपलब्ध नहीं है।', 'The share sheet is not available here.', 'शेअर पत्रक उपलब्ध नाही.')}
               </Text>
             )}
             {failed === 'error' && (
               <Text style={{ fontFamily: bodyFont, fontSize: 13, color: colors.saffronDeep, marginTop: 10, textAlign: 'center' }}>
-                {contentByLang(lang, 'निर्यात नहीं हो सका — फिर प्रयास करें।', 'Could not export — try again.')}
+                {contentByLang(lang, 'निर्यात नहीं हो सका — फिर प्रयास करें।', 'Could not export — try again.', 'निर्यात करता आली नाही — पुन्हा प्रयत्न करा.')}
               </Text>
             )}
 
@@ -172,7 +172,7 @@ export default function KulParamparaExportScreen({ navigation }: Props) {
               ]}
             >
               <Text style={{ fontFamily: titleFont, fontSize: 14.5, color: colors.onPrimary }}>
-                {contentByLang(lang, busy ? 'तैयार हो रहा है…' : 'साझा करें', busy ? 'Preparing…' : 'Share')}
+                {contentByLang(lang, busy ? 'तैयार हो रहा है…' : 'साझा करें', busy ? 'Preparing…' : 'Share', busy ? 'तयार होत आहे…' : 'शेअर करा')}
               </Text>
             </Pressable>
           </View>

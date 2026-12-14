@@ -17,6 +17,7 @@ import { fontFamilies } from '@/theme/typography';
 import { contentByLang, isDevanagariLang } from '@/utils/localize';
 import { scriptTitleFont } from '@/utils/langType';
 import { transliterateDevanagari } from '@/utils/transliterate';
+import { MONTHS_MR, MONTHS_SHORT_MR } from '@/utils/dateNamesMr';
 
 type Props = {
   visible: boolean;
@@ -57,6 +58,7 @@ function todayKey(): string {
 
 function monthLabel(monthIndex: number, lang: Lang): string {
   if (lang === 'en') return MONTHS_EN[monthIndex];
+  if (lang === 'mr') return MONTHS_MR[monthIndex];
   if (isDevanagariLang(lang)) return MONTHS_HI[monthIndex];
   return transliterateDevanagari(MONTHS_HI[monthIndex], lang);
 }
@@ -64,6 +66,7 @@ function monthLabel(monthIndex: number, lang: Lang): string {
 /** The label on a month chip in the month-and-year view. */
 export function monthChipLabel(monthIndex: number, lang: Lang): string {
   if (lang === 'en') return MONTHS_EN[monthIndex].slice(0, 3);
+  if (lang === 'mr') return MONTHS_SHORT_MR[monthIndex];
   if (isDevanagariLang(lang)) return MONTHS_SHORT_HI[monthIndex];
   return transliterateDevanagari(MONTHS_SHORT_HI[monthIndex], lang);
 }
@@ -167,7 +170,7 @@ export default function CalendarDatePicker({
         >
           <View style={[styles.header, { paddingHorizontal: spacing.xxl, borderBottomColor: colors.divider }]}>
             <Text style={{ color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 18 }}>
-              {title ?? contentByLang(lang, 'जन्म तिथि चुनें', 'Choose birth date')}
+              {title ?? contentByLang(lang, 'जन्म तिथि चुनें', 'Choose birth date', 'जन्मतारीख निवडा')}
             </Text>
             <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel="Close date picker" hitSlop={10}>
               <Text style={{ color: colors.saffronDeep, fontSize: 24 }}>×</Text>
@@ -384,7 +387,7 @@ export default function CalendarDatePicker({
                 style={styles.cancel}
               >
                 <Text style={{ color: colors.saffronDeep, fontFamily: fontFamilies.interSemiBold, fontSize: 14 }}>
-                  {contentByLang(lang, 'रद्द करें', 'Cancel')}
+                  {contentByLang(lang, 'रद्द करें', 'Cancel', 'रद्द करा')}
                 </Text>
               </Pressable>
               <Pressable
@@ -403,7 +406,7 @@ export default function CalendarDatePicker({
                 ]}
               >
                 <Text style={{ color: colors.onPrimary, fontFamily: fontFamilies.interSemiBold, fontSize: 14 }}>
-                  {contentByLang(lang, 'चुनें', 'Confirm')}
+                  {contentByLang(lang, 'चुनें', 'Confirm', 'निवडा')}
                 </Text>
               </Pressable>
             </View>

@@ -63,7 +63,7 @@ function contextLabel(
   return contentByLang(
     lang,
     `${GRAHA_NAMES_HI[graha]} · चन्द्र से ${house} भाव · लग्न से ${lagnaHouse} भाव`,
-    `${GRAHA_NAMES_EN[graha]} · ${ordinal(house)} bhava from Moon · ${ordinal(lagnaHouse)} from Lagna`
+    `${GRAHA_NAMES_EN[graha]} · ${ordinal(house)} bhava from Moon · ${ordinal(lagnaHouse)} from Lagna`, `${GRAHA_NAMES_HI[graha]} · चंद्रापासून ${house} भाव · लग्नापासून ${lagnaHouse} भाव`
   );
 }
 
@@ -116,6 +116,7 @@ export default function JyotishGuidanceRows({
       marker: '↑',
       hi: 'जिसे स्थान दें',
       en: 'Favour',
+      mr: 'ज्याला स्थान द्यावे',
       bodyHi: guidance.favourHi,
       bodyEn: guidance.favourEn,
       graha: guidance.favourGraha,
@@ -129,6 +130,7 @@ export default function JyotishGuidanceRows({
       marker: '—',
       hi: 'जहाँ ठहरें',
       en: 'Pause',
+      mr: 'जेथे थांबावे',
       bodyHi: guidance.pauseHi,
       bodyEn: guidance.pauseEn,
       graha: guidance.pauseGraha,
@@ -142,6 +144,7 @@ export default function JyotishGuidanceRows({
       marker: '?',
       hi: 'चिंतन प्रश्न',
       en: 'Reflect',
+      mr: 'चिंतन प्रश्न',
       bodyHi: guidance.reflectionHi,
       bodyEn: guidance.reflectionEn,
       graha: guidance.reflectionGraha,
@@ -186,7 +189,7 @@ export default function JyotishGuidanceRows({
                 { color: colors.inkSoft },
               ]}
             >
-              {contentByLang(lang, row.hi, row.en)}
+              {contentByLang(lang, row.hi, row.en, row.mr)}
             </Text>
             <Text
               style={{

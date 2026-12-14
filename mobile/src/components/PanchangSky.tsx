@@ -169,14 +169,14 @@ export default function PanchangSky({
     ? formatEndInstant(moonHorizon.nightRise, isOnCivilDay(moonHorizon.nightRise, date) ? civilDateOf(run[0].start) : date, lang)
     : '—';
   const moonStatus = moonState === 'unavailable'
-    ? contentByLang(lang, 'समय उपलब्ध नहीं', 'Time unavailable')
+    ? contentByLang(lang, 'समय उपलब्ध नहीं', 'Time unavailable', 'वेळ उपलब्ध नाही')
     : moonState === 'not-risen'
-      ? contentByLang(lang, 'अभी उदय नहीं', 'Yet to rise')
+      ? contentByLang(lang, 'अभी उदय नहीं', 'Yet to rise', 'अजून उदय नाही')
       : moonState === 'set'
-        ? contentByLang(lang, 'चन्द्रास्त हो चुका है', 'Moon has set')
+        ? contentByLang(lang, 'चन्द्रास्त हो चुका है', 'Moon has set', 'चंद्रास्त झाला आहे')
         : moonTithiIndex === 29
-          ? contentByLang(lang, 'अमावस्या', 'Amavasya')
-          : contentByLang(lang, 'चन्द्रमा क्षितिज के ऊपर', 'Moon above horizon');
+          ? contentByLang(lang, 'अमावस्या', 'Amavasya', 'अमावास्या')
+          : contentByLang(lang, 'चन्द्रमा क्षितिज के ऊपर', 'Moon above horizon', 'चंद्र क्षितिजाच्या वर');
   const nowIndex = showNow ? nowRun!.findIndex((p) => p.start.getTime() === nowChoghadiya!.start.getTime()) : -1;
   // Where on the arc: the share of this half already gone; a browsed day sits
   // its sun at noon.
@@ -306,7 +306,7 @@ export default function PanchangSky({
             <View style={styles.eyebrowRow}>
               {showNow && <View style={[styles.nowDot, { backgroundColor: nowAvoid ? (night ? colors.nightAvoid : colors.avoid) : (night ? colors.nightGold : colors.gold) }]} />}
               <Text style={[eyebrowTextStyle(lang, 11, 0.6), { color: ink.inkMuted, textTransform: lang === 'en' ? 'uppercase' : 'none' }]}>
-                {showNow ? contentByLang(lang, 'अभी · चौघड़िया', 'Now · Choghadiya') : contentByLang(lang, 'शुभ मुहूर्त', 'Auspicious Muhurat')}
+                {showNow ? contentByLang(lang, 'अभी · चौघड़िया', 'Now · Choghadiya', 'आता · चौघडिया') : contentByLang(lang, 'शुभ मुहूर्त', 'Auspicious Muhurat')}
               </Text>
             </View>
             <View style={styles.titleRow}>
@@ -324,10 +324,10 @@ export default function PanchangSky({
             {showNow ? (
               <Text numberOfLines={1}>
                 <Text style={{ fontFamily: titleFont, fontSize: 14, color: ink.ink }}>
-                  {contentByLang(lang, `${formatSpan(nowChoghadiya!.end.getTime() - at, lang)} शेष`, `${formatSpan(nowChoghadiya!.end.getTime() - at, lang)} left`)}
+                  {contentByLang(lang, `${formatSpan(nowChoghadiya!.end.getTime() - at, lang)} शेष`, `${formatSpan(nowChoghadiya!.end.getTime() - at, lang)} left`, `${formatSpan(nowChoghadiya!.end.getTime() - at, lang)} शिल्लक`)}
                 </Text>
                 <Text style={{ fontFamily: clockFont, fontSize: 12.5, color: ink.inkSoft, fontVariant: [...LINING] }}>
-                  {contentByLang(lang, ` · ${formatClock(nowChoghadiya!.end)} तक`, ` · till ${formatClock(nowChoghadiya!.end)}`)}
+                  {contentByLang(lang, ` · ${formatClock(nowChoghadiya!.end)} तक`, ` · till ${formatClock(nowChoghadiya!.end)}`, ` · ${formatClock(nowChoghadiya!.end)} पर्यंत`)}
                 </Text>
               </Text>
             ) : (
@@ -338,7 +338,7 @@ export default function PanchangSky({
             {nextShubh && (
               <Text numberOfLines={1} style={{ fontFamily: bodyFont, fontSize: 12, color: ink.accent, marginTop: 2 }}>
                 {/* Time before name: when the line runs out, it is the name that is cut. */}
-                {contentByLang(lang, `अगला शुभ ${formatClock(nextShubh.start)} से · ${nextShubh.nameHi}`, `Auspicious from ${formatClock(nextShubh.start)} · ${nextShubh.nameEn}`)}
+                {contentByLang(lang, `अगला शुभ ${formatClock(nextShubh.start)} से · ${nextShubh.nameHi}`, `Auspicious from ${formatClock(nextShubh.start)} · ${nextShubh.nameEn}`, `पुढील शुभ ${formatClock(nextShubh.start)} पासून · ${nextShubh.nameHi}`)}
               </Text>
             )}
             {following && (
@@ -346,7 +346,7 @@ export default function PanchangSky({
                 {contentByLang(
                   lang,
                   `फिर ${following.nameHi} · ${following.quality === 'avoid' ? 'त्याज्य' : 'शुभ'}`,
-                  `then ${following.nameEn} · ${following.quality === 'avoid' ? 'avoid' : 'auspicious'}`
+                  `then ${following.nameEn} · ${following.quality === 'avoid' ? 'avoid' : 'auspicious'}`, `मग ${following.nameHi} · ${following.quality === 'avoid' ? 'त्याज्य' : 'शुभ'}`
                 )}
               </Text>
             )}
@@ -356,7 +356,7 @@ export default function PanchangSky({
       {night && (
         <View testID="panchang-night-moon-info" style={[styles.moonInfo, { borderTopColor: colors.nightGlassBorder }]}>
           <Text style={{ fontFamily: clockFont, fontSize: 13, lineHeight: 20, color: ink.ink, fontVariant: [...LINING] }}>
-            {contentByLang(lang, `चन्द्रोदय ${riseLabel}`, `Moonrise ${riseLabel}`)}
+            {contentByLang(lang, `चन्द्रोदय ${riseLabel}`, `Moonrise ${riseLabel}`, `चंद्रोदय ${riseLabel}`)}
           </Text>
           <Text testID={`moon-horizon-${moonState}`} style={{ fontFamily: bodyFont, fontSize: 12, lineHeight: 18, color: ink.inkSoft }}>
             {moonStatus}

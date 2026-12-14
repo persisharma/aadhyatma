@@ -51,7 +51,7 @@ function Hero({ items, date, dated, placeHi, placeEn, lang, onReady }: {
       {!!item.noteHi && <Text allowFontScaling={false} style={{ fontFamily: body, fontSize: 16, lineHeight: 27, textAlign: 'center', color: colors.inkMuted }}>{contentByLang(lang, item.noteHi, item.noteEn ?? '')}</Text>}
     </View>)}
     <View style={{ flex: 1, minHeight: 4 }} />
-    {hasClocks && <Text allowFontScaling={false} style={{ fontFamily: body, fontSize: 14, lineHeight: 23, textAlign: 'center', color: colors.inkMuted }}>{contentByLang(lang, 'समय चुने हुए स्थान के अनुसार है।', 'Timings are for the selected location.')}</Text>}
+    {hasClocks && <Text allowFontScaling={false} style={{ fontFamily: body, fontSize: 14, lineHeight: 23, textAlign: 'center', color: colors.inkMuted }}>{contentByLang(lang, 'समय चुने हुए स्थान के अनुसार है।', 'Timings are for the selected location.', 'वेळा निवडलेल्या स्थानानुसार आहेत.')}</Text>}
     <Text allowFontScaling={false} style={{ fontFamily: body, fontSize: 18, textAlign: 'center', color: colors.saffronDeep }}>{SMART_LINK.replace(/^https:\/\//, '')}</Text>
   </LinearGradient>;
 }

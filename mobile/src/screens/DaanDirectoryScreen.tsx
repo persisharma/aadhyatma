@@ -123,7 +123,7 @@ export default function DaanDirectoryScreen({ navigation, route }: Props) {
           testID={`daan-cause-mahatva-${cause.id}`}
           style={[styles.whyCard, { backgroundColor: colors.panchangTileFrom, borderColor: colors.panchangTileBorder, borderRadius: radii.xl }]}
         >
-          <Text style={eyebrow(colors.saffronDeep)}>{contentByLang(lang, 'यह दान क्यों प्रिय है', 'Why this daan is held dear')}</Text>
+          <Text style={eyebrow(colors.saffronDeep)}>{contentByLang(lang, 'यह दान क्यों प्रिय है', 'Why this daan is held dear', 'हे दान प्रिय का आहे')}</Text>
           <Text style={{ fontFamily: bodyFont, fontSize: 14.5, lineHeight: lead(14.5, 25), color: colors.ink, marginTop: 8 }}>
             {meaningByLang(lang, cause.mahatvaHi, cause.mahatvaEn)}
           </Text>
@@ -137,7 +137,7 @@ export default function DaanDirectoryScreen({ navigation, route }: Props) {
         {days.some((day) => day.gives) ? (
           <View testID={`daan-cause-days-${cause.id}`}>
             <Text style={[eyebrow(colors.saffronDeep), { marginBottom: 10 }]}>
-              {contentByLang(lang, 'परम्परा में इस दान के वार', 'Days the tradition gives this daan')}
+              {contentByLang(lang, 'परम्परा में इस दान के वार', 'Days the tradition gives this daan', 'परंपरेत या दानाचे वार')}
             </Text>
             <View style={styles.dayStrip}>
               {days.map(({ entry, gives }) => {
@@ -169,7 +169,7 @@ export default function DaanDirectoryScreen({ navigation, route }: Props) {
         ) : null}
 
         <View>
-          <Text style={[eyebrow(colors.saffronDeep), { marginBottom: 10 }]}>{contentByLang(lang, 'जो स्थान यह सेवा करते हैं', 'Places that serve it')}</Text>
+          <Text style={[eyebrow(colors.saffronDeep), { marginBottom: 10 }]}>{contentByLang(lang, 'जो स्थान यह सेवा करते हैं', 'Places that serve it', 'ही सेवा करणारी स्थाने')}</Text>
           <View style={{ gap: 10 }}>
             {rows.map((org) => (
               <OrgRow key={org.id} org={org} />
@@ -184,7 +184,7 @@ export default function DaanDirectoryScreen({ navigation, route }: Props) {
           style={({ pressed }) => [styles.recordBtn, { borderColor: colors.saffron, borderRadius: radii.pill }, pressed && { opacity: 0.7 }]}
         >
           <Text style={{ fontFamily: titleFont, fontSize: 15, lineHeight: lead(15, 21), color: colors.saffronDeep }}>
-            {contentByLang(lang, 'यह दान अपने खाते में दर्ज करें', 'Record this daan in your register')}
+            {contentByLang(lang, 'यह दान अपने खाते में दर्ज करें', 'Record this daan in your register', 'हे दान तुमच्या खात्यात नोंदवा')}
           </Text>
         </Pressable>
       </View>
@@ -218,9 +218,9 @@ export default function DaanDirectoryScreen({ navigation, route }: Props) {
         </Text>
         <Text style={{ fontFamily: typography.sectionLabel.fontFamily, fontSize: 12, lineHeight: lead(12, 18), color: colors.saffronDeep, marginTop: 4 }}>
           {org.directPay
-            ? contentByLang(lang, 'उनका दान-पृष्ठ खुलता है ›', 'Opens their donation page ›')
-            : contentByLang(lang, 'उनकी वेबसाइट खुलती है ›', 'Opens their website ›')}
-          {org.nonMonetaryHi ? contentByLang(lang, ' · धन नहीं', ' · not money') : ''}
+            ? contentByLang(lang, 'उनका दान-पृष्ठ खुलता है ›', 'Opens their donation page ›', 'त्यांचे दान-पृष्ठ उघडते ›')
+            : contentByLang(lang, 'उनकी वेबसाइट खुलती है ›', 'Opens their website ›', 'त्यांची वेबसाइट उघडते ›')}
+          {org.nonMonetaryHi ? contentByLang(lang, ' · धन नहीं', ' · not money', ' · धन नाही') : ''}
         </Text>
       </View>
     </Pressable>
@@ -275,7 +275,7 @@ export default function DaanDirectoryScreen({ navigation, route }: Props) {
                     testID="daan-directory-occasion-line"
                     style={{ fontFamily: bodyFont, fontSize: 12.5, lineHeight: lead(12.5, 19), color: colors.saffronDeep, marginBottom: 10 }}
                   >
-                    {contentByLang(lang, 'इस दिन की सेवा — ', 'This day serves — ')}
+                    {contentByLang(lang, 'इस दिन की सेवा — ', 'This day serves — ', 'या दिवसाची सेवा — ')}
                     {occasionCauses
                       .map((id) => {
                         const c = DAAN_CAUSES.find((cause) => cause.id === id)!;
@@ -332,7 +332,7 @@ export default function DaanDirectoryScreen({ navigation, route }: Props) {
               {meaningByLang(
                 lang,
                 'दान संस्था की अपनी वेबसाइट पर होगा — ऐप किसी लेन-देन का हिस्सा नहीं है।',
-                'The giving happens on the organization’s own website — the app is never part of any transaction.'
+                'The giving happens on the organization’s own website — the app is never part of any transaction.', { mr: 'दान संस्थेच्या स्वतःच्या वेबसाइटवर होईल — ॲप कोणत्याही व्यवहाराचा भाग नाही.' }
               )}
             </Text>
             <View testID="daan-directory-grid" style={styles.grid}>
@@ -347,7 +347,7 @@ export default function DaanDirectoryScreen({ navigation, route }: Props) {
           {meaningByLang(
             lang,
             'ऐप इन संस्थाओं का प्रतिनिधि नहीं है — केवल उनकी आधिकारिक वेबसाइट तक पहुँचाता है।',
-            'The app does not represent these organizations — it only points to their official website.'
+            'The app does not represent these organizations — it only points to their official website.', { mr: 'ॲप या संस्थांचे प्रतिनिधी नाही — फक्त त्यांच्या अधिकृत वेबसाइटपर्यंत पोहोचवते.' }
           )}
         </Text>
       </ScrollView>

@@ -73,7 +73,20 @@ Kannada and need a native export check.
 - **Pending:** native visual QA of all changed surfaces in mr/te at Standard/Large and enlarged system text; native
   share-card exports in te; editorial review of the authored Marathi/Telugu UI strings by native speakers.
 
+### 7.1 Amendment (2026-12-10) — Marathi chrome that still read Hindi
+
+The first release authored Marathi only for `pick` strings. Everything routed through `contentByLang` fell back to
+the Hindi argument, and because Marathi is not re-scripted the app looked unchanged after selecting मराठी (tab bar,
+search bar, Panchang/Kundali/Vrat labels, notifications, Ask answers). `contentByLang` now takes an optional fourth
+`mr` argument and the UI layer passes authored Marathi through it (and through the local `t`/`label`/`L` wrappers,
+`{hi,en}` tables and `…Hi`/`…En` props that feed it). Month/weekday names: `utils/dateNamesMr.ts`. Gate:
+`utils/__tests__/contentByLangMr.test.ts`. Unchanged and still Hindi for `mr`: scripture meaning/commentary and the
+composed content prose in `src/panchang` and `src/data` (see §8).
+
 ## 8. Follow-ups
+
+Marathi edition of the content layer — composed Panchang/Kundali/Vrat report prose and catalogues in `src/panchang`
+and `src/data` (≈6k Hindi-prose literals), which needs sourcing/editorial review rather than UI translation.
 
 Native Telugu home widget; verified native `meaningMr`/`meaningTe` content scale-out; Marathi/Telugu kids-story and
 comic editions; mr/te-script search input; What's New entry at the next version bump; Tamil (needs a Sanskrit-in-Tamil

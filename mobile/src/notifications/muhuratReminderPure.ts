@@ -227,7 +227,13 @@ export function formatMuhuratReminderContent(
   if (p.kind === 'dayOf') {
     const hi = p.windowLabelHi ? `आज ${p.nameHi} — ${p.windowLabelHi}` : `आज ${p.nameHi} का मुहूर्त`;
     const en = p.windowLabelEn ? `${p.nameEn} today — ${p.windowLabelEn}` : `${p.nameEn} today`;
+    if (lang === 'mr') {
+      return { title, body: `${p.windowLabelHi ? `आज ${p.nameHi} — ${p.windowLabelHi}` : `आज ${p.nameHi} मुहूर्त`} · ${en}` };
+    }
     return { title, body: isDevanagariLang(lang) ? `${hi} · ${en}` : contentByLang(lang, hi, en) };
+  }
+  if (lang === 'mr') {
+    return { title, body: `${p.advanceDays === 1 ? 'उद्या' : `${p.advanceDays} दिवसांत`} ${p.nameHi} मुहूर्त · ${p.nameEn}` };
   }
   const whenHi = p.advanceDays === 1 ? 'कल' : `${p.advanceDays} दिन में`;
   const hi = `${whenHi} ${p.nameHi} का मुहूर्त`;

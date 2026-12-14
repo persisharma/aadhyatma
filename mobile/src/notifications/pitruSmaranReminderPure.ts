@@ -74,6 +74,12 @@ export function formatPitruSmaranReminderContent(
         : `Today is ${item.displayNameEn}’s remembrance · Shraddha tithi: ${item.tithiEn}`,
     };
   }
+  if (lang === 'mr') {
+    return {
+      title: 'पितृ स्मरण',
+      body: `${item.kind === 'advance' ? 'उद्या' : 'आज'} ${item.displayNameHi} यांची पुण्यतिथी आहे · श्राद्ध तिथी: ${item.tithiHi}`,
+    };
+  }
   return {
     title: 'पितृ स्मरण',
     body: `${item.kind === 'advance' ? 'कल' : 'आज'} ${item.displayNameHi} की पुण्यतिथि है · श्राद्ध तिथि: ${item.tithiHi}`,

@@ -91,7 +91,7 @@ export function formatAngaPrefix(anga: DayAnga, lang: Lang): string {
  * rather than to a broken string.
  */
 export function formatNotificationTitle(lang: Lang, anga?: DayAnga): string {
-  const base = contentByLang(lang, 'दैनिक भक्ति', 'Daily Verse');
+  const base = contentByLang(lang, 'दैनिक भक्ति', 'Daily Verse', 'दैनिक भक्ती');
   if (!anga) return base;
   const prefix = formatAngaPrefix(anga, lang);
   if (!prefix) return base;

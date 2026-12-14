@@ -53,8 +53,8 @@ const KATHA_TILE_WIDTH = 156;
 /** Reader hand-off caption — the category-aware rule: पाठ for scripture, never आरती. */
 function refCaption(ref: PitruReaderRef, lang: Lang): string {
   return ref.kind === 'gita'
-    ? contentByLang(lang, 'गीता में पढ़ें ›', 'Read in the Gita ›')
-    : contentByLang(lang, 'रामायण में पढ़ें ›', 'Read in the Ramayana ›');
+    ? contentByLang(lang, 'गीता में पढ़ें ›', 'Read in the Gita ›', 'गीतेत वाचा ›')
+    : contentByLang(lang, 'रामायण में पढ़ें ›', 'Read in the Ramayana ›', 'रामायणात वाचा ›');
 }
 
 export default function PitruPakshaShikshaScreen({ navigation }: Props) {
@@ -144,7 +144,7 @@ export default function PitruPakshaShikshaScreen({ navigation }: Props) {
                 ]}
               >
                 <Text style={{ fontFamily: titleFont, fontSize: 15, lineHeight: 22, color: colors.onPrimary, flex: 1 }}>
-                  {contentByLang(lang, 'पूरा परिचय पढ़ें', 'Read the introduction')}
+                  {contentByLang(lang, 'पूरा परिचय पढ़ें', 'Read the introduction', 'संपूर्ण परिचय वाचा')}
                 </Text>
                 <Text style={{ fontFamily: bodyFont, fontSize: 12, lineHeight: 18, color: colors.onPrimary, opacity: 0.9 }}>
                   {contentByLang(lang, `${parichay.length} पाठ ›`, `${parichay.length} lessons ›`)}
@@ -156,7 +156,7 @@ export default function PitruPakshaShikshaScreen({ navigation }: Props) {
           {/* 2. The questions people arrive with are scanned — an accordion. */}
           {prashna.length > 0 && (
             <>
-              <Text style={sectionLabelStyle}>{contentByLang(lang, 'लोग क्या पूछते हैं', 'Questions people ask')}</Text>
+              <Text style={sectionLabelStyle}>{contentByLang(lang, 'लोग क्या पूछते हैं', 'Questions people ask', 'लोक काय विचारतात')}</Text>
               <View testID="pitru-prashna-list" style={[styles.accordion, panel, { marginHorizontal: gutter }]}>
                 {prashna.map((entry, idx) => {
                   const open = openQuestion === entry.id;
@@ -243,7 +243,7 @@ export default function PitruPakshaShikshaScreen({ navigation }: Props) {
                           style={styles.inlineLink}
                         >
                           <Text style={{ fontFamily: titleFont, fontSize: 13, color: colors.saffronDeep }}>
-                            {open ? contentByLang(lang, 'संक्षेप ‹', 'Less ‹') : contentByLang(lang, 'पूरा अर्थ ›', 'Full meaning ›')}
+                            {open ? contentByLang(lang, 'संक्षेप ‹', 'Less ‹') : contentByLang(lang, 'पूरा अर्थ ›', 'Full meaning ›', 'संपूर्ण अर्थ ›')}
                           </Text>
                         </Pressable>
                         {entry.ref && (
@@ -276,7 +276,7 @@ export default function PitruPakshaShikshaScreen({ navigation }: Props) {
           {/* 4. Stories are browsed — the §73 tile shelf. */}
           {kathas.length > 0 && (
             <>
-              <Text style={sectionLabelStyle}>{contentByLang(lang, 'कथाएँ', 'Kathas')}</Text>
+              <Text style={sectionLabelStyle}>{contentByLang(lang, 'कथाएँ', 'Kathas', 'कथा')}</Text>
               <ScrollView
                 testID="pitru-katha-shelf"
                 horizontal
@@ -370,7 +370,7 @@ export default function PitruPakshaShikshaScreen({ navigation }: Props) {
 
           {/* 6. The three doors the fortnight already has — reached LAST, once the
               reader knows what they open. */}
-          <Text style={sectionLabelStyle}>{contentByLang(lang, 'अब', 'Now')}</Text>
+          <Text style={sectionLabelStyle}>{contentByLang(lang, 'अब', 'Now', 'आता')}</Text>
           <View style={{ paddingHorizontal: gutter }}>
             <Pressable
               onPress={() => navigation.navigate('PitruPakshaOverview')}
@@ -381,13 +381,13 @@ export default function PitruPakshaShikshaScreen({ navigation }: Props) {
             >
               <View style={{ flex: 1, minWidth: 0 }}>
                 <Text style={{ fontFamily: titleFont, fontSize: 15, lineHeight: 22, color: colors.ink }}>
-                  {contentByLang(lang, 'पक्ष की सोलह तिथियाँ', 'The fortnight’s sixteen tithis')}
+                  {contentByLang(lang, 'पक्ष की सोलह तिथियाँ', 'The fortnight’s sixteen tithis', 'पक्षाच्या सोळा तिथी')}
                 </Text>
                 <Text style={{ fontFamily: bodyFont, fontSize: 12, lineHeight: 18, color: colors.inkMuted, marginTop: 2 }}>
                   {contentByLang(
                     lang,
                     'इस वर्ष की तारीख़ें · किस दिन किसका · आपके परिवार के दिन',
-                    'This year’s dates · whose day is which · your family’s days'
+                    'This year’s dates · whose day is which · your family’s days', 'या वर्षीच्या तारखा · कोणता दिवस कोणाचा · तुमच्या कुटुंबाचे दिवस'
                   )}
                 </Text>
               </View>
@@ -406,7 +406,7 @@ export default function PitruPakshaShikshaScreen({ navigation }: Props) {
                     ॥ {contentByLang(lang, shraddhaVidhi.titleHi, shraddhaVidhi.titleEn)}
                   </Text>
                   <Text style={{ fontFamily: bodyFont, fontSize: 12, lineHeight: 18, color: colors.inkMuted, marginTop: 2 }}>
-                    {contentByLang(lang, 'सीमित गृहस्थ मार्गदर्शिका', 'Limited household guide')}
+                    {contentByLang(lang, 'सीमित गृहस्थ मार्गदर्शिका', 'Limited household guide', 'मर्यादित गृहस्थ मार्गदर्शिका')}
                   </Text>
                 </View>
                 <Text style={{ color: colors.inkSoft, fontSize: 17 }}>›</Text>
@@ -424,7 +424,7 @@ export default function PitruPakshaShikshaScreen({ navigation }: Props) {
                   ॥ {contentByLang(lang, 'पितृ स्मरण', 'Pitru Smaran')}
                 </Text>
                 <Text style={{ fontFamily: bodyFont, fontSize: 12, lineHeight: 18, color: colors.inkMuted, marginTop: 2 }}>
-                  {contentByLang(lang, 'अपने पितरों की तिथियाँ सहेजें', 'Save your ancestors’ tithis')}
+                  {contentByLang(lang, 'अपने पितरों की तिथियाँ सहेजें', 'Save your ancestors’ tithis', 'तुमच्या पितरांच्या तिथी जतन करा')}
                 </Text>
               </View>
               <Text style={{ color: colors.inkSoft, fontSize: 17 }}>›</Text>

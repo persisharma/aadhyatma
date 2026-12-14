@@ -56,7 +56,7 @@ export default function JanmaTithiListScreen({ navigation }: Props) {
   const dateFont = lang === 'en' ? fontFamilies.latinSemiBold : bodyFont;
 
   const ruleCaption = (rule: Parameters<typeof tithiRuleLabel>[0] | null): string => {
-    if (!rule) return contentByLang(lang, 'तिथि नहीं निकल सकी', 'Tithi could not be derived');
+    if (!rule) return contentByLang(lang, 'तिथि नहीं निकल सकी', 'Tithi could not be derived', 'तिथी काढता आली नाही');
     const hi = tithiRuleLabel(rule, 'hi');
     return lang === 'en' ? tithiRuleLabel(rule, 'en') : isDevanagariLang(lang) ? hi : transliterateDevanagari(hi, lang);
   };
@@ -79,7 +79,7 @@ export default function JanmaTithiListScreen({ navigation }: Props) {
       <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
         <ReaderHeader
           variant="index"
-          title={contentByLang(lang, 'जन्म तिथि', 'Janma Tithi')}
+          title={contentByLang(lang, 'जन्म तिथि', 'Janma Tithi', 'जन्म तिथी')}
           onBack={() => navigation.goBack()}
         />
         <ScrollView
@@ -96,13 +96,13 @@ export default function JanmaTithiListScreen({ navigation }: Props) {
             <View style={styles.empty}>
               <Text style={{ fontSize: 30, color: colors.gold }}>✦</Text>
               <Text style={{ fontFamily: titleFont, fontSize: 15, color: colors.ink, textAlign: 'center', marginTop: 10 }}>
-                {contentByLang(lang, 'जन्म विवरण से तिथि निकलती है', 'The tithi comes from saved birth details')}
+                {contentByLang(lang, 'जन्म विवरण से तिथि निकलती है', 'The tithi comes from saved birth details', 'जन्म तपशिलावरून तिथी काढली जाते')}
               </Text>
               <Text style={{ fontFamily: bodyFont, fontSize: 13, lineHeight: 21, color: colors.inkSoft, textAlign: 'center', marginTop: 6 }}>
                 {contentByLang(
                   lang,
                   'कुंडली में सहेजे हर व्यक्ति की जन्म तिथि यहाँ स्वयं दिखेगी — हिन्दू जन्मदिन तिथि से आता है, अंग्रेज़ी तारीख़ से नहीं।',
-                  'Every person saved in Kundali appears here automatically — a Hindu birthday follows the tithi, not the civil date.'
+                  'Every person saved in Kundali appears here automatically — a Hindu birthday follows the tithi, not the civil date.', 'कुंडलीत जतन केलेल्या प्रत्येक व्यक्तीची जन्म तिथी येथे आपोआप दिसेल — हिंदू वाढदिवस तिथीनुसार येतो, इंग्रजी तारखेनुसार नाही.'
                 )}
               </Text>
               <Pressable
@@ -116,7 +116,7 @@ export default function JanmaTithiListScreen({ navigation }: Props) {
                 ]}
               >
                 <Text style={{ fontFamily: titleFont, fontSize: 14, color: colors.saffronDeep }}>
-                  {contentByLang(lang, '+ कुंडली में जन्म विवरण जोड़ें', '+ Add birth details in Kundali')}
+                  {contentByLang(lang, '+ कुंडली में जन्म विवरण जोड़ें', '+ Add birth details in Kundali', '+ कुंडलीत जन्म तपशील जोडा')}
                 </Text>
               </Pressable>
             </View>

@@ -155,7 +155,7 @@ function ChapterPending({
             testID="valmiki-chapter-loading"
             accessible
             accessibilityRole="progressbar"
-            accessibilityLabel={contentByLang(lang, 'खुल रहा है', 'Opening')}
+            accessibilityLabel={contentByLang(lang, 'खुल रहा है', 'Opening', 'उघडत आहे')}
             style={styles.pending}
           >
             <ActivityIndicator color={colors.saffron} />
@@ -173,7 +173,7 @@ function ChapterPending({
                 textAlign: 'center',
               }}
             >
-              {contentByLang(lang, 'यह काण्ड खुल नहीं सका', 'This kanda could not open')}
+              {contentByLang(lang, 'यह काण्ड खुल नहीं सका', 'This kanda could not open', 'हे कांड उघडू शकले नाही')}
             </Text>
             <Pressable
               testID="valmiki-chapter-retry"
@@ -189,7 +189,7 @@ function ChapterPending({
                   lineHeight: 22,
                 }}
               >
-                {contentByLang(lang, 'पुनः प्रयास', 'Retry')}
+                {contentByLang(lang, 'पुनः प्रयास', 'Retry', 'पुन्हा प्रयत्न करा')}
               </Text>
             </Pressable>
           </View>

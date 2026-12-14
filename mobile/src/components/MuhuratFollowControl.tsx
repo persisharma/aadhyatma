@@ -17,6 +17,7 @@ import { VARA_NAMES_EN, VARA_NAMES_HI } from '@/panchang/names';
 import { transliterateDevanagari } from '@/utils/transliterate';
 import type { OccasionId, MuhuratWindow } from '@/panchang/eventMuhurat';
 import type { Lang } from '@/data/gita/language';
+import { VARA_NAMES_MR } from '@/utils/dateNamesMr';
 
 /**
  * The follow affordance for one graded day (PRD-16 §6.7, design.md §60).
@@ -36,7 +37,7 @@ import type { Lang } from '@/data/gita/language';
 
 /** Muhurat day-of choices: the window-anchored one first, then wall-clock. */
 export const MUHURAT_DAY_OF_OPTIONS: readonly DayOfOption[] = [
-  { key: 'window', hour: 7, minute: 0, hi: 'मुहूर्त से 30 मिनट पहले', en: '30 min before', atWindow: true },
+  { key: 'window', hour: 7, minute: 0, hi: 'मुहूर्त से 30 मिनट पहले', en: '30 min before', mr: 'मुहूर्ताच्या 30 मिनिटे आधी', atWindow: true },
   { key: '0700', hour: 7, minute: 0, hi: '07:00', en: '07:00' },
   { key: '0800', hour: 8, minute: 0, hi: '08:00', en: '08:00' },
 ] as const;
@@ -45,7 +46,7 @@ function shortWeekday(d: Date, lang: Lang): string {
   const hi = VARA_NAMES_HI[d.getDay()];
   if (lang === 'en') return VARA_NAMES_EN[d.getDay()].slice(0, 3);
   if (isRescriptLang(lang)) return transliterateDevanagari(hi, lang);
-  return hi;
+  return lang === 'mr' ? VARA_NAMES_MR[d.getDay()] : hi;
 }
 
 export default function MuhuratFollowControl({
@@ -136,7 +137,7 @@ export default function MuhuratFollowControl({
           <Text style={{ fontFamily: typography.thumb.fontFamily, fontSize: 15, color: colors.gold, lineHeight: 22 }}>★</Text>
           <View style={styles.followedBody}>
             <Text style={{ fontFamily: titleFont, fontSize: 14, color: colors.ink, lineHeight: 22 }}>
-              {contentByLang(lang, 'अनुसरण किया', 'Following')}
+              {contentByLang(lang, 'अनुसरण किया', 'Following', 'अनुसरण सुरू')}
             </Text>
             <Text
               numberOfLines={1}
@@ -148,18 +149,18 @@ export default function MuhuratFollowControl({
                 fontVariant: ['tabular-nums'],
               }}
             >
-              {when || contentByLang(lang, 'कोई सूचना नहीं', 'No notices')}
+              {when || contentByLang(lang, 'कोई सूचना नहीं', 'No notices', 'सूचना नाही')}
             </Text>
           </View>
           <Pressable
             testID="muhurat-follow-edit"
             accessibilityRole="button"
-            accessibilityLabel={contentByLang(lang, 'अनुस्मारक बदलें', 'Change reminders')}
+            accessibilityLabel={contentByLang(lang, 'अनुस्मारक बदलें', 'Change reminders', 'स्मरणपत्रे बदला')}
             hitSlop={10}
             onPress={() => setSheetOpen(true)}
           >
             <Text style={{ fontFamily: titleFont, fontSize: 13.5, color: colors.saffronDeep, lineHeight: 22 }}>
-              {contentByLang(lang, 'बदलें', 'Change')}
+              {contentByLang(lang, 'बदलें', 'Change', 'बदला')}
             </Text>
           </Pressable>
         </View>
@@ -167,7 +168,7 @@ export default function MuhuratFollowControl({
         <Pressable
           testID="muhurat-follow-cta"
           accessibilityRole="button"
-          accessibilityLabel={contentByLang(lang, 'इस मुहूर्त का अनुसरण करें', 'Follow this muhurat')}
+          accessibilityLabel={contentByLang(lang, 'इस मुहूर्त का अनुसरण करें', 'Follow this muhurat', 'या मुहूर्ताचे अनुसरण करा')}
           onPress={onPrimary}
           style={({ pressed }) => [
             styles.cta,
@@ -177,7 +178,7 @@ export default function MuhuratFollowControl({
           ]}
         >
           <Text style={{ fontFamily: titleFont, fontSize: 15, color: colors.onPrimary, lineHeight: 23 }}>
-            ☆ {contentByLang(lang, 'इस मुहूर्त का अनुसरण करें', 'Follow this muhurat')}
+            ☆ {contentByLang(lang, 'इस मुहूर्त का अनुसरण करें', 'Follow this muhurat', 'या मुहूर्ताचे अनुसरण करा')}
           </Text>
         </Pressable>
       )}
@@ -191,13 +192,13 @@ export default function MuhuratFollowControl({
         initial={pref}
         onSave={onSave}
         dayOfOptions={MUHURAT_DAY_OF_OPTIONS}
-        dayOfLabel={{ hi: 'मुहूर्त के दिन', en: 'On the day' }}
+        dayOfLabel={{ hi: 'मुहूर्त के दिन', en: 'On the day', mr: 'मुहूर्ताच्या दिवशी' }}
         footnote={
           bestWindow
             ? contentByLang(
                 lang,
                 `सूचना मुहूर्त से पहले ही आएगी — यहाँ मुहूर्त ${formatClock(bestWindow.start)} है।`,
-                `The notice always lands before the window — here it opens at ${formatClock(bestWindow.start)}.`
+                `The notice always lands before the window — here it opens at ${formatClock(bestWindow.start)}.`, `सूचना मुहूर्तापूर्वीच येईल — येथे मुहूर्त ${formatClock(bestWindow.start)} आहे.`
               )
             : undefined
         }

@@ -28,18 +28,18 @@ export function practiceSummary(doneCount: number, total: number, lang: Lang): P
   if (allDone) {
     return {
       allDone: true,
-      big: contentByLang(lang, `${total} में से ${total} अर्पित`, `${total} of ${total} offered`),
-      sub: contentByLang(lang, 'आज की साधना पूर्ण', "Today's practice is complete"),
+      big: contentByLang(lang, `${total} में से ${total} अर्पित`, `${total} of ${total} offered`, `${total} पैकी ${total} अर्पित`),
+      sub: contentByLang(lang, 'आज की साधना पूर्ण', "Today's practice is complete", 'आजची साधना पूर्ण'),
     };
   }
   const remaining = Math.max(0, total - doneCount);
   return {
     allDone: false,
-    big: contentByLang(lang, `${total} में से ${doneCount}`, `${doneCount} of ${total}`),
+    big: contentByLang(lang, `${total} में से ${doneCount}`, `${doneCount} of ${total}`, `${total} पैकी ${doneCount}`),
     sub: contentByLang(
       lang,
       `${remaining} पाठ शेष`,
-      `${remaining} reading${remaining === 1 ? '' : 's'} remaining`
+      `${remaining} reading${remaining === 1 ? '' : 's'} remaining`, `${remaining} पाठ शिल्लक`
     ),
   };
 }
@@ -58,7 +58,7 @@ export function formatOfferedTime(ms: number | undefined): string | null {
 
 /** The state tail shown on an item row: "offered 07:12" / "offered" / "Tap to read". */
 export function offeredTail(done: boolean, doneAt: number | undefined, lang: Lang): string {
-  if (!done) return contentByLang(lang, 'पढ़ने के लिए टैप करें', 'Tap to read');
+  if (!done) return contentByLang(lang, 'पढ़ने के लिए टैप करें', 'Tap to read', 'वाचण्यासाठी टॅप करा');
   const t = formatOfferedTime(doneAt);
   if (t) return contentByLang(lang, `${t} · अर्पित`, `offered ${t}`);
   return contentByLang(lang, 'अर्पित', 'offered');
@@ -87,6 +87,6 @@ export function malaBeads(streak: number, capacity = 7): MalaBeads {
 
 /** Label beside the mala, e.g. "7 day mala" / "start your mala today". */
 export function malaLabel(streak: number, lang: Lang): string {
-  if (streak <= 0) return contentByLang(lang, 'आज से माला आरम्भ करें', 'Start your mala today');
-  return contentByLang(lang, `${streak} दिन की माला`, `${streak} day mala`);
+  if (streak <= 0) return contentByLang(lang, 'आज से माला आरम्भ करें', 'Start your mala today', 'आजपासून माळ सुरू करा');
+  return contentByLang(lang, `${streak} दिन की माला`, `${streak} day mala`, `${streak} दिवसांची माळ`);
 }

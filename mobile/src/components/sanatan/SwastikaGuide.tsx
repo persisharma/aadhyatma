@@ -10,19 +10,20 @@ import type { Pair } from '@/data/sanatan-parichay';
 // Keep the schematic exact; it must never depend on a font's swastika glyph.
 export const SWASTIKA_CROSS = 'M60 17v86M17 60h86';
 export const SWASTIKA_BENDS = 'M60 17h43M103 60v43M60 103H17M17 60V17';
-const goals: readonly Pair[] = [
-  ['धर्म · उचित आचरण', 'Dharma · Right conduct'],
-  ['अर्थ · जीवन के संसाधन', 'Artha · Livelihood and resources'],
-  ['काम · प्रेम और आनन्द', 'Kama · Love and enjoyment'],
-  ['मोक्ष · आध्यात्मिक मुक्ति', 'Moksha · Spiritual liberation'],
+type Line = readonly [...Pair, string];
+const goals: readonly Line[] = [
+  ['धर्म · उचित आचरण', 'Dharma · Right conduct', 'धर्म · योग्य आचरण'],
+  ['अर्थ · जीवन के संसाधन', 'Artha · Livelihood and resources', 'अर्थ · जीवनाची साधने'],
+  ['काम · प्रेम और आनन्द', 'Kama · Love and enjoyment', 'काम · प्रेम आणि आनंद'],
+  ['मोक्ष · आध्यात्मिक मुक्ति', 'Moksha · Spiritual liberation', 'मोक्ष · आध्यात्मिक मुक्ती'],
 ];
-const steps: readonly { title: Pair; caption: Pair; stage: 0 | 1 | 2 }[] = [
-  { title: ['रेखाएँ मिलाएँ', 'Join the lines'], stage: 0,
-    caption: ['केन्द्र में खड़ी और आड़ी रेखा मिलाएँ। यह शुरुआती ढाँचा है।', 'Meet a vertical and horizontal line at the centre. This is the starting framework.'] },
-  { title: ['चारों सिरे मोड़ें', 'Bend all four tips'], stage: 1,
-    caption: ['ऊपर से दाएँ; दाएँ से नीचे; नीचे से बाएँ; बाएँ से ऊपर। चारों मोड़ समकोण पर हों।', 'Top to right; right down; bottom to left; left up. Make all four bends at right angles.'] },
-  { title: ['बिन्दु, यदि परम्परा हो', 'Dots, if customary'], stage: 2,
-    caption: ['चार खाली भागों में एक-एक बिन्दु लगा सकते हैं। बिना बिन्दुओं का रूप भी मिलता है।', 'You may add one dot in each space. Forms without dots are also used.'] },
+const steps: readonly { title: Line; caption: Line; stage: 0 | 1 | 2 }[] = [
+  { title: ['रेखाएँ मिलाएँ', 'Join the lines', 'रेषा जोडा'], stage: 0,
+    caption: ['केन्द्र में खड़ी और आड़ी रेखा मिलाएँ। यह शुरुआती ढाँचा है।', 'Meet a vertical and horizontal line at the centre. This is the starting framework.', 'मध्यभागी उभी आणि आडवी रेषा जोडा. हा सुरुवातीचा आराखडा आहे.'] },
+  { title: ['चारों सिरे मोड़ें', 'Bend all four tips', 'चारही टोके वळवा'], stage: 1,
+    caption: ['ऊपर से दाएँ; दाएँ से नीचे; नीचे से बाएँ; बाएँ से ऊपर। चारों मोड़ समकोण पर हों।', 'Top to right; right down; bottom to left; left up. Make all four bends at right angles.', 'वरून उजवीकडे; उजवीकडून खाली; खालून डावीकडे; डावीकडून वर. चारही वळणे काटकोनात असावीत.'] },
+  { title: ['बिन्दु, यदि परम्परा हो', 'Dots, if customary', 'बिंदू, परंपरा असल्यास'], stage: 2,
+    caption: ['चार खाली भागों में एक-एक बिन्दु लगा सकते हैं। बिना बिन्दुओं का रूप भी मिलता है।', 'You may add one dot in each space. Forms without dots are also used.', 'चार रिकाम्या भागांत एक-एक बिंदू काढू शकता. बिंदू नसलेले रूपही आढळते.'] },
 ];
 function Figure({ stage }: { stage: 0 | 1 | 2 }) {
   const { colors } = useTheme();
@@ -40,11 +41,11 @@ export default function SwastikaGuide({ mode }: { mode: 'meaning' | 'drawing' })
     <Figure stage={2} />
     <ListingSectionHeader>{t(['चार पुरुषार्थ', 'Four aims of life'])}</ListingSectionHeader>
     {goals.map(goal => <Copy key={goal[1]}>{t(goal)}</Copy>)}
-    <Copy>{t(['यह एक प्रतीकात्मक व्याख्या है; हर लक्ष्य के लिए किसी एक भुजा का स्थान निश्चित नहीं है।', 'This is a symbolic interpretation; each aim need not occupy one fixed arm.'])}</Copy>
+    <Copy>{t(['यह एक प्रतीकात्मक व्याख्या है; हर लक्ष्य के लिए किसी एक भुजा का स्थान निश्चित नहीं है।', 'This is a symbolic interpretation; each aim need not occupy one fixed arm.', 'ही एक प्रतीकात्मक व्याख्या आहे; प्रत्येक ध्येयासाठी एखाद्या एकाच भुजेचे स्थान ठरलेले नाही.'])}</Copy>
   </View>;
   return <View testID="swastika-drawing" style={{ gap: 16 }}>
-    <ListingSectionHeader>{t(['चित्रों से अभ्यास करें', 'Practise with the diagrams'])}</ListingSectionHeader>
-    <Copy>{t(['यह सीखने का क्रम है; विशेष पूजा में अपनी परम्परा की विधि मानें।', 'This is a learning sequence. Follow your tradition for a specific ritual.'])}</Copy>
+    <ListingSectionHeader>{t(['चित्रों से अभ्यास करें', 'Practise with the diagrams', 'चित्रांवरून सराव करा'])}</ListingSectionHeader>
+    <Copy>{t(['यह सीखने का क्रम है; विशेष पूजा में अपनी परम्परा की विधि मानें।', 'This is a learning sequence. Follow your tradition for a specific ritual.', 'हा शिकण्याचा क्रम आहे; विशिष्ट पूजेत तुमच्या परंपरेची पद्धत पाळा.'])}</Copy>
     {steps.map(step => <View key={step.stage} testID={`swastika-stage-${step.stage}`}>
       <Panel>
         <ListingSectionHeader>{`${step.stage + 1}. ${t(step.title)}`}</ListingSectionHeader>

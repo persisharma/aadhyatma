@@ -26,7 +26,7 @@ export default function MuhuratScanStart({ date }: { date: Date }) {
     <View style={{ marginBottom: spacing.sm }}>
       <Text style={{ fontFamily, fontSize: 12.5, lineHeight: 22, color: colors.inkMuted, textAlign: 'center' }}>
         {contentByLang(lang, location.labelHi, location.labelEn)}
-        {contentByLang(lang, ' · दृक्पंचांग पद्धति', ' · DrikPanchang convention')}
+        {contentByLang(lang, ' · दृक्पंचांग पद्धति', ' · DrikPanchang convention', ' · दृक्पंचांग पद्धत')}
       </Text>
       <Text testID="muhurat-scan-start" style={{ fontFamily, fontSize: 13, lineHeight: 23, color: colors.saffronDeep, textAlign: 'center' }}>
         {label}

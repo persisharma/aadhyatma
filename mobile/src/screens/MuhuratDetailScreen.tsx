@@ -60,8 +60,8 @@ export default function MuhuratDetailScreen({ navigation, route }: Props) {
           </Pressable>
           <Text style={{ flex: 1, fontFamily: titleFontByLang(lang), fontSize: 16, color: colors.ink }}>
             {muhurat.isToday
-              ? contentByLang(lang, 'आज का पंचांग', "Today's Panchang")
-              : contentByLang(lang, 'इस दिन का पंचांग', "This Day's Panchang")}
+              ? contentByLang(lang, 'आज का पंचांग', "Today's Panchang", 'आजचे पंचांग')
+              : contentByLang(lang, 'इस दिन का पंचांग', "This Day's Panchang", 'या दिवसाचे पंचांग')}
           </Text>
           <ShareButton
             onPress={onShare}

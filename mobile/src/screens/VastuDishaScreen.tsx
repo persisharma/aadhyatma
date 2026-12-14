@@ -326,21 +326,21 @@ export default function VastuDishaScreen({ navigation }: { navigation: Navigatio
 
         {facedEntries.length > 0 && (
           <>
-            <Text style={sectionLabelStyle}>{contentByLang(lang, 'इस दिशा में', 'In this direction')}</Text>
+            <Text style={sectionLabelStyle}>{contentByLang(lang, 'इस दिशा में', 'In this direction', 'या दिशेत')}</Text>
             {facedEntries.map((entry) => (
               <RoomCard key={entry.id} entry={entry} emphasised />
             ))}
           </>
         )}
 
-        <Text style={sectionLabelStyle}>{contentByLang(lang, 'कक्ष-दर-कक्ष', 'Room by room')}</Text>
+        <Text style={sectionLabelStyle}>{contentByLang(lang, 'कक्ष-दर-कक्ष', 'Room by room', 'खोलीनुसार')}</Text>
         {roomEntries
           .filter((entry) => !facedEntries.includes(entry))
           .map((entry) => (
             <RoomCard key={entry.id} entry={entry} />
           ))}
 
-        <Text style={sectionLabelStyle}>{contentByLang(lang, 'घर का मंदिर', 'The home mandir')}</Text>
+        <Text style={sectionLabelStyle}>{contentByLang(lang, 'घर का मंदिर', 'The home mandir', 'घरातील देवघर')}</Text>
         {mandirEntries.map((entry) => (
           <MandirCard key={entry.id} entry={entry} />
         ))}
@@ -349,7 +349,7 @@ export default function VastuDishaScreen({ navigation }: { navigation: Navigatio
           {meaningByLang(
             lang,
             'जो बदला नहीं जा सकता, उसके लिए परंपरा में ही व्यावहारिक रूप बताए गए हैं।',
-            'Where something cannot change, tradition itself states the practical form.'
+            'Where something cannot change, tradition itself states the practical form.', { mr: 'जे बदलता येत नाही, त्यासाठी परंपरेनेच व्यावहारिक रूप सांगितले आहे.' }
           )}
         </Text>
       </ScrollView>
@@ -391,7 +391,7 @@ function RoomCard({ entry, emphasised = false }: { entry: VastuRoomEntry; emphas
       </Text>
       {entry.accommodationHi && entry.accommodationEn ? (
         <Text style={{ color: colors.inkMuted, fontFamily: bodyFont, fontSize: 12, lineHeight: 18, marginTop: 4 }}>
-          {contentByLang(lang, 'जहाँ संभव न हो · ', 'Where that is not possible · ')}
+          {contentByLang(lang, 'जहाँ संभव न हो · ', 'Where that is not possible · ', 'जेथे शक्य नसेल · ')}
           {meaningByLang(lang, entry.accommodationHi, entry.accommodationEn)}
         </Text>
       ) : null}
@@ -428,7 +428,7 @@ function MandirCard({ entry }: { entry: MandirGuidanceEntry }) {
       {entry.avoidRows && entry.avoidRows.length > 0 ? (
         <View style={[styles.avoidBlock, { borderTopColor: colors.divider }]}>
           <Text style={{ color: colors.saffronDeep, fontFamily: titleFont, fontSize: 11, letterSpacing: 0.35, marginBottom: 5 }}>
-            {contentByLang(lang, 'टालें', 'Avoid')}
+            {contentByLang(lang, 'टालें', 'Avoid', 'टाळा')}
           </Text>
           <View style={{ gap: 3 }}>
             {entry.avoidRows.map((row) => (

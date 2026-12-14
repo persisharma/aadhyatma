@@ -62,7 +62,8 @@ export default function TabNavigator() {
 
   // Tab labels follow the reading language like the rest of the chrome — the
   // bar was the last surface still English-only under a fully Indic screen.
-  // contentByLang transliterates the Hindi label for gu/kn.
+  // contentByLang transliterates the Hindi label for gu/kn/te; Marathi shares the
+  // script, so a label spelled differently there (भक्ती) passes its own form.
   const tabLabelStyle = {
     fontFamily: lang === 'en' ? fontFamilies.inter : scriptTitleFont(lang, fontFamilies.devanagariBold),
     fontSize: 11,
@@ -71,7 +72,7 @@ export default function TabNavigator() {
   };
   // Navigation labels grow by up to 40%; full reading text remains uncapped.
   // A larger scale clips Panchang/Bhajan on compact English phones.
-  const tabLabel = (hi: string, en: string) =>
+  const tabLabel = (hi: string, en: string, mr?: string) =>
     function NavigationLabel({ color, position }: { color: string; position: 'below-icon' | 'beside-icon' }) {
       return (
         <Text
@@ -86,14 +87,14 @@ export default function TabNavigator() {
             position === 'below-icon' ? { marginHorizontal: -5 } : { marginLeft: 8 },
           ]}
         >
-          {contentByLang(lang, hi, en)}
+          {contentByLang(lang, hi, en, mr)}
         </Text>
       );
     };
   // More remains a hidden route for existing deep links, so override the
   // navigator's default "of 6" announcement with the five visible positions.
-  const tabAccessibilityLabel = (hi: string, en: string, position: number) =>
-    contentByLang(lang, `${hi}, टैब, ${position} / 5`, `${en}, tab, ${position} of 5`);
+  const tabAccessibilityLabel = (hi: string, en: string, position: number, mr?: string) =>
+    contentByLang(lang, `${hi}, टैब, ${position} / 5`, `${en}, tab, ${position} of 5`, `${mr ?? hi}, टॅब, ${position} / 5`);
   return (
     <Tab.Navigator
       initialRouteName="HomeTab"
@@ -133,10 +134,10 @@ export default function TabNavigator() {
           return require('./DailyBhaktiStack').default;
         }}
         options={{
-          title: contentByLang(lang, 'भक्ति', 'Bhakti'),
-          tabBarLabel: tabLabel('भक्ति', 'Bhakti'),
+          title: contentByLang(lang, 'भक्ति', 'Bhakti', 'भक्ती'),
+          tabBarLabel: tabLabel('भक्ति', 'Bhakti', 'भक्ती'),
           tabBarButtonTestID: 'tab-bhakti',
-          tabBarAccessibilityLabel: tabAccessibilityLabel('भक्ति', 'Bhakti', 2),
+          tabBarAccessibilityLabel: tabAccessibilityLabel('भक्ति', 'Bhakti', 2, 'भक्ती'),
           tabBarIcon: ({ focused, size }) => (
             <BhaktiIcon color={focused ? colors.iconAccent : colors.iconInk} accentColor={colors.saffron} size={size} />
           ),
@@ -189,7 +190,7 @@ export default function TabNavigator() {
         options={({ route }) => ({
           // Preserve existing cross-stack and notification destinations while
           // exposing the hub through Home's gear instead of a sixth tab slot.
-          title: contentByLang(lang, 'सेटिंग्स', 'Settings'),
+          title: contentByLang(lang, 'सेटिंग्स', 'Settings', 'सेटिंग्ज'),
           tabBarStyle: getFocusedRouteNameFromRoute(route) === 'VidhiConduct' ? { display: 'none' as const } : tabBarStyle,
           tabBarButton: () => null,
           tabBarItemStyle: { display: 'none' },

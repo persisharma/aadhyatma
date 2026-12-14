@@ -53,6 +53,9 @@ export type ReturnReminderCopy = {
   /** One-line invitation naming a bundled text for that deity. */
   bodyHi: string;
   bodyEn: string;
+  /** Authored Marathi (same script as Hindi, so nothing re-scripts it). */
+  titleMr?: string;
+  bodyMr?: string;
   /**
    * `LibraryEntry.id`s the body names. Not used for routing (a tap lands on
    * Home) — kept so `returnReminderPure.test.ts` can hold the copy to texts
@@ -71,50 +74,64 @@ export const RETURN_REMINDER_COPY: Readonly<Record<number, ReturnReminderCopy>> 
   0: {
     titleHi: 'रविवार · सूर्य देव का दिन',
     titleEn: "Sunday · Surya's day",
+    titleMr: 'रविवार · सूर्यदेवाचा दिवस',
     bodyHi: 'सूर्याष्टकम् के साथ दिन का आरंभ करें — कुछ ही मिनट की साधना।',
     bodyEn: 'Begin the day with the Surya Ashtakam — a few minutes of practice.',
+    bodyMr: 'सूर्याष्टकम् म्हणून दिवसाची सुरुवात करा — काही मिनिटांची साधना.',
     sourceIds: ['surya-ashtakam'],
   },
   1: {
     titleHi: 'सोमवार · शिव का दिन',
     titleEn: "Monday · Shiva's day",
+    titleMr: 'सोमवार · शिवाचा दिवस',
     bodyHi: 'रुद्राष्टकम् का पाठ करें — शिव की शरण में मन शांत होता है।',
     bodyEn: "Read the Rudrashtakam — the mind settles in Shiva's refuge.",
+    bodyMr: 'रुद्राष्टकम् म्हणा — शिवाच्या चरणी मन शांत होते.',
     sourceIds: ['rudrashtakam'],
   },
   2: {
     titleHi: 'मंगलवार · हनुमान का दिन',
     titleEn: "Tuesday · Hanuman's day",
+    titleMr: 'मंगळवार · हनुमानाचा दिवस',
     bodyHi: 'हनुमान चालीसा का पाठ करें — बल, बुद्धि और निर्भयता का दिन।',
     bodyEn: 'Read the Hanuman Chalisa — a day for strength, wisdom and courage.',
+    bodyMr: 'हनुमान चालीसाचा पाठ करा — बळ, बुद्धी आणि निर्भयतेचा दिवस.',
     sourceIds: ['hanuman-chalisa'],
   },
   3: {
     titleHi: 'बुधवार · गणेश का दिन',
     titleEn: "Wednesday · Ganesha's day",
+    titleMr: 'बुधवार · गणेशाचा दिवस',
     bodyHi: 'गणेश चालीसा से विघ्न दूर करें — आज की साधना प्रतीक्षा में है।',
     bodyEn: "Clear the way with the Ganesh Chalisa — today's practice is waiting.",
+    bodyMr: 'गणेश चालीसाने विघ्ने दूर करा — आजची साधना तुमची वाट पाहत आहे.',
     sourceIds: ['ganesh-chalisa'],
   },
   4: {
     titleHi: 'गुरुवार · विष्णु का दिन',
     titleEn: "Thursday · Vishnu's day",
+    titleMr: 'गुरुवार · विष्णूचा दिवस',
     bodyHi: 'विष्णु चालीसा या विष्णु सहस्रनाम — कुछ मिनट भगवान के नामों के साथ।',
     bodyEn: "The Vishnu Chalisa or Sahasranama — a few minutes with the Lord's names.",
+    bodyMr: 'विष्णु चालीसा किंवा विष्णु सहस्रनाम — काही मिनिटे भगवंताच्या नामांसोबत.',
     sourceIds: ['vishnu-chalisa', 'vishnu-sahasranama'],
   },
   5: {
     titleHi: 'शुक्रवार · दुर्गा का दिन',
     titleEn: "Friday · Durga's day",
+    titleMr: 'शुक्रवार · दुर्गेचा दिवस',
     bodyHi: 'दुर्गा चालीसा का पाठ करें — माँ की कृपा का दिन।',
     bodyEn: "Read the Durga Chalisa — a day for the Mother's grace.",
+    bodyMr: 'दुर्गा चालीसाचा पाठ करा — आईच्या कृपेचा दिवस.',
     sourceIds: ['durga-chalisa'],
   },
   6: {
     titleHi: 'शनिवार · शनि देव · हनुमान का दिन',
     titleEn: "Saturday · Shani Dev & Hanuman's day",
+    titleMr: 'शनिवार · शनिदेव · हनुमानाचा दिवस',
     bodyHi: 'शनि अष्टकम् या हनुमान चालीसा — शनिवार की साधना के लिए कुछ मिनट।',
     bodyEn: "The Shani Ashtakam or Hanuman Chalisa — a few minutes for Saturday's practice.",
+    bodyMr: 'शनि अष्टकम् किंवा हनुमान चालीसा — शनिवारच्या साधनेसाठी काही मिनिटे.',
     sourceIds: ['shani-ashtakam', 'hanuman-chalisa'],
   },
 };
@@ -183,7 +200,7 @@ export function formatReturnReminderContent(
 ): { title: string; body: string } {
   const copy = RETURN_REMINDER_COPY[p.weekday];
   return {
-    title: contentByLang(lang, copy.titleHi, copy.titleEn),
-    body: contentByLang(lang, copy.bodyHi, copy.bodyEn),
+    title: contentByLang(lang, copy.titleHi, copy.titleEn, copy.titleMr),
+    body: contentByLang(lang, copy.bodyHi, copy.bodyEn, copy.bodyMr),
   };
 }

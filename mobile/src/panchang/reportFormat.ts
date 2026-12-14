@@ -1,4 +1,5 @@
 import { indiaDateKey } from './kundali';
+import { MONTHS_MR } from '@/utils/dateNamesMr';
 
 /**
  * Shared, pure formatting for the Jyotish reading surfaces (PRD-43 Wave A).
@@ -86,6 +87,12 @@ export function formatIstDateEn(date: Date): string {
 export function formatIstDateHi(date: Date): string {
   const { year, month, day } = istParts(date);
   return `${day} ${MONTHS_HI[month - 1]} ${year}`;
+}
+
+/** `4 जुलै 2029` — the Marathi reader's date (same script as Hindi, different month names). */
+export function formatIstDateMr(date: Date): string {
+  const { year, month, day } = istParts(date);
+  return `${day} ${MONTHS_MR[month - 1]} ${year}`;
 }
 
 export type AgeSpan = { years: number; months: number };

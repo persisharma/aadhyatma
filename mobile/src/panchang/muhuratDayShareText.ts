@@ -6,11 +6,12 @@ import { formatRange } from './muhuratFormat';
 import { VARA_NAMES_EN, VARA_NAMES_HI } from './names';
 import { panchangDateLabel } from './panchangShareText';
 import type { PanchangData } from './types';
+import { VARA_NAMES_MR } from '@/utils/dateNamesMr';
 
 type MuhuratDayShare = { rule: EventRule; verdict: DayVerdict; p: PanchangData; lang: Lang; cityLabel: string };
 
 const weekdayLabel = (d: Date, lang: Lang) =>
-  lang === 'en' ? VARA_NAMES_EN[d.getDay()] : isRescriptLang(lang) ? transliterateDevanagari(VARA_NAMES_HI[d.getDay()], lang) : VARA_NAMES_HI[d.getDay()];
+  lang === 'en' ? VARA_NAMES_EN[d.getDay()] : lang === 'mr' ? VARA_NAMES_MR[d.getDay()] : isRescriptLang(lang) ? transliterateDevanagari(VARA_NAMES_HI[d.getDay()], lang) : VARA_NAMES_HI[d.getDay()];
 
 /** Caption parts for the Muhurat Finder day card (design.md §39.10, §60). */
 export function muhuratDayShareCaption({ rule, verdict, lang }: Pick<MuhuratDayShare, 'rule' | 'verdict' | 'lang'>) {

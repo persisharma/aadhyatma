@@ -82,7 +82,7 @@ export default function KathaLibraryScreen({ navigation }: Props) {
           <TextField testID="katha-search"
             value={query}
             onChangeText={setQuery}
-            placeholder={contentByLang(lang, 'कथाएँ खोजें…', 'Search stories…')}
+            placeholder={contentByLang(lang, 'कथाएँ खोजें…', 'Search stories…', 'कथा शोधा…')}
             style={styles.search}
           />
 
@@ -99,7 +99,7 @@ export default function KathaLibraryScreen({ navigation }: Props) {
           })}
           {filtered.length === 0 && (
             <Text style={{ fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 13, color: colors.inkMuted, marginTop: 24, textAlign: 'center' }}>
-              {meaningByLang(lang, 'कोई कथा नहीं मिली।', 'No stories found.')}
+              {meaningByLang(lang, 'कोई कथा नहीं मिली।', 'No stories found.', { mr: 'कोणतीही कथा सापडली नाही.' })}
             </Text>
           )}
         </ScrollView>

@@ -49,8 +49,8 @@ function ProgramCard({
   const badge = isDone
     ? contentByLang(lang, '✓ पूर्ण', '✓ Complete')
     : isActive
-      ? contentByLang(lang, `दिन ${done} / ${total}`, `Day ${done} / ${total}`)
-      : contentByLang(lang, `${total} दिन`, `${total} days`);
+      ? contentByLang(lang, `दिन ${done} / ${total}`, `Day ${done} / ${total}`, `दिवस ${done} / ${total}`)
+      : contentByLang(lang, `${total} दिन`, `${total} days`, `${total} दिवस`);
 
   return (
     <ListCard
@@ -103,7 +103,7 @@ export default function SadhanaProgramListScreen({ navigation }: Props) {
   const completed = withStatus.filter((x) => x.e?.status === 'completed');
   const available = withStatus.filter((x) => x.e?.status !== 'active' && x.e?.status !== 'completed');
 
-  const Section = ({ titleHi, titleEn, rows }: { titleHi: string; titleEn: string; rows: typeof withStatus }) =>
+  const Section = ({ titleHi, titleEn, titleMr, rows }: { titleHi: string; titleEn: string; titleMr?: string; rows: typeof withStatus }) =>
     rows.length === 0 ? null : (
       <>
         <Text
@@ -112,7 +112,7 @@ export default function SadhanaProgramListScreen({ navigation }: Props) {
             { color: colors.inkMuted, marginTop: spacing.md, marginBottom: spacing.sm },
           ]}
         >
-          {contentByLang(lang, titleHi, titleEn)}
+          {contentByLang(lang, titleHi, titleEn, titleMr)}
         </Text>
         {rows.map(({ p, e }) => (
           <ProgramCard
@@ -143,11 +143,11 @@ export default function SadhanaProgramListScreen({ navigation }: Props) {
           {contentByLang(
             lang,
             'एक तैयार संकल्प चुनें — नियत दिनों तक प्रतिदिन का पाठ, पूर्ण होने तक।',
-            'Choose a ready sankalp — a daily reading for a set number of days, all the way to completion.'
+            'Choose a ready sankalp — a daily reading for a set number of days, all the way to completion.', 'एक तयार संकल्प निवडा — ठरलेल्या दिवसांपर्यंत दररोजचा पाठ, पूर्ण होईपर्यंत.'
           )}
         </Text>
 
-        <Section titleHi="चल रहा है" titleEn="In progress" rows={inProgress} />
+        <Section titleHi="चल रहा है" titleEn="In progress" titleMr="सुरू आहे" rows={inProgress} />
         <Section titleHi="उपलब्ध" titleEn="Available" rows={available} />
         <Section titleHi="पूर्ण संकल्प" titleEn="Completed sankalps" rows={completed} />
       </ScrollView>

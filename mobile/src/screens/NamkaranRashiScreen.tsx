@@ -65,7 +65,7 @@ export default function NamkaranRashiScreen({ navigation, route }: Props) {
   return (
     <SafeAreaView style={[styles.root, { backgroundColor: colors.parchment }]} edges={['top', 'bottom']}>
       <ReaderHeader
-        title={contentByLang(lang, `${RASHI_NAMES_HI[rashiIndex]} राशि`, `${RASHI_NAMES_EN[rashiIndex]} rashi`)}
+        title={contentByLang(lang, `${RASHI_NAMES_HI[rashiIndex]} राशि`, `${RASHI_NAMES_EN[rashiIndex]} rashi`, `${RASHI_NAMES_HI[rashiIndex]} राशी`)}
         variant="index"
         onBack={navigation.goBack}
         backAccessibilityLabel="Back to Namkaran"
@@ -74,7 +74,7 @@ export default function NamkaranRashiScreen({ navigation, route }: Props) {
         <View testID="namkaran-rashi-summary" style={[styles.summary, { borderColor: colors.divider, borderRadius: radii.lg }]}>
           <Text style={{ color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 22 }}>{rashiName}</Text>
           <Text maxFontSizeMultiplier={1.25} style={[styles.summaryMeta, indicSafeTag(lang), { color: colors.saffronDeep }]}>
-            {contentByLang(lang, `९ चरण · ${syllableCount} अक्षर`, `9 charanas · ${syllableCount} sounds`)}
+            {contentByLang(lang, `९ चरण · ${syllableCount} अक्षर`, `9 charanas · ${syllableCount} sounds`, `९ चरण · ${syllableCount} अक्षरे`)}
           </Text>
           <View accessibilityLabel={`Sounds of ${RASHI_NAMES_EN[rashiIndex]} rashi`} style={styles.grid}>
             {entries.map((entry) => (
@@ -89,12 +89,13 @@ export default function NamkaranRashiScreen({ navigation, route }: Props) {
             {meaningByLang(
               lang,
               'कुछ परिवार चरण के बजाय चन्द्र राशि से नाम रखते हैं; दोनों परम्पराएँ प्रचलित हैं। किसी भी चरण पर टैप करके उसके नाम देखें।',
-              'Some families name by the Moon rashi rather than the charana; both traditions are in use. Tap any charana to see its names.'
+              'Some families name by the Moon rashi rather than the charana; both traditions are in use. Tap any charana to see its names.',
+              { mr: 'काही कुटुंबे चरणाऐवजी चंद्र राशीवरून नाव ठेवतात; दोन्ही परंपरा प्रचलित आहेत. कोणत्याही चरणावर टॅप करून त्याची नावे पाहा.' }
             )}
           </Text>
         </View>
 
-        <Text style={[styles.section, pillTextStyle(lang, typography.sectionLabel), { color: colors.inkMuted }]}>{contentByLang(lang, 'राशि के नौ चरण', 'THE NINE CHARANAS')}</Text>
+        <Text style={[styles.section, pillTextStyle(lang, typography.sectionLabel), { color: colors.inkMuted }]}>{contentByLang(lang, 'राशि के नौ चरण', 'THE NINE CHARANAS', 'राशीचे नऊ चरण')}</Text>
         {groups.map(({ nakshatraIndex, items }) => (
           <View key={nakshatraIndex} testID={`namkaran-rashi-group-${nakshatraIndex + 1}`} style={styles.group}>
             <Text style={{ color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 16 }}>
@@ -120,7 +121,8 @@ export default function NamkaranRashiScreen({ navigation, route }: Props) {
           {meaningByLang(
             lang,
             'जन्म के सही चरण से एक ही नामाक्षर मिलता है; राशि उसी तालिका के नौ चरणों को एक साथ दिखाती है।',
-            'The exact charana at birth gives a single sound; a rashi gathers nine charanas of that same table.'
+            'The exact charana at birth gives a single sound; a rashi gathers nine charanas of that same table.',
+            { mr: 'जन्माच्या अचूक चरणावरून एकच नामाक्षर मिळते; राशी त्याच तक्त्यातील नऊ चरण एकत्र दाखवते.' }
           )}
         </Text>
       </ScrollView>
@@ -133,7 +135,7 @@ function CharanaRow({ entry, lang, nameCount, ofDay, onPress }: { entry: Charana
   const hi = entry.syllables.map((value) => value.hi).join(' / ');
   const latin = entry.syllables.map((value) => value.latin).join(' / ');
   const countLabel = nameCount
-    ? contentByLang(lang, `${nameCount} नाम`, `${nameCount} ${nameCount === 1 ? 'name' : 'names'}`)
+    ? contentByLang(lang, `${nameCount} नाम`, `${nameCount} ${nameCount === 1 ? 'name' : 'names'}`, `${nameCount} ${nameCount === 1 ? 'नाव' : 'नावे'}`)
     : null;
   return (
     <ListCard
@@ -147,14 +149,14 @@ function CharanaRow({ entry, lang, nameCount, ofDay, onPress }: { entry: Charana
       </Text>
       {ofDay ? (
         <Text maxFontSizeMultiplier={1.25} style={[styles.dayTag, pillTextStyle(lang, typography.sectionLabel), { color: colors.saffronDeep }]}>
-          {contentByLang(lang, 'इस दिन की सम्भावना', 'A POSSIBILITY FOR THAT DAY')}
+          {contentByLang(lang, 'इस दिन की सम्भावना', 'A POSSIBILITY FOR THAT DAY', 'या दिवसाची शक्यता')}
         </Text>
       ) : null}
       <Text maxFontSizeMultiplier={1.25} numberOfLines={2} style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 11, lineHeight: 17, marginTop: 3 }}>
         {countLabel ? `${countLabel} · ` : ''}
         {entry.thin
-          ? meaningByLang(lang, 'इस अक्षर से प्रचलित नाम सीमित हैं', 'Common names for this sound are limited')
-          : meaningByLang(lang, 'इस चरण के नाम देखें', 'See the names for this charana')}
+          ? meaningByLang(lang, 'इस अक्षर से प्रचलित नाम सीमित हैं', 'Common names for this sound are limited', { mr: 'या अक्षरावरून प्रचलित नावे मर्यादित आहेत' })
+          : meaningByLang(lang, 'इस चरण के नाम देखें', 'See the names for this charana', { mr: 'या चरणाची नावे पाहा' })}
       </Text>
     </ListCard>
   );

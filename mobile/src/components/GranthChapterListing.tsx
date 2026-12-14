@@ -143,7 +143,7 @@ export default function GranthChapterListing(props: Props) {
     [selected, selections, current, props.rows]);
   const buttonText = { ...typography.catalogBody, color: colors.saffronDeep, fontFamily: titleFontByLang(lang) };
   const listStyle = { paddingHorizontal: spacing.readingGutter, gap: spacing.md, paddingBottom: 40 };
-  const summary = selected ? contentByLang(lang, 'भावार्थ सहित चयनित पाठ', 'Selected readings with meanings')
+  const summary = selected ? contentByLang(lang, 'भावार्थ सहित चयनित पाठ', 'Selected readings with meanings', 'भावार्थासह निवडक पाठ')
     : props.groups && current ? `${current.kanda ? current.label : props.scope} · ${current.count}`
     : contentByLang(lang, `${rows.length} अध्याय`, `${rows.length} chapters`);
   const shareIndex = () => share(buildListingShare({
@@ -178,7 +178,7 @@ export default function GranthChapterListing(props: Props) {
             onPress={() => setView(selected ? 'chapters' : 'selections')}
             style={{ flex: 1, alignItems: 'center', justifyContent: 'center', minHeight: 44 }}>
             <Text style={[buttonText, { textAlign: 'center' }]}>
-              {selected ? contentByLang(lang, 'सभी अध्याय', 'All chapters') : contentByLang(lang, 'चयनित पाठ', 'Selected readings')}
+              {selected ? contentByLang(lang, 'सभी अध्याय', 'All chapters', 'सर्व अध्याय') : contentByLang(lang, 'चयनित पाठ', 'Selected readings', 'निवडक पाठ')}
             </Text>
           </Pressable>}
         </View>

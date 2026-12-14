@@ -69,9 +69,9 @@ export default function VersePage({ verse, sourceId, width, topActions, belowCon
   const discoveryMeta = belowContent ? getDiscoveryMeta(sourceId) : null;
   const discoveryA11y = discoveryMeta
     ? [
-        contentByLang(lang, 'कब पाठ करें', 'When to Recite'),
-        discoveryMeta.bestDays?.length ? contentByLang(lang, 'श्रेष्ठ दिन', 'Best Days') : null,
-        discoveryMeta.bestTime ? contentByLang(lang, 'समय', 'Best Time') : null,
+        contentByLang(lang, 'कब पाठ करें', 'When to Recite', 'पाठ कधी करावा'),
+        discoveryMeta.bestDays?.length ? contentByLang(lang, 'श्रेष्ठ दिन', 'Best Days', 'उत्तम दिवस') : null,
+        discoveryMeta.bestTime ? contentByLang(lang, 'समय', 'Best Time', 'वेळ') : null,
         discoveryMeta.viniyog ? contentByLang(lang, 'विनियोग', 'Viniyog') : null,
       ].filter(Boolean)
     : [];

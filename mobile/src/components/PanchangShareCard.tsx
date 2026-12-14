@@ -70,7 +70,7 @@ export default function PanchangShareCard({ model, lang, onIconLoad, brand = nul
   const partsHi = ritual?.nameHi.split(' · ') ?? [];
   const partsEn = ritual?.nameEn.split(' · ') ?? [];
   const en = lang === 'en';
-  const t = (hi: string, enText: string) => contentByLang(lang, hi, enText);
+  const t = (hi: string, enText: string, mr?: string) => contentByLang(lang, hi, enText, mr);
 
   const titleFace = en ? fontFamilies.latinBold : scriptTitleFont(lang, fontFamilies.devanagariBold);
   const bodyFace = en ? fontFamilies.latinSemiBold : scriptBodyFont(lang, fontFamilies.devanagari);
@@ -193,7 +193,7 @@ export default function PanchangShareCard({ model, lang, onIconLoad, brand = nul
                 fontSize: en ? 12 : 11.5, lineHeight: en ? 18 : 19,
                 includeFontPadding: false, color: colors.saffronDeep,
               }}>
-                {t('पूर्ण पंचांग', 'Full Panchang')}
+                {t('पूर्ण पंचांग', 'Full Panchang', 'संपूर्ण पंचांग')}
               </Text>
             </View>
           </View>
@@ -247,7 +247,7 @@ export default function PanchangShareCard({ model, lang, onIconLoad, brand = nul
         {/* ---- angas: तिथि · नक्षत्र lead; वार is already in the date line */}
         <LinearGradient colors={[colors.cardActiveFrom, colors.parchmentGradientEnd]} style={[styles.section, { borderColor: colors.goldChipBg }]}>
           <View style={styles.angaRow}>
-            <Anga title={t('तिथि', 'Tithi')} a={model.tithi} size={19} />
+            <Anga title={t('तिथि', 'Tithi', 'तिथी')} a={model.tithi} size={19} />
             <Anga title={t('नक्षत्र', 'Nakshatra')} a={model.nakshatra} size={19} />
           </View>
           <View style={[styles.angaRow, styles.angaRowRule, { borderTopColor: colors.divider }]}>
@@ -259,7 +259,7 @@ export default function PanchangShareCard({ model, lang, onIconLoad, brand = nul
         {/* ---- all 16 choghadiya with start times */}
         <View style={[styles.section, { backgroundColor: colors.parchmentSoft, borderColor: colors.divider, gap: 4 }]}>
           <View style={styles.chogHead}>
-            <Text allowFontScaling={false} style={fit(label)}>{t('चौघड़िया · आरंभ समय', 'Choghadiya · start times')}</Text>
+            <Text allowFontScaling={false} style={fit(label)}>{t('चौघड़िया · आरंभ समय', 'Choghadiya · start times', 'चौघडिया · आरंभ वेळ')}</Text>
             <View style={styles.legend}>
               <View style={[styles.legendSwatch, { backgroundColor: colors.choghadiyaShubh }]} />
               <Text allowFontScaling={false} style={fit([label, { color: colors.inkMuted }])}>{t('शुभ', 'auspicious')}</Text>
@@ -267,8 +267,8 @@ export default function PanchangShareCard({ model, lang, onIconLoad, brand = nul
               <Text allowFontScaling={false} style={fit([label, { color: colors.inkMuted }])}>{t('त्याज्य', 'avoid')}</Text>
             </View>
           </View>
-          <Strip title={t('दिन', 'Day')} periods={model.day} />
-          <Strip title={t('रात', 'Night')} periods={model.night} />
+          <Strip title={t('दिन', 'Day', 'दिवस')} periods={model.day} />
+          <Strip title={t('रात', 'Night', 'रात्र')} periods={model.night} />
         </View>
 
         {/* ---- kaal windows (24-hour ranges) */}
@@ -276,7 +276,7 @@ export default function PanchangShareCard({ model, lang, onIconLoad, brand = nul
           <Kaal good title={t('अभिजीत', 'Abhijit')} time={model.abhijit ?? '—'} />
           <Kaal title={t('राहु काल', 'Rahu Kaal')} time={model.rahu} />
           <Kaal title={t('गुलिक काल', 'Gulika Kaal')} time={model.gulika} />
-          <Kaal title={t('यमगण्ड', 'Yamaganda')} time={model.yamaganda} />
+          <Kaal title={t('यमगण्ड', 'Yamaganda', 'यमगंड')} time={model.yamaganda} />
         </View>
 
         {/* ---- the four वास. Widths follow content: अग्नि वास carries the only line
@@ -284,7 +284,7 @@ export default function PanchangShareCard({ model, lang, onIconLoad, brand = nul
             what the one-word सूर्य tile does not need and still holds two lines. */}
         <View style={styles.tileRow}>
           <Vaas weight={0.75} title={t('सूर्य', 'Sun')} v={model.surya} />
-          <Vaas weight={1.05} title={t('चन्द्रमा · चन्द्र वास', 'Moon · Vaas')} v={model.chandra} />
+          <Vaas weight={1.05} title={t('चन्द्रमा · चन्द्र वास', 'Moon · Vaas', 'चंद्र · चंद्र वास')} v={model.chandra} />
           <Vaas weight={0.9} title={t('दिशा शूल', 'Disha Shool')} v={model.dishaShool} />
           <Vaas weight={1.3} title={t('अग्नि वास', 'Agni Vaas')} v={model.agni} />
         </View>
@@ -295,7 +295,7 @@ export default function PanchangShareCard({ model, lang, onIconLoad, brand = nul
         <Image source={brandMark} style={[styles.footerIcon, { borderColor: colors.nightGold }]} accessibilityIgnoresInvertColors />
         <View style={styles.footerText}>
           <One style={{ fontFamily: en ? fontFamilies.latinBold : titleFace, fontSize: en ? 16 : 14, lineHeight: en ? 19 : 17.5, color: colors.nightInk }}>
-            {t('रोज़ का पूरा पंचांग — वेदांश़ ऐप', 'Full panchang daily — Vedansh app')}
+            {t('रोज़ का पूरा पंचांग — वेदांश़ ऐप', 'Full panchang daily — Vedansh app', 'रोजचे संपूर्ण पंचांग — वेदांश ॲप')}
           </One>
           {brandLine ? (
             // The sharer's name (· title · contact) replaces the feature line; the pill keeps the link.
@@ -307,7 +307,7 @@ export default function PanchangShareCard({ model, lang, onIconLoad, brand = nul
             </Text>
           ) : (
             <One style={{ fontFamily: en ? fontFamilies.latinSemiBold : bodyFace, fontSize: en ? 13 : 12, lineHeight: 15.5, color: colors.nightInkSoft }}>
-              {t('मुहूर्त · चौघड़िया · व्रत-त्योहार · कुंडली · पाठ', 'Muhurat · Choghadiya · Festivals · Kundali')}
+              {t('मुहूर्त · चौघड़िया · व्रत-त्योहार · कुंडली · पाठ', 'Muhurat · Choghadiya · Festivals · Kundali', 'मुहूर्त · चौघडिया · व्रत-सण · कुंडली · पाठ')}
             </One>
           )}
         </View>

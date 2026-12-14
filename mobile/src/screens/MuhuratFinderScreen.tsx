@@ -72,7 +72,7 @@ export default function MuhuratFinderScreen({ navigation }: Props) {
   return (
     <SafeAreaView style={[styles.root, { backgroundColor: colors.background }]} edges={['top']}>
       <ReaderHeader
-        title={contentByLang(lang, 'शुभ मुहूर्त खोज', 'Find a Muhurat')}
+        title={contentByLang(lang, 'शुभ मुहूर्त खोज', 'Find a Muhurat', 'शुभ मुहूर्त शोध')}
         variant="index"
         onBack={() => navigation.goBack()}
       />
@@ -88,7 +88,7 @@ export default function MuhuratFinderScreen({ navigation }: Props) {
             marginBottom: spacing.lg,
           }}
         >
-          {contentByLang(lang, 'आप क्या करने जा रहे हैं?', 'What are you planning?')}
+          {contentByLang(lang, 'आप क्या करने जा रहे हैं?', 'What are you planning?', 'तुम्ही काय करणार आहात?')}
         </Text>
 
         {/* Twelve occasions read as a wall without sections (TRD-16/P2 §6.1);
@@ -132,14 +132,14 @@ export default function MuhuratFinderScreen({ navigation }: Props) {
 
         <ListCard
           testID="muhurat-abujh-door"
-          accessibilityLabel={contentByLang(lang, 'विशेष शुभ दिन', 'Special auspicious days')}
+          accessibilityLabel={contentByLang(lang, 'विशेष शुभ दिन', 'Special auspicious days', 'विशेष शुभ दिवस')}
           onPress={() => navigation.navigate('AbujhDays')}
           leading={<CardThumb><StoryIcon name="muhurat" size={40} /></CardThumb>}
           style={{ marginTop: spacing.sm }}
         >
-          <Text style={titleStyle}>{contentByLang(lang, 'विशेष शुभ दिन', 'Special auspicious days')}</Text>
+          <Text style={titleStyle}>{contentByLang(lang, 'विशेष शुभ दिन', 'Special auspicious days', 'विशेष शुभ दिवस')}</Text>
           <Text style={captionStyle}>
-            {contentByLang(lang, 'अबूझ मुहूर्त — कोई गणना आवश्यक नहीं', 'Abujh days — no muhurat needed')}
+            {contentByLang(lang, 'अबूझ मुहूर्त — कोई गणना आवश्यक नहीं', 'Abujh days — no muhurat needed', 'अबूझ मुहूर्त — गणनेची गरज नाही')}
           </Text>
         </ListCard>
 
@@ -153,7 +153,7 @@ export default function MuhuratFinderScreen({ navigation }: Props) {
             lineHeight: 19,
           }}
         >
-          {contentByLang(lang, 'अगले 3 महीनों में खोजा जाएगा', 'Searching the next 3 months')}
+          {contentByLang(lang, 'अगले 3 महीनों में खोजा जाएगा', 'Searching the next 3 months', 'पुढील 3 महिन्यांत शोधले जाईल')}
         </Text>
       </ScrollView>
     </SafeAreaView>

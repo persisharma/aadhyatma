@@ -139,8 +139,8 @@ function PracticeLink({
     >
       <Text style={[styles.practiceLinkText, { color: colors.saffronDeep, fontSize: 10 * scale }]}>
         {japa
-          ? contentByLang(lang, `माला पर जप करें`, `Chant on the mala`)
-          : contentByLang(lang, `${entry.nameHi} पढ़ें`, `Read ${entry.nameEn}`)} ›
+          ? contentByLang(lang, `माला पर जप करें`, `Chant on the mala`, `माळेवर जप करा`)
+          : contentByLang(lang, `${entry.nameHi} पढ़ें`, `Read ${entry.nameEn}`, `${entry.nameHi} वाचा`)} ›
       </Text>
     </Pressable>
   );

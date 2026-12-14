@@ -132,7 +132,7 @@ export default function SadhanaProgramDetailScreen({ navigation, route }: Props)
             }}
           >
             {completed
-              ? contentByLang(lang, 'यह संकल्प पूर्ण हो चुका है।', 'This sankalp is complete.')
+              ? contentByLang(lang, 'यह संकल्प पूर्ण हो चुका है।', 'This sankalp is complete.', 'हा संकल्प पूर्ण झाला आहे.')
               : setAside
                 ? pick(lang, {
                     hi: `स्थगित · दिन ${done} / ${total} पूर्ण`,
@@ -142,7 +142,7 @@ export default function SadhanaProgramDetailScreen({ navigation, route }: Props)
                     mr: `स्थगित · दिवस ${done} / ${total} पूर्ण`,
                     te: `వాయిదా · రోజు ${done} / ${total} పూర్తి`,
                   })
-                : contentByLang(lang, `चल रहा है · दिन ${done} / ${total}`, `In progress · Day ${done} / ${total}`)}
+                : contentByLang(lang, `चल रहा है · दिन ${done} / ${total}`, `In progress · Day ${done} / ${total}`, `सुरू आहे · दिवस ${done} / ${total}`)}
           </Text>
         )}
 
@@ -202,11 +202,11 @@ export default function SadhanaProgramDetailScreen({ navigation, route }: Props)
               )}
             </View>
             <RoutineButton
-              label={contentByLang(lang, 'आज की साधना', "Today's practice")}
+              label={contentByLang(lang, 'आज की साधना', "Today's practice", 'आजची साधना')}
               onPress={() => navigation.navigate('RoutineToday')}
             />
             <RoutineButton
-              label={contentByLang(lang, 'संकल्प स्थगित करें', 'Set this sankalp aside')}
+              label={contentByLang(lang, 'संकल्प स्थगित करें', 'Set this sankalp aside', 'संकल्प स्थगित करा')}
               variant="ghost"
               testID="sankalp-set-aside"
               onPress={() => setConfirmSetAside(true)}
@@ -240,7 +240,7 @@ export default function SadhanaProgramDetailScreen({ navigation, route }: Props)
             />
             <RoutineButton
               testID="sankalp-begin-again"
-              label={contentByLang(lang, 'फिर से संकल्प लें', 'Begin again')}
+              label={contentByLang(lang, 'फिर से संकल्प लें', 'Begin again', 'पुन्हा संकल्प घ्या')}
               variant="ghost"
               onPress={begin}
             />
@@ -249,8 +249,8 @@ export default function SadhanaProgramDetailScreen({ navigation, route }: Props)
           <RoutineButton
             label={
               completed
-                ? contentByLang(lang, 'फिर से संकल्प लें', 'Begin again')
-                : contentByLang(lang, 'संकल्प लें', 'Begin this sankalp')
+                ? contentByLang(lang, 'फिर से संकल्प लें', 'Begin again', 'पुन्हा संकल्प घ्या')
+                : contentByLang(lang, 'संकल्प लें', 'Begin this sankalp', 'संकल्प घ्या')
             }
             onPress={begin}
           />
@@ -271,7 +271,7 @@ export default function SadhanaProgramDetailScreen({ navigation, route }: Props)
           {meaningByLang(
             lang,
             'कोई दिन छूटे तो संकल्प रुकता है, टूटता नहीं — अगले दिन वहीं से आगे।',
-            'Miss a day and the sankalp pauses, it never breaks — continue the next day.'
+            'Miss a day and the sankalp pauses, it never breaks — continue the next day.', { mr: 'एखादा दिवस चुकला तर संकल्प थांबतो, मोडत नाही — दुसऱ्या दिवशी तिथूनच पुढे.' }
           )}
         </Text>
       </ScrollView>

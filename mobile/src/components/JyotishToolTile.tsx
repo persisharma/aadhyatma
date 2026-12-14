@@ -49,8 +49,10 @@ export type JyotishTileValue = { hi: string; en: string } | null;
 export default function JyotishToolTile({
   titleHi,
   titleEn,
+  titleMr,
   bodyHi,
   bodyEn,
+  bodyMr,
   value,
   glyph,
   badge,
@@ -61,9 +63,11 @@ export default function JyotishToolTile({
 }: {
   titleHi: string;
   titleEn: string;
+  titleMr?: string;
   /** Shown when `value` is null — the guest/error state and any tile with no reading. */
   bodyHi: string;
   bodyEn: string;
+  bodyMr?: string;
   /** What this door says for the selected person today; null when unknowable. */
   value?: JyotishTileValue;
   glyph: string;
@@ -77,7 +81,7 @@ export default function JyotishToolTile({
   const reading = value ?? null;
   const line = reading
     ? contentByLang(lang, reading.hi, reading.en)
-    : meaningByLang(lang, bodyHi, bodyEn);
+    : meaningByLang(lang, bodyHi, bodyEn, bodyMr ? { mr: bodyMr } : undefined);
 
   return (
     <Pressable
@@ -132,7 +136,7 @@ export default function JyotishToolTile({
           },
         ]}
       >
-        {contentByLang(lang, titleHi, titleEn)}
+        {contentByLang(lang, titleHi, titleEn, titleMr)}
       </Text>
       <Text
         numberOfLines={2}

@@ -25,7 +25,7 @@ export default function GarudPuranPage({ verse, width, topActions }: Props) {
         <View style={styles.topRow}>
           <View style={[styles.pill, { backgroundColor: colors.saffronTint, borderRadius: radii.pill }]}>
             <Text style={[pillTextStyle(lang, typography.versePill), { color: colors.saffronDeep }]}>
-              {contentByLang(lang, 'चयनित प्रसंग', 'Selected reading')}
+              {contentByLang(lang, 'चयनित प्रसंग', 'Selected reading', 'निवडक प्रसंग')}
             </Text>
           </View>
           <View style={styles.actions}>{topActions}</View>

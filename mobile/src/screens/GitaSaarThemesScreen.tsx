@@ -225,7 +225,7 @@ export default function GitaSaarThemesScreen({ navigation }: Props) {
                 {contentByLang(
                   lang,
                   'कर्म और अपेक्षा',
-                  'On work and expectation'
+                  'On work and expectation', 'कर्म आणि अपेक्षा'
                 )}
               </ProseParagraph>
               <ProseParagraph
@@ -243,7 +243,7 @@ export default function GitaSaarThemesScreen({ navigation }: Props) {
                 {contentByLang(
                   lang,
                   'मेहनत मेरी है।\nपरिणाम का क्या?',
-                  'Your effort is yours.\nWhat about the result?'
+                  'Your effort is yours.\nWhat about the result?', 'मेहनत माझी आहे.\nपरिणामाचे काय?'
                 )}
               </ProseParagraph>
               <View style={styles.featuredBottom}>
@@ -253,7 +253,7 @@ export default function GitaSaarThemesScreen({ navigation }: Props) {
                   {contentByLang(
                     lang,
                     'समझें · गीता २.४७',
-                    'Explore Gita 2.47'
+                    'Explore Gita 2.47', 'समजून घ्या · गीता २.४७'
                   )}
                 </ProseParagraph>
                 <AppIcon name="next" color={colors.parchmentSoft} size={23} />
@@ -686,7 +686,7 @@ export default function GitaSaarThemesScreen({ navigation }: Props) {
               {contentByLang(
                 lang,
                 `${gitaSaarChaptersManifest.length} विषय · ${gitaSaarTotal} चुने हुए श्लोक`,
-                `${gitaSaarChaptersManifest.length} themes · ${gitaSaarTotal} carefully chosen verses`
+                `${gitaSaarChaptersManifest.length} themes · ${gitaSaarTotal} carefully chosen verses`, `${gitaSaarChaptersManifest.length} विषय · ${gitaSaarTotal} निवडक श्लोक`
               )}
             </ProseParagraph>
           </View>

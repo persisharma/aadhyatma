@@ -24,11 +24,11 @@ import AppIcon from './AppIcon';
 
 type AdvanceValue = 0 | 1 | 2 | 3;
 
-const ADVANCE_OPTIONS: { value: AdvanceValue; hi: string; en: string }[] = [
+const ADVANCE_OPTIONS: { value: AdvanceValue; hi: string; en: string; mr?: string }[] = [
   { value: 0, hi: 'बंद', en: 'Off' },
-  { value: 1, hi: '1 दिन', en: '1 day' },
-  { value: 2, hi: '2 दिन', en: '2 days' },
-  { value: 3, hi: '3 दिन', en: '3 days' },
+  { value: 1, hi: '1 दिन', en: '1 day', mr: '1 दिवस' },
+  { value: 2, hi: '2 दिन', en: '2 days', mr: '2 दिवस' },
+  { value: 3, hi: '3 दिन', en: '3 days', mr: '3 दिवस' },
 ];
 
 /**
@@ -42,6 +42,7 @@ export type DayOfOption = {
   minute: number;
   hi: string;
   en: string;
+  mr?: string;
   atWindow?: boolean;
 };
 
@@ -85,7 +86,7 @@ export default function VratReminderSheet({
   onSave: (pref: VratReminderPref) => void;
   dayOfOptions?: readonly DayOfOption[];
   /** Overrides the "व्रत के दिन / On the day" row label. */
-  dayOfLabel?: { hi: string; en: string };
+  dayOfLabel?: { hi: string; en: string; mr?: string };
   /** Quiet line under the save button — the muhurat sheet explains the clamp. */
   footnote?: string;
   testID?: string;
@@ -163,7 +164,7 @@ export default function VratReminderSheet({
         <View style={[styles.handle, { backgroundColor: colors.divider }]} />
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
           <Text style={{ flex: 1, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 17, color: colors.ink }}>
-            {contentByLang(lang, 'अनुस्मारक', 'Reminders')}
+            {contentByLang(lang, 'अनुस्मारक', 'Reminders', 'स्मरणपत्रे')}
           </Text>
           <Pressable testID="reminder-sheet-close" accessibilityRole="button" accessibilityLabel="Close reminders"
             onPress={onClose} style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}>
@@ -177,20 +178,22 @@ export default function VratReminderSheet({
               ? meaningByLang(
                   lang,
                   `${titleName} के लिए`,
-                  `For ${titleName}.`
+                  `For ${titleName}.`,
+                  { mr: `${titleName}साठी` }
                 )
               : meaningByLang(
                   lang,
                   'सभी फ़ॉलो किए व्रतों के लिए डिफ़ॉल्ट',
-                  'Default for all followed vrats.'
+                  'Default for all followed vrats.',
+                  { mr: 'फॉलो केलेल्या सर्व व्रतांसाठी डीफॉल्ट' }
                 )}
         </Text>
 
         {/* Advance notice */}
         <View style={[styles.optRow, { borderBottomColor: colors.divider }]}>
           <View style={{ marginBottom: 8 }}>
-            <Text style={optLabel}>{contentByLang(lang, 'पहले से सूचना', 'Advance notice')}</Text>
-            <Text style={optHint}>{contentByLang(lang, 'दिन पहले, शाम को', 'day(s) before, evening')}</Text>
+            <Text style={optLabel}>{contentByLang(lang, 'पहले से सूचना', 'Advance notice', 'आगाऊ सूचना')}</Text>
+            <Text style={optHint}>{contentByLang(lang, 'दिन पहले, शाम को', 'day(s) before, evening', 'दिवस आधी, संध्याकाळी')}</Text>
           </View>
           <View style={styles.pillRow}>
             {ADVANCE_OPTIONS.map((o) => {
@@ -204,7 +207,7 @@ export default function VratReminderSheet({
                   accessibilityLabel={o.en}
                   style={pillStyle(sel)}
                 >
-                  <Text style={pillText(sel)}>{contentByLang(lang, o.hi, o.en)}</Text>
+                  <Text style={pillText(sel)}>{contentByLang(lang, o.hi, o.en, o.mr)}</Text>
                 </Pressable>
               );
             })}
@@ -215,9 +218,9 @@ export default function VratReminderSheet({
         <View style={[styles.optRowInline, { borderBottomColor: colors.divider }]}>
           <View>
             <Text style={optLabel}>
-              {contentByLang(lang, dayOfLabel?.hi ?? 'व्रत के दिन', dayOfLabel?.en ?? 'On the day')}
+              {contentByLang(lang, dayOfLabel?.hi ?? 'व्रत के दिन', dayOfLabel?.en ?? 'On the day', dayOfLabel ? dayOfLabel.mr : 'व्रताच्या दिवशी')}
             </Text>
-            <Text style={optHint}>{contentByLang(lang, 'सुबह का स्मरण', 'morning reminder')}</Text>
+            <Text style={optHint}>{contentByLang(lang, 'सुबह का स्मरण', 'morning reminder', 'सकाळचे स्मरण')}</Text>
           </View>
           <Switch
             testID="reminder-sheet-day-of"
@@ -225,15 +228,15 @@ export default function VratReminderSheet({
             onValueChange={setDayOf}
             trackColor={{ true: colors.saffron, false: colors.divider }}
             thumbColor={colors.parchment}
-            accessibilityLabel={contentByLang(lang, dayOfLabel?.hi ?? 'व्रत के दिन', dayOfLabel?.en ?? 'On the day')}
+            accessibilityLabel={contentByLang(lang, dayOfLabel?.hi ?? 'व्रत के दिन', dayOfLabel?.en ?? 'On the day', dayOfLabel ? dayOfLabel.mr : 'व्रताच्या दिवशी')}
           />
         </View>
 
         {/* Day-of time */}
         <View style={styles.optRowLast}>
           <View style={{ marginBottom: 8 }}>
-            <Text style={optLabel}>{contentByLang(lang, 'दिन का समय', 'Day-of time')}</Text>
-            <Text style={optHint}>{contentByLang(lang, 'स्थानीय', 'local')}</Text>
+            <Text style={optLabel}>{contentByLang(lang, 'दिन का समय', 'Day-of time', 'त्या दिवशीची वेळ')}</Text>
+            <Text style={optHint}>{contentByLang(lang, 'स्थानीय', 'local', 'स्थानिक')}</Text>
           </View>
           <View style={styles.pillRow}>
             {dayOfOptions.map((o) => {
@@ -248,7 +251,7 @@ export default function VratReminderSheet({
                   accessibilityLabel={o.en}
                   style={pillStyle(sel, !dayOf)}
                 >
-                  <Text style={pillText(sel)}>{contentByLang(lang, o.hi, o.en)}</Text>
+                  <Text style={pillText(sel)}>{contentByLang(lang, o.hi, o.en, o.mr)}</Text>
                 </Pressable>
               );
             })}
@@ -263,7 +266,7 @@ export default function VratReminderSheet({
           style={({ pressed }) => [styles.saveBtn, { backgroundColor: colors.saffron, borderRadius: radii.pill }, pressed && { opacity: 0.85 }]}
         >
           <Text style={{ fontFamily: fontFamilies.interSemiBold, fontSize: 14, color: colors.parchment }}>
-            {contentByLang(lang, 'सहेजें', 'Save reminders')}
+            {contentByLang(lang, 'सहेजें', 'Save reminders', 'जतन करा')}
           </Text>
         </Pressable>
         {footnote ? (

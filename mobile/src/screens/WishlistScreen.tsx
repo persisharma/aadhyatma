@@ -54,7 +54,7 @@ function getSourceLabel(bm: BookmarkRef, lang: Lang): string {
 
 function getVerseLabel(bm: BookmarkRef, lang: Lang): string {
   if (bm.sourceId === 'bhagavat-saptah') {
-    return contentByLang(lang, `दिन ${bm.chapter} · प्रसंग ${bm.verseIndex + 1}`, `Day ${bm.chapter} · Story ${bm.verseIndex + 1}`);
+    return contentByLang(lang, `दिन ${bm.chapter} · प्रसंग ${bm.verseIndex + 1}`, `Day ${bm.chapter} · Story ${bm.verseIndex + 1}`, `दिवस ${bm.chapter} · प्रसंग ${bm.verseIndex + 1}`);
   }
   if (bm.sourceId === 'vishnu-sahasranama') {
     const label = formatVishnuLocation(chapterFromBookmark(bm), bm.verseIndex);
@@ -64,7 +64,7 @@ function getVerseLabel(bm: BookmarkRef, lang: Lang): string {
   if (bm.sourceId === BHAGAVATAM_ID) {
     const reference = getBhagavatamVerseReference(bm.chapter ?? Number(parts[1]), bm.verseIndex);
     if (reference) return contentByLang(lang, `श्लोक ${reference}`, `Shloka ${reference}`);
-    return contentByLang(lang, 'चयनित पाठ', 'Selected reading');
+    return contentByLang(lang, 'चयनित पाठ', 'Selected reading', 'निवडक पाठ');
   }
   if (bm.sourceId === 'bhagavad-gita' || bm.sourceId === 'shiva-strotam') {
     const ref = `${parts[1]}.${Number(parts[2]) + 1}`;
@@ -239,7 +239,7 @@ export default function WishlistScreen({ navigation }: Props) {
             <View style={styles.empty}>
               <Text style={{ fontFamily: typography.readerTitle.fontFamily, fontSize: 24, color: colors.inkMuted, opacity: 0.4 }}>॥</Text>
               <Text style={{ fontFamily: scriptSerif ?? typography.meaning.fontFamily, fontSize: 15, color: colors.inkMuted, textAlign: 'center', marginTop: 12 }}>
-                {contentByLang(lang, 'अभी तक कोई श्लोक सहेजा नहीं', 'अभी तक कोई श्लोक सहेजा नहीं')}
+                {contentByLang(lang, 'अभी तक कोई श्लोक सहेजा नहीं', 'अभी तक कोई श्लोक सहेजा नहीं', 'अजून एकही श्लोक जतन केलेला नाही')}
               </Text>
               <Text style={{ fontFamily: fontFamilies.latinItalic, fontSize: 14, color: colors.inkMuted, textAlign: 'center', marginTop: 4 }}>
                 No verses saved yet

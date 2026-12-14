@@ -17,6 +17,7 @@ import { getEventRule, TIER_LABELS, type MuhuratTier, type OccasionId } from '@/
 import { verdictForDate } from '@/panchang/muhuratFinderScan';
 import { formatClock } from '@/panchang/muhuratFormat';
 import { transliterateDevanagari } from '@/utils/transliterate';
+import { MONTHS_SHORT_MR } from '@/utils/dateNamesMr';
 
 const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const MONTHS_HI = ['जन', 'फ़र', 'मार्च', 'अप्रै', 'मई', 'जून', 'जुल', 'अग', 'सित', 'अक्टू', 'नवं', 'दिसं'];
@@ -27,15 +28,15 @@ function startOfLocalDay(d: Date): Date {
 
 function shortDate(date: Date, lang: Lang): string {
   const months =
-    lang === 'en' ? MONTHS_EN : isDevanagariLang(lang) ? MONTHS_HI : MONTHS_HI.map((m) => transliterateDevanagari(m, lang));
+    lang === 'en' ? MONTHS_EN : lang === 'mr' ? MONTHS_SHORT_MR : isDevanagariLang(lang) ? MONTHS_HI : MONTHS_HI.map((m) => transliterateDevanagari(m, lang));
   return `${date.getDate()} ${months[date.getMonth()]}`;
 }
 
 function relativeLabel(date: Date, from: Date, lang: Lang): string {
   const days = Math.round((startOfLocalDay(date).getTime() - startOfLocalDay(from).getTime()) / 86400000);
   if (days <= 0) return contentByLang(lang, 'आज', 'today');
-  if (days === 1) return contentByLang(lang, 'कल', '1d');
-  return contentByLang(lang, `${days}द`, `${days}d`);
+  if (days === 1) return contentByLang(lang, 'कल', '1d', 'उद्या');
+  return contentByLang(lang, `${days}द`, `${days}d`, `${days}दि`);
 }
 
 type Row = {
@@ -127,18 +128,18 @@ export default function MuhuratFollowList({
   return (
     <View testID="muhurat-follow-list">
       <Text style={[styles.heading, { color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily) }]}>
-        {contentByLang(lang, 'अनुसरण किए मुहूर्त', 'Followed muhurats')}
+        {contentByLang(lang, 'अनुसरण किए मुहूर्त', 'Followed muhurats', 'अनुसरण केलेले मुहूर्त')}
       </Text>
 
       {rows.map((r) => {
         const drifted = r.tier === 'excluded';
         const notices = !drifted && (r.dayOf || r.advanceDays > 0);
         const detail = drifted
-          ? contentByLang(lang, 'स्थान बदला — अब उपयुक्त नहीं', 'Location changed — no longer suitable')
+          ? contentByLang(lang, 'स्थान बदला — अब उपयुक्त नहीं', 'Location changed — no longer suitable', 'स्थान बदलले — आता योग्य नाही')
           : notices
             ? [
                 r.advanceDays > 0
-                  ? contentByLang(lang, `${r.advanceDays} दिन पहले`, `${r.advanceDays}d before`)
+                  ? contentByLang(lang, `${r.advanceDays} दिन पहले`, `${r.advanceDays}d before`, `${r.advanceDays} दिवस आधी`)
                   : null,
                 r.dayOf && r.windowStart
                   ? `${contentByLang(lang, r.windowNameHi ?? '', r.windowNameEn ?? '')} ${formatClock(r.windowStart)}`
@@ -146,7 +147,7 @@ export default function MuhuratFollowList({
               ]
                 .filter(Boolean)
                 .join(' · ')
-            : contentByLang(lang, 'कोई सूचना नहीं', 'No notices');
+            : contentByLang(lang, 'कोई सूचना नहीं', 'No notices', 'सूचना नाही');
         return (
           <ListingCard key={`${r.occasionId}:${r.dateKey}`}
             testID={`muhurat-follow-row-${r.occasionId}`} variant="observance" language={lang}
@@ -165,7 +166,7 @@ export default function MuhuratFollowList({
       })}
 
       <Text style={{ fontFamily: bodyFont, fontSize: 11.5, color: colors.inkMuted, textAlign: 'center', marginTop: 8, lineHeight: 18 }}>
-        {contentByLang(lang, 'बीत चुके मुहूर्त स्वतः हट जाते हैं।', 'Muhurats drop off on their own once past.')}
+        {contentByLang(lang, 'बीत चुके मुहूर्त स्वतः हट जाते हैं।', 'Muhurats drop off on their own once past.', 'होऊन गेलेले मुहूर्त आपोआप काढले जातात.')}
       </Text>
     </View>
   );

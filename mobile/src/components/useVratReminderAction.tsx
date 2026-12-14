@@ -43,9 +43,9 @@ export function useVratReminderAction() {
     initial={reminderDefault} onClose={() => setPending(null)}
     subtitle={contentByLang(lang,
       'व्रत के स्मरण का समय चुनें। यह व्रत मेरे व्रत में जुड़ेगा और आगे यही समय काम आएगा।',
-      'Choose Vrat reminder timings. This saves the vrat to My Vrat and reuses these timings next time.')}
+      'Choose Vrat reminder timings. This saves the vrat to My Vrat and reuses these timings next time.', 'व्रताच्या स्मरणपत्राची वेळ निवडा. हे व्रत माझी व्रते मध्ये जोडले जाईल आणि पुढे हीच वेळ वापरली जाईल.')}
     footnote={contentByLang(lang, 'ये व्रत के स्मरण हैं। दैनिक भक्ति के स्मरण अलग रहेंगे।',
-      'Vrat reminders are separate from Daily Bhakti reminders.')}
+      'Vrat reminders are separate from Daily Bhakti reminders.', 'ही व्रताची स्मरणपत्रे आहेत. दैनिक भक्तीची स्मरणपत्रे वेगळी राहतील.')}
     onSave={pref => add(pending, pref, true)} /> : null;
 
   const reminderOnFor = (ruleId: string) => {

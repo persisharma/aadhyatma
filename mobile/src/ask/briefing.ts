@@ -42,7 +42,7 @@ export function composeBriefing(ctx: AskContext): BriefingSection[] {
   if (todays.length > 0) {
     push(
       'observance',
-      { hi: 'आज का व्रत / पर्व', en: "Today's observance" },
+      { hi: 'आज का व्रत / पर्व', en: "Today's observance", mr: 'आजचे व्रत / सण' },
       answerOf('कब है', { ...ctx, seed: { type: 'observance', id: todays[0].rule.id } })
     );
   } else {
@@ -52,17 +52,17 @@ export function composeBriefing(ctx: AskContext): BriefingSection[] {
     if (upcoming) {
       push(
         'upcoming',
-        { hi: 'आगे आ रहा है', en: 'Coming up' },
+        { hi: 'आगे आ रहा है', en: 'Coming up', mr: 'पुढे येत आहे' },
         answerOf('कब है', { ...ctx, seed: { type: 'observance', id: upcoming.rule.id } })
       );
     }
   }
 
   // 3. The day's windows.
-  push('muhurat', { hi: 'शुभ-अशुभ समय', en: "Today's windows" }, answerOf('राहु काल कब है', ctx));
+  push('muhurat', { hi: 'शुभ-अशुभ समय', en: "Today's windows", mr: 'शुभ-अशुभ वेळ' }, answerOf('राहु काल कब है', ctx));
 
   // 4. What is due in my sankalp — only when one is running.
-  push('sadhana', { hi: 'आपका संकल्प', en: 'Your sankalp' }, answerOf('मेरा संकल्प कितना हुआ', ctx));
+  push('sadhana', { hi: 'आपका संकल्प', en: 'Your sankalp', mr: 'तुमचा संकल्प' }, answerOf('मेरा संकल्प कितना हुआ', ctx));
 
   return out;
 }
