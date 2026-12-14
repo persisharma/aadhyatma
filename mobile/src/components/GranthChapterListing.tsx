@@ -28,6 +28,7 @@ export type GranthRow = GitaChapterSummary & {
   art: GranthPainting;
   // The reader and storage use a Kanda and an absolute verse offset.
   part?: number;
+  range?: { hi: string; en: string };
   sarga?: { number: number; start: number };
 };
 
@@ -84,9 +85,10 @@ function ReadingCard({ row, sourceId, onOpenChapter, selected }: Pick<BaseProps,
     : coverage.getChapterCoverage(sourceId, chapter)?.read ?? 0;
   const title = contentByLang(lang, row.titleHi, row.titleEn);
   const n = ref?.chapter ?? chapter;
-  const tag = row.part ? contentByLang(lang, `भाग ${row.part}`, `Part ${row.part}`) : sarga
+  const sequence = row.part ? contentByLang(lang, `भाग ${row.part}`, `Part ${row.part}`) : sarga
     ? contentByLang(lang, `सर्ग ${sarga.number}`, `Sarga ${sarga.number}`)
     : contentByLang(lang, `अध्याय ${n}`, `Chapter ${n}`);
+  const tag = row.range ? `${sequence} · ${contentByLang(lang, row.range.hi, row.range.en)}` : sequence;
   const reference = ref ? contentByLang(lang, `स्कन्ध ${ref.canto} · ${tag}`, `Canto ${ref.canto} · ${tag}`)
     : sarga ? contentByLang(lang, `काण्ड ${chapter} · ${tag}`, `Kanda ${chapter} · ${tag}`) : tag;
   const count = contentByLang(lang, row.part ? `${verseCount} पद` : `${verseCount} श्लोक`, `${verseCount} ${sarga ? 'shlokas' : 'verses'}`);

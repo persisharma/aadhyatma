@@ -11,7 +11,8 @@ status: current
 
 Ramcharitmanas uses 109 lazy chapter payloads under seven kand groups. The shelf,
 search, routine and reading progress all use `ramcharitmanas` plus the global part ID.
-The selector and the printed doha numbers are display coordinates. See
+The selector and the printed doha numbers are display coordinates. Episode titles
+and distinct offline paintings live in `assets/library-thumbnails/manas`. See
 `docs/content-parity/ramcharitmanas.md` for collation, the legacy final page mapping,
 meaning fallback and release checks. Sundarkand retains separate saved positions.
 

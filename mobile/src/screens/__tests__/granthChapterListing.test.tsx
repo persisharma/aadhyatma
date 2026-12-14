@@ -86,6 +86,11 @@ test.each(books.flatMap(book => languages.flatMap(lang => (['M', 'L'] as const).
       tap(id);
       expect(navigation.navigate).toHaveBeenLastCalledWith(reader, { chapter: 1, initialIndex: 0 });
       if (Screen === Manas) {
+        if (lang === 'hi' || lang === 'en') {
+          const second = tree.root.findAllByType(ListingCard)[1];
+          expect(second.props.title).toBe(lang === 'hi' ? 'गुरु और संत वंदना' : 'Homage to the Guru and Saints');
+          expect(second.props.eyebrow).toBe(lang === 'hi' ? 'भाग 2 · दोहा १–१०' : 'Part 2 · Dohas 1–10');
+        }
         for (const [i, chapter] of [1, 38, 71, 76, 79, 85, 97].entries()) {
           tap('manas-kanda-picker');
           expect(rows()).toHaveLength(7);

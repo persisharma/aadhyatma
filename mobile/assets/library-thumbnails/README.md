@@ -18,3 +18,13 @@ cwebp -q QUALITY -m 6 -crop X Y WIDTH HEIGHT -resize OUT_WIDTH OUT_HEIGHT SOURCE
 ```
 
 Keep the square and row set below 450,000 bytes and the wide Granth covers below 220,000 bytes. Use the recorded export quality, or 84 for original crops without a quality field. The coverage test checks every visible book, chapter and day against the registry and verifies source and export hashes.
+
+## Ramcharitmanas
+
+The separate offline Manas collection has a 1,200,000-byte limit for 116 individual 152 × 226 WebP thumbnails. It does not change the shared library or wide cover budgets. In `manas/index.ts`, 001–109 follow the global part IDs. The seven selector images are 110–116 in book order. The short bilingual titles describe episodes within each range. The reader keeps its printed references and the shelf and search retain their established artwork.
+
+Only the individual thumbnails are statically required. The eight original OpenAI-generated sheets are retained as compressed WebP masters for review. Each recorded crop is inset to avoid neighbouring cells. The reference images, prompts, crop rectangles and checksums are in `manas/provenance.json`. To reproduce an export with ImageMagick 7, use the recorded coordinates and dimensions.
+
+```sh
+magick "$source" -crop "${width}x${height}+${x}+${y}" +repage -resize '152x226!' -strip -quality 58 -define webp:method=6 "$thumbnail"
+```

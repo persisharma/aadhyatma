@@ -936,8 +936,8 @@ When building new components, pull tokens from the theme — never hard-code a h
 
 ## 15. Screen: Chapters Index (Gita-style modules)
 
-**Illustrated Granth index.** Bhagavad Gita, Sundarkand, Śrīmad Bhāgavatam and
-Valmiki Ramayan use `GranthChapterListing` and §82 `ListingCard`. The index opens on
+**Illustrated Granth index.** Bhagavad Gita, Sundarkand, Śrīmad Bhāgavatam,
+Valmiki Ramayan and Ramcharitmanas use `GranthChapterListing` and §82 `ListingCard`. The index opens on
 readable units. Use the index header with Back and listing share, language toggle,
 plain parchment, 22 pt reading gutters, 12 pt gaps and full-height 92 pt paintings.
 Show the sequence, an active-language wrapping title, the verse count and a bar
@@ -955,7 +955,7 @@ summary with the list and leave Undo reachable after a long press.
   recovered before an asynchronous reader mounts.
 
 **Other chapter indexes.** The regular chapter card below remains for modules
-outside these four illustrated indexes.
+outside these illustrated indexes.
 
 **Layer stack:** same as Reader (Section 9, parchment + background sketch + gradient overlay + content column).
 
@@ -5259,8 +5259,9 @@ The header, counter, chapter titles and buttons follow the interface language.
 
 **Ramcharitmanas.** Keep the wide shelf cover and square search portrait. The illustrated
 §15 index opens at Bal Kand. The selector lists seven kands and their part and page
-counts. A part shows its within-kand sequence, invocation or doha range, and actual
-coverage. Use the bundled 92 pt paintings and wrapping titles. Section changes follow
+counts. Each of the 109 parts has a distinct painting and an episode title. Show the
+part number, doha range and read coverage. Use a separate painting for each of the
+seven kands. Use the bundled 92 pt paintings and wrapping titles. Section changes follow
 the previous/next card pattern. Retain the active list on Back and the independent
 Sundarkand shortcut. English reading shows a Hindi meaning label when the original Hindi
 explanation is the available reading. Research details stay outside the product.

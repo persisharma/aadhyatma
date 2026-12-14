@@ -1,3 +1,6 @@
+import { manasParts, manasKands } from '@assets/library-thumbnails/manas';
+import manasArt from '@assets/library-thumbnails/manas/provenance.json';
+import { ramcharitmanasChaptersManifest } from '../ramcharitmanas';
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -47,4 +50,37 @@ test('wide Granth covers share one export proportion and are only cropped, never
     expect(Math.abs(asset.width / asset.height / frame - 1)).toBeLessThan(0.02);
     expect(Math.abs(cropWidth / cropHeight / (asset.width / asset.height) - 1)).toBeLessThan(0.01);
   }
+});
+
+test('each Manas chapter and picker has distinct local art with a checked crop and source', () => {
+  const dir = join(__dirname, '../../../assets/library-thumbnails/manas');
+  const sha = (file: string) => createHash('sha256').update(readFileSync(join(dir, file))).digest('hex');
+  const names = Array.from({ length: 116 }, (_, i) => String(i + 1).padStart(3, '0') + '.webp');
+  expect(readdirSync(dir).filter(name => name.endsWith('.webp')).sort()).toEqual(names);
+  expect(Object.keys(manasArt.assets)).toEqual(names);
+  expect(Object.keys(manasParts).map(Number)).toEqual(ramcharitmanasChaptersManifest.map(p => p.chapter));
+  expect(manasKands).toHaveLength(7);
+  const registry = readFileSync(join(dir, 'index.ts'), 'utf8');
+  expect(Array.from(registry.matchAll(/require\('\.\/(\d+\.webp)'\)/g), m => m[1])).toEqual(names);
+  for (const part of Object.values(manasParts)) {
+    expect(part.titleHi).toMatch(/[अ-ह]/);
+    expect(part.titleEn).toMatch(/[a-z]/i);
+    expect(part.local).toBeDefined();
+  }
+  for (const [source, master] of Object.entries(manasArt.masters)) {
+    expect(sha(source)).toBe(master.sha256);
+  }
+  let total = 0;
+  const paintings = new Set<string>();
+  for (const [name, art] of Object.entries(manasArt.assets)) {
+    expect(sha(name)).toBe(art.sha256);
+    expect(Object.keys(manasArt.masters)).toContain(art.source);
+    paintings.add(art.sha256);
+    const [x, y, width, height] = art.crop;
+    expect(x + width).toBeLessThanOrEqual(1024);
+    expect(y + height).toBeLessThanOrEqual(1536);
+    total += readFileSync(join(dir, name)).length;
+  }
+  expect(paintings.size).toBe(names.length);
+  expect(total).toBeLessThan(1_200_000);
 });
