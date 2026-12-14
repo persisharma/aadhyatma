@@ -237,10 +237,35 @@ export function searchProgress(): SearchIndex {
 type PendingBuild = { verses: SearchVerseEntry[]; units: Generator<void, void, void> };
 let pending: PendingBuild | null = null;
 
+type VerseSink = { push(input: VerseSource): void };
+
+// Large, already chunked readers can share source fields. Keep short books,
+// Gita commentaries and other cold payloads out of the search warm-up.
+function sharedBuilder(id: string) {
+  if (id === 'ramcharitmanas') return pushChapteredRamcharitmanas;
+  if (id === 'sundarkand') return pushChapteredSundarkand;
+  if (id === 'durga-saptashati-core') return pushChapteredSaptashati;
+  return undefined;
+}
+
+export function* sharedSearchSources(): Generator<VerseSource> {
+  const batch: VerseSource[] = [];
+  for (const entry of indexableEntries()) {
+    const build = sharedBuilder(entry.id);
+    if (!build) continue;
+    for (const _ of build(batch, entry)) {
+      yield* batch;
+      batch.length = 0;
+    }
+    yield* batch;
+    batch.length = 0;
+  }
+}
+
 function* verseUnits(verses: SearchVerseEntry[]): Generator<void, void, void> {
   if (active) {
-    for (const verse of readVerses(active)) {
-      verses.push(verse);
+    for (const row of readVerses(active, sharedSearchSources(), versePreview, verseFields)) {
+      verses.push(row);
       yield;
     }
     return;
@@ -456,6 +481,12 @@ function buildDeityEntries(): readonly SearchDeityEntry[] {
  * was far too coarse: the Gītā alone measured ~225 ms, over a dozen frames.
  */
 function* entryUnits(verses: SearchVerseEntry[], entry: LibraryEntry): Generator<void, void, void> {
+  const shared = sharedBuilder(entry.id);
+  if (shared) {
+    yield* shared({ push: input => verses.push(makeVerseEntry(input)) }, entry);
+    return;
+  }
+
   if (CHALISA_IDS.includes(entry.id as ChalisaId)) {
     pushChalisaVerses(verses, entry);
     return;
@@ -491,11 +522,6 @@ function* entryUnits(verses: SearchVerseEntry[], entry: LibraryEntry): Generator
     return;
   }
 
-  if (entry.id === 'durga-saptashati-core') {
-    yield* pushChapteredSaptashati(verses, entry);
-    return;
-  }
-
   if (entry.id === KATHA_VACHAN) {
     for (const group of kathaChapters) {
       for (const [verseIndex, story] of getKathaChapter(group.chapter).stories.entries()) {
@@ -519,11 +545,6 @@ function* entryUnits(verses: SearchVerseEntry[], entry: LibraryEntry): Generator
 
   if (entry.id === 'gita-saar') {
     yield* pushChapteredGitaSaar(verses, entry);
-    return;
-  }
-
-  if (entry.id === 'sundarkand') {
-    yield* pushChapteredSundarkand(verses, entry);
     return;
   }
 
@@ -611,11 +632,6 @@ function* entryUnits(verses: SearchVerseEntry[], entry: LibraryEntry): Generator
       krishnaStotramChaptersManifest,
       getKrishnaStotramChapter
     );
-    return;
-  }
-
-  if (entry.id === 'ramcharitmanas') {
-    yield* pushChapteredRamcharitmanas(verses, entry);
     return;
   }
 
@@ -781,7 +797,7 @@ function* pushChapteredGita(
           linesHi: v.sanskrit,
           linesEn: v.transliteration,
           readerLines: entry.id === 'bhagavad-gita'
-            ? (['en', 'gu', 'kn'] as const).flatMap(lang =>
+            ? () => (['en', 'gu', 'kn'] as const).flatMap(lang =>
                 verseLinesByLang(lang, v.sanskrit, v.transliteration, reference))
             : undefined,
           meaningHi: v.meaningHi,
@@ -799,25 +815,23 @@ function* pushChapteredGita(
 // दुर्गा सप्तशती is one granth card (hidden chapters), so its verses are indexed
 // under the granth sourceId with chapter 1..13 — like the Gita — and a verse hit
 // routes to that chapter's StutiReader (see entryRoutes.buildProgressTarget).
-function* pushChapteredSaptashati(out: SearchVerseEntry[], entry: LibraryEntry) {
+function* pushChapteredSaptashati(out: VerseSink, entry: LibraryEntry) {
   for (const [i, chapterId] of saptashatiChapterIds.entries()) {
     const ch = i + 1;
     getStuti(chapterId).verses.forEach((v, idx) => {
-      out.push(
-        makeVerseEntry({
-          sourceId: entry.id,
-          sectionNameHi: entry.nameHi,
-          sectionNameEn: entry.nameEn,
-          chapter: ch,
-          verseIndex: idx,
-          labelHi: `अध्याय ${ch} · ${v.labelHi}`,
-          labelEn: `Chapter ${ch} · ${v.labelEn}`,
-          linesHi: v.lines,
-          linesEn: v.linesEn,
-          meaningHi: v.meaningHi,
-          meaningEn: v.meaningEn,
-        })
-      );
+      out.push({
+        sourceId: entry.id,
+        sectionNameHi: entry.nameHi,
+        sectionNameEn: entry.nameEn,
+        chapter: ch,
+        verseIndex: idx,
+        labelHi: `अध्याय ${ch} · ${v.labelHi}`,
+        labelEn: `Chapter ${ch} · ${v.labelEn}`,
+        linesHi: v.lines,
+        linesEn: v.linesEn,
+        meaningHi: v.meaningHi,
+        meaningEn: v.meaningEn,
+      });
     });
     // One chapter per unit: a whole corpus in one go is a dropped frame.
     yield;
@@ -868,25 +882,23 @@ function* pushChapteredGitaSaar(out: SearchVerseEntry[], entry: LibraryEntry) {
   }
 }
 
-function* pushChapteredSundarkand(out: SearchVerseEntry[], entry: LibraryEntry) {
+function* pushChapteredSundarkand(out: VerseSink, entry: LibraryEntry) {
   for (const ch of sundarkandChaptersManifest) {
     const chapter = getSundarkandChapter(ch.chapter);
     chapter.verses.forEach((v: SundarkandVerse, idx) => {
-      out.push(
-        makeVerseEntry({
-          sourceId: entry.id,
-          sectionNameHi: entry.nameHi,
-          sectionNameEn: entry.nameEn,
-          chapter: ch.chapter,
-          verseIndex: idx,
-          labelHi: v.labelHi,
-          labelEn: v.labelEn,
-          linesHi: v.lines,
-          linesEn: v.linesEn,
-          meaningHi: v.meaningHi,
-          meaningEn: v.meaningEn,
-        })
-      );
+      out.push({
+        sourceId: entry.id,
+        sectionNameHi: entry.nameHi,
+        sectionNameEn: entry.nameEn,
+        chapter: ch.chapter,
+        verseIndex: idx,
+        labelHi: v.labelHi,
+        labelEn: v.labelEn,
+        linesHi: v.lines,
+        linesEn: v.linesEn,
+        meaningHi: v.meaningHi,
+        meaningEn: v.meaningEn,
+      });
     });
     // One chapter per unit: a whole corpus in one go is a dropped frame.
     yield;
@@ -954,7 +966,7 @@ function* pushChapteredBajrangBaan(out: SearchVerseEntry[], entry: LibraryEntry)
 }
 
 function* pushChapteredRamcharitmanas(
-  out: SearchVerseEntry[],
+  out: VerseSink,
   entry: LibraryEntry
 ) {
   for (const ch of ramcharitmanasChaptersManifest) {
@@ -964,7 +976,7 @@ function* pushChapteredRamcharitmanas(
     const kandHi = ch.titleHi.split(' · ')[0];
     const kandEn = ch.titleEn.split(' · ')[0];
     for (const [idx, v] of chapter.verses.entries()) {
-      out.push(makeVerseEntry({
+      out.push({
         sourceId: entry.id,
         sectionNameHi: entry.nameHi,
         sectionNameEn: entry.nameEn,
@@ -974,12 +986,12 @@ function* pushChapteredRamcharitmanas(
         labelEn: `${kandEn} · ${v.labelEn}`,
         linesHi: v.lines,
         linesEn: v.linesEn,
-        readerLines: (['en', 'gu', 'kn', 'te'] as const).flatMap(lang =>
+        readerLines: () => (['en', 'gu', 'kn', 'te'] as const).flatMap(lang =>
           verseLinesByLang(lang, v.lines, v.linesEn, v.labelHi)),
         meaningHi: v.meaningHi,
         // The reader falls back to Hindi. Index that explanation only once.
         meaningEn: v.meaningEn === v.meaningHi ? '' : v.meaningEn,
-      }));
+      });
       yield;
     }
   }
@@ -1135,7 +1147,7 @@ function pushJapam(out: SearchVerseEntry[], entry: LibraryEntry) {
   );
 }
 
-function makeVerseEntry(p: {
+export type VerseSource = {
   templeId?: string;
   sourceId: string;
   sectionNameHi: string;
@@ -1146,28 +1158,25 @@ function makeVerseEntry(p: {
   labelEn: string;
   linesHi: readonly string[];
   linesEn: readonly string[];
-  readerLines?: readonly string[];
+  readerLines?: () => readonly string[];
   meaningHi: string;
   meaningEn: string;
-}): SearchVerseEntry {
-  const linesHi = [...p.linesHi];
-  const linesEn = [...p.linesEn];
-  const fields = [
+};
+
+export function verseFields(p: VerseSource) {
+  return [
     p.sectionNameHi,
     p.sectionNameEn,
     p.labelHi,
     p.labelEn,
-    ...linesHi,
-    ...linesEn,
+    ...p.linesHi,
+    ...p.linesEn,
     p.meaningHi,
     p.meaningEn,
   ];
-  const fieldsNorm = fields.map(normalize);
-  for (const line of p.readerLines ?? []) {
-    const alias = normalize(line);
-    // Preserve the rank of text already discoverable in its authored spelling.
-    if (alias && !fieldsNorm.some(field => field.includes(alias))) fieldsNorm.push(alias);
-  }
+}
+
+export function versePreview(p: VerseSource): Omit<SearchVerseEntry, 'fieldsNorm' | 'norm'> {
   const id = `verse:${p.sourceId}:${p.chapter ?? '_'}:${p.verseIndex}`;
   return {
     type: 'verse',
@@ -1178,10 +1187,22 @@ function makeVerseEntry(p: {
     verseIndex: p.verseIndex,
     labelHi: p.labelHi,
     labelEn: p.labelEn,
-    firstLineHi: linesHi[0] ?? '',
-    firstLineEn: linesEn[0] ?? '',
+    firstLineHi: p.linesHi[0] ?? '',
+    firstLineEn: p.linesEn[0] ?? '',
     sectionNameHi: p.sectionNameHi,
     sectionNameEn: p.sectionNameEn,
+  };
+}
+
+function makeVerseEntry(p: VerseSource): SearchVerseEntry {
+  const fieldsNorm = verseFields(p).map(normalize);
+  for (const line of p.readerLines?.() ?? []) {
+    const alias = normalize(line);
+    // Preserve the rank of text already discoverable in its authored spelling.
+    if (alias && !fieldsNorm.some(field => field.includes(alias))) fieldsNorm.push(alias);
+  }
+  return {
+    ...versePreview(p),
     norm: fieldsNorm.join(' '),
     fieldsNorm,
   };

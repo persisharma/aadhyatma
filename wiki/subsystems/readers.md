@@ -9,7 +9,7 @@ status: current
 
 ## Summary
 
-**Offline search, 14 December 2026.** Production exports compile a compressed directory and chunked verse index from the reader projection. The app can search titles immediately and show partial verse matches. Hashed postings narrow candidates, then the original normalized fields determine exact, prefix and substring matches. Search preserves the original row order within each rank. A new bundle replaces the content-addressed snapshot. Development and recovery use the live reader builders. See RULEBOOK §7 and design §36.
+**Offline search, 14 December 2026.** Production exports compile a compressed directory and chunked verse index from the reader projection. Schema 2 references Ramcharitmanas, Sundarkand and Durga Saptashati fields from their lazy chapters. The compiler checks the character tables against each canonical field and stores literal exceptions. Matching temple bodies share text while keeping independent category rows. Other sources stay in the snapshot to avoid warming unrelated reader payloads. The app can search titles immediately and show partial verse matches. Hashed postings narrow candidates, then the original normalized fields determine exact, prefix and substring matches. Search preserves the original row order within each rank. A new bundle replaces the content-addressed snapshot. Development and recovery use the live reader builders. See RULEBOOK §7 and design §36.
 
 **14 December 2026.** OnboardingSetupSheet previews the chosen script and size immediately. The optional `passage` in ReadingSizePickerSheet previews Sanatan prose using the meaning token. Settings retains the verse sample. Both use the same font scale preference.
 
