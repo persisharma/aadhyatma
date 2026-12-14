@@ -1738,3 +1738,15 @@ Updated [[subsystems/panchang]] and design §12/§51/§52a/§58/§61/§63/§70. 
 ## [2026-12-10] ingest | W6 confirm destructive practice actions; honest sankalp reminder
 
 Updated [[subsystems/routine]] and design §45/§46. Routine delete, item remove and sankalp set-aside ask first through `ConfirmDialog`; a set-aside sankalp resumes at its next day (`SadhanaContext.resume`, stored shape unchanged); the sankalp reminder shows its real time and reads ON only with permission. Native permission-state checks pending.
+
+## [2026-12-13] ingest | iOS Shloka column placement and conditional wash
+
+A placed medium Shloka of three short padas sat mid-cell on a dark box over the
+painting. iOS verse columns now span the cell with leading text, and the wash
+backs the whole column only when the text reaches the plate's painted strip.
+Updated subsystems/home-widgets.md, design.md §59 and RULEBOOK §15.2.1.
+
+## [2026-12-13] gap | Placed-widget evidence for the Shloka placement fix
+
+Swift was not compiled in the authoring session and no placed iOS screenshot
+exists yet. Medium/Large, four languages, Standard/enlarged text, day/night.

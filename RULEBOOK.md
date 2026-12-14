@@ -1236,6 +1236,7 @@ The compiled report reads each of the nine grahas the way a family pandit does โ
 - `VerseWidgetDay.artKey?` is an additive lowercase resource key. The deferred planner writes it from a named reviewed source mapping; absent/unavailable art uses neutral scripture. Do not use unrelated deity fallbacks.
 - Verse and Panchang select Heritage at sunrise through just before sunset, Midnight Temple otherwise. Every native timeline/alarm must include the solar boundaries in addition to content boundaries, so switching does not depend on reopening JS.
 - `scripts/build-widget-heritage.mjs` owns all new day/night plates, source/derivative hashes and gallery index. Preserve pixel budgets, opaque text-safe regions, AA contrast and resource-shrinker retention. Schema stays v1; native layout/art changes still require a binary.
+- The verse plates paint the right 29% of the cell (`aw = w * 0.29`, manifest `textSafeRight` 0.69). Three places share that number: the generator, Android's verse text reserve (`16 + width * 0.29`) and iOS `paintedStrip`, which decides whether a text-first or bounded Shloka column reaches the painting and needs its contrast wash (design.md ยง59, 9 December 2026). Change the strip in all three and regenerate the plates; `adaptiveVerseLayout.test.ts` fails when they drift.
 
 ### 15.2.2 Verse presentation and reference ownership
 

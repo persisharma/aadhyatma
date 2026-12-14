@@ -2,7 +2,7 @@
 title: Home Widgets
 type: subsystem
 sources: [mobile/src/widgets, mobile/assets/widget-backgrounds, mobile/scripts/build-widget-backgrounds.mts, mobile/src/data/versePool.ts, mobile/src/screens/WidgetGalleryScreen.tsx, mobile/src/components/DailyBhaktiNudge.tsx, mobile/plugins/withHomeWidgets.js, mobile/plugins/withHomeWidgetsIos.js, mobile/plugins/home-widgets, mobile/modules/home-widgets-ios, mobile/App.tsx]
-last_verified_date: 2026-12-05
+last_verified_date: 2026-12-13
 confidence: high
 status: current
 ---
@@ -84,6 +84,18 @@ newlines; small excerpts remain bounded. Rebase the open Ornate Heritage redesig
 (#681) without restoring its old middle-dot joining. Native placement remains a
 separate acceptance gate from payload/source tests.
 
+## Shloka column placement and wash (9 December 2026)
+
+Every measured iOS Shloka column spans the cell with its text at the leading
+edge; the cell frame aligns `.leading`, so it centres the column vertically only.
+The 0% and bounded columns draw their parchment wash as one soft-cornered panel
+behind the whole column, and only when `reachesPainting` says the text passes
+the plate's unpainted width: the authored lines unwrapped and the source label,
+in the drawn font and Dynamic Type size, against `width × (1 − 0.29) − 4`.
+Candidate order, type sizes and measured heights are unchanged, so no verse
+changes tier. Android already pads its verse text clear of the same 29% strip.
+Needs a new iOS binary; placed-widget evidence in four languages is pending.
+
 ## Dependencies
 
 [[panchang]]
@@ -111,6 +123,7 @@ separate acceptance gate from payload/source tests.
 - Section eyebrows (`आज का श्लोक`, `जप-साधना`) are not in the payload, so both native surfaces carry their own four-language literals. Anything else user-visible must come from the payload, which is always fully localized.
 - `getVersePool()` is a bulk compatibility/test API, not a production startup API. Home routine completion, widget planning, daily reminders, random Daily Bhakti entry, and exact deep-link lookup must use manifest positions, `getVersePoolSize()`, `getVerseAtPoolIndex()`, or `findVerse()` so they load at most the selected chapter.
 - **`ViewThatFits` must measure the whole column, not a part under a fixed header.** The medium Shloka's flourish row sat beside `ViewThatFits`, so a 125 pt candidate "fit" the ~126 pt cell under ~38 pt of flourish and spacing; the source and rule were clipped (Nov 2026). Candidates are now complete columns framed to the exact cell, the full approved chrome cannot hold a two-pada verse in a medium cell, and only the last (bounded) candidate may truncate. The same applies to the medium Panchang on vrat days. Noto Serif Devanagari is 1.555 em per line, Kannada 1.62, Gujarati 1.447, Inter 1.21 — budget heights with those, not the point size.
+- **A column that hugs its text is moved by its frame's alignment, and a wash on it is a box.** The tight Shloka chrome has no flourish or rule, so its column was only as wide as its longest pada. The cell frame's `.center` (meant for vertical centring) floated it into the middle of a medium cell, and the text-first wash, attached to the text stack, drew a dark box there across the painting (Dec 2026 device report: three short padas at night). Columns now span the cell with leading text, the frame aligns `.leading`, and one wash panel backs the whole column only when `reachesPainting` finds that the unwrapped lines or the source pass the cell's unpainted width. That width uses the plate's 29% painted strip, shared with the generator and Android's reserve and pinned by `adaptiveVerseLayout.test.ts`. A verse reaches the text-first or bounded column for being tall as often as for being wide, so "text-first" never means "the text is on the art".
 - **One emblem per art region.** `TempleDawnCameo`, a translucent native temple spire, was drawn over the small Panchang's vivid almanac painting; on a placed widget its spire sat across the painting's sun and read as two overlapping icons (Dec 2026). It is removed and `catalog.test.ts` pins `WidgetBackdrop` to one vivid image and no layered `Canvas`/cameo.
 - **Draw a widget frame on `ContainerRelativeShape`, once.** Inset `Path(roundedRect:)` frames with hard-coded radii sit inside the OS edge and its iOS 26 rim, so two strokes read as three borders whose corners drift apart. `HeritageFiligree` now strokes a single rim on the container shape, and the corner swirls are gone (owner decision: they also read as outlines); `catalog.test.ts` pins one `strokeBorder` and no fixed-radius frame.
 - **A widget image larger than the cell's pixel area makes WidgetKit drop the whole render (blank widget), not just the image.** That is why the plates are small (256², 560×260, 560²: under the smallest iOS 16 cell at @2x) and why `WidgetArt` refuses anything over its family budget. Upscaled on @3x phones they are slightly soft; that is accepted for background linework. Regenerate with the script; never drop in a bigger plate by hand.
