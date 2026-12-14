@@ -116,3 +116,28 @@ jobs:
           name: kids-story-asset-gate
           path: tmp/ci-kids-story-asset-gate.json
           if-no-files-found: ignore
+
+  android-content-packs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: npm ci
+      - name: Verify native decoding and reject tampering
+        run: node --test protection/pack.test.js
+      - name: Inspect protected Android export with throwaway credentials
+        run: node protection/check-export.js
