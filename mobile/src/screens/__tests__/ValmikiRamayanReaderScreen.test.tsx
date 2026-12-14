@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import React, * as mockReact from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
 import { Text, View as mockView } from 'react-native';
@@ -72,11 +73,14 @@ const routeFor = (chapter: number, initialIndex = 0) =>
   }) as ReaderProps['route'];
 
 const screen = (route: ReaderProps['route']) => (
-  <GitaLanguageProvider initialLang="hi">
-    <ShareProvider>
-      <ValmikiRamayanReaderScreen navigation={navigation} route={route} />
-    </ShareProvider>
-  </GitaLanguageProvider>
+  // Insets for the page picker sheet the counter opens.
+  <SafeAreaInsetsContext.Provider value={{ top: 47, bottom: 34, left: 0, right: 0 }}>
+    <GitaLanguageProvider initialLang="hi">
+      <ShareProvider>
+        <ValmikiRamayanReaderScreen navigation={navigation} route={route} />
+      </ShareProvider>
+    </GitaLanguageProvider>
+  </SafeAreaInsetsContext.Provider>
 );
 
 let tree: TestRenderer.ReactTestRenderer | undefined;
@@ -319,6 +323,26 @@ describe('a kāṇḍa already in memory', () => {
     const t = mount(2, 120);
     // The page counter is the reader's own account of where it is.
     assert.match(textOf(t), new RegExp(`121\\s*/\\s*${chapter.verses.length}`));
+  });
+
+  test('the counter opens a sarga picker; choosing a sarga lands on that sarga’s first shloka', async () => {
+    const chapter = await loadValmikiRamayanChapter(6);
+    const reads = mockReadPart.mock.calls.length;
+    const t = mount(6);
+    const button = (testID: string) =>
+      t.root.findAll((n) => n.props.testID === testID && typeof n.props.onPress === 'function').at(-1)!;
+    act(() => button('reader-page-counter').props.onPress());
+    // Bounded: no per-page grid for a 5,000+ page kāṇḍa, one cell per sarga.
+    expect(t.root.findAll((n) => /^page-jump-page-\d+$/.test(n.props.testID ?? ''))).toHaveLength(0);
+    expect(new Set(t.root.findAll((n) => /^page-jump-section-\d+$/.test(n.props.testID ?? '')).map((n) => n.props.testID)).size)
+      .toBe(chapter.sargaCount);
+    act(() => button('page-jump-section-100').props.onPress());
+    act(() => button('page-jump-open').props.onPress());
+    const page = Number(textOf(t).match(/(\d+)\s*\/\s*\d+/)![1]);
+    assert.match(chapter.verses[page - 1].reference, /^6\.100\./);
+    assert.doesNotMatch(chapter.verses[page - 2].reference, /^6\.100\./);
+    // Building and using the picker read nothing more from disk.
+    expect(mockReadPart.mock.calls.length).toBe(reads);
   });
 
   test('a route re-targeted in place to another kāṇḍa starts from that kāṇḍa’s verse', async () => {

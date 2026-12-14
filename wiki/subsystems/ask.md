@@ -50,6 +50,16 @@ Explicit job-switch, first-job, job-growth, business-start, business-partner, ex
   rotating placeholder, `seed`/`initialQuery` route params); `TodayVidhanScreen` (Home stack
   `TodayVidhan`, Home DISCOVER card `jijnasa`); `ObservanceDetailScreen` ask-from-context row.
 
+## Feature doors beside Ask (Dec 2026)
+
+Ask answers questions; it does not open tools. Tools and settings (Rashifal, Guna Milan, Namkaran,
+alarms, reminders, widgets, language, reading size) are **feature doors**: one registry,
+`mobile/src/navigation/featureDoors.ts`, matched by `matchFeatureDoors(query)` in `SearchScreen`
+and rendered as the Library "All features" grid. Doors never touch the Ask engine or the verse
+index, so they show before either is ready. Add a tool by adding a registry row (design.md §36.1,
+RULEBOOK §7) — not an intent. Solo keywords ("hindi", "tithi") match only a one-word query so a
+question keeps its Ask answer uncluttered. A deity hit opens `DeityDetail`.
+
 ## Working rules
 
 1. **A new askable feature registers an intent + corpus cases in the same PR** (RULEBOOK §25).

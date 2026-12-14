@@ -181,6 +181,16 @@ export function valmikiSargaStartIndex(kanda: number, sarga: number): number {
 }
 
 /**
+ * Every sarga's first verse index in kāṇḍa `kanda` (the reader's sarga picker).
+ * The same small generated table as above — no kāṇḍa is loaded to build it.
+ * An unknown kāṇḍa gives an empty list.
+ */
+export function valmikiSargaStartsForKanda(kanda: number): readonly number[] {
+  const { valmikiSargaStarts } = require('./sargaStarts') as typeof import('./sargaStarts');
+  return valmikiSargaStarts[kanda] ?? [];
+}
+
+/**
  * A blank meaning means the pinned upstream had no usable text for that language
  * (site-navigation residue, a Sanskrit echo, or an English "Missing" placeholder —
  * see `scripts/build-valmiki-ramayan.py`). Show the verse's other sourced meaning

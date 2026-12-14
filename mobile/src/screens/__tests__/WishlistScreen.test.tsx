@@ -283,3 +283,75 @@ test('migration retains the newest canonical duplicate and its list position', a
   expect(store.bookmarks).toEqual([canonical, mixed[0]]);
   expect(JSON.parse((await AsyncStorage.getItem(KEY))!)).toEqual(store.bookmarks);
 });
+
+// ── W8: one name, Back returns to the list, full location labels, localized empty state ──
+
+test('opened from Settings, a saved verse puts the list under the reader on the Home stack', async () => {
+  const tree = await mount(mixed);
+  press(control(tree, `saved-verse-${mixed[1].id}`));
+  expect(mockNavigate.mock.calls).toEqual([
+    ['HomeTab', { screen: 'Wishlist' }],
+    ['HomeTab', { screen: 'GitaReader', params: { chapter: 2, initialIndex: 8 } }],
+  ]);
+});
+
+test('opened from the Library, a saved verse pushes in place so Back returns to the list', async () => {
+  await AsyncStorage.setItem(KEY, JSON.stringify(mixed));
+  await AsyncStorage.setItem('@vedansh/font-scale', 'M');
+  const homeNavigation = {
+    goBack: jest.fn(), navigate: jest.fn(),
+    getState: () => ({ routeNames: ['Home', 'ReadingLibrary', 'Wishlist', 'GitaReader', 'SundarkandReader', 'ChalisaReader'] }),
+  };
+  let tree!: TestRenderer.ReactTestRenderer;
+  await act(async () => {
+    tree = TestRenderer.create(
+      <FontScaleProvider><ThemeProvider><GitaLanguageProvider initialLang="en">
+        <BookmarksProvider><Probe /><WishlistScreen navigation={homeNavigation as never}
+          route={{ key: 'Wishlist', name: 'Wishlist' }} /></BookmarksProvider>
+      </GitaLanguageProvider></ThemeProvider></FontScaleProvider>
+    );
+  });
+  trees.push(tree);
+  press(control(tree, `saved-verse-${mixed[2].id}`));
+  expect(homeNavigation.navigate).toHaveBeenCalledWith('SundarkandReader', { chapter: 1, initialIndex: 3 });
+  expect(mockNavigate).not.toHaveBeenCalled();
+});
+
+test.each([
+  ['en', 'Sundarkand, Sarga 1 · Verse 4', 'Hanuman Chalisa, Verse 3', 'Bhagavad Gītā, Shloka 2.9'],
+  ['hi', 'सुन्दरकाण्ड, सर्ग 1 · पद 4', 'हनुमान चालीसा, श्लोक 3', 'श्रीमद्भगवद्गीता, श्लोक 2.9'],
+] as const)('%s rows name the chapter for chaptered sources and keep the other labels', async (lang, sundarkand, chalisa, gita) => {
+  const tree = await mount(mixed, lang);
+  const label = (bm: BookmarkRef) => control(tree, `saved-verse-${bm.id}`).props.accessibilityLabel as string;
+  expect(label(mixed[2]).endsWith(sundarkand.split(', ')[1])).toBe(true);
+  expect(label(mixed[0]).endsWith(chalisa.split(', ')[1])).toBe(true);
+  expect(label(mixed[1]).endsWith(gita.split(', ')[1])).toBe(true);
+});
+
+test.each([
+  ['hi', 'अभी तक कोई श्लोक सहेजा नहीं', 'पढ़ते समय ♡ दबाकर श्लोक सहेजें'],
+  ['en', 'No verses saved yet', 'Tap the ♡ icon while reading to save verses'],
+  ['gu', 'હજી સુધી કોઈ શ્લોક સાચવ્યો નથી', 'વાંચતી વખતે ♡ દબાવીને શ્લોક સાચવો'],
+  ['kn', 'ಇನ್ನೂ ಯಾವುದೇ ಶ್ಲೋಕ ಉಳಿಸಿಲ್ಲ', 'ಓದುವಾಗ ♡ ಒತ್ತಿ ಶ್ಲೋಕ ಉಳಿಸಿ'],
+  ['mr', 'अजून एकही श्लोक जतन केलेला नाही', 'वाचताना ♡ दाबून श्लोक जतन करा'],
+  ['te', 'ఇంకా ఏ శ్లోకమూ సేవ్ చేయలేదు', 'చదువుతున్నప్పుడు ♡ నొక్కి శ్లోకాన్ని సేవ్ చేయండి'],
+] as const)('the empty state and its hint are in the reading language (%s)', async (lang, title, hint) => {
+  const tree = await mount([], lang);
+  const texts = tree.root.findAllByType(Text).map(n => n.props.children);
+  expect(texts).toContain(title);
+  expect(texts).toContain(hint);
+  if (lang !== 'en') expect(texts).not.toContain('Tap the ♡ icon while reading to save verses');
+});
+
+test('the feature is named Saved verses, never Wishlist, and saved ids are untouched', async () => {
+  const raw = JSON.stringify(mixed);
+  const tree = await mount(mixed);
+  const texts = tree.root.findAllByType(Text).map(n => n.props.children).flat();
+  expect(texts).toContain('Saved verses');
+  press(control(tree, `remove-saved-${mixed[0].id}`));
+  const modal = tree.root.findByType(Modal).findAllByType(Text).map(n => n.props.children).flat().join(' ');
+  expect(modal).toContain('Remove from saved verses?');
+  expect(modal.toLowerCase()).not.toContain('wishlist');
+  press(button(tree, 'Cancel'));
+  expect(await AsyncStorage.getItem(KEY)).toBe(raw);
+});

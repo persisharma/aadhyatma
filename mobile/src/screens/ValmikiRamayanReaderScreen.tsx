@@ -17,6 +17,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useTheme } from '@/theme/ThemeContext';
 import {
   loadValmikiRamayanChapter,
+  valmikiSargaStartsForKanda,
   valmikiRamayanChaptersManifest,
   valmikiRamayanTitleEn,
   valmikiRamayanTitleHi,
@@ -75,6 +76,8 @@ type Props = NativeStackScreenProps<RootStackParamList, 'ValmikiRamayanReader'>;
 
 const SOURCE_ID = 'valmiki-ramayan';
 const DOT_COUNT = 5;
+const SARGA_LABEL = { hi: 'सर्ग', en: 'Sarga', gu: 'સર્ગ', kn: 'ಸರ್ಗ', mr: 'सर्ग', te: 'సర్గ' };
+const SHLOKA_LABEL = { hi: 'श्लोक', en: 'Shloka', gu: 'શ્લોક', kn: 'ಶ್ಲೋಕ', mr: 'श्लोक', te: 'శ్లోకం' };
 
 /** How close to the end of a kāṇḍa the next one starts loading. */
 const PRELOAD_NEXT_WITHIN = 8;
@@ -258,6 +261,9 @@ function LoadedReader({ chapter, navigation, route }: Props & { chapter: Valmiki
   });
 
   const jump = useReaderJump({ listRef, offset, setCurrentIndex, readAloud, autoSlide });
+  // Sarga + shloka picker (design.md §94): a small generated table of sarga
+  // starts — no more of the corpus is loaded to build it.
+  const sargaSections = useMemo(() => ({ starts: valmikiSargaStartsForKanda(chapter.chapter), label: SARGA_LABEL, itemLabel: SHLOKA_LABEL }), [chapter.chapter]);
 
   useEffect(() => {
     setProgress({
@@ -366,7 +372,7 @@ function LoadedReader({ chapter, navigation, route }: Props & { chapter: Valmiki
           onBack={() => navigation.goBack()}
           backAccessibilityLabel="Back to chapters"
           right={
-            <ReaderPageCounter current={currentIndex + 1} total={verseCount} {...jump} />
+            <ReaderPageCounter current={currentIndex + 1} total={verseCount} sections={sargaSections} {...jump} />
           }
         />
 

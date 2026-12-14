@@ -179,6 +179,10 @@ appId: com.prashantsharma.vedansh
             id: "pitru-katha-shelf"
           centerElement: true
       - tapOn: "Open katha rama-jalanjali"
+      # A story left part-way reopens with the resume sheet (design.md §76.1).
+      - tapOn:
+          text: "Start over from the beginning"
+          optional: true
       - waitForAnimationToEnd
       - assertVisible: { id: "pitru-katha-screen" }
       - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"

@@ -114,8 +114,10 @@ describe('sankalp catalog touchpoints', () => {
   });
 
   it('All features opens the sankalp catalog', () => {
-    const src = fs.readFileSync(path.resolve(__dirname, '..', 'ReadingLibraryScreen.tsx'), 'utf8');
-    expect(src).toContain('Practice programs');
-    expect(src).toMatch(/navigate\('SadhanaPrograms'\)/);
+    // All features renders the shared feature-door registry (design.md §36.1).
+    const screen = fs.readFileSync(path.resolve(__dirname, '..', 'ReadingLibraryScreen.tsx'), 'utf8');
+    expect(screen).toContain('FEATURE_TOOL_DOORS.map');
+    const src = fs.readFileSync(path.resolve(__dirname, '..', '..', 'navigation', 'featureDoors.ts'), 'utf8');
+    expect(src).toMatch(/en: 'Practice programs'[^\n]*group: 'tool', target: home\('SadhanaPrograms'\)/);
   });
 });

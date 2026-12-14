@@ -10,6 +10,9 @@ import ComicPage from '@/components/ComicPage';
 import ComicLanguageNotice from '@/components/ComicLanguageNotice';
 import AutoSlideButton from '@/components/AutoSlideButton';
 import { useAutoSlide } from './_useAutoSlide';
+import { useStoryResume } from './_useStoryResume';
+import ResumeReadingSheet from '@/components/ResumeReadingSheet';
+import { comicEpisodeProgressId, comicEpisodeSpans, comicSpanAt } from '@/data/storyProgress';
 import { comicLanguage, comicPageIndex, comicPages, getComicBook } from '@/data/comicBooks';
 import { useGitaLanguage } from '@/data/gita/language';
 import { useTheme } from '@/theme/ThemeContext';
@@ -62,6 +65,21 @@ export default function ComicReaderScreen({ route, navigation }: NativeStackScre
     goToPage,
     continuesPastEnd: false,
   });
+  // Remember the page, per episode (design.md §76.1). A visit that names a
+  // panel keeps it; swiping into the next episode saves under that episode.
+  const spans = useMemo(() => book ? comicEpisodeSpans(book) : [], [book]);
+  const span = comicSpanAt(spans, index);
+  const spanStart = span?.start ?? 0;
+  const resumeAt = useCallback((page: number) => goToPage(spanStart + page), [goToPage, spanStart]);
+  const storyResume = useStoryResume({
+    openKey: `${route.params.comicId}|${route.params.episodeId ?? ''}|${route.params.panelId ?? ''}`,
+    sourceId: span ? comicEpisodeProgressId(route.params.comicId, span.episodeId) : undefined,
+    index: index - spanStart,
+    pageCount: span?.count ?? 0,
+    skip: route.params.panelId != null,
+    onResume: resumeAt,
+  });
+  const resumeEpisode = storyResume.ask !== null ? book?.episodes.find(e => e.id === span?.episodeId) : undefined;
   return <SafeAreaView testID="comic-native-reader" style={{ flex: 1, backgroundColor: colors.parchment }} edges={['top', 'left', 'right']}>
     <ReaderHeader title={book?.title[language] ?? ''} onBack={() => navigation.goBack()} sideWidth={60} style={{ paddingHorizontal: 8, paddingTop: 4, paddingBottom: 4, minHeight: 56 }} right={current &&
       <ReaderPageCounter testID="comic-progress" current={index + 1} total={pages.length} onOpen={autoSlide.stop} onJump={page => goToPage(page - 1)} />} />
@@ -81,6 +99,9 @@ export default function ComicReaderScreen({ route, navigation }: NativeStackScre
           renderItem={({ item: page }) => <ComicPage page={page} width={pageWidth} language={language} comicId={route.params.comicId}
             anchor={page === current ? anchor : undefined} onUserScroll={() => setAnchor(undefined)} />} />
       </View>
+      {resumeEpisode && storyResume.ask !== null && span && <ResumeReadingSheet visible titleHi={resumeEpisode.hi.title} titleEn={resumeEpisode.en.title}
+        locationHi={`पृष्ठ ${storyResume.ask + 1} / ${span.count}`} locationEn={`Page ${storyResume.ask + 1} of ${span.count}`}
+        onResume={storyResume.resume} onStartOver={storyResume.startOver} onDismiss={storyResume.dismiss} />}
     </> : <Text testID="comic-reader-error" style={{ ...meaningToken(lang, typography), color: colors.ink, padding: spacing.readingGutter }}>{pick(lang, { hi: 'कथा नहीं मिली।', en: 'Story not found.', gu: 'વાર્તા મળી નથી.', kn: 'ಕಥೆ ಸಿಗಲಿಲ್ಲ.', mr: 'कथा सापडली नाही.', te: 'కథ దొరకలేదు.' })}</Text>}
   </SafeAreaView>;
 }

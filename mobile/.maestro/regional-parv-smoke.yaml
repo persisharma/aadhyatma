@@ -121,6 +121,10 @@ appId: com.prashantsharma.vedansh
 - assertVisible: "Next · .*"
 - assertVisible: "Read katha.*"
 - tapOn: "Read katha.*"
+# A story left part-way reopens with the resume sheet (design.md §76.1).
+- tapOn:
+    text: "Start over from the beginning"
+    optional: true
 - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "Veer Tejaji Katha"

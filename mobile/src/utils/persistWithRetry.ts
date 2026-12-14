@@ -118,7 +118,7 @@ export const bookmarksReadError: LocalizedStrings = {
   te: 'మీరు సేవ్ చేసిన శ్లోకాలను లోడ్ చేయలేకపోయాం',
 };
 export const bookmarksRetryHint: LocalizedStrings = {
-  en: 'Open Saved Verses and tap Retry before making changes.',
+  en: 'Open Saved verses and tap Retry before making changes.',
   hi: 'बदलाव करने से पहले संग्रह खोलें और फिर से कोशिश करें।',
   gu: 'ફેરફાર કરતાં પહેલાં સંગ્રહ ખોલો અને ફરી પ્રયાસ કરો.',
   kn: 'ಬದಲಾವಣೆ ಮಾಡುವ ಮೊದಲು ಸಂಗ್ರಹ ತೆರೆದು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',

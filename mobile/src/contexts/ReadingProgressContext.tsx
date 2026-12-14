@@ -26,7 +26,12 @@ type ReadingProgressContextValue = {
   getProgress: (sourceId: string) => ReadingProgress | undefined;
   /** Saved position within a specific subsection/chapter (drives subsection auto-jump). */
   getChapterProgress: (sourceId: string, chapter?: number) => ReadingProgress | undefined;
-  setProgress: (entry: ReadingProgress) => void;
+  /**
+   * Save a position. `log: false` skips the read-activity log — used by the
+   * illustrated stories (`data/storyProgress.ts`), whose namespaced ids are not
+   * library texts and must not appear in the profile's per-text reading totals.
+   */
+  setProgress: (entry: ReadingProgress, options?: { log?: boolean }) => void;
   /** Clear every subsection's saved position for a source. */
   clearProgress: (sourceId: string) => void;
   /** Clear the saved position for a single subsection/chapter, leaving siblings intact. */
@@ -155,7 +160,7 @@ export function ReadingProgressProvider({ children }: { children: React.ReactNod
   }, []);
 
   const setProgress = useCallback(
-    (entry: ReadingProgress) => {
+    (entry: ReadingProgress, options?: { log?: boolean }) => {
       if (loadingRef.current) return;
       const current = progressRef.current;
       const key = progressKey(entry.sourceId, entry.chapter);
@@ -173,7 +178,7 @@ export function ReadingProgressProvider({ children }: { children: React.ReactNod
         }
       }
       persist({ ...current, [key]: entry });
-      logReadRef.current(entry.sourceId);
+      if (options?.log !== false) logReadRef.current(entry.sourceId);
     },
     [persist]
   );

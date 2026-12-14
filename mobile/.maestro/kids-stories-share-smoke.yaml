@@ -22,6 +22,10 @@ appId: com.prashantsharma.vedansh
     centerElement: true
     visibilityPercentage: 40
 - tapOn: { id: "kids-story-durga-raktabeej" }
+# A story left part-way reopens with the resume sheet (design.md §76.1).
+- tapOn:
+    text: "Start over from the beginning"
+    optional: true
 - assertVisible: { id: "story-progress", text: "1 / 7" }
 - tapOn: "Share picture story"
 - assertVisible: "Share all pages"

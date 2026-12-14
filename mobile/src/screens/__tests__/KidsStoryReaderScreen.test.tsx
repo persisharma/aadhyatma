@@ -8,6 +8,8 @@ const mockShare = jest.fn();
 jest.mock('@/utils/shareVerse', () => ({ useShare: () => ({ share: mockShare, busy: false }) }));
 jest.mock('@/components/ShareButton', () => ({ __esModule: true, default: 'ShareButton' }));
 jest.mock('@/components/ReaderPageCounter', () => ({ __esModule: true, default: 'ReaderPageCounter' }));
+// The resume sheet has its own suite (storyResume.test.tsx); this file replaces react-native wholesale.
+jest.mock('@/components/ResumeReadingSheet', () => ({ __esModule: true, default: 'ResumeReadingSheet' }));
 // Auto-slide is covered by its own hook/button; these suites replace react-native
 // wholesale, so stub it like the other reader controls.
 jest.mock('@/components/AutoSlideButton', () => ({ __esModule: true, default: 'AutoSlideButton' }));

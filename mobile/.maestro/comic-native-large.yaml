@@ -23,6 +23,10 @@ appId: com.prashantsharma.vedansh
     element: { id: "comic-episode-bk-05" }
     centerElement: true
 - tapOn: { id: "comic-episode-bk-05" }
+# A story left part-way reopens with the resume sheet (design.md §76.1).
+- tapOn:
+    text: "Start over from the beginning"
+    optional: true
 - repeat:
     times: 1
     commands:
@@ -45,6 +49,10 @@ appId: com.prashantsharma.vedansh
     timeout: 60000
     centerElement: true
 - tapOn: { id: "comic-episode-bk-29" }
+# A story left part-way reopens with the resume sheet (design.md §76.1).
+- tapOn:
+    text: "Start over from the beginning"
+    optional: true
 - assertVisible: { id: "comic-page-bala-plan-060" }
 - repeat:
     times: 2

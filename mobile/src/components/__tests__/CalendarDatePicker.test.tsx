@@ -255,3 +255,53 @@ describe('CalendarDatePicker', () => {
     await act(async () => tree.unmount());
   });
 });
+
+// W11: the Panchang month title opens the same sheet as a month-and-year jump.
+describe('CalendarDatePicker month mode', () => {
+  const month = { mode: 'month' as const, value: '2026-12-01', minDate: '2016-01-01', maxDate: '2036-12-31' };
+
+  test('opens on the month chips and year list, with no day grid and no Confirm', async () => {
+    const { tree } = await renderPicker(month);
+    expect(exists(tree, 'December 2026')).toBe(true);
+    expect(exists(tree, 'Month October')).toBe(true);
+    expect(exists(tree, 'Year 2027')).toBe(true);
+    expect(exists(tree, 'Confirm date')).toBe(false);
+    expect(tree.root.findAll((n) => /^calendar-day-/.test(n.props.testID ?? ''))).toHaveLength(0);
+    expect(find(tree, 'Month December')!.props.accessibilityState.selected).toBe(true);
+    await act(async () => tree.unmount());
+  });
+
+  test('choosing a year keeps the sheet open; choosing a month reports its first day and closes', async () => {
+    const { tree, onSelect, onClose } = await renderPicker(month);
+    await act(async () => find(tree, 'Year 2027')!.props.onPress());
+    expect(onSelect).not.toHaveBeenCalled();
+    expect(exists(tree, 'Month October')).toBe(true);
+    await act(async () => find(tree, 'Month October')!.props.onPress());
+    expect(onSelect).toHaveBeenCalledWith('2027-10-01');
+    expect(onClose).toHaveBeenCalledTimes(1);
+    await act(async () => tree.unmount());
+  });
+
+  test('month chips are 44pt targets, and Cancel changes nothing', async () => {
+    const { StyleSheet } = jest.requireActual('react-native');
+    const { tree, onSelect, onClose } = await renderPicker(month);
+    const chip = find(tree, 'Month March')!;
+    expect(StyleSheet.flatten(chip.props.style({ pressed: false }))).toMatchObject({ minHeight: 44 });
+    await act(async () => find(tree, 'Cancel')!.props.onPress());
+    expect(onSelect).not.toHaveBeenCalled();
+    expect(onClose).toHaveBeenCalledTimes(1);
+    await act(async () => tree.unmount());
+  });
+
+  test('the birth-date picker is unchanged: a month chip there does not select or close', async () => {
+    const { tree, onSelect, onClose } = await renderPicker();
+    await act(async () => find(tree, 'August 1992, tap to change year')!.props.onPress());
+    await act(async () => find(tree, 'Month March')!.props.onPress());
+    expect(onSelect).not.toHaveBeenCalled();
+    expect(onClose).not.toHaveBeenCalled();
+    await act(async () => find(tree, 'Year 1990')!.props.onPress());
+    expect(exists(tree, 'March 1990, tap to change year')).toBe(true);
+    await act(async () => tree.unmount());
+  });
+});
+

@@ -153,6 +153,24 @@ appId: com.prashantsharma.vedansh
     selected: true
 - tapOn: "Expand calendar"
 - waitForAnimationToEnd
+# W11: the month title opens the month-and-year jump. Jump ahead a year and
+# back to prove both controls, then carry on with the arrow as before.
+- tapOn: { id: "panchang-month-title" }
+- waitForAnimationToEnd
+- assertVisible: "Choose month and year"
+- scrollUntilVisible:
+    element: { id: "calendar-year-2030" }
+    direction: UP
+- tapOn: { id: "calendar-year-2030" }
+- tapOn: { id: "calendar-month-10" }
+- waitForAnimationToEnd
+- assertVisible: "October 2030"
+- assertVisible: "Select 15 October 2030.*"
+- tapOn: { id: "panchang-month-title" }
+- waitForAnimationToEnd
+- tapOn: "Cancel"
+- waitForAnimationToEnd
+- assertVisible: "October 2030"
 - tapOn: "Next month"
 - waitForAnimationToEnd
 - tapOn: "Select 15 .*"

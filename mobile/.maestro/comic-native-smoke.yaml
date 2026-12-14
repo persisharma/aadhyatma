@@ -27,6 +27,10 @@ appId: com.prashantsharma.vedansh
     element: { id: "comic-episode-bk-06" }
     centerElement: true
 - tapOn: { id: "comic-episode-bk-06" }
+# A story left part-way reopens with the resume sheet (design.md §76.1).
+- tapOn:
+    text: "Start over from the beginning"
+    optional: true
 - assertVisible: { id: "comic-page-bala-plan-011" }
 - swipe:
     start: 85%, 45%
@@ -40,5 +44,18 @@ appId: com.prashantsharma.vedansh
 - tapOn: { id: "lang-toggle-en" }
 - assertVisible: { id: "comic-page-bala-plan-012" }
 - takeScreenshot: comic-native-vashishtha-en
+- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
+- assertVisible: { id: "comic-episodes" }
+# W10: the episode remembers its page (design.md §76.1). The card shows
+# progress, and reopening offers Resume / Start over.
+- assertVisible: { id: "comic-episode-bk-06-progress" }
+- tapOn: { id: "comic-episode-bk-06" }
+- assertVisible: "Resume reading"
+- tapOn: "Resume reading"
+- assertVisible: { id: "comic-page-bala-plan-012" }
+- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
+- tapOn: { id: "comic-episode-bk-06" }
+- tapOn: "Start over from the beginning"
+- assertVisible: { id: "comic-page-bala-plan-011" }
 - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
 - assertVisible: { id: "comic-episodes" }

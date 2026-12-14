@@ -6,7 +6,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import CatalogBackground from '@/components/CatalogBackground';
 import ReaderHeader from '@/components/ReaderHeader';
 import SearchBarField from '@/components/SearchBarField';
-import FeatureIcon from '@/components/FeatureIcon';
+import FeatureIcon, { type FeatureIconName } from '@/components/FeatureIcon';
 import CategoryCard from '@/components/CategoryCard';
 import CategoryIcon, { type CategoryIconKey } from '@/components/CategoryIcon';
 import { granthTileThumbnails, vratKathaThumbnail } from '@assets/library-thumbnails';
@@ -34,6 +34,7 @@ import {
   navigateReadingLink,
   panchangTabTarget,
 } from '@/navigation/entryRoutes';
+import { FEATURE_TOOL_DOORS, openFeatureDoor } from '@/navigation/featureDoors';
 import type { HomeStackParamList, TabParamList } from '@/navigation/types';
 import { useTheme } from '@/theme/ThemeContext';
 import { contentByLang } from '@/utils/localize';
@@ -90,17 +91,28 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
     navigation.navigate('KathaLibrary'),
   );
   const recite = (['chalisa', 'aarti', 'stotram', 'kavacham', 'ashtakam', 'suktam', 'japam'] as const).map(form);
+  const featureIcons: Record<FeatureIconName, React.ReactElement> = {
+    routine: <FeatureIcon name="routine" size={56} />,
+    sankalp: <FeatureIcon name="sankalp" size={56} />,
+    'daan-punya': <FeatureIcon name="daan-punya" size={56} />,
+    'daily-bhakti': <FeatureIcon name="daily-bhakti" size={56} />,
+    'pitru-smaran': <FeatureIcon name="pitru-smaran" size={56} />,
+    'home-widgets': <FeatureIcon name="home-widgets" size={56} />,
+    theerth: <FeatureIcon name="theerth" size={56} />,
+    'puja-vidhi': <FeatureIcon name="puja-vidhi" size={56} />,
+    jijnasa: <FeatureIcon name="jijnasa" size={56} />,
+  };
   const learning = [
     shelf('बच्चों की चित्र-कथाएँ', 'Stories for kids', 'sanskar', () => navigation.navigate('KidsStoryLibrary')),
     shelf('रामायण कॉमिक', 'Ramayan comics', 'granth', () => navigation.navigate('RamayanComic')),
     shelf('सनातन परिचय', 'Sanatan Parichay', 'granth', () => navigation.navigate('SanatanParichay')),
     shelf('देवता परिचय', 'Deities', 'deity', () => navigation.navigate('DeityIndex')),
-    shelf('तीर्थ और मंदिर', 'Temples & pilgrimages', <FeatureIcon name="theerth" size={56} />, () =>
+    shelf('तीर्थ और मंदिर', 'Temples & pilgrimages', featureIcons.theerth, () =>
       navigation.navigate('TheerthMap'),
     ),
   ];
   const rituals = [
-    shelf('पूजा विधि', 'Guided pujas', <FeatureIcon name="puja-vidhi" size={56} />, () =>
+    shelf('पूजा विधि', 'Guided pujas', featureIcons['puja-vidhi'], () =>
       navigation.navigate('VidhiCatalog'),
     ),
     shelf('भोग और नैवेद्य', 'Food offerings', 'vrat', () => setDetail('bhog')),
@@ -115,42 +127,20 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
     shelf('वास्तु मार्गदर्शन', 'Vastu guidance', 'purpose', () =>
       tabs.navigate('MoreTab', moreTabTarget('VastuDisha')),
     ),
-    shelf('आज का विधान', 'Today’s guide', <FeatureIcon name="jijnasa" size={56} />, () =>
+    shelf('आज का विधान', 'Today’s guide', featureIcons.jijnasa, () =>
       navigation.navigate('TodayVidhan'),
     ),
     shelf('सुविचार', 'Devotional reflections', 'granth', () => navigation.navigate('Suvichar')),
   ];
-  const tools = [
-    shelf('पुस्तकालय', 'Library', 'granth', () => navigation.push('ReadingLibrary')),
-    shelf('जपमाला', 'Japmala', 'japam', () =>
-      navigation.navigate('CategoryList', { categoryId: 'japam', practice: true }),
-    ),
-    shelf('कुंडली', 'Kundali', 'insight', () =>
-      tabs.navigate('PanchangTab', panchangTabTarget('PanchangHome', { initialTab: 'jyotish' })),
-    ),
-    shelf('मुहूर्त', 'Muhurat', 'muhurat', () =>
-      tabs.navigate('PanchangTab', panchangTabTarget('MuhuratFinder', undefined)),
-    ),
-    shelf('उद्देश्य', 'By purpose', 'purpose', () => navigation.navigate('BrowseByPurpose')),
-    shelf('नित्य साधना', 'Daily routine', <FeatureIcon name="routine" size={56} />, () =>
-      navigation.navigate('RoutineToday'),
-    ),
-    shelf('संकल्प', 'Practice programs', <FeatureIcon name="sankalp" size={56} />, () =>
-      navigation.navigate('SadhanaPrograms'),
-    ),
-    shelf('दान-पुण्य', 'Giving', <FeatureIcon name="daan-punya" size={56} />, () =>
-      navigation.navigate('DaanPunya'),
-    ),
-    shelf('दैनिक भक्ति', 'Daily Bhakti', <FeatureIcon name="daily-bhakti" size={56} />, () =>
-      tabs.navigate('DailyBhaktiTab'),
-    ),
-    shelf('पितृ स्मरण', 'Family remembrance', <FeatureIcon name="pitru-smaran" size={56} />, () =>
-      tabs.navigate('MoreTab', moreTabTarget('PitruSmaranList')),
-    ),
-    shelf('विजेट', 'Widgets', <FeatureIcon name="home-widgets" size={56} />, () =>
-      tabs.navigate('MoreTab', moreTabTarget('WidgetGallery')),
-    ),
-  ];
+  // The grid is the shared feature-door registry (design.md §36.1): Search reads
+  // the same list, so a tool cannot exist in one and be missing from the other.
+  const tools: Shelf[] = FEATURE_TOOL_DOORS.map((door) => ({
+    hi: door.hi,
+    en: door.en,
+    icon: typeof door.icon === 'string' ? door.icon : featureIcons[door.icon.feature],
+    testID: `feature-door-${door.id}`,
+    open: () => openFeatureDoor(navigation, door, door.id === 'library'),
+  }));
   const giving: Row[] = getDaanKathas().map((k) => ({
     hi: k.titleHi,
     en: k.titleEn,
@@ -360,6 +350,16 @@ export default function ReadingLibraryScreen({ navigation, route }: Props) {
                       onPress={kathas.open}
                     >
                       <CardSingleTitle titleHi={kathas.hi} titleEn={kathas.en} />
+                    </ListCard>
+                    {/* The Library's door to saved verses (design.md §24): pushes
+                        the list on this stack, so Back from a verse returns to it. */}
+                    <ListCard
+                      testID="library-saved-verses"
+                      style={styles.shortcut}
+                      leading={<CardThumb><CategoryIcon iconKey="granth" /></CardThumb>}
+                      onPress={() => navigation.navigate('Wishlist')}
+                    >
+                      <CardSingleTitle titleHi="संग्रह" titleEn="Saved verses" />
                     </ListCard>
                   </View>
                 </>

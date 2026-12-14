@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { FlatList, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -13,6 +13,8 @@ import { comicById } from '@/data/comics';
 import { getComicBook, comicLanguage } from '@/data/comicBooks';
 import { episodeCover } from '@/data/comicBooks/episodeCovers';
 import { useGitaLanguage } from '@/data/gita/language';
+import { useReadingProgress } from '@/contexts/ReadingProgressContext';
+import { comicEpisodeProgressId, comicEpisodeSpans, storyProgressFraction } from '@/data/storyProgress';
 import { useTheme } from '@/theme/ThemeContext';
 import { authoredByLang, pick } from '@/utils/localize';
 import type { HomeStackParamList } from '@/navigation/types';
@@ -26,6 +28,10 @@ export default function ComicChaptersScreen({ navigation, route }: NativeStackSc
   const comic = comicById(route.params.comicId);
   const book = getComicBook(route.params.comicId);
   const episodes = book?.episodes ?? [];
+  // Per-episode reading progress (design.md §76.1).
+  const { progress: savedPages, getChapterProgress } = useReadingProgress();
+  const spans = useMemo(() => new Map((book ? comicEpisodeSpans(book) : []).map(span => [span.episodeId, span])), [book]);
+  const listExtra = useMemo(() => ({ lang, savedPages }), [lang, savedPages]);
   const kanda = comic?.kanda;
   const scope = kanda ? pick(lang, {
     hi: `${episodes.length} प्रसंग · वाल्मीकि रामायण के ${kanda.hi} की चित्र-कथा। श्लोक-दर-श्लोक अनुवाद नहीं है।`,
@@ -53,7 +59,7 @@ export default function ComicChaptersScreen({ navigation, route }: NativeStackSc
       right={listingShare ? <ShareButton busy={shareBusy} accessibilityLabel="Share episode listing" accessibilityHint="Share the complete episode list as post, Story, or Reel cards" onPress={() => void share(listingShare, lang)} /> : null}
     />
     <View style={{ paddingBottom: spacing.md }}><LanguageToggle /></View>
-    <FlatList testID="comic-episodes" data={episodes} extraData={lang} keyExtractor={episode => episode.id}
+    <FlatList testID="comic-episodes" data={episodes} extraData={listExtra} keyExtractor={episode => episode.id}
       contentContainerStyle={{ paddingHorizontal: spacing.readingGutter, paddingBottom: spacing.md, gap: spacing.md }}
       initialNumToRender={4} maxToRenderPerBatch={4} windowSize={5}
       ListHeaderComponent={episodes.length ? <ListingScope testID="comic-scope">{scope}</ListingScope> : null}
@@ -61,11 +67,13 @@ export default function ComicChaptersScreen({ navigation, route }: NativeStackSc
       renderItem={({ item: episode, index }) => {
         const cover = episodeCover(episode);
         const title = episode[language].title;
+        const span = spans.get(episode.id);
         return <ListingCard
           testID={`comic-episode-${episode.id}`}
           eyebrow={`${pick(lang, { hi: 'प्रसंग', en: 'Episode', gu: 'પ્રસંગ', kn: 'ಪ್ರಸಂಗ', mr: 'प्रसंग', te: 'ప్రసంగం' })} ${index + 1}`}
           title={title}
           meta={`${episode.panels.length} ${pick(lang, { hi: 'पृष्ठ', en: 'pages', gu: 'પૃષ્ઠ', kn: 'ಪುಟಗಳು', mr: 'पाने', te: 'పేజీలు' })}`}
+          progress={span ? storyProgressFraction(getChapterProgress(comicEpisodeProgressId(route.params.comicId, episode.id)), span.count) : undefined}
           thumbnail={<ComicArt compact fill panel={cover.panel} comicId={route.params.comicId} focusX={cover.focusX} label={title} />}
           onPress={() => navigation.navigate('ComicReader', { comicId: route.params.comicId, episodeId: episode.id })}
         />;

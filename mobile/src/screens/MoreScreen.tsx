@@ -366,11 +366,11 @@ export default function MoreScreen({ navigation }: Props) {
                 />
                 <SettingsRow
                   icon="saved"
-                  label={pick(lang, { hi: 'संग्रह', en: 'Wishlist', gu: 'સંગ્રહ', kn: 'ಸಂಗ್ರಹ', mr: 'संग्रह', te: 'సంగ్రహం' })}
+                  label={pick(lang, { hi: 'संग्रह', en: 'Saved verses', gu: 'સંગ્રહ', kn: 'ಸಂಗ್ರಹ', mr: 'संग्रह', te: 'సంగ్రహం' })}
                   labelFontFamily={labelFont}
                   state={`${bookmarks.length}`}
                   onPress={() => navigation.navigate('Wishlist')}
-                  accessibilityLabel={`Wishlist, ${bookmarks.length} verse${bookmarks.length !== 1 ? 's' : ''} saved`}
+                  accessibilityLabel={`Saved verses, ${bookmarks.length} verse${bookmarks.length !== 1 ? 's' : ''} saved`}
                 />
                 {/* कुल परम्परा (PRD-29 Part B) — the family record; state names
                     the saved kuldev once one is chosen. */}
