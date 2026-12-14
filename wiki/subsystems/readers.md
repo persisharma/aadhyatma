@@ -9,6 +9,8 @@ status: current
 
 ## Summary
 
+**14 December 2026.** OnboardingSetupSheet previews the chosen script and size immediately. The optional `passage` in ReadingSizePickerSheet previews Sanatan prose using the meaning token. Settings retains the verse sample. Both use the same font scale preference.
+
 Ramcharitmanas uses 109 lazy chapter payloads under seven kand groups. The shelf,
 search, routine and reading progress all use `ramcharitmanas` plus the global part ID.
 The selector and the printed doha numbers are display coordinates. Episode titles

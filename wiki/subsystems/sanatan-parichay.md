@@ -9,6 +9,8 @@ status: current
 
 ## Summary
 
+**14 December 2026.** SanatanParichayScreen shows real page completion, time estimates and saved state. Search aliases and suggestions use published topics. SanatanReaderScreen shares ReadingSizePickerSheet, toggles ReaderFocus while mounted and keeps per-page notes under `@vedansh/sanatan-note-v1/`. PageNote is separate from authored prose, audio and share payloads. SwastikaGuide presents one drawing step at a time. Forward turns update progress and resume atomically.
+
 > **Gotcha / update (18 Nov 2026):** the figure page's visual is a **painted teaching
 > plate** (R2, prefix `sanatan-learning`), not an SVG schematic. 13 concepts × {hi,en}
 > = 26 webp; `lessonArtLang` maps hi+gu→hi plate, en+kn→en plate. `ExploreDiagram`
