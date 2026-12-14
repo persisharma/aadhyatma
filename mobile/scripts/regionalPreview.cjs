@@ -1,3 +1,4 @@
+const { Buffer } = require('node:buffer');
 // Local editorial previews only. Treat the downloaded pack as data, never as
 // modules. Never overwrite canonical text, recitation, or an existing edition.
 const { createHash } = require('node:crypto');

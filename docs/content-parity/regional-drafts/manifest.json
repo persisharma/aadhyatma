@@ -413,6 +413,20 @@
       "kn": 701,
       "mr": 701,
       "te": 701
+    },
+    "ramcharitmanas": {
+      "passages": 6161,
+      "gu": 6161,
+      "kn": 6161,
+      "mr": 6161,
+      "te": 6161
+    },
+    "valmiki-ramayan": {
+      "passages": 11363,
+      "gu": 11363,
+      "kn": 11363,
+      "mr": 11363,
+      "te": 11363
     }
   },
   "parts": {
@@ -421,6 +435,29 @@
     "readings-03.json.gz": "24cfa0db63a4befecf68dcb1e4aa0098b7c518c4d79ec3509e70d66192ec988a",
     "readings-04.json.gz": "80d2fc3df30706701508ea39378542b41b49872c9d478a67b0c037256673ceee",
     "sundarkand.json.gz": "d42ae2c44bc47c68482f8c50bf1afd7e78688902b1c2448fc1cecb5ed7802ea1",
-    "gita.json.gz": "a789477996a7d864d5f34f0fd0942f909b055404377d9361fdf95dea1d8aba37"
+    "gita.json.gz": "a789477996a7d864d5f34f0fd0942f909b055404377d9361fdf95dea1d8aba37",
+    "ramcharitmanas-01.json.gz": "4ec4f3d3bf257ab355eef66a381dba73e7e393566c6ca68b91ef80a6a2933ec4",
+    "ramcharitmanas-02.json.gz": "94a9e8d799f5c1b43ceba43bf8fa3687fb04a431c9b2e24f173fdad4f8d2fc23",
+    "ramcharitmanas-03.json.gz": "02d89d00f5f737ec2b56c2d12cf034dbca167085b3f5b8b3d7b434bc2ba31006",
+    "ramcharitmanas-04.json.gz": "1c30a6356b99eee225ea6f7fe4a3a8fcb258e76257c2f09cee1495b483108e16",
+    "ramcharitmanas-05.json.gz": "474ad517128b5545ffb5ce0e57030454d6c4e4bdee6ecfca638015264c643ae4",
+    "ramcharitmanas-06.json.gz": "a86f0ca0778d60e8dbeaacb47cefdf74345ed8a19a94f9b08073183ce49fed3c",
+    "ramcharitmanas-07.json.gz": "ea7e3be9c22fb7504b468edd014220ae9a50ffae2068d2e11745acdf31602544",
+    "ramcharitmanas-08.json.gz": "d0485f3055f071abf41d0239efb1c692fe7a72ccaf24460cf879eac2121e4ba5",
+    "valmiki-ramayan-01.json.gz": "1d1f167e85676b9c481ea50727c7b5d8bf0e7cf32330359e8a79109497ae9dc4",
+    "valmiki-ramayan-02.json.gz": "4c119292e80cec3262b383c171a07a657857fbbc90268b5c4b32c073b3378870",
+    "valmiki-ramayan-03.json.gz": "3ebb308c84822c6323b424aff5660dad1401958e327fefcf4198936f5abf5175",
+    "valmiki-ramayan-04.json.gz": "8452520a15e7cfaa7a1c2dae1c5d3ae761e199023888134ad309808ced06e532",
+    "valmiki-ramayan-05.json.gz": "2f8dc9d84f79504231ebfdcdb8cc7a5dc53c4f515dc34cac319045f491cfc5ad",
+    "valmiki-ramayan-06.json.gz": "453ccfc8bc0a2899cd6c3a3d6f400b872c7e3aad2232ad0c15b4fe3b72c680f3",
+    "valmiki-ramayan-07.json.gz": "220a7cb57d08bc0e98a872577874d3d64c1fb589c5e9056d6a3ee8cfcca97b08",
+    "valmiki-ramayan-08.json.gz": "7dd17a6d33a1f6ab71e067f8122b4cc6d14eb932fba9a5dc62ae9cb8c6bd73aa",
+    "valmiki-ramayan-09.json.gz": "6c0defae79421b4e238cf7e36f5463bd5989ee890b0acea73991d3bdd14a28e8",
+    "valmiki-ramayan-10.json.gz": "1646496eaa46842e8ffe036fc16ba24e5b105528a7e3687dca39e3904a74f769",
+    "valmiki-ramayan-11.json.gz": "8b3de3b0acffef27dab2f78d3f555c98424f5f3c2da041b93449c5998a189f3a",
+    "valmiki-ramayan-12.json.gz": "d44efa4db8af7f57ab9e9d92dfe2c5ad5134e3da7c9061931241d5dbe703e3a7",
+    "valmiki-ramayan-13.json.gz": "41ed095dfcc5561e0478136aaae27e7fd7a599d894112462befc8d0f02008151",
+    "valmiki-ramayan-14.json.gz": "39784013231d32e7889eb62a38080cd55e64b0593441c034f2d2fdaf451a6e00",
+    "valmiki-ramayan-15.json.gz": "fb63fdfb2aa391c961dda2a2959c2d399ebcb7ab40b3b3335b25789adb770073"
   }
 }
