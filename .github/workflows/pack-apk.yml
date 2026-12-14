@@ -5,6 +5,12 @@ on:
     paths: [.github/workflows/pack-apk.yml]
 permissions:
   contents: read
+env:
+  APP_HEAD: 1193ff2f562056d2b1249c5a87500d155dc1e17d
+  CI: '1'
+  MAESTRO_CLI_NO_ANALYTICS: 'true'
+  MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED: 'true'
+  MAESTRO_DRIVER_STARTUP_TIMEOUT: '300000'
 jobs:
   fixture:
     runs-on: ubuntu-latest
@@ -54,7 +60,15 @@ jobs:
           z=zipfile.ZipFile("test.apk")
           bundle=z.read("assets/index.android.bundle")
           assert b'VedanshContentPacks' in bundle and b'openPart' in bundle
-          assert not any(p.endswith(('.map','.jks','.keystore','.pem')) for p in z.namelist())
+          import hashlib, pathlib
+          for p in z.namelist():
+              if p.endswith('expo-root.pem'):
+                  known=pathlib.Path('../mobile/node_modules/expo-updates/android/src/main/certificates/expo-root.pem').read_bytes()
+                  assert z.read(p)==known and hashlib.sha256(known).hexdigest()=='901e7b0da287ca154fc09d982d37769b09ee291255b239265b5b0a8b75165baa'
+                  print('Matched Expo public update root:',p)
+              else:
+                  assert not p.lower().endswith(('.map','.jks','.keystore','.pem','.key','.p12')),p
+          assert not any(b'-----BEGIN PRIVATE KEY-----' in z.read(p) for p in z.namelist() if p.startswith('assets/') and p!='assets/index.android.bundle')
           print('Protected reader module found, no maps or private key files')
           PY
       - uses: actions/upload-artifact@v4
@@ -63,3 +77,67 @@ jobs:
           path: fixture/
           retention-days: 1
           if-no-files-found: error
+  android:
+    needs: fixture
+    runs-on: ubuntu-latest
+    timeout-minutes: 115
+    strategy:
+      fail-fast: false
+      max-parallel: 11
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    env:
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            mobile/.maestro
+            mobile/scripts
+            qa
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install pinned Maestro
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://github.com/mobile-dev-inc/Maestro/releases/download/cli-2.12.1/maestro.zip -o "$RUNNER_TEMP/maestro.zip"
+          echo "54dbb0716425626604973cbb374c585ca30272375d9ce15177a1152765ddd9d7  $RUNNER_TEMP/maestro.zip" | shasum -a 256 -c -
+          unzip -q "$RUNNER_TEMP/maestro.zip" -d "$RUNNER_TEMP/tools"
+          echo "$RUNNER_TEMP/tools/maestro/bin" >> "$GITHUB_PATH"
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: pack-test-emulator
+          path: fixture
+      - name: Verify APK origin and enable emulator acceleration
+        run: |
+          test "$(cat fixture/head)" = "$APP_HEAD"
+          (cd fixture && sha256sum -c sha)
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run the test fixture in the emulator
+        uses: ReactiveCircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_2
+          disable-animations: true
+          working-directory: mobile
+          script: bash ../qa/run.sh android emulator-5554
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-journeys-${{ matrix.shard }}
+          path: |
+            evidence/**/*.png
+            evidence/**/*.txt
+            evidence/**/result.xml
+            evidence/**/result.log
+            evidence/**/crash.log
+          retention-days: 3
+          if-no-files-found: warn
