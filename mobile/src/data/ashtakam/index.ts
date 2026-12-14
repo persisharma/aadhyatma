@@ -18,6 +18,9 @@ import shaniAshtakam from './shani-ashtakam.json';
 import kalikaAshtakam from './kalika-ashtakam.json';
 import rudrashtakam from './rudrashtakam.json';
 
+import type { AshtakamId } from './ids';
+export { ashtakamIds, type AshtakamId } from './ids';
+
 export type AshtakamVerse = {
   id: string;
   number: number;
@@ -32,23 +35,6 @@ export type AshtakamVerse = {
   meaningMr?: string;
   meaningTe?: string;
 };
-
-export type AshtakamId =
-  | 'lingashtakam'
-  | 'madhurashtakam'
-  | 'achyutashtakam'
-  | 'mahalakshmi-ashtakam'
-  | 'surya-ashtakam'
-  | 'radhashtakam'
-  | 'subrahmanya-ashtakam'
-  | 'gangashtakam'
-  | 'bhavani-ashtakam'
-  | 'narasimha-ashtakam'
-  | 'datta-ashtakam'
-  | 'shani-ashtakam'
-  | 'kalika-ashtakam'
-  | 'rudrashtakam'
-  | 'kalabhairav-ashtakam';
 
 export type AshtakamPayload = {
   id: AshtakamId;
@@ -158,24 +144,6 @@ const registry: Record<Exclude<AshtakamId, 'kalabhairav-ashtakam'>, AshtakamPayl
     verses: rudrashtakam.verses,
   },
 };
-
-export const ashtakamIds: readonly AshtakamId[] = [
-  'lingashtakam',
-  'madhurashtakam',
-  'achyutashtakam',
-  'mahalakshmi-ashtakam',
-  'surya-ashtakam',
-  'radhashtakam',
-  'subrahmanya-ashtakam',
-  'gangashtakam',
-  'bhavani-ashtakam',
-  'narasimha-ashtakam',
-  'datta-ashtakam',
-  'shani-ashtakam',
-  'kalika-ashtakam',
-  'rudrashtakam',
-  'kalabhairav-ashtakam',
-];
 
 export function getAshtakam(id: string | undefined): AshtakamPayload {
   if (id === 'kalabhairav-ashtakam') return require('./kalabhairav-ashtakam.json') as AshtakamPayload;
