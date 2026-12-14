@@ -187,7 +187,7 @@ export default function BackupScreen({ navigation }: Props) {
           <Label muted>
             {t(
               'फ़ाइल एन्क्रिप्टेड नहीं है। निजी स्थान पर रखें। निजी नोट फ़ोन पर रहते हैं।',
-              'The file is unencrypted. Save it privately. Private notes stay on this phone.',
+              'The file is unencrypted. Save it privately. Private notes are excluded.',
             )}
           </Label>
           <Action disabled={busy !== 'none'} testID="backup-family" onPress={() => setFamily((f) => !f)}>

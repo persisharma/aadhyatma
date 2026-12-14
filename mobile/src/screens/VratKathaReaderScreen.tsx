@@ -62,6 +62,8 @@ export default function VratKathaReaderScreen({ navigation, route }: Props) {
   const at=sections.findIndex(s=>s.id===saved?.page);
   const unread=nextUnread(sections,saved);
   const [active,setActive]=useState('');
+  // Dismissing the prompt does not mean restarting the reading.
+  const [dismissed,setDismissed]=useState('');
   const total = sections.length;
   const [currentIndex, setCurrentIndex] = useState(0);
   const listRef = useRef<FlatList<KathaContentSection>>(null);
@@ -203,7 +205,7 @@ export default function VratKathaReaderScreen({ navigation, route }: Props) {
             </View>
           </>
         )}
-       {!citation&&active!==key&&at>0&&<Sheet title={title} close={()=>setActive(key)}>
+       {!citation&&active!==key&&dismissed!==key&&at>0&&<Sheet title={title} close={()=>setDismissed(key)}>
           <Label heading>{kathaTitle(lang,sections[at])}</Label>
           <Action primary onPress={()=>choose(at)}>{t('resume')+' · '+(at+1)+' / '+total}</Action>
           {unread&&<Action onPress={()=>choose(sections.indexOf(unread as KathaContentSection))}>{t('unread')}</Action>}

@@ -1,5 +1,12 @@
 import { backupEntryForKey } from './registry';
 import { BACKUP_VERSION, type BackupEnvelope, type BackupValue, decodeStoredValue } from './envelope';
+import { readRoutines, readDone, readCelebration } from '../data/routine/decode';
+const routines = new Map<string, (raw: string) => unknown>([
+  ['@vedansh/routines', readRoutines],
+  ['@vedansh/routine-done', readDone],
+  ['@vedansh/routine-celebrated', readCelebration],
+]);
+const passages = '@vedansh/passage-resume-v1';
 const progress = '@vedansh/reading-progress';
 const bookmarks = '@vedansh/bookmarks';
 export function withoutFamily(file: BackupEnvelope, include: boolean): BackupEnvelope {
@@ -32,6 +39,10 @@ export function validateSnapshot(file: BackupEnvelope) {
     const raw = decodeStoredValue(val);
     if (raw.length > 1500000 || /"(?:__proto__|prototype|constructor)"\s*:/.test(raw)) return false;
     const v = 'json' in val ? val.json : val.raw;
+    const decode = routines.get(key);
+    if (decode) {
+      try { decode(raw); return true; } catch { return false; }
+    }
     if (key === bookmarks)
       return (
         Array.isArray(v) &&
@@ -57,13 +68,13 @@ export function validateSnapshot(file: BackupEnvelope) {
             (id === p.sourceId || (p.chapter !== undefined && id === p.sourceId + '::' + p.chapter)),
         )
       );
-    if (key === '@vedansh/passage-resume-v1')
+    if (key === passages)
       return (
         record(v) &&
-        Object.values(v).every(
-          (p) =>
+        Object.entries(v).every(
+          ([id,p]) => /^(story|katha):.+/.test(id) &&
             record(p) &&
-            typeof p.page === 'string' &&
+            typeof p.page === 'string' && p.page.length > 0 &&
             Array.isArray(p.visited) &&
             p.visited.every((x) => typeof x === 'string'),
         )
@@ -120,7 +131,7 @@ export function reconcile(phone: BackupEnvelope, file: BackupEnvelope, choices: 
       if (items.size > old.json.length)
         entries[key] = { json: [...items.values()].sort((a, b) => b.savedAt - a.savedAt) };
     } else if (
-      key === progress &&
+      (key === progress || key === passages) &&
       'json' in old &&
       'json' in value &&
       record(old.json) &&
@@ -130,6 +141,14 @@ export function reconcile(phone: BackupEnvelope, file: BackupEnvelope, choices: 
       for (const [id, p] of Object.entries(value.json)) {
         const here = combined[id];
         if (record(here) && record(p)) {
+          if (key === passages && Array.isArray(here.visited) && Array.isArray(p.visited)) {
+            if (here.page !== p.page) {
+              conflicts.push({key, id, phone:String(here.page), file:String(p.page)});
+            }
+            const selected = choices.has(id) ? p : here;
+            combined[id] = {...selected, visited:[...new Set([...here.visited,...p.visited])]};
+            continue;
+          }
           if (here.verseIndex === p.verseIndex) continue;
           conflicts.push({
             key,

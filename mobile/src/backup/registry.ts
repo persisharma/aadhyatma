@@ -63,7 +63,7 @@ export const BACKUP_KEYS: readonly BackupKeyEntry[] = [
   { key: '@vedansh/japam-controls', group: 'preferences', labelHi: 'साधना', labelEn: 'japam controls' },
   { key: '@vedansh/japam-sankalp', group: 'practice', labelHi: 'साधना', labelEn: 'japam sankalp' },
   { key: '@vedansh/japam-style', group: 'preferences', labelHi: 'साधना', labelEn: 'japam style' },
-  { key: '@vedansh/passage-resume-v1', group: 'practice', labelHi: 'साधना', labelEn: 'passage resume v1' },
+  { key: '@vedansh/passage-resume-v1', group: 'practice', labelHi: 'कथा प्रगति', labelEn: 'Story progress' },
   { key: '@vedansh/read-coverage', group: 'practice', labelHi: 'साधना', labelEn: 'read coverage' },
   {
     key: '@vedansh/reading-options-v1',

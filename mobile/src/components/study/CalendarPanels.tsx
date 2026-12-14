@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { AppState, Linking, View, Platform } from 'react-native';
+import { AppState, View, Platform } from 'react-native';
 import { useGitaLanguage } from '@/data/gita/language';
 import { usePanchangLocation } from '@/contexts/PanchangLocationContext';
 import { contentByLang } from '@/utils/localize';
@@ -81,7 +81,7 @@ export function DateExplanation({
   const { lang } = useGitaLanguage();
   const t = useCopy();
   const [sources, setSources] = useState(false);
-  const [error, setError] = useState(false);
+
   const info = occasionAnchor(rule, p);
   if (!info) return null;
   const { anchor, tithi } = info;
@@ -111,7 +111,7 @@ export function DateExplanation({
         <ObservanceArtwork rule={rule} size={78} variant="today" />
         <Label heading>{text(rule.nameHi, rule.nameEn)}</Label>
       </View>
-      <Label>{occasionReason(rule, p, lang)}</Label>
+
       {events
         .sort((a, b) => a.at - b.at)
         .map((e, j) => (
@@ -128,13 +128,8 @@ export function DateExplanation({
             {text('सूर्योदय', 'Sunrise')} {formatClock(p.sunrise)} · {text('सूर्यास्त', 'Sunset')}{' '}
             {formatClock(p.sunset)}
           </Label>
+          <Label>{occasionReason(rule, p, lang)}</Label>
           <Label muted>Vedansh Panchang · {place}</Label>
-          {rule.sourceUrl?.startsWith('https://') && (
-            <Action onPress={() => void Linking.openURL(rule.sourceUrl).catch(() => setError(true))}>
-              {rule.sourceUrl}
-            </Action>
-          )}
-          {error && <Label>{t('failed')}</Label>}
         </Panel>
       )}
       <Action primary onPress={open}>

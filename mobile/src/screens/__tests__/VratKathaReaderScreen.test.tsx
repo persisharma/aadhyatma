@@ -78,3 +78,29 @@ test('shows a graceful message for an unknown kathaId', () => {
   const text = renderKatha('does-not-exist-katha', 'en');
   assert.match(text, /not available/i);
 });
+
+test('dismiss keeps the saved Katha position and only explicit restart writes page one',async()=>{
+ const {places}=require('@/components/study/localStore');
+ const storage=require('@react-native-async-storage/async-storage');
+ const kathaId='satyanarayana-vrat-katha';
+ const key='katha:'+kathaId;
+ const sections=getKathaContent(kathaId)!.sections;
+ const saved={page:sections[2].id,visited:[sections[2].id]};
+ await places.change(key,()=>saved);
+ const mount=async()=>{
+   let tree!:TestRenderer.ReactTestRenderer;
+   const route={key:'r',name:'VratKathaReader',params:{kathaId}} as Props['route'];
+   await act(async()=>{tree=TestRenderer.create(<GitaLanguageProvider initialLang="en"><ShareProvider>
+     <VratKathaReaderScreen navigation={navigation} route={route}/>
+   </ShareProvider></GitaLanguageProvider>)});
+   return tree;
+ };
+ for(const label of ['Close','Start again']){
+   const tree=await mount();
+   await act(async()=>{tree.root.findAll(n=>n.props.accessibilityLabel===label && typeof n.props.onPress==='function')[0].props.onPress()});
+   const writes=storage.setItem.mock.calls.filter(([k]:string[])=>k==='@vedansh/passage-resume-v1');
+   const last=JSON.parse(writes[writes.length-1][1])[key];
+   expect(last.page).toEqual(label==='Close'?saved.page:sections[0].id);
+   await act(async()=>tree.unmount());
+ }
+});
