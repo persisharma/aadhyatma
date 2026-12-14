@@ -31,7 +31,7 @@ function completedEdition(id: string) {
 let complete = 0;
 let pages = 0;
 for (const { id, verseCount } of readings) {
-  if (verseCount <= 5 || id === 'hanuman-chalisa') {
+  if (verseCount <= 6 || id === 'hanuman-chalisa') {
     const edition = completedEdition(id);
     assert.ok(edition, 'No reader registered for ' + id);
     assert.equal(edition.verses.length, verseCount, id);
