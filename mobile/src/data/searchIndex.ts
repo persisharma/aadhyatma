@@ -1,10 +1,8 @@
 /**
  * On-device search index for the entire Vedansh library (PRD-03).
  *
- * Bundle-only: the index is built at runtime from the same bundled data the
- * readers already load. No network, no external service. Index construction
- * is lazy (first call to {@link getSearchIndex}) so it doesn't impact cold
- * boot.
+ * Metro ships an offline snapshot compiled from the same data as the readers.
+ * Unpack it lazily. Dev, tests and recovery use the canonical builders below.
  *
  * Adding a new section: see RULEBOOK §7. If the section uses the standard
  * `lines`/`linesEn` or `sanskrit`/`linesEn`/`transliteration` field shape it
@@ -12,6 +10,8 @@
  * with a novel verse shape needs a new branch in {@link entryUnits}.
  */
 
+import { snapshot } from './searchSnapshot';
+import { createLookup, readVerses, SEARCH_SCHEMA, unpack, type SearchSnapshot } from './searchPostings';
 import { library, type LibraryEntry } from './texts';
 import { readingLinks } from './readingLinks';
 import { getKathaLibrary } from '../panchang/vratCatalog';
@@ -186,6 +186,8 @@ export type SearchIndex = {
   sections: readonly SearchSectionEntry[];
   deities: readonly SearchDeityEntry[];
   verses: readonly SearchVerseEntry[];
+  partial?: boolean;
+  lookup?: ReturnType<typeof createLookup>;
 };
 
 export type SearchHit<E extends SearchEntry = SearchEntry> = {
@@ -203,6 +205,26 @@ export type SearchResults = {
 };
 
 let cached: SearchIndex | null = null;
+let directory: SearchIndex | null = null;
+let active = snapshot?.schema === SEARCH_SCHEMA ? snapshot : null;
+
+/** Small title directory on the first render. Verse data is deliberately
+ * absent until an asynchronous slice is ready. Never expose a mutable array. */
+export function searchProgress(): SearchIndex {
+  if (cached) return cached;
+  if (!directory) {
+    if (active) {
+      try {
+        const titles = unpack<Pick<SearchIndex, 'sections' | 'deities'>>(active.directory());
+        directory = { ...titles, partial: true, verses: [], lookup: createLookup(active) };
+      } catch {
+        active = null;
+      }
+    }
+    directory ??= { sections: buildSectionEntries(), deities: buildDeityEntries(), partial: true, verses: [] };
+  }
+  return pending?.verses.length ? { ...directory, verses: pending.verses.slice() } : directory;
+}
 
 /**
  * The index is built by ONE resumable job, shared by every caller.
@@ -216,6 +238,13 @@ type PendingBuild = { verses: SearchVerseEntry[]; units: Generator<void, void, v
 let pending: PendingBuild | null = null;
 
 function* verseUnits(verses: SearchVerseEntry[]): Generator<void, void, void> {
+  if (active) {
+    for (const verse of readVerses(active)) {
+      verses.push(verse);
+      yield;
+    }
+    return;
+  }
   for (const entry of indexableEntries()) {
     yield* entryUnits(verses, entry);
     yield;
@@ -229,6 +258,7 @@ function* verseUnits(verses: SearchVerseEntry[]): Generator<void, void, void> {
 function advance(budgetMs: number): boolean {
   if (cached) return true;
   if (!pending) {
+    searchProgress();
     const verses: SearchVerseEntry[] = [];
     pending = { verses, units: verseUnits(verses) };
   }
@@ -236,7 +266,8 @@ function advance(budgetMs: number): boolean {
   try {
     for (;;) {
       if (pending.units.next().done) {
-        cached = { sections: buildSectionEntries(), deities: buildDeityEntries(), verses: pending.verses };
+        const { sections, deities, lookup } = directory!;
+        cached = { sections, deities, verses: pending.verses, lookup };
         pending = null;
         return true;
       }
@@ -248,6 +279,13 @@ function advance(budgetMs: number): boolean {
     // with no error at all. Starting over means a broken corpus fails loudly
     // every time, exactly as the old single-pass build did.
     pending = null;
+    // A broken snapshot cannot safely supply postings for a different set
+    // of rows. Start clean from the canonical readers on the next slice.
+    if (active) {
+      active = null;
+      directory = null;
+      return advance(budgetMs);
+    }
     throw error;
   }
 }
@@ -287,11 +325,16 @@ export const SEARCH_SLICE_BUDGET_MS = 8;
  */
 export async function warmSearchIndex(
   yieldToUI: () => Promise<void> = () => Promise.resolve(),
-  budgetMs: number = SEARCH_SLICE_BUDGET_MS
+  budgetMs: number = SEARCH_SLICE_BUDGET_MS,
+  progress?: (partial: SearchIndex) => void,
 ): Promise<SearchIndex> {
+  let last = -Infinity;
   while (!cached) {
     await yieldToUI();
-    advance(budgetMs);
+    if (!advance(budgetMs) && progress && Date.now() - last >= 80) {
+      last = Date.now();
+      progress(searchProgress());
+    }
   }
   return cached;
 }
@@ -301,7 +344,9 @@ export async function warmSearchIndex(
  * Index construction is deterministic from bundled data, so there is no
  * correctness reason to invalidate at runtime.
  */
-export function _resetSearchIndexForTest(): void {
+export function _resetSearchIndexForTest(source: SearchSnapshot | null = snapshot): void {
+  active = source?.schema === SEARCH_SCHEMA ? source : null;
+  directory = null;
   cached = null;
   pending = null;
 }
@@ -1164,7 +1209,16 @@ export function runSearch(rawQuery: string, index = getSearchIndex()): SearchRes
 
   const sections = scoreList(index.sections, q);
   const deities = scoreList(index.deities, q);
-  const versesAll = scoreList(index.verses, q);
+  let versesAll: SearchHit<SearchVerseEntry>[];
+  try {
+    versesAll = index.lookup
+      ? index.lookup(index.verses, q, VERSE_RESULT_CAP + 1)
+      : scoreList(index.verses, q);
+  } catch (error) {
+    if (!index.lookup) throw error;
+    // Damaged postings must never prevent access to available reader text.
+    versesAll = scoreList(index.verses, q);
+  }
   // Exact references need only one chapter; the background index keeps the curated readings.
   const canonicalQuery = rawQuery.trim().replace(/[०-९૦-૯౦-౯೦-೯]/g, digit => {
     const localizedDigits = '०१२३४५६७८९૦૧૨૩૪૫૬૭૮૯౦౧౨౩౪౫౬౭౮౯೦೧೨೩೪೫೬೭೮೯';

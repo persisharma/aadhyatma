@@ -18,7 +18,7 @@ import { isConstrainedDevice } from '@/utils/devicePace';
  * Depth 2, because Search opens directly from Home and is one of the likeliest
  * first taps. Two things keep it off the screen the user is looking at:
  *
- *   - The build runs in ~8 ms slices (one chapter or one temple per unit), each
+ *   - The build runs in ~8 ms slices (compressed chunks in production), each
  *     behind `InteractionManager` plus a one-frame gap, so it never holds the
  *     thread for a frame.
  *   - It runs ALONGSIDE the walk rather than inside it: `load` starts the job
@@ -29,14 +29,8 @@ import { isConstrainedDevice } from '@/utils/devicePace';
  * over at a foreground pace (`screens/_useSearchIndex.ts`); nothing is built
  * twice.
  *
- * NOT ON A CONSTRAINED PHONE. The build pulls every Gītā chapter and the rest
- * of the indexed corpora into memory and keeps the index for the life of the
- * process, on every launch, whether or not the user ever searches. Where the
- * launch bundle itself was slow to evaluate (`utils/devicePace`) that is several
- * seconds of sliced JS-thread work competing with whatever the user is doing.
- * There the index is built when Search opens — the same foreground path a user
- * who beats the warm-up has always taken, which renders at once and shows
- * "preparing" until the index lands.
+ * On constrained phones defer decompression and retained index memory
+ * until Search opens. The title directory still works before the first slice.
  */
 const SEARCH_SLICE_GAP_MS = 16;
 

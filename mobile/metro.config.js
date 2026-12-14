@@ -23,8 +23,19 @@ config.resolver.assetExts.push('txt');
 // corpus module asks for `./corpusSource`; for such a runtime that one request is answered by
 // `corpusSource.inbundle.ts`, and the part files never enter the graph.
 const delivery = valmikiCorpusDelivery(require('./app.json').expo.version);
+// Generate once before Metro crawls the tree, so the content-addressed file
+// exists on clean CI/EAS exports too. Dev and tests use live reader data.
+const searchFile = process.env.NODE_ENV === 'production'
+  ? require('node:child_process').execFileSync(process.execPath,
+      ['--import', 'tsx', require.resolve('./scripts/build-search.ts')],
+      { cwd: __dirname, encoding: 'utf8' }).trim()
+  : null;
 const resolveBefore = config.resolver.resolveRequest;
 config.resolver.resolveRequest = (context, moduleName, platform) => {
+  if (searchFile && !context.dev && moduleName === './searchSnapshot' &&
+      context.originModulePath.replace(/\\/g, '/').endsWith('/src/data/searchIndex.ts')) {
+    return { type: 'sourceFile', filePath: searchFile };
+  }
   if (process.env.VEDANSH_DARSHAN_E2E === '1' && context.dev) {
     const path = require('node:path');
     if (moduleName === './ChannelYouTubeFrame' && context.originModulePath.endsWith('/components/video/DockedYouTubePlayer.tsx'))
