@@ -3,6 +3,8 @@ import { test } from 'node:test';
 import {
   getSearchIndex,
   peekSearchIndex,
+  searchProgress,
+  type SearchIndex,
   warmSearchIndex,
   runSearch,
   _resetSearchIndexForTest,
@@ -112,4 +114,70 @@ test('search works off a warmed index', async () => {
   const index = await warmSearchIndex();
   const res = runSearch('हनुमान', index);
   assert.ok(res.sections.length > 0, 'expected section hits from the warmed index');
+});
+
+test('release snapshot preserves all search fields, rankings, caps and progressive lookup', async () => {
+  const { compileSearch } = await import('../../../scripts/build-search');
+  const { mkdtempSync, writeFileSync, rmSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const folder = mkdtempSync(join(tmpdir(), 'vedansh-search-'));
+  try {
+    _resetSearchIndexForTest(null);
+    const original = getSearchIndex();
+    const built = compileSearch(original);
+    const path = join(folder, 'snapshot.cjs');
+    writeFileSync(path, built.source);
+    const data: import('../searchPostings').SearchSnapshot = require(path).snapshot;
+    assert.equal(data.version, built.version);
+    _resetSearchIndexForTest(data);
+    const titles = searchProgress();
+    assert.equal(titles.verses.length, 0);
+    assert.deepEqual(titles.sections, JSON.parse(JSON.stringify(original.sections)));
+    assert.deepEqual(titles.deities, JSON.parse(JSON.stringify(original.deities)));
+    assert.ok(runSearch('hanuman chalisa', titles).sections.length);
+    assert.ok(runSearch('हनुमान', titles).deities.length);
+    let partial: SearchIndex | undefined;
+    const ready = await warmSearchIndex(async () => {}, 0, p => { partial ??= p; });
+    assert.ok(partial?.partial);
+    assert.equal(partial.verses.length, 1);
+    assert.ok(runSearch(original.verses[0].labelEn, partial).verses.length);
+    assert.equal(ready, peekSearchIndex());
+    assert.ok(ready.lookup);
+    assert.equal(ready.verses.length, original.verses.length);
+    original.verses.forEach((row, i) => {
+      const stored = ready.verses[i];
+      assert.equal(stored.id, row.id);
+      assert.equal(stored.norm, row.norm);
+      assert.deepEqual(stored.fieldsNorm, row.fieldsNorm);
+      assert.equal(stored.firstLineHi, row.firstLineHi);
+      assert.equal(stored.firstLineEn, row.firstLineEn);
+    });
+    const summary = (q: string, index: SearchIndex) => {
+      const { verses, versesCapped } = runSearch(q, index);
+      return { hits: verses.map(h => [h.entry.id, h.rank]), versesCapped };
+    };
+    const manas = original.verses.filter(v => v.sourceId === 'ramcharitmanas');
+    assert.ok(manas.length >= 6161);
+    for (const q of ['', 'r', 'ra', 'ram', 'राम', 'रामचरितमानस', 'हनुमान', 'કૃષ્ણ', 'ರಾಮ', 'రామ',
+      'गणेश', 'कर्म', 'Kṛṣṇa', '4.8.55', '१०.८१.५', 'गाण्डीव हाथ से सरक रहा है', 'zzzqqq',
+      manas[0].firstLineHi, manas[3456].fieldsNorm[6], manas[manas.length - 1].firstLineEn]) {
+      assert.deepEqual(summary(q, ready), summary(q, original), q);
+    }
+    // An unreadable postings list falls back to the canonical scorer.
+    _resetSearchIndexForTest({ ...data, postings: [] });
+    assert.deepEqual(summary('राम', getSearchIndex()), summary('राम', original));
+    const small = { ...original, verses: original.verses.slice(0, 1) };
+    assert.notEqual(compileSearch(small).version, compileSearch({ ...small, verses: [] }).version);
+    _resetSearchIndexForTest({ ...data, schema: data.schema + 1 });
+    assert.equal(searchProgress().lookup, undefined);
+    _resetSearchIndexForTest({ ...data, chunks: [data.chunks[0], () => 'bad'] });
+    const recovered = getSearchIndex();
+    assert.equal(recovered.lookup, undefined);
+    assert.equal(recovered.verses.length, original.verses.length);
+    assert.deepEqual(summary('राम', recovered), summary('राम', original));
+  } finally {
+    _resetSearchIndexForTest();
+    rmSync(folder, { recursive: true, force: true });
+  }
 });
