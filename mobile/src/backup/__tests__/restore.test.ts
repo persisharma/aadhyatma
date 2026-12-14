@@ -61,7 +61,7 @@ test('restore unites unrelated stories and visited pages, asking only for a chan
 test('restore validates routines and their related records before writing', () => {
   for (const store of ['@vedansh/routines', '@vedansh/routine-done', '@vedansh/routine-celebrated'])
     assert.equal(validateSnapshot(one(store, { unexpected: true })), false);
-  const routine = { id: 'morning', items: [], mode: 'daily', reminder: { hour: 7, minute: 15 } };
+  const routine = { id: 'morning', nameEn: 'Morning', items: [], mode: 'daily', reminder: { hour: 7, minute: 15 } };
   assert.ok(validateSnapshot(one('@vedansh/routines', [routine])));
   assert.equal(
     validateSnapshot(one('@vedansh/routines', [{ ...routine, reminder: { hour: 24, minute: 60 } }])),
@@ -75,4 +75,15 @@ test('invalid Vrat reminder times are rejected before hydration can discard them
   assert.equal(validateSnapshot(one('@vedansh/vrat-reminder-last', pref)), false);
   assert.equal(validateSnapshot(one('@vedansh/vrat-reminder-default', pref)), false);
   assert.ok(validateSnapshot(one('@vedansh/vrat-follows', [{ ruleId: 'x' }])));
+});
+
+test('routine names must render in every language, including single-name legacy records', () => {
+  const base = { id: 'a', mode: 'daily', items: [] };
+  const valid = (fields: object) => validateSnapshot(one('@vedansh/routines', [{ ...base, ...fields }]));
+  assert.ok(valid({ nameHi: 'पूजा' }));
+  assert.ok(valid({ nameEn: 'Prayer', nameHi: '' }));
+  assert.equal(valid({ nameHi: { value: 'पूजा' }, nameEn: 'Prayer' }), false);
+  assert.equal(valid({ nameHi: 'पूजा', nameEn: 7 }), false);
+  assert.equal(valid({}), false);
+  assert.equal(valid({ nameHi: '', nameEn: '  ' }), false);
 });

@@ -49,7 +49,7 @@ For every UI change, include a side-by-side comparison in the review. Show the c
 ### U4. Verify language, typography and responsive layout.
 
 - [ ] Verified with evidence.
-For changed UI, check Hindi, English, Gujarati and Kannada at Standard and Large reading sizes, plus a compact viewport and enlarged system text. Use current script/font helpers. Include long real labels and content. Confirm complete matras, reph, anusvara, conjuncts and diacritics. Text must grow or scroll appropriately; primary actions stay reachable. Do not solve overflow by silently removing content, disabling accessibility scaling in interactive UI or shrinking readable text. Fixed image exports follow their separate output contract.
+For changed UI, check all supported languages (currently Hindi, English, Gujarati, Kannada, Marathi and Telugu) at Standard and Large reading sizes, plus a compact viewport and enlarged system text. Use current script/font helpers. Include long real labels and content. Confirm complete matras, reph, anusvara, conjuncts and diacritics. Text must grow or scroll appropriately; primary actions stay reachable. Do not solve overflow by silently removing content, disabling accessibility scaling in interactive UI or shrinking readable text. Fixed image exports follow their separate output contract.
 
 ### U5. Verify the complete reachable journey.
 

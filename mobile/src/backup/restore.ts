@@ -2,8 +2,20 @@ import { backupEntryForKey } from './registry';
 import { BACKUP_VERSION, type BackupEnvelope, type BackupValue, decodeStoredValue } from './envelope';
 import { normalizeReminderPref } from '../notifications/vratPreference';
 import { readRoutines, readDone, readCelebration } from '../data/routine/decode';
+// Imported names reach React text nodes and Indic script conversion.
+// Legacy records may provide only one of the two display names.
+function checkRoutines(raw: string) {
+  for (const { nameHi, nameEn } of readRoutines(raw)) {
+    if (
+      (nameHi !== undefined && typeof nameHi !== 'string') ||
+      (nameEn !== undefined && typeof nameEn !== 'string') ||
+      !(nameHi?.trim() || nameEn?.trim())
+    )
+      throw new Error('Invalid routine name');
+  }
+}
 const routines = new Map<string, (raw: string) => unknown>([
-  ['@vedansh/routines', readRoutines],
+  ['@vedansh/routines', checkRoutines],
   ['@vedansh/routine-done', readDone],
   ['@vedansh/routine-celebrated', readCelebration],
 ]);

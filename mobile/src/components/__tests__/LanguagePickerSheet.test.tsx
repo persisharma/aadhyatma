@@ -118,9 +118,9 @@ test('a reader with custom preferences pauses playback, dismisses changes and le
     jest.requireActual<typeof import('../study/ReaderLanguage')>('../study/ReaderLanguage').default;
   const pause = jest.fn();
   function Probe() {
-    const { setReading } = useGitaLanguage();
+    const initialSetReading = React.useRef(useGitaLanguage().setReading);
     React.useEffect(() => {
-      setReading({ script: 'hi', meaning: 'gu', fallback: 'en' });
+      initialSetReading.current({ script: 'hi', meaning: 'gu', fallback: 'en' });
     }, []);
     return <ReaderLanguage pause={pause} />;
   }
