@@ -1,0 +1,65 @@
+name: Offline APK fixture for 856
+on:
+  push:
+    branches: [codex/qa-856-offline-e2e]
+    paths: [.github/workflows/pack-apk.yml]
+permissions:
+  contents: read
+jobs:
+  fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 52
+    defaults:
+      run:
+        working-directory: mobile
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 1193ff2f562056d2b1249c5a87500d155dc1e17d
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: npm ci
+      - name: Generate a test-only pack runtime and assemble the x86_64 emulator fixture
+        run: |
+          set -euo pipefail
+          mkdir -p ../fixture
+          git rev-parse HEAD > ../fixture/head
+          export VEDANSH_PACK_KEY="$(node -p "require('node:crypto').randomBytes(32).toString('hex')")"
+          echo "::add-mask::$VEDANSH_PACK_KEY"
+          keytool -genkeypair -keystore "$RUNNER_TEMP/fixture.jks" -storepass android -keypass android -alias androiddebugkey -keyalg RSA -validity 10 -dname "CN=Vedansh Simulator Only"
+          pin=$(keytool -exportcert -keystore "$RUNNER_TEMP/fixture.jks" -storepass android -alias androiddebugkey | sha256sum | cut -d' ' -f1)
+          node protection/enrol.js "$(node -p "require('./app.json').expo.version")" "$pin"
+          npx expo prebuild --platform android --no-install --template "$PWD/node_modules/expo/template.tgz"
+          cp "$RUNNER_TEMP/fixture.jks" android/app/debug.keystore
+          grep -Fq -- '-packs1-' android/app/src/main/res/values/strings.xml
+          export NODE_ENV=production
+          cd android
+          ./gradlew :app:assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon --max-workers=2 \
+            '-Dorg.gradle.jvmargs=-Xmx5g -XX:MaxMetaspaceSize=2g -XX:+ExitOnOutOfMemoryError' \
+            -Pkotlin.compiler.execution.strategy=in-process --console=plain
+          cp app/build/outputs/apk/release/app-release.apk ../../fixture/test.apk
+          cd ../../fixture
+          sha256sum test.apk > sha
+          python3 - <<'PY'
+          import zipfile
+          z=zipfile.ZipFile("test.apk")
+          bundle=z.read("assets/index.android.bundle")
+          assert b'VedanshContentPacks' in bundle and b'openPart' in bundle
+          assert not any(p.endswith(('.map','.jks','.keystore','.pem')) for p in z.namelist())
+          print('Protected reader module found, no maps or private key files')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pack-test-emulator
+          path: fixture/
+          retention-days: 1
+          if-no-files-found: error
