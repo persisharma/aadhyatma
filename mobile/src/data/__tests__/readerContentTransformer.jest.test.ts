@@ -72,3 +72,18 @@ test('Metro compiles the projected manuscript through the original Expo worker',
     expect(transform).toHaveBeenCalledWith(config.transformer, root, file, Buffer.from(bundleInput(file)), { dev: false });
   });
 });
+
+test.each(['ramcharitmanas', 'sundarkand'])('%s ships only reader data, including on Windows build paths', book => {
+  const dir = 'src/data/' + book;
+  for (const name of fs.readdirSync(path.join(root, dir)).filter(n => n.endsWith('.json'))) {
+    const file = dir + '/' + name;
+    const raw = fs.readFileSync(path.join(root, file));
+    const expected = JSON.parse(raw.toString());
+    delete expected.source;
+    const text = bundleInput(file);
+    expect(text).not.toMatch(/https?:|www\.|referenceUrls|baseText|retrievedOn|canonicalEdition/i);
+    expect(JSON.parse(text)).toEqual(expected);
+    expect(readerContent(file.replaceAll('/', '\\'), raw).toString()).toEqual(text);
+    expect(() => readerContent(file, Buffer.from('{"meaningHi":"https://example.org/"}'))).toThrow('External link');
+  }
+});

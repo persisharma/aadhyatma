@@ -1,6 +1,6 @@
 // Metro reads the same source files as the editorial checks. Remove review
 // metadata BEFORE Expo generates modules, including for offline and OTA builds.
-const readerJson = /(?:^|\/)src\/data\/(bhagavatam|bhagavat-saptah|katha-vachan)\/.*\.json$/;
+const readerJson = /(?:^|\/)src\/data\/(bhagavatam|bhagavat-saptah|katha-vachan|ramcharitmanas|sundarkand)\/.*\.json$/;
 const external = /(?:https?:|www\.|\b[\w-]+\.(?:org|com|io|net|in)\/)/i;
 
 function readerContent(filename, data) {
