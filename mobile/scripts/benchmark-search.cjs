@@ -2,6 +2,7 @@
 // node scripts/benchmark-search.cjs /path/to/baseline/mobile [pairs=3]
 // Measures JS search readiness, excluding React rendering and screen navigation.
 const { execFileSync } = require('node:child_process');
+const { existsSync } = require('node:fs');
 const { createRequire } = require('node:module');
 const { resolve } = require('node:path');
 const queries = ['r', 'ra', 'ram', 'राम', 'hanuman', 'हनुमान', 'गणेश', 'गायत्री', 'कर्म', 'krishna', 'રામ', 'ರಾಮ', 'xyzabc'];
@@ -52,12 +53,18 @@ if (process.argv[2] === '--measure') {
   const before = resolve(process.argv[2]);
   const after = resolve(__dirname, '..');
   const run = (cwd, args) => execFileSync(process.execPath, ['--import', 'tsx', ...args], { cwd, encoding: 'utf8' }).trim();
-  const file = run(after, ['scripts/build-search.ts']);
+  // Compile both branches outside the timer. PR #851 already ships a
+  // snapshot, so running its live fallback would overstate this improvement.
+  const compile = cwd => run(cwd, ['scripts/build-search.ts']);
+  const files = {
+    before: existsSync(resolve(before, 'scripts/build-search.ts')) ? compile(before) : null,
+    after: compile(after),
+  };
   const pairs = Number(process.argv[3] || 3);
   for (let i = 0; i < pairs; i++) {
     for (const mode of i % 2 ? ['after', 'before'] : ['before', 'after']) {
       const args = ['--expose-gc', __filename, '--measure'];
-      if (mode === 'after') args.push(file);
+      if (files[mode]) args.push(files[mode]);
       console.log(mode, run(mode === 'before' ? before : after, args));
     }
   }
