@@ -45,7 +45,8 @@ export default function SundarkandVersePage({ verse, sourceId, width, topActions
 
   const bg = useMemo(() => getReaderBackground(sourceId, verse), [sourceId, verse]);
   const meaning = meaningByLang(lang, verse.meaningHi, verse.meaningEn, { gu: verse.meaningGu, kn: verse.meaningKn });
-  const meaningLabel = pick(lang, { hi: 'भावार्थ', en: 'Meaning', gu: 'ભાવાર્થ', kn: 'ಭಾವಾರ್ಥ', mr: 'भावार्थ', te: 'భావార్థం' });
+  const hindiFallback = lang === 'en' && verse.meaningEn === verse.meaningHi;
+  const meaningLabel = hindiFallback ? 'Hindi meaning' : pick(lang, { hi: 'भावार्थ', en: 'Meaning', gu: 'ભાવાર્થ', kn: 'ಭಾವಾರ್ಥ', mr: 'भावार्थ', te: 'భావార్థం' });
   // Like the Gītā: the pill carries the number, so the text's ॥N॥ is not repeated.
   const verseLines = verseLinesByLang(lang, verse.lines, verse.linesEn, verse.labelHi);
   const verseTok = verseToken(lang, typography);
@@ -54,7 +55,7 @@ export default function SundarkandVersePage({ verse, sourceId, width, topActions
     [lang, verse.labelHi, verse.labelEn]
   );
 
-  const meaningTok = meaningToken(meaningSourceLang(lang), typography);
+  const meaningTok = meaningToken(hindiFallback ? 'hi' : meaningSourceLang(lang), typography);
   const bodyStyle = {
     color: meaningSourceLang(lang) === 'en' ? colors.ink : colors.inkSoft,
     fontFamily: meaningTok.fontFamily,

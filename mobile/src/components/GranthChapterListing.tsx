@@ -27,6 +27,7 @@ export type GranthRow = GitaChapterSummary & {
   testID: string;
   art: GranthPainting;
   // The reader and storage use a Kanda and an absolute verse offset.
+  part?: number;
   sarga?: { number: number; start: number };
 };
 
@@ -38,6 +39,7 @@ type Group = {
   art: GranthPainting;
   rows: () => readonly GranthRow[];
   kanda?: number;
+  showTitleInPicker?: boolean;
 };
 
 type BaseProps = {
@@ -82,12 +84,12 @@ function ReadingCard({ row, sourceId, onOpenChapter, selected }: Pick<BaseProps,
     : coverage.getChapterCoverage(sourceId, chapter)?.read ?? 0;
   const title = contentByLang(lang, row.titleHi, row.titleEn);
   const n = ref?.chapter ?? chapter;
-  const tag = sarga
+  const tag = row.part ? contentByLang(lang, `भाग ${row.part}`, `Part ${row.part}`) : sarga
     ? contentByLang(lang, `सर्ग ${sarga.number}`, `Sarga ${sarga.number}`)
     : contentByLang(lang, `अध्याय ${n}`, `Chapter ${n}`);
   const reference = ref ? contentByLang(lang, `स्कन्ध ${ref.canto} · ${tag}`, `Canto ${ref.canto} · ${tag}`)
     : sarga ? contentByLang(lang, `काण्ड ${chapter} · ${tag}`, `Kanda ${chapter} · ${tag}`) : tag;
-  const count = contentByLang(lang, `${verseCount} श्लोक`, `${verseCount} ${sarga ? 'shlokas' : 'verses'}`);
+  const count = contentByLang(lang, row.part ? `${verseCount} पद` : `${verseCount} श्लोक`, `${verseCount} ${sarga ? 'shlokas' : 'verses'}`);
   const reset = () => scope?.askReset({
     sourceId, chapter, label: `${reference} · ${title}`, readCount: read,
     ...(sarga && { range: [start, end - 1] as const }),
@@ -144,7 +146,7 @@ export default function GranthChapterListing(props: Props) {
   const buttonText = { ...typography.catalogBody, color: colors.saffronDeep, fontFamily: titleFontByLang(lang) };
   const listStyle = { paddingHorizontal: spacing.readingGutter, gap: spacing.md, paddingBottom: 40 };
   const summary = selected ? contentByLang(lang, 'भावार्थ सहित चयनित पाठ', 'Selected readings with meanings')
-    : props.groups && current ? `${current.kanda ? current.label : props.scope} · ${current.count}`
+    : props.groups && current ? `${current.kanda || current.showTitleInPicker ? current.label : props.scope} · ${current.count}`
     : contentByLang(lang, `${rows.length} अध्याय`, `${rows.length} chapters`);
   const shareIndex = () => share(buildListingShare({
     sourceId, titleHi, titleEn, background: getSourceBackground(sourceId),
@@ -168,7 +170,7 @@ export default function GranthChapterListing(props: Props) {
             style={{ flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.xs,
               minHeight: 44, backgroundColor: colors.parchmentSoft, borderRadius: radii.md, paddingHorizontal: spacing.sm }}>
             <Text style={[buttonText, { flexShrink: 1, textAlign: 'center' }]}>
-              {current.kanda ? current.title : current.label}
+              {current.kanda || current.showTitleInPicker ? current.title : current.label}
             </Text>
             <View style={{ transform: [{ rotate: choosing ? '-90deg' : '90deg' }] }}>
               <AppIcon name="next" size={16} color={colors.saffronDeep} />

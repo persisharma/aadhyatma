@@ -1,86 +1,45 @@
 import React from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { useTheme } from '@/theme/ThemeContext';
-import { ramcharitmanasChaptersManifest, ramcharitmanasTitleHi, ramcharitmanasTitleEn } from '@/data/ramcharitmanas';
+import type { RootStackParamList } from '@/navigation/types';
+import {
+  ramcharitmanasChaptersManifest as parts, ramcharitmanasTitleHi, ramcharitmanasTitleEn,
+} from '@/data/ramcharitmanas';
+import { granthPainting } from '@/data/granthListingArt';
 import { useGitaLanguage } from '@/data/gita/language';
 import { contentByLang } from '@/utils/localize';
-import { getSourceBackground } from '@/data/backgrounds';
-import ReaderHeader from '@/components/ReaderHeader';
-import ShareButton from '@/components/ShareButton';
-import { useShare } from '@/utils/shareVerse';
-import { buildListingShare } from '@/utils/listingShare';
-import BackgroundLayer from '@/components/BackgroundLayer';
-import LanguageToggle from '@/components/LanguageToggle';
-import GitaChapterCard from '@/components/GitaChapterCard';
-import GranthProgressScope from '@/components/GranthProgressScope';
-import { useReadingProgress } from '@/contexts/ReadingProgressContext';
-import type { HomeStackParamList } from '@/navigation/types';
+import GranthChapterListing from '@/components/GranthChapterListing';
 
-type Props = NativeStackScreenProps<HomeStackParamList, 'RamcharitmanasChapters'>;
+type Props = NativeStackScreenProps<RootStackParamList, 'RamcharitmanasChapters'>;
+
+// Local paintings from the same registry as the Pustakalay shelf.
+const paintings = ['kathaVishvamitra', 'ramaDarbar', 'kathaAshram', 'ramaHanuman', 'hanumanSita', 'sundarkand', 'ramaDarbar'] as const;
+const kandas = paintings.map((painting, index) => {
+  const kanda = index + 1;
+  const rows = parts.filter(p => p.kanda === kanda).map(p => ({
+    ...p, titleHi: p.titleHi.split(' · ')[1], titleEn: p.titleEn.split(' · ')[1],
+    testID: `manas-part-${kanda}-${p.part}`,
+    art: granthPainting(p.chapter === 1 ? 'dohaManuscripts' : painting),
+  }));
+  const total = rows.reduce((sum, row) => sum + row.verseCount, 0);
+  return {
+    kanda, art: granthPainting(painting), rows: () => rows,
+    titleHi: parts[rows[0].chapter - 1].titleHi.split(' · ')[0],
+    titleEn: parts[rows[0].chapter - 1].titleEn.split(' · ')[0],
+    detailHi: `${rows.length} भाग · ${total} पद`, detailEn: `${rows.length} parts · ${total} verses`,
+  };
+});
 
 export default function RamcharitmanasChaptersScreen({ navigation }: Props) {
-  const { colors, spacing } = useTheme();
   const { lang } = useGitaLanguage();
-  const { share, busy: shareBusy } = useShare();
-  const { getChapterProgress } = useReadingProgress();
-
-  const title = contentByLang(lang, ramcharitmanasTitleHi, ramcharitmanasTitleEn);
-  const listingShare = buildListingShare({
-    sourceId: 'ramcharitmanas',
-    titleHi: ramcharitmanasTitleHi, titleEn: ramcharitmanasTitleEn,
-    background: getSourceBackground('ramcharitmanas'),
-    items: ramcharitmanasChaptersManifest.map((chapter) => ({
-      titleHi: chapter.titleHi, titleEn: chapter.titleEn,
-      detailHi: `${chapter.verseCount} श्लोक`,
-      detailEn: `${chapter.verseCount} verses`,
-    })),
-  });
-
-  return (
-    <View style={[styles.root, { backgroundColor: colors.parchment }]}>
-      <BackgroundLayer source={getSourceBackground('ramcharitmanas')} />
-      <SafeAreaView style={styles.safe} edges={['top', 'left', 'right', 'bottom']}>
-        <ReaderHeader
-          title={title}
-          onBack={() => navigation.goBack()}
-          sideWidth={60}
-          right={<ShareButton busy={shareBusy} accessibilityLabel="Share chapter listing" accessibilityHint="Share the complete chapter list as post, Story, or Reel cards" onPress={() => void share(listingShare, lang)} />}
-          variant="index"
-        />
-
-        <View style={styles.toggleRow}>
-          <LanguageToggle />
-        </View>
-
-        <ScrollView
-          style={styles.scroll}
-          contentContainerStyle={[styles.scrollContent, { paddingHorizontal: spacing.screenGutter, gap: spacing.md }]}
-          showsVerticalScrollIndicator={false}
-        >
-          <GranthProgressScope sourceId="ramcharitmanas">
-            {ramcharitmanasChaptersManifest.map((chapter) => (
-              <GitaChapterCard
-                key={chapter.chapter}
-                chapter={chapter}
-                onPress={() => {
-                  const resumeIndex = getChapterProgress('ramcharitmanas', chapter.chapter)?.verseIndex ?? 0;
-                  navigation.navigate('RamcharitmanasReader', { chapter: chapter.chapter, initialIndex: resumeIndex });
-                }}
-              />
-            ))}
-          </GranthProgressScope>
-        </ScrollView>
-      </SafeAreaView>
-    </View>
-  );
+  const groups = kandas.map(({ kanda, art, rows, titleHi, titleEn, detailHi, detailEn }) => ({
+    testID: `manas-kanda-${kanda}`, art, rows, showTitleInPicker: true,
+    label: contentByLang(lang, `काण्ड ${kanda}`, `Kand ${kanda}`),
+    title: contentByLang(lang, titleHi, titleEn),
+    count: contentByLang(lang, detailHi, detailEn),
+  }));
+  return <GranthChapterListing sourceId="ramcharitmanas" titleHi={ramcharitmanasTitleHi} titleEn={ramcharitmanasTitleEn}
+    pickerID="manas-kanda-picker" groups={groups} shareItems={kandas}
+    scope={contentByLang(lang, '७ काण्ड', '7 Kands')}
+    onBack={() => navigation.goBack()}
+    onOpenChapter={params => navigation.navigate('RamcharitmanasReader', params)} />;
 }
-
-const styles = StyleSheet.create({
-  root: { flex: 1 },
-  safe: { flex: 1 },
-  toggleRow: { paddingVertical: 8, paddingBottom: 16, alignItems: 'center' },
-  scroll: { flex: 1 },
-  scrollContent: { paddingBottom: 40 },
-});

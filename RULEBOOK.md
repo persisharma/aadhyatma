@@ -698,6 +698,13 @@ devotional reader that can read as disrespectful rather than merely imperfect. S
 
 ### 11.16 Research provenance stays internal — no public source feature
 
+Ramcharitmanas preserves editorial source blocks in the repository. Strip them before
+Metro transforms the book, standalone Sundarkand, Ram Stuti and Rudrashtakam, including
+duplicate research URLs from other reading paths. Recheck both Hermes exports. For text
+changes run the two-direction check in `scripts/audit-ramcharitmanas.py` and review
+flagged passages using `docs/content-parity/ramcharitmanas.md`. Keep the numbered groups
+continuous, the existing part identifiers stable, and the final two Uttar shlokas.
+
 **User clarification, 6 November 2026.** Source verification is an authoring and
 review obligation. It does not authorise a bibliography, source screen, source
 button, publisher footer, verification badge or reference dump in the product.

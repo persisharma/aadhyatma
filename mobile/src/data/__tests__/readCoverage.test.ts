@@ -215,3 +215,10 @@ test('Sarga coverage, reset and undo stay inside the selected Kanda range', () =
   assert.deepEqual(result.snapshot.read[coverageKey(id, 1)], [[100, 142]]);
   assert.deepEqual(restoreCoverage(result.state, result.snapshot), state);
 });
+
+test('moving the last excerpt page preserves its own coverage without credit for the skipped verses', () => {
+  const old = { v: 1, read: { 'ramcharitmanas::1': [[0, 18]] } };
+  const restored = parseCoverage(old);
+  assert.deepEqual(restored.read, { 'ramcharitmanas::1': [[0, 17]], 'ramcharitmanas::2': [[44, 44]] });
+  assert.deepEqual(parseCoverage(restored), restored);
+});

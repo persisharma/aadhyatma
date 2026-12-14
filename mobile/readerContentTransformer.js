@@ -1,11 +1,11 @@
 // Metro reads the same source files as the editorial checks. Remove review
 // metadata BEFORE Expo generates modules, including for offline and OTA builds.
-const readerJson = /(?:^|\/)src\/data\/(bhagavatam|bhagavat-saptah|katha-vachan|ramcharitmanas|sundarkand)\/.*\.json$/;
+const readerJson = /(?:^|\/)src\/data\/(bhagavatam|bhagavat-saptah|katha-vachan|ramcharitmanas|sundarkand|ram-stuti)\/.*\.json$/;
 const external = /(?:https?:|www\.|\b[\w-]+\.(?:org|com|io|net|in)\/)/i;
 
 function readerContent(filename, data) {
   const path = filename.replace(/\\/g, '/');
-  if (readerJson.test(path)) {
+  if (readerJson.test(path) || /(?:^|\/)src\/data\/ashtakam\/rudrashtakam\.json$/.test(path)) {
     const payload = JSON.parse(data.toString('utf8'));
     if (payload.source?.attribution) {
       // Keep the credit, licence name and adaptation note, without a web address.

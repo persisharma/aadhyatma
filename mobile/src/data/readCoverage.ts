@@ -31,7 +31,7 @@ import { kathaChapters } from '@/data/katha-vachan';
 import { garudPuranChaptersManifest } from '@/data/garud-puran';
 import { BHAGAVATAM_ID, bhagavatamChaptersManifest } from '@/data/bhagavatam';
 import { gitaSaarChaptersManifest } from '@/data/gita-saar';
-import { canonicalSourceId } from '@/data/sourceIdMigration';
+import { canonicalSourceId, manasLegacyLastPage, migrateManasPosition } from '@/data/sourceIdMigration';
 import { getVersePoolLastPositions } from '@/data/versePool';
 import { saptashatiChapterIds } from '@/data/saptashatiCore';
 
@@ -440,6 +440,14 @@ export function parseCoverage(raw: unknown): CoverageState {
       if (ranges) read[k] = ranges;
     }
   }
+  const legacy = read['ramcharitmanas::1'];
+  if (legacy && rangesHas(legacy, 18)) {
+    const { chapter, verseIndex } = manasLegacyLastPage;
+    const key = coverageKey('ramcharitmanas', chapter);
+    read[key] = addRange(read[key], verseIndex, verseIndex);
+    read['ramcharitmanas::1'] = legacy.filter(([start]) => start < 18)
+      .map(([start, end]) => [start, Math.min(end, 17)]);
+  }
   const counts = (m: unknown): Record<string, number> => {
     const out: Record<string, number> = {};
     if (m && typeof m === 'object') {
@@ -471,6 +479,11 @@ export function backfillFromProgress(
     const row = shape?.find((c) => c.chapter === ch);
     if (!row) continue;
     const key = coverageKey(e.sourceId, ch);
+    const migrated = migrateManasPosition(e);
+    if (migrated !== e) {
+      const destination = coverageKey(e.sourceId, migrated.chapter);
+      state.read[destination] = addRange(state.read[destination], migrated.verseIndex, migrated.verseIndex);
+    }
     const last = Math.min(e.verseIndex, row.verseCount - 1);
     state = { ...state, read: { ...state.read, [key]: addRange(state.read[key], 0, last) } };
     const id = coverageSourceId(e.sourceId);

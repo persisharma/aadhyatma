@@ -87,3 +87,11 @@ test.each(['ramcharitmanas', 'sundarkand'])('%s ships only reader data, includin
     expect(() => readerContent(file, Buffer.from('{"meaningHi":"https://example.org/"}'))).toThrow('External link');
   }
 });
+
+test('other readers citing the same Manas editions cannot reintroduce the research links', () => {
+  for (const file of ['src/data/ram-stuti/chapter-01.json', 'src/data/ashtakam/rudrashtakam.json']) {
+    const { source, ...reading } = JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
+    expect(source.referenceUrls.length).toBeGreaterThan(0);
+    expect(JSON.parse(bundleInput(file))).toEqual(reading);
+  }
+});

@@ -20,7 +20,7 @@
     {
       "id": "shloka-01",
       "section": "shloka",
-      "stanza": 1,
+      "stanza": 0,
       "numInSection": 1,
       "subSuffix": "",
       "labelHi": "श्लोक · १",
@@ -39,7 +39,7 @@
     {
       "id": "shloka-02",
       "section": "shloka",
-      "stanza": 2,
+      "stanza": 0,
       "numInSection": 2,
       "subSuffix": "",
       "labelHi": "श्लोक · २",
@@ -58,7 +58,7 @@
     {
       "id": "shloka-03",
       "section": "shloka",
-      "stanza": 3,
+      "stanza": 0,
       "numInSection": 3,
       "subSuffix": "",
       "labelHi": "श्लोक · ३",
@@ -77,7 +77,7 @@
     {
       "id": "shloka-04",
       "section": "shloka",
-      "stanza": 4,
+      "stanza": 0,
       "numInSection": 4,
       "subSuffix": "",
       "labelHi": "श्लोक · ४",
@@ -96,7 +96,7 @@
     {
       "id": "shloka-05",
       "section": "shloka",
-      "stanza": 5,
+      "stanza": 0,
       "numInSection": 5,
       "subSuffix": "",
       "labelHi": "श्लोक · ५",
@@ -115,7 +115,7 @@
     {
       "id": "shloka-06",
       "section": "shloka",
-      "stanza": 6,
+      "stanza": 0,
       "numInSection": 6,
       "subSuffix": "",
       "labelHi": "श्लोक · ६",
@@ -138,7 +138,7 @@
     {
       "id": "shloka-07",
       "section": "shloka",
-      "stanza": 7,
+      "stanza": 0,
       "numInSection": 7,
       "subSuffix": "",
       "labelHi": "श्लोक · ७",
@@ -161,7 +161,7 @@
     {
       "id": "sortha-01",
       "section": "sortha",
-      "stanza": 1,
+      "stanza": 0,
       "numInSection": 1,
       "subSuffix": "",
       "labelHi": "सोरठा · १",
@@ -180,7 +180,7 @@
     {
       "id": "sortha-02",
       "section": "sortha",
-      "stanza": 2,
+      "stanza": 0,
       "numInSection": 2,
       "subSuffix": "",
       "labelHi": "सोरठा · २",
@@ -199,7 +199,7 @@
     {
       "id": "sortha-03",
       "section": "sortha",
-      "stanza": 3,
+      "stanza": 0,
       "numInSection": 3,
       "subSuffix": "",
       "labelHi": "सोरठा · ३",
@@ -218,7 +218,7 @@
     {
       "id": "sortha-04",
       "section": "sortha",
-      "stanza": 4,
+      "stanza": 0,
       "numInSection": 4,
       "subSuffix": "",
       "labelHi": "सोरठा · ४",
@@ -237,7 +237,7 @@
     {
       "id": "doha-01",
       "section": "sortha",
-      "stanza": 1,
+      "stanza": 0,
       "numInSection": 5,
       "subSuffix": "",
       "labelHi": "सोरठा · ५",
