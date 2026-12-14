@@ -1,3 +1,4 @@
+import { regionalMeanings } from '@/utils/regionalMeanings';
 import type { UniformVerse } from '@/data/versePool';
 import { devotionalArtForVerse } from '@/data/devotionalShareArt';
 import { contentByLang, verseMeaningByLang, pick, verseLinesByLang } from './localize';
@@ -11,7 +12,8 @@ export function dailyBhaktiVerse(v: UniformVerse): ShareableVerse {
   return { sourceId: v.sourceId, verseIndex: v.verseIndex, chapter: v.chapter, stanza: v.chapter,
     sectionNameHi: v.sourceNameHi, sectionNameEn: v.sourceNameEn,
     verseLabelHi: v.labelHi ?? '', verseLabelEn: v.labelEn ?? '',
-    linesHi: v.textHi, linesEn: v.textEn, meaningHi: v.meaningHi, meaningEn: v.meaningEn };
+    linesHi: v.textHi, linesEn: v.textEn, meaningHi: v.meaningHi, meaningEn: v.meaningEn,
+    ...regionalMeanings(v) };
 }
 
 export function dailyBhaktiShareable(v: UniformVerse): ShareableProse {
