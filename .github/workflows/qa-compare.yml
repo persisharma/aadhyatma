@@ -55,10 +55,19 @@ jobs:
           ./gradlew :app:assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon --max-workers=2 '-Dorg.gradle.jvmargs=-Xmx5g -XX:MaxMetaspaceSize=2g -XX:+ExitOnOutOfMemoryError' -Pkotlin.compiler.execution.strategy=in-process --console=plain
           cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/main.apk"
           cp -r "$GITHUB_WORKSPACE/qa" "$GITHUB_WORKSPACE/baseline/qa"
+      - name: Wait for the emulator fixture if necessary
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for try in $(seq 1 45); do
+            if gh api repos/$GITHUB_REPOSITORY/actions/runs/49314609337/artifacts --jq '.artifacts[].name' | grep -qx 'pack-test-emulator'; then exit 0; fi
+            sleep 30
+          done
+          exit 1
       - uses: actions/download-artifact@v4
         with:
           name: pack-test-emulator
-          run-id: 49310981360
+          run-id: 49314609337
           github-token: ${{ github.token }}
           path: fixture
       - name: Verify APK origin and enable emulator acceleration
