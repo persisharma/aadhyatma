@@ -71,8 +71,9 @@ test('the pending festival follows the selected Panchang city, calendar and perm
     await act(async () => setStoredObservanceYear('guwahati', 'purnimant', 2028, []));
     expect(getObservancesForDate(new Date(2027, 2, 23), 'purnimant', mockLocation).some(o => o.rule.id === 'holi')).toBe(true);
     expect(holi().map(s => s.identifier)).toEqual(['festive-reminder:holi:2027-03-23']);
-    expect(holi()[0].trigger.date.getHours()).toBe(7);
-    expect(holi()[0].trigger.date.getMinutes()).toBe(30);
+    // India civil times, independent of the phone clock. Assert the exact
+    // day and minute for the festival, the user's override and the advance alert.
+    expect(holi()[0].trigger.date.toISOString()).toBe('2027-03-23T02:00:00.000Z'); // 07:30 IST
     expect(holi()[0].content.data.sourceId).toBe('krishna-chalisa');
     for (const [language, cityName] of [['hi', 'गुवाहाटी'], ['gu', 'ગુવાહાટી'], ['kn', 'ಗುವಾಹಾಟೀ'], ['en', 'Guwahati']] as const) {
       mockLang = language;
@@ -91,14 +92,13 @@ test('the pending festival follows the selected Panchang city, calendar and perm
     await render();
     expect(holi()).toHaveLength(1);
     expect(holi()[0].identifier).toMatch(/^vrat-.*2027-03-23/);
-    expect(holi()[0].trigger.date.getHours()).toBe(8);
+    expect(holi()[0].trigger.date.toISOString()).toBe('2027-03-23T02:40:00.000Z'); // 08:10 IST
     expect(holi()[0].content.body).toContain('Guwahati');
     mockDefault.advanceDays = 1;
     mockFollows = [...mockFollows];
     await render();
     const advance = holi().find(n => n.identifier.includes(':advance:'));
-    expect(advance?.trigger.date.getDate()).toBe(22);
-    expect(advance?.trigger.date.getHours()).toBe(18);
+    expect(advance?.trigger.date.toISOString()).toBe('2027-03-22T12:30:00.000Z'); // 18:00 IST
     expect(advance?.content.body).toContain('Guwahati');
     mockDefault.advanceDays = 0;
     mockSystem = 'amanta';

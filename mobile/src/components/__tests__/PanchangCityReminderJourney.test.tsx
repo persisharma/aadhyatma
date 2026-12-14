@@ -111,7 +111,9 @@ test('Panchang location picker updates its festival card and queued alert togeth
     expect(mockNavigator.navigate).toHaveBeenCalledWith('ObservanceDetail', {
       ruleId: 'holi', dateMs: new Date(2027, 2, 23).getTime(),
     });
-    expect(notice()?.trigger.date.getDate()).toBe(23);
+    // The chosen city's 07:30 is still the previous evening in New York.
+    // Assert the complete instant independently of the code under test.
+    expect(notice()?.trigger.date.toISOString()).toBe('2027-03-23T02:00:00.000Z');
     expect(notice()?.content.body).toContain('Guwahati');
     expect(mockQueue.has('festive-reminder:holi:2027-03-22')).toBe(false);
   } finally {
