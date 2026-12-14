@@ -1,0 +1,19 @@
+appId: com.prashantsharma.vedansh
+---
+- runFlow: _launch.yaml
+- tapOn: { id: home-search }
+- extendedWaitUntil:
+    visible: "Search input"
+    timeout: 30000
+- takeScreenshot: search-idle
+- tapOn: "Search input"
+- inputText: "Hanuman"
+- extendedWaitUntil:
+    visible: "Open Hanuman Chalisa"
+    timeout: 30000
+- waitForAnimationToEnd
+- takeScreenshot: search-hanuman
+- tapOn: "Open Hanuman Chalisa"
+- waitForAnimationToEnd
+- takeScreenshot: chalisa
+- assertVisible: { id: lang-toggle-en }

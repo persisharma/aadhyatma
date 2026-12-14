@@ -1,0 +1,93 @@
+name: PR 856 offline visual comparison
+on:
+  push:
+    branches: [codex/qa-856-offline-e2e]
+    paths: [.github/workflows/qa-compare.yml]
+permissions:
+  contents: read
+  actions: read
+env:
+  APP_HEAD: 1193ff2f562056d2b1249c5a87500d155dc1e17d
+  CI: '1'
+  MAESTRO_CLI_NO_ANALYTICS: 'true'
+  MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED: 'true'
+  MAESTRO_DRIVER_STARTUP_TIMEOUT: '300000'
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 115
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: qa
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: baseline
+          ref: 9ccd27c905e86f806764434cc3c30f42fad5ac9e
+          persist-credentials: false
+          sparse-checkout: mobile
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: baseline/mobile/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install pinned Maestro
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://github.com/mobile-dev-inc/Maestro/releases/download/cli-2.12.1/maestro.zip -o "$RUNNER_TEMP/maestro.zip"
+          echo "54dbb0716425626604973cbb374c585ca30272375d9ce15177a1152765ddd9d7  $RUNNER_TEMP/maestro.zip" | shasum -a 256 -c -
+          unzip -q "$RUNNER_TEMP/maestro.zip" -d "$RUNNER_TEMP/tools"
+          echo "$RUNNER_TEMP/tools/maestro/bin" >> "$GITHUB_PATH"
+
+      - name: Prepare main on the same emulator profile
+        working-directory: baseline/mobile
+        run: |
+          set -euo pipefail
+          npm ci
+          npx expo prebuild --platform android --no-install --template "$PWD/node_modules/expo/template.tgz"
+          export NODE_ENV=production
+          cd android
+          ./gradlew :app:assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon --max-workers=2 '-Dorg.gradle.jvmargs=-Xmx5g -XX:MaxMetaspaceSize=2g -XX:+ExitOnOutOfMemoryError' -Pkotlin.compiler.execution.strategy=in-process --console=plain
+          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/main.apk"
+          cp -r "$GITHUB_WORKSPACE/qa" "$GITHUB_WORKSPACE/baseline/qa"
+      - uses: actions/download-artifact@v4
+        with:
+          name: pack-test-emulator
+          run-id: 49310981360
+          github-token: ${{ github.token }}
+          path: fixture
+      - name: Verify APK origin and enable emulator acceleration
+        run: |
+          test "$(cat fixture/head)" = "$APP_HEAD"
+          (cd fixture && sha256sum -c sha)
+          mv fixture/test.apk protected.apk
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run the test fixture in the emulator
+        uses: ReactiveCircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_2
+          disable-animations: true
+          working-directory: baseline/mobile
+          script: bash ../qa/pair.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-offline-comparison
+          path: |
+            evidence/**/*.png
+            evidence/**/*.txt
+            evidence/**/result.xml
+            evidence/**/result.log
+            evidence/**/crash.log
+          retention-days: 3
+          if-no-files-found: warn

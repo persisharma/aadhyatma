@@ -1,0 +1,32 @@
+appId: com.prashantsharma.vedansh
+---
+- runFlow: _launch.yaml
+- takeScreenshot: home
+- runFlow: _open-reading-library.yaml
+- waitForAnimationToEnd
+- takeScreenshot: library
+- tapOn: { id: library-granth-bhagavad-gita }
+- tapOn: { text: "Start over from the beginning", optional: true }
+- extendedWaitUntil:
+    visible: { id: gita-chapter-1 }
+    timeout: 20000
+- takeScreenshot: chapters
+- tapOn: { id: gita-chapter-1 }
+- extendedWaitUntil:
+    visible: { id: gita-jump-trigger }
+    timeout: 30000
+- waitForAnimationToEnd
+- takeScreenshot: hi-reader
+- tapOn: { id: lang-toggle-en }
+- extendedWaitUntil:
+    visible: 'Verse 1\.1.*'
+    timeout: 15000
+- waitForAnimationToEnd
+- takeScreenshot: en-reader
+- swipe: { direction: LEFT }
+- extendedWaitUntil:
+    visible: 'Verse 1\.2.*'
+    timeout: 15000
+- takeScreenshot: next-verse
+- tapOn: Back to chapters
+- assertVisible: { id: gita-chapter-1 }
