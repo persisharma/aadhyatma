@@ -80,6 +80,7 @@ export function Action({
   const { lang } = useGitaLanguage();
   return (
     <Pressable
+      accessibilityLabel={children}
       testID={testID}
       accessibilityRole="button"
       disabled={disabled}
@@ -112,10 +113,14 @@ export function Action({
 }
 export function Sheet({
   title,
+  visible = true,
+  onDismiss,
   close,
   children,
 }: {
   title: string;
+  visible?: boolean;
+  onDismiss?: () => void;
   close: () => void;
   children: React.ReactNode;
 }) {
@@ -123,7 +128,7 @@ export function Sheet({
   const t = useCopy();
   const insets = React.useContext(SafeAreaInsetsContext) ?? { bottom: 0 };
   return (
-    <Modal transparent animationType="slide" onRequestClose={close} visible>
+    <Modal transparent animationType="slide" onRequestClose={close} visible={visible} onDismiss={onDismiss}>
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         style={{ flex: 1, backgroundColor: colors.modalBackdrop, justifyContent: 'flex-end' }}
@@ -167,5 +172,47 @@ export function Sheet({
         </View>
       </KeyboardAvoidingView>
     </Modal>
+  );
+}
+
+export function Choices({
+  items,
+  selected,
+  choose,
+}: {
+  items: readonly string[];
+  selected: number;
+  choose: (index: number) => void;
+}) {
+  const { colors, typography } = useTheme();
+  return (
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs }}>
+      {items.map((item, i) => (
+        <Pressable
+          key={i}
+          onPress={() => choose(i)}
+          accessibilityRole="button"
+          accessibilityState={{ selected: selected === i }}
+          style={{
+            minHeight: 44,
+            justifyContent: 'center',
+            borderColor: colors.gold,
+            borderWidth: 1,
+            paddingHorizontal: spacing.sm,
+            borderRadius: radii.pill,
+            backgroundColor: selected === i ? colors.festivalInk : colors.parchmentSoft,
+          }}
+        >
+          <Text
+            style={{
+              ...typography.practiceItemTitle,
+              color: selected === i ? colors.brandIvory : colors.ink,
+            }}
+          >
+            {item}
+          </Text>
+        </Pressable>
+      ))}
+    </View>
   );
 }

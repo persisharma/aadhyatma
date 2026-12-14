@@ -61,6 +61,7 @@ export default function EkadashiJourney({
             item.windows.map((w, i) => <Label key={i}>{occasionRange(w, date, lang)}</Label>)}
         </View>
       ))}
+      {item.noteHi && <Label muted>{contentByLang(lang, item.noteHi, item.noteEn ?? item.noteHi)}</Label>}
       {follow && (
         <Action onPress={() => setEdit(true)}>{t('alarm') + ' · ' + t(enabled ? 'on' : 'off')}</Action>
       )}

@@ -342,7 +342,7 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
               onOpenVidhi={(vidhiId, dateMs) => navigation.navigate('VidhiDetail', { vidhiId, dateMs })}
             />
 
-            {timing&&next&&<OccasionTimingsCard items={[timing]} date={next.date} place={location.labelHi} placeEn={location.labelEn}/>}
+            {timing&&next&&<OccasionTimingsCard shareOnly items={[timing]} date={next.date} place={location.labelHi} placeEn={location.labelEn}/>}
             {/* About */}
             <View style={styles.block}>
               <Text style={[styles.blockHeading, { color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily) }]}>

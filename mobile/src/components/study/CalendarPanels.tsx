@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { AppState, Linking, View } from 'react-native';
+import { AppState, Linking, View, Platform } from 'react-native';
 import { useGitaLanguage } from '@/data/gita/language';
 import { usePanchangLocation } from '@/contexts/PanchangLocationContext';
 import { contentByLang } from '@/utils/localize';
@@ -17,6 +17,7 @@ export function CityTime({ close, change }: { close: () => void; change: () => v
   const t = useCopy();
   const { lang } = useGitaLanguage();
   const { location } = usePanchangLocation();
+  const [changing, setChanging] = useState(false);
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
     const tick = () => setNow(new Date());
@@ -30,7 +31,14 @@ export function CityTime({ close, change }: { close: () => void; change: () => v
   const d = civilDateOf(now);
   const pad = (v: number) => String(v).padStart(2, '0');
   return (
-    <Sheet title={t('city')} close={close}>
+    <Sheet
+      title={t('city')}
+      close={close}
+      visible={!changing}
+      onDismiss={() => {
+        if (changing) change();
+      }}
+    >
       {!isOnCivilDay(now, now) && <Label heading>{t('different')}</Label>}
       <Panel selected>
         <Label heading>{contentByLang(lang, location.labelHi, location.labelEn)} · IST</Label>
@@ -46,7 +54,7 @@ export function CityTime({ close, change }: { close: () => void; change: () => v
         </Label>
         <Label muted>{t('practice')}</Label>
       </Panel>
-      <Action primary onPress={change}>
+      <Action primary onPress={() => (Platform.OS === 'ios' ? setChanging(true) : change())}>
         {t('changeCity')}
       </Action>
     </Sheet>

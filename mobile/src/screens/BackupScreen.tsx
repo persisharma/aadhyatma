@@ -1,6 +1,5 @@
 import { Action, Label, Panel, useCopy } from '@/components/study/Panel';
 import { reconcile, withoutFamily } from '@/backup/restore';
-import { backupEntryForKey } from '@/backup/registry';
 import React, { useCallback, useEffect, useState } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -28,7 +27,7 @@ import {
   type BackupGroupSummary,
   type ParseFailure,
 } from '@/backup/envelope';
-import { BACKUP_GROUP_LABELS } from '@/backup/registry';
+import { backupEntryForKey, BACKUP_GROUP_LABELS } from '@/backup/registry';
 
 type Props = NativeStackScreenProps<MoreStackParamList, 'Backup'>;
 

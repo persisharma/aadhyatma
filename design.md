@@ -5334,3 +5334,13 @@ artwork. The entry depicts Shukadeva and Parikshit. Continue uses the saved day'
 The crop registry and source/export provenance live under
 `mobile/assets/library-thumbnails/`. These small crops ship in the app for immediate offline
 display. Reader artwork continues through its own asset manifest.
+
+### Compact reading and calendar journeys (04–12, 14 December 2026)
+
+Home and the tabs keep their existing layout. Settings adds one Backup & restore row below Wishlist. Family data is optional. Show the local file warning, preview, per-chapter position choices and confirmation before restoring.
+
+Reminders leads with the next known scheduled time on the phone. Expand the queue to inspect counts, time ranges and retry controls. Tapping the Panchang city compares the city and phone clocks, then Change city opens the existing picker. Why this date shows the calculation in time order, with rule details on demand. My Vrat keeps compact rows. A timed Ekadashi opens preparation, Vrat and Parana together with the current stage emphasized.
+
+Story shelves retain the cover and add a progress bar only for a saved page. Tap to see the page illustration and choose resume, next unread or restart. The language picker retains quick menu switching. Script, meaning and fallback choices have a Gita 2.47 preview. The Gita and Bhagavatam counter gains Aa for reading size, continuous reading from the current verse, reference copy, notes and focus. Keep an accessible focus exit. Saved verses default to All and retain source filters. Collections and Recent narrow the list. Open private text only in the editor.
+
+Device checks include the location picker transition, file picker cancellation, notification permission loss, sheet keyboard and large text, exact verse on mode change and return after relaunch. See mobile/.maestro/reading-options-and-backup.yaml and mobile/.maestro/panchang-location-smoke.yaml.

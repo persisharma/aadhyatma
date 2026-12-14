@@ -87,6 +87,8 @@ export default function ReminderCentre({
       minute: '2-digit',
       hour12: false,
     });
+  const nextAlert =
+    next && requests?.find((request) => queuedTimes([request], next.prefix, Date.now()).first === next.first);
   const [show, setShow] = useState(false);
   return (
     <Panel selected>
@@ -106,6 +108,12 @@ export default function ReminderCentre({
       {!blocked && next && (
         <Label>
           {next.label} · {format(next.first)}
+        </Label>
+      )}
+      {!blocked && nextAlert && <Label muted>{nextAlert.content.title}</Label>}
+      {!blocked && next && next.last > next.first && (
+        <Label muted>
+          {t('queue')} · {next.count} → {format(next.last)}
         </Label>
       )}
       {rows
@@ -137,7 +145,7 @@ export default function ReminderCentre({
             </Label>
           </Panel>
         ))}
-      {!blocked && (
+      {!blocked && (show || !next || rows.some((r) => r.failed)) && (
         <Action
           primary
           onPress={() => {
@@ -148,8 +156,8 @@ export default function ReminderCentre({
           {t('refresh')}
         </Action>
       )}
-      <Action onPress={edit}>{t('days')}</Action>
-      <Action onPress={alarms}>{t('alarmList')}</Action>
+      {show && <Action onPress={edit}>{t('days')}</Action>}
+      {show && <Action onPress={alarms}>{t('alarmList')}</Action>}
     </Panel>
   );
 }

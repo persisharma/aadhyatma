@@ -78,6 +78,10 @@ test('Panchang location picker updates its festival card and queued alert togeth
       await act(async () => item.props.onPress());
     };
     await tap('Location: Ujjain');
+    await tap('Change city');
+    // Simulate UIKit finishing the first sheet before opening the picker.
+    const dismiss=tree.root.findAll(n=>typeof n.props.onDismiss==='function'&&n.props.visible===false)[0];
+    if(dismiss)await act(async()=>dismiss.props.onDismiss());
     const picker = tree.root.findByType(LocationPickerModal);
     await act(async () => picker.findByType(TextInput).props.onChangeText('Guwahati'));
     await tap('Guwahati');

@@ -140,11 +140,8 @@ export function parseBackupText(text: string): ParseResult {
  * The `[key, string]` pairs a restore writes — the shape `AsyncStorage.multiSet`
  * takes. Registry-only by construction (see `parseBackupText`).
  *
- * Restore REPLACES each store the file carries and leaves every store the file
- * lacks untouched. A field-level merge (PRD-06 §Track C.5) is deferred: the
- * two real journeys — a fresh install and a new phone — have nothing to merge
- * with, and a wrong merge of a ledger or a family record is worse than a
- * confirmed replace. The screen states this before the write.
+ * The preview passes a reconciled envelope. Bookmarks are already combined,
+ * chapter conflicts resolved and all unselected stores omitted before writing.
  */
 export function planRestoreWrites(envelope: BackupEnvelope): [string, string][] {
   return Object.entries(envelope.entries)

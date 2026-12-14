@@ -1,3 +1,6 @@
+import {useIsCitationVisit} from '@/contexts/ReadingProgressContext';
+import {places,nextUnread,rememberPage} from '@/components/study/localStore';
+import {Action,Label,Sheet,useCopy} from '@/components/study/Panel';
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 import {
   FlatList,
@@ -39,6 +42,7 @@ type Props = NativeStackScreenProps<HomeStackParamList, 'VratKathaReader'>;
 
 export default function VratKathaReaderScreen({ navigation, route }: Props) {
   const { colors, typography } = useTheme();
+  const citation=useIsCitationVisit();
   const { lang } = useGitaLanguage();
   const { width } = useWindowDimensions();
 
@@ -51,6 +55,13 @@ export default function VratKathaReaderScreen({ navigation, route }: Props) {
     if (katha?.languageAvailability !== 'four-language' || (lang !== 'gu' && lang !== 'kn')) return sections;
     return sections.map(s => ({ ...s, bodyHi: (lang === 'gu' ? s.bodyGu : s.bodyKn) ?? s.bodyHi }));
   }, [katha, lang, sections]);
+  const t=useCopy();
+  const key='katha:'+route.params.kathaId;
+  const {value}=places.useData();
+  const saved=value?.[key];
+  const at=sections.findIndex(s=>s.id===saved?.page);
+  const unread=nextUnread(sections,saved);
+  const [active,setActive]=useState('');
   const total = sections.length;
   const [currentIndex, setCurrentIndex] = useState(0);
   const listRef = useRef<FlatList<KathaContentSection>>(null);
@@ -88,6 +99,17 @@ export default function VratKathaReaderScreen({ navigation, route }: Props) {
     [width, total]
   );
 
+  const choose=(i:number)=>{
+    jump.onOpen();jump.onJump(i+1);setActive(key);
+  };
+  React.useEffect(()=>{
+    if(citation||!value||!sections[currentIndex])return;
+    if(active!==key){
+      if(at>0&&currentIndex===0)return;
+      setActive(key);
+    }
+    void rememberPage(key,sections[currentIndex].id);
+  },[active,at,currentIndex,key,sections,value,citation]);
   const title = katha
     ? kathaTitle(lang, katha)
     : contentByLang(lang, 'कथा', 'Katha');
@@ -181,6 +203,12 @@ export default function VratKathaReaderScreen({ navigation, route }: Props) {
             </View>
           </>
         )}
+       {!citation&&active!==key&&at>0&&<Sheet title={title} close={()=>setActive(key)}>
+          <Label heading>{kathaTitle(lang,sections[at])}</Label>
+          <Action primary onPress={()=>choose(at)}>{t('resume')+' · '+(at+1)+' / '+total}</Action>
+          {unread&&<Action onPress={()=>choose(sections.indexOf(unread as KathaContentSection))}>{t('unread')}</Action>}
+          <Action onPress={()=>choose(0)}>{t('restart')}</Action>
+        </Sheet>}
       </SafeAreaView>
     </View>
   );

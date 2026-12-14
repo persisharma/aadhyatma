@@ -65,3 +65,17 @@ describe('LanguagePickerSheet', () => {
     expect(radio(tree, 'English').props.accessibilityState.selected).toBe(true);
   });
 });
+
+test('custom script and fallback save together without switching app menus',async()=>{
+ const close=jest.fn();
+ const tree=await renderSheet(close);
+ act(()=>tree.root.findByProps({testID:'choose-script'}).props.onPress());
+ act(()=>radio(tree,'Kannada').props.onPress());
+ act(()=>tree.root.findByProps({testID:'choose-fallback'}).props.onPress());
+ act(()=>radio(tree,'English').props.onPress());
+ expect(close).not.toHaveBeenCalled();
+ act(()=>tree.root.findByProps({testID:'save-language'}).props.onPress());
+ expect(mockSetItem).toHaveBeenCalledWith('@vedansh/reading-options-v1',JSON.stringify({script:'kn',meaning:'hi',fallback:'en'}));
+ expect(close).toHaveBeenCalled();
+ act(()=>tree.unmount());
+});

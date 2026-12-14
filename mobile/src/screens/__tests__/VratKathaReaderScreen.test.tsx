@@ -50,11 +50,13 @@ function renderKatha(kathaId: string, lang: 'hi' | 'en') {
       </ShareProvider></GitaLanguageProvider>
     );
   });
-  return tree!
+  const rendered=tree!
     .root.findAllByType(Text)
     .map((n) => n.props.children)
     .flat(Number.POSITIVE_INFINITY)
     .join(' ');
+  act(()=>tree!.unmount());
+  return rendered;
 }
 
 test('renders a vrat katha story (Hindi) from its kathaId', () => {

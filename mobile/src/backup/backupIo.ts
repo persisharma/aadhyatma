@@ -9,6 +9,7 @@
  * the screen mocks THIS module.
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { reloadAppAsync } from 'expo';
 import * as Crypto from 'expo-crypto';
 import { withoutFamily, validateSnapshot } from './restore';
 import { File, Paths } from 'expo-file-system';
@@ -54,7 +55,7 @@ export async function exportBackup(now: Date = new Date(), family = false): Prom
   const envelope = withoutFamily(await readBackupEnvelope(now), family);
   const file = new File(Paths.cache, backupFilename(now));
   const payload = JSON.stringify(envelope);
-  if (payload.length > MAX_BYTES) throw new Error('Backup too large');
+  if (payload.length > MAX_BYTES || !validateSnapshot(envelope)) throw new Error('Unsupported backup');
   const checksum = await digest(payload);
   try {
     file.write(JSON.stringify({ ...envelope, checksum }));
@@ -130,9 +131,8 @@ export async function applyRestore(envelope: BackupEnvelope, expected: BackupEnv
  */
 export async function reloadAfterRestore(): Promise<boolean> {
   try {
-    const Updates = require('expo-updates');
-    if (!Updates.isEnabled) return false;
-    await Updates.reloadAsync();
+    // A restore must never activate a pending OTA as a side effect.
+    await reloadAppAsync('Restore local Vedansh data');
     return true;
   } catch {
     return false;

@@ -1,3 +1,5 @@
+import {useIsCitationVisit} from '@/contexts/ReadingProgressContext';
+import {rememberPage} from '@/components/study/localStore';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { FlatList, Text, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -21,6 +23,7 @@ import { pick } from '@/utils/localize';
 import type { HomeStackParamList } from '@/navigation/types';
 
 export default function KidsStoryReaderScreen({ navigation, route }: NativeStackScreenProps<HomeStackParamList, 'KidsStoryReader'>) {
+  const citation=useIsCitationVisit();
   const { lang } = useGitaLanguage();
   const { share, busy } = useShare();
   const { colors, typography, spacing } = useTheme();
@@ -35,6 +38,18 @@ export default function KidsStoryReaderScreen({ navigation, route }: NativeStack
     if (story) pager.current?.scrollToIndex({ index: storyPageIndex(story, route.params.pageId), animated: false });
   }, [story, route.params.pageId]);
   // Pace only the visible caption and final takeaway.
+  const pageId=story?.pages[index]?.id;
+  const storyId=story?.id;
+  const prevRoute=useRef(route.params);
+  useEffect(()=>{
+    const prev=prevRoute.current;
+    prevRoute.current=route.params;
+    if(citation||!pageId||!storyId)return;
+    if(prev.storyId!==storyId||prev.pageId!==route.params.pageId){
+      if(index!==storyPageIndex(story!,route.params.pageId))return;
+    }
+    void rememberPage('story:'+storyId,pageId);
+  },[storyId,pageId,index,story,route.params,citation]);
   const pageChars = useCallback((pageIndex: number) => {
     const page = story?.pages[pageIndex];
     if (!story || !page) return 0;

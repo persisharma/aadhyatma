@@ -19,7 +19,7 @@ jest.mock('@react-navigation/native', () => ({
   useNavigation: () => ({ navigate: mockNavigate, getState: mockGetState }),
   useFocusEffect: (effect: React.EffectCallback) => require('react').useEffect(effect, [effect]),
 }));
-jest.mock('react-native-safe-area-context', () => ({ SafeAreaView: 'SafeAreaView' }));
+jest.mock('react-native-safe-area-context', () => ({ SafeAreaView: 'SafeAreaView', SafeAreaInsetsContext: require('react').createContext(null) }));
 const KEY = '@vedansh/bookmarks';
 const saved = (sourceId: string, verseIndex: number, chapter?: number): BookmarkRef => ({
   id: `${sourceId}:${chapter ?? 1}:${verseIndex}`, sourceId, verseIndex, chapter,
@@ -324,4 +324,16 @@ test('migration retains the newest canonical duplicate and its list position', a
   await mount([legacy, mixed[0], canonical]);
   expect(store.bookmarks).toEqual([canonical, mixed[0]]);
   expect(JSON.parse((await AsyncStorage.getItem(KEY))!)).toEqual(store.bookmarks);
+});
+
+test('a private note and collection are separate from the saved verse payload',async()=>{
+ const tree=await mount(mixed);
+ const row=mixed[1];
+ press(control(tree,'edit-note-'+row.id));
+ act(()=>tree.root.findByProps({testID:'private-text'}).props.onChangeText('My reflection'));
+ act(()=>tree.root.findByProps({testID:'private-collection'}).props.onChangeText('Karma yoga'));
+ await act(async()=>{tree.root.findByProps({testID:'save-private-note'}).props.onPress()});
+ expect((await AsyncStorage.getItem(KEY))).not.toContain('My reflection');
+ expect(JSON.parse((await AsyncStorage.getItem('@vedansh/private-study-v1'))!)[row.id]).toMatchObject({text:'My reflection',collection:'Karma yoga'});
+ expect(tree.root.findAllByProps({testID:'private-text'})).toHaveLength(0);
 });
