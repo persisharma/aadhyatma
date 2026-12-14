@@ -1,12 +1,12 @@
 import React from 'react';
-import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { radii } from '@/theme/spacing';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
 import { useGitaLanguage, type Lang } from '@/data/gita/language';
 import { useFontScale } from '@/contexts/FontScaleContext';
 import { pick } from '@/utils/localize';
-import { verseToken, cardFontByLang } from '@/utils/langType';
+import { meaningToken, verseToken, cardFontByLang } from '@/utils/langType';
 import { type FontScale } from '@/theme/fontScale';
 
 /**
@@ -48,13 +48,13 @@ export function readingSizeLabel(scale: FontScale, lang: Lang): string {
   return pick(lang, opt.label);
 }
 
-type Props = { visible: boolean; onClose: () => void };
+type Props = { passage?: string; visible: boolean; onClose: () => void };
 
-export default function ReadingSizePickerSheet({ visible, onClose }: Props) {
+export default function ReadingSizePickerSheet({ visible, onClose, passage }: Props) {
   const { colors, typography, spacing } = useTheme();
   const { lang } = useGitaLanguage();
   const { scale, setScale } = useFontScale();
-  const verseTok = verseToken(lang, typography);
+  const verseTok = passage ? meaningToken(lang, typography) : verseToken(lang, typography);
 
   return (
     <Modal visible={visible} animationType="slide" transparent onRequestClose={onClose}>
@@ -68,6 +68,7 @@ export default function ReadingSizePickerSheet({ visible, onClose }: Props) {
           onPress={(e) => e.stopPropagation()}
           style={[styles.sheet, { backgroundColor: colors.parchmentHighlight, paddingHorizontal: spacing.xxl }]}
         >
+          <ScrollView keyboardShouldPersistTaps="handled" style={{ flexGrow: 0 }}>
           <View style={[styles.grabber, { backgroundColor: colors.divider }]} />
           <Text
             accessibilityRole="header"
@@ -75,7 +76,7 @@ export default function ReadingSizePickerSheet({ visible, onClose }: Props) {
           >
             {pick(lang, { hi: 'पाठ का आकार', en: 'Reading size', gu: 'વાંચન કદ', kn: 'ಓದುವ ಗಾತ್ರ', mr: 'वाचन आकार', te: 'చదివే పరిమాణం' })}
           </Text>
-          <Text
+          {!passage && <Text
             style={{ fontFamily: cardFontByLang(lang), fontSize: 12, color: colors.inkMuted, textAlign: 'center', marginTop: 2, marginBottom: spacing.md }}
           >
             {pick(lang, {
@@ -86,7 +87,7 @@ export default function ReadingSizePickerSheet({ visible, onClose }: Props) {
               mr: 'श्लोक व अर्थाचा आकार',
               te: 'శ్లోకం మరియు అర్థం పరిమాణం',
             })}
-          </Text>
+          </Text>}
 
           <View
             style={styles.pillRow}
@@ -121,7 +122,7 @@ export default function ReadingSizePickerSheet({ visible, onClose }: Props) {
             testID="reading-size-sample"
             style={{ fontFamily: verseTok.fontFamily, fontSize: verseTok.fontSize, lineHeight: verseTok.lineHeight, color: colors.ink, marginTop: 16, textAlign: 'center' }}
           >
-            {SAMPLE[lang]}
+            {passage ?? SAMPLE[lang]}
           </Text>
 
           <Pressable
@@ -134,6 +135,7 @@ export default function ReadingSizePickerSheet({ visible, onClose }: Props) {
               {pick(lang, { hi: 'हो गया', en: 'Done', gu: 'થઈ ગયું', kn: 'ಮುಗಿಯಿತು', mr: 'झाले', te: 'పూర్తయింది' })}
             </Text>
           </Pressable>
+          </ScrollView>
         </Pressable>
       </Pressable>
     </Modal>
@@ -142,10 +144,11 @@ export default function ReadingSizePickerSheet({ visible, onClose }: Props) {
 
 const styles = StyleSheet.create({
   backdrop: { flex: 1, justifyContent: 'flex-end' },
-  sheet: { borderTopLeftRadius: 22, borderTopRightRadius: 22, paddingTop: 10, paddingBottom: 28 },
+  sheet: { maxHeight: '92%', borderTopLeftRadius: 22, borderTopRightRadius: 22, paddingTop: 10, paddingBottom: 28 },
   grabber: { width: 40, height: 4, borderRadius: 2, alignSelf: 'center', marginBottom: 12 },
-  pillRow: { flexDirection: 'row', justifyContent: 'center', gap: 12 },
+  pillRow: { flexWrap: 'wrap', marginTop: 8, flexDirection: 'row', justifyContent: 'center', gap: 12 },
   pill: {
+    minHeight: 44, maxWidth: '100%',
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
@@ -155,7 +158,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   check: { fontSize: 13 },
-  pillLabel: { fontFamily: fontFamilies.interSemiBold, fontSize: 14 },
+  pillLabel: { flexShrink: 1, fontFamily: fontFamilies.interSemiBold, fontSize: 14 },
   done: {
     marginTop: 20,
     borderRadius: radii.md,

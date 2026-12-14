@@ -159,6 +159,7 @@ for (const lang of ['hi', 'en', 'gu', 'kn'] as const) {
         route={{ key: 'drawing', name: 'SanatanReader', params: { topicId: 'symbols', initialPage: 2 } }} />, lang);
       expect(text(tree)).toMatch(/3\s*\/\s*3/);
       for (let stage = 0; stage < 3; stage++) {
+        if (stage > 0) act(() => byId(tree, 'guide-next').props.onPress());
         expect(tree.root.findAll(node => node.props.testID === `swastika-stage-${stage}`).length).toBeGreaterThan(0);
       }
       for (const paragraph of contentByLang(lang, ...topic.pages[2]).split(/\n\s*\n/)) expect(text(tree)).toContain(paragraph.replace(/^\d+\.\s+/,''));
@@ -179,10 +180,15 @@ test('drawing stages preserve four equal right-angle clockwise turns and add dot
   const stage = (index: number) => tree.root.findAll(node => node.props.testID === `swastika-stage-${index}`)[0];
   expect(stage(0).findAllByType(Path)).toHaveLength(1);
   expect(stage(0).findAllByType(Circle)).toHaveLength(0);
+  act(() => byId(tree, 'guide-next').props.onPress());
+  expect(stage(0)).toBeUndefined();
   expect(stage(1).findAllByType(Path)).toHaveLength(2);
   expect(stage(1).findAllByType(Circle)).toHaveLength(0);
-  expect(stage(2).findAllByType(Circle)).toHaveLength(4);
   const bends = stage(1).findAllByType(Path)[1].props.d as string;
+  act(() => byId(tree, 'guide-next').props.onPress());
+  expect(stage(2).findAllByType(Circle)).toHaveLength(4);
+  act(() => byId(tree, 'guide-back').props.onPress());
+  expect(stage(1)).toBeDefined();
   const segments = [...bends.matchAll(/M(\d+) (\d+)([hHvV])(\d+)/g)];
   expect(segments).toHaveLength(4);
   for (const [, sx, sy, command, amount] of segments) {
@@ -298,5 +304,43 @@ test('the page counter opens a named page picker and jumps straight to the chose
   expect(byId(tree, 'sanatan-page-counter').props.accessibilityLabel).toBe('3 / 3');
   expect(byId(tree, 'sanatan-next').props.accessibilityLabel).toBe('Finish introduction');
   expect(tree.root.findAll(node => node.props.testID === 'page-jump-sheet')).toHaveLength(0);
+  act(() => tree.unmount());
+});
+
+test('spelling matches, related destinations and empty-state reset preserve the hub', async () => {
+  const tree = await render(<SanatanParichayScreen navigation={navigation as unknown as HubProps['navigation']}
+    route={{ key: 'hub', name: 'SanatanParichay' }} />, 'hi');
+  const input = tree.root.findByType(TextInput);
+  for (const query of ['swastik', 'svastik', 'स्वस्तिक']) {
+    act(() => input.props.onChangeText(query));
+    expect(text(tree)).toContain('स्वस्तिक');
+    expect(tree.root.findByProps({ testID: 'sanatan-suggestions' })).toBeDefined();
+    expect(byId(tree, 'sanatan-collection-symbols')).toBeDefined();
+  }
+  act(() => input.props.onChangeText('nav grah'));
+  expect(byId(tree, 'sanatan-collection-graha')).toBeDefined();
+  act(() => input.props.onChangeText('zzzzzzzz'));
+  act(() => byId(tree, 'sanatan-reset').props.onPress());
+  expect(input.props.value).toBe('');
+  act(() => tree.unmount());
+});
+
+test('focus keeps the page, size previews the passage and notes stay on device per page', async () => {
+  const tree = await render(<SanatanReaderScreen navigation={navigation as unknown as ReaderProps['navigation']}
+    route={{ key: 'reader', name: 'SanatanReader', params: { topicId: 'rishis', initialPage: 1 } }} />);
+  act(() => byId(tree, 'sanatan-size').props.onPress());
+  const sample = tree.root.findByProps({ testID: 'reading-size-sample' }).props.children;
+  expect(getSanatanTopic('rishis')!.pages[1][1]).toContain(sample);
+  act(() => tree.root.findByType(Modal).props.onRequestClose());
+  act(() => byId(tree, 'sanatan-focus').props.onPress());
+  expect(byId(tree, 'sanatan-size')).toBeUndefined();
+  expect(text(tree)).toMatch(/2\s*\/\s*3/);
+  act(() => byId(tree, 'sanatan-edit-note').props.onPress());
+  act(() => tree.root.findByType(TextInput).props.onChangeText('My private note'));
+  await act(async () => byId(tree, 'sanatan-note-save').props.onPress());
+  expect(await AsyncStorage.getItem('@vedansh/sanatan-note-v1/rishis/1')).toBe('My private note');
+  act(() => byId(tree, 'sanatan-exit-focus').props.onPress());
+  await act(async () => byId(tree, 'sanatan-next').props.onPress());
+  expect(text(tree)).not.toContain('My private note');
   act(() => tree.unmount());
 });

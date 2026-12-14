@@ -34,13 +34,23 @@ appId: com.prashantsharma.vedansh
     timeout: 60000
 - takeScreenshot: e2e-shots/sanatan-swastika-cross
 - scrollUntilVisible:
-    element: { id: swastika-stage-1, above: { id: tab-home } }
+    element: { id: guide-next }
     direction: DOWN
+- tapOn: { id: guide-next }
+- scrollUntilVisible:
+    element: { id: swastika-stage-1 }
+    visibilityPercentage: 25
+    direction: UP
     timeout: 60000
 - takeScreenshot: e2e-shots/sanatan-swastika-four-bends
 - scrollUntilVisible:
-    element: { id: swastika-stage-2, above: { id: tab-home } }
+    element: { id: guide-next }
     direction: DOWN
+- tapOn: { id: guide-next }
+- scrollUntilVisible:
+    element: { id: swastika-stage-2 }
+    visibilityPercentage: 25
+    direction: UP
     timeout: 60000
 - takeScreenshot: e2e-shots/sanatan-swastika-optional-dots
 - scrollUntilVisible:
