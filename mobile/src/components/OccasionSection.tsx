@@ -3,6 +3,7 @@ import CompactOccasionCard from './CompactOccasionCard';
 import type { OccasionTiming } from '@/panchang/occasionTimings';
 
 type Props = {
+  summary?: import('./VratOccasion').DaySummary;
   presentation: 'summary' | 'illustrated'; items: readonly OccasionTiming[];
   date: Date; place: string; placeEn?: string; error?: boolean; onRetry?: () => void;
   onOpenVrat: () => void; onOpenDetail?: (ruleId: string, date: Date) => void;

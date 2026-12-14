@@ -138,3 +138,35 @@ test('summary → dated Vrat → own-occurrence detail/share keeps payloads sepa
   expect(payload.text('en')).not.toContain('Shivaratri');
   expect(payload.render({ lang: 'en' }).props.items).toEqual([diwali]);
 });
+
+import { MONTHLY_VRAT_RULES } from '@/panchang/festivals';
+import { computeDayInputs } from '@/panchang/panchangDayStore';
+import { UJJAIN_GEO, UJJAIN_CITY_ID } from '@/panchang/engine';
+import ObservanceArtwork from '../ObservanceArtwork';
+
+for (const lang of ['hi', 'en', 'gu', 'kn'] as const) for (const factor of [1, 1.15]) {
+  test(`painted vrat in ${lang} at ${factor} keeps the title, reason, clock and katha independent`, async () => {
+    mockFactor = factor;
+    if (factor > 1) mockDimensions = { ...mockDimensions, width: 320, fontScale: 1.3 };
+    const date = new Date(2026, 11, 13);
+    const p = computeDayInputs(date, { calendarSystem: 'purnimant', location: { ...UJJAIN_GEO, cityId: UJJAIN_CITY_ID } }).p;
+    const rule = MONTHLY_VRAT_RULES.find(r => r.id === 'vinayaka-chaturthi-vrat')!;
+    const item: OccasionTiming = { ...diwali, date, ruleId: rule.id, nameHi: rule.nameHi, nameEn: rule.nameEn, motif: 'ganesh',
+      id: 'ganesh', windows: [{ start: new Date('2026-12-13T11:16:00+05:30'), end: new Date('2026-12-13T13:25:00+05:30'),
+        labelHi: 'मध्याह्न पूजा', labelEn: 'Madhyahna puja' }] };
+    const onKatha = jest.fn(), onDetail = jest.fn();
+    jest.spyOn(Date, 'now').mockReturnValue(+new Date('2026-12-13T18:46:00+05:30'));
+    await mount(<CompactOccasionCard date={date} items={[item]} onOpenVrat={onOpenVrat}
+      summary={{ active: false, place: 'Ujjain', rows: [{ date, rule }], p, onDetail, onKatha }} />, lang);
+    expect(tree.root.findByType(ObservanceArtwork).props.rule.id).toBe(rule.id);
+    expect(texts('compact-occasion-clock').map(node => node.props.children)).toEqual(['11:16', '13:25']);
+    expect(texts('vrat-window-status')[0].props.children).toBe(contentByLang(lang, 'समाप्त', 'Ended'));
+    act(() => press('vrat-why-ganesh').props.onPress());
+    expect(press('vrat-why-ganesh').props.accessibilityState.expanded).toBe(true);
+    expect(onOpenVrat).not.toHaveBeenCalled();
+    act(() => press('vrat-katha-ganesh').props.onPress());
+    expect(onKatha).toHaveBeenCalledWith(rule, date);
+    act(() => press('compact-occasion-open-vrat').props.onPress());
+    expect(onOpenVrat).toHaveBeenCalledTimes(1);
+  });
+}
