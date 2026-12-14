@@ -360,6 +360,9 @@ Do **not** apply this to a flow with doors on one tab: a duplicate registration 
 
 ### 6.1 Onboarding surfaces — feature tour, first-run setup & What's New (contract)
 
+The first-run reading preview must follow both the language and size presets.
+Keep it in the existing scrollable first step without a new permission or prompt.
+
 The **feature tour** (`FeatureTour.tsx`), the **first-run setup sheet** (`OnboardingSetupSheet.tsx` — the 4-step quiet-companion flow: language / city / daily reminder / iOS widgets), and the post-update **What's New sheet** (`WhatsNewModal.tsx`) are gated by `TourContext.tsx` and driven by data in `mobile/src/data/tour/{steps,whatsNew}.ts` (design.md §47). **First-run order (Dec 2026): setup sheet → app, landing on Home content.** The guided tour is **opt-in**, not part of first run — a fresh install is never forced through it; it runs on demand from More ▸ *Show App Tour* (`resetTour()`). A returning user gets What's New only. Three contract rules bind them to releases and navigation:
 
 1. **Version bump discipline.** `APP_TOUR_VERSION` in `data/tour/whatsNew.ts` **must equal** `app.json` `expo.version` (enforced by `src/data/__tests__/tourContent.jest.test.ts`). On every version bump: update `APP_TOUR_VERSION` and add a `whatsNew[version]` entry listing **only** that release's new features (bilingual `titleHi/En` + `bodyHi/En`); omit the entry (or leave `items` empty) to intentionally skip the sheet. `getWhatsNewForVersion` returns null for unknown/empty versions → sheet suppressed. The same jest gate also fails a bump that forgets the entry.
@@ -1720,6 +1723,24 @@ Explore history reset is an explicit, confirmed replay-only action. Serialize `r
 
 ## 32. Sanatan Parichay — illustrated introductory learning
 
+**14 December 2026 · Reading continuity.** The unfiltered hub shows the saved
+page and remaining time. Count completed pages separately. A forward turn
+persists the page left and the destination together. Preserve saved state and
+stable page IDs. Estimate minutes from the authored reading text at 150 words
+per minute. Latin variants use the same search index. Single hits offer curated
+related links and an empty view offers a filter reset.
+
+The Aa control opens the existing size picker with the current page's first
+sentence. On compact screens it sits beside the bookmark. The focus control
+replaces the old category pill. In focus mode hide playback, language, share,
+bookmark and the tab bar while keeping exit, page jumps and navigation.
+Store personal notes locally per lesson and page. Never include them in share
+or narration. The drawing page shows one of three steps at a time with manual
+navigation and replay, respecting reduced motion. Its final action uses the
+same Finish handler as the fixed pager. These controls supersede the previous
+static diagram and page toolbar descriptions.
+
+
 The approved native scope is thirteen introductions, each with three authored
 Hindi/English prose pages, a topic-specific visual explanation and internal review provenance. It is not the complete 201-topic research catalogue (#605), a scripture
 collection or a ritual manual. Keep unreviewed research seeds out of app discovery.
@@ -1850,6 +1871,21 @@ The stable `parshuram` deity uses the `parashu` painted attribute and its own st
 **Individual timing text shares (Proposal 08, 13 November 2026).** `OccasionTimingsCard` opts into a civil-date line after the occasion name in `occasionShareText`. It uses the existing localized short month plus the year (for example, `8 Nov 2026`), and exactly the `occasionCardReference` passed to the image. Adjacent ceremonies retain their own reference; parana visible on the selected day retains that day. Undated catalog guidance omits the date, while dated guidance keeps it. Individual text endpoints crossing the reference year explicitly include both endpoint years. Location, windows, notes, provider-added download links, image design and astronomical instants are unchanged. Full Panchang retains the default date-heading-free formatter because its body already carries the date. No extra interaction, storage, timer, asset or solver work is introduced.
 
 ### Compact Panchang muhurats and illustrated Vrat cards — 7 November 2026
+
+**14 December 2026 · Illustrated Panchang summary (Option A).** For a timed
+occasion matching the selected civil date and resolved rule ID, the following
+layout supersedes the small motif and duplicate ribbon. Keep the double gold
+border, painted marigolds, centred title and deity/city line. The title opens
+the dated Vrat catalog. The offline square ObservanceArtwork sits beside
+all ritual windows, or above them at narrow widths and large sizes. Use the
+displayed IST minutes for status. Distinguish one-time events from intervals.
+Show the prevailing tithi today after sunrise and label the sunrise tithi
+elsewhere. Show the date explanation only for a confirmed local anchor
+(sunrise, midday or moonrise). Fall back to Details for unsupported cases.
+Resolve Katha on tap for the occurrence and city. Keep pre-dawn carry-over,
+unmatched and guidance-only rows, retry, every endpoint date and the share
+path. The compact motif treatment below remains the fallback.
+
 
 For catalog navigation to `ObservanceDetail`, supply `dateMs` from the occurrence displayed on a dated card or regional row. Omit it for undated results so the detail resolves the next occurrence in the active city. Exercise both through the mounted catalog and detail screens.
 

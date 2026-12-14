@@ -28,8 +28,7 @@ const OPTIONS: readonly {
 ];
 
 /**
- * Live-preview line, per script. Exported so the first-run setup sheet (§47)
- * previews a size change with the same words this sheet does.
+ * Default live-preview line per script. A lesson can supply its own passage.
  */
 export const READING_SIZE_SAMPLE: Record<Lang, string> = {
   hi: 'श्री राम जय राम',
@@ -69,72 +68,73 @@ export default function ReadingSizePickerSheet({ visible, onClose, passage }: Pr
           style={[styles.sheet, { backgroundColor: colors.parchmentHighlight, paddingHorizontal: spacing.xxl }]}
         >
           <ScrollView keyboardShouldPersistTaps="handled" style={{ flexGrow: 0 }}>
-          <View style={[styles.grabber, { backgroundColor: colors.divider }]} />
-          <Text
-            accessibilityRole="header"
-            style={{ fontFamily: cardFontByLang(lang), fontSize: 18, color: colors.ink, textAlign: 'center' }}
-          >
-            {pick(lang, { hi: 'पाठ का आकार', en: 'Reading size', gu: 'વાંચન કદ', kn: 'ಓದುವ ಗಾತ್ರ', mr: 'वाचन आकार', te: 'చదివే పరిమాణం' })}
-          </Text>
-          {!passage && <Text
-            style={{ fontFamily: cardFontByLang(lang), fontSize: 12, color: colors.inkMuted, textAlign: 'center', marginTop: 2, marginBottom: spacing.md }}
-          >
-            {pick(lang, {
-              hi: 'श्लोक व अर्थ के अक्षरों का आकार',
-              en: 'Verse & meaning text size',
-              gu: 'શ્લોક અને અર્થનું કદ',
-              kn: 'ಶ್ಲೋಕ ಮತ್ತು ಅರ್ಥದ ಗಾತ್ರ',
-              mr: 'श्लोक व अर्थाचा आकार',
-              te: 'శ్లోకం మరియు అర్థం పరిమాణం',
-            })}
-          </Text>}
-
-          <View
-            style={styles.pillRow}
-            accessibilityRole="radiogroup"
-            accessibilityLabel={pick(lang, { hi: 'पाठ का आकार', en: 'Reading size', gu: 'વાંચન કદ', kn: 'ಓದುವ ಗಾತ್ರ', mr: 'वाचन आकार', te: 'చదివే పరిమాణం' })}
-          >
-            {OPTIONS.map((opt) => {
-              const selected = scale === opt.value;
-              return (
-                <Pressable
-                  key={opt.value}
-                  onPress={() => setScale(opt.value)}
-                  accessibilityRole="radio"
-                  accessibilityState={{ selected }}
-                  accessibilityLabel={opt.a11y}
-                  style={[
-                    styles.pill,
-                    { borderColor: selected ? colors.saffron : colors.divider },
-                    selected && { backgroundColor: colors.saffronTint },
-                  ]}
-                >
-                  {selected && <Text style={[styles.check, { color: colors.saffron }]}>✓</Text>}
-                  <Text style={[styles.pillLabel, { color: selected ? colors.saffronDeep : colors.ink }]}>
-                    {pick(lang, opt.label)}
-                  </Text>
-                </Pressable>
-              );
-            })}
-          </View>
-
-          <Text
-            testID="reading-size-sample"
-            style={{ fontFamily: verseTok.fontFamily, fontSize: verseTok.fontSize, lineHeight: verseTok.lineHeight, color: colors.ink, marginTop: 16, textAlign: 'center' }}
-          >
-            {passage ?? SAMPLE[lang]}
-          </Text>
-
-          <Pressable
-            onPress={onClose}
-            accessibilityRole="button"
-            accessibilityLabel={pick(lang, { hi: 'हो गया', en: 'Done', gu: 'થઈ ગયું', kn: 'ಮುಗಿಯಿತು', mr: 'झाले', te: 'పూర్తయింది' })}
-            style={({ pressed }) => [styles.done, { backgroundColor: colors.saffron }, pressed && { opacity: 0.85 }]}
-          >
-            <Text style={{ color: colors.onPrimary, fontFamily: cardFontByLang(lang), fontSize: 15 }}>
-              {pick(lang, { hi: 'हो गया', en: 'Done', gu: 'થઈ ગયું', kn: 'ಮುಗಿಯಿತು', mr: 'झाले', te: 'పూర్తయింది' })}
+            <View style={[styles.grabber, { backgroundColor: colors.divider }]} />
+            <Text
+              accessibilityRole="header"
+              style={{ fontFamily: cardFontByLang(lang), fontSize: 18, color: colors.ink, textAlign: 'center' }}
+            >
+              {pick(lang, { hi: 'पाठ का आकार', en: 'Reading size', gu: 'વાંચન કદ', kn: 'ಓದುವ ಗಾತ್ರ', mr: 'वाचन आकार', te: 'చదివే పరిమాణం' })}
             </Text>
-          </Pressable>
+            {!passage && <Text
+              style={{ fontFamily: cardFontByLang(lang), fontSize: 12, color: colors.inkMuted, textAlign: 'center', marginTop: 2, marginBottom: spacing.md }}
+            >
+              {pick(lang, {
+                hi: 'श्लोक व अर्थ के अक्षरों का आकार',
+                en: 'Verse & meaning text size',
+                gu: 'શ્લોક અને અર્થનું કદ',
+                kn: 'ಶ್ಲೋಕ ಮತ್ತು ಅರ್ಥದ ಗಾತ್ರ',
+                mr: 'श्लोक व अर्थाचा आकार',
+                te: 'శ్లోకం మరియు అర్థం పరిమాణం',
+              })}
+            </Text>}
+
+            <View
+              style={styles.pillRow}
+              accessibilityRole="radiogroup"
+              accessibilityLabel={pick(lang, { hi: 'पाठ का आकार', en: 'Reading size', gu: 'વાંચન કદ', kn: 'ಓದುವ ಗಾತ್ರ', mr: 'वाचन आकार', te: 'చదివే పరిమాణం' })}
+            >
+              {OPTIONS.map((opt) => {
+                const selected = scale === opt.value;
+                return (
+                  <Pressable
+                    key={opt.value}
+                    onPress={() => setScale(opt.value)}
+                    accessibilityRole="radio"
+                    accessibilityState={{ selected }}
+                    accessibilityLabel={opt.a11y}
+                    style={[
+                      styles.pill,
+                      { borderColor: selected ? colors.saffron : colors.divider },
+                      selected && { backgroundColor: colors.saffronTint },
+                    ]}
+                  >
+                    {selected && <Text style={[styles.check, { color: colors.saffron }]}>✓</Text>}
+                    <Text style={[styles.pillLabel, { fontFamily: lang === 'en' ? fontFamilies.interSemiBold : cardFontByLang(lang), color: selected ? colors.saffronDeep : colors.ink }]}>
+                      {pick(lang, opt.label)}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+
+            <Text
+              testID="reading-size-sample"
+              style={{ fontFamily: verseTok.fontFamily, fontSize: verseTok.fontSize, lineHeight: verseTok.lineHeight, color: colors.ink, marginTop: 16, textAlign: 'center' }}
+            >
+              {passage ?? SAMPLE[lang]}
+            </Text>
+
+            <Pressable
+              testID="reading-size-done"
+              onPress={onClose}
+              accessibilityRole="button"
+              accessibilityLabel={pick(lang, { hi: 'हो गया', en: 'Done', gu: 'થઈ ગયું', kn: 'ಮುಗಿಯಿತು', mr: 'झाले', te: 'పూర్తయింది' })}
+              style={({ pressed }) => [styles.done, { backgroundColor: colors.saffron }, pressed && { opacity: 0.85 }]}
+            >
+              <Text style={{ color: colors.onPrimary, fontFamily: cardFontByLang(lang), fontSize: 15 }}>
+                {pick(lang, { hi: 'हो गया', en: 'Done', gu: 'થઈ ગયું', kn: 'ಮುಗಿಯಿತು', mr: 'झाले', te: 'పూర్తయింది' })}
+              </Text>
+            </Pressable>
           </ScrollView>
         </Pressable>
       </Pressable>
@@ -158,7 +158,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   check: { fontSize: 13 },
-  pillLabel: { flexShrink: 1, fontFamily: fontFamilies.interSemiBold, fontSize: 14 },
+  pillLabel: { flexShrink: 1, fontSize: 14, lineHeight: 24 },
   done: {
     marginTop: 20,
     borderRadius: radii.md,

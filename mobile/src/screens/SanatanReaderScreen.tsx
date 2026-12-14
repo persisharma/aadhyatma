@@ -90,7 +90,7 @@ function Lesson({ navigation, topic, initialPage }: Props & { topic: SanatanTopi
     pageRef.current = next;
     setPage(next);
     // Mark only the page left by a forward turn; backwards navigation is not completion.
-    const persist = next > previous ? learning.readPage(topic.id, previous).then(() => learning.resumeAt(topic.id, next)) : learning.resumeAt(topic.id, next);
+    const persist = next > previous ? learning.readPage(topic.id, previous, false, next) : learning.resumeAt(topic.id, next);
     void persist.catch(failed);
   };
   const go = (next: number) => {
@@ -98,13 +98,20 @@ function Lesson({ navigation, topic, initialPage }: Props & { topic: SanatanTopi
     listRef.current?.scrollToIndex({ index: next, animated: true });
   };
   // Finishing is explicit: it records the last page and clears the resume position.
+  const finishing = useRef(false);
   const finish = () => {
+    if (finishing.current || pageRef.current !== data.length - 1) return;
+    finishing.current = true;
     readAloud.stop(); autoSlide.stop();
-    void learning.readPage(topic.id, pageRef.current, true).then(() => navigation.goBack()).catch(failed);
+    void learning.readPage(topic.id, pageRef.current, true).then(() => {
+      if (navigation.isFocused?.() !== false) navigation.goBack();
+    }).catch(() => { finishing.current = false; failed(); });
   };
   const pause = () => { readAloud.stop(); autoSlide.stop(); };
+  const passage = t(topic.pages[page]).trim().split(/\n/)[0];
+  const firstSentence = passage.match(/^.*?[।.!?](?:\s|$)/)?.[0].trim() || passage;
   const sizeButton = <Pressable testID="sanatan-size" accessibilityRole="button" accessibilityLabel={t(['पढ़ने का आकार','Reading size'])}
-            style={{ minWidth: 44, minHeight: 48, justifyContent: 'center', alignItems: 'center' }}
+            style={{ minWidth: 48, minHeight: 48, justifyContent: 'center', alignItems: 'center' }}
             onPress={() => { pause(); setShowSize(true); }}>
             <Text style={{ color: colors.saffronDeep, fontSize: 18, fontWeight: '600' }}>Aa</Text>
           </Pressable>;
@@ -129,7 +136,7 @@ function Lesson({ navigation, topic, initialPage }: Props & { topic: SanatanTopi
     <BackgroundLayer source={readingParchment} />
     <SafeAreaView style={{ flex: 1 }} edges={focus ? ['top', 'left', 'right', 'bottom'] : ['top', 'left', 'right']}>
       {showSize && <ReadingSizePickerSheet visible onClose={() => setShowSize(false)}
-        passage={t(topic.pages[page]).split(/\n/)[0].split(/\s+/).slice(0, 16).join(' ')} />}
+        passage={firstSentence} />}
       <ReaderHeader title={t(topic.title)} onBack={() => navigation.goBack()} sideWidth={60}
         right={<View style={{ flexDirection: 'row', alignItems: 'center' }}>
           {!focus && !compact && sizeButton}
@@ -156,7 +163,7 @@ function Lesson({ navigation, topic, initialPage }: Props & { topic: SanatanTopi
             <ProseReadingCard heading={<>
               {!focus && <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
                 <Pressable accessibilityRole="button" testID={index === page ? 'sanatan-focus' : undefined}
-                  onPress={toggleFocus} style={{ minHeight: 44, justifyContent: 'center', flexShrink: 1 }}>
+                  onPress={toggleFocus} style={{ minHeight: 48, justifyContent: 'center', flexShrink: 1 }}>
                   <PagePill>{t(['एकाग्र होकर पढ़ें', 'Focus mode'])}</PagePill>
                 </Pressable>
                 {/* The shared round buttons; -7 sets the 34pt circle, not the 48pt target, on the gutter. */}

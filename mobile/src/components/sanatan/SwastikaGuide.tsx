@@ -29,8 +29,8 @@ function Figure({ stage, count = 4 }: { stage: 0 | 1 | 2; count?: number }) {
   const visible = (path: string) => path.split('M').slice(1, count + 1).map(part => 'M' + part).join('');
   const { colors } = useTheme();
   return <Svg width="100%" height={160} viewBox="0 0 120 120" accessible={false}>
-    <Path d={stage === 0 ? visible(SWASTIKA_CROSS) : SWASTIKA_CROSS} stroke={colors.saffronDeep} strokeWidth={7} strokeLinecap="round" fill="none" />
-    {stage > 0 && <Path d={stage === 1 ? visible(SWASTIKA_BENDS) : SWASTIKA_BENDS} stroke={colors.saffronDeep} strokeWidth={7} strokeLinecap="round" fill="none" />}
+    {(stage > 0 || count > 0) && <Path d={stage === 0 ? visible(SWASTIKA_CROSS) : SWASTIKA_CROSS} stroke={colors.saffronDeep} strokeWidth={7} strokeLinecap="round" fill="none" />}
+    {stage > 0 && (stage === 2 || count > 0) && <Path d={stage === 1 ? visible(SWASTIKA_BENDS) : SWASTIKA_BENDS} stroke={colors.saffronDeep} strokeWidth={7} strokeLinecap="round" fill="none" />}
     {stage === 2 && [39, 81].flatMap(x => [39, 81].map(y => <Circle key={`${x}-${y}`} cx={x} cy={y} r={3} fill={colors.saffronDeep} />)).slice(0, count)}
   </Svg>;
 }

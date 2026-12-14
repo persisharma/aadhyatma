@@ -17,6 +17,17 @@ appId: com.prashantsharma.vedansh
 # The card opens the lesson directly; save and share sit at the top of the page.
 - tapOn: { id: sanatan-collection-thirty, retryTapIfNoChange: true }
 - assertVisible: "1\\s*/\\s*3"
+- tapOn: { id: sanatan-size }
+- assertVisible: { id: reading-size-sample }
+- tapOn: "Large"
+- tapOn: "Standard"
+- tapOn: { id: reading-size-done }
+- tapOn: { id: sanatan-focus }
+- assertVisible: { id: sanatan-exit-focus }
+- assertNotVisible: { id: tab-home }
+- takeScreenshot: e2e-shots/sanatan-reader-focus
+- tapOn: { id: sanatan-exit-focus }
+- assertVisible: { id: tab-home }
 - tapOn: "Save for later"
 - assertVisible: "Remove saved lesson"
 - assertVisible: "Share"
