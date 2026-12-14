@@ -1,4 +1,4 @@
-import {Action,Label,Sheet,useCopy} from '@/components/study/Panel';
+import {Action,ActionRow,Label,Sheet,useCopy} from '@/components/study/Panel';
 import {places,nextUnread} from '@/components/study/localStore';
 import React from 'react';
 import { ScrollView, Text, View } from 'react-native';
@@ -46,7 +46,7 @@ export default function KidsStoryDeityScreen({ navigation, route }: NativeStackS
     const storyTitle = storyText(story.title, lang);
     const day = form ? pick(lang, { hi: `दिन ${form.day}`, en: `Day ${form.day}`, gu: `દિવસ ${form.day}`, kn: `ದಿನ ${form.day}`, mr: `दिवस ${form.day}`, te: `రోజు ${form.day}` }) : undefined;
     const index=story.pages.findIndex(p=>p.id===value?.['story:'+story.id]?.page);
-    const meta = index>=0?`${t('resume')} · ${index+1} / ${story.pages.length}` : `${story.pages.length} ${pageLabel}`;
+    const meta = index>=0?`${t('resume')} · ${index+1}\u00a0/\u00a0${story.pages.length}` : `${story.pages.length} ${pageLabel}`;
     return (
       <ListingCard
         key={story.id}
@@ -99,11 +99,11 @@ export default function KidsStoryDeityScreen({ navigation, route }: NativeStackS
         )}
       </ScrollView>
      {selected&&page&&<Sheet title={storyText(selected.title,lang)} close={()=>select(undefined)}>
-       <View style={{height:180,overflow:'hidden',borderRadius:radii.md}}><KidsStoryArt fill art={page.art} label={storyText(page.title,lang)}/></View>
+       <View style={{width:'100%',maxWidth:260,alignSelf:'center',borderRadius:radii.md}}><KidsStoryArt art={page.art} label={storyText(page.title,lang)}/></View>
        <Label heading>{storyText(page.title,lang)}</Label>
        <Action testID="resume-story" primary onPress={()=>open(page.id)}>{t('resume')+' · '+(selected.pages.indexOf(page)+1)+' / '+selected.pages.length}</Action>
-       {unread&&<Action onPress={()=>open(unread.id)}>{t('unread')}</Action>}
-       <Action onPress={()=>open()}>{t('restart')}</Action>
+       <ActionRow>{unread&&<Action onPress={()=>open(unread.id)}>{t('unread')}</Action>}
+       <Action onPress={()=>open()}>{t('restart')}</Action></ActionRow>
       </Sheet>}
     </SafeAreaView>
   );

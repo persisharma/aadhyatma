@@ -1,3 +1,4 @@
+import { useVratReminderEditor } from '@/components/useVratReminderAction';
 import {useCopy} from '@/components/study/Panel';
 import {stageFor,adjacent} from '@/panchang/vratJourney';
 import { useObservanceScope } from '@/panchang/useObservanceScope';
@@ -59,7 +60,7 @@ export default function MyVratScreen({ navigation }: Props) {
   const myVratRef = useTourTarget('myVrat', undefined, isFocused);
   const [calendarSystem] = usePanchangCalendarSystem();
   const { city, revision } = useObservanceScope();
-  const { follows, followCount, reminderCount, reminderDefault, setReminder, setReminderDefault, unfollow } =
+  const { follows, followCount, reminderCount, reminderDefault, unfollow } =
     useVratFollows();
   // Muhurat follows (PRD-16 §6.7) share this screen — one ★ inventory, not two.
   // They also gate the empty state: a user may follow a muhurat before any vrat.
@@ -69,6 +70,7 @@ export default function MyVratScreen({ navigation }: Props) {
   // read once at mount left "Today / Tomorrow" a day off after a night in the background.
   const today = useCivilToday();
   const t=useCopy();
+  const editor = useVratReminderEditor();
 
   // Followed rules paired with their next occurrence, sorted soonest-first so a
   // vrat whose date has just passed (and rolled to its next occurrence) sinks to
@@ -111,7 +113,7 @@ export default function MyVratScreen({ navigation }: Props) {
 
   const reminderOnFor = (f: VratFollow) => {
     const r = f.reminder ?? reminderDefault;
-    return r.dayOf || r.advanceDays > 0;
+    return editor.allowed && (r.dayOf || r.advanceDays > 0);
   };
 
   return (
@@ -232,8 +234,7 @@ export default function MyVratScreen({ navigation }: Props) {
           footnote={contentByLang(lang, 'व्रत के स्मरण और दैनिक भक्ति के स्मरण अलग हैं।', 'Vrat reminders are separate from Daily Bhakti reminders.')}
           initial={sheet.mode === 'vrat' ? sheet.initial : reminderDefault}
           onSave={(pref) => {
-            if (sheet.mode === 'vrat') setReminder(sheet.ruleId, pref);
-            else setReminderDefault(pref);
+            editor.save(sheet.mode === 'vrat' ? sheet.ruleId : null, pref);
           }}
         />
       )}

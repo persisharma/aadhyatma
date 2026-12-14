@@ -233,7 +233,7 @@ export default function ReminderSettingsScreen({ navigation }: Props) {
           ]}
           showsVerticalScrollIndicator={false}
         >
-          <ReminderCentre blocked={permissionStatus!=='granted'} daily={prefs.dailyVerseEnabled} festive={prefs.festiveRemindersEnabled}
+          <ReminderCentre blocked={permissionStatus!=='granted'} undecided={permissionStatus==='undetermined'} daily={prefs.dailyVerseEnabled} festive={prefs.festiveRemindersEnabled}
             retry={retryVerseSchedule} alarms={()=>navigation.navigate('JapamAlarms')} edit={()=>scrollNodeIntoView(remindersScrollRef,reminderToggleRef)}/>
           {/* Daily verse toggle */}
           <View

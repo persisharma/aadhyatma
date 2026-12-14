@@ -14,6 +14,8 @@ import type { Routine, RoutineItem, RoutineReminder, RoutineScheduleMode } from 
 
 import { findPractice } from '@/data/routine/types';
 
+import { readRoutines, readDone, readCelebration, type DoneState } from '@/data/routine/decode';
+
 const ROUTINES_KEY = '@vedansh/routines';
 const DONE_KEY = '@vedansh/routine-done';
 const CELEBRATED_KEY = '@vedansh/routine-celebrated';
@@ -21,8 +23,6 @@ const CELEBRATED_KEY = '@vedansh/routine-celebrated';
 function newId(): string {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 }
-
-import { readRoutines, readDone, readCelebration, type DoneState } from '@/data/routine/decode';
 
 type LoadStatus = 'loading' | 'ready' | 'error';
 

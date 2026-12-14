@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { AppState } from 'react-native';
+import { useTheme } from '@/theme/ThemeContext';
+import AppIcon from '../AppIcon';
+import { AppState, View, Text } from 'react-native';
 import type { NotificationRequest } from 'expo-notifications';
 import {
   observeSchedule,
@@ -13,6 +15,7 @@ import { Action, Label, Panel, useCopy } from './Panel';
 
 export default function ReminderCentre({
   blocked,
+  undecided,
   daily,
   festive,
   retry,
@@ -20,6 +23,7 @@ export default function ReminderCentre({
   edit,
 }: {
   blocked: boolean;
+  undecided?: boolean;
   daily: boolean;
   festive: boolean;
   retry: () => void;
@@ -29,13 +33,14 @@ export default function ReminderCentre({
   const [requests, set] = useState<NotificationRequest[] | null>();
   const { lang } = useGitaLanguage();
   const t = useCopy();
+  const { colors, typography } = useTheme();
   useEffect(() => {
     let active = true,
       token = 0;
     const read = async () => {
       const current = ++token;
       try {
-        const api = await import('expo-notifications');
+        const api = require('expo-notifications') as typeof import('expo-notifications');
         const list = await api.getAllScheduledNotificationsAsync();
         if (active && token === current) set(list);
       } catch {
@@ -89,12 +94,31 @@ export default function ReminderCentre({
     });
   const nextAlert =
     next && requests?.find((request) => queuedTimes([request], next.prefix, Date.now()).first === next.first);
+  const title = nextAlert?.content.title?.trim();
+  const clock = (value: number) =>
+    new Date(value).toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  const date = (value: number) =>
+    new Date(value).toLocaleDateString(lang, { day: 'numeric', month: 'short' });
   const [show, setShow] = useState(false);
+  const summary = (row: (typeof rows)[number]) => {
+    if (blocked) return t(undecided ? 'off' : 'blocked');
+    if (row.failed) return t('failed');
+    if (!row.count) {
+      const off = (row.prefix === 'daily-verse' && !daily) || (row.prefix === 'festive-reminder' && !festive);
+      return t(off ? 'off' : 'empty');
+    }
+    if (!row.first) return t('unknown');
+    const display = show ? format : date;
+    const range = display(row.first) + (row.last > row.first ? ' → ' + display(row.last) : '');
+    return row.count + ' · ' + range + (row.unknown ? ' · ' + t('unknown') : '');
+  };
   return (
     <Panel selected>
       <Label heading>
         {blocked
-          ? t('blocked')
+          ? undecided
+            ? t('off')
+            : t('blocked')
           : !requests
             ? requests === null
               ? t('unknown')
@@ -106,45 +130,51 @@ export default function ReminderCentre({
                 : t('empty')}
       </Label>
       {!blocked && next && (
-        <Label>
-          {next.label} · {format(next.first)}
-        </Label>
+        <>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            <AppIcon name="bell" size={36} color={colors.saffronDeep} />
+            <View style={{ flex: 1 }}>
+              <Text
+                testID="next-alert-time"
+                style={{ ...typography.readerTitle, fontSize: 30, lineHeight: 42, color: colors.ink }}
+              >
+                {clock(next.first)}
+              </Text>
+              <Label>
+                {next.label} · {date(next.first)}
+              </Label>
+            </View>
+          </View>
+          {!!title && title.toLowerCase() !== next.label.toLowerCase() && <Label muted>{title}</Label>}
+        </>
       )}
-      {!blocked && nextAlert && <Label muted>{nextAlert.content.title}</Label>}
-      {!blocked && next && next.last > next.first && (
-        <Label muted>
-          {t('queue')} · {next.count} → {format(next.last)}
-        </Label>
+      {!blocked && next && !show && !next.failed && next.count > 1 && <Label muted>{summary(next)}</Label>}
+      {!blocked && requests && (
+        <Action testID="show-queue" onPress={() => setShow(!show)}>
+          {t('queue') + (show ? ' −' : ' +')}
+        </Action>
       )}
-      {rows
-        .filter((r) => r.failed)
-        .map((r) => (
-          <Label key={r.prefix}>
-            {r.label} · {t('failed')}
-          </Label>
-        ))}
-      <Action onPress={() => setShow(!show)}>{t('queue') + (show ? ' −' : ' +')}</Action>
-      {show &&
-        rows.map((r) => (
-          <Panel key={r.prefix}>
-            <Label heading>{r.label}</Label>
-            <Label>
-              {blocked
-                ? t('blocked')
-                : !requests
-                  ? t('unknown')
-                  : r.count
-                    ? String(r.count) +
-                      ' · ' +
-                      (r.first
-                        ? format(r.first) + (r.last > r.first ? ' → ' + format(r.last) : '')
-                        : t('unknown'))
-                    : (r.prefix === 'daily-verse' && !daily) || (r.prefix === 'festive-reminder' && !festive)
-                      ? t('off')
-                      : t('empty')}
-            </Label>
-          </Panel>
-        ))}
+      {!blocked &&
+        rows
+          .filter((r) => r.failed || (requests && (show || (r.count > 0 && r !== next))))
+          .map((r) => (
+            <View
+              key={r.prefix}
+              style={{
+                flexDirection: 'row',
+                flexWrap: 'wrap',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                gap: 4,
+                borderTopWidth: 1,
+                borderColor: colors.divider,
+                paddingVertical: 6,
+              }}
+            >
+              <Label>{r.label}</Label>
+              <Label muted>{summary(r)}</Label>
+            </View>
+          ))}
       {!blocked && (show || !next || rows.some((r) => r.failed)) && (
         <Action
           primary

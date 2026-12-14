@@ -1,4 +1,7 @@
 import { Action, Label, Panel, useCopy } from '@/components/study/Panel';
+import { getKidsStory, storyText } from '@/data/kidsStories';
+import { getKathaContent } from '@/panchang/kathaContent';
+import { kathaTitle } from '@/panchang/kathaLanguage';
 import { reconcile, withoutFamily } from '@/backup/restore';
 import React, { useCallback, useEffect, useState } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -210,10 +213,17 @@ export default function BackupScreen({ navigation }: Props) {
               {review.conflicts.map((c) => {
                 const entry = backupEntryForKey(c.key)!;
                 const chosen = choices.has(c.id);
+                const story = c.id.startsWith('story:') ? getKidsStory(c.id.slice(6)) : undefined;
+                const katha = c.id.startsWith('katha:') ? getKathaContent(c.id.slice(6)) : undefined;
+                const title = story ? storyText(story.title, lang) : katha ? kathaTitle(lang, katha) : c.id===c.key ? '' : c.id;
+                const page = (value:string) => {
+                  const index = (story?.pages ?? katha?.sections)?.findIndex(section=>section.id===value);
+                  return index!==undefined && index>=0 ? String(index+1) : value;
+                };
                 return (
                   <Panel key={c.id}>
                     <Label>
-                      {t(entry.labelHi, entry.labelEn)} {c.id === c.key ? '' : c.id}
+                      {t(entry.labelHi, entry.labelEn)} {title}
                     </Label>
                     <Action
                       primary={!chosen}
@@ -226,14 +236,14 @@ export default function BackupScreen({ navigation }: Props) {
                         })
                       }
                     >
-                      {words('keep') + ' ' + c.phone}
+                      {words('keep') + ' ' + page(c.phone)}
                     </Action>
                     <Action
                       primary={chosen}
                       disabled={busy !== 'none'}
                       onPress={() => setChoices((prev) => new Set(prev).add(c.id))}
                     >
-                      {words('replace') + ' ' + c.file}
+                      {words('replace') + ' ' + page(c.file)}
                     </Action>
                   </Panel>
                 );

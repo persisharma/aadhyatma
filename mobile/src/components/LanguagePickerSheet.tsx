@@ -12,13 +12,21 @@ type Field = 'app' | 'script' | 'meaning' | 'fallback';
 const name = (lang: Lang) => LANGUAGES.find((x) => x.value === lang)?.nativeLabel;
 const scriptName = (lang: Lang) =>
   lang === 'hi' || lang === 'mr' ? 'देवनागरी' : lang === 'en' ? 'Latin' : name(lang);
-export default function LanguagePickerSheet({ visible, onClose }: { visible: boolean; onClose: () => void }) {
+export default function LanguagePickerSheet({
+  visible,
+  onClose,
+  readerOnly = false,
+}: {
+  visible: boolean;
+  onClose: () => void;
+  readerOnly?: boolean;
+}) {
   const { colors, typography } = useTheme();
   const { lang, setLang, reading, setReading } = useGitaLanguage();
   const [selection, setApp] = React.useState<Lang>();
   const app = selection ?? lang;
   const [draft, setDraft] = React.useState<ReadingOptions | undefined>(reading);
-  const [editing, edit] = React.useState<Field | undefined>('app');
+  const [editing, edit] = React.useState<Field | undefined>(readerOnly ? undefined : 'app');
   const t = useCopy();
   const values = {
     app,
@@ -43,60 +51,88 @@ export default function LanguagePickerSheet({ visible, onClose }: { visible: boo
     edit(undefined);
   }
   return (
-    <Sheet title={t('languages')} close={onClose}>
-      {(['app', 'script', 'meaning', 'fallback'] as const).map((field) => (
-        <React.Fragment key={field}>
-          <Pressable
-            testID={'choose-' + field}
-            accessibilityRole="button"
-            onPress={() => edit(editing === field ? undefined : field)}
-            style={{
-              minHeight: 46,
-              flexDirection: 'row',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-            }}
-          >
-            <Label heading>{t(field)}</Label>
-            <Label>{field === 'script' ? scriptName(values.script) : name(values[field])} ›</Label>
-          </Pressable>
-          {editing === field && (
-            <View accessibilityRole="radiogroup">
-              {LANGUAGES.filter((o) =>
-                field === 'fallback'
-                  ? o.value === 'hi' || o.value === 'en'
-                  : field !== 'script' || o.value !== 'mr',
-              ).map((o) => {
-                const selected =
-                  field === 'script'
-                    ? scriptName(o.value) === scriptName(values.script)
-                    : o.value === values[field];
-                return (
-                  <Pressable
-                    accessibilityRole="radio"
-                    accessibilityState={{ selected }}
-                    key={o.value}
-                    accessibilityLabel={o.a11yLabel}
-                    onPress={() => choose(field, o.value)}
-                    style={{ minHeight: 46, justifyContent: 'center' }}
-                  >
-                    <Text
+    <Sheet
+      title={t('languages')}
+      close={onClose}
+      footer={
+        <Action
+          primary
+          testID="save-language"
+          onPress={() => {
+            if (!readerOnly && app !== lang) setLang(app);
+            if (draft !== reading) setReading(draft);
+            onClose();
+          }}
+        >
+          {t('save')}
+        </Action>
+      }
+    >
+      {(['app', 'script', 'meaning', 'fallback'] as const)
+        .filter((field) => !readerOnly || field !== 'app')
+        .map((field) => (
+          <React.Fragment key={field}>
+            <Pressable
+              accessibilityState={{ expanded: editing === field }}
+              testID={'choose-' + field}
+              accessibilityRole="button"
+              onPress={() => edit(editing === field ? undefined : field)}
+              style={{
+                minHeight: 46,
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+              }}
+            >
+              <Label heading>{t(field)}</Label>
+              <Label>{field === 'script' ? scriptName(values.script) : name(values[field])} ›</Label>
+            </Pressable>
+            {editing === field && (
+              <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+                {LANGUAGES.filter((o) =>
+                  field === 'fallback'
+                    ? o.value === 'hi' || o.value === 'en'
+                    : field !== 'script' || o.value !== 'mr',
+                ).map((o) => {
+                  const selected =
+                    field === 'script'
+                      ? scriptName(o.value) === scriptName(values.script)
+                      : o.value === values[field];
+                  return (
+                    <Pressable
+                      accessibilityRole="radio"
+                      accessibilityState={{ selected }}
+                      key={o.value}
+                      accessibilityLabel={o.a11yLabel}
+                      onPress={() => choose(field, o.value)}
                       style={{
-                        ...typography.meaning,
-                        fontFamily: titleFontByLang(o.value),
-                        color: selected ? colors.saffronDeep : colors.ink,
+                        minHeight: 44,
+                        flexBasis: 92,
+                        flexGrow: 1,
+                        alignItems: 'center',
+                        paddingHorizontal: 4,
+                        justifyContent: 'center',
+                        borderRadius: 10,
+                        backgroundColor: selected ? colors.goldTint : colors.parchmentSoft,
                       }}
                     >
-                      {selected ? '✓  ' : ''}
-                      {field === 'script' ? scriptName(o.value) : o.nativeLabel}
-                    </Text>
-                  </Pressable>
-                );
-              })}
-            </View>
-          )}
-        </React.Fragment>
-      ))}
+                      <Text
+                        style={{
+                          ...typography.meaning,
+                          fontFamily: titleFontByLang(o.value),
+                          color: selected ? colors.saffronDeep : colors.ink,
+                        }}
+                      >
+                        {selected ? '✓  ' : ''}
+                        {field === 'script' ? scriptName(o.value) : o.nativeLabel}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+            )}
+          </React.Fragment>
+        ))}
       {draft && <Action onPress={() => setDraft(undefined)}>{t('linked')}</Action>}
       {verse && example && (
         <Panel selected>
@@ -112,17 +148,6 @@ export default function LanguagePickerSheet({ visible, onClose }: { visible: boo
           </Text>
         </Panel>
       )}
-      <Action
-        primary
-        testID="save-language"
-        onPress={() => {
-          if (app !== lang) setLang(app);
-          if (draft !== reading) setReading(draft);
-          onClose();
-        }}
-      >
-        {t('save')}
-      </Action>
     </Sheet>
   );
 }

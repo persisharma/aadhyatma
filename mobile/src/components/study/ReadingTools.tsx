@@ -6,7 +6,7 @@ import type { GitaVerse } from '@/data/gita';
 import { useGitaLanguage } from '@/data/gita/language';
 import { meaningToken } from '@/utils/langType';
 import { verseLinesByLang } from '@/utils/localize';
-import { Action, Choices, Label, Panel, Sheet, useCopy } from './Panel';
+import { Action, ActionRow, Choices, Label, Panel, Sheet, useCopy } from './Panel';
 import { readingFor } from './reading';
 import { StudyNote } from './StudyNote';
 import GitaVersePage from '../GitaVersePage';
@@ -45,7 +45,7 @@ export function ReadingTools({ verses, index, sourceId, chapter, book, close, fl
   }, [verses, index, actual]);
   async function copy() {
     try {
-      const api = await import('expo-clipboard');
+      const api = require('expo-clipboard') as typeof import('expo-clipboard');
       const lines = verseLinesByLang(script, verse.sanskrit, verse.transliteration, ref);
       const ok = await api.setStringAsync([...lines, book + ' ' + ref].join('\n'));
       setStatus(ok ? 'copied' : 'failed');
@@ -54,7 +54,17 @@ export function ReadingTools({ verses, index, sourceId, chapter, book, close, fl
     }
   }
   return (
-    <Sheet title={note ? t('private') : t('options')} close={close}>
+    <Sheet
+      title={note ? t('private') : t('options')}
+      close={close}
+      footer={
+        !note && (
+          <Action testID="reader-focus" primary onPress={focus}>
+            {t('focus')}
+          </Action>
+        )
+      }
+    >
       <Label muted>
         {book} {ref} · ≈ {minutes} {t('minutes')}
       </Label>
@@ -80,17 +90,16 @@ export function ReadingTools({ verses, index, sourceId, chapter, book, close, fl
           />
           <Choices items={[t('paged'), t('flow')]} selected={flow ? 1 : 0} choose={(i) => setFlow(i === 1)} />
           <Panel selected>
-            <Text numberOfLines={4} style={{ ...meaningToken(actual, typography), color: colors.ink }}>
+            <Text numberOfLines={3} style={{ ...meaningToken(actual, typography), color: colors.ink }}>
               {meaning}
             </Text>
           </Panel>
-          <Action onPress={() => void copy()}>{t(copyStatus)}</Action>
-          <Action testID="reader-note" onPress={() => setNote(true)}>
-            {t('private')}
-          </Action>
-          <Action testID="reader-focus" primary onPress={focus}>
-            {t('focus')}
-          </Action>
+          <ActionRow>
+            <Action onPress={() => void copy()}>{t(copyStatus)}</Action>
+            <Action testID="reader-note" onPress={() => setNote(true)}>
+              {t('private')}
+            </Action>
+          </ActionRow>
         </>
       )}
     </Sheet>

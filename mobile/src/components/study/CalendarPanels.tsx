@@ -9,7 +9,7 @@ import { occasionAnchor, occasionReason } from '@/panchang/occasionSummary';
 import { occasionRange } from '@/panchang/occasionTimingFormat';
 import type { OccasionTiming } from '@/panchang/occasionTimings';
 import type { ObservanceRule, PanchangData } from '@/panchang/types';
-import { Action, Label, Panel, Sheet, useCopy } from './Panel';
+import { Action, Label, Panel, Sheet, TimelineStep, ActionRow, useCopy } from './Panel';
 import ObservanceArtwork from '../ObservanceArtwork';
 import { spacing } from '@/theme/spacing';
 
@@ -39,7 +39,12 @@ export function CityTime({ close, change }: { close: () => void; change: () => v
         if (changing) change();
       }}
     >
-      {!isOnCivilDay(now, now) && <Label heading>{t('different')}</Label>}
+      {!isOnCivilDay(now, now) && (
+        <Panel selected>
+          <Label heading>{t('different')}</Label>
+          <Label>{t('dateRule')}</Label>
+        </Panel>
+      )}
       <Panel selected>
         <Label heading>{contentByLang(lang, location.labelHi, location.labelEn)} · IST</Label>
         <Label>
@@ -54,9 +59,12 @@ export function CityTime({ close, change }: { close: () => void; change: () => v
         </Label>
         <Label muted>{t('practice')}</Label>
       </Panel>
-      <Action primary onPress={() => (Platform.OS === 'ios' ? setChanging(true) : change())}>
-        {t('changeCity')}
-      </Action>
+      <ActionRow>
+        <Action onPress={close}>{t('close')}</Action>
+        <Action primary onPress={() => (Platform.OS === 'ios' ? setChanging(true) : change())}>
+          {t('changeCity')}
+        </Action>
+      </ActionRow>
     </Sheet>
   );
 }
@@ -89,17 +97,20 @@ export function DateExplanation({
   const events = item.windows.map((w) => ({
     at: +w.start,
     when: occasionRange(w, item.date, lang),
+    deciding: false,
     what: text(w.labelHi, w.labelEn),
   }));
   events.push({
     at: +anchor,
     when: formatEndInstant(anchor, p.date, lang),
+    deciding: true,
     what: text(tithi.nameHi, tithi.nameEn),
   });
   if (tithi.endTime)
     events.push({
       at: +tithi.endTime,
       when: formatEndInstant(tithi.endTime, p.date, lang),
+      deciding: false,
       what: text(tithi.nameHi + ' समाप्त', tithi.nameEn + ' ends'),
     });
   return (
@@ -112,15 +123,16 @@ export function DateExplanation({
         <Label heading>{text(rule.nameHi, rule.nameEn)}</Label>
       </View>
 
-      {events
-        .sort((a, b) => a.at - b.at)
-        .map((e, j) => (
-          <Panel key={j} selected={e.at === +anchor}>
-            <Label heading={e.at === +anchor}>
-              {e.when} · {e.what}
-            </Label>
-          </Panel>
-        ))}
+      <View>
+        {events
+          .sort((a, b) => a.at - b.at)
+          .map((e, j) => (
+            <TimelineStep time={e.when} key={j} selected={e.deciding} last={j === events.length - 1}>
+              <Label heading={e.deciding}>{e.what}</Label>
+              {e.deciding && <Label muted>{t('deciding')}</Label>}
+            </TimelineStep>
+          ))}
+      </View>
       <Action onPress={() => setSources(!sources)}>{t('rule')}</Action>
       {sources && (
         <Panel>

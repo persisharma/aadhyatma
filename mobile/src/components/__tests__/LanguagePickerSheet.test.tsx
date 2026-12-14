@@ -79,3 +79,23 @@ test('custom script and fallback save together without switching app menus',asyn
  expect(close).toHaveBeenCalled();
  act(()=>tree.unmount());
 });
+
+test('reader-only editing keeps menus unchanged and waits for Save',async()=>{
+ mockSetItem.mockClear();
+ const close=jest.fn();
+ const tree=await renderSheet(close);
+ act(()=>tree.root.findByProps({testID:'choose-script'}).props.onPress());
+ act(()=>radio(tree,'Hindi').props.onPress());
+ act(()=>tree.root.findByProps({testID:'save-language'}).props.onPress());
+ act(()=>tree.update(<ThemeProvider><GitaLanguageProvider initialLang="hi">
+   <LanguagePickerSheet key="reader" visible readerOnly onClose={close}/>
+ </GitaLanguageProvider></ThemeProvider>));
+ expect(tree.root.findAllByProps({testID:'choose-app'})).toHaveLength(0);
+ act(()=>tree.root.findByProps({testID:'choose-meaning'}).props.onPress());
+ act(()=>radio(tree,'English').props.onPress());
+ expect(mockSetItem).toHaveBeenCalledTimes(1);
+ act(()=>tree.root.findByProps({testID:'save-language'}).props.onPress());
+ expect(mockSetItem).toHaveBeenLastCalledWith('@vedansh/reading-options-v1',JSON.stringify({script:'hi',meaning:'en',fallback:'hi'}));
+ expect(mockSetItem).not.toHaveBeenCalledWith('@vedansh/language',expect.anything());
+ act(()=>tree.unmount());
+});

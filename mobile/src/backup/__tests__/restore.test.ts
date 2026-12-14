@@ -33,29 +33,46 @@ test('restore keeps both sets of bookmarks and asks per chapter', () => {
 });
 
 const passages = '@vedansh/passage-resume-v1';
-const one = (store: string, value: unknown) => buildBackupEnvelope(
-  [[store, JSON.stringify(value)]], { now: new Date(), appVersion: 'test' });
+const one = (store: string, value: unknown) =>
+  buildBackupEnvelope([[store, JSON.stringify(value)]], { now: new Date(), appVersion: 'test' });
 test('restore unites unrelated stories and visited pages, asking only for a changed page', () => {
-  const a = {page:'a',visited:['a']};
-  const b = {page:'b',visited:['b']};
-  const phone = one(passages, {'story:A':a,'katha:C':a});
-  const file = one(passages, {'story:B':b,'katha:C':b});
-  const keep = reconcile(phone,file,new Set());
-  assert.deepEqual(keep.conflicts.map(c=>c.id),['katha:C']);
-  for (const page of ['a','b']){
-    const result=reconcile(phone,file,new Set(page==='b'?['katha:C']:[]));
-    assert.deepEqual(result.merged.entries[passages],{json:{'story:A':a,'story:B':b,'katha:C':{page,visited:['a','b']}}});
+  const a = { page: 'a', visited: ['a'] };
+  const b = { page: 'b', visited: ['b'] };
+  const phone = one(passages, { 'story:A': a, 'katha:C': a });
+  const file = one(passages, { 'story:B': b, 'katha:C': b });
+  const keep = reconcile(phone, file, new Set());
+  assert.deepEqual(
+    keep.conflicts.map((c) => c.id),
+    ['katha:C'],
+  );
+  for (const page of ['a', 'b']) {
+    const result = reconcile(phone, file, new Set(page === 'b' ? ['katha:C'] : []));
+    assert.deepEqual(result.merged.entries[passages], {
+      json: { 'story:A': a, 'story:B': b, 'katha:C': { page, visited: ['a', 'b'] } },
+    });
     assert.ok(validateSnapshot(result.merged));
   }
-  const same=reconcile(phone,one(passages,{'story:A':{page:'a',visited:['a','b']}}),new Set());
-  assert.equal(same.conflicts.length,0);
-  assert.deepEqual(same.merged.entries[passages],{json:{'story:A':{page:'a',visited:['a','b']},'katha:C':a}});
+  const same = reconcile(phone, one(passages, { 'story:A': { page: 'a', visited: ['a', 'b'] } }), new Set());
+  assert.equal(same.conflicts.length, 0);
+  assert.deepEqual(same.merged.entries[passages], {
+    json: { 'story:A': { page: 'a', visited: ['a', 'b'] }, 'katha:C': a },
+  });
 });
-test('restore validates routines and their related records before writing',()=>{
-  for(const store of ['@vedansh/routines','@vedansh/routine-done','@vedansh/routine-celebrated'])
-    assert.equal(validateSnapshot(one(store,{unexpected:true})),false);
-  const routine = {id:'morning',items:[],mode:'daily',reminder:{hour:7,minute:15}};
-  assert.ok(validateSnapshot(one('@vedansh/routines',[routine])));
-  assert.equal(validateSnapshot(one('@vedansh/routines',[{...routine,reminder:{hour:24,minute:60}}])),false);
-  assert.ok(validateSnapshot(one('@vedansh/routine-done',{date:'2026-12-12',keys:['a']})));
+test('restore validates routines and their related records before writing', () => {
+  for (const store of ['@vedansh/routines', '@vedansh/routine-done', '@vedansh/routine-celebrated'])
+    assert.equal(validateSnapshot(one(store, { unexpected: true })), false);
+  const routine = { id: 'morning', items: [], mode: 'daily', reminder: { hour: 7, minute: 15 } };
+  assert.ok(validateSnapshot(one('@vedansh/routines', [routine])));
+  assert.equal(
+    validateSnapshot(one('@vedansh/routines', [{ ...routine, reminder: { hour: 24, minute: 60 } }])),
+    false,
+  );
+  assert.ok(validateSnapshot(one('@vedansh/routine-done', { date: '2026-12-12', keys: ['a'] })));
+});
+test('invalid Vrat reminder times are rejected before hydration can discard them', () => {
+  const pref = { advanceDays: 1, dayOf: true, dayOfTime: { hour: 24, minute: 0 } };
+  assert.equal(validateSnapshot(one('@vedansh/vrat-follows', [{ ruleId: 'x', reminder: pref }])), false);
+  assert.equal(validateSnapshot(one('@vedansh/vrat-reminder-last', pref)), false);
+  assert.equal(validateSnapshot(one('@vedansh/vrat-reminder-default', pref)), false);
+  assert.ok(validateSnapshot(one('@vedansh/vrat-follows', [{ ruleId: 'x' }])));
 });

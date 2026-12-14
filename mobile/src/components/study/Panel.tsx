@@ -63,6 +63,68 @@ export function Panel({ children, selected = false }: { children: React.ReactNod
     </View>
   );
 }
+export function ActionRow({ children }: { children: React.ReactNode }) {
+  return (
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+      {React.Children.toArray(children).map((child, i) => (
+        <View key={i} style={{ flexGrow: 1, flexBasis: 132, justifyContent: 'center' }}>
+          {child}
+        </View>
+      ))}
+    </View>
+  );
+}
+
+export function TimelineStep({
+  time,
+  selected,
+  last,
+  children,
+}: {
+  time: string;
+  selected: boolean;
+  last: boolean;
+  children: React.ReactNode;
+}) {
+  const { colors, typography } = useTheme();
+  const { lang } = useGitaLanguage();
+  return (
+    <View style={{ flexDirection: 'row', gap: spacing.sm }}>
+      <Text
+        style={{
+          width: '27%',
+          ...typography.catalogMeta,
+          fontSize: 14,
+          lineHeight: 23,
+          fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily),
+          color: selected ? colors.saffronDeep : colors.inkSoft,
+        }}
+      >
+        {time}
+      </Text>
+      <View style={{ width: 16, alignItems: 'center' }}>
+        {!last && (
+          <View
+            style={{ position: 'absolute', top: 10, bottom: -10, width: 2, backgroundColor: colors.gold }}
+          />
+        )}
+        <View
+          style={{
+            marginTop: 4,
+            width: 13,
+            height: 13,
+            borderRadius: 7,
+            borderWidth: 2,
+            borderColor: selected ? colors.saffronDeep : colors.gold,
+            backgroundColor: selected ? colors.saffron : colors.parchmentSoft,
+          }}
+        />
+      </View>
+      <View style={{ flex: 1, gap: spacing.xs, paddingBottom: last ? 0 : spacing.md }}>{children}</View>
+    </View>
+  );
+}
+
 export function Action({
   children,
   onPress,
@@ -115,12 +177,14 @@ export function Sheet({
   title,
   visible = true,
   onDismiss,
+  footer,
   close,
   children,
 }: {
   title: string;
   visible?: boolean;
   onDismiss?: () => void;
+  footer?: React.ReactNode;
   close: () => void;
   children: React.ReactNode;
 }) {
@@ -169,6 +233,7 @@ export function Sheet({
           >
             {children}
           </ScrollView>
+          {footer}
         </View>
       </KeyboardAvoidingView>
     </Modal>
@@ -194,7 +259,10 @@ export function Choices({
           accessibilityRole="button"
           accessibilityState={{ selected: selected === i }}
           style={{
+            flexGrow: 1,
             minHeight: 44,
+            alignItems: 'center',
+            maxWidth: '100%',
             justifyContent: 'center',
             borderColor: colors.gold,
             borderWidth: 1,

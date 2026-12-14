@@ -337,3 +337,18 @@ test('a private note and collection are separate from the saved verse payload',a
  expect(JSON.parse((await AsyncStorage.getItem('@vedansh/private-study-v1'))!)[row.id]).toMatchObject({text:'My reflection',collection:'Karma yoga'});
  expect(tree.root.findAllByProps({testID:'private-text'})).toHaveLength(0);
 });
+
+test('create a collection directly, keep its private note and filter by the selected verse',async()=>{
+ const tree=await mount(mixed);
+ const row=mixed[1];
+ const modes=tree.root.findAll(n=>n.props.items?.[1]==='Collections'&&n.props.choose)[0];
+ act(()=>modes.props.choose(1));
+ press(control(tree,'new-collection'));
+ expect(control(tree,'create-collection').props.disabled).toBe(true);
+ act(()=>tree.root.findByProps({testID:'collection-name'}).props.onChangeText(' Bhakti '));
+ press(control(tree,'collect-'+row.id));
+ await act(async()=>{control(tree,'create-collection').props.onPress()});
+ expect(JSON.parse((await AsyncStorage.getItem('@vedansh/private-study-v1'))!)[row.id].collection).toBe('Bhakti');
+ expect(rows(tree)).toHaveLength(1);
+ expect((await AsyncStorage.getItem(KEY))).not.toContain('Bhakti');
+});

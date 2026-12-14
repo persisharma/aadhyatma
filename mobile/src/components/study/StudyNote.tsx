@@ -4,7 +4,7 @@ import { useBookmarks, type BookmarkRef } from '@/contexts/BookmarksContext';
 import { useGitaLanguage } from '@/data/gita/language';
 import { useTheme } from '@/theme/ThemeContext';
 import { contentByLang } from '@/utils/localize';
-import { Action, Label, Panel, useCopy } from './Panel';
+import { Action, Choices, Sheet, Label, Panel, useCopy } from './Panel';
 import { localStore } from './localStore';
 
 type Note = { text?: string; collection?: string; related?: string; opened?: number };
@@ -26,15 +26,28 @@ export function StudyNote({
   const { value, failed } = notes.useData();
   const t = useCopy();
   if (!value) return <Label>{failed ? t('failed') : '…'}</Label>;
-  return <Editor bookmark={bookmark} initial={value[bookmark.id]} close={close} open={open} />;
+  const collections = Array.from(
+    new Set(Object.values(value).flatMap((v) => (v.collection ? [v.collection] : []))),
+  );
+  return (
+    <Editor
+      collections={collections}
+      bookmark={bookmark}
+      initial={value[bookmark.id]}
+      close={close}
+      open={open}
+    />
+  );
 }
 function Editor({
+  collections,
   bookmark,
   initial,
   close,
   open,
 }: {
   bookmark: BookmarkRef;
+  collections: string[];
   initial?: Note;
   close: () => void;
   open?: (bm: BookmarkRef) => void;
@@ -102,6 +115,13 @@ function Editor({
         onChangeText={setCollection}
         style={style}
       />
+      {!!collections.length && (
+        <Choices
+          items={collections}
+          selected={collections.indexOf(collection)}
+          choose={(i) => setCollection(collections[i])}
+        />
+      )}
       {linked && open && (
         <Action
           onPress={() => {
@@ -154,5 +174,87 @@ function Editor({
         {t('save')}
       </Action>
     </>
+  );
+}
+
+// A collection starts with a real bookmark. No empty folders or copied verse data.
+export function NewCollection({
+  items,
+  close,
+  created,
+}: {
+  items: BookmarkRef[];
+  close: () => void;
+  created: (name: string) => void;
+}) {
+  const { colors, typography } = useTheme();
+  const { lang } = useGitaLanguage();
+  const t = useCopy();
+  const [name, setName] = React.useState('');
+  const [id, select] = React.useState('');
+  const [busy, setBusy] = React.useState(false);
+  const [error, setError] = React.useState(false);
+  const current = items.find((b) => b.id === id);
+  async function save() {
+    if (!current || !name.trim() || busy) return;
+    setBusy(true);
+    try {
+      await notes.change(current.id, (old) => ({ ...old, collection: name.trim() }));
+      created(name.trim());
+    } catch {
+      setBusy(false);
+      setError(true);
+    }
+  }
+  return (
+    <Sheet
+      title={t('newCollection')}
+      close={() => {
+        if (!busy) close();
+      }}
+      footer={
+        <Action
+          primary
+          testID="create-collection"
+          disabled={!current || !name.trim() || busy}
+          onPress={() => void save()}
+        >
+          {t('save')}
+        </Action>
+      }
+    >
+      <TextInput
+        testID="collection-name"
+        accessibilityLabel={t('collection')}
+        placeholder={t('collection')}
+        placeholderTextColor={colors.inkMuted}
+        value={name}
+        editable={!busy}
+        onChangeText={setName}
+        maxLength={48}
+        style={{
+          ...typography.meaning,
+          color: colors.ink,
+          padding: 10,
+          minHeight: 48,
+          borderRadius: 10,
+          borderWidth: 1,
+          borderColor: colors.gold,
+        }}
+      />
+      <Label heading>{t('firstVerse')}</Label>
+      {error && <Label>{t('failed')}</Label>}
+      {items.map((b) => (
+        <Action
+          testID={'collect-' + b.id}
+          key={b.id}
+          disabled={busy}
+          primary={id === b.id}
+          onPress={() => select(b.id)}
+        >
+          {contentByLang(lang, b.previewHi, b.previewEn).slice(0, 95)}
+        </Action>
+      ))}
+    </Sheet>
   );
 }

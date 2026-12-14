@@ -1,5 +1,6 @@
 import { backupEntryForKey } from './registry';
 import { BACKUP_VERSION, type BackupEnvelope, type BackupValue, decodeStoredValue } from './envelope';
+import { normalizeReminderPref } from '../notifications/vratPreference';
 import { readRoutines, readDone, readCelebration } from '../data/routine/decode';
 const routines = new Map<string, (raw: string) => unknown>([
   ['@vedansh/routines', readRoutines],
@@ -41,7 +42,12 @@ export function validateSnapshot(file: BackupEnvelope) {
     const v = 'json' in val ? val.json : val.raw;
     const decode = routines.get(key);
     if (decode) {
-      try { decode(raw); return true; } catch { return false; }
+      try {
+        decode(raw);
+        return true;
+      } catch {
+        return false;
+      }
     }
     if (key === bookmarks)
       return (
@@ -72,9 +78,11 @@ export function validateSnapshot(file: BackupEnvelope) {
       return (
         record(v) &&
         Object.entries(v).every(
-          ([id,p]) => /^(story|katha):.+/.test(id) &&
+          ([id, p]) =>
+            /^(story|katha):.+/.test(id) &&
             record(p) &&
-            typeof p.page === 'string' && p.page.length > 0 &&
+            typeof p.page === 'string' &&
+            p.page.length > 0 &&
             Array.isArray(p.visited) &&
             p.visited.every((x) => typeof x === 'string'),
         )
@@ -87,10 +95,30 @@ export function validateSnapshot(file: BackupEnvelope) {
         ) &&
         (v.fallback === 'hi' || v.fallback === 'en')
       );
+    if (key === '@vedansh/vrat-reminder-last' || key === '@vedansh/vrat-reminder-default')
+      return normalizeReminderPref(v) !== null;
+    if (key === '@vedansh/vrat-follows') {
+      const seen = new Set<string>();
+      return (
+        Array.isArray(v) &&
+        v.every((item) => {
+          if (
+            !record(item) ||
+            typeof item.ruleId !== 'string' ||
+            !item.ruleId.trim() ||
+            seen.has(item.ruleId)
+          )
+            return false;
+          seen.add(item.ruleId);
+          return item.reminder === undefined || normalizeReminderPref(item.reminder) !== null;
+        })
+      );
+    }
     if (key === '@vedansh/notif-prefs')
       return (
         record(v) &&
         typeof v.dailyVerseEnabled === 'boolean' &&
+        (v.festiveRemindersEnabled === undefined || typeof v.festiveRemindersEnabled === 'boolean') &&
         Array.isArray(v.times) &&
         v.times.length <= 4 &&
         v.times.every(
@@ -143,10 +171,10 @@ export function reconcile(phone: BackupEnvelope, file: BackupEnvelope, choices: 
         if (record(here) && record(p)) {
           if (key === passages && Array.isArray(here.visited) && Array.isArray(p.visited)) {
             if (here.page !== p.page) {
-              conflicts.push({key, id, phone:String(here.page), file:String(p.page)});
+              conflicts.push({ key, id, phone: String(here.page), file: String(p.page) });
             }
             const selected = choices.has(id) ? p : here;
-            combined[id] = {...selected, visited:[...new Set([...here.visited,...p.visited])]};
+            combined[id] = { ...selected, visited: [...new Set([...here.visited, ...p.visited])] };
             continue;
           }
           if (here.verseIndex === p.verseIndex) continue;

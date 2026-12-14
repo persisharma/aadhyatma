@@ -29,6 +29,7 @@ import JumpToStartButton from '@/components/JumpToStartButton';
 import GitaVersePage from '@/components/GitaVersePage';
 import NextChapterCard from '@/components/NextChapterCard';
 import PrevChapterCard from '@/components/PrevChapterCard';
+import LanguagePickerSheet from '@/components/LanguagePickerSheet';
 import LanguageToggle from '@/components/LanguageToggle';
 import ReadingPositionNotice from '@/components/ReadingPositionNotice';
 import ReadingProgressBar from '@/components/ReadingProgressBar';
@@ -70,7 +71,8 @@ const DOT_COUNT = 5;
 
 export default function GitaReaderScreen({ navigation, route }: Props) {
   const { colors, typography } = useTheme();
-  const { lang } = useGitaLanguage();
+  const { lang, reading } = useGitaLanguage();
+  const [languageOpen,setLanguageOpen]=useState(false);
   const { addBookmark, removeBookmark, isBookmarked, bookmarks } = useBookmarks();
   const citation = useIsCitationVisit();
   const { setProgress } = useReadingProgress(route.params?.initialIndex ?? 0, route.params?.openedBeforeHydration);
@@ -160,8 +162,8 @@ export default function GitaReaderScreen({ navigation, route }: Props) {
       updatedAt: Date.now(),
     });
   }, [chapter, currentIndex, setProgress, sourceId]);
-  useReadDwell(sourceId, chapter?.chapter, chapter && !jumpVisible && !tools ? currentIndex : -1);
-  useReadingComplete(chapter && !jumpVisible && !tools ? currentIndex : -1, verseCount, initialIndex);
+  useReadDwell(sourceId, chapter?.chapter, chapter && !jumpVisible && !tools && !languageOpen ? currentIndex : -1);
+  useReadingComplete(chapter && !jumpVisible && !tools && !languageOpen ? currentIndex : -1, verseCount, initialIndex);
 
   const viewabilityConfig = useRef({ itemVisiblePercentThreshold: 60 }).current;
 
@@ -318,7 +320,13 @@ export default function GitaReaderScreen({ navigation, route }: Props) {
           <View style={styles.autoSlideSlot}>
             <AutoSlideButton control={autoSlide} floating={false} />
           </View>
-          <LanguageToggle />
+          {reading ? <Pressable accessibilityRole="button" accessibilityLabel={t('languages')} testID="reader-language"
+            style={{minWidth:48,minHeight:44,justifyContent:'center',alignItems:'center'}}
+            onPress={() => {
+              autoSlide.stop(); readAloud.stop(); jumpVisibleRef.current=true; setLanguageOpen(true);
+            }}>
+            <Text style={{...typography.catalogMeta,color:colors.saffronDeep}}>{reading.script.toUpperCase()} · {reading.meaning.toUpperCase()}</Text>
+          </Pressable> : <LanguageToggle />}
           <AddToRoutineButton sourceId={sourceId} chapter={chapter.chapter} />
           {/* Pinned to the right edge so the toggle group stays centred; the read-aloud
               pill (▶ + "सुनें") sits inline with the toggle, clear of the progress bar. */}
@@ -444,6 +452,7 @@ export default function GitaReaderScreen({ navigation, route }: Props) {
           </>}
         </View>
       </SafeAreaView>
+      {languageOpen&&<LanguagePickerSheet visible readerOnly onClose={()=>{jumpVisibleRef.current=false;setLanguageOpen(false)}}/>}
       {tools&&<ReadingTools verses={chapter.verses} index={currentIndex} sourceId={sourceId} chapter={chapter.chapter}
         book={contentByLang(lang,isBhagavatam?bhagavatamTitleHi:gitaTitleHi,isBhagavatam?bhagavatamTitleEn:gitaTitleEn)}
         flow={flow} setFlow={setFlow} close={()=>{jumpVisibleRef.current=false;showTools(false)}}

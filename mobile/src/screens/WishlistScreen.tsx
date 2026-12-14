@@ -1,5 +1,5 @@
-import {Choices,Label,Sheet,useCopy} from '@/components/study/Panel';
-import {notes,StudyNote} from '@/components/study/StudyNote';
+import {Action,Choices,Label,Sheet,useCopy} from '@/components/study/Panel';
+import {notes,StudyNote,NewCollection} from '@/components/study/StudyNote';
 import {useReadingProgress} from '@/contexts/ReadingProgressContext';
 import { bookmarksReadError } from '@/utils/persistWithRetry';
 import AppIcon from '@/components/AppIcon';
@@ -134,13 +134,19 @@ export default function WishlistScreen({ navigation, route }: Props) {
   const t=useCopy();
   const {value:entries,failed}=notes.useData();
   const [editing,edit]=useState<BookmarkRef>();
+  const [creating,setCreating]=useState(false);
   const [mode,setMode]=useState(0);
   const [group,setGroup]=useState('');
   const {progress}=useReadingProgress();
   const filtered = activeSource === null ? bookmarks
     : bookmarks.filter((bm) => canonicalSourceId(bm.sourceId) === activeSource);
   const collection=(bm:BookmarkRef)=>entries?.[bm.id]?.collection||'';
-  const groups=[...new Set(filtered.map(collection))];
+  const counts=new Map<string,number>();
+  for (const bm of filtered) {
+    const name=collection(bm);
+    counts.set(name,(counts.get(name)??0)+1);
+  }
+  const groups=[...counts.keys()];
   const activeGroup=groups.includes(group)?group:groups[0];
   const opened=(bm:BookmarkRef)=>{
     const last=progress[bm.chapter===undefined?bm.sourceId:bm.sourceId+'::'+bm.chapter];
@@ -221,7 +227,10 @@ export default function WishlistScreen({ navigation, route }: Props) {
         >
           {!!bookmarks.length&&<View style={{gap:spacing.sm,marginBottom:spacing.sm}}>
             <Choices items={[allLabel,t('collections'),t('recent')]} selected={mode} choose={setMode}/>
-            {mode===1&&<Choices items={groups.map(g=>g||t('unfiled'))} selected={groups.indexOf(activeGroup)} choose={i=>setGroup(groups[i])}/>}
+            {mode===1&&<>
+              <Choices items={groups.map(g=>(g||t('unfiled'))+' · '+counts.get(g))} selected={groups.indexOf(activeGroup)} choose={i=>setGroup(groups[i])}/>
+              <Action testID="new-collection" disabled={!entries} onPress={()=>setCreating(true)}>{'+ '+t('newCollection')}</Action>
+            </>}
             {mode===2&&!visibleBookmarks.length&&<Label muted>{t('noneRecent')}</Label>}
             {failed&&<Label>{t('failed')}</Label>}
           </View>}
@@ -338,7 +347,8 @@ export default function WishlistScreen({ navigation, route }: Props) {
                 <Pressable
                   accessibilityRole="button" testID={`edit-note-${bm.id}`} accessibilityLabel={t('private')+' · '+getVerseLabel(bm,lang)}
                   onPress={()=>edit(bm)} style={{minWidth:44,minHeight:48,alignItems:'center',justifyContent:'center'}}>
-                  <Text style={{fontSize:22,color:colors.saffronDeep}}>{entries?.[bm.id]?.text?'✎ •':'✎'}</Text>
+                  <AppIcon name="edit" size={20} color={colors.saffronDeep}/>
+                  {!!entries?.[bm.id]?.text&&<Text style={{fontSize:10,color:colors.saffronDeep,textAlign:'center',maxWidth:76}}>{t('private')}</Text>}
                 </Pressable>
                 <Pressable
                   testID={`remove-saved-${bm.id}`}
@@ -357,6 +367,7 @@ export default function WishlistScreen({ navigation, route }: Props) {
         </ScrollView>
       </SafeAreaView>
 
+      {creating&&<NewCollection items={filtered} close={()=>setCreating(false)} created={name=>{setGroup(name);setCreating(false)}}/>}
       {editing&&<Sheet title={t('private')} close={()=>edit(undefined)}><StudyNote bookmark={editing} close={()=>edit(undefined)} open={handlePress}/></Sheet>}
       <Modal
         visible={pendingRemoveId !== null}
