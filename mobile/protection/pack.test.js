@@ -66,6 +66,8 @@ test('every generated reader and Valmiki pack round-trips in the actual Java dec
     const rows = [];
     const map = generate(key, out, (id, bytes, data) => rows.push([id, bytes, data]));
     assert.ok(rows.length > 650);
+    assert.ok(!map.has(path.resolve(__dirname, '../src/data/bhagavatam/edition/01-11.json')));
+    assert.ok(map.has(path.resolve(__dirname, '../src/data/gita/chapter-18.json')));
     const ids = new Set(rows.map(r => r[0]));
     assert.equal(ids.size, rows.length);
     const parts = fs.readFileSync(path.join(__dirname, '../src/data/valmiki-ramayan/parts.ts'), 'utf8');

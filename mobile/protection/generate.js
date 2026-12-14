@@ -75,7 +75,11 @@ function generate(key, output, inspect = () => {}) {
     if (!eligible(relative)) continue;
     const file = 'src/data/' + relative;
     const canonical = readerContent(file, fs.readFileSync(path.join(root, file)));
-    const bytes = Buffer.from(JSON.stringify(JSON.parse(canonical)));
+    const payload = JSON.parse(canonical);
+    // Keep explicitly licensed material and offline attribution readable
+    // through the normal editorial transform in every distribution.
+    if (payload.credit?.license || payload.source?.license) continue;
+    const bytes = Buffer.from(JSON.stringify(payload));
     const id = sha256(file).slice(0, 24);
     const data = pack(key, id, bytes);
     inspect(id, bytes, data);
