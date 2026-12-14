@@ -1827,7 +1827,7 @@ Tests: `contexts/__tests__/JapamStorageGuard.test.tsx` (failed/undecodable count
 
 ## 36. Search
 
-**Purpose.** On-device search across the entire library — sections, deities, and every verse — built from the same bundled data the readers load. No network, no service, no query logging. The index (`data/searchIndex.ts`) is built **in the background after launch** — ~8 ms slices of one chapter or one temple each, alongside the screen warm-up (§75) — so it is normally ready before Search is ever opened. Opening Search never blocks on it (`screens/_useSearchIndex.ts`): if the build is still running, the screen renders at once and takes the same job over at a foreground pace.
+**Purpose.** Search the library offline using the same content as the readers. A production export compiles the multilingual fields and inverted index into a versioned part of the installed bundle. No server request or new user storage is required. The title and deity directory can answer a query before any verse loads. A shared job unpacks verse rows in the background (§75) or starts when Search opens on constrained devices. Opening Search gives the job a foreground pace. The list accumulates matches for the current query without restarting the job.
 
 **Home entry point.** The 44dp top-right magnifier opens `Search` on the Home stack (§18).
 
@@ -1841,7 +1841,7 @@ Tests: `contexts/__tests__/JapamStorageGuard.test.tsx` (failed/undecodable count
    - *Verse row*: the matched verse's first line in the verse face at 17/28, source · label meta in Cormorant italic at 13/20; section/deity row names are 16/26 over a 12/18 subtitle — every single-line row that can carry Devanagari keeps ≥ 1.5× leading so above-shirorekha matras (ि ी) are not sliced off (§3.0; the verse line shipped at 17/24 and clipped, September 2026); tap → **that verse in its reader** via `buildProgressTarget` (chapter + verse index), falling back to the section start.
    - Verse hits are capped at `VERSE_RESULT_CAP = 50`, with an italic "More results — type a more specific query" note when clipped.
 4. **Zero state**: dimmed `॥`, "कोई परिणाम नहीं / No matches found", and a hint to try a Devanagari word or section name.
-5. **Preparing state** — only when a query is typed before the index has finished building (a search within seconds of a cold launch): a `saffron` `ActivityIndicator` over "खोज तैयार हो रही है… / Preparing search…" in the zero state's `ink-muted` meaning face, in the zero state's slot. It must never read "no matches" — nothing has been searched yet — and the Ask abstain card likewise does not claim the library is empty while it shows. Announced as a polite live-region progress bar. Replaced by results (or the zero state) the moment the index lands.
+5. **Preparing state** — when a query arrives before all verses are available, show actionable matches immediately. Keep the existing localized progress indicator below partial results or in the empty slot. The progress bar is a polite live region. Wait for the final batch before showing the zero state or allowing Ask to declare the library empty.
 
 **Index coverage.** Sections (every active library entry **plus one row per published vidhi** — vidhis are procedures, so they contribute no verse entries), deities, and verses from every text module — the twelve chalisas, aartis, japam mantras, Gita, Sundarkand, all stotram modules, Ramcharitmanas, Valmiki Ramayan, sanskar items, and the Theerth temples. Standard `lines`/`linesEn` shapes are picked up automatically when a section is added (RULEBOOK §7).
 

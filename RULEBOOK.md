@@ -405,6 +405,8 @@ Tests must cover both OR eligibility routes, all response/time/action boundaries
 
 Every new section must also be reachable from global search (`SearchScreen`). The on-device index is built by `mobile/src/data/searchIndex.ts` from the same data the readers consume — there is no parallel content source. New sections must satisfy one of two integration paths:
 
+Production exports run `mobile/scripts/build-search.ts` over the same index. Keep the generator and the live fallback equivalent. Only user-visible search fields belong in the snapshot. Rebuild on every export, version the emitted module by content hash, and bump `SEARCH_SCHEMA` when changing the wire format. Keep generated files out of git. A corpus update must preserve the rank, cap, reader targets and localized search aliases tested in `warmSearchIndex.test.ts`.
+
 **Path A — standard verse shapes (no code change required).** The index already handles three verse shapes:
 
 | Verse shape | Devanagari source | Latin source | Used by |
