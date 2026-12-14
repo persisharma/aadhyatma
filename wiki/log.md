@@ -1763,3 +1763,6 @@ Merged main's Sanatan reading-continuity work into the customs branch. Updated [
 
 ## [2026-12-14] ingest | Customs reference links stripped at bundle time
 Updated [[subsystems/pratha]] and RULEBOOK §35: main's production-bundle check (`check-reader-bundle.cjs`) rejects Bhāgavatam research links, which several customs cite in `referenceUrls`. `readerContentTransformer.js` now blanks quoted URLs in `src/data/pratha/*.ts` before Metro compiles them; the folder is swept in `readerContentTransformer.jest.test.ts`.
+
+## [2026-12-15] ingest | Sanatan reveal sub-flow no longer accepts a row under the tab bar
+Updated [[subsystems/sanatan-parichay]] (Gotchas). `ios (enlarged)` on PR #814 failed in Kannada Standard at the accessibility text size: `_sanatan-reveal-row.yaml` accepted `sanatan-collection-dikpal` with 7.9% of it on screen, under the tab bar, so the tap landed below the screen and "1 / 3" never appeared. The first pass now anchors the row above `tab-home`.
