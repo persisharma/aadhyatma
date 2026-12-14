@@ -1,3 +1,4 @@
+import { civilDayStart, civilToday } from '../panchang/civilTime';
 /**
  * Pure, side-effect-free planner for vrat-reminder notifications (PRD-09 P3).
  *
@@ -98,18 +99,23 @@ export function planVratReminders(
   windowEnd.setDate(windowEnd.getDate() + windowDays);
   windowEnd.setHours(23, 59, 59, 999);
 
-  const inWindow = (fire: Date) => fire.getTime() > now.getTime() && fire.getTime() <= windowEnd.getTime();
 
+
+  const lastDay = civilToday(now);
+  lastDay.setDate(lastDay.getDate()+windowDays+1);
+  const civilEnd = +civilDayStart(lastDay)-1;
   const candidates: Candidate[] = [];
   for (const it of inputs) {
     if (!it.nextDate) continue;
     const occ = startOfLocalDay(it.nextDate);
+    const inWindow = (fire: Date) => +fire > +now && +fire <= (it.city ? civilEnd : +windowEnd);
     const occurrenceDateKey = toDateKey(occ);
 
     if (it.pref.advanceDays > 0) {
-      const fire = startOfLocalDay(occ);
+      let fire = startOfLocalDay(occ);
       fire.setDate(fire.getDate() - it.pref.advanceDays);
-      fire.setHours(ADVANCE_HOUR, 0, 0, 0);
+      if (it.city) fire = new Date(+civilDayStart(fire)+ADVANCE_HOUR*3600000);
+      else fire.setHours(ADVANCE_HOUR, 0, 0, 0);
       if (inWindow(fire)) {
         candidates.push({
           identifier: `${VRAT_NOTIF_PREFIX}:${it.ruleId}:advance:${occurrenceDateKey}`,
@@ -128,8 +134,9 @@ export function planVratReminders(
     }
 
     if (it.pref.dayOf) {
-      const fire = startOfLocalDay(occ);
-      fire.setHours(it.pref.dayOfTime.hour, it.pref.dayOfTime.minute, 0, 0);
+      let fire = startOfLocalDay(occ);
+      if (it.city) fire = new Date(+civilDayStart(occ)+(it.pref.dayOfTime.hour*60+it.pref.dayOfTime.minute)*60000);
+      else fire.setHours(it.pref.dayOfTime.hour, it.pref.dayOfTime.minute, 0, 0);
       if (inWindow(fire)) {
         candidates.push({
           identifier: `${VRAT_NOTIF_PREFIX}:${it.ruleId}:dayOf:${occurrenceDateKey}`,

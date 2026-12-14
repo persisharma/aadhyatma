@@ -84,7 +84,8 @@ export async function scheduleFestiveReminders(
     now,
     undefined,
     familyCap(Platform.OS, 'festive'),
-    suppress
+    suppress,
+    !!scope?.city
   );
   // An empty plan still means "hold nothing": it cancels ours.
   if (planned.length === 0) return armNotificationFamily(FESTIVE_NOTIF_PREFIX, []);

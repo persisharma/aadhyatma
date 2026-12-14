@@ -1,3 +1,4 @@
+import { civilToday } from "@/panchang/civilTime";
 import { useEffect, useRef, useState } from 'react';
 import { AppState, type AppStateStatus } from 'react-native';
 import { useVratFollows } from '@/contexts/VratFollowContext';
@@ -18,9 +19,6 @@ import { runWhenIdle } from '@/utils/runWhenIdle';
 
 let vratTail = Promise.resolve();
 
-function startOfLocalDay(d: Date): Date {
-  return new Date(d.getFullYear(), d.getMonth(), d.getDate());
-}
 
 /**
  * Headless: keeps vrat reminders (PRD-09 P3) armed. Re-arms whenever follows or
@@ -79,7 +77,7 @@ export default function VratReminderScheduler() {
           return;
         }
         const now = new Date();
-        const today = startOfLocalDay(now);
+        const today = civilToday(now);
         const inputs = followedVratReminderInputs(follows, reminderDefault, today, calendarSystem, location);
         const year = today.getFullYear();
         // The read starts an uncovered Ujjain year's scan, even with no follows.

@@ -1,3 +1,4 @@
+import { civilDayStart, civilToday } from '../panchang/civilTime';
 /**
  * Pure, side-effect-free planner for festive reminders.
  *
@@ -97,26 +98,31 @@ export function planFestiveReminders(
   windowDays: number = FESTIVE_WINDOW_DAYS,
   cap: number = FESTIVE_REMINDER_CAP,
   /** `ruleId:dateKey` pairs already announced by a followed vrat's day-of notice. */
-  suppress: ReadonlySet<string> = new Set()
+  suppress: ReadonlySet<string> = new Set(),
+  useCityClock = false
 ): { planned: PlannedFestiveNotification[]; truncated: number } {
   const windowEnd = startOfLocalDay(now);
   windowEnd.setDate(windowEnd.getDate() + windowDays);
   windowEnd.setHours(23, 59, 59, 999);
 
+  const lastDay = civilToday(now);
+  lastDay.setDate(lastDay.getDate()+windowDays+1);
+  const civilEnd = +civilDayStart(lastDay)-1;
   const candidates: Candidate[] = [];
   const seen = new Set<string>();
 
   for (let order = 0; order < inputs.length; order += 1) {
     const it = inputs[order];
     for (const occurrence of it.occurrences) {
-      const fire = startOfLocalDay(occurrence);
-      fire.setHours(FESTIVE_HOUR, FESTIVE_MINUTE, 0, 0);
+      let fire = startOfLocalDay(occurrence);
+      if (useCityClock) fire=new Date(+civilDayStart(occurrence)+(FESTIVE_HOUR*60+FESTIVE_MINUTE)*60000);
+      else fire.setHours(FESTIVE_HOUR, FESTIVE_MINUTE, 0, 0);
       // Strictly future only: a festival whose morning has already passed today
       // must not be scheduled into the past (expo would fire it immediately).
       if (fire.getTime() <= now.getTime()) continue;
-      if (fire.getTime() > windowEnd.getTime()) continue;
+      if (fire.getTime() > (useCityClock ? civilEnd : +windowEnd)) continue;
 
-      const occurrenceDateKey = toDateKey(fire);
+      const occurrenceDateKey = toDateKey(occurrence);
       const identifier = `${FESTIVE_NOTIF_PREFIX}:${it.ruleId}:${occurrenceDateKey}`;
       // A rule can be handed the same date twice (two resolved years overlapping,
       // a re-resolve mid-scan); one notification per rule-occurrence.

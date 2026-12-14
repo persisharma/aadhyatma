@@ -1,0 +1,171 @@
+import React from 'react';
+import { Modal, Pressable, ScrollView, Text, View, KeyboardAvoidingView, Platform } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useTheme } from '@/theme/ThemeContext';
+import { useGitaLanguage } from '@/data/gita/language';
+import { scriptTitleFont, scriptBodyFont } from '@/utils/langType';
+import { copy } from './copy';
+import { spacing, radii } from '@/theme/spacing';
+
+export function useCopy() {
+  const { lang } = useGitaLanguage();
+  return (key: keyof typeof copy) => copy[key][lang];
+}
+export function Label({
+  children,
+  heading = false,
+  muted = false,
+  inverse = false,
+}: {
+  children: React.ReactNode;
+  heading?: boolean;
+  muted?: boolean;
+  inverse?: boolean;
+}) {
+  const { colors, typography: t } = useTheme();
+  const { lang } = useGitaLanguage();
+  return (
+    <Text
+      accessibilityRole={heading ? 'header' : undefined}
+      style={{
+        ...(heading ? t.catalogTitle : t.meaning),
+        fontFamily: heading
+          ? scriptTitleFont(lang, t.readerTitle.fontFamily)
+          : scriptBodyFont(lang, t.meaning.fontFamily),
+        color: inverse
+          ? colors.brandIvory
+          : muted
+            ? colors.inkSoft
+            : heading
+              ? colors.saffronDeep
+              : colors.ink,
+        flexShrink: 1,
+      }}
+    >
+      {children}
+    </Text>
+  );
+}
+export function Panel({ children, selected = false }: { children: React.ReactNode; selected?: boolean }) {
+  const { colors } = useTheme();
+  return (
+    <View
+      style={{
+        backgroundColor: selected ? colors.goldTint : colors.parchmentSoft,
+        borderColor: selected ? colors.gold : colors.divider,
+        borderWidth: 1,
+        borderRadius: radii.md,
+        padding: spacing.md,
+        gap: spacing.sm,
+      }}
+    >
+      {children}
+    </View>
+  );
+}
+export function Action({
+  children,
+  onPress,
+  primary = false,
+  disabled = false,
+  testID,
+}: {
+  children: string;
+  onPress: () => void;
+  primary?: boolean;
+  disabled?: boolean;
+  testID?: string;
+}) {
+  const { colors, typography } = useTheme();
+  const { lang } = useGitaLanguage();
+  return (
+    <Pressable
+      testID={testID}
+      accessibilityRole="button"
+      disabled={disabled}
+      accessibilityState={{ disabled }}
+      onPress={onPress}
+      style={({ pressed }) => ({
+        minHeight: 46,
+        justifyContent: 'center',
+        alignItems: 'center',
+        borderWidth: 1,
+        borderColor: colors.gold,
+        borderRadius: radii.md,
+        backgroundColor: primary ? colors.festivalInk : colors.parchmentHighlight,
+        padding: spacing.sm,
+        opacity: pressed || disabled ? 0.6 : 1,
+      })}
+    >
+      <Text
+        style={{
+          ...typography.practiceItemTitle,
+          fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily),
+          color: primary ? colors.brandIvory : colors.saffronDeep,
+          textAlign: 'center',
+        }}
+      >
+        {children}
+      </Text>
+    </Pressable>
+  );
+}
+export function Sheet({
+  title,
+  close,
+  children,
+}: {
+  title: string;
+  close: () => void;
+  children: React.ReactNode;
+}) {
+  const { colors } = useTheme();
+  const t = useCopy();
+  const insets = useSafeAreaInsets();
+  return (
+    <Modal transparent animationType="slide" onRequestClose={close} visible>
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        style={{ flex: 1, backgroundColor: colors.modalBackdrop, justifyContent: 'flex-end' }}
+      >
+        <Pressable accessible={false} style={{ flex: 1 }} onPress={close} />
+        <View
+          accessibilityViewIsModal
+          style={{
+            maxHeight: '91%',
+            backgroundColor: colors.parchmentHighlight,
+            borderTopLeftRadius: radii.xl,
+            borderTopRightRadius: radii.xl,
+            paddingHorizontal: spacing.lg,
+            paddingBottom: Math.max(insets.bottom, spacing.md),
+          }}
+        >
+          <View
+            style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: spacing.sm,
+            }}
+          >
+            <Label heading>{title}</Label>
+            <Pressable
+              accessibilityLabel={t('close')}
+              accessibilityRole="button"
+              onPress={close}
+              style={{ minWidth: 48, minHeight: 48, justifyContent: 'center', alignItems: 'center' }}
+            >
+              <Label heading>×</Label>
+            </Pressable>
+          </View>
+          <ScrollView
+            keyboardShouldPersistTaps="handled"
+            contentContainerStyle={{ gap: spacing.md, paddingVertical: spacing.sm }}
+          >
+            {children}
+          </ScrollView>
+        </View>
+      </KeyboardAvoidingView>
+    </Modal>
+  );
+}

@@ -1,3 +1,4 @@
+import { civilToday } from "@/panchang/civilTime";
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { AppState, type AppStateStatus } from 'react-native';
 import { useNotificationPreferences } from '@/contexts/NotificationPreferencesContext';
@@ -27,9 +28,6 @@ import { runWhenIdle } from '@/utils/runWhenIdle';
 const OCCURRENCES_PER_RULE = 2;
 let festiveTail = Promise.resolve();
 
-function startOfLocalDay(d: Date): Date {
-  return new Date(d.getFullYear(), d.getMonth(), d.getDate());
-}
 
 /**
  * Headless: keeps the default-on festive reminders armed. Re-arms when the pref or
@@ -83,7 +81,7 @@ export default function FestiveReminderScheduler() {
     const task = runWhenIdle(() => {
       if (cancelled) return;
       const now = new Date();
-      const today = startOfLocalDay(now);
+      const today = civilToday(now);
 
       const inputs: FestiveReminderInput[] = [];
       for (const entry of FESTIVE_REMINDERS) {
@@ -143,7 +141,7 @@ export default function FestiveReminderScheduler() {
     }
     const task = runWhenIdle(() => {
       const now = new Date();
-      const today = startOfLocalDay(now);
+      const today = civilToday(now);
       // The Home chip uses this persisted, cooperative path too. A bare
       // pitruPakshaWindow() here used to block taps for two annual scans.
       void (async () => {

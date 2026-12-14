@@ -1,3 +1,5 @@
+import {useCopy} from '@/components/study/Panel';
+import {stageFor,adjacent} from '@/panchang/vratJourney';
 import { useObservanceScope } from '@/panchang/useObservanceScope';
 import React, { useMemo, useState } from 'react';
 import { useCivilToday } from '@/panchang/useCivilToday';
@@ -66,16 +68,21 @@ export default function MyVratScreen({ navigation }: Props) {
   // India's current date, rolled over at midnight and on foreground — a `new Date()`
   // read once at mount left "Today / Tomorrow" a day off after a night in the background.
   const today = useCivilToday();
+  const t=useCopy();
 
   // Followed rules paired with their next occurrence, sorted soonest-first so a
   // vrat whose date has just passed (and rolled to its next occurrence) sinks to
   // its correct chronological slot. Rules with no upcoming date sort to the end.
+  function journeyCountdown(rule: ObservanceRule,date:Date){
+    const stage=stageFor(rule,date,today);
+    return stage ? t('today')+' · '+t(stage) : observanceCountdown(date,today,lang);
+  }
   const items = useMemo<FollowItem[]>(() => {
     const out: FollowItem[] = [];
     for (const follow of follows) {
       const rule = getRuleById(follow.ruleId);
       if (!rule) continue; // a renamed/removed rule id — skip defensively
-      out.push({ follow, rule, next: getNextOccurrence(rule.id, today, calendarSystem, city) });
+      out.push({ follow, rule, next: getNextOccurrence(rule.id, rule.dayRule==="ekadashi" ? adjacent(today,-1):today, calendarSystem, city) });
     }
     out.sort((a, b) => {
       if (!a.next) return b.next ? 1 : 0;
@@ -192,15 +199,15 @@ export default function MyVratScreen({ navigation }: Props) {
             {followCount > 0 && (
             <>
             <Text style={[styles.sectionHeading, { color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily) }]}>
-              {contentByLang(lang, 'मेरी प्राथमिकता', 'My priority')}
+              {contentByLang(lang, 'मेरी प्राथमिकता', 'My priority')}{city?' · '+contentByLang(lang,city.labelHi,city.labelEn)+' · IST':''}
             </Text>
             {items.map((it) => (
               <ObservancePreviewCard key={it.rule.id} rule={it.rule} lang={lang} following
                 dateLabel={it.next ? shortDate(it.next.date, lang) : undefined}
-                countdown={it.next ? observanceCountdown(it.next.date, today, lang) : undefined}
+                countdown={it.next ? journeyCountdown(it.rule,it.next.date) : undefined}
                 reminderOn={reminderOnFor(it.follow)}
                 onToggleReminder={() => unfollow(it.rule.id)}
-                onPress={() => navigation.navigate('ObservanceDetail', { ruleId: it.rule.id })}
+                onPress={() => navigation.navigate('ObservanceDetail', {ruleId:it.rule.id,...(it.rule.dayRule==='ekadashi'&&it.next?{dateMs:it.next.date.getTime()}:{})})}
                 onEditReminder={() => setSheet({ mode: 'vrat', ruleId: it.rule.id,
                   name: contentByLang(lang, it.rule.nameHi, it.rule.nameEn), initial: it.follow.reminder ?? reminderDefault })}
               />

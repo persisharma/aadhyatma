@@ -1,3 +1,5 @@
+import EkadashiJourney from '@/components/study/EkadashiJourney';
+
 import { useObservanceScope } from '@/panchang/useObservanceScope';
 import { occasionGuidance } from '@/panchang/occasionTimings';
 import { useCivilToday } from '@/panchang/useCivilToday';
@@ -144,6 +146,9 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
 
   const { isFollowing } = useVratFollows();
   const { toggleReminder, reminderSheet, reminderOnFor } = useVratReminderAction();
+  const scroll=React.useRef<ScrollView>(null);
+  const guideOffset=React.useRef(0);
+  const timing=rule&&next&&rule.dayRule==='ekadashi'&&rule.category==='vrat' ? occasion.items.find(i=>i.ruleId===rule.id && +i.date===+next.date && i.windows.length>0) : undefined;
   const following = rule ? isFollowing(rule.id) : false;
   const [justAdded, setJustAdded] = useState(false);
 
@@ -198,10 +203,13 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
             </Text>
           </View>
         ) : (
-          <ScrollView
+          <ScrollView ref={scroll}
             contentContainerStyle={[styles.scroll, { paddingHorizontal: spacing.xxl }]}
             showsVerticalScrollIndicator={false}
           >
+            {timing&&next ? <EkadashiJourney rule={rule} date={next.date} today={today} place={contentByLang(lang,location.labelHi,location.labelEn)} item={timing}
+              read={katha?()=>openKatha(katha.id):undefined} enabled={following&&reminderOnFor(rule.id)}
+              guide={upvas||vidhi?()=>scroll.current?.scrollTo({y:guideOffset.current}):undefined}/> : <>
             <ObservanceDetailHero
               leading={(
                 <View style={styles.heroTags}>
@@ -236,7 +244,7 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
                 : null}
             />
 
-            <OccasionTimingsCard items={occasion.items.length ? occasion.items : rule && !occasion.loading && !occasion.error ? [occasionGuidance(rule, next?.date ?? today)] : []} dated={!!next} date={next?.date ?? today} place={location.labelHi} placeEn={location.labelEn} error={occasion.error} onRetry={occasion.retry} />
+            <OccasionTimingsCard items={occasion.items.length ? occasion.items : rule && !occasion.loading && !occasion.error ? [occasionGuidance(rule, next?.date ?? today)] : []} dated={!!next} date={next?.date ?? today} place={location.labelHi} placeEn={location.labelEn} error={occasion.error} onRetry={occasion.retry} /></>}
 
             {/* Actions (P2: Follow + Read Katha; Remind arrives in P3) */}
             <View style={styles.actionRow}>
@@ -262,7 +270,7 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
                   </Text>
                 </View>
               </Pressable>
-              {katha && (
+              {!timing && katha && (
                 <Pressable
                   onPress={() => openKatha(katha.id)}
                   accessibilityRole="button"
@@ -334,6 +342,7 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
               onOpenVidhi={(vidhiId, dateMs) => navigation.navigate('VidhiDetail', { vidhiId, dateMs })}
             />
 
+            {timing&&next&&<OccasionTimingsCard items={[timing]} date={next.date} place={location.labelHi} placeEn={location.labelEn}/>}
             {/* About */}
             <View style={styles.block}>
               <Text style={[styles.blockHeading, { color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily) }]}>
@@ -379,7 +388,7 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
                 (4) neither — no section at all. Never a placeholder, never
                 "coming soon" (the parent PRD's §6.2 slot is retired). */}
             {(upvas || vidhi) && (
-              <View style={styles.block}>
+              <View onLayout={e=>{guideOffset.current=e.nativeEvent.layout.y}} style={styles.block}>
                 <Text style={[styles.blockHeading, { color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily) }]}>
                   {contentByLang(lang, upvas ? 'उपवास विधि' : 'पूजा विधि', 'How to observe')}
                 </Text>
