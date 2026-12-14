@@ -67,4 +67,5 @@ jobs:
           INSTAGRAM_PUBLIC_REELS: ${{ vars.INSTAGRAM_PUBLIC_REELS }}
           INSTAGRAM_REEL_VISIBILITY: ${{ vars.INSTAGRAM_REEL_VISIBILITY }}
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSTAGRAM_TOKEN_KEY: ${{ secrets.INSTAGRAM_TOKEN_KEY }}
         run: node scripts/instagram/publish.mjs

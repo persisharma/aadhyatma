@@ -1,5 +1,6 @@
 import { pathToFileURL } from 'node:url';
 import { MAX_META_REQUESTS_PER_SYNC, MetaCooldown, metaCooldownUntil, syncWithMetaCooldown } from './metaRateLimit.mjs';
+import { resolveInstagramToken } from './tokenStore.mjs';
 import {
   INSTAGRAM_FEED_KEY,
   INSTAGRAM_FEED_MAX_BYTES,
@@ -17,6 +18,7 @@ const MAX_CONFIRMED_REELS = 20;
 const PAGE_SIZE = 50;
 export const BANNER_ENABLED_KEY = 'home-social-banner-enabled';
 const RATE_KEY = 'instagram-meta-next-sync-v1';
+const TOKEN_KEY = 'instagram-token-v1';
 
 function canonicalPermalink(raw) {
   if (typeof raw !== 'string') return undefined;
@@ -208,6 +210,8 @@ export function createCloudflareStore({ accountId, namespaceId, token, fetcher =
       return value;
     },
     writeNextMetaSync: until => put(RATE_KEY, String(until)),
+    readToken: () => get(TOKEN_KEY),
+    writeToken: sealed => put(TOKEN_KEY, sealed),
     publish: snapshot => put(INSTAGRAM_FEED_KEY, encodeSnapshot(snapshot)),
   };
 }
@@ -230,11 +234,12 @@ export async function runPublisher(store, env, fetcher = fetch) {
       throw new Error('Invalid Instagram reel visibility mode');
     }
     const result = await syncWithMetaCooldown(store, async () => {
+      const token = await resolveInstagramToken({ store, env, fetcher, now });
       const records = await readAccountMedia({
         fetcher,
         accountId: env.INSTAGRAM_ACCOUNT_ID,
         version: env.INSTAGRAM_API_VERSION,
-        token: env.INSTAGRAM_ACCESS_TOKEN,
+        token,
         now,
         confirmations,
         reelVisibility,
