@@ -21,6 +21,7 @@ const reel = {
   id: '101', media_type: 'VIDEO', timestamp: new Date(now - 5 * minute).toISOString(),
   permalink: 'https://www.instagram.com/reel/publicReel/',
   thumbnail_url: 'https://scontent.cdninstagram.com/path/reel.jpg',
+  is_shared_to_feed: true,
 };
 const selection = { now, confirmations: new Map(), reelVisibility: 'verified-account-media' };
 
@@ -45,6 +46,16 @@ test('confirmed-only skips unverified video and accepts owner-confirmed public t
   const { item } = makeSnapshot([trial, photo], { ...defaultSelection, confirmations });
   assert.equal(item?.kind, 'reel');
   assert.equal(item?.publicSince, now - minute);
+});
+
+test('verified-account-media shows a profile reel and keeps a trial reel out until it is shared or confirmed', () => {
+  const trial = { ...reel, id: '102', timestamp: new Date(now - minute).toISOString(), is_shared_to_feed: false };
+  const unmarked = { ...trial, id: '103', is_shared_to_feed: undefined };
+  assert.equal(makeSnapshot([trial, unmarked, reel, photo], selection).item?.id, reel.id);
+  assert.equal(makeSnapshot([trial, unmarked], selection).item, null);
+  assert.equal(makeSnapshot([{ ...trial, is_shared_to_feed: true }, reel], selection).item?.id, trial.id);
+  const confirmations = new Map([[trial.id, now - minute]]);
+  assert.equal(makeSnapshot([trial, reel], { ...selection, confirmations }).item?.id, trial.id);
 });
 
 test('invalid or expired entries are skipped and oversized covers are optional', () => {

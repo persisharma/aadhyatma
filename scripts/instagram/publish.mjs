@@ -11,7 +11,7 @@ import {
 
 const ACCOUNT_HANDLE = 'vedansh.app';
 const GRAPH = 'https://graph.instagram.com';
-const MEDIA_FIELDS = 'id,media_type,permalink,media_url,thumbnail_url,timestamp,username';
+const MEDIA_FIELDS = 'id,media_type,permalink,media_url,thumbnail_url,timestamp,username,is_shared_to_feed';
 const MAX_MEDIA_PAGES = 3;
 const MAX_CONFIRMED_REELS = 20;
 const PAGE_SIZE = 50;
@@ -52,7 +52,7 @@ export function readConfirmedReels(value) {
 export function makeSnapshot(media, { now, confirmations, reelVisibility }) {
   let item = null;
   for (const record of media) {
-    const { id, media_type, media_url, thumbnail_url, timestamp } = record ?? {};
+    const { id, media_type, media_url, thumbnail_url, timestamp, is_shared_to_feed } = record ?? {};
     const permalink = canonicalPermalink(record?.permalink);
     if (!isInstagramId(id) || !permalink) continue;
     // A video with a post-style permalink is conservatively treated as a reel.
@@ -60,7 +60,10 @@ export function makeSnapshot(media, { now, confirmations, reelVisibility }) {
     const isReel = permalink.startsWith('https://www.instagram.com/reel/') || media_type === 'VIDEO';
     if (!isReel && media_type !== 'IMAGE' && media_type !== 'CAROUSEL_ALBUM') continue;
     const confirmedAt = confirmations.get(id);
-    if (isReel && confirmedAt === undefined && reelVisibility !== 'verified-account-media') continue;
+    // A trial reel is listed with the account's media but is not shared to the
+    // profile. Without an owner confirmation, only a profile reel is public.
+    if (isReel && confirmedAt === undefined &&
+        (reelVisibility !== 'verified-account-media' || is_shared_to_feed !== true)) continue;
     const mediaTimestamp = typeof timestamp === 'string' ? Date.parse(timestamp) : NaN;
     const publicSince = isReel && confirmedAt !== undefined ? confirmedAt : mediaTimestamp;
     if (!Number.isSafeInteger(publicSince) || publicSince > now || now - publicSince >= INSTAGRAM_ITEM_MAX_AGE_MS) continue;

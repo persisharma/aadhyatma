@@ -62,7 +62,7 @@ Cloudflare serves the public feed from the existing `vedansh.app` zone. The sche
 | Environment variable `INSTAGRAM_KV_NAMESPACE_ID` | ID of the `vedansh-instagram-feed` namespace, as in wrangler.toml |
 | Environment variable `INSTAGRAM_ACCOUNT_ID` | Account ID returned by Instagram Login for `@vedansh.app` |
 | Environment variable `INSTAGRAM_API_VERSION` | Tested Graph API version, in `vNN.0` form |
-| Environment variable `INSTAGRAM_REEL_VISIBILITY` | `confirmed-only` by default. Change to `verified-account-media` only after the live acceptance check below. |
+| Environment variable `INSTAGRAM_REEL_VISIBILITY` | `verified-account-media` since the 14 Dec 2026 acceptance check below. `confirmed-only`, the code default, shows a reel only after an owner confirmation. |
 | Environment variable `INSTAGRAM_PUBLIC_REELS` | Optional JSON map from numeric media ID to the confirmed first-public time in UTC ISO format. Use it for owner-confirmed reels, including promotions outside the creation window. Remove entries after they expire. |
 | Repository variable `INSTAGRAM_FEED_PUBLISH_ENABLED` | One-time setup for the publisher job on `main`. Set to `true` after staging verification and leave it enabled when switching the banner off. |
 
@@ -80,7 +80,7 @@ Use `hidden` while the switch is off, `empty` once the switch is `true` and a `c
 
 On the Workers Free plan the account gets 100,000 Worker requests and 100,000 KV key reads a day. Each Home feed check is one Worker request. If either limit is reached the route fails, the app keeps its last successful answer for five minutes and then hides the card until the daily reset at 00:00 UTC. Move the account to Workers Paid if Home traffic approaches the request limit.
 
-The sync uses the same 48-hour cutoff as Home. A recent owner-confirmed reel can be looked up by ID if it was created outside the account-media window. Meta's timestamp is the media creation time. Switch to `verified-account-media` only if a normal reel appears, an unpublished trial stays out, and a promoted trial's timing is handled correctly. If the API cannot make that distinction, keep `confirmed-only` and confirm each public reel. Photos and carousels continue to sync automatically in both modes.
+The sync uses the same 48-hour cutoff as Home. A recent owner-confirmed reel can be looked up by ID if it was created outside the account-media window. Meta's timestamp is the media creation time. In `verified-account-media` mode a reel is public only when Meta reports `is_shared_to_feed` as `true`; an owner confirmation still overrides it. On 14 Dec 2026 the account's 22 most recent items were compared with the public Reels tab: all 10 reels on the tab reported `true`, and all 8 reels absent from it, including a logged trial, reported `false`. A trial promoted to everyone reported `true` and keeps its creation time, so it shows only for what is left of its 48 hours. Repeat this comparison if a trial reel ever appears on Home, and fall back to `confirmed-only` meanwhile. Photos and carousels continue to sync automatically in both modes.
 
 After verifying the fixture and the live JSON response, set `EXPO_PUBLIC_INSTAGRAM_FEED_URL` to that exact HTTPS route in the intended app build or update environment. A missing URL leaves the mobile card disabled. Use the [Cloudflare KV switch](#switch-the-entire-home-banner-on-or-off) for day-to-day control. The workflow's optional `clear` mode empties the snapshot without changing the switch.
 
