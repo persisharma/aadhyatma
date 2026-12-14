@@ -1070,5 +1070,34 @@ const column = { hi: 0, en: 1, gu: 2, kn: 3, mr: 4, te: 5 } as const;
 const byPair = new Map(regionalLabels.map(row => [row[0] + '\0' + row[1], row]));
 export function regionalLabel(lang: Lang, hi: string, en: string): string | undefined {
   if (hi.length > 256 || en.length > 256) return undefined;
-  return byPair.get(hi + '\0' + en)?.[column[lang]];
+  const exact = byPair.get(hi + '\0' + en);
+  if (exact) return exact[column[lang]];
+  if (lang === 'hi' || lang === 'en' || !/[0-9०-९]/.test(hi)) return undefined;
+  const match = /^(श्लोक|चौपाई|दोहा|पाठ|अध्याय|पद|छन्द|सोरठा)( · | )([0-9०-९]+(?:[.·–][0-9०-९]+)*)([कखगघ]?)$/.exec(hi);
+  if (!match) return undefined;
+  const [, kind, separator, number, suffix] = match;
+  const letter = 'कखगघ'.indexOf(suffix);
+  const digits = number.replace(/[०-९]/g, digit => String(digit.charCodeAt(0) - 0x0966));
+  const tail = separator + digits + (suffix ? 'abcd'[letter] : '');
+  const term = numbered.find(row => row[0] === kind && row[1] + tail === en);
+  if (!term) return undefined;
+  const letters = { gu: 'કખગઘ', kn: 'ಕಖಗಘ', mr: 'कखगघ', te: 'కఖగఘ' };
+  const localZero = { gu: 0x0ae6, kn: 0x0ce6, mr: 0x0966, te: 0x0c66 };
+  const display = number.replace(/[०-९]/g, digit => String.fromCharCode(localZero[lang] + digit.charCodeAt(0) - 0x0966));
+  return term[column[lang]] + separator + display + (suffix ? letters[lang][letter] : '');
 }
+
+// The number, separators and subdivision must agree in both source labels.
+// These are captions only. Recitation and its reference IDs are independent.
+const numbered: readonly Label[] = [
+  ['श्लोक', 'Shloka', 'શ્લોક', 'ಶ್ಲೋಕ', 'श्लोक', 'శ్లోకం'],
+  ['श्लोक', 'Verse', 'શ્લોક', 'ಶ್ಲೋಕ', 'श्लोक', 'శ్లోకం'],
+  ['चौपाई', 'Chaupai', 'ચોપાઈ', 'ಚೌಪಾಯಿ', 'चौपाई', 'చౌపాయి'],
+  ['दोहा', 'Doha', 'દોહો', 'ದೋಹಾ', 'दोहा', 'దోహా'],
+  ['पाठ', 'Text unit', 'પાઠ', 'ಪಾಠ', 'पाठ', 'పాఠం'],
+  ['अध्याय', 'Chapter', 'અધ્યાય', 'ಅಧ್ಯಾಯ', 'अध्याय', 'అధ్యాయం'],
+  ['पद', 'Stanza', 'પદ', 'ಪದ್ಯ', 'कडवे', 'చరణం'],
+  ['छन्द', 'Chhand', 'છંદ', 'ಛಂದಸ್ಸು', 'छंद', 'ఛందస్సు'],
+  ['सोरठा', 'Sortha', 'સોરઠો', 'ಸೊರಠಾ', 'सोरठा', 'సోరఠా'],
+  ['सोरठा', 'Soratha', 'સોરઠો', 'ಸೊರಠಾ', 'सोरठा', 'సోరఠా'],
+];

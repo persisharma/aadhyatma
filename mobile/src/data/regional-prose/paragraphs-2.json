@@ -1,4 +1,14 @@
 {
+  "source": {
+    "kind": "editorial-translations",
+    "baseText": "Selected Bhagavatam commentary. Each key includes both source editions and their paragraph boundaries.",
+    "referenceUrls": [
+      "repo:mobile/src/data/bhagavatam/reading-01.json",
+      "repo:mobile/src/data/bhagavatam/reading-03.json",
+      "repo:mobile/src/data/bhagavatam/reading-05.json",
+      "repo:mobile/src/data/bhagavatam/reading-06.json"
+    ]
+  },
   "[[\"शुकदेव यशोदा की घरेलू लीला में एक विरोधाभास दिखाते हैं। जो सबका स्वामी है, वही अपने भक्त के स्नेह के आगे सहज झुकता है।\"],[\"Śukadeva points out a paradox in this domestic scene. The one who governs the world freely yields to the affection of a devotee.\"]]": {
     "gu": [
       "ઘરના આ પ્રસંગમાં શુકદેવજી એક અદભુત વિરોધાભાસ બતાવે છે. જે સમગ્ર જગતનું સંચાલન કરે છે તે જ પોતાની ઇચ્છાથી ભક્તના વહાલને વશ થાય છે."

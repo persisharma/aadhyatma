@@ -1,4 +1,12 @@
 {
+  "source": {
+    "kind": "editorial-translations",
+    "baseText": "Selected Bhagavatam commentary. Each key includes both source editions and their paragraph boundaries.",
+    "referenceUrls": [
+      "repo:mobile/src/data/bhagavatam/reading-04.json",
+      "repo:mobile/src/data/bhagavatam/index.ts"
+    ]
+  },
   "[[\"वन जा रहे ध्रुव को नारद मंत्र के साथ पूजन की दिशा देते हैं। देश और काल का उल्लेख ध्रुव की परिस्थितियों को ध्यान में रखता है।\"],[\"Nārada gives Dhruva both a mantra and a way to worship in the forest. The mention of place and time makes the instructions responsive to his circumstances.\"]]": {
     "gu": [
       "નારદજી ધ્રુવને મંત્ર આપે છે અને વનમાં પૂજા કેવી રીતે કરવી તે પણ શીખવે છે. સ્થળ અને સમયનો ઉલ્લેખ બતાવે છે કે ઉપદેશ ધ્રુવની પરિસ્થિતિને અનુરૂપ છે."

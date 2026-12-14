@@ -47,12 +47,16 @@ confirming Noto Serif Kannada renders U+0C81/U+0CBC.
 **Selection helpers** (`utils/localize.ts`) — the API every UI site uses (never a bare
 `lang === 'hi' ? … : …`):
 - `pick(lang, {hi,en,gu,kn,mr,te})` selects authored UI prose for all six languages.
-- `contentByLang(lang, hi, en)` looks up the exact pair in `regionalLabels` before
+- `contentByLang(lang, hi, en)` looks up the exact pair in `regionalLabels` and `regionalText` before
   using the existing script fallback for unlisted titles and terms.
 - `verseMeaningByLang(lang, row)` passes regional meanings to `meaningByLang`.
   Hindi and English keep their original glosses. Missing Gujarati, Kannada and Telugu
   fields use Hindi in the selected script. Missing Marathi fields use Hindi.
-- `commentaryByLang` keeps the existing commentary fallback.
+- `commentaryByLang` checks authored bodies and bilingual paragraph pairs before falling back.
+  An edit to either source or a paragraph boundary stops a match. The reading controls
+  choose the verse script and meaning language independently.
+- [Offline language review](../../docs/content-parity/regional-meanings.md) covers
+  development-only meaning and prose overlays. Release requests always skip them.
 - `verseLinesByLang` preserves the recitation wording and existing script choices.
 
 **Native meaning override gate** (2026-06-26): Completed sections carry optional `meaningGu` and

@@ -36,3 +36,14 @@ it('uses authored prose for legacy messages without treating a verse meaning as 
   expect(verseMeaningByLang('mr', { meaningHi, meaningEn })).toBe(meaningHi);
   expect(verseMeaningByLang('mr', { meaningHi, meaningEn, meaningMr: 'शोध घ्या' })).toBe('शोध घ्या');
 });
+
+it('uses matching reference numbers for regional captions without touching verse text', () => {
+  expect(contentByLang('te', 'श्लोक · 2.1.1', 'Shloka · 2.1.1')).toBe('శ్లోకం · 2.1.1');
+  expect(contentByLang('gu', 'दोहा · 7ख', 'Doha · 7b')).toBe('દોહો · 7ખ');
+  expect(contentByLang('mr', 'पद 4', 'Stanza 4')).toBe('कडवे 4');
+  expect(contentByLang('kn', 'अध्याय 18', 'Chapter 18')).toBe('ಅಧ್ಯಾಯ 18');
+  expect(contentByLang('mr', 'पद · ३', 'Stanza · 3')).toBe('कडवे · ३');
+  expect(contentByLang('te', 'पद · ३', 'Stanza · 3')).toBe('చరణం · ౩');
+  expect(contentByLang('mr', 'पद 4', 'Stanza 3')).toBe('पद 4');
+  expect(verseLinesByLang('mr', ['पद 4'], ['Stanza 4'])).toEqual(['पद 4']);
+});

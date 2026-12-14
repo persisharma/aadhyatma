@@ -25,6 +25,7 @@ function previewContent(pack, filename, original, dev) {
   const name = filename.replace(/\\/g, '/').match(/(?:^|\/)src\/data\/([a-z0-9-]+\/[a-z0-9-]+\.json)$/)?.[1];
   if (!name || name.startsWith('katha-vachan/')) return original;
   const bundled = pack.bundled && require('./bundledRegionalPreview.cjs');
+  if (bundled && name.startsWith('regional-prose/')) return bundled.proseContent(pack, name, original);
   const index = bundled ? bundled.indexFor(pack) : pack;
   if (!Object.hasOwn(index.files, name)) return original;
   const entry = index.files[name];

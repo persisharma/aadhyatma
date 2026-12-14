@@ -7,6 +7,7 @@ import { gunzipSync, gzipSync } from 'node:zlib';
 import { getGitaSaarChapter, gitaSaarChaptersManifest } from '../src/data/gita-saar';
 import { kannadaTextKitSafe } from '../src/utils/kannadaTextKitSafe';
 import { sourceHash } from './import-regional-meanings.mts';
+import { bundledPreview, proseManifest, readPart } from './bundledRegionalPreview.cjs';
 import { loadPreview, previewContent } from './regionalPreview.cjs';
 
 const languages = { gu: 'meaningGu', kn: 'meaningKn', mr: 'meaningMr', te: 'meaningTe' };
@@ -133,4 +134,23 @@ if (refreshIndex) {
   writeFileSync(join(assets, 'preview-index.json'), JSON.stringify({
     format: 'vedansh-preview-index-v1', files: index, parts: batch.parts,
   }, null, 2) + '\n');
+}
+
+// Supplemental prose uses exact bilingual sources rather than verse IDs. Keep
+// it separate from the verse importer and export real strings and paragraphs.
+const bundled = bundledPreview();
+if (bundled?.proseVersion) {
+  const { root, files: tables } = proseManifest(bundled);
+  const prose = join(folder, 'prose');
+  mkdirSync(prose);
+  for (const [table, parts] of Object.entries(tables)) {
+    assert.match(table, /^(labels|paragraphs-[0-3])$/);
+    const path = join('src/data/regional-prose', table + '.json');
+    previewContent(bundled, path, readFileSync(path), true);
+    for (const [part, checksum] of Object.entries(parts as Record<string, string>)) {
+      const rows = readPart(root, part, checksum).map(([section, id, hi, en, translations, numberChecks]: unknown[]) =>
+        ({ section, id, hi, en, translations, numberChecks }));
+      writeFileSync(join(prose, part.slice(0, -3)), JSON.stringify(rows, null, 2) + '\n');
+    }
+  }
 }

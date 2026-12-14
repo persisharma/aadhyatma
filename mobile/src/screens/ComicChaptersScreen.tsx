@@ -10,7 +10,8 @@ import LanguageToggle from '@/components/LanguageToggle';
 import ComicArt from '@/components/ComicArt';
 import ListingCard, { ListingScope } from '@/components/ListingCard';
 import { comicById } from '@/data/comics';
-import { getComicBook, comicLanguage } from '@/data/comicBooks';
+import { comicReadingLanguage, comicEpisodeTitle } from '@/data/comicBooks/readingLanguage';
+import { getComicBook } from '@/data/comicBooks';
 import { episodeCover } from '@/data/comicBooks/episodeCovers';
 import { useGitaLanguage } from '@/data/gita/language';
 import { useTheme } from '@/theme/ThemeContext';
@@ -21,10 +22,9 @@ export default function ComicChaptersScreen({ navigation, route }: NativeStackSc
   const { lang } = useGitaLanguage();
   const { share, busy: shareBusy } = useShare();
   const { colors, spacing } = useTheme();
-  // Comic copy exists in hi/en only; gu/kn read the labelled English fallback.
-  const language = comicLanguage(lang);
   const comic = comicById(route.params.comicId);
   const book = getComicBook(route.params.comicId);
+  const language = comicReadingLanguage(lang, book);
   const episodes = book?.episodes ?? [];
   const kanda = comic?.kanda;
   const scope = kanda ? pick(lang, {
@@ -60,7 +60,7 @@ export default function ComicChaptersScreen({ navigation, route }: NativeStackSc
       ListEmptyComponent={<Text style={{ color: colors.ink }}>{pick(lang, { hi: 'कथा नहीं मिली।', en: 'Story not found.', gu: 'વાર્તા મળી નથી.', kn: 'ಕಥೆ ಸಿಗಲಿಲ್ಲ.', mr: 'कथा सापडली नाही.', te: 'కథ దొరకలేదు.' })}</Text>}
       renderItem={({ item: episode, index }) => {
         const cover = episodeCover(episode);
-        const title = episode[language].title;
+        const title = comicEpisodeTitle(language, episode);
         return <ListingCard
           testID={`comic-episode-${episode.id}`}
           eyebrow={`${pick(lang, { hi: 'प्रसंग', en: 'Episode', gu: 'પ્રસંગ', kn: 'ಪ್ರಸಂಗ', mr: 'प्रसंग', te: 'ప్రసంగం' })} ${index + 1}`}

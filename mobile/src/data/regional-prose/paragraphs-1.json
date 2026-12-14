@@ -1,4 +1,14 @@
 {
+  "source": {
+    "kind": "editorial-translations",
+    "baseText": "Selected Bhagavatam commentary. Each key includes both source editions and their paragraph boundaries.",
+    "referenceUrls": [
+      "repo:mobile/src/data/bhagavatam/reading-02.json",
+      "repo:mobile/src/data/bhagavatam/reading-03.json",
+      "repo:mobile/src/data/bhagavatam/reading-04.json",
+      "repo:mobile/src/data/bhagavatam/reading-05.json"
+    ]
+  },
   "[[\"कृष्ण अपने माता-पिता और पूरे समुदाय को संबोधित करते हैं। उनके निमंत्रण में गोधन को भी स्थान मिलता है।\"],[\"Krishna addresses his parents and the whole community. His invitation makes room for their cattle as well.\"]]": {
     "gu": [
       "કૃષ્ણ પોતાનાં માતાપિતાને અને વ્રજના સૌ લોકોને સંબોધે છે. તેઓ સૌને પોતાનાં પશુઓને પણ સાથે લઈ આવવા કહે છે."

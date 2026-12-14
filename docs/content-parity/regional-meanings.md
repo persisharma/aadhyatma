@@ -52,8 +52,46 @@ regional meanings in the app untouched.
 
 These counts exclude the 580 passages already covered in the app data above.
 They cover the supplied meanings, including the 18 Bhagavatam selections.
-The scope excludes commentary, standalone narratives, and verses without
-a source gloss. Katha Vachan keeps its Hindi manuscript.
+Commentary and standalone narratives have a separate review set below.
+Verses without a source gloss stay unchanged. Katha Vachan keeps its Hindi manuscript.
+
+## Additional prose and captions
+
+The app data contains 400 more bilingual label pairs with 1,534 regional fields.
+These cover Gita chapter and theme titles, 111 festival titles, Aarti headings,
+comic speakers, navigation and other short labels. The 18 selected Bhagavatam
+commentaries add 72 more fields. Numbered captions require matching references
+in both editions and keep the source digit style. Recitation uses a separate path.
+
+The `regional-prose` directory alongside this guide contains 7,381 exact source
+pairs with 27,184 additional **machine-assisted drafts**. These comprise 6,211
+Gujarati, 6,211 Kannada, 7,381 Marathi and 7,381 Telugu fields. They include
+Gita commentary and summaries, Bhagavat Saptah narration, Gita Saar stories,
+Vrat, Daan and Pitru prose, puja guides, temple histories, Panchang descriptions,
+Suvichar and more. Previously authored Gujarati and Kannada stories and comics
+remain in use. The two comic readers select Marathi or Telugu only when the whole
+edition resolves. Check each of the 19 children's stories and both comics with
+the art and balloons on a device before release.
+
+The editor command below also exports readable JSON under `prose/`. Each record
+includes the section, source ID, exact Hindi and English text, regional drafts
+and any numerical discrepancies. Source IDs help locate originals. Matching uses
+the complete source pair, including paragraph boundaries. The HTML editor and
+verse importer only handle verse meanings. For reviewed prose, add the checked
+language under that pair in `mobile/src/data/regional-prose` and remove it from
+the draft inventory. Keep other editions intact. Update checksums and counts
+when refreshing the compressed data. Recheck every projected reader with
+`node --import tsx --test scripts/regionalProse.test.cjs`.
+
+IndicTrans2 used the English text, or an English intermediate for 47 Hindi-only
+Gita commentaries. Paragraphs follow the source used for translation. Compare
+the drafts against both originals, especially names, negatives, numerical
+references, schedules and doctrinal terms. The manifest records 164 paragraph
+and language combinations with a difference in the sequence of digits. This
+includes changes in word order and numbers written out in words. A script check
+cannot verify a translation's accuracy. Development uses the checked-in prose
+and meaning sets by default. An explicit external preview folder enables only
+that folder's meaning overlays. Release bundles exclude both draft sets.
 
 ## Local language review
 

@@ -1,4 +1,14 @@
 {
+  "source": {
+    "kind": "editorial-translations",
+    "baseText": "Selected Bhagavatam commentary. Each key includes both source editions and their paragraph boundaries.",
+    "referenceUrls": [
+      "repo:mobile/src/data/bhagavatam/reading-01.json",
+      "repo:mobile/src/data/bhagavatam/reading-02.json",
+      "repo:mobile/src/data/bhagavatam/reading-05.json",
+      "repo:mobile/src/data/bhagavatam/reading-06.json"
+    ]
+  },
   "[[\"माखन के प्रसंग के बाद यशोदा ने कृष्ण को पकड़ लिया था। आगे और रस्सियाँ जोड़ने पर भी यही कमी बनी रहती है।\"],[\"Yaśodā has caught Krishna after the butter incident. In the verses that follow, the same gap remains even after she adds more cords.\"]]": {
     "gu": [
       "માખણના પ્રસંગ પછી યશોદાએ કૃષ્ણને પકડી લીધા છે. આગળના શ્લોકોમાં યશોદા વધુ દોરડાં જોડે છે, છતાં એટલું જ અંતર રહી જાય છે."
