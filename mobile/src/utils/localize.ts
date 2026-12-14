@@ -27,6 +27,7 @@
  * (now identity — each language styles in its own script).
  */
 
+import { regionalLabel } from './regionalLabels';
 import type { Lang } from '@/data/gita/language';
 import { verseLinesForDisplay } from './versePresentation';
 import { readableRomanization } from './readableRomanization';
@@ -64,11 +65,11 @@ export function authoredByLang(lang: Lang, s: AuthoredStrings): string {
   return s[lang];
 }
 
-/** Titles, labels, and other content-bearing strings: gu/kn/te/mr derive from the Devanagari. */
+/** Prefer exact authored label pairs. Unlisted titles and terms keep their source wording. */
 export function contentByLang(lang: Lang, hi: string, en: string): string {
   if (lang === 'hi') return hi;
   if (lang === 'en') return en;
-  return transliterateDevanagari(hi, lang);
+  return regionalLabel(lang, hi, en) ?? transliterateDevanagari(hi, lang);
 }
 
 /**
