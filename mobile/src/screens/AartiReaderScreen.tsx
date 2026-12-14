@@ -20,7 +20,7 @@ import BookmarkButton from '@/components/BookmarkButton';
 import ShareButton from '@/components/ShareButton';
 import VersePage from '@/components/VersePage';
 import WhenToRecitePanel from '@/components/WhenToRecitePanel';
-import LanguageToggle from '@/components/LanguageToggle';
+import ReaderLanguage from '@/components/study/ReaderLanguage';
 import ReadingProgressBar from '@/components/ReadingProgressBar';
 import AddToRoutineButton from '@/components/AddToRoutineButton';
 import ReadAloudButton from '@/components/readAloud/ReadAloudButton';
@@ -129,7 +129,7 @@ export default function AartiReaderScreen({ navigation, route }: Props) {
 
         <ReaderControlRow leading={<AutoSlideButton control={autoSlide} floating={false} />}
           trailing={<ReadAloudButton control={readAloud} />}>
-          <LanguageToggle />
+          <ReaderLanguage pause={jump.onOpen} />
           <AddToRoutineButton sourceId={sourceId} />
         </ReaderControlRow>
 

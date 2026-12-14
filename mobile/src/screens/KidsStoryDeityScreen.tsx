@@ -1,3 +1,5 @@
+import {Action,ActionRow,Label,Sheet,useCopy} from '@/components/study/Panel';
+import {places,nextUnread} from '@/components/study/localStore';
 import React from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -18,6 +20,13 @@ export default function KidsStoryDeityScreen({ navigation, route }: NativeStackS
   const { colors, typography, spacing, radii } = useTheme();
   const deity = getStoryDeity(route.params.deityId);
   const stories = storiesForDeity(route.params.deityId);
+  const t=useCopy();
+  const {value}=places.useData();
+  const [selected,select]=React.useState<KidsStory>();
+  const saved=selected&&value?.['story:'+selected.id];
+  const page=selected?.pages.find(p=>p.id===saved?.page);
+  const unread=selected&&nextUnread(selected.pages,saved);
+  const open=(pageId?:string)=>{if(selected){select(undefined);navigation.navigate('KidsStoryReader',{storyId:selected.id,pageId})}};
   const planned = plannedStories.filter(item => item.deityId === route.params.deityId);
   const title = deity ? storyText(deity.name, lang) : pick(lang, { hi: 'कथाएँ', en: 'Stories', gu: 'વાર્તાઓ', kn: 'ಕಥೆಗಳು', mr: 'कथा', te: 'కథలు' });
   const pageLabel = pick(lang, { hi: 'पृष्ठ', en: 'pages', gu: 'પાનાં', kn: 'ಪುಟಗಳು', mr: 'पाने', te: 'పేజీలు' });
@@ -36,7 +45,8 @@ export default function KidsStoryDeityScreen({ navigation, route }: NativeStackS
   const renderStory = (story: KidsStory, form?: NavadurgaReading) => {
     const storyTitle = storyText(story.title, lang);
     const day = form ? pick(lang, { hi: `दिन ${form.day}`, en: `Day ${form.day}`, gu: `દિવસ ${form.day}`, kn: `ದಿನ ${form.day}`, mr: `दिवस ${form.day}`, te: `రోజు ${form.day}` }) : undefined;
-    const meta = `${story.pages.length} ${pageLabel}`;
+    const index=story.pages.findIndex(p=>p.id===value?.['story:'+story.id]?.page);
+    const meta = index>=0?`${t('resume')} · ${index+1}\u00a0/\u00a0${story.pages.length}` : `${story.pages.length} ${pageLabel}`;
     return (
       <ListingCard
         key={story.id}
@@ -44,11 +54,11 @@ export default function KidsStoryDeityScreen({ navigation, route }: NativeStackS
         eyebrow={day}
         title={storyTitle}
         description={storyText(story.description, lang)}
-        meta={meta}
+        meta={meta} progress={index>=0?(index+1)/story.pages.length:undefined}
         // The form name stays in the spoken label: the visible eyebrow drops it because the title already leads with it.
         accessibilityLabel={`${day && form ? `${day} · ${storyText(form.name, lang)}. ` : ''}${storyTitle}. ${meta}.`}
         thumbnail={<KidsStoryArt fill art={story.coverArt} label={storyTitle} />}
-        onPress={() => navigation.navigate('KidsStoryReader', { storyId: story.id })}
+        onPress={() => index>=0?select(story):navigation.navigate('KidsStoryReader', { storyId: story.id })}
       />
     );
   };
@@ -88,6 +98,13 @@ export default function KidsStoryDeityScreen({ navigation, route }: NativeStackS
           </Text>
         )}
       </ScrollView>
+     {selected&&page&&<Sheet title={storyText(selected.title,lang)} close={()=>select(undefined)}>
+       <View style={{width:'100%',maxWidth:260,alignSelf:'center',borderRadius:radii.md}}><KidsStoryArt art={page.art} label={storyText(page.title,lang)}/></View>
+       <Label heading>{storyText(page.title,lang)}</Label>
+       <Action testID="resume-story" primary onPress={()=>open(page.id)}>{t('resume')+' · '+(selected.pages.indexOf(page)+1)+' / '+selected.pages.length}</Action>
+       <ActionRow>{unread&&<Action onPress={()=>open(unread.id)}>{t('unread')}</Action>}
+       <Action onPress={()=>open()}>{t('restart')}</Action></ActionRow>
+      </Sheet>}
     </SafeAreaView>
   );
 }

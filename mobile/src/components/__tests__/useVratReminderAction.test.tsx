@@ -1,7 +1,7 @@
 import React from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
 import { VratFollowProvider, useVratFollows } from '@/contexts/VratFollowContext';
-import { useVratReminderAction } from '../useVratReminderAction';
+import { useVratReminderAction, useVratReminderEditor } from '../useVratReminderAction';
 import VratReminderSheet from '../VratReminderSheet';
 
 let mockStore: Record<string, string> = {};
@@ -23,7 +23,8 @@ let tree: TestRenderer.ReactTestRenderer;
 const first = { id: 'karwa-chauth', nameHi: 'करवा चौथ', nameEn: 'Karwa Chauth' };
 const second = { id: 'sankashti', nameHi: 'संकष्टी', nameEn: 'Sankashti' };
 const pref = { advanceDays: 2 as const, dayOf: true, dayOfTime: { hour: 8, minute: 0 } };
-function Probe() { context = useVratFollows(); action = useVratReminderAction(); return action.reminderSheet; }
+let editor!: ReturnType<typeof useVratReminderEditor>;
+function Probe() { editor = useVratReminderEditor(); context = useVratFollows(); action = useVratReminderAction(); return action.reminderSheet; }
 async function mount() { await act(async () => { tree = TestRenderer.create(<VratFollowProvider><Probe /></VratFollowProvider>); }); }
 function sheet() { return tree.root.findByType(VratReminderSheet); }
 function toggle(target = first) { act(() => action.toggleReminder(target)); }
@@ -97,4 +98,18 @@ test('a second tap removes the favourite and its reminder without a popup', asyn
   expect(context.follows).toEqual([]);
   expect(tree.root.findAllByType(VratReminderSheet)).toHaveLength(0);
   expect(context.savedReminderPreference).toEqual(pref);
+});
+
+test.each(['undetermined','granted','denied'])('editing a saved vrat respects %s permission',async permission=>{
+  mockPermission=permission;
+  await mount();
+  toggle();
+  act(()=>sheet().props.onSave({dayOf:false,advanceDays:0}));
+  expect(mockRequestPermission).not.toHaveBeenCalled();
+  act(()=>editor.save(first.id,pref));
+  expect(context.follows[0].reminder).toEqual(pref);
+  expect(editor.allowed).toBe(permission==='granted');
+  expect(mockRequestPermission).toHaveBeenCalledTimes(permission==='undetermined'?1:0);
+  act(()=>editor.save(null,{dayOf:false,advanceDays:0}));
+  expect(mockRequestPermission).toHaveBeenCalledTimes(permission==='undetermined'?1:0);
 });

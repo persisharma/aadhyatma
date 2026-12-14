@@ -27,7 +27,7 @@ import { useReadDwell } from './_useReadDwell';
 import { useReadingComplete } from './_useReadingComplete';
 import BookmarkButton from '@/components/BookmarkButton';
 import ShareButton from '@/components/ShareButton';
-import LanguageToggle from '@/components/LanguageToggle';
+import ReaderLanguage from '@/components/study/ReaderLanguage';
 import ReadingProgressBar from '@/components/ReadingProgressBar';
 import AddToRoutineButton from '@/components/AddToRoutineButton';
 import VersePage from '@/components/VersePage';
@@ -181,7 +181,7 @@ export default function KavachamReaderScreen({ navigation, route }: Props) {
           <View style={styles.autoSlideSlot}>
             <AutoSlideButton control={autoSlide} floating={false} />
           </View>
-          <LanguageToggle />
+          <ReaderLanguage pause={jump.onOpen} />
           <AddToRoutineButton sourceId={kavachamId} />
           {/* Keep controls in flow on narrow screens to avoid overlapping routine/listen. */}
           <View style={[styles.readAloudSlot, width < 360 && styles.readAloudSlotNarrow]}>

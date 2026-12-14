@@ -200,6 +200,7 @@ export type MoreStackParamList = VidhiStackParamList & DaanStackParamList & Ghar
   MoreHome: undefined;
   Wishlist: undefined;
   Profile: undefined;
+  Backup: undefined;
   Reminders: undefined;
   JapamAlarms: undefined;
   WidgetGallery: undefined;

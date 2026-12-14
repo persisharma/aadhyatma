@@ -1,11 +1,11 @@
+import {readingFor} from './study/reading';
 import React, { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import AutoSlideScrollView from '@/components/AutoSlideScrollView';
 import { useTheme } from '@/theme/ThemeContext';
-import { useGitaLanguage } from '@/data/gita/language';
+import { LANGUAGES, useGitaLanguage } from '@/data/gita/language';
 import {
   verseLinesByLang,
-  verseMeaningByLang,
   meaningSourceLang,
   contentByLang,
   pick,
@@ -47,19 +47,19 @@ type Props = {
 
 export default function VersePage({ verse, sourceId, width, topActions, belowContent, showIllustration = false }: Props) {
   const { colors, typography, radii, spacing } = useTheme();
-  const { lang } = useGitaLanguage();
+  const { lang,reading } = useGitaLanguage();
+  const {script,actual,meaning,substituted}=readingFor(verse,lang,reading);
 
   const bg = useMemo(() => getReaderBackground(sourceId, verse), [sourceId, verse]);
 
-  const verseLines = verseLinesByLang(lang, verse.lines, verse.linesEn, verse.labelHi);
-  const meaning = verseMeaningByLang(lang, verse);
+  const verseLines = verseLinesByLang(script, verse.lines, verse.linesEn, verse.labelHi);
   const meaningLabel = pick(lang, { hi: 'भावार्थ', en: 'Meaning', gu: 'ભાવાર્થ', kn: 'ಭಾವಾರ್ಥ', mr: 'भावार्थ', te: 'భావార్థం' });
   const pillText = contentByLang(lang, verse.labelHi, verse.labelEn);
-  const verseTok = verseToken(lang, typography);
+  const verseTok = verseToken(script, typography);
 
-  const meaningTok = meaningToken(meaningSourceLang(lang), typography);
+  const meaningTok = meaningToken(meaningSourceLang(actual), typography);
   const bodyStyle = {
-    color: meaningSourceLang(lang) === 'en' ? colors.ink : colors.inkSoft,
+    color: meaningSourceLang(actual) === 'en' ? colors.ink : colors.inkSoft,
     fontFamily: meaningTok.fontFamily,
     fontSize: meaningTok.fontSize,
     lineHeight: meaningTok.lineHeight,
@@ -146,7 +146,7 @@ export default function VersePage({ verse, sourceId, width, topActions, belowCon
             },
           ]}
         >
-          {meaningLabel}
+          {meaningLabel}{substituted?' · '+LANGUAGES.find(o=>o.value===actual)?.nativeLabel:''}
         </Text>
         <ProseParagraph style={[styles.body, bodyStyle]}>{meaning}</ProseParagraph>
         {belowContent}
