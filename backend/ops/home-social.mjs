@@ -15,7 +15,7 @@ function dateMs(day) {
 }
 
 // Randomize which day in each same-weekday pair shows the card. Creating
-// a plan never changes CloudFront, contacts Meta or reads the database.
+// a plan never changes Cloudflare, contacts Meta or reads the database.
 export function plan(start, blocks = 2) {
   if (!Number.isInteger(blocks) || blocks < 1 || blocks > 6) throw new Error('Choose 1 to 6 fortnight blocks');
   const first = dateMs(start);

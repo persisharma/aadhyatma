@@ -52,3 +52,6 @@ coverage/
 
 # Maestro e2e screenshot captures (goldens live in .maestro/goldens, committed)
 e2e-shots/*.png
+
+# Immutable search snapshot compiled by Metro from this checkout
+/generated-search/

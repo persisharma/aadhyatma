@@ -1742,3 +1742,11 @@ Updated [[subsystems/routine]] and design §45/§46. Routine delete, item remove
 ## [2026-12-11] ingest | Saved Verses access from Home and readers
 
 Home’s Categories shortcut and the reader’s post-save action use the existing bookmark collection. A successful empty read offers Browse library. A failed read keeps Retry and never renders the empty state.
+
+## [2026-12-14] ingest | Home Instagram feed moved to Cloudflare
+
+The Home Instagram feed is served by a Cloudflare Worker (`scripts/instagram/feed-worker.mjs`, route `vedansh.app/mobile/social/instagram-latest.json`) reading the KV namespace `vedansh-instagram-feed`. The project has no AWS account; the website, CDN and this feed all sit in one Cloudflare account. The GitHub publisher writes KV through the Cloudflare REST API. Switch, snapshot, calendar and cooldown key names are unchanged. See [the rollout contract](../docs/proposals/home-instagram-card.md).
+
+## [2026-12-14] ingest | Instagram feed token renews itself
+
+The feed publisher renews the 60-day Instagram token weekly and keeps the newest one AES-256-GCM encrypted in the feed KV namespace (`instagram-token-v1`, key from the `INSTAGRAM_TOKEN_KEY` environment secret). The GitHub secret `INSTAGRAM_ACCESS_TOKEN` only seeds the first run. See [Token renewal](../docs/proposals/home-instagram-card.md#token-renewal).

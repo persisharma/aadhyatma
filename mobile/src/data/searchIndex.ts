@@ -2,10 +2,8 @@ import { regionalMeanings } from '@/utils/regionalMeanings';
 /**
  * On-device search index for the entire Vedansh library (PRD-03).
  *
- * Bundle-only: the index is built at runtime from the same bundled data the
- * readers already load. No network, no external service. Index construction
- * is lazy (first call to {@link getSearchIndex}) so it doesn't impact cold
- * boot.
+ * Metro ships an offline snapshot compiled from the same data as the readers.
+ * Unpack it lazily. Dev, tests and recovery use the canonical builders below.
  *
  * Adding a new section: see RULEBOOK §7. If the section uses the standard
  * `lines`/`linesEn` or `sanskrit`/`linesEn`/`transliteration` field shape it
@@ -13,6 +11,8 @@ import { regionalMeanings } from '@/utils/regionalMeanings';
  * with a novel verse shape needs a new branch in {@link entryUnits}.
  */
 
+import { snapshot } from './searchSnapshot';
+import { createLookup, readVerses, SEARCH_SCHEMA, unpack, type SearchSnapshot } from './searchPostings';
 import { library, type LibraryEntry } from './texts';
 import { readingLinks } from './readingLinks';
 import { getKathaLibrary } from '../panchang/vratCatalog';
@@ -187,6 +187,8 @@ export type SearchIndex = {
   sections: readonly SearchSectionEntry[];
   deities: readonly SearchDeityEntry[];
   verses: readonly SearchVerseEntry[];
+  partial?: boolean;
+  lookup?: ReturnType<typeof createLookup>;
 };
 
 export type SearchHit<E extends SearchEntry = SearchEntry> = {
@@ -204,6 +206,26 @@ export type SearchResults = {
 };
 
 let cached: SearchIndex | null = null;
+let directory: SearchIndex | null = null;
+let active = snapshot?.schema === SEARCH_SCHEMA ? snapshot : null;
+
+/** Small title directory on the first render. Verse data is deliberately
+ * absent until an asynchronous slice is ready. Never expose a mutable array. */
+export function searchProgress(): SearchIndex {
+  if (cached) return cached;
+  if (!directory) {
+    if (active) {
+      try {
+        const titles = unpack<Pick<SearchIndex, 'sections' | 'deities'>>(active.directory());
+        directory = { ...titles, partial: true, verses: [], lookup: createLookup(active) };
+      } catch {
+        active = null;
+      }
+    }
+    directory ??= { sections: buildSectionEntries(), deities: buildDeityEntries(), partial: true, verses: [] };
+  }
+  return pending?.verses.length ? { ...directory, verses: pending.verses.slice() } : directory;
+}
 
 /**
  * The index is built by ONE resumable job, shared by every caller.
@@ -216,7 +238,39 @@ let cached: SearchIndex | null = null;
 type PendingBuild = { verses: SearchVerseEntry[]; units: Generator<void, void, void> };
 let pending: PendingBuild | null = null;
 
+type VerseSink = { push(input: VerseSource): void };
+
+// Large, already chunked readers can share source fields. Keep short books,
+// Gita commentaries and other cold payloads out of the search warm-up.
+function sharedBuilder(id: string) {
+  if (id === 'ramcharitmanas') return pushChapteredRamcharitmanas;
+  if (id === 'sundarkand') return pushChapteredSundarkand;
+  if (id === 'durga-saptashati-core') return pushChapteredSaptashati;
+  return undefined;
+}
+
+export function* sharedSearchSources(): Generator<VerseSource> {
+  const batch: VerseSource[] = [];
+  for (const entry of indexableEntries()) {
+    const build = sharedBuilder(entry.id);
+    if (!build) continue;
+    for (const _ of build(batch, entry)) {
+      yield* batch;
+      batch.length = 0;
+    }
+    yield* batch;
+    batch.length = 0;
+  }
+}
+
 function* verseUnits(verses: SearchVerseEntry[]): Generator<void, void, void> {
+  if (active) {
+    for (const row of readVerses(active, sharedSearchSources(), versePreview, verseFields)) {
+      verses.push(row);
+      yield;
+    }
+    return;
+  }
   for (const entry of indexableEntries()) {
     yield* entryUnits(verses, entry);
     yield;
@@ -230,6 +284,7 @@ function* verseUnits(verses: SearchVerseEntry[]): Generator<void, void, void> {
 function advance(budgetMs: number): boolean {
   if (cached) return true;
   if (!pending) {
+    searchProgress();
     const verses: SearchVerseEntry[] = [];
     pending = { verses, units: verseUnits(verses) };
   }
@@ -237,7 +292,8 @@ function advance(budgetMs: number): boolean {
   try {
     for (;;) {
       if (pending.units.next().done) {
-        cached = { sections: buildSectionEntries(), deities: buildDeityEntries(), verses: pending.verses };
+        const { sections, deities, lookup } = directory!;
+        cached = { sections, deities, verses: pending.verses, lookup };
         pending = null;
         return true;
       }
@@ -249,6 +305,13 @@ function advance(budgetMs: number): boolean {
     // with no error at all. Starting over means a broken corpus fails loudly
     // every time, exactly as the old single-pass build did.
     pending = null;
+    // A broken snapshot cannot safely supply postings for a different set
+    // of rows. Start clean from the canonical readers on the next slice.
+    if (active) {
+      active = null;
+      directory = null;
+      return advance(budgetMs);
+    }
     throw error;
   }
 }
@@ -288,11 +351,16 @@ export const SEARCH_SLICE_BUDGET_MS = 8;
  */
 export async function warmSearchIndex(
   yieldToUI: () => Promise<void> = () => Promise.resolve(),
-  budgetMs: number = SEARCH_SLICE_BUDGET_MS
+  budgetMs: number = SEARCH_SLICE_BUDGET_MS,
+  progress?: (partial: SearchIndex) => void,
 ): Promise<SearchIndex> {
+  let last = -Infinity;
   while (!cached) {
     await yieldToUI();
-    advance(budgetMs);
+    if (!advance(budgetMs) && progress && Date.now() - last >= 80) {
+      last = Date.now();
+      progress(searchProgress());
+    }
   }
   return cached;
 }
@@ -302,7 +370,9 @@ export async function warmSearchIndex(
  * Index construction is deterministic from bundled data, so there is no
  * correctness reason to invalidate at runtime.
  */
-export function _resetSearchIndexForTest(): void {
+export function _resetSearchIndexForTest(source: SearchSnapshot | null = snapshot): void {
+  active = source?.schema === SEARCH_SCHEMA ? source : null;
+  directory = null;
   cached = null;
   pending = null;
 }
@@ -412,6 +482,12 @@ function buildDeityEntries(): readonly SearchDeityEntry[] {
  * was far too coarse: the Gītā alone measured ~225 ms, over a dozen frames.
  */
 function* entryUnits(verses: SearchVerseEntry[], entry: LibraryEntry): Generator<void, void, void> {
+  const shared = sharedBuilder(entry.id);
+  if (shared) {
+    yield* shared({ push: input => verses.push(makeVerseEntry(input)) }, entry);
+    return;
+  }
+
   if (CHALISA_IDS.includes(entry.id as ChalisaId)) {
     pushChalisaVerses(verses, entry);
     return;
@@ -447,11 +523,6 @@ function* entryUnits(verses: SearchVerseEntry[], entry: LibraryEntry): Generator
     return;
   }
 
-  if (entry.id === 'durga-saptashati-core') {
-    yield* pushChapteredSaptashati(verses, entry);
-    return;
-  }
-
   if (entry.id === KATHA_VACHAN) {
     for (const group of kathaChapters) {
       for (const [verseIndex, story] of getKathaChapter(group.chapter).stories.entries()) {
@@ -475,11 +546,6 @@ function* entryUnits(verses: SearchVerseEntry[], entry: LibraryEntry): Generator
 
   if (entry.id === 'gita-saar') {
     yield* pushChapteredGitaSaar(verses, entry);
-    return;
-  }
-
-  if (entry.id === 'sundarkand') {
-    yield* pushChapteredSundarkand(verses, entry);
     return;
   }
 
@@ -567,11 +633,6 @@ function* entryUnits(verses: SearchVerseEntry[], entry: LibraryEntry): Generator
       krishnaStotramChaptersManifest,
       getKrishnaStotramChapter
     );
-    return;
-  }
-
-  if (entry.id === 'ramcharitmanas') {
-    yield* pushChapteredRamcharitmanas(verses, entry);
     return;
   }
 
@@ -742,7 +803,7 @@ function* pushChapteredGita(
           linesHi: v.sanskrit,
           linesEn: v.transliteration,
           readerLines: entry.id === 'bhagavad-gita'
-            ? (['en', 'gu', 'kn'] as const).flatMap(lang =>
+            ? () => (['en', 'gu', 'kn'] as const).flatMap(lang =>
                 verseLinesByLang(lang, v.sanskrit, v.transliteration, reference))
             : undefined,
           meaningHi: v.meaningHi,
@@ -761,26 +822,24 @@ function* pushChapteredGita(
 // दुर्गा सप्तशती is one granth card (hidden chapters), so its verses are indexed
 // under the granth sourceId with chapter 1..13 — like the Gita — and a verse hit
 // routes to that chapter's StutiReader (see entryRoutes.buildProgressTarget).
-function* pushChapteredSaptashati(out: SearchVerseEntry[], entry: LibraryEntry) {
+function* pushChapteredSaptashati(out: VerseSink, entry: LibraryEntry) {
   for (const [i, chapterId] of saptashatiChapterIds.entries()) {
     const ch = i + 1;
     getStuti(chapterId).verses.forEach((v, idx) => {
-      out.push(
-        makeVerseEntry({
-          sourceId: entry.id,
-          sectionNameHi: entry.nameHi,
-          sectionNameEn: entry.nameEn,
-          chapter: ch,
-          verseIndex: idx,
-          labelHi: `अध्याय ${ch} · ${v.labelHi}`,
-          labelEn: `Chapter ${ch} · ${v.labelEn}`,
-          linesHi: v.lines,
-          linesEn: v.linesEn,
-          meaningHi: v.meaningHi,
-          meaningEn: v.meaningEn,
-          regional: Object.values(regionalMeanings(v)),
-        })
-      );
+      out.push({
+        sourceId: entry.id,
+        sectionNameHi: entry.nameHi,
+        sectionNameEn: entry.nameEn,
+        chapter: ch,
+        verseIndex: idx,
+        labelHi: `अध्याय ${ch} · ${v.labelHi}`,
+        labelEn: `Chapter ${ch} · ${v.labelEn}`,
+        linesHi: v.lines,
+        linesEn: v.linesEn,
+        meaningHi: v.meaningHi,
+        meaningEn: v.meaningEn,
+        regional: Object.values(regionalMeanings(v)),
+      });
     });
     // One chapter per unit: a whole corpus in one go is a dropped frame.
     yield;
@@ -833,26 +892,24 @@ function* pushChapteredGitaSaar(out: SearchVerseEntry[], entry: LibraryEntry) {
   }
 }
 
-function* pushChapteredSundarkand(out: SearchVerseEntry[], entry: LibraryEntry) {
+function* pushChapteredSundarkand(out: VerseSink, entry: LibraryEntry) {
   for (const ch of sundarkandChaptersManifest) {
     const chapter = getSundarkandChapter(ch.chapter);
     chapter.verses.forEach((v: SundarkandVerse, idx) => {
-      out.push(
-        makeVerseEntry({
-          sourceId: entry.id,
-          sectionNameHi: entry.nameHi,
-          sectionNameEn: entry.nameEn,
-          chapter: ch.chapter,
-          verseIndex: idx,
-          labelHi: v.labelHi,
-          labelEn: v.labelEn,
-          linesHi: v.lines,
-          linesEn: v.linesEn,
-          meaningHi: v.meaningHi,
-          meaningEn: v.meaningEn,
-          regional: Object.values(regionalMeanings(v)),
-        })
-      );
+      out.push({
+        sourceId: entry.id,
+        sectionNameHi: entry.nameHi,
+        sectionNameEn: entry.nameEn,
+        chapter: ch.chapter,
+        verseIndex: idx,
+        labelHi: v.labelHi,
+        labelEn: v.labelEn,
+        linesHi: v.lines,
+        linesEn: v.linesEn,
+        meaningHi: v.meaningHi,
+        meaningEn: v.meaningEn,
+        regional: Object.values(regionalMeanings(v)),
+      });
     });
     // One chapter per unit: a whole corpus in one go is a dropped frame.
     yield;
@@ -922,7 +979,7 @@ function* pushChapteredBajrangBaan(out: SearchVerseEntry[], entry: LibraryEntry)
 }
 
 function* pushChapteredRamcharitmanas(
-  out: SearchVerseEntry[],
+  out: VerseSink,
   entry: LibraryEntry
 ) {
   for (const ch of ramcharitmanasChaptersManifest) {
@@ -932,7 +989,7 @@ function* pushChapteredRamcharitmanas(
     const kandHi = ch.titleHi.split(' · ')[0];
     const kandEn = ch.titleEn.split(' · ')[0];
     for (const [idx, v] of chapter.verses.entries()) {
-      out.push(makeVerseEntry({
+      out.push({
         sourceId: entry.id,
         sectionNameHi: entry.nameHi,
         sectionNameEn: entry.nameEn,
@@ -942,13 +999,13 @@ function* pushChapteredRamcharitmanas(
         labelEn: `${kandEn} · ${v.labelEn}`,
         linesHi: v.lines,
         linesEn: v.linesEn,
-        readerLines: (['en', 'gu', 'kn', 'te'] as const).flatMap(lang =>
+        readerLines: () => (['en', 'gu', 'kn', 'te'] as const).flatMap(lang =>
           verseLinesByLang(lang, v.lines, v.linesEn, v.labelHi)),
         meaningHi: v.meaningHi,
         // The reader falls back to Hindi. Index that explanation only once.
         meaningEn: v.meaningEn === v.meaningHi ? '' : v.meaningEn,
         regional: Object.values(regionalMeanings(v)),
-      }));
+      });
       yield;
     }
   }
@@ -1109,7 +1166,7 @@ function pushJapam(out: SearchVerseEntry[], entry: LibraryEntry) {
   );
 }
 
-function makeVerseEntry(p: {
+export type VerseSource = {
   templeId?: string;
   sourceId: string;
   sectionNameHi: string;
@@ -1120,30 +1177,27 @@ function makeVerseEntry(p: {
   labelEn: string;
   linesHi: readonly string[];
   linesEn: readonly string[];
-  readerLines?: readonly string[];
+  readerLines?: () => readonly string[];
   meaningHi: string;
   meaningEn: string;
   regional?: readonly string[];
-}): SearchVerseEntry {
-  const linesHi = [...p.linesHi];
-  const linesEn = [...p.linesEn];
-  const fields = [
+};
+
+export function verseFields(p: VerseSource) {
+  return [
     p.sectionNameHi,
     p.sectionNameEn,
     p.labelHi,
     p.labelEn,
-    ...linesHi,
-    ...linesEn,
+    ...p.linesHi,
+    ...p.linesEn,
     p.meaningHi,
     p.meaningEn,
     ...(p.regional ?? []),
   ];
-  const fieldsNorm = fields.map(normalize);
-  for (const line of p.readerLines ?? []) {
-    const alias = normalize(line);
-    // Preserve the rank of text already discoverable in its authored spelling.
-    if (alias && !fieldsNorm.some(field => field.includes(alias))) fieldsNorm.push(alias);
-  }
+}
+
+export function versePreview(p: VerseSource): Omit<SearchVerseEntry, 'fieldsNorm' | 'norm'> {
   const id = `verse:${p.sourceId}:${p.chapter ?? '_'}:${p.verseIndex}`;
   return {
     type: 'verse',
@@ -1154,10 +1208,22 @@ function makeVerseEntry(p: {
     verseIndex: p.verseIndex,
     labelHi: p.labelHi,
     labelEn: p.labelEn,
-    firstLineHi: linesHi[0] ?? '',
-    firstLineEn: linesEn[0] ?? '',
+    firstLineHi: p.linesHi[0] ?? '',
+    firstLineEn: p.linesEn[0] ?? '',
     sectionNameHi: p.sectionNameHi,
     sectionNameEn: p.sectionNameEn,
+  };
+}
+
+function makeVerseEntry(p: VerseSource): SearchVerseEntry {
+  const fieldsNorm = verseFields(p).map(normalize);
+  for (const line of p.readerLines?.() ?? []) {
+    const alias = normalize(line);
+    // Preserve the rank of text already discoverable in its authored spelling.
+    if (alias && !fieldsNorm.some(field => field.includes(alias))) fieldsNorm.push(alias);
+  }
+  return {
+    ...versePreview(p),
     norm: fieldsNorm.join(' '),
     fieldsNorm,
   };
@@ -1185,7 +1251,16 @@ export function runSearch(rawQuery: string, index = getSearchIndex()): SearchRes
 
   const sections = scoreList(index.sections, q);
   const deities = scoreList(index.deities, q);
-  const versesAll = scoreList(index.verses, q);
+  let versesAll: SearchHit<SearchVerseEntry>[];
+  try {
+    versesAll = index.lookup
+      ? index.lookup(index.verses, q, VERSE_RESULT_CAP + 1)
+      : scoreList(index.verses, q);
+  } catch (error) {
+    if (!index.lookup) throw error;
+    // Damaged postings must never prevent access to available reader text.
+    versesAll = scoreList(index.verses, q);
+  }
   // Exact references need only one chapter; the background index keeps the curated readings.
   const canonicalQuery = rawQuery.trim().replace(/[०-९૦-૯౦-౯೦-೯]/g, digit => {
     const localizedDigits = '०१२३४५६७८९૦૧૨૩૪૫૬૭૮૯౦౧౨౩౪౫౬౭౮౯೦೧೨೩೪೫೬೭೮೯';

@@ -30,7 +30,7 @@ import { fontFamilies } from '@/theme/typography';
 import { useGitaLanguage, type Lang } from '@/data/gita/language';
 import { backLabel } from '@/utils/a11yLabels';
 import {
-  EMPTY_SEARCH_INDEX,
+  searchProgress,
   runSearch,
   type SearchHit,
   type SearchSectionEntry,
@@ -120,11 +120,11 @@ export default function SearchScreen({ navigation, route }: Props) {
   }, []);
 
   // Usually already warm (built in the background after launch). If not, the
-  // screen still renders at once and searches an empty index until it lands —
-  // it never blocks on the build. See `_useSearchIndex.ts`.
+  // show the directory immediately and add verse hits as slices arrive.
   const index = useSearchIndex();
 
-  const results = useMemo(() => runSearch(query, index ?? EMPTY_SEARCH_INDEX), [query, index]);
+  const ready = !!index && !index.partial;
+  const results = useMemo(() => runSearch(query, index ?? searchProgress()), [query, index]);
 
   const trimmed = query.trim();
   const hasQuery = trimmed.length > 0;
@@ -297,7 +297,7 @@ export default function SearchScreen({ navigation, route }: Props) {
             suggestions={resolution.kind === 'none' ? resolution.suggestions : []}
             lang={lang}
             // Unknown until the index lands: never claim the library is empty.
-            libraryEmpty={index != null && totalHits === 0}
+            libraryEmpty={ready && totalHits === 0}
             onSuggestion={(q) => {
               setQuery(q);
               inputRef.current?.focus();
@@ -405,8 +405,11 @@ export default function SearchScreen({ navigation, route }: Props) {
             lang={lang}
             header={<>{askHeader}<React.Suspense fallback={null}><SanatanSearchResults query={query}
               onOpen={(topicId, initialPage) => navigation.navigate('SanatanReader', { topicId, initialPage })} /></React.Suspense></>}
+            footer={!ready && totalHits > 0 ? (
+              <PreparingState colors={colors} typography={typography} lang={lang} />
+            ) : null}
             empty={
-              askHeader ? null : index ? (
+              askHeader ? null : ready ? (
                 <ZeroState colors={colors} typography={typography} lang={lang} />
               ) : (
                 <PreparingState colors={colors} typography={typography} lang={lang} />
@@ -670,11 +673,7 @@ function EmptyState({
   );
 }
 
-/**
- * Shown in place of the zero-results state while the index is still being
- * built (a search within seconds of launch). It must not say "no matches" —
- * nothing has been searched yet.
- */
+// Keep progress visible under partial hits and defer the empty state until complete.
 function PreparingState({
   colors,
   typography,
@@ -777,6 +776,7 @@ function ResultsList({
   radii,
   lang,
   header,
+  footer,
   empty,
   onSectionPress,
   onDeityPress,
@@ -790,6 +790,7 @@ function ResultsList({
   lang: Lang;
   /** जिज्ञासा answer / abstain card, rendered above the first group. */
   header?: React.ReactElement | null;
+  footer?: React.ReactElement | null;
   /** Rendered when there are no library rows (and no ask header owns the space). */
   empty?: React.ReactElement | null;
   onSectionPress: (h: SearchHit<SearchSectionEntry>) => void;
@@ -848,6 +849,7 @@ function ResultsList({
       keyboardShouldPersistTaps="handled"
       keyboardDismissMode="on-drag"
       ListHeaderComponent={header ?? undefined}
+      ListFooterComponent={footer ?? undefined}
       ListEmptyComponent={empty ?? undefined}
       contentContainerStyle={{
         paddingHorizontal: spacing.xxl,

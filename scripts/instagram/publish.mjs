@@ -1,6 +1,6 @@
-import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { MAX_META_REQUESTS_PER_SYNC, MetaCooldown, metaCooldownUntil, syncWithMetaCooldown } from './metaRateLimit.mjs';
+import { resolveInstagramToken } from './tokenStore.mjs';
 import {
   INSTAGRAM_FEED_KEY,
   INSTAGRAM_FEED_MAX_BYTES,
@@ -12,12 +12,13 @@ import {
 
 const ACCOUNT_HANDLE = 'vedansh.app';
 const GRAPH = 'https://graph.instagram.com';
-const MEDIA_FIELDS = 'id,media_type,permalink,media_url,thumbnail_url,timestamp,username';
+const MEDIA_FIELDS = 'id,media_type,permalink,media_url,thumbnail_url,timestamp,username,is_shared_to_feed';
 const MAX_MEDIA_PAGES = 3;
 const MAX_CONFIRMED_REELS = 20;
 const PAGE_SIZE = 50;
 export const BANNER_ENABLED_KEY = 'home-social-banner-enabled';
 const RATE_KEY = 'instagram-meta-next-sync-v1';
+const TOKEN_KEY = 'instagram-token-v1';
 
 function canonicalPermalink(raw) {
   if (typeof raw !== 'string') return undefined;
@@ -53,7 +54,7 @@ export function readConfirmedReels(value) {
 export function makeSnapshot(media, { now, confirmations, reelVisibility }) {
   let item = null;
   for (const record of media) {
-    const { id, media_type, media_url, thumbnail_url, timestamp } = record ?? {};
+    const { id, media_type, media_url, thumbnail_url, timestamp, is_shared_to_feed } = record ?? {};
     const permalink = canonicalPermalink(record?.permalink);
     if (!isInstagramId(id) || !permalink) continue;
     // A video with a post-style permalink is conservatively treated as a reel.
@@ -61,7 +62,10 @@ export function makeSnapshot(media, { now, confirmations, reelVisibility }) {
     const isReel = permalink.startsWith('https://www.instagram.com/reel/') || media_type === 'VIDEO';
     if (!isReel && media_type !== 'IMAGE' && media_type !== 'CAROUSEL_ALBUM') continue;
     const confirmedAt = confirmations.get(id);
-    if (isReel && confirmedAt === undefined && reelVisibility !== 'verified-account-media') continue;
+    // A trial reel is listed with the account's media but is not shared to the
+    // profile. Without an owner confirmation, only a profile reel is public.
+    if (isReel && confirmedAt === undefined &&
+        (reelVisibility !== 'verified-account-media' || is_shared_to_feed !== true)) continue;
     const mediaTimestamp = typeof timestamp === 'string' ? Date.parse(timestamp) : NaN;
     const publicSince = isReel && confirmedAt !== undefined ? confirmedAt : mediaTimestamp;
     if (!Number.isSafeInteger(publicSince) || publicSince > now || now - publicSince >= INSTAGRAM_ITEM_MAX_AGE_MS) continue;
@@ -80,7 +84,7 @@ export function encodeSnapshot(snapshot) {
   if (Buffer.byteLength(value) <= INSTAGRAM_FEED_MAX_BYTES) return value;
   const { thumbnailUrl: _unused, ...item } = snapshot.item;
   const compact = JSON.stringify({ ...snapshot, item });
-  if (Buffer.byteLength(compact) > INSTAGRAM_FEED_MAX_BYTES) throw new Error('Snapshot exceeds CloudFront value limit');
+  if (Buffer.byteLength(compact) > INSTAGRAM_FEED_MAX_BYTES) throw new Error('Snapshot exceeds the feed value limit');
   return compact;
 }
 
@@ -162,55 +166,52 @@ export async function readAccountMedia({
   return [...records.values()];
 }
 
-function createCloudFrontStore(arn) {
-  if (!/^arn:aws:cloudfront::\d{12}:key-value-store\/[\w-]+$/.test(arn ?? '')) {
-    throw new Error('Set a valid CloudFront KeyValueStore ARN');
+// Cloudflare KV through its REST API. The main-only Actions job serializes runs,
+// so the last write wins without a conditional update.
+export function createCloudflareStore({ accountId, namespaceId, token, fetcher = fetch }) {
+  if (!/^[0-9a-f]{32}$/.test(accountId ?? '') || !/^[0-9a-f]{32}$/.test(namespaceId ?? '') || !token) {
+    throw new Error('Set the Cloudflare account ID, KV namespace ID and API token');
   }
-  const aws = (command, options) => execFileSync('aws', [
-    'cloudfront-keyvaluestore', command, '--kvs-arn', arn, '--no-cli-pager', '--region', 'us-east-1', ...options,
-  ], { encoding: 'utf8', timeout: 20000, stdio: ['ignore', 'pipe', 'pipe'] });
-
-  const get = key => {
+  const values = `https://api.cloudflare.com/client/v4/accounts/${accountId}/storage/kv/namespaces/${namespaceId}/values/`;
+  const call = async (key, init = {}) => {
     try {
-      return JSON.parse(aws('get-key', ['--key', key, '--output', 'json'])).Value;
-    } catch (error) {
-      if (/ResourceNotFoundException/.test(String(error.stderr))) return undefined;
-      throw new Error('CloudFront key could not be read');
+      return await fetcher(values + encodeURIComponent(key), {
+        ...init,
+        headers: { Authorization: `Bearer ${token}`, ...init.headers },
+        redirect: 'error',
+        signal: AbortSignal.timeout(20000),
+      });
+    } catch {
+      throw new Error('Cloudflare KV request failed');
     }
   };
 
-  const put = (key, value) => {
-    for (let attempt = 0; attempt < 3; attempt += 1) {
-      let description;
-      try {
-        description = JSON.parse(aws('describe-key-value-store', ['--output', 'json']));
-      } catch {
-        throw new Error('CloudFront KeyValueStore could not be described');
-      }
-      if (typeof description.ETag !== 'string' || !description.ETag) throw new Error('CloudFront returned no ETag');
-      try {
-        aws('put-key', ['--if-match', description.ETag, '--key', key, '--value', value]);
-        return;
-      } catch (error) {
-        if (attempt === 2 || !/PreconditionFailed|ConflictException/.test(String(error.stderr))) {
-          throw new Error('CloudFront KeyValueStore update failed');
-        }
-      }
-    }
+  const get = async key => {
+    const response = await call(key);
+    if (response.status === 404) return undefined;
+    if (!response.ok) throw new Error(`Cloudflare KV read returned HTTP ${response.status}`);
+    return response.text();
+  };
+
+  const put = async (key, value) => {
+    const response = await call(key, { method: 'PUT', headers: { 'Content-Type': 'text/plain' }, body: value });
+    if (!response.ok) throw new Error(`Cloudflare KV write returned HTTP ${response.status}`);
   };
 
   return {
     get,
-    readNextMetaSync() {
-      const raw = get(RATE_KEY);
+    async readNextMetaSync() {
+      const raw = await get(RATE_KEY);
       if (raw === undefined) return 0;
       const value = Number(raw);
       if (!Number.isSafeInteger(value) || value <= 0 || value > 8_640_000_000_000_000) {
-        throw new Error('CloudFront Meta rate state is invalid');
+        throw new Error('Cloudflare Meta rate state is invalid');
       }
       return value;
     },
     writeNextMetaSync: until => put(RATE_KEY, String(until)),
+    readToken: () => get(TOKEN_KEY),
+    writeToken: sealed => put(TOKEN_KEY, sealed),
     publish: snapshot => put(INSTAGRAM_FEED_KEY, encodeSnapshot(snapshot)),
   };
 }
@@ -223,7 +224,7 @@ export async function runPublisher(store, env, fetcher = fetch) {
     snapshot = { version: 1, verifiedAt: now, item: null };
   } else if (mode === 'sync') {
     // The operator owns this key. Sync and clear never overwrite it.
-    if (store.get(BANNER_ENABLED_KEY) !== 'true') {
+    if ((await store.get(BANNER_ENABLED_KEY)) !== 'true') {
       console.log('Home social banner disabled. Skipping Meta sync.');
       return;
     }
@@ -233,11 +234,12 @@ export async function runPublisher(store, env, fetcher = fetch) {
       throw new Error('Invalid Instagram reel visibility mode');
     }
     const result = await syncWithMetaCooldown(store, async () => {
+      const token = await resolveInstagramToken({ store, env, fetcher, now });
       const records = await readAccountMedia({
         fetcher,
         accountId: env.INSTAGRAM_ACCOUNT_ID,
         version: env.INSTAGRAM_API_VERSION,
-        token: env.INSTAGRAM_ACCESS_TOKEN,
+        token,
         now,
         confirmations,
         reelVisibility,
@@ -252,12 +254,16 @@ export async function runPublisher(store, env, fetcher = fetch) {
   } else {
     throw new Error('Invalid Instagram sync mode');
   }
-  store.publish(snapshot);
+  await store.publish(snapshot);
   console.log(snapshot.item ? `Synced latest Instagram ${snapshot.item.kind}` : 'Published empty Instagram snapshot');
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const main = async () => runPublisher(createCloudFrontStore(process.env.INSTAGRAM_KVS_ARN), process.env);
+  const main = async () => runPublisher(createCloudflareStore({
+    accountId: process.env.CLOUDFLARE_ACCOUNT_ID,
+    namespaceId: process.env.INSTAGRAM_KV_NAMESPACE_ID,
+    token: process.env.CLOUDFLARE_API_TOKEN,
+  }), process.env);
   main().catch(error => {
     // Log only safe messages; Graph errors can carry credentials in request details.
     console.error(error instanceof Error ? error.message : 'Instagram sync failed');

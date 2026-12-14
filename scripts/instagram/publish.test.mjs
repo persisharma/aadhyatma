@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import vm from 'node:vm';
 import {
-  getVisibleInstagramItem, INSTAGRAM_FEED_KEY, INSTAGRAM_FEED_PATH, INSTAGRAM_ITEM_MAX_AGE_MS,
+  getVisibleInstagramItem, INSTAGRAM_FEED_KEY, INSTAGRAM_ITEM_MAX_AGE_MS,
   parseInstagramSnapshot,
 } from '../../mobile/src/social/instagramFeedContract.ts';
-import { BANNER_ENABLED_KEY, encodeSnapshot, makeSnapshot, readAccountMedia, readConfirmedReels, runPublisher } from './publish.mjs';
+import {
+  BANNER_ENABLED_KEY, createCloudflareStore, encodeSnapshot, makeSnapshot, readAccountMedia, readConfirmedReels,
+  runPublisher,
+} from './publish.mjs';
 import { MAX_META_REQUESTS_PER_SYNC, MetaCooldown, metaCooldownUntil, syncWithMetaCooldown } from './metaRateLimit.mjs';
 
 const now = Date.parse('2026-12-13T06:00:00Z');
@@ -20,6 +21,7 @@ const reel = {
   id: '101', media_type: 'VIDEO', timestamp: new Date(now - 5 * minute).toISOString(),
   permalink: 'https://www.instagram.com/reel/publicReel/',
   thumbnail_url: 'https://scontent.cdninstagram.com/path/reel.jpg',
+  is_shared_to_feed: true,
 };
 const selection = { now, confirmations: new Map(), reelVisibility: 'verified-account-media' };
 
@@ -44,6 +46,16 @@ test('confirmed-only skips unverified video and accepts owner-confirmed public t
   const { item } = makeSnapshot([trial, photo], { ...defaultSelection, confirmations });
   assert.equal(item?.kind, 'reel');
   assert.equal(item?.publicSince, now - minute);
+});
+
+test('verified-account-media shows a profile reel and keeps a trial reel out until it is shared or confirmed', () => {
+  const trial = { ...reel, id: '102', timestamp: new Date(now - minute).toISOString(), is_shared_to_feed: false };
+  const unmarked = { ...trial, id: '103', is_shared_to_feed: undefined };
+  assert.equal(makeSnapshot([trial, unmarked, reel, photo], selection).item?.id, reel.id);
+  assert.equal(makeSnapshot([trial, unmarked], selection).item, null);
+  assert.equal(makeSnapshot([{ ...trial, is_shared_to_feed: true }, reel], selection).item?.id, trial.id);
+  const confirmations = new Map([[trial.id, now - minute]]);
+  assert.equal(makeSnapshot([trial, reel], { ...selection, confirmations }).item?.id, trial.id);
 });
 
 test('invalid or expired entries are skipped and oversized covers are optional', () => {
@@ -182,71 +194,71 @@ test('one operator key gates Meta calls and does not reset the cooldown or block
   assert.deepEqual([calls, writes], [2, 2]);
 });
 
-test('CloudFront serves the contract, with separate absence and error responses', async () => {
-  const source = readFileSync(new URL('./cloudfront-function.js', import.meta.url), 'utf8')
-    .replace("import cf from 'cloudfront';", '');
-  const snapshot = encodeSnapshot(makeSnapshot([reel], selection));
-  let enabled;
-  let available = true;
-  let snapshotReads = 0;
-  let calendar;
-  let fail = false;
-  const handler = vm.runInNewContext(source + '\nhandler', {
-    Date: { now: () => now },
-    cf: { kvs: () => ({
-      exists: async key => {
-        if (fail) throw new Error('read unavailable');
-        if (key === 'home-social-holdouts-v1') return calendar !== undefined;
-        if (key === BANNER_ENABLED_KEY) return enabled !== undefined;
-        assert.equal(key, INSTAGRAM_FEED_KEY);
-        snapshotReads += 1;
-        return available;
-      },
-      get: async key => {
-        if (key === 'home-social-holdouts-v1') return calendar;
-        if (key === BANNER_ENABLED_KEY) return enabled;
-        assert.equal(key, INSTAGRAM_FEED_KEY);
-        return snapshot;
-      },
-    }) },
-  });
-  const call = method => handler({ request: { method, uri: INSTAGRAM_FEED_PATH } });
-  for (enabled of [undefined, 'false', 'TRUE', '1']) {
-    for (const method of ['GET', 'HEAD']) {
-      const hidden = await call(method);
-      assert.equal(hidden.statusCode, 204);
-      assert.equal(hidden.body, undefined);
-      assert.equal(hidden.headers['cache-control'].value, 'no-store');
+test('Cloudflare KV store reads, writes and reports failures without leaking the token', async () => {
+  const account = 'a'.repeat(32);
+  const namespace = 'b'.repeat(32);
+  const values = new Map();
+  let status;
+  const fetcher = async (url, options) => {
+    assert.equal(options.headers.Authorization, 'Bearer kv-fixture-token');
+    assert.equal(options.redirect, 'error');
+    const prefix = `https://api.cloudflare.com/client/v4/accounts/${account}/storage/kv/namespaces/${namespace}/values/`;
+    assert.ok(url.startsWith(prefix));
+    const key = decodeURIComponent(url.slice(prefix.length));
+    if (status) return new Response(null, { status });
+    if (options.method === 'PUT') {
+      assert.equal(options.headers['Content-Type'], 'text/plain');
+      values.set(key, options.body);
+      return Response.json({ success: true });
     }
+    return values.has(key) ? new Response(values.get(key)) : Response.json({ success: false }, { status: 404 });
+  };
+  const store = createCloudflareStore({ accountId: account, namespaceId: namespace, token: 'kv-fixture-token', fetcher });
+  assert.equal(await store.get(BANNER_ENABLED_KEY), undefined);
+  assert.equal(await store.readNextMetaSync(), 0);
+  await store.writeNextMetaSync(now + minute);
+  assert.equal(await store.readNextMetaSync(), now + minute);
+  await store.publish(makeSnapshot([photo], selection));
+  assert.equal(parseInstagramSnapshot(values.get(INSTAGRAM_FEED_KEY))?.item?.id, photo.id);
+  assert.equal(await store.readToken(), undefined);
+  await store.writeToken('v1.sealed.value');
+  assert.equal(await store.readToken(), 'v1.sealed.value');
+  assert.equal(values.get('instagram-token-v1'), 'v1.sealed.value');
+  values.set('instagram-meta-next-sync-v1', 'soon');
+  await assert.rejects(store.readNextMetaSync(), /rate state is invalid/);
+
+  status = 403;
+  for (const failed of [store.get(BANNER_ENABLED_KEY), store.publish(makeSnapshot([], selection))]) {
+    await assert.rejects(failed, error => /HTTP 403/.test(error.message) && !error.message.includes('kv-fixture-token'));
   }
-  assert.equal(snapshotReads, 0);
-  enabled = 'true';
-  const get = await call('GET');
-  assert.equal(get.headers['cache-control'].value, 'no-store');
-  assert.equal(get.statusCode, 200);
-  assert.equal(parseInstagramSnapshot(get.body.data)?.item?.id, reel.id);
-  assert.equal((await call('HEAD')).body, undefined);
-  assert.equal((await call('DELETE')).statusCode, 405);
-  enabled = 'false';
-  assert.equal((await call('GET')).statusCode, 204);
-  enabled = 'true';
-  assert.equal((await call('GET')).statusCode, 200);
-  const epoch = now / 1000;
-  calendar = epoch + '-' + (epoch + 3600);
-  assert.equal((await call('GET')).statusCode, 204);
-  assert.equal((await call('HEAD')).statusCode, 204);
-  calendar = (epoch - 3600) + '-' + epoch;
-  assert.equal((await call('GET')).statusCode, 200);
-  enabled = 'false';
-  assert.equal((await call('GET')).statusCode, 204);
-  enabled = 'true';
-  calendar = 'invalid';
-  assert.equal((await call('GET')).statusCode, 204);
-  calendar = undefined;
-  available = false;
-  assert.equal((await call('GET')).statusCode, 204);
-  fail = true;
-  assert.equal((await call('GET')).statusCode, 503);
-  const other = { uri: '/other', method: 'GET' };
-  assert.equal(await handler({ request: other }), other);
+  const offline = createCloudflareStore({
+    accountId: account, namespaceId: namespace, token: 'kv-fixture-token',
+    fetcher: async () => { throw new Error('kv-fixture-token in a network error'); },
+  });
+  await assert.rejects(offline.get(BANNER_ENABLED_KEY), error => error.message === 'Cloudflare KV request failed');
+  for (const invalid of [{}, { accountId: account, namespaceId: 'short', token: 't' }, { accountId: account, namespaceId: namespace }]) {
+    assert.throws(() => createCloudflareStore(invalid), /Cloudflare account ID/);
+  }
+});
+
+test('the publisher awaits an asynchronous store before deciding to call Meta', async () => {
+  let calls = 0;
+  let published = 0;
+  const later = value => new Promise(resolve => setImmediate(() => resolve(value)));
+  const store = {
+    get: () => later('false'),
+    readNextMetaSync: () => later(0),
+    writeNextMetaSync: () => later(),
+    publish: () => later().then(() => { published += 1; }),
+  };
+  const env = { INSTAGRAM_ACCOUNT_ID: '999', INSTAGRAM_API_VERSION: 'v26.0', INSTAGRAM_ACCESS_TOKEN: 'fixture' };
+  const fetcher = async url => {
+    calls += 1;
+    return Response.json(url.pathname.endsWith('/me') ? { id: '999', username: 'vedansh.app' } : { data: [] });
+  };
+  await runPublisher(store, env, fetcher);
+  assert.deepEqual([calls, published], [0, 0]);
+  store.get = () => later('true');
+  await runPublisher(store, env, fetcher);
+  assert.deepEqual([calls, published], [2, 1]);
 });
