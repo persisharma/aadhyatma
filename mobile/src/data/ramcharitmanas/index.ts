@@ -15,6 +15,8 @@ export type RamcharitmanasVerse = {
   meaningEn: string;
   meaningGu?: string;
   meaningKn?: string;
+  meaningMr?: string;
+  meaningTe?: string;
 };
 
 export type RamcharitmanasChapter = {

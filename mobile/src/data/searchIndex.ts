@@ -714,6 +714,7 @@ function pushSuktamVerses(out: SearchVerseEntry[], entry: LibraryEntry) {
         linesEn: v.linesEn,
         meaningHi: v.meaningHi,
         meaningEn: v.meaningEn,
+        regional: Object.values(regionalMeanings(v)),
       })
     );
   });
@@ -746,6 +747,7 @@ function* pushChapteredGita(
             : undefined,
           meaningHi: v.meaningHi,
           meaningEn: v.meaningEn,
+          regional: Object.values(regionalMeanings(v)),
         })
       );
       // Regional rendering and folding run inside the existing lazy build.
@@ -776,6 +778,7 @@ function* pushChapteredSaptashati(out: SearchVerseEntry[], entry: LibraryEntry) 
           linesEn: v.linesEn,
           meaningHi: v.meaningHi,
           meaningEn: v.meaningEn,
+          regional: Object.values(regionalMeanings(v)),
         })
       );
     });
@@ -795,6 +798,7 @@ function* pushChapteredGarudPuran(out: SearchVerseEntry[], entry: LibraryEntry) 
       labelEn: `Reading ${ch.chapter} · Page ${idx + 1}`,
       linesHi: [page.titleHi], linesEn: [page.titleEn],
       meaningHi: page.meaningHi, meaningEn: page.meaningEn,
+      regional: Object.values(regionalMeanings(page)),
     })));
     yield;
   }
@@ -821,6 +825,7 @@ function* pushChapteredGitaSaar(out: SearchVerseEntry[], entry: LibraryEntry) {
           linesEn: v.transliteration,
           meaningHi: `${v.themeHi} — ${v.meaningHi}`,
           meaningEn: `${v.themeEn} — ${v.meaningEn}`,
+          regional: Object.values(regionalMeanings(v)),
         })
       );
     });
@@ -845,6 +850,7 @@ function* pushChapteredSundarkand(out: SearchVerseEntry[], entry: LibraryEntry) 
           linesEn: v.linesEn,
           meaningHi: v.meaningHi,
           meaningEn: v.meaningEn,
+          regional: Object.values(regionalMeanings(v)),
         })
       );
     });
@@ -906,6 +912,7 @@ function* pushChapteredBajrangBaan(out: SearchVerseEntry[], entry: LibraryEntry)
           linesEn: v.linesEn,
           meaningHi: v.meaningHi,
           meaningEn: v.meaningEn,
+          regional: Object.values(regionalMeanings(v)),
         })
       );
     });
@@ -940,6 +947,7 @@ function* pushChapteredRamcharitmanas(
         meaningHi: v.meaningHi,
         // The reader falls back to Hindi. Index that explanation only once.
         meaningEn: v.meaningEn === v.meaningHi ? '' : v.meaningEn,
+        regional: Object.values(regionalMeanings(v)),
       }));
       yield;
     }
@@ -964,6 +972,7 @@ function pushChapteredValmikiRamayan(out: SearchVerseEntry[], entry: LibraryEntr
         linesEn: v.linesEn,
         meaningHi: v.meaningHi,
         meaningEn: v.meaningEn,
+        regional: Object.values(regionalMeanings(v)),
       })
     );
   });
@@ -1196,6 +1205,7 @@ export function runSearch(rawQuery: string, index = getSearchIndex()): SearchRes
       linesEn: verse.transliteration,
       meaningHi: verse.meaningHi,
       meaningEn: verse.meaningEn,
+      regional: Object.values(regionalMeanings(verse)),
     });
     versesAll.unshift({ entry, rank: MatchRank.EXACT });
   }

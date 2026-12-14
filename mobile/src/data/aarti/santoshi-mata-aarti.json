@@ -33,7 +33,11 @@
         "Apne sevak jan ko, sukh sampatti data."
       ],
       "meaningHi": "सन्तोषी माता की जय हो। आरती में माँ को अपने भक्तों को सुख और सम्पत्ति देने वाली कहा गया है।",
-      "meaningEn": "Glory to Mother Santoshi. The hymn praises her as a giver of happiness and prosperity to her devotees."
+      "meaningEn": "Glory to Mother Santoshi. The hymn praises her as a giver of happiness and prosperity to her devotees.",
+      "meaningGu": "સંતોષી માતાનો જય હો! આરતીમાં માતાને ભક્તોને સુખ અને સમૃદ્ધિ આપનારાં કહીને બિરદાવ્યાં છે.",
+      "meaningKn": "ಸಂತೋಷಿ ಮಾತೆಗೆ ಜಯವಾಗಲಿ! ಭಕ್ತರಿಗೆ ಸುಖಸಮೃದ್ಧಿ ನೀಡುವ ತಾಯಿಯನ್ನು ಈ ಆರತಿಯಲ್ಲಿ ಕೊಂಡಾಡಲಾಗಿದೆ.",
+      "meaningMr": "संतोषी मातेचा जयजयकार असो! भक्तांना सुखसमृद्धी देणारी माता म्हणून आरतीत तिची स्तुती केली आहे.",
+      "meaningTe": "సంతోషీమాతకు జయం! భక్తులకు సుఖసంపదలు ప్రసాదించే తల్లిగా ఆమెను ఈ హారతిలో కీర్తిస్తారు."
     },
     {
       "id": "sma-02",
@@ -51,7 +55,11 @@
         "Heera panna damke, tan shringar keenhon."
       ],
       "meaningHi": "माँ सुन्दर सुनहरे वस्त्र पहने हुए हैं। हीरे और पन्ने उनके आभूषणों में दमकते हैं।",
-      "meaningEn": "The Mother wears beautiful golden garments, with diamonds and emeralds shining in her adornments."
+      "meaningEn": "The Mother wears beautiful golden garments, with diamonds and emeralds shining in her adornments.",
+      "meaningGu": "માતાએ સુંદર સોનેરી વસ્ત્રો પહેર્યાં છે. તેમનાં આભૂષણોમાં હીરા અને પન્ના ઝળકે છે.",
+      "meaningKn": "ತಾಯಿ ಸುಂದರವಾದ ಹೊನ್ನಿನ ಬಣ್ಣದ ಉಡುಗೆ ತೊಟ್ಟಿದ್ದಾಳೆ. ಅವಳ ಆಭರಣಗಳಲ್ಲಿ ವಜ್ರ ಮತ್ತು ಪಚ್ಚೆಗಳು ಹೊಳೆಯುತ್ತವೆ.",
+      "meaningMr": "मातेने सुंदर सोनेरी वस्त्रे नेसली आहेत. तिच्या दागिन्यांत हिरे आणि पाचू झळकतात.",
+      "meaningTe": "తల్లి అందమైన బంగారు రంగు వస్త్రాలు ధరించింది. ఆమె ఆభరణాల్లో వజ్రాలు, పచ్చలు మెరుస్తున్నాయి."
     },
     {
       "id": "sma-03",
@@ -69,7 +77,11 @@
         "Mand hansat karunamayi, tribhuvan man mohe."
       ],
       "meaningHi": "गेरुए-लाल रंग की आभा और कमल जैसा मुख सुशोभित है। उनकी करुणामयी मुस्कान तीनों लोकों के मन को आकर्षित करती है।",
-      "meaningEn": "An ochre-red radiance surrounds her lotus-like face. Her gentle, compassionate smile enchants the three worlds."
+      "meaningEn": "An ochre-red radiance surrounds her lotus-like face. Her gentle, compassionate smile enchants the three worlds.",
+      "meaningGu": "માતાના મુખકમળની આસપાસ લાલાશ પડતું કેસરી તેજ છે. તેમનું કોમળ, દયાભર્યું સ્મિત ત્રણે લોકને મોહે છે.",
+      "meaningKn": "ತಾಯಿಯ ಮೊಗದ ಕಮಲದ ಸುತ್ತ ಕೆಂಪು ಬೆರೆತ ಕೇಸರಿ ಹೊಳಪಿದೆ. ಅವಳ ಕೋಮಲ, ಕರುಣೆಯ ನಗು ಮೂರೂ ಲೋಕಗಳನ್ನು ಮೋಹಗೊಳಿಸುತ್ತದೆ.",
+      "meaningMr": "मातेच्या मुखकमळाभोवती तांबूस केशरी प्रभा आहे. तिचे कोमल, करुणामय हास्य तिन्ही लोकांना मोहित करते.",
+      "meaningTe": "అమ్మ ముఖకమలం చుట్టూ ఎర్రని కాషాయ కాంతి వెలుగుతోంది. ఆమె సున్నితమైన దయ నిండిన చిరునవ్వు ముల్లోకాలనూ మోహింపజేస్తుంది."
     },
     {
       "id": "sma-04",
@@ -87,7 +99,11 @@
         "Dhoop deep madhu-meva, bhog dharen nyare."
       ],
       "meaningHi": "माँ स्वर्ण सिंहासन पर बैठी हैं और उनके लिए चँवर डुलाए जाते हैं। धूप, दीप, मधु, मेवा और भोग अर्पित किए जाते हैं।",
-      "meaningEn": "She sits on a golden throne as attendants wave ceremonial fans. Incense, lamps, honey, dried fruits and food are offered."
+      "meaningEn": "She sits on a golden throne as attendants wave ceremonial fans. Incense, lamps, honey, dried fruits and food are offered.",
+      "meaningGu": "માતા સોનાના સિંહાસન પર બિરાજે છે. સેવકો ચામર ઢોળે છે. ધૂપ, દીપ, મધ, સૂકો મેવો અને ભોજન અર્પણ થાય છે.",
+      "meaningKn": "ತಾಯಿ ಚಿನ್ನದ ಸಿಂಹಾಸನದಲ್ಲಿ ಕುಳಿತಿದ್ದಾಳೆ. ಸೇವಕರು ಚಾಮರ ಬೀಸುತ್ತಾರೆ. ಧೂಪ, ದೀಪ, ಜೇನುತುಪ್ಪ, ಒಣಹಣ್ಣು ಮತ್ತು ಆಹಾರ ಅರ್ಪಿಸುತ್ತಾರೆ.",
+      "meaningMr": "माता सोन्याच्या सिंहासनावर विराजमान आहे. सेवक चामरे ढाळतात. धूप, दीप, मध, सुका मेवा व नैवेद्य अर्पण करतात.",
+      "meaningTe": "తల్లి బంగారు సింహాసనంపై కూర్చుంది. సేవకులు చామరాలు వీస్తారు. ధూపం, దీపం, తేనె, ఎండుపండ్లు, నైవేద్యం సమర్పిస్తారు."
     },
     {
       "id": "sma-05",
@@ -105,7 +121,11 @@
         "Santoshi kahlai, bhaktan vaibhav diyo."
       ],
       "meaningHi": "गुड़ और चने के सरल अर्पण से माँ के सन्तुष्ट होने का भाव है। इसी सन्तोष से उनके नाम और भक्तों पर कृपा का स्मरण किया गया है।",
-      "meaningEn": "The Mother is described as content with the simple offering of jaggery and chickpeas. The stanza connects that contentment with her name and generosity toward devotees."
+      "meaningEn": "The Mother is described as content with the simple offering of jaggery and chickpeas. The stanza connects that contentment with her name and generosity toward devotees.",
+      "meaningGu": "ગોળચણાના સાદા ભોગથી મા સંતુષ્ટ થાય છે. આ કડીમાં એ સંતોષને માતાના નામ અને ભક્તો પ્રત્યેની ઉદારતા સાથે જોડ્યો છે.",
+      "meaningKn": "ಬೆಲ್ಲ ಮತ್ತು ಕಡಲೆಯ ಸರಳ ನೈವೇದ್ಯದಿಂದ ತಾಯಿ ತೃಪ್ತಳಾಗುತ್ತಾಳೆ. ಈ ತೃಪ್ತಿಯನ್ನು ಅವಳ ಹೆಸರಿಗೂ ಭಕ್ತರ ಮೇಲಿನ ಉದಾರತೆಗೂ ಈ ಚರಣ ಜೋಡಿಸುತ್ತದೆ.",
+      "meaningMr": "गूळ आणि चण्यांच्या साध्या नैवेद्याने माता संतुष्ट होते. या कडव्यात तिचा संतोष, तिचे नाव आणि भक्तांबद्दलचा उदारपणा यांचा संबंध सांगितला आहे.",
+      "meaningTe": "బెల్లం, శనగల సాధారణ నైవేద్యంతోనే తల్లి సంతుష్టి చెందుతుంది. ఆ తృప్తిని తల్లి పేరుతోనూ భక్తుల పట్ల ఆమె ఉదారతతోనూ ఈ చరణం ముడిపెడుతుంది."
     },
     {
       "id": "sma-06",
@@ -123,7 +143,11 @@
         "Bhakt mandali chhai, katha sunat mohi."
       ],
       "meaningHi": "शुक्रवार को माँ का प्रिय दिन मानते हुए भक्त एकत्र होकर उनकी कथा सुनते हैं और उसमें मन लगाते हैं।",
-      "meaningEn": "Honouring Friday as a day dear to the Mother, devotees gather and listen with absorbed attention to her katha."
+      "meaningEn": "Honouring Friday as a day dear to the Mother, devotees gather and listen with absorbed attention to her katha.",
+      "meaningGu": "શુક્રવાર માતાને પ્રિય માની ભક્તો ભેગા થાય છે અને એકચિત્તે માતાની કથા સાંભળે છે.",
+      "meaningKn": "ಶುಕ್ರವಾರ ತಾಯಿಗೆ ಪ್ರಿಯವಾದ ದಿನವೆಂದು ಭಕ್ತರು ಒಟ್ಟಾಗಿ ಸೇರಿ ಏಕಾಗ್ರತೆಯಿಂದ ಅವಳ ಕಥೆ ಕೇಳುತ್ತಾರೆ.",
+      "meaningMr": "शुक्रवार मातेला प्रिय मानून भक्त एकत्र जमतात आणि तल्लीन होऊन तिची कथा ऐकतात.",
+      "meaningTe": "శుక్రవారం తల్లికి ఇష్టమైన రోజని భక్తులు ఒకచోట చేరి ఏకాగ్రతతో ఆమె కథ వింటారు."
     },
     {
       "id": "sma-07",
@@ -141,7 +165,11 @@
         "Vinay karen hum balak, charanan sir nai."
       ],
       "meaningHi": "मन्दिर दीपों और मंगलध्वनि से भरा है। भक्त स्वयं को माँ के बालक मानकर चरणों में सिर झुकाते हैं।",
-      "meaningEn": "The temple glows with lamps and auspicious sound. Seeing themselves as the Mother’s children, devotees bow at her feet."
+      "meaningEn": "The temple glows with lamps and auspicious sound. Seeing themselves as the Mother’s children, devotees bow at her feet.",
+      "meaningGu": "મંદિરમાં દીવાઓ ઝળહળે છે અને મંગળધ્વનિ ગુંજે છે. પોતાને માતાનાં બાળકો માની ભક્તો તેમનાં ચરણોમાં નમે છે.",
+      "meaningKn": "ದೇವಾಲಯದಲ್ಲಿ ದೀಪಗಳು ಬೆಳಗುತ್ತವೆ, ಮಂಗಳನಾದ ಮೊಳಗುತ್ತದೆ. ತಮ್ಮನ್ನು ತಾಯಿಯ ಮಕ್ಕಳೆಂದು ಭಾವಿಸಿ ಭಕ್ತರು ಅವಳ ಪಾದಗಳಿಗೆ ನಮಿಸುತ್ತಾರೆ.",
+      "meaningMr": "मंदिरात दिवे उजळतात आणि मंगलध्वनी घुमतो. स्वतःला मातेची लेकरे मानून भक्त तिच्या चरणी नमतात.",
+      "meaningTe": "ఆలయంలో దీపాలు వెలుగుతాయి, మంగళధ్వనులు వినిపిస్తాయి. భక్తులు తాము అమ్మ బిడ్డలమని భావించి ఆమె పాదాలకు నమస్కరిస్తారు."
     },
     {
       "id": "sma-08",
@@ -159,7 +187,11 @@
         "Jo man basai hamare, icchha phal deejai."
       ],
       "meaningHi": "भक्त प्रेम से की गई पूजा स्वीकार करने और हृदय की अभिलाषा पूरी करने की प्रार्थना करता है।",
-      "meaningEn": "The devotee asks the Mother to accept this loving worship and fulfil the longing held in the heart."
+      "meaningEn": "The devotee asks the Mother to accept this loving worship and fulfil the longing held in the heart.",
+      "meaningGu": "પ્રેમથી કરેલી આ પૂજા સ્વીકારી મનની ઇચ્છા પૂરી કરો એવી ભક્ત માતાને વિનંતી કરે છે.",
+      "meaningKn": "ಪ್ರೀತಿಯಿಂದ ಸಲ್ಲಿಸಿದ ಈ ಪೂಜೆಯನ್ನು ಸ್ವೀಕರಿಸಿ ಮನದ ಬಯಕೆ ಈಡೇರಿಸು ಎಂದು ಭಕ್ತ ತಾಯಿಯನ್ನು ಬೇಡುತ್ತಾನೆ.",
+      "meaningMr": "प्रेमाने केलेली ही पूजा स्वीकारून मनातील इच्छा पूर्ण कर अशी विनवणी भक्त मातेला करतो.",
+      "meaningTe": "ప్రేమతో చేసిన ఈ పూజను స్వీకరించి మనసులోని కోరిక తీర్చమని భక్తుడు తల్లిని వేడుకుంటాడు."
     },
     {
       "id": "sma-09",
@@ -177,7 +209,11 @@
         "Bahu dhan-dhanya bhare ghar, sukh saubhagya diye."
       ],
       "meaningHi": "पद माँ की कृपा को दुःख, दरिद्रता, रोग और संकट से राहत तथा घर में सुख-समृद्धि के रूप में गाता है। यह भक्तिपरक स्तुति है।",
-      "meaningEn": "The stanza celebrates the Mother’s grace through devotional images of relief from sorrow, poverty, illness and distress, and of flourishing households."
+      "meaningEn": "The stanza celebrates the Mother’s grace through devotional images of relief from sorrow, poverty, illness and distress, and of flourishing households.",
+      "meaningGu": "દુઃખ, ગરીબી, રોગ અને સંકટ દૂર થાય અને ઘરેઘરે સુખસમૃદ્ધિ આવે એવી ભક્તિભાવનામાં માતાની કૃપાનું ગાન છે.",
+      "meaningKn": "ದುಃಖ, ಬಡತನ, ರೋಗ ಮತ್ತು ಸಂಕಟ ದೂರವಾಗಿ ಮನೆಗಳಲ್ಲಿ ಸುಖಸಮೃದ್ಧಿ ನೆಲೆಸಲಿ ಎಂಬ ಭಕ್ತಿಭಾವದಿಂದ ತಾಯಿಯ ಕೃಪೆಯನ್ನು ಕೊಂಡಾಡುತ್ತಾರೆ.",
+      "meaningMr": "दुःख, दारिद्र्य, रोग व संकटे दूर होऊन घराघरांत सुखसमृद्धी नांदावी या भक्तिभावातून मातेच्या कृपेचे गुणगान केले आहे.",
+      "meaningTe": "దుఃఖం, పేదరికం, అనారోగ్యం, కష్టాలు తొలగి ఇళ్లలో సుఖసంపదలు కలగాలనే భక్తిభావంతో తల్లి కరుణను కీర్తిస్తారు."
     },
     {
       "id": "sma-10",
@@ -195,7 +231,11 @@
         "Pooja katha shravan kar, ghar anand aayo."
       ],
       "meaningHi": "माँ का ध्यान, पूजा और कथा-श्रवण करने वाले भक्त के जीवन में इच्छित फल और घर में आनन्द आने का विश्वास व्यक्त है।",
-      "meaningEn": "The hymn expresses faith that meditation, worship and listening to the Mother’s story bring fulfilment and joy to the home."
+      "meaningEn": "The hymn expresses faith that meditation, worship and listening to the Mother’s story bring fulfilment and joy to the home.",
+      "meaningGu": "માતાનું ધ્યાન, પૂજા અને કથાશ્રવણ કરવાથી મનોકામના પૂરી થાય અને ઘરમાં આનંદ આવે એવી શ્રદ્ધા અહીં વ્યક્ત થાય છે.",
+      "meaningKn": "ತಾಯಿಯ ಧ್ಯಾನ, ಪೂಜೆ ಮತ್ತು ಕಥಾಶ್ರವಣದಿಂದ ಬಯಕೆ ಈಡೇರಿ ಮನೆಗೆ ಸಂತೋಷ ಬರುತ್ತದೆ ಎಂಬ ನಂಬಿಕೆ ಇಲ್ಲಿ ವ್ಯಕ್ತವಾಗಿದೆ.",
+      "meaningMr": "मातेचे ध्यान व पूजन करून तिची कथा ऐकल्याने मनोकामना पूर्ण होऊन घरात आनंद येतो अशी श्रद्धा येथे व्यक्त झाली आहे.",
+      "meaningTe": "తల్లిని ధ్యానించి, పూజించి, ఆమె కథ వింటే కోరికలు తీరి ఇంట ఆనందం కలుగుతుందనే విశ్వాసం ఇక్కడ వ్యక్తమవుతుంది."
     },
     {
       "id": "sma-11",
@@ -213,7 +253,11 @@
         "Sankat tu hi nivare, dayamayi Ambe."
       ],
       "meaningHi": "भक्त जगदम्बा से अपनी शरण का मान रखने और संकट दूर करने की प्रार्थना करता है।",
-      "meaningEn": "The devotee asks the compassionate Mother of the world to honour the trust placed in her refuge and relieve distress."
+      "meaningEn": "The devotee asks the compassionate Mother of the world to honour the trust placed in her refuge and relieve distress.",
+      "meaningGu": "હે દયાળુ જગદંબા, તમારા શરણ પર રાખેલા મારા વિશ્વાસની લાજ રાખો અને મારું સંકટ હરો એવી ભક્તની પ્રાર્થના છે.",
+      "meaningKn": "ಕರುಣಾಮಯಿ ಜಗನ್ಮಾತೆಯೇ, ನಿನ್ನನ್ನು ನಂಬಿ ಶರಣಾದ ನನ್ನ ವಿಶ್ವಾಸವನ್ನು ಉಳಿಸಿ ಕಷ್ಟ ನೀಗಿಸು ಎಂಬುದು ಭಕ್ತನ ಪ್ರಾರ್ಥನೆ.",
+      "meaningMr": "दयाळू जगन्माते, तुझ्यावर विश्वास ठेवून मी तुला शरण आलो आहे. माझ्या विश्वासाची लाज राख आणि माझे दुःख दूर कर, अशी भक्ताची प्रार्थना आहे.",
+      "meaningTe": "దయామయీ జగన్మాతా, నీపై నమ్మకంతో శరణు వచ్చిన నా విశ్వాసాన్ని నిలబెట్టి కష్టాన్ని తీర్చమని భక్తుడు ప్రార్థిస్తాడు."
     },
     {
       "id": "sma-12",
@@ -231,7 +275,11 @@
         "Riddhi-siddhi, sukh-sampatti, jee bharkar pave."
       ],
       "meaningHi": "समापन फलश्रुति में आरती गाने वाले भक्त के लिए ऋद्धि, सिद्धि, सुख और सम्पत्ति की कामना की गई है।",
-      "meaningEn": "The closing promise invokes abundance, accomplishment, happiness and prosperity for those who sing this aarti."
+      "meaningEn": "The closing promise invokes abundance, accomplishment, happiness and prosperity for those who sing this aarti.",
+      "meaningGu": "અંતે આ આરતી ગાનારને ધનધાન્ય, સિદ્ધિ, સુખ અને સમૃદ્ધિ મળે એવી શુભકામના છે.",
+      "meaningKn": "ಕೊನೆಯಲ್ಲಿ ಈ ಆರತಿ ಹಾಡುವವರಿಗೆ ಧನಧಾನ್ಯ, ಸಿದ್ಧಿ, ಸುಖ ಮತ್ತು ಸಮೃದ್ಧಿ ದೊರೆಯಲೆಂಬ ಹಾರೈಕೆಯಿದೆ.",
+      "meaningMr": "शेवटी ही आरती गाणाऱ्यांना धनधान्य, सिद्धी, सुख व समृद्धी लाभावी अशी शुभेच्छा आहे.",
+      "meaningTe": "చివరగా ఈ హారతి పాడేవారికి ధనధాన్యాలు, సిద్ధి, సుఖం, సమృద్ధి కలగాలనే ఆకాంక్ష వ్యక్తమవుతుంది."
     }
   ]
 }

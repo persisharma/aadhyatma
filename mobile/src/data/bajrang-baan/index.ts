@@ -14,6 +14,8 @@ export type BajrangBaanVerse = {
   meaningEn: string;
   meaningGu?: string;
   meaningKn?: string;
+  meaningMr?: string;
+  meaningTe?: string;
 };
 
 export type BajrangBaanChapter = {

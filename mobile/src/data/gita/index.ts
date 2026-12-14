@@ -15,6 +15,8 @@ export type GitaVerse = {
   meaningEn: string;
   meaningGu?: string;
   meaningKn?: string;
+  meaningMr?: string;
+  meaningTe?: string;
   commentaryHi: string[];
   commentaryEn: string[];
 };
