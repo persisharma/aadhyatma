@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:">
+<title>Vedansh | Regional reading review</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f1e6;color:#382b24;margin:0;font:15px/1.6 system-ui,sans-serif}main,header>div{max-width:1120px;margin:auto;padding:22px 28px}header{background:#38241c;color:#fcf2e4}header>div,.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}header small{color:#e0b372;text-transform:uppercase;font-weight:650;letter-spacing:2px}h1{font:normal 29px Georgia,serif;margin:4px 0}h2{font-size:17px;margin:0 0 8px}p{margin:6px 0 12px}button,select,input,textarea,.upload{font:inherit;padding:9px 14px;border-radius:7px;background:#fffdf9;border:1px solid #cabeac;color:inherit;min-height:43px;max-width:100%}button,select,.upload{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:not(:disabled):hover,.upload:hover{border-color:#985227;filter:brightness(.96)}button.primary{background:#794323;border-color:#794323;color:white}header button,header .upload{color:#493629;background:#fff8eb}label{display:grid;gap:5px;font-weight:600;font-size:13px}input,select{font-size:15px;font-weight:400}section{border-radius:12px;margin:16px 0;background:#fffcf5;border:1px solid #e3d8c7;padding:21px}#book{width:100%}.grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}.source{font-size:18px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}.eng{font-size:16px;color:#584739}.cap{font-size:12px;font-weight:650;color:#83542b;letter-spacing:1.2px;text-transform:uppercase}textarea{display:block;font:19px/1.85 system-ui,sans-serif;background:white;resize:vertical;width:100%;min-height:240px;margin:10px 0 14px}#loc{word-break:break-word;color:#65432c}#notice{color:#843416;background:#f9e9d0;border-radius:6px;padding:8px 12px}#notice:empty{display:none}#num{width:85px}#msg{min-height:25px;margin:6px 0;color:#82481d}#ok{background:#235442;color:white}#state{font-weight:bold;color:#235442}details{font-size:14px;max-width:88ch;margin:12px 0}summary{cursor:pointer;color:#774523}kbd{font:inherit}#languages button[aria-pressed=true]{background:#543223;color:white}footer{font-size:13px;margin:18px 0;color:#715d4c}.grow{flex-grow:1;min-width:0}#count{font-size:14px}#languages{justify-content:flex-start;gap:6px}.gap{gap:7px}.note{font-size:14px}#editor{align-items:start}hr{border:none;border-top:1px solid #ebdecb;margin:18px 0}button:focus-visible,textarea:focus,select:focus,input:focus{outline:3px solid #b78942;outline-offset:2px}@media(max-width:760px){.grid{grid-template-columns:1fr;gap:8px}main,header>div{padding:16px}section{padding:15px}h1{font-size:24px}.bar{gap:7px}#languages button{padding:7px 9px}textarea{min-height:180px}.source{font-size:17px}}
+</style>
+<header><div><div><small>Vedansh &nbsp; / &nbsp; Editorial</small><h1>Regional reading review</h1></div>
+<div class="bar gap"><label class="upload">Open progress<input type=file id="upload" hidden accept=".json"></label><button id="save">Save progress</button></div></div></header>
+<main>
+<p><strong>Machine drafts for language review.</strong> Check names, negation, devotional context and completeness against the source. Only mark a translation reviewed after checking it. No recitation lines are editable.</p>
+<details><summary>How to review and export</summary><p>Select a reading and language. The reading list is ordered by source size. Numbers count the passages awaiting translation in this edition. Use the location above the text to find the original file and row. Previously translated languages are omitted.</p><p>Save progress before leaving the page. Open the saved JSON to resume on the same edition. Changes stay in memory until you save. A new edit clears the review mark for that language. Export includes only entries you marked reviewed. Run the import script from PR #849 on the export for validation.</p><p>Drafts were generated locally with IndicTrans2 from the available English meaning. Passages with Hindi alone used a machine-generated English intermediate. Compare these against the original Hindi. No draft here has been approved for publication. Flags are a partial automated check only.</p></details>
+<section>
+<div class="bar"><label class="grow">Reading<select id=book></select></label><label>Passage in this list<div><input type=number id=num min=1 value=1> &nbsp; <span id=total></span></div></label><div class="bar gap"><button id=previous>← Previous</button><button id=next>Next →</button></div></div>
+<hr>
+<div class="bar"><div id=languages class=bar></div><span id=count></span></div></section>
+<div class="bar"><span id=loc></span><button id=skip>Next unreviewed →</button></div>
+<section class=grid id=editor>
+<div><div class=cap>Hindi source</div><p id=hi class=source lang=hi></p><hr><div class=cap>English source</div><p id=en class="source eng" lang=en></p></div>
+<div><div class=bar><h2 id=language></h2><span id=state></span></div><p class=note id=notice></p><textarea id=target aria-label="Translation" spellcheck=false></textarea><div class=bar><button id=reset>Restore draft</button><button id=ok>Mark reviewed</button></div></div>
+</section>
+<div class=bar><label>Reviewer name<input id=by placeholder="Name for export"></label><button id=export class=primary>Export reviewed meanings</button></div>
+<div id=msg role=status aria-live=polite></div>
+<footer>Vedansh · Gujarati, Kannada, Marathi and Telugu · Draft review only · Original verse text stays unchanged</footer>
+</main>
+<script>
+'use strict';
+const books=/*INDEX*/,packs=/*PACKS*/,get=id=>document.getElementById(id);
+const languages={gu:'ગુજરાતી',kn:'ಕನ್ನಡ',mr:'मराठी',te:'తెలుగు'},scripts={gu:/[અ-હ]/,kn:/[ಅ-ಹ]/,mr:/[अ-ह]/,te:/[అ-హ]/};
+const names={gita:'Bhagavad Gita','gita-saar':'Gita Saar','bhagavatam':'Bhagavatam selections','garud-puran':'Garud Puran','valmiki-ramayan':'Valmiki Ramayana','ramcharitmanas':'Ramcharitmanas'};
+const notes={repeat:'Check for repeated words or clauses.',number:'Check numbers against the source.',script:'The draft may be missing or in another script.',length:'Check for extra or missing text.',latin:'Check for untranslated words.',source:'This appears to match the source.'};
+let book=Object.keys(books)[0],index=0,lang='gu',row=null,dirty=false,version=0,cache=new Map(),edits=new Map(),reviewed=0;
+const title=k=>names[k]||k.split('-').map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(' ');
+for(const k of Object.keys(books)) get('book').add(new Option(title(k)+' · '+books[k][0].toLocaleString('en-IN'),k));
+const status=s=>get('msg').textContent=s;
+async function read(b,i){
+ const n=books[b][1][Math.floor(i/300)];
+ if(!cache.has(n)){
+   const bytes=Uint8Array.from(atob(packs[n]),c=>c.charCodeAt(0));
+   const result=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+   if(cache.size>=4)cache.delete(cache.keys().next().value);
+   cache.set(n,result);
+ }
+ return cache.get(n)[i%300];
+}
+const key=()=>row[3]+lang;
+const approved=()=>edits.get(key())?.approved===true;
+function mark(){
+ get('state').textContent=approved()?'Reviewed':edits.has(key())?'Edited':'Draft';
+ get('ok').textContent=approved()?'Reopen':'Mark reviewed';
+ get('count').textContent=reviewed.toLocaleString('en-IN')+' translations reviewed';
+}
+function change(approve){
+ const id=key();reviewed+=Number(approve)-Number(approved());
+ const text=get('target').value.trim();
+ if(approve||text!==row[6][lang])edits.set(id,{book,position:index,file:row[0],index:row[1],source:row[3],language:lang,text,approved:approve});
+ else edits.delete(id);
+ dirty=true;mark();status('');
+}
+async function show(b,i,l){
+ const v=++version;
+ if(!Object.hasOwn(books,b)||!Number.isInteger(i)||i<0||i>=books[b][0]){get('num').value=index+1;return;}
+ const r=await read(b,i);if(v!==version)return;
+ book=b;index=i;row=r;lang=Object.hasOwn(r[6],l)?l:Object.keys(r[6])[0];
+ get('book').value=book;get('num').value=index+1;get('total').textContent='of '+books[b][0];get('num').max=books[b][0];
+ get('previous').disabled=index===0;get('next').disabled=index===books[b][0]-1;
+ get('hi').textContent=r[4]||'No Hindi gloss in this source.';get('en').textContent=r[5]||'No English gloss in this source.';
+ get('loc').textContent=r[0]+'  ·  '+r[2]+'  ·  row '+(r[1]+1);
+ get('notice').textContent=[!r[5]?'Hindi source only. Check the indirect translation carefully.':'',notes[r[7][lang]]||'',b==='garud-puran'?'Keep both paragraphs separated by one empty line.':''].filter(Boolean).join(' ');
+ get('languages').replaceChildren();
+ for(const k of Object.keys(languages)){
+   const btn=document.createElement('button');btn.type='button';btn.lang=k;btn.disabled=!Object.hasOwn(r[6],k);
+   btn.setAttribute('aria-pressed',String(k===lang));btn.textContent=languages[k];btn.onclick=()=>show(b,i,k);get('languages').append(btn);
+ }
+ get('language').textContent=languages[lang];get('target').lang=lang;get('target').value=edits.get(key())?.text??r[6][lang];
+ mark();status('');
+}
+get('target').oninput=()=>change(false);
+get('by').oninput=()=>{dirty=true};
+get('ok').onclick=()=>{
+ const t=get('target').value.trim();
+ if(!scripts[lang].test(t)||Object.keys(scripts).some(k=>lang!==k&&scripts[k].test(t)))return status('Use the selected language and check the script.');
+ if(book==='garud-puran'&&t.split('\n\n').filter(x=>x.trim()).length!==2)return status('Keep both paragraphs separated by one empty line.');
+ change(!approved());
+};
+get('reset').onclick=()=>{if(!edits.has(key())||confirm('Discard the edits and review mark for this translation?')){get('target').value=row[6][lang];change(false)}};
+get('next').onclick=()=>show(book,index+1,lang);
+get('previous').onclick=()=>show(book,index-1,lang);
+get('num').onchange=()=>show(book,Number(get('num').value)-1,lang);
+get('book').onchange=()=>show(get('book').value,0,lang);
+get('skip').onclick=async()=>{
+ const v=++version;
+ for(let j=1;j<=books[book][0];j++){
+   const i=(index+j)%books[book][0], r=await read(book,i);
+   if(version!==v)return;
+   if(Object.hasOwn(r[6],lang)&&!edits.get(r[3]+lang)?.approved)return show(book,i,lang);
+ }
+ status('No more unreviewed passages for this language in this reading.');
+};
+function download(name,data){
+ const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+get('save').onclick=()=>{download('Vedansh-progress.json',{format:'vedansh-progress-v1',reviewer:get('by').value,book,index,lang,edits:[...edits.values()]});dirty=false;status('Progress file prepared. Keep it to resume your review.')};
+get('export').onclick=()=>{
+ const reviewer=get('by').value.trim();
+ if(!reviewer)return status('Enter the reviewer name first.');
+ if(!reviewed)return status('No reviewed translations yet.');
+ const chosen=[...edits.values()].filter(e=>e.approved).map(({file,index,source,language,text})=>({file,index,source,language,text}));
+ download('Vedansh-reviewed.json',{format:'vedansh-reviewed-meanings-v1',reviewer,edits:chosen});
+ status('Prepared '+chosen.length+' reviewed translations. Save progress to keep incomplete edits.');
+};
+get('upload').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;e.target.value='';
+ if(dirty&&!confirm('Replace current edits with the saved progress?'))return;
+ try{
+ const p=JSON.parse(await file.text()),next=new Map();
+ if(p.format!=='vedansh-progress-v1'||!Array.isArray(p.edits)||!Object.hasOwn(books,p.book)||!Number.isInteger(p.index)||p.index<0||p.index>=books[p.book][0])throw Error();
+ for(const edit of p.edits){
+   const r=await read(edit.book,edit.position);
+   if(!Object.hasOwn(r[6],edit.language)||r[0]!==edit.file||r[1]!==edit.index||r[3]!==edit.source||typeof edit.text!=='string'||typeof edit.approved!=='boolean')throw Error();
+   next.set(edit.source+edit.language,edit);
+ }
+ edits=next;reviewed=[...edits.values()].filter(e=>e.approved).length;get('by').value=p.reviewer||'';dirty=false;
+ await show(p.book,p.index,p.lang);status('Saved progress restored.');
+ }catch{status('This progress file is invalid or belongs to another edition.');}
+};
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+show(book,0,lang).catch(()=>status('Open the downloaded HTML in a modern browser with gzip support.'));
+</script></html>

@@ -5,7 +5,7 @@ positive count upwards, breaking ties by stable ID. This ordering is for editori
 work only. Keep the library order, routes, bookmarks, reader positions and
 recitation lines as they are.
 
-## Draft coverage
+## Meanings in the app data
 
 | Reading group | Titles | Passages | New meanings | New instruction blocks |
 | --- | ---: | ---: | ---: | ---: |
@@ -38,24 +38,40 @@ are additional to the 2,086 new fields in the complete readings.
 
 ## Local language review
 
-The separate review archive contains machine drafts of outstanding meanings.
-Drafts may mistranslate negatives, names and devotional context. Check every
-translation against the source with a fluent reviewer. Keep the archive
-outside the app. Katha Vachan retains its Hindi manuscript. Where a full
+The regional-drafts directory beside this guide holds **unverified machine
+translations** for editorial review. IndicTrans2 translated supplied English
+glosses locally. Where only Hindi was supplied, it used an intermediate
+English translation. The drafts may misread names, reverse a negative or
+omit details. Verify each translation against the original and independent
+sources before import. Katha Vachan retains its Hindi manuscript. Where a full
 Bhagavatam verse has no sourced gloss, do not invent one.
 
-From `mobile/`, start a development session with the extracted preview folder.
+Each gzip file holds a JSON array of rows. A row contains the reading ID, source
+file, zero-based index, source fingerprint, language drafts and review warnings.
+The manifest lists counts by reading and language, plus SHA-256 for each part.
+A zero in a language column means those passages already have that edition.
+Only the review tool reads these files. They are outside the mobile project.
+
+Run from `mobile/`. Choose a new folder outside the repository. This command
+verifies every source fingerprint, checks that all four meanings are accounted
+for, and prepares both an offline editor and a development preview.
 
 ```sh
-VEDANSH_REGIONAL_PREVIEW="/absolute/path/to/preview" npx expo start --dev-client --clear
+node --import tsx scripts/prepare-regional-preview.mts "$HOME/Vedansh-review"
+VEDANSH_REGIONAL_PREVIEW="$HOME/Vedansh-review/preview" npx expo start --dev-client --clear
 ```
+
+Open `Vedansh-Regional-Review.html` from that folder in a modern browser.
+Select a title, passage and language. Check and edit each meaning before
+marking it reviewed. Save a progress file to resume work across sessions.
+A reviewer name is required to export checked edits.
 
 The preview uses a manifest of source and translation checksums. Only development
 requests can add missing regional meaning fields. Valmiki uses the JSON chapters
 for these requests so a prebuilt asset cannot mask the edits. Normal sessions
 and release requests retain the configured corpus delivery. Restart without
-the variable before testing reviewed changes. The browser editor operates
-independently of Metro. Save progress there before closing the page.
+the variable before testing reviewed changes. Edits in the browser stay separate
+from Metro until exported and imported.
 
 Export just the reviewed passages from the editor. Run the validation command
 on the export and inspect its totals. On a clean branch, repeat with `--write`
