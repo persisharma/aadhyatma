@@ -130,7 +130,7 @@ appId: com.prashantsharma.vedansh
 - takeScreenshot: a2-vaishno-closing-hi
 - tapOn: "Back to home"
 - waitForAnimationToEnd
-- assertVisible: "Vaishno Devi Chalisa\\..*Tap to open\\."
+- assertVisible: "Vaishno Devi Chalisa\\..*Tap to open\\.(, [0-9]+ percent read, [0-9]+ full readings)?"
 # A1: distinct payload, language toggle, closing stanza and Back route.
 - scrollUntilVisible:
     element:
@@ -159,7 +159,7 @@ appId: com.prashantsharma.vedansh
 - takeScreenshot: a1-shani-closing-hi
 - tapOn: "Back to home"
 - waitForAnimationToEnd
-- assertVisible: "Shani Chalisa\\..*Tap to open\\."
+- assertVisible: "Shani Chalisa\\..*Tap to open\\.(, [0-9]+ percent read, [0-9]+ full readings)?"
 # A3: distinct payload, language toggle, closing stanza and Back route.
 - scrollUntilVisible:
     element:
@@ -188,7 +188,7 @@ appId: com.prashantsharma.vedansh
 - takeScreenshot: a3-santoshi-closing-hi
 - tapOn: "Back to home"
 - waitForAnimationToEnd
-- assertVisible: "Santoshi Mata Chalisa\\..*Tap to open\\."
+- assertVisible: "Santoshi Mata Chalisa\\..*Tap to open\\.(, [0-9]+ percent read, [0-9]+ full readings)?"
 # A4: distinct payload, language toggle, closing stanza and Back route.
 - scrollUntilVisible:
     element:
@@ -217,7 +217,7 @@ appId: com.prashantsharma.vedansh
 - takeScreenshot: a4-kali-closing-hi
 - tapOn: "Back to home"
 - waitForAnimationToEnd
-- assertVisible: "Kali Chalisa\\..*Tap to open\\."
+- assertVisible: "Kali Chalisa\\..*Tap to open\\.(, [0-9]+ percent read, [0-9]+ full readings)?"
 # A5: distinct payload, language toggle, closing stanza and Back route.
 - scrollUntilVisible:
     element:
@@ -246,7 +246,7 @@ appId: com.prashantsharma.vedansh
 - takeScreenshot: a5-radha-closing-hi
 - tapOn: "Back to home"
 - waitForAnimationToEnd
-- assertVisible: "Radha Chalisa\\..*Tap to open\\."
+- assertVisible: "Radha Chalisa\\..*Tap to open\\.(, [0-9]+ percent read, [0-9]+ full readings)?"
 # Scroll back up so the reader opens from Hanuman Chalisa at the top.
 - scrollUntilVisible:
     element:
