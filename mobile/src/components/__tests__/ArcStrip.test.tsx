@@ -180,7 +180,7 @@ describe('ArcStrip', () => {
     expect(text).toContain('Today is day 2 of 6');
     expect(has(tree, 'arc-duration-chooser')).toBe(false);
     await act(async () => byId(tree, 'arc-slot-1').props.onPress());
-    expect(onOpenRule).toHaveBeenCalledWith('dhanteras');
+    expect(onOpenRule).toHaveBeenCalledWith('dhanteras', d(2026, 11, 6).getTime());
     // The current rule's own slot is not a button; the gap day has no rule to open.
     expect(byId(tree, 'arc-slot-3').props.onPress).toBeUndefined();
     expect(byId(tree, 'arc-slot-2').props.onPress).toBeUndefined();

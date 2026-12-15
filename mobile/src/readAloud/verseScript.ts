@@ -27,10 +27,13 @@ export type ReadAloudChunk = {
   id: string;
   text: string;
   part: SpokenPart;
+  language?: Lang;
 };
 
 export type BuildScriptOptions = {
   readMeaning: boolean;
+  /** Exact text selected by the page, including its per-verse fallback. */
+  resolvedMeaning?: string;
   readCommentary: boolean;
   /** Hard ceiling per utterance. Android's `speak()` throws above ~4000 chars. */
   maxChars: number;
@@ -131,7 +134,8 @@ export function buildVerseScript(
   if (opts.readMeaning) {
     // Authored native meanings are passed through, so gu/kn speak the verified
     // Gujarati/Kannada prose the page shows rather than a re-scripted fallback.
-    push(
+    if (opts.resolvedMeaning !== undefined) push('meaning', opts.resolvedMeaning);
+    else push(
       'meaning',
       meaningByLang(lang, verse.meaningHi, verse.meaningEn, {
         gu: verse.meaningGu,

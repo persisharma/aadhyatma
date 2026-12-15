@@ -70,7 +70,7 @@ const DOT_COUNT = 5;
 
 export default function SundarkandReaderScreen({ navigation, route }: Props) {
   const { colors } = useTheme();
-  const { lang } = useGitaLanguage();
+  const { lang, reading } = useGitaLanguage();
   const { addBookmark, removeBookmark, isBookmarked, bookmarks } = useBookmarks();
   const { setProgress } = useReadingProgress(route.params?.initialIndex ?? 0, route.params?.openedBeforeHydration);
   const { share, busy: shareBusy } = useShare();
@@ -123,6 +123,7 @@ export default function SundarkandReaderScreen({ navigation, route }: Props) {
   // Called before the null-chapter early return below, so hook order stays stable;
   // with no chapter it simply has zero pages to speak.
   const { readAloud, autoSlide } = useReaderPlayback({
+    reading,
     sourceId: 'sundarkand',
     data,
     offset,

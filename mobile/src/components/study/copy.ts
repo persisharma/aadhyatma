@@ -301,6 +301,8 @@ export const copy = {
     te: 'వ్రతం రోజు',
   },
   parana: { en: 'Parana', hi: 'पारण', gu: 'પારણું', kn: 'ಪಾರಣೆ', mr: 'पारण', te: 'పారణ' },
+  yesterday: { en: 'Yesterday', hi: 'बीता कल', gu: 'ગઈકાલે', kn: 'ನಿನ್ನೆ', mr: 'काल', te: 'నిన్న' },
+  tomorrow: { en: 'Tomorrow', hi: 'कल', gu: 'આવતીકાલે', kn: 'ನಾಳೆ', mr: 'उद्या', te: 'రేపు' },
   today: { en: 'Today', hi: 'आज', gu: 'આજે', kn: 'ಇಂದು', mr: 'आज', te: 'ఈ రోజు' },
   guide: {
     en: 'How to observe',

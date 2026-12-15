@@ -43,7 +43,7 @@ const NO_VERSES: BhajanVerse[] = [];
  */
 export default function BhajanReaderScreen({ navigation, route }: Props) {
   const { colors, typography } = useTheme();
-  const { lang } = useGitaLanguage();
+  const { lang, reading } = useGitaLanguage();
   const { addBookmark, removeBookmark, isBookmarked, bookmarks } = useBookmarks();
   const { setProgress } = useReadingProgress(route.params?.initialIndex ?? 0);
   const { share, busy: shareBusy } = useShare();
@@ -58,6 +58,7 @@ export default function BhajanReaderScreen({ navigation, route }: Props) {
 
   // Hooks run before the missing-payload exit below (rules of hooks).
   const { readAloud, autoSlide } = useReaderPlayback({
+    reading,
     sourceId,
     data: verses,
     offset: 0,
