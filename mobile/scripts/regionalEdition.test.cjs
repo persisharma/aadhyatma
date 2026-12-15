@@ -65,7 +65,26 @@ test('production data resolves real source pairs across study, prose, speech and
     const adharma = { gu: 'અધર્મ', kn: 'ಅಧರ್ಮ', mr: 'अधर्म', te: 'అధర్మ' };
     assert.equal(gita[31].number, 32);
     assert.ok(verseMeaningByLang(lang, gita[31]).includes(adharma[lang]), lang);
+    // Check the reader's actual label and language picker sample, not just script presence.
+    const shortLived = { gu: 'કાયમી નથી', kn: 'ಶಾಶ್ವತವಲ್ಲ', mr: 'क्षणभंगुर आहे', te: 'శాశ్వతం కాదు' };
+    const sesame = { gu: 'તલ', kn: 'ಎಳ್ಳು', mr: 'तीळ', te: 'నువ్వులు' };
+    assert.equal(contentByLang(lang, 'अनित्य है', 'Impermanent'), shortLived[lang]);
+    assert.equal(contentByLang(lang, 'तिल', 'Tila'), sesame[lang]);
+    const transient = { gu: 'કાયમી નથી', kn: 'ಶಾಶ್ವತವಲ್ಲ', mr: 'क्षणभंगुर', te: 'శాశ్వతం కావు' };
+    const chapter = require('../src/data/gita/chapter-02.json').verses;
+    assert.equal(chapter[13].number, 14);
+    assert.ok(verseMeaningByLang(lang, chapter[13]).includes(transient[lang]), lang);
+    assert.ok(commentaryByLang(lang, chapter[13].commentaryHi, chapter[13].commentaryEn)
+      .some(line => line.includes(transient[lang])), lang);
     const options = { script: 'hi', meaning: lang, fallback: 'en' };
+    const sample = chapter[46];
+    const karma = { gu: 'કર્મ', kn: 'ಕರ್ಮ', mr: 'कर्म', te: 'కర్మ' };
+    assert.equal(sample.number, 47);
+    const preview = readingFor(sample, 'hi', options);
+    assert.equal(preview.actual, lang);
+    assert.equal(preview.script, 'hi');
+    assert.ok(preview.meaning.includes(karma[lang]), lang);
+    assert.equal(preview.meaning, verseMeaningByLang(lang, sample));
     for (const [i, source] of original.entries()) {
       const item = withMeaningFallback(source);
       assert.equal(verseMeaningByLang(lang, item), expected[i][field]);

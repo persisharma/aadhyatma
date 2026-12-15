@@ -852,14 +852,14 @@
     },
     "gita/chapter-01.json": {
       "source": "109ecca22e64bd87fd55841ef4ea75cc58f85b400c1cc3f688735d47f8d76c90",
-      "sha256": "f528a4480eae9460085b0e29b025182e742acb33686bbe225886b3487e69b93c",
+      "sha256": "4d609d5f0bfc2693045a0ccf8397d3f334b550b783773589bd5f789094a76899",
       "parts": [
         "gita.json.gz"
       ]
     },
     "gita/chapter-02.json": {
       "source": "e77abc4e2c41a90f0f4f434143473694865d92b91bbd010d281ca740071def8a",
-      "sha256": "bf43f522bcf9495b7524988e525dc776a3a6d054671069e93b6ced415859aa70",
+      "sha256": "42dc9b7851c8c853ec6d7468deba7fff35b96a36b33c344501c1044415dada81",
       "parts": [
         "gita.json.gz"
       ]
@@ -873,7 +873,7 @@
     },
     "gita/chapter-04.json": {
       "source": "ff07d49aceae9e55785d1c7cdec71026581cbdfa46b487cbdd749d9daf5aedda",
-      "sha256": "666b025e7e795db1f87e5a8a7aba22e7da320e18531854e3235988a6a7080495",
+      "sha256": "8b5ede61f2110e29391d0998c56a38ca5093026a99fc499dcc436168fba41850",
       "parts": [
         "gita.json.gz"
       ]
@@ -887,7 +887,7 @@
     },
     "gita/chapter-06.json": {
       "source": "8a3850665e878ff9c8a811d0ab7818c9ab29688e7523f82cb07a9fb55c19adfb",
-      "sha256": "0f700707f0c7ba977868ea204cb48f141bbfa1ce721e4c2091c4fc4a60a6b376",
+      "sha256": "87809c241eb8ece3feb2469812a6faefe700bb72ca836397fb922eba88d69739",
       "parts": [
         "gita.json.gz"
       ]
@@ -908,7 +908,7 @@
     },
     "gita/chapter-09.json": {
       "source": "c776d99650fc83f46919e434e486fed8001374cbb564b06cc8717c075fe80b35",
-      "sha256": "9d6d41008b5eb4af846ed4f492c80df56aa02aa48e06eff137993a76c0ac9659",
+      "sha256": "51791e251891cac14c8c836dce81c1a6b794ca5ac8a603674fac91ab54b14701",
       "parts": [
         "gita.json.gz"
       ]
@@ -936,7 +936,7 @@
     },
     "gita/chapter-13.json": {
       "source": "a23eff7fc28b3ea6832f1769a071e0c4c71756e0a42640425f9b86edc6cf6ec1",
-      "sha256": "aa545c0a04f26d386158c8efebfffff99ba333e70f2665c718d1a6d1047186a4",
+      "sha256": "52cdfe17baefb6a5ea3fda44bd9176df063c71dc619b9e65b2c9581eb5871ac5",
       "parts": [
         "gita.json.gz"
       ]
@@ -950,7 +950,7 @@
     },
     "gita/chapter-15.json": {
       "source": "8b9cbb7c27335699296cb4305b45aad62b5fd8e1dec3ab4125528640ce1c2fc1",
-      "sha256": "d752e17469d80b1caaaef5fdd3940eead4bc8e53c0e7f09a9cd00b78f725691a",
+      "sha256": "4d08d6fb3a0415fc5d97b05f001104872fe4855b2dd43dc6ce7a8eb45d4e86d4",
       "parts": [
         "gita.json.gz"
       ]

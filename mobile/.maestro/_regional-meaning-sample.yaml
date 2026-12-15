@@ -1,0 +1,17 @@
+appId: com.prashantsharma.vedansh
+---
+- scrollUntilVisible:
+    element: { id: choose-meaning }
+    direction: UP
+- tapOn: { id: choose-meaning }
+- scrollUntilVisible:
+    element: { text: "${LANGUAGE}" }
+    centerElement: true
+- tapOn: "${LANGUAGE}"
+- scrollUntilVisible:
+    element: { text: "(?s)कर्मण्येवाधिकारस्ते.*" }
+- assertVisible: "(?s)कर्मण्येवाधिकारस्ते.*"
+- scrollUntilVisible:
+    element: { text: "${START}.*" }
+- assertVisible: "${START}.*"
+- takeScreenshot: "e2e-shots/meaning-2-47-${LANGUAGE}"

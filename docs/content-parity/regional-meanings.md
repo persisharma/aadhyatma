@@ -124,12 +124,16 @@ used Roman numerals. The compiler applies corrections in memory.
 The subsequent proofreading pass is stored in `regional-review/proofreading.json`.
 Each row identifies a part, row, language and paragraph, then the SHA-256 of
 the text after the decisions above, the prefix and suffix lengths to retain
-(in UTF-16 code units), and the replacement between them. These 1,883 edits
+(in UTF-16 code units), and the replacement between them. These 2,237 edits
 cover terminology, names, citations and mistranslated explanations across
 all four languages. They cannot clear any of the 200 original flags. The
 compiler checks the prior wording before applying each edit and includes
 both files in its cache key. The Gita 18.32 test checks that the meaning
-retains the distinction between dharma and adharma.
+retains the distinction between dharma and adharma. The 2.14 regression checks
+impermanence in the Gita Saar heading, verse meaning and commentary. The
+2.47 preview and Pitru sesame label also exercise the compiled edition.
+Run `maestro test .maestro/regional-meaning-smoke.yaml` from `mobile/` on the
+installed app to verify all four 2.47 meanings with the Devanagari verse.
 
 For Valmiki 3.11.58, the regional citation follows the actual book, sarga and
 passage ID. The supplied English [4-11-58] remains intact. The Gita review

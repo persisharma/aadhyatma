@@ -2,27 +2,20 @@
 title: Reading Languages (hi/en/gu/kn/mr/te)
 type: concept
 sources: [docs/content-parity/regional-meanings.md, docs/superpowers/specs/2026-11-24-telugu-marathi-language-support-design.md, mobile/src/widgets/contract.ts, mobile/src/data/comicBooks/index.ts, mobile/src/data/kidsStories/index.ts, mobile/src/data/gita/language.tsx, mobile/src/components/OnboardingSetupSheet.tsx, mobile/src/contexts/TourContext.tsx, mobile/src/utils/transliterate.ts, mobile/src/utils/localize.ts, mobile/src/utils/langType.ts, mobile/src/utils/titleByLanguage.ts, mobile/src/components/LanguageToggle.tsx, mobile/src/theme/typography.ts, mobile/src/data/__tests__/contentCorrectness.test.ts, mobile/.translations/, docs/superpowers/specs/2026-06-13-gujarati-kannada-language-support-design.md, docs/superpowers/specs/2026-06-25-native-gukn-scaleout-progress.md, mobile/src/utils/kannadaTextKitSafe.ts]
-last_verified_date: 2026-12-14
+last_verified_date: 2026-12-15
 confidence: high
 status: current
 ---
 
 ## Summary
 
-**Marathi + Telugu (2026-11-24).** `Lang` is now `'hi' | 'en' | 'gu' | 'kn' | 'mr' | 'te'`. Telugu is a third
-re-scripted language (`toTelugu`, ISO-15919, cross-checked against sanscript over 103,517 corpus strings — zero
-disagreements where sanscript emits Telugu) with bundled Noto Serif Telugu and `verseTelugu`/`meaningTelugu` tokens.
-Marathi is Devanagari: `transliterateDevanagari(x, 'mr')` is the identity, it uses every Hindi font/token/metric, and
-its meaning falls back to `meaningHi`. UI chrome is hand-authored in all six (`LocalizedStrings` requires mr/te).
-Use `isDevanagariLang` (hi+mr) and `isRescriptLang` (gu/kn/te), never `lang === 'hi'`. Fallbacks: kids stories mr→Hindi,
-te→English (`storyText`); comic `comicLanguage` mr→hi, te→en with `ComicLanguageNotice`; the native widget payload stays
-on hi/en/gu/kn (`widgetLocale` maps mr/te→hi — native decoders reject other locales) while in-app previews re-script via
-`widgetText`/`widgetLines`. Telugu metrics borrow Kannada's (Telugu shapes ~11% narrower, so wraps over-count).
-
-One reading preference covers all six languages. `useGitaLanguage()` persists it at
-`@vedansh/language` and defaults to Hindi. `GitaLang` remains an alias of `Lang`.
-[Regional meanings in reading order](../../docs/content-parity/regional-meanings.md)
-records draft coverage, the source review still required and the next size group.
+The six app languages share one preference in `@vedansh/language` (Hindi by default).
+The reader can override script, meaning and fallback in `@vedansh/reading-options-v1`.
+Marathi shares Devanagari with Hindi. Gujarati, Kannada and Telugu have their own
+verse scripts. The [offline edition](../../docs/content-parity/regional-meanings.md)
+supplies regional prose and labels independently of the recitation script.
+Native widgets still use their four-language contract. In-app reading preferences
+do not extend the platform decoders.
 
 ## Details
 
@@ -50,20 +43,20 @@ confirming Noto Serif Kannada renders U+0C81/U+0CBC.
 - `contentByLang(lang, hi, en)` looks up the exact pair in `regionalLabels` and `regionalText` before
   using the existing script fallback for unlisted titles and terms.
 - `verseMeaningByLang(lang, row)` passes regional meanings to `meaningByLang`.
-  Hindi and English keep their original glosses. Missing Gujarati, Kannada and Telugu
+  Hindi and English keep their original glosses. Check the offline edition before falling back. Without a reader override, missing Gujarati, Kannada and Telugu
   fields use Hindi in the selected script. Missing Marathi fields use Hindi.
 - `commentaryByLang` checks authored bodies and bilingual paragraph pairs before falling back.
   An edit to either source or a paragraph boundary stops a match. The reading controls
   choose the verse script and meaning language independently.
 - [Offline language review](../../docs/content-parity/regional-meanings.md) covers
-  development-only meaning and prose overlays. Release requests always skip them.
+  the verified input hashes and correction records. Production builds compile the pinned edition. External previews are development-only.
 - `verseLinesByLang` preserves the recitation wording and existing script choices.
 
 **Native meaning override gate** (2026-06-26): Completed sections carry optional `meaningGu` and
 `meaningKn` in content JSON, with provenance in `mobile/.translations/<section>.fusion.json`.
 `contentCorrectness.test.ts` pins the completed native set so every row has both native fields and
 the fusion artifact cites at least two Gujarati and two Kannada verification sources. Incomplete
-sections deliberately omit native fields and continue to fall back to transliteration.
+sections omit native fields and consult the offline edition before the script fallback.
 
 **First-run selection** (2026-07-30): the language is no longer left at its `'hi'` default until the
 user finds Settings. The first-launch feature tour ends on the More hub's **Language** and **Reading
