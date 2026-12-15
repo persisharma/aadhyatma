@@ -1752,3 +1752,5 @@ The Home Instagram feed is served by a Cloudflare Worker (`scripts/instagram/fee
 The feed publisher renews the 60-day Instagram token weekly and keeps the newest one AES-256-GCM encrypted in the feed KV namespace (`instagram-token-v1`, key from the `INSTAGRAM_TOKEN_KEY` environment secret). The GitHub secret `INSTAGRAM_ACCESS_TOKEN` only seeds the first run. See [Token renewal](../docs/proposals/home-instagram-card.md#token-renewal).
 
 ## [2026-12-15] ingest | Android selected-language rendering, Library reader routes and keyboard-aware Back checks in concepts/languages.md and runbooks/e2e-verification.md
+
+## [2026-12-15] ingest | Panchang location search resets after selection and Android Search Back targets the app control

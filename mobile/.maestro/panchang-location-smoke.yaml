@@ -20,7 +20,7 @@
 #     its child text: "Location: <city>" (a bordered chip + ⌄ chevron).
 #   - City rows expose accessibilityLabel "<NameEn>" ("<NameEn>, selected" for
 #     the active one); the search field exposes "Search city, village or pincode".
-#   - Village rows render "<Name> · <District>" as their title text.
+#   - Village rows announce the name, district, state and pincode.
 #   - SELECTOR COLLISION: the search TextInput's *value* is matchable text too,
 #     so typing the full "Delhi" makes `tapOn: "Delhi"` ambiguous — it resolves
 #     to the field (rendered above the list) and pops the iOS edit menu instead
@@ -124,7 +124,8 @@ appId: com.prashantsharma.vedansh
 - hideKeyboard
 - waitForAnimationToEnd
 - assertVisible: "Towns & villages"
-- tapOn: "Kothimir · .*"
+- takeScreenshot: e2e-shots/location-village-results
+- tapOn: "Kothimir, .*pincode 504273"
 - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: ".*Kothimir · 504273.*"

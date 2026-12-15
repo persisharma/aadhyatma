@@ -14,7 +14,7 @@ appId: com.prashantsharma.vedansh
     element: { text: 'Chalisa\..*Tap to open\.' }
     centerElement: true
 - tapOn: 'Chalisa\..*Tap to open\.'
-- tapOn: 'Hanuman Chalisa\..*Tap to open\.'
+- tapOn: 'Hanuman Chalisa\..*Tap to open\.(, [0-9]+ percent read, [0-9]+ full readings)?'
 - extendedWaitUntil:
     visible: { id: lang-toggle-en }
     timeout: 15000

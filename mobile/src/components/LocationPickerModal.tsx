@@ -94,6 +94,8 @@ export default function LocationPickerModal({ visible, onClose }: {
   const closePicker = () => {
     pickerSession.current++;
     cancelDeviceLocation();
+    // The modal stays mounted between city changes.
+    setQuery('');
     onClose();
   };
 

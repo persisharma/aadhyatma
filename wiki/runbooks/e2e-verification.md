@@ -101,7 +101,7 @@ Use this when a flow declares `appId: com.prashantsharma.vedansh`:
 
 ### Android language and reader checks
 
-Use the release bundle for the offline edition. Run `language-grid.yaml` with `-e PICKER_SIZE=Standard` and `-e PICKER_SIZE=Large`. Inspect the name beside the checkmark, then confirm persistence on relaunch. Use `_open-reading-library.yaml` from Home and the `library-granth-<id>` tiles for book journeys. After reading a verse, address Gita chapter rows by ID because their accessibility values may include progress. Dismiss the Android keyboard before matching the app's Back control.
+Use the release bundle for the offline edition. Run `language-grid.yaml` with `-e PICKER_SIZE=Standard` and `-e PICKER_SIZE=Large`. Inspect the name beside the checkmark, then confirm persistence on relaunch. Use `_open-reading-library.yaml` from Home and the `library-granth-<id>` tiles for book journeys. After reading a verse, address Gita chapter rows by ID because their accessibility values may include progress. Use `search-back` for the app’s Search Back button. Android may show its own Back action or dismiss Search if the keyboard is already hidden.
 
 ### Android embedded release proof
 
