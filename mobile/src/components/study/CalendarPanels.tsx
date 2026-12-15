@@ -171,7 +171,7 @@ export function DateExplanation({
 }) {
   const { lang } = useGitaLanguage();
   const t = useCopy();
-  const [sources, setSources] = useState(false);
+  const [detailsOpen, setDetailsOpen] = useState(false);
 
   const info = occasionAnchor(rule, p);
   if (!info) return null;
@@ -243,11 +243,11 @@ export function DateExplanation({
           icon="book"
           title={t('rule')}
           detail={'Vedansh Panchang · ' + place}
-          expanded={sources}
-          onPress={() => setSources(!sources)}
+          expanded={detailsOpen}
+          onPress={() => setDetailsOpen(!detailsOpen)}
         />
       </Panel>
-      {sources && (
+      {detailsOpen && (
         <Panel>
           <Label>
             {text('सूर्योदय', 'Sunrise')} {formatClock(p.sunrise)} · {text('सूर्यास्त', 'Sunset')}{' '}
