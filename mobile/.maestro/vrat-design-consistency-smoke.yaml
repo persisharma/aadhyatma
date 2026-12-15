@@ -53,9 +53,15 @@ appId: com.prashantsharma.vedansh
 - assertVisible: { id: "katha-search" }
 - takeScreenshot: e2e-shots/vrat-design-katha
 - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
+- waitForAnimationToEnd
+# Returning can restore the catalog at the top or at the previous tile.
+- scrollUntilVisible:
+    element: { id: catalog-search }
+    direction: UP
 - scrollUntilVisible:
     element: { text: "Festivals,.*" }
-    direction: UP
+    direction: DOWN
+    centerElement: true
 - tapOn: "Festivals,.*"
 - waitForAnimationToEnd
 - assertVisible: "Area: all"
