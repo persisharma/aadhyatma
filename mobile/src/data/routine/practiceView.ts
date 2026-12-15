@@ -6,12 +6,11 @@
  *
  * Numerals stay Western in every language, matching the existing screen
  * (`{done}/{total}`); only the surrounding words vary. Each helper takes the
- * reading `lang` and routes through `contentByLang`, so Gujarati/Kannada show the
- * Hindi wording re-scripted (the app-wide gu/kn policy), not English.
+ * reading language and selects authored copy.
  */
 
 import type { Lang } from '@/data/gita/language';
-import { contentByLang } from '@/utils/localize';
+import { contentByLang, pick } from '@/utils/localize';
 
 export type PracticeSummary = {
   /** Headline, e.g. "4 of 6" or "6 of 6 offered". */
@@ -28,19 +27,31 @@ export function practiceSummary(doneCount: number, total: number, lang: Lang): P
   if (allDone) {
     return {
       allDone: true,
-      big: contentByLang(lang, `${total} में से ${total} अर्पित`, `${total} of ${total} offered`),
-      sub: contentByLang(lang, 'आज की साधना पूर्ण', "Today's practice is complete"),
+      big: pick(lang, {
+        hi: `${total} में से ${total} अर्पित`, en: `${total} of ${total} offered`,
+        gu: `${total}માંથી ${total} અર્પણ કર્યાં`, kn: `${total} ರಲ್ಲಿ ${total} ಅರ್ಪಿಸಲಾಗಿದೆ`,
+        mr: `${total} पैकी ${total} अर्पण केले`, te: `${total}లో ${total} సమర్పించారు`,
+      }),
+      sub: pick(lang, {
+        hi: 'आज की साधना पूर्ण', en: "Today's practice is complete",
+        gu: 'આજની સાધના પૂરી થઈ', kn: 'ಇಂದಿನ ಸಾಧನೆ ಪೂರ್ಣಗೊಂಡಿದೆ',
+        mr: 'आजची साधना पूर्ण झाली', te: 'నేటి సాధన పూర్తయింది',
+      }),
     };
   }
   const remaining = Math.max(0, total - doneCount);
   return {
     allDone: false,
-    big: contentByLang(lang, `${total} में से ${doneCount}`, `${doneCount} of ${total}`),
-    sub: contentByLang(
-      lang,
-      `${remaining} पाठ शेष`,
-      `${remaining} reading${remaining === 1 ? '' : 's'} remaining`
-    ),
+    big: pick(lang, {
+      hi: `${total} में से ${doneCount}`, en: `${doneCount} of ${total}`,
+      gu: `${total}માંથી ${doneCount}`, kn: `${total} ರಲ್ಲಿ ${doneCount}`,
+      mr: `${total} पैकी ${doneCount}`, te: `${total}లో ${doneCount}`,
+    }),
+    sub: pick(lang, {
+      hi: `${remaining} पाठ शेष`, en: `${remaining} reading${remaining === 1 ? '' : 's'} remaining`,
+      gu: `${remaining} પાઠ બાકી`, kn: `ಇನ್ನೂ ${remaining} ಪಾಠ ಬಾಕಿ`,
+      mr: `${remaining} पाठ बाकी`, te: `ఇంకా ${remaining} పాఠాలు`,
+    }),
   };
 }
 
@@ -60,8 +71,11 @@ export function formatOfferedTime(ms: number | undefined): string | null {
 export function offeredTail(done: boolean, doneAt: number | undefined, lang: Lang): string {
   if (!done) return contentByLang(lang, 'पढ़ने के लिए टैप करें', 'Tap to read');
   const t = formatOfferedTime(doneAt);
-  if (t) return contentByLang(lang, `${t} · अर्पित`, `offered ${t}`);
-  return contentByLang(lang, 'अर्पित', 'offered');
+  const offered = pick(lang, {
+    hi: 'अर्पित', en: 'offered', gu: 'અર્પણ કર્યું', kn: 'ಅರ್ಪಿಸಲಾಗಿದೆ', mr: 'अर्पण केले', te: 'సమర్పించారు',
+  });
+  if (!t) return offered;
+  return lang === 'en' ? `${offered} ${t}` : `${t} · ${offered}`;
 }
 
 export type MalaBeads = {
@@ -87,6 +101,14 @@ export function malaBeads(streak: number, capacity = 7): MalaBeads {
 
 /** Label beside the mala, e.g. "7 day mala" / "start your mala today". */
 export function malaLabel(streak: number, lang: Lang): string {
-  if (streak <= 0) return contentByLang(lang, 'आज से माला आरम्भ करें', 'Start your mala today');
-  return contentByLang(lang, `${streak} दिन की माला`, `${streak} day mala`);
+  if (streak <= 0) return pick(lang, {
+    hi: 'आज से माला आरम्भ करें', en: 'Start your mala today',
+    gu: 'આજે માળા શરૂ કરો', kn: 'ಇಂದೇ ಮಾಲೆ ಆರಂಭಿಸಿ',
+    mr: 'आजच माळ सुरू करा', te: 'ఈరోజే మాల ప్రారంభించండి',
+  });
+  return pick(lang, {
+    hi: `${streak} दिन की माला`, en: `${streak} day mala`,
+    gu: `${streak} દિવસની માળા`, kn: `${streak} ದಿನಗಳ ಮಾಲೆ`,
+    mr: `${streak} दिवसांची माळ`, te: `${streak} రోజుల మాల`,
+  });
 }

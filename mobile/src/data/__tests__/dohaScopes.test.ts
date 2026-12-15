@@ -22,6 +22,10 @@ test('Daily Bhakti serves all eight canonical dohas with complete meanings', () 
       assert.deepEqual(pooled.textEn, v.linesEn);
       assert.equal(pooled.meaningHi, v.meaningHi);
       assert.equal(pooled.meaningEn, v.meaningEn);
+      for (const key of ["meaningGu", "meaningKn", "meaningMr", "meaningTe"] as const) {
+        assert.ok(v[key]?.trim());
+        assert.equal(pooled[key], v[key]);
+      }
       assert.deepEqual(segment.find(i), pooled);
     });
   }

@@ -18,17 +18,22 @@ describe('pick (UI chrome strings — all four hand-authored)', () => {
   });
 });
 
-describe('contentByLang (titles/labels — gu/kn derive from Devanagari)', () => {
+describe('contentByLang (native labels and script fallback)', () => {
   test('hi and en pass through unchanged', () => {
     expect(contentByLang('hi', 'भगवद् गीता', 'Bhagavad Gita')).toBe('भगवद् गीता');
     expect(contentByLang('en', 'भगवद् गीता', 'Bhagavad Gita')).toBe('Bhagavad Gita');
   });
 
-  test('gu/kn transliterate the Devanagari source', () => {
+  test('gu/kn retain the original script fallback for unmatched titles', () => {
     expect(contentByLang('gu', 'भगवद् गीता', 'Bhagavad Gita')).toBe('ભગવદ્ ગીતા');
     expect(contentByLang('kn', 'भगवद् गीता', 'Bhagavad Gita')).toBe('ಭಗವದ್ ಗೀತಾ');
+    expect(contentByLang('kn', 'चौपाई · ९', 'Chaupai · 8')).toBe('ಚೌಪಾಈ · ೯');
+  });
+
+  test('matched captions use local spelling and digits while recitation stays unchanged', () => {
     expect(contentByLang('gu', 'श्लोक · १.१', 'Shloka · 1.1')).toBe('શ્લોક · ૧.૧');
-    expect(contentByLang('kn', 'चौपाई · ९', 'Chaupai · 9')).toBe('ಚೌಪಾಈ · ೯');
+    expect(contentByLang('kn', 'चौपाई · ९', 'Chaupai · 9')).toBe('ಚೌಪಾಯಿ · ೯');
+    expect(verseLinesByLang('kn', ['चौपाई · ९'], ['Chaupai · 9'])).toEqual(['ಚೌಪಾಈ · ೯']);
   });
 });
 

@@ -1,3 +1,4 @@
+import { regionalMeanings } from '@/utils/regionalMeanings';
 import { library } from './texts';
 import { getGitaChapter, gitaChaptersManifest } from './gita';
 import { BHAGAVATAM_ID, bhagavatamSelections, getBhagavatamChapter, getBhagavatamVerseReference } from './bhagavatam';
@@ -25,6 +26,10 @@ export type UniformVerse = {
   textEn: string[];
   meaningHi: string;
   meaningEn: string;
+  meaningGu?: string;
+  meaningKn?: string;
+  meaningMr?: string;
+  meaningTe?: string;
   labelHi?: string;
   labelEn?: string;
 };
@@ -53,6 +58,10 @@ type ShlokaVerse = {
   linesEn: string[];
   meaningHi: string;
   meaningEn: string;
+  meaningGu?: string;
+  meaningKn?: string;
+  meaningMr?: string;
+  meaningTe?: string;
 };
 type ShlokaChapter = { chapter: number; verses: ShlokaVerse[] };
 type ShlokaSource = {
@@ -68,6 +77,10 @@ type PadaVerse = {
   linesEn: string[];
   meaningHi: string;
   meaningEn: string;
+  meaningGu?: string;
+  meaningKn?: string;
+  meaningMr?: string;
+  meaningTe?: string;
 };
 type PadaChapter = { chapter: number; verses: PadaVerse[] };
 type PadaSource = {
@@ -186,6 +199,7 @@ function commentaryVerse(chapterNumber: number, verseIndex: number, sourceId: st
     textEn: verse.transliteration,
     meaningHi: verse.meaningHi,
     meaningEn: verse.meaningEn,
+    ...regionalMeanings(verse),
     labelHi: `श्लोक ${reference}`,
     labelEn: `Shloka ${reference}`,
   };
@@ -204,6 +218,7 @@ function shlokaVerse(src: ShlokaSource, chapterNumber: number, verseIndex: numbe
     textEn: verse.linesEn,
     meaningHi: verse.meaningHi,
     meaningEn: verse.meaningEn,
+    ...regionalMeanings(verse),
     labelHi: `श्लोक ${chapterNumber}.${verse.number}`,
     labelEn: `Shloka ${chapterNumber}.${verse.number}`,
   };
@@ -222,6 +237,7 @@ function padaVerse(src: PadaSource, chapterNumber: number, verseIndex: number): 
     textEn: verse.linesEn,
     meaningHi: verse.meaningHi,
     meaningEn: verse.meaningEn,
+    ...regionalMeanings(verse),
     labelHi: verse.labelHi,
     labelEn: verse.labelEn,
   };
@@ -295,6 +311,7 @@ function buildPoolSegments(): PoolSegment[] {
         textEn: verse.linesEn,
         meaningHi: verse.meaningHi,
         meaningEn: verse.meaningEn,
+        ...regionalMeanings(verse),
         labelHi: verse.labelHi,
         labelEn: verse.labelEn,
       };
@@ -345,6 +362,7 @@ function buildPoolSegments(): PoolSegment[] {
         textEn: verse.linesEn,
         meaningHi: verse.meaningHi,
         meaningEn: verse.meaningEn,
+        ...regionalMeanings(verse),
         labelHi: verse.labelHi,
         labelEn: verse.labelEn,
       };

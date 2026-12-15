@@ -1,3 +1,4 @@
+import { regionalMeanings } from '@/utils/regionalMeanings';
 /**
  * On-device search index for the entire Vedansh library (PRD-03).
  *
@@ -25,7 +26,6 @@ import { saptashatiChapterIds } from './saptashatiCore';
 import {
   aartiCollection,
   aartiIdByIndex,
-  type AartiVerse,
 } from './aarti';
 import { japamMantras, type JapamMantra } from './japam';
 import {
@@ -239,9 +239,12 @@ let pending: PendingBuild | null = null;
 
 type VerseSink = { push(input: VerseSource): void };
 
-// Large, already chunked readers can share source fields. Keep short books,
-// Gita commentaries and other cold payloads out of the search warm-up.
+// Share the chunked readers and the Aarti and Chalisa collections already
+// imported above. Keep Gita commentaries and other cold payloads out of warm-up.
 function sharedBuilder(id: string) {
+  if (CHALISA_IDS.includes(id as ChalisaId) || aartiIdByIndex.some(aarti => aarti === id)) {
+    return pushSharedHymn;
+  }
   if (id === 'ramcharitmanas') return pushChapteredRamcharitmanas;
   if (id === 'sundarkand') return pushChapteredSundarkand;
   if (id === 'durga-saptashati-core') return pushChapteredSaptashati;
@@ -487,11 +490,6 @@ function* entryUnits(verses: SearchVerseEntry[], entry: LibraryEntry): Generator
     return;
   }
 
-  if (CHALISA_IDS.includes(entry.id as ChalisaId)) {
-    pushChalisaVerses(verses, entry);
-    return;
-  }
-
   if (ASHTAKAM_IDS.includes(entry.id as AshtakamId)) {
     pushAshtakamVerses(verses, entry);
     return;
@@ -640,11 +638,6 @@ function* entryUnits(verses: SearchVerseEntry[], entry: LibraryEntry): Generator
     return;
   }
 
-  if (entry.category === 'aarti') {
-    pushAarti(verses, entry);
-    return;
-  }
-
   if (entry.category === 'bhajan') {
     pushBhajan(verses, entry);
     return;
@@ -675,24 +668,25 @@ function indexableEntries(): readonly LibraryEntry[] {
 }
 
 
-function pushChalisaVerses(out: SearchVerseEntry[], entry: LibraryEntry) {
-  const chalisa = getChalisa(entry.id);
-  chalisa.verses.forEach((v, idx) => {
-    out.push(
-      makeVerseEntry({
-        sourceId: entry.id,
-        sectionNameHi: entry.nameHi,
-        sectionNameEn: entry.nameEn,
-        verseIndex: idx,
-        labelHi: v.labelHi,
-        labelEn: v.labelEn,
-        linesHi: v.lines,
-        linesEn: v.linesEn,
-        meaningHi: v.meaningHi,
-        meaningEn: v.meaningEn,
-      })
-    );
-  });
+function* pushSharedHymn(out: VerseSink, entry: LibraryEntry) {
+  const aarti = aartiIdByIndex.findIndex(id => id === entry.id);
+  const verses = aarti < 0 ? getChalisa(entry.id).verses : aartiCollection[aarti].verses;
+  for (const [verseIndex, v] of verses.entries()) {
+    out.push({
+      sourceId: entry.id,
+      sectionNameHi: entry.nameHi,
+      sectionNameEn: entry.nameEn,
+      verseIndex,
+      labelHi: v.labelHi,
+      labelEn: v.labelEn,
+      linesHi: v.lines,
+      linesEn: v.linesEn,
+      meaningHi: v.meaningHi,
+      meaningEn: v.meaningEn,
+      regional: Object.values(regionalMeanings(v)),
+    });
+    yield;
+  }
 }
 
 function pushAshtakamVerses(out: SearchVerseEntry[], entry: LibraryEntry) {
@@ -710,6 +704,7 @@ function pushAshtakamVerses(out: SearchVerseEntry[], entry: LibraryEntry) {
         linesEn: v.linesEn,
         meaningHi: v.meaningHi,
         meaningEn: v.meaningEn,
+        regional: Object.values(regionalMeanings(v)),
       })
     );
   });
@@ -730,6 +725,7 @@ function pushStutiVerses(out: SearchVerseEntry[], entry: LibraryEntry) {
         linesEn: v.linesEn,
         meaningHi: v.meaningHi,
         meaningEn: v.meaningEn,
+        regional: Object.values(regionalMeanings(v)),
       })
     );
   });
@@ -750,6 +746,7 @@ function pushKavachamVerses(out: SearchVerseEntry[], entry: LibraryEntry) {
         linesEn: v.linesEn,
         meaningHi: v.meaningHi,
         meaningEn: v.meaningEn,
+        regional: Object.values(regionalMeanings(v)),
       })
     );
   });
@@ -770,6 +767,7 @@ function pushSuktamVerses(out: SearchVerseEntry[], entry: LibraryEntry) {
         linesEn: v.linesEn,
         meaningHi: v.meaningHi,
         meaningEn: v.meaningEn,
+        regional: Object.values(regionalMeanings(v)),
       })
     );
   });
@@ -802,6 +800,7 @@ function* pushChapteredGita(
             : undefined,
           meaningHi: v.meaningHi,
           meaningEn: v.meaningEn,
+          regional: Object.values(regionalMeanings(v)),
         })
       );
       // Regional rendering and folding run inside the existing lazy build.
@@ -831,6 +830,7 @@ function* pushChapteredSaptashati(out: VerseSink, entry: LibraryEntry) {
         linesEn: v.linesEn,
         meaningHi: v.meaningHi,
         meaningEn: v.meaningEn,
+        regional: Object.values(regionalMeanings(v)),
       });
     });
     // One chapter per unit: a whole corpus in one go is a dropped frame.
@@ -849,6 +849,7 @@ function* pushChapteredGarudPuran(out: SearchVerseEntry[], entry: LibraryEntry) 
       labelEn: `Reading ${ch.chapter} · Page ${idx + 1}`,
       linesHi: [page.titleHi], linesEn: [page.titleEn],
       meaningHi: page.meaningHi, meaningEn: page.meaningEn,
+      regional: Object.values(regionalMeanings(page)),
     })));
     yield;
   }
@@ -875,6 +876,7 @@ function* pushChapteredGitaSaar(out: SearchVerseEntry[], entry: LibraryEntry) {
           linesEn: v.transliteration,
           meaningHi: `${v.themeHi} — ${v.meaningHi}`,
           meaningEn: `${v.themeEn} — ${v.meaningEn}`,
+          regional: Object.values(regionalMeanings(v)),
         })
       );
     });
@@ -898,6 +900,7 @@ function* pushChapteredSundarkand(out: VerseSink, entry: LibraryEntry) {
         linesEn: v.linesEn,
         meaningHi: v.meaningHi,
         meaningEn: v.meaningEn,
+        regional: Object.values(regionalMeanings(v)),
       });
     });
     // One chapter per unit: a whole corpus in one go is a dropped frame.
@@ -932,6 +935,7 @@ function* pushChapteredShivaStrotamShape(
           linesEn: v.linesEn,
           meaningHi: v.meaningHi,
           meaningEn: v.meaningEn,
+          regional: Object.values(regionalMeanings(v)),
         })
       );
     });
@@ -957,6 +961,7 @@ function* pushChapteredBajrangBaan(out: SearchVerseEntry[], entry: LibraryEntry)
           linesEn: v.linesEn,
           meaningHi: v.meaningHi,
           meaningEn: v.meaningEn,
+          regional: Object.values(regionalMeanings(v)),
         })
       );
     });
@@ -991,6 +996,7 @@ function* pushChapteredRamcharitmanas(
         meaningHi: v.meaningHi,
         // The reader falls back to Hindi. Index that explanation only once.
         meaningEn: v.meaningEn === v.meaningHi ? '' : v.meaningEn,
+        regional: Object.values(regionalMeanings(v)),
       });
       yield;
     }
@@ -1015,29 +1021,7 @@ function pushChapteredValmikiRamayan(out: SearchVerseEntry[], entry: LibraryEntr
         linesEn: v.linesEn,
         meaningHi: v.meaningHi,
         meaningEn: v.meaningEn,
-      })
-    );
-  });
-}
-
-function pushAarti(out: SearchVerseEntry[], entry: LibraryEntry) {
-  const idx = (aartiIdByIndex as readonly string[]).indexOf(entry.id);
-  if (idx < 0) return;
-  const aarti = aartiCollection[idx];
-  if (!aarti) return;
-  aarti.verses.forEach((v: AartiVerse, verseIdx) => {
-    out.push(
-      makeVerseEntry({
-        sourceId: entry.id,
-        sectionNameHi: entry.nameHi,
-        sectionNameEn: entry.nameEn,
-        verseIndex: verseIdx,
-        labelHi: v.labelHi,
-        labelEn: v.labelEn,
-        linesHi: v.lines,
-        linesEn: v.linesEn,
-        meaningHi: v.meaningHi,
-        meaningEn: v.meaningEn,
+        regional: Object.values(regionalMeanings(v)),
       })
     );
   });
@@ -1060,6 +1044,7 @@ function pushBhajan(out: SearchVerseEntry[], entry: LibraryEntry) {
         linesEn: v.linesEn,
         meaningHi: v.meaningHi,
         meaningEn: v.meaningEn,
+        regional: Object.values(regionalMeanings(v)),
       })
     );
   });
@@ -1121,6 +1106,7 @@ function pushSanskar(out: SearchVerseEntry[], entry: LibraryEntry) {
         linesEn: v.linesEn,
         meaningHi: v.meaningHi,
         meaningEn: v.meaningEn,
+        regional: Object.values(regionalMeanings(v)),
       })
     );
   });
@@ -1143,6 +1129,7 @@ function pushJapam(out: SearchVerseEntry[], entry: LibraryEntry) {
       linesEn: mantra.linesEn,
       meaningHi: mantra.meaningHi,
       meaningEn: mantra.meaningEn,
+      regional: Object.values(regionalMeanings(mantra)),
     })
   );
 }
@@ -1161,6 +1148,7 @@ export type VerseSource = {
   readerLines?: () => readonly string[];
   meaningHi: string;
   meaningEn: string;
+  regional?: readonly string[];
 };
 
 export function verseFields(p: VerseSource) {
@@ -1173,6 +1161,7 @@ export function verseFields(p: VerseSource) {
     ...p.linesEn,
     p.meaningHi,
     p.meaningEn,
+    ...(p.regional ?? []),
   ];
 }
 
@@ -1260,6 +1249,7 @@ export function runSearch(rawQuery: string, index = getSearchIndex()): SearchRes
       linesEn: verse.transliteration,
       meaningHi: verse.meaningHi,
       meaningEn: verse.meaningEn,
+      regional: Object.values(regionalMeanings(verse)),
     });
     versesAll.unshift({ entry, rank: MatchRank.EXACT });
   }

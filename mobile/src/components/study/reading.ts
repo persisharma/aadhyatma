@@ -1,4 +1,5 @@
 import type { Lang, ReadingOptions } from '@/data/gita/language';
+import { regionalEdition } from '@/utils/regionalEdition';
 import { meaningByLang } from '@/utils/localize';
 
 type TextSource = {
@@ -15,8 +16,10 @@ export function readingFor(verse: TextSource, lang: Lang, options?: ReadingOptio
   const requested = options?.meaning ?? lang;
   const english = verse.meaningEn.trim() && verse.meaningEn !== verse.meaningHi;
   let actual = requested;
-  if (options && requested !== 'hi' && requested !== 'en' && !native[requested]?.trim())
-    actual = options.fallback;
+  if (options && requested !== 'hi' && requested !== 'en' && !native[requested]?.trim()) {
+    native[requested] = regionalEdition(requested, 'meaning', verse.meaningHi, verse.meaningEn);
+    if (!native[requested]) actual = options.fallback;
+  }
   if (options && actual === 'en' && !english) actual = 'hi';
   if (options && actual === 'hi' && !verse.meaningHi.trim() && english) actual = 'en';
   return {

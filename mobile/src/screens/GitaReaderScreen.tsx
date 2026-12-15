@@ -1,3 +1,4 @@
+import { regionalMeanings } from '@/utils/regionalMeanings';
 import {Continuous,ReadingTools} from '@/components/study/ReadingTools';
 import {useCopy} from '@/components/study/Panel';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -401,6 +402,7 @@ export default function GitaReaderScreen({ navigation, route }: Props) {
                               linesEn: [...item.transliteration],
                               meaningHi: item.meaningHi,
                               meaningEn: item.meaningEn,
+                              ...regionalMeanings(item),
                             },
                             lang
                           );

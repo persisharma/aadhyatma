@@ -1,0 +1,478 @@
+{
+  "format": "vedansh-drafts-v1",
+  "books": {
+    "durga-kilak-stotram": {
+      "passages": 14,
+      "gu": 14,
+      "kn": 14,
+      "mr": 14,
+      "te": 14
+    },
+    "hanuman-aarti": {
+      "passages": 14,
+      "gu": 0,
+      "kn": 0,
+      "mr": 14,
+      "te": 14
+    },
+    "jai-ambe-gauri": {
+      "passages": 14,
+      "gu": 0,
+      "kn": 0,
+      "mr": 14,
+      "te": 14
+    },
+    "narayana-suktam": {
+      "passages": 14,
+      "gu": 14,
+      "kn": 14,
+      "mr": 14,
+      "te": 14
+    },
+    "ekadashi-mata-aarti": {
+      "passages": 15,
+      "gu": 15,
+      "kn": 15,
+      "mr": 15,
+      "te": 15
+    },
+    "shri-suktam": {
+      "passages": 16,
+      "gu": 16,
+      "kn": 16,
+      "mr": 16,
+      "te": 16
+    },
+    "gopala-stotram": {
+      "passages": 17,
+      "gu": 0,
+      "kn": 0,
+      "mr": 17,
+      "te": 17
+    },
+    "kubera-stotram": {
+      "passages": 17,
+      "gu": 17,
+      "kn": 17,
+      "mr": 17,
+      "te": 17
+    },
+    "bhagavatam": {
+      "passages": 18,
+      "gu": 18,
+      "kn": 18,
+      "mr": 18,
+      "te": 18
+    },
+    "durga-kavach": {
+      "passages": 18,
+      "gu": 18,
+      "kn": 18,
+      "mr": 18,
+      "te": 18
+    },
+    "purusha-suktam": {
+      "passages": 18,
+      "gu": 18,
+      "kn": 18,
+      "mr": 18,
+      "te": 18
+    },
+    "bajrang-baan": {
+      "passages": 20,
+      "gu": 20,
+      "kn": 20,
+      "mr": 20,
+      "te": 20
+    },
+    "jay-adhya-shakti": {
+      "passages": 21,
+      "gu": 0,
+      "kn": 21,
+      "mr": 21,
+      "te": 21
+    },
+    "kanakadhara-stotram": {
+      "passages": 22,
+      "gu": 22,
+      "kn": 22,
+      "mr": 22,
+      "te": 22
+    },
+    "shiva-strotam": {
+      "passages": 23,
+      "gu": 23,
+      "kn": 23,
+      "mr": 23,
+      "te": 23
+    },
+    "durga-saptashati-chapter-6": {
+      "passages": 24,
+      "gu": 24,
+      "kn": 24,
+      "mr": 24,
+      "te": 24
+    },
+    "durga-argala-stotram": {
+      "passages": 27,
+      "gu": 27,
+      "kn": 27,
+      "mr": 27,
+      "te": 27
+    },
+    "durga-saptashati-chapter-7": {
+      "passages": 27,
+      "gu": 27,
+      "kn": 27,
+      "mr": 27,
+      "te": 27
+    },
+    "ganesh-stotram": {
+      "passages": 28,
+      "gu": 28,
+      "kn": 28,
+      "mr": 28,
+      "te": 28
+    },
+    "garud-puran": {
+      "passages": 28,
+      "gu": 28,
+      "kn": 28,
+      "mr": 28,
+      "te": 28
+    },
+    "durga-saptashati-chapter-13": {
+      "passages": 29,
+      "gu": 29,
+      "kn": 29,
+      "mr": 29,
+      "te": 29
+    },
+    "devi-suktam": {
+      "passages": 30,
+      "gu": 30,
+      "kn": 30,
+      "mr": 30,
+      "te": 30
+    },
+    "aditya-hridayam": {
+      "passages": 31,
+      "gu": 31,
+      "kn": 31,
+      "mr": 31,
+      "te": 31
+    },
+    "durga-saptashati-chapter-10": {
+      "passages": 32,
+      "gu": 32,
+      "kn": 32,
+      "mr": 32,
+      "te": 32
+    },
+    "japam": {
+      "passages": 32,
+      "gu": 32,
+      "kn": 32,
+      "mr": 32,
+      "te": 32
+    },
+    "durga-stotram": {
+      "passages": 33,
+      "gu": 33,
+      "kn": 33,
+      "mr": 33,
+      "te": 33
+    },
+    "rama-raksha-stotra": {
+      "passages": 38,
+      "gu": 38,
+      "kn": 38,
+      "mr": 38,
+      "te": 38
+    },
+    "durga-chalisa": {
+      "passages": 41,
+      "gu": 0,
+      "kn": 0,
+      "mr": 41,
+      "te": 41
+    },
+    "durga-saptashati-chapter-12": {
+      "passages": 41,
+      "gu": 41,
+      "kn": 41,
+      "mr": 41,
+      "te": 41
+    },
+    "durga-saptashati-chapter-9": {
+      "passages": 41,
+      "gu": 41,
+      "kn": 41,
+      "mr": 41,
+      "te": 41
+    },
+    "vishnu-chalisa": {
+      "passages": 41,
+      "gu": 41,
+      "kn": 41,
+      "mr": 41,
+      "te": 41
+    },
+    "durga-saptashati-chapter-4": {
+      "passages": 42,
+      "gu": 42,
+      "kn": 42,
+      "mr": 42,
+      "te": 42
+    },
+    "khatu-shyam-chalisa": {
+      "passages": 42,
+      "gu": 42,
+      "kn": 42,
+      "mr": 42,
+      "te": 42
+    },
+    "santoshi-mata-chalisa": {
+      "passages": 42,
+      "gu": 42,
+      "kn": 42,
+      "mr": 42,
+      "te": 42
+    },
+    "surya-chalisa": {
+      "passages": 42,
+      "gu": 42,
+      "kn": 42,
+      "mr": 42,
+      "te": 42
+    },
+    "vaishno-devi-chalisa": {
+      "passages": 42,
+      "gu": 42,
+      "kn": 42,
+      "mr": 42,
+      "te": 42
+    },
+    "ganesh-chalisa": {
+      "passages": 43,
+      "gu": 0,
+      "kn": 0,
+      "mr": 43,
+      "te": 43
+    },
+    "gayatri-chalisa": {
+      "passages": 43,
+      "gu": 43,
+      "kn": 43,
+      "mr": 43,
+      "te": 43
+    },
+    "krishna-chalisa": {
+      "passages": 43,
+      "gu": 43,
+      "kn": 43,
+      "mr": 43,
+      "te": 43
+    },
+    "lakshmi-chalisa": {
+      "passages": 43,
+      "gu": 43,
+      "kn": 43,
+      "mr": 43,
+      "te": 43
+    },
+    "radha-chalisa": {
+      "passages": 43,
+      "gu": 43,
+      "kn": 43,
+      "mr": 43,
+      "te": 43
+    },
+    "ram-chalisa": {
+      "passages": 43,
+      "gu": 43,
+      "kn": 43,
+      "mr": 43,
+      "te": 43
+    },
+    "saraswati-chalisa": {
+      "passages": 43,
+      "gu": 43,
+      "kn": 43,
+      "mr": 43,
+      "te": 43
+    },
+    "shani-chalisa": {
+      "passages": 43,
+      "gu": 43,
+      "kn": 43,
+      "mr": 43,
+      "te": 43
+    },
+    "shiv-chalisa": {
+      "passages": 43,
+      "gu": 0,
+      "kn": 0,
+      "mr": 43,
+      "te": 43
+    },
+    "durga-saptashati-chapter-3": {
+      "passages": 44,
+      "gu": 44,
+      "kn": 44,
+      "mr": 44,
+      "te": 44
+    },
+    "hanuman-bahuk": {
+      "passages": 44,
+      "gu": 44,
+      "kn": 44,
+      "mr": 44,
+      "te": 44
+    },
+    "durga-saptashati-chapter-11": {
+      "passages": 55,
+      "gu": 55,
+      "kn": 55,
+      "mr": 55,
+      "te": 55
+    },
+    "durga-devi-kavacham": {
+      "passages": 56,
+      "gu": 56,
+      "kn": 56,
+      "mr": 56,
+      "te": 56
+    },
+    "kali-chalisa": {
+      "passages": 57,
+      "gu": 57,
+      "kn": 57,
+      "mr": 57,
+      "te": 57
+    },
+    "durga-saptashati-chapter-8": {
+      "passages": 63,
+      "gu": 63,
+      "kn": 63,
+      "mr": 63,
+      "te": 63
+    },
+    "durga-saptashati-chapter-2": {
+      "passages": 69,
+      "gu": 69,
+      "kn": 69,
+      "mr": 69,
+      "te": 69
+    },
+    "durga-saptashati-chapter-1": {
+      "passages": 104,
+      "gu": 104,
+      "kn": 104,
+      "mr": 104,
+      "te": 104
+    },
+    "durga-saptashati-chapter-5": {
+      "passages": 129,
+      "gu": 129,
+      "kn": 129,
+      "mr": 129,
+      "te": 129
+    },
+    "gita-saar": {
+      "passages": 154,
+      "gu": 154,
+      "kn": 154,
+      "mr": 154,
+      "te": 154
+    },
+    "vishnu-sahasranama": {
+      "passages": 179,
+      "gu": 179,
+      "kn": 179,
+      "mr": 179,
+      "te": 179
+    },
+    "lalita-sahasranama": {
+      "passages": 183,
+      "gu": 183,
+      "kn": 183,
+      "mr": 183,
+      "te": 183
+    },
+    "sundarkand": {
+      "passages": 354,
+      "gu": 354,
+      "kn": 354,
+      "mr": 354,
+      "te": 354
+    },
+    "gita": {
+      "passages": 701,
+      "gu": 701,
+      "kn": 701,
+      "mr": 701,
+      "te": 701
+    },
+    "ramcharitmanas": {
+      "passages": 6161,
+      "gu": 6161,
+      "kn": 6161,
+      "mr": 6161,
+      "te": 6161
+    },
+    "valmiki-ramayan": {
+      "passages": 23289,
+      "gu": 23289,
+      "kn": 23289,
+      "mr": 23289,
+      "te": 23289
+    }
+  },
+  "parts": {
+    "readings-01.json.gz": "74d0387ff06dc6b2e9460fb57d62848588d8fc19321430c95366fac524bdf4a6",
+    "readings-02.json.gz": "6e38057aa2c13bff5a78a47acc6ee10b09590b46d8e7e4b5cb81c6a89c454a76",
+    "readings-03.json.gz": "24cfa0db63a4befecf68dcb1e4aa0098b7c518c4d79ec3509e70d66192ec988a",
+    "readings-04.json.gz": "80d2fc3df30706701508ea39378542b41b49872c9d478a67b0c037256673ceee",
+    "sundarkand.json.gz": "d42ae2c44bc47c68482f8c50bf1afd7e78688902b1c2448fc1cecb5ed7802ea1",
+    "gita.json.gz": "a789477996a7d864d5f34f0fd0942f909b055404377d9361fdf95dea1d8aba37",
+    "ramcharitmanas-01.json.gz": "4ec4f3d3bf257ab355eef66a381dba73e7e393566c6ca68b91ef80a6a2933ec4",
+    "ramcharitmanas-02.json.gz": "94a9e8d799f5c1b43ceba43bf8fa3687fb04a431c9b2e24f173fdad4f8d2fc23",
+    "ramcharitmanas-03.json.gz": "e31f8059e9b8e8e0d007d4ed67e28dd70716f44d2ffe8616a98d1c972be721d3",
+    "ramcharitmanas-04.json.gz": "1c30a6356b99eee225ea6f7fe4a3a8fcb258e76257c2f09cee1495b483108e16",
+    "ramcharitmanas-05.json.gz": "474ad517128b5545ffb5ce0e57030454d6c4e4bdee6ecfca638015264c643ae4",
+    "ramcharitmanas-06.json.gz": "c4b3022a37d08ad2a62f60a14a600cf60bb64199aedb2b233d7832f6856ebb90",
+    "ramcharitmanas-07.json.gz": "ea7e3be9c22fb7504b468edd014220ae9a50ffae2068d2e11745acdf31602544",
+    "ramcharitmanas-08.json.gz": "d0485f3055f071abf41d0239efb1c692fe7a72ccaf24460cf879eac2121e4ba5",
+    "valmiki-ramayan-01.json.gz": "d7d82c06610f8fc049941730fa17f160013b2615020281c4141d00f0718fab61",
+    "valmiki-ramayan-02.json.gz": "1b743ebf1a8a0278871dda2e00143293fc6f194b81a9419fd126804e000a762e",
+    "valmiki-ramayan-03.json.gz": "625e34c566397e0023ec8d05f9206ce819723070569b994e68974f4f300b7125",
+    "valmiki-ramayan-04.json.gz": "94699f0af7d626463f85efe96638bf8671192daf69f430bdc9793da1a4706f9d",
+    "valmiki-ramayan-05.json.gz": "1b6b220159990ffbe9fc43b124daf7d6cef14b64c49a84606911b75639dc1d40",
+    "valmiki-ramayan-06.json.gz": "fc603bb016fd87436e7f90309d70e7b6954dae7847d4ac86513a38c4b3270f16",
+    "valmiki-ramayan-07.json.gz": "6fccbe508b336796ee0c9a9251aa96d14a635dc372c8bbc058629b0913b19d93",
+    "valmiki-ramayan-08.json.gz": "2dc773876f351c1831fbe0bfeae4ac1c7fa3c81d794e6d17e2f9ae47ea11a73c",
+    "valmiki-ramayan-09.json.gz": "bdb019dfd0c876f6ab1e7072c9f2af9b382c33a188a1be309d57a302e40d5028",
+    "valmiki-ramayan-10.json.gz": "cbb7b552e45c1e935b5c7f62c9f1c0c5c599c16d3bab0a30d28a2b7c8f768c85",
+    "valmiki-ramayan-11.json.gz": "7ae7e036f260a26a02ed4b12429632e87fd41eadcf2ea30cacb9e99a8b9a689a",
+    "valmiki-ramayan-12.json.gz": "b5c1919c88b4f95ec764a45059937c801c835f8dca197c0e41e479f0d56b9085",
+    "valmiki-ramayan-13.json.gz": "0467fec3c9cf8a58772f67b2ff553262f6aadb51a53eb38b1639208cc11df47e",
+    "valmiki-ramayan-14.json.gz": "894c797156e15aef48bbe881f88ecd247a5ac2bfeb9bcc59431a969e15de8f4d",
+    "valmiki-ramayan-15.json.gz": "01c597691b1f01d98db0f4f0ae2967ac1e73ef2b1c20493dc57a6ff89f8eb57e",
+    "valmiki-ramayan-16.json.gz": "29747510dfe4a31611f51f2659484c197bc02d1ff936a54a39251d79f249d101",
+    "valmiki-ramayan-17.json.gz": "bbeacd93186dcd3c0e1afef76ddcf48775fb4f7e1566d077c87a2fa1dfa9ec0d",
+    "valmiki-ramayan-18.json.gz": "eac0038a7fc9b3f488de64cabd89d66e63a1382ff91c76a5f2eec83338b7973a",
+    "valmiki-ramayan-19.json.gz": "7952c280b46f19aa454618d90dc1a1300f3cffac4d605d72eadef32918317261",
+    "valmiki-ramayan-20.json.gz": "0d6da6a362cf258904c5435f1bcebcbae91038bd96fea5ad53550549610422e2",
+    "valmiki-ramayan-21.json.gz": "fe2e74e201f59d279a53590e421dfecba3bf05c5ea9fd93eaf49ea5d54103d46",
+    "valmiki-ramayan-22.json.gz": "0a8f015984e75579228363d6f006520b1961d99a92b66053f9eecad2e3dc5caf",
+    "valmiki-ramayan-23.json.gz": "9c3c8001683989f56fc68029749998b67a775efc7707579b529b824071991a49",
+    "valmiki-ramayan-24.json.gz": "b7f18de3f4dac8e3e64ab9e7581dcc3b1e4ddcfb68cf38e2dd44f1cce59eb014",
+    "valmiki-ramayan-25.json.gz": "635593f8323df3c9e6cf432117aa2eb2c4797d05fc3d68963f14a744cc9b2668",
+    "valmiki-ramayan-26.json.gz": "ad9dc963d821445202a51a6de8705eabb60034ff6b1b1218b8f0232584862cca",
+    "valmiki-ramayan-27.json.gz": "a5dd9a79e3ff3a508db45959b576f99a6d661b2f601d63aee2a68742da8b20e0",
+    "valmiki-ramayan-28.json.gz": "92a379994af228cb7229e3264a22a9a8fe8db2f7bf1ab4aac6fb42af8416af99",
+    "valmiki-ramayan-29.json.gz": "c119274bf8388944b721445d8fa9432be7a4a72d176fd309d36e4870a4c60011",
+    "valmiki-ramayan-30.json.gz": "3750905934285ae409c76a34fa1a9daf5cf355982607366180693b507ae627ef"
+  }
+}

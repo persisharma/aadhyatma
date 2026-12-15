@@ -97,7 +97,11 @@ test('renders the first Krishna Stuti verse without throwing', () => {
   assert.ok(renderedText.includes(firstVerse.lines[0]));
 });
 
-test.each(['hi', 'en', 'gu', 'kn'] as const)('opens the Parshuram reader with the real language/share providers in %s', lang => {
+const meaningKey = {
+  hi: 'meaningHi', en: 'meaningEn', gu: 'meaningGu', kn: 'meaningKn', mr: 'meaningMr', te: 'meaningTe',
+} as const;
+
+test.each(['hi', 'en', 'gu', 'kn', 'mr', 'te'] as const)('opens the Parshuram reader with the real language/share providers in %s', lang => {
   const parshuram = getStuti('parshuram-stotram');
   let tree: TestRenderer.ReactTestRenderer;
   act(() => {
@@ -108,10 +112,12 @@ test.each(['hi', 'en', 'gu', 'kn'] as const)('opens the Parshuram reader with th
   const text = tree!.root.findAllByType(Text).map(node => node.props.children).flat(Infinity).join(' ');
   const { contentByLang } = jest.requireActual<typeof import('@/utils/localize')>('@/utils/localize');
   expect(text).toContain(contentByLang(lang, parshuram.titleHi, parshuram.titleEn));
-  expect(text).toContain(contentByLang(lang, parshuram.verses[0].meaningHi, parshuram.verses[0].meaningEn));
+  const verse = parshuram.verses[0];
+  expect(text).toContain(verse[meaningKey[lang]]);
+  for (const line of verseLinesByLang(lang, verse.lines, verse.linesEn, verse.labelHi)) expect(text).toContain(line);
 });
 describe.each(['kabir-bhakti-dohe', 'rahim-bhakti-dohe'])('%s in the shared reader', stutiId => {
-  test.each(['hi', 'en', 'gu', 'kn'] as const)('renders the correct poet and couplet in %s', lang => {
+  test.each(['hi', 'en', 'gu', 'kn', 'mr', 'te'] as const)('renders the correct poet and couplet in %s', lang => {
     const payload = getStuti(stutiId);
     let tree: TestRenderer.ReactTestRenderer;
     act(() => {
@@ -125,6 +131,7 @@ describe.each(['kabir-bhakti-dohe', 'rahim-bhakti-dohe'])('%s in the shared read
     });
     const text = tree!.root.findAllByType(Text).map(node => node.props.children).flat(Infinity).join(' ');
     assert.ok(text.includes(contentByLang(lang, payload.titleHi, payload.titleEn)));
+    expect(text).toContain(payload.verses[0][meaningKey[lang]]);
     for (const line of verseLinesByLang(lang, payload.verses[0].lines, payload.verses[0].linesEn)) {
       assert.ok(text.includes(line), `missing complete ${stutiId} line in ${lang}`);
     }

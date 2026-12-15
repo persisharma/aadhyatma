@@ -11,7 +11,8 @@ import ComicPage from '@/components/ComicPage';
 import ComicLanguageNotice from '@/components/ComicLanguageNotice';
 import AutoSlideButton from '@/components/AutoSlideButton';
 import { useAutoSlide } from './_useAutoSlide';
-import { comicLanguage, comicPageIndex, comicPages, getComicBook } from '@/data/comicBooks';
+import { comicReadingLanguage, comicPanelCopy, comicBookTitle } from '@/data/comicBooks/readingLanguage';
+import { comicPageIndex, comicPages, getComicBook } from '@/data/comicBooks';
 import { useGitaLanguage } from '@/data/gita/language';
 import { useTheme } from '@/theme/ThemeContext';
 import { meaningToken } from '@/utils/langType';
@@ -23,9 +24,9 @@ type Page = ReturnType<typeof comicPages>[number];
 const PANEL_LOOK_CHARS = 40;
 export default function ComicReaderScreen({ route, navigation }: NativeStackScreenProps<HomeStackParamList, 'ComicReader'>) {
   const { lang } = useGitaLanguage();
-  const language = comicLanguage(lang);
   const { colors, typography, spacing } = useTheme();
   const book = getComicBook(route.params.comicId);
+  const language = comicReadingLanguage(lang, book);
   const pages = useMemo(() => book ? comicPages(book) : [], [book]);
   const start = book ? comicPageIndex(book, route.params.episodeId, route.params.panelId) : 0;
   const [index, setIndex] = useState(start);
@@ -47,7 +48,7 @@ export default function ComicReaderScreen({ route, navigation }: NativeStackScre
     const page = pages[position];
     if (!page) return 0;
     return page.rows.flat().reduce((n, panel) => {
-      const copy = panel[language];
+      const copy = comicPanelCopy(language, panel);
       return n + PANEL_LOOK_CHARS + copy.narration.length + (copy.speaker?.length ?? 0) + (copy.dialogue?.length ?? 0);
     }, 0);
   }, [pages, language]);
@@ -72,7 +73,7 @@ export default function ComicReaderScreen({ route, navigation }: NativeStackScre
     continuesPastEnd: false,
   });
   return <SafeAreaView testID="comic-native-reader" style={{ flex: 1, backgroundColor: colors.parchment }} edges={['top', 'left', 'right']}>
-    <ReaderHeader title={book?.title[language] ?? ''} onBack={() => navigation.goBack()} sideWidth={60} style={{ paddingHorizontal: 8, paddingTop: 4, paddingBottom: 4, minHeight: 56 }} right={current &&
+    <ReaderHeader title={book ? comicBookTitle(language, book) : ''} onBack={() => navigation.goBack()} sideWidth={60} style={{ paddingHorizontal: 8, paddingTop: 4, paddingBottom: 4, minHeight: 56 }} right={current &&
       <ReaderPageCounter testID="comic-progress" current={index + 1} total={pages.length} onOpen={autoSlide.stop} onJump={page => goToPage(page - 1)} />} />
     {book ? <>
       <ReadingProgressBar current={index + 1} total={pages.length} />
@@ -80,7 +81,7 @@ export default function ComicReaderScreen({ route, navigation }: NativeStackScre
         <View pointerEvents="box-none" style={{ position: 'absolute', left: spacing.readingGutter }}><AutoSlideButton control={autoSlide} floating={false} /></View>
         <LanguageToggle />
       </View>
-      <ComicLanguageNotice />
+      {language !== lang && <ComicLanguageNotice />}
       <View style={{ flex: 1 }} onLayout={event => { if (event.nativeEvent.layout.width > 0) setPageWidth(event.nativeEvent.layout.width); }}>
         <FlatList testID="comic-pager" key={pageWidth} ref={pager} CellRendererComponent={autoSlide.Cell} data={pages} extraData={{ language, typography }} keyExtractor={page => page.id}
           horizontal pagingEnabled directionalLockEnabled showsHorizontalScrollIndicator={false} initialScrollIndex={index}

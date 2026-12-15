@@ -21,6 +21,8 @@ export type SuktamVerse = {
   meaningEn: string;
   meaningGu?: string;
   meaningKn?: string;
+  meaningMr?: string;
+  meaningTe?: string;
 };
 
 export type SuktamId = 'devi-suktam' | 'purusha-suktam' | 'narayana-suktam' | 'shri-suktam';

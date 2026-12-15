@@ -22,6 +22,7 @@ import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
 import { backLabel } from '@/utils/a11yLabels';
 import { fontFamilies } from '@/theme/typography';
+import { regionalMeanings } from '@/utils/regionalMeanings';
 import { contentByLang, pick, verseLinesByLang } from '@/utils/localize';
 import { isLatinLang } from '@/utils/langType';
 import { getSourceBackground } from '@/data/backgrounds';
@@ -533,6 +534,7 @@ export default function JapamCounterScreen({ navigation, route }: Props) {
                     verseLabelEn: `Japa · ${entry.rounds} rounds`,
                     linesHi: [...mantra.lines],
                     linesEn: [...mantra.linesEn],
+                    ...regionalMeanings(mantra),
                     meaningHi: mantra.meaningHi,
                     meaningEn: mantra.meaningEn,
                   },

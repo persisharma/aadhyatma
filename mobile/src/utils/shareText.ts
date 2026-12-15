@@ -8,7 +8,7 @@
 
 import type { Lang } from '@/data/gita/language';
 import { shareLinkLines } from '@/data/shareLinks';
-import { contentByLang, meaningByLang, pick, verseLinesByLang } from '@/utils/localize';
+import { contentByLang, verseMeaningByLang, meaningByLang, pick, verseLinesByLang } from '@/utils/localize';
 import type { ProsePage, ProsePageBlock } from '@/utils/shareCardPages';
 import type { ShareableVerse } from '@/utils/shareVerse';
 
@@ -16,7 +16,7 @@ import type { ShareableVerse } from '@/utils/shareVerse';
 export function buildVerseShareText(v: ShareableVerse, lang: Lang): string {
   const header = `${contentByLang(lang, v.sectionNameHi, v.sectionNameEn)} · ${contentByLang(lang, v.verseLabelHi, v.verseLabelEn)}`;
   const lines = verseLinesByLang(lang, v.linesHi, v.linesEn).filter((l) => l.trim());
-  const meaning = meaningByLang(lang, v.meaningHi ?? '', v.meaningEn ?? '', { gu: v.meaningGu, kn: v.meaningKn }).trim();
+  const meaning = verseMeaningByLang(lang, v).trim();
   const title = meaningByLang(lang, v.meaningTitleHi ?? '', v.meaningTitleEn ?? '').trim();
   const out = [header, '', ...lines];
   if (meaning) out.push('', ...(title ? [title] : []), meaning);

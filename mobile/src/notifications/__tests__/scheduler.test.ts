@@ -200,16 +200,16 @@ function makeRule(overrides: Partial<ObservanceRule> & { id: string }): Observan
   assert.ok(enC.body.includes('Bhagavad Gītā'));
   assert.ok(enC.body.includes('Shloka 2.47'));
 
-  // gu: the entire body+title re-scripted to Gujarati, no Devanagari residue.
+  // gu: native title and re-scripted recitation, no Devanagari residue.
   const guC = formatNotificationContent(verse, 'gu');
-  assert.equal(guC.title, toGujarati('दैनिक भक्ति'));
+  assert.equal(guC.title, 'આજનો શ્લોક');
   assert.ok(guC.body.includes(toGujarati('भगवद् गीता')));
   assert.ok(guC.body.includes(toGujarati('श्लोक 2.47')));
   assert.ok(!/[ऀ-ॣ०-ॿ]/.test(guC.body), 'gu notification has no Devanagari');
 
   // kn: same, in Kannada.
   const knC = formatNotificationContent(verse, 'kn');
-  assert.equal(knC.title, toKannada('दैनिक भक्ति'));
+  assert.equal(knC.title, 'ಇಂದಿನ ಶ್ಲೋಕ');
   assert.ok(knC.body.includes(toKannada('भगवद् गीता')));
   assert.ok(knC.body.includes(toKannada('श्लोक 2.47')));
   assert.ok(!/[ऀ-ॣ०-ॿ]/.test(knC.body), 'kn notification has no Devanagari');
@@ -223,8 +223,10 @@ function makeRule(overrides: Partial<ObservanceRule> & { id: string }): Observan
 {
   assert.equal(formatNotificationTitle('hi'), 'दैनिक भक्ति');
   assert.equal(formatNotificationTitle('en'), 'Daily Verse');
-  assert.equal(formatNotificationTitle('gu'), toGujarati('दैनिक भक्ति'));
-  assert.equal(formatNotificationTitle('kn'), toKannada('दैनिक भक्ति'));
+  assert.equal(formatNotificationTitle('gu'), 'આજનો શ્લોક');
+  assert.equal(formatNotificationTitle('kn'), 'ಇಂದಿನ ಶ್ಲೋಕ');
+  assert.equal(formatNotificationTitle('mr'), 'आजचा श्लोक');
+  assert.equal(formatNotificationTitle('te'), 'నేటి శ్లోకం');
 }
 
 // An ordinary day leads with paksha + tithi.

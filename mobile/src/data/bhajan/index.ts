@@ -24,6 +24,8 @@ export type BhajanVerse = {
   meaningEn: string;
   meaningGu?: string;
   meaningKn?: string;
+  meaningMr?: string;
+  meaningTe?: string;
 };
 
 export type BhajanData = {

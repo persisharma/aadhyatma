@@ -38,7 +38,11 @@
         "Bahangi Lachkat Jaay"
       ],
       "meaningHi": "हरे बाँस की बहंगी लचकती हुई घाट की ओर जा रही है।",
-      "meaningEn": "The carrying pole of tender bamboo sways on its way to the riverbank."
+      "meaningEn": "The carrying pole of tender bamboo sways on its way to the riverbank.",
+      "meaningGu": "કુમળા વાંસની કાવડ નદીકાંઠે જતાં ઝૂલે છે.",
+      "meaningKn": "ಎಳೆಯ ಬಿದಿರಿನ ಕಾವಡಿ ನದಿದಡಕ್ಕೆ ಹೋಗುವಾಗ ತೂಗುತ್ತದೆ.",
+      "meaningMr": "कोवळ्या बांबूची कावड नदीकाठी जाताना डोलते.",
+      "meaningTe": "లేత వెదురు కావడి నదీ తీరానికి వెళ్తూ ఊగుతోంది."
     },
     {
       "id": "kanch-hi-bans-ke-bahangiya-2",
@@ -56,7 +60,11 @@
         "Bahangi Ghaate Pahuchaye"
       ],
       "meaningHi": "पति से निवेदन है कि बहंगी उठाकर घाट तक पहुँचाएँ।",
-      "meaningEn": "The worshipper asks her husband to carry the offerings to the riverbank."
+      "meaningEn": "The worshipper asks her husband to carry the offerings to the riverbank.",
+      "meaningGu": "વ્રત કરનારી સ્ત્રી પતિને પૂજાનો સામાન નદીકાંઠે લઈ જવા કહે છે.",
+      "meaningKn": "ವ್ರತ ಮಾಡುವ ಹೆಣ್ಣು ಪೂಜೆಯ ಸಾಮಗ್ರಿಯನ್ನು ನದಿದಡಕ್ಕೆ ಒಯ್ಯಲು ಗಂಡನನ್ನು ಕೇಳುತ್ತಾಳೆ.",
+      "meaningMr": "व्रत करणारी स्त्री पतीला पूजेचं साहित्य नदीकाठी नेण्यास सांगते.",
+      "meaningTe": "వ్రతం చేసే స్త్రీ పూజా సామగ్రిని నదీ తీరానికి తీసుకెళ్లమని భర్తను అడుగుతుంది."
     },
     {
       "id": "kanch-hi-bans-ke-bahangiya-3",
@@ -74,7 +82,11 @@
         "Bahanagi Kekra Ke Jaay"
       ],
       "meaningHi": "रास्ते का यात्री पूछता है कि बहंगी किसके लिए जा रही है।",
-      "meaningEn": "A passer-by asks whom these offerings are for."
+      "meaningEn": "A passer-by asks whom these offerings are for.",
+      "meaningGu": "એક વટેમાર્ગુ પૂછે છે, આ ચઢાવો કોના માટે છે?",
+      "meaningKn": "ದಾರಿಹೋಕ ಕೇಳುತ್ತಾನೆ, ಈ ಕಾಣಿಕೆ ಯಾರಿಗೆ?",
+      "meaningMr": "एक वाटसरू विचारतो, ही भेट कुणासाठी आहे?",
+      "meaningTe": "బాటసారి అడుగుతున్నాడు, ఈ కానుకలు ఎవరికి?"
     },
     {
       "id": "kanch-hi-bans-ke-bahangiya-4",
@@ -92,7 +104,11 @@
         "Bahangi Chhath Maiya Ke Jaaye"
       ],
       "meaningHi": "यात्री से कहा जाता है कि क्या तुम देख नहीं पा रहे, बहंगी छठी मैया के लिए जा रही है।",
-      "meaningEn": "The traveller is told: can you not see that the offerings are for Mother Chhath?"
+      "meaningEn": "The traveller is told: can you not see that the offerings are for Mother Chhath?",
+      "meaningGu": "વટેમાર્ગુને કહે છે, દેખાતું નથી કે આ ચઢાવો છઠીમા માટે છે?",
+      "meaningKn": "ಇದು ಛಠ್ ತಾಯಿಗೆ ಅರ್ಪಿಸುವ ಕಾಣಿಕೆ ಎಂದು ಕಾಣುವುದಿಲ್ಲವೇ ಎಂದು ದಾರಿಹೋಕನನ್ನು ಕೇಳುತ್ತಾರೆ.",
+      "meaningMr": "वाटसरूला विचारतात, ही भेट छठ मातेसाठी आहे हे दिसत नाही का?",
+      "meaningTe": "ఇవి ఛఠ్ మాతకు కానుకలని కనిపించడం లేదా అని బాటసారిని అడుగుతారు."
     },
     {
       "id": "kanch-hi-bans-ke-bahangiya-5",
@@ -110,7 +126,11 @@
         "Bahangi Unke Je Jaay"
       ],
       "meaningHi": "छठी मैया वहाँ विराजमान हैं; भेंट उन्हीं के लिए जा रही है।",
-      "meaningEn": "Mother Chhath is there; these offerings are being carried to her."
+      "meaningEn": "Mother Chhath is there; these offerings are being carried to her.",
+      "meaningGu": "ત્યાં છઠીમા છે. આ ચઢાવો એમને આપવા લઈ જઈએ છીએ.",
+      "meaningKn": "ಅಲ್ಲಿ ಛಠ್ ತಾಯಿ ಇದ್ದಾಳೆ. ಈ ಕಾಣಿಕೆಯನ್ನು ಅವಳಿಗೇ ಒಯ್ಯುತ್ತಿದ್ದೇವೆ.",
+      "meaningMr": "तिथे छठ माता आहे. ही भेट आम्ही तिच्यासाठीच नेत आहोत.",
+      "meaningTe": "అక్కడ ఛఠ్ మాత ఉంది. ఈ కానుకలు ఆమెకే తీసుకెళ్తున్నాం."
     },
     {
       "id": "kanch-hi-bans-ke-bahangiya-6",
@@ -128,7 +148,11 @@
         "Bahangi Ghaate Pahuchaye"
       ],
       "meaningHi": "देवर से भी विनती है कि वह बहंगी को घाट तक पहुँचा दे।",
-      "meaningEn": "The younger brother-in-law is also asked to carry the offerings to the bank."
+      "meaningEn": "The younger brother-in-law is also asked to carry the offerings to the bank.",
+      "meaningGu": "દિયરને પણ પૂજાનો સામાન નદીકાંઠે પહોંચાડવા કહે છે.",
+      "meaningKn": "ಮೈದುನನನ್ನೂ ಪೂಜೆಯ ಸಾಮಗ್ರಿ ನದಿದಡಕ್ಕೆ ಒಯ್ಯಲು ಕೇಳುತ್ತಾಳೆ.",
+      "meaningMr": "दिरालाही पूजेचं साहित्य नदीकाठी नेण्यास सांगते.",
+      "meaningTe": "పూజా సామగ్రిని నదీ తీరానికి తీసుకెళ్లమని మరిదిని కూడా అడుగుతుంది."
     },
     {
       "id": "kanch-hi-bans-ke-bahangiya-7",
@@ -146,7 +170,11 @@
         "Bahangi Kekara Ke Jaaye"
       ],
       "meaningHi": "यात्री फिर पूछता है कि यह बहंगी किसके लिए है।",
-      "meaningEn": "Again the passer-by asks who will receive the offerings."
+      "meaningEn": "Again the passer-by asks who will receive the offerings.",
+      "meaningGu": "વટેમાર્ગુ ફરી પૂછે છે કે આ ચઢાવો કોને આપશો?",
+      "meaningKn": "ಈ ಕಾಣಿಕೆಯನ್ನು ಯಾರಿಗೆ ಕೊಡುತ್ತೀರಿ ಎಂದು ದಾರಿಹೋಕ ಮತ್ತೆ ಕೇಳುತ್ತಾನೆ.",
+      "meaningMr": "वाटसरू पुन्हा विचारतो, ही भेट कुणाला देणार?",
+      "meaningTe": "ఈ కానుకలు ఎవరికి ఇస్తారని బాటసారి మళ్లీ అడుగుతున్నాడు."
     },
     {
       "id": "kanch-hi-bans-ke-bahangiya-8",
@@ -164,7 +192,11 @@
         "Bahangi Unke Ke Jaaye"
       ],
       "meaningHi": "उत्तर है कि छठी मैया वहाँ हैं, बहंगी उन्हीं को अर्पित होगी।",
-      "meaningEn": "The answer is that Mother Chhath is there and the offerings are meant for her."
+      "meaningEn": "The answer is that Mother Chhath is there and the offerings are meant for her.",
+      "meaningGu": "જવાબ મળે છે, ત્યાં છઠીમા છે અને આ ચઢાવો એમના માટે જ છે.",
+      "meaningKn": "ಅಲ್ಲಿ ಛಠ್ ತಾಯಿ ಇದ್ದಾಳೆ, ಈ ಕಾಣಿಕೆ ಅವಳಿಗೇ ಎಂಬ ಉತ್ತರ ಬರುತ್ತದೆ.",
+      "meaningMr": "उत्तर येतं, तिथे छठ माता आहे आणि ही भेट तिच्यासाठीच आहे.",
+      "meaningTe": "అక్కడ ఛఠ్ మాత ఉంది, ఈ కానుకలు ఆమెకే అని జవాబు వస్తుంది."
     }
   ]
 }

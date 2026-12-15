@@ -36,7 +36,11 @@
         "jheenee jheenee beenee chadariyaa.."
       ],
       "meaningHi": "यह देह रूपी चादर अत्यंत बारीकी से बुनी गई है।",
-      "meaningEn": "The cloth of this human body has been woven with exquisite delicacy."
+      "meaningEn": "The cloth of this human body has been woven with exquisite delicacy.",
+      "meaningGu": "આ માનવદેહરૂપી ચાદર અતિ ઝીણવટથી વણાઈ છે.",
+      "meaningKn": "ಮಾನವ ದೇಹವೆಂಬ ಈ ಹೊದಿಕೆಯನ್ನು ಬಹಳ ನಾಜೂಕಾಗಿ ನೇಯಲಾಗಿದೆ.",
+      "meaningMr": "मानवी देहरूपी ही चादर अतिशय तलम विणली आहे.",
+      "meaningTe": "మానవ దేహమనే ఈ వస్త్రాన్ని ఎంతో సున్నితంగా నేశారు."
     },
     {
       "id": "jhini-jhini-bini-chadariya-2",
@@ -54,7 +58,11 @@
         "kaun taar se beenee chadariyaa.."
       ],
       "meaningHi": "कबीर पूछते हैं कि इस चादर का ताना-बाना क्या है और किस धागे से इसे बुना गया है।",
-      "meaningEn": "Kabir asks what forms the warp and weft of this cloth, and with what thread it is woven."
+      "meaningEn": "Kabir asks what forms the warp and weft of this cloth, and with what thread it is woven.",
+      "meaningGu": "કબીર પૂછે છે, આ ચાદરનાં તાણાંવાણાં શાનાં છે? કયા દોરાથી એ વણાઈ છે?",
+      "meaningKn": "ಈ ಹೊದಿಕೆಯ ಹಾಸುಹೊಕ್ಕು ಯಾವುವು? ಯಾವ ನೂಲಿನಿಂದ ಇದನ್ನು ನೇಯಲಾಗಿದೆ ಎಂದು ಕಬೀರರು ಕೇಳುತ್ತಾರೆ.",
+      "meaningMr": "कबीर विचारतात, या चादरीचे ताणे आणि बाणे कशाचे आहेत? कोणत्या धाग्याने ती विणली आहे?",
+      "meaningTe": "ఈ వస్త్రానికి పడుగు, పేక ఏమిటి? ఏ దారంతో దీన్ని నేశారని కబీరు అడుగుతున్నాడు."
     },
     {
       "id": "jhini-jhini-bini-chadariya-3",
@@ -72,7 +80,11 @@
         "suṣman taar se beenee chadariyaa.."
       ],
       "meaningHi": "इड़ा और पिंगला नाड़ियाँ ताना-बाना हैं तथा सुषुम्ना उसका धागा है।",
-      "meaningEn": "Ida and Pingala form the warp and weft, and Sushumna is its thread."
+      "meaningEn": "Ida and Pingala form the warp and weft, and Sushumna is its thread.",
+      "meaningGu": "ઇડા અને પિંગલા નાડીઓ એનાં તાણાંવાણાં છે અને સુષુમ્ણા એનો દોરો છે.",
+      "meaningKn": "ಇಡಾ ಮತ್ತು ಪಿಂಗಳಾ ನಾಡಿಗಳು ಅದರ ಹಾಸುಹೊಕ್ಕು, ಸುಷುಮ್ನಾ ಅದರ ನೂಲು.",
+      "meaningMr": "इडा आणि पिंगला या नाड्या तिचे ताणे आणि बाणे आहेत. सुषुम्ना हा तिचा धागा आहे.",
+      "meaningTe": "ఇడ, పింగళ నాడులే పడుగు, పేక. సుషుమ్న నాడే దారం."
     },
     {
       "id": "jhini-jhini-bini-chadariya-4",
@@ -90,7 +102,11 @@
         "paanch tatv guṇa teenee chadariyaa.."
       ],
       "meaningHi": "आठ दलों वाले कमल का चरखा चलता है; पाँच तत्व और तीन गुण इस देह का निर्माण करते हैं।",
-      "meaningEn": "The eight-petalled lotus is the spinning wheel; the five elements and three qualities make up this body."
+      "meaningEn": "The eight-petalled lotus is the spinning wheel; the five elements and three qualities make up this body.",
+      "meaningGu": "આઠ પાંખડીનું કમળ એ રેંટિયો છે. પાંચ તત્ત્વ અને ત્રણ ગુણથી આ દેહ બન્યો છે.",
+      "meaningKn": "ಎಂಟು ದಳಗಳ ಕಮಲವೇ ಚರಕ. ಪಂಚಭೂತ ಮತ್ತು ತ್ರಿಗುಣಗಳಿಂದ ಈ ದೇಹ ರೂಪುಗೊಂಡಿದೆ.",
+      "meaningMr": "आठ पाकळ्यांचं कमळ हा चरखा आहे. पंचमहाभूतं आणि तीन गुण यांपासून हा देह घडला आहे.",
+      "meaningTe": "ఎనిమిది రేకుల తామరే రాట్నం. పంచభూతాలు, మూడు గుణాలతో ఈ దేహం ఏర్పడింది."
     },
     {
       "id": "jhini-jhini-bini-chadariya-5",
@@ -108,7 +124,11 @@
         "ṭhok ṭhok ke beenee chadariyaa.."
       ],
       "meaningHi": "प्रभु ने दस मास में इस देह को सावधानी से बुना।",
-      "meaningEn": "The Lord took ten months to weave this body with painstaking care."
+      "meaningEn": "The Lord took ten months to weave this body with painstaking care.",
+      "meaningGu": "પ્રભુએ દસ મહિના લઈ આ દેહ ખૂબ જતનથી વણ્યો છે.",
+      "meaningKn": "ಭಗವಂತನು ಹತ್ತು ತಿಂಗಳು ತೆಗೆದುಕೊಂಡು ಈ ದೇಹವನ್ನು ಬಹಳ ಕಾಳಜಿಯಿಂದ ನೇಯ್ದಿದ್ದಾನೆ.",
+      "meaningMr": "देवाने दहा महिने घेऊन हा देह मोठ्या जपणुकीने विणला आहे.",
+      "meaningTe": "భగవంతుడు పది నెలల పాటు ఎంతో శ్రద్ధగా ఈ దేహాన్ని నేశాడు."
     },
     {
       "id": "jhini-jhini-bini-chadariya-6",
@@ -126,7 +146,11 @@
         "oḍhi ke mailee keenee chadariyaa.."
       ],
       "meaningHi": "देवता, मनुष्य और मुनि भी इस चादर को ओढ़ते हैं और अपने कर्मों से उसे मैला करते हैं।",
-      "meaningEn": "Gods, humans and sages wear this cloth, yet stain it through their actions."
+      "meaningEn": "Gods, humans and sages wear this cloth, yet stain it through their actions.",
+      "meaningGu": "દેવો, મનુષ્યો અને મુનિઓ આ ચાદર ઓઢે છે, પણ પોતાનાં કર્મોથી એને મેલી કરે છે.",
+      "meaningKn": "ದೇವತೆಗಳು, ಮನುಷ್ಯರು ಮತ್ತು ಮುನಿಗಳು ಈ ಹೊದಿಕೆಯನ್ನು ಹೊದ್ದು ತಮ್ಮ ಕರ್ಮಗಳಿಂದ ಅದನ್ನು ಮಲಿನಗೊಳಿಸುತ್ತಾರೆ.",
+      "meaningMr": "देव, माणसं आणि मुनी ही चादर पांघरतात, पण स्वतःच्या कर्मांनी ती मळवतात.",
+      "meaningTe": "దేవతలు, మనుషులు, మునులు ఈ వస్త్రాన్ని ధరించి తమ కర్మలతో దానికి మచ్చలు అంటిస్తారు."
     },
     {
       "id": "jhini-jhini-bini-chadariya-7",
@@ -144,7 +168,11 @@
         "jyon kee tyon dhar deenee chadariyaa.."
       ],
       "meaningHi": "कबीर कहते हैं कि उन्होंने इसे सावधानी से धारण किया और जैसी मिली वैसी ही लौटा दी।",
-      "meaningEn": "Kabir says he wore it carefully and returned the cloth just as he had received it."
+      "meaningEn": "Kabir says he wore it carefully and returned the cloth just as he had received it.",
+      "meaningGu": "કબીર કહે છે, મેં ચાદર જતનથી ઓઢી અને જેવી મળી હતી તેવી જ પાછી આપી.",
+      "meaningKn": "ಕಬೀರರು ಹೇಳುತ್ತಾರೆ, ನಾನು ಈ ಹೊದಿಕೆಯನ್ನು ಜೋಪಾನವಾಗಿ ಹೊದ್ದು ಪಡೆದಂತೆಯೇ ಹಿಂತಿರುಗಿಸಿದೆ.",
+      "meaningMr": "कबीर म्हणतात, मी ही चादर जपून पांघरली आणि जशी मिळाली तशीच परत केली.",
+      "meaningTe": "ఈ వస్త్రాన్ని జాగ్రత్తగా ధరించి అందుకున్నట్టే తిరిగి ఇచ్చానని కబీరు చెబుతున్నాడు."
     }
   ]
 }

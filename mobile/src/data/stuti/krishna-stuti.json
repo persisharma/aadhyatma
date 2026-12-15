@@ -18,49 +18,77 @@
       "lines": ["कृष्णाय वासुदेवाय हरये परमात्मने।", "प्रणतक्लेशनाशाय गोविन्दाय नमो नमः॥"],
       "linesEn": ["kṛṣṇāya vāsudevāya haraye paramātmane", "praṇata-kleśa-nāśāya govindāya namo namaḥ"],
       "meaningHi": "कृष्ण को, वासुदेव को, हरि को, परमात्मा को, शरणागतों के क्लेशों का नाश करने वाले गोविन्द को बारम्बार नमस्कार है।",
-      "meaningEn": "Salutation again and again to Krishna, to Vasudeva, to Hari, to the Supreme Self — to Govinda, the destroyer of the afflictions of those who bow to Him."
+      "meaningEn": "Salutation again and again to Krishna, to Vasudeva, to Hari, to the Supreme Self — to Govinda, the destroyer of the afflictions of those who bow to Him.",
+      "meaningGu": "કૃષ્ણ, વાસુદેવ, હરિ, પરમાત્મા અને શરણાગતોનાં દુઃખ હરનારા ગોવિંદને વારંવાર પ્રણામ.",
+      "meaningKn": "ಕೃಷ್ಣನಿಗೆ, ವಾಸುದೇವನಿಗೆ, ಹರಿಗೆ, ಪರಮಾತ್ಮನಿಗೆ, ನಮಿಸುವವರ ದುಃಖ ನೀಗಿಸುವ ಗೋವಿಂದನಿಗೆ ಮತ್ತೆ ಮತ್ತೆ ನಮಸ್ಕಾರ.",
+      "meaningMr": "कृष्ण, वासुदेव, हरी, परमात्मा आणि शरण आलेल्यांचे दुःख हरणारे गोविंद यांना वारंवार वंदन.",
+      "meaningTe": "కృష్ణునికి, వాసుదేవునికి, హరికి, పరమాత్మకు, నమస్కరించేవారి బాధలు తొలగించే గోవిందునికి మళ్లీ మళ్లీ నమస్కారం."
     },
     {
       "id": "krishna-stuti-2", "number": 2, "labelHi": "श्लोक · २", "labelEn": "Shloka · 2",
       "lines": ["नमः पङ्कजनाभाय नमः पङ्कजमालिने।", "नमः पङ्कजनेत्राय नमस्ते पङ्कजाङ्घ्रये॥"],
       "linesEn": ["namaḥ paṅkaja-nābhāya namaḥ paṅkaja-māline", "namaḥ paṅkaja-netrāya namas-te paṅkajāṅghraye"],
       "meaningHi": "कमल-नाभि वाले को नमस्कार, कमल की माला धारण करने वाले को नमस्कार, कमल-नेत्र वाले को नमस्कार, और कमल-समान चरणों वाले आपको नमस्कार है।",
-      "meaningEn": "Salutation to the lotus-naveled One, to the wearer of the lotus-garland, to the lotus-eyed One, and salutation to You of the lotus-feet."
+      "meaningEn": "Salutation to the lotus-naveled One, to the wearer of the lotus-garland, to the lotus-eyed One, and salutation to You of the lotus-feet.",
+      "meaningGu": "હે કમળનાભ, કમળની માળા પહેરનારા, કમળ જેવા નેત્ર અને ચરણ ધરાવનારા પ્રભુ, તમને પ્રણામ.",
+      "meaningKn": "ಕಮಲನಾಭನೇ, ಕಮಲದ ಮಾಲೆ ಧರಿಸಿದವನೇ, ಕಮಲದಂತಹ ಕಣ್ಣುಗಳು ಮತ್ತು ಪಾದಗಳುಳ್ಳ ಪ್ರಭುವೇ, ನಿನಗೆ ನಮಸ್ಕಾರ.",
+      "meaningMr": "हे कमलनाभा, कमळांची माळ धारण करणाऱ्या, कमळासारखे डोळे व चरण असलेल्या प्रभू, तुला वंदन.",
+      "meaningTe": "కమలనాభా, కమలమాల ధరించినవాడా, కమలాలవంటి కళ్లూ పాదాలూ గల ప్రభూ, నీకు నమస్కారం."
     },
     {
       "id": "krishna-stuti-3", "number": 3, "labelHi": "श्लोक · ३", "labelEn": "Shloka · 3",
       "lines": ["वनमाली गदी शार्ङ्गी शङ्खी चक्री च नन्दकी।", "श्रीमान् नारायणो विष्णुर्वासुदेवोऽभिरक्षतु॥"],
       "linesEn": ["vanamālī gadī śārṅgī śaṅkhī cakrī ca nandakī", "śrīmān nārāyaṇo viṣṇur-vāsudevo'bhirakṣatu"],
       "meaningHi": "वनमाला, गदा, शार्ङ्ग धनुष, शंख, चक्र और नन्दक खड्ग धारण करने वाले श्रीमान् नारायण, विष्णु, वासुदेव मेरी रक्षा करें।",
-      "meaningEn": "May the glorious Narayana, Vishnu, Vasudeva — bearer of the forest-garland, the mace, the Sharnga bow, the conch, the discus and the Nandaka sword — protect me."
+      "meaningEn": "May the glorious Narayana, Vishnu, Vasudeva — bearer of the forest-garland, the mace, the Sharnga bow, the conch, the discus and the Nandaka sword — protect me.",
+      "meaningGu": "વનમાળા, ગદા, શાર્ઙ્ગ ધનુષ, શંખ, ચક્ર અને નંદક ખડ્ગ ધારણ કરનારા શ્રીનારાયણ, વિષ્ણુ, વાસુદેવ મારું રક્ષણ કરે.",
+      "meaningKn": "ವನಮಾಲೆ, ಗದೆ, ಶಾರ್ಙ್ಗ ಬಿಲ್ಲು, ಶಂಖ, ಚಕ್ರ ಮತ್ತು ನಂದಕ ಖಡ್ಗ ಧರಿಸಿದ ಶ್ರೀನಾರಾಯಣ, ವಿಷ್ಣು, ವಾಸುದೇವನು ನನ್ನನ್ನು ಕಾಪಾಡಲಿ.",
+      "meaningMr": "वनमाळ, गदा, शार्ङ्ग धनुष्य, शंख, चक्र व नंदक खड्ग धारण करणारे श्रीनारायण, विष्णू, वासुदेव माझे रक्षण करोत.",
+      "meaningTe": "వనమాల, గద, శార్ఙ్గ ధనుస్సు, శంఖం, చక్రం, నందక ఖడ్గం ధరించిన శ్రీనారాయణుడు, విష్ణువు, వాసుదేవుడు నన్ను కాపాడుగాక."
     },
     {
       "id": "krishna-stuti-4", "number": 4, "labelHi": "श्लोक · ४", "labelEn": "Shloka · 4",
       "lines": ["देवकीसुतं गोविन्दं वासुदेवं जगत्पतिम्।", "देहि मे तनयं कृष्ण त्वामहं शरणं गतः॥"],
       "linesEn": ["devakī-sutaṃ govindaṃ vāsudevaṃ jagat-patim", "dehi me tanayaṃ kṛṣṇa tvām-ahaṃ śaraṇaṃ gataḥ"],
       "meaningHi": "देवकीनन्दन, गोविन्द, वासुदेव, जगत् के स्वामी — हे कृष्ण! मुझे सुयोग्य सन्तान प्रदान करें; मैं आपकी शरण में आया हूँ।",
-      "meaningEn": "O son of Devaki, Govinda, Vasudeva, Lord of the universe — O Krishna, grant me (worthy) progeny; I have taken refuge in You."
+      "meaningEn": "O son of Devaki, Govinda, Vasudeva, Lord of the universe — O Krishna, grant me (worthy) progeny; I have taken refuge in You.",
+      "meaningGu": "હે દેવકીપુત્ર ગોવિંદ, વાસુદેવ, જગતના સ્વામી કૃષ્ણ! હું તમારા શરણે છું. મને સુયોગ્ય સંતાન આપો.",
+      "meaningKn": "ದೇವಕಿಯ ಮಗನೇ, ಗೋವಿಂದನೇ, ವಾಸುದೇವನೇ, ಜಗದೊಡೆಯ ಕೃಷ್ಣನೇ! ನಿನಗೆ ಶರಣಾಗಿದ್ದೇನೆ. ನನಗೆ ಸತ್ಸಂತಾನ ನೀಡು.",
+      "meaningMr": "हे देवकीपुत्रा, गोविंदा, वासुदेवा, जगाच्या स्वामी कृष्णा! मी तुला शरण आलो आहे. मला गुणी संतती दे.",
+      "meaningTe": "దేవకీ సుతా, గోవిందా, వాసుదేవా, జగన్నాథా, కృష్ణా! నిన్ను శరణు వేడాను. నాకు సత్సంతానం ప్రసాదించు."
     },
     {
       "id": "krishna-stuti-5", "number": 5, "labelHi": "श्लोक · ५", "labelEn": "Shloka · 5",
       "lines": ["नमामि यमुनातीरवनमालाविभूषितम्।", "मुरलीगानलोलं तं वन्दे श्रीनन्दनन्दनम्॥"],
       "linesEn": ["namāmi yamunā-tīra-vanamālā-vibhūṣitam", "muralī-gāna-lolaṃ taṃ vande śrī-nanda-nandanam"],
       "meaningHi": "यमुना के तट पर वनमाला से विभूषित, मुरली के गान में लीन — उन श्री नन्दनन्दन (कृष्ण) को मैं प्रणाम एवं वन्दन करता हूँ।",
-      "meaningEn": "I bow to Him, adorned with the forest-garland on the bank of the Yamuna, absorbed in the song of the flute — I worship that beloved son of Nanda."
+      "meaningEn": "I bow to Him, adorned with the forest-garland on the bank of the Yamuna, absorbed in the song of the flute — I worship that beloved son of Nanda.",
+      "meaningGu": "યમુનાને કાંઠે વનમાળા પહેરી વાંસળીના સૂરમાં લીન એવા નંદના લાડકાને નમું છું અને ભજું છું.",
+      "meaningKn": "ಯಮುನಾ ತೀರದಲ್ಲಿ ವನಮಾಲೆ ಧರಿಸಿ ಕೊಳಲ ನಾದದಲ್ಲಿ ತಲ್ಲೀನನಾದ ನಂದನ ಮುದ್ದುಮಗನಿಗೆ ನಮಿಸಿ ಭಜಿಸುತ್ತೇನೆ.",
+      "meaningMr": "यमुनेच्या तीरावर वनमाळ घालून बासरीच्या सुरांत तल्लीन झालेल्या नंदाच्या लाडक्याला वंदन करून मी त्याला भजतो.",
+      "meaningTe": "యమునా తీరంలో వనమాల ధరించి వేణుగానంలో లీనమైన నందుని ముద్దుబిడ్డకు నమస్కరించి భజిస్తున్నాను."
     },
     {
       "id": "krishna-stuti-6", "number": 6, "labelHi": "श्लोक · ६", "labelEn": "Shloka · 6",
       "lines": ["पीताम्बरधरं देवं कुण्डलालङ्कृतप्रभम्।", "नन्दगोपकुमारं तं वन्दे गोकुलनायकम्॥"],
       "linesEn": ["pītāmbara-dharaṃ devaṃ kuṇḍalālaṅkṛta-prabham", "nanda-gopa-kumāraṃ taṃ vande gokula-nāyakam"],
       "meaningHi": "पीताम्बर धारण करने वाले, कुण्डलों से अलंकृत कान्ति वाले, नन्द गोप के कुमार — उन गोकुल के नायक को मैं वन्दन करता हूँ।",
-      "meaningEn": "I worship that leader of Gokula — the yellow-robed Lord, radiant with ornamented ear-rings, the boy-son of the cowherd Nanda."
+      "meaningEn": "I worship that leader of Gokula — the yellow-robed Lord, radiant with ornamented ear-rings, the boy-son of the cowherd Nanda.",
+      "meaningGu": "પીતાંબર પહેરેલા, ઝગમગતાં કુંડળવાળા, નંદ ગોપના બાળપુત્ર અને ગોકુળના નાયકને ભજું છું.",
+      "meaningKn": "ಪೀತಾಂಬರ ಧರಿಸಿ ಕುಂಡಲಗಳಿಂದ ಬೆಳಗುವ, ನಂದಗೋಪನ ಬಾಲಕನಾದ ಗೋಕುಲದ ನಾಯಕನನ್ನು ಭಜಿಸುತ್ತೇನೆ.",
+      "meaningMr": "पीतांबर नेसलेल्या, कुंडलांनी झळकणाऱ्या, नंदगोपाच्या बालपुत्राला, गोकुळाच्या नायकाला मी भजतो.",
+      "meaningTe": "పీతాంబరంతో, మెరిసే కుండలాలతో శోభించే నందగోపుని బాలుడు, గోకుల నాయకుడు అయిన కృష్ణుణ్ణి భజిస్తున్నాను."
     },
     {
       "id": "krishna-stuti-7", "number": 7, "labelHi": "श्लोक · ७", "labelEn": "Shloka · 7",
       "lines": ["गोपीजनवल्लभं गोपालं गोवर्धनोद्धारम्।", "कालियमर्दनं कृष्णं वन्दे गोकुलरक्षकम्॥"],
       "linesEn": ["gopī-jana-vallabhaṃ gopālaṃ govardhanoddhāram", "kāliya-mardanaṃ kṛṣṇaṃ vande gokula-rakṣakam"],
       "meaningHi": "गोपियों के प्रिय, गोपाल, गोवर्धन को उठाने वाले, कालिय नाग का मर्दन करने वाले — उन गोकुल के रक्षक कृष्ण को मैं वन्दन करता हूँ।",
-      "meaningEn": "I worship Krishna, the guardian of Gokula — beloved of the gopis, the cowherd, the lifter of Govardhana, the subduer of the serpent Kaliya."
+      "meaningEn": "I worship Krishna, the guardian of Gokula — beloved of the gopis, the cowherd, the lifter of Govardhana, the subduer of the serpent Kaliya.",
+      "meaningGu": "ગોપીઓના પ્રિય, ગાયો ચરાવનારા, ગોવર્ધન ઊંચકનારા અને કાળીનાગને નાથનારા ગોકુળના રક્ષક કૃષ્ણને ભજું છું.",
+      "meaningKn": "ಗೋಪಿಯರ ಪ್ರಿಯ, ಗೋವುಗಳನ್ನು ಕಾಯುವ, ಗೋವರ್ಧನ ಎತ್ತಿ ಕಾಳಿಯನನ್ನು ಮಣಿಸಿದ ಗೋಕುಲದ ರಕ್ಷಕ ಕೃಷ್ಣನನ್ನು ಭಜಿಸುತ್ತೇನೆ.",
+      "meaningMr": "गोपींच्या लाडक्या, गाई राखणाऱ्या, गोवर्धन उचलणाऱ्या आणि कालिया नागाला नमवणाऱ्या गोकुळाच्या रक्षक कृष्णाला मी भजतो.",
+      "meaningTe": "గోపికల ప్రియుడు, గోవులను కాసేవాడు, గోవర్ధనాన్ని ఎత్తి కాళీయుణ్ణి అణచిన గోకుల రక్షకుడు అయిన కృష్ణుణ్ణి భజిస్తున్నాను."
     },
     {
       "id": "krishna-stuti-8", "number": 8, "labelHi": "श्लोक · ८", "labelEn": "Shloka · 8",
@@ -77,7 +105,11 @@
         "kṛṣṇaṃ vande devakī-nandanam"
       ],
       "meaningHi": "राधा के प्रिय, मधुसूदन, मनोहर, कंस का विनाश करने वाले, शूरसेन-वंश की कान्ति, श्रीवत्स-चिह्न धारी, अद्वितीय श्रीपति — उन देवकीनन्दन कृष्ण को मैं वन्दन करता हूँ।",
-      "meaningEn": "I worship Krishna, the son of Devaki — beloved of Radha, the slayer of Madhu, enchanting, the destroyer of Kamsa, the splendour of the Shurasena line, bearing the Shrivatsa mark, the peerless Lord of Lakshmi."
+      "meaningEn": "I worship Krishna, the son of Devaki — beloved of Radha, the slayer of Madhu, enchanting, the destroyer of Kamsa, the splendour of the Shurasena line, bearing the Shrivatsa mark, the peerless Lord of Lakshmi.",
+      "meaningGu": "રાધાના પ્રિય, મધુ અને કંસનો સંહાર કરનારા, શૂરસેન વંશનું તેજ, શ્રીવત્સ ચિહ્ન ધરાવતા અનુપમ લક્ષ્મીપતિ એવા મનમોહક દેવકીપુત્ર કૃષ્ણને ભજું છું.",
+      "meaningKn": "ರಾಧೆಯ ಪ್ರಿಯ, ಮಧು ಮತ್ತು ಕಂಸರನ್ನು ಸಂಹರಿಸಿದ, ಶೂರಸೇನ ವಂಶದ ತೇಜಸ್ಸು, ಶ್ರೀವತ್ಸ ಚಿಹ್ನೆಯುಳ್ಳ ಅನುಪಮ ಲಕ್ಷ್ಮೀಪತಿ, ದೇವಕಿಯ ಮನಮೋಹಕ ಮಗ ಕೃಷ್ಣನನ್ನು ಭಜಿಸುತ್ತೇನೆ.",
+      "meaningMr": "राधेचा प्रिय, मधू आणि कंसाचा संहार करणारा, शूरसेन वंशाचे तेज, श्रीवत्सचिन्ह धारण करणारा अनुपम लक्ष्मीपती असा देवकीचा मनोहर पुत्र कृष्ण याला मी भजतो.",
+      "meaningTe": "రాధకు ప్రియుడు, మధుకంసుల సంహారుడు, శూరసేన వంశ తేజస్సు, శ్రీవత్స చిహ్నం గల సాటిలేని లక్ష్మీపతి, దేవకి కుమారుడు అయిన మనోహర కృష్ణుణ్ణి భజిస్తున్నాను."
     },
     {
       "id": "krishna-stuti-9", "number": 9, "labelHi": "श्लोक · ९", "labelEn": "Shloka · 9",
@@ -94,28 +126,44 @@
         "kṛṣṇaṃ vande śaraṇāgata-vatsalam"
       ],
       "meaningHi": "मथुरा के स्वामी, आदि-अन्त से रहित, मधुरा के अधिपति, समस्त पीड़ाओं को हरने वाले, द्वारका में निवास करने वाले, जगत् के ईश्वर — उन शरणागतवत्सल कृष्ण को मैं वन्दन करता हूँ।",
-      "meaningEn": "I worship Krishna, tender to those who seek refuge — the Lord of Mathura, without beginning or end, ruler of Madhura, remover of all distress, dweller in Dvaraka, the Lord of the universe."
+      "meaningEn": "I worship Krishna, tender to those who seek refuge — the Lord of Mathura, without beginning or end, ruler of Madhura, remover of all distress, dweller in Dvaraka, the Lord of the universe.",
+      "meaningGu": "શરણાગતો પર સ્નેહ રાખનારા, આદિ અને અંત વિનાના, મથુરાના સ્વામી, સર્વ દુઃખ હરનારા, દ્વારકામાં વસતા જગદીશ કૃષ્ણને ભજું છું.",
+      "meaningKn": "ಶರಣಾದವರಿಗೆ ಮಮತೆ ತೋರುವ, ಆದಿ ಅಂತ್ಯಗಳಿಲ್ಲದ, ಮಥುರೆಯ ಒಡೆಯ, ಎಲ್ಲ ದುಃಖ ಕಳೆಯುವ, ದ್ವಾರಕೆಯಲ್ಲಿ ನೆಲೆಸಿರುವ ಜಗದೀಶ ಕೃಷ್ಣನನ್ನು ಭಜಿಸುತ್ತೇನೆ.",
+      "meaningMr": "शरण आलेल्यांवर माया करणाऱ्या, अनादि अनंत, मथुरेच्या स्वामीला, सर्व दुःख हरणाऱ्या द्वारकावासी जगदीश कृष्णाला मी भजतो.",
+      "meaningTe": "శరణాగత వత్సలుడు, ఆద్యంతాలు లేనివాడు, మథురాధిపతి, బాధలన్నీ తొలగించే ద్వారకావాసి, జగన్నాథుడు అయిన కృష్ణుణ్ణి భజిస్తున్నాను."
     },
     {
       "id": "krishna-stuti-10", "number": 10, "labelHi": "श्लोक · १०", "labelEn": "Shloka · 10",
       "lines": ["यशोदानन्दनं बालं गोपवेषधरं हरिम्।", "मक्खनचोरं मनोहारिणं वन्दे कृष्णं सनातनम्॥"],
       "linesEn": ["yaśodā-nandanaṃ bālaṃ gopa-veṣa-dharaṃ harim", "makkhana-coraṃ mano-hāriṇaṃ vande kṛṣṇaṃ sanātanam"],
       "meaningHi": "यशोदा के आनन्ददायक, बालक, गोप-वेष धारण करने वाले, हरि, माखनचोर, मन को हरने वाले — उन सनातन कृष्ण को मैं वन्दन करता हूँ।",
-      "meaningEn": "I worship the eternal Krishna — the delight of Yashoda, the child clad as a cowherd, Hari, the butter-thief, the stealer of hearts."
+      "meaningEn": "I worship the eternal Krishna — the delight of Yashoda, the child clad as a cowherd, Hari, the butter-thief, the stealer of hearts.",
+      "meaningGu": "યશોદાને આનંદ આપનારા, ગોવાળબાળના વેશમાં માખણ અને મન ચોરનારા સનાતન હરિ કૃષ્ણને ભજું છું.",
+      "meaningKn": "ಯಶೋದೆಗೆ ಸಂತೋಷ ನೀಡುವ, ಗೋಪಬಾಲಕನ ವೇಷದಲ್ಲಿ ಬೆಣ್ಣೆಯನ್ನೂ ಮನಸ್ಸನ್ನೂ ಕದಿಯುವ ಸನಾತನ ಹರಿ ಕೃಷ್ಣನನ್ನು ಭಜಿಸುತ್ತೇನೆ.",
+      "meaningMr": "यशोदेला आनंद देणाऱ्या, गोपाळाच्या वेशात लोणी आणि मन चोरणाऱ्या सनातन हरी कृष्णाला मी भजतो.",
+      "meaningTe": "యశోదకు ఆనందాన్నిచ్చే గోపబాలుడు, వెన్నతో పాటు మనసులు దోచే సనాతన హరి కృష్ణుణ్ణి భజిస్తున్నాను."
     },
     {
       "id": "krishna-stuti-11", "number": 11, "labelHi": "श्लोक · ११", "labelEn": "Shloka · 11",
       "lines": ["क्षीरसागरशायिनं लक्ष्मीकान्तमनाथरक्षकम्।", "विश्वव्यापिनमीशं परात्परं कृष्णं प्रणमामि सर्वदा॥"],
       "linesEn": ["kṣīra-sāgara-śāyinaṃ lakṣmī-kāntam-anātha-rakṣakam", "viśva-vyāpinam-īśaṃ parātparaṃ kṛṣṇaṃ praṇamāmi sarvadā"],
       "meaningHi": "क्षीर-सागर में शयन करने वाले, लक्ष्मीपति, अनाथों के रक्षक, विश्व में व्याप्त ईश्वर, परात्पर — उन कृष्ण को मैं सदैव प्रणाम करता हूँ।",
-      "meaningEn": "I ever bow to Krishna — reclining on the ocean of milk, the beloved of Lakshmi, protector of the helpless, the all-pervading Lord, higher than the highest."
+      "meaningEn": "I ever bow to Krishna — reclining on the ocean of milk, the beloved of Lakshmi, protector of the helpless, the all-pervading Lord, higher than the highest.",
+      "meaningGu": "ક્ષીરસાગરમાં પોઢેલા, લક્ષ્મીના પ્રિય, નિરાધારના રક્ષક, સર્વવ્યાપી અને પરાત્પર કૃષ્ણને હું સદા નમું છું.",
+      "meaningKn": "ಕ್ಷೀರಸಾಗರದಲ್ಲಿ ಮಲಗಿರುವ, ಲಕ್ಷ್ಮಿಯ ಪ್ರಿಯ, ನಿರಾಶ್ರಿತರ ರಕ್ಷಕ, ಸರ್ವವ್ಯಾಪಿ ಮತ್ತು ಪರಾತ್ಪರ ಕೃಷ್ಣನಿಗೆ ಸದಾ ನಮಿಸುತ್ತೇನೆ.",
+      "meaningMr": "क्षीरसागरात शयन करणाऱ्या, लक्ष्मीच्या प्रिय, निराधारांचे रक्षण करणाऱ्या सर्वव्यापी परात्पर कृष्णाला मी सदैव वंदन करतो.",
+      "meaningTe": "క్షీరసాగరంలో శయనించే లక్ష్మీప్రియుడు, అనాథ రక్షకుడు, సర్వవ్యాపి, పరాత్పరుడు అయిన కృష్ణునికి ఎల్లప్పుడూ నమస్కరిస్తున్నాను."
     },
     {
       "id": "krishna-stuti-12", "number": 12, "labelHi": "श्लोक · १२", "labelEn": "Shloka · 12",
       "lines": ["कृष्णस्तुतिमिमां दिव्यां यः पठेत् प्रयतः शुचिः।", "सर्वपापविनिर्मुक्तो विष्णुलोकं स गच्छति॥"],
       "linesEn": ["kṛṣṇa-stutim-imāṃ divyāṃ yaḥ paṭhet prayataḥ śuciḥ", "sarva-pāpa-vinirmukto viṣṇu-lokaṃ sa gacchati"],
       "meaningHi": "जो पवित्र एवं संयमी होकर इस दिव्य कृष्ण-स्तुति का पाठ करता है, वह समस्त पापों से मुक्त होकर विष्णुलोक को प्राप्त होता है।",
-      "meaningEn": "Whoever, pure and self-controlled, recites this divine Krishna Stuti is freed from all sins and attains the abode of Vishnu."
+      "meaningEn": "Whoever, pure and self-controlled, recites this divine Krishna Stuti is freed from all sins and attains the abode of Vishnu.",
+      "meaningGu": "ફળશ્રુતિ કહે છે કે પવિત્રતા અને સંયમથી આ દિવ્ય કૃષ્ણસ્તુતિનો પાઠ કરનાર સર્વ પાપમાંથી મુક્ત થઈ વિષ્ણુધામ પામે છે.",
+      "meaningKn": "ಶುದ್ಧತೆ ಮತ್ತು ಸಂಯಮದಿಂದ ಈ ದಿವ್ಯ ಕೃಷ್ಣಸ್ತುತಿಯನ್ನು ಪಠಿಸುವವರು ಎಲ್ಲ ಪಾಪಗಳಿಂದ ಮುಕ್ತರಾಗಿ ವಿಷ್ಣುವಿನ ಧಾಮ ಸೇರುತ್ತಾರೆ ಎಂದು ಫಲಶ್ರುತಿ ಹೇಳುತ್ತದೆ.",
+      "meaningMr": "शुद्ध मनाने व संयमाने ही दिव्य कृष्णस्तुती म्हणणाऱ्याची सर्व पापांतून मुक्ती होते व त्याला विष्णुधाम लाभते असे फलश्रुती सांगते.",
+      "meaningTe": "పవిత్రతతో, సంయమనంతో ఈ దివ్య కృష్ణస్తుతి పఠించేవారు పాపాలన్నిటి నుంచి విముక్తులై విష్ణుధామం చేరుతారని ఫలశ్రుతి చెబుతుంది."
     }
   ]
 }
