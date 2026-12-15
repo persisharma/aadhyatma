@@ -3,7 +3,7 @@
 # Suktam (सूक्तम्) is a new textual form with a multi-instance reader
 # (SuktamReader dispatches on `suktamId`), like the chalisas/ashtakams. First
 # text: Tantrokta Devi Suktam (source-verified, 30 verses). Verifies:
-#   1. Home shows the Suktam category tile
+#   1. Library shows the Suktam category tile
 #   2. CategoryList shows Tantrokta Devi Suktam
 #   3. Reader opens; language toggle flips Hindi → English
 #   4. Back returns to the list
@@ -14,8 +14,9 @@
 
 appId: com.prashantsharma.vedansh
 ---
-# ── Step 1: Boot Vedansh in Expo Go ──
+# ── Step 1: Boot Vedansh ──
 - runFlow: _launch.yaml
+- runFlow: _open-reading-library.yaml
 
 # ── Step 2: Find + open the Suktam category tile (scroll if needed) ──
 - scrollUntilVisible:
