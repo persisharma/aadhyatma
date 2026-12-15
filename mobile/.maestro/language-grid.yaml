@@ -2,7 +2,7 @@
 # Check screenshots for the name beside the selection mark in all six languages.
 appId: com.prashantsharma.vedansh
 env:
-  PICKER_SIZE: Standard
+  PICKER_SIZE: "${typeof PICKER_SIZE === 'undefined' ? 'Standard' : PICKER_SIZE}"
 ---
 - runFlow: _launch.yaml
 - runFlow: _open-settings.yaml
