@@ -10,7 +10,7 @@ appId: com.prashantsharma.vedansh
 ---
 - runFlow: _launch.yaml
 
-# ── English, then Home → Sacred Books → Bhagavad Gītā chapter index ──
+# ── English, then Home → Library → Bhagavad Gītā chapter index ──
 - runFlow: _open-settings.yaml
 - waitForAnimationToEnd
 # The ऐप section (Language/Reading size) sits below the fold on standard-height
@@ -29,12 +29,12 @@ appId: com.prashantsharma.vedansh
 - waitForAnimationToEnd
 - tapOn: { id: "tab-home" }
 - waitForAnimationToEnd
-- tapOn: "Sacred Books\\..*Tap to open\\."
+- runFlow: _open-reading-library.yaml
 - waitForAnimationToEnd
-- extendedWaitUntil:
-    visible: "Bhagavad Gītā\\..*Tap to open\\."
-    timeout: 15000
-- tapOn: "Bhagavad Gītā\\..*Tap to open\\."
+- scrollUntilVisible:
+    element: { id: library-granth-bhagavad-gita }
+    centerElement: true
+- tapOn: { id: library-granth-bhagavad-gita }
 - waitForAnimationToEnd:
     timeout: 15000
 # Clear any pre-existing progress so we start fresh (→ chapter index either way).
@@ -45,9 +45,9 @@ appId: com.prashantsharma.vedansh
 
 # ── Open Chapter 1, advance to verse 2 (saves progress at verseIndex 1) ──
 - extendedWaitUntil:
-    visible: "Chapter 1\\..*Tap to open\\."
+    visible: { id: gita-chapter-1 }
     timeout: 15000
-- tapOn: "Chapter 1\\..*Tap to open\\."
+- tapOn: { id: gita-chapter-1 }
 - waitForAnimationToEnd:
     timeout: 15000
 - swipe:
@@ -67,7 +67,10 @@ appId: com.prashantsharma.vedansh
     timeout: 15000
 
 # ── Re-open the entry → Resume sheet appears with the saved location ──
-- tapOn: "Bhagavad Gītā\\..*Tap to open\\."
+- scrollUntilVisible:
+    element: { id: library-granth-bhagavad-gita }
+    centerElement: true
+- tapOn: { id: library-granth-bhagavad-gita }
 - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "Resume reading"

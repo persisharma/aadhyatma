@@ -34,16 +34,15 @@ appId: com.prashantsharma.vedansh
 - tapOn: "English"
 - waitForAnimationToEnd
 
-# ── Step 3: Open the Sundarkand reader (Home → Sacred Books → Sundarkand) ──
+# ── Step 3: Open the Sundarkand reader (Home → Library → Sundarkand) ──
 - tapOn: { id: "tab-home" }
 - waitForAnimationToEnd
-- assertVisible: "Sacred Books. Tap to open."
-- tapOn: "Sacred Books. Tap to open."
+- runFlow: _open-reading-library.yaml
 - waitForAnimationToEnd
-- extendedWaitUntil:
-    visible: "Sundarkand\\..*Tap to open\\."
-    timeout: 15000
-- tapOn: "Sundarkand\\..*Tap to open\\."
+- scrollUntilVisible:
+    element: { id: library-granth-sundarkand }
+    centerElement: true
+- tapOn: { id: library-granth-sundarkand }
 - waitForAnimationToEnd:
     timeout: 15000
 # Sundarkand is chaptered → this lands on the SundarkandChapters index. Dismiss
@@ -81,8 +80,11 @@ appId: com.prashantsharma.vedansh
 - tapOn: { id: "tab-home" }
 - tapOn: { id: "tab-home" }
 - waitForAnimationToEnd
-- tapOn: "Sacred Books\\..*Tap to open\\."
-- tapOn: "Bhagavad Gītā\\..*Tap to open\\."
+- runFlow: _open-reading-library.yaml
+- scrollUntilVisible:
+    element: { id: library-granth-bhagavad-gita }
+    centerElement: true
+- tapOn: { id: library-granth-bhagavad-gita }
 - tapOn:
     text: "Start over from the beginning"
     optional: true

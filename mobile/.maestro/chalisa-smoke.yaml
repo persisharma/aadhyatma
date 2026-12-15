@@ -17,7 +17,10 @@ appId: com.prashantsharma.vedansh
 # Open Chalisa category. The `.*` absorbs an optional " New." — the Chalisa
 # tile now flags NEW in upgrader state because Gayatri Chalisa is debut-new
 # (addedInVersion 1.4.4). Mirrors the stotram-smoke category-tile selector.
-- assertVisible: "Chalisa\\..*Tap to open\\."
+- scrollUntilVisible:
+    centerElement: true
+    element:
+      text: "Chalisa\\..*Tap to open\\."
 - tapOn: "Chalisa\\..*Tap to open\\."
 - waitForAnimationToEnd
 

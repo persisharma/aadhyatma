@@ -18,6 +18,11 @@ appId: com.prashantsharma.vedansh
 - extendedWaitUntil:
     visible: "Search input"
     timeout: 15000
+# Android's keyboard exposes its own Back button while Search is focused.
+- runFlow:
+    when: { platform: Android }
+    commands:
+      - hideKeyboard
 - tapOn: "Back|वापस"
 - assertVisible: { id: "home-search" }
 - tapOn: { id: "home-rashifal" }

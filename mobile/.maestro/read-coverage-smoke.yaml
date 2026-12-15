@@ -31,23 +31,23 @@ appId: com.prashantsharma.vedansh
 - waitForAnimationToEnd
 - tapOn: { id: "tab-home" }
 - waitForAnimationToEnd
-- tapOn: "Sacred Books\\..*Tap to open\\."
+- runFlow: _open-reading-library.yaml
 - waitForAnimationToEnd
-- extendedWaitUntil:
-    visible: "Bhagavad Gītā\\..*Tap to open\\."
-    timeout: 15000
-- tapOn: "Bhagavad Gītā\\..*Tap to open\\."
+- scrollUntilVisible:
+    element: { id: library-granth-bhagavad-gita }
+    centerElement: true
+- tapOn: { id: library-granth-bhagavad-gita }
 - waitForAnimationToEnd:
     timeout: 15000
 
 # Fresh install (clearState): nothing read yet, so no summary on the index.
 - extendedWaitUntil:
-    visible: "Chapter 1\\..*Tap to open\\."
+    visible: { id: gita-chapter-1 }
     timeout: 15000
 - assertNotVisible: { id: "granth-progress-summary" }
 
 # ── Read 1.1: stay on it past the 3 s dwell ──
-- tapOn: "Chapter 1\\..*Tap to open\\."
+- tapOn: { id: gita-chapter-1 }
 - waitForAnimationToEnd:
     timeout: 15000
 # Maestro has no sleep; an optional wait for an element that never appears

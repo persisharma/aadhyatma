@@ -1,6 +1,7 @@
 import { CardRow } from './study/CardRow';
 import React from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View, useWindowDimensions } from 'react-native';
+import AppIcon from './AppIcon';
 import { useTheme } from '@/theme/ThemeContext';
 import { LANGUAGES, useGitaLanguage, type Lang, type ReadingOptions } from '@/data/gita/language';
 import { getGitaChapter } from '@/data/gita';
@@ -23,6 +24,7 @@ export default function LanguagePickerSheet({
   readerOnly?: boolean;
 }) {
   const { colors, typography } = useTheme();
+  const { fontScale } = useWindowDimensions();
   const { lang, setLang, reading, setReading } = useGitaLanguage();
   const [selection, setApp] = React.useState<Lang>();
   const app = selection ?? lang;
@@ -114,8 +116,11 @@ export default function LanguagePickerSheet({
                         onPress={() => choose(field, o.value)}
                         style={{
                           minHeight: 44,
-                          flexBasis: 92,
+                          flexBasis: 24 + 4 * typography.meaning.fontSize * fontScale,
                           flexGrow: 1,
+                          flexShrink: 1,
+                          flexDirection: 'row',
+                          gap: 4,
                           alignItems: 'center',
                           paddingHorizontal: 4,
                           justifyContent: 'center',
@@ -123,14 +128,16 @@ export default function LanguagePickerSheet({
                           backgroundColor: selected ? colors.goldTint : colors.parchmentSoft,
                         }}
                       >
+                        {selected && <AppIcon name="check" size={16} color={colors.saffronDeep} />}
                         <Text
                           style={{
-                            ...typography.meaning,
+                            ...meaningToken(o.value, typography),
                             fontFamily: titleFontByLang(o.value),
+                            flexShrink: 1,
+                            textAlign: 'center',
                             color: selected ? colors.saffronDeep : colors.ink,
                           }}
                         >
-                          {selected ? '✓  ' : ''}
                           {field === 'script' ? scriptName(o.value) : o.nativeLabel}
                         </Text>
                       </Pressable>

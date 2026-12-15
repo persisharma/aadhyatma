@@ -30,111 +30,19 @@ appId: com.prashantsharma.vedansh
     notVisible:
       id: "brand-launch-reveal"
     timeout: 8000
-# clearState resets iOS permission grants, so a fresh launch pops the native
-# "…Would Like to Send You Notifications" alert over Home (the app requests
-# permission on boot for reminders/japam alarms). It's a NATIVE alert that
-# blocks the canary underneath, so dismiss it first. Optional — a no-op once the
-# grant is set at the sim level (`simctl privacy grant notifications`).
-- tapOn:
-    text: "Allow"
-    optional: true
-- tapOn:
-    text: "Don't Allow"
-    optional: true
-- runFlow: _finish-first-run-setup.yaml
-- waitForAnimationToEnd
-- tapOn:
-    text: "Ask App Not to Track"
-    optional: true
-- waitForAnimationToEnd
-# Dismiss whichever first-launch onboarding surface auto-appeared BEFORE
-# asserting Home — a fresh install can show the feature tour (an OVERLAY), a
-# returning user on a debut release gets the What's New sheet, and notification
-# preferences can show the Daily Verse opt-in page sheet. All controls are
-# optional no-ops once the surface has been seen. The tour control exposes only
-# its a11y label and Maestro matches the whole string, so it must be "Skip tour",
-# not "Skip"; the Daily Verse prompt localizes "Not now", so cover every
-# supported primary language.
-- tapOn:
-    text: "Skip tour"
-    optional: true
-- waitForAnimationToEnd
-# Skipping (or finishing) the tour on a fresh install hands over to the
-# first-run language + reading-size sheet — accept its defaults with "Begin"
-# (constant English a11y label) so flows land on Home in the hi/Standard
-# baseline. Language-specific flows set their own language afterwards.
-- tapOn:
-    text: "Begin"
-    optional: true
-- tapOn:
-    text: "Close"
-    optional: true
-- tapOn:
-    text: "Got it"
-    optional: true
-- tapOn:
-    text: "Not now|अभी नहीं|હમણાં નહીં|ಈಗ ಬೇಡ"
-    optional: true
-- waitForAnimationToEnd
-# iOS can surface the alarm/timer permission alert a few seconds after the
-# notification alert. It may also survive an app-data reset because the grant
-# belongs to the simulator, not AsyncStorage. Clear it before checking Home.
-- tapOn:
-    text: "Allow"
-    optional: true
-- tapOn:
-    text: "Don.t Allow"
-    optional: true
-- waitForAnimationToEnd
-- tapOn:
-    text: "SKIP|Skip|Skip tour"
-    optional: true
-- tapOn:
-    text: "Begin"
-    optional: true
-- waitForAnimationToEnd
-# Rating can qualify from an early share/save; never leave a stray ask blocking a flow.
-- tapOn:
-    text: "Maybe later"
-    optional: true
-# A native prompt can delay the setup sheet until after the initial pass.
+# Android starts at language selection. The launcher can ask to pin both
+# widgets before the reminder step. Waiting on iOS prompts here adds more
+# than a minute of absent controls to each Android cold launch.
 - runFlow:
-    when: { visible: "Setup language continue|Setup city continue|Setup widgets continue|Enable reminders" }
-    file: _finish-first-run-setup.yaml
-# iOS can drop a tap that lands while the setup sheet is still being presented:
-# seen in CI, "Setup language continue" was tapped at its final bounds and the
-# language step stayed up, covering Home for the rest of the flow. Home's text
-# is still readable behind the sheet, so a wait for Home passes. Walk it again.
-- runFlow:
-    when:
-      visible: "Setup language continue"
+    when: { platform: Android }
     commands:
-      - waitForAnimationToEnd
-      - tapOn: "Setup language continue"
-      - tapOn:
-          text: "Setup city continue"
-          optional: true
-      - tapOn:
-          text: "Setup widgets continue"
-          optional: true
-      - tapOn:
-          text: "Not now|अभी नहीं|હમણાં નહીં|ಈಗ ಬೇಡ"
-          optional: true
-      - waitForAnimationToEnd
-      - tapOn:
-          text: "Ask App Not to Track"
-          optional: true
-# Belt-and-braces: if the tour (or the follow-on setup sheet) mounted only
-# after the dismissal block above ran — seen on slow Android cold starts —
-# clear it now so it can't swallow the first in-flow tap. No-ops otherwise.
-- tapOn:
-    text: "Skip tour"
-    optional: true
-- tapOn:
-    text: "Begin"
-    optional: true
-- waitForAnimationToEnd
-
+      - extendedWaitUntil:
+          visible: "Setup language continue"
+          timeout: 30000
+      - runFlow: _finish-first-run-setup.yaml
+- runFlow:
+    when: { platform: iOS }
+    file: _dismiss-ios-launch-prompts.yaml
 - tapOn:
     id: explore-not-now
     optional: true

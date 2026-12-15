@@ -15,14 +15,11 @@ appId: com.prashantsharma.vedansh
 - tapOn: Large
 - tapOn: "Done|हो गया|થઈ ગયું|ಮುಗಿಯಿತು"
 - tapOn: { id: tab-home }
+- runFlow: _open-reading-library.yaml
 - scrollUntilVisible:
-    element: { text: "Sacred Books.*Tap to open." }
-    direction: DOWN
-- tapOn: "Sacred Books.*Tap to open."
-- scrollUntilVisible:
-    element: { text: "Gita Saar\\..*Tap to open\\..*" }
-    direction: DOWN
-- tapOn: "Gita Saar\\..*Tap to open\\..*"
+    element: { id: library-granth-gita-saar }
+    centerElement: true
+- tapOn: { id: library-granth-gita-saar }
 - scrollUntilVisible:
     element: { id: gita-saar-theme-dhyan }
     direction: DOWN
@@ -51,14 +48,11 @@ appId: com.prashantsharma.vedansh
 - tapOn: Large
 - tapOn: "Done|हो गया|થઈ ગયું|ಮುಗಿಯಿತು"
 - tapOn: { id: tab-home }
+- runFlow: _open-reading-library.yaml
 - scrollUntilVisible:
-    element: { text: "Sacred Books.*Tap to open." }
-    direction: DOWN
-- tapOn: "Sacred Books.*Tap to open."
-- scrollUntilVisible:
-    element: { text: "Gita Saar\\..*Tap to open\\..*" }
-    direction: DOWN
-- tapOn: "Gita Saar\\..*Tap to open\\..*"
+    element: { id: library-granth-gita-saar }
+    centerElement: true
+- tapOn: { id: library-granth-gita-saar }
 - scrollUntilVisible:
     element: { id: gita-saar-theme-dhyan }
     direction: DOWN

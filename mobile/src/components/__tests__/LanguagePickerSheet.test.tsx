@@ -1,6 +1,9 @@
 import React from 'react';
+import { Text } from 'react-native';
 import TestRenderer, { act } from 'react-test-renderer';
 import { ThemeProvider } from '@/theme/ThemeContext';
+import { LANGUAGES } from '@/data/gita/language';
+import AppIcon from '../AppIcon';
 import LanguagePickerSheet from '../LanguagePickerSheet';
 
 const mockGetItem = jest.fn((_key: string) => Promise.resolve<string | null>(null));
@@ -39,12 +42,17 @@ describe('LanguagePickerSheet', () => {
     mockSetItem.mockReset().mockResolvedValue(undefined);
   });
 
-  test('offers all four reading languages as radios', async () => {
+  test('keeps the selection icon separate from each native language name', async () => {
     const tree = await renderSheet(() => {});
-    for (const l of ['Hindi', 'English', 'Gujarati', 'Kannada']) {
-      expect(radio(tree, l)).toBeDefined();
-      expect(radio(tree, l).props.accessibilityRole).toBe('radio');
+    for (const { a11yLabel, nativeLabel } of LANGUAGES) {
+      act(() => radio(tree, a11yLabel).props.onPress());
+      const option = radio(tree, a11yLabel);
+      expect(option.props.accessibilityRole).toBe('radio');
+      expect(option.props.accessibilityState.selected).toBe(true);
+      expect(option.findByType(Text).props.children).toBe(nativeLabel);
+      expect(option.findByType(AppIcon).props.name).toBe('check');
     }
+    act(() => tree.unmount());
   });
 
   test('marks the current language selected', async () => {

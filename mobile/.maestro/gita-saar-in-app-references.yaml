@@ -2,16 +2,13 @@
 appId: com.prashantsharma.vedansh
 ---
 - runFlow: _launch.yaml
-- scrollUntilVisible:
-    element: { text: "Sacred Books.*Tap to open." }
-    direction: DOWN
-- tapOn: "Sacred Books.*Tap to open."
-- scrollUntilVisible:
-    element: { text: "Gita Saar\\..*Tap to open\\..*" }
-    direction: DOWN
+- runFlow: _open-reading-library.yaml
 - waitForAnimationToEnd:
     timeout: 30000
-- tapOn: "Gita Saar\\..*Tap to open\\..*"
+- scrollUntilVisible:
+    element: { id: library-granth-gita-saar }
+    centerElement: true
+- tapOn: { id: library-granth-gita-saar }
 - extendedWaitUntil:
     visible: { id: gita-saar-featured }
     timeout: 30000

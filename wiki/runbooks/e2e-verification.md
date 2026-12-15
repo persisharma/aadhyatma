@@ -2,7 +2,7 @@
 title: E2E (Maestro) — authoring, verification, and the ship-with-e2e policy
 type: runbook
 sources: [mobile/.maestro, mobile/.maestro/README.md, mobile/.maestro/_launch.yaml, mobile/.maestro/vidhi-smoke.yaml, mobile/scripts/e2e-screen-text.sh, mobile/scripts/e2e-visual-check.sh, RULEBOOK.md]
-last_verified_date: 2026-09-03
+last_verified_date: 2026-12-15
 confidence: high
 status: current
 ---
@@ -98,6 +98,10 @@ Use this when a flow declares `appId: com.prashantsharma.vedansh`:
    The flow clears only this app's simulator state and launches the native development build with
    React Native's `RCT_jsLocation=127.0.0.1:8084` launch argument, so it cannot inherit a Metro
    server from another workspace and never touches Expo Go.
+
+### Android language and reader checks
+
+Use the release bundle for the offline edition. Run `language-grid.yaml` with `-e PICKER_SIZE=Standard` and `-e PICKER_SIZE=Large`. Inspect the name beside the checkmark, then confirm persistence on relaunch. Use `_open-reading-library.yaml` from Home and the `library-granth-<id>` tiles for book journeys. After reading a verse, address Gita chapter rows by ID because their accessibility values may include progress. Dismiss the Android keyboard before matching the app's Back control.
 
 ### Android embedded release proof
 

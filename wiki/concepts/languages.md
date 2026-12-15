@@ -1,7 +1,7 @@
 ---
 title: Reading Languages (hi/en/gu/kn/mr/te)
 type: concept
-sources: [docs/content-parity/regional-meanings.md, docs/superpowers/specs/2026-11-24-telugu-marathi-language-support-design.md, mobile/src/widgets/contract.ts, mobile/src/data/comicBooks/index.ts, mobile/src/data/kidsStories/index.ts, mobile/src/data/gita/language.tsx, mobile/src/components/OnboardingSetupSheet.tsx, mobile/src/contexts/TourContext.tsx, mobile/src/utils/transliterate.ts, mobile/src/utils/localize.ts, mobile/src/utils/langType.ts, mobile/src/utils/titleByLanguage.ts, mobile/src/components/LanguageToggle.tsx, mobile/src/theme/typography.ts, mobile/src/data/__tests__/contentCorrectness.test.ts, mobile/.translations/, docs/superpowers/specs/2026-06-13-gujarati-kannada-language-support-design.md, docs/superpowers/specs/2026-06-25-native-gukn-scaleout-progress.md, mobile/src/utils/kannadaTextKitSafe.ts]
+sources: [mobile/src/components/LanguagePickerSheet.tsx, mobile/.maestro/language-grid.yaml, docs/content-parity/regional-meanings.md, docs/superpowers/specs/2026-11-24-telugu-marathi-language-support-design.md, mobile/src/widgets/contract.ts, mobile/src/data/comicBooks/index.ts, mobile/src/data/kidsStories/index.ts, mobile/src/data/gita/language.tsx, mobile/src/components/OnboardingSetupSheet.tsx, mobile/src/contexts/TourContext.tsx, mobile/src/utils/transliterate.ts, mobile/src/utils/localize.ts, mobile/src/utils/langType.ts, mobile/src/utils/titleByLanguage.ts, mobile/src/components/LanguageToggle.tsx, mobile/src/theme/typography.ts, mobile/src/data/__tests__/contentCorrectness.test.ts, mobile/.translations/, docs/superpowers/specs/2026-06-13-gujarati-kannada-language-support-design.md, docs/superpowers/specs/2026-06-25-native-gukn-scaleout-progress.md, mobile/src/utils/kannadaTextKitSafe.ts]
 last_verified_date: 2026-12-15
 confidence: high
 status: current
@@ -18,6 +18,8 @@ Native widgets still use their four-language contract. In-app reading preference
 do not extend the platform decoders.
 
 ## Details
+
+**Selected names.** Settings and the reader use the same language picker. A compact Android capture showed a checkmark with a missing Hindi name even though the radio was discoverable. Keep the decorative check icon separate from the script text. Inspect the selected name at both reading sizes with `language-grid.yaml`, then use `regional-meaning-smoke.yaml` for independent verse and meaning choices.
 
 **State** (`data/gita/language.tsx`): `Lang` union + `GitaLang` alias; `LANGUAGES` metadata
 array (value, nativeLabel, shortLabel, a11yLabel, script) drives the toggle/radios;

@@ -1963,6 +1963,7 @@ B1 Satyanarayan Aarti (17 November 2026): the complete selected 1930 edition is 
 - Treat Panchang dates as India civil labels. Use the selected city for Vrat and festival alerts and the phone clock for personal practice. Report only what the operating system has scheduled. Show unknown timing explicitly and keep permission recovery separate from a schedule retry.
 - Keep backup and restore under one Settings entry. Default family records off, exclude private study data and device identifiers, check the file before preview, keep this device's conflicting records by default, and confirm the final selection before writing. Reload the running bundle after restore.
 - Persist picture story and katha positions by stable page identifier. Citation visits must leave the reading position alone. Script options never modify the underlying verse. Keep private reflections and linked references outside the bookmark, clipboard, sharing and narration payloads.
+- In the language picker, render the selection icon separately from the native name. Inspect all six selected states on Android. The radio can expose the correct accessibility label even when the visible name is missing.
 
 #### Regression checks for compact reading and calendar journeys
 

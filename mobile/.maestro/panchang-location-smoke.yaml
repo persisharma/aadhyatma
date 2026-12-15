@@ -107,10 +107,10 @@ appId: com.prashantsharma.vedansh
 - waitForAnimationToEnd
 - scrollUntilVisible:
     element:
-      text: ".*Delhi.*"
+      text: "Location: Delhi.*"
     direction: UP
-    centerElement: true
-    timeout: 15000
+    timeout: 30000
+- assertVisible: "Location: Delhi.*"
 
 # ── Step 8: A village is found by name (not in the city list, no pincode typed) ──
 - tapOn: "Location: .*"
