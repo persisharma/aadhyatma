@@ -14,6 +14,7 @@ import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage, type Lang } from '@/data/gita/language';
 import { backLabel } from '@/utils/a11yLabels';
 import { fontFamilies } from '@/theme/typography';
+import { KATHA_VACHAN, kathaChapters } from '@/data/katha-vachan';
 import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, pick } from '@/utils/localize';
 import { readableRomanization } from '@/utils/readableRomanization';
@@ -61,6 +62,13 @@ function getSourceLabel(bm: BookmarkRef, lang: Lang): string {
 }
 
 function getVerseLabel(bm: BookmarkRef, lang: Lang): string {
+  if (bm.sourceId === KATHA_VACHAN && bm.chapter != null) {
+    const chapter = kathaChapters[bm.chapter - 1];
+    if (chapter) {
+      const number = chapter.firstStory + bm.verseIndex;
+      return contentByLang(lang, `कथा ${number}`, `Katha ${number}`);
+    }
+  }
   if (bm.sourceId === 'bhagavat-saptah' && bm.chapter != null) {
     return dynamicLabel(lang, `दिन ${bm.chapter} · प्रसंग ${bm.verseIndex + 1}`, `Day ${bm.chapter} · Story ${bm.verseIndex + 1}`,
       'storyDay', bm.chapter, bm.verseIndex + 1);
@@ -331,7 +339,7 @@ export default function WishlistScreen({ navigation, route }: Props) {
                       style={{ fontFamily: scriptSerif ?? typography.verse.fontFamily, fontSize: 14, color: colors.ink, lineHeight: 22 }}
                       numberOfLines={2}
                     >
-                      {contentByLang(lang, bm.previewHi, readableRomanization([bm.previewEn])[0])}
+                      {contentByLang(lang, bm.previewHi, bm.sourceId === KATHA_VACHAN ? bm.previewHi : readableRomanization([bm.previewEn])[0])}
                     </Text>
                     {!!collection(bm)&&<Text numberOfLines={1} style={{color:colors.saffronDeep}}>{collection(bm)}</Text>}
                     <View style={styles.bmMeta}>

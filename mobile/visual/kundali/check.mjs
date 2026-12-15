@@ -24,10 +24,10 @@ const viewports = [
   { width: 844, height: 390 },
 ];
 try {
-  for (const { width, height } of viewports) for (const lang of ['hi', 'en', 'gu', 'kn']) for (const size of ['M', 'L']) {
+  for (const { width, height } of viewports) for (const lang of ['hi', 'en', 'gu', 'kn', 'mr', 'te']) for (const size of ['M', 'L']) {
     const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
     const errors = [];
-    page.on('pageerror', error => errors.push(error.message));
+    page.on('pageerror', error => { errors.push(error.message); console.error(lang, size, width, error); });
     for (const view of ['grahas', 'chart']) {
       await page.goto(`${base}?lang=${lang}&size=${size}&view=${view}`);
       await page.waitForFunction(() => document.documentElement.dataset.ready === 'true');

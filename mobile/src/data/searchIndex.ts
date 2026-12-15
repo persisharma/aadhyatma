@@ -97,7 +97,7 @@ import { getBhajan } from './bhajan';
 import { VIDHI_ENTRIES, type VidhiEntry } from './vidhi';
 import { getPurposeMeta } from './purposes';
 import { purposesForText } from './discoveryMeta';
-import { verseLinesByLang } from '../utils/localize';
+import { contentByLang, verseLinesByLang } from '../utils/localize';
 import { MatchRank, normalize, rankAny } from './searchNormalize';
 
 const CHALISA_IDS: readonly ChalisaId[] = [
@@ -529,6 +529,10 @@ function* entryUnits(verses: SearchVerseEntry[], entry: LibraryEntry): Generator
           labelHi: `कथा ${group.firstStory + verseIndex}`, labelEn: `Katha ${group.firstStory + verseIndex}`,
           linesHi: [story.titleHi, ...story.bodyHi], linesEn: [],
           meaningHi: story.reference, meaningEn: '',
+          regional: [
+            ...(['gu', 'kn', 'mr', 'te'] as const).map(lang => contentByLang(lang, story.titleHi, story.titleHi)),
+            ...story.bodyGu, ...story.bodyKn, ...story.bodyMr, ...story.bodyTe, ...Object.values(story.references),
+          ],
         }));
         yield;
       }

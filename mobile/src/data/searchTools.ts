@@ -8,7 +8,7 @@ const tools = [
   ['RoutineToday','आज की साधना','Today’s practice','આજની સાધના','ಇಂದಿನ ಸಾಧನೆ','आजची साधना','నేటి సాధన','daily practice','aaj ki sadhana'],
   ['RoutineList','मेरी दिनचर्या','My routines','મારી દિનચર્યા','ನನ್ನ ದಿನಚರಿ','माझी दिनचर्या','నా దినచర్య','routine','daily routine','dincharya'],
   ['SadhanaPrograms','संकल्प','Sankalp','સંકલ્પ','ಸಂಕಲ್ಪ','संकल्प','సంకల్పం','sankalpa','sadhana'],
-  ['Wishlist','सहेजे गए श्लोक','Saved verses','સાચવેલા શ્લોકો','ಉಳಿಸಿದ ಶ್ಲೋಕಗಳು','जतन केलेले श्लोक','సేవ్ చేసిన శ్లోకాలు','bookmarks','wishlist','private notes'],
+  ['Wishlist','सहेजे गए श्लोक','Saved verses','સાચવેલા શ્લોકો','ಉಳಿಸಿದ ಶ್ಲೋಕಗಳು','जतन केलेले श्लोक','సేవ్ చేసిన శ్లోకాలు','bookmarks','wishlist','private notes'],
   ['MyVrat','मेरे व्रत','My Vrat','મારા વ્રત','ನನ್ನ ವ್ರತಗಳು','माझी व्रते','నా వ్రతాలు','mere vrat','followed festivals'],
   ['Reminders','स्मरण','Reminder centre','સ્મરણ','ಜ್ಞಾಪನೆಗಳು','स्मरणपत्रे','రిమైండర్లు','notifications','reminders','reminder center'],
   ['JapamAlarms','जप अलार्म','Japam alarms','જપ અલાર્મ','ಜಪ ಅಲಾರಂ','जप अलार्म','జపం అలారాలు','japa alarm','jap alarm'],

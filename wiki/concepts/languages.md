@@ -139,3 +139,15 @@ fallback rather than treating generated prose as verified native translation.
   convention first).
 - **Native meanings remain partial.** Preserve `meaningGu`, `meaningKn`, `meaningMr` and
   `meaningTe` across adapters. A matching script alone does not establish native wording.
+
+### Dynamic copy and Katha Vachan
+
+Use `dynamicLabel` for strings whose arguments can include a person's name,
+date or count. Translate the argument at its source when it is an authored
+term. Preserve user input verbatim. Tests check placeholder parity and order.
+
+The Katha Vachan chapter loader pairs each manuscript ID with a regional
+edition from the same chapter. The four editions provide narration and
+reference notes. The loader inserts each original recitation at its original
+position. Read-aloud, search and sharing consume those same paragraphs.
+Hindi and English interfaces retain the Hindi story and voice.

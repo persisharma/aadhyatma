@@ -23,7 +23,7 @@ export default defineConfig({
   root,
   esbuild: { jsx: 'automatic' },
   define: { __DEV__: 'false', global: 'globalThis' },
-  optimizeDeps: { esbuildOptions: { resolveExtensions: webExtensions } },
+  optimizeDeps: { entries: ['visual/kundali/index.html'], esbuildOptions: { resolveExtensions: webExtensions } },
   resolve: {
     alias: [
       { find: 'react', replacement: path.join(root, 'node_modules/react') },
@@ -39,6 +39,18 @@ export default defineConfig({
   plugins: [{
     name: 'native-preview-adapters', enforce: 'pre',
     transform(code, id) {
+      // Metro defers these static imports until first use. Vite runs in a
+      // browser without CommonJS, so import the same data as ES modules.
+      if (/\/utils\/regional(Prose|Edition)\.ts$/.test(id)) {
+        const imports = [];
+        const body = code.replace(/require\('([^']+)'\)/g, (_, specifier) => {
+          const name = `editionModule${imports.length}`;
+          const binding = specifier.endsWith('.json') ? name : `* as ${name}`;
+          imports.push(`import ${binding} from '${specifier}';`);
+          return name;
+        });
+        return [...imports, body].join('\n');
+      }
       if (!id.endsWith('/KundaliArtwork.tsx')) return;
       return code.replace(/require\(['"]([^'"]+\.png)['"]\)/g, (_, asset) => `({uri:new URL(${JSON.stringify(asset)},import.meta.url).href})`);
     },

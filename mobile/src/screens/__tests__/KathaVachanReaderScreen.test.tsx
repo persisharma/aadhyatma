@@ -45,7 +45,8 @@ import { fontScaleFactor, type FontScale } from '@/theme/fontScale';
 import * as katha from '@/data/katha-vachan';
 import PrevChapterCard from '@/components/PrevChapterCard';
 import NextChapterCard from '@/components/NextChapterCard';
-import { getKathaChapter, KATHA_VACHAN } from '@/data/katha-vachan';
+import { contentByLang } from '@/utils/localize';
+import { kathaBody, kathaReference, getKathaChapter, KATHA_VACHAN } from '@/data/katha-vachan';
 import { GitaLanguageProvider, type Lang } from '@/data/gita/language';
 import { BookmarksProvider, useBookmarks } from '@/contexts/BookmarksContext';
 import { ReadingProgressProvider, useReadingProgress } from '@/contexts/ReadingProgressContext';
@@ -68,9 +69,9 @@ function State() {
   return null;
 }
 
-const cases = (['hi', 'en', 'gu', 'kn'] as Lang[]).flatMap(lang =>
+const cases = (['hi', 'en', 'gu', 'kn', 'mr', 'te'] as Lang[]).flatMap(lang =>
   (['M', 'L'] as FontScale[]).map(scale => ({ lang, scale })));
-test.each(cases)('opens and bookmarks the saved Hindi story at compact width under $lang/$scale', async ({ lang, scale }) => {
+test.each(cases)('opens and bookmarks the saved story at compact width under $lang/$scale', async ({ lang, scale }) => {
   const original = Dimensions.get('window');
   const dimensions = jest.spyOn(Dimensions, 'get').mockReturnValue({ ...original, width: 320, fontScale: 1.3 });
   jest.mocked(AsyncStorage.getItem).mockImplementation(async key => key === '@vedansh/font-scale' ? scale : null);
@@ -86,14 +87,16 @@ test.each(cases)('opens and bookmarks the saved Hindi story at compact width und
   expect(tree.root.findByType(FlatList).props.initialScrollIndex).toBe(index + 1); // Previous-chapter card precedes the first story.
   expect(progress.getChapterProgress(KATHA_VACHAN, 4)?.verseIndex).toBe(index);
   const texts = tree.root.findAllByType(Text).flatMap(t => t.props.children);
-  expect(texts).toContain(group.stories[index].titleHi);
-  const body = tree.root.findAllByType(Text).find(node => node.props.children === group.stories[index].bodyHi[0]);
+  const story = group.stories[index];
+  const edition = lang === 'en' ? 'hi' : lang;
+  expect(texts).toContain(contentByLang(edition, story.titleHi, story.titleHi));
+  const body = tree.root.findAllByType(Text).find(node => node.props.children === kathaBody(story, edition)[0]);
   expect(StyleSheet.flatten(body?.props.style).fontSize).toBe(Math.round(typography.meaning.fontSize * fontScaleFactor(scale)));
   expect(tree.root.findByType(FlatList).props.getItemLayout(null, 0).length).toBe(320);
-  expect(texts).toContain(group.stories[index].reference);
+  expect(texts).toContain(kathaReference(story, edition));
   const reading = tree.root.findAll(node => node.props.testID === 'katha-reading-katha-15' && !!node.props.onPress)[0];
   expect(reading.props.accessibilityRole).toBe('link');
-  expect(reading.findByType(Text).props.children).toBe(group.stories[index].verseRef);
+  expect(reading.findByType(Text).props.children).toBe(contentByLang(edition, story.verseRef!, story.verseRef!));
   expect(texts).not.toContain('Read in Vedansh · श्रीमद्भागवत 8.3.32');
   act(() => reading.props.onPress());
   expect(navigation.navigate).toHaveBeenLastCalledWith('StoryCitation', { screen: 'BhagavatamReader', params: { chapter: 6, initialIndex: 2 } });

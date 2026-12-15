@@ -53,7 +53,7 @@ regional meanings in the app untouched.
 These counts exclude the 580 passages already covered in the app data above.
 They cover the supplied meanings, including the 18 Bhagavatam selections.
 Commentary and standalone narratives have a separate review set below.
-Verses without a source gloss stay unchanged. Katha Vachan keeps its Hindi manuscript.
+Verses without a source gloss stay unchanged. Katha Vachan uses the separate chapter editions described below.
 
 ## Additional prose and captions
 
@@ -235,3 +235,26 @@ Script and fallback tests cannot establish accuracy or fluency.
   regional fields. Verify search, text and image shares, speech and method steps.
   Check compact iOS and Android screens, both reading sizes, larger system text,
   language changes, saved progress, offline reopening and Back on real builds.
+
+## Katha Vachan and dynamic interface text
+
+The 19 chapter files named `regional-NN.json` carry 93 stories in each of
+Gujarati, Kannada, Marathi and Telugu. Each story has three prose paragraphs
+and a passage note. The reader inserts the 22 quoted recitations directly
+from the unchanged Hindi manuscript. No reference URLs or translation models
+are included in these files. Titles use exact source pairs so existing
+bookmarks and search previews can resolve the same wording.
+
+The prose drafts were produced locally using IndicTrans2. Story titles were
+written separately. Review included manual corrections to narrative passages,
+names and reference annotations across the four languages, plus whole-corpus
+script, paragraph, quotation and numeric locator checks. Full line-by-line
+editorial review remains pending. When editing the manuscript update its
+matching regional entries and run the Katha Vachan data and reader suites.
+Exercise `.maestro/regional-katha-vachan.yaml` on device for the four reading
+journeys. Browser component screenshots do not establish native rendering.
+
+The positional templates in `mobile/src/utils/dynamicLabel.ts` operate on
+authored copy. Names, counts and dates are substituted in one pass, preserving
+literal input. The Kundali browser harness imports the same regional tables
+as the development app and runs all six languages in both reading sizes.

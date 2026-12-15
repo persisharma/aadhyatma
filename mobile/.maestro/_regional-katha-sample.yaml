@@ -1,0 +1,31 @@
+appId: com.prashantsharma.vedansh
+---
+- runFlow: _launch.yaml
+- runFlow: _open-settings.yaml
+- scrollUntilVisible:
+    element: { id: more-language }
+    centerElement: true
+- tapOn: { id: more-language }
+- tapOn: { id: choose-app }
+- scrollUntilVisible:
+    element: { text: "${LANGUAGE}" }
+    centerElement: true
+- tapOn: "${LANGUAGE}"
+- waitForAnimationToEnd
+- tapOn: { id: tab-home }
+- waitForAnimationToEnd
+- runFlow: _open-reading-library.yaml
+- scrollUntilVisible:
+    element: { id: library-granth-katha-vachan }
+    direction: DOWN
+    centerElement: true
+- tapOn: { id: library-granth-katha-vachan }
+- tapOn: { id: katha-chapter-1 }
+- assertVisible: "${TITLE}.*"
+- assertVisible: "(?s)${BODY}.*"
+- takeScreenshot: "e2e-shots/katha-${LANGUAGE}"
+- scrollUntilVisible:
+    element: { text: "(?s)कार्पण्यदोषोपहतस्वभावः.*" }
+    direction: DOWN
+- assertVisible: "(?s)कार्पण्यदोषोपहतस्वभावः.*"
+- takeScreenshot: "e2e-shots/katha-quote-${LANGUAGE}"

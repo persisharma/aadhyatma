@@ -1,0 +1,14 @@
+appId: com.prashantsharma.vedansh
+---
+- runFlow:
+    file: _regional-katha-sample.yaml
+    env: { LANGUAGE: Gujarati, TITLE: "અર્જુનના હાથમાંથી", BODY: "રથ ક્યાં રોકવો" }
+- runFlow:
+    file: _regional-katha-sample.yaml
+    env: { LANGUAGE: Kannada, TITLE: "ಅರ್ಜುನನ ಕೈಯಿಂದ", BODY: "ರಥವನ್ನು ಎಲ್ಲಿ ನಿಲ್ಲಿಸಬೇಕೆಂದು" }
+- runFlow:
+    file: _regional-katha-sample.yaml
+    env: { LANGUAGE: Marathi, TITLE: "अर्जुनाच्या हातून", BODY: "रथ कुठे थांबवायचा" }
+- runFlow:
+    file: _regional-katha-sample.yaml
+    env: { LANGUAGE: Telugu, TITLE: "అర్జునుడి చేతిలోంచి", BODY: "రథాన్ని ఎక్కడ ఆపాలో" }

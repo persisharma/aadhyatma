@@ -3502,8 +3502,7 @@ cost every cold start an ANR risk. Until then availability is `unknown` and the 
 pressable. The control is gated on the result,
 and a **3 s `onStart` watchdog** catches the OEM engine that reports a language then emits nothing.
 Availability is resolved **for each speech language**, so it changes when the language does. A
-reader that always speaks one language (Katha Vachan speaks Hindi, §95) asks for that language in
-every interface. A silent start (watchdog) or failed probe marks **only that language** unavailable;
+reader requests the voice of its prose edition (§95), including Hindi where the English interface displays the Hindi manuscript. A silent start (watchdog) or failed probe marks **only that language** unavailable;
 other languages keep reading. While a visible reader or the open voice sheet shows unavailable, it
 re-probes for its own language when the app returns to the foreground
 (`readAloud/useVoiceRecovery.ts`), so installing voice data and coming back just works. A retry
@@ -5250,16 +5249,15 @@ or a reader screen lacks the shared one), `screens/__tests__/gitaVerseJump.test.
 
 The reminder step uses the reminder settings time stepper. Its verse preview reflects the chosen local time before consent. The existing Enable and Not now actions remain available; a failed schedule can be retried or skipped. Home reuses the Daily Bhakti setup strip after launch prompts are settled, one action at a time. Widget Gallery may show device-reported configurations; completed instructions are only a record of viewing setup help. See [component comparison and coverage](docs/evaluations/first-run-verse/README.md).
 
-## 95. Katha Vachan — sourced Hindi kathas (December 2026)
+## 95. Katha Vachan — sourced kathas (December 2026)
 
-**Purpose.** A Granth collection of 93 kathas narrated in Hindi, each with its scripture/passage
-reference. The manuscript and the read-aloud voice stay Hindi in every interface language.
+**Purpose.** A Granth collection of 93 kathas with matching narration, titles and scripture references in Gujarati, Kannada, Marathi and Telugu. The Hindi and English interfaces retain the Hindi manuscript and voice. Quotations keep their original wording and script in every edition.
 The header, counter, chapter titles and buttons follow the interface language.
 
 **Structure.**
 - The `katha-vachan` Granth row (`addedInVersion` 1.5.8, so it carries the NEW badge) opens
   `KathaVachanChapters`. The first §8 ListCard opens Bhagavat Katha Saptah (7 days,
-  36 stories). The scope line below it counts the separate Hindi manuscript.
+  36 stories). The scope line below it counts the separate 93-story collection.
   Its 19 chapters use §82 ListingCard with a story count and saved progress.
   Śrīmad Bhāgavatam shows the first skandha’s chapter cards immediately.
   Above the list, the skandha control opens 12 illustrated choices and the
@@ -5270,7 +5268,7 @@ The header, counter, chapter titles and buttons follow the interface language.
   Both reading modes continue to use the shared verse reader. Story citations open a reading within the same stack.
 - `KathaVachanReader` reuses the shared reader shell: `ReaderHeader`, `ReaderPageCounter`,
   `ReadingProgressBar`, bookmark/share, auto-slide and the §56 read-aloud control
-  (`contentLanguage: 'hi'`). Each story is one `KathaVachanPage` (title, reference, full body) that
+  (voice selected by prose language). Each story is one `KathaVachanPage` (title, reference, full body) that
   scrolls vertically; pages swipe horizontally.
 - Chapter boundaries use the shared `PrevChapterCard` / `NextChapterCard` pages; swiping onto one opens
   the adjacent chapter (last story of the previous chapter, first story of the next). The first and last
@@ -5285,7 +5283,7 @@ The header, counter, chapter titles and buttons follow the interface language.
   The scripture reader preserves saved reading positions during this visit. Back returns to the story and its position. Plain scripture references provide context for the other
   stories. Review editions and URLs stay in editorial data (RULEBOOK §11.16).
 
-**Files.** `mobile/src/data/katha-vachan/` (`index.ts`, `chapter-NN.json`),
+**Files.** `mobile/src/data/katha-vachan/` (`index.ts`, `chapter-NN.json`, `regional-NN.json`),
 `mobile/src/screens/KathaVachanChaptersScreen.tsx`, `mobile/src/screens/KathaVachanReaderScreen.tsx`,
 `mobile/src/components/KathaVachanPage.tsx`, `mobile/src/utils/formatLocation.ts`,
 `mobile/src/data/searchIndex.ts`. Content contract: RULEBOOK §7 (Katha Vachan paragraph).

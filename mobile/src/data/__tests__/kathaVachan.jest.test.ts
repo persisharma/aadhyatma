@@ -1,4 +1,6 @@
-import { kathaChapters, kathaCount, getKathaChapter, KATHA_VACHAN } from '../katha-vachan';
+import { regionalLabel } from '@/utils/regionalLabels';
+import { toReadableVerse } from '@/readAloud/verseAdapter';
+import { kathaBody, kathaReference, kathaChapters, kathaCount, getKathaChapter, KATHA_VACHAN } from '../katha-vachan';
 import { buildBookmarkTarget, buildEntryStartTarget, buildProgressTarget } from '@/navigation/entryRoutes';
 import { formatLocation } from '@/utils/formatLocation';
 import { kathaReading } from '../katha-vachan/readings';
@@ -70,4 +72,36 @@ test('mapped stories open real Vedansh passages and remaining references stay as
   expect(kathaReading('katha-25')).toBeUndefined();
   expect(kathaReading('katha-59')).toBeUndefined();
   expect(stories.every(story => !/https?:|vedabase|लिंक किए गए पाठ|वेङ्कटेश्वर पाठ|आलोचनात्मक पाठ/i.test(story.reference))).toBe(true);
+});
+
+test.each(['gu', 'kn', 'mr', 'te'] as const)('all Katha Vachan pages retain quotations and passage locators in %s', lang => {
+  const script = { gu: /[અ-હ]/, kn: /[ಅ-ಹ]/, mr: /[अ-ह]/, te: /[అ-హ]/ }[lang];
+  const locators = (s: string) => s.match(/\d+(?:[.–]\d+)*/g);
+  let paragraphs = 0;
+  let quotes = 0;
+  for (const { chapter } of kathaChapters) {
+    for (const story of getKathaChapter(chapter).stories) {
+      const body = kathaBody(story, lang);
+      const voice = toReadableVerse(story);
+      expect(voice?.kind === 'prose' && voice.nativeBody?.[lang]).toEqual(body);
+      expect(regionalLabel(lang, story.titleHi, story.titleHi)).toMatch(script);
+      expect(body).toHaveLength(story.bodyHi.length);
+      for (const [index, text] of body.entries()) {
+        if (index === story.verseIndex) {
+          quotes++;
+          expect(text).toBe(story.bodyHi[index]);
+        } else {
+          paragraphs++;
+          expect(text).toMatch(script);
+          expect(text).not.toEqual(story.bodyHi[index]);
+          expect(text).not.toMatch(/https?:|<unk>|[_�]|(.{6,30})\1\1/u);
+        }
+      }
+      const reference = kathaReference(story, lang);
+      expect(reference).toMatch(script);
+      expect(locators(reference)).toEqual(locators(story.reference));
+    }
+  }
+  expect(paragraphs).toBe(279);
+  expect(quotes).toBe(22);
 });
