@@ -1,6 +1,6 @@
 import { useVratReminderEditor } from '@/components/useVratReminderAction';
 import {useCopy} from '@/components/study/Panel';
-import {stageFor,adjacent} from '@/panchang/vratJourney';
+import {stageFor,adjacent,festivalStage,hasFestivalJourney} from '@/panchang/vratJourney';
 import { useObservanceScope } from '@/panchang/useObservanceScope';
 import React, { useMemo, useState } from 'react';
 import { useCivilToday } from '@/panchang/useCivilToday';
@@ -76,6 +76,7 @@ export default function MyVratScreen({ navigation }: Props) {
   // vrat whose date has just passed (and rolled to its next occurrence) sinks to
   // its correct chronological slot. Rules with no upcoming date sort to the end.
   function journeyCountdown(rule: ObservanceRule,date:Date){
+    if (festivalStage(rule.id, date, today) === 'prepare') return t('tomorrow') + ' · ' + t('prepare');
     const stage=stageFor(rule,date,today);
     return stage ? t('today')+' · '+t(stage) : observanceCountdown(date,today,lang);
   }
@@ -217,7 +218,7 @@ export default function MyVratScreen({ navigation }: Props) {
                 countdown={it.next ? journeyCountdown(it.rule,it.next.date) : undefined}
                 reminderOn={reminderOnFor(it.follow)}
                 onToggleReminder={() => unfollow(it.rule.id)}
-                onPress={() => navigation.navigate('ObservanceDetail', {ruleId:it.rule.id,...(it.rule.dayRule==='ekadashi'&&it.next?{dateMs:it.next.date.getTime()}:{})})}
+                onPress={() => navigation.navigate('ObservanceDetail', {ruleId:it.rule.id,...((it.rule.dayRule==='ekadashi'||hasFestivalJourney(it.rule.id))&&it.next?{dateMs:it.next.date.getTime()}:{})})}
                 onEditReminder={() => setSheet({ mode: 'vrat', ruleId: it.rule.id,
                   name: contentByLang(lang, it.rule.nameHi, it.rule.nameEn), initial: it.follow.reminder ?? reminderDefault })}
               />
