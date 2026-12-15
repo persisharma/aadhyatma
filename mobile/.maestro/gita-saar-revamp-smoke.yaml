@@ -39,7 +39,12 @@ appId: com.prashantsharma.vedansh
 - waitForAnimationToEnd:
     timeout: 30000
 - assertVisible: { id: gita-saar-original }
-- tapOn: "Show original Gita verse and meaning"
+# Expanding scrolls the source into view and can move the toggle offscreen.
+- scrollUntilVisible:
+    element: { id: gita-saar-source-toggle }
+    direction: UP
+- tapOn: { id: gita-saar-source-toggle }
+- assertNotVisible: { id: gita-saar-original }
 - scrollUntilVisible:
     element: { text: "Write a Gita Saar reflection" }
     direction: DOWN
@@ -59,6 +64,10 @@ appId: com.prashantsharma.vedansh
     centerElement: true
 - tapOn: { id: gita-saar-save-learning }
 - assertVisible: "Return to it anytime in My learning."
+# The bookmark confirmation temporarily overlays the reader footer.
+- extendedWaitUntil:
+    notVisible: { id: bookmark-saved-toast }
+    timeout: 15000
 - tapOn: "Next Gita Saar teaching"
 - assertVisible: "Evenness is yoga"
 - tapOn: "Previous Gita Saar teaching"
