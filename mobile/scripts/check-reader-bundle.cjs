@@ -10,7 +10,7 @@ function* files(input) {
 }
 
 const forbidden = new Set(['sanskritsahitya.org/srimadbhagavatam', 'vaidhikadharma.org/puranas/bhagavata',
-  'vedabase.io/en/library/sb/', 'bhagavata.org/canto']);
+  'vedabase.io/en/library/sb/', 'bhagavata.org/canto', 'drikpanchang.com/', 'sanskritdocuments.org/', 'bharatkosha.org/', 'give.do/ngos/change-with-one-foundation', 'Rule & sources']);
 for (const book of ['bhagavatam', 'bhagavat-saptah', 'katha-vachan']) {
   for (const file of files(path.join(__dirname, '../src/data', book))) {
     if (!file.endsWith('.json')) continue;
@@ -28,6 +28,7 @@ const links = new RegExp(patterns.join('|'));
 let checked = 0;
 for (const input of process.argv.slice(2)) {
   for (const file of files(input)) {
+    assert(!/\.(?:map|tsx?|jsx|patch|diff)$/i.test(file), "Source file in export: " + file);
     if (!/\.(js|hbc|jsbundle|bundle)$/.test(file)) continue;
     const bytes = fs.readFileSync(file);
     if (!bytes.includes('bhagavat-saptah-entry')) continue;

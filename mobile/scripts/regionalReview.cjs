@@ -1,4 +1,4 @@
-/* global __dirname */
+/* global __dirname, Buffer */
 // Build-time only. Keep the original data and its flags immutable and auditable.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -35,12 +35,25 @@ function readReview() {
     else assert.ok(['copyedit', 'corrected'].includes(reason) && typeof text === 'string' && text.trim());
     byPart.get(part).push({ index, lang, paragraph, digest, reason, text });
   }
-  review = { byPart, version: hash(data) };
+  // Proofreading is relative to the reviewed text, never to an uncorrected number.
+  const proofs = fs.readFileSync(path.join(folder, 'regional-review/proofreading.json'));
+  const seen = new Set();
+  for (const [part, index, lang, paragraph, digest, start, tail, insert] of JSON.parse(proofs)) {
+    const key = [part, index, lang, paragraph].join('/');
+    assert.ok(byPart.has(part) && !seen.has(key), 'Unknown or duplicate proofreading edit ' + key);
+    seen.add(key);
+    assert.ok(['gu', 'kn', 'mr', 'te'].includes(lang) && typeof insert === 'string');
+    assert.ok([index, paragraph, start, tail].every(n => Number.isSafeInteger(n) && n >= 0));
+    byPart.get(part).push({ index, lang, paragraph, digest, reason: 'proofread', start, tail, insert });
+  }
+  review = { byPart, version: hash(hash(data) + hash(proofs)) };
   return review;
 }
 
 function applyReview(part, rows, edits = readReview().byPart.get(part)) {
-  for (const { index, lang, paragraph, digest, reason, text } of edits) {
+  for (const edit of edits) {
+    const { index, lang, paragraph, digest, reason } = edit;
+    let { text } = edit;
     const row = rows[index];
     const values = row[4];
     const notes = row[5];
@@ -48,7 +61,12 @@ function applyReview(part, rows, edits = readReview().byPart.get(part)) {
     const original = list ? values[lang][paragraph] : values[lang];
     assert.ok(list || paragraph === 0);
     assert.equal(hash(original), digest, 'Stale translation decision in ' + part);
-    if (reason !== 'copyedit') {
+    if (reason === 'proofread') {
+      const { start, tail, insert } = edit;
+      assert.ok(start + tail <= original.length, 'Overlapping proofreading ranges in ' + part);
+      text = original.slice(0, start) + insert + original.slice(original.length - tail);
+      assert.ok(text.trim() && Buffer.from(text).toString() === text, 'Invalid replacement in ' + part);
+    } else if (reason !== 'copyedit') {
       if (Array.isArray(notes)) {
         const i = notes.findIndex(note => note.language === lang && note.paragraph === paragraph);
         assert.ok(i >= 0, 'Missing prose flag in ' + part);

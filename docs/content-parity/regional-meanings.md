@@ -121,6 +121,16 @@ An equivalent reading retains the original wording when a number was spelled
 out, a whole hour omitted zero minutes, a date changed order or a chapter
 used Roman numerals. The compiler applies corrections in memory.
 
+The subsequent proofreading pass is stored in `regional-review/proofreading.json`.
+Each row identifies a part, row, language and paragraph, then the SHA-256 of
+the text after the decisions above, the prefix and suffix lengths to retain
+(in UTF-16 code units), and the replacement between them. These 1,883 edits
+cover terminology, names, citations and mistranslated explanations across
+all four languages. They cannot clear any of the 200 original flags. The
+compiler checks the prior wording before applying each edit and includes
+both files in its cache key. The Gita 18.32 test checks that the meaning
+retains the distinction between dharma and adharma.
+
 For Valmiki 3.11.58, the regional citation follows the actual book, sarga and
 passage ID. The supplied English [4-11-58] remains intact. The Gita review
 separates joined citations, restores numbered lists and distinguishes the

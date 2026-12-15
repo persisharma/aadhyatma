@@ -45,7 +45,7 @@ test('review URLs repeated by other story collections stay out, while functional
     'src/data/daan/kathas.ts', 'src/data/suvichar-content/catalogue.json',
     'src/panchang/kathaContent/entries/ganesha-parikrama-katha.ts',
   ]) expect(bundleInput(file)).not.toMatch(/https?:\/\//i);
-  for (const file of ['src/data/shareLinks.ts', 'src/data/daan/directory.ts', 'src/data/assetManifest.ts']) {
+  for (const file of ['src/data/shareLinks.ts', 'src/data/assetManifest.ts']) {
     expect(bundleInput(file)).toEqual(fs.readFileSync(path.join(root, file), 'utf8'));
   }
 });
@@ -179,5 +179,48 @@ test('only a production request can load the compiled edition and external previ
   } finally {
     jest.dontMock('node:child_process');
     process.env = original;
+  }
+});
+
+test('editorial links are removed without breaking the runtime data contracts', () => {
+  for (const file of ['japam/japam', 'hanuman-chalisa/hanuman-chalisa', 'garud-puran/chapter-01', 'doha/kabir-bhakti-dohe']) {
+    const projected = bundleInput('src/data/' + file + '.json');
+    expect(projected).not.toMatch(/https?:\/\/|baseText|retrievedOn|verificationNote/);
+    const content = JSON.parse(projected);
+    if (file.startsWith('garud')) {
+      expect(new Set(content.source.independentSourceFamilies).size).toBeGreaterThanOrEqual(2);
+      expect(content.source.citeEn).toContain('Garuda Purana');
+    }
+    if (file.startsWith('doha')) expect(content.verses[0].source.referenceUrls).toEqual([]);
+  }
+  const directory = bundleInput('src/data/daan/directory.ts');
+  expect(directory).toContain('https://pages.razorpay.com/ChangeWithOneMeal');
+  expect(directory).not.toContain('https://give.do/ngos/change-with-one-foundation');
+  const channels = bundleInput('src/data/darshan/channels.ts');
+  expect(channels).toContain('livePage: "https://somnath.org/somnath-live-darshan"');
+  expect(channels).not.toMatch(/sourceUrl:\s*["']https:/);
+  expect(bundleInput('src/panchang/bhogContent.ts')).not.toContain('https://www.drikpanchang.com');
+});
+
+test('preserves original authorship and content status but removes editorial notes', () => {
+  const reflections = JSON.parse(bundleInput('src/data/suvichar-content/originals.json'));
+  expect(reflections.source.attribution).toContain('Vedansh');
+  expect(reflections.source.approval).toBeUndefined();
+  const story = JSON.parse(bundleInput('src/data/kidsStories/krishna-govardhan.json'));
+  expect(story.source).toBeUndefined();
+  expect(story.pages.length).toBeGreaterThan(0);
+  const rules = bundleInput('src/panchang/kundaliYoga.ts');
+  expect(rules).toContain('verified: false');
+  expect(rules).not.toContain('Two-source review pending');
+});
+
+test('food and fasting registries receive an explicit null for stripped review blocks', () => {
+  const dir = 'src/panchang/upvasContent/entries/';
+  const inputs = ['src/panchang/bhogContent.ts', 'src/panchang/bhogContentExtended.ts',
+    ...fs.readdirSync(path.join(root, dir)).filter(f => f.endsWith('.ts')).map(f => dir + f)];
+  for (const input of inputs) {
+    const raw = fs.readFileSync(path.join(root, input), 'utf8');
+    const blocks = raw.match(/source:\s*\{\s*referenceUrls:/g);
+    if (blocks) expect(bundleInput(input).match(/source:\s*null/g)).toHaveLength(blocks.length);
   }
 });

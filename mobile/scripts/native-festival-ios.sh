@@ -10,7 +10,7 @@ xcodebuild -version > "$FESTIVAL_OUTPUT/toolchain.txt"
 maestro --version >> "$FESTIVAL_OUTPUT/toolchain.txt"
 xcrun simctl list devices available --json > "$FESTIVAL_OUTPUT/simulators.json"
 python3 - "$FESTIVAL_OUTPUT" <<'PY'
-import json,sys,pathlib
+import json,sys,pathlib,os
 out=pathlib.Path(sys.argv[1]); devices=json.loads((out/'simulators.json').read_text())['devices']
 phones=[d for runtime, ds in devices.items() if runtime.endswith('.iOS-18-5') for d in ds if d.get('isAvailable')]
 def choose(names):
@@ -18,10 +18,15 @@ def choose(names):
   match=[d for d in phones if d['name']==name]
   if match:return match[-1]
  raise SystemExit('Required form factor missing: '+repr(names))
-compact=choose(['iPhone SE (3rd generation)','iPhone 16e','iPhone 17e','iPhone 16','iPhone 15'])
-wide=choose(['iPhone 17 Pro Max','iPhone 16 Pro Max','iPhone 16 Plus','iPhone 15 Pro Max','iPhone 15 Plus'])
-(out/'selected-devices.json').write_text(json.dumps({'compact':compact,'wide':wide},indent=2))
-(out/'selected-devices.tsv').write_text(''.join(f"{label}\t{d['udid']}\n" for label,d in [('compact',compact),('wide',wide)]))
+names={
+ 'compact': ['iPhone SE (3rd generation)','iPhone 16e','iPhone 17e','iPhone 16','iPhone 15'],
+ 'wide': ['iPhone 17 Pro Max','iPhone 16 Pro Max','iPhone 16 Plus','iPhone 15 Pro Max','iPhone 15 Plus'],
+}
+form=os.environ.get('FESTIVAL_FORM_FACTOR','all')
+if form not in (*names,'all'):raise SystemExit('Unknown form factor: '+form)
+selected={label:choose(models) for label,models in names.items() if form in ('all',label)}
+(out/'selected-devices.json').write_text(json.dumps(selected,indent=2))
+(out/'selected-devices.tsv').write_text(''.join(f"{label}\t{d['udid']}\n" for label,d in selected.items()))
 PY
 FESTIVAL_SIM=''
 cleanup() {
@@ -46,14 +51,14 @@ boot_sim() {
   xcrun simctl ui "$FESTIVAL_SIM" appearance light
   xcrun simctl status_bar "$FESTIVAL_SIM" override --time '09:41' --batteryState charged --batteryLevel 100
   maestro --device "$FESTIVAL_SIM" test --config .maestro/config.yaml --format junit \
-    --output "$FESTIVAL_OUTPUT/driver-$FESTIVAL_SIM.xml" .maestro/brand-driver-check.yaml \
+    --output "$FESTIVAL_OUTPUT/driver-$FESTIVAL_SIM.xml" .maestro/native-ios-input-check.yaml \
     2>&1 | tee "$FESTIVAL_OUTPUT/driver-$FESTIVAL_SIM.log"
 }
 # Prove XCTest readiness before compiling; keep one simulator booted at a time.
-while IFS=$'\t' read -r form udid; do
+while IFS=$'\t' read -r form udid <&3; do
   boot_sim "$udid"
-  xcrun simctl shutdown "$udid"
-done < "$FESTIVAL_OUTPUT/selected-devices.tsv"
+  if [[ "${FESTIVAL_FORM_FACTOR:-all}" == all ]]; then xcrun simctl shutdown "$udid"; fi
+done 3< "$FESTIVAL_OUTPUT/selected-devices.tsv"
 # Keep this verification binary on its embedded checkout, never a published OTA.
 python3 - "$FESTIVAL_OUTPUT" <<'PY'
 from pathlib import Path
@@ -113,16 +118,22 @@ run_case() {
   # Close the OS sheet without selecting a recipient. The next case clears only this app.
   xcrun simctl terminate "$FESTIVAL_SIM" com.prashantsharma.vedansh
 }
-while IFS=$'\t' read -r FESTIVAL_FORM udid; do
-  boot_sim "$udid"
+expected=0
+: > "$FESTIVAL_OUTPUT/executed-cases.tsv"
+while IFS=$'\t' read -r FESTIVAL_FORM udid <&3; do
+  if [[ "${FESTIVAL_FORM_FACTOR:-all}" == all ]]; then boot_sim "$udid"; fi
+  [[ "$FESTIVAL_SIM" == "$udid" ]]
+  expected=$((expected + 8))
   xcrun simctl install "$FESTIVAL_SIM" "$FESTIVAL_APP"
   for language in Hindi English Gujarati Kannada; do
     for reading in Standard Large; do run_case "$language" "$reading" large true; done
   done
   if [[ "$FESTIVAL_FORM" == compact ]]; then
+    expected=$((expected + 5))
     for language in Hindi English Gujarati Kannada; do run_case "$language" Large accessibility-large true; done
     run_case Kannada Large accessibility-large false
     if [[ "${FESTIVAL_VERIFY_SCOPE:-all}" != compact-fit ]]; then
+    expected=$((expected + 7))
     run_case English Standard large true shastra 2026-10-20 ".*13:59.*14:44.*"
     run_case Hindi Large large true holika 2026-03-03 ".*18:22.*20:50.*"
     run_case Kannada Large accessibility-large true vrat-parana 2026-11-05 ".*06:36.*08:47.*"
@@ -133,6 +144,7 @@ while IFS=$'\t' read -r FESTIVAL_FORM udid; do
     fi
   fi
   xcrun simctl shutdown "$FESTIVAL_SIM"
-done < "$FESTIVAL_OUTPUT/selected-devices.tsv"
+done 3< "$FESTIVAL_OUTPUT/selected-devices.tsv"
 FESTIVAL_CASE_COUNT=$(wc -l < "$FESTIVAL_OUTPUT/executed-cases.tsv" | tr -d ' ')
-printf 'PASS: %s native cases; scope=%s; compact/wide, four languages, Standard/Large and compact enlarged-system-text.\nPENDING: human visual comparison of captured screens/PNGs, physical devices and Android.\n' "$FESTIVAL_CASE_COUNT" "${FESTIVAL_VERIFY_SCOPE:-all}" > "$FESTIVAL_OUTPUT/result.txt"
+[[ "$expected" -gt 0 && "$FESTIVAL_CASE_COUNT" -eq "$expected" ]]
+printf 'PASS: %s native cases; scope=%s; form=%s.\nPENDING: human visual comparison of captured screens/PNGs, physical devices and Android.\n' "$FESTIVAL_CASE_COUNT" "${FESTIVAL_VERIFY_SCOPE:-all}" "${FESTIVAL_FORM_FACTOR:-all}" > "$FESTIVAL_OUTPUT/result.txt"

@@ -21,12 +21,16 @@ test('a missing decision, a changed target or a duplicate cannot release a flagg
   assert.throws(() => applyReview('part', raw(), []), /Unresolved/);
   assert.throws(() => applyReview('part', raw(), [{ ...decision, digest: '' }]), /Stale/);
   assert.throws(() => applyReview('part', raw(), [decision, decision]));
+  const proof = { ...decision, reason: 'proofread', start: 0, tail: 0, insert: 'સુધારો' };
+  assert.throws(() => applyReview('part', raw(), [decision, proof]), /Stale/);
+  assert.throws(() => applyReview('part', raw(), [{ ...proof, tail: 99 }]), /Overlapping/);
   assert.equal(applyReview('part', raw(), [decision])[0][4].gu, 'નવું');
 });
 
 test('production data resolves real source pairs across study, prose, speech and sharing', { skip }, () => {
   const decisions = [...readReview().byPart.values()].flat();
-  assert.equal(decisions.filter(r => r.reason !== 'copyedit').length, 200);
+  assert.equal(decisions.filter(r => !['copyedit', 'proofread'].includes(r.reason)).length, 200);
+  assert.ok(decisions.some(r => r.reason === 'proofread'));
   const file = execFileSync(process.execPath, ['--import', 'tsx', 'scripts/build-regional.mts'], {
     cwd: root, encoding: 'utf8', env: { ...process.env, VEDANSH_REGIONAL_PREVIEW: 'invalid-directory' },
   });
@@ -57,6 +61,10 @@ test('production data resolves real source pairs across study, prose, speech and
   const { kidsStories, storyText } = read('data/kidsStories/index');
   for (const lang of ['gu', 'kn', 'mr', 'te']) {
     const field = 'meaning' + lang[0].toUpperCase() + lang.slice(1);
+    const gita = require('../src/data/gita/chapter-18.json').verses;
+    const adharma = { gu: 'અધર્મ', kn: 'ಅಧರ್ಮ', mr: 'अधर्म', te: 'అధర్మ' };
+    assert.equal(gita[31].number, 32);
+    assert.ok(verseMeaningByLang(lang, gita[31]).includes(adharma[lang]), lang);
     const options = { script: 'hi', meaning: lang, fallback: 'en' };
     for (const [i, source] of original.entries()) {
       const item = withMeaningFallback(source);

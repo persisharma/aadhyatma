@@ -733,7 +733,7 @@
     },
     "stuti/lalita-sahasranama.json": {
       "source": "1b953a78b886d10be247e12295e7cfe7e7f48597f489d3dd36d4f60ffc6c6d72",
-      "sha256": "ffb8bae08c7508bccf34c6fb121f52e041232a15aa92feadf5bf704822ddae39",
+      "sha256": "19490d2b920e62207e56864ac66b72162dd71003acce034361955c6863402263",
       "parts": [
         "readings-04.json.gz"
       ]
@@ -971,7 +971,7 @@
     },
     "gita/chapter-18.json": {
       "source": "aa89d015321f938cc5e2ea946cf890962fa4146e325735c7a9832e40e6b43b38",
-      "sha256": "e5f6133360ebacd851d81031ef61b1d118d80d471b1bff132af86f362460d5dc",
+      "sha256": "52f3d15a4e9ea600ed5847cb1d18890c63cb8329813e83d39d351fdce1ca1654",
       "parts": [
         "gita.json.gz"
       ]
@@ -1748,7 +1748,7 @@
     },
     "valmiki-ramayan/chapter-01.json": {
       "source": "aab7ed1b593a4675ff9bbdd496067bd03347cc579604fc18a3c6a3ba45b1a498",
-      "sha256": "6218302db6a44094f9e3311dfbcc5f693c93dd25fed4b1d9e8fae36a45a9a418",
+      "sha256": "c43cf597bb7725c261c867c51de33b43cefc200a39df7e5eb5b9a10f510ec352",
       "parts": [
         "valmiki-ramayan-01.json.gz",
         "valmiki-ramayan-02.json.gz",
@@ -1757,7 +1757,7 @@
     },
     "valmiki-ramayan/chapter-02.json": {
       "source": "60caa451e2b06cc72a5ef1415ece07148597f1cd6b953ec11bc54c51f451c654",
-      "sha256": "5e2480e8cccebe8fe33e751c5adde76c2a757cd6217aa30e31d46514a6df5061",
+      "sha256": "c5fa823ba5ef5bdbe1a297179b0c03c2742e9a8112c5fe32e3c8a59ecf11867d",
       "parts": [
         "valmiki-ramayan-03.json.gz",
         "valmiki-ramayan-04.json.gz",
@@ -1770,7 +1770,7 @@
     },
     "valmiki-ramayan/chapter-03.json": {
       "source": "95ea0bd1553297a384daf45482489345b09bd4c4ec25dfab6b7f70909ee57a05",
-      "sha256": "9af536660808809eb9dde6b7fcf0d416eb1d37180764fe98f0f72b747912b75e",
+      "sha256": "5adb8016d43eac860399f868d936ec8bc0a76f5efb926ce6fb9c6812f5bbef5d",
       "parts": [
         "valmiki-ramayan-09.json.gz",
         "valmiki-ramayan-10.json.gz",
@@ -1780,7 +1780,7 @@
     },
     "valmiki-ramayan/chapter-04.json": {
       "source": "f815c83d3c9fd2d86002472ff4240202d4ed25c7d5c2314715d7c6281dc31511",
-      "sha256": "1df08656de65520af116de4bb53934ea6518bb5260e00227cf3b074aa7c28878",
+      "sha256": "22292dd2e2c2c0f041c274c9ca66dd2206c3243e31f4fe9e0d64de586671ebd0",
       "parts": [
         "valmiki-ramayan-12.json.gz",
         "valmiki-ramayan-13.json.gz",
@@ -1790,7 +1790,7 @@
     },
     "valmiki-ramayan/chapter-05.json": {
       "source": "4c2ac9e6fc007578e250b03aa9196bc54428cb67f4ab101bcdf375db8a40e9bf",
-      "sha256": "1cf8299ae3b9850aa3a4c9f8bf821bea88f7bcc284a1ec7df5592b2d7970b37f",
+      "sha256": "c04ef4d6c5dba1cfc57175529399028da641ad558bac6ce73c6323ee473f57dd",
       "parts": [
         "valmiki-ramayan-15.json.gz",
         "valmiki-ramayan-16.json.gz",
@@ -1800,7 +1800,7 @@
     },
     "valmiki-ramayan/chapter-06.json": {
       "source": "391c9528fad1263fbdcf04a9ef96e9855349954bafdc821a064b7b5dcd08864e",
-      "sha256": "7319e1606f829308101f5f45987c3ecc455b01b3b8d5372792fcc8046481129f",
+      "sha256": "5b6447cbf43bcaa2fe64a1fa98b2a73f2c1b71ef3c306bac695d88d2293e23b2",
       "parts": [
         "valmiki-ramayan-18.json.gz",
         "valmiki-ramayan-19.json.gz",
@@ -1814,7 +1814,7 @@
     },
     "valmiki-ramayan/chapter-07.json": {
       "source": "f73834030426f09ceb6ee6c578af535045c1da53a40b0d5463216cb4bf1ff97a",
-      "sha256": "35bf22a7a336aa3b0532afb346fbcd7b8b284bc018649eda5747b2ead6568c81",
+      "sha256": "68145fe86b72099a99f9901a9deb43dfffc6b9fc06cd12896728056445e3d2a0",
       "parts": [
         "valmiki-ramayan-25.json.gz",
         "valmiki-ramayan-26.json.gz",
