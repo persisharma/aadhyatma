@@ -1,6 +1,7 @@
 # Release simulator flow after _launch.yaml has completed setup.
 appId: com.prashantsharma.vedansh
 ---
+- runFlow: _launch.yaml
 - stopApp
 - launchApp
 # Particle reveal is disabled (BRAND_LAUNCH_REVEAL_ENABLED, Nov 2026 ANR review).
@@ -19,7 +20,7 @@ appId: com.prashantsharma.vedansh
 - takeScreenshot: e2e-shots/brand-cold-home
 - tapOn: { id: home-search }
 - assertVisible: Search input
-- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
+- tapOn: { id: search-back }
 - assertVisible:
     id: home-wordmark-crest
 - takeScreenshot: e2e-shots/brand-home-after-back
