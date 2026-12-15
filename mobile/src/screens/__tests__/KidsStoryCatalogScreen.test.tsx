@@ -1,3 +1,5 @@
+jest.mock('@react-navigation/native',()=>({useFocusEffect:()=>{}}));
+jest.mock('@/components/AppIcon',()=>()=>null);
 import React from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
 

@@ -368,7 +368,7 @@ export default function WishlistScreen({ navigation, route }: Props) {
       </SafeAreaView>
 
       {creating&&<NewCollection items={filtered} close={()=>setCreating(false)} created={name=>{setGroup(name);setCreating(false)}}/>}
-      {editing&&<Sheet title={t('private')} close={()=>edit(undefined)}><StudyNote bookmark={editing} close={()=>edit(undefined)} open={handlePress}/></Sheet>}
+      {editing&&<Sheet fullScreen title={t('private')} close={()=>edit(undefined)}><StudyNote reference={getSourceLabel(editing,lang)+' · '+getVerseLabel(editing,lang)} bookmark={editing} close={()=>edit(undefined)} open={handlePress}/></Sheet>}
       <Modal
         visible={pendingRemoveId !== null}
         transparent

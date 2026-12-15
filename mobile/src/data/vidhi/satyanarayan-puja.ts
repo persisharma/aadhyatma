@@ -26,8 +26,8 @@ export const satyanarayanPuja: VidhiEntry = {
   titleEn: 'Shri Satyanarayan Puja',
   festivalIds: ['shree-satyanarayan-vrat', 'purnima-vrat'],
   deities: ['vishnu'],
-  conventionLineHi: 'दृक्पंचांग पद्धति अनुसार',
-  conventionLineEn: 'As per the DrikPanchang method',
+  conventionLineHi: 'सत्यनारायण पूजा की एक पारंपरिक विधि',
+  conventionLineEn: 'One traditional form of Satyanarayan Puja',
   durationHintMin: 60,
   samagri: [
     { itemHi: 'चौकी व पीला/लाल वस्त्र', itemEn: 'Chowki & yellow/red cloth', qty: '1' },

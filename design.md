@@ -5419,3 +5419,9 @@ Device checks include the location picker transition, file picker cancellation, 
 Keep one compact row for each story or saved vrat. Only a tap opens the resume sheet or the three-date Ekadashi detail. Preserve the reviewed story frame, show the active date on a connected timeline, and place the guide and Katha controls together when space allows. The next scheduled alert leads with its clock time. Time ranges and other families expand below it. Show the date rule separately from the timeline, with no research URLs.
 
 Keep one-tap app language selection for the existing settings journey. Show the six choices in a wrapping grid. Keep Save visible for custom settings and Focus visible in reading options. A reader with custom language choices opens a reading-only picker without changing menus. Saved verses can start a collection directly with one existing bookmark. Collection changes preserve private reflections.
+
+#### Card icons and reminder states
+
+City time uses the painted Panchang sun and moon, a phone outline on a tinted circle, and the same right-aligned serif clock for both zones. The date belongs to the selected city. Show the device date too when they differ. The phone label describes the system time zone.
+
+Keep the bell, summary, Manage control and all four rows in place with no reminders, with permission denied and when notifications are scheduled. Use the manuscript, alarm clock, Panchang and sprout artwork in that order. Display saved settings immediately. On means enabled, while Queued requires a future OS request. Japam uses its own permission. Manage opens the existing editors without granting permission or changing preferences. Check changes after returning from alarm settings and editing, disabling or deleting a routine or sankalp.

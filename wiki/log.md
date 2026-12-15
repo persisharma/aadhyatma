@@ -1766,3 +1766,6 @@ Updated [[subsystems/pratha]] and RULEBOOK §35: main's production-bundle check 
 
 ## [2026-12-15] ingest | Sanatan reveal sub-flow no longer accepts a row under the tab bar
 Updated [[subsystems/sanatan-parichay]] (Gotchas). `ios (enlarged)` on PR #814 failed in Kannada Standard at the accessibility text size: `_sanatan-reveal-row.yaml` accepted `sanatan-collection-dikpal` with 7.9% of it on screen, under the tab bar, so the tap landed below the screen and "1 / 3" never appeared. The first pass now anchors the row above `tab-home`.
+
+## [2026-12-15] ingest | Customs join main's parser-based editorial pass
+Merged main (#857) into the customs branch. Main replaced the quoted-URL regex in `readerContentTransformer.js` with a TypeScript-parser pass over named editorial folders; `src/data/pratha` is now in that list. Updated [[subsystems/pratha]] (Gotchas) and RULEBOOK §35: customs `referenceUrls` lists ship empty and `verificationNote` ships as an empty string, and the reviewer check in `verification.ts` is repository-only.

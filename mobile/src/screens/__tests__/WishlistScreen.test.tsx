@@ -331,6 +331,7 @@ test('a private note and collection are separate from the saved verse payload',a
  const row=mixed[1];
  press(control(tree,'edit-note-'+row.id));
  act(()=>tree.root.findByProps({testID:'private-text'}).props.onChangeText('My reflection'));
+ act(()=>tree.root.findByProps({testID:'edit-note-collection'}).props.onPress());
  act(()=>tree.root.findByProps({testID:'private-collection'}).props.onChangeText('Karma yoga'));
  await act(async()=>{tree.root.findByProps({testID:'save-private-note'}).props.onPress()});
  expect((await AsyncStorage.getItem(KEY))).not.toContain('My reflection');

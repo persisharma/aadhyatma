@@ -64,10 +64,11 @@ export function getUpvasInfo(id: string): UpvasInfoEntry | null {
         throw new Error(`upvasContent: ${item.id} carries boundTithi on a non-tithi-bound parana`);
       }
     }
-    if (item.source.referenceUrls.length < 2) {
+    // Metro omits review-only data from the shipped module.
+    if (item.source !== null && item.source.referenceUrls.length < 2) {
       throw new Error(`upvasContent: ${item.id} needs ≥2 reference URLs`);
     }
-    if (!item.source.verificationNote.trim()) {
+    if (item.source !== null && !item.source.verificationNote.trim()) {
       throw new Error(`upvasContent: ${item.id} has no verification note`);
     }
   }
