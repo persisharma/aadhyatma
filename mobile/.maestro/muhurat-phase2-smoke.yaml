@@ -122,14 +122,16 @@ appId: com.prashantsharma.vedansh
 - waitForAnimationToEnd
 - tapOn: { id: "tab-panchang" }
 - waitForAnimationToEnd
+# Only the footer opens the full timing card. Rahu Kaal is a read-only value.
 - scrollUntilVisible:
-    element:
-      text: ".*Rahu Kaal.*|.*राहु काल.*"
+    element: { text: "All timings & choghadiya|सभी मुहूर्त व चौघड़िया" }
     direction: DOWN
-- tapOn:
-    text: ".*Rahu Kaal.*|.*राहु काल.*"
+    centerElement: true
+- tapOn: "All timings & choghadiya|सभी मुहूर्त व चौघड़िया"
 - waitForAnimationToEnd
-# The full card's Karana row now carries "till <time>" like Tithi/Nakshatra.
-- extendedWaitUntil:
-    visible: "Karana"
-    timeout: 20000
+# A festival illustration can precede the full card.
+- scrollUntilVisible:
+    element: { text: "Karana" }
+    direction: DOWN
+    timeout: 30000
+- assertVisible: "Karana"

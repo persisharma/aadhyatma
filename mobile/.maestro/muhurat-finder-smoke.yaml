@@ -95,9 +95,12 @@ appId: com.prashantsharma.vedansh
 - waitForAnimationToEnd
 
 # Lands on the shipped MuhuratDetail (गोल्ड-॥ card) for that date.
-- extendedWaitUntil:
-    visible: ".*Choghadiya.*|.*चौघड़िया.*"
-    timeout: 20000
+# On festival days the illustration and share action precede the timings.
+- scrollUntilVisible:
+    element: { text: "(?i).*Choghadiya.*|.*चौघड़िया.*" }
+    direction: DOWN
+    timeout: 30000
+- assertVisible: "(?i).*Choghadiya.*|.*चौघड़िया.*"
 # These screens set headerShown:false with a custom "Back" chevron; the iOS
 # edge-swipe (`- back`) does not pop them, so tap the chevron by its a11y label
 # (same pattern as namkaran/pitru/vidhi flows).
@@ -158,9 +161,12 @@ appId: com.prashantsharma.vedansh
     id: "abujh-day-.*"
     index: 0
 - waitForAnimationToEnd
-- extendedWaitUntil:
-    visible: ".*Choghadiya.*|.*चौघड़िया.*"
-    timeout: 20000
+# On festival days the illustration and share action precede the timings.
+- scrollUntilVisible:
+    element: { text: "(?i).*Choghadiya.*|.*चौघड़िया.*" }
+    direction: DOWN
+    timeout: 30000
+- assertVisible: "(?i).*Choghadiya.*|.*चौघड़िया.*"
 - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
 - waitForAnimationToEnd
 - assertVisible:
