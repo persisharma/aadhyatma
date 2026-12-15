@@ -1,3 +1,4 @@
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { regionalMeanings } from '@/utils/regionalMeanings';
 import {Continuous,ReadingTools} from '@/components/study/ReadingTools';
 import {useCopy} from '@/components/study/Panel';
@@ -225,13 +226,13 @@ export default function GitaReaderScreen({ navigation, route }: Props) {
     return Array.from({ length: DOT_COUNT }, (_, i) => i === active);
   }, [verseCount, currentIndex]);
 
-  const topTitle = chapter
-    ? contentByLang(
-        lang,
-        isCanonicalBhagavatam ? `स्कन्ध ${canto} · ${chapter.titleHi}` : isBhagavatam ? chapter.titleHi : `अध्याय ${chapter.chapter} · ${chapter.titleHi}`,
-        isCanonicalBhagavatam ? `Canto ${canto} · ${chapter.titleEn}` : isBhagavatam ? chapter.titleEn : `Chapter ${chapter.chapter} · ${chapter.titleEn}`
-      )
-    : '';
+  const chapterTitle = chapter ? contentByLang(lang, chapter.titleHi, chapter.titleEn) : '';
+  const topTitle = !chapter ? '' : isCanonicalBhagavatam && canto != null
+    ? dynamicLabel(lang, `स्कन्ध ${canto} · ${chapter.titleHi}`, `Canto ${canto} · ${chapter.titleEn}`,
+        'canto', canto, chapterTitle)
+    : isBhagavatam ? chapterTitle
+      : dynamicLabel(lang, `अध्याय ${chapter.chapter} · ${chapter.titleHi}`, `Chapter ${chapter.chapter} · ${chapter.titleEn}`,
+          'chapterTitle', chapter.chapter, chapterTitle);
 
   const listExtraData = useMemo(
     () => ({ lang, bookmarks, shareBusy }),

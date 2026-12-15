@@ -1,3 +1,4 @@
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -52,7 +53,9 @@ function Relationship({ position }: { position: GrahaPosition }) {
   return <View style={[ui.card, styles.inset]}>
     <Text style={ui.label}>{pick(ui.lang, { hi: 'राशि से संबंध', en: 'Relationship with this sign', gu: 'રાશિ સાથેનો સંબંધ', kn: 'ರಾಶಿಯೊಂದಿಗಿನ ಸಂಬಂಧ', mr: 'राशीशी संबंध', te: 'రాశితో సంబంధం' })}</Text>
     <Text style={[ui.title, { fontSize: 18 * ui.factor }]}>{ui.c(label.hi, label.en)}</Text>
-    <Text style={ui.body}>{ui.m(explanation[0], explanation[1])}</Text>
+    <Text style={ui.body}>{kind === 'friend' || kind === 'neutral' || kind === 'enemy'
+      ? dynamicLabel(ui.lang, explanation[0], explanation[1], `${kind}Relation`, ui.name(position.graha), ui.name(lord))
+      : ui.m(explanation[0], explanation[1])}</Text>
   </View>;
 }
 
@@ -82,7 +85,7 @@ function CalculationDetails({ position }: { position: GrahaPosition }) {
   const [open, setOpen] = useState(false);
   return <View>
     <Pressable accessibilityRole="button" accessibilityState={{ expanded: open }} onPress={() => setOpen(value => !value)} style={styles.action}><Text style={ui.label}>{pick(ui.lang, { hi: 'गणना का विवरण', en: 'Calculation details', gu: 'ગણતરીની વિગતો', kn: 'ಲೆಕ್ಕಾಚಾರದ ವಿವರಗಳು', mr: 'गणनेचा तपशील', te: 'గణన వివరాలు' })} {open ? '−' : '+'}</Text></Pressable>
-    {open && <Text style={ui.body}>{ui.c(`${Math.floor(position.degreeInRashi)}° ${Math.floor(position.degreeInRashi % 1 * 60)}′ · ${NAKSHATRA_NAMES_HI[position.nakshatraIndex]} · पद ${position.pada}${position.retrograde ? ' · वक्री' : ''}`, `${Math.floor(position.degreeInRashi)}° ${Math.floor(position.degreeInRashi % 1 * 60)}′ · ${NAKSHATRA_NAMES_EN[position.nakshatraIndex]} · Pada ${position.pada}${position.retrograde ? ' · Retrograde' : ''}`)}</Text>}
+    {open && <Text style={ui.body}>{[`${Math.floor(position.degreeInRashi)}° ${Math.floor(position.degreeInRashi % 1 * 60)}′`, ui.c(NAKSHATRA_NAMES_HI[position.nakshatraIndex], NAKSHATRA_NAMES_EN[position.nakshatraIndex]), dynamicLabel(ui.lang, `पद ${position.pada}`, `Pada ${position.pada}`, 'pada', position.pada), position.retrograde ? ui.c('वक्री', 'Retrograde') : ''].filter(Boolean).join(' · ')}</Text>}
   </View>;
 }
 
@@ -102,7 +105,7 @@ function SheetContent({ chart, selection, onClose, onReference }: { chart: Kunda
   const position = current.kind === 'graha' ? chart.grahas.find(item => item.graha === current.graha) : undefined;
   const moon = chart.grahas.find(item => item.graha === 'moon');
   const art: KundaliArtworkName = position?.graha ?? (current.kind === 'anchor' ? current.anchor : 'lagna');
-  const title = house ? ui.c(`भाव ${house.house} · ${house.meaning.shortHi}`, `House ${house.house} · ${house.meaning.shortEn}`) : position ? ui.name(position.graha) : current.kind === 'guide' ? ui.c('अपनी कुंडली कैसे पढ़ें', 'How to read your chart') : current.kind === 'anchor' && current.anchor === 'moon' ? ui.c('चन्द्र राशि', 'Moon sign') : current.kind === 'anchor' && current.anchor === 'nakshatra' ? ui.c('जन्म नक्षत्र', 'Birth nakshatra') : ui.c('लग्न · शुरुआत का बिंदु', 'Lagna · your starting point');
+  const title = house ? dynamicLabel(ui.lang, `भाव ${house.house} · ${house.meaning.shortHi}`, `House ${house.house} · ${house.meaning.shortEn}`, 'houseTheme', house.house, ui.m(house.meaning.shortHi, house.meaning.shortEn)) : position ? ui.name(position.graha) : current.kind === 'guide' ? ui.c('अपनी कुंडली कैसे पढ़ें', 'How to read your chart') : current.kind === 'anchor' && current.anchor === 'moon' ? ui.c('चन्द्र राशि', 'Moon sign') : current.kind === 'anchor' && current.anchor === 'nakshatra' ? ui.c('जन्म नक्षत्र', 'Birth nakshatra') : ui.c('लग्न · शुरुआत का बिंदु', 'Lagna · your starting point');
   return <Modal visible transparent animationType="slide" onRequestClose={back}>
     <View style={[styles.scrim, { backgroundColor: ui.colors.modalBackdrop }]}>
       <Pressable accessible={false} style={StyleSheet.absoluteFill} onPress={onClose} />
@@ -118,23 +121,23 @@ function SheetContent({ chart, selection, onClose, onReference }: { chart: Kunda
               <PersonalReading card={cards.find(card => card.graha === item.graha)} /><Relationship position={item} />
             </View>)}
             <Text style={ui.label}>{pick(ui.lang, { hi: 'भाव का स्वामी कहाँ है?', en: 'Where is this house’s ruler?', gu: 'ભાવનો સ્વામી ક્યાં છે?', kn: 'ಈ ಭಾವದ ಅಧಿಪತಿ ಎಲ್ಲಿದ್ದಾನೆ?', mr: 'भावाचा स्वामी कुठे आहे?', te: 'ఈ భావాధిపతి ఎక్కడ ఉన్నాడు?' })}</Text>
-            <Text style={ui.body}>{ui.m(`${ui.sign(house.rashiIndex)} राशि का स्वामी ${ui.name(house.lord)} है। ${house.lordPosition ? `आपकी कुंडली में वह भाव ${house.lordPosition.house} में है।` : ''} भाव का स्वामी (भावेश) इस जीवन-क्षेत्र को समझने का अगला कदम है।`, `${ui.name(house.lord)} rules ${ui.sign(house.rashiIndex)}. ${house.lordPosition ? `In this chart it occupies house ${house.lordPosition.house}.` : ''} The house ruler, called bhavesh, is the next step in understanding this life area.`)}</Text>
-            {house.lordPosition && <Pressable accessibilityRole="button" accessibilityLabel={`Follow house ruler ${GRAHA_NAMES_EN[house.lord]}`} style={styles.action} onPress={() => open({ kind: 'graha', graha: house.lord })}><Text style={ui.label}>{ui.name(house.lord)} · {ui.c(`भाव ${house.lordPosition.house} समझें`, `Explore house ${house.lordPosition.house}`)} ›</Text></Pressable>}
+            <Text style={ui.body}>{dynamicLabel(ui.lang, `${ui.sign(house.rashiIndex)} राशि का स्वामी ${ui.name(house.lord)} है। ${house.lordPosition ? `आपकी कुंडली में वह भाव ${house.lordPosition.house} में है।` : ''} भाव का स्वामी (भावेश) इस जीवन-क्षेत्र को समझने का अगला कदम है।`, `${ui.name(house.lord)} rules ${ui.sign(house.rashiIndex)}. ${house.lordPosition ? `In this chart it occupies house ${house.lordPosition.house}.` : ''} The house ruler, called bhavesh, is the next step in understanding this life area.`, 'signLord', ui.sign(house.rashiIndex), ui.name(house.lord), house.lordPosition ? dynamicLabel(ui.lang, '', '', 'inHouse', house.lordPosition.house) : '')}</Text>
+            {house.lordPosition && <Pressable accessibilityRole="button" accessibilityLabel={`Follow house ruler ${GRAHA_NAMES_EN[house.lord]}`} style={styles.action} onPress={() => open({ kind: 'graha', graha: house.lord })}><Text style={ui.label}>{ui.name(house.lord)} · {dynamicLabel(ui.lang, `भाव ${house.lordPosition.house} समझें`, `Explore house ${house.lordPosition.house}`, 'learnHouse', house.lordPosition.house)} ›</Text></Pressable>}
           </>}
           {position && <>
-            <Text style={ui.label}>{ui.c(`भाव ${position.house}`, `House ${position.house}`)} · {ui.sign(position.rashiIndex)}</Text>
+            <Text style={ui.label}>{dynamicLabel(ui.lang, `भाव ${position.house}`, `House ${position.house}`, 'house', position.house)} · {ui.sign(position.rashiIndex)}</Text>
             <Text style={ui.label}>{pick(ui.lang, { hi: 'राशि से संबंध', en: 'Relationship with this sign', gu: 'રાશિ સાથેનો સંબંધ', kn: 'ರಾಶಿಯೊಂದಿಗಿನ ಸಂಬಂಧ', mr: 'राशीशी संबंध', te: 'రాశితో సంబంధం' })} · {ui.c(PLACEMENT_LABELS[placementKind(position)].hi, PLACEMENT_LABELS[placementKind(position)].en)}</Text>
             <Text style={ui.body}>{ui.m(GRAHA_REFERENCE[position.graha].signifiesHi, GRAHA_REFERENCE[position.graha].signifiesEn)}</Text>
             <PersonalReading key={`reading-${position.graha}`} card={cards.find(card => card.graha === position.graha)} />
             <Relationship key={position.graha} position={position} />
             <Text style={ui.label}>{pick(ui.lang, { hi: 'ग्रह परिचय', en: 'About this graha', gu: 'ગ્રહ પરિચય', kn: 'ಗ್ರಹದ ಪರಿಚಯ', mr: 'ग्रह परिचय', te: 'గ్రహ పరిచయం' })}</Text>
             <Text style={ui.body}>{ui.m(GRAHA_REFERENCE[position.graha].natureHi, GRAHA_REFERENCE[position.graha].natureEn)}</Text>
-            <Pressable onPress={() => open({ kind: 'house', house: position.house })} accessibilityRole="button" style={styles.action}><Text style={ui.label}>{ui.c(`भाव ${position.house} का अर्थ समझें`, `Understand house ${position.house}`)} ›</Text></Pressable>
+            <Pressable onPress={() => open({ kind: 'house', house: position.house })} accessibilityRole="button" style={styles.action}><Text style={ui.label}>{dynamicLabel(ui.lang, `भाव ${position.house} का अर्थ समझें`, `Understand house ${position.house}`, 'explainHouse', position.house)} ›</Text></Pressable>
             <CalculationDetails key={`details-${position.graha}`} position={position} />
             {onReference && <Pressable onPress={() => { onClose(); onReference(position.graha); }} accessibilityRole="button" style={styles.action}><Text style={ui.label}>{pick(ui.lang, { hi: 'ग्रह परिचय और नैसर्गिक मैत्री', en: 'Graha introduction and natural friendships', gu: 'ગ્રહ પરિચય અને નૈસર્ગિક મૈત્રી', kn: 'ಗ್ರಹ ಪರಿಚಯ ಮತ್ತು ನೈಸರ್ಗಿಕ ಮೈತ್ರಿ', mr: 'ग्रह परिचय आणि नैसर्गिक मैत्री', te: 'గ్రహ పరిచయం మరియు నైసర్గిక మైత్రి' })} ›</Text></Pressable>}
           </>}
           {current.kind === 'anchor' && <>
-            <Text style={ui.body}>{current.anchor === 'lagna' ? ui.m(`जन्म के समय पूर्वी क्षितिज पर ${ui.sign(chart.lagnaRashiIndex)} राशि उदित थी। यही लग्न है और कुंडली का पहला भाव तय करती है।`, `${ui.sign(chart.lagnaRashiIndex)} was rising on the eastern horizon at birth. This is the Lagna; it sets house 1 in this chart.`) : current.anchor === 'moon' && moon ? ui.m(`जन्म के समय चन्द्र ${ui.sign(moon.rashiIndex)} राशि में था। चन्द्र राशि से मन, भावनाओं और भीतर की लय को पढ़ते हैं।`, `The Moon was in ${ui.sign(moon.rashiIndex)} at birth. The Moon sign is used to read feelings, the mind and inner rhythm.`) : moon ? ui.m(`जन्म के समय चन्द्र ${NAKSHATRA_NAMES_HI[moon.nakshatraIndex]} नक्षत्र, पद ${moon.pada} में था। नक्षत्र आकाश के 27 खंडों में से एक है; पद उसका चौथा हिस्सा है। इसी चन्द्र-स्थिति से विम्शोत्तरी दशा का आरम्भ निकलता है।`, `The Moon was in ${NAKSHATRA_NAMES_EN[moon.nakshatraIndex]}, pada ${moon.pada}. A nakshatra is one of 27 sky divisions; a pada is one quarter of it. This Moon position sets the starting point for the Vimshottari period sequence.`) : ''}</Text>
+            <Text style={ui.body}>{current.anchor === 'lagna' ? dynamicLabel(ui.lang, `जन्म के समय पूर्वी क्षितिज पर ${ui.sign(chart.lagnaRashiIndex)} राशि उदित थी। यही लग्न है और कुंडली का पहला भाव तय करती है।`, `${ui.sign(chart.lagnaRashiIndex)} was rising on the eastern horizon at birth. This is the Lagna; it sets house 1 in this chart.`, 'rising', ui.sign(chart.lagnaRashiIndex)) : current.anchor === 'moon' && moon ? dynamicLabel(ui.lang, `जन्म के समय चन्द्र ${ui.sign(moon.rashiIndex)} राशि में था। चन्द्र राशि से मन, भावनाओं और भीतर की लय को पढ़ते हैं।`, `The Moon was in ${ui.sign(moon.rashiIndex)} at birth. The Moon sign is used to read feelings, the mind and inner rhythm.`, 'birthMoon', ui.sign(moon.rashiIndex)) : moon ? dynamicLabel(ui.lang, `जन्म के समय चन्द्र ${NAKSHATRA_NAMES_HI[moon.nakshatraIndex]} नक्षत्र, पद ${moon.pada} में था। नक्षत्र आकाश के 27 खंडों में से एक है; पद उसका चौथा हिस्सा है। इसी चन्द्र-स्थिति से विम्शोत्तरी दशा का आरम्भ निकलता है।`, `The Moon was in ${NAKSHATRA_NAMES_EN[moon.nakshatraIndex]}, pada ${moon.pada}. A nakshatra is one of 27 sky divisions; a pada is one quarter of it. This Moon position sets the starting point for the Vimshottari period sequence.`, 'birthStar', ui.c(NAKSHATRA_NAMES_HI[moon.nakshatraIndex], NAKSHATRA_NAMES_EN[moon.nakshatraIndex]), moon.pada) : ''}</Text>
             <Pressable onPress={() => open(current.anchor === 'lagna' ? { kind: 'house', house: 1 } : { kind: 'graha', graha: 'moon' })} accessibilityRole="button" style={styles.action}><Text style={ui.label}>{ui.c('स्थिति समझें', 'Explore the placement')} ›</Text></Pressable>
           </>}
           {current.kind === 'guide' && <>
@@ -165,7 +168,7 @@ export function KundaliSummary({ chart, at, onOpenTab }: { chart: KundaliChart; 
   const anchors = [
     { id: 'lagna' as const, hi: 'लग्न', en: 'Lagna', value: ui.sign(chart.lagnaRashiIndex), meaning: ui.m('उदित राशि · भाव 1 का आरम्भ', 'The rising sign · where house 1 begins') },
     { id: 'moon' as const, hi: 'चन्द्र राशि', en: 'Moon sign', value: moon ? ui.sign(moon.rashiIndex) : '—', meaning: ui.m('मन और भावनाओं की लय', 'The mind and the rhythm of feeling') },
-    { id: 'nakshatra' as const, hi: 'जन्म नक्षत्र', en: 'Birth nakshatra', value: moon ? ui.c(`${NAKSHATRA_NAMES_HI[moon.nakshatraIndex]} · पद ${moon.pada}`, `${NAKSHATRA_NAMES_EN[moon.nakshatraIndex]} · Pada ${moon.pada}`) : '—', meaning: ui.m('चन्द्र का आकाश-खंड · दशा का आधार', 'The Moon’s sky division · the basis for dasha') },
+    { id: 'nakshatra' as const, hi: 'जन्म नक्षत्र', en: 'Birth nakshatra', value: moon ? dynamicLabel(ui.lang, `${NAKSHATRA_NAMES_HI[moon.nakshatraIndex]} · पद ${moon.pada}`, `${NAKSHATRA_NAMES_EN[moon.nakshatraIndex]} · Pada ${moon.pada}`, 'star', ui.c(NAKSHATRA_NAMES_HI[moon.nakshatraIndex], NAKSHATRA_NAMES_EN[moon.nakshatraIndex]), moon.pada) : '—', meaning: ui.m('चन्द्र का आकाश-खंड · दशा का आधार', 'The Moon’s sky division · the basis for dasha') },
   ];
   return <View>
     <Text style={ui.title}>{pick(ui.lang, { hi: 'आपकी कुंडली, सरल शब्दों में', en: 'Your chart, in simple words', gu: 'તમારી કુંડળી, સરળ શબ્દોમાં', kn: 'ನಿಮ್ಮ ಕುಂಡಲಿ, ಸರಳ ಮಾತುಗಳಲ್ಲಿ', mr: 'तुमची कुंडली, सोप्या शब्दांत', te: 'మీ కుండలి, సరళమైన మాటల్లో' })}</Text>
@@ -198,7 +201,7 @@ export function KundaliExplorer({ chart, mode, onReference }: { chart: KundaliCh
         <Text style={ui.body}>{pick(ui.lang, { hi: 'हर खाना जीवन का एक विषय है। भाव संख्या और राशि का नाम साथ पढ़ें; अर्थ जानने के लिए खाने को छुएँ।', en: 'Each cell is a life area. Read its house number and sign name together; tap a cell to understand it.', gu: 'દરેક ખાનું જીવનનો એક વિષય છે. ભાવનો નંબર અને રાશિનું નામ સાથે વાંચો; અર્થ જાણવા ખાનાને સ્પર્શ કરો.', kn: 'ಪ್ರತಿ ಖಾನೆಯು ಜೀವನದ ಒಂದು ವಿಷಯ. ಭಾವದ ಸಂಖ್ಯೆ ಮತ್ತು ರಾಶಿಯ ಹೆಸರನ್ನು ಜೊತೆಯಾಗಿ ಓದಿ; ಅರ್ಥ ತಿಳಿಯಲು ಖಾನೆಯನ್ನು ಸ್ಪರ್ಶಿಸಿ.', mr: 'प्रत्येक घर जीवनाचा एक विषय आहे. भावाचा क्रमांक आणि राशीचे नाव एकत्र वाचा; अर्थ जाणण्यासाठी घराला स्पर्श करा.', te: 'ప్రతి గడి జీవితంలోని ఒక విషయం. భావ సంఖ్య మరియు రాశి పేరును కలిపి చదవండి; అర్థం తెలుసుకోవడానికి గడిని తాకండి.' })}</Text>
         <NorthIndianChart chart={chart} size={Math.max(200, Math.min(width - 88, 380))} lang={ui.lang} onSelectHouse={house => select({ kind: 'house', house })} />
       </View> : <View>{chart.houses.map((_, index) => { const lesson = houseLesson(chart, index + 1); return <Pressable key={index} testID={`kundali-house-topic-${index + 1}`} accessibilityRole="button" accessibilityLabel={`Explore house ${index + 1}, ${lesson.meaning.shortEn}`} onPress={() => select({ kind: 'house', house: index + 1 })} style={[ui.card, styles.topic]}>
-        <Text style={ui.label}>{ui.c(`भाव ${index + 1}`, `House ${index + 1}`)} · {ui.sign(lesson.rashiIndex)}</Text><Text style={[ui.title, { fontSize: 18 * ui.factor }]}>{ui.m(lesson.meaning.shortHi, lesson.meaning.shortEn)} ›</Text><Text style={ui.body}>{lesson.occupants.length ? lesson.occupants.map(item => ui.name(item.graha)).join(' · ') : ui.c('खाली भाव · अर्थ जानें', 'Empty house · understand its meaning')}</Text>
+        <Text style={ui.label}>{dynamicLabel(ui.lang, `भाव ${index + 1}`, `House ${index + 1}`, 'house', index + 1)} · {ui.sign(lesson.rashiIndex)}</Text><Text style={[ui.title, { fontSize: 18 * ui.factor }]}>{ui.m(lesson.meaning.shortHi, lesson.meaning.shortEn)} ›</Text><Text style={ui.body}>{lesson.occupants.length ? lesson.occupants.map(item => ui.name(item.graha)).join(' · ') : ui.c('खाली भाव · अर्थ जानें', 'Empty house · understand its meaning')}</Text>
       </Pressable>; })}</View>}
     </> : <>
       <Text style={ui.title}>{pick(ui.lang, { hi: 'अपने ग्रहों को जानें', en: 'Meet your grahas', gu: 'તમારા ગ્રહોને જાણો', kn: 'ನಿಮ್ಮ ಗ್ರಹಗಳನ್ನು ತಿಳಿಯಿರಿ', mr: 'तुमच्या ग्रहांना जाणून घ्या', te: 'మీ గ్రహాలను తెలుసుకోండి' })}</Text>
@@ -210,7 +213,7 @@ export function KundaliExplorer({ chart, mode, onReference }: { chart: KundaliCh
             return <Pressable key={graha} testID={`kundali-graha-${graha}`} accessibilityRole="button" accessibilityLabel={`Learn about ${GRAHA_NAMES_EN[graha]}`} accessibilityValue={{ text: `House ${position.house}, ${RASHI_NAMES_EN[position.rashiIndex]} (${RASHI_NAMES_WESTERN[position.rashiIndex]})` }} onPress={() => select({ kind: 'graha', graha })} style={[ui.card, styles.tile]}>
               <KundaliArtwork name={graha} size={56} />
               <Text style={[ui.title, styles.tileText, { fontSize: 16 * ui.factor, lineHeight: 24 * ui.factor }]}>{ui.name(graha)}</Text>
-              <Text style={[ui.label, styles.tileText, { fontSize: 12 * ui.factor, lineHeight: 19 * ui.factor }]}>{ui.c(`भाव ${position.house}`, `House ${position.house}`)}</Text>
+              <Text style={[ui.label, styles.tileText, { fontSize: 12 * ui.factor, lineHeight: 19 * ui.factor }]}>{dynamicLabel(ui.lang, `भाव ${position.house}`, `House ${position.house}`, 'house', position.house)}</Text>
               <Text style={[ui.body, styles.tileText, { fontSize: 12 * ui.factor, lineHeight: 19 * ui.factor }]}>{ui.c(RASHI_NAMES_HI[position.rashiIndex], RASHI_NAMES_WESTERN[position.rashiIndex])}</Text>
             </Pressable>;
           })}

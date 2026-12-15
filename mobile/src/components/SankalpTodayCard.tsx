@@ -191,24 +191,14 @@ export default function SankalpTodayCard({ card }: { card: CardData }) {
             }}
           >
             {status.reason === 'window-upcoming'
-              ? meaningByLang(
-                  lang,
-                  status.whenKey
-                    ? `संकल्प ${formatShortDate(status.whenKey, lang)} से आरम्भ। 🪔`
-                    : 'संकल्प उत्सव आरम्भ होते ही जागृत होगा। 🪔',
-                  status.whenKey
-                    ? `Your sankalp begins ${formatShortDate(status.whenKey, lang)}. 🪔`
-                    : 'Your sankalp awakens when the festival begins. 🪔'
-                )
-              : meaningByLang(
-                  lang,
-                  status.whenKey
-                    ? `आज विश्राम — अगला पाठ ${formatShortDate(status.whenKey, lang)}। 🌙`
-                    : 'आज विश्राम — अगले नियत दिन पर। 🌙',
-                  status.whenKey
-                    ? `Resting today — your next practice is ${formatShortDate(status.whenKey, lang)}. 🌙`
-                    : 'Resting today — until the next eligible day. 🌙'
-                )}
+              ? status.whenKey
+                ? dynamicLabel(lang, `संकल्प ${formatShortDate(status.whenKey, lang)} से आरम्भ। 🪔`,
+                    `Your sankalp begins ${formatShortDate(status.whenKey, lang)}. 🪔`, 'startDate', formatShortDate(status.whenKey, lang))
+                : meaningByLang(lang, 'संकल्प उत्सव आरम्भ होते ही जागृत होगा। 🪔', 'Your sankalp awakens when the festival begins. 🪔')
+              : status.whenKey
+                ? dynamicLabel(lang, `आज विश्राम — अगला पाठ ${formatShortDate(status.whenKey, lang)}। 🌙`,
+                    `Resting today — your next practice is ${formatShortDate(status.whenKey, lang)}. 🌙`, 'restUntil', formatShortDate(status.whenKey, lang))
+                : meaningByLang(lang, 'आज विश्राम — अगले नियत दिन पर। 🌙', 'Resting today — until the next eligible day. 🌙')}
           </Text>
         )}
 

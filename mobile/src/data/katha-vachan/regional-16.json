@@ -1,4 +1,16 @@
 {
+  "source": {
+    "kind": "regional-retelling",
+    "baseText": "Vedansh Katha Vachan, regional translations of chapter-16.json. The references below accompany the Hindi manuscript.",
+    "referenceUrls": [
+      "https://vedabase.io/en/library/sb/8/7/41/",
+      "https://www.wisdomlib.org/hinduism/book/shiva-purana-english/d/doc226086.html",
+      "https://www.wisdomlib.org/hinduism/book/shiva-purana-english/d/doc226133.html",
+      "https://www.wisdomlib.org/hinduism/book/shiva-purana-english/d/doc226139.html",
+      "https://heritage.iitk.ac.in/VRAM/1.43.5",
+      "https://www.wisdomlib.org/hinduism/book/shiva-purana-english/d/doc226541.html"
+    ]
+  },
   "katha-70": {
     "gu": {
       "body": [

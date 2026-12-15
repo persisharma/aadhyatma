@@ -1,4 +1,16 @@
 {
+  "source": {
+    "kind": "regional-retelling",
+    "baseText": "Vedansh Katha Vachan, regional translations of chapter-17.json. The references below accompany the Hindi manuscript.",
+    "referenceUrls": [
+      "https://devimahatmya.com/book/chapter-1-the-slaying-of-madhu-and-kaitabha/",
+      "https://devimahatmya.com/book/chapter-2-the-slaughter-of-mahisasuras-armies/",
+      "https://devimahatmya.com/book/chapter-3-the-slaying-of-mahisasura/",
+      "https://devimahatmya.com/chapter-4-praise-by-indra-and-the-other-gods/",
+      "https://devimahatmya.com/chapter-5-the-devis-conversation-with-the-messenger/",
+      "https://devimahatmya.com/chapter-11-hymn-to-naraya%E1%B9%87i/"
+    ]
+  },
   "katha-76": {
     "gu": {
       "body": [

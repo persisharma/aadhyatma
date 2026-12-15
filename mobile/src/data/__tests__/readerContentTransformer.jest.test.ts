@@ -7,7 +7,7 @@ const bundleInput = (file: string) =>
   readerContent(file, fs.readFileSync(path.join(root, file))).toString('utf8');
 
 test('Metro removes the review data and preserves every passage, story and licence credit', () => {
-  let chapters = 0, credits = 0, kathas = 0, days = 0;
+  let chapters = 0, credits = 0, kathas = 0, days = 0, editions = 0;
   for (const book of ['bhagavatam', 'bhagavat-saptah', 'katha-vachan']) {
     const dir = 'src/data/' + book;
     for (const name of fs.readdirSync(path.join(root, dir), { recursive: true, encoding: 'utf8' })) {
@@ -30,12 +30,20 @@ test('Metro removes the review data and preserves every passage, story and licen
         for (const story of raw.stories) delete story.sourceUrl;
         kathas += raw.stories.length;
         expect(bundled.stories).toEqual(raw.stories);
+      } else if (book === 'katha-vachan' && /^regional-\d{2}\.json$/.test(name)) {
+        const chapter = JSON.parse(fs.readFileSync(path.join(root, dir, name.replace('regional-', 'chapter-')), 'utf8'));
+        const { source, ...stories } = raw;
+        expect(source.referenceUrls).toEqual(chapter.source.referenceUrls);
+        expect(Object.keys(stories)).toEqual(chapter.stories.map((story: { id: string }) => story.id));
+        expect(bundled).toEqual(stories);
+        editions += Object.keys(stories).length;
       } else {
         if (name.startsWith('day-')) days++;
         expect(bundled).toEqual(raw);
       }
     }
   }
+  expect(editions).toBe(93);
   expect({ chapters, credits, kathas, days }).toEqual({ chapters: 335, credits: 44, kathas: 93, days: 7 });
 });
 

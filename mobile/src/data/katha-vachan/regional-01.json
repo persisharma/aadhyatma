@@ -1,4 +1,13 @@
 {
+  "source": {
+    "kind": "regional-retelling",
+    "baseText": "Vedansh Katha Vachan, regional translations of chapter-01.json. The references below accompany the Hindi manuscript.",
+    "referenceUrls": [
+      "https://vedabase.io/en/library/bg/2/7/",
+      "https://vedabase.io/en/library/bg/6/35/",
+      "https://vedabase.io/en/library/bg/11/45/"
+    ]
+  },
   "katha-01": {
     "gu": {
       "body": [

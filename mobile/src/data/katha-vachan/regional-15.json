@@ -1,4 +1,16 @@
 {
+  "source": {
+    "kind": "regional-retelling",
+    "baseText": "Vedansh Katha Vachan, regional translations of chapter-15.json. The references below accompany the Hindi manuscript.",
+    "referenceUrls": [
+      "https://vedabase.io/en/library/sb/1/19/38/",
+      "https://vedabase.io/en/library/sb/4/9/",
+      "https://vedabase.io/en/library/sb/7/10/15-17/",
+      "https://vedabase.io/en/library/sb/9/5/",
+      "https://vedabase.io/en/library/sb/8/22/2/",
+      "https://vedabase.io/en/library/sb/1/5/"
+    ]
+  },
   "katha-64": {
     "gu": {
       "body": [

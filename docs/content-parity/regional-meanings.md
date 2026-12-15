@@ -241,8 +241,8 @@ Script and fallback tests cannot establish accuracy or fluency.
 The 19 chapter files named `regional-NN.json` carry 93 stories in each of
 Gujarati, Kannada, Marathi and Telugu. Each story has three prose paragraphs
 and a passage note. The reader inserts the 22 quoted recitations directly
-from the unchanged Hindi manuscript. No reference URLs or translation models
-are included in these files. Titles use exact source pairs so existing
+from the unchanged Hindi manuscript. The chapter reference URLs in each editorial source block are removed by
+Metro. Neither those URLs nor translation models ship in the reader. Titles use exact source pairs so existing
 bookmarks and search previews can resolve the same wording.
 
 The prose drafts were produced locally using IndicTrans2. Story titles were

@@ -1,4 +1,13 @@
 {
+  "source": {
+    "kind": "regional-retelling",
+    "baseText": "Vedansh Katha Vachan, regional translations of chapter-05.json. The references below accompany the Hindi manuscript.",
+    "referenceUrls": [
+      "https://devimahatmya.com/chapter-13-the-granting-of-boons-to-suratha-and-the-merchant/",
+      "https://devimahatmya.com/chapter-8-the-slaying-of-raktabija/",
+      "https://devimahatmya.com/chapter-10-the-slaying-of-sumbha/"
+    ]
+  },
   "katha-16": {
     "gu": {
       "body": [

@@ -1,4 +1,16 @@
 {
+  "source": {
+    "kind": "regional-retelling",
+    "baseText": "Vedansh Katha Vachan, regional translations of chapter-09.json. The references below accompany the Hindi manuscript.",
+    "referenceUrls": [
+      "https://vedabase.io/en/library/bg/2/54/",
+      "https://vedabase.io/en/library/bg/3/1/",
+      "https://vedabase.io/en/library/bg/3/36/",
+      "https://vedabase.io/en/library/bg/6/40/",
+      "https://vedabase.io/en/library/bg/10/41/",
+      "https://vedabase.io/en/library/bg/18/73/"
+    ]
+  },
   "katha-28": {
     "gu": {
       "body": [

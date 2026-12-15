@@ -26,7 +26,6 @@
 
 import { regionalEdition } from './regionalEdition';
 import { regionalParagraphs, regionalText } from './regionalProse';
-import { regionalLabel } from './regionalLabels';
 import type { Lang } from '@/data/gita/language';
 import { verseLinesForDisplay } from './versePresentation';
 import { readableRomanization } from './readableRomanization';
@@ -62,6 +61,12 @@ export function authoredByLang(lang: Lang, s: AuthoredStrings): string {
   if (lang === 'mr') return s.mr || s.hi;
   if (lang === 'te') return s.te || transliterateDevanagari(s.hi, 'te');
   return s[lang];
+}
+
+// Keep the multilingual catalog out of Hindi and English cold starts.
+function regionalLabel(lang: Lang, hi: string, en: string) {
+  const labels: typeof import('./regionalLabels') = require('./regionalLabels');
+  return labels.regionalLabel(lang, hi, en);
 }
 
 /** Prefer exact authored label pairs. Unlisted titles and terms keep their source wording. */

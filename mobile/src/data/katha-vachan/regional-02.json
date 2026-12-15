@@ -1,4 +1,12 @@
 {
+  "source": {
+    "kind": "regional-retelling",
+    "baseText": "Vedansh Katha Vachan, regional translations of chapter-02.json. The references below accompany the Hindi manuscript.",
+    "referenceUrls": [
+      "https://heritage.iitk.ac.in/VRAM/2.112.21",
+      "https://www.valmikiramayan.net/utf8/aranya/sarga68/aranyaroman68.htm"
+    ]
+  },
   "katha-04": {
     "gu": {
       "body": [

@@ -1,4 +1,12 @@
 {
+  "source": {
+    "kind": "regional-retelling",
+    "baseText": "Vedansh Katha Vachan, regional translations of chapter-06.json. The references below accompany the Hindi manuscript.",
+    "referenceUrls": [
+      "https://github.com/persisharma/aadhyatma/blob/main/mobile/src/data/garud-puran/chapter-05.json",
+      "https://github.com/persisharma/aadhyatma/blob/main/mobile/src/data/garud-puran/chapter-08.json"
+    ]
+  },
   "katha-19": {
     "gu": {
       "body": [

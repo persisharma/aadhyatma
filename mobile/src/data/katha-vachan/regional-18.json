@@ -1,4 +1,16 @@
 {
+  "source": {
+    "kind": "regional-retelling",
+    "baseText": "Vedansh Katha Vachan, regional translations of chapter-18.json. The references below accompany the Hindi manuscript.",
+    "referenceUrls": [
+      "https://upanishads.org.in/u/katha",
+      "https://upanishads.org.in/u/chhandogya/p/4.4.1",
+      "https://upanishads.org.in/u/brihadaranyaka/p/2.4.1",
+      "https://upanishads.org.in/u/kena",
+      "https://upanishads.org.in/u/brihadaranyaka/p/3.8.2",
+      "https://upanishads.org.in/u/taittiriya"
+    ]
+  },
   "katha-82": {
     "gu": {
       "body": [

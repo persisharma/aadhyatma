@@ -1,4 +1,16 @@
 {
+  "source": {
+    "kind": "regional-retelling",
+    "baseText": "Vedansh Katha Vachan, regional translations of chapter-13.json. The references below accompany the Hindi manuscript.",
+    "referenceUrls": [
+      "https://sacred-texts.com/hin/mbs/mbs03049.htm",
+      "https://sacred-texts.com/hin/mbs/mbs03073.htm",
+      "https://sacred-texts.com/hin/mbs/mbs03281.htm",
+      "https://sacred-texts.com/hin/mbs/mbs03147.htm",
+      "https://sacred-texts.com/hin/mbs/mbs14093.htm",
+      "https://sacred-texts.com/hin/mbs/mbs17003.htm"
+    ]
+  },
   "katha-52": {
     "gu": {
       "body": [

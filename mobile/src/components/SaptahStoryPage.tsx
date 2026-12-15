@@ -1,3 +1,4 @@
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import AutoSlideScrollView from './AutoSlideScrollView';
@@ -9,7 +10,7 @@ import { bhagavatamVerseTarget } from '@/data/bhagavatam';
 import { useGitaLanguage } from '@/data/gita/language';
 import type { GitaReaderParams } from '@/navigation/types';
 import { useTheme } from '@/theme/ThemeContext';
-import { commentaryByLang, contentByLang, verseLinesByLang } from '@/utils/localize';
+import { commentaryByLang, contentByLang, pick, verseLinesByLang } from '@/utils/localize';
 import { meaningToken, titleFontByLang } from '@/utils/langType';
 
 type Props = {
@@ -38,7 +39,7 @@ export default function SaptahStoryPage({ story, first, width, onOpenVerse, onFi
           if (block.kind === 'narration') return commentaryByLang(lang, block.hi, block.en).map((paragraph, line) =>
             <ProseParagraph key={`${index}-${line}`} style={[body, styles.paragraph]}>{paragraph}</ProseParagraph>);
           const target = bhagavatamVerseTarget(block.ref);
-          const citation = text(`श्रीमद्भागवत ${block.labelHi}`, `Bhāgavatam ${block.ref}${block.labelHi.includes(',') ? ' (mantra excerpt)' : ''}`);
+          const citation = dynamicLabel(lang, `श्रीमद्भागवत ${block.labelHi}`, `Bhāgavatam ${block.ref}${block.labelHi.includes(',') ? ' (mantra excerpt)' : ''}`, block.labelHi.includes(',') ? 'mantraRef' : 'bhagavatRef', block.ref);
           return <View key={index} style={[styles.quote, { borderLeftColor: colors.gold }]}>
             {verseLinesByLang(lang, block.hi, block.en).map((line, n) =>
               <Text key={n} style={[body, { color: colors.saffronDeep }]}>{line}</Text>)}
@@ -47,10 +48,10 @@ export default function SaptahStoryPage({ story, first, width, onOpenVerse, onFi
             </Pressable> : <Text style={body}>{citation}</Text>}
           </View>;
         })}
-        <ProseParagraph style={body}>{text(`श्रीमद्भागवत ${story.rangeHi}`,
-          `Bhāgavatam ${story.rangeHi.replace(/[०-९]/g, n => String('०१२३४५६७८९'.indexOf(n))).replace(/और/g, 'and')}`)}</ProseParagraph>
+        <ProseParagraph style={body}>{dynamicLabel(lang, `श्रीमद्भागवत ${story.rangeHi}`,
+          `Bhāgavatam ${story.rangeHi.replace(/[०-९]/g, n => String('०१२३४५६७८९'.indexOf(n))).replace(/और/g, 'and')}`, 'bhagavatRef', story.rangeHi.replace(/और/g, pick(lang, { hi: 'और', en: 'and', gu: 'અને', kn: 'ಮತ್ತು', mr: 'आणि', te: 'మరియు' })))}</ProseParagraph>
         {related && <Pressable accessibilityRole="link" onPress={() => onOpenVerse(related)}>
-          <Text style={link}>{text(`वेदांश में पढ़ें · श्रीमद्भागवत ${relatedRef}`, `Read in Vedansh · Bhāgavatam ${relatedRef}`)}</Text>
+          <Text style={link}>{dynamicLabel(lang, `वेदांश में पढ़ें · श्रीमद्भागवत ${relatedRef}`, `Read in Vedansh · Bhāgavatam ${relatedRef}`, 'readingRef', relatedRef)}</Text>
         </Pressable>}
         {onFinishDay && <Pressable accessibilityRole="button" onPress={onFinishDay}><Text style={link}>{finishLabel}</Text></Pressable>}
       </ProseReadingCard>

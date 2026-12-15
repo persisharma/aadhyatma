@@ -262,7 +262,7 @@ export default function PitruPakshaOverviewScreen({ navigation }: Props) {
       <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
         <ReaderHeader
           variant="index"
-          title={contentByLang(lang, `पितृ पक्ष ${state?.year ?? ''}`.trim(), `Pitru Paksha ${state?.year ?? ''}`.trim())}
+          title={state ? dynamicLabel(lang, `पितृ पक्ष ${state.year}`, `Pitru Paksha ${state.year}`, 'pitru', state.year) : contentByLang(lang, 'पितृ पक्ष', 'Pitru Paksha')}
           onBack={() => navigation.goBack()}
         />
         {state === null ? (

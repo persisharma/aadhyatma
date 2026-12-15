@@ -1,3 +1,4 @@
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { FlatList, StyleSheet, View, useWindowDimensions, type ViewToken } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
@@ -68,7 +69,7 @@ function DayReader({ navigation, route, day }: Props & { day: number }) {
   const bookmarkId = `${SAPTAH_ID}:${day}:${index}`;
   const text = (hi: string, en: string) => contentByLang(lang, hi, en);
   return <SafeAreaView style={[styles.fill, { backgroundColor: colors.parchment }]}>
-    <ReaderHeader title={text(`भागवत · दिन ${day}`, `Bhagavat · Day ${day}`)} onBack={() => navigation.goBack()}
+    <ReaderHeader title={dynamicLabel(lang, `भागवत · दिन ${day}`, `Bhagavat · Day ${day}`, 'bhagavatDay', day)} onBack={() => navigation.goBack()}
       right={<ReaderPageCounter current={index + 1} total={total} titles={data.map(s => text(s.titleHi, s.titleEn))} {...jump} />} />
     <ReadingProgressBar current={index + 1} total={total} />
     <View style={styles.toolbar}>
@@ -89,7 +90,7 @@ function DayReader({ navigation, route, day }: Props & { day: number }) {
       renderItem={({ item, index: page }) => <SaptahStoryPage story={item} first={page === 0} width={width}
         dayHeading={page === 0 ? text(dayEntry.titleHi, dayEntry.titleEn) : undefined}
         onOpenVerse={target => { stop(); navigation.navigate('StoryCitation', { screen: 'BhagavatamReader', params: target }); }}
-        finishLabel={day < saptahDays.length ? text(`दिन ${day + 1} की कथा`, `Read day ${day + 1}`) : text('सातों दिन देखें', 'View all seven days')}
+        finishLabel={day < saptahDays.length ? dynamicLabel(lang, `दिन ${day + 1} की कथा`, `Read day ${day + 1}`, 'nextStory', day + 1) : text('सातों दिन देखें', 'View all seven days')}
         onFinishDay={page === total - 1 ? () => {
           stop();
           if (day < saptahDays.length) navigation.replace('BhagavatSaptahReader', { chapter: day + 1, initialIndex: 0 });

@@ -1,4 +1,16 @@
 {
+  "source": {
+    "kind": "regional-retelling",
+    "baseText": "Vedansh Katha Vachan, regional translations of chapter-10.json. The references below accompany the Hindi manuscript.",
+    "referenceUrls": [
+      "https://www.valmikiramayan.net/utf8/baala/sarga19/balaroman19.htm",
+      "https://heritage.iitk.ac.in/VRAM/1.67.17",
+      "https://www.valmikiramayan.net/utf8/ayodhya/sarga11/ayodhyaroman11.htm",
+      "https://www.valmikiramayan.net/utf8/ayodhya/sarga27/ayodhyaroman27.htm",
+      "https://www.valmikiramayan.net/utf8/ayodhya/sarga50/ayodhyaroman50.htm",
+      "https://heritage.iitk.ac.in/VRAM/2.72.1"
+    ]
+  },
   "katha-34": {
     "gu": {
       "body": [

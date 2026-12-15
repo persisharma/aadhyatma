@@ -1,4 +1,16 @@
 {
+  "source": {
+    "kind": "regional-retelling",
+    "baseText": "Vedansh Katha Vachan, regional translations of chapter-12.json. The references below accompany the Hindi manuscript.",
+    "referenceUrls": [
+      "https://sacred-texts.com/hin/mbs/mbs01094.htm",
+      "https://sacred-texts.com/hin/mbs/mbs02060.htm",
+      "https://sacred-texts.com/hin/mbs/mbs02061.htm",
+      "https://sacred-texts.com/hin/mbs/mbs05007.htm",
+      "https://sacred-texts.com/hin/mbs/mbs05128.htm",
+      "https://sacred-texts.com/hin/mbs/mbs05144.htm"
+    ]
+  },
   "katha-46": {
     "gu": {
       "body": [

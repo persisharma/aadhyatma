@@ -41,7 +41,7 @@ export default defineConfig({
     transform(code, id) {
       // Metro defers these static imports until first use. Vite runs in a
       // browser without CommonJS, so import the same data as ES modules.
-      if (/\/utils\/regional(Prose|Edition)\.ts$/.test(id)) {
+      if (/\/utils\/(regionalProse|regionalEdition|localize)\.ts$/.test(id)) {
         const imports = [];
         const body = code.replace(/require\('([^']+)'\)/g, (_, specifier) => {
           const name = `editionModule${imports.length}`;
