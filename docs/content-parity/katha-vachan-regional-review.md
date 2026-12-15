@@ -12,9 +12,9 @@ the meaning or fluency of a translation.
 
 | Story numbers | Review in all four languages |
 | --- | --- |
-| 01–48, 89 | Narration rewritten against the Hindi manuscript and reference notes checked |
+| 01–51, 89 | Narration rewritten against the Hindi manuscript and reference notes checked |
 | 93 | Closing paragraph rewritten. Opening paragraphs and reference pending |
-| 49–88, 90–92 | Full comparison of narration and reference pending |
+| 52–88, 90–92 | Full comparison of narration and reference pending |
 
 For each story compare the narrator, speaker, action, sequence and concluding
 point with the manuscript. Check names, idioms and reference descriptions in
@@ -32,6 +32,13 @@ Draupadi's question about whether Yudhishthira had first lost himself, and
 Vikarna's reasoning after the elders stayed silent. Rewrote all four editions
 to correct changed subjects, reversed agency, wrong kinship and outcome, while
 retaining the cited Adiparva and Sabhaparva coordinates.
+
+For 49–51 the comparison covered the army versus an unarmed Krishna and
+Arjuna's charioteer request, Krishna's peace mission and Satyaki's warning,
+and Kunti's meeting with Karna, including the debts to Radha and Duryodhana
+and the promise concerning her four other sons. Rewrote all four editions
+to correct reversed agency, wrong names and outcomes such as “kill” versus
+“not kill”, while retaining the cited Udyogaparva coordinates.
 
 ## Conditional and data-driven text
 
