@@ -45,6 +45,7 @@ import ReadingProgressBar from '@/components/ReadingProgressBar';
 import AddToRoutineButton from '@/components/AddToRoutineButton';
 import { clampIndex } from '@/utils/clamp';
 import { regionalMeanings } from '@/utils/regionalMeanings';
+import { regionalEdition } from '@/utils/regionalEdition';
 import { contentByLang, pick, meaningByLang } from '@/utils/localize';
 import ReaderHeader from '@/components/ReaderHeader';
 import ReaderPageCounter from '@/components/ReaderPageCounter';
@@ -536,6 +537,7 @@ export default function GitaSaarReaderScreen({ navigation, route }: Props) {
                               for (const [key, language] of [
                                 ['meaningGu', 'gu'], ['meaningKn', 'kn'], ['meaningMr', 'mr'], ['meaningTe', 'te'],
                               ] as const) {
+                                summaries[key] ??= regionalEdition(language, 'meaning', item.meaningHi, item.meaningEn);
                                 if (summaries[key]) {
                                   summaries[key] += '\n\n' + meaningByLang(language, chapter.closingHi, chapter.closingEn);
                                 }

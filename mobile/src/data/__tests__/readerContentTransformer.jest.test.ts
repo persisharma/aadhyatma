@@ -145,7 +145,7 @@ test('a local language pack affects only development requests, including the Val
 });
 
 
-test('production and explicit opt-out never open review data', () => {
+test('only a production request can load the compiled edition and external previews stay disabled', () => {
   const original = process.env;
   try {
     for (const [env, choice] of [['development', 'off'], ['production', 'does-not-exist']]) {
@@ -156,12 +156,28 @@ test('production and explicit opt-out never open review data', () => {
             transformer: {}, transformerPath: 'expo-worker', resolver: { assetExts: [] }, cacheVersion: 'test',
           }),
         }));
+        const compile = jest.fn((_bin, argv) => argv[2] + '.compiled');
+        jest.doMock('node:child_process', () => ({ execFileSync: compile }));
         const config = require('../../../metro.config.js');
         expect(config.transformer.regionalPreview).toBeUndefined();
+        const context = {
+          dev: false, originModulePath: '/app/src/utils/regionalEdition.ts',
+          resolveRequest: () => 'default',
+        };
+        const resolveEdition = (dev: boolean) =>
+          config.resolver.resolveRequest({ ...context, dev }, './regionalEditionData', 'ios');
+        expect(resolveEdition(true)).toBe('default');
+        if (env === 'production') {
+          expect(resolveEdition(false).filePath).toMatch(/build-regional\.mts\.compiled$/);
+        } else {
+          expect(resolveEdition(false)).toBe('default');
+          expect(compile).not.toHaveBeenCalled();
+        }
         expect(config.cacheVersion).toMatch(/^test-reader-[a-f0-9]{64}$/);
       });
     }
   } finally {
+    jest.dontMock('node:child_process');
     process.env = original;
   }
 });

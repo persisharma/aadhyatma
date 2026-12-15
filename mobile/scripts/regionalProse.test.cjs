@@ -9,7 +9,7 @@ const { bundledPreview, proseManifest } = require('./bundledRegionalPreview.cjs'
 const { previewContent } = require('./regionalPreview.cjs');
 const pack = bundledPreview();
 
-test('regional prose reaches the readers in development and leaves release modules unchanged', {
+test('regional prose reaches the readers in development and keeps the original JSON intact', {
   skip: !pack?.proseVersion && !fs.existsSync(path.resolve(__dirname, '../../docs/content-parity')),
 }, () => {
   assert.ok(pack?.proseVersion);

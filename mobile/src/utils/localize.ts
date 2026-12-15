@@ -1,7 +1,7 @@
 /**
  * Six-language selection helpers. The content corpus is authored bilingually
- * (Devanagari + English/romanized fields); Gujarati, Kannada and Telugu renderings
- * are derived at runtime from the Devanagari via script transliteration, and Marathi
+ * (Devanagari + English/romanized fields). When a regional edition is missing,
+ * Gujarati, Kannada and Telugu use script transliteration, and Marathi
  * reads the Devanagari directly (same script). See
  * docs/superpowers/specs/2026-06-13-gujarati-kannada-language-support-design.md and
  * docs/superpowers/specs/2026-11-24-telugu-marathi-language-support-design.md.
@@ -24,6 +24,7 @@
  * (now identity — each language styles in its own script).
  */
 
+import { regionalEdition } from './regionalEdition';
 import { regionalParagraphs, regionalText } from './regionalProse';
 import { regionalLabel } from './regionalLabels';
 import type { Lang } from '@/data/gita/language';
@@ -98,11 +99,9 @@ export function meaningByLang(
     const message = regionalLabel(lang, meaningHi, meaningEn) ?? regionalText(lang, meaningHi, meaningEn);
     if (message !== undefined) return message;
   }
-  if (lang === 'gu') return native?.gu || transliterateDevanagari(meaningHi, 'gu');
-  if (lang === 'kn') return native?.kn || transliterateDevanagari(meaningHi, 'kn');
-  if (lang === 'te') return native?.te || transliterateDevanagari(meaningHi, 'te');
-  if (lang === 'mr') return native?.mr || meaningHi;
-  return meaningHi; // 'hi'
+  if (lang === 'hi') return meaningHi;
+  return native?.[lang] || regionalEdition(lang, 'meaning', meaningHi, meaningEn)
+    || (lang === 'mr' ? meaningHi : transliterateDevanagari(meaningHi, lang));
 }
 
 /** Commentary paragraphs follow the meaning policy. */

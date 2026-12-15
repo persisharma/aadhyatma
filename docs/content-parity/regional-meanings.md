@@ -30,16 +30,16 @@ Jagdish and Om Jai Shiv Omkara already had 170 Gujarati and Kannada meanings
 in total. These six readings gained Marathi and Telugu. The other 71 readings
 gained all four languages. All 18 instruction blocks have four translations each.
 
-Gita Saar is partially translated. Its two shortest themes, fear and anxiety
+The two shortest Gita Saar themes, fear and anxiety
 and success and failure, add 16 summaries in four languages. Use the theme ID
 and Gita reference together, since a single verse can have different summaries.
 The original Gita verse and meaning remain independent. These 64 new meanings
 are additional to the 2,086 new fields in the complete readings.
 
-## Remaining meanings in the development preview
+## Remaining meanings in the offline edition
 
 All 33,023 remaining sourced passages have four languages available in the
-preview. The 61 groups are ordered by the size of the source reading. The
+offline edition. The 61 groups are ordered by the size of the source reading. The
 editor shows only the 131,727 missing fields. It leaves the 365 existing
 regional meanings in the app untouched.
 
@@ -48,7 +48,7 @@ regional meanings in the app untouched.
 | Other 59 groups, including Gita and Gita Saar | 3,573 | 3,380 | 3,401 | 3,573 | 3,573 |
 | Ramcharitmanas | 6,161 | 6,161 | 6,161 | 6,161 | 6,161 |
 | Valmiki Ramayana | 23,289 | 23,289 | 23,289 | 23,289 | 23,289 |
-| Total drafts | 33,023 | 32,830 | 32,851 | 33,023 | 33,023 |
+| Additional meanings | 33,023 | 32,830 | 32,851 | 33,023 | 33,023 |
 
 These counts exclude the 580 passages already covered in the app data above.
 They cover the supplied meanings, including the 18 Bhagavatam selections.
@@ -64,7 +64,7 @@ commentaries add 72 more fields. Numbered captions require matching references
 in both editions and keep the source digit style. Recitation uses a separate path.
 
 The `regional-prose` directory alongside this guide contains 7,381 exact source
-pairs with 27,184 additional **machine-assisted drafts**. These comprise 6,211
+pairs with 27,184 additional machine-assisted translations. These comprise 6,211
 Gujarati, 6,211 Kannada, 7,381 Marathi and 7,381 Telugu fields. They include
 Gita commentary and summaries, Bhagavat Saptah narration, Gita Saar stories,
 Vrat, Daan and Pitru prose, puja guides, temple histories, Panchang descriptions,
@@ -83,32 +83,51 @@ the draft inventory. Keep other editions intact. Update checksums and counts
 when refreshing the compressed data. Recheck every projected reader with
 `node --import tsx --test scripts/regionalProse.test.cjs`.
 
-IndicTrans2 used the English text, or an English intermediate for 47 Hindi-only
-Gita commentaries. Paragraphs follow the source used for translation. Compare
-the drafts against both originals, especially names, negatives, numerical
-references, schedules and doctrinal terms. The manifest records 164 paragraph
-and language combinations with a difference in the sequence of digits. This
-includes changes in word order and numbers written out in words. A script check
-cannot verify a translation's accuracy. Development uses the checked-in prose
-and meaning sets by default. An explicit external preview folder enables only
-that folder's meaning overlays. Release bundles exclude both draft sets.
+## Production edition
+
+Metro runs `node --import tsx scripts/build-regional.mts` for a production export.
+Use a checkout containing `mobile` and the three directories `regional-drafts`,
+`regional-prose` and `regional-review` beside this document. The compiler verifies
+the manifests, source glosses, language fields and review decisions, then reads
+back every field through the mobile decoder. A changed verse source, a conflict,
+a stale correction or an unresolved flag fails the build.
+
+The generated module contains compressed translations and a binary lookup
+directory. The key includes the content type and both source texts, including
+paragraph boundaries. The compiler checks for collisions. The directory also
+recognizes Valmiki's existing one-sided gloss fallback. Existing native fields
+win. New prose with a different source pair misses the lookup and uses the
+existing reader fallback. The edition travels with the bundle. There is no
+network request, persisted copy or dependency on a new native module.
+
+The reader opens the directory on first regional lookup, expands one language
+in 32-entry pages and retains up to eight decoded pages. Test from `mobile`
+with `node --import tsx --test scripts/regionalEdition.test.cjs`. Run the
+production export and check the resulting bundle separately on each platform.
+
+## Translation review
+
+IndicTrans2 translated supplied English glosses locally. For 5,805 Hindi-only
+passages and 47 Hindi-only Gita commentaries, it used an English intermediate.
+Valmiki closing formulas with Sanskrit alongside English use regional wording
+and the sarga number from the source passage ID.
+
+The original data records 36 numerical flags on meanings and 164 on prose.
+`regional-review/decisions.json` records each decision against the original
+target's SHA-256 and the two input manifests. Each row stores the part, row
+index, language, paragraph index, SHA-256, reason and replacement or null.
+Indices are zero-based. A copyedit addresses a separate language issue.
+An equivalent reading retains the original wording when a number was spelled
+out, a whole hour omitted zero minutes, a date changed order or a chapter
+used Roman numerals. The compiler applies corrections in memory.
+
+For Valmiki 3.11.58, the regional citation follows the actual book, sarga and
+passage ID. The supplied English [4-11-58] remains intact. The Gita review
+separates joined citations, restores numbered lists and distinguishes the
+length of a cosmic cycle from the count of cycles. The temple review covers
+distances, calendar years, observance times and counts.
 
 ## Local language review
-
-The regional-drafts directory beside this guide holds **unverified machine
-translations** for editorial review. IndicTrans2 translated supplied English
-glosses locally. For 5,805 passages with only Hindi supplied, it used an
-intermediate English translation. The editor identifies those passages.
-Valmiki closing formulas with Sanskrit alongside the English use regional
-wording and the sarga number from the source passage ID. The drafts may misread names, reverse a negative or
-omit details. Verify each translation against the original and independent
-sources before import.
-
-The review page flags 36 numerical differences for inspection. A number
-written as words in one language may appear as digits in another. In particular
-the supplied English citation at Valmiki 3.11.58 reads [4-11-58]. Check it
-against the source edition. The draft leaves out that conflicting citation and
-the source file stays intact.
 
 Each gzip file holds a JSON array of rows. A row contains the reading ID, source
 file, zero-based index, source fingerprint, language drafts and review warnings.
@@ -116,10 +135,10 @@ The manifest lists counts by reading and language, plus SHA-256 for each part.
 A zero in a language column means those passages already have that edition.
 A full checkout automatically includes this draft text in Metro development
 requests. No export, download or environment variable is required. A mobile-only
-checkout continues to work without the editorial directory. The preview index
+development checkout uses the source-only fallback. The preview index
 identifies the compressed parts for each source file and checks their hashes.
 Regenerate the index after a reviewed source refresh by adding
-`--refresh-index` to the editor command below. To simulate the release fallback
+`--refresh-index` to the editor command below. To simulate the source-only fallback
 in a development build, run `VEDANSH_REGIONAL_PREVIEW=off npx expo start --dev-client --clear`.
 
 The 18 selected Bhagavatam commentaries and 18 Gita chapter titles have separate
@@ -143,9 +162,9 @@ that reading and language. Check every meaning before marking it reviewed. Save 
 A reviewer name is required to export checked edits.
 
 The preview uses a manifest of source and translation checksums. Only development
-requests can add missing regional meaning fields. Valmiki uses the JSON chapters
-for these requests so a prebuilt asset cannot mask the edits. Release requests retain the configured corpus delivery. Use the explicit
-opt-out above before testing the release fallback. Edits in the browser stay separate
+requests can inject an external preview into the source JSON. Valmiki uses the JSON chapters
+for these requests so a prebuilt asset cannot mask the edits. Release requests retain the configured corpus delivery. The development selector
+has no effect on production builds. Edits in the browser stay separate
 from Metro until exported and imported.
 
 Export just the reviewed passages from the editor. Run the validation command

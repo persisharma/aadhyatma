@@ -1,3 +1,4 @@
+import { regionalEdition } from './regionalEdition';
 /** Carry only authored fields across reader, search and share boundaries.
  * Some source types have no regional edition. Do not persist a script fallback. */
 export type RegionalMeanings = {
@@ -33,7 +34,8 @@ export function regionalBody(
   for (const [lang, text] of [
     ['gu', fields.meaningGu], ['kn', fields.meaningKn], ['mr', fields.meaningMr], ['te', fields.meaningTe],
   ] as const) {
-    const parts = text?.split('\n\n');
+    const value = text ?? regionalEdition(lang, 'meaning', source.meaningHi, source.meaningEn);
+    const parts = value?.split('\n\n');
     if (parts && parts.length === hi.length && parts.length === en.length && parts.every(p => p.trim())) {
       body[lang] = parts;
     }

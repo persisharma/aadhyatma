@@ -12,7 +12,7 @@ const readerVersion = require('node:crypto').createHash('sha256')
 config.cacheVersion = `${config.cacheVersion}-reader-${readerVersion}`;
 
 // A normal development checkout can review every draft offline. An explicit
-// folder overrides the checked-in data. 'off' tests the release fallback in dev.
+// folder overrides the checked-in data. 'off' tests the source-only fallback in dev.
 const selection = process.env.VEDANSH_REGIONAL_PREVIEW;
 const pack = selection === 'off' || process.env.NODE_ENV === 'production' ? null
   : selection ? require('./scripts/regionalPreview.cjs').loadPreview(selection)
@@ -41,8 +41,18 @@ const searchFile = process.env.NODE_ENV === 'production'
       ['--import', 'tsx', require.resolve('./scripts/build-search.ts')],
       { cwd: __dirname, encoding: 'utf8' }).trim()
   : null;
+// Only the checked, source-bound edition can enter a production export.
+const regionalFile = process.env.NODE_ENV === 'production'
+  ? require('node:child_process').execFileSync(process.execPath,
+      ['--import', 'tsx', require.resolve('./scripts/build-regional.mts')],
+      { cwd: __dirname, encoding: 'utf8' }).trim()
+  : null;
 const resolveBefore = config.resolver.resolveRequest;
 config.resolver.resolveRequest = (context, moduleName, platform) => {
+  if (regionalFile && !context.dev && moduleName === './regionalEditionData' &&
+      context.originModulePath.replace(/\\/g, '/').endsWith('/src/utils/regionalEdition.ts')) {
+    return { type: 'sourceFile', filePath: regionalFile };
+  }
   if (searchFile && !context.dev && moduleName === './searchSnapshot' &&
       context.originModulePath.replace(/\\/g, '/').endsWith('/src/data/searchIndex.ts')) {
     return { type: 'sourceFile', filePath: searchFile };
