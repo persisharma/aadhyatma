@@ -1,6 +1,6 @@
 /* global __dirname, __filename */
-// Node-only Metro adapter. A checkout includes the review text, a store build
-// must never resolve it. Read only the parts needed for the requested chapter.
+// Node-only input for development previews and the offline edition compiler.
+const { applyReview, readReview } = require('./regionalReview.cjs');
 const { Buffer } = require('node:buffer');
 const { createHash } = require('node:crypto');
 const fs = require('node:fs');
@@ -15,7 +15,7 @@ function bundledPreview(root = folder) {
   const meaningVersion = hash(fs.readFileSync(index));
   const manifest = path.resolve(root, '../regional-prose/manifest.json');
   const proseVersion = fs.existsSync(manifest) ? hash(fs.readFileSync(manifest)) : null;
-  return { root, meaningVersion, proseVersion, version: hash(meaningVersion + proseVersion), bundled: true };
+  return { root, meaningVersion, proseVersion, version: hash(meaningVersion + proseVersion + readReview().version), bundled: true };
 }
 
 let current;
@@ -34,7 +34,7 @@ function readPart(root, part, checksum) {
   const file = path.join(root, part);
   const bytes = fs.readFileSync(file);
   if (hash(bytes) !== checksum) throw new Error('Changed preview part ' + part);
-  return JSON.parse(gunzipSync(bytes, { maxOutputLength: 16 * 1024 * 1024 }).toString());
+  return applyReview(part, JSON.parse(gunzipSync(bytes, { maxOutputLength: 16 * 1024 * 1024 }).toString()));
 }
 
 function unpack(pack, name, entry, index) {

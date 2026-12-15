@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve, sep } from 'node:path';
-import { gunzipSync, gzipSync } from 'node:zlib';
+import { gzipSync } from 'node:zlib';
 import { getGitaSaarChapter, gitaSaarChaptersManifest } from '../src/data/gita-saar';
 import { kannadaTextKitSafe } from '../src/utils/kannadaTextKitSafe';
 import { sourceHash } from './import-regional-meanings.mts';
@@ -50,9 +50,7 @@ let lastFile = '';
 let rows: Passage[] = [];
 for (const [name, checksum] of Object.entries(batch.parts)) {
   assert.match(name, /^[a-z0-9-]+\.json\.gz$/);
-  const bytes = readFileSync(join(assets, name));
-  assert.equal(hash(bytes), checksum, name);
-  const drafts: Draft[] = JSON.parse(gunzipSync(bytes, { maxOutputLength: 16 * 1024 * 1024 }).toString());
+  const drafts: Draft[] = readPart(assets, name, checksum);
   for (const [book, file, index, fingerprint, draft, notes] of drafts) {
     assert.match(book, /^[a-z0-9-]+$/);
     assert.ok(Object.hasOwn(batch.books, book));
