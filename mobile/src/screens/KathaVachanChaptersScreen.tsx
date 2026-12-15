@@ -45,18 +45,24 @@ export default function KathaVachanChaptersScreen({ navigation }: Props) {
           <ListingScope>{pick(lang, {
             hi: `${kathaCount} हिन्दी कथाएँ · हर कथा के साथ उसका पाठ-सन्दर्भ`,
             en: `${kathaCount} kathas narrated in Hindi, each with its scripture reference`,
-            gu: `હિન્દીમાં ${kathaCount} કથાઓ, દરેક સાથે તેનો ગ્રંથસંદર્ભ`,
-            kn: `ಹಿಂದಿಯಲ್ಲಿ ${kathaCount} ಕಥೆಗಳು, ಪ್ರತಿಯೊಂದಕ್ಕೂ ಗ್ರಂಥದ ಉಲ್ಲೇಖ`,
-            mr: `हिंदीत ${kathaCount} कथा, प्रत्येकीसोबत तिचा ग्रंथ-संदर्भ`,
-            te: `హిందీలో ${kathaCount} కథలు, ప్రతి దానికీ గ్రంథ ఉల్లేఖనం`,
+            gu: `${kathaCount} કથાઓ, દરેક સાથે તેનો ગ્રંથસંદર્ભ`,
+            kn: `${kathaCount} ಕಥೆಗಳು, ಪ್ರತಿ ಕಥೆಯೊಂದಿಗೂ ಗ್ರಂಥದ ಉಲ್ಲೇಖ`,
+            mr: `${kathaCount} कथा, प्रत्येकीसोबत तिचा ग्रंथ-संदर्भ`,
+            te: `${kathaCount} కథలు, ప్రతి దానికీ గ్రంథ సూచన`,
           })}</ListingScope>
         </View>}
         renderItem={({ item }) => {
           const saved = getChapterProgress(KATHA_VACHAN, item.chapter);
           return <ListingCard testID={`katha-chapter-${item.chapter}`}
-            eyebrow={contentByLang(lang, `खंड ${item.chapter}`, `Chapter ${item.chapter}`)}
+            eyebrow={pick(lang, {
+              hi: `खंड ${item.chapter}`, en: `Chapter ${item.chapter}`, gu: `ખંડ ${item.chapter}`,
+              kn: `ಅಧ್ಯಾಯ ${item.chapter}`, mr: `खंड ${item.chapter}`, te: `అధ్యాయం ${item.chapter}`,
+            })}
             title={contentByLang(lang, item.listTitleHi ?? item.titleHi, item.listTitleEn ?? item.titleEn)}
-            meta={contentByLang(lang, `${item.verseCount} कथाएँ`, `${item.verseCount} kathas`)}
+            meta={pick(lang, {
+              hi: `${item.verseCount} कथाएँ`, en: `${item.verseCount} kathas`, gu: `${item.verseCount} કથાઓ`,
+              kn: `${item.verseCount} ಕಥೆಗಳು`, mr: `${item.verseCount} कथा`, te: `${item.verseCount} కథలు`,
+            })}
             wrapTitle
             fullHeightThumbnail
             thumbnail={<LibraryThumbnail source={kathaChapterThumbnails[item.chapter] ?? kathaVachanThumbnail} />}
