@@ -12,9 +12,9 @@ the meaning or fluency of a translation.
 
 | Story numbers | Review in all four languages |
 | --- | --- |
-| 01–51, 89 | Narration rewritten against the Hindi manuscript and reference notes checked |
+| 01–54, 89 | Narration rewritten against the Hindi manuscript and reference notes checked |
 | 93 | Closing paragraph rewritten. Opening paragraphs and reference pending |
-| 52–88, 90–92 | Full comparison of narration and reference pending |
+| 55–88, 90–92 | Full comparison of narration and reference pending |
 
 For each story compare the narrator, speaker, action, sequence and concluding
 point with the manuscript. Check names, idioms and reference descriptions in
@@ -39,6 +39,13 @@ and Kunti's meeting with Karna, including the debts to Radha and Duryodhana
 and the promise concerning her four other sons. Rewrote all four editions
 to correct reversed agency, wrong names and outcomes such as “kill” versus
 “not kill”, while retaining the cited Udyogaparva coordinates.
+
+For 52–54 the comparison covered Yudhishthira hearing Nala's life after
+believing his own loss unmatched, Damayanti recognising Bahuka through food,
+their children and shared habits, and Savitri following Yama while securing
+the boons that require Satyavan's return. Rewrote all four editions to correct
+changed speakers, identities, kinship and outcomes while retaining the cited
+Vanaparva coordinates.
 
 ## Conditional and data-driven text
 
