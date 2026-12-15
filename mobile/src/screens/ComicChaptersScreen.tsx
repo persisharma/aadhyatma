@@ -1,4 +1,5 @@
 import React from 'react';
+import { readComicPosition } from '@/data/comicBooks/position';
 import { FlatList, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -25,6 +26,22 @@ export default function ComicChaptersScreen({ navigation, route }: NativeStackSc
   const language = comicLanguage(lang);
   const comic = comicById(route.params.comicId);
   const book = getComicBook(route.params.comicId);
+  const tap = React.useRef(0);
+  React.useEffect(() => {
+    const cancel = () => { tap.current++; };
+    const unsubscribe = navigation.addListener?.('blur', cancel);
+    return () => { cancel(); unsubscribe?.(); };
+  }, [navigation, book]);
+  // Keep the episode card as the single entry point. Only a matching episode
+  // resumes. Shared links bypass this listing and keep their explicit panel.
+  async function openEpisode(episodeId: string) {
+    if (!book) return;
+    const request = ++tap.current;
+    const comicId = route.params.comicId;
+    const saved = await readComicPosition(comicId, book);
+    if (request !== tap.current || navigation.isFocused?.() === false) return;
+    navigation.navigate('ComicReader', saved?.episodeId === episodeId ? saved : { comicId, episodeId });
+  }
   const episodes = book?.episodes ?? [];
   const kanda = comic?.kanda;
   const scope = kanda ? pick(lang, {
@@ -67,7 +84,7 @@ export default function ComicChaptersScreen({ navigation, route }: NativeStackSc
           title={title}
           meta={`${episode.panels.length} ${pick(lang, { hi: 'पृष्ठ', en: 'pages', gu: 'પૃષ્ઠ', kn: 'ಪುಟಗಳು', mr: 'पाने', te: 'పేజీలు' })}`}
           thumbnail={<ComicArt compact fill panel={cover.panel} comicId={route.params.comicId} focusX={cover.focusX} label={title} />}
-          onPress={() => navigation.navigate('ComicReader', { comicId: route.params.comicId, episodeId: episode.id })}
+          onPress={() => openEpisode(episode.id)}
         />;
       }} />
   </SafeAreaView>;

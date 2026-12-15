@@ -34,9 +34,11 @@ appId: com.prashantsharma.vedansh
 - tapOn: { id: "tab-panchang" }
 - waitForAnimationToEnd
 - tapOn: "Vrat & Parv"
-- extendedWaitUntil:
-    visible: "Pitru Smaran.*Add remembrance dates"
-    timeout: 15000
+- scrollUntilVisible:
+    element:
+      text: "Pitru Smaran.*Add remembrance dates"
+    centerElement: true
+    timeout: 30000
 
 # ── Open More → पितृ स्मरण ──
 - runFlow: _open-settings.yaml
@@ -115,9 +117,6 @@ appId: com.prashantsharma.vedansh
 - tapOn: { id: "tab-panchang" }
 - waitForAnimationToEnd
 - tapOn: "Vrat & Parv"
-- extendedWaitUntil:
-    visible: "Pitru Smaran.*1 entries"
-    timeout: 15000
 # On a day with an observance the illustrated occasion cards (#647) sit above
 # the ledger, so the row can be below the fold: bring it on screen before the
 # tap, or the tap lands under the tab bar and nothing opens.

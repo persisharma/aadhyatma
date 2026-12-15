@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { FlatList, Text, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { saveComicPosition } from '@/data/comicBooks/position';
 import ReaderHeader from '@/components/ReaderHeader';
 import ReaderPageCounter from '@/components/ReaderPageCounter';
 import ReadingProgressBar from '@/components/ReadingProgressBar';
@@ -33,7 +34,9 @@ export default function ComicReaderScreen({ route, navigation }: NativeStackScre
   const { width } = useWindowDimensions();
   const [pageWidth, setPageWidth] = useState(width);
   const pager = useRef<FlatList<Page>>(null);
+  const dragged = useRef(false);
   useEffect(() => {
+    dragged.current = false;
     setIndex(start);
     setAnchor(routeAnchor);
     pager.current?.scrollToIndex({ index: start, animated: false });
@@ -48,12 +51,18 @@ export default function ComicReaderScreen({ route, navigation }: NativeStackScre
       return n + PANEL_LOOK_CHARS + copy.narration.length + (copy.speaker?.length ?? 0) + (copy.dialogue?.length ?? 0);
     }, 0);
   }, [pages, language]);
+  const remember = useCallback((position: number) => {
+    const page = pages[position];
+    if (page) saveComicPosition({ comicId: route.params.comicId, episodeId: page.episode.id, panelId: page.panel.id });
+  }, [pages, route.params.comicId]);
   // Programmatic scrolls never fire onMomentumScrollEnd on iOS, so set the index too.
   const goToPage = useCallback((position: number) => {
+    dragged.current = false;
     setAnchor(undefined);
     pager.current?.scrollToIndex({ index: position, animated: true });
     setIndex(position);
-  }, []);
+    remember(position);
+  }, [remember]);
   const autoSlide = useAutoSlide({
     sourceId: `comic:${route.params.comicId}`,
     pageCount: pages.length,
@@ -77,7 +86,14 @@ export default function ComicReaderScreen({ route, navigation }: NativeStackScre
           horizontal pagingEnabled directionalLockEnabled showsHorizontalScrollIndicator={false} initialScrollIndex={index}
           initialNumToRender={1} maxToRenderPerBatch={2} windowSize={3}
           getItemLayout={(_, position) => ({ length: pageWidth, offset: pageWidth * position, index: position })}
-          onMomentumScrollEnd={event => { setAnchor(undefined); setIndex(Math.max(0, Math.min(pages.length - 1, Math.round(event.nativeEvent.contentOffset.x / pageWidth)))); }}
+          onScrollBeginDrag={() => { dragged.current = true; }}
+          onMomentumScrollEnd={event => {
+            const position = Math.max(0, Math.min(pages.length - 1, Math.round(event.nativeEvent.contentOffset.x / pageWidth)));
+            if (dragged.current && position !== index) remember(position);
+            dragged.current = false;
+            if (position !== index) setAnchor(undefined);
+            setIndex(position);
+          }}
           renderItem={({ item: page }) => <ComicPage page={page} width={pageWidth} language={language} comicId={route.params.comicId}
             anchor={page === current ? anchor : undefined} onUserScroll={() => setAnchor(undefined)} />} />
       </View>
