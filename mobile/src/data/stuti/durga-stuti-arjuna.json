@@ -18,91 +18,143 @@
       "lines": ["नमस्ते सिद्धसेनानि आर्ये मन्दरवासिनि।", "कुमारि कालि कापालि कपिले कृष्णपिङ्गले॥"],
       "linesEn": ["namaste siddha-senāni ārye mandara-vāsini", "kumāri kāli kāpāli kapile kṛṣṇa-piṅgale"],
       "meaningHi": "हे सिद्धों की सेनापति! हे आर्ये! हे मन्दर पर्वत पर निवास करने वाली! आपको नमस्कार है। हे कुमारी! हे काली! हे कापालि! हे कपिल-वर्णा! हे कृष्ण-पिङ्गल वर्ण वाली देवी!",
-      "meaningEn": "Salutation to You, commander of the host of the Siddhas, O noble one who dwells on Mount Mandara — O Kumari, O Kali, O Kapali, O tawny one, O dark-and-reddish-hued Goddess."
+      "meaningEn": "Salutation to You, commander of the host of the Siddhas, O noble one who dwells on Mount Mandara — O Kumari, O Kali, O Kapali, O tawny one, O dark-and-reddish-hued Goddess.",
+      "meaningGu": "સિદ્ધોના સમૂહનાં સેનાપતિ, મંદર પર્વત પર વસતાં આર્ય દેવી, તમને નમન. હે કુમારી, કાલી, કપાલિની, કપિલવર્ણી અને શ્યામલાલ વર્ણવાળાં દેવી!",
+      "meaningKn": "ಸಿದ್ಧಗಣದ ಸೇನಾನಿಯೇ, ಮಂದರ ಪರ್ವತದಲ್ಲಿ ನೆಲೆಸಿರುವ ಆರ್ಯೆಯೇ, ನಿನಗೆ ನಮಸ್ಕಾರ. ಕುಮಾರಿಯೇ, ಕಾಳಿಯೇ, ಕಪಾಲಿನಿಯೇ, ಕಪಿಲವರ್ಣದವಳೇ, ಕಪ್ಪು ಕೆಂಪು ಬಣ್ಣದ ದೇವಿಯೇ!",
+      "meaningMr": "सिद्धगणांच्या सेनापती, मंदर पर्वतावर वास करणाऱ्या आर्ये, तुला नमस्कार. हे कुमारी, काली, कपालिनी, कपिलवर्णे, काळसर लाल वर्णाच्या देवी!",
+      "meaningTe": "సిద్ధగణాల సేనానివి, మందర పర్వతంపై నివసించే ఆర్యవు అయిన నీకు నమస్కారం. ఓ కుమారీ, కాళీ, కపాలినీ, కపిలవర్ణం గల తల్లీ, నలుపు ఎరుపు కలిసిన వర్ణం గల దేవీ!"
     },
     {
       "id": "durga-stuti-arjuna-2", "number": 2, "labelHi": "श्लोक · २", "labelEn": "Shloka · 2",
       "lines": ["भद्रकालि नमस्तुभ्यं महाकालि नमोऽस्तु ते।", "चण्डि चण्डे नमस्तुभ्यं तारिणि वरवर्णिनि॥"],
       "linesEn": ["bhadrakāli namas-tubhyaṃ mahākāli namo'stu te", "caṇḍi caṇḍe namas-tubhyaṃ tāriṇi vara-varṇini"],
       "meaningHi": "हे मंगलमयी भद्रकाली! आपको नमस्कार है; हे महाकाली! आपको नमस्कार है। हे प्रचण्ड चण्डी! आपको नमस्कार है; हे तारने वाली! हे श्रेष्ठ वर्ण वाली!",
-      "meaningEn": "Obeisance to You, O auspicious Bhadrakali; salutation to You, O great Mahakali. Obeisance to You, O fierce Chandi, O wrathful one, O deliverer of the most excellent form."
+      "meaningEn": "Obeisance to You, O auspicious Bhadrakali; salutation to You, O great Mahakali. Obeisance to You, O fierce Chandi, O wrathful one, O deliverer of the most excellent form.",
+      "meaningGu": "હે મંગળકારી ભદ્રકાલી, તમને વંદન. હે મહાકાલી, તમને નમન. હે ઉગ્ર ચંડી, હે કોપમયી, શ્રેષ્ઠ રૂપે ઉદ્ધાર કરનારાં દેવી, તમને વંદન.",
+      "meaningKn": "ಮಂಗಳಕರಳಾದ ಭದ್ರಕಾಳಿಯೇ, ನಿನಗೆ ವಂದನೆ. ಮಹಾಕಾಳಿಯೇ, ನಿನಗೆ ನಮಸ್ಕಾರ. ಉಗ್ರ ಚಂಡಿಯೇ, ಕೋಪಸ್ವರೂಪಿಣಿಯೇ, ಶ್ರೇಷ್ಠ ರೂಪದಲ್ಲಿ ಉದ್ಧರಿಸುವ ದೇವಿಯೇ, ನಿನಗೆ ವಂದನೆ.",
+      "meaningMr": "हे मंगलमय भद्रकाली, तुला वंदन. हे महाकाली, तुला नमस्कार. हे उग्र चंडी, कोपमयी, श्रेष्ठ रूपाने उद्धार करणाऱ्या देवी, तुला वंदन.",
+      "meaningTe": "శుభప్రదమైన భద్రకాళీ, నీకు వందనం. మహాకాళీ, నీకు నమస్కారం. ఉగ్ర చండీ, కోపస్వరూపిణీ, ఉత్తమ రూపంతో ఉద్ధరించే దేవీ, నీకు వందనం."
     },
     {
       "id": "durga-stuti-arjuna-3", "number": 3, "labelHi": "श्लोक · ३", "labelEn": "Shloka · 3",
       "lines": ["कात्यायनि महाभागे करालि विजये जये।", "शिखिपिच्छध्वजधरे नानाभरणभूषिते॥"],
       "linesEn": ["kātyāyani mahā-bhāge karāli vijaye jaye", "śikhi-piccha-dhvaja-dhare nānā-bharaṇa-bhūṣite"],
       "meaningHi": "हे महाभाग्यशालिनी कात्यायनी! हे कराली! हे विजया! हे जया! हे मयूर-पंख की ध्वजा धारण करने वाली! हे नाना आभूषणों से विभूषित देवी!",
-      "meaningEn": "O Katyayani, greatly blessed, O fearsome one, O Vijaya, O Jaya; O bearer of the peacock-feather banner, adorned with manifold ornaments."
+      "meaningEn": "O Katyayani, greatly blessed, O fearsome one, O Vijaya, O Jaya; O bearer of the peacock-feather banner, adorned with manifold ornaments.",
+      "meaningGu": "હે કાત્યાયની, મહાભાગ્યશાળી, ભયંકર દેવી, હે વિજયા, હે જયા! તમારી ધજા પર મોરપીંછ છે અને તમે અનેક આભૂષણોથી શોભો છો.",
+      "meaningKn": "ಕಾತ್ಯಾಯನಿಯೇ, ಮಹಾಭಾಗ್ಯವಂತೆಯೇ, ಭಯಂಕರಳೇ, ವಿಜಯೆಯೇ, ಜಯೆಯೇ! ನಿನ್ನ ಧ್ವಜದಲ್ಲಿ ನವಿಲುಗರಿಯಿದೆ. ಹಲವು ಆಭರಣಗಳಿಂದ ನೀನು ಶೋಭಿಸುತ್ತೀಯೆ.",
+      "meaningMr": "हे कात्यायनी, महाभाग्यवती, भयंकरी, विजये, जये! तुझ्या ध्वजावर मोरपिसे आहेत आणि तू नाना अलंकारांनी शोभतेस.",
+      "meaningTe": "ఓ కాత్యాయనీ, మహాభాగ్యవతీ, భయంకరీ, విజయా, జయా! నీ పతాకంపై నెమలి పింఛం ఉంది. అనేక ఆభరణాలతో నీవు శోభిస్తున్నావు."
     },
     {
       "id": "durga-stuti-arjuna-4", "number": 4, "labelHi": "श्लोक · ४", "labelEn": "Shloka · 4",
       "lines": ["अट्टशूलप्रहरणे खड्गखेटकधारिणि।", "गोपेन्द्रस्यानुजे ज्येष्ठे नन्दगोपकुलोद्भवे॥"],
       "linesEn": ["aṭṭa-śūla-praharaṇe khaḍga-kheṭaka-dhāriṇi", "gopendrasyānuje jyeṣṭhe nanda-gopa-kulodbhave"],
       "meaningHi": "हे भयंकर शूल से प्रहार करने वाली! हे खड्ग और ढाल धारण करने वाली! हे गोपेन्द्र (कृष्ण) की अनुजा! हे ज्येष्ठे! हे नन्द गोप के कुल में उत्पन्न होने वाली!",
-      "meaningEn": "O wielder of the dreadful spear, O bearer of sword and shield, O younger sister of Krishna the lord of cowherds, O eldest one, born in the family of the cowherd Nanda."
+      "meaningEn": "O wielder of the dreadful spear, O bearer of sword and shield, O younger sister of Krishna the lord of cowherds, O eldest one, born in the family of the cowherd Nanda.",
+      "meaningGu": "ભયંકર શૂળ, ખડ્ગ અને ઢાલ ધારણ કરનારાં દેવી! તમે ગોપાલકૃષ્ણનાં નાનાં બહેન અને નંદ ગોપના કુળમાં જન્મેલાં જ્યેષ્ઠા છો.",
+      "meaningKn": "ಭಯಂಕರ ಶೂಲ, ಖಡ್ಗ ಮತ್ತು ಗುರಾಣಿ ಧರಿಸಿದ ದೇವಿಯೇ! ನೀನು ಗೋಪಾಲಕೃಷ್ಣನ ತಂಗಿ, ನಂದಗೋಪನ ಕುಲದಲ್ಲಿ ಹುಟ್ಟಿದ ಜ್ಯೇಷ್ಠೆ.",
+      "meaningMr": "भयंकर शूल, खड्ग आणि ढाल धारण करणाऱ्या देवी! तू गोपाळकृष्णाची धाकटी बहीण, नंदगोपाच्या कुळात जन्मलेली ज्येष्ठा आहेस.",
+      "meaningTe": "భయంకరమైన శూలం, ఖడ్గం, డాలు ధరించిన దేవీ! గోపాలకృష్ణుని చెల్లెలివి, నందగోపుని వంశంలో పుట్టిన జ్యేష్ఠవు నీవు."
     },
     {
       "id": "durga-stuti-arjuna-5", "number": 5, "labelHi": "श्लोक · ५", "labelEn": "Shloka · 5",
       "lines": ["महिषासृक्प्रिये नित्यं कौशिकि पीतवासिनि।", "अट्टहासे कोकमुखे नमस्तेऽस्तु रणप्रिये॥"],
       "linesEn": ["mahiṣāsṛk-priye nityaṃ kauśiki pīta-vāsini", "aṭṭa-hāse koka-mukhe namas-te'stu raṇa-priye"],
       "meaningHi": "हे महिषासुर के रक्त में सदा प्रीति रखने वाली! हे पीत वस्त्र धारिणी कौशिकी! हे अट्टहास करने वाली! हे भेड़िये के समान मुख वाली! हे रणप्रिये! आपको नमस्कार है।",
-      "meaningEn": "O You who ever delight in the blood of the buffalo-demon, O Kaushiki clad in yellow, O You of loud laughter and fierce wolf-like face — salutation to You, O lover of battle!"
+      "meaningEn": "O You who ever delight in the blood of the buffalo-demon, O Kaushiki clad in yellow, O You of loud laughter and fierce wolf-like face — salutation to You, O lover of battle!",
+      "meaningGu": "મહિષાસુરના રુધિરમાં સદા આનંદ માનનારાં, પીતાંબરધારી કૌશિકી! તમારું હાસ્ય પ્રચંડ અને મુખ વરુ જેવું વિકરાળ છે. હે યુદ્ધપ્રિયા, તમને નમન!",
+      "meaningKn": "ಮಹಿಷಾಸುರನ ರಕ್ತದಲ್ಲಿ ಸದಾ ಆನಂದಿಸುವವಳೇ, ಪೀತಾಂಬರ ಧರಿಸಿದ ಕೌಶಿಕಿಯೇ! ನಿನ್ನ ನಗು ಅಟ್ಟಹಾಸ, ಮುಖ ತೋಳಿನಂತೆ ಭೀಕರ. ಯುದ್ಧಪ್ರಿಯೆಯೇ, ನಿನಗೆ ನಮಸ್ಕಾರ!",
+      "meaningMr": "महिषासुराच्या रक्तात सदा आनंद मानणाऱ्या, पीतांबर नेसलेल्या कौशिकी! तुझे हास्य प्रचंड आणि मुख लांडग्यासारखे विक्राळ आहे. हे युद्धप्रिये, तुला नमस्कार!",
+      "meaningTe": "మహిషాసురుని రక్తంలో సదా ఆనందించే తల్లీ, పీతాంబరం ధరించిన కౌశికీ! నీ నవ్వు అట్టహాసం, నీ ముఖం తోడేలులా భీకరం. యుద్ధప్రియురాలా, నీకు నమస్కారం!"
     },
     {
       "id": "durga-stuti-arjuna-6", "number": 6, "labelHi": "श्लोक · ६", "labelEn": "Shloka · 6",
       "lines": ["उमे शाकम्भरि श्वेते कृष्णे कैटभनाशिनि।", "हिरण्याक्षि विरूपाक्षि सुधूम्राक्षि नमोऽस्तु ते॥"],
       "linesEn": ["ume śākambhari śvete kṛṣṇe kaiṭabha-nāśini", "hiraṇyākṣi virūpākṣi sudhūmrākṣi namo'stu te"],
       "meaningHi": "हे उमा! हे शाकम्भरी! हे श्वेतवर्णा! हे कृष्णवर्णा! हे कैटभ का नाश करने वाली! हे स्वर्ण-नेत्रा! हे विरूपाक्षी! हे धूम्र-वर्ण नेत्रों वाली! आपको नमस्कार है।",
-      "meaningEn": "O Uma, O Shakambhari, O white-hued one, O dark-hued one, O slayer of Kaitabha; O golden-eyed, O odd-eyed, O smoke-hued-eyed one — salutation to You."
+      "meaningEn": "O Uma, O Shakambhari, O white-hued one, O dark-hued one, O slayer of Kaitabha; O golden-eyed, O odd-eyed, O smoke-hued-eyed one — salutation to You.",
+      "meaningGu": "હે ઉમા, શાકંભરી, શ્વેત અને શ્યામ વર્ણવાળાં દેવી, કૈટભનો સંહાર કરનારાં માતા! સુવર્ણનેત્રા, વિષમનેત્રા અને ધૂમ્રનેત્રા, તમને નમન.",
+      "meaningKn": "ಉಮೆಯೇ, ಶಾಕಂಭರಿಯೇ, ಬಿಳಿ ಮತ್ತು ಕಪ್ಪು ವರ್ಣದವಳೇ, ಕೈಟಭನನ್ನು ಸಂಹರಿಸಿದವಳೇ! ಹೊನ್ನಿನ ಕಣ್ಣಿನವಳೇ, ವಿಷಮನೇತ್ರೆಯೇ, ಹೊಗೆಯ ಬಣ್ಣದ ಕಣ್ಣಿನವಳೇ, ನಿನಗೆ ನಮಸ್ಕಾರ.",
+      "meaningMr": "हे उमे, शाकंभरी, गौरवर्णे, श्यामवर्णे, कैटभाचा संहार करणाऱ्या माते! सुवर्णनेत्रे, विषमनेत्रे, धूम्रनेत्रे, तुला नमस्कार.",
+      "meaningTe": "ఓ ఉమా, శాకంభరీ, శ్వేతవర్ణా, శ్యామవర్ణా, కైటభుని సంహరించిన తల్లీ! బంగారు కన్నులు గల దేవీ, విషమనేత్రా, ధూమ్రనేత్రా, నీకు నమస్కారం."
     },
     {
       "id": "durga-stuti-arjuna-7", "number": 7, "labelHi": "श्लोक · ७", "labelEn": "Shloka · 7",
       "lines": ["वेदश्रुतिमहापुण्ये ब्रह्मण्ये जातवेदसि।", "जम्बूकटकचैत्येषु नित्यं सन्निहितालये॥"],
       "linesEn": ["vedaśruti-mahāpuṇye brahmaṇye jātavedasi", "jambūkaṭaka-caityeṣu nityaṃ sannihitālaye"],
       "meaningHi": "हे वेद और श्रुति के समान महापुण्यमयी! हे ब्राह्मणों की हितकारिणी! हे अग्निस्वरूपा! हे जम्बूद्वीप के पर्वत-प्रान्तों के चैत्यों में सदा सन्निहित रहने वाली!",
-      "meaningEn": "O You of great merit like the Vedas and the Srutis, O benefactress of the brahmanas, O fire-natured one; O You who ever abide in the shrines upon the slopes of Jambudvipa."
+      "meaningEn": "O You of great merit like the Vedas and the Srutis, O benefactress of the brahmanas, O fire-natured one; O You who ever abide in the shrines upon the slopes of Jambudvipa.",
+      "meaningGu": "વેદ અને શ્રુતિઓ સમાન મહાપુણ્યમયી, બ્રાહ્મણોનું હિત કરનારાં દેવી! તમે જંબુદ્વીપના પર્વતઢોળાવો પરનાં દેવસ્થાનોમાં સદા વસો છો.",
+      "meaningKn": "ವೇದ ಮತ್ತು ಶ್ರುತಿಗಳಂತೆ ಮಹಾಪುಣ್ಯಮಯಳಾದ ದೇವಿಯೇ, ಬ್ರಾಹ್ಮಣರಿಗೆ ಒಳಿತು ಮಾಡುವವಳೇ! ಜಂಬೂದ್ವೀಪದ ಬೆಟ್ಟಗಳ ಇಳಿಜಾರಿನ ದೇವಾಲಯಗಳಲ್ಲಿ ನೀನು ಸದಾ ನೆಲೆಸಿದ್ದೀಯೆ.",
+      "meaningMr": "वेद आणि श्रुतींप्रमाणे पुण्यमय, ब्राह्मणांचे हित करणाऱ्या देवी! जंबुद्वीपातील पर्वतांच्या उतारांवरील देवस्थानांत तू सदा वास करतेस.",
+      "meaningTe": "వేదాలు, శ్రుతుల వలె మహాపుణ్యమయివైన దేవీ, బ్రాహ్మణులకు మేలు చేసే తల్లీ! జంబూద్వీపంలోని పర్వత సానువులపై ఉన్న ఆలయాల్లో నీవు సదా నివసిస్తావు."
     },
     {
       "id": "durga-stuti-arjuna-8", "number": 8, "labelHi": "श्लोक · ८", "labelEn": "Shloka · 8",
       "lines": ["त्वं ब्रह्मविद्या विद्यानां महानिद्रा च देहिनाम्।", "स्कन्दमातर्भगवति दुर्गे कान्तारवासिनि॥"],
       "linesEn": ["tvaṃ brahmavidyā vidyānāṃ mahānidrā ca dehinām", "skandamātar-bhagavati durge kāntāra-vāsini"],
       "meaningHi": "समस्त विद्याओं में आप ब्रह्मविद्या हैं, और प्राणियों की महानिद्रा भी आप ही हैं। हे स्कन्द की माता! हे भगवति! हे दुर्गे! हे दुर्गम वनों में निवास करने वाली!",
-      "meaningEn": "Among all knowledge You are the knowledge of Brahman, and You are the great sleep of embodied beings. O mother of Skanda, O Bhagavati, O Durga, O dweller in the impenetrable forests."
+      "meaningEn": "Among all knowledge You are the knowledge of Brahman, and You are the great sleep of embodied beings. O mother of Skanda, O Bhagavati, O Durga, O dweller in the impenetrable forests.",
+      "meaningGu": "સર્વ વિદ્યાઓમાં તમે બ્રહ્મવિદ્યા છો અને દેહધારીઓની મહાનિદ્રા પણ તમે જ છો. હે સ્કંદમાતા, ભગવતી દુર્ગા, તમે દુર્ગમ વનોમાં વસો છો.",
+      "meaningKn": "ಎಲ್ಲ ವಿದ್ಯೆಗಳಲ್ಲಿ ನೀನೇ ಬ್ರಹ್ಮವಿದ್ಯೆ, ದೇಹಧಾರಿಗಳ ಮಹಾನಿದ್ರೆಯೂ ನೀನೇ. ಸ್ಕಂದನ ತಾಯಿಯೇ, ಭಗವತಿ ದುರ್ಗೆಯೇ, ನೀನು ದುರ್ಗಮ ಕಾಡುಗಳಲ್ಲಿ ನೆಲೆಸಿದ್ದೀಯೆ.",
+      "meaningMr": "सर्व विद्यांमध्ये तू ब्रह्मविद्या आहेस आणि देहधाऱ्यांची महानिद्राही तूच आहेस. हे स्कंदमाते, भगवती दुर्गे, तू दुर्गम वनांत वास करतेस.",
+      "meaningTe": "విద్యలన్నింటిలో నీవే బ్రహ్మవిద్యవు. దేహధారుల మహానిద్ర కూడా నీవే. స్కందమాతా, భగవతీ దుర్గా, దుర్గమమైన అడవుల్లో నీవు నివసిస్తావు."
     },
     {
       "id": "durga-stuti-arjuna-9", "number": 9, "labelHi": "श्लोक · ९", "labelEn": "Shloka · 9",
       "lines": ["स्वाहाकारः स्वधा चैव कला काष्ठा सरस्वती।", "सावित्री वेदमाता च तथा वेदान्त उच्यते॥"],
       "linesEn": ["svāhākāraḥ svadhā caiva kalā kāṣṭhā sarasvatī", "sāvitrī vedamātā ca tathā vedānta ucyate"],
       "meaningHi": "आप ही स्वाहाकार और स्वधा हैं, कला और काष्ठा (काल के अंश) हैं, सरस्वती हैं; सावित्री, वेदमाता और वेदान्त भी आप ही कही जाती हैं।",
-      "meaningEn": "You are the sound Svaha and Svadha, You are Kala and Kashtha (the divisions of time), You are Saraswati; You are also called Savitri, the mother of the Vedas, and Vedanta."
+      "meaningEn": "You are the sound Svaha and Svadha, You are Kala and Kashtha (the divisions of time), You are Saraswati; You are also called Savitri, the mother of the Vedas, and Vedanta.",
+      "meaningGu": "સ્વાહા અને સ્વધાનો નાદ તમે છો. સમયનાં માપ કલા અને કાષ્ઠા પણ તમે છો. તમે સરસ્વતી છો. તમને વેદમાતા સાવિત્રી અને વેદાંત પણ કહે છે.",
+      "meaningKn": "ಸ್ವಾಹಾ ಮತ್ತು ಸ್ವಧಾ ಎಂಬ ನಾದ ನೀನು. ಕಾಲದ ಅಳತೆಗಳಾದ ಕಲೆ ಮತ್ತು ಕಾಷ್ಠೆಯೂ ನೀನು. ನೀನೇ ಸರಸ್ವತಿ. ನಿನ್ನನ್ನು ವೇದಮಾತೆ ಸಾವಿತ್ರಿ ಮತ್ತು ವೇದಾಂತ ಎಂದೂ ಕರೆಯುತ್ತಾರೆ.",
+      "meaningMr": "स्वाहा आणि स्वधा हा नाद तूच आहेस. काळाची मापे असलेली कला आणि काष्ठाही तूच आहेस. तू सरस्वती आहेस. तुला वेदमाता सावित्री आणि वेदांत असेही म्हणतात.",
+      "meaningTe": "స్వాహా, స్వధా అనే నాదాలు నీవే. కాల ప్రమాణాలైన కళ, కాష్ఠ కూడా నీవే. నీవు సరస్వతివి. నిన్ను వేదమాత సావిత్రి అని, వేదాంతం అని కూడా అంటారు."
     },
     {
       "id": "durga-stuti-arjuna-10", "number": 10, "labelHi": "श्लोक · १०", "labelEn": "Shloka · 10",
       "lines": ["स्तुतासि त्वं महादेवि विशुद्धेनान्तरात्मना।", "जयो भवतु मे नित्यं त्वत्प्रसादाद्रणाजिरे॥"],
       "linesEn": ["stutāsi tvaṃ mahādevi viśuddhenāntarātmanā", "jayo bhavatu me nityaṃ tvat-prasādād-raṇājire"],
       "meaningHi": "हे महादेवी! शुद्ध अन्तःकरण से मैंने आपकी स्तुति की है। आपकी कृपा से रणभूमि में मुझे सदा विजय प्राप्त हो।",
-      "meaningEn": "O great Goddess, I have praised You with a purified inner heart. By Your grace, may victory be ever mine on the field of battle."
+      "meaningEn": "O great Goddess, I have praised You with a purified inner heart. By Your grace, may victory be ever mine on the field of battle.",
+      "meaningGu": "હે મહાદેવી, મેં શુદ્ધ અંતઃકરણથી તમારી સ્તુતિ કરી છે. તમારી કૃપાથી રણભૂમિમાં સદા મારો વિજય થાઓ.",
+      "meaningKn": "ಮಹಾದೇವಿಯೇ, ಶುದ್ಧ ಮನಸ್ಸಿನಿಂದ ನಿನ್ನನ್ನು ಸ್ತುತಿಸಿದ್ದೇನೆ. ನಿನ್ನ ಕೃಪೆಯಿಂದ ರಣರಂಗದಲ್ಲಿ ಸದಾ ನನಗೆ ಜಯವಾಗಲಿ.",
+      "meaningMr": "हे महादेवी, मी शुद्ध अंतःकरणाने तुझी स्तुती केली आहे. तुझ्या कृपेने रणांगणात मला सदैव विजय मिळो.",
+      "meaningTe": "మహాదేవీ, నిర్మలమైన అంతఃకరణంతో నిన్ను స్తుతించాను. నీ కృపతో రణరంగంలో నాకు ఎల్లప్పుడూ విజయం కలగాలి."
     },
     {
       "id": "durga-stuti-arjuna-11", "number": 11, "labelHi": "श्लोक · ११", "labelEn": "Shloka · 11",
       "lines": ["कान्तारभयदुर्गेषु भक्तानां चालयेषु च।", "नित्यं वससि पाताले युद्धे जयसि दानवान्॥"],
       "linesEn": ["kāntāra-bhaya-durgeṣu bhaktānāṃ cālayeṣu ca", "nityaṃ vasasi pātāle yuddhe jayasi dānavān"],
       "meaningHi": "भयंकर वनों, दुर्गम स्थानों तथा भक्तों के घरों में — और सदा पाताल में — आप निवास करती हैं; युद्ध में आप दानवों को पराजित करती हैं।",
-      "meaningEn": "In fearful forests, in impassable places, and in the abodes of Your devotees — and ever in the nether world — You dwell; in battle You conquer the Danavas."
+      "meaningEn": "In fearful forests, in impassable places, and in the abodes of Your devotees — and ever in the nether world — You dwell; in battle You conquer the Danavas.",
+      "meaningGu": "ભયાનક વનોમાં, દુર્ગમ સ્થળોએ, ભક્તોનાં ઘરોમાં અને પાતાળમાં તમે સદા વસો છો. યુદ્ધમાં તમે દાનવોને હરાવો છો.",
+      "meaningKn": "ಭಯಾನಕ ಕಾಡುಗಳಲ್ಲಿ, ದುರ್ಗಮ ಸ್ಥಳಗಳಲ್ಲಿ, ಭಕ್ತರ ಮನೆಗಳಲ್ಲಿ ಮತ್ತು ಪಾತಾಳದಲ್ಲಿ ನೀನು ಸದಾ ನೆಲೆಸುತ್ತೀಯೆ. ಯುದ್ಧದಲ್ಲಿ ದಾನವರನ್ನು ಜಯಿಸುತ್ತೀಯೆ.",
+      "meaningMr": "भयाण वनांत, दुर्गम ठिकाणी, भक्तांच्या घरी आणि पाताळात तू सदा वास करतेस. युद्धात तू दानवांना जिंकतेस.",
+      "meaningTe": "భయంకరమైన అడవుల్లో, దుర్గమ ప్రదేశాల్లో, భక్తుల ఇళ్లలో, పాతాళంలో నీవు సదా నివసిస్తావు. యుద్ధంలో దానవులను జయిస్తావు."
     },
     {
       "id": "durga-stuti-arjuna-12", "number": 12, "labelHi": "श्लोक · १२", "labelEn": "Shloka · 12",
       "lines": ["त्वं जम्भनी मोहिनी च माया ह्रीः श्रीस्तथैव च।", "सन्ध्या प्रभावती चैव सावित्री जननी तथा॥"],
       "linesEn": ["tvaṃ jambhanī mohinī ca māyā hrīḥ śrīs-tathaiva ca", "sandhyā prabhāvatī caiva sāvitrī jananī tathā"],
       "meaningHi": "आप ही जम्भनी (विनाशिनी), मोहिनी, माया, ह्री और श्री हैं; सन्ध्या, प्रभावती, सावित्री तथा जननी भी आप ही हैं।",
-      "meaningEn": "You are Jambhani (the crushing power), the enchantress, illusion, Hri (modesty) and Shri (fortune); You are also the twilight, the radiant one, Savitri, and the Mother."
+      "meaningEn": "You are Jambhani (the crushing power), the enchantress, illusion, Hri (modesty) and Shri (fortune); You are also the twilight, the radiant one, Savitri, and the Mother.",
+      "meaningGu": "તમે શત્રુનું બળ હરી લેનારી જંભની, મોહિની, માયા, હ્રી એટલે લજ્જા અને શ્રી એટલે સમૃદ્ધિ છો. સંધ્યા, તેજસ્વિની, સાવિત્રી અને માતા પણ તમે જ છો.",
+      "meaningKn": "ಎದುರಾಳಿಯ ಬಲ ಕುಗ್ಗಿಸುವ ಜಂಭನೀ, ಮೋಹಿನಿ, ಮಾಯೆ, ಹ್ರೀ ಎಂದರೆ ಲಜ್ಜೆ, ಶ್ರೀ ಎಂದರೆ ಸಂಪತ್ತು ಇವೆಲ್ಲವೂ ನೀನೇ. ಸಂಧ್ಯೆ, ತೇಜಸ್ವಿನಿ, ಸಾವಿತ್ರಿ ಮತ್ತು ತಾಯಿಯೂ ನೀನೇ.",
+      "meaningMr": "शत्रूचे बळ खच्ची करणारी जंभनी, मोहिनी, माया, ह्री म्हणजे लज्जा आणि श्री म्हणजे समृद्धी तूच आहेस. संध्या, तेजस्विनी, सावित्री आणि माताही तूच आहेस.",
+      "meaningTe": "శత్రుబలాన్ని అణిచే జంభని, మోహిని, మాయ, హ్రీ అంటే లజ్జ, శ్రీ అంటే సంపద అన్నీ నీవే. సంధ్య, తేజస్విని, సావిత్రి, తల్లి కూడా నీవే."
     },
     {
       "id": "durga-stuti-arjuna-13", "number": 13, "labelHi": "श्लोक · १३", "labelEn": "Shloka · 13",
       "lines": ["तुष्टिः पुष्टिर्धृतिर्दीप्तिश्चन्द्रादित्यविवर्धिनी।", "भूतिर्भूतिमतां सङ्ख्ये वीक्ष्यसे सिद्धचारणैः॥"],
       "linesEn": ["tuṣṭiḥ puṣṭir-dhṛtir-dīptiś-candrāditya-vivardhinī", "bhūtir-bhūtimatāṃ saṅkhye vīkṣyase siddha-cāraṇaiḥ"],
       "meaningHi": "आप ही तुष्टि, पुष्टि, धृति और दीप्ति हैं, तथा चन्द्र और सूर्य को बढ़ाने वाली हैं; आप ऐश्वर्यवानों की ऐश्वर्य हैं, और युद्ध में सिद्ध एवं चारण आपका दर्शन करते हैं।",
-      "meaningEn": "You are contentment, nourishment, steadfastness and radiance, and the increaser of the Moon and the Sun; You are the prosperity of the prosperous, and in battle the Siddhas and Charanas behold You."
+      "meaningEn": "You are contentment, nourishment, steadfastness and radiance, and the increaser of the Moon and the Sun; You are the prosperity of the prosperous, and in battle the Siddhas and Charanas behold You.",
+      "meaningGu": "સંતોષ, પોષણ, ધીરજ અને તેજ તમે છો. તમે ચંદ્ર અને સૂર્યનું તેજ વધારો છો. સમૃદ્ધોની સમૃદ્ધિ તમે છો. રણભૂમિમાં સિદ્ધો અને ચારણો તમારાં દર્શન કરે છે.",
+      "meaningKn": "ತೃಪ್ತಿ, ಪೋಷಣೆ, ಧೈರ್ಯ ಮತ್ತು ತೇಜಸ್ಸು ನೀನೇ. ನೀನು ಚಂದ್ರ ಮತ್ತು ಸೂರ್ಯರ ತೇಜಸ್ಸನ್ನು ಹೆಚ್ಚಿಸುತ್ತೀಯೆ. ಸಮೃದ್ಧರ ಸಂಪತ್ತು ನೀನೇ. ರಣರಂಗದಲ್ಲಿ ಸಿದ್ಧರು ಮತ್ತು ಚಾರಣರು ನಿನ್ನನ್ನು ಕಾಣುತ್ತಾರೆ.",
+      "meaningMr": "संतोष, पोषण, धैर्य आणि तेज तूच आहेस. तू चंद्र आणि सूर्य यांचे तेज वाढवतेस. समृद्धांची समृद्धी तूच आहेस. रणांगणात सिद्ध आणि चारण तुझे दर्शन घेतात.",
+      "meaningTe": "తృప్తి, పోషణ, స్థైర్యం, తేజస్సు నీవే. చంద్రసూర్యుల తేజస్సును నీవు పెంచుతావు. సంపన్నుల సంపద నీవే. రణరంగంలో సిద్ధులు, చారణులు నిన్ను దర్శిస్తారు."
     }
   ]
 }

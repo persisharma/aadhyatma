@@ -3,7 +3,9 @@ import { commentaryByLang, meaningByLang, pick } from '@/utils/localize';
 import type { KathaContentEntry, KathaContentSection } from './types';
 
 export function kathaTitle(lang: Lang, entry: Pick<KathaContentEntry, 'titleHi' | 'titleEn' | 'titleGu' | 'titleKn'>) {
-  return meaningByLang(lang, entry.titleHi, entry.titleEn, { gu: entry.titleGu, kn: entry.titleKn });
+  if (lang === 'gu' && entry.titleGu) return entry.titleGu;
+  if (lang === 'kn' && entry.titleKn) return entry.titleKn;
+  return meaningByLang(lang, entry.titleHi, entry.titleEn);
 }
 
 export function kathaParagraphs(lang: Lang, section: KathaContentSection) {

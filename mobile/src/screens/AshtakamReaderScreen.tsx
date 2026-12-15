@@ -1,3 +1,4 @@
+import { regionalMeanings } from '@/utils/regionalMeanings';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   FlatList,
@@ -47,7 +48,7 @@ const DOT_COUNT = 5;
 
 export default function AshtakamReaderScreen({ navigation, route }: Props) {
   const { colors } = useTheme();
-  const { lang } = useGitaLanguage();
+  const { lang, reading } = useGitaLanguage();
   const { addBookmark, removeBookmark, isBookmarked, bookmarks } = useBookmarks();
   const { setProgress } = useReadingProgress(route.params?.initialIndex ?? 0);
   const { share, busy: shareBusy } = useShare();
@@ -67,6 +68,7 @@ export default function AshtakamReaderScreen({ navigation, route }: Props) {
 
   // Flat reader: list index === verse index, so no offset.
   const { readAloud, autoSlide } = useReaderPlayback({
+    reading,
     sourceId: ashtakamId,
     data: verses,
     offset: 0,
@@ -238,8 +240,7 @@ export default function AshtakamReaderScreen({ navigation, route }: Props) {
                             linesEn: [...item.linesEn],
                             meaningHi: item.meaningHi,
                             meaningEn: item.meaningEn,
-                            meaningGu: item.meaningGu,
-                            meaningKn: item.meaningKn,
+                            ...regionalMeanings(item),
                           },
                           lang
                         );

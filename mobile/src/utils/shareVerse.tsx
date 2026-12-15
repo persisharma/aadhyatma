@@ -72,16 +72,18 @@ export type ShareableVerse = {
   linesEn: string[];
   meaningHi?: string;
   meaningEn?: string;
-  /** Verified native meaning overrides; when present, gu/kn use these instead of transliterating meaningHi. */
+  /** Verified native meaning overrides; when present, regional languages use these instead of transliterating meaningHi. */
   meaningGu?: string;
   meaningKn?: string;
+  meaningMr?: string;
+  meaningTe?: string;
   /** Title line above the meaning (Gita Saar's theme line); see `ShareCardProps`. */
   meaningTitleHi?: string;
   meaningTitleEn?: string;
 };
 
 /** One block of shareable prose; `en` may be empty, in which case `hi` is used. */
-export type ShareableProseBlock = { kind: 'heading' | 'para'; hi: string; en: string };
+export type ShareableProseBlock = { kind: 'heading' | 'para'; hi: string; en: string } & Partial<LocalizedStrings>;
 
 /**
  * One choice of how much to share — "this part" or "the whole katha" (design.md §39.5).
@@ -469,7 +471,7 @@ function resolveScopes(content: ShareableProse, lang: Lang): ResolvedScope[] {
       firstLineEn: scope.titleEn?.trim() ? scope.titleEn : (scope.titleHi ?? fallbackEn),
       pagination: prepared ? { pages: prepared.pages, truncated: false, budgetDp: 0 } : paginateProse({
         title: scope.titleHi ? t(scope.titleHi, scope.titleEn) : null,
-        blocks: scope.blocks.map((b) => ({ kind: b.kind, text: t(b.hi, b.en) })),
+        blocks: scope.blocks.map((b) => ({ kind: b.kind, text: ((lang !== 'hi' && lang !== 'en') && b[lang]) || t(b.hi, b.en) })),
         lang,
       }),
     };
@@ -1382,6 +1384,8 @@ export function ShareProvider({ children }: { children: React.ReactNode }) {
                 meaningEn={pending.verse.meaningEn}
                 meaningGu={pending.verse.meaningGu}
                 meaningKn={pending.verse.meaningKn}
+                meaningMr={pending.verse.meaningMr}
+                meaningTe={pending.verse.meaningTe}
                 meaningTitleHi={pending.verse.meaningTitleHi}
                 meaningTitleEn={pending.verse.meaningTitleEn}
                 lang={pending.lang}
@@ -1401,6 +1405,8 @@ export function ShareProvider({ children }: { children: React.ReactNode }) {
                 meaningEn={pending.verse.meaningEn}
                 meaningGu={pending.verse.meaningGu}
                 meaningKn={pending.verse.meaningKn}
+                meaningMr={pending.verse.meaningMr}
+                meaningTe={pending.verse.meaningTe}
                 meaningTitleHi={pending.verse.meaningTitleHi}
                 meaningTitleEn={pending.verse.meaningTitleEn}
                 lang={pending.lang}

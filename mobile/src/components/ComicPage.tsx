@@ -1,12 +1,13 @@
 import React, { useRef } from 'react';
 import { ScrollView, View } from 'react-native';
 import AutoSlideScrollView from '@/components/AutoSlideScrollView';
-import { comicPages, type ComicLanguage } from '@/data/comicBooks';
+import type { Lang } from '@/data/gita/language';
+import { comicPages } from '@/data/comicBooks';
 import ComicPanel from './ComicPanel';
 import { useTheme } from '@/theme/ThemeContext';
 
 type Page = ReturnType<typeof comicPages>[number];
-export default function ComicPage({ page, width, language, comicId, anchor, onUserScroll }: { page: Page; width: number; language: ComicLanguage; comicId?: string; anchor?: string; onUserScroll: () => void }) {
+export default function ComicPage({ page, width, language, comicId, anchor, onUserScroll }: { page: Page; width: number; language: Lang; comicId?: string; anchor?: string; onUserScroll: () => void }) {
   const scroll = useRef<ScrollView>(null);
   const { typography } = useTheme();
   return <AutoSlideScrollView ref={scroll} testID={`comic-page-${page.id}`} directionalLockEnabled nestedScrollEnabled

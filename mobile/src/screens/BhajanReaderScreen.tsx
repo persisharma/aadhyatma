@@ -1,3 +1,4 @@
+import { regionalMeanings } from '@/utils/regionalMeanings';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, NativeScrollEvent, NativeSyntheticEvent, StyleSheet, Text, View, useWindowDimensions, type ViewToken } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -43,7 +44,7 @@ const NO_VERSES: BhajanVerse[] = [];
  */
 export default function BhajanReaderScreen({ navigation, route }: Props) {
   const { colors, typography } = useTheme();
-  const { lang } = useGitaLanguage();
+  const { lang, reading } = useGitaLanguage();
   const { addBookmark, removeBookmark, isBookmarked, bookmarks } = useBookmarks();
   const { setProgress } = useReadingProgress(route.params?.initialIndex ?? 0);
   const { share, busy: shareBusy } = useShare();
@@ -58,6 +59,7 @@ export default function BhajanReaderScreen({ navigation, route }: Props) {
 
   // Hooks run before the missing-payload exit below (rules of hooks).
   const { readAloud, autoSlide } = useReaderPlayback({
+    reading,
     sourceId,
     data: verses,
     offset: 0,
@@ -190,8 +192,7 @@ export default function BhajanReaderScreen({ navigation, route }: Props) {
                             linesEn: [...item.linesEn],
                             meaningHi: item.meaningHi,
                             meaningEn: item.meaningEn,
-                            meaningGu: item.meaningGu,
-                            meaningKn: item.meaningKn,
+                            ...regionalMeanings(item),
                           },
                           lang
                         );

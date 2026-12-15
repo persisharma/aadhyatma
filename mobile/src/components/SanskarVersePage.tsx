@@ -5,7 +5,7 @@ import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
 import {
   verseLinesByLang,
-  meaningByLang,
+  verseMeaningByLang, meaningByLang,
   meaningSourceLang,
   contentByLang,
   pick,
@@ -55,10 +55,12 @@ export default function SanskarVersePage({ verse, sourceId, width, topActions, s
   }, [isIntro, isStep, isVidhi, lang, verse.labelHi, verse.labelEn, verse.number]);
 
   const verseLines = verseLinesByLang(lang, verse.lines, verse.linesEn);
-  const meaning = meaningByLang(lang, verse.meaningHi, verse.meaningEn, { gu: verse.meaningGu, kn: verse.meaningKn });
+  const meaning = verseMeaningByLang(lang, verse);
   const meaningLabel = pick(lang, { hi: 'भावार्थ', en: 'Meaning', gu: 'ભાવાર્થ', kn: 'ಭಾವಾರ್ಥ', mr: 'भावार्थ', te: 'భావార్థం' });
   const hasVidhi = !!(verse.vidhiHi || verse.vidhiEn);
-  const vidhiContent = meaningByLang(lang, verse.vidhiHi ?? '', verse.vidhiEn ?? '');
+  const vidhiContent = meaningByLang(lang, verse.vidhiHi ?? '', verse.vidhiEn ?? '', {
+    gu: verse.vidhiGu, kn: verse.vidhiKn, mr: verse.vidhiMr, te: verse.vidhiTe,
+  });
   const vidhiLabel = pick(lang, {
     hi: 'कैसे करें',
     en: 'How to',

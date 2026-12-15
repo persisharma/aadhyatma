@@ -28,11 +28,14 @@ appId: com.prashantsharma.vedansh
 - waitForAnimationToEnd
 - tapOn: 'Search city, village or pincode'
 - inputText: Delh
-# No hideKeyboard: on iOS it flicks at screen centre, which on the iPhone SE is
-# the Delhi row, so it picked Delhi and closed the picker before the tap below
-# (CI). The results take taps with the keyboard up, and Delhi (the second row,
-# under its header) sits above the keyboard. The default city may already be
-# Delhi, whose row then reads "Delhi, selected".
+# On the SE the keyboard covers the row even though XCTest reports it.
+# Return ends text entry without the centre-screen swipe of hideKeyboard.
+- pressKey: Enter
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: { text: 'Delhi(, selected)?' }
+    direction: DOWN
+    timeout: 60000
 - tapOn: 'Delhi(, selected)?'
 - extendedWaitUntil:
     notVisible: 'Search city, village or pincode'
@@ -48,18 +51,24 @@ appId: com.prashantsharma.vedansh
     element: { id: settings-back }
     direction: UP
 - tapOn: { id: settings-back }
-- openLink: 'vedansh://widget/panchang?date=${OCCASION_DATE}'
-# iOS asks "Open in Vedansh?" before following the link (CI); accept it. The
-# prompt can arrive more than 15 s after the link, after a short visibility
-# check has given up (CI), so wait for it. Optional: iOS may not ask again.
-- extendedWaitUntil:
-    visible: 'Open in .Vedansh.\?'
-    timeout: 30000
-    optional: true
+# Use the installed Panchang calendar. The simulator can show an OS URL
+# confirmation outside the XCTest hierarchy. Widget links have their own smoke flow.
+- tapOn: { id: tab-panchang }
+- tapOn: 'Expand calendar'
 - runFlow:
-    when: { visible: 'Open' }
+    when: { true: '${Number(MONTH_COUNT) > 0}' }
     commands:
-      - tapOn: 'Open'
+      - repeat:
+          times: '${Number(MONTH_COUNT)}'
+          commands:
+            - tapOn: '${MONTH_DIRECTION}'
+            - waitForAnimationToEnd
+- scrollUntilVisible:
+    element: { text: '${CALENDAR_DAY}' }
+    direction: DOWN
+    timeout: 30000
+- tapOn: '${CALENDAR_DAY}'
+- waitForAnimationToEnd
 - scrollUntilVisible:
     element: { text: '${EXPECTED_CLOCK}' }
     direction: DOWN

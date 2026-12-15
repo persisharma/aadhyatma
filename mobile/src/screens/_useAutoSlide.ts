@@ -7,8 +7,7 @@ import {
   type PageScroll,
   type PageScrollRegistry,
 } from '@/components/AutoSlideScrollView';
-import { buildVerseScript } from '@/readAloud/verseScript';
-import { toReadableVerse } from '@/readAloud/verseAdapter';
+import { readerScript } from '@/readAloud/readerScript';
 import {
   armAutoSlideHandoff,
   autoSlideDurationMs,
@@ -314,12 +313,12 @@ export function useReaderPlayback<T>(args: ReaderPagerArgs<T>): {
   // reading language — the same text read-aloud would speak with everything on.
   const pageChars = useCallback(
     (index: number) =>
-      buildVerseScript(toReadableVerse(data[index + offset]), lang, {
+      (readerScript(data[index + offset], lang, {
         readMeaning: true,
         readCommentary: true,
         maxChars: MAX_UTTERANCE_CHARS,
-      }).reduce((n, chunk) => n + chunk.text.length, 0),
-    [data, offset, lang]
+      }, args.reading) ?? []).reduce((n, chunk) => n + chunk.text.length, 0),
+    [data, offset, lang, args.reading]
   );
 
   const goToPage = useCallback(

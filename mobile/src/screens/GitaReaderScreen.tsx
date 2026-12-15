@@ -1,3 +1,4 @@
+import { regionalMeanings } from '@/utils/regionalMeanings';
 import {Continuous,ReadingTools} from '@/components/study/ReadingTools';
 import {useCopy} from '@/components/study/Panel';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -70,7 +71,7 @@ const DOT_COUNT = 5;
 
 export default function GitaReaderScreen({ navigation, route }: Props) {
   const { colors, typography } = useTheme();
-  const { lang } = useGitaLanguage();
+  const { lang, reading } = useGitaLanguage();
   const [languageOpen,setLanguageOpen]=useState(false);
   const { addBookmark, removeBookmark, isBookmarked, bookmarks } = useBookmarks();
   const citation = useIsCitationVisit();
@@ -144,6 +145,7 @@ export default function GitaReaderScreen({ navigation, route }: Props) {
   // Called before the null-chapter early return below, so hook order stays stable;
   // with no chapter it simply has zero pages to speak.
   const { readAloud, autoSlide } = useReaderPlayback({
+    reading,
     sourceId,
     data,
     offset,
@@ -400,6 +402,7 @@ export default function GitaReaderScreen({ navigation, route }: Props) {
                               linesEn: [...item.transliteration],
                               meaningHi: item.meaningHi,
                               meaningEn: item.meaningEn,
+                              ...regionalMeanings(item),
                             },
                             lang
                           );

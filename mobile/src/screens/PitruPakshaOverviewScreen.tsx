@@ -1,3 +1,4 @@
+import { useCivilToday } from '@/panchang/useCivilToday';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -18,7 +19,7 @@ import {
 import { getVidhiById } from '@/data/vidhi';
 import { addDays } from '@/panchang/calendarGrid';
 import { pakshaShraddhaDay, pitruPakshaDayName, pitruPakshaWindow } from '@/panchang/pitruSmaran';
-import { entryDisplayName, shortDate, startOfLocalDay } from '@/panchang/pitruSmaranDisplay';
+import { entryDisplayName, shortDate } from '@/panchang/pitruSmaranDisplay';
 import { useTheme } from '@/theme/ThemeContext';
 import { commentaryByLang, contentByLang } from '@/utils/localize';
 import { scriptBodyFont, scriptTitleFont } from '@/utils/langType';
@@ -103,7 +104,7 @@ export default function PitruPakshaOverviewScreen({ navigation }: Props) {
   const { lang } = useGitaLanguage();
   const { entries } = usePitruSmaran();
 
-  const todayMs = startOfLocalDay(new Date()).getTime();
+  const todayMs = useCivilToday().getTime();
   const [state, setState] = useState<OverviewState | null>(null);
   const scrollRef = useRef<ScrollView | null>(null);
   const familyOffset = useRef<number | null>(null);

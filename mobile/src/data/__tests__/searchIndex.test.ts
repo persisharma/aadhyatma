@@ -1,4 +1,7 @@
-import { MatchRank } from '../searchNormalize';
+import { completedEdition, hasRegionalEdition } from '../../../scripts/regionalEditions';
+import { regionalMeanings } from '../../utils/regionalMeanings';
+import { transliterateDevanagari } from '../../utils/transliterate';
+import { MatchRank, normalize } from '../searchNormalize';
 import { getKathaLibrary } from '../../panchang/vratCatalog';
 import assert from 'node:assert/strict';
 
@@ -460,4 +463,60 @@ for (const [query, sourceId] of [['Kabir', 'kabir-bhakti-dohe'], ['Rahim', 'rahi
 for (const [query, id] of [['Ganesh Atharvashirsha', 'ganesh-atharvashirsha'], ['Katha Library', 'katha-library']]) {
   assert.ok(runSearch(query, index).sections.some((hit) => hit.entry.sourceId === id));
   assert.equal(index.verses.some((verse) => verse.sourceId === id), false);
+}
+
+for (const query of ['મનને નિર્મળ', 'ಮನಸ್ಸನ್ನು ನಿರ್ಮಲಗೊಳಿಸಿ', 'मनाचा आरसा उजळून', 'మనసనే అద్దాన్ని']) {
+  const hit = runSearch(query, index).verses.find(row => row.entry.sourceId === 'hanuman-chalisa');
+  assert.equal(hit?.entry.verseIndex, 0, query);
+}
+
+for (const query of ['ગણપતિના શરણે', 'ಗಣಪತಿಯ ಮೊರೆ', 'गणरायाला शरण', 'గణపతిని శరణు']) {
+  const hit = runSearch(query, index).verses.find(row => row.entry.sourceId === 'ganesh-sharanam');
+  assert.equal(hit?.entry.verseIndex, 0, query);
+}
+
+// Medha Suktam appears in the third chapter. A meaning hit must reopen the
+// exact passage, even when another chapter uses the same local verse index.
+for (const query of ['કમળની માળા પહેરેલા', 'ಕಮಲದ ಮಾಲೆ ಧರಿಸಿದ', 'कमळांच्या माळा घातलेले', 'తామరపూల దండలు ధరించిన']) {
+  const hit = runSearch(query, index).verses.find(row => row.entry.sourceId === 'saraswati-stotram');
+  assert.equal(hit?.entry.chapter, 3, query);
+  assert.equal(hit?.entry.verseIndex, 1, query);
+}
+
+// The two library routes share a text but must keep distinct search destinations.
+for (const query of ['હૃદયના કુંજમાં', 'ಹೃದಯದ ಕುಂಜದಲ್ಲಿ', 'माझ्या हृदयकुंजात', 'నా హృదయవనంలో']) {
+  const { verses } = runSearch(query, index);
+  for (const id of ['ram-stuti', 'ram-aarti']) {
+    const hit = verses.find(row => row.entry.sourceId === id);
+    assert.equal(hit?.entry.chapter, 1, id + ' ' + query);
+    assert.equal(hit?.entry.verseIndex, 5, id + ' ' + query);
+  }
+}
+
+// Use the actual edition and the exact chapter-local position. A matching
+// phrase in a different verse must not hide a dropped adapter field.
+for (const { id, status, verseCount } of library) {
+  if (status !== 'active' || !hasRegionalEdition(id, verseCount)) continue;
+  const edition = completedEdition(id);
+  assert.ok(edition, id);
+  assert.equal(edition.verses.length, verseCount, id);
+  const hits = index.verses.filter(v => v.sourceId === id);
+  const offsets = new Map<number | undefined, number>();
+  for (const verse of edition.verses) {
+    const chapter = 'chapter' in verse ? verse.chapter : undefined;
+    const offset = offsets.get(chapter) ?? 0;
+    offsets.set(chapter, offset + 1);
+    const hit = hits.find(v => v.chapter === chapter && v.verseIndex === offset);
+    assert.ok(hit, id + '/' + verse.id);
+    const regional = regionalMeanings(verse);
+    for (const [lang, key] of [
+      ['gu', 'meaningGu'], ['kn', 'meaningKn'], ['mr', 'meaningMr'], ['te', 'meaningTe'],
+    ] as const) {
+      const label = id + '/' + verse.id + ' ' + lang;
+      const meaning = regional[key];
+      assert.ok(meaning, label);
+      assert.notEqual(meaning, transliterateDevanagari(verse.meaningHi, lang), label);
+      assert.ok(hit.fieldsNorm.includes(normalize(meaning)), label);
+    }
+  }
 }

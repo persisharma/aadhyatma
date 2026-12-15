@@ -36,13 +36,13 @@ export function ReadingTools({ verses, index, sourceId, chapter, book, close, fl
     let chars = 0;
     for (let i = index; i < verses.length; i++) {
       const v = verses[i];
-      chars +=
-        v.sanskrit.join(' ').length +
-        (actual === 'en' ? v.meaningEn : v.meaningHi).length +
-        (actual === 'en' ? v.commentaryEn : v.commentaryHi).join(' ').length;
+      const page = readingFor(v, lang, reading);
+      chars += (page.script === 'en' ? v.transliteration : v.sanskrit).join(' ').length +
+        page.meaning.length +
+        (page.actual === 'en' ? v.commentaryEn : v.commentaryHi).join(' ').length;
     }
     return Math.max(1, Math.round(chars / 800));
-  }, [verses, index, actual]);
+  }, [verses, index, lang, reading]);
   async function copy() {
     try {
       const api = require('expo-clipboard') as typeof import('expo-clipboard');

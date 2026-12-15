@@ -45,8 +45,10 @@ import { useLibraryEntryNavigation } from '@/components/useLibraryEntryNavigatio
 import { orderTitlesByLanguage } from '@/utils/titleByLanguage';
 import { contentByLang, pick } from '@/utils/localize';
 import { pillTextStyle } from '@/utils/langType';
-import { navigateReadingLink, buildProgressTarget, navigateToEntryStart } from '@/navigation/entryRoutes';
-import type { HomeStackParamList } from '@/navigation/types';
+import { moreTabTarget, panchangTabTarget, navigateReadingLink, buildProgressTarget, navigateToEntryStart } from '@/navigation/entryRoutes';
+import { searchDestination, withTools } from '@/data/searchTools';
+import type { NavigationProp } from '@react-navigation/native';
+import type { HomeStackParamList, TabParamList } from '@/navigation/types';
 import { useAsk } from '@/ask/useAsk';
 import { navigateAskTarget } from '@/ask/actions';
 import type { AskTarget } from '@/ask/types';
@@ -124,7 +126,7 @@ export default function SearchScreen({ navigation, route }: Props) {
   const index = useSearchIndex();
 
   const ready = !!index && !index.partial;
-  const results = useMemo(() => runSearch(query, index ?? searchProgress()), [query, index]);
+  const results = useMemo(() => withTools(runSearch(query, index ?? searchProgress()), lang), [query, index, lang]);
 
   const trimmed = query.trim();
   const hasQuery = trimmed.length > 0;
@@ -179,6 +181,18 @@ export default function SearchScreen({ navigation, route }: Props) {
 
   const openSection = useCallback(
     (sourceId: string) => {
+      const tool = searchDestination(sourceId);
+      if (tool) {
+        Keyboard.dismiss();
+        if (tool === 'Wishlist' || tool === 'RoutineList' || tool === 'RoutineToday' || tool === 'SadhanaPrograms') {
+          navigation.navigate(tool);
+        } else {
+          const tabs = navigation.getParent<NavigationProp<TabParamList>>();
+          if (tool === 'MyVrat') tabs.navigate('VratTab', panchangTabTarget(tool));
+          else tabs.navigate('MoreTab', moreTabTarget(tool));
+        }
+        return;
+      }
       // Vidhi rows (PRD-19 Phase 2B) are procedures, not library readers, so
       // they open VidhiDetail rather than routing through `navigateToEntryStart`.
       // The vidhi flow is registered on the Home stack too, so this pushes in
@@ -869,7 +883,7 @@ function ResultsList({
         }
         if (item.kind === 'section') {
           const s = item.hit.entry;
-          const nativeTitle = lang === 'gu' ? s.displayGu : lang === 'kn' ? s.displayKn : undefined;
+          const nativeTitle = s.sourceId.startsWith('tool:') && lang !== 'en' ? s.displayHi : lang === 'gu' ? s.displayGu : lang === 'kn' ? s.displayKn : undefined;
           return (
             <Pressable
               onPress={() => onSectionPress(item.hit)}

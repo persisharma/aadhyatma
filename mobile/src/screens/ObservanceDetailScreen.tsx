@@ -1,4 +1,6 @@
 import { PrathaObservanceCard } from '@/components/PrathaCards';
+import { festivalStage } from '@/panchang/vratJourney';
+import { useCopy } from '@/components/study/Panel';
 import EkadashiJourney from '@/components/study/EkadashiJourney';
 
 import { useObservanceScope } from '@/panchang/useObservanceScope';
@@ -65,7 +67,8 @@ function formatDate(date: Date, lang: Lang): string {
 
 function relativeLabel(date: Date, from: Date, lang: Lang): string {
   const days = Math.round((startOfLocalDay(date).getTime() - startOfLocalDay(from).getTime()) / 86400000);
-  if (days <= 0) return contentByLang(lang, 'आज', 'Today');
+  if (days < 0) return '';
+  if (days === 0) return contentByLang(lang, 'आज', 'Today');
   if (days === 1) return contentByLang(lang, 'कल', 'Tomorrow');
   return contentByLang(lang, `${days} दिन में`, `in ${days} days`);
 }
@@ -102,6 +105,7 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
   // India's current date, rolled over at midnight and on foreground — a `new Date()`
   // read once at mount left "Today / Tomorrow" a day off after a night in the background.
   const today = useCivilToday();
+  const t = useCopy();
   const next = useMemo(
     () => {
       if (!rule || !city) return null;
@@ -119,6 +123,14 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [rule, today, calendarSystem, route.params.dateMs, city, revision]
   );
+  const stage = next && rule ? festivalStage(rule.id, next.date, today) : undefined;
+  const occurrenceLabel = next && (() => {
+    const date = formatDate(next.date, lang);
+    if (stage === 'prepare') return [t('prepare'), date, t('tomorrow')].join(' · ');
+    if (stage === 'today' || stage === 'yesterday') return date + ' · ' + t(stage);
+    if (next.date < today) return date;
+    return [contentByLang(lang, 'अगला', 'Next'), date, relativeLabel(next.date, today, lang)].join(' · ');
+  })();
   const kathaId = useMemo(() => rule && detailKathaId(rule, next?.date, route.params.dateMs, calendarSystem, city),
     [rule, next, route.params.dateMs, calendarSystem, city]);
   const katha = kathaId ? getKathaContent(kathaId) : null;
@@ -240,9 +252,7 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
                   {lang === 'en' ? rule.nameHi : rule.nameEn}
                 </Text>
               )}
-              nextLabel={next
-                ? `${contentByLang(lang, 'अगला', 'Next')} · ${formatDate(next.date, lang)} · ${relativeLabel(next.date, today, lang)}`
-                : null}
+              nextLabel={occurrenceLabel}
             />
 
             <OccasionTimingsCard items={occasion.items.length ? occasion.items : rule && !occasion.loading && !occasion.error ? [occasionGuidance(rule, next?.date ?? today)] : []} dated={!!next} date={next?.date ?? today} place={location.labelHi} placeEn={location.labelEn} error={occasion.error} onRetry={occasion.retry} /></>}
@@ -336,10 +346,10 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
                 arc — where today sits, the family's duration choice and solved
                 visarjan, the Kanya-Pujan preparation hand-off, the visarjan
                 vidhi door. Null for every other rule. */}
-            <ArcStrip city={city} revision={revision}
+            <ArcStrip today={today} occurrenceDate={route.params.dateMs === undefined ? undefined : next?.date} city={city} revision={revision}
               rule={rule}
               calendarSystem={calendarSystem}
-              onOpenRule={(ruleId) => navigation.push('ObservanceDetail', { ruleId })}
+              onOpenRule={(ruleId, dateMs) => navigation.push('ObservanceDetail', { ruleId, dateMs })}
               onOpenVidhi={(vidhiId, dateMs) => navigation.navigate('VidhiDetail', { vidhiId, dateMs })}
             />
 

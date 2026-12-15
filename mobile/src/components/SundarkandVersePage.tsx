@@ -27,6 +27,8 @@ export type LinesVersePageVerse = {
   meaningEn: string;
   meaningGu?: string;
   meaningKn?: string;
+  meaningMr?: string;
+  meaningTe?: string;
 };
 
 type Props = {

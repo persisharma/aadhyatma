@@ -82,7 +82,13 @@ test('Metro compiles the projected manuscript through the original Expo worker',
     const transform = jest.fn();
     jest.doMock('expo-worker', () => ({ transform }), { virtual: true });
     const config = require('../../../metro.config.js');
-    expect(config.cacheVersion).toMatch(/^test-reader-[a-f0-9]{64}$/);
+    const hasReviewData = fs.existsSync(path.join(root, '../docs/content-parity/regional-drafts/preview-index.json'));
+    if (hasReviewData && process.env.VEDANSH_REGIONAL_PREVIEW !== 'off') {
+      expect(config.transformer.regionalPreview.bundled).toBe(true);
+      expect(config.cacheVersion).toMatch(/^test-reader-[a-f0-9]{64}-regional-[a-f0-9]{64}$/);
+    } else {
+      expect(config.cacheVersion).toMatch(/^test-reader-[a-f0-9]{64}$/);
+    }
     const worker = require(config.transformerPath);
     const file = 'src/data/katha-vachan/chapter-01.json';
     worker.transform(config.transformer, root, file, fs.readFileSync(path.join(root, file)), { dev: false });
@@ -110,6 +116,86 @@ test('other readers citing the same Manas editions cannot reintroduce the resear
     const { source, ...reading } = JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
     expect(source.referenceUrls.length).toBeGreaterThan(0);
     expect(JSON.parse(bundleInput(file))).toEqual(reading);
+  }
+});
+
+test('a local language pack affects only development requests, including the Valmiki resolver', () => {
+  const old = process.env.VEDANSH_REGIONAL_PREVIEW;
+  const pack = { version: 'test-pack', files: {} };
+  process.env.VEDANSH_REGIONAL_PREVIEW = 'test-pack';
+  try {
+    jest.isolateModules(() => {
+      jest.doMock('expo/metro-config', () => ({
+        getDefaultConfig: () => ({
+          transformer: {}, transformerPath: 'expo-worker', resolver: { assetExts: [] }, cacheVersion: 'test',
+        }),
+      }));
+      const transform = jest.fn();
+      const previewContent = jest.fn(() => Buffer.from('{"meaningMr":"अर्थ"}'));
+      jest.doMock('expo-worker', () => ({ transform }), { virtual: true });
+      jest.doMock('../../../scripts/regionalPreview.cjs', () => ({ loadPreview: () => pack, previewContent }));
+      jest.doMock('../../../corpusDelivery', () => ({
+        ...jest.requireActual('../../../corpusDelivery'), valmikiCorpusDelivery: () => 'assets',
+      }));
+      const config = require('../../../metro.config.js');
+      expect(config.cacheVersion).toMatch(/-regional-test-pack$/);
+      const worker = require(config.transformerPath);
+      const file = 'src/data/gita/chapter-01.json';
+      const data = Buffer.from('{}');
+      const originModulePath = path.join(root, 'src/data/valmiki-ramayan/index.ts');
+      const resolveRequest = (_context: unknown, request: string) => request;
+      for (const dev of [false, true, false]) {
+        worker.transform(config.transformer, root, file, data, { dev });
+        const result = transform.mock.calls[transform.mock.calls.length - 1][3];
+        expect(JSON.parse(result.toString())).toEqual(dev ? { meaningMr: 'अर्थ' } : {});
+        expect(config.resolver.resolveRequest({ dev, originModulePath, resolveRequest }, './corpusSource', 'ios'))
+          .toBe(dev ? './corpusSource.inbundle' : './corpusSource');
+      }
+      expect(previewContent).toHaveBeenCalledTimes(1);
+    });
+  } finally {
+    if (old === undefined) delete process.env.VEDANSH_REGIONAL_PREVIEW;
+    else process.env.VEDANSH_REGIONAL_PREVIEW = old;
+    jest.dontMock('../../../scripts/regionalPreview.cjs');
+    jest.dontMock('../../../corpusDelivery');
+  }
+});
+
+
+test('only a production request can load the compiled edition and external previews stay disabled', () => {
+  const original = process.env;
+  try {
+    for (const [env, choice] of [['development', 'off'], ['production', 'does-not-exist']]) {
+      process.env = { ...original, NODE_ENV: env, VEDANSH_REGIONAL_PREVIEW: choice };
+      jest.isolateModules(() => {
+        jest.doMock('expo/metro-config', () => ({
+          getDefaultConfig: () => ({
+            transformer: {}, transformerPath: 'expo-worker', resolver: { assetExts: [] }, cacheVersion: 'test',
+          }),
+        }));
+        const compile = jest.fn((_bin, argv) => argv[2] + '.compiled');
+        jest.doMock('node:child_process', () => ({ execFileSync: compile }));
+        const config = require('../../../metro.config.js');
+        expect(config.transformer.regionalPreview).toBeUndefined();
+        const context = {
+          dev: false, originModulePath: '/app/src/utils/regionalEdition.ts',
+          resolveRequest: () => 'default',
+        };
+        const resolveEdition = (dev: boolean) =>
+          config.resolver.resolveRequest({ ...context, dev }, './regionalEditionData', 'ios');
+        expect(resolveEdition(true)).toBe('default');
+        if (env === 'production') {
+          expect(resolveEdition(false).filePath).toMatch(/build-regional\.mts\.compiled$/);
+        } else {
+          expect(resolveEdition(false)).toBe('default');
+          expect(compile).not.toHaveBeenCalled();
+        }
+        expect(config.cacheVersion).toMatch(/^test-reader-[a-f0-9]{64}$/);
+      });
+    }
+  } finally {
+    jest.dontMock('node:child_process');
+    process.env = original;
   }
 });
 

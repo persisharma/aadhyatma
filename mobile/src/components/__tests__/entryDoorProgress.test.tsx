@@ -259,3 +259,30 @@ describe('a finished text leads with reading again', () => {
     expect(JSON.parse(mockStore[PROGRESS_KEY])).toEqual({});
   });
 });
+
+it.each([true, false])('library taps wait for storage, then respect focus (%s)', async focused => {
+  let complete!: (raw: string) => void;
+  const loading = new Promise<string>(resolve => { complete = resolve; });
+  const read = jest.spyOn(AsyncStorage, 'getItem');
+  const original = read.getMockImplementation();
+  read.mockImplementation(key => key === PROGRESS_KEY ? loading : Promise.resolve(null));
+  const navigate = jest.fn();
+  const Button = mockPressable;
+  function Probe() {
+    const { openEntry, resumeSheet } = useLibraryEntryNavigation({ navigate, isFocused: () => focused });
+    return <><Button testID="late" onPress={() => openEntry(entryOf('hanuman-chalisa'))} />{resumeSheet}</>;
+  }
+  try {
+    const t = await mount(<Probe />);
+    act(() => t.root.findByProps({ testID: 'late' }).props.onPress());
+    expect(navigate).not.toHaveBeenCalled();
+    await act(async () => complete(JSON.stringify({
+      'hanuman-chalisa': {sourceId:'hanuman-chalisa', verseIndex:12, updatedAt:5},
+    })));
+    expect(t.root.findAllByType(ResumeReadingSheet)).toHaveLength(focused ? 1 : 0);
+    expect(navigate).not.toHaveBeenCalled();
+    expect(progressWrites()).toHaveLength(0);
+  } finally {
+    if (original) read.mockImplementation(original);
+  }
+});

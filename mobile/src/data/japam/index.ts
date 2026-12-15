@@ -2,7 +2,7 @@ import type { Deity } from '../texts';
 import raw from './japam.json';
 import { findSlokaJapa, type JapamSloka } from './sloka';
 
-export type JapamMantra = {
+export type JapamMantra = import('../../utils/regionalMeanings').RegionalMeanings & {
   id: string;
   nameHi: string;
   nameEn: string;

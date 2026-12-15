@@ -59,6 +59,7 @@ jest.mock('@/contexts/PanchangLocationContext', () => ({
 }));
 jest.mock('@/contexts/NotificationPreferencesContext', () => ({
   useNotificationPreferences: () => ({
+    isLoading: false,
     prefs: { times: [{ hour: 7, minute: 0 }], dailyVerseEnabled: false, festiveRemindersEnabled: false },
     permissionStatus: 'undetermined',
     canAskAgain: true,
@@ -262,4 +263,16 @@ test.each(['hi', 'en', 'gu', 'kn'] as const)('reading preview follows the select
   act(() => tree.update(<OnboardingSetupSheet />));
   expect(preview().style.fontSize).toBe(23);
   expect(sheet().props.step).toBe(1);
+});
+
+test('a failed reminder opt-out stays retryable and never asks for permission', async () => {
+  await AsyncStorage.setItem('@vedansh/setup-step-v1', '3');
+  mockDecline.mockRejectedValueOnce(new Error('storage unavailable'));
+  await mount();
+  await act(async () => sheet().props.onSecondary());
+  expect(mockComplete).not.toHaveBeenCalled();
+  expect(sheet().props.busy).toBe(false);
+  await act(async () => sheet().props.onSecondary());
+  expect(mockComplete).toHaveBeenCalledTimes(1);
+  expect(mockEnable).not.toHaveBeenCalled();
 });
