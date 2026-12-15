@@ -20,7 +20,7 @@ appId: com.prashantsharma.vedansh
 - tapOn: { text: Maybe later, optional: true }
 - tapOn: Back
 - tapOn: Back
-- tapOn: 'Vishnu Sahasranama\..*Tap to open\.'
+- tapOn: 'Vishnu Sahasranama\..*Tap to open\.(, [0-9]+ percent read, [0-9]+ full readings)?'
 - assertVisible: 'Verse 4\.9'
 - takeScreenshot: vishnu-resume-reference
 - tapOn: Resume reading

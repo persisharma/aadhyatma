@@ -46,7 +46,18 @@ appId: com.prashantsharma.vedansh
 - tapOn:
     id: explore-not-now
     optional: true
-# A swipe on native Home can activate a launcher. Finish by observing Home.
+# Android can return from widget setup with the lower Home directory in view.
+# Only scroll a confirmed Home list, never an unresolved setup overlay.
+- runFlow:
+    when:
+      platform: Android
+      visible: { id: home-sanatan-card }
+      notVisible: { id: home-settings }
+    commands:
+      - scrollUntilVisible:
+          element: { id: home-settings }
+          direction: UP
+          timeout: 30000
 - extendedWaitUntil:
     visible: { id: home-settings }
     timeout: 60000

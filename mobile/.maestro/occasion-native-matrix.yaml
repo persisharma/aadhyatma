@@ -21,25 +21,7 @@ appId: com.prashantsharma.vedansh
     element: { id: settings-back }
     direction: UP
 - tapOn: { id: settings-back }
-- tapOn: { id: tab-panchang }
-- tapOn: 'Location: .*'
-- waitForAnimationToEnd
-- tapOn: "Change city"
-- waitForAnimationToEnd
-- tapOn: 'Search city, village or pincode'
-- inputText: Delh
-# On the SE the keyboard covers the row even though XCTest reports it.
-# Return ends text entry without the centre-screen swipe of hideKeyboard.
-- pressKey: Enter
-- waitForAnimationToEnd
-- scrollUntilVisible:
-    element: { text: 'Delhi(, selected)?' }
-    direction: DOWN
-    timeout: 60000
-- tapOn: 'Delhi(, selected)?'
-- extendedWaitUntil:
-    notVisible: 'Search city, village or pincode'
-    timeout: 10000
+- runFlow: _select-delhi.yaml
 - runFlow: _open-settings.yaml
 - scrollUntilVisible:
     element: { text: 'Language,.*' }

@@ -13,55 +13,7 @@
 
 appId: com.prashantsharma.vedansh
 ---
-- launchApp:
-    appId: com.prashantsharma.vedansh
-    clearState: true
-    arguments:
-      RCT_jsLocation: "127.0.0.1:8084"
-- waitForAnimationToEnd:
-    timeout: 30000
-# clearState resets the notification permission — dismiss the boot alert first
-# (native alert; it blocks everything underneath).
-- tapOn:
-    text: "Allow"
-    optional: true
-- tapOn:
-    text: "Don't Allow"
-    optional: true
-- tapOn:
-    text: "Skip tour"
-    optional: true
-- waitForAnimationToEnd:
-    timeout: 5000
-- tapOn:
-    text: "Skip tour"
-    optional: true
-# Skipping the tour on a fresh install hands over to the language + reading-size
-# sheet — accept defaults ("Begin") so the flow lands on Home (hi/Standard baseline).
-- tapOn:
-    text: "Begin"
-    optional: true
-- tapOn:
-    text: "Close"
-    optional: true
-- tapOn:
-    text: "Got it"
-    optional: true
-- tapOn:
-    text: "Not now|अभी नहीं|હમણાં નહીં|ಈಗ ಬೇಡ"
-    optional: true
-- tapOn: { text: "Allow", optional: true }
-- tapOn: { text: "Don.t Allow", optional: true }
-- waitForAnimationToEnd
-- tapOn: { text: "SKIP|Skip|Skip tour", optional: true }
-- tapOn: { text: "Begin", optional: true }
-- extendedWaitUntil:
-    # Canary: the above-the-fold Panchang card — the Good Habits tile sits below
-    # the first viewport since Home gained the daily recommendation cards.
-    visible: ".*Today.s Panchang.*|.*आज का पंचांग.*"
-    timeout: 60000
-
-# English chrome for stable assertions (same recipe as the other smokes).
+- runFlow: _launch.yaml
 - runFlow: _open-settings.yaml
 - waitForAnimationToEnd
 # The ऐप section (Language/Reading size) sits below the fold on standard-height
@@ -127,13 +79,19 @@ appId: com.prashantsharma.vedansh
     id: "kundali-date-input"
 - tapOn: ".*tap to change year"
 - tapOn: "Month August"
-- repeat:
-    times: 4
+- runFlow:
+    when: { platform: iOS }
     commands:
-      - swipe:
-          start: "50%, 70%"
-          end: "50%, 50%"
-          duration: 250
+      - repeat:
+          times: 4
+          commands:
+            - swipe:
+                start: "50%, 70%"
+                end: "50%, 50%"
+                duration: 250
+- runFlow:
+    when: { platform: Android }
+    file: _show-year-1992.yaml
 - tapOn: "Year 1992"
 - tapOn:
     id: "calendar-day-1992-08-14"
