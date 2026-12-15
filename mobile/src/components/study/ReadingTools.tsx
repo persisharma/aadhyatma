@@ -55,21 +55,25 @@ export function ReadingTools({ verses, index, sourceId, chapter, book, close, fl
   }
   return (
     <Sheet
+      fullScreen={note}
       title={note ? t('private') : t('options')}
       close={close}
       footer={
         !note && (
-          <Action testID="reader-focus" primary onPress={focus}>
+          <Action testID="reader-focus" icon="fullscreen" primary onPress={focus}>
             {t('focus')}
           </Action>
         )
       }
     >
-      <Label muted>
-        {book} {ref} · ≈ {minutes} {t('minutes')}
-      </Label>
+      {!note && (
+        <Label centered muted>
+          {book} {ref} · ≈ {minutes} {t('minutes')}
+        </Label>
+      )}
       {note ? (
         <StudyNote
+          reference={book + ' · ' + ref}
           bookmark={{
             id: sourceId + ':' + chapter + ':' + index,
             chapter,
@@ -88,15 +92,22 @@ export function ReadingTools({ verses, index, sourceId, chapter, book, close, fl
             selected={scale === 'M' ? 0 : 1}
             choose={(i) => setScale(i ? 'L' : 'M')}
           />
-          <Choices items={[t('paged'), t('flow')]} selected={flow ? 1 : 0} choose={(i) => setFlow(i === 1)} />
+          <Choices
+            icons={['book', 'menu']}
+            items={[t('paged'), t('flow')]}
+            selected={flow ? 1 : 0}
+            choose={(i) => setFlow(i === 1)}
+          />
           <Panel selected>
             <Text numberOfLines={3} style={{ ...meaningToken(actual, typography), color: colors.ink }}>
               {meaning}
             </Text>
           </Panel>
           <ActionRow>
-            <Action onPress={() => void copy()}>{t(copyStatus)}</Action>
-            <Action testID="reader-note" onPress={() => setNote(true)}>
+            <Action quiet icon="copy" onPress={() => void copy()}>
+              {t(copyStatus)}
+            </Action>
+            <Action quiet icon="edit" testID="reader-note" onPress={() => setNote(true)}>
               {t('private')}
             </Action>
           </ActionRow>
