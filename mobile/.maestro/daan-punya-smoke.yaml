@@ -188,22 +188,38 @@ appId: com.prashantsharma.vedansh
 - scrollUntilVisible:
     element: { id: "daan-entry-amount" }
     direction: DOWN
+    centerElement: true
 - tapOn: { id: "daan-entry-amount" }
 - inputText: "1,00"
 # iOS's decimal pad has no return key; the amount field's Done bar (an
 # InputAccessoryView) dismisses it and blurs the field, which runs the
 # validation. hideKeyboard, taps and drags all failed to dismiss it natively.
 - tapOn: { id: "daan-amount-done" }
+- waitForAnimationToEnd
+# Check the blur result before tapping Save. The keyboard retreat and the
+# new alert both move Save relative to the persistent bottom tab bar.
+- scrollUntilVisible:
+    element: { id: "daan-amount-error" }
+    direction: DOWN
+    centerElement: true
+- assertVisible: { id: "daan-amount-error" }
 - scrollUntilVisible:
     element: { id: "daan-entry-save" }
     direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
 - tapOn: { id: "daan-entry-save" }
 - assertVisible: { id: "daan-amount-error" }
 - assertVisible: { id: "daan-entry-screen" }
+- scrollUntilVisible:
+    element: { id: "daan-entry-amount" }
+    direction: UP
+    centerElement: true
 - tapOn: { id: "daan-entry-amount" }
 - eraseText
 - inputText: "1,000.50"
 - tapOn: { id: "daan-amount-done" }
+- waitForAnimationToEnd
 - scrollUntilVisible:
     element: { id: "daan-amount-preview" }
     direction: DOWN
@@ -211,6 +227,8 @@ appId: com.prashantsharma.vedansh
 - scrollUntilVisible:
     element: { id: "daan-entry-save" }
     direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
 - tapOn: { id: "daan-entry-save" }
 - waitForAnimationToEnd
 - assertVisible: "Daan Punya register"

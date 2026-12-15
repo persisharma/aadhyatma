@@ -12,7 +12,7 @@ the meaning or fluency of a translation.
 
 | Story numbers | Review in all four languages |
 | --- | --- |
-| 01–16, 26, 89 | Narration rewritten against the Hindi manuscript and reference notes checked |
+| 01–38, 89 | Narration rewritten against the Hindi manuscript and reference notes checked |
 | 93 | Closing paragraph rewritten. Opening paragraphs and reference pending |
 | All other stories | Full comparison of narration and reference pending |
 
