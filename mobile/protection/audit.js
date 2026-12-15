@@ -22,6 +22,9 @@ function audit(dir, key) {
   ];
   assert.equal(includes('VedanshContentPacks'), !!key);
   assert.equal(includes('openPart'), !!key);
+  // A self-resolving protected reader still ships valid encrypted assets.
+  // Check the distinct asset loader made it into the actual Metro graph.
+  assert.ok(includes('readValmikiAsset'), 'Missing Valmiki asset loader in Hermes export');
   for (const text of samples) assert.equal(includes(text), !key, 'Unexpected reader/interpretation text exposure');
   if (key) assert.ok(!includes(key.toString('hex')), 'Native key leaked into JS');
   const map = Object.values(JSON.parse(read('assetmap.json')));

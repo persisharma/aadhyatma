@@ -61,7 +61,7 @@ config.resolver.resolveRequest = (context, moduleName, platform) => {
       return { type: 'sourceFile', filePath: path.join(__dirname, '.maestro/fixtures/darshan-source.ts') };
   }
   if (protectedAndroid && moduleName === './partReader' &&
-      context.originModulePath.replace(/\\/g, '/').endsWith('/valmiki-ramayan/corpusSource.ts')) {
+      path.dirname(context.originModulePath) === path.join(__dirname, 'src/data/valmiki-ramayan')) {
     return { type: 'sourceFile', filePath: path.join(__dirname, 'src/data/valmiki-ramayan/protectedPartReader.ts') };
   }
   const request = corpusSourceRequest(delivery, context.originModulePath, moduleName);

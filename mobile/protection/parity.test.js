@@ -14,7 +14,7 @@ const key = randomBytes(32);
 // Simulate the Expo boundary in Node. pack.test.js separately exercises Java.
 const expo = { requireNativeModule(name) {
   assert.equal(name, 'VedanshContentPacks');
-  return { open(id, data) {
+  return { async openPart(id, data) { return this.open(id, data); }, open(id, data) {
     const bytes = Buffer.from(data, 'base64');
     const cipher = createDecipheriv('aes-256-gcm', key, bytes.subarray(0, 12));
     cipher.setAuthTag(bytes.subarray(-16));
@@ -32,6 +32,39 @@ function load(source, file, overrides = {}) {
   run(exports, name => name === 'expo-modules-core' ? expo : overrides[name] ?? imports(name));
   return exports;
 }
+
+test('protected Valmiki reads the cached asset once before authenticating the requested part', async () => {
+  const dir = join(__dirname, '../src/data/valmiki-ramayan');
+  const compile = (name, overrides) => {
+    const file = join(dir, name + '.ts');
+    const { outputText } = ts.transpileModule(readFileSync(file, 'utf8'), {
+      compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+    });
+    return load(outputText, file, overrides);
+  };
+  const id = 'k7_p01.txt';
+  const original = readFileSync(join(__dirname, '../assets/valmiki-ramayan', id));
+  const packed = require('./pack').pack(key, id, original);
+  const calls = [];
+  const asset = compile('readPartAsset', {
+    'expo-asset': { Asset: { fromModule(source) {
+      calls.push(source);
+      return { async downloadAsync() { this.localUri = 'file:///cached-part'; } };
+    } } },
+    'expo-file-system/legacy': { async readAsStringAsync(uri) {
+      calls.push(uri);
+      return packed;
+    } },
+  });
+  const reader = compile('protectedPartReader', {
+    './readPartAsset': asset,
+    // From this directory Metro already resolved ./partReader to this reader.
+    './partReader': { readValmikiPart() { assert.fail('Recursive Metro redirect'); } },
+  });
+  assert.equal(await reader.readValmikiPart(7, id), original.toString());
+  assert.deepEqual(calls, [7, 'file:///cached-part']);
+  await assert.rejects(reader.readValmikiPart(7, 'k1_p01.txt'));
+});
 
 test('protected computations and readings match the reference across 150 charts', () => {
   const folder = join(__dirname, '../src/panchang');
