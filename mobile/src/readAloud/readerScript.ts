@@ -10,16 +10,19 @@ export function readerScript(
 ): ReadAloudChunk[] | null {
   const verse = toReadableVerse(item);
   if (!verse) return null;
-  if (!reading || verse.kind !== 'verse') return buildVerseScript(verse, lang, options);
+  if (verse.kind !== 'verse') return buildVerseScript(verse, lang, options);
+  if (!reading) return buildVerseScript(verse, lang, {
+    ...options, resolvedMeaning: options.readMeaning ? readingFor(verse, lang).meaning : undefined,
+  });
   const { script, actual, meaning } = readingFor(verse, lang, reading);
   const lines = buildVerseScript(verse, script, { ...options, readMeaning: false, readCommentary: false });
   const chunks: ReadAloudChunk[] = lines.map(line => ({ ...line, language: script }));
   if (!options.readMeaning && !options.readCommentary) return chunks;
   // Resolve a missing regional meaning independently for each page. Preserve
   // the original language fields for commentary, and never repeat recitation.
-  const prose = buildVerseScript({ ...verse, deva: [], latin: [],
-    ...(actual === 'hi' ? { meaningHi: meaning } : actual === 'en' ? { meaningEn: meaning } : {}),
-  }, actual, options);
+  const prose = buildVerseScript({ ...verse, deva: [], latin: [] }, actual, {
+    ...options, resolvedMeaning: meaning,
+  });
   for (const chunk of prose) {
     chunks.push({ ...chunk, language: actual, id: chunk.part + '-' + chunks.length });
   }
