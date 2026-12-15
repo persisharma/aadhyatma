@@ -12,9 +12,9 @@ the meaning or fluency of a translation.
 
 | Story numbers | Review in all four languages |
 | --- | --- |
-| 01–60, 89 | Narration rewritten against the Hindi manuscript and reference notes checked |
+| 01–63, 89 | Narration rewritten against the Hindi manuscript and reference notes checked |
 | 93 | Closing paragraph rewritten. Opening paragraphs and reference pending |
-| 61–88, 90–92 | Full comparison of narration and reference pending |
+| 64–88, 90–92 | Full comparison of narration and reference pending |
 
 For each story compare the narrator, speaker, action, sequence and concluding
 point with the manuscript. Check names, idioms and reference descriptions in
@@ -60,6 +60,14 @@ Kanha's mouth before maternal love returned, and the Nagapatnis seeking mercy
 after Kaliya's defeat so his family could leave and Vraja could recover the
 river. Rewrote all four editions to correct subjects, names, body parts and
 outcomes while retaining the cited Bhagavata passage coordinates.
+
+For 61–63 the comparison covered the hungry cowherd boys being turned away
+from the yajna before the yajna-patnis brought food, Uddhava arriving in Braj
+as Krishna's messenger and leaving with the wish to become a roadside vine,
+and Rukmini choosing Krishna, sending her own practical rescue plan and
+receiving his assurance. Rewrote all four editions to correct garbled names,
+subjects, pronouns, actions and outcomes while retaining the cited Bhagavata
+passage coordinates.
 
 ## Conditional and data-driven text
 
