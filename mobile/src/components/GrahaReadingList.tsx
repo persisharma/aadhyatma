@@ -11,6 +11,7 @@
  * sits behind its own toggle so the reading stays plain; it is always one tap
  * away (§14.3.1).
  */
+import { regionalNarrative } from '@/utils/regionalNarrative';
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -116,7 +117,7 @@ export default function GrahaReadingList({ cards, introHi, introEn, emptyHouses,
             {expanded && (
               <View testID={`graha-card-${card.graha}`} style={styles.body}>
                 {showNarrative && card.narrative ? (
-                  <NarrativeReading lang={lang} narrative={card.narrative} />
+                  <NarrativeReading lang={lang} card={card} narrative={card.narrative} />
                 ) : (
                 <>
                 <Label lang={lang} hi="इस ग्रह के बारे में" en="About this graha" />
@@ -348,7 +349,8 @@ function Bullet({
  * then one line to tend. Shown in place of the legacy bullet blocks; the upay
  * and the आधार chain still follow it (design.md §78).
  */
-function NarrativeReading({ lang, narrative }: { lang: Lang; narrative: NonNullable<KundaliGrahaCard['narrative']> }) {
+function NarrativeReading({ lang, card, narrative }: { lang: Lang; card: KundaliGrahaCard; narrative: NonNullable<KundaliGrahaCard['narrative']> }) {
+  const regional = regionalNarrative(lang, card, narrative.leadHi, narrative.leadEn);
   const { colors, typography, radii } = useTheme();
   return (
     <>
@@ -361,7 +363,7 @@ function NarrativeReading({ lang, narrative }: { lang: Lang; narrative: NonNulla
           lineHeight: 23,
         }}
       >
-        {contentByLang(lang, narrative.leadHi, narrative.leadEn)}
+        {regional?.lead ?? contentByLang(lang, narrative.leadHi, narrative.leadEn)}
       </Text>
       <View style={[styles.tendBox, { borderLeftColor: colors.saffron, backgroundColor: colors.saffronTint, borderRadius: radii.sm }]}>
         <Text
@@ -375,7 +377,7 @@ function NarrativeReading({ lang, narrative }: { lang: Lang; narrative: NonNulla
           <Text style={{ color: colors.saffronDeep, fontFamily: scriptBodyFont(lang, fontFamilies.interSemiBold) }}>
             {contentByLang(lang, 'एक बात का ध्यान: ', 'One thing to tend: ')}
           </Text>
-          {contentByLang(lang, narrative.tendHi, narrative.tendEn)}
+          {regional?.tend ?? contentByLang(lang, narrative.tendHi, narrative.tendEn)}
         </Text>
       </View>
     </>

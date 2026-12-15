@@ -60,6 +60,16 @@ try {
           throw error;
         });
         await page.evaluate(() => document.fonts.ready);
+        const saturn = {
+          gu: ['રોજિંદાં કામ', 'પંચમ અને ષષ્ઠ', 'સહનશક્તિ છે'],
+          kn: ['ದಿನನಿತ್ಯದ ಕೆಲಸ', 'ಪಂಚಮ ಮತ್ತು ಷಷ್ಠ', 'ಸಹಿಸಿಕೊಳ್ಳುವ ಶಕ್ತಿ'],
+          mr: ['रोजचं काम', 'पंचम आणि षष्ठ', 'सहनशक्ती आहे'],
+          te: ['రోజువారీ పని', 'పంచమ మరియు షష్ఠ', 'ఓర్పు ఉందని'],
+        }[lang];
+        if (saturn) {
+          const reading = await page.getByTestId('kundali-reading-saturn').innerText();
+          for (const phrase of saturn) assert.ok(reading.includes(phrase), `${lang} missing Saturn reading text: ${phrase}`);
+        }
         const done = await page.getByRole('button', { name: 'Done with Kundali explanation', exact: true }).boundingBox();
         assert.ok(done && done.x >= 0 && done.y >= 0 && done.x + done.width <= width + 1 && done.y + done.height <= height + 1, 'Sheet Done button is outside the viewport');
         await page.screenshot({ path: path.join(output, `${lang}-${size}-${width}-sheet.png`), fullPage: false });

@@ -12,20 +12,41 @@ the meaning or fluency of a translation.
 
 | Story numbers | Review in all four languages |
 | --- | --- |
-| 01–38, 89 | Narration rewritten against the Hindi manuscript and reference notes checked |
+| 01–45, 89 | Narration rewritten against the Hindi manuscript and reference notes checked |
 | 93 | Closing paragraph rewritten. Opening paragraphs and reference pending |
-| All other stories | Full comparison of narration and reference pending |
+| 46–88, 90–92 | Full comparison of narration and reference pending |
 
 For each story compare the narrator, speaker, action, sequence and concluding
 point with the manuscript. Check names, idioms and reference descriptions in
 context. Preserve the original quotation, chapter and story coordinates.
 Record the story numbers only after reading all four versions.
 
+For 39–45 the comparison included Bharata’s absence, Hanuman’s speech,
+Tara’s warning from Angada, the thirsty search party and Svayamprabha,
+Sampati’s relationship to Jatayu, the crow and the chudamani, and the end
+of enmity after the war. Corrected changes of speaker and kinship, mistaken
+names, and reversals such as hunger for thirst and fire for water.
+
+## Conditional and data-driven text
+
+- The Daan entry and ledger now localize saved tithi stamps, civil month
+  headings and the labour category without modifying saved data or CSV.
+- All nine graha reference descriptions and keyword lines have regional text.
+  In the explorer, report and Mahadasha guide, regional narrative text is
+  matched against the bilingual reading and its existing placement facts.
+  The age, review and calculation rules are unchanged.
+- Translated all 18 applicable narrative clauses in each language. Seven
+  grahas have lordship, six have combustion and five have retrograde clauses.
+  Rahu and Ketu have none.
+- Personal readings have four of 360 distinct lead and care pairs translated
+  in all four languages. These cover strong, friendly, neutral and weak Saturn
+  in house 6. The remaining 356 pairs still use the existing language fallback.
+  Continue with the other Saturn houses, the six other classical grahas and
+  the 12 distinct houses for each lunar node. Check other conditional screens,
+  including the reasons behind readings and the remaining guide copy.
+
 ## Other review
 
-- Check conditional and data-driven copy separately from literal label pairs.
-  The personal Kundali readings assembled from graha narratives and modifiers
-  still need regional prose. Keep calculation, age and review gates unchanged.
 - Run the regional Katha Maestro journey on a native device. Check wrapping,
   citation targets, bookmark and share text, and read-aloud voice selection.
 - Native editorial sign-off is separate from the comparisons recorded here.

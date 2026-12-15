@@ -11,6 +11,7 @@
  * Back on a step returns to the index (header, Android back and the iOS edge
  * swipe alike); Back on the index leaves the guide.
  */
+import { regionalNarrative } from '@/utils/regionalNarrative';
 import React, { useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -162,6 +163,8 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
   }
 
   const g: DashaGuide = guide;
+  const regional = regionalNarrative(lang, { graha: g.lord, house: g.house, basis: g.basis },
+    g.reading.hi.join(' '), g.reading.en.join(' '));
   const stepTitles: GuideText[] = [
     { hi: 'यह अवधि क्या है', en: 'What this period is' },
     { hi: `${GRAHA_NAMES_HI[g.lord]} का अर्थ`, en: `What ${GRAHA_NAMES_EN[g.lord]} stands for` },
@@ -432,11 +435,11 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
       </View>
       {warmCard(<>
         {eyebrow({ hi: 'आपके लिए इसका अर्थ', en: 'What this means for you' })}
-        {lines(g.reading).map((line, index) => bullet(line, `reading-${index}`, colors.ink))}
+        {(regional?.lead.split(/(?<=[।.!?])\s+/) ?? lines(g.reading)).map((line, index) => bullet(line, `reading-${index}`, colors.ink))}
         <View style={[s.tendBox, { backgroundColor: colors.saffronDeep, borderRadius: radii.sm }]}>
           <Text style={[s.smallBody, { color: colors.cardActiveFrom, fontFamily: bodyFont }]}>
             <Text style={{ color: colors.nightGold, fontFamily: scriptBodyFont(lang, fontFamilies.interSemiBold) }}>{contentByLang(lang, 'एक बात का ध्यान: ', 'One thing to tend: ')}</Text>
-            {m(g.tend)}
+            {regional?.tend ?? m(g.tend)}
           </Text>
         </View>
       </>, 'dasha-guide-reading')}
@@ -599,7 +602,7 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
                 <>
                   <View style={[s.quoteBox, { backgroundColor: colors.saffronDeep, borderRadius: radii.sm }]}>
                     <Text maxFontSizeMultiplier={1.25} style={[label, { color: colors.nightGold, fontSize: labelSize }]}>{contentByLang(lang, 'आपकी कुंडली का पाठ', 'Your chart’s reading')}</Text>
-                    <Text style={[s.quote, { color: colors.cardActiveFrom, fontFamily: bodyFont }]}>{m(g.chartQuestion.quote)}</Text>
+                    <Text style={[s.quote, { color: colors.cardActiveFrom, fontFamily: bodyFont }]}>{regional?.quote ?? m(g.chartQuestion.quote)}</Text>
                   </View>
                   <Text style={[s.smallBody, { color: colors.inkMuted, fontFamily: bodyFont, marginTop: 6 }]}>{m(g.chartQuestion.caveat)}</Text>
                   {g.chartQuestion.prashnaPurpose && (

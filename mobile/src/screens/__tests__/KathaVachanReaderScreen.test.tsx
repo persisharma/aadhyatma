@@ -2,6 +2,27 @@ import React, * as mockReact from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
 import { Dimensions, FlatList, StyleSheet, Text, View as mockView } from 'react-native';
 
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { FontScaleProvider } from '@/contexts/FontScaleContext';
+import { ThemeProvider } from '@/theme/ThemeContext';
+import { typography } from '@/theme/typography';
+import { fontScaleFactor, type FontScale } from '@/theme/fontScale';
+import * as katha from '@/data/katha-vachan';
+import PrevChapterCard from '@/components/PrevChapterCard';
+import NextChapterCard from '@/components/NextChapterCard';
+import { contentByLang } from '@/utils/localize';
+import { kathaBody, kathaReference, getKathaChapter, KATHA_VACHAN } from '@/data/katha-vachan';
+import { GitaLanguageProvider, type Lang } from '@/data/gita/language';
+import { BookmarksProvider, useBookmarks } from '@/contexts/BookmarksContext';
+import { ReadingProgressProvider, useReadingProgress } from '@/contexts/ReadingProgressContext';
+import ShareButton from '@/components/ShareButton';
+import { ShareProvider, useShare, isShareableProse } from '@/utils/shareVerse';
+import BookmarkButton from '@/components/BookmarkButton';
+import ReaderPageCounter from '@/components/ReaderPageCounter';
+import KathaVachanReaderScreen from '../KathaVachanReaderScreen';
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import type { HomeStackParamList } from '@/navigation/types';
+
 jest.mock('expo-haptics', () => ({
   ImpactFeedbackStyle: { Light: 'Light', Medium: 'Medium' },
   impactAsync: jest.fn(() => Promise.resolve()),
@@ -37,33 +58,15 @@ jest.mock('expo-linear-gradient', () => {
   };
 });
 
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { FontScaleProvider } from '@/contexts/FontScaleContext';
-import { ThemeProvider } from '@/theme/ThemeContext';
-import { typography } from '@/theme/typography';
-import { fontScaleFactor, type FontScale } from '@/theme/fontScale';
-import * as katha from '@/data/katha-vachan';
-import PrevChapterCard from '@/components/PrevChapterCard';
-import NextChapterCard from '@/components/NextChapterCard';
-import { contentByLang } from '@/utils/localize';
-import { kathaBody, kathaReference, getKathaChapter, KATHA_VACHAN } from '@/data/katha-vachan';
-import { GitaLanguageProvider, type Lang } from '@/data/gita/language';
-import { BookmarksProvider, useBookmarks } from '@/contexts/BookmarksContext';
-import { ReadingProgressProvider, useReadingProgress } from '@/contexts/ReadingProgressContext';
-import { ShareProvider } from '@/utils/shareVerse';
-import BookmarkButton from '@/components/BookmarkButton';
-import ReaderPageCounter from '@/components/ReaderPageCounter';
-import KathaVachanReaderScreen from '../KathaVachanReaderScreen';
-import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import type { HomeStackParamList } from '@/navigation/types';
-
 type Props = NativeStackScreenProps<HomeStackParamList, 'KathaVachanReader'>;
 const navigation = { goBack: jest.fn(), replace: jest.fn(), navigate: jest.fn() } as unknown as Props['navigation'];
 const group = getKathaChapter(4);
 const route: Props['route'] = { key: 'reader', name: 'KathaVachanReader', params: { chapter: 4, initialIndex: 99 } };
 let bookmarks: ReturnType<typeof useBookmarks>;
 let progress: ReturnType<typeof useReadingProgress>;
+let sharing: ReturnType<typeof useShare>;
 function State() {
+  sharing = useShare();
   bookmarks = useBookmarks();
   progress = useReadingProgress();
   return null;
@@ -78,7 +81,7 @@ test.each(cases)('opens and bookmarks the saved story at compact width under $la
   let tree!: TestRenderer.ReactTestRenderer;
   function render(reader: boolean) {
     return <FontScaleProvider><ThemeProvider><GitaLanguageProvider initialLang={lang}><ReadingProgressProvider><BookmarksProvider>
-      <State /><ShareProvider>{reader && <KathaVachanReaderScreen navigation={navigation} route={route} />}</ShareProvider>
+      <ShareProvider><State />{reader && <KathaVachanReaderScreen navigation={navigation} route={route} />}</ShareProvider>
     </BookmarksProvider></ReadingProgressProvider></GitaLanguageProvider></ThemeProvider></FontScaleProvider>;
   }
   await act(async () => { tree = TestRenderer.create(render(false)); });
@@ -94,6 +97,24 @@ test.each(cases)('opens and bookmarks the saved story at compact width under $la
   expect(StyleSheet.flatten(body?.props.style).fontSize).toBe(Math.round(typography.meaning.fontSize * fontScaleFactor(scale)));
   expect(tree.root.findByType(FlatList).props.getItemLayout(null, 0).length).toBe(320);
   expect(texts).toContain(kathaReference(story, edition));
+  const share = jest.spyOn(sharing, 'share').mockResolvedValue(undefined);
+  // Capture the reader's payload before the platform share picker opens.
+  await act(async () => tree.update(render(true)));
+  act(() => tree.root.findByType(ShareButton).props.onPress());
+  expect(share).toHaveBeenCalledTimes(1);
+  const [payload, language] = share.mock.calls[0];
+  expect(language).toBe(edition);
+  if (!isShareableProse(payload)) throw Error('Expected the complete prose story');
+  const scope = payload.scopes[0];
+  expect(scope.id).toBe(story.id);
+  expect(contentByLang(language, scope.titleHi!, scope.titleEn!)).toBe(contentByLang(edition, story.titleHi, story.titleHi));
+  const lines = scope.blocks.map(block => (language !== 'hi' && language !== 'en' && block[language]) || contentByLang(language, block.hi, block.en || block.hi));
+  const expected = [...kathaBody(story, edition)];
+  if (story.verseRef && story.verseIndex !== undefined) {
+    expected.splice(story.verseIndex + 1, 0, contentByLang(edition, story.verseRef, story.verseRef));
+  }
+  expect(lines).toEqual([...expected, kathaReference(story, edition)]);
+  share.mockRestore();
   const reading = tree.root.findAll(node => node.props.testID === 'katha-reading-katha-15' && !!node.props.onPress)[0];
   expect(reading.props.accessibilityRole).toBe('link');
   expect(reading.findByType(Text).props.children).toBe(contentByLang(edition, story.verseRef!, story.verseRef!));

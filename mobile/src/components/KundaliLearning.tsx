@@ -1,3 +1,4 @@
+import { regionalNarrative } from '@/utils/regionalNarrative';
 import { dynamicLabel } from '@/utils/dynamicLabel';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
@@ -64,11 +65,12 @@ function PersonalReading({ card }: { card: KundaliGrahaCard | undefined }) {
   const [why, setWhy] = useState(false);
   if (!card) return null;
   const paragraph = readingParagraph(card);
+  const regional = regionalNarrative(ui.lang, card, paragraph.hi, paragraph.en);
   return <View testID={`kundali-reading-${card.graha}`} style={styles.block}>
     <Text style={ui.label}>{pick(ui.lang, { hi: 'इस स्थिति का अर्थ', en: 'What this placement suggests', gu: 'આ સ્થિતિનો અર્થ', kn: 'ಈ ಸ್ಥಾನದ ಅರ್ಥ', mr: 'या स्थितीचा अर्थ', te: 'ఈ స్థితి అర్థం' })}</Text>
     <Text style={[ui.label, { color: ui.colors.ink }]}>{ui.c(card.toneLabelHi, card.toneLabelEn)}</Text>
-    <Text style={ui.body}>{ui.m(paragraph.hi, paragraph.en)}</Text>
-    {!!paragraph.careHi && <><Text style={ui.label}>{pick(ui.lang, { hi: 'किस पर ध्यान दें', en: 'What to pay attention to', gu: 'શેનું ધ્યાન રાખવું', kn: 'ಯಾವುದರತ್ತ ಗಮನ ಕೊಡಬೇಕು', mr: 'कशाकडे लक्ष द्यावे', te: 'దేనిపై దృష్టి పెట్టాలి' })}</Text><Text style={ui.body}>{ui.m(paragraph.careHi, paragraph.careEn)}</Text></>}
+    <Text style={ui.body}>{regional?.lead ?? ui.m(paragraph.hi, paragraph.en)}</Text>
+    {!!paragraph.careHi && <><Text style={ui.label}>{pick(ui.lang, { hi: 'किस पर ध्यान दें', en: 'What to pay attention to', gu: 'શેનું ધ્યાન રાખવું', kn: 'ಯಾವುದರತ್ತ ಗಮನ ಕೊಡಬೇಕು', mr: 'कशाकडे लक्ष द्यावे', te: 'దేనిపై దృష్టి పెట్టాలి' })}</Text><Text style={ui.body}>{regional?.tend ?? ui.m(paragraph.careHi, paragraph.careEn)}</Text></>}
     <Pressable testID={`kundali-why-${card.graha}`} accessibilityRole="button" accessibilityState={{ expanded: why }} onPress={() => setWhy(value => !value)} style={styles.action}>
       <Text style={ui.label}>{pick(ui.lang, { hi: 'ऐसा क्यों कहा?', en: 'Why this reading?', gu: 'આવું કેમ કહેવાયું?', kn: 'ಹೀಗೆ ಹೇಳಲು ಕಾರಣವೇನು?', mr: 'असे का म्हटले?', te: 'ఇలా ఎందుకు చెప్పారు?' })} {why ? '−' : '+'}</Text>
     </Pressable>
