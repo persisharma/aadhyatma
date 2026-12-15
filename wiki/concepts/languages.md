@@ -44,6 +44,9 @@ confirming Noto Serif Kannada renders U+0C81/U+0CBC.
 - `pick(lang, {hi,en,gu,kn,mr,te})` selects authored UI prose for all six languages.
 - `contentByLang(lang, hi, en)` looks up the exact pair in `regionalLabels` and `regionalText` before
   using the existing script fallback for unlisted titles and terms.
+- Sanatan Parichay indexes each published lesson's regional title and name alongside
+  its original aliases. The hub uses translated groups, filters, counts and reading
+  times. This coverage does not extend to every paragraph of lesson prose.
 - `verseMeaningByLang(lang, row)` passes regional meanings to `meaningByLang`.
   Hindi and English keep their original glosses. Check the offline edition before falling back. Without a reader override, missing Gujarati, Kannada and Telugu
   fields use Hindi in the selected script. Missing Marathi fields use Hindi.

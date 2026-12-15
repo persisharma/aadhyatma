@@ -1754,3 +1754,5 @@ The feed publisher renews the 60-day Instagram token weekly and keeps the newest
 ## [2026-12-15] ingest | Android selected-language rendering, Library reader routes and keyboard-aware Back checks in concepts/languages.md and runbooks/e2e-verification.md
 
 ## [2026-12-15] ingest | Panchang location search resets after selection and Android Search Back targets the app control
+
+## [2026-12-16] ingest | Sanatan Parichay regional lesson labels, search aliases and hub counts in concepts/languages.md
