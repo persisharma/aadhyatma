@@ -94,7 +94,16 @@ export function ReadingProgressProvider({ children }: { children: React.ReactNod
   const [loadState, setLoadState] = useState<LoadState>('loading');
   const manualRead = useRef<(() => void) | null>(null);
   const retryRead = useCallback(() => manualRead.current?.(), []);
-  const { logRead } = useUserActivity();
+  const { logRead, rememberReading } = useUserActivity();
+  const remember = useRef(rememberReading);
+  remember.current = rememberReading;
+  // Preserve a same-day finish from an older installation before replacing
+  // its only evidence. Do not manufacture activity for previous days.
+  const preserve = useCallback((entry?: ReadingProgress) => {
+    if (entry && toDateKey(new Date(entry.updatedAt)) === toDateKey(new Date())) {
+      remember.current?.(entry);
+    }
+  }, []);
   // Ref mirrors keep the mutators identity-stable (same pattern as
   // UserActivityContext's activityRef). Every reader screen puts setProgress
   // in its persist-effect deps, so a setProgress that depended on `progress`
@@ -162,20 +171,16 @@ export function ReadingProgressProvider({ children }: { children: React.ReactNod
       const existing = current[key];
       if (existing && existing.verseIndex === entry.verseIndex) {
         if (toDateKey(new Date(existing.updatedAt)) === toDateKey(new Date(entry.updatedAt))) {
-          // Same page, same day → hard no-op. Do NOT refresh `updatedAt`:
-          // routine/sadhana completion and its doneAt timestamp are derived
-          // LIVE from getProgress()'s max-updatedAt entry (routine/units.ts,
-          // useSadhanaToday), so bumping a sibling chapter's entry on a mere
-          // re-open flips which entry is "latest" and un-completes items
-          // finished earlier today. (A recency-bump variant shipped briefly
-          // for the retired Home continue-reading card — design.md §49.)
+          // Same page, same day: reopening must not inflate activity.
           return;
         }
       }
+      preserve(existing);
       persist({ ...current, [key]: entry });
       logReadRef.current(entry.sourceId);
+      remember.current?.(entry);
     },
-    [persist]
+    [persist, preserve]
   );
 
   const clearProgress = useCallback(
@@ -186,10 +191,13 @@ export function ReadingProgressProvider({ children }: { children: React.ReactNod
       const keys = Object.keys(current).filter((k) => current[k].sourceId === sid);
       if (keys.length === 0) return;
       const next = { ...current };
-      for (const k of keys) delete next[k];
+      for (const k of keys) {
+        preserve(current[k]);
+        delete next[k];
+      }
       persist(next);
     },
-    [persist]
+    [persist, preserve]
   );
 
   const clearChapterProgress = useCallback(
@@ -199,10 +207,11 @@ export function ReadingProgressProvider({ children }: { children: React.ReactNod
       const key = progressKey(canonicalSourceId(sourceId), chapter);
       if (!(key in current)) return;
       const next = { ...current };
+      preserve(current[key]);
       delete next[key];
       persist(next);
     },
-    [persist]
+    [persist, preserve]
   );
 
   const getProgress = useCallback(

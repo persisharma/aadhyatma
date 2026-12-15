@@ -1,3 +1,4 @@
+import PracticeHero from '@/components/PracticeHero';
 import React, * as mockReact from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
 import { Pressable as mockPressable, Text as mockText, View as mockView } from 'react-native';
@@ -13,13 +14,14 @@ const mockMark = jest.fn(), mockUndo = jest.fn(), mockRead = jest.fn(), mockNavi
 let mockLang: Lang = 'en';
 const item: RoutineItem = { id: 'chalisa', kind: 'section', sourceId: 'hanuman-chalisa' };
 const entry = { key: 'daily:chalisa', item, display: { titleHi: 'हनुमान चालीसा', titleEn: 'Hanuman Chalisa', subHi: 'पूरा पाठ', subEn: 'Whole text' }, done: false, doneMode: null as 'manual' | 'auto' | null };
+let mockCards: object[] = [];
 let mockToday = { entries: [entry], doneCount: 0, total: 1, hasRoutine: true };
 jest.mock('@react-navigation/native', () => ({ useNavigation: () => ({ navigate: mockNavigate }) }));
 jest.mock('@/data/gita/language', () => ({ useGitaLanguage: () => ({ lang: mockLang }) }));
 jest.mock('@/contexts/RoutineContext', () => ({ useRoutines: () => ({ markManualDone: mockMark, unmarkManualDone: mockUndo }) }));
 jest.mock('@/contexts/UserActivityContext', () => ({ useUserActivity: () => ({ currentStreak: () => 8 }) }));
 jest.mock('@/data/routine/useRoutineToday', () => ({ useRoutineToday: () => mockToday }));
-jest.mock('@/data/sadhana/useSadhanaToday', () => ({ useSadhanaToday: () => [] }));
+jest.mock('@/data/sadhana/useSadhanaToday', () => ({ useSadhanaToday: () => mockCards }));
 jest.mock('@/navigation/entryRoutes', () => ({ navigateToRoutineItem: (...args: unknown[]) => mockRead(...args) }));
 jest.mock('@/components/SankalpTodayCard', () => () => null);
 jest.mock('@/components/PracticeSeal', () => () => null);
@@ -39,6 +41,7 @@ function render() {
 }
 const textOf = (tree: TestRenderer.ReactTestRenderer) => tree.root.findAllByType(mockText).map(n => n.props.children).flat(Infinity).join(' ');
 beforeEach(() => {
+  mockCards = [];
   jest.clearAllMocks(); mockLang = 'en';
   mockToday = { entries: [{ ...entry }], doneCount: 0, total: 1, hasRoutine: true };
 });
@@ -91,4 +94,23 @@ it('maps all declared deities to published R2 entries and unknown items to scrip
   }
   expect(practiceArtwork(item).stem).toBe('hanuman-sita');
   expect(practiceArtwork({ ...item, sourceId: 'unknown' }).stem).toBe('category-granth-open-scripture');
+});
+
+test('practice hero counts each eligible Sankalp once alongside scheduled routine items', () => {
+  mockToday = { entries: [entry], doneCount: 0, total: 1, hasRoutine: true };
+  mockCards = [
+    { program: { id: 'ready' }, status: { kind: 'active' }, allItemsDoneToday: true },
+    { program: { id: 'open' }, status: { kind: 'active' }, allItemsDoneToday: false },
+    { program: { id: 'done' }, status: { kind: 'done-today' } },
+    { program: { id: 'last' }, status: { kind: 'completed' }, finishedToday: true },
+    { program: { id: 'past' }, status: { kind: 'completed' } },
+    { program: { id: 'later' }, status: { kind: 'waiting' } },
+  ];
+  const mixed = render();
+  expect(mixed.root.findByType(PracticeHero).props).toMatchObject({doneCount: 3, total: 5});
+  act(() => mixed.unmount());
+  mockToday = { entries: [], doneCount: 0, total: 0, hasRoutine: false };
+  const solo = render();
+  expect(solo.root.findByType(PracticeHero).props).toMatchObject({doneCount: 3, total: 4});
+  act(() => solo.unmount());
 });

@@ -56,13 +56,13 @@ async function pressEpisode(tree: TestRenderer.ReactTestRenderer, id: string) {
 }
 const trees: TestRenderer.ReactTestRenderer[] = [];
 function mount(params: any = { comicId: 'balakanda-v1' }, Component = Screen, onBack = jest.fn()) {
-  let focus = () => {};
-  const navigation = { goBack: onBack, navigate: jest.fn(), addListener: (_event: string, listener: () => void) => { focus = listener; return () => {}; } };
+  let blur = () => {};
+  const navigation = { goBack: onBack, navigate: jest.fn(), addListener: (_event: string, listener: () => void) => { blur = listener; return () => {}; } };
   const props = { navigation, route: { params } };
   let tree!: TestRenderer.ReactTestRenderer;
   act(() => { tree = TestRenderer.create(<Component {...props} />); });
   trees.push(tree);
-  return { tree, props, navigation, focus: () => focus(), find: (testID: string) => tree.root.findByProps({ testID }) };
+  return { tree, props, navigation, blur: () => blur(), find: (testID: string) => tree.root.findByProps({ testID }) };
 }
 afterEach(() => { trees.splice(0).forEach(tree => act(() => tree.unmount())); mockLang = 'hi'; mockLarge = false; });
 test('29 native episode cards open the selected scene in the reader', async () => {
@@ -239,7 +239,7 @@ test.each([false, true])('failed page six save then Back resumes six (storage st
   await storage.clear();
   const shelf = mount({ comicId }, Shelf);
   await act(async () => {});
-  const reader = mount({ comicId }, Screen, jest.fn(shelf.focus));
+  const reader = mount({ comicId }, Screen, jest.fn());
   act(() => reader.find('comic-progress').props.onJump(3));
   await act(async () => {});
   const previous = await storage.getItem(positionKey);
@@ -262,7 +262,7 @@ test.each([false, true])('failed page six save then Back resumes six (storage st
   jest.isolateModules(() => { coldRead = require('@/data/comicBooks/position').readComicPosition; });
   expect((await coldRead(comicId, book))?.panelId).toBe(comicPages(book)[persistent ? 2 : 5].panel.id);
   if (persistent) {
-    await act(async () => { shelf.focus(); });
+    await pressEpisode(shelf.tree, target.episodeId);
     expect(JSON.parse(await storage.getItem(positionKey)).panelId).toBe(target.panelId);
   }
 });
@@ -281,7 +281,6 @@ test('a slow retry allows immediate Resume and independent Ayodhya saves; newest
   storage.setItem.mockImplementationOnce((k: string, v: string) => new Promise<void>(resolve => {
     finish = () => { write(k, v); resolve(); };
   }));
-  await act(async () => { shelf.focus(); });
   await pressEpisode(shelf.tree, comicPages(book)[5].episode.id);
   expect(shelf.navigation.navigate.mock.lastCall[1].panelId).toBe(comicPages(book)[5].panel.id);
   act(() => { advance(6); advance(7); });
@@ -293,4 +292,17 @@ test('a slow retry allows immediate Resume and independent Ayodhya saves; newest
     .toBe(comicPages(getComicBook(otherId))[3].panel.id);
   await act(async () => { finish(); });
   expect(JSON.parse(await storage.getItem(positionKey)).panelId).toBe(comicPages(book)[7].panel.id);
+});
+
+test('leaving the episode list cancels an outstanding saved-panel read', async () => {
+  await storage.clear();
+  const shelf = mount({ comicId }, Shelf);
+  let finish!: () => void;
+  storage.getItem.mockImplementationOnce(() => new Promise<void>(resolve => { finish = resolve; }));
+  const tap = shelf.tree.root.find(node => node.type === ('Pressable' as any) && node.props.testID === 'comic-episode-bk-06');
+  const pending = tap.props.onPress();
+  shelf.blur();
+  finish();
+  await pending;
+  expect(shelf.navigation.navigate).not.toHaveBeenCalled();
 });

@@ -92,7 +92,7 @@ export default function PageJumpSheet({ current, total, titles, onClose, onOpen 
       return <Pressable key={number} testID={`page-jump-page-${number}`}
         onLayout={windowed ? undefined : event => { positions.current.set(number, event.nativeEvent.layout.y); if (active) revealSelection(); }}
         accessibilityRole="button" accessibilityLabel={named ? `${pick(lang, PAGE)} ${number}. ${titles[number - 1]}` : `${pick(lang, PAGE)} ${number}`}
-        accessibilityState={{ selected: active }} onPress={() => setInput(String(number))}
+        accessibilityState={{ selected: active }} onPress={() => { pendingPage.current = number; setInput(String(number)); }}
         style={[named ? styles.row : styles.cell, windowed && {
           position: 'absolute', left: ((number - 1) % columns) * (cellWidth + 8),
           top: Math.floor((number - 1) / columns) * stride, width: cellWidth, height: stride - 8, paddingHorizontal: 4,
