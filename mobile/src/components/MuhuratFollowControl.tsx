@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, isRescriptLang } from '@/utils/localize';
 import { scriptTitleFont } from '@/utils/langType';
 import VratReminderSheet, { type DayOfOption } from '@/components/VratReminderSheet';
@@ -194,11 +195,11 @@ export default function MuhuratFollowControl({
         dayOfLabel={{ hi: 'मुहूर्त के दिन', en: 'On the day' }}
         footnote={
           bestWindow
-            ? contentByLang(
+            ? dynamicLabel(
                 lang,
                 `सूचना मुहूर्त से पहले ही आएगी — यहाँ मुहूर्त ${formatClock(bestWindow.start)} है।`,
-                `The notice always lands before the window — here it opens at ${formatClock(bestWindow.start)}.`
-              )
+                `The notice always lands before the window — here it opens at ${formatClock(bestWindow.start)}.`,
+              'notice', formatClock(bestWindow.start))
             : undefined
         }
       />

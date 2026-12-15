@@ -9,6 +9,7 @@ import { backLabel } from '@/utils/a11yLabels';
 import { orderTitlesByLanguage } from '@/utils/titleByLanguage';
 import { getPurposeMeta } from '@/data/purposes';
 import { causeForPurpose } from '@/data/daan';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang } from '@/utils/localize';
 import { scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 import { fontFamilies } from '@/theme/typography';
@@ -157,7 +158,8 @@ export default function PurposeListScreen({ navigation, route }: Props) {
               <View style={{ marginRight: 12 }}><StoryIcon name="daan" size={36} /></View>
               <View style={{ flex: 1 }}>
                 <Text style={{ fontFamily: scriptTitleFont(lang, fontFamilies.devanagari), fontSize: 14.5, color: colors.ink }}>
-                  {contentByLang(lang, `${daanCause.nameHi} — इसका दान`, `${daanCause.nameEn} — the daan for it`)}
+                  {dynamicLabel(lang, `${daanCause.nameHi} — इसका दान`, `${daanCause.nameEn} — the daan for it`,
+                    'donation', contentByLang(lang, daanCause.nameHi, daanCause.nameEn))}
                 </Text>
                 <Text style={{ fontFamily: scriptBodyFont(lang, fontFamilies.devanagari), fontSize: 12, color: colors.inkMuted, marginTop: 2 }}>
                   {contentByLang(lang, 'महत्व से आरम्भ — दान-पुण्य', 'Begins with why — Daan Punya')}

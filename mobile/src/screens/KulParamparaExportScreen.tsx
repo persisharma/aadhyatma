@@ -14,6 +14,7 @@ import { kulParamparaExportFilename, shareKulParamparaFile } from '@/panchang/ku
 import { relationLabels } from '@/panchang/pitruSmaran';
 import { getTempleById } from '@/data/theerth/temples';
 import { useTheme } from '@/theme/ThemeContext';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, isRescriptLang } from '@/utils/localize';
 import { transliterateDevanagari } from '@/utils/transliterate';
 import { scriptBodyFont, scriptTitleFont } from '@/utils/langType';
@@ -73,11 +74,11 @@ export default function KulParamparaExportScreen({ navigation }: Props) {
     }
     list.push({
       k: contentByLang(lang, 'जन्म तिथियाँ', 'Janma tithis'),
-      v: contentByLang(lang, `${roster.people.length} सदस्य`, `${roster.people.length} people`),
+      v: dynamicLabel(lang, `${roster.people.length} सदस्य`, `${roster.people.length} people`, 'people', roster.people.length),
     });
     list.push({
       k: contentByLang(lang, 'पितृ तिथियाँ', 'Pitru tithis'),
-      v: contentByLang(lang, `${entries.length} प्रविष्टि`, `${entries.length} entries`),
+      v: dynamicLabel(lang, `${entries.length} प्रविष्टि`, `${entries.length} entries`, 'entries', entries.length),
     });
     return list;
     // eslint-disable-next-line react-hooks/exhaustive-deps

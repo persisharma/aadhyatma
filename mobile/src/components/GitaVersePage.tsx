@@ -5,13 +5,8 @@ import AutoSlideScrollView from '@/components/AutoSlideScrollView';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
 import { LANGUAGES, useGitaLanguage } from '@/data/gita/language';
-import {
-  verseLinesByLang,
-  commentaryByLang,
-  meaningSourceLang,
-  contentByLang,
-  pick,
-} from '@/utils/localize';
+import { dynamicLabel } from '@/utils/dynamicLabel';
+import { verseLinesByLang, commentaryByLang, meaningSourceLang, pick } from '@/utils/localize';
 import { verseToken, meaningToken, scriptBodyFont, scriptTitleFont, pillTextStyle } from '@/utils/langType';
 import type { GitaVerse } from '@/data/gita';
 import { getReaderBackground } from '@/data/backgrounds';
@@ -74,11 +69,10 @@ export default function GitaVersePage({ continuous=false, verse, sourceId, width
   });
 
   const reference = verse.scriptureRef ?? `${verse.chapter}.${verse.number}`;
-  const pillText = contentByLang(
+  const pillText = dynamicLabel(
     lang,
     `श्लोक · ${reference}`,
-    `Shloka · ${reference}`
-  );
+    `Shloka · ${reference}`, 'verseLabel', reference);
 
   // Meaning body styling follows the meaning's SOURCE language (kn meaning is English),
   // while verse lines below follow the display script. inkSoft for Devanagari-origin

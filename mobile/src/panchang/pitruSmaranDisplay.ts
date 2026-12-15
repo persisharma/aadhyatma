@@ -3,6 +3,7 @@
 // detail, overview and More-row subtitle cannot drift apart.
 
 import type { Lang } from '@/data/gita/language';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, pick } from '@/utils/localize';
 import { transliterateDevanagari } from '@/utils/transliterate';
 import { relationLabels, tithiRuleLabel, type SmaranEntry } from './pitruSmaran';
@@ -68,7 +69,7 @@ export function relativeDayLabel(date: Date, from: Date, lang: Lang): string {
   const days = daysUntil(date, from);
   if (days <= 0) return contentByLang(lang, 'आज', 'today');
   if (days === 1) return contentByLang(lang, 'कल', '1d');
-  return contentByLang(lang, `${days}द`, `${days}d`);
+  return dynamicLabel(lang, `${days}द`, `${days}d`, 'shortDays', days);
 }
 
 /** `आज` / `कल` / `173 दिन में` — the detail-hero "in N days" phrasing. */
@@ -76,7 +77,7 @@ export function inDaysLabel(date: Date, from: Date, lang: Lang): string {
   const days = daysUntil(date, from);
   if (days <= 0) return contentByLang(lang, 'आज', 'Today');
   if (days === 1) return contentByLang(lang, 'कल', 'Tomorrow');
-  return contentByLang(lang, `${days} दिन में`, `in ${days} days`);
+  return dynamicLabel(lang, `${days} दिन में`, `in ${days} days`, 'inDays', days);
 }
 
 /** The caption line under a person row: tithi in words, or the unknown-tithi form. */

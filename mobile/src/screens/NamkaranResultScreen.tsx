@@ -29,6 +29,7 @@ import { useNamkaran } from '@/panchang/useNamkaran';
 import { useNamkaranShortlist } from '@/panchang/useNamkaranShortlist';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, meaningByLang } from '@/utils/localize';
 import { indicSafeTag, pillTextStyle, scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 
@@ -160,7 +161,7 @@ function NamkaranResultContent({ navigation, route, result }: Props & { result: 
         {(['all', 'boy', 'girl'] as const).map((value) => <FilterButton key={value} selected={gender === value} label={value === 'all' ? contentByLang(lang, 'सभी', 'All') : value === 'boy' ? contentByLang(lang, 'बालक', 'Boy') : contentByLang(lang, 'बालिका', 'Girl')} accessibilityLabel={`Filter names: ${value}`} onPress={() => setGender(value)} />)}
       </View>
       <View style={styles.filters}>
-        {(['all', 2, 3, 4] as const).map((value) => <FilterButton key={value} selected={count === value} label={value === 'all' ? contentByLang(lang, 'सभी लंबाई', 'Any length') : value === 4 ? contentByLang(lang, '४+ अक्षर', '4+ syllables') : contentByLang(lang, `${value} अक्षर`, `${value} syllables`)} accessibilityLabel={`Filter name length: ${value}`} onPress={() => setCount(value)} />)}
+        {(['all', 2, 3, 4] as const).map((value) => <FilterButton key={value} selected={count === value} label={value === 'all' ? contentByLang(lang, 'सभी लंबाई', 'Any length') : value === 4 ? contentByLang(lang, '४+ अक्षर', '4+ syllables') : dynamicLabel(lang, `${value} अक्षर`, `${value} syllables`, 'syllables', value)} accessibilityLabel={`Filter name length: ${value}`} onPress={() => setCount(value)} />)}
       </View>
       {loadingNames ? <ActivityIndicator color={colors.saffronDeep} accessibilityLabel="Loading Namkaran names" /> : null}
       {nameError ? <Text style={[styles.empty, { color: colors.avoidDeep }]}>{contentByLang(lang, 'नाम-संग्रह लोड नहीं हुआ। फिर प्रयास करें।', 'The name corpus could not be loaded. Try again.')}</Text> : null}
@@ -304,7 +305,8 @@ function RashiSoundsCard({ rashiIndex, lang, currentCharanas, onOpenCharana, onO
 function CandidateRow({ candidate, lang, onPress }: { candidate: CharanaCandidate; lang: Lang; onPress: () => void }) {
   const { colors, typography } = useTheme();
   const syllable = candidate.entry.syllables[0];
-  return <ListCard testID="namkaran-candidate-row" leading={<CardThumb><Text style={{ color: colors.saffronDeep, fontFamily: fontFamilies.devanagariBold, fontSize: 20 }}>{syllable.hi}</Text></CardThumb>} onPress={onPress} accessibilityLabel={`${formatWindow(candidate)}. ${NAKSHATRA_NAMES_EN[candidate.entry.nakshatraIndex]}, pada ${candidate.entry.pada}, ${syllable.latin}. Open namakshar.`}><Text style={[styles.window, { color: colors.saffronDeep }]}>{formatWindow(candidate)}</Text><Text style={{ color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 15 }}>{contentByLang(lang, `${NAKSHATRA_NAMES_HI[candidate.entry.nakshatraIndex]} · पद ${candidate.entry.pada} → ${syllable.hi}`, `${NAKSHATRA_NAMES_EN[candidate.entry.nakshatraIndex]} · Pada ${candidate.entry.pada} → ${syllable.latin}`)}</Text></ListCard>;
+  return <ListCard testID="namkaran-candidate-row" leading={<CardThumb><Text style={{ color: colors.saffronDeep, fontFamily: fontFamilies.devanagariBold, fontSize: 20 }}>{syllable.hi}</Text></CardThumb>} onPress={onPress} accessibilityLabel={`${formatWindow(candidate)}. ${NAKSHATRA_NAMES_EN[candidate.entry.nakshatraIndex]}, pada ${candidate.entry.pada}, ${syllable.latin}. Open namakshar.`}><Text style={[styles.window, { color: colors.saffronDeep }]}>{formatWindow(candidate)}</Text><Text style={{ color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 15 }}>{dynamicLabel(lang, `${NAKSHATRA_NAMES_HI[candidate.entry.nakshatraIndex]} · पद ${candidate.entry.pada} → ${syllable.hi}`, `${NAKSHATRA_NAMES_EN[candidate.entry.nakshatraIndex]} · Pada ${candidate.entry.pada} → ${syllable.latin}`,
+    'starPada', contentByLang(lang, NAKSHATRA_NAMES_HI[candidate.entry.nakshatraIndex], NAKSHATRA_NAMES_EN[candidate.entry.nakshatraIndex]), candidate.entry.pada, contentByLang(lang, syllable.hi, syllable.latin))}</Text></ListCard>;
 }
 
 function NameRow({ name, lang, shortlisted, onOpen, onToggle }: { name: NameRecord; lang: Lang; shortlisted: boolean; onOpen: () => void; onToggle: () => void }) {

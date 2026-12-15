@@ -6,7 +6,8 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useTheme } from '@/theme/ThemeContext';
 import { spacing } from '@/theme/spacing';
 import { useGitaLanguage } from '@/data/gita/language';
-import { contentByLang } from '@/utils/localize';
+import { dynamicLabel } from '@/utils/dynamicLabel';
+import { contentByLang, pick } from '@/utils/localize';
 import { orderTitlesByLanguage } from '@/utils/titleByLanguage';
 import { VIDHI_ENTRIES, type VidhiEntry } from '@/data/vidhi';
 import { isRecurringVidhi } from '@/data/vidhi/recurrence';
@@ -72,21 +73,21 @@ function VidhiCard({ entry, onPress }: { entry: VidhiEntry; onPress: () => void 
   const { primary, secondary } = orderTitlesByLanguage(lang, entry.titleHi, entry.titleEn, CARD_TITLE_SIZES);
   const iconKey = entry.deities.map(deityIconKeyFor).find(Boolean);
   const hasKatha = entry.steps.some((step) => step.ref?.kind === 'katha');
-  const sub = contentByLang(
+  const sub = dynamicLabel(
     lang,
     `${entry.steps.length} चरण · लगभग ${entry.durationHintMin} मिनट${hasKatha ? ' · कथा सहित' : ''}`,
-    `${entry.steps.length} steps · About ${entry.durationHintMin} min${hasKatha ? ' · with katha' : ''}`
-  );
+    `${entry.steps.length} steps · About ${entry.durationHintMin} min${hasKatha ? ' · with katha' : ''}`,
+    'stepHint', entry.steps.length, entry.durationHintMin, hasKatha ? pick(lang, { hi: '', en: '', gu: ' · કથા સાથે', kn: ' · ಕಥೆಯೊಂದಿಗೆ', mr: ' · कथेसह', te: ' · కథతో' }) : '');
 
   return (
     <ListCard
       onPress={onPress}
       testID={`vidhi-card-${entry.id}`}
-      accessibilityLabel={contentByLang(
+      accessibilityLabel={dynamicLabel(
         lang,
         `${entry.titleHi}। ${entry.steps.length} चरण। खोलने के लिए टैप करें।`,
-        `${entry.titleEn}. ${entry.steps.length} steps. Tap to open.`
-      )}
+        `${entry.titleEn}. ${entry.steps.length} steps. Tap to open.`,
+        'tap', contentByLang(lang, entry.titleHi, entry.titleEn), entry.steps.length)}
       leading={
         <CardThumb>
           {/* The first tagged deity's painted art; the Puja Vidhi art for an untagged vidhi. */}

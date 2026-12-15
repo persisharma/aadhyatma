@@ -22,6 +22,7 @@ import type { Graha } from '@/panchang/kundali';
 import type { KundaliEmptyHouses, KundaliGrahaCard, KundaliGrahaTone } from '@/panchang/kundaliReportModel';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, meaningByLang } from '@/utils/localize';
 import { pillTextStyle, scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 
@@ -188,7 +189,8 @@ export default function GrahaReadingList({ cards, introHi, introEn, emptyHouses,
                     style={({ pressed }) => [styles.learnLink, pressed && { opacity: 0.7 }]}
                   >
                     <Text style={[styles.learnLinkText, { color: colors.saffron }]}>
-                      {contentByLang(lang, `${card.nameHi} के बारे में जानें →`, `Know ${card.nameEn} →`)}
+                      {dynamicLabel(lang, `${card.nameHi} के बारे में जानें →`, `Know ${card.nameEn} →`,
+                        'learn', contentByLang(lang, card.nameHi, card.nameEn))}
                     </Text>
                   </Pressable>
                 )}

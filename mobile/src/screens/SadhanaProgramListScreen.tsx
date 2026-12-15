@@ -3,6 +3,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang } from '@/utils/localize';
 import { scriptBodyFont, pillTextStyle } from '@/utils/langType';
 import { orderTitlesByLanguage } from '@/utils/titleByLanguage';
@@ -49,8 +50,8 @@ function ProgramCard({
   const badge = isDone
     ? contentByLang(lang, '✓ पूर्ण', '✓ Complete')
     : isActive
-      ? contentByLang(lang, `दिन ${done} / ${total}`, `Day ${done} / ${total}`)
-      : contentByLang(lang, `${total} दिन`, `${total} days`);
+      ? dynamicLabel(lang, `दिन ${done} / ${total}`, `Day ${done} / ${total}`, 'dayOf', done, total)
+      : dynamicLabel(lang, `${total} दिन`, `${total} days`, 'days', total);
 
   return (
     <ListCard

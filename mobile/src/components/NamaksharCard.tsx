@@ -8,6 +8,7 @@ import { NAKSHATRA_NAMES_EN, NAKSHATRA_NAMES_HI } from '@/panchang/names';
 import type { CharanaCandidate } from '@/panchang/namkaran';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang } from '@/utils/localize';
 import { pillTextStyle, scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 
@@ -42,8 +43,9 @@ export default function NamaksharCard({ candidate, lang }: { candidate: CharanaC
       <Text maxFontSizeMultiplier={1.25} style={[styles.latin, { color: colors.inkMuted }]}>{primary.latin}</Text>
       <Text maxFontSizeMultiplier={1.25} style={{ color: colors.ink, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 13, lineHeight: 20, textAlign: 'center', marginTop: 10 }}>
         {contentByLang(lang, NAKSHATRA_NAMES_HI[candidate.entry.nakshatraIndex], NAKSHATRA_NAMES_EN[candidate.entry.nakshatraIndex])}
-        {' · '}{contentByLang(lang, `पद ${candidate.entry.pada}`, `Pada ${candidate.entry.pada}`)}
-        {' · '}{contentByLang(lang, `${RASHI_NAMES_HI[candidate.rashiIndex]} राशि`, `${RASHI_NAMES_EN[candidate.rashiIndex]} rashi`)}
+        {' · '}{dynamicLabel(lang, `पद ${candidate.entry.pada}`, `Pada ${candidate.entry.pada}`, 'pada', candidate.entry.pada)}
+        {' · '}{dynamicLabel(lang, `${RASHI_NAMES_HI[candidate.rashiIndex]} राशि`, `${RASHI_NAMES_EN[candidate.rashiIndex]} rashi`,
+          'sign', contentByLang(lang, RASHI_NAMES_HI[candidate.rashiIndex], RASHI_NAMES_EN[candidate.rashiIndex]))}
       </Text>
       {alternates.length ? (
         <Text maxFontSizeMultiplier={1.25} style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 11, lineHeight: 17, textAlign: 'center', marginTop: 4 }}>

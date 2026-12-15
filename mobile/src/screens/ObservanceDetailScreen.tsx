@@ -39,6 +39,7 @@ import { useVratReminderAction } from '@/components/useVratReminderAction';
 import { useVratFollows } from '@/contexts/VratFollowContext';
 import type { PanchangStackParamList } from '@/navigation/types';
 import { captionFont } from '@/utils/scriptFont';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, meaningByLang, isRescriptLang } from '@/utils/localize';
 import { scriptTitleFont, scriptBodyFont, pillTextStyle } from '@/utils/langType';
 import { transliterateDevanagari } from '@/utils/transliterate';
@@ -69,7 +70,7 @@ function relativeLabel(date: Date, from: Date, lang: Lang): string {
   if (days < 0) return '';
   if (days === 0) return contentByLang(lang, 'आज', 'Today');
   if (days === 1) return contentByLang(lang, 'कल', 'Tomorrow');
-  return contentByLang(lang, `${days} दिन में`, `in ${days} days`);
+  return dynamicLabel(lang, `${days} दिन में`, `in ${days} days`, 'inDays', days);
 }
 
 function categoryLabel(category: string, lang: Lang): string {
@@ -465,16 +466,16 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
                               </Text>
                               <Text style={{ fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 10, lineHeight: 15, color: colors.inkMuted, marginTop: 1 }}>
                                 {paranaDisplay.kind === 'window'
-                                  ? contentByLang(
+                                  ? dynamicLabel(
                                       lang,
                                       `आपके पंचांग स्थान (${location.labelHi}) के सूर्योदय व तिथि-समाप्ति से परिकलित`,
-                                      `Computed from sunrise and tithi end at your Panchang location (${location.labelEn})`
-                                    )
-                                  : contentByLang(
+                                      `Computed from sunrise and tithi end at your Panchang location (${location.labelEn})`,
+                                    'fromSunrise', contentByLang(lang, location.labelHi, location.labelEn))
+                                  : dynamicLabel(
                                       lang,
                                       `आपके पंचांग स्थान (${location.labelHi}) के चंद्रोदय से परिकलित`,
-                                      `Computed from moonrise at your Panchang location (${location.labelEn})`
-                                    )}
+                                      `Computed from moonrise at your Panchang location (${location.labelEn})`,
+                                    'fromMoonrise', contentByLang(lang, location.labelHi, location.labelEn))}
                               </Text>
                             </View>
                           )}
@@ -506,11 +507,11 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
                           }
                           testID="observance-vidhi-card"
                           accessibilityRole="button"
-                          accessibilityLabel={contentByLang(
+                          accessibilityLabel={dynamicLabel(
                             lang,
                             `${vidhi.titleHi} पूजा विधि खोलें`,
-                            `Open ${vidhi.titleEn} puja vidhi`
-                          )}
+                            `Open ${vidhi.titleEn} puja vidhi`,
+                            'openPuja', contentByLang(lang, vidhi.titleHi, vidhi.titleEn))}
                           style={({ pressed }) => [styles.kathaCard, { backgroundColor: colors.parchment, borderColor: colors.divider, borderRadius: radii.lg }, pressed && { opacity: 0.8 }]}
                         >
                           <View style={{ marginRight: 12 }}><CatalogCategoryArtwork name="vrat" /></View>
@@ -519,11 +520,11 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
                               {contentByLang(lang, vidhi.titleHi, vidhi.titleEn)}
                             </Text>
                             <Text style={{ ...captionFont(lang === 'en' ? vidhi.titleHi : vidhi.titleEn), fontSize: 13, color: colors.inkMuted, marginTop: 2 }}>
-                              {contentByLang(
+                              {dynamicLabel(
                                 lang,
                                 `पूजा विधि · ${vidhi.steps.length} चरण · लगभग ${vidhi.durationHintMin} मिनट`,
-                                `Puja vidhi · ${vidhi.steps.length} steps · About ${vidhi.durationHintMin} min`
-                              )}
+                                `Puja vidhi · ${vidhi.steps.length} steps · About ${vidhi.durationHintMin} min`,
+                                'pujaTime', vidhi.steps.length, vidhi.durationHintMin)}
                             </Text>
                           </View>
                           <Text style={{ fontSize: 20, color: colors.inkMuted }}>›</Text>
@@ -545,11 +546,11 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
                     }
                     testID="observance-vidhi-card"
                     accessibilityRole="button"
-                    accessibilityLabel={contentByLang(
+                    accessibilityLabel={dynamicLabel(
                       lang,
                       `${vidhi.titleHi} पूजा विधि खोलें`,
-                      `Open ${vidhi.titleEn} puja vidhi`
-                    )}
+                      `Open ${vidhi.titleEn} puja vidhi`,
+                      'openPuja', contentByLang(lang, vidhi.titleHi, vidhi.titleEn))}
                     style={({ pressed }) => [styles.kathaCard, { backgroundColor: colors.parchmentSoft, borderColor: colors.divider, borderRadius: radii.lg }, elevation.card, pressed && { opacity: 0.8 }]}
                   >
                     <View style={{ marginRight: 12 }}><CatalogCategoryArtwork name="vrat" /></View>
@@ -558,11 +559,11 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
                         {contentByLang(lang, vidhi.titleHi, vidhi.titleEn)}
                       </Text>
                       <Text style={{ ...captionFont(lang === 'en' ? vidhi.titleHi : vidhi.titleEn), fontSize: 13, color: colors.inkMuted, marginTop: 2 }}>
-                        {contentByLang(
+                        {dynamicLabel(
                           lang,
                           `${vidhi.steps.length} चरण · लगभग ${vidhi.durationHintMin} मिनट`,
-                          `${vidhi.steps.length} steps · About ${vidhi.durationHintMin} min`
-                        )}
+                          `${vidhi.steps.length} steps · About ${vidhi.durationHintMin} min`,
+                          'stepsTime', vidhi.steps.length, vidhi.durationHintMin)}
                       </Text>
                     </View>
                     <Text style={{ fontSize: 20, color: colors.inkMuted }}>›</Text>
@@ -589,7 +590,8 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
                   onPress={() => navigation.navigate('DaanJourney', { occasionId: daan.id })}
                   testID="observance-daan-door"
                   accessibilityRole="button"
-                  accessibilityLabel={contentByLang(lang, `${daan.titleHi} — दान-यात्रा खोलें`, `Open the daan journey: ${daan.titleEn}`)}
+                  accessibilityLabel={dynamicLabel(lang, `${daan.titleHi} — दान-यात्रा खोलें`, `Open the daan journey: ${daan.titleEn}`,
+                    'openCharity', contentByLang(lang, daan.titleHi, daan.titleEn))}
                   style={({ pressed }) => [
                     styles.kathaCard,
                     { backgroundColor: colors.parchmentSoft, borderColor: colors.divider, borderRadius: radii.lg },

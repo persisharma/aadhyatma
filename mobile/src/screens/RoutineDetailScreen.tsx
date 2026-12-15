@@ -5,6 +5,7 @@ import { useIsFocused } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, pick } from '@/utils/localize';
 import { pillTextStyle, scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 import { useRoutines } from '@/contexts/RoutineContext';
@@ -88,11 +89,11 @@ export default function RoutineDetailScreen({ navigation, route }: Props) {
     ? contentByLang(lang, 'प्रतिदिन इसी समय', 'Every day at this time')
     : dayUnion.length === 0
       ? contentByLang(lang, 'कोई दिन निर्धारित नहीं — पहले सामग्री जोड़ें', 'No days scheduled — add content first')
-      : contentByLang(
+      : dynamicLabel(
           lang,
           `केवल ${dayUnion.map((d) => WEEKDAY_LABELS[d].shortHi).join(' · ')} — इस साधना के दिनों पर`,
-          `Only ${dayUnion.map((d) => WEEKDAY_LABELS[d].short).join(' · ')} — this sadhana's days`
-        );
+          `Only ${dayUnion.map((d) => WEEKDAY_LABELS[d].short).join(' · ')} — this sadhana's days`,
+        'only', dayUnion.map(d => contentByLang(lang, WEEKDAY_LABELS[d].shortHi, WEEKDAY_LABELS[d].short)).join(' · '));
 
   return (
     <RoutineShell

@@ -23,6 +23,7 @@ import {
 } from '@/panchang/pitruSmaranDisplay';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang } from '@/utils/localize';
 import { scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 import type { MoreStackParamList } from '@/navigation/types';
@@ -108,11 +109,11 @@ export default function PitruSmaranListScreen({ navigation }: Props) {
                   : contentByLang(lang, '॥ पितृ पक्ष चल रहा है', '॥ Pitru Paksha is underway')}
               </Text>
               <Text style={{ fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 12, lineHeight: 19, color: colors.inkSoft, marginTop: 3 }}>
-                {contentByLang(
+                {dynamicLabel(
                   lang,
                   `${shortDate(window_.start, 'hi')} से — इस पखवाड़े में प्रत्येक की श्राद्ध-तिथि देखें ›`,
-                  `From ${shortDate(window_.start, 'en')} — see each shraddha tithi in the fortnight ›`
-                )}
+                  `From ${shortDate(window_.start, 'en')} — see each shraddha tithi in the fortnight ›`,
+                  'seeDates', shortDate(window_.start, lang))}
               </Text>
             </Pressable>
           )}

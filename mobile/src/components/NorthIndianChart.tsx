@@ -13,6 +13,7 @@ import {
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
 import type { Lang } from '@/data/gita/language';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, isDevanagariLang } from '@/utils/localize';
 import { scriptBodyFont } from '@/utils/langType';
 
@@ -126,7 +127,7 @@ export default function NorthIndianChart({ chart, size = 300, lang = 'en', onSel
                 fontSize={10}
                 textAnchor="middle"
               >
-                {onSelectHouse ? contentByLang(lang, `भाव ${index + 1}`, `House ${index + 1}`) : rashiIndex + 1}
+                {onSelectHouse ? dynamicLabel(lang, `भाव ${index + 1}`, `House ${index + 1}`, 'house', index + 1) : rashiIndex + 1}
               </SvgText>
               {onSelectHouse && <SvgText x={x} y={y} fill={colors.inkSoft} fontFamily={scriptBodyFont(lang, isDevanagariLang(lang) ? fontFamilies.devanagariBold : fontFamilies.interSemiBold)} fontSize={8} textAnchor="middle">{contentByLang(lang, RASHI_NAMES_HI[rashiIndex], RASHI_NAMES_WESTERN[rashiIndex])}</SvgText>}
               <SvgText

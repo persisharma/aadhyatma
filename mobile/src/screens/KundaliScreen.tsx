@@ -79,6 +79,7 @@ import KeyboardAwareScrollView from '@/components/KeyboardAwareScrollView';
 import { fontFamilies } from '@/theme/typography';
 import { useDiscardGuard } from '@/screens/_useDiscardGuard';
 import { birthFormErrorText } from '@/utils/birthFormErrorText';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, meaningByLang } from '@/utils/localize';
 import { isLatinLang, pillTextStyle, scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 import { runWhenIdle } from '@/utils/runWhenIdle';
@@ -205,11 +206,11 @@ export default function KundaliScreen({ navigation, route }: Props) {
         // dropping the details the user just entered.
         if (!added) {
           setSaveError(
-            contentByLang(
+            dynamicLabel(
               lang,
               `${MAX_PEOPLE} लोग तक सहेजे जा सकते हैं। नया जोड़ने के लिए किसी को हटाएँ।`,
-              `Up to ${MAX_PEOPLE} people can be saved. Remove someone to add another.`
-            )
+              `Up to ${MAX_PEOPLE} people can be saved. Remove someone to add another.`,
+              'limit', MAX_PEOPLE)
           );
           return;
         }
@@ -312,7 +313,7 @@ export default function KundaliScreen({ navigation, route }: Props) {
     const name = profile?.name?.trim();
     Alert.alert(
       name
-        ? contentByLang(lang, `${name} के जन्म विवरण हटाएँ?`, `Remove ${name}'s birth details?`)
+        ? dynamicLabel(lang, `${name} के जन्म विवरण हटाएँ?`, `Remove ${name}'s birth details?`, 'removeBirth', name)
         : contentByLang(lang, 'जन्म विवरण हटाएँ?', 'Remove these birth details?'),
       contentByLang(
         lang,
@@ -1208,7 +1209,8 @@ function KundaliResult({
                 ]}
               >
                 <Text style={[resultStyles.beejJapaText, { color: colors.saffronDeep }]}>
-                  {contentByLang(lang, `${beej.nameHi} · माला पर जप करें`, `${beej.nameEn} · Chant on the mala`)} ›
+                  {dynamicLabel(lang, `${beej.nameHi} · माला पर जप करें`, `${beej.nameEn} · Chant on the mala`,
+                    'chant', contentByLang(lang, beej.nameHi, beej.nameEn))} ›
                 </Text>
               </Pressable>
             );
@@ -1234,7 +1236,8 @@ function KundaliResult({
                   {contentByLang(lang, 'इस महादशा को समझें', 'Understand this Mahadasha')}
                 </Text>
                 <Text style={{ color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 15 * factor, lineHeight: (isLatinLang(lang) ? 23 : 26) * factor, marginTop: 3 }}>
-                  {contentByLang(lang, `${GRAHA_NAMES_HI[currentDasha.maha.lord]} महादशा`, `${GRAHA_NAMES_EN[currentDasha.maha.lord]} Mahadasha`)}
+                  {dynamicLabel(lang, `${GRAHA_NAMES_HI[currentDasha.maha.lord]} महादशा`, `${GRAHA_NAMES_EN[currentDasha.maha.lord]} Mahadasha`,
+                    'period', contentByLang(lang, GRAHA_NAMES_HI[currentDasha.maha.lord], GRAHA_NAMES_EN[currentDasha.maha.lord]))}
                 </Text>
                 <Text style={[resultStyles.dashaReadingBody, { color: colors.inkSoft, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), marginTop: 2 }]}>
                   {contentByLang(lang, 'इसका अर्थ, क्या करें और क्यों', 'What it means, what to do, and why')}
@@ -1635,11 +1638,11 @@ function CityPicker({
               if (row.kind === 'pincode-missing') {
                 return (
                   <Text style={messageStyle}>
-                    {meaningByLang(
+                    {dynamicLabel(
                       lang,
                       `पिनकोड ${toDevanagariDigits(row.query)} नहीं मिला — कृपया जाँचें, या सूची से निकटतम शहर चुनें।`,
-                      `Pincode ${row.query} was not found — check the digits, or pick the nearest city from the list.`
-                    )}
+                      `Pincode ${row.query} was not found — check the digits, or pick the nearest city from the list.`,
+                      'pincode', row.query)}
                   </Text>
                 );
               }
@@ -1704,7 +1707,8 @@ function CityPicker({
                   >
                     <View style={{ flex: 1 }}>
                       <Text style={{ color: colors.ink, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 15 }}>
-                        {contentByLang(lang, `${toDevanagariDigits(entry.pincode)} · ${entry.stateHi}`, `${entry.pincode} · ${entry.stateEn}`)}
+                        {dynamicLabel(lang, `${toDevanagariDigits(entry.pincode)} · ${entry.stateHi}`, `${entry.pincode} · ${entry.stateEn}`,
+                          'pair', entry.pincode, contentByLang(lang, entry.stateHi, entry.stateEn))}
                       </Text>
                       <Text style={[styles.caption, { color: colors.inkMuted }]}>{covers}</Text>
                     </View>

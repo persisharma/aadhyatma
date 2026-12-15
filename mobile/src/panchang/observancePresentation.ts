@@ -1,6 +1,7 @@
 import type { StoryIconName } from '@/components/StoryIcon';
 import type { Lang } from '@/data/gita/language';
 import type { ObservanceRule } from './types';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang } from '@/utils/localize';
 
 // Explicit identities only: unknown saints, regional forms and composite deities
@@ -37,5 +38,5 @@ export function observanceCountdown(date: Date, today: Date, lang: Lang): string
   const days = Math.round((civil(date) - civil(today)) / 86400000);
   if (days <= 0) return contentByLang(lang, 'आज', 'Today');
   if (days === 1) return contentByLang(lang, 'कल', 'Tomorrow');
-  return contentByLang(lang, `${days} दिन शेष`, `In ${days} days`);
+  return dynamicLabel(lang, `${days} दिन शेष`, `In ${days} days`, 'daysLeft', days);
 }

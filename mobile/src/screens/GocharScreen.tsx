@@ -37,6 +37,7 @@ import { useKundali } from '@/panchang/useKundali';
 import { computeWeeklyOutlook } from '@/panchang/weeklyOutlook';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, meaningByLang } from '@/utils/localize';
 import {
   pillTextStyle,
@@ -181,11 +182,11 @@ export default function GocharScreen({ navigation }: Props) {
               {/* With more than one person saved, "your" would be a guess —
                   name whose chart these transits are read against (§51a). */}
               {people.length > 1 && profile?.name
-                ? contentByLang(
+                ? dynamicLabel(
                   lang,
                   `आज के ग्रह ${profile.name} की कुंडली में`,
-                  `Today’s grahas in ${profile.name}’s chart`
-                )
+                  `Today’s grahas in ${profile.name}’s chart`,
+                  'todayChart', profile.name)
                 : contentByLang(lang, 'आज के ग्रह आपकी कुंडली में', 'Today’s grahas in your chart')}
             </Text>
           </View>
@@ -449,18 +450,18 @@ export default function GocharScreen({ navigation }: Props) {
                       )}
                     </Text>
                     <Text style={[styles.transitCol, styles.transitValue, { color: colors.inkSoft }]}>
-                      {contentByLang(
+                      {dynamicLabel(
                         lang,
                         `${transit.houseFromMoon} भाव`,
-                        ordinal(transit.houseFromMoon)
-                      )}
+                        ordinal(transit.houseFromMoon),
+                        'house', transit.houseFromMoon)}
                     </Text>
                     <Text style={[styles.transitCol, styles.transitValue, { color: colors.inkSoft }]}>
-                      {contentByLang(
+                      {dynamicLabel(
                         lang,
                         `${transit.houseFromLagna} भाव`,
-                        ordinal(transit.houseFromLagna)
-                      )}
+                        ordinal(transit.houseFromLagna),
+                        'house', transit.houseFromLagna)}
                     </Text>
                   </View>
                 ))}
@@ -499,11 +500,11 @@ export default function GocharScreen({ navigation }: Props) {
                             { color: colors.inkSoft },
                           ]}
                         >
-                          {contentByLang(
+                          {dynamicLabel(
                             lang,
                             `${theme.house} भाव · ${theme.themeHi}`,
-                            `${ordinal(theme.house)} · ${theme.themeEn}`
-                          )}
+                            `${ordinal(theme.house)} · ${theme.themeEn}`,
+                            'houseTheme', theme.house, contentByLang(lang, theme.themeHi, theme.themeEn))}
                         </Text>
                       </View>
                     ))}
@@ -568,11 +569,11 @@ export default function GocharScreen({ navigation }: Props) {
                             lineHeight: 16,
                           }}
                         >
-                          {contentByLang(
+                          {dynamicLabel(
                             lang,
                             `चन्द्र ${RASHI_NAMES_HI[day.moonRashiIndex]} · ${day.chandraBalaHouse} भाव · ${day.taraBala.nameHi}`,
-                            `Moon ${RASHI_NAMES_EN[day.moonRashiIndex]} · ${ordinal(day.chandraBalaHouse)} · ${day.taraBala.nameEn}`
-                          )}
+                            `Moon ${RASHI_NAMES_EN[day.moonRashiIndex]} · ${ordinal(day.chandraBalaHouse)} · ${day.taraBala.nameEn}`,
+                            'moonHouse', contentByLang(lang, RASHI_NAMES_HI[day.moonRashiIndex], RASHI_NAMES_EN[day.moonRashiIndex]), day.chandraBalaHouse, contentByLang(lang, day.taraBala.nameHi, day.taraBala.nameEn))}
                         </Text>
                         <Text
                           style={[
@@ -650,11 +651,11 @@ export default function GocharScreen({ navigation }: Props) {
                     </Text>
                     {sadeSati?.nextTransitionAt && (
                       <Text style={[styles.sadeSatiBoundary, { color: colors.inkMuted }]}>
-                        {contentByLang(
+                        {dynamicLabel(
                           lang,
                           `शनि का अगला राशि-प्रवेश · ${formatDay(sadeSati.nextTransitionAt, lang)}`,
-                          `Saturn’s next sign change · ${formatDay(sadeSati.nextTransitionAt, lang)}`
-                        )}
+                          `Saturn’s next sign change · ${formatDay(sadeSati.nextTransitionAt, lang)}`,
+                          'saturn', formatDay(sadeSati.nextTransitionAt, lang))}
                       </Text>
                     )}
                     {sadeSatiView.phase !== 'none' && shaniEntry && (
@@ -720,11 +721,11 @@ export default function GocharScreen({ navigation }: Props) {
                         lineHeight: 18,
                       }}
                     >
-                      {contentByLang(
+                      {dynamicLabel(
                         lang,
                         `${GRAHA_NAMES_HI[event.graha]} → ${RASHI_NAMES_HI[event.toRashiIndex]}`,
-                        `${GRAHA_NAMES_EN[event.graha]} → ${RASHI_NAMES_EN[event.toRashiIndex]}`
-                      )}
+                        `${GRAHA_NAMES_EN[event.graha]} → ${RASHI_NAMES_EN[event.toRashiIndex]}`,
+                        'arrow', contentByLang(lang, GRAHA_NAMES_HI[event.graha], GRAHA_NAMES_EN[event.graha]), contentByLang(lang, RASHI_NAMES_HI[event.toRashiIndex], RASHI_NAMES_EN[event.toRashiIndex]))}
                     </Text>
                     <Text style={[styles.ingressDate, { color: colors.inkMuted }]}>
                       {formatDay(event.at, lang)}

@@ -41,6 +41,7 @@ import type { DaanCause } from '@/data/daan';
 import { getKathaContent } from '@/panchang/kathaContent';
 import type { DaanStackParamList } from '@/navigation/types';
 import { useTheme } from '@/theme/ThemeContext';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, meaningByLang, verseLinesByLang } from '@/utils/localize';
 import { scriptBodyFont, scriptTitleFont, titleLeading } from '@/utils/langType';
 
@@ -91,11 +92,11 @@ export default function DaanJourneyScreen({ navigation, route }: Props) {
 
   const mahatva = occasion
     ? meaningByLang(lang, occasion.whyHi, occasion.whyEn)
-    : meaningByLang(
+    : dynamicLabel(
         lang,
         `${vaar.vaarHi} — ${vaar.grahaHi} का वार। नित्य-परम्परा में इस दिन का दान श्रद्धा और सामर्थ्य से किया जाता है।`,
-        `${vaar.vaarEn} — the vaar of ${vaar.grahaEn}. In the nitya tradition, this day's giving is offered with faith and according to one's means.`
-      );
+        `${vaar.vaarEn} — the vaar of ${vaar.grahaEn}. In the nitya tradition, this day's giving is offered with faith and according to one's means.`,
+      'charity', contentByLang(lang, vaar.vaarHi, vaar.vaarEn), contentByLang(lang, vaar.grahaHi, vaar.grahaEn));
 
   const itemsText = occasion ? null : contentByLang(lang, vaar.itemsHi, vaar.itemsEn);
 

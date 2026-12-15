@@ -83,6 +83,7 @@ import { usePitruSmaran } from '@/contexts/PitruSmaranContext';
 import { nextObservanceForEntry } from '@/panchang/pitruSmaran';
 import { shortDate as shortSmaranDate } from '@/panchang/pitruSmaranDisplay';
 import { captionFont } from '@/utils/scriptFont';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, meaningByLang } from '@/utils/localize';
 import { pillTextStyle, scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 import { useTourTarget } from '@/components/tour/tourTargets';
@@ -480,7 +481,8 @@ export default function PanchangScreen({ route }: Props) {
       <Pressable
         onPress={() => setShowClocks(true)}
         accessibilityRole="button"
-        accessibilityLabel={contentByLang(lang, `स्थान: ${location.labelHi}`, `Location: ${location.labelEn}`)}
+        accessibilityLabel={dynamicLabel(lang, `स्थान: ${location.labelHi}`, `Location: ${location.labelEn}`,
+          'place', contentByLang(lang, location.labelHi, location.labelEn))}
         hitSlop={8}
         style={({ pressed }) => [
           styles.locationChip,
@@ -931,15 +933,15 @@ export default function PanchangScreen({ route }: Props) {
             >
               <MoreIcon name="regional" />
               <Text style={{ flex: 1, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 11.5, lineHeight: 17, color: colors.inkSoft }}>
-                {contentByLang(
+                {dynamicLabel(
                   lang,
                   `${contentByLang(lang, location.labelHi, location.labelEn)} का ${seededLenses
                     .map((id) => getLensDefinition(id)?.nameHi ?? id)
                     .join(' · ')} पंचांग जोड़ा गया — बदलें`,
                   `Added the ${seededLenses
                     .map((id) => getLensDefinition(id)?.nameEn ?? id)
-                    .join(' · ')} calendar for ${location.labelEn} — change`
-                )}
+                    .join(' · ')} calendar for ${location.labelEn} — change`,
+                  'calendar', contentByLang(lang, location.labelHi, location.labelEn), seededLenses.map(id => { const lens = getLensDefinition(id); return lens ? contentByLang(lang, lens.nameHi, lens.nameEn) : id; }).join(' · '))}
               </Text>
               <Pressable
                 onPress={() => setSeededLenses([])}
@@ -1327,11 +1329,11 @@ function JyotishLanding({
                     name whose chart this guidance came from. PRD-20 reads the
                     FULL chart, not the Moon sign alone. */}
                 {people.length > 1 && profile.name
-                  ? contentByLang(
+                  ? dynamicLabel(
                     lang,
                     `${profile.name} की पूरी कुंडली से`,
-                    `From ${profile.name}’s full chart`
-                  )
+                    `From ${profile.name}’s full chart`,
+                    'fullChart', profile.name)
                   : contentByLang(
                     lang,
                     'आपकी पूरी कुंडली से',
@@ -1640,7 +1642,8 @@ function PanchangTile({ icon, tithiIndex, label, element, kshaya, successor, pan
           minimumFontScale={0.8}
           style={{ fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 12, color: colors.inkMuted, marginTop: 3 }}
         >
-          {contentByLang(lang, `फिर ${successor.nameHi} — शेष दिन`, `then ${successor.nameEn} — rest of day`)}
+          {dynamicLabel(lang, `फिर ${successor.nameHi} — शेष दिन`, `then ${successor.nameEn} — rest of day`,
+            'rest', contentByLang(lang, successor.nameHi, successor.nameEn))}
         </Text>
       )}
     </PanchangDaySurface>
@@ -1715,11 +1718,11 @@ function ObservanceCard({ item, daySolve, lang, colors, typography, radii, eleva
             onPress={() => onOpenVidhi(vidhi.id, item.date.getTime())}
             testID={`observance-vidhi-${item.rule.id}`}
             accessibilityRole="button"
-            accessibilityLabel={contentByLang(
+            accessibilityLabel={dynamicLabel(
               lang,
               `${vidhi.titleHi} पूजा विधि`,
-              `Puja vidhi for ${vidhi.titleEn}`
-            )}
+              `Puja vidhi for ${vidhi.titleEn}`,
+              'puja', contentByLang(lang, vidhi.titleHi, vidhi.titleEn))}
             style={({ pressed }) => [styles.kathaButton, { backgroundColor: colors.saffron, borderRadius: radii.pill }, pressed && { opacity: 0.7 }]}
           >
             <Text style={{ fontFamily: lang === 'en' ? fontFamilies.interSemiBold : scriptBodyFont(lang, typography.cardHindi.fontFamily), fontSize: 12, color: colors.parchment }}>
@@ -1747,7 +1750,8 @@ function ObservanceCard({ item, daySolve, lang, colors, typography, radii, eleva
             style={({ pressed }) => [styles.linkButton, { borderColor: colors.divider }, pressed && { opacity: 0.7 }]}
           >
             <Text style={{ fontFamily: fontFamilies.interSemiBold, fontSize: 12, color: colors.saffronDeep }}>
-              {contentByLang(lang, `पढ़ें: ${linkedEntry.nameHi}`, `Read: ${linkedEntry.nameEn}`)}
+              {dynamicLabel(lang, `पढ़ें: ${linkedEntry.nameHi}`, `Read: ${linkedEntry.nameEn}`,
+                'readLabel', contentByLang(lang, linkedEntry.nameHi, linkedEntry.nameEn))}
             </Text>
           </Pressable>
         )}
@@ -1849,11 +1853,11 @@ function LensDiscoveryRow({
           {contentByLang(lang, 'क्षेत्रीय पंचांग जोड़ें', 'Add a regional calendar')}
         </Text>
         <Text style={{ fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 11, color: colors.inkMuted, marginTop: 2 }}>
-          {contentByLang(
+          {dynamicLabel(
             lang,
             `अपने क्षेत्र या परंपरा की तिथियाँ · ${availableCount} उपलब्ध`,
-            `Your region’s or tradition’s days · ${availableCount} available`
-          )}
+            `Your region’s or tradition’s days · ${availableCount} available`,
+            'region', availableCount)}
         </Text>
       </View>
       <Text style={{ fontSize: 18, color: colors.inkMuted }}>›</Text>
@@ -1945,14 +1949,15 @@ function CatalogLedgerBar({
   }, [entries]);
 
   const vratState = followCount > 0
-    ? contentByLang(lang, `${followCount} सहेजे`, `${followCount} saved`)
+    ? dynamicLabel(lang, `${followCount} सहेजे`, `${followCount} saved`, 'saved', followCount)
     : contentByLang(lang, 'जोड़ें', 'Add');
 
   const smaranState = entries.length === 0
     ? contentByLang(lang, 'जोड़ें', 'Add')
     : soonest
-      ? contentByLang(lang, `अगला ${shortSmaranDate(soonest, lang)}`, `Next ${shortSmaranDate(soonest, lang)}`)
-      : contentByLang(lang, `${entries.length} स्मरण`, `${entries.length} saved`);
+      ? dynamicLabel(lang, `अगला ${shortSmaranDate(soonest, lang)}`, `Next ${shortSmaranDate(soonest, lang)}`,
+        'next', shortSmaranDate(soonest, lang))
+      : dynamicLabel(lang, `${entries.length} स्मरण`, `${entries.length} saved`, 'reminders', entries.length);
 
   const lensNames = [...lenses]
     .map((id) => getLensDefinition(id))
@@ -1961,9 +1966,10 @@ function CatalogLedgerBar({
   // `सभी n` once every offered calendar is on — `जैन +1` would name one calendar
   // as if it were the choice, when the choice was "everything".
   const lensState = lensNames.length === 0
-    ? contentByLang(lang, `${lensAvailableCount} उपलब्ध`, `${lensAvailableCount} available`)
+    ? dynamicLabel(lang, `${lensAvailableCount} उपलब्ध`, `${lensAvailableCount} available`,
+      'available', lensAvailableCount)
     : lensNames.length === lensAvailableCount
-      ? contentByLang(lang, `सभी ${lensAvailableCount}`, `All ${lensAvailableCount}`)
+      ? dynamicLabel(lang, `सभी ${lensAvailableCount}`, `All ${lensAvailableCount}`, 'all', lensAvailableCount)
       : lensNames.length === 1
         ? lensNames[0]
         : `${lensNames[0]} +${lensNames.length - 1}`;
@@ -2078,11 +2084,11 @@ function LensAdditionsSection({
           <Text style={{ fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 11, color: colors.inkMuted, marginTop: 2 }}>
             {addedCount === 0
               ? contentByLang(lang, 'चुने हुए पंचांग अभी कोई विशेष तिथि नहीं जोड़ते', 'Your chosen calendars add no dates of their own yet')
-              : contentByLang(
+              : dynamicLabel(
                   lang,
                   `${addedCount} ${addedCount === 1 ? 'तिथि' : 'तिथियाँ'} जो केवल इन पंचांगों से आती ${addedCount === 1 ? 'है' : 'हैं'}`,
-                  `${addedCount} ${addedCount === 1 ? 'observance' : 'observances'} that only these calendars bring`
-                )}
+                  `${addedCount} ${addedCount === 1 ? 'observance' : 'observances'} that only these calendars bring`,
+                'exclusive', addedCount)}
           </Text>
         </View>
         <Pressable
@@ -2344,8 +2350,10 @@ function CatalogLanding({
             <View style={styles.finalTileRow}>
               <CatalogCategoryTile lang={lang} artwork="vrat" wide testID="vidhi-catalog-tile"
                 title={contentByLang(lang, 'पूजा विधि', 'Puja Vidhi')}
-                subtitle={contentByLang(lang, `${VIDHI_ENTRIES.length} ${VIDHI_ENTRIES.length === 1 ? 'विधि' : 'विधियाँ'}`, `${VIDHI_ENTRIES.length} ${VIDHI_ENTRIES.length === 1 ? 'vidhi' : 'vidhis'}`)}
-                accessibilityLabel={contentByLang(lang, `पूजा विधि सूची, ${VIDHI_ENTRIES.length}`, `Puja vidhi catalog, ${VIDHI_ENTRIES.length}`)}
+                subtitle={dynamicLabel(lang, `${VIDHI_ENTRIES.length} ${VIDHI_ENTRIES.length === 1 ? 'विधि' : 'विधियाँ'}`, `${VIDHI_ENTRIES.length} ${VIDHI_ENTRIES.length === 1 ? 'vidhi' : 'vidhis'}`,
+                  'spaced', VIDHI_ENTRIES.length, contentByLang(lang, VIDHI_ENTRIES.length === 1 ? 'विधि' : 'विधियाँ', VIDHI_ENTRIES.length === 1 ? 'vidhi' : 'vidhis'))}
+                accessibilityLabel={dynamicLabel(lang, `पूजा विधि सूची, ${VIDHI_ENTRIES.length}`, `Puja vidhi catalog, ${VIDHI_ENTRIES.length}`,
+                  'catalog', VIDHI_ENTRIES.length)}
                 onPress={onOpenVidhiCatalog}
               />
             </View>

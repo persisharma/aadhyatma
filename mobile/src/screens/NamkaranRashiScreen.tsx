@@ -14,6 +14,7 @@ import { rashiCharanaEntries } from '@/panchang/namkaran';
 import type { CharanaEntry } from '@/panchang/namkaranConvention';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, meaningByLang } from '@/utils/localize';
 import { indicSafeTag, pillTextStyle, scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 
@@ -65,7 +66,8 @@ export default function NamkaranRashiScreen({ navigation, route }: Props) {
   return (
     <SafeAreaView style={[styles.root, { backgroundColor: colors.parchment }]} edges={['top', 'bottom']}>
       <ReaderHeader
-        title={contentByLang(lang, `${RASHI_NAMES_HI[rashiIndex]} राशि`, `${RASHI_NAMES_EN[rashiIndex]} rashi`)}
+        title={dynamicLabel(lang, `${RASHI_NAMES_HI[rashiIndex]} राशि`, `${RASHI_NAMES_EN[rashiIndex]} rashi`,
+          'sign', contentByLang(lang, RASHI_NAMES_HI[rashiIndex], RASHI_NAMES_EN[rashiIndex]))}
         variant="index"
         onBack={navigation.goBack}
         backAccessibilityLabel="Back to Namkaran"
@@ -74,7 +76,7 @@ export default function NamkaranRashiScreen({ navigation, route }: Props) {
         <View testID="namkaran-rashi-summary" style={[styles.summary, { borderColor: colors.divider, borderRadius: radii.lg }]}>
           <Text style={{ color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 22 }}>{rashiName}</Text>
           <Text maxFontSizeMultiplier={1.25} style={[styles.summaryMeta, indicSafeTag(lang), { color: colors.saffronDeep }]}>
-            {contentByLang(lang, `९ चरण · ${syllableCount} अक्षर`, `9 charanas · ${syllableCount} sounds`)}
+            {dynamicLabel(lang, `९ चरण · ${syllableCount} अक्षर`, `9 charanas · ${syllableCount} sounds`, 'sounds', syllableCount)}
           </Text>
           <View accessibilityLabel={`Sounds of ${RASHI_NAMES_EN[rashiIndex]} rashi`} style={styles.grid}>
             {entries.map((entry) => (
@@ -133,7 +135,7 @@ function CharanaRow({ entry, lang, nameCount, ofDay, onPress }: { entry: Charana
   const hi = entry.syllables.map((value) => value.hi).join(' / ');
   const latin = entry.syllables.map((value) => value.latin).join(' / ');
   const countLabel = nameCount
-    ? contentByLang(lang, `${nameCount} नाम`, `${nameCount} ${nameCount === 1 ? 'name' : 'names'}`)
+    ? dynamicLabel(lang, `${nameCount} नाम`, `${nameCount} ${nameCount === 1 ? 'name' : 'names'}`, 'names', nameCount)
     : null;
   return (
     <ListCard
@@ -143,7 +145,8 @@ function CharanaRow({ entry, lang, nameCount, ofDay, onPress }: { entry: Charana
       accessibilityLabel={`${NAKSHATRA_NAMES_EN[entry.nakshatraIndex]} pada ${entry.pada}, ${latin}.${ofDay ? ' A possibility for that day.' : ''} Open names.`}
     >
       <Text maxFontSizeMultiplier={1.25} style={{ color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 16 }}>
-        {contentByLang(lang, `पद ${entry.pada} → ${hi}`, `Pada ${entry.pada} → ${latin}`)}
+        {dynamicLabel(lang, `पद ${entry.pada} → ${hi}`, `Pada ${entry.pada} → ${latin}`,
+          'padaArrow', entry.pada, contentByLang(lang, hi, latin))}
       </Text>
       {ofDay ? (
         <Text maxFontSizeMultiplier={1.25} style={[styles.dayTag, pillTextStyle(lang, typography.sectionLabel), { color: colors.saffronDeep }]}>

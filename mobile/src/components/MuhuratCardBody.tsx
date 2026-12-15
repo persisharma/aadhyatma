@@ -2,6 +2,7 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang } from '@/utils/localize';
 import { scriptTitleFont, scriptBodyFont } from '@/utils/langType';
 import { fontFamilies } from '@/theme/typography';
@@ -109,7 +110,7 @@ export default function MuhuratCardBody({
           : contentByLang(lang, 'इस दिन का पंचांग', "This Day's Panchang")}
       </Text>
       <Text style={[styles.dateline, { color: colors.inkMuted, fontFamily: lang === 'en' ? typography.cardLatin.fontFamily : bodyFont }]}>
-        {contentByLang(lang, p.vara.nameHi, p.vara.nameEn)}, {fmtDate(p.date, lang)} · {contentByLang(lang, `संवत ${p.vikramSamvat}`, `Samvat ${p.vikramSamvat}`)}
+        {contentByLang(lang, p.vara.nameHi, p.vara.nameEn)}, {fmtDate(p.date, lang)} · {dynamicLabel(lang, `संवत ${p.vikramSamvat}`, `Samvat ${p.vikramSamvat}`, 'samvat', p.vikramSamvat)}
       </Text>
 
       <View style={[styles.frame, { borderColor: colors.gold, borderRadius: radii.lg, backgroundColor: colors.parchmentSoft }]}>
@@ -172,7 +173,7 @@ export default function MuhuratCardBody({
         {variant === 'full' && <Muh name={kaalName(md.yamaganda)} time={formatRange(md.yamaganda.start, md.yamaganda.end)} quality="avoid" />}
 
         <Text style={[styles.footnote, { color: colors.inkMuted, fontFamily: lang === 'en' ? typography.cardLatin.fontFamily : bodyFont }]}>
-          {contentByLang(lang, `सभी समय ${cityLabel} के अनुसार`, `All times for ${cityLabel}`)}
+          {dynamicLabel(lang, `सभी समय ${cityLabel} के अनुसार`, `All times for ${cityLabel}`, 'times', cityLabel)}
         </Text>
       </View>
     </View>

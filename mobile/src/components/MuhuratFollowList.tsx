@@ -4,6 +4,7 @@ import ListingCard from './ListingCard';
 import ObservanceArtwork from './ObservanceArtwork';
 import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage, type Lang } from '@/data/gita/language';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, isDevanagariLang } from '@/utils/localize';
 import { scriptTitleFont, scriptBodyFont } from '@/utils/langType';
 import { usePanchangLocation } from '@/contexts/PanchangLocationContext';
@@ -35,7 +36,7 @@ function relativeLabel(date: Date, from: Date, lang: Lang): string {
   const days = Math.round((startOfLocalDay(date).getTime() - startOfLocalDay(from).getTime()) / 86400000);
   if (days <= 0) return contentByLang(lang, 'आज', 'today');
   if (days === 1) return contentByLang(lang, 'कल', '1d');
-  return contentByLang(lang, `${days}द`, `${days}d`);
+  return dynamicLabel(lang, `${days}द`, `${days}d`, 'shortDays', days);
 }
 
 type Row = {
@@ -138,7 +139,7 @@ export default function MuhuratFollowList({
           : notices
             ? [
                 r.advanceDays > 0
-                  ? contentByLang(lang, `${r.advanceDays} दिन पहले`, `${r.advanceDays}d before`)
+                  ? dynamicLabel(lang, `${r.advanceDays} दिन पहले`, `${r.advanceDays}d before`, 'before', r.advanceDays)
                   : null,
                 r.dayOf && r.windowStart
                   ? `${contentByLang(lang, r.windowNameHi ?? '', r.windowNameEn ?? '')} ${formatClock(r.windowStart)}`

@@ -21,6 +21,7 @@ import type { City } from '@/panchang/locations';
 import type { BirthProfile } from '@/panchang/useKundali';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, meaningByLang } from '@/utils/localize';
 import { isLatinLang, pillTextStyle, scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 
@@ -478,7 +479,7 @@ function KundaliShareCard(props: KundaliProps) {
               props.lang,
               NAKSHATRA_NAMES_HI[moon.nakshatraIndex],
               NAKSHATRA_NAMES_EN[moon.nakshatraIndex]
-            )} · ${contentByLang(props.lang, `पद ${moon.pada}`, `Pada ${moon.pada}`)}`,
+            )} · ${dynamicLabel(props.lang, `पद ${moon.pada}`, `Pada ${moon.pada}`, 'pada', moon.pada)}`,
         ].map((label) => (
           <View
             key={label}

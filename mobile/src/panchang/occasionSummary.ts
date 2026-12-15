@@ -4,6 +4,7 @@ import { occasionDisplayEndpoints } from './occasionTimingFormat';
 import { prevailingTithi } from './prevailingTithi';
 import { formatEndInstant } from './muhuratFormat';
 import type { Lang } from '@/data/gita/language';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang } from '@/utils/localize';
 
 /** Join by rule AND occurrence day. Parana and overnight slots can be shown on a later day. */
@@ -49,7 +50,8 @@ export function occasionReason(rule: ObservanceRule, p: PanchangData, lang: Lang
     : ['सूर्योदय', 'sunrise'];
   const clock = formatEndInstant(anchor, p.date, lang);
   const end = tithi.endTime && formatEndInstant(tithi.endTime, p.date, lang);
-  return contentByLang(lang,
+  return dynamicLabel(lang,
     `इस पर्व के लिए ${hi} (${clock}) की तिथि देखी जाती है। उस समय ${tithi.nameHi} है।${end ? ' यह तिथि ' + end + ' तक है।' : ''}`,
-    `This observance follows the tithi at ${en} (${clock}). At that time it is ${tithi.nameEn}.${end ? ' This tithi ends at ' + end + '.' : ''}`);
+    `This observance follows the tithi at ${en} (${clock}). At that time it is ${tithi.nameEn}.${end ? ' This tithi ends at ' + end + '.' : ''}`,
+    'observance', contentByLang(lang, hi, en), clock, contentByLang(lang, tithi.nameHi, tithi.nameEn), end ? dynamicLabel(lang, '', '', 'tithiEnd', end) : '');
 }

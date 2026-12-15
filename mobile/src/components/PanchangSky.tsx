@@ -5,7 +5,8 @@ import Svg, { Circle, Ellipse, Path } from 'react-native-svg';
 import { useTheme } from '@/theme/ThemeContext';
 import type { ColorPalette } from '@/theme/colors';
 import { useGitaLanguage } from '@/data/gita/language';
-import { contentByLang } from '@/utils/localize';
+import { dynamicLabel } from '@/utils/dynamicLabel';
+import { contentByLang, pick } from '@/utils/localize';
 import { eyebrowTextStyle, scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 import { fontFamilies } from '@/theme/typography';
 import { useLoopActive } from '@/utils/useLoopActive';
@@ -324,10 +325,12 @@ export default function PanchangSky({
             {showNow ? (
               <Text numberOfLines={1}>
                 <Text style={{ fontFamily: titleFont, fontSize: 14, color: ink.ink }}>
-                  {contentByLang(lang, `${formatSpan(nowChoghadiya!.end.getTime() - at, lang)} शेष`, `${formatSpan(nowChoghadiya!.end.getTime() - at, lang)} left`)}
+                  {dynamicLabel(lang, `${formatSpan(nowChoghadiya!.end.getTime() - at, lang)} शेष`, `${formatSpan(nowChoghadiya!.end.getTime() - at, lang)} left`,
+                    'left', formatSpan(nowChoghadiya!.end.getTime() - at, lang))}
                 </Text>
                 <Text style={{ fontFamily: clockFont, fontSize: 12.5, color: ink.inkSoft, fontVariant: [...LINING] }}>
-                  {contentByLang(lang, ` · ${formatClock(nowChoghadiya!.end)} तक`, ` · till ${formatClock(nowChoghadiya!.end)}`)}
+                  {dynamicLabel(lang, ` · ${formatClock(nowChoghadiya!.end)} तक`, ` · till ${formatClock(nowChoghadiya!.end)}`,
+                    'until', formatClock(nowChoghadiya!.end))}
                 </Text>
               </Text>
             ) : (
@@ -338,16 +341,17 @@ export default function PanchangSky({
             {nextShubh && (
               <Text numberOfLines={1} style={{ fontFamily: bodyFont, fontSize: 12, color: ink.accent, marginTop: 2 }}>
                 {/* Time before name: when the line runs out, it is the name that is cut. */}
-                {contentByLang(lang, `अगला शुभ ${formatClock(nextShubh.start)} से · ${nextShubh.nameHi}`, `Auspicious from ${formatClock(nextShubh.start)} · ${nextShubh.nameEn}`)}
+                {dynamicLabel(lang, `अगला शुभ ${formatClock(nextShubh.start)} से · ${nextShubh.nameHi}`, `Auspicious from ${formatClock(nextShubh.start)} · ${nextShubh.nameEn}`,
+                  'auspicious', formatClock(nextShubh.start), contentByLang(lang, nextShubh.nameHi, nextShubh.nameEn))}
               </Text>
             )}
             {following && (
               <Text numberOfLines={1} style={{ fontFamily: bodyFont, fontSize: 12, color: ink.inkMuted, marginTop: 2 }}>
-                {contentByLang(
+                {dynamicLabel(
                   lang,
                   `फिर ${following.nameHi} · ${following.quality === 'avoid' ? 'त्याज्य' : 'शुभ'}`,
-                  `then ${following.nameEn} · ${following.quality === 'avoid' ? 'avoid' : 'auspicious'}`
-                )}
+                  `then ${following.nameEn} · ${following.quality === 'avoid' ? 'avoid' : 'auspicious'}`,
+                  'then', contentByLang(lang, following.nameHi, following.nameEn), following.quality === 'avoid' ? pick(lang, { hi: '', en: '', gu: 'ટાળો', kn: 'ತಪ್ಪಿಸಿ', mr: 'टाळा', te: 'మానండి' }) : contentByLang(lang, 'शुभ', 'Auspicious'))}
               </Text>
             )}
           </View>
@@ -356,7 +360,7 @@ export default function PanchangSky({
       {night && (
         <View testID="panchang-night-moon-info" style={[styles.moonInfo, { borderTopColor: colors.nightGlassBorder }]}>
           <Text style={{ fontFamily: clockFont, fontSize: 13, lineHeight: 20, color: ink.ink, fontVariant: [...LINING] }}>
-            {contentByLang(lang, `चन्द्रोदय ${riseLabel}`, `Moonrise ${riseLabel}`)}
+            {dynamicLabel(lang, `चन्द्रोदय ${riseLabel}`, `Moonrise ${riseLabel}`, 'moonrise', riseLabel)}
           </Text>
           <Text testID={`moon-horizon-${moonState}`} style={{ fontFamily: bodyFont, fontSize: 12, lineHeight: 18, color: ink.inkSoft }}>
             {moonStatus}

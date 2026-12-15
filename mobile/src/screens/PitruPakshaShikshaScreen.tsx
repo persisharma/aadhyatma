@@ -40,6 +40,7 @@ import {
 import { getVidhiById } from '@/data/vidhi';
 import type { MoreStackParamList } from '@/navigation/types';
 import { useTheme } from '@/theme/ThemeContext';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { commentaryByLang, contentByLang, meaningByLang, verseLinesByLang } from '@/utils/localize';
 import { scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 
@@ -147,7 +148,7 @@ export default function PitruPakshaShikshaScreen({ navigation }: Props) {
                   {contentByLang(lang, 'पूरा परिचय पढ़ें', 'Read the introduction')}
                 </Text>
                 <Text style={{ fontFamily: bodyFont, fontSize: 12, lineHeight: 18, color: colors.onPrimary, opacity: 0.9 }}>
-                  {contentByLang(lang, `${parichay.length} पाठ ›`, `${parichay.length} lessons ›`)}
+                  {dynamicLabel(lang, `${parichay.length} पाठ ›`, `${parichay.length} lessons ›`, 'lessons', parichay.length)}
                 </Text>
               </Pressable>
             </View>
@@ -335,7 +336,7 @@ export default function PitruPakshaShikshaScreen({ navigation }: Props) {
                 >
                   <View style={{ flex: 1, minWidth: 0 }}>
                     <Text style={{ fontFamily: titleFont, fontSize: 15, lineHeight: 22, color: colors.ink }}>
-                      {contentByLang(lang, `${shabd.length} शब्द`, `${shabd.length} terms`)}
+                      {dynamicLabel(lang, `${shabd.length} शब्द`, `${shabd.length} terms`, 'terms', shabd.length)}
                     </Text>
                     <Text numberOfLines={1} style={{ fontFamily: bodyFont, fontSize: 12, lineHeight: 18, color: colors.inkMuted, marginTop: 2 }}>
                       {shabd.slice(0, 5).map((t) => contentByLang(lang, t.titleHi, t.titleEn)).join(' · ')} …

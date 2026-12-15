@@ -46,6 +46,7 @@ import AddToRoutineButton from '@/components/AddToRoutineButton';
 import { clampIndex } from '@/utils/clamp';
 import { regionalMeanings } from '@/utils/regionalMeanings';
 import { regionalEdition } from '@/utils/regionalEdition';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, pick, meaningByLang } from '@/utils/localize';
 import ReaderHeader from '@/components/ReaderHeader';
 import ReaderPageCounter from '@/components/ReaderPageCounter';
@@ -256,11 +257,11 @@ export default function GitaSaarReaderScreen({ navigation, route }: Props) {
   }, [verseCount, currentIndex]);
 
   const topTitle = chapter
-    ? contentByLang(
+    ? dynamicLabel(
         lang,
         `${gitaSaarTitleHi} · ${chapter.titleHi}`,
-        `${gitaSaarTitleEn} · ${chapter.titleEn}`
-      )
+        `${gitaSaarTitleEn} · ${chapter.titleEn}`,
+      'pair', contentByLang(lang, gitaSaarTitleHi, gitaSaarTitleEn), contentByLang(lang, chapter.titleHi, chapter.titleEn))
     : '';
 
   const listExtraData = useMemo(

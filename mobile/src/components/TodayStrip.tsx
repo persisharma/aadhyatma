@@ -15,6 +15,7 @@ import { useMuhuratFollows } from '@/contexts/MuhuratFollowContext';
 import { useNextFollowedMuhurat } from '@/panchang/useMuhuratFinder';
 import { PAKSHA_NAMES_HI, PAKSHA_NAMES_EN, VARA_NAMES_EN, VARA_NAMES_HI } from '@/panchang/names';
 import { transliterateDevanagari } from '@/utils/transliterate';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, isDevanagariLang } from '@/utils/localize';
 import { pillTextStyle, scriptTitleFont, eyebrowTextStyle } from '@/utils/langType';
 import { useCivilToday } from '@/panchang/useCivilToday';
@@ -211,11 +212,11 @@ export default function TodayStrip() {
     lang === 'en' ? fontFamilies.latinBold : scriptTitleFont(lang, fontFamilies.devanagariBold);
   const liveTithi = panchang ? prevailingTithi(panchang, new Date()) : null;
   const headline = panchang && liveTithi
-    ? contentByLang(
+    ? dynamicLabel(
         lang,
         `${panchang.vara.nameHi} · ${PAKSHA_NAMES_HI[liveTithi.paksha]} ${liveTithi.nameHi}`,
-        `${panchang.vara.nameEn} · ${liveTithi.nameEn} (${PAKSHA_NAMES_EN[liveTithi.paksha]})`
-      )
+        `${panchang.vara.nameEn} · ${liveTithi.nameEn} (${PAKSHA_NAMES_EN[liveTithi.paksha]})`,
+      'tithi', contentByLang(lang, panchang.vara.nameHi, panchang.vara.nameEn), contentByLang(lang, PAKSHA_NAMES_HI[liveTithi.paksha], PAKSHA_NAMES_EN[liveTithi.paksha]), contentByLang(lang, liveTithi.nameHi, liveTithi.nameEn))
     : '—';
 
   const chipText = pillTextStyle(lang, {

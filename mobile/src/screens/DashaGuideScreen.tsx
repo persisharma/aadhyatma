@@ -35,6 +35,7 @@ import { GRAHA_NAMES_EN, GRAHA_NAMES_HI } from '@/panchang/kundali';
 import { useKundali } from '@/panchang/useKundali';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, meaningByLang } from '@/utils/localize';
 import { isLatinLang, pillTextStyle, scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 
@@ -142,7 +143,8 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
   if (!guide) {
     return (
       <SafeAreaView style={[s.root, { backgroundColor: colors.background }]} edges={['top']}>
-        {header(contentByLang(lang, `${GRAHA_NAMES_HI[route.params.lord]} महादशा`, `${GRAHA_NAMES_EN[route.params.lord]} Mahadasha`))}
+        {header(dynamicLabel(lang, `${GRAHA_NAMES_HI[route.params.lord]} महादशा`, `${GRAHA_NAMES_EN[route.params.lord]} Mahadasha`,
+          'period', contentByLang(lang, GRAHA_NAMES_HI[route.params.lord], GRAHA_NAMES_EN[route.params.lord])))}
         <View testID="dasha-guide-unavailable" style={[s.card, s.pad, { borderColor: colors.panchangTileBorder, backgroundColor: colors.panchangTileFrom, borderRadius: radii.lg, margin: 16 }]}>
           <Text style={[s.body, { color: colors.inkSoft, fontFamily: bodyFont }]}>
             {meaningByLang(
@@ -246,7 +248,7 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
             </Text>
           </View>
           <Text style={[s.heroTitle, { color: colors.ink, fontFamily: titleFont }]}>{c(g.title)}</Text>
-          <Text style={[s.caption, { color: colors.inkMuted }]}>{g.datesEn} · {contentByLang(lang, `${g.years} वर्ष`, `${g.years} years`)}</Text>
+          <Text style={[s.caption, { color: colors.inkMuted }]}>{g.datesEn} · {dynamicLabel(lang, `${g.years} वर्ष`, `${g.years} years`, 'years', g.years)}</Text>
           {g.progress && (
             <View style={s.fullWidth}>
               <View accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: 100, now: Math.round(g.progress.percent) }} style={[s.track, { backgroundColor: colors.divider }]}>
@@ -264,7 +266,8 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
       </LinearGradient>
 
       <Text style={[label, s.sectionEyebrow, { color: colors.saffronDeep, fontSize: labelSize }]}>
-        {contentByLang(lang, `इस मार्गदर्शिका में · ${STEP_COUNT} चरण`, `In this guide · ${STEP_COUNT} steps`)}
+        {dynamicLabel(lang, `इस मार्गदर्शिका में · ${STEP_COUNT} चरण`, `In this guide · ${STEP_COUNT} steps`,
+          'guide', STEP_COUNT)}
       </Text>
       {stepTitles.map((title, index) => {
         const number = index + 1;
@@ -329,7 +332,7 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
                 <Text style={[s.turnIndex, { color: tone.sub }]}>{index + 1}</Text>
                 <KundaliArtwork name={turn.lord} size={40 * Math.min(factor, 1.2)} />
                 <Text style={[s.turnName, { color: tone.ink, fontFamily: titleFont }]}>{contentByLang(lang, GRAHA_NAMES_HI[turn.lord], GRAHA_NAMES_EN[turn.lord])}</Text>
-                <Text style={[s.turnYears, { color: tone.sub }]}>{contentByLang(lang, `${turn.years} वर्ष`, `${turn.years} years`)}</Text>
+                <Text style={[s.turnYears, { color: tone.sub }]}>{dynamicLabel(lang, `${turn.years} वर्ष`, `${turn.years} years`, 'years', turn.years)}</Text>
                 {tag && (
                   <View style={[s.turnTag, { backgroundColor: turn.isThis ? colors.nightGold : colors.saffronDeep }]}>
                     <Text maxFontSizeMultiplier={1.2} style={[s.turnTagText, { color: turn.isThis ? colors.skyNightUpper : colors.cardActiveFrom, fontFamily: scriptBodyFont(lang, fontFamilies.interSemiBold) }]}>{c(tag)}</Text>
@@ -569,7 +572,8 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
               accessibilityLabel={`Open ${paath.nameEn} practice`}
               style={({ pressed }) => [s.secondaryOnNight, { borderColor: colors.nightGoldTrack }, pressed && s.pressed]}
             >
-              <Text style={[s.secondaryButtonText, { color: colors.nightGold }]}>{contentByLang(lang, `${paath.nameHi} पढ़ें ›`, `Read ${paath.nameEn} ›`)}</Text>
+              <Text style={[s.secondaryButtonText, { color: colors.nightGold }]}>{dynamicLabel(lang, `${paath.nameHi} पढ़ें ›`, `Read ${paath.nameEn} ›`,
+                'readMore', contentByLang(lang, paath.nameHi, paath.nameEn))}</Text>
             </Pressable>
           );
         })()}
@@ -647,7 +651,7 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
             ))}
           </View>
           <Text style={[label, s.eyebrow, { color: colors.saffronDeep, fontSize: labelSize, marginTop: 10 }]}>
-            {contentByLang(lang, `चरण ${step} / ${STEP_COUNT}`, `Step ${step} of ${STEP_COUNT}`)}
+            {dynamicLabel(lang, `चरण ${step} / ${STEP_COUNT}`, `Step ${step} of ${STEP_COUNT}`, 'stepOf', step, STEP_COUNT)}
           </Text>
           <Text testID="dasha-guide-step-title" style={[s.stepTitle, { color: colors.ink, fontFamily: titleFont }]} accessibilityRole="header">{c(stepTitles[step - 1])}</Text>
           <Text style={[s.smallBody, { color: colors.inkMuted, fontFamily: bodyFont }]}>{m(stepLedes[step - 1])}</Text>

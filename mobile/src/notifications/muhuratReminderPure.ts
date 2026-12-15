@@ -19,7 +19,8 @@
 
 import { ROLLING_WINDOW_DAYS } from './pure';
 import type { Lang } from '@/data/gita/language';
-import { contentByLang, isDevanagariLang } from '@/utils/localize';
+import { dynamicLabel } from '@/utils/dynamicLabel';
+import { contentByLang, pick } from '@/utils/localize';
 import { ADVANCE_HOUR } from './vratReminderPure';
 import { formatRange } from '@/panchang/muhuratFormat';
 
@@ -227,11 +228,21 @@ export function formatMuhuratReminderContent(
   if (p.kind === 'dayOf') {
     const hi = p.windowLabelHi ? `आज ${p.nameHi} — ${p.windowLabelHi}` : `आज ${p.nameHi} का मुहूर्त`;
     const en = p.windowLabelEn ? `${p.nameEn} today — ${p.windowLabelEn}` : `${p.nameEn} today`;
-    return { title, body: isDevanagariLang(lang) ? `${hi} · ${en}` : contentByLang(lang, hi, en) };
+    if (lang === 'hi') return { title, body: `${hi} · ${en}` };
+    const today = pick(lang, { hi: 'आज', en: 'Today', gu: 'આજે', kn: 'ಇಂದು', mr: 'आज', te: 'ఈరోజు' });
+    const event = contentByLang(lang, p.nameHi, p.nameEn);
+    const time = p.windowLabelHi && p.windowLabelEn && contentByLang(lang, p.windowLabelHi, p.windowLabelEn);
+    const body = time ? dynamicLabel(lang, hi, en, 'windowToday', today, event, time)
+      : dynamicLabel(lang, hi, en, 'muhurat', today, event);
+    return { title, body };
   }
   const whenHi = p.advanceDays === 1 ? 'कल' : `${p.advanceDays} दिन में`;
   const hi = `${whenHi} ${p.nameHi} का मुहूर्त`;
-  if (isDevanagariLang(lang)) return { title, body: `${hi} · ${p.nameEn}` };
+  if (lang === 'hi') return { title, body: `${hi} · ${p.nameEn}` };
   const whenEn = p.advanceDays === 1 ? 'tomorrow' : `in ${p.advanceDays} days`;
-  return { title, body: contentByLang(lang, hi, `${p.nameEn} ${whenEn}`) };
+  const when = p.advanceDays === 1
+    ? pick(lang, { hi: whenHi, en: whenEn, gu: 'આવતી કાલે', kn: 'ನಾಳೆ', mr: 'उद्या', te: 'రేపు' })
+    : dynamicLabel(lang, whenHi, whenEn, 'inDays', p.advanceDays);
+  const name = contentByLang(lang, p.nameHi, p.nameEn);
+  return { title, body: dynamicLabel(lang, hi, `${p.nameEn} ${whenEn}`, 'muhurat', when, name) };
 }

@@ -25,6 +25,7 @@ import { useTheme } from '@/theme/ThemeContext';
 import KeyboardAwareScrollView from '@/components/KeyboardAwareScrollView';
 import { useDiscardGuard } from '@/screens/_useDiscardGuard';
 import { fontFamilies } from '@/theme/typography';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang } from '@/utils/localize';
 import { scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 import { transliterateDevanagari } from '@/utils/transliterate';
@@ -446,11 +447,11 @@ export default function PitruSmaranEditScreen({ navigation, route }: Props) {
                       : localizedHi(tithiRuleLabel(derived.rule, 'hi'), lang)}
                   </Text>
                   <Text style={{ fontFamily: fontFamilies.latinItalic, fontSize: 12, lineHeight: 18, color: colors.inkMuted, marginTop: 3 }}>
-                    {contentByLang(
+                    {dynamicLabel(
                       lang,
                       `सूर्योदय-तिथि, ${dateText.trim()} — यही तिथि प्रत्येक वर्ष दोहराई जाएगी`,
-                      `sunrise-tithi of ${dateText.trim()} · this is what repeats every year`
-                    )}
+                      `sunrise-tithi of ${dateText.trim()} · this is what repeats every year`,
+                      'repeats', dateText.trim())}
                   </Text>
                 </View>
               ) : parsedDate ? (

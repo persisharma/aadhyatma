@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang } from '@/utils/localize';
 import { scriptTitleFont } from '@/utils/langType';
 import ReaderHeader from '@/components/ReaderHeader';
@@ -210,7 +211,7 @@ export default function MuhuratResultsScreen({ navigation, route }: Props) {
             : null,
           bala
             ? bala.personName
-              ? contentByLang(lang, `${bala.personName} के लिए`, `For ${bala.personName}`)
+              ? dynamicLabel(lang, `${bala.personName} के लिए`, `For ${bala.personName}`, 'forName', bala.personName)
               : contentByLang(lang, 'आपके लिए', 'For you')
             : null,
         ].filter(Boolean).join('. ')}
@@ -333,7 +334,8 @@ export default function MuhuratResultsScreen({ navigation, route }: Props) {
                 testID={`muhurat-disha-${dir}`}
                 accessibilityRole="button"
                 accessibilityState={{ selected: active }}
-                accessibilityLabel={contentByLang(lang, `दिशा ${DISHA_LABELS[dir].hi}`, `Direction ${DISHA_LABELS[dir].en}`)}
+                accessibilityLabel={dynamicLabel(lang, `दिशा ${DISHA_LABELS[dir].hi}`, `Direction ${DISHA_LABELS[dir].en}`,
+                  'direction', contentByLang(lang, DISHA_LABELS[dir].hi, DISHA_LABELS[dir].en))}
                 onPress={() => setDirection(active ? undefined : dir)}
                 style={[
                   styles.dishaChip,

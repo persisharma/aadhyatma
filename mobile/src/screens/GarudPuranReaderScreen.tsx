@@ -30,6 +30,7 @@ import LanguageToggle from '@/components/LanguageToggle';
 import ReadingProgressBar from '@/components/ReadingProgressBar';
 import AddToRoutineButton from '@/components/AddToRoutineButton';
 import { clampIndex } from '@/utils/clamp';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang } from '@/utils/localize';
 import ReaderHeader from '@/components/ReaderHeader';
 import ReaderPageCounter from '@/components/ReaderPageCounter';
@@ -204,11 +205,11 @@ export default function GarudPuranReaderScreen({ navigation, route }: Props) {
   }, [verseCount, currentIndex]);
 
   const topTitle = chapter
-    ? contentByLang(
+    ? dynamicLabel(
         lang,
         `पाठ ${chapter.chapter} · ${chapter.titleHi}`,
-        `Reading ${chapter.chapter} · ${chapter.titleEn}`
-      )
+        `Reading ${chapter.chapter} · ${chapter.titleEn}`,
+      'readingTitle', chapter.chapter, contentByLang(lang, chapter.titleHi, chapter.titleEn))
     : '';
 
   const listExtraData = useMemo(

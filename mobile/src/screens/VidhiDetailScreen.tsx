@@ -11,6 +11,7 @@ import { elevation } from '@/theme/elevation';
 import { spacing } from '@/theme/spacing';
 import { fontFamilies } from '@/theme/typography';
 import { useGitaLanguage } from '@/data/gita/language';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang } from '@/utils/localize';
 import { withShareLinks } from '@/data/shareLinks';
 import { scriptBodyFont, scriptTitleFont } from '@/utils/langType';
@@ -197,11 +198,11 @@ export default function VidhiDetailScreen({ navigation, route }: Props) {
             },
           ]}
         >
-          {contentByLang(
+          {dynamicLabel(
             lang,
             `लगभग ${vidhi.durationHintMin} मिनट`,
-            `About ${vidhi.durationHintMin} min`
-          )}
+            `About ${vidhi.durationHintMin} min`,
+            'minutes', vidhi.durationHintMin)}
         </Text>
 
         {/* Two-segment mode control — same 13pt segmented-pill pattern as the
@@ -317,20 +318,20 @@ export default function VidhiDetailScreen({ navigation, route }: Props) {
                 ]}
               >
                 <Text style={[styles.summaryBig, { color: colors.ink, fontFamily: titleFont }]}>
-                  {contentByLang(
+                  {dynamicLabel(
                     lang,
                     `${checkedCount} / ${samagriTotal} सामग्री तैयार`,
-                    `${checkedCount} / ${samagriTotal} items ready`
-                  )}
+                    `${checkedCount} / ${samagriTotal} items ready`,
+                    'ready', checkedCount, samagriTotal)}
                 </Text>
                 <Text style={[styles.summarySmall, { color: colors.inkSoft, fontFamily: bodyFont }]}>
                   {remainingCount === 0
                     ? contentByLang(lang, 'सभी सामग्री तैयार है', 'Everything is ready')
-                    : contentByLang(
+                    : dynamicLabel(
                         lang,
                         `${remainingCount} वस्तुएँ बाकी हैं`,
-                        `${remainingCount} items remaining`
-                      )}
+                        `${remainingCount} items remaining`,
+                      'remaining', remainingCount)}
                 </Text>
                 <View style={[styles.track, { backgroundColor: colors.parchmentDeep, borderRadius: radii.pill }]}>
                   <LinearGradient
@@ -494,11 +495,11 @@ export default function VidhiDetailScreen({ navigation, route }: Props) {
                   onPress={() => startConduct(resumeStep)}
                   testID="vidhi-resume"
                   accessibilityRole="button"
-                  accessibilityLabel={contentByLang(
+                  accessibilityLabel={dynamicLabel(
                     lang,
                     `चरण ${resumeStep + 1} से पूजा जारी रखें`,
-                    `Resume puja from step ${resumeStep + 1}`
-                  )}
+                    `Resume puja from step ${resumeStep + 1}`,
+                    'resume', resumeStep + 1)}
                   style={({ pressed }) => [
                     styles.resumeRow,
                     { backgroundColor: colors.goldTint, borderRadius: radii.md },
@@ -525,11 +526,11 @@ export default function VidhiDetailScreen({ navigation, route }: Props) {
                       onPress={() => startConduct(index)}
                       testID={`vidhi-step-${step.id}`}
                       accessibilityRole="button"
-                      accessibilityLabel={contentByLang(
+                      accessibilityLabel={dynamicLabel(
                         lang,
                         `चरण ${index + 1}। ${step.titleHi}`,
-                        `Step ${index + 1}. ${step.titleEn}`
-                      )}
+                        `Step ${index + 1}. ${step.titleEn}`,
+                        'stepTitle', index + 1, contentByLang(lang, step.titleHi, step.titleEn))}
                       style={({ pressed }) => [
                         styles.stepRow,
                         {

@@ -52,6 +52,7 @@ import { DAAN_LEARN_READS } from '@/data/daan/learnReads';
 import { usePanchangCalendarSystem, useObservancesForDate } from '@/panchang/usePanchang';
 import type { DaanStackParamList } from '@/navigation/types';
 import { useTheme } from '@/theme/ThemeContext';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, meaningByLang, verseLinesByLang } from '@/utils/localize';
 import { isLatinLang, scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 
@@ -127,8 +128,10 @@ export default function DaanPunyaScreen({ navigation }: Props) {
   // ── Today: the festival's daan when one is covered, else the vaar's ──
   const vaarItems = splitVaarItems(contentByLang(lang, todayVaar.itemsHi, todayVaar.itemsEn));
   const heroEyebrow = todayOccasion
-    ? contentByLang(lang, `आज · ${todayOccasion.titleHi}`, `Today · ${todayOccasion.titleEn}`)
-    : contentByLang(lang, `आज · ${todayVaar.vaarHi} · ${todayVaar.grahaHi} का वार`, `Today · ${todayVaar.vaarEn} · ${todayVaar.grahaEn}’s day`);
+    ? dynamicLabel(lang, `आज · ${todayOccasion.titleHi}`, `Today · ${todayOccasion.titleEn}`,
+      'today', contentByLang(lang, todayOccasion.titleHi, todayOccasion.titleEn))
+    : dynamicLabel(lang, `आज · ${todayVaar.vaarHi} · ${todayVaar.grahaHi} का वार`, `Today · ${todayVaar.vaarEn} · ${todayVaar.grahaEn}’s day`,
+      'todayWeekday', contentByLang(lang, todayVaar.vaarHi, todayVaar.vaarEn), contentByLang(lang, todayVaar.grahaHi, todayVaar.grahaEn));
   const heroTags = todayOccasion
     ? todayOccasion.items.map((item) => contentByLang(lang, item.nameHi, item.nameEn))
     : vaarItems.tags.map(cap);
@@ -340,7 +343,8 @@ export default function DaanPunyaScreen({ navigation }: Props) {
             <View style={{ flex: 1, minWidth: 0 }}>
               <Text style={eyebrow(colors.saffronDeep)}>
                 {(vaarIdx === todayIdx ? contentByLang(lang, 'आज · ', 'Today · ') : '') +
-                  contentByLang(lang, `${vaar.vaarHi} · ${vaar.grahaHi} का वार`, `${vaar.vaarEn} · ${vaar.grahaEn}’s day`)}
+                  dynamicLabel(lang, `${vaar.vaarHi} · ${vaar.grahaHi} का वार`, `${vaar.vaarEn} · ${vaar.grahaEn}’s day`,
+                    'weekday', contentByLang(lang, vaar.vaarHi, vaar.vaarEn), contentByLang(lang, vaar.grahaHi, vaar.grahaEn))}
               </Text>
               <Text style={{ fontFamily: titleFont, fontSize: 15, lineHeight: lead(15, 22), color: colors.ink }}>
                 {cap(contentByLang(lang, vaar.itemsHi, vaar.itemsEn))}
@@ -364,7 +368,7 @@ export default function DaanPunyaScreen({ navigation }: Props) {
               >
                 <LinearGradient colors={nightCard} {...diag} style={[styles.readCard, { borderRadius: radii.xl }]}>
                   <Image source={read.icon} style={styles.readIcon} resizeMode="contain" accessibilityElementsHidden importantForAccessibility="no" />
-                  <Text style={eyebrow(colors.nightGold)}>{contentByLang(lang, `पाठ ${read.id}`, `Read ${read.id}`)}</Text>
+                  <Text style={eyebrow(colors.nightGold)}>{dynamicLabel(lang, `पाठ ${read.id}`, `Read ${read.id}`, 'reading', read.id)}</Text>
                   <Text style={{ fontFamily: titleFont, fontSize: 17, lineHeight: lead(17, 25), color: colors.nightInk }}>{read.title}</Text>
                   <Text style={{ fontFamily: bodyFont, fontSize: 13, lineHeight: lead(13, 20), color: colors.nightInkSoft }}>{read.sub}</Text>
                 </LinearGradient>
@@ -425,7 +429,8 @@ export default function DaanPunyaScreen({ navigation }: Props) {
               style={[styles.versePanel, { width: cardWidth, borderRadius: radii.xl }]}
             >
               <Text style={[eyebrow(colors.nightGold), { textAlign: 'center' }]}>
-                {contentByLang(lang, `शास्त्र क्या कहते हैं · ${index + 1} / ${principles.length}`, `What the shastra says · ${index + 1} of ${principles.length}`)}
+                {dynamicLabel(lang, `शास्त्र क्या कहते हैं · ${index + 1} / ${principles.length}`, `What the shastra says · ${index + 1} of ${principles.length}`,
+                  'scripture', index + 1, principles.length)}
               </Text>
               {entry.verseLines ? (
                 <Text style={{ fontFamily: titleFont, fontSize: 17, lineHeight: lead(17, 30), color: colors.moonLight, textAlign: 'center', marginTop: 10 }}>

@@ -31,6 +31,7 @@ import { useKundali } from '@/panchang/useKundali';
 import { useJyotishNow } from '@/panchang/useJyotishNow';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, meaningByLang } from '@/utils/localize';
 import { withShareLinks } from '@/data/shareLinks';
 import {
@@ -295,11 +296,11 @@ export default function KundaliReportScreen({ navigation, route }: Props) {
                   },
                 ]}
               >
-                {meaningByLang(
+                {dynamicLabel(
                   lang,
                   `${report.asOfLabelHi} की स्थिति · पारम्परिक मार्गदर्शन, निश्चित भविष्यवाणी नहीं · हर खंड अपना आधार दिखाता है`,
-                  `As of ${report.asOfLabelEn} · traditional guidance, not a certain prediction · every section shows its basis`
-                )}
+                  `As of ${report.asOfLabelEn} · traditional guidance, not a certain prediction · every section shows its basis`,
+                  'guidance', contentByLang(lang, report.asOfLabelHi, report.asOfLabelEn))}
               </Text>
               <View
                 style={[
@@ -321,11 +322,11 @@ export default function KundaliReportScreen({ navigation, route }: Props) {
                     { color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily) },
                   ]}
                 >
-                  {meaningByLang(
+                  {dynamicLabel(
                     lang,
                     `ऊपर बीच का रंगीन खाना = पहला भाव (लग्न); बाकी भाव उल्टी घड़ी की दिशा में। छोटे अंक राशि हैं, भाव नहीं — यहाँ ${chart.lagnaRashiIndex + 1} यानी ${RASHI_NAMES_HI[chart.lagnaRashiIndex]}।`,
-                    `Top middle box (tinted) = 1st house, your Lagna; the other houses follow anticlockwise. The small numbers are signs, not houses — ${chart.lagnaRashiIndex + 1} here is ${RASHI_NAMES_EN[chart.lagnaRashiIndex]}.`
-                  )}
+                    `Top middle box (tinted) = 1st house, your Lagna; the other houses follow anticlockwise. The small numbers are signs, not houses — ${chart.lagnaRashiIndex + 1} here is ${RASHI_NAMES_EN[chart.lagnaRashiIndex]}.`,
+                    'lagna', chart.lagnaRashiIndex + 1, contentByLang(lang, RASHI_NAMES_HI[chart.lagnaRashiIndex], RASHI_NAMES_EN[chart.lagnaRashiIndex]))}
                 </Text>
               </View>
               {report.sections.map((section) => (
@@ -516,7 +517,8 @@ function ReportSectionCard({
           ]}
         >
           <Text style={[styles.practiceLinkText, { color: colors.saffronDeep }]}>
-            {contentByLang(lang, `${practice.nameHi} पढ़ें`, `Read ${practice.nameEn}`)} ›
+            {dynamicLabel(lang, `${practice.nameHi} पढ़ें`, `Read ${practice.nameEn}`,
+              'read', contentByLang(lang, practice.nameHi, practice.nameEn))} ›
           </Text>
         </Pressable>
       )}

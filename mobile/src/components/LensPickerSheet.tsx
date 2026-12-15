@@ -14,7 +14,8 @@ import { useLenses } from '@/panchang/useLenses';
 import { getLensesWithContent, getRulesForLens } from '@/panchang/vratCatalog';
 import { useTheme } from '@/theme/ThemeContext';
 import { cardFontByLang, scriptBodyFont } from '@/utils/langType';
-import { contentByLang, meaningByLang } from '@/utils/localize';
+import { dynamicLabel } from '@/utils/dynamicLabel';
+import { contentByLang } from '@/utils/localize';
 
 /**
  * क्षेत्रीय पंचांग · Regional & tradition calendars (PRD-42 §4, design.md §72).
@@ -113,14 +114,15 @@ export default function LensPickerSheet({ visible, onClose }: { visible: boolean
               }}
             >
               {activeCount === 0
-                ? meaningByLang(lang, `कोई चयन नहीं · ${availableCount} उपलब्ध`, `None selected · ${availableCount} available`)
+                ? dynamicLabel(lang, `कोई चयन नहीं · ${availableCount} उपलब्ध`, `None selected · ${availableCount} available`,
+                  'none', availableCount)
                 : allSelected
-                  ? meaningByLang(lang, `सभी ${availableCount} सक्रिय`, `All ${availableCount} on`)
-                  : meaningByLang(
+                  ? dynamicLabel(lang, `सभी ${availableCount} सक्रिय`, `All ${availableCount} on`, 'allOn', availableCount)
+                  : dynamicLabel(
                       lang,
                       `${activeCount} सक्रिय · ${availableCount - activeCount} और उपलब्ध`,
-                      `${activeCount} on · ${availableCount - activeCount} more available`
-                    )}
+                      `${activeCount} on · ${availableCount - activeCount} more available`,
+                    'more', activeCount, availableCount - activeCount)}
             </Text>
             {/* Promise 4: bulk controls, each hidden when it would do nothing. */}
             <View style={styles.bulkRow}>
@@ -216,7 +218,7 @@ function additionsLine(lens: LensDefinition, lang: Lang): { text: string; en: st
   const names = rules.map((rule) => contentByLang(lang, rule.nameHi, rule.nameEn)).join(' · ');
   const namesEn = rules.map((rule) => rule.nameEn).join(', ');
   return {
-    text: contentByLang(lang, `जोड़ता है: ${names}`, `Adds: ${names}`),
+    text: dynamicLabel(lang, `जोड़ता है: ${names}`, `Adds: ${names}`, 'adds', names),
     en: `Adds ${rules.length}: ${namesEn}`,
   };
 }

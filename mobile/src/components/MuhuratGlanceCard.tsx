@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang } from '@/utils/localize';
 import { scriptTitleFont, scriptBodyFont, eyebrowTextStyle } from '@/utils/langType';
 import { fontFamilies } from '@/theme/typography';
@@ -21,7 +22,7 @@ const LINING = ['lining-nums', 'tabular-nums'] as const;
 function windowState(start: Date, end: Date, at: number, lang: Lang): string {
   if (at < start.getTime()) {
     const span = formatSpan(start.getTime() - at, lang);
-    return contentByLang(lang, `${span} में`, `in ${span}`);
+    return dynamicLabel(lang, `${span} में`, `in ${span}`, 'inTime', span);
   }
   if (at < end.getTime()) return contentByLang(lang, 'अभी चल रहा', 'running now');
   return contentByLang(lang, 'बीत गया', 'passed');
@@ -173,7 +174,8 @@ export default function MuhuratGlanceCard({
                 minimumFontScale={0.8}
                 style={{ fontFamily: bodyFont, fontSize: 10.5, color: colors.inkMuted, textAlign: 'right', marginTop: 1 }}
               >
-                {contentByLang(lang, `फिर ${handover.nameHi} — शेष दिन`, `then ${handover.nameEn} — rest of day`)}
+                {dynamicLabel(lang, `फिर ${handover.nameHi} — शेष दिन`, `then ${handover.nameEn} — rest of day`,
+                  'rest', contentByLang(lang, handover.nameHi, handover.nameEn))}
               </Text>
             )}
           </View>

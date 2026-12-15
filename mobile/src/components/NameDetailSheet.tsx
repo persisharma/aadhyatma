@@ -9,6 +9,7 @@ import { getDeityMeta } from '@/data/deities';
 import { NAKSHATRA_NAMES_EN, NAKSHATRA_NAMES_HI } from '@/panchang/names';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang } from '@/utils/localize';
 import { scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 
@@ -46,7 +47,7 @@ export default function NameDetailSheet({
             <Text accessibilityRole="header" style={{ color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 34 }}>{name.hi}</Text>
             <Text style={[styles.latin, { color: colors.inkMuted }]}>{name.latin}</Text>
             <Text style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 12, lineHeight: 18 }}>
-              {name.hi.slice(0, 1)} · {contentByLang(lang, NAKSHATRA_NAMES_HI[nakshatraIndex], NAKSHATRA_NAMES_EN[nakshatraIndex])} · {contentByLang(lang, `पद ${(charana % 4) + 1}`, `Pada ${(charana % 4) + 1}`)} · {contentByLang(lang, name.gender === 'boy' ? 'बालक' : name.gender === 'girl' ? 'बालिका' : 'सभी', name.gender === 'boy' ? 'Boy' : name.gender === 'girl' ? 'Girl' : 'All')}
+              {name.hi.slice(0, 1)} · {contentByLang(lang, NAKSHATRA_NAMES_HI[nakshatraIndex], NAKSHATRA_NAMES_EN[nakshatraIndex])} · {dynamicLabel(lang, `पद ${(charana % 4) + 1}`, `Pada ${(charana % 4) + 1}`, 'pada', (charana % 4) + 1)} · {contentByLang(lang, name.gender === 'boy' ? 'बालक' : name.gender === 'girl' ? 'बालिका' : 'सभी', name.gender === 'boy' ? 'Boy' : name.gender === 'girl' ? 'Girl' : 'All')}
             </Text>
             <View style={[styles.meaning, { borderColor: colors.divider, borderRadius: radii.md }]}>
               <Text style={[styles.label, { color: colors.saffronDeep }]}>{contentByLang(lang, 'अर्थ', 'MEANING')}</Text>
@@ -56,7 +57,8 @@ export default function NameDetailSheet({
             </View>
             {deity && name.deityId && onOpenDeity ? (
               <Pressable onPress={() => onOpenDeity(name.deityId!)} accessibilityRole="button" accessibilityLabel={`Open ${deity.nameEn} in Deity Index`} style={[styles.secondary, { borderColor: colors.divider, borderRadius: radii.pill }]}>
-                <Text style={[styles.actionText, { color: colors.saffronDeep }]}>{contentByLang(lang, `${deity.nameHi} के पाठ देखें`, `Explore ${deity.nameEn}`)}</Text>
+                <Text style={[styles.actionText, { color: colors.saffronDeep }]}>{dynamicLabel(lang, `${deity.nameHi} के पाठ देखें`, `Explore ${deity.nameEn}`,
+                  'explore', contentByLang(lang, deity.nameHi, deity.nameEn))}</Text>
               </Pressable>
             ) : null}
             <View style={styles.actions}>

@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { CheckIcon } from 'phosphor-react-native/src/icons/Check';
 import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, pick } from '@/utils/localize';
 import { orderTitlesByLanguage } from '@/utils/titleByLanguage';
 import { useReadCoverage } from '@/utils/readCoverageStore';
@@ -59,7 +60,8 @@ export default function GitaChapterCard({
   );
   const scripture = chapter.scriptureChapter;
   const chapterTag = scripture
-    ? contentByLang(lang, `स्कन्ध ${scripture.canto} · अध्याय ${scripture.chapter}`, `Canto ${scripture.canto} · Chapter ${scripture.chapter}`)
+    ? dynamicLabel(lang, `स्कन्ध ${scripture.canto} · अध्याय ${scripture.chapter}`, `Canto ${scripture.canto} · Chapter ${scripture.chapter}`,
+      'cantoChapter', scripture.canto, scripture.chapter)
     : `${chapterLabel} ${chapter.chapter}`;
   const verseMeta = `${chapter.verseCount} ${unitLabel}`;
 

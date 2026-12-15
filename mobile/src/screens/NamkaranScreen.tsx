@@ -23,6 +23,7 @@ import {
 } from '@/panchang/namkaranState';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, meaningByLang } from '@/utils/localize';
 import { pillTextStyle, scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 
@@ -233,7 +234,7 @@ function PadaCell({ entry, pada, nakshatraIndex, lang, onPress }: { entry: Chara
       accessibilityLabel={`${NAKSHATRA_NAMES_EN[nakshatraIndex]} pada ${pada}, ${latin}. Tap to open.`}
       style={({ pressed }) => [styles.idxCell, { borderColor: colors.divider, backgroundColor: colors.parchmentSoft, borderRadius: radii.md, borderStyle: entry.thin ? 'dashed' : 'solid' }, pressed && { opacity: 0.72 }]}
     >
-      <Text style={[styles.idxCellPada, { color: colors.inkMuted, fontFamily: scriptBodyFont(lang, fontFamilies.interSemiBold), letterSpacing: lang === 'en' ? 0.4 : 0 }]}>{contentByLang(lang, `पद ${pada}`, `Pada ${pada}`)}</Text>
+      <Text style={[styles.idxCellPada, { color: colors.inkMuted, fontFamily: scriptBodyFont(lang, fontFamilies.interSemiBold), letterSpacing: lang === 'en' ? 0.4 : 0 }]}>{dynamicLabel(lang, `पद ${pada}`, `Pada ${pada}`, 'pada', pada)}</Text>
       <Text style={{ color: entry.thin ? colors.inkMuted : colors.ink, fontFamily: fontFamilies.devanagariBold, fontSize: syllables.length > 3 ? 13 : 17 }}>{syllables}</Text>
     </Pressable>
   );

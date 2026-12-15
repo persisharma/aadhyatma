@@ -22,6 +22,7 @@ import { useKundali } from '@/panchang/useKundali';
 import { useJyotishNow } from '@/panchang/useJyotishNow';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, meaningByLang } from '@/utils/localize';
 import { pillTextStyle, scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 
@@ -258,7 +259,7 @@ export default function PrashnaScreen({ navigation, route }: Props) {
                         {contentByLang(lang, purpose.nameHi, purpose.nameEn)}
                       </Text>
                       {!open && <Text style={[styles.purposeSub, { color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily) }]}>
-                        {meaningByLang(lang, `${purpose.minAge} वर्ष के बाद`, `From age ${purpose.minAge}`)}
+                        {dynamicLabel(lang, `${purpose.minAge} वर्ष के बाद`, `From age ${purpose.minAge}`, 'age', purpose.minAge)}
                       </Text>}
                     </Pressable>
                   );
@@ -390,7 +391,8 @@ export default function PrashnaScreen({ navigation, route }: Props) {
                           ]}
                         >
                           <Text style={[styles.practiceLinkText, { color: colors.saffronDeep, fontFamily: lang === 'en' ? fontFamilies.interSemiBold : scriptTitleFont(lang, fontFamilies.devanagariBold) }]}>
-                            {contentByLang(lang, `${practice.nameHi} पढ़ें`, `Read ${practice.nameEn}`)} ›
+                            {dynamicLabel(lang, `${practice.nameHi} पढ़ें`, `Read ${practice.nameEn}`,
+                              'read', contentByLang(lang, practice.nameHi, practice.nameEn))} ›
                           </Text>
                         </Pressable>
                       </>,

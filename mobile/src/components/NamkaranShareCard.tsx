@@ -6,6 +6,7 @@ import type { Lang } from '@/data/gita/language';
 import type { NamkaranShareModel } from '@/panchang/namkaranShare';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang } from '@/utils/localize';
 import { pillTextStyle, scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 
@@ -25,7 +26,7 @@ export default function NamkaranShareCard({ width, lang, model }: { width: numbe
       </Text>
       <Text style={[styles.aid, { color: colors.inkMuted }]}>{model.syllables.map((value) => value.latin).join(' · ')}</Text>
       <Text style={{ color: colors.ink, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 13, lineHeight: 20, textAlign: 'center', marginTop: 10 }}>
-        {model.nakshatraHi} · {contentByLang(lang, `पद ${model.pada}`, `Pada ${model.pada}`)} · {model.rashiHi}
+        {model.nakshatraHi} · {dynamicLabel(lang, `पद ${model.pada}`, `Pada ${model.pada}`, 'pada', model.pada)} · {model.rashiHi}
       </Text>
       {shown.length ? (
         <View style={[styles.shortlist, { borderColor: colors.divider }]}>

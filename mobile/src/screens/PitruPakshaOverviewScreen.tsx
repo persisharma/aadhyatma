@@ -21,6 +21,7 @@ import { addDays } from '@/panchang/calendarGrid';
 import { pakshaShraddhaDay, pitruPakshaDayName, pitruPakshaWindow } from '@/panchang/pitruSmaran';
 import { entryDisplayName, shortDate } from '@/panchang/pitruSmaranDisplay';
 import { useTheme } from '@/theme/ThemeContext';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { commentaryByLang, contentByLang } from '@/utils/localize';
 import { scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 import type { MoreStackParamList } from '@/navigation/types';
@@ -231,26 +232,28 @@ export default function PitruPakshaOverviewScreen({ navigation }: Props) {
     const { standing } = state;
     if (standing.kind === 'during') return contentByLang(lang, standing.row.heroHi, standing.row.heroEn);
     if (standing.kind === 'before') return contentByLang(lang, 'पितृ पक्ष आरम्भ', 'The paksha begins');
-    return contentByLang(lang, `पितृ पक्ष ${state.year}`, `Pitru Paksha ${state.year}`);
+    return dynamicLabel(lang, `पितृ पक्ष ${state.year}`, `Pitru Paksha ${state.year}`, 'pitru', state.year);
   })();
 
   const heroStanding = (() => {
     if (!state) return '';
     const { standing } = state;
     if (standing.kind === 'during') {
-      return contentByLang(
+      return dynamicLabel(
         lang,
         `दिन ${standing.dayNumber} / ${standing.total} · आज`,
-        `Day ${standing.dayNumber} of ${standing.total} · today`
-      );
+        `Day ${standing.dayNumber} of ${standing.total} · today`,
+        'dayToday', standing.dayNumber, standing.total);
     }
     if (standing.kind === 'before') {
       const start = shortDate(state.rows[0].date, lang);
       return standing.daysUntil === 1
-        ? contentByLang(lang, `कल से · ${start}`, `From tomorrow · ${start}`)
-        : contentByLang(lang, `${standing.daysUntil} दिन शेष · ${start}`, `In ${standing.daysUntil} days · ${start}`);
+        ? dynamicLabel(lang, `कल से · ${start}`, `From tomorrow · ${start}`, 'tomorrow', start)
+        : dynamicLabel(lang, `${standing.daysUntil} दिन शेष · ${start}`, `In ${standing.daysUntil} days · ${start}`,
+          'daysDate', standing.daysUntil, start);
     }
-    return contentByLang(lang, `अगले वर्ष · ${shortDate(state.start, lang)} से`, `Next year · from ${shortDate(state.start, lang)}`);
+    return dynamicLabel(lang, `अगले वर्ष · ${shortDate(state.start, lang)} से`, `Next year · from ${shortDate(state.start, lang)}`,
+      'nextYear', shortDate(state.start, lang));
   })();
 
   return (
@@ -305,11 +308,11 @@ export default function PitruPakshaOverviewScreen({ navigation }: Props) {
                 </Text>
                 {state.standing.kind === 'next' && (
                   <Text style={{ fontFamily: bodyFont, fontSize: 12, lineHeight: 18, color: colors.inkMuted, textAlign: 'center', marginTop: 3 }}>
-                    {contentByLang(
+                    {dynamicLabel(
                       lang,
                       `इस वर्ष का पक्ष ${shortDate(state.standing.previousEnd, lang)} को पूर्ण हुआ`,
-                      `This year’s paksha ended ${shortDate(state.standing.previousEnd, lang)}`
-                    )}
+                      `This year’s paksha ended ${shortDate(state.standing.previousEnd, lang)}`,
+                      'ended', shortDate(state.standing.previousEnd, lang))}
                   </Text>
                 )}
               </View>
@@ -336,11 +339,11 @@ export default function PitruPakshaOverviewScreen({ navigation }: Props) {
                   <View style={[styles.stripDot, { backgroundColor: colors.saffron }]} />
                   <View style={styles.stripMain}>
                     <Text style={{ fontFamily: titleFont, fontSize: 14, color: colors.ink }}>
-                      {contentByLang(
+                      {dynamicLabel(
                         lang,
                         `आपके परिवार के ${familyRows.length} दिन`,
-                        familyRows.length === 1 ? 'Your family’s day' : `Your family’s ${familyRows.length} days`
-                      )}
+                        familyRows.length === 1 ? 'Your family’s day' : `Your family’s ${familyRows.length} days`,
+                        'family', familyRows.length)}
                     </Text>
                     <Text style={{ fontFamily: bodyFont, fontSize: 11.5, lineHeight: 17, color: colors.inkMuted, marginTop: 1 }}>
                       {familyRows.map((row) => shortDate(row.date, lang)).join(' · ')}

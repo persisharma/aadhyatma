@@ -23,6 +23,7 @@ import { getHomeTemplate } from '@/data/vastu/homeTemplates';
 import { zoneLabel } from '@/data/vastu/mandala';
 import { DISHA_LABELS } from '@/panchang/eventMuhurat';
 import { useTheme } from '@/theme/ThemeContext';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, meaningByLang } from '@/utils/localize';
 import { withShareLinks } from '@/data/shareLinks';
 import { scriptBodyFont, scriptTitleFont, titleLeading } from '@/utils/langType';
@@ -101,7 +102,8 @@ export default function GharVastuScreen({ navigation, route }: { navigation: Nav
     template ? contentByLang(lang, template.labelHi, template.labelEn) : home.template,
     home.facing
       ? `${contentByLang(lang, 'मुख', 'Facing')} ${contentByLang(lang, DISHA_LABELS[home.facing].hi, DISHA_LABELS[home.facing].en)}${
-          doorPada ? ` · ${contentByLang(lang, `${doorPada.pada.nameHi} पद`, `${doorPada.pada.nameEn} pada`)}` : ''
+          doorPada ? ` · ${dynamicLabel(lang, `${doorPada.pada.nameHi} पद`, `${doorPada.pada.nameEn} pada`,
+            'namedPada', contentByLang(lang, doorPada.pada.nameHi, doorPada.pada.nameEn))}` : ''
         }`
       : null,
     home.role === 'living' ? contentByLang(lang, 'यहाँ रहते हैं', 'We live here') : contentByLang(lang, 'देख रहे हैं', 'Viewing'),

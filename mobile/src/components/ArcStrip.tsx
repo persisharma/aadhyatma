@@ -23,6 +23,7 @@ import { useArcChoices } from '@/panchang/useArcChoices';
 import { formatShortDate } from '@/panchang/muhuratFormat';
 import { VARA_NAMES_EN, VARA_NAMES_HI } from '@/panchang/names';
 import type { CalendarSystem, ObservanceRule, PanchangLocation } from '@/panchang/types';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, meaningByLang } from '@/utils/localize';
 import { pillTextStyle, scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 
@@ -48,7 +49,7 @@ function scriptNumber(n: number, lang: Lang): string {
 
 function durationLabel(d: ArcDurationDays, lang: Lang): string {
   if (d === 1.5) return contentByLang(lang, 'डेढ़ दिन', '1½ days');
-  return contentByLang(lang, `${scriptNumber(d, 'hi')} दिन`, `${d} days`);
+  return dynamicLabel(lang, `${scriptNumber(d, 'hi')} दिन`, `${d} days`, 'days', scriptNumber(d, lang));
 }
 
 function weekdayDate(date: Date, lang: Lang): string {
@@ -126,21 +127,24 @@ export default function ArcStrip({ city, revision, rule, calendarSystem, today: 
     if (day.phase === 'before') {
       const when = day.daysUntilStart === 1
         ? contentByLang(lang, 'कल से', 'from tomorrow')
-        : contentByLang(lang, `${scriptNumber(day.daysUntilStart, lang)} दिन में`, `in ${day.daysUntilStart} days`);
+        : dynamicLabel(lang, `${scriptNumber(day.daysUntilStart, lang)} दिन में`, `in ${day.daysUntilStart} days`,
+          'inDays', scriptNumber(day.daysUntilStart, lang));
       return `${contentByLang(lang, 'प्रारम्भ', 'Begins')} · ${weekdayDate(occ.startDate, lang)} · ${when}`;
     }
     if (day.phase === 'during') {
       const parts = [
         occ.open
-          ? contentByLang(lang, `आज दिन ${scriptNumber(day.ordinal, lang)}`, `Today is day ${day.ordinal}`)
-          : contentByLang(
+          ? dynamicLabel(lang, `आज दिन ${scriptNumber(day.ordinal, lang)}`, `Today is day ${day.ordinal}`,
+            'todayDay', scriptNumber(day.ordinal, lang))
+          : dynamicLabel(
               lang,
               `आज दिन ${scriptNumber(day.ordinal, lang)} / ${scriptNumber(occ.totalDays, lang)}`,
-              `Today is day ${day.ordinal} of ${occ.totalDays}`
-            ),
+              `Today is day ${day.ordinal} of ${occ.totalDays}`,
+            'todayOf', scriptNumber(day.ordinal, lang), scriptNumber(occ.totalDays, lang)),
       ];
       if (day.daysRemaining != null && day.daysRemaining > 0) {
-        parts.push(contentByLang(lang, `${scriptNumber(day.daysRemaining, lang)} दिन शेष`, `${day.daysRemaining} left`));
+        parts.push(dynamicLabel(lang, `${scriptNumber(day.daysRemaining, lang)} दिन शेष`, `${day.daysRemaining} left`,
+          'daysLeft', scriptNumber(day.daysRemaining, lang)));
       }
       if (visarjan) {
         parts.push(
@@ -182,7 +186,8 @@ export default function ArcStrip({ city, revision, rule, calendarSystem, today: 
               maxFontSizeMultiplier={1.15}
               style={[pillTextStyle(lang, { fontFamily: fontFamilies.interSemiBold, fontSize: 11 }), { color: colors.saffronDeep }]}
             >
-              {contentByLang(lang, `दिन ${scriptNumber(day.ordinal, lang)}`, `Day ${day.ordinal}`)}
+              {dynamicLabel(lang, `दिन ${scriptNumber(day.ordinal, lang)}`, `Day ${day.ordinal}`,
+                'day', scriptNumber(day.ordinal, lang))}
             </Text>
           </View>
         )}
@@ -381,11 +386,11 @@ export default function ArcStrip({ city, revision, rule, calendarSystem, today: 
               {contentByLang(lang, visarjanVidhi.titleHi, visarjanVidhi.titleEn)}
             </Text>
             <Text style={{ fontFamily: bodyFont, fontSize: 12, color: colors.inkMuted, marginTop: 2 }}>
-              {contentByLang(
+              {dynamicLabel(
                 lang,
                 `${visarjanVidhi.steps.length} चरण · लगभग ${visarjanVidhi.durationHintMin} मिनट`,
-                `${visarjanVidhi.steps.length} steps · About ${visarjanVidhi.durationHintMin} min`
-              )}
+                `${visarjanVidhi.steps.length} steps · About ${visarjanVidhi.durationHintMin} min`,
+                'stepsTime', visarjanVidhi.steps.length, visarjanVidhi.durationHintMin)}
             </Text>
           </View>
           <Text style={{ fontSize: 18, color: colors.inkMuted }}>›</Text>

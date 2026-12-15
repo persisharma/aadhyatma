@@ -5,6 +5,7 @@ import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
 import type { GitaChapterSummary } from '@/data/gita';
 import type { GitaReaderParams } from '@/navigation/types';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang } from '@/utils/localize';
 import { titleFontByLang } from '@/utils/langType';
 import { useShare } from '@/utils/shareVerse';
@@ -85,13 +86,14 @@ function ReadingCard({ row, sourceId, onOpenChapter, selected }: Pick<BaseProps,
     : coverage.getChapterCoverage(sourceId, chapter)?.read ?? 0;
   const title = contentByLang(lang, row.titleHi, row.titleEn);
   const n = ref?.chapter ?? chapter;
-  const sequence = row.part ? contentByLang(lang, `भाग ${row.part}`, `Part ${row.part}`) : sarga
-    ? contentByLang(lang, `सर्ग ${sarga.number}`, `Sarga ${sarga.number}`)
-    : contentByLang(lang, `अध्याय ${n}`, `Chapter ${n}`);
+  const sequence = row.part ? dynamicLabel(lang, `भाग ${row.part}`, `Part ${row.part}`, 'part', row.part) : sarga
+    ? dynamicLabel(lang, `सर्ग ${sarga.number}`, `Sarga ${sarga.number}`, 'sarga', sarga.number)
+    : dynamicLabel(lang, `अध्याय ${n}`, `Chapter ${n}`, 'chapter', n);
   const tag = row.range ? `${sequence} · ${contentByLang(lang, row.range.hi, row.range.en)}` : sequence;
-  const reference = ref ? contentByLang(lang, `स्कन्ध ${ref.canto} · ${tag}`, `Canto ${ref.canto} · ${tag}`)
-    : sarga ? contentByLang(lang, `काण्ड ${chapter} · ${tag}`, `Kanda ${chapter} · ${tag}`) : tag;
-  const count = contentByLang(lang, row.part ? `${verseCount} पद` : `${verseCount} श्लोक`, `${verseCount} ${sarga ? 'shlokas' : 'verses'}`);
+  const reference = ref ? dynamicLabel(lang, `स्कन्ध ${ref.canto} · ${tag}`, `Canto ${ref.canto} · ${tag}`, 'canto', ref.canto, tag)
+    : sarga ? dynamicLabel(lang, `काण्ड ${chapter} · ${tag}`, `Kanda ${chapter} · ${tag}`, 'kandaTitle', chapter, tag) : tag;
+  const count = dynamicLabel(lang, row.part ? `${verseCount} पद` : `${verseCount} श्लोक`, `${verseCount} ${sarga ? 'shlokas' : 'verses'}`,
+    row.part ? 'padas' : 'verses', verseCount);
   const reset = () => scope?.askReset({
     sourceId, chapter, label: `${reference} · ${title}`, readCount: read,
     ...(sarga && { range: [start, end - 1] as const }),
@@ -149,7 +151,7 @@ export default function GranthChapterListing(props: Props) {
   const listStyle = { paddingHorizontal: spacing.readingGutter, gap: spacing.md, paddingBottom: 40 };
   const summary = selected ? contentByLang(lang, 'भावार्थ सहित चयनित पाठ', 'Selected readings with meanings')
     : props.groups && current ? `${current.kanda || current.showTitleInPicker ? current.label : props.scope} · ${current.count}`
-    : contentByLang(lang, `${rows.length} अध्याय`, `${rows.length} chapters`);
+    : dynamicLabel(lang, `${rows.length} अध्याय`, `${rows.length} chapters`, 'chapters', rows.length);
   const shareIndex = () => share(buildListingShare({
     sourceId, titleHi, titleEn, background: getSourceBackground(sourceId),
     items: props.groups ? props.shareItems : rows.map(row => ({

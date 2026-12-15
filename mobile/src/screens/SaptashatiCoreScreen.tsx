@@ -17,6 +17,7 @@ import { saptashatiChapterIds, saptashatiPreliminaryIds } from '@/data/saptashat
 import { library, type LibraryEntry } from '@/data/texts';
 import { navigateToEntryStart } from '@/navigation/entryRoutes';
 import { useTheme } from '@/theme/ThemeContext';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang } from '@/utils/localize';
 import { useReadCoverage } from '@/utils/readCoverageStore';
 
@@ -41,7 +42,7 @@ function SaptashatiReadingCard({ entry, onPress }: { entry: LibraryEntry; onPres
       <ListingCard
         testID={`saptashati-reading-${entry.id}`}
         title={title}
-        meta={contentByLang(lang, `${entry.verseCount} पाठांश`, `${entry.verseCount} passages`)}
+        meta={entry.verseCount == null ? undefined : dynamicLabel(lang, `${entry.verseCount} पाठांश`, `${entry.verseCount} passages`, 'passages', entry.verseCount)}
         thumbnail={<ListingThumbImage source={getSourceBackground(entry.id) ?? backgroundImages.deity_durga_lion} />}
         action={<AddToRoutineButton sourceId={entry.id} style={[
           styles.routine, { backgroundColor: colors.parchmentSoft, borderRadius: radii.pill },

@@ -63,6 +63,7 @@ import {
 } from '@/data/daan/learn';
 import type { DaanStackParamList } from '@/navigation/types';
 import { useTheme } from '@/theme/ThemeContext';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, meaningByLang, verseLinesByLang } from '@/utils/localize';
 import { isLatinLang, scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 
@@ -139,7 +140,8 @@ export default function DaanLearnScreen({ navigation, route }: Props) {
   const meta = DAAN_LEARN_STEPS[step - 1];
   const lede =
     step === 3
-      ? contentByLang(lang, `${todayVaar.vaarHi} · ${splitVaarItems(todayVaar.itemsHi).tags.join(', ')}`, `${todayVaar.vaarEn} · ${splitVaarItems(todayVaar.itemsEn).tags.join(', ')}`)
+      ? dynamicLabel(lang, `${todayVaar.vaarHi} · ${splitVaarItems(todayVaar.itemsHi).tags.join(', ')}`, `${todayVaar.vaarEn} · ${splitVaarItems(todayVaar.itemsEn).tags.join(', ')}`,
+        'pair', contentByLang(lang, todayVaar.vaarHi, todayVaar.vaarEn), contentByLang(lang, splitVaarItems(todayVaar.itemsHi).tags.join(', '), splitVaarItems(todayVaar.itemsEn).tags.join(', ')))
       : t(meta.lede);
 
   const principles = useMemo(() => getDaanPrinciples(), []);
@@ -331,7 +333,8 @@ export default function DaanLearnScreen({ navigation, route }: Props) {
         <View style={{ paddingHorizontal: 16, paddingTop: 14, paddingBottom: 16 }}>
           <Text style={label(colors.saffronDeep)}>
             {(vaarIdx === todayIdx ? contentByLang(lang, 'आज · ', 'Today · ') : '') +
-              contentByLang(lang, `${vaar.vaarHi} · ${vaar.grahaHi} का वार`, `${vaar.vaarEn} · ${vaar.grahaEn}’s day`)}
+              dynamicLabel(lang, `${vaar.vaarHi} · ${vaar.grahaHi} का वार`, `${vaar.vaarEn} · ${vaar.grahaEn}’s day`,
+                'weekday', contentByLang(lang, vaar.vaarHi, vaar.vaarEn), contentByLang(lang, vaar.grahaHi, vaar.grahaEn))}
           </Text>
           <View style={styles.itemChips}>
             {vaarSplit.tags.map((tag) => (
@@ -600,7 +603,7 @@ export default function DaanLearnScreen({ navigation, route }: Props) {
                 testID={`daan-learn-seg-${n}`}
                 accessibilityRole="tab"
                 accessibilityState={{ selected: n === step }}
-                accessibilityLabel={`${contentByLang(lang, `चरण ${n}`, `Step ${n}`)}: ${t(entry.title)}`}
+                accessibilityLabel={`${dynamicLabel(lang, `चरण ${n}`, `Step ${n}`, 'step', n)}: ${t(entry.title)}`}
                 onPress={() => goTo(n)}
                 hitSlop={{ top: 8, bottom: 8 }}
                 style={styles.segmentHit}
@@ -613,7 +616,7 @@ export default function DaanLearnScreen({ navigation, route }: Props) {
         <View style={styles.readHead}>
           <Image source={STEP_ICONS[step - 1]} style={styles.readIcon} resizeMode="contain" accessibilityElementsHidden importantForAccessibility="no" />
           <View style={{ flex: 1, minWidth: 0 }}>
-            <Text style={label(colors.saffronDeep)}>{contentByLang(lang, `चरण ${step} / ${STEP_COUNT}`, `Step ${step} of ${STEP_COUNT}`)}</Text>
+            <Text style={label(colors.saffronDeep)}>{dynamicLabel(lang, `चरण ${step} / ${STEP_COUNT}`, `Step ${step} of ${STEP_COUNT}`, 'stepOf', step, STEP_COUNT)}</Text>
             <Text testID={`daan-learn-step-${step}`} accessibilityRole="header" style={{ fontFamily: titleFont, fontSize: 24, lineHeight: lead(24, 32), color: colors.ink }}>
               {t(meta.title)}
             </Text>

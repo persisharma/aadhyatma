@@ -2,6 +2,7 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang } from '@/utils/localize';
 import { scriptTitleFont, scriptBodyFont } from '@/utils/langType';
 import { TIER_LABELS, type DayVerdict, type EventRule } from '@/panchang/eventMuhurat';
@@ -126,7 +127,7 @@ export default function MuhuratFinderShareCard({
       </Text>
 
       <Text style={{ fontFamily: bodyFont, fontSize: 11, color: colors.inkMuted, textAlign: 'center', lineHeight: 17.5, marginTop: 4 }}>
-        {contentByLang(lang, `सभी समय ${cityLabel} के अनुसार`, `All times for ${cityLabel}`)}
+        {dynamicLabel(lang, `सभी समय ${cityLabel} के अनुसार`, `All times for ${cityLabel}`, 'times', cityLabel)}
       </Text>
     </View>
   );

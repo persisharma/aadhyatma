@@ -5,6 +5,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, pick } from '@/utils/localize';
 import { scriptTitleFont } from '@/utils/langType';
 import { usePanchangCalendarSystem } from '@/panchang/usePanchang';
@@ -291,7 +292,8 @@ export default function MuhuratDayDetailScreen({ navigation, route }: Props) {
               v={windowAnga ? nakName(windowAnga.nakshatraIndex) : contentByLang(lang, data.p.nakshatra.nameHi, data.p.nakshatra.nameEn)}
               sub={
                 windowAnga && windowAnga.nakshatraIndex !== data.v.sunriseAnga.nakshatraIndex
-                  ? contentByLang(lang, `उदय: ${data.p.nakshatra.nameHi}`, `At sunrise: ${data.p.nakshatra.nameEn}`)
+                  ? dynamicLabel(lang, `उदय: ${data.p.nakshatra.nameHi}`, `At sunrise: ${data.p.nakshatra.nameEn}`,
+                    'atSunrise', contentByLang(lang, data.p.nakshatra.nameHi, data.p.nakshatra.nameEn))
                   : undefined
               }
               verdict={data.v.factors.nakshatra ? contentByLang(lang, 'अनुकूल', 'Favourable') : contentByLang(lang, 'सामान्य', 'Neutral')}
@@ -301,7 +303,8 @@ export default function MuhuratDayDetailScreen({ navigation, route }: Props) {
               v={windowAnga ? tithiName(windowAnga.tithiIndex) : contentByLang(lang, data.p.tithi.nameHi, data.p.tithi.nameEn)}
               sub={
                 windowAnga && windowAnga.tithiIndex !== data.v.sunriseAnga.tithiIndex
-                  ? contentByLang(lang, `उदय: ${data.p.tithi.nameHi}`, `At sunrise: ${data.p.tithi.nameEn}`)
+                  ? dynamicLabel(lang, `उदय: ${data.p.tithi.nameHi}`, `At sunrise: ${data.p.tithi.nameEn}`,
+                    'atSunrise', contentByLang(lang, data.p.tithi.nameHi, data.p.tithi.nameEn))
                   : undefined
               }
               verdict={data.v.factors.tithi ? contentByLang(lang, 'अनुकूल', 'Favourable') : contentByLang(lang, 'सामान्य', 'Neutral')}

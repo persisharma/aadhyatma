@@ -31,6 +31,7 @@ import {
   type LocationSearchRow,
 } from '@/panchang/locationSearch';
 import { captionFont } from '@/utils/scriptFont';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, meaningByLang } from '@/utils/localize';
 import { scriptTitleFont, scriptBodyFont } from '@/utils/langType';
 import { runWhenIdle } from '@/utils/runWhenIdle';
@@ -230,11 +231,11 @@ export default function LocationPickerModal({ visible, onClose }: {
               if (row.kind === 'pincode-missing') {
                 return (
                   <Text style={{ fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 12, lineHeight: 18, color: colors.inkMuted }}>
-                    {meaningByLang(
+                    {dynamicLabel(
                       lang,
                       `पिनकोड ${toDevanagariDigits(row.query)} नहीं मिला — कृपया जाँचें, या सूची से निकटतम शहर चुनें।`,
-                      `Pincode ${row.query} was not found — check the digits, or pick the nearest city from the list.`
-                    )}
+                      `Pincode ${row.query} was not found — check the digits, or pick the nearest city from the list.`,
+                      'pincode', row.query)}
                   </Text>
                 );
               }
@@ -286,7 +287,8 @@ export default function LocationPickerModal({ visible, onClose }: {
                         {title}
                       </Text>
                       <Text style={{ fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 11, lineHeight: 16, color: colors.inkMuted }}>
-                        {contentByLang(lang, `${toDevanagariDigits(entry.pincode)} · ${entry.stateHi}`, `${entry.pincode} · ${entry.stateEn}`)}
+                        {dynamicLabel(lang, `${toDevanagariDigits(entry.pincode)} · ${entry.stateHi}`, `${entry.pincode} · ${entry.stateEn}`,
+                          'pair', entry.pincode, contentByLang(lang, entry.stateHi, entry.stateEn))}
                       </Text>
                     </View>
                     {selected && <Text style={{ fontSize: 15, color: colors.saffronDeep }}>✓</Text>}
@@ -316,7 +318,8 @@ export default function LocationPickerModal({ visible, onClose }: {
                   >
                     <View style={{ flex: 1 }}>
                       <Text style={{ fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 15, color: colors.ink }}>
-                        {contentByLang(lang, `${toDevanagariDigits(entry.pincode)} · ${entry.stateHi}`, `${entry.pincode} · ${entry.stateEn}`)}
+                        {dynamicLabel(lang, `${toDevanagariDigits(entry.pincode)} · ${entry.stateHi}`, `${entry.pincode} · ${entry.stateEn}`,
+                          'pair', entry.pincode, contentByLang(lang, entry.stateHi, entry.stateEn))}
                       </Text>
                       <Text style={{ ...captionFont(place), fontSize: 11, color: colors.inkMuted }}>
                         {place}

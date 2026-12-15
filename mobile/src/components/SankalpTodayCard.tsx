@@ -5,6 +5,7 @@ import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, meaningByLang } from '@/utils/localize';
 import { scriptTitleFont, scriptBodyFont, pillTextStyle } from '@/utils/langType';
 import PracticeSeal from '@/components/PracticeSeal';
@@ -54,11 +55,11 @@ export default function SankalpTodayCard({ card }: { card: CardData }) {
   const dayLabel =
     status.kind === 'completed'
       ? contentByLang(lang, 'पूर्णाहुति', 'Sankalp complete')
-      : contentByLang(
+      : dynamicLabel(
           lang,
           `संकल्प · ${daysDone} / ${status.totalDays}`,
-          `Sankalp · ${daysDone} / ${status.totalDays}`
-        );
+          `Sankalp · ${daysDone} / ${status.totalDays}`,
+        'vow', daysDone, status.totalDays);
 
   return (
     <View
@@ -152,11 +153,11 @@ export default function SankalpTodayCard({ card }: { card: CardData }) {
                 marginTop: spacing.sm,
               }}
             >
-              {meaningByLang(
+              {dynamicLabel(
                 lang,
                 `${status.totalDays} दिनों का संकल्प पूर्ण हुआ। 🙏`,
-                `Your ${status.totalDays}-day sankalp is complete. 🙏`
-              )}
+                `Your ${status.totalDays}-day sankalp is complete. 🙏`,
+                'vowDone', status.totalDays)}
             </Text>
           </View>
         )}
@@ -236,8 +237,8 @@ export default function SankalpTodayCard({ card }: { card: CardData }) {
               onOffer={status.kind === 'active' ? () => commitDay(program.id, status.dayIndex, 'marked') : undefined}
               offerDisabled={it.done}
               offerLabel={committable ? it.done
-                ? contentByLang(lang, `अर्पित — ${title}`, `Offered — ${title}`)
-                : contentByLang(lang, `अर्पित चिह्नित करें — ${title}`, `Mark offered — ${title}`) : undefined} />;
+                ? dynamicLabel(lang, `अर्पित — ${title}`, `Offered — ${title}`, 'offered', title)
+                : dynamicLabel(lang, `अर्पित चिह्नित करें — ${title}`, `Mark offered — ${title}`, 'markOffered', title) : undefined} />;
           })}
         </View>
       )}

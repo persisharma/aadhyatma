@@ -3,13 +3,8 @@ import { StyleSheet, Text, View } from 'react-native';
 import AutoSlideScrollView from '@/components/AutoSlideScrollView';
 import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
-import {
-  verseLinesByLang,
-  verseMeaningByLang,
-  meaningSourceLang,
-  contentByLang,
-  pick,
-} from '@/utils/localize';
+import { dynamicLabel } from '@/utils/dynamicLabel';
+import { verseLinesByLang, verseMeaningByLang, meaningSourceLang, pick } from '@/utils/localize';
 import { verseToken, meaningToken, scriptTitleFont, pillTextStyle } from '@/utils/langType';
 import type { ShivaStrotamVerse } from '@/data/shiva-strotam';
 import { getReaderBackground } from '@/data/backgrounds';
@@ -56,11 +51,11 @@ export default function ShivaStrotamVersePage({ verse, sourceId, width, topActio
         mr: 'परिचय · Introduction',
         te: 'పరిచయం · Introduction',
       })
-    : contentByLang(
+    : dynamicLabel(
         lang,
         `श्लोक · ${verse.chapter}.${verse.number}`,
-        `Shloka · ${verse.chapter}.${verse.number}`
-      );
+        `Shloka · ${verse.chapter}.${verse.number}`,
+      'chapterVerse', verse.chapter, verse.number);
 
   const meaningTok = meaningToken(meaningSourceLang(lang), typography);
   const bodyStyle = {

@@ -38,6 +38,7 @@ import { DISHA_LABELS, DISHA_ORDER, type DishaDirection } from '@/panchang/event
 import { useTheme } from '@/theme/ThemeContext';
 import KeyboardAwareScrollView from '@/components/KeyboardAwareScrollView';
 import { elevation } from '@/theme/elevation';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, meaningByLang } from '@/utils/localize';
 import { scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 import { cardinalSideForHeading, dikForHeading, padaForHeading } from '@/vastu/compass';
@@ -662,11 +663,11 @@ export default function GharVastuSetupScreen({ navigation, route }: { navigation
                     const placement = draft.rooms.find((p) => placementKey(p) === key);
                     return dragHandlers(key, placement ? roomLabel(placement) : key, true);
                   }}
-                  accessibilityLabel={contentByLang(
+                  accessibilityLabel={dynamicLabel(
                     lang,
                     `मंडल — ${placedCount} कक्ष रखे गए`,
-                    `Mandala — ${placedCount} rooms placed`
-                  )}
+                    `Mandala — ${placedCount} rooms placed`,
+                    'mandala', placedCount)}
                 />
               </View>
 

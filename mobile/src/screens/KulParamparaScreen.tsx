@@ -18,6 +18,7 @@ import { kulVratRuleById, nextKulVratOccurrence, useKulRecord } from '@/panchang
 import { shortDateWithYear, startOfLocalDay } from '@/panchang/pitruSmaranDisplay';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, isRescriptLang } from '@/utils/localize';
 import { transliterateDevanagari } from '@/utils/transliterate';
 import { scriptBodyFont, scriptTitleFont } from '@/utils/langType';
@@ -205,7 +206,8 @@ export default function KulParamparaScreen({ navigation }: Props) {
                   </Text>
                   {temple && (
                     <Text style={[styles.chip, { color: colors.saffronDeep, backgroundColor: colors.goldTint, fontFamily: bodyFont }]}>
-                      {contentByLang(lang, `तीर्थ सूची से · ${temple.cityHi}`, `From the Theerth registry · ${temple.cityEn}`)}
+                      {dynamicLabel(lang, `तीर्थ सूची से · ${temple.cityHi}`, `From the Theerth registry · ${temple.cityEn}`,
+                        'pilgrimage', contentByLang(lang, temple.cityHi, temple.cityEn))}
                     </Text>
                   )}
                 </>,
@@ -237,7 +239,8 @@ export default function KulParamparaScreen({ navigation }: Props) {
                   {vratRule && (
                     <Text style={[styles.chip, { color: colors.saffronDeep, backgroundColor: colors.goldTint, fontFamily: bodyFont }]}>
                       {vratNext
-                        ? contentByLang(lang, `अगली तिथि · ${shortDateWithYear(vratNext, 'hi')}`, `Next · ${shortDateWithYear(vratNext, 'en')}`)
+                        ? dynamicLabel(lang, `अगली तिथि · ${shortDateWithYear(vratNext, 'hi')}`, `Next · ${shortDateWithYear(vratNext, 'en')}`,
+                          'nextDate', shortDateWithYear(vratNext, lang))
                         : contentByLang(lang, 'पर्व नियम से जुड़ा — हर वर्ष तिथि निकलेगी', 'Linked to a vrat rule — dates itself every year')}
                     </Text>
                   )}

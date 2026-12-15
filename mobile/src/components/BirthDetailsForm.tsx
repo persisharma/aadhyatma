@@ -10,6 +10,7 @@ import type { PersonInputErrors } from '@/panchang/gunaMilanState';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
 import { birthFormErrorText } from '@/utils/birthFormErrorText';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, meaningByLang } from '@/utils/localize';
 import { scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 
@@ -52,7 +53,8 @@ export default function BirthDetailsForm({
   const timeKnownValid = value.time !== null && TIME_PATTERN.test(value.time);
   return (
     <View
-      accessibilityLabel={contentByLang(lang, `${roleHi} जन्म विवरण, समय IST में`, `${roleEn} birth details, time in IST`)}
+      accessibilityLabel={dynamicLabel(lang, `${roleHi} जन्म विवरण, समय IST में`, `${roleEn} birth details, time in IST`,
+        'birthDetails', contentByLang(lang, roleHi, roleEn))}
       style={[styles.card, { backgroundColor: colors.parchmentSoft, borderColor: colors.divider, borderRadius: radii.lg }, elevation.card]}
     >
       <View style={styles.headingRow}>
@@ -69,7 +71,8 @@ export default function BirthDetailsForm({
             onPress={onUseSaved}
             disabled={disabled}
             accessibilityRole="button"
-            accessibilityLabel={contentByLang(lang, `${roleHi} के लिए मेरे सहेजे गए कुंडली विवरण का उपयोग करें`, `Use my saved Kundali details for ${roleEn}`)}
+            accessibilityLabel={dynamicLabel(lang, `${roleHi} के लिए मेरे सहेजे गए कुंडली विवरण का उपयोग करें`, `Use my saved Kundali details for ${roleEn}`,
+              'useChart', contentByLang(lang, roleHi, roleEn))}
             style={[styles.saved, { borderColor: colors.saffronDeep, borderRadius: radii.pill }]}
           >
             <Text style={[styles.savedText, { color: colors.saffronDeep }]}>
@@ -87,7 +90,8 @@ export default function BirthDetailsForm({
             onChangeText={(name) => update({ name })}
             editable={!disabled}
             placeholder={contentByLang(lang, 'नाम', 'Name')}
-            accessibilityLabel={contentByLang(lang, `${roleHi} का नाम, वैकल्पिक`, `${roleEn} name, optional`)}
+            accessibilityLabel={dynamicLabel(lang, `${roleHi} का नाम, वैकल्पिक`, `${roleEn} name, optional`,
+              'optionalName', contentByLang(lang, roleHi, roleEn))}
           />
         </>
       ) : null}
@@ -96,7 +100,8 @@ export default function BirthDetailsForm({
         onPress={() => setDatePickerVisible(true)}
         disabled={disabled}
         accessibilityRole="button"
-        accessibilityLabel={contentByLang(lang, `${roleHi} की जन्म तिथि`, `${roleEn} birth date`)}
+        accessibilityLabel={dynamicLabel(lang, `${roleHi} की जन्म तिथि`, `${roleEn} birth date`,
+          'birthDate', contentByLang(lang, roleHi, roleEn))}
         style={[
           styles.field,
           { backgroundColor: colors.parchmentSoft, borderColor: errors.date ? colors.avoid : colors.divider, borderRadius: radii.md },
@@ -123,7 +128,8 @@ export default function BirthDetailsForm({
           disabled={disabled}
           accessibilityRole="checkbox"
           accessibilityState={{ checked: value.time === null }}
-          accessibilityLabel={contentByLang(lang, `${roleHi} का जन्म समय ज्ञात नहीं`, `${roleEn} birth time unknown`)}
+          accessibilityLabel={dynamicLabel(lang, `${roleHi} का जन्म समय ज्ञात नहीं`, `${roleEn} birth time unknown`,
+            'unknownBirthTime', contentByLang(lang, roleHi, roleEn))}
           style={styles.unknown}
         >
           <Text style={[styles.check, { color: colors.saffronDeep }]}>{value.time === null ? '☑' : '☐'}</Text>
@@ -139,7 +145,8 @@ export default function BirthDetailsForm({
           onPress={() => setTimeOpen(true)}
           disabled={disabled}
           accessibilityRole="button"
-          accessibilityLabel={contentByLang(lang, `${roleHi} का जन्म समय चुनें`, `Set ${roleEn} birth time`)}
+          accessibilityLabel={dynamicLabel(lang, `${roleHi} का जन्म समय चुनें`, `Set ${roleEn} birth time`,
+            'chooseBirthTime', contentByLang(lang, roleHi, roleEn))}
           style={[
             styles.field,
             { backgroundColor: colors.parchmentSoft, borderColor: errors.time ? colors.avoid : colors.divider, borderRadius: radii.md },
@@ -152,7 +159,7 @@ export default function BirthDetailsForm({
         </Pressable>
       )}
       {timeOpen && value.time !== null && (
-        <BirthTimeDialog value={value.time} lang={lang} label={contentByLang(lang, `${roleHi} का जन्म समय`, `${roleEn} birth time`)}
+        <BirthTimeDialog value={value.time} lang={lang} label={dynamicLabel(lang, `${roleHi} का जन्म समय`, `${roleEn} birth time`, 'birthTime', contentByLang(lang, roleHi, roleEn))}
           onClose={() => setTimeOpen(false)}
           onConfirm={(time) => { update({ time }); setTimeOpen(false); }}
         />

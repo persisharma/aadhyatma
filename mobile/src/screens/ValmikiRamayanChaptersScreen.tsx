@@ -7,6 +7,7 @@ import {
 import { sargasForKanda } from '@/data/valmiki-ramayan/listing';
 import { granthPainting } from '@/data/granthListingArt';
 import { useGitaLanguage } from '@/data/gita/language';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang } from '@/utils/localize';
 import GranthChapterListing from '@/components/GranthChapterListing';
 
@@ -23,14 +24,15 @@ export default function ValmikiRamayanChaptersScreen({ navigation }: Props) {
   const groups = kandas.map(({ chapter, titleHi, titleEn, sargaCount }) => ({
     kanda: chapter, testID: `valmiki-kanda-${chapter}`,
     title: contentByLang(lang, titleHi, titleEn),
-    label: contentByLang(lang, `काण्ड ${chapter}`, `Kanda ${chapter}`),
-    count: contentByLang(lang, `${sargaCount} सर्ग`, `${sargaCount} sargas`),
+    label: dynamicLabel(lang, `काण्ड ${chapter}`, `Kanda ${chapter}`, 'kanda', chapter),
+    count: dynamicLabel(lang, `${sargaCount} सर्ग`, `${sargaCount} sargas`, 'sargas', sargaCount),
     art: granthPainting(paintings[chapter - 1]),
     rows: () => sargasForKanda(chapter).map(row => ({ ...row, art: granthPainting(row.painting) })),
   }));
   return <GranthChapterListing sourceId="valmiki-ramayan" titleHi={valmikiRamayanTitleHi} titleEn={valmikiRamayanTitleEn}
     pickerID="valmiki-kanda-picker" groups={groups} shareItems={shareItems}
-    scope={contentByLang(lang, `${kandas.length} काण्ड · ${total} सर्ग`, `${kandas.length} kandas · ${total} sargas`)}
+    scope={dynamicLabel(lang, `${kandas.length} काण्ड · ${total} सर्ग`, `${kandas.length} kandas · ${total} sargas`,
+      'kandas', kandas.length, total)}
     onBack={() => navigation.goBack()}
     onOpenChapter={params => navigation.navigate('ValmikiRamayanReader', params)} />;
 }

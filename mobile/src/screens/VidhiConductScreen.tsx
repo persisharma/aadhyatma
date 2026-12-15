@@ -22,6 +22,7 @@ import { useTheme } from '@/theme/ThemeContext';
 import { radii, spacing } from '@/theme/spacing';
 import { fontFamilies } from '@/theme/typography';
 import { useGitaLanguage } from '@/data/gita/language';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, meaningByLang } from '@/utils/localize';
 import { meaningToken, scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 import { getVidhiById, type VidhiPhase, type VidhiStep } from '@/data/vidhi';
@@ -511,7 +512,8 @@ function TimelineNeighbour({ page, vidhiId, onPress }: {
     <Pressable
       testID={`vidhi-timeline-step-${page.stepIndex}`}
       accessibilityRole="button"
-      accessibilityLabel={contentByLang(lang, `चरण ${page.stepIndex + 1}: ${title}`, `Step ${page.stepIndex + 1}: ${title}`)}
+      accessibilityLabel={dynamicLabel(lang, `चरण ${page.stepIndex + 1}: ${title}`, `Step ${page.stepIndex + 1}: ${title}`,
+        'numberedStep', page.stepIndex + 1, title)}
       accessibilityHint={contentByLang(lang, 'इस चरण पर जाएँ', 'Open this step')}
       onPress={onPress}
       style={({ pressed }) => [styles.neighbour, pressed && { opacity: 0.7 }]}
@@ -580,7 +582,7 @@ function StepHandoffCard({ step, muted }: { step: ConductStep; muted: boolean })
       onPress={open}
       testID={`vidhi-handoff-${step.id}`}
       accessibilityRole="button"
-      accessibilityLabel={contentByLang(lang, `${titleHi} खोलें`, `Open ${titleEn}`)}
+      accessibilityLabel={dynamicLabel(lang, `${titleHi} खोलें`, `Open ${titleEn}`, 'open', contentByLang(lang, titleHi, titleEn))}
       style={({ pressed }) => [
         styles.handoffCard,
         { borderColor: muted ? colors.gold : colors.saffron, backgroundColor: colors.parchmentSoft, borderRadius: radii.lg },
@@ -664,11 +666,11 @@ function CompletionPage({
             marginTop: 4,
           }}
         >
-          {`${contentByLang(lang, vidhiTitleHi, vidhiTitleEn)} · ${contentByLang(
+          {`${contentByLang(lang, vidhiTitleHi, vidhiTitleEn)} · ${dynamicLabel(
             lang,
             `${stepCount} चरण पूर्ण`,
-            `${stepCount} steps complete`
-          )}`}
+            `${stepCount} steps complete`,
+            'finished', stepCount)}`}
         </Text>
       </ScrollView>
     </View>

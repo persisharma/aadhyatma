@@ -18,6 +18,7 @@ import type { Graha } from '@/panchang/kundali';
 import type { KundaliGrahaUpay } from '@/panchang/kundaliReportModel';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, meaningByLang } from '@/utils/localize';
 import { pillTextStyle, scriptBodyFont } from '@/utils/langType';
 
@@ -140,7 +141,8 @@ function PracticeLink({
       <Text style={[styles.practiceLinkText, { color: colors.saffronDeep, fontSize: 10 * scale }]}>
         {japa
           ? contentByLang(lang, `माला पर जप करें`, `Chant on the mala`)
-          : contentByLang(lang, `${entry.nameHi} पढ़ें`, `Read ${entry.nameEn}`)} ›
+          : dynamicLabel(lang, `${entry.nameHi} पढ़ें`, `Read ${entry.nameEn}`,
+            'read', contentByLang(lang, entry.nameHi, entry.nameEn))} ›
       </Text>
     </Pressable>
   );
