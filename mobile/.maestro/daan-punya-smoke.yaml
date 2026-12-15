@@ -193,7 +193,14 @@ appId: com.prashantsharma.vedansh
 # iOS's decimal pad has no return key; the amount field's Done bar (an
 # InputAccessoryView) dismisses it and blurs the field, which runs the
 # validation. hideKeyboard, taps and drags all failed to dismiss it natively.
-- tapOn: { id: "daan-amount-done" }
+- runFlow:
+    when: { platform: iOS }
+    commands:
+      - tapOn: { id: "daan-amount-done" }
+- runFlow:
+    when: { platform: Android }
+    commands:
+      - hideKeyboard
 - scrollUntilVisible:
     element: { id: "daan-entry-save" }
     direction: DOWN
@@ -203,7 +210,14 @@ appId: com.prashantsharma.vedansh
 - tapOn: { id: "daan-entry-amount" }
 - eraseText
 - inputText: "1,000.50"
-- tapOn: { id: "daan-amount-done" }
+- runFlow:
+    when: { platform: iOS }
+    commands:
+      - tapOn: { id: "daan-amount-done" }
+- runFlow:
+    when: { platform: Android }
+    commands:
+      - hideKeyboard
 - scrollUntilVisible:
     element: { id: "daan-amount-preview" }
     direction: DOWN

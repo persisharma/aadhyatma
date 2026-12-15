@@ -98,15 +98,16 @@ appId: com.prashantsharma.vedansh
 - tapOn: "Search within this list…"
 - inputText: "Nirjala"
 - hideKeyboard
-- tapOn: "Follow Nirjala Ekadashi"
-- assertVisible: "Unfollow Nirjala Ekadashi"
+- tapOn: { id: observance-reminder-nirjala-ekadashi }
+- tapOn: { id: reminder-sheet-save, optional: true }
+- assertVisible: "Remove saved Nirjala Ekadashi"
 - assertNotVisible: "About"
 - tapOn: "Show saved observances"
-- assertVisible: "Unfollow Nirjala Ekadashi"
-- tapOn: "Unfollow Nirjala Ekadashi"
+- assertVisible: "Remove saved Nirjala Ekadashi"
+- tapOn: "Remove saved Nirjala Ekadashi"
 - assertVisible: "No saved observances here.*"
 - tapOn: "Area: all"
-- assertVisible: "Follow Nirjala Ekadashi"
+- assertVisible: "Save and remind Nirjala Ekadashi"
 - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
 - waitForAnimationToEnd
 
@@ -114,44 +115,21 @@ appId: com.prashantsharma.vedansh
 # Search for a specific term so the result row ("Nirjala Ekadashi") is
 # unambiguous vs the search field's own value ("Nirjala").
 - scrollUntilVisible:
-    element:
-      text: "Search vrat, festival, upvas, katha…"
+    element: { id: catalog-search }
     direction: UP
-    centerElement: true
-- tapOn: "Search vrat, festival, upvas, katha…"
+- tapOn: { id: catalog-search }
 - inputText: "Nirjala"
-- hideKeyboard
+- pressKey: Enter
+- waitForAnimationToEnd
+- tapOn: { id: observance-card-nirjala-ekadashi }
 - extendedWaitUntil:
-    visible: "Nirjala Ekadashi"
+    visible: { id: ekadashi-timeline }
     timeout: 15000
-- tapOn: "Nirjala Ekadashi"
-- waitForAnimationToEnd
-- extendedWaitUntil:
-    visible: "About"
-    timeout: 15000
-# The "How to observe" placeholder was removed (hidden until real vidhi content
-# exists), so the detail must NOT show a coming-soon stub. Confirm the Follow CTA
-# renders and the placeholder is gone.
-- assertVisible: "Follow"
-- assertNotVisible: "COMING SOON"
-- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
-- waitForAnimationToEnd
-
-# ── Restore Hindi default (best-effort) + cleanup ──
-- runFlow: _open-settings.yaml
-- waitForAnimationToEnd
 - scrollUntilVisible:
-    element:
-      text: "Language,.*"
-    centerElement: true
-    optional: true
-- tapOn:
-    text: "Language,.*"   # open the Language picker sheet (best-effort restore)
-    optional: true
-- waitForAnimationToEnd
-- tapOn:
-    text: "Hindi"
-    optional: true
-- waitForAnimationToEnd
-- stopApp:
-    appId: com.prashantsharma.vedansh
+    element: { text: "Save and remind Nirjala Ekadashi" }
+- scrollUntilVisible:
+    element: { text: "About" }
+- assertNotVisible: "COMING SOON"
+- tapOn: "Back"
+- assertVisible: { id: observance-card-nirjala-ekadashi }
+- stopApp
