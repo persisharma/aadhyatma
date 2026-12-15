@@ -1,7 +1,9 @@
 import React from 'react';
-import { FlatList, Text, View } from 'react-native';
+import { FlatList, Pressable, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { readComicPosition } from '@/data/comicBooks/position';
+import { meaningToken } from '@/utils/langType';
 import ReaderHeader from '@/components/ReaderHeader';
 import ShareButton from '@/components/ShareButton';
 import { useShare } from '@/utils/shareVerse';
@@ -20,11 +22,26 @@ import type { HomeStackParamList } from '@/navigation/types';
 export default function ComicChaptersScreen({ navigation, route }: NativeStackScreenProps<HomeStackParamList, 'ComicChapters'>) {
   const { lang } = useGitaLanguage();
   const { share, busy: shareBusy } = useShare();
-  const { colors, spacing } = useTheme();
+  const { colors, spacing, typography } = useTheme();
   // Comic copy exists in hi/en only; gu/kn read the labelled English fallback.
   const language = comicLanguage(lang);
   const comic = comicById(route.params.comicId);
   const book = getComicBook(route.params.comicId);
+  const comicId = route.params.comicId;
+  const [position, setPosition] = React.useState<Awaited<ReturnType<typeof readComicPosition>>>(null);
+  React.useEffect(() => {
+    let generation = 0;
+    function refresh() {
+      const request = ++generation;
+      if (book) void readComicPosition(comicId, book).then(saved => {
+        if (request === generation) setPosition(saved);
+      });
+    }
+    refresh();
+    const unsubscribe = navigation.addListener?.('focus', refresh);
+    return () => { generation++; unsubscribe?.(); };
+  }, [comicId, book, navigation]);
+  const resume = position?.comicId === comicId ? position : null;
   const episodes = book?.episodes ?? [];
   const kanda = comic?.kanda;
   const scope = kanda ? pick(lang, {
@@ -56,7 +73,15 @@ export default function ComicChaptersScreen({ navigation, route }: NativeStackSc
     <FlatList testID="comic-episodes" data={episodes} extraData={lang} keyExtractor={episode => episode.id}
       contentContainerStyle={{ paddingHorizontal: spacing.readingGutter, paddingBottom: spacing.md, gap: spacing.md }}
       initialNumToRender={4} maxToRenderPerBatch={4} windowSize={5}
-      ListHeaderComponent={episodes.length ? <ListingScope testID="comic-scope">{scope}</ListingScope> : null}
+      ListHeaderComponent={resume ? <View>
+        <ListingScope testID="comic-scope">{scope}</ListingScope>
+        <Pressable testID="comic-resume" accessibilityRole="button" onPress={() => navigation.navigate('ComicReader', resume)}
+          style={{ minHeight: 44, justifyContent: 'center', alignItems: 'center' }}>
+          <Text style={{ ...meaningToken(lang, typography), color: colors.catalogAccent, textAlign: 'center' }}>
+            {pick(lang, { hi: 'आगे पढ़ें', en: 'Resume reading', gu: 'આગળ વાંચો', kn: 'ಓದುವುದನ್ನು ಮುಂದುವರಿಸಿ', mr: 'पुढे वाचा', te: 'చదవడం కొనసాగించండి' })}
+          </Text>
+        </Pressable>
+      </View> : episodes.length ? <ListingScope testID="comic-scope">{scope}</ListingScope> : null}
       ListEmptyComponent={<Text style={{ color: colors.ink }}>{pick(lang, { hi: 'कथा नहीं मिली।', en: 'Story not found.', gu: 'વાર્તા મળી નથી.', kn: 'ಕಥೆ ಸಿಗಲಿಲ್ಲ.', mr: 'कथा सापडली नाही.', te: 'కథ దొరకలేదు.' })}</Text>}
       renderItem={({ item: episode, index }) => {
         const cover = episodeCover(episode);
