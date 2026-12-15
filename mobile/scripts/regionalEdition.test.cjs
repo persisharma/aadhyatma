@@ -76,6 +76,13 @@ test('production data resolves real source pairs across study, prose, speech and
     assert.ok(verseMeaningByLang(lang, chapter[13]).includes(transient[lang]), lang);
     assert.ok(commentaryByLang(lang, chapter[13].commentaryHi, chapter[13].commentaryEn)
       .some(line => line.includes(transient[lang])), lang);
+    // 9.30 describes single-minded devotion. A negative verb reverses the condition.
+    const devotion = { gu: 'અનન્ય', kn: 'ಅನನ್ಯ', mr: 'अनन्य', te: 'అనన్య' };
+    const verse930 = require('../src/data/gita/chapter-09.json').verses[29];
+    assert.equal(verse930.number, 30);
+    const gloss930 = verseMeaningByLang(lang, verse930);
+    assert.ok(gloss930.includes(devotion[lang]), lang);
+    if (lang === 'kn') assert.doesNotMatch(gloss930, /ಆರಾಧಿಸದಿದ್ದರೂ/);
     const options = { script: 'hi', meaning: lang, fallback: 'en' };
     const sample = chapter[46];
     const karma = { gu: 'કર્મ', kn: 'ಕರ್ಮ', mr: 'कर्म', te: 'కర్మ' };

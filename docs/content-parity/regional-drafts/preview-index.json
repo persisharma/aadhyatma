@@ -859,7 +859,7 @@
     },
     "gita/chapter-02.json": {
       "source": "e77abc4e2c41a90f0f4f434143473694865d92b91bbd010d281ca740071def8a",
-      "sha256": "42dc9b7851c8c853ec6d7468deba7fff35b96a36b33c344501c1044415dada81",
+      "sha256": "867420ae7b39c1bff5974b42f9c1b7e8951792477fa28b9ab8cdf890233a6d11",
       "parts": [
         "gita.json.gz"
       ]
@@ -880,7 +880,7 @@
     },
     "gita/chapter-05.json": {
       "source": "9ffee37b0b8253a5fe4af36eb1f36e76be3c670aaeda419d1c9c4646394caf17",
-      "sha256": "41f7794101283cce8da48f2d626b9bf5ae328f420336972c480725294c3b95bf",
+      "sha256": "435b393fc9c44097a76dd0efd18a529b50c89c208835c3f400eb6c0e193ff209",
       "parts": [
         "gita.json.gz"
       ]
@@ -901,14 +901,14 @@
     },
     "gita/chapter-08.json": {
       "source": "1a120cc5d29dfae84c4daed2845f31f47a31fdb40fcd3f3071f391d78a11bf79",
-      "sha256": "a92dc033113dff2fbb7ba50164cc9cf3630975c8859eb425e70b01210f01e7b1",
+      "sha256": "7580f197e8f88a348c03da84b1de83612b365b8ca8fbd3784d0f6bda54c48250",
       "parts": [
         "gita.json.gz"
       ]
     },
     "gita/chapter-09.json": {
       "source": "c776d99650fc83f46919e434e486fed8001374cbb564b06cc8717c075fe80b35",
-      "sha256": "51791e251891cac14c8c836dce81c1a6b794ca5ac8a603674fac91ab54b14701",
+      "sha256": "dfa28b2efeed48ef737a5e1b8ba2e63612bdd1277262928caebfe426de6820df",
       "parts": [
         "gita.json.gz"
       ]
@@ -936,14 +936,14 @@
     },
     "gita/chapter-13.json": {
       "source": "a23eff7fc28b3ea6832f1769a071e0c4c71756e0a42640425f9b86edc6cf6ec1",
-      "sha256": "52cdfe17baefb6a5ea3fda44bd9176df063c71dc619b9e65b2c9581eb5871ac5",
+      "sha256": "b2242dc3e13f6d2f5598a1fd772f470d1e349fcd9708fec3fbf8734d88143177",
       "parts": [
         "gita.json.gz"
       ]
     },
     "gita/chapter-14.json": {
       "source": "882957e7db7abf9fa788336a66dc89ff25f472203f2b0980937f1ae34fd62591",
-      "sha256": "2527a0eea9ef5b9375ffb550981ed18856d0c98dbae0b22b43102000b8124ce5",
+      "sha256": "b5308fe25306b3c718a4a001fdf1e81685c0bd397264bf1e456f1350e0d99db1",
       "parts": [
         "gita.json.gz"
       ]
