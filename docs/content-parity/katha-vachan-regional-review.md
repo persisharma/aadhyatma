@@ -12,9 +12,9 @@ the meaning or fluency of a translation.
 
 | Story numbers | Review in all four languages |
 | --- | --- |
-| 01–45, 89 | Narration rewritten against the Hindi manuscript and reference notes checked |
+| 01–48, 89 | Narration rewritten against the Hindi manuscript and reference notes checked |
 | 93 | Closing paragraph rewritten. Opening paragraphs and reference pending |
-| 46–88, 90–92 | Full comparison of narration and reference pending |
+| 49–88, 90–92 | Full comparison of narration and reference pending |
 
 For each story compare the narrator, speaker, action, sequence and concluding
 point with the manuscript. Check names, idioms and reference descriptions in
@@ -26,6 +26,12 @@ Tara’s warning from Angada, the thirsty search party and Svayamprabha,
 Sampati’s relationship to Jatayu, the crow and the chudamani, and the end
 of enmity after the war. Corrected changes of speaker and kinship, mistaken
 names, and reversals such as hunger for thirst and fire for water.
+
+For 46–48 the comparison covered Devavrata's two linked renunciations,
+Draupadi's question about whether Yudhishthira had first lost himself, and
+Vikarna's reasoning after the elders stayed silent. Rewrote all four editions
+to correct changed subjects, reversed agency, wrong kinship and outcome, while
+retaining the cited Adiparva and Sabhaparva coordinates.
 
 ## Conditional and data-driven text
 

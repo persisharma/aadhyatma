@@ -86,12 +86,15 @@ afterEach(() => act(() => tree?.unmount()));
 test('setup advances through language, city and reminders; only yes requests permission', async () => {
   await mount();
   expect(sheet().props.step).toBe(1);
+  expect(sheet().props.primaryTestID).toBe('setup-language-continue');
   await act(async () => sheet().props.onPrimary());
   expect(sheet().props.step).toBe(2);
+  expect(sheet().props.primaryTestID).toBe('setup-city-continue');
   expect(mockCommit).not.toHaveBeenCalled();
   await act(async () => sheet().props.onPrimary());
   expect(mockCommit).toHaveBeenCalledTimes(1);
   expect(sheet().props.step).toBe(3);
+  expect(sheet().props.primaryTestID).toBe('setup-reminders-enable');
   expect(mockEnable).not.toHaveBeenCalled();
   await act(async () => sheet().props.onPrimary());
   expect(mockEnable).toHaveBeenCalledWith([{hour: 7, minute: 0}]);
@@ -147,6 +150,7 @@ test.each(['hi', 'en', 'gu', 'kn'] as const)('iPhone instructions follow city in
   await act(async () => sheet().props.onPrimary());
   expect(mockCommit).toHaveBeenCalledTimes(1);
   expect(sheet().props.primaryLabel).toBe('Setup widgets continue');
+  expect(sheet().props.primaryTestID).toBe('setup-widgets-continue');
   expect(tree.root.findAllByType('QuietSheet' as any)).toHaveLength(1);
   expect(await AsyncStorage.getItem('@vedansh/setup-step-v1')).toBe('widgets');
   await act(async () => sheet().props.onPrimary());

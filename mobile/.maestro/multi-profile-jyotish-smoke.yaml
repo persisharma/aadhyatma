@@ -97,11 +97,11 @@ appId: com.prashantsharma.vedansh
 # ---------------------------------------------------------------- person one
 - scrollUntilVisible:
     element:
-      text: "Kundali. New. Tap to open."
+      id: "home-category-kundali"
     direction: DOWN
     timeout: 15000
     centerElement: true
-- tapOn: "Kundali. New. Tap to open."
+- tapOn: { id: "home-category-kundali" }
 - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "Create Kundali"

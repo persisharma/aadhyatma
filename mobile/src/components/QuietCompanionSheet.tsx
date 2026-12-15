@@ -35,6 +35,7 @@ export default function QuietCompanionSheet({
   busy = false,
   meta,
   primaryLabel,
+  primaryTestID,
 }: {
   visible: boolean;
   title: string;
@@ -51,6 +52,7 @@ export default function QuietCompanionSheet({
   busy?: boolean;
   meta?: string;
   primaryLabel?: string;
+  primaryTestID?: string;
 }) {
   const { colors, typography } = useTheme();
   const { lang } = useGitaLanguage();
@@ -174,6 +176,7 @@ export default function QuietCompanionSheet({
               </Text>
             )}
             <Pressable
+              testID={primaryTestID}
               accessibilityRole="button"
               accessibilityLabel={primaryLabel ?? primary}
               accessibilityState={{ disabled: busy }}

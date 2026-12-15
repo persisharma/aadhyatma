@@ -3,16 +3,16 @@
 appId: com.prashantsharma.vedansh
 ---
 - runFlow:
-    when: { visible: "Setup language continue" }
+    when: { visible: { id: "setup-language-continue" } }
     commands:
-      - tapOn: { text: "Setup language continue", retryTapIfNoChange: true }
+      - tapOn: { id: "setup-language-continue", retryTapIfNoChange: true }
       - extendedWaitUntil:
-          visible: "Setup city continue"
+          visible: { id: "setup-city-continue" }
           timeout: 30000
 - runFlow:
-    when: { visible: "Setup city continue" }
+    when: { visible: { id: "setup-city-continue" } }
     commands:
-      - tapOn: { text: "Setup city continue", retryTapIfNoChange: true }
+      - tapOn: { id: "setup-city-continue", retryTapIfNoChange: true }
       - extendedWaitUntil:
           visible: "Setup widgets continue|Enable reminders|Cancel|CANCEL|रद्द करें"
           timeout: 45000
@@ -23,14 +23,14 @@ appId: com.prashantsharma.vedansh
       - waitForAnimationToEnd
       - tapOn: { text: "Cancel|CANCEL|रद्द करें", optional: true }
 - runFlow:
-    when: { visible: "Setup widgets continue" }
+    when: { visible: { id: "setup-widgets-continue" } }
     commands:
       - tapOn: { text: "Not now|अभी नहीं|હમણાં નહીં|ಈಗ ಬೇಡ", retryTapIfNoChange: true }
       - extendedWaitUntil:
           visible: "Enable reminders"
           timeout: 30000
 - runFlow:
-    when: { visible: "Enable reminders" }
+    when: { visible: { id: "setup-reminders-enable" } }
     commands:
       - tapOn: { text: "Not now|अभी नहीं|હમણાં નહીં|ಈಗ ಬೇಡ", retryTapIfNoChange: true }
       - extendedWaitUntil:

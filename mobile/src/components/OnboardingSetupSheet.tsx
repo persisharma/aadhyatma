@@ -259,6 +259,13 @@ export default function OnboardingSetupSheet() {
             ? 'Setup city continue'
             : 'Enable reminders'
       }
+      primaryTestID={
+        step === 'widgets' ? 'setup-widgets-continue' : step === 1
+          ? 'setup-language-continue'
+          : step === 2
+            ? 'setup-city-continue'
+            : 'setup-reminders-enable'
+      }
       onPrimary={() => {
         void next();
       }}

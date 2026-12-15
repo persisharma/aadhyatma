@@ -107,15 +107,15 @@ appId: com.prashantsharma.vedansh
 # is still readable behind the sheet, so a wait for Home passes. Walk it again.
 - runFlow:
     when:
-      visible: "Setup language continue"
+      visible: { id: "setup-language-continue" }
     commands:
       - waitForAnimationToEnd
-      - tapOn: "Setup language continue"
+      - tapOn: { id: "setup-language-continue" }
       - tapOn:
-          text: "Setup city continue"
+          id: "setup-city-continue"
           optional: true
       - tapOn:
-          text: "Setup widgets continue"
+          id: "setup-widgets-continue"
           optional: true
       - tapOn:
           text: "Not now|अभी नहीं|હમણાં નહીં|ಈಗ ಬೇಡ"
