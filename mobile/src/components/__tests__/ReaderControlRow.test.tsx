@@ -35,3 +35,21 @@ test('reflows when larger fonts or a longer locale label expand either group', (
   expect(position()).toBeUndefined();
   expect(tree.root.findAllByType(Text).map(n => n.props.children)).toEqual(['Language and routine', 'Listen']);
 });
+
+test('a longer regional auto-slide label reserves its own space below the language group', () => {
+  act(() => { tree = create(<ReaderControlRow leading={<Text>స్వయం</Text>} trailing={<Text>Listen</Text>}>
+    <Text>Language</Text>
+  </ReaderControlRow>); });
+  layout('reader-control-row', 390);
+  layout('reader-control-group', 160);
+  layout('reader-control-trailing', 56);
+  const resize = (width: number) => act(() => node('reader-control-leading-size').props.onLayout({
+    nativeEvent: { layout: { width, height: 42 } },
+  }));
+  resize(65);
+  expect(position()).toBe('absolute');
+  resize(92);
+  expect(position()).toBeUndefined();
+  expect(StyleSheet.flatten(node('reader-control-leading').props.style).top).toBeUndefined();
+  expect(StyleSheet.flatten(node('reader-control-trailing').props.style).minHeight).toBe(42);
+});

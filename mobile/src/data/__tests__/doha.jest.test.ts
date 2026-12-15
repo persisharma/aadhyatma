@@ -1,7 +1,7 @@
 import { dohaIds, getDoha } from '../doha';
 import { getStuti, stutiIds } from '../stuti';
 import { findDevanagariDefects } from '../devanagariWellFormed';
-import { contentByLang, meaningByLang, verseLinesByLang } from '../../utils/localize';
+import { contentByLang, verseMeaningByLang, verseLinesByLang } from '../../utils/localize';
 import kabir from '../doha/kabir-bhakti-dohe.json';
 import rahim from '../doha/rahim-bhakti-dohe.json';
 import { flatPoolSegments } from '../versePoolFlat';
@@ -78,12 +78,12 @@ test.each(dohaIds)('%s resolves the last saved/daily verse through the real pool
   expect(segments[0].getAt(4)).toBeNull();
 });
 
-test.each(['hi', 'en', 'gu', 'kn'] as const)('%s exposes every complete verse, title and meaning', lang => {
+test.each(['hi', 'en', 'gu', 'kn', 'mr', 'te'] as const)('%s exposes every complete verse, title and meaning', lang => {
   for (const payload of [kabir, rahim]) {
     expect(contentByLang(lang, payload.titleHi, payload.titleEn)).not.toBe('');
     for (const verse of payload.verses) {
       const lines = verseLinesByLang(lang, verse.lines, verse.linesEn);
-      const meaning = meaningByLang(lang, verse.meaningHi, verse.meaningEn);
+      const meaning = verseMeaningByLang(lang, verse);
       expect(lines).toHaveLength(2);
       expect(lines.every(line => line.trim().length > 0)).toBe(true);
       expect(meaning.trim()).not.toBe('');
@@ -108,12 +108,12 @@ test.each(dohaIds)('%s retains the full poet title, verse and meaning in every p
     const shared = dailyBhaktiShareable(pooled);
     expect(shared.sectionNameHi).toBe(payload.titleHi);
     expect(shared.sectionNameEn).toBe(payload.titleEn);
-    for (const lang of ['hi', 'en', 'gu', 'kn'] as const) {
+    for (const lang of ['hi', 'en', 'gu', 'kn', 'mr', 'te'] as const) {
       const pages = shared.scopes[0].prepared![lang].pages;
       expect(pages).toHaveLength(1);
       expect(pages[0].devotional!.art).toBe('prayer');
       expect(pages[0].devotional!.verse).toBe(verseLinesByLang(lang, verse.lines, verse.linesEn).join('\n'));
-      expect(pages[0].devotional!.meaning).toBe(meaningByLang(lang, verse.meaningHi, verse.meaningEn));
+      expect(pages[0].devotional!.meaning).toBe(verseMeaningByLang(lang, verse));
     }
   });
 });

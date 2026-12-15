@@ -1,3 +1,4 @@
+import { regionalText } from '../../utils/regionalProse';
 import type { Lang } from '@/data/gita/language';
 import type { DeityIconKey } from '@/data/deities';
 import type { AuthoredStrings } from '@/utils/localize';
@@ -100,7 +101,9 @@ export const plannedStories: readonly { id: string; deityId: StoryDeityId; title
  * (Devanagari readers) falls back to the Hindi narrative, every other language to English.
  */
 export const storyText = (text: Partial<StoryText>, lang: Lang): string =>
-  text[lang]?.trim() || (lang === 'mr' ? text.hi?.trim() : undefined) || text.en || text.hi || '';
+  text[lang]?.trim()
+  || ((lang === 'mr' || lang === 'te') && text.hi && text.en && regionalText(lang, text.hi, text.en))
+  || (lang === 'mr' ? text.hi?.trim() : undefined) || text.en || text.hi || '';
 export function storyPageIndex(story: KidsStory, pageId?: string): number {
   return Math.max(0, story.pages.findIndex(page => page.id === pageId));
 }

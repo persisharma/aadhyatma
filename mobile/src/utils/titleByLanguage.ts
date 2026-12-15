@@ -1,6 +1,6 @@
 import { fontFamilies } from '@/theme/typography';
 import type { GitaLang } from '@/data/gita/language';
-import { transliterateDevanagari } from './transliterate';
+import { contentByLang } from './localize';
 
 /**
  * Bilingual listing/catalog titles (`nameHi · nameEn`) historically rendered
@@ -59,7 +59,7 @@ export function orderTitlesByLanguage(
   sizes: TitleSizeScale
 ): OrderedTitles {
   const devanagari = (role: 'primary' | 'secondary'): OrderedTitlePart => ({
-    text: nameHi,
+    text: lang === 'mr' ? contentByLang(lang, nameHi, nameEn) : nameHi,
     script: 'devanagari',
     fontFamily: role === 'primary' ? fontFamilies.devanagariBold : fontFamilies.devanagari,
     fontStyle: 'normal',
@@ -73,11 +73,9 @@ export function orderTitlesByLanguage(
     fontSize: role === 'primary' ? sizes.latPrimary : sizes.latSecondary,
     ...(role === 'primary' ? { letterSpacing: 0.3 } : null),
   });
-  // gu/kn/te titles are the Devanagari name re-scripted; they take the Devanagari size
-  // class (same x-height) and the script's own serif cuts. mr reads the Devanagari
-  // name directly, exactly like hi.
+  // The prominent label uses the same authored wording as search and the toolbar.
   const indic = (script: 'gujarati' | 'kannada' | 'telugu'): OrderedTitlePart => ({
-    text: transliterateDevanagari(nameHi, script === 'gujarati' ? 'gu' : script === 'kannada' ? 'kn' : 'te'),
+    text: contentByLang(lang, nameHi, nameEn),
     script,
     fontFamily:
       script === 'gujarati'

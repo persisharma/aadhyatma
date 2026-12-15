@@ -29,6 +29,8 @@ export type VersePageVerse = {
   /** Authored native meaning translations (native-only; absent → transliteration fallback). */
   meaningGu?: string;
   meaningKn?: string;
+  meaningMr?: string;
+  meaningTe?: string;
 };
 
 type Props = {
