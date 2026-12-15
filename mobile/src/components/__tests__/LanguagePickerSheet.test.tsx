@@ -144,3 +144,19 @@ test('a reader with custom preferences pauses playback, dismisses changes and le
   expect(mockSetItem).not.toHaveBeenCalled();
   act(() => tree.unmount());
 });
+
+test('a late storage read cannot override new menu and reading choices', async () => {
+  const { useGitaLanguage } = jest.requireActual<typeof import('@/data/gita/language')>('@/data/gita/language');
+  let current!: ReturnType<typeof useGitaLanguage>;
+  function Probe() { current = useGitaLanguage(); return null; }
+  let resolve!: (value: string) => void;
+  const wait = new Promise<string>(done => { resolve = done; });
+  mockGetItem.mockImplementation(key => key.includes('reading-options') ? wait : wait.then(() => 'hi'));
+  let tree!: TestRenderer.ReactTestRenderer;
+  await act(async () => { tree = TestRenderer.create(<GitaLanguageProvider><Probe /></GitaLanguageProvider>); });
+  const selected = { script: 'kn', meaning: 'gu', fallback: 'en' } as const;
+  act(() => { current.setLang('te'); current.setReading(selected); });
+  await act(async () => { resolve(JSON.stringify({ script:'hi', meaning:'mr', fallback:'hi' })); });
+  expect(current).toMatchObject({ lang:'te', regionalLang:'te', reading:selected, isLoading:false });
+  act(() => tree.unmount());
+});

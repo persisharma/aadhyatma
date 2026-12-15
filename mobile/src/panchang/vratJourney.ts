@@ -18,7 +18,6 @@ const journeyRules = new Set([
   'janmashtami', 'janmashtami-vaishnava', 'karwa-chauth',
   'ganesh-chaturthi', 'diwali', 'sawan-somwar-vrat', 'mangala-gauri-vrat',
 ]);
-export function hasFestivalJourney(id: string) { return journeyRules.has(id); }
 export function festivalStage(id: string, date: Date, today: Date) {
   if (!journeyRules.has(id)) return;
   const civil = (d: Date) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());

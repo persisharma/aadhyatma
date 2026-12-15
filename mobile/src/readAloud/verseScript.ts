@@ -27,6 +27,7 @@ export type ReadAloudChunk = {
   id: string;
   text: string;
   part: SpokenPart;
+  language?: Lang;
 };
 
 export type BuildScriptOptions = {
@@ -136,6 +137,8 @@ export function buildVerseScript(
       meaningByLang(lang, verse.meaningHi, verse.meaningEn, {
         gu: verse.meaningGu,
         kn: verse.meaningKn,
+        mr: verse.meaningMr,
+        te: verse.meaningTe,
       })
     );
     if (verse.extraHi || verse.extraEn) {

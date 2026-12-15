@@ -560,3 +560,20 @@ test.each(['en', 'gu', 'kn'] as const)('the Hindi manuscript requests Hindi spee
   await act(async () => ctx.start(makeSession({ speechTarget: 'hi' }), 0));
   expect(speechMock.__calls[0].options.language).toBe('hi-IN');
 });
+
+it('changes voices for a pinned meaning and never sends an unavailable language to the default voice', async () => {
+  await mount();
+  const session = makeSession({ chunksFor: () => [
+    { ...chunk('राम'), language: 'hi' },
+    { ...chunk('Peace'), language: 'en', part: 'meaning' },
+    { ...chunk('ಶಾಂತಿ'), language: 'kn', part: 'meaning' },
+  ] });
+  await act(async () => { ctx.start(session, 0); await Promise.resolve(); });
+  startLast();
+  finishLast();
+  expect(speechMock.__calls[1].options.voice).toBe('en-voice');
+  startLast();
+  finishLast();
+  expect(speechMock.__calls).toHaveLength(2);
+  expect(ctx.activeSourceId).toBeNull();
+});

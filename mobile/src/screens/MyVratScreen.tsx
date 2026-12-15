@@ -1,6 +1,6 @@
 import { useVratReminderEditor } from '@/components/useVratReminderAction';
 import {useCopy} from '@/components/study/Panel';
-import {stageFor,adjacent,festivalStage,hasFestivalJourney} from '@/panchang/vratJourney';
+import {stageFor,adjacent,festivalStage} from '@/panchang/vratJourney';
 import { useObservanceScope } from '@/panchang/useObservanceScope';
 import React, { useMemo, useState } from 'react';
 import { useCivilToday } from '@/panchang/useCivilToday';
@@ -218,7 +218,7 @@ export default function MyVratScreen({ navigation }: Props) {
                 countdown={it.next ? journeyCountdown(it.rule,it.next.date) : undefined}
                 reminderOn={reminderOnFor(it.follow)}
                 onToggleReminder={() => unfollow(it.rule.id)}
-                onPress={() => navigation.navigate('ObservanceDetail', {ruleId:it.rule.id,...((it.rule.dayRule==='ekadashi'||hasFestivalJourney(it.rule.id))&&it.next?{dateMs:it.next.date.getTime()}:{})})}
+                onPress={() => navigation.navigate('ObservanceDetail', {ruleId:it.rule.id,...((it.rule.dayRule==='ekadashi'||(it.next && festivalStage(it.rule.id,it.next.date,today)))&&it.next?{dateMs:it.next.date.getTime()}:{})})}
                 onEditReminder={() => setSheet({ mode: 'vrat', ruleId: it.rule.id,
                   name: contentByLang(lang, it.rule.nameHi, it.rule.nameEn), initial: it.follow.reminder ?? reminderDefault })}
               />
