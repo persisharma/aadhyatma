@@ -74,7 +74,13 @@ appId: com.prashantsharma.vedansh
 - extendedWaitUntil:
     visible: "Daily verse"
     timeout: 15000
-- assertVisible: "Times"
+- tapOn:
+    id: "reminder-daily"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "Add reminder"
+    centerElement: true
 # Default single reminder → no remove control yet.
 - assertNotVisible: "Remove reminder.*"
 

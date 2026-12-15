@@ -1,3 +1,6 @@
+import { CardRow } from './CardRow';
+import AppIcon from '../AppIcon';
+import { View } from 'react-native';
 import React from 'react';
 import { TextInput } from 'react-native';
 import { useBookmarks, type BookmarkRef } from '@/contexts/BookmarksContext';
@@ -16,10 +19,12 @@ export const notes = localStore<Note>(
 );
 export function StudyNote({
   bookmark,
+  reference,
   close,
   open,
 }: {
   bookmark: BookmarkRef;
+  reference: string;
   close: () => void;
   open?: (bm: BookmarkRef) => void;
 }) {
@@ -31,6 +36,7 @@ export function StudyNote({
   );
   return (
     <Editor
+      reference={reference}
       collections={collections}
       bookmark={bookmark}
       initial={value[bookmark.id]}
@@ -42,11 +48,13 @@ export function StudyNote({
 function Editor({
   collections,
   bookmark,
+  reference,
   initial,
   close,
   open,
 }: {
   bookmark: BookmarkRef;
+  reference: string;
   collections: string[];
   initial?: Note;
   close: () => void;
@@ -59,6 +67,7 @@ function Editor({
   const [text, setText] = React.useState(initial?.text ?? '');
   const [collection, setCollection] = React.useState(initial?.collection ?? '');
   const [related, setRelated] = React.useState(initial?.related);
+  const [editing, edit] = React.useState(false);
   const [pick, setPick] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
   const [failed, setFailed] = React.useState(false);
@@ -93,10 +102,24 @@ function Editor({
   }
   return (
     <>
-      <Panel>
-        <Label>{label(bookmark)}</Label>
+      <Panel selected>
+        <Label accent>{reference}</Label>
+        <Label heading>{label(bookmark)}</Label>
+        {open && (
+          <Action
+            quiet
+            onPress={() => {
+              close();
+              open(bookmark);
+            }}
+          >
+            {t('readFull')}
+          </Action>
+        )}
       </Panel>
-      <Label heading>{t('private')}</Label>
+      <Label heading accent>
+        {t('reflection')}
+      </Label>
       <TextInput
         testID="private-text"
         accessibilityLabel={t('private')}
@@ -104,24 +127,45 @@ function Editor({
         maxLength={2400}
         value={text}
         onChangeText={setText}
-        style={{ ...style, minHeight: 110, textAlignVertical: 'top' }}
+        style={{ ...style, minHeight: 148, backgroundColor: colors.parchmentSoft, textAlignVertical: 'top' }}
       />
-      <Label>{t('collection')}</Label>
-      <TextInput
-        accessibilityLabel={t('collection')}
-        testID="private-collection"
-        value={collection}
-        maxLength={48}
-        onChangeText={setCollection}
-        style={style}
-      />
-      {!!collections.length && (
-        <Choices
-          items={collections}
-          selected={collections.indexOf(collection)}
-          choose={(i) => setCollection(collections[i])}
+      <Panel rows>
+        <CardRow
+          first
+          icon="folder"
+          title={t('collection')}
+          value={collection || t('unfiled')}
+          testID="edit-note-collection"
+          expanded={editing}
+          onPress={() => edit(!editing)}
         />
-      )}
+        {editing && (
+          <>
+            <TextInput
+              accessibilityLabel={t('collection')}
+              testID="private-collection"
+              value={collection}
+              maxLength={48}
+              onChangeText={setCollection}
+              style={style}
+            />
+            {!!collections.length && (
+              <Choices
+                items={collections}
+                selected={collections.indexOf(collection)}
+                choose={(i) => setCollection(collections[i])}
+              />
+            )}
+          </>
+        )}
+        <CardRow
+          icon="link"
+          title={t('related')}
+          value={linked ? label(linked) : t('notSet')}
+          expanded={pick}
+          onPress={others.length ? () => setPick(!pick) : undefined}
+        />
+      </Panel>
       {linked && open && (
         <Action
           onPress={() => {
@@ -130,11 +174,6 @@ function Editor({
           }}
         >
           {label(linked)}
-        </Action>
-      )}
-      {!!others.length && (
-        <Action onPress={() => setPick(!pick)}>
-          {t('related') + (linked ? ' · ' + label(linked) : '  +')}
         </Action>
       )}
       {pick && (
@@ -163,7 +202,10 @@ function Editor({
           {limit < others.length && <Action onPress={() => setLimit((n) => n + 8)}>{'…'}</Action>}
         </Panel>
       )}
-      <Label muted>{t('device')}</Label>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+        <AppIcon name="lock" color={colors.saffronDeep} size={18} />
+        <Label muted>{t('device')}</Label>
+      </View>
       {(failed || readFailed) && <Label>{t('failed')}</Label>}
       <Action
         primary
@@ -171,7 +213,10 @@ function Editor({
         disabled={busy || readFailed || isLoading}
         onPress={() => void save()}
       >
-        {t('save')}
+        {t('saveNote')}
+      </Action>
+      <Action quiet onPress={close} disabled={busy}>
+        {t('cancel')}
       </Action>
     </>
   );

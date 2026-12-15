@@ -200,9 +200,17 @@ export default function MyVratScreen({ navigation }: Props) {
             {/* Priority list */}
             {followCount > 0 && (
             <>
-            <Text style={[styles.sectionHeading, { color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily) }]}>
-              {contentByLang(lang, 'मेरी प्राथमिकता', 'My priority')}{city?' · '+contentByLang(lang,city.labelHi,city.labelEn)+' · IST':''}
-            </Text>
+            <View style={{ flexDirection:'row',flexWrap:'wrap',alignItems:'center',justifyContent:'space-between',gap:6 }}>
+              <Text style={[styles.sectionHeading, { color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily) }]}>
+                {contentByLang(lang, 'मेरी प्राथमिकता', 'My priority')}
+              </Text>
+              {city && <View style={{flexDirection:'row',alignItems:'center',gap:4}}>
+                <AppIcon name="location" size={16} color={colors.saffronDeep}/>
+                <Text style={{ ...typography.catalogBody,color:colors.inkSoft,fontFamily:scriptBodyFont(lang,typography.meaning.fontFamily) }}>
+                  {contentByLang(lang,city.labelHi,city.labelEn)} · IST
+                </Text>
+              </View>}
+            </View>
             {items.map((it) => (
               <ObservancePreviewCard key={it.rule.id} rule={it.rule} lang={lang} following
                 dateLabel={it.next ? shortDate(it.next.date, lang) : undefined}

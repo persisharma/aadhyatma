@@ -1,3 +1,4 @@
+import {CardIcon,CardRow} from '@/components/study/CardRow';
 import { Action, Label, Panel, useCopy } from '@/components/study/Panel';
 import { getKidsStory, storyText } from '@/data/kidsStories';
 import { getKathaContent } from '@/panchang/kathaContent';
@@ -184,29 +185,37 @@ export default function BackupScreen({ navigation }: Props) {
           onBack={() => navigation.goBack()}
         />
         <ScrollView
-          contentContainerStyle={[styles.scroll, { paddingHorizontal: spacing.xxl }]}
+          contentContainerStyle={[styles.scroll, { paddingHorizontal: spacing.lg }]}
           showsVerticalScrollIndicator={false}
         >
+          <Panel>
+             <View style={{flexDirection:'row',gap:12,alignItems:'center'}}>
+               <CardIcon name="granth" size={58}/>
+               <View style={{flex:1}}><Label heading>{words('keepCopy')}</Label>
           <Label muted>
             {t(
               'फ़ाइल एन्क्रिप्टेड नहीं है। निजी स्थान पर रखें। निजी नोट फ़ोन पर रहते हैं।',
               'The file is unencrypted. Save it privately. Private notes are excluded.',
             )}
           </Label>
-          <Action disabled={busy !== 'none'} testID="backup-family" onPress={() => setFamily((f) => !f)}>
+               </View>
+             </View>
+             <Action testID="backup-export" icon="download" disabled={busy!=='none'} onPress={onExport}>{busy==='export'?t('तैयार हो रहा है…','Preparing…'):words('createBackup')}</Action>
+          </Panel>
+          <Action quiet icon="family" disabled={busy !== 'none'} testID="backup-family"  onPress={() => setFamily((f) => !f)}>
             {words('family') + ' · ' + words(family ? 'on' : 'off')}
           </Action>
           {preview && review && (
-            <Panel>
-              <Label heading>{words('preview')}</Label>
-              <Label>{shortDateWithYear(new Date(preview.file.exportedAt), lang)}</Label>
-              {summarizeEnvelope(withoutFamily(preview.file, family))
-                .filter((g) => g.items > 0)
-                .map((g) => (
-                  <Label key={g.group}>
-                    {t(BACKUP_GROUP_LABELS[g.group].hi, BACKUP_GROUP_LABELS[g.group].en)} · {g.items}
-                  </Label>
-                ))}
+            <Panel selected>
+              <View style={{flexDirection:'row',justifyContent:'space-between',alignItems:'center'}}>
+                <Label heading accent>{words('preview')}</Label>
+                <Action quiet disabled={busy!=='none'} onPress={onRestore}>{words('changeFile')}</Action>
+              </View>
+              <CardRow first icon="file" title={'Vedansh · '+shortDateWithYear(new Date(preview.file.exportedAt),lang)}/>
+              {summarizeEnvelope(withoutFamily(preview.file, family)).map(g=>
+                <CardRow key={g.group} icon={g.group==='practice'?'granth':g.group==='family'?'family':g.group==='follows'?'bell':'settings'}
+                 title={t(BACKUP_GROUP_LABELS[g.group].hi,BACKUP_GROUP_LABELS[g.group].en)}
+                 value={g.group==='family'&&!family?words('off'):String(g.items)}/>)}
               <Label heading>
                 {words('conflicts')} · {review.conflicts.length}
               </Label>
@@ -259,7 +268,7 @@ export default function BackupScreen({ navigation }: Props) {
               >
                 {words('review')}
               </Action>
-              <Action disabled={busy !== 'none'} onPress={() => setPreview(undefined)}>
+              <Action quiet disabled={busy !== 'none'} onPress={() => setPreview(undefined)}>
                 {words('cancel')}
               </Action>
             </Panel>
@@ -296,7 +305,8 @@ export default function BackupScreen({ navigation }: Props) {
                 ) : (
                   summary.map((row) => (
                     <View key={row.group} style={styles.kv}>
-                      <Text style={{ fontFamily: bodyFont, fontSize: 13.5, color: colors.ink }}>
+                      <CardIcon size={28} name={row.group==='practice'?'granth':row.group==='family'?'family':row.group==='follows'?'bell':'settings'}/>
+                      <Text style={{ fontFamily: bodyFont, fontSize: 13.5, color: colors.ink, flex:1,marginHorizontal:8 }}>
                         {t(BACKUP_GROUP_LABELS[row.group].hi, BACKUP_GROUP_LABELS[row.group].en)}
                       </Text>
                       <Text
@@ -313,39 +323,6 @@ export default function BackupScreen({ navigation }: Props) {
                   ))
                 )}
 
-                <Pressable
-                  onPress={onExport}
-                  disabled={busy !== 'none'}
-                  testID="backup-export"
-                  accessibilityRole="button"
-                  accessibilityLabel="Export backup file"
-                  style={({ pressed }) => [
-                    styles.primaryBtn,
-                    { backgroundColor: colors.saffron, borderRadius: radii.md },
-                    (pressed || busy !== 'none') && { opacity: 0.8 },
-                  ]}
-                >
-                  <Text style={{ fontFamily: titleFont, fontSize: 14.5, color: colors.onPrimary }}>
-                    {busy === 'export'
-                      ? t('तैयार हो रहा है…', 'Preparing…')
-                      : t('बैकअप फ़ाइल बनाएँ', 'Export backup file')}
-                  </Text>
-                </Pressable>
-                <Text
-                  style={{
-                    fontFamily: bodyFont,
-                    fontSize: 12.5,
-                    lineHeight: 18,
-                    color: colors.inkMuted,
-                    marginTop: 10,
-                    textAlign: 'center',
-                  }}
-                >
-                  {t(
-                    'साझा-पत्रक खुलेगा — Files में सहेजें या स्वयं को Gmail करें।',
-                    'The share sheet opens — save to Files or email it to yourself on Gmail.',
-                  )}
-                </Text>
               </View>
 
               {/* ── Restore ── */}
@@ -476,7 +453,7 @@ function describeNotice(notice: Notice, t: (hi: string, en: string) => string): 
 const styles = StyleSheet.create({
   root: { flex: 1 },
   safe: { flex: 1 },
-  scroll: { paddingTop: 4, paddingBottom: 40 },
+  scroll: { paddingTop: 4, paddingBottom: 40, gap:10 },
   card: { borderWidth: 1, padding: 16 },
   divider: { height: 1, marginVertical: 12 },
   kv: {
@@ -486,7 +463,6 @@ const styles = StyleSheet.create({
     gap: 12,
     paddingVertical: 7,
   },
-  primaryBtn: { minHeight: 50, alignItems: 'center', justifyContent: 'center', marginTop: 16 },
   secondaryBtn: {
     minHeight: 50,
     alignItems: 'center',
