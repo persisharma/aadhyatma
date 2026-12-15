@@ -102,13 +102,15 @@ run_case() {
   local language="$1" reading="$2" system="$3" focused="$4"
   local occasion="${5:-diwali}" occasion_date="${6:-2026-11-08}" expected_clock="${7:-.*17:55.*19:50.*}"
   local case_id="$FESTIVAL_FORM-$language-$reading-$system-$focused-$occasion"
-  local started
+  local started direction months day steps
+  steps=$(node scripts/festival-calendar.cjs "$occasion_date")
+  IFS=$'\t' read -r direction months day <<< "$steps"
   xcrun simctl ui "$FESTIVAL_SIM" content_size "$system"
   started=$(node -e 'console.log(Date.now())')
   maestro --device "$FESTIVAL_SIM" test --config .maestro/config.yaml --format junit \
     --output "$FESTIVAL_OUTPUT/$case_id.xml" \
     -e "LANGUAGE_NAME=$language" -e "READING_SIZE=$reading" -e "CASE_ID=$case_id" -e "FOCUSED=$focused" \
-    -e "OCCASION_DATE=$occasion_date" -e "EXPECTED_CLOCK=$expected_clock" \
+    -e "MONTH_DIRECTION=$direction" -e "MONTH_COUNT=$months" -e "CALENDAR_DAY=$day" -e "EXPECTED_CLOCK=$expected_clock" \
     .maestro/occasion-native-matrix.yaml 2>&1 | tee "$FESTIVAL_OUTPUT/$case_id.log"
   local container
   container=$(xcrun simctl get_app_container "$FESTIVAL_SIM" com.prashantsharma.vedansh data)
@@ -125,6 +127,12 @@ while IFS=$'\t' read -r FESTIVAL_FORM udid <&3; do
   [[ "$FESTIVAL_SIM" == "$udid" ]]
   expected=$((expected + 8))
   xcrun simctl install "$FESTIVAL_SIM" "$FESTIVAL_APP"
+  # Exercise the same embedded regional edition before the festival cases.
+  # The next flow clears app state, including this test's custom reading choices.
+  xcrun simctl ui "$FESTIVAL_SIM" content_size large
+  maestro --device "$FESTIVAL_SIM" test --config .maestro/config.yaml --format junit \
+    --output "$FESTIVAL_OUTPUT/$FESTIVAL_FORM-meanings.xml" .maestro/regional-meaning-smoke.yaml \
+    2>&1 | tee "$FESTIVAL_OUTPUT/$FESTIVAL_FORM-meanings.log"
   for language in Hindi English Gujarati Kannada; do
     for reading in Standard Large; do run_case "$language" "$reading" large true; done
   done

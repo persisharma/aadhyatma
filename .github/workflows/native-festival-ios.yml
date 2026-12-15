@@ -8,6 +8,8 @@ on:
       - 'mobile/scripts/native-festival-ios.sh'
       - 'mobile/.maestro/native-ios-input-check.yaml'
       - 'mobile/.maestro/occasion-native-matrix.yaml'
+      - 'mobile/.maestro/*regional-meaning*.yaml'
+      - 'mobile/scripts/festival-calendar.cjs'
       - '.github/workflows/native-festival-ios.yml'
   push:
     branches: [codex/festival-muhurat-share, codex/year-round-occasion-cards]
@@ -27,7 +29,8 @@ jobs:
       matrix:
         form: [compact, wide]
     runs-on: macos-15
-    timeout-minutes: 90
+    # The compact job runs 13 clean launches plus the language picker journey.
+    timeout-minutes: 180
     defaults:
       run:
         working-directory: mobile
@@ -121,6 +124,7 @@ jobs:
           path: |
             native-festival-output/**
             mobile/e2e-shots/festival-*.png
+            mobile/e2e-shots/meaning-*.png
           retention-days: 14
           if-no-files-found: error
       - name: Stop isolated simulators
