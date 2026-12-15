@@ -12,9 +12,9 @@ the meaning or fluency of a translation.
 
 | Story numbers | Review in all four languages |
 | --- | --- |
-| 01–57, 89 | Narration rewritten against the Hindi manuscript and reference notes checked |
+| 01–60, 89 | Narration rewritten against the Hindi manuscript and reference notes checked |
 | 93 | Closing paragraph rewritten. Opening paragraphs and reference pending |
-| 58–88, 90–92 | Full comparison of narration and reference pending |
+| 61–88, 90–92 | Full comparison of narration and reference pending |
 
 For each story compare the narrator, speaker, action, sequence and concluding
 point with the manuscript. Check names, idioms and reference descriptions in
@@ -53,6 +53,13 @@ family's gift, and Yudhishthira refusing heaven rather than abandon the living
 dog in his care. Rewrote all four editions to correct changed kinship, subjects,
 animals and outcomes while retaining the cited Vanaparva, Ashvamedhikaparva
 and Mahaprasthanikaparva coordinates.
+
+For 58–60 the comparison covered Vasudeva carrying the sleeping child across
+the Yamuna and returning empty-handed to prison, Yashoda seeing the worlds in
+Kanha's mouth before maternal love returned, and the Nagapatnis seeking mercy
+after Kaliya's defeat so his family could leave and Vraja could recover the
+river. Rewrote all four editions to correct subjects, names, body parts and
+outcomes while retaining the cited Bhagavata passage coordinates.
 
 ## Conditional and data-driven text
 
