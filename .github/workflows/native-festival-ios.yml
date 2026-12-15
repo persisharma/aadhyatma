@@ -38,7 +38,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          sparse-checkout: mobile
+          sparse-checkout: |
+            mobile
+            docs/content-parity/regional-drafts
+            docs/content-parity/regional-prose
+            docs/content-parity/regional-review
       - uses: actions/setup-node@v4
         with:
           node-version: 22
