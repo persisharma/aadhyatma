@@ -6,8 +6,10 @@ out="$GITHUB_WORKSPACE/evidence"
 mkdir -p "$out" e2e-shots/aarti-expansion
 python3 ../qa/retry.py
 case "$SHARD" in
-  0) printf '%s\n' current-valmiki current-jump current-resume > "$out/plan.txt" ;;
-  1) printf '%s\n' current-granth current-manas > "$out/plan.txt" ;;
+  0) printf '%s\n' current-valmiki > "$out/plan.txt" ;;
+  1) printf '%s\n' current-granth > "$out/plan.txt" ;;
+  2) printf '%s\n' current-manas search-smoke > "$out/plan.txt" ;;
+  3) printf '%s\n' current-jump current-resume > "$out/plan.txt" ;;
 esac
 echo "$APP_HEAD" > "$out/tested-sha.txt"
 cat "$out/plan.txt"

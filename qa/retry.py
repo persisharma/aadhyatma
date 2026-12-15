@@ -57,3 +57,13 @@ save('current-valmiki',prefix+'''- tapOn: { id: home-featured-valmiki-ramayan, r
 '''+val[val.index('# Dismiss Resume sheet'):].replace('# Reader language toggle test','- takeScreenshot: valmiki-uttara-reader\n# Reader language toggle test'))
 save('current-granth',get('granth-smoke'))
 save('current-manas',get('ramcharitmanas-smoke').replace('- tapOn: "Back to chapters"','- takeScreenshot: manas-verse\n- tapOn: "Back to chapters"',1))
+
+for name in ['current-valmiki', 'current-granth']:
+    save(name, get(name).replace('# Reader language toggle test', '- takeScreenshot: verified-uttara-english\n# Reader language toggle test').replace('# Clean up for the next flow.', '- takeScreenshot: verified-uttara-hindi\n# Clean up for the next flow.'))
+
+jump=get('current-jump')
+save('current-jump',jump[:jump.rindex('- assertVisible: "Chapter 1')]+'''- extendedWaitUntil:
+    visible: { id: gita-chapter-1 }
+    timeout: 15000
+- takeScreenshot: returned-chapters
+''')

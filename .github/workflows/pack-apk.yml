@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 env:
-  APP_HEAD: 1193ff2f562056d2b1249c5a87500d155dc1e17d
+  APP_HEAD: 113084c55606b13721d44cc540da0ddd6143caf0
   CI: '1'
   MAESTRO_CLI_NO_ANALYTICS: 'true'
   MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED: 'true'
@@ -22,7 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 1193ff2f562056d2b1249c5a87500d155dc1e17d
+          ref: 113084c55606b13721d44cc540da0ddd6143caf0
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -59,7 +59,7 @@ jobs:
           import zipfile
           z=zipfile.ZipFile("test.apk")
           bundle=z.read("assets/index.android.bundle")
-          assert b'VedanshContentPacks' in bundle and b'openPart' in bundle
+          assert b'VedanshContentPacks' in bundle and b'openPart' in bundle and b'readValmikiAsset' in bundle
           import hashlib, pathlib
           for p in z.namelist():
               if p.endswith('expo-root.pem'):
@@ -85,7 +85,7 @@ jobs:
       fail-fast: false
       max-parallel: 11
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+        shard: [0, 1, 2, 3]
     env:
       SHARD: ${{ matrix.shard }}
     steps:
@@ -128,7 +128,7 @@ jobs:
           profile: pixel_2
           disable-animations: true
           working-directory: mobile
-          script: bash ../qa/run.sh android emulator-5554
+          script: bash ../qa/alternate.sh android emulator-5554
       - uses: actions/upload-artifact@v4
         if: always()
         with:
