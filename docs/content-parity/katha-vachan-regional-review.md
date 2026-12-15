@@ -12,9 +12,9 @@ the meaning or fluency of a translation.
 
 | Story numbers | Review in all four languages |
 | --- | --- |
-| 01–54, 89 | Narration rewritten against the Hindi manuscript and reference notes checked |
+| 01–57, 89 | Narration rewritten against the Hindi manuscript and reference notes checked |
 | 93 | Closing paragraph rewritten. Opening paragraphs and reference pending |
-| 55–88, 90–92 | Full comparison of narration and reference pending |
+| 58–88, 90–92 | Full comparison of narration and reference pending |
 
 For each story compare the narrator, speaker, action, sequence and concluding
 point with the manuscript. Check names, idioms and reference descriptions in
@@ -46,6 +46,13 @@ their children and shared habits, and Savitri following Yama while securing
 the boons that require Satyavan's return. Rewrote all four editions to correct
 changed speakers, identities, kinship and outcomes while retaining the cited
 Vanaparva coordinates.
+
+For 55–57 the comparison covered Bhima meeting his elder brother Hanuman after
+failing to move the tail, the half-golden mongoose's measure of the hungry
+family's gift, and Yudhishthira refusing heaven rather than abandon the living
+dog in his care. Rewrote all four editions to correct changed kinship, subjects,
+animals and outcomes while retaining the cited Vanaparva, Ashvamedhikaparva
+and Mahaprasthanikaparva coordinates.
 
 ## Conditional and data-driven text
 
