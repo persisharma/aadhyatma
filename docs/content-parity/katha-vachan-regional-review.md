@@ -247,10 +247,25 @@ and reference against the manuscript. Its doha is still inserted from Hindi.
 - Checked the Gochar transit table, upcoming sign changes and three
   weekly outlook tones. Added regional spoken labels and the nine Tara
   names without changing transit times, positions or the selected tone.
-- Outstanding conditional review includes Prashna's general and selected
-  questions, purpose summaries, factor explanations and phase readings,
-  and a screen audit of other composed copy. Device wrapping remains
-  unverified.
+- Compared the nine Prashna purpose names and questions and all 61
+  distinct general and selected question, action and caution pairs. Checked
+  the 13 guidance themes, four tones, 12 house connections, parent
+  variants, protected subjects and timing caveats against both sources.
+  Localized the purpose picker, age gates, accessibility labels, as-of
+  dates, practice notes and conditional summaries. The focused harness
+  exercised 40 theme and tone combinations on synthetic charts. It keeps
+  the bilingual guidance and the warned sharing model intact.
+- The protected Android export on de83f77 flagged a duplicated yoga
+  interpretation in the global labels. Removed the duplicate source
+  strings and keyed the four editions by the original five yoga IDs.
+  The regional yoga and guidance data now use the same JSON path as
+  other protected content. Checked both with disposable keys locally.
+  The protected Hermes export still needs CI verification.
+- Outstanding Prashna work includes the expanded basis (counted factors
+  and window explanations), six adult phase readings and decision copy
+  in prashnaPhase.ts and prashnaDecisionCopy.ts. Check the shared
+  PrashnaPhaseContent and BasisChain views, other conditional UI and
+  device wrapping.
 
 ## Other review
 

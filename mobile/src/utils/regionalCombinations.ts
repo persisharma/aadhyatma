@@ -1,4 +1,5 @@
 import type { Lang } from '@/data/gita/language';
+import regionalYoga from '@/data/kundali/regional-yoga.json';
 import type { Graha, KundaliChart } from '@/panchang/kundali';
 import { dignityOfPosition, houseClassHi, houseTheme, type AgeBand } from '@/panchang/kundaliBasis';
 import {
@@ -118,10 +119,11 @@ export function regionalCombination(lang: Regional, chart: KundaliChart, c: Kund
     ][i] : ''));
   }
   const def = YOGA_DEFINITIONS.find(y => 'yoga-' + y.id === c.id);
-  if (!def) return;
-  const title = regionalLabel(lang, c.titleHi, c.titleEn);
-  const theme = regionalLabel(lang, def.themeHi, def.themeEn);
-  if (!title || !theme) return;
+  // Keep the bilingual interpretation in the protected definition. Its
+  // four regional editions travel through the data pack loader as well.
+  if (!def || c.titleHi !== def.nameHi || c.titleEn !== def.nameEn
+    || !c.bodyHi.includes(def.themeHi) || !c.bodyEn.includes(def.themeEn)) return;
+  const { title, theme } = regionalYoga[def.id][lang];
   let detail: string;
   if (def.id === 'gajakesari') {
     const fromMoon = house((pos('jupiter').rashiIndex - pos('moon').rashiIndex + 12) % 12 + 1);
