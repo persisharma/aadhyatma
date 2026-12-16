@@ -12,9 +12,9 @@ the meaning or fluency of a translation.
 
 | Story numbers | Review in all four languages |
 | --- | --- |
-| 01–75, 89 | Narration rewritten against the Hindi manuscript and reference notes checked |
+| 01–78, 89 | Narration rewritten against the Hindi manuscript and reference notes checked |
 | 93 | Closing paragraph rewritten. Opening paragraphs and reference pending |
-| 76–88, 90–92 | Full comparison of narration and reference pending |
+| 79–88, 90–92 | Full comparison of narration and reference pending |
 
 For each story compare the narrator, speaker, action, sequence and concluding
 point with the manuscript. Check names, idioms and reference descriptions in
@@ -95,6 +95,13 @@ Ganga reached his ancestors, and hunter Gurudruha consciously lowering his bow
 after the night's unknowing worship. Rewrote all four editions to correct
 changed names, subjects, body parts, actions and outcomes while retaining the
 cited Shiva Purana and Valmiki Ramayana passage coordinates.
+
+For 76–78 the comparison covered Brahma praising Yoganidra so Vishnu could
+awaken against Madhu and Kaitabha, the gods' radiance and weapons forming the
+Goddess who faced Mahishasura, and her answering each of his changing forms
+before ending the half-emerged asura. Rewrote all four editions to correct
+changed names, speakers, weapons, anatomy, sequence and outcomes while retaining
+the cited Durga Saptashati passage coordinates.
 
 ## Conditional and data-driven text
 
