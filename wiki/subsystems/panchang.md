@@ -54,14 +54,14 @@ The Panchang tab provides a Hindu-calendar almanac: date picker, festival/vrat o
 - A stored `pin-` location is **self-describing** and validated structurally in `parseStoredLocation` (range-checked labels and coordinates), because the launch path cannot import the table. `pincodePrefs.jest.test.ts` pins the validation.
 
 **Kundali engine** (`panchang/kundali.ts`): pure calculations from an explicit UTC instant and bundled Indian city coordinates.
-- Reuses `engine.ts`'s Lahiri ayanamsa; Sun/Moon/classical planets come from `astronomy-engine`, Rahu is the mean ascending node, and Ketu is exactly opposite.
+- Shares `lahiri.ts` with `engine.ts`; Sun/Moon/classical planets come from `astronomy-engine`, Rahu is the mean ascending node, and Ketu is exactly opposite.
 - `computeLagna` solves the eastern ecliptic/horizon intersection and converts it to the sidereal ascendant.
 - Houses are whole-sign from the Lagna sign. Each of nine grahas includes sidereal longitude, rashi, degree, nakshatra, pada, house, and retrograde state.
 - `computeVimshottariDasha` uses the Moon's nakshatra, canonical nine-lord order, birth balance, and contiguous Mahadasha/Antardasha periods over the 120-year cycle.
 - `buildKundaliInsights` explains Lagna, Moon, and current Dasha for newcomers on the result tabs. The compiled report (`kundaliReport.ts`, design.md §68) and प्रश्न (`prashna.ts`, §72) are where interpretation lives since PRD-43 — see the basis/strength/dated-window gotchas below.
 - `computeRashifal` anchors the India civil day at 06:00 IST, evaluates deterministic transit-house support for any Moon-sign index, and returns Favour/Pause/Practice/Reflection copy plus one allow-listed existing reader id. No random, AI, network, or luck-score path exists.
 
-**PRD-47 precision work (16 December 2026).** [Shared checklist](../../docs/roadmap/prds/47-kundali-precision-and-charts.md) and [audit evidence](../../mobile/src/panchang/KUNDALI_VERIFICATION.md). The ten-instant Swiss fixture passes while the wider development audit finds sign disagreements. Its epoch and nutation trial is offline only. `kundaliViews.ts` derives whole-sign views and compares time offsets on demand. It is isolated from screens and natal readings. A sector number alone cannot be used as a divisional rashi.
+**PRD-47 precision work (16 December 2026).** [Shared checklist](../../docs/roadmap/prds/47-kundali-precision-and-charts.md) and [audit evidence](../../mobile/src/panchang/KUNDALI_VERIFICATION.md). The app uses instant-based mean Lahiri for chart metadata and mean nodes, plus nutation for apparent positions. Lagna uses true obliquity. Both seeded runs passed the D1 and angular gates, with residual disagreements in finer segments. Calendar data was regenerated for 2024–2035. Derived day and Pitru cache v9 and observance cache v17 discard older results. `kundaliViews.ts` derives whole-sign views and compares time offsets on demand. It is isolated from screens and natal readings. A sector number alone cannot be used as a divisional rashi.
 
 **Kundali hook/UI**:
 - `useKundali.ts` owns the on-device profile `{ name?, date, time, cityId }`, strict input parsing, IST→UTC conversion, AsyncStorage hydration, and explicit loading/guest/saved/error states. Empty and corrupt storage are distinct; save/remove failures propagate to visible recovery UI. Birth city is independent of `PanchangLocationContext`.
@@ -173,7 +173,7 @@ food, abstentions, prohibitions, parana meal and regional variance separate and 
 
 - [[overview]] — Panchang tab (tab 3); `PanchangLocationContext` supplies the city lat/lon.
 - `panchang/engine.ts` (`computePanchangForDate`) — astronomy-engine wrapper giving sunrise/sunset; `useMuhurat` calls it twice per date (today + tomorrow).
-- `panchang/engine.ts` (`getAyanamsa`) — shared Lahiri primitive used by both Panchang and Kundali; do not fork it.
+- `panchang/lahiri.ts` (`meanLahiri` and `apparentLahiri`) — shared Lahiri primitive used by both Panchang and Kundali; do not fork it.
 - `panchang/locations.ts` / `panchang/rajasthanTehsils.ts` / `panchang/pincodes.ts` — the same location tiers (bundled cities, plus towns/pincodes via `locationSearch.ts`) serve birth-place selection, while persistence remains separate from current Panchang location. A town/pincode birth place is `cityId: pin-<pincode>` + a self-describing `place` record; read it only via `birthCity(profile)` (`birthProfiles.ts`) — `getCityById` is undefined for it.
 - `utils/useMinuteTick.ts` — minute-tick utility that drives the live "now" choghadiya refresh.
 

@@ -13,7 +13,10 @@ const now = new Date('2026-09-21T06:30:00Z');
 
 test('same chart changes its reading across Jupiter-Rahu and Saturn-Saturn', () => {
   const a = buildPrashnaPhase(chart, 'naukri', now, 'job-switch')!;
-  const b = buildPrashnaPhase(chart, 'naukri', new Date('2028-01-17T06:30:00Z'), 'job-switch')!;
+  const b = buildPrashnaPhase(chart, 'naukri', new Date('2028-01-19T06:30:00Z'), 'job-switch')!;
+  // Swiss Moon 303.94358752086856° + Mars balance, Rahu and Jupiter
+  // places the handover at 2028-01-18 09:50 UTC, between these two probes.
+  assert.equal(getCurrentDasha(chart, new Date('2028-01-17T06:30:00Z'))?.maha.lord, 'jupiter');
   assert.equal(a.currentPeriod!.antar, 'rahu');
   assert.equal(b.currentPeriod!.maha, 'saturn');
   assert.notEqual(a.summary.en, b.summary.en);
@@ -23,7 +26,7 @@ test('same chart changes its reading across Jupiter-Rahu and Saturn-Saturn', () 
 
 test('a job-switch answer states a decision and traces both sides to this chart and date', () => {
   const current = buildPrashnaPhase(chart, 'naukri', now, 'job-switch')!;
-  const later = buildPrashnaPhase(chart, 'naukri', new Date('2028-01-17T06:30:00Z'), 'job-switch')!;
+  const later = buildPrashnaPhase(chart, 'naukri', new Date('2028-01-19T06:30:00Z'), 'job-switch')!;
   assert.equal(current.tone, 'mixed');
   assert.match(current.decision!.headline.en, /Search now/);
   assert.ok(current.decision!.inFavour.length && current.decision!.against.length);

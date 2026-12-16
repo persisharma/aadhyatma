@@ -324,8 +324,8 @@ test('150 charts match Swiss Ephemeris Lahiri positions, Lagna, houses, and Dash
   );
 });
 
-test('independent Sun and Jupiter ingress brackets include the Pisces to Aries wrap', () => {
-  assert.equal(ingress.length, 6);
+test('both seeded audits’ sign and angle exceptions match Swiss, including Pisces to Aries', () => {
+  assert.equal(ingress.length, 19);
   const signs = ingress.map(({ dateUtc, graha, longitude }) => {
     const { latitude, longitude: cityLongitude, elevation } = corpus.locations[0];
     const chart = computeKundali({
@@ -337,5 +337,5 @@ test('independent Sun and Jupiter ingress brackets include the Pisces to Aries w
     assert.equal(body.rashiIndex, Math.floor(longitude / 30));
     return body.rashiIndex;
   });
-  assert.deepEqual(signs, [10, 11, 11, 0, 11, 0]);
+  assert.deepEqual(signs.slice(0, 9), [10, 10, 11, 11, 11, 0, 11, 11, 0]);
 });

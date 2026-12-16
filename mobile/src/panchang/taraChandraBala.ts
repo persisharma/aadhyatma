@@ -18,7 +18,7 @@
  * ANNOTATES, NEVER RE-GRADES (§8.3): nothing in this module or its callers
  * may change a day's tier, exclude a day, or reorder results.
  */
-import { NAKSHATRA_SPAN } from './kundali';
+import { segmentIndex } from './zodiacSegments';
 
 export type Tara = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
 export type TaraClass = 'favourable' | 'unfavourable' | 'contested';
@@ -122,7 +122,7 @@ export function janmaFromMoonLongitude(moonLongitude: number): {
   rashiIndex: number;
 } {
   return {
-    nakshatraIndex: Math.floor(moonLongitude / NAKSHATRA_SPAN) % 27,
-    rashiIndex: Math.floor(moonLongitude / 30) % 12,
+    nakshatraIndex: segmentIndex(moonLongitude, 'nakshatra'),
+    rashiIndex: segmentIndex(moonLongitude, 'rashi'),
   };
 }

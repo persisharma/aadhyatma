@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import { computeKundali } from '../kundali';
-import { birthTimeSensitivity, segmentIndex, wholeSignView } from '../kundaliViews';
+import { birthTimeSensitivity, wholeSignView } from '../kundaliViews';
+import { segmentIndex } from '../zodiacSegments';
 import { charanaOf } from '../namkaran';
 import corpus from './fixtures/kundali-swiss-ephemeris-150.json';
 
@@ -92,7 +93,8 @@ test('birth sensitivity checks both endpoints, crosses IST midnight and preserve
 });
 
 test('a crossing on the earlier side is reported for a graha, independently of Lagna', () => {
-  const chart = birth('1987-03-14T19:20:00Z');
+  // Swiss places the Sun just short of 330° at 19:20 UTC. Start ten minutes later.
+  const chart = birth('1987-03-14T19:30:00Z');
   const [earlier, later] = birthTimeSensitivity(chart, 10);
   const sun = (change: typeof earlier.changes[number]) => change.body === 'sun' && change.grid === 'rashi';
   assert.deepEqual(earlier.changes.filter(sun), [{ body: 'sun', grid: 'rashi', natal: 11, shifted: 10 }]);

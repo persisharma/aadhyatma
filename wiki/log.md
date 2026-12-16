@@ -1758,3 +1758,7 @@ Updated [[integrations/device-registry]] for concurrent startup, optional native
 ## [2026-12-16] ingest | Kundali precision audit and isolated chart views
 
 Updated [[subsystems/panchang]] with PRD-47, the wider Swiss comparison and the distinction between experimental results and current app behaviour.
+
+## [2026-12-16] ingest | PRD-47 shared Lahiri correction
+
+Updated [[subsystems/panchang]] with the production calculation, independent regression results and derived cache changes. Native and CI evidence belongs to the review.

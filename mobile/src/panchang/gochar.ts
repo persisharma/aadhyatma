@@ -1,10 +1,10 @@
+import { segmentIndex } from './zodiacSegments';
 import {
   GRAHA_NAMES_EN,
   GRAHA_NAMES_HI,
   GRAHA_ORDER,
   HOUSE_THEME_EN,
   HOUSE_THEME_HI,
-  NAKSHATRA_SPAN,
   TRANSIT_SUPPORT_HOUSES,
   computeRashifal,
   getCurrentDasha,
@@ -408,7 +408,7 @@ export function computePersonalGuidance(
   const dashaNote = match ? dashaNoteFor(match) : null;
 
   const dayNakshatraIndex =
-    Math.floor(getSiderealPlanetLongitude('moon', anchor) / NAKSHATRA_SPAN) % 27;
+    segmentIndex(getSiderealPlanetLongitude('moon', anchor), 'nakshatra');
   const saturnHouseFromMoon = houseForRashi(
     transitRashiAt('saturn', anchor),
     moon.rashiIndex

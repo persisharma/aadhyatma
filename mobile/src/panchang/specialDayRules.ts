@@ -7,7 +7,7 @@
 // RULEBOOK §23.14–23.17 and pinned in `observanceDates.test.ts`.
 
 import { addDays } from './calendarGrid';
-import { civilDateOf, civilFieldsOf } from './civilTime';
+import { civilDateOf } from './civilTime';
 import { computeTithiAndMonth, getSiderealSunLng, sunriseForDate, sunsetForDate } from './engine';
 import {
   arunodaya,
@@ -44,7 +44,7 @@ export function followsAdhikJyeshtha(dashamiDay: Date, options: PanchangComputat
   if (!current) throw new Error('Missing conjunction before Jyeshtha Dashami');
   const previous = crossingBefore(elongationAt, new Date(current.getTime() - 60_000), 0, 31 * 24);
   if (!previous) throw new Error('Missing preceding Jyeshtha conjunction');
-  const sign = (instant: Date) => Math.floor(getSiderealSunLng(instant, civilFieldsOf(instant).year) / 30);
+  const sign = (instant: Date) => Math.floor(getSiderealSunLng(instant) / 30);
   return sign(previous) === sign(current);
 }
 
@@ -96,7 +96,7 @@ export function durvaAshtamiDay(anchor: Date, options: PanchangComputationOption
 // starts the next civil day. A second Poosam in Thai takes precedence.
 function inThai(day: Date, options: PanchangComputationOptions): boolean {
   const sunset = sunsetForDate(day, options);
-  return Math.floor(getSiderealSunLng(sunset, civilFieldsOf(sunset).year) / 30) === 9;
+  return Math.floor(getSiderealSunLng(sunset) / 30) === 9;
 }
 
 export function thaiPusamDay(pushya: Span, options: PanchangComputationOptions): Date | null {
