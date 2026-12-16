@@ -88,7 +88,7 @@ import { contentByLang, meaningByLang } from '@/utils/localize';
 import { pillTextStyle, scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 import { useTourTarget } from '@/components/tour/tourTargets';
 import { fontFamilies } from '@/theme/typography';
-import { transliterateDevanagari } from '@/utils/transliterate';
+import { monthChips, monthNames } from '@/utils/regionalCalendar';
 import JyotishGuidanceRows from '@/components/JyotishGuidanceRows';
 import JyotishLandingGallery from '@/components/JyotishLandingGallery';
 import JyotishShareCard from '@/components/JyotishShareCard';
@@ -143,27 +143,17 @@ function addDays(date: Date, days: number): Date {
 
 function formatShortDate(date: Date, lang: Lang): string {
   const months =
-    lang === 'en' ? MONTHS_EN : (lang === 'hi' || lang === 'mr') ? MONTHS_HI : MONTHS_HI.map((m) => transliterateDevanagari(m, lang));
+    lang === 'en' ? MONTHS_EN : lang === 'hi' ? MONTHS_HI : monthChips[lang];
   return `${date.getDate()} ${months[date.getMonth()]}`;
 }
 
 function formatFullDate(date: Date, lang: Lang): string {
-  const months =
-    lang === 'en'
-      ? MONTHS_FULL_EN
-      : (lang === 'hi' || lang === 'mr')
-        ? MONTHS_FULL_HI
-        : MONTHS_FULL_HI.map((m) => transliterateDevanagari(m, lang));
+  const months = lang === 'en' ? MONTHS_FULL_EN : lang === 'hi' ? MONTHS_FULL_HI : monthNames[lang];
   return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
 }
 
 function formatMonthTitle(date: Date, lang: Lang): string {
-  const months =
-    lang === 'en'
-      ? MONTHS_FULL_EN
-      : (lang === 'hi' || lang === 'mr')
-        ? MONTHS_FULL_HI
-        : MONTHS_FULL_HI.map((m) => transliterateDevanagari(m, lang));
+  const months = lang === 'en' ? MONTHS_FULL_EN : lang === 'hi' ? MONTHS_FULL_HI : monthNames[lang];
   return `${months[date.getMonth()]} ${date.getFullYear()}`;
 }
 
@@ -747,7 +737,7 @@ export default function PanchangScreen({ route }: Props) {
                   </View>
                 )}
                 <View style={styles.weekdayRow}>
-                  {(lang === 'en' ? WEEKDAYS_EN : (lang === 'hi' || lang === 'mr') ? WEEKDAYS_HI : WEEKDAYS_HI.map((d) => transliterateDevanagari(d, lang))).map((day) => (
+                  {WEEKDAYS_HI.map((d, i) => contentByLang(lang, d, WEEKDAYS_EN[i])).map((day) => (
                     <Text key={day} style={[styles.weekdayText, { color: colors.inkMuted }]}>
                       {day}
                     </Text>
@@ -1482,12 +1472,18 @@ function SkyDateButton({ selectedDate, p, live, calendarSystem, location, onPres
     ? `${p.vara.nameEn} · ${month.nameEn}${month.isAdhik ? ' (Adhik)' : ''} ${PAKSHA_NAMES_EN[tithi.paksha]} Paksha · Vikram Samvat ${p.vikramSamvat}`
     : null;
   // The visible line names the tithi in place of the संवत्.
-  const lineHi = p && tithi && month
-    ? `${p.vara.nameHi} · ${month.nameHi}${month.isAdhik ? ' (अधिक)' : ''} ${PAKSHA_NAMES_HI[tithi.paksha]} ${tithi.nameHi}`
-    : null;
-  const lineEn = p && tithi && month
-    ? `${p.vara.nameEn} · ${month.nameEn}${month.isAdhik ? ' (Adhik)' : ''} ${PAKSHA_NAMES_EN[tithi.paksha]} ${tithi.nameEn}`
-    : null;
+  // Select each name before joining. The weekday, lunar month, fortnight and
+  // tithi have independent regional forms, including in a leap month.
+  const line = p && tithi && month
+    ? [
+      contentByLang(lang, p.vara.nameHi, p.vara.nameEn),
+      '·',
+      contentByLang(lang, month.nameHi, month.nameEn),
+      ...(month.isAdhik ? [`(${contentByLang(lang, 'अधिक', 'Adhik')})`] : []),
+      contentByLang(lang, PAKSHA_NAMES_HI[tithi.paksha], PAKSHA_NAMES_EN[tithi.paksha]),
+      contentByLang(lang, tithi.nameHi, tithi.nameEn),
+    ].join(' ')
+    : ' ';
   return (
     <Pressable
       testID="panchang-selected-date"
@@ -1506,7 +1502,7 @@ function SkyDateButton({ selectedDate, p, live, calendarSystem, location, onPres
         minimumFontScale={0.75}
         style={{ fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 11.5, color: ink.inkSoft, marginTop: 1, textAlign: 'center' }}
       >
-        {lineHi && lineEn ? contentByLang(lang, lineHi, lineEn) : ' '}
+        {line}
       </Text>
     </Pressable>
   );

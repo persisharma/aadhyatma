@@ -9,6 +9,16 @@ appId: com.prashantsharma.vedansh
       # presentation animation is ready to accept the first tap on iOS.
       - waitForAnimationToEnd
       - tapOn: { id: "setup-language-continue", retryTapIfNoChange: true }
+      # A missed tap leaves the same screen visible even after Maestro
+      # finishes its built-in retry. Never repeat the tap on the city step.
+      - waitForAnimationToEnd
+      - runFlow:
+          when:
+            platform: iOS
+            visible: { id: "setup-language-continue" }
+            notVisible: { id: "setup-city-continue" }
+          commands:
+            - tapOn: { id: "setup-language-continue" }
       - extendedWaitUntil:
           visible: { id: "setup-city-continue" }
           timeout: 30000

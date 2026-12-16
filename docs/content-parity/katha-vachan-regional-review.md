@@ -304,10 +304,29 @@ and reference against the manuscript. Its doha is still inserted from Hindi.
 - The eb71c88 enlarged Android check stopped at setup. Both Maestro's
   hierarchy and step 008 screenshot show a Pixel Launcher failure dialog
   over the loaded language sheet. The new swipe is still unverified.
-- Remaining conditional review covers the saved Jyotish landing readings,
-  the gallery lessons, and chart and sign picker prompts outside stable
-  journey selectors. Preserve the English selectors for the calendar,
-  person switcher, tool tiles and share preview.
+- Compared the three short Sade Sati phases with Gochar, the no-phase
+  subtitle and the three Jyotish lessons. Revised the four sets of cards,
+  especially the distinction between the birth Moon and a birth star and
+  how the eight scores are calculated. Checked the chart's create and edit
+  prompts, date and clock controls, Moon-sign selection, named and anonymous
+  readings and previous and next day labels against the source. Latin sign
+  names and the stable English navigation and calendar selectors remain.
+- Compared all 27 yoga and 11 karana names. The date header now composes
+  the weekday, lunar month, leap marker, fortnight and tithi separately.
+  The civil calendar uses the same regional months as the birth picker.
+  Exercised 30,240 synthetic header combinations across six languages,
+  including ordinary and leap months, and preserved the Hindi and English
+  output. These combinations test formatting, not the astronomical solver.
+- The iOS eb71c88 log showed the search tap at y=98 under the fixed header
+  and step 098 showed page one. The flow now locates the field below the
+  language switch and verifies the query before selecting the lesson.
+  The Android launch helper checks for scrolled Home before scrolling back.
+  On iOS only a still-visible language step can receive a second attempt.
+  YAML and recorded hierarchy checks passed. Device reruns remain pending.
+- Remaining conditional review covers the Sanatan index, search and resume
+  states, Panchang observance day notes, month-specific Sankashti and
+  Angarki labels and the regional calendar filter counts. Inspect the
+  enlarged Android Settings failure from 46b3eb1 before any further change.
 
 ## Other review
 

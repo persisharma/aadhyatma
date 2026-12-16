@@ -46,13 +46,16 @@ appId: com.prashantsharma.vedansh
     timeout: 30000
 - takeScreenshot: e2e-shots/sanatan-dikpal-legend
 - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
+# iOS exposes the search field behind the fixed header at the old scroll
+# offset. Bring it below the language switch before typing the query.
 - scrollUntilVisible:
-    element: { id: sanatan-search, above: { id: tab-home } }
+    element: { id: sanatan-search, below: { id: lang-toggle-en }, above: { id: tab-home } }
     direction: UP
     timeout: 60000
 - tapOn: { id: sanatan-search }
 - inputText: Maitreyi
 - pressKey: Enter
+- assertVisible: { id: sanatan-search, text: Maitreyi }
 - runFlow:
     file: _sanatan-reveal-row.yaml
     env: { ROW_ID: "sanatan-collection-rishis" }
