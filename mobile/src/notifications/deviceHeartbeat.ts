@@ -23,7 +23,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
 import { readNotificationPermissionState } from './permissionState';
-import { getInstallId } from './installId';
+import { getAndroidAlias, getInstallId } from './installId';
 import {
   PUSH_SYNC_TIMEOUT_MS,
   runUploadWithRetry,
@@ -127,9 +127,11 @@ async function runHeartbeat(now: number): Promise<DeviceHeartbeatResult> {
   const permission = await readNotificationPermissionState();
   const alarmCount = countEnabledAlarms(await read(JAPAM_ALARMS_KEY));
   const installId = await getInstallId(now);
+  const androidAlias = platform === 'android' ? getAndroidAlias(installId) : undefined;
 
   const body: HeartbeatBody = {
     installId,
+    androidAlias,
     platform,
     appVersion: readAppVersion(),
     notifPermission: toHeartbeatPermission(permission.status),

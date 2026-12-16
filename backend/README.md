@@ -20,6 +20,7 @@ npm ci
 cp .env.example .env.local
 npx prisma generate
 npm test
+npm run test:analytics
 npm run build
 ```
 
@@ -43,6 +44,10 @@ retries idempotent. See
 `/api/mobile/heartbeat` accepts the daily anonymous install snapshot documented
 in [`docs/metrics/heartbeat.md`](docs/metrics/heartbeat.md). It upserts on
 `(installId, dayKey)` and returns `204` only after the database write succeeds.
+For upgraded Android installs, an optional derived alias joins analytics across
+reinstalls without reassigning push tokens. Apply the additive `AnalyticsInstall`
+migration before enabling aliases, running reports or replacing the VM prune
+script. See [retention and rollout](ops/retention.md).
 
 `/api/mobile/events` accepts a batch of up to 200 anonymous app events documented
 in [`docs/metrics/events.md`](docs/metrics/events.md). Events are validated one

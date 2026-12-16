@@ -89,15 +89,17 @@ test('recover the saved map in the open chapter, then persist the next swipe', a
     await mount();
     openBook();
     expect(tree.root.findAllByType(ResumeReadingSheet)).toHaveLength(0);
-    // A chapter list is safe during hydration. Never enter a verse or
-    // overwrite the saved map while the automatic retries are outstanding.
-    expect(tree.root.findAllByType(GitaReaderScreen)).toHaveLength(0);
-    expect(writes()).toHaveLength(0);
-    expect(retry()).toBeUndefined();
+    // Keep the book closed and the saved map intact through both automatic retries.
+    const expectWaitingForProgress = () => {
+      expect(tree.root.findAllByType(GitaChaptersIndexScreen)).toHaveLength(0);
+      expect(tree.root.findAllByType(GitaReaderScreen)).toHaveLength(0);
+      expect(writes()).toHaveLength(0);
+      expect(retry()).toBeUndefined();
+    };
+    expectWaitingForProgress();
     await act(async () => { jest.advanceTimersByTime(1000); });
     expect(reads).toBe(2);
-    expect(tree.root.findAllByType(GitaReaderScreen)).toHaveLength(0);
-    expect(writes()).toHaveLength(0);
+    expectWaitingForProgress();
     await act(async () => { jest.advanceTimersByTime(3000); });
     expect(reads).toBe(3);
     expect(tree.root.findAllByType(GitaChaptersIndexScreen)).toHaveLength(1);

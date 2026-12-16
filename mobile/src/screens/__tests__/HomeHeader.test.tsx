@@ -19,6 +19,7 @@ jest.mock('react', () => ({ ...jest.requireActual('react'), lazy: () => () => nu
 jest.mock('@react-navigation/native', () => ({
   useNavigation: jest.fn(),
   useScrollToTop: jest.fn(),
+  useIsFocused: () => true,
 }));
 jest.mock('react-native-safe-area-context', () => ({
   SafeAreaView: require('react-native').View,
