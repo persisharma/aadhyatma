@@ -1,8 +1,4 @@
-# EAS Build only needs the Expo app in mobile/. The repo root also holds docs/,
-# images/, source books, prototypes, marketing and wiki — none of which are part
-# of the iOS build, and together they bloated the upload archive to ~201 MB
-# (causing flaky "socket hang up" uploads). Keep only mobile/.
-#
+# Upload the Expo app and the three verified regional compiler inputs only.
 # NOTE: a .easignore REPLACES .gitignore for EAS's file selection, so we must
 # also re-exclude the heavy/generated files that .gitignore normally hides
 # (node_modules, prebuilt ios/android, .expo, credentials, env, etc.).
@@ -12,6 +8,15 @@
 
 # 2) ...except the Expo app directory.
 !/mobile
+
+# Production Metro reads these inputs before generating its offline edition.
+!/docs
+/docs/*
+!/docs/content-parity
+/docs/content-parity/*
+!/docs/content-parity/regional-drafts/
+!/docs/content-parity/regional-prose/
+!/docs/content-parity/regional-review/
 
 # 3) Re-exclude generated/secret files inside mobile/ (mirrors mobile/.gitignore).
 mobile/node_modules/
@@ -40,3 +45,7 @@ mobile/**/*.pem
 
 # Misc
 .DS_Store
+
+mobile/generated-packs/
+mobile/generated-search/
+mobile/generated-regional/

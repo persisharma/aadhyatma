@@ -102,7 +102,14 @@ jobs:
       - name: Production Android export asset map
         id: android_export
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
-        run: npx expo export --platform android --dump-assetmap --output-dir ../tmp/ci-kids-story-android
+        run: |
+          registered="$(node -p "!!require('./protection/config').settings(require('./app.json').expo.version)")"
+          if [[ "$registered" = true ]]; then
+            node protection/check-export.js ../tmp/ci-kids-story-android
+          else
+            npx expo export --platform android --dump-assetmap --output-dir ../tmp/ci-kids-story-android
+            node protection/audit.js ../tmp/ci-kids-story-android --legacy
+          fi
 
       - name: Check both production bundles for Bhāgavatam and Katha Vachan research links
         if: ${{ !cancelled() && steps.ios_export.outcome == 'success' && steps.android_export.outcome == 'success' }}
@@ -122,3 +129,30 @@ jobs:
           name: kids-story-asset-gate
           path: tmp/ci-kids-story-asset-gate.json
           if-no-files-found: ignore
+
+  android-content-packs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: npm ci
+      - name: Verify native decoding and reject tampering
+        run: |
+          node --test protection/pack.test.js
+          TZ=Asia/Kolkata node --import tsx --test protection/parity.test.js
+      - name: Inspect protected Android export with throwaway credentials
+        run: node protection/check-export.js

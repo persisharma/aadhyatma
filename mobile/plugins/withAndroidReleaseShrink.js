@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const { withDangerousMod, withGradleProperties } = require('expo/config-plugins');
-const { mergeContents } = require('@expo/config-plugins/build/utils/generateCode');
+const { mergeContents, removeContents } = require('@expo/config-plugins/build/utils/generateCode');
 
 /**
  * Android release builds: shrink the code (R8) and drop unused resources.
@@ -34,9 +34,9 @@ const { mergeContents } = require('@expo/config-plugins/build/utils/generateCode
  *
  * WHY THE KEEP RULES. Libraries carry their own consumer rules. The code this
  * repo owns does not: the Japam alarm receivers/module and the widget
- * provider/module (both under the app package), and the two local Expo modules.
+ * provider/module (both under the app package), and local Expo modules.
  * They are small and several are reached by name from the manifest or by
- * reflection from React Native, so they are kept whole.
+ * reflection from React Native. Preserve those entry points and obfuscate helpers.
  *
  * Native: takes effect only in a new store build. To back it out, remove the
  * plugin from app.json.
@@ -61,7 +61,7 @@ const RAW_KEEP_XML = `<?xml version="1.0" encoding="utf-8"?>
 `;
 
 /** Local Expo modules (`mobile/modules/*`), which live outside the app package. */
-const LOCAL_MODULE_PACKAGES = ['expo.modules.vedanshface', 'expo.modules.vedanshmeta'];
+const LOCAL_MODULE_PACKAGES = ['expo.modules.vedanshface', 'expo.modules.vedanshmeta', 'expo.modules.vedanshpacks'];
 
 function applyShrinkProperties(properties) {
   const next = properties.filter((item) => !(item.type === 'property' && item.key in SHRINK_PROPERTIES));
@@ -70,12 +70,20 @@ function applyShrinkProperties(properties) {
 }
 
 function keepRules(appPackage) {
-  return [appPackage, ...LOCAL_MODULE_PACKAGES].map((pkg) => `-keep class ${pkg}.** { *; }`).join('\n');
+  return [
+    // Manifest components and the two React Native bridges need stable names.
+    ...['MainApplication', 'MainActivity', 'Japam*Receiver', 'JapamAlarmModule',
+      'widgets.*WidgetProvider', 'widgets.VedanshWidgetModule']
+      .map(name => `-keep class ${appPackage}.${name} { *; }`),
+    ...LOCAL_MODULE_PACKAGES.map(pkg => `-keep class ${pkg}.**Module { *; }`),
+  ].join('\n');
 }
 
 function addKeepRules(contents, appPackage) {
   // Already present (prebuild without --clean re-runs mods on the same file).
-  if (contents.includes(`@generated begin ${TAG}`)) return contents;
+  if (contents.includes(`@generated begin ${TAG}`)) {
+    contents = removeContents({ src: contents, tag: TAG }).contents;
+  }
   return mergeContents({
     tag: TAG,
     src: contents,

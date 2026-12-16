@@ -171,6 +171,8 @@ static import graph from `index.ts` and fails if a payload is reachable (it prin
 the import chain) or if the graph exceeds its byte budget. Never raise the budget
 to make it pass, and never add a payload to an allowlist — fix the importer.
 
+**Offline Android content packs.** An enrolled store version in `mobile/protection/runtimes.json` uses a distinct Android runtime for its embedded update and every compatible OTA. Keep historical registrations immutable. The production graph must never silently fall back to cleartext when its key is missing. Keep manifests and launch prayers off the native decryption path. Run the protected export check and reader/search parity tests in [the release guide](docs/engineering/android-offline-packs.md). Check offline first launch, an in-place Play update, the real signing certificate on every supported API tier, alarms, widgets and signed OTA rollback before rollout. §0.3 and §0.4 still apply.
+
 **A native resource found by name needs a keep entry (Nov 2026).** Android release
 builds shrink resources (`plugins/withAndroidReleaseShrink.js`), and the shrinker
 empties or drops anything it cannot see a reference to. A resource reached through

@@ -36,9 +36,22 @@ config.resolver.assetExts.push('txt');
 const delivery = valmikiCorpusDelivery(require('./app.json').expo.version);
 // Generate once before Metro crawls the tree, so the content-addressed file
 // exists on clean CI/EAS exports too. Dev and tests use live reader data.
+const { settings, keyFor } = require('./protection/config');
+const path = require('node:path');
+const entry = settings(require('./app.json').expo.version);
+if (entry) {
+  config.transformer.packRuntime = entry.runtime;
+  config.cacheVersion += '-' + entry.runtime + '-' + require('./protection/config').sha256(
+    require('node:fs').readFileSync(require.resolve('./protection/transform')));
+}
+const protectedDir = entry && path.join(__dirname, 'generated-packs', entry.runtime);
+const protectedSearch = protectedDir && path.join(protectedDir, 'search.js');
+// The iOS export must retain its existing graph even in a combined export.
+const enabled = entry && process.env.NODE_ENV === 'production' && process.env.VEDANSH_PACK_KEY;
+const redirects = enabled && require('./protection/generate').generate(keyFor(entry), protectedDir);
 const searchFile = process.env.NODE_ENV === 'production'
   ? require('node:child_process').execFileSync(process.execPath,
-      ['--import', 'tsx', require.resolve('./scripts/build-search.ts')],
+      ['--import', 'tsx', require.resolve('./scripts/build-search.ts'), ...(enabled ? [protectedSearch] : [])],
       { cwd: __dirname, encoding: 'utf8' }).trim()
   : null;
 // Only the checked, source-bound edition can enter a production export.
@@ -49,13 +62,17 @@ const regionalFile = process.env.NODE_ENV === 'production'
   : null;
 const resolveBefore = config.resolver.resolveRequest;
 config.resolver.resolveRequest = (context, moduleName, platform) => {
+  const protectedAndroid = platform === 'android' && !context.dev && entry;
+  if (protectedAndroid && (!redirects || !searchFile || delivery !== 'assets')) {
+    throw Error('Protected Android export requires production mode, asset delivery and the correct pack key');
+  }
   if (regionalFile && !context.dev && moduleName === './regionalEditionData' &&
       context.originModulePath.replace(/\\/g, '/').endsWith('/src/utils/regionalEdition.ts')) {
     return { type: 'sourceFile', filePath: regionalFile };
   }
   if (searchFile && !context.dev && moduleName === './searchSnapshot' &&
       context.originModulePath.replace(/\\/g, '/').endsWith('/src/data/searchIndex.ts')) {
-    return { type: 'sourceFile', filePath: searchFile };
+    return { type: 'sourceFile', filePath: protectedAndroid ? protectedSearch : searchFile };
   }
   if (process.env.VEDANSH_DARSHAN_E2E === '1' && context.dev) {
     const path = require('node:path');
@@ -64,10 +81,22 @@ config.resolver.resolveRequest = (context, moduleName, platform) => {
     if (moduleName === '@/video/darshanSource')
       return { type: 'sourceFile', filePath: path.join(__dirname, '.maestro/fixtures/darshan-source.ts') };
   }
+  if (protectedAndroid && moduleName === './partReader' &&
+      path.dirname(context.originModulePath) === path.join(__dirname, 'src/data/valmiki-ramayan')) {
+    return { type: 'sourceFile', filePath: path.join(__dirname, 'src/data/valmiki-ramayan/protectedPartReader.ts') };
+  }
   // A preview must read the JSON masters, not the store binary's prebuilt parts.
   const preview = context.dev === true && config.transformer.regionalPreview;
   const request = corpusSourceRequest(preview ? 'bundle' : delivery, context.originModulePath, moduleName);
-  return (resolveBefore ?? context.resolveRequest)(context, request, platform);
+  const result = (resolveBefore ?? context.resolveRequest)(context, request, platform);
+  if (!protectedAndroid) return result;
+  if (result.type === 'sourceFile' && redirects.has(result.filePath)) {
+    return { ...result, filePath: redirects.get(result.filePath) };
+  }
+  if (result.type === 'assetFiles') {
+    return { ...result, filePaths: result.filePaths.map(file => redirects.get(file) ?? file) };
+  }
+  return result;
 };
 
 module.exports = config;

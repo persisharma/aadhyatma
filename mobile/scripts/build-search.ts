@@ -86,7 +86,7 @@ function fieldPlans(verses: SearchIndex['verses']) {
   return { maps, plans };
 }
 
-export function compileSearch({ sections, deities, verses }: SearchIndex) {
+export function compileSearch({ sections, deities, verses }: SearchIndex, protectedOutput?: string) {
   const buckets = Array.from({ length: BUCKET_COUNT }, () => Buffer.alloc(Math.ceil(verses.length / 32) * 4));
   const { maps, plans } = fieldPlans(verses);
   const chunks: string[] = [];
@@ -128,11 +128,17 @@ export function compileSearch({ sections, deities, verses }: SearchIndex) {
   const hash = createHash('sha256').update(body);
   for (const verse of verses) hash.update(JSON.stringify(verse));
   const version = hash.digest('hex');
+  if (protectedOutput) {
+    const { keyFor, settings } = require('../protection/config');
+    const { searchModule, write } = require('../protection/generate');
+    const key = keyFor(settings(require('../app.json').expo.version));
+    write(protectedOutput, searchModule(key, version, maps, postings, directory, chunks, verses.length, SEARCH_SCHEMA));
+  }
   return { version, source: `exports.snapshot={version:"${version}",${body}};\n` };
 }
 
 if (require.main === module) {
-  const { source, version } = compileSearch(getSearchIndex());
+  const { source, version } = compileSearch(getSearchIndex(), process.argv[2]);
   const directory = path.resolve(__dirname, '../generated-search');
   mkdirSync(directory, { recursive: true });
   const file = path.join(directory, version + '.js');
