@@ -217,7 +217,23 @@ and reference against the manuscript. Its doha is still inserted from Hindi.
   Expanded renderer tests to check the exact spoken Done label in all six
   languages at both sizes, the older card and all five guide steps in the
   four regional languages, including the unchanged mantra.
-- Check remaining conditional copy and regional guide wrapping on devices.
+- The compiled report has its own dynamic paragraphs in addition to the
+  graha cards. Compared the chart summary, snapshot, Lagna and Moon
+  paragraphs, 12 sign qualities, 27 birth stars and their qualities, 12
+  house topics and all six life areas for each of the three age bands.
+  Translated the dated Saturn observations for an adult or adolescent,
+  including both dhaiya conditions, and the position-only child reading.
+  The Gochar screen shares the six paired transit readings. Confirmed the
+  266-character English first-phase source was falling through the previous
+  lookup length limit. Lookup now uses the longest actual source pair.
+  The regional display and accessibility projection leaves the original
+  chart, bilingual report and warned export unchanged.
+- Remaining in the compiled report are the Vimshottari paragraphs (period
+  pair, six relationship explanations, nine child observations, timeline
+  including birth balance and end note) and the combinations (Lagna lord,
+  conjunction, dignity and named yoga interpretations). Then check the
+  conditional guidance in Rashifal, Gochar and Prashna and verify wrapping
+  on devices.
 
 ## Other review
 

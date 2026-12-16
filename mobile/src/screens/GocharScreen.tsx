@@ -612,7 +612,8 @@ export default function GocharScreen({ navigation }: Props) {
                 <>
                   {sectionLabel('साढ़े साती', 'Sade Sati')}
                   <View
-                    accessibilityLabel={`${sadeSatiView.headlineEn}. ${sadeSatiView.bodyEn}`}
+                    accessibilityLabel={lang === 'hi' || lang === 'en' ? `${sadeSatiView.headlineEn}. ${sadeSatiView.bodyEn}`
+                      : `${contentByLang(lang, sadeSatiView.headlineHi, sadeSatiView.headlineEn)}. ${meaningByLang(lang, sadeSatiView.bodyHi, sadeSatiView.bodyEn)}`}
                     style={[
                       styles.sadeSatiCard,
                       {

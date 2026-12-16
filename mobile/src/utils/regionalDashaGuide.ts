@@ -17,11 +17,11 @@ const englishMonths = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' 
 
 // Only the guide's already-rounded spans and already-local IST dates enter
 // these two formatters. No device calendar, time zone or new clock read.
-function dateLabel(lang: Regional, range: string) {
+export function dateLabel(lang: Regional, range: string) {
   return range.replace(/\b[A-Z][a-z]{2}\b/g, m => months[lang].split(' ')[englishMonths.indexOf(m)] ?? m);
 }
 
-function spanLabel(lang: Regional, span: string) {
+export function spanLabel(lang: Regional, span: string) {
   const i = index[lang];
   return span.replace(/(\d+) ([ymd])\b/g, (_, number: string, unit: string) => {
     const one = number === '1';
