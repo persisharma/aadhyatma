@@ -68,7 +68,7 @@ afterEach(() => {
   mockHasChart = true;
 });
 
-function render(lord: string, lang: 'en' | 'hi' = 'en') {
+function render(lord: string, lang: 'en' | 'hi' | 'gu' | 'kn' | 'mr' | 'te' = 'en') {
   let tree!: TestRenderer.ReactTestRenderer;
   act(() => {
     tree = TestRenderer.create(
@@ -223,4 +223,25 @@ test('an ended period, or no saved chart, shows a plain way back instead of a gu
   assert.ok(tree.root.findByProps({ testID: 'dasha-guide-unavailable' }));
   press(tree, 'dasha-guide-back');
   expect(mockNavigation.goBack).toHaveBeenCalled();
+});
+
+test.each(['gu', 'kn', 'mr', 'te'] as const)('renders all five steps and the original mantra in %s', lang => {
+  const phrases = {
+    gu: ['નવ શિક્ષકો', 'આ ત્રણ બાબતો', 'કુંડળીમાં 12 ભાવ', '108 મણકા', 'કોઈ તારીખ કે ઘટના'],
+    kn: ['ಒಂಬತ್ತು ಮಂದಿ ಶಿಕ್ಷಕರು', 'ಈ ಮೂರು ವಿಷಯ', 'ಜಾತಕದಲ್ಲಿ 12 ಭಾವ', '108 ಮಣಿಗಳಿವೆ', 'ಯಾವುದೇ ದಿನಾಂಕ'],
+    mr: ['नऊ शिक्षक', 'या तीन गोष्टींशी', 'कुंडलीत 12 भाव', '108 मणी', 'कोणतीही तारीख'],
+    te: ['తొమ్మిదిమంది గురువులు', 'ఈ మూడు విషయాలతో', 'జాతకంలో 12 భావాలు', '108 పూసలు', 'ఏ తేదీ గురించీ'],
+  }[lang];
+  for (const lord of [mahaLord, nextLord]) {
+    const guide = buildDashaGuide(mockChart, lord, new Date())!;
+    const tree = render(lord, lang);
+    assert.ok(!textOf(tree).includes(guide.datesEn));
+    for (const [i, phrase] of phrases.entries()) {
+      press(tree, i === 0 ? 'dasha-guide-start' : 'dasha-guide-next');
+      assert.ok(tree.root.findByProps({ testID: `dasha-guide-step-${i + 1}` }));
+      assert.ok(textOf(tree).includes(phrase), `${lang} step ${i + 1} missing ${phrase}`);
+      if (i === 3) assert.ok(textOf(tree).includes(guide.upay.mantraHi));
+    }
+    assert.ok(textOf(tree).includes(String(guide.years)));
+  }
 });

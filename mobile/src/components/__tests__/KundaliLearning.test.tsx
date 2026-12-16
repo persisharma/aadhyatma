@@ -14,7 +14,7 @@ const adult = syntheticLearningChart(true);
 const reference = jest.fn();
 const roots: TestRenderer.ReactTestRenderer[] = [];
 afterEach(() => { act(() => roots.splice(0).forEach(root => root.unmount())); jest.restoreAllMocks(); mockFactor = 1; });
-function render(node: React.ReactNode, lang: 'hi' | 'en' | 'gu' | 'kn' = 'en') {
+function render(node: React.ReactNode, lang: 'hi' | 'en' | 'gu' | 'kn' | 'mr' | 'te' = 'en') {
   let root!: TestRenderer.ReactTestRenderer;
   act(() => { root = TestRenderer.create(<SafeAreaInsetsContext.Provider value={{ top: 0, right: 0, bottom: 20, left: 0 }}><GitaLanguageProvider initialLang={lang}>{node}</GitaLanguageProvider></SafeAreaInsetsContext.Provider>); });
   roots.push(root); return root;
@@ -53,7 +53,7 @@ test('all three Saar anchors open explanations', () => {
   expect(text(root)).toContain('Birth nakshatra');
 });
 
-describe.each(['hi', 'en', 'gu', 'kn'] as const)('%s reading layout', lang => {
+describe.each(['hi', 'en', 'gu', 'kn', 'mr', 'te'] as const)('%s reading layout', lang => {
   test.each([1, 1.15])('factor %s keeps all content reachable on compact/enlarged text', factor => {
     mockFactor = factor;
     jest.spyOn(Native, 'useWindowDimensions').mockReturnValue({ width: 320, height: 640, scale: 2, fontScale: 1.8 });
@@ -74,7 +74,12 @@ describe.each(['hi', 'en', 'gu', 'kn'] as const)('%s reading layout', lang => {
       expect(cards.map(node => node.props.testID)).toEqual(GRAHA_ORDER.slice(rowIndex * 3, rowIndex * 3 + 3).map(graha => `kundali-graha-${graha}`));
     }
     tap(grahas, { testID: 'kundali-graha-saturn' });
-    expect(grahas.root.findByProps({ accessibilityLabel: 'Done with Kundali explanation' })).toBeTruthy();
+    const done = {
+      hi: 'Done with Kundali explanation', en: 'Done with Kundali explanation',
+      gu: 'કુંડળીનું વિવરણ પૂરું કરો', kn: 'ಜಾತಕದ ವಿವರಣೆ ಮುಗಿಸಿ',
+      mr: 'कुंडलीचं स्पष्टीकरण पूर्ण करा', te: 'జాతక వివరణ పూర్తి చేయండి',
+    }[lang];
+    expect(grahas.root.findByProps({ accessibilityLabel: done, accessibilityRole: 'button' })).toBeTruthy();
     const reading = grahas.root.findByProps({ testID: 'kundali-reading-saturn' });
     expect(reading.findAllByType(Native.Text).every(node => node.props.numberOfLines === undefined)).toBe(true);
   });

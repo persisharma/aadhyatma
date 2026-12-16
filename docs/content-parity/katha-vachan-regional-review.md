@@ -210,9 +210,14 @@ and reference against the manuscript. Its doha is still inserted from Hindi.
   Tests cover individual report bullets, the first caution used in the guide,
   regional script, Kannada shaping and changed saved text. Inspected the
   chart help sheets at 390 px in all four languages on 8fa3ee4.
-- Still to compare: Mercury (58), Jupiter (60), Venus (54), Saturn (56),
-  Rahu (58) and Ketu (57), a total of 343 older bullets per language.
-  Check remaining conditional copy and regional guide wrapping on devices.
+- Compared the remaining 343 benefit and caution bullets against the Hindi
+  and English readings for Mercury (58), Jupiter (60), Venus (54), Saturn
+  (56), Rahu (58) and Ketu (57). All 517 positions in each language have
+  now had a direct comparison. No placements remain in either reading table.
+  Expanded renderer tests to check the exact spoken Done label in all six
+  languages at both sizes, the older card and all five guide steps in the
+  four regional languages, including the unchanged mantra.
+- Check remaining conditional copy and regional guide wrapping on devices.
 
 ## Other review
 

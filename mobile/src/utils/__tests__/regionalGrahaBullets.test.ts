@@ -11,7 +11,7 @@ const scripts = {
 
 test.each(['gu', 'kn', 'mr', 'te'] as const)('preserves the order and boundaries of older card bullets in %s', lang => {
   let count = 0;
-  for (const graha of ['sun', 'moon', 'mars'] as const) {
+  for (const graha of ['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', 'saturn', 'rahu', 'ketu'] as const) {
     GRAHA_BHAVA_READINGS[graha].forEach(({ givesHi, givesEn, careHi, careEn }, n) => {
       const translated = regionalGrahaBullets(lang, graha, n + 1, givesHi, givesEn, careHi, careEn)!;
       expect(translated.gives).toHaveLength(givesHi.length);
@@ -30,5 +30,5 @@ test.each(['gu', 'kn', 'mr', 'te'] as const)('preserves the order and boundaries
       expect(regionalGrahaBullets(lang, graha, n + 1, givesHi, givesEn, careHi, careEn.map(() => 'saved'))).toBeUndefined();
     });
   }
-  expect(count).toEqual(174);
+  expect(count).toEqual(517);
 });
