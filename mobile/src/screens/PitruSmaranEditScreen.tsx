@@ -7,7 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import ReaderHeader from '@/components/ReaderHeader';
 import CalendarDatePicker from '@/components/CalendarDatePicker';
 import TextField from '@/components/TextField';
-import { useGitaLanguage, type Lang } from '@/data/gita/language';
+import { useGitaLanguage } from '@/data/gita/language';
 import { usePitruSmaran } from '@/contexts/PitruSmaranContext';
 import { useNotificationPreferences } from '@/contexts/NotificationPreferencesContext';
 import {
@@ -15,7 +15,6 @@ import {
   isValidTithiRule,
   SMARAN_RELATIONS,
   tithiName,
-  tithiRuleLabel,
   type SmaranEntry,
   type SmaranRelation,
   type TithiRule,
@@ -28,7 +27,7 @@ import { fontFamilies } from '@/theme/typography';
 import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang } from '@/utils/localize';
 import { scriptBodyFont, scriptTitleFont } from '@/utils/langType';
-import { transliterateDevanagari } from '@/utils/transliterate';
+import { localizedTithiRuleLabel } from '@/panchang/pitruSmaranDisplay';
 import type { Paksha } from '@/panchang/types';
 import type { MoreStackParamList } from '@/navigation/types';
 
@@ -62,10 +61,6 @@ function dateKey(date: Date): string {
     String(date.getMonth() + 1).padStart(2, '0'),
     String(date.getDate()).padStart(2, '0'),
   ].join('-');
-}
-
-function localizedHi(text: string, lang: Lang): string {
-  return lang === 'hi' || lang === 'mr' || lang === 'en' ? text : transliterateDevanagari(text, lang);
 }
 
 /**
@@ -194,7 +189,6 @@ export default function PitruSmaranEditScreen({ navigation, route }: Props) {
 
   const labelFont = scriptTitleFont(lang, typography.readerTitle.fontFamily);
   const bodyFont = scriptBodyFont(lang, typography.meaning.fontFamily);
-  const monthNames = lang === 'en' ? LUNAR_MONTH_NAMES_EN : LUNAR_MONTH_NAMES_HI;
 
   const chip = (selected: boolean) => [
     styles.chip,
@@ -246,7 +240,7 @@ export default function PitruSmaranEditScreen({ navigation, route }: Props) {
                   style={({ pressed }) => [...chip(selected), pressed && { opacity: 0.7 }]}
                 >
                   <Text style={chipText(selected)}>
-                    {lang === 'en' ? r.labelEn : localizedHi(r.labelHi, lang)}
+                    {contentByLang(lang, r.labelHi, r.labelEn)}
                   </Text>
                 </Pressable>
               );
@@ -348,7 +342,7 @@ export default function PitruSmaranEditScreen({ navigation, route }: Props) {
                     {contentByLang(lang, 'मास', 'LUNAR MONTH')}
                   </Text>
                   <View style={styles.chipWrap}>
-                    {monthNames.map((m, i) => {
+                    {LUNAR_MONTH_NAMES_HI.map((m, i) => {
                       const selected = lunarMonth === i + 1;
                       return (
                         <Pressable
@@ -359,7 +353,7 @@ export default function PitruSmaranEditScreen({ navigation, route }: Props) {
                           accessibilityLabel={`Month ${LUNAR_MONTH_NAMES_EN[i]}`}
                           style={({ pressed }) => [...chip(selected), pressed && { opacity: 0.7 }]}
                         >
-                          <Text style={chipText(selected)}>{lang === 'en' ? m : localizedHi(m, lang)}</Text>
+                          <Text style={chipText(selected)}>{contentByLang(lang, m, LUNAR_MONTH_NAMES_EN[i])}</Text>
                         </Pressable>
                       );
                     })}
@@ -382,7 +376,7 @@ export default function PitruSmaranEditScreen({ navigation, route }: Props) {
                           style={({ pressed }) => [...chip(selected), pressed && { opacity: 0.7 }]}
                         >
                           <Text style={chipText(selected)}>
-                            {lang === 'en' ? PAKSHA_NAMES_EN[p] : localizedHi(labelHi, lang)}
+                            {contentByLang(lang, labelHi, PAKSHA_NAMES_EN[p])}
                           </Text>
                         </Pressable>
                       );
@@ -395,18 +389,19 @@ export default function PitruSmaranEditScreen({ navigation, route }: Props) {
                   <View style={styles.chipWrap}>
                     {Array.from({ length: 15 }, (_, i) => i + 1).map((t) => {
                       const selected = tithi === t;
-                      const nameForChip = tithiName({ paksha, tithi: t }, lang === 'en' ? 'en' : 'hi');
+                      const day = { paksha, tithi: t };
+                      const dayEn = tithiName(day, 'en');
                       return (
                         <Pressable
                           key={t}
                           onPress={() => setTithi(t)}
                           accessibilityRole="button"
                           accessibilityState={{ selected }}
-                          accessibilityLabel={`Tithi ${tithiName({ paksha, tithi: t }, 'en')}`}
+                          accessibilityLabel={`Tithi ${dayEn}`}
                           style={({ pressed }) => [...chip(selected), pressed && { opacity: 0.7 }]}
                         >
                           <Text style={chipText(selected)}>
-                            {lang === 'en' ? nameForChip : localizedHi(nameForChip, lang)}
+                            {contentByLang(lang, tithiName(day, 'hi'), dayEn)}
                           </Text>
                         </Pressable>
                       );
@@ -442,9 +437,7 @@ export default function PitruSmaranEditScreen({ navigation, route }: Props) {
                     {contentByLang(lang, 'पंचांग से निकली तिथि — पुष्टि करें', 'TITHI FROM THE PANCHANG — CONFIRM')}
                   </Text>
                   <Text style={{ fontFamily: labelFont, fontSize: 16, color: colors.ink, marginTop: 4 }}>
-                    {lang === 'en'
-                      ? tithiRuleLabel(derived.rule, 'en')
-                      : localizedHi(tithiRuleLabel(derived.rule, 'hi'), lang)}
+                    {localizedTithiRuleLabel(derived.rule, lang)}
                   </Text>
                   <Text style={{ fontFamily: fontFamilies.latinItalic, fontSize: 12, lineHeight: 18, color: colors.inkMuted, marginTop: 3 }}>
                     {dynamicLabel(

@@ -110,6 +110,7 @@ export default function LanguagePickerSheet({
                         accessibilityRole="radio"
                         accessibilityState={{ selected }}
                         key={o.value}
+                        testID={`language-option-${field}-${o.a11yLabel}`}
                         accessibilityLabel={o.a11yLabel}
                         onPress={() => choose(field, o.value)}
                         style={{

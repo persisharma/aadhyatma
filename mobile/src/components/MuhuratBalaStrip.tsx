@@ -17,7 +17,6 @@ import { useGitaLanguage, type Lang } from '@/data/gita/language';
 import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang } from '@/utils/localize';
 import { scriptTitleFont } from '@/utils/langType';
-import { transliterateDevanagari } from '@/utils/transliterate';
 import { NAKSHATRA_NAMES_HI, NAKSHATRA_NAMES_EN } from '@/panchang/names';
 import { RASHI_NAMES_HI, RASHI_NAMES_EN } from '@/panchang/kundali';
 import {
@@ -38,11 +37,7 @@ const CLASS_LABELS: Readonly<Record<TaraClass, { hi: string; en: string }>> = {
 
 function taraLine(bala: MuhuratBala, lang: Lang): string {
   const name =
-    lang === 'en'
-      ? TARA_NAMES_EN[bala.tara.tara - 1]
-      : (lang === 'hi' || lang === 'mr')
-        ? TARA_NAMES_HI[bala.tara.tara - 1]
-        : transliterateDevanagari(TARA_NAMES_HI[bala.tara.tara - 1], lang);
+    contentByLang(lang, TARA_NAMES_HI[bala.tara.tara - 1], TARA_NAMES_EN[bala.tara.tara - 1]);
   return `${name} ${contentByLang(lang, 'तारा', 'tara')}`;
 }
 
@@ -113,17 +108,9 @@ export default function MuhuratBalaStrip({
   }
 
   const janmaNak =
-    lang === 'en'
-      ? NAKSHATRA_NAMES_EN[bala.janmaNakshatraIndex]
-      : (lang === 'hi' || lang === 'mr')
-        ? NAKSHATRA_NAMES_HI[bala.janmaNakshatraIndex]
-        : transliterateDevanagari(NAKSHATRA_NAMES_HI[bala.janmaNakshatraIndex], lang);
+    contentByLang(lang, NAKSHATRA_NAMES_HI[bala.janmaNakshatraIndex], NAKSHATRA_NAMES_EN[bala.janmaNakshatraIndex]);
   const janmaRashi =
-    lang === 'en'
-      ? RASHI_NAMES_EN[bala.janmaRashiIndex]
-      : (lang === 'hi' || lang === 'mr')
-        ? RASHI_NAMES_HI[bala.janmaRashiIndex]
-        : transliterateDevanagari(RASHI_NAMES_HI[bala.janmaRashiIndex], lang);
+    contentByLang(lang, RASHI_NAMES_HI[bala.janmaRashiIndex], RASHI_NAMES_EN[bala.janmaRashiIndex]);
 
   return (
     <View

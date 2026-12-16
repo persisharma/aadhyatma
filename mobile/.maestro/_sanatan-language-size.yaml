@@ -12,7 +12,14 @@ appId: com.prashantsharma.vedansh
     direction: DOWN
     timeout: 60000
 - tapOn: "Language,.*"
-- tapOn: "${READING_LANGUAGE}"
+# On iOS the selected language is also the value of the App menus row.
+# Only its radio option selects the language and dismisses the sheet.
+- tapOn:
+    id: "language-option-app-${READING_LANGUAGE}"
+    text: "${READING_LANGUAGE}"
+- extendedWaitUntil:
+    notVisible: { id: save-language }
+    timeout: 10000
 - scrollUntilVisible:
     element: { text: "Reading size,.*", above: { id: tab-home } }
     direction: DOWN
@@ -44,6 +51,18 @@ appId: com.prashantsharma.vedansh
 # The figure area (plate, caption, legend) and a legend can be taller than a phone
 # screen, and iOS reports a partly hidden element's full frame, so waiting for all
 # of it never ends. Wait for part of it; assert the content itself separately.
+# Enlarged Kannada can put the screen midpoint in the fixed controls.
+# Drag inside the page between those controls and the fixed pager.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - repeat:
+          while:
+            notVisible: { id: sanatan-explore-dikpal, above: { id: tab-home } }
+          times: 20
+          commands:
+            - swipe: { start: "50%,70%", end: "50%,54%", duration: 430 }
 - scrollUntilVisible:
     element: { id: sanatan-explore-dikpal, above: { id: tab-home } }
     direction: DOWN
@@ -51,6 +70,18 @@ appId: com.prashantsharma.vedansh
     timeout: 60000
 - takeScreenshot: "e2e-shots/sanatan-diagram-${READING_LANGUAGE}-${READING_SIZE}-${CAPTURE_SUFFIX}"
 # The ten painted names are also native text under the plate, at the chosen size.
+# Enlarged Kannada can put the screen midpoint in the fixed controls.
+# Drag inside the page between those controls and the fixed pager.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - repeat:
+          while:
+            notVisible: { id: sanatan-legend-dikpal, above: { id: tab-home } }
+          times: 20
+          commands:
+            - swipe: { start: "50%,70%", end: "50%,54%", duration: 430 }
 - scrollUntilVisible:
     element: { id: sanatan-legend-dikpal, above: { id: tab-home } }
     direction: DOWN

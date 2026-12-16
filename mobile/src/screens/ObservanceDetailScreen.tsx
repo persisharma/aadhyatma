@@ -31,7 +31,7 @@ import { getUpvasInfo } from '@/panchang/upvasContent';
 import { getBhogContent } from '@/panchang/bhogContent';
 import { getDaanOccasionForRule } from '@/data/daan';
 import { useUpvasParana } from '@/panchang/useUpvasParana';
-import { formatClock, formatRange, formatEndInstant, isSameCivilDay } from '@/panchang/muhuratFormat';
+import { formatShortDate, formatClock, formatRange, formatEndInstant, isSameCivilDay } from '@/panchang/muhuratFormat';
 import { getNextOccurrence, getRuleById } from '@/panchang/vratCatalog';
 import { getVidhiForFestival } from '@/data/vidhi';
 import { usePanchangLocation } from '@/contexts/PanchangLocationContext';
@@ -40,9 +40,8 @@ import { useVratFollows } from '@/contexts/VratFollowContext';
 import type { PanchangStackParamList } from '@/navigation/types';
 import { captionFont } from '@/utils/scriptFont';
 import { dynamicLabel } from '@/utils/dynamicLabel';
-import { contentByLang, meaningByLang, isRescriptLang } from '@/utils/localize';
+import { contentByLang, meaningByLang } from '@/utils/localize';
 import { scriptTitleFont, scriptBodyFont, pillTextStyle } from '@/utils/langType';
-import { transliterateDevanagari } from '@/utils/transliterate';
 import type { UpvasFastType } from '@/panchang/types';
 import { getObservanceAreas } from '@/panchang/observanceAreas';
 import { areaName } from '@/components/AreaFilterChips';
@@ -52,17 +51,12 @@ import { observanceShareable } from '@/utils/shareContent';
 
 type Props = NativeStackScreenProps<PanchangStackParamList, 'ObservanceDetail'>;
 
-const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const MONTHS_HI = ['जन', 'फ़र', 'मार्च', 'अप्रै', 'मई', 'जून', 'जुल', 'अग', 'सित', 'अक्टू', 'नवं', 'दिसं'];
-
 function startOfLocalDay(d: Date): Date {
   return new Date(d.getFullYear(), d.getMonth(), d.getDate());
 }
 
 function formatDate(date: Date, lang: Lang): string {
-  const months =
-    lang === 'en' ? MONTHS_EN : isRescriptLang(lang) ? MONTHS_HI.map((m) => transliterateDevanagari(m, lang)) : MONTHS_HI;
-  return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
+  return `${formatShortDate(date, lang)} ${date.getFullYear()}`;
 }
 
 function relativeLabel(date: Date, from: Date, lang: Lang): string {

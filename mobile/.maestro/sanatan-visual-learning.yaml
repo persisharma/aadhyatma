@@ -33,11 +33,25 @@ appId: com.prashantsharma.vedansh
 - tapOn: { id: image-viewer-close }
 - scrollUntilVisible:
     element: { id: sanatan-legend-dikpal, above: { id: tab-home } }
+    speed: 15
     direction: DOWN
     visibilityPercentage: 20
     timeout: 60000
+# The first legend row can already be above the viewport when the
+# last row appears. Recover it before checking both ends in order.
+- runFlow:
+    when:
+      visible: "Below · Vishnu"
+      notVisible: "North · Kubera"
+    commands:
+      - scrollUntilVisible:
+          element: { text: "North · Kubera", above: { id: tab-home } }
+          direction: UP
+          speed: 15
+          timeout: 30000
 - scrollUntilVisible:
     element: { text: "North · Kubera", above: { id: tab-home } }
+    speed: 15
     direction: DOWN
     timeout: 30000
 - scrollUntilVisible:

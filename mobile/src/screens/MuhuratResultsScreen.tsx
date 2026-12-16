@@ -32,10 +32,9 @@ import {
   type DoshaKey,
   type MuhuratWindow,
 } from '@/panchang/eventMuhurat';
-import { formatRange, formatShortDate } from '@/panchang/muhuratFormat';
+import { formatFullMonth, formatRange, formatShortDate } from '@/panchang/muhuratFormat';
 import { VARA_NAMES_HI, VARA_NAMES_EN } from '@/panchang/names';
 import { RASHI_NAMES_HI, RASHI_NAMES_EN } from '@/panchang/kundali';
-import { transliterateDevanagari } from '@/utils/transliterate';
 import type { Lang } from '@/data/gita/language';
 import type { PanchangStackParamList } from '@/navigation/types';
 import { buildGharVastuDoorTarget } from '@/navigation/entryRoutes';
@@ -43,20 +42,13 @@ import { useHomeRoster } from '@/vastu/homeRecordStore';
 
 type Props = NativeStackScreenProps<PanchangStackParamList, 'MuhuratResults'>;
 
-const MONTHS_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-const MONTHS_HI = ['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्तूबर','नवंबर','दिसंबर'];
-
 function weekdayName(dateMs: number, lang: Lang): string {
   const wd = new Date(dateMs).getDay();
-  if (lang === 'en') return VARA_NAMES_EN[wd];
-  if (lang === 'hi' || lang === 'mr') return VARA_NAMES_HI[wd];
-  return transliterateDevanagari(VARA_NAMES_HI[wd], lang);
+  return contentByLang(lang, VARA_NAMES_HI[wd], VARA_NAMES_EN[wd]);
 }
 
 function rashiName(index: number, lang: Lang): string {
-  if (lang === 'en') return RASHI_NAMES_EN[index];
-  if (lang === 'hi' || lang === 'mr') return RASHI_NAMES_HI[index];
-  return transliterateDevanagari(RASHI_NAMES_HI[index], lang);
+  return contentByLang(lang, RASHI_NAMES_HI[index], RASHI_NAMES_EN[index]);
 }
 
 /**
@@ -225,7 +217,7 @@ export default function MuhuratResultsScreen({ navigation, route }: Props) {
         }
       >
         <Text style={{ fontFamily: titleFont, fontSize: 16, color: colors.ink, lineHeight: 24 }}>
-          {contentByLang(lang, MONTHS_HI[d.getMonth()], MONTHS_EN[d.getMonth()])} · {weekdayName(v.dateMs, lang)}
+          {formatFullMonth(d, lang)} · {weekdayName(v.dateMs, lang)}
         </Text>
         <Text style={{ fontFamily: titleFont, fontSize: 12, color: tier === 'shreshtha' ? colors.saffronDeep : colors.inkMuted, lineHeight: 19, marginTop: 1 }}>
           {contentByLang(lang, TIER_LABELS[tier].hi, TIER_LABELS[tier].en)}

@@ -1,19 +1,16 @@
 import { dynamicLabel } from '@/utils/dynamicLabel';
 import type { Lang } from '@/data/gita/language';
-import { contentByLang, isDevanagariLang } from '@/utils/localize';
-import { transliterateDevanagari } from '@/utils/transliterate';
-import { formatClock, formatEndInstant, formatRange } from './muhuratFormat';
+import { contentByLang } from '@/utils/localize';
+import { formatFullMonth, formatClock, formatEndInstant, formatRange } from './muhuratFormat';
 import type { MuhuratDay } from './muhurat';
 import type { PanchangData, PanchangElement } from './types';
 
 const MONTHS_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const MONTHS_HI = ['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्तूबर','नवंबर','दिसंबर'];
 
-/** `26 अक्तूबर 2026`; gu/kn re-script the Devanagari month, matching the other Panchang screens. */
+/** Share text keeps the short English month and full names in the other languages. */
 export function panchangDateLabel(d: Date, lang: Lang): string {
-  const months =
-    lang === 'en' ? MONTHS_EN : isDevanagariLang(lang) ? MONTHS_HI : MONTHS_HI.map((m) => transliterateDevanagari(m, lang));
-  return `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+  const month = lang === 'en' ? MONTHS_EN[d.getMonth()] : formatFullMonth(d, lang);
+  return `${d.getDate()} ${month} ${d.getFullYear()}`;
 }
 
 /** referenceDay = the panchang date, so ends past midnight carry a short-date suffix. */

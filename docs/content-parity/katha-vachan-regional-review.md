@@ -345,11 +345,38 @@ and reference against the manuscript. Its doha is still inserted from Hindi.
   counts. The list search accepts the displayed title, deity or region
   alongside its existing Hindi and English terms. The active and available
   counts still come from the selected calendar set.
+- Compared the seven Pitru relations, month, fortnight and lunar day
+  labels. The picker, date confirmation and saved caption use the same
+  names. Exercised all 360 rules per language, including both endings of
+  the fortnight. Personal names, date solving and stored values are unchanged.
+- Compared the 13 Muhurat occasions, three groups, eight directions, 12
+  exclusion reasons, two grades, seven Choghadiya names, seven Hora rulers
+  and nine Tara names. Checked the regional weekdays, stars, signs, full
+  months and shortened dates across the detail, follow and share paths.
+  Local tests exercised 336 Panchang shares and 4,368 Muhurat texts and
+  captions. Checked the remaining headings for practice, vows and Katha,
+  the two Gita chapter links, the advance reminder's off state and Home
+  category labels.
+- The component run on 4673f94 expected a Hindi sentence in Gujarati and
+  Kannada scripts for the Sanatan count, and older November abbreviations
+  in two share tests. Compared the exact rendered strings with the source.
+  The revised tests cover all six languages, including the full dated
+  message, city, worship time and note. Inspected the four Large Saturn
+  sheets and reading guides at 390 px in browser run 49818064230.
+- In native run 49818064278, both iOS size jobs tapped the current
+  English value instead of the radio option (step 232). Android enlarged
+  swiped in the fixed controls in Kannada (step 424), and Android search
+  scrolled past North to the last legend entries (step 088). Checked the
+  logs, screenshots and hierarchies. Target the radio by field and name,
+  swipe within the page and recover the first legend row before checking
+  both ends. Kept both Pitru ledger checks and the launch reveal guard.
 - No outstanding story or Kundali narrative rows in this first comparison.
-  Check the latest component runs for the regional filters, date boundary,
-  saved and empty states and day notes. Recheck the four regional Sanatan
-  cards on the native matrix, especially the settings reset and Maitreyi
-  page selection. The native checks below are separate from text review.
+  Verify the revised hub, Pitru picker and both share suites on the new
+  head. Recheck the four regional Sanatan cards on the native matrix,
+  especially language reselection, diagram scrolling and the Maitreyi
+  page selection. Check reader controls including Focus and Next for
+  regional prose on the enlarged Kannada reader. The native
+  checks below are separate from text review.
 
 ## Other review
 

@@ -19,11 +19,10 @@ import {
   getEventRule,
   type DayVerdict,
 } from '@/panchang/eventMuhurat';
-import { formatRange } from '@/panchang/muhuratFormat';
+import { formatFullMonth, formatRange } from '@/panchang/muhuratFormat';
 import { NAKSHATRA_NAMES_EN, NAKSHATRA_NAMES_HI, TITHI_NAMES_EN, TITHI_NAMES_HI, VARA_NAMES_HI, VARA_NAMES_EN, PAKSHA_NAMES_HI, PAKSHA_NAMES_EN } from '@/panchang/names';
 import { RASHI_NAMES_HI, RASHI_NAMES_EN } from '@/panchang/kundali';
 import { HORA_NAMES_HI, HORA_NAMES_EN } from '@/panchang/hora';
-import { transliterateDevanagari } from '@/utils/transliterate';
 import type { PanchangData } from '@/panchang/types';
 import MuhuratFinderShareCard from '@/components/MuhuratFinderShareCard';
 import { useShare } from '@/utils/shareVerse';
@@ -37,9 +36,6 @@ import ReaderHeader from '@/components/ReaderHeader';
 import type { PanchangStackParamList } from '@/navigation/types';
 
 type Props = NativeStackScreenProps<PanchangStackParamList, 'MuhuratDayDetail'>;
-
-const MONTHS_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-const MONTHS_HI = ['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्तूबर','नवंबर','दिसंबर'];
 
 // Natural width (dp) of the share card; the provider exports it 1080 px wide.
 const SHARE_CARD_WIDTH = 340;
@@ -106,8 +102,8 @@ export default function MuhuratDayDetailScreen({ navigation, route }: Props) {
   }, [route.params.occasionId, route.params.dateMs, calendarSystem, location]);
 
   const weekday =
-    lang === 'en' ? VARA_NAMES_EN[date.getDay()] : (lang === 'hi' || lang === 'mr') ? VARA_NAMES_HI[date.getDay()] : transliterateDevanagari(VARA_NAMES_HI[date.getDay()], lang);
-  const monthName = lang === 'en' ? MONTHS_EN[date.getMonth()] : (lang === 'hi' || lang === 'mr') ? MONTHS_HI[date.getMonth()] : transliterateDevanagari(MONTHS_HI[date.getMonth()], lang);
+    contentByLang(lang, VARA_NAMES_HI[date.getDay()], VARA_NAMES_EN[date.getDay()]);
+  const monthName = formatFullMonth(date, lang);
 
   const sectionLabelStyle = {
     fontFamily: typography.sectionLabel.fontFamily,
@@ -141,11 +137,11 @@ export default function MuhuratDayDetailScreen({ navigation, route }: Props) {
   // differ, so cross-checking the Panchang tab can never look like a bug.
   const windowAnga = data?.v.windows[0]?.angaAtWindow ?? null;
   const nakName = (i: number) =>
-    lang === 'en' ? NAKSHATRA_NAMES_EN[i] : (lang === 'hi' || lang === 'mr') ? NAKSHATRA_NAMES_HI[i] : transliterateDevanagari(NAKSHATRA_NAMES_HI[i], lang);
+    contentByLang(lang, NAKSHATRA_NAMES_HI[i], NAKSHATRA_NAMES_EN[i]);
   const tithiName = (i: number) =>
-    lang === 'en' ? TITHI_NAMES_EN[i] : (lang === 'hi' || lang === 'mr') ? TITHI_NAMES_HI[i] : transliterateDevanagari(TITHI_NAMES_HI[i], lang);
+    contentByLang(lang, TITHI_NAMES_HI[i], TITHI_NAMES_EN[i]);
   const rashiName = (i: number) =>
-    lang === 'en' ? RASHI_NAMES_EN[i] : (lang === 'hi' || lang === 'mr') ? RASHI_NAMES_HI[i] : transliterateDevanagari(RASHI_NAMES_HI[i], lang);
+    contentByLang(lang, RASHI_NAMES_HI[i], RASHI_NAMES_EN[i]);
   const best = data?.v.windows[0] ?? null;
 
   // Phase 4: the आपके लिए strip (saved Kundali only, §8). Absent without a
@@ -331,11 +327,7 @@ export default function MuhuratDayDetailScreen({ navigation, route }: Props) {
               <KV
                 k={contentByLang(lang, 'होरा', 'Hora')}
                 v={`${
-                  lang === 'en'
-                    ? HORA_NAMES_EN[best.horaRuler]
-                    : (lang === 'hi' || lang === 'mr')
-                      ? HORA_NAMES_HI[best.horaRuler]
-                      : transliterateDevanagari(HORA_NAMES_HI[best.horaRuler], lang)
+                  contentByLang(lang, HORA_NAMES_HI[best.horaRuler], HORA_NAMES_EN[best.horaRuler])
                 } ${contentByLang(lang, 'होरा', 'hora')}`}
                 sub={contentByLang(lang, 'श्रेणी नहीं बदलता', 'Evidence only — never changes the tier')}
                 verdict={contentByLang(lang, 'साक्ष्य', 'Evidence')}

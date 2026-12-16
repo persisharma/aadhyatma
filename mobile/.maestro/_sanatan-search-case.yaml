@@ -11,7 +11,14 @@ appId: com.prashantsharma.vedansh
     direction: DOWN
     timeout: 60000
 - tapOn: "Language,.*"
-- tapOn: "${READING_LANGUAGE}"
+# On iOS the selected language is also the value of the App menus row.
+# Only its radio option selects the language and dismisses the sheet.
+- tapOn:
+    id: "language-option-app-${READING_LANGUAGE}"
+    text: "${READING_LANGUAGE}"
+- extendedWaitUntil:
+    notVisible: { id: save-language }
+    timeout: 10000
 # The scroll can stop with Language as a sliver above the tab bar; the new
 # script's taller rows then push it below the fold (CI, Android, Gujarati).
 - scrollUntilVisible:
