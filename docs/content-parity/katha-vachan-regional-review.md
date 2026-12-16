@@ -12,9 +12,9 @@ the meaning or fluency of a translation.
 
 | Story numbers | Review in all four languages |
 | --- | --- |
-| 01–69, 89 | Narration rewritten against the Hindi manuscript and reference notes checked |
+| 01–72, 89 | Narration rewritten against the Hindi manuscript and reference notes checked |
 | 93 | Closing paragraph rewritten. Opening paragraphs and reference pending |
-| 70–88, 90–92 | Full comparison of narration and reference pending |
+| 73–88, 90–92 | Full comparison of narration and reference pending |
 
 For each story compare the narrator, speaker, action, sequence and concluding
 point with the manuscript. Check names, idioms and reference descriptions in
@@ -81,6 +81,13 @@ and his guest's meal, Bali offering his head for Vamana's third step, and
 Narada identifying the devotional absence behind Vyasa's dissatisfaction.
 Rewrote all four editions to correct garbled ritual terms, names, subjects,
 sequence and outcomes while retaining the cited Bhagavata passage coordinates.
+
+For 70–72 the comparison covered Shiva accepting the poison before the nectar
+appeared, Parvati choosing and sustaining her own tapas through the seasons,
+and the gatekeeper child keeping his mother's instruction before receiving
+the elephant face and leadership of the ganas. Rewrote all four editions to
+correct garbled names, materials, relationships, actions and outcomes while
+retaining the cited Bhagavata and Shiva Purana passage coordinates.
 
 ## Conditional and data-driven text
 
