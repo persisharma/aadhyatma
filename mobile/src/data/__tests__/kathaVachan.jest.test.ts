@@ -105,3 +105,19 @@ test.each(['gu', 'kn', 'mr', 'te'] as const)('all Katha Vachan pages retain quot
   expect(paragraphs).toBe(279);
   expect(quotes).toBe(22);
 });
+
+test.each(['gu', 'kn', 'mr', 'te'] as const)('the regional reader retains key distinctions in the final chapters in %s', lang => {
+  const markers = {
+    gu: ['પ્રેય', 'તણખલું', 'પૂરેપૂરાં વાકેફ', 'ગાય દોહવામાં', 'કલ્પેલા'],
+    kn: ['ಶ್ರೇಯಸ್ಸು ಮತ್ತು ಪ್ರೇಯಸ್ಸಿನ', 'ಹುಲ್ಲುಕಡ್ಡಿ', 'ಚೆನ್ನಾಗಿ ತಿಳಿದಿತ್ತು', 'ಹಸುವಿನ ಹಾಲು ಕರೆಯುವಷ್ಟು', 'ಕಲ್ಪಿಸಿಕೊಂಡ'],
+    mr: ['प्रेय', 'गवताची एक काडी', 'पूर्ण जाणीव होती', 'गायीचं दूध काढायला', 'कल्पिलेल्या'],
+    te: ['శ్రేయస్సుకీ ప్రేయస్సుకీ', 'గడ్డిపోచ', 'స్పష్టంగా తెలుసు', 'ఆవు పాలు పితకడానికి', 'ఊహించిన'],
+  }[lang];
+  const upanishads = getKathaChapter(18).stories;
+  const closing = getKathaChapter(19).stories;
+  expect(kathaBody(upanishads[0], lang)[2]).toContain(markers[0]);
+  expect(kathaBody(upanishads[3], lang)[0]).toContain(markers[1]);
+  expect(kathaBody(closing[3], lang)[2]).toContain(markers[2]);
+  expect(kathaBody(closing[2], lang)[1]).toContain(markers[3]);
+  expect(kathaReference(closing[5], lang)).toContain(markers[4]);
+});

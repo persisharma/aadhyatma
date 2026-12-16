@@ -12,9 +12,7 @@ the meaning or fluency of a translation.
 
 | Story numbers | Review in all four languages |
 | --- | --- |
-| 01–81, 89 | Narration rewritten against the Hindi manuscript and reference notes checked |
-| 93 | Closing paragraph rewritten. Opening paragraphs and reference pending |
-| 82–88, 90–92 | Full comparison of narration and reference pending |
+| 01–93 | Narration and reference notes compared with the Hindi manuscript in all four languages |
 
 For each story compare the narrator, speaker, action, sequence and concluding
 point with the manuscript. Check names, idioms and reference descriptions in
@@ -109,6 +107,22 @@ Goddess present as sleep, hunger, memory, compassion and contentment in all
 beings, and the prayer for beings yet to be born. Preserved the titles,
 refrain and passage numbers. A second pass through 73–78 corrected agreement,
 the doe's pledge, and the male buffalo in the sculptural scene.
+
+For 82–87 the comparison covered Nachiketa choosing shreyas over preyas,
+Jabala's answer and Gautama's request for samidha, Maitreyi's share in
+knowledge, Uma identifying the yaksha as Brahman, Gargi asking what space
+itself is woven into, and Bhrigu's inquiry from food to bliss. Restored the
+speakers and the distinction between Brahman and Brahma. Checked the names
+of the Upanishads and the parallel passage for Maitreyi.
+
+For 88 and 90–93 the comparison covered Bhishma's response to Yudhishthira,
+the sages rising for Shuka and the time to milk a cow, Savitri knowing
+Narada's warning when she went to the forest, Dhanvantari's nectar vessel
+and the extra place in Kabir's prayer. Corrected the reversal of Savitri's
+knowledge in Kannada, Marathi and Telugu. Preserved the distinction between
+the occasion for hearing a story and the events it describes. The kitchen
+scene remains explicitly imagined. Checked the last story's three paragraphs
+and reference against the manuscript. Its doha is still inserted from Hindi.
 
 ## Conditional and data-driven text
 
