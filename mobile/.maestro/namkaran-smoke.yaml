@@ -7,6 +7,12 @@ tags: [development]
 ---
 - runFlow: _launch.yaml
 - runFlow: _open-settings.yaml
+# Metro may finish loading the Home cards during the first tap.
+- runFlow:
+    when: { visible: { id: home-settings } }
+    commands:
+      - tapOn: { id: home-settings }
+      - waitForAnimationToEnd
 # The ऐप section (Language/Reading size) sits below the fold on standard-height
 # iPhones since the More hub grew (Janma Tithi / Kul Parampara / Vastu Disha rows) —
 # tapping the off-screen row's estimated center hits the tab bar instead. Scroll first.
@@ -14,6 +20,7 @@ tags: [development]
     element:
       text: "Language,.*"
     centerElement: true
+    timeout: 60000
 - tapOn: "Language,.*"
 - tapOn: "English"
 - tapOn: { id: tab-panchang }
@@ -100,18 +107,32 @@ tags: [development]
     direction: DOWN
     timeout: 10000
 - tapOn: "Preview privacy-safe Namkaran share card"
-- assertVisible: "Share Namakshar image preview"
+- extendedWaitUntil:
+    visible: "Share to other apps"
+    timeout: 15000
 - assertVisible: ".*Birth details are excluded.*"
-- tapOn: "Close share preview"
+- tapOn: "Cancel"
 - scrollUntilVisible:
     element: "Open Namkaran Muhurat"
     direction: DOWN
     timeout: 10000
 - tapOn: "Open Namkaran Muhurat"
+# The previous screen also says Namkaran. Wait for the ceremony title
+# before leaving the finder and returning through the selected syllable.
 - extendedWaitUntil:
-    visible: ".*Naming Ceremony.*|.*Namkaran.*"
-    timeout: 20000
-- tapOn: "Open Namkaran"
+    visible: "Naming Ceremony"
+    timeout: 90000
+- tapOn: "Back"
+- extendedWaitUntil:
+    visible: "Back to Namkaran input"
+    timeout: 30000
+- repeat:
+    times: 2
+    while: { visible: "Back to Namkaran input" }
+    commands:
+      - tapOn: "Back to Namkaran input"
+      - waitForAnimationToEnd
+- tapOn: "Back to Namkaran start"
 - waitForAnimationToEnd
 
 # Rashi is a peer browse door, not an output-only label: twelve launcher tiles,
@@ -131,9 +152,15 @@ tags: [development]
 - tapOn: "Back to Namkaran start"
 
 # Path A-prime: unknown time checks every charana of the selected IST day.
+- scrollUntilVisible:
+    element: "Child birth date"
+    direction: UP
+    timeout: 20000
 - tapOn: "Child birth date"
 - waitForAnimationToEnd
-- tapOn: "Previous month"
+- tapOn: ".*tap to change year"
+- tapOn: "Month August"
+- tapOn: "Year 2026"
 - tapOn:
     id: "calendar-day-2026-08-13"
 - tapOn: "Confirm date"

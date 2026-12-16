@@ -202,7 +202,14 @@ For multi-instance readers (Chalisa, Aarti, Sanskar), `LibraryCard` uses `${name
 
 Use the installed release APK for normal Android journeys. When running a directory,
 pass `--exclude-tags ios-widgetkit,requires-darshan,development,seeded-explore`
-to select compatible tests. Keep the remaining groups separate in the results.
+to select compatible tests. Also exclude `android-launcher` on iOS and on any
+Android launcher where adding a widget would change a personal Home screen.
+Keep the remaining groups separate in the results.
+
+For the development flows, allow enough emulator memory for Metro.
+If Android records a low-memory exit, check
+`adb shell dumpsys activity exit-info com.prashantsharma.vedansh`. A 5 GB emulator with a precompiled Hermes development
+bundle ran the badge and Namkaran flows. Keep `__DEV__` enabled for those checks.
 
 | Tag | Required environment |
 | --- | --- |
@@ -221,11 +228,13 @@ the saved page before restarting the same story in Kannada.
 
 `explore-sheet.yaml` covers automatic sheet → section handoff and six-hour
 suppression. On an installed QA fixture, complete onboarding/What's New/reminder
-asks and seed `@vedansh/explore-sheet-v1` before cold launch:
+asks. Use a returning profile with no launch ask shown today and no rating
+prompt due. For example, use a QA profile that has exhausted the current
+rating campaign's three asks. Seed `@vedansh/explore-sheet-v1` before cold launch
 `{"version":1,"enabled":true,"createdAt":1,"visited":[],"shown":[],"declined":{},"streak":0,"sleepUntil":0}`.
 Launch normally onto Home without a notification response or URL. Do not clear
-state or add production timing overrides to make the flow pass. Repeat with
-prior sections in `visited` to inspect each subject, all four languages and both
-reading sizes. This native flow has not run in the Linux workspace (no simulator
-or Maestro). React integration tests cover the controller, policy, storage and
-UI handoffs; they do not replace native layout, keyboard, gesture or VoiceOver QA.
+state or add production timing overrides to make the flow pass.
+The empty ledger selects Daily Practice. The flow checks the destination,
+returns to Home and checks that an immediate relaunch suppresses the sheet.
+For manual coverage, add prior subjects to `visited`, verify the next destination
+and repeat across all six languages and both reading sizes.

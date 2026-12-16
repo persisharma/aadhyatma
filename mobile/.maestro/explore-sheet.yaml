@@ -7,18 +7,27 @@ tags: [seeded-explore]
 - extendedWaitUntil:
     visible:
       id: explore-heading
-    timeout: 30000
+    timeout: 90000
 - assertVisible:
     id: explore-open
 - assertVisible:
     id: explore-not-now
+# With the empty visited list, Daily Practice has the highest priority.
 - tapOn:
     id: explore-open
-- assertNotVisible:
-    id: explore-heading
-- back
+- extendedWaitUntil:
+    visible: "सभी साधनाएँ|All routines|બધા નિત્યક્રમ|ಎಲ್ಲ ದಿನಚರಿಗಳು|सर्व साधना|అన్ని దినచర్యలు"
+    timeout: 60000
+- assertNotVisible: { id: explore-heading }
+- tapOn: "वापस|Back|પાછા|ಹಿಂದೆ|मागे|వెనుకకు"
+- extendedWaitUntil:
+    visible: { id: home-settings }
+    timeout: 30000
 - stopApp
 - launchApp:
     clearState: false
-- assertNotVisible:
-    id: explore-heading
+- extendedWaitUntil:
+    visible: { id: home-settings }
+    timeout: 90000
+- waitForAnimationToEnd
+- assertNotVisible: { id: explore-heading }

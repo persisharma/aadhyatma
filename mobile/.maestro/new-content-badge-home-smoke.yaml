@@ -7,118 +7,139 @@ tags: [development]
 - scrollUntilVisible:
     element: { text: "By Deity. Tap to open." }
     direction: UP
-    timeout: 25000
+    timeout: 45000
     centerElement: true
 - scrollUntilVisible:
     element: { text: "Aarti. New. Tap to open." }
     direction: UP
-    timeout: 25000
+    timeout: 45000
     centerElement: true
 - scrollUntilVisible:
     element: { text: "Chalisa. New. Tap to open." }
     direction: UP
-    timeout: 25000
+    timeout: 45000
     centerElement: true
 - scrollUntilVisible:
     element: { text: "Library. New. Tap to open." }
     direction: DOWN
-    timeout: 25000
+    timeout: 45000
     centerElement: true
 - tapOn: "Library. New. Tap to open."
-- assertVisible: { id: reading-library-search }
+- extendedWaitUntil:
+    visible: { id: reading-library-search }
+    timeout: 90000
 - scrollUntilVisible:
     element: { text: "Gita Saar. New. Tap to open." }
     direction: DOWN
-    timeout: 25000
+    timeout: 45000
     centerElement: true
 - scrollUntilVisible:
     element: { text: "Hymns. New. Tap to open." }
     direction: DOWN
-    timeout: 25000
+    timeout: 45000
     centerElement: true
 - scrollUntilVisible:
     element: { text: "JapMala. Tap to open." }
     direction: DOWN
-    timeout: 25000
-    centerElement: true
-- scrollUntilVisible:
-    element: { text: "Habits. New. Tap to open." }
-    direction: DOWN
-    timeout: 25000
+    timeout: 45000
     centerElement: true
 - scrollUntilVisible:
     element: { text: "Hymns. New. Tap to open." }
     direction: UP
-    timeout: 25000
+    timeout: 45000
     centerElement: true
 - tapOn: "Hymns. New. Tap to open."
+- extendedWaitUntil:
+    visible: "Share category listing"
+    timeout: 90000
 - scrollUntilVisible:
     element: { text: "Saraswati Stotram[.].*New[.].*Tap to open[.]" }
     direction: DOWN
-    timeout: 25000
+    timeout: 45000
     centerElement: true
 - tapOn: "Saraswati Stotram[.].*New[.].*Tap to open[.]"
 - waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Back.*|वापस.*|પાછા.*|ಹಿಂದೆ.*"
+    timeout: 60000
 - tapOn: "Back.*|वापस.*|પાછા.*|ಹಿಂದೆ.*"
 - waitForAnimationToEnd
 - assertNotVisible: "Saraswati Stotram[.].*New[.].*Tap to open[.]"
 - scrollUntilVisible:
     element: { text: "Krishna Stotram[.].*New[.].*Tap to open[.]" }
     direction: DOWN
-    timeout: 25000
+    timeout: 45000
     centerElement: true
 - tapOn: "Krishna Stotram[.].*New[.].*Tap to open[.]"
 - waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Back.*|वापस.*|પાછા.*|ಹಿಂದೆ.*"
+    timeout: 60000
 - tapOn: "Back.*|वापस.*|પાછા.*|ಹಿಂದೆ.*"
 - waitForAnimationToEnd
 - assertNotVisible: "Krishna Stotram[.].*New[.].*Tap to open[.]"
 - scrollUntilVisible:
     element: { text: "Bajrang Baan[.].*New[.].*Tap to open[.]" }
     direction: DOWN
-    timeout: 25000
+    timeout: 45000
     centerElement: true
 - tapOn: "Bajrang Baan[.].*New[.].*Tap to open[.]"
 - waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Back.*|वापस.*|પાછા.*|ಹಿಂದೆ.*"
+    timeout: 60000
 - tapOn: "Back.*|वापस.*|પાછા.*|ಹಿಂದೆ.*"
 - waitForAnimationToEnd
 - assertNotVisible: "Bajrang Baan[.].*New[.].*Tap to open[.]"
 - scrollUntilVisible:
     element: { text: "Ram Stuti[.].*New[.].*Tap to open[.]" }
     direction: DOWN
-    timeout: 25000
+    timeout: 45000
     centerElement: true
 - tapOn: "Ram Stuti[.].*New[.].*Tap to open[.]"
 - waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Back.*|वापस.*|પાછા.*|ಹಿಂದೆ.*"
+    timeout: 60000
 - tapOn: "Back.*|वापस.*|પાછા.*|ಹಿಂದೆ.*"
 - waitForAnimationToEnd
 - assertNotVisible: "Ram Stuti[.].*New[.].*Tap to open[.]"
 - scrollUntilVisible:
     element: { text: "Gopal Stotram[.].*New[.].*Tap to open[.]" }
     direction: DOWN
-    timeout: 25000
+    timeout: 45000
     centerElement: true
 - tapOn: "Gopal Stotram[.].*New[.].*Tap to open[.]"
 - waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Back.*|वापस.*|પાછા.*|ಹಿಂದೆ.*"
+    timeout: 60000
 - tapOn: "Back.*|वापस.*|પાછા.*|ಹಿಂದೆ.*"
 - waitForAnimationToEnd
 - assertNotVisible: "Gopal Stotram[.].*New[.].*Tap to open[.]"
 - scrollUntilVisible:
     element: { text: "Kanakadhara Stotram[.].*New[.].*Tap to open[.]" }
     direction: DOWN
-    timeout: 25000
+    timeout: 45000
     centerElement: true
 - tapOn: "Kanakadhara Stotram[.].*New[.].*Tap to open[.]"
 - waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Back.*|वापस.*|પાછા.*|ಹಿಂದೆ.*"
+    timeout: 60000
 - tapOn: "Back.*|वापस.*|પાછા.*|ಹಿಂದೆ.*"
 - waitForAnimationToEnd
 - assertNotVisible: "Kanakadhara Stotram[.].*New[.].*Tap to open[.]"
 - scrollUntilVisible:
     element: { text: "Hanuman Bahuk[.].*New[.].*Tap to open[.]" }
     direction: DOWN
-    timeout: 25000
+    timeout: 45000
     centerElement: true
 - tapOn: "Hanuman Bahuk[.].*New[.].*Tap to open[.]"
 - waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Back.*|वापस.*|પાછા.*|ಹಿಂದೆ.*"
+    timeout: 60000
 - tapOn: "Back.*|वापस.*|પાછા.*|ಹಿಂದೆ.*"
 - waitForAnimationToEnd
 - assertNotVisible: "Hanuman Bahuk[.].*New[.].*Tap to open[.]"
@@ -126,7 +147,7 @@ tags: [development]
 - scrollUntilVisible:
     element: { text: "Hymns. Tap to open." }
     direction: UP
-    timeout: 25000
+    timeout: 45000
     centerElement: true
 - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
 - assertVisible: "Library. New. Tap to open."

@@ -25,7 +25,7 @@ tags: [development]
     element:
       text: "By Deity. Tap to open."
     direction: UP
-    timeout: 10000
+    timeout: 45000
 - tapOn: "By Deity. Tap to open."
 - waitForAnimationToEnd
 - tapOn: "Shri Krishna\\..*"          # "Shri Krishna. N texts."
@@ -34,23 +34,26 @@ tags: [development]
     element:
       text: "Krishna Stotram\\..*New\\..*Tap to open\\."
     direction: DOWN
-    timeout: 15000
+    timeout: 60000
 
 # ── 2. CLEAR: tap it (markSeen from the deity surface), return, badge gone ──
 - tapOn: "Krishna Stotram\\..*Tap to open\\."
 - waitForAnimationToEnd:
-    timeout: 15000
+    timeout: 60000
 - tapOn:
     id: "resume-start-over"
     optional: true
 - waitForAnimationToEnd
-- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"                       # reader/chapters → Krishna deity list
+- extendedWaitUntil:
+    visible: "Back.*|वापस.*|પાછા.*|ಹಿಂದೆ.*"
+    timeout: 60000
+- tapOn: "Back.*|वापस.*|પાછા.*|ಹಿಂದೆ.*"                       # reader/chapters → Krishna deity list
 - waitForAnimationToEnd
 - scrollUntilVisible:
     element:
-      text: "Krishna Stotram\\..*Tap to open\\."
+      text: "Krishna Stotram\\..*Tap to open\\.(, .*)?"
     direction: DOWN
-    timeout: 15000
+    timeout: 60000
 - assertNotVisible: "Krishna Stotram\\..*New\\..*Tap to open\\."
 
 # ── Cleanup: back to Home, reset NEW state ──
