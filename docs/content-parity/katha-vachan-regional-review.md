@@ -135,7 +135,7 @@ and reference against the manuscript. Its doha is still inserted from Hindi.
 - Translated all 18 applicable narrative clauses in each language. Seven
   grahas have lordship, six have combustion and five have retrograde clauses.
   Rahu and Ketu have none.
-- Personal readings have 264 of 360 distinct lead and care pairs translated in
+- Personal readings have 312 of 360 distinct lead and care pairs translated in
   all four languages. Saturn now covers all twelve houses at all four strengths.
   The focused test checks the house and advice with and without modifiers, plus
   consent in partnerships and asking for help with isolation.
@@ -147,7 +147,7 @@ and reference against the manuscript. Its doha is still inserted from Hindi.
   translation. In the explorer, the expanded explanation also localizes the
   placement and lordship lines. Checked all 16 types across 144 synthetic chart
   configurations with the production reading builder. The browser checks now
-  open the Saturn explanation as well as the Sun, Moon, Mars, Venus, Rahu and Ketu.
+  open the Saturn explanation as well as the Sun, Moon, Mars, Jupiter, Venus, Rahu and Ketu.
 - All twelve Sun houses cover all four strengths. The test checks each
   core reading and advice, and that lordship is the only modifier added.
 - All twelve Moon houses cover all four strengths. Tests check the distinct
@@ -161,8 +161,11 @@ and reference against the manuscript. Its doha is still inserted from Hindi.
 - Checked all twelve Venus houses and four strengths with and without
   lordship, combustion and retrograde clauses. The browser example checks
   the fifth house and the advice to practise even a natural talent.
-- The remaining 96 pairs use the existing fallback. Continue with Mercury
-  and Jupiter. Check other conditional screens,
+- Checked all twelve Jupiter houses at each strength with all applicable
+  clauses. The browser example checks the ninth house and continuing
+  practice when answers are hard to find.
+- The remaining 48 Mercury pairs use the existing fallback.
+  Check other conditional screens,
   including the other basis chains, card details and remaining guide copy.
 
 ## Other review
