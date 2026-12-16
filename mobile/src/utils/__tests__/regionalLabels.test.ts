@@ -1,4 +1,5 @@
-import { regionalLabels } from '../regionalLabels';
+import { LENS_REGISTRY, LENS_GROUP_LABELS } from '../../panchang/lensRegistry';
+import { regionalLabel, regionalLabels } from '../regionalLabels';
 import { contentByLang, meaningByLang, verseLinesByLang, verseMeaningByLang } from '../localize';
 import { orderTitlesByLanguage } from '../titleByLanguage';
 
@@ -46,4 +47,17 @@ it('uses matching reference numbers for regional captions without touching verse
   expect(contentByLang('te', 'पद · ३', 'Stanza · 3')).toBe('చరణం · ౩');
   expect(contentByLang('mr', 'पद 4', 'Stanza 3')).toBe('पद 4');
   expect(verseLinesByLang('mr', ['पद 4'], ['Stanza 4'])).toEqual(['पद 4']);
+});
+
+it('uses authored names and examples for all calendar filters and group headings', () => {
+  const pairs = [
+    ...LENS_REGISTRY.flatMap(lens => [[lens.nameHi, lens.nameEn], [lens.exampleHi, lens.exampleEn]]),
+    ...Object.values(LENS_GROUP_LABELS).map(group => [group.hi, group.en]),
+  ];
+  for (const [hi, en] of pairs) {
+    for (const lang of ['gu', 'kn', 'mr', 'te'] as const) {
+      expect(regionalLabel(lang, hi, en)).toBeDefined();
+      expect(contentByLang(lang, hi, en)).toBe(regionalLabel(lang, hi, en));
+    }
+  }
 });

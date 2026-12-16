@@ -331,9 +331,25 @@ and reference against the manuscript. Its doha is still inserted from Hindi.
   The third Settings visit scrolled to the bottom (step 221) without
   finding Language. Start from settings-back as in the regional search
   flow, then find the same Language control. Device reruns remain pending.
-- Remaining conditional review covers Panchang observance day notes,
-  month-specific Sankashti and Angarki labels and the regional calendar
-  filter counts. Check saved and empty states in the new component runs.
+- Compared the three Panchang day notes in all four languages with the
+  Hindi and English sources. Kept the original moonrise, afternoon span
+  and dawn cutoff, including the cases where no note can be shown.
+  The Sankashti card uses the original 12 month names and the leap-month
+  form of Ganapati, each with and without the Tuesday Angarki qualifier.
+  Compared all 26 title pairs, the five timing exceptions, 23 distinct
+  occasion labels and the four night watches. Checked the pre-sunrise
+  title, the four sets of 12 dates that cross midnight, and both the
+  long and short month names. No observance rules or calculations changed.
+- Compared all 22 regional and tradition names, their 22 examples, the
+  five group names, saved and empty states and the category and library
+  counts. The list search accepts the displayed title, deity or region
+  alongside its existing Hindi and English terms. The active and available
+  counts still come from the selected calendar set.
+- No outstanding story or Kundali narrative rows in this first comparison.
+  Check the latest component runs for the regional filters, date boundary,
+  saved and empty states and day notes. Recheck the four regional Sanatan
+  cards on the native matrix, especially the settings reset and Maitreyi
+  page selection. The native checks below are separate from text review.
 
 ## Other review
 

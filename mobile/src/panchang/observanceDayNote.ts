@@ -12,9 +12,10 @@
 //   • the udaya अमावस्या व्रत row is then the snan-daan morning, and without a
 //     line saying so the two amavasya cards are indistinguishable — which is
 //     exactly what a reader asked about (10 vs 11 Sep 2026).
+import type { Lang } from '@/data/gita/language';
 import type { ObservanceRule } from './types';
 
-export type ObservanceDayNote = { hi: string; en: string };
+export type ObservanceDayNote = Record<Lang, string>;
 
 /** The day's solved panchang, narrowed to the fields a note can read. */
 export type ObservanceDaySolve = {
@@ -71,6 +72,10 @@ export function observanceDayNote(
     return {
       hi: `व्रत इसी रात्रि — चंद्रोदय ${t}, दर्शन व अर्घ्य के बाद पारण`,
       en: `Kept this night — moonrise ${t}, parana after darshan and arghya`,
+      gu: `આ જ રાત્રે વ્રત — ચંદ્રોદય ${t} વાગ્યે. ચંદ્રદર્શન કરી અર્ઘ્ય આપ્યા પછી પારણાં કરો.`,
+      kn: `ಇದೇ ರಾತ್ರಿ ವ್ರತ — ಚಂದ್ರೋದಯ ${t}ಕ್ಕೆ. ಚಂದ್ರದರ್ಶನ ಮಾಡಿ ಅರ್ಘ್ಯ ಸಲ್ಲಿಸಿದ ನಂತರ ಪಾರಣೆ ಮಾಡಿ.`,
+      mr: `याच रात्री व्रत — चंद्रोदय ${t} वाजता. चंद्रदर्शन घेऊन अर्घ्य दिल्यानंतर पारणे सोडा.`,
+      te: `ఈ రాత్రే వ్రతం — చంద్రోదయం ${t}కు. చంద్రదర్శనం చేసుకుని అర్ఘ్యం ఇచ్చాక పారణ చేయండి.`,
     };
   }
 
@@ -81,9 +86,14 @@ export function observanceDayNote(
     // The day is still the vrat's; naming an aparahna window it does not fill
     // would not be true, so the card simply says nothing.
     if (!amavasyaCovers(solve, mid)) return null;
+    const span = `${formatTime(start)}–${formatTime(end)}`;
     return {
-      hi: `व्रत व पितृ तर्पण इसी दिन — अपराह्न ${formatTime(start)}–${formatTime(end)}`,
-      en: `Kept this day — vrat and pitru tarpan in the aparahna, ${formatTime(start)}–${formatTime(end)}`,
+      hi: `व्रत व पितृ तर्पण इसी दिन — अपराह्न ${span}`,
+      en: `Kept this day — vrat and pitru tarpan in the aparahna, ${span}`,
+      gu: `આ જ દિવસે વ્રત અને પિતૃતર્પણ — અપરાહ્ન ${span}`,
+      kn: `ಇದೇ ದಿನ ವ್ರತ ಮತ್ತು ಪಿತೃತರ್ಪಣ — ಅಪರಾಹ್ನ ${span}`,
+      mr: `याच दिवशी व्रत आणि पितृतर्पण — अपराह्णकाळ ${span}`,
+      te: `ఇదే రోజు వ్రతం, పితృతర్పణం — అపరాహ్ణం ${span}`,
     };
   }
 
@@ -96,6 +106,10 @@ export function observanceDayNote(
     return {
       hi: `स्नान व दान प्रातः — अमावस्या तिथि ${t} तक`,
       en: `Snan and daan at dawn — Amavasya tithi until ${t}`,
+      gu: `વહેલી સવારે સ્નાન અને દાન — અમાસની તિથિ ${t} વાગ્યા સુધી`,
+      kn: `ಮುಂಜಾನೆ ಸ್ನಾನ ಮತ್ತು ದಾನ — ಅಮಾವಾಸ್ಯೆ ತಿಥಿ ${t}ರವರೆಗೆ`,
+      mr: `पहाटे स्नान आणि दान — अमावास्या तिथी ${t} वाजेपर्यंत`,
+      te: `తెల్లవారుజామున స్నానం, దానం — అమావాస్య తిథి ${t} వరకు`,
     };
   }
 

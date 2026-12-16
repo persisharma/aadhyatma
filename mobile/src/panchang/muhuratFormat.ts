@@ -2,10 +2,9 @@
  * Display helpers for muhurat times. Pure — 24-hour `HH:MM` clock, the one
  * time format the whole app uses.
  */
-import { transliterateDevanagari } from '@/utils/transliterate';
+import { monthChips } from '@/utils/regionalCalendar';
 import { civilDateOf, civilFieldsOf, isOnCivilDay } from './civilTime';
 import type { Lang } from '@/data/gita/language';
-import { isDevanagariLang } from '@/utils/localize';
 
 /**
  * 24-hour `HH:MM` clock of an INSTANT at the Panchang location, e.g. `06:24` /
@@ -41,9 +40,9 @@ export function formatShortDate(d: Date, lang: Lang): string {
   const month =
     lang === 'en'
       ? MONTHS_SHORT_EN[d.getMonth()]
-      : isDevanagariLang(lang)
+      : lang === 'hi'
         ? MONTHS_SHORT_HI[d.getMonth()]
-        : transliterateDevanagari(MONTHS_SHORT_HI[d.getMonth()], lang);
+        : monthChips[lang][d.getMonth()];
   return `${d.getDate()} ${month}`;
 }
 

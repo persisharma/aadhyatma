@@ -15,29 +15,20 @@ import { buildListingShare } from '@/utils/listingShare';
 import TextField from '@/components/TextField';
 import AreaFilterChips, { areaName } from '@/components/AreaFilterChips';
 import { useTheme } from '@/theme/ThemeContext';
-import { useGitaLanguage, type Lang } from '@/data/gita/language';
+import { useGitaLanguage } from '@/data/gita/language';
 import { usePanchangCalendarSystem } from '@/panchang/usePanchang';
 import { getNextOccurrence, getRulesForCategory, type BrowseCategory } from '@/panchang/vratCatalog';
 import { useVratFollows } from '@/contexts/VratFollowContext';
 import { areasPresent, getObservanceAreas, matchesAreaFilter, type AreaFilter } from '@/panchang/observanceAreas';
 import type { PanchangStackParamList } from '@/navigation/types';
 import { captionFont } from '@/utils/scriptFont';
-import { contentByLang, isDevanagariLang } from '@/utils/localize';
+import { contentByLang } from '@/utils/localize';
 import { scriptTitleFont, scriptBodyFont } from '@/utils/langType';
-import { transliterateDevanagari } from '@/utils/transliterate';
+import { formatShortDate as shortDate } from '@/panchang/muhuratFormat';
 import { useTourTarget } from '@/components/tour/tourTargets';
 import { useIsFocused } from '@react-navigation/native';
 
 type Props = NativeStackScreenProps<PanchangStackParamList, 'ObservanceList'>;
-
-const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const MONTHS_HI = ['जन', 'फ़र', 'मार्च', 'अप्रै', 'मई', 'जून', 'जुल', 'अग', 'सित', 'अक्टू', 'नवं', 'दिसं'];
-
-function shortDate(date: Date, lang: Lang): string {
-  const months =
-    lang === 'en' ? MONTHS_EN : isDevanagariLang(lang) ? MONTHS_HI : MONTHS_HI.map((m) => transliterateDevanagari(m, lang));
-  return `${date.getDate()} ${months[date.getMonth()]}`;
-}
 
 const TITLES: Record<BrowseCategory, { hi: string; en: string }> = {
   vrat: { hi: 'व्रत', en: 'Vrat' },
@@ -86,15 +77,19 @@ export default function ObservanceListScreen({ route, navigation }: Props) {
   const areas = useMemo(() => areasPresent(rows.map(({ rule }) => rule)), [rows]);
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = query.trim().toLowerCase().normalize();
     return rows.filter(({ rule }) => {
       if (!matchesAreaFilter(rule, area)) return false;
       if (followingOnly && !isFollowing(rule.id)) return false;
       if (!q) return true;
-      const areaText = getObservanceAreas(rule).map((id) => `${areaName(id, 'hi')} ${areaName(id, 'en')}`).join(' ');
-      return `${rule.nameHi} ${rule.nameEn} ${rule.deityEn} ${areaText}`.toLowerCase().includes(q);
+      const areaText = getObservanceAreas(rule).map((id) =>
+        `${areaName(id, 'hi')} ${areaName(id, 'en')} ${areaName(id, lang)}`).join(' ');
+      const title = contentByLang(lang, rule.nameHi, rule.nameEn);
+      const deity = contentByLang(lang, rule.deityHi, rule.deityEn);
+      return [rule.nameHi, rule.nameEn, rule.deityEn, areaText, title, rule.deityHi, deity]
+        .join(' ').toLowerCase().normalize().includes(q);
     });
-  }, [rows, query, area, followingOnly, isFollowing]);
+  }, [rows, query, area, followingOnly, isFollowing, lang]);
 
   const title = TITLES[category];
 

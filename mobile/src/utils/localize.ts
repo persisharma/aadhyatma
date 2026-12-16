@@ -68,6 +68,14 @@ function regionalLabel(lang: Lang, hi: string, en: string) {
   const labels: typeof import('./regionalLabels') = require('./regionalLabels');
   const exact = labels.regionalLabel(lang, hi, en);
   if (exact !== undefined || lang === 'hi' || lang === 'en') return exact;
+  // Home and Panchang carry the previous observance until sunrise. Translate
+  // the name as its own pair, so the night suffix cannot hide a known name.
+  if (hi.endsWith(' की रात्रि') && en.endsWith(' night')) {
+    const h = hi.slice(0, -' की रात्रि'.length);
+    const e = en.slice(0, -' night'.length);
+    const name = labels.regionalLabel(lang, h, e) ?? regionalText(lang, h, e) ?? transliterateDevanagari(h, lang);
+    return { gu: `${name}ની રાત`, kn: `${name} ರಾತ್ರಿ`, mr: `${name} · रात्र`, te: `${name} రాత్రి` }[lang];
+  }
   // Only load the chart vocabulary for a composed Rashifal sentence. The
   // formatter validates both sources, including the variable placements.
   if (en.length <= 420 && hi.length <= 420 &&

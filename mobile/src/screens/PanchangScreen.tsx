@@ -1788,7 +1788,7 @@ function ObservanceCard({ item, daySolve, lang, colors, typography, radii, eleva
       )}
       {dayNote && (
         <Text style={{ ...typography.catalogMeta, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), color: colors.saffronDeep, marginTop: 6 }}>
-          {contentByLang(lang, dayNote.hi, dayNote.en)}
+          {dayNote[lang]}
         </Text>
       )}
       {!compact && actions}
