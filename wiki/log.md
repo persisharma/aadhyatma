@@ -1795,3 +1795,12 @@ Recorded the revised Lahiri and orbital model, three passing seeded samples and 
 
 ## [2026-12-16] ingest | Sanatan language-size flow scrolls to the option and asserts the language
 Updated [[subsystems/sanatan-parichay]] (Gotchas). `ios (enlarged)` on PR #814 got past English Large and both Gujarati passes, then stopped in Kannada Standard: the Kannada option lay below the screen in the language sheet at the accessibility text size, its tap was lost and the next tap chose English. `_sanatan-language-size.yaml` now scrolls the option above `save-language`, taps it, and asserts the Settings row names the language.
+
+## [2026-12-16] ingest | Observance day selection
+Updated [[panchang]] with local Makar twilight, dedicated lunar windows, v16 city cache and the 2024–2035 independent Pradosh series.
+
+## [2026-12-16] ingest | Monthly Pradosh interpretation
+Recorded the local overlap convention, its ritual timing limitation and the January 2030 city split in [[panchang]].
+
+## [2026-12-16] ingest | Combined observance calculation
+Rebuilt both calendar tables using the shared instant-based Lahiri calculation and the reviewed day rules. City scans use v18 to invalidate both v16 and v17 results. See [[subsystems/panchang]].

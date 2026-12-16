@@ -727,7 +727,10 @@ test('Chitra Pournami tracks the Mesha solar month, not lunar Chaitra', () => {
 // after (Makar Sankranti 2026 resolved to 15 Jan against a published 14 Jan;
 // all twelve carried the same +1 shift). Published dates, not engine output.
 const SANKRANTI_PUBLISHED: Record<string, string> = {
-  'makar-sankranti:2025': '2025-01-14', 'makar-sankranti:2026': '2026-01-14', 'makar-sankranti:2027': '2027-01-14',
+  // Makar 2025/2026 ingress in daylight, so the festival is kept on the ingress
+  // day. The after-sunset years (2027/2031/2035) move to the next sunrise and are
+  // pinned in their own Punya-Kaal test below.
+  'makar-sankranti:2025': '2025-01-14', 'makar-sankranti:2026': '2026-01-14',
   'mesha-sankranti:2025': '2025-04-14', 'mesha-sankranti:2026': '2026-04-14',
   'kanya-sankranti:2025': '2025-09-17', 'kanya-sankranti:2026': '2026-09-17',
 };
@@ -745,6 +748,20 @@ test('sankrantis land on the civil day that contains the ingress', () => {
     const sorted = [...dates].sort();
     assert.deepEqual(dates, sorted, `${year}: sankrantis are out of order — ${dates.join(' ')}`);
   }
+});
+
+// Makar Sankranti alone carries the Dharma Sindhu after-sunset rule: when the Sun
+// enters Makara beyond the three-ghati twilight, the Punya Kaal — and the festival kept on it — move
+// to the next sunrise. 2027/2031/2035 ingress at ~9-10 PM IST (hours past the 72-min
+// twilight exception), so the festival is Jan 15, not the Jan-14 ingress day. Drik,
+// Prokerala and AstroSage all publish Jan 15 for 2027. The other eleven sankrantis
+// keep the ingress day (asserted above).
+test('Makar Sankranti after twilight is kept on the next sunrise', () => {
+  assert.equal(engineDate('makar-sankranti', 2027), '2027-01-15', 'makar 2027 after-sunset → next day');
+  assert.equal(engineDate('makar-sankranti', 2031), '2031-01-15', 'makar 2031 after-sunset → next day');
+  assert.equal(engineDate('makar-sankranti', 2035), '2035-01-15', 'makar 2035 after-sunset → next day');
+  // A daylight ingress stays on the ingress day — the rule must not move everything.
+  assert.equal(engineDate('makar-sankranti', 2026), '2026-01-14', 'makar 2026 daylight ingress → same day');
 });
 
 // ── Section A — pan-India jayantis and named days (Sept 2026 gap sweep) ──────

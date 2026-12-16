@@ -83,6 +83,7 @@ function createRule(seed: ObservanceSeed): ObservanceRule {
     solarMonth: seed.solarMonth,
     solarLongitude: seed.solarLongitude,
     solarIngress: seed.solarIngress,
+    ...(seed.punyaKaalAfterSunset && { punyaKaalAfterSunset: true }),
     relativeRule: seed.relativeRule,
     dayRule: seed.dayRule,
     arcId: seed.arcId,
@@ -283,6 +284,7 @@ const SANKRANTI_RULES: ObservanceRule[] = [
   ruleType: 'solar-sankranti',
   solarLongitude: Number(solarLongitude),
   solarIngress: Number(solarLongitude),
+  ...(String(id) === 'makar-sankranti' ? { punyaKaalAfterSunset: true } : {}),
   marker: 'star',
   deityHi: 'सूर्य देव',
   deityEn: 'Surya Deva',
@@ -307,7 +309,7 @@ export const FESTIVAL_RULES: ObservanceRule[] = [
   // dayRule (RULEBOOK §23.4) or the two would land on different nights.
   // Published: 6 Jan 2026 (India TV, Sunday Guardian). Katha already shipped.
   festival({ id: 'sakat-chauth', nameHi: 'सकट चौथ', nameEn: 'Sakat Chauth', lunarMonth: 11, paksha: 'krishna', tithi: 4, dayRule: 'chandrodaya', marker: 'dot', category: 'vrat', deityHi: 'श्री गणेश', deityEn: 'Shri Ganesh', linkSectionId: 'ganesh-chalisa', shortDescriptionHi: 'माघ कृष्ण चतुर्थी को सकट चौथ (तिल चौथ) — संतान के मंगल हेतु गणेश जी और चंद्रमा का पूजन; संध्या चंद्रोदय पर अर्घ्य देकर व्रत पूर्ण होता है। यह माघ मास की संकष्टी चतुर्थी ही है।', shortDescriptionEn: 'Sakat Chauth (Til Chauth) on Magha Krishna Chaturthi — Ganesha and the moon are worshipped for children’s well-being, and the fast ends with arghya at the evening moonrise. It is Magha’s own Sankashti Chaturthi.', searchTerms: ['sakat chauth', 'til chauth', 'tilkut chauth', 'sankat chauth', 'chauth', 'magha chauth'], kathaId: 'sakat-chauth-vrat-katha', bhogId: 'ganesha-bhog' }),
-  festival({ id: 'vasant-panchami', nameHi: 'वसंत पंचमी', nameEn: 'Vasant Panchami', lunarMonth: 11, paksha: 'shukla', tithi: 5, marker: 'star', deityHi: 'मां सरस्वती', deityEn: 'Maa Saraswati', kathaId: 'vasant-panchami-katha' }),
+  festival({ id: 'vasant-panchami', nameHi: 'वसंत पंचमी', nameEn: 'Vasant Panchami', lunarMonth: 11, paksha: 'shukla', tithi: 5, dayRule: 'purvahna-first', marker: 'star', deityHi: 'मां सरस्वती', deityEn: 'Maa Saraswati', kathaId: 'vasant-panchami-katha' }),
   // Magha Shukla Saptami — सूर्य जयंती / अचला सप्तमी, the Sun's own day and one of
   // the largest observances in the South, where the arunodaya snan defines it.
   // Published: 25 Jan 2026 (India TV "Ratha Saptami 2026", Prokerala; Magha
@@ -435,8 +437,8 @@ export const FESTIVAL_RULES: ObservanceRule[] = [
   festival({ id: 'sharad-purnima', nameHi: 'शरद पूर्णिमा', nameEn: 'Sharad Purnima', lunarMonth: 7, paksha: 'shukla', tithi: 15, dayRule: 'nishita', marker: 'dot', deityHi: 'चंद्र देव', deityEn: 'Chandra Deva', kathaId: 'sharad-purnima-vrat-katha' }),
   festival({ id: 'kojagara-puja', nameHi: 'कोजागरा पूजा', nameEn: 'Kojagara Puja', lunarMonth: 7, paksha: 'shukla', tithi: 15, dayRule: 'nishita', marker: 'dot', category: 'vrat', deityHi: 'मां लक्ष्मी', deityEn: 'Maa Lakshmi', kathaId: 'sharad-purnima-vrat-katha', bhogId: 'kojagara-bhog' }),
   festival({ id: 'karwa-chauth', nameHi: 'करवा चौथ', nameEn: 'Karwa Chauth', lunarMonth: 8, paksha: 'krishna', tithi: 4, dayRule: 'chandrodaya', marker: 'star', category: 'vrat', deityHi: 'मां गौरी', deityEn: 'Maa Gauri', kathaId: 'karwa-chauth-vrat-katha', vidhiId: 'karwa-chauth-puja', upvasId: 'karwa-chauth-upvas', bhogId: 'karwa-chauth-bhog' }),
-  festival({ id: 'ahoi-ashtami', nameHi: 'अहोई अष्टमी', nameEn: 'Ahoi Ashtami', lunarMonth: 8, paksha: 'krishna', tithi: 8, dayRule: 'pradosh', marker: 'dot', category: 'vrat', deityHi: 'अहोई माता', deityEn: 'Ahoi Mata', kathaId: 'ahoi-ashtami-vrat-katha', bhogId: 'ahoi-ashtami-bhog' }),
-  festival({ id: 'dhanteras', nameHi: 'धनतेरस', nameEn: 'Dhanteras', lunarMonth: 8, paksha: 'krishna', tithi: 13, dayRule: 'pradosh', arcId: 'deepavali', arcRole: 'day', arcOrdinal: 1, marker: 'dot', deityHi: 'धन्वंतरि देव', deityEn: 'Dhanvantari Deva', kathaId: 'dhanteras-legends' }),
+  festival({ id: 'ahoi-ashtami', nameHi: 'अहोई अष्टमी', nameEn: 'Ahoi Ashtami', lunarMonth: 8, paksha: 'krishna', tithi: 8, dayRule: 'ahoi', marker: 'dot', category: 'vrat', deityHi: 'अहोई माता', deityEn: 'Ahoi Mata', kathaId: 'ahoi-ashtami-vrat-katha', bhogId: 'ahoi-ashtami-bhog' }),
+  festival({ id: 'dhanteras', nameHi: 'धनतेरस', nameEn: 'Dhanteras', lunarMonth: 8, paksha: 'krishna', tithi: 13, dayRule: 'pradosh-window', arcId: 'deepavali', arcRole: 'day', arcOrdinal: 1, marker: 'dot', deityHi: 'धन्वंतरि देव', deityEn: 'Dhanvantari Deva', kathaId: 'dhanteras-legends' }),
   // Kartika Krishna Chaturdashi — Naraka Chaturdashi, and in the Telugu, Kannada
   // and Tamil reckoning the day of Hanuman's birth. A SECOND rule, never a moved
   // one: the app also ships the Chaitra Purnima `hanuman-jayanti`, and both are
@@ -831,8 +833,8 @@ export const VAISHNAVA_EKADASHI_RULES: ObservanceRule[] = EKADASHI_RULES.map((ru
 export const MONTHLY_VRAT_RULES: ObservanceRule[] = [
   vrat({ id: 'sankashti-chaturthi-vrat', nameHi: 'संकष्टी चतुर्थी व्रत', nameEn: 'Sankashti Chaturthi Vrat', recurrence: 'monthly', paksha: 'krishna', tithi: 4, dayRule: 'chandrodaya', deityHi: 'श्री गणेश', deityEn: 'Shri Ganesh', linkSectionId: 'ganesh-chalisa', kathaId: 'sankashti-chaturthi-vrat-katha', upvasId: 'sankashti-chaturthi-upvas', bhogId: 'ganesha-bhog' }),
   vrat({ id: 'vinayaka-chaturthi-vrat', nameHi: 'शुक्ल चतुर्थी व्रत', nameEn: 'Shukla Chaturthi Vrat', recurrence: 'monthly', paksha: 'shukla', tithi: 4, dayRule: 'madhyahna', deityHi: 'श्री गणेश', deityEn: 'Shri Ganesh', linkSectionId: 'ganesh-chalisa', kathaId: 'ganesha-parikrama-katha', bhogId: 'ganesha-bhog' }),
-  vrat({ id: 'pradosh-vrat-shukla', nameHi: 'शुक्ल प्रदोष व्रत', nameEn: 'Shukla Pradosh Vrat', recurrence: 'monthly', paksha: 'shukla', tithi: 13, dayRule: 'pradosh', deityHi: 'भगवान शिव', deityEn: 'Lord Shiva', linkSectionId: 'shiv-chalisa', kathaId: 'pradosha-vrat-katha', upvasId: 'pradosh-upvas', bhogId: 'pradosh-bhog' }),
-  vrat({ id: 'pradosh-vrat-krishna', nameHi: 'कृष्ण प्रदोष व्रत', nameEn: 'Krishna Pradosh Vrat', recurrence: 'monthly', paksha: 'krishna', tithi: 13, dayRule: 'pradosh', deityHi: 'भगवान शिव', deityEn: 'Lord Shiva', linkSectionId: 'shiv-chalisa', kathaId: 'pradosha-vrat-katha', upvasId: 'pradosh-upvas', bhogId: 'pradosh-bhog' }),
+  vrat({ id: 'pradosh-vrat-shukla', nameHi: 'शुक्ल प्रदोष व्रत', nameEn: 'Shukla Pradosh Vrat', recurrence: 'monthly', paksha: 'shukla', tithi: 13, dayRule: 'pradosh-vrat', deityHi: 'भगवान शिव', deityEn: 'Lord Shiva', linkSectionId: 'shiv-chalisa', kathaId: 'pradosha-vrat-katha', upvasId: 'pradosh-upvas', bhogId: 'pradosh-bhog' }),
+  vrat({ id: 'pradosh-vrat-krishna', nameHi: 'कृष्ण प्रदोष व्रत', nameEn: 'Krishna Pradosh Vrat', recurrence: 'monthly', paksha: 'krishna', tithi: 13, dayRule: 'pradosh-vrat', deityHi: 'भगवान शिव', deityEn: 'Lord Shiva', linkSectionId: 'shiv-chalisa', kathaId: 'pradosha-vrat-katha', upvasId: 'pradosh-upvas', bhogId: 'pradosh-bhog' }),
   vrat({ id: 'dwadashi-vrat-shukla', nameHi: 'शुक्ल द्वादशी व्रत', nameEn: 'Shukla Dwadashi Vrat', recurrence: 'monthly', paksha: 'shukla', tithi: 12, deityHi: 'श्री विष्णु', deityEn: 'Shri Vishnu', linkSectionId: 'vishnu-sahasranama', kathaId: 'dwadashi-vrat-katha', bhogId: 'dwadashi-bhog' }),
   vrat({ id: 'dwadashi-vrat-krishna', nameHi: 'कृष्ण द्वादशी व्रत', nameEn: 'Krishna Dwadashi Vrat', recurrence: 'monthly', paksha: 'krishna', tithi: 12, deityHi: 'श्री विष्णु', deityEn: 'Shri Vishnu', linkSectionId: 'vishnu-sahasranama', kathaId: 'dwadashi-vrat-katha', bhogId: 'dwadashi-bhog' }),
   vrat({ id: 'masik-shivaratri', nameHi: 'मासिक शिवरात्रि', nameEn: 'Masik Shivaratri', recurrence: 'monthly', paksha: 'krishna', tithi: 14, dayRule: 'nishita', deityHi: 'भगवान शिव', deityEn: 'Lord Shiva', linkSectionId: 'shiv-chalisa', kathaId: 'maha-shivaratri-vrat-katha', bhogId: 'recurring-shiva-bhog' }),

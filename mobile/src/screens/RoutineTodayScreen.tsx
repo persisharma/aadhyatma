@@ -10,6 +10,7 @@ import { contentByLang, meaningByLang, pick } from '@/utils/localize';
 import { scriptBodyFont } from '@/utils/langType';
 import { useRoutines } from '@/contexts/RoutineContext';
 import { useUserActivity } from '@/contexts/UserActivityContext';
+import { withSankalps } from '@/components/routineBannerView';
 import { useRoutineToday } from '@/data/routine/useRoutineToday';
 import { useSadhanaToday } from '@/data/sadhana/useSadhanaToday';
 import { practiceSummary, offeredTail } from '@/data/routine/practiceView';
@@ -29,8 +30,10 @@ export default function RoutineTodayScreen({ navigation }: Props) {
   const { lang } = useGitaLanguage();
   const { markManualDone, unmarkManualDone } = useRoutines();
   const { currentStreak } = useUserActivity();
-  const { entries, doneCount, total } = useRoutineToday();
+  const routine = useRoutineToday();
+  const { entries } = routine;
   const sadhanaCards = useSadhanaToday();
+  const { doneCount, total } = withSankalps(routine, sadhanaCards);
   // General-typed nav for the centralized routing helper (this screen has no
   // route params, which is incompatible with the helper's route-agnostic Nav).
   const itemNav = useNavigation<NativeStackNavigationProp<HomeStackParamList>>();
@@ -62,7 +65,7 @@ export default function RoutineTodayScreen({ navigation }: Props) {
         showsVerticalScrollIndicator={false}
       >
         <PracticeHero doneCount={doneCount} total={total} />
-        {total === 0 ? (
+        {entries.length === 0 ? (
           sadhanaCards.length === 0 ? (
           <View
             style={[
@@ -128,7 +131,7 @@ export default function RoutineTodayScreen({ navigation }: Props) {
             applies when a daily routine is present above them; with no routine
             the ScrollView's own paddingTop handles the spacing. */}
         {sadhanaCards.length > 0 && (
-          <View style={{ marginTop: total > 0 ? spacing.xl : 0 }}>
+          <View style={{ marginTop: entries.length > 0 ? spacing.xl : 0 }}>
             {sadhanaCards.map((c) => (
               <SankalpTodayCard key={c.program.id} card={c} />
             ))}

@@ -20,8 +20,25 @@ test('a Friday only examines seven forward anchors, yielding between each', () =
 });
 test('a solar check uses only the queried civil-day boundaries', () => {
   const reads = jest.spyOn(engine, 'getSiderealSunLng');
-  const rule = OBSERVANCE_RULES.find(r => r.id === 'makar-sankranti')!;
-  expect(matchesRuleOnDate(rule, new Date(2026, 0, 14), 'purnimant', location)).toBe(true);
+  const rule = OBSERVANCE_RULES.find(r => r.id === 'kumbha-sankranti')!;
+  expect(matchesRuleOnDate(rule, new Date(2026, 1, 13), 'purnimant', location)).toBe(true);
   expect(reads).toHaveBeenCalledTimes(2);
-  expect(reads.mock.calls.map(([date]) => date.getDate())).toEqual([14, 15]);
+  expect(reads.mock.calls.map(([date]) => date.getDate())).toEqual([13, 14]);
+});
+
+test('Makar uses local sunset plus three ghatis, including the cutoff, without a year scan', () => {
+  const rule = OBSERVANCE_RULES.find(r => r.id === 'makar-sankranti')!;
+  const date = new Date(2027, 0, 14);
+  const tomorrow = new Date(2027, 0, 15);
+  const sunset = new Date('2027-01-14T18:00:00+05:30');
+  const sets = jest.spyOn(engine, 'sunsetForDate').mockReturnValue(sunset);
+  const reads = jest.spyOn(engine, 'getSiderealSunLng');
+  for (const delay of [0, 60, 72, 73, 180]) {
+    reads.mockImplementation(t => 270 + (+t - +sunset - delay * 60000) / 86400000);
+    reads.mockClear();
+    expect(matchesRuleOnDate(rule, date, 'purnimant', location)).toBe(delay <= 72);
+    expect(matchesRuleOnDate(rule, tomorrow, 'purnimant', location)).toBe(delay > 72);
+    expect(reads.mock.calls.length).toBeLessThanOrEqual(7);
+    expect(sets).toHaveBeenCalledWith(date, { location });
+  }
 });
