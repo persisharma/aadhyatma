@@ -177,7 +177,7 @@ try {
           assert.ok((await item.innerText()).includes(topic[0]), `${lang} house 3 topic`);
           await item.click();
           await page.getByText(topic[1], { exact: false }).waitFor({ state: 'visible' });
-          await page.screenshot({ path: path.join(output, `${lang}-${size}-${width}-house.png`) });
+          await page.screenshot({ animations: 'disabled', path: path.join(output, `${lang}-${size}-${width}-house.png`) });
         }
         results.push({ width, height, lang, size, view, chartAbbreviations: true, paintedLabels, fonts: usedFonts });
       }

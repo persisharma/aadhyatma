@@ -179,10 +179,19 @@ and reference against the manuscript. Its doha is still inserted from Hindi.
   the direction of friendship, yoga identifier, optional transit fields,
   ordered aspects and date boundaries in Indian time. Checked both sides
   of midnight. Added browser checks for the third topic and open sheet.
-- Still to review in the Mahadasha guide: 27 keyword lessons, 12 explanatory
-  texts, their labels and dynamic timeline, chart and practice lines. Check
-  remaining card details, including legacy bullet-only paths, the chart
-  help, and conditional accessibility text. Native verification is pending.
+- Compared the Mahadasha guide's 27 lesson words and 27 explanations, 12
+  fixed passages, nine graha introductions and nine period themes in all
+  four languages. Checked every offering, service item, cause, attached
+  note and practice caution against the paired sources. The guide now
+  looks up paired lists and splits the translated significators into chips.
+  The test builds all nine lords' guides and checks the actual emitted pairs.
+- The house browser run passed the third topic and sheet text checks.
+  Large screenshots showed the list during the sheet transition. Disable
+  animations for the screenshot to capture the settled sheet as well.
+- Still to review in the guide: timeline, ages, start and end labels, sign
+  strength, dynamic chart and practice questions, summaries and accessibility.
+  Also check remaining card details, legacy bullet-only paths and chart help.
+  Native verification is pending.
 
 ## Other review
 

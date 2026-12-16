@@ -100,7 +100,8 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
   const c = (text: GuideText) => contentByLang(lang, text.hi, text.en);
   const m = (text: GuideText) => meaningByLang(lang, text.hi, text.en);
   const lines = (list: { hi: readonly string[]; en: readonly string[] }) =>
-    lang === 'en' ? list.en : list.hi.map((line) => contentByLang(lang, line, line));
+    lang === 'en' ? list.en : lang === 'hi' ? list.hi
+      : list.hi.map((line, index) => contentByLang(lang, line, list.hi.length === list.en.length ? list.en[index] : line));
   const titleFont = scriptTitleFont(lang, typography.readerTitle.fontFamily);
   const bodyFont = scriptBodyFont(lang, typography.meaning.fontFamily);
   const label = pillTextStyle(lang, typography.sectionLabel);
@@ -379,7 +380,7 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
         </View>
         <Text style={[s.nightTitle, { color: colors.nightInk, fontFamily: titleFont }]}>{m(g.meaning)}</Text>
         <View style={s.chips}>
-          {lines(g.signifies).map((word) => (
+          {c(stepSummaries[1]).split(' · ').map((word) => (
             <View key={word} style={[s.chip, { borderColor: colors.nightGoldTrack, backgroundColor: colors.nightGlass }]}>
               <Text style={[s.chipText, { color: colors.nightGold, fontFamily: scriptBodyFont(lang, fontFamilies.interSemiBold) }]}>{word}</Text>
             </View>
