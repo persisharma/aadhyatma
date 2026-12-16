@@ -12,9 +12,9 @@ the meaning or fluency of a translation.
 
 | Story numbers | Review in all four languages |
 | --- | --- |
-| 01–63, 89 | Narration rewritten against the Hindi manuscript and reference notes checked |
+| 01–66, 89 | Narration rewritten against the Hindi manuscript and reference notes checked |
 | 93 | Closing paragraph rewritten. Opening paragraphs and reference pending |
-| 64–88, 90–92 | Full comparison of narration and reference pending |
+| 67–88, 90–92 | Full comparison of narration and reference pending |
 
 For each story compare the narrator, speaker, action, sequence and concluding
 point with the manuscript. Check names, idioms and reference descriptions in
@@ -68,6 +68,13 @@ and Rukmini choosing Krishna, sending her own practical rescue plan and
 receiving his assurance. Rewrote all four editions to correct garbled names,
 subjects, pronouns, actions and outcomes while retaining the cited Bhagavata
 passage coordinates.
+
+For 64–66 the comparison covered Parikshit using his final seven days to ask
+what a dying person should hear and remember, Dhruva's desire changing after
+the divine appearance and conch touch, and Prahlada asking for freedom from
+desire before seeking release for the father who persecuted him. Rewrote all
+four editions to correct changed subjects, the conch and cheek, speaker intent,
+kinship and outcomes while retaining the cited Bhagavata passage coordinates.
 
 ## Conditional and data-driven text
 
