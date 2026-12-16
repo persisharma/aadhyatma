@@ -1,10 +1,20 @@
-import { e_tilt, type AstroTime } from 'astronomy-engine';
+import { e_tilt, MakeTime, type AstroTime } from 'astronomy-engine';
 
 // Mean Lahiri at JD 2451545 UT (swe.get_ayanamsa_ut, SIDM_LAHIRI).
-// Retain the linear rate, evaluated at the instant in Julian years from J2000.
+const J2000_MEAN_LAHIRI = 23.857092353708822;
+
+// IAU 2006 general precession in longitude p_A, arcseconds. See ERFA p06e.
+// Both arguments use Julian centuries TT, including the UT reference instant.
+function precession(ttDays: number): number {
+  const t = ttDays / 36525;
+  return t * (5028.796195 + t * (1.1054348 + t * (0.00007964
+    + t * (-0.000023857 - t * 0.0000000383))));
+}
+const REFERENCE_PRECESSION = precession(MakeTime(0).tt);
+
 // This is also the mean value reported on the chart and used by mean nodes.
 export function meanLahiri(time: AstroTime): number {
-  return 23.857092353708822 + 0.01396 * time.ut / 365.25;
+  return J2000_MEAN_LAHIRI + (precession(time.tt) - REFERENCE_PRECESSION) / 3600;
 }
 
 // Astronomy Engine gives true-of-date longitudes and apparent sidereal time.

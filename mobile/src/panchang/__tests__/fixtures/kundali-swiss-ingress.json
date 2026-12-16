@@ -93,5 +93,30 @@
     "dateUtc": "2025-10-21T04:06:00.000Z",
     "graha": "moon",
     "longitude": 179.9972522975517
+  },
+  {
+    "dateUtc": "1966-11-03T06:15:00.000Z",
+    "graha": "saturn",
+    "longitude": 330.00028928515667
+  },
+  {
+    "dateUtc": "1966-11-03T06:25:00.000Z",
+    "graha": "saturn",
+    "longitude": 330.0000129621579
+  },
+  {
+    "dateUtc": "1966-11-03T06:26:00.000Z",
+    "graha": "saturn",
+    "longitude": 329.99998533390055
+  },
+  {
+    "dateUtc": "2025-03-29T16:14:00.000Z",
+    "graha": "saturn",
+    "longitude": 329.9999033162843
+  },
+  {
+    "dateUtc": "2025-03-29T16:16:00.000Z",
+    "graha": "saturn",
+    "longitude": 330.0000710657725
   }
 ]

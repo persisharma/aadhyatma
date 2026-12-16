@@ -85,6 +85,14 @@ def write_edges(path):
         ("2006-08-07T21:13Z", "venus"),
         ("2008-08-01T06:48Z", "venus"),
         ("2025-10-21T04:06Z", "moon"),
+        # Holdout and the two consecutive birth minutes bracketing re-entry.
+        ("1966-11-03T06:15Z", "saturn"),
+        ("1966-11-03T06:25Z", "saturn"),
+        ("1966-11-03T06:26Z", "saturn"),
+        # Direct motion. The intervening minute is independently tested as
+        # a reference disagreement in lahiri.integration.test.ts.
+        ("2025-03-29T16:14Z", "saturn"),
+        ("2025-03-29T16:16Z", "saturn"),
     ]:
         date = datetime.fromisoformat(instant)
         position = reference(date, oracle["CITIES"][0])[1][graha]
@@ -123,7 +131,7 @@ def audit(seed, baseline):
         near_sign_edge["positions"] += close
         near_sign_edge["charts"] += int(close > 0)
         # Model experiment only. Hold every other input constant and replace the
-        # app's linear term with Swiss mean Lahiri, without altering production.
+        # app's mean offset with Swiss mean Lahiri, without altering production.
         offset = row["ayanamsa"] - mean
         maxima["meanAyanamsa"] = max(maxima["meanAyanamsa"], abs(offset))
         adjusted = {k: v + offset for k, v in actual.items()}

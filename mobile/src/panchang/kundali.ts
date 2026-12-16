@@ -402,7 +402,7 @@ export function computeGrahaPositions(
   validateKundaliInput(input);
   return GRAHA_ORDER.map((graha) => {
     const siderealLongitude = getSiderealPlanetLongitude(graha, input.date);
-    const rashiIndex = Math.floor(siderealLongitude / 30) % 12;
+    const rashiIndex = segmentIndex(siderealLongitude, 'rashi');
     const nakshatraIndex = segmentIndex(siderealLongitude, 'nakshatra');
     return {
       graha,
@@ -465,7 +465,7 @@ export function computeVimshottariDasha(
 export function computeKundali(input: KundaliInput): KundaliChart {
   validateKundaliInput(input);
   const lagnaLongitude = computeLagna(input);
-  const lagnaRashiIndex = Math.floor(lagnaLongitude / 30) % 12;
+  const lagnaRashiIndex = segmentIndex(lagnaLongitude, 'rashi');
   const grahas = computeGrahaPositions(input, lagnaRashiIndex);
   const moon = grahas.find((position) => position.graha === 'moon');
   if (!moon) throw new Error('Moon position is required');
@@ -621,7 +621,7 @@ export function computeRashiTransits(date: Date, rashiIndex: number) {
   const anchor = indiaDayAnchor(date);
   const transits = GRAHA_ORDER.map((graha) => {
     const longitude = getSiderealPlanetLongitude(graha, anchor);
-    const transitRashi = Math.floor(longitude / 30) % 12;
+    const transitRashi = segmentIndex(longitude, 'rashi');
     const house = houseForRashi(transitRashi, rashiIndex);
     const supportive = TRANSIT_SUPPORT_HOUSES[graha].includes(house);
     return { graha, house, supportive, transitRashi };

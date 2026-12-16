@@ -57,3 +57,21 @@ export function birthTimeSensitivity(chart: KundaliChart, minutes: number) {
     return { offsetMinutes, date, changes };
   });
 }
+
+// Diagnostic review band from the external angular gate, not a confidence
+// interval. A slow planet can be close in angle without moving signs in a minute.
+// Keep this separate from birthTimeSensitivity and from all house assignments.
+export function rashiBoundaryReview(chart: KundaliChart) {
+  const placements = [
+    { graha: 'lagna' as const, siderealLongitude: chart.lagnaLongitude },
+    ...chart.grahas,
+  ];
+  return placements.flatMap(({ graha, siderealLongitude }) => {
+    const rashiIndex = segmentIndex(siderealLongitude, 'rashi');
+    const within = siderealLongitude - rashiIndex * 30;
+    const distanceDegrees = Math.min(within, 30 - within);
+    if (distanceDegrees > 0.012) return [];
+    const adjacentRashiIndex = (rashiIndex + (within < 15 ? 11 : 1)) % 12;
+    return [{ body: graha, rashiIndex, adjacentRashiIndex, distanceDegrees }];
+  });
+}

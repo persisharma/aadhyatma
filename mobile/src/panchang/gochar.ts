@@ -123,7 +123,7 @@ function requireChartMoon(chart: KundaliChart) {
 }
 
 function transitRashiAt(graha: Graha, anchor: Date): number {
-  return Math.floor(getSiderealPlanetLongitude(graha, anchor) / 30) % 12;
+  return segmentIndex(getSiderealPlanetLongitude(graha, anchor), 'rashi');
 }
 
 export function computeGocharSnapshot(chart: KundaliChart, date: Date): GocharSnapshot {
@@ -131,7 +131,7 @@ export function computeGocharSnapshot(chart: KundaliChart, date: Date): GocharSn
   const anchor = indiaDayAnchor(date);
   const transits = GRAHA_ORDER.map((graha) => {
     const siderealLongitude = getSiderealPlanetLongitude(graha, anchor);
-    const transitRashiIndex = Math.floor(siderealLongitude / 30) % 12;
+    const transitRashiIndex = segmentIndex(siderealLongitude, 'rashi');
     const houseFromMoon = houseForRashi(transitRashiIndex, moon.rashiIndex);
     return {
       graha,
@@ -154,7 +154,7 @@ export function computeGocharSnapshot(chart: KundaliChart, date: Date): GocharSn
 
 /**
  * First sign change of `graha` strictly after `from`, found by a one-day walk
- * and bisected to under an hour. Retrograde re-entry into the previous sign
+ * and bisected to the first millisecond in the new sign. Retrograde re-entry into the previous sign
  * is an ingress too. Returns null when no change occurs within `maxDays`.
  */
 export function findNextIngress(
@@ -174,8 +174,9 @@ export function findNextIngress(
     if (rashi !== previousRashi) {
       let lo = previousTime;
       let hi = time;
-      while (hi - lo > 3_600_000) {
-        const mid = (lo + hi) / 2;
+      // Numerical resolution only. The physical ephemeris has a separate error.
+      while (hi - lo > 1) {
+        const mid = Math.floor((lo + hi) / 2);
         if (transitRashiAt(graha, new Date(mid)) === previousRashi) {
           lo = mid;
         } else {

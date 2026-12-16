@@ -5,7 +5,8 @@ import { activePerson, birthProfileToInput, parseStoredRoster, serializeRoster }
 import { getSiderealMoonLng, getSiderealSunLng } from '../engine';
 import { matchesRuleOnDate } from '../festivalEngine';
 import { OBSERVANCE_RULES } from '../festivals';
-import { computeGocharSnapshot } from '../gochar';
+import { birthTimeSensitivity, rashiBoundaryReview } from '../kundaliViews';
+import { computeGocharSnapshot, findNextIngress } from '../gochar';
 import { calculateExactGunaMilan, classifyMoonLongitude } from '../gunaMilan';
 import { janmaNakshatraIndex } from '../janmaTithi';
 import {
@@ -98,4 +99,56 @@ test('live Ujjain rules and both bundled calendars follow IST ingress and sunris
       }
     }
   }
+});
+
+test('retrograde Saturn remains in Meena at the holdout birth, then returns to Kumbha', () => {
+  const input = birthProfileToInput({ cityId: 'chennai', date: '1966-11-03', time: '11:45' });
+  const chart = computeKundali(input);
+  const saturn = chart.grahas.find(g => g.graha === 'saturn')!;
+  assert.equal(saturn.retrograde, true);
+  assert.equal(saturn.rashiIndex, 11);
+  assert.equal(chart.houses[saturn.house - 1], 11);
+  const review = rashiBoundaryReview(chart).find(r => r.body === 'saturn')!;
+  assert.equal(review.adjacentRashiIndex, 10);
+  assert.ok(review.distanceDegrees > 0 && review.distanceDegrees < 0.001);
+  const changed = (minutes: number) => birthTimeSensitivity(chart, minutes)
+    .flatMap(s => s.changes.filter(c => c.grid === 'rashi' && c.body === 'saturn'));
+  assert.deepEqual(changed(1), []);
+  assert.deepEqual(changed(11), [{ body: 'saturn', grid: 'rashi', natal: 11, shifted: 10 }]);
+});
+
+test('Gochar brackets both directions of Saturn motion at the same instant as Kundali', () => {
+  // Independently bisected Swiss SIDM_LAHIRI crossings. Compare ingress timing
+  // separately from sign equality at the original chart and fixture instants.
+  for (const [utc, from, to] of [
+    ['1966-11-03T06:25:28.150Z', 11, 10],
+    ['2025-03-29T16:15:09.163Z', 10, 11],
+  ] as const) {
+    const event = findNextIngress('saturn', new Date(Date.parse(utc) - 3_600_000), 1)!;
+    assert.deepEqual([event.fromRashiIndex, event.toRashiIndex], [from, to]);
+    assert.ok(Math.abs(event.at.getTime() - Date.parse(utc)) < 60_000);
+    for (const [offset, sign] of [[-1, from], [0, to]]) {
+      const longitude = getSiderealPlanetLongitude('saturn', new Date(event.at.getTime() + offset));
+      assert.equal(Math.floor(longitude / 30), sign);
+    }
+  }
+});
+
+test('the minute straddling the direct Saturn crossing is explicitly sensitive', () => {
+  const chart = computeKundali(birthProfileToInput({
+    cityId: 'chennai', date: '2025-03-29', time: '21:45',
+  }));
+  // Swiss SIDM_LAHIRI gives 329.999987° at 16:15 UTC. Keep the reference
+  // visible even if a future refinement moves our crossing into the next minute.
+  const swiss = 329.99998719109834;
+  const saturn = chart.grahas.find(g => g.graha === 'saturn')!;
+  assert.ok(Math.abs(saturn.siderealLongitude - swiss) < 0.0001);
+  const review = rashiBoundaryReview(chart).find(r => r.body === 'saturn')!;
+  assert.equal(review.rashiIndex, Math.floor(saturn.siderealLongitude / 30));
+  const possible = new Set([review.rashiIndex, review.adjacentRashiIndex]);
+  assert.deepEqual(possible, new Set([10, 11]));
+  const [before, after] = birthTimeSensitivity(chart, 1).map(sample =>
+    sample.changes.find(c => c.body === 'saturn' && c.grid === 'rashi')?.shifted ?? review.rashiIndex
+  );
+  assert.deepEqual([before, after], [10, 11]);
 });

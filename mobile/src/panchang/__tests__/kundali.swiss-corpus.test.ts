@@ -324,8 +324,8 @@ test('150 charts match Swiss Ephemeris Lahiri positions, Lagna, houses, and Dash
   );
 });
 
-test('both seeded audits’ sign and angle exceptions match Swiss, including Pisces to Aries', () => {
-  assert.equal(ingress.length, 19);
+test('all seeded exceptions and ingress brackets match Swiss, including Pisces to Aries', () => {
+  assert.equal(ingress.length, 24);
   const signs = ingress.map(({ dateUtc, graha, longitude }) => {
     const { latitude, longitude: cityLongitude, elevation } = corpus.locations[0];
     const chart = computeKundali({
@@ -337,5 +337,6 @@ test('both seeded audits’ sign and angle exceptions match Swiss, including Pis
     assert.equal(body.rashiIndex, Math.floor(longitude / 30));
     return body.rashiIndex;
   });
+  assert.deepEqual(signs.slice(-5), [11, 11, 10, 10, 11]);
   assert.deepEqual(signs.slice(0, 9), [10, 10, 11, 11, 11, 0, 11, 11, 0]);
 });
