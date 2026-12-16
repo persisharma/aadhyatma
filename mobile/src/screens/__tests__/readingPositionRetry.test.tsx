@@ -76,8 +76,11 @@ test('recover the saved map in the open chapter, then persist the next swipe', a
   };
   const openBook = () => act(() => tree.root.findAllByType(LibraryCard)
     .find(card => card.props.entry.id === 'bhagavad-gita')!.props.onPress!());
-  const open = () => act(() => tree.root.findAllByType(ListingCard)
-    .find(card => card.props.testID === 'gita-chapter-2')!.props.onPress());
+  const open = () => {
+    expect(reads).toBe(3);
+    act(() => tree.root.findAllByType(ListingCard)
+      .find(card => card.props.testID === 'gita-chapter-2')!.props.onPress());
+  };
   const page = () => tree.root.findByType(ReaderPageCounter).props.current;
   const swipe = (index: number) => {
     const list = tree.root.findByType(FlatList);
@@ -89,15 +92,13 @@ test('recover the saved map in the open chapter, then persist the next swipe', a
     await mount();
     openBook();
     expect(tree.root.findAllByType(ResumeReadingSheet)).toHaveLength(0);
-    // The library queues the tap until the saved map is resolved. The
-    // unavailable path opens chapters only after both automatic retries.
+    // Library navigation waits for both automatic reads before falling back.
     expect(tree.root.findAllByType(GitaChaptersIndexScreen)).toHaveLength(0);
     expect(retry()).toBeUndefined();
     await act(async () => { jest.advanceTimersByTime(1000); });
     expect(reads).toBe(2);
     expect(tree.root.findAllByType(GitaChaptersIndexScreen)).toHaveLength(0);
     await act(async () => { jest.advanceTimersByTime(3000); });
-    expect(reads).toBe(3);
     expect(tree.root.findAllByType(GitaChaptersIndexScreen)).toHaveLength(1);
     open();
     expect(page()).toBe(1);
