@@ -165,6 +165,20 @@ try {
         if (lang === 'en') { assert.ok(labels.some(label => label.trim() === 'Su Me')); assert.ok(labels.some(label => label.trim() === 'Mo Ra')); }
         assert.ok(!labels.some(label => /\d+ grahas/.test(label)), 'Count replaced graha abbreviations');
         await page.screenshot({ path: path.join(output, `${lang}-${size}-${width}-chart.png`), fullPage: true });
+        const topic = {
+          gu: ['સાહસ અને મહેનત', 'પોતાની વાત રજૂ કરવાની કળા'],
+          kn: ['ಸಾಹಸ ಮತ್ತು ಪರಿಶ್ರಮ', 'ನಿಮ್ಮ ಮಾತು ಹೇಳುವ ಕೌಶಲ'],
+          mr: ['धैर्य आणि मेहनत', 'आपलं म्हणणं मांडण्याचं कौशल्य'],
+          te: ['ధైర్యం, కృషి', 'మీ మాట చెప్పే నేర్పు'],
+        }[lang];
+        if (topic && width === 390) {
+          await page.getByTestId('kundali-view-topics').click();
+          const item = page.getByTestId('kundali-house-topic-3');
+          assert.ok((await item.innerText()).includes(topic[0]), `${lang} house 3 topic`);
+          await item.click();
+          await page.getByText(topic[1], { exact: false }).waitFor({ state: 'visible' });
+          await page.screenshot({ path: path.join(output, `${lang}-${size}-${width}-house.png`) });
+        }
         results.push({ width, height, lang, size, view, chartAbbreviations: true, paintedLabels, fonts: usedFonts });
       }
     }

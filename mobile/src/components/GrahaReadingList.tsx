@@ -11,7 +11,7 @@
  * sits behind its own toggle so the reading stays plain; it is always one tap
  * away (§14.3.1).
  */
-import { regionalReason } from '@/utils/regionalGrahaFacts';
+import { regionalEmptyHouse, regionalReason } from '@/utils/regionalGrahaFacts';
 import { regionalNarrative } from '@/utils/regionalNarrative';
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -228,11 +228,9 @@ export default function GrahaReadingList({ cards, introHi, introEn, emptyHouses,
           <Label lang={lang} hi={emptyHouses.titleHi} en={emptyHouses.titleEn} />
           <Bullets lang={lang} hi={emptyHouses.introHi} en={emptyHouses.introEn} />
           <Label lang={lang} hi="आपकी कुंडली में" en="In your chart" />
-          <Bullets
-            lang={lang}
-            hi={emptyHouses.houses.map((entry) => entry.lineHi)}
-            en={emptyHouses.houses.map((entry) => entry.lineEn)}
-          />
+          {emptyHouses.houses.map(entry => (
+            <Bullet key={entry.house} lang={lang} hi={entry.lineHi} en={entry.lineEn} regional={regionalEmptyHouse(lang, entry)} />
+          ))}
           <Pressable
             testID="graha-empty-basis-toggle"
             onPress={() => setEmptyBasisOpen((current) => !current)}

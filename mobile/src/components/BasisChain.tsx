@@ -37,7 +37,11 @@ export default function BasisChain({
 }) {
   const { colors, typography, radii } = useTheme();
   if (basis.length === 0) return null;
-  const labels = basis.map((node) => contentByLang(lang, basisLabelHi(node), basisLabelEn(node)));
+  const regional: typeof import('@/utils/regionalGrahaFacts') | undefined =
+    lang === 'hi' || lang === 'en' ? undefined : require('@/utils/regionalGrahaFacts');
+  const labels = basis.map((node) =>
+    regional?.regionalGrahaBasis(lang, node) ?? contentByLang(lang, basisLabelHi(node), basisLabelEn(node))
+  );
   return (
     <View
       testID={testID}

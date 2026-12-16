@@ -170,8 +170,19 @@ and reference against the manuscript. Its doha is still inserted from Hindi.
   per language are 336 strength-specific pairs and 24 lunar node pairs.
   Previously saved or otherwise different source text still takes its
   existing rendering path.
-- Check other conditional screens,
-  including the other basis chains, card details and remaining guide copy.
+- Compared all 12 short and long house topics to BHAVA_PLAIN in Hindi and
+  English. Added both the bare and numbered forms for the explorer, place
+  summary and ruled houses. Translated the empty-house heading, both notes
+  and each generated line with the lord and its actual seat. Changed saved
+  wording keeps its original rendering path.
+- Covered all seven basis node types in the shared report chips. Preserved
+  the direction of friendship, yoga identifier, optional transit fields,
+  ordered aspects and date boundaries in Indian time. Checked both sides
+  of midnight. Added browser checks for the third topic and open sheet.
+- Still to review in the Mahadasha guide: 27 keyword lessons, 12 explanatory
+  texts, their labels and dynamic timeline, chart and practice lines. Check
+  remaining card details, including legacy bullet-only paths, the chart
+  help, and conditional accessibility text. Native verification is pending.
 
 ## Other review
 

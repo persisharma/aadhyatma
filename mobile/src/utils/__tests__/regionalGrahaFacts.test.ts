@@ -1,9 +1,10 @@
 import { syntheticLearningChart } from '@/panchang/__tests__/fixtures/learningChart';
-import { buildGrahaReadings } from '@/panchang/grahaReading';
-import { FACTOR_REASON } from '@/panchang/grahaReadingContent';
+import { buildEmptyHouses, buildGrahaReadings } from '@/panchang/grahaReading';
+import { BHAVA_PLAIN, FACTOR_REASON } from '@/panchang/grahaReadingContent';
 import { computeWholeSignHouses, houseForRashi } from '@/panchang/kundali';
 import { kannadaTextKitSafe } from '../kannadaTextKitSafe';
-import { regionalGrahaBasis, regionalReason } from '../regionalGrahaFacts';
+import { regionalLabel } from '../regionalLabels';
+import { regionalEmptyHouse, regionalGrahaBasis, regionalReason } from '../regionalGrahaFacts';
 
 const seed = syntheticLearningChart(true, new Date(30 * 365.25 * 86400000));
 const languages = ['gu', 'kn', 'mr', 'te'] as const;
@@ -59,4 +60,44 @@ test.each(languages)('keeps placement and lordship evidence separate in %s', lan
   expect(regionalReason(lang, card, { ...lordship, textEn: 'old' })).toBeUndefined();
   expect(regionalReason('hi', card, lordship)).toBeUndefined();
   expect(regionalReason('en', card, lordship)).toBeUndefined();
+});
+
+test.each(languages)('renders house topics, card placements, ruled and empty houses in %s', lang => {
+  const check = (text?: string) => {
+    expect(text?.replace(/[()—]/g, '')).toMatch(script[lang]);
+    if (lang === 'kn' && text) expect(kannadaTextKitSafe(text)).toEqual(text);
+  };
+  for (const area of BHAVA_PLAIN) {
+    check(regionalLabel(lang, area.shortHi, area.shortEn));
+    check(regionalLabel(lang, area.hi, area.en));
+  }
+  for (const card of buildGrahaReadings(seed)) {
+    check(regionalLabel(lang, card.placeHi, card.placeEn));
+    card.rulesEn.forEach((en, n) => check(regionalLabel(lang, card.rulesHi[n], en)));
+  }
+  for (const entry of buildEmptyHouses(seed).houses) {
+    const line = regionalEmptyHouse(lang, entry);
+    check(line);
+    for (const h of [entry.house, entry.lordHouse]) {
+      const area = BHAVA_PLAIN[h - 1];
+      expect(line).toContain(regionalLabel(lang, area.shortHi, area.shortEn));
+    }
+    expect(regionalEmptyHouse(lang, { ...entry, lineHi: 'पुराना' })).toBeUndefined();
+    expect(regionalEmptyHouse(lang, { ...entry, lineEn: 'older' })).toBeUndefined();
+  }
+});
+
+test.each(languages)('preserves dates, direction, identifiers and transit houses in %s', lang => {
+  const startKey = '2026-12-31T18:29:00Z';
+  const endKey = '2026-12-31T18:30:00Z';
+  const line = regionalGrahaBasis(lang, { kind: 'dasha', lord: 'venus', level: 'antar', startKey, endKey });
+  expect(line).toContain('2026-12-31 → 2027-01-01');
+  const transit = regionalGrahaBasis(lang, { kind: 'gochar', graha: 'mars', asOfKey: endKey,
+    fromMoonHouse: 3, fromLagnaHouse: 4, aspectsFromLagna: [7, 10, 11] });
+  expect(transit).toContain('7, 10, 11 · 2027-01-01');
+  const first = regionalGrahaBasis(lang, { kind: 'bhava', house: 1, rashiIndex: 0 });
+  expect(first?.replace('=', '')).toMatch(script[lang]);
+  expect(regionalGrahaBasis(lang, { kind: 'yoga', yogaId: 'kept-8' })).toContain(' · kept-8');
+  const relation = regionalGrahaBasis(lang, { kind: 'relation', from: 'moon', to: 'sun', relation: 'friend' });
+  expect(relation).toMatch({ gu: /^ચંદ્ર.*સૂર્ય/, kn: /^ಚಂದ್ರ.*ಸೂರ್ಯ/, mr: /^चंद्र.*सूर्य/, te: /^చంద్రుడు.*సూర్యుడు/ }[lang]);
 });
