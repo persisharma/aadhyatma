@@ -202,11 +202,17 @@ and reference against the manuscript. Its doha is still inserted from Hindi.
   and practice actions. The browser now checks the exact regional Done
   labels and opens the chart help. Inspected all four large-text 390 px
   third-house screenshots from 4ea437d after the transition settled.
-- Remaining review: the separate legacy GRAHA_BHAVA_READINGS table has
-  517 benefit and care bullets across 108 graha and house combinations.
-  None of these older bullet sets is counted in the 360 narrative pairs.
-  Check remaining conditional copy and regional guide wrapping on native
-  devices.
+- The separate legacy GRAHA_BHAVA_READINGS table contains 517 benefit
+  and care bullets across 108 graha and house combinations. Compared and
+  translated the 174 bullets for all twelve houses of Sun (58), Moon (59)
+  and Mars (57) against both sources. Only load this table on the older
+  reading path. Check the stored wording in both languages before using it.
+  Tests cover individual report bullets, the first caution used in the guide,
+  regional script, Kannada shaping and changed saved text. Inspected the
+  chart help sheets at 390 px in all four languages on 8fa3ee4.
+- Still to compare: Mercury (58), Jupiter (60), Venus (54), Saturn (56),
+  Rahu (58) and Ketu (57), a total of 343 older bullets per language.
+  Check remaining conditional copy and regional guide wrapping on devices.
 
 ## Other review
 

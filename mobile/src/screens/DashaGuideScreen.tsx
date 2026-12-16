@@ -1,3 +1,4 @@
+import { regionalGrahaBullets } from '@/utils/regionalGrahaBullets';
 /**
  * Mahadasha guide (design.md §51e) — one period explained step by step: an
  * index of five numbered steps, then one step per screen with a progress bar,
@@ -169,6 +170,8 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
   const g: DashaGuide = guide;
   const regional = regionalNarrative(lang, { graha: g.lord, house: g.house, basis: g.basis },
     g.reading.hi.join(' '), g.reading.en.join(' '));
+  const fallback = regional ? undefined : regionalGrahaBullets(lang, g.lord, g.house,
+    g.reading.hi, g.reading.en, [g.tend.hi], [g.tend.en]);
   const stepTitles: GuideText[] = [
     { hi: 'यह अवधि क्या है', en: 'What this period is' },
     { hi: `${GRAHA_NAMES_HI[g.lord]} का अर्थ`, en: `What ${GRAHA_NAMES_EN[g.lord]} stands for` },
@@ -444,11 +447,11 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
       </View>
       {warmCard(<>
         {eyebrow({ hi: 'आपके लिए इसका अर्थ', en: 'What this means for you' })}
-        {(regional?.lead.split(/(?<=[।.!?])\s+/) ?? lines(g.reading)).map((line, index) => bullet(line, `reading-${index}`, colors.ink))}
+        {(regional?.lead.split(/(?<=[।.!?])\s+/) ?? fallback?.gives ?? lines(g.reading)).map((line, index) => bullet(line, `reading-${index}`, colors.ink))}
         <View style={[s.tendBox, { backgroundColor: colors.saffronDeep, borderRadius: radii.sm }]}>
           <Text style={[s.smallBody, { color: colors.cardActiveFrom, fontFamily: bodyFont }]}>
             <Text style={{ color: colors.nightGold, fontFamily: scriptBodyFont(lang, fontFamilies.interSemiBold) }}>{contentByLang(lang, 'एक बात का ध्यान: ', 'One thing to tend: ')}</Text>
-            {regional?.tend ?? m(g.tend)}
+            {regional?.tend ?? fallback?.care[0] ?? m(g.tend)}
           </Text>
         </View>
       </>, 'dasha-guide-reading')}
@@ -611,7 +614,8 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
                 <>
                   <View style={[s.quoteBox, { backgroundColor: colors.saffronDeep, borderRadius: radii.sm }]}>
                     <Text maxFontSizeMultiplier={1.25} style={[label, { color: colors.nightGold, fontSize: labelSize }]}>{contentByLang(lang, 'आपकी कुंडली का पाठ', 'Your chart’s reading')}</Text>
-                    <Text style={[s.quote, { color: colors.cardActiveFrom, fontFamily: bodyFont }]}>{regional?.quote ?? m(g.chartQuestion.quote)}</Text>
+                    <Text style={[s.quote, { color: colors.cardActiveFrom, fontFamily: bodyFont }]}>{regional?.quote ?? (g.chartQuestion.quote.hi === g.reading.hi[0] && g.chartQuestion.quote.en === g.reading.en[0]
+                      ? fallback?.gives[0] : undefined) ?? m(g.chartQuestion.quote)}</Text>
                   </View>
                   <Text style={[s.smallBody, { color: colors.inkMuted, fontFamily: bodyFont, marginTop: 6 }]}>{m(g.chartQuestion.caveat)}</Text>
                   {g.chartQuestion.prashnaPurpose && (

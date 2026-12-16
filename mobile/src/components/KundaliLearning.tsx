@@ -1,3 +1,4 @@
+import { regionalGrahaBullets } from '@/utils/regionalGrahaBullets';
 import { regionalKundaliControls } from '@/utils/regionalKundaliControls';
 import { regionalGrahaBasis, regionalReason } from '@/utils/regionalGrahaFacts';
 import { regionalNarrative } from '@/utils/regionalNarrative';
@@ -68,11 +69,14 @@ function PersonalReading({ card }: { card: KundaliGrahaCard | undefined }) {
   if (!card) return null;
   const paragraph = readingParagraph(card);
   const regional = regionalNarrative(ui.lang, card, paragraph.hi, paragraph.en);
+  const bullets = !regional && paragraph.hi === card.givesHi.join(' · ') && paragraph.en === card.givesEn.join(' · ')
+    ? regionalGrahaBullets(ui.lang, card.graha, card.house, card.givesHi, card.givesEn, card.careHi, card.careEn)
+    : undefined;
   return <View testID={`kundali-reading-${card.graha}`} style={styles.block}>
     <Text style={ui.label}>{pick(ui.lang, { hi: 'इस स्थिति का अर्थ', en: 'What this placement suggests', gu: 'આ સ્થિતિનો અર્થ', kn: 'ಈ ಸ್ಥಾನದ ಅರ್ಥ', mr: 'या स्थितीचा अर्थ', te: 'ఈ స్థితి అర్థం' })}</Text>
     <Text style={[ui.label, { color: ui.colors.ink }]}>{ui.c(card.toneLabelHi, card.toneLabelEn)}</Text>
-    <Text style={ui.body}>{regional?.lead ?? ui.m(paragraph.hi, paragraph.en)}</Text>
-    {!!paragraph.careHi && <><Text style={ui.label}>{pick(ui.lang, { hi: 'किस पर ध्यान दें', en: 'What to pay attention to', gu: 'શેનું ધ્યાન રાખવું', kn: 'ಯಾವುದರತ್ತ ಗಮನ ಕೊಡಬೇಕು', mr: 'कशाकडे लक्ष द्यावे', te: 'దేనిపై దృష్టి పెట్టాలి' })}</Text><Text style={ui.body}>{regional?.tend ?? ui.m(paragraph.careHi, paragraph.careEn)}</Text></>}
+    <Text style={ui.body}>{regional?.lead ?? bullets?.gives.join(' · ') ?? ui.m(paragraph.hi, paragraph.en)}</Text>
+    {!!paragraph.careHi && <><Text style={ui.label}>{pick(ui.lang, { hi: 'किस पर ध्यान दें', en: 'What to pay attention to', gu: 'શેનું ધ્યાન રાખવું', kn: 'ಯಾವುದರತ್ತ ಗಮನ ಕೊಡಬೇಕು', mr: 'कशाकडे लक्ष द्यावे', te: 'దేనిపై దృష్టి పెట్టాలి' })}</Text><Text style={ui.body}>{regional?.tend ?? bullets?.care.join(' · ') ?? ui.m(paragraph.careHi, paragraph.careEn)}</Text></>}
     <Pressable testID={`kundali-why-${card.graha}`} accessibilityRole="button" accessibilityState={{ expanded: why }} onPress={() => setWhy(value => !value)} style={styles.action}>
       <Text style={ui.label}>{pick(ui.lang, { hi: 'ऐसा क्यों कहा?', en: 'Why this reading?', gu: 'આવું કેમ કહેવાયું?', kn: 'ಹೀಗೆ ಹೇಳಲು ಕಾರಣವೇನು?', mr: 'असे का म्हटले?', te: 'ఇలా ఎందుకు చెప్పారు?' })} {why ? '−' : '+'}</Text>
     </Pressable>

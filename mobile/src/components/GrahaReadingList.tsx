@@ -1,3 +1,4 @@
+import { regionalGrahaBullets } from '@/utils/regionalGrahaBullets';
 /**
  * The nine graha cards of the compiled report (RULEBOOK §14.7, design.md §78).
  *
@@ -75,6 +76,9 @@ export default function GrahaReadingList({ cards, introHi, introEn, emptyHouses,
       {cards.map((card) => {
         const name = contentByLang(lang, card.nameHi, card.nameEn);
         const expanded = open.has(card.graha);
+        const bullets = expanded && !(showNarrative && card.narrative)
+          ? regionalGrahaBullets(lang, card.graha, card.house, card.givesHi, card.givesEn, card.careHi, card.careEn)
+          : undefined;
         return (
           <View
             key={card.id}
@@ -166,9 +170,9 @@ export default function GrahaReadingList({ cards, introHi, introEn, emptyHouses,
                   <Bullets lang={lang} hi={[card.toneLineHi]} en={[card.toneLineEn]} />
                 )}
                 <Label lang={lang} hi="क्या देता है" en="What it gives" />
-                <Bullets lang={lang} hi={card.givesHi} en={card.givesEn} />
+                <Bullets lang={lang} hi={card.givesHi} en={card.givesEn} regional={bullets?.gives} />
                 <Label lang={lang} hi="कहाँ सावधानी रखें" en="Where to take care" />
-                <Bullets lang={lang} hi={card.careHi} en={card.careEn} />
+                <Bullets lang={lang} hi={card.careHi} en={card.careEn} regional={bullets?.care} />
                 {card.rulesEn.length > 0 && (
                   <>
                     <Label lang={lang} hi="आपके लग्न के लिए इन भावों का स्वामी भी" en="For your Lagna it also rules" />
@@ -297,11 +301,11 @@ function Label({ lang, hi, en }: { lang: Lang; hi: string; en: string }) {
   );
 }
 
-function Bullets({ lang, hi, en }: { lang: Lang; hi: readonly string[]; en: readonly string[] }) {
+function Bullets({ lang, hi, en, regional }: { regional?: readonly string[]; lang: Lang; hi: readonly string[]; en: readonly string[] }) {
   return (
     <>
       {en.map((textEn, index) => (
-        <Bullet key={`${index}-${textEn}`} lang={lang} hi={hi[index]} en={textEn} />
+        <Bullet key={`${index}-${textEn}`} lang={lang} hi={hi[index]} en={textEn} regional={regional?.[index]} />
       ))}
     </>
   );
