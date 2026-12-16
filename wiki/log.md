@@ -1766,3 +1766,7 @@ Updated [[subsystems/panchang]] with the production calculation, independent reg
 ## [2026-12-16] ingest | PRD-47 holdout and native checks
 
 Recorded the independent Saturn disagreement in [[subsystems/panchang]]. Downstream verification and installed simulator results are in the linked audit. The strict D1 gate remains open.
+
+## [2026-12-16] ingest | PRD-47 sign ownership
+
+Recorded the revised Lahiri and orbital model, three passing seeded samples and the separate direct Saturn crossing discrepancy in [[subsystems/panchang]]. Phase 1 owns user-facing explanations.
