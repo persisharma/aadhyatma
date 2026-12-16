@@ -11,6 +11,7 @@
  * sits behind its own toggle so the reading stays plain; it is always one tap
  * away (§14.3.1).
  */
+import { regionalReason } from '@/utils/regionalGrahaFacts';
 import { regionalNarrative } from '@/utils/regionalNarrative';
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -24,7 +25,7 @@ import type { KundaliEmptyHouses, KundaliGrahaCard, KundaliGrahaTone } from '@/p
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
 import { dynamicLabel } from '@/utils/dynamicLabel';
-import { contentByLang, meaningByLang } from '@/utils/localize';
+import { contentByLang, meaningByLang, pick } from '@/utils/localize';
 import { pillTextStyle, scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 
 type Props = {
@@ -152,6 +153,7 @@ export default function GrahaReadingList({ cards, introHi, introEn, emptyHouses,
                       lang={lang}
                       glyph={reason.vote === 'supports' ? '+' : '−'}
                       vote={reason.vote}
+                      regional={regionalReason(lang, card, reason)}
                       hi={reason.textHi}
                       en={reason.textEn}
                     />
@@ -305,6 +307,7 @@ function Bullets({ lang, hi, en }: { lang: Lang; hi: readonly string[]; en: read
 
 /** One bullet; a reason's glyph is + (helps) or − (asks for care), read aloud as words. */
 function Bullet({
+  regional,
   lang,
   hi,
   en,
@@ -314,17 +317,21 @@ function Bullet({
   lang: Lang;
   hi: string;
   en: string;
+  regional?: string;
   glyph?: string;
   vote?: 'supports' | 'cautions';
 }) {
   const { colors, typography } = useTheme();
-  const text = meaningByLang(lang, hi, en);
+  const text = regional ?? meaningByLang(lang, hi, en);
+  const cue = vote === 'supports'
+    ? pick(lang, { hi: 'सहायक', en: 'Helps', gu: 'સહાયક', kn: 'ಸಹಾಯಕ', mr: 'साहाय्यक', te: 'సహాయకం' })
+    : pick(lang, { hi: 'ध्यान दें', en: 'Asks for care', gu: 'ધ્યાન આપો', kn: 'ಗಮನ ಕೊಡಿ', mr: 'लक्ष द्या', te: 'శ్రద్ధ వహించండి' });
   const glyphColor = vote === 'cautions' ? colors.avoidDeep : vote === 'supports' ? colors.saffronDeep : colors.saffron;
   return (
     <View
       style={styles.bulletRow}
       accessible={vote !== undefined}
-      accessibilityLabel={vote === undefined ? undefined : `${vote === 'supports' ? 'Helps' : 'Asks for care'}: ${en}`}
+      accessibilityLabel={vote === undefined ? undefined : regional ? `${cue}. ${regional}` : `${vote === 'supports' ? 'Helps' : 'Asks for care'}: ${en}`}
     >
       <Text style={[styles.bulletGlyph, { color: glyphColor }]} accessibilityElementsHidden importantForAccessibility="no">
         {glyph}

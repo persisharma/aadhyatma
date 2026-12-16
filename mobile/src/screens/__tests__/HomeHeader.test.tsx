@@ -18,6 +18,7 @@ import HomeScreen from '../HomeScreen';
 jest.mock('react', () => ({ ...jest.requireActual('react'), lazy: () => () => null }));
 jest.mock('@react-navigation/native', () => ({
   useNavigation: jest.fn(),
+  useIsFocused: () => true,
   useScrollToTop: jest.fn(),
 }));
 jest.mock('react-native-safe-area-context', () => ({

@@ -1,3 +1,4 @@
+import { regionalGrahaBasis, regionalReason } from '@/utils/regionalGrahaFacts';
 import { regionalNarrative } from '@/utils/regionalNarrative';
 import { dynamicLabel } from '@/utils/dynamicLabel';
 import React, { useEffect, useMemo, useState } from 'react';
@@ -75,9 +76,9 @@ function PersonalReading({ card }: { card: KundaliGrahaCard | undefined }) {
       <Text style={ui.label}>{pick(ui.lang, { hi: 'ऐसा क्यों कहा?', en: 'Why this reading?', gu: 'આવું કેમ કહેવાયું?', kn: 'ಹೀಗೆ ಹೇಳಲು ಕಾರಣವೇನು?', mr: 'असे का म्हटले?', te: 'ఇలా ఎందుకు చెప్పారు?' })} {why ? '−' : '+'}</Text>
     </Pressable>
     {why && <View style={[ui.card, styles.inset]}>
-      {card.reasons.map(reason => <Text key={reason.id} style={ui.body}>{reason.vote === 'supports' ? '+ ' : '− '}{ui.m(reason.textHi, reason.textEn)}</Text>)}
+      {card.reasons.map(reason => <Text key={reason.id} style={ui.body}>{reason.vote === 'supports' ? '+ ' : '− '}{regionalReason(ui.lang, card, reason) ?? ui.m(reason.textHi, reason.textEn)}</Text>)}
       <Text style={ui.label}>{ui.c('आधार', 'Basis')}</Text>
-      {card.basis.map((node, index) => <Text key={index} style={ui.body}>{ui.c(basisLabelHi(node), basisLabelEn(node))}</Text>)}
+      {card.basis.map((node, index) => <Text key={index} style={ui.body}>{regionalGrahaBasis(ui.lang, node) ?? ui.c(basisLabelHi(node), basisLabelEn(node))}</Text>)}
     </View>}
   </View>;
 }

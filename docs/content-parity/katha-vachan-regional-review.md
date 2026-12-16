@@ -142,9 +142,15 @@ and reference against the manuscript. Its doha is still inserted from Hindi.
 - Rahu and Ketu each have one distinct reading and advice per house, matching
   the source across all four strength buckets. Tests check all 24 positions,
   house names, absence of extra modifiers and Kannada spelling.
+- The explorer and compiled graha cards now translate all 16 types of counted
+  reasons. Both source strings must match the original card before applying the
+  translation. In the explorer, the expanded explanation also localizes the
+  placement and lordship lines. Checked all 16 types across 144 synthetic chart
+  configurations with the production reading builder. The browser checks now
+  open the Saturn explanation as well as Rahu and Ketu.
 - The remaining 288 pairs use the existing fallback. Continue with the Sun,
   Moon, Mars, Mercury, Jupiter and Venus. Check other conditional screens,
-  including the reasons behind readings and the remaining guide copy.
+  including the other basis chains, card details and remaining guide copy.
 
 ## Other review
 

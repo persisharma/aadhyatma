@@ -73,7 +73,43 @@ try {
         const done = await page.getByRole('button', { name: 'Done with Kundali explanation', exact: true }).boundingBox();
         assert.ok(done && done.x >= 0 && done.y >= 0 && done.x + done.width <= width + 1 && done.y + done.height <= height + 1, 'Sheet Done button is outside the viewport');
         await page.screenshot({ path: path.join(output, `${lang}-${size}-${width}-sheet.png`), fullPage: false });
-        await page.getByRole('button', { name: 'Done with Kundali explanation', exact: true }).click();
+        const whyPhrases = {
+          gu: ['પોતાની રાશિમાં', 'કઠોર ગ્રહ ષષ્ઠ ભાવમાં', 'પંચમ ભાવનો સ્વામી'],
+          kn: ['ಸ್ವರಾಶಿಯಲ್ಲಿ', 'ಕಠೋರ ಗ್ರಹ ಷಷ್ಠ ಭಾವದಲ್ಲಿ', 'ಪಂಚಮ ಭಾವದ ಅಧಿಪತಿ'],
+          mr: ['स्वतःच्या राशीत', 'कठोर ग्रह षष्ठ भावात', 'पंचम भावाचा स्वामी'],
+          te: ['స్వరాశిలో', 'క్రూరగ్రహం షష్ఠ భావంలో', 'పంచమ భావాధిపతి'],
+        }[lang];
+        if (whyPhrases) {
+          const why = page.getByTestId('kundali-why-saturn');
+          await why.click();
+          await page.getByTestId('kundali-reading-saturn').getByText(whyPhrases[0], { exact: false }).waitFor();
+          const expanded = await page.getByTestId('kundali-reading-saturn').innerText();
+          for (const phrase of whyPhrases) assert.ok(expanded.includes(phrase), `${lang} missing Saturn explanation: ${phrase}`);
+          await why.scrollIntoViewIfNeeded();
+          await page.screenshot({ path: path.join(output, `${lang}-${size}-${width}-why.png`) });
+          await why.click();
+        }
+        const close = page.getByRole('button', { name: 'Done with Kundali explanation', exact: true });
+        await close.click();
+        const nodes = {
+          gu: { rahu: ['સાતમા ભાવમાં રાહુ', 'એ વ્યક્તિને પણ ઓળખો'], ketu: ['પહેલા ભાવમાં કેતુ', 'દુનિયા સાથેનો નાતો'] },
+          kn: { rahu: ['ಏಳನೇ ಭಾವದಲ್ಲಿ ರಾಹು', 'ವ್ಯಕ್ತಿಯನ್ನೂ ಅರಿತುಕೊಳ್ಳಿ'], ketu: ['ಮೊದಲ ಭಾವದಲ್ಲಿ ಕೇತು', 'ಜಗತ್ತಿನ ನಂಟು'] },
+          mr: { rahu: ['सातव्या भावात राहू', 'तिलाही समजून घ्या'], ketu: ['पहिल्या भावात केतू', 'जगाशीही नातं'] },
+          te: { rahu: ['ఏడో భావంలో రాహువు', 'వ్యక్తిని కూడా అర్థం'], ketu: ['మొదటి భావంలో కేతువు', 'ప్రపంచంతో అనుబంధం'] },
+        }[lang];
+        if (nodes && width === 390) {
+          for (const [graha, phrases] of Object.entries(nodes)) {
+            await close.waitFor({ state: 'hidden' });
+            await page.getByTestId(`kundali-graha-${graha}`).click();
+            const block = page.getByTestId(`kundali-reading-${graha}`);
+            await block.waitFor();
+            const reading = await block.innerText();
+            for (const phrase of phrases) assert.ok(reading.includes(phrase), `${lang} missing ${graha}: ${phrase}`);
+            await block.scrollIntoViewIfNeeded();
+            await page.screenshot({ path: path.join(output, `${lang}-${size}-${width}-${graha}.png`) });
+            await close.click();
+          }
+        }
         results.push({ width, height, lang, size, view, columns: 3, rows: 3, fonts: usedFonts });
       } else {
         const labels = await page.locator('svg text').allTextContents();

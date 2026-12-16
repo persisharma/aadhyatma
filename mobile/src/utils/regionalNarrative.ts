@@ -16,6 +16,10 @@ const ordinals: Record<Regional, string[]> = {
   te: 'ప్రథమ ద్వితీయ తృతీయ చతుర్థ పంచమ షష్ఠ సప్తమ అష్టమ నవమ దశమ ఏకాదశ ద్వాదశ'.split(' '),
 };
 
+export function regionalHouses(lang: Regional, houses: readonly number[]) {
+  return houses.map(n => ordinals[lang][n - 1]).join([' અને ', ' ಮತ್ತು ', ' आणि ', ' మరియు '][index[lang]]);
+}
+
 // @ is the ordered list of bhava ordinals. Each clause supplies its own case ending.
 const modifiers: Partial<Record<Placement['graha'], Modifier>> = {
   sun: {
@@ -1213,7 +1217,7 @@ export function regionalNarrative(
   const parts = [quote];
   const extra = modifiers[graha];
   if (extra && ruledHouses.length) {
-    const houses = ruledHouses.map(n => ordinals[lang][n - 1]).join([' અને ', ' ಮತ್ತು ', ' आणि ', ' మరియు '][i]);
+    const houses = regionalHouses(lang, ruledHouses);
     parts.push(extra.lordship[i].replace('@', houses));
   }
   if (combust && extra?.combust) parts.push(extra.combust[i]);
