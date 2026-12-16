@@ -2,7 +2,7 @@
 title: Sanatan Parichay
 type: subsystem
 sources: [mobile/src/data/sanatan-parichay/index.ts, mobile/src/data/sanatan-parichay/store.ts, mobile/src/data/sanatan-parichay/knowledge.ts, mobile/src/data/sanatan-parichay/content.json, mobile/src/screens/SanatanParichayScreen.tsx, mobile/src/screens/SanatanReaderScreen.tsx, mobile/src/components/sanatan/LessonPanels.tsx, mobile/src/components/PagerNavBar.tsx, mobile/src/components/ImageZoomViewer.tsx, mobile/src/components/ReaderPageCounter.tsx]
-last_verified_date: 2026-12-15
+last_verified_date: 2026-12-16
 confidence: high
 status: current
 ---
@@ -68,6 +68,15 @@ found, and iOS lists rows under the tab bar with their full frame. A tall row
 therefore be accepted while still under the tab bar, and the tap that followed
 landed below the screen. The first pass now requires the row's top above
 `tab-home`. Use the sub-flow only on screens that show the tab bar.
+
+Language step (16 December 2026): `.maestro/_sanatan-language-size.yaml` opens
+the Settings language sheet only when the row does not already name the wanted
+language. In `LanguagePickerSheet`, English is both an option label and the
+value shown on three rows; on iOS those values are separate elements, so a tap
+on `English` with English already active folded a row, left the sheet open
+over the Reading size row, and the size option was never found (`ios (enlarged)`,
+English Large pass). Other flows that pick the active language again from that
+sheet can stop the same way.
 
 
 ## Native image sizing regression — 6 November 2026

@@ -1773,3 +1773,6 @@ Merged main (#857) into the customs branch. Main replaced the quoted-URL regex i
 ## [2026-12-16] ingest | Install identity and analytics retention
 
 Updated [[integrations/device-registry]] for concurrent startup, optional native modules, Android analytics aliases and atomic first-seen archival. Database migration, VM rollout and native checks remain pending.
+
+## [2026-12-16] ingest | Sanatan language-size flow skips a language that is already set
+Updated [[subsystems/sanatan-parichay]] (Gotchas). `ios (enlarged)` on PR #814 stopped in the English Large pass: with English active, the flow's tap on `English` in the language sheet hit a row value, the sheet stayed open and `Large` was not found. `_sanatan-language-size.yaml` now opens the sheet only when the Settings row does not already show the wanted language.

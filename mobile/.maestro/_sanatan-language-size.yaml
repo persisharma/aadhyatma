@@ -5,8 +5,14 @@ appId: com.prashantsharma.vedansh
     element: { text: "Language,.*", above: { id: tab-home } }
     direction: DOWN
     timeout: 60000
-- tapOn: "Language,.*"
-- tapOn: "${READING_LANGUAGE}"
+# Skip the sheet when the row already names the wanted language. English reads the
+# same as a row value and as an option, and on iOS a tap on the value folds a row
+# and leaves the sheet open over the Reading size row.
+- runFlow:
+    when: { notVisible: "Language, ${READING_LANGUAGE}" }
+    commands:
+      - tapOn: "Language,.*"
+      - tapOn: "${READING_LANGUAGE}"
 - scrollUntilVisible:
     element: { text: "Reading size,.*", above: { id: tab-home } }
     direction: DOWN
