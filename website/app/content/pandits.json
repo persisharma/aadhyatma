@@ -1,0 +1,212 @@
+{
+  "joinForm": "https://docs.google.com/forms/d/e/1FAIpQLSevwKQvLAlz8rp1qPyo8WYOPiI4qDIGP2OoOpxUdC45a3dwlw/viewform",
+  "services": [
+    { "key": "puja", "hi": "पूजा और कथा", "en": "Puja & katha" },
+    { "key": "sanskar", "hi": "विवाह और संस्कार", "en": "Weddings & sanskar" },
+    { "key": "griha", "hi": "गृह प्रवेश और वास्तु", "en": "Griha pravesh & vastu" },
+    { "key": "havan", "hi": "हवन और यज्ञ", "en": "Havan & yagya" },
+    { "key": "jyotish", "hi": "ज्योतिष और कुंडली", "en": "Jyotish & kundali" },
+    { "key": "pitru", "hi": "श्राद्ध और पितृ कर्म", "en": "Shraddha & pitru karma" },
+    { "key": "path", "hi": "पाठ और जप", "en": "Path & jap" }
+  ],
+  "pandits": [
+    {
+      "slug": "vednidhi-upadhyay",
+      "sample": true,
+      "consent": null,
+      "mark": "वे",
+      "photo": null,
+      "name": { "hi": "पं. वेदनिधि उपाध्याय", "en": "Pt. Vednidhi Upadhyay" },
+      "title": { "hi": "रुद्राभिषेक, कथा और पितृ कर्म", "en": "Rudrabhishek, katha and pitru karma" },
+      "city": { "hi": "वाराणसी", "en": "Varanasi" },
+      "years": 22,
+      "languages": { "hi": "हिन्दी, संस्कृत, भोजपुरी", "en": "Hindi, Sanskrit, Bhojpuri" },
+      "online": false,
+      "about": {
+        "hi": "काशी में पिता और दादा के साथ पूजा कराते हुए सीखा, और आज उसी परिपाटी से पूजा कराते हैं। हर मंत्र के साथ उसका अर्थ भी बताते हैं, ताकि घर के बच्चे भी पूजा में बैठें।",
+        "en": "Learned in Kashi by assisting his father and grandfather, and still follows their way of doing a puja. He explains each mantra as he goes, so the children of the house sit through it too."
+      },
+      "learned": { "hi": "शुक्ल यजुर्वेद, काशी के गुरुकुल में 8 साल", "en": "Shukla Yajurveda, 8 years at a gurukul in Kashi" },
+      "services": [
+        { "kind": "puja", "name": { "hi": "रुद्राभिषेक", "en": "Rudrabhishek" }, "about": { "hi": "घर पर या मन्दिर में, दूध, जल और बेलपत्र से शिव जी का अभिषेक।", "en": "Abhishek of Shiva with milk, water and bel leaves, at home or in a temple." }, "time": { "hi": "लगभग 2 घंटे", "en": "About 2 hours" } },
+        { "kind": "puja", "name": { "hi": "सत्यनारायण कथा", "en": "Satyanarayan Katha" }, "about": { "hi": "पूजा, पाँचों अध्याय की कथा, आरती और प्रसाद।", "en": "The puja, all five chapters of the katha, aarti and prasad." }, "time": { "hi": "लगभग ढाई घंटे", "en": "About 2½ hours" } },
+        { "kind": "pitru", "name": { "hi": "पिंडदान और श्राद्ध", "en": "Pind daan and shraddha" }, "about": { "hi": "गंगा घाट पर पिंडदान, तर्पण और वार्षिक श्राद्ध।", "en": "Pind daan, tarpan and the yearly shraddha on the ghats of the Ganga." }, "time": { "hi": "2 से 3 घंटे", "en": "2 to 3 hours" } },
+        { "kind": "path", "name": { "hi": "महामृत्युंजय जप", "en": "Mahamrityunjay jap" }, "about": { "hi": "संकल्प के साथ जप, और अंत में हवन।", "en": "Jap taken up with a sankalp, closing with a havan." }, "time": { "hi": "जप संख्या के अनुसार", "en": "Depends on the count" } }
+      ],
+      "visit": { "address": { "hi": "दशाश्वमेध घाट के पास, वाराणसी", "en": "Near Dashashwamedh Ghat, Varanasi" }, "hours": { "hi": "रोज़, सुबह 7 से 11 और शाम 4 से 7", "en": "Every day, 7 to 11 am and 4 to 7 pm" }, "map": null },
+      "areas": { "hi": "वाराणसी, सारनाथ, रामनगर और मिर्ज़ापुर", "en": "Varanasi, Sarnath, Ramnagar and Mirzapur" },
+      "know": [
+        { "q": { "hi": "पूजा की सामग्री", "en": "Puja samagri" }, "a": { "hi": "पूरी सूची पहले भेज देते हैं। चाहें तो सामग्री साथ ला भी सकते हैं।", "en": "He sends the full list in advance, or can bring everything along." } },
+        { "q": { "hi": "कितने दिन पहले बताएँ", "en": "How early to ask" }, "a": { "hi": "कम से कम 3 दिन पहले। सावन और पितृ पक्ष में 2 हफ़्ते पहले।", "en": "At least 3 days before. In Sawan and Pitru Paksha, 2 weeks." } }
+      ],
+      "photos": [],
+      "links": [],
+      "contact": { "whatsapp": null, "phone": null }
+    },
+    {
+      "slug": "somshekhar-joshi",
+      "sample": true,
+      "consent": null,
+      "mark": "सो",
+      "photo": null,
+      "name": { "hi": "आचार्य सोमशेखर जोशी", "en": "Acharya Somshekhar Joshi" },
+      "title": { "hi": "विवाह, उपनयन और वास्तु शांति", "en": "Weddings, upanayan and vastu shanti" },
+      "city": { "hi": "पुणे", "en": "Pune" },
+      "years": 15,
+      "languages": { "hi": "मराठी, हिन्दी, संस्कृत, अंग्रेज़ी", "en": "Marathi, Hindi, Sanskrit, English" },
+      "online": false,
+      "about": {
+        "hi": "मराठी और उत्तर भारतीय, दोनों रीतियों से विवाह कराते हैं। दो अलग परंपराओं के परिवार हों तो पहले दोनों घरों से मिलकर पूरा क्रम तय कर लेते हैं।",
+        "en": "Conducts weddings in both Marathi and North Indian customs. When two families follow different traditions, he meets both beforehand and settles the order of the day with them."
+      },
+      "learned": { "hi": "ऋग्वेद और कर्मकांड, पुणे की वेद पाठशाला में 7 साल", "en": "Rigveda and karmakand, 7 years at a Ved pathshala in Pune" },
+      "services": [
+        { "kind": "sanskar", "name": { "hi": "विवाह संस्कार", "en": "Wedding" }, "about": { "hi": "गणेश पूजन से सप्तपदी और विदाई तक, हर फेरे का अर्थ समझाते हुए।", "en": "From Ganesh pujan to saptapadi and vidai, with the meaning of each vow explained." }, "time": { "hi": "3 से 5 घंटे", "en": "3 to 5 hours" } },
+        { "kind": "sanskar", "name": { "hi": "उपनयन (मुंज)", "en": "Upanayan (munj)" }, "about": { "hi": "यज्ञोपवीत संस्कार, गायत्री दीक्षा के साथ।", "en": "The sacred thread ceremony, with the Gayatri diksha." }, "time": { "hi": "लगभग 4 घंटे", "en": "About 4 hours" } },
+        { "kind": "griha", "name": { "hi": "गृह प्रवेश और वास्तु शांति", "en": "Griha pravesh and vastu shanti" }, "about": { "hi": "नए घर में कलश स्थापना, वास्तु पूजन और हवन।", "en": "Kalash sthapana, vastu pujan and a havan in the new home." }, "time": { "hi": "लगभग 3 घंटे", "en": "About 3 hours" } },
+        { "kind": "puja", "name": { "hi": "गणपति स्थापना", "en": "Ganpati sthapana" }, "about": { "hi": "प्राण प्रतिष्ठा, षोडशोपचार पूजा और विसर्जन की विधि।", "en": "Pran pratishtha, the sixteen-step puja, and the visarjan." }, "time": { "hi": "लगभग 1 घंटा", "en": "About 1 hour" } }
+      ],
+      "visit": { "address": { "hi": "सदाशिव पेठ, पुणे", "en": "Sadashiv Peth, Pune" }, "hours": { "hi": "सोमवार से शनिवार, शाम 5 से 8", "en": "Monday to Saturday, 5 to 8 pm" }, "map": null },
+      "areas": { "hi": "पुणे, पिंपरी-चिंचवड़, मुंबई और नासिक", "en": "Pune, Pimpri-Chinchwad, Mumbai and Nashik" },
+      "know": [
+        { "q": { "hi": "विवाह का मुहूर्त", "en": "Wedding muhurat" }, "a": { "hi": "दोनों परिवारों के पंचांग देखकर साथ में तय करते हैं।", "en": "Settled together, after looking at both families' panchang." } },
+        { "q": { "hi": "कितने दिन पहले बताएँ", "en": "How early to ask" }, "a": { "hi": "विवाह के लिए 2 महीने, गृह प्रवेश के लिए 1 हफ़्ता।", "en": "2 months for a wedding, 1 week for a griha pravesh." } }
+      ],
+      "photos": [],
+      "links": [],
+      "contact": { "whatsapp": null, "phone": null }
+    },
+    {
+      "slug": "medhatithi-shukla",
+      "sample": true,
+      "consent": null,
+      "mark": "मे",
+      "photo": null,
+      "name": { "hi": "ज्योतिषाचार्य मेधातिथि शुक्ल", "en": "Jyotishacharya Medhatithi Shukla" },
+      "title": { "hi": "कुंडली, मिलान और मुहूर्त", "en": "Kundali, matching and muhurat" },
+      "city": { "hi": "उज्जैन", "en": "Ujjain" },
+      "years": 30,
+      "languages": { "hi": "हिन्दी, संस्कृत, अंग्रेज़ी", "en": "Hindi, Sanskrit, English" },
+      "online": true,
+      "about": {
+        "hi": "कुंडली सामने रखकर समझाते हैं कि कौन सी बात कहाँ से निकली। डराने वाली बातें नहीं करते; उपाय में जप, दान और पूजा ही बताते हैं।",
+        "en": "Keeps the kundali open between you and shows where each reading comes from. No frightening talk; the remedies he suggests are jap, daan and puja."
+      },
+      "learned": { "hi": "ज्योतिष में आचार्य, उज्जैन", "en": "Acharya in Jyotish, Ujjain" },
+      "services": [
+        { "kind": "jyotish", "name": { "hi": "जन्म कुंडली परामर्श", "en": "Birth chart consultation" }, "about": { "hi": "लग्न, दशा और गोचर देखकर आपके सवालों पर बात। फ़ोन या वीडियो पर भी।", "en": "Your questions, answered from the lagna, dasha and transits. Also by phone or video." }, "time": { "hi": "45 मिनट", "en": "45 minutes" } },
+        { "kind": "jyotish", "name": { "hi": "कुंडली मिलान", "en": "Kundali matching" }, "about": { "hi": "विवाह से पहले गुण मिलान और मांगलिक विचार।", "en": "Guna milan and the Manglik question, before a wedding is fixed." }, "time": { "hi": "45 मिनट", "en": "45 minutes" } },
+        { "kind": "jyotish", "name": { "hi": "मुहूर्त निकालना", "en": "Finding a muhurat" }, "about": { "hi": "विवाह, गृह प्रवेश, नामकरण या नए काम के लिए।", "en": "For a wedding, griha pravesh, naming or a new venture." }, "time": { "hi": "1 से 2 दिन में", "en": "In 1 to 2 days" } },
+        { "kind": "puja", "name": { "hi": "नवग्रह शांति पूजा", "en": "Navagraha shanti puja" }, "about": { "hi": "नौ ग्रहों का पूजन, जप और छोटा हवन।", "en": "Worship of the nine grahas, with jap and a small havan." }, "time": { "hi": "लगभग 3 घंटे", "en": "About 3 hours" } }
+      ],
+      "visit": { "address": { "hi": "महाकाल मन्दिर के पास, उज्जैन", "en": "Near Mahakal temple, Ujjain" }, "hours": { "hi": "रोज़, सुबह 10 से 1 और शाम 5 से 8; पहले समय ले लें", "en": "Every day, 10 am to 1 pm and 5 to 8 pm, by appointment" }, "map": null },
+      "areas": { "hi": "उज्जैन, इंदौर और देवास; परामर्श कहीं से भी, ऑनलाइन", "en": "Ujjain, Indore and Dewas; consultations online from anywhere" },
+      "know": [
+        { "q": { "hi": "क्या साथ रखें", "en": "What to keep ready" }, "a": { "hi": "जन्म की तारीख, समय और स्थान। समय पक्का न हो तो भी बता दें।", "en": "Date, time and place of birth. If the time is uncertain, say so." } },
+        { "q": { "hi": "ऑनलाइन परामर्श", "en": "Online consultation" }, "a": { "hi": "फ़ोन या वीडियो कॉल पर, पहले से तय समय पर।", "en": "By phone or video call, at a time fixed in advance." } }
+      ],
+      "photos": [],
+      "links": [],
+      "contact": { "whatsapp": null, "phone": null }
+    },
+    {
+      "slug": "shrutkirti-shastri",
+      "sample": true,
+      "consent": null,
+      "mark": "श्रु",
+      "photo": null,
+      "name": { "hi": "विदुषी श्रुतकीर्ति शास्त्री", "en": "Vidushi Shrutkirti Shastri" },
+      "title": { "hi": "नामकरण, पाठ और घर की पूजा", "en": "Naming ceremonies, path and home pujas" },
+      "city": { "hi": "जयपुर", "en": "Jaipur" },
+      "years": 12,
+      "languages": { "hi": "हिन्दी, संस्कृत, राजस्थानी", "en": "Hindi, Sanskrit, Rajasthani" },
+      "online": true,
+      "about": {
+        "hi": "छोटे परिवारों के लिए सरल, पूरी विधि से पूजा कराती हैं। सुंदरकांड और दुर्गा सप्तशती के पाठ में घर के सब लोग साथ पढ़ें, यही उनका तरीका है।",
+        "en": "Conducts simple, complete pujas for small families. At her Sundarkand and Durga Saptashati path, everyone in the house reads along."
+      },
+      "learned": { "hi": "संस्कृत में शास्त्री, जयपुर", "en": "Shastri in Sanskrit, Jaipur" },
+      "services": [
+        { "kind": "sanskar", "name": { "hi": "नामकरण संस्कार", "en": "Namkaran (naming)" }, "about": { "hi": "नक्षत्र के अक्षर से नाम, पूजन और छोटा हवन।", "en": "A name from the nakshatra syllable, with a puja and a small havan." }, "time": { "hi": "लगभग डेढ़ घंटा", "en": "About 1½ hours" } },
+        { "kind": "sanskar", "name": { "hi": "अन्नप्राशन और मुंडन", "en": "Annaprashan and mundan" }, "about": { "hi": "बच्चे के पहले अन्न और मुंडन की विधि।", "en": "The rites for a child's first grain and first haircut." }, "time": { "hi": "लगभग 1 घंटा", "en": "About 1 hour" } },
+        { "kind": "path", "name": { "hi": "सुंदरकांड पाठ", "en": "Sundarkand path" }, "about": { "hi": "पूरे परिवार के साथ संगीतमय पाठ, हनुमान जी की आरती के साथ।", "en": "Sung with the whole family, closing with Hanuman ji's aarti." }, "time": { "hi": "लगभग 3 घंटे", "en": "About 3 hours" } },
+        { "kind": "path", "name": { "hi": "दुर्गा सप्तशती पाठ", "en": "Durga Saptashati path" }, "about": { "hi": "नवरात्रि में कलश स्थापना से कन्या पूजन तक।", "en": "In Navratri, from kalash sthapana to kanya pujan." }, "time": { "hi": "9 दिन या 1 दिन", "en": "9 days or 1 day" } }
+      ],
+      "visit": { "address": { "hi": "गोविंद देव जी मन्दिर के पास, जयपुर", "en": "Near Govind Dev Ji temple, Jaipur" }, "hours": { "hi": "मंगलवार से रविवार, सुबह 9 से 12", "en": "Tuesday to Sunday, 9 am to 12 noon" }, "map": null },
+      "areas": { "hi": "जयपुर, अजमेर और टोंक", "en": "Jaipur, Ajmer and Tonk" },
+      "know": [
+        { "q": { "hi": "पाठ की पुस्तकें", "en": "Books for the path" }, "a": { "hi": "सबके लिए साथ लाती हैं, ताकि घर के लोग साथ पढ़ सकें।", "en": "She brings enough copies for the family to read along." } },
+        { "q": { "hi": "कितने दिन पहले बताएँ", "en": "How early to ask" }, "a": { "hi": "5 दिन पहले। नवरात्रि के लिए 1 महीना पहले।", "en": "5 days before. For Navratri, 1 month." } }
+      ],
+      "photos": [],
+      "links": [],
+      "contact": { "whatsapp": null, "phone": null }
+    },
+    {
+      "slug": "yagyadatt-bhatt",
+      "sample": true,
+      "consent": null,
+      "mark": "य",
+      "photo": null,
+      "name": { "hi": "पं. यज्ञदत्त भट्ट", "en": "Pt. Yagyadatt Bhatt" },
+      "title": { "hi": "यज्ञ, गंगा पूजन और पितृ कर्म", "en": "Yagya, Ganga pujan and pitru karma" },
+      "city": { "hi": "हरिद्वार", "en": "Haridwar" },
+      "years": 25,
+      "languages": { "hi": "हिन्दी, संस्कृत, गढ़वाली", "en": "Hindi, Sanskrit, Garhwali" },
+      "online": false,
+      "about": {
+        "hi": "हरिद्वार आने वाले परिवारों के लिए घाट पर पूजन और पितृ कर्म कराते हैं। दूर से आने वालों को पहले ही बता देते हैं कि क्या लाना है और कितना समय लगेगा।",
+        "en": "Conducts pujan and pitru karma on the ghat for families who travel to Haridwar. He tells them beforehand what to bring and how long it will take."
+      },
+      "learned": { "hi": "कर्मकांड, हरिद्वार के गुरुकुल में 6 साल", "en": "Karmakand, 6 years at a gurukul in Haridwar" },
+      "services": [
+        { "kind": "havan", "name": { "hi": "गायत्री यज्ञ", "en": "Gayatri yagya" }, "about": { "hi": "घर, आश्रम या संस्था में, एक कुंड से पाँच कुंड तक।", "en": "At a home, ashram or institution, with one to five kunds." }, "time": { "hi": "2 से 4 घंटे", "en": "2 to 4 hours" } },
+        { "kind": "havan", "name": { "hi": "नवचंडी यज्ञ", "en": "Navchandi yagya" }, "about": { "hi": "दुर्गा सप्तशती के पाठ और हवन के साथ।", "en": "With Durga Saptashati path and havan." }, "time": { "hi": "1 से 2 दिन", "en": "1 to 2 days" } },
+        { "kind": "pitru", "name": { "hi": "अस्थि विसर्जन और तर्पण", "en": "Asthi visarjan and tarpan" }, "about": { "hi": "गंगा तट पर पूरी विधि से, शांत और बिना जल्दबाज़ी के।", "en": "On the bank of the Ganga, complete and unhurried." }, "time": { "hi": "लगभग 2 घंटे", "en": "About 2 hours" } },
+        { "kind": "puja", "name": { "hi": "गंगा पूजन", "en": "Ganga pujan" }, "about": { "hi": "परिवार के साथ घाट पर पूजन और दीपदान।", "en": "Pujan on the ghat with your family, and deepdaan." }, "time": { "hi": "लगभग 1 घंटा", "en": "About 1 hour" } }
+      ],
+      "visit": { "address": { "hi": "हर की पौड़ी के पास, हरिद्वार", "en": "Near Har Ki Pauri, Haridwar" }, "hours": { "hi": "रोज़, सुबह 6 से 12", "en": "Every day, 6 am to 12 noon" }, "map": null },
+      "areas": { "hi": "हरिद्वार, ऋषिकेश और देहरादून", "en": "Haridwar, Rishikesh and Dehradun" },
+      "know": [
+        { "q": { "hi": "बाहर से आने वालों के लिए", "en": "If you are travelling" }, "a": { "hi": "पहुँचने का दिन और लोगों की संख्या पहले बता दें।", "en": "Tell him your arrival day and how many of you are coming." } },
+        { "q": { "hi": "पूजा की सामग्री", "en": "Puja samagri" }, "a": { "hi": "घाट पर सब व्यवस्था हो जाती है।", "en": "Everything is arranged at the ghat." } }
+      ],
+      "photos": [],
+      "links": [],
+      "contact": { "whatsapp": null, "phone": null }
+    },
+    {
+      "slug": "dhruvdhar-mishra",
+      "sample": true,
+      "consent": null,
+      "mark": "ध्रु",
+      "photo": null,
+      "name": { "hi": "पं. ध्रुवधर मिश्र", "en": "Pt. Dhruvdhar Mishra" },
+      "title": { "hi": "गृह प्रवेश, भूमि पूजन और हवन", "en": "Griha pravesh, bhoomi pujan and havan" },
+      "city": { "hi": "दिल्ली", "en": "Delhi" },
+      "years": 18,
+      "languages": { "hi": "हिन्दी, संस्कृत, मैथिली", "en": "Hindi, Sanskrit, Maithili" },
+      "online": true,
+      "about": {
+        "hi": "फ़्लैट और छोटे घरों में पूजा की जगह, धुएँ और समय का ध्यान रखकर पूरी विधि कराते हैं। दफ़्तर और दुकान के शुभारंभ की पूजा भी।",
+        "en": "Fits the complete rite to flats and small homes, minding the space, the smoke and the clock. Also conducts opening pujas for offices and shops."
+      },
+      "learned": { "hi": "कर्मकांड और ज्योतिष, दरभंगा", "en": "Karmakand and jyotish, Darbhanga" },
+      "services": [
+        { "kind": "griha", "name": { "hi": "गृह प्रवेश", "en": "Griha pravesh" }, "about": { "hi": "द्वार पूजन, कलश स्थापना, वास्तु पूजन और हवन।", "en": "Dwar pujan, kalash sthapana, vastu pujan and havan." }, "time": { "hi": "लगभग 3 घंटे", "en": "About 3 hours" } },
+        { "kind": "griha", "name": { "hi": "भूमि पूजन", "en": "Bhoomi pujan" }, "about": { "hi": "निर्माण शुरू होने से पहले भूमि और नींव का पूजन।", "en": "Worship of the land and foundation before building begins." }, "time": { "hi": "लगभग डेढ़ घंटा", "en": "About 1½ hours" } },
+        { "kind": "havan", "name": { "hi": "दुकान और दफ़्तर का हवन", "en": "Shop and office havan" }, "about": { "hi": "शुभारंभ या नए साल पर लक्ष्मी-गणेश पूजन के साथ।", "en": "For an opening or a new year, with Lakshmi-Ganesh pujan." }, "time": { "hi": "लगभग डेढ़ घंटा", "en": "About 1½ hours" } },
+        { "kind": "jyotish", "name": { "hi": "गृह प्रवेश का मुहूर्त", "en": "Griha pravesh muhurat" }, "about": { "hi": "पंचांग और आपकी सुविधा, दोनों देखकर तारीख।", "en": "A date that suits both the panchang and your family." }, "time": { "hi": "1 दिन में", "en": "Within 1 day" } }
+      ],
+      "visit": { "address": { "hi": "लक्ष्मी नगर, दिल्ली", "en": "Laxmi Nagar, Delhi" }, "hours": { "hi": "रोज़, शाम 6 से 9", "en": "Every day, 6 to 9 pm" }, "map": null },
+      "areas": { "hi": "दिल्ली, नोएडा, गुरुग्राम और ग़ाज़ियाबाद", "en": "Delhi, Noida, Gurugram and Ghaziabad" },
+      "know": [
+        { "q": { "hi": "फ़्लैट में हवन", "en": "Havan in a flat" }, "a": { "hi": "छोटा कुंड साथ लाते हैं, धुआँ कम रहता है।", "en": "He brings a small kund that keeps the smoke low." } },
+        { "q": { "hi": "कितने दिन पहले बताएँ", "en": "How early to ask" }, "a": { "hi": "4 दिन पहले। शुभ मुहूर्त वाले दिनों में 2 हफ़्ते।", "en": "4 days before. 2 weeks for popular muhurat dates." } }
+      ],
+      "photos": [],
+      "links": [],
+      "contact": { "whatsapp": null, "phone": null }
+    }
+  ]
+}

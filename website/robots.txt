@@ -3,8 +3,9 @@ Allow: /
 # The visit counter and function source are not pages.
 Disallow: /api/
 Disallow: /stats/
-# Unlisted page, open by its address only (like /stats/).
+# Unlisted pages, open by their address only (like /stats/).
 Disallow: /gauseva/
+Disallow: /pandit/
 Disallow: /functions/
 Disallow: /.netlify/
 
