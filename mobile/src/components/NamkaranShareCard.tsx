@@ -3,15 +3,20 @@ import { StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 
 import type { Lang } from '@/data/gita/language';
+import { NAKSHATRA_NAMES_EN, NAKSHATRA_NAMES_HI, RASHI_NAMES_EN, RASHI_NAMES_HI } from '@/panchang/names';
 import type { NamkaranShareModel } from '@/panchang/namkaranShare';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
+import { namkaranSound } from '@/panchang/namkaranDisplay';
 import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang } from '@/utils/localize';
 import { pillTextStyle, scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 
 export default function NamkaranShareCard({ width, lang, model }: { width: number; lang: Lang; model: NamkaranShareModel }) {
   const { colors, radii, typography } = useTheme();
+  const traditional = lang === 'hi' || lang === 'en';
+  const star = NAKSHATRA_NAMES_HI.findIndex(n => n === model.nakshatraHi);
+  const sign = RASHI_NAMES_HI.findIndex(n => n === model.rashiHi);
   const shown = model.shortlistNames?.slice(0, 5) ?? [];
   const overflow = (model.shortlistNames?.length ?? 0) - shown.length;
   return (
@@ -22,11 +27,11 @@ export default function NamkaranShareCard({ width, lang, model }: { width: numbe
           box at 54 pt, which slices an above-shirorekha matra (design.md §3.0).
           The flex spacer below absorbs the few points this adds. */}
       <Text style={{ color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 54 }}>
-        {model.syllables.map((value) => value.hi).join(' · ')}
+        {model.syllables.map((value) => namkaranSound(lang, value.hi)).join(' · ')}
       </Text>
       <Text style={[styles.aid, { color: colors.inkMuted }]}>{model.syllables.map((value) => value.latin).join(' · ')}</Text>
       <Text style={{ color: colors.ink, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 13, lineHeight: 20, textAlign: 'center', marginTop: 10 }}>
-        {model.nakshatraHi} · {dynamicLabel(lang, `पद ${model.pada}`, `Pada ${model.pada}`, 'pada', model.pada)} · {model.rashiHi}
+        {traditional || star < 0 ? model.nakshatraHi : contentByLang(lang, model.nakshatraHi, NAKSHATRA_NAMES_EN[star])} · {dynamicLabel(lang, `पद ${model.pada}`, `Pada ${model.pada}`, 'pada', model.pada)} · {traditional || sign < 0 ? model.rashiHi : contentByLang(lang, model.rashiHi, RASHI_NAMES_EN[sign])}
       </Text>
       {shown.length ? (
         <View style={[styles.shortlist, { borderColor: colors.divider }]}>
@@ -36,7 +41,7 @@ export default function NamkaranShareCard({ width, lang, model }: { width: numbe
         </View>
       ) : null}
       <View style={{ flex: 1 }} />
-      <Text style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 10, lineHeight: 15, textAlign: 'center' }}>{model.conventionNote}</Text>
+      <Text style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 10, lineHeight: 15, textAlign: 'center' }}>{traditional ? model.conventionNote : contentByLang(lang, model.conventionNote, 'Lahiri method · Traditional guidance')}</Text>
     </LinearGradient>
   );
 }

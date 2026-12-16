@@ -3,22 +3,17 @@ import type { DashaGuide, GuideText } from '@/panchang/dashaGuide';
 import { BHAVA_PLAIN } from '@/panchang/grahaReadingContent';
 import { GRAHA_NAMES_EN, GRAHA_NAMES_HI } from '@/panchang/kundali';
 import { periodName, regionalBhava, regionalGrahaName, regionalSign, regionalStrength } from './regionalGrahaFacts';
+import { monthNames } from './regionalCalendar';
 import { regionalHouses } from './regionalNarrative';
 
 type Regional = Exclude<Lang, 'hi' | 'en'>;
 const index = { gu: 0, kn: 1, mr: 2, te: 3 } as const;
-const months = {
-  gu: 'જાન્યુઆરી ફેબ્રુઆરી માર્ચ એપ્રિલ મે જૂન જુલાઈ ઑગસ્ટ સપ્ટેમ્બર ઑક્ટોબર નવેમ્બર ડિસેમ્બર',
-  kn: 'ಜನವರಿ ಫೆಬ್ರವರಿ ಮಾರ್ಚ್ ಏಪ್ರಿಲ್ ಮೇ ಜೂನ್ ಜುಲೈ ಆಗಸ್ಟ್ ಸೆಪ್ಟೆಂಬರ್ ಅಕ್ಟೋಬರ್ ನವೆಂಬರ್ ಡಿಸೆಂಬರ್',
-  mr: 'जानेवारी फेब्रुवारी मार्च एप्रिल मे जून जुलै ऑगस्ट सप्टेंबर ऑक्टोबर नोव्हेंबर डिसेंबर',
-  te: 'జనవరి ఫిబ్రవరి మార్చి ఏప్రిల్ మే జూన్ జూలై ఆగస్టు సెప్టెంబర్ అక్టోబర్ నవంబర్ డిసెంబర్',
-};
 const englishMonths = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 
 // Only the guide's already-rounded spans and already-local IST dates enter
 // these two formatters. No device calendar, time zone or new clock read.
 export function dateLabel(lang: Regional, range: string) {
-  return range.replace(/\b[A-Z][a-z]{2}\b/g, m => months[lang].split(' ')[englishMonths.indexOf(m)] ?? m);
+  return range.replace(/\b[A-Z][a-z]{2}\b/g, m => monthNames[lang][englishMonths.indexOf(m)] ?? m);
 }
 
 export function spanLabel(lang: Regional, span: string) {

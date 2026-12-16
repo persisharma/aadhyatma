@@ -275,11 +275,39 @@ and reference against the manuscript. Its doha is still inserted from Hindi.
   Checked ordered basis labels, spoken titles and dates. The synthetic
   phase matrix hit all five tones and both next-period transitions.
   Separate component tests cover opening and closing the evidence.
-- Remaining screen review includes Guna Milan's conditional findings,
-  classification and share text, other untranslated conditional labels,
-  and native visual comparison. Android enlarged Sanatan stopped at
-  the search field on 15948f6. Confirm the revised first swipe reaches
-  the Dikpal collection in the same language and size journey.
+- Compared the eight Guna Milan explanations, classification names,
+  bands, warning and cancellation cases, unknown-time wording and
+  share privacy notice. Matched all 27 birth stars and 12 signs to the
+  same names used for the report. The finding label now uses the koota
+  name instead of the lower-case internal ID. Checked 11,664 synthetic
+  longitude pairs for the four score bands, both Bhakoot outcomes, Nadi,
+  and privacy of the score-only share model. Added four-language screen
+  tests for the saved form, finding, expanded Tara row and share preview.
+- Compared the loading, retry and privacy messages for chart, report,
+  transit, question and Moon-sign guidance. Checked both forms of the
+  share title and caption for each sign, plus both saved-person limits.
+  Kept the stable English person and date controls and the civil date key.
+  The displayed month, weekday and chip text use regional spellings.
+  The chip check caught a missing anusvara in Kannada November. Rechecked
+  all 48 regional months and 28 weekday labels. Preserved the separate
+  Latin directory names. Refined the ninth-house Telugu Mars advice
+  against the English distinction between conviction and imposition.
+- Compared the Hindi and English meanings of all 17 development names
+  across the 27 Namkaran shards. Added the four readings inside the
+  seven nonempty shards, preserving the original spellings, copy value,
+  Latin pronunciation and Sanskrit roots. Rebuilt the count index with
+  identical output. Checked the 108 cells including all four dual sounds
+  in Shravana, the 17 meanings, nine-cell sign groups, the two privacy
+  messages and the share allow-list with and without names. Only literal
+  sounds change script. The convention and corpus remain unverified
+  development fixtures, with the release gate unchanged.
+- The eb71c88 enlarged Android check stopped at setup. Both Maestro's
+  hierarchy and step 008 screenshot show a Pixel Launcher failure dialog
+  over the loaded language sheet. The new swipe is still unverified.
+- Remaining conditional review covers the saved Jyotish landing readings,
+  the gallery lessons, and chart and sign picker prompts outside stable
+  journey selectors. Preserve the English selectors for the calendar,
+  person switcher, tool tiles and share preview.
 
 ## Other review
 

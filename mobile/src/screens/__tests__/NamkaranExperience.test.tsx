@@ -301,6 +301,37 @@ test('name detail carries both meanings and allows copying only the candidate na
   await unmountFlatListTree(tree);
 });
 
+test.each([
+  ['gu', 'કે', 'ભગવાન વિષ્ણુ-કૃષ્ણનું એક નામ', 'પુનર્વસુ'],
+  ['kn', 'ಕೇ', 'ಭಗವಾನ್ ವಿಷ್ಣು-ಕೃಷ್ಣನ ಒಂದು ಹೆಸರು', 'ಪುನರ್ವಸು'],
+  ['mr', 'के', 'भगवान विष्णू-कृष्णाचे एक नाव', 'पुनर्वसू'],
+  ['te', 'కే', 'విష్ణుమూర్తి, శ్రీకృష్ణుడి పేర్లలో ఒకటి', 'పునర్వసు'],
+] as const)('shows the %s sound, star and name meaning in the list and details', async (lang, sound, meaning, star) => {
+  const basis = { kind: 'manual', nakshatraIndex: 6, pada: 1 } as const;
+  mockComputeState = { status: 'result', result: calculateNamkaran(basis) };
+  let tree!: TestRenderer.ReactTestRenderer;
+  await act(async () => {
+    tree = TestRenderer.create(
+      <GitaLanguageProvider initialLang={lang}><ShareProvider>
+        <NamkaranResultScreen navigation={mockNavigation as any}
+          route={{ key: 'NamkaranResult-regional', name: 'NamkaranResult', params: { basis } } as any} />
+      </ShareProvider></GitaLanguageProvider>
+    );
+    await Promise.resolve();
+    await Promise.resolve();
+  });
+  expect(tree.root.findAllByType(Text).some(t => t.props.children === sound)).toBe(true);
+  expect(textOf(tree)).toContain(star);
+  expect(textOf(tree)).toContain(meaning);
+  await act(async () => {
+    tree.root.findByProps({ accessibilityLabel: 'Open name Keshav. A name of Vishnu-Krishna' }).props.onPress();
+  });
+  expect(tree.root.findAllByType(Text).some(t => t.props.children === meaning)).toBe(true);
+  expect(textOf(tree)).toContain('A name of Vishnu-Krishna');
+  expect(tree.root.findByProps({ accessibilityLabel: 'Copy Keshav name' })).toBeTruthy();
+  await unmountFlatListTree(tree);
+});
+
 test('an empty filter combination is recoverable instead of a dead-end', async () => {
   mockComputeState = { status: 'result', result: calculateNamkaran({ kind: 'manual', nakshatraIndex: 6, pada: 1 }) };
   let tree!: TestRenderer.ReactTestRenderer;

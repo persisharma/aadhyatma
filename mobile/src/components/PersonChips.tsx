@@ -18,6 +18,8 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { Lang } from '@/data/gita/language';
 import type { PersonProfile } from '@/panchang/birthProfiles';
 import { useTheme } from '@/theme/ThemeContext';
+import { birthDateText } from '@/utils/regionalCalendar';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang } from '@/utils/localize';
 import { indicSafeTag, pillTextStyle, scriptTitleFont } from '@/utils/langType';
 
@@ -36,6 +38,20 @@ export function personLabel(person: PersonProfile): string {
     month: 'short',
     year: 'numeric',
   }).format(new Date(`${person.date}T00:00:00.000Z`));
+}
+
+// Both surfaces use the same count. Only the chart form offers removal.
+export function personLimitText(lang: Lang, hi: string, en: string) {
+  const count = /^Up to (\d+) people can be saved\./.exec(en)?.[1];
+  if (count) {
+    const shortHi = `${count} लोग तक सहेजे जा सकते हैं।`;
+    const shortEn = `Up to ${count} people can be saved.`;
+    if (hi === shortHi && en === shortEn) return dynamicLabel(lang, hi, en, 'capacity', count);
+    if (hi === shortHi + ' नया जोड़ने के लिए किसी को हटाएँ।' && en === shortEn + ' Remove someone to add another.') {
+      return dynamicLabel(lang, hi, en, 'limit', count);
+    }
+  }
+  return contentByLang(lang, hi, en);
 }
 
 export default function PersonChips({
@@ -143,7 +159,7 @@ export default function PersonChips({
                   fontSize: 14,
                 }}
               >
-                {label}
+                {person.name?.trim() || lang === 'hi' || lang === 'en' ? label : birthDateText(person.date, lang)}
               </Text>
             </Pressable>
           );
@@ -182,7 +198,7 @@ export default function PersonChips({
           maxFontSizeMultiplier={CHIP_FONT_CAP}
           style={[styles.full, { color: colors.inkMuted }]}
         >
-          {contentByLang(lang, fullMessageHi, fullMessageEn)}
+          {personLimitText(lang, fullMessageHi, fullMessageEn)}
         </Text>
       ) : null}
     </View>

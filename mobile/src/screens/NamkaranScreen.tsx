@@ -23,6 +23,7 @@ import {
 } from '@/panchang/namkaranState';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
+import { namkaranSound } from '@/panchang/namkaranDisplay';
 import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, meaningByLang } from '@/utils/localize';
 import { pillTextStyle, scriptBodyFont, scriptTitleFont } from '@/utils/langType';
@@ -145,7 +146,7 @@ export default function NamkaranScreen({ navigation }: Props) {
                   <Text style={{ color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 22 }}>{contentByLang(lang, NAKSHATRA_NAMES_HI[selectedNakshatra], NAKSHATRA_NAMES_EN[selectedNakshatra])}</Text>
                   {[1, 2, 3, 4].map((pada) => {
                     const entry = CHARANA_TABLE[selectedNakshatra * 4 + pada - 1];
-                    return <BrowseDoor key={pada} glyph={entry.syllables[0].hi} titleHi={`पद ${pada}`} titleEn={`Pada ${pada}`} bodyHi={entry.syllables.map((value) => value.hi).join(' · ')} bodyEn={entry.syllables.map((value) => value.latin).join(' · ')} onPress={() => openManual(selectedNakshatra, pada as 1 | 2 | 3 | 4)} />;
+                    return <BrowseDoor key={pada} pada={pada} glyph={entry.syllables[0].hi} titleHi={`पद ${pada}`} titleEn={`Pada ${pada}`} bodyHi={entry.syllables.map((value) => value.hi).join(' · ')} bodyEn={entry.syllables.map((value) => value.latin).join(' · ')} onPress={() => openManual(selectedNakshatra, pada as 1 | 2 | 3 | 4)} />;
                   })}
                 </>
               )}
@@ -185,14 +186,15 @@ export default function NamkaranScreen({ navigation }: Props) {
   );
 }
 
-type BrowseDoorProps = { titleHi: string; titleEn: string; bodyHi: string; bodyEn: string; onPress: () => void } & (
+type BrowseDoorProps = { pada?: number; titleHi: string; titleEn: string; bodyHi: string; bodyEn: string; onPress: () => void } & (
   { icon: 'nakshatra' | 'rashi'; glyph?: never } | { glyph: string; icon?: never }
 );
 
-function BrowseDoor({ glyph, icon, titleHi, titleEn, bodyHi, bodyEn, onPress }: BrowseDoorProps) {
+function BrowseDoor({ glyph, icon, pada, titleHi, titleEn, bodyHi, bodyEn, onPress }: BrowseDoorProps) {
   const { colors, typography } = useTheme();
   const { lang } = useGitaLanguage();
-  return <ListCard leading={<CardThumb>{icon ? <StoryIcon name={icon} size={40} /> : <Text maxFontSizeMultiplier={1.25} style={{ color: colors.saffronDeep, fontFamily: fontFamilies.devanagariBold, fontSize: glyph.length > 2 ? 12 : 18 }}>{glyph}</Text>}</CardThumb>} onPress={onPress} accessibilityLabel={`${titleEn}. ${bodyEn}`}><Text maxFontSizeMultiplier={1.25} style={{ color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 16 }}>{contentByLang(lang, titleHi, titleEn)}</Text><Text maxFontSizeMultiplier={1.25} numberOfLines={2} style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 11, lineHeight: 17, marginTop: 3 }}>{meaningByLang(lang, bodyHi, bodyEn)}</Text></ListCard>;
+  return <ListCard leading={<CardThumb>{icon ? <StoryIcon name={icon} size={40} /> : <Text maxFontSizeMultiplier={1.25} style={{ color: colors.saffronDeep, fontFamily: lang === 'en' || lang === 'hi' ? fontFamilies.devanagariBold : scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: glyph.length > 2 ? 12 : 18 }}>{namkaranSound(lang, glyph)}</Text>}</CardThumb>} onPress={onPress} accessibilityLabel={`${titleEn}. ${bodyEn}`}><Text maxFontSizeMultiplier={1.25} style={{ color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 16 }}>{pada !== undefined
+    ? dynamicLabel(lang, titleHi, titleEn, 'pada', pada) : contentByLang(lang, titleHi, titleEn)}</Text><Text maxFontSizeMultiplier={1.25} numberOfLines={2} style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 11, lineHeight: 17, marginTop: 3 }}>{pada !== undefined && lang !== 'en' ? namkaranSound(lang, bodyHi) : meaningByLang(lang, bodyHi, bodyEn)}</Text></ListCard>;
 }
 
 const GANA_LABELS: Record<'dev' | 'manushya' | 'rakshasa', { hi: string; en: string }> = {
@@ -224,8 +226,8 @@ function NakshatraIndexGroup({ nakshatraIndex, lang, onPick }: { nakshatraIndex:
 }
 
 function PadaCell({ entry, pada, nakshatraIndex, lang, onPress }: { entry: CharanaEntry; pada: 1 | 2 | 3 | 4; nakshatraIndex: number; lang: Lang; onPress: () => void }) {
-  const { colors, radii } = useTheme();
-  const syllables = entry.syllables.map((value) => value.hi).join(' / ');
+  const { colors, radii, typography } = useTheme();
+  const syllables = entry.syllables.map((value) => namkaranSound(lang, value.hi)).join(' / ');
   const latin = entry.syllables.map((value) => value.latin).join(' / ');
   return (
     <Pressable
@@ -235,7 +237,7 @@ function PadaCell({ entry, pada, nakshatraIndex, lang, onPress }: { entry: Chara
       style={({ pressed }) => [styles.idxCell, { borderColor: colors.divider, backgroundColor: colors.parchmentSoft, borderRadius: radii.md, borderStyle: entry.thin ? 'dashed' : 'solid' }, pressed && { opacity: 0.72 }]}
     >
       <Text style={[styles.idxCellPada, { color: colors.inkMuted, fontFamily: scriptBodyFont(lang, fontFamilies.interSemiBold), letterSpacing: lang === 'en' ? 0.4 : 0 }]}>{dynamicLabel(lang, `पद ${pada}`, `Pada ${pada}`, 'pada', pada)}</Text>
-      <Text style={{ color: entry.thin ? colors.inkMuted : colors.ink, fontFamily: fontFamilies.devanagariBold, fontSize: syllables.length > 3 ? 13 : 17 }}>{syllables}</Text>
+      <Text style={{ color: entry.thin ? colors.inkMuted : colors.ink, fontFamily: lang === 'en' || lang === 'hi' ? fontFamilies.devanagariBold : scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: syllables.length > 3 ? 13 : 17 }}>{syllables}</Text>
     </Pressable>
   );
 }

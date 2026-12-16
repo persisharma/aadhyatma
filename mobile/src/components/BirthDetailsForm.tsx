@@ -5,6 +5,7 @@ import CalendarDatePicker from './CalendarDatePicker';
 import BirthTimeDialog from './BirthTimeDialog';
 import TextField from './TextField';
 import type { Lang } from '@/data/gita/language';
+import { birthDateText } from '@/utils/regionalCalendar';
 import type { GunaMilanPersonInput } from '@/panchang/gunaMilan';
 import type { PersonInputErrors } from '@/panchang/gunaMilanState';
 import { useTheme } from '@/theme/ThemeContext';
@@ -15,13 +16,6 @@ import { contentByLang, meaningByLang } from '@/utils/localize';
 import { scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 
 const TIME_PATTERN = /^([01]\d|2[0-3]):([0-5]\d)$/;
-
-function formatBirthDate(value: string): string {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
-  if (!match) return value;
-  return new Intl.DateTimeFormat('en-IN', { timeZone: 'UTC', day: '2-digit', month: 'short', year: 'numeric' })
-    .format(new Date(`${value}T00:00:00.000Z`));
-}
 
 type Props = {
   role: 'groom' | 'bride' | 'child';
@@ -108,7 +102,7 @@ export default function BirthDetailsForm({
         ]}
       >
         <Text style={{ color: value.date ? colors.ink : colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 15 }}>
-          {value.date ? formatBirthDate(value.date) : contentByLang(lang, 'तिथि चुनें', 'Select date')}
+          {value.date ? birthDateText(value.date, lang) : contentByLang(lang, 'तिथि चुनें', 'Select date')}
         </Text>
         <Text style={{ color: colors.saffronDeep, fontSize: 16 }}>▾</Text>
       </Pressable>

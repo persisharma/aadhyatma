@@ -10,7 +10,7 @@
   "nakshatraIndex": 6,
   "nakshatra": "Punarvasu",
   "names": [
-    { "id": "keshav", "hi": "केशव", "latin": "Keshav", "gender": "boy", "charanas": [24], "meaningHi": "भगवान विष्णु-कृष्ण का एक नाम", "meaningEn": "A name of Vishnu-Krishna", "root": "केशव", "deityId": "krishna", "syllableCount": 3 },
-    { "id": "ketaki", "hi": "केतकी", "latin": "Ketaki", "gender": "girl", "charanas": [24], "meaningHi": "केतकी का सुगन्धित पुष्प", "meaningEn": "The fragrant ketaki flower", "root": "केतकी", "syllableCount": 3 }
+    { "id": "keshav", "hi": "केशव", "latin": "Keshav", "gender": "boy", "charanas": [24], "meaningHi": "भगवान विष्णु-कृष्ण का एक नाम", "meaningEn": "A name of Vishnu-Krishna", "regionalMeaning": {"gu": "ભગવાન વિષ્ણુ-કૃષ્ણનું એક નામ", "kn": "ಭಗವಾನ್ ವಿಷ್ಣು-ಕೃಷ್ಣನ ಒಂದು ಹೆಸರು", "mr": "भगवान विष्णू-कृष्णाचे एक नाव", "te": "విష్ణుమూర్తి, శ్రీకృష్ణుడి పేర్లలో ఒకటి"}, "root": "केशव", "deityId": "krishna", "syllableCount": 3 },
+    { "id": "ketaki", "hi": "केतकी", "latin": "Ketaki", "gender": "girl", "charanas": [24], "meaningHi": "केतकी का सुगन्धित पुष्प", "meaningEn": "The fragrant ketaki flower", "regionalMeaning": {"gu": "કેવડાનું સુગંધી ફૂલ", "kn": "ಸುವಾಸನೆಯ ಕೇದಿಗೆ ಹೂವು", "mr": "केवड्याचे सुगंधी फूल", "te": "సువాసన వెదజల్లే మొగలి పువ్వు"}, "root": "केतकी", "syllableCount": 3 }
   ]
 }

@@ -10,9 +10,9 @@
   "nakshatraIndex": 9,
   "nakshatra": "Magha",
   "names": [
-    { "id": "madhav", "hi": "माधव", "latin": "Madhav", "gender": "boy", "charanas": [36], "meaningHi": "भगवान कृष्ण-विष्णु का एक नाम", "meaningEn": "A name of Krishna-Vishnu", "root": "माधव", "deityId": "krishna", "syllableCount": 3 },
-    { "id": "malati", "hi": "मालती", "latin": "Malati", "gender": "girl", "charanas": [36], "meaningHi": "सुगन्धित चमेली की लता", "meaningEn": "A fragrant jasmine creeper", "root": "मालती", "syllableCount": 3 },
-    { "id": "meenal", "hi": "मीनल", "latin": "Meenal", "gender": "girl", "charanas": [37], "meaningHi": "मीन से सम्बन्धित", "meaningEn": "Related to fish", "root": "मीन", "syllableCount": 3 },
-    { "id": "meera", "hi": "मीरा", "latin": "Meera", "gender": "girl", "charanas": [37], "meaningHi": "भक्त-कवयित्री मीराबाई का प्रचलित नाम", "meaningEn": "The familiar name of the devotee-poet Mirabai", "root": "मीरा", "syllableCount": 2 }
+    { "id": "madhav", "hi": "माधव", "latin": "Madhav", "gender": "boy", "charanas": [36], "meaningHi": "भगवान कृष्ण-विष्णु का एक नाम", "meaningEn": "A name of Krishna-Vishnu", "regionalMeaning": {"gu": "ભગવાન કૃષ્ણ-વિષ્ણુનું એક નામ", "kn": "ಭಗವಾನ್ ಕೃಷ್ಣ-ವಿಷ್ಣುವಿನ ಒಂದು ಹೆಸರು", "mr": "भगवान कृष्ण-विष्णूचे एक नाव", "te": "శ్రీకృష్ణుడి, విష్ణుమూర్తి పేర్లలో ఒకటి"}, "root": "माधव", "deityId": "krishna", "syllableCount": 3 },
+    { "id": "malati", "hi": "मालती", "latin": "Malati", "gender": "girl", "charanas": [36], "meaningHi": "सुगन्धित चमेली की लता", "meaningEn": "A fragrant jasmine creeper", "regionalMeaning": {"gu": "સુગંધી ચમેલીની વેલ", "kn": "ಪರಿಮಳದ ಮಲ್ಲಿಗೆ ಬಳ್ಳಿ", "mr": "सुगंधी जाईची वेल", "te": "సువాసన వెదజల్లే మల్లెతీగ"}, "root": "मालती", "syllableCount": 3 },
+    { "id": "meenal", "hi": "मीनल", "latin": "Meenal", "gender": "girl", "charanas": [37], "meaningHi": "मीन से सम्बन्धित", "meaningEn": "Related to fish", "regionalMeaning": {"gu": "માછલી સાથે સંકળાયેલું", "kn": "ಮೀನಿಗೆ ಸಂಬಂಧಿಸಿದ್ದು", "mr": "माशाशी संबंधित", "te": "చేపకు సంబంధించినది"}, "root": "मीन", "syllableCount": 3 },
+    { "id": "meera", "hi": "मीरा", "latin": "Meera", "gender": "girl", "charanas": [37], "meaningHi": "भक्त-कवयित्री मीराबाई का प्रचलित नाम", "meaningEn": "The familiar name of the devotee-poet Mirabai", "regionalMeaning": {"gu": "ભક્ત કવયિત્રી મીરાંબાઈનું પ્રચલિત નામ", "kn": "ಭಕ್ತ ಕವಯಿತ್ರಿ ಮೀರಾಬಾಯಿಯ ಪ್ರಸಿದ್ಧ ಹೆಸರು", "mr": "भक्त कवयित्री मीराबाईंचे प्रचलित नाव", "te": "భక్త కవయిత్రి మీరాబాయికి ప్రాచుర్యంలో ఉన్న పేరు"}, "root": "मीरा", "syllableCount": 2 }
   ]
 }

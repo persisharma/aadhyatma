@@ -287,8 +287,12 @@ export default function GunaMilanScreen({ navigation }: Props) {
                 <>
                   {result.flags.filter((flag) => flag.present).map((flag) => (
                     <View key={flag.id} style={[styles.flag, { backgroundColor: colors.avoidTint, borderColor: colors.avoidDeep, borderRadius: radii.md }]} accessibilityLabel={dynamicLabel(lang, `${flag.id === 'nadi' ? 'नाड़ी' : 'भकूट'} सम्बन्धी, ${flag.cancelled ? 'समर्थित निरस्तीकरण लागू' : 'कोई समर्थित निरस्तीकरण नहीं'}`, `${flag.id} finding, ${flag.cancelled ? 'supported cancellation applies' : 'no supported cancellation'}`,
-                      'finding', contentByLang(lang, flag.id === 'nadi' ? 'नाड़ी' : 'भकूट', flag.id), flag.cancelled ? pick(lang, { hi: '', en: '', gu: 'દોષભંગ લાગુ પડે છે', kn: 'ದೋಷಭಂಗ ಅನ್ವಯಿಸುತ್ತದೆ', mr: 'दोषभंग लागू आहे', te: 'దోషభంగం వర్తిస్తుంది' }) : pick(lang, { hi: '', en: '', gu: 'દોષભંગ લાગુ પડતો નથી', kn: 'ದೋಷಭಂಗ ಅನ್ವಯಿಸುವುದಿಲ್ಲ', mr: 'दोषभंग लागू नाही', te: 'దోషభంగం వర్తించదు' }))}>
-                      <Text style={{ color: colors.avoidDeep, fontFamily: fontFamilies.interSemiBold, fontSize: 12 }}>{flag.id === 'nadi' ? 'नाड़ी · Nadi' : 'भकूट · Bhakoot'}</Text>
+                      'finding', contentByLang(lang, KOOTA_COPY[flag.id].hi, KOOTA_COPY[flag.id].en), flag.cancelled ? pick(lang, { hi: '', en: '', gu: 'દોષભંગ લાગુ પડે છે', kn: 'ದೋಷಭಂಗ ಅನ್ವಯಿಸುತ್ತದೆ', mr: 'दोषभंग लागू आहे', te: 'దోషభంగం వర్తిస్తుంది' }) : pick(lang, { hi: '', en: '', gu: 'દોષભંગ લાગુ પડતો નથી', kn: 'ದೋಷಭಂಗ ಅನ್ವಯಿಸುವುದಿಲ್ಲ', mr: 'दोषभंग लागू नाही', te: 'దోషభంగం వర్తించదు' }))}>
+                      <Text style={{ color: colors.avoidDeep, fontFamily: scriptBodyFont(lang, fontFamilies.interSemiBold), fontSize: 12 }}>
+                        {lang === 'hi' || lang === 'en'
+                          ? `${KOOTA_COPY[flag.id].hi} · ${KOOTA_COPY[flag.id].en}`
+                          : contentByLang(lang, KOOTA_COPY[flag.id].hi, KOOTA_COPY[flag.id].en)}
+                      </Text>
                       <Text style={{ color: colors.avoidDeep, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 11, lineHeight: 17, marginTop: 3 }}>{flag.cancelled ? contentByLang(lang, 'पिन की गई परम्परा में समर्थित निरस्तीकरण लागू है; मूल अंक नहीं बदले गये।', 'A supported cancellation applies under the pinned convention; the base score is unchanged.') : contentByLang(lang, 'पिन की गई परम्परा में कोई समर्थित निरस्तीकरण लागू नहीं है।', 'No supported cancellation applies under the pinned convention.')}</Text>
                     </View>
                   ))}

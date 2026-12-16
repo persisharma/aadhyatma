@@ -29,6 +29,7 @@ import { useNamkaran } from '@/panchang/useNamkaran';
 import { useNamkaranShortlist } from '@/panchang/useNamkaranShortlist';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
+import { namkaranMeaning, namkaranSound } from '@/panchang/namkaranDisplay';
 import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, meaningByLang } from '@/utils/localize';
 import { indicSafeTag, pillTextStyle, scriptBodyFont, scriptTitleFont } from '@/utils/langType';
@@ -246,12 +247,12 @@ function RashiSoundsCard({ rashiIndex, lang, currentCharanas, onOpenCharana, onO
       <Text maxFontSizeMultiplier={1.25} style={{ color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 18 }}>{contentByLang(lang, RASHI_NAMES_HI[rashiIndex], RASHI_NAMES_EN[rashiIndex])}</Text>
       <View style={styles.rashiGrid}>
         {entries.map((entry) => {
-          const hi = entry.syllables.map((value) => value.hi).join(' / ');
+          const hi = entry.syllables.map((value) => namkaranSound(lang, value.hi)).join(' / ');
           const latin = entry.syllables.map((value) => value.latin).join(' / ');
           const current = currentCharanas.has(entry.charanaIndex);
           const glyphSize = hi.length > 3 ? 12 : current ? 15 : 17;
           const glyph = (
-            <Text maxFontSizeMultiplier={1.15} style={{ color: colors.saffronDeep, fontFamily: fontFamilies.devanagariBold, fontSize: glyphSize }}>{hi}</Text>
+            <Text maxFontSizeMultiplier={1.15} style={{ color: colors.saffronDeep, fontFamily: lang === 'en' || lang === 'hi' ? fontFamilies.devanagariBold : scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: glyphSize }}>{hi}</Text>
           );
           // Word + tint, never tint alone (§12): the current cell is legible in
           // greyscale by its "यही · this one" caption, not by its fill.
@@ -305,14 +306,14 @@ function RashiSoundsCard({ rashiIndex, lang, currentCharanas, onOpenCharana, onO
 function CandidateRow({ candidate, lang, onPress }: { candidate: CharanaCandidate; lang: Lang; onPress: () => void }) {
   const { colors, typography } = useTheme();
   const syllable = candidate.entry.syllables[0];
-  return <ListCard testID="namkaran-candidate-row" leading={<CardThumb><Text style={{ color: colors.saffronDeep, fontFamily: fontFamilies.devanagariBold, fontSize: 20 }}>{syllable.hi}</Text></CardThumb>} onPress={onPress} accessibilityLabel={`${formatWindow(candidate)}. ${NAKSHATRA_NAMES_EN[candidate.entry.nakshatraIndex]}, pada ${candidate.entry.pada}, ${syllable.latin}. Open namakshar.`}><Text style={[styles.window, { color: colors.saffronDeep }]}>{formatWindow(candidate)}</Text><Text style={{ color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 15 }}>{dynamicLabel(lang, `${NAKSHATRA_NAMES_HI[candidate.entry.nakshatraIndex]} · पद ${candidate.entry.pada} → ${syllable.hi}`, `${NAKSHATRA_NAMES_EN[candidate.entry.nakshatraIndex]} · Pada ${candidate.entry.pada} → ${syllable.latin}`,
-    'starPada', contentByLang(lang, NAKSHATRA_NAMES_HI[candidate.entry.nakshatraIndex], NAKSHATRA_NAMES_EN[candidate.entry.nakshatraIndex]), candidate.entry.pada, contentByLang(lang, syllable.hi, syllable.latin))}</Text></ListCard>;
+  return <ListCard testID="namkaran-candidate-row" leading={<CardThumb><Text style={{ color: colors.saffronDeep, fontFamily: lang === 'en' || lang === 'hi' ? fontFamilies.devanagariBold : scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 20 }}>{namkaranSound(lang, syllable.hi)}</Text></CardThumb>} onPress={onPress} accessibilityLabel={`${formatWindow(candidate)}. ${NAKSHATRA_NAMES_EN[candidate.entry.nakshatraIndex]}, pada ${candidate.entry.pada}, ${syllable.latin}. Open namakshar.`}><Text style={[styles.window, { color: colors.saffronDeep }]}>{formatWindow(candidate)}</Text><Text style={{ color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 15 }}>{dynamicLabel(lang, `${NAKSHATRA_NAMES_HI[candidate.entry.nakshatraIndex]} · पद ${candidate.entry.pada} → ${syllable.hi}`, `${NAKSHATRA_NAMES_EN[candidate.entry.nakshatraIndex]} · Pada ${candidate.entry.pada} → ${syllable.latin}`,
+    'starPada', contentByLang(lang, NAKSHATRA_NAMES_HI[candidate.entry.nakshatraIndex], NAKSHATRA_NAMES_EN[candidate.entry.nakshatraIndex]), candidate.entry.pada, namkaranSound(lang, syllable.hi))}</Text></ListCard>;
 }
 
 function NameRow({ name, lang, shortlisted, onOpen, onToggle }: { name: NameRecord; lang: Lang; shortlisted: boolean; onOpen: () => void; onToggle: () => void }) {
   const { colors, typography } = useTheme();
   return <View style={styles.nameRow}>
-    <ListCard leading={<CardThumb><Text maxFontSizeMultiplier={1.25} style={[styles.thumbText, { color: colors.saffronDeep }]}>{name.hi.slice(0, 1)}</Text></CardThumb>} onPress={onOpen} accessibilityLabel={`Open name ${name.latin}. ${name.meaningEn}`} right={<View style={styles.starSpace} />} style={shortlisted ? styles.shortlistedRow : undefined}><Text maxFontSizeMultiplier={1.25} numberOfLines={1} style={{ color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 17 }}>{name.hi}</Text><Text maxFontSizeMultiplier={1.25} numberOfLines={2} style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 11, lineHeight: 17 }}>{name.latin} · {meaningByLang(lang, name.meaningHi, name.meaningEn)}</Text></ListCard>
+    <ListCard leading={<CardThumb><Text maxFontSizeMultiplier={1.25} style={[styles.thumbText, { fontFamily: lang === 'en' || lang === 'hi' ? fontFamilies.devanagariBold : scriptTitleFont(lang, typography.readerTitle.fontFamily), color: colors.saffronDeep }]}>{namkaranSound(lang, name.hi.slice(0, 1))}</Text></CardThumb>} onPress={onOpen} accessibilityLabel={`Open name ${name.latin}. ${name.meaningEn}`} right={<View style={styles.starSpace} />} style={shortlisted ? styles.shortlistedRow : undefined}><Text maxFontSizeMultiplier={1.25} numberOfLines={1} style={{ color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 17 }}>{name.hi}</Text><Text maxFontSizeMultiplier={1.25} numberOfLines={2} style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 11, lineHeight: 17 }}>{name.latin} · {namkaranMeaning(lang, name)}</Text></ListCard>
     <ShortlistStar shortlisted={shortlisted} latin={name.latin} onToggle={onToggle} />
   </View>;
 }
@@ -344,7 +345,7 @@ const styles = StyleSheet.create({
   section: { lineHeight: 16, marginTop: 4 }, filters: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   filter: { minHeight: 44, paddingHorizontal: 13, borderWidth: 1, justifyContent: 'center' }, filterText: { fontFamily: fontFamilies.interSemiBold, fontSize: 11 },
   emptyState: { alignItems: 'center', gap: 4 }, empty: { fontFamily: fontFamilies.inter, fontSize: 12, lineHeight: 18, textAlign: 'center', paddingVertical: 12 }, resetFilters: { minHeight: 44, borderWidth: 1, paddingHorizontal: 16, alignItems: 'center', justifyContent: 'center' }, resetText: { fontFamily: fontFamilies.interSemiBold, fontSize: 12 }, window: { fontFamily: fontFamilies.interSemiBold, fontSize: 10, lineHeight: 15 },
-  thumbText: { fontFamily: fontFamilies.devanagariBold, fontSize: 18 }, nameRow: { position: 'relative' }, starSpace: { width: 44, height: 44 }, star: { position: 'absolute', right: 16, top: 16, width: 44, height: 44, borderWidth: 1, alignItems: 'center', justifyContent: 'center' }, starGlyph: { fontSize: 18, includeFontPadding: false }, shortlistedRow: { opacity: 0.92 },
+  thumbText: { fontSize: 18 }, nameRow: { position: 'relative' }, starSpace: { width: 44, height: 44 }, star: { position: 'absolute', right: 16, top: 16, width: 44, height: 44, borderWidth: 1, alignItems: 'center', justifyContent: 'center' }, starGlyph: { fontSize: 18, includeFontPadding: false }, shortlistedRow: { opacity: 0.92 },
   rashi: { borderWidth: 1, padding: 14 }, rashiGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 7, marginTop: 10 },
   // The cells are tap targets now, so they carry the 44 pt floor (design.md §12).
   rashiSyllable: { width: '31%', minHeight: 44, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },

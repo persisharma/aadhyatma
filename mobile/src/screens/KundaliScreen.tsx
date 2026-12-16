@@ -30,6 +30,7 @@ import { KundaliExplorer } from '@/components/KundaliLearning';
 import KundaliArtwork from '@/components/KundaliArtwork';
 import { useFontScale } from '@/contexts/FontScaleContext';
 import { useGitaLanguage, type Lang } from '@/data/gita/language';
+import { birthDateText } from '@/utils/regionalCalendar';
 import { backLabel } from '@/utils/a11yLabels';
 import { GRAHA_BEEJ_JAPA_ID } from '@/data/japam/grahaBeej';
 import { library } from '@/data/texts';
@@ -108,15 +109,6 @@ function formatPeriodDate(date: Date): string {
     month: 'short',
     year: 'numeric',
   }).format(date);
-}
-
-function formatBirthDate(value: string): string {
-  return new Intl.DateTimeFormat('en-IN', {
-    timeZone: 'UTC',
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-  }).format(new Date(`${value}T00:00:00.000Z`));
 }
 
 function formatBirthTime(value: string): string {
@@ -636,7 +628,9 @@ function BirthInput({
         accessibilityLabel="Birth name"
         value={draft.name ?? ''}
         onChangeText={(name) => onChange({ ...draft, name })}
-        placeholder={creating ? 'Name' : 'Your name'}
+        placeholder={lang === 'hi' || lang === 'en'
+          ? (creating ? 'Name' : 'Your name')
+          : creating ? contentByLang(lang, 'नाम', 'Name') : contentByLang(lang, 'आपका नाम', 'Your name')}
         autoCapitalize="words"
       />
 
@@ -655,7 +649,7 @@ function BirthInput({
             ]}
           >
             <Text style={{ color: draft.date ? colors.ink : colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 15 }}>
-              {draft.date ? formatBirthDate(draft.date) : contentByLang(lang, 'तिथि', 'Select')}
+              {draft.date ? birthDateText(draft.date, lang) : contentByLang(lang, 'तिथि', 'Select')}
             </Text>
             <Text style={{ color: colors.saffronDeep, fontSize: 16 }}>▾</Text>
           </Pressable>
@@ -940,7 +934,7 @@ function KundaliResult({
             {profile.name || contentByLang(lang, 'जन्म कुंडली', 'Birth Kundali')}
           </Text>
           <Text style={[resultStyles.caption, { color: colors.inkMuted, marginTop: 4 }]}>
-            {formatBirthDate(profile.date)} · {formatBirthTime(profile.time)} ·{' '}
+            {birthDateText(profile.date, lang)} · {formatBirthTime(profile.time)} ·{' '}
             {contentByLang(lang, city.nameHi, city.nameEn)}
           </Text>
         </View>

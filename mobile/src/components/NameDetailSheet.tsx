@@ -9,6 +9,7 @@ import { getDeityMeta } from '@/data/deities';
 import { NAKSHATRA_NAMES_EN, NAKSHATRA_NAMES_HI } from '@/panchang/names';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
+import { namkaranMeaning } from '@/panchang/namkaranDisplay';
 import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang } from '@/utils/localize';
 import { scriptBodyFont, scriptTitleFont } from '@/utils/langType';
@@ -51,7 +52,7 @@ export default function NameDetailSheet({
             </Text>
             <View style={[styles.meaning, { borderColor: colors.divider, borderRadius: radii.md }]}>
               <Text style={[styles.label, { color: colors.saffronDeep }]}>{contentByLang(lang, 'अर्थ', 'MEANING')}</Text>
-              <Text style={{ color: colors.ink, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 15, lineHeight: 23 }}>{name.meaningHi}</Text>
+              <Text style={{ color: colors.ink, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 15, lineHeight: 23 }}>{lang === 'en' ? name.meaningHi : namkaranMeaning(lang, name)}</Text>
               <Text style={{ color: colors.inkMuted, fontFamily: fontFamilies.latinItalic, fontSize: 13, lineHeight: 20 }}>{name.meaningEn}</Text>
               {name.root ? <Text style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 12, lineHeight: 18 }}>{contentByLang(lang, 'मूल', 'Root')}: {name.root}</Text> : null}
             </View>

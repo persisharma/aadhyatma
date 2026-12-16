@@ -14,9 +14,9 @@ import type { Lang } from '@/data/gita/language';
 import { buildCalendarMonth, calendarWeeks } from '@/panchang/calendarGrid';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
-import { contentByLang, isDevanagariLang } from '@/utils/localize';
+import { contentByLang } from '@/utils/localize';
 import { scriptTitleFont } from '@/utils/langType';
-import { transliterateDevanagari } from '@/utils/transliterate';
+import { monthChips, monthNames, weekdayChips } from '@/utils/regionalCalendar';
 
 type Props = {
   visible: boolean;
@@ -57,15 +57,15 @@ function todayKey(): string {
 
 function monthLabel(monthIndex: number, lang: Lang): string {
   if (lang === 'en') return MONTHS_EN[monthIndex];
-  if (isDevanagariLang(lang)) return MONTHS_HI[monthIndex];
-  return transliterateDevanagari(MONTHS_HI[monthIndex], lang);
+  if (lang === 'hi') return MONTHS_HI[monthIndex];
+  return monthNames[lang][monthIndex];
 }
 
 /** The label on a month chip in the month-and-year view. */
 export function monthChipLabel(monthIndex: number, lang: Lang): string {
   if (lang === 'en') return MONTHS_EN[monthIndex].slice(0, 3);
-  if (isDevanagariLang(lang)) return MONTHS_SHORT_HI[monthIndex];
-  return transliterateDevanagari(MONTHS_SHORT_HI[monthIndex], lang);
+  if (lang === 'hi') return MONTHS_SHORT_HI[monthIndex];
+  return monthChips[lang][monthIndex];
 }
 
 /** The first year of each decade in range, newest first — the year list's jump chips. */
@@ -144,9 +144,9 @@ export default function CalendarDatePicker({
   const monthTitleEn = `${MONTHS_EN[visibleMonth]} ${visibleYear}`;
   const weekdays = lang === 'en'
     ? WEEKDAYS_EN
-    : isDevanagariLang(lang)
+    : lang === 'hi'
       ? WEEKDAYS_HI
-      : WEEKDAYS_HI.map((d) => transliterateDevanagari(d, lang));
+      : weekdayChips[lang];
 
   return (
     <Modal

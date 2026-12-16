@@ -8,6 +8,7 @@ import { NAKSHATRA_NAMES_EN, NAKSHATRA_NAMES_HI } from '@/panchang/names';
 import type { CharanaCandidate } from '@/panchang/namkaran';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
+import { namkaranSound } from '@/panchang/namkaranDisplay';
 import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang } from '@/utils/localize';
 import { pillTextStyle, scriptBodyFont, scriptTitleFont } from '@/utils/langType';
@@ -37,7 +38,7 @@ export default function NamaksharCard({ candidate, lang }: { candidate: CharanaC
           // step; the box below supplies the rhythm instead (design.md §3.0).
           style={{ color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 58 }}
         >
-          {primary.hi}
+          {namkaranSound(lang, primary.hi)}
         </Text>
       </View>
       <Text maxFontSizeMultiplier={1.25} style={[styles.latin, { color: colors.inkMuted }]}>{primary.latin}</Text>
@@ -49,7 +50,7 @@ export default function NamaksharCard({ candidate, lang }: { candidate: CharanaC
       </Text>
       {alternates.length ? (
         <Text maxFontSizeMultiplier={1.25} style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 11, lineHeight: 17, textAlign: 'center', marginTop: 4 }}>
-          {contentByLang(lang, 'अन्य विकल्प', 'Alternates')}: {alternates.map((value) => `${value.hi} · ${value.latin}`).join(', ')}
+          {contentByLang(lang, 'अन्य विकल्प', 'Alternates')}: {alternates.map((value) => `${namkaranSound(lang, value.hi)} · ${value.latin}`).join(', ')}
         </Text>
       ) : null}
     </LinearGradient>
