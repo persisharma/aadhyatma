@@ -1,6 +1,12 @@
 appId: com.prashantsharma.vedansh
 ---
 - runFlow: _open-settings.yaml
+# The Settings tab keeps the previous size's scroll position. Start above
+# Language even when larger text has moved the row off the top of the screen.
+- scrollUntilVisible:
+    element: { id: settings-back }
+    direction: UP
+    timeout: 30000
 - scrollUntilVisible:
     element: { text: "Language,.*", above: { id: tab-home } }
     direction: DOWN

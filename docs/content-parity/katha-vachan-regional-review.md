@@ -317,16 +317,23 @@ and reference against the manuscript. Its doha is still inserted from Hindi.
   Exercised 30,240 synthetic header combinations across six languages,
   including ordinary and leap months, and preserved the Hindi and English
   output. These combinations test formatting, not the astronomical solver.
-- The iOS eb71c88 log showed the search tap at y=98 under the fixed header
-  and step 098 showed page one. The flow now locates the field below the
+- Compared the Sanatan index, its 13 names and titles, empty, retry, saved,
+  resume, count and duration states. Search accepts the displayed name and
+  title while retaining exact lesson-page matches. Tested the four native
+  Swastika queries, an empty result and Maitreyi on page three. The iOS
+  eb71c88 log showed the search tap at y=98 under the fixed header and
+  step 098 showed page one. The flow now locates the field below the
   language switch and verifies the query before selecting the lesson.
   The Android launch helper checks for scrolled Home before scrolling back.
   On iOS only a still-visible language step can receive a second attempt.
-  YAML and recorded hierarchy checks passed. Device reruns remain pending.
-- Remaining conditional review covers the Sanatan index, search and resume
-  states, Panchang observance day notes, month-specific Sankashti and
-  Angarki labels and the regional calendar filter counts. Inspect the
-  enlarged Android Settings failure from 46b3eb1 before any further change.
+  YAML and recorded hierarchy checks passed. In the 46b3eb1 Android
+  enlarged run, two complete language and size passes reached the legend.
+  The third Settings visit scrolled to the bottom (step 221) without
+  finding Language. Start from settings-back as in the regional search
+  flow, then find the same Language control. Device reruns remain pending.
+- Remaining conditional review covers Panchang observance day notes,
+  month-specific Sankashti and Angarki labels and the regional calendar
+  filter counts. Check saved and empty states in the new component runs.
 
 ## Other review
 

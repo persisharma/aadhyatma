@@ -215,6 +215,31 @@ for (const lang of ['hi','en','gu','kn'] as const) {
  });
 }
 
+for (const [lang, empty, result] of [
+  ['gu', 'કોઈ પરિચય મળ્યો નથી. બીજો શબ્દ અજમાવો.', '1 પરિણામ · ગાર્ગીનો પ્રશ્ન'],
+  ['kn', 'ಯಾವ ಪರಿಚಯವೂ ಸಿಗಲಿಲ್ಲ. ಬೇರೆ ಪದ ಬಳಸಿ ನೋಡಿ.', '1 ಫಲಿತಾಂಶ · ಗಾರ್ಗಿಯ ಪ್ರಶ್ನೆ'],
+  ['mr', 'एकही परिचय सापडला नाही. दुसरा शब्द वापरून पाहा.', '1 निकाल · गार्गीचा प्रश्न'],
+  ['te', 'ఏ పరిచయమూ కనపడలేదు. మరో పదంతో వెతకండి.', '1 ఫలితం · గార్గి ప్రశ్న'],
+] as const) {
+  test(`${lang} shows the empty state and the selected page in the hub`, async () => {
+    const tree = await render(<SanatanParichayScreen navigation={navigation as unknown as HubProps['navigation']}
+      route={{ key: 'hub', name: 'SanatanParichay' }} />, lang);
+    const input = tree.root.findByType(TextInput);
+    act(() => input.props.onChangeText('zzzz-no-match'));
+    expect(text(tree)).toContain(empty);
+    act(() => byId(tree, 'sanatan-reset').props.onPress());
+    expect(input.props.value).toBe('');
+    const visibleTitle = contentByLang(lang, ...getSanatanTopic('time')!.title);
+    act(() => input.props.onChangeText(visibleTitle));
+    expect(byId(tree, 'sanatan-collection-time')).toBeDefined();
+    act(() => input.props.onChangeText('Maitreyi'));
+    expect(text(tree)).toContain(result);
+    act(() => byId(tree, 'sanatan-collection-rishis').props.onPress());
+    expect(navigation.navigate).toHaveBeenLastCalledWith('SanatanReader', { topicId: 'rishis', initialPage: 2 });
+    act(() => tree.unmount());
+  });
+}
+
 test('a hub search opens the page that matched, not always the first', async () => {
   const tree = await render(<SanatanParichayScreen navigation={navigation as unknown as HubProps['navigation']} route={{ key: 'hub', name: 'SanatanParichay' }} />);
   act(() => tree.root.findByType(TextInput).props.onChangeText('Maitreyi'));

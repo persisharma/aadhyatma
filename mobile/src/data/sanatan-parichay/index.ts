@@ -39,13 +39,19 @@ const searchDocuments=topics.filter(t=>t.status==='published').map(topic=>{
   ...(page===0?(experiences[topic.id]?.terms??[]).flatMap(t=>[...t.name]):[]),
  ]))};
 });
-export function searchSanatanMatches(query:string):SearchMatch[]{
+export function searchSanatanMatches(query:string, display?: (pair: Pair) => string):SearchMatch[]{
  const q=normalize(query.trim());if(!q)return getSanatanTopics().map(topic=>({topic,page:0}));
  const words=q.split(/\s+/).filter(w=>w.length>1&&!['kyu','kyon','kya','hai','hain','why','what','is','are','the','in','of'].includes(w));
  const score=(fields:readonly string[])=>fields.reduce((n,k)=>Math.max(n,k===q?100:k.includes(q)?80:words.length&&words.every(w=>k.includes(w))?60:0),0);
  return searchDocuments.map(({topic,fields,pages})=>{
   let best=score(fields),page=0;
   pages.forEach((p,i)=>{const value=score(p);if(value>best){best=value;page=i;}});
+  // Keep page-specific hits when they tie the visible title. The hub supplies
+  // its current labels without loading a regional edition at index creation.
+  if (display) {
+    const visibleScore = score([normalize(display(topic.name)), normalize(display(topic.title))]);
+    if (visibleScore > best) { best = visibleScore; page = 0; }
+  }
   return {topic,page,score:best};
  }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).map(({topic,page})=>({topic,page}));
 }

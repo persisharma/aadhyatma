@@ -3,13 +3,13 @@ appId: com.prashantsharma.vedansh
 - runFlow: _launch.yaml
 - runFlow:
     file: _sanatan-search-case.yaml
-    env: { READING_LANGUAGE: Hindi, QUERY: "स्वस्तिक" }
+    env: { READING_LANGUAGE: Hindi, QUERY: "स्वस्तिक", EMPTY_STATE: "कोई परिचय नहीं मिला। दूसरा शब्द आज़माएँ।" }
 - runFlow:
     file: _sanatan-search-case.yaml
-    env: { READING_LANGUAGE: English, QUERY: "swastika" }
+    env: { READING_LANGUAGE: English, QUERY: "swastika", EMPTY_STATE: "No introductions found. Try another word." }
 - runFlow:
     file: _sanatan-search-case.yaml
-    env: { READING_LANGUAGE: Gujarati, QUERY: "સ્વસ્તિક" }
+    env: { READING_LANGUAGE: Gujarati, QUERY: "સ્વસ્તિક", EMPTY_STATE: "કોઈ પરિચય મળ્યો નથી. બીજો શબ્દ અજમાવો." }
 - runFlow:
     file: _sanatan-search-case.yaml
-    env: { READING_LANGUAGE: Kannada, QUERY: "ಸ್ವಸ್ತಿಕ" }
+    env: { READING_LANGUAGE: Kannada, QUERY: "ಸ್ವಸ್ತಿಕ", EMPTY_STATE: "ಯಾವ ಪರಿಚಯವೂ ಸಿಗಲಿಲ್ಲ. ಬೇರೆ ಪದ ಬಳಸಿ ನೋಡಿ." }
