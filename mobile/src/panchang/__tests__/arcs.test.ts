@@ -101,7 +101,7 @@ test('the eight arc rules keep their tithi/month/paksha and the day rule their p
     'anant-chaturdashi': [6, 'shukla', 14, undefined],
     'navratri-start': [7, 'shukla', 1, undefined],
     dussehra: [7, 'shukla', 10, 'aparahna'],
-    dhanteras: [8, 'krishna', 13, 'pradosh'],
+    dhanteras: [8, 'krishna', 13, 'pradosh-window'],
     diwali: [8, 'krishna', 15, 'pradosh'],
     'govardhan-puja': [8, 'shukla', 1, undefined],
     'bhai-dooj': [8, 'shukla', 2, undefined],
