@@ -1,8 +1,9 @@
 import { syntheticLearningChart } from '@/panchang/__tests__/fixtures/learningChart';
 import { buildEmptyHouses, buildGrahaReadings } from '@/panchang/grahaReading';
-import { BHAVA_PLAIN, FACTOR_REASON } from '@/panchang/grahaReadingContent';
+import { BHAVA_PLAIN, FACTOR_REASON, GRAHA_SECTION_COPY, MAITRI_LABELS } from '@/panchang/grahaReadingContent';
 import { computeWholeSignHouses, houseForRashi } from '@/panchang/kundali';
 import { kannadaTextKitSafe } from '../kannadaTextKitSafe';
+import { regionalKundaliControls } from '../regionalKundaliControls';
 import { regionalLabel } from '../regionalLabels';
 import { regionalEmptyHouse, regionalGrahaBasis, regionalReason, regionalStrength } from '../regionalGrahaFacts';
 
@@ -106,4 +107,29 @@ test.each(languages)('preserves dates, direction, identifiers and transit houses
   expect(regionalGrahaBasis(lang, { kind: 'yoga', yogaId: 'kept-8' })).toContain(' · kept-8');
   const relation = regionalGrahaBasis(lang, { kind: 'relation', from: 'moon', to: 'sun', relation: 'friend' });
   expect(relation).toMatch({ gu: /^ચંદ્ર.*સૂર્ય/, kn: /^ಚಂದ್ರ.*ಸೂರ್ಯ/, mr: /^चंद्र.*सूर्य/, te: /^చంద్రుడి.*సూర్యుడు/ }[lang]);
+});
+
+test.each(languages)('report facts, practices and spoken controls use regional text in %s', lang => {
+  const native = (value?: string) => {
+    if (!value || /[A-Za-z]/.test(value) || (lang !== 'mr' && /[\u0900-\u097f]/u.test(value))) throw new Error(`${lang} missing copy: ${value}`);
+    if (lang === 'kn') expect(kannadaTextKitSafe(value)).toEqual(value);
+  };
+  const ui = regionalKundaliControls(lang)!;
+  [ui.done, ui.back, ui.close, ui.period, ui.empty, ui.basis(ui.empty, false)].forEach(native);
+  for (const line of GRAHA_SECTION_COPY.body) native(regionalLabel(lang, line.hi, line.en));
+  for (const card of buildGrahaReadings(seed)) {
+    const name = regionalLabel(lang, card.nameHi, card.nameEn)!;
+    [name, ui.learn(name), ui.lord(name), ui.reading(name), ui.basis(name, true), ui.open(name), ui.chant(name)].forEach(native);
+    native(regionalLabel(lang, card.karakaHi, card.karakaEn));
+    native(regionalLabel(lang, card.toneLabelHi, card.toneLabelEn));
+    native(regionalLabel(lang, card.toneLineHi, card.toneLineEn));
+    native(regionalLabel(lang, card.upay.daanHi, card.upay.daanEn));
+    native(regionalLabel(lang, card.upay.sevaHi, card.upay.sevaEn));
+    if (card.maitri) {
+      for (const kind of ['friends', 'enemies', 'neutral'] as const) {
+        const label = MAITRI_LABELS[kind];
+        native(regionalLabel(lang, label.hi + ': ' + card.maitri[`${kind}Hi`], label.en + ': ' + card.maitri[`${kind}En`]));
+      }
+    }
+  }
 });

@@ -11,6 +11,7 @@
  * sits behind its own toggle so the reading stays plain; it is always one tap
  * away (§14.3.1).
  */
+import { regionalKundaliControls } from '@/utils/regionalKundaliControls';
 import { regionalEmptyHouse, regionalReason, regionalStrength } from '@/utils/regionalGrahaFacts';
 import { regionalNarrative } from '@/utils/regionalNarrative';
 import React, { useState } from 'react';
@@ -47,6 +48,7 @@ export default function GrahaReadingList({ cards, introHi, introEn, emptyHouses,
   // review is signed off; otherwise the approved legacy card stays (design.md §78).
   const showNarrative = __DEV__ || narrativeReadingsApproved();
   const [open, setOpen] = useState<ReadonlySet<Graha>>(() => new Set());
+  const spoken = regionalKundaliControls(lang);
   const [basisOpen, setBasisOpen] = useState<ReadonlySet<Graha>>(() => new Set());
   const [emptyBasisOpen, setEmptyBasisOpen] = useState(false);
 
@@ -71,6 +73,7 @@ export default function GrahaReadingList({ cards, introHi, introEn, emptyHouses,
         {meaningByLang(lang, 'किसी ग्रह को छूकर उसका पूरा विवेचन खोलें।', 'Tap a graha to open its full reading.')}
       </Text>
       {cards.map((card) => {
+        const name = contentByLang(lang, card.nameHi, card.nameEn);
         const expanded = open.has(card.graha);
         return (
           <View
@@ -81,9 +84,11 @@ export default function GrahaReadingList({ cards, introHi, introEn, emptyHouses,
               testID={`graha-row-${card.graha}`}
               onPress={() => setOpen((current) => toggle(current, card.graha))}
               accessibilityRole="button"
-              accessibilityLabel={`${card.nameEn} reading`}
+              accessibilityLabel={spoken?.reading(name) ?? `${card.nameEn} reading`}
               accessibilityState={{ expanded }}
-              accessibilityValue={{ text: `${card.placeEn}. ${card.toneLabelEn}` }}
+              accessibilityValue={{ text: spoken
+                ? meaningByLang(lang, card.placeHi, card.placeEn) + '. ' + contentByLang(lang, card.toneLabelHi, card.toneLabelEn)
+                : `${card.placeEn}. ${card.toneLabelEn}` }}
               style={({ pressed }) => [styles.row, pressed && { opacity: 0.7 }]}
             >
               <View style={styles.rowCopy}>
@@ -187,7 +192,7 @@ export default function GrahaReadingList({ cards, introHi, introEn, emptyHouses,
                     testID={`graha-learn-${card.graha}`}
                     onPress={() => onLearnGraha(card.graha)}
                     accessibilityRole="button"
-                    accessibilityLabel={`Learn about ${card.nameEn}`}
+                    accessibilityLabel={spoken?.learn(name) ?? `Learn about ${card.nameEn}`}
                     style={({ pressed }) => [styles.learnLink, pressed && { opacity: 0.7 }]}
                   >
                     <Text style={[styles.learnLinkText, { color: colors.saffron }]}>
@@ -201,7 +206,7 @@ export default function GrahaReadingList({ cards, introHi, introEn, emptyHouses,
                   testID={`graha-basis-toggle-${card.graha}`}
                   onPress={() => setBasisOpen((current) => toggle(current, card.graha))}
                   accessibilityRole="button"
-                  accessibilityLabel={`${basisOpen.has(card.graha) ? 'Hide' : 'Show'} the basis for ${card.nameEn}`}
+                  accessibilityLabel={spoken?.basis(name, basisOpen.has(card.graha)) ?? `${basisOpen.has(card.graha) ? 'Hide' : 'Show'} the basis for ${card.nameEn}`}
                   accessibilityState={{ expanded: basisOpen.has(card.graha) }}
                   style={({ pressed }) => [styles.basisToggle, pressed && { opacity: 0.7 }]}
                 >
@@ -234,7 +239,7 @@ export default function GrahaReadingList({ cards, introHi, introEn, emptyHouses,
             testID="graha-empty-basis-toggle"
             onPress={() => setEmptyBasisOpen((current) => !current)}
             accessibilityRole="button"
-            accessibilityLabel={`${emptyBasisOpen ? 'Hide' : 'Show'} the basis for the empty houses`}
+            accessibilityLabel={spoken?.basis(spoken.empty, emptyBasisOpen) ?? `${emptyBasisOpen ? 'Hide' : 'Show'} the basis for the empty houses`}
             accessibilityState={{ expanded: emptyBasisOpen }}
             style={({ pressed }) => [styles.basisToggle, pressed && { opacity: 0.7 }]}
           >

@@ -195,10 +195,18 @@ and reference against the manuscript. Its doha is still inserted from Hindi.
   practice instructions, dates for subperiods and guide accessibility text.
   Left the mantra and its pronunciation untouched. Exercised all seven sign
   strength forms for the guide and matching full lines on graha cards.
-- Remaining review: chart explanation, explorer and report accessibility
-  strings, legacy card details (notes, natural relationships, tones, older
-  bullet readings), and any unpaired conditional copy outside the guide.
-  Check actual regional guide wrapping on native devices.
+- Compared the three chart help sections, report introduction, planet
+  names, retrograde note, karakas, friendships, tones and practice panels.
+  The regional mantra row retains the original words with a localized
+  repetition count. Translated spoken labels for the explorer, card list
+  and practice actions. The browser now checks the exact regional Done
+  labels and opens the chart help. Inspected all four large-text 390 px
+  third-house screenshots from 4ea437d after the transition settled.
+- Remaining review: the separate legacy GRAHA_BHAVA_READINGS table has
+  517 benefit and care bullets across 108 graha and house combinations.
+  None of these older bullet sets is counted in the 360 narrative pairs.
+  Check remaining conditional copy and regional guide wrapping on native
+  devices.
 
 ## Other review
 

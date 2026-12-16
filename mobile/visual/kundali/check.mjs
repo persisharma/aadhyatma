@@ -37,6 +37,10 @@ try {
       const usedFonts = await page.evaluate(() => [...document.fonts].filter(face => face.status === 'loaded').map(face => face.family));
       assert.ok(usedFonts.length > 0, 'No app fonts loaded');
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Horizontal page overflow');
+      const doneLabel = {
+        gu: 'કુંડળીનું વિવરણ પૂરું કરો', kn: 'ಜಾತಕದ ವಿವರಣೆ ಮುಗಿಸಿ',
+        mr: 'कुंडलीचं स्पष्टीकरण पूर्ण करा', te: 'జాతక వివరణ పూర్తి చేయండి',
+      }[lang] ?? 'Done with Kundali explanation';
       if (view === 'grahas') {
         const columns = [];
         for (let row = 1; row <= 3; row++) {
@@ -47,14 +51,14 @@ try {
         }
         await page.screenshot({ path: path.join(output, `${lang}-${size}-${width}-grahas.png`), fullPage: true });
         await page.getByTestId('kundali-graha-saturn').click();
-        await page.getByRole('button', { name: 'Done with Kundali explanation', exact: true }).waitFor();
+        await page.getByRole('button', { name: doneLabel, exact: true }).waitFor();
         // Modal is mounted before its slide-in finishes. Measure the settled sheet.
-        await page.waitForFunction(() => {
-          const button = document.querySelector('[aria-label="Done with Kundali explanation"]');
+        await page.waitForFunction(label => {
+          const button = document.querySelector(`[aria-label="${label}"]`);
           if (!button) return false;
           const box = button.getBoundingClientRect();
           return box.width > 0 && box.height > 0 && box.x >= 0 && box.y >= 0 && box.right <= innerWidth + 1 && box.bottom <= innerHeight + 1;
-        }).catch(async error => {
+        }, doneLabel).catch(async error => {
           await page.screenshot({ path: path.join(output, `${lang}-${size}-${width}-sheet-failure.png`), fullPage: false });
           await fs.writeFile(path.join(output, `${lang}-${size}-${width}-failure.html`), await page.content());
           throw error;
@@ -70,7 +74,7 @@ try {
           const reading = await page.getByTestId('kundali-reading-saturn').innerText();
           for (const phrase of saturn) assert.ok(reading.includes(phrase), `${lang} missing Saturn reading text: ${phrase}`);
         }
-        const done = await page.getByRole('button', { name: 'Done with Kundali explanation', exact: true }).boundingBox();
+        const done = await page.getByRole('button', { name: doneLabel, exact: true }).boundingBox();
         assert.ok(done && done.x >= 0 && done.y >= 0 && done.x + done.width <= width + 1 && done.y + done.height <= height + 1, 'Sheet Done button is outside the viewport');
         await page.screenshot({ path: path.join(output, `${lang}-${size}-${width}-sheet.png`), fullPage: false });
         const whyPhrases = {
@@ -92,7 +96,7 @@ try {
           await page.screenshot({ path: path.join(output, `${lang}-${size}-${width}-why.png`) });
           await why.click();
         }
-        const close = page.getByRole('button', { name: 'Done with Kundali explanation', exact: true });
+        const close = page.getByRole('button', { name: doneLabel, exact: true });
         await close.click();
         const placements = {
           gu: {
@@ -172,6 +176,16 @@ try {
           te: ['ధైర్యం, కృషి', 'మీ మాట చెప్పే నేర్పు'],
         }[lang];
         if (topic && width === 390) {
+          const help = {
+            gu: ['જીવનનું એક ક્ષેત્ર', 'કન્યા રાશિનો પરંપરાગત અંક 6', 'રાશિના સ્વામીના સ્થાન પરથી'],
+            kn: ['ಬದುಕಿನ ಒಂದು ಕ್ಷೇತ್ರ', 'ಕನ್ಯಾ ರಾಶಿಯ ಸಾಂಪ್ರದಾಯಿಕ ಸಂಖ್ಯೆ 6', 'ರಾಶಿಯ ಅಧಿಪತಿಯ ಸ್ಥಾನದಿಂದ'],
+            mr: ['आयुष्याचं एक क्षेत्र', 'कन्या राशीचा पारंपरिक अंक 6', 'राशीचा स्वामी कुठे आहे'],
+            te: ['జీవితంలోని ఒక అంశం', 'కన్యా రాశి సంఖ్య 6', 'రాశి అధిపతి స్థానాన్ని బట్టి'],
+          }[lang];
+          await page.getByTestId('kundali-chart-help').click();
+          for (const phrase of help) await page.getByText(phrase, { exact: false }).first().waitFor();
+          await page.screenshot({ animations: 'disabled', path: path.join(output, `${lang}-${size}-${width}-guide.png`) });
+          await page.getByRole('button', { name: doneLabel, exact: true }).click();
           await page.getByTestId('kundali-view-topics').click();
           const item = page.getByTestId('kundali-house-topic-3');
           assert.ok((await item.innerText()).includes(topic[0]), `${lang} house 3 topic`);

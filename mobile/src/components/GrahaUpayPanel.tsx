@@ -19,6 +19,7 @@ import type { KundaliGrahaUpay } from '@/panchang/kundaliReportModel';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
 import { dynamicLabel } from '@/utils/dynamicLabel';
+import { regionalKundaliControls } from '@/utils/regionalKundaliControls';
 import { contentByLang, meaningByLang } from '@/utils/localize';
 import { pillTextStyle, scriptBodyFont } from '@/utils/langType';
 
@@ -52,7 +53,7 @@ export default function GrahaUpayPanel({
 }: Props) {
   const { colors, typography, radii } = useTheme();
   const labelSize = (lang === 'en' ? 10 : 12) * scale;
-  const row = (rowLabelHi: string, rowLabelEn: string, hi: string, en: string) => (
+  const row = (rowLabelHi: string, rowLabelEn: string, hi: string, en: string, localized?: string) => (
     <View style={[styles.row, stacked && styles.rowStacked]}>
       <Text
         maxFontSizeMultiplier={1.25}
@@ -76,7 +77,7 @@ export default function GrahaUpayPanel({
           !stacked && { flex: 1 },
         ]}
       >
-        {meaningByLang(lang, hi, en)}
+        {localized ?? meaningByLang(lang, hi, en)}
       </Text>
     </View>
   );
@@ -100,7 +101,8 @@ export default function GrahaUpayPanel({
       {row('वार', 'Day', upay.vaarHi, upay.vaarEn)}
       {row('दान', 'Daan', upay.daanHi, upay.daanEn)}
       {row('सेवा', 'Seva', upay.sevaHi, upay.sevaEn)}
-      {row('मंत्र', 'Mantra', `${upay.mantraHi} — ${upay.mantraCountHi}`, `${upay.mantraEn} — ${upay.mantraCountEn}`)}
+      {row('मंत्र', 'Mantra', `${upay.mantraHi} — ${upay.mantraCountHi}`, `${upay.mantraEn} — ${upay.mantraCountEn}`,
+        lang === 'hi' || lang === 'en' ? undefined : `${upay.mantraHi} — ${contentByLang(lang, upay.mantraCountHi, upay.mantraCountEn)}`)}
       {showJapa && (
         <PracticeLink sourceId={GRAHA_BEEJ_JAPA_ID[graha]} lang={lang} onPractice={onPractice} scale={scale} japa />
       )}
@@ -126,12 +128,14 @@ function PracticeLink({
   const { colors, radii } = useTheme();
   const entry = library.find((candidate) => candidate.id === sourceId && candidate.status === 'active');
   if (!entry) return null;
+  const spoken = regionalKundaliControls(lang);
+  const name = contentByLang(lang, entry.nameHi, entry.nameEn);
   return (
     <Pressable
       onPress={() => onPractice(entry.id)}
       hitSlop={{ top: 3, bottom: 3 }}
       accessibilityRole="button"
-      accessibilityLabel={japa ? `Chant ${entry.nameEn} on the mala` : `Open ${entry.nameEn} practice`}
+      accessibilityLabel={spoken ? (japa ? spoken.chant(name) : spoken.open(name)) : japa ? `Chant ${entry.nameEn} on the mala` : `Open ${entry.nameEn} practice`}
       style={({ pressed }) => [
         styles.practiceLink,
         { borderColor: colors.divider, backgroundColor: colors.cardSurface, borderRadius: radii.pill },
