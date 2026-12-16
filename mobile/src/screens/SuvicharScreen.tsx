@@ -84,6 +84,9 @@ export default function SuvicharScreen({route}:{route?:RouteProp<HomeStackParamL
   const todays = dailyTemplates.find(t => t.deity === prefs.deity)!;
   const storedThought = prefs.message.trim() ? findSuvicharThought(prefs.deity, prefs.message, prefs.thoughtId) : undefined;
   const message = storedThought ? contentByLang(lang, storedThought.hi, storedThought.en) : prefs.message.trim() || contentByLang(lang, todays.messageHi, todays.messageEn);
+  // Keep the controlled editor's trailing spaces and newlines while typing.
+  // Only a selected, unedited thought needs the translated preview text.
+  const editorMessage = storedThought ? message : prefs.message;
   const thought = storedThought ?? (!prefs.message.trim() ? findSuvicharThought(prefs.deity, message, todays.thoughtId) : undefined);
   const attribution = thought ? suvicharSourceLabel(thought, lang) : undefined;
   const selectedTemplate = prefs.vaar ? undefined : templates.find(t => t.deity === prefs.deity && contentByLang(lang, t.messageHi, t.messageEn) === message);
@@ -207,7 +210,7 @@ export default function SuvicharScreen({route}:{route?:RouteProp<HomeStackParamL
         <Pressable testID="suvichar-browse-thoughts" accessibilityRole="button" disabled={off} onPress={() => setThoughtsOpen(true)} style={{ minHeight: 44, justifyContent: 'center' }}>
           <Text style={{ fontFamily: face, fontSize: 15, color: colors.saffronDeep }}>{tr({ hi: 'सभी सुविचार देखें', en: 'Browse all thoughts', gu: 'બધા સુવિચાર જુઓ', kn: 'ಎಲ್ಲ ಸುವಿಚಾರಗಳನ್ನು ನೋಡಿ', mr: 'सर्व सुविचार पाहा', te: 'అన్ని సువిచారాలు చూడండి' })} · {suvicharThoughtsFor(prefs.deity).length}</Text>
         </Pressable>
-        <TextInput testID="suvichar-message" accessibilityLabel={tr({ hi: 'आपका संदेश', en: 'Your message', gu: 'તમારો સંદેશ', kn: 'ನಿಮ್ಮ ಸಂದೇಶ', mr: 'तुमचा संदेश', te: 'మీ సందేశం' })} multiline value={prefs.message ? message : ''} maxLength={MESSAGE_LIMIT} editable={!busy} onChangeText={message => update({ message, thoughtId: '' })} placeholder={message} placeholderTextColor={colors.inkMuted} style={inputStyle} />
+        <TextInput testID="suvichar-message" accessibilityLabel={tr({ hi: 'आपका संदेश', en: 'Your message', gu: 'તમારો સંદેશ', kn: 'ನಿಮ್ಮ ಸಂದೇಶ', mr: 'तुमचा संदेश', te: 'మీ సందేశం' })} multiline value={editorMessage} maxLength={MESSAGE_LIMIT} editable={!busy} onChangeText={message => update({ message, thoughtId: '' })} placeholder={message} placeholderTextColor={colors.inkMuted} style={inputStyle} />
         <Text style={hint}>{tr({ hi: 'तैयार संदेश बदलें या अपने शब्दों में लिखें', en: 'Edit the ready message or write your own', gu: 'તૈયાર સંદેશ બદલો અથવા તમારા શબ્દોમાં લખો', kn: 'ಸಿದ್ಧ ಸಂದೇಶ ಬದಲಿಸಿ ಅಥವಾ ನಿಮ್ಮ ಮಾತಿನಲ್ಲಿ ಬರೆಯಿರಿ', mr: 'तयार संदेश बदला किंवा स्वतःच्या शब्दांत लिहा', te: 'సిద్ధ సందేశం మార్చండి లేదా మీ మాటల్లో రాయండి' })} · {prefs.message.length}/{MESSAGE_LIMIT}</Text>
       </View>
       <View style={{ gap: spacing.sm }}>

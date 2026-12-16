@@ -1,4 +1,4 @@
-# Native preview in four scripts, then a real capture to the OS sheet without sending.
+# Native preview in six languages, then a real capture to the OS sheet without sending.
 appId: com.prashantsharma.vedansh
 ---
 - runFlow: _launch.yaml
@@ -54,6 +54,32 @@ appId: com.prashantsharma.vedansh
     direction: DOWN
 - assertVisible: "Share to other apps"
 - takeScreenshot: e2e-shots/daily-art-share-gu
+- scrollUntilVisible:
+    element: { text: "Card language: Marathi" }
+    direction: UP
+- tapOn: "Card language: Marathi"
+- extendedWaitUntil:
+    visible: { id: "devotional-preview-ready" }
+    timeout: 20000
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: { text: "Share to other apps" }
+    direction: DOWN
+- assertVisible: "Share to other apps"
+- takeScreenshot: e2e-shots/daily-art-share-mr
+- scrollUntilVisible:
+    element: { text: "Card language: Telugu" }
+    direction: UP
+- tapOn: "Card language: Telugu"
+- extendedWaitUntil:
+    visible: { id: "devotional-preview-ready" }
+    timeout: 20000
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: { text: "Share to other apps" }
+    direction: DOWN
+- assertVisible: "Share to other apps"
+- takeScreenshot: e2e-shots/daily-art-share-te
 - scrollUntilVisible:
     element: { text: "Card language: Kannada" }
     direction: UP

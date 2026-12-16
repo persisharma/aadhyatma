@@ -1,6 +1,6 @@
 # App Rating Prompt Smoke Test — design.md §54
 #
-# Covers the rating ask through its MANUAL entry point: More → "Rate the App"
+# Covers the rating ask through its MANUAL entry point: More → "Rate the [Aa]pp"
 # opens the sheet, and each non-committal exit closes it. That row bypasses the
 # eligibility gate on purpose (a user who goes looking has opted in), which is
 # exactly what makes the feature testable at all.
@@ -21,7 +21,7 @@
 #
 # Selector notes (verified against MoreScreen.tsx / RatingPromptSheet.tsx):
 #   - The More row's a11y label is "Rate the app" (the visible label is
-#     localized: "Rate the App" in English, "ऐप को रेटिंग दें" in Hindi).
+#     localized: "Rate the [Aa]pp" in English, "ऐप को रेटिंग दें" in Hindi).
 #   - The sheet's buttons expose constant English a11y labels — "Rate 1 star"
 #     … "Rate 5 stars", "Maybe later", and on the thank-you step "Rate Vedansh
 #     on the store" and "Close" — so they are stable in every reading language.
@@ -53,12 +53,12 @@ appId: com.prashantsharma.vedansh
 # ── Step 3: The rating row lives in the "App" group, below the fold ──
 - scrollUntilVisible:
     element:
-      text: "Rate the App"
+      text: "Rate the [Aa]pp"
     centerElement: true
-- assertVisible: "Rate the App"
+- assertVisible: "Rate the [Aa]pp"
 
 # ── Step 4: Open the sheet ──
-- tapOn: "Rate the app"
+- tapOn: "Rate the [Aa]pp"
 - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "Enjoying Vedansh\\?"
@@ -74,13 +74,13 @@ appId: com.prashantsharma.vedansh
 - tapOn: "Maybe later"
 - waitForAnimationToEnd
 - assertNotVisible: "Enjoying Vedansh\\?"
-- assertVisible: "Rate the App"
+- assertVisible: "Rate the [Aa]pp"
 
 # ── Step 6: Reopens on demand — dismissing is never permanent ──
 # "Maybe later" only closes the card; the two-day-or-next-action rule brings it back and the
 # More row reopens it immediately. There is no state a user can reach from this
 # sheet that makes it unavailable.
-- tapOn: "Rate the app"
+- tapOn: "Rate the [Aa]pp"
 - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "Enjoying Vedansh\\?"
@@ -88,12 +88,12 @@ appId: com.prashantsharma.vedansh
 - tapOn: "Maybe later"
 - waitForAnimationToEnd
 - assertNotVisible: "Enjoying Vedansh\\?"
-- assertVisible: "Rate the App"
+- assertVisible: "Rate the [Aa]pp"
 
 # ── Step 7: A 2★ tap stays in the app on the thank-you step ──
 # 1–3★ never leave for the store on their own, but the store link stays on the
 # step (no review gating). Close ends it without leaving the app.
-- tapOn: "Rate the app"
+- tapOn: "Rate the [Aa]pp"
 - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "Enjoying Vedansh\\?"
@@ -109,7 +109,7 @@ appId: com.prashantsharma.vedansh
 - tapOn: "Close"
 - waitForAnimationToEnd
 - assertNotVisible: "Thank you for rating"
-- assertVisible: "Rate the App"
+- assertVisible: "Rate the [Aa]pp"
 
 # ── Cleanup — termination resets navigation for the next flow ──
 - stopApp:

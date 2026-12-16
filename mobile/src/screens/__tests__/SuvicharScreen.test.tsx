@@ -374,3 +374,20 @@ it('applies an Explore draft once and clears its route handoff',async()=>{
   expect(mockSetParams).toHaveBeenCalledTimes(1);
   expect(mockSetParams).toHaveBeenCalledWith({exploreDraft:undefined});
 });
+
+it('keeps the exact text being typed when replacing a doha, including spaces between words', async () => {
+  await mount();
+  pickDeity('krishna');
+  act(() => node('suvichar-browse-thoughts').props.onPress());
+  const doha = suvicharThoughtsFor('krishna').find(t => t.id === 'DH-kabir-doha-sumiran')!;
+  act(() => tree.root.findByType(SuvicharThoughtPicker).props.onSelect(doha));
+  expect(tree.root.findByType(SuvicharCard).props.attribution).toBeTruthy();
+
+  for (const value of [' ', '', 'Our ', 'Our family ', 'Our family wishes']) {
+    act(() => node('suvichar-message').props.onChangeText(value));
+    expect(node('suvichar-message').props.value).toBe(value);
+  }
+  const card = tree.root.findByType(SuvicharCard).props;
+  expect(card.message).toBe('Our family wishes');
+  expect(card.attribution).toBeUndefined();
+});

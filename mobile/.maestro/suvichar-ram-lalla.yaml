@@ -32,7 +32,12 @@ appId: com.prashantsharma.vedansh
 - tapOn: { id: "suvichar-share" }
 - assertVisible: "Share to other apps"
 - tapOn: "Cancel"
-- back
+# Bhakti opens the composer on the Home stack. Back returns to Home.
+- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
+- extendedWaitUntil:
+    visible: { id: home-settings }
+    timeout: 15000
+- tapOn: { id: tab-bhakti }
 - tapOn: { id: "open-suvichar" }
 - scrollUntilVisible:
     element: { id: "suvichar-saved-0" }

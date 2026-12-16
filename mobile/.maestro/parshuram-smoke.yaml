@@ -15,11 +15,14 @@ appId: com.prashantsharma.vedansh
 - tapOn: { id: "resume-start-over", optional: true }
 - assertVisible: "कराभ्यां परशुं चापं.*"
 - takeScreenshot: parshuram-reader-first
+- assertVisible: "1 / 7"
 - repeat:
-    times: 6
+    times: 8
+    while: { notVisible: "7 / 7" }
     commands:
       - swipe: { start: "85%,50%", end: "15%,50%", duration: 350 }
       - waitForAnimationToEnd
+- assertVisible: "7 / 7"
 - assertVisible: "य एतानि जपेद्रामनामानि.*"
 - takeScreenshot: parshuram-reader-final
 - tapOn: "Back to home"
