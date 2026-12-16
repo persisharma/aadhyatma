@@ -12,7 +12,15 @@ appId: com.prashantsharma.vedansh
     when: { notVisible: "Language, ${READING_LANGUAGE}" }
     commands:
       - tapOn: "Language,.*"
-      - tapOn: "${READING_LANGUAGE}"
+      # At the accessibility text size the second row of options starts below the
+      # sheet's visible area, where a tap is lost. Bring the option above Save first.
+      - scrollUntilVisible:
+          element: { text: "${READING_LANGUAGE}", above: { id: save-language } }
+          direction: DOWN
+          timeout: 30000
+      - tapOn: { text: "${READING_LANGUAGE}", above: { id: save-language } }
+      # The row names the active language, so a lost or misplaced tap stops here.
+      - assertVisible: "Language, ${READING_LANGUAGE}"
 - scrollUntilVisible:
     element: { text: "Reading size,.*", above: { id: tab-home } }
     direction: DOWN

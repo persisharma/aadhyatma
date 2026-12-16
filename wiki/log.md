@@ -1792,3 +1792,6 @@ Recorded the independent Saturn disagreement in [[subsystems/panchang]]. Downstr
 ## [2026-12-16] ingest | PRD-47 sign ownership
 
 Recorded the revised Lahiri and orbital model, three passing seeded samples and the separate direct Saturn crossing discrepancy in [[subsystems/panchang]]. Phase 1 owns user-facing explanations.
+
+## [2026-12-16] ingest | Sanatan language-size flow scrolls to the option and asserts the language
+Updated [[subsystems/sanatan-parichay]] (Gotchas). `ios (enlarged)` on PR #814 got past English Large and both Gujarati passes, then stopped in Kannada Standard: the Kannada option lay below the screen in the language sheet at the accessibility text size, its tap was lost and the next tap chose English. `_sanatan-language-size.yaml` now scrolls the option above `save-language`, taps it, and asserts the Settings row names the language.

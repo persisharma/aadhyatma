@@ -78,6 +78,16 @@ over the Reading size row, and the size option was never found (`ios (enlarged)`
 English Large pass). Other flows that pick the active language again from that
 sheet can stop the same way.
 
+The same step scrolls the wanted option above `save-language` before tapping it.
+At the accessibility text size the sheet shows three options per row and the
+second row (Kannada, Marathi, Telugu) starts below the screen; Maestro tapped
+that off-screen point, the sheet stayed open, and the Reading size tap that
+followed landed on the English option (`ios (enlarged)`, Kannada Standard pass).
+After choosing, the flow asserts that the Settings row reads
+`Language, <name>`; the row's accessibility label uses the English language
+name in every app language, so a lost or misplaced tap stops there instead of
+capturing screenshots in the wrong language.
+
 
 ## Native image sizing regression — 6 November 2026
 
