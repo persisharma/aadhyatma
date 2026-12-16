@@ -490,6 +490,24 @@ export function findVerse(
   verseIndex: number,
   chapter?: number
 ): UniformVerse | null {
+  if (!Number.isInteger(verseIndex) || verseIndex < 0) return null;
+  // Older widgets can still point to a Chalisa or Aarti. Resolve those exact
+  // links without adding either category back into the daily rotation.
+  const category = entryById.get(sourceId)?.category;
+  if (category === 'chalisa' || category === 'aarti') {
+    if (chapter != null || !isActive(sourceId)) return null;
+    const { flatVerse } = require('./versePoolFlat') as typeof import('./versePoolFlat');
+    if (category === 'chalisa') {
+      const payload = (require('./chalisaRegistry') as typeof import('./chalisaRegistry')).getChalisa(sourceId);
+      if (payload.id !== sourceId) return null; // getChalisa falls back to Hanuman.
+      return flatVerse(sourceId, verseIndex, payload.verses[verseIndex], { nameHi, nameEn });
+    }
+    const { aartiIndexById } = require('./aarti/ids') as typeof import('./aarti/ids');
+    const index = aartiIndexById[sourceId as keyof typeof aartiIndexById];
+    if (typeof index !== 'number') return null;
+    const { getAarti } = require('./aarti') as typeof import('./aarti');
+    return flatVerse(sourceId, verseIndex, getAarti(index).verses[verseIndex], { nameHi, nameEn });
+  }
   // Direct lookups include the whole edition. Daily Bhakti uses the curated readings.
   if (sourceId === BHAGAVATAM_ID && chapter && chapter > bhagavatamSelections.length) {
     return isActive(sourceId) && getBhagavatamVerseReference(chapter, verseIndex)

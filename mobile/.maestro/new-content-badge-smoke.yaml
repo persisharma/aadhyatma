@@ -6,57 +6,38 @@
 # from production bundles). The control calls devSimulateUpgrade(), which seeds
 # the upgrader state live (and persists it).
 #
-# Covers:
-#   1. Fresh install → no NEW chip on Home (negative correctness)
-#   2. Dev seed → "Hymns & Praise" tile gains its NEW state
-#   3. Stotram list → Krishna / Bajrang Baan / Ram Stuti show NEW; others don't
-#   4. Tap Krishna (markSeen) → restart → Krishna NEW cleared (persisted),
-#      Bajrang/Ram still NEW
-#
-# Selectors mirror sanskar-smoke.yaml: full accessibilityLabel for tiles
-# ("<NameEn>. Tap to open." or "<NameEn>. New. Tap to open."), regex for cards.
-# Requires a booted simulator + Expo Go (see .maestro/README.md). If the app
-# cannot boot in this environment, the integrated path is also covered by the
-# Jest tests (NewContentContext.test.tsx + LibraryCardNewBadge.test.tsx).
+# After an upgrade the Library and Hymns badges are present. Opening
+# Ram Stuti clears its badge across restart while Krishna stays new.
+# The older Shiva Stotram is the negative control.
 
 appId: com.prashantsharma.vedansh
+tags: [development]
 ---
-# ── Step 1: Boot, then force a clean (nothing-new) start regardless of prior runs ──
-- runFlow: _launch.yaml
-- scrollUntilVisible:
-    element:
-      id: "dev-reset-new-content"
-    direction: DOWN
-    centerElement: true
-    timeout: 10000
-- tapOn:
-    id: "dev-reset-new-content"
-- waitForAnimationToEnd
+- runFlow: _seed-new-content.yaml
 
-# ── Step 2: Simulate an update via the dev-only seed control ──
 - scrollUntilVisible:
-    element:
-      id: "dev-seed-new-content"
-    direction: DOWN
-    centerElement: true
-    timeout: 10000
-- tapOn:
-    id: "dev-seed-new-content"
-- waitForAnimationToEnd
-
-# ── Step 3: Scroll back up — "Hymns & Praise" (stotram) tile is now flagged NEW ──
-- scrollUntilVisible:
-    element:
-      text: "Hymns & Praise. New. Tap to open."
+    element: { text: "Library. New. Tap to open." }
     direction: UP
-    timeout: 10000
-# Sanskar ("Good Habits") was also newly-added → its tile is flagged NEW too.
-- assertVisible: "Good Habits\\..*New\\..*Tap to open\\."
-
-# ── Step 4: Open stotram. Shiva (top, untagged) has no NEW; the 3 tagged cards do.
-#    Tagged entries sit mid/low in the list, so scroll to each (assertVisible doesn't scroll).
-- tapOn: "Hymns & Praise. New. Tap to open."
-- waitForAnimationToEnd
+    timeout: 45000
+    centerElement: true
+- tapOn: "Library. New. Tap to open."
+- extendedWaitUntil:
+    visible: { id: reading-library-search }
+    timeout: 90000
+- scrollUntilVisible:
+    element: { text: "Hymns. New. Tap to open." }
+    direction: DOWN
+    timeout: 45000
+    centerElement: true
+- tapOn: "Hymns. New. Tap to open."
+- extendedWaitUntil:
+    visible: "Share category listing"
+    timeout: 90000
+- scrollUntilVisible:
+    element: { text: "Shiva Stotram.*Tap to open[.]" }
+    direction: DOWN
+    timeout: 45000
+    centerElement: true
 - assertVisible: "Shiva Stotram\\..*Tap to open\\."
 - assertNotVisible: "Shiva Stotram\\..*New\\..*Tap to open\\."
 - scrollUntilVisible:
@@ -85,6 +66,9 @@ appId: com.prashantsharma.vedansh
     optional: true
 - waitForAnimationToEnd
 
+- extendedWaitUntil:
+    visible: "Back.*|वापस.*|પાછા.*|ಹಿಂದೆ.*"
+    timeout: 60000
 # ── Step 6: Restart → dismissal persisted; re-open stotram ──
 # This step verifies the seeded NEW-state + markSeen SURVIVE a restart, so it must
 # relaunch WITHOUT clearState — _launch.yaml does clearState:true (pm clear), which
@@ -97,27 +81,33 @@ appId: com.prashantsharma.vedansh
 - waitForAnimationToEnd:
     timeout: 30000
 - extendedWaitUntil:
-    visible: ".*Today.s Panchang.*|.*आज का पंचांग.*"
+    visible: { id: home-settings }
     timeout: 60000
 - scrollUntilVisible:
-    element:
-      text: "Hymns & Praise. New. Tap to open."
-    direction: UP
-    centerElement: true
-    timeout: 15000
-- tapOn: "Hymns & Praise. New. Tap to open."
-- waitForAnimationToEnd
-- tapOn:
-    text: "Hymns & Praise. New. Tap to open."
-    optional: true
+    element: { text: "Library. New. Tap to open." }
+    direction: DOWN
+    timeout: 45000
+- tapOn: "Library. New. Tap to open."
 - extendedWaitUntil:
-    visible: "Shiva Stotram\\..*Tap to open\\."
-    timeout: 20000
-
-# ── Step 7: Ram Stuti NEW is gone (markSeen persisted); Krishna still NEW ──
+    visible: { id: reading-library-search }
+    timeout: 90000
+- scrollUntilVisible:
+    element: { text: "Hymns. New. Tap to open." }
+    direction: DOWN
+    timeout: 45000
+    centerElement: true
+- tapOn: "Hymns. New. Tap to open."
+- extendedWaitUntil:
+    visible: "Share category listing"
+    timeout: 90000
+- scrollUntilVisible:
+    element: { text: "Shiva Stotram.*Tap to open[.]" }
+    direction: DOWN
+    timeout: 45000
+    centerElement: true
 - scrollUntilVisible:
     element:
-      text: "Ram Stuti\\..*Tap to open\\."
+      text: "Ram Stuti\\..*Tap to open\\.(, .*)?"
     direction: DOWN
     timeout: 15000
 - assertNotVisible: "Ram Stuti\\..*New\\..*Tap to open\\."
@@ -127,16 +117,15 @@ appId: com.prashantsharma.vedansh
     direction: UP
     timeout: 10000
 
-# ── Cleanup: reset NEW state so later flows in `maestro test .maestro/` start clean ──
-- stopApp:
-    appId: com.prashantsharma.vedansh
-- runFlow: _launch.yaml
+# Restore the baseline using the same control without clearing the installation.
+- tapOn: { id: tab-home }
+- waitForAnimationToEnd
+- tapOn: { id: tab-home }
 - scrollUntilVisible:
     element:
       id: "dev-reset-new-content"
     direction: DOWN
-    centerElement: true
-    timeout: 10000
+    timeout: 60000
 - tapOn:
     id: "dev-reset-new-content"
 - waitForAnimationToEnd

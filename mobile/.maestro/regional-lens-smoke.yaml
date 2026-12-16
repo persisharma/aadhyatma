@@ -56,9 +56,10 @@ appId: com.prashantsharma.vedansh
     timeout: 30000
 - tapOn: "Vrat & Parv"
 - waitForAnimationToEnd
-- extendedWaitUntil:
-    visible: "Browse by type"
-    timeout: 15000
+- scrollUntilVisible:
+    element: { text: "Regional calendars,.*" }
+    direction: DOWN
+    centerElement: true
 - assertNotVisible: { id: "lens-additions" }
 - tapOn: "Regional calendars,.*"
 - waitForAnimationToEnd
@@ -98,24 +99,34 @@ appId: com.prashantsharma.vedansh
 - waitForAnimationToEnd
 
 # ── The landing now says exactly what Jain added, and the row opens ──
-- extendedWaitUntil:
-    visible: "From your calendars"
-    timeout: 15000
-- assertVisible: { id: "lens-additions" }
-- assertVisible: "Regional calendars, 1 on"
+- scrollUntilVisible:
+    element: { text: "Regional calendars, 1 on" }
+    direction: DOWN
+    centerElement: true
+- scrollUntilVisible:
+    element: { id: lens-additions }
+    direction: DOWN
+    centerElement: true
+- assertVisible: "From your calendars"
 - tapOn: "Rohini Vrat.*"
 - waitForAnimationToEnd
 - extendedWaitUntil:
-    visible: "About"
+    visible: "Next · .*"
     timeout: 15000
-- assertVisible: "Next · .*"
+- scrollUntilVisible:
+    element: { text: "About" }
+    direction: DOWN
 - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
 - waitForAnimationToEnd
 
 # ── Cleanup: turn Jain back off so the next flow starts unlensed ──
-- extendedWaitUntil:
-    visible: "Browse by type"
-    timeout: 15000
+- scrollUntilVisible:
+    element: { id: catalog-search }
+    direction: UP
+- scrollUntilVisible:
+    element: { text: "Regional calendars,.*" }
+    direction: DOWN
+    centerElement: true
 - tapOn: "Regional calendars,.*"
 - waitForAnimationToEnd
 - extendedWaitUntil:

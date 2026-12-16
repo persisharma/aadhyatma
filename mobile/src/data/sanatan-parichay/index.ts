@@ -1,6 +1,7 @@
 import content from './content.json';
 import {experiences} from './experience';
 import {knowledgeText} from './knowledge';
+import { regionalLabel } from '@/utils/regionalLabels';
 import { normalize } from '@/data/searchNormalize';
 import { toGujarati, toKannada, toTelugu } from '@/utils/transliterate';
 export type Pair = readonly [string,string];
@@ -34,7 +35,15 @@ const spoken: Readonly<Record<string, readonly string[]>> = {
 const searchDocuments=topics.filter(t=>t.status==='published').map(topic=>{
  const fields=[...topic.name,...topic.title,...topic.question,...topic.aliases,...(spoken[topic.id] ?? []),topic.id];
  const expand=(values:readonly string[])=>[...new Set(values.flatMap(v=>/[\u0900-\u097F]/.test(v)?[v,toGujarati(v),toKannada(v),toTelugu(v)]:[v]).map(normalize))];
- return {topic,fields:expand(fields),pages:topic.pages.map((_,page)=>expand([
+ // Index the displayed titles alongside the original spellings and spoken aliases.
+ const labels=expand(fields);
+ for (const lang of ['gu','kn','mr','te'] as const) {
+  for (const pair of [topic.title,topic.name]) {
+   const label=regionalLabel(lang,...pair);
+   if (label) labels.push(normalize(label));
+  }
+ }
+ return {topic,fields:labels,pages:topic.pages.map((_,page)=>expand([
   ...(topic.pageTitles?.[page]??[]),
   ...(page===0?(experiences[topic.id]?.terms??[]).flatMap(t=>[...t.name]):[]),
  ]))};

@@ -2,13 +2,11 @@
 appId: com.prashantsharma.vedansh
 ---
 - runFlow: _launch.yaml
-- tapOn: "Sacred Books.*Tap to open."
+- runFlow: _open-reading-library.yaml
 - scrollUntilVisible:
-    element:
-      text: "Kabir Devotional Dohas.*Tap to open."
-    direction: DOWN
-    timeout: 15000
-- tapOn: "Kabir Devotional Dohas.*Tap to open."
+    element: { id: library-granth-kabir-bhakti-dohe }
+    centerElement: true
+- tapOn: { id: library-granth-kabir-bhakti-dohe }
 - tapOn:
     text: "Start over from the beginning"
     optional: true
@@ -26,11 +24,9 @@ appId: com.prashantsharma.vedansh
 - tapOn: "English"
 - tapOn: "Back to home"
 - scrollUntilVisible:
-    element:
-      text: "Rahim Devotional Dohas.*Tap to open."
-    direction: DOWN
-    timeout: 15000
-- tapOn: "Rahim Devotional Dohas.*Tap to open."
+    element: { id: library-granth-rahim-bhakti-dohe }
+    centerElement: true
+- tapOn: { id: library-granth-rahim-bhakti-dohe }
 - tapOn:
     text: "Start over from the beginning"
     optional: true

@@ -1,0 +1,13 @@
+# The date sheet opens at the current year. Jump to the 1990s before
+# nudging the nested list. Slow short drags avoid skipping the target.
+appId: com.prashantsharma.vedansh
+---
+- tapOn: { id: calendar-decade-1990 }
+- waitForAnimationToEnd
+- repeat:
+    times: 6
+    while: { notVisible: "Year 1992" }
+    commands:
+      - swipe: { start: "50%, 75%", end: "50%, 67%", duration: 1000 }
+      - waitForAnimationToEnd
+- assertVisible: "Year 1992"

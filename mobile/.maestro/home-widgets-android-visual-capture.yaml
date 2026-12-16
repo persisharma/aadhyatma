@@ -1,0 +1,33 @@
+# Use a disposable Android Pixel Launcher profile with room for a 4 × 2 widget.
+# The launcher preview alone cannot prove placement. Open the placed widget.
+appId: com.prashantsharma.vedansh
+tags: [android-launcher]
+---
+- runFlow: _launch.yaml
+- runFlow: _open-settings.yaml
+- scrollUntilVisible:
+    element: { id: more-home-widgets }
+    centerElement: true
+    timeout: 30000
+- tapOn: { id: more-home-widgets }
+- scrollUntilVisible:
+    element: { text: "Add Vedansh verse widget" }
+    centerElement: true
+    timeout: 30000
+- tapOn: "Add Vedansh verse widget"
+- extendedWaitUntil:
+    visible: "Add to home screen"
+    timeout: 15000
+- assertVisible: "Vedansh Verse"
+- takeScreenshot: e2e-shots/android-widget-picker
+- tapOn: "Add to home screen"
+- waitForAnimationToEnd
+- pressKey: Home
+- extendedWaitUntil:
+    visible: { id: ".*:id/widget_root" }
+    timeout: 30000
+- takeScreenshot: e2e-shots/android-widget-placed
+- tapOn: { id: ".*:id/widget_root" }
+- extendedWaitUntil:
+    visible: { id: daily-bhakti-card }
+    timeout: 30000

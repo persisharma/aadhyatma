@@ -208,7 +208,7 @@ appId: com.prashantsharma.vedansh
     timeout: 15000
 - assertVisible: { id: "devotional-share-verse" }
 - takeScreenshot: e2e-shots/daily-art-narasimha
-- openLink: "vedansh://widget/verse?sourceId=navagraha-stotram&verseIndex=0"
+- openLink: "vedansh://widget/verse?sourceId=navagraha-stotram&verseIndex=1"
 - waitForAnimationToEnd:
     timeout: 5000
 - runFlow:

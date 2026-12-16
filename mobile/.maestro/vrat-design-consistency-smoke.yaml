@@ -25,7 +25,12 @@ appId: com.prashantsharma.vedansh
 - tapOn: { id: "reminder-sheet-save", optional: true }
 - assertVisible: "Remove saved Karwa Chauth"
 - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
-- tapOn: { text: "My Vrat.*", index: 0 }
+# The catalog keeps the category scroll position on return.
+- scrollUntilVisible:
+    element: { text: "My Vrat, 1 saved" }
+    direction: UP
+    timeout: 30000
+- tapOn: "My Vrat, 1 saved"
 - waitForAnimationToEnd
 - assertVisible: "Reminders for Karwa Chauth"
 - takeScreenshot: e2e-shots/vrat-design-my-vrat
@@ -48,11 +53,23 @@ appId: com.prashantsharma.vedansh
 - assertVisible: { id: "katha-search" }
 - takeScreenshot: e2e-shots/vrat-design-katha
 - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
+- waitForAnimationToEnd
+# Returning can restore the catalog at the top or at the previous tile.
+- scrollUntilVisible:
+    element: { id: catalog-search }
+    direction: UP
+- scrollUntilVisible:
+    element: { text: "Festivals,.*" }
+    direction: DOWN
+    centerElement: true
 - tapOn: "Festivals,.*"
 - waitForAnimationToEnd
 - assertVisible: "Area: all"
 - takeScreenshot: e2e-shots/vrat-design-parv
 - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
+- scrollUntilVisible:
+    element: { text: "Upvas,.*" }
+    direction: DOWN
 - tapOn: "Upvas,.*"
 - waitForAnimationToEnd
 - assertVisible: "Area: all"

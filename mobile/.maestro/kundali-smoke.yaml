@@ -38,11 +38,11 @@ appId: com.prashantsharma.vedansh
 # Permanent Home launcher — this must not depend on the shuffled Discover row.
 - scrollUntilVisible:
     element:
-      text: "Kundali. New. Tap to open."
+      text: "Kundali\\..*Tap to open\\."
     direction: DOWN
     timeout: 15000
     centerElement: true
-- tapOn: "Kundali. New. Tap to open."
+- tapOn: "Kundali\\..*Tap to open\\."
 - waitForAnimationToEnd
 
 # Panchang peer-mode landing.
@@ -261,7 +261,11 @@ appId: com.prashantsharma.vedansh
 - assertVisible: ".*Antardasha 23 Aug 2025 to 16 Jan 2028.*"
 - assertVisible: ".*elapsed.*"
 - assertVisible: ".*left.*"
-- assertVisible: ".*Now.*"
+- scrollUntilVisible:
+    element: { text: "Rahu, Now" }
+    direction: DOWN
+    timeout: 25000
+- assertVisible: "Rahu, Now"
 # The Mahadasha lord's beej mantra (Jupiter → Guru) opens its japam counter.
 # On iPhone 16e the pill sits below the Antardasha strip, past the fold.
 - scrollUntilVisible:
@@ -417,7 +421,7 @@ appId: com.prashantsharma.vedansh
 # hidden. namkaran-smoke.yaml covers the door on dev builds.
 - assertNotVisible: "Open Namkaran"
 - scrollUntilVisible:
-    element: { text: "Open Gochar" }
+    element: { text: "Open Gochar(, .*)?" }
     direction: DOWN
     timeout: 15000
 # Prashna is the last door under Gochar; on iPhone 16e it sits below the fold.

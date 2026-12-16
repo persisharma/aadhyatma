@@ -1,15 +1,8 @@
-# Completed first-run setup, isolated native debug build and this checkout's Metro.
+# Check the moon on an installed native build after completing first-run setup.
 # The shared moon painting must change with the selected Tithi, never stay full.
 appId: com.prashantsharma.vedansh
 ---
-- launchApp:
-    appId: com.prashantsharma.vedansh
-    arguments:
-      RCT_jsLocation: "${typeof METRO_PORT === 'undefined' ? '127.0.0.1:8106' : '127.0.0.1:' + METRO_PORT}"
-- waitForAnimationToEnd
-- extendedWaitUntil:
-    visible: ".*Today.s Panchang.*|Expand calendar"
-    timeout: 90000
+- runFlow: _launch.yaml
 - openLink: "vedansh://widget/panchang?date=2026-10-26"
 - tapOn: { text: Open, optional: true }
 - waitForAnimationToEnd

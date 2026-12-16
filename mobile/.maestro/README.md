@@ -198,15 +198,43 @@ For multi-instance readers (Chalisa, Aarti, Sanskar), `LibraryCard` uses `${name
 `suvichar-scripture-catalogue.yaml` opens the composer, searches a late catalogue ID, selects it, checks native attribution and verifies custom editing removes the source link. It does not send a message. Use the dedicated device and this worktree's Metro port, for example `maestro --device <device-id> test -e METRO_PORT=8097 .maestro/suvichar-scripture-catalogue.yaml`. The flow is authored and parsed; it has not yet passed native verification for this integration.
 
 
+### Android build and fixture selection
+
+Use the installed release APK for normal Android journeys. When running a directory,
+pass `--exclude-tags ios-widgetkit,requires-darshan,development,seeded-explore`
+to select compatible tests. Also exclude `android-launcher` on iOS and on any
+Android launcher where adding a widget would change a personal Home screen.
+Keep the remaining groups separate in the results.
+
+For the development flows, allow enough emulator memory for Metro.
+If Android records a low-memory exit, check
+`adb shell dumpsys activity exit-info com.prashantsharma.vedansh`. A 5 GB emulator with a precompiled Hermes development
+bundle ran the badge and Namkaran flows. Keep `__DEV__` enabled for those checks.
+
+| Tag | Required environment |
+| --- | --- |
+| `ios-widgetkit` | iOS Home Screen with WidgetKit installed |
+| `android-launcher` | Disposable Pixel Launcher profile with room for a 4 × 2 verse widget |
+| `requires-darshan` | A build that registers Live Darshan. Run `darshan-hidden.yaml` on the current build. |
+| `development` | Native development build with Metro for Namkaran and the NEW badge seed controls |
+| `seeded-explore` | Returning user with the Explore state described below |
+
+Run the Sanatan search flow with the Maestro version pinned in
+`.github/workflows/native-sanatan.yml`. Keep the native-script queries intact.
+For Durga, every size and language starts fresh. The regional story flow checks
+the saved page before restarting the same story in Kannada.
+
 ### Explore launch sheet (fixture-dependent)
 
 `explore-sheet.yaml` covers automatic sheet → section handoff and six-hour
 suppression. On an installed QA fixture, complete onboarding/What's New/reminder
-asks and seed `@vedansh/explore-sheet-v1` before cold launch:
+asks. Use a returning profile with no launch ask shown today and no rating
+prompt due. For example, use a QA profile that has exhausted the current
+rating campaign's three asks. Seed `@vedansh/explore-sheet-v1` before cold launch
 `{"version":1,"enabled":true,"createdAt":1,"visited":[],"shown":[],"declined":{},"streak":0,"sleepUntil":0}`.
 Launch normally onto Home without a notification response or URL. Do not clear
-state or add production timing overrides to make the flow pass. Repeat with
-prior sections in `visited` to inspect each subject, all four languages and both
-reading sizes. This native flow has not run in the Linux workspace (no simulator
-or Maestro). React integration tests cover the controller, policy, storage and
-UI handoffs; they do not replace native layout, keyboard, gesture or VoiceOver QA.
+state or add production timing overrides to make the flow pass.
+The empty ledger selects Daily Practice. The flow checks the destination,
+returns to Home and checks that an immediate relaunch suppresses the sheet.
+For manual coverage, add prior subjects to `visited`, verify the next destination
+and repeat across all six languages and both reading sizes.

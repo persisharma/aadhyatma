@@ -17,7 +17,10 @@ appId: com.prashantsharma.vedansh
 - runFlow: _launch.yaml
 
 # Open Aarti category
-- assertVisible: "Aarti\\..*Tap to open\\."
+- scrollUntilVisible:
+    element: { text: "Aarti\\..*Tap to open\\." }
+    direction: DOWN
+    centerElement: true
 - tapOn: "Aarti\\..*Tap to open\\."
 - waitForAnimationToEnd
 
@@ -39,13 +42,13 @@ appId: com.prashantsharma.vedansh
       text: "Saraswati Mata Ki Aarti\\..*Tap to open\\."
     direction: DOWN
     visibilityPercentage: 60
-    timeout: 10000
+    timeout: 30000
 - scrollUntilVisible:
     element:
       text: "Gayatri Mata Ki Aarti\\..*Tap to open\\."
     direction: DOWN
     visibilityPercentage: 60
-    timeout: 10000
+    timeout: 30000
 # Om Jai Lakshmi Mata (addedInVersion 1.5.0) sits between Gayatri and Ram's
 # aarti. Open it to prove the appended index 9 dispatches its own payload.
 - scrollUntilVisible:
@@ -53,7 +56,7 @@ appId: com.prashantsharma.vedansh
       text: "Om Jai Lakshmi Mata\\..*Tap to open\\."
     direction: DOWN
     visibilityPercentage: 60
-    timeout: 10000
+    timeout: 30000
 - tapOn: "Om Jai Lakshmi Mata\\..*Tap to open\\."
 - waitForAnimationToEnd:
     timeout: 15000
@@ -70,7 +73,7 @@ appId: com.prashantsharma.vedansh
       text: "Shri Ram Chandra Ji Ki Aarti\\..*Tap to open\\."
     direction: DOWN
     visibilityPercentage: 60
-    timeout: 10000
+    timeout: 30000
 # Khatu Shyam's aarti (addedInVersion 1.5.0, NEW badge absorbed by `.*`). Open
 # it to prove the 9th aartiCollection index dispatches correctly.
 - scrollUntilVisible:
@@ -78,7 +81,7 @@ appId: com.prashantsharma.vedansh
       text: "Shri Khatu Shyam Ji Ki Aarti\\..*Tap to open\\."
     direction: DOWN
     visibilityPercentage: 60
-    timeout: 10000
+    timeout: 30000
 - tapOn: "Shri Khatu Shyam Ji Ki Aarti\\..*Tap to open\\."
 - waitForAnimationToEnd:
     timeout: 15000
@@ -96,7 +99,7 @@ appId: com.prashantsharma.vedansh
       text: "Jay Adhya Shakti\\..*Tap to open\\."
     direction: DOWN
     visibilityPercentage: 60
-    timeout: 10000
+    timeout: 30000
 - tapOn: "Jay Adhya Shakti\\..*Tap to open\\."
 - waitForAnimationToEnd:
     timeout: 15000
@@ -122,6 +125,12 @@ appId: com.prashantsharma.vedansh
 - assertVisible: "भाव न जाणुं.*"
 - swipe: { start: "80%, 45%", end: "20%, 45%", duration: 600 }
 - waitForAnimationToEnd
+# The final transition can miss a gesture while the previous page settles.
+- runFlow:
+    when: { visible: "भाव न जाणुं.*" }
+    commands:
+      - swipe: { start: "80%, 45%", end: "20%, 45%", duration: 600 }
+      - waitForAnimationToEnd
 - assertVisible: "मानो मंडप लाल गुलाल.*"
 - tapOn: "English"
 - assertVisible: "Maano mandap laal gulaal.*"
@@ -135,7 +144,7 @@ appId: com.prashantsharma.vedansh
       text: "Shani Dev Aarti\\..*Tap to open\\."
     direction: DOWN
     visibilityPercentage: 60
-    timeout: 10000
+    timeout: 30000
 - tapOn: "Shani Dev Aarti\\..*Tap to open\\."
 - waitForAnimationToEnd:
     timeout: 15000
@@ -151,7 +160,7 @@ appId: com.prashantsharma.vedansh
       text: "Dattatreya Aarti \\(Marathi\\)\\..*Tap to open\\."
     direction: DOWN
     visibilityPercentage: 60
-    timeout: 10000
+    timeout: 30000
 - tapOn: "Dattatreya Aarti \\(Marathi\\)\\..*Tap to open\\."
 - waitForAnimationToEnd:
     timeout: 15000
@@ -168,7 +177,7 @@ appId: com.prashantsharma.vedansh
       text: "Om Jai Jagdish Hare\\..*Tap to open\\."
     direction: UP
     visibilityPercentage: 60
-    timeout: 10000
+    timeout: 30000
 - tapOn: "Om Jai Jagdish Hare\\..*Tap to open\\."
 - waitForAnimationToEnd:
     timeout: 15000

@@ -69,18 +69,26 @@ appId: com.prashantsharma.vedansh
 #      original Search (its Vidhan door state) → Home. "Ask something else"
 #      PUSHES a fresh Search instance (the briefing sits between the two), so
 #      three Backs reach Home, not two.
-- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
+- tapOn: { id: search-back }
+- extendedWaitUntil: { notVisible: { id: search-back }, timeout: 5000 }
 - waitForAnimationToEnd
 - assertVisible: "Today's Vidhan"
-- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
+- runFlow:
+    when: { platform: Android }
+    commands:
+      - pressKey: back
+- runFlow:
+    when: { platform: iOS }
+    commands:
+      - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
 - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "Open Today's Vidhan"
     timeout: 15000
-- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
+- tapOn: { id: search-back }
 - waitForAnimationToEnd
 - extendedWaitUntil:
-    visible: ".*Today.s Panchang.*"
+    visible: { id: home-settings }
     timeout: 15000
 
 - stopApp:

@@ -6,19 +6,13 @@ appId: com.prashantsharma.vedansh
 - tapOn: { id: "tab-bhakti" }
 - tapOn: { id: "open-suvichar" }
 - tapOn: { id: "suvichar-mode-custom" }
-# The deity picker is a nested horizontal rail; Maestro's scrollUntilVisible
-# direction:RIGHT does not engage it reliably, so drive the rail with explicit
-# left swipes (at the rail's vertical centre) until Mahakaal — second from the
-# end of the catalogue — is on screen, then nudge once more so it is not clipped
-# at the right edge before tapping.
+# Short horizontal swipes stop as soon as the requested tile appears.
 - repeat:
-    times: 12
+    times: 30
     while: { notVisible: { id: "suvichar-deity-mahakaal" } }
     commands:
-      - swipe: { start: "85%,46%", end: "20%,46%", duration: 350 }
+      - swipe: { start: "80%,34%", end: "32%,34%", duration: 500 }
       - waitForAnimationToEnd
-- swipe: { start: "85%,46%", end: "20%,46%", duration: 350 }
-- waitForAnimationToEnd
 - tapOn: { id: "suvichar-deity-mahakaal" }
 - tapOn: { id: "suvichar-frame-mandir-jharokha" }
 - assertVisible: { id: "suvichar-card" }

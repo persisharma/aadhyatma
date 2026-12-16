@@ -1,12 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { planReview, sourceHash } from './import-regional-meanings.mts';
 
 test('a reviewed export can only append new meanings to the exact reviewed source', t => {
-  const root = mkdtempSync(join(tmpdir(), 'regional-review-'));
+  // planReview keys changes by canonical path. macOS aliases /var to /private/var.
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'regional-review-')));
   t.after(() => rmSync(root, { recursive: true }));
   const row = { id: 'unit', lines: ['राम'], meaningHi: 'यह अर्थ है', meaningEn: 'This is the meaning', meaningGu: 'આ અર્થ છે' };
   const file = 'sample/chapter-01.json';

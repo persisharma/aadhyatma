@@ -1,180 +1,161 @@
-# NEW Content Badge — Home category-tile coverage
-#
-# Complements new-content-badge-smoke.yaml (which covers the stotram CategoryList
-# path). This flow exercises the Home-screen CategoryCard badges (hasNewInCategory):
-#
-#   1. SCOPING — after the dev "upgrade" seed, the per-category badge lights up
-#      for exactly the categories that hold debut-new content: stotram (Krishna
-#      Stotram, Bajrang Baan, Ram Stuti — addedInVersion 1.3.0), aarti
-#      (saraswati-aarti — 1.3.1), sanskar (its 7 sections — 1.3.1, added in #88),
-#      AND chalisa (Gayatri Chalisa — 1.4.4). The categories with no debut-new
-#      content (granth, japam) + By Deity must render WITHOUT the badge.
-#   2. CLEAR — marking all three stotram debut-new entries seen flips
-#      hasNewInCategory('stotram') to false: the tile loses its badge, persisted.
-#      (Sanskar's badge persists — only stotram's clear is asserted here.)
-#
-# CategoryCard's accessibilityLabel is mutually exclusive — "<NameEn>. Tap to
-# open." (no badge) vs "<NameEn>. New. Tap to open." (badge). Maestro's anchored
-# regex means scrolling to the PLAIN form proves the tile has NO badge (the plain
-# pattern cannot match the ". New." variant).
-#
-# Dev controls (dev-seed-new-content / dev-reset-new-content) are __DEV__-only
-# Home pills, identical to new-content-badge-smoke.yaml. Tapping a library card
-# fires markSeen(id) BEFORE navigating, so a tap + "Back" is enough to mark seen.
-
+# The aggregate Library badge stays on while other categories still have new
+# items. Opening every new hymn clears only the Hymns shelf badge.
 appId: com.prashantsharma.vedansh
+tags: [development]
 ---
-# ── Setup: force a clean slate, then simulate an update ──
-- runFlow: _launch.yaml
+- runFlow: _seed-new-content.yaml
+- scrollUntilVisible:
+    element: { text: "By Deity. Tap to open." }
+    direction: UP
+    timeout: 45000
+    centerElement: true
+- scrollUntilVisible:
+    element: { text: "Aarti. New. Tap to open." }
+    direction: UP
+    timeout: 45000
+    centerElement: true
+- scrollUntilVisible:
+    element: { text: "Chalisa. New. Tap to open." }
+    direction: UP
+    timeout: 45000
+    centerElement: true
+- scrollUntilVisible:
+    element: { text: "Library. New. Tap to open." }
+    direction: DOWN
+    timeout: 45000
+    centerElement: true
+- tapOn: "Library. New. Tap to open."
+- extendedWaitUntil:
+    visible: { id: reading-library-search }
+    timeout: 90000
+- scrollUntilVisible:
+    element: { text: "Gita Saar. New. Tap to open." }
+    direction: DOWN
+    timeout: 45000
+    centerElement: true
+- scrollUntilVisible:
+    element: { text: "Hymns. New. Tap to open." }
+    direction: DOWN
+    timeout: 45000
+    centerElement: true
+- scrollUntilVisible:
+    element: { text: "JapMala. Tap to open." }
+    direction: DOWN
+    timeout: 45000
+    centerElement: true
+- scrollUntilVisible:
+    element: { text: "Hymns. New. Tap to open." }
+    direction: UP
+    timeout: 45000
+    centerElement: true
+- tapOn: "Hymns. New. Tap to open."
+- extendedWaitUntil:
+    visible: "Share category listing"
+    timeout: 90000
+- scrollUntilVisible:
+    element: { text: "Saraswati Stotram[.].*New[.].*Tap to open[.]" }
+    direction: DOWN
+    timeout: 45000
+    centerElement: true
+- tapOn: "Saraswati Stotram[.].*New[.].*Tap to open[.]"
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Back.*|वापस.*|પાછા.*|ಹಿಂದೆ.*"
+    timeout: 60000
+- tapOn: "Back.*|वापस.*|પાછા.*|ಹಿಂದೆ.*"
+- waitForAnimationToEnd
+- assertNotVisible: "Saraswati Stotram[.].*New[.].*Tap to open[.]"
+- scrollUntilVisible:
+    element: { text: "Krishna Stotram[.].*New[.].*Tap to open[.]" }
+    direction: DOWN
+    timeout: 45000
+    centerElement: true
+- tapOn: "Krishna Stotram[.].*New[.].*Tap to open[.]"
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Back.*|वापस.*|પાછા.*|ಹಿಂದೆ.*"
+    timeout: 60000
+- tapOn: "Back.*|वापस.*|પાછા.*|ಹಿಂದೆ.*"
+- waitForAnimationToEnd
+- assertNotVisible: "Krishna Stotram[.].*New[.].*Tap to open[.]"
+- scrollUntilVisible:
+    element: { text: "Bajrang Baan[.].*New[.].*Tap to open[.]" }
+    direction: DOWN
+    timeout: 45000
+    centerElement: true
+- tapOn: "Bajrang Baan[.].*New[.].*Tap to open[.]"
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Back.*|वापस.*|પાછા.*|ಹಿಂದೆ.*"
+    timeout: 60000
+- tapOn: "Back.*|वापस.*|પાછા.*|ಹಿಂದೆ.*"
+- waitForAnimationToEnd
+- assertNotVisible: "Bajrang Baan[.].*New[.].*Tap to open[.]"
+- scrollUntilVisible:
+    element: { text: "Ram Stuti[.].*New[.].*Tap to open[.]" }
+    direction: DOWN
+    timeout: 45000
+    centerElement: true
+- tapOn: "Ram Stuti[.].*New[.].*Tap to open[.]"
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Back.*|वापस.*|પાછા.*|ಹಿಂದೆ.*"
+    timeout: 60000
+- tapOn: "Back.*|वापस.*|પાછા.*|ಹಿಂದೆ.*"
+- waitForAnimationToEnd
+- assertNotVisible: "Ram Stuti[.].*New[.].*Tap to open[.]"
+- scrollUntilVisible:
+    element: { text: "Gopal Stotram[.].*New[.].*Tap to open[.]" }
+    direction: DOWN
+    timeout: 45000
+    centerElement: true
+- tapOn: "Gopal Stotram[.].*New[.].*Tap to open[.]"
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Back.*|वापस.*|પાછા.*|ಹಿಂದೆ.*"
+    timeout: 60000
+- tapOn: "Back.*|वापस.*|પાછા.*|ಹಿಂದೆ.*"
+- waitForAnimationToEnd
+- assertNotVisible: "Gopal Stotram[.].*New[.].*Tap to open[.]"
+- scrollUntilVisible:
+    element: { text: "Kanakadhara Stotram[.].*New[.].*Tap to open[.]" }
+    direction: DOWN
+    timeout: 45000
+    centerElement: true
+- tapOn: "Kanakadhara Stotram[.].*New[.].*Tap to open[.]"
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Back.*|वापस.*|પાછા.*|ಹಿಂದೆ.*"
+    timeout: 60000
+- tapOn: "Back.*|वापस.*|પાછા.*|ಹಿಂದೆ.*"
+- waitForAnimationToEnd
+- assertNotVisible: "Kanakadhara Stotram[.].*New[.].*Tap to open[.]"
+- scrollUntilVisible:
+    element: { text: "Hanuman Bahuk[.].*New[.].*Tap to open[.]" }
+    direction: DOWN
+    timeout: 45000
+    centerElement: true
+- tapOn: "Hanuman Bahuk[.].*New[.].*Tap to open[.]"
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Back.*|वापस.*|પાછા.*|ಹಿಂದೆ.*"
+    timeout: 60000
+- tapOn: "Back.*|वापस.*|પાછા.*|ಹಿಂದೆ.*"
+- waitForAnimationToEnd
+- assertNotVisible: "Hanuman Bahuk[.].*New[.].*Tap to open[.]"
+- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
+- scrollUntilVisible:
+    element: { text: "Hymns. Tap to open." }
+    direction: UP
+    timeout: 45000
+    centerElement: true
+- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
+- assertVisible: "Library. New. Tap to open."
 - scrollUntilVisible:
     element:
       id: "dev-reset-new-content"
     direction: DOWN
-    centerElement: true
-    timeout: 10000
-- tapOn:
-    id: "dev-reset-new-content"
-- waitForAnimationToEnd
-- scrollUntilVisible:
-    element:
-      id: "dev-seed-new-content"
-    direction: DOWN
-    centerElement: true
-    timeout: 10000
-- tapOn:
-    id: "dev-seed-new-content"
-- waitForAnimationToEnd
-
-# ── 1. SCOPING: stotram tile NEW; every other tile renders without NEW ──
-- scrollUntilVisible:
-    element:
-      text: "Hymns & Praise. New. Tap to open."   # stotram → HAS badge
-    direction: UP
-    timeout: 10000
-- scrollUntilVisible:
-    element:
-      text: "Sacred Books. New. Tap to open."     # granth → HAS badge (newly tagged granth content)
-    direction: UP
-    timeout: 10000
-- scrollUntilVisible:
-    element:
-      text: "Chalisa. New. Tap to open."          # chalisa → HAS badge (Gayatri Chalisa, 1.4.4)
-    direction: DOWN
-    timeout: 10000
-- scrollUntilVisible:
-    element:
-      text: "JapMala. Tap to open."        # japam → plain
-    direction: DOWN
-    timeout: 10000
-- scrollUntilVisible:
-    element:
-      text: "Aarti. New. Tap to open."            # aarti → HAS badge (saraswati-aarti, 1.3.1)
-    direction: DOWN
-    timeout: 10000
-- scrollUntilVisible:
-    element:
-      text: "Good Habits. New. Tap to open."      # sanskar → HAS badge (7 debut-new sections, 1.3.1)
-    direction: DOWN
-    timeout: 10000
-- scrollUntilVisible:
-    element:
-      text: "By Deity. Tap to open."              # deity tile → never tracked
-    direction: DOWN
-    timeout: 10000
-
-# ── 2. CLEAR: mark all three stotram debut-new entries seen ──
-- scrollUntilVisible:
-    element:
-      text: "Hymns & Praise. New. Tap to open."
-    direction: UP
-    timeout: 10000
-- tapOn: "Hymns & Praise. New. Tap to open."
-- waitForAnimationToEnd
-
-# Saraswati Stotram (addedInVersion 1.3.1) — a 4th debut-new stotram entry added
-# after this flow was first written. It sits at the top of the list; it must be
-# opened too, else the category keeps one unseen NEW entry and its Home tile
-# badge never clears (hasNewInCategory stays true), failing the plain-form
-# assertion below.
-- scrollUntilVisible:
-    element:
-      text: "Saraswati Stotram\\..*Tap to open\\."
-    direction: UP
-    timeout: 15000
-- tapOn: "Saraswati Stotram\\..*Tap to open\\."
-- waitForAnimationToEnd:
-    timeout: 15000
-- tapOn:
-    id: "resume-start-over"
-    optional: true
-- waitForAnimationToEnd
-- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
-- waitForAnimationToEnd
-
-# Krishna Stotram
-- scrollUntilVisible:
-    element:
-      text: "Krishna Stotram\\..*New\\..*Tap to open\\."
-    direction: DOWN
-    timeout: 15000
-- tapOn: "Krishna Stotram\\..*Tap to open\\."
-- waitForAnimationToEnd:
-    timeout: 15000
-- tapOn:
-    id: "resume-start-over"
-    optional: true
-- waitForAnimationToEnd
-- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
-- waitForAnimationToEnd
-
-# Bajrang Baan
-- scrollUntilVisible:
-    element:
-      text: "Bajrang Baan\\..*Tap to open\\."
-    direction: DOWN
-    timeout: 15000
-- tapOn: "Bajrang Baan\\..*Tap to open\\."
-- waitForAnimationToEnd:
-    timeout: 15000
-- tapOn:
-    id: "resume-start-over"
-    optional: true
-- waitForAnimationToEnd
-- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
-- waitForAnimationToEnd
-
-# Ram Stuti
-- scrollUntilVisible:
-    element:
-      text: "Ram Stuti\\..*Tap to open\\."
-    direction: DOWN
-    timeout: 15000
-- tapOn: "Ram Stuti\\..*Tap to open\\."
-- waitForAnimationToEnd:
-    timeout: 15000
-- tapOn:
-    id: "resume-start-over"
-    optional: true
-- waitForAnimationToEnd
-- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
-- waitForAnimationToEnd
-
-# Back to Home — stotram tile must now render WITHOUT the badge.
-- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
-- waitForAnimationToEnd
-- scrollUntilVisible:
-    element:
-      text: "Hymns & Praise. Tap to open."        # plain form → badge cleared
-    direction: UP
-    timeout: 10000
-
-# ── Cleanup: reset NEW state so later flows start clean ──
-- scrollUntilVisible:
-    element:
-      id: "dev-reset-new-content"
-    direction: DOWN
-    centerElement: true
-    timeout: 10000
+    timeout: 60000
 - tapOn:
     id: "dev-reset-new-content"
 - waitForAnimationToEnd

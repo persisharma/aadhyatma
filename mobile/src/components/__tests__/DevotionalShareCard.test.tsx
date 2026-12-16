@@ -1,5 +1,5 @@
 import React from 'react';
-import { Image, StyleSheet } from 'react-native';
+import { Image, PixelRatio, StyleSheet } from 'react-native';
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 import DevotionalShareCard from '../DevotionalShareCard';
 
@@ -31,6 +31,22 @@ it('waits for fixed decorative caps too', () => {
   const ready = jest.fn(); mount(ready); layout(); const images = tree.root.findAllByType(Image), cap = images.find(img => !img.props.testID)!;
   act(() => { for (const img of images) if (img !== cap) img.props.onLoad(); }); expect(ready).not.toHaveBeenCalled();
   act(() => cap.props.onLoad()); expect(ready).toHaveBeenLastCalledWith(true);
+});
+it('accepts Android pixel rounding at 280 dpi while rejecting a stale height', () => {
+  const density = jest.spyOn(PixelRatio, 'get').mockReturnValue(1.75);
+  try {
+    const ready = jest.fn();
+    mount(ready);
+    paint();
+    layout(375, 754);
+    expect(ready).not.toHaveBeenCalled();
+    expect(height).not.toHaveBeenCalled();
+    layout(375, 755.4285888671875);
+    expect(ready).toHaveBeenLastCalledWith(true);
+    expect(height).toHaveBeenLastCalledWith(755);
+  } finally {
+    density.mockRestore();
+  }
 });
 it('grows to the complete measured body and rejects a stale root size', () => {
   const ready = jest.fn(); mount(ready); paint(); layout(800, 728); expect(ready).not.toHaveBeenCalled();

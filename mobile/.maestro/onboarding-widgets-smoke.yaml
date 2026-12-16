@@ -44,5 +44,7 @@ appId: com.prashantsharma.vedansh
     text: "Skip tour"
     optional: true
 - extendedWaitUntil:
-    visible: ".*Today.s Panchang.*"
+    visible: { id: home-settings }
     timeout: 60000
+- assertVisible: { id: home-today-all }
+- assertNotVisible: "Enable reminders|Setup widgets continue"

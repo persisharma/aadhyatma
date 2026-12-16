@@ -122,6 +122,10 @@ appId: com.prashantsharma.vedansh
 - extendedWaitUntil:
     visible: "Add Content"
     timeout: 15000
+- tapOn: "Search content"
+- inputText: "Hanuman Chalisa"
+- pressKey: Enter
+- waitForAnimationToEnd
 # Add Hanuman Chalisa by its labelled toggle so the routine's single item is
 # deterministic (the add button's accessibilityLabel is "Add <NameEn>").
 - scrollUntilVisible:

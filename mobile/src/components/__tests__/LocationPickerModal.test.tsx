@@ -139,6 +139,18 @@ describe('LocationPickerModal', () => {
     ).toBe(false);
   });
 
+  test('a second location search starts fresh after selecting Delhi', async () => {
+    const tree = await renderPicker();
+    await search(tree, 'Delh');
+    const delhi = tree.root.findByProps({ accessibilityLabel: 'Delhi' });
+    await act(async () => { delhi.props.onPress(); });
+    expect(mockSelectCity).toHaveBeenCalledWith('delhi');
+    const field = tree.root.findByProps({ accessibilityLabel: 'Search city, village or pincode' });
+    expect(field.props.value).toBe('');
+    await search(tree, 'Kothimi');
+    expect(rows(tree).some(r => r.kind === 'place' && r.place.name === 'Kothimir')).toBe(true);
+  });
+
   test('a village the city list never had is found by name, below the city tiers', async () => {
     const tree = await renderPicker();
     await search(tree, 'kothimir');

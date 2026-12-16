@@ -1,0 +1,47 @@
+# Run on a standard phone and on a compact phone with enlarged Android text.
+# Check screenshots for the name beside the selection mark in all six languages.
+appId: com.prashantsharma.vedansh
+env:
+  PICKER_SIZE: "${typeof PICKER_SIZE === 'undefined' ? 'Standard' : PICKER_SIZE}"
+---
+- runFlow: _launch.yaml
+- runFlow: _open-settings.yaml
+- scrollUntilVisible:
+    element: { text: "Reading size,.*" }
+    centerElement: true
+- tapOn: "Reading size,.*"
+- tapOn: "${PICKER_SIZE}"
+- tapOn: "हो गया"
+- scrollUntilVisible:
+    element: { id: more-language }
+    direction: UP
+    centerElement: true
+- tapOn: { id: more-language }
+- runFlow:
+    file: _selected-language.yaml
+    env: { PICKER_LANGUAGE: Hindi }
+- runFlow:
+    file: _selected-language.yaml
+    env: { PICKER_LANGUAGE: English }
+- runFlow:
+    file: _selected-language.yaml
+    env: { PICKER_LANGUAGE: Gujarati }
+- runFlow:
+    file: _selected-language.yaml
+    env: { PICKER_LANGUAGE: Kannada }
+- runFlow:
+    file: _selected-language.yaml
+    env: { PICKER_LANGUAGE: Marathi }
+- runFlow:
+    file: _selected-language.yaml
+    env: { PICKER_LANGUAGE: Telugu }
+- tapOn: { id: save-language }
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: { id: home-settings }
+    timeout: 30000
+- runFlow: _open-settings.yaml
+- scrollUntilVisible:
+    element: { text: "Language, Telugu" }
+- assertVisible: "Language, Telugu"

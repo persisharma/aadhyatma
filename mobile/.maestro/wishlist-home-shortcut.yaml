@@ -17,9 +17,9 @@ appId: com.prashantsharma.vedansh
     direction: UP
 - tapOn: { id: home-featured-bhagavad-gita }
 - extendedWaitUntil:
-    visible: "Chapter 1.*Tap to open.*"
+    visible: { id: gita-chapter-1 }
     timeout: 15000
-- tapOn: "Chapter 1.*Tap to open.*"
+- tapOn: { id: gita-chapter-1 }
 - extendedWaitUntil:
     visible: "Add bookmark"
     timeout: 15000

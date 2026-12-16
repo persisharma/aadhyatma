@@ -33,19 +33,13 @@ appId: ${APP_ID}
 - assertVisible: Someone without family to help
 - assertVisible: 2 / 3
 - scrollUntilVisible:
-    element:
-      id: garud-sources-babhruvahana-2
+    element: { text: "Sudeva says that he had given generously.*" }
     direction: DOWN
-    timeout: 15000
-- tapOn:
-    id: garud-sources-babhruvahana-2
-- scrollUntilVisible:
-    element:
-      text: Open Sanskrit source
-    direction: DOWN
-    timeout: 15000
-- assertVisible: Open Hindi source
-- takeScreenshot: ${SHOT_PREFIX}-sources
+    timeout: 25000
+    centerElement: true
+- assertNotVisible: { id: garud-sources-babhruvahana-2 }
+- assertNotVisible: "Open Sanskrit source|Open Hindi source"
+- takeScreenshot: ${SHOT_PREFIX}-reading-5-page-2
 - tapOn: Back to readings
 - scrollUntilVisible:
     element:

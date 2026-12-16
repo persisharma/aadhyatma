@@ -23,14 +23,17 @@ appId: com.prashantsharma.vedansh
 - waitForAnimationToEnd
 - tapOn: { id: tab-home }
 - waitForAnimationToEnd
-- tapOn: "Sacred Books\\..*Tap to open\\."
+- runFlow: _open-reading-library.yaml
 - waitForAnimationToEnd
-- tapOn: "Bhagavad Gītā\\..*Tap to open\\."
+- scrollUntilVisible:
+    element: { id: library-granth-bhagavad-gita }
+    centerElement: true
+- tapOn: { id: library-granth-bhagavad-gita }
 - waitForAnimationToEnd
 - tapOn:
     text: "Start over from the beginning"
     optional: true
-- tapOn: "Chapter 1\\..*Tap to open\\."
+- tapOn: { id: gita-chapter-1 }
 - extendedWaitUntil:
     visible: { id: reading-options }
     timeout: 15000

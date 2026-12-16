@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { HomeStackParamList } from '@/navigation/types';
 import { useGitaLanguage } from '@/data/gita/language';
+import { pick } from '@/utils/localize';
 import { scriptTitleFont, titleFontByLang } from '@/utils/langType';
 import { useTheme } from '@/theme/ThemeContext';
 import { getSanatanTopic, getSanatanTopics, readingMinutes, searchSanatanMatches, type SanatanTopic } from '@/data/sanatan-parichay';
@@ -48,6 +49,10 @@ export default function SanatanParichayScreen({ navigation }: Props) {
   // A search hit opens the page that matched (a taught term or page heading), as global Search does.
   const matches = searchSanatanMatches(query).filter(({ topic: x }) => (!savedOnly || learning.saved.includes(x.id)) && (!group || x.group[1] === group));
   const topics = matches.map(match => match.topic);
+  const resultWord = pick(lang, {
+    hi: 'परिणाम', en: topics.length === 1 ? 'result' : 'results', gu: 'પરિણામ',
+    kn: 'ಫಲಿತಾಂಶ', mr: 'निकाल', te: topics.length === 1 ? 'ఫలితం' : 'ఫలితాలు',
+  });
   const resume = learning.resume && getSanatanTopic(learning.resume.id);
   const thumb = (id: string) => <ListingThumbImage source={sanatanArtwork[id]} focusX={sanatanThumbFocus[id]} />;
   const pages = (count: number) => `${count} ${t(['पृष्ठ', count === 1 ? 'page' : 'pages'])}`;
@@ -60,14 +65,20 @@ export default function SanatanParichayScreen({ navigation }: Props) {
     const status = [
       saved && t(['सहेजा हुआ', 'Saved']),
       done === topic.pages.length && t(['पढ़ लिया', 'Completed']),
-      resumeAt === undefined ? t([`लगभग ${minutes} मिनट`, `~${minutes} min`])
-        : t([`लगभग ${minutes} मिनट शेष`, `~${minutes} min left`]),
+      resumeAt === undefined ? pick(lang, {
+        hi: `लगभग ${minutes} मिनट`, en: `~${minutes} min`, gu: `આશરે ${minutes} મિનિટ`,
+        kn: `ಸುಮಾರು ${minutes} ನಿಮಿಷ`, mr: `सुमारे ${minutes} मिनिटे`, te: `సుమారు ${minutes} నిమిషాలు`,
+      }) : pick(lang, {
+        hi: `लगभग ${minutes} मिनट शेष`, en: `~${minutes} min left`, gu: `આશરે ${minutes} મિનિટ બાકી`,
+        kn: `ಇನ್ನೂ ಸುಮಾರು ${minutes} ನಿಮಿಷ`, mr: `सुमारे ${minutes} मिनिटे बाकी`, te: `ఇంకా సుమారు ${minutes} నిమిషాలు`,
+      }),
     ].filter(Boolean).join(' · ');
     const page = resumeAt ?? matches.find(match => match.topic === topic)?.page ?? 0;
     return <ListingCard key={topic.id} testID={resumeAt === undefined ? `sanatan-collection-${topic.id}` : 'sanatan-resume'}
       eyebrow={`${t(['परिचय', 'Introduction'])} ${getSanatanTopics().indexOf(topic) + 1}`}
       wrapTitle title={t(topic.title)} description={resumeAt === undefined ? t(topic.name) : undefined}
-      meta={resumeAt === undefined ? pages(topic.pages.length) : t([`पृष्ठ ${page + 1} / ${topic.pages.length}`, `Page ${page + 1} of ${topic.pages.length}`])}
+      meta={resumeAt === undefined ? pages(topic.pages.length) : lang === 'en'
+        ? `Page ${page + 1} of ${topic.pages.length}` : `${t(['पृष्ठ', 'page'])} ${page + 1} / ${topic.pages.length}`}
       footer={<View style={{ gap: 6 }}>
         <Text style={{ ...typography.listingBody, fontFamily: titleFontByLang(lang), color: colors.saffronDeep }}>{status}</Text>
         {resumeAt !== undefined && <Text style={{ ...typography.listingBody, backgroundColor: colors.saffronDeep, color: colors.brandIvory,
@@ -86,7 +97,11 @@ export default function SanatanParichayScreen({ navigation }: Props) {
     <ScrollView testID="sanatan-index" keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
       contentContainerStyle={{ paddingHorizontal: spacing.readingGutter, paddingBottom: 40, gap: spacing.md }}>
       <ListingScope testID="sanatan-scope">
-        {t([`${getSanatanTopics().length} परिचय · चित्रों के साथ सरल उत्तर`, `${getSanatanTopics().length} introductions · simple answers with pictures`])}
+        {`${getSanatanTopics().length} ${pick(lang, {
+          hi: 'परिचय · चित्रों के साथ सरल उत्तर', en: 'introductions · simple answers with pictures',
+          gu: 'પરિચય · ચિત્રો સાથે સરળ જવાબો', kn: 'ಪರಿಚಯಗಳು · ಚಿತ್ರಗಳೊಂದಿಗೆ ಸರಳ ಉತ್ತರಗಳು',
+          mr: 'परिचय · चित्रांसह सोपी उत्तरे', te: 'పరిచయాలు · చిత్రాలతో సులభమైన సమాధానాలు',
+        })}`}
       </ListingScope>
       <View style={styles.search}>
         <TextField variant="search" testID="sanatan-search" accessibilityLabel={t(['परिचय खोजें','Search introductions'])}
@@ -122,8 +137,7 @@ export default function SanatanParichayScreen({ navigation }: Props) {
           {savedOnly ? t(['सभी परिचय','All introductions']) : t(['सहेजे हुए','Saved']) + ' (' + learning.saved.length + ')'}
         </Text>
       </Pressable>}
-      {!!search && topics.length > 0 && <Copy testID="sanatan-result-count">{t([`${topics.length} परिणाम · ${t(topics[0].title)}`,
-        `${topics.length} ${topics.length === 1 ? 'result' : 'results'} · ${t(topics[0].title)}`])}</Copy>}
+      {!!search && topics.length > 0 && <Copy testID="sanatan-result-count">{`${topics.length} ${resultWord} · ${t(topics[0].title)}`}</Copy>}
       {learning.error && <Action label={t(['सहेजी प्रगति फिर लोड करें','Retry loading progress'])} onPress={() => void learning.hydrate().catch(failed)} />}
       {[...new Set(topics.map(x => x.group[1]))].map(key => <View key={key} style={{ gap: spacing.md }}>
         <ListingSectionHeader>{t(topics.find(x => x.group[1] === key)!.group)}</ListingSectionHeader>

@@ -18,7 +18,8 @@ appId: com.prashantsharma.vedansh
 - extendedWaitUntil:
     visible: "Search input"
     timeout: 15000
-- tapOn: "Back|वापस"
+# Tap the app control even when Android's keyboard also exposes Back.
+- tapOn: { id: "search-back" }
 - assertVisible: { id: "home-search" }
 - tapOn: { id: "home-rashifal" }
 - extendedWaitUntil:

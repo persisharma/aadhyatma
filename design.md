@@ -5355,7 +5355,7 @@ Device checks include the location picker transition, file picker cancellation, 
 
 Keep one compact row for each story or saved vrat. Only a tap opens the resume sheet or the three-date Ekadashi detail. Preserve the reviewed story frame, show the active date on a connected timeline, and place the guide and Katha controls together when space allows. The next scheduled alert leads with its clock time. Time ranges and other families expand below it. Show the date rule separately from the timeline, with no research URLs.
 
-Keep one-tap app language selection for the existing settings journey. Show the six choices in a wrapping grid. Keep Save visible for custom settings and Focus visible in reading options. A reader with custom language choices opens a reading-only picker without changing menus. Saved verses can start a collection directly with one existing bookmark. Collection changes preserve private reflections.
+Keep one-tap app language selection for the existing settings journey. Show the six choices in a wrapping grid. Place the shared check icon beside the selected name. Each name uses its own script font and can wrap as reading or system text grows. Keep Save visible for custom settings and Focus visible in reading options. A reader with custom language choices opens a reading-only picker without changing menus. Saved verses can start a collection directly with one existing bookmark. Collection changes preserve private reflections.
 
 #### Card icons and reminder states
 

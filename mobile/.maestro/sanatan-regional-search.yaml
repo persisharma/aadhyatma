@@ -13,3 +13,9 @@ appId: com.prashantsharma.vedansh
 - runFlow:
     file: _sanatan-search-case.yaml
     env: { READING_LANGUAGE: Kannada, QUERY: "ಸ್ವಸ್ತಿಕ" }
+- runFlow:
+    file: _sanatan-search-case.yaml
+    env: { READING_LANGUAGE: Marathi, QUERY: "स्वस्तिक" }
+- runFlow:
+    file: _sanatan-search-case.yaml
+    env: { READING_LANGUAGE: Telugu, QUERY: "స్వస్తిక" }

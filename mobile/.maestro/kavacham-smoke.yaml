@@ -3,7 +3,7 @@
 # Kavacham (कवच) is a new textual form with a multi-instance reader
 # (KavachamReader dispatches on `kavachamId`), like the chalisas/ashtakams/suktams.
 # First text: Rama Raksha Stotra (source-verified, 38 shlokas). Verifies:
-#   1. Home shows the Kavacham category tile (now ACTIVE, no longer "SOON")
+#   1. Library shows the Kavacham category tile (now ACTIVE, no longer "SOON")
 #   2. CategoryList shows Rama Raksha Stotra
 #   3. Reader opens; language toggle flips Hindi → English
 #   4. Back returns to the list
@@ -12,17 +12,18 @@
 
 appId: com.prashantsharma.vedansh
 ---
-# ── Step 1: Boot Vedansh in Expo Go ──
+# ── Step 1: Boot Vedansh ──
 - runFlow: _launch.yaml
+- runFlow: _open-reading-library.yaml
 
 # ── Step 2: Find + open the Kavacham category tile (scroll if needed) ──
 - scrollUntilVisible:
     element:
-      text: "Kavacham\\..*Tap to open\\."
+      text: "Kavach\\..*Tap to open\\."
     direction: DOWN
     visibilityPercentage: 60
     timeout: 10000
-- tapOn: "Kavacham\\..*Tap to open\\."
+- tapOn: "Kavach\\..*Tap to open\\."
 - waitForAnimationToEnd
 
 # ── Step 3: CategoryList lists Rama Raksha Stotra; open it ──

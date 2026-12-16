@@ -29,7 +29,10 @@ appId: com.prashantsharma.vedansh
 
 # Open Hanuman Chalisa: the canonical reader, reached the same way chalisa-smoke
 # reaches it. The `.*` absorbs an optional " New." on the category tile.
-- assertVisible: "Chalisa\\..*Tap to open\\."
+- scrollUntilVisible:
+    element: { text: "Chalisa\\..*Tap to open\\." }
+    direction: DOWN
+    centerElement: true
 - tapOn: "Chalisa\\..*Tap to open\\."
 - waitForAnimationToEnd
 

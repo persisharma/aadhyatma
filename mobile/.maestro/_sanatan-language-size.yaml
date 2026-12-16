@@ -2,18 +2,27 @@ appId: com.prashantsharma.vedansh
 ---
 - runFlow: _open-settings.yaml
 - scrollUntilVisible:
-    element: { text: "Language,.*", above: { id: tab-home } }
-    direction: DOWN
+    element: { id: more-language }
+    centerElement: true
     timeout: 60000
-- tapOn: "Language,.*"
-- tapOn: "${READING_LANGUAGE}"
+# The current language also appears as the app-menu row in the sheet.
+# Only open the sheet for a change, so the row cannot consume a radio tap.
+- runFlow:
+    when:
+      notVisible: "Language, ${READING_LANGUAGE}"
+    commands:
+      - tapOn: { id: more-language }
+      - tapOn: "${READING_LANGUAGE}"
+      - waitForAnimationToEnd
+- assertVisible: "Language, ${READING_LANGUAGE}"
 - scrollUntilVisible:
-    element: { text: "Reading size,.*", above: { id: tab-home } }
-    direction: DOWN
+    element: { text: "Reading size,.*" }
+    centerElement: true
     timeout: 60000
 - tapOn: "Reading size,.*"
 - tapOn: "${READING_SIZE}"
 - tapOn: "हो गया|Done|થઈ ગયું|ಮುಗಿಯಿತು"
+- assertVisible: "Reading size, ${READING_SIZE}"
 - tapOn: { id: tab-home }
 - runFlow: _sanatan-home-entry.yaml
 - takeScreenshot: "e2e-shots/sanatan-home-frame-${READING_LANGUAGE}-${READING_SIZE}-${CAPTURE_SUFFIX}"

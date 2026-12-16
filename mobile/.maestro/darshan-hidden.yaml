@@ -1,0 +1,11 @@
+# Production registers no Live Darshan routes. Keep playback checks in the
+# requires-darshan group for a build that registers those routes.
+appId: com.prashantsharma.vedansh
+---
+- runFlow: _launch.yaml
+- assertVisible: { id: home-settings }
+- assertNotVisible: { id: home-darshan-floating }
+- tapOn: { id: tab-bhakti }
+- tapOn: { id: tab-home }
+- assertVisible: { id: home-settings }
+- assertNotVisible: { id: home-darshan-floating }

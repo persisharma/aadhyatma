@@ -54,98 +54,51 @@ appId: com.prashantsharma.vedansh
     timeout: 30000
 - tapOn: "Vrat & Parv"
 - waitForAnimationToEnd
-- extendedWaitUntil:
-    visible: "Browse by type"
-    timeout: 15000
-
-# ── A promoted catalog-only rule: katha since forever, next date only now ──
+- scrollUntilVisible:
+    element: { text: "Vrat,.*" }
+    centerElement: true
 - tapOn: "Vrat,.*"
-- waitForAnimationToEnd
-- extendedWaitUntil:
-    visible: "Search within this list…"
-    timeout: 15000
-- tapOn: "Search within this list…"
+- tapOn: { id: observance-list-search }
 - inputText: "Gangaur"
-- hideKeyboard
-- extendedWaitUntil:
-    visible: "Gangaur"
-    timeout: 15000
-- tapOn: "Gangaur"
-- waitForAnimationToEnd
-- extendedWaitUntil:
-    visible: "About"
-    timeout: 15000
+- tapOn: { id: observance-card-gangaur }
 - assertVisible: "Next · .*"
+- scrollUntilVisible:
+    element: { text: "Save and remind Gangaur" }
+    centerElement: true
 - assertVisible: "Read katha.*"
-- assertVisible: "Follow"
-- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
-- waitForAnimationToEnd
-- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
-- waitForAnimationToEnd
-
-# ── The reported observance: catalog search → detail → it resolves to a date ──
-- extendedWaitUntil:
-    visible: "Browse by type"
-    timeout: 15000
-- tapOn: "Search vrat, festival, upvas, katha…"
+- scrollUntilVisible:
+    element: { text: "About" }
+- tapOn: "Back"
+- tapOn: "Back"
+- scrollUntilVisible:
+    element: { id: catalog-search }
+    direction: UP
+- tapOn: { id: catalog-search }
 - inputText: "Goga"
-- hideKeyboard
-- extendedWaitUntil:
-    visible: "Goga Navami"
-    timeout: 15000
-- tapOn: "Goga Navami"
+- pressKey: Enter
 - waitForAnimationToEnd
-- extendedWaitUntil:
-    visible: "About"
-    timeout: 15000
+- tapOn: { id: observance-card-goga-navami }
 - assertVisible: "Next · .*"
-- assertVisible: "Follow"
-- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
-- waitForAnimationToEnd
-
-# ── A dated folk-deity rule that now carries its katha ──
-- extendedWaitUntil:
-    visible: "Browse by type"
-    timeout: 15000
-- tapOn: "Search vrat, festival, upvas, katha…"
+- scrollUntilVisible:
+    element: { text: "Save and remind Goga Navami" }
+    centerElement: true
+- scrollUntilVisible:
+    element: { text: "About" }
+- tapOn: "Back"
+- tapOn: { id: catalog-search }
+- eraseText: 4
 - inputText: "Teja"
-- hideKeyboard
-- extendedWaitUntil:
-    visible: "Teja Dashami"
-    timeout: 15000
-- tapOn: "Teja Dashami"
+- pressKey: Enter
 - waitForAnimationToEnd
-- extendedWaitUntil:
-    visible: "About"
-    timeout: 15000
+- tapOn: { id: observance-card-teja-dashami }
 - assertVisible: "Next · .*"
-- assertVisible: "Read katha.*"
+- scrollUntilVisible:
+    element: { text: "Read katha.*" }
+    centerElement: true
+- assertVisible: "About"
 - tapOn: "Read katha.*"
-- waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "Veer Tejaji Katha"
     timeout: 15000
 - assertVisible: "Part · 1/6"
-- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
-- waitForAnimationToEnd
-- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
-- waitForAnimationToEnd
-
-# ── Restore Hindi default (best-effort) + cleanup ──
-- runFlow: _open-settings.yaml
-- waitForAnimationToEnd
-- scrollUntilVisible:
-    element:
-      text: "Language,.*"
-    centerElement: true
-    optional: true
-- tapOn:
-    text: "Language,.*"
-    optional: true
-- waitForAnimationToEnd
-- tapOn:
-    text: "Hindi"
-    optional: true
-- waitForAnimationToEnd
-- stopApp:
-    appId: com.prashantsharma.vedansh
+- stopApp

@@ -35,9 +35,7 @@ appId: com.prashantsharma.vedansh
 - waitForAnimationToEnd
 
 - extendedWaitUntil:
-    # Canary: the above-the-fold Panchang card — the Good Habits tile sits below
-    # the first viewport since Home gained the daily recommendation cards.
-    visible: ".*Today.s Panchang.*|.*आज का पंचांग.*"
+    visible: { id: home-settings }
     timeout: 60000
 
 # ── Home → Browse by Purpose ──
@@ -63,7 +61,16 @@ appId: com.prashantsharma.vedansh
 - extendedWaitUntil:
     visible: "Rama Raksha Stotra.*Tap to open\\."
     timeout: 15000
-- assertVisible: "Durga Kavach.*Tap to open\\."
+- scrollUntilVisible:
+    element: { text: "Ganesha Kavacham.*Tap to open.*" }
+    direction: DOWN
+    timeout: 25000
+    centerElement: true
+- scrollUntilVisible:
+    element: { text: "Rama Raksha Stotra.*Tap to open.*" }
+    direction: UP
+    timeout: 25000
+    centerElement: true
 
 # ── Open a tagged text and verify the first-page metadata panel ──
 - tapOn: "Rama Raksha Stotra.*Tap to open\\."

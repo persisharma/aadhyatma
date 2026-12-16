@@ -1,0 +1,13 @@
+# Development only. Both controls are in the footer, below the carousel.
+appId: com.prashantsharma.vedansh
+---
+- runFlow: _launch.yaml
+- scrollUntilVisible:
+    element: { id: dev-reset-new-content }
+    direction: DOWN
+    timeout: 60000
+- tapOn: { id: dev-reset-new-content }
+- waitForAnimationToEnd
+- assertVisible: { id: dev-seed-new-content }
+- tapOn: { id: dev-seed-new-content }
+- waitForAnimationToEnd

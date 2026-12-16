@@ -9,21 +9,25 @@ appId: com.prashantsharma.vedansh
 - scrollUntilVisible:
     element: { text: "Bhagwan Parshuram\\..*" }
     direction: DOWN
+    timeout: 60000
 - tapOn: "Bhagwan Parshuram\\..*"
-- assertVisible: "Parshuram Stotram.*Tap to open\\."
-- tapOn: "Parshuram Stotram.*Tap to open\\."
+- assertVisible: "Parshuram Stotram.*Tap to open\\.(, .*)?"
+- tapOn: "Parshuram Stotram.*Tap to open\\.(, .*)?"
 - tapOn: { id: "resume-start-over", optional: true }
 - assertVisible: "कराभ्यां परशुं चापं.*"
 - takeScreenshot: parshuram-reader-first
+- assertVisible: "1 / 7"
 - repeat:
-    times: 6
+    times: 8
+    while: { notVisible: "7 / 7" }
     commands:
       - swipe: { start: "85%,50%", end: "15%,50%", duration: 350 }
       - waitForAnimationToEnd
+- assertVisible: "7 / 7"
 - assertVisible: "य एतानि जपेद्रामनामानि.*"
 - takeScreenshot: parshuram-reader-final
 - tapOn: "Back to home"
-- assertVisible: "Parshuram Stotram.*Tap to open\\."
+- assertVisible: "Parshuram Stotram.*Tap to open\\.(, .*)?"
 - tapOn: { id: "tab-bhakti" }
 - tapOn: { id: "open-suvichar" }
 - tapOn: { id: "suvichar-mode-custom" }
@@ -35,8 +39,10 @@ appId: com.prashantsharma.vedansh
 - inputText: "VD-0085"
 - tapOn: { id: "suvichar-thought-VD-0085" }
 - scrollUntilVisible:
-    element: { id: "suvichar-card-message" }
+    element: { id: "suvichar-card-source" }
+    centerElement: true
     direction: UP
+- assertVisible: { id: "suvichar-card-message", text: "भगवान परशुराम का स्मरण करें।.*" }
 - assertVisible: { id: "suvichar-card-source" }
 - takeScreenshot: parshuram-suvichar-standing
 - tapOn: { id: "suvichar-favorite" }

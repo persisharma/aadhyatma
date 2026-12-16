@@ -20,15 +20,29 @@ appId: com.prashantsharma.vedansh
 - scrollUntilVisible:
     element: { id: "suvichar-favorite" }
 - tapOn: { id: "suvichar-favorite" }
+- waitForAnimationToEnd
 - scrollUntilVisible:
-    element: { id: "suvichar-message" }
+    element: { id: suvichar-mode-custom }
     direction: UP
-- tapOn: { id: "suvichar-message" }
+    timeout: 25000
+- scrollUntilVisible:
+    element: { id: suvichar-message }
+    direction: DOWN
+    timeout: 25000
+    centerElement: true
+- tapOn: { id: "suvichar-message", point: "95%,85%" }
 - eraseText: 280
 - inputText: "Our family wishes"
+- extendedWaitUntil:
+    visible: { id: suvichar-message, text: "Our family wishes" }
+    timeout: 15000
 - hideKeyboard
+- waitForAnimationToEnd
 - scrollUntilVisible:
-    element: { id: "suvichar-card" }
+    element: { id: suvichar-card-message }
     direction: UP
+    centerElement: true
+    timeout: 25000
+- assertVisible: { id: suvichar-card-message, text: "Our family wishes" }
 - assertNotVisible: { id: "suvichar-card-source" }
-# Authored native flow; device execution and share capture remain required.
+- takeScreenshot: suvichar-kabir-custom-message

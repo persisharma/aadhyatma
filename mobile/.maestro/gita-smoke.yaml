@@ -4,7 +4,7 @@
 # opens Sundarkand "to keep the verify path simple (no chapter selection)", so
 # the Gita chapter index (GitaChaptersIndexScreen) and its verse reader
 # (GitaReaderScreen) had ZERO Maestro coverage. This flow drives the full path:
-#   Home → Sacred Books → Bhagavad Gītā → chapter index → Chapter 1 reader,
+#   Home → Library → Bhagavad Gītā → chapter index → Chapter 1 reader,
 # and exercises horizontal verse paging + the JumpToStartButton (the "back to
 # verse 1" affordance introduced with PR #97's per-subsection reading-progress).
 #
@@ -48,18 +48,17 @@ appId: com.prashantsharma.vedansh
 - tapOn: "English"
 - waitForAnimationToEnd
 
-# ── Home → Sacred Books (Granth) category ──
+# ── Home → Library ──
 - tapOn: { id: "tab-home" }
 - waitForAnimationToEnd
-- assertVisible: "Sacred Books\\..*Tap to open\\."
-- tapOn: "Sacred Books\\..*Tap to open\\."
+- runFlow: _open-reading-library.yaml
 - waitForAnimationToEnd
 
 # ── Open Bhagavad Gītā → chapter index ──
-- extendedWaitUntil:
-    visible: "Bhagavad Gītā\\..*Tap to open\\."
-    timeout: 15000
-- tapOn: "Bhagavad Gītā\\..*Tap to open\\."
+- scrollUntilVisible:
+    element: { id: library-granth-bhagavad-gita }
+    centerElement: true
+- tapOn: { id: library-granth-bhagavad-gita }
 - waitForAnimationToEnd:
     timeout: 15000
 # Dismiss the Resume sheet if a prior session left chapter progress (lands on
@@ -71,10 +70,10 @@ appId: com.prashantsharma.vedansh
 
 # ── Chapter index: assert chapters render, open Chapter 1 ──
 - extendedWaitUntil:
-    visible: "Chapter 1\\..*Tap to open\\."
+    visible: { id: gita-chapter-1 }
     timeout: 15000
-- assertVisible: "Chapter 2\\..*Tap to open\\."
-- tapOn: "Chapter 1\\..*Tap to open\\."
+- assertVisible: { id: gita-chapter-2 }
+- tapOn: { id: gita-chapter-1 }
 - waitForAnimationToEnd:
     timeout: 15000
 
@@ -120,7 +119,7 @@ appId: com.prashantsharma.vedansh
 # ── Back to the chapter index ──
 - tapOn: "Back to chapters"
 - waitForAnimationToEnd
-- assertVisible: "Chapter 1\\..*Tap to open\\."
+- assertVisible: { id: gita-chapter-1 }
 
 # ── Restore Hindi (best-effort) via the index LanguageToggle ──
 - tapOn:

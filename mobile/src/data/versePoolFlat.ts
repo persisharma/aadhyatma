@@ -114,27 +114,34 @@ type LibraryLookup = {
   nameEn: (id: string) => string;
 };
 
+export function flatVerse(
+  sourceId: string,
+  verseIndex: number,
+  verse: FlatVerse | undefined,
+  { nameHi, nameEn }: Pick<LibraryLookup, 'nameHi' | 'nameEn'>
+): UniformVerse | null {
+  if (!verse) return null;
+  return {
+    sourceId,
+    sourceNameHi: nameHi(sourceId),
+    sourceNameEn: nameEn(sourceId),
+    verseIndex,
+    textHi: verse.lines,
+    textEn: verse.linesEn,
+    meaningHi: verse.meaningHi,
+    meaningEn: verse.meaningEn,
+    ...regionalMeanings(verse),
+    labelHi: verse.labelHi,
+    labelEn: verse.labelEn,
+  };
+}
+
 export function flatPoolSegments({ isActive, nameHi, nameEn }: LibraryLookup): PoolSegment[] {
   const segments: PoolSegment[] = [];
   for (const src of FLAT_SOURCES) {
     if (!isActive(src.id)) continue;
-    const getAt = (offset: number): UniformVerse | null => {
-      const verse = src.load()[offset];
-      if (!verse) return null;
-      return {
-        sourceId: src.id,
-        sourceNameHi: nameHi(src.id),
-        sourceNameEn: nameEn(src.id),
-        verseIndex: offset,
-        textHi: verse.lines,
-        textEn: verse.linesEn,
-        meaningHi: verse.meaningHi,
-        meaningEn: verse.meaningEn,
-        ...regionalMeanings(verse),
-        labelHi: verse.labelHi,
-        labelEn: verse.labelEn,
-      };
-    };
+    const getAt = (offset: number) =>
+      flatVerse(src.id, offset, src.load()[offset], { nameHi, nameEn });
     segments.push({
       sourceId: src.id,
       length: src.length,

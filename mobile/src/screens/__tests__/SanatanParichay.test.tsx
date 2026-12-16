@@ -107,7 +107,7 @@ test('finishing persists the final page and clears resume before returning', asy
 });
 
 
-for (const lang of ['hi', 'en', 'gu', 'kn'] as const) {
+for (const lang of ['hi', 'en', 'gu', 'kn', 'mr', 'te'] as const) {
   for (const factor of [1, 1.15]) {
     test(`${lang}/${factor}: the hub lists every lesson on the shared card and opens its reader`, async () => {
       mockReadingFactor = factor;
@@ -115,7 +115,11 @@ for (const lang of ['hi', 'en', 'gu', 'kn'] as const) {
         route={{ key: 'hub', name: 'SanatanParichay' }} />, lang);
       expect(tree.root.findAllByType(Modal)).toHaveLength(0);
       expect(text(tree)).not.toMatch(/Sources & context|स्रोत और सन्दर्भ|IMD Positional|Object 37397/);
-      expect(text(tree)).toContain(contentByLang(lang, '13 परिचय · चित्रों के साथ सरल उत्तर', '13 introductions · simple answers with pictures'));
+      expect(text(tree)).toContain({
+        hi: '13 परिचय · चित्रों के साथ सरल उत्तर', en: '13 introductions · simple answers with pictures',
+        gu: '13 પરિચય · ચિત્રો સાથે સરળ જવાબો', kn: '13 ಪರಿಚಯಗಳು · ಚಿತ್ರಗಳೊಂದಿಗೆ ಸರಳ ಉತ್ತರಗಳು',
+        mr: '13 परिचय · चित्रांसह सोपी उत्तरे', te: '13 పరిచయాలు · చిత్రాలతో సులభమైన సమాధానాలు',
+      }[lang]);
       expect(tree.root.findAllByType(ListingCard).filter(node => String(node.props.testID).startsWith('sanatan-collection-'))).toHaveLength(getSanatanTopics().length);
       for (const topic of getSanatanTopics()) {
         const row = tree.root.findAllByType(ListingCard).find(node => node.props.testID === `sanatan-collection-${topic.id}`)!;

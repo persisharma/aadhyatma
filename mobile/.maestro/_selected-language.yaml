@@ -1,0 +1,15 @@
+# Enter with the app-language grid open. Verify both the saved radio and
+# the rendered name after reopening. Leave the grid open for the next case.
+appId: com.prashantsharma.vedansh
+---
+- tapOn: "${PICKER_LANGUAGE}"
+- assertVisible: "Language, ${PICKER_LANGUAGE}"
+- tapOn: { id: more-language }
+- assertVisible: { id: save-language }
+- scrollUntilVisible:
+    element: { text: "${PICKER_LANGUAGE}" }
+    direction: DOWN
+- assertVisible:
+    text: "${PICKER_LANGUAGE}"
+    selected: true
+- takeScreenshot: "e2e-shots/picker-${PICKER_SIZE}-${PICKER_LANGUAGE}"

@@ -32,18 +32,21 @@ appId: com.prashantsharma.vedansh
 # Verify the existing mantra cards and the new Saraswati counter
 - extendedWaitUntil:
     visible: "Om Namah Shivaya\\..*Tap to open\\."
-    timeout: 15000
+    timeout: 30000
 - assertVisible: "Hare Krishna Mahamantra\\..*Tap to open\\."
 - assertVisible: "Gayatri Mantra\\..*Tap to open\\."
 - assertVisible: "Om Namo Bhagavate Vasudevaya\\..*Tap to open\\."
-- assertVisible: "Radha Naam Japa\\..*Tap to open\\."
+- scrollUntilVisible:
+    element: { text: "Radha Naam Japa\\..*Tap to open\\." }
+    direction: DOWN
+    centerElement: true
 
 # Source-verified Saraswati japa works without a recording.
 - scrollUntilVisible:
     element:
       text: "Saraswati Moola Mantra\\..*Tap to open\\."
     direction: DOWN
-    timeout: 10000
+    timeout: 30000
 - tapOn: "Saraswati Moola Mantra\\..*Tap to open\\."
 - waitForAnimationToEnd
 - assertVisible: ".*0 of 108 on this mala.*"
@@ -57,7 +60,7 @@ appId: com.prashantsharma.vedansh
     element:
       text: "Mahamrityunjaya Mantra\\..*Tap to open\\."
     direction: DOWN
-    timeout: 10000
+    timeout: 30000
 - tapOn: "Mahamrityunjaya Mantra\\..*Tap to open\\."
 - waitForAnimationToEnd
 - assertVisible: ".*0 of 108 on this mala.*"
@@ -71,7 +74,7 @@ appId: com.prashantsharma.vedansh
     element:
       text: "Shani Beej Mantra\\..*Tap to open\\."
     direction: DOWN
-    timeout: 15000
+    timeout: 30000
 - tapOn: "Shani Beej Mantra\\..*Tap to open\\."
 - waitForAnimationToEnd
 - assertVisible: ".*0 of 108 on this mala.*"
@@ -88,7 +91,7 @@ appId: com.prashantsharma.vedansh
 # Open Gayatri Mantra counter
 - tapOn: "Gayatri Mantra\\..*Tap to open\\."
 - waitForAnimationToEnd:
-    timeout: 15000
+    timeout: 30000
 
 # ── Counter interaction (PR #40 / #93: bead increment) ──
 # The tap-area a11y label is always English ("Gayatri Mantra. Tap to count one

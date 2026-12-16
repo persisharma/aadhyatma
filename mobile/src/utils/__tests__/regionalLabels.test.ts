@@ -1,3 +1,4 @@
+import { getSanatanTopics, searchSanatanTopics } from '../../data/sanatan-parichay';
 import { regionalLabels } from '../regionalLabels';
 import { contentByLang, meaningByLang, verseLinesByLang, verseMeaningByLang } from '../localize';
 import { orderTitlesByLanguage } from '../titleByLanguage';
@@ -46,4 +47,23 @@ it('uses matching reference numbers for regional captions without touching verse
   expect(contentByLang('te', 'पद · ३', 'Stanza · 3')).toBe('చరణం · ౩');
   expect(contentByLang('mr', 'पद 4', 'Stanza 3')).toBe('पद 4');
   expect(verseLinesByLang('mr', ['पद 4'], ['Stanza 4'])).toEqual(['पद 4']);
+});
+
+it('uses the regional lesson titles in Sanatan search and opens their own stable topic', () => {
+  const example = {
+    gu: 'સ્વસ્તિકનો અર્થ અને તેને દોરવાની રીત',
+    kn: 'ಸ್ವಸ್ತಿಕದ ಅರ್ಥ ಮತ್ತು ಅದನ್ನು ಬಿಡಿಸುವ ವಿಧಾನ',
+    mr: 'स्वस्तिकाचा अर्थ आणि ते काढण्याची पद्धत',
+    te: 'స్వస్తికం అర్థం, గీసే విధానం',
+  };
+  for (const topic of getSanatanTopics()) {
+    for (const lang of ['gu', 'kn', 'mr', 'te'] as const) {
+      const title = contentByLang(lang, ...topic.title);
+      if (topic.id === 'symbols') expect(title.normalize()).toBe(example[lang].normalize());
+      expect(searchSanatanTopics(title)[0]?.id).toBe(topic.id);
+      for (const [hi, en] of [topic.title, topic.name, topic.group]) {
+        expect(regionalLabels.some(row => row[0] === hi && row[1] === en)).toBe(true);
+      }
+    }
+  }
 });

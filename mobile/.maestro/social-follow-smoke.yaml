@@ -33,8 +33,11 @@ appId: com.prashantsharma.vedansh
 - assertNotVisible: "Stay connected with Vedansh"
 - tapOn: { id: "tab-home" }
 - waitForAnimationToEnd
-- tapOn: "Sacred Books\\..*Tap to open\\."
-- tapOn: "Sundarkand\\..*Tap to open\\."
+- runFlow: _open-reading-library.yaml
+- scrollUntilVisible:
+    element: { id: library-granth-sundarkand }
+    centerElement: true
+- tapOn: { id: library-granth-sundarkand }
 - tapOn: { text: "Start over from the beginning", optional: true }
 - tapOn: "Chapter 1\\..*Tap to open\\."
 - waitForAnimationToEnd

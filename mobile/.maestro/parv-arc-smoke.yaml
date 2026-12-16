@@ -55,12 +55,14 @@ appId: com.prashantsharma.vedansh
     timeout: 30000
 - tapOn: "Vrat & Parv"
 - waitForAnimationToEnd
-- extendedWaitUntil:
-    visible: "Browse by type"
-    timeout: 15000
+- scrollUntilVisible:
+    element: { id: catalog-search }
+    direction: DOWN
+    timeout: 25000
+    centerElement: true
 # Type a prefix so the result row ("Ganesh Chaturthi") is unambiguous vs the
 # search field's own value.
-- tapOn: "Search vrat, festival, upvas, katha…"
+- tapOn: { id: catalog-search }
 - inputText: "Ganesh Chat"
 - hideKeyboard
 - extendedWaitUntil:
@@ -68,9 +70,11 @@ appId: com.prashantsharma.vedansh
     timeout: 15000
 - tapOn: "Ganesh Chaturthi"
 - waitForAnimationToEnd
-- extendedWaitUntil:
-    visible: "About"
-    timeout: 15000
+- scrollUntilVisible:
+    element: { text: "Festival arc Ganesh Utsav" }
+    centerElement: true
+    direction: DOWN
+    timeout: 30000
 
 # ── Step 4: The arc strip + the chooser, nothing pre-selected ──
 - assertVisible: "Festival arc Ganesh Utsav"
@@ -106,7 +110,12 @@ appId: com.prashantsharma.vedansh
 - waitForAnimationToEnd
 
 # ── Step 6: Bhai Dooj → the Diwali five-day arc, no chooser ──
-- tapOn: "Ganesh Chat"
+- scrollUntilVisible:
+    element: { id: catalog-search }
+    direction: DOWN
+    timeout: 25000
+    centerElement: true
+- tapOn: { id: catalog-search }
 - eraseText: 20
 - inputText: "Bhai"
 - hideKeyboard
@@ -115,9 +124,11 @@ appId: com.prashantsharma.vedansh
     timeout: 15000
 - tapOn: "Bhai Dooj"
 - waitForAnimationToEnd
-- extendedWaitUntil:
-    visible: "Festival arc Deepavali"
-    timeout: 15000
+- scrollUntilVisible:
+    element: { text: "Festival arc Deepavali" }
+    centerElement: true
+    direction: DOWN
+    timeout: 30000
 - assertVisible: "Dhanteras, day 1.*"
 - assertVisible: "Naraka Chaturdashi, day 2.*"
 - assertVisible: "Diwali, day 3.*"
@@ -127,10 +138,15 @@ appId: com.prashantsharma.vedansh
 # A rule-bound slot pushes that day's own detail (its own strip, day 1 now "us").
 - tapOn: "Dhanteras, day 1.*"
 - waitForAnimationToEnd
-- extendedWaitUntil:
-    visible: "Ask about Dhanteras"
-    timeout: 15000
-- assertVisible: "Festival arc Deepavali"
+- scrollUntilVisible:
+    element: { text: "Ask about Dhanteras" }
+    centerElement: true
+    direction: DOWN
+    timeout: 30000
+- scrollUntilVisible:
+    element: { text: "Festival arc Deepavali" }
+    direction: DOWN
+    timeout: 30000
 - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
 - waitForAnimationToEnd
 - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"

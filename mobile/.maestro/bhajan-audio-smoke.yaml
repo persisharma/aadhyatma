@@ -29,45 +29,42 @@ appId: com.prashantsharma.vedansh
     direction: DOWN
     centerElement: true
     timeout: 30000
-- tapOn: ".*Play Govinda Hari Govinda.*"
-- waitForAnimationToEnd
-
-# MiniPlayer floats in once playback starts.
+# The transport clock animates continuously. Synchronize with the playback
+# labels instead of waiting for a still screen while the track is playing.
+- tapOn: { text: ".*Play Govinda Hari Govinda.*", waitToSettleTimeoutMs: 600 }
 - extendedWaitUntil:
     visible: ".*Now playing: Govinda Hari Govinda.*Open player.*"
     timeout: 15000
-# Toggle pause then play from the mini-player (labels flip with state).
-- tapOn: "Pause"
-- waitForAnimationToEnd
-- tapOn: "Play"
-- waitForAnimationToEnd
-
-# Expand into the full NowPlaying surface.
-- tapOn: ".*Now playing: Govinda Hari Govinda.*Open player.*"
-- waitForAnimationToEnd:
-    timeout: 15000
-# NowPlayingScreen's header is localized (en "Now Playing" / hi "अभी बज रहा है");
-# the app runs in its default language here, so match either.
+- tapOn: { text: "Pause", waitToSettleTimeoutMs: 600 }
+- tapOn: { text: "Play", waitToSettleTimeoutMs: 600 }
+- assertVisible: "Pause"
+- tapOn: { text: ".*Now playing: Govinda Hari Govinda.*Open player.*", waitToSettleTimeoutMs: 600 }
 - assertVisible: "Now Playing|अभी बज रहा है"
 - assertVisible: ".*Govinda Hari Govinda.*"
-# Pause/play from the big transport control.
-- tapOn: "Pause"
-- waitForAnimationToEnd
-- tapOn: "Play"
-- waitForAnimationToEnd
+
+# Pause, resume and leave this track paused for the loop and Back checks.
+- tapOn: { text: "Pause", waitToSettleTimeoutMs: 600 }
+- tapOn: { text: "Play", waitToSettleTimeoutMs: 600 }
+- tapOn: { text: "Pause", waitToSettleTimeoutMs: 600 }
+- assertVisible: "Play"
 
 # The repeat control must remain reachable on compact screens after transport use.
-- scrollUntilVisible:
-    element: { text: "Toggle loop" }
-    direction: DOWN
+- runFlow:
+    when:
+      notVisible: "Toggle loop|दोहराना चालू/बंद करें"
+    commands:
+      - scrollUntilVisible:
+          element: { text: "Toggle loop|दोहराना चालू/बंद करें" }
+          direction: DOWN
+- extendedWaitUntil:
+    visible: "Toggle loop|दोहराना चालू/बंद करें"
     timeout: 10000
-    centerElement: true
-- tapOn: "Toggle loop"
+- tapOn: "Toggle loop|दोहराना चालू/बंद करें"
 - takeScreenshot: e2e-shots/now-playing-loop-reachable
-- tapOn: "Toggle loop"
+- tapOn: "Toggle loop|दोहराना चालू/बंद करें"
 
 # Collapse the player, then stop + close to leave clean state.
-- tapOn: "Minimize player"
+- tapOn: "Minimize player|प्लेयर छोटा करें"
 - waitForAnimationToEnd
 
 # W3 (Android): hardware Back closes Now Playing and leaves the screen underneath

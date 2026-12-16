@@ -106,10 +106,12 @@ appId: com.prashantsharma.vedansh
 - assertVisible: "Festival reminders"
 - assertVisible: "Toggle festival reminders"
 
-# ── Step 7: Back to More (round-trip) ──
+# ── Step 7: Back to Settings (round-trip) ──
 - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
 - waitForAnimationToEnd
-- assertVisible: "More"
+- assertVisible: "Settings"
+- assertVisible: { id: settings-back }
+- assertVisible: "Reminders, daily verse .*"
 
 # ── Cleanup — Expo Go termination resets navigation for the next flow ──
 - stopApp:

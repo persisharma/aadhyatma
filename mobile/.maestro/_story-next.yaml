@@ -1,0 +1,15 @@
+# A vertical caption fling can still own the first gesture. Wait for it to
+# settle and retry once only if the counter is still on the previous page.
+# The caller asserts the new counter and the exact story-page ID.
+appId: com.prashantsharma.vedansh
+---
+- repeat:
+    times: 2
+    while:
+      visible: "${FROM_PAGE}"
+    commands:
+      - swipe:
+          start: "85%, 42%"
+          end: "15%, 42%"
+          duration: 600
+      - waitForAnimationToEnd

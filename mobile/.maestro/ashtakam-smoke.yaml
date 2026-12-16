@@ -4,7 +4,7 @@
 # New PRD-A texts use AshtakamReader (`ashtakamId`); the pre-existing Sankat
 # Mochan Hanuman Ashtak keeps its dedicated reader but lives in this category.
 # Verifies:
-#   1. Home shows the Ashtakam category tile
+#   1. Library shows the Ashtakam category tile
 #   2. CategoryList shows all 15 sections: Sankat Mochan Hanuman Ashtak,
 #      Lingashtakam, Madhurashtakam, Achyutashtakam, plus the PRD-A §A.4.2
 #      deity-expansion texts (Mahalakshmi, Surya, Radha, Subrahmanya, Ganga,
@@ -19,10 +19,11 @@
 
 appId: com.prashantsharma.vedansh
 ---
-# ── Step 1: Boot Vedansh in Expo Go ──
+# ── Step 1: Boot Vedansh ──
 - runFlow: _launch.yaml
+- runFlow: _open-reading-library.yaml
 
-# ── Step 2: Find + open the Ashtakam category tile (row 3 — scroll if needed) ──
+# ── Step 2: Find + open the Ashtakam category tile ──
 - scrollUntilVisible:
     element:
       text: "Ashtakam\\..*Tap to open\\."

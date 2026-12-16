@@ -1,0 +1,22 @@
+# The settings shortcut lives on Home. Reopen the reader after each change
+# so a localized Home tile alone cannot satisfy the title assertion.
+appId: com.prashantsharma.vedansh
+---
+- runFlow: _open-settings.yaml
+- scrollUntilVisible:
+    element: { id: more-language }
+    centerElement: true
+- tapOn: { id: more-language }
+- tapOn: "${MENU_LANGUAGE}"
+- assertVisible: "Language, ${MENU_LANGUAGE}"
+- tapOn: { id: tab-home }
+- scrollUntilVisible:
+    element: { text: 'Chalisa\..*Tap to open\.' }
+    centerElement: true
+- tapOn: 'Chalisa\..*Tap to open\.'
+- tapOn: 'Hanuman Chalisa\..*Tap to open\.(, [0-9]+ percent read, [0-9]+ full readings)?'
+- extendedWaitUntil:
+    visible: { id: lang-toggle-en }
+    timeout: 15000
+- assertVisible: "${READER_TITLE}"
+- takeScreenshot: "e2e-shots/chalisa-${MENU_LANGUAGE}"

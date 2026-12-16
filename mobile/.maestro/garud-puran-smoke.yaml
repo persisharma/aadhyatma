@@ -6,10 +6,9 @@ env:
   SHOT_PREFIX: garud-puran
 ---
 - runFlow: _launch.yaml
+- runFlow: _open-reading-library.yaml
 - scrollUntilVisible:
-    element:
-      text: Sacred Books.*Tap to open.
-    direction: DOWN
-- tapOn: Sacred Books.*Tap to open.
-- tapOn: 'Garud Puran\..*Tap to open\.'
+    element: { id: library-granth-garud-puran }
+    centerElement: true
+- tapOn: { id: library-granth-garud-puran }
 - runFlow: _garud-puran-reader.yaml

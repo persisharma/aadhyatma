@@ -331,6 +331,7 @@ export default function SearchScreen({ navigation, route }: Props) {
         {/* Top bar */}
         <View style={styles.topBar}>
           <Pressable
+            testID="search-back"
             onPress={() => navigation.goBack()}
             accessibilityRole="button"
             accessibilityLabel={backLabel(lang)}

@@ -17,9 +17,11 @@ appId: com.prashantsharma.vedansh
 - tapOn: "Large"
 - tapOn: "Done"
 - tapOn: { id: "tab-vrat" }
-- extendedWaitUntil:
-    visible: "Katha library,.*"
-    timeout: 15000
+- scrollUntilVisible:
+    element: { text: "Katha library,.*" }
+    direction: DOWN
+    centerElement: true
+    timeout: 30000
 - takeScreenshot: e2e-shots/panchang-reading-doors-large
 - tapOn: "Katha library,.*"
 - tapOn: "Search stories…"

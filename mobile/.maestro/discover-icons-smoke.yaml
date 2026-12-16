@@ -3,67 +3,66 @@
 # The card IDs remain independent of the shuffled display order.
 appId: com.prashantsharma.vedansh
 ---
-- launchApp: { stopApp: true }
-- tapOn: { id: "tab-home" }
+- runFlow: _launch.yaml
 - scrollUntilVisible:
-    element: { text: "DISCOVER" }
+    element: { id: home-discover-carousel }
     direction: DOWN
     centerElement: true
     timeout: 20000
 - waitForAnimationToEnd
-- assertVisible: "DISCOVER"
+- assertVisible: { id: home-discover-carousel }
 - takeScreenshot: discover-card-1
 - swipe: { start: "85%, 60%", end: "15%, 60%", duration: 800 }
 - waitForAnimationToEnd
-- assertVisible: "DISCOVER"
+- assertVisible: { id: home-discover-carousel }
 - takeScreenshot: discover-card-2
 - swipe: { start: "85%, 60%", end: "15%, 60%", duration: 800 }
 - waitForAnimationToEnd
-- assertVisible: "DISCOVER"
+- assertVisible: { id: home-discover-carousel }
 - takeScreenshot: discover-card-3
 - swipe: { start: "85%, 60%", end: "15%, 60%", duration: 800 }
 - waitForAnimationToEnd
-- assertVisible: "DISCOVER"
+- assertVisible: { id: home-discover-carousel }
 - takeScreenshot: discover-card-4
 - swipe: { start: "85%, 60%", end: "15%, 60%", duration: 800 }
 - waitForAnimationToEnd
-- assertVisible: "DISCOVER"
+- assertVisible: { id: home-discover-carousel }
 - takeScreenshot: discover-card-5
 - swipe: { start: "85%, 60%", end: "15%, 60%", duration: 800 }
 - waitForAnimationToEnd
-- assertVisible: "DISCOVER"
+- assertVisible: { id: home-discover-carousel }
 - takeScreenshot: discover-card-6
 - swipe: { start: "85%, 60%", end: "15%, 60%", duration: 800 }
 - waitForAnimationToEnd
-- assertVisible: "DISCOVER"
+- assertVisible: { id: home-discover-carousel }
 - takeScreenshot: discover-card-7
 - swipe: { start: "85%, 60%", end: "15%, 60%", duration: 800 }
 - waitForAnimationToEnd
-- assertVisible: "DISCOVER"
+- assertVisible: { id: home-discover-carousel }
 - takeScreenshot: discover-card-8
 - swipe: { start: "85%, 60%", end: "15%, 60%", duration: 800 }
 - waitForAnimationToEnd
-- assertVisible: "DISCOVER"
+- assertVisible: { id: home-discover-carousel }
 - takeScreenshot: discover-card-9
 - swipe: { start: "85%, 60%", end: "15%, 60%", duration: 800 }
 - waitForAnimationToEnd
-- assertVisible: "DISCOVER"
+- assertVisible: { id: home-discover-carousel }
 - takeScreenshot: discover-card-10
 - swipe: { start: "85%, 60%", end: "15%, 60%", duration: 800 }
 - waitForAnimationToEnd
-- assertVisible: "DISCOVER"
+- assertVisible: { id: home-discover-carousel }
 - takeScreenshot: discover-card-11
 - swipe: { start: "85%, 60%", end: "15%, 60%", duration: 800 }
 - waitForAnimationToEnd
-- assertVisible: "DISCOVER"
+- assertVisible: { id: home-discover-carousel }
 - takeScreenshot: discover-card-12
 - swipe: { start: "85%, 60%", end: "15%, 60%", duration: 800 }
 - waitForAnimationToEnd
-- assertVisible: "DISCOVER"
+- assertVisible: { id: home-discover-carousel }
 - takeScreenshot: discover-card-13
 - swipe: { start: "85%, 60%", end: "15%, 60%", duration: 800 }
 - waitForAnimationToEnd
-- assertVisible: "DISCOVER"
+- assertVisible: { id: home-discover-carousel }
 - takeScreenshot: discover-card-14
 - repeat:
     times: 9
@@ -146,4 +145,4 @@ appId: com.prashantsharma.vedansh
     timeout: 20000
 - assertVisible: "Ask something else"
 - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
-- assertVisible: "DISCOVER"
+- assertVisible: { id: home-discover-carousel }

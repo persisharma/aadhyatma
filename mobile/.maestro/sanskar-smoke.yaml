@@ -1,12 +1,12 @@
 # Sanskar Category Smoke Test (PRD-07)
 #
 # Verifies:
-#   1. Home shows the Sanskar category tile
+#   1. Library search finds the Sanskar collection
 #   2. CategoryList shows all 9 sanskar sections
 #   3. Reader opens with the intro page (परिचय / Introduction)
 #   4. Language toggle flips text from Hindi to English
 #   5. Swipe pagination works (intro → next verse)
-#   6. Back navigation returns to Home
+#   6. Fresh launch returns to Home
 #   7. Surya Namaskar step indicator (चरण N) appears on step verses
 #
 # Selectors: visible text + accessibilityLabel. LibraryCard's label format is
@@ -22,33 +22,51 @@ appId: com.prashantsharma.vedansh
 # ── Step 1: Boot Vedansh in Expo Go ──
 - runFlow: _launch.yaml
 
-# ── Step 2: Verify all 6 categories visible on Home (full accessibilityLabel match) ──
-- assertVisible: "Sacred Books. Tap to open."      # Granth
-- assertVisible: "Hymns & Praise\\..*Tap to open\\."    # Stotram
-- assertVisible: "Chalisa\\..*Tap to open\\."       # Chalisa (Gayatri Chalisa 1.4.4 → can show NEW)
-- assertVisible: "JapMala. Tap to open."    # Japam
-- assertVisible: "Aarti\\..*Tap to open\\."
-- assertVisible: "Good Habits\\..*Tap to open\\."       # Sanskar
-
-# ── Step 3: Open Sanskar category, verify all 9 sections (regex for LibraryCard) ──
-# "Good Habits" is the last Home tile — low enough that a direct tap can land on
-# the bottom tab bar (→ Panchang). Center it first so the tap stays mid-screen.
+# Books are individual Library entries. The remaining forms are category tiles.
+- runFlow: _open-reading-library.yaml
 - scrollUntilVisible:
-    element:
-      text: "Good Habits\\..*Tap to open\\."
+    element: { text: "Chalisa[.].*Tap to open[.]" }
     direction: DOWN
-    centerElement: true
-    timeout: 10000
-- tapOn: "Good Habits\\..*Tap to open\\."
+    timeout: 25000
+- scrollUntilVisible:
+    element: { text: "Aarti[.].*Tap to open[.]" }
+    direction: DOWN
+    timeout: 25000
+- scrollUntilVisible:
+    element: { text: "Hymns[.].*Tap to open[.]" }
+    direction: DOWN
+    timeout: 25000
+- scrollUntilVisible:
+    element: { text: "JapMala[.].*Tap to open[.]" }
+    direction: DOWN
+    timeout: 25000
+# Sanskar is indexed in Library search but has no tile on the shelf.
+- scrollUntilVisible:
+    element: { id: reading-library-search }
+    direction: UP
+    timeout: 30000
+- tapOn: { id: reading-library-search }
+- inputText: "Habits"
+- hideKeyboard
+- tapOn: ".*संस्कार.*"
 - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "Morning Slokas\\..*Tap to open\\."
     timeout: 15000
 - assertVisible: "Surya Namaskar\\..*Tap to open\\."
 - assertVisible: "Tulsi Puja\\..*Tap to open\\."
-- assertVisible: "Meal Prayer\\..*Tap to open\\."
-- assertVisible: "Serving Cows & Birds\\..*Tap to open\\."
-- assertVisible: "Evening Lamp\\..*Tap to open\\."
+- scrollUntilVisible:
+    direction: DOWN
+    element:
+      text: "Meal Prayer\\..*Tap to open\\."
+- scrollUntilVisible:
+    direction: DOWN
+    element:
+      text: "Serving Cows & Birds\\..*Tap to open\\."
+- scrollUntilVisible:
+    direction: DOWN
+    element:
+      text: "Evening Lamp\\..*Tap to open\\."
 # Bedtime Slokas, Vidyarambha Prarthana & Matribhumi Vandana fall below the fold — Android's shorter
 # viewport folds after ~6 rows, so scroll to them rather than a plain
 # assertVisible (a no-op scroll when already on-screen, correct on both platforms).
@@ -120,7 +138,16 @@ appId: com.prashantsharma.vedansh
 - stopApp:
     appId: com.prashantsharma.vedansh
 - runFlow: _launch.yaml
-- tapOn: "Good Habits\\..*Tap to open\\."
+- runFlow: _open-reading-library.yaml
+# Sanskar is indexed in Library search but has no tile on the shelf.
+- scrollUntilVisible:
+    element: { id: reading-library-search }
+    direction: UP
+    timeout: 30000
+- tapOn: { id: reading-library-search }
+- inputText: "Habits"
+- hideKeyboard
+- tapOn: ".*संस्कार.*"
 - waitForAnimationToEnd
 - tapOn: "Surya Namaskar\\..*Tap to open\\."
 - waitForAnimationToEnd:

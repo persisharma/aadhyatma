@@ -41,13 +41,16 @@ appId: com.prashantsharma.vedansh
 - tapOn: "English"
 - waitForAnimationToEnd
 
-# ── Home → Hymns & Praise (stotram) category ──
+# ── Home → Hymns (stotram) category ──
 - tapOn: { id: "tab-home" }
 - waitForAnimationToEnd
-- extendedWaitUntil:
-    visible: "Hymns & Praise\\..*Tap to open\\."
-    timeout: 15000
-- tapOn: "Hymns & Praise\\..*Tap to open\\."
+- runFlow: _open-reading-library.yaml
+- scrollUntilVisible:
+    element: { text: "Hymns[.].*Tap to open[.]" }
+    direction: DOWN
+    timeout: 25000
+    centerElement: true
+- tapOn: "Hymns\\..*Tap to open\\."
 - waitForAnimationToEnd
 
 # ── Open Bajrang Baan (single chapter → reader, not an index) ──
@@ -88,9 +91,14 @@ appId: com.prashantsharma.vedansh
 # ── Assertion 3: ONE Back lands on the category list, not a one-row index ──
 - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
 - waitForAnimationToEnd
-- extendedWaitUntil:
-    visible: "Bajrang Baan\\..*Tap to open\\."
-    timeout: 15000
+- assertVisible: "Hymns & Praise"
+- scrollUntilVisible:
+    element:
+      text: "Bajrang Baan\\..*Tap to open\\.(, .*)?"
+    direction: DOWN
+    visibilityPercentage: 60
+    centerElement: true
+    timeout: 45000
 
 # ── Restore Hindi (best-effort) so later flows start from the default ──
 - runFlow: _open-settings.yaml

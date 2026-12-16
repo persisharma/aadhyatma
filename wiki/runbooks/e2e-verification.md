@@ -2,7 +2,7 @@
 title: E2E (Maestro) — authoring, verification, and the ship-with-e2e policy
 type: runbook
 sources: [mobile/.maestro, mobile/.maestro/README.md, mobile/.maestro/_launch.yaml, mobile/.maestro/vidhi-smoke.yaml, mobile/scripts/e2e-screen-text.sh, mobile/scripts/e2e-visual-check.sh, RULEBOOK.md]
-last_verified_date: 2026-09-03
+last_verified_date: 2026-12-15
 confidence: high
 status: current
 ---
@@ -98,6 +98,14 @@ Use this when a flow declares `appId: com.prashantsharma.vedansh`:
    The flow clears only this app's simulator state and launches the native development build with
    React Native's `RCT_jsLocation=127.0.0.1:8084` launch argument, so it cannot inherit a Metro
    server from another workspace and never touches Expo Go.
+
+### Android language and reader checks
+
+Use the release bundle for the offline edition. Run `language-grid.yaml` with `-e PICKER_SIZE=Standard` and `-e PICKER_SIZE=Large`. Inspect the name beside the checkmark, then confirm persistence on relaunch. Use `_open-reading-library.yaml` from Home and the `library-granth-<id>` tiles for book journeys. After reading a verse, address Gita chapter rows by ID because their accessibility values may include progress. Use `search-back` for the app’s Search Back button. Android may show its own Back action or dismiss Search if the keyboard is already hidden.
+
+Use `home-settings` for Home readiness. A festival replaces the daily Panchang heading and opens that festival. Use `tab-panchang` to reach the calendar independently of the date. Verify exact verse links with `findVerse` before testing art or sharing. A saved Chalisa or Aarti link must still resolve even though the daily rotation excludes those sources.
+
+See the [build and fixture tags](../../mobile/.maestro/README.md#android-build-and-fixture-selection) before running a directory on Android. Report excluded journeys separately.
 
 ### Android embedded release proof
 

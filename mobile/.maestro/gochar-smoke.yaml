@@ -38,11 +38,11 @@ appId: com.prashantsharma.vedansh
 # Home permanent launcher → guest Jyotish landing.
 - scrollUntilVisible:
     element:
-      text: "Kundali. New. Tap to open."
+      text: "Kundali\\..*Tap to open\\."
     direction: DOWN
     timeout: 15000
     centerElement: true
-- tapOn: "Kundali. New. Tap to open."
+- tapOn: "Kundali\\..*Tap to open\\."
 - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: { id: "jyotish-illustrated-landing" }
@@ -63,13 +63,19 @@ appId: com.prashantsharma.vedansh
 - waitForAnimationToEnd
 - tapOn: ".*tap to change year"
 - tapOn: "Month August"
-- repeat:
-    times: 4
+- runFlow:
+    when: { platform: iOS }
     commands:
-      - swipe:
-          start: "50%, 70%"
-          end: "50%, 50%"
-          duration: 250
+      - repeat:
+          times: 4
+          commands:
+            - swipe:
+                start: "50%, 70%"
+                end: "50%, 50%"
+                duration: 250
+- runFlow:
+    when: { platform: Android }
+    file: _show-year-1992.yaml
 - tapOn: "Year 1992"
 - tapOn: "14 August 1992"
 - tapOn: "Confirm date"
@@ -120,11 +126,11 @@ appId: com.prashantsharma.vedansh
     timeout: 15000
 - scrollUntilVisible:
     element:
-      text: "Open Gochar"
+      text: "Open Gochar(, .*)?"
     direction: DOWN
     timeout: 15000
 - assertVisible: ".*Sade Sati.*"
-- tapOn: "Open Gochar"
+- tapOn: "Open Gochar(, .*)?"
 - waitForAnimationToEnd
 
 # Gochar screen: framing, reference, table, themes, Sade Sati, ingress list.

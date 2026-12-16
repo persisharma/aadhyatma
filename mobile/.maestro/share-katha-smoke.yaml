@@ -41,9 +41,11 @@ appId: com.prashantsharma.vedansh
     timeout: 30000
 - tapOn: "Vrat & Parv"
 - waitForAnimationToEnd
-- extendedWaitUntil:
-    visible: "Katha library,.*"
-    timeout: 15000
+- scrollUntilVisible:
+    element: { text: "Katha library,.*" }
+    direction: DOWN
+    centerElement: true
+    timeout: 30000
 - tapOn: "Katha library,.*"
 - waitForAnimationToEnd
 - extendedWaitUntil:
@@ -70,10 +72,16 @@ appId: com.prashantsharma.vedansh
 - assertVisible: "Share as Instagram carousel"
 - assertVisible: "Share to other apps"
 - assertVisible: "Share on Instagram"
-- assertVisible: "Share as Instagram story or reel"
+- scrollUntilVisible:
+    element: { text: "Share as Instagram story or reel" }
+    direction: DOWN
+    centerElement: true
 - assertVisible: ".*Hashtags: .*#.*"
 
 # Preview renders in place of the rows and returns.
+- scrollUntilVisible:
+    element: { text: "Preview page" }
+    direction: UP
 - tapOn: "Preview page"
 - waitForAnimationToEnd
 - assertVisible: "Back to share options"

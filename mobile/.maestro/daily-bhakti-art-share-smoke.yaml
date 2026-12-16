@@ -1,4 +1,4 @@
-# Native preview in four scripts, then a real capture to the OS sheet without sending.
+# Native preview in six languages, then a real capture to the OS sheet without sending.
 appId: com.prashantsharma.vedansh
 ---
 - runFlow: _launch.yaml
@@ -55,6 +55,32 @@ appId: com.prashantsharma.vedansh
 - assertVisible: "Share to other apps"
 - takeScreenshot: e2e-shots/daily-art-share-gu
 - scrollUntilVisible:
+    element: { text: "Card language: Marathi" }
+    direction: UP
+- tapOn: "Card language: Marathi"
+- extendedWaitUntil:
+    visible: { id: "devotional-preview-ready" }
+    timeout: 20000
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: { text: "Share to other apps" }
+    direction: DOWN
+- assertVisible: "Share to other apps"
+- takeScreenshot: e2e-shots/daily-art-share-mr
+- scrollUntilVisible:
+    element: { text: "Card language: Telugu" }
+    direction: UP
+- tapOn: "Card language: Telugu"
+- extendedWaitUntil:
+    visible: { id: "devotional-preview-ready" }
+    timeout: 20000
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: { text: "Share to other apps" }
+    direction: DOWN
+- assertVisible: "Share to other apps"
+- takeScreenshot: e2e-shots/daily-art-share-te
+- scrollUntilVisible:
     element: { text: "Card language: Kannada" }
     direction: UP
 - tapOn: "Card language: Kannada"
@@ -72,6 +98,6 @@ appId: com.prashantsharma.vedansh
     direction: DOWN
 - tapOn: "Share to other apps"
 - extendedWaitUntil:
-    visible: "Copy|Save Image|AirDrop"
+    visible: "Copy|Save Image|AirDrop|Nearby Share|Quick Share|.*Shar(e|ing) image.*|.*Share with.*"
     timeout: 30000
 - takeScreenshot: e2e-shots/daily-art-native-share-sheet

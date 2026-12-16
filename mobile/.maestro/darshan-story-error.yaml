@@ -1,6 +1,7 @@
 # Start isolated Metro: VEDANSH_DARSHAN_E2E=1 npx expo start --port 8084 -c
 # Development bundle ONLY. The fixture fails the real player without live streams.
 appId: com.prashantsharma.vedansh
+tags: [requires-darshan]
 ---
 - runFlow: _launch.yaml
 - tapOn: { id: "tab-home" }

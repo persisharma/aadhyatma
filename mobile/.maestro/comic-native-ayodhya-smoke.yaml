@@ -14,7 +14,12 @@ appId: com.prashantsharma.vedansh
 - assertVisible: { id: "ramayan-kanda-bala" }
 - assertVisible: { id: "ramayan-kanda-ayodhya" }
 - assertVisible: { id: "ramayan-kanda-aranya" }
-- assertVisible: { id: "ramayan-kanda-uttara" }
+- scrollUntilVisible:
+    element: { id: ramayan-kanda-uttara }
+    direction: DOWN
+- scrollUntilVisible:
+    element: { id: ramayan-kanda-ayodhya }
+    direction: UP
 - takeScreenshot: ayodhya-01-shelf
 # Open Ayodhya -> its chapter listing.
 - tapOn: { id: "ramayan-kanda-ayodhya" }

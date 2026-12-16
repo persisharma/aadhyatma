@@ -17,50 +17,7 @@
 
 appId: com.prashantsharma.vedansh
 ---
-- launchApp:
-    appId: com.prashantsharma.vedansh
-    clearState: true
-    arguments:
-      RCT_jsLocation: "127.0.0.1:8084"
-- waitForAnimationToEnd:
-    timeout: 30000
-# clearState resets the notification permission — dismiss the boot alert first
-# (native alert; it blocks everything underneath).
-- tapOn:
-    text: "Allow"
-    optional: true
-- tapOn:
-    text: "Don't Allow"
-    optional: true
-- tapOn:
-    text: "Skip tour"
-    optional: true
-- waitForAnimationToEnd:
-    timeout: 5000
-- tapOn:
-    text: "Skip tour"
-    optional: true
-# Skipping the tour on a fresh install hands over to the language + reading-size
-# sheet — accept defaults ("Begin") so the flow lands on Home (hi/Standard baseline).
-- tapOn:
-    text: "Begin"
-    optional: true
-- tapOn:
-    text: "Close"
-    optional: true
-- tapOn:
-    text: "Got it"
-    optional: true
-- tapOn:
-    text: "Not now|अभी नहीं|હમણાં નહીં|ಈಗ ಬೇಡ"
-    optional: true
-- extendedWaitUntil:
-    # Canary: the above-the-fold Panchang card — the Good Habits tile sits below
-    # the first viewport since Home gained the daily recommendation cards.
-    visible: ".*Today.s Panchang.*|.*आज का पंचांग.*"
-    timeout: 60000
-
-# English chrome for stable assertions (same recipe as the other smokes).
+- runFlow: _launch.yaml
 - runFlow: _open-settings.yaml
 - waitForAnimationToEnd
 # The ऐप section (Language/Reading size) sits below the fold on standard-height
@@ -165,14 +122,16 @@ appId: com.prashantsharma.vedansh
 - waitForAnimationToEnd
 - tapOn: { id: "tab-panchang" }
 - waitForAnimationToEnd
+# Only the footer opens the full timing card. Rahu Kaal is a read-only value.
 - scrollUntilVisible:
-    element:
-      text: ".*Rahu Kaal.*|.*राहु काल.*"
+    element: { text: "All timings & choghadiya|सभी मुहूर्त व चौघड़िया" }
     direction: DOWN
-- tapOn:
-    text: ".*Rahu Kaal.*|.*राहु काल.*"
+    centerElement: true
+- tapOn: "All timings & choghadiya|सभी मुहूर्त व चौघड़िया"
 - waitForAnimationToEnd
-# The full card's Karana row now carries "till <time>" like Tithi/Nakshatra.
-- extendedWaitUntil:
-    visible: "Karana"
-    timeout: 20000
+# A festival illustration can precede the full card.
+- scrollUntilVisible:
+    element: { text: "Karana" }
+    direction: DOWN
+    timeout: 30000
+- assertVisible: "Karana"

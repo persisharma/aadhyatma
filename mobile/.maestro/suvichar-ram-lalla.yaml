@@ -4,12 +4,16 @@ appId: com.prashantsharma.vedansh
 - tapOn: { id: "tab-bhakti" }
 - tapOn: { id: "open-suvichar" }
 - tapOn: { id: "suvichar-mode-custom" }
-- scrollUntilVisible:
-    element: { id: "suvichar-deity-ram-lalla" }
-    direction: RIGHT
+- repeat:
+    times: 30
+    while: { notVisible: { id: "suvichar-deity-ram-lalla" } }
+    commands:
+      - swipe: { start: "80%,34%", end: "32%,34%", duration: 500 }
+      - waitForAnimationToEnd
 - tapOn: { id: "suvichar-deity-ram-lalla" }
 - scrollUntilVisible:
     element: { id: "suvichar-card-deity-photo" }
+    centerElement: true
 - assertVisible: { id: "suvichar-card-deity-photo" }
 - assertVisible: { id: "suvichar-card-deity-name" }
 - assertVisible: "श्री राम लला"
@@ -29,13 +33,19 @@ appId: com.prashantsharma.vedansh
 - tapOn: { id: "suvichar-share" }
 - assertVisible: "Share to other apps"
 - tapOn: "Cancel"
-- back
+# Bhakti opens the composer on the Home stack. Back returns to Home.
+- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
+- extendedWaitUntil:
+    visible: { id: home-settings }
+    timeout: 15000
+- tapOn: { id: tab-bhakti }
 - tapOn: { id: "open-suvichar" }
 - scrollUntilVisible:
     element: { id: "suvichar-saved-0" }
 - tapOn: { id: "suvichar-saved-0" }
 - scrollUntilVisible:
     element: { id: "suvichar-card-deity-photo" }
+    centerElement: true
     direction: UP
 - assertVisible: { id: "suvichar-card-deity-photo" }
 # Repeat offline after the first successful fetch. Inspect the actual 1080px PNG
