@@ -14,7 +14,7 @@
 <meta property="og:title" content="पंडित जी से सीधे बात करें">
 <meta property="og:description" content="पूजा, विवाह, गृह प्रवेश या ज्योतिष: सेवा चुनें और सीधे पूछें।">
 <meta property="og:url" content="https://vedansh.app/pandit/">
-<meta property="og:image" content="https://vedansh.app/pandit/img/og.jpg">
+<meta property="og:image" content="https://vedansh.app/pandit/img/og-havan.jpg">
 <meta name="theme-color" content="#0e0b1f">
 <link rel="icon" href="/images/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -223,11 +223,6 @@ dt{color:var(--ivory-faint);font-size:.96rem}
   body{font-size:16px}
   .bar{height:56px}
   .mark .wm{height:24px}
-  /* phone: the fire and the people fill the top, the words sit below them */
-  .hero{min-height:0;display:block;padding-top:0}
-  .hero>img{position:relative;height:auto;aspect-ratio:1/1;object-position:var(--hero-pos,64% 50%)}
-  .hero::after{height:100vw;inset:0 0 auto;background:linear-gradient(0deg,var(--night),rgba(14,11,31,0) 34%),linear-gradient(180deg,rgba(14,11,31,.6),rgba(14,11,31,0) 20%)}
-  .hero-text{margin-top:-34px;padding-top:0;padding-bottom:8px}
   .hero .links>*{flex:1 1 auto}
   .tiles{gap:8px}
   .tile{min-height:64px;gap:8px;padding:8px 26px 8px 10px;font-size:.94rem}
@@ -259,6 +254,23 @@ dt{color:var(--ivory-faint);font-size:.96rem}
   .shot{justify-self:center;margin-top:24px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media (min-width:1101px){
+  /* the painting keeps to the right and fades into the night, so the words never run over the family's faces */
+  .hero{min-height:min(88svh,820px,52vw)}
+  .hero>img{left:auto;right:0;width:65%;object-position:56% 50%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
+  .hero::after{background:linear-gradient(0deg,var(--night),rgba(14,11,31,0) 24%)}
+  .hero h1{max-width:440px;font-size:clamp(3.4rem,4.6vw,4.5rem)}
+  .hero .lede{max-width:min(400px,30vw)}
+}
+@media (max-width:1100px){
+  /* phone and tablet: the fire and the people fill the top, the words sit below them */
+  .hero{--pic:50vw;min-height:0;display:block;padding-top:0}
+  .hero>img{position:relative;height:var(--pic);object-position:52% 62%}
+  .hero::after{height:var(--pic);inset:0 0 auto;background:linear-gradient(0deg,var(--night),rgba(14,11,31,0) 34%),linear-gradient(180deg,rgba(14,11,31,.6),rgba(14,11,31,0) 20%)}
+  .hero-text{margin-top:-34px;padding-top:0;padding-bottom:8px}
+}
+@media (max-width:640px){.hero{--pic:75vw}}
+@media (max-width:350px){.mark .wm{display:none}}
 </style>
 </head>
 <body>
@@ -275,8 +287,8 @@ dt{color:var(--ivory-faint);font-size:.96rem}
 
 <main>
 <section class="hero" aria-labelledby="h-hero">
-  <img src="/pandit/img/pothi-1600.webp" srcset="/pandit/img/pothi-900.webp 900w, /pandit/img/pothi-1600.webp 1536w" sizes="(max-width:640px) 150vw, 100vw" width="1536" height="1024" fetchpriority="high"
-       alt="शाम को नदी किनारे चौकी पर जलता दीपक, लाल कपड़े में बँधी पोथी और कलश" data-alt-hi="शाम को नदी किनारे चौकी पर जलता दीपक, लाल कपड़े में बँधी पोथी और कलश" data-alt-en="A lit brass lamp, a scripture wrapped in red cloth and a kalash on a low table by the river at dusk">
+  <img src="/pandit/img/havan-1600.webp" srcset="/pandit/img/havan-900.webp 900w, /pandit/img/havan-1600.webp 1536w" sizes="(max-width:640px) 150vw, 100vw" width="1536" height="1024" fetchpriority="high"
+       alt="शाम को घर के आँगन में एक दंपती के साथ हवन कराते पंडित जी" data-alt-hi="शाम को घर के आँगन में एक दंपती के साथ हवन कराते पंडित जी" data-alt-en="A pandit conducting a havan with a couple in the courtyard of their home at dusk">
   <div class="wrap"><div class="hero-text">
     <h1 class="display" id="h-hero"><span class="hi" lang="hi">पंडित जी से सीधे बात करें</span><span class="en" lang="en">Talk to a pandit directly</span></h1>
     <p class="lede"><span class="hi" lang="hi">पूजा, विवाह, गृह प्रवेश या ज्योतिष: सेवा चुनें, उनका पेज देखें और सीधे WhatsApp पर पूछें।</span><span class="en" lang="en">A puja, a wedding, a griha pravesh or your kundali: choose a service, see their page, and ask them on WhatsApp.</span></p>
