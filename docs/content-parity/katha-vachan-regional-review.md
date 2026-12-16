@@ -374,9 +374,13 @@ and reference against the manuscript. Its doha is still inserted from Hindi.
   The six-language hub, Pitru picker and both dated share suites passed.
   The remaining component failure also occurs on main at 7b63c1d. The
   library now opens chapter lists immediately while still deferring
-  whole readers. Check that the list stays visible through both automatic
-  retries without choosing a verse, offering a stale saved place or
-  writing anything. Keep the manual retry, swipe, map and remount checks.
+  whole readers. Main's retry test expects the list to stay closed until
+  both reads finish. The same assertion fails on main in run 49825685556
+  and in the PR integration run 49861622321. Editing those lines on this
+  older branch conflicted with main on 14ee55a. Restored the original
+  assertions and retained the separate check for three reads before the
+  chapter tap. The base test and the current library contract still need
+  reconciliation.
 - Compared 41 reader and guided drawing labels, three share labels and
   three default headings in Gujarati, Kannada, Marathi and Telugu. Reviewed
   all 39 page headings. One uses the existing Ganesha title and one is
@@ -384,9 +388,9 @@ and reference against the manuscript. Its doha is still inserted from Hindi.
   displayed headings to their original pages. Preserved both original
   search languages and the numeric and Roman-script aliases.
 - No outstanding Katha story or Kundali narrative rows in this first
-  comparison. Verify the revised reader controls, page search and recovery
-  assertions on CI. Inspect the enlarged iOS failure from 49861622418
-  and the next native run. Verify the four regional Focus and Next labels
+  comparison. Verify the revised reader controls and page search on CI.
+  Inspect the enlarged iOS failure from 49861622418 and the next native
+  run. Verify the four regional Focus and Next labels
   on the device, including enlarged Kannada. The two iOS runs for Pitru
   and Kundali on 98d46f6 ended before their first step.
 
