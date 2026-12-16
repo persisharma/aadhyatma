@@ -19,6 +19,7 @@ import {
   hinduMidnight,
   moonLongitudeAt,
   nakshatraSpan,
+  nightFractionSpan,
   overlapMs,
   tithiSpan,
   type Span,
@@ -50,6 +51,44 @@ export function followsAdhikJyeshtha(dashamiDay: Date, options: PanchangComputat
 
 // The sunrise matcher already resolved the named month and skipped/repeated
 // tithis. Compare actual intervals on neighbouring days, never device midnight.
+// The first target sunrise (or the skipped tithi's opening day) anchors
+// each lunation. The preceding sunrise is before the target in both cases.
+type DaySelector = (anchor: Date, options: PanchangComputationOptions) => Date;
+
+function eveningDay(index: number, policy: 'vrat' | 'dhanteras' | 'ahoi'): DaySelector {
+  return (anchor, options) => {
+    const previous = addDays(anchor, -1);
+    const span = tithiSpan(index, sunriseForDate(previous, options));
+    if (!span) throw new Error('Missing evening tithi');
+    const before = nightFractionSpan(previous, 0, .2, options);
+    const current = nightFractionSpan(anchor, 0, .2, options);
+    const a = overlapMs(span, before);
+    const b = overlapMs(span, current);
+    if (policy === 'dhanteras') return a && !b ? previous : anchor;
+    // Ahoi worship starts at dusk. Prefer a complete evening, then the
+    // longer opportunity, retaining the sunrise day on equal coverage.
+    if (policy === 'ahoi') return b === +current.end - +current.start || b >= a ? anchor : previous;
+    // Dharma Sindhu, Trayodashi. Equal or absent coverage goes to day 2.
+    // On two evenings an earlier winner still has Trayodashi throughout
+    // the intervening night for puja and nakta (IGNOU reading, see audit).
+    if (a === +before.end - +before.start && b === +current.end - +current.start) return anchor;
+    return a > b ? previous : anchor;
+  };
+}
+
+export const shuklaPradoshDay = eveningDay(12, 'vrat');
+export const krishnaPradoshDay = eveningDay(27, 'vrat');
+export const dhanterasDay = eveningDay(27, 'dhanteras');
+export const ahoiDay = eveningDay(22, 'ahoi');
+
+export const vasantPanchamiDay: DaySelector = (anchor, options) => {
+  const previous = addDays(anchor, -1);
+  const span = tithiSpan(4, sunriseForDate(previous, options));
+  if (!span) throw new Error('Missing Magha Panchami');
+  // Pratah + Sangava, up to the start of Madhyahna. First of two.
+  return overlapMs(span, dayFractionSpan(previous, 0, .4, options)) ? previous : anchor;
+};
+
 export function bolChothDay(anchor: Date, options: PanchangComputationOptions): Date {
   const fourth = tithiSpan(18, sunriseForDate(addDays(anchor, -1), options));
   if (!fourth) return anchor;
