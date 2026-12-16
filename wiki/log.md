@@ -1762,3 +1762,7 @@ Updated [[subsystems/panchang]] with PRD-47, the wider Swiss comparison and the 
 ## [2026-12-16] ingest | PRD-47 shared Lahiri correction
 
 Updated [[subsystems/panchang]] with the production calculation, independent regression results and derived cache changes. Native and CI evidence belongs to the review.
+
+## [2026-12-16] ingest | PRD-47 holdout and native checks
+
+Recorded the independent Saturn disagreement in [[subsystems/panchang]]. Downstream verification and installed simulator results are in the linked audit. The strict D1 gate remains open.

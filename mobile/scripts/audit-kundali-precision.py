@@ -22,6 +22,7 @@ FIXTURES = ROOT / "src/panchang/__tests__/fixtures"
 oracle = runpy.run_path(str(ROOT / "scripts/generate-kundali-swiss-corpus.py"))
 SEED = 20261216
 DIVISIONS = (1, 9, 10, 60)
+ANGLE_LIMIT = 0.012
 FLAGS = swe.FLG_SWIEPH | swe.FLG_SIDEREAL | swe.FLG_SPEED
 
 
@@ -110,12 +111,17 @@ def audit(seed, baseline):
     totals = {d: Counter(charts=0, positions=0, plusOneMinuteLagnaChanges=0) for d in DIVISIONS}
     maxima = Counter()
     exceptions = []
+    near_sign_edge = Counter(charts=0, positions=0)
     mean_experiment = Counter(chartMismatches=0, overTolerance=0)
     for (date, city), request, row in zip(samples, inputs, rows, strict=True):
         mean, expected = reference(date, city)
         actual = row["positions"]
         if row["dateUtc"] != request["dateUtc"] or set(expected) != set(actual):
             raise ValueError("Incomplete or misaligned chart")
+        # Diagnostic only. Proximity to an edge never excuses a sign mismatch.
+        close = sum(abs(math.remainder(v, 30)) <= ANGLE_LIMIT for v in actual.values())
+        near_sign_edge["positions"] += close
+        near_sign_edge["charts"] += int(close > 0)
         # Model experiment only. Hold every other input constant and replace the
         # app's linear term with Swiss mean Lahiri, without altering production.
         offset = row["ayanamsa"] - mean
@@ -127,12 +133,13 @@ def audit(seed, baseline):
         for key, target in expected.items():
             error = (actual[key] - target + 180) % 360 - 180
             residual = error + offset
-            mean_experiment["overTolerance"] += int(abs(residual) > 0.012)
+            mean_experiment["overTolerance"] += int(abs(residual) > ANGLE_LIMIT)
             maxima[key] = max(maxima[key], abs(error))
-            if abs(error) > 0.012 or segment(actual[key], 1) != segment(target, 1):
+            if abs(error) > ANGLE_LIMIT or segment(actual[key], 1) != segment(target, 1):
                 exceptions.append(dict(city=city["id"], utc=row["dateUtc"], body=key,
                                        actual=actual[key], reference=target, error=error,
-                                       meanOffset=offset, residual=residual))
+                                       meanOffset=offset, residual=residual,
+                                       signEdgeDistance=abs(math.remainder(actual[key], 30))))
         for d, counts in totals.items():
             wrong = sum(segment(actual[k], d) != segment(v, d) for k, v in expected.items())
             counts["positions"] += wrong
@@ -141,6 +148,7 @@ def audit(seed, baseline):
             counts["plusOneMinuteLagnaChanges"] += int(changed)
     print(json.dumps(dict(
         seed=None if baseline else seed, charts=len(rows), divisions=totals, maxDegrees=maxima,
+        withinAngleLimitOfSignEdge=near_sign_edge,
         meanLahiriExperiment=mean_experiment, d1OrAngularExceptions=exceptions,
     ), indent=2))
     return bool(exceptions) or maxima["meanAyanamsa"] > 0.005

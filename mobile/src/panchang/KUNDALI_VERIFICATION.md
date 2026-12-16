@@ -104,6 +104,8 @@ From `mobile/`, install locked dependencies with `npm ci`. Follow the existing g
 python scripts/audit-kundali-precision.py --ephemeris-path "$EPHE"
 python scripts/audit-kundali-precision.py --ephemeris-path "$EPHE" --baseline
 python scripts/audit-kundali-precision.py --ephemeris-path "$EPHE" --seed 20261217
+# Additional holdout, currently exits 1 for Saturn. Keep this result visible.
+python scripts/audit-kundali-precision.py --ephemeris-path "$EPHE" --seed 20261218
 # Independently regenerate the six brackets and thirteen pre-correction exceptions.
 python scripts/audit-kundali-precision.py --ephemeris-path "$EPHE" --write-edges "$EPHE/edges.json"
 cmp "$EPHE/edges.json" src/panchang/__tests__/fixtures/kundali-swiss-ingress.json
@@ -152,10 +154,19 @@ At `4667c188a`, an offline experiment post-processed existing charts with a corr
 | Original 150 | 0 → 0 | 0 → 0 | 0 → 0 | 1 → 0 |
 | Seed 20261216 | 3 → 0 | 27 → 0 | 32 → 3 | 201 → 29 |
 | Seed 20261217 | 5 → 0 | 37 → 6 | 41 → 3 | 246 → 24 |
+| Holdout 20261218 | 6 → 1 | 44 → 3 | 38 → 3 | 238 → 18 |
 
-Across the two wider runs, maximum errors were 0.000368° or less for mean Lahiri, 0.000380° for Lagna and 0.005368° for grahas. Differing positions out of 60,000 were 0, 7, 6 and 56 respectively. The 150-chart results above include the full classification and Dasha gates. The wider audit tests angles and D1 signs, with finer grids as diagnostics only. No guarantee of agreement at untested instants or for divisional interpretations follows.
+Across all three wider runs, maximum errors were 0.000368° or less for mean Lahiri, 0.000380° for Lagna and 0.005368° for grahas. Differing positions out of 90,000 were 1, 10, 9 and 76 respectively. The 150-chart results above include the full classification and Dasha gates. The wider audit tests angles and D1 signs, with finer grids as diagnostics only. No guarantee of agreement at untested instants or for divisional interpretations follows.
 
 The independent 150-chart generator was rerun with the pinned inputs. The regenerated file matched the previous local regeneration byte for byte. Compared with the committed reference, maximum differences were 3.32e-11° for grahas, 9.53e-10° for Lagna and 3.32e-8°/day for speed. Non-numeric fields matched. Kept the original reference to avoid platform noise. The expanded 19-case Swiss file reproduces byte for byte.
+
+### Open sign disagreement
+
+**FAIL on holdout seed 20261218.** After the production correction, we sampled a third set and reran it against `4667c188a`. The six old sign differences and one Venus angular outlier resolved. One new difference appeared. On 3 November 1966 at 11:45 IST in Chennai, retrograde Saturn is at 329.999702° (Kumbha) in Vedansh and 330.000289° (Meena) in Swiss. The signed error is −0.000588°. Substitution of Swiss mean Lahiri alone leaves −0.000327° and still disagrees on the sign.
+
+Bisection of the 330° crossing over ±1 hour around that instant gives 11:34:13 IST in Vedansh and 11:55:28 in Swiss. Both engines give Meena before and Kumbha after this interval. No sign override, profile-specific adjustment or wider threshold has been applied. The script exits 1 for any D1 mismatch, including this one.
+
+The audit separately counts placements within 0.012° of a sign boundary using the existing angular tolerance. Across the three samples these were 54 placements on 50 charts (16, 16 and 22 placements). This is a diagnostic for review, not a statistical confidence interval or a guarantee away from the boundary. Leave the sign check open pending a general ephemeris refinement or an explicit product decision on how to communicate uncertainty. Exact sector arithmetic and recorded birth-time sensitivity are separate issues.
 
 ### Downstream verification
 
@@ -165,3 +176,11 @@ The independent 150-chart generator was rerun with the pinned inputs. The regene
 - For 14 August 1992 at 00:12 UTC, Swiss Moon 303.94358752086856° puts the Saturn transition at 18 January 2028 09:50 UTC after the balance of Mars, Rahu and Jupiter. The Prashna regression checks both 17 and 19 January. For Bengaluru on 26 October 2026, Swiss `mooncross_ut(360/27)` in sidereal mode gives 17:41:28 IST, matching the share card minute.
 - Rebuild with `TZ=Asia/Kolkata npx tsx scripts/gen-precomputed-observances.mts`. Both Ujjain calendars changed the same three dates in 2024–2035. The solar rule uses the IST transit day. See [15 May 2025](https://www.drikpanchang.com/sankranti/sankranti.html?year=2025) and [17 July 2030 at 00:16](https://www.drikpanchang.com/planet/transit/surya-transit-date-time.html?year=2030). The [2030 festival calendar](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2030) lists observance on 16 July. This distinction matters for ritual timing. For Karthigai, Swiss `rise_trans` at 23.1765° N, 75.7885° E, 494 m gives sunrise Moon longitudes 26.648158° and 39.302324° on 4 and 5 October 2031 respectively. Only the latter is within Krittika [26⅔°, 40°).
 - Day cache v9 also invalidates Pitru solves. Observance cache v17 skips the concurrent festival branch's v16. Saved IDs, follows, profile schema and report format are unchanged. Rebuild both calendars and recheck cache versions when integrating parallel rule changes. See [unreleased notes](../../../docs/releases/kundali-precision.md).
+
+
+### Native regression evidence at `3deddde88`
+
+- **PASS** English, Standard, synthetic Ujjain birth on 1 December 2026 at 06:00 IST. Tested the local iPhone 16 simulator (iOS 26.5, Release, simulator-only deployment target override 16.0 for Pods) with Maestro and Android API 36 (local release variant, debug signing, 4.5 GiB emulator) through ADB. Panchang → Jyotish → create → Overview, Chart, Grahas, Dasha → full reading → Back → restart → saved chart → Daily Rashifal. Android restart ran with Wi-Fi and mobile data disabled.
+- Swiss gives Lagna 212.551420° and Moon 131.627300°. Both builds showed Vrischika rising, Simha Moon, Sun in house 1 and Moon in house 10, Ketu–Mercury and 24 October 2027 as the Mahadasha end. Both reopened the same birth and used Simha for Rashifal. Reports showed Magha. Android Overview also showed pada 4.
+- **PASS** Android Gochar followed Simha and Vrischika. Guna Milan for 1 and 6 December 2026 at 06:00 IST showed 12.5/36, matching the pure calculation. The personal Griha Pravesh detail for 30 December used Magha and Simha and showed Meena Lagna for 12:07–12:36 IST. Swiss Lagna was 340.797° and 350.443° at the two ends. The Namkaran release gate remained closed. Its lunar input and naming flow were tested in the engine and component suites.
+- **Limits.** The stock Android debug smoke failed during setup, including a low-memory exit on a 2 GiB emulator. The focused installed journeys above used separate local release builds. No signed distribution, complete low-memory certification, all-language visual matrix or native export handoff was tested. No presentation or export implementation changed.
