@@ -370,27 +370,38 @@ describe('TodayStrip', () => {
     expect(mockNavigate).toHaveBeenCalledWith('VratTab', {screen:'ObservanceDetail',initial:false,params:{ruleId:'diwali',dateMs:expect.any(Number)}});
   });
 
-  it('keeps the festival and the live weekday/paksha/tithi visible with independent routes', () => {
+  it('shows festival · prevailing paksha tithi in the existing title, without the weekday or a second row', () => {
     mockObservances = [{rule:{id:'dhanu-sankranti',category:'festival',nameHi:'धनु संक्रांति',nameEn:'Dhanu Sankranti'}}];
     mockMuhurat = { muhurat: muhuratDay, panchang: panchangDay };
     const tree = render();
-    const text = textOf(tree);
-    expect(text).toContain('धनु संक्रांति');
-    expect(text).toContain('शनिवार · शुक्ल एकादशी');
-    const panchang = tree.root.findAll(n => n.props.testID === 'home-today-panchang' && typeof n.props.onPress === 'function')[0];
-    const festival = tree.root.findAll(n => n.props.testID === 'home-today-festival' && typeof n.props.onPress === 'function')[0];
-    expect(panchang.props.accessibilityLabel).toContain('Saturday, Ekadashi.');
-    act(() => panchang.props.onPress());
-    expect(mockNavigate).toHaveBeenLastCalledWith('PanchangTab', {screen:'PanchangHome', initial:false, params:{initialTab:'calendar',dateMs:expect.any(Number)}});
-    act(() => festival.props.onPress());
+    const headline = tree.root.findAllByType(Text).find(n => n.props.testID === 'home-today-headline')!;
+    const header = tree.root.findAll(n => n.props.testID === 'home-today-card' && typeof n.props.onPress === 'function')[0];
+    expect(headline.props.children).toBe('धनु संक्रांति · शुक्ल एकादशी');
+    expect(headline.props.style).toMatchObject({ marginTop: 3, fontSize: 16 });
+    expect(headline.props.style.lineHeight).toBeUndefined();
+    expect(header.props.accessibilityLabel).toBe('धनु संक्रांति · शुक्ल एकादशी');
+    expect(header.findAllByType(Text)).toHaveLength(3); // eyebrow, chevron, one title
+    expect(tree.root.findAllByProps({ testID: 'home-today-panchang' })).toHaveLength(0);
+    // Preserve the original festival header route and the Panchang muhurat route.
+    act(() => header.props.onPress());
     expect(mockNavigate).toHaveBeenLastCalledWith('VratTab', {screen:'ObservanceDetail',initial:false,params:{ruleId:'dhanu-sankranti',dateMs:expect.any(Number)}});
+    const muhurat = tree.root.findAll(n => n.props.accessibilityLabel === 'Abhijit' && typeof n.props.onPress === 'function')[0];
+    act(() => muhurat.props.onPress());
+    expect(mockNavigate).toHaveBeenLastCalledWith('PanchangTab', {screen:'PanchangHome', initial:false, params:{initialTab:'calendar',dateMs:expect.any(Number)}});
   });
 
-  it('keeps a Panchang entry when the festival arrives before the tithi solve', () => {
+  it('updates the compact festival title to the running tithi and paksha after its end', () => {
+    mockLang = 'en';
     mockObservances = [{rule:{id:'dhanu-sankranti',category:'festival',nameHi:'धनु संक्रांति',nameEn:'Dhanu Sankranti'}}];
-    const tree = render();
-    expect(textOf(tree)).toContain('धनु संक्रांति');
-    expect(textOf(tree)).toContain('आज का पंचांग · —');
+    mockMuhurat = { muhurat: muhuratDay, panchang: { ...panchangDay, tithi: { index: 14, nameHi: 'पूर्णिमा', nameEn: 'Purnima', paksha: 'shukla', endTime: new Date(Date.now() - 60_000) } } };
+    const headline = render().root.findAllByType(Text).find(n => n.props.testID === 'home-today-headline')!;
+    expect(headline.props.children).toBe('Dhanu Sankranti · Pratipada (Krishna)');
+  });
+
+  it('keeps the festival and uses an honest placeholder before the tithi solve', () => {
+    mockObservances = [{rule:{id:'dhanu-sankranti',category:'festival',nameHi:'धनु संक्रांति',nameEn:'Dhanu Sankranti'}}];
+    const headline = render().root.findAllByType(Text).find(n => n.props.testID === 'home-today-headline')!;
+    expect(headline.props.children).toBe('धनु संक्रांति · —');
   });
 
   it('accepts a tap while all Panchang content is unresolved', () => {

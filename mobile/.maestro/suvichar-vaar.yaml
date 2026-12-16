@@ -6,13 +6,16 @@ appId: com.prashantsharma.vedansh
 # masters exist); the weekday steps still guard on the today tab, so a day
 # whose deities are not yet published skips them.
 - runFlow: _launch.yaml
-# Both Home and Daily Bhakti enter the same composer. On festival days the
-# Panchang row remains independently visible as well.
+# Both Home and Daily Bhakti enter the same composer. The existing compact
+# Home headline carries both festival and tithi on festival days.
 - scrollUntilVisible:
-    element: { id: "home-today-panchang" }
-- assertVisible: { id: "home-today-panchang" }
+    element: { id: "home-today-card" }
+- assertVisible: { id: "home-today-card" }
 - scrollUntilVisible:
     element: { id: "home-suvichar" }
+- assertVisible: { id: "home-today-card" }
+- waitForAnimationToEnd
+- takeScreenshot: home-tithi-parv-suvichar
 - tapOn: { id: "home-suvichar" }
 - assertVisible: { id: "suvichar-mode-ready" }
 - back
