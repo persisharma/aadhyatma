@@ -4,7 +4,7 @@ import { BHAVA_PLAIN, FACTOR_REASON } from '@/panchang/grahaReadingContent';
 import { computeWholeSignHouses, houseForRashi } from '@/panchang/kundali';
 import { kannadaTextKitSafe } from '../kannadaTextKitSafe';
 import { regionalLabel } from '../regionalLabels';
-import { regionalEmptyHouse, regionalGrahaBasis, regionalReason } from '../regionalGrahaFacts';
+import { regionalEmptyHouse, regionalGrahaBasis, regionalReason, regionalStrength } from '../regionalGrahaFacts';
 
 const seed = syntheticLearningChart(true, new Date(30 * 365.25 * 86400000));
 const languages = ['gu', 'kn', 'mr', 'te'] as const;
@@ -26,6 +26,12 @@ test('all counted reasons have native wording and retain the chart facts', () =>
       });
       const cards = buildGrahaReadings({ ...seed, grahas, lagnaRashiIndex, houses: computeWholeSignHouses(lagnaRashiIndex) });
       for (const card of cards) {
+        for (const lang of languages) {
+          const strength = regionalStrength(lang, card.graha, card.rashiIndex, card.strengthHi, card.strengthEn);
+          expect(strength?.replace(/[()—]/g, '')).toMatch(script[lang]);
+          if (lang === 'kn' && strength) expect(kannadaTextKitSafe(strength)).toEqual(strength);
+          expect(regionalStrength(lang, card.graha, card.rashiIndex, card.strengthHi, 'saved')).toBeUndefined();
+        }
         for (const reason of card.reasons) {
           seen.add(reason.id);
           for (const lang of languages) {
@@ -99,5 +105,5 @@ test.each(languages)('preserves dates, direction, identifiers and transit houses
   expect(first?.replace('=', '')).toMatch(script[lang]);
   expect(regionalGrahaBasis(lang, { kind: 'yoga', yogaId: 'kept-8' })).toContain(' · kept-8');
   const relation = regionalGrahaBasis(lang, { kind: 'relation', from: 'moon', to: 'sun', relation: 'friend' });
-  expect(relation).toMatch({ gu: /^ચંદ્ર.*સૂર્ય/, kn: /^ಚಂದ್ರ.*ಸೂರ್ಯ/, mr: /^चंद्र.*सूर्य/, te: /^చంద్రుడు.*సూర్యుడు/ }[lang]);
+  expect(relation).toMatch({ gu: /^ચંદ્ર.*સૂર્ય/, kn: /^ಚಂದ್ರ.*ಸೂರ್ಯ/, mr: /^चंद्र.*सूर्य/, te: /^చంద్రుడి.*సూర్యుడు/ }[lang]);
 });

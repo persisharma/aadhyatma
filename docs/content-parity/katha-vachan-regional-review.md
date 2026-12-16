@@ -188,10 +188,17 @@ and reference against the manuscript. Its doha is still inserted from Hindi.
 - The house browser run passed the third topic and sheet text checks.
   Large screenshots showed the list during the sheet transition. Disable
   animations for the screenshot to capture the settled sheet as well.
-- Still to review in the guide: timeline, ages, start and end labels, sign
-  strength, dynamic chart and practice questions, summaries and accessibility.
-  Also check remaining card details, legacy bullet-only paths and chart help.
-  Native verification is pending.
+- Compared current and upcoming guide text against the Hindi and English
+  composer. Reused the calculated ages, previous and current lords, rounded
+  spans and Indian dates. Covered step summaries, house and sign detail,
+  all five questions and answers, including both node weekday traditions,
+  practice instructions, dates for subperiods and guide accessibility text.
+  Left the mantra and its pronunciation untouched. Exercised all seven sign
+  strength forms for the guide and matching full lines on graha cards.
+- Remaining review: chart explanation, explorer and report accessibility
+  strings, legacy card details (notes, natural relationships, tones, older
+  bullet readings), and any unpaired conditional copy outside the guide.
+  Check actual regional guide wrapping on native devices.
 
 ## Other review
 

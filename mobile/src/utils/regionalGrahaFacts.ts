@@ -1,6 +1,6 @@
 import type { Lang } from '@/data/gita/language';
 import { grahaInSentenceEn, lordshipFactor, ruledLabel } from '@/panchang/grahaReading';
-import { BHAVA_PLAIN, EMPTY_HOUSE_LINE, FACTOR_REASON, type GrahaFactorId } from '@/panchang/grahaReadingContent';
+import { BHAVA_PLAIN, EMPTY_HOUSE_LINE, FACTOR_REASON, SIGN_STRENGTH, type GrahaFactorId } from '@/panchang/grahaReadingContent';
 import { GRAHA_NAMES_HI, indiaDateKey, RASHI_NAMES_EN, RASHI_NAMES_HI, RASHI_NAMES_WESTERN, type Graha } from '@/panchang/kundali';
 import { signLordOf, type BasisNode } from '@/panchang/kundaliBasis';
 import type { KundaliEmptyHouse, KundaliGrahaCard, KundaliGrahaReason } from '@/panchang/kundaliReportModel';
@@ -170,7 +170,7 @@ const dignity = {
   debilitated: ['નીચ', 'ನೀಚ', 'नीच', 'నీచ'],
 };
 
-function bhava(lang: Regional, house: number) {
+export function regionalBhava(lang: Regional, house: number) {
   return regionalHouses(lang, [house]) + [' ભાવ', ' ಭಾವ', ' भाव', ' భావం'][index[lang]];
 }
 
@@ -180,6 +180,70 @@ const signs = {
   mr: 'मेष वृषभ मिथुन कर्क सिंह कन्या तूळ वृश्चिक धनू मकर कुंभ मीन',
   te: 'మేషం వృషభం మిథునం కర్కాటకం సింహం కన్య తుల వృశ్చికం ధనుస్సు మకరం కుంభం మీనం',
 };
+
+const teluguNames: Record<Graha, [period: string, possessive: string]> = {
+  sun: ['సూర్య', 'సూర్యుడి'], moon: ['చంద్ర', 'చంద్రుడి'], mars: ['కుజ', 'కుజుడి'],
+  mercury: ['బుధ', 'బుధుడి'], jupiter: ['గురు', 'గురువు'], venus: ['శుక్ర', 'శుక్రుడి'],
+  saturn: ['శని', 'శని'], rahu: ['రాహు', 'రాహువు'], ketu: ['కేతు', 'కేతువు'],
+};
+
+export function periodName(lang: Regional, graha: Graha) {
+  return lang === 'te' ? teluguNames[graha][0] : names[graha][index[lang]];
+}
+
+export function regionalGrahaName(lang: Regional, graha: Graha) {
+  return names[graha][index[lang]];
+}
+
+export function regionalSign(lang: Regional, rashiIndex: number) {
+  return signs[lang].split(' ')[rashiIndex];
+}
+
+// Match the sign subheading in a guide or the full line on an older card.
+export function regionalStrength(
+  lang: Lang, graha: Graha, rashiIndex: number, hi: string, en: string, short = false,
+) {
+  if (lang === 'hi' || lang === 'en' || !regionalSign(lang, rashiIndex)) return;
+  const lord = signLordOf(rashiIndex);
+  const context = {
+    grahaHi: GRAHA_NAMES_HI[graha], grahaEn: grahaInSentenceEn(graha),
+    rashiHi: RASHI_NAMES_HI[rashiIndex], rashiEn: RASHI_NAMES_EN[rashiIndex] + ' (' + RASHI_NAMES_WESTERN[rashiIndex] + ')',
+    lordHi: GRAHA_NAMES_HI[lord], lordEn: grahaInSentenceEn(lord),
+  };
+  const match = (source: string) => short ? source.split(' — ').slice(1).join(' — ') : source;
+  const kind = (Object.keys(SIGN_STRENGTH) as (keyof typeof SIGN_STRENGTH)[]).find(k => {
+    const line = SIGN_STRENGTH[k](context);
+    return match(line.hi) === hi && match(line.en) === en;
+  });
+  if (!kind) return;
+  const i = index[lang];
+  const ruler = names[lord][i];
+  const name = names[graha][i];
+  const prefix = short ? '' : regionalSign(lang, rashiIndex) + ' — ';
+  const simple = {
+    exalted: ['સૌથી બળવાન સ્થિતિ (ઉચ્ચ)', 'ಅತ್ಯಂತ ಬಲಿಷ್ಠ ಸ್ಥಾನ (ಉಚ್ಚ)', 'सर्वाधिक बळाची स्थिती (उच्च)', 'అత్యంత బలమైన స్థితి (ఉచ్చ)'],
+    own: ['પોતાની જ રાશિ, જાણે પોતાનું ઘર (સ્વરાશિ)', 'ಸ್ವಂತ ಮನೆಯಂತಿರುವ ತನ್ನದೇ ರಾಶಿ (ಸ್ವರಾಶಿ)', 'स्वतःचीच रास, जणू स्वतःचं घर (स्वराशी)', 'సొంత ఇంటిలాంటి తన రాశి (స్వరాశి)'],
+    debilitated: ['સૌથી નબળી સ્થિતિ (નીચ)', 'ಅತ್ಯಂತ ದುರ್ಬಲ ಸ್ಥಾನ (ನೀಚ)', 'सर्वांत कमकुवत स्थिती (नीच)', 'అత్యంత బలహీనమైన స్థితి (నీచ)'],
+    node: [
+      `છાયાગ્રહનું ફળ મુખ્યત્વે ભાવ પરથી સમજાય છે. રાશિનો સ્વામી ${ruler} છે.`,
+      `ಛಾಯಾಗ್ರಹದ ಫಲವನ್ನು ಮುಖ್ಯವಾಗಿ ಭಾವದಿಂದ ತಿಳಿಯುತ್ತಾರೆ. ರಾಶಿಯ ಅಧಿಪತಿ ${ruler}.`,
+      `छायाग्रहाचं फळ मुख्यतः भावावरून पाहतात. राशीचा स्वामी ${ruler} आहे.`,
+      `ఛాయాగ్రహ ఫలితాన్ని ప్రధానంగా భావాన్ని బట్టి చూస్తారు. రాశి అధిపతి ${ruler}.`,
+    ],
+  };
+  if (kind !== 'friend' && kind !== 'enemy' && kind !== 'neutral') return prefix + simple[kind][i];
+  const relation = {
+    friend: ['મિત્ર (મિત્ર રાશિ)', 'ಮಿತ್ರ (ಮಿತ್ರರಾಶಿ)', 'मित्र (मित्रराशी)', 'మిత్రుడు (మిత్రరాశి)'],
+    enemy: ['શત્રુ (શત્રુ રાશિ)', 'ಶತ್ರು (ಶತ್ರುರಾಶಿ)', 'शत्रू (शत्रुराशी)', 'శత్రువు (శత్రురాశి)'],
+    neutral: ['મિત્ર પણ નથી અને શત્રુ પણ નથી (સમ રાશિ)', 'ಮಿತ್ರನೂ ಅಲ್ಲ, ಶತ್ರುವೂ ಅಲ್ಲ (ಸಮರಾಶಿ)', 'मित्रही नाही आणि शत्रूही नाही (समराशी)', 'మిత్రుడూ కాదు, శత్రువూ కాదు (సమరాశి)'],
+  }[kind][i];
+  return prefix + [
+    `રાશિનો સ્વામી ${ruler} છે. ${name} માટે તે ${relation}`,
+    `ರಾಶಿಯ ಅಧಿಪತಿ ${ruler}. ${name} ಗ್ರಹಕ್ಕೆ ಅವನು ${relation}`,
+    `राशीचा स्वामी ${ruler} आहे. ${name} या ग्रहासाठी तो ${relation}`,
+    `రాశి అధిపతి ${ruler}. ${teluguNames[graha][1]} దృష్టిలో అతడు ${relation}`,
+  ][i];
+}
 
 export function regionalEmptyHouse(lang: Lang, entry: KundaliEmptyHouse) {
   if (lang === 'hi' || lang === 'en') return;
@@ -200,8 +264,8 @@ export function regionalEmptyHouse(lang: Lang, entry: KundaliEmptyHouse) {
   const seatTopic = regionalLabel(lang, seat.shortHi, seat.shortEn);
   if (!topic || !seatTopic) return;
   const i = index[lang];
-  const from = `${bhava(lang, house)} (${topic})`;
-  const to = `${bhava(lang, lordHouse)} (${seatTopic})`;
+  const from = `${regionalBhava(lang, house)} (${topic})`;
+  const to = `${regionalBhava(lang, lordHouse)} (${seatTopic})`;
   const name = names[lord][i];
   return [
     `${from} — સ્વામી ${name} · તેનું સ્થાન ${to}`,
@@ -226,8 +290,8 @@ export function regionalGrahaBasis(lang: Lang, node: BasisNode) {
     ][i];
   }
   if (node.kind === 'bhava') {
-    const sign = signs[lang].split(' ')[node.rashiIndex];
-    return sign ? `${bhava(lang, node.house)} = ${sign}` : undefined;
+    const sign = regionalSign(lang, node.rashiIndex);
+    return sign ? `${regionalBhava(lang, node.house)} = ${sign}` : undefined;
   }
   if (node.kind === 'yoga') return ['યોગ', 'ಯೋಗ', 'योग', 'యోగం'][i] + ' · ' + node.yogaId;
   if (node.kind === 'relation') {
@@ -242,29 +306,29 @@ export function regionalGrahaBasis(lang: Lang, node: BasisNode) {
       `${from} માટે ${to} ${relation} છે`,
       `${from} ಗ್ರಹಕ್ಕೆ ${to} ${relation}`,
       `${from} या ग्रहासाठी ${to} ${relation} आहे`,
-      `${from} దృష్టిలో ${to} ${relation}`,
+      `${teluguNames[node.from][1]} దృష్టిలో ${to} ${relation}`,
     ][i];
   }
   if (node.kind === 'dasha') {
     const level = node.level === 'maha'
       ? ['મહાદશા', 'ಮಹಾದಶೆ', 'महादशा', 'మహాదశ']
       : ['અંતર્દશા', 'ಅಂತರ್ದಶೆ', 'अंतर्दशा', 'అంతర్దశ'];
-    return `${names[node.lord][i]} ${level[i]} · ${indiaDateKey(new Date(node.startKey))} → ${indiaDateKey(new Date(node.endKey))}`;
+    return `${periodName(lang, node.lord)} ${level[i]} · ${indiaDateKey(new Date(node.startKey))} → ${indiaDateKey(new Date(node.endKey))}`;
   }
   if (node.kind === 'gochar') {
     const parts = [
       ['ગોચર', 'ಗೋಚಾರ', 'गोचर', 'గోచారం'][i] + ' ' + names[node.graha][i],
-      ['ચંદ્રથી ', 'ಚಂದ್ರನಿಂದ ', 'चंद्रापासून ', 'చంద్రుడి నుంచి '][i] + bhava(lang, node.fromMoonHouse),
+      ['ચંદ્રથી ', 'ಚಂದ್ರನಿಂದ ', 'चंद्रापासून ', 'చంద్రుడి నుంచి '][i] + regionalBhava(lang, node.fromMoonHouse),
     ];
     if (node.fromLagnaHouse) {
-      parts.push(['લગ્નથી ', 'ಲಗ್ನದಿಂದ ', 'लग्नापासून ', 'లగ్నం నుంచి '][i] + bhava(lang, node.fromLagnaHouse));
+      parts.push(['લગ્નથી ', 'ಲಗ್ನದಿಂದ ', 'लग्नापासून ', 'లగ్నం నుంచి '][i] + regionalBhava(lang, node.fromLagnaHouse));
     }
     if (node.aspectsFromLagna?.length) {
       parts.push(['લગ્નથી દૃષ્ટિ', 'ಲಗ್ನದಿಂದ ದೃಷ್ಟಿ', 'लग्नापासून दृष्टी', 'లగ్నం నుంచి దృష్టి'][i] + ': ' + node.aspectsFromLagna.join(', '));
     }
     return [...parts, indiaDateKey(new Date(node.asOfKey))].join(' · ');
   }
-  const parts = [names[node.graha][i], bhava(lang, node.house)];
+  const parts = [names[node.graha][i], regionalBhava(lang, node.house)];
   if (node.dignity !== 'neutral') parts.push(dignity[node.dignity][i]);
   if (node.signRelation === 'friend') parts.push(['મિત્ર રાશિ', 'ಮಿತ್ರರಾಶಿ', 'मित्रराशी', 'మిత్రరాశి'][i]);
   if (node.signRelation === 'enemy') parts.push(['શત્રુ રાશિ', 'ಶತ್ರುರಾಶಿ', 'शत्रुराशी', 'శత్రురాశి'][i]);

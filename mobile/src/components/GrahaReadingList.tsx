@@ -11,7 +11,7 @@
  * sits behind its own toggle so the reading stays plain; it is always one tap
  * away (§14.3.1).
  */
-import { regionalEmptyHouse, regionalReason } from '@/utils/regionalGrahaFacts';
+import { regionalEmptyHouse, regionalReason, regionalStrength } from '@/utils/regionalGrahaFacts';
 import { regionalNarrative } from '@/utils/regionalNarrative';
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -122,11 +122,10 @@ export default function GrahaReadingList({ cards, introHi, introEn, emptyHouses,
                 ) : (
                 <>
                 <Label lang={lang} hi="इस ग्रह के बारे में" en="About this graha" />
-                <Bullets
-                  lang={lang}
-                  hi={[`${card.nameHi} — ${card.meaningHi}`, card.strengthHi, ...card.notesHi, card.karakaHi]}
-                  en={[`${card.nameEn} — ${card.meaningEn}`, card.strengthEn, ...card.notesEn, card.karakaEn]}
-                />
+                <Bullet lang={lang} hi={`${card.nameHi} — ${card.meaningHi}`} en={`${card.nameEn} — ${card.meaningEn}`} />
+                <Bullet lang={lang} hi={card.strengthHi} en={card.strengthEn}
+                  regional={regionalStrength(lang, card.graha, card.rashiIndex, card.strengthHi, card.strengthEn)} />
+                <Bullets lang={lang} hi={[...card.notesHi, card.karakaHi]} en={[...card.notesEn, card.karakaEn]} />
                 {card.maitri && (
                   <>
                     <Label lang={lang} hi="मित्र और शत्रु" en="Friends and enemies" />
