@@ -73,6 +73,15 @@ model AppEvent {
   @@index([installId, eventAt])
 }
 
+model AnalyticsInstall {
+  installId    String
+  platform     String
+  firstDay     String
+  androidAlias String?
+
+  @@id([installId, platform])
+}
+
 // Install identity: links the anonymous installId to the push token so we can
 // push-target by behaviour. `phone`/`email` are RESERVED, nullable, and NOT
 // collected yet — present only so future contact-capture is an additive change.

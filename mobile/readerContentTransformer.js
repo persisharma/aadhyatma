@@ -105,5 +105,10 @@ exports.transform = (config, root, filename, data, options) => {
   const input = options.dev === true && config.regionalPreview
     ? require('./scripts/regionalPreview.cjs').previewContent(config.regionalPreview, filename, data, true)
     : data;
-  return require(config.expoWorkerPath).transform(config, root, filename, readerContent(filename, input), options);
+  let source = readerContent(filename, input);
+  if (config.packRuntime && !options.dev && options.platform === 'android' && filename.endsWith('.ts')) {
+    source = require('./protection/transform').transform(filename, source,
+      Buffer.from(process.env.VEDANSH_PACK_KEY, 'hex'));
+  }
+  return require(config.expoWorkerPath).transform(config, root, filename, source, options);
 };

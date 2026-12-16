@@ -30,6 +30,7 @@ export type HeartbeatPermission = 'granted' | 'denied' | 'undetermined';
 export type HeartbeatBody = {
   /** Opaque, stable per install. Shared with the push registrar's install id. */
   installId: string;
+  androidAlias?: string;
   platform: 'ios' | 'android';
   appVersion: string;
   notifPermission: HeartbeatPermission;
@@ -106,6 +107,7 @@ export function heartbeatFingerprint(body: HeartbeatBody): string {
     body.alarmCount,
     body.appVersion,
     body.platform,
+    ...(body.androidAlias ? [body.androidAlias] : []),
   ].join('|');
 }
 

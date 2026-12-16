@@ -68,10 +68,19 @@ echo "Message: ${MESSAGE}"
 CORPUS_DELIVERY="$(node -p "require('./corpusDelivery').describeValmikiCorpusDelivery(require('./app.json').expo.version)")"
 echo "Valmiki corpus: ${CORPUS_DELIVERY}"
 
+# Signing is opt-in per runtime. No credentials are needed for older app versions.
+SIGNING_ARGS=()
+SIGNING="$(node -p "require('./protection/config').settings(require('./app.json').expo.version)?.otaCertificateHash ? 'yes' : 'no'")"
+if [[ "$SIGNING" == yes ]]; then
+  : "${VEDANSH_OTA_PRIVATE_KEY_PATH:?Signed runtime requires the matching OTA private key file}"
+  [[ -r "$VEDANSH_OTA_PRIVATE_KEY_PATH" ]] || exit 1
+  SIGNING_ARGS=(--private-key-path "$VEDANSH_OTA_PRIVATE_KEY_PATH")
+fi
+
 exec npx eas-cli update \
   --channel "${CHANNEL}" \
   --platform "${PLATFORM}" \
   --environment "${CHANNEL}" \
   --message "${MESSAGE}" \
-  --non-interactive
+  --non-interactive "${SIGNING_ARGS[@]}"
 

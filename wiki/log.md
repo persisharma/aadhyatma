@@ -1769,3 +1769,7 @@ Updated [[subsystems/sanatan-parichay]] (Gotchas). `ios (enlarged)` on PR #814 f
 
 ## [2026-12-15] ingest | Customs join main's parser-based editorial pass
 Merged main (#857) into the customs branch. Main replaced the quoted-URL regex in `readerContentTransformer.js` with a TypeScript-parser pass over named editorial folders; `src/data/pratha` is now in that list. Updated [[subsystems/pratha]] (Gotchas) and RULEBOOK §35: customs `referenceUrls` lists ship empty and `verificationNote` ships as an empty string, and the reviewer check in `verification.ts` is repository-only.
+
+## [2026-12-16] ingest | Install identity and analytics retention
+
+Updated [[integrations/device-registry]] for concurrent startup, optional native modules, Android analytics aliases and atomic first-seen archival. Database migration, VM rollout and native checks remain pending.

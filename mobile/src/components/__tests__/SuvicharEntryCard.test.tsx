@@ -1,5 +1,5 @@
 import React from 'react';
-import { Text } from 'react-native';
+import { Pressable, Text } from 'react-native';
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 import SuvicharEntryCard from '../SuvicharEntryCard';
 import { peekBackgroundAsset } from '@/utils/backgroundAssetCache';
@@ -28,4 +28,28 @@ it('names Sunday with Vishnu as Surya-Narayan', async () => {
   day(25); await mount();
   expect(texts()).toEqual(expect.arrayContaining(['शुभ रविवार भेजें', 'भगवान विष्णु का आज का कार्ड, आपके नाम के साथ']));
   expect(peekBackgroundAsset).toHaveBeenCalledWith(suvicharArtRequest('vishnu', 'mandir-jharokha'));
+});
+
+it('uses the same weekday card and a separate Home entry selector with tap recovery', async () => {
+  day(27);
+  const onPress = jest.fn();
+  await act(async () => { tree = create(<SuvicharEntryCard lang="hi" testID="home-suvichar" onPress={onPress} />); });
+  expect(texts()).toContain('शुभ मंगलवार भेजें');
+  const entry = tree.root.findByType(Pressable);
+  expect(entry.props.testID).toBe('home-suvichar');
+  expect(typeof entry.props.onPressIn).toBe('function');
+  expect(typeof entry.props.onPressOut).toBe('function');
+  act(() => entry.props.onPress());
+  expect(onPress).toHaveBeenCalledTimes(1);
+});
+
+it('rechecks the existing cache when Home returns from the composer', async () => {
+  day(27);
+  const onPress = jest.fn();
+  await act(async () => { tree = create(<SuvicharEntryCard lang="hi" testID="home-suvichar" active onPress={onPress} />); });
+  expect(texts()).toContain('ॐ');
+  await act(async () => tree.update(<SuvicharEntryCard lang="hi" testID="home-suvichar" active={false} onPress={onPress} />));
+  jest.mocked(peekBackgroundAsset).mockResolvedValueOnce('file:///hanuman.webp');
+  await act(async () => tree.update(<SuvicharEntryCard lang="hi" testID="home-suvichar" active onPress={onPress} />));
+  expect(tree.root.findByProps({ testID: 'open-suvichar-art' }).props.source).toEqual({ uri: 'file:///hanuman.webp' });
 });

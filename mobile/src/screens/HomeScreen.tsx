@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useNavigation, useScrollToTop } from '@react-navigation/native';
+import { useIsFocused, useNavigation, useScrollToTop } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useTheme } from '@/theme/ThemeContext';
 import { categories } from '@/data/categories';
@@ -45,6 +45,7 @@ import { emitEvent } from '@/analytics/eventBus';
 
 // The illustrated card sits below the category grid. Load its art and copy in
 // a separate chunk so the Home launch graph stays within its byte budget.
+const SuvicharEntryCard = React.lazy(() => import('@/components/SuvicharEntryCard'));
 const HomeSetupNudge = React.lazy(() => import('@/components/DailyBhaktiNudge'));
 const HomeInstagramUpdate = React.lazy(() => import('@/components/home/HomeInstagramUpdate'));
 const hasInstagramFeed = !!process.env.EXPO_PUBLIC_INSTAGRAM_FEED_URL ||
@@ -83,6 +84,7 @@ export default function HomeScreen({ navigation }: Props) {
   // the Home stack — navigate via the parent so the action bubbles up. Same
   // pattern as RoutineBanner / PanchangScreen.
   const rootNav = useNavigation<any>();
+  const isFocused = useIsFocused();
 
   // First-tap recovery for the launcher tiles and the Today/Discover cards:
   // iOS can cancel a child Pressable's `onPress` when it lives inside a
@@ -471,6 +473,11 @@ export default function HomeScreen({ navigation }: Props) {
           )}
 
           <TodayStrip />
+          <View style={{ marginTop: spacing.md, alignItems: 'center' }}>
+            <React.Suspense fallback={<View style={{ minHeight: 72 + spacing.md }} />}>
+              <SuvicharEntryCard lang={lang} testID="home-suvichar" active={isFocused} onPress={() => navigation.navigate('Suvichar')} />
+            </React.Suspense>
+          </View>
           <React.Suspense fallback={null}><HomeSetupNudge home previewLines={[]} /></React.Suspense>
           {hasInstagramFeed && <React.Suspense fallback={null}><HomeInstagramUpdate tracker={socialTracker} day={todayKey} /></React.Suspense>}
           <React.Suspense fallback={null}><DeityDayLinks /></React.Suspense>

@@ -1,0 +1,27 @@
+apply plugin: 'com.android.library'
+apply plugin: 'expo-module-gradle-plugin'
+
+group = 'expo.modules.vedanshpacks'
+version = '1.0.0'
+
+def mobile = file('../../..')
+def app = new groovy.json.JsonSlurper().parse(new File(mobile, 'app.json')).expo
+def entry = new groovy.json.JsonSlurper().parse(new File(mobile, 'protection/runtimes.json'))[app.version]
+def key = entry ? System.getenv('VEDANSH_PACK_KEY') : ''
+if (entry && (!(key ==~ /[a-f0-9]{64}/) ||
+    java.security.MessageDigest.getInstance('SHA-256').digest(key.decodeHex()).encodeHex().toString() != entry.keyHash ||
+    !entry.signers || !entry.signers.every { it ==~ /[a-f0-9]{64}/ })) {
+  throw new GradleException('Invalid content key or signing fingerprints for the selected runtime')
+}
+
+android {
+  namespace 'expo.modules.vedanshpacks'
+  buildFeatures { buildConfig true }
+  defaultConfig {
+    versionCode 1
+    versionName '1.0.0'
+    buildConfigField 'String', 'PACK_KEY', '"' + key + '"'
+    buildConfigField 'String', 'APP_ID', '"' + app.android.package + '"'
+    buildConfigField 'String', 'SIGNERS', '"' + (entry ? entry.signers.join(',') : '') + '"'
+  }
+}

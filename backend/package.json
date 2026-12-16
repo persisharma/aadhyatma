@@ -9,6 +9,7 @@
     "start": "next start",
     "test": "jest",
     "test:home-social": "node --test ops/home-social.checks.mjs",
+    "test:analytics": "node --test ops/analytics.checks.mjs ops/home-social.checks.mjs",
     "prisma:generate": "prisma generate",
     "prisma:validate": "prisma validate"
   },
