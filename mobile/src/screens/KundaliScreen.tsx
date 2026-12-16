@@ -895,6 +895,16 @@ function KundaliResult({
   const city = birthCity(profile)!;
   const now = new Date();
   const currentDasha = getCurrentDasha(chart, now);
+  const periods = useMemo(() => {
+    if (lang === 'hi' || lang === 'en' || activeTab !== 'dasha') return;
+    const { regionalPeriods }: typeof import('@/utils/regionalPeriods') = require('@/utils/regionalPeriods');
+    return regionalPeriods(lang, chart);
+  }, [activeTab, chart, lang]);
+  const displayDate = periods?.date ?? formatPeriodDate;
+  const displaySpan = (ms: number, roundUp = false) => {
+    const span = formatDashaSpan(ms, roundUp);
+    return periods?.span(span) ?? span;
+  };
   // Both nested periods are running at once, so the card shows each one —
   // Mahadasha and Antardasha — with its own dates, progress bar and
   // elapsed/remaining readings; neither level speaks for the other. The
@@ -920,7 +930,7 @@ function KundaliResult({
       >
         <View style={compact ? undefined : { flex: 1 }}>
           <Text
-            accessibilityLabel="Kundali result"
+            accessibilityLabel={lang === 'hi' || lang === 'en' ? 'Kundali result' : contentByLang(lang, 'जन्म कुंडली', 'Birth Kundali')}
             style={{
               color: colors.ink,
               fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily),
@@ -970,7 +980,7 @@ function KundaliResult({
               onPress={() => onChangeTab(tab.id)}
               accessibilityRole="tab"
               accessibilityState={{ selected }}
-              accessibilityLabel={`${tab.en} tab`}
+              accessibilityLabel={lang === 'hi' || lang === 'en' ? `${tab.en} tab` : contentByLang(lang, tab.hi, tab.en)}
               style={[
                 resultStyles.resultTab,
                 compact && { flexBasis: '48%', flexGrow: 1, flexShrink: 0 },
@@ -995,7 +1005,7 @@ function KundaliResult({
           <Pressable
             onPress={onOpenReport}
             accessibilityRole="button"
-            accessibilityLabel="Open full Kundali reading"
+            accessibilityLabel={lang === 'hi' || lang === 'en' ? 'Open full Kundali reading' : contentByLang(lang, 'पूर्ण कुंडली विवेचन', 'Full chart reading')}
             style={({ pressed }) => [
               resultStyles.reportCta,
               {
@@ -1053,13 +1063,22 @@ function KundaliResult({
           {currentDasha && (
             <View
               accessible
-              accessibilityLabel={[
+              accessibilityLabel={periods ? [
+                contentByLang(lang, 'वर्तमान अवधि', 'CURRENT PERIOD'),
+                periods.title(currentDasha.maha.lord, currentDasha.antar?.lord),
+                ...currentWindows.map(w => [
+                  contentByLang(lang, w.labelHi, w.labelEn),
+                  displayDate(w.period.start) + ' — ' + displayDate(w.period.end),
+                  displaySpan(now.getTime() - w.period.start.getTime()) + ' ' + contentByLang(lang, 'पूरे', 'elapsed'),
+                  displaySpan(w.period.end.getTime() - now.getTime(), true) + ' ' + contentByLang(lang, 'शेष', 'left'),
+                ].join(', ')),
+              ].join('. ') : [
                 `Current Dasha, ${GRAHA_NAMES_EN[currentDasha.maha.lord]} Mahadasha`,
                 currentDasha.antar
                   ? `${GRAHA_NAMES_EN[currentDasha.antar.lord]} Antardasha`
                   : null,
                 ...currentWindows.map((window) =>
-                  `${window.labelEn} ${formatPeriodDate(window.period.start)} to ${formatPeriodDate(window.period.end)}, ${formatDashaSpan(now.getTime() - window.period.start.getTime())} elapsed, ${formatDashaSpan(window.period.end.getTime() - now.getTime(), true)} left`),
+                  `${window.labelEn} ${displayDate(window.period.start)} to ${displayDate(window.period.end)}, ${displaySpan(now.getTime() - window.period.start.getTime())} elapsed, ${displaySpan(window.period.end.getTime() - now.getTime(), true)} left`),
               ]
                 .filter(Boolean)
                 .join(', ')}
@@ -1080,19 +1099,21 @@ function KundaliResult({
                 {contentByLang(lang, 'वर्तमान अवधि', 'CURRENT PERIOD')}
               </Text>
               <Text style={[resultStyles.currentDashaTitle, { color: colors.ink }]}>
-                {contentByLang(
-                  lang,
-                  GRAHA_NAMES_HI[currentDasha.maha.lord],
-                  GRAHA_NAMES_EN[currentDasha.maha.lord]
-                )}{' '}
-                {contentByLang(lang, 'महादशा', 'Mahadasha')}
-                {currentDasha.antar
-                  ? ` · ${contentByLang(
+                {periods ? periods.title(currentDasha.maha.lord, currentDasha.antar?.lord) : <>
+                  {contentByLang(
                     lang,
-                    GRAHA_NAMES_HI[currentDasha.antar.lord],
-                    GRAHA_NAMES_EN[currentDasha.antar.lord]
-                  )} ${contentByLang(lang, 'अन्तर्दशा', 'Antardasha')}`
-                  : ''}
+                    GRAHA_NAMES_HI[currentDasha.maha.lord],
+                    GRAHA_NAMES_EN[currentDasha.maha.lord]
+                  )}{' '}
+                  {contentByLang(lang, 'महादशा', 'Mahadasha')}
+                  {currentDasha.antar
+                    ? ` · ${contentByLang(
+                      lang,
+                      GRAHA_NAMES_HI[currentDasha.antar.lord],
+                      GRAHA_NAMES_EN[currentDasha.antar.lord]
+                    )} ${contentByLang(lang, 'अन्तर्दशा', 'Antardasha')}`
+                    : ''}
+                </>}
               </Text>
               {currentWindows.map((window) => {
                 const elapsed = now.getTime() - window.period.start.getTime();
@@ -1109,7 +1130,7 @@ function KundaliResult({
                   <View key={window.key} style={{ marginTop: window.key === 'maha' ? 4 : 10 }}>
                     <Text style={[resultStyles.caption, { color: colors.inkMuted }]}>
                       {contentByLang(lang, window.labelHi, window.labelEn)}{' '}
-                      {formatPeriodDate(window.period.start)} — {formatPeriodDate(window.period.end)}
+                      {displayDate(window.period.start)} — {displayDate(window.period.end)}
                     </Text>
                     <View
                       testID={`dasha-progress-${window.key}`}
@@ -1137,10 +1158,10 @@ function KundaliResult({
                     </View>
                     <View testID={`dasha-progress-labels-${window.key}`} style={[resultStyles.progressCaptions, compact && { flexDirection: 'column', alignItems: 'flex-start' }]}>
                       <Text style={[resultStyles.progressCaption, { color: colors.inkMuted }]}>
-                        {formatDashaSpan(elapsed)} {contentByLang(lang, 'पूरे', 'elapsed')}
+                        {displaySpan(elapsed)} {contentByLang(lang, 'पूरे', 'elapsed')}
                       </Text>
                       <Text style={[resultStyles.progressCaption, { color: colors.inkMuted }]}>
-                        {formatDashaSpan(remaining, true)} {contentByLang(lang, 'शेष', 'left')}
+                        {displaySpan(remaining, true)} {contentByLang(lang, 'शेष', 'left')}
                       </Text>
                     </View>
                   </View>
@@ -1160,7 +1181,7 @@ function KundaliResult({
                     <View
                       key={`${antar.lord}-${antar.start.toISOString()}`}
                       accessible
-                      accessibilityLabel={`${GRAHA_NAMES_EN[antar.lord]}${selected ? ', Now' : ''}`}
+                      accessibilityLabel={periods ? periods.graha(antar.lord) + (selected ? ' · ' + contentByLang(lang, 'अब', 'Now') : '') : `${GRAHA_NAMES_EN[antar.lord]}${selected ? ', Now' : ''}`}
                       style={[
                         resultStyles.antarChip,
                         {
@@ -1201,7 +1222,8 @@ function KundaliResult({
                 testID="dasha-beej-japa"
                 onPress={() => onOpenJapa(beej.id)}
                 accessibilityRole="button"
-                accessibilityLabel={`Chant ${beej.nameEn} on the mala, for the ${GRAHA_NAMES_EN[currentDasha.maha.lord]} Mahadasha`}
+                accessibilityLabel={periods ? periods.maha(currentDasha.maha.lord) + ' · ' +
+                  dynamicLabel(lang, `${beej.nameHi} · माला पर जप करें`, `${beej.nameEn} · Chant on the mala`, 'chant', contentByLang(lang, beej.nameHi, beej.nameEn)) : `Chant ${beej.nameEn} on the mala, for the ${GRAHA_NAMES_EN[currentDasha.maha.lord]} Mahadasha`}
                 style={({ pressed }) => [
                   resultStyles.beejJapaLink,
                   { borderColor: colors.cardActiveBorder, backgroundColor: colors.saffronTint, borderRadius: radii.pill },
@@ -1223,7 +1245,7 @@ function KundaliResult({
               testID="dasha-guide-door"
               onPress={() => onOpenGuide(currentDasha.maha.lord)}
               accessibilityRole="button"
-              accessibilityLabel={`Understand the ${GRAHA_NAMES_EN[currentDasha.maha.lord]} Mahadasha: what it means, what to do, and why`}
+              accessibilityLabel={periods?.openGuide(currentDasha.maha.lord) ?? `Understand the ${GRAHA_NAMES_EN[currentDasha.maha.lord]} Mahadasha: what it means, what to do, and why`}
               style={({ pressed }) => [
                 resultStyles.guideDoor,
                 { borderColor: colors.cardActiveBorder, backgroundColor: colors.cardActiveFrom, borderRadius: radii.lg },
@@ -1236,7 +1258,7 @@ function KundaliResult({
                   {contentByLang(lang, 'इस महादशा को समझें', 'Understand this Mahadasha')}
                 </Text>
                 <Text style={{ color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 15 * factor, lineHeight: (isLatinLang(lang) ? 23 : 26) * factor, marginTop: 3 }}>
-                  {dynamicLabel(lang, `${GRAHA_NAMES_HI[currentDasha.maha.lord]} महादशा`, `${GRAHA_NAMES_EN[currentDasha.maha.lord]} Mahadasha`,
+                  {periods?.maha(currentDasha.maha.lord) ?? dynamicLabel(lang, `${GRAHA_NAMES_HI[currentDasha.maha.lord]} महादशा`, `${GRAHA_NAMES_EN[currentDasha.maha.lord]} Mahadasha`,
                     'period', contentByLang(lang, GRAHA_NAMES_HI[currentDasha.maha.lord], GRAHA_NAMES_EN[currentDasha.maha.lord]))}
                 </Text>
                 <Text style={[resultStyles.dashaReadingBody, { color: colors.inkSoft, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), marginTop: 2 }]}>
@@ -1249,10 +1271,11 @@ function KundaliResult({
           {(() => {
             const reading = buildDashaReading(chart, now);
             if (!reading) return null;
+            const copy = periods?.reading(reading);
             return (
               <View
                 accessible
-                accessibilityLabel={`Dasha reading. ${reading.titleEn}. ${reading.themeEn} ${reading.placementEn}${reading.antarEn ? ` ${reading.antarEn}` : ''}`}
+                accessibilityLabel={copy?.spoken ?? `Dasha reading. ${reading.titleEn}. ${reading.themeEn} ${reading.placementEn}${reading.antarEn ? ` ${reading.antarEn}` : ''}`}
                 style={[
                   resultStyles.dashaReading,
                   {
@@ -1278,17 +1301,17 @@ function KundaliResult({
                     marginTop: 4,
                   }}
                 >
-                  {contentByLang(lang, reading.titleHi, reading.titleEn)}
+                  {copy?.heading ?? contentByLang(lang, reading.titleHi, reading.titleEn)}
                 </Text>
                 <Text style={[resultStyles.dashaReadingBody, { color: colors.inkSoft, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily) }]}>
                   {meaningByLang(lang, reading.themeHi, reading.themeEn)}
                 </Text>
                 <Text style={[resultStyles.dashaReadingBody, { color: colors.inkSoft, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily) }]}>
-                  {meaningByLang(lang, reading.placementHi, reading.placementEn)}
+                  {copy?.placement ?? meaningByLang(lang, reading.placementHi, reading.placementEn)}
                 </Text>
                 {reading.antarHi && reading.antarEn && (
                   <Text style={[resultStyles.dashaReadingBody, { color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily) }]}>
-                    {meaningByLang(lang, reading.antarHi, reading.antarEn)}
+                    {copy?.sub ?? meaningByLang(lang, reading.antarHi, reading.antarEn)}
                   </Text>
                 )}
               </View>
@@ -1302,14 +1325,14 @@ function KundaliResult({
           >
             {contentByLang(lang, 'महादशा समयरेखा', 'MAHADASHA TIMELINE')}
           </Text>
-          <View accessibilityLabel="Full Mahadasha timeline">
+          <View accessibilityLabel={periods ? contentByLang(lang, 'महादशा समयरेखा', 'MAHADASHA TIMELINE') : 'Full Mahadasha timeline'}>
             {chart.vimshottari.map((period, index) => {
               const selected = period === currentDasha?.maha;
               const birthWithin =
                 chart.input.date.getTime() >= period.start.getTime()
                 && chart.input.date.getTime() < period.end.getTime();
               const durationLabel = birthWithin
-                ? `${formatDashaSpan(period.end.getTime() - chart.input.date.getTime(), true)} ${contentByLang(lang, 'जन्म पर शेष', 'left at birth')}`
+                ? `${displaySpan(period.end.getTime() - chart.input.date.getTime(), true)} ${contentByLang(lang, 'जन्म पर शेष', 'left at birth')}`
                 : `${DASHA_YEARS[period.lord]} ${contentByLang(lang, 'वर्ष', 'years')}`;
               // The running and every upcoming Mahadasha open their guide; a
               // period that has ended asks for nothing now (design.md §51e).
@@ -1353,12 +1376,14 @@ function KundaliResult({
                   >
                     <View style={resultStyles.dashaTitleRow}>
                       <Text style={[resultStyles.tablePrimary, { color: colors.ink }]}>
-                        {contentByLang(
-                          lang,
-                          GRAHA_NAMES_HI[period.lord],
-                          GRAHA_NAMES_EN[period.lord]
-                        )}{' '}
-                        {contentByLang(lang, 'महादशा', 'Mahadasha')}
+                        {periods ? periods.maha(period.lord) : <>
+                          {contentByLang(
+                            lang,
+                            GRAHA_NAMES_HI[period.lord],
+                            GRAHA_NAMES_EN[period.lord]
+                          )}{' '}
+                          {contentByLang(lang, 'महादशा', 'Mahadasha')}
+                        </>}
                       </Text>
                       {selected && (
                         <View
@@ -1377,7 +1402,7 @@ function KundaliResult({
                       )}
                     </View>
                     <Text style={[resultStyles.caption, { color: colors.inkMuted, marginTop: 3 }]}>
-                      {formatPeriodDate(period.start)} — {formatPeriodDate(period.end)} ·{' '}
+                      {displayDate(period.start)} — {displayDate(period.end)} ·{' '}
                       {durationLabel}
                     </Text>
                     {guideOffered && (
@@ -1385,7 +1410,7 @@ function KundaliResult({
                         testID={`dasha-timeline-guide-${period.lord}`}
                         onPress={() => onOpenGuide(period.lord)}
                         accessibilityRole="button"
-                        accessibilityLabel={`Open the ${GRAHA_NAMES_EN[period.lord]} Mahadasha: what it means and what to do`}
+                        accessibilityLabel={periods?.openGuide(period.lord) ?? `Open the ${GRAHA_NAMES_EN[period.lord]} Mahadasha: what it means and what to do`}
                         style={({ pressed }) => [resultStyles.timelineGuideLink, pressed && { opacity: 0.7 }]}
                       >
                         <Text style={[resultStyles.timelineGuideText, { color: colors.saffronDeep }, !isLatinLang(lang) && { fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 13, lineHeight: 22 }]}>

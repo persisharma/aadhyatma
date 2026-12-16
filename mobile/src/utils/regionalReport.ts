@@ -3,7 +3,10 @@ import { getCurrentDasha, HOUSE_THEME_EN, HOUSE_THEME_HI, type Graha, type Kunda
 import { formatIstDateEn } from '@/panchang/reportFormat';
 import { RASHI_LORD, notablePlacements } from '@/panchang/kundaliReport';
 import type { KundaliReportModel, KundaliReportSection } from '@/panchang/kundaliReportModel';
-import { periodName, regionalBhava, regionalGrahaName, regionalSign } from './regionalGrahaFacts';
+import { computeCombinations } from '@/panchang/kundaliYoga';
+import { regionalCombination } from './regionalCombinations';
+import { regionalPeriods } from './regionalPeriods';
+import { regionalBhava, regionalGrahaName, regionalSign } from './regionalGrahaFacts';
 import { dateLabel, spanLabel } from './regionalDashaGuide';
 import { contentByLang, meaningByLang } from './localize';
 
@@ -247,15 +250,34 @@ export function regionalReport(lang: Regional, chart: KundaliChart, report: Kund
     ][i]];
   }
   const current = getCurrentDasha(chart, now);
+  const periods = regionalPeriods(lang, chart);
+  readings.vimshottari = periods.reportBody(report, current);
   if (current) {
     const { maha, antar } = current;
-    const mahaName = periodName(lang, maha.lord) + ' ' + contentByLang(lang, 'महादशा', 'Mahadasha');
-    const active = antar ? mahaName + ' · ' + periodName(lang, antar.lord) + ' ' + contentByLang(lang, 'अन्तर्दशा', 'Antardasha') : mahaName;
+    const active = periods.title(maha.lord, antar?.lord);
     const until = dateLabel(lang, formatIstDateEn((antar ?? maha).end));
     values.snapshot.vimshottari = active + ' · ' + until + [' સુધી', ' ರವರೆಗೆ', ' पर्यंत', ' వరకు'][i];
     values.vimshottari = { 'current-dasha': active };
     for (const f of report.sections.find(s => s.id === 'vimshottari')?.facts ?? []) {
       if (f.id === 'current-maha-dates' || f.id === 'current-antar-dates') values.vimshottari[f.id] = dateLabel(lang, f.valueEn);
+    }
+  }
+  // Recover the typed combination inputs using the report's own age band.
+  // Match both authored readings before substituting anything into the view.
+  const combinations = computeCombinations(chart, { band });
+  const combined = report.sections.find(s => s.id === 'combinations');
+  if (combined) {
+    values.combinations = {};
+    readings.combinations = [];
+    for (const [n, fact] of combined.facts.entries()) {
+      const c = combinations.find(item => item.id === fact.id);
+      if (!c || c.titleHi !== fact.valueHi || c.titleEn !== fact.valueEn
+        || combined.bodyHi[n] !== c.titleHi + ' — ' + c.bodyHi
+        || combined.bodyEn[n] !== c.titleEn + ' — ' + c.bodyEn) continue;
+      const display = regionalCombination(lang, chart, c, band);
+      if (!display) continue;
+      values.combinations[fact.id] = display.title;
+      readings.combinations[n] = display.text;
     }
   }
   function section(s: KundaliReportSection) {

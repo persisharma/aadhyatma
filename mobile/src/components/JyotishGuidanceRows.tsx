@@ -158,7 +158,8 @@ export default function JyotishGuidanceRows({
       {rows.map((row, index) => (
         <View
           key={row.id}
-          accessibilityLabel={`${row.en}. ${row.bodyEn}`}
+          accessibilityLabel={lang === 'hi' || lang === 'en' ? `${row.en}. ${row.bodyEn}`
+            : contentByLang(lang, row.hi, row.en) + '. ' + meaningByLang(lang, row.bodyHi, row.bodyEn)}
           style={[
             styles.row,
             {
@@ -224,7 +225,7 @@ export default function JyotishGuidanceRows({
           // The houses are evidence, not a reading, so the summary is a quiet
           // strip rather than a fourth row — and it carries the full wording in
           // its a11y label, since the abbreviation is a sighted-reader economy.
-          accessibilityLabel={summaryLabel('en', rows)}
+          accessibilityLabel={summaryLabel(lang === 'hi' ? 'en' : lang, rows)}
           style={[
             styles.summary,
             {
@@ -247,7 +248,8 @@ export default function JyotishGuidanceRows({
       )}
       {personal?.dashaNoteHi && personal.dashaNoteEn && (
         <View
-          accessibilityLabel={`Dasha note. ${personal.dashaNoteEn}`}
+          accessibilityLabel={lang === 'hi' || lang === 'en' ? `Dasha note. ${personal.dashaNoteEn}`
+            : contentByLang(lang, 'दशा संकेत', 'Dasha note') + '. ' + meaningByLang(lang, personal.dashaNoteHi, personal.dashaNoteEn)}
           style={[
             styles.dashaNote,
             {

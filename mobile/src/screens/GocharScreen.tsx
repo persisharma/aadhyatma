@@ -88,6 +88,11 @@ function transitSummaryEn(snapshot: GocharSnapshot): string {
 export default function GocharScreen({ navigation }: Props) {
   const { colors, typography, spacing, radii, elevation } = useTheme();
   const { lang } = useGitaLanguage();
+  const spoken = useMemo(() => {
+    if (lang === 'hi' || lang === 'en') return;
+    const { regionalTransitLabels }: typeof import('@/utils/regionalRashifal') = require('@/utils/regionalRashifal');
+    return regionalTransitLabels(lang);
+  }, [lang]);
   const rootNav = useNavigation<any>();
   const { chart, loadState, profile, people } = useKundali();
   const today = useMemo(() => new Date(), []);
@@ -168,7 +173,7 @@ export default function GocharScreen({ navigation }: Props) {
           </Pressable>
           <View style={styles.headerCopy}>
             <Text
-              accessibilityLabel="Gochar"
+              accessibilityLabel={spoken ? contentByLang(lang, 'गोचर', 'Gochar') : 'Gochar'}
               style={{
                 color: colors.ink,
                 fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily),
@@ -283,7 +288,7 @@ export default function GocharScreen({ navigation }: Props) {
               <Pressable
                 onPress={() => rootNav.navigate('Kundali')}
                 accessibilityRole="button"
-                accessibilityLabel="Create Kundali"
+                accessibilityLabel={spoken ? contentByLang(lang, 'जन्म कुंडली बनाएँ', 'Create Kundali') : 'Create Kundali'}
                 style={({ pressed }) => [
                   styles.createButton,
                   {
@@ -360,7 +365,7 @@ export default function GocharScreen({ navigation }: Props) {
 
               {sectionLabel('आज के गोचर', 'Today’s transits')}
               <View
-                accessibilityLabel={transitSummaryEn(snapshot)}
+                accessibilityLabel={spoken?.snapshot(snapshot) ?? transitSummaryEn(snapshot)}
                 style={[
                   styles.transitTable,
                   {
@@ -529,7 +534,7 @@ export default function GocharScreen({ navigation }: Props) {
                       <View
                         key={day.dateKey}
                         accessible
-                        accessibilityLabel={day.lineEn}
+                        accessibilityLabel={spoken?.day(day) ?? day.lineEn}
                         style={[
                           styles.weeklyRow,
                           {
@@ -663,7 +668,7 @@ export default function GocharScreen({ navigation }: Props) {
                       <Pressable
                         onPress={openShaniPractice}
                         accessibilityRole="button"
-                        accessibilityLabel="Open Shani Ashtakam practice"
+                        accessibilityLabel={spoken ? contentByLang(lang, 'शनि अष्टकम् पढ़ें', 'Read Shani Ashtakam') : 'Open Shani Ashtakam practice'}
                         style={({ pressed }) => [
                           styles.practiceLink,
                           {
@@ -703,7 +708,7 @@ export default function GocharScreen({ navigation }: Props) {
                 ingresses.map((event) => (
                   <View
                     key={`${event.graha}-${event.at.getTime()}`}
-                    accessibilityLabel={`${GRAHA_NAMES_EN[event.graha]} enters ${RASHI_NAMES_EN[event.toRashiIndex]} on ${formatDay(event.at, 'en')}`}
+                    accessibilityLabel={spoken?.ingress(event, formatDay(event.at, lang)) ?? `${GRAHA_NAMES_EN[event.graha]} enters ${RASHI_NAMES_EN[event.toRashiIndex]} on ${formatDay(event.at, 'en')}`}
                     style={[
                       styles.ingressRow,
                       {

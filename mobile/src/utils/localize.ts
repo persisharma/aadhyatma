@@ -66,7 +66,17 @@ export function authoredByLang(lang: Lang, s: AuthoredStrings): string {
 // Keep the multilingual catalog out of Hindi and English cold starts.
 function regionalLabel(lang: Lang, hi: string, en: string) {
   const labels: typeof import('./regionalLabels') = require('./regionalLabels');
-  return labels.regionalLabel(lang, hi, en);
+  const exact = labels.regionalLabel(lang, hi, en);
+  if (exact !== undefined || lang === 'hi' || lang === 'en') return exact;
+  // Only load the chart vocabulary for a composed Rashifal sentence. The
+  // formatter validates both sources, including the variable placements.
+  if (en.length <= 420 && hi.length <= 420 &&
+    (/^(?:Today's (?:Moon in house|supportive transit belongs to|pause cue involves)|Give calm, orderly attention to |Pause before rushing or forcing certainty around |Where could |[A-Za-z]+ (?:in house |· house ))/.test(en)
+      || en.includes(": this planet also appears in this area's transit signals."))) {
+    const { regionalRashifal }: typeof import('./regionalRashifal') = require('./regionalRashifal');
+    return regionalRashifal(lang, hi, en);
+  }
+  return undefined;
 }
 
 /** Prefer exact authored label pairs. Unlisted titles and terms keep their source wording. */

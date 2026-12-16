@@ -228,12 +228,29 @@ and reference against the manuscript. Its doha is still inserted from Hindi.
   lookup length limit. Lookup now uses the longest actual source pair.
   The regional display and accessibility projection leaves the original
   chart, bilingual report and warned export unchanged.
-- Remaining in the compiled report are the Vimshottari paragraphs (period
-  pair, six relationship explanations, nine child observations, timeline
-  including birth balance and end note) and the combinations (Lagna lord,
-  conjunction, dignity and named yoga interpretations). Then check the
-  conditional guidance in Rashifal, Gochar and Prashna and verify wrapping
-  on devices.
+- Compared the remaining Vimshottari paragraphs against both sources. This
+  covers all nine lords, the three relationship types for general and child
+  readings, the same-lord case, each parent's observation, current flags,
+  dates, ages, balance at birth and the closing caution. Matched the Dasha
+  tab's separate placement and sub-period reading, dates, durations and
+  accessibility labels. Kept both progress bars and guide actions.
+- Compared the five Lagna lord house classes, conjunctions, separations,
+  retrograde exceptions, dignity readings and five named yogas with the
+  combination engine. Included both child cautions, mutual exchanges and
+  the alternative Dhana placements. Only present the report's own selected
+  combinations in order and retain their degree and minute values.
+- Compared the six Rashifal areas and all 18 readings and small steps.
+  Matched the sign-only and personal lead, summary, Moon and Lagna evidence,
+  period notes, running lord, and three public guidance rows in all four
+  languages. Kept the public share path free of birth-derived fields. Added
+  component checks for opening every area and its evidence in each language.
+- Checked the Gochar transit table, upcoming sign changes and three
+  weekly outlook tones. Added regional spoken labels and the nine Tara
+  names without changing transit times, positions or the selected tone.
+- Outstanding conditional review includes Prashna's general and selected
+  questions, purpose summaries, factor explanations and phase readings,
+  and a screen audit of other composed copy. Device wrapping remains
+  unverified.
 
 ## Other review
 

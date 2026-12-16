@@ -115,11 +115,11 @@ afterEach(() => {
   jest.useRealTimers();
 });
 
-function render(node: React.ReactElement): TestRenderer.ReactTestRenderer {
+function render(node: React.ReactElement, lang: 'en' | 'gu' | 'kn' | 'mr' | 'te' = 'en'): TestRenderer.ReactTestRenderer {
   let tree!: TestRenderer.ReactTestRenderer;
   act(() => {
     tree = TestRenderer.create(
-      <GitaLanguageProvider initialLang="en"><ShareProvider>{node}</ShareProvider></GitaLanguageProvider>
+      <GitaLanguageProvider initialLang={lang}><ShareProvider>{node}</ShareProvider></GitaLanguageProvider>
     );
   });
   renderedTrees.push(tree);
@@ -200,6 +200,37 @@ function textOf(tree: TestRenderer.ReactTestRenderer): string {
     .flat(Number.POSITIVE_INFINITY)
     .join(' ');
 }
+
+test.each(['gu', 'kn', 'mr', 'te'] as const)('shows regional Dasha dates, both progress bars and the placement in %s', lang => {
+  const tree = render(
+    <KundaliScreen navigation={mockNavigation as any} route={{ key: 'Kundali-test', name: 'Kundali' } as any} />,
+    lang
+  );
+  act(() => tree.root.findByProps({ testID: 'kundali-tab-dasha' }).props.onPress());
+  const copy = textOf(tree);
+  const phrase = {
+    gu: 'આ સમયગાળાના વિષયો આ સ્થાનને આધારે',
+    kn: 'ಈ ಅವಧಿಯ ವಿಷಯಗಳನ್ನು ಅರ್ಥೈಸುವುದು',
+    mr: 'या काळातील विषयांचा विचार करतात',
+    te: 'ఈ కాలానికి సంబంధించిన అంశాలను అర్థం చేసుకుంటారు',
+  }[lang];
+  expect(copy).toContain(phrase);
+  const current = getCurrentDasha(mockChart, new Date())!;
+  const { regionalPeriods } = jest.requireActual<typeof import('@/utils/regionalPeriods')>('@/utils/regionalPeriods');
+  const periods = regionalPeriods(lang, mockChart);
+  for (const p of [current.maha, current.antar!]) {
+    expect(copy).toContain(periods.date(p.start));
+    expect(copy).toContain(periods.date(p.end));
+  }
+  expect(copy).not.toMatch(/\b\d+ [ymd]\b/);
+  for (const level of ['maha', 'antar']) {
+    assert.ok(tree.root.findByProps({ testID: 'dasha-progress-' + level }));
+  }
+  const door = tree.root.findByProps({ testID: 'dasha-guide-door' });
+  expect(door.props.accessibilityLabel).toBe(periods.openGuide(current.maha.lord));
+  act(() => door.props.onPress());
+  expect(mockNavigation.navigate).toHaveBeenCalledWith('DashaGuide', { lord: current.maha.lord });
+});
 
 test('Kundali result leads with plain-language insights and exposes all expert tabs', () => {
   const tree = render(
@@ -458,6 +489,29 @@ test.each(['hi', 'en', 'gu', 'kn'] as const)('detailed reading follows the %s sc
   // Danda punctuation is intentionally shared by Indic scripts.
   if (lang !== 'hi') assert.doesNotMatch(textOf(tree), /[\u0900-\u0963\u0966-\u097f]/);
   act(() => tree.unmount());
+});
+
+test.each(['gu', 'kn', 'mr', 'te'] as const)('expands six translated Rashifal readings and their personal evidence in %s', lang => {
+  const { computeDetailedRashifal } = jest.requireActual<typeof import('@/panchang/rashifalReading')>('@/panchang/rashifalReading');
+  const { kannadaTextKitSafe } = jest.requireActual<typeof import('@/utils/kannadaTextKitSafe')>('@/utils/kannadaTextKitSafe');
+  const Reading = jest.requireActual<typeof import('@/components/RashifalLifeAreas')>('@/components/RashifalLifeAreas').default;
+  const moon = mockChart.grahas.find(p => p.graha === 'moon')!;
+  const reading = computeDetailedRashifal(new Date('2026-09-07T10:00:00Z'), moon.rashiIndex, mockChart);
+  const tree = render(<Reading reading={reading} lang={lang} />, lang);
+  const press = (testID: string) => act(() => tree.root.findByProps({ testID }).props.onPress());
+  expect(reading.isPersonal).toBe(true);
+  expect(reading.areas).toHaveLength(6);
+  for (const [n, area] of reading.areas.entries()) {
+    if (n !== 0) press('rashifal-area-' + area.id);
+    press('rashifal-basis-' + area.id);
+    const copy = textOf(tree);
+    expect(copy).toContain({ gu: 'ચંદ્રથી ભાવ', kn: 'ಚಂದ್ರನಿಂದ ಭಾವ', mr: 'चंद्रापासून भाव', te: 'చంద్రుడి నుంచి భావం' }[lang]);
+    expect(copy).toContain({ gu: 'લગ્નથી ભાવ', kn: 'ಲಗ್ನದಿಂದ ಭಾವ', mr: 'लग्नापासून भाव', te: 'లగ్నం నుంచి భావం' }[lang]);
+    expect(copy).not.toContain(area.body.hi);
+    expect(copy).not.toContain(area.step.hi);
+    if (lang === 'kn') expect(kannadaTextKitSafe(copy)).toBe(copy);
+    if (lang !== 'mr') assert.doesNotMatch(copy, /[\u0900-\u0963\u0966-\u097f]/);
+  }
 });
 
 test('birth profile parsing is strict and converts India wall time to the correct UTC instant', () => {

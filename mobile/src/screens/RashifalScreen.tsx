@@ -566,7 +566,9 @@ export default function RashifalScreen({ navigation, route }: Props) {
                       {personal && (
                         <View style={styles.personalPillRow}>
                           <View
-                            accessibilityLabel={`Personal reading from your Kundali. Tara bala ${personal.taraBala.nameEn}`}
+                            accessibilityLabel={lang === 'hi' || lang === 'en' ? `Personal reading from your Kundali. Tara bala ${personal.taraBala.nameEn}`
+                              : contentByLang(lang, 'व्यक्तिगत पाठ', 'Personal reading') + ' · ' + dynamicLabel(lang, `तारा बल · ${personal.taraBala.nameHi}`, `Tara bala · ${personal.taraBala.nameEn}`,
+                                'tara', contentByLang(lang, personal.taraBala.nameHi, personal.taraBala.nameEn))}
                             style={[
                               styles.personalPill,
                               {
@@ -631,7 +633,8 @@ export default function RashifalScreen({ navigation, route }: Props) {
                     <Pressable
                       testID="rashifal-summary-toggle"
                       accessibilityRole="button"
-                      accessibilityLabel="Favour, Pause and Reflect summary"
+                      accessibilityLabel={lang === 'hi' || lang === 'en' ? 'Favour, Pause and Reflect summary'
+                        : contentByLang(lang, 'जिसे स्थान दें · जहाँ ठहरें · चिंतन प्रश्न', 'Favour · Pause · Reflect')}
                       accessibilityState={{ expanded: summaryOpen }}
                       onPress={() => setSummaryOpen((open) => !open)}
                       style={{ minHeight: 44, padding: spacing.md, borderTopWidth: 1, borderTopColor: colors.divider }}

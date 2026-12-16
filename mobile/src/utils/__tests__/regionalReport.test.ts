@@ -27,7 +27,7 @@ test.each(['gu', 'kn', 'mr', 'te'] as const)('report reads the original facts, d
     const areas = report.sections.filter(s => s.eyebrowEn === 'Life area');
     expect(areas).toHaveLength(6);
     for (const section of report.sections) {
-      if (['grahas', 'combinations', 'vimshottari'].includes(section.id)) continue;
+      if (section.id === 'grahas') continue;
       const text = view.section(section);
       expect(text.facts).toHaveLength(section.facts.length);
       expect(text.body).toHaveLength(section.bodyEn.length);
@@ -39,6 +39,20 @@ test.each(['gu', 'kn', 'mr', 'te'] as const)('report reads the original facts, d
         if (name) expect(text.facts[0].value).toBe(name);
         expect(text.spoken).toContain('01/01/' + year);
         expect(text.spoken).toContain('13:01');
+      }
+      if (section.id === 'combinations') {
+        text.body.forEach((line, n) => {
+          expect(line).toContain(text.facts[n].value);
+          expect(line).not.toBe(section.bodyHi[n]);
+          for (const gap of section.bodyEn[n].match(/\d+°\d+′/g) ?? []) expect(line).toContain(gap);
+        });
+      }
+      if (section.id === 'vimshottari') {
+        const active = getCurrentDasha(chart, now)!;
+        expect(text.body[0]).toContain(dateLabel(lang, formatIstDateEn(active.maha.start)));
+        expect(text.body[0]).toContain(dateLabel(lang, formatIstDateEn(active.antar!.end)));
+        expect(text.body[1]).not.toBe(section.bodyHi[1]);
+        if (name && year === 2026) expect(text.body[0]).toContain(name);
       }
       if (section.id === 'moon') expect(text.body).toHaveLength(year === 2026 ? 3 : 2);
       if (section.id === 'observations') expect(text.body[0]).toContain(view.date);
