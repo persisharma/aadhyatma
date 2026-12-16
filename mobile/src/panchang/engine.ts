@@ -631,6 +631,15 @@ export function tithiAtPradosh(
   return tithiAtNightFraction(localDate, expectedTithiIndex, options, 0.1);
 }
 
+/** The tithi at the close of the pradosh kaal — sunset + 0.2 of the night. */
+export function tithiAtPradoshEnd(
+  localDate: Date,
+  expectedTithiIndex: number,
+  options: PanchangComputationOptions = {}
+): number | null {
+  return tithiAtNightFraction(localDate, expectedTithiIndex, options, 0.2);
+}
+
 /**
  * The tithi running at this civil day's nishita — the eighth of the night's
  * fifteen muhurtas, whose midpoint is the midpoint of sunset and the NEXT

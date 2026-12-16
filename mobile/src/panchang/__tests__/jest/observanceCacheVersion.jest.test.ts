@@ -4,8 +4,9 @@ import { getStoredObservanceYear } from '../../observanceStore';
 
 jest.mock('@/utils/derivedCacheReset', () => ({ awaitDerivedCacheReset: jest.fn(async () => {}) }));
 
-// v15 corrects Bol Choth and two other dates. Previously scanned cities must reload their
-// observance year to pick up the new date, while saved follows stay intact.
+// v16 moves Vasant Panchami, Dhanteras, Makar Sankranti and the Pradosh vrat.
+// Previously scanned cities must reload their observance year to pick up the new
+// dates, while saved follows stay intact.
 it('discards old city dates and rehydrates the new observance without changing follows', async () => {
   const city = 'occasion-cache-regression';
   const follows = '@vedansh/vrat-follows';
@@ -14,12 +15,12 @@ it('discards old city dates and rehydrates the new observance without changing f
   const existing = [['bahula-chaturthi', '2027-08-20']];
   const current = [['bahula-chaturthi', '2027-08-21']];
   for (const system of ['purnimant', 'amanta'] as const) {
-    await AsyncStorage.setItem(`@vedansh:observances:v14:${city}:${system}:2027`, JSON.stringify(existing));
-    await AsyncStorage.setItem(`@vedansh:observances:v15:${city}:${system}:2027`, JSON.stringify(current));
+    await AsyncStorage.setItem(`@vedansh:observances:v15:${city}:${system}:2027`, JSON.stringify(existing));
+    await AsyncStorage.setItem(`@vedansh:observances:v16:${city}:${system}:2027`, JSON.stringify(current));
   }
   await hydrateObservanceCache(city, ['purnimant', 'amanta'], [2027]);
   for (const system of ['purnimant', 'amanta'] as const) {
-    expect(await AsyncStorage.getItem(`@vedansh:observances:v14:${city}:${system}:2027`)).toBeNull();
+    expect(await AsyncStorage.getItem(`@vedansh:observances:v15:${city}:${system}:2027`)).toBeNull();
     expect(getStoredObservanceYear(city, system, 2027)).toEqual(current);
   }
   expect(await AsyncStorage.getItem(follows)).toBe(JSON.stringify(['bahula-chaturthi']));

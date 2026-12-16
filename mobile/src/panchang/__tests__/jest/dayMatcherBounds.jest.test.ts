@@ -20,8 +20,10 @@ test('a Friday only examines seven forward anchors, yielding between each', () =
 });
 test('a solar check uses only the queried civil-day boundaries', () => {
   const reads = jest.spyOn(engine, 'getSiderealSunLng');
-  const rule = OBSERVANCE_RULES.find(r => r.id === 'makar-sankranti')!;
-  expect(matchesRuleOnDate(rule, new Date(2026, 0, 14), 'purnimant', location)).toBe(true);
+  // A bare sankranti (not Makar, which opts into the after-sunset Punya-Kaal rule
+  // and so delegates to the cached year resolver). Kumbha 2026 ingresses 13 Feb.
+  const rule = OBSERVANCE_RULES.find(r => r.id === 'kumbha-sankranti')!;
+  expect(matchesRuleOnDate(rule, new Date(2026, 1, 13), 'purnimant', location)).toBe(true);
   expect(reads).toHaveBeenCalledTimes(2);
-  expect(reads.mock.calls.map(([date]) => date.getDate())).toEqual([14, 15]);
+  expect(reads.mock.calls.map(([date]) => date.getDate())).toEqual([13, 14]);
 });

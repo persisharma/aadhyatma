@@ -156,8 +156,8 @@ export type ObservanceRelativeRule = 'friday-before-purnima';
  * convention can no longer pass as a documented warning.
  */
 export type ObservanceDayRule =
-  | 'udaya' | 'chandrodaya' | 'madhyahna' | 'aparahna' | 'pradosh' | 'nishita' | 'ratri' | 'pradosh-next'
-  | 'sunset' | 'sunset-last' | 'purvahna'
+  | 'udaya' | 'chandrodaya' | 'madhyahna' | 'aparahna' | 'pradosh' | 'pradosh-window' | 'nishita' | 'ratri' | 'pradosh-next'
+  | 'sunset' | 'sunset-last' | 'purvahna' | 'purvahna-first'
   // Multi-clause published rules (`specialDayRules.ts`, RULEBOOK §23.14–23.17):
   | 'ekadashi' | 'ekadashi-vaishnava' | 'shravani' | 'holika-dahan-next'
   | 'janmashtami-smarta' | 'janmashtami-vaishnava'
@@ -226,6 +226,8 @@ export type ObservanceRule = {
   solarMonth?: number;
   solarLongitude?: number;
   solarIngress?: number;
+  /** Makar Sankranti: an ingress after sunset moves the festival to next sunrise. */
+  punyaKaalAfterSunset?: boolean;
   relativeRule?: ObservanceRelativeRule;
   /**
    * Day-selection convention (vyapini). Absent means `udaya` — every rule that

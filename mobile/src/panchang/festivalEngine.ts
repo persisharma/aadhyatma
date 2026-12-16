@@ -1,7 +1,7 @@
 import { addDays } from './calendarGrid';
 import { civilDayStart } from './civilTime';
 import { runSynchronously } from './backgroundWork';
-import { aparahnaCover, computeTithiAndMonth, getSiderealSunLng, locationKey, nakshatraAtSunrise, solarMonthAtSunrise, tithiAtMadhyahna, tithiAtMoonrise, tithiAtDayFraction, tithiAtNishita, tithiAtPradosh, UJJAIN_CITY_ID, UJJAIN_GEO } from './engine';
+import { aparahnaCover, computeTithiAndMonth, getSiderealSunLng, locationKey, nakshatraAtSunrise, solarMonthAtSunrise, sunsetForDate, tithiAtMadhyahna, tithiAtMoonrise, tithiAtDayFraction, tithiAtNishita, tithiAtPradosh, tithiAtPradoshEnd, UJJAIN_CITY_ID, UJJAIN_GEO } from './engine';
 import { getObservanceCatalog, OBSERVANCE_RULES } from './festivals';
 import { getStoredObservanceYear, setStoredObservanceYear } from './observanceStore';
 import type { PackedObservance } from './precomputedObservances';
@@ -420,12 +420,32 @@ function findSolarFestivalDate(rule: ObservanceRule, year: number): ResolvedObse
     const endLongitude = getSiderealSunLng(civilDayStart(new Date(year, 0, d + 1)), year);
     if (crossedSolarLongitude(startLongitude, endLongitude, target)) {
       result = { date, rule };
+      // Makar Sankranti: an ingress after sunset moves the festival to next sunrise.
+      if (rule.punyaKaalAfterSunset) {
+        const ingress = solarIngressInstant(date, target, year);
+        const sunset = sunsetForDate(date, { location: UJJAIN_GEO });
+        if (ingress.getTime() > sunset.getTime()) result = { date: addDays(date, 1), rule };
+      }
       break;
     }
     startLongitude = endLongitude;
   }
   solarDateCache.set(key, result);
   return result;
+}
+
+// The instant the Sun reaches `target` within civil day `date`, by bisection on
+// the same getSiderealSunLng/crossedSolarLongitude pair the day-finder uses.
+function solarIngressInstant(date: Date, target: number, year: number): Date {
+  let lo = civilDayStart(date).getTime();
+  let hi = civilDayStart(addDays(date, 1)).getTime();
+  const loLng = getSiderealSunLng(new Date(lo), year);
+  for (let i = 0; i < 40; i++) {
+    const mid = (lo + hi) / 2;
+    if (crossedSolarLongitude(loLng, getSiderealSunLng(new Date(mid), year), target)) hi = mid;
+    else lo = mid;
+  }
+  return new Date((lo + hi) / 2);
 }
 
 function crossedSolarLongitude(previous: number, current: number, target: number): boolean {
@@ -472,6 +492,15 @@ export function* matchesRuleOnDateSteps(
   if (rule.ruleType === 'catalog-only' || rule.recurrence === 'catalog') return false;
   if (rule.ruleType === 'solar-sankranti' || rule.type === 'solar') {
     if (rule.solarLongitude === undefined) return false;
+    // A Punya-Kaal sankranti can be OBSERVED a day after its ingress (the
+    // after-sunset rule), so its day is whatever the year resolver landed on —
+    // delegating keeps the per-day matcher and the resolver from ever disagreeing
+    // (the calendar dot and the observance list must name the same day).
+    // Punya-Kaal sankranti: delegate so the per-day dot and the list agree.
+    if (rule.punyaKaalAfterSunset) {
+      const resolved = findSolarFestivalDate(rule, date.getFullYear());
+      return resolved !== null && sameDay(resolved.date, date);
+    }
     // The civil day at the location, not the phone's: a sankranti is dated by
     // the Indian day it falls in.
     return crossedSolarLongitude(
@@ -595,7 +624,13 @@ export function matchesLunarTithiRuleOnDate(
     return matchesAparahnaSpanRuleOnDate(rule, date, calendarSystem, location);
   }
   if (rule.dayRule === 'pradosh') {
-    return matchesInstantVyapiniRuleOnDate(rule, date, calendarSystem, location, tithiAtPradosh);
+    // प्रदोषव्याप्तौ परा — later of two pradosh-covering days, udaya fallback.
+    return matchesLastVyapiniRuleOnDate(rule, date, calendarSystem, location, tithiAtPradosh, 'udaya');
+  }
+  if (rule.dayRule === 'pradosh-window') {
+    // `pradosh`, but anywhere in the kaal (sunset → +0.2 night), not just its
+    // midpoint. Dhanteras only; see the audit doc for the 2028 boundary.
+    return matchesLastVyapiniRuleOnDate(rule, date, calendarSystem, location, tithiInPradoshWindow, 'udaya');
   }
   if (rule.dayRule === 'nishita') {
     return matchesInstantVyapiniRuleOnDate(rule, date, calendarSystem, location, tithiAtNishita);
@@ -650,6 +685,10 @@ export function matchesLunarTithiRuleOnDate(
   }
   if (rule.dayRule === 'purvahna') {
     return matchesLastVyapiniRuleOnDate(rule, date, calendarSystem, location, tithiAtPurvahna, 'opening-day');
+  }
+  if (rule.dayRule === 'purvahna-first') {
+    // पूर्वाह्नव्यापिनी, first of two covering days. Vasant Panchami 2028 → 31 Jan.
+    return matchesInstantVyapiniRuleOnDate(rule, date, calendarSystem, location, tithiAtPurvahna);
   }
   return matchesUdayaTithiRuleOnDate(rule, date, calendarSystem, location);
 }
@@ -811,6 +850,13 @@ function instantCovers(
 
 const tithiAtSunset: typeof tithiAtMoonrise = (d, t, o) => tithiAtDayFraction(d, t, o ?? {}, 1);
 const tithiAtPurvahna: typeof tithiAtMoonrise = (d, t, o) => tithiAtDayFraction(d, t, o ?? {}, 0.2);
+
+// `pradosh-window`: tithi present anywhere in the kaal — sunset, 0.1 or 0.2 night.
+const tithiInPradoshWindow: typeof tithiAtMoonrise = (d, t, o) => {
+  if (tithiAtSunset(d, t, o) === t) return t;
+  if (tithiAtPradosh(d, t, o) === t) return t;
+  return tithiAtPradoshEnd(d, t, o) === t ? t : -1;
+};
 
 function matchesLastVyapiniRuleOnDate(
   rule: ObservanceRule,
