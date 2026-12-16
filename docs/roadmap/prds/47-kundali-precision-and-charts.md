@@ -1,0 +1,56 @@
+# PRD-47 — Kundali precision, Rashis and chart views
+
+**Draft · 16 December 2026 · baseline main `2d8f8200d`**
+**Current milestone** — Phase 0. This document owns scope, acceptance and progress across sessions. Later milestones are proposed. No release or change to default readings is implied.
+
+## User outcome
+
+A person can find their birth Moon, Sun and rising signs together, understand why they differ, and explore the same sky from several starting points. A user near a boundary should understand when a minute or a calculation convention could change the result. A parent looking up a naming sound should see all plausible matches without changing a saved birth profile.
+
+Today [Overview](../../../mobile/src/components/KundaliLearning.tsx) presents Lagna, Moon and birth nakshatra/pada. Grahas already contains the natal Sun. Panchang's Sun belongs to the selected day. The interactive chart is whole-sign D1. Rashifal uses the active person's birth Moon or a manual sign, with additional saved-profile context. Namkaran already maps a Rashi to sounds.
+
+Read [RULEBOOK §14](../../../RULEBOOK.md#14-kundali-and-rashifal-engine-prd-c), design.md §§51, 51a, 51c and 68, [PRD-20](20-personal-horoscope.md), [PRD-43](43-kundali-reading-synthesis.md), [Panchang wiki](../../../wiki/subsystems/panchang.md) and the [verification contract](../../../mobile/src/panchang/KUNDALI_VERIFICATION.md). The [build checklist](../../engineering/vedansh-build-checklist.md) applies to each delivery.
+
+## Working agreement
+
+1. At handoff, fetch the latest work, read this checklist and the last evidence entry. Confirm the branch and inspect overlapping changes before editing. Start with the first open dependency in the authorised milestone.
+2. Mark a box only with reproducible evidence. Log the date, code or test reference, result, open risk and next step here. Put the tested and remote SHAs in the draft review. Reopen invalidated checks after a change. Keep partial work unchecked.
+3. Keep synthetic inputs and generators reproducible from the repository. Exclude personal birth data, local environments and ephemeris binaries. Preserve checkpoints remotely. Keep merge and release separate.
+
+## Phase 0 — Measure and protect the existing engine
+
+Keep one offline astronomy path, explicit UTC instants from India/IST profiles, the shared Lahiri convention, mean Rahu and opposite Ketu. Swiss Ephemeris is an independent development reference only. Preserve storage IDs, report schema, active person, startup graph, whole-sign D1, Dasha and daily Moon guidance. No new screen in this phase.
+
+- [ ] **0.1 Baseline.** Re-run existing engine checks, including the 150-chart Swiss comparison. Record tolerances and sample limitations.
+- [ ] **0.2 Reproduction.** Turn the exploratory 3,000-chart comparison into a deterministic audit. Verify reference hashes, flags, coordinates and seed. Count chart-level and position-level differences separately. Retain small independent edge fixtures in normal tests.
+- [ ] **0.3 Boundaries.** Cover sign, nakshatra, pada and finer divisions on both sides and at exact edges, including 360° wrap. Distinguish exact arithmetic from reference disagreement. Preserve the existing golden gates.
+- [ ] **0.4 Precision diagnosis.** Separate the shared ayanamsa contribution from remaining position errors. Reproduce both Sun disagreements, the Jupiter disagreement and the Venus tolerance outliers. Document options and cross-surface impact.
+- [ ] **0.5 Chart foundation.** Derive Lagna, Moon and Sun house views from a single natal chart. Test every origin, reverse house lookup, no mutation, same-sign origins and unaltered D1. Keep readings and Dasha tied to the natal chart.
+- [ ] **0.6 Time sensitivity.** Supply an on-demand calculation for a stated time perturbation. Cover both directions, date rollover, stable cases and changed divisions. Separate input uncertainty from model error. Defer presentation to the relevant chart.
+- [ ] **0.7 Precision correction.** Validate any proposed correction against the independent baseline and wider corpus, including wrap and ingress cases. No per-person offsets, relaxed tolerances or replacing expected values with app output. Keep known disagreements visible until resolved or a documented uncertainty policy is agreed.
+- [ ] **0.8 Integration gate.** Verify all changed callers, including Panchang, Muhurat, Gochar, Guna Milan, Namkaran, reports and saved profiles if calculations change. Regenerate independent goldens and document user-visible date/sign changes for any policy change. Record final tests, CI and remaining checks before advancing.
+
+Initial evidence to reproduce — 15 cities and 10 instants in the existing fixture. A separate synthetic sample of 3,000 instants found 3 charts with a D1 mismatch and 27/32/201 with D9/D10/D60 segment disagreements. These count charts where any of nine grahas or Lagna crossed an edge. They do not validate varga sign mapping, interpretive accuracy or population error rates.
+
+## Phase 1 — Find and compare birth signs
+
+- [ ] **1.1 Overview.** Add natal Surya beside Lagna and Chandra with clear explanations. Retain nakshatra, pada and current Dasha. Distinguish birth Sun from Panchang and explain the Moon default on Rashifal.
+- [ ] **1.2 Chart selector.** Default to Lagna. Chandra and Surya count house one from the selected sign. Keep graha signs and degrees fixed. Update picture, life areas, house details, accessibility and help together. Never label a rotated origin as the birth Lagna. Reset safely on person change and preserve Back.
+- [ ] **1.3 Naam Rashi.** Reuse Namkaran's sound table in reverse. Support sound selection and ambiguous transliterations, no match and multiple matches. Explain name-based results separately from Janma Rashi. Never infer or overwrite birth details.
+- [ ] **1.4 Sudarshan Chakra.** Combine the three checked views with a labelled, accessible text equivalent. Verify aligned signs even when origins coincide.
+- [ ] **1.5 Sensitivity guidance.** Where applicable, show which placement changes for the tested time variation and what remains stable. Avoid implying the recorded birth time is wrong.
+
+## Phase 2 — Advanced charts and interpretation
+
+- [ ] **2.1 Bhav Chalit.** Choose and document a house convention before implementation. Sripati is proposed. Independently verify midheaven, house centres and boundaries, unequal spans, wrap and exact boundary ownership. Preserve natal sign, dignity and whole-sign readings.
+- [ ] **2.2 Navamsa and Dashamsa.** Verify D9 and D10 separately against independent worked cases for all signs, ascendant and boundary ownership. Highlight relevant sensitivity. Do not reuse D1 descriptions as divisional readings.
+- [ ] **2.3 Remaining classical divisions.** Stage D2, D3, D4, D7, D12, D16, D20, D24, D27, D30, D40, D45 and D60 separately. Record tradition, mapping, unequal divisions where applicable and per-chart evidence. Hold D60 until precision and birth-time limitations are explicit.
+- [ ] **2.4 Optional comparison and guidance.** Compare placements with labelled origins. Separate Sun or Lagna guidance needs reviewed interpretation rules and examples, preserving the Moon default. Apply existing age, basis, editorial and sharing rules.
+
+## Acceptance for user-facing work
+
+For each changed journey verify Home and Panchang entry, guest and saved profiles, switch/edit/remove, offline restart, invalid input, Back and identical results on re-entry. Compare previous, approved and implemented native screens side by side on iOS and Android, all supported languages, Standard/Large, compact and enlarged text. Verify accessible alternatives, actual exports and privacy where touched. Preserve on-device operation. International timezone support, new SDKs, publication and changes to existing interpretation policy are outside this draft.
+
+## Session log
+
+- **2026-12-16 · Planning** — Baseline and exploratory findings recorded. Begin with 0.1 and 0.2. No calculation change yet.
