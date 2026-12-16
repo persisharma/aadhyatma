@@ -1757,3 +1757,6 @@ Updated [[integrations/device-registry]] for concurrent startup, optional native
 
 ## [2026-12-16] ingest | Observance day selection
 Updated [[panchang]] with local Makar twilight, dedicated lunar windows, v16 city cache and the 2024–2035 independent Pradosh series.
+
+## [2026-12-16] ingest | Monthly Pradosh interpretation
+Recorded the local overlap convention, its ritual timing limitation and the January 2030 city split in [[panchang]].

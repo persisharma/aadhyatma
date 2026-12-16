@@ -119,7 +119,7 @@ disagreement was settled against a published date (Drik for New Delhi unless not
 |---|---|---|---|
 | `aparahna` | afternoon, first of two | Dussehra (+ darsha amavasya, 4 avatar jayantis) | 12 Oct 2024, 20 Oct 2026, 9 Oct 2027, 27 Sep 2028 |
 | `pradosh` | evening midpoint, first of two | Diwali, Parashurama and Dattatreya Jayanti, Bachh Baras | Diwali 31 Oct 2024 / 8 Nov 2026 / 17 Oct 2028 |
-| `pradosh-vrat` | greater Trayodashi overlap, later on tie or neither | both monthly Pradosh vrats | 297 Ujjain dates in `__tests__/fixtures/pradoshUjjain.ts` |
+| `pradosh-vrat` | [greater local Trayodashi overlap](../../../docs/engineering/panchang-day-rule-audit-2026-12.md#monthly-pradosh), later on equal, both full or neither | both monthly Pradosh vrats | 297 Ujjain dates in `__tests__/fixtures/pradoshUjjain.ts` |
 | `pradosh-window` | evening overlap, later if both or neither | Dhanteras | 15 Oct 2028, 4 Nov 2029 |
 | `ahoi` | full second evening or longer overlap | Ahoi Ashtami | 26 Oct 2032 |
 | `purvahna-first` | first forenoon before Madhyahna | Vasant Panchami | 31 Jan 2028 |

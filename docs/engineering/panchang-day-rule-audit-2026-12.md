@@ -2,7 +2,7 @@
 
 ## Scope and evidence
 
-Compared with `2d8f8200d`, 17 Ujjain observance dates move by one day across
+Compared with `d4633d64e`, 17 Ujjain observance dates move by one day across
 2024–2035. The same 17 changes occur in each of Purnimant and Amanta. Six IDs
 change, counting the two pakshas separately. The tithi itself, rule IDs,
 followed vrats, regional lenses and notification preferences stay unchanged.
@@ -23,23 +23,39 @@ of Trayodashi with sunset through one fifth of the night ending at the next
 sunrise. Use the actual tithi boundaries. A midpoint can miss an entire
 eligible evening, as on 15 October 2028.
 
-- Only one evening overlaps. Use that evening.
-- Both overlap. Compare the durations. Equal or two complete windows favour
-  the second day. A longer first evening must allow puja and the night meal.
-- Neither overlaps. Use the later day, which contains the intervening sunrise.
-  Do not manufacture a puja interval. The shared sunrise resolver handles
-  skipped and repeated tithis and the adjacent-year boundary.
+### Decision and evidence
 
-**Interpretation of sufficient time.** We follow the
-[IGNOU explanation of the vrata](https://egyankosh.ac.in/bitstream/123456789/80295/1/Unit-2.pdf#page=13),
-which asks whether the rites can finish before Trayodashi ends. When both
-evenings overlap, Trayodashi necessarily continues overnight from the first
-evening into the second. This reading allows the first evening when it has
-more coverage. A stricter reading requires the *excess duration itself* to
-suffice. The text gives no fixed number of minutes. We have not invented
-one. This matters for 16–17 January 2030, where Ujjain has roughly 127 vs
-122 minutes. The selected date is 16 January in Ujjain and 17 January in
-Delhi. These are convention-dependent results.
+For both monthly vrats, compare unrounded overlap durations at the selected
+location. Keep this decision separate from other evening observances.
+
+| Trayodashi in the two local Pradosh windows | Vedansh selects |
+|---|---|
+| Only one evening, including partial coverage | That evening |
+| Both evenings fully covered | Second, even when the nights differ in length |
+| Both touched, at least one partial, unequal coverage | Longer overlap |
+| Equal partial coverage | Second |
+| Neither touched | Later sunrise anchor, without inventing a puja window |
+
+**Why this interpretation.** Dharma Sindhu allows an earlier evening with
+more coverage if there is enough time for Shiva puja and the night meal
+(nakta). Its [Nakta passage](https://www.transliteral.org/pages/z80420215457/view)
+explicitly cautions against using greater duration alone. The
+[IGNOU explanation, p. 278](https://egyankosh.ac.in/bitstream/123456789/80295/1/Unit-2.pdf#page=13)
+asks whether the rites can finish before Trayodashi ends. In a two-evening
+case the tithi continues overnight, so Vedansh treats this condition as
+satisfied for the first evening. This is an inference. The engine does
+not measure the time a household needs or certify that both rites fit
+inside Pradosh. A stricter reading of *tadadhikyam* could require the
+additional time itself to suffice.
+
+| Alternative considered | Verdict and reason |
+|---|---|
+| Always take the second evening | A valid alternative described by IGNOU under Kalamadhava. It omits Dharma Sindhu's allowance for the first evening. In Ujjain this would change 15 of the 28 two-evening cases in 2024–2035. |
+| Require one muhurta for the rites or a fixed margin between evenings | Rejected. Neither passage specifies a numeric minimum. The three muhurtas define the comparison window. |
+| Sample only sunset, sunrise or the midpoint | Rejected. A partial overlap can miss a sample. |
+| Copy a publisher's dates or take a vote | Rejected. The local calculation works independently of publisher availability and makes disagreements inspectable. |
+
+### Ujjain dates changed relative to main
 
 Independent Swiss Ephemeris overlaps below are in minutes, earlier evening
 first. Dates in the last column are the new Ujjain dates. The comparison
@@ -59,13 +75,38 @@ includes every occurrence, including years with 13 of one paksha.
 | Krishna | 7 Dec 2034 | 135 / 159 | 8 Dec 2034 |
 | Shukla | 20 Feb 2035 | 41 / 0 | 19 Feb 2035 |
 
-The old proposal incorrectly advanced 25 December 2031, 28 June 2034 and
-17 June 2035. The first evening wins by 157/87, 125/73 and 125/72 minutes
-respectively. Those dates stay unchanged relative to main. A second
-[Ujjain calendar](https://astro.solvedin.in/vrat/pradosh/2024/ujjain) also
-places the July 2024 vrata on the 18th. For January 2027 compare the
-[Ujjain tithi onset](https://www.realpanchang.in/en/panchang/ujjain/2027-01-04)
-and [Drik's Delhi listing](https://www.drikpanchang.com/panchang/day-panchang.html?date=05%2F01%2F2027&lang=en).
+Keep 25 December 2031, 28 June 2034 and 17 June 2035 unchanged.
+The first evening has more coverage in each case (157/87, 125/73 and
+125/72 minutes respectively). The earlier blanket second-day proposal
+would have shifted all three.
+
+### Publisher checks, 16 December 2026
+
+The Ujjain examples below use the same coordinates for each calculation.
+Publisher links show their calendar outputs. They do not establish the
+publisher's internal algorithm.
+
+| Ujjain evenings | Minutes, first / second | Vedansh | Drik | AstroSage | Prokerala |
+|---|---:|---|---|---|---|
+| 18–19 Jul 2024 | 37.2 / 27.5 | 18 | [18](https://www.drikpanchang.com/vrats/pradoshdates.html?year=2024&geoname-id=1253914) | [18](https://panchang.astrosage.com/festival/pradosh-vrat?date=2024&language=en&lid=1253914) | [19](https://www.prokerala.com/astrology/pradosh-vrat-19-july-2024-timings.htm) |
+| 4–5 Jan 2027 | 137.2 / 158.8 | 5 | [5](https://www.drikpanchang.com/vrats/pradoshdates.html?year=2027&geoname-id=1253914) | [5](https://panchang.astrosage.com/festival/pradosh-vrat?date=2027&language=en&lid=1253914) | [5](https://www.prokerala.com/astrology/panchang/2027-january-05.html) |
+| 3–4 May 2027 | 61.9 / 35.7 | 3 | [3](https://www.drikpanchang.com/vrats/pradoshdates.html?year=2027&geoname-id=1253914) | [3](https://panchang.astrosage.com/festival/pradosh-vrat?date=2027&language=en&lid=1253914) | [3](https://www.prokerala.com/astrology/panchang/2027-may-03.html) and [4](https://www.prokerala.com/astrology/panchang/2027-may-04.html) |
+| 16–17 Jan 2030 | 126.5 / 122.2 | 16 | [16](https://www.drikpanchang.com/vrats/pradoshdates.html?year=2030&geoname-id=1253914) | [16](https://panchang.astrosage.com/festival/pradosh-vrat?date=2030&language=en&lid=1253914) | [17](https://www.prokerala.com/astrology/panchang/2030-january-17.html) |
+
+In New Delhi the same January 2030 tithi overlaps for 114.7 and 137.9
+minutes. Vedansh selects 17 January there. [Drik](https://www.drikpanchang.com/vrats/pradoshdates.html?year=2030&geoname-id=1261481)
+lists the 17th and [AstroSage](https://panchang.astrosage.com/festival/pradosh-vrat?date=2030&language=en&lid=1261481)
+lists the 16th. Both calendar systems test the city split.
+
+For the annual comparison, vary the year in the linked Ujjain lists,
+confirm the city heading and compare the set of civil dates against
+`pradoshUjjain.ts`. Drik matched all 198 dates returned for 2024–2031.
+AstroSage matched 292 of 297 expected dates for 2024–2035. Its lists
+give 22 Jan 2024, 28 Feb 2026, 29 Dec 2032 and 31 Mar 2034 where the
+second evening has greater coverage (51/152, 14/40, 27/86 and 110/120
+minutes). Its [2029 list](https://panchang.astrosage.com/festival/pradosh-vrat?date=2029&language=en&lid=1253914)
+omits the 4 November occurrence where both evenings have zero overlap.
+Prokerala was checked only on the examples shown above.
 
 ## Other six changes
 
@@ -101,8 +142,8 @@ npm run test:engine
 
 The Python check enumerates both Trayodashis directly from 144° and 324°
 elongation crossings, ending 12° later, using Moshier, Ujjain at 23.1765° N,
-75.7885° E, 494 m and local solar rise/set. It checks the 297 independent
-dates in `pradoshUjjain.ts`. The TypeScript verifier compares the complete
+75.7885° E, 494 m and local solar rise/set. It checks all 297 dates in
+`pradoshUjjain.ts` using independent astronomy and the same day convention. The TypeScript verifier compares the complete
 series in both calendars and the existing annual subset. Its annual
 calculations share astronomy inputs with the app. Regression tests check
 the live matcher and table on both sides of each moved date, the January

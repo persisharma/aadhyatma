@@ -9,7 +9,7 @@ status: current
 
 ## Summary
 
-**16 December 2026.** The [day-selection audit](../../docs/engineering/panchang-day-rule-audit-2026-12.md) records 17 changed dates per calendar across six IDs. `specialDayRules.ts` separates monthly Pradosh, Dhanteras, Ahoi and Vasant Panchami from generic midpoint rules. `festivalEngine.ts` checks Makar against the chosen city's sunset plus 72 minutes for both date and year queries. The v16 cache invalidates old city years while preserving follows. Compare all monthly occurrences with the independently calculated Ujjain series in `observanceWindows.test.ts`.
+**16 December 2026.** The [day-selection audit](../../docs/engineering/panchang-day-rule-audit-2026-12.md) records 17 changed dates per calendar across six IDs. `specialDayRules.ts` separates monthly Pradosh, Dhanteras, Ahoi and Vasant Panchami from generic midpoint rules. `festivalEngine.ts` checks Makar against the chosen city's sunset plus 72 minutes for both date and year queries. The v16 cache invalidates old city years while preserving follows. Compare all monthly occurrences with the independently calculated Ujjain series in `observanceWindows.test.ts`. Vedansh compares actual local overlap without a minimum for puja or the night meal. Preserve 16 January 2030 in Ujjain and 17 January in Delhi. See the audit for the textual qualification and publisher differences.
 
 **14 December 2026.** PanchangScreen joins timed rows by rule ID and occurrence date through `occasionSummary.ts`. VratOccasion uses the bundled registry artwork and the existing dated Katha resolver. Keep the overnight ribbon independent. The Ujjain 13 December 2026 regression checks that Chaturthi at midday and Panchami by evening can both be correct.
 

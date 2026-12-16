@@ -1,10 +1,9 @@
 // The observances whose day is NOT "the tithi at one instant" — each decided by
-// a published multi-clause rule. Every function takes the lunation's SUNRISE day
+// its own observance convention. Every function takes the lunation's SUNRISE day
 // (the shared udaya matcher's answer, which already owns the month, adhik and
 // kshaya decisions) and returns the civil day the rule names. Pure, RN-free.
 //
-// Sources and the published years each rule was checked against are in
-// RULEBOOK §23.14–23.17 and pinned in `observanceDates.test.ts`.
+// See RULEBOOK §23 and the observanceDates and observanceWindows tests.
 
 import { addDays } from './calendarGrid';
 import { civilDateOf, civilFieldsOf } from './civilTime';
@@ -68,9 +67,8 @@ function eveningDay(index: number, policy: 'vrat' | 'dhanteras' | 'ahoi'): DaySe
     // Ahoi worship starts at dusk. Prefer a complete evening, then the
     // longer opportunity, retaining the sunrise day on equal coverage.
     if (policy === 'ahoi') return b === +current.end - +current.start || b >= a ? anchor : previous;
-    // Dharma Sindhu, Trayodashi. Equal or absent coverage goes to day 2.
-    // On two evenings an earlier winner still has Trayodashi throughout
-    // the intervening night for puja and nakta (IGNOU reading, see audit).
+    // Vedansh compares overlap (RULEBOOK §23.21). It does not time puja
+    // or nakta. Two full windows favour day 2 even if night lengths differ.
     if (a === +before.end - +before.start && b === +current.end - +current.start) return anchor;
     return a > b ? previous : anchor;
   };

@@ -41,10 +41,14 @@ for (const [id, dates] of Object.entries(examples)) {
 test('the closer January 2030 contest reverses between Ujjain and Delhi', () => {
   const rule = getRuleById('pradosh-vrat-shukla')!;
   const delhi = { latitude: 28.6139, longitude: 77.209, elevation: 216 };
-  for (const day of [16, 17]) {
-    const date = new Date(2030, 0, day);
-    assert.equal(matchesRuleOnDate(rule, date, 'purnimant'), day === 16);
-    assert.equal(matchesRuleOnDate(rule, date, 'purnimant', delhi), day === 17);
+  // Ujjain has only ~4 minutes more overlap on the 16th. A fixed minimum
+  // margin would lose that day. Delhi has more coverage on the 17th.
+  for (const system of ['purnimant', 'amanta'] as const) {
+    for (const day of [16, 17]) {
+      const date = new Date(2030, 0, day);
+      assert.equal(matchesRuleOnDate(rule, date, system), day === 16, system + ' Ujjain');
+      assert.equal(matchesRuleOnDate(rule, date, system, delhi), day === 17, system + ' Delhi');
+    }
   }
 });
 
