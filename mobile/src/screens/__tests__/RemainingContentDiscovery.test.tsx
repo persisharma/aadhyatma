@@ -2,6 +2,7 @@ import React from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
 import { Text } from 'react-native';
 import { GitaLanguageProvider } from '@/data/gita/language';
+import { ReadingProgressProvider } from '@/contexts/ReadingProgressContext';
 import { ShareProvider } from '@/utils/shareVerse';
 import { getKathaLibrary } from '@/panchang/vratCatalog';
 import { buildEntryStartTarget } from '@/navigation/entryRoutes';
@@ -20,7 +21,7 @@ jest.mock('expo-haptics',()=>({ImpactFeedbackStyle:{Light:'Light'},impactAsync:j
 jest.mock('@react-native-async-storage/async-storage',()=>({getItem:jest.fn(async()=>null),setItem:jest.fn(async()=>{})}));
 let tree:TestRenderer.ReactTestRenderer;
 async function mount(child:React.ReactElement){
- await act(async()=>{tree=TestRenderer.create(<GitaLanguageProvider initialLang="en"><ShareProvider>{child}</ShareProvider></GitaLanguageProvider>);});
+ await act(async()=>{tree=TestRenderer.create(<GitaLanguageProvider initialLang="en"><ReadingProgressProvider><ShareProvider>{child}</ShareProvider></ReadingProgressProvider></GitaLanguageProvider>);});
 }
 afterEach(()=>{act(()=>tree?.unmount());jest.clearAllMocks();});
 test('katha hub opens its selected canonical story in the local Home stack',async()=>{
