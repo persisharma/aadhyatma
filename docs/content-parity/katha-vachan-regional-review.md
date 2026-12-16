@@ -370,13 +370,25 @@ and reference against the manuscript. Its doha is still inserted from Hindi.
   logs, screenshots and hierarchies. Target the radio by field and name,
   swipe within the page and recover the first legend row before checking
   both ends. Kept both Pitru ledger checks and the launch reveal guard.
-- No outstanding story or Kundali narrative rows in this first comparison.
-  Verify the revised hub, Pitru picker and both share suites on the new
-  head. Recheck the four regional Sanatan cards on the native matrix,
-  especially language reselection, diagram scrolling and the Maitreyi
-  page selection. Check reader controls including Focus and Next for
-  regional prose on the enlarged Kannada reader. The native
-  checks below are separate from text review.
+- On 98d46f6 all five Android Sanatan cases and standard iOS passed.
+  The six-language hub, Pitru picker and both dated share suites passed.
+  The remaining component failure also occurs on main at 7b63c1d. The
+  library now opens chapter lists immediately while still deferring
+  whole readers. Check that the list stays visible through both automatic
+  retries without choosing a verse, offering a stale saved place or
+  writing anything. Keep the manual retry, swipe, map and remount checks.
+- Compared 41 reader and guided drawing labels, three share labels and
+  three default headings in Gujarati, Kannada, Marathi and Telugu. Reviewed
+  all 39 page headings. One uses the existing Ganesha title and one is
+  a language-independent sum. Added the other 37 pairs and matched the
+  displayed headings to their original pages. Preserved both original
+  search languages and the numeric and Roman-script aliases.
+- No outstanding Katha story or Kundali narrative rows in this first
+  comparison. Verify the revised reader controls, page search and recovery
+  assertions on CI. Inspect the enlarged iOS failure from 49861622418
+  and the next native run. Verify the four regional Focus and Next labels
+  on the device, including enlarged Kannada. The two iOS runs for Pitru
+  and Kundali on 98d46f6 ended before their first step.
 
 ## Other review
 

@@ -1,10 +1,12 @@
 import type { Lang } from '@/data/gita/language';
+import { sanatanLabels } from './regionalSanatan';
 
 // Legacy label tables often pass a Hindi/English pair through several components.
 // Match both values exactly: जन्म तिथि can mean a civil date or a lunar birthday.
 // No substring replacements or interpretation of user input.
 type Label = readonly [hi: string, en: string, gu: string, kn: string, mr: string, te: string];
 export const regionalLabels: readonly Label[] = [
+  ...sanatanLabels,
   ["नई दिल्ली", "New Delhi", "નવી દિલ્હી", "ನವ ದೆಹಲಿ", "नवी दिल्ली", "న్యూ ఢిల్లీ"],
   ["दीपावली", "Diwali", "દિવાળી", "ದೀಪಾವಳಿ", "दिवाळी", "దీపావళి"],
   ["पूजा", "Puja", "પૂજા", "ಪೂಜೆ", "पूजा", "పూజ"],

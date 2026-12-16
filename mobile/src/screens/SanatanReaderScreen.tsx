@@ -171,7 +171,7 @@ function Lesson({ navigation, topic, initialPage }: Props & { topic: SanatanTopi
                   {compact && index === page && sizeButton}
                   <BookmarkButton isBookmarked={saved} onToggle={() => void learning.toggleSaved(topic.id).catch(failed)}
                     accessibilityLabel={t(saved ? ['सहेजा हुआ हटाएँ','Remove saved lesson'] : ['बाद के लिए सहेजें','Save for later'])} />
-                  <ShareButton busy={busy} accessibilityLabel={t(['साझा करें','Share'])} accessibilityHint="Opens share options for this page" onPress={shareLesson} />
+                  <ShareButton busy={busy} accessibilityLabel={t(['साझा करें','Share'])} accessibilityHint={t(['इस पृष्ठ को साझा करने के विकल्प खोलता है','Opens share options for this page'])} onPress={shareLesson} />
                 </View>
               </View>}
               <Copy heading>{t(titles[index])}</Copy>

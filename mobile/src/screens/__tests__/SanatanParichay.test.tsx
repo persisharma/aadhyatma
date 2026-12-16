@@ -148,6 +148,16 @@ for (const lang of ['hi', 'en', 'gu', 'kn', 'mr', 'te'] as const) {
     const tree = await render(<SanatanReaderScreen navigation={navigation as unknown as ReaderProps['navigation']}
       route={{ key: 'share', name: 'SanatanReader', params: { topicId: topic.id, initialPage: 0 } }} />, lang);
     expect(tree.root.findAllByType(Modal)).toHaveLength(0);
+    const [focus, next] = {
+      hi: ['एकाग्र होकर पढ़ें', 'अगला पृष्ठ'],
+      en: ['Focus mode', 'Next page'],
+      gu: ['એકાગ્રતાથી વાંચો', 'આગલું પાનું'],
+      kn: ['ಏಕಾಗ್ರತೆಯಿಂದ ಓದಿ', 'ಮುಂದಿನ ಪುಟ'],
+      mr: ['एकाग्रतेने वाचा', 'पुढील पान'],
+      te: ['ఏకాగ్రతతో చదవండి', 'తదుపరి పేజీ'],
+    }[lang];
+    expect(text(tree)).toContain(focus);
+    expect(byId(tree, 'sanatan-next').props.accessibilityLabel).toBe(next);
     const button = tree.root.findAll(n => n.props.accessibilityRole === 'button' && n.props.accessibilityLabel === contentByLang(lang, 'साझा करें', 'Share'))[0];
     await act(async () => button.props.onPress());
     const payload = share.mock.calls[0][0] as unknown as sharing.ShareableProse;
@@ -241,6 +251,11 @@ for (const [lang, empty, result] of [
     const visibleTitle = contentByLang(lang, ...getSanatanTopic('time')!.title);
     act(() => input.props.onChangeText(visibleTitle));
     expect(byId(tree, 'sanatan-collection-time')).toBeDefined();
+    const chapter = getSanatanTopic('rishis')!;
+    act(() => input.props.onChangeText(contentByLang(lang, ...chapter.pageTitles![2])));
+    act(() => byId(tree, 'sanatan-collection-rishis').props.onPress());
+    expect(navigation.navigate).toHaveBeenLastCalledWith('SanatanReader', { topicId: 'rishis', initialPage: 2 });
+    navigation.navigate.mockClear();
     act(() => input.props.onChangeText('Maitreyi'));
     expect(text(tree)).toContain(result);
     act(() => byId(tree, 'sanatan-collection-rishis').props.onPress());

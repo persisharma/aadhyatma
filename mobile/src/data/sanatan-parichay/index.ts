@@ -45,7 +45,11 @@ export function searchSanatanMatches(query:string, display?: (pair: Pair) => str
  const score=(fields:readonly string[])=>fields.reduce((n,k)=>Math.max(n,k===q?100:k.includes(q)?80:words.length&&words.every(w=>k.includes(w))?60:0),0);
  return searchDocuments.map(({topic,fields,pages})=>{
   let best=score(fields),page=0;
-  pages.forEach((p,i)=>{const value=score(p);if(value>best){best=value;page=i;}});
+  pages.forEach((p,i)=>{
+    const title = topic.pageTitles?.[i];
+    const value = score(display && title && title[0] !== title[1] ? [...p, normalize(display(title))] : p);
+    if(value>best){best=value;page=i;}
+  });
   // Keep page-specific hits when they tie the visible title. The hub supplies
   // its current labels without loading a regional edition at index creation.
   if (display) {

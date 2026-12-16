@@ -91,15 +91,24 @@ test('recover the saved map in the open chapter, then persist the next swipe', a
   try {
     await mount();
     openBook();
-    expect(tree.root.findAllByType(ResumeReadingSheet)).toHaveLength(0);
-    // Library navigation waits for both automatic reads before falling back.
-    expect(tree.root.findAllByType(GitaChaptersIndexScreen)).toHaveLength(0);
-    expect(retry()).toBeUndefined();
+    // The library can show a chapter list during recovery (#859). It must
+    // never choose a verse or overwrite the saved map while reads are pending.
+    const expectChapterList = () => {
+      expect(tree.root.findAllByType(GitaChaptersIndexScreen)).toHaveLength(1);
+      expect(tree.root.findAllByType(GitaReaderScreen)).toHaveLength(0);
+      expect(tree.root.findAllByType(ResumeReadingSheet)).toHaveLength(0);
+      expect(retry()).toBeUndefined();
+      expect(writes()).toHaveLength(0);
+    };
+    expect(reads).toBe(1);
+    expectChapterList();
     await act(async () => { jest.advanceTimersByTime(1000); });
     expect(reads).toBe(2);
-    expect(tree.root.findAllByType(GitaChaptersIndexScreen)).toHaveLength(0);
+    expectChapterList();
     await act(async () => { jest.advanceTimersByTime(3000); });
-    expect(tree.root.findAllByType(GitaChaptersIndexScreen)).toHaveLength(1);
+    expect(reads).toBe(3);
+    expectChapterList();
+    expect(await read(key)).toBe(raw);
     open();
     expect(page()).toBe(1);
     expect(retry()).toBeDefined();
