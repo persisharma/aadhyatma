@@ -5,6 +5,9 @@ appId: com.prashantsharma.vedansh
 - runFlow:
     when: { visible: { id: "setup-language-continue" } }
     commands:
+      # The sheet can enter the accessibility tree before its native
+      # presentation animation is ready to accept the first tap on iOS.
+      - waitForAnimationToEnd
       - tapOn: { id: "setup-language-continue", retryTapIfNoChange: true }
       - extendedWaitUntil:
           visible: { id: "setup-city-continue" }

@@ -12,9 +12,9 @@ the meaning or fluency of a translation.
 
 | Story numbers | Review in all four languages |
 | --- | --- |
-| 01–72, 89 | Narration rewritten against the Hindi manuscript and reference notes checked |
+| 01–75, 89 | Narration rewritten against the Hindi manuscript and reference notes checked |
 | 93 | Closing paragraph rewritten. Opening paragraphs and reference pending |
-| 73–88, 90–92 | Full comparison of narration and reference pending |
+| 76–88, 90–92 | Full comparison of narration and reference pending |
 
 For each story compare the narrator, speaker, action, sequence and concluding
 point with the manuscript. Check names, idioms and reference descriptions in
@@ -88,6 +88,13 @@ and the gatekeeper child keeping his mother's instruction before receiving
 the elephant face and leadership of the ganas. Rewrote all four editions to
 correct garbled names, materials, relationships, actions and outcomes while
 retaining the cited Bhagavata and Shiva Purana passage coordinates.
+
+For 73–75 the comparison covered Ganesha treating service and circumambulation
+of his parents as the pilgrimage, Bhagiratha repeatedly seeking help until the
+Ganga reached his ancestors, and hunter Gurudruha consciously lowering his bow
+after the night's unknowing worship. Rewrote all four editions to correct
+changed names, subjects, body parts, actions and outcomes while retaining the
+cited Shiva Purana and Valmiki Ramayana passage coordinates.
 
 ## Conditional and data-driven text
 
