@@ -132,3 +132,19 @@ All angles in degrees. Error is the shortest signed app minus Swiss difference. 
 | Varanasi 1974-02-12 05:10 | Venus | +0.013071 | +0.009189 |
 
 The experiment removes the three angular outliers but leaves one D1 discrepancy (Kolkata). Investigate mean versus apparent longitude and nutation conventions before changing the shared model. Compare candidate results on unseen instants too. Preserve decimal-year Kundali inputs and audit calendar-year Panchang callers separately. Any change to the shared offset can move Panchang transitions, Muhurat, birth signs, Guna Milan, Namkaran, Dasha, transits and report dates. Check persisted caches, regenerate the independent corpus and review those changes before rollout.
+
+### Epoch and nutation experiment — offline only
+
+The script also tests a candidate that can be computed without a runtime oracle. It uses the Swiss mean Lahiri value at JD 2451545 UT (`swe.get_ayanamsa_ut(2451545.0)` in the configured SIDM_LAHIRI mode), keeps the current 0.01396° annual rate per 365.25 days and subtracts Astronomy Engine's nutation in longitude (`e_tilt().dpsi` in arcseconds divided by 3600) for apparent positions and Lagna. Mean Rahu and Ketu use only the mean correction. This is a post-processing experiment on the existing chart. It does not recompute Dasha, speed, transits, chart interpretations or Panchang.
+
+Run the same command with `--baseline` for the 150 reference charts and `--seed 20261217` for a second synthetic sample. The exit code always reflects the current app model. Compare `divisions` with `epochAndNutationExperiment.divisions` in stdout.
+
+| Sample | D1 charts differing, current → trial | 9 segments | 10 segments | 60 segments |
+| --- | ---: | ---: | ---: | ---: |
+| Original 150 | 0 → 0 | 0 → 0 | 0 → 0 | 1 → 0 |
+| Seed 20261216 | 3 → 0 | 27 → 0 | 32 → 3 | 201 → 28 |
+| Seed 20261217 | 5 → 0 | 37 → 6 | 41 → 3 | 246 → 24 |
+
+The trial's maximum absolute position error over these runs was below 0.0054°. The original 150-chart data regenerated locally with floating-point differences up to 3.32e-11° for graha longitude, 9.53e-10° for Lagna and 3.32e-8°/day for speed. Non-numeric fields matched. The checked-in corpus remains unchanged.
+
+**Pending before adoption.** Validate the frame convention separately for planets, mean nodes and the horizon calculation. Verify the actual shared-path implementation against the full corpus and independent boundary instants, including Dasha and all sibling callers. Compare exact sector ownership across existing consumers before wiring the new helpers. For example, flooring `(7 * 360 / 27) / (360 / 27)` in JavaScript yields 6, while the rational start of sector 7 belongs to 7. The new segment helper tests this independently. Existing natal and Panchang flooring have not been migrated. Keep birth-time sensitivity separate from ephemeris error.

@@ -40,11 +40,11 @@ def configure(directory):
     swe.set_sid_mode(swe.SIDM_LAHIRI)
 
 
-def synthetic_inputs():
+def synthetic_inputs(seed):
     start = datetime(1950, 1, 1, tzinfo=timezone.utc)
     stop = datetime(2026, 12, 1, tzinfo=timezone.utc)
     minutes = (stop - start) // timedelta(minutes=1)
-    state = SEED
+    state = seed
     cities = oracle["CITIES"]
     for index in range(3000):
         state = (1664525 * state + 1013904223) % 2**32
@@ -79,8 +79,12 @@ def segment(degrees, divisor):
     return math.floor((degrees % 360) * divisor / 30)
 
 
-def audit():
-    samples = list(synthetic_inputs())
+def audit(seed, baseline):
+    if baseline:
+        samples = [(datetime.fromisoformat(t), city)
+                   for t in oracle["LOCAL_INSTANTS"] for city in oracle["CITIES"]]
+    else:
+        samples = list(synthetic_inputs(seed))
     inputs = [dict(dateUtc=oracle["utc_iso"](date), **city) for date, city in samples]
     run = subprocess.run(
         ["node", "--import", "tsx", "scripts/sample-kundali.mts"], cwd=ROOT,
@@ -88,6 +92,8 @@ def audit():
     )
     rows = json.loads(run.stdout)
     totals = {d: Counter(charts=0, positions=0, plusOneMinuteLagnaChanges=0) for d in DIVISIONS}
+    candidate = {d: Counter(charts=0, positions=0) for d in DIVISIONS}
+    candidate_max = Counter()
     maxima = Counter()
     exceptions = []
     mean_experiment = Counter(chartMismatches=0, overTolerance=0)
@@ -104,7 +110,16 @@ def audit():
         mean_experiment["chartMismatches"] += int(any(
             segment(adjusted[k], 1) != segment(v, 1) for k, v in expected.items()
         ))
+        # Mean nodes have no apparent-longitude nutation term.
+        trial = {
+            k: v + row["ayanamsa"] - row["epochMean"]
+            - (0 if k in ("rahu", "ketu") else row["nutation"])
+            for k, v in actual.items()
+        }
+        candidate_max["meanAyanamsa"] = max(candidate_max["meanAyanamsa"], abs(row["epochMean"] - mean))
         for key, target in expected.items():
+            trial_error = abs((trial[key] - target + 180) % 360 - 180)
+            candidate_max[key] = max(candidate_max[key], trial_error)
             error = (actual[key] - target + 180) % 360 - 180
             residual = error + offset
             mean_experiment["overTolerance"] += int(abs(residual) > 0.012)
@@ -113,13 +128,19 @@ def audit():
                 exceptions.append(dict(city=city["id"], utc=row["dateUtc"], body=key,
                                        actual=actual[key], reference=target, error=error,
                                        meanOffset=offset, residual=residual))
+        for model, summary in [(actual, totals), (trial, candidate)]:
+            for d, counts in summary.items():
+                wrong = sum(segment(model[k], d) != segment(v, d) for k, v in expected.items())
+                counts["positions"] += wrong
+                counts["charts"] += int(wrong > 0)
         for d, counts in totals.items():
-            mismatches = sum(segment(actual[k], d) != segment(v, d) for k, v in expected.items())
-            counts["positions"] += mismatches
-            counts["charts"] += int(mismatches > 0)
-            counts["plusOneMinuteLagnaChanges"] += int(segment(actual["lagna"], d) != segment(row["later"], d))
-    print(json.dumps(dict(seed=SEED, charts=len(rows), divisions=totals, maxDegrees=maxima,
-                          meanLahiriExperiment=mean_experiment, d1OrAngularExceptions=exceptions), indent=2))
+            changed = segment(actual["lagna"], d) != segment(row["later"], d)
+            counts["plusOneMinuteLagnaChanges"] += int(changed)
+    print(json.dumps(dict(
+        seed=None if baseline else seed, charts=len(rows), divisions=totals, maxDegrees=maxima,
+        meanLahiriExperiment=mean_experiment, d1OrAngularExceptions=exceptions,
+        epochAndNutationExperiment=dict(divisions=candidate, maxDegrees=candidate_max),
+    ), indent=2))
     return bool(exceptions) or maxima["meanAyanamsa"] > 0.005
 
 
@@ -127,9 +148,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ephemeris-path", type=Path, required=True)
     parser.add_argument("--write-edges", type=Path, help="Only emit independent ingress brackets")
+    sample = parser.add_mutually_exclusive_group()
+    sample.add_argument("--seed", type=int, default=SEED)
+    sample.add_argument("--baseline", action="store_true", help="Use the original 150 charts")
     args = parser.parse_args()
     configure(args.ephemeris_path)
     if args.write_edges:
         write_edges(args.write_edges)
     else:
-        raise SystemExit(int(audit()))
+        raise SystemExit(int(audit(args.seed, args.baseline)))
