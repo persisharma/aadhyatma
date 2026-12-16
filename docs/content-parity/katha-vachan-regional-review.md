@@ -12,9 +12,9 @@ the meaning or fluency of a translation.
 
 | Story numbers | Review in all four languages |
 | --- | --- |
-| 01–66, 89 | Narration rewritten against the Hindi manuscript and reference notes checked |
+| 01–69, 89 | Narration rewritten against the Hindi manuscript and reference notes checked |
 | 93 | Closing paragraph rewritten. Opening paragraphs and reference pending |
-| 67–88, 90–92 | Full comparison of narration and reference pending |
+| 70–88, 90–92 | Full comparison of narration and reference pending |
 
 For each story compare the narrator, speaker, action, sequence and concluding
 point with the manuscript. Check names, idioms and reference descriptions in
@@ -75,6 +75,12 @@ the divine appearance and conch touch, and Prahlada asking for freedom from
 desire before seeking release for the father who persecuted him. Rewrote all
 four editions to correct changed subjects, the conch and cheek, speaker intent,
 kinship and outcomes while retaining the cited Bhagavata passage coordinates.
+
+For 67–69 the comparison covered Ambarisha preserving both the Ekadashi parana
+and his guest's meal, Bali offering his head for Vamana's third step, and
+Narada identifying the devotional absence behind Vyasa's dissatisfaction.
+Rewrote all four editions to correct garbled ritual terms, names, subjects,
+sequence and outcomes while retaining the cited Bhagavata passage coordinates.
 
 ## Conditional and data-driven text
 
