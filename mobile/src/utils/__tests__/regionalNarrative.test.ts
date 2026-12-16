@@ -45,14 +45,15 @@ test.each(languages)('Saturn has a distinct reading and advice for each sixth-ho
   expect(advice.size).toBe(4);
 });
 
+const houses = {
+  gu: ['પહેલા', 'બીજા', 'ત્રીજા', 'ચોથા', 'પાંચમા', 'છઠ્ઠા', 'સાતમા', 'આઠમા', 'નવમા', 'દસમા', 'અગિયારમા', 'બારમા'],
+  kn: ['ಮೊದಲ', 'ಎರಡನೇ', 'ಮೂರನೇ', 'ನಾಲ್ಕನೇ', 'ಐದನೇ', 'ಆರನೇ', 'ಏಳನೇ', 'ಎಂಟನೇ', 'ಒಂಬತ್ತನೇ', 'ಹತ್ತನೇ', 'ಹನ್ನೊಂದನೇ', 'ಹನ್ನೆರಡನೇ'],
+  mr: ['पहिल्या', 'दुसऱ्या', 'तिसऱ्या', 'चौथ्या', 'पाचव्या', 'सहाव्या', 'सातव्या', 'आठव्या', 'नवव्या', 'दहाव्या', 'अकराव्या', 'बाराव्या'],
+  te: ['మొదటి', 'రెండో', 'మూడో', 'నాలుగో', 'ఐదో', 'ఆరో', 'ఏడో', 'ఎనిమిదో', 'తొమ్మిదో', 'పదో', 'పదకొండో', 'పన్నెండో'],
+};
+const houseWord = { gu: 'ભાવ', kn: 'ಭಾವ', mr: 'भाव', te: 'భావ' };
+
 test.each(languages)('Saturn distinguishes all twelve houses across all four strengths in %s', lang => {
-  const houses = {
-    gu: ['પહેલા', 'બીજા', 'ત્રીજા', 'ચોથા', 'પાંચમા', 'છઠ્ઠા', 'સાતમા', 'આઠમા', 'નવમા', 'દસમા', 'અગિયારમા', 'બારમા'],
-    kn: ['ಮೊದಲ', 'ಎರಡನೇ', 'ಮೂರನೇ', 'ನಾಲ್ಕನೇ', 'ಐದನೇ', 'ಆರನೇ', 'ಏಳನೇ', 'ಎಂಟನೇ', 'ಒಂಬತ್ತನೇ', 'ಹತ್ತನೇ', 'ಹನ್ನೊಂದನೇ', 'ಹನ್ನೆರಡನೇ'],
-    mr: ['पहिल्या', 'दुसऱ्या', 'तिसऱ्या', 'चौथ्या', 'पाचव्या', 'सहाव्या', 'सातव्या', 'आठव्या', 'नवव्या', 'दहाव्या', 'अकराव्या', 'बाराव्या'],
-    te: ['మొదటి', 'రెండో', 'మూడో', 'నాలుగో', 'ఐదో', 'ఆరో', 'ఏడో', 'ఎనిమిదో', 'తొమ్మిదో', 'పదో', 'పదకొండో', 'పన్నెండో'],
-  }[lang];
-  const houseWord = { gu: 'ભાવ', kn: 'ಭಾವ', mr: 'भाव', te: 'భావ' }[lang];
   const [seriousness, stinginess, consent, support] = {
     gu: ['ગંભીરતા', 'કંજૂસાઈ', 'સંમતિ', 'સહારો'],
     kn: ['ಗಾಂಭೀರ್ಯ', 'ಜಿಪುಣತನ', 'ಒಪ್ಪಿಗೆ', 'ನೆರವು'],
@@ -67,7 +68,7 @@ test.each(languages)('Saturn distinguishes all twelve houses across all four str
       const core = placement(input)(lang);
       const withFacts = placement({ ...input, ruledHouses: [9, 10], combust: true, retrograde: true })(lang);
       expect(core.lead).toBe(core.quote);
-      expect(core.quote).toContain(houses[house - 1] + ' ' + houseWord);
+      expect(core.quote).toContain(houses[lang][house - 1] + ' ' + houseWord[lang]);
       expect(withFacts.lead.startsWith(core.quote + ' ')).toBe(true);
       expect(withFacts.tend).toBe(core.tend);
       expect(withFacts.lead).toMatch(script[lang]);
@@ -83,6 +84,33 @@ test.each(languages)('Saturn distinguishes all twelve houses across all four str
   }
   expect(quotes.size).toBe(48);
   expect(advice.size).toBe(48);
+});
+
+test.each(languages)('Rahu and Ketu keep one reading per house without modifiers in %s', lang => {
+  const names = { gu: ['રાહુ', 'કેતુ'], kn: ['ರಾಹು', 'ಕೇತು'], mr: ['राहू', 'केतू'], te: ['రాహువు', 'కేతువు'] }[lang];
+  const quotes = new Set<string>();
+  const advice = new Set<string>();
+  for (const graha of ['rahu', 'ketu'] as const) {
+    for (let house = 1; house <= 12; house++) {
+      const input: NarrativeInput = { graha, house, dignity: 'neutral', relation: null, ruledHouses: [], combust: false, retrograde: true };
+      const core = placement(input)(lang);
+      expect(core.lead).toBe(core.quote);
+      expect(core.quote).toContain(names[graha === 'rahu' ? 0 : 1]);
+      expect(core.quote).toContain(houses[lang][house - 1] + ' ' + houseWord[lang]);
+      expect(core.quote).toMatch(script[lang]);
+      expect(core.tend).toMatch(script[lang]);
+      if (lang === 'kn') expect(kannadaTextKitSafe(core.lead + core.tend)).toBe(core.lead + core.tend);
+      for (const [dignity, relation] of [['own', null], ['neutral', 'friend'], ['debilitated', null]] as const) {
+        const same = placement({ ...input, dignity, relation })(lang);
+        expect(same.lead).toBe(core.lead);
+        expect(same.tend).toBe(core.tend);
+      }
+      quotes.add(core.quote);
+      advice.add(core.tend);
+    }
+  }
+  expect(quotes.size).toBe(24);
+  expect(advice.size).toBe(24);
 });
 
 test.each(languages)('only applicable modifiers follow the core reading in %s', lang => {
