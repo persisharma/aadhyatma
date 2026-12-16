@@ -7,6 +7,7 @@ on:
   pull_request:
     paths:
       - 'mobile/**'
+      - 'docs/content-parity/regional-*/**'
       - 'docs/content-parity/reader-illustration*.md'
       - 'scripts/verify-kids-story-assets.mjs'
       - 'scripts/r2-*.mjs'
@@ -20,6 +21,7 @@ on:
     branches: [main]
     paths:
       - 'mobile/**'
+      - 'docs/content-parity/regional-*/**'
       - 'docs/content-parity/reader-illustration*.md'
       - 'scripts/verify-kids-story-assets.mjs'
       - 'scripts/r2-*.mjs'
@@ -87,6 +89,10 @@ jobs:
       - name: Ask tests
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: npm run test:ask
+
+      - name: Verify regional editions and reader integration
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: node --import tsx --test --test-concurrency=1 scripts/regionalEdition.test.cjs scripts/regionalProse.test.cjs scripts/bundledRegionalPreview.test.cjs
 
       - name: Production iOS export asset map
         id: ios_export

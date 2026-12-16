@@ -780,7 +780,9 @@ Keep the verse-pill vocabulary consistent across modules — each pill pairs a D
 
 ### Language state (Gita)
 
-The app carries a single reading-language preference (`Lang = 'hi' | 'en' | 'gu' | 'kn' | 'mr' | 'te'`) exposed via a React context (`useGitaLanguage()`). Default `'hi'`, **persisted** in `AsyncStorage` at `@vedansh/language`. The context also carries `regionalLang` (any language except `'en'`), the user's chosen regional script, persisted separately at `@vedansh/regionalLanguage`; it feeds the 2-segment reader toggle (Section 16) and is updated whenever a non-English language is selected (`mobile/src/data/gita/language.tsx`). The same hook is shared across every section — there is no per-section context. The toggle is rendered both on subsection listings (Chapters Index, Section 15) and once per reader in the persistent toggle row (Section 9). On **every** reader — Gita included — the toggle swaps the verse lines in place between Devanagari (`lines[]`/`sanskrit[]`) and the romanization (`linesEn[]`/`transliteration[]`); meaning + commentary follow the same selection. For `gu`/`kn`/`te` **everything renders in the selected script** at runtime (§3.1): verse lines, titles, meaning, and commentary are the Devanagari re-scripted to Gujarati / Kannada / Telugu, except where verified native `meaningGu`/`meaningKn` fields exist (see RULEBOOK §1). `mr` renders the Devanagari verse lines and titles directly and shows the Hindi meaning/commentary until verified native Marathi prose exists (`NativeMeaning.mr`). UI chrome is hand-authored in all six languages (`pick`). Authored narrative content that has no Marathi/Telugu edition yet — kids stories and the Ramayana comic — reads Hindi for `mr` and English for `te` (`storyText`, `comicLanguage`; the comic reader says so with `ComicLanguageNotice`). The daily-verse notification is localized the same way.
+The shared language setting (`@vedansh/language`) defaults to Hindi. Picking an app language in Settings applies it immediately when no reading edits are pending. The reader toggle keeps the chosen regional language (`@vedansh/regionalLanguage`) alongside English. The language sheet also offers a separate verse script, meaning language and Hindi or English fallback. Save persists these choices in `@vedansh/reading-options-v1`. Linking them again restores the app-language default.
+
+The preview uses Gita 2.47. Changing only the meaning keeps the verse in the selected script and shows the language actually used above the gloss. Regional prose uses authored fields first, followed by the offline edition for the matching source pair. The original recitation and romanization remain unchanged.
 
 ---
 
@@ -5336,3 +5338,25 @@ artwork. The entry depicts Shukadeva and Parikshit. Continue uses the saved day'
 The crop registry and source/export provenance live under
 `mobile/assets/library-thumbnails/`. These small crops ship in the app for immediate offline
 display. Reader artwork continues through its own asset manifest.
+
+### Compact reading and calendar journeys (04–12, 14 December 2026)
+
+Home and the tabs keep their existing layout. Settings adds one Backup & restore row below Wishlist. Family data is optional. Show the local file warning, preview, per-chapter position choices and confirmation before restoring.
+
+Reminders leads with the next known scheduled time on the phone. Expand the queue to inspect counts, time ranges and retry controls. Tapping the Panchang city compares the city and phone clocks, then Change city opens the existing picker. Why this date shows the calculation in time order, with rule details on demand. My Vrat keeps compact rows. A timed Ekadashi opens preparation, Vrat and Parana together with the current stage emphasized.
+
+Story shelves retain the cover and add a progress bar only for a saved page. Tap to see the page illustration and choose resume, next unread or restart. The language picker retains quick menu switching. Script, meaning and fallback choices have a Gita 2.47 preview. The Gita and Bhagavatam counter gains Aa for reading size, continuous reading from the current verse, reference copy, notes and focus. Keep an accessible focus exit. Saved verses default to All and retain source filters. Collections and Recent narrow the list. Open private text only in the editor.
+
+Device checks include the location picker transition, file picker cancellation, notification permission loss, sheet keyboard and large text, exact verse on mode change and return after relaunch. See mobile/.maestro/reading-options-and-backup.yaml and mobile/.maestro/panchang-location-smoke.yaml.
+
+#### Review revisions for 04–12
+
+Keep one compact row for each story or saved vrat. Only a tap opens the resume sheet or the three-date Ekadashi detail. Preserve the reviewed story frame, show the active date on a connected timeline, and place the guide and Katha controls together when space allows. The next scheduled alert leads with its clock time. Time ranges and other families expand below it. Show the date rule separately from the timeline, with no research URLs.
+
+Keep one-tap app language selection for the existing settings journey. Show the six choices in a wrapping grid. Keep Save visible for custom settings and Focus visible in reading options. A reader with custom language choices opens a reading-only picker without changing menus. Saved verses can start a collection directly with one existing bookmark. Collection changes preserve private reflections.
+
+#### Card icons and reminder states
+
+City time uses the painted Panchang sun and moon, a phone outline on a tinted circle, and the same right-aligned serif clock for both zones. The date belongs to the selected city. Show the device date too when they differ. The phone label describes the system time zone.
+
+Keep the bell, summary, Manage control and all four rows in place with no reminders, with permission denied and when notifications are scheduled. Use the manuscript, alarm clock, Panchang and sprout artwork in that order. Display saved settings immediately. On means enabled, while Queued requires a future OS request. Japam uses its own permission. Manage opens the existing editors without granting permission or changing preferences. Check changes after returning from alarm settings and editing, disabling or deleting a routine or sankalp.

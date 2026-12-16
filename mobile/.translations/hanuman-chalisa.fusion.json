@@ -13,6 +13,13 @@
   "result": "40/43 confirmed against >=2 sources per language; 3 corrected to the authoritative consensus (chaupai-27, chaupai-35, chaupai-38)",
   "report": "docs/superpowers/specs/2026-06-23-hanuman-chalisa-fusion-confidence-pilot.md"
  },
+ "regional_review": {
+  "date": "2026-12-14",
+  "scope": "Both opening dohas, chaupais 1–40 and closing doha. Original Marathi and Telugu prose from the bundled text and meanings. Published editions for comparison only. Human language review pending.",
+  "mr_sources": ["https://hanumanchalisapdf.in/wp-content/uploads/2026/10/Hanuman-Chalisa-Marathi-Arth-Sahit.pdf", "https://panchangmarathi.com/stotra/hanuman-chalisa"],
+  "te_sources": ["https://hanumanchalisapdf.in/telugu/word-meaning/", "https://hanumanchalisamantra.in/telugu/"],
+  "variants": "Follow the verse for the vajra (5), Rama’s tasks (27), single-minded service (35), and a hundred recitations (38). Keep the testimony of faith in 25."
+ },
  "verses": {
   "opening-doha-1": {
    "claude_gu": "ગુરુના ચરણોની કૃપાથી મનને નિર્મળ કરીને હું શ્રીરામના પવિત્ર યશનું વર્ણન કરું છું, જે ધર્મ, અર્થ, કામ અને મોક્ષ આપનારા છે.",

@@ -1,3 +1,4 @@
+import { DateExplanation } from './study/CalendarPanels';
 import React, { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { useTheme } from '@/theme/ThemeContext';
@@ -79,7 +80,8 @@ export default function VratOccasion({ rule, item, summary, stack, now, children
       {canRead ? button('vrat-katha', t('कथा पढ़ें', 'Read katha'), () => onKatha(rule, item.date), true)
         : button('vrat-details', t('विवरण', 'Details'), detail, true)}
     </View>
-    {expanded && reason && <Text accessibilityLiveRegion="polite" style={{ fontFamily: body, fontSize: 15 * factor,
-      lineHeight: 25 * factor, color: colors.ink }}>{reason}</Text>}
+    {expanded && reason && <DateExplanation {...{rule,item,p,place}} close={()=>setExpanded(false)}
+      label={canRead?t('कथा पढ़ें','Read katha'):t('विवरण','Details')}
+      open={()=>{setExpanded(false); if(canRead) onKatha(rule,item.date); else detail()}}/>}
   </View>;
 }

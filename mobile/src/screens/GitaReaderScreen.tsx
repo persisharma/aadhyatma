@@ -1,6 +1,10 @@
+import { regionalMeanings } from '@/utils/regionalMeanings';
+import {Continuous,ReadingTools} from '@/components/study/ReadingTools';
+import {useCopy} from '@/components/study/Panel';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   FlatList,
+  Pressable,
   NativeScrollEvent,
   NativeSyntheticEvent,
   StyleSheet,
@@ -26,7 +30,7 @@ import JumpToStartButton from '@/components/JumpToStartButton';
 import GitaVersePage from '@/components/GitaVersePage';
 import NextChapterCard from '@/components/NextChapterCard';
 import PrevChapterCard from '@/components/PrevChapterCard';
-import LanguageToggle from '@/components/LanguageToggle';
+import ReaderLanguage from '@/components/study/ReaderLanguage';
 import ReadingPositionNotice from '@/components/ReadingPositionNotice';
 import ReadingProgressBar from '@/components/ReadingProgressBar';
 import AddToRoutineButton from '@/components/AddToRoutineButton';
@@ -67,7 +71,8 @@ const DOT_COUNT = 5;
 
 export default function GitaReaderScreen({ navigation, route }: Props) {
   const { colors, typography } = useTheme();
-  const { lang } = useGitaLanguage();
+  const { lang, reading } = useGitaLanguage();
+  const [languageOpen,setLanguageOpen]=useState(false);
   const { addBookmark, removeBookmark, isBookmarked, bookmarks } = useBookmarks();
   const citation = useIsCitationVisit();
   const { setProgress } = useReadingProgress(route.params?.initialIndex ?? 0, route.params?.openedBeforeHydration);
@@ -126,6 +131,10 @@ export default function GitaReaderScreen({ navigation, route }: Props) {
   const listRef = useRef<FlatList<FlatListItem>>(null);
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
   const hasNavigatedRef = useRef(false);
+  const t=useCopy();
+  const [tools,showTools]=useState(false);
+  const [focus,setFocus]=useState(false);
+  const [flow,setFlow]=useState(false);
   const [jumpVisible, setJumpVisible] = useState(false);
   const jumpVisibleRef = useRef(false);
   const transitionTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -136,6 +145,7 @@ export default function GitaReaderScreen({ navigation, route }: Props) {
   // Called before the null-chapter early return below, so hook order stays stable;
   // with no chapter it simply has zero pages to speak.
   const { readAloud, autoSlide } = useReaderPlayback({
+    reading,
     sourceId,
     data,
     offset,
@@ -153,8 +163,8 @@ export default function GitaReaderScreen({ navigation, route }: Props) {
       updatedAt: Date.now(),
     });
   }, [chapter, currentIndex, setProgress, sourceId]);
-  useReadDwell(sourceId, chapter?.chapter, chapter && !jumpVisible ? currentIndex : -1);
-  useReadingComplete(chapter && !jumpVisible ? currentIndex : -1, verseCount, initialIndex);
+  useReadDwell(sourceId, chapter?.chapter, chapter && !jumpVisible && !tools && !languageOpen ? currentIndex : -1);
+  useReadingComplete(chapter && !jumpVisible && !tools && !languageOpen ? currentIndex : -1, verseCount, initialIndex);
 
   const viewabilityConfig = useRef({ itemVisiblePercentThreshold: 60 }).current;
 
@@ -280,6 +290,9 @@ export default function GitaReaderScreen({ navigation, route }: Props) {
   return (
     <View style={[styles.root, { backgroundColor: colors.parchment }]}>
       <SafeAreaView style={styles.safe} edges={['top', 'left', 'right', 'bottom']}>
+        {focus?<Pressable onPress={()=>setFocus(false)} testID="exit-focus" accessibilityRole="button" style={{minHeight:48,alignItems:'center',justifyContent:'center'}}>
+          <Text style={{...typography.practiceItemTitle,color:colors.saffronDeep}}>{t('exitFocus')} · {currentIndex+1}/{verseCount}</Text>
+        </Pressable>:<>
         <ReaderHeader
           title={topTitle}
           onBack={() => navigation.goBack()}
@@ -287,30 +300,39 @@ export default function GitaReaderScreen({ navigation, route }: Props) {
           // The shared counter opens Gita's own chapter + verse picker.
           sideWidth={60}
           right={
+            <View style={{flexDirection:'row',alignItems:'center'}}>
+            <Pressable accessibilityRole="button" accessibilityLabel={t('options')} testID="reading-options"
+              onPress={()=>{if(hasNavigatedRef.current)return;autoSlide.stop();readAloud.stop();jumpVisibleRef.current=true;showTools(true)}}
+              style={{minWidth:44,minHeight:48,alignItems:'center',justifyContent:'center'}}>
+              <Text style={{...typography.readerTitle,color:colors.saffronDeep}}>Aa</Text>
+            </Pressable>
             <ReaderPageCounter testID="gita-jump-trigger" current={currentIndex + 1} total={verseCount} onPress={openJump}
               accessibilityLabel={pick(lang, JUMP_LABEL)} accessibilityValueText={chapter.verses[currentIndex].scriptureRef ?? `${chapter.chapter}.${currentIndex + 1}`} />
+            </View>
           }
         />
 
         {!citation && <ReadingPositionNotice />}
         <ReadingProgressBar current={currentIndex + 1} total={verseCount} />
 
-        <View style={styles.toggleRow}>
+        {!flow&&<View style={styles.toggleRow}>
           {/* स्वतः pinned top-left, inline — the app-wide auto-slide placement.
               The toggle group stays centred; सुनें is pinned right (design.md §85/§56.2). */}
           <View style={styles.autoSlideSlot}>
             <AutoSlideButton control={autoSlide} floating={false} />
           </View>
-          <LanguageToggle />
+          <ReaderLanguage pause={() => { autoSlide.stop(); readAloud.stop(); }}
+            onVisibilityChange={open => { jumpVisibleRef.current = open; setLanguageOpen(open); }} />
           <AddToRoutineButton sourceId={sourceId} chapter={chapter.chapter} />
           {/* Pinned to the right edge so the toggle group stays centred; the read-aloud
               pill (▶ + "सुनें") sits inline with the toggle, clear of the progress bar. */}
           <View style={styles.readAloudSlot}>
             <ReadAloudButton control={readAloud} />
           </View>
-        </View>
-
+        </View>}
+        </>}
         <View style={styles.listContainer}>
+          {flow?<Continuous verses={chapter.verses} sourceId={sourceId} index={currentIndex} width={width} change={setCurrentIndex}/>:<>
           <FlatList
             CellRendererComponent={autoSlide.Cell}
             ref={listRef}
@@ -344,7 +366,7 @@ export default function GitaReaderScreen({ navigation, route }: Props) {
                   verse={item}
                   sourceId={sourceId}
                   width={width}
-                  topActions={
+                  topActions={!focus&&
                     <>
                       <BookmarkButton
                         isBookmarked={isBookmarked(bookmarkId)}
@@ -380,6 +402,7 @@ export default function GitaReaderScreen({ navigation, route }: Props) {
                               linesEn: [...item.transliteration],
                               meaningHi: item.meaningHi,
                               meaningEn: item.meaningEn,
+                              ...regionalMeanings(item),
                             },
                             lang
                           );
@@ -392,7 +415,7 @@ export default function GitaReaderScreen({ navigation, route }: Props) {
             }}
             extraData={listExtraData}
             horizontal
-            scrollEnabled={!jumpVisible}
+            scrollEnabled={!jumpVisible&&!tools}
             pagingEnabled
             showsHorizontalScrollIndicator={false}
             initialNumToRender={1}
@@ -404,12 +427,12 @@ export default function GitaReaderScreen({ navigation, route }: Props) {
             onScroll={handleScroll}
             scrollEventThrottle={16}
             getItemLayout={getItemLayout}
-            initialScrollIndex={initialIndex + offset}
+            initialScrollIndex={currentIndex + offset}
             onScrollToIndexFailed={() => undefined}
             style={styles.list}
           />
-          {currentIndex > 0 && <JumpToStartButton onPress={goToStart} lang={lang} />}
-          <View style={styles.dotsOverlay}>
+          {!focus&&currentIndex > 0 && <JumpToStartButton onPress={goToStart} lang={lang} />}
+          {!focus&&<View style={styles.dotsOverlay}>
             <View style={styles.dots}>
               {dotStyles.map((isCurrent, i) => (
                 <View
@@ -422,9 +445,14 @@ export default function GitaReaderScreen({ navigation, route }: Props) {
                 />
               ))}
             </View>
-          </View>
+          </View>}
+          </>}
         </View>
       </SafeAreaView>
+      {tools&&<ReadingTools verses={chapter.verses} index={currentIndex} sourceId={sourceId} chapter={chapter.chapter}
+        book={contentByLang(lang,isBhagavatam?bhagavatamTitleHi:gitaTitleHi,isBhagavatam?bhagavatamTitleEn:gitaTitleEn)}
+        flow={flow} setFlow={setFlow} close={()=>{jumpVisibleRef.current=false;showTools(false)}}
+        focus={()=>{jumpVisibleRef.current=false;showTools(false);setFocus(true)}}/>}
       {jumpVisible && <GitaVerseJumpSheet chapter={chapter.chapter} chapters={jumpChapters}
         verse={chapter.verses[currentIndex].number} onClose={closeJump} onOpen={jumpToVerse} />}
     </View>

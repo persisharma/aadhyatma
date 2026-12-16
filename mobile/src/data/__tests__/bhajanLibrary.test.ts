@@ -168,3 +168,22 @@ test('the shipped shelf groups every visible bhajan exactly once', () => {
   const grouped = groupBhajanShelf(visible).flatMap((g) => g.entries.map((e) => e.id));
   assert.deepEqual(grouped.sort(), visible.map((e) => e.id).sort());
 });
+
+test('the shortest eight bhajans have all four authored regional meanings', () => {
+  const completed = [
+    'ganesh-sharanam', 'jai-jai-radha-raman-hari-bol', 'shri-krishna-govind-hare-murari',
+    'hari-sundar-nand-mukund', 'aaj-biraj-mein-hori-re-rasiya', 'jay-jay-bhairavi',
+    'raghupati-raghav-rajaram', 'sundar-te-dhyan',
+  ];
+  for (const id of completed) {
+    const payload = getBhajan(id);
+    assert.ok(payload);
+    for (const verse of payload.verses) {
+      assert.match(verse.meaningGu ?? '', /[઀-૿]/);
+      assert.match(verse.meaningKn ?? '', /[ಀ-೿]/);
+      assert.match(verse.meaningMr ?? '', /[ऀ-ॿ]/);
+      assert.notEqual(verse.meaningMr, verse.meaningHi);
+      assert.match(verse.meaningTe ?? '', /[ఀ-౿]/);
+    }
+  }
+});

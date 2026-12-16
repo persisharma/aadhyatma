@@ -1,3 +1,4 @@
+import { regionalMeanings } from '@/utils/regionalMeanings';
 import AppIcon from '@/components/AppIcon';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -27,7 +28,7 @@ import { useReadDwell } from './_useReadDwell';
 import { useReadingComplete } from './_useReadingComplete';
 import BookmarkButton from '@/components/BookmarkButton';
 import ShareButton from '@/components/ShareButton';
-import LanguageToggle from '@/components/LanguageToggle';
+import ReaderLanguage from '@/components/study/ReaderLanguage';
 import ReaderControlRow from '@/components/ReaderControlRow';
 import ReadingProgressBar from '@/components/ReadingProgressBar';
 import AddToRoutineButton from '@/components/AddToRoutineButton';
@@ -52,7 +53,7 @@ const DOT_COUNT = 5;
 
 export default function ChalisaReaderScreen({ navigation, route }: Props) {
   const { colors } = useTheme();
-  const { lang } = useGitaLanguage();
+  const { lang, reading } = useGitaLanguage();
   const { addBookmark, removeBookmark, isBookmarked, bookmarks } = useBookmarks();
   const { setProgress } = useReadingProgress(route.params?.initialIndex ?? 0);
   const { share, busy: shareBusy } = useShare();
@@ -86,6 +87,7 @@ export default function ChalisaReaderScreen({ navigation, route }: Props) {
 
   // Flat reader: list index === verse index, so no offset.
   const { readAloud, autoSlide } = useReaderPlayback({
+    reading,
     sourceId: chalisaId,
     data: verses,
     offset: 0,
@@ -237,7 +239,7 @@ export default function ChalisaReaderScreen({ navigation, route }: Props) {
 
         <ReaderControlRow leading={<AutoSlideButton control={autoSlide} floating={false} />}
           trailing={<ReadAloudButton control={readAloud} />}>
-          <LanguageToggle />
+          <ReaderLanguage pause={jump.onOpen} />
           <AddToRoutineButton sourceId={chalisaId} />
         </ReaderControlRow>
 
@@ -350,8 +352,7 @@ export default function ChalisaReaderScreen({ navigation, route }: Props) {
                             linesEn: [...item.linesEn],
                             meaningHi: item.meaningHi,
                             meaningEn: item.meaningEn,
-                            meaningGu: item.meaningGu,
-                            meaningKn: item.meaningKn,
+                            ...regionalMeanings(item),
                           },
                           lang
                         );

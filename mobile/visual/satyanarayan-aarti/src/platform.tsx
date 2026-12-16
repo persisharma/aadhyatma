@@ -9,6 +9,8 @@ export const LANGUAGES = [
  { value:'en',script:'latin',nativeLabel:'English',shortLabel:'En',a11yLabel:'English' },
  { value:'gu',script:'gujarati',nativeLabel:'ગુજરાતી',shortLabel:'ગુ',a11yLabel:'Gujarati' },
  { value:'kn',script:'kannada',nativeLabel:'ಕನ್ನಡ',shortLabel:'ಕನ',a11yLabel:'Kannada' },
+ { value:'mr',script:'devanagari',nativeLabel:'मराठी',shortLabel:'मरा',a11yLabel:'Marathi' },
+ { value:'te',script:'telugu',nativeLabel:'తెలుగు',shortLabel:'తె',a11yLabel:'Telugu' },
 ];
 export function PreviewLanguage({children}:{children:React.ReactNode}) {
  const [lang,setLang] = useState(initial);
@@ -16,6 +18,7 @@ export function PreviewLanguage({children}:{children:React.ReactNode}) {
 }
 export const useGitaLanguage = () => useContext(Context);
 export const useFontScale = () => ({ scale:params.get('size') || 'M', factor:params.get('size')==='L'?1.15:1,isLoading:false });
+export const SafeAreaInsetsContext = createContext({ top: 0, bottom: 0, left: 0, right: 0 });
 export const useSafeAreaInsets = () => ({top:0,bottom:0,left:0,right:0});
 export const SafeAreaView = ({children,edges,...props}:any) => <View {...props}>{children}</View>;
 export const storage = { getItem:async(key:string)=>localStorage.getItem(key),setItem:async(key:string,value:string)=>localStorage.setItem(key,value),removeItem:async(key:string)=>localStorage.removeItem(key) };

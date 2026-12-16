@@ -78,6 +78,10 @@ test('Panchang location picker updates its festival card and queued alert togeth
       await act(async () => item.props.onPress());
     };
     await tap('Location: Ujjain');
+    await tap('Change city');
+    // Simulate UIKit finishing the first sheet before opening the picker.
+    const dismiss=tree.root.findAll(n=>typeof n.props.onDismiss==='function'&&n.props.visible===false)[0];
+    if(dismiss)await act(async()=>dismiss.props.onDismiss());
     const picker = tree.root.findByType(LocationPickerModal);
     await act(async () => picker.findByType(TextInput).props.onChangeText('Guwahati'));
     await tap('Guwahati');
@@ -107,7 +111,9 @@ test('Panchang location picker updates its festival card and queued alert togeth
     expect(mockNavigator.navigate).toHaveBeenCalledWith('ObservanceDetail', {
       ruleId: 'holi', dateMs: new Date(2027, 2, 23).getTime(),
     });
-    expect(notice()?.trigger.date.getDate()).toBe(23);
+    // The chosen city's 07:30 is still the previous evening in New York.
+    // Assert the complete instant independently of the code under test.
+    expect(notice()?.trigger.date.toISOString()).toBe('2027-03-23T02:00:00.000Z');
     expect(notice()?.content.body).toContain('Guwahati');
     expect(mockQueue.has('festive-reminder:holi:2027-03-22')).toBe(false);
   } finally {

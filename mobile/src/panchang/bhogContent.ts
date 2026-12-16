@@ -451,8 +451,9 @@ export function getBhogForVidhi(vidhiId: string): BhogContentEntry | null {
     if (!entry.titleHi.trim() || !entry.titleEn.trim()) throw new Error(`bhogContent: ${entry.id} has no title`);
     if (entry.observanceIds.length === 0) throw new Error(`bhogContent: ${entry.id} has no observance`);
     if (entry.offerings.length === 0) throw new Error(`bhogContent: ${entry.id} has no offering`);
-    if (entry.source.referenceUrls.length < 2) throw new Error(`bhogContent: ${entry.id} needs >=2 sources`);
-    if (!entry.source.verificationNote.trim()) throw new Error(`bhogContent: ${entry.id} has no verification note`);
+    // Metro omits review-only data from the shipped module.
+    if (entry.source !== null && entry.source.referenceUrls.length < 2) throw new Error(`bhogContent: ${entry.id} needs >=2 sources`);
+    if (entry.source !== null && !entry.source.verificationNote.trim()) throw new Error(`bhogContent: ${entry.id} has no verification note`);
     if (Boolean(entry.paranaMealHi?.trim()) !== Boolean(entry.paranaMealEn?.trim())) {
       throw new Error(`bhogContent: ${entry.id} has a one-sided parana meal`);
     }

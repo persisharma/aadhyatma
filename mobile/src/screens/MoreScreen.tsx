@@ -1,4 +1,5 @@
 import { useRatingShare } from '@/utils/useRatingShare';
+import {copy as settingsCopy} from '@/components/study/copy';
 import React, { useCallback, useRef, useState } from 'react';
 import { Alert, Linking, Modal, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
@@ -67,7 +68,7 @@ function nativeNameFont(lang: Lang, devanagariFallback: string): string {
 }
 
 type RowProps = {
-  icon: MoreIconName;
+  icon: MoreIconName|'backup';
   label: string;
   labelFontFamily: string;
   state?: string;
@@ -106,7 +107,7 @@ function SettingsRow({
       ]}
     >
       <View style={[styles.rowIcon, { backgroundColor: colors.goldTint }]}>
-        <MoreIcon name={icon} />
+        {icon==='backup'?<AppIcon name="download" size={23} color={colors.saffronDeep}/>:<MoreIcon name={icon} />}
       </View>
       <View style={[styles.rowCopy, largeText && styles.rowCopyStacked]}>
         <Text
@@ -372,6 +373,8 @@ export default function MoreScreen({ navigation }: Props) {
                   onPress={() => navigation.navigate('Wishlist')}
                   accessibilityLabel={`Wishlist, ${bookmarks.length} verse${bookmarks.length !== 1 ? 's' : ''} saved`}
                 />
+                <SettingsRow testID="more-backup" icon="backup" label={settingsCopy.backup[lang]} labelFontFamily={labelFont}
+                  onPress={() => navigation.navigate('Backup')} accessibilityLabel={settingsCopy.backup[lang]} />
                 {/* कुल परम्परा (PRD-29 Part B) — the family record; state names
                     the saved kuldev once one is chosen. */}
                 <SettingsRow
@@ -472,6 +475,7 @@ export default function MoreScreen({ navigation }: Props) {
                 <View ref={languageRowRef} collapsable={false}>
                   <SettingsRow
                     first
+                    testID="more-language"
                     icon="language"
                     label={pick(lang, { hi: 'भाषा', en: 'Language', gu: 'ભાષા', kn: 'ಭಾಷೆ', mr: 'भाषा', te: 'భాష' })}
                     labelFontFamily={labelFont}

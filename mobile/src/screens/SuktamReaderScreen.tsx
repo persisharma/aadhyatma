@@ -1,3 +1,4 @@
+import { regionalMeanings } from '@/utils/regionalMeanings';
 import AppIcon from '@/components/AppIcon';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -26,7 +27,7 @@ import { useReadDwell } from './_useReadDwell';
 import { useReadingComplete } from './_useReadingComplete';
 import BookmarkButton from '@/components/BookmarkButton';
 import ShareButton from '@/components/ShareButton';
-import LanguageToggle from '@/components/LanguageToggle';
+import ReaderLanguage from '@/components/study/ReaderLanguage';
 import ReadingProgressBar from '@/components/ReadingProgressBar';
 import AddToRoutineButton from '@/components/AddToRoutineButton';
 import VersePage from '@/components/VersePage';
@@ -47,7 +48,7 @@ const DOT_COUNT = 5;
 
 export default function SuktamReaderScreen({ navigation, route }: Props) {
   const { colors } = useTheme();
-  const { lang } = useGitaLanguage();
+  const { lang, reading } = useGitaLanguage();
   const { addBookmark, removeBookmark, isBookmarked, bookmarks } = useBookmarks();
   const { setProgress } = useReadingProgress(route.params?.initialIndex ?? 0);
   const { share, busy: shareBusy } = useShare();
@@ -67,6 +68,7 @@ export default function SuktamReaderScreen({ navigation, route }: Props) {
 
   // Flat reader: list index === verse index, so no offset.
   const { readAloud, autoSlide } = useReaderPlayback({
+    reading,
     sourceId: suktamId,
     data: verses,
     offset: 0,
@@ -180,7 +182,7 @@ export default function SuktamReaderScreen({ navigation, route }: Props) {
           <View style={styles.autoSlideSlot}>
             <AutoSlideButton control={autoSlide} floating={false} />
           </View>
-          <LanguageToggle />
+          <ReaderLanguage pause={jump.onOpen} />
           <AddToRoutineButton sourceId={suktamId} />
           {/* Keep controls in flow on narrow screens to avoid overlapping routine/listen. */}
           <View style={[styles.readAloudSlot, width < 360 && styles.readAloudSlotNarrow]}>
@@ -236,8 +238,7 @@ export default function SuktamReaderScreen({ navigation, route }: Props) {
                             linesEn: [...item.linesEn],
                             meaningHi: item.meaningHi,
                             meaningEn: item.meaningEn,
-                            meaningGu: item.meaningGu,
-                            meaningKn: item.meaningKn,
+                            ...regionalMeanings(item),
                           },
                           lang
                         );

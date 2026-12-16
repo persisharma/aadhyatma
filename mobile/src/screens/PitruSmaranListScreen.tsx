@@ -1,3 +1,4 @@
+import { useCivilToday } from '@/panchang/useCivilToday';
 import React, { useMemo } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -19,7 +20,6 @@ import {
   relativeDayLabel,
   shortDate,
   shortDateWithYear,
-  startOfLocalDay,
 } from '@/panchang/pitruSmaranDisplay';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
@@ -46,7 +46,7 @@ export default function PitruSmaranListScreen({ navigation }: Props) {
   const { lang } = useGitaLanguage();
   const { entries, isLoading } = usePitruSmaran();
 
-  const today = startOfLocalDay(new Date());
+  const today = useCivilToday();
   const todayMs = today.getTime();
 
   // Annual solves come from the shared cache: warm on the first render when the

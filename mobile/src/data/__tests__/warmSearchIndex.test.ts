@@ -10,6 +10,7 @@ import {
   _resetSearchIndexForTest,
 } from '../searchIndex';
 import { library } from '../texts';
+import { aartiIdByIndex } from '../aarti/ids';
 
 test('Katha payloads load on demand, with a separate indexing step per story', async () => {
   const manifest = require('../katha-vachan/chapters-manifest.json') as { verseCount: number }[];
@@ -150,8 +151,12 @@ test('release snapshot preserves all search fields, rankings, caps and progressi
     const { unpack, createFold } = await import('../searchPostings');
     const chunks = data.chunks.flatMap(chunk => unpack<unknown[]>(chunk()));
     assert.equal(chunks.length, original.verses.length);
-    assert.equal(chunks.filter(Array.isArray).length, original.verses.filter(row =>
-      ['sundarkand', 'ramcharitmanas', 'durga-saptashati-core'].includes(row.sourceId)).length);
+    const shared = new Set([
+      'sundarkand', 'ramcharitmanas', 'durga-saptashati-core', ...aartiIdByIndex,
+      ...library.filter(entry => entry.category === 'chalisa').map(entry => entry.id),
+    ]);
+    assert.deepEqual(chunks.filter(Array.isArray).map(row => row[0]),
+      original.verses.filter(row => shared.has(row.sourceId)).map(row => row.id));
     assert.ok(chunks.some(row => (row as { reuseBody?: boolean }).reuseBody));
     const fold = createFold(data.maps[0]);
     assert.equal(fold('   ' + 'a'.repeat(4096) + '    b '), 'a'.repeat(4096) + ' b');

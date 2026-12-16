@@ -1,5 +1,8 @@
+import {Action,ActionRow,Label,Panel,useCopy} from '@/components/study/Panel';
+import {places,nextUnread} from '@/components/study/localStore';
 import React from 'react';
-import { ScrollView, Text, View } from 'react-native';
+import {useFocusEffect} from '@react-navigation/native';
+import { BackHandler, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import ReaderHeader from '@/components/ReaderHeader';
@@ -18,6 +21,13 @@ export default function KidsStoryDeityScreen({ navigation, route }: NativeStackS
   const { colors, typography, spacing, radii } = useTheme();
   const deity = getStoryDeity(route.params.deityId);
   const stories = storiesForDeity(route.params.deityId);
+  const t=useCopy();
+  const {value}=places.useData();
+  const [selected,select]=React.useState<KidsStory>();
+  const saved=selected&&value?.['story:'+selected.id];
+  const page=selected?.pages.find(p=>p.id===saved?.page);
+  const unread=selected&&nextUnread(selected.pages,saved);
+  const open=(pageId?:string)=>{if(selected){select(undefined);navigation.navigate('KidsStoryReader',{storyId:selected.id,pageId})}};
   const planned = plannedStories.filter(item => item.deityId === route.params.deityId);
   const title = deity ? storyText(deity.name, lang) : pick(lang, { hi: 'कथाएँ', en: 'Stories', gu: 'વાર્તાઓ', kn: 'ಕಥೆಗಳು', mr: 'कथा', te: 'కథలు' });
   const pageLabel = pick(lang, { hi: 'पृष्ठ', en: 'pages', gu: 'પાનાં', kn: 'ಪುಟಗಳು', mr: 'पाने', te: 'పేజీలు' });
@@ -33,10 +43,32 @@ export default function KidsStoryDeityScreen({ navigation, route }: NativeStackS
     mr: `${age}+ वय · ${count} चित्र-पाठ`,
     te: `${age}+ వయస్సు · ${count} చిత్ర పఠనాలు`,
   });
+  useFocusEffect(React.useCallback(()=>{
+    if(!selected || !page)return;
+    const handler=BackHandler.addEventListener('hardwareBackPress',()=>{select(undefined);return true});
+    return ()=>handler.remove();
+  },[selected,page]));
   const renderStory = (story: KidsStory, form?: NavadurgaReading) => {
     const storyTitle = storyText(story.title, lang);
     const day = form ? pick(lang, { hi: `दिन ${form.day}`, en: `Day ${form.day}`, gu: `દિવસ ${form.day}`, kn: `ದಿನ ${form.day}`, mr: `दिवस ${form.day}`, te: `రోజు ${form.day}` }) : undefined;
-    const meta = `${story.pages.length} ${pageLabel}`;
+    const index=story.pages.findIndex(p=>p.id===value?.['story:'+story.id]?.page);
+    const meta = index>=0?`${t('resume')} · ${index+1}\u00a0/\u00a0${story.pages.length}` : `${story.pages.length} ${pageLabel}`;
+    if(selected?.id===story.id && page && index>=0) return (
+      <View key={story.id}>
+       <Panel selected>
+        <View style={{width:'100%',maxWidth:260,alignSelf:'center',borderRadius:radii.md}}><KidsStoryArt art={page.art} label={storyText(page.title,lang)}/></View>
+        <Label accent>{t('resume')}</Label>
+        <Label heading>{storyTitle}</Label>
+        <Label muted>{index+1} / {story.pages.length} · {storyText(page.title,lang)}</Label>
+        <View style={{height:5,borderRadius:3,backgroundColor:colors.goldTint}}>
+          <View style={{height:5,borderRadius:3,backgroundColor:colors.saffronDeep,width:`${100*(index+1)/story.pages.length}%`}}/>
+        </View>
+        <Action icon="forward" testID="resume-story" primary onPress={()=>open(page.id)}>{t('resume')+' · '+(index+1)}</Action>
+        <ActionRow>{unread&&<Action onPress={()=>open(unread.id)}>{t('unread')+' · '+(story.pages.findIndex(p=>p.id===unread.id)+1)}</Action>}
+        <Action onPress={()=>open()}>{t('restart')}</Action></ActionRow>
+       </Panel>
+      </View>
+    );
     return (
       <ListingCard
         key={story.id}
@@ -44,11 +76,11 @@ export default function KidsStoryDeityScreen({ navigation, route }: NativeStackS
         eyebrow={day}
         title={storyTitle}
         description={storyText(story.description, lang)}
-        meta={meta}
+        meta={meta} progress={index>=0?(index+1)/story.pages.length:undefined}
         // The form name stays in the spoken label: the visible eyebrow drops it because the title already leads with it.
         accessibilityLabel={`${day && form ? `${day} · ${storyText(form.name, lang)}. ` : ''}${storyTitle}. ${meta}.`}
         thumbnail={<KidsStoryArt fill art={story.coverArt} label={storyTitle} />}
-        onPress={() => navigation.navigate('KidsStoryReader', { storyId: story.id })}
+        onPress={() => index>=0?select(story):navigation.navigate('KidsStoryReader', { storyId: story.id })}
       />
     );
   };
@@ -57,7 +89,7 @@ export default function KidsStoryDeityScreen({ navigation, route }: NativeStackS
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.parchment }} edges={['top', 'left', 'right']}>
-      <ReaderHeader title={title} onBack={() => navigation.goBack()} variant="index" />
+      <ReaderHeader title={title} onBack={() => selected?select(undefined):navigation.goBack()} variant="index" />
       <View style={{ paddingBottom: spacing.md }}><LanguageToggle /></View>
       <ScrollView testID="kids-story-shelf" contentContainerStyle={{ paddingHorizontal: spacing.readingGutter, paddingBottom: spacing.md, gap: spacing.md }}>
         {count > 0 && <ListingScope testID="kids-story-scope">{scope}</ListingScope>}

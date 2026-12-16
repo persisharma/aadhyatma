@@ -1,3 +1,6 @@
+import {Action,Choices,Label,Sheet,useCopy} from '@/components/study/Panel';
+import {notes,StudyNote,NewCollection} from '@/components/study/StudyNote';
+import {useReadingProgress} from '@/contexts/ReadingProgressContext';
 import { bookmarksReadError } from '@/utils/persistWithRetry';
 import AppIcon from '@/components/AppIcon';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
@@ -23,7 +26,7 @@ import { titleFontByLang } from '@/utils/langType';
 import { formatVishnuLocation } from '@/data/vishnu-sahasranama';
 import { buildBookmarkTarget, chapterFromBookmark, navigateToHomeStackTarget } from '@/navigation/entryRoutes';
 import type { HomeStackParamList, MoreStackParamList, TabParamList } from '@/navigation/types';
-import { browseLibraryCopy, emptySavedHint, emptySavedTitle, savedVersesTitle } from '@/data/wishlistCopy';
+import { browseLibraryCopy, emptySavedHint, emptySavedTitle } from '@/data/wishlistCopy';
 import MoreIcon from '@/components/MoreIcon';
 
 type Props = NativeStackScreenProps<MoreStackParamList, 'Wishlist'> |
@@ -128,8 +131,28 @@ export default function WishlistScreen({ navigation, route }: Props) {
     if (selectedSource !== activeSource) setSelectedSource(activeSource);
     rememberedSource = activeSource;
   }, [selectedSource, activeSource, isLoading, readFailed]);
-  const visibleBookmarks = activeSource === null ? bookmarks
+  const t=useCopy();
+  const {value:entries,failed}=notes.useData();
+  const [editing,edit]=useState<BookmarkRef>();
+  const [creating,setCreating]=useState(false);
+  const [mode,setMode]=useState(0);
+  const [group,setGroup]=useState('');
+  const {progress}=useReadingProgress();
+  const filtered = activeSource === null ? bookmarks
     : bookmarks.filter((bm) => canonicalSourceId(bm.sourceId) === activeSource);
+  const collection=(bm:BookmarkRef)=>entries?.[bm.id]?.collection||'';
+  const counts=new Map<string,number>();
+  for (const bm of filtered) {
+    const name=collection(bm);
+    counts.set(name,(counts.get(name)??0)+1);
+  }
+  const groups=[...counts.keys()];
+  const activeGroup=groups.includes(group)?group:groups[0];
+  const opened=(bm:BookmarkRef)=>{
+    const last=progress[bm.chapter===undefined?bm.sourceId:bm.sourceId+'::'+bm.chapter];
+    return Math.max(last?.verseIndex===bm.verseIndex?last.updatedAt:0,entries?.[bm.id]?.opened??0);
+  };
+  const visibleBookmarks=mode===1?filtered.filter(b=>collection(b)===activeGroup):mode===2?filtered.filter(opened).sort((a,b)=>opened(b)-opened(a)):filtered;
   const allLabel = pick(lang, { hi: 'सभी', en: 'All', gu: 'બધા', kn: 'ಎಲ್ಲಾ', mr: 'सर्व', te: 'అన్నీ' });
   const filters = [
     { id: null, label: allLabel, count: bookmarks.length },
@@ -141,6 +164,7 @@ export default function WishlistScreen({ navigation, route }: Props) {
   const handlePress = (bm: BookmarkRef) => {
     const target = buildBookmarkTarget(bm);
     if (!target) return;
+    void notes.change(bm.id,old=>({...old,opened:Date.now()})).catch(()=>{});
     navigateToHomeStackTarget(rootNav, target);
   };
 
@@ -181,7 +205,7 @@ export default function WishlistScreen({ navigation, route }: Props) {
                 color: colors.ink,
               }}
             >
-              {pick(lang, savedVersesTitle)}
+              {t('saved')}
             </Text>
             <Text
               style={{
@@ -201,6 +225,15 @@ export default function WishlistScreen({ navigation, route }: Props) {
           contentContainerStyle={[styles.scroll, { paddingHorizontal: spacing.xxl }]}
           showsVerticalScrollIndicator={false}
         >
+          {!!bookmarks.length&&<View style={{gap:spacing.sm,marginBottom:spacing.sm}}>
+            <Choices items={[allLabel,t('collections'),t('recent')]} selected={mode} choose={setMode}/>
+            {mode===1&&<>
+              <Choices items={groups.map(g=>(g||t('unfiled'))+' · '+counts.get(g))} selected={groups.indexOf(activeGroup)} choose={i=>setGroup(groups[i])}/>
+              <Action testID="new-collection" disabled={!entries} onPress={()=>setCreating(true)}>{'+ '+t('newCollection')}</Action>
+            </>}
+            {mode===2&&!visibleBookmarks.length&&<Label muted>{t('noneRecent')}</Label>}
+            {failed&&<Label>{t('failed')}</Label>}
+          </View>}
           {!isLoading && sources.size > 1 && (
             <ScrollView
               horizontal
@@ -298,6 +331,7 @@ export default function WishlistScreen({ navigation, route }: Props) {
                     >
                       {contentByLang(lang, bm.previewHi, readableRomanization([bm.previewEn])[0])}
                     </Text>
+                    {!!collection(bm)&&<Text numberOfLines={1} style={{color:colors.saffronDeep}}>{collection(bm)}</Text>}
                     <View style={styles.bmMeta}>
                       <View style={[styles.bmPillWrap, { backgroundColor: 'rgba(184, 98, 27, 0.14)' }]}>
                         <Text style={[styles.bmPillText, { color: colors.saffronDeep }]}>
@@ -309,6 +343,12 @@ export default function WishlistScreen({ navigation, route }: Props) {
                       </Text>
                     </View>
                   </View>
+                </Pressable>
+                <Pressable
+                  accessibilityRole="button" testID={`edit-note-${bm.id}`} accessibilityLabel={t('private')+' · '+getVerseLabel(bm,lang)}
+                  onPress={()=>edit(bm)} style={{minWidth:44,minHeight:48,alignItems:'center',justifyContent:'center'}}>
+                  <AppIcon name="edit" size={20} color={colors.saffronDeep}/>
+                  {!!entries?.[bm.id]?.text&&<Text style={{fontSize:10,color:colors.saffronDeep,textAlign:'center',maxWidth:76}}>{t('private')}</Text>}
                 </Pressable>
                 <Pressable
                   testID={`remove-saved-${bm.id}`}
@@ -327,6 +367,8 @@ export default function WishlistScreen({ navigation, route }: Props) {
         </ScrollView>
       </SafeAreaView>
 
+      {creating&&<NewCollection items={filtered} close={()=>setCreating(false)} created={name=>{setGroup(name);setCreating(false)}}/>}
+      {editing&&<Sheet fullScreen title={t('private')} close={()=>edit(undefined)}><StudyNote reference={getSourceLabel(editing,lang)+' · '+getVerseLabel(editing,lang)} bookmark={editing} close={()=>edit(undefined)} open={handlePress}/></Sheet>}
       <Modal
         visible={pendingRemoveId !== null}
         transparent

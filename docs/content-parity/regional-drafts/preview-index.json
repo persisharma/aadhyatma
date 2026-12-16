@@ -1,0 +1,1874 @@
+{
+  "format": "vedansh-preview-index-v1",
+  "files": {
+    "stuti/durga-kilak-stotram.json": {
+      "source": "fd4776ad5ba1d41830e0586a2c2c579b9aa8074b1f8815f1b159f2e75b4e069b",
+      "sha256": "3196f51b1c76f46f53a1dbbd988399a51c0c4f52202676a118f9856d48e2d05c",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "aarti/hanuman-aarti.json": {
+      "source": "093e2adc83af5adf2f53000bc29b1e9b99e296eb18aa82489639feb7bf76fbf6",
+      "sha256": "49e7736f0f8687aa2d83389838b563162aa3d72626593a8835f68bc15b2c7ab7",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "aarti/jai-ambe-gauri.json": {
+      "source": "e3b14d220955cb3e9d1ccd0f3c4213a47379cee275499236af4d55ccf353b46e",
+      "sha256": "666c2eb38d05ddbbb01e8d4c99448df60f19ecab4853993c3341edcb6ec16116",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "suktam/narayana-suktam.json": {
+      "source": "a7f11b70634af7e4d272899697e6d6675614443d59aa932f120a8e6c2b33e59c",
+      "sha256": "32892a5fa5a4a2b18fcf905ed8ded657e1bb8f7afb3262085e066e7ae57cff80",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "aarti/ekadashi-mata-aarti.json": {
+      "source": "f392f9cac78f0a771916cb3edaf80a2a86163324cd9d25d08b017a53333fcde3",
+      "sha256": "f5243ea310d18656af9ce87c0cd40359e67ae1c535197b65618d7a5fdd40deeb",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "suktam/shri-suktam.json": {
+      "source": "a5d955758e703f3fd63475f7db965a0f7a11a62ea3f787fb49b34f928ed44c03",
+      "sha256": "9c5d644428d31d0a5f764bc19e69a853dbe0204acc628259a686e0bbf90ed842",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "stuti/gopala-stotram.json": {
+      "source": "ddd01b9b03b125937118e51b3b7b5d46c3233f80e8086250e5f7fa8b9c853457",
+      "sha256": "e76a02db3f200962cfbdb923250c3c009c7aadee48e199334434c270aa9175b6",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "stuti/kubera-stotram.json": {
+      "source": "cdbb9ad8a8c268f46cd991ef8dc002e10584b5925ba131f7747ec4c836d12097",
+      "sha256": "56d79c79624914644330a2b7dbe57af36f95ccc42b40eab245ae470cfa8e1de4",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "bhagavatam/reading-01.json": {
+      "source": "db45f0cedf6ce991a22ac1e49838a7a645e04198be1e611545731871c04f44c0",
+      "sha256": "9b65e78678210b2ae9b8589480ba91ebb5aabfa7b3a3727f70c2f3dcbd2c5bf1",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "bhagavatam/reading-02.json": {
+      "source": "8a2eb2c85902163bb87cf6d60558c0e01bdb11fb371d0d8cf8bac38b1b3f8790",
+      "sha256": "661d8f6b09715cbfb498b4b80ee164d800f0710afcead06ddbbaa7cd07d9e3f9",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "bhagavatam/reading-03.json": {
+      "source": "e7324d32c75081ff682dc96c550e8c902f737cb44f69fccb73d58a888a55192b",
+      "sha256": "57c0eeff56ab2b46f5a6bb3ac97dee055a83bf90af327c5fb171b8d9b0571e5c",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "bhagavatam/reading-04.json": {
+      "source": "18ba4c1f437d24feb24ed6119b3d8838fe52f6bbea9ba9b1b50b54024848db59",
+      "sha256": "20e4cd39ea7e60c6ff9af6f34f204f3428999f797797add983cb88d040b3e84c",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "bhagavatam/reading-05.json": {
+      "source": "3ecfcf7ad0a717df87bb9431fcb4d4355cabc989258e6fb95b7e54d4e14d11c5",
+      "sha256": "fcfe7ed87f2bfd7679fbb03ca0d37ffdc2080969f89d93b7a582dfd5081d6e9d",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "bhagavatam/reading-06.json": {
+      "source": "d948b07b2c289ad14bbd57536363a3f8d4c344a3cdd988e3b4bd5ff6865eb584",
+      "sha256": "cb68135cc3074b2d222c284e7c0e0bdb1299a38d784f23f467c38cde433fa881",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "kavacham/durga-kavach.json": {
+      "source": "2f36c6d0e0f6337e65d02eb45da3fdbd89959ba58e3536a5fb12d65c2125949c",
+      "sha256": "90fecd8d74d9602e4994d8ef842e90d3a8993f58349ce538b1bc102d0b0fed4f",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "suktam/purusha-suktam.json": {
+      "source": "93ef7cec4873e7c69e3d2f7b62fb29cdce1924255e3cef5c151c0daaac29b6ae",
+      "sha256": "8c828d5112ccf8ad12d4300837348a33c1af20efc022671c875c4354d357f587",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "bajrang-baan/bajrang-baan.json": {
+      "source": "1295bdd6d00e89161159aee532c9955743e72e7a4af7128a6a630f66c7a3e389",
+      "sha256": "251e161b015d4bc33a3cac76bc952e16f318e684598a9b623bb8f962503dd4b9",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "aarti/jay-adhya-shakti.json": {
+      "source": "57aed6b52979d7ca655d9e76b8d58670af7a800cf1a1be7569cce6e86d2cc1e2",
+      "sha256": "0e1b2ec1effa605ffd9fb696c3e1fea4c7041c2adb5598bc7b78b35b7f81c007",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "stuti/kanakadhara-stotram.json": {
+      "source": "0a542b606f83dcb33abdbb57ed0e085c3f49e267421b09cbd1bf7df52e8ef24e",
+      "sha256": "9eb53adf00d81e9d857bbc52bbee7f6b39033b714573ed7292c5032be7d364de",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "shiva-strotam/chapter-01.json": {
+      "source": "66117073c0c5275bb1d82547a0fd00cd9e57da8cb2f7f271038168df59a378e9",
+      "sha256": "bb48ea467cca82c00cf69846991d9c67162e191fa8315d6e69000b229f70b70c",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "shiva-strotam/chapter-02.json": {
+      "source": "531618f05c59f990ea5238d5bdd1c7e9b4128da375261f0ca4606eff3d02352e",
+      "sha256": "786a95baa3e595169fd5839396012c38f391321f8dd51804d2a98e7752c9dcf9",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "shiva-strotam/chapter-03.json": {
+      "source": "80eff539323f803f83d8c1e4f149320f783216870ce1d64b6a35b54892a57e37",
+      "sha256": "ccfecc1642511ad0ea6035a4d22ab2435ec02d7f9199cdcb26c287ca6c7eab25",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "shiva-strotam/chapter-04.json": {
+      "source": "dda1209140fa02c6b0000b5b2e1f53e7d7924781979d2ff1f8b2c7b4e6f136ac",
+      "sha256": "b1eede36675449459beb7542417bfeb8038538b51b619f34e92466db9519bfd6",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "stuti/durga-saptashati-chapter-6.json": {
+      "source": "c6f2226afd0aa716efbaa2730336338b8642ad6ef4f59b86a4c31f8d16f68d45",
+      "sha256": "277644c3bbe43e00d8ad639d9a420bc3312f24b037fded95496aa643a7daa9b7",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "stuti/durga-argala-stotram.json": {
+      "source": "93b098efca8a1aca7a755bca16de439b641c038e27b25b362495ef73f10bbd94",
+      "sha256": "fb997dc8b48f5d06e2843160dc34b10104df2ff375bdce9059ee05bbd32a099d",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "stuti/durga-saptashati-chapter-7.json": {
+      "source": "1a88a2aad38802126957e0ec856f3885a3211e9933a575dd1ee729494f70d740",
+      "sha256": "545852334580341fb5a0888e519c732ebb47e7888cb8b41eee7cc54161fb6f56",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "ganesh-stotram/chapter-01.json": {
+      "source": "ea3140e46904aaa7b583883645a2b37953522df4c8561c4db7ecc84c517c8587",
+      "sha256": "1f782787ba72060d62525657d2869fc21dab4f23469616df80ce6c88f5d2edf1",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "ganesh-stotram/chapter-02.json": {
+      "source": "388a6076d39958b34432d6ba2e0e2482231739be63bd4856d737a5e5d4505265",
+      "sha256": "4bb984bd077f0b7c25cc3a4db58931adaec0d01604577bedc02d75efb600437b",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "ganesh-stotram/chapter-03.json": {
+      "source": "688bb66f6ce7283a7a53d457ce7843ed16b0bbafc908c8245b5b29313d9add4a",
+      "sha256": "de42e59a7a7ad0da1ff96fa4272c5f8aa56452d07c356239fe9c789f4ee17a50",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "garud-puran/chapter-01.json": {
+      "source": "4b96237edb57a84004c6ce6369a78640fb1e56d3e0532ca4aebe3be0cb200cb6",
+      "sha256": "3dda63944311351ec7f935346b9aa1edc0dfd1993c5a3ef73df19b692eb3ead8",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "garud-puran/chapter-02.json": {
+      "source": "7cd48503247f56241cc84de0a183088b94a424d6db0b5e54341fffcddc4eeda3",
+      "sha256": "21d57bbab653a08537da5ea5e0f7171388453d3d20bafc8804cfca39b58004fe",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "garud-puran/chapter-03.json": {
+      "source": "55e7f344c64103cf6c12ab4b258c9318b59900efbc3e209fedf4a6a5392680ea",
+      "sha256": "961e3f621f3be9ecf538f9d44f53e5e36caa160a9e4b5a5db77dfc076adc239c",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "garud-puran/chapter-04.json": {
+      "source": "9f452b6dc1e22d61f4e73cef2b72317f2c6553d938eb6d217b5435349696b3a0",
+      "sha256": "ca4b7e8d026a0894dec572f366f1dddf07a41126bfacccf3caca1c882be49453",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "garud-puran/chapter-05.json": {
+      "source": "da16a171a0c93d50b00dd60b4fa90f85f3db4764d67b0f95c747869abfe7a000",
+      "sha256": "076a4f66c542095a46b6eaaa474e7e59e3430d9666a0157918ba5da13f4d8684",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "garud-puran/chapter-06.json": {
+      "source": "5ea65606b8124214de6a4ab28762fc51a660ee98a9fc19790f483af7ad9e8325",
+      "sha256": "2645c558c1371183db9ef1154b66021ddb1f03829ed998a8400d3f43c09342a7",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "garud-puran/chapter-07.json": {
+      "source": "fb0f9c9ad8556feec513cc4575f72e6fd76d31e443a4398dd7edce9dc8dbcf85",
+      "sha256": "120c779d5274f239b8092d5f6edfc8fb79f0be01f0e2c72bcfdfb4e087b47d3c",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "garud-puran/chapter-08.json": {
+      "source": "09efaa85e8f764675cc0ed01ac875ac2fad63758f2035a596a10b572fe29151b",
+      "sha256": "10f99079f283acc8fa8896b551e0b895526ab7fde207cb1e2161b886227bd46d",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "garud-puran/chapter-09.json": {
+      "source": "4cc8c2951828209e7fe5ebf2379abd6293409233824d956bb01dd1361025e780",
+      "sha256": "e06732d06628893668145ee0cf56db8cca5fe242c4e3f6c250f5d8f9c7a937f1",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "garud-puran/chapter-10.json": {
+      "source": "ee20c942204950f9360967e2a2ed25ba11d254e67aa9cd22bcd5b197e547814b",
+      "sha256": "08389228e529ba174edbfc805ba5db708dd110d1d6c9c050832436851e7b227a",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "garud-puran/chapter-11.json": {
+      "source": "2b08020e8fa0753276f7902a6e2ee3ca63d3b55b0f0d7e2e88b20b97ffb37fc5",
+      "sha256": "95e14eec1a98ec7634d44ac5da9bfe2332ede7cbdde76e728d5a4b7b2b06e963",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "garud-puran/chapter-12.json": {
+      "source": "dbf0116db3983ef48e82189bcb365d353a050a03ec0a573848d32a61098ae3f1",
+      "sha256": "733919f61755f344d4e57b580de6ea4a375640f09e99966c94bb15edb87211bb",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "stuti/durga-saptashati-chapter-13.json": {
+      "source": "bed9c744f1b272e17288a5207b2124d8ec6a42910620b1a89b3fdb5f121d0971",
+      "sha256": "2c925e9ce92de09aa856e2b527eaa36ff69c7b86f8092733a2282c1ac870dc18",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "suktam/devi-suktam.json": {
+      "source": "d002558d3562e75cf4048527bbff87aa4881f41b0100bf825c37736fddf994b7",
+      "sha256": "a2d0fc8c42becb9b5ea941a4c598a3abd86fd4fcd8d09086d2bda8c2b05aeb3a",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "stuti/aditya-hridayam.json": {
+      "source": "c3752f7e3881755f7a127a561f02f68cd7c266674c59bf232d7d9be67f295ea2",
+      "sha256": "b3b7eb048c3d66e91c14e18fa5a729c6075d63741fc4eea2530be5df4368e61f",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "stuti/durga-saptashati-chapter-10.json": {
+      "source": "41fcb84f4c9aa171e0df42da2ba7f47322ee6c3d2464f8fb317c62ab02c218a8",
+      "sha256": "7a285d37a9b6dda13646363029f0a991e685a7e426a5a505c7d231cfcfada72a",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "japam/japam.json": {
+      "source": "6dcbe784913bdeb64ca72ed2425eea8dd8cf2395d432d9138252df92272611bc",
+      "sha256": "6e7122497df30815a6b6f737046e9f4c9d096cfcf6766112eba384b590cd0729",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "durga-stotram/chapter-01.json": {
+      "source": "840a70e161b3c026857fde3c15fbf026dc341186d9635d4541381c26acbd4078",
+      "sha256": "ec71d9f5178ed01d992a6226aad2ebc98aba6d0b427babd76371975b84fdca8e",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "durga-stotram/chapter-02.json": {
+      "source": "339b67ea2580360215e207e07caf95bf6f32530991100f81d99d9eee36a50e1c",
+      "sha256": "808505ca194c812a6a30801982e01e77b07c515f84e73c0cdf30c7327b132d47",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "durga-stotram/chapter-03.json": {
+      "source": "d1ab0008d04b3ff60ade747791524a6dba95c58a32eb9b49ec4574107fafe557",
+      "sha256": "3b95d2b2cdc71878166c5efa87438a0cb0b19728bb3db27869ae5b9b679df0b1",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "kavacham/rama-raksha-stotra.json": {
+      "source": "2b6470a5fb48041873b73e56a43b654c1d1c8da088259e3e1f53de709ece6e0c",
+      "sha256": "25baafc4f48cb74b1ab5d435e99033c9a514243740a771698abf2aa527187a4a",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "durga-chalisa/durga-chalisa.json": {
+      "source": "63866879ce0e6e800e485ad9139f1c578a8f72d5977316b3b640c46bd231cecb",
+      "sha256": "9a1a22279779a200d7efb14619eef83be26d13c3e189730068b2160fbbdac9cb",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "stuti/durga-saptashati-chapter-12.json": {
+      "source": "f6ccabbdc39dd7f5fb2432d4ff5426edcd85b30d3e7b8fafad97a9c6c268a0c6",
+      "sha256": "0b6dd8b65d62376ae051b24970b2c8838a830876d833a2de723b4977a1575ee3",
+      "parts": [
+        "readings-01.json.gz"
+      ]
+    },
+    "stuti/durga-saptashati-chapter-9.json": {
+      "source": "2cf4f986fb88ef05e0a25db9748500ff7d83b1bc3495329eabbcd77793594765",
+      "sha256": "cd11fa785b38d20958ef605592e1a4a9228b24b4c2f75ba0a2f21d78bf08638d",
+      "parts": [
+        "readings-02.json.gz"
+      ]
+    },
+    "vishnu-chalisa/vishnu-chalisa.json": {
+      "source": "30fe1ef08382717114ed6de99d574dcc3670931c07d0a0ee582bc48c382b9ee0",
+      "sha256": "2d9c458a0c2063e92223aa883c9ca82b09e215606dfe567942787115f37f4761",
+      "parts": [
+        "readings-02.json.gz"
+      ]
+    },
+    "stuti/durga-saptashati-chapter-4.json": {
+      "source": "50a620f21496daf4872558be3586dde8b05fa567a90f6bc17a5f81c1f913a22c",
+      "sha256": "2871ce3e558704fc6a71648f665cbc5541b6210e1635f2b061946e358f6431af",
+      "parts": [
+        "readings-02.json.gz"
+      ]
+    },
+    "khatu-shyam-chalisa/khatu-shyam-chalisa.json": {
+      "source": "1618a50beaad038efb71134a5b63f7927a896554017e749bc646b4bfd575d421",
+      "sha256": "d00513ddb056973a335c21ca5270bc04b24ed697db598d41a301a475bc2fea91",
+      "parts": [
+        "readings-02.json.gz"
+      ]
+    },
+    "santoshi-mata-chalisa/santoshi-mata-chalisa.json": {
+      "source": "5d108a8a13a1d3f0a898761b41fad582c3da425ce3edcbff82154e51eea4ecf8",
+      "sha256": "37e76c4b27f45265ad99ab0cd032b4e011182a57a5984505bb9ad05fa100ec01",
+      "parts": [
+        "readings-02.json.gz"
+      ]
+    },
+    "surya-chalisa/surya-chalisa.json": {
+      "source": "3506b7949df6df2f84e813a78e4f9039067ca69561e24890f7339cd5304bb097",
+      "sha256": "9c186f56afeec5bc5863c63f926bec199fdcebb1a73bcd4609b7ede5c0de1843",
+      "parts": [
+        "readings-02.json.gz"
+      ]
+    },
+    "vaishno-devi-chalisa/vaishno-devi-chalisa.json": {
+      "source": "990f806948d274565e8c6362fb2f67426a92528fc51904a2ee786127accaa3de",
+      "sha256": "92984bbb32265d09b7c14264cbbefb0ef7c0dd902097bbe63782c2e2362fcc22",
+      "parts": [
+        "readings-02.json.gz"
+      ]
+    },
+    "ganesh-chalisa/ganesh-chalisa.json": {
+      "source": "1007334da878d5ff296cd5273c78592f88f43bb64143a6bf620d9a60993b45bd",
+      "sha256": "a3da672300298172f1911ed5e3337772ac16faef4ae05f18d47c67fccbacd276",
+      "parts": [
+        "readings-02.json.gz"
+      ]
+    },
+    "gayatri-chalisa/gayatri-chalisa.json": {
+      "source": "b66d7f42574a0a0c3a734f182a0feb14682efec39570c85e8f65e03310758bbe",
+      "sha256": "2530c2ec87b1478627eba63a63ea8b8365a9147f55f5b33d649b6b67d2c5ea94",
+      "parts": [
+        "readings-02.json.gz"
+      ]
+    },
+    "krishna-chalisa/krishna-chalisa.json": {
+      "source": "8c803d16d6a0004ad0c15cd99c3d02974d7ed99165fcf8af92df5e8a5690917d",
+      "sha256": "6bb4e83e4b5e84b0e8260ae72658e2dd8c68eb17b771682a2073a2ba92ece6f0",
+      "parts": [
+        "readings-02.json.gz"
+      ]
+    },
+    "lakshmi-chalisa/lakshmi-chalisa.json": {
+      "source": "747d9e2a156527610e6eec285d5d21e5be8db304ecfeee0d853061e56192ca74",
+      "sha256": "a22cbb9e4832935f1c4a4cbba674f354b1fa7f855be071bba935dc5bc5d81367",
+      "parts": [
+        "readings-02.json.gz"
+      ]
+    },
+    "radha-chalisa/radha-chalisa.json": {
+      "source": "0cce0c4e1d6e26f4097cf415749b7d6bf7b108317d08bffe8c9cf8df3c92fe21",
+      "sha256": "87cf271772e6239d0c5a9327f3ba4e18653e9e725b549a7d0214a59e51c93558",
+      "parts": [
+        "readings-02.json.gz"
+      ]
+    },
+    "ram-chalisa/ram-chalisa.json": {
+      "source": "17c106805b4661ea5a2c4f245880cd2675d2aecfe4b51250f67aa3936efe28d2",
+      "sha256": "98588c8bb13e49c9620b980f698db60700e1819455f52f62813b0383f99b776a",
+      "parts": [
+        "readings-02.json.gz"
+      ]
+    },
+    "saraswati-chalisa/saraswati-chalisa.json": {
+      "source": "b728b1fc5af0ad19992cbc40fa61e65fa03e262aed489128b96be31622f6ea33",
+      "sha256": "9492e5bda9cadcb0b86582f59b0dd8a93c7bbe75b602162953853dcdb8c67fcf",
+      "parts": [
+        "readings-02.json.gz"
+      ]
+    },
+    "shani-chalisa/shani-chalisa.json": {
+      "source": "a101ba3c1a2a3b2811518401f5e3767b7d379c6849fd6a34ea2a4819043417ac",
+      "sha256": "70496013295fc49b04355ddacd47f00f089e83452b2d95daff2f1cd15a03e79d",
+      "parts": [
+        "readings-02.json.gz"
+      ]
+    },
+    "shiv-chalisa/shiv-chalisa.json": {
+      "source": "9516199b648663a36776ddaff25af015f654bb608f72d8815e5218837d9d2414",
+      "sha256": "fe55aa74ce3a8dafa1c197549e3948b5e6f7b1c697d6c5f36a44abb4ba7d7a87",
+      "parts": [
+        "readings-02.json.gz"
+      ]
+    },
+    "stuti/durga-saptashati-chapter-3.json": {
+      "source": "14a1835f98a5dd539b1e1561397faab00f11a913997150db8c0c24d528a602ef",
+      "sha256": "2080e7b1f3959f71d5e2861ffb519031b0f7c0ba8496b38ef71ec8f23a0f15b3",
+      "parts": [
+        "readings-03.json.gz"
+      ]
+    },
+    "stuti/hanuman-bahuk.json": {
+      "source": "51611d432313addd2567d5b305a8917bb25872e0ceae8a652ffbbb976d2681a5",
+      "sha256": "602906455f469355cceeee574a32b0ca62cb06d3abedab022da4ce226cdb2f74",
+      "parts": [
+        "readings-03.json.gz"
+      ]
+    },
+    "stuti/durga-saptashati-chapter-11.json": {
+      "source": "e83c2551e5cc88971d8d0b48b2f24edda10fea9551dcb36eeb6a55144c7028b3",
+      "sha256": "ccc95e7ae126372abdf3431c04560a919928f57154be1918abd3c79e0d43c152",
+      "parts": [
+        "readings-03.json.gz"
+      ]
+    },
+    "kavacham/durga-devi-kavacham.json": {
+      "source": "2f99c0354d9ef2618c6f32f72b510a787e1e804f2f1828475de49633617db35a",
+      "sha256": "1103dd1fb6295e0856d2623bcf9e83de33fff6ea9280546da957553e9cb667f3",
+      "parts": [
+        "readings-03.json.gz"
+      ]
+    },
+    "kali-chalisa/kali-chalisa.json": {
+      "source": "7b2738dd6c080e4542fde8b7ca2f286ba75fb4bcd623f855ea1792bc828c2b62",
+      "sha256": "5a6984919a0f74528840277b5085af776e89dd740b251a86fe0088296eacea3c",
+      "parts": [
+        "readings-03.json.gz"
+      ]
+    },
+    "stuti/durga-saptashati-chapter-8.json": {
+      "source": "9a01985748256c1b5dbf126d1772f265aae92fd59c5d299ee327024fc49a4382",
+      "sha256": "898b348bd9fccdb7f67cf481b4a8bdc425cc25cfdf06200fcacb5883eb56feab",
+      "parts": [
+        "readings-03.json.gz"
+      ]
+    },
+    "stuti/durga-saptashati-chapter-2.json": {
+      "source": "592c9d4970313172135d23bb634dc7b12cded62af45e3972416ed0c33ce0e316",
+      "sha256": "de3bae6fa93dca4acc4c5b73f51a3046cfa000edae2612c99e459a9827f03229",
+      "parts": [
+        "readings-03.json.gz"
+      ]
+    },
+    "stuti/durga-saptashati-chapter-1.json": {
+      "source": "6008da751edb9914a6024ec4ac4aca599deba731867073ab120fe4bef8d78b1c",
+      "sha256": "7d285845c080b8fb53f95b6fff80b426e63a54cee94ac486231f967e175ad582",
+      "parts": [
+        "readings-03.json.gz"
+      ]
+    },
+    "stuti/durga-saptashati-chapter-5.json": {
+      "source": "4a906d8b1baf8db395442254a1388e60af8ee289140eb877e4e945bafb9a22a3",
+      "sha256": "edd0e9c710ae06f60782bfc7778b16c903020308ae507c20552f7ff661101293",
+      "parts": [
+        "readings-03.json.gz"
+      ]
+    },
+    "gita-saar/meanings.json": {
+      "source": "7ffcfe773e0c23314ae08ada7cb307c198446162b601b4dae9b5d5507176ce3e",
+      "sha256": "36696881f9fcfeefee52430a821612215b9cd4e5c5019da4d8406e1d4feff253",
+      "parts": [
+        "readings-03.json.gz"
+      ],
+      "ids": {
+        "0": "saar-true-prema-6-32",
+        "1": "saar-true-prema-12-13",
+        "2": "saar-true-prema-12-14",
+        "3": "saar-true-prema-12-15",
+        "4": "saar-true-prema-12-16",
+        "5": "saar-true-prema-12-17",
+        "6": "saar-true-prema-12-18",
+        "7": "saar-true-prema-12-19",
+        "8": "saar-true-prema-12-20",
+        "9": "saar-true-prema-7-17",
+        "10": "saar-true-prema-10-9",
+        "11": "saar-true-prema-10-10",
+        "12": "saar-true-prema-3-30",
+        "13": "saar-true-prema-9-26",
+        "14": "saar-true-prema-17-20",
+        "15": "saar-true-prema-9-29",
+        "16": "saar-true-prema-18-64",
+        "17": "saar-true-prema-18-65",
+        "18": "saar-true-prema-18-66",
+        "27": "saar-shok-2-11",
+        "28": "saar-shok-2-12",
+        "29": "saar-shok-2-13",
+        "30": "saar-shok-2-20",
+        "31": "saar-shok-2-22",
+        "32": "saar-shok-2-25",
+        "33": "saar-shok-2-27",
+        "34": "saar-shok-2-28",
+        "35": "saar-shok-2-30",
+        "36": "saar-krodh-2-62",
+        "37": "saar-krodh-2-63",
+        "38": "saar-krodh-3-36",
+        "39": "saar-krodh-3-37",
+        "40": "saar-krodh-3-41",
+        "41": "saar-krodh-3-43",
+        "42": "saar-krodh-5-23",
+        "43": "saar-krodh-16-21",
+        "44": "saar-krodh-16-22",
+        "45": "saar-karma-2-47",
+        "46": "saar-karma-2-48",
+        "47": "saar-karma-2-50",
+        "48": "saar-karma-3-8",
+        "49": "saar-karma-3-19",
+        "50": "saar-karma-3-20",
+        "51": "saar-karma-3-21",
+        "52": "saar-karma-3-25",
+        "53": "saar-karma-18-45",
+        "54": "saar-karma-18-46",
+        "55": "saar-karma-18-47",
+        "56": "saar-karma-18-48",
+        "57": "saar-guna-14-5",
+        "58": "saar-guna-14-6",
+        "59": "saar-guna-14-7",
+        "60": "saar-guna-14-8",
+        "61": "saar-guna-14-9",
+        "62": "saar-guna-14-10",
+        "63": "saar-guna-14-11",
+        "64": "saar-guna-14-12",
+        "65": "saar-guna-14-13",
+        "66": "saar-guna-14-17",
+        "67": "saar-guna-14-20",
+        "68": "saar-guna-17-2",
+        "69": "saar-man-6-5",
+        "70": "saar-man-6-6",
+        "71": "saar-man-6-16",
+        "72": "saar-man-6-17",
+        "73": "saar-man-6-26",
+        "74": "saar-man-6-33",
+        "75": "saar-man-6-34",
+        "76": "saar-man-6-35",
+        "77": "saar-man-6-36",
+        "78": "saar-sanshay-2-7",
+        "79": "saar-sanshay-3-35",
+        "80": "saar-sanshay-4-40",
+        "81": "saar-sanshay-4-41",
+        "82": "saar-sanshay-4-42",
+        "83": "saar-sanshay-6-33",
+        "84": "saar-sanshay-6-34",
+        "85": "saar-sanshay-18-63",
+        "86": "saar-sanshay-18-73",
+        "87": "saar-sharanagati-4-39",
+        "88": "saar-sharanagati-17-3",
+        "89": "saar-sharanagati-7-14",
+        "90": "saar-sharanagati-9-30",
+        "91": "saar-sharanagati-9-31",
+        "92": "saar-sharanagati-9-22",
+        "93": "saar-sharanagati-12-6",
+        "94": "saar-sharanagati-12-7",
+        "95": "saar-sharanagati-9-34",
+        "96": "saar-sharanagati-18-62",
+        "97": "saar-sharanagati-18-66",
+        "98": "saar-sthitaprajna-2-54",
+        "99": "saar-sthitaprajna-2-55",
+        "100": "saar-sthitaprajna-2-56",
+        "101": "saar-sthitaprajna-2-57",
+        "102": "saar-sthitaprajna-2-58",
+        "103": "saar-sthitaprajna-2-64",
+        "104": "saar-sthitaprajna-2-66",
+        "105": "saar-sthitaprajna-2-70",
+        "106": "saar-sthitaprajna-2-71",
+        "107": "saar-sthitaprajna-2-72",
+        "108": "saar-kamna-santosh-3-37",
+        "109": "saar-kamna-santosh-3-39",
+        "110": "saar-kamna-santosh-3-41",
+        "111": "saar-kamna-santosh-5-22",
+        "112": "saar-kamna-santosh-5-21",
+        "113": "saar-kamna-santosh-6-4",
+        "114": "saar-kamna-santosh-2-71",
+        "115": "saar-kamna-santosh-2-70",
+        "116": "saar-kamna-santosh-16-21",
+        "125": "saar-atma-2-17",
+        "126": "saar-atma-2-18",
+        "127": "saar-atma-2-19",
+        "128": "saar-atma-2-20",
+        "129": "saar-atma-2-22",
+        "130": "saar-atma-2-23",
+        "131": "saar-atma-2-24",
+        "132": "saar-atma-2-25",
+        "133": "saar-atma-8-5",
+        "134": "saar-atma-8-6",
+        "135": "saar-atma-15-7",
+        "136": "saar-akela-6-30",
+        "137": "saar-akela-6-31",
+        "138": "saar-akela-10-20",
+        "139": "saar-akela-15-15",
+        "140": "saar-akela-18-61",
+        "141": "saar-akela-10-41",
+        "142": "saar-akela-9-29",
+        "143": "saar-akela-9-22",
+        "144": "saar-daivi-16-1",
+        "145": "saar-daivi-16-2",
+        "146": "saar-daivi-16-3",
+        "147": "saar-daivi-13-8",
+        "148": "saar-daivi-13-9",
+        "149": "saar-daivi-13-10",
+        "150": "saar-daivi-13-11",
+        "151": "saar-daivi-17-14",
+        "152": "saar-daivi-17-15",
+        "153": "saar-daivi-17-16",
+        "154": "saar-dhyan-6-10",
+        "155": "saar-dhyan-6-11",
+        "156": "saar-dhyan-6-12",
+        "157": "saar-dhyan-6-13",
+        "158": "saar-dhyan-6-14",
+        "159": "saar-dhyan-6-15",
+        "160": "saar-dhyan-6-19",
+        "161": "saar-dhyan-6-20",
+        "162": "saar-dhyan-6-21",
+        "163": "saar-dhyan-6-22",
+        "164": "saar-dhyan-6-23",
+        "165": "saar-dhyan-6-16",
+        "166": "saar-dhyan-6-17",
+        "167": "saar-dhyan-17-8",
+        "168": "saar-dhyan-17-9",
+        "169": "saar-dhyan-17-10"
+      }
+    },
+    "vishnu-sahasranama/chapter-01.json": {
+      "source": "98a93a5091e917f3939a218c2e5dcc401487948588aa6278f32b81da986a6eed",
+      "sha256": "f31cdf0381ef25d6c9b24064016c1964cec954edef6281f778b881f1df170fcc",
+      "parts": [
+        "readings-04.json.gz"
+      ]
+    },
+    "vishnu-sahasranama/chapter-02.json": {
+      "source": "c322b6521eeed03362186c17051e6a23f949002d0c9bde5fd8caa14614a33c88",
+      "sha256": "cadf26cd2e5da5d995c39d628657bac3d37dfcee131c04d60f770cdf5eb0a27b",
+      "parts": [
+        "readings-04.json.gz"
+      ]
+    },
+    "vishnu-sahasranama/chapter-03.json": {
+      "source": "143f4b0a5b61e7c1ae84472e92b85474ef79cef0f6458c66c5cfab004bf65af8",
+      "sha256": "09e5bd00c9d1bb23311ef50968826b0d10229f678f251e4b3e9272331aedc468",
+      "parts": [
+        "readings-04.json.gz"
+      ]
+    },
+    "vishnu-sahasranama/chapter-04.json": {
+      "source": "0e9c179d726fc8c96dda9526d464c6c9f409aff2d448f21f6c6788b6bb2afdf1",
+      "sha256": "c409bc8ffb26f6b4a0e0f51110105752b253f1e29751b5de5b51bab0c2630320",
+      "parts": [
+        "readings-04.json.gz"
+      ]
+    },
+    "stuti/lalita-sahasranama.json": {
+      "source": "1b953a78b886d10be247e12295e7cfe7e7f48597f489d3dd36d4f60ffc6c6d72",
+      "sha256": "19490d2b920e62207e56864ac66b72162dd71003acce034361955c6863402263",
+      "parts": [
+        "readings-04.json.gz"
+      ]
+    },
+    "sundarkand/chapter-01.json": {
+      "source": "545f01978b80ad7c77e73cf4805ea78fac5c5b1702804e511b8ae44b9ce4874f",
+      "sha256": "46ed4f9b3d79c2d2cfd40567e477f0efc5f26251ae0579745bb68c2032b18a13",
+      "parts": [
+        "sundarkand.json.gz"
+      ]
+    },
+    "sundarkand/chapter-02.json": {
+      "source": "8d260612ae0cca2a4ba700d51093a4ff75f726a5a2cee6e84bdb0f1cd5fddf70",
+      "sha256": "52925d6dda136f2dc9f13e66528c63f0be139d9053cb2964973724559607d61a",
+      "parts": [
+        "sundarkand.json.gz"
+      ]
+    },
+    "sundarkand/chapter-03.json": {
+      "source": "2ab44534ad22566c56c05630e77243d5a989aaa496ee87fce821a4bb028b11d0",
+      "sha256": "be263d9ea3f2b804a5fd279cd07d166cbe084a6f9a4ebca8bffd516287536580",
+      "parts": [
+        "sundarkand.json.gz"
+      ]
+    },
+    "sundarkand/chapter-04.json": {
+      "source": "732d99f5a7a3164cbbafc10159d18e0832287f982df50a1ee735c03bc099d643",
+      "sha256": "3a716f7155fff07f71d21b4d5771d0ad02b08e1a45e37f6b68db1764b52f9d0d",
+      "parts": [
+        "sundarkand.json.gz"
+      ]
+    },
+    "sundarkand/chapter-05.json": {
+      "source": "87d89d90a4af8139e597004a9b165f620076cd2e11cc7f2a3e5074f4c459f996",
+      "sha256": "3869f72af696aaa1c14b2f1ae98ab31add30bdba58ebecfb6ed976b57c673992",
+      "parts": [
+        "sundarkand.json.gz"
+      ]
+    },
+    "sundarkand/chapter-06.json": {
+      "source": "96e2ed7b82f4f22c1e9c870b0f7105a01621d22adc7e37892ed65bc5c6d002ac",
+      "sha256": "a3199e3feef99938f971420b1869a4639963139abefd82a1ce3aaaab7a7596c3",
+      "parts": [
+        "sundarkand.json.gz"
+      ]
+    },
+    "sundarkand/chapter-07.json": {
+      "source": "06ba5b3bb117e872f5f913afd41c053f458de8612c4e4cc5fda7c511efccdc29",
+      "sha256": "4061d6766ba6c559193347c00356d09576ff6f9767c2d364586b5e12f97f3074",
+      "parts": [
+        "sundarkand.json.gz"
+      ]
+    },
+    "sundarkand/chapter-08.json": {
+      "source": "299d845dd17610efb496c72bd1d098087a76986f44c23c4bc5e65022731bc57f",
+      "sha256": "9cd70a68d08da00c37007189f1593b1ccfc1b4a19fcd8aebccb1983685e982e8",
+      "parts": [
+        "sundarkand.json.gz"
+      ]
+    },
+    "sundarkand/chapter-09.json": {
+      "source": "05b84933261296a16a568f1014bf5e09e2b9066c1fe2143e1e9a7f4740942f13",
+      "sha256": "bb5164bb15b4c84a690de2fc4f5c3026b7d6e95a1d2c47a12826fe0ac4a102f0",
+      "parts": [
+        "sundarkand.json.gz"
+      ]
+    },
+    "sundarkand/chapter-10.json": {
+      "source": "f61cf40a3262f44baa3fd3d3f20ab198a8985e5d1ab0b24775071da957db7f09",
+      "sha256": "3f0abbcbb00ed664861d0ecf3cafee919ef38a3d09201219c0b6456eec76cfd6",
+      "parts": [
+        "sundarkand.json.gz"
+      ]
+    },
+    "sundarkand/chapter-11.json": {
+      "source": "c17fd2c4e354c4a05b4cff3bad658c02ed72cb306688149d7a1cbe1b7c29a842",
+      "sha256": "2f32b04b3a555382f15116918d3528275ce9767b91e54d34e69382d0a6788bc0",
+      "parts": [
+        "sundarkand.json.gz"
+      ]
+    },
+    "sundarkand/chapter-12.json": {
+      "source": "bc48b4ced1ac489b5f8ab5a9e7895b5c9f7003789da5367edb3dad24590d194e",
+      "sha256": "f32c6bf5077fd6f51875bc93b6629ebe4964bd37a27829bc1da0f3f8d56494ed",
+      "parts": [
+        "sundarkand.json.gz"
+      ]
+    },
+    "sundarkand/chapter-13.json": {
+      "source": "03f561dc8014443429315e5e46e72b2d975bbb31a5ec8fd60b1275cae2100992",
+      "sha256": "c622b19ff184056fb7cdd02c4c060a8ad9d550e6387122da8d19aa0d27c33da7",
+      "parts": [
+        "sundarkand.json.gz"
+      ]
+    },
+    "sundarkand/chapter-14.json": {
+      "source": "5310495ebe3938cd3b5216b7588c2792d12211444a1a9045f50e7a9db51403e7",
+      "sha256": "873471c66b3310b0d3f33abe2352b26b2815813aa039b6383019dae0d8ee156c",
+      "parts": [
+        "sundarkand.json.gz"
+      ]
+    },
+    "sundarkand/chapter-15.json": {
+      "source": "46280850636157e33243f6f177f4f742c842dd19bf1e56b1277ca1539f89084c",
+      "sha256": "3fbc5f7eb32d1b4808f71dbc4432e37fc8b0562d49ee9bb0395a0ba6fa47cf91",
+      "parts": [
+        "sundarkand.json.gz"
+      ]
+    },
+    "sundarkand/chapter-16.json": {
+      "source": "90911aedfdd7107b817a42cde1c5c5192ad709ede8bdb2e9aefbe2a6bbbfe387",
+      "sha256": "8171458b2f0e1e1e8e98108345b52835635f17876b2121620311e68427fc58bd",
+      "parts": [
+        "sundarkand.json.gz"
+      ]
+    },
+    "gita/chapter-01.json": {
+      "source": "109ecca22e64bd87fd55841ef4ea75cc58f85b400c1cc3f688735d47f8d76c90",
+      "sha256": "4d609d5f0bfc2693045a0ccf8397d3f334b550b783773589bd5f789094a76899",
+      "parts": [
+        "gita.json.gz"
+      ]
+    },
+    "gita/chapter-02.json": {
+      "source": "e77abc4e2c41a90f0f4f434143473694865d92b91bbd010d281ca740071def8a",
+      "sha256": "867420ae7b39c1bff5974b42f9c1b7e8951792477fa28b9ab8cdf890233a6d11",
+      "parts": [
+        "gita.json.gz"
+      ]
+    },
+    "gita/chapter-03.json": {
+      "source": "c2f24608d4a6855bd0a1865b4960690a703f2f0ce9511ef7558861fc9c2821b3",
+      "sha256": "e3c090a9809be6af0448d718be14df55d12dfcf76b8fa1e955e87d1e28b63ee3",
+      "parts": [
+        "gita.json.gz"
+      ]
+    },
+    "gita/chapter-04.json": {
+      "source": "ff07d49aceae9e55785d1c7cdec71026581cbdfa46b487cbdd749d9daf5aedda",
+      "sha256": "8b5ede61f2110e29391d0998c56a38ca5093026a99fc499dcc436168fba41850",
+      "parts": [
+        "gita.json.gz"
+      ]
+    },
+    "gita/chapter-05.json": {
+      "source": "9ffee37b0b8253a5fe4af36eb1f36e76be3c670aaeda419d1c9c4646394caf17",
+      "sha256": "435b393fc9c44097a76dd0efd18a529b50c89c208835c3f400eb6c0e193ff209",
+      "parts": [
+        "gita.json.gz"
+      ]
+    },
+    "gita/chapter-06.json": {
+      "source": "8a3850665e878ff9c8a811d0ab7818c9ab29688e7523f82cb07a9fb55c19adfb",
+      "sha256": "87809c241eb8ece3feb2469812a6faefe700bb72ca836397fb922eba88d69739",
+      "parts": [
+        "gita.json.gz"
+      ]
+    },
+    "gita/chapter-07.json": {
+      "source": "771830d687d6d025006c7c249f47fd43ce77a3eacbda9de9128f2686ce3d61c4",
+      "sha256": "b40162130c1dc695dc9f1a741ac37254345de4ce9df9de67ea1ecea79c46d4da",
+      "parts": [
+        "gita.json.gz"
+      ]
+    },
+    "gita/chapter-08.json": {
+      "source": "1a120cc5d29dfae84c4daed2845f31f47a31fdb40fcd3f3071f391d78a11bf79",
+      "sha256": "7580f197e8f88a348c03da84b1de83612b365b8ca8fbd3784d0f6bda54c48250",
+      "parts": [
+        "gita.json.gz"
+      ]
+    },
+    "gita/chapter-09.json": {
+      "source": "c776d99650fc83f46919e434e486fed8001374cbb564b06cc8717c075fe80b35",
+      "sha256": "dfa28b2efeed48ef737a5e1b8ba2e63612bdd1277262928caebfe426de6820df",
+      "parts": [
+        "gita.json.gz"
+      ]
+    },
+    "gita/chapter-10.json": {
+      "source": "56b531526a08bf9f9812b381c90a736a1dc9c4ff8a1b20e24ef213c751b79fc2",
+      "sha256": "65bf1dbd15fe041480595922782edb9fd8acfa0f8ee1800923fd12905753624a",
+      "parts": [
+        "gita.json.gz"
+      ]
+    },
+    "gita/chapter-11.json": {
+      "source": "7b2f29482222aa5026a05efad6e9f3f34cc184a224892c1c3bba22543bd3e7f3",
+      "sha256": "fa3ed82e23bb9be242e2ab03a60b9257995e135ac1bef055302615fac39d8e44",
+      "parts": [
+        "gita.json.gz"
+      ]
+    },
+    "gita/chapter-12.json": {
+      "source": "868a350c2bf3f36667946534ad4418ca75b2c6e007b805404d0c52563be4f397",
+      "sha256": "1786cea36362f9318ea3c4bf147fa52347e44ad5563d184ff06784902dcb2ac6",
+      "parts": [
+        "gita.json.gz"
+      ]
+    },
+    "gita/chapter-13.json": {
+      "source": "a23eff7fc28b3ea6832f1769a071e0c4c71756e0a42640425f9b86edc6cf6ec1",
+      "sha256": "b2242dc3e13f6d2f5598a1fd772f470d1e349fcd9708fec3fbf8734d88143177",
+      "parts": [
+        "gita.json.gz"
+      ]
+    },
+    "gita/chapter-14.json": {
+      "source": "882957e7db7abf9fa788336a66dc89ff25f472203f2b0980937f1ae34fd62591",
+      "sha256": "b5308fe25306b3c718a4a001fdf1e81685c0bd397264bf1e456f1350e0d99db1",
+      "parts": [
+        "gita.json.gz"
+      ]
+    },
+    "gita/chapter-15.json": {
+      "source": "8b9cbb7c27335699296cb4305b45aad62b5fd8e1dec3ab4125528640ce1c2fc1",
+      "sha256": "4d08d6fb3a0415fc5d97b05f001104872fe4855b2dd43dc6ce7a8eb45d4e86d4",
+      "parts": [
+        "gita.json.gz"
+      ]
+    },
+    "gita/chapter-16.json": {
+      "source": "8f1a9f6ad70b6bd735b31c8e58d640e8220ddf894b9143cdac6ca7f4da0465ab",
+      "sha256": "f049cdf8e0363f3551c16213392be6c68ac901ba1b6a3bf6c968eefe25218eca",
+      "parts": [
+        "gita.json.gz"
+      ]
+    },
+    "gita/chapter-17.json": {
+      "source": "5e4f612a5241d5131ba1ad990c8b02feacb1cfd0945ae54863b9449465025a59",
+      "sha256": "cdc4d38082b10680d5f30fd56c4ded10ad250eec60020f232cb048180b104a32",
+      "parts": [
+        "gita.json.gz"
+      ]
+    },
+    "gita/chapter-18.json": {
+      "source": "aa89d015321f938cc5e2ea946cf890962fa4146e325735c7a9832e40e6b43b38",
+      "sha256": "52f3d15a4e9ea600ed5847cb1d18890c63cb8329813e83d39d351fdce1ca1654",
+      "parts": [
+        "gita.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-01.json": {
+      "source": "0223be208b6a68a5cfcd5a6f7c842a17127f4b7aee13483971975364eb30ec14",
+      "sha256": "ef8cec64a1c9d9675e46f1973f3431234d5a07c46478bb2a3aad77f819095a89",
+      "parts": [
+        "ramcharitmanas-01.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-02.json": {
+      "source": "50cae1bf79d97f0c0a252f3ab3b31abb440661046618d98ef31bd72981fc62fa",
+      "sha256": "c8d44eb693a462a23ff3e2b43f0964ef4fd62b540ea2a93da68f5bd8047d7225",
+      "parts": [
+        "ramcharitmanas-01.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-03.json": {
+      "source": "cf441dea4396d6d982642dddcc5cf81017e85aee71e069f7e96305c638262d09",
+      "sha256": "2868fab3c7afe767128fff5097b6751a47b3b940c85e211d39c49bc0f7e31688",
+      "parts": [
+        "ramcharitmanas-01.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-04.json": {
+      "source": "37a7586044220d93944e8e091cd12468da5ef83ded7a24098253bf3508e43452",
+      "sha256": "d64be721d7df0d288f5dab0e4f8f65f98a040bf929413302c2a8d1890c924c06",
+      "parts": [
+        "ramcharitmanas-01.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-05.json": {
+      "source": "64912b948832796485c9aa87f563575bd719c34501354654819d0ce7ff025fa4",
+      "sha256": "e7347ea79e5990ce7a4714aee7551b746ba6ff80f2db81d77e39961ab9a61b80",
+      "parts": [
+        "ramcharitmanas-01.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-06.json": {
+      "source": "89e97227d29724620897c292f960767c3523df80326dcc6b799dcb379278d740",
+      "sha256": "32771a5ac79087a72cdbedc80f3a1d7dab64457904cb697a599f0b0cd0d1664e",
+      "parts": [
+        "ramcharitmanas-01.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-07.json": {
+      "source": "96504bf4b7556699c09c961a755fabee4ec0776d47a413f3ad0cfb9732337a4f",
+      "sha256": "1c9555cb91ec7583417b0a418778d12a7cda39ffeca6e7d1090fed2e96ceb7c8",
+      "parts": [
+        "ramcharitmanas-01.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-08.json": {
+      "source": "0e75b635bb210e1d608f10cb3cf8018aa69d0a2f3355a59c34cbb1324e7d869a",
+      "sha256": "4d7c9003a2d566e1b18efc54cbac5fb84cfdd0da83c063decfcce0e16230eff4",
+      "parts": [
+        "ramcharitmanas-01.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-09.json": {
+      "source": "2baf25c16a86fe9d59837e7f18d55c81d676475597fe3de6bc28812a0bedeb7e",
+      "sha256": "70d52cbe6661a51e1d163cd4789b5c684830dbc2b8c27890ed29a6110aa5e5d5",
+      "parts": [
+        "ramcharitmanas-01.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-10.json": {
+      "source": "30253c51b85abe03db29debc219bab41933101b5ed322d193afc6b53877fb36a",
+      "sha256": "0fc508e9b503ffa037a42d402fa3999e2acf32ac08f925b6b8eaf0274b4e82d9",
+      "parts": [
+        "ramcharitmanas-01.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-100.json": {
+      "source": "d3d52e2ce2b648754e8235bb5fae5c85476b604b869095eaea841432bedf9faa",
+      "sha256": "9f469d9ac9bc39c2cdc6e49de0d720bdae3ba3a9edd0562a937d0d96bb370169",
+      "parts": [
+        "ramcharitmanas-01.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-101.json": {
+      "source": "54f010dacbbab26c11fc0f33ca22d18b1b0c16ac92c39533d4db03ac96d6faa8",
+      "sha256": "131a7e745ecb95e09a74373fc71e1bddd9a846f9ef13a2b27c28f160cc5b057f",
+      "parts": [
+        "ramcharitmanas-01.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-102.json": {
+      "source": "20e83c3fba91af267e806b89d71cec1b412e6c2ae6b2985bd30ef7f4bcd0b839",
+      "sha256": "6630bbc07c6bf91129bb398f1ff90448bb1dcb3a50cda85cb228c5b00e744b5f",
+      "parts": [
+        "ramcharitmanas-01.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-103.json": {
+      "source": "8f7ffe128329bf6f12e657434681f593d191ea5788a351e9cd69e916a3ba3511",
+      "sha256": "a2d600adaae71b3a79dd902340cb325dfcde9554c1e0e893622db7110305f0af",
+      "parts": [
+        "ramcharitmanas-01.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-104.json": {
+      "source": "91889b7d5fae99d4b959153baededc592ac37bba84d179a7c44c699e0adf85b0",
+      "sha256": "1517808138d3d3b815b988a65babfe4bf46d6b9b1f366aa8c45c0e2f73cb06d5",
+      "parts": [
+        "ramcharitmanas-01.json.gz",
+        "ramcharitmanas-02.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-105.json": {
+      "source": "9b750692392a29d216705d3ed56249b58856b014d1d8b54078a54be0d9b51b78",
+      "sha256": "d1c487a77f018efc33801580a392e07389264f40551d22df659d95806f5c3819",
+      "parts": [
+        "ramcharitmanas-02.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-106.json": {
+      "source": "6d89264aa1a71403cfbb411a9583b8458eb8ea3d6c76ba756dd1f4ce60ed8984",
+      "sha256": "5c6c4d5a59c4224f138afed793d8eca5eade165bf14b27da8b8279563be221ec",
+      "parts": [
+        "ramcharitmanas-02.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-107.json": {
+      "source": "cd655c8de06fa82d070b8a5bb814c8a3d5bab933dca9ff2f84cdec377ec3e2a2",
+      "sha256": "9d07e49e4b5efeaaa3f6adca69540827e59b8843eeb479711ffd1ba6a52a8325",
+      "parts": [
+        "ramcharitmanas-02.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-108.json": {
+      "source": "4c1b537b8938d1be7f9848e1e6931b350ede17bd649fd9d68d7a6c9b3319c074",
+      "sha256": "c32a049621d66ade73c622ee93b84aa69b68abdb0cbb9ff1eaa85af3f9985a23",
+      "parts": [
+        "ramcharitmanas-02.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-109.json": {
+      "source": "b09989ae2e37c2ccf67c93480f3ef8322924d299a0c67426b972897a56460e6a",
+      "sha256": "7ae1ff3a3e5d492ea17cdf9761156392012001449d574ca1f73948f0c1821d1d",
+      "parts": [
+        "ramcharitmanas-02.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-11.json": {
+      "source": "fa2737ac41486e3631b77a5f85bafcf3115d3bacb46808cb0eb11faff961a5ef",
+      "sha256": "fe732f2d3ff34c4c2fc3fce0cd1fb8fe045f35974305902e29e93e2b4cae8dfa",
+      "parts": [
+        "ramcharitmanas-02.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-12.json": {
+      "source": "372175fe2e2872f8e257aa7e24add5a570138be2fc560111205fb0cae5379d8f",
+      "sha256": "fc02a4b23f24845fee0776703f5ccd90d3588326c0d9dd397b0e1d87c69294ad",
+      "parts": [
+        "ramcharitmanas-02.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-13.json": {
+      "source": "593b8dcc69abd47780d20efe62b1a8f6a76e7e44034e580ad84ae59b994cc033",
+      "sha256": "18000b77623d86d9783fd3b9f7929a7a743a950a97f556679b06c3c5a044e0e5",
+      "parts": [
+        "ramcharitmanas-02.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-14.json": {
+      "source": "8de023b90b93ea82cc19f563dd9d1f099500a635568a2b1894e3dee20cad1f5e",
+      "sha256": "6be98a757376bba9a84023072af0441963e3582f9a9cc8081e8fe9c80cef745c",
+      "parts": [
+        "ramcharitmanas-02.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-15.json": {
+      "source": "64448f818053c76bbe4f218f806c6afc51383461dc2d84292c619c7630a300d4",
+      "sha256": "0d0263fe70c4884aee32cb16c1bf007104da47e3043a74722eb43328b227a0c1",
+      "parts": [
+        "ramcharitmanas-02.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-16.json": {
+      "source": "1d735d85cdcbd94782c4bc2592f86b401dc174756c60110e90729c92b4d465d3",
+      "sha256": "ca27e8507de3ff3eb4f52f0df0a5656bea0c4b88a1bd9c5e2dfca62c107652bc",
+      "parts": [
+        "ramcharitmanas-02.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-17.json": {
+      "source": "7f5c926d237ca8d9140b11532d81ab989acb89dcbfe7cb62e492d82f5f221343",
+      "sha256": "d377272ce9a67d823112c51c59117143e7a54a3052b4c7c1e641ff849b2e22c4",
+      "parts": [
+        "ramcharitmanas-02.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-18.json": {
+      "source": "d3971c55782da345499ea7cbbbdf11bc8c45d337dbc9ec471111195315f486f1",
+      "sha256": "1bab7fef66fe4d083fe9991f9c778f1f0f9cd5b5b9476db0904a2dc9a75be893",
+      "parts": [
+        "ramcharitmanas-02.json.gz",
+        "ramcharitmanas-03.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-19.json": {
+      "source": "b05faa8f87736b441834379abf0b4aea7b54bc6e1491c09dcaac5ad0eac0e993",
+      "sha256": "21b66d0cc11e74bd04f62d4ec7023a9cbdc43c3b0b2d1f798f7882c31a97715c",
+      "parts": [
+        "ramcharitmanas-03.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-20.json": {
+      "source": "8fa582a2fb463de626aa77d148645b3c159248c1205c92c6ed4a6e7a7894aba2",
+      "sha256": "60811fe4536b7c60094fbeea30a7aa7b9c4425288aea0e4687b7f25ede7dc25d",
+      "parts": [
+        "ramcharitmanas-03.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-21.json": {
+      "source": "42c0b165ec48db696497a41628b1c84335c2172021830d79c54f613898e06113",
+      "sha256": "c22ab44381ed9967e167cbd16ddcffd10c127c758a28133d4e27c13498ae9e62",
+      "parts": [
+        "ramcharitmanas-03.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-22.json": {
+      "source": "c8676a2dfd03fc0bbcdec3f36fe516c73b4c1726fc738308bd51a9e8883102a7",
+      "sha256": "6d4b72545f0afa0cc3c5ba7b7c7542bb17421e9037a5bffd8dd86de43d78f093",
+      "parts": [
+        "ramcharitmanas-03.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-23.json": {
+      "source": "428fa8601c8ef7f15955194210b8b5f528b7e04f97ab3fdbceada672ab7f44c6",
+      "sha256": "7ad7d590265d1bebc288ffc87f4b8d208e9920d382f3a029c216e94ee9651965",
+      "parts": [
+        "ramcharitmanas-03.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-24.json": {
+      "source": "ad9554c2afa81dd4cde47424443e444a65c8d98edcaf83680d3a6c7a618f333b",
+      "sha256": "e1a94ef088a8caee3bf2fe871ecefb4b0c3d853e573347eaf967cd0bb1d1820a",
+      "parts": [
+        "ramcharitmanas-03.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-25.json": {
+      "source": "b65a5986d3b15d8139e948f5ba052ef5687d60e12e20ca37ccf4f1aa11ed2d6f",
+      "sha256": "0c2215e741d3c9e5cf7f1d9afc0db391bfbebf7a85b6c50e0783c61ab0e1fc05",
+      "parts": [
+        "ramcharitmanas-03.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-26.json": {
+      "source": "5c28826b5158b38a6a0e5309d1f700bcb9f0b20393ac116d3e6bd87e4128e915",
+      "sha256": "18eaa2fc44ef112c9206ced6de0201343d02a85c57873d4b8d7defcad4d9a103",
+      "parts": [
+        "ramcharitmanas-03.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-27.json": {
+      "source": "57891bd1ae0136254ce6931320f462d038a574104e0dd76aad2988501d5e9057",
+      "sha256": "78d373f9e17fb5bfd03f17ca2bb9f396060788eefe7a878f57c2a186fcb747d2",
+      "parts": [
+        "ramcharitmanas-03.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-28.json": {
+      "source": "a6cd6b596b48c2f3c773fc9e929e1a5c2015197e6e13808801c47b49e4111dd3",
+      "sha256": "c70bc6c66e557f0f73371abd33358429178df2f645e7208467c75b011754c20d",
+      "parts": [
+        "ramcharitmanas-03.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-29.json": {
+      "source": "7eeaec306d1cad1a72be78d1b714a1ce77a32a1ebc77798bd2f4fd9a8dfc183c",
+      "sha256": "b072f54f0d036af5b270e9a8e6590a6b3441fa696b46903e46588e46a8dd6657",
+      "parts": [
+        "ramcharitmanas-03.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-30.json": {
+      "source": "8fccc21f81e1030639cdd246247df25d71758b70e0d6d3fcf286805b3523d288",
+      "sha256": "86af3615f12d04feb81ce3126b89af941a8f68fbf6434364c67cd72932cdf1bb",
+      "parts": [
+        "ramcharitmanas-03.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-31.json": {
+      "source": "187882ca4b8c3dc42fb826bc1620e86035d7e5fa0f36bdb487578ae0a5982f96",
+      "sha256": "01d4fc7a5a4703f3c5397e9f7b84c604ae4c8146f6c05d417cff50c9305957ea",
+      "parts": [
+        "ramcharitmanas-03.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-32.json": {
+      "source": "c1123e3e229c011f87542fd381aa06d0c48fc394af1ce8216339f4f180d1427d",
+      "sha256": "25f386d9829ce926d75fdd0da243c09bc96b03bfda5aac874c6a0be6ee560ccb",
+      "parts": [
+        "ramcharitmanas-03.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-33.json": {
+      "source": "46a00cc230e290f02ad06664042e0cf3e8afc8042e3a68af1e245e6ddceb082e",
+      "sha256": "bf0c13fcd34e1835337481abe20847ef0633d44caf78d5b0258662ef4ce89d2a",
+      "parts": [
+        "ramcharitmanas-03.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-34.json": {
+      "source": "909165ed64e18540242785128a89b00dc97d769316f5f5ac7b2f1231e941ea07",
+      "sha256": "fbae6875d3d8375b6bf745687d7b3db0123868cccde80e5c2be8b261e5c629b6",
+      "parts": [
+        "ramcharitmanas-03.json.gz",
+        "ramcharitmanas-04.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-35.json": {
+      "source": "83f3b71aef9e21d5f4576b32db9dced60884264ce3960ff12105d1edfe966220",
+      "sha256": "e6bad61075958e598b959762f4795342a08820355d6aa02d2a98904a7236cf79",
+      "parts": [
+        "ramcharitmanas-04.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-36.json": {
+      "source": "cd2555359bf2b7fefb6d53f338a67bcf4b400fbced6bcbde9e9b8c681774d70c",
+      "sha256": "b7d1bc5e25dc401f963b5bdcb7fb15885478aba6dcb4a5dfcdd13551f0e988eb",
+      "parts": [
+        "ramcharitmanas-04.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-37.json": {
+      "source": "e9ba18521be0997c61537751490617c9eddc09477a5808613d7c0c42e530d9ae",
+      "sha256": "5e107d5a70ce514f285b04d3d06c10cc51467edcd45554dca6de647b81d13bff",
+      "parts": [
+        "ramcharitmanas-04.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-38.json": {
+      "source": "3b71eb4b9a54bdf7fee6573988494d1cffd617316bfc11eb12faa3a2f16ad28f",
+      "sha256": "3aa0fd80c33cfc05f56b350f456ddc438ac75ab509cd964bfa0e045806268f5b",
+      "parts": [
+        "ramcharitmanas-04.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-39.json": {
+      "source": "356c373c5eebc31b9f0f783682488a1a798e1c95f9961c331995fc39c8bb9e5e",
+      "sha256": "e219eb52a309af88b251bdae084e4f9e9c33537f91141975b4c28b9c1db6be1d",
+      "parts": [
+        "ramcharitmanas-04.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-40.json": {
+      "source": "7f7fd62dcb819fdb37ff929d0e1972a7e2aebb62b014e68b37ca1e496360895c",
+      "sha256": "539370f54d828eeb7a3f6867096c171f061258f5e0c3200e91f28eba6da4af60",
+      "parts": [
+        "ramcharitmanas-04.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-41.json": {
+      "source": "f996587569171c7b4376f9a17f8984965574118efa0849715157a0c6b995e333",
+      "sha256": "552c36a776c38f6cf1a3cb673fcdd206f99c73b1f7d2bd11ebe27b483d0f59a9",
+      "parts": [
+        "ramcharitmanas-04.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-42.json": {
+      "source": "4315fa606dcbee807bc5462b94872413eb9eaa7e7bf0398f94e15c1092084e10",
+      "sha256": "e7b01b5ddd17fe487eeed46cb5d0eb76b4d8376c00bc7a91751d0872397572d2",
+      "parts": [
+        "ramcharitmanas-04.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-43.json": {
+      "source": "e832f84be799fe8a1f3207cf2f4a3c7d49dbd0d054f0c9f069448baeda6dd911",
+      "sha256": "115a03ac01639d7f30e4cf729063814472101410392730f0dfa66463b4014fdc",
+      "parts": [
+        "ramcharitmanas-04.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-44.json": {
+      "source": "5834c10fbe617fac3408e97d2c0585001b5239f0b491cb75f3b96ac1407e7dd5",
+      "sha256": "695f1ce8de8572f3f21f56362aaacbba774972b924100e9f46a49b1d0b70ff6f",
+      "parts": [
+        "ramcharitmanas-04.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-45.json": {
+      "source": "66c2c42bb6c6df9edf4db2ce0bbb716bc97c0d1308ca1bd2e7425e6b94cd7e33",
+      "sha256": "dd6f8cc853710923945f6645f8e956536fe7245cc4f62180fb7881395fb09fd7",
+      "parts": [
+        "ramcharitmanas-04.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-46.json": {
+      "source": "f008f101d1204c622b1500b54ba289c6e7a814c491a6013d43d91530fb2b26ad",
+      "sha256": "a9db02b20a9e7ff10440a630850683150815dfadc3e59e4b1c0efccccb8a20d1",
+      "parts": [
+        "ramcharitmanas-04.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-47.json": {
+      "source": "5659aa00b6b8a66a89def4a2777de86e03a72261151c331e808bc21934db22db",
+      "sha256": "af260b6b22889faa7b054c5d3ab7a2f8ddfb03b08b7920c37295b437228e5ba9",
+      "parts": [
+        "ramcharitmanas-04.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-48.json": {
+      "source": "17685898f75c237676d24671c223046875ff72aefa35380f9820fe00c0c4771a",
+      "sha256": "53281d180661d016810ad2d49c3a44b42fb8a366ae9a8b6e4f5e2ab6874a88b6",
+      "parts": [
+        "ramcharitmanas-04.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-49.json": {
+      "source": "62c5d55a5ac22109ee9ed111bf9d6763db935c19a000ae1002b86963861d9aa4",
+      "sha256": "b8900e84c2fbcc04a2aa93c2101ae0f100efa3ca6f27acff930c595d6633ef4e",
+      "parts": [
+        "ramcharitmanas-04.json.gz",
+        "ramcharitmanas-05.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-50.json": {
+      "source": "1c9620dbd7a9cc51dc98a1527e836bd1263e1450e79dd90e5f2b2a67e0a481ff",
+      "sha256": "1b76c42c057829db4073870221f3846bf7ef251a261bf9e3e5a1556d10f90763",
+      "parts": [
+        "ramcharitmanas-05.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-51.json": {
+      "source": "6bc0da605d38c8cc85bcadb49209589184f40c8a7692365c6973b08ba9602314",
+      "sha256": "f7cb2355789d34b5c1293500e5617420d63f0270b732fc77b74b43b5c8c31a53",
+      "parts": [
+        "ramcharitmanas-05.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-52.json": {
+      "source": "7c20f5996f4dba744d92b8667e4e3e210bec9bdbd4279b134d8af1a097e61ee8",
+      "sha256": "e60f32c2a578110cee5c8d64b3824f92fe6d7a62881a5e5c326d6c8e3ac8fef1",
+      "parts": [
+        "ramcharitmanas-05.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-53.json": {
+      "source": "c0cd658fc30476b14a43d0ebc125db52b5227fc0e84bdb91576d1778d419ea63",
+      "sha256": "a293821e25e70b6e703222c40c70eb9a6e76479cfecbdac0fcd0813d5cf9a5d3",
+      "parts": [
+        "ramcharitmanas-05.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-54.json": {
+      "source": "7c0e802707922e365833e3e0d92c39011f5cce893b785910b590f7b886b523ae",
+      "sha256": "f23583a4b576655213e21dfedbdce30bd91373fdc04c9779e8140bbf167be36f",
+      "parts": [
+        "ramcharitmanas-05.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-55.json": {
+      "source": "08983e14073ad9c6aa34aa8017ed132f1c967ab0829cd89fbb2b140510fb27be",
+      "sha256": "c065716da02cb451f3952a398034c93efd0fb271fe2380dc04eb3f49a8fe595f",
+      "parts": [
+        "ramcharitmanas-05.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-56.json": {
+      "source": "caf8c3b91fe2f8746b5b896e8a953278584101d4d6962b28043230fdb8e4d201",
+      "sha256": "6270e377e08b654ebb638f8a734106569290ec3cba9b2dff55e5d6c6a1664218",
+      "parts": [
+        "ramcharitmanas-05.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-57.json": {
+      "source": "5d06df4d87db181a6153c08e922db19ac26f92dc6f002f16dc31ce80f9c44bd7",
+      "sha256": "f913d0a4490ef767b77936ba6afba7962268c70865dd2fb209eb6a17c43392bd",
+      "parts": [
+        "ramcharitmanas-05.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-58.json": {
+      "source": "129d5a0aae271f62181b13a9104b30cce737fc34613109ade2d2d9840b1b9ab8",
+      "sha256": "848b922281fab617723935f29c30c18ac23e2d3b0b56843b78689b8f95e18714",
+      "parts": [
+        "ramcharitmanas-05.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-59.json": {
+      "source": "270a8fbc86f81856fab6c6c5ec2dc0277f1171695fa81a411160ca24606f9ce1",
+      "sha256": "ccbdeb05c2651b7033493e6890b98f22f1d696e007156ed09779014d052b5382",
+      "parts": [
+        "ramcharitmanas-05.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-60.json": {
+      "source": "173631a80e4a4242e1a89d9261459fdc730d2b5b4b7509cc9ef1d800530f7467",
+      "sha256": "36f857e70125d28ffa66f2f090dabc1b855ca167a16d4aa17c795400ac9a1ad8",
+      "parts": [
+        "ramcharitmanas-05.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-61.json": {
+      "source": "628d3e9e20d9ec2d7d47cebddfe281a8e9d86feaba57bafc293e0c06d6623419",
+      "sha256": "327df2747ff4d9fd038860bbff90f793ccd581de20d73a3f43e7c3713964ae5d",
+      "parts": [
+        "ramcharitmanas-05.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-62.json": {
+      "source": "352ba852a7a0617c1ede76c2fdf0b0e9122cd470e7e3429c452c0e358616fd26",
+      "sha256": "e0aee8efac66adfd310ba5673b0f8660bd0008eaf2469e3607e1516aea0884ac",
+      "parts": [
+        "ramcharitmanas-05.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-63.json": {
+      "source": "3b8da5d5ad8cc8c44154089861b1ed5100375f22719632a292c36bf459ff13a1",
+      "sha256": "1c7831221666f3a0e5217ea22e71285de107303752dd67e32a3f66d30651b8f4",
+      "parts": [
+        "ramcharitmanas-05.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-64.json": {
+      "source": "faf33a540b4ea5dc5906659d2dfaac50e0d83e8a0aa02b7dab2c5aed81e41b7e",
+      "sha256": "0147390191a7c4fae771be0e4d1b4a4cc99692971e47f568d88f4d4770de744a",
+      "parts": [
+        "ramcharitmanas-05.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-65.json": {
+      "source": "1e14eceec5cff43632965b4ccbcb20c151bf39882b79ed4bd7e0d0916a7760c6",
+      "sha256": "02e95eba8c1cf134bc79e65aba923a77788a3ff4e685b5cdc503d035c54c5764",
+      "parts": [
+        "ramcharitmanas-05.json.gz",
+        "ramcharitmanas-06.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-66.json": {
+      "source": "0f45a5546f1f80611acdb4a0c82091310034b8f986d8d219820ce839a87128bf",
+      "sha256": "f29bbfe167f2cf83da8046d46ef3a62c81336fdcc4daa3b8adb9e9353099566b",
+      "parts": [
+        "ramcharitmanas-06.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-67.json": {
+      "source": "a0d0663043e84de6f5dbfdb352de51e38b6fa1e7361bccf0e3c64c3c586bb111",
+      "sha256": "c8f0ed67e71df34c96b2b684280cd26c18d2b7112b73e8fd6018ad1465ae3861",
+      "parts": [
+        "ramcharitmanas-06.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-68.json": {
+      "source": "cf33eade2017059c194fe9fb44618f7f3bb33abee43012ff103459a22d3c197a",
+      "sha256": "72fee516d4a2005fa030af408d9e0ff3a92bf945e0e2c8799bb2575f81b719f8",
+      "parts": [
+        "ramcharitmanas-06.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-69.json": {
+      "source": "ab5636c00b5f8eb0527723f3bace8b660768860d919ef87d332f9146be98767b",
+      "sha256": "574258fe7a609166ce89fb8c634786d269389880ca5d94c1201bba7669c174ea",
+      "parts": [
+        "ramcharitmanas-06.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-70.json": {
+      "source": "dd791475c6797f11ec290b5930fccc8ee264d002d0188b4a693e464b4def170c",
+      "sha256": "f6b8b06c97e5853f46a53337078eb33d17e3ecd9edad103765d586d16e05d73b",
+      "parts": [
+        "ramcharitmanas-06.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-71.json": {
+      "source": "66b88059ea26756e184cecde57249b8c542fbcb83df9e9e7f5c11d442e601816",
+      "sha256": "d5fc426b04684cfdd1be44c5f19c5b7324027a1fce4d2ed31de4dcd58e4780b9",
+      "parts": [
+        "ramcharitmanas-06.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-72.json": {
+      "source": "03b07acbcf34f1070cebd9747da06a48ef47b5fa405374853b627cbcba4cf3de",
+      "sha256": "3dcc7ec35702e07eda19544170813a31b719e5dce9762c1575d834f1ee895280",
+      "parts": [
+        "ramcharitmanas-06.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-73.json": {
+      "source": "db61a046c08cb489d64b8ddf8f948de683f43b179dc493ae59c53a63b8740bf5",
+      "sha256": "ec36d3cda104409fbc4662376aba93cd8414f5d180af92995010c487497464f8",
+      "parts": [
+        "ramcharitmanas-06.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-74.json": {
+      "source": "92b78b6d0bf35a774a2219203ac3cd1e0eb82653b28d78ddd719df4d719b0573",
+      "sha256": "bd2b275e241106840433d594895c9cccbca23a0d4ec3b6c9cbec1caaf6dc19f0",
+      "parts": [
+        "ramcharitmanas-06.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-75.json": {
+      "source": "90569dc2bf2e6433b29490159540a9f64ac1eb164c5c6309daf3a6f746ee9c26",
+      "sha256": "e21c55c8ce60a1d3562143fb372d517a1dbd0851255369ad5a773f141c61c318",
+      "parts": [
+        "ramcharitmanas-06.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-76.json": {
+      "source": "f786051d93ad73f667b12d17ced397eb8f8afa5f6be356498bc50b0d62b793f0",
+      "sha256": "b7b8f724acc6d45cd75d4911c90a0091ab56dc0b3a43df6eb3a1ff2ce34ac385",
+      "parts": [
+        "ramcharitmanas-06.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-77.json": {
+      "source": "88a3bbb40d00108c2351287981c6db415f9854832c6956f926b40108f3827e65",
+      "sha256": "c42d6a0dcce0c4c07d515a4d2233e7e79d52b86f2b553b757d4eea2d1c507441",
+      "parts": [
+        "ramcharitmanas-06.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-78.json": {
+      "source": "453dcac88f07c592b63e7ed52b2b4727800db257fae1563ff59defd7328495bc",
+      "sha256": "6e08620442c6d342236be7a4a8e98ee9a76b2b040a3cc600fe98312c369f3e26",
+      "parts": [
+        "ramcharitmanas-06.json.gz",
+        "ramcharitmanas-07.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-79.json": {
+      "source": "7d471bae730ef237aca563289006a48692df7107df02cc0df43fc31e7743216f",
+      "sha256": "db5e9e200173a4b4cabdd423dd242aaece265c2fee17f21ab6a30fc1abf59e11",
+      "parts": [
+        "ramcharitmanas-07.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-80.json": {
+      "source": "7a4a2f3feafb6ee31a6797a126d9189cbc634d9b453d76ec79c014add5fc23a3",
+      "sha256": "1c550ce801837175cc7e4b186db47935751a45472eeba4713a21552b511b9ea0",
+      "parts": [
+        "ramcharitmanas-07.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-81.json": {
+      "source": "a1eae1bb5eaf68c562b9aa1dc63b2d191df8633ef15e6176585885eaf752d112",
+      "sha256": "3532cd1d054737dc56ce01957876151a623e26b6610e1642f033e8019a97a4b5",
+      "parts": [
+        "ramcharitmanas-07.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-82.json": {
+      "source": "93525c1d7b43517bbf4bfcf6880ae460c2ec21c4bf9a19b7e01442ca7b980ee4",
+      "sha256": "168d84a6231fa8a1627013ccbb403c3e25bc947102759a1130afc4ca988cd2a9",
+      "parts": [
+        "ramcharitmanas-07.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-83.json": {
+      "source": "dfca2235faf3c398a5977b60a34503b4bd0c6bd7f01c166fa21eba9754894d97",
+      "sha256": "99f513a869be0fade83db1a31232867e720268899cdba1309392590524eb256c",
+      "parts": [
+        "ramcharitmanas-07.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-84.json": {
+      "source": "b2e4da0411b2aa4a146d19a2420ed52637e4926064acfdfa2e1cf36c155a9d38",
+      "sha256": "78116868e18e5a18c413fff308b125daa7d1a53caf4fe00efdbc0f6e0f294ffc",
+      "parts": [
+        "ramcharitmanas-07.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-85.json": {
+      "source": "38afc6b1bd05a041246c0902c3d1747b025261cbd65fd557bad33b8588dcb3e1",
+      "sha256": "55a04513c563ad0ab6851eaa88b15ee8bd2acc96f804b410a37e5bc8964de6a7",
+      "parts": [
+        "ramcharitmanas-07.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-86.json": {
+      "source": "b3f78e8c505699187f0f7b4217c314563387f95acfd12cdb35f9fa85f0926c0b",
+      "sha256": "82fff0051f3d550f2a0b5a496d54ed9e4a71b9c18a5522556fad756ba61092bd",
+      "parts": [
+        "ramcharitmanas-07.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-87.json": {
+      "source": "d0f114ef493e49e2fba6603a14917b0cdd20d86d14ed32821bd1a47d1468fb19",
+      "sha256": "add989bd89d308cd21e2db883e39f356bbe12b27e60b153257190533e1cc5fea",
+      "parts": [
+        "ramcharitmanas-07.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-88.json": {
+      "source": "792e3a86c526b2ae79b37fa2343586eaa5055bf2c908cd61fd42cef2d5d189d9",
+      "sha256": "b89bdf5b8c1f4adc559600be62965efe4cb81f670efdb90d57e23ccf0d23d9ec",
+      "parts": [
+        "ramcharitmanas-07.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-89.json": {
+      "source": "79e145c819cdabe58cfa56cff36a5166dfd7f3b6a0e12d599ade2efbe9e1ceed",
+      "sha256": "b29b954ec0824430a2204fb93f45dcd6988ce198479b5d16b3225cd90ddeb649",
+      "parts": [
+        "ramcharitmanas-07.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-90.json": {
+      "source": "c20c72076f971d2cfe6a73774987e5296a7af424f3435914a4f9afa151d22bfa",
+      "sha256": "013b7c94732096a326595ccc0158551a9810f21c8f80451e84d23fb2675fc1ef",
+      "parts": [
+        "ramcharitmanas-07.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-91.json": {
+      "source": "5891a9d4d4e4dcfed948bfd5d013e3ec36fc270aab0b2a8c7d20588a8253b334",
+      "sha256": "0ff1d9b91666317aa65044f7c5b31c5098b70c15867c3cb516a649f25fceb09a",
+      "parts": [
+        "ramcharitmanas-07.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-92.json": {
+      "source": "5f9e11445e82e7cde39ccdc525a08ccaa36fdf76183ce0fda200b7244f043022",
+      "sha256": "c799b7d316749ffe2994a7e8e6cf5327e822e0d2db2e017b79b98fd392d0d6fd",
+      "parts": [
+        "ramcharitmanas-07.json.gz",
+        "ramcharitmanas-08.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-93.json": {
+      "source": "8efa0d3df41f59675419e25fa74933722c353b0cbb7a3479615245e58f556698",
+      "sha256": "740d8ea14d818b62f1d65283cc117755a997bf37663aac6bba2f4d228cb31a91",
+      "parts": [
+        "ramcharitmanas-08.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-94.json": {
+      "source": "1790b723161e21923caf1e73d77b0865cf0f46577353c073f17086af75a512d4",
+      "sha256": "76edd2a29ea13ddb948a598e50543f2b403c07c29a4d7e35008ab9f4f5f52d57",
+      "parts": [
+        "ramcharitmanas-08.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-95.json": {
+      "source": "7f7442b23f8e33b7699191c0468979b8599c5a6da0a4b9c7e1b12827c74b04b7",
+      "sha256": "f7fc0d96fbde9b3517094509637304baff8857763ba00e617864cfa4f7f12613",
+      "parts": [
+        "ramcharitmanas-08.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-96.json": {
+      "source": "24383245e33c46884603a849917c57217e3e59333770a695cd8e8b8d1321f58e",
+      "sha256": "3753f71c6513760b7c09086a85214e83ebd8b9980d05a96b148e7533259e3dcc",
+      "parts": [
+        "ramcharitmanas-08.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-97.json": {
+      "source": "8d6829367f2675a1404674c278478cd757dad6affc5f611c640f1e7cd4d9ad30",
+      "sha256": "adf057200ffbfb543708f5dca1c0abd9b24af20b87f32d0417b3c10ebc008aca",
+      "parts": [
+        "ramcharitmanas-08.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-98.json": {
+      "source": "06c7339e15a012961162a844eee20774f5cd23c071c2eee880959dd609068853",
+      "sha256": "03c0d9b35902f4aa47dcaa04f34c205a28dd6611235cf50b9c1d06c249cc6060",
+      "parts": [
+        "ramcharitmanas-08.json.gz"
+      ]
+    },
+    "ramcharitmanas/chapter-99.json": {
+      "source": "d0db260df62a18568d7598fced60ba5dd5ee62a978e682fa9a93d56801ae4c73",
+      "sha256": "629d11ae78fe0c450b61e325e028f8893ff2f4b9c4774d6cb6a7912f318bb932",
+      "parts": [
+        "ramcharitmanas-08.json.gz"
+      ]
+    },
+    "valmiki-ramayan/chapter-01.json": {
+      "source": "aab7ed1b593a4675ff9bbdd496067bd03347cc579604fc18a3c6a3ba45b1a498",
+      "sha256": "c43cf597bb7725c261c867c51de33b43cefc200a39df7e5eb5b9a10f510ec352",
+      "parts": [
+        "valmiki-ramayan-01.json.gz",
+        "valmiki-ramayan-02.json.gz",
+        "valmiki-ramayan-03.json.gz"
+      ]
+    },
+    "valmiki-ramayan/chapter-02.json": {
+      "source": "60caa451e2b06cc72a5ef1415ece07148597f1cd6b953ec11bc54c51f451c654",
+      "sha256": "c5fa823ba5ef5bdbe1a297179b0c03c2742e9a8112c5fe32e3c8a59ecf11867d",
+      "parts": [
+        "valmiki-ramayan-03.json.gz",
+        "valmiki-ramayan-04.json.gz",
+        "valmiki-ramayan-05.json.gz",
+        "valmiki-ramayan-06.json.gz",
+        "valmiki-ramayan-07.json.gz",
+        "valmiki-ramayan-08.json.gz",
+        "valmiki-ramayan-09.json.gz"
+      ]
+    },
+    "valmiki-ramayan/chapter-03.json": {
+      "source": "95ea0bd1553297a384daf45482489345b09bd4c4ec25dfab6b7f70909ee57a05",
+      "sha256": "5adb8016d43eac860399f868d936ec8bc0a76f5efb926ce6fb9c6812f5bbef5d",
+      "parts": [
+        "valmiki-ramayan-09.json.gz",
+        "valmiki-ramayan-10.json.gz",
+        "valmiki-ramayan-11.json.gz",
+        "valmiki-ramayan-12.json.gz"
+      ]
+    },
+    "valmiki-ramayan/chapter-04.json": {
+      "source": "f815c83d3c9fd2d86002472ff4240202d4ed25c7d5c2314715d7c6281dc31511",
+      "sha256": "22292dd2e2c2c0f041c274c9ca66dd2206c3243e31f4fe9e0d64de586671ebd0",
+      "parts": [
+        "valmiki-ramayan-12.json.gz",
+        "valmiki-ramayan-13.json.gz",
+        "valmiki-ramayan-14.json.gz",
+        "valmiki-ramayan-15.json.gz"
+      ]
+    },
+    "valmiki-ramayan/chapter-05.json": {
+      "source": "4c2ac9e6fc007578e250b03aa9196bc54428cb67f4ab101bcdf375db8a40e9bf",
+      "sha256": "c04ef4d6c5dba1cfc57175529399028da641ad558bac6ce73c6323ee473f57dd",
+      "parts": [
+        "valmiki-ramayan-15.json.gz",
+        "valmiki-ramayan-16.json.gz",
+        "valmiki-ramayan-17.json.gz",
+        "valmiki-ramayan-18.json.gz"
+      ]
+    },
+    "valmiki-ramayan/chapter-06.json": {
+      "source": "391c9528fad1263fbdcf04a9ef96e9855349954bafdc821a064b7b5dcd08864e",
+      "sha256": "5b6447cbf43bcaa2fe64a1fa98b2a73f2c1b71ef3c306bac695d88d2293e23b2",
+      "parts": [
+        "valmiki-ramayan-18.json.gz",
+        "valmiki-ramayan-19.json.gz",
+        "valmiki-ramayan-20.json.gz",
+        "valmiki-ramayan-21.json.gz",
+        "valmiki-ramayan-22.json.gz",
+        "valmiki-ramayan-23.json.gz",
+        "valmiki-ramayan-24.json.gz",
+        "valmiki-ramayan-25.json.gz"
+      ]
+    },
+    "valmiki-ramayan/chapter-07.json": {
+      "source": "f73834030426f09ceb6ee6c578af535045c1da53a40b0d5463216cb4bf1ff97a",
+      "sha256": "68145fe86b72099a99f9901a9deb43dfffc6b9fc06cd12896728056445e3d2a0",
+      "parts": [
+        "valmiki-ramayan-25.json.gz",
+        "valmiki-ramayan-26.json.gz",
+        "valmiki-ramayan-27.json.gz",
+        "valmiki-ramayan-28.json.gz",
+        "valmiki-ramayan-29.json.gz",
+        "valmiki-ramayan-30.json.gz"
+      ]
+    }
+  },
+  "parts": {
+    "readings-01.json.gz": "74d0387ff06dc6b2e9460fb57d62848588d8fc19321430c95366fac524bdf4a6",
+    "readings-02.json.gz": "6e38057aa2c13bff5a78a47acc6ee10b09590b46d8e7e4b5cb81c6a89c454a76",
+    "readings-03.json.gz": "24cfa0db63a4befecf68dcb1e4aa0098b7c518c4d79ec3509e70d66192ec988a",
+    "readings-04.json.gz": "80d2fc3df30706701508ea39378542b41b49872c9d478a67b0c037256673ceee",
+    "sundarkand.json.gz": "d42ae2c44bc47c68482f8c50bf1afd7e78688902b1c2448fc1cecb5ed7802ea1",
+    "gita.json.gz": "a789477996a7d864d5f34f0fd0942f909b055404377d9361fdf95dea1d8aba37",
+    "ramcharitmanas-01.json.gz": "4ec4f3d3bf257ab355eef66a381dba73e7e393566c6ca68b91ef80a6a2933ec4",
+    "ramcharitmanas-02.json.gz": "94a9e8d799f5c1b43ceba43bf8fa3687fb04a431c9b2e24f173fdad4f8d2fc23",
+    "ramcharitmanas-03.json.gz": "e31f8059e9b8e8e0d007d4ed67e28dd70716f44d2ffe8616a98d1c972be721d3",
+    "ramcharitmanas-04.json.gz": "1c30a6356b99eee225ea6f7fe4a3a8fcb258e76257c2f09cee1495b483108e16",
+    "ramcharitmanas-05.json.gz": "474ad517128b5545ffb5ce0e57030454d6c4e4bdee6ecfca638015264c643ae4",
+    "ramcharitmanas-06.json.gz": "c4b3022a37d08ad2a62f60a14a600cf60bb64199aedb2b233d7832f6856ebb90",
+    "ramcharitmanas-07.json.gz": "ea7e3be9c22fb7504b468edd014220ae9a50ffae2068d2e11745acdf31602544",
+    "ramcharitmanas-08.json.gz": "d0485f3055f071abf41d0239efb1c692fe7a72ccaf24460cf879eac2121e4ba5",
+    "valmiki-ramayan-01.json.gz": "d7d82c06610f8fc049941730fa17f160013b2615020281c4141d00f0718fab61",
+    "valmiki-ramayan-02.json.gz": "1b743ebf1a8a0278871dda2e00143293fc6f194b81a9419fd126804e000a762e",
+    "valmiki-ramayan-03.json.gz": "625e34c566397e0023ec8d05f9206ce819723070569b994e68974f4f300b7125",
+    "valmiki-ramayan-04.json.gz": "94699f0af7d626463f85efe96638bf8671192daf69f430bdc9793da1a4706f9d",
+    "valmiki-ramayan-05.json.gz": "1b6b220159990ffbe9fc43b124daf7d6cef14b64c49a84606911b75639dc1d40",
+    "valmiki-ramayan-06.json.gz": "fc603bb016fd87436e7f90309d70e7b6954dae7847d4ac86513a38c4b3270f16",
+    "valmiki-ramayan-07.json.gz": "6fccbe508b336796ee0c9a9251aa96d14a635dc372c8bbc058629b0913b19d93",
+    "valmiki-ramayan-08.json.gz": "2dc773876f351c1831fbe0bfeae4ac1c7fa3c81d794e6d17e2f9ae47ea11a73c",
+    "valmiki-ramayan-09.json.gz": "bdb019dfd0c876f6ab1e7072c9f2af9b382c33a188a1be309d57a302e40d5028",
+    "valmiki-ramayan-10.json.gz": "cbb7b552e45c1e935b5c7f62c9f1c0c5c599c16d3bab0a30d28a2b7c8f768c85",
+    "valmiki-ramayan-11.json.gz": "7ae7e036f260a26a02ed4b12429632e87fd41eadcf2ea30cacb9e99a8b9a689a",
+    "valmiki-ramayan-12.json.gz": "b5c1919c88b4f95ec764a45059937c801c835f8dca197c0e41e479f0d56b9085",
+    "valmiki-ramayan-13.json.gz": "0467fec3c9cf8a58772f67b2ff553262f6aadb51a53eb38b1639208cc11df47e",
+    "valmiki-ramayan-14.json.gz": "894c797156e15aef48bbe881f88ecd247a5ac2bfeb9bcc59431a969e15de8f4d",
+    "valmiki-ramayan-15.json.gz": "01c597691b1f01d98db0f4f0ae2967ac1e73ef2b1c20493dc57a6ff89f8eb57e",
+    "valmiki-ramayan-16.json.gz": "29747510dfe4a31611f51f2659484c197bc02d1ff936a54a39251d79f249d101",
+    "valmiki-ramayan-17.json.gz": "bbeacd93186dcd3c0e1afef76ddcf48775fb4f7e1566d077c87a2fa1dfa9ec0d",
+    "valmiki-ramayan-18.json.gz": "eac0038a7fc9b3f488de64cabd89d66e63a1382ff91c76a5f2eec83338b7973a",
+    "valmiki-ramayan-19.json.gz": "7952c280b46f19aa454618d90dc1a1300f3cffac4d605d72eadef32918317261",
+    "valmiki-ramayan-20.json.gz": "0d6da6a362cf258904c5435f1bcebcbae91038bd96fea5ad53550549610422e2",
+    "valmiki-ramayan-21.json.gz": "fe2e74e201f59d279a53590e421dfecba3bf05c5ea9fd93eaf49ea5d54103d46",
+    "valmiki-ramayan-22.json.gz": "0a8f015984e75579228363d6f006520b1961d99a92b66053f9eecad2e3dc5caf",
+    "valmiki-ramayan-23.json.gz": "9c3c8001683989f56fc68029749998b67a775efc7707579b529b824071991a49",
+    "valmiki-ramayan-24.json.gz": "b7f18de3f4dac8e3e64ab9e7581dcc3b1e4ddcfb68cf38e2dd44f1cce59eb014",
+    "valmiki-ramayan-25.json.gz": "635593f8323df3c9e6cf432117aa2eb2c4797d05fc3d68963f14a744cc9b2668",
+    "valmiki-ramayan-26.json.gz": "ad9dc963d821445202a51a6de8705eabb60034ff6b1b1218b8f0232584862cca",
+    "valmiki-ramayan-27.json.gz": "a5dd9a79e3ff3a508db45959b576f99a6d661b2f601d63aee2a68742da8b20e0",
+    "valmiki-ramayan-28.json.gz": "92a379994af228cb7229e3264a22a9a8fe8db2f7bf1ab4aac6fb42af8416af99",
+    "valmiki-ramayan-29.json.gz": "c119274bf8388944b721445d8fa9432be7a4a72d176fd309d36e4870a4c60011",
+    "valmiki-ramayan-30.json.gz": "3750905934285ae409c76a34fa1a9daf5cf355982607366180693b507ae627ef"
+  }
+}

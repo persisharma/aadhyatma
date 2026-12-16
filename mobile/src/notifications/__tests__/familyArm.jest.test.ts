@@ -84,7 +84,10 @@ describe('armNotificationFamily', () => {
     const next = changed() as FamilySlot[];
     await armNotificationFamily('daily-verse', next);
     expect(schedule).toHaveBeenCalledTimes(1);
-    expect(mockOs.pending.get('daily-verse:2026-11-12:0700')).toEqual(next[0]);
+    expect(mockOs.pending.get('daily-verse:2026-11-12:0700')).toEqual({
+      ...next[0],
+      content: { ...next[0].content, data: { ...next[0].content.data, fireAt: (next[0].trigger as {date: Date}).date.getTime() } },
+    });
   });
 
   test('never touches another family’s slots', async () => {

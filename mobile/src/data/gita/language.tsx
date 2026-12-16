@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 /**
@@ -46,7 +46,11 @@ function isLang(v: unknown): v is Lang {
   return LANGUAGES.some((l) => l.value === v);
 }
 
+export type ReadingOptions={script:Lang;meaning:Lang;fallback:'hi'|'en'};
+const READING_OPTIONS_KEY='@vedansh/reading-options-v1';
 type GitaLanguageContextValue = {
+  reading?:ReadingOptions;
+  setReading:(value?:ReadingOptions)=>void;
   lang: Lang;
   /** User's chosen regional language (any non-English). Used by the 2-segment reader toggle. */
   regionalLang: RegionalLang;
@@ -75,6 +79,15 @@ export function GitaLanguageProvider({ initialLang, children }: ProviderProps) {
   const [regionalLang, setRegionalLangState] = useState<RegionalLang>(
     resolvedInitialLang !== 'en' ? resolvedInitialLang : 'hi'
   );
+  const [reading,setOptions]=useState<ReadingOptions>();
+  // A late disk read must not roll back an explicit selection or reset.
+  const changed = useRef({ menu: false, regional: false, reading: false });
+  function setReading(value?:ReadingOptions){
+    changed.current.reading = true;
+    setOptions(value);
+    if(value)void AsyncStorage.setItem(READING_OPTIONS_KEY,JSON.stringify(value)).catch(()=>{});
+    else void AsyncStorage.removeItem(READING_OPTIONS_KEY).catch(()=>{});
+  }
   const [isLoading, setIsLoading] = useState(initialLang == null);
 
   useEffect(() => {
@@ -83,13 +96,20 @@ export function GitaLanguageProvider({ initialLang, children }: ProviderProps) {
     if (initialLang != null) return undefined;
 
     let cancelled = false;
+    const loadReading = AsyncStorage.getItem(READING_OPTIONS_KEY).then(raw=>{
+      if (!raw || cancelled || changed.current.reading) return;
+      const options=JSON.parse(raw);
+      if(isLang(options?.script)&&isLang(options.meaning)&&(options.fallback==='hi'||options.fallback==='en'))setOptions(options);
+    }).catch(()=>{});
     Promise.all([
       AsyncStorage.getItem(LANG_STORAGE_KEY),
       AsyncStorage.getItem(REGIONAL_LANG_STORAGE_KEY),
+      loadReading,
     ])
       .then(([storedLang, storedRegional]) => {
-        if (isLang(storedLang)) setLangState(storedLang);
-        if (isRegionalLang(storedRegional)) setRegionalLangState(storedRegional);
+        if (cancelled) return;
+        if (!changed.current.menu && isLang(storedLang)) setLangState(storedLang);
+        if (!changed.current.regional && isRegionalLang(storedRegional)) setRegionalLangState(storedRegional);
       })
       .catch(() => undefined)
       .finally(() => {
@@ -101,17 +121,19 @@ export function GitaLanguageProvider({ initialLang, children }: ProviderProps) {
   }, [initialLang]);
 
   const setLang = (next: Lang) => {
+    changed.current.menu = true;
     setLangState(next);
-    AsyncStorage.setItem(LANG_STORAGE_KEY, next);
+    void AsyncStorage.setItem(LANG_STORAGE_KEY, next).catch(() => undefined);
     if (next !== 'en') {
+      changed.current.regional = true;
       setRegionalLangState(next);
-      AsyncStorage.setItem(REGIONAL_LANG_STORAGE_KEY, next);
+      void AsyncStorage.setItem(REGIONAL_LANG_STORAGE_KEY, next).catch(() => undefined);
     }
   };
 
   const value = useMemo<GitaLanguageContextValue>(
-    () => ({ lang, regionalLang, isLoading, setLang }),
-    [lang, regionalLang, isLoading]
+    () => ({ lang, regionalLang, isLoading, setLang,reading,setReading }),
+    [lang, regionalLang, isLoading,reading]
   );
   return <GitaLanguageContext.Provider value={value}>{children}</GitaLanguageContext.Provider>;
 }

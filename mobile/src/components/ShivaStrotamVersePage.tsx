@@ -5,7 +5,7 @@ import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
 import {
   verseLinesByLang,
-  meaningByLang,
+  verseMeaningByLang,
   meaningSourceLang,
   contentByLang,
   pick,
@@ -33,7 +33,7 @@ export default function ShivaStrotamVersePage({ verse, sourceId, width, topActio
   const { lang } = useGitaLanguage();
   const bg = getReaderBackground(sourceId, verse);
 
-  const meaning = meaningByLang(lang, verse.meaningHi, verse.meaningEn, { gu: verse.meaningGu, kn: verse.meaningKn });
+  const meaning = verseMeaningByLang(lang, verse);
   // Single-language section labels — unified with VersePage's भावार्थ pattern
   // across all readers (design.md §9).
   const meaningLabel = pick(lang, {

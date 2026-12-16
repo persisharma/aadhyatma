@@ -83,7 +83,11 @@ export default function OnboardingSetupSheet() {
         }
       })
       .catch(() => {
-        if (active) setVisible(true);
+        if (active) {
+          setupLoaded.current = true;
+          setChoice(location);
+          setVisible(true);
+        }
       });
     return () => {
       active = false;
@@ -94,7 +98,7 @@ export default function OnboardingSetupSheet() {
     let epoch = 0;
     const refresh = () => {
       const id = ++epoch;
-      void readConfiguredWidgets().then(result => { if (id === epoch) setConfigured(result); });
+      void readConfiguredWidgets().then(result => { if (id === epoch) setConfigured(result); }).catch(() => { if (id === epoch) setConfigured(null); });
     };
     refresh();
     const sub = AppState.addEventListener('change', s => { if (s === 'active') refresh(); });
@@ -120,9 +124,16 @@ export default function OnboardingSetupSheet() {
     completeRef.current = false;
     try {
       if (Platform.OS === 'ios') await startMetaAppEvents();
+    } catch {
+      // Optional analytics must never prevent completion of setup.
     } finally {
-      await markOnboardingSetupCompleted();
-      setBusy(false);
+      try {
+        await markOnboardingSetupCompleted();
+      } catch {
+        if (mounted.current) setVisible(true);
+      } finally {
+        if (mounted.current) setBusy(false);
+      }
     }
   }
   async function next() {
@@ -181,13 +192,15 @@ export default function OnboardingSetupSheet() {
     setBusy(true);
     try {
       if (step === 'widgets') {
-        await updateNudge({ widgetDismissedAt: Date.now() });
+        await updateNudge({ widgetDismissedAt: Date.now() }).catch(() => undefined);
         if (mounted.current) await go(3);
         return;
       }
       if (!prefs.dailyVerseEnabled && !prefs.festiveRemindersEnabled) await declineReminders();
       declineLaunchReminder();
       if (mounted.current) finish();
+    } catch {
+      if (mounted.current) setError(q(lang, 'scheduleFailed'));
     } finally {
       nextPending.current = false;
       if (mounted.current) setBusy(false);

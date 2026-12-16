@@ -1,4 +1,4 @@
-import { kavachamIds as kavachamIdList } from '@/data/kavacham';
+import { kavachamIds as kavachamIdList } from '@/data/kavacham/ids';
 import { getReadingLink } from '@/data/readingLinks';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { library, type LibraryEntry } from '@/data/texts';
@@ -7,7 +7,7 @@ import type { BookmarkRef } from '@/contexts/BookmarksContext';
 import type { ReadingProgress } from '@/contexts/ReadingProgressContext';
 import { aartiIndexById } from '@/data/aarti/ids';
 import { bhajanIds } from '@/data/bhajan/ids';
-import { ashtakamIds as ashtakamIdList } from '@/data/ashtakam';
+import { ashtakamIds as ashtakamIdList } from '@/data/ashtakam/ids';
 import { suktamIds as suktamIdList } from '@/data/suktam';
 import { stutiIds as stutiIdList } from '@/data/stuti';
 import { shivaStrotamChaptersManifest } from '@/data/shiva-strotam';

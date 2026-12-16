@@ -18,6 +18,11 @@ try {
     fs.mkdirSync(path.dirname(dest), { recursive: true });
     fs.copyFileSync(path.join(app, file), dest);
   }
+  // Production Metro verifies the reviewed regional edition against the source.
+  for (const folder of ['regional-drafts', 'regional-prose', 'regional-review']) {
+    const relative = path.join('docs/content-parity', folder);
+    fs.cpSync(path.resolve(app, '..', relative), path.join(sandbox, relative), { recursive: true });
+  }
   // Metro expects node_modules within its project. Preserve path semantics
   // (including executable shims) without a second installation.
   fs.cpSync(path.join(app, 'node_modules'), path.join(cwd, 'node_modules'), {

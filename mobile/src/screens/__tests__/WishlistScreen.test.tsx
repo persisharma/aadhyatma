@@ -19,7 +19,7 @@ jest.mock('@react-navigation/native', () => ({
   useNavigation: () => ({ navigate: mockNavigate, getState: mockGetState }),
   useFocusEffect: (effect: React.EffectCallback) => require('react').useEffect(effect, [effect]),
 }));
-jest.mock('react-native-safe-area-context', () => ({ SafeAreaView: 'SafeAreaView' }));
+jest.mock('react-native-safe-area-context', () => ({ SafeAreaView: 'SafeAreaView', SafeAreaInsetsContext: require('react').createContext(null) }));
 const KEY = '@vedansh/bookmarks';
 const saved = (sourceId: string, verseIndex: number, chapter?: number): BookmarkRef => ({
   id: `${sourceId}:${chapter ?? 1}:${verseIndex}`, sourceId, verseIndex, chapter,
@@ -324,4 +324,32 @@ test('migration retains the newest canonical duplicate and its list position', a
   await mount([legacy, mixed[0], canonical]);
   expect(store.bookmarks).toEqual([canonical, mixed[0]]);
   expect(JSON.parse((await AsyncStorage.getItem(KEY))!)).toEqual(store.bookmarks);
+});
+
+test('a private note and collection are separate from the saved verse payload',async()=>{
+ const tree=await mount(mixed);
+ const row=mixed[1];
+ press(control(tree,'edit-note-'+row.id));
+ act(()=>tree.root.findByProps({testID:'private-text'}).props.onChangeText('My reflection'));
+ act(()=>tree.root.findByProps({testID:'edit-note-collection'}).props.onPress());
+ act(()=>tree.root.findByProps({testID:'private-collection'}).props.onChangeText('Karma yoga'));
+ await act(async()=>{tree.root.findByProps({testID:'save-private-note'}).props.onPress()});
+ expect((await AsyncStorage.getItem(KEY))).not.toContain('My reflection');
+ expect(JSON.parse((await AsyncStorage.getItem('@vedansh/private-study-v1'))!)[row.id]).toMatchObject({text:'My reflection',collection:'Karma yoga'});
+ expect(tree.root.findAllByProps({testID:'private-text'})).toHaveLength(0);
+});
+
+test('create a collection directly, keep its private note and filter by the selected verse',async()=>{
+ const tree=await mount(mixed);
+ const row=mixed[1];
+ const modes=tree.root.findAll(n=>n.props.items?.[1]==='Collections'&&n.props.choose)[0];
+ act(()=>modes.props.choose(1));
+ press(control(tree,'new-collection'));
+ expect(control(tree,'create-collection').props.disabled).toBe(true);
+ act(()=>tree.root.findByProps({testID:'collection-name'}).props.onChangeText(' Bhakti '));
+ press(control(tree,'collect-'+row.id));
+ await act(async()=>{control(tree,'create-collection').props.onPress()});
+ expect(JSON.parse((await AsyncStorage.getItem('@vedansh/private-study-v1'))!)[row.id].collection).toBe('Bhakti');
+ expect(rows(tree)).toHaveLength(1);
+ expect((await AsyncStorage.getItem(KEY))).not.toContain('Bhakti');
 });

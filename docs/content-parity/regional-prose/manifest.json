@@ -1,0 +1,189 @@
+{
+  "format": "vedansh-prose-v1",
+  "totals": {
+    "gu": 6211,
+    "kn": 6211,
+    "mr": 7381,
+    "te": 7381
+  },
+  "sections": {
+    "gita": {
+      "pairs": 719,
+      "fields": 2876
+    },
+    "saptah": {
+      "pairs": 107,
+      "fields": 428
+    },
+    "kathaContent": {
+      "pairs": 927,
+      "fields": 3696
+    },
+    "daan/kathas": {
+      "pairs": 25,
+      "fields": 100
+    },
+    "pitru/kathas": {
+      "pairs": 25,
+      "fields": 100
+    },
+    "pitru/lessons": {
+      "pairs": 78,
+      "fields": 312
+    },
+    "pitru/prashna": {
+      "pairs": 18,
+      "fields": 72
+    },
+    "pitru/principles": {
+      "pairs": 16,
+      "fields": 64
+    },
+    "gita-saar/stories": {
+      "pairs": 160,
+      "fields": 640
+    },
+    "deityEssays": {
+      "pairs": 18,
+      "fields": 72
+    },
+    "gita-saar/experience": {
+      "pairs": 128,
+      "fields": 512
+    },
+    "gita-saar/themes": {
+      "pairs": 330,
+      "fields": 1320
+    },
+    "kidsStories": {
+      "pairs": 539,
+      "fields": 1078
+    },
+    "comics": {
+      "pairs": 625,
+      "fields": 1250
+    },
+    "suvichar": {
+      "pairs": 713,
+      "fields": 2852
+    },
+    "notifications": {
+      "pairs": 60,
+      "fields": 240
+    },
+    "panchang": {
+      "pairs": 1306,
+      "fields": 5224
+    },
+    "screens": {
+      "pairs": 89,
+      "fields": 356
+    },
+    "vastu": {
+      "pairs": 5,
+      "fields": 20
+    },
+    "data/daan": {
+      "pairs": 232,
+      "fields": 928
+    },
+    "data/routine": {
+      "pairs": 3,
+      "fields": 12
+    },
+    "data/tour": {
+      "pairs": 55,
+      "fields": 220
+    },
+    "data/vastu": {
+      "pairs": 60,
+      "fields": 240
+    },
+    "data/vidhi": {
+      "pairs": 342,
+      "fields": 1368
+    },
+    "data/categories.ts": {
+      "pairs": 2,
+      "fields": 8
+    },
+    "data/suvichar.ts": {
+      "pairs": 48,
+      "fields": 192
+    },
+    "utils": {
+      "pairs": 6,
+      "fields": 24
+    },
+    "components": {
+      "pairs": 13,
+      "fields": 52
+    },
+    "data/suvicharVaar.ts": {
+      "pairs": 7,
+      "fields": 28
+    },
+    "data/purposes.ts": {
+      "pairs": 3,
+      "fields": 12
+    },
+    "data/theerth": {
+      "pairs": 699,
+      "fields": 2796
+    },
+    "ask": {
+      "pairs": 2,
+      "fields": 8
+    },
+    "data/pitru": {
+      "pairs": 8,
+      "fields": 32
+    },
+    "data/sadhana": {
+      "pairs": 12,
+      "fields": 48
+    },
+    "data/suvicharContent.ts": {
+      "pairs": 1,
+      "fields": 4
+    }
+  },
+  "numberChecks": 164,
+  "files": {
+    "labels": {
+      "labels-01.json.gz": "68a730c3e4d074bd7f1ac2d0ec4e32a346c550e795f8d401a099783c34d0099b",
+      "labels-02.json.gz": "663f43c43e42090039901e81ef7dd9dc3299270a3804c16b61879ef1e35a5113",
+      "labels-03.json.gz": "9507fa2fa933bba1db7c4327a4af7b7c8a941f5df3543c500dac9fb7588195ba",
+      "labels-04.json.gz": "89a3caf21569e5430dc5441d8697931b455977b2e9264289d0cf2c8cd7773900",
+      "labels-05.json.gz": "d326ecf93184a07d10f5a8551f3733f6c50c4dc4fae79874473699be244edfac",
+      "labels-06.json.gz": "688d2f536c14bc1ea76b14485be9b0717b2cc8370f16a4ae189885e93dd6a95c",
+      "labels-07.json.gz": "ef0ff289ad68fdad48c6d1ddf9b0dcd113f9f5a3a164636ef90f4428a66e64d1",
+      "labels-08.json.gz": "2bb2960ccc90639df3162ea10c82ceba99432bef90157e5b990ad8962a26ddb0",
+      "labels-09.json.gz": "f4891117641e18600a1b235b2cc9c45b77046f1ef129165488c5b974356ae06c"
+    },
+    "paragraphs-0": {
+      "paragraphs-0-01.json.gz": "767d0b4c8f314dda483d34effacf029b4efb39f2e42a37e45fe060c2be535fac",
+      "paragraphs-0-02.json.gz": "462be54de2cdff64cc55807a40da883591fc29739a8a6a4e85980a06d40e0cad",
+      "paragraphs-0-03.json.gz": "f8c27cd533df96e805c91f3b72cc6bc5645442e1a9c6a892e64cfce7b865751e",
+      "paragraphs-0-04.json.gz": "e6a275b646d91cb55160aea4006642edebc244621ea86582dccbac273e394601"
+    },
+    "paragraphs-1": {
+      "paragraphs-1-01.json.gz": "1376a5a57327818c353db4859cb6e4115b79e6a5212bb9e55f243ad72a5bd873",
+      "paragraphs-1-02.json.gz": "721e42315e8848879cfb0383852aa4b46616f83ad16d00b26ac4d10bdbdb3b51",
+      "paragraphs-1-03.json.gz": "bd1549475eb52a078237c40663b71acd61a362325660dbf16c8bd2236faaacd6",
+      "paragraphs-1-04.json.gz": "2d79bb03c06b1e81a68305e1d0dca451a19a726291110cfded182f93d7d617eb"
+    },
+    "paragraphs-2": {
+      "paragraphs-2-01.json.gz": "719467538a201798671645e0ccce986546dabba8a3a9d5cd1115bdd6c619f405",
+      "paragraphs-2-02.json.gz": "8d17a322858df85a55a5d271dc2820506cc89a484e4dacf1d03a8bdeb80e2ebc",
+      "paragraphs-2-03.json.gz": "ed8e2fa4137e88038b798aac39ea83cf9a6f91be8a0b2b02c68a8d3a6dda187b",
+      "paragraphs-2-04.json.gz": "7abbe94654e5c8cc77cbc27429c8a996976c5ab1770b65de273343546ccb357a"
+    },
+    "paragraphs-3": {
+      "paragraphs-3-01.json.gz": "8b4cc4f85b3d78b0ba945d6368d569bc1d97c5fcef1ddc5465c74aec1d762973",
+      "paragraphs-3-02.json.gz": "5a2870815f352790457b3b8f0dd0cce18609435dfbd1412f67d6032cf180399c",
+      "paragraphs-3-03.json.gz": "9a19de5e417b095b506ac0229cf8f9e8dc3e5ac86e914c28448e9d2489317b44",
+      "paragraphs-3-04.json.gz": "300a14d0639ca3271f05de07fd2fc1c1aea5dad6da88d01daf353e6d485d811d"
+    }
+  }
+}

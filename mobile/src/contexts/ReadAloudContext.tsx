@@ -322,7 +322,11 @@ export function ReadAloudProvider({ children }: { children: React.ReactNode }) {
       // Native callbacks can arrive after the next utterance, even on the same page.
       token = ++tokenRef.current;
       chunkIndexRef.current = index;
-      const voiceTarget = sessionRef.current?.speechTarget ?? target;
+      const voiceTarget = chunks[index].language ?? sessionRef.current?.speechTarget ?? target;
+      if (chunks[index].language && availabilityForRef.current(voiceTarget) === 'unavailable') {
+        stop();
+        return;
+      }
 
       // Both platforms fall back to the device default voice for an unavailable
       // language WITHOUT firing onError, so silence is the only symptom. If onStart

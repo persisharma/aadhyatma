@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
 import type { Lang } from '@/data/gita/language';
-import { contentByLang, meaningByLang, verseLinesByLang, isDevanagariLang } from '@/utils/localize';
+import { contentByLang, verseMeaningByLang, meaningByLang, verseLinesByLang, isDevanagariLang } from '@/utils/localize';
 import { meaningScriptFor, shareCardMetrics } from '@/utils/shareCardType';
 import { titleFontByLang } from '@/utils/langType';
 import { getReaderBackground } from '@/data/backgrounds';
@@ -30,6 +30,8 @@ export type ShareCardProps = {
   meaningEn?: string;
   meaningGu?: string;
   meaningKn?: string;
+  meaningMr?: string;
+  meaningTe?: string;
   /**
    * One line set above the meaning in the title face (Gita Saar's theme line —
    * the idea the verse is shared for). gu/kn re-script the Hindi.
@@ -48,10 +50,7 @@ const ShareCard = React.forwardRef<View, ShareCardProps>(function ShareCard(prop
   const { colors, typography } = useTheme();
   const sectionName = contentByLang(props.lang, props.sectionNameHi, props.sectionNameEn);
   const verseLabel = contentByLang(props.lang, props.verseLabelHi, props.verseLabelEn);
-  const meaning = meaningByLang(props.lang, props.meaningHi ?? '', props.meaningEn ?? '', {
-    gu: props.meaningGu,
-    kn: props.meaningKn,
-  });
+  const meaning = verseMeaningByLang(props.lang, props);
   const meaningTitle = meaningByLang(
     props.lang,
     props.meaningTitleHi ?? '',

@@ -11,6 +11,8 @@ export type KrishnaStotramVerse = {
   meaningEn: string;
   meaningGu?: string;
   meaningKn?: string;
+  meaningMr?: string;
+  meaningTe?: string;
 };
 
 export type KrishnaStotramChapter = {

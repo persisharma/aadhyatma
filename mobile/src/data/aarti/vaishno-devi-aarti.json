@@ -33,7 +33,11 @@
         "Hath jod tere aage, aarti main gata."
       ],
       "meaningHi": "वैष्णवी माता की जय हो। भक्त हाथ जोड़कर उनके सामने आरती गाता है।",
-      "meaningEn": "Glory to Mother Vaishnavi. With joined hands, the devotee sings aarti before her."
+      "meaningEn": "Glory to Mother Vaishnavi. With joined hands, the devotee sings aarti before her.",
+      "meaningGu": "વૈષ્ણવીમાતાનો જય હો! ભક્ત હાથ જોડીને મા સમક્ષ આરતી ગાય છે.",
+      "meaningKn": "ವೈಷ್ಣವಿ ತಾಯಿಗೆ ಜಯವಾಗಲಿ! ಭಕ್ತನು ಕೈಮುಗಿದು ತಾಯಿಯ ಮುಂದೆ ಆರತಿ ಹಾಡುತ್ತಾನೆ.",
+      "meaningMr": "वैष्णवी मातेचा जयजयकार असो! भक्त हात जोडून आईसमोर आरती गातो.",
+      "meaningTe": "వైష్ణవీ మాతకు జయం! భక్తుడు చేతులు జోడించి అమ్మ ముందు హారతి పాడుతున్నాడు."
     },
     {
       "id": "vda-02",
@@ -51,7 +55,11 @@
         "Ganga bahti charanan, jyoti jage nyari."
       ],
       "meaningHi": "माँ के सुन्दर रूप पर छत्र शोभित है। चरणों में गंगा बहने और अनुपम ज्योति जगने की पवित्र छवि गाई गई है।",
-      "meaningEn": "A canopy crowns the Mother’s lovely form. The hymn evokes sacred water flowing at her feet and a unique divine radiance."
+      "meaningEn": "A canopy crowns the Mother’s lovely form. The hymn evokes sacred water flowing at her feet and a unique divine radiance.",
+      "meaningGu": "માના સુંદર રૂપ પર છત્ર શોભે છે. ચરણે ગંગા વહે છે અને અનુપમ જ્યોત ઝળકે છે.",
+      "meaningKn": "ತಾಯಿಯ ಸುಂದರ ರೂಪದ ಮೇಲೆ ಛತ್ರ ಶೋಭಿಸುತ್ತದೆ. ಪಾದಗಳ ಬಳಿ ಗಂಗೆ ಹರಿಯುತ್ತಾಳೆ, ಅಪೂರ್ವ ಜ್ಯೋತಿ ಬೆಳಗುತ್ತದೆ.",
+      "meaningMr": "आईच्या सुंदर रूपावर छत्र शोभतं. चरणांशी गंगा वाहते आणि अनुपम ज्योत उजळते.",
+      "meaningTe": "అమ్మ సుందర రూపంపై ఛత్రం శోభిస్తోంది. పాదాల చెంత గంగ ప్రవహిస్తోంది, అపూర్వ జ్యోతి వెలుగుతోంది."
     },
     {
       "id": "vda-03",
@@ -69,7 +77,11 @@
         "Sevak chanvar dulavat, Narad nritya kare."
       ],
       "meaningHi": "द्वार पर ब्रह्मा वेदपाठ और शंकर ध्यान करते हैं। सेवक चँवर डुलाते हैं तथा नारद नृत्य करते हैं।",
-      "meaningEn": "Brahma recites the Vedas at her doorway and Shankara meditates. Attendants wave ceremonial fans while Narada dances."
+      "meaningEn": "Brahma recites the Vedas at her doorway and Shankara meditates. Attendants wave ceremonial fans while Narada dances.",
+      "meaningGu": "દ્વારે બ્રહ્મા વેદપાઠ કરે છે અને શંકર ધ્યાન ધરે છે. સેવકો ચામર ઢોળે છે અને નારદ નાચે છે.",
+      "meaningKn": "ಬಾಗಿಲಲ್ಲಿ ಬ್ರಹ್ಮ ವೇದ ಓದುತ್ತಾನೆ, ಶಂಕರ ಧ್ಯಾನ ಮಾಡುತ್ತಾನೆ. ಸೇವಕರು ಚಾಮರ ಬೀಸುತ್ತಾರೆ, ನಾರದರು ಕುಣಿಯುತ್ತಾರೆ.",
+      "meaningMr": "दाराशी ब्रह्मदेव वेदपठण करतो आणि शंकर ध्यान करतो. सेवक चामर ढाळतात आणि नारद नाचतात.",
+      "meaningTe": "ద్వారం వద్ద బ్రహ్మ వేదాలు పఠిస్తాడు, శంకరుడు ధ్యానం చేస్తాడు. సేవకులు చామరాలు వీస్తారు, నారదుడు నాట్యమాడతాడు."
     },
     {
       "id": "vda-04",
@@ -87,7 +99,11 @@
         "Bar-bar dekhan ko, ai maan man chave."
       ],
       "meaningHi": "माँ की सुन्दर गुफा भक्त के मन को भाती है और वह बार-बार दर्शन करना चाहता है।",
-      "meaningEn": "The Mother’s beautiful cave delights the devotee, who longs to return for her darshan."
+      "meaningEn": "The Mother’s beautiful cave delights the devotee, who longs to return for her darshan.",
+      "meaningGu": "માની સુંદર ગુફા ભક્તના મનને ભાવે છે. તેને વારંવાર માનાં દર્શન કરવાની ઝંખના થાય છે.",
+      "meaningKn": "ತಾಯಿಯ ಸುಂದರ ಗುಹೆ ಭಕ್ತನ ಮನ ಸೆಳೆಯುತ್ತದೆ. ಮತ್ತೆ ಮತ್ತೆ ತಾಯಿಯನ್ನು ಕಾಣಲು ಹಂಬಲಿಸುತ್ತಾನೆ.",
+      "meaningMr": "आईची सुंदर गुहा भक्ताला भावते. पुन्हा पुन्हा तिचं दर्शन घ्यावंसं वाटतं.",
+      "meaningTe": "అమ్మ అందమైన గుహ భక్తుని మనసును ఆకట్టుకుంటుంది. ఆమెను మళ్లీ మళ్లీ దర్శించాలనిపిస్తుంది."
     },
     {
       "id": "vda-05",
@@ -105,7 +121,11 @@
         "Ooncha parvat tera, mata priya lage."
       ],
       "meaningHi": "भवन पर लहराते ध्वज, बजती घंटियाँ और ऊँचा पर्वत तीर्थ की प्रिय छवि बनाते हैं।",
-      "meaningEn": "Waving flags, ringing bells and the high mountain form the beloved scene of the shrine."
+      "meaningEn": "Waving flags, ringing bells and the high mountain form the beloved scene of the shrine.",
+      "meaningGu": "મંદિર પર ફરકતી ધજાઓ, રણકતા ઘંટ અને ઊંચો પહાડ તીર્થનું મનોહર દૃશ્ય રચે છે.",
+      "meaningKn": "ಮಂದಿರದ ಮೇಲೆ ಹಾರುವ ಧ್ವಜಗಳು, ಮೊಳಗುವ ಗಂಟೆಗಳು ಮತ್ತು ಎತ್ತರದ ಬೆಟ್ಟ ಈ ಕ್ಷೇತ್ರದ ಮನೋಹರ ನೋಟವನ್ನು ಕಟ್ಟಿಕೊಡುತ್ತವೆ.",
+      "meaningMr": "मंदिरावर फडकणारे ध्वज, वाजणाऱ्या घंटा आणि उंच पर्वत हे तीर्थक्षेत्राचं मनोहर दृश्य आहे.",
+      "meaningTe": "మందిరంపై రెపరెపలాడే జెండాలు, మోగే గంటలు, ఎత్తైన కొండ ఈ క్షేత్రంలోని అందమైన దృశ్యం."
     },
     {
       "id": "vda-06",
@@ -123,7 +143,11 @@
         "Das khade charanon mein, darshan do deva."
       ],
       "meaningHi": "पान, सुपारी, ध्वज, नारियल, पुष्प और मेवा अर्पित हैं। चरणों में खड़े भक्त दर्शन की विनती करते हैं।",
-      "meaningEn": "Betel, a flag, coconut, flowers and dried fruits are offered. Devotees stand at her feet asking for darshan."
+      "meaningEn": "Betel, a flag, coconut, flowers and dried fruits are offered. Devotees stand at her feet asking for darshan.",
+      "meaningGu": "પાન, સોપારી, ધજા, નાળિયેર, ફૂલ અને સૂકો મેવો ચઢાવી ભક્તો માના ચરણે ઊભા રહી દર્શન માગે છે.",
+      "meaningKn": "ವೀಳ್ಯದೆಲೆ, ಅಡಿಕೆ, ಧ್ವಜ, ತೆಂಗಿನಕಾಯಿ, ಹೂವು ಮತ್ತು ಒಣಹಣ್ಣು ಅರ್ಪಿಸಿ ಭಕ್ತರು ತಾಯಿಯ ಪಾದಗಳ ಬಳಿ ನಿಂತು ದರ್ಶನ ಬೇಡುತ್ತಾರೆ.",
+      "meaningMr": "विड्याचं पान, सुपारी, ध्वज, नारळ, फुलं आणि सुकामेवा अर्पण करून भक्त आईच्या चरणी उभे राहून दर्शन मागतात.",
+      "meaningTe": "తమలపాకు, వక్క, జెండా, కొబ్బరికాయ, పూలు, ఎండుఫలాలు సమర్పించి భక్తులు అమ్మ పాదాల చెంత నిలిచి దర్శనం కోరుతారు."
     },
     {
       "id": "vda-07",
@@ -141,7 +165,11 @@
         "Uski icchha pooran, mata ho jave."
       ],
       "meaningHi": "पद दृढ़ श्रद्धा के साथ माँ के द्वार आने वाले भक्त की अभिलाषा पूर्ण होने का विश्वास व्यक्त करता है।",
-      "meaningEn": "The stanza expresses faith that the longing of one who approaches the Mother with resolve and devotion is fulfilled."
+      "meaningEn": "The stanza expresses faith that the longing of one who approaches the Mother with resolve and devotion is fulfilled.",
+      "meaningGu": "દૃઢ શ્રદ્ધાથી માના દ્વારે આવનાર ભક્તની ઇચ્છા પૂરી થાય એવો વિશ્વાસ આ કડીમાં છે.",
+      "meaningKn": "ದೃಢ ಭಕ್ತಿಯಿಂದ ತಾಯಿಯ ಬಾಗಿಲಿಗೆ ಬರುವವರ ಬಯಕೆ ಈಡೇರುತ್ತದೆ ಎಂಬ ನಂಬಿಕೆ ಈ ನುಡಿಯಲ್ಲಿದೆ.",
+      "meaningMr": "दृढ श्रद्धेने आईच्या दारी येणाऱ्या भक्ताची इच्छा पूर्ण होते असा विश्वास या कडव्यात आहे.",
+      "meaningTe": "దృఢమైన భక్తితో అమ్మ గడపకు వచ్చినవారి కోరిక తీరుతుందనే విశ్వాసం ఈ చరణంలో ఉంది."
     },
     {
       "id": "vda-08",
@@ -159,7 +187,11 @@
         "Kahte sevak Dhyanu, sukh sampatti pave."
       ],
       "meaningHi": "ध्यानू सेवक के नाम से समापन में कहा गया है कि नित्य यह स्तुति गाने वाला सुख और सम्पत्ति पाता है।",
-      "meaningEn": "In the closing verse signed by the devotee Dhyanu, the hymn promises happiness and prosperity to those who sing this praise daily."
+      "meaningEn": "In the closing verse signed by the devotee Dhyanu, the hymn promises happiness and prosperity to those who sing this praise daily.",
+      "meaningGu": "ધ્યાનુ સેવકના નામ સાથેની અંતિમ કડીમાં રોજ આ સ્તુતિ ગાનારને સુખ અને સંપત્તિ મળે છે એમ કહેવાયું છે.",
+      "meaningKn": "ಭಕ್ತ ಧ್ಯಾನುವಿನ ಹೆಸರಿರುವ ಕೊನೆಯ ನುಡಿಯಲ್ಲಿ ಈ ಸ್ತುತಿಯನ್ನು ದಿನವೂ ಹಾಡುವವರಿಗೆ ಸುಖ ಮತ್ತು ಸಂಪತ್ತು ಲಭಿಸುತ್ತದೆ ಎಂದು ಹೇಳಲಾಗಿದೆ.",
+      "meaningMr": "भक्त ध्यानूच्या नाममुद्रेच्या शेवटच्या कडव्यात रोज ही स्तुती गाणाऱ्याला सुख आणि संपत्ती लाभते असं म्हटलं आहे.",
+      "meaningTe": "భక్తుడు ధ్యానూ పేరుతో ముగిసే చివరి చరణం రోజూ ఈ స్తుతి పాడేవారికి సుఖసంపదలు లభిస్తాయని చెబుతోంది."
     }
   ]
 }

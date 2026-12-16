@@ -9,7 +9,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRoute, type RouteProp } from '@react-navigation/native';
 import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
-import { verseLinesByLang, meaningByLang, contentByLang, pick, isDevanagariLang } from '@/utils/localize';
+import { verseLinesByLang, verseMeaningByLang, contentByLang, pick, isDevanagariLang } from '@/utils/localize';
 import { verseToken, meaningToken } from '@/utils/langType';
 import { getRandomVerse, findVerse } from '@/data/versePool';
 import { aartiIndexById } from '@/data/aarti/ids';
@@ -195,7 +195,7 @@ export default function DailyBhaktiScreen({ tabRoute, onOpenSource }: {
               header={[contentByLang(lang, verse.sourceNameHi, verse.sourceNameEn), contentByLang(lang, verse.labelHi ?? '', verse.labelEn ?? '')].filter(Boolean).join(' · ')}
               // Preserve charan boundaries; long rows wrap and the paper grows.
               verse={verseLines.join('\n')} verseRows={devotionalCharanRows(lang, verse.textHi, verseLines)}
-              meaning={meaningByLang(lang, verse.meaningHi, verse.meaningEn)}
+              meaning={verseMeaningByLang(lang, verse)}
               lang={lang} art={art}
               verseStyle={{ ...verseType, lineHeight: isDevanagariLang(lang) ? devotionalReaderVerseLeading(verseType.fontSize) : verseType.lineHeight, color: colors.ink }}
               meaningStyle={{ ...meaningToken(lang, typography), color: colors.inkSoft }} />

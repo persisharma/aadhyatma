@@ -288,5 +288,5 @@ test('arc strip: a Diwali day renders the five-day arc without a chooser; a slot
   expect(body).toContain('गोवर्धन पूजा');
   const slot = r.root.findAllByProps({ testID: 'arc-slot-1' })[0];
   act(() => slot.props.onPress());
-  expect(mockNavigation.push).toHaveBeenCalledWith('ObservanceDetail', { ruleId: 'dhanteras' });
+  expect(mockNavigation.push).toHaveBeenCalledWith('ObservanceDetail', { ruleId: 'dhanteras', dateMs: expect.any(Number) });
 });

@@ -1,3 +1,5 @@
+import {Action,useCopy} from '@/components/study/Panel';
+import ReminderCentre from '@/components/study/ReminderCentre';
 import React, { useCallback } from 'react';
 import {
   Linking,
@@ -16,13 +18,13 @@ import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
 import { pick } from '@/utils/localize';
 import { fontFamilies } from '@/theme/typography';
-import { scriptBodyFont } from '@/utils/langType';
+import { scriptTitleFont,scriptBodyFont } from '@/utils/langType';
 import { useNotificationPreferences } from '@/contexts/NotificationPreferencesContext';
 import { MAX_REMINDER_TIMES, type TimeOfDay } from '@/notifications/pure';
 import { FESTIVE_HOUR, FESTIVE_MINUTE } from '@/notifications/festiveReminderPure';
 import { FESTIVE_REMINDERS } from '@/notifications/festiveReminders';
 import TimeStepper from '@/components/TimeStepper';
-import { orderTitlesByLanguage } from '@/utils/titleByLanguage';
+
 import type { MoreStackParamList } from '@/navigation/types';
 import { useTourTarget, scrollNodeIntoView } from '@/components/tour/tourTargets';
 
@@ -39,14 +41,21 @@ export default function ReminderSettingsScreen({ navigation }: Props) {
   // Feature-tour spotlight anchors (design.md §47): the daily-verse toggle card
   // and the times card (which can sit below the fold → scroll it into view).
   const remindersScrollRef = React.useRef<ScrollView>(null);
-  const reminderToggleRef = useTourTarget('reminderToggle');
-  const reminderTimesRef = useTourTarget('reminderTimes', (ref) => scrollNodeIntoView(remindersScrollRef, ref));
+  const [managing,setManaging]=React.useState(false);
+  const pending=React.useRef<React.RefObject<View|null>|null>(null);
+  function reveal(ref:React.RefObject<View|null>){
+    if(managing)scrollNodeIntoView(remindersScrollRef,ref);
+    else {pending.current=ref;setManaging(true)}
+  }
+  const reminderToggleRef=useTourTarget('reminderToggle',reveal);
+  const reminderTimesRef=useTourTarget('reminderTimes',reveal);
   const { lang } = useGitaLanguage();
   const {
     prefs,
     permissionStatus,
     canAskAgain,
     isLoading,
+    retryVerseSchedule,
     setDailyVerseEnabled,
     setFestiveRemindersEnabled,
     setTimes,
@@ -54,13 +63,8 @@ export default function ReminderSettingsScreen({ navigation }: Props) {
 
   const scriptSerifBold =
     lang === 'gu' ? fontFamilies.gujaratiBold : lang === 'kn' ? fontFamilies.kannadaBold : lang === 'te' ? fontFamilies.teluguBold : null;
-  const screenTitle = orderTitlesByLanguage(lang, 'स्मरण', 'Reminders', {
-    devPrimary: 22,
-    devSecondary: 14,
-    latPrimary: 22,
-    latSecondary: 14,
-  });
-
+  const t=useCopy();
+  const festivalRef=React.useRef<View>(null);
   const onToggle = useCallback(
     async (next: boolean) => {
       await setDailyVerseEnabled(next);
@@ -186,39 +190,13 @@ export default function ReminderSettingsScreen({ navigation }: Props) {
             hitSlop={16}
             style={({ pressed }) => [
               styles.back,
-              { backgroundColor: colors.parchmentSoft, borderColor: colors.divider },
               pressed && { opacity: 0.7 },
             ]}
           >
-            <Text style={[styles.backGlyph, { color: colors.inkSoft }]}>‹</Text>
+            <Text style={[styles.backGlyph, { color: colors.saffronDeep }]}>‹</Text>
           </Pressable>
           <View style={styles.titleBlock}>
-            <Text
-              style={[
-                styles.titleHi,
-                {
-                  color: colors.ink,
-                  fontFamily: screenTitle.primary.fontFamily,
-                  fontSize: screenTitle.primary.fontSize,
-                  fontStyle: screenTitle.primary.fontStyle,
-                },
-              ]}
-            >
-              {screenTitle.primary.text}
-            </Text>
-            <Text
-              style={[
-                styles.titleEn,
-                {
-                  color: colors.inkMuted,
-                  fontFamily: screenTitle.secondary.fontFamily,
-                  fontSize: screenTitle.secondary.fontSize,
-                  fontStyle: screenTitle.secondary.fontStyle,
-                },
-              ]}
-            >
-              {screenTitle.secondary.text}
-            </Text>
+            <Text accessibilityRole="header" style={{...typography.practiceHeroTitle,fontFamily:scriptTitleFont(lang,typography.readerTitle.fontFamily),color:colors.ink,textAlign:'center'}}>{t('centre')}</Text>
           </View>
           <View style={styles.backSpacer} />
         </View>
@@ -227,10 +205,18 @@ export default function ReminderSettingsScreen({ navigation }: Props) {
           ref={remindersScrollRef}
           contentContainerStyle={[
             styles.scroll,
-            { paddingHorizontal: spacing.xxl, paddingBottom: spacing.xxl * 2 },
+            { paddingHorizontal: spacing.lg, paddingBottom: spacing.xxl * 2 },
           ]}
           showsVerticalScrollIndicator={false}
         >
+          <ReminderCentre times={prefs.times} loading={isLoading}
+            editFestive={()=>reveal(festivalRef)}
+            practice={screen=>navigation.getParent()?.navigate('HomeTab',{screen})}
+            blocked={permissionStatus!=='granted'} undecided={permissionStatus==='undetermined'} daily={prefs.dailyVerseEnabled} festive={prefs.festiveRemindersEnabled}
+            retry={retryVerseSchedule} alarms={()=>navigation.navigate('JapamAlarms')} edit={()=>reveal(reminderToggleRef)}/>
+          {managing && <View testID="reminder-controls" style={{gap:14}} onLayout={()=>{
+            if(pending.current){scrollNodeIntoView(remindersScrollRef,pending.current);pending.current=null}
+          }}>
           {/* Daily verse toggle */}
           <View
             ref={reminderToggleRef}
@@ -402,7 +388,7 @@ export default function ReminderSettingsScreen({ navigation }: Props) {
 
           {/* Festive reminders — default on, no setup, one push per famous
               festival carrying that festival's greeting + the day's reading. */}
-          <View
+          <View ref={festivalRef} collapsable={false}
             style={[
               styles.card,
               {
@@ -451,6 +437,10 @@ export default function ReminderSettingsScreen({ navigation }: Props) {
 
             {permissionStatus === 'denied' && permissionBanner(onFixFestivePermission)}
           </View>
+          <Action primary testID="reminder-done" onPress={()=>{
+            setManaging(false);remindersScrollRef.current?.scrollTo({y:0,animated:false});
+          }}>{t('done')}</Action>
+          </View>}
         </ScrollView>
       </SafeAreaView>
     </View>
@@ -471,8 +461,7 @@ const styles = StyleSheet.create({
   back: {
     width: 44,
     height: 44,
-    borderRadius: 22,
-    borderWidth: 1,
+
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -489,18 +478,6 @@ const styles = StyleSheet.create({
   titleBlock: {
     flex: 1,
     alignItems: 'center',
-  },
-  titleHi: {
-    fontSize: 18,
-    textAlign: 'center',
-    includeFontPadding: false,
-  },
-  titleEn: {
-    fontSize: 13,
-    textAlign: 'center',
-    marginTop: 2,
-    fontStyle: 'italic',
-    includeFontPadding: false,
   },
   scroll: {
     paddingTop: 6,

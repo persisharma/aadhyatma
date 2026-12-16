@@ -114,7 +114,9 @@ Every section, regardless of size, must supply these inputs. The slash command w
 
 **Both languages required.** Even sections without commentary must ship `meaningHi` and `meaningEn` so the language toggle (§3 below) works on every page.
 
-**Author Hindi + English only — Gujarati, Kannada, Telugu and Marathi are derived at runtime.** The app supports six reading languages (`hi` · `en` · `gu` · `kn` · `mr` · `te`). Telugu is re-scripted from the Devanagari exactly like Gujarati/Kannada; Marathi is Devanagari and reads the Devanagari fields directly (its meaning falls back to `meaningHi` until a verified native `meaningMr` exists; `te` likewise prefers a future verified `meaningTe`). You do **not** author `*Gu`/`*Kn` content fields: Gujarati and Kannada renderings are produced from the Devanagari (`lines`/`sanskrit`/`titleHi`/`labelHi`/`meaningHi`) by `mobile/src/utils/transliterate.ts` (sister-script conversion) via the selection helpers in `mobile/src/utils/localize.ts`. Meaning policy: **everything renders in the selected script** — Gujarati and Kannada both show the Hindi meaning/commentary re-scripted into their script (Hindi wording in the regional script, since no native gu/kn translations are authored yet); English shows English. The verse text itself is always the Devanagari re-scripted. A new section that supplies correct `…Hi`/`…En` fields gets gu/kn for free. (When native `meaningGu`/`meaningKn` are authored later, `meaningByLang`/`commentaryByLang` in `localize.ts` is the single place to prefer them.)
+**Keep the Hindi and English sources intact.** For recitation, preserve the existing Devanagari, romanization and script conversion. For Gujarati, Kannada, Marathi and Telugu prose, pass the complete entry to `verseMeaningByLang`. Authored regional fields take precedence over the bundled edition. Match both original glosses, preserve paragraph boundaries and keep IDs stable. Missing translations follow the existing fallback settings. Never store a fallback as a translation.
+
+Follow [the offline edition guide](docs/content-parity/regional-meanings.md) for corrections. Regenerate the preview index after meaning changes. Test production lookups and the matching heading, meaning and commentary together, especially for negation and opposing concepts. Use the Kannada TextKit spelling in §11.20.
 
 **Theerth carve-out.** Rows 10–14 (`lines`, `meaningHi`, `meaningEn`, `commentaryHi`, `commentaryEn`) describe the **verse archetype** and are mandatory for verse-based sections only. Sections with `category === 'theerth'` have a different shape — prose `significanceHi/En` + `originStoryHi/En` per temple, plus `coordinates` and `stateHi/En` — defined in §12. They do not produce a `*VersePage` component.
 
@@ -1956,3 +1958,14 @@ The devotional export reports settled geometry before artwork readiness, allowin
 
 
 B1 Satyanarayan Aarti (17 November 2026): the complete selected 1930 edition is appended at aarti index 22, with nine pages, original Hindi/English meanings and existing Vishnu art. Satyanarayan Puja instructions and handoff select this composition, not Om Jai Jagdish. Earlier indices stay fixed. Edition differences, rights basis, verification and native-pending evidence are recorded in `docs/evaluations/b1-satyanarayan-aarti/review.md`.
+
+### Compact reading and calendar journeys (04–12, 14 December 2026)
+
+- Keep Home and tab navigation stable. A followed Ekadashi occupies one list row. Open its stages on the detail route only. Show a Parana time only when the existing calculation supplies a verified window for that date and place.
+- Treat Panchang dates as India civil labels. Use the selected city for Vrat and festival alerts and the phone clock for personal practice. Report only what the operating system has scheduled. Show unknown timing explicitly and keep permission recovery separate from a schedule retry.
+- Keep backup and restore under one Settings entry. Default family records off, exclude private study data and device identifiers, check the file before preview, keep this device's conflicting records by default, and confirm the final selection before writing. Reload the running bundle after restore.
+- Persist picture story and katha positions by stable page identifier. Citation visits must leave the reading position alone. Script options never modify the underlying verse. Keep private reflections and linked references outside the bookmark, clipboard, sharing and narration payloads.
+
+#### Regression checks for compact reading and calendar journeys
+
+Dismissing a Katha resume prompt preserves the saved chapter. Explicit restart and actual page changes may update it. Merge backup passages by stable story or Katha ID, preserve visited pages and ask only when saved positions differ. Reject invalid routine records and Vrat reminder settings before writing. A saved reminder preference does not establish notification permission. Test first enable, cancellation, denial and settings recovery on both entry routes. Keep the source of calculation data internal.

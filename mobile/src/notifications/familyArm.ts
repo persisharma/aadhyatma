@@ -1,3 +1,4 @@
+import {onScheduleRefresh,recordSchedule} from './scheduleAudit';
 /**
  * The one place a notification family is armed and cancelled.
  *
@@ -68,7 +69,7 @@ function planSignature(slots: readonly FamilySlot[]): string {
 function serially<T>(prefix: string, work: () => Promise<T>): Promise<T> {
   const result = (queues.get(prefix) ?? Promise.resolve()).then(work);
   queues.set(prefix, result.then(() => undefined, () => undefined));
-  return result;
+  return result.catch(error=>{recordSchedule(prefix,false);throw error});
 }
 
 function wrote(prefix: string): void {
@@ -112,13 +113,15 @@ export function armNotificationFamily(prefix: string, slots: readonly FamilySlot
       let scheduled = 0;
       for (const slot of slots) {
         try {
-          await Notifications.scheduleNotificationAsync(slot);
+          const at = slot.trigger && typeof slot.trigger === 'object' && 'date' in slot.trigger ? slot.trigger.date : null;
+          await Notifications.scheduleNotificationAsync(at instanceof Date ? { ...slot, content: { ...slot.content, data: { ...slot.content.data, fireAt: at.getTime() } } } : slot);
           scheduled += 1;
         } catch {
           // Per-slot scheduling failure is non-fatal.
         }
       }
       if (scheduled === slots.length) armed.set(prefix, signature);
+      recordSchedule(prefix,scheduled===slots.length);
       return scheduled;
     } finally {
       wrote(prefix);
@@ -139,12 +142,15 @@ export function cancelNotificationFamily(prefix: string, shouldCancel?: (identif
           .filter(n => n.identifier.startsWith(prefix) && (!shouldCancel || shouldCancel(n.identifier)))
           .map(n => Notifications.cancelScheduledNotificationAsync(n.identifier))
       );
+      recordSchedule(prefix,true);
       if (!shouldCancel) armed.set(prefix, NOTHING_ARMED);
     } finally {
       wrote(prefix);
     }
   });
 }
+
+onScheduleRefresh(()=>{armed.clear();lastRead=null});
 
 /** Test seam — model a new app process. */
 export function resetNotificationFamiliesForTests(): void {

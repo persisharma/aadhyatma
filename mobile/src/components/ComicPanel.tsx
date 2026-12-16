@@ -1,18 +1,20 @@
 import React, { useState } from 'react';
 import { Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
-import type { ComicPanel as Panel, ComicLanguage } from '@/data/comicBooks';
+import type { Lang } from '@/data/gita/language';
+import { comicPanelCopy } from '@/data/comicBooks/readingLanguage';
+import type { ComicPanel as Panel } from '@/data/comicBooks';
 import { comicBalloonPath } from '@/data/comicSpeechLayouts';
 import ComicArt, { comicArtGeometry } from './ComicArt';
 import { useTheme } from '@/theme/ThemeContext';
 import { comicTextStyle } from './comicTypography';
 
-export default function ComicPanel({ panel, language, comicId }: { panel: Panel; language: ComicLanguage; comicId?: string }) {
+export default function ComicPanel({ panel, language, comicId }: { panel: Panel; language: Lang; comicId?: string }) {
   const { colors, typography } = useTheme();
   const [width, setWidth] = useState(0);
   const [originalHeight, setOriginalHeight] = useState(0);
   const [speechHeight, setSpeechHeight] = useState(0);
-  const copy = panel[language];
+  const copy = comicPanelCopy(language, panel);
   const artHeight = comicArtGeometry(panel, width).height;
   const original = panel.zone;
   const flow = original[1] < .7 && originalHeight > 96 && originalHeight + 7 - artHeight * original[2] > 64;

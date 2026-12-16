@@ -5,7 +5,7 @@ import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
 import {
   verseLinesByLang,
-  meaningByLang,
+  verseMeaningByLang,
   meaningSourceLang,
   contentByLang,
   pick,
@@ -36,7 +36,7 @@ export default function BajrangBaanVersePage({ verse, sourceId, width, topAction
     () => getReaderBackground(sourceId, verse),
     [sourceId, verse]
   );
-  const meaning = meaningByLang(lang, verse.meaningHi, verse.meaningEn, { gu: verse.meaningGu, kn: verse.meaningKn });
+  const meaning = verseMeaningByLang(lang, verse);
   const meaningLabel = pick(lang, { hi: 'भावार्थ', en: 'Meaning', gu: 'ભાવાર્થ', kn: 'ಭಾವಾರ್ಥ', mr: 'भावार्थ', te: 'భావార్థం' });
   const verseLines = verseLinesByLang(lang, verse.lines, verse.linesEn);
   const verseTok = verseToken(lang, typography);
