@@ -43,7 +43,14 @@ test.each(['gu', 'kn', 'mr', 'te'] as const)('Prashna keeps the selected advice 
       }
       expect(g?.questionId).toBe(q.id);
       check(render(answer.practiceNoteHi, answer.practiceNoteEn));
-      for (const w of answer.windows) check(render(w.labelHi, w.labelEn));
+      check(render(answer.aadhaarIntroHi, answer.aadhaarIntroEn));
+      for (const f of [...answer.supports, ...answer.resists, ...answer.qualifies]) check(render(f.textHi, f.textEn));
+      for (const w of answer.windows) {
+        check(render(w.labelHi, w.labelEn));
+        const detail = render(w.labelHi + ' · ' + w.textHi, w.labelEn + ' · ' + w.textEn);
+        check(detail);
+        expect(detail).toContain(render(w.labelHi, w.labelEn)!);
+      }
       for (const pair of [g!.title, g!.summary, g!.parentNote, g!.caution, g!.timing.text,
         ...g!.actions.map(a => a.text), ...g!.insights.flatMap(x => [x.title, x.meaning])]) {
         if (pair) check(render(pair.hi, pair.en));

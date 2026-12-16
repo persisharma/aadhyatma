@@ -1,4 +1,16 @@
 {
+  "source": {
+    "kind": "vedansh-ui-translation",
+    "verified": false,
+    "baseText": "Vedansh Hindi and English Prashna themes, actions and house connections used with the selected question and purpose.",
+    "retrievedOn": "2026-12-16",
+    "referenceUrls": [
+      "https://github.com/persisharma/aadhyatma/blob/15948f6c05bdb534f4b5693bc488f62755c1ca56/mobile/src/panchang/prashnaGuidance.ts",
+      "https://github.com/persisharma/aadhyatma/blob/15948f6c05bdb534f4b5693bc488f62755c1ca56/mobile/src/panchang/prashnaQuestions.ts",
+      "https://github.com/persisharma/aadhyatma/blob/15948f6c05bdb534f4b5693bc488f62755c1ca56/mobile/src/panchang/prashnaPurposes.ts"
+    ],
+    "notes": "These references identify the bilingual app copy and the rules that display it. Independent review of the underlying Jyotish conventions remains pending."
+  },
   "themes": {
     "work": {
       "support": [

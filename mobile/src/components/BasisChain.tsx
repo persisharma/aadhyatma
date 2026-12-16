@@ -27,12 +27,14 @@ export default function BasisChain({
   lang,
   labelHi = 'आधार',
   labelEn = 'Basis',
+  displayLabel,
   testID,
 }: {
   basis: readonly BasisNode[];
   lang: Lang;
   labelHi?: string;
   labelEn?: string;
+  displayLabel?: string;
   testID?: string;
 }) {
   const { colors, typography, radii } = useTheme();
@@ -46,7 +48,7 @@ export default function BasisChain({
     <View
       testID={testID}
       accessible
-      accessibilityLabel={`${contentByLang(lang, labelHi, labelEn)}: ${labels.join(contentByLang(lang, ', फिर ', ', then '))}`}
+      accessibilityLabel={`${displayLabel ?? contentByLang(lang, labelHi, labelEn)}: ${labels.join(contentByLang(lang, ', फिर ', ', then '))}`}
       style={[
         styles.root,
         {
@@ -63,7 +65,7 @@ export default function BasisChain({
           { color: colors.saffronDeep, fontSize: lang === 'en' ? 10 : 12, lineHeight: 20 },
         ]}
       >
-        {contentByLang(lang, labelHi, labelEn)}
+        {displayLabel ?? contentByLang(lang, labelHi, labelEn)}
       </Text>
       <View style={styles.row}>
         {labels.map((label, index) => (

@@ -260,12 +260,26 @@ and reference against the manuscript. Its doha is still inserted from Hindi.
   strings and keyed the four editions by the original five yoga IDs.
   The regional yoga and guidance data now use the same JSON path as
   other protected content. Checked both with disposable keys locally.
-  The protected Hermes export still needs CI verification.
-- Outstanding Prashna work includes the expanded basis (counted factors
-  and window explanations), six adult phase readings and decision copy
-  in prashnaPhase.ts and prashnaDecisionCopy.ts. Check the shared
-  PrashnaPhaseContent and BasisChain views, other conditional UI and
-  device wrapping.
+  The protected Android Hermes export passed on 15948f6 (73 parts,
+  159 marked thumbnails, 438 research URLs and patterns excluded).
+  The data test then identified missing translation provenance. Recorded
+  the exact bilingual source files and selection rules at that revision
+  as translation inputs. They are not independent textual authorities.
+  The Jyotish source verification flags stay false.
+- Compared the expanded Prashna evidence with prashna.ts, including
+  count and polarity, house lords, occupants, significators, dignity,
+  retrograde, periods, relevance, current and dated transits. Matched the
+  six adult phase topics and all 13 question choices, five tones, 108
+  decision text pairs, natal and period support, competing evidence,
+  aspects, obstructions, next-period changes and the limitation text.
+  Checked ordered basis labels, spoken titles and dates. The synthetic
+  phase matrix hit all five tones and both next-period transitions.
+  Separate component tests cover opening and closing the evidence.
+- Remaining screen review includes Guna Milan's conditional findings,
+  classification and share text, other untranslated conditional labels,
+  and native visual comparison. Android enlarged Sanatan stopped at
+  the search field on 15948f6. Confirm the revised first swipe reaches
+  the Dikpal collection in the same language and size journey.
 
 ## Other review
 

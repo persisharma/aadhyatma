@@ -65,12 +65,23 @@ export function regionalPrashna(lang: Lang, answer: PrashnaAnswer, guidance?: Pr
     `${name} या विषयाच्या कारक ग्रहांचे स्मरण करण्याची पारंपरिक पद्धत — ${planets}.`,
     `${name} అంశానికి కారక గ్రహాలను స్మరించే సంప్రదాయ పద్ధతి — ${planets}.`,
   ][i]);
+  if (!guidance) return get;
+  const { regionalPrashnaBasis }: typeof import('./regionalPrashnaBasis') = require('./regionalPrashnaBasis');
+  const basis = regionalPrashnaBasis(lang, answer);
+  const intro = basis.intro();
+  if (intro) put(answer.aadhaarIntroHi, answer.aadhaarIntroEn, intro);
+  for (const f of [...answer.supports, ...answer.resists, ...answer.qualifies]) {
+    const line = basis.factor(f);
+    if (line) put(f.textHi, f.textEn, line);
+  }
   for (const w of answer.windows) {
     const range = dateLabel(lang, w.labelEn);
     put(w.labelHi, w.labelEn, range.endsWith(' onward')
       ? range.slice(0, -7) + ['થી', 'ರಿಂದ', ' पासून', ' నుంచి'][i] : range);
+    const explanation = basis.windowText(w);
+    if (explanation) put(w.labelHi + ' · ' + w.textHi, w.labelEn + ' · ' + w.textEn,
+      get(w.labelHi, w.labelEn) + ' · ' + explanation);
   }
-  if (!guidance) return get;
   const data = require('@/data/kundali/regional-guidance.json') as typeof guidanceText;
   const column = i + 2;
   for (const item of guidance.insights) {
