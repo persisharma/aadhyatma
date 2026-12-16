@@ -9,6 +9,8 @@ import React, {
 } from 'react';
 import { AppState } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { setItemWithRetry } from '@/utils/persistWithRetry';
+import type { ReadingProgress } from './ReadingProgressContext';
 
 const STORAGE_KEY = '@vedansh/user-activity';
 
@@ -27,6 +29,8 @@ export type MonthKey = string; // 'YYYY-MM'
 export type DailyEntry = {
   /** Number of unique verse-page advances per source. */
   reads: Record<string, number>;
+  /** First finish of each reading unit on this local day, independent of bookmarks. */
+  completedReadings?: Record<string, number>;
   /** Per-mantra japa counters for the day. */
   japa: Record<string, { beads: number; rounds: number }>;
 };
@@ -48,6 +52,7 @@ export type UserActivityContextValue = {
   isLoading: boolean;
   /** Log a verse advance on a reader. Called when the user pages forward to a new verse/chapter pair. */
   logRead: (sourceId: string) => void;
+  rememberReading?: (entry: ReadingProgress) => void;
   /** Log chanted beads (default 1; pass a count to batch a tick's worth). */
   logJapaBead: (mantraId: string, beads?: number) => void;
   /** Log completed rounds (default 1; every 108 beads is one round). */
@@ -149,12 +154,12 @@ export function UserActivityProvider({ children }: { children: React.ReactNode }
   useEffect(() => {
     AsyncStorage.getItem(STORAGE_KEY)
       .then((raw) => {
-        hasLoaded.current = true;
-        if (!raw) return;
-        try {
+        if (raw != null) {
           const parsed = JSON.parse(raw) as ActivityMap;
-          if (parsed && typeof parsed === 'object') setActivity(parsed);
-        } catch {}
+          if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return;
+          setActivity(parsed);
+        }
+        hasLoaded.current = true;
       })
       .catch(() => undefined)
       .finally(() => setIsLoading(false));
@@ -168,7 +173,7 @@ export function UserActivityProvider({ children }: { children: React.ReactNode }
     if (pendingWrite.current === null) return;
     clearTimeout(pendingWrite.current);
     pendingWrite.current = null;
-    AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(activityRef.current)).catch(() => undefined);
+    void setItemWithRetry(STORAGE_KEY, JSON.stringify(activityRef.current));
   }, []);
 
   const persist = useCallback((next: ActivityMap) => {
@@ -201,6 +206,7 @@ export function UserActivityProvider({ children }: { children: React.ReactNode }
       const key = toDateKey(new Date());
       const cur = activityRef.current[key] ?? emptyDay();
       const next = mutate({
+        ...cur,
         reads: { ...cur.reads },
         japa: { ...cur.japa },
       });
@@ -208,6 +214,36 @@ export function UserActivityProvider({ children }: { children: React.ReactNode }
     },
     [isLoading, persist]
   );
+
+  // The activity and bookmark reads run independently. Keep early finishes
+  // until activity is available, without ever replacing an unread store.
+  const waiting = useRef<ReadingProgress[]>([]);
+  const rememberReading = useCallback((entry: ReadingProgress) => {
+    if (isLoading) {
+      waiting.current.push(entry);
+      return;
+    }
+    const date = toDateKey(new Date(entry.updatedAt));
+    const { completedReadingKeys } = require('@/data/routine/units') as typeof import('@/data/routine/units');
+    const keys = completedReadingKeys(entry);
+    if (!keys.length) return;
+    const day = activityRef.current[date] ?? emptyDay();
+    const completedReadings = { ...day.completedReadings };
+    let changed = false;
+    for (const key of keys) {
+      if (completedReadings[key] != null) continue;
+      completedReadings[key] = entry.updatedAt;
+      changed = true;
+    }
+    if (!changed) return;
+    persist({ ...activityRef.current, [date]: { ...day, completedReadings } });
+    // A restart may clear the bookmark immediately after the final page.
+    flush();
+  }, [isLoading, persist, flush]);
+
+  useEffect(() => {
+    if (!isLoading) waiting.current.splice(0).forEach(rememberReading);
+  }, [isLoading, rememberReading]);
 
   const logRead = useCallback(
     (sourceId: string) => {
@@ -300,6 +336,7 @@ export function UserActivityProvider({ children }: { children: React.ReactNode }
       activity,
       isLoading,
       logRead,
+      rememberReading,
       logJapaBead,
       logJapaRound,
       totalsBetween,
@@ -313,6 +350,7 @@ export function UserActivityProvider({ children }: { children: React.ReactNode }
       activity,
       isLoading,
       logRead,
+      rememberReading,
       logJapaBead,
       logJapaRound,
       totalsBetween,

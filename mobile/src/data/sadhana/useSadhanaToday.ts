@@ -15,7 +15,7 @@ import { useUserActivity, toDateKey } from '@/contexts/UserActivityContext';
 import { usePanchangCalendarSystem } from '@/panchang/usePanchang';
 import { getNextOccurrences } from '@/panchang/vratCatalog';
 import type { CalendarSystem, PanchangLocation } from '@/panchang/types';
-import { isItemAutoComplete, resolveRoutineItem, type RoutineItemDisplay } from '@/data/routine/units';
+import { isItemAutoComplete, readingDoneAt, resolveRoutineItem, type RoutineItemDisplay } from '@/data/routine/units';
 import type { RoutineItem } from '@/data/routine/types';
 import { getProgram } from './programs';
 import { orderSadhanaCards, resolveSadhanaToday, type SadhanaSchedule, type SadhanaTodayStatus } from './progress';
@@ -33,6 +33,8 @@ export type SadhanaTodayCard = {
   enrollment: SadhanaEnrollment;
   program: SadhanaProgram;
   status: SadhanaTodayStatus;
+  /** Retain a final day in today's total until the local day rolls over. */
+  finishedToday?: boolean;
   /** Populated when the day is active, or as the selected upcoming unit while waiting. */
   items: SadhanaTodayItem[];
   /** True when the active day has items and every one is complete today. */
@@ -85,8 +87,8 @@ function scheduleFor(
 
 export function useSadhanaToday(): SadhanaTodayCard[] {
   const { activeEnrollments } = useSadhana();
-  const { getProgress } = useReadingProgress();
-  const { dayTotals } = useUserActivity();
+  const { getProgress, getChapterProgress } = useReadingProgress();
+  const { activity, dayTotals } = useUserActivity();
   const [calendarSystem] = usePanchangCalendarSystem();
   // The memo reads `new Date()`: without a day key the cards stayed on yesterday
   // in a process that was still running after midnight.
@@ -99,7 +101,7 @@ export function useSadhanaToday(): SadhanaTodayCard[] {
     const todayKey = toDateKey(now);
     const totals = dayTotals(todayKey);
     const ctx = {
-      getProgress,
+      getProgress, getChapterProgress, completedReadings: activity?.[todayKey]?.completedReadings,
       todayKey,
       toDateKey,
       japaRoundsToday: (mantraId: string) => totals.perMantra[mantraId]?.rounds ?? 0,
@@ -121,7 +123,7 @@ export function useSadhanaToday(): SadhanaTodayCard[] {
             key: `${program.id}:${status.kind === 'active' ? status.dayIndex : `waiting-${item.id}`}:${item.id}`,
             display: resolveRoutineItem(item),
             done,
-            doneAt: done && item.kind !== 'japam' ? getProgress(item.sourceId)?.updatedAt : undefined,
+            doneAt: done && item.kind !== 'japam' ? readingDoneAt(item, ctx) : undefined,
           };
         });
       }
@@ -131,6 +133,7 @@ export function useSadhanaToday(): SadhanaTodayCard[] {
         enrollment,
         program,
         status,
+        finishedToday: status.kind === 'completed' && status.completedOn === todayKey,
         items,
         allItemsDoneToday: items.length > 0 && items.every((i) => i.done),
         autoVia: hasJapam ? 'japam-target' : 'read-to-end',
@@ -138,5 +141,5 @@ export function useSadhanaToday(): SadhanaTodayCard[] {
     }
     return orderSadhanaCards(cards);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeEnrollments, getProgress, dayTotals, calendarSystem, dayKey, city, revision]);
+  }, [activeEnrollments, getProgress, getChapterProgress, activity, dayTotals, calendarSystem, dayKey, city, revision]);
 }

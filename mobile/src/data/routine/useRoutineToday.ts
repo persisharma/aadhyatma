@@ -9,7 +9,7 @@ import { useRoutines } from '@/contexts/RoutineContext';
 import { useReadingProgress } from '@/contexts/ReadingProgressContext';
 import { useUserActivity, toDateKey } from '@/contexts/UserActivityContext';
 import { itemRunsOn, routineItemKey, type Routine, type RoutineItem } from './types';
-import { isItemAutoComplete, resolveRoutineItem, type RoutineItemDisplay } from './units';
+import { isItemAutoComplete, readingDoneAt, resolveRoutineItem, type RoutineItemDisplay } from './units';
 
 export type TodayEntry = {
   routine: Routine;
@@ -19,7 +19,7 @@ export type TodayEntry = {
   done: boolean;
   doneMode: 'auto' | 'manual' | null;
   /** Epoch-ms the item was offered today (manual mark time, or the reader's
-   * last-progress time for an auto-complete). Undefined for auto-japam (no
+   * first recorded finish time for an auto-complete). Undefined for auto-japam (no
    * per-round timestamp) and migrated legacy marks → row shows "offered" sans time. */
   doneAt?: number;
 };
@@ -34,8 +34,8 @@ export type RoutineTodaySummary = {
 
 export function useRoutineToday(): RoutineTodaySummary {
   const { routines, isManualDone, manualDoneAt } = useRoutines();
-  const { getProgress, isLoading: progressLoading } = useReadingProgress();
-  const { dayTotals, isLoading: activityLoading } = useUserActivity();
+  const { getProgress, getChapterProgress, isLoading: progressLoading } = useReadingProgress();
+  const { activity, dayTotals, isLoading: activityLoading } = useUserActivity();
   // The memo reads `new Date()`: without a day key it kept yesterday's weekday
   // schedule in a process that stayed alive past midnight.
   const dayKey = useTodayKey();
@@ -47,7 +47,7 @@ export function useRoutineToday(): RoutineTodaySummary {
     const totals = dayTotals(todayKey);
 
     const ctx = {
-      getProgress,
+      getProgress, getChapterProgress, completedReadings: activity?.[todayKey]?.completedReadings,
       todayKey,
       toDateKey,
       japaRoundsToday: (mantraId: string) => totals.perMantra[mantraId]?.rounds ?? 0,
@@ -62,7 +62,7 @@ export function useRoutineToday(): RoutineTodaySummary {
         const auto = !manual && isItemAutoComplete(item, ctx);
         let doneAt: number | undefined;
         if (manual) doneAt = manualDoneAt(key);
-        else if (auto && item.kind !== 'japam') doneAt = getProgress(item.sourceId)?.updatedAt;
+        else if (auto && item.kind !== 'japam') doneAt = readingDoneAt(item, ctx);
         entries.push({
           routine,
           item,
@@ -83,5 +83,5 @@ export function useRoutineToday(): RoutineTodaySummary {
       hasRoutine: routines.length > 0,
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [routines, isManualDone, manualDoneAt, getProgress, dayTotals, progressLoading, activityLoading, dayKey]);
+  }, [routines, isManualDone, manualDoneAt, getProgress, getChapterProgress, activity, dayTotals, progressLoading, activityLoading, dayKey]);
 }

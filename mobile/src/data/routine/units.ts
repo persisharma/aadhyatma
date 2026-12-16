@@ -1,7 +1,7 @@
 /**
  * Resolves a RoutineItem to its display metadata and computes completion.
  *
- * Completion is derived live (not stored): an item is auto-complete when the
+ * For readings, prefer the first recorded finish today. For legacy saves the
  * reader's persisted progress shows the user reached the last verse-page of the
  * unit *today*, or — for japam — when today's round count meets the target.
  * A separate manual fallback lives in RoutineContext.
@@ -22,6 +22,7 @@ export type RoutineItemDisplay = {
   entry?: LibraryEntry;
 };
 
+let counts: Map<string, number | undefined> | undefined;
 let cache: Record<string, VersePoolLastPositions> | null = null;
 
 /** Build completion boundaries from manifests without loading reader payloads. */
@@ -68,6 +69,8 @@ export function resolveRoutineItem(item: RoutineItem): RoutineItemDisplay {
 
 export type CompletionCtx = {
   getProgress: (sourceId: string) => ReadingProgress | undefined;
+  getChapterProgress?: (sourceId: string, chapter?: number) => ReadingProgress | undefined;
+  completedReadings?: Record<string, number>;
   /** Today's completed japa rounds for a mantra (from UserActivity day totals). */
   japaRoundsToday: (mantraId: string) => number;
   /** 'YYYY-MM-DD' for today, to scope reading completion to the current day. */
@@ -86,32 +89,45 @@ export function isItemAutoComplete(item: RoutineItem, ctx: CompletionCtx): boole
   if (item.kind === 'japam') {
     return ctx.japaRoundsToday(item.sourceId) >= (item.targetRounds ?? 1);
   }
-  const p = ctx.getProgress(item.sourceId);
-  if (!p) return false;
-  // Reading completion is scoped to "read today".
-  if (ctx.toDateKey(new Date(p.updatedAt)) !== ctx.todayKey) return false;
+  return readingDoneAt(item, ctx) !== undefined;
+}
 
-  const pos = lastPositionsBySource()[item.sourceId];
-  if (item.kind === 'chapter' && item.chapter != null) {
-    const last = pos?.chapters[item.chapter];
-    if (last == null) return false; // not a known chaptered source — manual only
-    return p.chapter === item.chapter && p.verseIndex >= last;
+const unitKey = (source: string, chapter?: number) =>
+  chapter == null ? 'section:' + source : 'chapter:' + source + ':' + chapter;
+
+// A final chapter may finish both that chapter and the whole work. The two
+// claims are distinct, and neither depends on the next page the user visits.
+export function completedReadingKeys(p: ReadingProgress): string[] {
+  const pos = lastPositionsBySource()[p.sourceId];
+  if (!pos) {
+    counts ??= new Map(library.map(e => [e.id, e.verseCount]));
+    const count = counts.get(p.sourceId);
+    return count && p.verseIndex + 1 >= count ? [unitKey(p.sourceId)] : [];
   }
-  // Whole section.
-  if (pos) {
-    // Complete when at the last verse-page of the last chapter. Non-chaptered
-    // pooled sources (sanskar) carry no `chapter` on their reading progress, so
-    // normalise to `1` to match the fabricated chapter `lastPositionsBySource`
-    // assigns them (`v.chapter ?? 1`) — otherwise `undefined === 1` would make
-    // them never auto-complete.
-    return (p.chapter ?? 1) === pos.lastChapter && p.verseIndex >= pos.chapters[pos.lastChapter];
-  }
-  const entry = library.find((e) => e.id === item.sourceId);
-  if (entry?.verseCount) return p.verseIndex + 1 >= entry.verseCount;
-  return false;
+  const chapter = p.chapter ?? 1;
+  const last = pos.chapters[chapter];
+  if (last == null || p.verseIndex < last) return [];
+  const keys = p.chapter == null ? [] : [unitKey(p.sourceId, chapter)];
+  if (chapter === pos.lastChapter) keys.push(unitKey(p.sourceId));
+  return keys;
+}
+
+export function readingDoneAt(item: RoutineItem, ctx: CompletionCtx): number | undefined {
+  if (item.kind !== 'section' && item.kind !== 'chapter') return;
+  const chapter = item.kind === 'chapter' ? item.chapter : undefined;
+  const key = unitKey(item.sourceId, chapter);
+  const recorded = ctx.completedReadings?.[key];
+  if (recorded != null && Number.isFinite(recorded)) return recorded;
+  // Older installations only have bookmarks. Look up the exact chapter
+  // before falling back to the latest position for a linear or pooled text.
+  const final = chapter ?? lastPositionsBySource()[item.sourceId]?.lastChapter;
+  const p = ctx.getChapterProgress?.(item.sourceId, final) ?? ctx.getProgress(item.sourceId);
+  if (p && ctx.toDateKey(new Date(p.updatedAt)) === ctx.todayKey &&
+      completedReadingKeys(p).includes(key)) return p.updatedAt;
 }
 
 /** Test seam: reset the memoised position cache. */
 export function __resetUnitsCache(): void {
+  counts = undefined;
   cache = null;
 }

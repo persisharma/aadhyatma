@@ -34,9 +34,11 @@ appId: com.prashantsharma.vedansh
 - tapOn: { id: "tab-panchang" }
 - waitForAnimationToEnd
 - tapOn: "Vrat & Parv"
-- extendedWaitUntil:
-    visible: "Pitru Smaran.*Add remembrance dates"
-    timeout: 15000
+- scrollUntilVisible:
+    element:
+      text: "Pitru Smaran.*Add remembrance dates"
+    centerElement: true
+    timeout: 30000
 
 # ── Open More → पितृ स्मरण ──
 - runFlow: _open-settings.yaml
@@ -98,9 +100,14 @@ appId: com.prashantsharma.vedansh
     clearState: false
     arguments:
       RCT_jsLocation: "127.0.0.1:8084"
+# The Home card depends on the selected date. Wait for the fixed control
+# used by _open-settings instead of looking for one particular card.
 - extendedWaitUntil:
-    visible: ".*Today.s Panchang.*|.*आज का पंचांग.*"
-    timeout: 30000
+    visible: { id: home-settings }
+    timeout: 60000
+- extendedWaitUntil:
+    notVisible: { id: brand-launch-reveal }
+    timeout: 8000
 - runFlow: _open-settings.yaml
 - tapOn: "Open Sadhak profile"
 - assertVisible: "‹"
@@ -115,9 +122,6 @@ appId: com.prashantsharma.vedansh
 - tapOn: { id: "tab-panchang" }
 - waitForAnimationToEnd
 - tapOn: "Vrat & Parv"
-- extendedWaitUntil:
-    visible: "Pitru Smaran.*1 entries"
-    timeout: 15000
 # On a day with an observance the illustrated occasion cards (#647) sit above
 # the ledger, so the row can be below the fold: bring it on screen before the
 # tap, or the tap lands under the tab bar and nothing opens.

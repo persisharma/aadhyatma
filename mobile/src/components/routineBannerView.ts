@@ -32,21 +32,20 @@ export function bannerStatus({ hasRoutine, doneCount, total }: BannerSummary): B
  * Fold enrolled sankalps into the routine summary so a user who only took a
  * prebuilt sankalp is not nudged to "set your daily practice". Each ongoing
  * sankalp counts as one unit of today's practice: an `active` day is done once
- * all its items are, a `done-today` day is done, and `waiting`/`completed`
- * sankalps add nothing to today's count (a finished vow alone does not hold
- * the banner off the nudge).
+ * all its items are. Count the final day through midnight. Waiting days
+ * and previously finished vows add nothing to today's count.
  */
 export function withSankalps(
   routine: BannerSummary,
-  cards: Pick<SadhanaTodayCard, 'status' | 'allItemsDoneToday'>[]
+  cards: Pick<SadhanaTodayCard, 'status' | 'allItemsDoneToday' | 'finishedToday'>[]
 ): BannerSummary & { sankalpOnly: boolean } {
-  const ongoing = cards.filter((c) => c.status.kind !== 'completed');
+  const ongoing = cards.filter((c) => c.status.kind !== 'completed' || c.finishedToday);
   let { doneCount, total } = routine;
   for (const c of ongoing) {
     if (c.status.kind === 'active') {
       total += 1;
       if (c.allItemsDoneToday) doneCount += 1;
-    } else if (c.status.kind === 'done-today') {
+    } else if (c.status.kind === 'done-today' || c.finishedToday) {
       total += 1;
       doneCount += 1;
     }
