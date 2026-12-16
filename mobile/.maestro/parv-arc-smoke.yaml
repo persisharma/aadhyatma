@@ -13,8 +13,8 @@
 #      "Decide later" tile.
 #   2. Choosing 5 days computes and shows "Your visarjan"; "Decide later"
 #      clears it again (the stance guard: the family decides, the app records).
-#   3. Bhai Dooj detail: the Diwali five-day arc — Dhanteras, Naraka
-#      Chaturdashi (the un-ruled day 2), Diwali, Govardhan, Bhai Dooj — with no
+#   3. Bhai Dooj detail: the Deepavali arc — Dhanteras, Naraka
+#      Chaturdashi (sometimes shared with Diwali), Diwali, Govardhan, Bhai Dooj — with no
 #      chooser, and a rule-bound slot opens that day's own detail.
 #
 # Language: same recipe as panchang-smoke — flip the reading language to
@@ -105,7 +105,7 @@ appId: com.prashantsharma.vedansh
 - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
 - waitForAnimationToEnd
 
-# ── Step 6: Bhai Dooj → the Diwali five-day arc, no chooser ──
+# ── Step 6: Bhai Dooj → the Deepavali arc, no chooser ──
 - tapOn: "Ganesh Chat"
 - eraseText: 20
 - inputText: "Bhai"
@@ -119,10 +119,10 @@ appId: com.prashantsharma.vedansh
     visible: "Festival arc Deepavali"
     timeout: 15000
 - assertVisible: "Dhanteras, day 1.*"
-- assertVisible: "Naraka Chaturdashi, day 2.*"
-- assertVisible: "Diwali, day 3.*"
-- assertVisible: "Govardhan Puja, day 4.*"
-- assertVisible: "Bhai Dooj, day 5.*"
+- assertVisible: "Narak Chaturdashi,.*"
+- assertVisible: "Diwali, day [1-7].*"
+- assertVisible: "Govardhan Puja, day [1-7].*"
+- assertVisible: "Bhai Dooj, day [1-7].*"
 - assertNotVisible: "How many days will the murti stay?"
 # A rule-bound slot pushes that day's own detail (its own strip, day 1 now "us").
 - tapOn: "Dhanteras, day 1.*"

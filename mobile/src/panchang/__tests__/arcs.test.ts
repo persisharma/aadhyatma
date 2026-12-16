@@ -29,6 +29,7 @@ import {
   VISARJAN_REMINDER_ORDER_BASE,
 } from '../arcs';
 import { OBSERVANCE_RULES } from '../festivals';
+import { resolveObservancesForYear } from '../festivalEngine';
 import { getRuleById } from '../vratCatalog';
 import { ALL_VIDHI_ENTRIES } from '../../data/vidhi';
 
@@ -85,7 +86,7 @@ test('the three shipped arcs are exactly the PRD-28 roster; the rules carry the 
   assert.deepEqual(ARC_DEFINITIONS.map((a) => a.id), ['ganesh-utsav', 'sharad-navratri', 'deepavali']);
   assert.deepEqual(GANESH.ruleIds, ['ganesh-chaturthi', 'anant-chaturdashi']);
   assert.deepEqual(NAVRATRI.ruleIds, ['navratri-start', 'dussehra']);
-  assert.deepEqual(DIWALI.ruleIds, ['dhanteras', 'diwali', 'govardhan-puja', 'bhai-dooj']);
+  assert.deepEqual(DIWALI.ruleIds, ['dhanteras', 'narak-chaturdashi', 'diwali', 'govardhan-puja', 'bhai-dooj']);
   assert.equal(RULE_BY_ID.get('ganesh-chaturthi')!.arcRole, 'sthapana');
   assert.equal(RULE_BY_ID.get('anant-chaturdashi')!.arcRole, 'visarjan');
   assert.equal(RULE_BY_ID.get('navratri-start')!.arcRole, 'sthapana');
@@ -95,13 +96,14 @@ test('the three shipped arcs are exactly the PRD-28 roster; the rules carry the 
   assert.equal(getArcForRule(getRuleById('diwali'))?.id, 'deepavali');
 });
 
-test('the eight arc rules keep their tithi/month/paksha and the day rule their published dates require', () => {
+test('the nine arc rules keep their tithi/month/paksha and the day rule their published dates require', () => {
   const pin: Record<string, [number, 'shukla' | 'krishna', number, string | undefined]> = {
     'ganesh-chaturthi': [6, 'shukla', 4, 'madhyahna'],
     'anant-chaturdashi': [6, 'shukla', 14, undefined],
     'navratri-start': [7, 'shukla', 1, undefined],
     dussehra: [7, 'shukla', 10, 'aparahna'],
     dhanteras: [8, 'krishna', 13, 'pradosh-window'],
+    'narak-chaturdashi': [8, 'krishna', 14, 'narak-chaturdashi'],
     diwali: [8, 'krishna', 15, 'pradosh'],
     'govardhan-puja': [8, 'shukla', 1, undefined],
     'bhai-dooj': [8, 'shukla', 2, undefined],
@@ -178,7 +180,7 @@ test('Ganesh 10 days: the visarjan slot IS the Anant Chaturdashi rule and the sp
   assert.equal(occ.slots.filter((s) => s.ruleId).length, 2, 'only the two rule-bound days carry ruleIds');
 });
 
-test('Diwali 2026: six civil days, day 2 carries the Naraka Chaturdashi gap label, rule-bound days are tappable ids', () => {
+test('Diwali 2026: six civil days, day 3 carries Narak Chaturdashi and Diwali, rule-bound days are tappable ids', () => {
   // Dhanteras and Lakshmi Puja are pradosh-vyapini (Drik: 6 and 8 Nov 2026), while
   // Govardhan and Bhai Dooj stay on their sunrise days (10 and 11 Nov), so the
   // amavasya's second morning (9 Nov) is an unnamed day inside the arc.
@@ -188,7 +190,7 @@ test('Diwali 2026: six civil days, day 2 carries the Naraka Chaturdashi gap labe
   assert.equal(occ.totalDays, 6);
   assert.deepEqual(
     occ.slots.map((s) => s.ruleId ?? s.labelEn ?? null),
-    ['dhanteras', 'Naraka Chaturdashi', 'diwali', null, 'govardhan-puja', 'bhai-dooj']
+    ['dhanteras', null, 'diwali', null, 'govardhan-puja', 'bhai-dooj']
   );
   assert.equal(arcDateKey(occ.startDate), '2026-11-06');
   assert.equal(arcDateKey(occ.endDate), '2026-11-11');
@@ -242,7 +244,8 @@ test('arcDayFor: before / during (ordinal, remaining) / after; open arcs count h
   if (day2.phase === 'during') {
     assert.equal(day2.ordinal, 2);
     assert.equal(day2.daysRemaining, 4);
-    assert.equal(day2.slot.labelEn, 'Naraka Chaturdashi');
+    assert.equal(day2.slot.labelEn, undefined);
+    assert.equal(occ.slots[2].also?.[0].ruleId, 'narak-chaturdashi');
   }
   const last = arcDayFor(occ, d(2026, 11, 11));
   if (last.phase === 'during') assert.equal(last.daysRemaining, 0);
@@ -303,4 +306,17 @@ test('arcs.ts is pure (no clock, storage, React) and festivals.ts does not impor
   assert.ok(!/AsyncStorage|from 'react|expo-/.test(src), 'no storage, React or expo');
   const festivals = fs.readFileSync(path.join(__dirname, '..', 'festivals.ts'), 'utf8');
   assert.ok(!/from '\.\/arcs'/.test(festivals), 'festivals.ts must not import arcs.ts');
+});
+
+test('Deepavali retains each resolved observance once, even on shared dates', () => {
+  for (const system of ['purnimant', 'amanta'] as const) {
+    for (let year = 2024; year <= 2035; year++) {
+      const occ = resolveArcOccurrence(DIWALI, d(year, 9, 1), system)!;
+      const rows = resolveObservancesForYear(year, system);
+      for (const id of ['dhanteras', 'narak-chaturdashi', 'diwali', 'govardhan-puja', 'bhai-dooj']) {
+        const slots = occ.slots.filter(s => s.ruleId === id || s.also?.some(r => r.ruleId === id));
+        assert.deepEqual(slots.map(s => arcDateKey(s.date)), rows.filter(o => o.rule.id === id).map(o => arcDateKey(o.date)), year + ' ' + id);
+      }
+    }
+  }
 });

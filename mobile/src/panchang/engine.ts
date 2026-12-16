@@ -513,7 +513,7 @@ export function* computeTithiAndMonthSteps(
 // would pay two independent rise/set root-finds.
 const moonriseCache = new Map<string, Date | null>();
 
-function moonriseFor(localDate: Date, location?: GeoLocation & { cityId?: string }, civilTimeZone?: string): Date | null {
+export function moonriseFor(localDate: Date, location?: GeoLocation & { cityId?: string }, civilTimeZone?: string): Date | null {
   const key = `${locationKey(location)}:${civilTimeZone ?? 'local'}:${getLocalDateKey(localDate)}`;
   if (moonriseCache.has(key)) return moonriseCache.get(key) ?? null;
   const solved = computeMoonrise(localDate, observerFor(location ?? UJJAIN_GEO), civilTimeZone);

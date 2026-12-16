@@ -8,8 +8,8 @@ export default upvasEntry({
   fastTypeNoteEn: 'A day-long fast — the meal follows the Shiva puja of the pradosh hour',
   window: {
     kind: 'sunrise-to-parana',
-    textHi: 'त्रयोदशी के सूर्योदय से संध्या के प्रदोष काल (सूर्यास्त के आसपास की वेला) की शिव पूजा तक।',
-    textEn: 'From sunrise on Trayodashi until the Shiva puja of the evening pradosh hour (the period around sunset).',
+    textHi: 'प्रदोष व्रत के दिन सूर्योदय से उपवास रखें। संध्या में प्रदोष काल के दौरान शिव पूजा के बाद व्रत खोलें।',
+    textEn: 'Fast from sunrise on the day of Pradosh Vrat. Break the fast after the evening Shiva puja during Pradosh Kaal.',
   },
   parana: {
     kind: 'text-only',

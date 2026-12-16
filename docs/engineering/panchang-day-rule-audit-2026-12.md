@@ -150,3 +150,33 @@ calculations share astronomy inputs with the app. Regression tests check
 the live matcher and table on both sides of each moved date, the January
 2030 city split and the Makar cutoff. These checks do not certify every
 tradition, every city, or every catalog entry independently.
+
+## Narak Chaturdashi and the Deepavali timeline
+
+[Dharma Sindhu, Ashvina Krishna Chaturdashi](https://cdsharma.in/dharma-nirnay?g=ds&p=16&t=path)
+ties Abhyanga Snan to pre-sunrise moonrise. In Vedansh the first qualifying
+moonrise wins. If neither qualifies, retain the morning with Chaturdashi
+before sunrise. When the tithi skips sunrise entirely, take the morning
+after it opens. This selects the observance day without promising a precise
+bath time or changing other Chaturdashi rites.
+
+Ujjain checks with Swiss Ephemeris (Moshier, times approximate, IST) follow.
+The app uses the geometric lunar centre for moonrise. Apparent upper-limb
+rise can differ by several minutes.
+
+| Year | Chaturdashi interval | Decision |
+|---|---|---|
+| 2028 | 16 Oct 15:46 to 17 Oct 12:06 | The 17th covers pre-dawn moonrise. Lakshmi Puja falls that evening. |
+| 2030 | 25 Oct 07:11 to 26 Oct 04:41 | Both moonrises and sunrises miss the tithi. Choose 26 Oct. |
+| 2031 | 13 Nov 05:37 to 14 Nov 04:25 | Both moonrises miss, but 13 Nov has pre-sunrise coverage. |
+
+For Delhi in 2030 [Purohit](https://purohit.io/festivals/narak_chaturdashi/2030)
+falls back to the opening date. [Drik](https://www.drikpanchang.com/festivals/abhyangsnan/festivals-abhyangsnan-timings.html?lang=en&year=2030)
+uses the following morning. Vedansh follows the skipped-tithi bath exception in
+the text above. The 2030 change is the only additional Ujjain move in 2024–2035.
+The timeline now resolves all five rules by date. No civil gap implies a rite.
+
+For the [day-long Pradosh practice](https://nyganeshtemple.org/pradosham/),
+the fasting window starts at sunrise on the selected day and ends after
+evening Shiva puja. On 3 May 2027 in Ujjain the day starts in Dwadashi.
+Waiting for a Trayodashi sunrise would put the start after that evening's puja.

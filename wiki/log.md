@@ -1779,3 +1779,6 @@ Recorded the local overlap convention, its ritual timing limitation and the Janu
 
 ## [2026-12-16] ingest | Combined observance calculation
 Rebuilt both calendar tables using the shared instant-based Lahiri calculation and the reviewed day rules. City scans use v18 to invalidate both v16 and v17 results. See [[subsystems/panchang]].
+
+## [2026-12-16] ingest | Deepavali and Pradosh
+Updated [[panchang]] for Narak Chaturdashi bath mornings, shared civil dates, city cache v19 and the Pradosh fasting window.

@@ -868,7 +868,7 @@ const SECTION_A_SIBLINGS: [string, string][] = [
   ['vallabhacharya-jayanti', 'varuthini-ekadashi'],
   ['shankaracharya-jayanti', 'surdas-jayanti'],
   ['narmada-jayanti', 'ratha-saptami'],
-  ['narak-chaturdashi', 'hanuman-jayanti-kartik'],
+  // Narak follows the bath morning. The 2030 split from Hanuman Jayanti is pinned in observanceWindows.
 ];
 // …and every one that is a named member of a monthly series must be one of its days.
 const SECTION_A_SERIES: [string, string][] = [

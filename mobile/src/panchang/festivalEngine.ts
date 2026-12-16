@@ -586,13 +586,14 @@ export function matchesLunarTithiRuleOnDate(
   location?: ObservanceLocation
 ): boolean {
   if (!rule.paksha || rule.tithi === undefined) return false;
-  if (rule.dayRule === 'pradosh-vrat' || rule.dayRule === 'ahoi' ||
+  if (rule.dayRule === 'narak-chaturdashi' || rule.dayRule === 'pradosh-vrat' || rule.dayRule === 'ahoi' ||
       rule.dayRule === 'pradosh-window' || rule.dayRule === 'purvahna-first' ||
       rule.dayRule === 'rishi-panchami' || rule.dayRule === 'purnima-vrat'
       || rule.dayRule === 'durva-ashtami' || rule.dayRule === 'bol-choth') {
     const selectDay = {
       'pradosh-vrat': rule.paksha === 'shukla' ? special().shuklaPradoshDay : special().krishnaPradoshDay,
       'ahoi': special().ahoiDay,
+      'narak-chaturdashi': special().narakChaturdashiDay,
       'pradosh-window': special().dhanterasDay,
       'purvahna-first': special().vasantPanchamiDay,
       'rishi-panchami': special().rishiPanchamiDay,

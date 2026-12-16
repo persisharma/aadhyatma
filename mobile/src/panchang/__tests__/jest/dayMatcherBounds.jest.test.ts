@@ -42,3 +42,13 @@ test('Makar uses local sunset plus three ghatis, including the cutoff, without a
     expect(sets).toHaveBeenCalledWith(date, { location });
   }
 });
+
+test('Narak checks at most two local mornings and only near Kartik Chaturdashi', () => {
+  const rule = OBSERVANCE_RULES.find(r => r.id === 'narak-chaturdashi')!;
+  const rises = jest.spyOn(engine, 'moonriseFor');
+  expect(matchesRuleOnDate(rule, new Date(2030, 3, 1), 'purnimant', location)).toBe(false);
+  expect(rises).not.toHaveBeenCalled();
+  expect(matchesRuleOnDate(rule, new Date(2030, 9, 26), 'purnimant', location)).toBe(true);
+  expect(rises.mock.calls.map(([date]) => date.getDate())).toEqual([25, 26]);
+  expect(rises.mock.calls.every(([, city]) => city === location)).toBe(true);
+});

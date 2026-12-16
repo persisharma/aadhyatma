@@ -33,7 +33,7 @@ const { SunPosition, EclipticGeoMoon, MakeTime } =
 // Mirrors ObservanceDayRule (types.ts) minus chandrodaya, which needs a moonrise solve this
 // script does not do — those rules are pinned by observanceDates.test.ts instead.
 type Muhurta =
-  | 'udaya' | 'madhyahna' | 'aparahna' | 'nishita' | 'pradosh' | 'pradosh-window' | 'ahoi'
+  | 'udaya' | 'madhyahna' | 'aparahna' | 'nishita' | 'pradosh' | 'pradosh-window' | 'ahoi' | 'narak-chaturdashi'
   | 'ratri' | 'pradosh-next' | 'sunset' | 'sunset-last' | 'purvahna' | 'purvahna-first'
   | 'shravani' | 'holika-dahan-next';
 export interface AnnualFestival {
@@ -140,7 +140,7 @@ export const ANNUAL: AnnualFestival[] = [
   { id: 'narmada-jayanti', month: 11, paksha: 'shukla', tithi: 7, muhurta: 'udaya' },
   { id: 'janaki-jayanti', month: 12, paksha: 'krishna', tithi: 8, muhurta: 'udaya' },
   { id: 'phulera-dooj', month: 12, paksha: 'shukla', tithi: 2, muhurta: 'udaya' },
-  { id: 'narak-chaturdashi', month: 8, paksha: 'krishna', tithi: 14, muhurta: 'udaya' },
+  { id: 'narak-chaturdashi', month: 8, paksha: 'krishna', tithi: 14, muhurta: 'narak-chaturdashi' },
   { id: 'kaal-bhairav-jayanti', month: 9, paksha: 'krishna', tithi: 8, muhurta: 'ratri' },
   { id: 'dattatreya-jayanti', month: 9, paksha: 'shukla', tithi: 15, muhurta: 'pradosh' },
   { id: 'mauni-amavasya', month: 11, paksha: 'krishna', tithi: 15, muhurta: 'udaya' },
@@ -328,6 +328,13 @@ function pickDay(muhurta: Muhurta, days: Day[], udayaDay: Day, within: (t: Date)
   switch (muhurta) {
     case 'udaya':
       return iso(udayaDay.date);
+    case 'narak-chaturdashi': {
+      const morning = days.find(d => {
+        const rise = panchang(d.date).moonrise;
+        return rise && rise < d.sunrise && within(rise);
+      });
+      return iso((morning ?? days.find(d => d.sunrise > start)!).date);
+    }
     case 'aparahna': {
       // Greater fraction of the aparahna span (0.6–0.8 of daylight); equal → the later day.
       let best: Day | null = null;

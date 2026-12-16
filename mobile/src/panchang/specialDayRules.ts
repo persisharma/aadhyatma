@@ -7,7 +7,7 @@
 
 import { addDays } from './calendarGrid';
 import { civilDateOf } from './civilTime';
-import { computeTithiAndMonth, getSiderealSunLng, sunriseForDate, sunsetForDate } from './engine';
+import { computeTithiAndMonth, getSiderealSunLng, moonriseFor, sunriseForDate, sunsetForDate } from './engine';
 import {
   arunodaya,
   contains,
@@ -78,6 +78,22 @@ export const shuklaPradoshDay = eveningDay(12, 'vrat');
 export const krishnaPradoshDay = eveningDay(27, 'vrat');
 export const dhanterasDay = eveningDay(27, 'dhanteras');
 export const ahoiDay = eveningDay(22, 'ahoi');
+
+// Dharma Sindhu, Naraka Chaturdashi. The sunrise matcher supplies the
+// first Chaturdashi sunrise or, on kshaya, the day the tithi opens.
+// No earlier morning can qualify. Prefer the first covered pre-dawn
+// moonrise, then a covered dawn, then the morning after a skipped tithi.
+export const narakChaturdashiDay: DaySelector = (anchor, options) => {
+  const dawn = sunriseForDate(anchor, options);
+  const span = tithiSpan(28, dawn);
+  if (!span) throw new Error('Missing Krishna Chaturdashi');
+  const next = addDays(anchor, 1);
+  for (const day of [anchor, next]) {
+    const rise = moonriseFor(day, options.location, options.civilTimeZone);
+    if (rise && rise < sunriseForDate(day, options) && contains(span, rise)) return day;
+  }
+  return span.start < dawn ? anchor : next;
+};
 
 export const vasantPanchamiDay: DaySelector = (anchor, options) => {
   const previous = addDays(anchor, -1);

@@ -228,7 +228,7 @@ export default function ArcStrip({ city, revision, rule, calendarSystem, today: 
               {index > 0 && <View style={[styles.connector, { backgroundColor: isDone || isNow ? colors.gold : colors.divider }]} />}
               {circle}
               <Text
-                numberOfLines={2}
+                numberOfLines={arc.id === 'deepavali' ? undefined : 2}
                 maxFontSizeMultiplier={1.15}
                 style={{ fontFamily: bodyFont, fontSize: 10, lineHeight: 15, color: isNow ? colors.saffronDeep : colors.inkMuted, textAlign: 'center', marginTop: 4, minHeight: 24 }}
               >
@@ -236,7 +236,8 @@ export default function ArcStrip({ city, revision, rule, calendarSystem, today: 
               </Text>
             </>
           );
-          const a11y = `${slot.labelEn ?? (slot.role === 'visarjan' ? 'Visarjan' : `Day ${item}`)}, day ${item}${isNow ? ', today' : ''}`;
+          const title = slot.labelEn ?? (slot.role === 'visarjan' ? 'Visarjan' : null);
+          const a11y = `${title ? title + ', day' : 'Day'} ${item}${isNow ? ', today' : ''}`;
           return tappable ? (
             <Pressable
               key={item}
@@ -255,6 +256,29 @@ export default function ArcStrip({ city, revision, rule, calendarSystem, today: 
           );
         })}
       </View>
+
+      {occ.slots.map(slot => slot.also?.map(other => {
+        const label = contentByLang(lang, other.labelHi, other.labelEn);
+        const date = weekdayDate(slot.date, lang);
+        const dayNumber = contentByLang(lang, `दिन ${scriptNumber(slot.ordinal, lang)}`, `Day ${slot.ordinal}`);
+        const current = other.ruleId === rule.id;
+        return (
+          <Pressable
+            key={other.ruleId}
+            testID={`arc-also-${other.ruleId}`}
+            accessibilityRole={current ? 'text' : 'button'}
+            accessibilityLabel={`${label}, ${dayNumber}, ${date}`}
+            disabled={current}
+            onPress={() => onOpenRule(other.ruleId, slot.date.getTime())}
+            style={({ pressed }) => [styles.sharedDay, { borderTopColor: colors.divider, opacity: pressed ? 0.7 : 1 }]}
+          >
+            <Text style={{ flex: 1, fontFamily: bodyFont, color: current ? colors.ink : colors.saffronDeep, fontSize: 13 }}>
+              {dayNumber} · {label} · {date}
+            </Text>
+            {!current && <Text style={{ color: colors.inkMuted, fontSize: 18 }}>›</Text>}
+          </Pressable>
+        );
+      }))}
 
       {statusLine && (
         <Text testID="arc-status" style={{ fontFamily: bodyFont, fontSize: 12.5, lineHeight: 19, color: colors.inkSoft, textAlign: 'center', marginTop: 6 }}>
@@ -401,6 +425,7 @@ const styles = StyleSheet.create({
   dayChip: { paddingHorizontal: 9, paddingVertical: 3, minHeight: 22, justifyContent: 'center' },
   strip: { flexDirection: 'row', alignItems: 'flex-start', marginTop: 12 },
   step: { flex: 1, alignItems: 'center', minHeight: 44 },
+  sharedDay: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 8, borderTopWidth: 1, minHeight: 48, paddingVertical: 9 },
   gapStep: { width: 22, alignItems: 'center', paddingTop: 6 },
   circle: { width: 26, height: 26, borderRadius: 13, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   connector: { position: 'absolute', top: 12, left: -50, right: '50%', height: 2, zIndex: -1 },

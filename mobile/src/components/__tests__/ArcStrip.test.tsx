@@ -168,13 +168,15 @@ describe('ArcStrip', () => {
     expect(allText(tree)).toContain('Today is day 12 of 12');
   });
 
-  test('Diwali: six civil days, day 2 labelled Naraka Chaturdashi, other rule-bound days open their own detail', async () => {
+  test('Diwali: six civil days, day 3 shared by Narak Chaturdashi and Diwali, other rule-bound days open their own detail', async () => {
     // Dhanteras 6 Nov and Lakshmi Puja 8 Nov are pradosh days; 9 Nov is the
     // amavasya's unnamed second morning before Govardhan (10) and Bhai Dooj (11).
     const tree = await render('diwali', d(2026, 11, 7));
     const text = allText(tree);
     expect(text).toContain('Dhanteras');
-    expect(text).toContain('Naraka Chaturdashi');
+    expect(text).toContain('Narak Chaturdashi');
+    await act(async () => byId(tree, 'arc-also-narak-chaturdashi').props.onPress());
+    expect(onOpenRule).toHaveBeenCalledWith('narak-chaturdashi', d(2026, 11, 8).getTime());
     expect(text).toContain('Govardhan Puja');
     expect(text).toContain('Bhai Dooj');
     expect(text).toContain('Today is day 2 of 6');
@@ -184,6 +186,22 @@ describe('ArcStrip', () => {
     // The current rule's own slot is not a button; the gap day has no rule to open.
     expect(byId(tree, 'arc-slot-3').props.onPress).toBeUndefined();
     expect(byId(tree, 'arc-slot-2').props.onPress).toBeUndefined();
+  });
+
+  test('2028 exposes two separate destinations on 17 October and no invented observance on the 16th', async () => {
+    const tree = await render('dhanteras', d(2028, 10, 16));
+    expect(byId(tree, 'arc-slot-2').props.onPress).toBeUndefined();
+    expect(byId(tree, 'arc-slot-2').props.accessibilityLabel).toBe('Day 2, today');
+    await act(async () => byId(tree, 'arc-slot-3').props.onPress());
+    expect(onOpenRule).toHaveBeenLastCalledWith('diwali', d(2028, 10, 17).getTime());
+    await act(async () => byId(tree, 'arc-also-narak-chaturdashi').props.onPress());
+    expect(onOpenRule).toHaveBeenLastCalledWith('narak-chaturdashi', d(2028, 10, 17).getTime());
+    const self = await render('narak-chaturdashi', d(2028, 10, 17));
+    expect(byId(self, 'arc-also-narak-chaturdashi').props.disabled).toBe(true);
+    const separate = await render('diwali', d(2027, 10, 28));
+    expect(has(separate, 'arc-also-narak-chaturdashi')).toBe(false);
+    await act(async () => byId(separate, 'arc-slot-2').props.onPress());
+    expect(onOpenRule).toHaveBeenLastCalledWith('narak-chaturdashi', d(2027, 10, 28).getTime());
   });
 
   test('Navratri: the Kanya Pujan preparation hand-off surfaces on the eve, opens the shipped vidhi keyed to the sthapana date, and is absent otherwise', async () => {

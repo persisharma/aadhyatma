@@ -4,7 +4,7 @@
  * The biggest festivals are not days. Ganesh is installed on Chaturthi and the
  * FAMILY decides its visarjan — 1½, 3, 5, 7 or 10 days — so the concluding
  * date depends on that choice and cannot be a static calendar entry. Navratri
- * runs ghatasthapana → Vijayadashami; Diwali is five named days in a row.
+ * runs ghatasthapana → Vijayadashami; Diwali observances can share a civil date.
  *
  * This module is the pure half of the feature:
  *   - `ARC_DEFINITIONS` — an arc relation over observance rules that ALREADY
@@ -12,7 +12,7 @@
  *     no rule is rewritten and no date changes.
  *   - `resolveArcOccurrence` — builds one occurrence of an arc from the
  *     shipped festival engine: every civil day from the anchor to the last
- *     slot, with the rule-bound days, gap-day labels and (for chooser arcs)
+ *     slot, with the rule-bound days, shared dates and (for chooser arcs)
  *     the family's own visarjan.
  *   - `solveVisarjanDate` — the sthapana → visarjan solver.
  *   - `arcDayFor` — where a civil day sits inside an occurrence.
@@ -41,9 +41,6 @@ export const ARC_DURATION_CHOICES: readonly ArcDurationDays[] = [1.5, 3, 5, 7, 1
 export function isArcDurationDays(value: unknown): value is ArcDurationDays {
   return typeof value === 'number' && (ARC_DURATION_CHOICES as readonly number[]).includes(value);
 }
-
-/** Label for the days strictly between two rule-bound days (Diwali's day 2). */
-export type ArcGapLabel = { afterRuleId: string; labelHi: string; labelEn: string };
 
 /**
  * A preparation hand-off surfaced a little BEFORE a day inside the arc, when
@@ -82,7 +79,6 @@ export type ArcDefinition = {
    * registry at render time — a draft is indistinguishable from no entry.
    */
   visarjanVidhiId?: string;
-  gapLabels?: readonly ArcGapLabel[];
   prepare?: ArcPrepare;
 };
 
@@ -119,10 +115,9 @@ export const ARC_DEFINITIONS: readonly ArcDefinition[] = [
     id: 'deepavali',
     nameHi: 'दीपावली',
     nameEn: 'Deepavali',
-    ruleIds: ['dhanteras', 'diwali', 'govardhan-puja', 'bhai-dooj'],
+    ruleIds: ['dhanteras', 'narak-chaturdashi', 'diwali', 'govardhan-puja', 'bhai-dooj'],
     customaryDays: 5,
     maxSpanDays: 7,
-    gapLabels: [{ afterRuleId: 'dhanteras', labelHi: 'नरक चतुर्दशी', labelEn: 'Naraka Chaturdashi' }],
   },
 ];
 
@@ -220,6 +215,8 @@ export type ArcSlot = {
   ruleId?: string;
   labelHi?: string;
   labelEn?: string;
+  /** Additional observances on this civil date, each with its own detail route. */
+  also?: { ruleId: string; labelHi: string; labelEn: string }[];
 };
 
 export type ArcOccurrence = {
@@ -297,23 +294,19 @@ export function buildArcOccurrence(
 
   bound.sort((a, b) => a.ordinal - b.ordinal);
   const totalDays = bound[bound.length - 1].ordinal;
-  const byOrdinal = new Map(bound.map((s) => [s.ordinal, s] as const));
-
-  const slots: ArcSlot[] = [];
-  let gap: ArcGapLabel | undefined;
-  for (let ordinal = 1; ordinal <= totalDays; ordinal += 1) {
-    const hit = byOrdinal.get(ordinal);
-    if (hit) {
-      slots.push(hit);
-      gap = hit.ruleId ? arc.gapLabels?.find((g) => g.afterRuleId === hit.ruleId) : undefined;
-      continue;
+  const slots: ArcSlot[] = Array.from({ length: totalDays }, (_, i) => ({
+    ordinal: i + 1, date: addDays(start, i), role: 'day',
+  }));
+  for (const slot of bound) {
+    // Preserve the existing primary destination (Diwali) and expose earlier
+    // rites on the same date separately. Gaps have no observance.
+    const earlier = slots[slot.ordinal - 1];
+    if (earlier.ruleId && earlier.labelHi && earlier.labelEn) {
+      slot.also = [...(earlier.also ?? []), {
+        ruleId: earlier.ruleId, labelHi: earlier.labelHi, labelEn: earlier.labelEn,
+      }];
     }
-    slots.push({
-      ordinal,
-      date: addDays(start, ordinal - 1),
-      role: 'day',
-      ...(gap ? { labelHi: gap.labelHi, labelEn: gap.labelEn } : {}),
-    });
+    slots[slot.ordinal - 1] = slot;
   }
 
   return { arc, startDate: start, endDate: slots[slots.length - 1].date, totalDays, slots, durationDays: chosen, open: false };

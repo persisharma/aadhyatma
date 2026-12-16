@@ -57,7 +57,8 @@ import type { CalendarSystem, ResolvedObservance } from './types';
 // v16: festival day rules on the earlier branch.
 // v17: instant-based Lahiri for solar ingress and nakshatra rules.
 // v18: recompute city years using both the new astronomy and festival rules.
-const CACHE_VERSION = 18;
+// v19: Narak Chaturdashi follows the bath morning.
+const CACHE_VERSION = 19;
 const KEY_ROOT = '@vedansh:observances:';
 const KEY_PREFIX = `${KEY_ROOT}v${CACHE_VERSION}:`;
 

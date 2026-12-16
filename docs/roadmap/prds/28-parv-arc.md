@@ -36,9 +36,9 @@ Three optional fields on `ObservanceRule`, present together or absent together: 
 |---|---|---|
 | `ganesh-utsav` गणेश उत्सव | `ganesh-chaturthi` (sthapana · 1) → `anant-chaturdashi` (visarjan · 10) | **chosen** — 1½/3/5/7/10 |
 | `sharad-navratri` शारदीय नवरात्रि | `navratri-start` (sthapana · 1) → `dussehra` (visarjan · 10) | calendar-fixed |
-| `deepavali` दीपावली | `dhanteras` (day · 1) · `diwali` (day · 3) · `govardhan-puja` (day · 4) · `bhai-dooj` (day · 5) | calendar-fixed |
+| `deepavali` दीपावली | `dhanteras` (day · 1) · `narak-chaturdashi` (day · 2) · `diwali` (day · 3) · `govardhan-puja` (day · 4) · `bhai-dooj` (day · 5) | calendar-fixed |
 
-Diwali reuses the same three-role vocabulary — `'day'` covers a day that is neither sthapana nor visarjan (prototype open question 4, closed). Diwali's day 2 has no rule; the arc definition carries a **gap label** (`नरक चतुर्दशी`) for the day(s) strictly between Dhanteras and Diwali, so the strip names it without inventing an observance rule.
+Diwali reuses the same three-role vocabulary — `'day'` covers a day that is neither sthapana nor visarjan (prototype open question 4, closed). The existing Narak Chaturdashi rule now supplies its own date. When dates coincide the strip retains both destinations and counts the civil day once. Empty days remain unnamed.
 
 `ARC_DEFINITIONS` in `panchang/arcs.ts` is the single home of the relation's *shape* (roster, customary length, max span, duration choices, gap labels, preparation hand-off, visarjan vidhi id). `festivals.ts` never imports `arcs.ts` (direction pinned) — the relation is data on the rules; the behaviour is in the pure module.
 
@@ -66,7 +66,7 @@ Rendered on **Observance Detail** for every arc member, directly under the actio
 
 ## 4. Second consumers
 
-- **Diwali** (the deadline): four existing rules gained one `arcId` and became one observance. Each of the four detail pages carries the same five-day strip; Dhanteras's page shows Diwali three days out, Bhai Dooj's shows what is done.
+- **Diwali** (the deadline): five existing rules share one `arcId`. Each of their detail pages carries the same date-based strip; Dhanteras's page shows Diwali three days out, Bhai Dooj's shows what is done.
 - **Navratri**: the strip on `navratri-start` / `dussehra`, plus the Kanya Pujan hand-off — new value from content already in the binary (PRD-23 profile `navratri-bhog`, PRD-19 vidhi `navratri-ghatasthapana`).
 
 ## 5. Stance guards
@@ -93,7 +93,7 @@ Why draft: the authoring session's outbound network was refused (proxy 403), so 
 
 ## 8. Tests & gates
 
-- **tsx** `panchang/__tests__/arcs.test.ts` (17): relation all-or-none + back-references + roster/ordinal order; the eight rules' tithi fields pinned unchanged; the offered set and no default; solver (1½/3/5/7 by count, 10 → Anant Chaturdashi 2026-09-25, fallback); open occurrence; 5-day and 10-day Ganesh occurrences; Diwali 2026 five days with gap label; Navratri 2026 eleven civil days; containing-vs-next selection and occurrence-scoped choices; `arcDayFor`; the Kanya Pujan window; reminder inputs (none / one / stale-year / bad duration / fixed arc); purity + import-direction guards.
+- **tsx** `panchang/__tests__/arcs.test.ts` (17): relation all-or-none + back-references + roster/ordinal order; the nine rules' tithi fields pinned unchanged; the offered set and no default; solver (1½/3/5/7 by count, 10 → Anant Chaturdashi 2026-09-25, fallback); open occurrence; 5-day and 10-day Ganesh occurrences; Diwali 2026 six civil days with a shared date; Navratri 2026 eleven civil days; containing-vs-next selection and occurrence-scoped choices; `arcDayFor`; the Kanya Pujan window; reminder inputs (none / one / stale-year / bad duration / fixed arc); purity + import-direction guards.
 - **tsx** `vratReminderPure.test.ts`: `titleHi` override rides both notices and leaks onto nothing else. `vidhiContent.test.ts`: drafts meet the full contract, are hidden by every accessor, carry no mantra, state the outstanding review and the permanent-murti boundary.
 - **Jest** `ArcStrip.test.tsx` (11), `arcChoiceStore.jest.test.ts` (4), `ObservanceDetailScreen.test.tsx` (+3: non-arc rule unchanged; sthapana chooser unselected; Diwali strip + slot push).
 - **Maestro** `.maestro/parv-arc-smoke.yaml` (date-independent: strip, chooser with nothing selected, choose → `Your visarjan`, decide later → gone, Diwali five days, slot push).

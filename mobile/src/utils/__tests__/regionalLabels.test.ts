@@ -47,3 +47,12 @@ it('uses matching reference numbers for regional captions without touching verse
   expect(contentByLang('mr', 'पद 4', 'Stanza 3')).toBe('पद 4');
   expect(verseLinesByLang('mr', ['पद 4'], ['Stanza 4'])).toEqual(['पद 4']);
 });
+
+it('shows authored Pradosh sunrise guidance in each regional language', () => {
+  const { window } = require('../../panchang/upvasContent/entries/pradosh-upvas').default;
+  for (const [lang, phrase] of Object.entries({
+    gu: 'વ્રતના દિવસે', kn: 'ವ್ರತದ ದಿನ', mr: 'व्रताच्या दिवशी', te: 'వ్రతం రోజున',
+  })) {
+    expect(meaningByLang(lang as 'gu' | 'kn' | 'mr' | 'te', window.textHi, window.textEn)).toContain(phrase);
+  }
+});

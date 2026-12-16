@@ -67,3 +67,22 @@ test('all 297 Ujjain Pradosh vrats in each calendar match independent ephemeris 
     assert.equal(total, 297);
   }
 });
+
+test('Narak Chaturdashi follows the bath morning, including both missed moonrises', () => {
+  const rule = getRuleById('narak-chaturdashi')!;
+  const expected = ['10-31', '10-20', '11-08', '10-28', '10-17', '11-05',
+    '10-26', '11-13', '11-02', '10-22', '11-09', '10-30'];
+  for (const system of ['purnimant', 'amanta'] as const) {
+    for (const [index, md] of expected.entries()) {
+      const year = 2024 + index;
+      const key = year + '-' + md;
+      const date = new Date(key + 'T00:00:00');
+      for (const offset of [-1, 0, 1]) {
+        assert.equal(matchesRuleOnDate(rule, addDays(date, offset), system), offset === 0, key);
+      }
+      const rows = resolveObservancesForYear(year, system).filter(o => o.rule.id === rule.id);
+      assert.deepEqual(rows.map(o => o.date), [date], key);
+    }
+    assert.ok(getObservancesForDateKey('2030-10-25', system).some(o => o.rule.id === 'hanuman-jayanti-kartik'));
+  }
+});

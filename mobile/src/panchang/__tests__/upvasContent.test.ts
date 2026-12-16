@@ -203,3 +203,12 @@ test('all Hindi fields are well-formed Devanagari (the #243 gate)', () => {
     }
   }
 });
+
+test('both Pradosh fasts start on the vrat day even when sunrise is Dwadashi', () => {
+  for (const paksha of ['shukla', 'krishna']) {
+    assert.equal(OBSERVANCE_RULES.find(r => r.id === 'pradosh-vrat-' + paksha)?.upvasId, 'pradosh-upvas');
+  }
+  const { window } = getUpvasInfo('pradosh-upvas')!;
+  assert.match(window.textEn, /sunrise on the day of Pradosh Vrat/);
+  assert.match(window.textHi, /प्रदोष व्रत के दिन सूर्योदय से/);
+});

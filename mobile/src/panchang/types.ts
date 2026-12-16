@@ -131,6 +131,7 @@ export type ObservanceRelativeRule = 'friday-before-purnima';
  *   opens 20 Oct 12:50 PM, so udaya said 21 Oct against Drik's 20 Oct.
  * - `pradosh` — the tithi running in the EVENING (midpoint of the first three
  *   of the night's fifteen muhurtas). Diwali's Lakshmi Puja and Bachh Baras.
+ * - `narak-chaturdashi` selects the pre-dawn bath by local moonrise.
  * - `pradosh-vrat`, `pradosh-window`, `ahoi` and `purvahna-first` use
  *   distinct intervals in specialDayRules.ts (RULEBOOK §23.21).
  * - `nishita` — the tithi running at MIDNIGHT (midpoint of sunset and the next
@@ -157,7 +158,7 @@ export type ObservanceRelativeRule = 'friday-before-purnima';
  * convention can no longer pass as a documented warning.
  */
 export type ObservanceDayRule =
-  | 'udaya' | 'chandrodaya' | 'madhyahna' | 'aparahna' | 'pradosh' | 'pradosh-window' | 'pradosh-vrat' | 'ahoi' | 'nishita' | 'ratri' | 'pradosh-next'
+  | 'udaya' | 'chandrodaya' | 'madhyahna' | 'aparahna' | 'pradosh' | 'pradosh-window' | 'narak-chaturdashi' | 'pradosh-vrat' | 'ahoi' | 'nishita' | 'ratri' | 'pradosh-next'
   | 'sunset' | 'sunset-last' | 'purvahna' | 'purvahna-first'
   // Multi-clause published rules (`specialDayRules.ts`, RULEBOOK §23.14–23.17):
   | 'ekadashi' | 'ekadashi-vaishnava' | 'shravani' | 'holika-dahan-next'
