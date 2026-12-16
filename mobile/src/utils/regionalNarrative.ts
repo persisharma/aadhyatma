@@ -2,6 +2,7 @@ import type { Lang } from '@/data/gita/language';
 import type { KundaliGrahaCard } from '@/panchang/kundaliReportModel';
 import { composeNarrative, dignityBucket, narrativeCell, type DignityBucket } from '@/panchang/grahaReadingNarrative';
 import { meaningByLang } from './localize';
+import { regionalMars } from './regionalMars';
 import { regionalMoon } from './regionalMoon';
 
 type Regional = Exclude<Lang, 'hi' | 'en'>;
@@ -852,6 +853,7 @@ const cells: Partial<Record<Placement['graha'], Record<number, Partial<Record<Di
     },
   },
   moon: regionalMoon,
+  mars: regionalMars,
   saturn: {
     1: {
       strong: {
