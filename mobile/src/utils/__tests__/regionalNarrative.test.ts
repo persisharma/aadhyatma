@@ -165,10 +165,11 @@ test.each(languages)('Moon in all twelve houses keeps its own care with lordship
   expect(advice.size).toBe(48);
 });
 
-for (const [graha, names] of [
-  ['mars', { gu: 'મંગળ', kn: 'ಕುಜ', mr: 'मंगळ', te: 'కుజు' }],
-  ['venus', { gu: 'શુક્ર', kn: 'ಶುಕ್ರ', mr: 'शुक्र', te: 'శుక్రు' }],
-  ['jupiter', { gu: 'ગુરુ', kn: 'ಗುರು', mr: 'गुरू', te: 'గురు' }],
+for (const [graha, ruledHouses, names] of [
+  ['mars', [3, 8], { gu: 'મંગળ', kn: 'ಕುಜ', mr: 'मंगळ', te: 'కుజు' }],
+  ['venus', [2, 9], { gu: 'શુક્ર', kn: 'ಶುಕ್ರ', mr: 'शुक्र', te: 'శుక్రు' }],
+  ['jupiter', [4, 7], { gu: 'ગુરુ', kn: 'ಗುರು', mr: 'गुरू', te: 'గురు' }],
+  ['mercury', [1, 10], { gu: 'બુધ', kn: 'ಬುಧ', mr: 'बुध', te: 'బుధు' }],
 ] as const) {
   test.each(languages)(`${graha} distinguishes each house and strength with all modifiers in %s`, lang => {
     const quotes = new Set<string>();
@@ -183,7 +184,7 @@ for (const [graha, names] of [
         expect(core.tend).toMatch(script[lang]);
         let previous = core.lead;
         for (const [combust, retrograde] of [[false, false], [true, false], [true, true]] as const) {
-          const full = placement({ ...input, ruledHouses: graha === 'venus' ? [2, 9] : graha === 'jupiter' ? [4, 7] : [3, 8], combust, retrograde })(lang);
+          const full = placement({ ...input, ruledHouses, combust, retrograde })(lang);
           expect(full.lead.startsWith(previous + ' ')).toBe(true);
           expect(full.lead).toMatch(script[lang]);
           expect(full.tend).toBe(core.tend);

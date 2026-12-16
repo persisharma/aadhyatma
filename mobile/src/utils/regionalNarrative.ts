@@ -3,9 +3,10 @@ import type { KundaliGrahaCard } from '@/panchang/kundaliReportModel';
 import { composeNarrative, dignityBucket, narrativeCell, type DignityBucket } from '@/panchang/grahaReadingNarrative';
 import { meaningByLang } from './localize';
 import { regionalJupiter } from './regionalJupiter';
-import { regionalVenus } from './regionalVenus';
 import { regionalMars } from './regionalMars';
+import { regionalMercury } from './regionalMercury';
 import { regionalMoon } from './regionalMoon';
+import { regionalVenus } from './regionalVenus';
 
 type Regional = Exclude<Lang, 'hi' | 'en'>;
 type Four = readonly [gu: string, kn: string, mr: string, te: string];
@@ -155,7 +156,9 @@ function nodeReading(cell: Cell): Record<DignityBucket, Cell> {
   return { strong: cell, friendly: cell, neutral: cell, weak: cell };
 }
 
-const cells: Partial<Record<Placement['graha'], Record<number, Partial<Record<DignityBucket, Cell>>>>> = {
+type House = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
+type HouseReadings = Record<DignityBucket, Cell>;
+const cells: Record<Placement['graha'], Record<number, HouseReadings>> = {
   sun: {
     1: {
       strong: {
@@ -856,8 +859,9 @@ const cells: Partial<Record<Placement['graha'], Record<number, Partial<Record<Di
   },
   moon: regionalMoon,
   mars: regionalMars,
-  venus: regionalVenus,
+  mercury: regionalMercury,
   jupiter: regionalJupiter,
+  venus: regionalVenus,
   saturn: {
     1: {
       strong: {
@@ -1896,7 +1900,7 @@ const cells: Partial<Record<Placement['graha'], Record<number, Partial<Record<Di
       ],
     }),
   },
-};
+} satisfies Record<Placement['graha'], Record<House, HouseReadings>>;
 
 // Only render the reading already approved by the calling screen. Older saved
 // reports or legacy bullet text must never be reinterpreted as a new reading.
