@@ -98,7 +98,7 @@ appId: com.prashantsharma.vedansh
 - tapOn: "Save smaran"
 - waitForAnimationToEnd
 - extendedWaitUntil:
-    visible: "^पिताजी,.*$"
+    visible: "^Father, Magha Krishna Ashtami, .*$"
     timeout: 15000
 
 # ── 2–4. The fortnight journey — in season only (see SEASON GATE) ──
@@ -215,9 +215,9 @@ appId: com.prashantsharma.vedansh
 
 # ── 5. Delete the ancestor — back to the empty state ──
 - extendedWaitUntil:
-    visible: "^पिताजी,.*$"
+    visible: "^Father, Magha Krishna Ashtami, .*$"
     timeout: 15000
-- tapOn: "^पिताजी,.*$"
+- tapOn: "^Father, Magha Krishna Ashtami, .*$"
 - waitForAnimationToEnd
 - scrollUntilVisible:
     element:

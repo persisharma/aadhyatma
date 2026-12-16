@@ -207,6 +207,7 @@ to select compatible tests. Keep the remaining groups separate in the results.
 | Tag | Required environment |
 | --- | --- |
 | `ios-widgetkit` | iOS Home Screen with WidgetKit installed |
+| `android-launcher` | Disposable Pixel Launcher profile with room for a 4 × 2 verse widget |
 | `requires-darshan` | A build that registers Live Darshan. Run `darshan-hidden.yaml` on the current build. |
 | `development` | Native development build with Metro for Namkaran and the NEW badge seed controls |
 | `seeded-explore` | Returning user with the Explore state described below |

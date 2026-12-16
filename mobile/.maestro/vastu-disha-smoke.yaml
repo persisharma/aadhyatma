@@ -40,15 +40,20 @@ appId: com.prashantsharma.vedansh
 - waitForAnimationToEnd
 
 # ── 1. More → Vastu Disha ──
-- tapOn: { id: "more-vastu-disha" }
+- scrollUntilVisible:
+    element: { id: more-vastu-disha }
+    direction: UP
+    centerElement: true
+- tapOn: { id: more-vastu-disha }
 - waitForAnimationToEnd
 - assertVisible: "Vastu Disha"
 
 # ── 2. Sensor-independent surfaces (simulator = no magnetometer) ──
-- extendedWaitUntil:
-    visible: "Room by room"
-    timeout: 15000
 - assertVisible: "Compass.*"
+- scrollUntilVisible:
+    element: { text: "Room by room" }
+    direction: DOWN
+    timeout: 30000
 - scrollUntilVisible:
     element:
       text: "The home mandir"
