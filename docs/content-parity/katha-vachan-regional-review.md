@@ -12,9 +12,9 @@ the meaning or fluency of a translation.
 
 | Story numbers | Review in all four languages |
 | --- | --- |
-| 01–78, 89 | Narration rewritten against the Hindi manuscript and reference notes checked |
+| 01–81, 89 | Narration rewritten against the Hindi manuscript and reference notes checked |
 | 93 | Closing paragraph rewritten. Opening paragraphs and reference pending |
-| 79–88, 90–92 | Full comparison of narration and reference pending |
+| 82–88, 90–92 | Full comparison of narration and reference pending |
 
 For each story compare the narrator, speaker, action, sequence and concluding
 point with the manuscript. Check names, idioms and reference descriptions in
@@ -103,6 +103,13 @@ before ending the half-emerged asura. Rewrote all four editions to correct
 changed names, speakers, weapons, anatomy, sequence and outcomes while retaining
 the cited Durga Saptashati passage coordinates.
 
+For 79–81 the four editions were compared with Durga Saptashati retellings
+in chapter 17. Restored the gods' request for help in a future crisis, the
+Goddess present as sleep, hunger, memory, compassion and contentment in all
+beings, and the prayer for beings yet to be born. Preserved the titles,
+refrain and passage numbers. A second pass through 73–78 corrected agreement,
+the doe's pledge, and the male buffalo in the sculptural scene.
+
 ## Conditional and data-driven text
 
 - The Daan entry and ledger now localize saved tithi stamps, civil month
@@ -114,12 +121,12 @@ the cited Durga Saptashati passage coordinates.
 - Translated all 18 applicable narrative clauses in each language. Seven
   grahas have lordship, six have combustion and five have retrograde clauses.
   Rahu and Ketu have none.
-- Personal readings have four of 360 distinct lead and care pairs translated
+- Personal readings have 12 of 360 distinct lead and care pairs translated
   in all four languages. These cover strong, friendly, neutral and weak Saturn
-  in house 6. The remaining 356 pairs still use the existing language fallback.
-  Continue with the other Saturn houses, the six other classical grahas and
-  the 12 distinct houses for each lunar node. Check other conditional screens,
-  including the reasons behind readings and the remaining guide copy.
+  in houses 1, 2 and 6. The remaining 348 pairs still use the existing language
+  fallback. Continue with the other Saturn houses, the six other classical
+  grahas and the 12 distinct houses for each lunar node. Check other conditional
+  screens, including the reasons behind readings and the remaining guide copy.
 
 ## Other review
 

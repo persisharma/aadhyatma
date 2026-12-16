@@ -45,6 +45,37 @@ test.each(languages)('Saturn has a distinct reading and advice for each sixth-ho
   expect(advice.size).toBe(4);
 });
 
+test.each(languages)('Saturn distinguishes self and family across all four strengths in %s', lang => {
+  const expected = {
+    gu: ['પહેલા ભાવ', 'બીજા ભાવ', 'ગંભીરતા', 'કંજૂસાઈ'],
+    kn: ['ಮೊದಲ ಭಾವ', 'ಎರಡನೇ ಭಾವ', 'ಗಾಂಭೀರ್ಯ', 'ಜಿಪುಣತನ'],
+    mr: ['पहिल्या भाव', 'दुसऱ्या भाव', 'गांभीर्य', 'कंजूषपणा'],
+    te: ['మొదటి భావ', 'రెండో భావ', 'గాంభీర్యం', 'పొదుపుకీ పిసినారితనానికీ మధ్య తేడా'],
+  }[lang];
+  const quotes = new Set<string>();
+  const advice = new Set<string>();
+  for (const house of [1, 2]) {
+    for (const [dignity, relation] of [['own', null], ['neutral', 'friend'], ['neutral', null], ['debilitated', null]] as const) {
+      const input: NarrativeInput = { graha: 'saturn', house, dignity, relation, ruledHouses: [], combust: false, retrograde: false };
+      const core = placement(input)(lang);
+      const withFacts = placement({ ...input, ruledHouses: [9, 10], combust: true, retrograde: true })(lang);
+      expect(core.lead).toBe(core.quote);
+      expect(core.quote).toContain(expected[house - 1]);
+      expect(withFacts.lead.startsWith(core.quote + ' ')).toBe(true);
+      expect(withFacts.tend).toBe(core.tend);
+      expect(withFacts.lead).toMatch(script[lang]);
+      expect(core.tend).toMatch(script[lang]);
+      if (lang === 'kn') expect(kannadaTextKitSafe(withFacts.lead + core.tend)).toBe(withFacts.lead + core.tend);
+      if (house === 1 && dignity === 'own') expect(core.tend).toContain(expected[2]);
+      if (house === 2 && relation === 'friend') expect(core.tend).toContain(expected[3]);
+      quotes.add(core.quote);
+      advice.add(core.tend);
+    }
+  }
+  expect(quotes.size).toBe(8);
+  expect(advice.size).toBe(8);
+});
+
 test.each(languages)('only applicable modifiers follow the core reading in %s', lang => {
   for (const graha of ['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', 'saturn', 'rahu', 'ketu'] as const) {
     const node = graha === 'rahu' || graha === 'ketu';
