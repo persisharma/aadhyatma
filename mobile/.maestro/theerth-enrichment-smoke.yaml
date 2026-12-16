@@ -77,12 +77,12 @@ appId: com.prashantsharma.vedansh
     index: 0
 - assertVisible: ".*Vetrimalai Murugan.*"
 - scrollUntilVisible:
-    element: { text: "महिमा|Significance|SIGNIFICANCE" }
+    element: { text: "(?i).*(महिमा|Significance).*" }
     direction: DOWN
     timeout: 25000
     centerElement: true
 - scrollUntilVisible:
-    element: { text: "उद्भव कथा|Origin Story|ORIGIN STORY" }
+    element: { text: "(?i).*(उद्भव कथा|Origin Story).*" }
     direction: DOWN
     timeout: 25000
     centerElement: true

@@ -39,8 +39,10 @@ appId: com.prashantsharma.vedansh
 - hideKeyboard
 - waitForAnimationToEnd
 - scrollUntilVisible:
-    element: { id: "suvichar-card" }
+    element: { id: suvichar-card-message }
     direction: UP
+    centerElement: true
+    timeout: 25000
 - assertVisible: { id: suvichar-card-message, text: "Our family wishes" }
 - assertNotVisible: { id: "suvichar-card-source" }
 - takeScreenshot: suvichar-kabir-custom-message

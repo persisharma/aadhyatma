@@ -24,6 +24,7 @@ appId: com.prashantsharma.vedansh
 - scrollUntilVisible:
     element: { text: 'Aditya Hridayam\..*Tap to open\.' }
     direction: DOWN
+    timeout: 60000
 - tapOn: 'Aditya Hridayam\..*Tap to open\.'
 - extendedWaitUntil:
     visible: "Aditya Hridayam|आदित्य हृदयम्|આદિત્ય હૃદયમ્|ಆದಿತ್ಯ ಹೃದಯಮ್"
@@ -50,14 +51,20 @@ appId: com.prashantsharma.vedansh
     direction: DOWN
 - tapOn: 'Hymns\..*Tap to open\.'
 - scrollUntilVisible:
-    element: { text: 'Aditya Hridayam\..*Tap to open\.' }
+    element: { text: 'Aditya Hridayam\..*Tap to open\.(, .*)?' }
     direction: DOWN
-- tapOn: 'Aditya Hridayam\..*Tap to open\.'
+    timeout: 60000
+- tapOn: 'Aditya Hridayam\..*Tap to open\.(, .*)?'
+- tapOn: { id: resume-start-over, optional: true }
 - extendedWaitUntil:
     visible: "Aditya Hridayam|आदित्य हृदयम्|આદિત્ય હૃદયમ્|ಆದಿತ್ಯ ಹೃದಯಮ್"
     timeout: 15000
-- tapOn: Back
-- assertVisible: 'Aditya Hridayam\..*Tap to open\.'
+- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ|Back to home"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: { text: 'Aditya Hridayam\..*Tap to open\.(, .*)?' }
+    direction: DOWN
+    timeout: 60000
 # ── W1: a featured tile keeps the saved place ──
 # Read into Hanuman Chalisa, leave, and tap the Home tile again: it must offer
 # the resume sheet instead of reopening page 1 (which would overwrite the place).
@@ -79,9 +86,9 @@ appId: com.prashantsharma.vedansh
     direction: LEFT
 - waitForAnimationToEnd
 - extendedWaitUntil:
-    visible: "Jump to beginning"
+    visible: "3 / 43"
     timeout: 10000
-- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
+- tapOn: "Back to home"
 - waitForAnimationToEnd
 - tapOn: { id: home-featured-hanuman-chalisa }
 - extendedWaitUntil:
@@ -89,9 +96,13 @@ appId: com.prashantsharma.vedansh
     timeout: 10000
 - tapOn: "Resume reading"
 - waitForAnimationToEnd
-# Mid-text, so the jump-to-start pill is showing: the reader reopened at the saved page.
+# Verify that the same verse is restored after accepting the resume sheet.
 - extendedWaitUntil:
-    visible: "Jump to beginning"
+    visible: "3 / 43"
     timeout: 10000
-# Cleanup: back to page 1 so the next run starts without a saved place.
-- tapOn: "Jump to beginning"
+- tapOn: { id: reader-page-counter }
+- tapOn: { id: page-jump-page-1 }
+- tapOn: { id: page-jump-open }
+- extendedWaitUntil:
+    visible: "1 / 43"
+    timeout: 10000

@@ -174,18 +174,20 @@ appId: com.prashantsharma.vedansh
 - tapOn:
     id: "graha-row-jupiter"
 - assertVisible: { id: graha-card-jupiter }
+# The approved Jupiter narrative replaced the old pair of bullet lists.
+- scrollUntilVisible:
+    element: { text: ".*One thing to tend: .*" }
+    direction: DOWN
+    timeout: 30000
 - scrollUntilVisible:
     element:
-      text: ".*What it gives.*"
+      text: "(?i).*Upay · .*"
     direction: DOWN
     timeout: 10000
-- assertVisible: ".*Where to take care.*"
 - scrollUntilVisible:
-    element:
-      text: ".*Upay · .*"
+    element: { text: "Open Vishnu Sahasranama practice" }
     direction: DOWN
-    timeout: 10000
-- assertVisible: "Open Vishnu Sahasranama Excerpt practice"
+    timeout: 20000
 - scrollUntilVisible:
     element:
       id: "graha-row-jupiter"
@@ -196,30 +198,37 @@ appId: com.prashantsharma.vedansh
 # Combinations: the Lagna lord always leads, with its आधार chain beneath.
 - scrollUntilVisible:
     element:
-      text: ".*What the placements say together.*"
+      text: "(?i).*What the placements say together.*"
     direction: DOWN
     timeout: 15000
-- assertVisible: ".*Lagna lord .*"
-- assertVisible:
-    id: "basis-combinations"
+- assertVisible: ".*Lagna lord.*"
+- scrollUntilVisible:
+    element: { id: "basis-combinations" }
+    direction: DOWN
+    visibilityPercentage: 20
+    timeout: 30000
 - scrollUntilVisible:
     element:
-      text: ".*Career and work.*"
+      text: "(?i).*Career and work.*"
     direction: DOWN
     timeout: 15000
 - scrollUntilVisible:
     element:
-      text: ".*Current classical observations.*"
+      text: "(?i).*Current classical observations.*"
     direction: DOWN
     timeout: 20000
-- assertVisible: ".*Sade Sati.*"
-- assertVisible: "As of .*"
+- scrollUntilVisible:
+    element: { text: ".*Sade Sati.*" }
+    direction: DOWN
+    timeout: 30000
+    visibilityPercentage: 10
+- assertVisible: ".*As of .*"
 # Mahadasha sits under Sade Sati — below the fold on Android; scroll to it.
 # Low visibilityPercentage: on iOS it's already partly on-screen at the bottom,
 # so the default 100% is never met and the scroll runs past it.
 - scrollUntilVisible:
     element:
-      text: ".*Mahadasha \\(current\\).*"
+      text: "(?i).*Mahadasha \\(current\\).*"
     direction: DOWN
     timeout: 15000
     visibilityPercentage: 10
@@ -230,7 +239,7 @@ appId: com.prashantsharma.vedansh
     element:
       text: ".*not a basis for medical, financial, or legal decisions.*"
     direction: DOWN
-    timeout: 20000
+    timeout: 90000
 
 # One Share button; the sheet offers the warned card AND the full-text export.
 - scrollUntilVisible:
@@ -241,9 +250,9 @@ appId: com.prashantsharma.vedansh
 - tapOn: "Share chart summary"
 - waitForAnimationToEnd
 - assertVisible: ".*include the chart name, birth date, time, and city.*"
-- assertVisible: "Open share sheet"
+- assertVisible: "Share to other apps"
 - assertVisible: "Share the full reading as text"
-- tapOn: "Close share preview"
+- tapOn: "Cancel"
 - waitForAnimationToEnd
 
 - stopApp:

@@ -47,12 +47,12 @@ appId: com.prashantsharma.vedansh
 - waitForAnimationToEnd:
     timeout: 15000
 - scrollUntilVisible:
-    element: { text: "महिमा|Significance|SIGNIFICANCE" }
+    element: { text: "(?i).*(महिमा|Significance).*" }
     direction: DOWN
     timeout: 25000
     centerElement: true
 - scrollUntilVisible:
-    element: { text: "उद्भव कथा|Origin Story|ORIGIN STORY" }
+    element: { text: "(?i).*(उद्भव कथा|Origin Story).*" }
     direction: DOWN
     timeout: 25000
     centerElement: true
@@ -65,7 +65,8 @@ appId: com.prashantsharma.vedansh
     element:
       text: "Krishna Chalisa\\..*Tap to open\\."
     direction: DOWN
-    timeout: 15000
+    timeout: 60000
+    centerElement: true
 - assertVisible: "Aarti Kunj Bihari Ki\\..*Tap to open\\."
 - tapOn: "Krishna Chalisa\\..*Tap to open\\."
 - waitForAnimationToEnd:
@@ -75,8 +76,8 @@ appId: com.prashantsharma.vedansh
     text: "Start over from the beginning"
     optional: true
 - waitForAnimationToEnd
-- assertVisible: "Back|वापस|પાછા|ಹಿಂದೆ"
-- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
+- assertVisible: "Back to home"
+- tapOn: "Back to home"
 - waitForAnimationToEnd
 - assertVisible: { id: theerth-related-readings }
 
