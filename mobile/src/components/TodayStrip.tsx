@@ -16,7 +16,7 @@ import { useNextFollowedMuhurat } from '@/panchang/useMuhuratFinder';
 import { PAKSHA_NAMES_HI, PAKSHA_NAMES_EN, VARA_NAMES_EN, VARA_NAMES_HI } from '@/panchang/names';
 import { transliterateDevanagari } from '@/utils/transliterate';
 import { contentByLang, isDevanagariLang } from '@/utils/localize';
-import { pillTextStyle, scriptTitleFont, eyebrowTextStyle } from '@/utils/langType';
+import { pillTextStyle, scriptTitleFont, eyebrowTextStyle, titleLeading } from '@/utils/langType';
 import { useCivilToday } from '@/panchang/useCivilToday';
 import { isPreDawn, tonightTitle } from '@/panchang/preDawn';
 import { launchMarkOnce } from '@/utils/launchTrace';
@@ -511,6 +511,7 @@ export default function TodayStrip() {
         onPress={() => activateTile(openToday)}
         onPressIn={() => beginTilePress(openToday)}
         onPressOut={finishTilePress}
+        testID={festivalTitle ? 'home-today-festival' : 'home-today-panchang'}
         accessibilityRole="button"
         accessibilityLabel={festivalTitle ? contentByLang(lang,festivalTitle.hi,festivalTitle.en) : a11y}
       >
@@ -523,11 +524,11 @@ export default function TodayStrip() {
           </Text>
         </View>
         <Text
-          numberOfLines={fontScale > 1.2 ? undefined : 1}
           style={{
             marginTop: 3,
             fontFamily: headlineFont,
             fontSize: lang === 'en' ? 17 : 16,
+            lineHeight: titleLeading(lang === 'en' ? 17 : 16),
             color: colors.ink,
             ...(lang === 'en' ? { letterSpacing: 0.3 } : null),
           }}
@@ -535,6 +536,24 @@ export default function TodayStrip() {
           {festivalTitle ? contentByLang(lang,festivalTitle.hi,festivalTitle.en) : headline}
         </Text>
       </Pressable>
+      {/* A festival is not a tithi. Keep the existing festival detail target,
+          but give the live tithi its own visible, non-scrolling Panchang row. */}
+      {festivalTitle && (
+        <Pressable
+          testID="home-today-panchang"
+          accessibilityRole="button"
+          accessibilityLabel={a11y}
+          onPress={() => activateTile(openPanchang)}
+          onPressIn={() => beginTilePress(openPanchang)}
+          onPressOut={finishTilePress}
+          style={({ pressed }) => [styles.tithiRow, pressed && { opacity: 0.7 }]}
+        >
+          <Text style={{ flex: 1, fontFamily: headlineFont, fontSize: 14, lineHeight: titleLeading(14), color: colors.inkSoft }}>
+            {panchang && liveTithi ? headline : contentByLang(lang, 'आज का पंचांग · —', "Today's Panchang · —")}
+          </Text>
+          <Text style={{ fontFamily: fontFamilies.latinSemiBold, fontSize: 14, color: colors.saffronDeep }}>›</Text>
+        </Pressable>
+      )}
       {/* Reserve this row even before the deferred Panchang solve completes.
           Otherwise its later insertion moves the category grid during a press. */}
       <ScrollView
@@ -602,6 +621,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+  },
+  tithiRow: {
+    minHeight: 44,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
   },
   chipScroll: {
     // Cancel the card's horizontal padding so chips run (and clip) at the card
