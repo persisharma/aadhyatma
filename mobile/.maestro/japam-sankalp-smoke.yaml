@@ -133,11 +133,29 @@ appId: com.prashantsharma.vedansh
 - assertVisible: "Play auto-chant"
 - assertVisible: ".*1 of 108 on this mala.*"
 
-- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
+- extendedWaitUntil:
+    notVisible: { id: "japam-fullscreen-view" }
+    timeout: 5000
+- runFlow:
+    when: { platform: Android }
+    commands:
+      - pressKey: back
+- runFlow:
+    when: { platform: iOS }
+    commands:
+      - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
+- extendedWaitUntil:
+    notVisible: { id: "japam-style-mala" }
+    timeout: 10000
 - waitForAnimationToEnd
 
 # ── Long mantras in Anant with a vow: the frame gives back the strip's
 #    height, so the full japa reading stays on screen (screenshot evidence) ──
+- scrollUntilVisible:
+    element: { text: "Gayatri Mantra\\..*Tap to open\\." }
+    direction: DOWN
+    timeout: 20000
+    centerElement: true
 - tapOn: "Gayatri Mantra\\..*Tap to open\\."
 - waitForAnimationToEnd
 - tapOn: "Take a japa sankalp"
@@ -155,6 +173,11 @@ appId: com.prashantsharma.vedansh
 - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
 - waitForAnimationToEnd
 
+- scrollUntilVisible:
+    element: { text: "Hare Krishna Mahamantra\\..*Tap to open\\." }
+    direction: DOWN
+    timeout: 20000
+    centerElement: true
 - tapOn: "Hare Krishna Mahamantra\\..*Tap to open\\."
 - waitForAnimationToEnd
 - tapOn: "Take a japa sankalp"

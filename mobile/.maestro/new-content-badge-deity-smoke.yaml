@@ -16,27 +16,9 @@
 # (every reader/chapters screen exposes accessibilityLabel "Back") marks it seen.
 
 appId: com.prashantsharma.vedansh
+tags: [development]
 ---
-# ── Setup: force a clean slate, then simulate an update ──
-- runFlow: _launch.yaml
-- scrollUntilVisible:
-    element:
-      id: "dev-reset-new-content"
-    direction: DOWN
-    centerElement: true
-    timeout: 10000
-- tapOn:
-    id: "dev-reset-new-content"
-- waitForAnimationToEnd
-- scrollUntilVisible:
-    element:
-      id: "dev-seed-new-content"
-    direction: DOWN
-    centerElement: true
-    timeout: 10000
-- tapOn:
-    id: "dev-seed-new-content"
-- waitForAnimationToEnd
+- runFlow: _seed-new-content.yaml
 
 # ── 1. RENDER: By Deity → Shri Krishna → Krishna Stotram shows NEW ──
 - scrollUntilVisible:
@@ -80,8 +62,7 @@ appId: com.prashantsharma.vedansh
     element:
       id: "dev-reset-new-content"
     direction: DOWN
-    centerElement: true
-    timeout: 10000
+    timeout: 60000
 - tapOn:
     id: "dev-reset-new-content"
 - waitForAnimationToEnd

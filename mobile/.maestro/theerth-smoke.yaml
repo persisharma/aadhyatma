@@ -3,7 +3,7 @@
 # Verifies the pilgrimage information architecture end-to-end:
 #   Home → Pilgrimage tile → LISTING (By State / By Category toggle, no map,
 #   no ＋ add-to-routine) → drill into a category → real India map + flat
-#   single-category list → tap a temple → detail with sourced "Sources" footer
+#   single-category list → tap a temple → detail with significance and origin story
 #   → back to the listing → switch to By State.
 #
 # Loads THIS worktree's bundle directly via openLink so the run is deterministic
@@ -13,42 +13,11 @@
 # Notes:
 #  - Maestro anchors a text selector to an element's FULL text. The Pilgrimage
 #    tile carries a NEW badge → ".*Pilgrimage.*Tap to open.*"; detail prose →
-#    ".*Sources.*".
+#    Significance and Origin Story.
 #  - In a drill-in a temple is both a map pin and a list row → pin tap uses index 0.
 appId: com.prashantsharma.vedansh
 ---
-# Native dev-client build: launch reconnects to Metro and lands on Home.
-- launchApp:
-    appId: com.prashantsharma.vedansh
-    clearState: true
-- waitForAnimationToEnd:
-    timeout: 30000
-- tapOn:
-    text: "Allow"
-    optional: true
-- tapOn:
-    text: "Don't Allow"
-    optional: true
-- tapOn:
-    text: "Skip tour"
-    optional: true
-# Skipping the tour on a fresh install hands over to the language + reading-size
-# sheet — accept defaults ("Begin") so the flow lands on Home (hi/Standard baseline).
-- tapOn:
-    text: "Begin"
-    optional: true
-- tapOn:
-    text: "Close"
-    optional: true
-- tapOn:
-    text: "Got it"
-    optional: true
-
-# Home → Pilgrimage tile lands directly on the Theerth listing (no intermediate
-# library-entry list anymore). The tile shows a NEW badge → regex.
-- extendedWaitUntil:
-    visible: ".*Pilgrimage.*Tap to open.*"
-    timeout: 120000
+- runFlow: _launch.yaml
 - scrollUntilVisible:
     element:
       text: ".*Pilgrimage.*Tap to open.*"
@@ -77,9 +46,16 @@ appId: com.prashantsharma.vedansh
     index: 0
 - waitForAnimationToEnd:
     timeout: 15000
-- extendedWaitUntil:
-    visible: ".*Sources.*"
-    timeout: 15000
+- scrollUntilVisible:
+    element: { text: "महिमा|Significance|SIGNIFICANCE" }
+    direction: DOWN
+    timeout: 25000
+    centerElement: true
+- scrollUntilVisible:
+    element: { text: "उद्भव कथा|Origin Story|ORIGIN STORY" }
+    direction: DOWN
+    timeout: 25000
+    centerElement: true
 
 # आरती व चालीसा (design.md §27 item 10): the presiding deity's shipped aarti +
 # chalisa sit below the reading as LibraryCards. Dwarkadhish → Krishna, so the
@@ -102,7 +78,7 @@ appId: com.prashantsharma.vedansh
 - assertVisible: "Back|वापस|પાછા|ಹಿಂದೆ"
 - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
 - waitForAnimationToEnd
-- assertVisible: ".*Sources.*"
+- assertVisible: { id: theerth-related-readings }
 
 # Back to the drill-in, back to the listing, then switch to By State.
 - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"

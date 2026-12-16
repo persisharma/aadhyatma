@@ -1,5 +1,7 @@
 appId: com.prashantsharma.vedansh
 ---
+# Each pass starts at page one. Saved progress is covered in kids-stories-regional-smoke.
+- runFlow: _launch.yaml
 - runFlow: _open-settings.yaml
 - scrollUntilVisible:
     element: { text: "Reading size,.*" }

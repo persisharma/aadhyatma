@@ -3,6 +3,7 @@
 # Any OS-specific accessibility failure is recorded; never call app-launch art
 # a widget screenshot.
 appId: com.prashantsharma.vedansh
+tags: [ios-widgetkit]
 ---
 - pressKey: Home
 - waitForAnimationToEnd

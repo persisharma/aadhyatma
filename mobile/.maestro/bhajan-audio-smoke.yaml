@@ -56,6 +56,11 @@ appId: com.prashantsharma.vedansh
 - tapOn: "Play"
 - waitForAnimationToEnd
 
+# Keep this track selected even on a slow emulator where inspecting the
+# controls can outlast the recording and start the next song.
+- tapOn: "Pause"
+- assertVisible: "Play"
+
 # The repeat control must remain reachable on compact screens after transport use.
 - runFlow:
     when:

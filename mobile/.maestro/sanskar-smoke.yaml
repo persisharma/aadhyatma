@@ -22,24 +22,30 @@ appId: com.prashantsharma.vedansh
 # ── Step 1: Boot Vedansh in Expo Go ──
 - runFlow: _launch.yaml
 
-# ── Step 2: Verify all 6 categories visible on Home (full accessibilityLabel match) ──
-- assertVisible: "Sacred Books. Tap to open."      # Granth
-- assertVisible: "Hymns & Praise\\..*Tap to open\\."    # Stotram
-- assertVisible: "Chalisa\\..*Tap to open\\."       # Chalisa (Gayatri Chalisa 1.4.4 → can show NEW)
-- assertVisible: "JapMala. Tap to open."    # Japam
-- assertVisible: "Aarti\\..*Tap to open\\."
-- assertVisible: "Good Habits\\..*Tap to open\\."       # Sanskar
-
-# ── Step 3: Open Sanskar category, verify all 9 sections (regex for LibraryCard) ──
-# "Good Habits" is the last Home tile — low enough that a direct tap can land on
-# the bottom tab bar (→ Panchang). Center it first so the tap stays mid-screen.
+# Books are individual Library entries. The remaining forms are category tiles.
+- runFlow: _open-reading-library.yaml
 - scrollUntilVisible:
-    element:
-      text: "Good Habits\\..*Tap to open\\."
+    element: { text: "Chalisa[.].*Tap to open[.]" }
     direction: DOWN
+    timeout: 25000
+- scrollUntilVisible:
+    element: { text: "Aarti[.].*Tap to open[.]" }
+    direction: DOWN
+    timeout: 25000
+- scrollUntilVisible:
+    element: { text: "Hymns[.].*Tap to open[.]" }
+    direction: DOWN
+    timeout: 25000
+- scrollUntilVisible:
+    element: { text: "JapMala[.].*Tap to open[.]" }
+    direction: DOWN
+    timeout: 25000
+- scrollUntilVisible:
+    element: { text: "Habits[.].*Tap to open[.]" }
+    direction: DOWN
+    timeout: 25000
     centerElement: true
-    timeout: 10000
-- tapOn: "Good Habits\\..*Tap to open\\."
+- tapOn: "Habits[.].*Tap to open[.]"
 - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "Morning Slokas\\..*Tap to open\\."
@@ -120,7 +126,13 @@ appId: com.prashantsharma.vedansh
 - stopApp:
     appId: com.prashantsharma.vedansh
 - runFlow: _launch.yaml
-- tapOn: "Good Habits\\..*Tap to open\\."
+- runFlow: _open-reading-library.yaml
+- scrollUntilVisible:
+    element: { text: "Habits[.].*Tap to open[.]" }
+    direction: DOWN
+    timeout: 25000
+    centerElement: true
+- tapOn: "Habits[.].*Tap to open[.]"
 - waitForAnimationToEnd
 - tapOn: "Surya Namaskar\\..*Tap to open\\."
 - waitForAnimationToEnd:

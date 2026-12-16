@@ -30,6 +30,11 @@ appId: com.prashantsharma.vedansh
 - waitForAnimationToEnd
 
 # ── Home 1: empty roster → setup ──
+- scrollUntilVisible:
+    element: { id: more-vastu-disha }
+    direction: UP
+    timeout: 25000
+    centerElement: true
 - tapOn: { id: "more-vastu-disha" }
 - waitForAnimationToEnd
 - scrollUntilVisible:
@@ -156,7 +161,7 @@ appId: com.prashantsharma.vedansh
     direction: DOWN
     timeout: 30000
     centerElement: true
-- assertVisible: ".*decision is yours.*"
+- assertVisible: ".*the same measure is applied to every home.*"
 
 # ── Back out cleanly ──
 - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"

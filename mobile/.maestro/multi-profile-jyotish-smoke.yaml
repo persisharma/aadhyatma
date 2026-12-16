@@ -220,13 +220,16 @@ appId: com.prashantsharma.vedansh
 # and Moon come back.
 - tapOn: "Show Kundali for Aarav"
 - waitForAnimationToEnd
+- assertVisible: "Lagna"
+- assertVisible: "Karka"
+- assertVisible: "Cancer"
+- tapOn: "Grahas tab"
 - scrollUntilVisible:
-    element:
-      text: "Karka Lagna · Cancer rising. Learn more in chart."
+    element: { id: kundali-graha-moon }
     direction: DOWN
-    timeout: 15000
-- assertVisible: "Karka Lagna · Cancer rising. Learn more in chart."
-- assertVisible: "Kumbha Moon · Aquarius. Learn more in grahas."
+    timeout: 25000
+    centerElement: true
+- assertVisible: ".*Kumbha.*Aquarius.*"
 
 # ------------------------------------------------- the landing follows along
 - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"

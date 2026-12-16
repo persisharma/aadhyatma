@@ -10,6 +10,10 @@ appId: com.prashantsharma.vedansh
 - tapOn: { id: "open-suvichar" }
 - assertVisible: { id: "suvichar-mode-ready" }
 - runFlow:
+    when: { notVisible: { id: "suvichar-presets-vaar" } }
+    commands:
+      - assertNotVisible: { id: "suvichar-card-title" }
+- runFlow:
     when: { visible: { id: "suvichar-presets-vaar" } }
     commands:
       - scrollUntilVisible:
@@ -24,10 +28,6 @@ appId: com.prashantsharma.vedansh
           element: { id: "suvichar-card-title" }
           direction: UP
       - assertVisible: { id: "suvichar-card-title" }
-- runFlow:
-    when: { notVisible: { id: "suvichar-presets-vaar" } }
-    commands:
-      - assertNotVisible: { id: "suvichar-card-title" }
 - scrollUntilVisible:
     element: { id: "suvichar-share" }
 - assertVisible: { id: "suvichar-share" }

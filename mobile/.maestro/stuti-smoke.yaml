@@ -5,7 +5,7 @@
 # It is NOT its own category — स्तुति ≈ स्तोत्रम्, so its texts (Krishna Stuti,
 # Durga Stuti) are filed under the **Stotram** category (folded July 2026).
 # First text: Krishna Stuti (source-verified, 12 verses). Verifies:
-#   1. Home shows the Stotram (Hymns & Praise) category tile
+#   1. Home shows the Stotram (Hymns) category tile
 #   2. Its CategoryList lists Krishna Stuti (near the bottom — scroll to it)
 #   3. Reader opens (StutiReader); language toggle flips Hindi → English
 #
@@ -15,15 +15,16 @@ appId: com.prashantsharma.vedansh
 ---
 # ── Step 1: Boot Vedansh in Expo Go ──
 - runFlow: _launch.yaml
+- runFlow: _open-reading-library.yaml
 
-# ── Step 2: Open the Stotram category tile (full nameEn = "Hymns & Praise") ──
+# ── Step 2: Open the Stotram category tile (full nameEn = "Hymns") ──
 - scrollUntilVisible:
     element:
-      text: "Hymns & Praise\\..*Tap to open\\."
+      text: "Hymns\\..*Tap to open\\."
     direction: DOWN
     visibilityPercentage: 60
     timeout: 10000
-- tapOn: "Hymns & Praise\\..*Tap to open\\."
+- tapOn: "Hymns\\..*Tap to open\\."
 - waitForAnimationToEnd
 
 # ── Step 3: Stotram list now includes Krishna Stuti (scroll — it's near the end) ──

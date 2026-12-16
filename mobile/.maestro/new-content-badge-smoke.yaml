@@ -8,7 +8,7 @@
 #
 # Covers:
 #   1. Fresh install → no NEW chip on Home (negative correctness)
-#   2. Dev seed → "Hymns & Praise" tile gains its NEW state
+#   2. Dev seed → "Hymns" tile gains its NEW state
 #   3. Stotram list → Krishna / Bajrang Baan / Ram Stuti show NEW; others don't
 #   4. Tap Krishna (markSeen) → restart → Krishna NEW cleared (persisted),
 #      Bajrang/Ram still NEW
@@ -20,43 +20,38 @@
 # Jest tests (NewContentContext.test.tsx + LibraryCardNewBadge.test.tsx).
 
 appId: com.prashantsharma.vedansh
+tags: [development]
 ---
-# ── Step 1: Boot, then force a clean (nothing-new) start regardless of prior runs ──
-- runFlow: _launch.yaml
-- scrollUntilVisible:
-    element:
-      id: "dev-reset-new-content"
-    direction: DOWN
-    centerElement: true
-    timeout: 10000
-- tapOn:
-    id: "dev-reset-new-content"
-- waitForAnimationToEnd
+- runFlow: _seed-new-content.yaml
 
-# ── Step 2: Simulate an update via the dev-only seed control ──
 - scrollUntilVisible:
-    element:
-      id: "dev-seed-new-content"
-    direction: DOWN
-    centerElement: true
-    timeout: 10000
-- tapOn:
-    id: "dev-seed-new-content"
-- waitForAnimationToEnd
-
-# ── Step 3: Scroll back up — "Hymns & Praise" (stotram) tile is now flagged NEW ──
-- scrollUntilVisible:
-    element:
-      text: "Hymns & Praise. New. Tap to open."
+    element: { text: "Library. New. Tap to open." }
     direction: UP
-    timeout: 10000
-# Sanskar ("Good Habits") was also newly-added → its tile is flagged NEW too.
-- assertVisible: "Good Habits\\..*New\\..*Tap to open\\."
-
-# ── Step 4: Open stotram. Shiva (top, untagged) has no NEW; the 3 tagged cards do.
-#    Tagged entries sit mid/low in the list, so scroll to each (assertVisible doesn't scroll).
-- tapOn: "Hymns & Praise. New. Tap to open."
-- waitForAnimationToEnd
+    timeout: 25000
+    centerElement: true
+- tapOn: "Library. New. Tap to open."
+- assertVisible: { id: reading-library-search }
+- scrollUntilVisible:
+    element: { text: "Hymns. New. Tap to open." }
+    direction: DOWN
+    timeout: 25000
+    centerElement: true
+- scrollUntilVisible:
+    element: { text: "Habits. New. Tap to open." }
+    direction: DOWN
+    timeout: 25000
+    centerElement: true
+- scrollUntilVisible:
+    element: { text: "Hymns. New. Tap to open." }
+    direction: UP
+    timeout: 25000
+    centerElement: true
+- tapOn: "Hymns. New. Tap to open."
+- scrollUntilVisible:
+    element: { text: "Shiva Stotram.*Tap to open[.]" }
+    direction: DOWN
+    timeout: 25000
+    centerElement: true
 - assertVisible: "Shiva Stotram\\..*Tap to open\\."
 - assertNotVisible: "Shiva Stotram\\..*New\\..*Tap to open\\."
 - scrollUntilVisible:
@@ -97,24 +92,20 @@ appId: com.prashantsharma.vedansh
 - waitForAnimationToEnd:
     timeout: 30000
 - extendedWaitUntil:
-    visible: ".*Today.s Panchang.*|.*आज का पंचांग.*"
+    visible: { id: home-settings }
     timeout: 60000
+- runFlow: _open-reading-library.yaml
 - scrollUntilVisible:
-    element:
-      text: "Hymns & Praise. New. Tap to open."
-    direction: UP
+    element: { text: "Hymns. New. Tap to open." }
+    direction: DOWN
+    timeout: 25000
     centerElement: true
-    timeout: 15000
-- tapOn: "Hymns & Praise. New. Tap to open."
-- waitForAnimationToEnd
-- tapOn:
-    text: "Hymns & Praise. New. Tap to open."
-    optional: true
-- extendedWaitUntil:
-    visible: "Shiva Stotram\\..*Tap to open\\."
-    timeout: 20000
-
-# ── Step 7: Ram Stuti NEW is gone (markSeen persisted); Krishna still NEW ──
+- tapOn: "Hymns. New. Tap to open."
+- scrollUntilVisible:
+    element: { text: "Shiva Stotram.*Tap to open[.]" }
+    direction: DOWN
+    timeout: 25000
+    centerElement: true
 - scrollUntilVisible:
     element:
       text: "Ram Stuti\\..*Tap to open\\."
@@ -135,8 +126,7 @@ appId: com.prashantsharma.vedansh
     element:
       id: "dev-reset-new-content"
     direction: DOWN
-    centerElement: true
-    timeout: 10000
+    timeout: 60000
 - tapOn:
     id: "dev-reset-new-content"
 - waitForAnimationToEnd

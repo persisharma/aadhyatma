@@ -198,6 +198,24 @@ For multi-instance readers (Chalisa, Aarti, Sanskar), `LibraryCard` uses `${name
 `suvichar-scripture-catalogue.yaml` opens the composer, searches a late catalogue ID, selects it, checks native attribution and verifies custom editing removes the source link. It does not send a message. Use the dedicated device and this worktree's Metro port, for example `maestro --device <device-id> test -e METRO_PORT=8097 .maestro/suvichar-scripture-catalogue.yaml`. The flow is authored and parsed; it has not yet passed native verification for this integration.
 
 
+### Android build and fixture selection
+
+Use the installed release APK for normal Android journeys. When running a directory,
+pass `--exclude-tags ios-widgetkit,requires-darshan,development,seeded-explore`
+to select compatible tests. Keep the remaining groups separate in the results.
+
+| Tag | Required environment |
+| --- | --- |
+| `ios-widgetkit` | iOS Home Screen with WidgetKit installed |
+| `requires-darshan` | A build that registers Live Darshan. Run `darshan-hidden.yaml` on the current build. |
+| `development` | Native development build with Metro for Namkaran and the NEW badge seed controls |
+| `seeded-explore` | Returning user with the Explore state described below |
+
+Run the Sanatan search flow with the Maestro version pinned in
+`.github/workflows/native-sanatan.yml`. Keep the native-script queries intact.
+For Durga, every size and language starts fresh. The regional story flow checks
+the saved page before restarting the same story in Kannada.
+
 ### Explore launch sheet (fixture-dependent)
 
 `explore-sheet.yaml` covers automatic sheet → section handoff and six-hour

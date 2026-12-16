@@ -69,9 +69,14 @@ appId: com.prashantsharma.vedansh
 # ── 2. The निषेध row and the working trail ──
 - assertVisible: ".*Tulsi.*"
 - assertNotVisible: ".*ganesha-bhog.*"
-- tapOn: "Show the working"
-- waitForAnimationToEnd
-- assertVisible: ".*ganesha-bhog.*"
+# This answer has no calculated basis. Only development exposes its rule ID.
+# ask-briefing-smoke checks the public disclosure for a calculated answer.
+- runFlow:
+    when: { visible: "Show the working" }
+    commands:
+      - tapOn: "Show the working"
+      - waitForAnimationToEnd
+      - assertVisible: ".*ganesha-bhog.*"
 
 # ── 3. The primary action opens the observance ──
 - tapOn: "Observance"

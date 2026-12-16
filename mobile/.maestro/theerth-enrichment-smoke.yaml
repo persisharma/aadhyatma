@@ -3,7 +3,7 @@
 # Verifies EVERY newly-added live temple is plotted + reachable end-to-end:
 #   - 14 India-located Ashtadasha Maha Shakti Peeths (By Category → Shakti Peeth)
 #   - 10 gap-state + lokdevta shrines        (By Category → Other Famous Temples)
-#   - the detail path + sourced prose        (Vetrimalai Murugan → Sources footer)
+#   - the detail path + sourced prose        (Vetrimalai Murugan → origin story)
 #   - the 3 newly-covered states             (By State → Andaman / Chandigarh / Nagaland)
 #
 # Notes for maintainers:
@@ -17,36 +17,7 @@
 #    override are covered deterministically in TheerthDetailScreen.test.tsx.
 appId: com.prashantsharma.vedansh
 ---
-# Native dev-client build: launch reconnects to Metro and lands on Home.
-- launchApp:
-    appId: com.prashantsharma.vedansh
-    clearState: true
-- waitForAnimationToEnd:
-    timeout: 30000
-- tapOn:
-    text: "Allow"
-    optional: true
-- tapOn:
-    text: "Don't Allow"
-    optional: true
-- tapOn:
-    text: "Skip tour"
-    optional: true
-# Skipping the tour on a fresh install hands over to the language + reading-size
-# sheet — accept defaults ("Begin") so the flow lands on Home (hi/Standard baseline).
-- tapOn:
-    text: "Begin"
-    optional: true
-- tapOn:
-    text: "Close"
-    optional: true
-- tapOn:
-    text: "Got it"
-    optional: true
-
-- extendedWaitUntil:
-    visible: ".*Pilgrimage.*Tap to open.*"
-    timeout: 120000
+- runFlow: _launch.yaml
 - scrollUntilVisible:
     element:
       text: ".*Pilgrimage.*Tap to open.*"
@@ -104,10 +75,17 @@ appId: com.prashantsharma.vedansh
 - tapOn:
     text: ".*Vetrimalai Murugan.*"
     index: 0
-- extendedWaitUntil:
-    visible: ".*Sources.*"
-    timeout: 15000
 - assertVisible: ".*Vetrimalai Murugan.*"
+- scrollUntilVisible:
+    element: { text: "महिमा|Significance|SIGNIFICANCE" }
+    direction: DOWN
+    timeout: 25000
+    centerElement: true
+- scrollUntilVisible:
+    element: { text: "उद्भव कथा|Origin Story|ORIGIN STORY" }
+    direction: DOWN
+    timeout: 25000
+    centerElement: true
 - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
 - waitForAnimationToEnd
 - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"

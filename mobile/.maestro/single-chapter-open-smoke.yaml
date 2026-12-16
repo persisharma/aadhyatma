@@ -41,13 +41,16 @@ appId: com.prashantsharma.vedansh
 - tapOn: "English"
 - waitForAnimationToEnd
 
-# ── Home → Hymns & Praise (stotram) category ──
+# ── Home → Hymns (stotram) category ──
 - tapOn: { id: "tab-home" }
 - waitForAnimationToEnd
-- extendedWaitUntil:
-    visible: "Hymns & Praise\\..*Tap to open\\."
-    timeout: 15000
-- tapOn: "Hymns & Praise\\..*Tap to open\\."
+- runFlow: _open-reading-library.yaml
+- scrollUntilVisible:
+    element: { text: "Hymns[.].*Tap to open[.]" }
+    direction: DOWN
+    timeout: 25000
+    centerElement: true
+- tapOn: "Hymns\\..*Tap to open\\."
 - waitForAnimationToEnd
 
 # ── Open Bajrang Baan (single chapter → reader, not an index) ──

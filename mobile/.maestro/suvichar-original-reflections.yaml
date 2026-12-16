@@ -5,8 +5,12 @@ appId: com.prashantsharma.vedansh
 - tapOn: { id: "open-suvichar" }
 - tapOn: { id: "suvichar-mode-custom" }
 # The custom picker is a nested horizontal rail (same gesture as suvichar-mahakaal).
-- swipe: { start: "85%,46%", end: "20%,46%", duration: 350 }
-- waitForAnimationToEnd
+- repeat:
+    times: 30
+    while: { notVisible: { id: "suvichar-deity-hanuman" } }
+    commands:
+      - swipe: { start: "80%,34%", end: "32%,34%", duration: 500 }
+      - waitForAnimationToEnd
 - tapOn: { id: "suvichar-deity-hanuman" }
 - scrollUntilVisible:
     element: { id: "suvichar-browse-thoughts" }
@@ -41,13 +45,11 @@ appId: com.prashantsharma.vedansh
     element: { id: "suvichar-mode-custom" }
     direction: UP
 - repeat:
-    times: 12
+    times: 30
     while: { notVisible: { id: "suvichar-deity-khatu-shyam" } }
     commands:
-      - swipe: { start: "85%,46%", end: "20%,46%", duration: 350 }
+      - swipe: { start: "80%,34%", end: "32%,34%", duration: 500 }
       - waitForAnimationToEnd
-- swipe: { start: "85%,46%", end: "20%,46%", duration: 350 }
-- waitForAnimationToEnd
 - tapOn: { id: "suvichar-deity-khatu-shyam" }
 - scrollUntilVisible:
     element: { id: "suvichar-browse-thoughts" }
@@ -66,13 +68,11 @@ appId: com.prashantsharma.vedansh
     element: { id: "suvichar-mode-custom" }
     direction: UP
 - repeat:
-    times: 12
+    times: 30
     while: { notVisible: { id: "suvichar-deity-jagannath" } }
     commands:
-      - swipe: { start: "85%,46%", end: "20%,46%", duration: 350 }
+      - swipe: { start: "80%,34%", end: "32%,34%", duration: 500 }
       - waitForAnimationToEnd
-- swipe: { start: "85%,46%", end: "20%,46%", duration: 350 }
-- waitForAnimationToEnd
 - tapOn: { id: "suvichar-deity-jagannath" }
 - scrollUntilVisible:
     element: { id: "suvichar-browse-thoughts" }

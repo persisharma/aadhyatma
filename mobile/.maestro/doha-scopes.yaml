@@ -20,9 +20,16 @@ appId: com.prashantsharma.vedansh
 - scrollUntilVisible:
     element: { id: "suvichar-favorite" }
 - tapOn: { id: "suvichar-favorite" }
+- waitForAnimationToEnd
 - scrollUntilVisible:
-    element: { id: "suvichar-message" }
+    element: { id: suvichar-mode-custom }
     direction: UP
+    timeout: 25000
+- scrollUntilVisible:
+    element: { id: suvichar-message }
+    direction: DOWN
+    timeout: 25000
+    centerElement: true
 - tapOn: { id: "suvichar-message" }
 - eraseText: 280
 - inputText: "Our family wishes"

@@ -95,13 +95,14 @@ appId: com.prashantsharma.vedansh
 - assertNotVisible: "Skip tour"
 - assertNotVisible: "Next step"
 
-# ── The first-run setup sheet takes over: resetTour() cleared the setup key too,
-# so the quiet-companion flow (language → city → reminder → widgets) re-opens.
-# Drive it to completion via the shared helper rather than re-encoding it here. ──
+# Replay preserves completed setup and returns to the existing app.
 - extendedWaitUntil:
-    visible: "Setup language continue"
-    timeout: 10000
-- runFlow: _finish-first-run-setup.yaml
+    visible: { id: tab-home }
+    timeout: 15000
+- tapOn: { id: tab-home }
+- extendedWaitUntil:
+    visible: { id: home-settings }
+    timeout: 15000
 - assertNotVisible: "Setup language continue"
 
 # Clean up — Expo Go termination resets navigation stack for the next flow.

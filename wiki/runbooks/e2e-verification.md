@@ -103,6 +103,10 @@ Use this when a flow declares `appId: com.prashantsharma.vedansh`:
 
 Use the release bundle for the offline edition. Run `language-grid.yaml` with `-e PICKER_SIZE=Standard` and `-e PICKER_SIZE=Large`. Inspect the name beside the checkmark, then confirm persistence on relaunch. Use `_open-reading-library.yaml` from Home and the `library-granth-<id>` tiles for book journeys. After reading a verse, address Gita chapter rows by ID because their accessibility values may include progress. Use `search-back` for the app’s Search Back button. Android may show its own Back action or dismiss Search if the keyboard is already hidden.
 
+Use `home-settings` for Home readiness. A festival replaces the daily Panchang heading and opens that festival. Use `tab-panchang` to reach the calendar independently of the date. Verify exact verse links with `findVerse` before testing art or sharing. A saved Chalisa or Aarti link must still resolve even though the daily rotation excludes those sources.
+
+See the [build and fixture tags](../../mobile/.maestro/README.md#android-build-and-fixture-selection) before running a directory on Android. Report excluded journeys separately.
+
 ### Android embedded release proof
 
 Use a release APK when a cross-platform gate must prove the current worktree independently of any

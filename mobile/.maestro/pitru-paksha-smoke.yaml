@@ -49,6 +49,11 @@ appId: com.prashantsharma.vedansh
 # ── Global reading language → English (More → Language picker sheet) ──
 - runFlow: _open-settings.yaml
 - waitForAnimationToEnd
+- scrollUntilVisible:
+    element: { id: more-language }
+    direction: DOWN
+    timeout: 25000
+    centerElement: true
 - tapOn: "Language,.*"
 - waitForAnimationToEnd
 - extendedWaitUntil:

@@ -55,9 +55,11 @@ appId: com.prashantsharma.vedansh
     timeout: 30000
 - tapOn: "Vrat & Parv"
 - waitForAnimationToEnd
-- extendedWaitUntil:
-    visible: "Browse by type"
-    timeout: 15000
+- scrollUntilVisible:
+    element: { text: "Browse by type" }
+    direction: DOWN
+    timeout: 25000
+    centerElement: true
 # Type a prefix so the result row ("Ganesh Chaturthi") is unambiguous vs the
 # search field's own value.
 - tapOn: "Search vrat, festival, upvas, katha…"

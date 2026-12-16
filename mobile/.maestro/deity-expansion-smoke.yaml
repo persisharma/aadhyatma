@@ -113,9 +113,11 @@ appId: com.prashantsharma.vedansh
     timeout: 15000
 - tapOn: "Shani Dev\\..*"
 - waitForAnimationToEnd
-- extendedWaitUntil:
-    visible: "Shani Ashtakam\\..*Tap to open\\."
-    timeout: 15000
+- scrollUntilVisible:
+    element: { text: "Shani Ashtakam\\..*Tap to open\\." }
+    direction: DOWN
+    timeout: 25000
+    centerElement: true
 - tapOn: "Shani Ashtakam\\..*Tap to open\\."
 - waitForAnimationToEnd:
     timeout: 15000
@@ -146,9 +148,11 @@ appId: com.prashantsharma.vedansh
     timeout: 15000
 - tapOn: "Navagraha\\..*"
 - waitForAnimationToEnd
-- extendedWaitUntil:
-    visible: "Navagraha Stotram\\..*Tap to open\\."
-    timeout: 15000
+- scrollUntilVisible:
+    element: { text: "Navagraha Stotram\\..*Tap to open\\." }
+    direction: DOWN
+    timeout: 25000
+    centerElement: true
 - tapOn: "Navagraha Stotram\\..*Tap to open\\."
 - waitForAnimationToEnd:
     timeout: 15000

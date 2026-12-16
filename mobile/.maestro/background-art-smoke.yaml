@@ -39,9 +39,11 @@ appId: com.prashantsharma.vedansh
     timeout: 30000
 - tapOn: "Shani Dev\\..*"
 - waitForAnimationToEnd
-- extendedWaitUntil:
-    visible: "Shani Ashtakam.*"
-    timeout: 15000
+- scrollUntilVisible:
+    element: { text: "Shani Ashtakam.*" }
+    direction: DOWN
+    timeout: 25000
+    centerElement: true
 - takeScreenshot: e2e-shots/vedansh-bg-art-shani
 - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
 - waitForAnimationToEnd
@@ -55,9 +57,11 @@ appId: com.prashantsharma.vedansh
     timeout: 30000
 - tapOn: "Maa Kali\\..*"
 - waitForAnimationToEnd
-- extendedWaitUntil:
-    visible: "Kalika Ashtakam.*"
-    timeout: 15000
+- scrollUntilVisible:
+    element: { text: "Kalika Ashtakam.*" }
+    direction: DOWN
+    timeout: 25000
+    centerElement: true
 - takeScreenshot: e2e-shots/vedansh-bg-art-kali
 - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
 - waitForAnimationToEnd
@@ -65,13 +69,14 @@ appId: com.prashantsharma.vedansh
 - waitForAnimationToEnd
 
 # ── Home → Kavacham (new category_kavacham_protection plate) ──
+- runFlow: _open-reading-library.yaml
 - scrollUntilVisible:
     element:
-      text: "Kavacham\\..*Tap to open\\."
+      text: "Kavach\\..*Tap to open\\."
     direction: DOWN
     visibilityPercentage: 60
     timeout: 30000
-- tapOn: "Kavacham\\..*Tap to open\\."
+- tapOn: "Kavach\\..*Tap to open\\."
 - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "Rama Raksha Stotra.*Tap to open\\."

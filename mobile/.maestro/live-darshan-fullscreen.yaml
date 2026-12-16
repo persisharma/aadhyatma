@@ -1,6 +1,7 @@
 # Native device acceptance; requires network and an available official stream.
 # Execute on the tested native binary; these selectors are not device-verified yet.
 appId: com.prashantsharma.vedansh
+tags: [requires-darshan]
 ---
 - runFlow: _launch.yaml
 - tapOn: { id: "tab-home" }

@@ -2,7 +2,6 @@
 # Use an isolated simulator, compatible native build, own Metro and uploaded R2 art.
 appId: com.prashantsharma.vedansh
 ---
-- runFlow: _launch.yaml
 - runFlow:
     file: _durga-settings.yaml
     env:

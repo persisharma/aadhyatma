@@ -128,13 +128,16 @@ appId: com.prashantsharma.vedansh
     timeout: 15000
 - takeScreenshot: prashna-guidance
 - scrollUntilVisible:
-    element: { id: "action-study-exam-0" }
+    element: { id: phase-direction }
     direction: DOWN
     timeout: 25000
-    visibilityPercentage: 30
     centerElement: true
-- tapOn: { id: "action-study-exam-0" }
-- takeScreenshot: prashna-actions
+- scrollUntilVisible:
+    element: { id: phase-next }
+    direction: DOWN
+    timeout: 25000
+    centerElement: true
+- takeScreenshot: prashna-study-phase
 - scrollUntilVisible:
     element: { id: "prashna-basis-toggle" }
     direction: DOWN

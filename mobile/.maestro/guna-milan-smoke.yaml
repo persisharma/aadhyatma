@@ -152,17 +152,23 @@ appId: com.prashantsharma.vedansh
     direction: DOWN
     timeout: 10000
 - tapOn: "Edit Guna Milan details"
-# Bride birth date via the calendar overlay. 1970 is ~56 rows below 2026 in the
-# year list ≈ 7 coordinate swipes (Maestro can't scrollUntilVisible the Modal's
-# inner year scroller — see the e2e-verification runbook).
+# Jump to the 1970s, then move a few rows at a time within the year list.
 - tapOn: "Bride birth date"
 - waitForAnimationToEnd
 - tapOn: ".*tap to change year"
 - tapOn: "Month January"
+- scrollUntilVisible:
+    element: { id: calendar-decade-1970 }
+    direction: RIGHT
+    timeout: 10000
+- tapOn: { id: calendar-decade-1970 }
 - repeat:
-    times: 7
+    times: 8
+    while: { notVisible: "Year 1970" }
     commands:
-      - swipe: { start: "50%, 70%", end: "50%, 50%", duration: 250 }
+      - swipe: { start: "50%, 75%", end: "50%, 67%", duration: 1000 }
+      - waitForAnimationToEnd
+- assertVisible: "Year 1970"
 - tapOn: "Year 1970"
 - tapOn: "15 January 1970"
 - tapOn: "Confirm date"

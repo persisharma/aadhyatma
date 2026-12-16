@@ -1,5 +1,6 @@
 # QA fixture is documented in README. Never clearState: fresh installs collect silently.
 appId: com.prashantsharma.vedansh
+tags: [seeded-explore]
 ---
 - launchApp:
     clearState: false

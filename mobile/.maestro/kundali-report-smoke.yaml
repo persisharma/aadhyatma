@@ -168,10 +168,12 @@ appId: com.prashantsharma.vedansh
 - scrollUntilVisible:
     element:
       id: "graha-row-jupiter"
+    centerElement: true
     direction: DOWN
     timeout: 10000
 - tapOn:
     id: "graha-row-jupiter"
+- assertVisible: { id: graha-card-jupiter }
 - scrollUntilVisible:
     element:
       text: ".*What it gives.*"

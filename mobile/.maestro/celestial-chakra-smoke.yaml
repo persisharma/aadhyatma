@@ -2,20 +2,10 @@
 # Home/Panchang/Jyotish controls. Decorations are deliberately absent from a11y.
 appId: com.prashantsharma.vedansh
 ---
-- launchApp: { stopApp: true }
-- tapOn: { text: "Skip tour", optional: true }
-- tapOn: { text: "Close", optional: true }
-- tapOn: { text: "Got it", optional: true }
-- tapOn: { id: "tab-home" }
-- tapOn: { text: "Back|वापस|પાછા|ಹಿಂದೆ", optional: true }
-- scrollUntilVisible:
-    element: { text: ".*Today.s Panchang.*" }
-    direction: UP
-    timeout: 15000
-- swipe: { direction: DOWN }
-- waitForAnimationToEnd
+- runFlow: _launch.yaml
+- assertVisible: { id: home-settings }
 - takeScreenshot: home
-- tapOn: ".*Today.s Panchang.*"
+- tapOn: { id: tab-panchang }
 - tapOn: "Panchang"
 - assertVisible: "Expand calendar"
 - waitForAnimationToEnd
@@ -34,4 +24,4 @@ appId: com.prashantsharma.vedansh
 - tapOn: "Panchang"
 - assertVisible: "Expand calendar"
 - tapOn: { id: "tab-home" }
-- assertVisible: ".*Today.s Panchang.*"
+- assertVisible: { id: home-settings }

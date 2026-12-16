@@ -1,6 +1,7 @@
 # Native acceptance: Home floating entry -> quick sheet -> list -> temple guide.
 # Does not require a temple to be broadcasting at the instant the test runs.
 appId: com.prashantsharma.vedansh
+tags: [requires-darshan]
 ---
 - runFlow: _launch.yaml
 - tapOn: { id: "tab-home" }

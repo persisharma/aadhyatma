@@ -52,7 +52,7 @@ appId: com.prashantsharma.vedansh
 - waitForAnimationToEnd
 # Every chapters/reader screen exposes a "Back" control.
 - extendedWaitUntil:
-    visible: "Back"
+    visible: "Back|वापस|પાછા|ಹಿಂದೆ"
     timeout: 15000
 - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
 - waitForAnimationToEnd
