@@ -113,10 +113,10 @@ test.each(languages)('Rahu and Ketu keep one reading per house without modifiers
   expect(advice.size).toBe(24);
 });
 
-test.each(languages)('Sun in the first three houses keeps its own care and only lordship in %s', lang => {
+test.each(languages)('Sun in all twelve houses keeps its own care and only lordship in %s', lang => {
   const quotes = new Set<string>();
   const advice = new Set<string>();
-  for (const house of [1, 2, 3]) {
+  for (let house = 1; house <= 12; house++) {
     for (const [dignity, relation] of [['own', null], ['neutral', 'friend'], ['neutral', null], ['debilitated', null]] as const) {
       const input: NarrativeInput = { graha: 'sun', house, dignity, relation, ruledHouses: [], combust: false, retrograde: false };
       const core = placement(input)(lang);
@@ -133,8 +133,8 @@ test.each(languages)('Sun in the first three houses keeps its own care and only 
       advice.add(core.tend);
     }
   }
-  expect(quotes.size).toBe(12);
-  expect(advice.size).toBe(12);
+  expect(quotes.size).toBe(48);
+  expect(advice.size).toBe(48);
 });
 
 test.each(languages)('only applicable modifiers follow the core reading in %s', lang => {

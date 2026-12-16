@@ -135,7 +135,7 @@ and reference against the manuscript. Its doha is still inserted from Hindi.
 - Translated all 18 applicable narrative clauses in each language. Seven
   grahas have lordship, six have combustion and five have retrograde clauses.
   Rahu and Ketu have none.
-- Personal readings have 84 of 360 distinct lead and care pairs translated in
+- Personal readings have 120 of 360 distinct lead and care pairs translated in
   all four languages. Saturn now covers all twelve houses at all four strengths.
   The focused test checks the house and advice with and without modifiers, plus
   consent in partnerships and asking for help with isolation.
@@ -147,11 +147,11 @@ and reference against the manuscript. Its doha is still inserted from Hindi.
   translation. In the explorer, the expanded explanation also localizes the
   placement and lordship lines. Checked all 16 types across 144 synthetic chart
   configurations with the production reading builder. The browser checks now
-  open the Saturn explanation as well as Rahu and Ketu.
-- The first three Sun houses cover all four strengths. The test checks each
+  open the Saturn explanation as well as the Sun, Rahu and Ketu.
+- All twelve Sun houses cover all four strengths. The test checks each
   core reading and advice, and that lordship is the only modifier added.
-- The remaining 276 pairs use the existing fallback. Continue with Sun
-  houses 4–12 and the Moon, Mars, Mercury, Jupiter and Venus. Check other conditional screens,
+- The remaining 240 pairs use the existing fallback. Continue with the Moon,
+  Mars, Mercury, Jupiter and Venus. Check other conditional screens,
   including the other basis chains, card details and remaining guide copy.
 
 ## Other review
