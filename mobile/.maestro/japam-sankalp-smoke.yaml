@@ -61,14 +61,14 @@ appId: com.prashantsharma.vedansh
 - repeat:
     times: 54
     commands:
-      - tapOn: ".*Tap to count one bead.*"
+      - tapOn: { text: ".*Tap to count one bead.*", waitToSettleTimeoutMs: 480 }
 - assertVisible: ".*54 of 108 on this mala.*"
 - assertVisible: "Japa sankalp, 0 of 1 mala\\..*"
 - takeScreenshot: japa-sankalp-3-in-progress
 - repeat:
     times: 54
     commands:
-      - tapOn: ".*Tap to count one bead.*"
+      - tapOn: { text: ".*Tap to count one bead.*", waitToSettleTimeoutMs: 480 }
 - assertVisible: "Japa sankalp, 1 of 1 mala, complete\\..*"
 - assertVisible: ".*0 of 108 on this mala, 1 malas completed.*"
 - takeScreenshot: japa-sankalp-4-complete
@@ -175,7 +175,7 @@ appId: com.prashantsharma.vedansh
 
 - scrollUntilVisible:
     element: { text: "Hare Krishna Mahamantra\\..*Tap to open\\." }
-    direction: DOWN
+    direction: UP
     timeout: 20000
     centerElement: true
 - tapOn: "Hare Krishna Mahamantra\\..*Tap to open\\."

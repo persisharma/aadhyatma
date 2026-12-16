@@ -152,21 +152,18 @@ appId: com.prashantsharma.vedansh
     direction: DOWN
     timeout: 10000
 - tapOn: "Edit Guna Milan details"
-# Jump to the 1970s, then move a few rows at a time within the year list.
+# The bride copied the saved 1992 date. Move only within the modal's
+# year list, stopping when 1970 is visible. A screen-centred horizontal
+# scroll cannot reach the narrow decade strip above it.
 - tapOn: "Bride birth date"
 - waitForAnimationToEnd
 - tapOn: ".*tap to change year"
 - tapOn: "Month January"
-- scrollUntilVisible:
-    element: { id: calendar-decade-1970 }
-    direction: RIGHT
-    timeout: 10000
-- tapOn: { id: calendar-decade-1970 }
 - repeat:
-    times: 8
+    times: 24
     while: { notVisible: "Year 1970" }
     commands:
-      - swipe: { start: "50%, 75%", end: "50%, 67%", duration: 1000 }
+      - swipe: { start: "50%, 77%", end: "50%, 68%", duration: 950 }
       - waitForAnimationToEnd
 - assertVisible: "Year 1970"
 - tapOn: "Year 1970"

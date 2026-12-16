@@ -1,12 +1,12 @@
 # Sanskar Category Smoke Test (PRD-07)
 #
 # Verifies:
-#   1. Home shows the Sanskar category tile
+#   1. Library search finds the Sanskar collection
 #   2. CategoryList shows all 9 sanskar sections
 #   3. Reader opens with the intro page (परिचय / Introduction)
 #   4. Language toggle flips text from Hindi to English
 #   5. Swipe pagination works (intro → next verse)
-#   6. Back navigation returns to Home
+#   6. Fresh launch returns to Home
 #   7. Surya Namaskar step indicator (चरण N) appears on step verses
 #
 # Selectors: visible text + accessibilityLabel. LibraryCard's label format is
@@ -40,21 +40,33 @@ appId: com.prashantsharma.vedansh
     element: { text: "JapMala[.].*Tap to open[.]" }
     direction: DOWN
     timeout: 25000
+# Sanskar is indexed in Library search but has no tile on the shelf.
 - scrollUntilVisible:
-    element: { text: "Habits[.].*Tap to open[.]" }
-    direction: DOWN
-    timeout: 25000
-    centerElement: true
-- tapOn: "Habits[.].*Tap to open[.]"
+    element: { id: reading-library-search }
+    direction: UP
+    timeout: 30000
+- tapOn: { id: reading-library-search }
+- inputText: "Habits"
+- hideKeyboard
+- tapOn: ".*संस्कार.*"
 - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "Morning Slokas\\..*Tap to open\\."
     timeout: 15000
 - assertVisible: "Surya Namaskar\\..*Tap to open\\."
 - assertVisible: "Tulsi Puja\\..*Tap to open\\."
-- assertVisible: "Meal Prayer\\..*Tap to open\\."
-- assertVisible: "Serving Cows & Birds\\..*Tap to open\\."
-- assertVisible: "Evening Lamp\\..*Tap to open\\."
+- scrollUntilVisible:
+    direction: DOWN
+    element:
+      text: "Meal Prayer\\..*Tap to open\\."
+- scrollUntilVisible:
+    direction: DOWN
+    element:
+      text: "Serving Cows & Birds\\..*Tap to open\\."
+- scrollUntilVisible:
+    direction: DOWN
+    element:
+      text: "Evening Lamp\\..*Tap to open\\."
 # Bedtime Slokas, Vidyarambha Prarthana & Matribhumi Vandana fall below the fold — Android's shorter
 # viewport folds after ~6 rows, so scroll to them rather than a plain
 # assertVisible (a no-op scroll when already on-screen, correct on both platforms).
@@ -127,12 +139,15 @@ appId: com.prashantsharma.vedansh
     appId: com.prashantsharma.vedansh
 - runFlow: _launch.yaml
 - runFlow: _open-reading-library.yaml
+# Sanskar is indexed in Library search but has no tile on the shelf.
 - scrollUntilVisible:
-    element: { text: "Habits[.].*Tap to open[.]" }
-    direction: DOWN
-    timeout: 25000
-    centerElement: true
-- tapOn: "Habits[.].*Tap to open[.]"
+    element: { id: reading-library-search }
+    direction: UP
+    timeout: 30000
+- tapOn: { id: reading-library-search }
+- inputText: "Habits"
+- hideKeyboard
+- tapOn: ".*संस्कार.*"
 - waitForAnimationToEnd
 - tapOn: "Surya Namaskar\\..*Tap to open\\."
 - waitForAnimationToEnd:

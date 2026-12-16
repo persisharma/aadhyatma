@@ -29,36 +29,23 @@ appId: com.prashantsharma.vedansh
     direction: DOWN
     centerElement: true
     timeout: 30000
-- tapOn: ".*Play Govinda Hari Govinda.*"
-- waitForAnimationToEnd
-
-# MiniPlayer floats in once playback starts.
+# The transport clock animates continuously. Synchronize with the playback
+# labels instead of waiting for a still screen while the track is playing.
+- tapOn: { text: ".*Play Govinda Hari Govinda.*", waitToSettleTimeoutMs: 600 }
 - extendedWaitUntil:
     visible: ".*Now playing: Govinda Hari Govinda.*Open player.*"
     timeout: 15000
-# Toggle pause then play from the mini-player (labels flip with state).
-- tapOn: "Pause"
-- waitForAnimationToEnd
-- tapOn: "Play"
-- waitForAnimationToEnd
-
-# Expand into the full NowPlaying surface.
-- tapOn: ".*Now playing: Govinda Hari Govinda.*Open player.*"
-- waitForAnimationToEnd:
-    timeout: 15000
-# NowPlayingScreen's header is localized (en "Now Playing" / hi "अभी बज रहा है");
-# the app runs in its default language here, so match either.
+- tapOn: { text: "Pause", waitToSettleTimeoutMs: 600 }
+- tapOn: { text: "Play", waitToSettleTimeoutMs: 600 }
+- assertVisible: "Pause"
+- tapOn: { text: ".*Now playing: Govinda Hari Govinda.*Open player.*", waitToSettleTimeoutMs: 600 }
 - assertVisible: "Now Playing|अभी बज रहा है"
 - assertVisible: ".*Govinda Hari Govinda.*"
-# Pause/play from the big transport control.
-- tapOn: "Pause"
-- waitForAnimationToEnd
-- tapOn: "Play"
-- waitForAnimationToEnd
 
-# Keep this track selected even on a slow emulator where inspecting the
-# controls can outlast the recording and start the next song.
-- tapOn: "Pause"
+# Pause, resume and leave this track paused for the loop and Back checks.
+- tapOn: { text: "Pause", waitToSettleTimeoutMs: 600 }
+- tapOn: { text: "Play", waitToSettleTimeoutMs: 600 }
+- tapOn: { text: "Pause", waitToSettleTimeoutMs: 600 }
 - assertVisible: "Play"
 
 # The repeat control must remain reachable on compact screens after transport use.

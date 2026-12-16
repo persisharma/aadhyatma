@@ -13,6 +13,7 @@ appId: com.prashantsharma.vedansh
 - tapOn: { id: "suvichar-deity-ram-lalla" }
 - scrollUntilVisible:
     element: { id: "suvichar-card-deity-photo" }
+    centerElement: true
 - assertVisible: { id: "suvichar-card-deity-photo" }
 - assertVisible: { id: "suvichar-card-deity-name" }
 - assertVisible: "श्री राम लला"
@@ -44,6 +45,7 @@ appId: com.prashantsharma.vedansh
 - tapOn: { id: "suvichar-saved-0" }
 - scrollUntilVisible:
     element: { id: "suvichar-card-deity-photo" }
+    centerElement: true
     direction: UP
 - assertVisible: { id: "suvichar-card-deity-photo" }
 # Repeat offline after the first successful fetch. Inspect the actual 1080px PNG
