@@ -26,13 +26,42 @@ export type WhatsNewEntry = {
  * Current app version. Must match `expo.version` in `mobile/app.json`. This is
  * the key against which the user's "last seen what's new" is compared.
  */
-export const APP_TOUR_VERSION = '1.6.0';
+export const APP_TOUR_VERSION = '1.6.1';
 
 /**
  * Per-version what's-new content. The latest entry is shown when the user
  * first opens this version of the app after updating.
  */
 export const whatsNew: Readonly<Record<string, WhatsNewEntry>> = {
+  '1.6.1': {
+    version: '1.6.1',
+    items: [
+      {
+        titleHi: 'सम्पूर्ण रामचरितमानस',
+        titleEn: 'The complete Ramcharitmanas',
+        bodyHi:
+          'बालकाण्ड से उत्तरकाण्ड तक, सातों काण्ड अब पुस्तकालय में हैं। हिन्दी अर्थ के साथ, बिना इंटरनेट पढ़ें और कोई भी पद खोजें।',
+        bodyEn:
+          'All seven Kands, from Bal Kand to Uttar Kand, are now in the library. Read them offline with Hindi meanings, and search for any verse.',
+      },
+      {
+        titleHi: 'गुजराती, कन्नड़, मराठी और तेलुगु में और भी',
+        titleEn: 'More in Gujarati, Kannada, Marathi and Telugu',
+        bodyHi:
+          'ऐप की स्क्रीन, अर्थ और पाठ अब इन चार भाषाओं में और अधिक उपलब्ध हैं। "अन्य" → भाषा से चुनें।',
+        bodyEn:
+          'More of the app’s screens, meanings and readings are now in these four languages. Pick yours from More → Language.',
+      },
+      {
+        titleHi: 'सहेजे गए श्लोक, होम से ही',
+        titleEn: 'Saved verses, right from Home',
+        bodyHi:
+          'अपने सहेजे हुए श्लोक अब सीधे होम से खोलें।',
+        bodyEn:
+          'Open the verses you have saved straight from Home.',
+      },
+    ],
+  },
   '1.6.0': {
     version: '1.6.0',
     items: [
