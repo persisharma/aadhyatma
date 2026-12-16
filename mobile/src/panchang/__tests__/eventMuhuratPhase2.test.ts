@@ -64,8 +64,7 @@ test('karana.endTime is solved, and sits exactly on a 6° elongation boundary', 
   const end = p.karana.endTime!;
   // Just before the end the elongation is below a 6° boundary; just after, at
   // or above it — the same invariant the tithi solver holds at 12°.
-  const y = end.getFullYear();
-  const elong = (t: Date) => (getSiderealMoonLng(t, y) - getSiderealSunLng(t, y) + 360) % 360;
+  const elong = (t: Date) => (getSiderealMoonLng(t) - getSiderealSunLng(t) + 360) % 360;
   const before = elong(new Date(end.getTime() - 5 * 60_000)) / 6;
   const after = elong(new Date(end.getTime() + 5 * 60_000)) / 6;
   assert.ok(Math.floor(after) === Math.floor(before) + 1, `no 6° crossing at ${end.toISOString()}`);

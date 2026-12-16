@@ -44,14 +44,13 @@ test('the engine solves the Moon rashi at sunrise and its change instant', () =>
   let sawChange = false;
   for (let d = 1; d <= 30; d++) {
     const p = computePanchangForDate(new Date(2026, 8, d), { location: UJJAIN_GEO });
-    const year = p.sunrise.getFullYear();
-    assert.equal(p.moonRashi.index, Math.floor(getSiderealMoonLng(p.sunrise, year) / 30));
+    assert.equal(p.moonRashi.index, Math.floor(getSiderealMoonLng(p.sunrise) / 30));
     if (p.moonRashi.endTime) {
       sawChange = true;
       const before = new Date(p.moonRashi.endTime.getTime() - 60_000);
       const after = new Date(p.moonRashi.endTime.getTime() + 60_000);
-      assert.equal(Math.floor(getSiderealMoonLng(before, year) / 30), p.moonRashi.index);
-      assert.equal(Math.floor(getSiderealMoonLng(after, year) / 30), (p.moonRashi.index + 1) % 12);
+      assert.equal(Math.floor(getSiderealMoonLng(before) / 30), p.moonRashi.index);
+      assert.equal(Math.floor(getSiderealMoonLng(after) / 30), (p.moonRashi.index + 1) % 12);
     }
   }
   assert.ok(sawChange, 'a month must contain Moon sign changes');

@@ -413,11 +413,11 @@ function findSolarFestivalDate(rule: ObservanceRule, year: number): ResolvedObse
   // A civil day runs between two INDIAN midnights (`civilDayStart`), never the
   // phone's: on a phone in the Americas the phone's day ends ~10–13 h later, and
   // an afternoon ingress was dated one day early.
-  let startLongitude = getSiderealSunLng(civilDayStart(new Date(year, 0, 1)), year);
+  let startLongitude = getSiderealSunLng(civilDayStart(new Date(year, 0, 1)));
   for (let d = 1; d <= 366; d++) {
     const date = new Date(year, 0, d);
     if (date.getFullYear() !== year) break;
-    const endLongitude = getSiderealSunLng(civilDayStart(new Date(year, 0, d + 1)), year);
+    const endLongitude = getSiderealSunLng(civilDayStart(new Date(year, 0, d + 1)));
     if (crossedSolarLongitude(startLongitude, endLongitude, target)) {
       result = { date, rule };
       break;
@@ -475,8 +475,8 @@ export function* matchesRuleOnDateSteps(
     // The civil day at the location, not the phone's: a sankranti is dated by
     // the Indian day it falls in.
     return crossedSolarLongitude(
-      getSiderealSunLng(civilDayStart(date), date.getFullYear()),
-      getSiderealSunLng(civilDayStart(addDays(date, 1)), date.getFullYear()), rule.solarLongitude
+      getSiderealSunLng(civilDayStart(date)),
+      getSiderealSunLng(civilDayStart(addDays(date, 1))), rule.solarLongitude
     );
   }
   if (rule.ruleType === 'relative-to-lunar') {

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
+import ingress from './fixtures/kundali-swiss-ingress.json';
 import rawCorpus from './fixtures/kundali-swiss-ephemeris-150.json';
 import {
   computeKundali,
@@ -321,4 +322,21 @@ test('150 charts match Swiss Ephemeris Lahiri positions, Lagna, houses, and Dash
       + `Dasha boundary ${maxDashaDifferenceDays.toFixed(3)} days; `
       + '0 rashi/nakshatra/pada/house/retrograde/Antardasha mismatches.'
   );
+});
+
+test('all seeded exceptions and ingress brackets match Swiss, including Pisces to Aries', () => {
+  assert.equal(ingress.length, 24);
+  const signs = ingress.map(({ dateUtc, graha, longitude }) => {
+    const { latitude, longitude: cityLongitude, elevation } = corpus.locations[0];
+    const chart = computeKundali({
+      date: new Date(dateUtc), latitude, longitude: cityLongitude, elevation, timezone: 'Asia/Kolkata',
+    });
+    const body = chart.grahas.find(g => g.graha === graha);
+    assert.ok(body);
+    assertAngleWithin(body.siderealLongitude, longitude, LONGITUDE_TOLERANCE_DEGREES, dateUtc);
+    assert.equal(body.rashiIndex, Math.floor(longitude / 30));
+    return body.rashiIndex;
+  });
+  assert.deepEqual(signs.slice(-5), [11, 11, 10, 10, 11]);
+  assert.deepEqual(signs.slice(0, 9), [10, 10, 11, 11, 11, 0, 11, 11, 0]);
 });
