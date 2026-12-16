@@ -113,6 +113,30 @@ test.each(languages)('Rahu and Ketu keep one reading per house without modifiers
   expect(advice.size).toBe(24);
 });
 
+test.each(languages)('Sun in the first three houses keeps its own care and only lordship in %s', lang => {
+  const quotes = new Set<string>();
+  const advice = new Set<string>();
+  for (const house of [1, 2, 3]) {
+    for (const [dignity, relation] of [['own', null], ['neutral', 'friend'], ['neutral', null], ['debilitated', null]] as const) {
+      const input: NarrativeInput = { graha: 'sun', house, dignity, relation, ruledHouses: [], combust: false, retrograde: false };
+      const core = placement(input)(lang);
+      const lord = placement({ ...input, ruledHouses: [4] })(lang);
+      const extra = placement({ ...input, ruledHouses: [4], retrograde: true, combust: true })(lang);
+      expect(core.quote).toContain(houses[lang][house - 1] + ' ' + houseWord[lang]);
+      expect(lord.lead.startsWith(core.quote + ' ')).toBe(true);
+      expect(lord.lead).toBe(extra.lead);
+      expect(lord.lead).toMatch(script[lang]);
+      expect(lord.tend).toBe(core.tend);
+      expect(core.tend).toMatch(script[lang]);
+      if (lang === 'kn') expect(kannadaTextKitSafe(lord.lead + core.tend)).toBe(lord.lead + core.tend);
+      quotes.add(core.quote);
+      advice.add(core.tend);
+    }
+  }
+  expect(quotes.size).toBe(12);
+  expect(advice.size).toBe(12);
+});
+
 test.each(languages)('only applicable modifiers follow the core reading in %s', lang => {
   for (const graha of ['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', 'saturn', 'rahu', 'ketu'] as const) {
     const node = graha === 'rahu' || graha === 'ketu';
