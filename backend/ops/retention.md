@@ -7,11 +7,32 @@ quota. Each event is ~350 B (≈3M events/GB).
 
 ## What runs
 
-`prune-analytics.mjs` deletes `AppEvent` and `DeviceHeartbeat` rows older than
-**30 days** (own tables only — never Maxify data). It is the scheduled form of
-the manual `DELETE` probes in `analytics.sql`.
+`prune-analytics.mjs` keeps **30 calendar days** including today, comparing
+device-local day keys with the database date. In one atomic SQL statement it
+deletes older events and heartbeats and preserves their earliest observed day
+per install and platform in `AnalyticsInstall`. If archiving fails, nothing is
+deleted. No event details, alarm state or tokens are archived.
 
-Deployed on the Oracle VM and run nightly by cron:
+`AnalyticsInstall` retains those keys, dates and optional Android aliases
+indefinitely. It grows per install, not per event. The reports combine live and
+archived observations and group legacy Android IDs with their reinstall ID via
+`COALESCE("androidAlias", "installId")`. Raw distinct IDs can still differ.
+D1/D7 count lifecycle activity for retained cohorts; incomplete days are null.
+Already deleted history and reinstalls before the first linked heartbeat
+cannot be reconstructed.
+
+## Rollout order
+
+1. Run `npm run test:analytics` in `backend` against disposable PGlite.
+2. Have the DB operator apply only the reviewed additive
+   `prisma/migrations/20261214000000_add_analytics_install/migration.sql`.
+   Automatic backend deployment does not apply migrations.
+3. Replace the VM prune script before its next run and deploy the heartbeat
+   handler and reports. Verify the cron log and aggregate first-seen counts.
+4. Release the mobile change after the server accepts aliases. Older servers
+   ignore the field and cannot link it. Verify disclosure coverage first.
+
+The Oracle VM runs the separately installed script nightly by cron:
 
 ```
 30 2 * * * /usr/bin/node /home/ubuntu/vedansh-ops/prune-analytics.mjs >> /home/ubuntu/vedansh-ops/prune-analytics.log 2>&1
@@ -24,5 +45,6 @@ source of truth — redeploy by copying it to the VM. It reads `DATABASE_URL` fr
 
 ## Change the window
 
-Edit `KEEP_DAYS` in `prune-analytics.mjs`, copy to the VM, done. Neon reclaims
-space on autovacuum (the reported `pg_database_size` lags until then).
+Update `KEEP_DAYS` and the matching cohort cutoff in `analytics.sql`, run
+the database checks, then replace the deployed script. Deleted space can be
+reused without the reported database size immediately shrinking.

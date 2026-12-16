@@ -28,29 +28,21 @@ backward-compatible `deviceIds` array remains the durable push-address input.
 permission/alarm change updates that row. The install ID is opaque and stable
 per app installation; it is not an account or identity claim.
 
-### Install ID sourcing (reinstall-stable)
+### Install identity and retention
 
-`getInstallId` (`mobile/src/notifications/installId.ts`) resolves one id per
-physical device, in this order (first hit wins):
+The registrar and heartbeat share one pending `getInstallId` lookup. Existing
+AsyncStorage IDs survive updates. Optional native modules are checked before
+use. iOS Keychain recovery after uninstall is best effort. Fresh Android
+installs can derive an ID from the app-scoped seed. An upgraded Android app
+keeps its old ID and sends the derived handle as `androidAlias` on heartbeat.
+The raw seed is not transmitted. Both handles are device identifiers.
 
-1. **AsyncStorage** (`@vedansh/install-id`) — the fast path; survives app
-   *updates*, so existing/updating installs never churn their id.
-2. **iOS Keychain** (SecureStore key `vedansh.install-id`) — our own UUID,
-   persisted so it outlives an uninstall. A reinstalled iOS app recovers the
-   same id. Every resolve backfills the Keychain for already-known installs.
-3. **Android `ANDROID_ID`** (`expo-application`) — hashed via
-   `deriveInstallIdFromSeed` into a `vd-d-…` id; the same device derives the
-   same id after a reinstall. The raw SSAID never leaves the device.
-4. **Fresh mint** — `makeInstallId(Crypto.randomUUID())`, written to both
-   AsyncStorage and the Keychain.
-
-So a device counts as **one** user across both update and reinstall. The durable
-sources (`durableInstallId.ts`) are injected into `getInstallId` so the suite
-drives every branch without native modules. `ANDROID_ID` and the persisted
-Keychain id are device identifiers and must stay covered by the app's privacy /
-data-safety disclosure (alongside the already-captured device/push token); no
-contact PII is read. Takes effect only in a new native build (adds
-`expo-secure-store` + `expo-application`).
+Use `backend/ops/analytics.sql`, not raw distinct IDs, for funnel counts.
+The first alias links legacy and reinstall activity for reporting only; it
+does not reassign a push token. The link requires a successful heartbeat
+before uninstall. The 30-day prune preserves first-seen days and aliases in
+`AnalyticsInstall`. Follow `backend/ops/retention.md` for migration and cron
+rollout. Older deleted history is not recoverable.
 
 ## Operational contract
 

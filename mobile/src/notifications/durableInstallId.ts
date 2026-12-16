@@ -4,14 +4,7 @@
  * The install id normally lives in AsyncStorage (see `installId.ts`), which
  * survives app *updates* but is wiped by a full uninstall/reinstall — so a
  * reinstalled device would otherwise mint a brand-new id and double-count as a
- * new user. These providers give the resolver a durable fallback:
- *
- * - **iOS** keeps our own UUID in the Keychain (SecureStore). Keychain entries
- *   outlive an uninstall, so a reinstalled app reads back the same id.
- * - **Android** reads `ANDROID_ID` (SSAID), a per-device/per-signing-key value
- *   that is stable across reinstall and update (it resets only on factory
- *   reset). The raw value never leaves the device — it is only a seed the
- *   resolver hashes into a `vd-d-…` id.
+ * new user. These providers give the resolver a durable fallback.
  *
  * Every call is wrapped and never throws: a missing module or a storage error
  * only costs a redundant mint on the next open, exactly like the rest of this
@@ -48,7 +41,7 @@ function hasNativeModule(name: string): boolean {
 function keychain() {
   if (!hasNativeModule('ExpoSecureStore')) return null;
   const store = require('expo-secure-store') as typeof import('expo-secure-store');
-  return { store, options: { keychainAccessible: store.AFTER_FIRST_UNLOCK } };
+  return { store, options: { keychainAccessible: store.AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY } };
 }
 
 export const defaultDurableInstallIdIO: DurableInstallIdIO = {

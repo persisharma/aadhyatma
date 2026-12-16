@@ -8,6 +8,7 @@ test('real AppEvent schema, IST day boundaries, missing links and unique install
   const db = new PGlite();
   try {
     await db.exec(readFileSync(new URL('../prisma/migrations/20261208000000_add_app_event_and_install/migration.sql', import.meta.url), 'utf8'));
+    await db.exec(readFileSync(new URL('../prisma/migrations/20261214000000_add_analytics_install/migration.sql', import.meta.url), 'utf8'));
     const add = async (id, at, actions, screen = 'Home') => {
       for (const action of actions) {
         await db.query(`INSERT INTO "AppEvent" ("installId", "eventName", "screen", "params", "appVersion", "platform", "dayKey", "eventAt")
