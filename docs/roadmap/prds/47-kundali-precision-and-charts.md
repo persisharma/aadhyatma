@@ -21,10 +21,10 @@ Read [RULEBOOK §14](../../../RULEBOOK.md#14-kundali-and-rashifal-engine-prd-c),
 
 Keep one offline astronomy path, explicit UTC instants from India/IST profiles, the shared Lahiri convention, mean Rahu and opposite Ketu. Swiss Ephemeris is an independent development reference only. Preserve storage IDs, report schema, active person, startup graph, whole-sign D1, Dasha and daily Moon guidance. No new screen in this phase.
 
-- [ ] **0.1 Baseline.** Re-run existing engine checks, including the 150-chart Swiss comparison. Record tolerances and sample limitations.
-- [ ] **0.2 Reproduction.** Turn the exploratory 3,000-chart comparison into a deterministic audit. Verify reference hashes, flags, coordinates and seed. Count chart-level and position-level differences separately. Retain small independent edge fixtures in normal tests.
+- [x] **0.1 Baseline.** Re-run existing engine checks, including the 150-chart Swiss comparison. Record tolerances and sample limitations.
+- [x] **0.2 Reproduction.** Turn the exploratory 3,000-chart comparison into a deterministic audit. Verify reference hashes, flags, coordinates and seed. Count chart-level and position-level differences separately. Retain small independent edge fixtures in normal tests.
 - [ ] **0.3 Boundaries.** Cover sign, nakshatra, pada and finer divisions on both sides and at exact edges, including 360° wrap. Distinguish exact arithmetic from reference disagreement. Preserve the existing golden gates.
-- [ ] **0.4 Precision diagnosis.** Separate the shared ayanamsa contribution from remaining position errors. Reproduce both Sun disagreements, the Jupiter disagreement and the Venus tolerance outliers. Document options and cross-surface impact.
+- [x] **0.4 Precision diagnosis.** Separate the shared ayanamsa contribution from remaining position errors. Reproduce both Sun disagreements, the Jupiter disagreement and the Venus tolerance outliers. Document options and cross-surface impact.
 - [ ] **0.5 Chart foundation.** Derive Lagna, Moon and Sun house views from a single natal chart. Test every origin, reverse house lookup, no mutation, same-sign origins and unaltered D1. Keep readings and Dasha tied to the natal chart.
 - [ ] **0.6 Time sensitivity.** Supply an on-demand calculation for a stated time perturbation. Cover both directions, date rollover, stable cases and changed divisions. Separate input uncertainty from model error. Defer presentation to the relevant chart.
 - [ ] **0.7 Precision correction.** Validate any proposed correction against the independent baseline and wider corpus, including wrap and ingress cases. No per-person offsets, relaxed tolerances or replacing expected values with app output. Keep known disagreements visible until resolved or a documented uncertainty policy is agreed.
@@ -54,3 +54,4 @@ For each changed journey verify Home and Panchang entry, guest and saved profile
 ## Session log
 
 - **2026-12-16 · Planning** — Baseline and exploratory findings recorded. Begin with 0.1 and 0.2. No calculation change yet.
+- **2026-12-16 · 0.1, 0.2, 0.4** — PASS baseline at `514fbf65f` (921 engine tests), reproducible comparison and isolated offset experiment. Independent ingress test passes and regenerated fixture matches byte for byte. **FAIL** wider accuracy gate, three D1 sign differences and three Venus outliers. Changing the mean offset alone leaves one sign difference. See [commands and measured residuals](../../../mobile/src/panchang/KUNDALI_VERIFICATION.md#prd-47-wider-audit-16-december-2026). Keep 0.7 open. Next cover boundaries and the isolated chart helpers.
