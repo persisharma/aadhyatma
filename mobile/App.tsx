@@ -89,6 +89,7 @@ import PushTokenRegistrar from '@/components/PushTokenRegistrar';
 import DeviceHeartbeat from '@/components/DeviceHeartbeat';
 import AnalyticsFlusher from '@/components/AnalyticsFlusher';
 import { emitEvent } from '@/analytics/eventBus';
+import { deriveNavDepthEvents } from '@/analytics/navTracking';
 import MiniPlayer from '@/components/audio/MiniPlayer';
 import NowPlayingScreen from '@/screens/audio/NowPlayingScreen';
 import { ShareProvider } from '@/utils/shareVerse';
@@ -160,6 +161,12 @@ export default function App() {
   // Set when the cold-start target came from the notification that launched us,
   // so the retry loop below does not dispatch the same tap a second time.
   const coldNotificationConsumedRef = useRef(false);
+  // Previous screen/tab + its entry time, so each route change can emit the
+  // DEPTH signals (screen_dwell for the screen left, tab_switch) alongside the
+  // existing screen_view. Refs, not state: this must never trigger a re-render.
+  const prevScreenRef = useRef<string | undefined>(undefined);
+  const prevTabRef = useRef<string | undefined>(undefined);
+  const prevRouteAtRef = useRef<number>(0);
   const [fontsLoaded, fontError] = useFonts({
     VedanshDevotionalText: require('./assets/fonts/VedanshDevotionalText.ttf'),
     NotoSerifDevanagari_500Medium,
@@ -261,7 +268,23 @@ export default function App() {
     const current = navigationRef.getCurrentRoute()?.name;
     prioritise(childRoutes(current));
     // Fire-and-forget usage analytics (no-throw, no-op until configured).
+    const rootState = navigationRef.getRootState();
+    const currentTab = rootState ? rootState.routes[rootState.index]?.name : undefined;
+    const now = Date.now();
+    // Depth signals for the screen we are LEAVING (dwell) + any tab change,
+    // before recording the new screen_view. No-op on the first change.
+    for (const ev of deriveNavDepthEvents(
+      prevScreenRef.current,
+      prevTabRef.current,
+      currentTab,
+      now - prevRouteAtRef.current
+    )) {
+      void emitEvent(ev.name, ev.fields);
+    }
     if (current) void emitEvent('screen_view', { screen: current });
+    prevScreenRef.current = current;
+    prevTabRef.current = currentTab;
+    prevRouteAtRef.current = now;
   }, []);
 
   const handleNavigationReady = useCallback(() => {
