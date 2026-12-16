@@ -84,7 +84,7 @@ appId: com.prashantsharma.vedansh
     direction: DOWN
 - tapOn: "Share to other apps"
 - extendedWaitUntil:
-    visible: "Copy|Save Image|AirDrop"
+    visible: "Copy|Save Image|AirDrop|Nearby Share|Quick Share|.*Shar(e|ing) image.*|.*Share with.*"
     timeout: 30000
 - takeScreenshot: e2e-shots/daily-compressed-ganesha-export-sheet
 - stopApp:
@@ -96,7 +96,7 @@ appId: com.prashantsharma.vedansh
       RCT_jsLocation: "${typeof METRO_PORT === 'undefined' ? '127.0.0.1:8084' : '127.0.0.1:' + METRO_PORT}"
 - waitForAnimationToEnd
 - extendedWaitUntil:
-    visible: "आज के लिए|FOR TODAY"
+    visible: { id: home-settings }
     timeout: 30000
 - openLink: "vedansh://widget/verse?sourceId=ganesh-chalisa&verseIndex=0"
 - waitForAnimationToEnd:

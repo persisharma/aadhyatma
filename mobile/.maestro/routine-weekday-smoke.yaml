@@ -97,6 +97,10 @@ appId: com.prashantsharma.vedansh
     timeout: 15000
 # The deity-of-day suggestion chip only renders in weekday mode.
 - assertVisible: "SUGGESTED"
+- tapOn: "Search content"
+- inputText: "Hanuman Chalisa"
+- pressKey: Enter
+- waitForAnimationToEnd
 # Add a specific known section by its labelled toggle (so the opened reader type
 # is deterministic — Hanuman Chalisa always opens ChalisaReader).
 - scrollUntilVisible:
@@ -189,7 +193,9 @@ appId: com.prashantsharma.vedansh
 - extendedWaitUntil:
     visible: "E2E Weekday Routine"
     timeout: 10000
-- tapOn: "Remove"                    # the item row's × control
+- tapOn: "Remove"
+- assertVisible: { id: "routine-remove-item-dialog" }
+- tapOn: { id: "routine-remove-item-confirm" }
 - waitForAnimationToEnd
 - assertVisible: "No items added yet"
 
@@ -204,6 +210,8 @@ appId: com.prashantsharma.vedansh
     waitToSettleTimeoutMs: 600
     timeout: 15000
 - tapOn: "Delete this routine"
+- assertVisible: { id: "routine-delete-dialog" }
+- tapOn: { id: "routine-delete-confirm" }
 - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "No routines yet"

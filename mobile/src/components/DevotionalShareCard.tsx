@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { PixelRatio, StyleSheet, Text, View } from 'react-native';
 import type { Lang } from '@/data/gita/language';
 import { devotionalFrameColors as colors } from '@/theme/devotionalFrame';
 import { fontFamilies } from '@/theme/typography';
@@ -24,7 +24,10 @@ const MeasuredCard = React.forwardRef<View, DevotionalShareCardProps>(function M
   const validBody = bodyHeight !== null && Number.isFinite(bodyHeight) && bodyHeight > 0;
   const geometry = devotionalCardGeometry(validBody ? bodyHeight : 0, page.art);
   const spacerHeight = validBody ? Math.max(0, geometry.height - geometry.heroHeight - bodyHeight - m.footerSpace) : 0;
-  const laidOut = validBody && nativeHeight === geometry.height;
+  // Android rounds the top and bottom edges to physical pixels independently.
+  // Keep the raw height so a fractional overshoot cannot become a whole extra dp.
+  const laidOut = validBody && nativeHeight !== null &&
+    Math.abs(nativeHeight - geometry.height) < 1 / PixelRatio.get();
   React.useEffect(() => {
     // Geometry is independent of download/decode. Let capture finish its short
     // layout wait, then use the existing separate artwork timeout/barrier.
@@ -36,7 +39,7 @@ const MeasuredCard = React.forwardRef<View, DevotionalShareCardProps>(function M
   const face = devotionalFace(lang);
   return <View ref={ref} collapsable={false} testID="devotional-share-card"
     style={[styles.card, { height: geometry.height }]}
-    onLayout={e => setNativeHeight(Math.ceil(e.nativeEvent.layout.height))}>
+    onLayout={e => setNativeHeight(e.nativeEvent.layout.height)}>
     <DevotionalHero art={page.art} lang={lang} width={m.width} onLoad={() => setHeroPainted(true)} onError={() => setFailed(true)} />
     <View testID="devotional-share-content" onLayout={e => {
       const h = e.nativeEvent.layout.height;

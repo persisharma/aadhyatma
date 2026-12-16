@@ -72,6 +72,6 @@ appId: com.prashantsharma.vedansh
     direction: DOWN
 - tapOn: "Share to other apps"
 - extendedWaitUntil:
-    visible: "Copy|Save Image|AirDrop"
+    visible: "Copy|Save Image|AirDrop|Nearby Share|Quick Share|.*Shar(e|ing) image.*|.*Share with.*"
     timeout: 30000
 - takeScreenshot: e2e-shots/daily-art-native-share-sheet

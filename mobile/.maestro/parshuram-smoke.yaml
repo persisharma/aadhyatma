@@ -10,8 +10,8 @@ appId: com.prashantsharma.vedansh
     element: { text: "Bhagwan Parshuram\\..*" }
     direction: DOWN
 - tapOn: "Bhagwan Parshuram\\..*"
-- assertVisible: "Parshuram Stotram.*Tap to open\\."
-- tapOn: "Parshuram Stotram.*Tap to open\\."
+- assertVisible: "Parshuram Stotram.*Tap to open\\.(, .*)?"
+- tapOn: "Parshuram Stotram.*Tap to open\\.(, .*)?"
 - tapOn: { id: "resume-start-over", optional: true }
 - assertVisible: "कराभ्यां परशुं चापं.*"
 - takeScreenshot: parshuram-reader-first
@@ -23,7 +23,7 @@ appId: com.prashantsharma.vedansh
 - assertVisible: "य एतानि जपेद्रामनामानि.*"
 - takeScreenshot: parshuram-reader-final
 - tapOn: "Back to home"
-- assertVisible: "Parshuram Stotram.*Tap to open\\."
+- assertVisible: "Parshuram Stotram.*Tap to open\\.(, .*)?"
 - tapOn: { id: "tab-bhakti" }
 - tapOn: { id: "open-suvichar" }
 - tapOn: { id: "suvichar-mode-custom" }

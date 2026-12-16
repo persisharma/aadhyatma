@@ -65,3 +65,22 @@ import { assignSlotVerseIndices, type ReminderSlot } from '../seed';
 {
   assert.deepEqual(assignSlotVerseIndices([{ dateKey: '2026-07-02', hhmm: '0700' }], 0), [-1]);
 }
+
+// Saved widget links survive changes to the curated pool. Direct lookup must
+// never put these sources back into the random or scheduled selection.
+{
+  const pool = getVersePool();
+  for (const sourceId of ['lakshmi-chalisa', 'hanuman-chalisa', 'shani-aarti', 'om-jai-gange-mata']) {
+    const verse = findVerse(sourceId, 1);
+    assert.ok(verse);
+    assert.equal(verse.sourceId, sourceId);
+    assert.equal(verse.verseIndex, 1);
+    assert.ok(verse.textHi.length && verse.textEn.length);
+    assert.ok(!pool.some(v => v.sourceId === sourceId));
+    assert.equal(findVerse(sourceId, 1, 1), null);
+    assert.equal(findVerse(sourceId, -1), null);
+    assert.equal(findVerse(sourceId, 9999), null);
+  }
+  assert.equal(findVerse('unknown-chalisa', 0), null);
+  assert.equal(findVerse('unknown-aarti', 0), null);
+}

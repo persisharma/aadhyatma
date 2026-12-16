@@ -126,11 +126,11 @@ appId: com.prashantsharma.vedansh
     timeout: 15000
 - scrollUntilVisible:
     element:
-      text: "Open Gochar"
+      text: "Open Gochar(, .*)?"
     direction: DOWN
     timeout: 15000
 - assertVisible: ".*Sade Sati.*"
-- tapOn: "Open Gochar"
+- tapOn: "Open Gochar(, .*)?"
 - waitForAnimationToEnd
 
 # Gochar screen: framing, reference, table, themes, Sade Sati, ingress list.

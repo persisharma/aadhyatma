@@ -84,6 +84,10 @@ appId: com.prashantsharma.vedansh
 - extendedWaitUntil:
     visible: "Add Content"
     timeout: 15000
+- tapOn: "Search content"
+- inputText: "Hanuman Chalisa"
+- pressKey: Enter
+- waitForAnimationToEnd
 - scrollUntilVisible:
     element:
       text: "Done"
@@ -128,6 +132,8 @@ appId: com.prashantsharma.vedansh
     waitToSettleTimeoutMs: 600
     timeout: 15000
 - tapOn: "Delete this routine"
+- assertVisible: { id: "routine-delete-dialog" }
+- tapOn: { id: "routine-delete-confirm" }
 - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "No routines yet"

@@ -2,10 +2,10 @@
 # Search and Kundali keep working with the wider content area.
 appId: com.prashantsharma.vedansh
 ---
-- launchApp: { stopApp: true }
+- runFlow: _launch.yaml
 - tapOn: { id: "tab-home" }
 - scrollUntilVisible:
-    element: { text: ".*Today.s Panchang.*" }
+    element: { id: home-settings }
     direction: UP
     timeout: 15000
 - swipe: { direction: DOWN }
@@ -35,7 +35,7 @@ appId: com.prashantsharma.vedansh
 - assertVisible: { id: "kids-story-deity-krishna" }
 - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
 - scrollUntilVisible:
-    element: { text: ".*Today.s Panchang.*" }
+    element: { id: home-settings }
     direction: UP
     timeout: 15000
 - swipe: { direction: DOWN }
