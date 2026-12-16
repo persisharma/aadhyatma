@@ -2641,7 +2641,7 @@ Three AsyncStorage keys hold the last-seen **version string**: `@vedansh/tour-co
 
 **Pre-dawn carry-over (Nov 2026).** Between civil midnight and sunrise the Hindu day is still yesterday's, so the observance chips show last night's festival as `<name> की रात्रि · <name> night` — the same rule and title as the Panchang ribbon (`panchang/preDawn.ts`), so the two surfaces cannot disagree. After sunrise the chips show the civil date's own observances. The strip's "today" is India's date (`useCivilToday`), as on the Panchang tab and the widgets.
 
-**Festival days (16 December 2026).** Preserve the named festival headline and its direct occurrence-detail tap. Immediately beneath it, display the always-visible live weekday · paksha tithi in a separate full-width Panchang target (14pt script-safe title, 44dp minimum tap height; wraps rather than truncates). An unresolved tithi shows the Panchang placeholder, never a fabricated value. On ordinary days the existing single Panchang headline remains; all observance and muhurat chips retain their actions.
+**Festival days (16 December 2026).** Preserve the original compact card height, eyebrow, title size and chip row. The single existing headline reads festival · live paksha tithi, with no vaar in the festival title (e.g. धनु संक्रांति · शुक्ल सप्तमी). No second row or dedicated tithi button. The original festival detail action and independently tappable observance/muhurat chips remain. An unresolved tithi shows —, not a fabricated value. Only exceptionally long copy or enlarged system text may wrap for readability; ordinary days retain the existing weekday · paksha tithi headline.
 
 **Structure (`TodayStrip.tsx`):**
 

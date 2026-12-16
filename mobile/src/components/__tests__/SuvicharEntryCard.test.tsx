@@ -1,5 +1,5 @@
 import React from 'react';
-import { Text } from 'react-native';
+import { Pressable, Text } from 'react-native';
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 import SuvicharEntryCard from '../SuvicharEntryCard';
 import { peekBackgroundAsset } from '@/utils/backgroundAssetCache';
@@ -35,7 +35,8 @@ it('uses the same weekday card and a separate Home entry selector with tap recov
   const onPress = jest.fn();
   await act(async () => { tree = create(<SuvicharEntryCard lang="hi" testID="home-suvichar" onPress={onPress} />); });
   expect(texts()).toContain('शुभ मंगलवार भेजें');
-  const entry = tree.root.findAll(n => n.props.testID === 'home-suvichar' && typeof n.props.onPress === 'function')[0];
+  const entry = tree.root.findByType(Pressable);
+  expect(entry.props.testID).toBe('home-suvichar');
   expect(typeof entry.props.onPressIn).toBe('function');
   expect(typeof entry.props.onPressOut).toBe('function');
   act(() => entry.props.onPress());
