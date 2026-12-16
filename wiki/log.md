@@ -1750,3 +1750,7 @@ The Home Instagram feed is served by a Cloudflare Worker (`scripts/instagram/fee
 ## [2026-12-14] ingest | Instagram feed token renews itself
 
 The feed publisher renews the 60-day Instagram token weekly and keeps the newest one AES-256-GCM encrypted in the feed KV namespace (`instagram-token-v1`, key from the `INSTAGRAM_TOKEN_KEY` environment secret). The GitHub secret `INSTAGRAM_ACCESS_TOKEN` only seeds the first run. See [Token renewal](../docs/proposals/home-instagram-card.md#token-renewal).
+
+## [2026-12-16] ingest | Install identity and analytics retention
+
+Updated [[integrations/device-registry]] for concurrent startup, optional native modules, Android analytics aliases and atomic first-seen archival. Database migration, VM rollout and native checks remain pending.

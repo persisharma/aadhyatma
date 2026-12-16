@@ -1,9 +1,10 @@
 -- Bound parameters: inclusive first and last YYYY-MM-DD, reporting time zone.
 -- Prisma stores eventAt as UTC timestamp without time zone. Return aggregates only.
 WITH events AS (
-  SELECT "installId", params->>'action' AS action,
+  SELECT COALESCE("androidAlias", "installId") AS "installId", params->>'action' AS action,
          (("eventAt" AT TIME ZONE 'UTC') AT TIME ZONE $3)::date AS day
   FROM "AppEvent"
+  LEFT JOIN "AnalyticsInstall" USING ("installId", "platform")
   WHERE "eventName" = 'home_social' AND "screen" = 'Home'
     AND "eventAt" >= ($1::date::timestamp AT TIME ZONE $3) AT TIME ZONE 'UTC'
     AND "eventAt" < (($2::date + 1)::timestamp AT TIME ZONE $3) AT TIME ZONE 'UTC'
