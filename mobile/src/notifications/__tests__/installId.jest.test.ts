@@ -1,16 +1,9 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { getInstallId } from '../installId';
+import * as Crypto from 'expo-crypto';
+import { getAndroidAlias, getInstallId } from '../installId';
 import { INSTALL_ID_KEY, deriveInstallIdFromSeed } from '../pushTokenPure';
 import type { DurableInstallIdIO } from '../durableInstallId';
 
-// The durable OS sources are injected per test; mock the native modules only so
-// importing `durableInstallId` (via `installId`) resolves under jest.
-jest.mock('expo-secure-store', () => ({
-  getItemAsync: jest.fn(async () => null),
-  setItemAsync: jest.fn(async () => undefined),
-  AFTER_FIRST_UNLOCK: 'afterFirstUnlock',
-}));
-jest.mock('expo-application', () => ({ getAndroidId: jest.fn(() => null) }));
 jest.mock('expo-crypto', () => ({
   randomUUID: jest.fn(() => '11111111-2222-3333-4444-555555555555'),
 }));
@@ -37,6 +30,37 @@ beforeEach(async () => {
   await AsyncStorage.clear();
 });
 
+test('simultaneous registrar and heartbeat resolve one UUID and one Keychain write', async () => {
+  const { io, writes } = fakeIO();
+  const ids = await Promise.all([getInstallId(100, io), getInstallId(101, io)]);
+  expect(ids[0]).toBe(ids[1]);
+  expect(Crypto.randomUUID).toHaveBeenCalledTimes(1);
+  expect(writes).toEqual([ids[0]]);
+  expect(await AsyncStorage.getItem(INSTALL_ID_KEY)).toBe(ids[0]);
+});
+
+test('a transient read failure does not overwrite a previous id or block retries', async () => {
+  const { io, writes } = fakeIO();
+  await AsyncStorage.setItem(INSTALL_ID_KEY, 'vd-existing-123456');
+  jest.mocked(AsyncStorage.getItem).mockRejectedValueOnce(new Error('unavailable'));
+  await expect(getInstallId(100, io)).rejects.toThrow('unavailable');
+  expect(writes).toEqual([]);
+  expect(await getInstallId(101, io)).toBe('vd-existing-123456');
+  expect(Crypto.randomUUID).not.toHaveBeenCalled();
+});
+
+test('an Android update reports the alias a clean reinstall derives', async () => {
+  const { io } = fakeIO({ readAndroidSeed: () => 'abcdef1234567890' });
+  await AsyncStorage.setItem(INSTALL_ID_KEY, 'vd-existing-123456');
+  const legacy = await getInstallId(100, io);
+  expect(legacy).toBe('vd-existing-123456');
+  const alias = getAndroidAlias(legacy, io);
+  await AsyncStorage.clear();
+  const reinstalled = await getInstallId(200, io);
+  expect(alias).toBe(reinstalled);
+  expect(getAndroidAlias(reinstalled, io)).toBeUndefined();
+});
+
 test('an id already in AsyncStorage is returned unchanged (survives app updates)', async () => {
   await AsyncStorage.setItem(INSTALL_ID_KEY, 'vd-existing-123456');
   const { io } = fakeIO();
@@ -48,8 +72,6 @@ test('an existing id is backfilled into the Keychain for future reinstalls', asy
   await AsyncStorage.setItem(INSTALL_ID_KEY, 'vd-existing-123456');
   const { io, writes } = fakeIO();
   await getInstallId(1700000000000, io);
-  // writeKeychain is fire-and-forget; let the microtask settle.
-  await Promise.resolve();
   expect(writes).toContain('vd-existing-123456');
 });
 

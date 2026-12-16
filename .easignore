@@ -10,13 +10,17 @@
 !/mobile
 
 # Production Metro reads these inputs before generating its offline edition.
+# No trailing slash on the re-includes: EAS walks the tree and tests each
+# directory entry WITHOUT a trailing slash, so a `dir/` negation never matches
+# the entry, the walker skips the still-excluded directory, and the files inside
+# never reach the upload. A slash-less negation re-includes the directory itself.
 !/docs
 /docs/*
 !/docs/content-parity
 /docs/content-parity/*
-!/docs/content-parity/regional-drafts/
-!/docs/content-parity/regional-prose/
-!/docs/content-parity/regional-review/
+!/docs/content-parity/regional-drafts
+!/docs/content-parity/regional-prose
+!/docs/content-parity/regional-review
 
 # 3) Re-exclude generated/secret files inside mobile/ (mirrors mobile/.gitignore).
 mobile/node_modules/

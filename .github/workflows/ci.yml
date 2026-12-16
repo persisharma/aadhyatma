@@ -153,6 +153,7 @@ jobs:
       - name: Verify native decoding and reject tampering
         run: |
           node --test protection/pack.test.js
+          node --test protection/easignore.test.js
           TZ=Asia/Kolkata node --import tsx --test protection/parity.test.js
       - name: Inspect protected Android export with throwaway credentials
         run: node protection/check-export.js

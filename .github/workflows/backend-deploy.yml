@@ -43,6 +43,7 @@ jobs:
       - run: npm ci
       - run: npx prisma generate
       - run: npx tsc --noEmit
+      - run: npm run test:analytics
       - run: npx jest # includes the v1 backward-compat gate (contract-compat.test.ts)
 
   deploy:
