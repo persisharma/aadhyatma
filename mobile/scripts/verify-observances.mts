@@ -32,8 +32,8 @@ const { SunPosition, EclipticGeoMoon, MakeTime } =
 // Mirrors ObservanceDayRule (types.ts) minus chandrodaya, which needs a moonrise solve this
 // script does not do — those rules are pinned by observanceDates.test.ts instead.
 type Muhurta =
-  | 'udaya' | 'madhyahna' | 'aparahna' | 'nishita' | 'pradosh'
-  | 'ratri' | 'pradosh-next' | 'sunset' | 'sunset-last' | 'purvahna'
+  | 'udaya' | 'madhyahna' | 'aparahna' | 'nishita' | 'pradosh' | 'pradosh-window'
+  | 'ratri' | 'pradosh-next' | 'sunset' | 'sunset-last' | 'purvahna' | 'purvahna-first'
   | 'shravani' | 'holika-dahan-next';
 export interface AnnualFestival {
   id: string;
@@ -45,7 +45,7 @@ export interface AnnualFestival {
 
 // Major annual festivals with their authoritative day-selection muhurta.
 export const ANNUAL: AnnualFestival[] = [
-  { id: 'vasant-panchami', month: 11, paksha: 'shukla', tithi: 5, muhurta: 'udaya' },
+  { id: 'vasant-panchami', month: 11, paksha: 'shukla', tithi: 5, muhurta: 'purvahna-first' },
   { id: 'maha-shivaratri', month: 12, paksha: 'krishna', tithi: 14, muhurta: 'nishita' },
   { id: 'holi', month: 12, paksha: 'shukla', tithi: 15, muhurta: 'holika-dahan-next' }, // Rangwali: the day after Holika Dahan (Bhadra rule)
   { id: 'ram-navami', month: 1, paksha: 'shukla', tithi: 9, muhurta: 'madhyahna' },
@@ -74,7 +74,7 @@ export const ANNUAL: AnnualFestival[] = [
   // evening moon, and the two agree for every year swept here.
   { id: 'karwa-chauth', month: 8, paksha: 'krishna', tithi: 4, muhurta: 'pradosh' },
   { id: 'ahoi-ashtami', month: 8, paksha: 'krishna', tithi: 8, muhurta: 'pradosh' },
-  { id: 'dhanteras', month: 8, paksha: 'krishna', tithi: 13, muhurta: 'pradosh' },
+  { id: 'dhanteras', month: 8, paksha: 'krishna', tithi: 13, muhurta: 'pradosh-window' },
   { id: 'diwali', month: 8, paksha: 'krishna', tithi: 15, muhurta: 'pradosh' }, // Lakshmi Puja (Amavasya at Pradosh)
   { id: 'govardhan-puja', month: 8, paksha: 'shukla', tithi: 1, muhurta: 'udaya' },
   { id: 'bhai-dooj', month: 8, paksha: 'shukla', tithi: 2, muhurta: 'udaya' },
@@ -252,6 +252,7 @@ function dayOf(date: Date): Day {
 const INSTANT: Record<string, (d: Day) => Date> = {
   udaya: (d) => d.sunrise,
   purvahna: (d) => at(d.sunrise, d.sunset, 0.2),
+  'purvahna-first': (d) => at(d.sunrise, d.sunset, 0.2),
   madhyahna: (d) => at(d.sunrise, d.sunset, 0.5),
   aparahna: (d) => at(d.sunrise, d.sunset, 0.7),
   sunset: (d) => d.sunset,
@@ -366,6 +367,12 @@ function pickDay(muhurta: Muhurta, days: Day[], udayaDay: Day, within: (t: Date)
       return iso(addDays(first('pradosh').date, 1));
     case 'sunset-last':
       return iso((covering('sunset').at(-1) ?? udayaDay).date);
+    case 'pradosh-window': {
+      // Dhanteras: Trayodashi need only overlap the pradosh kaal (sunset → +0.2 of
+      // the night), not cover its 0.1 midpoint. Last of two such days, else udaya.
+      const win = days.filter((d) => overlap(d.sunset, at(d.sunset, d.nextSunrise, 0.2), start, end) > 0);
+      return iso((win.at(-1) ?? udayaDay).date);
+    }
     case 'purvahna': {
       const last = covering('purvahna').at(-1);
       if (last) return iso(last.date);

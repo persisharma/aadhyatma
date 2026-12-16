@@ -20,8 +20,11 @@ test('a Friday only examines seven forward anchors, yielding between each', () =
 });
 test('a solar check uses only the queried civil-day boundaries', () => {
   const reads = jest.spyOn(engine, 'getSiderealSunLng');
-  const rule = OBSERVANCE_RULES.find(r => r.id === 'makar-sankranti')!;
-  expect(matchesRuleOnDate(rule, new Date(2026, 0, 14), 'purnimant', location)).toBe(true);
+  // Kumbha Sankranti, a plain solar check: Makar Sankranti is no longer a pure
+  // boundary read since it opted into `punyaKaalAfterSunset` (it scans the sun
+  // around sunset to find the punya kaal).
+  const rule = OBSERVANCE_RULES.find(r => r.id === 'kumbha-sankranti')!;
+  expect(matchesRuleOnDate(rule, new Date(2026, 1, 13), 'purnimant', location)).toBe(true);
   expect(reads).toHaveBeenCalledTimes(2);
-  expect(reads.mock.calls.map(([date]) => date.getDate())).toEqual([14, 15]);
+  expect(reads.mock.calls.map(([date]) => date.getDate())).toEqual([13, 14]);
 });

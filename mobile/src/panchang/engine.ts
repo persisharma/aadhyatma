@@ -319,7 +319,7 @@ function* bisectMoonRashiEnd(sunrise: Date, currentRashiIndex: number, civilTime
   return new Date((lo.getTime() + hi.getTime()) / 2);
 }
 
-function findNextPurnimaBoundary(from: Date, civilTimeZone?: string): Date {
+export function findNextPurnimaBoundary(from: Date, civilTimeZone?: string): Date {
   const startPhase = computePhaseAngle(from, civilTimeZone);
   const targetAdvance = (180 - startPhase + 360) % 360 || 360;
   let lo = from;
@@ -629,6 +629,23 @@ export function tithiAtPradosh(
   options: PanchangComputationOptions = {}
 ): number | null {
   return tithiAtNightFraction(localDate, expectedTithiIndex, options, 0.1);
+}
+
+/**
+ * The tithi running at the END of the pradosh kaal — sunset + 0.2 × (next
+ * sunrise − sunset), the close of the first three of the night's fifteen
+ * muhurtas. `tithiAtPradosh` samples the kaal's midpoint; this samples its end,
+ * so the two together (with sunset) tell whether a tithi prevails ANYWHERE in
+ * the window. Dhanteras 2028: Trayodashi opens 15 Oct 7:17 PM, two minutes
+ * after the midpoint instant (7:15 PM) but well inside the kaal that closes
+ * ~8:24 PM, so only the window test keeps Drik's 15 Oct over the 16th.
+ */
+export function tithiAtPradoshEnd(
+  localDate: Date,
+  expectedTithiIndex: number,
+  options: PanchangComputationOptions = {}
+): number | null {
+  return tithiAtNightFraction(localDate, expectedTithiIndex, options, 0.2);
 }
 
 /**

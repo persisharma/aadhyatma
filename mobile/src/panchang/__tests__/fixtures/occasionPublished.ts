@@ -37,7 +37,9 @@ export const PUBLISHED_OCCASIONS: readonly PublishedOccasion[] = [
   vaikuntha('2027-11-12', ['23:39', '00:32+1'], ['10:20', '09:55+1']),
   { ...entry('karwa-chauth', '2026-10-29', '17:38', '18:56', '/festivals/karwa-chauth/karwa-chauth-date-time.html'), clocks: [['17:38', '18:56'], ['20:17', '20:17']] },
   moon('sakat-chauth', '2026-01-06', '20:59'),
-  moon('bahula-chaturthi', '2026-08-31', '20:29'),
+  // Bahula Chaturthi's second cow-and-calf puja is at the evening godhuli (pradosh),
+  // not the later Krishna-Chaturthi moonrise, so it no longer carries a moon clock —
+  // it falls back to catalog guidance until a reviewed godhuli recipe exists.
   // Bhadwa is the regional moonrise sibling; only the astronomical event is certified.
   moon('bhadwa-chauth', '2026-08-31', '20:29'),
   { ...entry('chhath-puja', '2026-11-15', '17:28', '17:28', '/chhath/chhath-puja-calendar.html'), clocks: [['17:28', '17:28'], ['06:44+1', '06:44+1']] },
