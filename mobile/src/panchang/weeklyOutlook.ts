@@ -1,9 +1,9 @@
+import { segmentIndex } from './zodiacSegments';
 import { computeTaraBala, type TaraBala, type TaraBalaTone } from './gochar';
 import { chandrabala } from './taraChandraBala';
 import {
   HOUSE_THEME_EN,
   HOUSE_THEME_HI,
-  NAKSHATRA_SPAN,
   getSiderealPlanetLongitude,
   houseForRashi,
   indiaDateKey,
@@ -108,7 +108,7 @@ export function computeWeeklyOutlook(
     const anchor = indiaDayAnchor(new Date(start.getTime() + offset * DAY_MS));
     const moonLongitude = getSiderealPlanetLongitude('moon', anchor);
     const moonRashiIndex = Math.floor(moonLongitude / 30) % 12;
-    const dayNakshatraIndex = Math.floor(moonLongitude / NAKSHATRA_SPAN) % 27;
+    const dayNakshatraIndex = segmentIndex(moonLongitude, 'nakshatra');
     const { house: chandraBalaHouse, favourable: chandraBalaFavourable } =
       isChandraBalaFavourable(moon.rashiIndex, moonRashiIndex);
     const taraBala = computeTaraBala(moon.nakshatraIndex, dayNakshatraIndex);

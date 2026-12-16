@@ -54,8 +54,10 @@ import type { CalendarSystem, ResolvedObservance } from './types';
 //      (`civilTime.ts`). City scans made on a phone outside India were a day off.
 // v14: Vaikuntha Chaturdashi.
 // v15: recalculate Durva Ashtami, Gujarati Bol Choth and Thai Pusam.
-// v16: Vasant Panchami, Dhanteras, Makar Sankranti and Pradosh day-rule fixes.
-const CACHE_VERSION = 16;
+// v16: festival day rules on the earlier branch.
+// v17: instant-based Lahiri for solar ingress and nakshatra rules.
+// v18: recompute city years using both the new astronomy and festival rules.
+const CACHE_VERSION = 18;
 const KEY_ROOT = '@vedansh:observances:';
 const KEY_PREFIX = `${KEY_ROOT}v${CACHE_VERSION}:`;
 

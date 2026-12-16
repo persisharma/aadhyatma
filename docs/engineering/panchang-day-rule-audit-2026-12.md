@@ -2,12 +2,13 @@
 
 ## Scope and evidence
 
-Compared with `d4633d64e`, 17 Ujjain observance dates move by one day across
+Compared with `7a5ad6dcc`, 17 Ujjain observance dates move by one day across
 2024–2035. The same 17 changes occur in each of Purnimant and Amanta. Six IDs
 change, counting the two pakshas separately. The tithi itself, rule IDs,
 followed vrats, regional lenses and notification preferences stay unchanged.
-City scans use cache v16. The bundled table is for Ujjain. Existing fallback
-to Ujjain while another city's scan is pending still applies.
+City cache v18 replaces v16 scans that used a yearly Lahiri approximation
+and v17 scans that used the earlier festival rules. Ujjain remains the
+bundled fallback while another city's scan is pending.
 
 Vedansh calculates the tithi from geocentric lunar elongation and uses local
 sunrise and sunset on Indian civil dates. A published date is a comparison.
@@ -118,9 +119,9 @@ Prokerala was checked only on the examples shown above.
 | Ahoi Ashtami | 25 → 26 Oct 2032 | [Evening worship and star or moon sighting](https://shivpanchang.com/festival/ahoi-ashtami) motivate a separate evening rule. Ashtami begins about 19:04 on the 25th. The 26th has the whole evening window, versus about 80 minutes on the 25th. Prefer the full second evening, otherwise the longer overlap, with a tie going to the sunrise day. This is an explicit household-calendar convention. No universal Ahoi tie-break or prediction of visible stars is claimed. |
 
 Swiss Ephemeris with Lahiri places the three late Makara ingresses near
-21:10, 21:52 and 22:28 IST. Vedansh uses its existing yearly ayanamsa
-approximation. The clocks differ by minutes, but each is well past Ujjain's
-roughly 19:13 cutoff. A near-boundary ingress warrants renewed comparison.
+21:10, 21:52 and 22:28 IST. Vedansh uses the shared instant-based Lahiri
+calculation. Each ingress is well past Ujjain's cutoff of about 19:13.
+A near-boundary ingress warrants renewed comparison.
 
 The generic evening midpoint rule stays unchanged for Diwali, Bachh Baras,
 Parashurama Jayanti and Dattatreya Jayanti. The puja window on a selected

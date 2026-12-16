@@ -1755,8 +1755,27 @@ The feed publisher renews the 60-day Instagram token weekly and keeps the newest
 
 Updated [[integrations/device-registry]] for concurrent startup, optional native modules, Android analytics aliases and atomic first-seen archival. Database migration, VM rollout and native checks remain pending.
 
+## [2026-12-16] ingest | Kundali precision audit and isolated chart views
+
+Updated [[subsystems/panchang]] with PRD-47, the wider Swiss comparison and the distinction between experimental results and current app behaviour.
+
+## [2026-12-16] ingest | PRD-47 shared Lahiri correction
+
+Updated [[subsystems/panchang]] with the production calculation, independent regression results and derived cache changes. Native and CI evidence belongs to the review.
+
+## [2026-12-16] ingest | PRD-47 holdout and native checks
+
+Recorded the independent Saturn disagreement in [[subsystems/panchang]]. Downstream verification and installed simulator results are in the linked audit. The strict D1 gate remains open.
+
+## [2026-12-16] ingest | PRD-47 sign ownership
+
+Recorded the revised Lahiri and orbital model, three passing seeded samples and the separate direct Saturn crossing discrepancy in [[subsystems/panchang]]. Phase 1 owns user-facing explanations.
+
 ## [2026-12-16] ingest | Observance day selection
 Updated [[panchang]] with local Makar twilight, dedicated lunar windows, v16 city cache and the 2024–2035 independent Pradosh series.
 
 ## [2026-12-16] ingest | Monthly Pradosh interpretation
 Recorded the local overlap convention, its ritual timing limitation and the January 2030 city split in [[panchang]].
+
+## [2026-12-16] ingest | Combined observance calculation
+Rebuilt both calendar tables using the shared instant-based Lahiri calculation and the reviewed day rules. City scans use v18 to invalidate both v16 and v17 results. See [[subsystems/panchang]].

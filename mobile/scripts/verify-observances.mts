@@ -216,12 +216,8 @@ export const ANCHORS: Record<string, string> = {
 export const KNOWN_DIVERGENCES: Record<string, { published: string; engine: string; reason: string }> = {
 };
 
-const ayan = (y: number) => 23.853 + 0.01396 * (y - 2000);
 function tithiAt(t: Date): number {
-  const y = t.getFullYear();
-  const sun = (SunPosition(MakeTime(t)).elon - ayan(y) + 360) % 360;
-  const moon = (EclipticGeoMoon(MakeTime(t)).lon - ayan(y) + 360) % 360;
-  return Math.floor(((moon - sun + 360) % 360) / 12);
+  return Math.floor(elongation(t) / 12);
 }
 const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const addDays = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
@@ -306,9 +302,10 @@ export function expectedDate(f: AnnualFestival, year: number): string | null {
 // The Moon−Sun elongation, and when it next reaches `deg` after `from` — this script's own
 // bisection, for Bhadra (the first half of a Shukla Purnima ends at 174°).
 function elongation(t: Date): number {
-  const y = t.getFullYear();
-  const sun = (SunPosition(MakeTime(t)).elon - ayan(y) + 360) % 360;
-  const moon = (EclipticGeoMoon(MakeTime(t)).lon - ayan(y) + 360) % 360;
+  // Both longitudes have the same offset, which cancels in the difference.
+  const time = MakeTime(t);
+  const sun = SunPosition(time).elon;
+  const moon = EclipticGeoMoon(time).lon;
   return (moon - sun + 360) % 360;
 }
 function reaches(from: Date, deg: number): Date {
