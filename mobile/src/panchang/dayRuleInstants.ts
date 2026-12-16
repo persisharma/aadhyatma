@@ -4,6 +4,7 @@
 // arunodaya). Pure and RN-free; every solve reads the engine's own ephemeris
 // and sunrise/sunset memo, so these agree with the anga tiles to the second.
 
+import { segmentIndex } from './zodiacSegments';
 import { addDays } from './calendarGrid';
 import { getSiderealMoonLng, getSiderealSunLng, sunriseForDate, sunsetForDate } from './engine';
 import type { PanchangComputationOptions } from './types';
@@ -14,13 +15,12 @@ const HOUR = 3_600_000;
 
 /** Moon − Sun, sidereal, 0–360° (the tithi angle). */
 export function elongationAt(instant: Date): number {
-  const year = instant.getFullYear();
-  return (getSiderealMoonLng(instant, year) - getSiderealSunLng(instant, year) + 360) % 360;
+  return (getSiderealMoonLng(instant) - getSiderealSunLng(instant) + 360) % 360;
 }
 
 /** Sidereal Moon longitude, 0–360° (the nakshatra angle). */
 export function moonLongitudeAt(instant: Date): number {
-  return getSiderealMoonLng(instant, instant.getFullYear());
+  return getSiderealMoonLng(instant);
 }
 
 /** Signed distance from `angle` to `target`, wrapped to (−180, 180]. */
@@ -84,11 +84,10 @@ export function tithiSpan(index: number, around: Date): Span | null {
 
 /** The interval of nakshatra `index` (0–26) nearest `around`, as `tithiSpan`. */
 export function nakshatraSpan(index: number, around: Date): Span | null {
-  const width = 360 / 27;
-  const startDeg = index * width;
-  const endDeg = ((index + 1) % 27) * width;
+  const startDeg = index * 360 / 27;
+  const endDeg = ((index + 1) % 27) * 360 / 27;
   const now = moonLongitudeAt(around);
-  const inside = Math.floor(now / width) === index;
+  const inside = segmentIndex(now, 'nakshatra') === index;
   const start = inside ? crossingBefore(moonLongitudeAt, around, startDeg, 30) : crossingAfter(moonLongitudeAt, around, startDeg, 72);
   if (!start) return null;
   const end = crossingAfter(moonLongitudeAt, new Date(start.getTime() + 60_000), endDeg, 30);

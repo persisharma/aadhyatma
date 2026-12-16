@@ -8,6 +8,8 @@ This folder holds the product roadmap and PRDs for upcoming releases.
 
 ## Next
 
+- [**PRD-47 — Kundali precision, Rashis and chart views**](./prds/47-kundali-precision-and-charts.md) — draft and shared implementation checklist.
+
 - [**सनातन परिचय — Draft feature scope**](./prds/sanatan-parichay-draft.md) — **draft for scope review (2026-11-02).**
   Illustrated learning about deities, ten Dikpal, 33 devata, sacred symbols and worship objects.
   First release: two complete deity collections, twelve symbol introductions and six foundational lessons;

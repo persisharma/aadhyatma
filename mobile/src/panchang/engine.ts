@@ -1,3 +1,5 @@
+import { segmentIndex } from './zodiacSegments';
+import { apparentLahiri } from './lahiri';
 import { runSynchronously } from './backgroundWork';
 import { PANCHANG_CIVIL_OFFSET_MS, PANCHANG_CIVIL_TIME_ZONE } from './civilTime';
 import {
@@ -48,20 +50,16 @@ function observerFor(loc: GeoLocation & { cityId?: string }): Observer {
   return cached;
 }
 
-export function getAyanamsa(year: number): number {
-  return 23.853 + 0.01396 * (year - 2000);
-}
-
-export function getSiderealSunLng(date: Date, year: number): number {
+export function getSiderealSunLng(date: Date): number {
   const astroTime = MakeTime(date);
   const tropical = SunPosition(astroTime).elon;
-  return (tropical - getAyanamsa(year) + 360) % 360;
+  return (tropical - apparentLahiri(astroTime) + 360) % 360;
 }
 
-export function getSiderealMoonLng(date: Date, year: number): number {
+export function getSiderealMoonLng(date: Date): number {
   const astroTime = MakeTime(date);
   const tropical = EclipticGeoMoon(astroTime).lon;
-  return (tropical - getAyanamsa(year) + 360) % 360;
+  return (tropical - apparentLahiri(astroTime) + 360) % 360;
 }
 
 const civilFormatters = new Map<string, Intl.DateTimeFormat>();
@@ -169,18 +167,17 @@ function computeTithiIndex(sunLng: number, moonLng: number): number {
 }
 
 function computeNakshatraIndex(moonLng: number): number {
-  return Math.floor(moonLng / (360 / 27));
+  return segmentIndex(moonLng, 'nakshatra');
 }
 
 function computeYogaIndex(sunLng: number, moonLng: number): number {
   const sum = (sunLng + moonLng) % 360;
-  return Math.floor(sum / (360 / 27));
+  return segmentIndex(sum, 'nakshatra');
 }
 
-function computePhaseAngle(date: Date, civilTimeZone?: string): number {
-  const year = instantYear(date, civilTimeZone);
-  const sunLng = getSiderealSunLng(date, year);
-  const moonLng = getSiderealMoonLng(date, year);
+function computePhaseAngle(date: Date): number {
+  const sunLng = getSiderealSunLng(date);
+  const moonLng = getSiderealMoonLng(date);
   return (moonLng - sunLng + 360) % 360;
 }
 
@@ -225,17 +222,16 @@ function computeKaranaIndex(tithiIndex: number, sunLng: number, moonLng: number)
  * where tithi boundaries sit every 12°, so a karana is half a tithi
  * (~10–13.4 h) and the 30 h bracket is generous.
  */
-function* bisectKaranaEnd(sunrise: Date, karanaAbsolute: number, civilTimeZone?: string): Generator<void, Date | null, void> {
+function* bisectKaranaEnd(sunrise: Date, karanaAbsolute: number): Generator<void, Date | null, void> {
   let lo = sunrise;
   let hi = new Date(lo.getTime() + 30 * 60 * 60 * 1000);
-  const year = instantYear(sunrise, civilTimeZone);
   const targetBoundary = (((karanaAbsolute + 1) % 60) * 6) % 360;
 
   for (let i = 0; i < 20; i++) {
     if (i % 4 === 0) yield;
     const mid = new Date((lo.getTime() + hi.getTime()) / 2);
-    const sunLng = getSiderealSunLng(mid, year);
-    const moonLng = getSiderealMoonLng(mid, year);
+    const sunLng = getSiderealSunLng(mid);
+    const moonLng = getSiderealMoonLng(mid);
     const diff = (moonLng - sunLng + 360) % 360;
 
     if (diff >= targetBoundary && (diff - targetBoundary) < 180) {
@@ -248,17 +244,16 @@ function* bisectKaranaEnd(sunrise: Date, karanaAbsolute: number, civilTimeZone?:
   return new Date((lo.getTime() + hi.getTime()) / 2);
 }
 
-function* bisectTithiEnd(sunrise: Date, currentTithiIndex: number, civilTimeZone?: string): Generator<void, Date | null, void> {
+function* bisectTithiEnd(sunrise: Date, currentTithiIndex: number): Generator<void, Date | null, void> {
   let lo = sunrise;
   let hi = new Date(lo.getTime() + 30 * 60 * 60 * 1000);
-  const year = instantYear(sunrise, civilTimeZone);
   const targetBoundary = ((currentTithiIndex + 1) % 30) * 12;
 
   for (let i = 0; i < 20; i++) {
     if (i % 4 === 0) yield;
     const mid = new Date((lo.getTime() + hi.getTime()) / 2);
-    const sunLng = getSiderealSunLng(mid, year);
-    const moonLng = getSiderealMoonLng(mid, year);
+    const sunLng = getSiderealSunLng(mid);
+    const moonLng = getSiderealMoonLng(mid);
     const diff = (moonLng - sunLng + 360) % 360;
 
     if (diff >= targetBoundary && (diff - targetBoundary) < 180) {
@@ -271,16 +266,15 @@ function* bisectTithiEnd(sunrise: Date, currentTithiIndex: number, civilTimeZone
   return new Date((lo.getTime() + hi.getTime()) / 2);
 }
 
-function* bisectNakshatraEnd(sunrise: Date, currentNakIndex: number, civilTimeZone?: string): Generator<void, Date | null, void> {
+function* bisectNakshatraEnd(sunrise: Date, currentNakIndex: number): Generator<void, Date | null, void> {
   let lo = sunrise;
   let hi = new Date(lo.getTime() + 30 * 60 * 60 * 1000);
-  const year = instantYear(sunrise, civilTimeZone);
-  const targetBoundary = ((currentNakIndex + 1) % 27) * (360 / 27);
+  const targetBoundary = ((currentNakIndex + 1) % 27) * 360 / 27;
 
   for (let i = 0; i < 20; i++) {
     if (i % 4 === 0) yield;
     const mid = new Date((lo.getTime() + hi.getTime()) / 2);
-    const moonLng = getSiderealMoonLng(mid, year);
+    const moonLng = getSiderealMoonLng(mid);
 
     if (moonLng >= targetBoundary && (moonLng - targetBoundary) < 180) {
       hi = mid;
@@ -298,16 +292,15 @@ function* bisectNakshatraEnd(sunrise: Date, currentNakIndex: number, civilTimeZo
  * caller runs it only when the rashi at the next sunrise differs, so days whose
  * Moon stays in one sign pay nothing.
  */
-function* bisectMoonRashiEnd(sunrise: Date, currentRashiIndex: number, civilTimeZone?: string): Generator<void, Date | null, void> {
+function* bisectMoonRashiEnd(sunrise: Date, currentRashiIndex: number): Generator<void, Date | null, void> {
   let lo = sunrise;
   let hi = new Date(lo.getTime() + 30 * 60 * 60 * 1000);
-  const year = instantYear(sunrise, civilTimeZone);
   const targetBoundary = ((currentRashiIndex + 1) % 12) * 30;
 
   for (let i = 0; i < 20; i++) {
     if (i % 4 === 0) yield;
     const mid = new Date((lo.getTime() + hi.getTime()) / 2);
-    const moonLng = getSiderealMoonLng(mid, year);
+    const moonLng = getSiderealMoonLng(mid);
 
     if (moonLng >= targetBoundary && (moonLng - targetBoundary) < 180) {
       hi = mid;
@@ -319,19 +312,19 @@ function* bisectMoonRashiEnd(sunrise: Date, currentRashiIndex: number, civilTime
   return new Date((lo.getTime() + hi.getTime()) / 2);
 }
 
-function findNextPurnimaBoundary(from: Date, civilTimeZone?: string): Date {
-  const startPhase = computePhaseAngle(from, civilTimeZone);
+function findNextPurnimaBoundary(from: Date): Date {
+  const startPhase = computePhaseAngle(from);
   const targetAdvance = (180 - startPhase + 360) % 360 || 360;
   let lo = from;
   let hi = new Date(lo.getTime() + 24 * 60 * 60 * 1000);
 
-  for (let i = 0; i < 35 && angularAdvance(startPhase, computePhaseAngle(hi, civilTimeZone)) < targetAdvance; i++) {
+  for (let i = 0; i < 35 && angularAdvance(startPhase, computePhaseAngle(hi)) < targetAdvance; i++) {
     hi = new Date(hi.getTime() + 24 * 60 * 60 * 1000);
   }
 
   for (let i = 0; i < 30; i++) {
     const mid = new Date((lo.getTime() + hi.getTime()) / 2);
-    if (angularAdvance(startPhase, computePhaseAngle(mid, civilTimeZone)) >= targetAdvance) {
+    if (angularAdvance(startPhase, computePhaseAngle(mid)) >= targetAdvance) {
       hi = mid;
     } else {
       lo = mid;
@@ -341,9 +334,9 @@ function findNextPurnimaBoundary(from: Date, civilTimeZone?: string): Date {
   return new Date((lo.getTime() + hi.getTime()) / 2);
 }
 
-function computePurnimantLunarMonth(sunrise: Date, civilTimeZone?: string): { index: number; isAdhik: boolean } {
-  const purnima = findNextPurnimaBoundary(sunrise, civilTimeZone);
-  const fullMoonLng = getSiderealMoonLng(purnima, instantYear(purnima, civilTimeZone));
+function computePurnimantLunarMonth(sunrise: Date): { index: number; isAdhik: boolean } {
+  const purnima = findNextPurnimaBoundary(sunrise);
+  const fullMoonLng = getSiderealMoonLng(purnima);
   const fullMoonSlot = Math.round(fullMoonLng / 30) % 12;
   const lunarMonthIndex = (fullMoonSlot + 6) % 12;
   return { index: lunarMonthIndex, isAdhik: false };
@@ -364,21 +357,15 @@ function resolveCalendarMonthIndex(purnimantMonthIndex: number, paksha: Paksha, 
 const DAY_MS = 86400000;
 const SYNODIC_DAYS = 29.530588;
 
-// Sun–Moon elongation in [0, 360): 0 at new moon, 180 at full moon.
-function moonElongation(date: Date, civilTimeZone?: string): number {
-  const year = instantYear(date, civilTimeZone);
-  return (getSiderealMoonLng(date, year) - getSiderealSunLng(date, year) + 360) % 360;
-}
-
-function solarRashi(date: Date, civilTimeZone?: string): number {
-  return Math.floor(getSiderealSunLng(date, instantYear(date, civilTimeZone)) / 30) % 12;
+function solarRashi(date: Date): number {
+  return Math.floor(getSiderealSunLng(date) / 30) % 12;
 }
 
 // Refine to the instant near `estimate` where elongation crosses `target` (0 = new moon,
 // 180 = full moon), ascending. Brackets ±2 days, expands a few days if needed, then bisects.
-function* refineConjunction(estimate: Date, target: number, civilTimeZone?: string): Generator<void, Date, void> {
+function* refineConjunction(estimate: Date, target: number): Generator<void, Date, void> {
   const signed = (d: Date) => {
-    const e = moonElongation(d, civilTimeZone) - target;
+    const e = computePhaseAngle(d) - target;
     return ((e + 540) % 360) - 180; // wrap into (-180, 180], ascending through 0 at target
   };
   let lo = new Date(estimate.getTime() - 2 * DAY_MS);
@@ -393,33 +380,33 @@ function* refineConjunction(estimate: Date, target: number, civilTimeZone?: stri
   return new Date((lo.getTime() + hi.getTime()) / 2);
 }
 
-function* newMoonBounds(t: Date, civilTimeZone?: string): Generator<void, { prevNM: Date; nextNM: Date }, void> {
-  const p = moonElongation(t, civilTimeZone);
+function* newMoonBounds(t: Date): Generator<void, { prevNM: Date; nextNM: Date }, void> {
+  const p = computePhaseAngle(t);
   const prevEst = new Date(t.getTime() - (p / 360) * SYNODIC_DAYS * DAY_MS);
   const nextEst = new Date(t.getTime() + ((360 - p) / 360) * SYNODIC_DAYS * DAY_MS);
-  return { prevNM: yield* refineConjunction(prevEst, 0, civilTimeZone), nextNM: yield* refineConjunction(nextEst, 0, civilTimeZone) };
+  return { prevNM: yield* refineConjunction(prevEst, 0), nextNM: yield* refineConjunction(nextEst, 0) };
 }
 
-function* nextFullMoon(t: Date, civilTimeZone?: string): Generator<void, Date, void> {
-  const p = moonElongation(t, civilTimeZone);
+function* nextFullMoon(t: Date): Generator<void, Date, void> {
+  const p = computePhaseAngle(t);
   const ahead = (((180 - p) % 360 + 360) % 360) / 360 * SYNODIC_DAYS;
-  return yield* refineConjunction(new Date(t.getTime() + ahead * DAY_MS), 180, civilTimeZone);
+  return yield* refineConjunction(new Date(t.getTime() + ahead * DAY_MS), 180);
 }
 
 // Amanta lunar month for the lunation containing instant `t`.
-function* amantaMonthAt(t: Date, civilTimeZone?: string): Generator<void, { index: number; isAdhik: boolean }, void> {
-  const { prevNM, nextNM } = yield* newMoonBounds(t, civilTimeZone);
-  const rashiStart = solarRashi(prevNM, civilTimeZone);
-  return { index: (rashiStart + 1) % 12, isAdhik: rashiStart === solarRashi(nextNM, civilTimeZone) };
+function* amantaMonthAt(t: Date): Generator<void, { index: number; isAdhik: boolean }, void> {
+  const { prevNM, nextNM } = yield* newMoonBounds(t);
+  const rashiStart = solarRashi(prevNM);
+  return { index: (rashiStart + 1) % 12, isAdhik: rashiStart === solarRashi(nextNM) };
 }
 
 // Display month + Adhik flag for the chosen calendar system.
-function* lunarMonthForSystem(sunrise: Date, system: CalendarSystem, civilTimeZone?: string): Generator<void, { index: number; isAdhik: boolean }, void> {
-  const dayMonth = yield* amantaMonthAt(sunrise, civilTimeZone);
+function* lunarMonthForSystem(sunrise: Date, system: CalendarSystem): Generator<void, { index: number; isAdhik: boolean }, void> {
+  const dayMonth = yield* amantaMonthAt(sunrise);
   if (system === 'amanta') return dayMonth;
   // Purnimanta month = the month of the lunation containing the ending purnima (next full moon).
   // The Adhik flag is a property of the day's lunation and is shown in both systems.
-  return { index: (yield* amantaMonthAt(yield* nextFullMoon(sunrise, civilTimeZone), civilTimeZone)).index, isAdhik: dayMonth.isAdhik };
+  return { index: (yield* amantaMonthAt(yield* nextFullMoon(sunrise))).index, isAdhik: dayMonth.isAdhik };
 }
 
 const chaitraNewMoonCache = new Map<string, Date>();
@@ -429,11 +416,11 @@ function* chaitraNewMoon(gregYear: number, civilTimeZone?: string): Generator<vo
   if (cached) return cached;
   // amanta Chaitra begins at the new moon while the Sun is in Meena (rashi 11), ~Mar–Apr.
   const anchor = (month: number, day: number) => civilStart(new Date(gregYear, month, day, 12), civilTimeZone);
-  let result = (yield* newMoonBounds(anchor(2, 27), civilTimeZone)).prevNM;
+  let result = (yield* newMoonBounds(anchor(2, 27))).prevNM;
   for (const date of [anchor(2, 12), anchor(2, 27), anchor(3, 11), anchor(3, 26)]) {
-    const b = yield* newMoonBounds(date, civilTimeZone);
-    if (solarRashi(b.prevNM, civilTimeZone) === 11) { result = b.prevNM; break; }
-    if (solarRashi(b.nextNM, civilTimeZone) === 11) { result = b.nextNM; break; }
+    const b = yield* newMoonBounds(date);
+    if (solarRashi(b.prevNM) === 11) { result = b.prevNM; break; }
+    if (solarRashi(b.nextNM) === 11) { result = b.nextNM; break; }
   }
   chaitraNewMoonCache.set(cacheKey, result);
   return result;
@@ -508,14 +495,13 @@ export function* computeTithiAndMonthSteps(
   const cached = tithiMonthCache.get(cacheKey);
   if (cached) return cached;
 
-  const year = localDate.getFullYear();
   const sunrise = sunriseFor(localDate, options.location, options.civilTimeZone);
   yield;
-  const sunLng = getSiderealSunLng(sunrise, year);
-  const moonLng = getSiderealMoonLng(sunrise, year);
+  const sunLng = getSiderealSunLng(sunrise);
+  const moonLng = getSiderealMoonLng(sunrise);
   const tithiIndex = computeTithiIndex(sunLng, moonLng);
   const paksha: Paksha = tithiIndex < 15 ? 'shukla' : 'krishna';
-  const { index: lunarMonthIndex, isAdhik } = yield* lunarMonthForSystem(sunrise, calendarSystem, options.civilTimeZone);
+  const { index: lunarMonthIndex, isAdhik } = yield* lunarMonthForSystem(sunrise, calendarSystem);
   const result = { tithiIndex, lunarMonth: lunarMonthIndex + 1, paksha, isAdhik };
   tithiMonthCache.set(cacheKey, result);
   return result;
@@ -572,8 +558,7 @@ export function tithiAtMadhyahna(
   const sunrise = sunriseFor(localDate, options.location, options.civilTimeZone);
   const sunset = sunsetFor(localDate, options.location, options.civilTimeZone);
   const midday = new Date((sunrise.getTime() + sunset.getTime()) / 2);
-  const year = midday.getFullYear();
-  return computeTithiIndex(getSiderealSunLng(midday, year), getSiderealMoonLng(midday, year));
+  return computeTithiIndex(getSiderealSunLng(midday), getSiderealMoonLng(midday));
 }
 
 /**
@@ -606,8 +591,7 @@ export function tithiAtAparahna(
   const sunrise = sunriseFor(localDate, options.location, options.civilTimeZone);
   const sunset = sunsetFor(localDate, options.location, options.civilTimeZone);
   const aparahna = new Date(sunrise.getTime() + 0.7 * (sunset.getTime() - sunrise.getTime()));
-  const year = aparahna.getFullYear();
-  return computeTithiIndex(getSiderealSunLng(aparahna, year), getSiderealMoonLng(aparahna, year));
+  return computeTithiIndex(getSiderealSunLng(aparahna), getSiderealMoonLng(aparahna));
 }
 
 /**
@@ -682,8 +666,7 @@ export function tithiAtDayFraction(
   const sunrise = sunriseFor(localDate, options.location, options.civilTimeZone);
   const sunset = sunsetFor(localDate, options.location, options.civilTimeZone);
   const instant = new Date(sunrise.getTime() + fraction * (sunset.getTime() - sunrise.getTime()));
-  const year = instant.getFullYear();
-  return computeTithiIndex(getSiderealSunLng(instant, year), getSiderealMoonLng(instant, year));
+  return computeTithiIndex(getSiderealSunLng(instant), getSiderealMoonLng(instant));
 }
 
 /** A civil day's aparahna span and how the tithis running in it share it. */
@@ -720,8 +703,7 @@ export function aparahnaSplitForDate(
   const end = new Date(sunrise.getTime() + 0.8 * length);
   const tithiAt = (ms: number): number => {
     const instant = new Date(ms);
-    const year = instant.getFullYear();
-    return computeTithiIndex(getSiderealSunLng(instant, year), getSiderealMoonLng(instant, year));
+    return computeTithiIndex(getSiderealSunLng(instant), getSiderealMoonLng(instant));
   };
   const first = tithiAt(start.getTime());
   const last = tithiAt(end.getTime());
@@ -770,8 +752,7 @@ function tithiAtNightFraction(
   const nextDay = new Date(localDate.getFullYear(), localDate.getMonth(), localDate.getDate() + 1);
   const nextSunrise = sunriseFor(nextDay, options.location, options.civilTimeZone);
   const instant = new Date(sunset.getTime() + fraction * (nextSunrise.getTime() - sunset.getTime()));
-  const year = instant.getFullYear();
-  return computeTithiIndex(getSiderealSunLng(instant, year), getSiderealMoonLng(instant, year));
+  return computeTithiIndex(getSiderealSunLng(instant), getSiderealMoonLng(instant));
 }
 
 /**
@@ -800,8 +781,7 @@ export function tithiAtMoonrise(
   if (sunriseTithi !== expectedTithiIndex && (sunriseTithi + 1) % 30 !== expectedTithiIndex) return null;
   const moonrise = moonriseFor(localDate, options.location, options.civilTimeZone);
   if (!moonrise) return null;
-  const year = instantYear(moonrise, options.civilTimeZone);
-  return computeTithiIndex(getSiderealSunLng(moonrise, year), getSiderealMoonLng(moonrise, year));
+  return computeTithiIndex(getSiderealSunLng(moonrise), getSiderealMoonLng(moonrise));
 }
 
 // Sunrise nakshatra + sidereal solar month, memoised together: every rule that
@@ -831,11 +811,10 @@ function sunriseSkyFor(
   const cached = sunriseSkyCache.get(cacheKey);
   if (cached) return cached;
 
-  const year = localDate.getFullYear();
   const sunrise = sunriseFor(localDate, options.location, options.civilTimeZone);
-  const sunLng = getSiderealSunLng(sunrise, year);
+  const sunLng = getSiderealSunLng(sunrise);
   const result = {
-    nakshatraIndex: computeNakshatraIndex(getSiderealMoonLng(sunrise, year)),
+    nakshatraIndex: computeNakshatraIndex(getSiderealMoonLng(sunrise)),
     solarMonth: Math.floor(sunLng / 30) % 12,
   };
   sunriseSkyCache.set(cacheKey, result);
@@ -858,29 +837,28 @@ export function computePanchangForDate(localDate: Date, options: PanchangComputa
 export function* computePanchangForDateSteps(localDate: Date, options: PanchangComputationOptions = {}): Generator<void, PanchangData, void> {
   const calendarSystem = options.calendarSystem ?? 'purnimant';
   const observer = observerFor(options.location ?? UJJAIN_GEO);
-  const year = localDate.getFullYear();
   const sunrise = sunriseFor(localDate, options.location, options.civilTimeZone);
   yield;
 
-  const sunLng = getSiderealSunLng(sunrise, year);
-  const moonLng = getSiderealMoonLng(sunrise, year);
+  const sunLng = getSiderealSunLng(sunrise);
+  const moonLng = getSiderealMoonLng(sunrise);
 
   const tithiIndex = computeTithiIndex(sunLng, moonLng);
   const nakshatraIndex = computeNakshatraIndex(moonLng);
   const yogaIndex = computeYogaIndex(sunLng, moonLng);
   const karanaIndex = computeKaranaIndex(tithiIndex, sunLng, moonLng);
-  const varaIndex = new Date(Date.UTC(year, localDate.getMonth(), localDate.getDate())).getUTCDay();
+  const varaIndex = new Date(Date.UTC(localDate.getFullYear(), localDate.getMonth(), localDate.getDate())).getUTCDay();
 
   const paksha: Paksha = tithiIndex < 15 ? 'shukla' : 'krishna';
 
-  const tithiEndTime = yield* bisectTithiEnd(sunrise, tithiIndex, options.civilTimeZone);
-  const nakshatraEndTime = yield* bisectNakshatraEnd(sunrise, nakshatraIndex, options.civilTimeZone);
+  const tithiEndTime = yield* bisectTithiEnd(sunrise, tithiIndex);
+  const nakshatraEndTime = yield* bisectNakshatraEnd(sunrise, nakshatraIndex);
   // Phase 2 (TRD-16/P2 §4.2): the karana's end, solved like the tithi's. This
   // is what lets Bhadra be an interval instead of a whole-day flag, and it
   // surfaces on the Panchang tab / Muhurat card automatically (elementLine
   // prints endTime whenever it is non-null — TRD §1.2 blast radius).
   const karanaAbsolute = karanaAbsoluteAt(sunLng, moonLng);
-  const karanaEndTime = yield* bisectKaranaEnd(sunrise, karanaAbsolute, options.civilTimeZone);
+  const karanaEndTime = yield* bisectKaranaEnd(sunrise, karanaAbsolute);
 
   // Late-onset Vishti (PRD-16/P3 §0.3): a Bhadra whose karana BEGINS during
   // the day was invisible while only the sunrise karana was read — a finder
@@ -890,7 +868,7 @@ export function* computePanchangForDateSteps(localDate: Date, options: PanchangC
   // finder offers. One extra bisection on ~13% of days.
   let lateVishti: PanchangData['lateVishti'] = null;
   if (karanaIndex !== 6 && karanaNameIndexFor((karanaAbsolute + 1) % 60) === 6 && karanaEndTime) {
-    const lateEnd = yield* bisectKaranaEnd(karanaEndTime, (karanaAbsolute + 1) % 60, options.civilTimeZone);
+    const lateEnd = yield* bisectKaranaEnd(karanaEndTime, (karanaAbsolute + 1) % 60);
     if (lateEnd) lateVishti = { start: karanaEndTime, end: lateEnd };
   }
 
@@ -906,9 +884,8 @@ export function* computePanchangForDateSteps(localDate: Date, options: PanchangC
     options.location,
     options.civilTimeZone
   );
-  const nextYear = instantYear(nextSunrise, options.civilTimeZone);
-  const nextSunLng = getSiderealSunLng(nextSunrise, nextYear);
-  const nextMoonLng = getSiderealMoonLng(nextSunrise, nextYear);
+  const nextSunLng = getSiderealSunLng(nextSunrise);
+  const nextMoonLng = getSiderealMoonLng(nextSunrise);
 
   let kshayaTithi: PanchangData['kshayaTithi'] = null;
   if ((tithiIndex + 2) % 30 === computeTithiIndex(nextSunLng, nextMoonLng) && tithiEndTime) {
@@ -918,7 +895,7 @@ export function* computePanchangForDateSteps(localDate: Date, options: PanchangC
       paksha: kshayaIndex < 15 ? 'shukla' : 'krishna',
       nameHi: TITHI_NAMES_HI[kshayaIndex],
       nameEn: TITHI_NAMES_EN[kshayaIndex],
-      endTime: yield* bisectTithiEnd(tithiEndTime, kshayaIndex, options.civilTimeZone),
+      endTime: yield* bisectTithiEnd(tithiEndTime, kshayaIndex),
     };
   }
 
@@ -929,7 +906,7 @@ export function* computePanchangForDateSteps(localDate: Date, options: PanchangC
       index: kshayaIndex,
       nameHi: NAKSHATRA_NAMES_HI[kshayaIndex],
       nameEn: NAKSHATRA_NAMES_EN[kshayaIndex],
-      endTime: yield* bisectNakshatraEnd(nakshatraEndTime, kshayaIndex, options.civilTimeZone),
+      endTime: yield* bisectNakshatraEnd(nakshatraEndTime, kshayaIndex),
     };
   }
 
@@ -938,7 +915,7 @@ export function* computePanchangForDateSteps(localDate: Date, options: PanchangC
   const moonRashiIndex = Math.floor(moonLng / 30) % 12;
   const sunRashiIndex = Math.floor(sunLng / 30) % 12;
   const moonRashiEndTime = Math.floor(nextMoonLng / 30) % 12 !== moonRashiIndex
-    ? yield* bisectMoonRashiEnd(sunrise, moonRashiIndex, options.civilTimeZone)
+    ? yield* bisectMoonRashiEnd(sunrise, moonRashiIndex)
     : null;
 
   yield;
@@ -950,7 +927,7 @@ export function* computePanchangForDateSteps(localDate: Date, options: PanchangC
   const brahmaMuhurtaEnd = new Date(sunrise.getTime() - 48 * 60 * 1000);
   const brahmaMuhurtaStart = new Date(sunrise.getTime() - 96 * 60 * 1000);
 
-  const { index: lunarMonthIndex, isAdhik } = yield* lunarMonthForSystem(sunrise, calendarSystem, options.civilTimeZone);
+  const { index: lunarMonthIndex, isAdhik } = yield* lunarMonthForSystem(sunrise, calendarSystem);
   const vikramSamvat = yield* vikramSamvatFor(sunrise, options.civilTimeZone);
 
   return {
