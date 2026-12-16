@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { canonicalSourceId } from '@/data/sourceIdMigration';
+import { canonicalSourceId, migrateManasPosition } from '@/data/sourceIdMigration';
 import { toDateKey, useUserActivity } from '@/contexts/UserActivityContext';
 import { setItemWithRetry } from '@/utils/persistWithRetry';
 
@@ -72,7 +72,7 @@ function migrate(map: unknown): { items: ProgressMap; changed: boolean } {
         (keyChapter !== undefined && (entry.chapter === undefined || keyChapter !== String(entry.chapter)))) {
       throw new Error('Progress key does not match entry');
     }
-    const canonicalEntry = sid === entry.sourceId ? entry : { ...entry, sourceId: sid };
+    const canonicalEntry = migrateManasPosition(sid === entry.sourceId ? entry : { ...entry, sourceId: sid });
     // Re-key to the per-subsection composite key. Legacy stores keyed entries
     // by bare sourceId (one position per book); migrate them to `<sourceId>::<chapter>`.
     const newKey = progressKey(sid, canonicalEntry.chapter);

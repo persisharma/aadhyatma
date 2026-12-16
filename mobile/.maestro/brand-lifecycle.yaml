@@ -17,7 +17,7 @@ appId: com.prashantsharma.vedansh
 - assertVisible:
     id: brand-launch-content
 - takeScreenshot: e2e-shots/brand-cold-home
-- tapOn: Search verses, sections, and mantras
+- tapOn: { id: home-search }
 - assertVisible: Search input
 - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
 - assertVisible:

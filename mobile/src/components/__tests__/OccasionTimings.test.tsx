@@ -27,6 +27,12 @@ const date = new Date(2026, 10, 8), opts = { calendarSystem: 'purnimant' as cons
 const days = [0, 1].map(i => computeDayInputs(dayAt(date, i), opts));
 const items = runSynchronously(findTimingOccurrences(date, opts, new Set())).map(o => solveOccasion(o, days));
 const model = buildPanchangShareModel({ p: days[0].p, md: computeMuhuratDay(days[0].p.sunrise, days[0].p.sunset, days[1].p.sunrise, date.getDay()), observances: [], placeHi: 'नई दिल्ली', placeEn: 'New Delhi', calendarSystem: 'purnimant', lang: 'hi', occasionTimings: items });
+// Delhi, 8 November 2026. The Panchang strip has one primary clock.
+// The detail card, individual poster and text share retain both intervals.
+const pradosh = '17:31 – 20:08';
+const vrishabha = '17:55 – 19:50';
+const diwaliClocks = (tree: TestRenderer.ReactTestRenderer) =>
+  tree.root.findAllByType(Text).filter(t => [pradosh, vrishabha].includes(t.props.children));
 const trees: TestRenderer.ReactTestRenderer[] = [];
 async function mount(node: React.ReactNode, lang: Lang = 'hi') { let tree!: TestRenderer.ReactTestRenderer; await act(async () => { tree = TestRenderer.create(<ThemeProvider><GitaLanguageProvider initialLang={lang}>{node}</GitaLanguageProvider></ThemeProvider>); }); trees.push(tree); return tree; }
 const copy = (tree: TestRenderer.ReactTestRenderer) => tree.root.findAllByType(Text).map(t => t.props.children).join('\n');
@@ -34,20 +40,25 @@ afterEach(() => { act(() => trees.splice(0).forEach(t => t.unmount())); mockShar
 test('Large reading enlarges ritual times and notes while export typography stays fixed', async () => {
   const item = { ...items[0], noteHi: 'दर्शन आवश्यक है।' };
   const screen = await mount(<OccasionTimingsCard items={[item]} date={date} place="नई दिल्ली" />);
-  const timingSize = () => StyleSheet.flatten(screen.root.findAllByType(Text).find(t => String(t.props.children).includes('19:50'))!.props.style).fontSize;
-  expect(timingSize()).toBe(21);
+  const timingSizes = () => diwaliClocks(screen).map(t => StyleSheet.flatten(t.props.style).fontSize);
+  expect(diwaliClocks(screen).map(t => t.props.children)).toEqual([pradosh, vrishabha]);
+  expect(timingSizes()).toEqual([21, 21]);
   mockFontFactor = 1.15;
   await act(async () => screen.update(<ThemeProvider><GitaLanguageProvider initialLang="hi"><OccasionTimingsCard items={[item]} date={date} place="नई दिल्ली" /></GitaLanguageProvider></ThemeProvider>));
-  expect(timingSize()).toBe(24);
+  expect(timingSizes()).toEqual([24, 24]);
   const note = screen.root.findAllByType(Text).find(t => t.props.children === item.noteHi)!;
   expect(StyleSheet.flatten(note.props.style)).toMatchObject({ fontSize: 15, lineHeight: 26 });
   const share = await mount(<PanchangShareCard model={model} lang="hi" />);
-  expect(StyleSheet.flatten(share.root.findAllByType(Text).find(t => String(t.props.children).includes('19:50'))!.props.style).fontSize).toBe(20);
+  const primary = share.root.findByProps({ testID: 'panchang-share-occasion' }).findByProps({ children: pradosh });
+  expect(StyleSheet.flatten(primary.props.style).fontSize).toBe(20);
 });
 for (const lang of ['hi', 'en', 'gu', 'kn'] as Lang[]) test(`${lang}: actual compact share retains all sixteen starts and four Vaas while adding real ritual`, async () => {
   const tree = await mount(<PanchangShareCard model={model} lang={lang} />, lang);
-  expect(tree.root.findAllByProps({ testID: 'panchang-share-occasion' }).length).toBeGreaterThan(0);
-  expect(copy(tree)).toContain('19:50'); expect(copy(tree)).toContain(model.sunrise);
+  const strip = tree.root.findByProps({ testID: 'panchang-share-occasion' });
+  const lines = strip.findAllByType(Text).map(t => t.props.children);
+  expect(lines).toContain(pradosh);
+  expect(lines).not.toContain(vrishabha);
+  expect(copy(tree)).toContain(model.sunrise);
   for (const period of [...model.day, ...model.night]) expect(copy(tree)).toContain(period.start);
   expect(copy(tree)).toContain(model.agni.value); expect(copy(tree)).toContain(model.dishaShool.value);
 });
@@ -58,7 +69,9 @@ test('ordinary date has no new strip; ritual share sends the same data to the ex
   const action = tree.root.findAll(n => typeof n.props.onPress === 'function' && n.props.accessibilityRole === 'button' && n.props.testID === 'occasion-share').at(-1)!;
   await act(async () => action.props.onPress());
   const payload = mockShare.mock.calls[0][0]; expect(payload.sourceId).toBe('panchang.occasion');
-  expect(payload.text('en')).toContain('New Delhi'); expect(payload.text('en')).toContain('19:50');
+  expect(payload.text('en')).toContain('New Delhi');
+  expect(payload.text('en')).toContain(pradosh);
+  expect(payload.text('en')).toContain(vrishabha);
 });
 test('focused export preserves both next-day dates, notes and all windows', async () => {
   const item: OccasionTiming = { ...items[0], windows: [{ labelHi: 'पारण', labelEn: 'Parana', start: new Date(2026, 10, 9, 6), end: new Date(2026, 10, 9, 8) }], noteHi: 'दर्शन आवश्यक है।', noteEn: 'Actual sighting is required.' };
@@ -109,5 +122,8 @@ for (const lang of ['hi', 'en', 'gu', 'kn'] as Lang[]) test(`${lang}: individual
   const text = payload.text(lang);
   expect(text).toContain(`8 ${lang === 'en' ? 'Nov' : lang === 'hi' ? 'नवं' : lang === 'gu' ? 'નવં' : 'ನವಂ'} 2026`);
   expect(payload.render({ lang }).props.date).toEqual(date);
-  expect(text).toContain('19:50');
+  expect(text).toContain(pradosh);
+  expect(text).toContain(vrishabha);
+  const poster = await mount(payload.render({ lang }), lang);
+  expect(diwaliClocks(poster).map(t => t.props.children)).toEqual([pradosh, vrishabha]);
 });

@@ -11,7 +11,7 @@ jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({
 const mockNavigate = jest.fn();
 // Mutable so a single test can flip the reading language; read at render time
 // (inside useGitaLanguage), so no jest-hoisting TDZ issue.
-let mockLang: 'hi' | 'en' | 'gu' | 'kn' = 'en';
+let mockLang: 'hi' | 'en' | 'gu' | 'kn' | 'mr' | 'te' = 'en';
 const renderedFeatureCardProps: Array<{
   item: { key: string; titleEn: string; descEn: string };
   width: number;
@@ -145,49 +145,43 @@ describe('TodayRecommendationsRow', () => {
     const cards = tree.root
       .findAllByType(View)
       .filter((node) => node.props.accessibilityLabel?.startsWith('recommendation-'));
-    // गीता सार is pinned to the lead on an ordinary day, ahead of the engine's
-    // two recommendations.
-    expect(cards).toHaveLength(3);
-    expect(renderedFeatureCardProps.map((props) => props.width)).toEqual([196, 196, 196]);
+    // The row is exactly the engine's picks for the day — nothing is pinned.
+    expect(cards).toHaveLength(2);
+    expect(renderedFeatureCardProps.map((props) => props.width)).toEqual([196, 196]);
     // The FOR TODAY row is a name-only strip, not the taller DISCOVER
     // spotlight: every card must opt into `compact`.
     expect(renderedFeatureCardProps.every((props) => props.compact === true)).toBe(true);
     expect(renderedFeatureCardProps.map((props) => props.item.titleEn)).toEqual([
-      'Gita Saar',
       'Vishnu Sahasranama',
       'Vishnu Chalisa',
     ]);
     expect(renderedFeatureCardProps.every((props) => props.item.descEn === 'Recommended for today')).toBe(true);
   });
 
-  // गीता सार is a standing door into the themed Gita readings, pinned to the
-  // lead of the FOR TODAY row on every ordinary day (design.md §50).
-  test('गीता सार leads the row on an ordinary day', () => {
+  // गीता सार was pinned to the lead of this row until 11 Dec 2026. It now has a
+  // permanent tile in the readings grid directly below, so pinning it here
+  // showed the same door twice on one screen (design.md §18, §50).
+  test('does not pin गीता सार into the row', () => {
     act(() => {
       mountRow();
     });
-    expect(renderedFeatureCardProps[0].item.titleEn).toBe('Gita Saar');
-    expect(renderedFeatureCardProps[0].item.key).toBe('gita-saar');
+    expect(renderedFeatureCardProps.some((props) => props.item.key === 'gita-saar')).toBe(false);
   });
 
-  // The pin must never double the card if the engine already surfaced गीता सार
-  // (it is a Krishna text, so it rides Krishna's weekday on its own).
-  test('does not duplicate गीता सार when the engine already includes it', () => {
+  // When the day's own logic picks गीता सार (Gita Jayanti names it), the card
+  // stays exactly where the engine put it, once.
+  test('keeps a गीता सार card the engine itself recommends', () => {
     mockRecommendations = [
-      { entry: { id: 'gita-saar', nameHi: 'गीता सार', nameEn: 'Gita Saar', thumb: 'सा', category: 'granth', status: 'active', hidden: false } },
       { entry: entries[0] },
+      { entry: { id: 'gita-saar', nameHi: 'गीता सार', nameEn: 'Gita Saar', thumb: 'सा', category: 'granth', status: 'active', hidden: false } },
     ];
     act(() => {
       mountRow();
     });
-    const gitaCards = renderedFeatureCardProps.filter((p) => p.item.key === 'gita-saar');
-    expect(gitaCards).toHaveLength(1);
-    expect(renderedFeatureCardProps[0].item.titleEn).toBe('Gita Saar');
+    expect(renderedFeatureCardProps.map((p) => p.item.key)).toEqual(['vishnu-sahasranama', 'gita-saar']);
   });
 
-  // गीता सार leads the FOR TODAY row every day, festival days included — the
-  // festival reading follows it at slot 1 (design.md §50).
-  test('pins गीता सार ahead of a festival card too', () => {
+  test('a festival card leads the row', () => {
     mockRecommendations = [
       { entry: entries[0], festivalHi: 'दीपावली', festivalEn: 'Diwali' },
       { entry: entries[1] },
@@ -195,8 +189,69 @@ describe('TodayRecommendationsRow', () => {
     act(() => {
       mountRow();
     });
-    expect(renderedFeatureCardProps[0].item.key).toBe('gita-saar');
-    expect(renderedFeatureCardProps[1].item.titleEn).toBe('Vishnu Sahasranama');
+    expect(renderedFeatureCardProps.map((p) => p.item.titleEn)).toEqual(['Vishnu Sahasranama', 'Vishnu Chalisa']);
+  });
+
+  // "All" sits on the label's line and opens the Library from the Home stack.
+  test.each([
+    ['hi', 'सभी ›', 'सभी · पुस्तकालय'],
+    ['en', 'All ›', 'All · Library'],
+    ['gu', 'બધું ›', 'બધું · પુસ્તકાલય'],
+    ['kn', 'ಎಲ್ಲಾ ›', 'ಎಲ್ಲಾ · ಗ್ರಂಥಾಲಯ'],
+    ['mr', 'सर्व ›', 'सर्व · ग्रंथालय'],
+    ['te', 'అన్నీ ›', 'అన్నీ · గ్రంథాలయం'],
+  ] as const)('the All link opens the Library in %s', (lang, text, label) => {
+    mockLang = lang;
+    let tree!: TestRenderer.ReactTestRenderer;
+    act(() => {
+      tree = mountRow();
+    });
+    const link = tree.root.findByProps({ testID: 'home-today-all' });
+    expect(link.props.accessibilityRole).toBe('button');
+    expect(link.props.accessibilityLabel).toBe(label);
+    const copy = link.findByType(Text);
+    expect([copy.props.children].flat().join('')).toBe(text);
+    // Complete Indic marks need the listing leading; an unscaled line clips them.
+    const type = StyleSheet.flatten(copy.props.style);
+    expect(type.lineHeight).toBeGreaterThanOrEqual(Math.round(type.fontSize * 1.65));
+    expect(type.letterSpacing).toBe(lang === 'en' ? 2.4 : 0);
+    // Home's first-tap recovery needs the whole press lifecycle.
+    expect(typeof link.props.onPressIn).toBe('function');
+    expect(typeof link.props.onPressOut).toBe('function');
+    act(() => {
+      link.props.onPress();
+    });
+    expect(mockNavigate.mock.calls).toEqual([['ReadingLibrary']]);
+  });
+
+  // The link is a 44pt target, but the section must not grow for it: the header
+  // row takes over the 12pt above the label and the card band slides up under
+  // the row's lower half, so the cards stay where a bare label left them.
+  test.each([
+    [1, 0, 12.5],
+    [3.12, 10.44, 1.56],
+  ])('the 44pt All target adds no height at font scale %s', (fontScale, topGap, overlap) => {
+    mockDimensions = { width: 375, height: 667, scale: 2, fontScale };
+    mockLang = 'hi';
+    let tree!: TestRenderer.ReactTestRenderer;
+    act(() => {
+      tree = mountRow();
+    });
+    const link = tree.root.findByProps({ testID: 'home-today-all' });
+    const linkStyle = StyleSheet.flatten(link.props.style({ pressed: false }));
+    expect(linkStyle.minHeight).toBe(44);
+    expect(linkStyle.minWidth).toBe(44);
+    const views = tree.root.findAllByType(View);
+    const header = views.find((node) => StyleSheet.flatten(node.props.style)?.zIndex === 1)!;
+    expect(StyleSheet.flatten(header.props.style)).toMatchObject({ minHeight: 44, flexDirection: 'row' });
+    // Only "All" takes touches from the band it overlaps; the rest still scrolls it.
+    expect(header.props.pointerEvents).toBe('box-none');
+    expect(header.findAllByProps({ testID: 'home-today-all' }).length).toBeGreaterThan(0);
+    const band = tree.root.findByType(ScrollView);
+    expect(StyleSheet.flatten(band.props.style).marginTop).toBeCloseTo(-overlap, 5);
+    expect(StyleSheet.flatten(views[0].props.style).marginTop).toBeCloseTo(topGap, 5);
+    // The band keeps its own 10pt drag padding above and below the cards.
+    expect(StyleSheet.flatten(band.props.contentContainerStyle).paddingVertical).toBe(10);
   });
 
   test('enlarged text widens the recommendation without exceeding the phone gutter', () => {
@@ -220,11 +275,10 @@ describe('TodayRecommendationsRow', () => {
 
   // A festive reminder lands the user on Home, so the card that its message
   // named carries the occasion rather than the generic "Recommended for today"
-  // line. गीता सार leads the row (§50), so the festival card sits at slot 1 —
-  // but it must still carry the occasion. Since the row went name-only, this
-  // attribution is no longer painted on the card — it reaches the user through
-  // the card's accessibility label and the festive toran above the row — but the
-  // row must still hand it to FeatureCard, or both of those lose it too.
+  // line. Since the row went name-only, this attribution is no longer painted
+  // on the card — it reaches the user through the card's accessibility label
+  // and the festive toran above the row — but the row must still hand it to
+  // FeatureCard, or both of those lose it too.
   test('a festival-day card carries the occasion instead of the generic line', () => {
     mockRecommendations = [
       { entry: entries[0], festivalHi: 'दीपावली', festivalEn: 'Diwali' },
@@ -236,7 +290,6 @@ describe('TodayRecommendationsRow', () => {
     });
 
     expect(renderedFeatureCardProps.map((props) => props.item.descEn)).toEqual([
-      'Recommended for today',
       'Today is Diwali',
       'Recommended for today',
     ]);

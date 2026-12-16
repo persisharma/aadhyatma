@@ -18,70 +18,110 @@
       "lines": ["गणेशो मस्तकं पातु ललाटं गणनायकः।", "नेत्रे मे पातु विघ्नेशो गणराजः श्रुती सदा॥"],
       "linesEn": ["gaṇeśo mastakaṃ pātu lalāṭaṃ gaṇa-nāyakaḥ", "netre me pātu vighneśo gaṇa-rājaḥ śrutī sadā"],
       "meaningHi": "गणेश मेरे मस्तक की रक्षा करें, गणनायक ललाट की; विघ्नेश मेरे नेत्रों की और गणराज सदा कानों की रक्षा करें।",
-      "meaningEn": "May Ganesha protect my head, Gananayaka my forehead; may Vighnesha guard my eyes and Ganaraja ever my ears."
+      "meaningEn": "May Ganesha protect my head, Gananayaka my forehead; may Vighnesha guard my eyes and Ganaraja ever my ears.",
+      "meaningGu": "ગણેશ મારા મસ્તકનું, ગણનાયક કપાળનું, વિઘ્નેશ આંખોનું અને ગણરાજ સદા કાનનું રક્ષણ કરે.",
+      "meaningKn": "ಗಣೇಶನು ನನ್ನ ತಲೆಯನ್ನು, ಗಣನಾಯಕನು ಹಣೆಯನ್ನು, ವಿಘ್ನೇಶನು ಕಣ್ಣುಗಳನ್ನು ಮತ್ತು ಗಣರಾಜನು ಸದಾ ಕಿವಿಗಳನ್ನು ಕಾಪಾಡಲಿ.",
+      "meaningMr": "गणेश माझ्या मस्तकाचे, गणनायक कपाळाचे, विघ्नेश डोळ्यांचे आणि गणराज नेहमी कानांचे रक्षण करोत.",
+      "meaningTe": "గణేశుడు నా తలను, గణనాయకుడు నుదుటిని, విఘ్నేశుడు కళ్లను, గణరాజు ఎల్లప్పుడూ చెవులను కాపాడుగాక."
     },
     {
       "id": "ganesha-kavacham-2", "number": 2, "labelHi": "श्लोक · २", "labelEn": "Shloka · 2",
       "lines": ["घ्राणं पातु गणश्रेष्ठो मुखं तु सुमुखः सदा।", "जिह्वां पातु गणक्रीडो दन्तान् पातु गजाननः॥"],
       "linesEn": ["ghrāṇaṃ pātu gaṇa-śreṣṭho mukhaṃ tu sumukhaḥ sadā", "jihvāṃ pātu gaṇa-krīḍo dantān pātu gajānanaḥ"],
       "meaningHi": "गणश्रेष्ठ मेरी नासिका की रक्षा करें, सुमुख सदा मुख की; गणक्रीड मेरी जिह्वा की और गजानन दाँतों की रक्षा करें।",
-      "meaningEn": "May Ganashreshtha protect my nose, Sumukha ever my mouth; may Ganakrida guard my tongue and Gajanana my teeth."
+      "meaningEn": "May Ganashreshtha protect my nose, Sumukha ever my mouth; may Ganakrida guard my tongue and Gajanana my teeth.",
+      "meaningGu": "ગણશ્રેષ્ઠ મારા નાકનું, સુમુખ સદા મુખનું, ગણક્રીડ જીભનું અને ગજાનન દાંતનું રક્ષણ કરે.",
+      "meaningKn": "ಗಣಶ್ರೇಷ್ಠನು ನನ್ನ ಮೂಗನ್ನು, ಸುಮುಖನು ಸದಾ ಮುಖವನ್ನು, ಗಣಕ್ರೀಡನು ನಾಲಿಗೆಯನ್ನು ಮತ್ತು ಗಜಾನನನು ಹಲ್ಲುಗಳನ್ನು ಕಾಪಾಡಲಿ.",
+      "meaningMr": "गणश्रेष्ठ माझ्या नाकाचे, सुमुख सदैव मुखाचे, गणक्रीड जिभेचे आणि गजानन दातांचे रक्षण करोत.",
+      "meaningTe": "గణశ్రేష్ఠుడు నా ముక్కును, సుముఖుడు ఎల్లప్పుడూ ముఖాన్ని, గణక్రీడుడు నాలుకను, గజాననుడు పళ్లను కాపాడుగాక."
     },
     {
       "id": "ganesha-kavacham-3", "number": 3, "labelHi": "श्लोक · ३", "labelEn": "Shloka · 3",
       "lines": ["कण्ठं पातु गणाधीशो स्कन्धौ विघ्नहरो मम।", "भुजौ पातु गजस्कन्धो हस्तौ मे पातु सिद्धिदः॥"],
       "linesEn": ["kaṇṭhaṃ pātu gaṇādhīśo skandhau vighna-haro mama", "bhujau pātu gaja-skandho hastau me pātu siddhi-daḥ"],
       "meaningHi": "गणाधीश मेरे कण्ठ की रक्षा करें, विघ्नहर मेरे कन्धों की; गजस्कन्ध मेरी भुजाओं की और सिद्धिद मेरे हाथों की रक्षा करें।",
-      "meaningEn": "May Ganadhisha protect my throat, Vighnahara my shoulders; may Gajaskandha guard my arms and Siddhida my hands."
+      "meaningEn": "May Ganadhisha protect my throat, Vighnahara my shoulders; may Gajaskandha guard my arms and Siddhida my hands.",
+      "meaningGu": "ગણાધીશ મારા કંઠનું, વિઘ્નહર ખભાનું, ગજસ્કંધ ભુજાઓનું અને સિદ્ધિદ હાથનું રક્ષણ કરે.",
+      "meaningKn": "ಗಣಾಧೀಶನು ನನ್ನ ಕಂಠವನ್ನು, ವಿಘ್ನಹರನು ಹೆಗಲುಗಳನ್ನು, ಗಜಸ್ಕಂಧನು ತೋಳುಗಳನ್ನು ಮತ್ತು ಸಿದ್ಧಿದನು ಕೈಗಳನ್ನು ಕಾಪಾಡಲಿ.",
+      "meaningMr": "गणाधीश माझ्या कंठाचे, विघ्नहर खांद्यांचे, गजस्कंध बाहूंचे आणि सिद्धिद हातांचे रक्षण करोत.",
+      "meaningTe": "గణాధీశుడు నా కంఠాన్ని, విఘ్నహరుడు భుజాలను, గజస్కంధుడు బాహువులను, సిద్ధిదుడు చేతులను కాపాడుగాక."
     },
     {
       "id": "ganesha-kavacham-4", "number": 4, "labelHi": "श्लोक · ४", "labelEn": "Shloka · 4",
       "lines": ["वक्षः पातु गणाध्यक्षो हृदयं गणपूजितः।", "उदरं लम्बतुण्डश्च कटिं पातु गजप्रियः॥"],
       "linesEn": ["vakṣaḥ pātu gaṇādhyakṣo hṛdayaṃ gaṇa-pūjitaḥ", "udaraṃ lamba-tuṇḍaśca kaṭiṃ pātu gaja-priyaḥ"],
       "meaningHi": "गणाध्यक्ष मेरे वक्ष की रक्षा करें, गणपूजित हृदय की; लम्बतुण्ड मेरे उदर की और गजप्रिय कटि की रक्षा करें।",
-      "meaningEn": "May Ganadhyaksha protect my chest, Ganapujita my heart; may Lambatunda guard my belly and Gajapriya my waist."
+      "meaningEn": "May Ganadhyaksha protect my chest, Ganapujita my heart; may Lambatunda guard my belly and Gajapriya my waist.",
+      "meaningGu": "ગણાધ્યક્ષ મારી છાતીનું, ગણપૂજિત હૃદયનું, લંબતુંડ પેટનું અને ગજપ્રિય કમરનું રક્ષણ કરે.",
+      "meaningKn": "ಗಣಾಧ್ಯಕ್ಷನು ನನ್ನ ಎದೆಯನ್ನು, ಗಣಪೂಜಿತನು ಹೃದಯವನ್ನು, ಲಂಬತುಂಡನು ಹೊಟ್ಟೆಯನ್ನು ಮತ್ತು ಗಜಪ್ರಿಯನು ಸೊಂಟವನ್ನು ಕಾಪಾಡಲಿ.",
+      "meaningMr": "गणाध्यक्ष माझ्या छातीचे, गणपूजित हृदयाचे, लंबतुंड पोटाचे आणि गजप्रिय कमरेचे रक्षण करोत.",
+      "meaningTe": "గణాధ్యక్షుడు నా ఛాతీని, గణపూజితుడు హృదయాన్ని, లంబతుండుడు కడుపును, గజప్రియుడు నడుమును కాపాడుగాక."
     },
     {
       "id": "ganesha-kavacham-5", "number": 5, "labelHi": "श्लोक · ५", "labelEn": "Shloka · 5",
       "lines": ["ऊरू मे पातु विकटो जानुनी पातु मंगलः।", "जंघे पातु गजक्रीडो गुल्फौ विघ्नप्रणाशनः॥"],
       "linesEn": ["ūrū me pātu vikaṭo jānunī pātu maṅgalaḥ", "jaṅghe pātu gaja-krīḍo gulphau vighna-praṇāśanaḥ"],
       "meaningHi": "विकट मेरी ऊरुओं की रक्षा करें, मंगल घुटनों की; गजक्रीड मेरी पिंडलियों की और विघ्नप्रणाशन गुल्फों (टखनों) की रक्षा करें।",
-      "meaningEn": "May Vikata protect my thighs, Mangala my knees; may Gajakrida guard my shanks and Vighna-pranashana my ankles."
+      "meaningEn": "May Vikata protect my thighs, Mangala my knees; may Gajakrida guard my shanks and Vighna-pranashana my ankles.",
+      "meaningGu": "વિકટ મારી સાથળોનું, મંગળ ઘૂંટણનું, ગજક્રીડ પિંડીઓનું અને વિઘ્નપ્રણાશન ઘૂંટીઓનું રક્ષણ કરે.",
+      "meaningKn": "ವಿಕಟನು ನನ್ನ ತೊಡೆಗಳನ್ನು, ಮಂಗಳನು ಮೊಣಕಾಲುಗಳನ್ನು, ಗಜಕ್ರೀಡನು ಮೀನಖಂಡಗಳನ್ನು ಮತ್ತು ವಿಘ್ನಪ್ರಣಾಶನನು ಕಣಕಾಲುಗಳನ್ನು ಕಾಪಾಡಲಿ.",
+      "meaningMr": "विकट माझ्या मांड्यांचे, मंगल गुडघ्यांचे, गजक्रीड पोटऱ्यांचे आणि विघ्नप्रणाशन घोट्यांचे रक्षण करोत.",
+      "meaningTe": "వికటుడు నా తొడలను, మంగళుడు మోకాళ్లను, గజక్రీడుడు పిక్కలను, విఘ్నప్రణాశనుడు చీలమండలను కాపాడుగాక."
     },
     {
       "id": "ganesha-kavacham-6", "number": 6, "labelHi": "श्लोक · ६", "labelEn": "Shloka · 6",
       "lines": ["पादौ मे पातु सर्वज्ञो विघ्नश्चापगतो मम।", "सर्वाङ्गं मे सदा पातु विनायकमहाबलः॥"],
       "linesEn": ["pādau me pātu sarvajño vighnaś-cāpagato mama", "sarvāṅgaṃ me sadā pātu vināyaka-mahābalaḥ"],
       "meaningHi": "सर्वज्ञ मेरे चरणों की रक्षा करें और मेरे विघ्न दूर हो जाएँ; महाबली विनायक मेरे सम्पूर्ण शरीर की सदा रक्षा करें।",
-      "meaningEn": "May the All-knowing protect my feet, and may my obstacles depart; may the mighty Vinayaka ever guard my whole body."
+      "meaningEn": "May the All-knowing protect my feet, and may my obstacles depart; may the mighty Vinayaka ever guard my whole body.",
+      "meaningGu": "સર્વજ્ઞ મારા ચરણોનું રક્ષણ કરે અને મારાં વિઘ્નો દૂર થાય. મહાબલી વિનાયક મારા આખા શરીરનું સદા રક્ષણ કરે.",
+      "meaningKn": "ಸರ್ವಜ್ಞನು ನನ್ನ ಪಾದಗಳನ್ನು ಕಾಪಾಡಲಿ. ನನ್ನ ವಿಘ್ನಗಳು ದೂರವಾಗಲಿ. ಮಹಾಬಲಶಾಲಿ ವಿನಾಯಕನು ನನ್ನ ಇಡೀ ದೇಹವನ್ನು ಸದಾ ರಕ್ಷಿಸಲಿ.",
+      "meaningMr": "सर्वज्ञ माझ्या पावलांचे रक्षण करोत आणि माझी विघ्ने दूर होवोत. महाबली विनायक माझ्या संपूर्ण शरीराचे सदैव रक्षण करोत.",
+      "meaningTe": "సర్వజ్ఞుడు నా పాదాలను కాపాడుగాక. నా విఘ్నాలు తొలగిపోవుగాక. మహాబలుడైన వినాయకుడు నా శరీరమంతటినీ ఎల్లప్పుడూ రక్షించుగాక."
     },
     {
       "id": "ganesha-kavacham-7", "number": 7, "labelHi": "श्लोक · ७", "labelEn": "Shloka · 7",
       "lines": ["पूर्वस्यां पातु हेरम्बो ह्याग्नेयां लम्बकर्णकः।", "दक्षिणस्यां गजग्रीवो नैरृत्यां तु गणाधिपः॥"],
       "linesEn": ["pūrvasyāṃ pātu herambo hy-āgneyāṃ lamba-karṇakaḥ", "dakṣiṇasyāṃ gaja-grīvo nairṛtyāṃ tu gaṇādhipaḥ"],
       "meaningHi": "पूर्व दिशा में हेरम्ब रक्षा करें, आग्नेय कोण में लम्बकर्ण; दक्षिण में गजग्रीव और नैरृत्य कोण में गणाधिप रक्षा करें।",
-      "meaningEn": "In the east may Heramba protect me, in the south-east Lambakarna; in the south Gajagriva, and in the south-west Ganadhipa."
+      "meaningEn": "In the east may Heramba protect me, in the south-east Lambakarna; in the south Gajagriva, and in the south-west Ganadhipa.",
+      "meaningGu": "પૂર્વમાં હેરંબ, અગ્નિ ખૂણામાં લંબકર્ણ, દક્ષિણમાં ગજગ્રીવ અને નૈર્ઋત્યમાં ગણાધિપ મારું રક્ષણ કરે.",
+      "meaningKn": "ಪೂರ್ವದಲ್ಲಿ ಹೇರಂಬನು, ಆಗ್ನೇಯದಲ್ಲಿ ಲಂಬಕರ್ಣನು, ದಕ್ಷಿಣದಲ್ಲಿ ಗಜಗ್ರೀವನು ಮತ್ತು ನೈಋತ್ಯದಲ್ಲಿ ಗಣಾಧಿಪನು ನನ್ನನ್ನು ಕಾಪಾಡಲಿ.",
+      "meaningMr": "पूर्वेला हेरंब, आग्नेयेला लंबकर्ण, दक्षिणेला गजग्रीव आणि नैऋत्येला गणाधिप माझे रक्षण करोत.",
+      "meaningTe": "తూర్పున హేరంబుడు, ఆగ్నేయంలో లంబకర్ణుడు, దక్షిణాన గజగ్రీవుడు, నైరుతిలో గణాధిపుడు నన్ను కాపాడుగాక."
     },
     {
       "id": "ganesha-kavacham-8", "number": 8, "labelHi": "श्लोक · ८", "labelEn": "Shloka · 8",
       "lines": ["पश्चिमे पातु विघ्नेशो वायव्यां पातु गणप्रभुः।", "उदीच्यां पातु विकटो ऐशान्यां लम्बजठरः॥"],
       "linesEn": ["paścime pātu vighneśo vāyavyāṃ pātu gaṇa-prabhuḥ", "udīcyāṃ pātu vikaṭo aiśānyāṃ lamba-jaṭharaḥ"],
       "meaningHi": "पश्चिम में विघ्नेश रक्षा करें, वायव्य कोण में गणप्रभु; उत्तर में विकट और ईशान कोण में लम्बजठर रक्षा करें।",
-      "meaningEn": "In the west may Vighnesha protect me, in the north-west Ganaprabhu; in the north Vikata, and in the north-east Lambajathara."
+      "meaningEn": "In the west may Vighnesha protect me, in the north-west Ganaprabhu; in the north Vikata, and in the north-east Lambajathara.",
+      "meaningGu": "પશ્ચિમમાં વિઘ્નેશ, વાયવ્યમાં ગણપ્રભુ, ઉત્તરમાં વિકટ અને ઈશાનમાં લંબજઠર મારું રક્ષણ કરે.",
+      "meaningKn": "ಪಶ್ಚಿಮದಲ್ಲಿ ವಿಘ್ನೇಶನು, ವಾಯವ್ಯದಲ್ಲಿ ಗಣಪ್ರಭು, ಉತ್ತರದಲ್ಲಿ ವಿಕಟನು ಮತ್ತು ಈಶಾನ್ಯದಲ್ಲಿ ಲಂಬಜಠರನು ನನ್ನನ್ನು ಕಾಪಾಡಲಿ.",
+      "meaningMr": "पश्चिमेला विघ्नेश, वायव्येला गणप्रभू, उत्तरेला विकट आणि ईशान्येला लंबजठर माझे रक्षण करोत.",
+      "meaningTe": "పడమరన విఘ్నేశుడు, వాయవ్యంలో గణప్రభువు, ఉత్తరాన వికటుడు, ఈశాన్యంలో లంబజఠరుడు నన్ను కాపాడుగాక."
     },
     {
       "id": "ganesha-kavacham-9", "number": 9, "labelHi": "श्लोक · ९", "labelEn": "Shloka · 9",
       "lines": ["ऊर्ध्वं पातु गजाननो ह्यधस्ताद्विष्णुवल्लभः।", "दिवा पातु महाबुद्धी रात्रौ पातु गणेश्वरः॥"],
       "linesEn": ["ūrdhvaṃ pātu gajānano hy-adhastād-viṣṇu-vallabhaḥ", "divā pātu mahā-buddhī rātrau pātu gaṇeśvaraḥ"],
       "meaningHi": "ऊपर की ओर गजानन रक्षा करें और नीचे की ओर विष्णुवल्लभ; दिन में महाबुद्धि और रात्रि में गणेश्वर रक्षा करें।",
-      "meaningEn": "Above may Gajanana protect me, and below Vishnu-vallabha; by day may Mahabuddhi, and by night Ganeshvara, guard me."
+      "meaningEn": "Above may Gajanana protect me, and below Vishnu-vallabha; by day may Mahabuddhi, and by night Ganeshvara, guard me.",
+      "meaningGu": "ઉપર ગજાનન અને નીચે વિષ્ણુવલ્લભ મારું રક્ષણ કરે. દિવસે મહાબુદ્ધિ અને રાત્રે ગણેશ્વર મારી રક્ષા કરે.",
+      "meaningKn": "ಮೇಲೆ ಗಜಾನನನು ಮತ್ತು ಕೆಳಗೆ ವಿಷ್ಣುವಲ್ಲಭನು ನನ್ನನ್ನು ಕಾಪಾಡಲಿ. ಹಗಲಿನಲ್ಲಿ ಮಹಾಬುದ್ಧಿ ಮತ್ತು ರಾತ್ರಿಯಲ್ಲಿ ಗಣೇಶ್ವರನು ನನ್ನನ್ನು ರಕ್ಷಿಸಲಿ.",
+      "meaningMr": "वर गजानन आणि खाली विष्णुवल्लभ माझे रक्षण करोत. दिवसा महाबुद्धी आणि रात्री गणेश्वर मला जपोत.",
+      "meaningTe": "పైన గజాననుడు, కింద విష్ణువల్లభుడు నన్ను కాపాడుగాక. పగలు మహాబుద్ధి, రాత్రి గణేశ్వరుడు నన్ను రక్షించుగాక."
     },
     {
       "id": "ganesha-kavacham-10", "number": 10, "labelHi": "श्लोक · १०", "labelEn": "Shloka · 10",
       "lines": ["सन्ध्ययोः पातु विश्वेशो राजद्वारे गणाधिपः।", "संग्रामे पातु विघ्नेशो विजयं दिशतु प्रभुः॥"],
       "linesEn": ["sandhyayoḥ pātu viśveśo rāja-dvāre gaṇādhipaḥ", "saṅgrāme pātu vighneśo vijayaṃ diśatu prabhuḥ"],
       "meaningHi": "दोनों सन्ध्याओं में विश्वेश रक्षा करें, राजद्वार पर गणाधिप; संग्राम में विघ्नेश रक्षा करें — प्रभु मुझे विजय प्रदान करें।",
-      "meaningEn": "At both twilights may Vishvesha protect me, at the king's gate Ganadhipa; in battle may Vighnesha guard me — may the Lord grant me victory."
+      "meaningEn": "At both twilights may Vishvesha protect me, at the king's gate Ganadhipa; in battle may Vighnesha guard me — may the Lord grant me victory.",
+      "meaningGu": "સવાર અને સાંજની સંધ્યાએ વિશ્વેશ, રાજદ્વારે ગણાધિપ અને યુદ્ધમાં વિઘ્નેશ મારું રક્ષણ કરે. પ્રભુ મને વિજય આપે.",
+      "meaningKn": "ಬೆಳಗಿನ ಮತ್ತು ಸಂಜೆಯ ಸಂಧ್ಯಾಕಾಲದಲ್ಲಿ ವಿಶ್ವೇಶನು, ರಾಜದ್ವಾರದಲ್ಲಿ ಗಣಾಧಿಪನು ಮತ್ತು ಯುದ್ಧದಲ್ಲಿ ವಿಘ್ನೇಶನು ನನ್ನನ್ನು ಕಾಪಾಡಲಿ. ಪ್ರಭು ನನಗೆ ಜಯ ನೀಡಲಿ.",
+      "meaningMr": "सकाळच्या आणि सायंकाळच्या संध्येला विश्वेश, राजद्वारी गणाधिप आणि युद्धात विघ्नेश माझे रक्षण करोत. प्रभू मला विजय देवोत.",
+      "meaningTe": "ఉదయసంధ్యలోనూ సాయంసంధ్యలోనూ విశ్వేశుడు, రాజద్వారం వద్ద గణాధిపుడు, యుద్ధంలో విఘ్నేశుడు నన్ను కాపాడుగాక. ప్రభువు నాకు విజయాన్ని ప్రసాదించుగాక."
     }
   ]
 }

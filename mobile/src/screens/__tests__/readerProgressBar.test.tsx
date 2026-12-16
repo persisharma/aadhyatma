@@ -132,9 +132,11 @@ function fillWidth(tree: TestRenderer.ReactTestRenderer): string | number | unde
 for (const r of READERS) {
   test(`${r.name}: renders a reading-progress bar matching the "n / total" counter`, () => {
     const tree = render(r.Screen, r.routeName, r.params);
+    try {
     const counter = pageCounter(tree);
     assert.ok(counter, `${r.name} shows an "n / total" page counter`);
     // First page on open → fill spans current/total of the width.
     assert.equal(fillWidth(tree), `${(counter!.current / counter!.total) * 100}%`);
+    } finally { act(() => tree.unmount()); }
   });
 }

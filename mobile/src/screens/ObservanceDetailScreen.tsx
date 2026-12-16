@@ -1,3 +1,7 @@
+import { festivalStage } from '@/panchang/vratJourney';
+import { useCopy } from '@/components/study/Panel';
+import EkadashiJourney from '@/components/study/EkadashiJourney';
+
 import { useObservanceScope } from '@/panchang/useObservanceScope';
 import { occasionGuidance } from '@/panchang/occasionTimings';
 import { useCivilToday } from '@/panchang/useCivilToday';
@@ -21,6 +25,7 @@ import { fontFamilies } from '@/theme/typography';
 import { useGitaLanguage, type Lang } from '@/data/gita/language';
 import { usePanchangCalendarSystem } from '@/panchang/usePanchang';
 import { detailKathaId } from '@/panchang/occurrenceKatha';
+import { kathaTitle, readKathaLabel } from '@/panchang/kathaLanguage';
 import { getKathaContent } from '@/panchang/kathaContent';
 import { getUpvasInfo } from '@/panchang/upvasContent';
 import { getBhogContent } from '@/panchang/bhogContent';
@@ -61,7 +66,8 @@ function formatDate(date: Date, lang: Lang): string {
 
 function relativeLabel(date: Date, from: Date, lang: Lang): string {
   const days = Math.round((startOfLocalDay(date).getTime() - startOfLocalDay(from).getTime()) / 86400000);
-  if (days <= 0) return contentByLang(lang, 'आज', 'Today');
+  if (days < 0) return '';
+  if (days === 0) return contentByLang(lang, 'आज', 'Today');
   if (days === 1) return contentByLang(lang, 'कल', 'Tomorrow');
   return contentByLang(lang, `${days} दिन में`, `in ${days} days`);
 }
@@ -98,6 +104,7 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
   // India's current date, rolled over at midnight and on foreground — a `new Date()`
   // read once at mount left "Today / Tomorrow" a day off after a night in the background.
   const today = useCivilToday();
+  const t = useCopy();
   const next = useMemo(
     () => {
       if (!rule || !city) return null;
@@ -115,9 +122,22 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [rule, today, calendarSystem, route.params.dateMs, city, revision]
   );
+  const stage = next && rule ? festivalStage(rule.id, next.date, today) : undefined;
+  const occurrenceLabel = next && (() => {
+    const date = formatDate(next.date, lang);
+    if (stage === 'prepare') return [t('prepare'), date, t('tomorrow')].join(' · ');
+    if (stage === 'today' || stage === 'yesterday') return date + ' · ' + t(stage);
+    if (next.date < today) return date;
+    return [contentByLang(lang, 'अगला', 'Next'), date, relativeLabel(next.date, today, lang)].join(' · ');
+  })();
   const kathaId = useMemo(() => rule && detailKathaId(rule, next?.date, route.params.dateMs, calendarSystem, city),
     [rule, next, route.params.dateMs, calendarSystem, city]);
   const katha = kathaId ? getKathaContent(kathaId) : null;
+  const readings = katha ? [katha] : [];
+  for (const id of rule?.alternateKathaIds ?? []) {
+    const alternate = getKathaContent(id);
+    if (alternate) readings.push(alternate);
+  }
   const vidhi = rule ? getVidhiForFestival(rule.id) : null;
   // Verified fasting facts only — a draft entry resolves to null, so the
   // section stays absent with zero status logic here (PRD-09/P4 §8).
@@ -138,6 +158,9 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
 
   const { isFollowing } = useVratFollows();
   const { toggleReminder, reminderSheet, reminderOnFor } = useVratReminderAction();
+  const scroll=React.useRef<ScrollView>(null);
+  const guideOffset=React.useRef(0);
+  const timing=rule&&next&&rule.dayRule==='ekadashi'&&rule.category==='vrat' ? occasion.items.find(i=>i.ruleId===rule.id && +i.date===+next.date && i.windows.length>0) : undefined;
   const following = rule ? isFollowing(rule.id) : false;
   const [justAdded, setJustAdded] = useState(false);
 
@@ -154,10 +177,8 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
     toggleReminder(rule, () => setJustAdded(true));
   };
 
-  const openKatha = () => {
-    if (kathaId) {
-      rootNav.navigate('HomeTab', { screen: 'VratKathaReader', params: { kathaId } });
-    }
+  const openKatha = (kathaId: string) => {
+    rootNav.navigate('HomeTab', { screen: 'VratKathaReader', params: { kathaId } });
   };
 
   return (
@@ -194,10 +215,13 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
             </Text>
           </View>
         ) : (
-          <ScrollView
+          <ScrollView ref={scroll}
             contentContainerStyle={[styles.scroll, { paddingHorizontal: spacing.xxl }]}
             showsVerticalScrollIndicator={false}
           >
+            {timing&&next ? <EkadashiJourney rule={rule} date={next.date} today={today} place={contentByLang(lang,location.labelHi,location.labelEn)} item={timing}
+              read={katha?()=>openKatha(katha.id):undefined} enabled={following&&reminderOnFor(rule.id)}
+              guide={upvas||vidhi?()=>scroll.current?.scrollTo({y:guideOffset.current}):undefined}/> : <>
             <ObservanceDetailHero
               leading={(
                 <View style={styles.heroTags}>
@@ -227,12 +251,10 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
                   {lang === 'en' ? rule.nameHi : rule.nameEn}
                 </Text>
               )}
-              nextLabel={next
-                ? `${contentByLang(lang, 'अगला', 'Next')} · ${formatDate(next.date, lang)} · ${relativeLabel(next.date, today, lang)}`
-                : null}
+              nextLabel={occurrenceLabel}
             />
 
-            <OccasionTimingsCard items={occasion.items.length ? occasion.items : rule && !occasion.loading && !occasion.error ? [occasionGuidance(rule, next?.date ?? today)] : []} dated={!!next} date={next?.date ?? today} place={location.labelHi} placeEn={location.labelEn} error={occasion.error} onRetry={occasion.retry} />
+            <OccasionTimingsCard items={occasion.items.length ? occasion.items : rule && !occasion.loading && !occasion.error ? [occasionGuidance(rule, next?.date ?? today)] : []} dated={!!next} date={next?.date ?? today} place={location.labelHi} placeEn={location.labelEn} error={occasion.error} onRetry={occasion.retry} /></>}
 
             {/* Actions (P2: Follow + Read Katha; Remind arrives in P3) */}
             <View style={styles.actionRow}>
@@ -258,11 +280,11 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
                   </Text>
                 </View>
               </Pressable>
-              {katha && (
+              {!timing && katha && (
                 <Pressable
-                  onPress={openKatha}
+                  onPress={() => openKatha(katha.id)}
                   accessibilityRole="button"
-                  accessibilityLabel={`Read katha ${katha.titleEn}`}
+                  accessibilityLabel={readKathaLabel(lang, katha)}
                   style={({ pressed }) => [
                     styles.actionBtn,
                     { borderRadius: radii.pill, backgroundColor: colors.saffron, borderColor: colors.saffron },
@@ -323,13 +345,14 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
                 arc — where today sits, the family's duration choice and solved
                 visarjan, the Kanya-Pujan preparation hand-off, the visarjan
                 vidhi door. Null for every other rule. */}
-            <ArcStrip city={city} revision={revision}
+            <ArcStrip today={today} occurrenceDate={route.params.dateMs === undefined ? undefined : next?.date} city={city} revision={revision}
               rule={rule}
               calendarSystem={calendarSystem}
-              onOpenRule={(ruleId) => navigation.push('ObservanceDetail', { ruleId })}
+              onOpenRule={(ruleId, dateMs) => navigation.push('ObservanceDetail', { ruleId, dateMs })}
               onOpenVidhi={(vidhiId, dateMs) => navigation.navigate('VidhiDetail', { vidhiId, dateMs })}
             />
 
+            {timing&&next&&<OccasionTimingsCard shareOnly items={[timing]} date={next.date} place={location.labelHi} placeEn={location.labelEn}/>}
             {/* About */}
             <View style={styles.block}>
               <Text style={[styles.blockHeading, { color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily) }]}>
@@ -346,23 +369,26 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
                 <Text style={[styles.blockHeading, { color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily) }]}>
                   {rule.id === 'purnima-vrat' ? contentByLang(lang, 'पूर्णिमा पर वैकल्पिक पाठ', 'Optional Purnima reading') : contentByLang(lang, 'कथा', 'Story')}
                 </Text>
-                <Pressable
-                  onPress={openKatha}
-                  accessibilityRole="button"
-                  accessibilityLabel={`Read katha ${katha.titleEn}`}
-                  style={({ pressed }) => [styles.kathaCard, { backgroundColor: colors.parchmentSoft, borderColor: colors.divider, borderRadius: radii.lg }, elevation.card, pressed && { opacity: 0.8 }]}
-                >
-                  <View style={{ marginRight: 12 }}><CatalogCategoryArtwork name="granth" /></View>
-                  <View style={{ flex: 1 }}>
-                    <Text style={{ fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 15, color: colors.ink }}>
-                      {contentByLang(lang, katha.titleHi, katha.titleEn)}
-                    </Text>
-                    <Text style={{ ...captionFont(lang === 'en' ? katha.titleHi : katha.titleEn), fontSize: 13, color: colors.inkMuted, marginTop: 2 }}>
-                      {lang === 'en' ? katha.titleHi : katha.titleEn} · {katha.sections.length} {contentByLang(lang, 'खंड', 'sections')}
-                    </Text>
-                  </View>
-                  <Text style={{ fontSize: 20, color: colors.inkMuted }}>›</Text>
-                </Pressable>
+                {readings.map(reading => (
+                  <Pressable
+                    key={reading.id}
+                    onPress={() => openKatha(reading.id)}
+                    accessibilityRole="button"
+                    accessibilityLabel={readKathaLabel(lang, reading)}
+                    style={({ pressed }) => [styles.kathaCard, { backgroundColor: colors.parchmentSoft, borderColor: colors.divider, borderRadius: radii.lg }, elevation.card, pressed && { opacity: 0.8 }]}
+                  >
+                    <View style={{ marginRight: 12 }}><CatalogCategoryArtwork name="granth" /></View>
+                    <View style={{ flex: 1 }}>
+                      <Text style={{ fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 15, color: colors.ink }}>
+                        {kathaTitle(lang, reading)}
+                      </Text>
+                      <Text style={{ ...captionFont(lang === 'en' ? reading.titleHi : reading.titleEn), fontSize: 13, color: colors.inkMuted, marginTop: 2 }}>
+                        {lang === 'en' ? reading.titleHi : reading.titleEn} · {reading.sections.length} {contentByLang(lang, 'खंड', 'sections')}
+                      </Text>
+                    </View>
+                    <Text style={{ fontSize: 20, color: colors.inkMuted }}>›</Text>
+                  </Pressable>
+                ))}
               </View>
             )}
             {/* "How to observe" — ONE home, four states (PRD-09/P4 §6.3):
@@ -372,7 +398,7 @@ export default function ObservanceDetailScreen({ route, navigation }: Props) {
                 (4) neither — no section at all. Never a placeholder, never
                 "coming soon" (the parent PRD's §6.2 slot is retired). */}
             {(upvas || vidhi) && (
-              <View style={styles.block}>
+              <View onLayout={e=>{guideOffset.current=e.nativeEvent.layout.y}} style={styles.block}>
                 <Text style={[styles.blockHeading, { color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily) }]}>
                   {contentByLang(lang, upvas ? 'उपवास विधि' : 'पूजा विधि', 'How to observe')}
                 </Text>

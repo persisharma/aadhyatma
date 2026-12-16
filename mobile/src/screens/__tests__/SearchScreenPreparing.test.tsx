@@ -31,7 +31,8 @@ const SearchScreen = jest.requireActual<typeof import('../SearchScreen')>('../Se
 const { EMPTY_SEARCH_INDEX, getSearchIndex } = jest.requireActual<typeof import('@/data/searchIndex')>('@/data/searchIndex');
 
 async function searchFor(query: string, lang: Lang = 'en') {
-  const navigation = { navigate: jest.fn(), push: jest.fn(), goBack: jest.fn(), setParams: jest.fn() };
+  const tabs = { navigate: jest.fn() };
+  const navigation = { getParent: () => tabs, navigate: jest.fn(), push: jest.fn(), goBack: jest.fn(), setParams: jest.fn() };
   let tree!: TestRenderer.ReactTestRenderer;
   await act(async () => {
     tree = TestRenderer.create(
@@ -43,7 +44,7 @@ async function searchFor(query: string, lang: Lang = 'en') {
   await act(async () => {
     tree.root.findByType(TextInput).props.onChangeText(query);
   });
-  return { tree, navigation };
+  return { tree, navigation, tabs };
 }
 
 // Every string rendered inside a <Text>, joined — the tree itself has circular props.
@@ -59,6 +60,17 @@ it('while the index is still building, a query shows "preparing" — never "no m
   const { tree } = await searchFor('hanuman');
   expect(tree.root.findAllByProps({ testID: 'search-preparing' }).length).toBeGreaterThan(0);
   expect(text(tree)).not.toContain('No matches found');
+  expect(tree.root.findAll(node => /^Open .*Hanum/i.test(node.props.accessibilityLabel ?? '')).length)
+    .toBeGreaterThan(0);
+  await act(async () => { tree.unmount(); });
+});
+
+it('partial results do not show an empty library for an unmatched query', async () => {
+  mockIndex = { ...EMPTY_SEARCH_INDEX, partial: true };
+  const { tree } = await searchFor('zzzqqq');
+  expect(tree.root.findAllByProps({ testID: 'search-preparing' }).length).toBeGreaterThan(0);
+  expect(text(tree)).not.toContain('No matches found');
+  await act(async () => { tree.unmount(); });
 });
 
 it('once the index is ready, a query with no hits says "no matches" as before', async () => {
@@ -133,5 +145,34 @@ it('opens Somnath itself from each named temple result', async () => {
     expect(navigation.navigate).toHaveBeenLastCalledWith('TheerthMap', { group: 'jyotirlinga' });
   } finally {
     await act(async () => { tree.unmount(); });
+  }
+});
+
+it.each([
+  ['bookmarks', 'Saved verses', 'Wishlist'],
+  ['dincharya', 'My routines', 'RoutineList'],
+  ['sankalpa', 'Sankalp', 'SadhanaPrograms'],
+])('opens an existing tool for %s before the verse index is ready', async (query, title, target) => {
+  mockIndex = { ...EMPTY_SEARCH_INDEX, partial: true };
+  const { tree, navigation } = await searchFor(query);
+  const button = tree.root.findAll(n => n.props.accessibilityLabel === 'Open ' + title && n.props.onPress)[0];
+  act(() => button.props.onPress());
+  expect(navigation.navigate).toHaveBeenCalledWith(target);
+  await act(async () => tree.unmount());
+});
+
+it.each([
+  ['backup', 'Backup and restore', 'MoreTab', 'Backup'],
+  ['reminders', 'Reminder centre', 'MoreTab', 'Reminders'],
+  ['mere vrat', 'My Vrat', 'VratTab', 'MyVrat'],
+])('opens %s in the correct tab', async (query, title, tab, screen) => {
+  mockIndex = { ...EMPTY_SEARCH_INDEX, partial: true };
+  const { tree, tabs } = await searchFor(query);
+  try {
+    const button = tree.root.findAll(n => n.props.accessibilityLabel === 'Open ' + title && n.props.onPress)[0];
+    act(() => button.props.onPress());
+    expect(tabs.navigate).toHaveBeenCalledWith(tab, expect.objectContaining({ screen, initial: false }));
+  } finally {
+    await act(async () => tree.unmount());
   }
 });

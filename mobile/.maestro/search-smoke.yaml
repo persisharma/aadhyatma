@@ -28,7 +28,7 @@
 #
 # Selector notes (verified against SearchScreen.tsx):
 #   - The floating button's accessibilityLabel is the constant English string
-#     "Search verses, sections, and mantras" (language-independent).
+#     `home-search` (language-independent).
 #   - The query TextInput exposes accessibilityLabel "Search input"; it
 #     auto-focuses on mount, but we tapOn it before each inputText to be safe.
 #   - Group headers render "<Label> · <count>" (e.g. "Sections · 3"), so we
@@ -64,7 +64,7 @@ appId: com.prashantsharma.vedansh
 - waitForAnimationToEnd
 
 # ── Step 3: Open search from the floating button ──
-- tapOn: "Search verses, sections, and mantras"
+- tapOn: { id: home-search }
 - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "Search input"
@@ -94,6 +94,20 @@ appId: com.prashantsharma.vedansh
 - extendedWaitUntil:
     visible: "No matches found"
     timeout: 10000
+- tapOn: "Clear search"
+- waitForAnimationToEnd
+
+# The final Manas page lives in part 109. A result must bypass any
+# saved reading position, open that exact verse, and return to the query.
+- tapOn: "Search input"
+- inputText: "punyam papaharam"
+- extendedWaitUntil:
+    visible: "Open Ramcharitmanas Uttar Kand .*Shloka .*2"
+    timeout: 30000
+- tapOn: "Open Ramcharitmanas Uttar Kand .*Shloka .*2"
+- assertVisible: '(?s).*punyam pāpaharam.*Hindi meaning.*'
+- tapOn: "Back to chapters"
+- assertVisible: "Open Ramcharitmanas Uttar Kand .*Shloka .*2"
 - tapOn: "Clear search"
 - waitForAnimationToEnd
 

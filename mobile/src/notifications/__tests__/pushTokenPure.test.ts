@@ -11,6 +11,7 @@ import {
   PUSH_SYNC_MAX_DELAY_MS,
   buildDeviceRegistrationBody,
   classifyUploadResponse,
+  deriveInstallIdFromSeed,
   deviceRegistrationFingerprint,
   isPushRegistryConfigured,
   isUsableInstallId,
@@ -241,4 +242,24 @@ test('a 4xx stops immediately — re-sending an identical rejected body is waste
   assert.deepEqual(result, { outcome: 'rejected', attempts: 1 });
   assert.equal(calls, 1);
   assert.deepEqual(clock.waits, []);
+});
+
+test('deriveInstallIdFromSeed is deterministic — the same device seed always maps to the same id', () => {
+  const seed = 'a1b2c3d4e5f60718'; // e.g. an Android SSAID
+  assert.equal(deriveInstallIdFromSeed(seed), deriveInstallIdFromSeed(seed));
+});
+
+test('deriveInstallIdFromSeed separates different devices', () => {
+  assert.notEqual(
+    deriveInstallIdFromSeed('a1b2c3d4e5f60718'),
+    deriveInstallIdFromSeed('ffffffffffffffff')
+  );
+});
+
+test('a derived id is a usable vd- handle and never leaks the raw seed', () => {
+  const seed = 'a1b2c3d4e5f60718';
+  const id = deriveInstallIdFromSeed(seed);
+  assert.match(id, /^vd-d-/);
+  assert.equal(isUsableInstallId(id), true);
+  assert.equal(id.includes(seed), false);
 });

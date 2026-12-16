@@ -17,7 +17,11 @@ function Painting({ source, request, width, height, onPaint }: { source?: Artwor
     onPaint?.(false);
     if (bundled !== null || !remote) return;
     let active = true;
-    const stop = subscribeBackgroundAsset(remote, uri => { if (active) setLocal(uri ? { key, uri } : null); });
+    // Export waits for this visible painting. On iOS a background URLSession
+    // can fail before issuing a request if nsurlsessiond is unavailable.
+    const stop = subscribeBackgroundAsset(remote, uri => {
+      if (active) setLocal(uri ? { key, uri } : null);
+    }, { foregroundIOS: true });
     return () => { active = false; stop(); };
     // Request identity, not a rebuilt object, owns the subscription.
     // eslint-disable-next-line react-hooks/exhaustive-deps

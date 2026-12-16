@@ -1,13 +1,26 @@
 ---
 title: Readers
 type: subsystem
-sources: [mobile/src/components/AutoSlideScrollView.tsx, mobile/src/screens/_useAutoSlide.ts, mobile/src/utils/autoSlideStore.ts, mobile/src/components/AutoSlideButton.tsx, mobile/src/screens/GarudPuranReaderScreen.tsx, mobile/src/screens/GarudPuranChaptersScreen.tsx, mobile/src/data/garud-puran/index.ts, mobile/src/screens/DailyBhaktiScreen.tsx, mobile/src/components/ReadingArtwork.tsx, mobile/src/components/ProseReadingCard.tsx, mobile/src/components/ProseParagraph.tsx, mobile/src/components/ReaderHeader.tsx, mobile/src/screens/_useReaderReadAloud.ts, mobile/src/components/readAloud/ReadAloudButton.tsx, mobile/src/data/valmiki-ramayan/index.ts, mobile/src/screens/GitaReaderScreen.tsx, mobile/src/screens/ValmikiRamayanReaderScreen.tsx, mobile/src/screens/ShivaStrotamReaderScreen.tsx, mobile/src/screens/SundarkandReaderScreen.tsx, mobile/src/screens/DurgaStotramReaderScreen.tsx, mobile/src/screens/AshtakamReaderScreen.tsx, mobile/src/data/ashtakam/index.ts, mobile/src/data/aarti/ids.ts, mobile/src/data/aarti/index.ts, mobile/src/data/aarti/shani-aarti.json, mobile/src/data/aarti/dattatreya-aarti.json, mobile/src/data/surya-chalisa/surya-chalisa.json, mobile/src/data/chalisaRegistry.ts, mobile/src/data/texts.ts, mobile/src/screens/_useSafeChapter.ts, mobile/src/components/NextChapterCard.tsx, mobile/src/components/PrevChapterCard.tsx, mobile/src/components/AddToRoutineButton.tsx, mobile/src/screens/__tests__/readerAutoAdvance.test.tsx, mobile/src/screens/__tests__/gitaAutoAdvance.test.tsx, mobile/src/screens/__tests__/AshtakamReaderScreen.test.tsx, scripts/build-valmiki-ramayan.py, mobile/src/data/japam/index.ts, mobile/src/data/backgrounds.ts, RULEBOOK.md]
-last_verified_date: 2026-12-09
+sources: [mobile/scripts/build-search.ts, mobile/src/data/searchPostings.ts, mobile/src/data/searchIndex.ts, mobile/src/components/AutoSlideScrollView.tsx, mobile/src/screens/_useAutoSlide.ts, mobile/src/utils/autoSlideStore.ts, mobile/src/components/AutoSlideButton.tsx, mobile/src/screens/GarudPuranReaderScreen.tsx, mobile/src/screens/GarudPuranChaptersScreen.tsx, mobile/src/data/garud-puran/index.ts, mobile/src/screens/DailyBhaktiScreen.tsx, mobile/src/components/ReadingArtwork.tsx, mobile/src/components/ProseReadingCard.tsx, mobile/src/components/ProseParagraph.tsx, mobile/src/components/ReaderHeader.tsx, mobile/src/screens/_useReaderReadAloud.ts, mobile/src/components/readAloud/ReadAloudButton.tsx, mobile/src/data/valmiki-ramayan/index.ts, mobile/src/screens/GitaReaderScreen.tsx, mobile/src/screens/ValmikiRamayanReaderScreen.tsx, mobile/src/screens/ShivaStrotamReaderScreen.tsx, mobile/src/screens/SundarkandReaderScreen.tsx, mobile/src/screens/DurgaStotramReaderScreen.tsx, mobile/src/screens/AshtakamReaderScreen.tsx, mobile/src/data/ashtakam/index.ts, mobile/src/data/aarti/ids.ts, mobile/src/data/aarti/index.ts, mobile/src/data/aarti/shani-aarti.json, mobile/src/data/aarti/dattatreya-aarti.json, mobile/src/data/surya-chalisa/surya-chalisa.json, mobile/src/data/chalisaRegistry.ts, mobile/src/data/texts.ts, mobile/src/screens/_useSafeChapter.ts, mobile/src/components/NextChapterCard.tsx, mobile/src/components/PrevChapterCard.tsx, mobile/src/components/AddToRoutineButton.tsx, mobile/src/screens/__tests__/readerAutoAdvance.test.tsx, mobile/src/screens/__tests__/gitaAutoAdvance.test.tsx, mobile/src/screens/__tests__/AshtakamReaderScreen.test.tsx, scripts/build-valmiki-ramayan.py, mobile/src/data/japam/index.ts, mobile/src/data/backgrounds.ts, RULEBOOK.md]
+last_verified_date: 2026-12-14
 confidence: high
 status: current
 ---
 
 ## Summary
+
+**Android pack delivery, 14 December 2026.** An explicitly enrolled release uses `mobile/protection/generate.js` and the local `content-packs` Expo module. Metro replaces eligible lazy JSON imports, the 73 Vālmīki parts, and the search directory and text chunks. The normal editorial transform runs before packing. The old runtime and iOS keep their reader formats. See [offline Android packs](../../docs/engineering/android-offline-packs.md) for activation and device gates.
+
+**Offline search, 14 December 2026.** Production exports compile a compressed directory and chunked verse index from the reader projection. Schema 2 references Ramcharitmanas, Sundarkand and Durga Saptashati fields from their lazy chapters. The compiler checks the character tables against each canonical field and stores literal exceptions. Matching temple bodies share text while keeping independent category rows. Other sources stay in the snapshot to avoid warming unrelated reader payloads. The app can search titles immediately and show partial verse matches. Hashed postings narrow candidates, then the original normalized fields determine exact, prefix and substring matches. Search preserves the original row order within each rank. A new bundle replaces the content-addressed snapshot. Development and recovery use the live reader builders. See RULEBOOK §7 and design §36.
+
+**14 December 2026.** OnboardingSetupSheet previews the chosen script and size immediately. The optional `passage` in ReadingSizePickerSheet previews Sanatan prose using the meaning token. Settings retains the verse sample. Both use the same font scale preference.
+
+Ramcharitmanas uses 109 lazy chapter payloads under seven kand groups. The shelf,
+search, routine and reading progress all use `ramcharitmanas` plus the global part ID.
+The selector and the printed doha numbers are display coordinates. Episode titles
+and distinct offline paintings live in `assets/library-thumbnails/manas`. See
+`docs/content-parity/ramcharitmanas.md` for collation, the legacy final page mapping,
+meaning fallback and release checks. Sundarkand retains separate saved positions.
 
 Each devotional text is read through its own `<Pascal>ReaderScreen.tsx` — a horizontally-paged
 `FlatList` (`pagingEnabled`, one verse page per screen width) with a language-aware top bar,
@@ -79,8 +92,8 @@ stubbed in `jest.setup.js` because every reader now reaches it.
 
 **Who has it:** Gita (18), Sundarkand (16), Shiva Strotam (4), Durga (3), Ganesh (3),
 Saraswati (3), Vishnu Sahasranama (4) — the last four added 2026-06-09 — and, as of 2026-07-31,
-Valmiki Ramayan (7 kāṇḍas). Single-chapter texts (Hanuman Ashtak, Krishna Stotram, Ram Stuti,
-Ramcharitmanas — 1 chapter file each today) render verses only; they need no transition because
+Valmiki Ramayan (7 kāṇḍas). Ramcharitmanas now supports all 109 parts across 7 kāṇḍas.
+Single-chapter texts (Hanuman Ashtak and Ram Stuti) render verses only; they need no transition because
 there is no next subsection yet.
 
 **Prose readers on the katha shell.** `VratKathaReaderScreen` + `KathaSectionPage` is the house
@@ -201,6 +214,8 @@ transition page). `gitaAutoAdvance.test.tsx` covers the Gita swipe path Maestro 
 (velocity-scrolled, ~47 swipes). Each reader also has a chapter-1 smoke test (RULEBOOK §3
 *Reader smoke test*).
 
+**Doors keep the saved place (W1, 10 Dec 2026; design.md §40).** A reader's mount effect saves the page it opens on, so any door that pushes a reader at page 1 overwrites a saved place. Every whole-text door now goes through one path: `useLibraryEntryNavigation` (listings, Search section hits, Pustakalay rows) or `useEntryDoor` (Home featured tiles and the आज के लिए row — same contract, but it `require()`s `EntryResumeSheet` only when a sheet is due, keeping the sheet and coverage store off Home's launch graph). Both show the resume sheet when `getProgress(id).verseIndex > 0`. At the last page of the last subsection (`isFinishedPosition`) the sheet leads with Read again, which opens page 1 of the first subsection and clears nothing. Still opening at page 1 without the sheet: `DeityDayLinks`, `DarshanPlayerScreen` readings, `TheerthDetailScreen`, `SaptashatiCoreScreen`, `BhajanListScreen`, the Japmala banner fallback and the Jyotish/Panchang reading hand-offs built on `buildEntryStartTarget`. Regression: `components/__tests__/entryDoorProgress.test.tsx`.
+
 **Saved reading position recovery (design.md §40).** If the initial read and both automatic retries fail, the shared chapter lists and the Gita/Bhāgavatam reader offer Retry. Each tap rechecks the whole map once. A successful check keeps the current page and the original stored bytes. The next page change can save, and the book card can offer its usual resume sheet. A map containing an invalid entry keeps saving paused. See the [rendered examples and reproduction](../../docs/engineering/evidence/reading-position-retry/README.md).
 
 **Read coverage (Oct 2026, design.md §84).** Separate from the saved *position*
@@ -218,7 +233,7 @@ is read its `paath` (full readings) goes up and its marks clear. First launch se
 saved positions (everything up to each saved verse; a text seeded complete becomes one पाठ).
 Surfaces: `LibraryCardProgress` under library cards (bar `NN% · C.V` for multi-subsection texts,
 `✓ N पाठ` chip for single texts), `GitaChapterCard` inside `<GranthProgressScope sourceId>` on the
-13 chapters screens (✓ thumb, `read / total · अंतिम N`, whole-text summary + reset), and
+regular chapter screens, `GranthChapterListing` on the four illustrated indexes (coverage bars, completion check and reset), and
 `useResumeSheetCoverage` → ResumeReadingSheet (coverage line, Next unread, All chapters, "read
 marks stay" under Start Over). Reset (long-press a library/chapter card, or the summary link) →
 `ProgressResetDialog` → clears marks only (never पाठ, never the position) → inline 6 s undo.
@@ -297,9 +312,8 @@ measured popularity ranking, and every item remains ineligible for release.
   visible and a future shape change breaks at the re-export instead of on first paint (the PR #31
   Balkand crash). The reader also carries `stanza = kāṇḍa`, which is what `getReaderBackground`
   keys the per-kāṇḍa sketch off.
-- **Latent gap in single-chapter readers** — Ramcharitmanas loads only `chapter-01` today
-  (conceptually 7 kāṇḍas); the moment a 2nd chapter file is added it needs the auto-advance
-  pattern or it will dead-end. The test auto-covers it once its manifest length exceeds 1.
+- **Ramcharitmanas** — transitions follow global part order, including between kands.
+  A blur, unmount or return to the verse cancels a pending transition.
 - **`navigation.replace`, not `push`** — chapters swap in place; the back button returns to the
   chapter list, not the previous chapter.
 - **A reader missing read-aloud is invisible at runtime.** `useReadAloud()` is a lenient hook whose
@@ -381,7 +395,7 @@ B1 Satyanarayan Aarti (17 Nov 2026) appends index 22 with nine pages from the co
 
 `getStuti` requires each chapter payload lazily. Catalog/search, static generated counts, artwork/backgrounds, discovery and verse-to-japa are integrated. New Daily Bhakti entries append to `versePoolFlat.ts`, preserving prior pool offsets. Chapter 1's IDs remain unchanged, as do saved references to the hidden old mixed Durga Kavach selection. Full source collation, original Hindi/English meaning decisions and exact exclusions are recorded in `docs/evaluations/remaining-content/saptashati-completion-sources.md`. Gujarati/Kannada retain the existing script/fallback policy. Browser component evidence and automated tests are distinct from still-pending native lifecycle, sharing, accessibility and performance acceptance. This section describes the PR implementation, not a merged release.
 
-Reader bookmark actions require a successful read of the complete local collection. More → Saved Verses offers Retry when a read fails or a stored record is unsupported.
+Reader bookmark actions require a successful read of the complete local collection. Home’s Categories shortcut, Settings → Wishlist and the save toast share that collection. The toast follows a successful new write and only appears on its originating route. An unreadable list offers Retry. A verified empty list offers Browse library.
 
 ## Gopal Stotram
 
@@ -389,7 +403,9 @@ Reader bookmark actions require a successful read of the complete local collecti
 
 ### Katha Vachan
 
-Pustakalay → Katha Vachan opens the 93-story Hindi manuscript in 19 ordered chapters.
+Pustakalay → Katha Vachan opens with a Bhagavat Katha Saptah shortcut for the
+36 stories in seven sittings, followed by the 93 Hindi kathas in 19 chapters.
+Saptah retains its own saved positions and Continue action.
 The catalog loads the chapter manifest. Entering a chapter loads its two to six
 stories from bundled JSON. Each story is one horizontally paged, vertically
 scrollable unit. The counter opens its chapter's story titles. Progress,
@@ -397,7 +413,7 @@ bookmarks and search resolve the same one-based chapter and zero-based story
 index. Keep existing positions stable when extending the manuscript.
 
 Narration, the 22 original recitations, and the 93 passage references are readable
-offline. A linked verse opens from the citation directly under the quotation.
+offline. A linked verse opens from the citation directly under the quotation. Katha Vachan, Bhagavat Saptah and Gita Saar story citations use the same CitationVisit scope as Daily Bhakti. The visited scripture keeps its chapter checkpoints, Resume timestamp and read coverage through reader replacements and Back.
 Other related readings are named by passage. Back returns to the story.
 Editorial references stay private. The manuscript
 and its read-aloud voice use Hindi in every interface language. A silent start
@@ -409,17 +425,54 @@ resumable step after the containing chapter loads.
 
 ### Bhagavat Katha Saptah
 
-Story citations resolve against the existing Bhāgavatam reader manifest. Four
-embedded quotations can open their exact verses, and six stories offer a
-selected related verse. Unavailable reader verses retain plain citations beside
-the complete quotation. Coverage and the Katha Vachan inventory live in
-[the content parity record](../../docs/content-parity/bhagavat-saptah.md).
+Story citations resolve against the selected readings first and the full Sanskrit
+edition next. The story still holds its full quotation and reference. Coverage and
+the Katha Vachan inventory live in [the content parity record](../../docs/content-parity/bhagavat-saptah.md).
+
+### Shared illustrated Granth index
+
+Gita and Sundarkand supply flat chapter arrays. Bhāgavatam and Valmiki Ramayan
+supply group descriptors. Only the selected group builds its rows. Valmiki
+uses the 648 short editorial labels in `data/valmiki-ramayan/listing.ts`, paired
+in order with `sargaStarts.ts`. Each tap resolves a kāṇḍa plus an absolute
+zero-based offset. No new progress or bookmark keys are created. A previously
+saved offset must belong to that sarga before it can resume there. The existing
+asynchronous loader owns the actual text and retry state. The read store clips
+ranges on sarga reset and preserves adjacent marks and the existing undo flow.
+
+The shared art registry pairs bundled miniatures with optional published scenes
+through the app’s existing cache. Some chapters still use general manuscript or
+recurring character paintings. These remain a §3 artwork gap. Review individual
+scenes and the Hindi and English topic labels against the bundled edition before
+release. Use `granth-smoke.yaml` for both group pickers and the Gita and wishlist
+flows for flat indexes.
+
+### Śrīmad Bhāgavatam
+
+Pustakalay → Śrīmad Bhāgavatam opens directly on the first skandha’s
+virtualized chapter list. The skandha picker switches among all 12 lists.
+A separate control opens the six readings with meanings and returns to the
+chosen skandha. These readings keep their existing chapter IDs and destinations.
+The screen joins the editorial labels in `data/bhagavatam/listing.ts` by canonical
+skandha and chapter. Navigation and progress still use the stored chapter ID.
+The 335 Sanskrit chapters load individually from the bundle and use the same
+reader, bookmark, resume, routine and read-coverage paths. Back returns to the
+active listing, and swiping continues to the next canonical chapter, including
+across skandhas. The counter's chapter choices are scoped to the current skandha.
+Exact verse searches resolve from the manifest on demand. Daily Bhakti and
+ordinary text search continue to use the curated readings.
+See [source and review notes](../../docs/content-parity/bhagavatam-edition.md).
 
 ## Pustakalay Granth shelf (9 December 2026)
 
 `ReadingLibraryScreen` renders visible Granths from `texts.ts` directly on the landing page
 and in its search results. The shelf reuses the `CategoryCard` launcher grid and the
-existing cover artwork, filling each square tile. Search uses the regular `LibraryCard` frame with one visible
+wide `granth-tile-*` covers at the shared 72pt launcher height (`components/launcherTile.ts`),
+level with the icon launchers below; the 1.9:1 covers fill the tile with `cover`, trimming their
+sides. At two-column enlarged text `libraryTileHeight` grows every Pustakalay tile to the cover
+proportion so no head or crown is cut. Home's featured readings use the same 72pt at
+default text and Home's taller icon height at enlarged text. The search field is `SearchBarField`, an in-place filter in
+a parchment row (`components/searchBar.ts`). Search results use the regular `LibraryCard` frame with one visible
 title and a compact progress bar. `useLibraryEntryNavigation` shares the existing entry dispatch
 and saved-position sheet with `CategoryListScreen`. The stable source IDs keep routine,
 coverage and resume records attached to the same texts.
@@ -433,3 +486,5 @@ The bundled `mobile/assets/library-thumbnails` registry owns crops for Granth so
 Katha Vachan chapter numbers, and Bhagavat Saptah days. Its provenance file records the
 source painting, exact crop and both hashes. These thumbnails paint independently of
 [[integrations/reading-artwork|the reader's remote artwork]]. See design §96 for placement.
+
+**14 December 2026, PR 854 review.** A dismissed Katha prompt preserves the former page. Restore combines passage visits by story ID. Custom reading languages are edited independently from the reader. Saved & notes → Collections creates a collection from an existing bookmark while keeping its private note. See the regression tests under mobile/src/backup and the reading-options-and-backup Maestro journey.

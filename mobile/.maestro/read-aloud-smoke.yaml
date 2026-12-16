@@ -6,6 +6,11 @@
 # September-2026 fan-out to every reader). Every reader except Japam carries the
 # control; the unit suite readerReadAloud.test.tsx presses it on all 21.
 #
+# NOT COVERED HERE (manual device check, W2): while speech plays the screen must
+# stay awake past the display timeout, and lock normally once speech pauses or
+# ends. Maestro cannot observe the display timeout; the hold/release contract is
+# unit-tested in readerReadAloud.test.tsx.
+#
 # NATIVE BUILD ONLY. expo-speech is a native module, so this flow (like
 # bhajan-audio-smoke) cannot run under Expo Go.
 #

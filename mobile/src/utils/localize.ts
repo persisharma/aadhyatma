@@ -1,16 +1,15 @@
 /**
  * Six-language selection helpers. The content corpus is authored bilingually
- * (Devanagari + English/romanized fields); Gujarati, Kannada and Telugu renderings
- * are derived at runtime from the Devanagari via script transliteration, and Marathi
+ * (Devanagari + English/romanized fields). When a regional edition is missing,
+ * Gujarati, Kannada and Telugu use script transliteration, and Marathi
  * reads the Devanagari directly (same script). See
  * docs/superpowers/specs/2026-06-13-gujarati-kannada-language-support-design.md and
  * docs/superpowers/specs/2026-11-24-telugu-marathi-language-support-design.md.
  *
  * Which helper to use:
  * - `pick`            — free UI prose (button labels, headings): all six hand-authored.
- * - `contentByLang`   — content-bearing strings (section/chapter titles, verse-pill
- *                       labels, Sanskrit terms): gu/kn/te re-script the Devanagari and
- *                       mr keeps it, which is the correct regional rendering for these.
+ * - `contentByLang`   — exact bilingual label pairs use regionalLabels. Other titles
+ *                       and terms keep their existing regional script rendering.
  * - `verseLinesByLang`— recitation text: gu/kn/te always re-script the Devanagari lines
  *                       and mr keeps them (never the romanization).
  * - `authoredByLang`  — authored content objects (kids stories, comics) that carry
@@ -18,15 +17,16 @@
  *                       text, te to the Hindi text re-scripted into Telugu.
  * - `meaningByLang` / `commentaryByLang` — prose meaning policy (see below).
  *
- * Meaning policy: every reading language renders in its OWN script. Gujarati, Kannada
- * and Telugu show the Hindi meaning re-scripted into their script (Hindi wording in
- * the regional script) unless a verified native translation exists; Marathi shows the
- * Hindi meaning as-is (same script) unless a native `meaningMr` exists. English shows the English meaning. Encoded only here, so when native
- * `meaningGu`/`meaningKn` fields are added later this is the single place to prefer them.
+ * Use verseMeaningByLang with the complete row to retain all authored meanings.
+ * For a missing regional field, Gujarati, Kannada and Telugu use the Hindi gloss
+ * in the selected script, and Marathi uses the Hindi gloss in Devanagari.
  * `meaningSourceLang` reports which language's typography the meaning body should use
  * (now identity — each language styles in its own script).
  */
 
+import { regionalEdition } from './regionalEdition';
+import { regionalParagraphs, regionalText } from './regionalProse';
+import { regionalLabel } from './regionalLabels';
 import type { Lang } from '@/data/gita/language';
 import { verseLinesForDisplay } from './versePresentation';
 import { readableRomanization } from './readableRomanization';
@@ -64,11 +64,11 @@ export function authoredByLang(lang: Lang, s: AuthoredStrings): string {
   return s[lang];
 }
 
-/** Titles, labels, and other content-bearing strings: gu/kn/te/mr derive from the Devanagari. */
+/** Prefer exact authored label pairs. Unlisted titles and terms keep their source wording. */
 export function contentByLang(lang: Lang, hi: string, en: string): string {
   if (lang === 'hi') return hi;
   if (lang === 'en') return en;
-  return transliterateDevanagari(hi, lang);
+  return regionalLabel(lang, hi, en) ?? regionalText(lang, hi, en) ?? transliterateDevanagari(hi, lang);
 }
 
 /**
@@ -83,11 +83,8 @@ export function meaningSourceLang(lang: Lang): Lang {
 export type NativeMeaning = { gu?: string; kn?: string; mr?: string; te?: string };
 
 /**
- * Meaning prose. en stays English; hi stays Hindi. For gu/kn, prefer an authored
- * native translation (`native.gu`/`native.kn`) when present; otherwise fall back to
- * re-scripting the Hindi meaning into that script (transliteration). The native
- * fields are native-only — an absent or empty string falls back, so the app never
- * mistakes a transliterated Hindi meaning for an authored translation.
+ * Select only the requested language's authored meaning. The script fallback
+ * is computed for display and must never be written back into content.
  */
 export function meaningByLang(
   lang: Lang,
@@ -96,20 +93,28 @@ export function meaningByLang(
   native?: NativeMeaning
 ): string {
   if (lang === 'en') return meaningEn;
-  if (lang === 'gu') return native?.gu || transliterateDevanagari(meaningHi, 'gu');
-  if (lang === 'kn') return native?.kn || transliterateDevanagari(meaningHi, 'kn');
-  if (lang === 'te') return native?.te || transliterateDevanagari(meaningHi, 'te');
-  if (lang === 'mr') return native?.mr || meaningHi;
-  return meaningHi; // 'hi'
+  // Some older screens pass static help and error copy to this helper.
+  // Never reinterpret a verse as a label, even when its meaning is missing.
+  if (!native && lang !== 'hi') {
+    const message = regionalLabel(lang, meaningHi, meaningEn) ?? regionalText(lang, meaningHi, meaningEn);
+    if (message !== undefined) return message;
+  }
+  if (lang === 'hi') return meaningHi;
+  return native?.[lang] || regionalEdition(lang, 'meaning', meaningHi, meaningEn)
+    || (lang === 'mr' ? meaningHi : transliterateDevanagari(meaningHi, lang));
 }
 
 /** Commentary paragraphs follow the meaning policy. */
 export function commentaryByLang(
   lang: Lang,
   commentaryHi: readonly string[],
-  commentaryEn: readonly string[]
+  commentaryEn: readonly string[],
+  native?: import('./regionalMeanings').RegionalBody
 ): readonly string[] {
   if (lang === 'en') return commentaryEn;
+  if (lang === 'hi') return commentaryHi;
+  const translated = native?.[lang] ?? regionalParagraphs(lang, commentaryHi, commentaryEn);
+  if (translated?.length) return translated;
   if (isRescriptLang(lang)) return commentaryHi.map((p) => transliterateDevanagari(p, lang));
   return commentaryHi; // 'hi'
 }
@@ -130,4 +135,14 @@ export function verseLinesByLang(
   if (isDevanagariLang(lang)) return deva;
   if (lang === 'en') return readableRomanization(verseLinesForDisplay(latinLines, referenceLabel));
   return deva.map((l) => transliterateDevanagari(l, lang));
+}
+
+/** The visible page, read-aloud and both share formats must select identical prose. */
+export function verseMeaningByLang(
+  lang: Lang,
+  verse: import('./regionalMeanings').RegionalMeanings & { meaningHi?: string; meaningEn?: string }
+): string {
+  return meaningByLang(lang, verse.meaningHi ?? '', verse.meaningEn ?? '', {
+    gu: verse.meaningGu, kn: verse.meaningKn, mr: verse.meaningMr, te: verse.meaningTe,
+  });
 }

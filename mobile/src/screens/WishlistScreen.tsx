@@ -1,10 +1,14 @@
+import {Action,Choices,Label,Sheet,useCopy} from '@/components/study/Panel';
+import {notes,StudyNote,NewCollection} from '@/components/study/StudyNote';
+import {useReadingProgress} from '@/contexts/ReadingProgressContext';
 import { bookmarksReadError } from '@/utils/persistWithRetry';
 import AppIcon from '@/components/AppIcon';
-import React, { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { ActivityIndicator, BackHandler, Modal, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage, type Lang } from '@/data/gita/language';
@@ -20,10 +24,13 @@ import { findJapamMantra } from '@/data/japam';
 import { canonicalSourceId } from '@/data/sourceIdMigration';
 import { titleFontByLang } from '@/utils/langType';
 import { formatVishnuLocation } from '@/data/vishnu-sahasranama';
-import { buildBookmarkTarget, chapterFromBookmark } from '@/navigation/entryRoutes';
-import type { MoreStackParamList } from '@/navigation/types';
+import { buildBookmarkTarget, chapterFromBookmark, navigateToHomeStackTarget } from '@/navigation/entryRoutes';
+import type { HomeStackParamList, MoreStackParamList, TabParamList } from '@/navigation/types';
+import { browseLibraryCopy, emptySavedHint, emptySavedTitle } from '@/data/wishlistCopy';
+import MoreIcon from '@/components/MoreIcon';
 
-type Props = NativeStackScreenProps<MoreStackParamList, 'Wishlist'>;
+type Props = NativeStackScreenProps<MoreStackParamList, 'Wishlist'> |
+  NativeStackScreenProps<HomeStackParamList, 'Wishlist'>;
 
 // Session-only UI preference. Home's settings entry can recreate the More
 // screen after a reader visit; retain its filter without changing saved data.
@@ -74,7 +81,7 @@ function getVerseLabel(bm: BookmarkRef, lang: Lang): string {
   return contentByLang(lang, `श्लोक ${n}`, `Verse ${n}`);
 }
 
-export default function WishlistScreen({ navigation }: Props) {
+export default function WishlistScreen({ navigation, route }: Props) {
   const { colors, typography, spacing, radii } = useTheme();
   const { lang } = useGitaLanguage();
   // null for hi/en → callers fall back to the original font (byte-identical); the
@@ -87,6 +94,20 @@ export default function WishlistScreen({ navigation }: Props) {
   const { bookmarks, isLoading, readFailed, retry, removeBookmark } = useBookmarks();
   const { width } = useWindowDimensions();
   const rootNav = useNavigation<any>();
+  const returnTab = route.params?.returnTab;
+  const goBack = useCallback(() => {
+    const tabs = returnTab ? navigation.getParent<BottomTabNavigationProp<TabParamList>>() : undefined;
+    navigation.goBack();
+    if (returnTab && tabs) tabs.navigate(returnTab);
+  }, [navigation, returnTab]);
+  useFocusEffect(useCallback(() => {
+    if (!returnTab) return;
+    const back = BackHandler.addEventListener('hardwareBackPress', () => {
+      goBack();
+      return true;
+    });
+    return () => back.remove();
+  }, [goBack, returnTab]));
   const [pendingRemoveId, setPendingRemoveId] = useState<string | null>(null);
   const [selectedSource, setSelectedSource] = useState<string | null>(rememberedSource);
   // Group by identity, never translated labels. Map insertion order follows the
@@ -110,8 +131,28 @@ export default function WishlistScreen({ navigation }: Props) {
     if (selectedSource !== activeSource) setSelectedSource(activeSource);
     rememberedSource = activeSource;
   }, [selectedSource, activeSource, isLoading, readFailed]);
-  const visibleBookmarks = activeSource === null ? bookmarks
+  const t=useCopy();
+  const {value:entries,failed}=notes.useData();
+  const [editing,edit]=useState<BookmarkRef>();
+  const [creating,setCreating]=useState(false);
+  const [mode,setMode]=useState(0);
+  const [group,setGroup]=useState('');
+  const {progress}=useReadingProgress();
+  const filtered = activeSource === null ? bookmarks
     : bookmarks.filter((bm) => canonicalSourceId(bm.sourceId) === activeSource);
+  const collection=(bm:BookmarkRef)=>entries?.[bm.id]?.collection||'';
+  const counts=new Map<string,number>();
+  for (const bm of filtered) {
+    const name=collection(bm);
+    counts.set(name,(counts.get(name)??0)+1);
+  }
+  const groups=[...counts.keys()];
+  const activeGroup=groups.includes(group)?group:groups[0];
+  const opened=(bm:BookmarkRef)=>{
+    const last=progress[bm.chapter===undefined?bm.sourceId:bm.sourceId+'::'+bm.chapter];
+    return Math.max(last?.verseIndex===bm.verseIndex?last.updatedAt:0,entries?.[bm.id]?.opened??0);
+  };
+  const visibleBookmarks=mode===1?filtered.filter(b=>collection(b)===activeGroup):mode===2?filtered.filter(opened).sort((a,b)=>opened(b)-opened(a)):filtered;
   const allLabel = pick(lang, { hi: 'सभी', en: 'All', gu: 'બધા', kn: 'ಎಲ್ಲಾ', mr: 'सर्व', te: 'అన్నీ' });
   const filters = [
     { id: null, label: allLabel, count: bookmarks.length },
@@ -123,7 +164,8 @@ export default function WishlistScreen({ navigation }: Props) {
   const handlePress = (bm: BookmarkRef) => {
     const target = buildBookmarkTarget(bm);
     if (!target) return;
-    rootNav.navigate('HomeTab', target);
+    void notes.change(bm.id,old=>({...old,opened:Date.now()})).catch(()=>{});
+    navigateToHomeStackTarget(rootNav, target);
   };
 
   const confirmRemove = () => {
@@ -142,7 +184,7 @@ export default function WishlistScreen({ navigation }: Props) {
       <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
         <View style={[styles.topBar, { paddingHorizontal: spacing.xxl }]}>
           <Pressable
-            onPress={() => navigation.goBack()}
+            onPress={goBack}
             accessibilityRole="button"
             accessibilityLabel={backLabel(lang)}
             hitSlop={16}
@@ -163,7 +205,7 @@ export default function WishlistScreen({ navigation }: Props) {
                 color: colors.ink,
               }}
             >
-              {pick(lang, { hi: 'संग्रह', en: 'Saved Verses', gu: 'સંગ્રહ', kn: 'ಸಂಗ್ರಹ', mr: 'संग्रह', te: 'సంగ్రహం' })}
+              {t('saved')}
             </Text>
             <Text
               style={{
@@ -183,6 +225,15 @@ export default function WishlistScreen({ navigation }: Props) {
           contentContainerStyle={[styles.scroll, { paddingHorizontal: spacing.xxl }]}
           showsVerticalScrollIndicator={false}
         >
+          {!!bookmarks.length&&<View style={{gap:spacing.sm,marginBottom:spacing.sm}}>
+            <Choices items={[allLabel,t('collections'),t('recent')]} selected={mode} choose={setMode}/>
+            {mode===1&&<>
+              <Choices items={groups.map(g=>(g||t('unfiled'))+' · '+counts.get(g))} selected={groups.indexOf(activeGroup)} choose={i=>setGroup(groups[i])}/>
+              <Action testID="new-collection" disabled={!entries} onPress={()=>setCreating(true)}>{'+ '+t('newCollection')}</Action>
+            </>}
+            {mode===2&&!visibleBookmarks.length&&<Label muted>{t('noneRecent')}</Label>}
+            {failed&&<Label>{t('failed')}</Label>}
+          </View>}
           {!isLoading && sources.size > 1 && (
             <ScrollView
               horizontal
@@ -237,16 +288,25 @@ export default function WishlistScreen({ navigation }: Props) {
             </View>
           ) : bookmarks.length === 0 ? (
             <View style={styles.empty}>
-              <Text style={{ fontFamily: typography.readerTitle.fontFamily, fontSize: 24, color: colors.inkMuted, opacity: 0.4 }}>॥</Text>
-              <Text style={{ fontFamily: scriptSerif ?? typography.meaning.fontFamily, fontSize: 15, color: colors.inkMuted, textAlign: 'center', marginTop: 12 }}>
-                {contentByLang(lang, 'अभी तक कोई श्लोक सहेजा नहीं', 'अभी तक कोई श्लोक सहेजा नहीं')}
+              <MoreIcon name="saved" />
+              <Text accessibilityRole="header" style={{ fontFamily: titleFontByLang(lang), color: colors.ink, textAlign: 'center', marginTop: spacing.sm, ...typography.listingTitle }}>
+                {pick(lang, emptySavedTitle)}
               </Text>
-              <Text style={{ fontFamily: fontFamilies.latinItalic, fontSize: 14, color: colors.inkMuted, textAlign: 'center', marginTop: 4 }}>
-                No verses saved yet
+              <Text style={{ ...typography.meaning, fontFamily: scriptSerif ?? typography.meaning.fontFamily, color: colors.inkSoft, textAlign: 'center', marginTop: spacing.xs }}>
+                {pick(lang, emptySavedHint)}
               </Text>
-              <Text style={{ fontFamily: fontFamilies.latinItalic, fontSize: 12, color: colors.inkMuted, textAlign: 'center', marginTop: 8, opacity: 0.6 }}>
-                Tap the ♡ icon while reading to save verses
-              </Text>
+              <Pressable
+                accessibilityRole="button"
+                testID="wishlist-browse-library"
+                onPress={() => navigateToHomeStackTarget(rootNav, { screen: 'ReadingLibrary' })}
+                style={({ pressed }) => [styles.browseLibrary, {
+                  backgroundColor: colors.saffronDeep,
+                  borderRadius: radii.md,
+                  marginTop: spacing.lg,
+                }, pressed && { opacity: 0.8 }]}
+              >
+                <Text style={{ fontFamily: titleFontByLang(lang), color: colors.onPrimary, textAlign: 'center' }}>{pick(lang, browseLibraryCopy)}</Text>
+              </Pressable>
             </View>
           ) : (
             visibleBookmarks.map((bm) => (
@@ -271,6 +331,7 @@ export default function WishlistScreen({ navigation }: Props) {
                     >
                       {contentByLang(lang, bm.previewHi, readableRomanization([bm.previewEn])[0])}
                     </Text>
+                    {!!collection(bm)&&<Text numberOfLines={1} style={{color:colors.saffronDeep}}>{collection(bm)}</Text>}
                     <View style={styles.bmMeta}>
                       <View style={[styles.bmPillWrap, { backgroundColor: 'rgba(184, 98, 27, 0.14)' }]}>
                         <Text style={[styles.bmPillText, { color: colors.saffronDeep }]}>
@@ -282,6 +343,12 @@ export default function WishlistScreen({ navigation }: Props) {
                       </Text>
                     </View>
                   </View>
+                </Pressable>
+                <Pressable
+                  accessibilityRole="button" testID={`edit-note-${bm.id}`} accessibilityLabel={t('private')+' · '+getVerseLabel(bm,lang)}
+                  onPress={()=>edit(bm)} style={{minWidth:44,minHeight:48,alignItems:'center',justifyContent:'center'}}>
+                  <AppIcon name="edit" size={20} color={colors.saffronDeep}/>
+                  {!!entries?.[bm.id]?.text&&<Text style={{fontSize:10,color:colors.saffronDeep,textAlign:'center',maxWidth:76}}>{t('private')}</Text>}
                 </Pressable>
                 <Pressable
                   testID={`remove-saved-${bm.id}`}
@@ -300,6 +367,8 @@ export default function WishlistScreen({ navigation }: Props) {
         </ScrollView>
       </SafeAreaView>
 
+      {creating&&<NewCollection items={filtered} close={()=>setCreating(false)} created={name=>{setGroup(name);setCreating(false)}}/>}
+      {editing&&<Sheet fullScreen title={t('private')} close={()=>edit(undefined)}><StudyNote reference={getSourceLabel(editing,lang)+' · '+getVerseLabel(editing,lang)} bookmark={editing} close={()=>edit(undefined)} open={handlePress}/></Sheet>}
       <Modal
         visible={pendingRemoveId !== null}
         transparent
@@ -332,7 +401,7 @@ export default function WishlistScreen({ navigation }: Props) {
                 hi: 'यह श्लोक विशलिस्ट से हटा दिया जायेगा।',
                 en: 'This verse will be removed from your wishlist.',
                 gu: 'આ શ્લોક તમારી વિશલિસ્ટમાંથી દૂર કરવામાં આવશે.',
-                kn: 'ಈ ಶ್ಲೋಕವನ್ನು ನಿಮ್ಮ ವಿಶ್‌ಲಿಸ್ಟ್‌ನಿಂದ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ.',
+                kn: 'ಈ ಶ್ಲೋಕವನ್ನು ನಿಮ್ಮ ವಿಶ್‌ಲಿಸ್ಟ್‌ನಿಂದ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ.',
                 mr: 'हा श्लोक तुमच्या विशलिस्टमधून काढला जाईल.',
                 te: 'ఈ శ్లోకం మీ విష్‌లిస్ట్ నుండి తొలగించబడుతుంది.',
               })}
@@ -370,6 +439,7 @@ export default function WishlistScreen({ navigation }: Props) {
 }
 
 const styles = StyleSheet.create({
+  browseLibrary: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 16, paddingVertical: 8 },
   filterRail: { flexGrow: 0 },
   filters: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingBottom: 4 },
   filterChip: { minHeight: 44, minWidth: 44, borderWidth: 1, paddingHorizontal: 14, paddingVertical: 8, justifyContent: 'center' },

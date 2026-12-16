@@ -294,3 +294,34 @@ test('legacy aarti and canonical keys keep the latest saved page', async () => {
   expect(JSON.parse(mockStore[STORAGE_KEY])).toEqual({ [sourceId]: recent });
   act(() => tree.unmount());
 });
+
+test('Manas excerpt final page migrates once to its canonical placement, preserving timestamps', async () => {
+  const old = { sourceId: 'ramcharitmanas', chapter: 1, verseIndex: 18, updatedAt: 100 };
+  mockStore[STORAGE_KEY] = JSON.stringify({ 'ramcharitmanas::1': old });
+  const tree = await mountAndHydrate();
+  expect(captured.getProgress(old.sourceId)).toEqual({ ...old, chapter: 2, verseIndex: 44 });
+  expect(captured.getChapterProgress(old.sourceId, 1)).toBeFalsy();
+  await act(async () => tree.unmount());
+  const second = await mountAndHydrate();
+  expect(captured.getChapterProgress(old.sourceId, 2)?.verseIndex).toBe(44);
+  await act(async () => second.unmount());
+});
+
+test('a saved verse from the excerpt opens the corresponding chaupai and keeps its preview', async () => {
+  const { BookmarksProvider, useBookmarks } = require('../BookmarksContext') as typeof import('../BookmarksContext');
+  const old = {
+    id: 'ramcharitmanas:1:18', sourceId: 'ramcharitmanas', chapter: 1, verseIndex: 18, savedAt: 123,
+    previewHi: 'सिय राममय सब जग जानी।', previewEn: 'Siya raamamay sab jag jaanee',
+  };
+  mockStore['@vedansh/bookmarks'] = JSON.stringify([old]);
+  let saved!: ReturnType<typeof useBookmarks>;
+  function Saved() { saved = useBookmarks(); return null; }
+  let tree!: TestRenderer.ReactTestRenderer;
+  await act(async () => {
+    tree = TestRenderer.create(<BookmarksProvider><Saved /></BookmarksProvider>);
+  });
+  await flush();
+  expect(saved.bookmarks).toEqual([{ ...old, id: 'ramcharitmanas:2:44', chapter: 2, verseIndex: 44 }]);
+  expect(saved.isBookmarked('ramcharitmanas:2:44')).toBe(true);
+  await act(async () => tree.unmount());
+});

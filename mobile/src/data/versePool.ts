@@ -1,6 +1,7 @@
+import { regionalMeanings } from '@/utils/regionalMeanings';
 import { library } from './texts';
 import { getGitaChapter, gitaChaptersManifest } from './gita';
-import { BHAGAVATAM_ID, bhagavatamChaptersManifest, getBhagavatamChapter } from './bhagavatam';
+import { BHAGAVATAM_ID, bhagavatamSelections, getBhagavatamChapter, getBhagavatamVerseReference } from './bhagavatam';
 import { getSundarkandChapter, sundarkandChaptersManifest } from './sundarkand';
 import { getShivaStrotamChapter, shivaStrotamChaptersManifest } from './shiva-strotam';
 import { getDurgaStotramChapter, durgaStotramChaptersManifest } from './durga-stotram';
@@ -25,6 +26,10 @@ export type UniformVerse = {
   textEn: string[];
   meaningHi: string;
   meaningEn: string;
+  meaningGu?: string;
+  meaningKn?: string;
+  meaningMr?: string;
+  meaningTe?: string;
   labelHi?: string;
   labelEn?: string;
 };
@@ -53,6 +58,10 @@ type ShlokaVerse = {
   linesEn: string[];
   meaningHi: string;
   meaningEn: string;
+  meaningGu?: string;
+  meaningKn?: string;
+  meaningMr?: string;
+  meaningTe?: string;
 };
 type ShlokaChapter = { chapter: number; verses: ShlokaVerse[] };
 type ShlokaSource = {
@@ -68,6 +77,10 @@ type PadaVerse = {
   linesEn: string[];
   meaningHi: string;
   meaningEn: string;
+  meaningGu?: string;
+  meaningKn?: string;
+  meaningMr?: string;
+  meaningTe?: string;
 };
 type PadaChapter = { chapter: number; verses: PadaVerse[] };
 type PadaSource = {
@@ -96,6 +109,7 @@ const GITA_ID = 'bhagavad-gita';
  * thousand-name recitation chapter (a chapter-level hold-out, below).
  */
 export const DAILY_POOL_EXCLUDED_SOURCES: ReadonlySet<string> = new Set<string>([
+  'lalita-sahasranama', // Continuous thousand-name recitation, as in the Vishnu core.
   'ganesha-kavacham',
   'shiva-kavacham',
   'durga-devi-kavacham',
@@ -185,6 +199,7 @@ function commentaryVerse(chapterNumber: number, verseIndex: number, sourceId: st
     textEn: verse.transliteration,
     meaningHi: verse.meaningHi,
     meaningEn: verse.meaningEn,
+    ...regionalMeanings(verse),
     labelHi: `श्लोक ${reference}`,
     labelEn: `Shloka ${reference}`,
   };
@@ -203,6 +218,7 @@ function shlokaVerse(src: ShlokaSource, chapterNumber: number, verseIndex: numbe
     textEn: verse.linesEn,
     meaningHi: verse.meaningHi,
     meaningEn: verse.meaningEn,
+    ...regionalMeanings(verse),
     labelHi: `श्लोक ${chapterNumber}.${verse.number}`,
     labelEn: `Shloka ${chapterNumber}.${verse.number}`,
   };
@@ -221,6 +237,7 @@ function padaVerse(src: PadaSource, chapterNumber: number, verseIndex: number): 
     textEn: verse.linesEn,
     meaningHi: verse.meaningHi,
     meaningEn: verse.meaningEn,
+    ...regionalMeanings(verse),
     labelHi: verse.labelHi,
     labelEn: verse.labelEn,
   };
@@ -294,6 +311,7 @@ function buildPoolSegments(): PoolSegment[] {
         textEn: verse.linesEn,
         meaningHi: verse.meaningHi,
         meaningEn: verse.meaningEn,
+        ...regionalMeanings(verse),
         labelHi: verse.labelHi,
         labelEn: verse.labelEn,
       };
@@ -344,6 +362,7 @@ function buildPoolSegments(): PoolSegment[] {
         textEn: verse.linesEn,
         meaningHi: verse.meaningHi,
         meaningEn: verse.meaningEn,
+        ...regionalMeanings(verse),
         labelHi: verse.labelHi,
         labelEn: verse.labelEn,
       };
@@ -372,7 +391,7 @@ function buildPoolSegments(): PoolSegment[] {
   );
 
   if (isActive(BHAGAVATAM_ID)) {
-    for (const reading of bhagavatamChaptersManifest) {
+    for (const reading of bhagavatamSelections) {
       const getAt = (index: number) => commentaryVerse(reading.chapter, index, BHAGAVATAM_ID);
       segments.push({
         sourceId: BHAGAVATAM_ID,
@@ -471,6 +490,11 @@ export function findVerse(
   verseIndex: number,
   chapter?: number
 ): UniformVerse | null {
+  // Direct lookups include the whole edition. Daily Bhakti uses the curated readings.
+  if (sourceId === BHAGAVATAM_ID && chapter && chapter > bhagavatamSelections.length) {
+    return isActive(sourceId) && getBhagavatamVerseReference(chapter, verseIndex)
+      ? commentaryVerse(chapter, verseIndex, sourceId) : null;
+  }
   for (const segment of segments()) {
     if (segment.sourceId !== sourceId) continue;
     const verse = segment.find(verseIndex, chapter);

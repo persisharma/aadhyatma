@@ -4,7 +4,8 @@ import AutoSlideScrollView from '@/components/AutoSlideScrollView';
 import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
 import type { KathaContentSection } from '@/panchang/types';
-import { contentByLang, commentaryByLang } from '@/utils/localize';
+import { kathaTitle, kathaParagraphs } from '@/panchang/kathaLanguage';
+import { contentByLang } from '@/utils/localize';
 import { scriptTitleFont, meaningToken, pillTextStyle } from '@/utils/langType';
 import ProseReadingCard from './ProseReadingCard';
 import ProseParagraph from './ProseParagraph';
@@ -34,8 +35,8 @@ export default function KathaSectionPage({ section, index, total, width, pillHi 
   const { colors, typography, radii, spacing } = useTheme();
   const { lang } = useGitaLanguage();
 
-  const title = contentByLang(lang, section.titleHi, section.titleEn);
-  const body = commentaryByLang(lang, section.bodyHi, section.bodyEn);
+  const title = kathaTitle(lang, section);
+  const body = kathaParagraphs(lang, section);
   const pillText = contentByLang(lang, `${pillHi} · ${index + 1}/${total}`, `${pillEn} · ${index + 1}/${total}`);
 
   const meaning = meaningToken(lang, typography);

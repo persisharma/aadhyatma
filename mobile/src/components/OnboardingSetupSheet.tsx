@@ -31,6 +31,7 @@ import { hasWidgetHost, readConfiguredWidgets } from '@/widgets/native';
 import { loadNudgeRecord, nudgeSnapshot, startWidgetPinFlow, updateNudge } from './widgetNudgeStore';
 import { nudgeWidgets, widgetAddedPatch } from './dailyBhaktiNudgeView';
 import { WidgetHowToBody } from './DailyBhaktiNudge';
+import { fontScaleFactor } from '@/theme/fontScale';
 import QuietCompanionSheet from './QuietCompanionSheet';
 import TimeStepper from './TimeStepper';
 import type { TimeOfDay } from '@/notifications/pure';
@@ -82,7 +83,11 @@ export default function OnboardingSetupSheet() {
         }
       })
       .catch(() => {
-        if (active) setVisible(true);
+        if (active) {
+          setupLoaded.current = true;
+          setChoice(location);
+          setVisible(true);
+        }
       });
     return () => {
       active = false;
@@ -93,7 +98,7 @@ export default function OnboardingSetupSheet() {
     let epoch = 0;
     const refresh = () => {
       const id = ++epoch;
-      void readConfiguredWidgets().then(result => { if (id === epoch) setConfigured(result); });
+      void readConfiguredWidgets().then(result => { if (id === epoch) setConfigured(result); }).catch(() => { if (id === epoch) setConfigured(null); });
     };
     refresh();
     const sub = AppState.addEventListener('change', s => { if (s === 'active') refresh(); });
@@ -119,9 +124,16 @@ export default function OnboardingSetupSheet() {
     completeRef.current = false;
     try {
       if (Platform.OS === 'ios') await startMetaAppEvents();
+    } catch {
+      // Optional analytics must never prevent completion of setup.
     } finally {
-      await markOnboardingSetupCompleted();
-      setBusy(false);
+      try {
+        await markOnboardingSetupCompleted();
+      } catch {
+        if (mounted.current) setVisible(true);
+      } finally {
+        if (mounted.current) setBusy(false);
+      }
     }
   }
   async function next() {
@@ -180,20 +192,22 @@ export default function OnboardingSetupSheet() {
     setBusy(true);
     try {
       if (step === 'widgets') {
-        await updateNudge({ widgetDismissedAt: Date.now() });
+        await updateNudge({ widgetDismissedAt: Date.now() }).catch(() => undefined);
         if (mounted.current) await go(3);
         return;
       }
       if (!prefs.dailyVerseEnabled && !prefs.festiveRemindersEnabled) await declineReminders();
       declineLaunchReminder();
       if (mounted.current) finish();
+    } catch {
+      if (mounted.current) setError(q(lang, 'scheduleFailed'));
     } finally {
       nextPending.current = false;
       if (mounted.current) setBusy(false);
     }
   }
   const body = scriptBodyFont(lang, typography.cardHindi.fontFamily),
-    factor = scale === 'L' ? 1.15 : 1;
+    factor = fontScaleFactor(scale);
   const para = {
     fontFamily: body,
     fontSize: 15 * factor,
@@ -254,9 +268,7 @@ export default function OnboardingSetupSheet() {
       }}
       busy={busy || (step === 3 && isLoading)}
       meta={
-        step === 1
-          ? q(lang, 'settings')
-          : step === 3 && permissionStatus !== 'granted' && canAskAgain
+        step === 3 && permissionStatus !== 'granted' && canAskAgain
             ? q(lang, 'os')
             : undefined
       }
@@ -373,6 +385,17 @@ export default function OnboardingSetupSheet() {
               </Pressable>
             ))}
           </View>
+          <Text
+            testID="setup-reading-preview"
+            accessibilityLiveRegion="polite"
+            style={{ fontFamily: body, color: colors.ink, textAlign: 'center', marginTop: 12,
+              fontSize: 20 * factor, lineHeight: 34 * factor }}
+          >
+            {({
+              hi: 'आज का पाठ पढ़ें।', en: 'Read today’s passage.', gu: 'આજનો પાઠ વાંચો.',
+              kn: 'ಇಂದಿನ ಪಾಠ ಓದಿ.', mr: 'आजचा पाठ वाचा.', te: 'నేటి పాఠం చదవండి.',
+            })[lang]}
+          </Text>
         </>
       ) : step === 2 ? (
         <>

@@ -139,6 +139,11 @@ export const discoveryMeta: Readonly<Record<string, DiscoveryMeta>> = {
     bestTime: 'any',
     source: 'Valmiki Ramayan, Yuddha Kanda. Sanskrit Documents 31-verse reading with original Vedansh meanings.',
   },
+  'lalita-sahasranama': {
+    purposes: ['devotion'],
+    bestTime: 'any',
+    source: 'Lalitopākhyāna, Brahmāṇḍa Purāṇa. Editions and variant readings are recorded in stuti/lalita-sahasranama.json.',
+  },
   'gopala-stotram': {
     purposes: ['devotion'],
     bestTime: 'any',
@@ -279,7 +284,7 @@ export const discoveryMeta: Readonly<Record<string, DiscoveryMeta>> = {
   'srimad-bhagavatam': {
     purposes: ['knowledge', 'devotion'],
     bestTime: 'any',
-    source: `${SOURCE_BUNDLED} Selected Bhāgavatapurāṇa verses with original explanations.`,
+    source: `${SOURCE_BUNDLED} Sanskrit Bhāgavatapurāṇa and selected verses with original explanations.`,
   },
   'katha-vachan': {
     purposes: ['knowledge', 'peace', 'devotion'],

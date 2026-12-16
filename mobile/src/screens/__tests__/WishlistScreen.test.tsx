@@ -1,19 +1,25 @@
 import React from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
-import { ActivityIndicator, Modal, StyleSheet, Text } from 'react-native';
+import { ActivityIndicator, BackHandler, Modal, StyleSheet, Text } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { BookmarksProvider, useBookmarks, type BookmarkRef } from '@/contexts/BookmarksContext';
 import { FontScaleProvider } from '@/contexts/FontScaleContext';
 import { ThemeProvider } from '@/theme/ThemeContext';
 import { GitaLanguageProvider, useGitaLanguage, type Lang } from '@/data/gita/language';
 import { aartiIdByIndex } from '@/data/aarti/ids';
+import { browseLibraryCopy, emptySavedHint, emptySavedTitle } from '@/data/wishlistCopy';
+import type { WishlistReturnTab } from '@/navigation/types';
 import { contentByLang } from '@/utils/localize';
 import { titleFontByLang } from '@/utils/langType';
 import WishlistScreen from '../WishlistScreen';
 
 const mockNavigate = jest.fn();
-jest.mock('@react-navigation/native', () => ({ useNavigation: () => ({ navigate: mockNavigate }) }));
-jest.mock('react-native-safe-area-context', () => ({ SafeAreaView: 'SafeAreaView' }));
+const mockGetState = jest.fn();
+jest.mock('@react-navigation/native', () => ({
+  useNavigation: () => ({ navigate: mockNavigate, getState: mockGetState }),
+  useFocusEffect: (effect: React.EffectCallback) => require('react').useEffect(effect, [effect]),
+}));
+jest.mock('react-native-safe-area-context', () => ({ SafeAreaView: 'SafeAreaView', SafeAreaInsetsContext: require('react').createContext(null) }));
 const KEY = '@vedansh/bookmarks';
 const saved = (sourceId: string, verseIndex: number, chapter?: number): BookmarkRef => ({
   id: `${sourceId}:${chapter ?? 1}:${verseIndex}`, sourceId, verseIndex, chapter,
@@ -24,9 +30,10 @@ const mixed = [saved('hanuman-chalisa', 2), saved('bhagavad-gita', 8, 2),
 let store: ReturnType<typeof useBookmarks>;
 let language: ReturnType<typeof useGitaLanguage>;
 function Probe() { store = useBookmarks(); language = useGitaLanguage(); return null; }
-const navigation = { goBack: jest.fn() };
+const navigateTab = jest.fn();
+const navigation = { goBack: jest.fn(), getParent: () => ({ navigate: navigateTab }) };
 let trees: TestRenderer.ReactTestRenderer[] = [];
-async function mount(items: BookmarkRef[] | undefined, lang: Lang = 'en', size = 'M') {
+async function mount(items: BookmarkRef[] | undefined, lang: Lang = 'en', size = 'M', returnTab?: WishlistReturnTab) {
   if (items) await AsyncStorage.setItem(KEY, JSON.stringify(items));
   await AsyncStorage.setItem('@vedansh/font-scale', size);
   let tree!: TestRenderer.ReactTestRenderer;
@@ -34,7 +41,7 @@ async function mount(items: BookmarkRef[] | undefined, lang: Lang = 'en', size =
     tree = TestRenderer.create(
       <FontScaleProvider><ThemeProvider><GitaLanguageProvider initialLang={lang}>
         <BookmarksProvider><Probe /><WishlistScreen navigation={navigation as never}
-          route={{ key: 'Wishlist', name: 'Wishlist' }} /></BookmarksProvider>
+          route={{ key: 'Wishlist', name: 'Wishlist', params: returnTab ? { returnTab } : undefined }} /></BookmarksProvider>
       </GitaLanguageProvider></ThemeProvider></FontScaleProvider>
     );
   });
@@ -52,7 +59,7 @@ const filters = (tree: TestRenderer.ReactTestRenderer) => [...new Set(controls(t
 const press = (node: TestRenderer.ReactTestInstance) => act(() => node.props.onPress());
 const button = (tree: TestRenderer.ReactTestRenderer, label: string) => tree.root.findAll(
   (n) => n.props.accessibilityLabel === label && typeof n.props.onPress === 'function')[0];
-beforeEach(async () => { await AsyncStorage.clear(); jest.clearAllMocks(); });
+beforeEach(async () => { await AsyncStorage.clear(); jest.clearAllMocks(); mockGetState.mockReturnValue(undefined); });
 afterEach(() => {
   for (const tree of trees) {
     const all = control(tree, 'saved-source-all');
@@ -121,6 +128,41 @@ test.each([{ items: [] }, { items: [mixed[0]] }, { items: [mixed[1], mixed[3]] }
     expect(filters(tree)).toHaveLength(0);
     expect(rows(tree)).toHaveLength(items.length);
   });
+
+test.each(['hi', 'en', 'gu', 'kn', 'mr', 'te'] as Lang[])('empty Wishlist offers localized Library access in %s', async (lang) => {
+  mockGetState.mockReturnValue({ routeNames: ['Home', 'ReadingLibrary', 'Wishlist'] });
+  const tree = await mount([], lang, 'L');
+  const texts = tree.root.findAllByType(Text).map(node => node.props.children);
+  expect(texts).toContain(emptySavedTitle[lang]);
+  expect(texts).toContain(emptySavedHint[lang]);
+  const browse = control(tree, 'wishlist-browse-library');
+  expect(browse.findByType(Text).props.children).toBe(browseLibraryCopy[lang]);
+  expect(StyleSheet.flatten(browse.props.style({ pressed: false })).minHeight).toBe(44);
+  press(browse);
+  expect(mockNavigate).toHaveBeenCalledWith('ReadingLibrary', undefined);
+});
+
+test('Browse library from Settings targets the existing Home library', async () => {
+  const tree = await mount([]);
+  press(control(tree, 'wishlist-browse-library'));
+  expect(mockNavigate).toHaveBeenCalledWith('HomeTab', { screen: 'ReadingLibrary', params: undefined });
+});
+
+test('software and Android hardware back restore the tab where the verse was saved', async () => {
+  const hardwareBack = jest.spyOn(BackHandler, 'addEventListener');
+  try {
+    const tree = await mount(mixed, 'en', 'M', 'DailyBhaktiTab');
+    press(button(tree, 'Back'));
+    expect(navigation.goBack).toHaveBeenCalledTimes(1);
+    expect(navigateTab).toHaveBeenLastCalledWith('DailyBhaktiTab');
+    const listener = hardwareBack.mock.calls.find(([event]) => event === 'hardwareBackPress')?.[1];
+    expect(listener?.()).toBe(true);
+    expect(navigation.goBack).toHaveBeenCalledTimes(2);
+    expect(navigateTab).toHaveBeenLastCalledWith('DailyBhaktiTab');
+  } finally {
+    hardwareBack.mockRestore();
+  }
+});
 
 test('collapsing to one source resets selection before another source is later added', async () => {
   const tree = await mount([mixed[0], mixed[1]]);
@@ -282,4 +324,32 @@ test('migration retains the newest canonical duplicate and its list position', a
   await mount([legacy, mixed[0], canonical]);
   expect(store.bookmarks).toEqual([canonical, mixed[0]]);
   expect(JSON.parse((await AsyncStorage.getItem(KEY))!)).toEqual(store.bookmarks);
+});
+
+test('a private note and collection are separate from the saved verse payload',async()=>{
+ const tree=await mount(mixed);
+ const row=mixed[1];
+ press(control(tree,'edit-note-'+row.id));
+ act(()=>tree.root.findByProps({testID:'private-text'}).props.onChangeText('My reflection'));
+ act(()=>tree.root.findByProps({testID:'edit-note-collection'}).props.onPress());
+ act(()=>tree.root.findByProps({testID:'private-collection'}).props.onChangeText('Karma yoga'));
+ await act(async()=>{tree.root.findByProps({testID:'save-private-note'}).props.onPress()});
+ expect((await AsyncStorage.getItem(KEY))).not.toContain('My reflection');
+ expect(JSON.parse((await AsyncStorage.getItem('@vedansh/private-study-v1'))!)[row.id]).toMatchObject({text:'My reflection',collection:'Karma yoga'});
+ expect(tree.root.findAllByProps({testID:'private-text'})).toHaveLength(0);
+});
+
+test('create a collection directly, keep its private note and filter by the selected verse',async()=>{
+ const tree=await mount(mixed);
+ const row=mixed[1];
+ const modes=tree.root.findAll(n=>n.props.items?.[1]==='Collections'&&n.props.choose)[0];
+ act(()=>modes.props.choose(1));
+ press(control(tree,'new-collection'));
+ expect(control(tree,'create-collection').props.disabled).toBe(true);
+ act(()=>tree.root.findByProps({testID:'collection-name'}).props.onChangeText(' Bhakti '));
+ press(control(tree,'collect-'+row.id));
+ await act(async()=>{control(tree,'create-collection').props.onPress()});
+ expect(JSON.parse((await AsyncStorage.getItem('@vedansh/private-study-v1'))!)[row.id].collection).toBe('Bhakti');
+ expect(rows(tree)).toHaveLength(1);
+ expect((await AsyncStorage.getItem(KEY))).not.toContain('Bhakti');
 });

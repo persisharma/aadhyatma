@@ -1,3 +1,13 @@
+import { FileTextIcon } from 'phosphor-react-native/src/icons/FileText';
+import { CheckCircleIcon } from 'phosphor-react-native/src/icons/CheckCircle';
+import { ArrowsClockwiseIcon } from 'phosphor-react-native/src/icons/ArrowsClockwise';
+import { ArrowRightIcon } from 'phosphor-react-native/src/icons/ArrowRight';
+import { DownloadSimpleIcon } from 'phosphor-react-native/src/icons/DownloadSimple';
+import { CopyIcon } from 'phosphor-react-native/src/icons/Copy';
+import { LockSimpleIcon } from 'phosphor-react-native/src/icons/LockSimple';
+import { LinkSimpleIcon } from 'phosphor-react-native/src/icons/LinkSimple';
+import { FolderSimpleIcon } from 'phosphor-react-native/src/icons/FolderSimple';
+import { DeviceMobileIcon } from 'phosphor-react-native/src/icons/DeviceMobile';
 import React from 'react';
 import { View } from 'react-native';
 import { CheckIcon } from 'phosphor-react-native/src/icons/Check';
@@ -58,6 +68,7 @@ import { FlagPennantIcon } from 'phosphor-react-native/src/icons/FlagPennant';
 import { BirdIcon } from 'phosphor-react-native/src/icons/Bird';
 import { SparkleIcon } from 'phosphor-react-native/src/icons/Sparkle';
 import { GearSixIcon } from 'phosphor-react-native/src/icons/GearSix';
+import { ListIcon } from 'phosphor-react-native/src/icons/List';
 import { ChatTextIcon } from 'phosphor-react-native/src/icons/ChatText';
 import { PencilSimpleIcon } from 'phosphor-react-native/src/icons/PencilSimple';
 import { TargetIcon } from 'phosphor-react-native/src/icons/Target';
@@ -70,6 +81,16 @@ import { MinusIcon } from 'phosphor-react-native/src/icons/Minus';
 
 // Direct imports keep the full icon catalogue out of the launch bundle.
 const icons = {
+  file: FileTextIcon,
+  verified: CheckCircleIcon,
+  retry: ArrowsClockwiseIcon,
+  forward: ArrowRightIcon,
+  download: DownloadSimpleIcon,
+  copy: CopyIcon,
+  lock: LockSimpleIcon,
+  link: LinkSimpleIcon,
+  folder: FolderSimpleIcon,
+  phone: DeviceMobileIcon,
   check: CheckIcon,
   location: MapPinIcon,
   search: MagnifyingGlassIcon,
@@ -93,6 +114,7 @@ const icons = {
   calendar: SunHorizonIcon,
   more: DotsThreeIcon,
   settings: GearSixIcon,
+  menu: ListIcon,
   bell: BellIcon,
   'bell-off': BellSlashIcon,
   alarm: AlarmIcon,

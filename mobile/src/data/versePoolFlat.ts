@@ -1,3 +1,4 @@
+import { regionalMeanings } from '@/utils/regionalMeanings';
 import * as verseCounts from './verseCounts';
 import type { PoolSegment, UniformVerse } from './versePool';
 
@@ -20,6 +21,10 @@ type FlatVerse = {
   linesEn: string[];
   meaningHi: string;
   meaningEn: string;
+  meaningGu?: string;
+  meaningKn?: string;
+  meaningMr?: string;
+  meaningTe?: string;
 };
 type FlatSource = {
   id: string;
@@ -125,6 +130,7 @@ export function flatPoolSegments({ isActive, nameHi, nameEn }: LibraryLookup): P
         textEn: verse.linesEn,
         meaningHi: verse.meaningHi,
         meaningEn: verse.meaningEn,
+        ...regionalMeanings(verse),
         labelHi: verse.labelHi,
         labelEn: verse.labelEn,
       };

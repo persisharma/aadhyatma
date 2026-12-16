@@ -1,3 +1,4 @@
+import { regionalMeanings } from '@/utils/regionalMeanings';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
@@ -203,7 +204,7 @@ function LoadedReader({ chapter, navigation, route }: Props & { chapter: Valmiki
   const { colors } = useTheme();
   const { lang } = useGitaLanguage();
   const { addBookmark, removeBookmark, isBookmarked, bookmarks } = useBookmarks();
-  const { setProgress } = useReadingProgress(route.params?.initialIndex ?? 0);
+  const { setProgress } = useReadingProgress(route.params?.initialIndex ?? 0, route.params?.openedBeforeHydration);
   const { share, busy: shareBusy } = useShare();
   const { width } = useWindowDimensions();
 
@@ -444,6 +445,7 @@ function LoadedReader({ chapter, navigation, route }: Props & { chapter: Valmiki
                           share(
                             {
                               sourceId: SOURCE_ID,
+                              chapter: chapter.chapter,
                               verseIndex: verseIdx,
                               stanza: item.stanza,
                               sectionNameHi: chapter.titleHi,
@@ -454,6 +456,7 @@ function LoadedReader({ chapter, navigation, route }: Props & { chapter: Valmiki
                               linesEn: [...item.linesEn],
                               meaningHi: item.meaningHi,
                               meaningEn: item.meaningEn,
+                              ...regionalMeanings(item),
                             },
                             lang
                           );

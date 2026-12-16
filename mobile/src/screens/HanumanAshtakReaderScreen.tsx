@@ -1,3 +1,4 @@
+import { regionalMeanings } from '@/utils/regionalMeanings';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, NativeScrollEvent, NativeSyntheticEvent, StyleSheet, View, useWindowDimensions, type ViewToken } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -169,6 +170,7 @@ export default function HanumanAshtakReaderScreen({ navigation, route }: Props) 
                         share(
                           {
                             sourceId: 'hanuman-ashtak',
+                            chapter: chapter.chapter,
                             verseIndex: index,
                             sectionNameHi: chapter.titleHi,
                             sectionNameEn: chapter.titleEn,
@@ -178,6 +180,7 @@ export default function HanumanAshtakReaderScreen({ navigation, route }: Props) 
                             linesEn: [...item.linesEn],
                             meaningHi: item.meaningHi,
                             meaningEn: item.meaningEn,
+                            ...regionalMeanings(item),
                           },
                           lang
                         );

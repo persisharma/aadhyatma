@@ -112,7 +112,7 @@ export type ObservanceRelativeRule = 'friday-before-purnima';
  *   and Ekadashi have their own multi-clause rules below.
  * - `chandrodaya` — the tithi running at MOONRISE. Correct for vrats whose
  *   defining act is the evening moon that ends the fast: Sankashti Chaturthi,
- *   Karwa Chauth, Bahula Chaturthi. Their tithi typically begins mid-morning
+ *   Karwa Chauth, Bhadwa Chauth. Their tithi typically begins mid-morning
  *   and ends before the next day's mid-morning, so the sunrise answer names
  *   the day AFTER the night on which the vrat is actually kept.
  * - `madhyahna` — the tithi running at MIDDAY (the sunrise–sunset midpoint).
@@ -130,14 +130,9 @@ export type ObservanceRelativeRule = 'friday-before-purnima';
  *   Dussehra (Vijayadashami's aparajita puja / vijay muhurat): 2026's dashami
  *   opens 20 Oct 12:50 PM, so udaya said 21 Oct against Drik's 20 Oct.
  * - `pradosh` — the tithi running in the EVENING (midpoint of the first three
- *   of the night's fifteen muhurtas). Diwali's Lakshmi Puja, the monthly
- *   Pradosh vrat, Bachh Baras.
- * - `pradosh-window` — like `pradosh` but the tithi need only prevail SOMEWHERE
- *   inside the pradosh kaal (sunset → +3 muhurtas, i.e. +0.2 of the night), not
- *   at its midpoint instant. Dhanteras, whose Trayodashi can open late in that
- *   window: 2028's opens 15 Oct 7:17 PM, two minutes after the midpoint sample
- *   but well before the ~8:24 PM close, so the plain instant dropped to 16 Oct
- *   while Drik keeps the 15th.
+ *   of the night's fifteen muhurtas). Diwali's Lakshmi Puja and Bachh Baras.
+ * - `pradosh-vrat`, `pradosh-window`, `ahoi` and `purvahna-first` use
+ *   distinct intervals in specialDayRules.ts (RULEBOOK §23.21).
  * - `nishita` — the tithi running at MIDNIGHT (midpoint of sunset and the next
  *   sunrise). Maha Shivaratri, Masik Shivaratri, Sharad Purnima / Kojagara.
  * - `ratri` — pradosh first; when the tithi covers no day's pradosh (it opens
@@ -156,30 +151,18 @@ export type ObservanceRelativeRule = 'friday-before-purnima';
  *   third morning muhurta (purvahna, Akshaya Tritiya) the tithi covers. When no
  *   day's instant is covered, sunset-last falls back to the sunrise day and
  *   purvahna to the day the tithi opened — see `tithiAtDayFraction`.
- * - `purvahna-first` — the tithi running at PURVAHNA (the forenoon, 0.2 of the
- *   daylight span), FIRST of two. Vasant Panchami's नीराजन/सरस्वती पूजा is a
- *   forenoon rite and Drik's own nirnaya is "Panchami prevailing at purvahna,
- *   the earlier day when it spans two" — so unlike `purvahna` (Akshaya Tritiya,
- *   later day) this keeps the first. 2028: panchami 31 Jan 7:15 AM → 1 Feb
- *   9:28 AM covers purvahna on both days, so purvahna-last/udaya read 1 Feb
- *   against Drik's 31 Jan.
- * - `aparahna-first` — the tithi running at APARAHNA, FIRST of two (contrast
- *   `aparahna`, which spans-covers with the later tie-break for darsha/shraddha
- *   rites). Durva Ashtami's दूर्वा-गणेश पूजा is an afternoon rite taken on the
- *   earlier day: 2026 ashtami opens 18 Sep (present at that afternoon) and runs
- *   to 19 Sep sunrise, so udaya read 19 Sep against Drik's 18 Sep.
  *
  * Every rule's choice is pinned against published dates by
  * `scripts/verify-observances.mts`, which FAILS on a ±1-day shift — a wrong
  * convention can no longer pass as a documented warning.
  */
 export type ObservanceDayRule =
-  | 'udaya' | 'chandrodaya' | 'madhyahna' | 'aparahna' | 'pradosh' | 'pradosh-window' | 'nishita' | 'ratri' | 'pradosh-next'
-  | 'sunset' | 'sunset-last' | 'purvahna' | 'purvahna-first' | 'aparahna-first'
+  | 'udaya' | 'chandrodaya' | 'madhyahna' | 'aparahna' | 'pradosh' | 'pradosh-window' | 'pradosh-vrat' | 'ahoi' | 'nishita' | 'ratri' | 'pradosh-next'
+  | 'sunset' | 'sunset-last' | 'purvahna' | 'purvahna-first'
   // Multi-clause published rules (`specialDayRules.ts`, RULEBOOK §23.14–23.17):
   | 'ekadashi' | 'ekadashi-vaishnava' | 'shravani' | 'holika-dahan-next'
   | 'janmashtami-smarta' | 'janmashtami-vaishnava'
-  | 'rishi-panchami' | 'purnima-vrat';
+  | 'rishi-panchami' | 'purnima-vrat' | 'durva-ashtami' | 'bol-choth';
 
 /**
  * Where a rule sits inside a multi-day festival arc (PRD-28, पर्व-अर्क).
@@ -244,24 +227,8 @@ export type ObservanceRule = {
   solarMonth?: number;
   solarLongitude?: number;
   solarIngress?: number;
-  /**
-   * Solar-sankranti rules only. When set, the sankranti is OBSERVED on the civil
-   * day of its Punya Kaal, not the raw ingress day: if the ingress instant falls
-   * after sunset, the whole Punya Kaal (holy bathing / daan) moves to the next
-   * sunrise, so the festival is kept the next day. Makar Sankranti 2027 ingresses
-   * at 8:59 PM IST (after sunset) → 15 Jan, not the 14th the bare ingress names.
-   * The minor sankrantis do NOT carry this (no published evidence they shift), so
-   * it is opt-in per rule rather than applied to every ingress.
-   */
+  /** Makar Sankranti: move to the next sunrise only after the three-ghati twilight. */
   punyaKaalAfterSunset?: boolean;
-  /**
-   * Nakshatra rules only. When set, the one annual occurrence is the nakshatra
-   * day AT or NEAREST the full moon (Pournami) of its solar month, not merely the
-   * first nakshatra-at-sunrise day in that month. Thai Pusam is Pushya tied to the
-   * Thai (Makara) Pournami — the bare "first Pushya in Makara" rule put it on 15
-   * Jan 2025 (Pushya's earlier cycle) instead of the published 11 Feb.
-   */
-  pournamiNakshatra?: boolean;
   relativeRule?: ObservanceRelativeRule;
   /**
    * Day-selection convention (vyapini). Absent means `udaya` — every rule that
@@ -289,6 +256,7 @@ export type ObservanceRule = {
   detailRoute?: string;
   sourceUrl: string;
   kathaId?: string;
+  alternateKathaIds?: string[];
   /**
    * Published puja-vidhi hook (PRD-19) — id into VIDHI_BY_ID
    * (mobile/src/data/vidhi). Same mechanism as kathaId: the day panel's
@@ -326,7 +294,7 @@ export type KathaContentStatus =
   | 'original-content-ready'
   | 'licensed-content-ready';
 
-export type KathaLanguageAvailability = 'metadata-only' | 'hindi' | 'english' | 'bilingual';
+export type KathaLanguageAvailability = 'metadata-only' | 'hindi' | 'english' | 'bilingual' | 'four-language';
 
 export type KathaCatalogEntry = {
   id: string;
@@ -344,14 +312,22 @@ export type KathaCatalogEntry = {
 
 export type KathaContentSection = {
   id: string;
+  titleGu?: string;
+  titleKn?: string;
   titleHi: string;
   titleEn: string;
   bodyHi: string[];
   bodyEn: string[];
+  bodyGu?: string[];
+  bodyKn?: string[];
 };
 
 export type KathaContentEntry = {
   id: string;
+  /** Alternate titles used in Home Search and the Katha Library. */
+  titleAliases?: string[];
+  titleGu?: string;
+  titleKn?: string;
   titleHi: string;
   titleEn: string;
   contentStatus: KathaContentStatus;

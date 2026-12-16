@@ -1,3 +1,4 @@
+import { regionalMeanings } from '@/utils/regionalMeanings';
 import AppIcon from '@/components/AppIcon';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -26,7 +27,7 @@ import { useReadDwell } from './_useReadDwell';
 import { useReadingComplete } from './_useReadingComplete';
 import BookmarkButton from '@/components/BookmarkButton';
 import ShareButton from '@/components/ShareButton';
-import LanguageToggle from '@/components/LanguageToggle';
+import ReaderLanguage from '@/components/study/ReaderLanguage';
 import ReadingProgressBar from '@/components/ReadingProgressBar';
 import AddToRoutineButton from '@/components/AddToRoutineButton';
 import StartJapaButton from '@/components/StartJapaButton';
@@ -48,7 +49,7 @@ const DOT_COUNT = 5;
 
 export default function StutiReaderScreen({ navigation, route }: Props) {
   const { colors } = useTheme();
-  const { lang } = useGitaLanguage();
+  const { lang, reading } = useGitaLanguage();
   const { addBookmark, removeBookmark, isBookmarked, bookmarks } = useBookmarks();
   const { setProgress } = useReadingProgress(route.params?.initialIndex ?? 0);
   const { share, busy: shareBusy } = useShare();
@@ -68,6 +69,7 @@ export default function StutiReaderScreen({ navigation, route }: Props) {
 
   // Flat reader: list index === verse index, so no offset.
   const { readAloud, autoSlide } = useReaderPlayback({
+    reading,
     sourceId: stutiId,
     data: verses,
     offset: 0,
@@ -177,7 +179,7 @@ export default function StutiReaderScreen({ navigation, route }: Props) {
         <ReadingProgressBar current={currentIndex + 1} total={total} />
 
         <View style={[styles.toggleRow, { flexDirection: 'row', justifyContent: 'center', gap: width < 360 ? 6 : 18 }, width < 360 && styles.toggleRowNarrow]}>
-          <LanguageToggle compact={width < 360} />
+          <ReaderLanguage pause={jump.onOpen} compact={width < 360} />
           <AddToRoutineButton sourceId={stutiId} />
           {/* Pinned left, mirroring read-aloud on the right (design.md §35.1). */}
           <View style={[styles.japaSlot, width < 360 && styles.actionSlotNarrow]}>
@@ -237,8 +239,7 @@ export default function StutiReaderScreen({ navigation, route }: Props) {
                             linesEn: [...item.linesEn],
                             meaningHi: item.meaningHi,
                             meaningEn: item.meaningEn,
-                            meaningGu: item.meaningGu,
-                            meaningKn: item.meaningKn,
+                            ...regionalMeanings(item),
                           },
                           lang
                         );

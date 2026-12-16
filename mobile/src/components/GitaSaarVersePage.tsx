@@ -22,6 +22,7 @@ import { MAX_REFLECTION_LENGTH } from '@/data/gita-saar/learningStore';
 import {
   contentByLang,
   meaningByLang,
+  verseMeaningByLang,
   meaningSourceLang,
   pick,
   verseLinesByLang,
@@ -207,7 +208,7 @@ export default function GitaSaarVersePage({
           testID="gita-saar-essence"
           style={[body, { color: colors.ink, marginBottom: 23 }]}
         >
-          {meaningByLang(lang, verse.meaningHi, verse.meaningEn)}
+          {verseMeaningByLang(lang, verse)}
         </ProseParagraph>
         {verse.number === 1 && (
           <GitaSaarStoryDetails
@@ -234,7 +235,7 @@ export default function GitaSaarVersePage({
               hi: 'मूल श्लोक और अर्थ',
               en: 'Original verse & meaning',
               gu: 'મૂળ શ્લોક અને અર્થ',
-              kn: 'ಮೂಲ ಶ್ಲೋಕ ಮತ್ತು ಅರ್ಥ',
+              kn: 'ಮೂಲ ಶ್ಲೋಕ ಮತ್ತು ಅರ್ಥ',
               mr: 'मूळ श्लोक आणि अर्थ',
               te: 'మూల శ్లోకం, అర్థం',
             })}
@@ -297,7 +298,7 @@ export default function GitaSaarVersePage({
                   })}
                 </ProseParagraph>
                 <ProseParagraph style={body}>
-                  {meaningByLang(lang, original.meaningHi, original.meaningEn)}
+                  {verseMeaningByLang(lang, original)}
                 </ProseParagraph>
               </>
             )}

@@ -1,0 +1,40 @@
+# Production edition or Metro with the bundled regional data enabled.
+# Keep the script in Devanagari and change only the meaning of Gita 2.47.
+appId: com.prashantsharma.vedansh
+---
+- runFlow: _launch.yaml
+- runFlow: _open-settings.yaml
+- scrollUntilVisible:
+    element: { id: more-language }
+    centerElement: true
+- tapOn: { id: more-language }
+- tapOn: { id: choose-app }
+- runFlow:
+    file: _regional-meaning-sample.yaml
+    env:
+      LANGUAGE: Gujarati
+      START: "તારો અધિકાર માત્ર કર્મ"
+- runFlow:
+    file: _regional-meaning-sample.yaml
+    env:
+      LANGUAGE: Kannada
+      START: "ನಿನಗೆ ಅಧಿಕಾರವಿರುವುದು ಕರ್ಮ"
+- runFlow:
+    file: _regional-meaning-sample.yaml
+    env:
+      LANGUAGE: Marathi
+      START: "तुला केवळ कर्म करण्याचा"
+- runFlow:
+    file: _regional-meaning-sample.yaml
+    env:
+      LANGUAGE: Telugu
+      START: "నీకు కర్మ చేయడంలోనే"
+- tapOn: { id: save-language }
+- waitForAnimationToEnd
+- assertVisible: "Language, Hindi"
+- tapOn: { id: more-language }
+- scrollUntilVisible:
+    element: { text: "నీకు కర్మ చేయడంలోనే.*" }
+- assertVisible: "నీకు కర్మ చేయడంలోనే.*"
+- tapOn: { id: save-language }
+- stopApp

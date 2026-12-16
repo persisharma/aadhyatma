@@ -12,6 +12,21 @@ describe('Home category grid', () => {
       'style={{ width: tile.fullWidth ? gridWidth : tileWidth }}'
     );
   });
+
+  // W4 — the Kundali, Muhurat and Daan tiles carried a hardcoded NEW dot long
+  // after launch. A tile's dot may only come from real new content.
+  test('no tile hardcodes a NEW dot; only NewContent state can light one', () => {
+    expect(source).not.toMatch(/hasNew:\s*true/);
+    for (const tile of ['kundaliTile', 'muhuratTile', 'daanTile']) {
+      const start = source.indexOf(`const ${tile}: TileItem = {`);
+      expect(start).toBeGreaterThan(-1);
+      const body = source.slice(start, source.indexOf('};', start));
+      expect(body).not.toContain('hasNew');
+    }
+    // The real badges are untouched.
+    expect(source).toContain("hasNew: c.status === 'active' ? hasNewInCategory(c.id) : undefined,");
+    expect(source).toContain('hasNewInCategory(c.id)),onPress');
+  });
 });
 
 describe('Home "और जानें" row', () => {

@@ -6,9 +6,11 @@ import type { HomeStackParamList } from '@/navigation/types';
 import { useGitaLanguage } from '@/data/gita/language';
 import { scriptTitleFont, titleFontByLang } from '@/utils/langType';
 import { useTheme } from '@/theme/ThemeContext';
-import { getSanatanTopic, getSanatanTopics, searchSanatanMatches, type SanatanTopic } from '@/data/sanatan-parichay';
+import { getSanatanTopic, getSanatanTopics, readingMinutes, searchSanatanMatches, type SanatanTopic } from '@/data/sanatan-parichay';
 import { sanatanArtwork, sanatanThumbFocus } from '@/data/sanatan-parichay/artwork';
 import { useSanatanLearning } from '@/data/sanatan-parichay/store';
+import { experiences } from '@/data/sanatan-parichay/experience';
+import { openSanatanRelated } from '@/navigation/sanatanRelated';
 import ReaderHeader from '@/components/ReaderHeader';
 import LanguageToggle from '@/components/LanguageToggle';
 import TextField from '@/components/TextField';
@@ -52,11 +54,26 @@ export default function SanatanParichayScreen({ navigation }: Props) {
   // The shared card contract (RULEBOOK §3): eyebrow = the sequence, one-line description
   // (the collection, ≤32 characters), meta = the unit count, progress as a bar.
   const card = (topic: SanatanTopic, resumeAt?: number) => {
-    const done = resumeAt === undefined ? learning.read[topic.id]?.length ?? 0 : resumeAt + 1;
+    const done = learning.read[topic.id]?.length ?? 0;
+    const saved = learning.saved.includes(topic.id);
+    const minutes = readingMinutes(topic, lang === 'en', resumeAt);
+    const status = [
+      saved && t(['सहेजा हुआ', 'Saved']),
+      done === topic.pages.length && t(['पढ़ लिया', 'Completed']),
+      resumeAt === undefined ? t([`लगभग ${minutes} मिनट`, `~${minutes} min`])
+        : t([`लगभग ${minutes} मिनट शेष`, `~${minutes} min left`]),
+    ].filter(Boolean).join(' · ');
     const page = resumeAt ?? matches.find(match => match.topic === topic)?.page ?? 0;
     return <ListingCard key={topic.id} testID={resumeAt === undefined ? `sanatan-collection-${topic.id}` : 'sanatan-resume'}
       eyebrow={`${t(['परिचय', 'Introduction'])} ${getSanatanTopics().indexOf(topic) + 1}`}
-      title={t(topic.title)} description={t(topic.name)} meta={pages(topic.pages.length)}
+      wrapTitle title={t(topic.title)} description={resumeAt === undefined ? t(topic.name) : undefined}
+      meta={resumeAt === undefined ? pages(topic.pages.length) : t([`पृष्ठ ${page + 1} / ${topic.pages.length}`, `Page ${page + 1} of ${topic.pages.length}`])}
+      footer={<View style={{ gap: 6 }}>
+        <Text style={{ ...typography.listingBody, fontFamily: titleFontByLang(lang), color: colors.saffronDeep }}>{status}</Text>
+        {resumeAt !== undefined && <Text style={{ ...typography.listingBody, backgroundColor: colors.saffronDeep, color: colors.brandIvory,
+          textAlign: 'center', padding: 8, borderRadius: radii.sm, overflow: 'hidden', fontFamily: titleFontByLang(lang) }}>{t(['आगे पढ़ें', 'Continue'])}</Text>}
+      </View>}
+      accessibilityValue={{ text: [status, done > 0 && `${done}/${topic.pages.length}`].filter(Boolean).join('. ') }}
       progress={done ? done / topic.pages.length : undefined}
       accessibilityLabel={resumeAt === undefined ? undefined : `${t(['जहाँ छोड़ा था','Continue reading'])}. ${t(topic.title)}. ${resumeAt + 1}/${topic.pages.length}`}
       thumbnail={thumb(topic.id)} onPress={() => read(topic.id, page)} />;
@@ -95,15 +112,31 @@ export default function SanatanParichayScreen({ navigation }: Props) {
           </Pressable>;
         })}
       </ScrollView>
-      {resume && learning.resume && <View style={{ gap: spacing.md }}>
+      {!search && !group && !savedOnly && resume && learning.resume && <View style={{ gap: spacing.md }}>
         <ListingSectionHeader>{t(['जहाँ छोड़ा था','Continue reading'])}</ListingSectionHeader>
         {card(resume, learning.resume.page)}
       </View>}
+      {!!learning.saved.length && !search && <Pressable accessibilityRole="button" accessibilityState={{ selected: savedOnly }}
+        testID="sanatan-saved-count" style={{ alignSelf: 'flex-end', minHeight: 44, justifyContent: 'center' }} onPress={() => setSavedOnly(x => !x)}>
+        <Text style={{ ...typography.listingScope, color: colors.saffronDeep, fontFamily: titleFontByLang(lang) }}>
+          {savedOnly ? t(['सभी परिचय','All introductions']) : t(['सहेजे हुए','Saved']) + ' (' + learning.saved.length + ')'}
+        </Text>
+      </Pressable>}
+      {!!search && topics.length > 0 && <Copy testID="sanatan-result-count">{t([`${topics.length} परिणाम · ${t(topics[0].title)}`,
+        `${topics.length} ${topics.length === 1 ? 'result' : 'results'} · ${t(topics[0].title)}`])}</Copy>}
       {learning.error && <Action label={t(['सहेजी प्रगति फिर लोड करें','Retry loading progress'])} onPress={() => void learning.hydrate().catch(failed)} />}
       {[...new Set(topics.map(x => x.group[1]))].map(key => <View key={key} style={{ gap: spacing.md }}>
         <ListingSectionHeader>{t(topics.find(x => x.group[1] === key)!.group)}</ListingSectionHeader>
         {topics.filter(x => x.group[1] === key).map(topic => card(topic))}
       </View>)}
+      {!!search && topics.length === 1 && !savedOnly && !!experiences[topics[0].id]?.related.length &&
+        <View testID="sanatan-suggestions" style={{ gap: 8 }}>
+          <ListingSectionHeader>{t(['इससे जुड़े विषय','Related topics'])}</ListingSectionHeader>
+          {experiences[topics[0].id].related.map(link =>
+            <LinkRow key={link.label[1]} label={t(link.label)} onPress={() => openSanatanRelated(navigation, link)} />)}
+        </View>}
+      {!topics.length && <Action testID="sanatan-reset" label={t(['सभी परिचय दिखाएँ','Show all introductions'])}
+        onPress={() => { Keyboard.dismiss(); setSavedOnly(false); setGroup(''); setQuery(''); }} />}
       {!topics.length && <Copy>{t(['कोई परिचय नहीं मिला। दूसरा शब्द आज़माएँ।','No introductions found. Try another word.'])}</Copy>}
       {!savedOnly && (!search || SANSKAR_LABELS.some(label => label.toLowerCase().includes(search.toLowerCase()))) && <View style={{ gap: spacing.md }}>
         <ListingSectionHeader>{t(['यह भी देखें','See also'])}</ListingSectionHeader>

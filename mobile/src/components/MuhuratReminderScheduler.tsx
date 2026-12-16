@@ -1,3 +1,4 @@
+import {onScheduleRefresh} from '@/notifications/scheduleAudit';
 import { useEffect, useRef, useState } from 'react';
 import { AppState, type AppStateStatus } from 'react-native';
 import {
@@ -31,12 +32,13 @@ import { runWhenIdle } from '@/utils/runWhenIdle';
  * already granted, and never prompt from here.
  */
 export default function MuhuratReminderScheduler() {
-  const { follows, isLoading, pruneExpired } = useMuhuratFollows();
+  const { follows, hasLoaded, pruneExpired } = useMuhuratFollows();
   const { permissionStatus } = useNotificationPreferences();
   const { lang } = useGitaLanguage();
   const { location } = usePanchangLocation();
   const [calendarSystem] = usePanchangCalendarSystem();
   const [foregroundTick, setForegroundTick] = useState(0);
+  useEffect(()=>onScheduleRefresh(()=>setForegroundTick(n=>n+1)),[]);
   const appStateRef = useRef<AppStateStatus>(AppState.currentState);
 
   useEffect(() => {
@@ -51,11 +53,11 @@ export default function MuhuratReminderScheduler() {
   // Day rollover: a returning user's past follows are dropped before we plan,
   // so the store can never accumulate dead one-shots across sessions.
   useEffect(() => {
-    if (!isLoading) pruneExpired();
-  }, [isLoading, foregroundTick, pruneExpired]);
+    if (hasLoaded) pruneExpired();
+  }, [hasLoaded, foregroundTick, pruneExpired]);
 
   useEffect(() => {
-    if (isLoading) return undefined;
+    if (!hasLoaded && permissionStatus !== 'denied') return undefined;
     let cancelled = false;
     // Behind InteractionManager: re-arming solves up to `cap` days of panchang
     // on a cold start, and that must never compete with Home's first frame.
@@ -135,7 +137,7 @@ export default function MuhuratReminderScheduler() {
       cancelled = true;
       task.cancel();
     };
-  }, [isLoading, follows, permissionStatus, location, calendarSystem, lang, foregroundTick]);
+  }, [hasLoaded, follows, permissionStatus, location, calendarSystem, lang, foregroundTick]);
 
   return null;
 }

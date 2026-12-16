@@ -335,16 +335,35 @@ function buildChild(meta: KundaliReportMeta = CHILD_META) {
   return buildKundaliReport(childChart, meta, CHILD_NOW, { sadeSatiBoundaryScanDays: 0 });
 }
 
+test('child report boundaries follow the independently measured Moon delta', () => {
+  // Swiss SIDM_LAHIRI + Vimshottari, see KUNDALI_VERIFICATION.md. Correct
+  // for the measured Moon error before testing the IST presentation below.
+  const moon = childChart.grahas.find(g => g.graha === 'moon')!;
+  const error = moon.siderealLongitude - 353.4216425189124;
+  assert.ok(Math.abs(error) <= 0.012);
+  const shiftMs = -error / (360 / 27) * 17 * 365.2425 * 86_400_000;
+  const maha = childChart.vimshottari[0];
+  const antar = maha.antardashas.find(a => a.lord === 'rahu')!;
+  for (const [actual, reference] of [
+    [maha.start, '2016-05-01T02:52:57.868Z'],
+    [maha.end, '2033-05-01T05:49:21.868Z'],
+    [antar.start, '2025-10-27T21:07:27.268Z'],
+    [antar.end, '2028-05-16T05:57:54.868Z'],
+  ] as const) {
+    assert.ok(Math.abs(actual.getTime() - Date.parse(reference) - shiftMs) <= 60_000);
+  }
+});
+
 test('snapshot running-period line ends on the ANTARDASHA, not the Mahadasha', () => {
   const model = buildChild();
   assert.equal(model.ageBand, 'child');
   const snapshot = model.sections[0];
   const running = snapshot.facts.find((factEntry) => factEntry.id === 'vimshottari')!;
-  assert.equal(running.valueEn, 'Mercury Mahadasha · Rahu Antardasha · until 14 May 2028');
-  assert.equal(running.valueHi, 'बुध महादशा · राहु अन्तर्दशा · 14 मई 2028 तक');
+  assert.equal(running.valueEn, 'Mercury Mahadasha · Rahu Antardasha · until 16 May 2028');
+  assert.equal(running.valueHi, 'बुध महादशा · राहु अन्तर्दशा · 16 मई 2028 तक');
   const vimshottari = model.sections.find((section) => section.id === 'vimshottari')!;
-  assert.equal(vimshottari.facts.find((factEntry) => factEntry.id === 'current-antar-dates')!.valueEn, '25 Oct 2025 → 14 May 2028');
-  assert.equal(vimshottari.facts.find((factEntry) => factEntry.id === 'current-maha-dates')!.valueEn, '29 Apr 2016 → 29 Apr 2033');
+  assert.equal(vimshottari.facts.find((factEntry) => factEntry.id === 'current-antar-dates')!.valueEn, '27 Oct 2025 → 16 May 2028');
+  assert.equal(vimshottari.facts.find((factEntry) => factEntry.id === 'current-maha-dates')!.valueEn, '30 Apr 2016 → 1 May 2033');
   // The same holds for the adult fixture: never the Mahadasha end while an Antardasha runs.
   const adult = build(chart);
   const adultRunning = adult.sections[0].facts.find((factEntry) => factEntry.id === 'vimshottari')!;
@@ -358,8 +377,9 @@ test('one canonical date per dasha boundary: the pair basis and the timeline bas
   const mahaNodes = vimshottari.basis!.filter((node) => node.kind === 'dasha' && node.level === 'maha');
   assert.equal(mahaNodes.length, 2, 'timeline node + pair node');
   assert.equal(new Set(mahaNodes.map((node) => JSON.stringify(node))).size, 1, 'both name the same start/end keys');
-  assert.equal((mahaNodes[0] as { startKey: string }).startKey, '2016-04-29');
-  assert.ok(!JSON.stringify(model).includes('2016-04-28'), 'no UTC-sliced twin of the IST date anywhere in the model');
+  assert.equal((mahaNodes[0] as { startKey: string }).startKey, '2016-04-30');
+  assert.equal((mahaNodes[0] as { endKey: string }).endKey, '2033-05-01');
+  assert.ok(!JSON.stringify(model).includes('2033-04-30'), 'no UTC-sliced twin of the IST date anywhere in the model');
 });
 
 test('same-sign pairings say "same bhava" and state the degree gap; Budhaditya is an association under the same-sign rule', () => {
@@ -407,7 +427,7 @@ test('the child dasha reading is written for a parent to observe, not an adult t
   const vimshottari = model.sections.find((section) => section.id === 'vimshottari')!;
   assert.equal(
     vimshottari.bodyEn[0],
-    'The Mercury Mahadasha runs 29 Apr 2016 → 29 Apr 2033; inside it, the Rahu Antardasha runs 25 Oct 2025 → 14 May 2028. In the traditional reading, Mercury highlights learning and communication. At this age, parents can simply observe how Devanshi responds to sounds, words, picture books, imitation and exploratory play.'
+    'The Mercury Mahadasha runs 30 Apr 2016 → 1 May 2033; inside it, the Rahu Antardasha runs 27 Oct 2025 → 16 May 2028. In the traditional reading, Mercury highlights learning and communication. At this age, parents can simply observe how Devanshi responds to sounds, words, picture books, imitation and exploratory play.'
   );
   assert.ok(vimshottari.bodyEn[2].includes('at this age the placement is simply recorded'), vimshottari.bodyEn[2]);
   assert.ok(!vimshottari.bodyEn[2].includes('colour just now'));

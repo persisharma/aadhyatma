@@ -8,9 +8,9 @@ import { useTheme } from '@/theme/ThemeContext';
 import { cardFontByLang } from '@/utils/langType';
 import { contentByLang, pick } from '@/utils/localize';
 
-export const JUMP_LABEL = { hi: 'श्लोक पर जाएँ', en: 'Go to verse', gu: 'શ્લોક પર જાઓ', kn: 'ಶ್ಲೋಕಕ್ಕೆ ಹೋಗಿ', mr: 'श्लोकावर जा', te: 'శ్లోకానికి వెళ్లండి' };
+export const JUMP_LABEL = { hi: 'श्लोक पर जाएँ', en: 'Go to verse', gu: 'શ્લોક પર જાઓ', kn: 'ಶ್ಲೋಕಕ್ಕೆ ಹೋಗಿ', mr: 'श्लोकावर जा', te: 'శ్లోకానికి వెళ్లండి' };
 const CHAPTER = { hi: 'अध्याय', en: 'Chapter', gu: 'અધ્યાય', kn: 'ಅಧ್ಯಾಯ', mr: 'अध्याय', te: 'అధ్యాయం' };
-const VERSE = { hi: 'श्लोक', en: 'Verse', gu: 'શ્લોક', kn: 'ಶ್ಲೋಕ', mr: 'श्लोक', te: 'శ్లోకం' };
+const VERSE = { hi: 'श्लोक', en: 'Verse', gu: 'શ્લોક', kn: 'ಶ್ಲೋಕ', mr: 'श्लोक', te: 'శ్లోకం' };
 
 /** Accept keyboard and pasted numerals in all four reading scripts, never partial numbers. */
 export function parseVerseNumber(value: string, maximum: number): number | null {
@@ -59,7 +59,7 @@ export default function GitaVerseJumpSheet({ chapter, chapters = gitaChaptersMan
   const label = { ...body, color: colors.inkMuted };
   const openLabel = selectedVerse == null ? pick(lang, JUMP_LABEL) : pick(lang, {
     hi: `श्लोक ${chapterRef}.${selectedVerse} खोलें`, en: `Open verse ${chapterRef}.${selectedVerse}`,
-    gu: `શ્લોક ${chapterRef}.${selectedVerse} ખોલો`, kn: `ಶ್ಲೋಕ ${chapterRef}.${selectedVerse} ತೆರೆಯಿರಿ`, mr: `श्लोक ${chapterRef}.${selectedVerse} उघडा`, te: `శ్లోకం ${chapterRef}.${selectedVerse} తెరవండి`,
+    gu: `શ્લોક ${chapterRef}.${selectedVerse} ખોલો`, kn: `ಶ್ಲೋಕ ${chapterRef}.${selectedVerse} ತೆರೆಯಿರಿ`, mr: `श्लोक ${chapterRef}.${selectedVerse} उघडा`, te: `శ్లోకం ${chapterRef}.${selectedVerse} తెరవండి`,
   });
   const open = () => {
     if (selectedVerse == null || submitted.current) return;
@@ -104,10 +104,10 @@ export default function GitaVerseJumpSheet({ chapter, chapters = gitaChaptersMan
             <Text style={[label, styles.context]}>{contentByLang(lang, summary.titleHi, summary.titleEn)} · {available}</Text>
             {selectedVerse == null && <Text accessibilityLiveRegion="polite" style={[body, { color: colors.avoidDeep }]}>{summary.verseNumbers ? pick(lang, {
               hi: `इन श्लोकों में से चुनें: ${available}`, en: `Choose a selected verse: ${available}`,
-              gu: `આ શ્લોકોમાંથી પસંદ કરો: ${available}`, kn: `ಈ ಶ್ಲೋಕಗಳಲ್ಲಿ ಒಂದನ್ನು ಆರಿಸಿ: ${available}`, mr: `या श्लोकांपैकी निवडा: ${available}`, te: `ఈ శ్లోకాలలో ఒకటి ఎంచుకోండి: ${available}`,
+              gu: `આ શ્લોકોમાંથી પસંદ કરો: ${available}`, kn: `ಈ ಶ್ಲೋಕಗಳಲ್ಲಿ ಒಂದನ್ನು ಆರಿಸಿ: ${available}`, mr: `या श्लोकांपैकी निवडा: ${available}`, te: `ఈ శ్లోకాలలో ఒకటి ఎంచుకోండి: ${available}`,
             }) : pick(lang, {
               hi: `1 से ${summary.verseCount} तक श्लोक संख्या डालें।`, en: `Enter a verse from 1 to ${summary.verseCount}.`,
-              gu: `1 થી ${summary.verseCount} સુધીનો શ્લોક નંબર લખો.`, kn: `1 ರಿಂದ ${summary.verseCount} ರವರೆಗಿನ ಶ್ಲೋಕ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ.`, mr: `1 ते ${summary.verseCount} पर्यंत श्लोक क्रमांक टाका.`, te: `1 నుండి ${summary.verseCount} వరకు శ్లోక సంఖ్యను నమోదు చేయండి.`,
+              gu: `1 થી ${summary.verseCount} સુધીનો શ્લોક નંબર લખો.`, kn: `1 ರಿಂದ ${summary.verseCount} ರವರೆಗಿನ ಶ್ಲೋಕ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ.`, mr: `1 ते ${summary.verseCount} पर्यंत श्लोक क्रमांक टाका.`, te: `1 నుండి ${summary.verseCount} వరకు శ్లోక సంఖ్యను నమోదు చేయండి.`,
             })}</Text>}
             <ScrollView ref={gridRef} nestedScrollEnabled keyboardShouldPersistTaps="handled" style={styles.choices} onContentSizeChange={revealSelection}><View style={styles.grid}>
               {verseNumbers.map(number => <Pressable key={number} testID={`gita-jump-verse-${number}`} onLayout={event => { versePositions.current.set(number, event.nativeEvent.layout.y); if (number === selectedVerse) revealSelection(); }} accessibilityRole="button" accessibilityLabel={`${pick(lang, VERSE)} ${chapterRef}.${number}`} accessibilityState={{ selected: selectedVerse === number }} onPress={() => { setInput(String(number)); setFailed(false); }} style={[styles.cell, { borderColor: colors.divider, backgroundColor: selectedVerse === number ? colors.saffronDeep : colors.parchmentSoft }]}>

@@ -9,6 +9,7 @@ type Job = {
   request: CachedAssetRequest;
   listeners: Set<Listener>;
   cancelled: boolean;
+  foregroundIOS?: boolean;
   abort?: () => void;
 };
 
@@ -70,6 +71,7 @@ async function resolve(job: Job): Promise<string> {
   const scratch = await downloadWithResume({
     key: destination,
     url: job.request.remoteUrl,
+    foregroundIOS: job.foregroundIOS,
     scratchBase: destination,
     stallMs: BACKGROUND_DOWNLOAD_STALL_MS,
     maxMs: BACKGROUND_DOWNLOAD_MAX_MS,
@@ -128,7 +130,9 @@ async function prepare(job: Job): Promise<void> {
 }
 
 /** Dedupe by content across backdrops/plates/hosts; cancel when its last viewer leaves. */
-export function subscribeBackgroundAsset(request: CachedAssetRequest, listener: Listener): () => void {
+export function subscribeBackgroundAsset(
+  request: CachedAssetRequest, listener: Listener, options?: { foregroundIOS?: boolean },
+): () => void {
   const identity = cacheIdentity(request);
   let job = jobs.get(identity);
   if (!job || job.cancelled) {
@@ -136,6 +140,7 @@ export function subscribeBackgroundAsset(request: CachedAssetRequest, listener: 
     jobs.set(identity, job);
     void prepare(job);
   }
+  if (options?.foregroundIOS) job.foregroundIOS = true;
   job.listeners.add(listener);
   const subscribed = job;
   return () => {

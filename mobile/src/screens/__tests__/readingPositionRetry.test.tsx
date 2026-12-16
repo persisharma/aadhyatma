@@ -10,7 +10,7 @@ import { ShareProvider } from '@/utils/shareVerse';
 import CategoryListScreen from '../CategoryListScreen';
 import LibraryCard from '@/components/LibraryCard';
 import ResumeReadingSheet from '@/components/ResumeReadingSheet';
-import GitaChapterCard from '@/components/GitaChapterCard';
+import ListingCard from '@/components/ListingCard';
 import ReaderPageCounter from '@/components/ReaderPageCounter';
 import type { GitaReaderParams } from '@/navigation/types';
 import GitaChaptersIndexScreen from '../GitaChaptersIndexScreen';
@@ -76,8 +76,8 @@ test('recover the saved map in the open chapter, then persist the next swipe', a
   };
   const openBook = () => act(() => tree.root.findAllByType(LibraryCard)
     .find(card => card.props.entry.id === 'bhagavad-gita')!.props.onPress!());
-  const open = () => act(() => tree.root.findAllByType(GitaChapterCard)
-    .find(card => card.props.chapter.chapter === 2)!.props.onPress());
+  const open = () => act(() => tree.root.findAllByType(ListingCard)
+    .find(card => card.props.testID === 'gita-chapter-2')!.props.onPress());
   const page = () => tree.root.findByType(ReaderPageCounter).props.current;
   const swipe = (index: number) => {
     const list = tree.root.findByType(FlatList);
@@ -89,10 +89,17 @@ test('recover the saved map in the open chapter, then persist the next swipe', a
     await mount();
     openBook();
     expect(tree.root.findAllByType(ResumeReadingSheet)).toHaveLength(0);
+    // Library navigation waits for both automatic reads before falling back.
+    expect(tree.root.findAllByType(GitaChaptersIndexScreen)).toHaveLength(0);
+    expect(retry()).toBeUndefined();
+    await act(async () => { jest.advanceTimersByTime(1000); });
+    expect(reads).toBe(2);
+    expect(tree.root.findAllByType(GitaChaptersIndexScreen)).toHaveLength(0);
+    await act(async () => { jest.advanceTimersByTime(3000); });
+    expect(tree.root.findAllByType(GitaChaptersIndexScreen)).toHaveLength(1);
     open();
     expect(page()).toBe(1);
-    expect(retry()).toBeUndefined();
-    for (const delay of [1000, 3000]) await act(async () => { jest.advanceTimersByTime(delay); });
+    expect(retry()).toBeDefined();
     available = true;
     await act(async () => { jest.advanceTimersByTime(60000); });
     swipe(3);

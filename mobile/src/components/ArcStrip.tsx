@@ -81,12 +81,13 @@ type Props = {
   calendarSystem: CalendarSystem;
   /** Injected for deterministic tests; defaults to now. */
   today?: Date;
-  onOpenRule: (ruleId: string) => void;
+  occurrenceDate?: Date;
+  onOpenRule: (ruleId: string, dateMs: number) => void;
   onOpenVidhi: (vidhiId: string, dateMs: number) => void;
   testID?: string;
 };
 
-export default function ArcStrip({ city, revision, rule, calendarSystem, today: todayProp, onOpenRule, onOpenVidhi, testID }: Props) {
+export default function ArcStrip({ city, revision, rule, calendarSystem, today: todayProp, occurrenceDate, onOpenRule, onOpenVidhi, testID }: Props) {
   const { colors, typography, radii, elevation } = useTheme();
   const { lang } = useGitaLanguage();
   const { permissionStatus } = useNotificationPreferences();
@@ -95,12 +96,12 @@ export default function ArcStrip({ city, revision, rule, calendarSystem, today: 
 
   const occ = useMemo(
     () =>
-      resolveArcOccurrenceForRule(rule, today, calendarSystem, (key) =>
+      resolveArcOccurrenceForRule(rule, occurrenceDate ?? today, calendarSystem, (key) =>
         rule.arcId ? arcChoiceFor(choices, rule.arcId, key) : null, city
       ),
     // The observance year store publishes independently of the location object.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [rule, today, calendarSystem, choices, city, revision]
+    [rule, today, occurrenceDate, calendarSystem, choices, city, revision]
   );
   if (!occ) return null;
 
@@ -239,7 +240,7 @@ export default function ArcStrip({ city, revision, rule, calendarSystem, today: 
           return tappable ? (
             <Pressable
               key={item}
-              onPress={() => slot.ruleId && onOpenRule(slot.ruleId)}
+              onPress={() => slot.ruleId && onOpenRule(slot.ruleId, slot.date.getTime())}
               accessibilityRole="button"
               accessibilityLabel={a11y}
               testID={`arc-slot-${item}`}

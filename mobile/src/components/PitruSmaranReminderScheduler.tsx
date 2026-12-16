@@ -1,3 +1,4 @@
+import {onScheduleRefresh} from '@/notifications/scheduleAudit';
 import { useEffect, useRef, useState } from 'react';
 import { AppState, type AppStateStatus } from 'react-native';
 import { usePitruSmaran } from '@/contexts/PitruSmaranContext';
@@ -19,6 +20,7 @@ export default function PitruSmaranReminderScheduler() {
   const { permissionStatus, isLoading: prefsLoading } = useNotificationPreferences();
   const { lang } = useGitaLanguage();
   const [foregroundTick, setForegroundTick] = useState(0);
+  useEffect(()=>onScheduleRefresh(()=>setForegroundTick(n=>n+1)),[]);
   const appState = useRef<AppStateStatus>(AppState.currentState);
 
   useEffect(() => {

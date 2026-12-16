@@ -69,10 +69,10 @@ appId: com.prashantsharma.vedansh
 - tapOn: { id: "tab-home" }
 - tapOn: { text: "Back|वापस|પાછા|ಹಿಂದೆ", optional: true }
 - scrollUntilVisible:
-    element: { text: "Search verses, sections, and mantras" }
+    element: { id: home-search }
     direction: UP
     timeout: 15000
-- tapOn: "Search verses, sections, and mantras"
+- tapOn: { id: home-search }
 - assertVisible: "Search input"
 - assertVisible: "Open Hanuman Chalisa"
 - tapOn: "Open Hanuman Chalisa"

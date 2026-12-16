@@ -1,7 +1,7 @@
 import { addDays } from './calendarGrid';
 import { civilDayStart } from './civilTime';
 import { runSynchronously } from './backgroundWork';
-import { aparahnaCover, computeTithiAndMonth, getSiderealSunLng, locationKey, nakshatraAtSunrise, solarMonthAtSunrise, sunsetForDate, tithiAtAparahna, tithiAtMadhyahna, tithiAtMoonrise, tithiAtDayFraction, tithiAtNishita, tithiAtPradosh, tithiAtPradoshEnd, UJJAIN_CITY_ID, UJJAIN_GEO } from './engine';
+import { aparahnaCover, computeTithiAndMonth, getSiderealSunLng, locationKey, nakshatraAtSunrise, solarMonthAtSunrise, sunsetForDate, tithiAtMadhyahna, tithiAtMoonrise, tithiAtDayFraction, tithiAtNishita, tithiAtPradosh, UJJAIN_CITY_ID, UJJAIN_GEO } from './engine';
 import { getObservanceCatalog, OBSERVANCE_RULES } from './festivals';
 import { getStoredObservanceYear, setStoredObservanceYear } from './observanceStore';
 import type { PackedObservance } from './precomputedObservances';
@@ -396,9 +396,9 @@ export function searchObservances(
 
 const solarDateCache = new Map<string, ResolvedObservance | null>();
 
-function findSolarFestivalDate(rule: ObservanceRule, year: number): ResolvedObservance | null {
+function findSolarFestivalDate(rule: ObservanceRule, year: number, location?: ObservanceLocation): ResolvedObservance | null {
   if (rule.solarLongitude === undefined) return null;
-  const key = `${rule.id}:${year}`;
+  const key = `${rule.id}:${year}:${rule.punyaKaalAfterSunset ? locationKey(location) : ""}`;
   const cached = solarDateCache.get(key);
   if (cached !== undefined) return cached;
   const target = rule.solarLongitude;
@@ -413,22 +413,13 @@ function findSolarFestivalDate(rule: ObservanceRule, year: number): ResolvedObse
   // A civil day runs between two INDIAN midnights (`civilDayStart`), never the
   // phone's: on a phone in the Americas the phone's day ends ~10–13 h later, and
   // an afternoon ingress was dated one day early.
-  let startLongitude = getSiderealSunLng(civilDayStart(new Date(year, 0, 1)), year);
+  let startLongitude = getSiderealSunLng(civilDayStart(new Date(year, 0, 1)));
   for (let d = 1; d <= 366; d++) {
     const date = new Date(year, 0, d);
     if (date.getFullYear() !== year) break;
-    const endLongitude = getSiderealSunLng(civilDayStart(new Date(year, 0, d + 1)), year);
+    const endLongitude = getSiderealSunLng(civilDayStart(new Date(year, 0, d + 1)));
     if (crossedSolarLongitude(startLongitude, endLongitude, target)) {
-      result = { date, rule };
-      // Punya Kaal rule (Makar Sankranti): an ingress after sunset pushes the
-      // whole holy period to the next sunrise, so the festival is kept the next
-      // day. Only rules that opt in (`punyaKaalAfterSunset`) shift; the bare
-      // sankrantis stay on the ingress day.
-      if (rule.punyaKaalAfterSunset) {
-        const ingress = solarIngressInstant(date, target, year);
-        const sunset = sunsetForDate(date, { location: UJJAIN_GEO });
-        if (ingress.getTime() > sunset.getTime()) result = { date: addDays(date, 1), rule };
-      }
+      result = { date: solarObservanceDay(rule, date, location), rule };
       break;
     }
     startLongitude = endLongitude;
@@ -437,20 +428,13 @@ function findSolarFestivalDate(rule: ObservanceRule, year: number): ResolvedObse
   return result;
 }
 
-// The exact instant the Sun's sidereal longitude reaches `target`, within the
-// civil day `date` (whose span already contains the crossing). Bisection on the
-// same `getSiderealSunLng`/`crossedSolarLongitude` pair the day-finder uses, so
-// the instant can never disagree with the day it was found on.
-function solarIngressInstant(date: Date, target: number, year: number): Date {
-  let lo = civilDayStart(date).getTime();
-  let hi = civilDayStart(addDays(date, 1)).getTime();
-  const loLng = getSiderealSunLng(new Date(lo), year);
-  for (let i = 0; i < 40; i++) {
-    const mid = (lo + hi) / 2;
-    if (crossedSolarLongitude(loLng, getSiderealSunLng(new Date(mid), year), target)) hi = mid;
-    else lo = mid;
-  }
-  return new Date((lo + hi) / 2);
+// Dharma Sindhu keeps the first three ghatis after local sunset on
+// the ingress day. The Sun moves monotonically through Makara, so checking
+// longitude at that cutoff avoids a root solve (including on a day lookup).
+function solarObservanceDay(rule: ObservanceRule, date: Date, location?: ObservanceLocation): Date {
+  if (!rule.punyaKaalAfterSunset) return date;
+  const cutoff = new Date(+sunsetForDate(date, { location }) + 72 * 60_000);
+  return getSiderealSunLng(cutoff) < rule.solarLongitude! ? addDays(date, 1) : date;
 }
 
 function crossedSolarLongitude(previous: number, current: number, target: number): boolean {
@@ -470,7 +454,7 @@ function resolveRuleDates(
 ): ResolvedObservance[] {
   if (rule.ruleType === 'catalog-only' || rule.recurrence === 'catalog') return [];
   if (rule.ruleType === 'solar-sankranti' || rule.type === 'solar') {
-    const resolved = findSolarFestivalDate(rule, year);
+    const resolved = findSolarFestivalDate(rule, year, location);
     return resolved ? [resolved] : [];
   }
   if (rule.ruleType === 'relative-to-lunar') {
@@ -497,20 +481,16 @@ export function* matchesRuleOnDateSteps(
   if (rule.ruleType === 'catalog-only' || rule.recurrence === 'catalog') return false;
   if (rule.ruleType === 'solar-sankranti' || rule.type === 'solar') {
     if (rule.solarLongitude === undefined) return false;
-    // A Punya-Kaal sankranti can be OBSERVED a day after its ingress (after-sunset
-    // rule), so its day is whatever the year resolver landed on — delegating keeps
-    // the per-day matcher and the resolver from ever disagreeing (the calendar dot
-    // and the observance list must name the same day).
-    if (rule.punyaKaalAfterSunset) {
-      const resolved = findSolarFestivalDate(rule, date.getFullYear());
-      return resolved !== null && sameDay(resolved.date, date);
+    const target = rule.solarLongitude;
+    const sun = (day: Date) => getSiderealSunLng(civilDayStart(day));
+    const start = sun(date);
+    if (crossedSolarLongitude(start, sun(addDays(date, 1)), target)) {
+      return sameDay(solarObservanceDay(rule, date, location), date);
     }
-    // The civil day at the location, not the phone's: a sankranti is dated by
-    // the Indian day it falls in.
-    return crossedSolarLongitude(
-      getSiderealSunLng(civilDayStart(date), date.getFullYear()),
-      getSiderealSunLng(civilDayStart(addDays(date, 1)), date.getFullYear()), rule.solarLongitude
-    );
+    if (!rule.punyaKaalAfterSunset) return false;
+    const previous = addDays(date, -1);
+    return crossedSolarLongitude(sun(previous), start, target)
+      && sameDay(solarObservanceDay(rule, previous, location), date);
   }
   if (rule.ruleType === 'relative-to-lunar') {
     if (rule.relativeRule !== 'friday-before-purnima' || rule.weekday === undefined
@@ -575,16 +555,15 @@ function matchesNakshatraRuleOnDate(
 ): boolean {
   if (rule.nakshatra === undefined) return false;
   const opts = { location };
+  if (rule.id === 'thai-pusam') {
+    // Only January/February can lie in Thai. Avoid loading the special
+    // rules or solving a sunset on unrelated calendar days.
+    return date.getMonth() <= 1 && special().matchesThaiPusam(date, opts);
+  }
   const target = rule.nakshatra;
   const inSolarMonth = rule.solarMonth === undefined
     || solarMonthAtSunrise(date, opts) === rule.solarMonth;
   if (!inSolarMonth) return false;
-
-  // Pournami-anchored nakshatra (Thai Pusam): the one occurrence at/nearest the
-  // solar month's full moon, resolved once and compared by day.
-  if (rule.pournamiNakshatra) {
-    return sameDay(special().thaiPusamDay(date, opts), date);
-  }
 
   const today = nakshatraAtSunrise(date, opts);
   if (today === target) {
@@ -607,8 +586,20 @@ export function matchesLunarTithiRuleOnDate(
   location?: ObservanceLocation
 ): boolean {
   if (!rule.paksha || rule.tithi === undefined) return false;
-  if (rule.dayRule === 'rishi-panchami' || rule.dayRule === 'purnima-vrat') {
-    const selectDay = rule.dayRule === 'rishi-panchami' ? special().rishiPanchamiDay : special().purnimaVratDay;
+  if (rule.dayRule === 'pradosh-vrat' || rule.dayRule === 'ahoi' ||
+      rule.dayRule === 'pradosh-window' || rule.dayRule === 'purvahna-first' ||
+      rule.dayRule === 'rishi-panchami' || rule.dayRule === 'purnima-vrat'
+      || rule.dayRule === 'durva-ashtami' || rule.dayRule === 'bol-choth') {
+    const selectDay = {
+      'pradosh-vrat': rule.paksha === 'shukla' ? special().shuklaPradoshDay : special().krishnaPradoshDay,
+      'ahoi': special().ahoiDay,
+      'pradosh-window': special().dhanterasDay,
+      'purvahna-first': special().vasantPanchamiDay,
+      'rishi-panchami': special().rishiPanchamiDay,
+      'purnima-vrat': special().purnimaVratDay,
+      'durva-ashtami': special().durvaAshtamiDay,
+      'bol-choth': special().bolChothDay,
+    }[rule.dayRule];
     return [addDays(date, 1), date, addDays(date, -1)].some((sunriseDay) =>
       matchesUdayaTithiRuleOnDate(rule, sunriseDay, calendarSystem, location)
       && sameDay(selectDay(sunriseDay, { calendarSystem: computationSystemForRule(rule, calendarSystem), location }), date));
@@ -623,27 +614,7 @@ export function matchesLunarTithiRuleOnDate(
     return matchesAparahnaSpanRuleOnDate(rule, date, calendarSystem, location);
   }
   if (rule.dayRule === 'pradosh') {
-    // प्रदोषव्याप्तौ परा — when the tithi pervades pradosh (the evening twilight
-    // after sunset) on TWO consecutive days, the LATER day is taken, not the
-    // first. The old instant matcher kept the first covering day and so dated
-    // Krishna Pradosh 2027 to Mon 4 Jan (Trayodashi opens 4 Jan 6:16 PM, after
-    // the 5:37 PM sunset, so it is still Dwadashi AT sunset on the 4th but covers
-    // the engine's 0.1-night sample at 7:13 PM) when the published day is Tue
-    // 5 Jan (Bhauma Pradosh), where Trayodashi fills the whole pradosh from
-    // sunset. `matchesLastVyapiniRuleOnDate` keeps the later of two and falls
-    // back to the sunrise day for a lunation that covers no evening.
-    return matchesLastVyapiniRuleOnDate(rule, date, calendarSystem, location, tithiAtPradosh, 'udaya');
-  }
-  if (rule.dayRule === 'pradosh-window') {
-    // Like `pradosh` but the tithi need only prevail SOMEWHERE in the pradosh
-    // kaal (sunset → +3 muhurtas), not at its 0.1-night midpoint. Dhanteras
-    // 2028: Trayodashi opens 15 Oct 7:17 PM — two minutes past the midpoint
-    // sample, so the instant matcher dropped to 16 Oct (udaya fallback), but
-    // Drik keeps the 15th because Trayodashi fills the rest of that evening's
-    // kaal. Scoped to Dhanteras; Diwali/Bachh Baras/the monthly Pradosh vrat
-    // keep the validated midpoint instant (they never show this boundary in the
-    // verified range).
-    return matchesLastVyapiniRuleOnDate(rule, date, calendarSystem, location, tithiInPradoshWindow, 'udaya');
+    return matchesInstantVyapiniRuleOnDate(rule, date, calendarSystem, location, tithiAtPradosh);
   }
   if (rule.dayRule === 'nishita') {
     return matchesInstantVyapiniRuleOnDate(rule, date, calendarSystem, location, tithiAtNishita);
@@ -698,12 +669,6 @@ export function matchesLunarTithiRuleOnDate(
   }
   if (rule.dayRule === 'purvahna') {
     return matchesLastVyapiniRuleOnDate(rule, date, calendarSystem, location, tithiAtPurvahna, 'opening-day');
-  }
-  if (rule.dayRule === 'purvahna-first') {
-    return matchesInstantVyapiniRuleOnDate(rule, date, calendarSystem, location, tithiAtPurvahna);
-  }
-  if (rule.dayRule === 'aparahna-first') {
-    return matchesInstantVyapiniRuleOnDate(rule, date, calendarSystem, location, tithiAtAparahna);
   }
   return matchesUdayaTithiRuleOnDate(rule, date, calendarSystem, location);
 }
@@ -865,20 +830,6 @@ function instantCovers(
 
 const tithiAtSunset: typeof tithiAtMoonrise = (d, t, o) => tithiAtDayFraction(d, t, o ?? {}, 1);
 const tithiAtPurvahna: typeof tithiAtMoonrise = (d, t, o) => tithiAtDayFraction(d, t, o ?? {}, 0.2);
-
-/**
- * Covers the whole pradosh kaal, not its midpoint: returns the target index if
- * the tithi prevails at the sunset edge, the 0.1-night midpoint OR the
- * 0.2-night close of the window, else -1. A tithi longer than the ~1.5 h kaal
- * can transition at most once inside it, so these three samples catch any
- * presence. Feeds the `pradosh-window` rule (Dhanteras) via the last-covering
- * matcher. Returns -1 (never a valid 0–29 index) for "not covered".
- */
-const tithiInPradoshWindow: typeof tithiAtMoonrise = (d, t, o) => {
-  if (tithiAtSunset(d, t, o) === t) return t;
-  if (tithiAtPradosh(d, t, o) === t) return t;
-  return tithiAtPradoshEnd(d, t, o) === t ? t : -1;
-};
 
 function matchesLastVyapiniRuleOnDate(
   rule: ObservanceRule,

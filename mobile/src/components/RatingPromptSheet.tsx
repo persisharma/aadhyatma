@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { InstagramLogoIcon } from 'phosphor-react-native/src/icons/InstagramLogo';
 import { FacebookLogoIcon } from 'phosphor-react-native/src/icons/FacebookLogo';
-import { pendingSocialPlatforms } from '@/data/engagementPrompts';
+import { pendingSocialPlatforms, socialFollowLabel, socialPlatformName } from '@/data/engagementPrompts';
 import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
 import { pick, isDevanagariLang } from '@/utils/localize';
@@ -100,7 +100,7 @@ export default function RatingPromptSheet() {
           hi: 'यदि यह ऐप आपकी साधना में सहायक रहा है, तो स्टोर पर दी गई एक छोटी रेटिंग इसे और साधकों तक पहुँचाती है। एक मिनट लगेगा।',
           en: 'If the app has helped your daily practice, a short rating on the store helps other seekers find it. It takes a minute.',
           gu: 'જો આ ઍપ તમારી સાધનામાં ઉપયોગી રહી હોય, તો સ્ટોર પર આપેલી એક નાની રેટિંગ તેને બીજા સાધકો સુધી પહોંચાડે છે. એક મિનિટ લાગશે.',
-          kn: 'ಈ ಆ್ಯಪ್ ನಿಮ್ಮ ಸಾಧನೆಗೆ ಸಹಾಯ ಮಾಡಿದ್ದರೆ, ಸ್ಟೋರ್‌ನಲ್ಲಿ ನೀಡಿದ ಒಂದು ಸಣ್ಣ ರೇಟಿಂಗ್ ಅದನ್ನು ಇತರ ಸಾಧಕರಿಗೆ ತಲುಪಿಸುತ್ತದೆ. ಒಂದು ನಿಮಿಷ ಸಾಕು.',
+          kn: 'ಈ ಆ್ಯಪ್ ನಿಮ್ಮ ಸಾಧನೆಗೆ ಸಹಾಯ ಮಾಡಿದ್ದರೆ, ಸ್ಟೋರ್‌ನಲ್ಲಿ ನೀಡಿದ ಒಂದು ಸಣ್ಣ ರೇಟಿಂಗ್ ಅದನ್ನು ಇತರ ಸಾಧಕರಿಗೆ ತಲುಪಿಸುತ್ತದೆ. ಒಂದು ನಿಮಿಷ ಸಾಕು.',
           mr: 'हे ॲप तुमच्या साधनेत उपयोगी पडले असेल, तर स्टोअरवर दिलेले एक छोटे रेटिंग ते इतर साधकांपर्यंत पोहोचवते. एक मिनिट पुरेसे आहे.',
           te: 'ఈ యాప్ మీ సాధనకు సహాయపడి ఉంటే, స్టోర్‌లో ఇచ్చే ఒక చిన్న రేటింగ్ దీన్ని ఇతర సాధకులకు చేరుస్తుంది. ఒక్క నిమిషం చాలు.',
         })}
@@ -199,7 +199,7 @@ export default function RatingPromptSheet() {
             hi: 'स्टोर पर रेटिंग दें',
             en: 'Rate on the store',
             gu: 'સ્ટોર પર રેટિંગ આપો',
-            kn: 'ಸ್ಟೋರ್‌ನಲ್ಲಿ ರೇಟಿಂಗ್ ನೀಡಿ',
+            kn: 'ಸ್ಟೋರ್‌ನಲ್ಲಿ ರೇಟಿಂಗ್ ನೀಡಿ',
             mr: 'स्टोअरवर रेटिंग द्या',
             te: 'స్టోర్‌లో రేటింగ్ ఇవ్వండి',
           })}
@@ -232,7 +232,7 @@ export default function RatingPromptSheet() {
           kn: 'ದಿನದ ಸುವಿಚಾರಗಳು, ಹಬ್ಬದ ಕಥೆಗಳು ಮತ್ತು ಭಕ್ತಿಗಾಗಿ ನಮ್ಮ ಪುಟಗಳನ್ನು ಫಾಲೋ ಮಾಡಿ.', mr: 'रोजचे सुविचार, सणांच्या कथा आणि भक्तीसाठी आमची पेजेस फॉलो करा.', te: 'రోజువారీ సువిచారాలు, పండుగ కథలు మరియు భక్తి కోసం మా పేజీలను ఫాలో చేయండి.' })}
       </Text>
       {pendingSocialPlatforms(state.social).map((platform) => {
-        const name = platform === 'instagram' ? 'Instagram' : 'Facebook';
+        const name = socialPlatformName(platform);
         const Icon = platform === 'instagram' ? InstagramLogoIcon : FacebookLogoIcon;
         return (
           <View key={platform} style={[styles.socialRow, { borderColor: colors.divider, borderRadius: radii.md }]}>
@@ -246,8 +246,7 @@ export default function RatingPromptSheet() {
                 <Icon size={24} color={colors.onPrimary} />
               </View>
               <Text style={[styles.primaryText, styles.socialLabel, { color: colors.onPrimary, fontFamily: titleFont }]}>
-                {pick(lang, { hi: `${name} पर फ़ॉलो करें`, en: `Follow on ${name}`,
-                  gu: `${name} પર ફૉલો કરો`, kn: `${name} ನಲ್ಲಿ ಫಾಲೋ ಮಾಡಿ`, mr: `${name} वर फॉलो करा`, te: `${name}లో ఫాలో చేయండి` })}
+                {socialFollowLabel(lang, platform)}
               </Text>
             </Pressable>
             <Pressable accessibilityRole="button" accessibilityLabel={`I already follow Vedansh on ${name}`}

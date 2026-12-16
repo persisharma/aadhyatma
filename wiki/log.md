@@ -1696,3 +1696,86 @@ The Sundarkand citation for story eight opens its quoted chaupai 33·5.
 ## [2026-12-09] ingest | Pustakalay listing and artwork review
 
 Updated [[subsystems/readers]] and design §82/§96 with 92 pt full-height reading rows, separate navigation shortcuts, short listing titles and square or portrait thumbnail crops.
+
+## [2026-12-09] ingest | Pustakalay shelf matches Home's featured readings
+
+Updated [[subsystems/readers]] and design §18/§96: wide Granth tiles with `granth-tile-*` covers at the Home featured proportion, and the Home search bar frame on the Pustakalay search field.
+
+## [2026-12-10] ingest | Launcher tiles: Pustakalay Granth covers and Home featured readings now use the shared 72pt launcher height (`components/launcherTile.ts`, replaces `wideTile.ts`), level with the icon grids; Home follows its taller icon height at enlarged text. readers.md updated.
+
+## [2026-12-10] ingest | Kannada ೋ after a conjunct (iOS TextKit)
+
+Updated [[languages]] Gotchas, design §3 and RULEBOOK §11.20. Root cause of the box and displaced marks in Kannada titles is an iOS TextKit 1 glyph-placement defect on precomposed `U+0CCB` after a conjunct, not the font or the data. `toKannada` now emits the canonically equivalent `U+0CCA U+0CD5`; 88 hand-written occurrences were respelled and a Jest sweep gates new ones. A separate Gujarati `ર્જો` box (one derived line) and a clipped Kannada candrabindu on first lines remain open.
+
+## [2026-12-10] ingest | Home header and Rashifal entry
+
+Home puts Settings and Search on either side of the crest and opens Daily Rashifal in the Home stack from a bundled painted banner. The Panchang entry keeps its own Back path.
+
+## [2026-12-11] ingest | Home first screen: card-shell Rashifal, unpinned FOR TODAY with an All link, untitled featured readings
+
+Owner review of the 10 December Home. The Rashifal banner now wears the active-card shell (gradient, `cardActiveBorder`, `elevation.raised`, sun in a `saffronTint` tile) instead of a flat parchment fill. The hero starts 2dp under the safe area and the प्रमुख पाठ heading is gone, which together bring the whole Japmala banner onto a 390×844 first screen. गीता सार is no longer pinned to the FOR TODAY row (it has a permanent featured tile below); the row is exactly `getTodayRecommendationDetails`. The label's line gains `सभी › · All` (`home-today-all`) → `ReadingLibrary`: a 44dp header row that adds no height because the card band slides up under it (`zIndex` + `box-none`, inset derived from the label leading × font scale). Updated [[overview]] and design §18/§38. Native visual check and the extended `home-navigation-smoke` flow are pending a device run.
+
+## [2026-12-10] ingest | W1 reading position kept on every door
+
+Updated [[subsystems/readers]] and design §18/§36/§40/§50. Home featured tiles, the आज के लिए row, Search section hits and Pustakalay rows open through the shared resume path (`EntryResumeSheet`, `useLibraryEntryNavigation`, launch-graph-safe `useEntryDoor`). A finished text leads with Read again and clears nothing. Other `navigateToEntryStart` doors are listed on the readers page as not yet covered. Native checks pending.
+
+## [2026-12-10] ingest | W2 read-aloud keeps the screen awake
+
+Updated [[subsystems/audio]] and design §56. `useReaderReadAloud` holds an `expo-keep-awake` tag only while its reader is speaking and releases it on pause, stop, end, failure, background and unmount. Device check with a 30-second display timeout is pending.
+
+## [2026-12-10] ingest | W3 Android Back closes Now Playing
+
+Updated [[subsystems/audio]] and design §34. `NowPlayingScreen` subscribes to hardware Back only while it is showing, closes itself and consumes the press. Android device check pending.
+
+## [2026-12-10] ingest | W4 stale NEW badges retired
+
+Design §18/§37/§44/§51/§59/§66/§69 and RULEBOOK §11 updated. Home's Kundali, Muhurat and Daan tiles and More's Vastu Disha, Daan Punya and Home-Screen Widgets rows no longer hardcode NEW; their accessibility labels dropped ", new". Real new-content badges and the family rows' empty-state NEW are unchanged. `vastu-disha-smoke` asserts the new label.
+
+## [2026-12-10] ingest | W5 birth and family forms
+
+Updated [[subsystems/panchang]] and design §12/§51/§52a/§58/§61/§63/§70. Localized birth-form errors via typed codes; month chips stop on whole aksharas; the year list opens on the selected year with decade chips; Guna Milan explains a refused Calculate; Kundali, Kul Parampara and Pitru Smaran edit forms ask before discarding changes (shared `ConfirmDialog` + `_useDiscardGuard`). Native and visual checks pending.
+
+## [2026-12-10] ingest | W6 confirm destructive practice actions; honest sankalp reminder
+
+Updated [[subsystems/routine]] and design §45/§46. Routine delete, item remove and sankalp set-aside ask first through `ConfirmDialog`; a set-aside sankalp resumes at its next day (`SadhanaContext.resume`, stored shape unchanged); the sankalp reminder shows its real time and reads ON only with permission. Native permission-state checks pending.
+
+## [2026-12-11] ingest | Saved Verses access from Home and readers
+
+Home’s Categories shortcut and the reader’s post-save action use the existing bookmark collection. A successful empty read offers Browse library. A failed read keeps Retry and never renders the empty state.
+
+## [2026-12-14] ingest | Home Instagram feed moved to Cloudflare
+
+The Home Instagram feed is served by a Cloudflare Worker (`scripts/instagram/feed-worker.mjs`, route `vedansh.app/mobile/social/instagram-latest.json`) reading the KV namespace `vedansh-instagram-feed`. The project has no AWS account; the website, CDN and this feed all sit in one Cloudflare account. The GitHub publisher writes KV through the Cloudflare REST API. Switch, snapshot, calendar and cooldown key names are unchanged. See [the rollout contract](../docs/proposals/home-instagram-card.md).
+
+## [2026-12-14] ingest | Instagram feed token renews itself
+
+The feed publisher renews the 60-day Instagram token weekly and keeps the newest one AES-256-GCM encrypted in the feed KV namespace (`instagram-token-v1`, key from the `INSTAGRAM_TOKEN_KEY` environment secret). The GitHub secret `INSTAGRAM_ACCESS_TOKEN` only seeds the first run. See [Token renewal](../docs/proposals/home-instagram-card.md#token-renewal).
+
+## [2026-12-16] ingest | Install identity and analytics retention
+
+Updated [[integrations/device-registry]] for concurrent startup, optional native modules, Android analytics aliases and atomic first-seen archival. Database migration, VM rollout and native checks remain pending.
+
+## [2026-12-16] ingest | Kundali precision audit and isolated chart views
+
+Updated [[subsystems/panchang]] with PRD-47, the wider Swiss comparison and the distinction between experimental results and current app behaviour.
+
+## [2026-12-16] ingest | PRD-47 shared Lahiri correction
+
+Updated [[subsystems/panchang]] with the production calculation, independent regression results and derived cache changes. Native and CI evidence belongs to the review.
+
+## [2026-12-16] ingest | PRD-47 holdout and native checks
+
+Recorded the independent Saturn disagreement in [[subsystems/panchang]]. Downstream verification and installed simulator results are in the linked audit. The strict D1 gate remains open.
+
+## [2026-12-16] ingest | PRD-47 sign ownership
+
+Recorded the revised Lahiri and orbital model, three passing seeded samples and the separate direct Saturn crossing discrepancy in [[subsystems/panchang]]. Phase 1 owns user-facing explanations.
+
+## [2026-12-16] ingest | Observance day selection
+Updated [[panchang]] with local Makar twilight, dedicated lunar windows, v16 city cache and the 2024–2035 independent Pradosh series.
+
+## [2026-12-16] ingest | Monthly Pradosh interpretation
+Recorded the local overlap convention, its ritual timing limitation and the January 2030 city split in [[panchang]].
+
+## [2026-12-16] ingest | Combined observance calculation
+Rebuilt both calendar tables using the shared instant-based Lahiri calculation and the reviewed day rules. City scans use v18 to invalidate both v16 and v17 results. See [[subsystems/panchang]].

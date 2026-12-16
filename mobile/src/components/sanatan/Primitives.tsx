@@ -1,5 +1,6 @@
 import React from 'react';
 import { Pressable, Text, View, type ViewStyle } from 'react-native';
+import { fontFamilies } from '@/theme/typography';
 import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
 import { contentByLang } from '@/utils/localize';
@@ -25,7 +26,7 @@ export function Copy({ children, heading = false, testID }: { children: string; 
   const token = meaningToken(lang, typography);
   return <ProseParagraph testID={testID} accessibilityRole={heading ? 'header' : undefined} style={{
     ...token, color: colors.ink, marginVertical: 8,
-    ...(heading ? { fontFamily: titleFontByLang(lang), fontSize: token.fontSize + HEADING_STEP, lineHeight: Math.max(token.lineHeight + 3, Math.ceil((token.fontSize + HEADING_STEP) * 1.7)) } : {}),
+    ...(heading ? { fontFamily: lang === 'en' ? fontFamilies.latinBold : titleFontByLang(lang), fontSize: token.fontSize + HEADING_STEP, lineHeight: Math.max(token.lineHeight + 3, Math.ceil((token.fontSize + HEADING_STEP) * 1.7)) } : {}),
   }}>{children}</ProseParagraph>;
 }
 
@@ -45,7 +46,7 @@ export function Action({ label, onPress, selected = false, disabled = false, tes
       borderColor: selected ? colors.saffronDeep : colors.divider,
       backgroundColor: selected ? colors.saffronDeep : colors.parchmentSoft,
       opacity: disabled ? 0.45 : pressed ? 0.7 : 1, justifyContent: 'center', ...style }]}>
-    <Text style={{ ...meaningToken(lang, typography), fontFamily: titleFontByLang(lang), color: selected ? colors.brandIvory : colors.ink }}>{label}</Text>
+    <Text style={{ ...meaningToken(lang, typography), textAlign: 'center', fontFamily: lang === 'en' ? fontFamilies.latinSemiBold : titleFontByLang(lang), color: selected ? colors.brandIvory : colors.ink }}>{label}</Text>
   </Pressable>;
 }
 

@@ -7,3 +7,14 @@ describe('Sanatan Parichay content and learning',()=>{
  it('hydrates before serialized saves and restores an exact page after restart',async()=>{let stored:string|null=JSON.stringify({version:1,saved:['symbols'],resume:null,read:{}});const storage={getItem:jest.fn(async()=>stored),setItem:jest.fn(async(_k:string,v:string)=>{stored=v;})};const s=createSanatanLearningStore(storage);await Promise.all([s.toggleSaved('deity'),s.toggleSaved('graha'),s.resumeAt('dikpal',1)]);expect(s.getSnapshot().saved).toEqual(['symbols','deity','graha']);const cold=createSanatanLearningStore(storage);await cold.hydrate();expect(cold.getSnapshot().resume).toEqual({id:'dikpal',page:1});expect(cold.getSnapshot().read).toEqual({});await cold.readPage('dikpal',1);expect(cold.getSnapshot().read.dikpal).toEqual([1]);});
  it('preserves learning after failed hydration and writes',async()=>{const storage={getItem:jest.fn().mockRejectedValueOnce(Error('read')).mockResolvedValue(JSON.stringify({version:1,saved:['symbols']})),setItem:jest.fn().mockRejectedValueOnce(Error('write'))};const s=createSanatanLearningStore(storage);await expect(s.toggleSaved('deity')).rejects.toThrow();expect(storage.setItem).not.toHaveBeenCalled();await s.hydrate();await expect(s.toggleSaved('deity')).rejects.toThrow();expect(s.getSnapshot().saved).toEqual(['symbols']);});
 });
+
+test('rapid forward and Finish writes leave no stale resume page on restart', async () => {
+  let stored: string | null = null;
+  const storage = { getItem: async () => stored, setItem: async (_key: string, value: string) => { stored = value; } };
+  const store = createSanatanLearningStore(storage);
+  await Promise.all([store.readPage('symbols', 0, false, 1), store.readPage('symbols', 1, false, 2),
+    store.readPage('symbols', 2, true)]);
+  const persisted = decodeSanatanLearning(stored);
+  expect(persisted.read.symbols).toEqual([0, 1, 2]);
+  expect(persisted.resume).toBeNull();
+});

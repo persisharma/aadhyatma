@@ -1,3 +1,5 @@
+import {onScheduleRefresh} from '@/notifications/scheduleAudit';
+import { civilToday } from "@/panchang/civilTime";
 import { useEffect, useRef, useState } from 'react';
 import { AppState, type AppStateStatus } from 'react-native';
 import { useVratFollows } from '@/contexts/VratFollowContext';
@@ -18,9 +20,6 @@ import { runWhenIdle } from '@/utils/runWhenIdle';
 
 let vratTail = Promise.resolve();
 
-function startOfLocalDay(d: Date): Date {
-  return new Date(d.getFullYear(), d.getMonth(), d.getDate());
-}
 
 /**
  * Headless: keeps vrat reminders (PRD-09 P3) armed. Re-arms whenever follows or
@@ -47,16 +46,17 @@ export default function VratReminderScheduler() {
   const [calendarSystem] = usePanchangCalendarSystem();
   const { location, isLoading: locationLoading } = usePanchangLocation();
   const hydrated = usePanchangCalendarHydrated();
+  const [foregroundTick, setForegroundTick] = useState(0);
+  useEffect(()=>onScheduleRefresh(()=>setForegroundTick(n=>n+1)),[]);
   const [revision, setRevision] = useState(0);
   useEffect(() => subscribeObservanceStore(() => setRevision(n => n + 1)), []);
   useEffect(() => {
     if (locationLoading || !hydrated) return;
     const task = runWhenIdle(() => { void warmObservanceCache(location, calendarSystem).catch(() => undefined); });
     return () => task.cancel();
-  }, [locationLoading, hydrated, location, calendarSystem]);
+  }, [locationLoading, hydrated, location, calendarSystem, foregroundTick]);
   useEffect(() => () => publishReminderScope(null), [location, calendarSystem, permissionStatus]);
   const { choices: arcChoices, hydrated: arcHydrated } = useArcChoices();
-  const [foregroundTick, setForegroundTick] = useState(0);
   const appStateRef = useRef<AppStateStatus>(AppState.currentState);
 
   useEffect(() => {
@@ -79,7 +79,7 @@ export default function VratReminderScheduler() {
           return;
         }
         const now = new Date();
-        const today = startOfLocalDay(now);
+        const today = civilToday(now);
         const inputs = followedVratReminderInputs(follows, reminderDefault, today, calendarSystem, location);
         const year = today.getFullYear();
         // The read starts an uncovered Ujjain year's scan, even with no follows.

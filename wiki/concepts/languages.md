@@ -1,36 +1,27 @@
 ---
 title: Reading Languages (hi/en/gu/kn/mr/te)
 type: concept
-sources: [docs/superpowers/specs/2026-11-24-telugu-marathi-language-support-design.md, mobile/src/widgets/contract.ts, mobile/src/data/comicBooks/index.ts, mobile/src/data/kidsStories/index.ts, mobile/src/data/gita/language.tsx, mobile/src/components/OnboardingSetupSheet.tsx, mobile/src/contexts/TourContext.tsx, mobile/src/utils/transliterate.ts, mobile/src/utils/localize.ts, mobile/src/utils/langType.ts, mobile/src/utils/titleByLanguage.ts, mobile/src/components/LanguageToggle.tsx, mobile/src/theme/typography.ts, mobile/src/data/__tests__/contentCorrectness.test.ts, mobile/.translations/, docs/superpowers/specs/2026-06-13-gujarati-kannada-language-support-design.md, docs/superpowers/specs/2026-06-25-native-gukn-scaleout-progress.md]
-last_verified_date: 2026-11-24
+sources: [docs/content-parity/regional-meanings.md, docs/superpowers/specs/2026-11-24-telugu-marathi-language-support-design.md, mobile/src/widgets/contract.ts, mobile/src/data/comicBooks/index.ts, mobile/src/data/kidsStories/index.ts, mobile/src/data/gita/language.tsx, mobile/src/components/OnboardingSetupSheet.tsx, mobile/src/contexts/TourContext.tsx, mobile/src/utils/transliterate.ts, mobile/src/utils/localize.ts, mobile/src/utils/langType.ts, mobile/src/utils/titleByLanguage.ts, mobile/src/components/LanguageToggle.tsx, mobile/src/theme/typography.ts, mobile/src/data/__tests__/contentCorrectness.test.ts, mobile/.translations/, docs/superpowers/specs/2026-06-13-gujarati-kannada-language-support-design.md, docs/superpowers/specs/2026-06-25-native-gukn-scaleout-progress.md, mobile/src/utils/kannadaTextKitSafe.ts]
+last_verified_date: 2026-12-15
 confidence: high
 status: current
 ---
 
 ## Summary
 
-**Marathi + Telugu (2026-11-24).** `Lang` is now `'hi' | 'en' | 'gu' | 'kn' | 'mr' | 'te'`. Telugu is a third
-re-scripted language (`toTelugu`, ISO-15919, cross-checked against sanscript over 103,517 corpus strings — zero
-disagreements where sanscript emits Telugu) with bundled Noto Serif Telugu and `verseTelugu`/`meaningTelugu` tokens.
-Marathi is Devanagari: `transliterateDevanagari(x, 'mr')` is the identity, it uses every Hindi font/token/metric, and
-its meaning falls back to `meaningHi`. UI chrome is hand-authored in all six (`LocalizedStrings` requires mr/te).
-Use `isDevanagariLang` (hi+mr) and `isRescriptLang` (gu/kn/te), never `lang === 'hi'`. Fallbacks: kids stories mr→Hindi,
-te→English (`storyText`); comic `comicLanguage` mr→hi, te→en with `ComicLanguageNotice`; the native widget payload stays
-on hi/en/gu/kn (`widgetLocale` maps mr/te→hi — native decoders reject other locales) while in-app previews re-script via
-`widgetText`/`widgetLines`. Telugu metrics borrow Kannada's (Telugu shapes ~11% narrower, so wraps over-count).
-
-The app has one shared reading-language preference, `Lang = 'hi' | 'en' | 'gu' | 'kn'`
-(`useGitaLanguage()`, persisted at AsyncStorage `@vedansh/language`, default `'hi'`). Hindi and
-English render the authored bilingual content fields. Gujarati and Kannada use verified native
-`meaningGu`/`meaningKn` fields where a content section has passed the source gate, and otherwise
-fall back to runtime Devanagari transliteration. Added 2026-06-13 (gu/kn support);
-`GitaLang` is kept as an alias of `Lang`.
+The six app languages share one preference in `@vedansh/language` (Hindi by default).
+The reader can override script, meaning and fallback in `@vedansh/reading-options-v1`.
+Marathi shares Devanagari with Hindi. Gujarati, Kannada and Telugu have their own
+verse scripts. The [offline edition](../../docs/content-parity/regional-meanings.md)
+supplies regional prose and labels independently of the recitation script.
+Native widgets still use their four-language contract. In-app reading preferences
+do not extend the platform decoders.
 
 ## Details
 
 **State** (`data/gita/language.tsx`): `Lang` union + `GitaLang` alias; `LANGUAGES` metadata
 array (value, nativeLabel, shortLabel, a11yLabel, script) drives the toggle/radios;
-`scriptOf(lang)`. Storage validation accepts the four values, unknown → default `'hi'`.
+`scriptOf(lang)`. Storage validation accepts all six values, unknown → default `'hi'`.
 
 **Transliteration** (`utils/transliterate.ts`): pure `toGujarati`/`toKannada`/
 `transliterateDevanagari(text, 'gu'|'kn')` — a dependency-free Devanagari→Brahmi codepoint map
@@ -48,21 +39,24 @@ confirming Noto Serif Kannada renders U+0C81/U+0CBC.
 
 **Selection helpers** (`utils/localize.ts`) — the API every UI site uses (never a bare
 `lang === 'hi' ? … : …`):
-- `pick(lang, {hi,en,gu,kn})` — hand-authored UI prose (all four required).
-- `contentByLang(lang, hi, en)` — titles/labels/Sanskrit terms; gu/kn re-script `hi`.
-- `meaningByLang(lang, hi, en, native?)` — **meaning policy**: English stays English, Hindi stays
-  Hindi, and gu/kn first use verified native `native.gu` / `native.kn` fields when present. If a
-  native field is absent or empty, gu/kn re-script the Hindi meaning into the selected script.
-  `meaningSourceLang` is identity (each language styles in its own script).
-- `commentaryByLang` still only follows the fallback policy: en stays English; gu/kn re-script
-  Hindi commentary. Gita commentary is explicitly out of native gu/kn meaning scale-out scope.
-- `verseLinesByLang(lang, deva, latin)` — recitation lines; gu/kn re-script the Devanagari.
+- `pick(lang, {hi,en,gu,kn,mr,te})` selects authored UI prose for all six languages.
+- `contentByLang(lang, hi, en)` looks up the exact pair in `regionalLabels` and `regionalText` before
+  using the existing script fallback for unlisted titles and terms.
+- `verseMeaningByLang(lang, row)` passes regional meanings to `meaningByLang`.
+  Hindi and English keep their original glosses. Check the offline edition before falling back. Without a reader override, missing Gujarati, Kannada and Telugu
+  fields use Hindi in the selected script. Missing Marathi fields use Hindi.
+- `commentaryByLang` checks authored bodies and bilingual paragraph pairs before falling back.
+  An edit to either source or a paragraph boundary stops a match. The reading controls
+  choose the verse script and meaning language independently.
+- [Offline language review](../../docs/content-parity/regional-meanings.md) covers
+  the verified input hashes and correction records. Production builds compile the pinned edition. External previews are development-only.
+- `verseLinesByLang` preserves the recitation wording and existing script choices.
 
 **Native meaning override gate** (2026-06-26): Completed sections carry optional `meaningGu` and
 `meaningKn` in content JSON, with provenance in `mobile/.translations/<section>.fusion.json`.
 `contentCorrectness.test.ts` pins the completed native set so every row has both native fields and
 the fusion artifact cites at least two Gujarati and two Kannada verification sources. Incomplete
-sections deliberately omit native fields and continue to fall back to transliteration.
+sections omit native fields and consult the offline edition before the script fallback.
 
 **First-run selection** (2026-07-30): the language is no longer left at its `'hi'` default until the
 user finds Settings. The first-launch feature tour ends on the More hub's **Language** and **Reading
@@ -89,6 +83,21 @@ fallback rather than treating generated prose as verified native translation.
 
 ## Gotchas
 
+- **Kannada ೋ after a conjunct is spelled ೊ + ೕ (`U+0CCA U+0CD5`), never `U+0CCB`.** iOS draws RN text
+  through TextKit 1, which misplaces the glyphs of the precomposed sign after a conjunct: a box-like
+  gap, vowel parts pushed aside, a mark stranded at the left edge of the line (`ಕ್ಯೋಂ`, `ಚಿತ್ರೋಂ`,
+  `ಶ್ಲೋಕ`, `ಸ್ತೋತ್ರ`). It depends on the surrounding text (about two in three occurrences break), so
+  the same word is right in one label and wrong in the next — do not conclude "data" or "font" from
+  that. Every Kannada face fails the same way; CoreText and HarfBuzz shape it correctly, so Android is
+  fine and **swapping the font does nothing**. `toKannada` emits the decomposed spelling for derived
+  text; a Jest sweep (`utils/__tests__/kannadaTextKitSafe.test.ts`) holds hand-written Kannada in
+  `mobile/src`, `App.tsx` and the native widget sources to it. Canonical rule:
+  `utils/kannadaTextKitSafe.ts`, RULEBOOK §11.20. Consequences: compare Kannada through NFC, never raw
+  code points (typed input and outside text are precomposed; `searchNormalize` recomposes; share
+  hashtags are emitted NFC); write expected values in tests with `\u` escapes because the two
+  spellings look identical; lookups keyed by display text (the Japam mandala width fixture) must be
+  keyed by the emitted spelling. Telugu and Devanagari have no such case. Gujarati has one unrelated
+  one with no equivalent spelling — reph + જ + ૉ/ો/ૌ (`ર્જો`) draws a box, one derived line — still open.
 - **A malformed Devanagari cluster breaks three languages, not one.** gu/kn are transliterated from
   the Devanagari at runtime and the mapping is faithful, so a combining mark on an illegal base
   (matra after virama, nukta after matra, …) renders as `◌` U+25CC in hi, gu **and** kn. There is no
@@ -106,7 +115,7 @@ fallback rather than treating generated prose as verified native translation.
 - **No two-way ternaries for user-facing strings.** `lang === 'hi' ? hi : en` silently shows
   English for gu/kn — a correctness bug tsc cannot catch. Always route through the helpers.
 - **Verse lines use `verseToken(lang)`; meaning uses `meaningToken(meaningSourceLang(lang))`** —
-  kn meaning is English prose and must style as Latin, while kn verse lines are Kannada script.
+  both Kannada meanings and recitation use the Kannada reading tokens.
 - **Fonts must follow the script**, or gu/kn render as tofu/ OS-fallback. Small incidental
   Latin-font labels rely on OS fallback (same as Devanagari does today); reading content uses the
   bundled Noto serifs explicitly.
@@ -128,6 +137,5 @@ fallback rather than treating generated prose as verified native translation.
   the widget locale mapping, and ~800 `pick` objects. tsc catches `pick`/`Record<Lang>` gaps; ternaries/switches with a
   default branch it cannot — grep `=== 'kn'` and `=== 'hi'` when adding the next one (Tamil needs a Sanskrit-in-Tamil
   convention first).
-- **Native meaning coverage is partial by design** — completed chalisas/aartis can render
-  `meaningGu`/`meaningKn`; every other section stays on fallback until its source gate passes.
-  Commentary remains fallback-only.
+- **Native meanings remain partial.** Preserve `meaningGu`, `meaningKn`, `meaningMr` and
+  `meaningTe` across adapters. A matching script alone does not establish native wording.

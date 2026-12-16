@@ -25,8 +25,17 @@ jest.mock('expo-linear-gradient', () => {
 // @react-navigation/native ships ESM the RN jest preset doesn't transform, so
 // the module is fully replaced (house pattern — see KundaliExperience.test.tsx).
 const mockRootNavigate = jest.fn();
+// The unsaved-changes guard reaches Back through usePreventRemove: capture what
+// each render registers so a test can play a Back press against it.
+let mockPrevent: { enabled: boolean; onBack: (event: { data: { action: unknown } }) => void } = {
+  enabled: false,
+  onBack: () => undefined,
+};
 jest.mock('@react-navigation/native', () => ({
   useNavigation: () => ({ navigate: mockRootNavigate, goBack: jest.fn() }),
+  usePreventRemove: (enabled: boolean, onBack: (event: { data: { action: unknown } }) => void) => {
+    mockPrevent = { enabled, onBack };
+  },
 }));
 
 jest.mock('@/panchang/pitruSmaran', () => {
@@ -297,6 +306,52 @@ describe('PitruSmaranEditScreen', () => {
     expect(byLabel(tree, 'Tithi known').props.accessibilityState.selected).toBe(false);
     expect(byLabel(tree, 'Only date known').props.accessibilityState.selected).toBe(true);
     expect(StyleSheet.flatten(byLabel(tree, 'Only date known').props.style({ pressed: false })).borderColor).not.toBe('transparent');
+  });
+
+  // W5 — Back used to drop a half-entered smaran without a word.
+  test('Back asks before discarding a changed smaran, and not an untouched one', async () => {
+    const nav = { ...makeNav(), dispatch: jest.fn() };
+    const tree = await render(
+      <PitruSmaranEditScreen navigation={nav as never} route={{ key: 'e', name: 'PitruSmaranEdit', params: {} } as never} />
+    );
+    expect(mockPrevent.enabled).toBe(false);
+    // Switching between the two entry modes enters nothing.
+    act(() => byLabel(tree, 'Only date known').props.onPress());
+    expect(mockPrevent.enabled).toBe(false);
+    act(() => byLabel(tree, 'Tithi known').props.onPress());
+
+    act(() => byLabel(tree, 'Relation Mother').props.onPress());
+    expect(mockPrevent.enabled).toBe(true);
+
+    const action = { type: 'GO_BACK' };
+    act(() => mockPrevent.onBack({ data: { action } }));
+    expect(tree.root.findAll((n) => typeof n.type === 'string' && n.props.testID === 'discard-changes-dialog')).toHaveLength(1);
+    expect(nav.dispatch).not.toHaveBeenCalled();
+    act(() => tree.root.findByProps({ testID: 'discard-changes-cancel' }).props.onPress());
+    expect(byLabel(tree, 'Relation Mother').props.accessibilityState.selected).toBe(true);
+
+    act(() => mockPrevent.onBack({ data: { action } }));
+    act(() => tree.root.findByProps({ testID: 'discard-changes-confirm' }).props.onPress());
+    expect(nav.dispatch).toHaveBeenCalledWith(action);
+    expect(mockAddEntry).not.toHaveBeenCalled();
+  });
+
+  test('saving a smaran leaves without the discard question', async () => {
+    const nav = { ...makeNav(), dispatch: jest.fn() };
+    const tree = await render(
+      <PitruSmaranEditScreen navigation={nav as never} route={{ key: 'e', name: 'PitruSmaranEdit', params: {} } as never} />
+    );
+    act(() => byLabel(tree, 'Month Magha').props.onPress());
+    act(() => byLabel(tree, 'Tithi Ashtami').props.onPress());
+    await act(async () => {
+      byLabel(tree, 'Save smaran').props.onPress();
+      await flush();
+    });
+    expect(nav.goBack).toHaveBeenCalled();
+    const action = { type: 'GO_BACK' };
+    act(() => mockPrevent.onBack({ data: { action } }));
+    expect(nav.dispatch).toHaveBeenCalledWith(action);
+    expect(tree.root.findAll((n) => typeof n.type === 'string' && n.props.testID === 'discard-changes-dialog')).toHaveLength(0);
   });
 
   test('tithi mode: Save stays disabled until month+tithi are chosen, then persists the rule', async () => {

@@ -38,7 +38,8 @@ test('26 Oct 2026, Bengaluru: the card carries the engine solve, in the order th
   assert.deepEqual(m.festival, { name: 'वाल्मीकि जयंती · महर्षि वाल्मीकि' });
 
   assert.deepEqual(m.tithi, { name: 'पूर्णिमा', lines: ['09:41 तक, फिर प्रतिपदा'] });
-  assert.deepEqual(m.nakshatra, { name: 'अश्विनी', lines: ['17:39 तक, फिर भरणी'] });
+  // Swiss SIDM_LAHIRI mooncross_ut(360/27) gives 17:41:28 IST.
+  assert.deepEqual(m.nakshatra, { name: 'अश्विनी', lines: ['17:41 तक, फिर भरणी'] });
   assert.deepEqual(m.karana, { name: 'बव', lines: ['09:41 तक, फिर बालव'] });
 
   assert.deepEqual([m.abhijit, m.rahu, m.gulika, m.yamaganda], ['11:40 – 12:26', '07:39 – 09:07', '13:31 – 14:59', '10:35 – 12:03']);

@@ -9,7 +9,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRoute, type RouteProp } from '@react-navigation/native';
 import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
-import { verseLinesByLang, meaningByLang, contentByLang, pick, isDevanagariLang } from '@/utils/localize';
+import { verseLinesByLang, verseMeaningByLang, contentByLang, pick, isDevanagariLang } from '@/utils/localize';
 import { verseToken, meaningToken } from '@/utils/langType';
 import { getRandomVerse, findVerse } from '@/data/versePool';
 import { aartiIndexById } from '@/data/aarti/ids';
@@ -138,7 +138,7 @@ export default function DailyBhaktiScreen({ tabRoute, onOpenSource }: {
                 hi: 'दैनिक श्लोक उपलब्ध नहीं',
                 en: 'No verses available',
                 gu: 'દૈનિક શ્લોક ઉપલબ્ધ નથી',
-                kn: 'ದೈನಿಕ ಶ್ಲೋಕ ಲಭ್ಯವಿಲ್ಲ',
+                kn: 'ದೈನಿಕ ಶ್ಲೋಕ ಲಭ್ಯವಿಲ್ಲ',
                 mr: 'दैनिक श्लोक उपलब्ध नाही',
                 te: 'దైనిక శ్లోకం అందుబాటులో లేదు',
               })}
@@ -149,6 +149,7 @@ export default function DailyBhaktiScreen({ tabRoute, onOpenSource }: {
     );
   }
 
+  const art = devotionalArtForVerse(verse);
   return (
     <View style={styles.root}>
       <LinearGradient
@@ -179,7 +180,7 @@ export default function DailyBhaktiScreen({ tabRoute, onOpenSource }: {
                 <ShareButton busy={shareBusy} onPress={() => share(dailyBhaktiVerse(verse), lang, { cardStyle: 'daily-bhakti' })} />
               </View>
               <Pressable onPress={refresh} accessibilityRole="button"
-                accessibilityLabel={pick(lang, { hi: 'अगला श्लोक', en: 'Next verse', gu: 'આગળનો શ્લોક', kn: 'ಮುಂದಿನ ಶ್ಲೋಕ', mr: 'पुढचा श्लोक', te: 'తదుపరి శ్లోకం' })}
+                accessibilityLabel={pick(lang, { hi: 'अगला श्लोक', en: 'Next verse', gu: 'આગળનો શ્લોક', kn: 'ಮುಂದಿನ ಶ್ಲೋಕ', mr: 'पुढचा श्लोक', te: 'తదుపరి శ్లోకం' })}
                 testID="daily-bhakti-next" style={styles.nextBtn}>
                 <Text style={{ fontSize: 24, color: colors.saffronDeep }}>↻</Text>
               </Pressable>
@@ -187,18 +188,18 @@ export default function DailyBhaktiScreen({ tabRoute, onOpenSource }: {
           </View>
           <View ref={dailyVerseRef} collapsable={false} testID="daily-bhakti-card" style={[styles.card, { backgroundColor: devotionalFrameColors.paper }]}
             onLayout={e => { const { width } = e.nativeEvent.layout; if (Number.isFinite(width) && width > 0) setCardWidth(width); }}>
-            <DevotionalHero art={devotionalArtForVerse(verse)} lang={lang} width={cardWidth} />
-            <DevotionalVerseBody
+            <DevotionalHero art={art} lang={lang} width={cardWidth} />
+            <DevotionalVerseBody key={art}
               width={cardWidth} inset={cardWidth * 55 / 1080}
               onSourcePress={sourceTarget && onOpenSource ? () => onOpenSource(sourceTarget) : undefined}
               header={[contentByLang(lang, verse.sourceNameHi, verse.sourceNameEn), contentByLang(lang, verse.labelHi ?? '', verse.labelEn ?? '')].filter(Boolean).join(' · ')}
               // Preserve charan boundaries; long rows wrap and the paper grows.
               verse={verseLines.join('\n')} verseRows={devotionalCharanRows(lang, verse.textHi, verseLines)}
-              meaning={meaningByLang(lang, verse.meaningHi, verse.meaningEn)}
-              lang={lang} art={devotionalArtForVerse(verse)}
+              meaning={verseMeaningByLang(lang, verse)}
+              lang={lang} art={art}
               verseStyle={{ ...verseType, lineHeight: isDevanagariLang(lang) ? devotionalReaderVerseLeading(verseType.fontSize) : verseType.lineHeight, color: colors.ink }}
               meaningStyle={{ ...meaningToken(lang, typography), color: colors.inkSoft }} />
-            <DevotionalFooter art={devotionalArtForVerse(verse)} width={cardWidth} />
+            <DevotionalFooter art={art} width={cardWidth} />
           </View>
         </ScrollView>
       </SafeAreaView>

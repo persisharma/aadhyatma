@@ -102,7 +102,7 @@ abstract class VedanshWidgetProvider(private val surface: Surface) : AppWidgetPr
         private fun verseKicker(locale: String) = when (locale) {
             "en" -> "TODAY'S VERSE"
             "gu" -> "આજનો શ્લોક"
-            "kn" -> "ಇಂದಿನ ಶ್ಲೋಕ"
+            "kn" -> "ಇಂದಿನ ಶ್ಲೋಕ"
             else -> "आज का श्लोक"
         }
 

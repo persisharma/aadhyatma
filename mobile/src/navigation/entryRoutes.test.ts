@@ -332,7 +332,6 @@ for (const sourceId of [
     ['ram-stuti', 'RamStutiReader'],
     // ram-aarti reuses the Ram Stuti content, so it inherits the same route.
     ['ram-aarti', 'RamStutiReader'],
-    ['ramcharitmanas', 'RamcharitmanasReader'],
   ] as const) {
     assert.deepEqual(
       buildEntryStartTarget(entry(id)),
@@ -343,6 +342,7 @@ for (const sourceId of [
 
   // More than one chapter → the index still leads, because there is a choice.
   for (const [id, screen] of [
+    ['ramcharitmanas', 'RamcharitmanasChapters'],
     ['sundarkand', 'SundarkandChapters'],
     ['bhagavad-gita', 'GitaChapters'],
     ['vishnu-sahasranama', 'VishnuSahasranamaChapters'],
@@ -584,6 +584,7 @@ for(const [id,screen,key,last] of [
  ['aditya-hridayam','StutiReader','stutiId',30],
  ['kanakadhara-stotram','StutiReader','stutiId',21],
  ['gopala-stotram','StutiReader','stutiId',16],
+ ['lalita-sahasranama','StutiReader','stutiId',182],
  ['hanuman-bahuk','StutiReader','stutiId',43],
  ['shri-suktam','SuktamReader','suktamId',15],
  ['kalabhairav-ashtakam','AshtakamReader','ashtakamId',8],

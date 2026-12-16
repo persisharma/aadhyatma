@@ -209,13 +209,29 @@ appId: com.prashantsharma.vedansh
 - tapOn: "Back.*|वापस|પાછા|ಹಿಂದೆ"
 - waitForAnimationToEnd
 
-# ── Step 7: Restore Panchang + language defaults (best-effort) ──
+# The header cannot be centered beyond the top of the scroll view.
 - scrollUntilVisible:
-    element:
-      text: ".*Ujjain.*"   # the "Location: Ujjain" chip in the sticky header (full-string match)
+    element: { text: "Purnimant calendar system" }
     direction: UP
-    centerElement: true
     timeout: 20000
+- assertVisible: ".*Ujjain.*"
+
+# The Makar ingress is late on the 14th. Check the selected day ribbon
+# separately from the next-day preview, which can already mention Makar.
+- openLink: "vedansh://widget/panchang?date=2027-01-15"
+- tapOn: { text: "Open", optional: true }
+- extendedWaitUntil:
+    visible: { id: "observance-now-ribbon", text: "Makar Sankranti.*" }
+    timeout: 20000
+- assertVisible: ".*15 January 2027.*"
+- openLink: "vedansh://widget/panchang?date=2027-05-03"
+- tapOn: { text: "Open", optional: true }
+- extendedWaitUntil:
+    visible: ".*Krishna Pradosh Vrat.*"
+    timeout: 20000
+- assertVisible: ".*3 May 2027.*"
+
+# ── Step 7: Restore Panchang + language defaults (best-effort) ──
 - tapOn: "Purnimant calendar system"
 - waitForAnimationToEnd
 - assertVisible:

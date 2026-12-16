@@ -102,13 +102,15 @@ function chainTo(file: string): string {
  * text a reader screen opens on demand; none of them is needed to paint Home.
  */
 const FORBIDDEN = [
+  // Entry routes use lightweight ID lists, even when a new language adds text.
+  /^src\/data\/(ashtakam|kavacham)\/[^/]+\.json$/,
   // The illustrated Daily Bhakti surface is needed only when its tab/deep link opens.
   /^src\/screens\/DailyBhaktiScreen\.tsx$/,
   /^src\/data\/gita\/chapter-\d+\.json$/,
   /^src\/data\/valmiki-ramayan\/chapter-\d+\.json$/,
   // The Valmiki corpus is bundled as asset files. Neither their handles nor the
   // native reader behind them belongs on the launch path.
-  /^src\/data\/valmiki-ramayan\/(parts|partReader)\.ts$/,
+  /^src\/data\/valmiki-ramayan\/(parts|partReader|readPartAsset)\.ts$/,
   // …nor does either answer to `./corpusSource` (asset files, or the masters in the bundle).
   /^src\/data\/valmiki-ramayan\/corpusSource(\.inbundle)?\.ts$/,
   /^src\/panchang\/pincode(Data|Offices)\.json$/,
@@ -214,4 +216,13 @@ test('the static launch graph stays inside its byte budget', () => {
     total <= LAUNCH_GRAPH_BUDGET_BYTES,
     `Static launch graph is ${total.toLocaleString()} bytes across ${graph.size} modules, over the ${LAUNCH_GRAPH_BUDGET_BYTES.toLocaleString()} budget.\n    Largest members:\n${largest}`
   );
+});
+
+test('no encrypted chapter or native pack reader is imported before the first frame', () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { eligible } = require('../../../protection/generate');
+  const eager = [...graph.keys()].map(file => path.relative(ROOT, file).replace(/\\/g, '/'));
+  assert.deepEqual(eager.filter(file => file.startsWith('src/data/') && eligible(file.slice(9))), []);
+  assert.ok(!eager.includes('src/panchang/kundaliYoga.ts'));
+  assert.ok(!eager.includes('src/data/valmiki-ramayan/protectedPartReader.ts'));
 });

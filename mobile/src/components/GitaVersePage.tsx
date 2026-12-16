@@ -1,12 +1,12 @@
+import {readingFor} from './study/reading';
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import AutoSlideScrollView from '@/components/AutoSlideScrollView';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
-import { useGitaLanguage } from '@/data/gita/language';
+import { LANGUAGES, useGitaLanguage } from '@/data/gita/language';
 import {
   verseLinesByLang,
-  meaningByLang,
   commentaryByLang,
   meaningSourceLang,
   contentByLang,
@@ -21,6 +21,7 @@ import ProseParagraph from './ProseParagraph';
 import Ornament from './Ornament';
 
 type Props = {
+  continuous?: boolean;
   verse: GitaVerse;
   sourceId: string;
   width: number;
@@ -29,17 +30,17 @@ type Props = {
   topActions?: React.ReactNode;
 };
 
-export default function GitaVersePage({ verse, sourceId, width, topActions, showIllustration = false }: Props) {
+export default function GitaVersePage({ continuous=false, verse, sourceId, width, topActions, showIllustration = false }: Props) {
   const { colors, typography, radii, spacing } = useTheme();
-  const { lang } = useGitaLanguage();
+  const { lang,reading } = useGitaLanguage();
+  const {script,actual,meaning,substituted}=readingFor(verse,lang,reading);
   const bg = getReaderBackground(sourceId, verse);
 
-  const meaning = meaningByLang(lang, verse.meaningHi, verse.meaningEn, { gu: verse.meaningGu, kn: verse.meaningKn });
-  const commentary = commentaryByLang(lang, verse.commentaryHi, verse.commentaryEn);
+  const commentary = commentaryByLang(actual, verse.commentaryHi, verse.commentaryEn);
   // The fallback source is the language the meaning is NOT drawn from: hi/gu read the
   // Devanagari source, so their fallback is English; en/kn read English, fallback is Hindi.
   const otherCommentary =
-    meaningSourceLang(lang) === 'en' ? verse.commentaryHi : verse.commentaryEn;
+    meaningSourceLang(actual) === 'en' ? verse.commentaryHi : verse.commentaryEn;
   const hasCommentary = commentary.length > 0;
   const commentaryFallbackNote =
     !hasCommentary && otherCommentary.length > 0
@@ -47,7 +48,7 @@ export default function GitaVersePage({ verse, sourceId, width, topActions, show
           hi: 'इस श्लोक की विस्तृत व्याख्या केवल अंग्रेज़ी में उपलब्ध है।',
           en: 'Extended commentary is available in Hindi only for this verse.',
           gu: 'આ શ્લોકની વિગતવાર વ્યાખ્યા ફક્ત અંગ્રેજીમાં ઉપલબ્ધ છે.',
-          kn: 'ಈ ಶ್ಲೋಕದ ವಿವರವಾದ ವ್ಯಾಖ್ಯಾನ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಮಾತ್ರ ಲಭ್ಯವಿದೆ.',
+          kn: 'ಈ ಶ್ಲೋಕದ ವಿವರವಾದ ವ್ಯಾಖ್ಯಾನ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಮಾತ್ರ ಲಭ್ಯವಿದೆ.',
           mr: 'या श्लोकाचे सविस्तर विवेचन फक्त इंग्रजीत उपलब्ध आहे.',
           te: 'ఈ శ్లోకం యొక్క విస్తృత వ్యాఖ్యానం ఆంగ్లంలో మాత్రమే అందుబాటులో ఉంది.',
         })
@@ -82,37 +83,23 @@ export default function GitaVersePage({ verse, sourceId, width, topActions, show
   // Meaning body styling follows the meaning's SOURCE language (kn meaning is English),
   // while verse lines below follow the display script. inkSoft for Devanagari-origin
   // prose (hi/gu), ink for Latin (en/kn) — preserving the original hi/en split exactly.
-  const meaningTok = meaningToken(meaningSourceLang(lang), typography);
+  const meaningTok = meaningToken(meaningSourceLang(actual), typography);
   const bodyStyle = {
-    color: meaningSourceLang(lang) === 'en' ? colors.ink : colors.inkSoft,
+    color: meaningSourceLang(actual) === 'en' ? colors.ink : colors.inkSoft,
     fontFamily: meaningTok.fontFamily,
     fontSize: meaningTok.fontSize,
     lineHeight: meaningTok.lineHeight,
   } as const;
 
-  const displayedLines = verseLinesByLang(lang, verse.sanskrit, verse.transliteration, reference);
+  const displayedLines = verseLinesByLang(script, verse.sanskrit, verse.transliteration, reference);
   const a11yLabel = [
     `Verse ${reference}`,
     ...displayedLines,
-    meaningLabel,
-    meaning,
-    commentaryLabel,
-    ...commentary,
+    ...(meaning ? [meaningLabel, meaning] : []),
+    ...(hasCommentary ? [commentaryLabel, ...commentary] : []),
   ].join('. ');
 
-  return (
-    <View style={[styles.page, { width, backgroundColor: colors.parchment }]}>
-      <BackgroundLayer source={bg} />
-
-      <AutoSlideScrollView
-        style={styles.scroll}
-        contentContainerStyle={[
-          styles.scrollContent,
-          { paddingHorizontal: spacing.screenGutter },
-        ]}
-        showsVerticalScrollIndicator={false}
-        accessible={false}
-      >
+  const body = <>
         <View style={styles.headerRow}>
           <View
             accessible
@@ -139,7 +126,7 @@ export default function GitaVersePage({ verse, sourceId, width, topActions, show
 
         <View style={styles.verseBlock}>
           {displayedLines.map((line, idx) => {
-            const tok = verseToken(lang, typography);
+            const tok = verseToken(script, typography);
             return (
               <Text
                 key={`v-${idx}`}
@@ -159,22 +146,26 @@ export default function GitaVersePage({ verse, sourceId, width, topActions, show
           })}
         </View>
 
-        <Ornament />
+        {!!meaning && (
+          <>
+            <Ornament />
 
-        <Text
-          style={[
-            styles.sectionLabel,
-            {
-              color: colors.saffronDeep,
-              fontFamily: lang === 'en' ? typography.meaningLabel.fontFamily : scriptTitleFont(lang, typography.readerTitle.fontFamily),
-              fontSize: typography.meaningLabel.fontSize,
-              letterSpacing: lang === 'en' ? typography.meaningLabel.letterSpacing : 0,
-            },
-          ]}
-        >
-          {meaningLabel}
-        </Text>
-        <ProseParagraph style={[styles.body, bodyStyle]}>{meaning}</ProseParagraph>
+            <Text
+              style={[
+                styles.sectionLabel,
+                {
+                  color: colors.saffronDeep,
+                  fontFamily: lang === 'en' ? typography.meaningLabel.fontFamily : scriptTitleFont(lang, typography.readerTitle.fontFamily),
+                  fontSize: typography.meaningLabel.fontSize,
+                  letterSpacing: lang === 'en' ? typography.meaningLabel.letterSpacing : 0,
+                },
+              ]}
+            >
+              {meaningLabel}{substituted?' · '+LANGUAGES.find(o=>o.value===actual)?.nativeLabel:''}
+            </Text>
+            <ProseParagraph style={[styles.body, bodyStyle]}>{meaning}</ProseParagraph>
+          </>
+        )}
 
         {hasCommentary || commentaryFallbackNote ? (
           <>
@@ -218,6 +209,15 @@ export default function GitaVersePage({ verse, sourceId, width, topActions, show
             )}
           </>
         ) : null}
+  </>;
+  if (continuous) return <View style={{ width, paddingHorizontal:spacing.screenGutter,paddingVertical:spacing.lg, borderBottomWidth:1, borderColor:colors.gold }}>{body}</View>;
+  return (
+    <View style={[styles.page, { width, backgroundColor: colors.parchment }]}>
+      <BackgroundLayer source={bg} />
+      <AutoSlideScrollView style={styles.scroll}
+        contentContainerStyle={[styles.scrollContent,{paddingHorizontal:spacing.screenGutter}]}
+        showsVerticalScrollIndicator={false} accessible={false}>
+        {body}
       </AutoSlideScrollView>
     </View>
   );

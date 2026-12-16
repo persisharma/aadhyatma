@@ -30,7 +30,7 @@ import { fontFamilies } from '@/theme/typography';
 import { useGitaLanguage, type Lang } from '@/data/gita/language';
 import { backLabel } from '@/utils/a11yLabels';
 import {
-  EMPTY_SEARCH_INDEX,
+  searchProgress,
   runSearch,
   type SearchHit,
   type SearchSectionEntry,
@@ -41,11 +41,14 @@ import { library, type LibraryEntry } from '@/data/texts';
 import { useSearchIndex } from './_useSearchIndex';
 import { getVidhiById } from '@/data/vidhi';
 import { useNewContent } from '@/contexts/NewContentContext';
+import { useLibraryEntryNavigation } from '@/components/useLibraryEntryNavigation';
 import { orderTitlesByLanguage } from '@/utils/titleByLanguage';
 import { contentByLang, pick } from '@/utils/localize';
 import { pillTextStyle } from '@/utils/langType';
-import { navigateReadingLink, buildProgressTarget, navigateToEntryStart } from '@/navigation/entryRoutes';
-import type { HomeStackParamList } from '@/navigation/types';
+import { moreTabTarget, panchangTabTarget, navigateReadingLink, buildProgressTarget, navigateToEntryStart } from '@/navigation/entryRoutes';
+import { searchDestination, withTools } from '@/data/searchTools';
+import type { NavigationProp } from '@react-navigation/native';
+import type { HomeStackParamList, TabParamList } from '@/navigation/types';
 import { useAsk } from '@/ask/useAsk';
 import { navigateAskTarget } from '@/ask/actions';
 import type { AskTarget } from '@/ask/types';
@@ -75,6 +78,7 @@ export default function SearchScreen({ navigation, route }: Props) {
   const { lang } = useGitaLanguage();
   const { share, busy: shareBusy } = useShare();
   const { markSeen } = useNewContent();
+  const { openEntry, resumeSheet } = useLibraryEntryNavigation(navigation as never);
   const inputRef = useRef<TextInput>(null);
   const [query, setQuery] = useState(route.params?.initialQuery ?? '');
   const [recent, setRecent] = useState<string[]>([]);
@@ -118,11 +122,11 @@ export default function SearchScreen({ navigation, route }: Props) {
   }, []);
 
   // Usually already warm (built in the background after launch). If not, the
-  // screen still renders at once and searches an empty index until it lands —
-  // it never blocks on the build. See `_useSearchIndex.ts`.
+  // show the directory immediately and add verse hits as slices arrive.
   const index = useSearchIndex();
 
-  const results = useMemo(() => runSearch(query, index ?? EMPTY_SEARCH_INDEX), [query, index]);
+  const ready = !!index && !index.partial;
+  const results = useMemo(() => withTools(runSearch(query, index ?? searchProgress()), lang), [query, index, lang]);
 
   const trimmed = query.trim();
   const hasQuery = trimmed.length > 0;
@@ -177,6 +181,18 @@ export default function SearchScreen({ navigation, route }: Props) {
 
   const openSection = useCallback(
     (sourceId: string) => {
+      const tool = searchDestination(sourceId);
+      if (tool) {
+        Keyboard.dismiss();
+        if (tool === 'Wishlist' || tool === 'RoutineList' || tool === 'RoutineToday' || tool === 'SadhanaPrograms') {
+          navigation.navigate(tool);
+        } else {
+          const tabs = navigation.getParent<NavigationProp<TabParamList>>();
+          if (tool === 'MyVrat') tabs.navigate('VratTab', panchangTabTarget(tool));
+          else tabs.navigate('MoreTab', moreTabTarget(tool));
+        }
+        return;
+      }
       // Vidhi rows (PRD-19 Phase 2B) are procedures, not library readers, so
       // they open VidhiDetail rather than routing through `navigateToEntryStart`.
       // The vidhi flow is registered on the Home stack too, so this pushes in
@@ -204,12 +220,12 @@ export default function SearchScreen({ navigation, route }: Props) {
       }
       const entry = library.find((e) => e.id === sourceId);
       if (!entry) return;
-      markSeen(sourceId);
       commitRecent(query);
       Keyboard.dismiss();
-      navigateToEntryStart(navigation as never, entry);
+      // A title hit keeps the saved place: resume sheet, else mark seen + open (§40).
+      openEntry(entry);
     },
-    [navigation, query, commitRecent, markSeen]
+    [navigation, query, commitRecent, openEntry]
   );
 
   const openVerse = useCallback(
@@ -268,7 +284,7 @@ export default function SearchScreen({ navigation, route }: Props) {
   const askExample = askExamples[placeholderIdx % Math.max(1, askExamples.length)];
   const placeholder = askExample
     ? contentByLang(lang, askExample.hi, askExample.en)
-    : pick(lang, { hi: 'श्लोक, पाठ, मंत्र खोजें…', en: 'Search verses, sections, mantras…', gu: 'શ્લોક, પાઠ, મંત્ર શોધો…', kn: 'ಶ್ಲೋಕ, ಪಠ್ಯ, ಮಂತ್ರ ಹುಡುಕಿ…', mr: 'श्लोक, पाठ, मंत्र शोधा…', te: 'శ్లోకం, పాఠం, మంత్రం వెతకండి…' });
+    : pick(lang, { hi: 'श्लोक, पाठ, मंत्र खोजें…', en: 'Search verses, sections, mantras…', gu: 'શ્લોક, પાઠ, મંત્ર શોધો…', kn: 'ಶ್ಲೋಕ, ಪಠ್ಯ, ಮಂತ್ರ ಹುಡುಕಿ…', mr: 'श्लोक, पाठ, मंत्र शोधा…', te: 'శ్లోకం, పాఠం, మంత్రం వెతకండి…' });
 
   // The answer (or, for a question-shaped query, the abstain card) heads the
   // results list. A non-question query with no answer renders exactly as 1.4.6.
@@ -295,7 +311,7 @@ export default function SearchScreen({ navigation, route }: Props) {
             suggestions={resolution.kind === 'none' ? resolution.suggestions : []}
             lang={lang}
             // Unknown until the index lands: never claim the library is empty.
-            libraryEmpty={index != null && totalHits === 0}
+            libraryEmpty={ready && totalHits === 0}
             onSuggestion={(q) => {
               setQuery(q);
               inputRef.current?.focus();
@@ -403,8 +419,11 @@ export default function SearchScreen({ navigation, route }: Props) {
             lang={lang}
             header={<>{askHeader}<React.Suspense fallback={null}><SanatanSearchResults query={query}
               onOpen={(topicId, initialPage) => navigation.navigate('SanatanReader', { topicId, initialPage })} /></React.Suspense></>}
+            footer={!ready && totalHits > 0 ? (
+              <PreparingState colors={colors} typography={typography} lang={lang} />
+            ) : null}
             empty={
-              askHeader ? null : index ? (
+              askHeader ? null : ready ? (
                 <ZeroState colors={colors} typography={typography} lang={lang} />
               ) : (
                 <PreparingState colors={colors} typography={typography} lang={lang} />
@@ -416,6 +435,7 @@ export default function SearchScreen({ navigation, route }: Props) {
           />
         )}
       </SafeAreaView>
+      {resumeSheet}
     </View>
   );
 }
@@ -667,11 +687,7 @@ function EmptyState({
   );
 }
 
-/**
- * Shown in place of the zero-results state while the index is still being
- * built (a search within seconds of launch). It must not say "no matches" —
- * nothing has been searched yet.
- */
+// Keep progress visible under partial hits and defer the empty state until complete.
 function PreparingState({
   colors,
   typography,
@@ -774,6 +790,7 @@ function ResultsList({
   radii,
   lang,
   header,
+  footer,
   empty,
   onSectionPress,
   onDeityPress,
@@ -787,6 +804,7 @@ function ResultsList({
   lang: Lang;
   /** जिज्ञासा answer / abstain card, rendered above the first group. */
   header?: React.ReactElement | null;
+  footer?: React.ReactElement | null;
   /** Rendered when there are no library rows (and no ask header owns the space). */
   empty?: React.ReactElement | null;
   onSectionPress: (h: SearchHit<SearchSectionEntry>) => void;
@@ -821,7 +839,7 @@ function ResultsList({
       out.push({
         kind: 'header',
         key: 'h-verses',
-        label: pick(lang, { hi: 'श्लोक', en: 'Verses', gu: 'શ્લોક', kn: 'ಶ್ಲೋಕಗಳು', mr: 'श्लोक', te: 'శ్లోకాలు' }),
+        label: pick(lang, { hi: 'श्लोक', en: 'Verses', gu: 'શ્લોક', kn: 'ಶ್ಲೋಕಗಳು', mr: 'श्लोक', te: 'శ్లోకాలు' }),
         count: results.verses.length,
       });
       results.verses.forEach((h) =>
@@ -845,6 +863,7 @@ function ResultsList({
       keyboardShouldPersistTaps="handled"
       keyboardDismissMode="on-drag"
       ListHeaderComponent={header ?? undefined}
+      ListFooterComponent={footer ?? undefined}
       ListEmptyComponent={empty ?? undefined}
       contentContainerStyle={{
         paddingHorizontal: spacing.xxl,
@@ -864,11 +883,12 @@ function ResultsList({
         }
         if (item.kind === 'section') {
           const s = item.hit.entry;
+          const nativeTitle = s.sourceId.startsWith('tool:') && lang !== 'en' ? s.displayHi : lang === 'gu' ? s.displayGu : lang === 'kn' ? s.displayKn : undefined;
           return (
             <Pressable
               onPress={() => onSectionPress(item.hit)}
               accessibilityRole="button"
-              accessibilityLabel={`Open ${s.displayEn}`}
+              accessibilityLabel={nativeTitle ?? `Open ${s.displayEn}`}
               style={({ pressed }) => [
                 styles.resultRow,
                 {
@@ -885,7 +905,7 @@ function ResultsList({
                   style={[styles.resultPrimary, { color: colors.ink, fontFamily: typography.readerTitle.fontFamily }]}
                   numberOfLines={1}
                 >
-                  {contentByLang(lang, s.displayHi, s.displayEn)}
+                  {nativeTitle ?? contentByLang(lang, s.displayHi, s.displayEn)}
                 </Text>
                 <Text
                   style={[styles.resultSecondary, { color: colors.inkMuted, fontFamily: fontFamilies.inter }]}

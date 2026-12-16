@@ -44,7 +44,9 @@ import LanguageToggle from '@/components/LanguageToggle';
 import ReadingProgressBar from '@/components/ReadingProgressBar';
 import AddToRoutineButton from '@/components/AddToRoutineButton';
 import { clampIndex } from '@/utils/clamp';
-import { contentByLang, pick } from '@/utils/localize';
+import { regionalMeanings } from '@/utils/regionalMeanings';
+import { regionalEdition } from '@/utils/regionalEdition';
+import { contentByLang, pick, meaningByLang } from '@/utils/localize';
 import ReaderHeader from '@/components/ReaderHeader';
 import ReaderPageCounter from '@/components/ReaderPageCounter';
 import { useReaderJump } from './_useReaderJump';
@@ -483,9 +485,8 @@ export default function GitaSaarReaderScreen({ navigation, route }: Props) {
                     onOpenGitaRef={(gitaChapter, gitaVerse) => {
                       autoSlide.stop();
                       readAloud.stop();
-                      navigation.navigate('GitaReader', {
-                        chapter: gitaChapter,
-                        initialIndex: gitaVerse - 1,
+                      navigation.navigate('StoryCitation', {
+                        screen: 'GitaReader', params: { chapter: gitaChapter, initialIndex: gitaVerse - 1 },
                       });
                     }}
                     onOpenRamayanRef={(kanda, sarga) => {
@@ -495,9 +496,8 @@ export default function GitaSaarReaderScreen({ navigation, route }: Props) {
                       if (initialIndex < 0) return;
                       autoSlide.stop();
                       readAloud.stop();
-                      navigation.navigate('ValmikiRamayanReader', {
-                        chapter: kanda,
-                        initialIndex,
+                      navigation.navigate('StoryCitation', {
+                        screen: 'ValmikiRamayanReader', params: { chapter: kanda, initialIndex },
                       });
                     }}
                     onOpenBhagavatamRef={ref => {
@@ -505,7 +505,7 @@ export default function GitaSaarReaderScreen({ navigation, route }: Props) {
                       if (!target) return;
                       autoSlide.stop();
                       readAloud.stop();
-                      navigation.navigate('BhagavatamReader', target);
+                      navigation.navigate('StoryCitation', { screen: 'BhagavatamReader', params: target });
                     }}
                     topActions={
                       <>
@@ -532,8 +532,20 @@ export default function GitaSaarReaderScreen({ navigation, route }: Props) {
                         <ShareButton
                           busy={shareBusy}
                           onPress={() => {
+                            const summaries = regionalMeanings(item);
+                            if (isLastPage) {
+                              for (const [key, language] of [
+                                ['meaningGu', 'gu'], ['meaningKn', 'kn'], ['meaningMr', 'mr'], ['meaningTe', 'te'],
+                              ] as const) {
+                                summaries[key] ??= regionalEdition(language, 'meaning', item.meaningHi, item.meaningEn);
+                                if (summaries[key]) {
+                                  summaries[key] += '\n\n' + meaningByLang(language, chapter.closingHi, chapter.closingEn);
+                                }
+                              }
+                            }
                             share(
                               {
+                                ...summaries,
                                 sourceId: SOURCE_ID,
                                 verseIndex: verseIdx,
                                 sectionNameHi: `${gitaSaarTitleHi} · ${chapter.titleHi}`,

@@ -118,7 +118,7 @@ test('Vrat Katha metadata has no dangling IDs', () => {
     assert.ok(item.summaryEn.length > 0, `${item.id} English summary`);
     assert.ok(['vrat-katha', 'festival-legend', 'mahatmya'].includes(item.kind), `${item.id} kind`);
     assert.equal(item.contentStatus, 'original-content-ready', `${item.id} content status`);
-    assert.equal(item.languageAvailability, 'bilingual', `${item.id} language availability`);
+    assert.equal(item.languageAvailability, item.id === 'bol-choth-ghaunlo-katha' ? 'four-language' : 'bilingual', `${item.id} language availability`);
     assert.ok(contentIds.has(item.id), `${item.id} missing internal katha content`);
     assert.ok(item.relatedRuleIds.length > 0, `${item.id} related rules`);
 
@@ -128,6 +128,7 @@ test('Vrat Katha metadata has no dangling IDs', () => {
   }
 
   for (const rule of OBSERVANCE_RULES) {
+    for (const id of rule.alternateKathaIds ?? []) assert.ok(contentIds.has(id), `${rule.id} references missing alternate ${id}`);
     if (!rule.kathaId) continue;
     assert.ok(kathaIds.has(rule.kathaId), `${rule.id} references missing katha ${rule.kathaId}`);
   }
@@ -135,7 +136,7 @@ test('Vrat Katha metadata has no dangling IDs', () => {
   for (const item of KATHA_CONTENT) {
     assert.ok(kathaIds.has(item.id), `${item.id} content has no catalog entry`);
     assert.equal(item.contentStatus, 'original-content-ready', `${item.id} content status`);
-    assert.equal(item.languageAvailability, 'bilingual', `${item.id} language availability`);
+    assert.equal(item.languageAvailability, item.id === 'bol-choth-ghaunlo-katha' ? 'four-language' : 'bilingual', `${item.id} language availability`);
     assert.ok(item.sections.length >= 2, `${item.id} should include story and meaning sections`);
     for (const section of item.sections) {
       assert.ok(section.titleHi.length > 0, `${item.id}/${section.id} titleHi`);

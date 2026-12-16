@@ -150,6 +150,15 @@ appId: com.prashantsharma.vedansh
     timeout: 15000
 - tapOn: "Set this sankalp aside"
 - waitForAnimationToEnd
+# W6: setting a vow aside asks first. Keep it once, then confirm.
+- assertVisible: { id: "sankalp-set-aside-dialog" }
+- tapOn: { id: "sankalp-set-aside-cancel" }
+- waitForAnimationToEnd
+- assertVisible: "In progress · Day 1 / 41"
+- tapOn: "Set this sankalp aside"
+- waitForAnimationToEnd
+- tapOn: { id: "sankalp-set-aside-confirm" }
+- waitForAnimationToEnd
 
 # ── Step 9: Back on the list, the program returns to the Available shelf ──
 # 'abandoned' status ⇒ the program drops out of "In progress" and back under the

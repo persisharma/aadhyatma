@@ -53,9 +53,18 @@ appId: com.prashantsharma.vedansh
 - tapOn: "Create kul parampara record"
 - waitForAnimationToEnd
 
-# ── Edit: registry deity + free-text gotra, then save ──
+# ── W5: Back on a changed form asks before discarding ──
 - assertVisible: "Kuldevi"
 - tapOn: "Choose Maa Durga"
+- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
+- waitForAnimationToEnd
+- assertVisible: { id: "discard-changes-dialog" }
+- tapOn: { id: "discard-changes-cancel" }
+- waitForAnimationToEnd
+- assertNotVisible: { id: "discard-changes-dialog" }
+
+# ── Edit: registry deity + free-text gotra, then save ──
+- assertVisible: "Kuldevi"
 - scrollUntilVisible:
     element:
       text: "Gotra, free text"

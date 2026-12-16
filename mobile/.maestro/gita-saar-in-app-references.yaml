@@ -35,3 +35,5 @@ appId: com.prashantsharma.vedansh
 - tapOn: { id: gita-saar-gita-ref-2.13 }
 - assertVisible: "13 / 72"
 - takeScreenshot: e2e-shots/gita-saar-shok-in-app-gita-2-13
+- tapOn: Back to chapters
+- assertVisible: { id: gita-saar-gita-ref-2.13 }

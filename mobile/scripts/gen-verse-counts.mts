@@ -20,9 +20,10 @@ import shriSuktam from '../src/data/suktam/shri-suktam.json';
 import adityaHridayam from '../src/data/stuti/aditya-hridayam.json';
 import kanakadharaStotram from '../src/data/stuti/kanakadhara-stotram.json';
 import gopalaStotram from '../src/data/stuti/gopala-stotram.json';
+import lalitaSahasranama from '../src/data/stuti/lalita-sahasranama.json';
 import { kathaCount } from '../src/data/katha-vachan';
 import { garudPuranTotal, garudPuranReadingCount } from '../src/data/garud-puran';
-import { bhagavatamVerseCount, bhagavatamReadingCount } from '../src/data/bhagavatam';
+import { bhagavatamVerseCount, bhagavatamReadingCount, bhagavatamSkandhaCount } from '../src/data/bhagavatam';
 import kabirDohe from '../src/data/doha/kabir-bhakti-dohe.json';
 import rahimDohe from '../src/data/doha/rahim-bhakti-dohe.json';
 import { aartiIdByIndex, getAarti } from '../src/data/aarti';
@@ -96,6 +97,7 @@ const VALUES: readonly (readonly [string, number | Record<string, number>])[] = 
   ['shriSuktamTotal', shriSuktam.verses.length],
   ['kanakadharaStotramTotal', kanakadharaStotram.verses.length],
   ['gopalaStotramTotal', gopalaStotram.verses.length],
+  ['lalitaSahasranamaTotal', lalitaSahasranama.verses.length],
   ['adityaHridayamTotal', adityaHridayam.verses.length],
   ['kabirBhaktiDoheTotal', kabirDohe.verses.length],
   ['rahimBhaktiDoheTotal', rahimDohe.verses.length],
@@ -118,6 +120,7 @@ const VALUES: readonly (readonly [string, number | Record<string, number>])[] = 
   ['garudPuranReadingCount', garudPuranReadingCount],
   ['bhagavatamVerseCount', bhagavatamVerseCount],
   ['bhagavatamReadingCount', bhagavatamReadingCount],
+  ['bhagavatamSkandhaCount', bhagavatamSkandhaCount],
   ['gayatriChalisaCounts', gayatriChalisaCounts],
   ['hanumanAshtakTotal', hanumanAshtakTotal],
   ['hanumanChalisaTotal', hanumanChalisaTotal],

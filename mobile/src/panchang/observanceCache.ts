@@ -52,11 +52,12 @@ import type { CalendarSystem, ResolvedObservance } from './types';
 //      old city scans while retaining follows and all other user preferences.
 // v13: a civil date and a sankranti day are India's (IST), not the device zone's
 //      (`civilTime.ts`). City scans made on a phone outside India were a day off.
-// v15: time-of-day day-selection fixes — Makar Sankranti Punya Kaal (after-sunset
-//      ingress → next day), Krishna Pradosh "later of two" (para), and Thai Pusam
-//      anchored to the Thai Pournami. Moved Makar 2027/31/35, 10 Pradosh months,
-//      Ahoi Ashtami 2032 and four Thai Pusam years; discard old city scans.
-const CACHE_VERSION = 16;
+// v14: Vaikuntha Chaturdashi.
+// v15: recalculate Durva Ashtami, Gujarati Bol Choth and Thai Pusam.
+// v16: festival day rules on the earlier branch.
+// v17: instant-based Lahiri for solar ingress and nakshatra rules.
+// v18: recompute city years using both the new astronomy and festival rules.
+const CACHE_VERSION = 18;
 const KEY_ROOT = '@vedansh:observances:';
 const KEY_PREFIX = `${KEY_ROOT}v${CACHE_VERSION}:`;
 
@@ -145,13 +146,14 @@ export function warmObservanceCache(
   years?: number[]
 ): Promise<void> {
   const cityId = locationKey(location);
+  const mySeq = ++warmSeq;
+  latestWarmSeq = mySeq;
   if (cityId === UJJAIN_CITY_ID) return Promise.resolve();
   const currentYear = new Date().getFullYear();
   const targetYears = years ?? [currentYear, currentYear + 1];
-  const mySeq = ++warmSeq;
-  latestWarmSeq = mySeq;
 
-  warmChain = warmChain.then(async () => {
+  const request = warmChain.then(async () => {
+    if (mySeq !== latestWarmSeq) return;
     await hydrateObservanceCache(cityId, [calendarSystem], targetYears);
     for (const year of targetYears) {
       // A newer location switch has superseded this scan — stop spending CPU on a
@@ -173,5 +175,7 @@ export function warmObservanceCache(
       }
     }
   });
-  return warmChain;
+  // Report failure to this caller while allowing the next queued request to run.
+  warmChain = request.catch(() => undefined);
+  return request;
 }

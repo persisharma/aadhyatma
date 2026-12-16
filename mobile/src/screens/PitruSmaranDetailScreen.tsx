@@ -1,3 +1,4 @@
+import { useCivilToday } from '@/panchang/useCivilToday';
 import React, { useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { useNavigation, type NavigationProp } from '@react-navigation/native';
@@ -21,7 +22,6 @@ import {
   nextObservanceLabel,
   inDaysLabel,
   shortDateWithYear,
-  startOfLocalDay,
 } from '@/panchang/pitruSmaranDisplay';
 import { VARA_NAMES_EN, VARA_NAMES_HI } from '@/panchang/names';
 import { useTheme } from '@/theme/ThemeContext';
@@ -53,7 +53,7 @@ export default function PitruSmaranDetailScreen({ navigation, route }: Props) {
   const { permissionStatus, requestPermission } = useNotificationPreferences();
 
   const entry = getEntry(route.params.entryId);
-  const today = startOfLocalDay(new Date());
+  const today = useCivilToday();
   const todayMs = today.getTime();
 
   const [confirmDelete, setConfirmDelete] = useState(false);

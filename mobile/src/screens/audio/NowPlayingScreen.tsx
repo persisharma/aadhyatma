@@ -1,6 +1,6 @@
 import AppIcon, { type AppIconName } from '@/components/AppIcon';
-import React, { useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { ActivityIndicator, BackHandler, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
@@ -47,7 +47,21 @@ export default function NowPlayingScreen() {
 
   const [barWidth, setBarWidth] = useState(0);
 
-  if (!nowPlayingOpen || !currentTrack) return null;
+  // This is an absolute-fill view at the app root, not a route, so Android's
+  // hardware Back would otherwise act on the hidden screen underneath. Subscribed
+  // only while the surface is showing; the newest handler runs first, so this
+  // one wins over the navigator's and consumes the press.
+  const showing = nowPlayingOpen && !!currentTrack;
+  useEffect(() => {
+    if (!showing) return undefined;
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      closeNowPlaying();
+      return true;
+    });
+    return () => sub.remove();
+  }, [showing, closeNowPlaying]);
+
+  if (!showing) return null;
 
   const deity = currentTrack.deity ? getDeityMeta(currentTrack.deity) : undefined;
   const title = contentByLang(lang, currentTrack.titleHi, currentTrack.titleEn);

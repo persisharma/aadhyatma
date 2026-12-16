@@ -71,6 +71,32 @@ test('Gopal Stotram has one Krishna listing and all 17 verses are searchable', (
   assert.equal(finalVerse?.entry.verseIndex, 16);
 });
 
+test('Lalita central hymn preserves the 365 half-lines and the final saved position', () => {
+  const id = 'lalita-sahasranama';
+  const { verses } = getStuti(id);
+  const entries = library.filter(entry => entry.id === id && !entry.hidden);
+  assert.equal(entries.length, 1);
+  assert.equal(entries[0].category, 'stotram');
+  assert.equal(entries[0].verseCount, 183);
+  assert.equal(verses.length, 183);
+  assert.equal(verses.flatMap(verse => verse.lines).length, 365);
+  for (const [index, verse] of verses.entries()) {
+    assert.equal(verse.id, `${id}-${index + 1}`);
+    assert.equal(verse.number, index + 1);
+    assert.equal(verse.lines.length, index < 182 ? 2 : 1);
+    assert.equal(verse.linesEn.length, verse.lines.length);
+    assert.ok(verse.meaningHi.trim() && verse.meaningEn.trim());
+  }
+  assert.match(verses[0].lines[0], /^श्रीमाता श्रीमहाराज्ञी /);
+  assert.match(verses[104].lines[0], /बन्धिन्यादिसमन्विता/);
+  assert.deepEqual(verses[182].lines, ['श्रीशिवा शिवशक्त्यैक्यरूपिणी ललिताम्बिका॥']);
+  const index = getSearchIndex();
+  assert.equal(index.verses.filter(item => item.sourceId === id).length, 183);
+  for (const title of ['ललिता सहस्रनाम', 'Lalita Sahasranama', 'Lalitha Sahasranamam']) {
+    assert.equal(runSearch(title, index).sections[0]?.entry.sourceId, id);
+  }
+});
+
 test('Vishnu core reaches the final thousand-name verse and labels protection separately', () => {
   const chapter = getVishnuSahasranamaChapter(3);
   assert.equal(chapter.verseCount,109); // introduction +107 core +protection

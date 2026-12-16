@@ -1,3 +1,4 @@
+import { segmentIndex } from './zodiacSegments';
 import { getSiderealPlanetLongitude, PADA_SPAN } from './kundali';
 import { parseIstMoment } from './gunaMilan';
 import {
@@ -30,16 +31,14 @@ export type MoonLongitudeResolver = (date: Date) => number;
 
 export function normalizeLongitude(longitude: number): number {
   if (!Number.isFinite(longitude)) throw new Error('Moon longitude must be finite');
-  return ((longitude % 360) + 360) % 360;
+  const remainder = longitude % 360;
+  return remainder < 0 ? (remainder + 360) % 360 : remainder || 0;
 }
 
 /** Half-open [start,end) charana classification shared with Kundali's pada flooring. */
 export function charanaOf(siderealLongitude: number): number {
   const longitude = normalizeLongitude(siderealLongitude);
-  // Rational multiples of 360/108 can land a few ulps below their mathematical
-  // integer in binary. The epsilon is far below the astronomy precision and
-  // only preserves the documented exact-boundary ownership.
-  return Math.min(107, Math.floor(longitude / PADA_SPAN + 1e-10));
+  return segmentIndex(longitude, 'pada');
 }
 
 export function candidateFromLongitude(longitude: number): CharanaCandidate {

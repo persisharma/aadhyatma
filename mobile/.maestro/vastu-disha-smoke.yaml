@@ -3,7 +3,7 @@
 # Covers the More-hub door and the sensor-independent guidance contract
 # (RULEBOOK §22.6). Simulators report no magnetometer, so this flow exercises
 # exactly the honest degraded path: unavailable → manual chips → guidance.
-#   1. More → "Vastu Disha, new" row opens the screen.
+#   1. More → "Vastu Disha" row opens the screen.
 #   2. The chakra + room-by-room + mandir sections render without a sensor.
 #   3. Tapping the South-East chip surfaces the kitchen guidance first
 #      ("In this direction").
@@ -76,4 +76,4 @@ appId: com.prashantsharma.vedansh
 # ── Back out cleanly ──
 - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
 - waitForAnimationToEnd
-- assertVisible: "Vastu Disha, new"
+- assertVisible: "Vastu Disha"

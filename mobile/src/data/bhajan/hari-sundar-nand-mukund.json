@@ -43,7 +43,11 @@
         "Hari Narayana Hari Om"
       ],
       "meaningHi": "सुंदर नंदनंदन मुकुंद, नारायण, केशव और गोविंद हरि के नामों का स्मरण और वंदन है।",
-      "meaningEn": "We praise and remember Hari by his names: beautiful Nanda's son Mukunda, Narayana, Keshava and Govinda."
+      "meaningEn": "We praise and remember Hari by his names: beautiful Nanda's son Mukunda, Narayana, Keshava and Govinda.",
+      "meaningGu": "નંદના સુંદર પુત્ર મુકુંદ, નારાયણ, કેશવ ને ગોવિંદ એવાં નામોથી આપણે હરિને યાદ કરી વંદન કરીએ છીએ.",
+      "meaningKn": "ನಂದನ ಸುಂದರ ಮಗ ಮುಕುಂದ, ನಾರಾಯಣ, ಕೇಶವ ಮತ್ತು ಗೋವಿಂದ ಎಂಬ ಹೆಸರುಗಳಿಂದ ಹರಿಯನ್ನು ಸ್ಮರಿಸಿ ವಂದಿಸುತ್ತೇವೆ.",
+      "meaningMr": "नंदाचा सुंदर पुत्र मुकुंद, नारायण, केशव आणि गोविंद ही नावे घेऊन आपण हरीचे स्मरण करतो आणि त्याला वंदन करतो.",
+      "meaningTe": "అందాల నందకుమారుడు ముకుందుడు, నారాయణుడు, కేశవుడు, గోవిందుడు అనే పేర్లతో హరిని తలచి నమస్కరిస్తాం."
     },
     {
       "id": "hari-sundar-nand-mukund-2",
@@ -65,7 +69,11 @@
         "Gopi Mann Haari"
       ],
       "meaningHi": "वनमाला और मुरली धारण करने वाले गोवर्धनधारी कृष्ण नित्य माखन चुराते हैं और गोपियों के मन हर लेते हैं।",
-      "meaningEn": "Krishna wears a forest garland, plays the flute, lifts Govardhan, steals butter every day and captivates the hearts of the gopis."
+      "meaningEn": "Krishna wears a forest garland, plays the flute, lifts Govardhan, steals butter every day and captivates the hearts of the gopis.",
+      "meaningGu": "ગળામાં વનમાળા ને હાથમાં વાંસળી ધરાવતા ગિરધારી કૃષ્ણ રોજ માખણ ચોરે છે ને ગોપીઓનાં મન હરી લે છે.",
+      "meaningKn": "ಗೋವರ್ಧನ ಎತ್ತಿದ ಕೃಷ್ಣನ ಕೊರಳಲ್ಲಿ ವನಮಾಲೆ, ಕೈಯಲ್ಲಿ ಕೊಳಲು. ದಿನವೂ ಬೆಣ್ಣೆ ಕದಿಯುವ ಅವನು ಗೋಪಿಯರ ಮನವನ್ನೂ ಕದಿಯುತ್ತಾನೆ.",
+      "meaningMr": "गोवर्धन उचलणाऱ्या कृष्णाच्या गळ्यात वनमाळ आणि हाती बासरी आहे. रोज लोणी चोरणारा हा कान्हा गोपींची मनेही चोरतो.",
+      "meaningTe": "గోవర్ధనాన్ని ఎత్తిన కృష్ణుని మెడలో వనమాల, చేతిలో మురళి. రోజూ వెన్న దొంగిలించే ఆ కన్నయ్య గోపికల మనసులనూ దోచుకుంటాడు."
     },
     {
       "id": "hari-sundar-nand-mukund-3",
@@ -83,7 +91,11 @@
         "Aao Re Naacho Re Raas Rachao Re"
       ],
       "meaningHi": "हे गोकुल के प्यारे कान्हा, आइए, नृत्य कीजिए और रास रचाइए।",
-      "meaningEn": "Come, beloved Kanha of Gokul; come dance and enact the rasa."
+      "meaningEn": "Come, beloved Kanha of Gokul; come dance and enact the rasa.",
+      "meaningGu": "હે ગોકુળના વહાલા કાનુડા, આવો, નાચો ને રાસ રમો.",
+      "meaningKn": "ಗೋಕುಲದ ಮುದ್ದು ಕಾನ್ಹಾ, ಬಾ, ಕುಣಿದು ರಾಸಲೀಲೆ ಆಡು.",
+      "meaningMr": "गोकुळच्या लाडक्या कान्हा, ये रे, नाच आणि रास खेळ.",
+      "meaningTe": "గోకులానికి ముద్దైన కన్నయ్యా, రా, నాట్యం చెయ్యి, రాసలీల ఆడు."
     }
   ]
 }

@@ -10,23 +10,37 @@ import VratReminderSheet from './VratReminderSheet';
 type Target = Pick<ObservanceRule, 'id' | 'nameHi' | 'nameEn'>;
 type Pending = { rule: Target; onAdded?: () => void };
 
+// Saving a timing and enabling delivery are different decisions. Never ask
+// when switching off and never re-prompt after the OS has recorded a denial.
+export function useVratReminderEditor() {
+  const { setReminder, setReminderDefault } = useVratFollows();
+  const { permissionStatus, canAskAgain, requestPermission } = useNotificationPreferences();
+  const enable = (pref: VratReminderPref) => {
+    if ((pref.dayOf || pref.advanceDays > 0) && permissionStatus === 'undetermined' && canAskAgain) {
+      void requestPermission().catch(() => undefined);
+    }
+  };
+  const save = (ruleId: string | null, pref: VratReminderPref) => {
+    if (ruleId === null) setReminderDefault(pref);
+    else setReminder(ruleId, pref);
+    enable(pref);
+  };
+  return { save, enable, allowed: permissionStatus === 'granted' };
+}
+
 /** One action for catalog, search, lists and detail. Vrat preferences are owned
  * by VratFollowContext; Daily Bhakti is consulted only for the OS permission. */
 export function useVratReminderAction() {
   const { follows, isLoading, isFollowing, follow, unfollow, reminderDefault,
     savedReminderPreference, hasSavedReminderDefault, setReminderDefault } = useVratFollows();
-  const { permissionStatus, canAskAgain, requestPermission } = useNotificationPreferences();
+  const { enable } = useVratReminderEditor();
   const { lang } = useGitaLanguage();
   const [pending, setPending] = useState<Pending | null>(null);
 
   const add = (target: Pending, pref: VratReminderPref, rememberDefault = false) => {
     if (rememberDefault) setReminderDefault(pref);
     follow(target.rule.id, rememberDefault || hasSavedReminderDefault ? undefined : pref);
-    // Ask only following an explicit reminder action, never from a scheduler,
-    // and never re-prompt a denial or alter Daily Bhakti's enable/time settings.
-    if ((pref.dayOf || pref.advanceDays > 0) && permissionStatus === 'undetermined' && canAskAgain) {
-      void requestPermission().catch(() => undefined);
-    }
+    enable(pref);
     target.onAdded?.();
   };
 

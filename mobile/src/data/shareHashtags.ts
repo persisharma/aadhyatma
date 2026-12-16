@@ -322,7 +322,9 @@ export function buildVerseHashtags(p: VerseHashtagParams): string[] {
     isDevanagariLang(p.lang)
       ? nativeScriptTag(p.sectionNameHi)
       : isRescriptLang(p.lang)
-        ? nativeScriptTag(transliterateDevanagari(p.sectionNameHi, p.lang))
+        ? // NFC: a tag is an identifier other systems match, so it uses the spelling
+          // everyone types — not the ೊ + ೕ display spelling toKannada emits (RULEBOOK §11.20).
+          nativeScriptTag(transliterateDevanagari(p.sectionNameHi, p.lang)).normalize('NFC')
         : '';
   if (nativeTitle) ordered.push(nativeTitle);
 

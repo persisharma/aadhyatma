@@ -16,6 +16,7 @@ type Props = {
   chapter: GitaChapterSummary;
   onPress: () => void;
   chapterLabelHi?: string;
+  showChapterTag?: boolean;
   chapterLabelEn?: string;
   unitLabelHi?: string;
   unitLabelEn?: string;
@@ -38,6 +39,7 @@ export default function GitaChapterCard({
   chapter,
   onPress,
   chapterLabelHi = 'अध्याय',
+  showChapterTag = true,
   chapterLabelEn = 'Chapter',
   unitLabelHi = 'श्लोक',
   unitLabelEn = 'verses',
@@ -104,13 +106,13 @@ export default function GitaChapterCard({
         ) : (
           <CardThumb>
             <Text style={[styles.numeral, { color: colors.parchmentSoft, fontFamily: typography.thumb.fontFamily }]}>
-              {chapter.chapter}
+              {showChapterTag ? chapter.chapter : scripture?.chapter ?? chapter.chapter}
             </Text>
           </CardThumb>
         )
       }
     >
-      <CardTitles primary={primary} secondary={secondary} meta={`${chapterTag} · ${progressMeta ?? verseMeta}`} />
+      <CardTitles primary={primary} secondary={secondary} meta={showChapterTag ? `${chapterTag} · ${progressMeta ?? verseMeta}` : progressMeta ?? verseMeta} />
       {read > 0 && !complete ? (
         <View style={styles.bar}>
           <ReadProgressBar pct={(read / chapter.verseCount) * 100} />

@@ -2,9 +2,10 @@ import assert from 'node:assert/strict';
 import { ShareProvider } from '@/utils/shareVerse';
 import React, * as mockReact from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
-import { Text, View as mockView } from 'react-native';
+import { ScrollView, Text, View, View as mockView } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
+import BirthDetailsForm from '@/components/BirthDetailsForm';
 import CalendarDatePicker from '@/components/CalendarDatePicker';
 import ClockTimePicker from '@/components/ClockTimePicker';
 import { GitaLanguageProvider } from '@/data/gita/language';
@@ -248,3 +249,31 @@ test('a blank time survives cancel and 06:00 can be deliberately confirmed', () 
   press('Groom birth time unknown');
   assert.equal(tree.root.findByProps({ accessibilityLabel: 'Groom birth time unknown' }).props.accessibilityState.checked, true);
 });
+
+// W5 — Calculate with missing details used to return silently.
+test('Calculate with missing details says why, scrolls to the first error and shows it in the reading language', () => {
+  const tree = render();
+  const scroller = tree.root.findAllByType(ScrollView).find((node) => node.props.keyboardShouldPersistTaps === 'handled')!;
+  const scrollTo = jest.spyOn(scroller.instance as { scrollTo: (o: object) => void }, 'scrollTo');
+  // The two cards report where they sit; the groom's is first.
+  const cards = tree.root.findAll((node) => typeof node.props.onLayout === 'function' && node.type === View && node.findAllByType(BirthDetailsForm).length === 1);
+  act(() => cards[0].props.onLayout({ nativeEvent: { layout: { y: 120, height: 300 } } }));
+  act(() => cards[cards.length - 1].props.onLayout({ nativeEvent: { layout: { y: 440, height: 300 } } }));
+  expect(tree.root.findAllByProps({ testID: 'guna-milan-needs-details' })).toHaveLength(0);
+
+  act(() => tree.root.findByProps({ testID: 'guna-milan-calculate' }).props.onPress());
+  expect(tree.root.findAllByProps({ testID: 'guna-milan-needs-details' }).length).toBeGreaterThan(0);
+  expect(scrollTo).toHaveBeenCalledWith({ y: 108, animated: true });
+  const text = textOf(tree);
+  expect(text).not.toContain('Use a valid YYYY-MM-DD date');
+  expect(text).not.toContain('Use 24-hour HH:mm in IST');
+  expect(text).toContain('Choose a valid birth date');
+
+  // Only the bride is incomplete: the screen goes to her card.
+  setDate(tree, 'Groom birth date', '1992-08-14');
+  expect(tree.root.findAllByProps({ testID: 'guna-milan-needs-details' })).toHaveLength(0);
+  setTime(tree, 'Set Groom birth time', 'Groom birth time', '05:42');
+  act(() => tree.root.findByProps({ testID: 'guna-milan-calculate' }).props.onPress());
+  expect(scrollTo).toHaveBeenLastCalledWith({ y: 428, animated: true });
+});
+

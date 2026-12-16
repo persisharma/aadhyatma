@@ -567,7 +567,7 @@ describe('presentation', () => {
     ['en', /Enjoying Vedansh\?/, /Maybe later/, /Thank you for rating/, /Rate on the store/],
     ['hi', /आपको कैसा लगा\?/, /बाद में/, /रेटिंग के लिए धन्यवाद/, /स्टोर पर रेटिंग दें/],
     ['gu', /કેવું લાગ્યું\?/, /પછી/, /રેટિંગ બદલ આભાર/, /સ્ટોર પર રેટિંગ આપો/],
-    ['kn', /ಹೇಗಿದೆ\?/, /ನಂತರ/, /ರೇಟಿಂಗ್‌ಗೆ ಧನ್ಯವಾದಗಳು/, /ಸ್ಟೋರ್‌ನಲ್ಲಿ ರೇಟಿಂಗ್ ನೀಡಿ/],
+    ['kn', /ಹೇಗಿದೆ\?/, /ನಂತರ/, /ರೇಟಿಂಗ್‌ಗೆ ಧನ್ಯವಾದಗಳು/, /ಸ್ಟೋರ್‌ನಲ್ಲಿ ರೇಟಿಂಗ್ ನೀಡಿ/],
   ] as const)('renders %s copy on both steps, not a hardcoded English string', async (lang, title, later, thanks, store) => {
     let tree!: TestRenderer.ReactTestRenderer;
     act(() => {

@@ -1,3 +1,4 @@
+import { regionalMeanings } from '@/utils/regionalMeanings';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, NativeScrollEvent, NativeSyntheticEvent, StyleSheet, Text, View, useWindowDimensions, type ViewToken } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -19,7 +20,7 @@ import BookmarkButton from '@/components/BookmarkButton';
 import ShareButton from '@/components/ShareButton';
 import VersePage from '@/components/VersePage';
 import WhenToRecitePanel from '@/components/WhenToRecitePanel';
-import LanguageToggle from '@/components/LanguageToggle';
+import ReaderLanguage from '@/components/study/ReaderLanguage';
 import ReadingProgressBar from '@/components/ReadingProgressBar';
 import AddToRoutineButton from '@/components/AddToRoutineButton';
 import ReadAloudButton from '@/components/readAloud/ReadAloudButton';
@@ -35,7 +36,7 @@ const DOT_COUNT = 5;
 
 export default function AartiReaderScreen({ navigation, route }: Props) {
   const { colors } = useTheme();
-  const { lang } = useGitaLanguage();
+  const { lang, reading } = useGitaLanguage();
   const { addBookmark, removeBookmark, isBookmarked, bookmarks } = useBookmarks();
   const { setProgress } = useReadingProgress(route.params?.initialIndex ?? 0);
   const { share, busy: shareBusy } = useShare();
@@ -55,6 +56,7 @@ export default function AartiReaderScreen({ navigation, route }: Props) {
 
   // Flat reader: list index === verse index, so no offset.
   const { readAloud, autoSlide } = useReaderPlayback({
+    reading,
     sourceId,
     data: aarti.verses,
     offset: 0,
@@ -128,7 +130,7 @@ export default function AartiReaderScreen({ navigation, route }: Props) {
 
         <ReaderControlRow leading={<AutoSlideButton control={autoSlide} floating={false} />}
           trailing={<ReadAloudButton control={readAloud} />}>
-          <LanguageToggle />
+          <ReaderLanguage pause={jump.onOpen} />
           <AddToRoutineButton sourceId={sourceId} />
         </ReaderControlRow>
 
@@ -171,8 +173,7 @@ export default function AartiReaderScreen({ navigation, route }: Props) {
                             linesEn: [...item.linesEn],
                             meaningHi: item.meaningHi,
                             meaningEn: item.meaningEn,
-                            meaningGu: item.meaningGu,
-                            meaningKn: item.meaningKn,
+                            ...regionalMeanings(item),
                           },
                           lang
                         );

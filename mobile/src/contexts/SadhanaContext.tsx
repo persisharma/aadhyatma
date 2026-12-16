@@ -28,6 +28,12 @@ type SadhanaContextValue = {
   enroll: (programId: string) => void;
   /** Set a sankalp aside — gentle, no data loss beyond marking it abandoned. */
   abandon: (programId: string) => void;
+  /**
+   * Take a set-aside sankalp up again where it stopped: an `abandoned`
+   * enrollment becomes `active` with its start date and completed days intact,
+   * so it continues at the next day. A no-op for any other status.
+   */
+  resume: (programId: string) => void;
   /** Record today's day as done. Advances the vow; on the final day → completed. */
   commitDay: (programId: string, dayIndex: number, via: DayCompletion['via']) => void;
   /** Whether a completed program has already played its पूर्णाहुति celebration. */
@@ -179,6 +185,20 @@ export function SadhanaProvider({ children }: { children: React.ReactNode }) {
     [enrollments, persist]
   );
 
+  const resume = useCallback(
+    (programId: string) => {
+      if (!getProgram(programId)) return;
+      const current = enrollments.find((e) => e.programId === programId);
+      if (!current || current.status !== 'abandoned') return;
+      persist(
+        enrollments.map((e) =>
+          e.programId === programId && e.status === 'abandoned' ? { ...e, status: 'active' as const } : e
+        )
+      );
+    },
+    [enrollments, persist]
+  );
+
   const commitDay = useCallback(
     (programId: string, dayIndex: number, via: DayCompletion['via']) => {
       const program = getProgram(programId);
@@ -267,6 +287,7 @@ export function SadhanaProvider({ children }: { children: React.ReactNode }) {
       enrollmentFor,
       enroll,
       abandon,
+      resume,
       commitDay,
       wasCelebrated,
       markCelebrated,
@@ -283,6 +304,7 @@ export function SadhanaProvider({ children }: { children: React.ReactNode }) {
       enrollmentFor,
       enroll,
       abandon,
+      resume,
       commitDay,
       wasCelebrated,
       markCelebrated,

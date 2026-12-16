@@ -17,7 +17,8 @@
 // RN-free and React-free (tested via `tsx --test`). Hooks live in
 // `useJanmaTithi.ts`; the reminder opt-in store lives in `janmaTithiPrefs.ts`.
 
-import { getSiderealPlanetLongitude, NAKSHATRA_SPAN } from './kundali';
+import { segmentIndex } from './zodiacSegments';
+import { getSiderealPlanetLongitude } from './kundali';
 import { NAKSHATRA_NAMES_EN, NAKSHATRA_NAMES_HI } from './names';
 import { deriveTithiRuleFromDateSteps, type TithiRule } from './pitruSmaran';
 import { runSynchronously } from './backgroundWork';
@@ -77,7 +78,7 @@ export function janmaNakshatraIndex(profile: Pick<BirthProfile, 'date' | 'time'>
   if (Number.isNaN(instant.getTime())) return null;
   try {
     const longitude = getSiderealPlanetLongitude('moon', instant);
-    const index = Math.floor(((longitude % 360) + 360) % 360 / NAKSHATRA_SPAN);
+    const index = segmentIndex(longitude, 'nakshatra');
     return Math.min(index, 26);
   } catch {
     return null;

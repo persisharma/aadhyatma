@@ -6,6 +6,7 @@ import { garudPuranImages } from '@assets/garud-puran';
 import type { GarudPuranPage as Page, GarudPuranSource } from '@/data/garud-puran';
 import { useGitaLanguage } from '@/data/gita/language';
 import { useTheme } from '@/theme/ThemeContext';
+import { regionalBody } from '@/utils/regionalMeanings';
 import { commentaryByLang, contentByLang } from '@/utils/localize';
 import { meaningToken, pillTextStyle, scriptTitleFont } from '@/utils/langType';
 import ReadingArtwork from './ReadingArtwork';
@@ -16,7 +17,7 @@ type Props = { verse: Page; source: GarudPuranSource; width: number; topActions?
 export default function GarudPuranPage({ verse, width, topActions }: Props) {
   const { colors, typography, spacing, radii } = useTheme();
   const { lang } = useGitaLanguage();
-  const body = commentaryByLang(lang, verse.bodyHi, verse.bodyEn);
+  const body = commentaryByLang(lang, verse.bodyHi, verse.bodyEn, regionalBody(verse, verse.bodyHi, verse.bodyEn));
   const title = contentByLang(lang, verse.titleHi, verse.titleEn);
   const bodyStyle = { ...meaningToken(lang, typography), color: colors.ink };
   return (

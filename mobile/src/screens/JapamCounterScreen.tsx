@@ -22,6 +22,7 @@ import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
 import { backLabel } from '@/utils/a11yLabels';
 import { fontFamilies } from '@/theme/typography';
+import { regionalMeanings } from '@/utils/regionalMeanings';
 import { contentByLang, pick, verseLinesByLang } from '@/utils/localize';
 import { isLatinLang } from '@/utils/langType';
 import { getSourceBackground } from '@/data/backgrounds';
@@ -384,7 +385,7 @@ export default function JapamCounterScreen({ navigation, route }: Props) {
           hi: 'स्पर्श करें · हर श्लोक एक मनका',
           en: 'Tap · one bead per shloka',
           gu: 'સ્પર્શ કરો · દરેક શ્લોકે એક મણકો',
-          kn: 'ಸ್ಪರ್ಶಿಸಿ · ಪ್ರತಿ ಶ್ಲೋಕಕ್ಕೆ ಒಂದು ಮಣಿ', mr: 'स्पर्श करा · प्रत्येक श्लोकाला एक मणी', te: 'తాకండి · ప్రతి శ్లోకానికి ఒక పూస',
+          kn: 'ಸ್ಪರ್ಶಿಸಿ · ಪ್ರತಿ ಶ್ಲೋಕಕ್ಕೆ ಒಂದು ಮಣಿ', mr: 'स्पर्श करा · प्रत्येक श्लोकाला एक मणी', te: 'తాకండి · ప్రతి శ్లోకానికి ఒక పూస',
         })
     : naam
       ? pick(lang, {
@@ -533,6 +534,7 @@ export default function JapamCounterScreen({ navigation, route }: Props) {
                     verseLabelEn: `Japa · ${entry.rounds} rounds`,
                     linesHi: [...mantra.lines],
                     linesEn: [...mantra.linesEn],
+                    ...regionalMeanings(mantra),
                     meaningHi: mantra.meaningHi,
                     meaningEn: mantra.meaningEn,
                   },

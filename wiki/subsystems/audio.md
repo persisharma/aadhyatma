@@ -169,6 +169,17 @@ so a stale non-Indian preference can never resurrect a dropped accent.
   renders no control — which also means a reader that forgot the pill looks identical to one whose
   provider is missing. The net for both is `readerReadAloud.test.tsx`, which mounts all 21 readers
   inside real providers and presses the pill on each.
+- **Now Playing is not a route, so it handles Android Back itself (W3, 10 Dec 2026).** It is an
+  absolute-fill view at the app root; without a `BackHandler` the press went to the navigator
+  underneath. The listener is added only while the surface shows and removed on close/unmount.
+  Any other root-level overlay that is not a `Modal` needs the same treatment (`FeatureTour` is
+  one; the routine and sankalp celebration overlays are Modals and get `onRequestClose`).
+- **Read-aloud holds keep-awake only while speaking (W2, 10 Dec 2026).** The provider stops speech
+  whenever `AppState` is not `active`, so a display timeout used to cut a recitation off. The hold
+  is in `_useReaderReadAloud.ts` (tag `read-aloud-<sourceId>`, effect keyed on `isSpeaking`), not in
+  `ReadAloudContext`: the provider is on the launch graph and `expo-keep-awake` must stay off it.
+  Every stop path flips the status, which releases the tag; pause releases it too. A reader that
+  stays mounted behind another tab keeps speaking and keeps the hold until speech ends.
 - **A manual swipe re-targets, it does not stop.** The controller's own `scrollToIndex` fires the
   same `onViewableItemsChanged`/`handleScroll` a user swipe does, so a pending-page latch
   distinguishes them; a 250 ms debounce keeps a multi-page flick to one session.

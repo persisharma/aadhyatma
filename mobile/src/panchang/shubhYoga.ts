@@ -17,9 +17,10 @@
  * stays the literal `false` until the two-source §10 review lands; a store build
  * exposing the chips is release-blocked on it.
  */
+import { segmentIndex } from './zodiacSegments';
 import type { PanchangData } from './types';
 import { angaAt } from './eventMuhurat';
-import { getSiderealPlanetLongitude, NAKSHATRA_SPAN } from './kundali';
+import { getSiderealPlanetLongitude } from './kundali';
 
 export type ShubhYogaKey =
   | 'amrita-siddhi'
@@ -124,7 +125,7 @@ export function sunToMoonCount(sunNakshatraIndex: number, moonNakshatraIndex: nu
 }
 
 function sunNakshatraAt(at: Date): number {
-  return Math.floor(getSiderealPlanetLongitude('sun', at) / NAKSHATRA_SPAN) % 27;
+  return segmentIndex(getSiderealPlanetLongitude('sun', at), 'nakshatra');
 }
 
 /**

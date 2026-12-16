@@ -8,6 +8,9 @@ import ganeshaKavacham from './ganesha-kavacham.json';
 import shivaKavacham from './shiva-kavacham.json';
 import durgaKavach from './durga-kavach.json';
 
+import type { KavachamId } from './ids';
+export { kavachamIds, type KavachamId } from './ids';
+
 export type KavachamVerse = {
   id: string;
   number: number;
@@ -19,14 +22,9 @@ export type KavachamVerse = {
   meaningEn: string;
   meaningGu?: string;
   meaningKn?: string;
+  meaningMr?: string;
+  meaningTe?: string;
 };
-
-export type KavachamId =
-  | 'rama-raksha-stotra'
-  | 'ganesha-kavacham'
-  | 'shiva-kavacham'
-  | 'durga-kavach'
-  | 'durga-devi-kavacham';
 
 export type KavachamPayload = {
   id: KavachamId;
@@ -66,14 +64,6 @@ const registry: Record<Exclude<KavachamId, 'durga-devi-kavacham'>, KavachamPaylo
     verses: durgaKavach.verses,
   },
 };
-
-export const kavachamIds: readonly KavachamId[] = [
-  'rama-raksha-stotra',
-  'ganesha-kavacham',
-  'shiva-kavacham',
-  'durga-kavach',
-  'durga-devi-kavacham',
-];
 
 export function getKavacham(id: string | undefined): KavachamPayload {
   if (id === 'durga-devi-kavacham') return require('./durga-devi-kavacham.json') as KavachamPayload;

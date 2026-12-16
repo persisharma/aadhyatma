@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo, type FlatList } from 'react-native';
 import * as Speech from 'expo-speech';
-import { useGitaLanguage, type Lang } from '@/data/gita/language';
+import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
+import { useGitaLanguage, type Lang, type ReadingOptions } from '@/data/gita/language';
 import { useReadAloud, type ReadAloudSession } from '@/contexts/ReadAloudContext';
 import { useReadAloudPrefs } from '@/contexts/ReadAloudPrefsContext';
 import { useVoiceRecovery } from '@/readAloud/useVoiceRecovery';
-import { buildVerseScript } from '@/readAloud/verseScript';
-import { toReadableVerse } from '@/readAloud/verseAdapter';
+import { readerScript } from '@/readAloud/readerScript';
 
 /**
  * Wires a reader's paged FlatList to the read-aloud controller.
@@ -58,6 +58,7 @@ export type ReadAloudControl = {
 export type ReaderPagerArgs<T> = {
   sourceId: string;
   contentLanguage?: Lang;
+  reading?: ReadingOptions;
   /** FlatList data, sentinels included. */
   data: readonly T[];
   /** List-index offset for a prepended prev-chapter card: the reader's own `offset`. */
@@ -72,7 +73,8 @@ export type ReaderPagerArgs<T> = {
 export function useReaderReadAloud<T>(args: ReaderPagerArgs<T>): ReadAloudControl {
   const { sourceId, data, offset, verseCount, currentIndex, listRef } = args;
   const { lang: interfaceLanguage } = useGitaLanguage();
-  const lang = args.contentLanguage ?? interfaceLanguage;
+  const speechTarget = args.contentLanguage ?? args.reading?.script;
+  const lang = speechTarget ?? interfaceLanguage;
   const { prefs } = useReadAloudPrefs();
   const readAloud = useReadAloud();
 
@@ -131,6 +133,30 @@ export function useReaderReadAloud<T>(args: ReaderPagerArgs<T>): ReadAloudContro
   const isSpeaking = isActive && readAloud.status === 'speaking';
   const isPaused = isActive && readAloud.status === 'paused';
 
+  // Hold the screen awake only while this reader's speech is actually playing.
+  // The controller stops speech when the app leaves the foreground, so a display
+  // timeout mid-recitation would otherwise cut it off (design.md §56). `isSpeaking`
+  // falls on pause, stop, the end of the text, a failed utterance and background,
+  // and the cleanup also runs on unmount — each releases the tag. Same per-owner
+  // tag pattern as `_useAutoSlide`; the tag is distinct, so a hand-over between
+  // the two hands-free modes never releases the other's hold.
+  useEffect(() => {
+    if (!isSpeaking) return undefined;
+    const tag = `read-aloud-${sourceId}`;
+    try {
+      activateKeepAwakeAsync(tag).catch(() => undefined);
+    } catch {
+      // Keep-awake is a comfort, never a reason for speech to fail.
+    }
+    return () => {
+      try {
+        deactivateKeepAwake(tag).catch(() => undefined);
+      } catch {
+        // See above.
+      }
+    };
+  }, [isSpeaking, sourceId]);
+
   const clearTimers = useCallback(() => {
     if (settleTimerRef.current) {
       clearTimeout(settleTimerRef.current);
@@ -150,19 +176,15 @@ export function useReaderReadAloud<T>(args: ReaderPagerArgs<T>): ReadAloudContro
   const session = useMemo<ReadAloudSession>(
     () => ({
       sourceId,
-      speechTarget: args.contentLanguage,
+      speechTarget,
       totalPages: verseCountRef.current,
       chunksFor: (pageIndex: number) => {
         const item = dataRef.current[pageIndex + offsetRef.current];
-        const readable = toReadableVerse(item);
-        // `null` here is the chapter-transition sentinel — the controller stops
-        // rather than reading across a chapter boundary.
-        if (!readable) return null;
-        return buildVerseScript(readable, langRef.current, {
+        return readerScript(item, langRef.current, {
           readMeaning: prefsRef.current.readMeaning,
           readCommentary: prefsRef.current.readCommentary,
           maxChars,
-        });
+        }, args.reading);
       },
       scrollToPage: (pageIndex: number) => {
         pendingAutoPageRef.current = pageIndex;
@@ -181,7 +203,7 @@ export function useReaderReadAloud<T>(args: ReaderPagerArgs<T>): ReadAloudContro
         }, SCROLL_SETTLE_MS);
       },
     }),
-    [sourceId, maxChars, listRef, args.contentLanguage]
+    [sourceId, maxChars, listRef, speechTarget, args.reading]
   );
 
   // `totalPages` is read once when the session is built, so refresh it if the reader's
@@ -250,13 +272,24 @@ export function useReaderReadAloud<T>(args: ReaderPagerArgs<T>): ReadAloudContro
     readAloud.stop();
   }, [readAloud, clearTimers]);
 
-  const availability = (args.contentLanguage && readAloud.availabilityFor?.(args.contentLanguage)) || readAloud.availability;
-  useVoiceRecovery(lang, availability === 'unavailable', readAloud.refreshVoices);
+  // Surface the existing missing-voice state for the actual fallback language
+  // as well, but only when this page will speak that part.
+  const item = data[currentIndex + offset];
+  const proseTarget = useMemo(() => {
+    if (!args.reading || (!prefs.readMeaning && !prefs.readCommentary)) return;
+    return readerScript(item, lang, {
+      readMeaning: prefs.readMeaning, readCommentary: prefs.readCommentary, maxChars,
+    }, args.reading)?.find(chunk => chunk.language && chunk.language !== lang)?.language;
+  }, [item, lang, args.reading, prefs.readMeaning, prefs.readCommentary, maxChars]);
+  const availability = (speechTarget && readAloud.availabilityFor?.(speechTarget)) || readAloud.availability;
+  const missingProse = proseTarget && readAloud.availabilityFor?.(proseTarget) === 'unavailable';
+  const unavailable = availability === 'unavailable' || Boolean(missingProse);
+  useVoiceRecovery(missingProse ? proseTarget : lang, unavailable, readAloud.refreshVoices);
   const hasVoiceState = readAloud.available || availability !== 'unknown';
 
   return {
     visible: hasVoiceState && !screenReaderOn,
-    unavailable: availability === 'unavailable',
+    unavailable,
     isSpeaking,
     isPaused,
     toggle,

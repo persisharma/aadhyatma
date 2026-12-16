@@ -11,7 +11,7 @@ appId: com.prashantsharma.vedansh
 - swipe: { direction: DOWN }
 - waitForAnimationToEnd
 - takeScreenshot: home-after
-- tapOn: "Search verses, sections, and mantras"
+- tapOn: { id: home-search }
 - assertVisible: "Search input"
 - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
 - scrollUntilVisible:

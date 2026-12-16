@@ -17,6 +17,7 @@ const NOTIFICATION_PERMISSIONS = new Set([
 
 type HeartbeatBody = {
   installId?: unknown;
+  androidAlias?: unknown;
   platform?: unknown;
   appVersion?: unknown;
   notifPermission?: unknown;
@@ -152,6 +153,15 @@ export async function POST(req: Request) {
     );
   }
 
+  const { androidAlias } = heartbeat;
+  if (androidAlias !== undefined && (
+    heartbeat.platform !== "android" || !installId.startsWith("vd-") ||
+    installId.startsWith("vd-d-") || typeof androidAlias !== "string" ||
+    !/^vd-d-[a-z0-9]{3,14}$/.test(androidAlias)
+  )) {
+    return NextResponse.json({ error: "Invalid Android alias" }, { status: 400 });
+  }
+
   const snapshot = {
     platform: heartbeat.platform,
     appVersion,
@@ -161,7 +171,7 @@ export async function POST(req: Request) {
     alarmCount: heartbeat.alarmCount,
   };
 
-  await prisma.deviceHeartbeat.upsert({
+  const writeHeartbeat = prisma.deviceHeartbeat.upsert({
     where: {
       installId_dayKey: {
         installId,
@@ -175,6 +185,22 @@ export async function POST(req: Request) {
     },
     update: snapshot,
   });
+
+  if (androidAlias) {
+    await prisma.$transaction([
+      writeHeartbeat,
+      prisma.$executeRaw`
+        INSERT INTO "AnalyticsInstall" ("installId", "platform", "firstDay", "androidAlias")
+        VALUES (${installId}, 'android', ${heartbeat.dayKey}, ${androidAlias})
+        ON CONFLICT ("installId", "platform") DO UPDATE
+        SET "androidAlias" = EXCLUDED."androidAlias",
+            "firstDay" = LEAST("AnalyticsInstall"."firstDay", EXCLUDED."firstDay")
+        WHERE "AnalyticsInstall"."androidAlias" IS NULL
+      `,
+    ]);
+  } else {
+    await writeHeartbeat;
+  }
 
   return new NextResponse(null, { status: 204 });
 }

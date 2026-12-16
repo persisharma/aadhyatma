@@ -1,0 +1,17 @@
+# Cloudflare Worker for the Home Instagram feed (docs/proposals/home-instagram-card.md).
+# Deploy from this folder: npx wrangler@4 deploy
+name = "vedansh-instagram-feed"
+main = "feed-worker.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+
+# Only the exact feed path reaches the Worker. The website keeps every other path.
+routes = [
+  { pattern = "vedansh.app/mobile/social/instagram-latest.json", zone_name = "vedansh.app" },
+]
+
+# Switch, snapshot, experiment calendar and Meta cooldown. IDs are not secret.
+[[kv_namespaces]]
+binding = "FEED"
+id = "71249021b73749f3b1faeb628d82a1ed"

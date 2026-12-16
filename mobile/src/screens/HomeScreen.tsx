@@ -1,6 +1,7 @@
 import AppIcon from '@/components/AppIcon';
 import React from 'react';
 import {
+  Image,
   useWindowDimensions,
   Pressable,
   ScrollView,
@@ -10,7 +11,7 @@ import {
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useNavigation, useScrollToTop } from '@react-navigation/native';
+import { useIsFocused, useNavigation, useScrollToTop } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useTheme } from '@/theme/ThemeContext';
 import { categories } from '@/data/categories';
@@ -20,10 +21,12 @@ import FeatureIcon from '@/components/FeatureIcon';
 import FeatureCard, { type FeatureSpotlight } from '@/components/FeatureCard';
 import { shuffleBySeed } from '@/utils/shuffleBySeed';
 import HomeWordmark from '@/components/HomeWordmark';
+import MoreIcon from '@/components/MoreIcon';
 import { homeLayout } from '@/utils/homeLayout';
 import { useGitaLanguage } from '@/data/gita/language';
 import { pick, contentByLang } from '@/utils/localize';
-import { titleFontByLang, pillTextStyle } from '@/utils/langType';
+import { savedVersesTitle } from '@/data/wishlistCopy';
+import { titleFontByLang } from '@/utils/langType';
 import RoutineBanner from '@/components/RoutineBanner';
 import TodayStrip from '@/components/TodayStrip';
 import FestiveToran from '@/components/FestiveToran';
@@ -37,11 +40,16 @@ import { useNewContent } from '@/contexts/NewContentContext';
 import { useTilePressController, TilePressProvider } from '@/contexts/TilePressContext';
 import { moreTabTarget, panchangTabTarget } from '@/navigation/entryRoutes';
 import { useTourTarget, scrollNodeIntoView } from '@/components/tour/tourTargets';
+import { createHomeSocialTracker } from '@/social/homeSocialTracker';
 import { emitEvent } from '@/analytics/eventBus';
 
 // The illustrated card sits below the category grid. Load its art and copy in
 // a separate chunk so the Home launch graph stays within its byte budget.
+const SuvicharEntryCard = React.lazy(() => import('@/components/SuvicharEntryCard'));
 const HomeSetupNudge = React.lazy(() => import('@/components/DailyBhaktiNudge'));
+const HomeInstagramUpdate = React.lazy(() => import('@/components/home/HomeInstagramUpdate'));
+const hasInstagramFeed = !!process.env.EXPO_PUBLIC_INSTAGRAM_FEED_URL ||
+  (__DEV__ && process.env.EXPO_PUBLIC_E2E_INSTAGRAM_FEED === '1');
 const SanatanHomeCard = React.lazy(() => import('@/components/SanatanHomeCard'));
 const KidsStoriesHomeCard = React.lazy(() => import('@/components/KidsStoriesHomeCard'));
 
@@ -53,9 +61,11 @@ const TodayRecommendationsRow = React.lazy(() => import('@/components/TodayRecom
 
 type Props = NativeStackScreenProps<HomeStackParamList, 'Home'>;
 
+const rashifalMotif = require('@assets/decorations/rashifal-motif/sun.webp');
+
 export default function HomeScreen({ navigation }: Props) {
   launchMarkOnce('home-render');
-  const { colors, typography, spacing } = useTheme();
+  const { colors, typography, spacing, radii, elevation } = useTheme();
   const { hasNewInCategory, devSimulateUpgrade, devResetNewState } = useNewContent();
   // Feature-tour spotlight anchors (design.md §47). Home tiles live in the
   // vertical scroll, so they reveal themselves (scroll into view) before measure.
@@ -74,6 +84,7 @@ export default function HomeScreen({ navigation }: Props) {
   // the Home stack — navigate via the parent so the action bubbles up. Same
   // pattern as RoutineBanner / PanchangScreen.
   const rootNav = useNavigation<any>();
+  const isFocused = useIsFocused();
 
   // First-tap recovery for the launcher tiles and the Today/Discover cards:
   // iOS can cancel a child Pressable's `onPress` when it lives inside a
@@ -83,12 +94,22 @@ export default function HomeScreen({ navigation }: Props) {
   const tilePress = useTilePressController();
   const { beginTilePress, markTileDrag, finishTilePress, activateTile } = tilePress;
   const openSearch = React.useCallback(() => navigation.navigate('Search'), [navigation]);
+  const openWishlist = React.useCallback(() => navigation.navigate('Wishlist'), [navigation]);
+  // Open on the Home stack so Back retraces the entry and the Panchang tab
+  // keeps its own history.
+  const openRashifal = React.useCallback(() => navigation.navigate('Rashifal'), [navigation]);
   const openSettings = React.useCallback(
     () => rootNav.navigate('MoreTab', moreTabTarget('MoreHome')),
     [rootNav]
   );
 
   const todayKey = useTodayKey();
+  const socialTracker = React.useMemo(() => {
+    if (!hasInstagramFeed || (__DEV__ && process.env.EXPO_PUBLIC_E2E_INSTAGRAM_FEED === '1')) return;
+    return createHomeSocialTracker(action => {
+      void emitEvent('home_social', { screen: 'Home', tab: 'home', params: { action } });
+    });
+  }, []);
   const today = React.useMemo(() => new Date(todayKey), [todayKey]);
   // A catalog festival day hangs the toran under the wordmark (design.md §55).
   const [calendar] = usePanchangCalendarSystem();
@@ -136,7 +157,6 @@ export default function HomeScreen({ navigation }: Props) {
       nameEn: 'Kundali',
       status: 'active',
       icon: iconFor('insight'),
-      hasNew: true,
       onPress: () =>
         rootNav.navigate(
           'PanchangTab',
@@ -149,7 +169,6 @@ export default function HomeScreen({ navigation }: Props) {
       nameEn: 'Muhurat',
       status: 'active',
       icon: iconFor('muhurat'),
-      hasNew: true,
       onPress: () =>
         rootNav.navigate('PanchangTab', panchangTabTarget('MuhuratFinder', undefined)),
     };
@@ -172,7 +191,6 @@ export default function HomeScreen({ navigation }: Props) {
       shortNameEn: 'Giving',
       status: 'active',
       icon: iconFor('daan'),
-      hasNew: true,
       fullWidth: true,
       onPress: () => navigation.navigate('DaanPunya'),
     };
@@ -207,6 +225,14 @@ export default function HomeScreen({ navigation }: Props) {
   const { lang } = useGitaLanguage();
   const { contentWidth, gridWidth, gridPadding, gridGap, tileWidth, launcherHeight, largeText } =
     homeLayout(width - insets.left - insets.right, fontScale);
+  const rashifalTitle = pick(lang, {
+    hi: 'आज का राशिफल',
+    en: 'Daily Rashifal',
+    gu: 'આજનું રાશિફળ',
+    kn: 'ಇಂದಿನ ರಾಶಿಫಲ',
+    mr: 'आजचे राशिफळ',
+    te: 'నేటి రాశిఫలం',
+  });
 
   // "और जानें": wide cards that peek the next one. Width is the viewport minus
   // the side gutter and a sliver of the following card; snap by card + gap.
@@ -311,12 +337,31 @@ export default function HomeScreen({ navigation }: Props) {
   const shuffleSeed = React.useMemo(() => Date.now(), []);
   const orderedSpotlights = shuffleBySeed(spotlights, shuffleSeed);
 
-  const heading = (title: string, all = false) => <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',marginTop:14,marginBottom:6}}>
-    <Text accessibilityRole="header" style={{fontFamily:titleFontByLang(lang),fontSize:15,color:colors.inkSoft}}>{title}</Text>
-    {all && <Pressable testID="home-all-features" accessibilityRole="button" style={{minHeight:44,justifyContent:'center'}} onPress={()=>navigation.navigate('ReadingLibrary',{features:true})}>
-      <Text style={{fontFamily:titleFontByLang(lang),color:colors.saffronDeep}}>{pick(lang,{hi:'सभी देखें',en:'View all',gu:'બધું જુઓ',kn:'ಎಲ್ಲವನ್ನೂ ನೋಡಿ', mr: 'सर्व पाहा', te: 'అన్నీ చూడండి'})} ›</Text>
-    </Pressable>}
-  </View>;
+  const heading = (title: string, categoryActions = false) => (
+    <View style={styles.sectionHeader}>
+      <Text accessibilityRole="header" style={{ fontFamily: titleFontByLang(lang), fontSize: 15, color: colors.inkSoft }}>{title}</Text>
+      {categoryActions && (
+        <View style={styles.sectionActions}>
+          <Pressable
+            testID="home-wishlist"
+            accessibilityRole="button"
+            onPress={() => activateTile(openWishlist)}
+            onPressIn={() => beginTilePress(openWishlist)}
+            onPressOut={finishTilePress}
+            style={({ pressed }) => [styles.wishlistShortcut, pressed && { opacity: 0.7 }]}
+          >
+            <MoreIcon name="saved" />
+            <Text style={{ flexShrink: 1, fontFamily: titleFontByLang(lang), color: colors.saffronDeep }}>{pick(lang, savedVersesTitle)}</Text>
+          </Pressable>
+          <Pressable testID="home-all-features" accessibilityRole="button" style={styles.sectionLink} onPress={() => navigation.navigate('ReadingLibrary', { features: true })}>
+            <Text style={{ fontFamily: titleFontByLang(lang), color: colors.saffronDeep }}>
+              {pick(lang, { hi: 'सभी देखें', en: 'View all', gu: 'બધું જુઓ', kn: 'ಎಲ್ಲವನ್ನೂ ನೋಡಿ', mr: 'सर्व पाहा', te: 'అన్నీ చూడండి' })} ›
+            </Text>
+          </Pressable>
+        </View>
+      )}
+    </View>
+  );
 
   return (
     <View style={styles.root}>
@@ -328,6 +373,9 @@ export default function HomeScreen({ navigation }: Props) {
         <TilePressProvider value={tilePress}>
         <ScrollView
           ref={homeScrollRef}
+          onLayout={socialTracker?.onViewport}
+          onScroll={socialTracker?.onScroll}
+          scrollEventThrottle={socialTracker ? 100 : undefined}
           contentContainerStyle={[
             styles.scroll,
             {
@@ -342,8 +390,7 @@ export default function HomeScreen({ navigation }: Props) {
           onScrollBeginDrag={markTileDrag}
         >
           <View style={styles.hero}>
-            <HomeWordmark compact={contentWidth - gridPadding * 2 < 350} />
-            <View ref={settingsRef} collapsable={false} style={styles.settingsAnchor}>
+            <View ref={settingsRef} collapsable={false}>
               <Pressable
                 testID="home-settings"
                 accessibilityRole="button"
@@ -351,29 +398,74 @@ export default function HomeScreen({ navigation }: Props) {
                 onPress={() => activateTile(openSettings)}
                 onPressIn={() => beginTilePress(openSettings)}
                 onPressOut={finishTilePress}
-                style={({ pressed }) => [styles.settingsButton, pressed && { opacity: 0.7 }]}
+                style={({ pressed }) => [styles.headerButton, pressed && { opacity: 0.7 }]}
               >
-                <AppIcon name="settings" size={24} color={colors.iconInk} />
+                <AppIcon name="menu" size={24} color={colors.iconInk} />
               </Pressable>
             </View>
+            <View style={styles.heroWordmark}>
+              {/* The full English crest needs 268dp plus the two 44dp targets. */}
+              <HomeWordmark compact={gridWidth < 356} />
+            </View>
+            <Pressable
+              testID="home-search"
+              accessibilityRole="button"
+              accessibilityLabel={contentByLang(lang, 'खोजें', 'Search')}
+              onPress={() => activateTile(openSearch)}
+              onPressIn={() => beginTilePress(openSearch)}
+              onPressOut={finishTilePress}
+              style={({ pressed }) => [styles.headerButton, pressed && { opacity: 0.7 }]}
+            >
+              <AppIcon name="search" size={24} color={colors.iconInk} />
+            </Pressable>
           </View>
 
           <Pressable
-            onPress={() => activateTile(openSearch)}
-            onPressIn={() => beginTilePress(openSearch)}
-            onPressOut={finishTilePress}
+            testID="home-rashifal"
             accessibilityRole="button"
-            accessibilityLabel="Search verses, sections, and mantras"
+            accessibilityLabel={rashifalTitle}
+            onPress={() => activateTile(openRashifal)}
+            onPressIn={() => beginTilePress(openRashifal)}
+            onPressOut={finishTilePress}
             style={({ pressed }) => [
-              styles.search,
-              { backgroundColor: colors.parchmentSoft, borderColor: colors.divider },
+              styles.rashifalBanner,
+              elevation.raised,
+              {
+                borderColor: colors.cardActiveBorder,
+                borderRadius: radii.lg,
+                // Opaque base so the Android shadow renders; the gradient carries
+                // its own radius instead of clipping the iOS shadow (design.md §4).
+                backgroundColor: colors.cardActiveFrom,
+              },
               pressed && { opacity: 0.7 },
             ]}
           >
-            <AppIcon name="search" size={24} color={colors.iconInk} />
-            <Text style={[styles.searchText, { color: colors.inkMuted }, pillTextStyle(lang, typography.cardMeta), { fontSize: 14, textTransform: 'none', letterSpacing: 0 }]}>
-              {contentByLang(lang, 'श्लोक, मंत्र और ग्रंथ खोजें', 'Search verses, mantras and texts')}
+            {/* Same active-card shell as the Today strip and the FOR TODAY cards below. */}
+            <LinearGradient
+              colors={[colors.cardActiveFrom, colors.cardActiveTo]}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 1 }}
+              style={[StyleSheet.absoluteFill, { borderRadius: radii.lg }]}
+            />
+            <View style={[styles.rashifalIconTile, { backgroundColor: colors.saffronTint, borderRadius: radii.md }]}>
+              <Image
+                source={rashifalMotif}
+                style={styles.rashifalMotif}
+                resizeMode="contain"
+                fadeDuration={0}
+                accessible={false}
+                accessibilityElementsHidden
+                importantForAccessibility="no"
+              />
+            </View>
+            <Text style={[
+              styles.rashifalTitle,
+              lang === 'en' ? typography.listingTitleLatin : typography.listingTitle,
+              { color: colors.ink, fontFamily: titleFontByLang(lang) },
+            ]}>
+              {rashifalTitle}
             </Text>
+            <AppIcon name="next" size={20} color={colors.saffronDeep} />
           </Pressable>
 
           {todayFestival && (
@@ -381,10 +473,16 @@ export default function HomeScreen({ navigation }: Props) {
           )}
 
           <TodayStrip />
+          <View style={{ marginTop: spacing.md, alignItems: 'center' }}>
+            <React.Suspense fallback={<View style={{ minHeight: 72 + spacing.md }} />}>
+              <SuvicharEntryCard lang={lang} testID="home-suvichar" active={isFocused} onPress={() => navigation.navigate('Suvichar')} />
+            </React.Suspense>
+          </View>
           <React.Suspense fallback={null}><HomeSetupNudge home previewLines={[]} /></React.Suspense>
+          {hasInstagramFeed && <React.Suspense fallback={null}><HomeInstagramUpdate tracker={socialTracker} day={todayKey} /></React.Suspense>}
           <React.Suspense fallback={null}><DeityDayLinks /></React.Suspense>
           <React.Suspense fallback={null}><TodayRecommendationsRow horizontalGutter={gridPadding} /></React.Suspense>
-          <React.Suspense fallback={<View style={{minHeight:198}} />}><FeaturedReadings navigation={navigation} width={gridWidth} largeText={largeText}/></React.Suspense>
+          <React.Suspense fallback={<View style={{minHeight:198}} />}><FeaturedReadings navigation={navigation} width={gridWidth} largeText={largeText} launcherHeight={launcherHeight}/></React.Suspense>
           <View ref={japaTileRef} collapsable={false}>
             <React.Suspense fallback={<View style={{minHeight:114}} />}><JapmalaBanner navigation={navigation}/></React.Suspense>
           </View>
@@ -531,31 +629,38 @@ const styles = StyleSheet.create({
   safe: {
     flex: 1,
   },
+  // The crest sits right under the safe area so more of Home fits the first screen.
   scroll: {
-    paddingTop: 4,
+    paddingTop: 0,
   },
   hero: {
-    alignItems: 'center',
-    marginTop: 6,
-    marginBottom: 12,
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    marginTop: 2,
+    marginBottom: 10,
   },
-  settingsAnchor: { position: 'absolute', top: 0, right: 0 },
-  settingsButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-  search: {
+  heroWordmark: { flex: 1, alignItems: 'center' },
+  headerButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  rashifalBanner: {
     minHeight: 48,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
     borderWidth: 1,
-    borderRadius: 14,
-    paddingHorizontal: 14,
+    paddingHorizontal: 12,
     paddingVertical: 8,
     marginBottom: 12,
   },
-  searchText: { flex: 1, fontSize: 14, textTransform: 'none', letterSpacing: 0 },
+  rashifalIconTile: { width: 34, height: 34, alignItems: 'center', justifyContent: 'center' },
+  rashifalMotif: { width: 30, height: 30 },
+  rashifalTitle: { flex: 1 },
   routineInline: {
     marginTop: 16,
   },
+  sectionHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', marginTop: 14, marginBottom: 6 },
+  sectionActions: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 12 },
+  sectionLink: { minHeight: 44, justifyContent: 'center' },
+  wishlistShortcut: { minHeight: 44, minWidth: 44, flexDirection: 'row', alignItems: 'center', flexShrink: 1, gap: 4 },
   grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',

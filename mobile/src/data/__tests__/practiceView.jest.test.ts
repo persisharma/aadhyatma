@@ -8,7 +8,6 @@ import {
   malaBeads,
   malaLabel,
 } from '@/data/routine/practiceView';
-import { transliterateDevanagari } from '@/utils/transliterate';
 
 describe('practiceSummary', () => {
   it('partial day → "{done} of {total}" + remaining count (plural)', () => {
@@ -104,26 +103,18 @@ describe('malaLabel', () => {
   });
 });
 
-// Gujarati/Kannada render the Hindi wording re-scripted (app-wide gu/kn policy) —
-// never English. Expectations are derived from the same engine the helpers use, so
-// they pin the wiring (gu/kn route through contentByLang) without hard-coding glyphs.
-describe('gu/kn render in-script (not English)', () => {
-  for (const lang of ['gu', 'kn'] as const) {
-    it(`practiceSummary uses the re-scripted Hindi for ${lang}`, () => {
-      const s = practiceSummary(6, 6, lang);
-      expect(s.sub).toBe(transliterateDevanagari('आज की साधना पूर्ण', lang));
-      expect(s.sub).not.toBe("Today's practice is complete");
-    });
-
-    it(`offeredTail uses the re-scripted Hindi for ${lang}`, () => {
-      expect(offeredTail(false, undefined, lang)).toBe(
-        transliterateDevanagari('पढ़ने के लिए टैप करें', lang)
-      );
-    });
-
-    it(`malaLabel uses the re-scripted Hindi for ${lang}`, () => {
-      expect(malaLabel(7, lang)).toBe(transliterateDevanagari('7 दिन की माला', lang));
-      expect(malaLabel(7, lang)).not.toBe('7 day mala');
+describe('regional practice text', () => {
+  for (const [lang, done, action, streak, remaining] of [
+    ['gu', 'આજની સાધના પૂરી થઈ', 'વાંચવા ટૅપ કરો', '7 દિવસની માળા', '2 પાઠ બાકી'],
+    ['kn', 'ಇಂದಿನ ಸಾಧನೆ ಪೂರ್ಣಗೊಂಡಿದೆ', 'ಓದಲು ಟ್ಯಾಪ್ ಮಾಡಿ', '7 ದಿನಗಳ ಮಾಲೆ', 'ಇನ್ನೂ 2 ಪಾಠ ಬಾಕಿ'],
+    ['mr', 'आजची साधना पूर्ण झाली', 'वाचण्यासाठी टॅप करा', '7 दिवसांची माळ', '2 पाठ बाकी'],
+    ['te', 'నేటి సాధన పూర్తయింది', 'చదవడానికి నొక్కండి', '7 రోజుల మాల', 'ఇంకా 2 పాఠాలు'],
+  ] as const) {
+    it(`uses native ${lang} for completed and incomplete practice`, () => {
+      expect(practiceSummary(6, 6, lang).sub).toBe(done);
+      expect(practiceSummary(4, 6, lang).sub).toBe(remaining);
+      expect(offeredTail(false, undefined, lang)).toBe(action);
+      expect(malaLabel(7, lang)).toBe(streak);
     });
   }
 });

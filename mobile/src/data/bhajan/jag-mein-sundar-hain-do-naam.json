@@ -36,7 +36,11 @@
         "Jag Mein Sundar Hain Do Naam, Chaahe Krishna Kaho Ya Ram"
       ],
       "meaningHi": "संसार में दो सुंदर दिव्य नाम हैं—कृष्ण और राम। दोनों नाम उसी प्रभु की भक्ति की ओर ले जाते हैं।",
-      "meaningEn": "Two beautiful divine names are Krishna and Rama; both lead toward devotion to the Lord."
+      "meaningEn": "Two beautiful divine names are Krishna and Rama; both lead toward devotion to the Lord.",
+      "meaningGu": "કૃષ્ણ અને રામ એ બે સુંદર નામ છે. બંને આપણને પ્રભુની ભક્તિ તરફ દોરી જાય છે.",
+      "meaningKn": "ಕೃಷ್ಣ ಮತ್ತು ರಾಮ ಎಂಬ ಎರಡು ಸುಂದರ ನಾಮಗಳು ನಮ್ಮನ್ನು ಭಗವಂತನ ಭಕ್ತಿಯ ಕಡೆಗೆ ಕರೆದೊಯ್ಯುತ್ತವೆ.",
+      "meaningMr": "कृष्ण आणि राम ही दोन सुंदर नावं आपल्याला भगवद्भक्तीची वाट दाखवतात.",
+      "meaningTe": "కృష్ణుడు, రాముడు అనే రెండు మధురమైన నామాలూ మనల్ని భగవద్భక్తి వైపు నడిపిస్తాయి."
     },
     {
       "id": "jag-mein-sundar-hain-do-naam-2",
@@ -54,7 +58,11 @@
         "Prem bhav Se Bhare Anokhe Donon Ke Hain Kaam"
       ],
       "meaningHi": "एक प्रभु ब्रज में माखन चुराते हैं और दूसरे भक्त शबरी के बेर खाते हैं। दोनों के कार्य प्रेमभाव से भरे हैं।",
-      "meaningEn": "One steals butter in Braj; the other accepts Shabari's berries. The wondrous deeds of both are filled with love."
+      "meaningEn": "One steals butter in Braj; the other accepts Shabari's berries. The wondrous deeds of both are filled with love.",
+      "meaningGu": "એક વ્રજમાં માખણ ચોરે છે, બીજા શબરીનાં બોર આરોગે છે. બંનેની અદ્ભુત લીલાઓ પ્રેમથી ભરેલી છે.",
+      "meaningKn": "ಒಬ್ಬನು ವ್ರಜದಲ್ಲಿ ಬೆಣ್ಣೆ ಕದಿಯುತ್ತಾನೆ, ಇನ್ನೊಬ್ಬನು ಶಬರಿ ಕೊಟ್ಟ ಹಣ್ಣುಗಳನ್ನು ತಿನ್ನುತ್ತಾನೆ. ಇಬ್ಬರ ಅದ್ಭುತ ಲೀಲೆಗಳಲ್ಲೂ ಪ್ರೀತಿಯೇ ತುಂಬಿದೆ.",
+      "meaningMr": "एक व्रजात लोणी चोरतो, तर दुसरा शबरीची बोरं खातो. दोघांच्याही अद्भुत लीला प्रेमाने भरलेल्या आहेत.",
+      "meaningTe": "ఒకరు వ్రజంలో వెన్న దొంగిలిస్తారు, మరొకరు శబరి ఇచ్చిన పండ్లు ఆరగిస్తారు. ఇద్దరి అద్భుత లీలల్లోనూ ప్రేమ నిండి ఉంది."
     },
     {
       "id": "jag-mein-sundar-hain-do-naam-3",
@@ -72,7 +80,11 @@
         "Donon Deen Ke Dukh Harat Hain Donon Bal Ke Dhaam"
       ],
       "meaningHi": "एक कंस का और दूसरे रावण का संहार करते हैं। दोनों दीनों के दुख दूर करने वाले और शक्ति के धाम हैं।",
-      "meaningEn": "One vanquishes Kamsa and the other Ravana. Both relieve the suffering of the helpless and are abodes of strength."
+      "meaningEn": "One vanquishes Kamsa and the other Ravana. Both relieve the suffering of the helpless and are abodes of strength.",
+      "meaningGu": "એક કંસનો વધ કરે છે, બીજા રાવણનો. બંને દીનદુઃખિયાંનાં દુઃખ હરે છે અને બળના ધામ છે.",
+      "meaningKn": "ಒಬ್ಬನು ಕಂಸನನ್ನು ಸಂಹರಿಸಿದರೆ ಇನ್ನೊಬ್ಬನು ರಾವಣನನ್ನು ಸಂಹರಿಸುತ್ತಾನೆ. ಇಬ್ಬರೂ ದೀನರ ಕಷ್ಟಗಳನ್ನು ನೀಗಿಸುವ ಶಕ್ತಿಯ ನೆಲೆಗಳು.",
+      "meaningMr": "एक कंसाचा वध करतो, तर दुसरा रावणाचा. दोघेही दीनांची दुःखं हरतात आणि सामर्थ्याचे धनी आहेत.",
+      "meaningTe": "ఒకరు కంసుణ్ణి, మరొకరు రావణుణ్ణి సంహరించారు. ఇద్దరూ దీనుల కష్టాలు తీర్చే బలస్వరూపులు."
     },
     {
       "id": "jag-mein-sundar-hain-do-naam-4",
@@ -90,7 +102,11 @@
         "Donon Sukh Ke Sagar Hain, Aur Donon Pooran Kaam,"
       ],
       "meaningHi": "एक हृदय में प्रेम बढ़ाते हैं और दूसरे संताप मिटाते हैं। दोनों आनंद के सागर हैं और पूर्ण हैं।",
-      "meaningEn": "One nurtures love in the heart and the other dispels distress. Both are oceans of joy and are complete."
+      "meaningEn": "One nurtures love in the heart and the other dispels distress. Both are oceans of joy and are complete.",
+      "meaningGu": "એક હૃદયમાં પ્રેમ જગાડે છે, બીજા સંકટ હરે છે. બંને આનંદના સાગર અને પૂર્ણ સ્વરૂપ છે.",
+      "meaningKn": "ಒಬ್ಬನು ಹೃದಯದಲ್ಲಿ ಪ್ರೀತಿ ಬೆಳೆಸುತ್ತಾನೆ, ಇನ್ನೊಬ್ಬನು ಸಂಕಟ ನೀಗಿಸುತ್ತಾನೆ. ಇಬ್ಬರೂ ಆನಂದಸಾಗರರು, ಪರಿಪೂರ್ಣರು.",
+      "meaningMr": "एक मनात प्रेम फुलवतो, तर दुसरा संकटं दूर करतो. दोघेही आनंदाचे सागर आहेत, दोघेही परिपूर्ण आहेत.",
+      "meaningTe": "ఒకరు హృదయంలో ప్రేమను పెంచుతారు, మరొకరు కష్టాలను తొలగిస్తారు. ఇద్దరూ ఆనందసాగరులు, పరిపూర్ణులు."
     },
     {
       "id": "jag-mein-sundar-hain-do-naam-5",
@@ -108,7 +124,11 @@
         "Chaahe Sita-Ram Kaho Ya Bolo Radhe-Shyam"
       ],
       "meaningHi": "एक राधिका के साथ और दूसरे जानकी के साथ विराजमान हैं। चाहे सीताराम का नाम लो या राधेश्याम का।",
-      "meaningEn": "One is enthroned beside Radhika, the other beside Janaki. Chant Sita-Ram or Radhe-Shyam."
+      "meaningEn": "One is enthroned beside Radhika, the other beside Janaki. Chant Sita-Ram or Radhe-Shyam.",
+      "meaningGu": "એક રાધિકાની સાથે બિરાજે છે, બીજા જાનકીની સાથે. સીતારામ ભજો કે રાધેશ્યામ.",
+      "meaningKn": "ಒಬ್ಬನು ರಾಧಿಕೆಯೊಡನೆ, ಇನ್ನೊಬ್ಬನು ಜಾನಕಿಯೊಡನೆ ವಿರಾಜಿಸುತ್ತಾನೆ. ಸೀತಾರಾಮ ಎನ್ನಿರಿ, ರಾಧೇಶ್ಯಾಮ ಎನ್ನಿರಿ.",
+      "meaningMr": "एक राधिकेसोबत विराजमान आहे, तर दुसरा जानकीसोबत. सीताराम म्हणा किंवा राधेश्याम म्हणा.",
+      "meaningTe": "ఒకరు రాధిక పక్కన, మరొకరు జానకి పక్కన కొలువై ఉన్నారు. సీతారామ అనండి, రాధేశ్యామ అనండి."
     }
   ]
 }

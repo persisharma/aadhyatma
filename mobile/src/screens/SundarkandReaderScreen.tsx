@@ -1,3 +1,4 @@
+import { regionalMeanings } from '@/utils/regionalMeanings';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   FlatList,
@@ -33,7 +34,7 @@ import ShareButton from '@/components/ShareButton';
 import JumpToStartButton from '@/components/JumpToStartButton';
 import NextChapterCard from '@/components/NextChapterCard';
 import PrevChapterCard from '@/components/PrevChapterCard';
-import LanguageToggle from '@/components/LanguageToggle';
+import ReaderLanguage from '@/components/study/ReaderLanguage';
 import ReadingProgressBar from '@/components/ReadingProgressBar';
 import AddToRoutineButton from '@/components/AddToRoutineButton';
 import SundarkandVersePage from '@/components/SundarkandVersePage';
@@ -70,7 +71,7 @@ const DOT_COUNT = 5;
 
 export default function SundarkandReaderScreen({ navigation, route }: Props) {
   const { colors } = useTheme();
-  const { lang } = useGitaLanguage();
+  const { lang, reading } = useGitaLanguage();
   const { addBookmark, removeBookmark, isBookmarked, bookmarks } = useBookmarks();
   const { setProgress } = useReadingProgress(route.params?.initialIndex ?? 0, route.params?.openedBeforeHydration);
   const { share, busy: shareBusy } = useShare();
@@ -123,6 +124,7 @@ export default function SundarkandReaderScreen({ navigation, route }: Props) {
   // Called before the null-chapter early return below, so hook order stays stable;
   // with no chapter it simply has zero pages to speak.
   const { readAloud, autoSlide } = useReaderPlayback({
+    reading,
     sourceId: 'sundarkand',
     data,
     offset,
@@ -246,7 +248,7 @@ export default function SundarkandReaderScreen({ navigation, route }: Props) {
           <View style={styles.autoSlideSlot}>
             <AutoSlideButton control={autoSlide} floating={false} />
           </View>
-          <LanguageToggle />
+          <ReaderLanguage pause={jump.onOpen} />
           <AddToRoutineButton sourceId="sundarkand" chapter={chapter.chapter} />
           {/* Pinned right so the toggle group stays centred (design.md §56.2). */}
           <View style={styles.readAloudSlot}>
@@ -313,6 +315,7 @@ export default function SundarkandReaderScreen({ navigation, route }: Props) {
                           share(
                             {
                               sourceId: 'sundarkand',
+                              chapter: chapter.chapter,
                               verseIndex: verseIdx,
                               stanza: item.stanza,
                               sectionNameHi: chapter.titleHi,
@@ -323,6 +326,7 @@ export default function SundarkandReaderScreen({ navigation, route }: Props) {
                               linesEn: [...item.linesEn],
                               meaningHi: item.meaningHi,
                               meaningEn: item.meaningEn,
+                              ...regionalMeanings(item),
                             },
                             lang
                           );

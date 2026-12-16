@@ -52,6 +52,21 @@ export const granthThumbnails: Readonly<Partial<Record<string, ImageSourcePropTy
   'rahim-bhakti-dohe': art.dohaManuscripts,
 };
 
+/** Wide covers for the Pustakalay Granth shelf, framed like Home's featured readings. */
+export const granthTileThumbnails: Readonly<Partial<Record<string, ImageSourcePropType>>> = {
+  'bhagavad-gita': require('./granth-tile-bhagavad-gita.webp'),
+  'srimad-bhagavatam': require('./granth-tile-srimad-bhagavatam.webp'),
+  'gita-saar': require('./granth-tile-gita-saar.webp'),
+  'katha-vachan': require('./granth-tile-katha-vachan.webp'),
+  'garud-puran': require('./granth-tile-garud-puran.webp'),
+  sundarkand: require('./granth-tile-sundarkand.webp'),
+  ramcharitmanas: require('./granth-tile-ramcharitmanas.webp'),
+  'durga-saptashati-core': require('./granth-tile-durga-saptashati-core.webp'),
+  'valmiki-ramayan': require('./granth-tile-valmiki-ramayan.webp'),
+  'kabir-bhakti-dohe': require('./granth-tile-kabir-bhakti-dohe.webp'),
+  'rahim-bhakti-dohe': require('./granth-tile-rahim-bhakti-dohe.webp'),
+};
+
 export const kathaChapterThumbnails: Readonly<Partial<Record<number, ImageSourcePropType>>> = {
   1: art.vishvarupa,
   2: art.valmiki,
@@ -85,3 +100,30 @@ export const saptahDayThumbnails: Readonly<Partial<Record<number, ImageSourcePro
   6: art.braj,
   7: art.ganga,
 };
+
+/** Reuse offline miniatures only. Never import the full-size reader or share masters here. */
+export const granthArt = {
+  ashoka: require('../icons/observance-thumbnails/hanuman-sita.webp'),
+  ...art,
+  vishnu: require('../icons/observance-thumbnails/source-vishnu-narayana.webp'),
+  flute: require('../icons/observance-thumbnails/deity-krishna-bansuri.webp'),
+  radha: require('../icons/observance-thumbnails/deity-radha-krishna.webp'),
+  prahlad: require('../icons/observance-thumbnails/deity-narasimha-prahlad.webp'),
+  parvati: require('../icons/observance-thumbnails/deity-parvati-bhavani.webp'),
+  sun: require('../icons/observance-thumbnails/deity-surya.webp'),
+  shiv: require('../icons/observance-thumbnails/shiva.webp'),
+  child: require('../icons/observance-scenes/bal-krishna-makhan-muted.webp'),
+  herd: require('../icons/observance-scenes/krishna-gau-mata.webp'),
+  sage: require('../icons/observance-portraits/narada.webp'),
+  boar: require('../icons/observance-portraits/varaha.webp'),
+  cow: require('../icons/observance-portraits/gau-mata.webp'),
+  moon: require('../icons/observance-portraits/chandra.webp'),
+  yama: require('../icons/observance-portraits/yama.webp'),
+  kalki: require('../icons/observance-portraits/kalki.webp'),
+  matsya: require('../icons/observance-portraits/matsya.webp'),
+  vamana: require('../icons/observance-portraits/vamana.webp'),
+  parashurama: require('../icons/observance-portraits/parashurama.webp'),
+  balarama: require('../icons/observance-portraits/balarama.webp'),
+  dhanvantari: require('../icons/observance-portraits/dhanvantari.webp'),
+  naga: require('../icons/observance-portraits/naga.webp'),
+} as const satisfies Record<string, ImageSourcePropType>;

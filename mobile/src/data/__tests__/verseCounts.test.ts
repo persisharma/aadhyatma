@@ -18,11 +18,12 @@ import hanumanBahuk from '../stuti/hanuman-bahuk.json';
 import adityaHridayam from '../stuti/aditya-hridayam.json';
 import kanakadharaStotram from '../stuti/kanakadhara-stotram.json';
 import gopalaStotram from '../stuti/gopala-stotram.json';
+import lalitaSahasranama from '../stuti/lalita-sahasranama.json';
 import shriSuktam from '../suktam/shri-suktam.json';
 import kalabhairavAshtakam from '../ashtakam/kalabhairav-ashtakam.json';
 import { kathaCount } from '../katha-vachan';
 import { garudPuranTotal, garudPuranReadingCount } from '../garud-puran';
-import { bhagavatamVerseCount, bhagavatamReadingCount } from '../bhagavatam';
+import { bhagavatamVerseCount, bhagavatamReadingCount, bhagavatamSkandhaCount } from '../bhagavatam';
 import { aartiIdByIndex, getAarti } from '../aarti';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
@@ -83,6 +84,7 @@ test('every generated verse count still matches its corpus', () => {
   ['rahimBhaktiDoheTotal', rahimDohe.verses.length, generated.rahimBhaktiDoheTotal],
   ['kanakadharaStotramTotal', kanakadharaStotram.verses.length, generated.kanakadharaStotramTotal],
   ['gopalaStotramTotal', gopalaStotram.verses.length, generated.gopalaStotramTotal],
+  ['lalitaSahasranamaTotal', lalitaSahasranama.verses.length, generated.lalitaSahasranamaTotal],
   ['adityaHridayamTotal', adityaHridayam.verses.length, generated.adityaHridayamTotal],
   ['shriSuktamTotal', shriSuktam.verses.length, generated.shriSuktamTotal],
   ['kalabhairavAshtakamTotal', kalabhairavAshtakam.verses.length, generated.kalabhairavAshtakamTotal],
@@ -122,6 +124,7 @@ test('every generated verse count still matches its corpus', () => {
   ['garudPuranReadingCount', garudPuranReadingCount, generated.garudPuranReadingCount],
   ['bhagavatamVerseCount', bhagavatamVerseCount, generated.bhagavatamVerseCount],
   ['bhagavatamReadingCount', bhagavatamReadingCount, generated.bhagavatamReadingCount],
+  ['bhagavatamSkandhaCount', bhagavatamSkandhaCount, generated.bhagavatamSkandhaCount],
   ['gayatriChalisaCounts', gayatriChalisaCounts, generated.gayatriChalisaCounts],
   ['hanumanAshtakTotal', hanumanAshtakTotal, generated.hanumanAshtakTotal],
   ['hanumanChalisaTotal', hanumanChalisaTotal, generated.hanumanChalisaTotal],
@@ -186,6 +189,7 @@ test('verseCounts exports exactly what texts.ts and versePool.ts need, and nothi
   const expected = [
   ['kanakadharaStotramTotal', kanakadharaStotram.verses.length, generated.kanakadharaStotramTotal],
   ['gopalaStotramTotal', gopalaStotram.verses.length, generated.gopalaStotramTotal],
+  ['lalitaSahasranamaTotal', lalitaSahasranama.verses.length, generated.lalitaSahasranamaTotal],
   ['adityaHridayamTotal', adityaHridayam.verses.length, generated.adityaHridayamTotal],
   ['shriSuktamTotal', shriSuktam.verses.length, generated.shriSuktamTotal],
   ['kalabhairavAshtakamTotal', kalabhairavAshtakam.verses.length, generated.kalabhairavAshtakamTotal],
@@ -227,6 +231,7 @@ test('verseCounts exports exactly what texts.ts and versePool.ts need, and nothi
   ['garudPuranReadingCount', garudPuranReadingCount, generated.garudPuranReadingCount],
   ['bhagavatamVerseCount', bhagavatamVerseCount, generated.bhagavatamVerseCount],
   ['bhagavatamReadingCount', bhagavatamReadingCount, generated.bhagavatamReadingCount],
+  ['bhagavatamSkandhaCount', bhagavatamSkandhaCount, generated.bhagavatamSkandhaCount],
   ['gayatriChalisaCounts', gayatriChalisaCounts, generated.gayatriChalisaCounts],
   ['hanumanAshtakTotal', hanumanAshtakTotal, generated.hanumanAshtakTotal],
   ['hanumanChalisaTotal', hanumanChalisaTotal, generated.hanumanChalisaTotal],

@@ -45,7 +45,7 @@ function basis(r: ObservanceRule): string {
   if (r.weekday !== undefined) parts.push(`wd:${r.weekday}`);
   if (r.relativeRule) parts.push('relative');
   if (r.punyaKaalAfterSunset) parts.push('punyaKaalAfterSunset');
-  if (r.pournamiNakshatra) parts.push('pournamiNakshatra');
+  if (r.id === 'thai-pusam') parts.push('matchesThaiPusam');
   return parts.join(' ');
 }
 

@@ -96,7 +96,7 @@ test.each(cases)('opens and bookmarks the saved Hindi story at compact width und
   expect(reading.findByType(Text).props.children).toBe(group.stories[index].verseRef);
   expect(texts).not.toContain('Read in Vedansh · श्रीमद्भागवत 8.3.32');
   act(() => reading.props.onPress());
-  expect(navigation.navigate).toHaveBeenLastCalledWith('BhagavatamReader', { chapter: 6, initialIndex: 2 });
+  expect(navigation.navigate).toHaveBeenLastCalledWith('StoryCitation', { screen: 'BhagavatamReader', params: { chapter: 6, initialIndex: 2 } });
   act(() => tree.root.findByType(BookmarkButton).props.onToggle());
   expect(bookmarks.bookmarks[0]).toMatchObject({ sourceId: KATHA_VACHAN, chapter: 4, verseIndex: index });
   act(() => tree.root.findByType(BookmarkButton).props.onToggle());

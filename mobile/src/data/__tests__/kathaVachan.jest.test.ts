@@ -14,12 +14,14 @@ test('the Granth index, all 93 saved locations and all 22 recitations match the 
   let recitations = 0;
   for (const summary of kathaChapters) {
     const group = getKathaChapter(summary.chapter);
+    const manuscript = require(`../katha-vachan/chapter-${String(summary.chapter).padStart(2, '0')}.json`);
     expect(group.stories).toHaveLength(summary.verseCount);
     expect(summary.firstStory).toBe(ids.length + 1);
     group.stories.forEach((story, verseIndex) => {
       ids.push(story.id);
       expect(story.titleHi).toBeTruthy();
-      expect(story.sourceUrl).toMatch(/^https:\/\//);
+      expect(story).not.toHaveProperty('sourceUrl');
+      expect(manuscript.stories[verseIndex].sourceUrl).toMatch(/^https:\/\//);
       expect(story.reference.length).toBeGreaterThan(8);
       expect(story.bodyHi).toHaveLength(story.verseRef ? 4 : 3);
       if (story.verseIndex !== undefined) {
@@ -46,7 +48,7 @@ test('mapped stories open real Vedansh passages and remaining references stay as
   const stories = kathaChapters.flatMap(({ chapter }) => getKathaChapter(chapter).stories);
   const mapped = stories.flatMap(story => kathaReading(story.id) ?? []);
   expect(mapped).toHaveLength(51);
-  for (const { label, destination: [screen, params] } of mapped) {
+  for (const { label, destination: { screen, params } } of mapped) {
     const ref = label.match(/\d+\.\d+(?:\.\d+)?/)?.[0];
     if (screen === 'BhagavatamReader') {
       expect(getBhagavatamVerseReference(params.chapter, params.initialIndex!)).toBe(ref);
@@ -64,7 +66,7 @@ test('mapped stories open real Vedansh passages and remaining references stay as
       expect(verses[params.initialIndex!].id).toBe(`bg-${ref!.replace('.', '-')}`);
     }
   }
-  expect(kathaReading('katha-88')?.destination).toEqual(['VishnuSahasranamaReader', { chapter: 1, initialIndex: 8 }]);
+  expect(kathaReading('katha-88')?.destination).toEqual({ screen: 'VishnuSahasranamaReader', params: { chapter: 1, initialIndex: 8 } });
   expect(kathaReading('katha-25')).toBeUndefined();
   expect(kathaReading('katha-59')).toBeUndefined();
   expect(stories.every(story => !/https?:|vedabase|लिंक किए गए पाठ|वेङ्कटेश्वर पाठ|आलोचनात्मक पाठ/i.test(story.reference))).toBe(true);

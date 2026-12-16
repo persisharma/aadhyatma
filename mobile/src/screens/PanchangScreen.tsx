@@ -1,4 +1,5 @@
 import { useObservanceScope } from '@/panchang/useObservanceScope';
+import { remainingRibbon } from '@/panchang/occasionSummary';
 import OccasionSection from '@/components/OccasionSection';
 import { isPreDawn } from '@/panchang/preDawn';
 import { useCivilToday } from '@/panchang/useCivilToday';
@@ -30,6 +31,7 @@ import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage, type Lang } from '@/data/gita/language';
 import { library } from '@/data/texts';
 import { buildEntryStartTarget, moreTabTarget } from '@/navigation/entryRoutes';
+import {CityTime} from '@/components/study/CalendarPanels';
 import LocationPickerModal from '@/components/LocationPickerModal';
 // Lazy: a sheet that only exists after a tap has no business on the launch
 // graph (`launchGraph.test.ts`), and `React.lazy` is the same treatment
@@ -207,6 +209,7 @@ export default function PanchangScreen({ route }: Props) {
   const calendarSwipeStart = useRef<{ x: number; y: number } | null>(null);
   const [calendarSystem, setCalendarSystem] = usePanchangCalendarSystem();
   const { location, isLoading: locationPending } = usePanchangLocation();
+  const [showClocks,setShowClocks]=useState(false);
   const [locationPickerVisible, setLocationPickerVisible] = useState(false);
   const {
     profile: kundaliProfile,
@@ -239,6 +242,7 @@ export default function PanchangScreen({ route }: Props) {
   const { muhurat: shareMd } = useMuhurat(selectedDate, calendarSystem, { live: false });
   const { share: sharePanchang, busy: shareBusy } = usePanchangShare();
   const occasion = useOccasionTimings(isFocused && panchangTab !== 'jyotish' ? selectedDate : null, calendarSystem);
+  const ribbonItems = ribbonTonight ? carryOver : remainingRibbon(observances, occasion.items, selectedDate);
   const shareUnavailable = shareBusy || !p || !shareMd || occasion.loading || occasion.error;
   const shareDay = useCallback(() => {
     if (!p || !shareMd || occasion.loading || occasion.error) return;
@@ -474,7 +478,7 @@ export default function PanchangScreen({ route }: Props) {
     const behind = sky ? (sky.tone === 'night' ? colors.skyNightLower : colors.skyDayLower) : colors.parchment;
     const locationChip = (
       <Pressable
-        onPress={() => setLocationPickerVisible(true)}
+        onPress={() => setShowClocks(true)}
         accessibilityRole="button"
         accessibilityLabel={contentByLang(lang, `स्थान: ${location.labelHi}`, `Location: ${location.labelEn}`)}
         hitSlop={8}
@@ -811,10 +815,10 @@ export default function PanchangScreen({ route }: Props) {
 
           {/* The day's observance (or last night's, before sunrise) above the
               fold — the व्रत और पर्व section below stays the full list. */}
-          {(ribbonTonight || observances.length > 0) && (
+          {ribbonItems.length > 0 && (
             <View style={{ marginTop: 8 }}>
               <ObservanceNowRibbon
-                items={ribbonTonight ? carryOver : observances}
+                items={ribbonItems}
                 tonight={ribbonTonight}
                 sunrise={p.sunrise}
                 tithiIndex={p.tithi.index}
@@ -823,7 +827,16 @@ export default function PanchangScreen({ route }: Props) {
             </View>
           )}
 
-          <OccasionSection presentation="summary" onOpenVrat={openVratOccasions} items={occasion.items} date={selectedDate} place={location.labelHi} placeEn={location.labelEn} error={occasion.error} onRetry={occasion.retry} />
+          <OccasionSection presentation="summary" summary={{
+            p, rows: observances, active: isFocused, place: contentByLang(lang, location.labelHi, location.labelEn),
+            onDetail: openObservanceDetail,
+            onKatha: (rule, date) => {
+              // Compute month-specific readings only for an explicit tap, as in detail.
+              const id = occurrenceKathaId(rule, date, location);
+              if (id && (require('@/panchang/kathaContent') as typeof import('@/panchang/kathaContent')).getKathaContent(id)) openKatha(id);
+              else openObservanceDetail(rule.id, date);
+            },
+          }} onOpenVrat={openVratOccasions} items={occasion.items} date={selectedDate} place={location.labelHi} placeEn={location.labelEn} error={occasion.error} onRetry={occasion.retry} />
 
           {extraReading && (
             <Pressable accessibilityRole="button" testID="supplementary-katha" onPress={() => openKatha(extraReading.id)}
@@ -1005,6 +1018,7 @@ export default function PanchangScreen({ route }: Props) {
           )}
         </ScrollView>
       </SafeAreaView>
+      {showClocks && <CityTime close={()=>setShowClocks(false)} change={()=>{setShowClocks(false);setLocationPickerVisible(true)}}/>}
       <LocationPickerModal visible={locationPickerVisible} onClose={() => setLocationPickerVisible(false)} />
       {lensSheetVisible && (
         <React.Suspense fallback={null}>

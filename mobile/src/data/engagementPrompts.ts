@@ -1,4 +1,6 @@
 import { INSTAGRAM_URL } from '@/data/shareLinks';
+import type { Lang } from '@/data/gita/language';
+import { pick } from '@/utils/localize';
 
 /** Owner controls. Change a campaign ID and deliver the bundle to re-arm it once.
  * Keep an ID stable between campaigns; never use an app version or a timestamp here.
@@ -15,6 +17,18 @@ export const ENGAGEMENT_PROMPTS = {
 
 export type SocialPlatform = 'instagram' | 'facebook';
 export const SOCIAL_PLATFORMS: readonly SocialPlatform[] = ['instagram', 'facebook'];
+
+export function socialPlatformName(platform: SocialPlatform): string {
+  return platform === 'instagram' ? 'Instagram' : 'Facebook';
+}
+
+export function socialFollowLabel(lang: Lang, platform: SocialPlatform): string {
+  const name = socialPlatformName(platform);
+  return pick(lang, {
+    hi: `${name} पर फ़ॉलो करें`, en: `Follow on ${name}`, gu: `${name} પર ફૉલો કરો`,
+    kn: `${name} ನಲ್ಲಿ ಫಾಲೋ ಮಾಡಿ`, mr: `${name} वर फॉलो करा`, te: `${name}లో ఫాలో చేయండి`,
+  });
+}
 
 /** HTTPS opens the installed app or browser, without new native scheme queries. */
 export function socialPageUrl(platform: SocialPlatform): string | null {

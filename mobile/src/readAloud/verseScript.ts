@@ -16,7 +16,7 @@
  */
 
 import type { Lang } from '@/data/gita/language';
-import { commentaryByLang, meaningByLang, verseLinesByLang } from '@/utils/localize';
+import { commentaryByLang, verseMeaningByLang, meaningByLang, verseLinesByLang } from '@/utils/localize';
 import { prepareForSpeech } from './pronounce';
 import type { ReadableVerse } from './verseAdapter';
 
@@ -27,10 +27,13 @@ export type ReadAloudChunk = {
   id: string;
   text: string;
   part: SpokenPart;
+  language?: Lang;
 };
 
 export type BuildScriptOptions = {
   readMeaning: boolean;
+  /** Exact text selected by the page, including its per-verse fallback. */
+  resolvedMeaning?: string;
   readCommentary: boolean;
   /** Hard ceiling per utterance. Android's `speak()` throws above ~4000 chars. */
   maxChars: number;
@@ -119,7 +122,7 @@ export function buildVerseScript(
   if (verse.kind === 'prose') {
     // The katha body IS the text, so it is 'verse' and must not sit behind readMeaning —
     // gating it there would make every katha page silent.
-    const body = commentaryByLang(lang, verse.bodyHi, verse.bodyEn);
+    const body = commentaryByLang(lang, verse.bodyHi, verse.bodyEn, verse.nativeBody);
     for (const paragraph of body) push('verse', paragraph);
     return chunks;
   }
@@ -131,15 +134,13 @@ export function buildVerseScript(
   if (opts.readMeaning) {
     // Authored native meanings are passed through, so gu/kn speak the verified
     // Gujarati/Kannada prose the page shows rather than a re-scripted fallback.
-    push(
+    if (opts.resolvedMeaning !== undefined) push('meaning', opts.resolvedMeaning);
+    else push(
       'meaning',
-      meaningByLang(lang, verse.meaningHi, verse.meaningEn, {
-        gu: verse.meaningGu,
-        kn: verse.meaningKn,
-      })
+      verseMeaningByLang(lang, verse)
     );
     if (verse.extraHi || verse.extraEn) {
-      push('meaning', meaningByLang(lang, verse.extraHi ?? '', verse.extraEn ?? ''));
+      push('meaning', meaningByLang(lang, verse.extraHi ?? '', verse.extraEn ?? '', verse.extraNative));
     }
   }
 

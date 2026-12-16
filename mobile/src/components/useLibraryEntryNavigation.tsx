@@ -1,20 +1,28 @@
-import { useState } from 'react';
-import ResumeReadingSheet from '@/components/ResumeReadingSheet';
-import { useResumeSheetCoverage } from '@/components/useResumeSheetCoverage';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import EntryResumeSheet from '@/components/EntryResumeSheet';
 import { useNewContent } from '@/contexts/NewContentContext';
 import { useReadingProgress } from '@/contexts/ReadingProgressContext';
 import type { LibraryEntry } from '@/data/texts';
-import { isChapteredEntry, navigateToEntryStart, navigateToProgress } from '@/navigation/entryRoutes';
-import { formatLocation } from '@/utils/formatLocation';
+import { navigateToEntryStart } from '@/navigation/entryRoutes';
 
-type Navigation = Parameters<typeof navigateToEntryStart>[0];
+type Navigation = Parameters<typeof navigateToEntryStart>[0] & {
+  isFocused?: () => boolean;
+  addListener?: (event: 'blur', listener: () => void) => () => void;
+};
 
 export function useLibraryEntryNavigation(navigation: Navigation) {
-  const { getProgress, clearProgress, clearChapterProgress, isLoading } = useReadingProgress();
+  const { getProgress, isLoading, loadState } = useReadingProgress();
   const { markSeen } = useNewContent();
   const [pendingEntry, setPendingEntry] = useState<LibraryEntry | null>(null);
 
-  const openEntry = (entry: LibraryEntry) => {
+  const waiting = useRef<LibraryEntry | null>(null);
+  const loading = loadState === 'loading' || loadState === 'retrying';
+  const openEntry = useCallback((entry: LibraryEntry) => {
+    // Never choose page one while a saved position is still being read.
+    // On read failure preserve the existing protected reader/retry path.
+    const defer = loading && entry.category !== 'theerth' && entry.category !== 'japam';
+    waiting.current = defer ? entry : null;
+    if (defer) return;
     const progress = isLoading ? undefined : getProgress(entry.id);
     if (progress && progress.verseIndex > 0) {
       setPendingEntry(entry);
@@ -22,45 +30,21 @@ export function useLibraryEntryNavigation(navigation: Navigation) {
     }
     markSeen(entry.id);
     navigateToEntryStart(navigation, entry);
-  };
+  }, [loading, isLoading, getProgress, markSeen, navigation]);
 
-  const pendingProgress = pendingEntry ? getProgress(pendingEntry.id) : undefined;
-  const location = pendingProgress ? formatLocation(pendingProgress) : null;
-  const resumeCoverage = useResumeSheetCoverage(pendingEntry, pendingProgress, navigation, () => {
-    if (pendingEntry) markSeen(pendingEntry.id);
-    setPendingEntry(null);
-  });
+  useEffect(() => navigation.addListener?.('blur', () => { waiting.current = null; }), [navigation]);
+  useEffect(() => {
+    if (loading || !waiting.current) return;
+    const entry = waiting.current;
+    waiting.current = null;
+    if (navigation.isFocused?.() !== false) openEntry(entry);
+  }, [loading, navigation, openEntry]);
 
-  const resumeSheet = pendingEntry && pendingProgress && location && (
-    <ResumeReadingSheet
-      visible
-      titleHi={pendingEntry.nameHi}
-      titleEn={pendingEntry.nameEn}
-      locationHi={location.hi}
-      locationEn={location.en}
-      onResume={() => {
-        const progress = pendingProgress;
-        markSeen(pendingEntry.id);
-        setPendingEntry(null);
-        navigateToProgress(navigation, progress);
-      }}
-      onStartOver={() => {
-        const entry = pendingEntry;
-        const progress = pendingProgress;
-        markSeen(entry.id);
-        setPendingEntry(null);
-        if (isChapteredEntry(entry) && progress?.chapter != null) {
-          // Reset only the chapter being resumed; keep sibling chapters'
-          // bookmarks, and land back on the subsection list via the reader.
-          clearChapterProgress(entry.id, progress.chapter);
-          navigateToProgress(navigation, { ...progress, verseIndex: 0 });
-        } else {
-          clearProgress(entry.id);
-          navigateToEntryStart(navigation, entry);
-        }
-      }}
-      onDismiss={() => setPendingEntry(null)}
-      {...resumeCoverage}
+  const resumeSheet = pendingEntry && (
+    <EntryResumeSheet
+      entry={pendingEntry}
+      navigation={navigation}
+      onClose={() => setPendingEntry(null)}
     />
   );
 

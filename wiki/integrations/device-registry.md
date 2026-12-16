@@ -26,7 +26,23 @@ backward-compatible `deviceIds` array remains the durable push-address input.
 
 `DeviceHeartbeat` stores one row per `(installId, dayKey)`. A same-day
 permission/alarm change updates that row. The install ID is opaque and stable
-per app installation; it is not an account, OS identifier, or identity claim.
+per app installation; it is not an account or identity claim.
+
+### Install identity and retention
+
+The registrar and heartbeat share one pending `getInstallId` lookup. Existing
+AsyncStorage IDs survive updates. Optional native modules are checked before
+use. iOS Keychain recovery after uninstall is best effort. Fresh Android
+installs can derive an ID from the app-scoped seed. An upgraded Android app
+keeps its old ID and sends the derived handle as `androidAlias` on heartbeat.
+The raw seed is not transmitted. Both handles are device identifiers.
+
+Use `backend/ops/analytics.sql`, not raw distinct IDs, for funnel counts.
+The first alias links legacy and reinstall activity for reporting only; it
+does not reassign a push token. The link requires a successful heartbeat
+before uninstall. The 30-day prune preserves first-seen days and aliases in
+`AnalyticsInstall`. Follow `backend/ops/retention.md` for migration and cron
+rollout. Older deleted history is not recoverable.
 
 ## Operational contract
 

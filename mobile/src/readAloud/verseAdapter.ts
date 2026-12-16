@@ -10,6 +10,9 @@
  * crash.
  */
 
+import { commentaryByLang, verseLinesByLang } from '../utils/localize';
+import { regionalBody, type RegionalBody } from '../utils/regionalMeanings';
+
 /** A verse (or prose section) reduced to the fields speech cares about. */
 export type ReadableVerse =
   | {
@@ -22,17 +25,21 @@ export type ReadableVerse =
       meaningEn: string;
       meaningGu?: string;
       meaningKn?: string;
+      meaningMr?: string;
+      meaningTe?: string;
       commentaryHi?: readonly string[];
       commentaryEn?: readonly string[];
       /** Sanskar `vidhiHi`/`vidhiEn` — ritual instructions, spoken with the meaning. */
       extraHi?: string;
       extraEn?: string;
+      extraNative?: import('@/utils/localize').NativeMeaning;
     }
   | {
       kind: 'prose';
       /** Vrat-katha body paragraphs — the section *is* the text. */
       bodyHi: readonly string[];
       bodyEn: readonly string[];
+      nativeBody?: RegionalBody;
     };
 
 function isRecord(v: unknown): v is Record<string, unknown> {
@@ -67,7 +74,24 @@ export function toReadableVerse(item: unknown): ReadableVerse | null {
     const bodyHi = stringArray(item.bodyHi);
     const bodyEn = stringArray(item.bodyEn);
     if (bodyHi.length === 0 && bodyEn.length === 0) return null;
-    return { kind: 'prose', bodyHi, bodyEn };
+    const nativeBody = regionalBody(item, bodyHi, bodyEn);
+    for (const [lang, key] of [['gu', 'bodyGu'], ['kn', 'bodyKn'], ['mr', 'bodyMr'], ['te', 'bodyTe']] as const) {
+      const existing = stringArray(item[key]);
+      if (existing.length) nativeBody[lang] = existing;
+    }
+    // Saptah alternates narration and recitation. Resolve each block exactly
+    // as the page does so a prose translation cannot replace a shloka.
+    const blocks = item.blocks;
+    if (Array.isArray(blocks) && blocks.length && blocks.every(block =>
+      isRecord(block) && (block.kind === 'shloka' || block.kind === 'narration')
+      && Array.isArray(block.hi) && Array.isArray(block.en))) {
+      for (const lang of ['gu', 'kn', 'mr', 'te'] as const) {
+        nativeBody[lang] = blocks.flatMap(block => block.kind === 'shloka'
+          ? verseLinesByLang(lang, block.hi, block.en)
+          : commentaryByLang(lang, block.hi, block.en));
+      }
+    }
+    return { kind: 'prose', bodyHi, bodyEn, ...(Object.keys(nativeBody).length ? { nativeBody } : {}) };
   }
 
   // Devanagari lines live under `sanskrit` (Gita, stotrams) or `lines` (everything else).
@@ -92,9 +116,17 @@ export function toReadableVerse(item: unknown): ReadableVerse | null {
     meaningEn: str(item.meaningEn),
     meaningGu: optionalStr(item.meaningGu),
     meaningKn: optionalStr(item.meaningKn),
+    meaningMr: optionalStr(item.meaningMr),
+    meaningTe: optionalStr(item.meaningTe),
     commentaryHi: 'commentaryHi' in item ? stringArray(item.commentaryHi) : undefined,
     commentaryEn: 'commentaryEn' in item ? stringArray(item.commentaryEn) : undefined,
     extraHi: optionalStr(item.vidhiHi),
     extraEn: optionalStr(item.vidhiEn),
+    ...(item.vidhiGu || item.vidhiKn || item.vidhiMr || item.vidhiTe ? {
+      extraNative: {
+        gu: optionalStr(item.vidhiGu), kn: optionalStr(item.vidhiKn),
+        mr: optionalStr(item.vidhiMr), te: optionalStr(item.vidhiTe),
+      },
+    } : {}),
   };
 }

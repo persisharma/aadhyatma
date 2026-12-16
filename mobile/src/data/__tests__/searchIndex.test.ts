@@ -1,9 +1,15 @@
+import { completedEdition, hasRegionalEdition } from '../../../scripts/regionalEditions';
+import { regionalMeanings } from '../../utils/regionalMeanings';
+import { transliterateDevanagari } from '../../utils/transliterate';
+import { MatchRank, normalize } from '../searchNormalize';
 import { getKathaLibrary } from '../../panchang/vratCatalog';
 import assert from 'node:assert/strict';
 
 import { deities } from '../deities';
 import { library } from '../texts';
-import { BHAGAVATAM_ID, bhagavatamChaptersManifest, getBhagavatamChapter } from '../bhagavatam';
+import { BHAGAVATAM_ID, bhagavatamSelections, bhagavatamVerseCount, getBhagavatamChapter, getBhagavatamVerseReference } from '../bhagavatam';
+import { getRamcharitmanasChapter, ramcharitmanasChaptersManifest } from '../ramcharitmanas';
+import { verseLinesByLang } from '../../utils/localize';
 import { findVerse } from '../versePool';
 import { buildEntryStartTarget, buildProgressTarget } from '../../navigation/entryRoutes';
 import { readingLinks } from '../readingLinks';
@@ -20,13 +26,13 @@ const index = getSearchIndex();
 
 {
   const entry = library.find(row => row.id === BHAGAVATAM_ID)!;
-  assert.equal(entry.verseCount, 18);
-  assert.equal(bhagavatamChaptersManifest.length, 6);
+  assert.equal(entry.verseCount, bhagavatamVerseCount);
+  assert.equal(bhagavatamSelections.length, 6);
   const rows = index.verses.filter(row => row.sourceId === BHAGAVATAM_ID);
   assert.equal(rows.length, 18);
   assert.equal(new Set(rows.map(row => row.labelEn)).size, 18);
   assert.deepEqual(buildEntryStartTarget(entry), { screen: 'BhagavatamChapters', params: {} });
-  for (const reading of bhagavatamChaptersManifest) {
+  for (const reading of bhagavatamSelections) {
     getBhagavatamChapter(reading.chapter).verses.forEach((verse, verseIndex) => {
       assert.equal(findVerse(BHAGAVATAM_ID, verseIndex, reading.chapter)?.labelEn, `Shloka ${verse.scriptureRef}`);
       assert.equal(verse.sanskrit.length, verse.transliteration.length);
@@ -40,6 +46,11 @@ const index = getSearchIndex();
   assert.ok(sudama);
   assert.deepEqual(buildProgressTarget(sudama), { screen: 'BhagavatamReader', params: { chapter: 3, initialIndex: 1 } });
   assert.equal(getBhagavatamChapter(3).verses[sudama.verseIndex].scriptureRef, '10.81.5');
+  const lastCanto = runSearch('१२.१३.२३', index).verses.find(hit => hit.entry.sourceId === BHAGAVATAM_ID)?.entry;
+  assert.ok(lastCanto);
+  assert.equal(getBhagavatamVerseReference(lastCanto.chapter, lastCanto.verseIndex), '12.13.23');
+  assert.equal(findVerse(BHAGAVATAM_ID, lastCanto.verseIndex, lastCanto.chapter)?.labelEn, 'Shloka 12.13.23');
+
 }
 
 // Poet titles and exact doha wording remain discoverable with the correct page.
@@ -85,6 +96,21 @@ for (const [query, sourceId] of [['Kabir', 'kabir-bhakti-dohe'], ['Rahim', 'rahi
       `library entry '${id}' has zero verse entries in the search index — ` +
         `add a new branch in searchIndex.buildVerseEntries() for its shape`
     );
+  }
+}
+
+// Regional title spellings are individual fields so they rank as exact matches.
+{
+  const ghaunlo = getKathaLibrary().find(k => k.id === 'bol-choth-ghaunlo-katha')!;
+  for (const query of [...ghaunlo.titleAliases!, ghaunlo.titleGu!, ghaunlo.titleKn!, ghaunlo.titleHi, ghaunlo.titleEn]) {
+    const [first] = runSearch(query, index).sections;
+    assert.equal(first?.entry.sourceId, 'katha:' + ghaunlo.id, query);
+    assert.equal(first.rank, MatchRank.EXACT, query);
+  }
+  for (const query of ['Bahula', 'बहुला']) {
+    const [first] = runSearch(query, index).sections;
+    assert.equal(first?.entry.sourceId, 'katha:bahula-chauth-katha', query);
+    assert.equal(first.rank, MatchRank.PREFIX, query);
   }
 }
 
@@ -286,6 +312,49 @@ for (const [query, sourceId] of [['Kabir', 'kabir-bhakti-dohe'], ['Rahim', 'rahi
   assert.equal(chalisaVerses[0]!.chapter, undefined);
 }
 
+// Manas uses part numbers as reader chapters. The same stanza numbers recur
+// across Kands and Sundarkand has its own, independent reader.
+{
+  const sourceId = 'ramcharitmanas';
+  const hits = index.verses.filter(v => v.sourceId === sourceId);
+  assert.equal(hits.length, 6161);
+  let cursor = 0;
+  for (const part of ramcharitmanasChaptersManifest) {
+    const { chapter } = part;
+    getRamcharitmanasChapter(chapter).verses.forEach((verse, initialIndex) => {
+      const hit = hits[cursor++];
+      assert.equal(hit.firstLineHi, verse.lines[0]);
+      assert.equal(hit.labelEn, `${part.titleEn.split(' · ')[0]} · ${verse.labelEn}`);
+      assert.deepEqual(buildProgressTarget(hit), {
+        screen: 'RamcharitmanasReader', params: { chapter, initialIndex },
+      });
+    });
+  }
+  assert.equal(cursor, hits.length);
+  for (const [chapter, initialIndex, query] of [
+    [22, 55, 'गौतम नारि श्राप बस'],
+    [53, 50, 'भरतहि बिसरेउ पितु मरन'],
+    [74, 63, 'फल भारन नमि बिटप'],
+    [78, 63, 'नीलोत्पल तन स्याम'],
+    [81, 53, 'नाम पाहरू दिवस निसि'],
+    [93, 64, 'मोहि सिखावत ग्यान'],
+    [109, 83, 'पुण्यं पापहरं सदा'],
+    [109, 83, 'punyam papaharam'],
+    [109, 83, 'परम निर्मल प्रेम रूपी जल'],
+  ] as const) {
+    const v = getRamcharitmanasChapter(chapter).verses[initialIndex];
+    const aliases = (['en', 'gu', 'kn', 'te'] as const).map(lang =>
+      verseLinesByLang(lang, v.lines, v.linesEn, v.labelHi)[0]);
+    for (const text of [query, ...aliases]) {
+      const hit = runSearch(text, index).verses.find(h => h.entry.sourceId === sourceId)?.entry;
+      assert.ok(hit, text);
+      assert.deepEqual(buildProgressTarget(hit), {
+        screen: 'RamcharitmanasReader', params: { chapter, initialIndex },
+      }, text);
+    }
+  }
+}
+
 // Vālmīki Rāmāyaṇa verses are searchable in Devanagari and in IAST, and every
 // hit carries the kāṇḍa as `chapter` so the result row can route into the
 // chaptered reader (RULEBOOK §8 Path A).
@@ -394,4 +463,60 @@ for (const [query, sourceId] of [['Kabir', 'kabir-bhakti-dohe'], ['Rahim', 'rahi
 for (const [query, id] of [['Ganesh Atharvashirsha', 'ganesh-atharvashirsha'], ['Katha Library', 'katha-library']]) {
   assert.ok(runSearch(query, index).sections.some((hit) => hit.entry.sourceId === id));
   assert.equal(index.verses.some((verse) => verse.sourceId === id), false);
+}
+
+for (const query of ['મનને નિર્મળ', 'ಮನಸ್ಸನ್ನು ನಿರ್ಮಲಗೊಳಿಸಿ', 'मनाचा आरसा उजळून', 'మనసనే అద్దాన్ని']) {
+  const hit = runSearch(query, index).verses.find(row => row.entry.sourceId === 'hanuman-chalisa');
+  assert.equal(hit?.entry.verseIndex, 0, query);
+}
+
+for (const query of ['ગણપતિના શરણે', 'ಗಣಪತಿಯ ಮೊರೆ', 'गणरायाला शरण', 'గణపతిని శరణు']) {
+  const hit = runSearch(query, index).verses.find(row => row.entry.sourceId === 'ganesh-sharanam');
+  assert.equal(hit?.entry.verseIndex, 0, query);
+}
+
+// Medha Suktam appears in the third chapter. A meaning hit must reopen the
+// exact passage, even when another chapter uses the same local verse index.
+for (const query of ['કમળની માળા પહેરેલા', 'ಕಮಲದ ಮಾಲೆ ಧರಿಸಿದ', 'कमळांच्या माळा घातलेले', 'తామరపూల దండలు ధరించిన']) {
+  const hit = runSearch(query, index).verses.find(row => row.entry.sourceId === 'saraswati-stotram');
+  assert.equal(hit?.entry.chapter, 3, query);
+  assert.equal(hit?.entry.verseIndex, 1, query);
+}
+
+// The two library routes share a text but must keep distinct search destinations.
+for (const query of ['હૃદયના કુંજમાં', 'ಹೃದಯದ ಕುಂಜದಲ್ಲಿ', 'माझ्या हृदयकुंजात', 'నా హృదయవనంలో']) {
+  const { verses } = runSearch(query, index);
+  for (const id of ['ram-stuti', 'ram-aarti']) {
+    const hit = verses.find(row => row.entry.sourceId === id);
+    assert.equal(hit?.entry.chapter, 1, id + ' ' + query);
+    assert.equal(hit?.entry.verseIndex, 5, id + ' ' + query);
+  }
+}
+
+// Use the actual edition and the exact chapter-local position. A matching
+// phrase in a different verse must not hide a dropped adapter field.
+for (const { id, status, verseCount } of library) {
+  if (status !== 'active' || !hasRegionalEdition(id, verseCount)) continue;
+  const edition = completedEdition(id);
+  assert.ok(edition, id);
+  assert.equal(edition.verses.length, verseCount, id);
+  const hits = index.verses.filter(v => v.sourceId === id);
+  const offsets = new Map<number | undefined, number>();
+  for (const verse of edition.verses) {
+    const chapter = 'chapter' in verse ? verse.chapter : undefined;
+    const offset = offsets.get(chapter) ?? 0;
+    offsets.set(chapter, offset + 1);
+    const hit = hits.find(v => v.chapter === chapter && v.verseIndex === offset);
+    assert.ok(hit, id + '/' + verse.id);
+    const regional = regionalMeanings(verse);
+    for (const [lang, key] of [
+      ['gu', 'meaningGu'], ['kn', 'meaningKn'], ['mr', 'meaningMr'], ['te', 'meaningTe'],
+    ] as const) {
+      const label = id + '/' + verse.id + ' ' + lang;
+      const meaning = regional[key];
+      assert.ok(meaning, label);
+      assert.notEqual(meaning, transliterateDevanagari(verse.meaningHi, lang), label);
+      assert.ok(hit.fieldsNorm.includes(normalize(meaning)), label);
+    }
+  }
 }

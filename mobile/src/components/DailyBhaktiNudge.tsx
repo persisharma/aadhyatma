@@ -213,8 +213,8 @@ export default function DailyBhaktiNudge({
 
   const copy = nudgeCopy(kind, lang, prefs.times);
   if (kind === 'widget' && offered.length === 1 && offered[0] === 'verse') {
-    copy.title = pick(lang, { hi: 'होम स्क्रीन पर श्लोक', en: 'A verse on your Home Screen', gu: 'હોમ સ્ક્રીન પર શ્લોક', kn: 'ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ ಶ್ಲೋಕ', mr: 'होम स्क्रीनवर श्लोक', te: 'హోమ్ స్క్రీన్‌పై శ్లోకం' });
-    copy.subtitle = pick(lang, { hi: 'श्लोक विजेट जोड़ें', en: 'Add the daily verse widget', gu: 'શ્લોક વિજેટ ઉમેરો', kn: 'ಶ್ಲೋಕದ ವಿಜೆಟ್ ಸೇರಿಸಿ', mr: 'श्लोक विजेट जोडा', te: 'శ్లోకం విడ్జెట్ జోడించండి' });
+    copy.title = pick(lang, { hi: 'होम स्क्रीन पर श्लोक', en: 'A verse on your Home Screen', gu: 'હોમ સ્ક્રીન પર શ્લોક', kn: 'ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ ಶ್ಲೋಕ', mr: 'होम स्क्रीनवर श्लोक', te: 'హోమ్ స్క్రీన్‌పై శ్లోకం' });
+    copy.subtitle = pick(lang, { hi: 'श्लोक विजेट जोड़ें', en: 'Add the daily verse widget', gu: 'શ્લોક વિજેટ ઉમેરો', kn: 'ಶ್ಲೋಕದ ವಿಜೆಟ್ ಸೇರಿಸಿ', mr: 'श्लोक विजेट जोडा', te: 'శ్లోకం విడ్జెట్ జోడించండి' });
   }
   if (home && kind === 'reminder') copy.action = pick(lang, { hi: 'सेट करें', en: 'Set up', gu: 'સેટ કરો', kn: 'ಹೊಂದಿಸಿ', mr: 'सेट करा', te: 'సెట్ చేయండి' });
   const widgetKind = isWidgetNudge(kind);
@@ -254,7 +254,7 @@ export default function DailyBhaktiNudge({
           hi: 'श्लोक और पंचांग विजेट जोड़ें',
           en: 'Add the verse and Panchang widgets',
           gu: 'શ્લોક અને પંચાંગ વિજેટ ઉમેરો',
-          kn: 'ಶ್ಲೋಕ ಮತ್ತು ಪಂಚಾಂಗ ವಿಜೆಟ್‌ಗಳನ್ನು ಸೇರಿಸಿ',
+          kn: 'ಶ್ಲೋಕ ಮತ್ತು ಪಂಚಾಂಗ ವಿಜೆಟ್‌ಗಳನ್ನು ಸೇರಿಸಿ',
           mr: 'श्लोक आणि पंचांग विजेट जोडा',
           te: 'శ్లోకం & పంచాంగం విడ్జెట్‌లను జోడించండి',
         })
@@ -280,7 +280,7 @@ export default function DailyBhaktiNudge({
               hi: 'दैनिक श्लोक स्मरण चालू करें',
               en: 'Turn on the daily verse reminder',
               gu: 'દૈનિક શ્લોક સ્મરણ ચાલુ કરો',
-              kn: 'ದೈನಿಕ ಶ್ಲೋಕ ಸ್ಮರಣೆ ಆನ್ ಮಾಡಿ',
+              kn: 'ದೈನಿಕ ಶ್ಲೋಕ ಸ್ಮರಣೆ ಆನ್ ಮಾಡಿ',
               mr: 'दैनिक श्लोक स्मरण सुरू करा',
               te: 'దైనిక శ్లోక స్మరణ ఆన్ చేయండి',
             });
@@ -611,7 +611,7 @@ export function WidgetHowToBody({
               hi: 'आज का श्लोक',
               en: 'Today’s verse',
               gu: 'આજનો શ્લોક',
-              kn: 'ಇಂದಿನ ಶ್ಲೋಕ',
+              kn: 'ಇಂದಿನ ಶ್ಲೋಕ',
               mr: 'आजचा श्लोक',
               te: 'ఈరోజు శ్లోకం',
             })}

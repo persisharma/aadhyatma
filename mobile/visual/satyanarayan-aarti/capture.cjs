@@ -20,7 +20,7 @@ const server = http.createServer((req, res) => {
   await new Promise(resolve => server.listen(8768, '127.0.0.1', resolve));
   const browser = await chromium.launch({ headless: true, ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}) });
   try {
-    for (const lang of ['hi', 'en', 'gu', 'kn']) {
+    for (const lang of ['hi', 'en', 'gu', 'kn', 'mr', 'te']) {
       for (const width of [320, 390]) {
       for (const size of ['M', 'L']) {
         for (const page of [0, 2, 4, 8]) {
@@ -36,13 +36,19 @@ const server = http.createServer((req, res) => {
           const group = await tab.getByTestId('reader-control-group').boundingBox();
           const trailing = await tab.getByTestId('reader-control-trailing').boundingBox();
           if (!group || !trailing) throw new Error('Missing reader controls');
+          const leading = await tab.getByTestId('reader-control-leading-size').boundingBox();
+          if (!leading || leading.x < 0) throw new Error('Missing or clipped auto-slide control');
+          const leftGap = group.x - (leading.x + leading.width);
+          const lowerGap = leading.y - (group.y + group.height);
+          if (leftGap < 23 && lowerGap < 23) throw new Error('Auto-slide overlaps language controls');
+          if (trailing.x - (leading.x + leading.width) < 23) throw new Error('Reader controls overlap');
           const horizontalGap = trailing.x - (group.x + group.width);
           const verticalGap = trailing.y - (group.y + group.height);
           if (horizontalGap < 23 || trailing.y >= group.y + group.height) {
             if (verticalGap < 23) throw new Error(`Control hit areas overlap: ${JSON.stringify({group,trailing})}`);
           }
           if (trailing.x < 0 || trailing.x + trailing.width > width) throw new Error('Trailing control outside viewport');
-          fs.writeFileSync(path.join(output, `${lang}-${size}-${width}-${page}.json`), JSON.stringify({group,trailing,horizontalGap,verticalGap}));
+          fs.writeFileSync(path.join(output, `${lang}-${size}-${width}-${page}.json`), JSON.stringify({group,leading,trailing,horizontalGap,verticalGap}));
           await tab.screenshot({ path: path.join(output, `${lang}-${size}-${width}-${page}.png`) });
           fs.writeFileSync(path.join(output, `${lang}-${size}-${width}-${page}.txt`), await tab.locator('body').innerText());
           await tab.close();

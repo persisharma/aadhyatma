@@ -88,3 +88,23 @@ test.each(['hi', 'en', 'gu', 'kn'] as const)('renders Gita 1.1 with its meaning 
   assert.doesNotMatch(renderedText, /\(टिप्पणी प0 \d+(?:\.\d+)?\)/);
   act(() => tree!.unmount());
 });
+
+test('continuous reading and focus retain the visible verse when returning to pages',async()=>{
+ let tree!:TestRenderer.ReactTestRenderer;
+ await act(async()=>{tree=TestRenderer.create(<GitaLanguageProvider initialLang="en"><ShareProvider><GitaReaderScreen navigation={navigation} route={route}/></ShareProvider></GitaLanguageProvider>)});
+ const press=(id:string)=>act(()=>tree.root.findByProps({testID:id}).props.onPress());
+ const mode=(index:number)=>act(()=>tree.root.findAll(n=>n.props.items?.[0]==='Paged'&&typeof n.props.choose==='function')[0].props.choose(index));
+ press('reading-options');
+ mode(1);
+ press('reader-focus');
+ const list=tree.root.findByProps({testID:'continuous-verses'});
+ act(()=>list.props.onViewableItemsChanged({viewableItems:[{index:3}]}));
+ press('exit-focus');
+ expect(tree.root.findByProps({testID:'gita-jump-trigger'}).props.current).toBe(4);
+ press('reading-options');
+ mode(0);
+ press('reader-focus');
+ press('exit-focus');
+ expect(tree.root.findByProps({testID:'gita-jump-trigger'}).props.current).toBe(4);
+ act(()=>tree.unmount());
+});

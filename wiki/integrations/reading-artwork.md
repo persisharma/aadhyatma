@@ -1,8 +1,8 @@
 ---
 title: Reading artwork on R2
 type: integration
-sources: [mobile/assets/garud-puran/index.ts, scripts/verify-artwork-corrections.mjs, mobile/src/data/__tests__/artworkDelivery.jest.test.ts, mobile/src/screens/DailyBhaktiScreen.tsx, mobile/src/data/backgroundAsset.ts, mobile/src/data/backgroundAssetManifest.json, mobile/src/data/readerIllustrationAsset.ts, mobile/src/data/readerIllustrationManifest.json, mobile/src/data/readerIllustrationAliases.json, mobile/src/data/artworkAsset.ts, mobile/src/data/assetManifest.ts, mobile/src/data/backgrounds.ts, mobile/src/data/kathaBackgrounds.ts, mobile/src/utils/backgroundAssetCache.ts, mobile/src/components/CachedArtwork.tsx, mobile/src/components/BackgroundArtwork.tsx, mobile/src/components/BackgroundLayer.tsx, mobile/src/components/ReadingArtwork.tsx, mobile/src/components/ReadingBanner.tsx, mobile/src/components/readingBannerFrames.json, mobile/src/components/ProseReadingCard.tsx, mobile/src/components/ProseParagraph.tsx, scripts/prepare-reading-backgrounds.mjs, scripts/prepare-reader-illustrations.mjs, scripts/upload-r2-assets.mjs, docs/content-parity/reader-illustrations-art-style.md, docs/content-parity/reader-illustration-style3-prompt.md]
-last_verified_date: 2026-11-11
+sources: [mobile/src/data/devotionalScenes.ts, mobile/src/data/devotionalShareArt.ts, mobile/assets/garud-puran/index.ts, scripts/verify-artwork-corrections.mjs, mobile/src/data/__tests__/artworkDelivery.jest.test.ts, mobile/src/screens/DailyBhaktiScreen.tsx, mobile/src/data/backgroundAsset.ts, mobile/src/data/backgroundAssetManifest.json, mobile/src/data/readerIllustrationAsset.ts, mobile/src/data/readerIllustrationManifest.json, mobile/src/data/readerIllustrationAliases.json, mobile/src/data/artworkAsset.ts, mobile/src/data/assetManifest.ts, mobile/src/data/backgrounds.ts, mobile/src/data/kathaBackgrounds.ts, mobile/src/utils/backgroundAssetCache.ts, mobile/src/components/CachedArtwork.tsx, mobile/src/components/BackgroundArtwork.tsx, mobile/src/components/BackgroundLayer.tsx, mobile/src/components/ReadingArtwork.tsx, mobile/src/components/ReadingBanner.tsx, mobile/src/components/readingBannerFrames.json, mobile/src/components/ProseReadingCard.tsx, mobile/src/components/ProseParagraph.tsx, scripts/prepare-reading-backgrounds.mjs, scripts/prepare-reader-illustrations.mjs, scripts/upload-r2-assets.mjs, docs/content-parity/reader-illustrations-art-style.md, docs/content-parity/reader-illustration-style3-prompt.md]
+last_verified_date: 2026-12-13
 confidence: high
 status: current
 ---
@@ -288,3 +288,7 @@ validation returned HTTP 200 and the complete matching SHA-256 for the 94,904-by
 This historical host probe narrowed the failure to simulator/network setup. The later
 October 11 native follow-up above establishes its trust-chain cause and successful in-app
 transport. Diagnostic source and result: `docs/evaluations/reading-visuals-2026-10-10/host-urlsession-r2-{probe.swift,verification.json}`.
+
+## Daily Bhakti verse scenes (13 December 2026)
+
+Daily Bhakti resolves artwork by source, reader chapter and zero-based verse index. Flat texts omit the chapter. The selected scene follows the verse across language changes, deep links and devotional shares. Other verses retain their existing deity or prayer artwork. The 16 additional WebP masters total 4,537,098 bytes and have a separate 4.5 MiB limit. The app requests the selected hash from the devotional-share R2 prefix. Tirupati Suvichar uses a separate 4:5 painting under the suvichar prefix. The PR dry run checks both collections. Publication and public hash verification follow merge.

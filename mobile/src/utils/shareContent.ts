@@ -12,6 +12,7 @@
  * tila-tarpana guide shares that register).
  */
 
+import { regionalBody } from './regionalMeanings';
 import type { GarudPuranChapter, GarudPuranPage } from '@/data/garud-puran';
 import { garudPuranImages } from '@assets/garud-puran';
 import type { DaanKathaEntry, DaanPrincipleEntry } from '@/data/daan/types';
@@ -333,6 +334,11 @@ export { kidsStoryShareable } from './kidsStoryShare';
 
 /** A selected Garud reading stays prose, with its source context on every share. */
 export function garudPuranShareable(chapter: GarudPuranChapter, page: GarudPuranPage): ShareableProse {
+  const body = regionalBody(page, page.bodyHi, page.bodyEn);
+  const blocks = pairParagraphs(page.bodyHi, page.bodyEn);
+  for (const lang of ['gu', 'kn', 'mr', 'te'] as const) {
+    body[lang]?.forEach((paragraph, i) => { blocks[i][lang] = paragraph; });
+  }
   return {
     kind: 'prose', sourceId: 'garud-puran', background: garudPuranImages[page.artId],
     sheetTitle: { hi: 'यह पाठ साझा करें', en: 'Share this reading', gu: 'આ પાઠ શેર કરો', kn: 'ಈ ಪಾಠವನ್ನು ಹಂಚಿಕೊಳ್ಳಿ', mr: 'हा पाठ शेअर करा', te: 'ఈ పాఠం షేర్ చేయండి' },
@@ -343,7 +349,7 @@ export function garudPuranShareable(chapter: GarudPuranChapter, page: GarudPuran
       headerHi: `${chapter.source.citeHi} · पृष्ठ ${page.number}`,
       headerEn: `${chapter.source.citeEn} · Page ${page.number}`,
       titleHi: page.titleHi, titleEn: page.titleEn,
-      blocks: pairParagraphs(page.bodyHi, page.bodyEn),
+      blocks,
     }],
   };
 }

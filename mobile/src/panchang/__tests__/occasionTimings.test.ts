@@ -31,7 +31,8 @@ for (const [id, month, day, start, end, city] of [
   ['govardhan-puja', 11, 10, '06:40', '08:50', delhi],
 ] as const) test(`published: ${id} ${city.cityId} ${month}/${day}`, () => {
   const date = new Date(2026, month - 1, day), { items } = solved(date, city);
-  const w = items.find(i => i.ruleId === id)?.windows[0];
+  // Delhi/Bengaluru 2026 publish the fixed-lagna preference.
+  const w = items.find(i => i.ruleId === id)?.windows[id === 'diwali' ? 1 : 0];
   assert.ok(w, 'must match exact published day');
   for (const [instant, clock] of [[w.start, start], [w.end, end]] as const) {
     const minutes = instant.getHours() * 60 + instant.getMinutes();
@@ -46,7 +47,9 @@ for (const fixture of PUBLISHED_OCCASIONS) test(`source audit: ${fixture.id} ${f
     // Test the actual occurrence lookup, without injecting a profile on an
     // engine-chosen date. Monthly Ganesh may be hidden by its annual sibling
     // in timingsOnDay, so inspect the raw source-backed occurrence here.
-    const options = { calendarSystem, location: delhi };
+    const location = fixture.city === 'ahmedabad'
+      ? { cityId: 'ahmedabad', latitude: 23.0225, longitude: 72.5714, elevation: 53 } : delhi;
+    const options = { calendarSystem, location };
     const found = runSynchronously(findTimingOccurrences(date, options, new Set(), fixture.id));
     assert.equal(found.length, 1, `${calendarSystem}: exact source date ${fixture.source}`);
     const item = solveOccasion(found[0], [0, 1].map(i => computeDayInputs(dayAt(date, i), options)));
@@ -102,10 +105,14 @@ test('the vrat day also shows its next-day parana, with both endpoint dates', ()
   assert.ok(item);
   assert.match(occasionRange(item.windows[0], date, 'en'), /06:3[5-9], 6 Nov – 08:4[6-9], 6 Nov/);
 });
-test('Holika 2026 uses the shifted evening; exceptional 2027 never fabricates a clock', () => {
+test('Holika 2026 uses the shifted evening and Delhi 2027 uses published exceptional Pradosh', () => {
   assert.ok(solved(new Date(2026, 2, 3)).items.some(i => i.ruleId === 'holi' && i.windows.length));
   const exceptional = solved(new Date(2027, 2, 21)).items.find(i => i.ruleId === 'holi');
-  assert.ok(exceptional?.noteHi); assert.equal(exceptional.windows.length, 0);
+  assert.ok(exceptional?.noteHi);
+  assert.equal(exceptional.windows.length, 1);
+  const [w] = exceptional.windows;
+  assert.ok(Math.abs(+w.start - +new Date(2027, 2, 21, 18, 33)) <= 180000);
+  assert.ok(Math.abs(+w.end - +new Date(2027, 2, 21, 20, 55)) <= 180000);
 });
 test('Hari Vasara clips morning; no positive overlap at touching boundaries', () => {
   const d = (hour: number) => new Date(2026, 0, 1, hour);
@@ -129,7 +136,7 @@ test('Diwali leads its share strip over the previous night Shivratri carryover',
 });
 test('registry is unique, catalog-backed and source-bearing; Vaishnava parana stays absent', () => {
   assert.equal(new Set(OCCASION_PROFILES.map(p => p.id)).size, OCCASION_PROFILES.length);
-  assert.ok(OCCASION_PROFILES.every(p => p.source.startsWith('https://www.drikpanchang.com/')));
+  assert.ok(OCCASION_PROFILES.every(p => p.source.startsWith(p.recipe === 'sayankala' ? 'https://www.mypanchang.com/' : 'https://www.drikpanchang.com/')));
   assert.ok(OCCASION_PROFILES.every(p => !p.ruleId.includes('vaishnava') || p.recipe !== 'ekadashi'));
 });
 test('share model retains all existing sections and receives exact same solved windows', () => {
@@ -202,4 +209,38 @@ test('occasion minute precision: event instants are not rounded up and short win
   const tooNarrow = { ...narrow, start: new Date(2026, 10, 8, 18, 4, 2), end: new Date(2026, 10, 8, 18, 4, 8) };
   assert.equal(+occasionDisplayEndpoints(tooNarrow).end!, +tooNarrow.end, 'must not move the end before the real start');
   assert.equal(occasionRange(narrow, date, 'en'), '18:03 – 18:04');
+});
+
+import { UJJAIN_CITY_ID, UJJAIN_GEO } from '../engine';
+import { prevailingTithi } from '../prevailingTithi';
+import { combinedRule, remainingRibbon, occasionReason, windowState } from '../occasionSummary';
+import { MONTHLY_VRAT_RULES } from '../festivals';
+import { occurrenceKathaId } from '../occurrenceKatha';
+
+test('Ujjain on 13 Dec 2026 separates the midday Chaturthi vrat from evening Panchami', () => {
+  const date = new Date(2026, 11, 13);
+  const city = { ...UJJAIN_GEO, cityId: UJJAIN_CITY_ID };
+  const { items, days } = solved(date, city);
+  const p = days[1].p;
+  const rule = MONTHLY_VRAT_RULES.find(r => r.id === 'vinayaka-chaturthi-vrat')!;
+  const item = items.find(i => i.ruleId === rule.id)!;
+  const row = { rule, date };
+  assert.equal(combinedRule(item, date, [row]), rule);
+  assert.deepEqual(remainingRibbon([row], items, date), []);
+  assert.deepEqual(remainingRibbon([row], [{ ...item, date: dayAt(date, -1) }], date), [row]);
+  assert.deepEqual(remainingRibbon([row], [{ ...item, windows: [] }], date), [row]);
+  const at = new Date('2026-12-13T18:46:00+05:30');
+  assert.equal(prevailingTithi(p, at).nameEn, 'Panchami');
+  assert.match(occasionReason(rule, p, 'en')!, /local midday .*Chaturthi.*16:47/);
+  assert.equal(occasionReason({ ...rule, dayRule: 'ratri' }, p, 'en'), undefined);
+  assert.equal(occasionReason({ ...rule, tithi: 5 }, p, 'en'), undefined);
+  assert.equal(occurrenceKathaId(rule, date, city), 'krichchhra-vinayaka-katha');
+  const slot = item.windows[0];
+  assert.equal(occasionRange(slot, date, 'en'), '11:16 – 13:25');
+  assert.equal(windowState(slot, at), 'ended');
+  assert.equal(windowState(slot, new Date(+slot.start - 60000)), 'upcoming');
+  assert.equal(windowState(slot, slot.start), 'active');
+  assert.equal(windowState(slot, slot.end), 'ended');
+  assert.equal(windowState({ ...slot, event: true }, slot.start), 'now');
+  assert.equal(windowState({ ...slot, event: true }, at), 'passed');
 });

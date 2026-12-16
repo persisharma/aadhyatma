@@ -33,7 +33,11 @@
         "Tere hi gun gaven Bharati, o maiya hum sab utare teri aarti."
       ],
       "meaningHi": "हे अम्बे, जगत की माता और काली, खप्पर धारण करने वाली दुर्गे, आपकी जय हो। भक्त आपके गुण गाते हुए मिलकर आरती उतारते हैं।",
-      "meaningEn": "Glory to Ambe, Mother of the world, Kali and Durga who bears the ritual bowl. The worshippers sing your praise and offer aarti together."
+      "meaningEn": "Glory to Ambe, Mother of the world, Kali and Durga who bears the ritual bowl. The worshippers sing your praise and offer aarti together.",
+      "meaningGu": "હે અંબે, જગદંબા કાળી, ખપ્પર ધારણ કરનારી દુર્ગા, તારો જય હો! સૌ ભક્તો સાથે મળીને તારાં ગુણ ગાય છે અને આરતી ઉતારે છે.",
+      "meaningKn": "ಅಂಬೆಯೇ, ಜಗದಂಬೆ ಕಾಳಿಯೇ, ಕಪಾಲಪಾತ್ರೆ ಧರಿಸಿದ ದುರ್ಗೆಯೇ, ನಿನಗೆ ಜಯವಾಗಲಿ! ಭಕ್ತರೆಲ್ಲ ಸೇರಿ ನಿನ್ನನ್ನು ಸ್ತುತಿಸಿ ಆರತಿ ಬೆಳಗುತ್ತಾರೆ.",
+      "meaningMr": "हे अंबे, जगदंबे काली, हाती खप्पर धरणाऱ्या दुर्गे, तुझा जयजयकार असो! सारे भक्त मिळून तुझे गुण गातात आणि आरती ओवाळतात.",
+      "meaningTe": "అంబా, జగన్మాతా, కాళీ, కపాలపాత్ర ధరించిన దుర్గా, నీకు జయం! భక్తులంతా కలిసి నిన్ను స్తుతిస్తూ హారతి ఇస్తున్నారు."
     },
     {
       "id": "atk-02",
@@ -55,7 +59,11 @@
         "Dushton ko tu hi lalkarti."
       ],
       "meaningHi": "भक्त संकट में माँ को पुकारते हैं। पद उन्हें सिंह पर सवार, आठ भुजाओं वाली और असंख्य सिंहों से अधिक बलशाली रक्षक के रूप में स्मरण करता है, जो दुष्टों को चुनौती देती हैं।",
-      "meaningEn": "Devotees call to the Mother in distress. The stanza recalls her as a lion-riding, eight-armed protector, stronger than countless lions, who challenges harmful forces."
+      "meaningEn": "Devotees call to the Mother in distress. The stanza recalls her as a lion-riding, eight-armed protector, stronger than countless lions, who challenges harmful forces.",
+      "meaningGu": "સંકટમાં ભક્તો માને પોકારે છે. સિંહ પર સવાર આઠ ભુજાવાળી મા અસંખ્ય સિંહો કરતાં પણ બળવાન છે. તે દુષ્ટ શક્તિઓને પડકારે છે અને ભક્તોની રક્ષા કરે છે.",
+      "meaningKn": "ಸಂಕಟದಲ್ಲಿ ಭಕ್ತರು ತಾಯಿಯನ್ನು ಕರೆಯುತ್ತಾರೆ. ಸಿಂಹವನ್ನೇರಿದ ಎಂಟು ಕೈಗಳ ತಾಯಿ ಅಸಂಖ್ಯ ಸಿಂಹಗಳಿಗಿಂತ ಬಲಶಾಲಿ. ದುಷ್ಟಶಕ್ತಿಗಳಿಗೆ ಸವಾಲೊಡ್ಡಿ ಭಕ್ತರನ್ನು ಕಾಪಾಡುತ್ತಾಳೆ.",
+      "meaningMr": "संकटात भक्त आईला हाक मारतात. सिंहावर आरूढ झालेली अष्टभुजा माता असंख्य सिंहांहून बलशाली आहे. ती दुष्ट शक्तींना आव्हान देते आणि भक्तांचं रक्षण करते.",
+      "meaningTe": "కష్టాల్లో భక్తులు అమ్మను పిలుస్తారు. సింహంపై ఆసీనురాలైన ఎనిమిది భుజాల తల్లికి లెక్కలేనన్ని సింహాలకన్నా ఎక్కువ బలం ఉంది. దుష్టశక్తులను ఎదిరించి భక్తులను కాపాడుతుంది."
     },
     {
       "id": "atk-03",
@@ -77,7 +85,11 @@
         "Dukhiyon ke dukhde nivarti."
       ],
       "meaningHi": "माँ और संतान का सम्बन्ध निर्मल बताया गया है। संतान भूल करे तब भी माँ की करुणा बनी रहती है; भक्त उसी करुणा को अमृत-वर्षा और दुःख हरने वाली शक्ति के रूप में गाते हैं।",
-      "meaningEn": "The bond between mother and child is praised as pure. Even when a child errs, maternal compassion endures; devotees compare that compassion to life-giving nectar and relief from sorrow."
+      "meaningEn": "The bond between mother and child is praised as pure. Even when a child errs, maternal compassion endures; devotees compare that compassion to life-giving nectar and relief from sorrow.",
+      "meaningGu": "મા અને સંતાનનો સંબંધ પવિત્ર છે. સંતાન ભૂલ કરે તોય માની મમતા ઓછી થતી નથી. ભક્તો એને દુઃખ હરનારા જીવનદાયી અમૃત સાથે સરખાવે છે.",
+      "meaningKn": "ತಾಯಿ ಮಗುವಿನ ಬಾಂಧವ್ಯ ಪವಿತ್ರ. ಮಗು ತಪ್ಪು ಮಾಡಿದರೂ ತಾಯಿಯ ಮಮತೆ ಕಡಿಮೆಯಾಗುವುದಿಲ್ಲ. ಭಕ್ತರು ಅದನ್ನು ದುಃಖ ನೀಗಿ ಜೀವ ನೀಡುವ ಅಮೃತಕ್ಕೆ ಹೋಲಿಸುತ್ತಾರೆ.",
+      "meaningMr": "आई आणि लेकराचं नातं पवित्र आहे. लेकरू चुकलं तरी आईची माया आटत नाही. भक्त या मायेला दुःख हरून जीवन देणाऱ्या अमृताची उपमा देतात.",
+      "meaningTe": "తల్లీబిడ్డల అనుబంధం పవిత్రమైనది. బిడ్డ తప్పు చేసినా తల్లి మమత తగ్గదు. భక్తులు ఆ కరుణను దుఃఖం తీర్చి ప్రాణం పోసే అమృతంతో పోలుస్తారు."
     },
     {
       "id": "atk-04",
@@ -99,7 +111,11 @@
         "Satiyon ke sat ko sanvarti."
       ],
       "meaningHi": "भक्त धन, चाँदी या सोने के स्थान पर माँ के चरणों में आश्रय माँगता है। वह माँ को बिगड़े कार्य सँवारने वाली, मान रखने वाली और सत्यनिष्ठा की रक्षा करने वाली कहता है।",
-      "meaningEn": "The devotee asks for refuge at the Mother’s feet rather than wealth, silver or gold. She is praised as one who restores troubled lives, protects dignity and sustains integrity."
+      "meaningEn": "The devotee asks for refuge at the Mother’s feet rather than wealth, silver or gold. She is praised as one who restores troubled lives, protects dignity and sustains integrity.",
+      "meaningGu": "ભક્તને ધન કે સોનુંચાંદી નથી જોઈતું, માત્ર માના ચરણનો આશરો જોઈએ છે. મા બગડેલી બાજી સુધારે છે, લાજ રાખે છે અને સત્યના માર્ગે ટકાવી રાખે છે.",
+      "meaningKn": "ಭಕ್ತನು ಧನ, ಬೆಳ್ಳಿ, ಬಂಗಾರದ ಬದಲು ತಾಯಿಯ ಪಾದಗಳಲ್ಲಿ ಆಶ್ರಯ ಬೇಡುತ್ತಾನೆ. ತಾಯಿ ಕಷ್ಟದಲ್ಲಿರುವವರ ಬದುಕನ್ನು ಸರಿಪಡಿಸಿ ಮಾನ ಕಾಪಾಡುತ್ತಾಳೆ, ಸತ್ಯದ ದಾರಿಯಲ್ಲಿ ನಡೆಸುತ್ತಾಳೆ.",
+      "meaningMr": "भक्त धन, सोनं किंवा चांदी न मागता आईच्या चरणी आश्रय मागतो. आई विस्कटलेलं आयुष्य सावरते, लाज राखते आणि सत्त्व टिकवायला बळ देते.",
+      "meaningTe": "భక్తుడు ధనం, వెండిబంగారాలకు బదులు అమ్మ పాదాల చెంత ఆశ్రయం కోరుతాడు. అమ్మ కష్టాల్లో ఉన్నవారి జీవితాలను చక్కదిద్ది, పరువు కాపాడి, నిజాయతీగా నిలబడే బలాన్నిస్తుంది."
     },
     {
       "id": "atk-05",
@@ -121,7 +137,11 @@
         "Bhakton ke karaj tu hi sarti."
       ],
       "meaningHi": "पूजा की थाली लेकर भक्त माँ की शरण में खड़ा है। वह आशीर्वाद देने वाला हाथ अपने सिर पर रखने, हृदय में भक्ति भरने और अपने कार्य सँवारने की प्रार्थना करता है।",
-      "meaningEn": "Holding the worship tray, the devotee stands in the Mother’s refuge and asks for her blessing, a heart filled with devotion and help in bringing worthy efforts to completion."
+      "meaningEn": "Holding the worship tray, the devotee stands in the Mother’s refuge and asks for her blessing, a heart filled with devotion and help in bringing worthy efforts to completion.",
+      "meaningGu": "આરતીનો થાળ લઈને માને શરણે ઊભેલો ભક્ત આશીર્વાદ માગે છે. મા, હૃદય ભક્તિથી ભરી દે અને સારાં કાર્યો પાર પાડવામાં મદદ કર.",
+      "meaningKn": "ಆರತಿ ತಟ್ಟೆ ಹಿಡಿದು ತಾಯಿಯ ಮೊರೆ ಬಂದ ಭಕ್ತನು ಆಶೀರ್ವಾದ ಬೇಡುತ್ತಾನೆ. ತಾಯೇ, ಹೃದಯದಲ್ಲಿ ಭಕ್ತಿ ತುಂಬಿ ಒಳ್ಳೆಯ ಕೆಲಸಗಳನ್ನು ಪೂರೈಸಲು ನೆರವಾಗು.",
+      "meaningMr": "आरतीचं ताट घेऊन आईला शरण आलेला भक्त आशीर्वाद मागतो. आई, मन भक्तीने भरून टाक आणि चांगली कामं तडीस न्यायला मदत कर.",
+      "meaningTe": "హారతి పళ్లెంతో అమ్మను శరణు వేడిన భక్తుడు ఆశీస్సులు కోరుతున్నాడు. అమ్మా, హృదయాన్ని భక్తితో నింపి మంచి పనులు పూర్తి చేయడానికి తోడ్పడు."
     }
   ]
 }

@@ -2,11 +2,12 @@ import { getVersePool } from '@/data/versePool';
 import { devotionalArtForVerse, devotionalSourceArt, devotionalSubjectArt } from '@/data/devotionalShareArt';
 import { dailyBhaktiShareable, dailyBhaktiVerse, devotionalVerseShareable } from '../dailyBhaktiShare';
 import { devotionalBodyHeight, devotionalCardGeometry, devotionalTextHeight, paginateDevotional } from '../devotionalShareLayout';
-import { contentByLang, meaningByLang, verseLinesByLang } from '../localize';
+import { contentByLang, meaningByLang, verseMeaningByLang, verseLinesByLang } from '../localize';
 import { buildProseShareText } from '../shareText';
 import type { Lang } from '@/data/gita/language';
-const langs: Lang[] = ['hi', 'en', 'gu', 'kn'];
-it('preserves every Daily Bhakti verse and meaning in all four languages in one complete readable image', () => {
+import { LANG_VALUES as langs } from '@/data/gita/langValues';
+import { devotionalSceneArt } from '@/data/devotionalScenes';
+it('preserves every Daily Bhakti verse and meaning in all supported languages in one complete readable image', () => {
   const pool = getVersePool(); expect(pool.length).toBeGreaterThan(1300);
   for (const v of pool) {
     expect(devotionalSourceArt[v.sourceId]).toBeDefined();
@@ -15,7 +16,7 @@ it('preserves every Daily Bhakti verse and meaning in all four languages in one 
       const { pages, header: label } = prepared[lang];
       const header = `${contentByLang(lang, v.sourceNameHi, v.sourceNameEn)} · ${label}`;
       expect(pages.map(p => p.devotional!.verse).join('')).toBe(verseLinesByLang(lang, v.textHi, v.textEn, v.labelHi).join('\n'));
-      expect(pages.map(p => p.devotional!.meaning).join('')).toBe(meaningByLang(lang, v.meaningHi, v.meaningEn));
+      expect(pages.map(p => p.devotional!.meaning).join('')).toBe(verseMeaningByLang(lang, v));
       expect(pages).toHaveLength(1);
       for (const { devotional: p } of pages) {
         const body = devotionalBodyHeight(header, p!.verse, p!.meaning, lang);
@@ -37,7 +38,7 @@ it('maps deity families and per-verse exceptions conservatively', () => {
   // Compare identities, not yesterday's count: an added subject cannot mask a missing one.
   expect([...new Set(Object.values(devotionalSourceArt))].sort()).toEqual([
     'krishna', 'shiva', 'durga', 'saraswati', 'ganesha', 'vishnu', 'hanuman', 'rama', 'surya', 'prayer',
-    ...Object.keys(devotionalSubjectArt),
+    ...Object.keys(devotionalSubjectArt).filter(key => !(key in devotionalSceneArt)),
   ].sort());
   expect(devotionalArtForVerse({ sourceId: 'unknown', verseIndex: 0 })).toBe('prayer');
   expect(devotionalArtForVerse({ sourceId: 'gayatri-mantra', verseIndex: 0 })).toBe('surya');
@@ -59,7 +60,7 @@ it('rejoins exact text slices and signals missing selected pages', () => {
     const { pages, header } = dailyBhaktiShareable(v).scopes[0].prepared![lang];
     const text = buildProseShareText({ header, pages, indices: pages.map((_, i) => i), lang });
     expect(text).toContain(verseLinesByLang(lang, v.textHi, v.textEn, v.labelHi).join('\n'));
-    expect(text).toContain(meaningByLang(lang, v.meaningHi, v.meaningEn));
+    expect(text).toContain(verseMeaningByLang(lang, v));
     if (pages.length > 1 && pages[0].devotional!.meaning) expect(buildProseShareText({ header, pages, indices: [0], lang })).toContain(pages[0].devotional!.meaning + '…');
   }
 });
@@ -70,7 +71,7 @@ it('keeps the reported Hanuman Ashtak verse and its full meaning together', () =
   for (const lang of langs) {
     const pages = dailyBhaktiShareable(v).scopes[0].prepared![lang].pages;
     expect(pages).toHaveLength(1);
-    expect(pages[0].devotional!.meaning).toBe(meaningByLang(lang, v.meaningHi, v.meaningEn));
+    expect(pages[0].devotional!.meaning).toBe(verseMeaningByLang(lang, v));
   }
 });
 

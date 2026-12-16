@@ -1,13 +1,14 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { parseIstMoment, type GunaMilanPersonInput } from './gunaMilan';
+import type { IstInputErrorCode } from './birthFormErrorCodes';
 import { NAMAKSHAR_CONVENTION_VERSION } from './namkaranConvention';
 
 export const NAMKARAN_SESSION_STORAGE_KEY = '@vedansh:namkaran-session:v1';
 export const NAMKARAN_SHORTLIST_STORAGE_KEY = '@vedansh:namkaran-shortlist:v1';
 
 export type NamkaranInput = Pick<GunaMilanPersonInput, 'date' | 'time'>;
-export type NamkaranInputErrors = Partial<Record<'date' | 'time', string>>;
+export type NamkaranInputErrors = Partial<Record<'date' | 'time', IstInputErrorCode>>;
 
 type StoredSession = {
   version: 1;

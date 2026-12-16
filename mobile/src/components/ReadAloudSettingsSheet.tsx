@@ -50,8 +50,8 @@ export function readAloudRowLabel(
     });
   }
   const meaning = prefs.readMeaning
-    ? pick(lang, { hi: 'श्लोक व अर्थ', en: 'Verse & meaning', gu: 'શ્લોક અને અર્થ', kn: 'ಶ್ಲೋಕ ಮತ್ತು ಅರ್ಥ', mr: 'श्लोक व अर्थ', te: 'శ్లోకం, అర్థం' })
-    : pick(lang, { hi: 'केवल श्लोक', en: 'Verse only', gu: 'ફક્ત શ્લોક', kn: 'ಶ್ಲೋಕ ಮಾತ್ರ', mr: 'फक्त श्लोक', te: 'శ్లోకం మాత్రమే' });
+    ? pick(lang, { hi: 'श्लोक व अर्थ', en: 'Verse & meaning', gu: 'શ્લોક અને અર્થ', kn: 'ಶ್ಲೋಕ ಮತ್ತು ಅರ್ಥ', mr: 'श्लोक व अर्थ', te: 'శ్లోకం, అర్థం' })
+    : pick(lang, { hi: 'केवल श्लोक', en: 'Verse only', gu: 'ફક્ત શ્લોક', kn: 'ಶ್ಲೋಕ ಮಾತ್ರ', mr: 'फक्त श्लोक', te: 'శ్లోకం మాత్రమే' });
   return `${meaning} · ${prefs.rate.toFixed(1)}×`;
 }
 
@@ -336,7 +336,7 @@ function UnavailableBlock({ lang, onRetry }: { lang: Lang; onRetry: () => void }
               hi: `इस उपकरण में ${name} की आवाज़ नहीं है। सेटिंग्स में ${name} वाणी डाउनलोड करके लौटें।`,
               en: `This device has no ${name} voice installed. Add ${name} speech data in settings, then come back.`,
               gu: `આ ઉપકરણમાં ${name} આવાજ નથી. સેટિંગ્સમાં ${name} વાણી ડાઉનલોડ કરીને પરત આવો.`,
-              kn: `ಈ ಸಾಧನದಲ್ಲಿ ${name} ಧ್ವನಿ ಇಲ್ಲ. ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ${name} ವಾಣಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ ಹಿಂತಿರುಗಿ.`,
+              kn: `ಈ ಸಾಧನದಲ್ಲಿ ${name} ಧ್ವನಿ ಇಲ್ಲ. ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ${name} ವಾಣಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ ಹಿಂತಿರುಗಿ.`,
               mr: `या उपकरणात ${name} आवाज नाही. सेटिंग्जमध्ये ${name} वाणी डाउनलोड करून परत या.`,
               te: `ఈ పరికరంలో ${name} స్వరం లేదు. సెట్టింగ్‌లలో ${name} వాణిని డౌన్‌లోడ్ చేసి తిరిగి రండి.`,
             })

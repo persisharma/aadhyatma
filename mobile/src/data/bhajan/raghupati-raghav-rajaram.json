@@ -38,7 +38,11 @@
         "Patita Paavana Sitaram"
       ],
       "meaningHi": "रघुवंश के स्वामी राजा राम और पतितों को पवित्र करने वाले सीताराम की वंदना है।",
-      "meaningEn": "Salutations to King Rama of the Raghu lineage and to Sita-Rama, who purify the fallen."
+      "meaningEn": "Salutations to King Rama of the Raghu lineage and to Sita-Rama, who purify the fallen.",
+      "meaningGu": "રઘુકુળના સ્વામી રાજા રામને અને પતિતોને પાવન કરનાર સીતારામને વંદન.",
+      "meaningKn": "ರಘುವಂಶದ ಒಡೆಯ ರಾಜಾರಾಮನಿಗೂ ಪತಿತರನ್ನು ಪಾವನಗೊಳಿಸುವ ಸೀತಾರಾಮನಿಗೂ ವಂದನೆ.",
+      "meaningMr": "रघुकुळाचे स्वामी राजाराम आणि पतितांना पावन करणारे सीताराम यांना वंदन.",
+      "meaningTe": "రఘువంశ ప్రభువైన రాజారామునికి, పతితులను పావనం చేసే సీతారామునికి వందనం."
     },
     {
       "id": "raghupati-raghav-rajaram-2",
@@ -56,7 +60,11 @@
         "Ganga Tulasi Salagram"
       ],
       "meaningHi": "प्रभु का सुंदर मेघ के समान श्याम रूप है; गंगा, तुलसी और शालग्राम उनकी पवित्रता का स्मरण कराते हैं।",
-      "meaningEn": "His lovely form is dark like a raincloud; Ganga, tulsi and Shalagram recall his sanctity."
+      "meaningEn": "His lovely form is dark like a raincloud; Ganga, tulsi and Shalagram recall his sanctity.",
+      "meaningGu": "પ્રભુનું સુંદર રૂપ મેઘ જેવું શ્યામ છે. ગંગા, તુલસી અને શાલિગ્રામ તેમની પવિત્રતા યાદ અપાવે છે.",
+      "meaningKn": "ಪ್ರಭುವಿನ ಸುಂದರ ರೂಪ ಮಳೆಮೋಡದಂತೆ ಕಪ್ಪಾಗಿದೆ. ಗಂಗೆ, ತುಳಸಿ ಮತ್ತು ಶಾಲಗ್ರಾಮ ಅವನ ಪಾವಿತ್ರ್ಯವನ್ನು ನೆನಪಿಸುತ್ತವೆ.",
+      "meaningMr": "प्रभूंचे रूप पावसाच्या मेघासारखे सावळे आणि सुंदर आहे. गंगा, तुळस आणि शाळिग्राम त्यांच्या पावित्र्याची आठवण करून देतात.",
+      "meaningTe": "ప్రభువు సుందర రూపం వానమబ్బులా నల్లగా ఉంది. గంగ, తులసి, సాలగ్రామం ఆయన పవిత్రతను గుర్తు చేస్తాయి."
     },
     {
       "id": "raghupati-raghav-rajaram-3",
@@ -74,7 +82,11 @@
         "Bhagat Janapriya Sitaram"
       ],
       "meaningHi": "भद्रगिरि के स्वामी सीताराम भक्तों के अत्यंत प्रिय हैं।",
-      "meaningEn": "Sita-Rama, Lord of Bhadragiri, is beloved of devotees."
+      "meaningEn": "Sita-Rama, Lord of Bhadragiri, is beloved of devotees.",
+      "meaningGu": "ભદ્રગિરિના સ્વામી સીતારામ ભક્તોને ખૂબ વહાલા છે.",
+      "meaningKn": "ಭದ್ರಗಿರಿಯ ಒಡೆಯ ಸೀತಾರಾಮ ಭಕ್ತರಿಗೆ ಬಹಳ ಪ್ರಿಯ.",
+      "meaningMr": "भद्रगिरीचे स्वामी सीताराम भक्तांना अतिशय प्रिय आहेत.",
+      "meaningTe": "భద్రగిరి స్వామి సీతారాముడంటే భక్తులకు ఎంతో ఇష్టం."
     },
     {
       "id": "raghupati-raghav-rajaram-4",
@@ -92,7 +104,11 @@
         "Jaya Jaya Raghava Sitaram"
       ],
       "meaningHi": "जानकी के प्रिय राम की जय हो।",
-      "meaningEn": "Glory to Rama, the beloved of Janaki."
+      "meaningEn": "Glory to Rama, the beloved of Janaki.",
+      "meaningGu": "જાનકીના પ્રિય રામનો જય હો!",
+      "meaningKn": "ಜಾನಕಿಯ ಪ್ರಿಯ ರಾಮನಿಗೆ ಜಯವಾಗಲಿ!",
+      "meaningMr": "जानकीच्या लाडक्या रामाचा जयजयकार असो!",
+      "meaningTe": "జానకీ ప్రియుడైన రామునికి జయము!"
     }
   ]
 }

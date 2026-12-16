@@ -97,3 +97,21 @@ test('dated detail resolves before city-year hydration, including a moved Kolkat
   assert.equal(detailKathaId(rule('putrada-ekadashi'), undefined, +date('2025-12-30'), 'purnimant', delhi), 'pausha-putrada-ekadashi-katha');
   assert.equal(detailKathaId(sankashti, undefined, +date('2026-08-10'), 'amanta', delhi), undefined);
 });
+
+test('Bol Choth is one moonrise observance across month conventions and cities', () => {
+  const day = date('2026-08-31');
+  const bahula = rule('bahula-chaturthi');
+  for (const location of [city('ahmedabad'), delhi]) {
+    for (const system of ['amanta', 'purnimant'] as const) {
+      assert.equal(computeTithiAndMonth(day, { calendarSystem: system, location }).lunarMonth, system === 'amanta' ? 5 : 6);
+      assert.ok(matchesRuleOnDate(bahula, day, system, location));
+      assert.equal(detailKathaId(bahula, day, +day, system, location), 'bahula-chauth-katha');
+      assert.deepEqual(bahula.alternateKathaIds, ['bol-choth-ghaunlo-katha']);
+      assert.equal(occurrenceKathaId(rule('sankashti-chaturthi-vrat'), day, location), 'heramba-sankashti-katha');
+      assert.equal(rule('bhadwa-chauth').kathaId, undefined);
+      assert.equal(rule('bhadwa-chauth').alternateKathaIds, undefined);
+      assert.ok(matchesRuleOnDate(rule('bachh-baras'), date('2026-09-07'), system, location));
+      assert.equal(rule('bachh-baras').kathaId, 'bachh-baras-vrat-katha');
+    }
+  }
+});

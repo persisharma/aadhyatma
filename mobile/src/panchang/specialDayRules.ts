@@ -1,14 +1,13 @@
 // The observances whose day is NOT "the tithi at one instant" — each decided by
-// a published multi-clause rule. Every function takes the lunation's SUNRISE day
+// its own observance convention. Every function takes the lunation's SUNRISE day
 // (the shared udaya matcher's answer, which already owns the month, adhik and
 // kshaya decisions) and returns the civil day the rule names. Pure, RN-free.
 //
-// Sources and the published years each rule was checked against are in
-// RULEBOOK §23.14–23.17 and pinned in `observanceDates.test.ts`.
+// See RULEBOOK §23 and the observanceDates and observanceWindows tests.
 
 import { addDays } from './calendarGrid';
-import { civilDateOf, civilFieldsOf } from './civilTime';
-import { computeTithiAndMonth, findNextPurnimaBoundary, getSiderealSunLng, sunriseForDate, sunsetForDate } from './engine';
+import { civilDateOf } from './civilTime';
+import { computeTithiAndMonth, getSiderealSunLng, sunriseForDate, sunsetForDate } from './engine';
 import {
   arunodaya,
   contains,
@@ -17,7 +16,9 @@ import {
   dayFractionSpan,
   elongationAt,
   hinduMidnight,
+  moonLongitudeAt,
   nakshatraSpan,
+  nightFractionSpan,
   overlapMs,
   tithiSpan,
   type Span,
@@ -43,8 +44,128 @@ export function followsAdhikJyeshtha(dashamiDay: Date, options: PanchangComputat
   if (!current) throw new Error('Missing conjunction before Jyeshtha Dashami');
   const previous = crossingBefore(elongationAt, new Date(current.getTime() - 60_000), 0, 31 * 24);
   if (!previous) throw new Error('Missing preceding Jyeshtha conjunction');
-  const sign = (instant: Date) => Math.floor(getSiderealSunLng(instant, civilFieldsOf(instant).year) / 30);
+  const sign = (instant: Date) => Math.floor(getSiderealSunLng(instant) / 30);
   return sign(previous) === sign(current);
+}
+
+// The sunrise matcher already resolved the named month and skipped/repeated
+// tithis. Compare actual intervals on neighbouring days, never device midnight.
+// The first target sunrise (or the skipped tithi's opening day) anchors
+// each lunation. The preceding sunrise is before the target in both cases.
+type DaySelector = (anchor: Date, options: PanchangComputationOptions) => Date;
+
+function eveningDay(index: number, policy: 'vrat' | 'dhanteras' | 'ahoi'): DaySelector {
+  return (anchor, options) => {
+    const previous = addDays(anchor, -1);
+    const span = tithiSpan(index, sunriseForDate(previous, options));
+    if (!span) throw new Error('Missing evening tithi');
+    const before = nightFractionSpan(previous, 0, .2, options);
+    const current = nightFractionSpan(anchor, 0, .2, options);
+    const a = overlapMs(span, before);
+    const b = overlapMs(span, current);
+    if (policy === 'dhanteras') return a && !b ? previous : anchor;
+    // Ahoi worship starts at dusk. Prefer a complete evening, then the
+    // longer opportunity, retaining the sunrise day on equal coverage.
+    if (policy === 'ahoi') return b === +current.end - +current.start || b >= a ? anchor : previous;
+    // Vedansh compares overlap (RULEBOOK §23.21). It does not time puja
+    // or nakta. Two full windows favour day 2 even if night lengths differ.
+    if (a === +before.end - +before.start && b === +current.end - +current.start) return anchor;
+    return a > b ? previous : anchor;
+  };
+}
+
+export const shuklaPradoshDay = eveningDay(12, 'vrat');
+export const krishnaPradoshDay = eveningDay(27, 'vrat');
+export const dhanterasDay = eveningDay(27, 'dhanteras');
+export const ahoiDay = eveningDay(22, 'ahoi');
+
+export const vasantPanchamiDay: DaySelector = (anchor, options) => {
+  const previous = addDays(anchor, -1);
+  const span = tithiSpan(4, sunriseForDate(previous, options));
+  if (!span) throw new Error('Missing Magha Panchami');
+  // Pratah + Sangava, up to the start of Madhyahna. First of two.
+  return overlapMs(span, dayFractionSpan(previous, 0, .4, options)) ? previous : anchor;
+};
+
+export function bolChothDay(anchor: Date, options: PanchangComputationOptions): Date {
+  const fourth = tithiSpan(18, sunriseForDate(addDays(anchor, -1), options));
+  if (!fourth) return anchor;
+  const coverage = (d: Date) => overlapMs(fourth, dayFractionSpan(d, .8, 1, options));
+  // The cow-and-calf rite uses the final three daylight muhurtas. Retain
+  // the sunrise anchor on a tie or if neither evening is covered.
+  let best = anchor;
+  let longest = coverage(anchor);
+  for (const other of [addDays(anchor, -1), addDays(anchor, 1)]) {
+    const ms = coverage(other);
+    if (ms > longest) {
+      best = other;
+      longest = ms;
+    }
+  }
+  return best;
+}
+
+export function durvaAshtamiDay(anchor: Date, options: PanchangComputationOptions): Date {
+  const eighth = tithiSpan(7, sunriseForDate(addDays(anchor, -1), options));
+  if (!eighth) return anchor;
+  // Nirnaya Sindhu, Bhadrapada. Prefer the Saptami-joined day when
+  // Ashtami reaches Rauhina (9th daylight muhurta). If Jyeshtha/Mula
+  // obstruct it, prefer a clear interval. Keep the vrata if both are
+  // obstructed (ekabhakta exception). An overnight onset alone is insufficient.
+  const days = [addDays(anchor, -1), anchor, addDays(anchor, 1)];
+  let first: Date | undefined;
+  for (const day of days) {
+    const period = dayFractionSpan(day, 8 / 15, 9 / 15, options);
+    if (!overlapMs(eighth, period)) continue;
+    first ??= day;
+    const start = Math.max(+period.start, +eighth.start);
+    const end = Math.min(+period.end, +eighth.end);
+    const clear = (ms: number) => {
+      const star = Math.floor(moonLongitudeAt(new Date(ms)) * 27 / 360);
+      return star !== 17 && star !== 18;
+    };
+    if (clear(start) || clear(end - 1)) return day;
+  }
+  return first ?? anchor;
+}
+
+// Thai is the Tamil solar month of Makara. An ingress after sunset
+// starts the next civil day. A second Poosam in Thai takes precedence.
+function inThai(day: Date, options: PanchangComputationOptions): boolean {
+  const sunset = sunsetForDate(day, options);
+  return Math.floor(getSiderealSunLng(sunset) / 30) === 9;
+}
+
+export function thaiPusamDay(pushya: Span, options: PanchangComputationOptions): Date | null {
+  const start = civilDateOf(pushya.start);
+  const candidates = [start, addDays(start, 1), addDays(start, 2)].filter(d =>
+    inThai(d, options) && overlapMs(pushya, dayFractionSpan(d, 0, 1, options)) > 0);
+  if (!candidates.length) return null;
+  const nextSearch = addDays(start, 26);
+  if (inThai(nextSearch, options)) {
+    const next = nakshatraSpan(7, sunriseForDate(nextSearch, options));
+    if (next && [nextSearch, addDays(start, 27), addDays(start, 28), addDays(start, 29)].some(d =>
+      inThai(d, options) && overlapMs(next, dayFractionSpan(d, 0, 1, options)) > 0)) return null;
+  }
+  const full = tithiSpan(SHUKLA_PURNIMA, pushya.start);
+  if (full && candidates.length > 1) {
+    const conjunction = { start: new Date(Math.max(+pushya.start, +full.start)),
+      end: new Date(Math.min(+pushya.end, +full.end)) };
+    const hits = candidates.filter(d => overlapMs(conjunction, dayFractionSpan(d, 0, 1, options)) > 0);
+    if (hits.length === 1) return hits[0];
+  }
+  return candidates.find(d => contains(pushya, sunriseForDate(d, options))) ?? candidates[0];
+}
+
+export function matchesThaiPusam(date: Date, options: PanchangComputationOptions): boolean {
+  if (!inThai(date, options)) return false;
+  const sunrise = sunriseForDate(date, options);
+  const star = Math.floor(moonLongitudeAt(sunrise) * 27 / 360);
+  if (star !== 6 && star !== 7) return false;
+  const pushya = nakshatraSpan(7, sunrise);
+  if (!pushya || !overlapMs(pushya, dayFractionSpan(date, 0, 1, options))) return false;
+  const selected = thaiPusamDay(pushya, options);
+  return !!selected && +startOfDay(selected) === +startOfDay(date);
 }
 
 /** Madhyahna-vyapini Panchami; both/neither midday covered → earlier day. */
@@ -67,58 +188,6 @@ export function purnimaVratDay(sunriseDay: Date, options: PanchangComputationOpt
   if (!purnima) return sunriseDay;
   const previous = addDays(sunriseDay, -1);
   return overlapMs(purnima, dayFractionSpan(previous, 0.4, 0.6, options)) > 0 ? previous : sunriseDay;
-}
-
-const PUSHYA = 7;
-
-/**
- * Thai Pusam — Pushya (Poosam) nakshatra tied to the Thai (Makara) Pournami, NOT
- * merely the first Pushya-at-sunrise day of the Makara solar month. Pushya recurs
- * every 27.3 days, so a ~30-day solar month can hold TWO Pushya cycles (Makara
- * 2025 had one on 15 Jan and one on 11 Feb); the bare nakshatra matcher took the
- * earlier (15 Jan) against the published 11 Feb. The festival is the Pushya day
- * at or nearest the month's full moon:
- *  - Pushya covering the full-moon instant → that full-moon civil day (11 → 2027
- *    ingress had Pushya at the 22 Jan Pournami; the sunrise rule said 23 Jan).
- *  - otherwise the civil day whose sunrise falls inside the Pushya span, closest
- *    to the Pournami (11 Feb 2025, 1 Feb 2026, 9 Feb 2028).
- * Called for every Makara-month day the year scan offers; it returns the same one
- * date for each, so exactly that day matches.
- */
-export function thaiPusamDay(candidate: Date, options: PanchangComputationOptions): Date {
-  const sr = sunriseForDate(candidate, options);
-  const inMakara = (fm: Date | null): fm is Date => {
-    if (!fm) return false;
-    const lng = getSiderealSunLng(fm, civilFieldsOf(fm).year);
-    return lng >= 270 && lng < 300;
-  };
-  // The full moon of the Makara solar month. `findNextPurnimaBoundary` advances by
-  // phase angle, so it crosses the 0°/360° elongation wrap that a raw longitude
-  // crossing cannot; the forward call gives the Purnima at/after the candidate and
-  // the −30-day call the one that may precede it. Keep whichever has the Sun in
-  // Makara [270°,300°) — the single Makara-month full moon.
-  const nextFull = findNextPurnimaBoundary(sr);
-  const prevFull = findNextPurnimaBoundary(addDays(sr, -30));
-  const fullMoon = inMakara(nextFull) ? nextFull : inMakara(prevFull) ? prevFull : null;
-  if (!fullMoon) return candidate;
-  // Thaipusam's Pushya sits ON or just BEFORE the Pournami, so anchor the span
-  // search ~2 days ahead of it: `nakshatraSpan` only searches forward from its
-  // anchor, and anchoring at the full moon itself returns null whenever Pushya
-  // has already passed (2025/26/28, where Pushya ends the day before the moon).
-  const pushya = nakshatraSpan(PUSHYA, new Date(fullMoon.getTime() - 2 * 24 * 60 * 60 * 1000));
-  if (!pushya) return candidate;
-  if (contains(pushya, fullMoon)) return civilDateOf(fullMoon);
-  const fmDay = civilDateOf(fullMoon);
-  let best: Date | null = null;
-  let bestDiff = Infinity;
-  for (let off = -3; off <= 3; off += 1) {
-    const day = addDays(fmDay, off);
-    if (contains(pushya, sunriseForDate(day, options))) {
-      const diff = Math.abs(day.getTime() - fmDay.getTime());
-      if (diff < bestDiff) { bestDiff = diff; best = day; }
-    }
-  }
-  return best ?? fmDay;
 }
 
 /**

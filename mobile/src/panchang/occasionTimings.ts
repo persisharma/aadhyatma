@@ -9,7 +9,7 @@ import { ruleVisibleForLenses, type ObservanceLens } from './lenses';
 import type { ObservanceRule } from './types';
 
 export type FestivalMotif = 'diya' | 'fire' | 'shastra' | 'kalash' | 'moon' | 'sun' | 'shiva' | 'ganesh' | 'rakhi' | 'lotus';
-type Recipe = 'lakshmi' | 'midday' | 'rama' | 'vijaya' | 'nishita' | 'shiva' | 'vaikuntha' | 'holika' | 'moon' | 'karwa' | 'chhath' | 'afternoon' | 'morning' | 'pratah' | 'pradosh' | 'rakhi' | 'ekadashi' | 'ghata' | 'guidance';
+type Recipe = 'sayankala' | 'lakshmi' | 'midday' | 'rama' | 'vijaya' | 'nishita' | 'shiva' | 'vaikuntha' | 'holika' | 'moon' | 'karwa' | 'chhath' | 'afternoon' | 'morning' | 'pratah' | 'pradosh' | 'rakhi' | 'ekadashi' | 'ghata' | 'guidance';
 export type OccasionProfile = { id: string; ruleId: string; recipe: Recipe; motif: FestivalMotif; nameHi?: string; nameEn?: string; before?: number; source: string; sunriseAnchor?: boolean };
 export type OccasionWindow = Span & { labelHi: string; labelEn: string; event?: boolean };
 export type OccasionTiming = { id: string; ruleId: string; date: Date; nameHi: string; nameEn: string; motif: FestivalMotif; windows: OccasionWindow[]; noteHi?: string; noteEn?: string };
@@ -36,6 +36,9 @@ export const OCCASION_PROFILES: readonly OccasionProfile[] = [
   profile('janmashtami', 'nishita', 'lotus', '/dashavatara/lord-krishna/krishna-janmashtami-date-time.html'),
   profile('janmashtami-vaishnava', 'nishita', 'lotus', '/iskcon/lord/krishna-janmashtami-date-time.html'),
   profile('vaikuntha-chaturdashi', 'vaikuntha', 'lotus', '/festivals/vaikuntha-chaturdashi/vaikuntha-chaturdashi-date-time.html'),
+  profile('bahula-chaturthi', 'sayankala', 'kalash', '/gujarati/calendar/gujarati-calendar.html', {
+    source: 'https://www.mypanchang.com/hi/bahulachaturthi/ahmedabad?yr=2027',
+  }),
   profile('karwa-chauth', 'karwa', 'moon', '/festivals/karwa-chauth/karwa-chauth-date-time.html'),
   ...uniqueRules.filter(r => r.dayRule === 'chandrodaya' && r.id !== 'karwa-chauth').map(r => profile(r.id, 'moon', 'moon', '/vrats/sankashti-chaturthi-dates.html')),
   ...['chhath-puja', 'chaiti-chhath'].map(id => profile(id, 'chhath', 'sun', '/chhath/chhath-puja-calendar.html')),
@@ -120,7 +123,27 @@ export function solveOccasion({ profile: r, date, rule }: TimingOccurrence, days
       out.noteHi = 'घटस्थापना में प्रतिपदा, लग्न और योग के विशेष नियम लागू होते हैं। अपने शहर के मान्य पंचांग और अपनी परंपरा के अनुसार समय सुनिश्चित करें।';
       out.noteEn = 'Ghatasthapana follows special Pratipada, lagna and yoga rules. Confirm the time in a trusted Panchang for your city and tradition.';
       break;
-    case 'lakshmi': for (const lagna of current.lagnas.filter(l => l.rashiIndex === 1)) add(intersect(night(0, .2), tithi, lagna), 'पूजा · प्रदोष व वृषभ लग्न', 'Puja · Pradosh and Vrishabha lagna'); break;
+    case 'sayankala':
+      add(intersect(day(.8, 1), tithi), 'गोपूजन · सायंकाल', 'Cow and calf puja · Sayankala');
+      if (!out.windows.length) {
+        out.noteHi = rule.shortDescriptionHi;
+        out.noteEn = rule.shortDescriptionEn;
+      }
+      break;
+    case 'lakshmi': {
+      const pradosh = intersect(night(0, .2), tithi);
+      const diwali = r.ruleId === 'diwali';
+      if (diwali) add(pradosh, 'प्रदोष · अमावस्या', 'Pradosh · Amavasya');
+      for (const lagna of current.lagnas) {
+        if (lagna.rashiIndex !== 1) continue;
+        const preferred = intersect(pradosh, lagna);
+        if (diwali && preferred && +preferred.start === +pradosh!.start && +preferred.end === +pradosh!.end) {
+          out.windows.length = 0; // One interval satisfies both conditions.
+        }
+        add(preferred, 'पूजा · प्रदोष व वृषभ लग्न', 'Puja · Pradosh and Vrishabha lagna');
+      }
+      break;
+    }
     case 'midday': add(intersect(day(.4, .6), tithi), 'मध्याह्न पूजा', 'Madhyahna puja'); break;
     case 'rama': add(day(.4, .6), 'मध्याह्न पूजा', 'Madhyahna puja'); break;
     case 'vijaya': add(day(10 / 15, 11 / 15), 'विजय मुहूर्त', 'Vijaya muhurat'); break;
@@ -160,7 +183,24 @@ export function solveOccasion({ profile: r, date, rule }: TimingOccurrence, days
         // The existing day resolver can shift Dahan to the next evening,
         // after Purnima has ended (2026); the documented branch permits it.
         add(slot ?? (full.end <= p.sunset ? night(0, .2) : null), 'होलिका दहन', 'Holika Dahan');
-      } else { out.noteHi = 'इस वर्ष भद्रा का अपवाद है। दहन का समय स्थानीय परंपरा के अनुसार सुनिश्चित करें।'; out.noteEn = 'A Bhadra exception applies this year. Confirm the Dahan time with your local tradition.'; }
+      } else {
+        // Purnima: Mukha begins at the fourth prahara of Vishti's
+        // eight-prahara tithi (22.5 of the karana's 30 proportional ghatis).
+        // Punchha is the three ghatis immediately before it. Only the
+        // reviewed late-Punchha case permits Pradosh in Bhadra here.
+        const punchhaStart = fraction(full.start, bhadraEnd, 19.5 / 30, 22.5 / 30).start;
+        if (punchhaStart >= night(.5, .5).start) {
+          add(intersect(night(0, .2), full, { start: full.start, end: punchhaStart }),
+            'प्रदोष · भद्रा अपवाद', 'Pradosh · Bhadra exception');
+        }
+        if (out.windows.length) {
+          out.noteHi = 'भद्रा पुच्छ मध्यरात्रि के बाद है। यह प्रदोष काल का समय है।';
+          out.noteEn = 'Bhadra Punchha falls after local midnight. This window follows the Pradosh convention.';
+        } else {
+          out.noteHi = 'इस वर्ष भद्रा का अपवाद है। दहन का समय स्थानीय परंपरा के अनुसार सुनिश्चित करें।';
+          out.noteEn = 'A Bhadra exception applies this year. Confirm the Dahan time with your local tradition.';
+        }
+      }
       break;
     }
   }

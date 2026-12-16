@@ -27,6 +27,7 @@ import {
   type PincodePlaceRecord,
 } from './pincodes';
 import type { KundaliInput } from './kundali';
+import type { BirthProfileErrorCode } from './birthFormErrorCodes';
 
 /**
  * A birth place below the bundled city list — a town, village or pincode picked from
@@ -57,7 +58,7 @@ export type ProfileRoster = {
   people: readonly PersonProfile[];
 };
 
-export type BirthProfileErrors = Partial<Record<'date' | 'time' | 'cityId', string>>;
+export type BirthProfileErrors = Partial<Record<'date' | 'time' | 'cityId', BirthProfileErrorCode>>;
 
 /**
  * A household ceiling, not a technical one: the roster is read on the Jyotish

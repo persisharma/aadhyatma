@@ -214,7 +214,7 @@ export default function ShareTargetSheet({
       style={{ fontFamily: titleFont, fontSize: 18, color: colors.ink, textAlign: 'center', marginBottom: multi ? 2 : spacing.md }}
     >
       {choosingStyle ? pick(lang, { hi: 'कैसा कार्ड साझा करें?', en: 'Which card would you like to share?', gu: 'કયું કાર્ડ શેર કરવું છે?', kn: 'ಯಾವ ಕಾರ್ಡ್ ಹಂಚಿಕೊಳ್ಳಲು ಬಯಸುತ್ತೀರಿ?', mr: 'कोणते कार्ड शेअर करायचे?', te: 'ఏ కార్డ్ షేర్ చేయాలనుకుంటున్నారు?' }) : title ??
-        pick(lang, { hi: 'श्लोक साझा करें', en: 'Share this verse', gu: 'શ્લોક શેર કરો', kn: 'ಶ್ಲೋಕ ಹಂಚಿಕೊಳ್ಳಿ', mr: 'श्लोक शेअर करा', te: 'శ్లోకం షేర్ చేయండి' })}
+        pick(lang, { hi: 'श्लोक साझा करें', en: 'Share this verse', gu: 'શ્લોક શેર કરો', kn: 'ಶ್ಲೋಕ ಹಂಚಿಕೊಳ್ಳಿ', mr: 'श्लोक शेअर करा', te: 'శ్లోకం షేర్ చేయండి' })}
     </Text>
   );
 
@@ -226,7 +226,7 @@ export default function ShareTargetSheet({
       sub={textSub ? textSub : multi
         ? pick(lang, { hi: 'चुने पृष्ठ एक संदेश में — बिना चित्र', en: 'Selected pages as one message — no image', gu: 'પસંદ પૃષ્ઠ એક સંદેશમાં — ચિત્ર વિના', kn: 'ಆಯ್ಕೆಯ ಪುಟಗಳು ಒಂದು ಸಂದೇಶದಲ್ಲಿ — ಚಿತ್ರವಿಲ್ಲ', mr: 'निवडलेली पृष्ठे एका संदेशात — चित्राशिवाय', te: 'ఎంచుకున్న పేజీలు ఒకే సందేశంలో — చిత్రం లేకుండా' })
         : fullVerseImage
-        ? pick(lang, { hi: 'पूरा श्लोक और अर्थ — बिना चित्र', en: 'Full verse and meaning — no image', gu: 'સંપૂર્ણ શ્લોક અને અર્થ — ચિત્ર વિના', kn: 'ಸಂಪೂರ್ಣ ಶ್ಲೋಕ ಮತ್ತು ಅರ್ಥ — ಚಿತ್ರವಿಲ್ಲ', mr: 'संपूर्ण श्लोक आणि अर्थ — चित्राशिवाय', te: 'పూర్తి శ్లోకం మరియు అర్థం — చిత్రం లేకుండా' })
+        ? pick(lang, { hi: 'पूरा श्लोक और अर्थ — बिना चित्र', en: 'Full verse and meaning — no image', gu: 'સંપૂર્ણ શ્લોક અને અર્થ — ચિત્ર વિના', kn: 'ಸಂಪೂರ್ಣ ಶ್ಲೋಕ ಮತ್ತು ಅರ್ಥ — ಚಿತ್ರವಿಲ್ಲ', mr: 'संपूर्ण श्लोक आणि अर्थ — चित्राशिवाय', te: 'పూర్తి శ్లోకం మరియు అర్థం — చిత్రం లేకుండా' })
         : pick(lang, { hi: 'पूरा पाठ एक संदेश में — बिना चित्र', en: 'The full text as one message — no image', gu: 'આખું લખાણ એક સંદેશમાં — ચિત્ર વિના', kn: 'ಸಂಪೂರ್ಣ ಪಠ್ಯ ಒಂದು ಸಂದೇಶದಲ್ಲಿ — ಚಿತ್ರವಿಲ್ಲ', mr: 'संपूर्ण पाठ एका संदेशात — चित्राशिवाय', te: 'పూర్తి పాఠం ఒకే సందేశంలో — చిత్రం లేకుండా' })}
       chips={multi ? [String(selectedCount)] : undefined}
       onPress={onShareText}
@@ -464,7 +464,7 @@ export default function ShareTargetSheet({
             title={pick(lang, { hi: 'Instagram पोस्ट', en: 'Instagram post', gu: 'Instagram પોસ્ટ', kn: 'Instagram ಪೋಸ್ಟ್', mr: 'Instagram पोस्ट', te: 'Instagram పోస్ట్' })}
             sub={wholeCard
               ? pick(lang, { hi: 'पूरा कार्ड 4:5 फ़्रेम में — कुछ नहीं कटेगा', en: 'The whole card in a 4:5 frame — nothing cropped', gu: 'આખું કાર્ડ 4:5 ફ્રેમમાં — કશું કપાશે નહીં', kn: 'ಇಡೀ ಕಾರ್ಡ್ 4:5 ಚೌಕಟ್ಟಿನಲ್ಲಿ — ಏನೂ ಕತ್ತರಿಸುವುದಿಲ್ಲ', mr: 'संपूर्ण कार्ड 4:5 फ्रेममध्ये — काहीही कापले जाणार नाही', te: 'మొత్తం కార్డ్ 4:5 ఫ్రేమ్‌లో — ఏదీ కత్తిరించబడదు' })
-              : fullVerseImage ? pick(lang, { hi: 'पूरा श्लोक और अर्थ एक चित्र में', en: 'Complete verse and meaning in one image', gu: 'સંપૂર્ણ શ્લોક અને અર્થ એક ચિત્રમાં', kn: 'ಸಂಪೂರ್ಣ ಶ್ಲೋಕ ಮತ್ತು ಅರ್ಥ ಒಂದೇ ಚಿತ್ರದಲ್ಲಿ', mr: 'संपूर्ण श्लोक आणि अर्थ एका चित्रात', te: 'పూర్తి శ్లోకం మరియు అర్థం ఒకే చిత్రంలో' }) : pick(lang, { hi: 'फ़ीड के लिए 4:5 कार्ड', en: '4:5 card — for the feed', gu: 'ફીડ માટે 4:5 કાર્ડ', kn: 'ಫೀಡ್‌ಗಾಗಿ 4:5 ಕಾರ್ಡ್', mr: 'फीडसाठी 4:5 कार्ड', te: 'ఫీడ్ కోసం 4:5 కార్డ్' })}
+              : fullVerseImage ? pick(lang, { hi: 'पूरा श्लोक और अर्थ एक चित्र में', en: 'Complete verse and meaning in one image', gu: 'સંપૂર્ણ શ્લોક અને અર્થ એક ચિત્રમાં', kn: 'ಸಂಪೂರ್ಣ ಶ್ಲೋಕ ಮತ್ತು ಅರ್ಥ ಒಂದೇ ಚಿತ್ರದಲ್ಲಿ', mr: 'संपूर्ण श्लोक आणि अर्थ एका चित्रात', te: 'పూర్తి శ్లోకం మరియు అర్థం ఒకే చిత్రంలో' }) : pick(lang, { hi: 'फ़ीड के लिए 4:5 कार्ड', en: '4:5 card — for the feed', gu: 'ફીડ માટે 4:5 કાર્ડ', kn: 'ಫೀಡ್‌ಗಾಗಿ 4:5 ಕಾರ್ಡ್', mr: 'फीडसाठी 4:5 कार्ड', te: 'ఫీడ్ కోసం 4:5 కార్డ్' })}
             chips={wholeImage ? pageChip : [...pageChip, '4:5']}
             onPress={onShareInstagramPost}
             disabled={busy}
@@ -475,11 +475,11 @@ export default function ShareTargetSheet({
         <TargetRow
           lang={lang}
           icon="instagram"
-          title={pick(lang, { hi: 'Instagram स्टोरी / रील', en: 'Instagram story / reel', gu: 'Instagram સ્ટોરી / રીલ', kn: 'Instagram ಸ್ಟೋರಿ / ರೀಲ್', mr: 'Instagram स्टोरी / रील', te: 'Instagram స్టోరీ / రీల్' })}
+          title={pick(lang, { hi: 'Instagram स्टोरी / रील', en: 'Instagram story / reel', gu: 'Instagram સ્ટોરી / રીલ', kn: 'Instagram ಸ್ಟೋರಿ / ರೀಲ್', mr: 'Instagram स्टोरी / रील', te: 'Instagram స్టోరీ / రీల్' })}
           sub={wholeCard
-            ? pick(lang, { hi: 'स्टोरी फ्रेम में पूरा कार्ड', en: 'Story frame with the whole card', gu: 'સ્ટોરી ફ્રેમમાં આખું કાર્ડ', kn: 'ಸ್ಟೋರಿ ಚೌಕಟ್ಟಿನಲ್ಲಿ ಇಡೀ ಕಾರ್ಡ್', mr: 'स्टोरी फ्रेममध्ये संपूर्ण कार्ड', te: 'స్టోరీ ఫ్రేమ్‌లో మొత్తం కార్డ్' })
+            ? pick(lang, { hi: 'स्टोरी फ्रेम में पूरा कार्ड', en: 'Story frame with the whole card', gu: 'સ્ટોરી ફ્રેમમાં આખું કાર્ડ', kn: 'ಸ್ಟೋರಿ ಚೌಕಟ್ಟಿನಲ್ಲಿ ಇಡೀ ಕಾರ್ಡ್', mr: 'स्टोरी फ्रेममध्ये संपूर्ण कार्ड', te: 'స్టోరీ ఫ్రేమ్‌లో మొత్తం కార్డ్' })
             : fullVerseImage
-            ? pick(lang, { hi: 'स्टोरी फ्रेम में पूरा श्लोक और अर्थ', en: 'Story frame with the complete verse and meaning', gu: 'સ્ટોરી ફ્રેમમાં સંપૂર્ણ શ્લોક અને અર્થ', kn: 'ಸ್ಟೋರಿ ಚೌಕಟ್ಟಿನಲ್ಲಿ ಸಂಪೂರ್ಣ ಶ್ಲೋಕ ಮತ್ತು ಅರ್ಥ', mr: 'स्टोरी फ्रेममध्ये संपूर्ण श्लोक आणि अर्थ', te: 'స్టోరీ ఫ్రేమ్‌లో పూర్తి శ్లోకం మరియు అర్థం' })
+            ? pick(lang, { hi: 'स्टोरी फ्रेम में पूरा श्लोक और अर्थ', en: 'Story frame with the complete verse and meaning', gu: 'સ્ટોરી ફ્રેમમાં સંપૂર્ણ શ્લોક અને અર્થ', kn: 'ಸ್ಟೋರಿ ಚೌಕಟ್ಟಿನಲ್ಲಿ ಸಂಪೂರ್ಣ ಶ್ಲೋಕ ಮತ್ತು ಅರ್ಥ', mr: 'स्टोरी फ्रेममध्ये संपूर्ण श्लोक आणि अर्थ', te: 'స్టోరీ ఫ్రేమ్‌లో పూర్తి శ్లోకం మరియు అర్థం' })
             : pick(lang, { hi: 'पूरी स्क्रीन 9:16 — कुछ भी नहीं कटेगा', en: 'Full screen 9:16 — nothing gets cropped', gu: 'આખી સ્ક્રીન 9:16 — કશું કપાશે નહીં', kn: 'ಪೂರ್ಣ ಪರದೆ 9:16 — ಏನೂ ಕತ್ತರಿಸುವುದಿಲ್ಲ', mr: 'पूर्ण स्क्रीन 9:16 — काहीही कापले जाणार नाही', te: 'పూర్తి స్క్రీన్ 9:16 — ఏదీ కత్తిరించబడదు' })}
           chips={wholeImage ? pageChip : [...pageChip, '9:16']}
           onPress={onShareInstagramStory}
@@ -507,7 +507,7 @@ export default function ShareTargetSheet({
               hi: 'लंबे श्लोक एक ऊँचे चित्र में आएँगे। Instagram में चित्र का फ्रेम समायोजित करना पड़ सकता है।',
               en: 'Long verses use one taller image. You may need to adjust its framing in Instagram.',
               gu: 'લાંબા શ્લોક એક ઊંચા ચિત્રમાં આવશે. Instagram માં ચિત્રની ફ્રેમ ગોઠવવી પડી શકે છે.',
-              kn: 'ಉದ್ದವಾದ ಶ್ಲೋಕಗಳು ಒಂದೇ ಎತ್ತರದ ಚಿತ್ರದಲ್ಲಿ ಬರುತ್ತವೆ. Instagram ನಲ್ಲಿ ಚಿತ್ರದ ಚೌಕಟ್ಟನ್ನು ಹೊಂದಿಸಬೇಕಾಗಬಹುದು.',
+              kn: 'ಉದ್ದವಾದ ಶ್ಲೋಕಗಳು ಒಂದೇ ಎತ್ತರದ ಚಿತ್ರದಲ್ಲಿ ಬರುತ್ತವೆ. Instagram ನಲ್ಲಿ ಚಿತ್ರದ ಚೌಕಟ್ಟನ್ನು ಹೊಂದಿಸಬೇಕಾಗಬಹುದು.',
               mr: 'लांब श्लोक एका उंच चित्रात येतील. Instagram मध्ये चित्राची फ्रेम जुळवावी लागू शकते.',
               te: 'పొడవైన శ్లోకాలు ఒకే ఎత్తైన చిత్రంలో వస్తాయి. Instagramలో చిత్రం ఫ్రేమ్‌ను సర్దుబాటు చేయాల్సి రావచ్చు.',
             })}
@@ -578,7 +578,7 @@ export default function ShareTargetSheet({
           <ScrollView key={choosingStyle ? 'styles' : 'targets'} style={styles.body} bounces={false} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
             {!choosingStyle && (!multi || multi.view === 'targets') ? langChips : null}
             {choosingStyle ? <>
-              <Text style={[subLabel, { color: colors.inkMuted, textAlign: 'center' }]}>{pick(lang, { hi: 'दो रूप, वही श्लोक और पूरा अर्थ।', en: 'Two styles. The same complete verse and meaning.', gu: 'બે શૈલી, એ જ સંપૂર્ણ શ્લોક અને અર્થ.', kn: 'ಎರಡು ಶೈಲಿಗಳು. ಅದೇ ಸಂಪೂರ್ಣ ಶ್ಲೋಕ ಮತ್ತು ಅರ್ಥ.', mr: 'दोन रूपे, तोच संपूर्ण श्लोक आणि अर्थ.', te: 'రెండు శైలులు. అదే పూర్తి శ్లోకం మరియు అర్థం.' })}</Text>
+              <Text style={[subLabel, { color: colors.inkMuted, textAlign: 'center' }]}>{pick(lang, { hi: 'दो रूप, वही श्लोक और पूरा अर्थ।', en: 'Two styles. The same complete verse and meaning.', gu: 'બે શૈલી, એ જ સંપૂર્ણ શ્લોક અને અર્થ.', kn: 'ಎರಡು ಶೈಲಿಗಳು. ಅದೇ ಸಂಪೂರ್ಣ ಶ್ಲೋಕ ಮತ್ತು ಅರ್ಥ.', mr: 'दोन रूपे, तोच संपूर्ण श्लोक आणि अर्थ.', te: 'రెండు శైలులు. అదే పూర్తి శ్లోకం మరియు అర్థం.' })}</Text>
               {styleChoices}
               <Text style={[subLabel, { color: colors.inkMuted, textAlign: 'center' }]}>{pick(lang, { hi: 'कार्ड चुनते ही साझा करने के विकल्प खुलेंगे।', en: 'Tap a card to open sharing options.', gu: 'શેર કરવાના વિકલ્પો માટે કાર્ડ પસંદ કરો.', kn: 'ಹಂಚಿಕೆ ಆಯ್ಕೆಗಳಿಗೆ ಕಾರ್ಡ್ ಆರಿಸಿ.', mr: 'कार्ड निवडताच शेअर करण्याचे पर्याय उघडतील.', te: 'షేరింగ్ ఎంపికల కోసం కార్డ్‌ను తాకండి.' })}</Text>
             </> : cardStyle ? <Pressable onPress={backToStyles} disabled={busy} accessibilityRole="button" accessibilityLabel="Change card style" style={{ minHeight: 44, justifyContent: 'center' }}>

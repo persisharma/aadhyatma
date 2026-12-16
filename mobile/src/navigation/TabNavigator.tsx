@@ -1,3 +1,4 @@
+import { ReaderFocus } from './ReaderFocus';
 import React, { Suspense } from 'react';
 import { ActivityIndicator, Text, View, useWindowDimensions } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
@@ -11,7 +12,7 @@ import AudioStackNavigator from './AudioStackNavigator';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
 import { useGitaLanguage } from '@/data/gita/language';
-import { contentByLang } from '@/utils/localize';
+import { contentByLang, pick } from '@/utils/localize';
 import { scriptTitleFont } from '@/utils/langType';
 import type { TabParamList } from './types';
 import {
@@ -46,6 +47,7 @@ function MoreTabRoot() {
 const IMMERSIVE_ROUTES = ['VratKathaReader', 'VidhiConduct'];
 
 export default function TabNavigator() {
+  const [readerFocus, setReaderFocus] = React.useState(false);
   const { colors } = useTheme();
   const { lang } = useGitaLanguage();
   const insets = useSafeAreaInsets();
@@ -62,7 +64,6 @@ export default function TabNavigator() {
 
   // Tab labels follow the reading language like the rest of the chrome — the
   // bar was the last surface still English-only under a fully Indic screen.
-  // contentByLang transliterates the Hindi label for gu/kn.
   const tabLabelStyle = {
     fontFamily: lang === 'en' ? fontFamilies.inter : scriptTitleFont(lang, fontFamilies.devanagariBold),
     fontSize: 11,
@@ -92,9 +93,16 @@ export default function TabNavigator() {
     };
   // More remains a hidden route for existing deep links, so override the
   // navigator's default "of 6" announcement with the five visible positions.
-  const tabAccessibilityLabel = (hi: string, en: string, position: number) =>
-    contentByLang(lang, `${hi}, टैब, ${position} / 5`, `${en}, tab, ${position} of 5`);
+  const tabAccessibilityLabel = (hi: string, en: string, position: number) => {
+    const name = contentByLang(lang, hi, en);
+    return pick(lang, {
+      hi: `${hi}, टैब, ${position} / 5`, en: `${en}, tab, ${position} of 5`,
+      gu: `${name}, ટૅબ, 5માંથી ${position}`, kn: `${name}, ಟ್ಯಾಬ್, 5 ರಲ್ಲಿ ${position}`,
+      mr: `${name}, टॅब, 5 पैकी ${position}`, te: `${name}, ట్యాబ్, 5లో ${position}`,
+    });
+  };
   return (
+    <ReaderFocus.Provider value={setReaderFocus}>
     <Tab.Navigator
       initialRouteName="HomeTab"
       screenOptions={{
@@ -119,7 +127,7 @@ export default function TabNavigator() {
             tabBarIcon: ({ focused, size }) => (
               <HomeIcon color={focused ? colors.iconAccent : colors.iconInk} size={size} />
             ),
-            tabBarStyle: IMMERSIVE_ROUTES.includes(focused)
+            tabBarStyle: IMMERSIVE_ROUTES.includes(focused) || (focused === 'SanatanReader' && readerFocus)
               ? { display: 'none' as const }
               : tabBarStyle,
           };
@@ -196,6 +204,7 @@ export default function TabNavigator() {
         })}
       />
     </Tab.Navigator>
+    </ReaderFocus.Provider>
   );
 }
 

@@ -1,4 +1,5 @@
 import { useRatingShare } from '@/utils/useRatingShare';
+import {copy as settingsCopy} from '@/components/study/copy';
 import React, { useCallback, useRef, useState } from 'react';
 import { Alert, Linking, Modal, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
@@ -67,7 +68,7 @@ function nativeNameFont(lang: Lang, devanagariFallback: string): string {
 }
 
 type RowProps = {
-  icon: MoreIconName;
+  icon: MoreIconName|'backup';
   label: string;
   labelFontFamily: string;
   state?: string;
@@ -106,7 +107,7 @@ function SettingsRow({
       ]}
     >
       <View style={[styles.rowIcon, { backgroundColor: colors.goldTint }]}>
-        <MoreIcon name={icon} />
+        {icon==='backup'?<AppIcon name="download" size={23} color={colors.saffronDeep}/>:<MoreIcon name={icon} />}
       </View>
       <View style={[styles.rowCopy, largeText && styles.rowCopyStacked]}>
         <Text
@@ -326,7 +327,7 @@ export default function MoreScreen({ navigation }: Props) {
                     <Text style={{ marginTop: 3, fontFamily: chromeFont, fontSize: 14, color: colors.inkMuted }} numberOfLines={largeText ? undefined : 1}>
                       <Text style={{ color: colors.saffron, fontFamily: fontFamilies.interSemiBold }}>{profileTotals.totalReads}</Text>
                       {' '}
-                      {pick(lang, { hi: 'श्लोक', en: 'verses', gu: 'શ્લોક', kn: 'ಶ್ಲೋಕ', mr: 'श्लोक', te: 'శ్లోకాలు' })}
+                      {pick(lang, { hi: 'श्लोक', en: 'verses', gu: 'શ્લોક', kn: 'ಶ್ಲೋಕ', mr: 'श्लोक', te: 'శ్లోకాలు' })}
                       {'    ·    '}
                       <Text style={{ color: colors.saffron, fontFamily: fontFamilies.interSemiBold }}>{streak}</Text>
                       {' '}
@@ -372,6 +373,8 @@ export default function MoreScreen({ navigation }: Props) {
                   onPress={() => navigation.navigate('Wishlist')}
                   accessibilityLabel={`Wishlist, ${bookmarks.length} verse${bookmarks.length !== 1 ? 's' : ''} saved`}
                 />
+                <SettingsRow testID="more-backup" icon="backup" label={settingsCopy.backup[lang]} labelFontFamily={labelFont}
+                  onPress={() => navigation.navigate('Backup')} accessibilityLabel={settingsCopy.backup[lang]} />
                 {/* कुल परम्परा (PRD-29 Part B) — the family record; state names
                     the saved kuldev once one is chosen. */}
                 <SettingsRow
@@ -439,16 +442,14 @@ export default function MoreScreen({ navigation }: Props) {
                   }
                   testID="more-janma-tithi"
                 />
-                {/* वास्तु दिशा (PRD-24) — the More-row NEW state for one release,
-                    the widget-gallery pattern. */}
+                {/* वास्तु दिशा (PRD-24). Its launch NEW state was retired with the
+                    Daan and Widgets rows' (December 2026, design.md §37). */}
                 <SettingsRow
                   icon="purpose"
                   label={pick(lang, { hi: 'वास्तु दिशा', en: 'Vastu Disha', gu: 'વાસ્તુ દિશા', kn: 'ವಾಸ್ತು ದಿಶಾ', mr: 'वास्तु दिशा', te: 'వాస్తు దిశ' })}
                   labelFontFamily={labelFont}
-                  state="NEW"
-                  stateFontFamily={fontFamilies.interSemiBold}
                   onPress={() => navigation.navigate('VastuDisha')}
-                  accessibilityLabel="Vastu Disha, new"
+                  accessibilityLabel="Vastu Disha"
                   testID="more-vastu-disha"
                 />
                 {/* दान-पुण्य (PRD-26) — the educate-first giving layer. */}
@@ -456,10 +457,8 @@ export default function MoreScreen({ navigation }: Props) {
                   icon="daan"
                   label={pick(lang, { hi: 'दान-पुण्य', en: 'Daan Punya', gu: 'દાન-પુણ્ય', kn: 'ದಾನ-ಪುಣ್ಯ', mr: 'दान-पुण्य', te: 'దాన-పుణ్యం' })}
                   labelFontFamily={labelFont}
-                  state="NEW"
-                  stateFontFamily={fontFamilies.interSemiBold}
                   onPress={() => navigation.navigate('DaanPunya')}
-                  accessibilityLabel="Daan Punya, new"
+                  accessibilityLabel="Daan Punya"
                   testID="more-daan-punya"
                 />
               </View>
@@ -476,6 +475,7 @@ export default function MoreScreen({ navigation }: Props) {
                 <View ref={languageRowRef} collapsable={false}>
                   <SettingsRow
                     first
+                    testID="more-language"
                     icon="language"
                     label={pick(lang, { hi: 'भाषा', en: 'Language', gu: 'ભાષા', kn: 'ಭಾಷೆ', mr: 'भाषा', te: 'భాష' })}
                     labelFontFamily={labelFont}
@@ -519,10 +519,8 @@ export default function MoreScreen({ navigation }: Props) {
                   icon="widgets"
                   label={pick(lang, { hi: 'होम-स्क्रीन विजेट', en: 'Home-Screen Widgets', gu: 'હોમ-સ્ક્રીન વિજેટ', kn: 'ಹೋಮ್-ಸ್ಕ್ರೀನ್ ವಿಜೆಟ್', mr: 'होम-स्क्रीन विजेट', te: 'హోమ్-స్క్రీన్ విడ్జెట్‌లు' })}
                   labelFontFamily={labelFont}
-                  state="NEW"
-                  stateFontFamily={fontFamilies.interSemiBold}
                   onPress={() => navigation.navigate('WidgetGallery')}
-                  accessibilityLabel="Home-Screen Widgets, new"
+                  accessibilityLabel="Home-Screen Widgets"
                   testID="more-home-widgets"
                 />
                 <SettingsRow
