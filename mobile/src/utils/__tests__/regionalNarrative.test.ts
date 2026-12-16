@@ -137,6 +137,34 @@ test.each(languages)('Sun in all twelve houses keeps its own care and only lords
   expect(advice.size).toBe(48);
 });
 
+test.each(languages)('Moon in all twelve houses keeps its own care with lordship and combustion in %s', lang => {
+  const quotes = new Set<string>();
+  const advice = new Set<string>();
+  for (let house = 1; house <= 12; house++) {
+    for (const [dignity, relation] of [['own', null], ['neutral', 'friend'], ['neutral', null], ['debilitated', null]] as const) {
+      const input: NarrativeInput = { graha: 'moon', house, dignity, relation, ruledHouses: [], combust: false, retrograde: false };
+      const core = placement(input)(lang);
+      const lord = placement({ ...input, ruledHouses: [4] })(lang);
+      const extra = placement({ ...input, ruledHouses: [4], retrograde: true, combust: true })(lang);
+      expect(core.quote).toContain(houses[lang][house - 1] + ' ' + houseWord[lang]);
+      expect(lord.lead.startsWith(core.quote + ' ')).toBe(true);
+      const combust = placement({ ...input, ruledHouses: [4], combust: true })(lang);
+      expect(combust.lead.startsWith(lord.lead + ' ')).toBe(true);
+      expect(combust.lead).toBe(extra.lead);
+      expect(combust.tend).toBe(core.tend);
+      expect(combust.lead).toMatch(script[lang]);
+      expect(lord.lead).toMatch(script[lang]);
+      expect(lord.tend).toBe(core.tend);
+      expect(core.tend).toMatch(script[lang]);
+      if (lang === 'kn') expect(kannadaTextKitSafe(combust.lead + core.tend)).toBe(combust.lead + core.tend);
+      quotes.add(core.quote);
+      advice.add(core.tend);
+    }
+  }
+  expect(quotes.size).toBe(48);
+  expect(advice.size).toBe(48);
+});
+
 test.each(languages)('only applicable modifiers follow the core reading in %s', lang => {
   for (const graha of ['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', 'saturn', 'rahu', 'ketu'] as const) {
     const node = graha === 'rahu' || graha === 'ketu';
