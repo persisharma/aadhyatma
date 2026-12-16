@@ -751,12 +751,12 @@ test('sankrantis land on the civil day that contains the ingress', () => {
 });
 
 // Makar Sankranti alone carries the Dharma Sindhu after-sunset rule: when the Sun
-// enters Makara after sunset, the Punya Kaal — and the festival kept on it — move
+// enters Makara beyond the three-ghati twilight, the Punya Kaal — and the festival kept on it — move
 // to the next sunrise. 2027/2031/2035 ingress at ~9-10 PM IST (hours past the 72-min
 // twilight exception), so the festival is Jan 15, not the Jan-14 ingress day. Drik,
 // Prokerala and AstroSage all publish Jan 15 for 2027. The other eleven sankrantis
 // keep the ingress day (asserted above).
-test('Makar Sankranti after-sunset ingress is kept on the next sunrise', () => {
+test('Makar Sankranti after twilight is kept on the next sunrise', () => {
   assert.equal(engineDate('makar-sankranti', 2027), '2027-01-15', 'makar 2027 after-sunset → next day');
   assert.equal(engineDate('makar-sankranti', 2031), '2031-01-15', 'makar 2031 after-sunset → next day');
   assert.equal(engineDate('makar-sankranti', 2035), '2035-01-15', 'makar 2035 after-sunset → next day');

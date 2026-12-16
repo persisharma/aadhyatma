@@ -115,10 +115,14 @@ green; the user-facing report was Dussehra 2026 showing 21 Oct against Drik's 20
 Every lunar rule was then re-derived under each convention for 2024–2031, and each
 disagreement was settled against a published date (Drik for New Delhi unless noted):
 
-| dayRule | Convention | Rules | Published cases that decided it |
+| dayRule | Convention | Rules | Reference cases and [December rule audit](../../../docs/engineering/panchang-day-rule-audit-2026-12.md) |
 |---|---|---|---|
 | `aparahna` | afternoon, first of two | Dussehra (+ darsha amavasya, 4 avatar jayantis) | 12 Oct 2024, 20 Oct 2026, 9 Oct 2027, 27 Sep 2028 |
-| `pradosh` | evening (sunset + 0.1 night), first of two | Diwali, Dhanteras, Ahoi Ashtami, Parashurama & Dattatreya Jayanti, Bachh Baras, both Pradosh vrats, Purnima vrat | Diwali 31 Oct 2024 / 8 Nov 2026 / 17 Oct 2028; Pradosh 30 Jan, 28 Apr 2026; Purnima vrat 2 Jan, 2 Mar, 28 Jul 2026 |
+| `pradosh` | evening midpoint, first of two | Diwali, Parashurama and Dattatreya Jayanti, Bachh Baras | Diwali 31 Oct 2024 / 8 Nov 2026 / 17 Oct 2028 |
+| `pradosh-vrat` | greater Trayodashi overlap, later on tie or neither | both monthly Pradosh vrats | 297 Ujjain dates in `__tests__/fixtures/pradoshUjjain.ts` |
+| `pradosh-window` | evening overlap, later if both or neither | Dhanteras | 15 Oct 2028, 4 Nov 2029 |
+| `ahoi` | full second evening or longer overlap | Ahoi Ashtami | 26 Oct 2032 |
+| `purvahna-first` | first forenoon before Madhyahna | Vasant Panchami | 31 Jan 2028 |
 | `nishita` | midnight, first of two | Maha & Masik Shivaratri, Sharad Purnima, Kojagara | 15 Feb 2026, 11 Feb 2029; Masik 17 Mar, 9 Sep 2026; Sharad 16 Oct 2024 |
 | `ratri` | pradosh, else nishita | Masik Kalashtami, Kaal Bhairav Jayanti | all 13 Kalashtamis of 2026 (10 Apr vs 5 Aug decide the order); KBJ 22 Nov 2024, 20 Nov 2027 |
 | `madhyahna` | midday | + Sita Navami, Ganga Saptami, Vat Savitri, Satyanarayan, **Maha Navami** (new rule) | 5 May, 3 May, 26 May 2025; Satyanarayan 2026 list; Maha Navami 11 Oct 2024 → 15 Oct 2029 (six years) |

@@ -1,73 +1,110 @@
-# Panchang day-rule audit — December 2026
+# How Vedansh selects these observance days
 
-A nirnaya audit of observance day-selection, run after the "jyotish solid" request.
-Goal: every observance date must be **convention-derived** — grounded in a stated
-nirnaya rule plus astronomy — and only cross-checked against almanacs, never
-date-matched to one. The engine must be right in years no almanac was consulted.
+## Scope and evidence
 
-Governing principle (owner, 11 Dec 2026): **do not trust Drik (or any single source)
-blindly.** A retag ships only when a stated convention requires it; an almanac is a
-check on the derivation, not its source. A scratch export of one city is not a source.
+Compared with `2d8f8200d`, 17 Ujjain observance dates move by one day across
+2024–2035. The same 17 changes occur in each of Purnimant and Amanta. Six IDs
+change, counting the two pakshas separately. The tithi itself, rule IDs,
+followed vrats, regional lenses and notification preferences stay unchanged.
+City scans use cache v16. The bundled table is for Ujjain. Existing fallback
+to Ujjain while another city's scan is pending still applies.
 
-## Outcome — six observances moved (cache v15 → v16)
+Vedansh calculates the tithi from geocentric lunar elongation and uses local
+sunrise and sunset on Indian civil dates. A published date is a comparison.
+Record the rite, the tradition and the astronomical interval before changing
+a rule. Neither matching a publisher nor passing an internal calculation
+establishes that a convention is universal.
 
-All six are grounded in a convention and independently re-derived by
-`scripts/verify-observances.mts` (failures = 0). Dates below are the shipped
-(precomputed) days; the change is vs the Dec 2026 `main` baseline.
+## Monthly Pradosh
 
-| Observance | New rule | Convention | Example |
+[Dharma Sindhu, Trayodashi nirnaya](https://whm.cdsharma.in/dharma-nirnay?g=ds&p=4&t=path)
+places the vrata in the first three night muhurtas. Measure the intersection
+of Trayodashi with sunset through one fifth of the night ending at the next
+sunrise. Use the actual tithi boundaries. A midpoint can miss an entire
+eligible evening, as on 15 October 2028.
+
+- Only one evening overlaps. Use that evening.
+- Both overlap. Compare the durations. Equal or two complete windows favour
+  the second day. A longer first evening must allow puja and the night meal.
+- Neither overlaps. Use the later day, which contains the intervening sunrise.
+  Do not manufacture a puja interval. The shared sunrise resolver handles
+  skipped and repeated tithis and the adjacent-year boundary.
+
+**Interpretation of sufficient time.** We follow the
+[IGNOU explanation of the vrata](https://egyankosh.ac.in/bitstream/123456789/80295/1/Unit-2.pdf#page=13),
+which asks whether the rites can finish before Trayodashi ends. When both
+evenings overlap, Trayodashi necessarily continues overnight from the first
+evening into the second. This reading allows the first evening when it has
+more coverage. A stricter reading requires the *excess duration itself* to
+suffice. The text gives no fixed number of minutes. We have not invented
+one. This matters for 16–17 January 2030, where Ujjain has roughly 127 vs
+122 minutes. The selected date is 16 January in Ujjain and 17 January in
+Delhi. These are convention-dependent results.
+
+Independent Swiss Ephemeris overlaps below are in minutes, earlier evening
+first. Dates in the last column are the new Ujjain dates. The comparison
+includes every occurrence, including years with 13 of one paksha.
+
+| Paksha | Previous date | Earlier / later minutes | Selected date |
 |---|---|---|---|
-| Vasant Panchami | `purvahna-first` | पूर्वाह्नव्यापिनी — first of two days whose forenoon (first 0.2 of daylight) the Panchami covers | 2028: 31 Jan, not udaya 1 Feb |
-| Dhanteras | `pradosh-window` | Trayodashi prevails *anywhere* in the pradosh kaal (sunset → +0.2 night), not only at its 0.1 midpoint | 2028: 15 Oct, not 16 Oct |
-| Makar Sankranti | `punyaKaalAfterSunset` | Dharma Sindhu: an ingress after sunset carries the Punya Kaal — and the festival — to the next sunrise; **Makar only** | 2027/2031/2035: 15 Jan, not 14 Jan |
-| Pradosh vrat (shukla) | `pradosh` later-of-two | प्रदोषव्याप्तौ परा — later of two pradosh-covering days | 2031: 26 Dec, not 25 Dec |
-| Pradosh vrat (krishna) | `pradosh` later-of-two | same | 2034: 8 Dec, not 7 Dec |
-| Ahoi Ashtami | `pradosh` later-of-two | same (Ashtami pervades the full kaal only on the later day) | 2032: 26 Oct, not 25 Oct |
+| Shukla | 19 Jul 2024 | 37 / 28 | 18 Jul 2024 |
+| Krishna | 4 Jan 2027 | 137 / 159 | 5 Jan 2027 |
+| Krishna | 4 May 2027 | 62 / 36 | 3 May 2027 |
+| Krishna | 16 Oct 2028 | 73 / 0 | 15 Oct 2028 |
+| Krishna | 10 Apr 2029 | 71 / 137 | 11 Apr 2029 |
+| Krishna | 27 Jun 2030 | 78 / 125 | 28 Jun 2030 |
+| Krishna | 21 Jan 2031 | 26 / 0 | 20 Jan 2031 |
+| Krishna | 1 Sep 2032 | 110 / 137 | 2 Sep 2032 |
+| Shukla | 31 Mar 2034 | 110 / 120 | 1 Apr 2034 |
+| Krishna | 7 Dec 2034 | 135 / 159 | 8 Dec 2034 |
+| Shukla | 20 Feb 2035 | 41 / 0 | 19 Feb 2035 |
 
-The last three are one code change: `pradosh` now takes the **later** of two
-covering days (`matchesLastVyapiniRuleOnDate`, udaya fallback) instead of the first.
-Every observance tagged `pradosh` inherits it; it changes a date only where there is
-a genuine two-day pradosh overlap.
+The old proposal incorrectly advanced 25 December 2031, 28 June 2034 and
+17 June 2035. The first evening wins by 157/87, 125/73 and 125/72 minutes
+respectively. Those dates stay unchanged relative to main. A second
+[Ujjain calendar](https://astro.solvedin.in/vrat/pradosh/2024/ujjain) also
+places the July 2024 vrata on the 18th. For January 2027 compare the
+[Ujjain tithi onset](https://www.realpanchang.in/en/panchang/ujjain/2027-01-04)
+and [Drik's Delhi listing](https://www.drikpanchang.com/panchang/day-panchang.html?date=05%2F01%2F2027&lang=en).
 
-## Why each is correct (not an artifact)
+## Other six changes
 
-- **Makar Sankranti** — ingress is astronomically after Ujjain sunset in 2027
-  (8:59 PM), 2031 (9:38 PM) and 2035 (10:22 PM), hours past the 72-minute twilight
-  exception, so the next-sunrise rule applies. Cross-checked: Drik, Prokerala,
-  AstroSage and Hindu Blog all publish 15 Jan 2027. A daylight ingress (2026,
-  2:57 PM) correctly stays on the ingress day — the rule does not move everything.
-- **Pradosh later-of-two** — for each of the three shifted dates, on day 1 the tithi
-  only *enters* mid-pradosh (absent at sunset); on day 2 it pervades the full kaal
-  from sunset. By प्रदोषव्याप्तौ परा the later day (full pervasion) is correct. Verified
-  per-date by sampling the tithi at sunset / 0.1-night / 0.2-night.
-- **Vasant Panchami / Dhanteras** — forenoon-first and pradosh-window respectively;
-  each matched by its stated convention and pinned in `observanceDates.test.ts`.
+| Observance | Previous → selected | Selection and limits |
+|---|---|---|
+| Makar Sankranti | 14 → 15 January in 2027, 2031 and 2035 | [Dharma Sindhu, Sankranti](https://whm.cdsharma.in/dharma-nirnay?g=ds&p=1&t=path) gives the next daylight for a night ingress into Makara, with a three-ghati evening exception. Keep an ingress through local sunset + 72 minutes on that civil date. An ingress after midnight but before dawn already belongs to the upcoming daylight's civil date. The other solar rows still mark the ingress. |
+| Vasant Panchami | 1 Feb → 31 Jan 2028 | [Dharma Sindhu, Magha](https://cdsharma.in/dharma-nirnay?g=ds&p=19&t=path) selects day two only when it alone has Purvahna. Vedansh uses Pratah and Sangava, ending at the start of Madhyahna (40% of daylight), following the [five-part day](https://vedicpupil.in/hi/library/books/matsya-purana/chapter-4). Panchami starts about 07:15 on 31 Jan and ends about 09:28 on 1 Feb. Both mornings qualify. A definition extending to solar noon could differ in other years. |
+| Dhanteras | 16 → 15 Oct 2028 | [Dharma Sindhu, Yama lamp](https://cdsharma.in/dharma-nirnay?g=ds&p=16&t=path) ties the rite to nightfall. Vedansh uses positive Pradosh overlap, with the [later day for both or neither](https://astroscorpio.com/dhanteras/2026). The 15th has about 73 minutes and the 16th has none. On 3–4 Nov 2029 neither evening overlaps in Ujjain. Keep 4 Nov under this convention even if a publisher lists 3 Nov. |
+| Ahoi Ashtami | 25 → 26 Oct 2032 | [Evening worship and star or moon sighting](https://shivpanchang.com/festival/ahoi-ashtami) motivate a separate evening rule. Ashtami begins about 19:04 on the 25th. The 26th has the whole evening window, versus about 80 minutes on the 25th. Prefer the full second evening, otherwise the longer overlap, with a tie going to the sunrise day. This is an explicit household-calendar convention. No universal Ahoi tie-break or prediction of visible stars is claimed. |
 
-## Already fixed independently (not re-touched)
+Swiss Ephemeris with Lahiri places the three late Makara ingresses near
+21:10, 21:52 and 22:28 IST. Vedansh uses its existing yearly ayanamsa
+approximation. The clocks differ by minutes, but each is well past Ujjain's
+roughly 19:13 cutoff. A near-boundary ingress warrants renewed comparison.
 
-`main` PR #842 ("Correct Durva Ashtami, Bol Choth and Thai Pusam dates") had already
-corrected **Durva Ashtami**, **Bahula/Bol Choth** and **Thai Pusam** via dedicated
-custom rules. Those were left exactly as `main` has them; this change does not move
-them.
+The generic evening midpoint rule stays unchanged for Diwali, Bachh Baras,
+Parashurama Jayanti and Dattatreya Jayanti. The puja window on a selected
+day can have additional constraints such as Vrishabha lagna. No unrelated
+date changes were found. Thai Pusam, Durva Ashtami and Bol Choth were already
+handled by their own rules.
 
-## Not changed deliberately
+## Reproduction
 
-Dhanteras 2029 is a genuine publisher split (Trayodashi sits in neither evening's
-pradosh kaal → the stated udaya fallback → 4 Nov; some almanacs print 3 Nov).
-The engine keeps its rule-consistent 4 Nov rather than match one almanac — exactly
-the blind-trust the governing principle forbids.
+Run from `mobile/` with dependencies installed. The Python audit is optional
+developer tooling and has no mobile runtime dependency.
 
-## Files
+```sh
+uv run --python 3.11 --with pyswisseph==2.10.3.2 python scripts/check-pradosh-ephemeris.py
+TZ=Asia/Kolkata npx tsx scripts/gen-precomputed-observances.mts
+VERIFY_YEARS=2024-2035 npm run verify:observances
+npm run test:engine
+```
 
-- `mobile/src/panchang/engine.ts` — `tithiAtPradoshEnd` (sunset + 0.2 night).
-- `mobile/src/panchang/festivalEngine.ts` — `purvahna-first`, `pradosh-window`
-  (+ `tithiInPradoshWindow`), `pradosh` later-of-two, Makar Punya-Kaal
-  (`solarIngressInstant`, solar matcher delegation).
-- `mobile/src/panchang/types.ts` — `pradosh-window` / `purvahna-first` day rules,
-  `punyaKaalAfterSunset` field.
-- `mobile/src/panchang/festivals.ts` — vasant/dhanteras/makar tags.
-- `mobile/src/panchang/precomputedObservances.ts` — regenerated (2024–2035).
-- `mobile/src/panchang/observanceCache.ts` — `CACHE_VERSION` 16.
-- Tests: `observanceDates.test.ts`, `arcs.test.ts`, `jest/dayMatcherBounds`,
-  `jest/observanceCacheVersion`, oracle `scripts/verify-observances.mts`.
-- Docs: RULEBOOK §23.12 + §23.21, design.md (Sankranti + Evening-rule paragraphs).
+The Python check enumerates both Trayodashis directly from 144° and 324°
+elongation crossings, ending 12° later, using Moshier, Ujjain at 23.1765° N,
+75.7885° E, 494 m and local solar rise/set. It checks the 297 independent
+dates in `pradoshUjjain.ts`. The TypeScript verifier compares the complete
+series in both calendars and the existing annual subset. Its annual
+calculations share astronomy inputs with the app. Regression tests check
+the live matcher and table on both sides of each moved date, the January
+2030 city split and the Makar cutoff. These checks do not certify every
+tradition, every city, or every catalog entry independently.

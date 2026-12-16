@@ -1754,3 +1754,6 @@ The feed publisher renews the 60-day Instagram token weekly and keeps the newest
 ## [2026-12-16] ingest | Install identity and analytics retention
 
 Updated [[integrations/device-registry]] for concurrent startup, optional native modules, Android analytics aliases and atomic first-seen archival. Database migration, VM rollout and native checks remain pending.
+
+## [2026-12-16] ingest | Observance day selection
+Updated [[panchang]] with local Makar twilight, dedicated lunar windows, v16 city cache and the 2024–2035 independent Pradosh series.

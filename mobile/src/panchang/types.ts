@@ -130,8 +130,9 @@ export type ObservanceRelativeRule = 'friday-before-purnima';
  *   Dussehra (Vijayadashami's aparajita puja / vijay muhurat): 2026's dashami
  *   opens 20 Oct 12:50 PM, so udaya said 21 Oct against Drik's 20 Oct.
  * - `pradosh` — the tithi running in the EVENING (midpoint of the first three
- *   of the night's fifteen muhurtas). Diwali's Lakshmi Puja, Dhanteras, the
- *   monthly Pradosh vrat, Bachh Baras.
+ *   of the night's fifteen muhurtas). Diwali's Lakshmi Puja and Bachh Baras.
+ * - `pradosh-vrat`, `pradosh-window`, `ahoi` and `purvahna-first` use
+ *   distinct intervals in specialDayRules.ts (RULEBOOK §23.21).
  * - `nishita` — the tithi running at MIDNIGHT (midpoint of sunset and the next
  *   sunrise). Maha Shivaratri, Masik Shivaratri, Sharad Purnima / Kojagara.
  * - `ratri` — pradosh first; when the tithi covers no day's pradosh (it opens
