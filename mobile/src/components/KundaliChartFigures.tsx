@@ -1,5 +1,5 @@
 import React from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import Svg, { G, Path, Rect, Text as SvgText } from 'react-native-svg';
 
 import type { Lang } from '@/data/gita/language';
@@ -31,6 +31,35 @@ const SOUTH = [[1, 0], [2, 0], [3, 0], [3, 1], [3, 2], [3, 3], [2, 3], [1, 3], [
 
 const figureFont = (lang: Lang) => lang === 'en'
   ? fontFamilies.interSemiBold : scriptTitleFont(lang, fontFamilies.devanagariBold);
+
+type FigureLabel = { x: number; y: number; fontSize: number; fill: string; value: string };
+
+// Each Android SVG text span builds a glyph path on the UI thread. Let Android
+// shape the labels as native text instead. The viewBox still defines their
+// centres, including the two-unit inset of the square chart. Only the diagram
+// uses compact lettering. The focus targets and scalable List carry full names.
+function AndroidLabels({ labels, lang, side, inset = 0, id }: {
+  labels: FigureLabel[]; lang: Lang; side: number; inset?: number; id: string;
+}) {
+  const [width, setWidth] = React.useState(side);
+  const family = figureFont(lang);
+  return <View pointerEvents="none" importantForAccessibility="no-hide-descendants" testID={id}
+    style={StyleSheet.absoluteFill} onLayout={event => setWidth(event.nativeEvent.layout.width)}>
+    {labels.map(({ x, y, fontSize, fill, value }, i) => <Text key={i}
+      maxFontSizeMultiplier={1.1}
+      style={[styles.mark, {
+        fontFamily: family, fontSize: fontSize * width / side, color: fill,
+        left: `${100 * (x + inset) / side - 25}%`,
+        top: `${100 * (y + inset - fontSize * 0.36) / side}%`,
+      }]}>{value}</Text>)}
+  </View>;
+}
+
+function SvgLabels({ labels, lang }: { labels: FigureLabel[]; lang: Lang }) {
+  return <G fontFamily={figureFont(lang)} textAnchor="middle" pointerEvents="none">
+    {labels.map(({ value, ...position }, i) => <SvgText key={i} {...position}>{value}</SvgText>)}
+  </G>;
+}
 
 // SVG group accessibility frames can span the entire diagram on iOS. Give each
 // house a native focus target centred on its label as well as the painted area.
@@ -71,28 +100,35 @@ export function ChartFigure({ cells, lang, south, overlay, origin, legend, onOpe
     };
     return { ...cell, x, y, shape, thin, natal: abbreviate(cell.birth, false), moving: abbreviate(cell.today, true) };
   });
+  const marks = boxes.flatMap(({ x, y, sign, thin, natal, moving }, i) => {
+    const title = (i + 1) + (south ? ' · ' : ' ') + sign;
+    const lines: FigureLabel[] = [
+      { x, y: y - (overlay ? 9 : 4), fill: colors.saffronDeep,
+        fontSize: thin && title.length > 9 ? 8 : 9.5, value: title },
+      { x, y: y + (overlay ? 4 : 11), fill: colors.ink, fontSize: natal.length > 8 ? 9 : 10.6, value: natal || '–' },
+    ];
+    if (overlay && moving) lines.push({
+      x, y: y + 17, fill: GOCHAR_GREEN, fontSize: moving.length > 5 ? 9 : 10, value: '+ ' + moving,
+    });
+    return lines;
+  });
+  if (south) marks.push(
+    { x: 150, y: 132, fontSize: 14, fill: colors.saffronDeep, value: origin },
+    { x: 150, y: 155, fontSize: 12, fill: colors.ink, value: cells[0].sign },
+    { x: 150, y: 178, fontSize: 10, fill: GOCHAR_GREEN, value: legend },
+  );
   return <View style={[styles.frame, { backgroundColor: colors.brandIvory, borderColor: colors.cardActiveBorder, borderRadius: radii.md }]}>
     <View style={styles.square} testID={south ? 'south-indian-chart' : 'north-indian-chart'}>
       <Svg width="100%" height="100%" viewBox="-2 -2 304 304" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-        {boxes.map(({ x, y, shape, sign, thin, natal, moving }, i) => {
-          const title = (i + 1) + (south ? ' · ' : ' ') + sign;
+        {boxes.map(({ x, y, shape }, i) => {
           const paint = { fill: i ? colors.cardSurface : colors.skyDayUpper, stroke: colors.saffron, strokeWidth: 0.9 };
           return <G key={i} onPress={() => onOpen(i + 1)}>
             {south ? <Rect {...paint} x={x - 37.5} y={y - 37.5} width={75} height={75} /> : <Path {...paint} d={'M' + shape + 'Z'} />}
-            <G fontFamily={figureFont(lang)} textAnchor="middle" pointerEvents="none">
-              <SvgText x={x} y={y - (overlay ? 9 : 4)} fill={colors.saffronDeep}
-                fontSize={thin && title.length > 9 ? 8 : 9.5}>{title}</SvgText>
-              <SvgText x={x} y={y + (overlay ? 4 : 11)} fill={colors.ink} fontSize={natal.length > 8 ? 9 : 10.6}>{natal || '–'}</SvgText>
-              {overlay && !!moving && <SvgText x={x} y={y + 17} fill={GOCHAR_GREEN} fontSize={moving.length > 5 ? 9 : 10}>{'+ ' + moving}</SvgText>}
-            </G>
           </G>;
         })}
-        {south && <G fontFamily={figureFont(lang)} textAnchor="middle">
-          <SvgText x={150} y={132} fontSize={14} fill={colors.saffronDeep}>{origin}</SvgText>
-          <SvgText x={150} y={155} fontSize={12} fill={colors.ink}>{cells[0].sign}</SvgText>
-          <SvgText x={150} y={178} fontSize={10} fill={GOCHAR_GREEN}>{legend}</SvgText>
-        </G>}
+        {Platform.OS !== 'android' && <SvgLabels labels={marks} lang={lang} />}
       </Svg>
+      {Platform.OS === 'android' && <AndroidLabels labels={marks} lang={lang} side={304} inset={2} id="kundali-diagram-labels" />}
       {boxes.map(({ x, y, label }, i) => <Target key={i} x={(x + 2) / 304} y={(y + 2) / 304}
         label={label} id={'kundali-house-' + (i + 1)} onPress={() => onOpen(i + 1)} />)}
     </View>
@@ -125,31 +161,34 @@ export function SudarshanWheel({ lang, signs, labels, houseLabel, selected, onSe
   const active = [colors.skyDayUpper, '#bbd4c5', colors.skyDayTop, colors.saffronDeep];
   const muted = [colors.brandIvory, '#e2ebdc', colors.parchmentHighlight, colors.cardSurface];
   const inks = [colors.saffronDeep, GOCHAR_GREEN, colors.inkMuted, colors.inkSoft];
+  const marks = sectors.flatMap(({ arcs }, i) => arcs.map(({ x, y }, j) => {
+    const sign = j === 3 ? null : signs[j][i];
+    return {
+      x, y: y + 4, fontSize: j === 3 ? 12 : 11,
+      fill: j === 3 && selected === i + 1 ? colors.brandIvory : inks[j],
+      value: sign === null ? String(i + 1) : contentByLang(lang, SHORT_HI[sign], SHORT_EN[sign]),
+    };
+  }));
+  marks.push(
+    { x: 180, y: 174, fontSize: 14, fill: colors.saffronDeep, value: houseLabel },
+    { x: 180, y: 204, fontSize: 29, fill: colors.saffronDeep, value: String(selected) },
+  );
   return <View style={styles.square}>
     <Svg width="100%" height="100%" viewBox="0 0 360 360" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-      {sectors.map(({ arcs }, i) => <G key={i} onPress={() => onSelect(i + 1)} fontFamily={figureFont(lang)} textAnchor="middle">
-        {arcs.map(({ x, y, d }, j) => {
-          const outer = j === 3;
-          const sign = outer ? null : signs[j][i];
-          const value = sign === null ? String(i + 1) : contentByLang(lang, SHORT_HI[sign], SHORT_EN[sign]);
-          return <G key={j}>
-            <Path d={d} fill={(selected === i + 1 ? active : muted)[j]} stroke={colors.darshanBorder} strokeWidth={0.8} />
-            <SvgText x={x} y={y + 4} fontSize={outer ? 12 : 11} pointerEvents="none"
-              fill={outer && selected === i + 1 ? colors.brandIvory : inks[j]}>{value}</SvgText>
-          </G>;
-        })}
+      {sectors.map(({ arcs }, i) => <G key={i} onPress={() => onSelect(i + 1)}>
+        {arcs.map(({ d }, j) => <Path key={j} d={d} fill={(selected === i + 1 ? active : muted)[j]}
+          stroke={colors.darshanBorder} strokeWidth={0.8} />)}
       </G>)}
-      <G fontFamily={figureFont(lang)} textAnchor="middle" fill={colors.saffronDeep}>
-        <SvgText x={180} y={174} fontSize={14}>{houseLabel}</SvgText>
-        <SvgText x={180} y={204} fontSize={29}>{String(selected)}</SvgText>
-      </G>
+      {Platform.OS !== 'android' && <SvgLabels labels={marks} lang={lang} />}
     </Svg>
+    {Platform.OS === 'android' && <AndroidLabels labels={marks} lang={lang} side={360} id="kundali-wheel-labels" />}
     {sectors.map(({ cx, cy }, i) => <Target key={i} x={cx / 360} y={cy / 360} selected={selected === i + 1}
       label={labels[i]} id={'kundali-chakra-house-' + (i + 1)} onPress={() => onSelect(i + 1)} />)}
   </View>;
 }
 
 const styles = StyleSheet.create({
+  mark: { position: 'absolute', width: '50%', textAlign: 'center', includeFontPadding: false, transform: [{ translateY: '-50%' }] },
   frame: { padding: 6, borderWidth: 1 },
   square: { aspectRatio: 1, width: '100%', maxWidth: 480, alignSelf: 'center' },
   target: { position: 'absolute', width: 44, height: 44, marginLeft: -22, marginTop: -22 },

@@ -218,3 +218,30 @@ describe.each(['en', 'hi', 'gu', 'kn', 'mr', 'te'] as const)('%s', lang => {
     expect(tree.root.findAllByType(Native.Text).every(node => node.props.numberOfLines === undefined)).toBe(true);
   });
 });
+
+test('Android draws chart labels outside the SVG, preserving the full native house targets', () => {
+  jest.replaceProperty(Native.Platform, 'OS', 'android');
+  render();
+  const labels = (id: string) => byId(id).findAllByType(Native.Text).map(node => node.props.children);
+  const layer = byId('kundali-diagram-labels');
+  expect(layer.props.pointerEvents).toBe('none');
+  expect(layer.props.importantForAccessibility).toBe('no-hide-descendants');
+  const measure = (width: number) => act(() => layer.props.onLayout({ nativeEvent: { layout: { width } } }));
+  const size = () => Native.StyleSheet.flatten(layer.findAllByType(Native.Text)[0].props.style).fontSize;
+  measure(320);
+  const initial = size();
+  measure(400);
+  expect(size()).toBeCloseTo(initial * 1.25);
+  expect(labels('kundali-diagram-labels')).toHaveLength(24);
+  expect(labels('kundali-diagram-labels')).toContain('1 Kanya');
+  expect(label('kundali-house-1')).toMatch(/Kanya.*Virgo.*Ketu/);
+  tap('kundali-gochar-overlay');
+  expect(labels('kundali-diagram-labels').some(value => String(value).startsWith('+ '))).toBe(true);
+  tap('kundali-view-south');
+  expect(labels('kundali-diagram-labels')).toContain('1 · Kanya');
+  tap('kundali-chakra');
+  expect(labels('kundali-wheel-labels')).toHaveLength(50);
+  tap('kundali-chakra-house-4');
+  expect(labels('kundali-wheel-labels').at(-1)).toEqual('4');
+  expect(byId('kundali-compare-moon-4')).toBeTruthy();
+});
