@@ -16,6 +16,7 @@ const DaanLedgerScreen = lazyScreen('DaanLedger', 3, () => import('@/screens/Daa
 const GocharScreen = lazyScreen('Gochar', 3, () => import('@/screens/GocharScreen'));
 const GunaMilanScreen = lazyScreen('GunaMilan', 3, () => import('@/screens/GunaMilanScreen'));
 const KathaLibraryScreen = lazyScreen('KathaLibrary', 3, () => import('@/screens/KathaLibraryScreen'));
+const KundaliDetailScreen = lazyScreen('KundaliDetail', 4, () => import('@/screens/KundaliDetailScreen'));
 const KundaliScreen = lazyScreen('Kundali', 3, () => import('@/screens/KundaliScreen'));
 const MuhuratDetailScreen = lazyScreen('MuhuratDetail', 3, () => import('@/screens/MuhuratDetailScreen'));
 const MuhuratFinderScreen = lazyScreen('MuhuratFinder', 3, () => import('@/screens/MuhuratFinderScreen'));
@@ -159,6 +160,11 @@ export default function PanchangStackNavigator({ initialMode = 'calendar' }: { i
       <Stack.Screen
         name="AbujhDays"
         component={AbujhDaysScreen}
+        options={{ animation: 'slide_from_right' }}
+      />
+      <Stack.Screen
+        name="KundaliDetail"
+        component={KundaliDetailScreen}
         options={{ animation: 'slide_from_right' }}
       />
       <Stack.Screen

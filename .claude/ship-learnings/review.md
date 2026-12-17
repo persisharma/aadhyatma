@@ -91,3 +91,10 @@ Learnings are auto-captured after each /ship run. Read before starting the phase
 **Category:** correctness
 **Example:** JapmalaBanner chevron resumed a hymn via navigateToEntryStart (initialIndex:0), which the reader then auto-saved, overwriting the user's saved verse. Codex caught it.
 **Resolution pattern:** Reuse the listing-card resume path: `const p = getProgress(id); p ? navigateToProgress(nav, p) : navigateToEntryStart(nav, entry)`.
+
+### Keep the selected family member visible after reopening
+
+**Seen:** 1x — 2026-12-17
+**Category:** accessibility
+**Example:** A long chip row can move the only active birth stamp offscreen.
+**Resolution pattern:** Show the active stamp first and supply its accessibility value while preserving the stored order.

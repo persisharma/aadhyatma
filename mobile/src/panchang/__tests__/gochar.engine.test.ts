@@ -4,12 +4,14 @@ import { test } from 'node:test';
 
 import {
   activeHouseThemes,
+  buildGocharReading,
   computeGocharSnapshot,
   computePersonalGuidance,
   computeSadeSati,
   computeTaraBala,
   computeUpcomingIngresses,
   findNextIngress,
+  gocharIngressSteps,
 } from '../gochar';
 import { TARA_NAMES_EN, TARA_NAMES_HI } from '../taraChandraBala';
 import {
@@ -285,4 +287,57 @@ test('active house themes are unique, sorted, and theme-aligned', () => {
     snapshot.transits.filter((t) => t.supportive).map((t) => t.houseFromMoon)
   );
   assert.equal(themes.length, supportiveHouses.size);
+});
+
+test('the incremental scan yields within the day walk and bisection and preserves the two different Saturn horizons', () => {
+  for (const instant of ['2026-12-17T00:00:00Z', '2025-04-02T18:30:00Z', '2026-12-16T18:29:59Z']) {
+    const at = new Date(instant);
+    const scan = gocharIngressSteps(at);
+    let result = scan.next();
+    let yields = 0;
+    while (!result.done) {
+      assert.ok(++yields < 2600, 'finite scan');
+      result = scan.next();
+    }
+    assert.ok(yields > 100);
+    assert.deepEqual(result.value.ingresses, computeUpcomingIngresses(at));
+    assert.deepEqual(result.value.nextTransitionAt, computeSadeSati(chart, at).nextTransitionAt);
+    if (instant.startsWith('2026-12-17')) {
+      assert.equal(result.value.ingresses[0].at.toISOString(), '2026-12-22T02:10:22.526Z');
+      assert.equal(result.value.nextTransitionAt?.toISOString(), '2027-06-02T23:57:41.432Z');
+    } else if (instant.startsWith('2025')) {
+      assert.ok(result.value.nextTransitionAt);
+      assert.ok(!result.value.ingresses.some(e => e.graha === 'saturn'));
+    }
+  }
+});
+
+test('a single graha scan yields once per longitude including bisection, without visiting unrelated planets', () => {
+  const at = new Date('2026-12-17T18:00Z');
+  const steps = gocharIngressSteps(at, false, 'mercury');
+  let count = 0;
+  let result = steps.next();
+  while (!result.done) {
+    count++;
+    result = steps.next();
+  }
+  // Initial sample + six daily samples + 26 or 27 binary steps to one millisecond.
+  assert.ok(count === 33 || count === 34, String(count));
+  assert.deepEqual(result.value.ingresses, computeUpcomingIngresses(at).filter(e => e.graha === 'mercury'));
+});
+
+test('all twelve Moon origins have dated transit evidence and a distinct reflection basis outside the conversation example', () => {
+  const at = new Date('2026-12-17T12:00Z');
+  for (let moon = 0; moon < 12; moon++) {
+    const active = withJanma(chart, moon, 0);
+    const reading = buildGocharReading(active, at)!;
+    const sky = computeGocharSnapshot(active, at);
+    for (const fact of [...reading.basis, ...reading.promptBasis]) {
+      assert.equal(fact.asOfKey, sky.dateKey);
+      assert.equal(fact.fromMoonHouse, sky.transits.find(t => t.graha === fact.graha)!.houseFromMoon);
+    }
+    if (reading.example === 'conversation') assert.deepEqual(reading.basis.map(f => f.fromMoonHouse), [3, 7]);
+    else assert.equal(reading.promptBasis[0].graha, 'moon');
+  }
+  assert.equal(buildGocharReading(computeKundali({ ...UJJAIN_INPUT, date: new Date('2012-03-05T01:00Z') }), at), null);
 });

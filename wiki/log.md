@@ -1780,6 +1780,9 @@ Recorded the local overlap convention, its ritual timing limitation and the Janu
 ## [2026-12-16] ingest | Combined observance calculation
 Rebuilt both calendar tables using the shared instant-based Lahiri calculation and the reviewed day rules. City scans use v18 to invalidate both v16 and v17 results. See [[subsystems/panchang]].
 
+## [2026-12-17] ingest | Kundali profile selection and small-screen navigation
+Recorded the name-first switcher, saved chart sheet and single-line tab behaviour in [[panchang]].
+
 ## [2026-12-17] ingest | Instagram feed sync moved to the Worker's cron
 
 GitHub's scheduler ran the half-hourly feed sync only every 6 to 20 hours, beyond the app's two-hour freshness limit, so the banner would have been hidden most of the day. The feed Worker now runs the publisher itself on `*/30 * * * *` against its KV binding; the GitHub workflow keeps manual sync and clear. See [Where the sync runs](../docs/proposals/home-instagram-card.md#where-the-sync-runs).

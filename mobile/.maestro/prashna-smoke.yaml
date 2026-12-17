@@ -32,11 +32,11 @@ appId: com.prashantsharma.vedansh
 
 # Create the golden-fixture chart (same steps as kundali-report-smoke.yaml).
 - scrollUntilVisible:
-    element: { text: "Kundali. New. Tap to open." }
+    element: { text: 'Kundali\.( New\.)? Tap to open\.' }
     direction: DOWN
     timeout: 15000
     centerElement: true
-- tapOn: "Kundali. New. Tap to open."
+- tapOn: 'Kundali\.( New\.)? Tap to open\.'
 - waitForAnimationToEnd
 - extendedWaitUntil: { visible: { id: "jyotish-illustrated-landing" }, timeout: 60000 }
 - tapOn: "Create Kundali"
@@ -99,7 +99,7 @@ appId: com.prashantsharma.vedansh
     timeout: 10000
 - tapOn: { id: "kundali-generate-button" }
 - waitForAnimationToEnd
-- extendedWaitUntil: { visible: "Kundali result", timeout: 60000 }
+- extendedWaitUntil: { visible: { id: kundali-tab-overview }, timeout: 60000 }
 - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
 - waitForAnimationToEnd
 

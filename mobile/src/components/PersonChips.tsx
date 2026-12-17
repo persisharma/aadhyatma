@@ -16,27 +16,13 @@ import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import type { Lang } from '@/data/gita/language';
-import type { PersonProfile } from '@/panchang/birthProfiles';
+import { personLabel, type PersonProfile } from '@/panchang/birthProfiles';
 import { useTheme } from '@/theme/ThemeContext';
 import { contentByLang } from '@/utils/localize';
 import { indicSafeTag, pillTextStyle, scriptTitleFont } from '@/utils/langType';
+import AppIcon from './AppIcon';
 
 const CHIP_FONT_CAP = 1.25;
-
-/**
- * What a person is CALLED on a chip. The name when they have one; otherwise their
- * birth date — never an invented "Person 2", and never a bare id.
- */
-export function personLabel(person: PersonProfile): string {
-  const name = person.name?.trim();
-  if (name) return name;
-  return new Intl.DateTimeFormat('en-IN', {
-    timeZone: 'UTC',
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-  }).format(new Date(`${person.date}T00:00:00.000Z`));
-}
 
 export default function PersonChips({
   people,
@@ -45,6 +31,7 @@ export default function PersonChips({
   onSelect,
   onAdd,
   canAdd = true,
+  chartCaption,
   labelHi = 'किसके लिए',
   labelEn = 'Showing for',
   selectAccessibilityLabel,
@@ -61,6 +48,8 @@ export default function PersonChips({
   /** Omitted where adding is not reachable from the surface (e.g. Rashifal). */
   onAdd?: () => void;
   canAdd?: boolean;
+  /** Birth details for the active Kundali chip’s accessible value. */
+  chartCaption?: string;
   labelHi?: string;
   labelEn?: string;
   selectAccessibilityLabel: (label: string) => string;
@@ -75,11 +64,107 @@ export default function PersonChips({
   manageAccessibilityLabel?: string;
 }) {
   const { colors, typography, spacing, radii } = useTheme();
+  const row = React.useRef<ScrollView>(null);
+  React.useEffect(() => {
+    if (chartCaption) row.current?.scrollTo?.({ x: 0, animated: false });
+  }, [activeId, chartCaption]);
   if (people.length === 0) return null;
+  // Bring the selected profile into view without changing the saved order.
+  const current = chartCaption && people.find(person => person.id === activeId);
+  const visiblePeople = current ? [current, ...people.filter(person => person.id !== activeId)] : people;
+
+  const chips = visiblePeople.map((person) => {
+    const label = personLabel(person);
+    const selected = person.id === activeId;
+    const showPicker = selected && !!current;
+    return (
+      <Pressable
+        key={person.id}
+        onPress={() => onSelect(person.id)}
+        accessibilityRole="button"
+        accessibilityState={{ selected }}
+        accessibilityLabel={selectAccessibilityLabel(label)}
+        accessibilityHint={selected && chartCaption ? 'Choose a saved chart' : undefined}
+        accessibilityValue={selected && chartCaption ? { text: chartCaption } : undefined}
+        style={({ pressed }) => [
+          styles.chip,
+          !current && styles.bounded,
+          showPicker && styles.stamp,
+          {
+            borderColor: selected ? colors.saffronDeep : colors.divider,
+            backgroundColor: showPicker ? colors.saffronDeep : selected ? colors.saffronTint : colors.parchmentSoft,
+            borderRadius: radii.pill,
+          },
+          pressed && { opacity: 0.7 },
+        ]}
+      >
+        {showPicker && <View style={[styles.medallion, { backgroundColor: colors.darshanBead }]}>
+          <AppIcon name="family" size={18} color={colors.saffronDeep} weight="fill" />
+        </View>}
+        <Text
+          numberOfLines={1}
+          maxFontSizeMultiplier={CHIP_FONT_CAP}
+          style={{
+            color: showPicker ? colors.brandIvory : selected ? colors.saffronDeep : colors.inkSoft,
+            fontFamily: scriptTitleFont(lang, typography.cardHindi.fontFamily),
+            fontSize: showPicker ? 16 : 14,
+          }}
+        >
+          {label}
+        </Text>
+        {showPicker && <AppIcon name="caretDown" size={16} color={colors.brandIvory} />}
+      </Pressable>
+    );
+  });
+  const add = onAdd && canAdd ? (
+    <Pressable
+      onPress={onAdd}
+      accessibilityRole="button"
+      accessibilityLabel={addAccessibilityLabel}
+      style={({ pressed }) => [
+        styles.chip,
+        styles.addChip,
+        styles.bounded,
+        {
+          borderColor: colors.divider,
+          backgroundColor: colors.cardSurface,
+          borderRadius: radii.pill,
+        },
+        pressed && { opacity: 0.7 },
+      ]}
+    >
+      <Text
+        maxFontSizeMultiplier={CHIP_FONT_CAP}
+        style={{
+          color: colors.saffronDeep,
+          fontFamily: scriptTitleFont(lang, typography.cardHindi.fontFamily),
+          fontSize: 14,
+        }}
+      >
+        + {contentByLang(lang, 'जोड़ें', 'Add')}
+      </Text>
+    </Pressable>
+  ) : null;
+
+  // Allow even one long name to scroll at its natural width. Add stays
+  // beside the viewport so a large family never pushes it out of reach.
+  const rail = (
+    <ScrollView
+      ref={row}
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      style={current ? styles.names : undefined}
+      contentContainerStyle={[styles.row, !current && { paddingRight: spacing.xxl }]}
+      keyboardShouldPersistTaps="handled"
+    >
+      {chips}
+      {!current && add}
+    </ScrollView>
+  );
 
   return (
-    <View style={styles.wrap} accessibilityLabel="Person switcher">
-      <View style={styles.labelRow}>
+    <View style={[styles.wrap, chartCaption ? { marginBottom: 0 } : null]} accessibilityLabel="Person switcher">
+      {!chartCaption && <View style={styles.labelRow}>
         <Text
           maxFontSizeMultiplier={CHIP_FONT_CAP}
           style={[
@@ -107,76 +192,13 @@ export default function PersonChips({
             </Text>
           </Pressable>
         ) : null}
-      </View>
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={[styles.row, { paddingRight: spacing.xxl }]}
-        keyboardShouldPersistTaps="handled"
-      >
-        {people.map((person) => {
-          const label = personLabel(person);
-          const selected = person.id === activeId;
-          return (
-            <Pressable
-              key={person.id}
-              onPress={() => onSelect(person.id)}
-              accessibilityRole="button"
-              accessibilityState={{ selected }}
-              accessibilityLabel={selectAccessibilityLabel(label)}
-              style={({ pressed }) => [
-                styles.chip,
-                {
-                  borderColor: selected ? colors.saffronDeep : colors.divider,
-                  backgroundColor: selected ? colors.saffronTint : colors.parchmentSoft,
-                  borderRadius: radii.pill,
-                },
-                pressed && { opacity: 0.7 },
-              ]}
-            >
-              <Text
-                numberOfLines={1}
-                maxFontSizeMultiplier={CHIP_FONT_CAP}
-                style={{
-                  color: selected ? colors.saffronDeep : colors.inkSoft,
-                  fontFamily: scriptTitleFont(lang, typography.cardHindi.fontFamily),
-                  fontSize: 14,
-                }}
-              >
-                {label}
-              </Text>
-            </Pressable>
-          );
-        })}
-        {onAdd && canAdd ? (
-          <Pressable
-            onPress={onAdd}
-            accessibilityRole="button"
-            accessibilityLabel={addAccessibilityLabel}
-            style={({ pressed }) => [
-              styles.chip,
-              styles.addChip,
-              {
-                borderColor: colors.divider,
-                backgroundColor: colors.cardSurface,
-                borderRadius: radii.pill,
-              },
-              pressed && { opacity: 0.7 },
-            ]}
-          >
-            <Text
-              maxFontSizeMultiplier={CHIP_FONT_CAP}
-              style={{
-                color: colors.saffronDeep,
-                fontFamily: scriptTitleFont(lang, typography.cardHindi.fontFamily),
-                fontSize: 14,
-              }}
-            >
-              + {contentByLang(lang, 'जोड़ें', 'Add')}
-            </Text>
-          </Pressable>
-        ) : null}
-      </ScrollView>
+      </View>}
+      {current ? (
+        <View testID="kundali-stamp-row" style={styles.row}>
+          {rail}
+          {add}
+        </View>
+      ) : rail}
       {onAdd && !canAdd && fullMessageHi && fullMessageEn ? (
         <Text
           maxFontSizeMultiplier={CHIP_FONT_CAP}
@@ -205,8 +227,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 16,
     borderWidth: 1,
-    maxWidth: 220,
   },
+  bounded: { maxWidth: 220 },
+  names: { flexGrow: 0, flexShrink: 1 },
+  stamp: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingLeft: 7, paddingRight: 13, paddingVertical: 5 },
+  medallion: { width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   addChip: { borderStyle: 'dashed' },
   full: { fontSize: 11, lineHeight: 16, marginTop: 6 },
 });

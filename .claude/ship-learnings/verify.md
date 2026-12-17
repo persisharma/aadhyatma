@@ -169,3 +169,10 @@ Learnings are auto-captured after each /ship run. Read before starting the phase
 **Category:** test-flake
 **Example:** In `japam-banner-resume`, `- back` from the counter left it on the counter (swipe gesture consumed), so the "Back → listing" assert failed even though the nav is correct. The listing (CategoryList) also swallowed the swipe.
 **Resolution pattern:** Tap the header Back button by its a11y label (`tapOn: { text: "वापस" }` — an accessibility label Maestro reads from the tree, unlike rendered Devanagari). For multi-screen checks, re-`runFlow: _launch.yaml` between sub-tests rather than chaining swipe-backs.
+
+### Wait for the host sheet to dismiss before presenting a second iOS sheet
+
+**Seen:** 1x — 2026-12-17
+**Category:** navigation
+**Example:** Opening a transit from a chart house must preserve the selected house for Back.
+**Resolution pattern:** Use the iOS dismissal callback and test the full round trip. Android uses its request-close path.

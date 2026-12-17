@@ -1,7 +1,7 @@
 # PRD-47 — Kundali precision, Rashis and chart views
 
 **Draft · 16 December 2026 · baseline main `2d8f8200d`**
-**Current milestone** — Phase 0. All three seeded D1 comparisons pass. See the boundary decision below for remaining uncertainty within a crossing minute. Keep release and advancement pending final verification. This document owns scope, acceptance and progress across sessions. Later milestones are proposed. No release or change to default readings is implied.
+**Current milestone** — Phase 1 and the approved v4 Gochar comparison (17 December 2026). All three seeded D1 comparisons pass. See the boundary decision below for remaining uncertainty within a crossing minute. Keep release and advancement pending final verification. This document owns scope, acceptance and progress across sessions. Later milestones are proposed. No release or change to default readings is implied.
 
 ## User outcome
 
@@ -38,12 +38,37 @@ Use the unrounded sidereal Lahiri longitude at the recorded instant. Signs start
 
 ## Phase 1 — Find and compare birth signs
 
-- [ ] **1.1 Overview.** Add natal Surya beside Lagna and Chandra with clear explanations. Retain nakshatra, pada and current Dasha. Distinguish birth Sun from Panchang and explain the Moon default on Rashifal.
+- [x] **1.1 Overview.** Add natal Surya beside Lagna and Chandra with clear explanations. Retain nakshatra, pada and current Dasha. Distinguish birth Sun from Panchang and explain the Moon default on Rashifal.
 - [ ] **1.1a Boundary explanation.** Use `rashiBoundaryReview` to identify placements within the 0.012° audit band and name the neighbouring sign. Explain that methods can differ close to ingress. Use `birthTimeSensitivity` separately to show whether a one-minute or stated time difference changes the sign. Avoid claiming time sensitivity from angle alone. Keep the original sign, time and house visible. Check all languages and report surfaces before shipping.
-- [ ] **1.2 Chart selector.** Default to Lagna. Chandra and Surya count house one from the selected sign. Keep graha signs and degrees fixed. Update picture, life areas, house details, accessibility and help together. Never label a rotated origin as the birth Lagna. Reset safely on person change and preserve Back.
-- [ ] **1.3 Naam Rashi.** Reuse Namkaran's sound table in reverse. Support sound selection and ambiguous transliterations, no match and multiple matches. Explain name-based results separately from Janma Rashi. Never infer or overwrite birth details.
-- [ ] **1.4 Sudarshan Chakra.** Combine the three checked views with a labelled, accessible text equivalent. Verify aligned signs even when origins coincide.
-- [ ] **1.5 Sensitivity guidance.** Where applicable, show which placement changes for the tested time variation and what remains stable. Avoid implying the recorded birth time is wrong.
+- [x] **1.2 Chart selector.** Default to Lagna. Chandra and Surya count house one from the selected sign. Keep graha signs and degrees fixed. Update picture, life areas, house details, accessibility and help together. Never label a rotated origin as the birth Lagna. Reset safely on person change and preserve Back.
+- [x] **1.3 Naam Rashi.** Reuse Namkaran's sound table in reverse. Support sound selection and ambiguous transliterations, no match and multiple matches. Explain name-based results separately from Janma Rashi. Never infer or overwrite birth details.
+- [x] **1.4 Sudarshan Chakra.** Combine the three checked views with a labelled, accessible text equivalent. Verify aligned signs even when origins coincide.
+- [x] **1.5 Sensitivity guidance.** Where applicable, show which placement changes for the tested time variation and what remains stable. Avoid implying the recorded birth time is wrong.
+
+### Approved extension · v4
+
+The 17 December design approval includes the following implementation tasks. Checked boxes track implementation and feature tests. Release acceptance is tracked separately below. Keep release and merge separate from design approval.
+
+- [x] **1.6 Readings.** Give adults a topic, one supportive point, a caution, an everyday example and the chart evidence. Explain Uchcha and Neecha separately from the combined reading. Preserve educational positions for younger profiles.
+- [x] **1.7 Optional practices.** Open a focused sheet for one practice. Prove the exact Japam, Paath and Daan Punya destinations and Back behaviour. Keep seva and clothing advice local and optional.
+- [x] **1.8 Gochar.** Add the fifth Kundali tab, Overview entry, daily basis, all nine transits, seven days, Sade Sati and upcoming changes. Check the 06:00 IST daily anchor separately from the precise Dasha instant. Invalidate pending work on blur, edits, person and date changes.
+- [x] **1.9 Chart comparison.** Include the originally proposed 1.5 scope now. North, South and the text list must agree. The overlay uses the same daily snapshot as Gochar. Verify house → transit → practice and return, preserving the selected comparison.
+
+The approved preview used the synthetic Chennai profile for 3 November 1966 at 11:45 IST and a 17 December 2026 Gochar snapshot. Use real profile data and the current app clock in production. Bhav Chalit, divisional charts and further interpretation rules remain in Phase 2.
+
+### Phase 1 release checks
+
+- [x] Compare the previous screens, the approved v4 design and the native implementation with the same Chennai chart. Retain the full dated timeline after the Dasha summary.
+- [x] Exercise Japam, Paath, Daan Punya, Seva and clothing, then return through a Chandra house and its transit.
+- [x] Exercise browser comparisons in all six languages at both app sizes, including 320 px and landscape.
+- [x] Restore the active birth stamp’s saved-person picker and hide Share and Edit on Gochar. Verify a rejected selection preserves the active chart and permits retry.
+- [x] Bound a cold ingress chunk to 16 longitude evaluations at most, check cancellation on tab exit and suspend the Dasha refresh timer while inactive. Test the first foreground refresh.
+- [x] Keep Add visible at 320 dp and 1.3 system font scale. Open a blank form, leave without saving and reopen the same chart. Test the separate Add control for one and multiple saved profiles.
+- [x] **17 December switcher revision.** Show the saved name or a birth-date fallback in the result chip. Show the full details and selected state in the picker. Keep people and tabs on one line each with horizontal scrolling and a fixed Add action. Reveal the selected tab after a linked action or resize.
+- [x] Profile Android chart entry on the same release emulator before and after changing the diagram renderer. Compare North, South, transit marks, the wheel and house taps. Inspect frame times, memory and ANR logs during rapid tab changes. Physical device verification stays open.
+- [ ] Complete native acceptance on both platforms, including enlarged system type, assistive technologies, compact screens, family switching, offline restart and failure paths.
+- [ ] Finish the near-boundary text and report audit for every language. Confirm the saved Saturn placement remains Meena when illustrating adjacent Kumbha.
+- [ ] Check the daily scan on a low-end physical Android device, finish editorial checks and resolve outstanding CI before promotion.
 
 ## Phase 2 — Advanced charts and interpretation
 
@@ -71,3 +96,5 @@ For each changed journey verify Home and Panchang entry, guest and saved profile
 
 - **2026-12-16 · 0.7 completed under the boundary decision at `50291aee6`** — Refined shared precession and the existing Earth and Saturn series. The previously disputed birth is Meena. PASS original 150, 24 independent edge fixtures and three samples of 3,000 charts with zero D1 or angular exceptions. **Known limit** outside the seeded samples, a separate direct crossing differs by 49 seconds, giving different signs at 21:45 IST on 29 March 2025. The review helper flags it and the one-minute comparison changes signs. No changes to sign gates. [Measurements](../../../mobile/src/panchang/KUNDALI_VERIFICATION.md#rerun-against-the-independent-reference). Finer grids remain unapproved.
 - **2026-12-16 · 0.8 reverified at `50291aee6`** — [Verification and limits](../../../mobile/src/panchang/KUNDALI_VERIFICATION.md#revised-head-verification-at-50291aee6). PASS fresh and saved chart journeys on iOS and Android, Android offline restart and Gochar, TypeScript, 935 engine tests, 467 targeted Jest tests, 319 data, 49 Ask, 59 widgets and 624 observance comparisons. Both calendar systems regenerated identically to the first revision. Integrated main `d4633d64e`. Required remote checks remain pending in the draft review. No release. Next authorised user-facing milestone starts at 1.1, including 1.1a.
+
+- **2026-12-17 · Phase 1** — [Implementation and evidence](https://github.com/persisharma/aadhyatma/pull/870). The Chennai fixture spans the Moon, Lagna and Sun chart origins, nine grahas, a seven-day Gochar outlook and the recorded Saturn boundary. The iOS walkthrough reached the Sun counter and Surya Ashtakam and returned from Daan Punya. Chandra house 3 → Mars transit → practice → Back restored the house and overlay. Android retained the saved child profile and withheld practice on both Gochar and its transit sheet. The 288-case browser run includes responsive chart and graha checks. The reader retry failure reproduced on the baseline. Its revised test checks that a chapter list can open during storage retries without entering a reader or overwriting progress. The full Jest suite passes. Keep the release checks above open until verified.

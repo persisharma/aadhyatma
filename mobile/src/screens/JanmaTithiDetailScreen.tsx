@@ -8,7 +8,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import JanmaReminderPaused from '@/components/JanmaReminderPaused';
 import ReaderHeader from '@/components/ReaderHeader';
 import ObservanceDetailHero from '@/components/ObservanceDetailHero';
-import { personLabel } from '@/components/PersonChips';
+import { personLabel } from '@/panchang/birthProfiles';
 import { useGitaLanguage } from '@/data/gita/language';
 import { useNotificationPreferences } from '@/contexts/NotificationPreferencesContext';
 import { library, type LibraryEntry } from '@/data/texts';

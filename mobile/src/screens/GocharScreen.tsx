@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import {
   Pressable,
   ScrollView,
@@ -21,10 +21,7 @@ import {
   activeHouseThemes,
   computeGocharSnapshot,
   computeSadeSati,
-  computeUpcomingIngresses,
   type GocharSnapshot,
-  type IngressEvent,
-  type SadeSatiStatus,
 } from '@/panchang/gochar';
 import {
   GRAHA_NAMES_EN,
@@ -43,7 +40,9 @@ import {
   scriptBodyFont,
   scriptTitleFont,
 } from '@/utils/langType';
-import { runWhenIdle } from '@/utils/runWhenIdle';
+import { useGocharIngresses } from '@/components/useGocharIngresses';
+import { useJyotishNow } from '@/panchang/useJyotishNow';
+import { ageBandAt } from '@/panchang/kundaliBasis';
 
 type Props = NativeStackScreenProps<PanchangStackParamList, 'Gochar'>;
 
@@ -89,7 +88,8 @@ export default function GocharScreen({ navigation }: Props) {
   const { lang } = useGitaLanguage();
   const rootNav = useNavigation<any>();
   const { chart, loadState, profile, people } = useKundali();
-  const today = useMemo(() => new Date(), []);
+  const today = useJyotishNow(chart);
+  const adult = chart !== null && ageBandAt(chart, today) === 'adult';
 
   // Cheap solves render immediately; the ingress scans (day-walks over the
   // ephemeris) wait for interactions, the same discipline as useMuhurat.
@@ -97,38 +97,21 @@ export default function GocharScreen({ navigation }: Props) {
     () => (chart ? computeGocharSnapshot(chart, today) : null),
     [chart, today]
   );
-  const sadeSatiNow = useMemo(
-    () => (chart ? computeSadeSati(chart, today, { boundaryScanDays: 0 }) : null),
-    [chart, today]
+  const sadeSatiView = useMemo(
+    () => (adult ? computeSadeSati(chart, today, { boundaryScanDays: 0 }) : null),
+    [adult, chart, today]
   );
-  const [sadeSati, setSadeSati] = useState<SadeSatiStatus | null>(null);
-  const [ingresses, setIngresses] = useState<readonly IngressEvent[] | null>(null);
-
-  useEffect(() => {
-    if (!chart) return undefined;
-    let cancelled = false;
-    const interaction = runWhenIdle(() => {
-      setTimeout(() => {
-        if (cancelled) return;
-        setSadeSati(computeSadeSati(chart, today));
-        setIngresses(computeUpcomingIngresses(today));
-      }, 0);
-    });
-    return () => {
-      cancelled = true;
-      interaction.cancel();
-    };
-  }, [chart, today]);
-
-  const sadeSatiView = sadeSati ?? sadeSatiNow;
-  const themes = snapshot ? activeHouseThemes(snapshot) : [];
+  const upcoming = useGocharIngresses(chart, today, true, adult);
+  const ingresses = upcoming?.ingresses ?? null;
+  const themes = adult && snapshot ? activeHouseThemes(snapshot) : [];
   const weekly = useMemo(
-    () => (chart ? computeWeeklyOutlook(chart, today) : null),
-    [chart, today]
+    () => (adult ? computeWeeklyOutlook(chart, today) : null),
+    [adult, chart, today]
   );
   const shaniEntry = library.find((entry) => entry.id === 'shani-ashtakam');
 
   const openShaniPractice = () => {
+    if (!adult) return;
     const target = shaniEntry ? buildEntryStartTarget(shaniEntry) : null;
     if (target) rootNav.navigate('HomeTab', target);
   };
@@ -413,7 +396,7 @@ export default function GocharScreen({ navigation }: Props) {
                         style={[
                           styles.supportDot,
                           {
-                            backgroundColor: transit.supportive
+                            backgroundColor: adult && transit.supportive
                               ? colors.gold
                               : colors.divider,
                           },
@@ -465,13 +448,13 @@ export default function GocharScreen({ navigation }: Props) {
                   </View>
                 ))}
                 <View style={styles.legendRow}>
-                  <View style={[styles.supportDot, { backgroundColor: colors.gold }]} />
+                  {adult && <View style={[styles.supportDot, { backgroundColor: colors.gold }]} />}
                   <Text style={[styles.legendText, { color: colors.inkMuted }]}>
-                    {contentByLang(
+                    {adult ? contentByLang(
                       lang,
                       'पारम्परिक रूप से सहायक भाव में · ℞ वक्री',
                       'In a traditionally supportive house · ℞ retrograde'
-                    )}
+                    ) : contentByLang(lang, '℞ वक्री', '℞ retrograde')}
                   </Text>
                 </View>
               </View>
@@ -648,12 +631,12 @@ export default function GocharScreen({ navigation }: Props) {
                     >
                       {meaningByLang(lang, sadeSatiView.bodyHi, sadeSatiView.bodyEn)}
                     </Text>
-                    {sadeSati?.nextTransitionAt && (
+                    {upcoming?.nextTransitionAt && (
                       <Text style={[styles.sadeSatiBoundary, { color: colors.inkMuted }]}>
                         {contentByLang(
                           lang,
-                          `शनि का अगला राशि-प्रवेश · ${formatDay(sadeSati.nextTransitionAt, lang)}`,
-                          `Saturn’s next sign change · ${formatDay(sadeSati.nextTransitionAt, lang)}`
+                          `शनि का अगला राशि-प्रवेश · ${formatDay(upcoming.nextTransitionAt, lang)}`,
+                          `Saturn’s next sign change · ${formatDay(upcoming.nextTransitionAt, lang)}`
                         )}
                       </Text>
                     )}

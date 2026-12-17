@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'mobile/src/components/KundaliLearning.tsx'
+      - 'mobile/src/components/KundaliChart*.tsx'
+      - 'mobile/src/components/kundaliChartCopy.ts'
       - 'mobile/src/components/KundaliArtwork.tsx'
       - 'mobile/src/components/NorthIndianChart.tsx'
       - 'mobile/visual/kundali/**'

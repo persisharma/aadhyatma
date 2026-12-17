@@ -8,8 +8,9 @@
  * one of several people lands on a survivor instead of the blank create form.
  */
 import React from 'react';
+import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import TestRenderer, { act } from 'react-test-renderer';
-import { Alert, Text, type AlertButton } from 'react-native';
+import { Alert, ScrollView, Text, type AlertButton } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { FontScaleProvider } from '@/contexts/FontScaleContext';
@@ -30,6 +31,8 @@ import { MAX_PEOPLE, birthProfileToInput, type BirthProfile } from '@/panchang/b
 const mockNavigation = { goBack: jest.fn(), navigate: jest.fn(), addListener: jest.fn(() => jest.fn()) };
 
 jest.mock('@react-navigation/native', () => ({
+  useFocusEffect: jest.fn(),
+  useIsFocused: () => true,
   useNavigation: () => mockNavigation,
   usePreventRemove: () => undefined,
 }));
@@ -68,7 +71,9 @@ function render(node: React.ReactElement): TestRenderer.ReactTestRenderer {
   let tree!: TestRenderer.ReactTestRenderer;
   act(() => {
     tree = TestRenderer.create(
-      <GitaLanguageProvider initialLang="en">{node}</GitaLanguageProvider>
+      <SafeAreaInsetsContext.Provider value={{ top: 44, bottom: 34, left: 0, right: 0 }}>
+        <GitaLanguageProvider initialLang="en">{node}</GitaLanguageProvider>
+      </SafeAreaInsetsContext.Provider>
     );
   });
   return tree;
@@ -131,9 +136,12 @@ test('Kundali: the switcher lists every saved person and moves the chart between
   expect(tree.root.findByProps({ accessibilityLabel: 'Person switcher' })).toBeTruthy();
   const meeraChip = tree.root.findByProps({ accessibilityLabel: 'Show Kundali for Meera' });
   expect(meeraChip.props.accessibilityState.selected).toBe(true);
+  const firstChip = () => tree.root.findAll(n => n.props.onPress && /^Show Kundali for /.test(n.props.accessibilityLabel))[0];
+  expect(firstChip().props.accessibilityLabel).toBe('Show Kundali for Meera');
   expect(textOf(tree)).toContain('Meera');
 
   await press(tree, 'Show Kundali for Aarav');
+  expect(firstChip().props.accessibilityLabel).toBe('Show Kundali for Aarav');
   expect(
     tree.root.findByProps({ accessibilityLabel: 'Show Kundali for Aarav' }).props.accessibilityState
       .selected
@@ -141,6 +149,80 @@ test('Kundali: the switcher lists every saved person and moves the chart between
   const body = textOf(tree);
   expect(body).toContain('Aarav');
   expect(body).toContain(moonSign(AARAV));
+  act(() => tree.unmount());
+});
+
+test.each([1, 2])('Kundali with %i saved: Add stays beside the stamp, outside the scrolling names', async count => {
+  await addPerson(AARAV);
+  if (count > 1) await addPerson(MEERA);
+  const tree = render(kundaliScreen);
+  const row = tree.root.findByProps({ testID: 'kundali-stamp-row' });
+  const add = { accessibilityLabel: 'Add another person' };
+  expect(row.findByProps(add)).toBeTruthy();
+  const names = row.findAllByType(ScrollView);
+  expect(names).toHaveLength(1);
+  expect(names[0].props.horizontal).toBe(true);
+  expect(names[0].findAllByProps(add)).toHaveLength(0);
+  if (count > 1) {
+    expect(names[0].findByProps({ accessibilityLabel: 'Show Kundali for Meera' })).toBeTruthy();
+  }
+  act(() => tree.unmount());
+});
+
+test.each([
+  { name: 'Radha Krishnan Sharma', label: 'Radha Krishnan Sharma' },
+  { name: '', label: '14 Aug 1992' },
+])('Kundali shows only $label on the chip and keeps identifying details in the picker', async ({ name, label }) => {
+  await addPerson({ ...AARAV, name });
+  const tree = render(kundaliScreen);
+  const select = 'Show Kundali for ' + label;
+  const chip = tree.root.findByProps({ accessibilityLabel: select });
+  expect(chip.findAllByType(Text).map(t => t.props.children)).toEqual([label]);
+  await press(tree, select);
+  const row = tree.root.findByProps({ accessibilityLabel: 'Choose ' + label });
+  expect(row.findAllByType(Text).map(t => t.props.children)).toEqual([
+    label, name ? '14 Aug 1992 · 05:42 · Ujjain' : '05:42 · Ujjain',
+  ]);
+  expect(row.props.accessibilityState.selected).toBe(true);
+  act(() => tree.unmount());
+});
+
+test('Kundali: the birth stamp opens the saved roster, supports dismissal and switches people', async () => {
+  await addPerson(AARAV);
+  await addPerson(MEERA);
+  const tree = render(kundaliScreen);
+  await press(tree, 'Show Kundali for Meera');
+  expect(textOf(tree)).toContain('Whose chart');
+  expect(tree.root.findByProps({ accessibilityLabel: 'Choose Meera' }).props.accessibilityState.selected).toBe(true);
+  await press(tree, 'Close');
+  expect(textOf(tree)).not.toContain('Whose chart');
+  await press(tree, 'Show Kundali for Meera');
+  await press(tree, 'Choose Aarav');
+  expect(textOf(tree)).not.toContain('Whose chart');
+  expect(tree.root.findByProps({ accessibilityLabel: 'Show Kundali for Aarav' }).props.accessibilityState.selected).toBe(true);
+  expect(textOf(tree)).toContain(moonSign(AARAV));
+  act(() => tree.unmount());
+});
+
+test('a failed roster write keeps the old chart and lets the person retry from either selector', async () => {
+  await addPerson(AARAV);
+  await addPerson(MEERA);
+  const tree = render(kundaliScreen);
+  const fail = () => jest.mocked(AsyncStorage.setItem).mockRejectedValueOnce(new Error('disk full'));
+  const error = 'The person could not be switched. Please try again.';
+  fail();
+  await press(tree, 'Show Kundali for Aarav');
+  expect(textOf(tree)).toContain(error);
+  expect(textOf(tree)).toContain(moonSign(MEERA));
+  await press(tree, 'Show Kundali for Meera');
+  fail();
+  await press(tree, 'Choose Aarav');
+  expect(textOf(tree)).toContain(error);
+  expect(tree.root.findByProps({ accessibilityLabel: 'Choose Meera' }).props.accessibilityState.selected).toBe(true);
+  await press(tree, 'Choose Aarav');
+  expect(textOf(tree)).not.toContain(error);
+  expect(textOf(tree)).not.toContain('Whose chart');
+  expect(textOf(tree)).toContain(moonSign(AARAV));
   act(() => tree.unmount());
 });
 
