@@ -133,9 +133,12 @@ test('Kundali: the switcher lists every saved person and moves the chart between
   expect(tree.root.findByProps({ accessibilityLabel: 'Person switcher' })).toBeTruthy();
   const meeraChip = tree.root.findByProps({ accessibilityLabel: 'Show Kundali for Meera' });
   expect(meeraChip.props.accessibilityState.selected).toBe(true);
+  const firstChip = () => tree.root.findAll(n => n.props.onPress && /^Show Kundali for /.test(n.props.accessibilityLabel))[0];
+  expect(firstChip().props.accessibilityLabel).toBe('Show Kundali for Meera');
   expect(textOf(tree)).toContain('Meera');
 
   await press(tree, 'Show Kundali for Aarav');
+  expect(firstChip().props.accessibilityLabel).toBe('Show Kundali for Aarav');
   expect(
     tree.root.findByProps({ accessibilityLabel: 'Show Kundali for Aarav' }).props.accessibilityState
       .selected

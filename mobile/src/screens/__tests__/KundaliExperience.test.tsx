@@ -709,3 +709,64 @@ test('the active chip announces its stamp and a comparison across midnight label
     mockChart = original;
   }
 });
+
+test('Chennai boundary review retains the recorded placement and the original chart on Back', () => {
+  const original = mockChart;
+  try {
+    mockChart = computeKundali(birthProfileToInput({ cityId: 'chennai', date: '1966-11-03', time: '11:45' }));
+    const navigation = { ...mockNavigation, push: jest.fn() };
+    const tree = render(<KundaliScreen navigation={navigation as any} route={{ key: 'birth-tools', name: 'Kundali' } as any} />);
+    const press = (testID: string) => act(() => tree.root.findByProps({ testID }).props.onPress());
+    for (const view of ['time', 'naam']) {
+      press('kundali-' + view);
+      expect(navigation.push).toHaveBeenLastCalledWith('KundaliDetail', { personId: mockPerson.id, view });
+    }
+    const time = renderDetail({ view: 'time' });
+    expect(textOf(time)).toContain('Methods may differ at a boundary');
+    expect(textOf(time)).toContain('Kumbha');
+    expect(textOf(time)).toContain('Meena');
+    expect(textOf(time)).toContain('11:45');
+    act(() => time.root.findByProps({ testID: 'time-delta-15' }).props.onPress());
+    expect(mockChart.grahas.find(g => g.graha === 'saturn')?.rashiIndex).toBe(11);
+    press('kundali-tab-chart');
+    press('kundali-origin-moon');
+    press('kundali-gochar-overlay');
+    press('kundali-house-3');
+    press('kundali-transit-mars');
+    const close = () => press('transit-close');
+    if (tree.root.findAllByProps({ testID: 'transit-close' }).length === 0) {
+      act(() => tree.root.findAllByType(Modal).find(n => n.props.onDismiss)!.props.onDismiss());
+    }
+    press('transit-practice');
+    expect(navigation.push).toHaveBeenLastCalledWith('KundaliDetail', { personId: mockPerson.id, view: 'practice', graha: 'mars' });
+    close();
+    const closing = tree.root.findAllByType(Modal).find(n => n.props.onDismiss && !n.props.visible);
+    if (closing) act(() => closing.props.onDismiss());
+    expect(tree.root.findByProps({ testID: 'kundali-transit-mars' })).toBeTruthy();
+  } finally {
+    mockChart = original;
+  }
+});
+
+test('graha detail has working links for reference, practice, explanation and return to the list', () => {
+  const navigation = { ...mockNavigation, push: jest.fn(), popTo: jest.fn(), navigate: jest.fn() };
+  const params = { personId: mockPerson.id, view: 'graha' as const, graha: 'moon' as const };
+  const tree = render(<KundaliDetail navigation={navigation as any} route={{ key: 'graha', name: 'KundaliDetail', params }} />);
+  const press = (testID: string) => act(() => tree.root.findByProps({ testID }).props.onPress());
+  press('kundali-reading-full');
+  press('kundali-reading-reference');
+  expect(navigation.navigate).toHaveBeenCalledWith('GrahaReference', { focusGraha: 'moon' });
+  for (const view of ['why', 'practice']) {
+    press('kundali-' + view + '-moon');
+    expect(navigation.push).toHaveBeenLastCalledWith('KundaliDetail', { ...params, view });
+  }
+  press('kundali-reading-back');
+  expect(navigation.popTo).toHaveBeenCalledWith('Kundali', { showGrahas: true });
+  const setParams = jest.fn();
+  const list = render(<KundaliScreen navigation={{ ...navigation, setParams } as any}
+    route={{ key: 'grahas', name: 'Kundali', params: { showGrahas: true } }} />);
+  expect(setParams).toHaveBeenCalledWith({ showGrahas: undefined });
+  expect(list.root.findByProps({ testID: 'kundali-tab-grahas' }).props.accessibilityState.selected).toBe(true);
+  act(() => list.root.findByProps({ testID: 'kundali-graha-moon' }).props.onPress());
+  expect(navigation.push).toHaveBeenLastCalledWith('KundaliDetail', params);
+});

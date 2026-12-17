@@ -9,7 +9,7 @@ import {
   GRAHA_NAMES_EN, GRAHA_NAMES_HI, GRAHA_ORDER, HOUSE_THEME_EN, HOUSE_THEME_HI,
   RASHI_NAMES_EN, RASHI_NAMES_HI, getCurrentDasha, indiaDateKey, type Graha, type KundaliChart,
 } from '@/panchang/kundali';
-import { buildGocharReading, computeGocharSnapshot, computeSadeSati, type GocharSnapshot } from '@/panchang/gochar';
+import { buildGocharReading, computeGocharSnapshot, computeSadeSati, type GocharSnapshot, type GocharIngresses } from '@/panchang/gochar';
 import { BHAVA_PLAIN, GRAHA_UPAY, grahaReadingsApproved } from '@/panchang/grahaReadingContent';
 import { computeWeeklyOutlook } from '@/panchang/weeklyOutlook';
 import { useTheme } from '@/theme/ThemeContext';
@@ -202,11 +202,16 @@ export function TransitDetails({ onClose, onDismiss, visible = true, ...props }:
   </Sheet>;
 }
 
-function TransitContent({ ui, chart, at, graha, onPractice }: Omit<DetailProps, 'onClose'> & { ui: UI }) {
+function TransitContent({ ui, chart, at, graha, onPractice, saturnScan }: Omit<DetailProps, 'onClose'> & {
+  ui: UI;
+  saturnScan?: GocharIngresses | null;
+}) {
   const { lang, m, name, sign } = ui;
   const snapshot = useMemo(() => computeGocharSnapshot(chart, at), [chart, at]);
   const guide = useMemo(() => buildGocharReading(chart, at)?.guidance, [chart, at]);
-  const upcoming = useGocharIngresses(chart, at, graha !== 'moon' && graha !== 'ketu', false, graha);
+  // Sade Sati owns its Saturn scan while this nested sheet is open.
+  const standalone = useGocharIngresses(chart, at, saturnScan === undefined && graha !== 'moon' && graha !== 'ketu', false, graha);
+  const upcoming = saturnScan === undefined ? standalone : saturnScan;
   const birth = chart.grahas.find(p => p.graha === graha)!;
   const x = snapshot.transits.find(t => t.graha === graha)!;
   const event = upcoming?.ingresses.find(e => e.graha === graha);
@@ -339,7 +344,7 @@ function Today({ ui, chart, at, reading, snapshot, onDasha, onTransit, onPractic
   const focused = useIsFocused();
   const dasha = getCurrentDasha(chart, at);
   const sati = useMemo(() => computeSadeSati(chart, at, { boundaryScanDays: 0 }), [chart, at]);
-  const upcoming = useGocharIngresses(chart, at, sheet === 'sati' && nested === null, true, 'saturn');
+  const upcoming = useGocharIngresses(chart, at, sheet === 'sati', true, 'saturn');
   const practice = GRAHA_ORDER.find(id => GRAHA_UPAY[id].practiceSourceId === g.sourceId);
   const why = pick(lang, { en: 'Why this reading?', hi: 'इसका आधार', gu: 'આનો આધાર શું છે?', kn: 'ಇದರ ಆಧಾರವೇನು?', mr: 'याचा आधार काय?', te: 'దీనికి ఆధారం ఏమిటి?' });
   const satiTitle = c(sati.headlineHi, sati.headlineEn);
@@ -407,7 +412,7 @@ function Today({ ui, chart, at, reading, snapshot, onDasha, onTransit, onPractic
       <Sheet ui={ui} art={nested ?? (sheet === 'why' ? 'moon' : 'saturn')} detail={!!nested}
         title={nested ? `${name(nested)} · ${gocharLabel(lang)}` : sheet === 'why' ? (lang === 'hi' ? 'इसका आधार क्या है?' : why) : satiTitle}
         onClose={() => nested ? setNested(null) : setSheet(null)}>
-        {nested ? <TransitContent ui={ui} chart={chart} at={at} graha={nested} onPractice={onPractice} /> : <>
+        {nested ? <TransitContent ui={ui} chart={chart} at={at} graha={nested} onPractice={onPractice} saturnScan={sheet === 'sati' ? upcoming : undefined} /> : <>
         <Text style={ui.small}>{gocharDate(at, lang)}</Text>
         {sheet === 'why' ? <>
           <Text style={ui.body}>{ui.copy.explanation(sign(g.rashiIndex))}</Text>

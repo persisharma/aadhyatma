@@ -64,6 +64,10 @@ export default function PersonChips({
 }) {
   const { colors, typography, spacing, radii } = useTheme();
   if (people.length === 0) return null;
+  // The result chip is the only birth stamp. Keep it in view when reopening
+  // a later family member without changing the order in the saved roster.
+  const current = chartCaption && people.find(person => person.id === activeId);
+  const visiblePeople = current ? [current, ...people.filter(person => person.id !== activeId)] : people;
 
   return (
     <View style={[styles.wrap, chartCaption ? { marginBottom: 0 } : null]} accessibilityLabel="Person switcher">
@@ -97,12 +101,13 @@ export default function PersonChips({
         ) : null}
       </View>}
       <ScrollView
+        key={current ? current.id : undefined}
         horizontal
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={[styles.row, { paddingRight: spacing.xxl }]}
         keyboardShouldPersistTaps="handled"
       >
-        {people.map((person) => {
+        {visiblePeople.map((person) => {
           const label = personLabel(person);
           const selected = person.id === activeId;
           return (

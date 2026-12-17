@@ -71,7 +71,7 @@ test('Moon-based prompts have inspectable transit evidence and use the practice 
   act(() => jest.runAllTimers());
   expect(text()).toContain('3 Jun 2027');
   show(gochar(child));
-  expect(text()).not.toMatch(/Sade Sati|Make space|practice|Current Dasha|Supportive|Favourable/);
+  expect(text()).not.toMatch(/Sade Sati|Speak clearly|practice|Current Dasha|Supportive|Favourable/);
   expect(text()).toContain('Explore the positions with a parent.');
 });
 
@@ -224,6 +224,23 @@ test('reopening a calculated weekly ingress performs no additional searches, inc
     expect(scan).toHaveBeenCalledTimes(1);
     show(<TransitDetails chart={profile} at={new Date('2026-12-18T06:00Z')} graha="mercury" onPractice={actions.onPractice} onClose={actions.onDasha} />);
     expect(scan).toHaveBeenCalledTimes(2);
+  } finally {
+    scan.mockRestore();
+  }
+});
+
+test('opening Saturn from Sade Sati shares the extended search even while it is pending', () => {
+  const scan = jest.spyOn(engine, 'gocharIngressSteps');
+  try {
+    show(gochar({ ...chart }));
+    press('gochar-sati');
+    press('gochar-sati-transit');
+    act(() => jest.runAllTimers());
+    expect(text()).toContain('3 Jun 2027');
+    press('transit-close');
+    press('gochar-sati-transit');
+    act(() => jest.runAllTimers());
+    expect(scan).toHaveBeenCalledTimes(1);
   } finally {
     scan.mockRestore();
   }
