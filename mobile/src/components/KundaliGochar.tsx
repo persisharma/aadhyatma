@@ -58,8 +58,8 @@ function useUI() {
   return {
     lang, colors, c, m, name, sign, house, copy, chartLabels,
     narrow: width / (factor * fontScale) < 335,
-    title: font(22, 'title', colors.ink),
-    value: font(18, 'title', colors.ink),
+    title: font(lang === 'en' ? 24 : 22, 'title', colors.ink),
+    value: font(lang === 'en' ? 20 : 18, 'title', colors.ink),
     label: font(12, 'label', colors.saffronDeep),
     small: font(11, 'label', colors.inkMuted),
     body: font(15, 'body', colors.ink),
@@ -77,7 +77,7 @@ function Row({ ui, art, label, value, detail, onPress, id, divided }: {
   onPress?: () => void; id?: string; divided?: boolean;
 }) {
   const inner = <>
-    <KundaliArtwork name={art} size={onPress ? 41 : 36} />
+    <KundaliArtwork name={art} size={id?.startsWith('kundali-dasha-') ? 52 : onPress ? 41 : 36} />
     <View style={s.flex}>
       <Text style={ui.label}>{label}</Text>
       <Text style={ui.value}>{value}</Text>
@@ -101,7 +101,7 @@ export function DashaSummary({ current, onLord, onGochar }: {
   const { lang, c, name } = ui;
   const { maha, antar } = current;
   const end = formatIndiaDate(maha.end, lang);
-  return <View style={{ gap: 12, marginBottom: 32 }}>
+  return <View style={{ gap: 16, marginBottom: 32 }}>
     <View>
       <Text style={ui.title}>{pick(lang, {
         en: 'Your current Dasha', hi: 'आपकी वर्तमान दशा', gu: 'તમારી વર્તમાન દશા',

@@ -8,6 +8,7 @@
  * one of several people lands on a survivor instead of the blank create form.
  */
 import React from 'react';
+import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import TestRenderer, { act } from 'react-test-renderer';
 import { Alert, Text, type AlertButton } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -70,7 +71,9 @@ function render(node: React.ReactElement): TestRenderer.ReactTestRenderer {
   let tree!: TestRenderer.ReactTestRenderer;
   act(() => {
     tree = TestRenderer.create(
-      <GitaLanguageProvider initialLang="en">{node}</GitaLanguageProvider>
+      <SafeAreaInsetsContext.Provider value={{ top: 44, bottom: 34, left: 0, right: 0 }}>
+        <GitaLanguageProvider initialLang="en">{node}</GitaLanguageProvider>
+      </SafeAreaInsetsContext.Provider>
     );
   });
   return tree;
@@ -146,6 +149,45 @@ test('Kundali: the switcher lists every saved person and moves the chart between
   const body = textOf(tree);
   expect(body).toContain('Aarav');
   expect(body).toContain(moonSign(AARAV));
+  act(() => tree.unmount());
+});
+
+test('Kundali: the birth stamp opens the saved roster, supports dismissal and switches people', async () => {
+  await addPerson(AARAV);
+  await addPerson(MEERA);
+  const tree = render(kundaliScreen);
+  await press(tree, 'Show Kundali for Meera');
+  expect(textOf(tree)).toContain('Whose chart');
+  expect(tree.root.findByProps({ accessibilityLabel: 'Choose Meera' }).props.accessibilityState.selected).toBe(true);
+  await press(tree, 'Close');
+  expect(textOf(tree)).not.toContain('Whose chart');
+  await press(tree, 'Show Kundali for Meera');
+  await press(tree, 'Choose Aarav');
+  expect(textOf(tree)).not.toContain('Whose chart');
+  expect(tree.root.findByProps({ accessibilityLabel: 'Show Kundali for Aarav' }).props.accessibilityState.selected).toBe(true);
+  expect(textOf(tree)).toContain(moonSign(AARAV));
+  act(() => tree.unmount());
+});
+
+test('a failed roster write keeps the old chart and lets the person retry from either selector', async () => {
+  await addPerson(AARAV);
+  await addPerson(MEERA);
+  const tree = render(kundaliScreen);
+  const fail = () => jest.mocked(AsyncStorage.setItem).mockRejectedValueOnce(new Error('disk full'));
+  const error = 'The person could not be switched. Please try again.';
+  fail();
+  await press(tree, 'Show Kundali for Aarav');
+  expect(textOf(tree)).toContain(error);
+  expect(textOf(tree)).toContain(moonSign(MEERA));
+  await press(tree, 'Show Kundali for Meera');
+  fail();
+  await press(tree, 'Choose Aarav');
+  expect(textOf(tree)).toContain(error);
+  expect(tree.root.findByProps({ accessibilityLabel: 'Choose Meera' }).props.accessibilityState.selected).toBe(true);
+  await press(tree, 'Choose Aarav');
+  expect(textOf(tree)).not.toContain(error);
+  expect(textOf(tree)).not.toContain('Whose chart');
+  expect(textOf(tree)).toContain(moonSign(AARAV));
   act(() => tree.unmount());
 });
 

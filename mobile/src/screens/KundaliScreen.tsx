@@ -23,7 +23,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import CalendarDatePicker from '@/components/CalendarDatePicker';
 import BirthTimeDialog from '@/components/BirthTimeDialog';
 import { BirthTools } from '@/components/KundaliBirthTools';
-import { ReadingFocus, GrahaList } from '@/components/KundaliReadings';
+import { ChartPeopleSheet, ReadingFocus, GrahaList } from '@/components/KundaliReadings';
 import { DashaSummary, GocharTeaser, KundaliGochar, TransitDetails } from '@/components/KundaliGochar';
 import { KundaliChartViews } from '@/components/KundaliChartViews';
 import { useJyotishNow } from '@/panchang/useJyotishNow';
@@ -141,6 +141,8 @@ export default function KundaliScreen({ navigation, route }: Props) {
   const { colors, typography, spacing, radii, elevation } = useTheme();
   const { lang } = useGitaLanguage();
   const rootNav = useNavigation<any>();
+  const { width, fontScale } = useWindowDimensions();
+  const stackHeaderActions = width / fontScale < 350;
   const {
     profile,
     chart,
@@ -173,6 +175,13 @@ export default function KundaliScreen({ navigation, route }: Props) {
     }
   }, [navigation,route.params?.showGrahas]);
   const [cityPickerVisible, setCityPickerVisible] = useState(false);
+  const [choosingPerson, setChoosingPerson] = useState(false);
+  const [switchingPerson, setSwitchingPerson] = useState(false);
+  const chartCaption = (person: BirthProfile) => {
+    const place = birthCity(person);
+    return [formatBirthDate(person.date), formatBirthTime(person.time),
+      place && contentByLang(lang, place.nameHi, place.nameEn)].filter(Boolean).join(' · ');
+  };
   const [shareVisible, setShareVisible] = useState(false);
   const openInEditMode = useRef(route.params?.editing === true);
   const contentScrollRef = useRef<ScrollView>(null);
@@ -277,14 +286,20 @@ export default function KundaliScreen({ navigation, route }: Props) {
   };
 
   const handleSelectPerson = async (id: string) => {
-    if (id === activeId && !creating) return;
-    setCreating(false);
-    setErrors({});
+    if (switchingPerson) return;
     setSaveError('');
-    setActiveTab('overview');
-    setEditing(false);
+    if (id === activeId && !creating) {
+      if (chart && !editing) setChoosingPerson(true);
+      return;
+    }
+    setSwitchingPerson(true);
     try {
       await selectPerson(id);
+      setChoosingPerson(false);
+      setCreating(false);
+      setErrors({});
+      setActiveTab('overview');
+      setEditing(false);
     } catch {
       setSaveError(
         contentByLang(
@@ -293,6 +308,8 @@ export default function KundaliScreen({ navigation, route }: Props) {
           'The person could not be switched. Please try again.'
         )
       );
+    } finally {
+      setSwitchingPerson(false);
     }
   };
 
@@ -355,7 +372,7 @@ export default function KundaliScreen({ navigation, route }: Props) {
         style={StyleSheet.absoluteFill}
       />
       <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
-        <View style={[styles.topBar, { paddingHorizontal: spacing.xxl }]}>
+        <View style={[styles.topBar, { paddingHorizontal: 18 }]}>
           <Pressable
             onPress={() => navigation.goBack()}
             accessibilityRole="button"
@@ -373,8 +390,8 @@ export default function KundaliScreen({ navigation, route }: Props) {
             <Text
               style={{
                 color: colors.ink,
-                fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily),
-                fontSize: 18,
+                fontFamily: lang === 'en' ? fontFamilies.latinBold : scriptTitleFont(lang, typography.readerTitle.fontFamily),
+                fontSize: lang === 'en' ? 21 : 19,
               }}
             >
               {contentByLang(lang, 'जन्म कुंडली', 'Birth Kundali')}
@@ -383,8 +400,8 @@ export default function KundaliScreen({ navigation, route }: Props) {
               {contentByLang(lang, 'लाहिरी · पूर्ण राशि भाव · IST', 'Lahiri · Whole signs · IST')}
             </Text>
           </View>
-          {chart && profile && !editing && !creating ? (
-            <View style={styles.headerActions}>
+          {chart && profile && !editing && !creating && activeTab !== 'gochar' ? (
+            <View style={[styles.headerActions, stackHeaderActions && styles.stackedActions]}>
               <Pressable
                 onPress={() => setShareVisible(true)}
                 accessibilityRole="button"
@@ -400,15 +417,15 @@ export default function KundaliScreen({ navigation, route }: Props) {
                 ]}
               >
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
-                <AppIcon name="share" size={15} />
-                <Text style={[styles.shareText, { color: colors.saffronDeep }]}>{contentByLang(lang, 'साझा करें', 'Share')}</Text>
-              </View>
+                  <AppIcon name="share" size={15} />
+                  <Text style={[styles.shareText, { color: colors.saffronDeep }]}>{contentByLang(lang, 'साझा करें', 'Share')}</Text>
+                </View>
               </Pressable>
               <Pressable
                 onPress={() => setEditing(true)}
                 accessibilityRole="button"
                 accessibilityLabel="Edit birth details"
-                hitSlop={10}
+                style={styles.editButton}
               >
                 <Text style={[styles.actionText, { color: colors.saffronDeep }]}>
                   {contentByLang(lang, 'बदलें', 'Edit')}
@@ -441,7 +458,7 @@ export default function KundaliScreen({ navigation, route }: Props) {
             <PersonChips
               people={people}
               chartCaption={!editing && !creating && profile && city && chart
-                ? [formatBirthDate(profile.date), formatBirthTime(profile.time), contentByLang(lang, city.nameHi, city.nameEn)].join(' · ')
+                ? chartCaption(profile)
                 : undefined}
               activeId={creating ? null : activeId}
               lang={lang}
@@ -455,6 +472,11 @@ export default function KundaliScreen({ navigation, route }: Props) {
               fullMessageHi={`${MAX_PEOPLE} लोग तक सहेजे जा सकते हैं। नया जोड़ने के लिए किसी को हटाएँ।`}
               fullMessageEn={`Up to ${MAX_PEOPLE} people can be saved. Remove someone to add another.`}
             />
+            {saveError && !editing && !creating && !choosingPerson ? (
+              <Text accessibilityRole="alert" style={[styles.caption, { color: colors.saffronDeep }]}>
+                {saveError}
+              </Text>
+            ) : null}
             {loadState === 'error' && !editing ? (
               <JyotishStateCard
                 kind="error"
@@ -530,7 +552,12 @@ export default function KundaliScreen({ navigation, route }: Props) {
           setCityPickerVisible(false);
         }}
       />
-      {chart && profile && (
+      {choosingPerson && activeId && chart && !editing && !creating && (
+        <ChartPeopleSheet people={people} activeId={activeId} caption={chartCaption}
+          onSelect={handleSelectPerson} error={saveError} switching={switchingPerson}
+          close={() => setChoosingPerson(false)} />
+      )}
+      {chart && profile && activeTab !== 'gochar' && (
         <JyotishShareSheet
           visible={shareVisible}
           lang={lang}
@@ -1792,15 +1819,17 @@ function CityPicker({
 const styles = StyleSheet.create({
   root: { flex: 1 },
   safe: { flex: 1 },
-  topBar: { minHeight: 64, flexDirection: 'row', alignItems: 'center', gap: 12 },
+  topBar: { minHeight: 60, flexDirection: 'row', alignItems: 'center', gap: 10 },
   // 44 to match the back control on every other screen (design.md §12). The 40
   // here was a local drift; the hitSlop already cleared the touch minimum, but
   // the control read visibly smaller than its counterparts.
   backButton: { width: 44, height: 44, borderRadius: 22, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   headerActions: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  sharePill: { minHeight: 34, paddingHorizontal: 9, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
-  shareText: { fontFamily: fontFamilies.interSemiBold, fontSize: 10 },
-  scroll: { paddingTop: 8 },
+  stackedActions: { flexDirection: 'column', gap: 0, paddingTop: 4, maxWidth: '42%' },
+  editButton: { minHeight: 44, minWidth: 44, justifyContent: 'center', alignItems: 'center' },
+  sharePill: { minHeight: 44, paddingHorizontal: 9, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  shareText: { flexShrink: 1, fontFamily: fontFamilies.interSemiBold, fontSize: 12 },
+  scroll: { paddingTop: 5 },
   loading: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   caption: { fontFamily: fontFamilies.inter, fontSize: 12, lineHeight: 18 },
   actionText: { fontFamily: fontFamilies.interSemiBold, fontSize: 12 },

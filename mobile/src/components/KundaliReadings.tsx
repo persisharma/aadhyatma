@@ -13,6 +13,7 @@ import { dignityBucket } from '@/panchang/narrative/types';
 import { BHAVA_PLAIN, narrativeReadingsApproved } from '@/panchang/grahaReadingContent';
 import type { KundaliGrahaCard as Card, KundaliReportPracticeId } from '@/panchang/kundaliReportModel';
 import { fontFamilies } from '@/theme/typography';
+import { personLabel, type PersonProfile } from '@/panchang/birthProfiles';
 import { scriptTitleFont, titleLeading } from '@/utils/langType';
 import { pick, verseLinesByLang } from '@/utils/localize';
 import KundaliArtwork from './KundaliArtwork';
@@ -46,8 +47,8 @@ function useReadingStyles() {
   return {
     ...ui,
     compact: width / (factor * fontScale) < 350,
-    title: title(22),
-    value: title(18),
+    title: title(english ? 24 : 22),
+    value: title(english ? 20 : 18),
     small: { ...ui.body, fontSize: 14 * factor, lineHeight: (english ? 21 : 24) * factor },
     body: { ...ui.body, color: colors.ink, fontSize: 15 * factor, lineHeight: (english ? 23 : 26) * factor },
     micro: { ...ui.label, color: colors.inkMuted, fontSize: (english ? 12 : 13) * factor, lineHeight: (english ? 18 : 22) * factor },
@@ -156,7 +157,7 @@ export function ReadingFocus({ chart, at, ...actions }: Context & Actions) {
   const card = cards.find(c => c.graha === graha);
   if (!card) return null;
   const name = ui.name(card.graha);
-  return <View style={[s.stack, { marginBottom: 16 }]}>
+  return <View style={[s.stack, { marginTop: 10, marginBottom: 16 }]}>
     <Text style={ui.title} accessibilityRole="header">{pick(lang, { hi: 'आप क्या समझना चाहते हैं?', en: 'What matters to you?', gu: 'તમે શું સમજવા માંગો છો?', kn: 'ನೀವು ಏನನ್ನು ತಿಳಿಯಲು ಬಯಸುತ್ತೀರಿ?', mr: 'तुम्हाला काय समजून घ्यायचे आहे?', te: 'మీరు ఏమి తెలుసుకోవాలనుకుంటున్నారు?' })}</Text>
     <View accessibilityRole="tablist" style={[s.segment, !ui.compact && s.horizontal]}>
       {(['work', 'relationships', 'dasha'] as const).map(id => id === 'dasha' && !period ? null :
@@ -228,7 +229,7 @@ export function GrahaDetail({ chart, at, graha, onReference, onBack, ...actions 
 
 type SheetProps = {
   ui: UI; icon?: React.ReactNode; kicker?: string; title: string; children: React.ReactNode;
-  action: string; onAction: () => void; close: () => void;
+  action?: string; onAction?: () => void; close: () => void;
 };
 function Sheet({ ui, icon, kicker, title, children, action, onAction, close }: SheetProps) {
   const { bottom } = useSafeAreaInsets();
@@ -250,13 +251,49 @@ function Sheet({ ui, icon, kicker, title, children, action, onAction, close }: S
             </Pressable>
           </View>
           {children}
-          <Pressable testID="kundali-choice-open" accessibilityRole="button" style={s.button} onPress={onAction}>
+          {action && onAction && <Pressable testID="kundali-choice-open" accessibilityRole="button" style={s.button} onPress={onAction}>
             <Text style={[ui.label, s.primary]}>{action}</Text>
-          </Pressable>
+          </Pressable>}
         </ScrollView>
       </View>
     </View>
   </Modal>;
+}
+
+export function ChartPeopleSheet({ people, activeId, caption, onSelect, close, error, switching }: {
+  people: readonly PersonProfile[];
+  error: string;
+  switching: boolean;
+  activeId: string;
+  caption: (person: PersonProfile) => string;
+  onSelect: (id: string) => void;
+  close: () => void;
+}) {
+  const ui = useReadingStyles();
+  const title = pick(ui.lang, {
+    en: 'Whose chart', hi: 'किसकी कुंडली', gu: 'કોની કુંડળી', kn: 'ಯಾರ ಕುಂಡಲಿ',
+    mr: 'कोणाची कुंडली', te: 'ఎవరి జాతకం',
+  });
+  return <Sheet ui={ui} title={title} close={close}>
+    {!!error && <Text accessibilityRole="alert" style={ui.body}>{error}</Text>}
+    <View style={s.panel}>
+      {people.map((person, i) => {
+        const selected = person.id === activeId;
+        const detail = caption(person);
+        return <Pressable key={person.id} accessibilityRole="button"
+          accessibilityLabel={`Choose ${personLabel(person)}`} accessibilityValue={{ text: detail }}
+          disabled={switching} accessibilityState={{ selected, disabled: switching }}
+          style={[s.row, s.choice, i > 0 && s.divider]}
+          onPress={() => selected ? close() : onSelect(person.id)}>
+          <View style={s.fill}>
+            {!!person.name?.trim() && <Text style={ui.value}>{person.name.trim()}</Text>}
+            <Text style={ui.body}>{detail}</Text>
+          </View>
+          {selected && <Text style={ui.label}>✓</Text>}
+        </Pressable>;
+      })}
+    </View>
+  </Sheet>;
 }
 
 export function ReadingReasons({ chart, at, graha, onGraha }: Selected & { onGraha: OpenGraha }) {

@@ -245,3 +245,25 @@ test('opening Saturn from Sade Sati shares the extended search even while it is 
     scan.mockRestore();
   }
 });
+
+test('a cold week yields after at most sixteen evaluations and leaving the tab cancels its next chunk', () => {
+  const profile = { ...chart };
+  const original = engine.gocharIngressSteps;
+  const steps = original(at, false);
+  const next = jest.spyOn(steps, 'next');
+  const scan = jest.spyOn(engine, 'gocharIngressSteps').mockReturnValue(steps);
+  try {
+    show(gochar(profile));
+    expect(scan).not.toHaveBeenCalled();
+    press('gochar-week');
+    act(() => jest.runOnlyPendingTimers());
+    const count = next.mock.calls.length;
+    expect(count).toBeGreaterThan(0);
+    expect(count).toBeLessThanOrEqual(16);
+    press('gochar-today');
+    act(() => jest.runAllTimers());
+    expect(next).toHaveBeenCalledTimes(count);
+  } finally {
+    scan.mockRestore();
+  }
+});

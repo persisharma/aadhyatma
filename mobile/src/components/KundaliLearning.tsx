@@ -27,7 +27,7 @@ export function useReadingUI() {
     name: (graha: Graha) => c(GRAHA_NAMES_HI[graha], GRAHA_NAMES_EN[graha]),
     sign: (index: number) => c(RASHI_NAMES_HI[index], `${RASHI_NAMES_EN[index]} · ${RASHI_NAMES_WESTERN[index]}`),
     body: { color: colors.inkSoft, fontFamily: lang === 'en' ? typography.meaningEnglish.fontFamily : scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 14 * factor, lineHeight: 23 * factor },
-    title: { color: colors.ink, fontFamily: lang === 'en' ? fontFamilies.latinSemiBold : scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 21 * factor, lineHeight: titleLeading(21 * factor) },
+    title: { color: colors.ink, fontFamily: lang === 'en' ? fontFamilies.latinBold : scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 21 * factor, lineHeight: titleLeading(21 * factor) },
     label: { color: colors.saffronDeep, fontFamily: lang === 'en' ? fontFamilies.interSemiBold : scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 13 * factor, lineHeight: 21 * factor },
     card: { borderColor: colors.divider, backgroundColor: colors.parchmentSoft, borderRadius: radii.lg, borderWidth: 1 },
   };

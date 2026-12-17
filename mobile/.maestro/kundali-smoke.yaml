@@ -38,11 +38,11 @@ appId: com.prashantsharma.vedansh
 # Permanent Home launcher — this must not depend on the shuffled Discover row.
 - scrollUntilVisible:
     element:
-      text: "Kundali. New. Tap to open."
+      text: 'Kundali\.( New\.)? Tap to open\.'
     direction: DOWN
     timeout: 15000
     centerElement: true
-- tapOn: "Kundali. New. Tap to open."
+- tapOn: 'Kundali\.( New\.)? Tap to open\.'
 - waitForAnimationToEnd
 
 # Panchang peer-mode landing.
@@ -192,7 +192,12 @@ appId: com.prashantsharma.vedansh
 - assertVisible: "Dasha tab"
 
 - assertVisible: "Gochar tab"
+- tapOn: "Show Kundali for Aarav"
+- assertVisible: "Choose Aarav"
+- tapOn: "Choose Aarav"
 - tapOn: "Gochar tab"
+- assertNotVisible: "Share your Kundali"
+- assertNotVisible: "Edit birth details"
 - assertVisible: { id: gochar-today }
 - tapOn: { id: gochar-grahas }
 - assertVisible: { id: gochar-transit-sun }

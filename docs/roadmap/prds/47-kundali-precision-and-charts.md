@@ -61,6 +61,8 @@ The approved preview used the synthetic Chennai profile for 3 November 1966 at 1
 - [x] Compare the previous screens, the approved v4 design and the native implementation with the same Chennai chart. Retain the full dated timeline after the Dasha summary.
 - [x] Exercise Japam, Paath, Daan Punya, Seva and clothing, then return through a Chandra house and its transit.
 - [x] Exercise browser comparisons in all six languages at both app sizes, including 320 px and landscape.
+- [x] Restore the active birth stamp’s saved-person picker and hide Share and Edit on Gochar. Verify a rejected selection preserves the active chart and permits retry.
+- [x] Bound a cold ingress chunk to 16 longitude evaluations at most, check cancellation on tab exit and suspend the Dasha refresh timer while inactive. Test the first foreground refresh.
 - [ ] Complete native acceptance on both platforms, including enlarged system type, assistive technologies, compact screens, family switching, offline restart and failure paths.
 - [ ] Finish the near-boundary text and report audit for every language. Confirm the saved Saturn placement remains Meena when illustrating adjacent Kumbha.
 - [ ] Check the daily scan on a low-end physical Android device, finish editorial checks and resolve outstanding CI before promotion.

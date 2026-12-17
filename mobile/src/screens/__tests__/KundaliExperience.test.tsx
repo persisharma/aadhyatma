@@ -587,8 +587,8 @@ test('Kundali v4 keeps the natal chart while inspecting today and comparing birt
   act(() => tree.root.findByProps({ accessibilityLabel: 'Done with Kundali explanation' }).props.onPress());
   press('gochar-teaser');
   expect(tree.root.findByProps({ testID: 'kundali-tab-gochar' }).props.accessibilityState.selected).toBe(true);
-  // The header always opens the warned natal card. No Gochar values are shared.
-  expect(tree.root.findByProps({ accessibilityLabel: 'Share your Kundali' })).toBeTruthy();
+  expect(tree.root.findAllByProps({ accessibilityLabel: 'Share your Kundali' })).toHaveLength(0);
+  expect(tree.root.findAllByProps({ accessibilityLabel: 'Edit birth details' })).toHaveLength(0);
   press('gochar-chart');
   expect(tree.root.findByProps({ testID: 'kundali-tab-chart' }).props.accessibilityState.selected).toBe(true);
   press('kundali-tab-overview');

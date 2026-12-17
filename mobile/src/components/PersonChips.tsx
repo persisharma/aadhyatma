@@ -121,6 +121,7 @@ export default function PersonChips({
               accessibilityRole="button"
               accessibilityState={{ selected }}
               accessibilityLabel={selectAccessibilityLabel(label)}
+              accessibilityHint={selected && chartCaption ? 'Choose a saved chart' : undefined}
               accessibilityValue={selected && chartCaption ? { text: chartCaption } : undefined}
               style={({ pressed }) => [
                 styles.chip,
@@ -142,7 +143,7 @@ export default function PersonChips({
                   fontSize: 14,
                 }}
               >
-                {selected && chartCaption ? (person.name?.trim() ? label + ' · ' + chartCaption : chartCaption) : label}
+                {selected && chartCaption ? (person.name?.trim() ? label + ' · ' + chartCaption : chartCaption) + '  ⌄' : label}
               </Text>
             </Pressable>
           );
