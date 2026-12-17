@@ -1,8 +1,8 @@
 // Cloudflare Worker for the Home Instagram feed. Requests are answered from one
 // KV namespace (binding FEED) and never contact Meta. Its cron trigger runs the
 // publisher, the only caller of Meta. Deploy with wrangler.toml beside it.
-import { INSTAGRAM_FEED_MAX_BYTES, parseInstagramSnapshot } from '../../mobile/src/social/instagramFeedContract.ts';
-import { createFeedStore, runPublisher } from './publish.mjs';
+import { INSTAGRAM_FEED_MAX_BYTES, parseGalleryPage, parseInstagramSnapshot } from '../../mobile/src/social/instagramFeedContract.ts';
+import { GALLERY_KEY, createFeedStore, runPublisher } from './publish.mjs';
 
 const PATH = '/mobile/social/instagram-latest.json';
 const ENABLED_KEY = 'home-social-banner-enabled';
@@ -40,17 +40,32 @@ async function readFeed(kv, now) {
 }
 
 export function createFeedHandler({ clock = Date.now, memoMs = MEMO_MS } = {}) {
-  let memo;
+  const pages = new Map();
   return async function handleFeed(request, env) {
     if (new URL(request.url).pathname !== PATH) return new Response(null, { status: 404, headers: NO_STORE });
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       return new Response(null, { status: 405, headers: { allow: 'GET, HEAD' } });
     }
+    const query = new URL(request.url).searchParams;
+    const rawPage = query.get('gallery');
+    if (rawPage !== null && !/^(?:[0-9]|1[0-6])$/.test(rawPage)) return new Response(null, { status: 400, headers: NO_STORE });
+    const page = rawPage === null ? -1 : Number(rawPage);
+    let memo = pages.get(page);
     try {
       const now = clock();
-      if (!memo || now >= memo.until) memo = { until: now + memoMs, snapshot: await readFeed(env.FEED, now) };
+      if (!memo || now >= memo.until) {
+        let snapshot = await readFeed(env.FEED, now);
+        if (page >= 0 && snapshot) {
+          const current = JSON.parse(snapshot).verifiedAt;
+          const raw = await env.FEED.get(GALLERY_KEY + page);
+          const parsed = raw && parseGalleryPage(raw, page, now);
+          snapshot = parsed && parsed.verifiedAt === current ? JSON.stringify(parsed) : null;
+        }
+        memo = { until: now + memoMs, snapshot };
+        pages.set(page, memo);
+      }
     } catch {
-      memo = undefined;
+      pages.delete(page);
       return new Response(null, { status: 503, headers: NO_STORE });
     }
     if (memo.snapshot === null) return new Response(null, { status: 204, headers: NO_STORE });

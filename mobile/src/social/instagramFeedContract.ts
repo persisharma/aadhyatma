@@ -108,3 +108,37 @@ export function parseInstagramSeen(text: string | null, now: number): Map<string
   }
   return new Map();
 }
+
+// The catalogue is a separate response. Older clients reject latest feeds over 1 KiB.
+export const GALLERY_PAGE_SIZE = 18;
+export const GALLERY_MAX_BYTES = 40_960;
+export type GalleryPage = {
+  version: 2;
+  verifiedAt: number;
+  page: number;
+  items: InstagramItem[];
+  more: boolean;
+  truncated: boolean;
+};
+
+export function parseGalleryPage(raw: string, page: number, now: number): GalleryPage | undefined {
+  if (!raw || raw.length > GALLERY_MAX_BYTES) return;
+  try {
+    const data: unknown = JSON.parse(raw);
+    if (!isRecord(data) || data.version !== 2 || data.page !== page ||
+        !isInstagramTimestamp(data.verifiedAt) || data.verifiedAt > now + INSTAGRAM_FEED_CLOCK_SKEW_MS ||
+        now - data.verifiedAt >= INSTAGRAM_FEED_MAX_AGE_MS ||
+        !Array.isArray(data.items) || data.items.length > GALLERY_PAGE_SIZE ||
+        typeof data.more !== 'boolean' || typeof data.truncated !== 'boolean') return;
+    const items: InstagramItem[] = [];
+    for (const value of data.items) {
+      const item = readItem(value, data.verifiedAt);
+      if (!item || item.publicSince > now || items.some(entry => entry.id === item.id)) return;
+      items.push(item);
+    }
+    if (data.more && items.length !== GALLERY_PAGE_SIZE) return;
+    return { version: 2, verifiedAt: data.verifiedAt, page, items, more: data.more, truncated: data.truncated };
+  } catch {
+    return;
+  }
+}

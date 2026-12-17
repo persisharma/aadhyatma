@@ -2,6 +2,7 @@ import { pathToFileURL } from 'node:url';
 import { MAX_META_REQUESTS_PER_SYNC, MetaCooldown, metaCooldownUntil, syncWithMetaCooldown } from './metaRateLimit.mjs';
 import { resolveInstagramToken } from './tokenStore.mjs';
 import {
+  GALLERY_PAGE_SIZE,
   INSTAGRAM_FEED_KEY,
   INSTAGRAM_FEED_MAX_BYTES,
   INSTAGRAM_ITEM_MAX_AGE_MS,
@@ -18,6 +19,7 @@ const MEDIA_FIELDS = 'id,media_type,permalink,media_url,thumbnail_url,timestamp,
 const MAX_MEDIA_PAGES = 3;
 const MAX_CONFIRMED_REELS = 20;
 const PAGE_SIZE = 50;
+export const GALLERY_KEY = 'instagram-gallery-v2:';
 export const BANNER_ENABLED_KEY = 'home-social-banner-enabled';
 const RATE_KEY = 'instagram-meta-next-sync-v1';
 const TOKEN_KEY = 'instagram-token-v1';
@@ -78,7 +80,7 @@ export function captionTitle(caption) {
   return isInstagramTitle(title) ? title : undefined;
 }
 
-export function makeSnapshot(media, { now, confirmations, reelVisibility }) {
+export function makeSnapshot(media, { now, confirmations, reelVisibility, archive = false }) {
   let item = null;
   for (const record of media) {
     const { id, media_type, media_url, thumbnail_url, timestamp, is_shared_to_feed } = record ?? {};
@@ -95,7 +97,7 @@ export function makeSnapshot(media, { now, confirmations, reelVisibility }) {
         (reelVisibility !== 'verified-account-media' || is_shared_to_feed !== true)) continue;
     const mediaTimestamp = typeof timestamp === 'string' ? Date.parse(timestamp) : NaN;
     const publicSince = isReel && confirmedAt !== undefined ? confirmedAt : mediaTimestamp;
-    if (!Number.isSafeInteger(publicSince) || publicSince > now || now - publicSince >= INSTAGRAM_ITEM_MAX_AGE_MS) continue;
+    if (!Number.isSafeInteger(publicSince) || publicSince > now || (!archive && now - publicSince >= INSTAGRAM_ITEM_MAX_AGE_MS)) continue;
     if (item && (item.publicSince > publicSince || (item.publicSince === publicSince && item.id >= id))) continue;
     const thumbnail = isReel ? thumbnail_url : media_url;
     const title = captionTitle(record.caption);
@@ -156,7 +158,7 @@ async function queryGraph({ fetcher, version, token, requestBudget }, path, para
 }
 
 export async function readAccountMedia({
-  fetcher = fetch, accountId, token, version, now, confirmations, reelVisibility = 'confirmed-only',
+  fetcher = fetch, accountId, token, version, now, confirmations, reelVisibility = 'confirmed-only', gallery,
 }) {
   if (!isInstagramId(accountId) || !/^v\d{1,3}\.0$/.test(version) || !token) {
     throw new Error('Set a valid Instagram API version, account ID, and access token');
@@ -173,13 +175,17 @@ export async function readAccountMedia({
   let after;
   for (let page = 1; page <= MAX_MEDIA_PAGES; page += 1) {
     const result = await queryGraph(connection, `${accountId}/media`, {
-      fields: MEDIA_FIELDS, since, limit: String(PAGE_SIZE), ...(after ? { after } : {}),
+      fields: MEDIA_FIELDS, ...(gallery ? { limit: '100' } : { since, limit: String(PAGE_SIZE) }), ...(after ? { after } : {}),
     });
     if (!Array.isArray(result?.data)) throw new Error('Instagram media response is missing its data array');
     for (const media of result.data) {
       if (isInstagramId(media?.id)) records.set(media.id, media);
     }
     if (!result.paging?.next) break;
+    if (gallery && page === MAX_MEDIA_PAGES) {
+      gallery.truncated = true;
+      break;
+    }
     const cursor = result.paging.cursors?.after;
     if (page === MAX_MEDIA_PAGES || typeof cursor !== 'string' || !cursor || cursor === after) {
       throw new Error('Instagram media pagination did not finish within the sync limit');
@@ -221,7 +227,21 @@ export function createFeedStore({ get, put }) {
     writeNextMetaSync: until => put(RATE_KEY, String(until)),
     readToken: () => get(TOKEN_KEY),
     writeToken: sealed => put(TOKEN_KEY, sealed),
-    publish: snapshot => put(INSTAGRAM_FEED_KEY, encodeSnapshot(snapshot)),
+    async publish({ gallery, ...snapshot }) {
+      // Write children first. A generation mismatch forces a retry, never mixed pages.
+      if (gallery) {
+        const { items, truncated } = gallery;
+        for (let page = Math.ceil(items.length / GALLERY_PAGE_SIZE) - 1; page >= 0; page--) {
+          const start = page * GALLERY_PAGE_SIZE;
+          await put(GALLERY_KEY + page, JSON.stringify({
+            version: 2, verifiedAt: snapshot.verifiedAt, page, truncated,
+            items: items.slice(start, start + GALLERY_PAGE_SIZE),
+            more: start + GALLERY_PAGE_SIZE < items.length,
+          }));
+        }
+      }
+      await put(INSTAGRAM_FEED_KEY, encodeSnapshot(snapshot));
+    },
   };
 }
 
@@ -267,7 +287,9 @@ async function syncFeed(store, env, fetcher, now) {
   }
   return syncWithMetaCooldown(store, async () => {
     const token = await resolveInstagramToken({ store, env, fetcher, now });
+    const gallery = env.INSTAGRAM_GALLERY === '1' ? { truncated: false } : undefined;
     const records = await readAccountMedia({
+      gallery,
       fetcher,
       accountId: env.INSTAGRAM_ACCOUNT_ID,
       version: env.INSTAGRAM_API_VERSION,
@@ -276,7 +298,12 @@ async function syncFeed(store, env, fetcher, now) {
       confirmations,
       reelVisibility,
     });
-    return makeSnapshot(records, { now, confirmations, reelVisibility });
+    const options = { now, confirmations, reelVisibility };
+    const latest = makeSnapshot(records, options);
+    if (!gallery) return latest;
+    const items = records.map(record => makeSnapshot([record], { ...options, archive: true }).item)
+      .filter(Boolean).sort((a, b) => b.publicSince - a.publicSince || b.id.localeCompare(a.id));
+    return { ...latest, gallery: { ...gallery, items } };
   });
 }
 

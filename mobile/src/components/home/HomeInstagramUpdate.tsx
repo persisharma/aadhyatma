@@ -3,6 +3,7 @@ import { Alert, Image, Linking, Pressable, StyleSheet, Text, View } from 'react-
 import { LinearGradient } from 'expo-linear-gradient';
 import { ArrowUpRightIcon } from 'phosphor-react-native/src/icons/ArrowUpRight';
 
+import { FollowControls, galleryCopy, useSocialReturn } from '@/components/SocialControls';
 import AppIcon from '@/components/AppIcon';
 import { useRatingPrompt } from '@/contexts/RatingPromptContext';
 import { useTilePress } from '@/contexts/TilePressContext';
@@ -70,10 +71,11 @@ function Cover({ item }: { item: InstagramItem }) {
   );
 }
 
-type Props = { tracker?: HomeSocialTracker; day?: string };
+type Props = { tracker?: HomeSocialTracker; day?: string; onGallery?: () => void };
 
-function InstagramUpdate({ tracker, day }: Props) {
-  const { item, markSeen, active } = useInstagramFeed();
+function InstagramUpdate({ tracker, day, onGallery }: Props) {
+  const { item, markSeen, active, gallery, isNew } = useInstagramFeed();
+  const controls = useSocialReturn("Home");
   const { lang } = useGitaLanguage();
   const { state } = useRatingPrompt();
   const { colors, typography, radii, elevation, spacing } = useTheme();
@@ -104,7 +106,7 @@ function InstagramUpdate({ tracker, day }: Props) {
       try {
         await Linking.openURL(url);
         tracker?.result(target, true);
-        if (watching) markSeen(item);
+        // Opening a link never dismisses the card.
       } catch {
         tracker?.result(target, false);
         Alert.alert(socialPlatformName(platform), pick(lang, copy.openFailed));
@@ -113,7 +115,13 @@ function InstagramUpdate({ tracker, day }: Props) {
       }
     })();
   };
-  const open = () => openLink(item.permalink, 'instagram', true);
+  const open = () => {
+    if (!gallery) return openLink(item.permalink, 'instagram', true);
+    if (!active || !onGallery) return;
+    tracker?.tap('gallery');
+    if (isNew) markSeen(item);
+    onGallery();
+  };
   const dismiss = () => {
     tracker?.tap('dismiss');
     markSeen(item);
@@ -143,9 +151,8 @@ function InstagramUpdate({ tracker, day }: Props) {
       <View style={styles.contentRow}>
         <Pressable
           testID="home-instagram-open"
-          // A touch shortcut to the Instagram item. Screen readers get the text
-          // below and the two named watch links instead of a third, unnamed one.
-          accessible={false}
+          accessible={gallery}
+          accessibilityRole="button"
           onPress={() => activateTile(open)}
           onPressIn={() => beginTilePress(open)}
           onPressOut={finishTilePress}
@@ -156,7 +163,16 @@ function InstagramUpdate({ tracker, day }: Props) {
         >
           <Cover key={item.id + (item.thumbnailUrl ?? '')} item={item} />
           <View style={styles.labels}>
-            {item.title ? (
+            {gallery ? (
+              <>
+                <Text style={[bodyToken, { color: colors.instagramAction, fontFamily: actionFont }]}>
+                  {pick(lang, galleryCopy.title)}{isNew ? ' · ' + pick(lang, galleryCopy.fresh) : ''}
+                </Text>
+                {!!item.title && <Text style={[topicLang === 'en' ? typography.listingTitleLatin : typography.listingTitle,
+                  { color: colors.ink, fontFamily: titleFontByLang(topicLang) }]}>{item.title}</Text>}
+                <Text style={[bodyToken, { color: colors.instagramAction }]}>{pick(lang, galleryCopy.browse)} ›</Text>
+              </>
+            ) : item.title ? (
               <>
                 <Text style={[bodyToken, { color: colors.instagramAction, fontFamily: actionFont }]}>{label}</Text>
                 <Text numberOfLines={2} style={[
@@ -172,7 +188,7 @@ function InstagramUpdate({ tracker, day }: Props) {
             )}
           </View>
         </Pressable>
-        <Pressable
+        {!gallery && <Pressable
           testID="home-instagram-dismiss"
           accessibilityRole="button"
           accessibilityLabel={pick(lang, copy.dismiss)}
@@ -182,8 +198,9 @@ function InstagramUpdate({ tracker, day }: Props) {
           style={({ pressed }) => [styles.dismiss, pressed && styles.pressed]}
         >
           <AppIcon name="close" size={17} color={colors.inkSoft} />
-        </Pressable>
+        </Pressable>}
       </View>
+      {gallery ? <FollowControls controls={controls} tracker={tracker} /> : <>
       <View style={[styles.watchRow, {
         marginHorizontal: spacing.sm, marginBottom: spacing.sm, gap: spacing.xs,
       }]}>
@@ -244,6 +261,7 @@ function InstagramUpdate({ tracker, day }: Props) {
           })}
         </View>
       )}
+      </>}
     </View>
   );
 }

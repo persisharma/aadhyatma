@@ -479,7 +479,7 @@ export default function HomeScreen({ navigation }: Props) {
             </React.Suspense>
           </View>
           <React.Suspense fallback={null}><HomeSetupNudge home previewLines={[]} /></React.Suspense>
-          {hasInstagramFeed && <React.Suspense fallback={null}><HomeInstagramUpdate tracker={socialTracker} day={todayKey} /></React.Suspense>}
+          {hasInstagramFeed && <React.Suspense fallback={null}><HomeInstagramUpdate onGallery={() => navigation.navigate('SocialGallery')} tracker={socialTracker} day={todayKey} /></React.Suspense>}
           <React.Suspense fallback={null}><DeityDayLinks /></React.Suspense>
           <React.Suspense fallback={null}><TodayRecommendationsRow horizontalGutter={gridPadding} /></React.Suspense>
           <React.Suspense fallback={<View style={{minHeight:198}} />}><FeaturedReadings navigation={navigation} width={gridWidth} largeText={largeText} launcherHeight={launcherHeight}/></React.Suspense>

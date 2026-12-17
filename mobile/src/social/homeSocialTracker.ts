@@ -2,7 +2,7 @@ import type { LayoutChangeEvent, NativeScrollEvent, NativeSyntheticEvent } from 
 import type { SocialPlatform } from '@/data/engagementPrompts';
 
 // 'media' is the exact Instagram item; 'facebook_media' is the same item's Facebook button.
-type Target = SocialPlatform | 'media' | 'facebook_media';
+type Target = 'gallery' | SocialPlatform | 'media' | 'facebook_media';
 type Surface = SocialPlatform | 'banner';
 type Action = `${Surface}_view` | `${Target}_tap` | `${Target}_opened` | `${Target}_failed` | 'dismiss';
 type Box = { y: number; height: number };

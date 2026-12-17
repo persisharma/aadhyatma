@@ -225,3 +225,38 @@ test('the Worker cron syncs Instagram into the same KV namespace it serves from'
   }
   assert.equal(typeof worker.scheduled, 'function');
 });
+
+test('gallery pages retain older public posts but isolate trials, secrets, old generations and holdouts', async () => {
+  const feed = fakeFeed();
+  const env = { ...feed.env, INSTAGRAM_GALLERY: '1', INSTAGRAM_ACCOUNT_ID: '999', INSTAGRAM_API_VERSION: 'v26.0',
+    INSTAGRAM_ACCESS_TOKEN: 'private', INSTAGRAM_REEL_VISIBILITY: 'verified-account-media' };
+  const data = Array.from({ length: 22 }, (_, i) => ({
+    id: String(100 + i), media_type: i < 2 ? 'VIDEO' : 'IMAGE', is_shared_to_feed: i !== 0,
+    permalink: 'https://www.instagram.com/' + (i < 2 ? 'reel/' : 'p/') + 'post' + i + '/',
+    media_url: 'https://scontent.cdninstagram.com/path?access_token=private',
+    timestamp: new Date(Date.now() - (i + 5) * 86400000).toISOString(),
+  }));
+  feed.keys.set(BANNER_ENABLED_KEY, 'true');
+  await createSyncHandler(async target => {
+    if (target.pathname.endsWith('/me')) return Response.json({ id: '999', username: 'vedansh.app' });
+    assert.equal(target.searchParams.has('since'), false);
+    return Response.json(target.searchParams.has('after') ? { data: data.slice(12) }
+      : { data: data.slice(0, 12), paging: { next: 'private', cursors: { after: 'private' } } });
+  })({}, env);
+  const handle = createFeedHandler({ memoMs: 0 });
+  const get = (suffix = '') => handle(new Request(url + suffix), env);
+  assert.equal((await (await get()).json()).item, null);
+  const first = await (await get('?gallery=0')).json();
+  assert.equal(first.items.length, 18);
+  assert.equal(first.items[0].id, '101');
+  assert.equal(first.more, true);
+  assert.doesNotMatch(JSON.stringify(first), /private|access_token/);
+  assert.equal((await (await get('?gallery=1')).json()).items.length, 3);
+  assert.equal((await get('?gallery=2')).status, 204);
+  assert.equal((await get('?gallery=-1')).status, 400);
+  feed.keys.set(HOLDOUT_KEY, '1000000000-3000000000');
+  assert.equal((await get('?gallery=0')).status, 204);
+  feed.keys.delete(HOLDOUT_KEY);
+  feed.keys.set(INSTAGRAM_FEED_KEY, reelSnapshot(first.verifiedAt + 1));
+  assert.equal((await get('?gallery=0')).status, 204);
+});

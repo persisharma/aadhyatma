@@ -20,6 +20,7 @@ crons = ["*/30 * * * *"]
 # Publisher settings. The two secrets, INSTAGRAM_ACCESS_TOKEN and
 # INSTAGRAM_TOKEN_KEY, are set with `wrangler secret put` and never stored here.
 [vars]
+INSTAGRAM_GALLERY = "1"
 INSTAGRAM_ACCOUNT_ID = "17841410171902182"
 INSTAGRAM_API_VERSION = "v24.0"
 INSTAGRAM_REEL_VISIBILITY = "verified-account-media"
