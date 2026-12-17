@@ -2,7 +2,7 @@ import React from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
 import * as Native from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
-import { GitaLanguageProvider } from '@/data/gita/language';
+import { GitaLanguageProvider, type Lang } from '@/data/gita/language';
 import { GRAHA_ORDER } from '@/panchang/kundali';
 import { syntheticLearningChart } from '@/panchang/__tests__/fixtures/learningChart';
 import { KundaliExplorer, KundaliSummary } from '../KundaliLearning';
@@ -14,7 +14,7 @@ const adult = syntheticLearningChart(true);
 const reference = jest.fn();
 const roots: TestRenderer.ReactTestRenderer[] = [];
 afterEach(() => { act(() => roots.splice(0).forEach(root => root.unmount())); jest.restoreAllMocks(); mockFactor = 1; });
-function render(node: React.ReactNode, lang: 'hi' | 'en' | 'gu' | 'kn' = 'en') {
+function render(node: React.ReactNode, lang: Lang = 'en') {
   let root!: TestRenderer.ReactTestRenderer;
   act(() => { root = TestRenderer.create(<SafeAreaInsetsContext.Provider value={{ top: 0, right: 0, bottom: 20, left: 0 }}><GitaLanguageProvider initialLang={lang}>{node}</GitaLanguageProvider></SafeAreaInsetsContext.Provider>); });
   roots.push(root); return root;
