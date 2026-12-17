@@ -2,13 +2,16 @@
 export const VERSION = 'compact-v3';
 export const RETENTION_MS = 30 * 86400000;
 const names = new Set(['page_view', 'click', 'section_view', 'button_view', 'offering_open', 'preview_start', 'preview_complete', 'install_prompt', 'store_click', 'smart_download_click', 'search_used']);
+// The home page in each of the six languages, and those languages.
+export const LANGUAGES = ['en', 'hi', 'gu', 'kn', 'mr', 'te'];
+export const HOME_PAGES = ['/', '/hi/', '/gu/', '/kn/', '/mr/', '/te/'];
 const slug = value => typeof value === 'string' && /^[a-z0-9][a-z0-9_.:-]{0,99}$/.test(value) ? value : '';
 export function normalizeBatch(input, now = Date.now()) {
   if (!Array.isArray(input) || input.length > 50) throw new Error('Expected up to 50 events');
   return input.map(e => {
     if (!e || !names.has(e.name) || !/^[a-f0-9-]{20,50}$/.test(e.id || '') || !/^[a-f0-9-]{20,50}$/.test(e.visit || '') || e.version !== VERSION) throw new Error('Invalid event');
     return { id: e.id, visit: e.visit, name: e.name, version: VERSION, ts: now, sequence: Number.isSafeInteger(e.sequence) && e.sequence >= 0 && e.sequence < 10000000 ? e.sequence : 0,
-      page: e.page === '/hi/' ? '/hi/' : '/', language: e.language === 'hi' ? 'hi' : 'en',
+      page: HOME_PAGES.includes(e.page) ? e.page : '/', language: LANGUAGES.includes(e.language) ? e.language : 'en',
       device: ['mobile', 'tablet', 'desktop'].includes(e.device) ? e.device : 'desktop',
       target: slug(e.target), section: slug(e.section), source: slug(e.source), feature: slug(e.feature),
       platform: ['ios', 'android', 'smart'].includes(e.platform) ? e.platform : '',

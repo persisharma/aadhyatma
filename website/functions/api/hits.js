@@ -10,7 +10,18 @@
 const PAGES = new Set([
   '/', '/privacy/', '/terms/', '/support/', '/get/',
   '/hi/', '/hi/privacy/', '/hi/terms/', '/hi/support/',
+  '/gu/', '/gu/privacy/', '/gu/terms/', '/gu/support/',
+  '/kn/', '/kn/privacy/', '/kn/terms/', '/kn/support/',
+  '/mr/', '/mr/privacy/', '/mr/terms/', '/mr/support/',
+  '/te/', '/te/privacy/', '/te/terms/', '/te/support/',
   '/mandir/', // the temple-walk site, live beside the classic one
+  // The comparison pages, in all six languages.
+  '/compare/', '/compare/sri-mandir-alternative/', '/compare/drik-panchang-alternative/',
+  '/hi/compare/', '/hi/compare/sri-mandir-alternative/', '/hi/compare/drik-panchang-alternative/',
+  '/gu/compare/', '/gu/compare/sri-mandir-alternative/', '/gu/compare/drik-panchang-alternative/',
+  '/kn/compare/', '/kn/compare/sri-mandir-alternative/', '/kn/compare/drik-panchang-alternative/',
+  '/mr/compare/', '/mr/compare/sri-mandir-alternative/', '/mr/compare/drik-panchang-alternative/',
+  '/te/compare/', '/te/compare/sri-mandir-alternative/', '/te/compare/drik-panchang-alternative/',
 ]);
 
 const HEADERS = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' };

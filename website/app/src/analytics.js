@@ -6,6 +6,10 @@ const landingCampaign = () => { try { const v = (new URLSearchParams(location.se
 const randomId = () => window.crypto?.randomUUID?.() || Array.from(window.crypto?.getRandomValues?.(new Uint8Array(16)) || Array.from({length:16},()=>Math.floor(Math.random()*256)), b=>b.toString(16).padStart(2,'0')).join('');
 const disabled = () => navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true;
 const device = () => innerWidth < 768 ? 'mobile' : innerWidth < 1100 ? 'tablet' : 'desktop';
+// The home page in each language: / (English), /hi/, /gu/, /kn/, /mr/ and /te/ (same list as analytics/core.mjs).
+const LANGS = ['hi','gu','kn','mr','te'];
+const homePage = () => { const l = location.pathname.slice(1, -1); return location.pathname === `/${l}/` && LANGS.includes(l) ? `/${l}/` : '/'; };
+const pageLanguage = () => LANGS.includes(document.documentElement.lang) ? document.documentElement.lang : 'en';
 function visitId() {
   if(visit) return visit;
   try {
@@ -25,7 +29,7 @@ export function track(name, data = {}) {
   sequence++;
   try { sessionStorage.setItem('vedansh-visit',JSON.stringify({id,sequence,campaign,expires:Date.now()+30*60000})); } catch {}
   queue.push({ id:randomId(), visit:id, sequence, name, version:VERSION,
-    page:location.pathname === '/hi/' ? '/hi/' : '/', language:document.documentElement.lang === 'hi' ? 'hi' : 'en', device:device(),
+    page:homePage(), language:pageLanguage(), device:device(),
     target:data.target || '', section:data.section || '', feature:data.feature || '', source:data.source || '', platform:data.platform || '', campaign: campaign || 'direct' });
   window.dispatchEvent(new CustomEvent('vedansh:conversion',{detail:{name,...data}}));
   if(queue.length >= 20) flush();

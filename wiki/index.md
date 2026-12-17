@@ -1,5 +1,7 @@
 # Wiki Index
 
+- [[runbooks/vedansh-website-prototype]] — install-focused interactive website prototype: hybrid visual explorer and mala, bounded web previews, bilingual pre-rendering, SEO preparation and deployment handoff.
+
 ## Overview
 - [[overview]] — Vedansh: offline-first Hindu devotional-text reader (Expo/React Native), stack, module map, content pipeline.
 
@@ -42,3 +44,5 @@ _(none yet — extract from source as needed)_
 
 ## Decisions
 _(none yet)_
+
+- [[runbooks/gita-saar-design-prototype]] — isolated Gita Saar flagship prototype and current-run audit; continuous lesson direction removes mandatory reading tabs and repeated save steps.

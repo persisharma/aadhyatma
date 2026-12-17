@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hindu devotional and panchang apps compared | Vedansh</title>
+<script>document.documentElement.classList.add("js")</script>
+<meta name="description" content="Sri Mandir, Drik Panchang or Vedansh? An honest look at three Hindu devotional and panchang apps: who each one is for, what it offers, and how to choose.">
+<link rel="canonical" href="https://vedansh.app/compare/">
+<link rel="alternate" hreflang="en-IN" href="https://vedansh.app/compare/">
+<link rel="alternate" hreflang="hi-IN" href="https://vedansh.app/hi/compare/">
+<link rel="alternate" hreflang="gu-IN" href="https://vedansh.app/gu/compare/">
+<link rel="alternate" hreflang="kn-IN" href="https://vedansh.app/kn/compare/">
+<link rel="alternate" hreflang="mr-IN" href="https://vedansh.app/mr/compare/">
+<link rel="alternate" hreflang="te-IN" href="https://vedansh.app/te/compare/">
+<link rel="alternate" hreflang="x-default" href="https://vedansh.app/compare/">
+<meta name="theme-color" content="#F3E7C9">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://vedansh.app/compare/">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Hindu devotional and panchang apps compared">
+<meta property="og:description" content="Sri Mandir, Drik Panchang and Vedansh: who each one is for, and how to choose.">
+<meta property="og:image" content="https://vedansh.app/images/og.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/images/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/images/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;500;600&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Gujarati&family=Noto+Serif+Kannada&family=Noto+Serif+Telugu&text=%E0%AA%97%E0%AB%81%E0%AA%9C%E0%AA%B0%E0%AA%BE%E0%AA%A4%E0%AB%80%E0%B2%95%E0%B2%A8%E0%B3%8D%E0%B2%A1%E0%B0%A4%E0%B1%86%E0%B0%B2%E0%B1%81%E0%B0%97&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="../styles.css">
+<!--
+  Comparison pages only: the table, the two "choose" columns and the trademark
+  note. Inline, so an edit is not held back by the zone's 4-hour cache.
+-->
+<style>
+.cmp-wrap { overflow-x: auto; margin: 1.2rem 0 0.4rem; }
+.cmp { width: 100%; border-collapse: collapse; font-size: 0.98rem; line-height: 1.45; }
+.cmp th, .cmp td { padding: 0.62rem 0.7rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.cmp thead th { font-family: var(--body); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-muted); border-bottom: 1px solid var(--rule-strong); }
+.cmp tbody th { font-weight: 500; color: var(--ink); }
+.cmp td { color: var(--ink-soft); }
+.cmp .y { color: var(--saffron-deep); font-weight: 600; }
+.cmp-wide .cmp { min-width: 36rem; }
+/* The four-column table is wider than the reading column: centre it on the page on wide screens, and on
+   phones keep the feature names pinned while the app columns scroll. */
+@media (min-width: 900px) { .cmp-wide { width: min(58rem, calc(100vw - 2 * var(--gutter))); position: relative; left: 50%; transform: translateX(-50%); } }
+.cmp-wide tbody th, .cmp-wide thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--parchment); }
+.cmp-key { font-size: 0.9rem; color: var(--ink-muted); }
+.choose { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; }
+@media (max-width: 700px) { .choose { grid-template-columns: 1fr; } }
+.cta { margin-top: 2.2rem; }
+.tm-note { margin-top: 2.8rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); font-size: 0.9rem; }
+.doc-inner .tm-note p { color: var(--ink-muted); }
+.tm-note [lang="hi"] { font-family: var(--devanagari); line-height: 1.85; }
+[lang="hi"] h3 { line-height: 1.45; }
+html[lang="hi"] body { font-family: "EB Garamond", var(--devanagari); }
+html[lang="hi"] h1, html[lang="hi"] h2, html[lang="hi"] h3 { font-family: "Cormorant Garamond", var(--devanagari); }
+[lang="hi"] .cmp { line-height: 1.7; }
+[lang="hi"] .cmp thead th { letter-spacing: 0.04em; text-transform: none; font-size: 0.88rem; }
+</style>
+<!-- ld:start -->
+<!--
+  Generated from the visible title, description and questions on this page;
+  Google requires marked-up answers to match what the visitor sees.
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://vedansh.app/compare/#webpage",
+      "url": "https://vedansh.app/compare/",
+      "name": "Hindu devotional and panchang apps compared | Vedansh",
+      "description": "Sri Mandir, Drik Panchang or Vedansh? An honest look at three Hindu devotional and panchang apps: who each one is for, what it offers, and how to choose.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://vedansh.app/#website"
+      },
+      "about": {
+        "@id": "https://vedansh.app/#app"
+      },
+      "breadcrumb": {
+        "@id": "https://vedansh.app/compare/#breadcrumb"
+      },
+      "dateModified": "2026-12-17"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://vedansh.app/compare/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://vedansh.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Compare apps",
+          "item": "https://vedansh.app/compare/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://vedansh.app/#app",
+      "name": "Vedansh",
+      "alternateName": [
+        "वेदांश",
+        "Vedansh App"
+      ],
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "iOS, Android",
+      "url": "https://vedansh.app/",
+      "installUrl": [
+        "https://apps.apple.com/app/vedansh/id6766086529",
+        "https://play.google.com/store/apps/details?id=com.prashantsharma.vedansh"
+      ],
+      "image": "https://vedansh.app/images/icon.png",
+      "description": "A free app for daily Hindu devotion: sacred texts, a panchang computed from an astronomy engine, muhurat, vrat kathas, a japam counter and kundali, for iOS and Android. No account, no ads.",
+      "inLanguage": [
+        "hi",
+        "en",
+        "gu",
+        "kn",
+        "mr",
+        "te"
+      ],
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://vedansh.app/compare/#faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which is the best panchang app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on what you need from it. Drik Panchang’s listing covers the most panchang detail, including regional calendars and divisional charts. Vedansh computes the panchang for your city from an astronomy engine and puts it beside vrat kathas, a muhurat finder and a home-screen widget, with no ads. Sri Mandir’s website shows a daily panchang alongside its puja services."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which of these apps can book a puja online?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sri Mandir. Its listing describes pujas performed in your name and gotra at temples, with a video and prasad sent home, and chadhava offered on your behalf. Vedansh does not book pujas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Vedansh free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. There is no account to create, no ads and nothing to subscribe to."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- ld:end -->
+<script src="/pixel.js" async></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav is-scrolled">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/"><img src="../images/icon-68.webp" alt="" width="34" height="34"><img class="wordmark" src="../images/brand/wordmark-en.webp" alt="Vedansh" width="112" height="30"></a>
+    <nav class="nav-links" aria-label="Pages">
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <a href="/support/">Support</a>
+    </nav>
+    <details class="lang-menu">
+      <summary aria-label="Language: English"><span class="lang-glyph" aria-hidden="true">अ<i>A</i></span><span lang="en">English</span></summary>
+      <div class="lang-card">
+        <p class="lang-card-title"><span lang="en">Language</span></p>
+        <ul>
+          <li><a href="/hi/compare/" hreflang="hi" lang="hi">हिन्दी<small lang="en" aria-hidden="true">Hindi</small></a></li>
+          <li><a href="/compare/" hreflang="en" lang="en" aria-current="page">English<small lang="en" aria-hidden="true">English</small></a></li>
+          <li><a href="/gu/compare/" hreflang="gu" lang="gu">ગુજરાતી<small lang="en" aria-hidden="true">Gujarati</small></a></li>
+          <li><a href="/kn/compare/" hreflang="kn" lang="kn">ಕನ್ನಡ<small lang="en" aria-hidden="true">Kannada</small></a></li>
+          <li><a href="/mr/compare/" hreflang="mr" lang="mr">मराठी<small lang="en" aria-hidden="true">Marathi</small></a></li>
+          <li><a href="/te/compare/" hreflang="te" lang="te">తెలుగు<small lang="en" aria-hidden="true">Telugu</small></a></li>
+        </ul>
+      </div>
+    </details>
+    <span class="nav-hits" data-hits="{n} visits" hidden></span>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="doc-head">
+    <div class="wrap">
+      <p class="eyebrow">Compare apps</p>
+      <h1>Hindu devotional and panchang apps, compared</h1>
+      <p>Sri Mandir, Drik Panchang and Vedansh: who each one is for.</p>
+    </div>
+  </div>
+
+  <div class="doc">
+    <div class="wrap doc-inner">
+      <p>There is no single best app for Hindu devotion, because people want different things from one. Some want a puja done at a temple they cannot visit. Some want the most detailed panchang they can find. Some want to read the Gita and the chalisas each morning and keep a japam count. This page compares three apps that people often weigh against each other: Sri Mandir, Drik Panchang and Vedansh.</p>
+      <p>Vedansh is our app, so read this with that in mind. We have tried to be fair: what we say about the other two comes from their own Google Play and App Store listings and their websites, checked on 17 December 2026, and we say plainly where they do something Vedansh does not.</p>
+
+      <h2>Three apps, three different jobs</h2>
+
+      <h3>Sri Mandir: pujas and offerings at temples</h3>
+      <p>Sri Mandir is built around temple services. Its listing describes booking a puja that a pandit performs in your name and gotra, with a video of the puja shared afterwards and prasad delivered to your door, and chadhava, an offering made at a temple on your behalf, with a certificate and video. The app also has chalisas, bhajans and aartis to listen to, a temple you set up on your phone, and prayer alarms. Its website adds online darshan, horoscopes and a daily panchang. The app is free to download; the pujas and chadhava are paid, and its App Store listing shows subscriptions.</p>
+      <p><a href="/compare/sri-mandir-alternative/">Sri Mandir and Vedansh compared, feature by feature</a></p>
+
+      <h3>Drik Panchang: a detailed panchang and jyotish reference</h3>
+      <p>Drik Panchang is a Hindu calendar first. Its listing describes a detailed daily panchang with auspicious and inauspicious periods, a muhurta table with choghadiya, hora, udaya lagna and pancha pakshi, regional calendars such as Bengali Panjika and Tamil Panchangam, kundali with divisional charts, and horoscope matching. It works without an internet connection and, on Android, runs in English and nine Indian languages. The app is free to download; Google Play marks it as containing ads, and on iPhone it offers subscriptions that remove them.</p>
+      <p><a href="/compare/drik-panchang-alternative/">Drik Panchang and Vedansh compared, feature by feature</a></p>
+
+      <h3>Vedansh: reading, the panchang and a daily practice</h3>
+      <p>Vedansh is for what you do yourself each day. It has the complete Bhagavad Gita with meaning and commentary, chalisas, aartis and stotrams in a reader that behaves like a book; a panchang computed for your city by an astronomy engine, with Purnimant and Amanta; a muhurat finder; vrat kathas and vidhis; a japam counter with alarms; kundali and Guna Milan; and home-screen widgets. It reads in Hindi, English, Gujarati, Kannada, Marathi and Telugu. It is free, with no account, no ads and nothing to subscribe to. It does not book pujas or offerings.</p>
+
+      <h2>At a glance</h2>
+      <div class="cmp-wrap cmp-wide">
+        <table class="cmp">
+          <thead>
+            <tr><th scope="col">Feature</th><th scope="col">Sri Mandir</th><th scope="col">Drik Panchang</th><th scope="col">Vedansh</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Main use</th><td>Pujas and chadhava at temples</td><td>Detailed panchang and jyotish</td><td>Texts, panchang and daily practice</td></tr>
+            <tr><th scope="row">Puja booking and chadhava</th><td class="y"><span role="img" aria-label="Yes">✓</span></td><td>Not in its listing</td><td><span role="img" aria-label="No">—</span></td></tr>
+            <tr><th scope="row">Daily panchang</th><td class="y"><span role="img" aria-label="Yes">✓</span> on its website</td><td class="y"><span role="img" aria-label="Yes">✓</span></td><td class="y"><span role="img" aria-label="Yes">✓</span></td></tr>
+            <tr><th scope="row">Kundali and matching</th><td>Not in its listing</td><td class="y"><span role="img" aria-label="Yes">✓</span></td><td class="y"><span role="img" aria-label="Yes">✓</span></td></tr>
+            <tr><th scope="row">Chalisas, aartis and stotras</th><td class="y"><span role="img" aria-label="Yes">✓</span></td><td>On its website</td><td class="y"><span role="img" aria-label="Yes">✓</span></td></tr>
+            <tr><th scope="row">Japam bead counter</th><td>Not in its listing</td><td>Not in its listing</td><td class="y"><span role="img" aria-label="Yes">✓</span></td></tr>
+            <tr><th scope="row">Languages</th><td>English and Hindi (App Store)</td><td>Android: English and nine Indian languages; iPhone: Hindi and English</td><td>Hindi, English, Gujarati, Kannada, Marathi and Telugu</td></tr>
+            <tr><th scope="row">Price</th><td>Free download; paid pujas and chadhava; subscriptions</td><td>Free download. Google Play lists ads. iPhone offers paid ad removal.</td><td>Free; no ads; no subscription</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cmp-key">✓ means the app’s own listing or website says it offers this. — means it does not. “Not in its listing” means only that its listing does not mention it. On a phone, swipe the table sideways to see all three apps.</p>
+
+      <h2>How to choose</h2>
+      <p>Ask yourself a few plain questions.</p>
+      <ul>
+        <li><strong>Do you want something done at a temple for you?</strong> A puja in your name, an offering, prasad sent home. Of these three, only Sri Mandir describes that.</li>
+        <li><strong>Is the panchang your main tool?</strong> If you need a regional calendar by name, hora tables or charts up to D60, Drik Panchang’s listing covers the most. If you want the panchang for your city on your home screen, next to the vrat katha for the day, Vedansh does that.</li>
+        <li><strong>Do you want to read and keep a practice?</strong> The Gita verse by verse, chalisas and stotras, a sankalp of 4 to 41 days, a japam count: that is what Vedansh is built for.</li>
+        <li><strong>Do ads or subscriptions matter to you?</strong> Sri Mandir’s services are paid; Drik Panchang is listed with ads on Google Play and sells ad removal on iPhone; Vedansh has no ads and nothing to subscribe to.</li>
+        <li><strong>Which language do you read in?</strong> Check the languages row above. Drik Panchang on Android covers the most Indian languages; Vedansh adds Gujarati, Kannada, Marathi and Telugu to Hindi and English.</li>
+      </ul>
+      <p>You do not have to pick only one. These apps do different jobs and sit side by side on a phone without trouble.</p>
+
+      <h2>Questions people ask</h2>
+
+      <div class="faq">
+        <h3>Which is the best panchang app?</h3>
+        <p>It depends on what you need from it. Drik Panchang’s listing covers the most panchang detail, including regional calendars and divisional charts. Vedansh computes the panchang for your city from an astronomy engine and puts it beside vrat kathas, a muhurat finder and a home-screen widget, with no ads. Sri Mandir’s website shows a daily panchang alongside its puja services.</p>
+      </div>
+
+      <div class="faq">
+        <h3>Which of these apps can book a puja online?</h3>
+        <p>Sri Mandir. Its listing describes pujas performed in your name and gotra at temples, with a video and prasad sent home, and chadhava offered on your behalf. Vedansh does not book pujas.</p>
+      </div>
+
+      <div class="faq">
+        <h3>Is Vedansh free?</h3>
+        <p>Yes. There is no account to create, no ads and nothing to subscribe to.</p>
+      </div>
+
+      <div class="cta">
+        <p class="btn-row"><a class="btn btn-primary" href="/get/?utm_source=compare&amp;utm_medium=hub">Get Vedansh, free</a></p>
+      </div>
+
+      <div class="tm-note">
+        <p>Sri Mandir and Drik Panchang are trademarks of their owners. Vedansh is not affiliated with or endorsed by Sri Mandir or Drik Panchang. Details checked 17 December 2026 from their public app listings and websites.</p>
+        <p lang="hi">श्री मंदिर (Sri Mandir) और द्रिक पंचांग (Drik Panchang) अपने-अपने मालिकों के ट्रेडमार्क हैं। वेदांश का श्री मंदिर या द्रिक पंचांग से कोई संबंध नहीं है, और न ही उन्होंने वेदांश का समर्थन किया है। यह जानकारी 17 दिसंबर 2026 को उनकी सार्वजनिक ऐप लिस्टिंग और वेबसाइट से जाँची गई।</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-base">
+      <span>© 2026 Vedansh · <a href="/">Home</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/support/">Support</a> · <a href="/compare/">Compare apps</a></span>
+      <span>Texts from public-domain Hindu classics, for personal study and devotion.</span>
+    </div>
+  </div>
+</footer>
+<script src="../script.js" defer></script>
+</body>
+</html>

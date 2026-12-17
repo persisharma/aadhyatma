@@ -80,3 +80,22 @@ test('campaigns attribute visits and download clicks to the landing utm_source',
   assert.equal(byName.instagram.visits,1); assert.equal(byName.instagram.storeClicks,1);
   assert.equal(byName.direct.visits,1); assert.equal(byName.direct.storeClicks,0);
 });
+test('each language home page is recorded with its page and language; anything else falls back to English and /',()=>{
+  const langs=['en','hi','gu','kn','mr','te'];
+  const batch=normalizeBatch([...langs.map(l=>event('page_view',{page:l==='en'?'/':`/${l}/`,language:l})),event('page_view',{page:'/xx/',language:'xx'})],now);
+  assert.deepEqual(batch.map(e=>e.page),['/','/hi/','/gu/','/kn/','/mr/','/te/','/']);
+  assert.deepEqual(batch.map(e=>e.language),[...langs,'en']);
+  assert.equal(summarize(batch,{language:'te'},now).metrics.visits,1);
+});
+test('the browser records the page and language of every language home page',async()=>{
+  const source=(await readFile(new URL('../src/analytics.js',import.meta.url),'utf8')).replace(/import .*?;\n/,'const VERSION="compact-v3";\n').replaceAll('export function','function')+'\nthis.testTrack=track; this.pending=()=>queue;';
+  const seen=[];
+  for (const [pathname,lang,page] of [['/','en','/'],['/hi/','hi','/hi/'],['/gu/','gu','/gu/'],['/kn/','kn','/kn/'],['/mr/','mr','/mr/'],['/te/','te','/te/'],['/privacy/','en','/'],['/xx/','xx','/']]) {
+    const context={ window:{dispatchEvent(){}}, navigator:{doNotTrack:'0'}, location:{pathname,search:''},document:{documentElement:{lang}}, innerWidth:1280, sessionStorage:{getItem(){return null;},setItem(){}}, CustomEvent:class{},setTimeout(){return 1;},clearTimeout(){} };
+    vm.runInNewContext(source,context);
+    context.testTrack('page_view');
+    seen.push([context.pending()[0].page,context.pending()[0].language]);
+    assert.equal(context.pending()[0].page,page,pathname);
+  }
+  assert.deepEqual(seen.map(s=>s[1]),['en','hi','gu','kn','mr','te','en','en']);
+});

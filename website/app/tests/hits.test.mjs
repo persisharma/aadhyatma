@@ -157,3 +157,33 @@ test("the new temple-walk site at /mandir/ is a counted page, with its campaign 
   assert.equal(all.total, 3);
   assert.deepEqual(all.siteSources.map((r) => [r.name, r.count]), [["instagram", 1]]);
 });
+
+test("every language's home page is a counted page, like /hi/", async () => {
+  const env = { DB: fakeDB() };
+  for (const lang of ["hi", "gu", "kn", "mr", "te"]) {
+    await call(env, "POST", `p=%2F${lang}%2F&src=instagram`);
+  }
+  for (const lang of ["hi", "gu", "kn", "mr", "te"]) {
+    assert.equal(env.DB.rows.get(`page:/${lang}/`), 1, `/${lang}/ counted`);
+  }
+  assert.equal(env.DB.rows.get("site:instagram"), 5);
+  assert.equal(env.DB.rows.get("total"), 5);
+  // An unknown language folder is not a page of its own.
+  await call(env, "POST", "p=%2Fxx%2F");
+  assert.equal(env.DB.rows.has("page:/xx/"), false);
+});
+
+test("the three comparison pages are counted pages, with their campaign tag, in all six languages", async () => {
+  const env = { DB: fakeDB() };
+  const routes = ["", "/hi", "/gu", "/kn", "/mr", "/te"].flatMap((l) =>
+    ["compare/", "compare/sri-mandir-alternative/", "compare/drik-panchang-alternative/"].map((p) => `${l}/${p}`));
+  assert.equal(routes.length, 18);
+  for (const route of routes) await call(env, "POST", `p=${encodeURIComponent(route)}&src=compare`);
+  for (const route of routes) assert.equal(env.DB.rows.get(`page:${route}`), 1, `${route} counted`);
+  assert.equal(env.DB.rows.get("site:compare"), 18, "each landing keeps its campaign source");
+  assert.equal(env.DB.rows.get("total"), 18);
+  // A made-up comparison is not a page of its own.
+  await call(env, "POST", `p=${encodeURIComponent("/compare/other-alternative/")}&src=compare`);
+  assert.equal(env.DB.rows.has("page:/compare/other-alternative/"), false);
+  assert.equal(env.DB.rows.get("site:compare"), 18);
+});

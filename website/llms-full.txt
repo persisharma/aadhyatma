@@ -2,7 +2,9 @@
 
 > This file is the complete, plain-text content of https://vedansh.app for
 > readers that would rather not parse HTML. The short summary is at
-> https://vedansh.app/llms.txt. Each page also exists in Hindi under /hi/.
+> https://vedansh.app/llms.txt. Each page also exists in Hindi, Gujarati,
+> Kannada, Marathi and Telugu at the same path under /hi/, /gu/, /kn/, /mr/
+> and /te/; this file carries the English text.
 
 
 ---
@@ -13,15 +15,15 @@
 # Vedansh
 Bhagavad Gita, Panchang & japa
 A portion of the Vedas, carried in your pocket. Sacred texts in a reader that behaves like a book, a Panchang computed for your city, and a practice you keep.
-- 701Shlokas of the Gita
-- 90Vrat & festival kathas
-- 4Reading languages
-- 36Gunas in a Milan
+- 701 Shlokas of the Gita
+- 90 Vrat & festival kathas
+- 6 Reading languages (Hindi, English, Gujarati, Kannada, Marathi, Telugu)
+- 36 Gunas in a Milan
 The sacred library
 
 ## A reader that behaves like a book
 All eighteen chapters and 701 shlokas of the Bhagavad Gita, with meaning and commentary. Sundarkand and Ramcharitmanas selections, Vishnu Sahasranama, chalisas, aartis, stotrams, and sanskar for children — one verse to a page, on parchment, in the script you actually read.
-- Every verse in Hindi and English — plus Gujarati and Kannada
+- Every verse in Hindi and English — plus Gujarati, Kannada, Marathi and Telugu
 - IAST transliteration for Sanskrit texts
 - Swipe from verse to verse; resume where you left off
 - Adjustable reading size, bookmarks, shareable verse cards
@@ -112,7 +114,7 @@ Yes. Tithi, nakshatra, yoga, karana and sunrise are computed for your location, 
 Yes. Guna Milan gives a private 36-point match with every koota explained rather than just a score. The app also creates a Kundali with a written report, suggests a namakshar for Namkaran, and offers a daily Rashifal — all presented as a reflection aid, not a certain prediction.
 
 ### Which languages can I read in?
-Hindi (Devanagari) and English on every verse, with Gujarati and Kannada as further reading languages. Sanskrit texts also show IAST transliteration.
+Hindi (Devanagari) and English on every verse, with Gujarati, Kannada, Marathi and Telugu as further reading languages. Sanskrit texts also show IAST transliteration.
 
 ### Is Vedansh on Android and iPhone?
 Both. It is on the App Store and Google Play, and vedansh.app/get sends you to whichever store fits your phone.
@@ -145,10 +147,10 @@ Alarms are scheduled on your device, so the operating system has the final say:
 If it still misses after that, write in and say which day and time it skipped.
 
 ### Which languages can I read in?
-Every verse carries Hindi (Devanagari) and English. Gujarati and Kannada are available as reading languages, and Sanskrit texts also show IAST transliteration.
+Every verse carries Hindi (Devanagari) and English. Gujarati, Kannada, Marathi and Telugu are available as reading languages, and Sanskrit texts also show IAST transliteration.
 
 ### A verse or translation looks wrong
-Please tell us — corrections are welcome and get priority. Inside the app, use More → Report an Error, which opens an email with the details filled in. Or write directly with the reference (for example "Gita 2.47" or "Sundarkand, verse 3") and what you believe it should read.
+Please tell us — corrections are welcome and get priority. Inside the app, use Settings → Report an Error, which opens an email with the details filled in. Or write directly with the reference (for example "Gita 2.47" or "Sundarkand, verse 3") and what you believe it should read.
 
 ### The Panchang differs from my almanac
 Likely reckoning rather than error: Purnimant and Amanta month systems, and different rounding conventions for tithi boundaries, legitimately disagree. You can switch systems in the app. If a value is off by more than a few minutes against your local panchang, send the date and your city and it will be looked into.
@@ -168,39 +170,28 @@ Write to vedansh.app.support@gmail.com. Expect a reply within a few days — it'
 
 Vedansh
 # Privacy Policy
-Last updated: 25 September 2026
+Last updated: 22 October 2026
 There is no account to create in Vedansh. What you read, count and keep is saved on your phone.
-
 ## Information we collect
-Vedansh has no sign-up and no login, so nothing you do in the app is attached to a name, an email address or an account.
-
+Vedansh has no sign-up and no login, so nothing you do in the app is attached to a name, an email address or an account. The app may collect a small amount of technical information — such as a device or advertising identifier, a notification token, the app and operating-system version and your IP address — to give you a better experience and understand how people find the app. It may be shared with the service providers and advertising partners we use, for those purposes only. It never includes what you read, chant, bookmark or enter in the app.
 ## Location
 Location access is optional and, when granted, is used only while you are using the app, to compute accurate sunrise, sunset and Panchang timings for where you are. Your coordinates are processed on your device only and are never transmitted or stored off it. If you decline location, a manual city picker (Ujjain by default) gives you the same functionality.
-
 ## Notifications and alarms
-Daily reminders and japam alarms are scheduled locally on your device. If you allow notifications, the system creates a notification token for this installation. On Android, the app asks for exact-alarm and start-on-boot permissions purely so a japam alarm you set still fires at the right minute after a restart.
-
+Daily reminders and japam alarms are scheduled locally on your device. If you allow notifications, the system creates a notification token for this installation, which the app may use to send you occasional app-wide notices such as festival reminders. On Android, the app asks for exact-alarm and start-on-boot permissions purely so a japam alarm you set still fires at the right minute after a restart.
 ## Audio and microphone
-The app plays mantras, aartis and bhajans, including in the background, from audio bundled inside the app. It does not use the microphone and does not record anything.
-
+The app plays mantras, aartis and bhajans, including in the background. Some audio and story artwork is downloaded from our content server the first time you use it and then kept on your phone; that download carries only your IP address and the file requested. The app does not use the microphone and does not record anything.
 ## Data stored on your device
 Your preferences, bookmarks, reading progress, routines, Sankalp programmes, japam counts and streaks are saved in local storage on your device so the app remembers your place. This data never leaves your device, is never backed up to us, and is removed when you delete the app.
-
 ## App updates
 So that improvements can reach you without waiting for a store release, the app checks for updates from Expo's update service (u.expo.dev). That check carries only what any network request carries — your IP address, the app version and the platform — and no personal data, no identifier we control, and nothing about your practice.
-
 ## This website
-vedansh.app keeps a count of visits to each page, so it is possible to see the site is being read. The count is a number and nothing more — no IP address, browser details, cookie or identifier of any kind is stored with it.
-
+vedansh.app counts visits to each page and notes which sections and buttons are used, so we can see what helps people find the app. Each visit gets a temporary random number that lasts only for that browser tab and is not linked to you. Along with it we record the device type (phone, tablet or computer), the site language and the campaign tag in the link you followed, if any. We do not store your IP address or any personal detail ourselves; this activity is kept for 30 days. The site also loads an advertising partner’s measurement tag, which may set a cookie and receive your IP address and browser details under that partner’s own policy, so we can see whether our ads bring people here. If your browser sends Do Not Track or Global Privacy Control, none of this is recorded and the tag is not loaded.
 ## Children's privacy
 Vedansh has no sign-up, so it does not ask a child — or anyone else — for a name, an email address or an account.
-
 ## Third parties
-The App Store and Google Play collect their own download and crash statistics under their own policies, which we cannot see at an individual level.
-
+The App Store and Google Play collect their own download and crash statistics under their own policies, which we cannot see at an individual level. The app also uses a few service providers to run and improve the experience, each under their own policies.
 ## Changes to this policy
 If this policy changes, this page is updated and the date above is revised.
-
 ## Contact
 Questions about this policy? Write to vedansh.app.support@gmail.com.
 
@@ -235,6 +226,201 @@ Vedansh is developed independently and offered without a service commitment. Fea
 
 ## Contact
 Questions about these terms? Write to vedansh.app.support@gmail.com.
+
+---
+
+# Compare apps — https://vedansh.app/compare/
+
+Compare apps
+# Hindu devotional and panchang apps, compared
+Sri Mandir, Drik Panchang and Vedansh: who each one is for.
+There is no single best app for Hindu devotion, because people want different things from one. Some want a puja done at a temple they cannot visit. Some want the most detailed panchang they can find. Some want to read the Gita and the chalisas each morning and keep a japam count. This page compares three apps that people often weigh against each other: Sri Mandir, Drik Panchang and Vedansh.
+Vedansh is our app, so read this with that in mind. We have tried to be fair: what we say about the other two comes from their own Google Play and App Store listings and their websites, checked on 17 December 2026, and we say plainly where they do something Vedansh does not.
+## Three apps, three different jobs
+### Sri Mandir: pujas and offerings at temples
+Sri Mandir is built around temple services. Its listing describes booking a puja that a pandit performs in your name and gotra, with a video of the puja shared afterwards and prasad delivered to your door, and chadhava, an offering made at a temple on your behalf, with a certificate and video. The app also has chalisas, bhajans and aartis to listen to, a temple you set up on your phone, and prayer alarms. Its website adds online darshan, horoscopes and a daily panchang. The app is free to download; the pujas and chadhava are paid, and its App Store listing shows subscriptions.
+Sri Mandir and Vedansh compared, feature by feature
+### Drik Panchang: a detailed panchang and jyotish reference
+Drik Panchang is a Hindu calendar first. Its listing describes a detailed daily panchang with auspicious and inauspicious periods, a muhurta table with choghadiya, hora, udaya lagna and pancha pakshi, regional calendars such as Bengali Panjika and Tamil Panchangam, kundali with divisional charts, and horoscope matching. It works without an internet connection and, on Android, runs in English and nine Indian languages. The app is free to download; Google Play marks it as containing ads, and on iPhone it offers subscriptions that remove them.
+Drik Panchang and Vedansh compared, feature by feature
+### Vedansh: reading, the panchang and a daily practice
+Vedansh is for what you do yourself each day. It has the complete Bhagavad Gita with meaning and commentary, chalisas, aartis and stotrams in a reader that behaves like a book; a panchang computed for your city by an astronomy engine, with Purnimant and Amanta; a muhurat finder; vrat kathas and vidhis; a japam counter with alarms; kundali and Guna Milan; and home-screen widgets. It reads in Hindi, English, Gujarati, Kannada, Marathi and Telugu. It is free, with no account, no ads and nothing to subscribe to. It does not book pujas or offerings.
+## At a glance
+| Feature | Sri Mandir | Drik Panchang | Vedansh |
+|---|---|---|---|
+| Main use | Pujas and chadhava at temples | Detailed panchang and jyotish | Texts, panchang and daily practice |
+| Puja booking and chadhava | ✓ | Not in its listing | — |
+| Daily panchang | ✓ on its website | ✓ | ✓ |
+| Kundali and matching | Not in its listing | ✓ | ✓ |
+| Chalisas, aartis and stotras | ✓ | On its website | ✓ |
+| Japam bead counter | Not in its listing | Not in its listing | ✓ |
+| Languages | English and Hindi (App Store) | Android: English and nine Indian languages; iPhone: Hindi and English | Hindi, English, Gujarati, Kannada, Marathi and Telugu |
+| Price | Free download; paid pujas and chadhava; subscriptions | Free download. Google Play lists ads. iPhone offers paid ad removal. | Free; no ads; no subscription |
+✓ means the app’s own listing or website says it offers this. — means it does not. “Not in its listing” means only that its listing does not mention it. On a phone, swipe the table sideways to see all three apps.
+## How to choose
+Ask yourself a few plain questions.
+- Do you want something done at a temple for you? A puja in your name, an offering, prasad sent home. Of these three, only Sri Mandir describes that.
+- Is the panchang your main tool? If you need a regional calendar by name, hora tables or charts up to D60, Drik Panchang’s listing covers the most. If you want the panchang for your city on your home screen, next to the vrat katha for the day, Vedansh does that.
+- Do you want to read and keep a practice? The Gita verse by verse, chalisas and stotras, a sankalp of 4 to 41 days, a japam count: that is what Vedansh is built for.
+- Do ads or subscriptions matter to you? Sri Mandir’s services are paid; Drik Panchang is listed with ads on Google Play and sells ad removal on iPhone; Vedansh has no ads and nothing to subscribe to.
+- Which language do you read in? Check the languages row above. Drik Panchang on Android covers the most Indian languages; Vedansh adds Gujarati, Kannada, Marathi and Telugu to Hindi and English.
+You do not have to pick only one. These apps do different jobs and sit side by side on a phone without trouble.
+## Questions people ask
+### Which is the best panchang app?
+It depends on what you need from it. Drik Panchang’s listing covers the most panchang detail, including regional calendars and divisional charts. Vedansh computes the panchang for your city from an astronomy engine and puts it beside vrat kathas, a muhurat finder and a home-screen widget, with no ads. Sri Mandir’s website shows a daily panchang alongside its puja services.
+### Which of these apps can book a puja online?
+Sri Mandir. Its listing describes pujas performed in your name and gotra at temples, with a video and prasad sent home, and chadhava offered on your behalf. Vedansh does not book pujas.
+### Is Vedansh free?
+Yes. There is no account to create, no ads and nothing to subscribe to.
+Get Vedansh, free
+Sri Mandir and Drik Panchang are trademarks of their owners. Vedansh is not affiliated with or endorsed by Sri Mandir or Drik Panchang. Details checked 17 December 2026 from their public app listings and websites.
+श्री मंदिर (Sri Mandir) और द्रिक पंचांग (Drik Panchang) अपने-अपने मालिकों के ट्रेडमार्क हैं। वेदांश का श्री मंदिर या द्रिक पंचांग से कोई संबंध नहीं है, और न ही उन्होंने वेदांश का समर्थन किया है। यह जानकारी 17 दिसंबर 2026 को उनकी सार्वजनिक ऐप लिस्टिंग और वेबसाइट से जाँची गई।
+
+---
+
+# Sri Mandir alternative — https://vedansh.app/compare/sri-mandir-alternative/
+
+Compare apps
+# Sri Mandir alternative: how Vedansh compares
+Two different apps for Hindu devotion, side by side.
+People who search for a Sri Mandir alternative usually want one of two things. Some want another way to book a puja or send an offering to a temple. Others like having their devotion on the phone, but would rather read, keep a daily practice and follow the panchang without bookings or subscriptions. This page is for both. It sets out what Sri Mandir offers, what Vedansh offers, and where the two overlap, so you can pick the one that fits you.
+Everything said here about Sri Mandir comes from its own Google Play and App Store listings and its official website, checked on 17 December 2026. Apps change, so look at the current listing before you decide. Vedansh is our app; we have tried to describe both fairly.
+## The short answer
+Sri Mandir is a service app. Through it you can have a puja performed at a temple in your name and gotra, offer chadhava, and have prasad delivered home. Vedansh is a reading and practice app: sacred texts with meaning, a panchang computed for your city, muhurat, vrat kathas, a japam counter and kundali, free and with no account. Vedansh does not book pujas or offerings. If that is what you need, Sri Mandir does it and Vedansh does not.
+## Feature by feature
+| Feature | Sri Mandir | Vedansh |
+|---|---|---|
+| Online puja in your name and gotra, with a video | ✓ | — |
+| Chadhava at temples, with a certificate and video | ✓ | — |
+| Prasad delivered to your door | ✓ | — |
+| Calls from astrologers | ✓ | — |
+| Chalisas, aartis and stotras | ✓ | ✓ |
+| Alarms for prayer | ✓ | ✓ japam alarms with a mantra |
+| Daily panchang | ✓ on its website | ✓ computed for your city |
+| The complete Bhagavad Gita, 701 shlokas with meaning and commentary | Not in its listing | ✓ |
+| Vrat kathas and puja vidhis | Not in its listing | ✓ 90 kathas, 7 vidhis |
+| Japam bead counter | Not in its listing | ✓ |
+| Home-screen widgets | Not in its listing | ✓ |
+| Languages | English and Hindi (App Store); its website also in Tamil, Telugu and Kannada | Hindi, English, Gujarati, Kannada, Marathi and Telugu |
+| Price | Free to download; pujas and chadhava are paid; the App Store lists subscriptions | Free; no ads; nothing to subscribe to |
+✓ means the app’s own listing or website says it offers this. — means it does not. “Not in its listing” means only that its listing does not mention it.
+## What Sri Mandir does well
+Sri Mandir is built around temple services, and its listing describes them in detail. When you book a puja, you receive mantras to chant during it, a pandit performs the puja in your name and gotra according to Vedic ritual, a video of the puja is shared with you, and prasad from the tirth is delivered to your door. Its chadhava service lets you make an offering at well-known temples, Jyotirlingas and Shaktipeeths; the pandit takes your name while offering it, and you receive a certificate and a video.
+The app also lets you set up your own temple on the phone, listen to chalisas, bhajans and aartis, and set full-screen alarms for daily prayers. Its website adds online darshan, horoscopes, a daily panchang, pages about temples, astro tools and a store.
+For a family that lives far from its kul devta’s temple, or for anyone who wants a ritual done on a particular tithi at a particular temple, this is a real service, and a reading app cannot replace it.
+## What Vedansh does instead
+Vedansh does not act on your behalf at a temple. It is meant for what you do yourself each day.
+- A library that reads like a book. All eighteen chapters and 701 shlokas of the Bhagavad Gita with meaning and commentary, Sundarkand and Ramcharitmanas selections, Vishnu Sahasranama, chalisas, aartis and stotrams, one verse to a page, with search across all of it.
+- A panchang computed for your city. Tithi, nakshatra, yoga, karana and sunrise come from an astronomy engine, not a lookup table. Purnimant and Amanta month systems, Vikram Samvat and a full month calendar. Location is optional; Ujjain is the default.
+- Muhurat. Choghadiya through the day, Rahu Kaal and Abhijit, and a finder that searches ahead for a good window for griha pravesh, bhumi pujan, a vehicle, or a sanskar such as naming, mundan or annaprashan, with the reasons shown.
+- Vrat, katha and vidhi. Follow the vrats you keep, with optional reminders; 90 kathas across 62 vrats and 90 festivals, and 7 puja vidhis in Hindi and English.
+- Sadhana and japam. Daily or weekday routines, Sankalp programmes of 4 to 41 days, a 108-bead japam counter, and alarms that wake you to a mantra.
+- Kundali and Guna Milan. A birth chart with a full written report, and a private 36-point match with every koota explained.
+- Theerth and widgets. A pilgrimage map of temples across India with each temple’s story, and home-screen widgets for the panchang, a verse or your japam count.
+There is no account to create. Bookmarks, reading progress, routines and japam counts stay on your phone. Every verse reads in Hindi and English, with Gujarati, Kannada, Marathi and Telugu as further reading languages.
+## Who should pick which
+### Choose Sri Mandir if…
+- you want a puja performed at a temple in your name and gotra
+- you want to offer chadhava at a temple you cannot travel to
+- you want prasad sent home, or a video of the ritual
+- you mostly want to listen to chalisas, bhajans and aartis
+### Choose Vedansh if…
+- you want to read the Gita, chalisas and stotras verse by verse, with meaning
+- you check the panchang daily and want it for your own city, Purnimant or Amanta
+- you want a muhurat for griha pravesh, a vehicle or a sanskar, with reasons
+- you keep vrats and want the katha and vidhi with them
+- you want a japam counter, and no account or ads
+Many people keep both: one for the puja they book on a festival, the other for the daily reading and the panchang. They do different jobs and do not get in each other’s way.
+## Questions people ask
+### Is there a free app like Sri Mandir?
+Sri Mandir is itself free to download, and its pujas and chadhava are paid services. If what you want is a free app for reading, the panchang and a daily practice, Vedansh is free, with no account, no ads and nothing to subscribe to. It does not book pujas or chadhava.
+### Can I book a puja or offer chadhava in Vedansh?
+No. Vedansh has no puja booking, chadhava or prasad delivery; Sri Mandir’s listing describes those services in detail. If you want to do a puja yourself at home, Vedansh has 7 puja vidhis, step by step, in Hindi and English.
+### Sri Mandir vs Vedansh: which one has a panchang?
+Both. Sri Mandir’s website shows today’s panchang, horoscope and shubh muhurat. Vedansh computes tithi, nakshatra, yoga, karana and sunrise for your city from an astronomy engine, with the Purnimant and Amanta month systems and a full month calendar.
+### Which languages does each app support?
+Sri Mandir’s App Store listing gives English and Hindi, and its website is also offered in Tamil, Telugu and Kannada. Vedansh reads in Hindi, English, Gujarati, Kannada, Marathi and Telugu, and Sanskrit texts also show IAST transliteration.
+### Do I need an account for Vedansh?
+No. There is no account to create. Bookmarks, reading progress, routines and japam counts stay on your phone.
+### Is Vedansh connected to Sri Mandir?
+No. Vedansh is an independent app. It is not affiliated with or endorsed by Sri Mandir or its owner.
+Get Vedansh, free
+All comparisons
+Also compared: Drik Panchang app alternative.
+Sri Mandir is a trademark of its owner. Vedansh is not affiliated with or endorsed by Sri Mandir. Details checked 17 December 2026 from their public app listings and website. Drik Panchang, named above, is also a trademark of its owner, and Vedansh is not affiliated with or endorsed by Drik Panchang either.
+श्री मंदिर (Sri Mandir) अपने मालिक का ट्रेडमार्क है। वेदांश का श्री मंदिर से कोई संबंध नहीं है, और श्री मंदिर ने वेदांश का समर्थन नहीं किया है। यह जानकारी 17 दिसंबर 2026 को उनकी सार्वजनिक ऐप लिस्टिंग और वेबसाइट से जाँची गई। ऊपर जिसका नाम आया है, वह द्रिक पंचांग (Drik Panchang) भी अपने मालिक का ट्रेडमार्क है, वेदांश का उससे भी कोई संबंध नहीं है, और उसने भी वेदांश का समर्थन नहीं किया है।
+
+---
+
+# Drik Panchang alternative — https://vedansh.app/compare/drik-panchang-alternative/
+
+Compare apps
+# Drik Panchang app alternative: how Vedansh compares
+Two panchang apps, side by side.
+If you are looking for an app like Drik Panchang, the panchang is probably what you care about first. This page starts there too. It compares the two apps on the panchang itself, muhurat, festivals, kundali, languages and price, so you can see which one suits the way you use a Hindu calendar.
+What we say about Drik Panchang comes from its own Google Play and App Store listings and its website, checked on 17 December 2026. Apps change, so look at the current listing before you decide. Vedansh is our app; we have tried to describe both fairly.
+## The short answer
+Drik Panchang is a detailed panchang and jyotish reference: regional calendars, hora and lagna tables, divisional charts and cloud sync. Vedansh puts a computed panchang beside the things you do with it: the vrat katha for the day, a muhurat finder, a japam counter and the texts you read. If you want the most panchang detail, or a regional calendar by name, Drik Panchang’s listing covers more. If you want the panchang tied to a daily practice, on your home screen and with no ads, Vedansh fits.
+## The panchang in Vedansh
+Computed, not looked up. Tithi, nakshatra, yoga, karana and sunrise are worked out by an astronomy engine for your location, or for a city you pick, rather than read from a printed table. Ujjain is the default, and location is optional. Every timing is for your place, which matters most at the edges of a tithi.
+Purnimant and Amanta. North India mostly ends the lunar month on the full moon (Purnimant); much of the west and south ends it on the new moon (Amanta). The krishna paksha therefore carries a different month name in each system: the same Janmashtami falls in Bhadrapada by Purnimant reckoning and in Shravana by Amanta. Vedansh supports both, so you can switch to the one your family follows, with Vikram Samvat and a full month calendar.
+Muhurat for the thing you are planning. Choghadiya through the day, Rahu Kaal and Abhijit are always a tap away. The muhurat finder goes further: tell it you are planning a griha pravesh, a bhumi pujan, a vehicle purchase, or a sanskar such as naming, vidyarambh, mundan or annaprashan, and it searches ahead for suitable windows. Each window shows nakshatra, tithi, vara and lagna, each marked favourable or not, and calls out Sarvartha Siddhi and the other auspicious yogas. Follow a muhurat and it comes back as a reminder.
+On your home screen. A widget shows today’s panchang without opening the app. Others show a verse or your japam count.
+Vrats with their kathas. Follow the vrats you keep among 62 vrats and 90 festivals, with optional reminders. Each comes with its katha to read (90 in all) and 7 puja vidhis in Hindi and English, so the day is understood and not only marked.
+## What Drik Panchang does well
+Drik Panchang’s listing describes a very detailed daily panchang. Beyond the five elements it highlights Panchaka, Ganda Moola, Bhadra and Vinchudo, auspicious yogas such as Ravi, Amrita, Sarvartha Siddhi, Tripushkara, Ravi Pushya and Guru Pushya, and timings such as Amrit Kalam, Gulikai Kalam, Yamaganda, Dur Muhurtam and Varjyam. Its muhurta table has day and night choghadiya, Shubh Hora, Udaya Lagna and Pancha Pakshi, each with a countdown.
+Its calendar grid can be set to regional calendars: the Android listing names Bengali Panjika, Malayalam Panchangam, Odia Panji and Tamil Panchangam, and the iPhone listing names Vikrama, Shaka and Gujarati Samvat with Purnimanta and Amanta. Kundali support on Android includes charts from D1 to D60, Bhav Chalit, North, South and East Indian chart styles and a Vimshottari Dasha view; both listings include horoscope matching by Ashta Kuta. It works without an internet connection, and on Android it offers cloud sync of your kundalis across devices, a Vastu compass and Prashnavali.
+On Android it runs in English, Bengali, Gujarati, Hindi, Kannada, Malayalam, Marathi, Odia, Tamil and Telugu; the iPhone listing gives Hindi and English. Its website also has pages for vivah, griha pravesh and vehicle muhurat, vrat kathas, puja vidhis, and collections of aartis, chalisas and stotras.
+On price: the app is free to download. Google Play marks it as containing ads, and on iPhone it offers subscriptions that remove the ads.
+## Feature by feature
+| Feature | Drik Panchang | Vedansh |
+|---|---|---|
+| Tithi, nakshatra, yoga, karana and sunrise for your city | ✓ | ✓ |
+| Purnimant and Amanta month systems | ✓ | ✓ |
+| Choghadiya, Rahu Kaal and Abhijit | ✓ | ✓ |
+| Festival and vrat dates | ✓ with reminders for favourite festivals | ✓ with reminders for the vrats you follow |
+| Kundali | ✓ | ✓ with a written report |
+| Horoscope matching (Ashta Kuta, Guna Milan) | ✓ | ✓ every koota explained |
+| Muhurat for griha pravesh, a vehicle or a sanskar | Muhurat pages on its website for vivah, griha pravesh, property and vehicle purchase | ✓ a finder in the app, sanskars included |
+| Vrat kathas and puja vidhis | On its website | ✓ in the app |
+| Chalisas, aartis and stotras | Collections on its website | ✓ in the app |
+| Japam bead counter | Not in its listing | ✓ |
+| Home-screen widgets | Not in its listing | ✓ |
+| Sync across devices | ✓ cloud sync (Android) | — your data stays on your phone |
+| Languages | Android: English and nine Indian languages; iPhone: Hindi and English | Hindi, English, Gujarati, Kannada, Marathi and Telugu |
+| Ads and price | Free download. Google Play lists ads. iPhone offers paid ad removal. | Free; no ads; nothing to subscribe to |
+✓ means the app’s own listing or website says it offers this. — means it does not. “Not in its listing” means only that its listing does not mention it.
+## Who should pick which
+### Choose Drik Panchang if…
+- you follow a regional calendar it names, such as Bengali Panjika or Tamil Panchangam
+- you want hora, udaya lagna and pancha pakshi tables, or charts up to D60
+- you want your kundalis synced across devices
+- you read in Bengali, Malayalam, Odia or Tamil on Android
+### Choose Vedansh if…
+- you want the panchang beside the vrat katha and the texts you read
+- you want a muhurat finder in the app, with every reason shown
+- you want the panchang on your home screen as a widget
+- you keep a japam practice or a sankalp
+- you would rather not see ads
+Some people check both, and that is no bad thing: if two panchangs disagree on a date, comparing them with the same city and the same month system usually shows why.
+## Questions people ask
+### Is there a free panchang app like Drik Panchang without ads?
+Drik Panchang is free to download; Google Play marks it as containing ads, and its iPhone app sells subscriptions that remove them. Vedansh is free, with no ads and nothing to subscribe to, and its panchang is computed for your city.
+### How does Vedansh calculate the panchang?
+Tithi, nakshatra, yoga, karana and sunrise are computed by an astronomy engine for your location or a city you pick, rather than read from a lookup table. Ujjain is the default, and location is optional.
+### Does Vedansh support Purnimant and Amanta?
+Yes. You can switch between the Purnimant and Amanta month systems in the app, and it shows Vikram Samvat and a full month calendar.
+### Why do two panchang apps sometimes show different dates?
+Usually because of reckoning, not error. Purnimant and Amanta name the months differently, and apps can follow different conventions at tithi boundaries. Set both apps to the same city and the same month system before comparing.
+### Does Vedansh have a muhurat finder?
+Yes. Tell it what you are planning, such as a griha pravesh, a bhumi pujan, a vehicle or a sanskar like naming or mundan, and it searches ahead for suitable windows, with nakshatra, tithi, vara and lagna each marked favourable or not.
+### Is Vedansh connected to Drik Panchang?
+No. Vedansh is an independent app. It is not affiliated with or endorsed by Drik Panchang or its owner.
+Get Vedansh, free
+All comparisons
+Also compared: Sri Mandir alternative.
+Drik Panchang is a trademark of its owner. Vedansh is not affiliated with or endorsed by Drik Panchang. Details checked 17 December 2026 from their public app listings and website. Sri Mandir, named above, is also a trademark of its owner, and Vedansh is not affiliated with or endorsed by Sri Mandir either.
+द्रिक पंचांग (Drik Panchang) अपने मालिक का ट्रेडमार्क है। वेदांश का द्रिक पंचांग से कोई संबंध नहीं है, और द्रिक पंचांग ने वेदांश का समर्थन नहीं किया है। यह जानकारी 17 दिसंबर 2026 को उनकी सार्वजनिक ऐप लिस्टिंग और वेबसाइट से जाँची गई। ऊपर जिसका नाम आया है, वह श्री मंदिर (Sri Mandir) भी अपने मालिक का ट्रेडमार्क है, वेदांश का उससे भी कोई संबंध नहीं है, और उसने भी वेदांश का समर्थन नहीं किया है।
 
 ---
 

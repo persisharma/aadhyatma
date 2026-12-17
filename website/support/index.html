@@ -5,12 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Support — Vedansh</title>
 <script>document.documentElement.classList.add("js")</script>
-<meta name="description" content="Help with Vedansh: japam alarms, optional location, reading languages, reporting a verse correction, and how to reach a human.">
+<meta name="description" content="Help with Vedansh: japam alarms, optional location, reading languages, reporting a verse correction, deleting your data, and how to reach a human.">
 <link rel="canonical" href="https://vedansh.app/support/">
 <link rel="alternate" hreflang="en-IN" href="https://vedansh.app/support/">
 <link rel="alternate" hreflang="hi-IN" href="https://vedansh.app/hi/support/">
+<link rel="alternate" hreflang="gu-IN" href="https://vedansh.app/gu/support/">
+<link rel="alternate" hreflang="kn-IN" href="https://vedansh.app/kn/support/">
+<link rel="alternate" hreflang="mr-IN" href="https://vedansh.app/mr/support/">
+<link rel="alternate" hreflang="te-IN" href="https://vedansh.app/te/support/">
 <link rel="alternate" hreflang="x-default" href="https://vedansh.app/support/">
 <meta name="theme-color" content="#F3E7C9">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vedansh.app/support/">
+<meta property="og:locale" content="en_IN">
 <meta property="og:title" content="Support — Vedansh">
 <meta property="og:description" content="Answers to the common questions, and how to reach us.">
 <meta property="og:image" content="https://vedansh.app/images/og.png">
@@ -21,6 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari&family=Noto+Serif+Gujarati&family=Noto+Serif+Kannada&family=Noto+Serif+Telugu&text=%E0%A4%85%E0%A4%B9%E0%A4%BF%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A5%80%E0%A4%AE%E0%A4%B0%E0%A4%BE%E0%A4%A0%E0%AA%97%E0%AB%81%E0%AA%9C%E0%AA%B0%E0%AA%BE%E0%AA%A4%E0%AB%80%E0%B2%95%E0%B2%A8%E0%B3%8D%E0%B2%A1%E0%B0%A4%E0%B1%86%E0%B0%B2%E0%B1%81%E0%B0%97&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="../styles.css">
 
 <!--
@@ -31,6 +39,7 @@
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
+  "inLanguage": "en",
   "mainEntity": [
     {
       "@type": "Question",
@@ -53,7 +62,7 @@
       "name": "My japam alarm didn't go off",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Alarms are scheduled on your device, so the operating system has the final say: Android — allow Alarms &amp; reminders (exact alarms) for Vedansh in system settings, and exclude the app from battery optimisation. Both are needed for a mantra alarm to fire at the exact minute. iOS — check that notifications are allowed for Vedansh, and that Focus or Do Not Disturb isn't silencing them at that hour. If it still misses after that, write in and say which day and time it skipped."
+        "text": "Alarms are scheduled on your device, so the operating system has the final say: Android — allow Alarms & reminders (exact alarms) for Vedansh in system settings, and exclude the app from battery optimisation. Both are needed for a mantra alarm to fire at the exact minute. iOS — check that notifications are allowed for Vedansh, and that Focus or Do Not Disturb isn't silencing them at that hour. If it still misses after that, write in and say which day and time it skipped."
       }
     },
     {
@@ -61,7 +70,7 @@
       "name": "Which languages can I read in?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Every verse carries Hindi (Devanagari) and English. Gujarati and Kannada are available as reading languages, and Sanskrit texts also show IAST transliteration."
+        "text": "Every verse carries Hindi (Devanagari) and English. Gujarati, Kannada, Marathi and Telugu are available as reading languages, and Sanskrit texts also show IAST transliteration."
       }
     },
     {
@@ -69,7 +78,7 @@
       "name": "A verse or translation looks wrong",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Please tell us — corrections are welcome and get priority. Inside the app, use More → Report an Error, which opens an email with the details filled in. Or write directly with the reference (for example \"Gita 2.47\" or \"Sundarkand, verse 3\") and what you believe it should read."
+        "text": "Please tell us — corrections are welcome and get priority. Inside the app, use Settings → Report an Error, which opens an email with the details filled in. Or write directly with the reference (for example \"Gita 2.47\" or \"Sundarkand, verse 3\") and what you believe it should read."
       }
     },
     {
@@ -93,7 +102,7 @@
       "name": "Can you add a text, a katha or a bhajan?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Very possibly. Send the name and, if you know it, a public-domain source. The library grows from these requests. Write to vedansh.app.support@gmail.com. Expect a reply within a few days — it's one person, not a queue."
+        "text": "Very possibly. Send the name and, if you know it, a public-domain source. The library grows from these requests."
       }
     }
   ]
@@ -151,10 +160,20 @@
       <a href="/terms/">Terms</a>
       <a href="/support/">Support</a>
     </nav>
-    <div class="lang-pill" role="group" aria-label="Language">
-      <a class="lang-hi" href="/hi/support/" hreflang="hi" lang="hi">हिन्दी</a>
-      <a class="lang-en" href="/support/" hreflang="en" aria-current="page">English</a>
-    </div>
+    <details class="lang-menu">
+      <summary aria-label="Language: English"><span class="lang-glyph" aria-hidden="true">अ<i>A</i></span><span lang="en">English</span></summary>
+      <div class="lang-card">
+        <p class="lang-card-title"><span lang="en">Language</span></p>
+        <ul>
+          <li><a href="/hi/support/" hreflang="hi" lang="hi">हिन्दी<small lang="en" aria-hidden="true">Hindi</small></a></li>
+          <li><a href="/support/" hreflang="en" lang="en" aria-current="page">English<small lang="en" aria-hidden="true">English</small></a></li>
+          <li><a href="/gu/support/" hreflang="gu" lang="gu">ગુજરાતી<small lang="en" aria-hidden="true">Gujarati</small></a></li>
+          <li><a href="/kn/support/" hreflang="kn" lang="kn">ಕನ್ನಡ<small lang="en" aria-hidden="true">Kannada</small></a></li>
+          <li><a href="/mr/support/" hreflang="mr" lang="mr">मराठी<small lang="en" aria-hidden="true">Marathi</small></a></li>
+          <li><a href="/te/support/" hreflang="te" lang="te">తెలుగు<small lang="en" aria-hidden="true">Telugu</small></a></li>
+        </ul>
+      </div>
+    </details>
     <span class="nav-hits" data-hits="{n} visits" hidden></span>
   </div>
 </header>
@@ -200,12 +219,12 @@
 
       <div class="faq">
         <h3>Which languages can I read in?</h3>
-        <p>Every verse carries Hindi (Devanagari) and English. Gujarati and Kannada are available as reading languages, and Sanskrit texts also show IAST transliteration.</p>
+        <p>Every verse carries Hindi (Devanagari) and English. Gujarati, Kannada, Marathi and Telugu are available as reading languages, and Sanskrit texts also show IAST transliteration.</p>
       </div>
 
       <div class="faq">
         <h3>A verse or translation looks wrong</h3>
-        <p>Please tell us — corrections are welcome and get priority. Inside the app, use <em>More → Report an Error</em>, which opens an email with the details filled in. Or write directly with the reference (for example "Gita 2.47" or "Sundarkand, verse 3") and what you believe it should read.</p>
+        <p>Please tell us — corrections are welcome and get priority. Inside the app, use <em>Settings → Report an Error</em>, which opens an email with the details filled in. Or write directly with the reference (for example "Gita 2.47" or "Sundarkand, verse 3") and what you believe it should read.</p>
       </div>
 
       <div class="faq">
@@ -243,7 +262,7 @@
 <footer class="foot">
   <div class="wrap">
     <div class="foot-base">
-      <span>© 2026 Vedansh · <a href="/">Home</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span>
+      <span>© 2026 Vedansh · <a href="/">Home</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/compare/">Compare apps</a></span>
       <span>Texts from public-domain Hindu classics, for personal study and devotion.</span>
     </div>
   </div>

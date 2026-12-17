@@ -157,8 +157,12 @@
   var utm = [];
   params.forEach(function (v, k) { if (/^utm_/.test(k) && v) utm.push(k + '=' + encodeURIComponent(v)); });
   var source = (params.get('utm_source') || '').toLowerCase();
+  // Do Not Track / Global Privacy Control: the visitor still reaches the store,
+  // but no visit is recorded and no campaign tag is passed on, as the privacy
+  // policy promises (same rule as script.js and pixel.js).
+  var dnt = navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true;
 
-  if (utm.length) {
+  if (utm.length && !dnt) {
     PLAY += '&referrer=' + encodeURIComponent(utm.join('&'));
     if (source) IOS += '?ct=' + encodeURIComponent(source.slice(0, 40));
   }
@@ -168,9 +172,11 @@
 
   // Count the visit (and its source) before leaving; sendBeacon survives the
   // redirect below.
-  try {
-    navigator.sendBeacon('/api/hits?p=%2Fget%2F' + (source ? '&src=' + encodeURIComponent(source) : ''));
-  } catch (e) { /* decoration only */ }
+  if (!dnt) {
+    try {
+      navigator.sendBeacon('/api/hits?p=%2Fget%2F' + (source ? '&src=' + encodeURIComponent(source) : ''));
+    } catch (e) { /* decoration only */ }
+  }
 
   // A store button on the temple-walk site (/mandir/) links here with
   // store=ios|android, so the tap is counted and the visitor still gets the

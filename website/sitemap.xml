@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Both languages are listed, and every entry declares the other as its
-  alternate so a crawler sees the pair rather than two unrelated pages.
+  Six languages (the app's: English, Hindi, Gujarati, Kannada, Marathi, Telugu).
+  Every entry lists all six as alternates, plus x-default (English), so a
+  crawler sees one page in six languages rather than unrelated pages.
   /get/ is a redirector and is deliberately absent.
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
@@ -12,6 +13,10 @@
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en-IN" href="https://vedansh.app/"/>
     <xhtml:link rel="alternate" hreflang="hi-IN" href="https://vedansh.app/hi/"/>
+    <xhtml:link rel="alternate" hreflang="gu-IN" href="https://vedansh.app/gu/"/>
+    <xhtml:link rel="alternate" hreflang="kn-IN" href="https://vedansh.app/kn/"/>
+    <xhtml:link rel="alternate" hreflang="mr-IN" href="https://vedansh.app/mr/"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://vedansh.app/te/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vedansh.app/"/>
   </url>
   <url>
@@ -20,54 +25,490 @@
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en-IN" href="https://vedansh.app/"/>
     <xhtml:link rel="alternate" hreflang="hi-IN" href="https://vedansh.app/hi/"/>
+    <xhtml:link rel="alternate" hreflang="gu-IN" href="https://vedansh.app/gu/"/>
+    <xhtml:link rel="alternate" hreflang="kn-IN" href="https://vedansh.app/kn/"/>
+    <xhtml:link rel="alternate" hreflang="mr-IN" href="https://vedansh.app/mr/"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://vedansh.app/te/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vedansh.app/"/>
+  </url>
+  <url>
+    <loc>https://vedansh.app/gu/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://vedansh.app/"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://vedansh.app/hi/"/>
+    <xhtml:link rel="alternate" hreflang="gu-IN" href="https://vedansh.app/gu/"/>
+    <xhtml:link rel="alternate" hreflang="kn-IN" href="https://vedansh.app/kn/"/>
+    <xhtml:link rel="alternate" hreflang="mr-IN" href="https://vedansh.app/mr/"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://vedansh.app/te/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vedansh.app/"/>
+  </url>
+  <url>
+    <loc>https://vedansh.app/kn/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://vedansh.app/"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://vedansh.app/hi/"/>
+    <xhtml:link rel="alternate" hreflang="gu-IN" href="https://vedansh.app/gu/"/>
+    <xhtml:link rel="alternate" hreflang="kn-IN" href="https://vedansh.app/kn/"/>
+    <xhtml:link rel="alternate" hreflang="mr-IN" href="https://vedansh.app/mr/"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://vedansh.app/te/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vedansh.app/"/>
+  </url>
+  <url>
+    <loc>https://vedansh.app/mr/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://vedansh.app/"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://vedansh.app/hi/"/>
+    <xhtml:link rel="alternate" hreflang="gu-IN" href="https://vedansh.app/gu/"/>
+    <xhtml:link rel="alternate" hreflang="kn-IN" href="https://vedansh.app/kn/"/>
+    <xhtml:link rel="alternate" hreflang="mr-IN" href="https://vedansh.app/mr/"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://vedansh.app/te/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vedansh.app/"/>
+  </url>
+  <url>
+    <loc>https://vedansh.app/te/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://vedansh.app/"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://vedansh.app/hi/"/>
+    <xhtml:link rel="alternate" hreflang="gu-IN" href="https://vedansh.app/gu/"/>
+    <xhtml:link rel="alternate" hreflang="kn-IN" href="https://vedansh.app/kn/"/>
+    <xhtml:link rel="alternate" hreflang="mr-IN" href="https://vedansh.app/mr/"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://vedansh.app/te/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vedansh.app/"/>
   </url>
   <url>
     <loc>https://vedansh.app/privacy/</loc>
-    <lastmod>2026-10-22</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en-IN" href="https://vedansh.app/privacy/"/>
     <xhtml:link rel="alternate" hreflang="hi-IN" href="https://vedansh.app/hi/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="gu-IN" href="https://vedansh.app/gu/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="kn-IN" href="https://vedansh.app/kn/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="mr-IN" href="https://vedansh.app/mr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://vedansh.app/te/privacy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vedansh.app/privacy/"/>
   </url>
   <url>
     <loc>https://vedansh.app/hi/privacy/</loc>
-    <lastmod>2026-10-22</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en-IN" href="https://vedansh.app/privacy/"/>
     <xhtml:link rel="alternate" hreflang="hi-IN" href="https://vedansh.app/hi/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="gu-IN" href="https://vedansh.app/gu/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="kn-IN" href="https://vedansh.app/kn/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="mr-IN" href="https://vedansh.app/mr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://vedansh.app/te/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vedansh.app/privacy/"/>
+  </url>
+  <url>
+    <loc>https://vedansh.app/gu/privacy/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://vedansh.app/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://vedansh.app/hi/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="gu-IN" href="https://vedansh.app/gu/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="kn-IN" href="https://vedansh.app/kn/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="mr-IN" href="https://vedansh.app/mr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://vedansh.app/te/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vedansh.app/privacy/"/>
+  </url>
+  <url>
+    <loc>https://vedansh.app/kn/privacy/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://vedansh.app/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://vedansh.app/hi/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="gu-IN" href="https://vedansh.app/gu/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="kn-IN" href="https://vedansh.app/kn/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="mr-IN" href="https://vedansh.app/mr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://vedansh.app/te/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vedansh.app/privacy/"/>
+  </url>
+  <url>
+    <loc>https://vedansh.app/mr/privacy/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://vedansh.app/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://vedansh.app/hi/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="gu-IN" href="https://vedansh.app/gu/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="kn-IN" href="https://vedansh.app/kn/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="mr-IN" href="https://vedansh.app/mr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://vedansh.app/te/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vedansh.app/privacy/"/>
+  </url>
+  <url>
+    <loc>https://vedansh.app/te/privacy/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://vedansh.app/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://vedansh.app/hi/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="gu-IN" href="https://vedansh.app/gu/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="kn-IN" href="https://vedansh.app/kn/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="mr-IN" href="https://vedansh.app/mr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://vedansh.app/te/privacy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vedansh.app/privacy/"/>
   </url>
   <url>
     <loc>https://vedansh.app/terms/</loc>
-    <lastmod>2026-10-03</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en-IN" href="https://vedansh.app/terms/"/>
     <xhtml:link rel="alternate" hreflang="hi-IN" href="https://vedansh.app/hi/terms/"/>
+    <xhtml:link rel="alternate" hreflang="gu-IN" href="https://vedansh.app/gu/terms/"/>
+    <xhtml:link rel="alternate" hreflang="kn-IN" href="https://vedansh.app/kn/terms/"/>
+    <xhtml:link rel="alternate" hreflang="mr-IN" href="https://vedansh.app/mr/terms/"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://vedansh.app/te/terms/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vedansh.app/terms/"/>
   </url>
   <url>
     <loc>https://vedansh.app/hi/terms/</loc>
-    <lastmod>2026-10-03</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en-IN" href="https://vedansh.app/terms/"/>
     <xhtml:link rel="alternate" hreflang="hi-IN" href="https://vedansh.app/hi/terms/"/>
+    <xhtml:link rel="alternate" hreflang="gu-IN" href="https://vedansh.app/gu/terms/"/>
+    <xhtml:link rel="alternate" hreflang="kn-IN" href="https://vedansh.app/kn/terms/"/>
+    <xhtml:link rel="alternate" hreflang="mr-IN" href="https://vedansh.app/mr/terms/"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://vedansh.app/te/terms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vedansh.app/terms/"/>
+  </url>
+  <url>
+    <loc>https://vedansh.app/gu/terms/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://vedansh.app/terms/"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://vedansh.app/hi/terms/"/>
+    <xhtml:link rel="alternate" hreflang="gu-IN" href="https://vedansh.app/gu/terms/"/>
+    <xhtml:link rel="alternate" hreflang="kn-IN" href="https://vedansh.app/kn/terms/"/>
+    <xhtml:link rel="alternate" hreflang="mr-IN" href="https://vedansh.app/mr/terms/"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://vedansh.app/te/terms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vedansh.app/terms/"/>
+  </url>
+  <url>
+    <loc>https://vedansh.app/kn/terms/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://vedansh.app/terms/"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://vedansh.app/hi/terms/"/>
+    <xhtml:link rel="alternate" hreflang="gu-IN" href="https://vedansh.app/gu/terms/"/>
+    <xhtml:link rel="alternate" hreflang="kn-IN" href="https://vedansh.app/kn/terms/"/>
+    <xhtml:link rel="alternate" hreflang="mr-IN" href="https://vedansh.app/mr/terms/"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://vedansh.app/te/terms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vedansh.app/terms/"/>
+  </url>
+  <url>
+    <loc>https://vedansh.app/mr/terms/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://vedansh.app/terms/"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://vedansh.app/hi/terms/"/>
+    <xhtml:link rel="alternate" hreflang="gu-IN" href="https://vedansh.app/gu/terms/"/>
+    <xhtml:link rel="alternate" hreflang="kn-IN" href="https://vedansh.app/kn/terms/"/>
+    <xhtml:link rel="alternate" hreflang="mr-IN" href="https://vedansh.app/mr/terms/"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://vedansh.app/te/terms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vedansh.app/terms/"/>
+  </url>
+  <url>
+    <loc>https://vedansh.app/te/terms/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://vedansh.app/terms/"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://vedansh.app/hi/terms/"/>
+    <xhtml:link rel="alternate" hreflang="gu-IN" href="https://vedansh.app/gu/terms/"/>
+    <xhtml:link rel="alternate" hreflang="kn-IN" href="https://vedansh.app/kn/terms/"/>
+    <xhtml:link rel="alternate" hreflang="mr-IN" href="https://vedansh.app/mr/terms/"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://vedansh.app/te/terms/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vedansh.app/terms/"/>
   </url>
   <url>
     <loc>https://vedansh.app/support/</loc>
-    <lastmod>2026-10-03</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en-IN" href="https://vedansh.app/support/"/>
     <xhtml:link rel="alternate" hreflang="hi-IN" href="https://vedansh.app/hi/support/"/>
+    <xhtml:link rel="alternate" hreflang="gu-IN" href="https://vedansh.app/gu/support/"/>
+    <xhtml:link rel="alternate" hreflang="kn-IN" href="https://vedansh.app/kn/support/"/>
+    <xhtml:link rel="alternate" hreflang="mr-IN" href="https://vedansh.app/mr/support/"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://vedansh.app/te/support/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vedansh.app/support/"/>
   </url>
   <url>
     <loc>https://vedansh.app/hi/support/</loc>
-    <lastmod>2026-10-03</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en-IN" href="https://vedansh.app/support/"/>
     <xhtml:link rel="alternate" hreflang="hi-IN" href="https://vedansh.app/hi/support/"/>
+    <xhtml:link rel="alternate" hreflang="gu-IN" href="https://vedansh.app/gu/support/"/>
+    <xhtml:link rel="alternate" hreflang="kn-IN" href="https://vedansh.app/kn/support/"/>
+    <xhtml:link rel="alternate" hreflang="mr-IN" href="https://vedansh.app/mr/support/"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://vedansh.app/te/support/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vedansh.app/support/"/>
+  </url>
+  <url>
+    <loc>https://vedansh.app/gu/support/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://vedansh.app/support/"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://vedansh.app/hi/support/"/>
+    <xhtml:link rel="alternate" hreflang="gu-IN" href="https://vedansh.app/gu/support/"/>
+    <xhtml:link rel="alternate" hreflang="kn-IN" href="https://vedansh.app/kn/support/"/>
+    <xhtml:link rel="alternate" hreflang="mr-IN" href="https://vedansh.app/mr/support/"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://vedansh.app/te/support/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vedansh.app/support/"/>
+  </url>
+  <url>
+    <loc>https://vedansh.app/kn/support/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://vedansh.app/support/"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://vedansh.app/hi/support/"/>
+    <xhtml:link rel="alternate" hreflang="gu-IN" href="https://vedansh.app/gu/support/"/>
+    <xhtml:link rel="alternate" hreflang="kn-IN" href="https://vedansh.app/kn/support/"/>
+    <xhtml:link rel="alternate" hreflang="mr-IN" href="https://vedansh.app/mr/support/"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://vedansh.app/te/support/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vedansh.app/support/"/>
+  </url>
+  <url>
+    <loc>https://vedansh.app/mr/support/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://vedansh.app/support/"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://vedansh.app/hi/support/"/>
+    <xhtml:link rel="alternate" hreflang="gu-IN" href="https://vedansh.app/gu/support/"/>
+    <xhtml:link rel="alternate" hreflang="kn-IN" href="https://vedansh.app/kn/support/"/>
+    <xhtml:link rel="alternate" hreflang="mr-IN" href="https://vedansh.app/mr/support/"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://vedansh.app/te/support/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vedansh.app/support/"/>
+  </url>
+  <url>
+    <loc>https://vedansh.app/te/support/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://vedansh.app/support/"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://vedansh.app/hi/support/"/>
+    <xhtml:link rel="alternate" hreflang="gu-IN" href="https://vedansh.app/gu/support/"/>
+    <xhtml:link rel="alternate" hreflang="kn-IN" href="https://vedansh.app/kn/support/"/>
+    <xhtml:link rel="alternate" hreflang="mr-IN" href="https://vedansh.app/mr/support/"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://vedansh.app/te/support/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vedansh.app/support/"/>
+  </url>
+  <url>
+    <loc>https://vedansh.app/compare/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://vedansh.app/compare/"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://vedansh.app/hi/compare/"/>
+    <xhtml:link rel="alternate" hreflang="gu-IN" href="https://vedansh.app/gu/compare/"/>
+    <xhtml:link rel="alternate" hreflang="kn-IN" href="https://vedansh.app/kn/compare/"/>
+    <xhtml:link rel="alternate" hreflang="mr-IN" href="https://vedansh.app/mr/compare/"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://vedansh.app/te/compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vedansh.app/compare/"/>
+  </url>
+  <url>
+    <loc>https://vedansh.app/hi/compare/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://vedansh.app/compare/"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://vedansh.app/hi/compare/"/>
+    <xhtml:link rel="alternate" hreflang="gu-IN" href="https://vedansh.app/gu/compare/"/>
+    <xhtml:link rel="alternate" hreflang="kn-IN" href="https://vedansh.app/kn/compare/"/>
+    <xhtml:link rel="alternate" hreflang="mr-IN" href="https://vedansh.app/mr/compare/"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://vedansh.app/te/compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vedansh.app/compare/"/>
+  </url>
+  <url>
+    <loc>https://vedansh.app/gu/compare/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://vedansh.app/compare/"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://vedansh.app/hi/compare/"/>
+    <xhtml:link rel="alternate" hreflang="gu-IN" href="https://vedansh.app/gu/compare/"/>
+    <xhtml:link rel="alternate" hreflang="kn-IN" href="https://vedansh.app/kn/compare/"/>
+    <xhtml:link rel="alternate" hreflang="mr-IN" href="https://vedansh.app/mr/compare/"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://vedansh.app/te/compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vedansh.app/compare/"/>
+  </url>
+  <url>
+    <loc>https://vedansh.app/kn/compare/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://vedansh.app/compare/"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://vedansh.app/hi/compare/"/>
+    <xhtml:link rel="alternate" hreflang="gu-IN" href="https://vedansh.app/gu/compare/"/>
+    <xhtml:link rel="alternate" hreflang="kn-IN" href="https://vedansh.app/kn/compare/"/>
+    <xhtml:link rel="alternate" hreflang="mr-IN" href="https://vedansh.app/mr/compare/"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://vedansh.app/te/compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vedansh.app/compare/"/>
+  </url>
+  <url>
+    <loc>https://vedansh.app/mr/compare/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://vedansh.app/compare/"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://vedansh.app/hi/compare/"/>
+    <xhtml:link rel="alternate" hreflang="gu-IN" href="https://vedansh.app/gu/compare/"/>
+    <xhtml:link rel="alternate" hreflang="kn-IN" href="https://vedansh.app/kn/compare/"/>
+    <xhtml:link rel="alternate" hreflang="mr-IN" href="https://vedansh.app/mr/compare/"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://vedansh.app/te/compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vedansh.app/compare/"/>
+  </url>
+  <url>
+    <loc>https://vedansh.app/te/compare/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://vedansh.app/compare/"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://vedansh.app/hi/compare/"/>
+    <xhtml:link rel="alternate" hreflang="gu-IN" href="https://vedansh.app/gu/compare/"/>
+    <xhtml:link rel="alternate" hreflang="kn-IN" href="https://vedansh.app/kn/compare/"/>
+    <xhtml:link rel="alternate" hreflang="mr-IN" href="https://vedansh.app/mr/compare/"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://vedansh.app/te/compare/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vedansh.app/compare/"/>
+  </url>
+  <url>
+    <loc>https://vedansh.app/compare/sri-mandir-alternative/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://vedansh.app/compare/sri-mandir-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://vedansh.app/hi/compare/sri-mandir-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="gu-IN" href="https://vedansh.app/gu/compare/sri-mandir-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="kn-IN" href="https://vedansh.app/kn/compare/sri-mandir-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="mr-IN" href="https://vedansh.app/mr/compare/sri-mandir-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://vedansh.app/te/compare/sri-mandir-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vedansh.app/compare/sri-mandir-alternative/"/>
+  </url>
+  <url>
+    <loc>https://vedansh.app/hi/compare/sri-mandir-alternative/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://vedansh.app/compare/sri-mandir-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://vedansh.app/hi/compare/sri-mandir-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="gu-IN" href="https://vedansh.app/gu/compare/sri-mandir-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="kn-IN" href="https://vedansh.app/kn/compare/sri-mandir-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="mr-IN" href="https://vedansh.app/mr/compare/sri-mandir-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://vedansh.app/te/compare/sri-mandir-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vedansh.app/compare/sri-mandir-alternative/"/>
+  </url>
+  <url>
+    <loc>https://vedansh.app/gu/compare/sri-mandir-alternative/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://vedansh.app/compare/sri-mandir-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://vedansh.app/hi/compare/sri-mandir-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="gu-IN" href="https://vedansh.app/gu/compare/sri-mandir-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="kn-IN" href="https://vedansh.app/kn/compare/sri-mandir-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="mr-IN" href="https://vedansh.app/mr/compare/sri-mandir-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://vedansh.app/te/compare/sri-mandir-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vedansh.app/compare/sri-mandir-alternative/"/>
+  </url>
+  <url>
+    <loc>https://vedansh.app/kn/compare/sri-mandir-alternative/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://vedansh.app/compare/sri-mandir-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://vedansh.app/hi/compare/sri-mandir-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="gu-IN" href="https://vedansh.app/gu/compare/sri-mandir-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="kn-IN" href="https://vedansh.app/kn/compare/sri-mandir-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="mr-IN" href="https://vedansh.app/mr/compare/sri-mandir-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://vedansh.app/te/compare/sri-mandir-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vedansh.app/compare/sri-mandir-alternative/"/>
+  </url>
+  <url>
+    <loc>https://vedansh.app/mr/compare/sri-mandir-alternative/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://vedansh.app/compare/sri-mandir-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://vedansh.app/hi/compare/sri-mandir-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="gu-IN" href="https://vedansh.app/gu/compare/sri-mandir-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="kn-IN" href="https://vedansh.app/kn/compare/sri-mandir-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="mr-IN" href="https://vedansh.app/mr/compare/sri-mandir-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://vedansh.app/te/compare/sri-mandir-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vedansh.app/compare/sri-mandir-alternative/"/>
+  </url>
+  <url>
+    <loc>https://vedansh.app/te/compare/sri-mandir-alternative/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://vedansh.app/compare/sri-mandir-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://vedansh.app/hi/compare/sri-mandir-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="gu-IN" href="https://vedansh.app/gu/compare/sri-mandir-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="kn-IN" href="https://vedansh.app/kn/compare/sri-mandir-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="mr-IN" href="https://vedansh.app/mr/compare/sri-mandir-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://vedansh.app/te/compare/sri-mandir-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vedansh.app/compare/sri-mandir-alternative/"/>
+  </url>
+  <url>
+    <loc>https://vedansh.app/compare/drik-panchang-alternative/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://vedansh.app/compare/drik-panchang-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://vedansh.app/hi/compare/drik-panchang-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="gu-IN" href="https://vedansh.app/gu/compare/drik-panchang-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="kn-IN" href="https://vedansh.app/kn/compare/drik-panchang-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="mr-IN" href="https://vedansh.app/mr/compare/drik-panchang-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://vedansh.app/te/compare/drik-panchang-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vedansh.app/compare/drik-panchang-alternative/"/>
+  </url>
+  <url>
+    <loc>https://vedansh.app/hi/compare/drik-panchang-alternative/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://vedansh.app/compare/drik-panchang-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://vedansh.app/hi/compare/drik-panchang-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="gu-IN" href="https://vedansh.app/gu/compare/drik-panchang-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="kn-IN" href="https://vedansh.app/kn/compare/drik-panchang-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="mr-IN" href="https://vedansh.app/mr/compare/drik-panchang-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://vedansh.app/te/compare/drik-panchang-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vedansh.app/compare/drik-panchang-alternative/"/>
+  </url>
+  <url>
+    <loc>https://vedansh.app/gu/compare/drik-panchang-alternative/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://vedansh.app/compare/drik-panchang-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://vedansh.app/hi/compare/drik-panchang-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="gu-IN" href="https://vedansh.app/gu/compare/drik-panchang-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="kn-IN" href="https://vedansh.app/kn/compare/drik-panchang-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="mr-IN" href="https://vedansh.app/mr/compare/drik-panchang-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://vedansh.app/te/compare/drik-panchang-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vedansh.app/compare/drik-panchang-alternative/"/>
+  </url>
+  <url>
+    <loc>https://vedansh.app/kn/compare/drik-panchang-alternative/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://vedansh.app/compare/drik-panchang-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://vedansh.app/hi/compare/drik-panchang-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="gu-IN" href="https://vedansh.app/gu/compare/drik-panchang-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="kn-IN" href="https://vedansh.app/kn/compare/drik-panchang-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="mr-IN" href="https://vedansh.app/mr/compare/drik-panchang-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://vedansh.app/te/compare/drik-panchang-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vedansh.app/compare/drik-panchang-alternative/"/>
+  </url>
+  <url>
+    <loc>https://vedansh.app/mr/compare/drik-panchang-alternative/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://vedansh.app/compare/drik-panchang-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://vedansh.app/hi/compare/drik-panchang-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="gu-IN" href="https://vedansh.app/gu/compare/drik-panchang-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="kn-IN" href="https://vedansh.app/kn/compare/drik-panchang-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="mr-IN" href="https://vedansh.app/mr/compare/drik-panchang-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://vedansh.app/te/compare/drik-panchang-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vedansh.app/compare/drik-panchang-alternative/"/>
+  </url>
+  <url>
+    <loc>https://vedansh.app/te/compare/drik-panchang-alternative/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://vedansh.app/compare/drik-panchang-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://vedansh.app/hi/compare/drik-panchang-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="gu-IN" href="https://vedansh.app/gu/compare/drik-panchang-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="kn-IN" href="https://vedansh.app/kn/compare/drik-panchang-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="mr-IN" href="https://vedansh.app/mr/compare/drik-panchang-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://vedansh.app/te/compare/drik-panchang-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vedansh.app/compare/drik-panchang-alternative/"/>
   </url>
 </urlset>

@@ -7,9 +7,11 @@ Also written वेदांश, Vedaansh or Vedānsh; known as the Vedansh app.
 > routines and Sankalp programmes, a japam bead counter, and a Theerth pilgrimage
 > map. Available for iOS and Android. There is no account to create.
 
-Vedansh reads in Hindi (Devanagari) and English, with Gujarati and Kannada also
-available as reading languages; Sanskrit texts additionally show IAST
-transliteration. The texts, the audio and the panchang engine ship inside the app.
+Vedansh reads in Hindi (Devanagari) and English, with Gujarati, Kannada, Marathi
+and Telugu also available as reading languages; Sanskrit texts additionally show IAST
+transliteration. The texts and the panchang engine ship inside the app; some audio
+and story artwork downloads from Vedansh's content server the first time it is used
+and then stays on the phone.
 
 ## What it contains
 
@@ -44,19 +46,31 @@ transliteration. The texts, the audio and the panchang engine ship inside the ap
 
 vedansh.app shows today's sunrise, sunset, day choghadiya and Rahu Kaal for a chosen Indian city, three Bhagavad Gita verses, the opening of the Hanuman Chalisa, an 11-count japa mala and a verse share card. The full texts and tools are in the app.
 
+How Vedansh compares with Sri Mandir and Drik Panchang, sourced from their own app listings: https://vedansh.app/compare/ (Hindi: https://vedansh.app/hi/compare/).
+
 ## Privacy
 
 There is no account to create. Location is optional and is used to compute
 accurate sunrise, sunset and Panchang timings for the user's place. Bookmarks, reading
 progress, routines, Sankalp programmes, japam counts and streaks live only on the
-device; uninstalling the app removes all of it.
+device; uninstalling the app removes all of it. The app may collect a small amount
+of technical information (a device or advertising identifier, a notification token,
+the app and OS version and the IP address) and share it with its service providers
+and advertising partners, never what the user reads, chants or enters. The full
+policy, including what the website records, is at https://vedansh.app/privacy/.
 
 ## Languages
 
-The site is published in English and Hindi. Each page has a counterpart at the
-same path under `/hi/`, cross-linked with hreflang: `https://vedansh.app/` and
-`https://vedansh.app/hi/`, `https://vedansh.app/support/` and
-`https://vedansh.app/hi/support/`, and so on.
+The site is published in six languages, the same six the app offers: English,
+Hindi (हिन्दी), Gujarati (ગુજરાતી), Kannada (ಕನ್ನಡ), Marathi (मराठी) and
+Telugu (తెలుగు). English is at the root; each other language has every page at
+the same path under its own prefix: `/hi/`, `/gu/`, `/kn/`, `/mr/` and `/te/`.
+For example `https://vedansh.app/support/`, `https://vedansh.app/hi/support/`,
+`https://vedansh.app/gu/support/`, `https://vedansh.app/kn/support/`,
+`https://vedansh.app/mr/support/` and `https://vedansh.app/te/support/`. All six
+versions of a page are cross-linked with hreflang (en-IN, hi-IN, gu-IN, kn-IN,
+mr-IN, te-IN), with English as x-default. The privacy policy and terms are
+translations; where they differ, the English version applies.
 
 ## Full text
 
@@ -68,6 +82,7 @@ The complete text of every page, in one file: https://vedansh.app/llms-full.txt
 - [Privacy Policy](https://vedansh.app/privacy/): what is kept on the phone, how location is used, and how to remove everything.
 - [Terms of Use](https://vedansh.app/terms/): public-domain texts offered for personal study and devotion, as-is.
 - [Support](https://vedansh.app/support/): common questions, japam alarm troubleshooting, reporting a verse correction, and how to reach a human.
+- [Compare apps](https://vedansh.app/compare/): Sri Mandir, Drik Panchang and Vedansh, from their own listings, with a page for each: [Sri Mandir alternative](https://vedansh.app/compare/sri-mandir-alternative/) and [Drik Panchang alternative](https://vedansh.app/compare/drik-panchang-alternative/).
 
 ## Get the app
 

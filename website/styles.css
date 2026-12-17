@@ -34,6 +34,9 @@
   --display: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
   --body: "EB Garamond", "Iowan Old Style", Georgia, serif;
   --devanagari: "Noto Serif Devanagari", "Kohinoor Devanagari", "Devanagari Sangam MN", "Nirmala UI", serif;
+  --gujarati: "Noto Serif Gujarati", "Gujarati Sangam MN", "Shruti", "Nirmala UI", serif;
+  --kannada: "Noto Serif Kannada", "Kannada Sangam MN", "Tunga", "Nirmala UI", serif;
+  --telugu: "Noto Serif Telugu", "Telugu Sangam MN", "Gautami", "Nirmala UI", serif;
 
   /* Measure */
   --page: 1140px;
@@ -451,38 +454,109 @@ p { margin: 0 0 1.1em; }
 }
 
 /* --------------------------------------------------------------------------
-   Reading-language switch
-   Styled after the segmented control the app puts above every verse, so the
-   ad → store → app → site chain keeps one shape. Two links, not a toggle:
-   each language is its own indexed URL.
+   Reading-language menu (design C, owner's pick 17 Dec 2026)
+   The app's six reading languages, in the app's order. An अ/A button with the
+   page's language opens a card of six tiles: each language in its own script
+   with its English name under it. Still a disclosure of plain links, not a
+   <select>: each language is its own indexed URL that crawlers follow, and it
+   opens and closes without JavaScript (script.js adds Escape, tap-outside and
+   tab-away). On phones the card becomes a bottom sheet over a dimmed page.
    -------------------------------------------------------------------------- */
-.lang-pill {
-  display: inline-flex;
-  padding: 0.2rem;
-  margin-left: 1.25rem;
+.lang-menu { position: relative; margin-left: 1.25rem; flex: none; }
+.lang-menu > summary {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  padding: 0.28rem 0.9rem 0.28rem 0.32rem;
   border-radius: 999px;
   background: var(--parchment-soft);
   border: 1px solid var(--rule);
   box-shadow: var(--shadow-soft);
-  flex: none;
-}
-.lang-pill a {
-  padding: 0.28rem 0.8rem;
-  border-radius: 999px;
-  font-size: 0.95rem;
-  color: var(--ink-muted);
-  text-decoration: none;
-  white-space: nowrap;
-  transition: color 180ms ease, background 180ms ease;
-}
-.lang-pill a:hover { color: var(--ink); }
-.lang-pill a[aria-current="page"] {
-  background: var(--saffron-tint);
+  font-size: 0.95rem; line-height: 1.5; white-space: nowrap;
   color: var(--saffron-deep);
-  box-shadow: inset 0 0 0 1px rgba(138, 62, 11, 0.14);
+  cursor: pointer; list-style: none;
+  transition: background 180ms ease;
 }
-.lang-pill .lang-hi { font-family: var(--devanagari); }
-.lang-pill .lang-en { font-family: var(--display); font-style: italic; }
+.lang-menu > summary::-webkit-details-marker { display: none; }
+.lang-menu > summary:hover, .lang-menu[open] > summary { background: var(--parchment-high); }
+.lang-glyph {
+  position: relative; flex: none;
+  display: inline-grid; place-items: center;
+  width: 1.75rem; height: 1.75rem; border-radius: 50%;
+  background: var(--saffron-tint);
+  font-family: var(--devanagari); font-size: 0.95rem; line-height: 1;
+}
+.lang-glyph i {
+  position: absolute; right: -0.1rem; bottom: -0.12rem;
+  display: grid; place-items: center;
+  width: 0.9rem; height: 0.9rem; border-radius: 50%;
+  background: var(--parchment-high); box-shadow: 0 0 0 1px var(--rule);
+  font: italic 600 0.62rem/1 "Cormorant Garamond", Georgia, serif;
+}
+.lang-card {
+  position: absolute; right: 0; top: calc(100% + 0.6rem); z-index: 60;
+  width: 21rem; max-height: calc(100vh - 7rem); max-height: calc(100dvh - 7rem); overflow-y: auto;
+  padding: 1rem; border-radius: 16px;
+  background: var(--parchment-high);
+  border: 1px solid var(--rule);
+  box-shadow: var(--shadow-warm);
+}
+.lang-card-title { margin: 0 0 0.7rem; font-size: 0.85rem; line-height: 1.4; color: #6e5230; }  /* deep gold, 6:1 on the card */
+.lang-card ul {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;
+  margin: 0; padding: 0; list-style: none;
+}
+.lang-card a {
+  display: flex; flex-direction: column; gap: 0.05rem;
+  padding: 0.6rem 0.8rem; border-radius: 11px;
+  border: 1px solid var(--rule); background: var(--parchment-soft);
+  font-size: 1.15rem; line-height: 1.45; color: var(--ink);
+  text-decoration: none;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+.lang-card a:hover { border-color: var(--gold); background: var(--gold-tint); }
+.lang-card a[aria-current="page"] {
+  border-color: var(--saffron-deep); background: var(--saffron-tint); color: var(--saffron-deep);
+}
+/* Each label in its own script. The page's own script is loaded in full; the
+   other labels come from a tiny text-only font subset (one <link> per page). */
+.lang-menu [lang="hi"], .lang-menu [lang="mr"] { font-family: var(--devanagari); }
+.lang-menu [lang="gu"] { font-family: var(--gujarati); }
+.lang-menu [lang="kn"] { font-family: var(--kannada); }
+.lang-menu [lang="te"] { font-family: var(--telugu); }
+.lang-menu [lang="en"] { font-family: "EB Garamond", Georgia, serif; font-style: normal; }
+.lang-card-title [lang="en"] { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.lang-card small[lang="en"] {
+  font-size: 0.7rem; font-weight: 500; line-height: 1.3;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-soft); opacity: 0.8;
+}
+/* While open, the bar (and its card) sits above the app banner (70) at every size, landscape phones too. */
+.nav:has(.lang-menu[open]) { z-index: 80; }
+@media (max-width: 640px) {
+  /* The button keeps only the अ/A mark, at a 44px touch size. */
+  .lang-menu > summary { padding: 0.35rem; gap: 0; }
+  .lang-menu > summary > span[lang] { display: none; }
+  .lang-glyph { width: 2rem; height: 2rem; font-size: 1.05rem; }
+  /* backdrop-filter makes the bar the containing block of fixed children;
+     drop it while the sheet is open so the sheet sits on the viewport. */
+  .nav:has(.lang-menu[open]) { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  /* The button stays above the backdrop, so it closes the sheet even before (or without) script.js. */
+  .lang-menu[open] > summary { position: relative; z-index: 60; }
+  .lang-menu[open]::before {
+    content: ""; position: fixed; inset: 0; z-index: 59;
+    background: rgba(43, 26, 10, 0.38);
+  }
+  .lang-card {
+    position: fixed; left: 0; right: 0; bottom: 0; top: auto;
+    width: auto; max-height: 85vh; max-height: 85dvh; z-index: 61;
+    border-radius: 20px 20px 0 0;
+    padding: 1.1rem 1.1rem calc(1.6rem + env(safe-area-inset-bottom));
+  }
+}
+/* Short landscape screens: three tiles a row, so all six fit without scrolling the card. */
+@media (max-height: 500px) and (min-width: 641px) {
+  .lang-card { width: min(30rem, calc(100vw - 2rem)); }
+  .lang-card ul { grid-template-columns: repeat(3, 1fr); }
+}
 
 /* Devanagari sets tighter than Latin at the same size and needs the extra
    leading, or the matras collide with the line above. */
@@ -494,9 +568,48 @@ body[lang="hi"] { line-height: 1.75; }
 [lang="hi"] h1,
 [lang="hi"] h2 { line-height: 1.3; }
 
+/* Marathi, Gujarati, Kannada and Telugu pages. Each loads only its own
+   script's Noto Serif (with the Garamonds for the odd Latin word), so the
+   pages keep the site's serif voice. Kannada and Telugu hang vowel signs and
+   subscript consonants below the line, so they get the most leading. Indic
+   scripts have no capitals and no true italic, and tracking pulls their
+   clusters apart, so those Latin habits are switched off. */
+/* Hindi and Marathi share Devanagari; naming it here (not only the system
+   fallback) puts every element, buttons and eyebrows included, in Noto Serif. */
+html[lang="hi"],
+html[lang="mr"] { --body: "EB Garamond", var(--devanagari); --display: "Cormorant Garamond", var(--devanagari); }
+html[lang="gu"] { --body: "EB Garamond", var(--gujarati); --display: "Cormorant Garamond", var(--gujarati); }
+html[lang="kn"] { --body: "EB Garamond", var(--kannada); --display: "Cormorant Garamond", var(--kannada); }
+html[lang="te"] { --body: "EB Garamond", var(--telugu); --display: "Cormorant Garamond", var(--telugu); }
+:is(html[lang="mr"], html[lang="gu"]) body { line-height: 1.8; }
+:is(html[lang="kn"], html[lang="te"]) body { line-height: 1.9; }
+:is(html[lang="mr"], html[lang="gu"]) :is(h1, h2) { line-height: 1.35; }
+:is(html[lang="mr"], html[lang="gu"]) h3 { line-height: 1.5; }
+:is(html[lang="kn"], html[lang="te"]) :is(h1, h2) { line-height: 1.45; }
+:is(html[lang="kn"], html[lang="te"]) h3 { line-height: 1.6; }
+:is(html[lang="kn"], html[lang="te"]) .doc-head h1 { font-size: clamp(2rem, 4.4vw, 3.1rem); }
+:is(html[lang="mr"], html[lang="gu"], html[lang="kn"], html[lang="te"]) :is(.eyebrow, .doc-head p, .shloka-src) {
+  letter-spacing: 0.02em; text-transform: none;
+}
+html[lang="mr"] .shloka-meaning { font-style: normal; font-family: var(--devanagari); line-height: 1.85; }
+html[lang="gu"] .shloka-meaning { font-style: normal; font-family: var(--gujarati); line-height: 1.85; }
+html[lang="kn"] .shloka-meaning { font-style: normal; font-family: var(--kannada); line-height: 1.95; }
+html[lang="te"] .shloka-meaning { font-style: normal; font-family: var(--telugu); line-height: 1.95; }
+/* The verse itself, in the page's script, as the app shows it. */
+html[lang="gu"] .shloka-text { font-family: var(--gujarati); }
+html[lang="kn"] .shloka-text { font-family: var(--kannada); line-height: 2; }
+html[lang="te"] .shloka-text { font-family: var(--telugu); line-height: 2; }
+
+/* Translated privacy policy and terms: which version governs. */
+.tr-note {
+  margin: 0 0 1.8rem; padding: 0.65rem 0.95rem;
+  border-left: 2px solid var(--gold); background: var(--gold-tint); border-radius: 0 8px 8px 0;
+  font-size: 0.95rem;
+}
+
 @media (max-width: 860px) {
-  /* The pill sits beside the menu button once the links collapse. */
-  .lang-pill { margin-left: auto; margin-right: 0.5rem; }
+  /* The menu sits at the right once the links collapse. */
+  .lang-menu { margin-left: auto; margin-right: 0.5rem; }
 }
 
 /* The "also inside" list runs two-up on wide screens; it is a survey, not a
@@ -589,8 +702,7 @@ body[lang="hi"] { line-height: 1.75; }
   .brand { gap: 0.45rem; font-size: 1.2rem; flex: none; }
   .brand img { width: 1.7rem; height: 1.7rem; }
   .brand .wordmark { width: auto; height: 1.6rem; }
-  .lang-pill { margin-left: auto; margin-right: 0; padding: 0.15rem; }
-  .lang-pill a { padding: 0.2rem 0.5rem; font-size: 0.82rem; }
+  .lang-menu { margin-left: auto; margin-right: 0; }
   .nav-hits { margin-left: 0.2rem; font-size: 0.7rem; letter-spacing: 0; }
   .nav-toggle { margin-left: 0; padding: 0.35rem; }
 }

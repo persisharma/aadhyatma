@@ -14,13 +14,13 @@ const UA = {
   desktop: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126 Safari/537.36",
 };
 
-function visit(ua, search = "") {
+function visit(ua, search = "", privacy = {}) {
   const els = { ios: { href: "" }, android: { href: "" }, status: { textContent: "" } };
   const out = { beacons: [], redirect: null, els };
   vm.runInNewContext(script, {
     URLSearchParams,
     encodeURIComponent,
-    navigator: { userAgent: ua, maxTouchPoints: 0, sendBeacon: (u) => out.beacons.push(u) },
+    navigator: { userAgent: ua, maxTouchPoints: 0, sendBeacon: (u) => out.beacons.push(u), ...privacy },
     window: { location: { search, replace: (u) => { out.redirect = u; } } },
     document: { getElementById: (id) => els[id] },
   });
@@ -46,3 +46,14 @@ test("/get/ honours the store a visitor tapped on the temple-walk site, keeping 
   assert.equal(play.els.status.textContent, "Taking you to Google Play…");
   assert.equal(visit(UA.desktop, "?store=nonsense").redirect, null, "an unknown store falls back to the device rule");
 });
+
+for (const [name, privacy] of [["Global Privacy Control", { globalPrivacyControl: true }], ["Do Not Track", { doNotTrack: "1" }]]) {
+  test(`/get/ with ${name}: still goes to the store, but records no visit and passes on no campaign`, () => {
+    const a = visit(UA.android, "?utm_source=compare&utm_medium=hub", privacy);
+    assert.equal(a.redirect, PLAY);
+    assert.deepEqual(a.beacons, []);
+    const i = visit(UA.iphone, "?utm_source=compare", privacy);
+    assert.equal(i.redirect, IOS);
+    assert.equal(i.els.ios.href, IOS);
+  });
+}

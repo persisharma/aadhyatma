@@ -35,12 +35,16 @@ import {
 import {
   offerings,
   groups,
-  faqs,
+  faqIds,
   storeLinks,
-  sectionDetails,
-  featureDetails,
+  offeringName,
+  offeringAbout,
+  offeringPoints,
 } from "./catalog.js";
 import content from "./preview-content.json";
+import { translator } from "./i18n/index.js";
+import { LANGUAGES, languageOf, isDevanagari } from "./i18n/languages.js";
+import { meaningOf } from "./preview.js";
 import { track } from "./analytics.js";
 import { FeatureExplorer } from "./FeatureExplorer.jsx";
 import { SanskarShowcase, TheerthShowcase, ShareMaker, TodayCard } from "./Showcase.jsx";
@@ -71,40 +75,87 @@ const Icon = ({ name, ...props }) => {
   return <Component size={23} weight="light" aria-hidden="true" {...props} />;
 };
 
-// The app's approved flute wordmark (mobile/assets/branding/wordmarks on main), in the page's language.
-function Wordmark({ hi }) {
+// The app's approved flute wordmark (mobile/assets/branding/wordmarks on main). The app has
+// English and Devanagari wordmarks only, so Hindi and Marathi show वेदांश and the
+// Gujarati, Kannada and Telugu pages show the English mark.
+function Wordmark({ lang }) {
+  const dev = isDevanagari(lang);
   return (
     <img
       className="wordmark"
-      src={hi ? "/assets/wordmark-hi.webp" : "/assets/wordmark-en.webp"}
-      alt={hi ? "वेदांश" : "Vedansh"}
-      width={hi ? 102 : 134}
+      src={dev ? "/assets/wordmark-hi.webp" : "/assets/wordmark-en.webp"}
+      alt={dev ? "वेदांश" : "Vedansh"}
+      width={dev ? 102 : 134}
       height="36"
     />
   );
 }
 
-function LanguageToggle({ lang, setLang }) {
+// The language menu of the static pages (website/styles.css "Reading-language menu", design C):
+// an अ/A button with this page's language opens a card of six tiles, each language in its own
+// script with its English name under it. Plain links to every language's home page, so it works
+// before hydration and search engines follow each one. On phones the card is a bottom sheet.
+// Escape, a tap outside the button and the card, or tabbing away closes it.
+function LanguageMenu({ lang, t, className = "" }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const menu = ref.current;
+    const onKey = (e) => {
+      if (e.key !== "Escape" || !menu?.open) return;
+      menu.open = false;
+      menu.querySelector("summary")?.focus();
+    };
+    const onClick = (e) => {
+      if (!menu?.open) return;
+      const inside = menu.querySelector("summary")?.contains(e.target) || menu.querySelector(".lang-card")?.contains(e.target);
+      if (!inside) menu.open = false; // includes the phone backdrop, the <details>' own ::before
+    };
+    // Only a focus move to another element closes it: Safari does not focus links on click.
+    const onFocusOut = (e) => {
+      if (menu?.open && e.relatedTarget && !menu.contains(e.relatedTarget)) menu.open = false;
+    };
+    document.addEventListener("click", onClick);
+    document.addEventListener("keydown", onKey);
+    menu?.addEventListener("focusout", onFocusOut);
+    return () => {
+      document.removeEventListener("click", onClick);
+      document.removeEventListener("keydown", onKey);
+      menu?.removeEventListener("focusout", onFocusOut);
+    };
+  }, []);
+  const current = languageOf(lang);
   return (
-    <div className="language-toggle" role="group" aria-label="Website language">
-      <button
-        lang="hi"
-        aria-pressed={lang === "hi"}
-        data-track="language-hi" onClick={() => setLang("hi")}
-      >
-        हिन्दी
-      </button>
-      <button
-        lang="en"
-        aria-pressed={lang === "en"}
-        data-track="language-en" onClick={() => setLang("en")}
-      >
-        English
-      </button>
-    </div>
+    <details className={`lang-menu ${className}`.trim()} ref={ref}>
+      <summary data-track="language-menu" aria-label={`${t("lang.label")}: ${current.label}`}>
+        <span className="lang-glyph" aria-hidden="true">अ<i>A</i></span>
+        <span lang={current.code}>{current.label}</span>
+      </summary>
+      <div className="lang-card">
+        <p className="lang-card-title">
+          {current.code !== "en" && <><span lang={current.code}>{t("lang.label")}</span> · </>}
+          <span lang="en">Language</span>
+        </p>
+        <ul>
+          {LANGUAGES.map((l) => (
+            <li key={l.code}>
+              <a
+                href={l.path}
+                hrefLang={l.code}
+                lang={l.code}
+                data-track={`language-${l.code}`}
+                aria-current={l.code === lang ? "page" : undefined}
+              >
+                {l.label}
+                <small lang="en" aria-hidden="true">{l.name}</small>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </details>
   );
 }
-function ModalShell({ children, title, close, back, lang, section = "modal" }) {
+function ModalShell({ children, title, close, back, t, section = "modal" }) {
   const ref = useRef(null);
   useEffect(() => {
     const previous = document.activeElement;
@@ -134,17 +185,15 @@ function ModalShell({ children, title, close, back, lang, section = "modal" }) {
         {back ? (
           <button data-track="back" className="text-button back-button" onClick={back}>
             <ArrowLeft size={18} />
-            {lang === "hi" ? "वापस" : "Back"}
+            {t("modal.back")}
           </button>
         ) : (
-          <span className="eyebrow">
-            {lang === "hi" ? "वेदांश की एक झलक" : "A glimpse of Vedansh"}
-          </span>
+          <span className="eyebrow">{t("modal.glimpse")}</span>
         )}
         <button
           autoFocus
           className="icon-button"
-          data-track="close-preview" aria-label={lang === "hi" ? "बन्द करें" : "Close preview"}
+          data-track="close-preview" aria-label={t("modal.close")}
           onClick={close}
         >
           <X size={22} />
@@ -157,7 +206,7 @@ function ModalShell({ children, title, close, back, lang, section = "modal" }) {
     </dialog>
   );
 }
-function StoreButtons({ lang, source }) {
+function StoreButtons({ t, source }) {
   return (
     <div className="store-buttons">
       <a
@@ -169,7 +218,7 @@ function StoreButtons({ lang, source }) {
       >
         <AppleLogo size={30} weight="fill" aria-hidden="true" />
         <span>
-          <small>{lang === "hi" ? "iPhone के लिए" : "Download on the"}</small>
+          <small>{t("store.ios")}</small>
           App Store
         </span>
         <ArrowUpRight size={17} />
@@ -183,7 +232,7 @@ function StoreButtons({ lang, source }) {
       >
         <GooglePlayLogo size={28} aria-hidden="true" />
         <span>
-          <small>{lang === "hi" ? "Android के लिए" : "Get it on"}</small>Google
+          <small>{t("store.android")}</small>Google
           Play
         </span>
         <ArrowUpRight size={17} />
@@ -192,7 +241,7 @@ function StoreButtons({ lang, source }) {
   );
 }
 function JapaPreview({
-  lang,
+  t,
   count,
   setCount,
   mantra,
@@ -200,7 +249,6 @@ function JapaPreview({
   install,
   compact = false,
 }) {
-  const hi = lang === "hi";
   const complete = count >= 11;
   return (
     <div className={`japa-preview ${compact ? "compact" : ""}`}>
@@ -217,7 +265,7 @@ function JapaPreview({
           className="sr-only"
           htmlFor={compact ? "home-mantra" : "modal-mantra"}
         >
-          {hi ? "मन्त्र चुनें" : "Choose a mantra"}
+          {t("japa.choose")}
         </label>
         <select
           data-track="choose-mantra" id={compact ? "home-mantra" : "modal-mantra"}
@@ -229,7 +277,7 @@ function JapaPreview({
         >
           {content.mantras.map((m, i) => (
             <option key={m.id} value={i}>
-              {hi ? m.nameHi : m.nameEn}
+              {t(`mantra.${m.id}`)}
             </option>
           ))}
         </select>
@@ -237,7 +285,7 @@ function JapaPreview({
           <strong>{String(count).padStart(2, "0")}</strong>
           <span>
             {" "}
-            / 11 <small>{hi ? "जप की झलक" : "preview"}</small>
+            / 11 <small>{t("japa.preview")}</small>
           </span>
         </div>
         {!complete ? (
@@ -249,27 +297,21 @@ function JapaPreview({
             }}
           >
             <FlowerLotus size={18} />
-            {count
-              ? hi
-                ? "अगला जप"
-                : "Count a chant"
-              : hi
-                ? "जप आज़माएँ"
-                : "Try japa"}
+            {count ? t("japa.next") : t("japa.try")}
           </button>
         ) : (
           <button
             data-track="continue-japa" className="button small"
             onClick={() => install("japa-complete")}
           >
-            {hi ? "ऐप में पूरी माला जपें" : "Continue a full mala in the app"}
+            {t("japa.continue")}
             <ArrowRight size={17} />
           </button>
         )}
         {count > 0 && (
           <button
             data-track="reset-japa" className="reset-button"
-            aria-label={hi ? "जप फिर शुरू करें" : "Reset japa preview"}
+            aria-label={t("japa.reset")}
             onClick={() => setCount(0)}
           >
             <ArrowCounterClockwise size={17} />
@@ -277,13 +319,7 @@ function JapaPreview({
         )}
         {!compact && (
           <p className="small-copy" role="status">
-            {complete
-              ? hi
-                ? "एक छोटा विराम पूरा हुआ। ऐप में १०८ जप, स्मरण और दैनिक साधना साथ रखें।"
-                : "A small moment, well kept. Find the 108-bead counter, reminders and daily practice in the app."
-              : hi
-                ? "हर जप के बाद बटन दबाएँ। यहाँ ११ जप का अनुभव लें।"
-                : "Tap once after each chant. Enjoy a short, 11-count preview here."}
+            {complete ? t("japa.done") : t("japa.hint")}
           </p>
         )}
       </div>
@@ -291,9 +327,8 @@ function JapaPreview({
   );
 }
 
-export function App({ initialLanguage = "en" }) {
-  const [lang, setLanguage] = useState(initialLanguage),
-    [group, setGroup] = useState("all"),
+export function App({ lang = "en" }) {
+  const [group, setGroup] = useState("all"),
     [query, setQueryState] = useState(""),
     [menu, setMenu] = useState(false),
     [modal, setModal] = useState(null),
@@ -306,8 +341,12 @@ export function App({ initialLanguage = "en" }) {
     [showIast, setShowIast] = useState(false);
   const menuClose = useRef(null),
     menuButton = useRef(null);
-  const hi = lang === "hi";
-  const t = (en, hindi) => (hi ? hindi : en);
+  const t = translator(lang);
+  const page = languageOf(lang);
+  // Only the Hindi app has its own screenshots; the other pages show the English app.
+  const shots = lang === "hi" ? "hi/" : "";
+  // The temple-walk site at /mandir/ is in English and Hindi only.
+  const mandir = lang === "hi" ? "/mandir/?lang=hi" : "/mandir/";
   function setQuery(value) {
     setQueryState(value);
     const url = new URL(window.location.href);
@@ -359,23 +398,6 @@ export function App({ initialLanguage = "en" }) {
       menuButton.current?.focus();
     };
   }, [menu]);
-  function setLang(next) {
-    setLanguage(next);
-    document.documentElement.lang = next;
-    const url = new URL(window.location.href);
-    url.pathname = next === "hi" ? "/hi/" : "/";
-    window.history.replaceState(null, "", url);
-    document.title =
-      next === "hi"
-        ? "वेदांश — गीता, पंचांग और नित्य साधना ऐप"
-        : "Vedansh — Bhagavad Gita, Panchang & Daily Devotion App";
-    document
-      .querySelector('link[rel="canonical"]')
-      ?.setAttribute(
-        "href",
-        `https://vedansh.app${next === "hi" ? "/hi/" : "/"}`,
-      );
-  }
   function chooseGroup(id) {
     setGroup(id);
     setExperience(id);
@@ -407,10 +429,13 @@ export function App({ initialLanguage = "en" }) {
     if (count === 11) track("preview_complete", { feature: "japa" });
   }, [count]);
   const closeModal = () => setModal(null);
+  // Search this page's names and descriptions, and the English ones too.
+  const english = translator("en");
   const filtered = offerings.filter(
     (f) =>
       (group === "all" || f.group === group) &&
-      `${f.en} ${f.hi} ${f.description} ${f.descriptionHi}`
+      [...t(`o.${f.id}`), ...english(`o.${f.id}`)]
+        .join(" ")
         .toLocaleLowerCase()
         .includes(query.trim().toLocaleLowerCase()),
   );
@@ -419,8 +444,7 @@ export function App({ initialLanguage = "en" }) {
         ? offerings.find((f) => f.id === modal.id)
         : null,
     verse = content.gita[verseIndex],
-    meaningLang = readerLang || lang,
-    selectedGroup = groups.find((g) => g[0] === group);
+    meaningLang = readerLang || lang;
   const imageByGroup = {
       panchang: "panchang",
       puja: "vrat",
@@ -429,16 +453,18 @@ export function App({ initialLanguage = "en" }) {
       practice: "sadhana",
       stories: "app-kids",
     },
-    japaProps = { lang, count, setCount, mantra, setMantra };
+    japaProps = { t, count, setCount, mantra, setMantra };
+  // The Gita reader offers this page's meaning first, then Hindi and English.
+  const meaningLangs = [...new Set([lang, "hi", "en"])].map(languageOf);
   return (
     <>
       <a className="skip-link" href="#main">
-        {t("Skip to content", "मुख्य सामग्री पर जाएँ")}
+        {t("skip")}
       </a>
       {menu && (
         <button
           className="menu-scrim"
-          aria-label={t("Close navigation", "मेनू बन्द करें")}
+          aria-label={t("nav.close")}
           onClick={() => setMenu(false)}
           tabIndex={-1}
         />
@@ -447,11 +473,11 @@ export function App({ initialLanguage = "en" }) {
         data-section="sidebar"
         id="mobile-navigation"
         className={`sidebar ${menu ? "open" : ""}`}
-        aria-label={t("Main navigation", "मुख्य मेनू")}
+        aria-label={t("nav.main")}
       >
         <div className="sidebar-brand">
           <a
-            href={hi ? "/hi/" : "/"}
+            href={page.path}
             onClick={(e) => {
               e.preventDefault();
               home();
@@ -459,12 +485,12 @@ export function App({ initialLanguage = "en" }) {
             className="brand"
           >
             <img src="/assets/icon.webp" width="43" height="43" alt="" />
-            <Wordmark hi={hi} />
+            <Wordmark lang={lang} />
           </a>
           <button
             ref={menuClose}
             className="icon-button mobile-only"
-            aria-label={t("Close navigation", "मेनू बन्द करें")}
+            aria-label={t("nav.close")}
             onClick={() => setMenu(false)}
           >
             <X size={23} />
@@ -476,9 +502,9 @@ export function App({ initialLanguage = "en" }) {
             data-track="home" onClick={home}
           >
             <House size={24} weight="light" />
-            {t("Welcome", "स्वागत है")}
+            {t("nav.welcome")}
           </button>
-          {groups.slice(1).map(([id, en, hindi, icon]) => (
+          {groups.slice(1).map(([id, icon]) => (
             <button
               key={id}
               data-track={`nav-${id}`} className={`nav-item ${group === id ? "active" : ""}`}
@@ -486,17 +512,17 @@ export function App({ initialLanguage = "en" }) {
               onClick={() => chooseGroup(id)}
             >
               <Icon name={icon} />
-              <span>{t(en, hindi)}</span>
+              <span>{t(`group.${id}`)}</span>
             </button>
           ))}
         </nav>
         <div className="sidebar-bottom">
-          <LanguageToggle lang={lang} setLang={setLang} />
+          <LanguageMenu lang={lang} t={t} className="lang-menu-up" />
           <div className="sidebar-download">
             <DeviceMobile size={29} weight="light" />
             <p>
-              {t("Your daily companion.", "आपका नित्य साथी।")}
-              <small>{t("Carry it with you.", "हमेशा आपके साथ।")}</small>
+              {t("sidebar.companion")}
+              <small>{t("sidebar.carry")}</small>
             </p>
           </div>
           <button
@@ -506,11 +532,11 @@ export function App({ initialLanguage = "en" }) {
               install("sidebar");
             }}
           >
-            {t("Get the free app", "निःशुल्क ऐप पाएँ")}
+            {t("cta.freeApp")}
             <ArrowUpRight size={18} />
           </button>
-          <p className="sidebar-platforms">iPhone & Android</p>
-          <VisitCounter lang={lang} className="sidebar-visits" />
+          <p className="sidebar-platforms">{t("platforms")}</p>
+          <VisitCounter t={t} lang={lang} className="sidebar-visits" />
         </div>
       </aside>
       <div className="app-shell" inert={menu ? true : undefined}>
@@ -518,7 +544,7 @@ export function App({ initialLanguage = "en" }) {
           <button
             ref={menuButton}
             className="icon-button mobile-only"
-            data-track="open-menu" aria-label={t("Open navigation", "मेनू खोलें")}
+            data-track="open-menu" aria-label={t("nav.open")}
             aria-expanded={menu}
             aria-controls="mobile-navigation"
             onClick={() => setMenu(true)}
@@ -527,7 +553,7 @@ export function App({ initialLanguage = "en" }) {
           </button>
           <a href="#main" className="brand mobile-brand">
             <img src="/assets/icon.webp" width="30" height="30" alt="" />
-            <Wordmark hi={hi} />
+            <Wordmark lang={lang} />
           </a>
           <form
             className="search-form"
@@ -547,11 +573,8 @@ export function App({ initialLanguage = "en" }) {
           >
             <MagnifyingGlass size={21} weight="light" aria-hidden="true" />
             <input
-              aria-label={t("Search app offerings", "ऐप की सुविधाएँ खोजें")}
-              placeholder={t(
-                "Find a text, mantra, or practice…",
-                "पाठ, मन्त्र या साधना खोजें…",
-              )}
+              aria-label={t("search.label")}
+              placeholder={t("search.placeholder")}
               value={query}
               onChange={(e) => {
                 setQuery(e.target.value);
@@ -562,7 +585,7 @@ export function App({ initialLanguage = "en" }) {
               <button
                 type="button"
                 className="icon-button"
-                data-track="clear-search" aria-label={t("Clear search", "खोज मिटाएँ")}
+                data-track="clear-search" aria-label={t("search.clear")}
                 onClick={() => setQuery("")}
               >
                 <X size={16} />
@@ -570,10 +593,10 @@ export function App({ initialLanguage = "en" }) {
             )}
           </form>
           <div className="topbar-lang mobile-only">
-            <LanguageToggle lang={lang} setLang={setLang} />
+            <LanguageMenu lang={lang} t={t} />
           </div>
           <button className="topbar-install" data-track="install" onClick={() => install("header")}>
-            {t("Get the app", "ऐप पाएँ")}
+            {t("cta.getApp")}
             <ArrowUpRight size={17} />
           </button>
         </header>
@@ -582,77 +605,74 @@ export function App({ initialLanguage = "en" }) {
             <img
               className="hero-art"
               src="/assets/hero-krishna-arjuna.webp"
-              alt="Sepia manuscript illustration of Krishna revealing his universal form to Arjuna"
+              alt={t("hero.alt")}
               width="1315"
               height="1196"
               fetchPriority="high"
             />
             <div className="hero-copy">
-              <a className="new-site-card" data-track="try-new-site" href={hi ? "/mandir/?lang=hi" : "/mandir/"}>
+              <a className="new-site-card" data-track="try-new-site" href={mandir}>
                 <img className="new-site-art" src="/assets/mandir-teaser.webp" alt="" width="560" height="350" decoding="async" />
                 <span className="new-site-text">
-                  <span className="new-site-badge">{t("New website", "नई वेबसाइट")}</span>
-                  <strong className="new-site-title">{t("Try the new Vedansh website", "वेदांश की नई वेबसाइट देखें")}</strong>
+                  <span className="new-site-badge">{t("newSite.badge")}</span>
+                  <strong className="new-site-title">{t("newSite.title")}</strong>
                   <span className="new-site-cta">
-                    {t("Walk through the Mandir", "मन्दिर में दर्शन करें")}
+                    {t("newSite.cta")}
                     <ArrowRight size={15} weight="bold" aria-hidden="true" />
                   </span>
                 </span>
               </a>
               <p className="eyebrow">
-                {t(
-                  "Ancient wisdom. Everyday devotion.",
-                  "प्राचीन ज्ञान। नित्य भक्ति।",
-                )}
+                {t("hero.eyebrow")}
               </p>
               <h1 data-section-view id="hero-title">
-                <span className="hero-brand">{t("Vedansh App", "वेदांश ऐप")}</span>
-                {t("Make space", "जीवन में भक्ति")}
+                <span className="hero-brand">{t("hero.brand")}</span>
+                {t("hero.line1")}
                 <br />
-                {t("for the sacred.", "के लिए स्थान बनाएँ।")}
+                {t("hero.line2")}
               </h1>
               <p className="hero-lede">
-                {t("Gita, japa, Panchang & puja. Your daily devotion, in one free app.", "गीता, जप, पंचांग और पूजा। नित्य भक्ति, एक निःशुल्क ऐप में।")}
+                {t("hero.lede")}
               </p>
               <div className="hero-actions">
                 <button className="button" data-track="install" onClick={() => install("hero")}>
                   <DeviceMobile size={21} />
-                  {t("Get Vedansh — free", "वेदांश पाएँ — निःशुल्क")}
+                  {t("hero.cta")}
                   <ArrowRight size={19} />
                 </button>
                 <button
                   className="text-button"
                   data-track="preview-gita" onClick={() => openFeature("gita")}
                 >
-                  {t("Preview the Gita", "गीता की झलक देखें")}
+                  {t("hero.preview")}
                   <ArrowRight size={18} />
                 </button>
               </div>
               <div className="trust-line">
                 <span>
                   <Check size={14} />
-                  {t("Free app", "निःशुल्क ऐप")}
+                  {t("trust.free")}
                 </span>
                 <span>
                   <Check size={14} />
-                  {t("No ads", "विज्ञापन रहित")}
+                  {t("trust.noAds")}
                 </span>
                 <span>
                   <Check size={14} />
-                  {t("No account needed", "खाता आवश्यक नहीं")}
+                  {t("trust.noAccount")}
                 </span>
               </div>
             </div>
           </section>
           <section
             data-section="daily" className="daily-section"
-            aria-label={t("Try a little of Vedansh", "वेदांश का छोटा अनुभव")}
+            aria-label={t("daily.label")}
           >
             <div className="daily-practice">
               <p className="eyebrow">
-                {t("A moment, just for you", "कुछ पल, केवल आपके लिए")}
+                {t("daily.eyebrow")}
               </p>
-              <h2 data-section-view>{t("Begin with a little japa", "कुछ जप से शुरुआत करें")}</h2>
+              <h2 data-section-view>{t("daily.title")}</h2>
 
               <JapaPreview
                 {...japaProps}
@@ -660,35 +680,19 @@ export function App({ initialLanguage = "en" }) {
                 install={(source) => install(source)}
               />
               <a data-track="open-mala" className="text-button open-mala" href="#mala">
-                {t("Open mala view", "माला की झलक खोलें")}
+                {t("daily.openMala")}
                 <ArrowRight size={16} />
               </a>
             </div>
             <div className="daily-explore">
               <p className="eyebrow">
-                {t("Discover your daily companion", "अपने नित्य साथी को जानें")}
+                {t("daily.exploreEyebrow")}
               </p>
-              <h2>{t("More meaning in every day", "हर दिन, भक्ति के साथ")}</h2>
+              <h2>{t("daily.exploreTitle")}</h2>
 
               {[
-                [
-                  "panchang",
-                  "CalendarBlank",
-                  t("Panchang & Muhurat", "पंचांग और मुहूर्त"),
-                  t(
-                    "Understand the day, for your city.",
-                    "अपने नगर के लिए दिन का विधान जानें।",
-                  ),
-                ],
-                [
-                  "vidhi",
-                  "Lamp",
-                  t("Vrat & guided pujas", "व्रत और पूजा विधि"),
-                  t(
-                    "Stories, preparation, and every step.",
-                    "कथाएँ, तैयारी और हर चरण।",
-                  ),
-                ],
+                ["panchang", "CalendarBlank", ...t("daily.panchang")],
+                ["vidhi", "Lamp", ...t("daily.vidhi")],
               ].map(([id, icon, title, desc]) => (
                 <button
                   key={id}
@@ -708,6 +712,7 @@ export function App({ initialLanguage = "en" }) {
             </div>
           </section>
           <FeatureExplorer
+            t={t}
             lang={lang}
             active={experience}
             setActive={setExperience}
@@ -721,27 +726,24 @@ export function App({ initialLanguage = "en" }) {
           >
             <div className="mala-intro">
               <p className="eyebrow">
-                {t(
-                  "One chant. One moment of presence.",
-                  "एक जप। एक पल एकाग्रता का।",
-                )}
+                {t("mala.eyebrow")}
               </p>
               <h2 data-section-view id="mala-heading">
-                {t("A mala that moves", "एक माला, जो आपके")}
+                {t("mala.title1")}
                 <br />
-                <em>{t("with you.", "साथ चले।")}</em>
+                <em>{t("mala.title2")}</em>
               </h2>
-              <p>{t("11 chants here. Your full 108-bead practice in the app.", "यहाँ ११ जप। पूरे १०८ जप की साधना ऐप में।")}</p>
+              <p>{t("mala.text")}</p>
               <button
                 className="button"
                 data-track="install" onClick={() => install("mala-section")}
               >
-                {t("Keep your practice in the app", "अपनी साधना ऐप में रखें")}
+                {t("mala.cta")}
                 <ArrowUpRight size={17} />
               </button>
             </div>
             <MalaPreview
-              lang={lang}
+              t={t}
               count={count}
               setCount={setCount}
               mantra={mantra}
@@ -749,10 +751,10 @@ export function App({ initialLanguage = "en" }) {
               onInstall={() => install("mala-complete")}
             />
           </section>
-          <TodayCard lang={lang} onInstall={install} />
-          <SanskarShowcase lang={lang} onInstall={install} />
-          <TheerthShowcase lang={lang} onInstall={install} />
-          <ShareMaker lang={lang} onInstall={install} />
+          <TodayCard t={t} onInstall={install} />
+          <SanskarShowcase t={t} lang={lang} onInstall={install} />
+          <TheerthShowcase t={t} onInstall={install} />
+          <ShareMaker t={t} lang={lang} onInstall={install} />
           <section
             id="offerings"
             data-section="catalog"
@@ -762,22 +764,19 @@ export function App({ initialLanguage = "en" }) {
             <div className="section-heading">
               <div>
                 <p className="eyebrow">
-                  {t(
-                    "One app. Many ways to connect.",
-                    "एक ऐप। भक्ति के अनेक मार्ग।",
-                  )}
+                  {t("catalog.eyebrow")}
                 </p>
                 <h2 data-section-view id="offerings-title">
-                  {t("Explore the app", "ऐप की सुविधाएँ जानें")}
+                  {t("catalog.title")}
                 </h2>
               </div>
             </div>
             <div
               className="category-filters"
               role="group"
-              aria-label={t("Filter offerings", "सुविधाएँ चुनें")}
+              aria-label={t("catalog.filter")}
             >
-              {groups.map(([id, en, hindi]) => (
+              {groups.map(([id]) => (
                 <button
                   key={id}
                   data-track={`filter-${id}`} aria-pressed={group === id}
@@ -787,16 +786,14 @@ export function App({ initialLanguage = "en" }) {
                     setQuery("");
                   }}
                 >
-                  {t(en, hindi)}
+                  {t(`group.${id}`)}
                 </button>
               ))}
             </div>
             {(query || group !== "all") && (
               <div className="results-summary" role="status">
-                {filtered.length} {t("offerings", "सुविधाएँ")}
-                {query
-                  ? ` · “${query}”`
-                  : ` · ${t(selectedGroup[1], selectedGroup[2])}`}
+                {filtered.length} {t("catalog.count")}
+                {query ? ` · “${query}”` : ` · ${t(`group.${group}`)}`}
                 <button
                   className="text-button"
                   onClick={() => {
@@ -804,29 +801,29 @@ export function App({ initialLanguage = "en" }) {
                     setQuery("");
                   }}
                 >
-                  {t("Show all", "सभी देखें")}
+                  {t("catalog.showAll")}
                   <X size={14} />
                 </button>
               </div>
             )}
             <div className="catalog-groups">
-              {groups.slice(1).map(([id, en, hindi, icon]) => {
+              {groups.slice(1).map(([id, icon]) => {
                 const items = filtered.filter(f => f.group === id);
                 if (!items.length) return null;
                 return <details key={`${id}-${group}-${Boolean(query)}`} className="catalog-group" open={group !== "all" || Boolean(query)}>
                   <summary data-track={`catalog-${id}`}>
                     <Icon name={icon} size={24}/>
-                    <span>{t(en,hindi)}</span>
+                    <span>{t(`group.${id}`)}</span>
                     <small>{items.length}</small><CaretRight size={18}/>
                   </summary>
                   <div className="offering-list">
                     {items.map(f => <article className="offering" key={f.id} id={f.id}>
                       <div>
                         <h3><a data-track={`offering-${f.id}`} href={`#${f.id}`} onClick={e => {e.preventDefault();openFeature(f.id);}}>
-                          {t(f.en,f.hi)}<ArrowUpRight size={16}/>
+                          {offeringName(t, f.id)}<ArrowUpRight size={16}/>
                         </a></h3>
-                        <p>{t(f.description,f.descriptionHi)}</p>
-                        {f.preview && <span className="preview-badge">{t("Try a preview", "झलक आज़माएँ")}</span>}
+                        <p>{offeringAbout(t, f.id)}</p>
+                        {f.preview && <span className="preview-badge">{t("catalog.tryPreview")}</span>}
                       </div>
                     </article>)}
                   </div>
@@ -837,13 +834,10 @@ export function App({ initialLanguage = "en" }) {
               <div className="empty-state">
                 <MagnifyingGlass size={35} weight="light" />
                 <h3>
-                  {t("A different word might help", "कोई दूसरा शब्द आज़माएँ")}
+                  {t("empty.title")}
                 </h3>
                 <p>
-                  {t(
-                    "Try “Gita”, “japa”, “puja”, “Kundali” or browse all offerings.",
-                    "“गीता”, “जप”, “पूजा”, “कुंडली” खोजें या सभी सुविधाएँ देखें।",
-                  )}
+                  {t("empty.text")}
                 </p>
                 <button
                   className="button"
@@ -852,7 +846,7 @@ export function App({ initialLanguage = "en" }) {
                     setGroup("all");
                   }}
                 >
-                  {t("Explore all offerings", "सभी सुविधाएँ देखें")}
+                  {t("empty.cta")}
                 </button>
               </div>
             )}
@@ -862,30 +856,21 @@ export function App({ initialLanguage = "en" }) {
               src="/assets/icon.webp"
               width="76"
               height="76"
-              alt="Vedansh app icon"
+              alt={t("invite.iconAlt")}
               loading="lazy"
             />
             <p className="eyebrow">
-              {t(
-                "Let a small moment become a daily practice",
-                "एक छोटा पल, नित्य साधना बन जाए",
-              )}
+              {t("invite.eyebrow")}
             </p>
             <h2 data-section-view id="install-heading">
-              {t("Keep the sacred close.", "भक्ति को अपने पास रखें।")}
+              {t("invite.title")}
             </h2>
             <p>
-              {t(
-                "Your complete devotional library. Always with you.",
-                "आपके भक्ति ग्रन्थ। सदैव आपके साथ।",
-              )}
+              {t("invite.text")}
             </p>
-            <StoreButtons lang={lang} source="page-install" />
+            <StoreButtons t={t} source="page-install" />
             <p className="install-trust">
-              {t(
-                "Free on iPhone & Android · No ads · No account required",
-                "iPhone और Android पर निःशुल्क · विज्ञापन रहित · खाता आवश्यक नहीं",
-              )}
+              {t("invite.trust")}
             </p>
           </section>
           <section
@@ -895,60 +880,60 @@ export function App({ initialLanguage = "en" }) {
             aria-labelledby="faq-title"
           >
             <p className="eyebrow">
-              {t("A few things you might wonder", "कुछ सामान्य प्रश्न")}
+              {t("faq.eyebrow")}
             </p>
-            <h2 data-section-view id="faq-title">{t("Before you begin", "शुरू करने से पहले")}</h2>
+            <h2 data-section-view id="faq-title">{t("faq.title")}</h2>
             <div className="faq-list">
-              {faqs.map(([q, a, qHi, aHi]) => (
-                <details key={q}>
-                  <summary data-track={`faq-${faqs.findIndex(f => f[0] === q) + 1}`}>
-                    {t(q, qHi)}
-                    <CaretRight size={19} />
-                  </summary>
-                  <p>{t(a, aHi)}</p>
-                </details>
-              ))}
+              {faqIds.map((id, i) => {
+                const [q, a] = t(`faq.${id}`);
+                return (
+                  <details key={id}>
+                    <summary data-track={`faq-${i + 1}`}>
+                      {q}
+                      <CaretRight size={19} />
+                    </summary>
+                    <p>{a}</p>
+                  </details>
+                );
+              })}
             </div>
           </section>
           <footer data-section="footer" className="footer">
             <a href="#main" className="brand">
               <img src="/assets/icon.webp" width="30" height="30" alt="" />
-              <Wordmark hi={hi} />
+              <Wordmark lang={lang} />
             </a>
             <p>
-              {t(
-                "Ancient wisdom. Always with you.",
-                "प्राचीन ज्ञान। सदैव आपके साथ।",
-              )}
+              {t("footer.tagline")}
             </p>
-            <VisitCounter lang={lang} className="footer-visits" />
+            <VisitCounter t={t} lang={lang} className="footer-visits" />
             <div>
               <a
                 data-track="privacy" href="https://vedansh.app/privacy/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                {t("Privacy", "गोपनीयता")}
+                {t("footer.privacy")}
               </a>
               <a
                 data-track="terms" href="https://vedansh.app/terms/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                {t("Terms", "शर्तें")}
+                {t("footer.terms")}
               </a>
               <a
                 data-track="support" href="https://vedansh.app/support/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                {t("Support", "सहायता")}
+                {t("footer.support")}
               </a>
-              <a data-track="footer-new-site" href={hi ? "/mandir/?lang=hi" : "/mandir/"}>
-                {t("Try the new website", "नई वेबसाइट देखें")}
+              <a data-track="footer-new-site" href={mandir}>
+                {t("footer.newSite")}
               </a>
             </div>
-            <nav className="footer-social" aria-label={t("Vedansh on social media", "सोशल मीडिया पर वेदांश")}>
+            <nav className="footer-social" aria-label={t("footer.social")}>
               <a data-track="social-instagram" href="https://www.instagram.com/vedansh.app/" target="_blank" rel="noopener noreferrer">
                 <InstagramLogo size={18} weight="regular" aria-hidden="true" />
                 <span>Instagram</span>
@@ -959,7 +944,7 @@ export function App({ initialLanguage = "en" }) {
               </a>
               <a data-track="social-youtube" href="https://www.youtube.com/shorts/mrDun5TXJEU" target="_blank" rel="noopener noreferrer">
                 <YoutubeLogo size={18} weight="regular" aria-hidden="true" />
-                <span>{t("Watch on YouTube", "YouTube पर देखें")}</span>
+                <span>{t("footer.youtube")}</span>
               </a>
             </nav>
           </footer>
@@ -967,8 +952,8 @@ export function App({ initialLanguage = "en" }) {
         <div data-section="mobile-sticky" className="mobile-install-bar">
           <img src="/assets/icon.webp" width="40" height="40" alt="" />
           <div>
-            <strong>Vedansh</strong>
-            <small>{t("Free · No ads", "निःशुल्क · विज्ञापन रहित")}</small>
+            <strong>{t("brand")}</strong>
+            <small>{t("sticky.note")}</small>
           </div>
           <a
             data-track="install" className="button small"
@@ -979,7 +964,7 @@ export function App({ initialLanguage = "en" }) {
               track("smart_download_click", { source: "mobile-sticky" })
             }
           >
-            {t("Get the app", "ऐप पाएँ")}
+            {t("cta.getApp")}
             <ArrowUpRight size={17} />
           </a>
         </div>
@@ -987,11 +972,8 @@ export function App({ initialLanguage = "en" }) {
       {modal?.type === "install" && (
         <ModalShell
           section="install-dialog"
-          lang={lang}
-          title={t(
-            "Keep this moment with you.",
-            "भक्ति के इन पलों को साथ रखें।",
-          )}
+          t={t}
+          title={t("install.title")}
           close={closeModal}
           back={modal.origin ? () => setModal(modal.origin) : null}
         >
@@ -1001,55 +983,33 @@ export function App({ initialLanguage = "en" }) {
               src="/assets/icon.webp"
               width="72"
               height="72"
-              alt="Vedansh"
+              alt={t("brand")}
             />
             <p className="modal-lede">
-              {t(
-                "Your complete practice, in one free app.",
-                "आपकी पूरी साधना, एक निःशुल्क ऐप में।",
-              )}
+              {t("install.lede")}
             </p>
             <ul className="benefit-list">
-              {[
-                t(
-                  "Sacred texts & meanings",
-                  "पवित्र पाठ और अर्थ",
-                ),
-                t(
-                  "Japa & daily reminders",
-                  "जप और नित्य स्मरण",
-                ),
-                t(
-                  "Panchang, puja guides & Jyotish tools",
-                  "पंचांग, पूजा विधि और ज्योतिष साधन",
-                ),
-              ].map((s) => (
+              {t("install.benefits").map((s) => (
                 <li key={s}>
                   <Check size={18} />
                   {s}
                 </li>
               ))}
             </ul>
-            <StoreButtons lang={lang} source={modal.source} />
+            <StoreButtons t={t} source={modal.source} />
             <p className="install-trust">
-              {t(
-                "No ads. No account. Just you and your practice.",
-                "न विज्ञापन, न खाते की आवश्यकता। केवल आप और आपकी साधना।",
-              )}
+              {t("install.trust")}
             </p>
             <div className="qr-block">
               <img
                 src="/assets/get-qr.svg"
-                alt="QR code linking to vedansh.app/get to download Vedansh"
+                alt={t("qr.alt")}
                 width="100"
                 height="100"
               />
               <p>
-                <strong>{t("On your computer?", "कम्प्यूटर पर हैं?")}</strong>
-                {t(
-                  "Scan with your phone to get the app.",
-                  "ऐप पाने के लिए अपने फ़ोन से स्कैन करें।",
-                )}
+                <strong>{t("qr.title")}</strong>
+                {t("qr.text")}
                 <a
                   data-track="download-link" href="https://vedansh.app/get/?utm_source=website&utm_medium=install-dialog"
                   onClick={() => track("smart_download_click", { source: modal.source, platform: "smart" })}
@@ -1067,39 +1027,39 @@ export function App({ initialLanguage = "en" }) {
         <ModalShell
           key="feature"
           section={`preview-${feature.id}`}
-          lang={lang}
-          title={t(feature.en, feature.hi)}
+          t={t}
+          title={offeringName(t, feature.id)}
           close={closeModal}
         >
           <p className="modal-lede">
-            {t(feature.description, feature.descriptionHi)}
+            {offeringAbout(t, feature.id)}
           </p>
           {feature.preview === "reader" ? (
             <>
               <div className="reader-meta">
                 <span>
-                  {t("Selected verse", "चुना हुआ श्लोक")} · 2.{verse.number}
+                  {t("reader.selected")} · 2.{verse.number}
                 </span>
                 <span>
-                  {verseIndex + 1} / 3 {t("preview", "झलक")}
+                  {verseIndex + 1} / 3 {t("reader.preview")}
                 </span>
               </div>
               <img
                 className="reader-art"
                 src="/assets/gita.webp"
-                alt="Krishna and Arjuna manuscript illustration"
+                alt={t("reader.artAlt")}
                 width="1054"
                 height="1492"
               />
               <div className="reader-settings">
                 <label>
-                  {t("Verse text size", "श्लोक का आकार")}
+                  {t("reader.size")}
                   <input
                     data-track="text-size" type="range"
                     min="16"
                     max="28"
                     value={textSize}
-                    aria-label={t("Verse text size", "श्लोक का आकार")}
+                    aria-label={t("reader.size")}
                     onChange={(e) => setTextSize(Number(e.target.value))}
                   />
                 </label>
@@ -1108,7 +1068,7 @@ export function App({ initialLanguage = "en" }) {
                   data-track="transliteration" aria-pressed={showIast}
                   onClick={() => setShowIast(!showIast)}
                 >
-                  {t("Transliteration", "लिप्यन्तरण")}
+                  {t("reader.iast")}
                 </button>
               </div>
               <div
@@ -1130,26 +1090,24 @@ export function App({ initialLanguage = "en" }) {
               <div
                 className="reader-language"
                 role="group"
-                aria-label={t("Meaning language", "अर्थ की भाषा")}
+                aria-label={t("reader.meaningLang")}
               >
-                <button
-                  data-track="meaning-hi" aria-pressed={meaningLang === "hi"}
-                  onClick={() => setReaderLang("hi")}
-                >
-                  हिन्दी अर्थ
-                </button>
-                <button
-                  data-track="meaning-en" aria-pressed={meaningLang === "en"}
-                  onClick={() => setReaderLang("en")}
-                >
-                  English meaning
-                </button>
+                {meaningLangs.map((l) => (
+                  <button
+                    key={l.code}
+                    lang={l.code}
+                    data-track={`meaning-${l.code}`} aria-pressed={meaningLang === l.code}
+                    onClick={() => setReaderLang(l.code)}
+                  >
+                    {l.meaning}
+                  </button>
+                ))}
               </div>
               <p
-                className={`reader-meaning ${meaningLang === "hi" ? "devanagari" : ""}`}
+                className={`reader-meaning ${meaningLang === "en" ? "" : "indic"}`}
                 lang={meaningLang}
               >
-                {meaningLang === "hi" ? verse.meaningHi : verse.meaningEn}
+                {meaningOf(verse, meaningLang)}
               </p>
               <div className="reader-pagination">
                 <button
@@ -1158,7 +1116,7 @@ export function App({ initialLanguage = "en" }) {
                   onClick={() => setVerseIndex((i) => i - 1)}
                 >
                   <ArrowLeft size={17} />
-                  {t("Previous", "पिछला")}
+                  {t("reader.previous")}
                 </button>
                 <button
                   className="text-button"
@@ -1169,8 +1127,8 @@ export function App({ initialLanguage = "en" }) {
                   }
                 >
                   {verseIndex < 2
-                    ? t("Next verse", "अगला श्लोक")
-                    : t("Keep reading in the app", "ऐप में आगे पढ़ें")}
+                    ? t("reader.next")
+                    : t("reader.continue")}
                   <ArrowRight size={17} />
                 </button>
               </div>
@@ -1182,19 +1140,19 @@ export function App({ initialLanguage = "en" }) {
                 src="/assets/hanuman.webp"
                 width="420"
                 height="420"
-                alt="Hanuman devotional pencil illustration"
+                alt={t("chalisa.artAlt")}
               />
               <div className="reader-meta">
-                <span>{t("Opening doha", "आरम्भिक दोहा")}</span>
-                <span>{t("Short preview", "छोटी झलक")}</span>
+                <span>{t("chalisa.opening")}</span>
+                <span>{t("chalisa.short")}</span>
               </div>
               <div className="reader-verse" lang="hi">
                 {content.chalisa.lines.map((l) => (
                   <p key={l}>{l}</p>
                 ))}
               </div>
-              <p className="reader-meaning">
-                {hi ? content.chalisa.meaningHi : content.chalisa.meaningEn}
+              <p className="reader-meaning" lang={lang}>
+                {meaningOf(content.chalisa, lang)}
               </p>
             </>
           ) : feature.preview === "japa" ? (
@@ -1206,30 +1164,22 @@ export function App({ initialLanguage = "en" }) {
             <div className="feature-overview">
               <div className="feature-overview-copy">
                 <p className="eyebrow">
-                  {t("Inside the free app", "निःशुल्क ऐप में")}
+                  {t("overview.eyebrow")}
                 </p>
                 <h3>
-                  {t(
-                    "Make it part of your day.",
-                    "इसे अपने दिन का हिस्सा बनाएँ।",
-                  )}
+                  {t("overview.title")}
                 </h3>
                 <ul className="feature-benefits">
-                  {(
-                    featureDetails[feature.id] || sectionDetails[feature.group]
-                  ).map(([en, hindi]) => (
-                    <li key={en}>
+                  {offeringPoints(t, feature).map((point) => (
+                    <li key={point}>
                       <Check size={16} />
-                      <span>{t(en, hindi)}</span>
+                      <span>{point}</span>
                     </li>
                   ))}
                 </ul>
                 {feature.group === "panchang" && (
                   <p className="small-copy">
-                    {t(
-                      "The app calculates timings for your selected city. No live Panchang is calculated on this website.",
-                      "ऐप आपके चुने हुए नगर के लिए समय गणना करता है। वेबसाइट पर वास्तविक पंचांग गणना नहीं होती।",
-                    )}
+                    {t("overview.panchangNote")}
                   </p>
                 )}
               </div>
@@ -1248,17 +1198,14 @@ export function App({ initialLanguage = "en" }) {
                   ].includes(feature.id)) && (
                   <figure>
                     <img
-                      src={`/assets/${hi ? "hi/" : ""}${feature.id === "ramayan-comic" ? "app-comic" : imageByGroup[feature.group]}.webp`}
-                      alt={`${t(groups.find((g) => g[0] === feature.group)[1], groups.find((g) => g[0] === feature.group)[2])} section in the Vedansh mobile app; illustrative app screenshot`}
+                      src={`/assets/${shots}${feature.id === "ramayan-comic" ? "app-comic" : imageByGroup[feature.group]}.webp`}
+                      alt={t("overview.shotAlt", { group: t(`group.${feature.group}`) })}
                       width="600"
                       height="1304"
                       loading="lazy"
                     />
                     <figcaption>
-                      {t(
-                        "A look inside the app · illustrative screenshot",
-                        "ऐप की एक झलक · उदाहरण चित्र",
-                      )}
+                      {t("overview.caption")}
                     </figcaption>
                   </figure>
                 )}
@@ -1268,23 +1215,17 @@ export function App({ initialLanguage = "en" }) {
             <BookOpen size={25} weight="light" />
             <div>
               <strong>
-                {t(
-                  "Your full journey is in the app.",
-                  "आपकी पूरी यात्रा ऐप में है।",
-                )}
+                {t("gate.title")}
               </strong>
               <p>
-                {t(
-                  "Complete readings, saved progress, and daily practice. All free.",
-                  "पूरे पाठ, सहेजी प्रगति और नित्य साधना। सब निःशुल्क।",
-                )}
+                {t("gate.text")}
               </p>
             </div>
             <button
               className="button"
               data-track={`install-${feature.id}`} onClick={() => install(`${feature.id}-preview`, modal)}
             >
-              {t("Get the free app", "निःशुल्क ऐप पाएँ")}
+              {t("cta.freeApp")}
               <ArrowRight size={17} />
             </button>
           </div>

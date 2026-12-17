@@ -30,10 +30,11 @@ function loadTotal() {
   return pending;
 }
 
-export function VisitCounter({ lang, className = "" }) {
+export function VisitCounter({ t, lang, className = "" }) {
   const [total, setTotal] = useState(null);
   useEffect(() => { loadTotal().then(setTotal); }, []);
   if (total == null) return null;
-  const n = total.toLocaleString(lang === "hi" ? "hi-IN" : "en-IN");
-  return <span className={`visit-counter ${className}`}>{lang === "hi" ? `${n} दर्शन` : `${n} visits`}</span>;
+  // Indian digit grouping, Latin digits on every page (as on the Hindi page before).
+  const n = total.toLocaleString(`${lang}-IN`, { numberingSystem: "latn" });
+  return <span className={`visit-counter ${className}`}>{t("visits", { n })}</span>;
 }

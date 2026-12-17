@@ -246,3 +246,11 @@ New kathas: `narak-chaturdashi-katha` (Narakasura and Rantideva, plus the abhyan
 ## [2026-09-25] ingest | Kundali report: child-chart review fixes
 
 `kundaliReport.ts` / `kundaliYoga.ts` / `dashaReading.ts` after the September 2026 review of a 1 y 9 m child's export: the snapshot's running-period `until` is now the Antardasha end (was the Mahadasha end, five years late); dasha basis keys are IST `indiaDateKey` everywhere (the pair reading sliced UTC, giving `2016-04-28` beside `29 Apr 2016`); same-sign groups are titled "in the same bhava" and always state their degree gap (10° close-conjunction orb; retrograde planets named, nodes never); Budhaditya / Chandra-Mangal are "association … (traditional same-sign rule)"; under 13 the Moon, combinations, transit card (`Current Saturn transit`, no phase headline, no practice pointer) and the whole Vimshottari section switch to a parent-observe register built around `DASHA_LORD_CHILD_HI/EN`, and the report names the child instead of "your chart". The snapshot's "Key combination" row is replaced by `Notable placements` (own/exalted or trikona/kendra, ≤3). Gotchas added to [[panchang]]; design.md §68 updated.
+
+## [2026-10-22] ingest | Added the install-focused Vedansh website prototype runbook: hybrid visual explorer/mala, bounded previews, current-main catalog verification, bilingual pre-rendering, local QA and deployment boundaries. No publication or production replacement.
+
+## [2026-10-22] ingest | Compact Vedansh website copy and first-party placement analytics; local collector/dashboard, prepared D1 adapters, 15 local checks; no production deployment → [[runbooks/vedansh-website-prototype]]
+
+## [2026-10-26] ingest | Added isolated Gita Saar design-prototype runbook: source-grounded audit, 16 themes/170 entries, illustrated 2.47 sample, and user-requested continuous reading flow with optional depth and combined save. No live mobile implementation or release.
+
+## [2026-12-17] ingest | Website in six languages (home + static pages) and the design C language switcher (अ/A button → card of six, bottom sheet on phones); backdrop-filter and font-subset gotchas → [[runbooks/vedansh-website-prototype]]

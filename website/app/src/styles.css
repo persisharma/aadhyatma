@@ -15,6 +15,20 @@
   --dev: "Noto Serif Devanagari", serif;
   --sidebar: 244px;
 }
+/* The page's own script for headings and other display text (the Hindi rules below, applied
+   to every non-English page). Each element takes the script of its nearest lang attribute, so
+   a Hindi meaning on the Gujarati page still sets in Devanagari. --dev stays Devanagari for
+   the Sanskrit verses and mantras on every page. */
+[lang="en"] { --script: var(--serif); }
+[lang="hi"], [lang="mr"], [lang="sa"] { --script: "Noto Serif Devanagari", serif; }
+[lang="gu"] { --script: "Noto Serif Gujarati", "Noto Serif Devanagari", serif; }
+[lang="kn"] { --script: "Noto Serif Kannada", "Noto Serif Devanagari", serif; }
+[lang="te"] { --script: "Noto Serif Telugu", "Noto Serif Devanagari", serif; }
+/* Cormorant has no Gujarati, Kannada or Telugu: on those pages its text falls through to the
+   page's Noto Serif (loaded in the head of that page only) rather than a system sans. */
+html[lang="gu"] { --serif: "Cormorant Garamond", "Noto Serif Gujarati", Georgia, serif; }
+html[lang="kn"] { --serif: "Cormorant Garamond", "Noto Serif Kannada", Georgia, serif; }
+html[lang="te"] { --serif: "Cormorant Garamond", "Noto Serif Telugu", Georgia, serif; }
 * {
   box-sizing: border-box;
 }
@@ -256,25 +270,6 @@ h2 {
 .sidebar-bottom {
   margin-top: auto;
   padding-top: 38px;
-}
-.language-toggle {
-  display: flex;
-  width: max-content;
-  border: 1px solid var(--line);
-  padding: 3px;
-  border-radius: 25px;
-  gap: 2px;
-}
-.language-toggle button {
-  border-radius: 22px;
-  padding: 6px 12px;
-  min-height: 36px;
-  font-size: 12px;
-  color: var(--muted);
-}
-.language-toggle button[aria-pressed="true"] {
-  background: rgba(184, 98, 27, 0.12);
-  color: var(--deep);
 }
 .sidebar-download {
   border-top: 1px solid var(--line);
@@ -918,8 +913,8 @@ h2 {
   line-height: 1.5;
   margin-top: 20px;
 }
-.reader-meaning.devanagari {
-  font-family: var(--dev);
+.reader-meaning.indic {
+  font-family: var(--script);
   font-size: 17px;
   line-height: 1.9;
 }
@@ -1076,49 +1071,49 @@ h2 {
   font-size: 11px;
   min-height: 38px;
 }
-html[lang="hi"] h1,
-html[lang="hi"] h2,
-html[lang="hi"] h3,
-html[lang="hi"] .hero-lede,
-html[lang="hi"] .section-intro,
-html[lang="hi"] .explore-row strong,
-html[lang="hi"] .preview-gate strong,
-html[lang="hi"] .sidebar-download p {
-  font-family: var(--dev);
+html:not([lang="en"]) h1,
+html:not([lang="en"]) h2,
+html:not([lang="en"]) h3,
+html:not([lang="en"]) .hero-lede,
+html:not([lang="en"]) .section-intro,
+html:not([lang="en"]) .explore-row strong,
+html:not([lang="en"]) .preview-gate strong,
+html:not([lang="en"]) .sidebar-download p {
+  font-family: var(--script);
   line-height: 1.65;
 }
-html[lang="hi"] .hero h1 {
+html:not([lang="en"]) .hero h1 {
   font-size: 49px;
   line-height: 1.65;
   letter-spacing: -0.035em;
 }
-html[lang="hi"] .hero-lede {
+html:not([lang="en"]) .hero-lede {
   font-size: 18px;
 }
-html[lang="hi"] h2 {
+html:not([lang="en"]) h2 {
   font-size: 29px;
 }
-html[lang="hi"] .offering h3 {
+html:not([lang="en"]) .offering h3 {
   font-size: 19px;
 }
-html[lang="hi"] .eyebrow {
+html:not([lang="en"]) .eyebrow {
   letter-spacing: 0.04em;
 }
-html[lang="hi"] .explore-row strong {
+html:not([lang="en"]) .explore-row strong {
   font-size: 18px;
 }
-html[lang="hi"] .sidebar-download p {
+html:not([lang="en"]) .sidebar-download p {
   font-size: 15px;
 }
-html[lang="hi"] .hero-copy {
+html:not([lang="en"]) .hero-copy {
   padding-top: 35px;
   padding-bottom: 30px;
 }
-html[lang="hi"] .preview-gate strong {
+html:not([lang="en"]) .preview-gate strong {
   font-size: 17px;
 }
-html[lang="hi"] .reader-meaning {
-  font-family: var(--dev);
+html:not([lang="en"]) .reader-meaning {
+  font-family: var(--script);
   font-size: 16px;
   line-height: 1.9;
 }
@@ -1702,7 +1697,7 @@ html[lang="hi"] .reader-meaning {
   .reader-meaning {
     font-size: 22px;
   }
-  .reader-meaning.devanagari {
+  .reader-meaning.indic {
     font-size: 15px;
   }
   .reader-pagination {
@@ -1763,34 +1758,34 @@ html[lang="hi"] .reader-meaning {
     font-size: 11px;
     gap: 9px;
   }
-  html[lang="hi"] .hero h1 {
+  html:not([lang="en"]) .hero h1 {
     font-size: 37px;
     line-height: 1.6;
     max-width: 330px;
   }
-  html[lang="hi"] .hero-lede {
+  html:not([lang="en"]) .hero-lede {
     font-size: 17px;
   }
-  html[lang="hi"] .hero-copy {
+  html:not([lang="en"]) .hero-copy {
     padding-top: 27px;
   }
-  html[lang="hi"] .daily-section h2,
-  html[lang="hi"] .section-heading h2 {
+  html:not([lang="en"]) .daily-section h2,
+  html:not([lang="en"]) .section-heading h2 {
     font-size: 26px;
   }
-  html[lang="hi"] .app-invitation h2 {
+  html:not([lang="en"]) .app-invitation h2 {
     font-size: 29px;
   }
-  html[lang="hi"] .hero-actions {
+  html:not([lang="en"]) .hero-actions {
     gap: 4px 14px;
   }
-  html[lang="hi"] .hero-actions .button {
+  html:not([lang="en"]) .hero-actions .button {
     font-size: 11px;
   }
-  html[lang="hi"] .modal h2 {
+  html:not([lang="en"]) .modal h2 {
     font-size: 27px;
   }
-  html[lang="hi"] .offering h3 {
+  html:not([lang="en"]) .offering h3 {
     font-size: 20px;
   }
 }
@@ -2208,29 +2203,29 @@ body:has(dialog[open]) {
 .mala-feedback > span {
   max-width: 270px;
 }
-html[lang="hi"] .hero-description {
+html:not([lang="en"]) .hero-description {
   font-family: "DM Sans", sans-serif;
   font-size: 13px;
   line-height: 1.9;
 }
-html[lang="hi"] .showcase-copy h3 {
+html:not([lang="en"]) .showcase-copy h3 {
   font-size: 27px;
   line-height: 1.7;
 }
-html[lang="hi"] .showcase-copy > p {
-  font-family: var(--dev);
+html:not([lang="en"]) .showcase-copy > p {
+  font-family: var(--script);
   font-size: 15px;
   line-height: 1.9;
 }
-html[lang="hi"] .feature-explorer .section-heading h2 {
+html:not([lang="en"]) .feature-explorer .section-heading h2 {
   font-size: 31px;
 }
-html[lang="hi"] .mala-intro h2 {
+html:not([lang="en"]) .mala-intro h2 {
   font-size: 36px;
   line-height: 1.7;
 }
-html[lang="hi"] .mala-intro > p:not(.eyebrow):not(.small-copy) {
-  font-family: var(--dev);
+html:not([lang="en"]) .mala-intro > p:not(.eyebrow):not(.small-copy) {
+  font-family: var(--script);
   font-size: 16px;
   line-height: 1.9;
 }
@@ -2462,24 +2457,24 @@ html[lang="hi"] .mala-intro > p:not(.eyebrow):not(.small-copy) {
   .mala-feedback {
     font-size: 9px;
   }
-  html[lang="hi"] .hero-description {
+  html:not([lang="en"]) .hero-description {
     font-size: 12px;
   }
-  html[lang="hi"] .feature-explorer .section-heading h2 {
+  html:not([lang="en"]) .feature-explorer .section-heading h2 {
     font-size: 26px;
   }
-  html[lang="hi"] .showcase-copy h3 {
+  html:not([lang="en"]) .showcase-copy h3 {
     font-size: 20px;
     line-height: 1.7;
   }
-  html[lang="hi"] .showcase-copy > p {
+  html:not([lang="en"]) .showcase-copy > p {
     font-size: 11px;
     line-height: 1.85;
   }
-  html[lang="hi"] .mala-intro h2 {
+  html:not([lang="en"]) .mala-intro h2 {
     font-size: 29px;
   }
-  html[lang="hi"] .mala-intro > p:not(.eyebrow):not(.small-copy) {
+  html:not([lang="en"]) .mala-intro > p:not(.eyebrow):not(.small-copy) {
     font-size: 15px;
   }
 }
@@ -2572,7 +2567,7 @@ html[lang="hi"] .mala-intro > p:not(.eyebrow):not(.small-copy) {
  .hero-lede {font-size:16px;max-width:285px;line-height:1.6}
  .showcase-copy .scene-highlights {font-size:12px;line-height:1.8;margin:12px 0 20px}
  .mala-intro > p:not(.eyebrow):not(.small-copy) {font-size:16px;max-width:300px}
- html[lang="hi"] .hero-lede {font-size:17px}
+ html:not([lang="en"]) .hero-lede {font-size:17px}
 }
 /* ── Showcase sections (Today, Sanskar, Theerth, Share) ── */
 .showcase-section { padding: 56px 42px 58px; border-bottom: 1px solid var(--line); scroll-margin-top: 15px; }
@@ -2660,23 +2655,148 @@ html[lang="hi"] .mala-intro > p:not(.eyebrow):not(.small-copy) {
   .story-card, .comic-fan img, .temple-story, .share-card { transition: none; }
 }
 
-/* Devanagari breaks apart under letter-spacing. */
-:lang(hi) .today-stats small, :lang(hi) .showcase-section .eyebrow, :lang(hi) .city-pick { letter-spacing: 0; }
+/* Indian scripts break apart under letter-spacing. */
+html:not([lang="en"]) .today-stats small, html:not([lang="en"]) .showcase-section .eyebrow, html:not([lang="en"]) .city-pick { letter-spacing: 0; }
 @media (max-width: 900px) { .comic-fan { height: 300px; } .comic-fan img { max-height: 270px; } }
 
-/* Mobile: keep the language switch in the top bar, one tap away (not inside the menu). */
+/* Language menu (design C): the static pages' disclosure (website/styles.css "Reading-language
+   menu"), copied with that sheet's tokens scoped to it, so the home page and the static pages
+   share one look. Each label is set in its own script; the page's own script is a web font and
+   the other labels come from a text-only subset (seo.js). */
+.lang-menu {
+  --parchment-soft: #f8efd6;
+  --parchment-high: #f6ecd0;
+  --rule: rgba(138, 62, 11, 0.18);
+  --shadow-soft: 0 12px 32px -20px rgba(47, 30, 16, 0.4);
+  --shadow-warm: 0 30px 60px -28px rgba(47, 30, 16, 0.45);
+  --saffron-deep: #8a3e0b;
+  --saffron-tint: rgba(184, 98, 27, 0.12);
+  --gold: #a67c34;
+  --gold-tint: rgba(166, 124, 52, 0.14);
+  --ink: #1a0e03;
+  --ink-soft: #5a3a1e;
+  --devanagari: "Noto Serif Devanagari", "Kohinoor Devanagari", "Devanagari Sangam MN", "Nirmala UI", serif;
+  --gujarati: "Noto Serif Gujarati", "Gujarati Sangam MN", "Shruti", "Nirmala UI", serif;
+  --kannada: "Noto Serif Kannada", "Kannada Sangam MN", "Tunga", "Nirmala UI", serif;
+  --telugu: "Noto Serif Telugu", "Telugu Sangam MN", "Gautami", "Nirmala UI", serif;
+  position: relative;
+  flex: none;
+}
+.lang-menu > summary {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  padding: 0.28rem 0.9rem 0.28rem 0.32rem;
+  border-radius: 999px;
+  background: var(--parchment-soft);
+  border: 1px solid var(--rule);
+  box-shadow: var(--shadow-soft);
+  font-size: 0.95rem; line-height: 1.5; white-space: nowrap;
+  color: var(--saffron-deep);
+  cursor: pointer; list-style: none;
+  transition: background 180ms ease;
+}
+.lang-menu > summary::-webkit-details-marker { display: none; }
+.lang-menu > summary:hover, .lang-menu[open] > summary { background: var(--parchment-high); }
+.lang-glyph {
+  position: relative; flex: none;
+  display: inline-grid; place-items: center;
+  width: 1.75rem; height: 1.75rem; border-radius: 50%;
+  background: var(--saffron-tint);
+  font-family: var(--devanagari); font-size: 0.95rem; line-height: 1;
+}
+.lang-glyph i {
+  position: absolute; right: -0.1rem; bottom: -0.12rem;
+  display: grid; place-items: center;
+  width: 0.9rem; height: 0.9rem; border-radius: 50%;
+  background: var(--parchment-high); box-shadow: 0 0 0 1px var(--rule);
+  font: italic 600 0.62rem/1 "Cormorant Garamond", Georgia, serif;
+}
+.lang-card {
+  position: absolute; right: 0; top: calc(100% + 0.6rem); z-index: 60;
+  width: 21rem; max-height: calc(100vh - 7rem); max-height: calc(100dvh - 7rem); overflow-y: auto;
+  padding: 1rem; border-radius: 16px;
+  background: var(--parchment-high);
+  border: 1px solid var(--rule);
+  box-shadow: var(--shadow-warm);
+}
+.lang-card-title { margin: 0 0 0.7rem; font-size: 0.85rem; line-height: 1.4; color: #6e5230; }  /* deep gold, 6:1 on the card */
+.lang-card ul {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;
+  margin: 0; padding: 0; list-style: none;
+}
+.lang-card a {
+  display: flex; flex-direction: column; gap: 0.05rem;
+  padding: 0.6rem 0.8rem; border-radius: 11px;
+  border: 1px solid var(--rule); background: var(--parchment-soft);
+  font-size: 1.15rem; line-height: 1.45; color: var(--ink);
+  text-decoration: none;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+.lang-card a:hover { border-color: var(--gold); background: var(--gold-tint); }
+.lang-card a[aria-current="page"] {
+  border-color: var(--saffron-deep); background: var(--saffron-tint); color: var(--saffron-deep);
+}
+.lang-menu [lang="hi"], .lang-menu [lang="mr"] { font-family: var(--devanagari); }
+.lang-menu [lang="gu"] { font-family: var(--gujarati); }
+.lang-menu [lang="kn"] { font-family: var(--kannada); }
+.lang-menu [lang="te"] { font-family: var(--telugu); }
+.lang-menu [lang="en"] { font-family: "EB Garamond", Georgia, serif; font-style: normal; }
+.lang-card-title [lang="en"] { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.lang-card small[lang="en"] {
+  font-size: 0.7rem; font-weight: 500; line-height: 1.3;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-soft); opacity: 0.8;
+}
+.lang-menu :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* In the sidebar the menu sits at the foot of a scrolling column, which would clip the card:
+   the card opens beside the sidebar instead, level with its foot. */
+.lang-menu-up { align-self: flex-start; }
+.lang-menu-up .lang-card { position: fixed; top: auto; right: auto; left: calc(var(--sidebar) + 14px); bottom: 21px; }
+@media (max-width: 900px) {
+  /* The sidebar is a slide-out drawer here; the top bar carries the language button. */
+  .lang-menu-up { display: none; }
+}
+
+/* Mobile: keep the language menu in the top bar, one tap away (not inside the menu). */
 .topbar-lang { align-items: center; }
-.topbar-lang .language-toggle button { min-height: 34px; padding: 5px 10px; }
+/* While open, the bar (and its card) sits above the drawer (60) and the bottom install bar (35)
+   at every size, landscape phones too. */
+.topbar:has(.lang-menu[open]) { z-index: 90; }
+/* The top-bar card hangs from the bar's right edge, not the button's: the install button sits
+   to the button's right, so a button-anchored card could run off the left edge on short screens. */
+.topbar-lang .lang-menu { position: static; }
+.topbar-lang .lang-card { top: calc(100% + 6px); right: 23px; width: min(21rem, calc(100vw - 46px)); }
 @media (max-width: 600px) {
   .topbar { grid-template-columns: 35px 1fr auto; }
   .topbar-lang { justify-self: end; }
-  .topbar-lang .language-toggle button { padding: 5px 9px; font-size: 12px; }
+  /* The button keeps only the अ/A mark, at a 44px touch size; the card is a bottom sheet. */
+  .topbar-lang .lang-menu > summary { padding: 0.35rem; gap: 0; }
+  .topbar-lang .lang-menu > summary > span[lang] { display: none; }
+  .topbar-lang .lang-glyph { width: 2rem; height: 2rem; font-size: 1.05rem; }
+  /* backdrop-filter makes the bar the containing block of fixed children; drop it while the
+     sheet is open, and lift the bar above the drawer and the bottom install bar. */
+  .topbar:has(.lang-menu[open]) { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  /* The button stays above the backdrop, so it closes the sheet even before hydration. */
+  .topbar-lang .lang-menu[open] > summary { position: relative; z-index: 60; }
+  .topbar-lang .lang-menu[open]::before {
+    content: ""; position: fixed; inset: 0; z-index: 59;
+    background: rgba(43, 26, 10, 0.38);
+  }
+  .topbar-lang .lang-card {
+    position: fixed; left: 0; right: 0; bottom: 0; top: auto;
+    width: auto; max-height: 85vh; max-height: 85dvh; z-index: 61;
+    border-radius: 20px 20px 0 0;
+    padding: 1.1rem 1.1rem calc(1.6rem + env(safe-area-inset-bottom));
+  }
   /* The sticky bottom bar carries the install action on phones. */
   .topbar-install { display: none; }
 }
+/* Short landscape screens: three tiles a row, so all six fit without scrolling the card. */
+@media (max-height: 500px) and (min-width: 601px) {
+  .lang-card, .topbar-lang .lang-card { width: min(30rem, calc(100vw - 46px)); }
+  .lang-card ul { grid-template-columns: repeat(3, 1fr); }
+}
 @media (max-width: 360px) {
   .mobile-brand .wordmark { height: 22px; }
-  .topbar-lang .language-toggle button { padding: 5px 7px; font-size: 11px; }
 }
 
 /* Brand inside the H1 (search), styled as a quiet kicker above the hero line. */
@@ -2770,9 +2890,9 @@ html[lang="hi"] .mala-intro > p:not(.eyebrow):not(.small-copy) {
 }
 .new-site-cta svg { animation: new-site-nudge 2.4s ease-in-out infinite; }
 @keyframes new-site-nudge { 0%, 60%, 100% { transform: none; } 75% { transform: translateX(4px); } }
-:lang(hi) .new-site-badge { letter-spacing: 0; text-transform: none; font-size: 12px; }
-:lang(hi) .new-site-title { font-family: var(--dev); font-size: 19px; line-height: 1.55; }
-:lang(hi) .new-site-cta { font-size: 13.5px; line-height: 1.65; }
+html:not([lang="en"]) .new-site-badge { letter-spacing: 0; text-transform: none; font-size: 12px; }
+html:not([lang="en"]) .new-site-title { font-family: var(--script); font-size: 19px; line-height: 1.55; }
+html:not([lang="en"]) .new-site-cta { font-size: 13.5px; line-height: 1.65; }
 /* The card makes the hero taller than the contained Krishna art; seat the art on the hero's floor line
    (as it sat before) instead of leaving a strip above and below it. */
 @media (min-width: 601px) {
@@ -2783,7 +2903,7 @@ html[lang="hi"] .mala-intro > p:not(.eyebrow):not(.small-copy) {
   .new-site-art { width: 58%; }
   .new-site-text { width: 64%; padding: 15px 0 15px 16px; gap: 6px; }
   .new-site-title { font-size: 22px; }
-  :lang(hi) .new-site-title { font-size: 17px; }
+  html:not([lang="en"]) .new-site-title { font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .new-site-card { transition: none; }

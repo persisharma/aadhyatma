@@ -2,10 +2,13 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { analyticsPlugin } from "./analytics/local.mjs";
 import { seo } from "./src/seo.js";
+import { langFromPath } from "./src/i18n/languages.js";
 
 export default defineConfig({
   build: {
     outDir: "dist/client",
+    // scripts/prerender.mjs reads the manifest to preload each page's dictionary chunk.
+    manifest: true,
   },
   optimizeDeps: {
     include: ["react", "react-dom/client"],
@@ -23,7 +26,7 @@ export default defineConfig({
     {
       name: "vedansh-readable-html",
       async transformIndexHtml(html, ctx) {
-        const lang = ctx.originalUrl?.startsWith("/hi") ? "hi" : "en";
+        const lang = langFromPath(ctx.originalUrl);
         let result = html
           .replace("<!--seo-->", seo(lang, false))
           .replace('<html lang="en">', `<html lang="${lang}">`);

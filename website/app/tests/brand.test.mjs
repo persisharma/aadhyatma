@@ -11,8 +11,16 @@ const read = (path) => readFileSync(new URL(path, site), "utf8");
 test("the classic site's header, phone bar and footer show the wordmark in the page's language", () => {
   const app = read("app/src/App.jsx");
   assert.doesNotMatch(app, /<span>Vedansh<\/span>/);
-  assert.equal(app.match(/<Wordmark hi=\{hi\} \/>/g)?.length, 3);
-  assert.match(app, /src=\{hi \? "\/assets\/wordmark-hi\.webp" : "\/assets\/wordmark-en\.webp"\}/);
+  assert.equal(app.match(/<Wordmark lang=\{lang\} \/>/g)?.length, 3);
+  assert.match(app, /src=\{dev \? "\/assets\/wordmark-hi\.webp" : "\/assets\/wordmark-en\.webp"\}/);
+  // The app has English and Devanagari wordmarks only: Hindi and Marathi show वेदांश, the Gujarati,
+  // Kannada and Telugu home pages the English mark (as their static pages do).
+  const WORDMARK = { en: "en", hi: "hi", gu: "en", kn: "en", mr: "hi", te: "en" };
+  for (const [lang, mark] of Object.entries(WORDMARK)) {
+    const html = read(`app/dist/client/${lang === "en" ? "" : lang + "/"}index.html`);
+    const marks = [...html.matchAll(/<img class="wordmark" src="\/assets\/wordmark-(\w+)\.webp"/g)].map((m) => m[1]);
+    assert.deepEqual(marks, [mark, mark, mark], `${lang} home page`);
+  }
 });
 
 test("the static pages, /get/ and /stats/ show the wordmark", () => {

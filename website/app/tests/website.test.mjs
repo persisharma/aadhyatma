@@ -1,18 +1,18 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { offerings, groups, faqs, storeLinks } from "../src/catalog.js";
+import { offerings, groups, faqIds, storeLinks } from "../src/catalog.js";
 import { seo } from "../src/seo.js";
+import { dictionaries } from "../src/i18n/all.js";
+import { LANG_CODES } from "../src/i18n/languages.js";
 
-for (const lang of ["en", "hi"]) {
+// The home page in each of the six languages: / (English), /hi/, /gu/, /kn/, /mr/, /te/.
+const pageFile = (lang) => new URL(`../dist/client/${lang === "en" ? "" : lang + "/"}index.html`, import.meta.url);
+const escapeHtml = (s) => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+
+for (const lang of LANG_CODES) {
   test(`${lang}: production output is readable without JavaScript and agrees with its structured data`, async () => {
-    const html = await readFile(
-      new URL(
-        `../dist/client/${lang === "hi" ? "hi/" : ""}index.html`,
-        import.meta.url,
-      ),
-      "utf8",
-    );
+    const html = await readFile(pageFile(lang), "utf8");
     assert.match(html, new RegExp(`<html lang="${lang}">`));
     assert.equal((html.match(/<h1\b/g) || []).length, 1);
     assert.equal(
@@ -42,12 +42,13 @@ for (const lang of ["en", "hi"]) {
       const item = list.itemListElement.find((x) =>
         x.item.url.endsWith("#" + f.id),
       );
-      assert.equal(item.item.name, lang === "hi" ? f.hi : f.en);
-      assert.ok(html.includes(lang === "hi" ? f.hi : f.en));
+      const [name] = dictionaries[lang][`o.${f.id}`];
+      assert.equal(item.item.name, name);
+      assert.ok(html.includes(escapeHtml(name)), `${f.id} is named on the page`);
     }
     assert.equal(
       graph.find((x) => x["@type"] === "FAQPage").mainEntity.length,
-      faqs.length,
+      faqIds.length,
     );
     assert.ok(html.includes(storeLinks.ios));
     assert.ok(html.includes(storeLinks.android));
@@ -83,7 +84,7 @@ test("prototype indexing is disabled, with an explicit public-launch switch", as
     "utf8",
   );
   assert.match(robots, /Disallow: \//);
-  for (const lang of ["en", "hi"]) {
+  for (const lang of LANG_CODES) {
     assert.match(
       seo(lang, true),
       /content="index,follow,max-image-preview:large/,
@@ -106,9 +107,9 @@ const SOCIAL = {
   "social-facebook": "https://www.facebook.com/profile.php?id=61594970420675",
   "social-youtube": "https://www.youtube.com/shorts/mrDun5TXJEU",
 };
-for (const lang of ["en", "hi"]) {
+for (const lang of LANG_CODES) {
   test(`${lang}: the footer links to Instagram, Facebook and the YouTube short, each tracked and opening in a new tab`, async () => {
-    const html = await readFile(new URL(`../dist/client/${lang === "hi" ? "hi/" : ""}index.html`, import.meta.url), "utf8");
+    const html = await readFile(pageFile(lang), "utf8");
     for (const [id, href] of Object.entries(SOCIAL)) {
       const tag = html.match(new RegExp(`<a[^>]*data-track="${id}"[^>]*>`));
       assert.ok(tag, `${id} link is in the pre-rendered page`);
@@ -120,10 +121,11 @@ for (const lang of ["en", "hi"]) {
   });
 }
 
-// The new temple-walk site runs beside this one at /mandir/; both pages offer the switch, in their own language.
-for (const lang of ["en", "hi"]) {
-  test(`${lang}: the hero and the footer offer the new temple-walk site in this page's language, tracked`, async () => {
-    const html = await readFile(new URL(`../dist/client/${lang === "hi" ? "hi/" : ""}index.html`, import.meta.url), "utf8");
+// The new temple-walk site runs beside this one at /mandir/; every page offers the switch. /mandir/ is in
+// English and Hindi only, so the Hindi page opens its Hindi version and the others its English one.
+for (const lang of LANG_CODES) {
+  test(`${lang}: the hero and the footer offer the new temple-walk site, tracked`, async () => {
+    const html = await readFile(pageFile(lang), "utf8");
     const want = lang === "hi" ? "/mandir/?lang=hi" : "/mandir/";
     for (const id of ["try-new-site", "footer-new-site"]) {
       const tag = html.match(new RegExp(`<a[^>]*data-track="${id}"[^>]*>`));

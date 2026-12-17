@@ -6,16 +6,14 @@ import { track } from "./analytics.js";
 // Functional counter visualization adapted from the user-supplied prototype.
 // Beads represent count/progress; devotional illustrations remain real raster assets.
 export function MalaPreview({
-  lang,
+  t,
   count,
   setCount,
   mantra,
   setMantra,
   onInstall,
 }) {
-  const hi = lang === "hi",
-    t = (en, hindi) => (hi ? hindi : en),
-    complete = count >= 11;
+  const complete = count >= 11;
   const tick = () => {
     if (count === 0) track("preview_start", { feature: "japa" });
     if (!complete) setCount((n) => Math.min(11, n + 1));
@@ -23,7 +21,7 @@ export function MalaPreview({
   return (
     <div className="mala-experience">
       <label className="mala-label" htmlFor="mala-mantra">
-        {t("Choose your mantra", "अपना मन्त्र चुनें")}
+        {t("mala.choose")}
       </label>
       <select
         data-track="choose-mantra" id="mala-mantra"
@@ -35,7 +33,7 @@ export function MalaPreview({
       >
         {content.mantras.map((m, i) => (
           <option key={m.id} value={i}>
-            {hi ? m.nameHi : m.nameEn}
+            {t(`mantra.${m.id}`)}
           </option>
         ))}
       </select>
@@ -69,26 +67,26 @@ export function MalaPreview({
           data-track={complete ? "continue-japa" : "count-chant"} className={`mala-centre ${complete ? "complete" : ""}`}
           aria-label={
             complete
-              ? t("Continue japa in the app", "ऐप में जप जारी रखें")
-              : t("Count one chant", "एक जप गिनें")
+              ? t("mala.continueAria")
+              : t("mala.countAria")
           }
           onClick={complete ? onInstall : tick}
         >
           <span className="eyebrow">
             {complete
-              ? t("A little pause, complete", "कुछ पल का विराम पूरा")
-              : t("Tap. Chant. Repeat.", "दबाएँ। जपें। फिर दोहराएँ।")}
+              ? t("mala.complete")
+              : t("mala.tap")}
           </span>
           <strong>{String(count).padStart(2, "0")}</strong>
           <span className="mala-count-label">
-            {t("of 11 preview chants", "/ ११ जप की झलक")}
+            {t("mala.of")}
           </span>
           <span className="mala-mantra" lang="hi">
             {content.mantras[mantra].nameHi}
           </span>
           {complete && (
             <span className="mala-continue">
-              {t("Continue in the app", "ऐप में जारी रखें")}
+              {t("mala.continue")}
               <ArrowRight size={16} />
             </span>
           )}
@@ -104,18 +102,12 @@ export function MalaPreview({
       <div className="mala-feedback">
         <span role="status" aria-live="polite">
           {complete
-            ? t(
-                "11 moments of devotion. Take the next one with you.",
-                "भक्ति के ११ पल। अगला पल ऐप के साथ।",
-              )
-            : t(
-                "A short preview of your daily practice.",
-                "आपकी नित्य साधना की एक छोटी झलक।",
-              )}
+            ? t("mala.done")
+            : t("mala.short")}
         </span>
         <button
           data-track="reset-mala" className="icon-button"
-          aria-label={t("Reset mala preview", "माला फिर शुरू करें")}
+          aria-label={t("mala.reset")}
           onClick={() => setCount(0)}
         >
           <ArrowCounterClockwise size={18} />
