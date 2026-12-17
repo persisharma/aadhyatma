@@ -45,6 +45,7 @@ export default function PersonChips({
   onSelect,
   onAdd,
   canAdd = true,
+  chartCaption,
   labelHi = 'किसके लिए',
   labelEn = 'Showing for',
   selectAccessibilityLabel,
@@ -61,6 +62,8 @@ export default function PersonChips({
   /** Omitted where adding is not reachable from the surface (e.g. Rashifal). */
   onAdd?: () => void;
   canAdd?: boolean;
+  /** Compact active birth stamp for the Kundali results header. */
+  chartCaption?: string;
   labelHi?: string;
   labelEn?: string;
   selectAccessibilityLabel: (label: string) => string;
@@ -78,8 +81,8 @@ export default function PersonChips({
   if (people.length === 0) return null;
 
   return (
-    <View style={styles.wrap} accessibilityLabel="Person switcher">
-      <View style={styles.labelRow}>
+    <View style={[styles.wrap, chartCaption ? { marginBottom: 0 } : null]} accessibilityLabel="Person switcher">
+      {!chartCaption && <View style={styles.labelRow}>
         <Text
           maxFontSizeMultiplier={CHIP_FONT_CAP}
           style={[
@@ -107,7 +110,7 @@ export default function PersonChips({
             </Text>
           </Pressable>
         ) : null}
-      </View>
+      </View>}
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
@@ -126,6 +129,7 @@ export default function PersonChips({
               accessibilityLabel={selectAccessibilityLabel(label)}
               style={({ pressed }) => [
                 styles.chip,
+                selected && chartCaption ? { maxWidth: 290 } : null,
                 {
                   borderColor: selected ? colors.saffronDeep : colors.divider,
                   backgroundColor: selected ? colors.saffronTint : colors.parchmentSoft,
@@ -135,7 +139,8 @@ export default function PersonChips({
               ]}
             >
               <Text
-                numberOfLines={1}
+                numberOfLines={selected && chartCaption ? undefined : 1}
+                accessibilityLabel={selected && chartCaption ? 'Kundali result' : undefined}
                 maxFontSizeMultiplier={CHIP_FONT_CAP}
                 style={{
                   color: selected ? colors.saffronDeep : colors.inkSoft,
@@ -143,7 +148,7 @@ export default function PersonChips({
                   fontSize: 14,
                 }}
               >
-                {label}
+                {selected && chartCaption ? (person.name?.trim() ? label + ' · ' + chartCaption : chartCaption) : label}
               </Text>
             </Pressable>
           );

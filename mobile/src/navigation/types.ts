@@ -265,7 +265,11 @@ export type PanchangStackParamList = VidhiStackParamList & DaanStackParamList & 
   // `newPerson` opens the blank add-a-person form beside the people already
   // saved (the Jyotish landing's + जोड़ें chip); `editing` still opens the
   // ACTIVE person's details for editing.
-  Kundali: { editing?: boolean; newPerson?: boolean } | undefined;
+  KundaliDetail: { personId: string } & (
+    | { view: 'practice' | 'graha' | 'why'; graha: Graha }
+    | { view: 'time' | 'naam' }
+  );
+  Kundali: { editing?: boolean; newPerson?: boolean; showGrahas?: boolean } | undefined;
   Rashifal: HomeStackParamList['Rashifal'];
   // Gochar (transits vs the saved chart) — PRD-20
   Gochar: undefined;

@@ -100,11 +100,19 @@ test('only the overlay shows the dated IST transits, and hands off after closing
   expect(label(cell)).toMatch(/Gochar.*Sun/);
   tap(cell);
   tap('kundali-transit-sun');
-  expect(onTransit).toHaveBeenCalledWith('sun');
+  if (Native.Platform.OS === 'ios') {
+    const modal = tree.root.findByType(Native.Modal);
+    expect(modal.props.visible).toBe(false);
+    expect(onTransit).not.toHaveBeenCalled();
+    act(() => modal.props.onDismiss());
+  }
+  expect(onTransit).toHaveBeenCalledWith('sun', sun.houseFromMoon);
   expect(tree.root.findAllByType(Native.Modal)).toHaveLength(0);
   tap(cell);
   tap('kundali-see-transits');
-  expect(onGochar).toHaveBeenCalledTimes(1);
+  expect(onGochar).toHaveBeenCalledWith(true);
+  tap('kundali-explore-gochar');
+  expect(onGochar).toHaveBeenLastCalledWith();
   expect(tree.root.findAllByType(Native.Modal)).toHaveLength(0);
 });
 
@@ -125,13 +133,40 @@ test('Sudarshan compares the same house across three origins, with all twelve av
   expect(byId('kundali-compare-moon-12')).toBeTruthy();
 });
 
-test.each(['en', 'hi', 'gu', 'kn', 'mr', 'te'] as const)('%s has a full scalable text path on compact displays', lang => {
-  mockFactor = 1.15;
-  jest.spyOn(Native, 'useWindowDimensions').mockReturnValue({ width: 320, height: 640, scale: 2, fontScale: 1.8 });
-  render(adult, lang);
-  tap('kundali-view-topics');
-  tap('kundali-gochar-overlay');
-  for (let h = 1; h <= 12; h++) expect(label('kundali-house-topic-' + h)).toBeTruthy();
-  tap('kundali-house-topic-1');
-  expect(tree.root.findAllByType(Native.Text).every(node => node.props.numberOfLines === undefined)).toBe(true);
+test('coincident origins stay separately labelled for every house on the wheel and in text', () => {
+  const chart = { ...adult, grahas: adult.grahas.map(p => p.graha === 'sun'
+    ? { ...p, rashiIndex: 11, siderealLongitude: 335, house: 7 } : p) };
+  render(chart);
+  tap('kundali-chakra');
+  for (let h = 1; h <= 12; h++) {
+    const sector = label('kundali-chakra-house-' + h);
+    expect(sector.split('Chandra · ')[1].split(' · Surya')[0]).toEqual(sector.split('Surya · ')[1]);
+  }
+  tap('kundali-chakra-list');
+  for (let h = 1; h <= 12; h++) {
+    expect(label('kundali-compare-sun-' + h)).toBe(label('kundali-compare-moon-' + h).replace('Chandra', 'Surya'));
+  }
+});
+
+test('reference opens for the natal graha in a rotated view without leaving a modal behind', () => {
+  render(child);
+  tap('kundali-origin-sun');
+  tap('kundali-house-1');
+  tap('kundali-birth-mercury');
+  tap('kundali-chart-reference');
+  expect(onReference).toHaveBeenCalledWith('mercury');
+  expect(tree.root.findAllByType(Native.Modal)).toHaveLength(0);
+});
+
+describe.each(['en', 'hi', 'gu', 'kn', 'mr', 'te'] as const)('%s', lang => {
+  test.each([1, 1.15])('scale %s has a full text path on compact displays', factor => {
+    mockFactor = factor;
+    jest.spyOn(Native, 'useWindowDimensions').mockReturnValue({ width: 320, height: 640, scale: 2, fontScale: 1.8 });
+    render(adult, lang);
+    tap('kundali-view-topics');
+    tap('kundali-gochar-overlay');
+    for (let h = 1; h <= 12; h++) expect(label('kundali-house-topic-' + h)).toBeTruthy();
+    tap('kundali-house-topic-1');
+    expect(tree.root.findAllByType(Native.Text).every(node => node.props.numberOfLines === undefined)).toBe(true);
+  });
 });

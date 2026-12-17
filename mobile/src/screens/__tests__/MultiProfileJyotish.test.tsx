@@ -30,6 +30,8 @@ import { MAX_PEOPLE, birthProfileToInput, type BirthProfile } from '@/panchang/b
 const mockNavigation = { goBack: jest.fn(), navigate: jest.fn(), addListener: jest.fn(() => jest.fn()) };
 
 jest.mock('@react-navigation/native', () => ({
+  useFocusEffect: jest.fn(),
+  useIsFocused: () => true,
   useNavigation: () => mockNavigation,
   usePreventRemove: () => undefined,
 }));

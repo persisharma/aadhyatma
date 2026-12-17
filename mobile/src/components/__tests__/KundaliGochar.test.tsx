@@ -1,6 +1,6 @@
 import React, * as mockReact from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
-import { AppState, Text, View as mockView } from 'react-native';
+import { AppState, Modal, Text, View as mockView } from 'react-native';
 import { GitaLanguageProvider, type Lang } from '@/data/gita/language';
 import { computeKundali, type KundaliChart } from '@/panchang/kundali';
 import { birthProfileToInput } from '@/panchang/birthProfiles';
@@ -139,4 +139,47 @@ test.each<Lang>(['en', 'hi', 'gu', 'kn', 'mr', 'te'])('the week and nine grahas 
   press('gochar-day-6');
   expect(text()).toContain('23');
   if (lang !== 'en') expect(text()).not.toMatch(/Today’s Gochar|Moon in the|Upcoming sign changes/);
+});
+
+test('the basis and transit reuse one modal, returning to the previous explanation after practice', () => {
+  show(gochar());
+  press('gochar-why');
+  const sheet = tree.root.findByType(Modal);
+  press('gochar-basis-0');
+  expect(tree.root.findByType(Modal) === sheet).toBe(true);
+  press('transit-practice');
+  expect(actions.onPractice).toHaveBeenCalledWith('mars');
+  mockFocused = false;
+  show(gochar());
+  expect(tree.root.findAllByType(Modal)).toHaveLength(0);
+  mockFocused = true;
+  show(gochar());
+  expect(text()).toContain('Mars · Gochar');
+  press('transit-close');
+  expect(text()).toContain('Start with your birth Moon');
+  press('gochar-close');
+  expect(tree.root.findAllByType(Modal)).toHaveLength(0);
+});
+
+test('week pauses and resumes across background, cancels on blur and cannot publish an old scan', () => {
+  const listener = jest.spyOn(AppState, 'addEventListener');
+  show(gochar());
+  press('gochar-week');
+  const callback = listener.mock.calls.find(([event]) => event === 'change')![1];
+  act(() => { jest.runOnlyPendingTimers(); callback('background'); jest.runAllTimers(); });
+  expect(text()).toContain('Calculating');
+  act(() => { callback('active'); jest.runOnlyPendingTimers(); });
+  mockFocused = false;
+  show(gochar());
+  act(() => jest.runAllTimers());
+  expect(text()).toContain('Calculating');
+  mockFocused = true;
+  show(gochar());
+  act(() => jest.runAllTimers());
+  expect(text()).toContain('22 Dec 2026');
+  show(gochar({ ...chart }));
+  expect(text()).toContain('Calculating');
+  act(() => jest.runAllTimers());
+  expect(text()).toContain('22 Dec 2026');
+  listener.mockRestore();
 });

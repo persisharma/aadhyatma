@@ -5,6 +5,7 @@ import path from 'node:path';
 import React, * as mockReact from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
 import { Modal, StyleSheet, Text, View as mockView } from 'react-native';
+import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import CalendarDatePicker from '@/components/CalendarDatePicker';
 import TextField from '@/components/TextField';
 
@@ -54,6 +55,8 @@ let mockPrevent: { enabled: boolean; onBack: (event: { data: { action: unknown }
   onBack: () => undefined,
 };
 jest.mock('@react-navigation/native', () => ({
+  useFocusEffect: jest.fn(),
+  useIsFocused: () => true,
   useNavigation: () => mockNavigation,
   usePreventRemove: (enabled: boolean, onBack: (event: { data: { action: unknown } }) => void) => {
     mockPrevent = { enabled, onBack };
@@ -119,7 +122,9 @@ function render(node: React.ReactElement): TestRenderer.ReactTestRenderer {
   let tree!: TestRenderer.ReactTestRenderer;
   act(() => {
     tree = TestRenderer.create(
-      <GitaLanguageProvider initialLang="en"><ShareProvider>{node}</ShareProvider></GitaLanguageProvider>
+      <SafeAreaInsetsContext.Provider value={{top:0,bottom:0,left:0,right:0}}>
+        <GitaLanguageProvider initialLang="en"><ShareProvider>{node}</ShareProvider></GitaLanguageProvider>
+      </SafeAreaInsetsContext.Provider>
     );
   });
   renderedTrees.push(tree);
@@ -210,7 +215,7 @@ test('Kundali result leads with plain-language insights and exposes all expert t
   );
 
   let text = textOf(tree);
-  assert.ok(text.includes('Your chart, in simple words'));
+  assert.ok(text.includes('Your three birth signs'));
   assert.ok(text.includes('Aarav'));
   for (const label of ['Overview tab', 'Chart tab', 'Grahas tab', 'Dasha tab']) assert.ok(tree.root.findByProps({ accessibilityLabel: label }));
   for (const anchor of ['lagna', 'moon', 'nakshatra']) assert.ok(tree.root.findByProps({ testID: `kundali-summary-${anchor}` }));
@@ -218,7 +223,7 @@ test('Kundali result leads with plain-language insights and exposes all expert t
   assert.equal(tree.root.findByProps({ testID: 'kundali-view-picture' }).props.accessibilityState.selected, true);
   act(() => tree.root.findByProps({ testID: 'kundali-view-topics' }).props.onPress());
   act(() => tree.root.findByProps({ accessibilityLabel: 'Grahas tab' }).props.onPress());
-  assert.ok(textOf(tree).includes('Meet your grahas'));
+  assert.ok(textOf(tree).includes('Your nine grahas'));
   for (const position of mockChart.grahas) assert.ok(tree.root.findByProps({ testID: `kundali-graha-${position.graha}` }));
   act(() => tree.root.findByProps({ accessibilityLabel: 'Chart tab' }).props.onPress());
   assert.equal(tree.root.findByProps({ testID: 'kundali-view-picture' }).props.accessibilityState.selected, true);
@@ -587,4 +592,50 @@ test('Kundali v4 keeps the natal chart while inspecting today and comparing birt
   expect(tree.root.findByProps({ testID: 'kundali-tab-chart' }).props.accessibilityState.selected).toBe(true);
   press('kundali-tab-overview');
   expect(tree.root.findByProps({ accessibilityLabel: 'Share your Kundali' })).toBeTruthy();
+});
+
+const KundaliDetail = jest.requireActual<typeof import('../KundaliDetailScreen')>('../KundaliDetailScreen').default;
+
+function renderDetail(params: Record<string, unknown>) {
+  return render(<KundaliDetail navigation={mockNavigation as any}
+    route={{ key:'detail',name:'KundaliDetail', params:{personId:mockPerson.id,...params} } as any} />);
+}
+
+test('practice actions stay on the calling stack and honour the selected graha', () => {
+  const current = Object.assign(mockNavigation, { getState: () => ({ routeNames:['JapamCounter','DaanPunya','VishnuSahasranamaChapters'] }) });
+  try {
+    const tree = renderDetail({view:'practice',graha:'jupiter'});
+    const tap = (id: string) => act(() => tree.root.findByProps({testID:id}).props.onPress());
+    for (const [key,screen] of [['japam','JapamCounter'],['paath','VishnuSahasranamaChapters'],['daan','DaanPunya']]) {
+      current.navigate.mockClear();
+      tap('kundali-choice-' + key);
+      expect(current.navigate).not.toHaveBeenCalled();
+      tap('kundali-choice-open');
+      expect(current.navigate.mock.calls[0][0]).toBe(screen);
+      if (key === 'japam') expect(current.navigate.mock.calls[0][1]).toEqual({mantraId:GRAHA_BEEJ_JAPA_ID.jupiter});
+    }
+    const switched = renderDetail({view:'practice',graha:'jupiter',personId:'prior-person'});
+    expect(switched.root.findAllByProps({testID:'kundali-choice-japam'})).toHaveLength(0);
+  } finally {
+    Reflect.deleteProperty(current,'getState');
+  }
+});
+
+test('birth tools are read-only and transliteration ambiguity is visible', () => {
+  mockSaveProfile.mockClear();
+  const time = renderDetail({view:'time'});
+  for (const m of [15,5,1]) {
+    const button = () => time.root.findByProps({testID:'time-delta-'+m});
+    act(() => button().props.onPress());
+    expect(button().props.accessibilityState.selected).toBe(true);
+  }
+  const naam = renderDetail({view:'naam'});
+  const type = (input:string) => act(() => naam.root.findByProps({testID:'naam-sound'}).props.onChangeText(input));
+  type('Ta');
+  const resultIds = () => new Set(naam.root.findAll(n => String(n.props.testID).startsWith('naam-result-')).map(n => n.props.testID));
+  expect(resultIds().size).toBeGreaterThan(1);
+  type('नोमैच');
+  expect(resultIds().size).toBe(0);
+  expect(textOf(naam)).toContain('No matching sound');
+  expect(mockSaveProfile).not.toHaveBeenCalled();
 });

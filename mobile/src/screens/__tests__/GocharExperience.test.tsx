@@ -36,6 +36,8 @@ let mockKundaliState: {
 
 jest.mock('@react-navigation/native', () => ({
   useNavigation: () => mockNavigation,
+  useIsFocused: () => true,
+  useFocusEffect: (cb: () => void) => mockReact.useEffect(cb, [cb]),
 }));
 
 jest.mock('expo-linear-gradient', () => ({
@@ -65,6 +67,7 @@ beforeEach(() => {
 
 afterEach(() => {
   jest.restoreAllMocks();
+  jest.useRealTimers();
 });
 
 async function render(node: React.ReactElement): Promise<TestRenderer.ReactTestRenderer> {
@@ -74,11 +77,7 @@ async function render(node: React.ReactElement): Promise<TestRenderer.ReactTestR
       <GitaLanguageProvider initialLang="en">{node}</GitaLanguageProvider>
     );
   });
-  // Effects flush as the first act closes; a second act lets the screen's
-  // deferred setTimeout(0) solve fire and land its state inside act.
-  await act(async () => {
-    await new Promise((resolve) => setTimeout(resolve, 0));
-  });
+
   return tree;
 }
 
@@ -108,6 +107,7 @@ test('guest state explains the chart requirement and offers Create Kundali', asy
 });
 
 test('saved state renders the nine-graha table, themes, Sade Sati, and ingress list', async () => {
+  jest.useFakeTimers();
   mockKundaliState = {
     profile: { id: 'p1', name: 'Aarav', date: '1992-08-14', time: '05:42', cityId: 'ujjain' },
     chart: savedChart,
@@ -121,6 +121,8 @@ test('saved state renders the nine-graha table, themes, Sade Sati, and ingress l
       route={{ key: 'Gochar-test', name: 'Gochar' } as any}
     />
   );
+  assert.match(textOf(tree), /Calculating/);
+  act(() => jest.advanceTimersByTime(3000));
   const text = textOf(tree);
 
   assert.ok(text.includes('Today’s transits'));

@@ -37,7 +37,7 @@ test('every guide practice target is registered on the Panchang stack', () => {
 });
 
 test('the guide and the Dasha tab push practice in place instead of jumping to Home', () => {
-  for (const screen of ['DashaGuideScreen', 'KundaliScreen']) {
+  for (const screen of ['DashaGuideScreen', 'KundaliScreen', 'KundaliDetailScreen']) {
     const source = src('..', 'screens', `${screen}.tsx`);
     expect(source).toContain('navigateToHomeStackTarget(rootNav, target)');
     expect(source).not.toMatch(/rootNav\.navigate\('HomeTab', target\)/);

@@ -1,0 +1,156 @@
+import React from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
+import Svg, { G, Path, Rect, Text as SvgText } from 'react-native-svg';
+
+import type { Lang } from '@/data/gita/language';
+import type { Graha } from '@/panchang/kundali';
+import { useTheme } from '@/theme/ThemeContext';
+import { fontFamilies } from '@/theme/typography';
+import { scriptTitleFont } from '@/utils/langType';
+import { contentByLang } from '@/utils/localize';
+import { chartGrahaAbbreviation } from './NorthIndianChart';
+import { GOCHAR_GREEN } from './gocharFormat';
+
+const NORTH = [
+  [150, 73, '150 0L225 75 150 150 75 75'],
+  [75, 25, '0 0L150 0 75 75'],
+  [26, 75, '0 0L75 75 0 150'],
+  [75, 150, '0 150L75 75 150 150 75 225'],
+  [26, 225, '0 150L75 225 0 300'],
+  [75, 274, '0 300L75 225 150 300'],
+  [150, 226, '150 150L225 225 150 300 75 225'],
+  [225, 274, '150 300L225 225 300 300'],
+  [274, 225, '225 225L300 150 300 300'],
+  [225, 150, '150 150L225 75 300 150 225 225'],
+  [274, 75, '225 75L300 0 300 150'],
+  [225, 25, '150 0L300 0 225 75'],
+] as const;
+
+// South keeps the signs fixed, starting at Mesha. North keeps the houses fixed.
+const SOUTH = [[1, 0], [2, 0], [3, 0], [3, 1], [3, 2], [3, 3], [2, 3], [1, 3], [0, 3], [0, 2], [0, 1], [0, 0]];
+
+const figureFont = (lang: Lang) => lang === 'en'
+  ? fontFamilies.interSemiBold : scriptTitleFont(lang, fontFamilies.devanagariBold);
+
+// SVG group accessibility frames can span the entire diagram on iOS. Give each
+// house a native focus target centred on its label as well as the painted area.
+function Target({ x, y, label, id, onPress, selected }: {
+  x: number; y: number; label: string; id: string; onPress: () => void; selected?: boolean;
+}) {
+  return <Pressable testID={id} accessible accessibilityRole="button" accessibilityLabel={label}
+    accessibilityState={selected === undefined ? undefined : { selected }} onPress={onPress}
+    style={[styles.target, { left: `${100 * x}%`, top: `${100 * y}%` }]} />;
+}
+
+type Cell = {
+  index: number;
+  sign: string;
+  label: string;
+  birth: Graha[];
+  today: Graha[];
+};
+
+export function ChartFigure({ cells, lang, south, overlay, origin, legend, onOpen }: {
+  cells: Cell[]; lang: Lang; south: boolean; overlay: boolean; origin: string; legend: string;
+  onOpen: (house: number) => void;
+}) {
+  const { colors, radii } = useTheme();
+  const boxes = cells.map((cell, i) => {
+    const [col, row] = SOUTH[cell.index];
+    const [northX, northY, shape] = NORTH[i];
+    const x = south ? col * 75 + 37.5 : northX;
+    const y = south ? row * 75 + 37.5 : northY;
+    const thin = !south && [2, 4, 8, 10].includes(i);
+    // A crowded triangle uses a count. The native label, List and house sheet
+    // retain every full name, including when both layers have a conjunction.
+    const abbreviate = (grahas: Graha[], transit: boolean) => {
+      const room = (thin ? 3 : 4) - Number(transit);
+      const names = grahas.slice(0, room).map(g => chartGrahaAbbreviation(g, lang));
+      if (grahas.length > room) names[room - 1] = '+' + (grahas.length - room + 1);
+      return names.join(' ');
+    };
+    return { ...cell, x, y, shape, thin, natal: abbreviate(cell.birth, false), moving: abbreviate(cell.today, true) };
+  });
+  return <View style={[styles.frame, { backgroundColor: colors.brandIvory, borderColor: colors.cardActiveBorder, borderRadius: radii.md }]}>
+    <View style={styles.square} testID={south ? 'south-indian-chart' : 'north-indian-chart'}>
+      <Svg width="100%" height="100%" viewBox="-2 -2 304 304" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+        {boxes.map(({ x, y, shape, sign, thin, natal, moving }, i) => {
+          const title = (i + 1) + (south ? ' · ' : ' ') + sign;
+          const paint = { fill: i ? colors.cardSurface : colors.skyDayUpper, stroke: colors.saffron, strokeWidth: 0.9 };
+          return <G key={i} onPress={() => onOpen(i + 1)}>
+            {south ? <Rect {...paint} x={x - 37.5} y={y - 37.5} width={75} height={75} /> : <Path {...paint} d={'M' + shape + 'Z'} />}
+            <G fontFamily={figureFont(lang)} textAnchor="middle" pointerEvents="none">
+              <SvgText x={x} y={y - (overlay ? 9 : 4)} fill={colors.saffronDeep}
+                fontSize={thin && title.length > 9 ? 8 : 9.5}>{title}</SvgText>
+              <SvgText x={x} y={y + (overlay ? 4 : 11)} fill={colors.ink} fontSize={natal.length > 8 ? 9 : 10.6}>{natal || '–'}</SvgText>
+              {overlay && !!moving && <SvgText x={x} y={y + 17} fill={GOCHAR_GREEN} fontSize={moving.length > 5 ? 9 : 10}>{'+ ' + moving}</SvgText>}
+            </G>
+          </G>;
+        })}
+        {south && <G fontFamily={figureFont(lang)} textAnchor="middle">
+          <SvgText x={150} y={132} fontSize={14} fill={colors.saffronDeep}>{origin}</SvgText>
+          <SvgText x={150} y={155} fontSize={12} fill={colors.ink}>{cells[0].sign}</SvgText>
+          <SvgText x={150} y={178} fontSize={10} fill={GOCHAR_GREEN}>{legend}</SvgText>
+        </G>}
+      </Svg>
+      {boxes.map(({ x, y, label }, i) => <Target key={i} x={(x + 2) / 304} y={(y + 2) / 304}
+        label={label} id={'kundali-house-' + (i + 1)} onPress={() => onOpen(i + 1)} />)}
+    </View>
+  </View>;
+}
+
+const SHORT_EN = ['Ari', 'Tau', 'Gem', 'Can', 'Leo', 'Vir', 'Lib', 'Sco', 'Sag', 'Cap', 'Aqu', 'Pis'];
+const SHORT_HI = ['मेष', 'वृष', 'मिथु', 'कर्क', 'सिं', 'कन्', 'तुला', 'वृश्चि', 'धनु', 'मक', 'कुं', 'मीन'];
+const point = (angle: number, r: number) => [180 + Math.sin(angle) * r, 180 - Math.cos(angle) * r];
+const half = Math.PI / 12;
+const rings = [49, 83, 117, 151, 178];
+const sectors = NORTH.map((_, i) => {
+  const angle = -2 * half * i;
+  const [cx, cy] = point(angle, 142);
+  const arcs = rings.slice(0, -1).map((r, j) => {
+    const R = rings[j + 1];
+    const [x, y] = point(angle, (r + R) / 2);
+    const a = (radius: number) => point(angle - half, radius).join(' ');
+    const b = (radius: number) => point(angle + half, radius).join(' ');
+    return { x, y, d: `M${a(r)} L${a(R)} A${R} ${R} 0 0 1 ${b(R)} L${b(r)} A${r} ${r} 0 0 0 ${a(r)}Z` };
+  });
+  return { cx, cy, arcs };
+});
+
+export function SudarshanWheel({ lang, signs, labels, houseLabel, selected, onSelect }: {
+  lang: Lang; signs: readonly (readonly number[])[]; labels: string[]; houseLabel: string;
+  selected: number; onSelect: (house: number) => void;
+}) {
+  const { colors } = useTheme();
+  const active = [colors.skyDayUpper, '#bbd4c5', colors.skyDayTop, colors.saffronDeep];
+  const muted = [colors.brandIvory, '#e2ebdc', colors.parchmentHighlight, colors.cardSurface];
+  const inks = [colors.saffronDeep, GOCHAR_GREEN, colors.inkMuted, colors.inkSoft];
+  return <View style={styles.square}>
+    <Svg width="100%" height="100%" viewBox="0 0 360 360" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      {sectors.map(({ arcs }, i) => <G key={i} onPress={() => onSelect(i + 1)} fontFamily={figureFont(lang)} textAnchor="middle">
+        {arcs.map(({ x, y, d }, j) => {
+          const outer = j === 3;
+          const sign = outer ? null : signs[j][i];
+          const value = sign === null ? String(i + 1) : contentByLang(lang, SHORT_HI[sign], SHORT_EN[sign]);
+          return <G key={j}>
+            <Path d={d} fill={(selected === i + 1 ? active : muted)[j]} stroke={colors.darshanBorder} strokeWidth={0.8} />
+            <SvgText x={x} y={y + 4} fontSize={outer ? 12 : 11} pointerEvents="none"
+              fill={outer && selected === i + 1 ? colors.brandIvory : inks[j]}>{value}</SvgText>
+          </G>;
+        })}
+      </G>)}
+      <G fontFamily={figureFont(lang)} textAnchor="middle" fill={colors.saffronDeep}>
+        <SvgText x={180} y={174} fontSize={14}>{houseLabel}</SvgText>
+        <SvgText x={180} y={204} fontSize={29}>{String(selected)}</SvgText>
+      </G>
+    </Svg>
+    {sectors.map(({ cx, cy }, i) => <Target key={i} x={cx / 360} y={cy / 360} selected={selected === i + 1}
+      label={labels[i]} id={'kundali-chakra-house-' + (i + 1)} onPress={() => onSelect(i + 1)} />)}
+  </View>;
+}
+
+const styles = StyleSheet.create({
+  frame: { padding: 6, borderWidth: 1 },
+  square: { aspectRatio: 1, width: '100%', maxWidth: 480, alignSelf: 'center' },
+  target: { position: 'absolute', width: 44, height: 44, marginLeft: -22, marginTop: -22 },
+});

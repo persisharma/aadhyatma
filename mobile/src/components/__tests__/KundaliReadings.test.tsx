@@ -5,7 +5,7 @@ import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { GitaLanguageProvider, type Lang } from '@/data/gita/language';
 import { GRAHA_BEEJ_JAPA_ID } from '@/data/japam/grahaBeej';
 import { GRAHA_UPAY } from '@/panchang/grahaReadingContent';
-import { GRAHA_ORDER, getCurrentDasha } from '@/panchang/kundali';
+import { GRAHA_ORDER, computeWholeSignHouses, getCurrentDasha, houseForRashi } from '@/panchang/kundali';
 import { basisLabelEn } from '@/panchang/kundaliBasis';
 import { learningReadings } from '@/panchang/kundaliLearning';
 import { syntheticLearningChart } from '@/panchang/__tests__/fixtures/learningChart';
@@ -33,12 +33,12 @@ function render(node: React.ReactNode, lang: Lang = 'en') {
   roots.push(root);
   return {
     tap: (testID: string) => act(() => { root.root.findByProps({ testID }).props.onPress(); }),
-    text: () => root.root.findAllByType(Native.Text).map(t => t.children.join('')).join('\n'),
+    text: () => root.root.findAllByType(Native.Text).map(t => React.Children.toArray(t.props.children).join('')).join('\n'),
     root,
   };
 }
 
-test('overview follows a empty work house’s ruler, relationship occupant and the actual current lord', () => {
+test('overview follows an empty work house’s ruler, relationship occupant and the actual current lord', () => {
   const ui = render(<ReadingFocus {...props} />);
   ui.tap('kundali-why-mercury');
   expect(props.onWhy).toHaveBeenCalledWith('mercury');
@@ -49,6 +49,29 @@ test('overview follows a empty work house’s ruler, relationship occupant and t
   const lord = getCurrentDasha(chart, at)!.maha.lord;
   ui.tap(`kundali-why-${lord}`);
   expect(props.onWhy).toHaveBeenLastCalledWith(lord);
+});
+
+test('the short leadership example follows the same house and strength as its full narrative', () => {
+  const atLagna = (lagna: number) => ({
+    ...chart, lagnaRashiIndex: lagna, lagnaLongitude: lagna * 30,
+    houses: computeWholeSignHouses(lagna),
+    grahas: chart.grahas.map(p => {
+      const rashiIndex = p.graha === 'sun' ? (lagna + 9) % 12 : p.rashiIndex;
+      return { ...p, rashiIndex, siderealLongitude: rashiIndex * 30 + 5, house: houseForRashi(rashiIndex, lagna) };
+    }),
+  });
+  const weak = atLagna(9);
+  const strong = atLagna(3);
+  const example = 'Taking responsibility can help you earn trust, even if recognition comes slowly.';
+  const focus = render(<ReadingFocus {...props} chart={weak} />);
+  expect(focus.text()).toContain(example);
+  const detail = render(<GrahaDetail {...props} chart={weak} />);
+  expect(detail.text()).toContain(example);
+  detail.tap('kundali-reading-full');
+  expect(detail.text()).toContain(learningReadings(weak, at)[0].narrative!.leadEn);
+  const changed = render(<ReadingFocus {...props} chart={strong} />);
+  expect(changed.text()).not.toContain(example);
+  expect(changed.text()).toContain(learningReadings(strong, at)[0].givesEn[0]);
 });
 
 test('all nine rows open personal details, with the approved reading, explanation and reference available', () => {
