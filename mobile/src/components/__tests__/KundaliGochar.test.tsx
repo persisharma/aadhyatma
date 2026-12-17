@@ -1,0 +1,142 @@
+import React, * as mockReact from 'react';
+import TestRenderer, { act } from 'react-test-renderer';
+import { AppState, Text, View as mockView } from 'react-native';
+import { GitaLanguageProvider, type Lang } from '@/data/gita/language';
+import { computeKundali, type KundaliChart } from '@/panchang/kundali';
+import { birthProfileToInput } from '@/panchang/birthProfiles';
+import { computePersonalGuidance } from '@/panchang/gochar';
+import { KundaliGochar, TransitDetails, GocharTeaser } from '../KundaliGochar';
+import { gocharDate, gocharDegrees } from '../gocharFormat';
+
+let mockFocused = true;
+jest.mock('@react-navigation/native', () => ({
+  useIsFocused: () => mockFocused,
+  useFocusEffect: (cb: () => void) => mockReact.useEffect(cb, [cb]),
+}));
+jest.mock('expo-linear-gradient', () => ({ LinearGradient: mockView }));
+jest.mock('@/utils/runWhenIdle', () => ({
+  runWhenIdle: (cb: () => void) => { cb(); return { cancel() {} }; },
+}));
+
+const chart = computeKundali(birthProfileToInput({ cityId: 'chennai', date: '1966-11-03', time: '11:45' }));
+const child = computeKundali({ ...chart.input, date: new Date('2025-10-21T04:06Z') });
+const at = new Date('2026-12-17T12:00:00+05:30');
+const actions = { onChart: jest.fn(), onPractice: jest.fn(), onTransit: jest.fn(), onDasha: jest.fn() };
+const gochar = (profile: KundaliChart = chart, date: Date = at) => <KundaliGochar chart={profile} at={date} {...actions} />;
+let tree: TestRenderer.ReactTestRenderer;
+function show(node: React.ReactElement, lang: Lang = 'en') {
+  const el = <GitaLanguageProvider initialLang={lang}>{node}</GitaLanguageProvider>;
+  act(() => { if (tree) tree.update(el); else tree = TestRenderer.create(el); });
+}
+function text() {
+  return tree.root.findAllByType(Text).flatMap(t => t.props.children).join(' ');
+}
+function press(id: string) {
+  act(() => tree.root.findByProps({ testID: id }).props.onPress());
+}
+beforeEach(() => {
+  mockFocused = true;
+  jest.useFakeTimers({ now: at });
+  jest.clearAllMocks();
+});
+afterEach(() => {
+  if (tree) act(() => tree.unmount());
+  tree = undefined!;
+  jest.useRealTimers();
+});
+
+test('IST day and degree labels use the day anchor and truncate to minutes', () => {
+  expect(gocharDate(new Date('2026-12-16T18:30Z'), 'en')).toBe('17 Dec 2026 · 06:00 IST');
+  expect(gocharDegrees(29.99999)).toBe('29°59′');
+});
+
+test('Moon-based prompts have inspectable transit evidence and use the practice from the calculated source', () => {
+  show(gochar());
+  expect(text()).toContain('Make space to listen');
+  press('gochar-practice');
+  expect(actions.onPractice).toHaveBeenCalledWith('sun');
+  press('gochar-why');
+  expect(text()).toContain('House 3 · courage and effort');
+  expect(text()).toContain('House 7 · marriage and partnerships');
+  expect(text()).toContain(computePersonalGuidance(chart, at).favourEn);
+  press('gochar-compare');
+  expect(actions.onChart).toHaveBeenCalledWith(true);
+  press('gochar-chart');
+  expect(actions.onChart).toHaveBeenLastCalledWith(false);
+  press('gochar-dasha');
+  expect(actions.onDasha).toHaveBeenCalledTimes(1);
+  press('gochar-sati');
+  act(() => jest.runAllTimers());
+  expect(text()).toContain('3 Jun 2027');
+  show(gochar(child));
+  expect(text()).not.toMatch(/Sade Sati|Make space|practice|Current Dasha|Supportive|Favourable/);
+  expect(text()).toContain('Explore the positions with a parent.');
+});
+
+test('different Moon sign yields different guidance in both Overview and Today', () => {
+  const other = computeKundali({ ...chart.input, date: new Date('1990-03-23T01:00Z') });
+  show(<GocharTeaser chart={other} at={at} onPress={actions.onDasha} />);
+  expect(text()).not.toContain('Make space to listen');
+  press('gochar-teaser');
+  expect(actions.onDasha).toHaveBeenCalledTimes(1);
+  show(gochar(other));
+  expect(text()).not.toContain('Make space to listen');
+  press('gochar-why');
+  expect(text()).toContain(computePersonalGuidance(other, at).pauseEn);
+});
+
+test('nine rows lead to the correct transit, week selection and pending scan reset on edited chart or new IST day', () => {
+  show(gochar());
+  press('gochar-grahas');
+  for (const { graha } of chart.grahas) {
+    press('gochar-transit-' + graha);
+    expect(actions.onTransit).toHaveBeenLastCalledWith(graha);
+  }
+  press('gochar-week');
+  press('gochar-day-5');
+  expect(text()).toContain('Vadha tara');
+  act(() => jest.runOnlyPendingTimers());
+  expect(text()).toContain('Calculating');
+  const edited = computeKundali({ ...chart.input, latitude: 21 });
+  show(gochar(edited));
+  expect(text()).not.toContain('Vadha tara');
+  press('gochar-week');
+  act(() => jest.runAllTimers());
+  expect(text()).toContain('22 Dec 2026');
+  show(gochar({ ...edited }));
+  expect(text()).not.toContain('22 Dec 2026');
+  show(gochar(edited, new Date('2026-12-17T18:30Z')));
+  expect(text()).toContain('18 Dec 2026 · 06:00 IST');
+  expect(text()).not.toContain('22 Dec 2026');
+});
+
+test('a detail compares both origins and hides while practice is focused, and child sees only positions', () => {
+  const detail = (person: KundaliChart) => <TransitDetails chart={person} at={at} graha="mars" onClose={actions.onDasha} onPractice={actions.onPractice} />;
+  show(detail(chart));
+  expect(text()).toContain('19°21′');
+  expect(text()).toContain('12°47′');
+  expect(text()).toContain('House 8 · sudden changes and hidden matters');
+  press('transit-practice');
+  expect(actions.onPractice).toHaveBeenCalledWith('mars');
+  mockFocused = false;
+  show(detail(chart));
+  expect(text()).not.toContain('Mars · Gochar');
+  mockFocused = true;
+  show(detail(chart));
+  expect(text()).toContain('Mars · Gochar');
+  show(detail(child));
+  expect(text()).toContain('12°47′');
+  expect(text()).not.toContain('Explore practices');
+  press('transit-close');
+  expect(actions.onDasha).toHaveBeenCalledTimes(1);
+});
+
+test.each<Lang>(['en', 'hi', 'gu', 'kn', 'mr', 'te'])('the week and nine grahas are navigable in %s', lang => {
+  show(gochar(), lang);
+  press('gochar-grahas');
+  expect(text()).toContain('℞');
+  press('gochar-week');
+  press('gochar-day-6');
+  expect(text()).toContain('23');
+  if (lang !== 'en') expect(text()).not.toMatch(/Today’s Gochar|Moon in the|Upcoming sign changes/);
+});
