@@ -160,11 +160,30 @@ test.each([1, 2])('Kundali with %i saved: Add stays beside the stamp, outside th
   const add = { accessibilityLabel: 'Add another person' };
   expect(row.findByProps(add)).toBeTruthy();
   const names = row.findAllByType(ScrollView);
-  expect(names).toHaveLength(count > 1 ? 1 : 0);
+  expect(names).toHaveLength(1);
+  expect(names[0].props.horizontal).toBe(true);
+  expect(names[0].findAllByProps(add)).toHaveLength(0);
   if (count > 1) {
-    expect(names[0].findAllByProps(add)).toHaveLength(0);
     expect(names[0].findByProps({ accessibilityLabel: 'Show Kundali for Meera' })).toBeTruthy();
   }
+  act(() => tree.unmount());
+});
+
+test.each([
+  { name: 'Radha Krishnan Sharma', label: 'Radha Krishnan Sharma' },
+  { name: '', label: '14 Aug 1992' },
+])('Kundali shows only $label on the chip and keeps identifying details in the picker', async ({ name, label }) => {
+  await addPerson({ ...AARAV, name });
+  const tree = render(kundaliScreen);
+  const select = 'Show Kundali for ' + label;
+  const chip = tree.root.findByProps({ accessibilityLabel: select });
+  expect(chip.findAllByType(Text).map(t => t.props.children)).toEqual([label]);
+  await press(tree, select);
+  const row = tree.root.findByProps({ accessibilityLabel: 'Choose ' + label });
+  expect(row.findAllByType(Text).map(t => t.props.children)).toEqual([
+    label, name ? '14 Aug 1992 · 05:42 · Ujjain' : '05:42 · Ujjain',
+  ]);
+  expect(row.props.accessibilityState.selected).toBe(true);
   act(() => tree.unmount());
 });
 

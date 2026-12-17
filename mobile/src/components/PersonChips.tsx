@@ -20,6 +20,7 @@ import { personLabel, type PersonProfile } from '@/panchang/birthProfiles';
 import { useTheme } from '@/theme/ThemeContext';
 import { contentByLang } from '@/utils/localize';
 import { indicSafeTag, pillTextStyle, scriptTitleFont } from '@/utils/langType';
+import AppIcon from './AppIcon';
 
 const CHIP_FONT_CAP = 1.25;
 
@@ -47,7 +48,7 @@ export default function PersonChips({
   /** Omitted where adding is not reachable from the surface (e.g. Rashifal). */
   onAdd?: () => void;
   canAdd?: boolean;
-  /** Compact active birth stamp for the Kundali results header. */
+  /** Birth details for the active Kundali chip’s accessible value. */
   chartCaption?: string;
   labelHi?: string;
   labelEn?: string;
@@ -64,19 +65,18 @@ export default function PersonChips({
 }) {
   const { colors, typography, spacing, radii } = useTheme();
   const row = React.useRef<ScrollView>(null);
-  const [railWidth, setRailWidth] = React.useState(290);
   React.useEffect(() => {
     if (chartCaption) row.current?.scrollTo?.({ x: 0, animated: false });
   }, [activeId, chartCaption]);
   if (people.length === 0) return null;
-  // The result chip is the only birth stamp. Keep it in view when reopening
-  // a later family member without changing the order in the saved roster.
+  // Bring the selected profile into view without changing the saved order.
   const current = chartCaption && people.find(person => person.id === activeId);
   const visiblePeople = current ? [current, ...people.filter(person => person.id !== activeId)] : people;
 
   const chips = visiblePeople.map((person) => {
     const label = personLabel(person);
     const selected = person.id === activeId;
+    const showPicker = selected && !!current;
     return (
       <Pressable
         key={person.id}
@@ -88,27 +88,31 @@ export default function PersonChips({
         accessibilityValue={selected && chartCaption ? { text: chartCaption } : undefined}
         style={({ pressed }) => [
           styles.chip,
-          selected && chartCaption ? styles.stamp : null,
-          current && people.length > 1 ? { maxWidth: Math.min(selected ? 290 : 220, railWidth) } : null,
+          !current && styles.bounded,
+          showPicker && styles.stamp,
           {
             borderColor: selected ? colors.saffronDeep : colors.divider,
-            backgroundColor: selected ? colors.saffronTint : colors.parchmentSoft,
+            backgroundColor: showPicker ? colors.saffronDeep : selected ? colors.saffronTint : colors.parchmentSoft,
             borderRadius: radii.pill,
           },
           pressed && { opacity: 0.7 },
         ]}
       >
+        {showPicker && <View style={[styles.medallion, { backgroundColor: colors.darshanBead }]}>
+          <AppIcon name="family" size={18} color={colors.saffronDeep} weight="fill" />
+        </View>}
         <Text
-          numberOfLines={selected && chartCaption ? undefined : 1}
+          numberOfLines={1}
           maxFontSizeMultiplier={CHIP_FONT_CAP}
           style={{
-            color: selected ? colors.saffronDeep : colors.inkSoft,
+            color: showPicker ? colors.brandIvory : selected ? colors.saffronDeep : colors.inkSoft,
             fontFamily: scriptTitleFont(lang, typography.cardHindi.fontFamily),
-            fontSize: 14,
+            fontSize: showPicker ? 16 : 14,
           }}
         >
-          {selected && chartCaption ? (person.name?.trim() ? label + ' · ' + chartCaption : chartCaption) + '  ⌄' : label}
+          {label}
         </Text>
+        {showPicker && <AppIcon name="caretDown" size={16} color={colors.brandIvory} />}
       </Pressable>
     );
   });
@@ -120,6 +124,7 @@ export default function PersonChips({
       style={({ pressed }) => [
         styles.chip,
         styles.addChip,
+        styles.bounded,
         {
           borderColor: colors.divider,
           backgroundColor: colors.cardSurface,
@@ -141,16 +146,15 @@ export default function PersonChips({
     </Pressable>
   ) : null;
 
-  // Keep Add in view even when the birth stamp needs two lines. Only the
-  // saved names scroll in a result. Measure their viewport after Add is laid
-  // out so the active person's full time and city remain readable.
+  // Allow even one long name to scroll at its natural width. Add stays
+  // beside the viewport so a large family never pushes it out of reach.
   const rail = (
     <ScrollView
       ref={row}
       horizontal
       showsHorizontalScrollIndicator={false}
-      onLayout={current ? event => setRailWidth(event.nativeEvent.layout.width) : undefined}
-      contentContainerStyle={[styles.row, { paddingRight: spacing.xxl }]}
+      style={current ? styles.names : undefined}
+      contentContainerStyle={[styles.row, !current && { paddingRight: spacing.xxl }]}
       keyboardShouldPersistTaps="handled"
     >
       {chips}
@@ -191,7 +195,7 @@ export default function PersonChips({
       </View>}
       {current ? (
         <View testID="kundali-stamp-row" style={styles.row}>
-          {people.length === 1 ? chips : rail}
+          {rail}
           {add}
         </View>
       ) : rail}
@@ -223,9 +227,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 16,
     borderWidth: 1,
-    maxWidth: 220,
   },
-  stamp: { maxWidth: 290, flexShrink: 1, paddingVertical: 6 },
+  bounded: { maxWidth: 220 },
+  names: { flexGrow: 0, flexShrink: 1 },
+  stamp: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingLeft: 7, paddingRight: 13, paddingVertical: 5 },
+  medallion: { width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   addChip: { borderStyle: 'dashed' },
   full: { fontSize: 11, lineHeight: 16, marginTop: 6 },
 });

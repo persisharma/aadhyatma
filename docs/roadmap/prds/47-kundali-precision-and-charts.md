@@ -64,6 +64,7 @@ The approved preview used the synthetic Chennai profile for 3 November 1966 at 1
 - [x] Restore the active birth stamp’s saved-person picker and hide Share and Edit on Gochar. Verify a rejected selection preserves the active chart and permits retry.
 - [x] Bound a cold ingress chunk to 16 longitude evaluations at most, check cancellation on tab exit and suspend the Dasha refresh timer while inactive. Test the first foreground refresh.
 - [x] Keep Add visible at 320 dp and 1.3 system font scale. Open a blank form, leave without saving and reopen the same chart. Test the separate Add control for one and multiple saved profiles.
+- [x] **17 December switcher revision.** Show the saved name or a birth-date fallback in the result chip. Show the full details and selected state in the picker. Keep people and tabs on one line each with horizontal scrolling and a fixed Add action. Reveal the selected tab after a linked action or resize.
 - [x] Profile Android chart entry on the same release emulator before and after changing the diagram renderer. Compare North, South, transit marks, the wheel and house taps. Inspect frame times, memory and ANR logs during rapid tab changes. Physical device verification stays open.
 - [ ] Complete native acceptance on both platforms, including enlarged system type, assistive technologies, compact screens, family switching, offline restart and failure paths.
 - [ ] Finish the near-boundary text and report audit for every language. Confirm the saved Saturn placement remains Meena when illustrating adjacent Kumbha.

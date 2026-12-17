@@ -16,6 +16,7 @@ import { fontFamilies } from '@/theme/typography';
 import { personLabel, type PersonProfile } from '@/panchang/birthProfiles';
 import { scriptTitleFont, titleLeading } from '@/utils/langType';
 import { pick, verseLinesByLang } from '@/utils/localize';
+import AppIcon from './AppIcon';
 import KundaliArtwork from './KundaliArtwork';
 import { CalculationDetails, Relationship, useReadingUI } from './KundaliLearning';
 import { readingExamples } from './kundaliReadingExamples';
@@ -265,7 +266,7 @@ export function ChartPeopleSheet({ people, activeId, caption, onSelect, close, e
   error: string;
   switching: boolean;
   activeId: string;
-  caption: (person: PersonProfile) => string;
+  caption: (person: PersonProfile, includeDate: boolean) => string;
   onSelect: (id: string) => void;
   close: () => void;
 }) {
@@ -274,22 +275,30 @@ export function ChartPeopleSheet({ people, activeId, caption, onSelect, close, e
     en: 'Whose chart', hi: 'किसकी कुंडली', gu: 'કોની કુંડળી', kn: 'ಯಾರ ಕುಂಡಲಿ',
     mr: 'कोणाची कुंडली', te: 'ఎవరి జాతకం',
   });
-  return <Sheet ui={ui} title={title} close={close}>
+  return <Sheet ui={ui} title={title} close={close}
+    icon={<View style={[s.peopleIcon, { backgroundColor: ui.colors.saffronTint }]}>
+      <AppIcon name="family" weight="duotone" color={ui.colors.saffronDeep} size={25} />
+    </View>}>
     {!!error && <Text accessibilityRole="alert" style={ui.body}>{error}</Text>}
     <View style={s.panel}>
       {people.map((person, i) => {
         const selected = person.id === activeId;
-        const detail = caption(person);
+        const label = personLabel(person);
+        const detail = caption(person, !!person.name?.trim());
         return <Pressable key={person.id} accessibilityRole="button"
-          accessibilityLabel={`Choose ${personLabel(person)}`} accessibilityValue={{ text: detail }}
+          accessibilityLabel={`Choose ${label}`} accessibilityValue={{ text: detail }}
           disabled={switching} accessibilityState={{ selected, disabled: switching }}
-          style={[s.row, s.choice, i > 0 && s.divider]}
+          style={({ pressed }) => [s.row, s.person, i > 0 && s.divider,
+            (selected || pressed) && { backgroundColor: ui.colors.saffronTint }]}
           onPress={() => selected ? close() : onSelect(person.id)}>
           <View style={s.fill}>
-            {!!person.name?.trim() && <Text style={ui.value}>{person.name.trim()}</Text>}
-            <Text style={ui.body}>{detail}</Text>
+            <Text style={[ui.value, selected && { color: ui.colors.saffronDeep }]}>{label}</Text>
+            <Text style={[ui.small, { color: ui.colors.inkMuted }]}>{detail}</Text>
           </View>
-          {selected && <Text style={ui.label}>✓</Text>}
+          <View style={[s.selection, { borderColor: selected ? ui.colors.saffronDeep : ui.colors.darshanBorder,
+            backgroundColor: selected ? ui.colors.saffronDeep : ui.colors.cardSurface }]}>
+            {selected && <AppIcon name="check" size={17} color={ui.colors.brandIvory} />}
+          </View>
         </Pressable>;
       })}
     </View>
@@ -525,6 +534,9 @@ const s = StyleSheet.create({
   empty: { paddingVertical: 12 },
   vow: { marginVertical: 10, gap: 13 },
   choices: { marginTop: 6 },
+  peopleIcon: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
+  person: { paddingHorizontal: 15, paddingVertical: 12, minHeight: 56 },
+  selection: { width: 24, height: 24, borderRadius: 12, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
   choice: { paddingHorizontal: 15, paddingVertical: 16, gap: 12 },
   overlay: { flex: 1, backgroundColor: 'rgba(46,26,12,0.45)', justifyContent: 'flex-end' },
   sheet: { maxHeight: '88%', backgroundColor: '#FBF0D1', borderTopLeftRadius: 28, borderTopRightRadius: 28 },

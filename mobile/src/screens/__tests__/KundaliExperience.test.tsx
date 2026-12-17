@@ -329,6 +329,36 @@ test('Kundali result leads with plain-language insights and exposes all expert t
   assert.ok(textOf(tree).includes('Review it before sharing'));
 });
 
+test('compact Kundali tabs stay on one scrollable line and reveal a linked Gochar tab', () => {
+  const native = jest.requireActual<typeof import('react-native')>('react-native');
+  const dimensions = jest.spyOn(native, 'useWindowDimensions').mockReturnValue({ width: 320, height: 640, scale: 2, fontScale: 1.8 });
+  try {
+    const tree = render(<KundaliScreen navigation={mockNavigation as any} route={{ key: 'tabs', name: 'Kundali' } as any} />);
+    const rail = tree.root.findByProps({ testID: 'kundali-result-tabs' });
+    expect(rail.props.horizontal).toBe(true);
+    const tab = (id: string) => tree.root.findByProps({ testID: 'kundali-tab-' + id });
+    const scrollTo = jest.spyOn(rail.instance, 'scrollTo');
+    const layout = (x: number, width: number) => ({ nativeEvent: { layout: { x, width } } });
+    act(() => {
+      rail.props.onLayout(layout(0, 280));
+      rail.props.onContentSizeChange(430, 48);
+      tab('overview').props.onLayout(layout(0, 100));
+      tab('gochar').props.onLayout(layout(340, 90));
+    });
+    expect(StyleSheet.flatten(tab('gochar').props.style).flexShrink).toBe(0);
+    // The native mock shares scrollTo across the outer page and both horizontal rows.
+    scrollTo.mockClear();
+    act(() => tree.root.findByProps({ testID: 'gochar-teaser' }).props.onPress());
+    expect(scrollTo).toHaveBeenCalledWith({ x: 150, animated: false });
+    scrollTo.mockClear();
+    act(() => rail.props.onLayout(layout(0, 320)));
+    expect(scrollTo).toHaveBeenCalledWith({ x: 110, animated: false });
+    scrollTo.mockClear();
+    act(() => tab('overview').props.onPress());
+    expect(scrollTo).toHaveBeenCalledWith({ x: 0, animated: false });
+  } finally { dimensions.mockRestore(); }
+});
+
 test('compact enlarged-text Dasha keeps both progress captions within the card', () => {
   const native = jest.requireActual<typeof import('react-native')>('react-native');
   const dimensions = jest.spyOn(native, 'useWindowDimensions').mockReturnValue({ width: 320, height: 640, scale: 2, fontScale: 1.8 });

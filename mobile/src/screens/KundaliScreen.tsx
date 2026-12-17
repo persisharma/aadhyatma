@@ -117,6 +117,33 @@ function formatPeriodDate(date: Date): string {
   }).format(date);
 }
 
+// Keep the selected tab visible after an in-page link, a profile change or
+// a resize. Measure native labels instead of guessing widths by language.
+// No scroll listener or per-frame React state is needed.
+function useResultTabScroll(active: KundaliResultTab) {
+  const ref = useRef<ScrollView>(null);
+  const viewport = useRef(0);
+  const content = useRef(0);
+  const positions = useRef<Partial<Record<KundaliResultTab, { x: number; width: number }>>>({});
+  const reveal = React.useCallback(() => {
+    const item = positions.current[active];
+    if (!item || !viewport.current || !content.current) return;
+    const centre = item.x + (item.width - viewport.current) / 2;
+    const x = Math.max(0, Math.min(centre, content.current - viewport.current));
+    ref.current?.scrollTo({ x, animated: false });
+  }, [active]);
+  React.useLayoutEffect(reveal, [reveal]);
+  return {
+    ref,
+    resize(width: number) { viewport.current = width; reveal(); },
+    measureContent(width: number) { content.current = width; reveal(); },
+    measure(id: KundaliResultTab, layout: { x: number; width: number }) {
+      positions.current[id] = layout;
+      if (id === active) reveal();
+    },
+  };
+}
+
 function formatBirthDate(value: string): string {
   return new Intl.DateTimeFormat('en-IN', {
     timeZone: 'UTC',
@@ -177,9 +204,9 @@ export default function KundaliScreen({ navigation, route }: Props) {
   const [cityPickerVisible, setCityPickerVisible] = useState(false);
   const [choosingPerson, setChoosingPerson] = useState(false);
   const [switchingPerson, setSwitchingPerson] = useState(false);
-  const chartCaption = (person: BirthProfile) => {
+  const chartCaption = (person: BirthProfile, includeDate = true) => {
     const place = birthCity(person);
-    return [formatBirthDate(person.date), formatBirthTime(person.time),
+    return [includeDate && formatBirthDate(person.date), formatBirthTime(person.time),
       place && contentByLang(lang, place.nameHi, place.nameEn)].filter(Boolean).join(' · ');
   };
   const [shareVisible, setShareVisible] = useState(false);
@@ -934,6 +961,7 @@ function KundaliResult({
   const { factor } = useFontScale();
   const { width, fontScale } = useWindowDimensions();
   const compact = width < 360 || factor > 1 || fontScale > 1.2;
+  const tabs = useResultTabScroll(activeTab);
   const resultStyles = useMemo(() => Object.fromEntries(Object.entries(styles).map(([key, value]) => {
     const item: Record<string, unknown> = { ...StyleSheet.flatten(value) };
     if ('fontSize' in item && typeof item.fontSize === 'number') item.fontSize *= factor;
@@ -991,36 +1019,43 @@ function KundaliResult({
     : [];
   return (
     <>
-      <View
-        accessibilityRole="tablist"
-        style={[
-          resultStyles.resultTabs,
-          compact && { flexWrap: 'wrap', gap: 4 },
-          { backgroundColor: colors.parchmentSoft, borderColor: colors.divider, borderRadius: compact ? radii.lg : radii.pill },
-        ]}
-      >
-        {RESULT_TABS.map((tab) => {
-          const selected = activeTab === tab.id;
-          return (
-            <Pressable
-              key={tab.id}
-              testID={`kundali-tab-${tab.id}`}
-              onPress={() => switchTab(tab.id)}
-              accessibilityRole="tab"
-              accessibilityState={{ selected }}
-              accessibilityLabel={`${tab.en} tab`}
-              style={[
-                resultStyles.resultTab,
-                compact && { flexBasis: '30%', flexGrow: 1, flexShrink: 0 },
-                selected && { backgroundColor: colors.saffronTint, borderRadius: radii.pill },
-              ]}
-            >
-              <Text style={[resultStyles.resultTabText, { color: selected ? colors.saffronDeep : colors.inkMuted }]}>
-                {contentByLang(lang, tab.hi, tab.en)}
-              </Text>
-            </Pressable>
-          );
-        })}
+      <View style={[resultStyles.resultTabs, {
+        backgroundColor: colors.parchmentSoft, borderColor: colors.divider, borderRadius: radii.pill,
+      }]}>
+        <ScrollView
+          ref={tabs.ref}
+          testID="kundali-result-tabs"
+          accessibilityRole="tablist"
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+          contentContainerStyle={styles.tabRow}
+          onLayout={event => tabs.resize(event.nativeEvent.layout.width)}
+          onContentSizeChange={tabs.measureContent}
+        >
+          {RESULT_TABS.map((tab) => {
+            const selected = activeTab === tab.id;
+            return (
+              <Pressable
+                key={tab.id}
+                testID={`kundali-tab-${tab.id}`}
+                onLayout={event => tabs.measure(tab.id, event.nativeEvent.layout)}
+                onPress={() => switchTab(tab.id)}
+                accessibilityRole="tab"
+                accessibilityState={{ selected }}
+                accessibilityLabel={`${tab.en} tab`}
+                style={[
+                  resultStyles.resultTab,
+                  selected && { backgroundColor: colors.saffronTint, borderRadius: radii.pill },
+                ]}
+              >
+                <Text style={[resultStyles.resultTabText, { color: selected ? colors.saffronDeep : colors.inkMuted }]}>
+                  {contentByLang(lang, tab.hi, tab.en)}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </ScrollView>
       </View>
 
       {activeTab === 'overview' && (
@@ -1845,8 +1880,9 @@ const styles = StyleSheet.create({
   primaryButton: { minHeight: 50, marginTop: 18, alignItems: 'center', justifyContent: 'center' },
   primaryButtonText: { fontFamily: fontFamilies.interSemiBold, fontSize: 14 },
   secondaryAction: { minHeight: 44, alignItems: 'center', justifyContent: 'center', marginTop: 10 },
-  resultTabs: { flexDirection: 'row', padding: 3, borderWidth: 1, marginVertical: 12 },
-  resultTab: { flexGrow: 1, flexShrink: 1, minHeight: 44, paddingHorizontal: 4, paddingVertical: 7, alignItems: 'center', justifyContent: 'center' },
+  resultTabs: { padding: 3, borderWidth: 1, marginVertical: 12, overflow: 'hidden' },
+  tabRow: { flexGrow: 1, flexDirection: 'row' },
+  resultTab: { flexGrow: 1, flexShrink: 0, minWidth: 44, minHeight: 44, paddingHorizontal: 9, paddingVertical: 7, alignItems: 'center', justifyContent: 'center' },
   resultTabText: { fontFamily: fontFamilies.interSemiBold, fontSize: 12 },
   sectionIntro: { marginBottom: 14 },
   chartCard: { borderWidth: 1, padding: 13 },
