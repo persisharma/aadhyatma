@@ -10,7 +10,7 @@
 import React from 'react';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import TestRenderer, { act } from 'react-test-renderer';
-import { Alert, Text, type AlertButton } from 'react-native';
+import { Alert, ScrollView, Text, type AlertButton } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { FontScaleProvider } from '@/contexts/FontScaleContext';
@@ -149,6 +149,22 @@ test('Kundali: the switcher lists every saved person and moves the chart between
   const body = textOf(tree);
   expect(body).toContain('Aarav');
   expect(body).toContain(moonSign(AARAV));
+  act(() => tree.unmount());
+});
+
+test.each([1, 2])('Kundali with %i saved: Add stays beside the stamp, outside the scrolling names', async count => {
+  await addPerson(AARAV);
+  if (count > 1) await addPerson(MEERA);
+  const tree = render(kundaliScreen);
+  const row = tree.root.findByProps({ testID: 'kundali-stamp-row' });
+  const add = { accessibilityLabel: 'Add another person' };
+  expect(row.findByProps(add)).toBeTruthy();
+  const names = row.findAllByType(ScrollView);
+  expect(names).toHaveLength(count > 1 ? 1 : 0);
+  if (count > 1) {
+    expect(names[0].findAllByProps(add)).toHaveLength(0);
+    expect(names[0].findByProps({ accessibilityLabel: 'Show Kundali for Meera' })).toBeTruthy();
+  }
   act(() => tree.unmount());
 });
 
