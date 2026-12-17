@@ -166,8 +166,28 @@ export async function readAccountMedia({
   return [...records.values()];
 }
 
-// Cloudflare KV through its REST API. The main-only Actions job serializes runs,
-// so the last write wins without a conditional update.
+// The publisher's view of the feed namespace, over any `get` (undefined when
+// the key is absent) and `put`. Runs are serialized, so the last write wins.
+export function createFeedStore({ get, put }) {
+  return {
+    get,
+    async readNextMetaSync() {
+      const raw = await get(RATE_KEY);
+      if (raw === undefined) return 0;
+      const value = Number(raw);
+      if (!Number.isSafeInteger(value) || value <= 0 || value > 8_640_000_000_000_000) {
+        throw new Error('Cloudflare Meta rate state is invalid');
+      }
+      return value;
+    },
+    writeNextMetaSync: until => put(RATE_KEY, String(until)),
+    readToken: () => get(TOKEN_KEY),
+    writeToken: sealed => put(TOKEN_KEY, sealed),
+    publish: snapshot => put(INSTAGRAM_FEED_KEY, encodeSnapshot(snapshot)),
+  };
+}
+
+// Cloudflare KV through its REST API, for manual runs from GitHub Actions.
 export function createCloudflareStore({ accountId, namespaceId, token, fetcher = fetch }) {
   if (!/^[0-9a-f]{32}$/.test(accountId ?? '') || !/^[0-9a-f]{32}$/.test(namespaceId ?? '') || !token) {
     throw new Error('Set the Cloudflare account ID, KV namespace ID and API token');
@@ -198,22 +218,7 @@ export function createCloudflareStore({ accountId, namespaceId, token, fetcher =
     if (!response.ok) throw new Error(`Cloudflare KV write returned HTTP ${response.status}`);
   };
 
-  return {
-    get,
-    async readNextMetaSync() {
-      const raw = await get(RATE_KEY);
-      if (raw === undefined) return 0;
-      const value = Number(raw);
-      if (!Number.isSafeInteger(value) || value <= 0 || value > 8_640_000_000_000_000) {
-        throw new Error('Cloudflare Meta rate state is invalid');
-      }
-      return value;
-    },
-    writeNextMetaSync: until => put(RATE_KEY, String(until)),
-    readToken: () => get(TOKEN_KEY),
-    writeToken: sealed => put(TOKEN_KEY, sealed),
-    publish: snapshot => put(INSTAGRAM_FEED_KEY, encodeSnapshot(snapshot)),
-  };
+  return createFeedStore({ get, put });
 }
 
 export async function runPublisher(store, env, fetcher = fetch) {

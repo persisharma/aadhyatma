@@ -42,7 +42,7 @@ Allow up to about a minute and a half for Cloudflare KV propagation and the Work
 ## Sync and Cloudflare delivery
 
 1. Connect the verified `@vedansh.app` account once with Meta's Instagram Login and the basic media-read permission. The [account setup notes](../../marketing/instagram/account-setup.md#12-is-it-a-professional-account---yes-creator) record a Creator account. Obtain and maintain the token outside the mobile app. Verify the account ID and read a real post and reel before enabling the feature.
-2. Use a scheduled GitHub Actions job to check for new media about every 30 minutes. This is a target cadence and scheduled runs can be delayed. Choose the newest publicly shared item by publish time. Validate canonical Instagram post and reel URLs. Check how the live API treats trial reels and their publish times after being shared with everyone. Use operator confirmation for reels with unverified public status until the account check establishes a reliable rule.
+2. Check for new media every 30 minutes from the feed Worker's own cron trigger. GitHub's scheduler ran a half-hourly job only every 6 to 20 hours (14 to 17 Dec 2026), longer than the app's two-hour freshness limit, so GitHub Actions is kept only for a manual sync or clear. Choose the newest publicly shared item by publish time. Validate canonical Instagram post and reel URLs. Check how the live API treats trial reels and their publish times after being shared with everyone. Use operator confirmation for reels with unverified public status until the account check establishes a reliable rule.
 3. Publish a small versioned snapshot to a Cloudflare KV namespace for a dedicated read-only JSON route served by a Cloudflare Worker. A snapshot has a last-verified time and at most one item with its media ID, kind, permalink and timing. Include a vetted thumbnail URL when available and within the value limit. Keep the account token and configuration private and give the sync job access only to the feed store. Support clearing the card from the snapshot.
 4. Refresh the snapshot in the app after Home renders and when the app returns to the foreground, with a cache interval and one in-flight request. Set a two-hour limit on displaying the last verified snapshot after sync failures and enforce the 48-hour item expiry separately. Remember tapped and dismissed IDs locally for the display window to avoid reviving an item if the latest post is removed. App users open the link using their existing Instagram or browser session.
 
@@ -84,6 +84,19 @@ On the Workers Free plan the account gets 100,000 Worker requests and 100,000 KV
 The sync uses the same 48-hour cutoff as Home. A recent owner-confirmed reel can be looked up by ID if it was created outside the account-media window. Meta's timestamp is the media creation time. In `verified-account-media` mode a reel is public only when Meta reports `is_shared_to_feed` as `true`; an owner confirmation still overrides it. On 14 Dec 2026 the account's 22 most recent items were compared with the public Reels tab: all 10 reels on the tab reported `true`, and all 8 reels absent from it, including a logged trial, reported `false`. A trial promoted to everyone reported `true` and keeps its creation time, so it shows only for what is left of its 48 hours. Repeat this comparison if a trial reel ever appears on Home, and fall back to `confirmed-only` meanwhile. Photos and carousels continue to sync automatically in both modes.
 
 After verifying the fixture and the live JSON response, set `EXPO_PUBLIC_INSTAGRAM_FEED_URL` to that exact HTTPS route in the intended app build or update environment. A missing URL leaves the mobile card disabled. Use the [Cloudflare KV switch](#switch-the-entire-home-banner-on-or-off) for day-to-day control. The workflow's optional `clear` mode empties the snapshot without changing the switch.
+
+### Where the sync runs
+
+The Worker in [feed-worker.mjs](../../scripts/instagram/feed-worker.mjs) runs the publisher on the cron trigger `*/30 * * * *` set in [wrangler.toml](../../scripts/instagram/wrangler.toml), reading and writing its KV binding directly. Account ID, API version and reel mode are `[vars]` in wrangler.toml; an owner confirmation (`INSTAGRAM_PUBLIC_REELS`) goes there too and needs a deploy. The two secrets are Worker secrets:
+
+```sh
+cd scripts/instagram
+npx wrangler@4 secret put INSTAGRAM_ACCESS_TOKEN
+npx wrangler@4 secret put INSTAGRAM_TOKEN_KEY
+npx wrangler@4 deploy
+```
+
+Keep `INSTAGRAM_TOKEN_KEY` and `INSTAGRAM_ACCESS_TOKEN` identical in the Worker and in the GitHub `instagram-feed` environment, so a manual GitHub run can read the token the Worker renewed. The Workers runtime rejects `redirect: 'error'`, so the Worker fetches with `redirect: 'manual'`; a redirect still fails the sync. A failed sync fails the cron invocation, visible under the Worker's Logs in the Cloudflare dashboard. The GitHub settings in the table above apply only to manual runs of the [Instagram Home Feed](../../.github/workflows/instagram-feed.yml) workflow.
 
 ### Token renewal
 

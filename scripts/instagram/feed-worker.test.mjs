@@ -4,7 +4,7 @@ import {
   INSTAGRAM_FEED_KEY, INSTAGRAM_FEED_MAX_AGE_MS, INSTAGRAM_FEED_PATH, parseInstagramSnapshot,
 } from '../../mobile/src/social/instagramFeedContract.ts';
 import { checkFeed } from './check-feed.mjs';
-import worker, { createFeedHandler } from './feed-worker.mjs';
+import worker, { createFeedHandler, createSyncHandler } from './feed-worker.mjs';
 import { BANNER_ENABLED_KEY } from './publish.mjs';
 
 const HOLDOUT_KEY = 'home-social-holdouts-v1';
@@ -27,6 +27,9 @@ function fakeFeed() {
     }
     state.reads.push(...key);
     return new Map(key.map(name => [name, keys.get(name) ?? null]));
+  }, put: async (key, value) => {
+    if (state.fail) throw new Error('write unavailable');
+    keys.set(key, value);
   } } };
   return state;
 }
@@ -155,4 +158,42 @@ test('probe rejects wrong paths, credentials, cacheable responses and service er
   }
   await assert.rejects(checkFeed(url, 'hidden', () => new Response(null, { status: 204 })), /no-store/);
   await assert.rejects(checkFeed(url, 'visible', () => new Response(null, { status: 503 })), /503/);
+});
+
+test('the Worker cron syncs Instagram into the same KV namespace it serves from', async () => {
+  const feed = fakeFeed();
+  const env = { ...feed.env, INSTAGRAM_ACCOUNT_ID: '999', INSTAGRAM_API_VERSION: 'v26.0', INSTAGRAM_ACCESS_TOKEN: 'fixture' };
+  let calls = 0;
+  let status = 200;
+  const published = new Date(Date.now() - 60_000).toISOString();
+  const sync = createSyncHandler(async (target, options) => {
+    calls += 1;
+    assert.equal(target.origin, 'https://graph.instagram.com');
+    assert.equal(options.headers.Authorization, 'Bearer fixture');
+    if (status !== 200) return new Response(null, { status });
+    return Response.json(target.pathname.endsWith('/me') ? { id: '999', username: 'vedansh.app' } : { data: [{
+      id: '100', media_type: 'IMAGE', timestamp: published, permalink: 'https://www.instagram.com/p/publicPost/',
+    }] });
+  });
+
+  await sync({}, env);
+  assert.equal(calls, 0);
+  assert.equal(feed.keys.has(INSTAGRAM_FEED_KEY), false);
+
+  feed.keys.set(BANNER_ENABLED_KEY, 'true');
+  await sync({}, env);
+  assert.equal(calls, 2);
+  assert.equal(parseInstagramSnapshot(feed.keys.get(INSTAGRAM_FEED_KEY))?.item?.id, '100');
+  assert.equal((await createFeedHandler({ memoMs: 0 })(new Request(url), feed.env)).status, 200);
+
+  // The 25-minute reservation written by the first run defers the second.
+  await sync({}, env);
+  assert.equal(calls, 2);
+
+  feed.keys.delete('instagram-meta-next-sync-v1');
+  const before = feed.keys.get(INSTAGRAM_FEED_KEY);
+  status = 500;
+  await assert.rejects(sync({}, env), error => error.message === 'Instagram API returned HTTP 500');
+  assert.equal(feed.keys.get(INSTAGRAM_FEED_KEY), before);
+  assert.equal(typeof worker.scheduled, 'function');
 });

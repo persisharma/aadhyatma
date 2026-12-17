@@ -1,5 +1,8 @@
-// Cloudflare Worker for the Home Instagram feed. It reads one KV namespace
-// (binding FEED) and never contacts Meta. Deploy with wrangler.toml beside it.
+// Cloudflare Worker for the Home Instagram feed. Requests are answered from one
+// KV namespace (binding FEED) and never contact Meta. Its cron trigger runs the
+// publisher, the only caller of Meta. Deploy with wrangler.toml beside it.
+import { createFeedStore, runPublisher } from './publish.mjs';
+
 const PATH = '/mobile/social/instagram-latest.json';
 const ENABLED_KEY = 'home-social-banner-enabled';
 const SNAPSHOT_KEY = 'instagram-latest-v1';
@@ -53,4 +56,26 @@ export function createFeedHandler({ clock = Date.now, memoMs = MEMO_MS } = {}) {
   };
 }
 
-export default { fetch: createFeedHandler() };
+// GitHub's scheduler ran the half-hourly sync only every 6 to 20 hours, longer
+// than the app's two-hour freshness limit, so the sync runs here instead.
+// Workers reject `redirect: 'error'`. 'manual' hands back the 3xx unfollowed,
+// which the publisher already treats as a failed request.
+const fetchWithoutRedirects = (input, init) => fetch(input, { ...init, redirect: 'manual' });
+
+export function createSyncHandler(fetcher = fetchWithoutRedirects) {
+  return async function handleSync(_event, env) {
+    const store = createFeedStore({
+      get: async key => (await env.FEED.get(key)) ?? undefined,
+      put: (key, value) => env.FEED.put(key, value),
+    });
+    try {
+      await runPublisher(store, env, fetcher);
+    } catch (error) {
+      // The publisher throws only safe messages. Log it and fail the invocation.
+      console.error(error instanceof Error ? error.message : 'Instagram sync failed');
+      throw error;
+    }
+  };
+}
+
+export default { fetch: createFeedHandler(), scheduled: createSyncHandler() };

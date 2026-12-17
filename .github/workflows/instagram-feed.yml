@@ -1,8 +1,8 @@
 name: Instagram Home Feed
 
 on:
-  schedule:
-    - cron: '11,41 * * * *'
+  # The half-hourly sync runs on the Worker's cron trigger. This job is for a
+  # manual sync or clear.
   workflow_dispatch:
     inputs:
       mode:
