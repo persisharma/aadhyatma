@@ -190,7 +190,7 @@ appId: com.prashantsharma.vedansh
     id: "kundali-generate-button"
 - waitForAnimationToEnd
 - extendedWaitUntil:
-    visible: "Kundali result"
+    visible: { id: kundali-tab-overview }
     timeout: 60000
 
 # With one person saved the switcher appears, so adding a second is discoverable
@@ -258,7 +258,7 @@ appId: com.prashantsharma.vedansh
     id: "kundali-generate-button"
 - waitForAnimationToEnd
 - extendedWaitUntil:
-    visible: "Kundali result"
+    visible: { id: kundali-tab-overview }
     timeout: 60000
 
 # Both people are saved; the newest is the one being read.

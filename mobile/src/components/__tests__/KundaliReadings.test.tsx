@@ -3,6 +3,10 @@ import TestRenderer, { act } from 'react-test-renderer';
 import * as Native from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { GitaLanguageProvider, type Lang } from '@/data/gita/language';
+import { getAshtakam } from '@/data/ashtakam';
+import { getChalisa } from '@/data/chalisaRegistry';
+import { getKavacham } from '@/data/kavacham';
+import { vishnuSahasranamaChaptersManifest } from '@/data/vishnu-sahasranama';
 import { GRAHA_BEEJ_JAPA_ID } from '@/data/japam/grahaBeej';
 import { GRAHA_UPAY } from '@/panchang/grahaReadingContent';
 import { GRAHA_ORDER, computeWholeSignHouses, getCurrentDasha, houseForRashi } from '@/panchang/kundali';
@@ -115,8 +119,16 @@ test.each(GRAHA_ORDER)('%s opens only the chosen practice, subject to the review
   expect(props.onEntry).toHaveBeenCalledWith(GRAHA_BEEJ_JAPA_ID[graha]);
   ui.tap('kundali-choice-paath');
   expect(ui.text()).not.toContain(upay.mantraHi);
-  if (graha === 'jupiter') expect(ui.text()).toContain('Choose a chapter');
-  else expect(ui.text()).toContain('verse');
+  const id = upay.practiceSourceId;
+  if (id === 'vishnu-sahasranama') {
+    expect(ui.text()).toContain('Choose a chapter');
+    expect(ui.text()).toContain(`${vishnuSahasranamaChaptersManifest.length} chapters`);
+  } else {
+    const reader = id.endsWith('-chalisa') ? getChalisa(id)
+      : id.endsWith('-kavacham') ? getKavacham(id) : getAshtakam(id);
+    expect(reader.id).toBe(id);
+    expect(ui.text()).toContain(reader.verses[0].lines.join('\n'));
+  }
   ui.tap('kundali-choice-open');
   expect(props.onEntry).toHaveBeenLastCalledWith(upay.practiceSourceId);
   ui.tap('kundali-choice-daan');
@@ -129,6 +141,23 @@ test.each(GRAHA_ORDER)('%s opens only the chosen practice, subject to the review
   ui.tap('kundali-choice-open');
   expect(props.onDaan).toHaveBeenCalledTimes(1);
   expect(props.onEntry).toHaveBeenCalledTimes(2);
+});
+
+test('dismissing a practice via Android Back leaves the choices available and opens nothing', () => {
+  const ui = render(<PracticeChoices {...props} />);
+  ui.tap('kundali-choice-daan');
+  act(() => { ui.root.root.findByType(Native.Modal).props.onRequestClose(); });
+  expect(ui.root.root.findAllByType(Native.Modal)).toHaveLength(0);
+  expect(props.onDaan).not.toHaveBeenCalled();
+  ui.tap('kundali-choice-seva');
+  expect(ui.text()).toContain(GRAHA_UPAY.sun.sevaEn);
+});
+
+test('no current period does not offer a stale Dasha reading', () => {
+  const ui = render(<ReadingFocus {...props} chart={{ ...chart, vimshottari: [] }} />);
+  expect(ui.text()).not.toContain('Current Dasha');
+  ui.tap('kundali-focus-relationships');
+  expect(ui.text()).toContain('Moon');
 });
 
 test('no personal reading, practices or placement advice for a child even on a stale detail route', () => {

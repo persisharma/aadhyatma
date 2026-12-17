@@ -1,7 +1,7 @@
 # PRD-47 — Kundali precision, Rashis and chart views
 
 **Draft · 16 December 2026 · baseline main `2d8f8200d`**
-**Current milestone** — Phase 0. All three seeded D1 comparisons pass. See the boundary decision below for remaining uncertainty within a crossing minute. Keep release and advancement pending final verification. This document owns scope, acceptance and progress across sessions. Later milestones are proposed. No release or change to default readings is implied.
+**Current milestone** — Phase 1 and the approved v4 Gochar comparison (17 December 2026). All three seeded D1 comparisons pass. See the boundary decision below for remaining uncertainty within a crossing minute. Keep release and advancement pending final verification. This document owns scope, acceptance and progress across sessions. Later milestones are proposed. No release or change to default readings is implied.
 
 ## User outcome
 
@@ -44,6 +44,17 @@ Use the unrounded sidereal Lahiri longitude at the recorded instant. Signs start
 - [ ] **1.3 Naam Rashi.** Reuse Namkaran's sound table in reverse. Support sound selection and ambiguous transliterations, no match and multiple matches. Explain name-based results separately from Janma Rashi. Never infer or overwrite birth details.
 - [ ] **1.4 Sudarshan Chakra.** Combine the three checked views with a labelled, accessible text equivalent. Verify aligned signs even when origins coincide.
 - [ ] **1.5 Sensitivity guidance.** Where applicable, show which placement changes for the tested time variation and what remains stable. Avoid implying the recorded birth time is wrong.
+
+### Approved extension · v4
+
+The 17 December design approval includes the following implementation tasks. The open boxes track acceptance on the revised head. Keep release and merge separate from design approval.
+
+- [ ] **1.6 Readings.** Give adults a topic, one supportive point, a caution, an everyday example and the chart evidence. Explain Uchcha and Neecha separately from the combined reading. Preserve educational positions for younger profiles.
+- [ ] **1.7 Optional practices.** Open a focused sheet for one practice. Prove the exact Japam, Paath and Daan Punya destinations and Back behaviour. Keep seva and clothing advice local and optional.
+- [ ] **1.8 Gochar.** Add the fifth Kundali tab, Overview entry, daily basis, all nine transits, seven days, Sade Sati and upcoming changes. Check the 06:00 IST daily anchor separately from the precise Dasha instant. Invalidate pending work on blur, edits, person and date changes.
+- [ ] **1.9 Chart comparison.** Include the originally proposed 1.5 scope now. North, South and the text list must agree. The overlay uses the same daily snapshot as Gochar. Verify house → transit → practice and return, preserving the selected comparison.
+
+The approved preview used the synthetic Chennai profile for 3 November 1966 at 11:45 IST and a 17 December 2026 Gochar snapshot. Use real profile data and the current app clock in production. Bhav Chalit, divisional charts and further interpretation rules remain in Phase 2.
 
 ## Phase 2 — Advanced charts and interpretation
 

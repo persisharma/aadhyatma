@@ -16,27 +16,12 @@ import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import type { Lang } from '@/data/gita/language';
-import type { PersonProfile } from '@/panchang/birthProfiles';
+import { personLabel, type PersonProfile } from '@/panchang/birthProfiles';
 import { useTheme } from '@/theme/ThemeContext';
 import { contentByLang } from '@/utils/localize';
 import { indicSafeTag, pillTextStyle, scriptTitleFont } from '@/utils/langType';
 
 const CHIP_FONT_CAP = 1.25;
-
-/**
- * What a person is CALLED on a chip. The name when they have one; otherwise their
- * birth date — never an invented "Person 2", and never a bare id.
- */
-export function personLabel(person: PersonProfile): string {
-  const name = person.name?.trim();
-  if (name) return name;
-  return new Intl.DateTimeFormat('en-IN', {
-    timeZone: 'UTC',
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-  }).format(new Date(`${person.date}T00:00:00.000Z`));
-}
 
 export default function PersonChips({
   people,
@@ -140,7 +125,6 @@ export default function PersonChips({
             >
               <Text
                 numberOfLines={selected && chartCaption ? undefined : 1}
-                accessibilityLabel={selected && chartCaption ? 'Kundali result' : undefined}
                 maxFontSizeMultiplier={CHIP_FONT_CAP}
                 style={{
                   color: selected ? colors.saffronDeep : colors.inkSoft,

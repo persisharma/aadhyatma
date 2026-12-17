@@ -106,7 +106,7 @@ appId: com.prashantsharma.vedansh
     id: "kundali-generate-button"
 - waitForAnimationToEnd
 - extendedWaitUntil:
-    visible: "Kundali result"
+    visible: { id: kundali-tab-overview }
     timeout: 20000
 
 # Saved Jyotish landing: since design.md §51c the Gochar door is the second tile

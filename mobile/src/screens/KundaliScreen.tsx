@@ -1,3 +1,4 @@
+import { kundaliViewKey } from '@/panchang/kundaliTools';
 import AppIcon from '@/components/AppIcon';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -51,7 +52,6 @@ import {
   GRAHA_NAMES_EN,
   GRAHA_NAMES_HI,
   getCurrentDasha,
-  indiaDateKey,
   type Graha,
   type DashaLord,
   type KundaliChart,
@@ -383,7 +383,7 @@ export default function KundaliScreen({ navigation, route }: Props) {
               {contentByLang(lang, 'लाहिरी · पूर्ण राशि भाव · IST', 'Lahiri · Whole signs · IST')}
             </Text>
           </View>
-          {chart && profile && !editing && !creating && activeTab !== 'gochar' ? (
+          {chart && profile && !editing && !creating ? (
             <View style={styles.headerActions}>
               <Pressable
                 onPress={() => setShareVisible(true)}
@@ -492,7 +492,7 @@ export default function KundaliScreen({ navigation, route }: Props) {
             ) : (
               <KundaliResult
                 chart={chart}
-                key={[activeId, chart.input.date.getTime(), chart.input.latitude, chart.input.longitude, chart.input.elevation, indiaDateKey(now)].join('|')}
+                key={kundaliViewKey(activeId, chart, now)}
                 now={now}
                 onTool={view => { if (activeId) navigation.push('KundaliDetail', {personId:activeId,view}); }}
                 onDetail={(view,graha) => { if (activeId) navigation.push('KundaliDetail', {personId:activeId,view,graha}); }}
@@ -1047,7 +1047,7 @@ function KundaliResult({
         </View>
       )}
       {activeTab === 'chart' && (
-        <KundaliChartViews chart={chart} at={now} origin={origin} onOrigin={setOrigin}
+        <KundaliChartViews focused={focused} chart={chart} at={now} origin={origin} onOrigin={setOrigin}
           overlay={overlay} onOverlay={setOverlay} layout={layout} onLayout={setLayout}
           house={house} onHouse={setHouse} onGochar={(all?: boolean) => switchTab('gochar', all)}
           onTransit={onTransit} onReference={onOpenGrahaReference} />

@@ -38,7 +38,7 @@ const mockProfile = {
   cityId: 'ujjain',
 };
 
-const mockChart = computeKundali({
+let mockChart = computeKundali({
   date: new Date('1992-08-14T00:12:00.000Z'),
   latitude: 23.1765,
   longitude: 75.7885,
@@ -587,7 +587,8 @@ test('Kundali v4 keeps the natal chart while inspecting today and comparing birt
   act(() => tree.root.findByProps({ accessibilityLabel: 'Done with Kundali explanation' }).props.onPress());
   press('gochar-teaser');
   expect(tree.root.findByProps({ testID: 'kundali-tab-gochar' }).props.accessibilityState.selected).toBe(true);
-  expect(tree.root.findAllByProps({ accessibilityLabel: 'Share your Kundali' })).toHaveLength(0);
+  // The header always opens the warned natal card. No Gochar values are shared.
+  expect(tree.root.findByProps({ accessibilityLabel: 'Share your Kundali' })).toBeTruthy();
   press('gochar-chart');
   expect(tree.root.findByProps({ testID: 'kundali-tab-chart' }).props.accessibilityState.selected).toBe(true);
   press('kundali-tab-overview');
@@ -638,4 +639,40 @@ test('birth tools are read-only and transliteration ambiguity is visible', () =>
   expect(resultIds().size).toBe(0);
   expect(textOf(naam)).toContain('No matching sound');
   expect(mockSaveProfile).not.toHaveBeenCalled();
+});
+
+test('Why retains its place on Back and reuses an immediately preceding graha', () => {
+  const params = { personId: mockPerson.id, view: 'graha', graha: 'sun' };
+  const routes: unknown[] = [{ name: 'Kundali' }, { name: 'KundaliDetail' }];
+  const navigation = { getState: () => ({ routes }), push: jest.fn(), goBack: jest.fn() };
+  const tree = render(<KundaliDetail navigation={navigation as any}
+    route={{ key: 'detail', name: 'KundaliDetail', params: { ...params, view: 'why' } } as any} />);
+  const details = () => act(() => tree.root.findByProps({ testID: 'kundali-reasons-details' }).props.onPress());
+  details();
+  expect(navigation.push).toHaveBeenCalledWith('KundaliDetail', params);
+  routes[0] = { name: 'KundaliDetail', params };
+  details();
+  expect(navigation.goBack).toHaveBeenCalledTimes(1);
+  expect(navigation.push).toHaveBeenCalledTimes(1);
+});
+
+test('an open practice is dismissed after editing the birth time of the same person', () => {
+  const practice = () => <KundaliDetail navigation={mockNavigation as any}
+    route={{ key: 'practice', name: 'KundaliDetail', params: { personId: mockPerson.id, view: 'practice', graha: 'sun' } }} />;
+  const tree = render(practice());
+  act(() => tree.root.findByProps({ testID: 'kundali-choice-japam' }).props.onPress());
+  const actions = () => tree.root.findAllByProps({ testID: 'kundali-choice-open' });
+  expect(actions().length).toBeGreaterThan(0);
+  const original = mockChart;
+  try {
+    mockChart = computeKundali({ ...original.input, date: new Date('1992-08-14T01:12:00Z') });
+    act(() => tree.update(
+      <SafeAreaInsetsContext.Provider value={{top:0,bottom:0,left:0,right:0}}>
+        <GitaLanguageProvider initialLang="en"><ShareProvider>{practice()}</ShareProvider></GitaLanguageProvider>
+      </SafeAreaInsetsContext.Provider>
+    ));
+    expect(actions()).toHaveLength(0);
+  } finally {
+    mockChart = original;
+  }
 });

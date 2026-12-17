@@ -7,7 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import ReaderHeader from '@/components/ReaderHeader';
 import ObservanceListRow from '@/components/ObservanceListRow';
-import { personLabel } from '@/components/PersonChips';
+import { personLabel } from '@/panchang/birthProfiles';
 import { useGitaLanguage, type Lang } from '@/data/gita/language';
 import { usePitruSmaran } from '@/contexts/PitruSmaranContext';
 import { tithiRuleLabel } from '@/panchang/pitruSmaran';

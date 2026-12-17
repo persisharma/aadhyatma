@@ -1,3 +1,5 @@
+import * as readingContent from '@/panchang/grahaReadingContent';
+import * as engine from '@/panchang/gochar';
 import React, * as mockReact from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
 import { AppState, Modal, Text, View as mockView } from 'react-native';
@@ -162,7 +164,7 @@ test('the basis and transit reuse one modal, returning to the previous explanati
 });
 
 test('week pauses and resumes across background, cancels on blur and cannot publish an old scan', () => {
-  const listener = jest.spyOn(AppState, 'addEventListener');
+  const listener = jest.mocked(AppState.addEventListener);
   show(gochar());
   press('gochar-week');
   const callback = listener.mock.calls.find(([event]) => event === 'change')![1];
@@ -181,5 +183,45 @@ test('week pauses and resumes across background, cancels on blur and cannot publ
   expect(text()).toContain('Calculating');
   act(() => jest.runAllTimers());
   expect(text()).toContain('22 Dec 2026');
-  listener.mockRestore();
+
+});
+
+test('unapproved practice source suppresses both practice buttons while the transit facts stay available', () => {
+  const gate = jest.spyOn(readingContent, 'grahaReadingsApproved').mockReturnValue(false);
+  try {
+    show(gochar());
+    expect(text()).toContain('Make space to listen');
+    expect(tree.root.findAllByProps({ testID: 'gochar-practice' })).toHaveLength(0);
+    press('gochar-why');
+    press('gochar-basis-0');
+    expect(text()).toContain('Mars · Gochar');
+    expect(tree.root.findAllByProps({ testID: 'transit-practice' })).toHaveLength(0);
+  } finally {
+    gate.mockRestore();
+  }
+});
+
+test('reopening a calculated weekly ingress performs no additional searches, including after returning from practice', () => {
+  const profile = { ...chart };
+  const scan = jest.spyOn(engine, 'gocharIngressSteps');
+  try {
+    const week = (open: boolean) => <>
+      {gochar(profile)}
+      {open && <TransitDetails chart={profile} at={at} graha="mercury" onPractice={actions.onPractice} onClose={actions.onDasha} />}
+    </>;
+    show(week(false));
+    press('gochar-week');
+    act(() => jest.runAllTimers());
+    press('gochar-ingress-mercury');
+    expect(actions.onTransit).toHaveBeenCalledWith('mercury');
+    show(week(true));
+    expect(text()).toContain('Next change');
+    show(week(false));
+    show(week(true));
+    expect(scan).toHaveBeenCalledTimes(1);
+    show(<TransitDetails chart={profile} at={new Date('2026-12-18T06:00Z')} graha="mercury" onPractice={actions.onPractice} onClose={actions.onDasha} />);
+    expect(scan).toHaveBeenCalledTimes(2);
+  } finally {
+    scan.mockRestore();
+  }
 });

@@ -1,3 +1,4 @@
+import { kundaliViewKey } from '@/panchang/kundaliTools';
 import React from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -117,7 +118,7 @@ export default function KundaliDetailScreen({ route, navigation }: Props) {
                 previous.params.graha === graha
               )
                 back();
-              else navigation.replace('KundaliDetail', { personId, view: 'graha', graha });
+              else open('graha', graha);
             }}
           />
         );
@@ -187,6 +188,7 @@ export default function KundaliDetailScreen({ route, navigation }: Props) {
           </View>
         </View>
         <ScrollView
+          key={chart && kundaliViewKey(activeId, chart, at)}
           testID={'kundali-detail-' + view}
           contentContainerStyle={{ paddingHorizontal: 18, paddingBottom: 36, paddingTop: 6 }}
           keyboardShouldPersistTaps="handled"

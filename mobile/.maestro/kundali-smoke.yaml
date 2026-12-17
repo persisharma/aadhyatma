@@ -182,7 +182,7 @@ appId: com.prashantsharma.vedansh
 
 # Novice-first result and expert detail tabs.
 - extendedWaitUntil:
-    visible: "Kundali result"
+    visible: { id: kundali-tab-overview }
     timeout: 60000
 - assertVisible: { id: gochar-teaser }
 - takeScreenshot: e2e-shots/kundali-overview-painted

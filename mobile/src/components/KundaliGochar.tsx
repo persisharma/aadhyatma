@@ -10,7 +10,7 @@ import {
   RASHI_NAMES_EN, RASHI_NAMES_HI, getCurrentDasha, indiaDateKey, type Graha, type KundaliChart,
 } from '@/panchang/kundali';
 import { buildGocharReading, computeGocharSnapshot, computeSadeSati, type GocharSnapshot } from '@/panchang/gochar';
-import { BHAVA_PLAIN, GRAHA_UPAY } from '@/panchang/grahaReadingContent';
+import { BHAVA_PLAIN, GRAHA_UPAY, grahaReadingsApproved } from '@/panchang/grahaReadingContent';
 import { computeWeeklyOutlook } from '@/panchang/weeklyOutlook';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
@@ -18,6 +18,8 @@ import { contentByLang, meaningByLang, pick } from '@/utils/localize';
 import { scriptBodyFont, scriptTitleFont, titleLeading } from '@/utils/langType';
 import KundaliArtwork from './KundaliArtwork';
 import { formatIndiaDate, gocharDate, gocharDegrees, gocharLabel, GOCHAR_GREEN } from './gocharFormat';
+import { chartCopy } from './kundaliChartCopy';
+import { gocharCopy } from './gocharCopy';
 import { useGocharIngresses } from './useGocharIngresses';
 
 type ChartProps = { chart: KundaliChart; at: Date };
@@ -35,6 +37,8 @@ function useUI() {
   const { lang } = useGitaLanguage();
   const { colors } = useTheme();
   const { factor } = useFontScale();
+  const copy = useMemo(() => gocharCopy(lang), [lang]);
+  const chartLabels = useMemo(() => chartCopy(lang), [lang]);
   const { width, fontScale } = useWindowDimensions();
   const c = (hi: string, en: string) => contentByLang(lang, hi, en);
   const m = (hi: string, en: string) => meaningByLang(lang, hi, en);
@@ -49,10 +53,10 @@ function useUI() {
   const name = (g: Graha) => c(GRAHA_NAMES_HI[g], GRAHA_NAMES_EN[g]);
   const house = (n: number) => {
     const topic = BHAVA_PLAIN[n - 1];
-    return `${c('भाव', 'House')} ${n} · ${c(topic.shortHi, topic.shortEn)}`;
+    return `${chartLabels.house} ${n} · ${c(topic.shortHi, topic.shortEn)}`;
   };
   return {
-    lang, colors, c, m, name, sign, house,
+    lang, colors, c, m, name, sign, house, copy, chartLabels,
     narrow: width / (factor * fontScale) < 335,
     title: font(22, 'title', colors.ink),
     value: font(18, 'title', colors.ink),
@@ -64,7 +68,6 @@ function useUI() {
     border: { borderTopWidth: 1, borderColor: colors.divider },
     birthMoon: pick(lang, { en: 'Birth Moon', hi: 'जन्म चन्द्र', gu: 'જન્મ ચંદ્ર', kn: 'ಜನ್ಮ ಚಂದ್ರ', mr: 'जन्मचंद्र', te: 'జన్మ చంద్రుడు' }),
     today: pick(lang, { en: 'Today’s Gochar', hi: 'आज का गोचर', gu: 'આજનું ગોચર', kn: 'ಇಂದಿನ ಗೋಚಾರ', mr: 'आजचे गोचर', te: 'నేటి గోచారం' }),
-    pending: c('गणना हो रही है…', 'Calculating…'),
   };
 }
 type UI = ReturnType<typeof useUI>;
@@ -106,7 +109,7 @@ export function GocharTeaser({ chart, at, onPress }: ChartProps & { onPress: () 
   return <View style={ui.card}>
     <Row ui={ui} art="moon" label={`${ui.today} · ${formatIndiaDate(at, ui.lang, false)}`}
       value={reading ? headline(ui, reading) : ui.c('ग्रहों की स्थिति', 'Graha positions')}
-      detail={reading ? ui.c('सहायक संकेत और सावधानियाँ देखें', 'See what helps and where to pause') : undefined}
+      detail={reading ? ui.copy.teaser : undefined}
       id="gochar-teaser" onPress={onPress} />
   </View>;
 }
@@ -130,7 +133,7 @@ function Sheet({ ui, art, title, onClose, onDismiss, visible = true, children, d
           <Text accessibilityRole="header" style={ui.title}>{title}</Text>
           {children}
           <Pressable accessibilityRole="button" style={[s.button, { backgroundColor: colors.goldTint, marginTop: 14 }]} onPress={onClose}>
-            <Text style={ui.label}>{detail ? ui.c('वापस', 'Back') : ui.c('हो गया', 'Done')}</Text>
+            <Text style={ui.label}>{detail ? ui.chartLabels.back : ui.chartLabels.done}</Text>
           </Pressable>
         </ScrollView>
       </SafeAreaView>
@@ -154,33 +157,33 @@ export function TransitDetails({ onClose, onDismiss, visible = true, ...props }:
 }
 
 function TransitContent({ ui, chart, at, graha, onPractice }: Omit<DetailProps, 'onClose'> & { ui: UI }) {
-  const { lang, c, m, name, sign } = ui;
+  const { lang, m, name, sign } = ui;
   const snapshot = useMemo(() => computeGocharSnapshot(chart, at), [chart, at]);
   const guide = useMemo(() => buildGocharReading(chart, at)?.guidance, [chart, at]);
-  const upcoming = useGocharIngresses(chart, at, graha !== 'moon' && graha !== 'ketu', false);
+  const upcoming = useGocharIngresses(chart, at, graha !== 'moon' && graha !== 'ketu', false, graha);
   const birth = chart.grahas.find(p => p.graha === graha)!;
   const x = snapshot.transits.find(t => t.graha === graha)!;
   const event = upcoming?.ingresses.find(e => e.graha === graha);
   const line = guide?.favourGraha === graha ? m(guide.favourHi, guide.favourEn)
     : guide?.pauseGraha === graha ? m(guide.pauseHi, guide.pauseEn) : null;
   return <>
-    <Text style={ui.small}>{gocharDate(at, lang)}{x.retrograde && c(' · वक्री', ' · Retrograde')}</Text>
+    <Text style={ui.small}>{gocharDate(at, lang)}{x.retrograde && ` · ${ui.copy.retrograde}`}</Text>
     <View style={[s.pair, ui.narrow && s.column]}>
       {[
-        [c('जन्म के समय', 'At birth'), sign(birth.rashiIndex), gocharDegrees(birth.degreeInRashi)],
+        [ui.chartLabels.atBirth, sign(birth.rashiIndex), gocharDegrees(birth.degreeInRashi)],
         [gocharLabel(lang), sign(x.transitRashiIndex), gocharDegrees(x.degreeInRashi)],
       ].map(([label, value, angle]) => <View key={label} style={[ui.card, s.pad, s.grow]}>
         <Text style={ui.label}>{label}</Text><Text style={ui.value}>{value}</Text><Text style={ui.body}>{angle}</Text>
       </View>)}
     </View>
-    <Text style={ui.label}>{c('आज की स्थिति का आधार', 'Today’s position counted from')}</Text>
+    <Text style={ui.label}>{ui.copy.countedFrom}</Text>
     <View style={ui.card}>
-      <Row ui={ui} art="moon" label={`${c('चन्द्र', 'Chandra')} · ${sign(snapshot.janmaRashiIndex)}`} value={ui.house(x.houseFromMoon)} />
-      <Row ui={ui} art="lagna" label={`${c('लग्न', 'Lagna')} · ${sign(chart.lagnaRashiIndex)}`} value={ui.house(x.houseFromLagna)} divided />
+      <Row ui={ui} art="moon" label={`${ui.chartLabels.moon} · ${sign(snapshot.janmaRashiIndex)}`} value={ui.house(x.houseFromMoon)} />
+      <Row ui={ui} art="lagna" label={`${ui.chartLabels.lagna} · ${sign(chart.lagnaRashiIndex)}`} value={ui.house(x.houseFromLagna)} divided />
     </View>
     {line && <Text style={[ui.body, s.note, guide?.pauseGraha === graha && { backgroundColor: ui.colors.goldTint }]}>{line}</Text>}
-    {event && <Text style={ui.desc}>{c('अगला परिवर्तन', 'Next change')} · {formatIndiaDate(event.at, lang)} → {sign(event.toRashiIndex)}</Text>}
-    {guide && <Action ui={ui} id="transit-practice" onPress={() => onPractice(graha)}
+    {event && <Text style={ui.desc}>{ui.copy.nextChange} · {formatIndiaDate(event.at, lang)} → {sign(event.toRashiIndex)}</Text>}
+    {guide && grahaReadingsApproved() && <Action ui={ui} id="transit-practice" onPress={() => onPractice(graha)}
       label={`${pick(lang, { en: 'Explore practices', hi: 'अभ्यास देखें', gu: 'અભ્યાસ જુઓ', kn: 'ಅಭ್ಯಾಸಗಳನ್ನು ನೋಡಿ', mr: 'साधना पहा', te: 'సాధనలు చూడండి' })} · ${name(graha)}`} />}
   </>;
 }
@@ -190,7 +193,7 @@ function NineGrahas({ ui, snapshot, adult, onTransit }: {
 }) {
   const { c, colors, name, sign, narrow } = ui;
   const moon = c('चन्द्र', 'Moon');
-  const lagna = c('लग्न', 'Lagna');
+  const lagna = ui.chartLabels.lagna;
   const headers = [c('ग्रह', 'Graha'), c('राशि', 'Sign'), moon, lagna];
   return <>
     <View style={[s.pair, narrow && s.column]}>
@@ -221,7 +224,7 @@ function NineGrahas({ ui, snapshot, adult, onTransit }: {
         const fromMoon = `${supportive ? '✦ ' : ''}${x.houseFromMoon}`;
         const facts = `${moon} · ${fromMoon}    ${lagna} · ${x.houseFromLagna}`;
         return <Pressable key={x.graha} accessibilityRole="button" testID={`gochar-transit-${x.graha}`}
-          accessibilityLabel={`${name(x.graha)}, ${rashi}, ${facts}${x.retrograde ? c(', वक्री', ', retrograde') : ''}${supportive ? c(', सहायक', ', supportive') : ''}`}
+          accessibilityLabel={`${name(x.graha)}, ${rashi}, ${facts}${x.retrograde ? `, ${ui.copy.retrograde}` : ''}${supportive ? `, ${ui.copy.support}` : ''}`}
           onPress={() => onTransit(x.graha)} style={[s.table, ui.border]}>
           {narrow ? <>
             <KundaliArtwork name={x.graha} size={33} />
@@ -238,7 +241,7 @@ function NineGrahas({ ui, snapshot, adult, onTransit }: {
         </Pressable>;
       })}
     </View>
-    <Text style={ui.small}>{adult ? c('✦ चन्द्र से सहायक भाव · ℞ वक्री', '✦ Supportive house from the Moon · ℞ Retrograde') : c('℞ वक्री', '℞ Retrograde')}</Text>
+    <Text style={ui.small}>{adult ? `✦ ${ui.copy.support} · ℞ ${ui.copy.retrograde}` : `℞ ${ui.copy.retrograde}`}</Text>
   </>;
 }
 
@@ -270,13 +273,13 @@ function Week({ ui, chart, at, adult, onTransit }: ChartProps & { ui: UI; adult:
         <Text style={ui.body}>{m(day.lineHi, day.lineEn)}</Text>
       </> : <Text style={ui.body}>{ui.birthMoon} · {ui.house(day.chandraBalaHouse)}</Text>}
     </View>
-    {adult && <Text style={ui.small}>{c('सप्ताह का आधार चन्द्र बल और तारा बल है।', 'The week uses Chandra Bala and Tara Bala.')}</Text>}
-    <Text style={ui.title}>{c('आगामी राशि परिवर्तन', 'Upcoming sign changes')}</Text>
+    {adult && <Text style={ui.small}>{ui.copy.weeklyBasis}</Text>}
+    <Text style={ui.title}>{ui.copy.signChanges}</Text>
     <View style={ui.card}>
       {upcoming ? upcoming.ingresses.map((e, i) => <Row key={e.graha} ui={ui} art={e.graha}
         label={formatIndiaDate(e.at, lang)} value={ui.name(e.graha)} detail={`${sign(e.fromRashiIndex)} → ${sign(e.toRashiIndex)}`}
         divided={i > 0} id={`gochar-ingress-${e.graha}`} onPress={() => onTransit(e.graha)} />)
-        : <Text style={[ui.desc, s.pad]}>{ui.pending}</Text>}
+        : <Text style={[ui.desc, s.pad]}>{ui.copy.pending}</Text>}
     </View>
   </>;
 }
@@ -290,7 +293,7 @@ function Today({ ui, chart, at, reading, snapshot, onDasha, onTransit, onPractic
   const focused = useIsFocused();
   const dasha = getCurrentDasha(chart, at);
   const sati = useMemo(() => computeSadeSati(chart, at, { boundaryScanDays: 0 }), [chart, at]);
-  const upcoming = useGocharIngresses(chart, at, sheet === 'sati' && nested === null);
+  const upcoming = useGocharIngresses(chart, at, sheet === 'sati' && nested === null, true, 'saturn');
   const practice = GRAHA_ORDER.find(id => GRAHA_UPAY[id].practiceSourceId === g.sourceId);
   const why = pick(lang, { en: 'Why this reading?', hi: 'इसका आधार', gu: 'આનો આધાર શું છે?', kn: 'ಇದರ ಆಧಾರವೇನು?', mr: 'याचा आधार काय?', te: 'దీనికి ఆధారం ఏమిటి?' });
   const satiTitle = c(sati.headlineHi, sati.headlineEn);
@@ -340,19 +343,19 @@ function Today({ ui, chart, at, reading, snapshot, onDasha, onTransit, onPractic
         <Pressable testID="gochar-why" accessibilityRole="button" style={[s.button, s.flex]} onPress={() => setSheet('why')}>
           <Text style={[ui.label, s.center]}>{why}</Text>
         </Pressable>
-        {practice && <Pressable testID="gochar-practice" accessibilityRole="button" onPress={() => onPractice(practice)}
+        {practice && grahaReadingsApproved() && <Pressable testID="gochar-practice" accessibilityRole="button" onPress={() => onPractice(practice)}
           style={[s.button, s.flex, { borderRadius: 0, borderLeftWidth: 1, borderColor: colors.divider }]}>
           <Text style={[ui.label, s.center]}>{pick(lang, { en: 'Optional practice', hi: 'इच्छानुसार अभ्यास', gu: 'વૈકલ્પિક અભ્યાસ', kn: 'ಐಚ್ಛಿಕ ಅಭ್ಯಾಸ', mr: 'ऐच्छिक साधना', te: 'ఐచ్ఛిక సాధన' })}</Text>
         </Pressable>}
       </View>
     </View>
-    <Text style={ui.small}>{c('जन्म चन्द्र पर आधारित पारम्परिक संकेत।', 'A traditional reading for reflection. Based on your birth Moon.')}</Text>
+    <Text style={ui.small}>{ui.copy.dailyBasis}</Text>
     <View style={ui.card}>
-      {dasha && <Row ui={ui} art={dasha.maha.lord} label={c('वर्तमान दशा', 'Current Dasha')}
+      {dasha && <Row ui={ui} art={dasha.maha.lord} label={ui.copy.dasha}
         value={[name(dasha.maha.lord), dasha.antar && name(dasha.antar.lord)].filter(Boolean).join(' · ')}
-        detail={c('अपनी दशा समझें', 'See your longer period')} id="gochar-dasha" onPress={onDasha} />}
-      <Row ui={ui} art="saturn" label={c('जन्म चन्द्र से शनि', 'Saturn from your Moon')} value={satiTitle}
-        detail={c('भाव और तारीख़ देखें', 'See the house and dates')} id="gochar-sati" onPress={() => setSheet('sati')} divided={!!dasha} />
+        detail={ui.copy.seeDasha} id="gochar-dasha" onPress={onDasha} />}
+      <Row ui={ui} art="saturn" label={ui.copy.saturn} value={satiTitle}
+        detail={ui.copy.houseAndDates} id="gochar-sati" onPress={() => setSheet('sati')} divided={!!dasha} />
     </View>
     {focused && sheet && (
       <Sheet ui={ui} art={nested ?? (sheet === 'why' ? 'moon' : 'saturn')} detail={!!nested}
@@ -361,7 +364,7 @@ function Today({ ui, chart, at, reading, snapshot, onDasha, onTransit, onPractic
         {nested ? <TransitContent ui={ui} chart={chart} at={at} graha={nested} onPractice={onPractice} /> : <>
         <Text style={ui.small}>{gocharDate(at, lang)}</Text>
         {sheet === 'why' ? <>
-          <Text style={ui.body}>{m(`जन्म चन्द्र की राशि ${sign(g.rashiIndex)} को पहला भाव मानकर आज के ग्रहों की स्थिति गिनते हैं।`, `Start with your birth Moon in ${sign(g.rashiIndex)} as house 1. Today’s positions are counted from there.`)}</Text>
+          <Text style={ui.body}>{ui.copy.explanation(sign(g.rashiIndex))}</Text>
           <View style={ui.card}>
             {(conversation ? basis : [...basis, ...promptBasis]).map(({ graha, fromMoonHouse }, i) => {
               const x = snapshot.transits.find(t => t.graha === graha)!;
@@ -369,15 +372,14 @@ function Today({ ui, chart, at, reading, snapshot, onDasha, onTransit, onPractic
                 detail={signals[i] ?? m(g.reflectionHi, g.reflectionEn)} id={`gochar-basis-${i}`} onPress={() => setNested(graha)} divided={i > 0} />;
             })}
           </View>
-          <Text style={ui.desc}>{conversation && m('बातचीत का सुझाव एक उदाहरण है। ', 'The conversation prompt is a practical example. ')}
-            {m('कुंडली का रूप बदलने पर भी यह संकेत जन्म चन्द्र पर ही आधारित रहता है।', 'Changing the chart layout leaves this Moon-based reading unchanged.')}</Text>
+          <Text style={ui.desc}>{conversation && `${ui.copy.example} `}{ui.copy.layout}</Text>
           <Action ui={ui} label={pick(lang, { en: 'Compare on chart', hi: 'कुंडली में तुलना करें', gu: 'કુંડળીમાં સરખાવો', kn: 'ಕುಂಡಲಿಯಲ್ಲಿ ಹೋಲಿಸಿ', mr: 'कुंडलीत तुलना करा', te: 'కుండలిలో పోల్చండి' })}
             id="gochar-compare" onPress={() => { setSheet(null); onChart(true); }} />
         </> : <>
           <Text style={ui.body}>{m(sati.bodyHi, sati.bodyEn)}</Text>
           <View style={ui.card}>
-            <Row ui={ui} art="saturn" label={moonLabel} value={`${sign(sati.saturnRashiIndex)} · ${c('भाव', 'House')} ${sati.houseFromMoon}`}
-              detail={upcoming?.nextTransitionAt ? `${c('अगला राशि परिवर्तन', 'Next sign change')} · ${formatIndiaDate(upcoming.nextTransitionAt, lang)}` : upcoming ? undefined : ui.pending}
+            <Row ui={ui} art="saturn" label={moonLabel} value={`${sign(sati.saturnRashiIndex)} · ${ui.chartLabels.house} ${sati.houseFromMoon}`}
+              detail={upcoming?.nextTransitionAt ? `${ui.copy.nextSign} · ${formatIndiaDate(upcoming.nextTransitionAt, lang)}` : upcoming ? undefined : ui.copy.pending}
               id="gochar-sati-transit" onPress={() => setNested('saturn')} />
           </View>
         </>}
@@ -424,7 +426,7 @@ function GocharViews(props: GocharProps) {
     {view === 'week' ? <Week ui={ui} chart={chart} at={at} adult={!!reading} onTransit={onTransit} />
       : view === 'today' && reading ? <Today ui={ui} reading={reading} snapshot={snapshot} {...props} />
         : <>
-          {view === 'today' && <Text style={ui.value}>{ui.c('ग्रहों की स्थिति अभिभावक के साथ देखें।', 'Explore the positions with a parent.')}</Text>}
+          {view === 'today' && <Text style={ui.value}>{ui.copy.withParent}</Text>}
           <NineGrahas ui={ui} snapshot={snapshot} adult={!!reading} onTransit={onTransit} />
         </>}
   </View>;

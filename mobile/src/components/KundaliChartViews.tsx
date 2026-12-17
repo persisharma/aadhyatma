@@ -31,10 +31,12 @@ type Props = {
   onGochar: (all?: boolean) => void;
   onTransit: (graha: Graha, house?: number) => void;
   onReference: (graha: Graha) => void;
+  focused?: boolean;
   house?: number | null;
   onHouse?: (house: number | null) => void;
 };
 
+type ChakraState = { list: boolean; selected: number };
 type Detail = { kind: 'house'; number: number } | { kind: 'planet'; graha: Graha };
 type Sheet = Detail | { kind: 'help' } | { kind: 'chakra' };
 
@@ -139,6 +141,8 @@ export function KundaliChartViews(props: Props) {
   const [panel, setPanel] = useState<'help' | 'chakra' | null>(null);
   const [pendingTransit, setPendingTransit] = useState<{ graha: Graha; house: number } | null>(null);
   const [trail, setTrail] = useState<Detail[]>([]);
+  const [chakra, setChakra] = useState<ChakraState>({ list: false, selected: 1 });
+  const comparisonOffset = React.useRef(0);
   const [comparison, setComparison] = useState<ChartOrigin | null>(null);
   const activeOrigin = comparison ?? origin;
   const selected = views[activeOrigin];
@@ -152,8 +156,11 @@ export function KundaliChartViews(props: Props) {
   // UIKit can only present the next Modal once the previous one has dismissed.
   // Android does not emit onDismiss, so close and switch in one state update.
   const handoff = (graha: Graha, number: number) => {
-    close();
-    onTransit(graha, number);
+    // Removing the host house suspends the local trail. Restoring that same
+    // house on Back reveals the nested planet/house the reader left.
+    setPendingTransit(null);
+    setHouse(null);
+    onTransit(graha, house ?? number);
   };
   const openTransit = (graha: Graha, number: number) => {
     if (Platform.OS === 'ios') setPendingTransit({ graha, house: number });
@@ -169,7 +176,8 @@ export function KundaliChartViews(props: Props) {
     else if (panel === 'chakra' && trail.length === 1) leaveComparison();
     else setTrail(previous => previous.slice(0, -1));
   };
-  const sheet: Sheet | null = trail.length ? trail[trail.length - 1] : (panel ? { kind: panel } : house ? { kind: 'house', number: house } : null);
+  const root: Sheet | null = panel ? { kind: panel } : house ? { kind: 'house', number: house } : null;
+  const sheet: Sheet | null = props.focused === false || !root ? null : trail.length ? trail[trail.length - 1] : root;
   const cells = views[origin].houses.map((index, i) => {
     const birth = chart.grahas.filter(p => p.rashiIndex === index).map(p => p.graha);
     const today = snapshot?.transits.filter(p => p.transitRashiIndex === index).map(p => p.graha) ?? [];
@@ -200,18 +208,21 @@ export function KundaliChartViews(props: Props) {
     </View>
     <View style={ui.card}>
       <Row ui={ui} id="kundali-chakra" art="lagna" heading={copy.three} title={copy.chakra}
-        detail={copy.compare} onPress={() => setPanel('chakra')} />
+        detail={copy.compare} onPress={() => {
+          comparisonOffset.current = 0;
+          setChakra({ list: false, selected: 1 });
+          setPanel('chakra');
+        }} />
     </View>
     <Text style={[ui.small, styles.note]}>{copy.sharing}</Text>
-    {sheet && <ChartSheet ui={ui} sheet={sheet} nested={trail.length > (panel === 'chakra' ? 1 : 0)} onBack={back}
+    {sheet && <ChartSheet ui={ui} sheet={sheet} comparisonOffset={comparisonOffset} nested={trail.length > (panel === 'chakra' ? 1 : 0)} onBack={back}
       visible={!pendingTransit} onDismiss={() => pendingTransit && handoff(pendingTransit.graha, pendingTransit.house)}
       onClose={panel === 'chakra' && trail.length ? leaveComparison : close} origin={activeOrigin}>
-      {panel === 'chakra' && <View style={trail.length ? styles.hidden : undefined}>
-        <Comparison ui={ui} views={views} onOpen={(id, number) => {
+      {sheet.kind === 'chakra' && <Comparison ui={ui} views={views} state={chakra} onChange={setChakra}
+        onOpen={(id, number) => {
           setComparison(id);
           push({ kind: 'house', number });
-        }} />
-      </View>}
+        }} />}
       {sheet.kind === 'help' && <>
         <Text style={ui.body}>{copy[`${layout}Help`]}</Text>
         <Text style={ui.body}>{copy.legend}</Text>
@@ -221,14 +232,17 @@ export function KundaliChartViews(props: Props) {
         number={sheet.number} snapshot={panel ? null : snapshot} stamp={stamp} onPlanet={graha => push({ kind: 'planet', graha })}
         onGochar={() => { close(); onGochar(true); }} onTransit={graha => openTransit(graha, sheet.number)} />}
       {sheet.kind === 'planet' && <PlanetDetail key={sheet.graha} ui={ui} chart={chart} at={at} view={selected} graha={sheet.graha}
-        onHouse={number => push({ kind: 'house', number })} onReference={() => { close(); onReference(sheet.graha); }} />}
+        onHouse={number => push({ kind: 'house', number })} onReference={() => {
+          if (props.focused === undefined) close();
+          onReference(sheet.graha);
+        }} />}
     </ChartSheet>}
   </View>;
 }
 
-function ChartSheet({ ui, sheet, nested, onBack, onClose, origin, visible, onDismiss, children }: React.PropsWithChildren<{
+function ChartSheet({ ui, sheet, comparisonOffset, nested, onBack, onClose, origin, visible, onDismiss, children }: React.PropsWithChildren<{
   ui: UI; sheet: Sheet; nested: boolean; onBack: () => void; onClose: () => void; origin: ChartOrigin;
-  visible: boolean; onDismiss: () => void;
+  visible: boolean; onDismiss: () => void; comparisonOffset: React.RefObject<number>;
 }>) {
   const insets = useSafeAreaInsets();
   const { colors, copy } = ui;
@@ -238,10 +252,9 @@ function ChartSheet({ ui, sheet, nested, onBack, onClose, origin, visible, onDis
   const backLabel = ui.lang === 'en' ? 'Back in Kundali explanation' : copy.back;
   const doneLabel = ui.lang === 'en' ? 'Done with Kundali explanation' : copy.done;
   const scroll = React.useRef<ScrollView>(null);
-  const comparisonOffset = React.useRef(0);
   React.useLayoutEffect(() => {
     scroll.current?.scrollTo({ y: sheet.kind === 'chakra' ? comparisonOffset.current : 0, animated: false });
-  }, [title, sheet.kind]);
+  }, [title, sheet.kind, comparisonOffset]);
   return <Modal visible={visible} onDismiss={onDismiss} transparent animationType="slide" onRequestClose={onBack}>
     <View style={[styles.scrim, { backgroundColor: colors.modalBackdrop, paddingTop: insets.top }]}>
       <Pressable accessible={false} style={StyleSheet.absoluteFill} onPress={onClose} />
@@ -340,11 +353,11 @@ function PlanetDetail({ ui, chart, at, view, graha, onHouse, onReference }: {
   </>;
 }
 
-function Comparison({ ui, views, onOpen }: {
+function Comparison({ ui, views, onOpen, state, onChange }: {
   ui: UI; views: Views; onOpen: (id: ChartOrigin, number: number) => void;
+  state: ChakraState; onChange: (state: ChakraState) => void;
 }) {
-  const [list, setList] = useState(false);
-  const [selected, setSelected] = useState(1);
+  const { list, selected } = state;
   const { copy, colors } = ui;
   const houses = views.lagna.houses.map((_, i) => i + 1);
   const signs = origins.map(id => views[id].houses);
@@ -352,8 +365,8 @@ function Comparison({ ui, views, onOpen }: {
   const label = (id: ChartOrigin, h: number) => copy[id] + ' · ' + ui.sign(views[id].houses[h - 1]);
   return <View style={styles.block}>
     <View accessibilityRole="tablist" style={[ui.card, styles.segments]}>
-      <Segment id="kundali-chakra-wheel" ui={ui} selected={!list} title={copy.wheel} onPress={() => setList(false)} />
-      <Segment id="kundali-chakra-list" ui={ui} selected={list} title={copy.all} onPress={() => setList(true)} />
+      <Segment id="kundali-chakra-wheel" ui={ui} selected={!list} title={copy.wheel} onPress={() => onChange({ ...state, list: false })} />
+      <Segment id="kundali-chakra-list" ui={ui} selected={list} title={copy.all} onPress={() => onChange({ ...state, list: true })} />
     </View>
     {!list && <>
       <View style={styles.between}>
@@ -361,7 +374,7 @@ function Comparison({ ui, views, onOpen }: {
           <Text style={{ color: inks[i] }}>● </Text>{copy.rings[i]} · {copy[id]}
         </Text>)}
       </View>
-      <SudarshanWheel lang={ui.lang} signs={signs} selected={selected} onSelect={setSelected} houseLabel={copy.house}
+      <SudarshanWheel lang={ui.lang} signs={signs} selected={selected} onSelect={selected => onChange({ ...state, selected })} houseLabel={copy.house}
         labels={houses.map(h => [ui.house(h), ...origins.map(id => label(id, h))].join(' · '))} />
       <Text style={[ui.body, styles.center]}>{copy.selectHouse}</Text>
     </>}
@@ -389,7 +402,6 @@ const styles = StyleSheet.create({
   pad: { padding: 14 },
   row: { flexDirection: 'row', gap: 12, alignItems: 'center', paddingHorizontal: 14, paddingVertical: 12, minHeight: 56 },
   block: { gap: 12 },
-  hidden: { display: 'none' },
   origins: { flexDirection: 'row', alignItems: 'stretch', gap: 7, marginBottom: 14 },
   origin: { borderRadius: 15, flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingHorizontal: 2, paddingVertical: 5, minHeight: 48 },
   controls: { flexDirection: 'row', alignItems: 'center', gap: 10 },

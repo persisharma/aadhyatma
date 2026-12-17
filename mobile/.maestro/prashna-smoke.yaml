@@ -99,7 +99,7 @@ appId: com.prashantsharma.vedansh
     timeout: 10000
 - tapOn: { id: "kundali-generate-button" }
 - waitForAnimationToEnd
-- extendedWaitUntil: { visible: "Kundali result", timeout: 60000 }
+- extendedWaitUntil: { visible: { id: kundali-tab-overview }, timeout: 60000 }
 - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
 - waitForAnimationToEnd
 

@@ -236,11 +236,13 @@ export type GocharIngresses = {
 export function* gocharIngressSteps(
   date: Date,
   includeSaturnBoundary = true,
+  only?: Graha,
 ): Generator<void, GocharIngresses> {
   const anchor = indiaDayAnchor(date);
   const events: IngressEvent[] = [];
   let nextTransitionAt: Date | null = null;
   for (const graha of [...SLOW_INGRESS_GRAHAS, ...FAST_INGRESS_GRAHAS]) {
+    if (only && only !== graha) continue;
     const horizon = SLOW_INGRESS_GRAHAS.includes(graha) ? SLOW_INGRESS_SCAN_DAYS : FAST_INGRESS_SCAN_DAYS;
     const days = graha === 'saturn' && includeSaturnBoundary ? SATURN_BOUNDARY_DAYS : horizon;
     const event = yield* ingressSteps(graha, anchor, days);

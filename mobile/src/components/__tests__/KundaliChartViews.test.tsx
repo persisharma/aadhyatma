@@ -22,8 +22,20 @@ function Host({ chart }: { chart: typeof adult }) {
   const [layout, onLayout] = useState<'north' | 'south' | 'list'>('north');
   const [overlay, onOverlay] = useState(false);
   const [house, onHouse] = useState<number | null>(null);
-  return <KundaliChartViews {...{ chart, at, origin, onOrigin, layout, onLayout, overlay, onOverlay,
-    house, onHouse, onGochar, onReference, onTransit }} />;
+  const [focused, setFocused] = useState(true);
+  const [restore, setRestore] = useState<number | null>(null);
+  return <>
+    <KundaliChartViews {...{ chart, at, origin, onOrigin, layout, onLayout, overlay, onOverlay,
+      house, onHouse, onGochar, focused }} onReference={graha => {
+        setFocused(false);
+        onReference(graha);
+      }} onTransit={(graha, from) => {
+        setRestore(from ?? null);
+        onTransit(graha, from);
+      }} />
+    <Native.Pressable testID="return-reference" onPress={() => setFocused(true)} />
+    <Native.Pressable testID="return-transit" onPress={() => onHouse(restore)} />
+  </>;
 }
 
 let tree: TestRenderer.ReactTestRenderer;
@@ -108,7 +120,7 @@ test('only the overlay shows the dated IST transits, and hands off after closing
   }
   expect(onTransit).toHaveBeenCalledWith('sun', sun.houseFromMoon);
   expect(tree.root.findAllByType(Native.Modal)).toHaveLength(0);
-  tap(cell);
+  tap('return-transit');
   tap('kundali-see-transits');
   expect(onGochar).toHaveBeenCalledWith(true);
   tap('kundali-explore-gochar');
@@ -156,6 +168,39 @@ test('reference opens for the natal graha in a rotated view without leaving a mo
   tap('kundali-chart-reference');
   expect(onReference).toHaveBeenCalledWith('mercury');
   expect(tree.root.findAllByType(Native.Modal)).toHaveLength(0);
+  tap('return-reference');
+  expect(byId('kundali-planet-house')).toBeTruthy();
+  tapLabel('Back in Kundali explanation');
+  expect(byId('kundali-birth-mercury')).toBeTruthy();
+});
+
+test('Back from a reference retains the Sudarshan selection and text mode', () => {
+  render();
+  tap('kundali-chakra');
+  tap('kundali-chakra-house-2');
+  tap('kundali-chakra-list');
+  tap('kundali-compare-moon-1');
+  tap('kundali-birth-moon');
+  tap('kundali-chart-reference');
+  tap('return-reference');
+  tapLabel('Back in Kundali explanation');
+  tapLabel('Done with Kundali explanation');
+  expect(byId('kundali-compare-sun-12')).toBeTruthy();
+  tap('kundali-chakra-wheel');
+  expect(byId('kundali-compare-moon-2')).toBeTruthy();
+});
+
+test('Back from a transit in a nested house preserves the planet trail', () => {
+  render();
+  tap('kundali-gochar-overlay');
+  tap('kundali-house-11');
+  tap('kundali-birth-mars');
+  tap('kundali-planet-house');
+  tap('kundali-transit-ketu');
+  if (Native.Platform.OS === 'ios') act(() => tree.root.findByType(Native.Modal).props.onDismiss());
+  tap('return-transit');
+  tapLabel('Back in Kundali explanation');
+  expect(byId('kundali-planet-house')).toBeTruthy();
 });
 
 describe.each(['en', 'hi', 'gu', 'kn', 'mr', 'te'] as const)('%s', lang => {

@@ -2,25 +2,32 @@ import { useEffect, useState } from 'react';
 import { AppState, type AppStateStatus } from 'react-native';
 import { useIsFocused } from '@react-navigation/native';
 import { gocharIngressSteps, type GocharIngresses } from '@/panchang/gochar';
-import { indiaDayAnchor, type KundaliChart } from '@/panchang/kundali';
+import { indiaDayAnchor, type Graha, type KundaliChart } from '@/panchang/kundali';
 import { runWhenIdle } from '@/utils/runWhenIdle';
 
-type Result = GocharIngresses & { chart: KundaliChart; anchor: number; extended: boolean };
+type FullScan = GocharIngresses & { anchor: number; extended: boolean };
+type Result = FullScan & { chart: KundaliChart; only?: Graha };
+
+// A transit sheet can reuse the week's completed solve. Retain just one day
+// per live chart, never a person ID, and never publish a partial scan.
+const completed = new WeakMap<KundaliChart, FullScan>();
 
 /** The day walk runs only while visible. Each step evaluates one longitude,
  * so even a slow device can yield within a graha or bisection. */
 export function useGocharIngresses(
-  chart: KundaliChart | null, at: Date, enabled = true, extended = true,
+  chart: KundaliChart | null, at: Date, enabled = true, extended = true, only?: Graha,
 ): GocharIngresses | null {
   const focused = useIsFocused();
   const anchor = indiaDayAnchor(at).getTime();
   const [result, setResult] = useState<Result | null>(null);
-  const current = result && result.chart === chart && result.anchor === anchor &&
-    (result.extended || !extended) ? result : null;
+  const week = chart && only ? completed.get(chart) : undefined;
+  const cached = week && week.anchor === anchor && (week.extended || !extended) ? week : null;
+  const current = result && result.chart === chart && result.anchor === anchor && result.only === only &&
+    (result.extended || !extended) ? result : cached;
 
   useEffect(() => {
     if (!chart || !enabled || !focused || current) return;
-    const scan = gocharIngressSteps(new Date(anchor), extended);
+    const scan = gocharIngressSteps(new Date(anchor), extended, only);
     let timer: ReturnType<typeof setTimeout> | undefined;
     let idle: ReturnType<typeof runWhenIdle> | undefined;
     let cancelled = false;
@@ -32,7 +39,8 @@ export function useGocharIngresses(
         const step = scan.next();
         if (step.done) {
           running = false;
-          setResult({ chart, anchor, extended, ...step.value });
+          if (!only) completed.set(chart, { anchor, extended, ...step.value });
+          setResult({ chart, anchor, extended, only, ...step.value });
           return;
         }
         if (performance.now() >= deadline) break;
@@ -59,6 +67,6 @@ export function useGocharIngresses(
       subscription.remove();
       stop();
     };
-  }, [anchor, chart, current, enabled, extended, focused]);
+  }, [anchor, chart, current, enabled, extended, focused, only]);
   return current;
 }
