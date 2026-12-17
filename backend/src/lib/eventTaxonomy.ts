@@ -196,7 +196,7 @@ function parseEvent(
   }
 
   if (e.name === "home_social" && (typeof params?.action !== "string" ||
-      !/^(?:banner_view|dismiss|(?:instagram|facebook)_view|(?:instagram|facebook|media|facebook_media)_(?:tap|opened|failed))$/.test(params.action))) {
+      !/^(?:banner_view|gallery_view|gallery_tap|dismiss|(?:instagram|facebook)_(?:reported_new|reported_existing|later)|(?:instagram|facebook)_view|(?:instagram|facebook|media|facebook_media)_(?:tap|opened|failed))$/.test(params.action))) {
     return { ok: false, reason: "invalid_param_value" };
   }
 

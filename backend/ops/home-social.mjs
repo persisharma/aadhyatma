@@ -97,26 +97,31 @@ function table(headers, data) {
   return [line(headers), line(headers.map(() => '---')), ...data.map(line)].join('\n');
 }
 
-export function report(rows, start, end, zone, days) {
+export function report(rows, start, end, zone, days, gallery = []) {
   const lines = ['# Vedansh Home social banner', start + ' through ' + end + ' · ' + zone,
     'Distinct app installs per row. The total deduplicates across days. Opens count successful OS handoffs.'];
   if (!rows.length) lines.push('No banner events received for this period.');
   else {
-    lines.push(table(['Day', 'Banner viewers', 'Media taps', 'Media opens', 'Either Follow tapped', 'Dismissed'],
-      rows.map(r => [r.day, r.viewers, r.media_taps, r.media_opens, r.either_taps, r.dismissals])));
+    lines.push(table(['Day', 'Banner viewers', 'Gallery taps', 'Media taps', 'Media opens', 'Either Follow tapped', 'Dismissed'],
+      rows.map(r => [r.day, r.viewers, r.gallery_taps, r.media_taps, r.media_opens, r.either_taps, r.dismissals])));
+  }
+  lines.push('## Reels and posts', table(['Day', 'Gallery visitors', 'Media taps', 'Media opens'],
+    gallery.map(r => [r.day, r.viewers, r.media_taps, r.media_opens])));
+  for (const [surface, data] of [['Home', rows], ['Gallery', gallery]]) {
     for (const p of platforms) {
-      lines.push('## ' + (p === 'instagram' ? 'Instagram' : 'Facebook'));
-      lines.push(table(['Day', 'Button viewers', 'Follow taps', 'Tap rate', 'Profile opens', 'Failed opens'],
-        rows.map(r => {
+      lines.push('## ' + surface + ' · ' + (p === 'instagram' ? 'Instagram' : 'Facebook'));
+      lines.push(table(['Day', 'Button viewers', 'Follow taps', 'Tap rate', 'Profile opens', 'Failed opens',
+        'Self-reported new', 'Already following', 'Later'],
+        data.map(r => {
           const views = r[p + '_views'];
           const taps = r[p + '_taps'];
           return [r.day, views, taps, views ? (100 * taps / views).toFixed(1) + '%' : '—',
-            r[p + '_opens'], r[p + '_failures']];
+            r[p + '_opens'], r[p + '_failures'], r[p + '_reported_new'], r[p + '_reported_existing'], r[p + '_later']];
         })));
     }
   }
   lines.push('## Estimated additional followers',
-    'Profile taps do not confirm follows. Estimates use account-wide new follows on matched days. Ads, viral posts and delayed follows can affect the result.');
+    'Responses are voluntary and counted on the response date. Do not sum surfaces. Profile taps do not confirm follows. Estimates use account-wide new follows on matched days. Ads, viral posts and delayed follows can affect the result.');
   if (days) {
     const results = estimates(days, rows, start, end);
     lines.push(table(['Platform', 'Matched pairs', 'Excluded pairs', 'Estimated extra follows on included days', 'Mean per enabled day'],
@@ -143,8 +148,9 @@ async function main([start, end, file]) {
   const db = new PrismaClient();
   try {
     // Constant read-only SQL. All input values are bound as PostgreSQL parameters.
-    const rows = await db.$queryRawUnsafe(sql, start, end, zone);
-    process.stdout.write(report(rows, start, end, zone, days));
+    const rows = await db.$queryRawUnsafe(sql, start, end, zone, 'Home');
+    const gallery = await db.$queryRawUnsafe(sql, start, end, zone, 'SocialGallery');
+    process.stdout.write(report(rows, start, end, zone, days, gallery));
   } finally {
     await db.$disconnect();
   }

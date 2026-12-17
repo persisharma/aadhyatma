@@ -101,7 +101,7 @@ describe("parseEventsBatch", () => {
 });
 
 it("accepts fixed Home banner actions and rejects identifiers and invented conversions", () => {
-  const actions = ["banner_view", "dismiss", "instagram_view", "facebook_view",
+  const actions = ["banner_view", "gallery_tap", "gallery_view", "instagram_reported_new", "facebook_reported_existing", "facebook_later", "dismiss", "instagram_view", "facebook_view",
     ...["instagram", "facebook", "media", "facebook_media"].flatMap(target =>
       ["tap", "opened", "failed"].map(action => target + "_" + action))];
   const social = { name: "home_social", dayKey: "2026-12-07", screen: "Home" };
