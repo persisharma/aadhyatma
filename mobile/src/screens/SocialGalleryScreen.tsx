@@ -1,5 +1,5 @@
 import React from 'react';
-import { ActivityIndicator, AppState, FlatList, Image, Pressable, Text, View, useWindowDimensions } from 'react-native';
+import { ActivityIndicator, AppState, FlatList, Image, Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { useIsFocused } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -27,7 +27,7 @@ function Poster({ item, width, open }: { item: InstagramItem; width: number; ope
   const label = item.title || pick(lang, copy[item.kind]);
   const script = /[\u0900-\u097f]/.test(label) ? 'hi' : lang;
   return <Pressable onPress={open} accessibilityRole="link" accessibilityLabel={label + ' · Instagram'}
-    testID={'gallery-media-' + item.id} style={{ width, margin: 3, minHeight: width * 1.36, borderRadius: 13,
+    testID={'gallery-media-' + item.id} style={{ width, margin: 3, minHeight: width * 1.18, borderRadius: 13,
       overflow: 'hidden', backgroundColor: colors.inkSoft, justifyContent: 'flex-end' }}>
     {item.thumbnailUrl && !failed && <Image source={{ uri: item.thumbnailUrl }} resizeMode="cover" resizeMethod="resize"
       onError={() => setFailed(true)} style={{ position: 'absolute', width: '100%', height: '100%' }} />}
@@ -136,7 +136,7 @@ export default function SocialGalleryScreen({ navigation }: Props) {
   const items = React.useMemo(() => pages.flatMap(p => p.items).filter(i => filter === 'all' || filter === i.kind), [pages, filter]);
   const more = () => { if (last?.more && !loading && !error) void load(last.page + 1, last.verifiedAt); };
   const compact = height / fontScale < 590;
-  const controlsBar = initial && <FollowControls controls={controls} />;
+
   return <SafeAreaView edges={['top','left','right']} style={{ flex: 1, backgroundColor: colors.parchmentSoft }}>
     <ReaderHeader title={pick(lang, copy.title)} onBack={navigation.goBack} />
     {initial && <>
@@ -147,7 +147,6 @@ export default function SocialGalleryScreen({ navigation }: Props) {
           <Text style={[typography.listingBodyLatin, { color: colors.inkSoft }]}>@vedansh.app</Text>
         </View>
       </View>}
-      {!compact && controlsBar}
       <View style={{ flexDirection: 'row', paddingHorizontal: 12, borderColor: colors.divider, borderBottomWidth: 1 }}>
         {(['all','reel','post'] as const).map(tab => <Pressable key={tab} accessibilityRole="tab"
           accessibilityState={{ selected: filter === tab }} testID={'gallery-filter-' + tab}
@@ -158,7 +157,7 @@ export default function SocialGalleryScreen({ navigation }: Props) {
         </Pressable>)}
       </View>
     </>}
-    <FlatList ListHeaderComponent={compact ? controlsBar : null} ref={list} key={columns} numColumns={columns} data={items} keyExtractor={item => item.id}
+    <FlatList testID="gallery-grid" style={{ flex: 1 }} ref={list} key={columns} numColumns={columns} data={items} keyExtractor={item => item.id}
       contentContainerStyle={{ padding: 12, paddingBottom: 40 }} initialNumToRender={5} windowSize={5}
       onEndReached={more} onEndReachedThreshold={0.4}
       renderItem={({ item }) => <Poster item={item} width={tileWidth} open={() => {
@@ -175,5 +174,13 @@ export default function SocialGalleryScreen({ navigation }: Props) {
           </Text>
         </Pressable> : !items.length && initial ? <Text style={[body, { textAlign: 'center', color: colors.inkSoft }]}>{pick(lang, copy.empty)}</Text> : null}
     />
+    {initial && <View testID="gallery-footer" style={{ flexShrink: 1, maxHeight: '40%',
+      backgroundColor: colors.parchmentSoft, borderTopWidth: 1, borderTopColor: colors.divider }}>
+      {/* Keep the controls outside the grid so the last tile can scroll fully into view.
+          On very short screens large text can scroll within the footer itself. */}
+      <ScrollView key={controls.question ?? 'links'} style={{ flexGrow: 0 }} nestedScrollEnabled>
+        <FollowControls controls={controls} />
+      </ScrollView>
+    </View>}
   </SafeAreaView>;
 }

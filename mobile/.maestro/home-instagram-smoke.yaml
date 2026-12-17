@@ -27,6 +27,8 @@ appId: com.prashantsharma.vedansh
       - assertNotVisible: { id: gallery-media-1 }
       - tapOn: { id: gallery-filter-reel }
       - assertVisible: { id: gallery-media-1 }
+      - assertVisible: { id: gallery-follow-instagram }
+      - assertVisible: { id: gallery-follow-facebook }
       - tapOn: "Back|वापस|पीछे"
       - extendedWaitUntil:
           visible: { id: home-instagram-open }

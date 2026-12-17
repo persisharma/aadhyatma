@@ -536,7 +536,11 @@ test('gallery filters, retries, links only the selected item and records volunta
   await act(async () => control('gallery-follow-instagram').props.onPress());
   await act(async () => notifyAppState('background'));
   await act(async () => notifyAppState('active'));
+  expect(found('social-return').length).toBeGreaterThan(0);
+  expect(found('gallery-follow-instagram')).toHaveLength(0);
+  expect(control('gallery-media-18')).toBeDefined();
   await act(async () => control('social-reported_new').props.onPress());
+  expect(control('gallery-follow-facebook')).toBeDefined();
   const events = mockEmit.mock.calls.map(([, event]) => [event.screen, event.params.action]);
   expect(events).toContainEqual(['SocialGallery', 'instagram_reported_new']);
   expect(events).toContainEqual(['SocialGallery', 'media_opened']);
@@ -569,4 +573,29 @@ test('failed profile launch cannot be credited on a later foreground event', asy
   expect(found('social-reported_new')).toHaveLength(0);
   expect(mockConfirm).not.toHaveBeenCalled();
   expect(mockEmit.mock.calls.map(([, e]) => e.params.action)).toEqual(['instagram_failed']);
+});
+
+
+test.each([
+  ['hi', 'भक्ति के रंग'], ['en', 'Colours of devotion'], ['gu', 'ભક્તિના રંગો'],
+  ['kn', 'ಭಕ್ತಿಯ ಬಣ್ಣಗಳು'], ['mr', 'भक्तीचे रंग'], ['te', 'భక్తి రంగులు'],
+] as const)('the %s gallery keeps the profile controls outside the scrolling grid', async (language, title) => {
+  mockLang = language;
+  testFetch.mockImplementation(async () => gallery());
+  await mount();
+  expect(shown()).toContain(title);
+  await unmount();
+  const props = { route: { name: 'SocialGallery', key: 'gallery' }, navigation: { goBack: jest.fn() } };
+  await act(async () => { tree = TestRenderer.create(<Screen {...(props as unknown as React.ComponentProps<typeof Screen>)} />); });
+  const grid = found('gallery-grid')[0];
+  const footer = found('gallery-footer')[0];
+  expect(grid.findAll(n => n.props.testID === 'gallery-footer')).toHaveLength(0);
+  for (const platform of ['instagram', 'facebook']) {
+    expect(footer.findAll(n => n.props.testID === 'gallery-follow-' + platform).length).toBeGreaterThan(0);
+  }
+  if (language === 'hi') expect(shown()).toContain('रोज़ नई कथाओं के लिए हमसे जुड़ें');
+  await act(async () => control('gallery-filter-reel').props.onPress());
+  expect(control('gallery-media-17')).toBeDefined();
+  expect(found('gallery-media-18')).toHaveLength(0);
+  expect(found('gallery-footer')[0]).toBe(footer);
 });

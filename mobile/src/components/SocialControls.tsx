@@ -17,7 +17,8 @@ type Surface = 'Home' | 'SocialGallery';
 type Answer = 'reported_new' | 'reported_existing' | 'later';
 const labels = (hi: string, en: string, gu: string, kn: string, mr: string, te: string) => ({ hi, en, gu, kn, mr, te });
 export const galleryCopy = {
-  title: labels('रील और पोस्ट','Reels and posts','રીલ અને પોસ્ટ','ರೀಲ್ಸ್ ಮತ್ತು ಪೋಸ್ಟ್‌ಗಳು','रील आणि पोस्ट','రీల్స్ మరియు పోస్ట్‌లు'),
+  title: labels('भक्ति के रंग','Colours of devotion','ભક્તિના રંગો','ಭಕ್ತಿಯ ಬಣ್ಣಗಳು','भक्तीचे रंग','భక్తి రంగులు'),
+  invite: labels('रोज़ नई कथाओं के लिए हमसे जुड़ें','Follow us for new stories every day','રોજ નવી કથાઓ માટે અમારી સાથે જોડાઓ','ಪ್ರತಿದಿನ ಹೊಸ ಕಥೆಗಳಿಗಾಗಿ ನಮ್ಮೊಂದಿಗೆ ಸೇರಿ','रोज नव्या कथांसाठी आमच्यासोबत जुळा','రోజూ కొత్త కథల కోసం మాతో చేరండి'),
   brand: labels('वेदांश','Vedansh','વેદાંશ','ವೇದಾಂಶ','वेदांश','వేదాంశ్'),
   fresh: labels('नया','New','નવું','ಹೊಸದು','नवीन','కొత్తది'),
   browse: labels('सभी देखें','View all','બધું જુઓ','ಎಲ್ಲವನ್ನೂ ನೋಡಿ','सर्व पाहा','అన్నీ చూడండి'),
@@ -111,9 +112,15 @@ export function FollowControls({ controls, tracker }: {
   const { width, fontScale } = useWindowDimensions();
   const { activateTile, beginTilePress, finishTilePress } = useTilePress();
   const body = lang === 'en' ? typography.listingBodyLatin : typography.listingBody;
+  const platforms = SOCIAL_PLATFORMS.filter(p => socialPageUrl(p));
+  const invite = !home && !question && platforms.some(p => !state.social.confirmed[p]);
+  const stacked = width / fontScale < 340;
   return <View onLayout={tracker?.onFooter} style={{ marginHorizontal: 14, paddingVertical: 6, borderTopWidth: home ? 1 : 0, borderColor: colors.divider }}>
-    <View style={{ flexDirection: width / fontScale < 340 ? 'column' : 'row', gap: 8 }}>
-      {SOCIAL_PLATFORMS.filter(p => socialPageUrl(p)).map(p => {
+    {invite && <Text style={[body, { color: colors.ink, textAlign: 'center', marginBottom: 6 }]}>
+      {pick(lang, galleryCopy.invite)}
+    </Text>}
+    {(home || !question) && <View style={{ flexDirection: stacked ? 'column' : 'row', gap: 8 }}>
+      {platforms.map(p => {
         const label = state.social.confirmed[p] ? socialPlatformName(p) : socialFollowLabel(lang, p);
         const tap = () => { void follow(p, tracker); };
         const color = p === 'instagram' ? '#A42D4F' : '#2457A2';
@@ -122,22 +129,30 @@ export function FollowControls({ controls, tracker }: {
           accessibilityLabel={label} accessibilityRole="link"
           onPressIn={home ? () => beginTilePress(tap) : undefined} onPressOut={home ? finishTilePress : undefined}
           onPress={home ? () => activateTile(tap) : tap}
-          style={{ flexGrow: 1, flexBasis: width / fontScale < 340 ? 'auto' : 0, minHeight: 46, padding: 5, gap: 4,
+          style={{ flexGrow: 1, flexBasis: stacked ? 'auto' : 0, minHeight: 46, padding: 5, gap: 4,
             flexDirection: 'row', alignItems: 'center', justifyContent: 'center', borderRadius: 12, backgroundColor: home ? undefined : color }}>
           <Icon size={19} color={home ? color : 'white'} />
           <Text style={[body, { textAlign: 'center', flexShrink: 1, color: home ? color : 'white' }]}>{label}</Text>
         </Pressable>;
       })}
-    </View>
-    {question && <View>
-      <Text accessibilityLiveRegion="polite" style={[body, { textAlign: 'center', color: colors.ink }]}>
-        {socialPlatformName(question)} · {pick(lang, galleryCopy.question)}
+    </View>}
+    {question && <View testID="social-return">
+      <Text style={[typography.listingBodyLatin, { textAlign: 'center', color: colors.instagramAction }]}>
+        {socialPlatformName(question)}
+      </Text>
+      <Text accessibilityLiveRegion="polite" style={[body, { textAlign: 'center', color: colors.ink, marginBottom: 6 }]}>
+        {pick(lang, galleryCopy.question)}
       </Text>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' }}>
         {(['reported_new','reported_existing','later'] as const).map(value =>
           <Pressable key={value} accessibilityRole="button" testID={'social-' + value}
-            onPress={() => answer(value)} style={{ minHeight: 44, paddingHorizontal: 7, justifyContent: 'center' }}>
-            <Text style={[body, { color: colors.instagramAction }]}>{pick(lang, galleryCopy[value])}</Text>
+            onPress={() => answer(value)} style={{ minHeight: 44, paddingHorizontal: 8, justifyContent: 'center',
+              margin: 2, borderRadius: 12, maxWidth: '100%', borderColor: colors.instagramAction,
+              borderWidth: value === 'reported_existing' ? 1 : 0,
+              backgroundColor: value === 'reported_new' ? colors.instagramAction : 'transparent' }}>
+            <Text style={[body, { textAlign: 'center', color: value === 'reported_new' ? 'white' : colors.instagramAction }]}>
+              {pick(lang, galleryCopy[value])}
+            </Text>
           </Pressable>)}
       </View>
     </View>}
