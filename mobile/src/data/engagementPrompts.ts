@@ -13,9 +13,6 @@ export const ENGAGEMENT_PROMPTS = {
   instagramUrl: INSTAGRAM_URL,
   // Owner-supplied Facebook share link; retain its app/browser hand-off target.
   facebookUrl: 'https://www.facebook.com/share/18wwA4vHG4/?mibextid=wwXIfr' as string | null,
-  // The same page's Reels tab, newest first. Home's card sends a reel here: the
-  // Facebook copy is a separate upload, so there is no matching reel link to open.
-  facebookReelsUrl: 'https://www.facebook.com/profile.php?id=61594970420675&sk=reels_tab' as string | null,
 };
 
 export type SocialPlatform = 'instagram' | 'facebook';
@@ -33,28 +30,12 @@ export function socialFollowLabel(lang: Lang, platform: SocialPlatform): string 
   });
 }
 
-export function socialWatchLabel(lang: Lang, platform: SocialPlatform): string {
-  const name = socialPlatformName(platform);
-  return pick(lang, {
-    hi: `${name} पर देखें`, en: `Watch on ${name}`, gu: `${name} પર જુઓ`,
-    kn: `${name} ನಲ್ಲಿ ನೋಡಿ`, mr: `${name} वर पाहा`, te: `${name}లో చూడండి`,
-  });
-}
-
 /** HTTPS opens the installed app or browser, without new native scheme queries. */
 export function socialPageUrl(platform: SocialPlatform): string | null {
   return safeSocialUrl(platform, platform === 'instagram' ? ENGAGEMENT_PROMPTS.instagramUrl : ENGAGEMENT_PROMPTS.facebookUrl);
 }
 
-/** Where Home's card shows today's item on Facebook: a reel under the page's
- * Reels tab, a post on the page. Removing the page link removes the button. */
-export function facebookWatchUrl(kind: 'post' | 'reel'): string | null {
-  const page = socialPageUrl('facebook');
-  if (!page || kind === 'post') return page;
-  return safeSocialUrl('facebook', ENGAGEMENT_PROMPTS.facebookReelsUrl) ?? page;
-}
-
-function safeSocialUrl(platform: SocialPlatform, raw: string | null): string | null {
+export function safeSocialUrl(platform: SocialPlatform, raw: string | null): string | null {
   if (!raw) return null;
   const hosts = platform === 'instagram' ? ['instagram.com', 'www.instagram.com']
     : ['facebook.com', 'www.facebook.com', 'm.facebook.com'];

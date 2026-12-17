@@ -4,8 +4,9 @@ import { AppState, Alert, Linking, StyleSheet, Text, type LayoutChangeEvent, typ
 import TestRenderer, { act } from 'react-test-renderer';
 
 import HomeInstagramUpdate from '@/components/home/HomeInstagramUpdate';
-import { ENGAGEMENT_PROMPTS, facebookWatchUrl, newSocialPromptState } from '@/data/engagementPrompts';
+import { ENGAGEMENT_PROMPTS, newSocialPromptState } from '@/data/engagementPrompts';
 import type { Lang } from '@/data/gita/language';
+import { FACEBOOK_REELS_URL, facebookWatchUrl } from '@/social/homeWatchLinks';
 import { createHomeSocialTracker } from '@/social/homeSocialTracker';
 import { getVisibleInstagramItem, type InstagramSnapshot } from '@/social/instagramFeedContract';
 
@@ -50,7 +51,6 @@ const testFetch = jest.fn();
 const previousFetch = global.fetch;
 const initialAppState = AppState.currentState;
 const facebookPage = ENGAGEMENT_PROMPTS.facebookUrl;
-const facebookReels = ENGAGEMENT_PROMPTS.facebookReelsUrl;
 let tree: TestRenderer.ReactTestRenderer | undefined;
 let notifyAppState: (state: AppStateStatus) => void;
 const feed = (item: InstagramSnapshot['item'], verifiedAt = Date.now()) => ({
@@ -100,7 +100,6 @@ beforeEach(async () => {
   mockFocused = true;
   mockSocial = newSocialPromptState();
   ENGAGEMENT_PROMPTS.facebookUrl = facebookPage;
-  ENGAGEMENT_PROMPTS.facebookReelsUrl = facebookReels;
   global.fetch = testFetch.mockReset().mockImplementation(async () => feed(first));
   openUrl.mockReset().mockResolvedValue(undefined);
   alert.mockClear();
@@ -114,7 +113,6 @@ beforeEach(async () => {
 afterEach(async () => {
   await unmount();
   ENGAGEMENT_PROMPTS.facebookUrl = facebookPage;
-  ENGAGEMENT_PROMPTS.facebookReelsUrl = facebookReels;
   jest.spyOn(AppState, 'addEventListener').mockRestore();
   jest.useRealTimers();
 });
@@ -161,7 +159,7 @@ test('each watch button hands off to its own platform and a successful one marks
   expect(control('home-watch-instagram').props.accessibilityLabel).toBe("Today's story. Watch on Instagram");
   expect(control('home-watch-facebook').props.accessibilityLabel).toBe("Today's story. Watch on Facebook");
   await act(async () => control('home-watch-facebook').props.onPress());
-  expect(openUrl).toHaveBeenLastCalledWith(facebookReels);
+  expect(openUrl).toHaveBeenLastCalledWith(FACEBOOK_REELS_URL);
   expect(alert).toHaveBeenCalledWith('Facebook', expect.stringContaining('Try again'));
   expect(control('home-watch-facebook')).toBeDefined();
   await act(async () => control('home-watch-facebook').props.onPress());
@@ -184,15 +182,12 @@ test('each watch button hands off to its own platform and a successful one marks
 });
 
 test('the Facebook watch button follows the page link: reels tab, page, or no button', () => {
-  expect(facebookWatchUrl('reel')).toBe(facebookReels);
-  expect(new URL(facebookReels!).searchParams.get('sk')).toBe('reels_tab');
+  expect(facebookWatchUrl('reel')).toBe(FACEBOOK_REELS_URL);
+  expect(new URL(FACEBOOK_REELS_URL).searchParams.get('sk')).toBe('reels_tab');
   expect(facebookWatchUrl('post')).toBe(facebookPage);
-  ENGAGEMENT_PROMPTS.facebookReelsUrl = 'https://example.org/reels';
-  expect(facebookWatchUrl('reel')).toBe(facebookPage);
-  ENGAGEMENT_PROMPTS.facebookReelsUrl = null;
-  expect(facebookWatchUrl('reel')).toBe(facebookPage);
+  expect(facebookWatchUrl('reel', 'https://example.org/reels')).toBe(facebookPage);
+  expect(facebookWatchUrl('reel', null)).toBe(facebookPage);
   ENGAGEMENT_PROMPTS.facebookUrl = null;
-  ENGAGEMENT_PROMPTS.facebookReelsUrl = facebookReels;
   expect(facebookWatchUrl('reel')).toBeNull();
 });
 

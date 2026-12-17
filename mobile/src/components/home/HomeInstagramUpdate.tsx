@@ -7,10 +7,11 @@ import AppIcon from '@/components/AppIcon';
 import { useRatingPrompt } from '@/contexts/RatingPromptContext';
 import { useTilePress } from '@/contexts/TilePressContext';
 import {
-  facebookWatchUrl, pendingSocialPlatforms, socialFollowLabel, socialPageUrl, socialPlatformName, socialWatchLabel,
+  pendingSocialPlatforms, socialFollowLabel, socialPageUrl, socialPlatformName,
   type SocialPlatform,
 } from '@/data/engagementPrompts';
 import { useGitaLanguage, type Lang } from '@/data/gita/language';
+import { facebookWatchUrl, socialWatchLabel } from '@/social/homeWatchLinks';
 import { INSTAGRAM_FEED_ENABLED, useInstagramFeed } from '@/social/useInstagramFeed';
 import type { HomeSocialTracker } from '@/social/homeSocialTracker';
 import type { InstagramItem } from '@/social/instagramFeedContract';
