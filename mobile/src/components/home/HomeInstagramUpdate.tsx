@@ -16,7 +16,7 @@ import type { HomeSocialTracker } from '@/social/homeSocialTracker';
 import type { InstagramItem } from '@/social/instagramFeedContract';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
-import { scriptBodyFont, scriptTitleFont, titleFontByLang } from '@/utils/langType';
+import { scriptTitleFont, titleFontByLang } from '@/utils/langType';
 import { pick } from '@/utils/localize';
 
 const copy = {
@@ -36,19 +36,7 @@ const copy = {
     gu: 'લિંક ખૂલી નહીં. ફરી પ્રયાસ કરો.', kn: 'ಲಿಂಕ್ ತೆರೆಯಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
     mr: 'लिंक उघडली नाही. पुन्हा प्रयत्न करा.', te: 'లింక్ తెరుచుకోలేదు. మళ్లీ ప్రయత్నించండి.',
   },
-  now: {
-    hi: 'अभी', en: 'Just now', gu: 'હમણાં', kn: 'ಈಗಷ್ಟೇ', mr: 'आत्ताच', te: 'ఇప్పుడే',
-  },
 };
-
-function itemAge(lang: Lang, publicSince: number): string {
-  const hours = Math.floor((Date.now() - publicSince) / (60 * 60 * 1000));
-  if (hours < 1) return pick(lang, copy.now);
-  return pick(lang, {
-    hi: `${hours} घंटे पहले`, en: `${hours}h ago`, gu: `${hours} કલાક પહેલાં`,
-    kn: `${hours} ಗಂಟೆ ಹಿಂದೆ`, mr: `${hours} तासांपूर्वी`, te: `${hours} గంటల క్రితం`,
-  });
-}
 
 function Cover({ item }: { item: InstagramItem }) {
   const { colors, radii } = useTheme();
@@ -99,7 +87,6 @@ function InstagramUpdate({ tracker, day }: Props) {
   if (!item) return null;
 
   const label = pick(lang, copy[item.kind]);
-  const age = itemAge(lang, item.publicSince);
   // The topic is the caption's own words, so it keeps the caption's script.
   const topicLang: Lang = item.title && /[\u0900-\u097F]/.test(item.title) ? 'hi' : lang;
   const facebookUrl = facebookWatchUrl(item.kind);
@@ -132,7 +119,6 @@ function InstagramUpdate({ tracker, day }: Props) {
   };
   const bodyToken = lang === 'en' ? typography.listingBodyLatin : typography.listingBody;
   const actionFont = scriptTitleFont(lang, fontFamilies.interSemiBold);
-  const ageStyle = { color: colors.inkMuted, fontFamily: scriptBodyFont(lang, fontFamilies.inter) };
 
   return (
     <View
@@ -171,25 +157,17 @@ function InstagramUpdate({ tracker, day }: Props) {
           <View style={styles.labels}>
             {item.title ? (
               <>
-                <View style={[styles.details, { columnGap: spacing.xs }]}>
-                  <Text style={[styles.actionText, bodyToken, {
-                    color: colors.instagramAction, fontFamily: actionFont,
-                  }]}>{label}</Text>
-                  <Text style={[styles.actionText, bodyToken, ageStyle]}>· {age}</Text>
-                </View>
+                <Text style={[bodyToken, { color: colors.instagramAction, fontFamily: actionFont }]}>{label}</Text>
                 <Text numberOfLines={2} style={[
                   topicLang === 'en' ? typography.listingTitleLatin : typography.listingTitle,
                   { color: colors.ink, fontFamily: titleFontByLang(topicLang) },
                 ]}>{item.title}</Text>
               </>
             ) : (
-              <>
-                <Text style={[
-                  lang === 'en' ? typography.listingTitleLatin : typography.listingTitle,
-                  { color: colors.ink, fontFamily: titleFontByLang(lang) },
-                ]}>{label}</Text>
-                <Text style={[bodyToken, ageStyle]}>{age}</Text>
-              </>
+              <Text style={[
+                lang === 'en' ? typography.listingTitleLatin : typography.listingTitle,
+                { color: colors.ink, fontFamily: titleFontByLang(lang) },
+              ]}>{label}</Text>
             )}
           </View>
         </Pressable>
@@ -280,7 +258,6 @@ const styles = StyleSheet.create({
   labels: { flex: 1 },
   cover: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   coverImage: { width: '100%', height: '100%' },
-  details: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap' },
   actionText: { flexShrink: 1 },
   play: { position: 'absolute', bottom: 3, right: 3, borderRadius: 4, padding: 2 },
   dismiss: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },

@@ -6,12 +6,12 @@ Show the latest publicly shared post or reel from [@vedansh.app](https://www.ins
 
 The current [Home screen](../../mobile/src/screens/HomeScreen.tsx#L438) renders the Today strip, the setup nudge when applicable, deity-day links and recommendations. Place the card directly after the setup nudge, or directly after the Today strip when the nudge is absent. Use the Home card palette, a small square preview, and the existing localized fonts and tap affordances. The card is one row at ordinary text sizes and grows at larger settings.
 
-> 40dp cover · **Today's story** · 2h ago · Dismiss ×\
+> 40dp cover · **Today's story** · Dismiss ×\
 > **लक्ष्मण 14 साल क्यों नहीं सोए?**\
 > **Watch on Instagram ↗** · **Watch on Facebook ↗**\
 > **Follow on Instagram ↗** · **Follow on Facebook ↗**
 
-The same item is posted on both platforms, so the heading names neither (17 Dec 2026). Use **Today's post** for a photo or carousel. The second line is the item's topic: the publisher reads the caption and keeps its hook, the first question in the caption's own script, else its first statement that is not a date, skipping the search keyword before `|` and any line about the app. It is at most 80 characters and is shown as written, in the caption's language. If the snapshot would pass its 1,024-byte limit, the title is cut at a word, then dropped, before the cover is. A caption that yields nothing leaves the heading alone on the card.
+The same item is posted on both platforms, so the heading names neither, and it shows no age beside "today's" (17 Dec 2026). Use **Today's post** for a photo or carousel. The second line is the item's topic: the publisher reads the caption and keeps its hook, the first question in the caption's own script, else its first statement that is not a date, skipping the search keyword before `|` and any line about the app. It is at most 80 characters and is shown as written, in the caption's language. If the snapshot would pass its 1,024-byte limit, the title is cut at a word, then dropped, before the cover is. A caption that yields nothing leaves the heading alone on the card.
 
 **Watch on Facebook** opens the Vedansh page's Reels tab for a reel (`facebookReelsUrl` in [engagement prompts](../../mobile/src/data/engagementPrompts.ts)) and the page for a post. The Facebook copy is a separate upload, so there is no matching link to open; the newest reel is first on that tab. A successful hand-off from either watch link hides the item. For **Watch on Instagram**, open the specific HTTPS permalink using the app's existing approach to [Instagram links](../../mobile/src/data/shareLinks.ts#L17). The OS can open the Instagram app or browser. The thumbnail is optional. If the cover is missing or fails to load, show the Instagram icon within the same tile. Give the link and dismiss control separate accessible names and targets.
 

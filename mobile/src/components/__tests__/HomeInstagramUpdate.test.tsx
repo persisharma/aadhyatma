@@ -128,7 +128,7 @@ afterAll(() => {
 
 test('dismiss and relaunch hide the same media; the next ID returns as a post', async () => {
   await mount();
-  expect(shown()).toEqual(expect.arrayContaining([expect.stringContaining("Today's story"), first.title]));
+  expect(shown().slice(0, 2)).toEqual(["Today's story", first.title]);
   await act(async () => control('home-instagram-dismiss').props.onPress());
   expect(found('home-instagram-open')).toHaveLength(0);
   expect(openUrl).not.toHaveBeenCalled();
@@ -137,8 +137,8 @@ test('dismiss and relaunch hide the same media; the next ID returns as a post', 
   expect(found('home-instagram-open')).toHaveLength(0);
   testFetch.mockImplementation(async () => feed(second));
   await tick(5 * 60 * 1000);
-  expect(shown()).toContain("Today's post");
-  expect(shown().join(' ')).not.toMatch(/story|सोए/);
+  expect(shown()[0]).toBe("Today's post");
+  expect(shown().join(' ')).not.toMatch(/story|सोए|ago/);
 });
 
 test('links the exact media and marks it seen only after a successful handoff', async () => {
@@ -381,9 +381,8 @@ test.each([
 ] as const)('localizes the %s card without naming one platform in its title', async (lang, label, watch, dismiss, follow) => {
   mockLang = lang;
   await mount();
-  const [heading, , title] = shown();
-  expect(heading).toContain(label);
-  expect(heading).not.toMatch(/Instagram|Facebook/);
+  const [heading, title] = shown();
+  expect(heading).toBe(label);
   expect(title).toBe(first.title);
   expect(control('home-instagram-dismiss').props.accessibilityLabel).toBe(dismiss);
   for (const platform of ['instagram', 'facebook']) {
