@@ -141,8 +141,11 @@ test('Sudarshan compares the same house across three origins, with all twelve av
   }
   tap('kundali-compare-moon-1');
   expect(text()).toContain('House 1 · you yourself');
-  tapLabel('Done with Kundali explanation');
+  tapLabel('Back in Kundali explanation');
   expect(byId('kundali-compare-moon-12')).toBeTruthy();
+  tap('kundali-compare-sun-2');
+  tapLabel('Close Kundali explanation');
+  expect(tree.root.findAllByType(Native.Modal)).toHaveLength(0);
 });
 
 test('coincident origins stay separately labelled for every house on the wheel and in text', () => {
@@ -184,7 +187,7 @@ test('Back from a reference retains the Sudarshan selection and text mode', () =
   tap('kundali-chart-reference');
   tap('return-reference');
   tapLabel('Back in Kundali explanation');
-  tapLabel('Done with Kundali explanation');
+  tapLabel('Back in Kundali explanation');
   expect(byId('kundali-compare-sun-12')).toBeTruthy();
   tap('kundali-chakra-wheel');
   expect(byId('kundali-compare-moon-2')).toBeTruthy();

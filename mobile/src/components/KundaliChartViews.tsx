@@ -215,9 +215,9 @@ export function KundaliChartViews(props: Props) {
         }} />
     </View>
     <Text style={[ui.small, styles.note]}>{copy.sharing}</Text>
-    {sheet && <ChartSheet ui={ui} sheet={sheet} comparisonOffset={comparisonOffset} nested={trail.length > (panel === 'chakra' ? 1 : 0)} onBack={back}
+    {sheet && <ChartSheet ui={ui} sheet={sheet} comparisonOffset={comparisonOffset} nested={trail.length > 0} onBack={back}
       visible={!pendingTransit} onDismiss={() => pendingTransit && handoff(pendingTransit.graha, pendingTransit.house)}
-      onClose={panel === 'chakra' && trail.length ? leaveComparison : close} origin={activeOrigin}>
+      onClose={close} origin={activeOrigin}>
       {sheet.kind === 'chakra' && <Comparison ui={ui} views={views} state={chakra} onChange={setChakra}
         onOpen={(id, number) => {
           setComparison(id);

@@ -112,6 +112,7 @@ export default function PersonChips({
               accessibilityRole="button"
               accessibilityState={{ selected }}
               accessibilityLabel={selectAccessibilityLabel(label)}
+              accessibilityValue={selected && chartCaption ? { text: chartCaption } : undefined}
               style={({ pressed }) => [
                 styles.chip,
                 selected && chartCaption ? { maxWidth: 290 } : null,

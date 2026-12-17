@@ -24,7 +24,7 @@ import CalendarDatePicker from '@/components/CalendarDatePicker';
 import BirthTimeDialog from '@/components/BirthTimeDialog';
 import { BirthTools } from '@/components/KundaliBirthTools';
 import { ReadingFocus, GrahaList } from '@/components/KundaliReadings';
-import { GocharTeaser, KundaliGochar, TransitDetails } from '@/components/KundaliGochar';
+import { DashaSummary, GocharTeaser, KundaliGochar, TransitDetails } from '@/components/KundaliGochar';
 import { KundaliChartViews } from '@/components/KundaliChartViews';
 import { useJyotishNow } from '@/panchang/useJyotishNow';
 import { ageBandAt } from '@/panchang/kundaliBasis';
@@ -1072,6 +1072,13 @@ function KundaliResult({
       )}
       {activeTab === 'dasha' && (
         <View>
+          {currentDasha && (
+            <DashaSummary
+              current={currentDasha}
+              onLord={graha => readings ? onDetail('graha', graha) : onOpenGrahaReference(graha)}
+              onGochar={() => switchTab('gochar')}
+            />
+          )}
           <SectionIntro
             hi="विम्शोत्तरी दशा"
             en="Vimshottari Dasha"
@@ -1809,11 +1816,6 @@ const styles = StyleSheet.create({
   primaryButton: { minHeight: 50, marginTop: 18, alignItems: 'center', justifyContent: 'center' },
   primaryButtonText: { fontFamily: fontFamilies.interSemiBold, fontSize: 14 },
   secondaryAction: { minHeight: 44, alignItems: 'center', justifyContent: 'center', marginTop: 10 },
-  resultHeader: { minHeight: 76, borderWidth: 1, padding: 14, flexDirection: 'row', alignItems: 'center', gap: 12 },
-  lagnaPill: { minWidth: 72, paddingVertical: 7, paddingHorizontal: 10, alignItems: 'center' },
-  lagnaLabel: { fontFamily: fontFamilies.interSemiBold, fontSize: 12, letterSpacing: 1 },
-  lagnaValue: { fontFamily: fontFamilies.latinSemiBold, fontSize: 15, marginTop: 2 },
-  lagnaTranslation: { fontFamily: fontFamilies.inter, fontSize: 12, marginTop: 1 },
   resultTabs: { flexDirection: 'row', padding: 3, borderWidth: 1, marginVertical: 12 },
   resultTab: { flexGrow: 1, flexShrink: 1, minHeight: 44, paddingHorizontal: 4, paddingVertical: 7, alignItems: 'center', justifyContent: 'center' },
   resultTabText: { fontFamily: fontFamilies.interSemiBold, fontSize: 12 },

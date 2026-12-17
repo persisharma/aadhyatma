@@ -278,7 +278,21 @@ appId: com.prashantsharma.vedansh
 - assertVisible: { id: "north-indian-chart" }
 - takeScreenshot: e2e-shots/kundali-chart-painted
 - tapOn: "Dasha tab"
+- assertVisible: "Your current Dasha"
+- assertVisible: { id: kundali-dasha-maha }
+- assertVisible: { id: kundali-dasha-antar }
+- scrollUntilVisible:
+    element: { id: kundali-dasha-gochar }
+- tapOn: { id: kundali-dasha-gochar }
+- assertVisible: { id: gochar-today }
+- tapOn: "Dasha tab"
+- scrollUntilVisible:
+    element: { text: "Vimshottari Dasha" }
+    centerElement: true
 - assertVisible: "Vimshottari Dasha"
+- scrollUntilVisible:
+    element: { id: dasha-progress-antar }
+    centerElement: true
 # Both nested periods run at once, so each gets its own labelled dates and
 # progress bar — the Mahadasha and the Antardasha inside it.
 - assertVisible:

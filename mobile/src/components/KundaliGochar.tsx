@@ -91,10 +91,56 @@ function Row({ ui, art, label, value, detail, onPress, id, divided }: {
     : <View style={style}>{inner}</View>;
 }
 
+// The birth periods use the live clock. Only the Gochar destination uses the daily snapshot.
+export function DashaSummary({ current, onLord, onGochar }: {
+  current: NonNullable<ReturnType<typeof getCurrentDasha>>;
+  onLord: (lord: Graha) => void;
+  onGochar: () => void;
+}) {
+  const ui = useUI();
+  const { lang, c, name } = ui;
+  const { maha, antar } = current;
+  const end = formatIndiaDate(maha.end, lang);
+  return <View style={{ gap: 12, marginBottom: 32 }}>
+    <View>
+      <Text style={ui.title}>{pick(lang, {
+        en: 'Your current Dasha', hi: 'आपकी वर्तमान दशा', gu: 'તમારી વર્તમાન દશા',
+        kn: 'ನಿಮ್ಮ ಪ್ರಸ್ತುತ ದಶೆ', mr: 'तुमची सध्याची दशा', te: 'మీ ప్రస్తుత దశ',
+      })}</Text>
+      <Text style={ui.desc}>{pick(lang, {
+        en: 'The longer period and the shorter period within it.', hi: 'महादशा और उसके भीतर चल रही अन्तर्दशा।',
+        gu: 'મહાદશા અને તેની અંદર ચાલતી અંતર્દશા.', kn: 'ಮಹಾದಶೆ ಮತ್ತು ಅದರೊಳಗೆ ನಡೆಯುವ ಅಂತರ್ಧಶೆ.',
+        mr: 'महादशा आणि त्यात चालू असलेली अंतर्दशा.', te: 'మహాదశ, అందులో నడుస్తున్న అంతర్దశ.',
+      })}</Text>
+    </View>
+    <View style={ui.card}>
+      <Row ui={ui} art={maha.lord} label={c('महादशा', 'Mahadasha')} value={name(maha.lord)}
+        detail={pick(lang, { en: 'Until ' + end, hi: 'समाप्ति · ' + end, gu: end + ' સુધી',
+          kn: end + ' ವರೆಗೆ', mr: end + ' पर्यंत', te: end + ' వరకు' })}
+        id="kundali-dasha-maha" onPress={() => onLord(maha.lord)} />
+      {antar && <Row ui={ui} art={antar.lord} label={c('अन्तर्दशा', 'Antardasha')} value={name(antar.lord)}
+        detail={pick(lang, { en: 'Within this Mahadasha', hi: 'इसी महादशा के भीतर', gu: 'આ મહાદશામાં',
+          kn: 'ಈ ಮಹಾದಶೆಯೊಳಗೆ', mr: 'याच महादशेत', te: 'ఈ మహాదశలో' })}
+        id="kundali-dasha-antar" onPress={() => onLord(antar.lord)} divided />}
+    </View>
+    <View>
+      <Text style={ui.title}>{pick(lang, { en: 'What about today?', hi: 'आज क्या देखें?', gu: 'આજે શું જોવું?',
+        kn: 'ಇಂದು ಏನು ನೋಡಬೇಕು?', mr: 'आज काय पाहावे?', te: 'ఈ రోజు ఏం చూడాలి?' })}</Text>
+      <Text style={ui.desc}>{pick(lang, {
+        en: 'Gochar compares today’s sky with your birth chart.', hi: 'गोचर आज के ग्रहों की तुलना जन्म कुंडली से करता है।',
+        gu: 'ગોચર આજના ગ્રહોની તુલના તમારી જન્મકુંડળી સાથે કરે છે.', kn: 'ಗೋಚಾರವು ಇಂದಿನ ಗ್ರಹಗಳನ್ನು ನಿಮ್ಮ ಜನ್ಮಕುಂಡಲಿಯೊಂದಿಗೆ ಹೋಲಿಸುತ್ತದೆ.',
+        mr: 'गोचर आजच्या ग्रहांची तुलना तुमच्या जन्मकुंडलीशी करते.', te: 'గోచారం నేటి గ్రహాలను మీ జన్మ కుండలితో పోలుస్తుంది.',
+      })}</Text>
+    </View>
+    <Action ui={ui} label={pick(lang, { en: 'Open Gochar', hi: 'गोचर देखें', gu: 'ગોચર જુઓ',
+      kn: 'ಗೋಚಾರ ನೋಡಿ', mr: 'गोचर पहा', te: 'గోచారం చూడండి' })} id="kundali-dasha-gochar" onPress={onGochar} />
+  </View>;
+}
+
 function headline(ui: UI, reading: Reading) {
   if (reading.example === 'conversation') {
     return pick(ui.lang, {
-      en: 'Make space to listen', hi: 'बात साफ़ रखें, थोड़ा समय दें', gu: 'સાંભળવા માટે સમય આપો',
+      en: 'Speak clearly, give it time', hi: 'बात साफ़ रखें, थोड़ा समय दें', gu: 'સાંભળવા માટે સમય આપો',
       kn: 'ಕೇಳಲು ಸಮಯ ಕೊಡಿ', mr: 'ऐकण्यासाठी वेळ द्या', te: 'వినడానికి సమయం ఇవ్వండి',
     });
   }

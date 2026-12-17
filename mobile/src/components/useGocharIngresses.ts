@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { AppState, type AppStateStatus } from 'react-native';
 import { useIsFocused } from '@react-navigation/native';
 import { gocharIngressSteps, type GocharIngresses } from '@/panchang/gochar';
@@ -20,8 +20,15 @@ export function useGocharIngresses(
   const focused = useIsFocused();
   const anchor = indiaDayAnchor(at).getTime();
   const [result, setResult] = useState<Result | null>(null);
-  const week = chart && only ? completed.get(chart) : undefined;
-  const cached = week && week.anchor === anchor && (week.extended || !extended) ? week : null;
+  const week = chart ? completed.get(chart) : undefined;
+  const cached = useMemo(() => {
+    if (!week || week.anchor !== anchor || (extended && !week.extended)) return null;
+    if (!only) return week;
+    return {
+      ingresses: week.ingresses.filter(event => event.graha === only),
+      nextTransitionAt: only === 'saturn' ? week.nextTransitionAt : null,
+    };
+  }, [week, anchor, extended, only]);
   const current = result && result.chart === chart && result.anchor === anchor && result.only === only &&
     (result.extended || !extended) ? result : cached;
 
@@ -39,7 +46,10 @@ export function useGocharIngresses(
         const step = scan.next();
         if (step.done) {
           running = false;
-          if (!only) completed.set(chart, { anchor, extended, ...step.value });
+          const previous = completed.get(chart);
+          if (!only && (extended || previous?.anchor !== anchor || !previous.extended)) {
+            completed.set(chart, { anchor, extended, ...step.value });
+          }
           setResult({ chart, anchor, extended, only, ...step.value });
           return;
         }

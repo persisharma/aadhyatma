@@ -676,3 +676,36 @@ test('an open practice is dismissed after editing the birth time of the same per
     mockChart = original;
   }
 });
+
+test('v4 Dasha links both live periods to the correct graha and today to Gochar', () => {
+  const navigation = { ...mockNavigation, push: jest.fn() };
+  const tree = render(<KundaliScreen navigation={navigation as any} route={{ key: 'dashas', name: 'Kundali' } as any} />);
+  const tap = (testID: string) => act(() => tree.root.findByProps({ testID }).props.onPress());
+  tap('kundali-tab-dasha');
+  expect(textOf(tree)).toContain('Your current Dasha');
+  const current = getCurrentDasha(mockChart, new Date())!;
+  for (const key of ['maha', 'antar'] as const) {
+    tap('kundali-dasha-' + key);
+    expect(navigation.push).toHaveBeenLastCalledWith('KundaliDetail', {
+      personId: mockPerson.id, view: 'graha', graha: current[key]!.lord,
+    });
+  }
+  tap('kundali-dasha-gochar');
+  expect(tree.root.findByProps({ testID: 'kundali-tab-gochar' }).props.accessibilityState.selected).toBe(true);
+});
+
+test('the active chip announces its stamp and a comparison across midnight labels the other date', () => {
+  const tree = render(<KundaliScreen navigation={mockNavigation as any} route={{ key: 'identity', name: 'Kundali' } as any} />);
+  const chip = tree.root.findByProps({ accessibilityLabel: 'Show Kundali for Aarav' });
+  expect(chip.props.accessibilityValue.text).toContain('Ujjain');
+  const original = mockChart;
+  try {
+    mockChart = computeKundali({ ...original.input, date: new Date('1992-08-13T18:35:00Z') });
+    const time = renderDetail({ view: 'time' });
+    act(() => time.root.findByProps({ testID: 'time-delta-15' }).props.onPress());
+    expect(textOf(time)).toContain('13 Aug 1992');
+    expect(textOf(time)).toContain('23:50');
+  } finally {
+    mockChart = original;
+  }
+});

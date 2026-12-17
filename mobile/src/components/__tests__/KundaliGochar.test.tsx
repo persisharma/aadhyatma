@@ -54,7 +54,7 @@ test('IST day and degree labels use the day anchor and truncate to minutes', () 
 
 test('Moon-based prompts have inspectable transit evidence and use the practice from the calculated source', () => {
   show(gochar());
-  expect(text()).toContain('Make space to listen');
+  expect(text()).toContain('Speak clearly, give it time');
   press('gochar-practice');
   expect(actions.onPractice).toHaveBeenCalledWith('sun');
   press('gochar-why');
@@ -78,11 +78,11 @@ test('Moon-based prompts have inspectable transit evidence and use the practice 
 test('different Moon sign yields different guidance in both Overview and Today', () => {
   const other = computeKundali({ ...chart.input, date: new Date('1990-03-23T01:00Z') });
   show(<GocharTeaser chart={other} at={at} onPress={actions.onDasha} />);
-  expect(text()).not.toContain('Make space to listen');
+  expect(text()).not.toContain('Speak clearly, give it time');
   press('gochar-teaser');
   expect(actions.onDasha).toHaveBeenCalledTimes(1);
   show(gochar(other));
-  expect(text()).not.toContain('Make space to listen');
+  expect(text()).not.toContain('Speak clearly, give it time');
   press('gochar-why');
   expect(text()).toContain(computePersonalGuidance(other, at).pauseEn);
 });
@@ -190,7 +190,7 @@ test('unapproved practice source suppresses both practice buttons while the tran
   const gate = jest.spyOn(readingContent, 'grahaReadingsApproved').mockReturnValue(false);
   try {
     show(gochar());
-    expect(text()).toContain('Make space to listen');
+    expect(text()).toContain('Speak clearly, give it time');
     expect(tree.root.findAllByProps({ testID: 'gochar-practice' })).toHaveLength(0);
     press('gochar-why');
     press('gochar-basis-0');
@@ -218,6 +218,9 @@ test('reopening a calculated weekly ingress performs no additional searches, inc
     expect(text()).toContain('Next change');
     show(week(false));
     show(week(true));
+    press('gochar-today');
+    press('gochar-week');
+    act(() => jest.runAllTimers());
     expect(scan).toHaveBeenCalledTimes(1);
     show(<TransitDetails chart={profile} at={new Date('2026-12-18T06:00Z')} graha="mercury" onPractice={actions.onPractice} onClose={actions.onDasha} />);
     expect(scan).toHaveBeenCalledTimes(2);

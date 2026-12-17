@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import type { Graha, KundaliChart } from '@/panchang/kundali';
+import { indiaDateKey, type Graha, type KundaliChart } from '@/panchang/kundali';
 import { birthTimeSensitivity, rashiBoundaryReview } from '@/panchang/kundaliViews';
 import { nameSounds, matchNameSound } from '@/panchang/kundaliTools';
 import {
@@ -10,6 +10,7 @@ import {
   RASHI_NAMES_HI,
 } from '@/panchang/names';
 import { pick } from '@/utils/localize';
+import { formatIndiaDate } from './gocharFormat';
 import KundaliArtwork from './KundaliArtwork';
 import { useReadingUI } from './KundaliLearning';
 
@@ -201,6 +202,11 @@ export function BirthTimeComparison({ chart }: { chart: KundaliChart }) {
   const [minutes, setMinutes] = useState(1);
   const near = useMemo(() => rashiBoundaryReview(chart), [chart]);
   const pair = useMemo(() => birthTimeSensitivity(chart, minutes), [chart, minutes]);
+  const times = [pair[0].date, chart.input.date, pair[1].date];
+  const showDates = indiaDateKey(times[0]) !== indiaDateKey(times[2]);
+  const labels = times.map(date => showDates
+    ? formatIndiaDate(date, ui.lang) + '\n' + clock.format(date)
+    : clock.format(date));
   const bodies: { graha: Graha | 'lagna'; rashiIndex: number; house: number }[] = [
     { graha: 'lagna', rashiIndex: chart.lagnaRashiIndex, house: 1 },
     ...chart.grahas,
@@ -297,7 +303,7 @@ export function BirthTimeComparison({ chart }: { chart: KundaliChart }) {
                   ]}
                 >
                   <Text style={ui.label}>
-                    {clock.format([pair[0].date, chart.input.date, pair[1].date][i])}
+                    {labels[i]}
                   </Text>
                   <Text style={ui.body}>{ui.c(RASHI_NAMES_HI[s], RASHI_NAMES_EN[s])}</Text>
                 </View>
