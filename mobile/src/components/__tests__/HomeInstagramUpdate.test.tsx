@@ -3,6 +3,7 @@ import React from 'react';
 import { AppState, Alert, Linking, StyleSheet, Text, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent, type AppStateStatus } from 'react-native';
 import TestRenderer, { act } from 'react-test-renderer';
 
+import Screen from '@/screens/SocialGalleryScreen';
 import HomeInstagramUpdate from '@/components/home/HomeInstagramUpdate';
 import { ENGAGEMENT_PROMPTS, newSocialPromptState } from '@/data/engagementPrompts';
 import type { Lang } from '@/data/gita/language';
@@ -523,9 +524,9 @@ test.each(['reported_new', 'reported_existing', 'later'])('only a successful pro
 });
 
 test('gallery filters, retries, links only the selected item and records voluntary answers against the gallery', async () => {
-  const Screen = require('@/screens/SocialGalleryScreen').default;
+
   testFetch.mockRejectedValueOnce(new Error('offline')).mockImplementation(async () => gallery());
-  await act(async () => { tree = TestRenderer.create(<Screen navigation={{ goBack: jest.fn() }} />); });
+  await act(async () => { tree = TestRenderer.create(<Screen {...({ route: { name: 'SocialGallery', key: 'gallery' }, navigation: { goBack: jest.fn() } } as unknown as React.ComponentProps<typeof Screen>)} />); });
   await act(async () => control('gallery-next').props.onPress());
   expect(control('gallery-media-17')).toBeDefined();
   await act(async () => control('gallery-filter-post').props.onPress());
@@ -541,4 +542,31 @@ test('gallery filters, retries, links only the selected item and records volunta
   expect(events).toContainEqual(['SocialGallery', 'media_opened']);
   expect(events.filter(([, action]) => action === 'gallery_view')).toHaveLength(1);
   expect(JSON.stringify(events)).not.toContain('https');
+});
+
+test.each(['hi','en','gu','kn','mr','te'] as const)('gallery in %s keeps both profile controls after confirmation', async language => {
+  mockLang = language;
+  mockSocial.confirmed = { facebook: true };
+  testFetch.mockImplementation(async () => gallery());
+  await mount();
+  expect(control('home-follow-facebook').props.accessibilityLabel).toBe('Facebook');
+  expect(control('home-follow-instagram').props.accessibilityLabel).toContain('Instagram');
+  await act(async () => control('home-follow-facebook').props.onPress());
+  await act(async () => notifyAppState('background'));
+  await act(async () => notifyAppState('active'));
+  expect(found('social-reported_new')).toHaveLength(0);
+  expect(mockEmit).not.toHaveBeenCalled();
+  expect(openUrl).toHaveBeenCalledWith(facebookPage);
+});
+
+test('failed profile launch cannot be credited on a later foreground event', async () => {
+  testFetch.mockImplementation(async () => gallery());
+  openUrl.mockRejectedValueOnce(new Error('blocked'));
+  await mount();
+  await act(async () => control('home-follow-instagram').props.onPress());
+  await act(async () => notifyAppState('background'));
+  await act(async () => notifyAppState('active'));
+  expect(found('social-reported_new')).toHaveLength(0);
+  expect(mockConfirm).not.toHaveBeenCalled();
+  expect(mockEmit.mock.calls.map(([, e]) => e.params.action)).toEqual(['instagram_failed']);
 });

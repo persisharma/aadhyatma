@@ -287,7 +287,7 @@ async function syncFeed(store, env, fetcher, now) {
   }
   return syncWithMetaCooldown(store, async () => {
     const token = await resolveInstagramToken({ store, env, fetcher, now });
-    const gallery = env.INSTAGRAM_GALLERY === '1' ? { truncated: false } : undefined;
+    const gallery = (env.INSTAGRAM_GALLERY === '1' || (env.GITHUB_ACTIONS === 'true' && env.INSTAGRAM_GALLERY !== '0')) ? { truncated: false } : undefined;
     const records = await readAccountMedia({
       gallery,
       fetcher,

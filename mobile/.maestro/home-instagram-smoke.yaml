@@ -16,20 +16,25 @@ appId: com.prashantsharma.vedansh
       - extendedWaitUntil:
           visible: { id: home-instagram-open }
           timeout: 15000
-      - assertVisible: { id: home-instagram-dismiss }
-      - assertVisible: { id: home-watch-instagram }
-      - assertVisible: { id: home-watch-facebook }
       - assertVisible: { id: home-follow-instagram }
       - assertVisible: { id: home-follow-facebook }
-      - tapOn: { id: home-instagram-dismiss }
-      - assertNotVisible: { id: home-instagram-open }
-      - assertNotVisible: { id: home-follow-instagram }
-      - assertNotVisible: { id: home-follow-facebook }
+      - tapOn: { id: home-instagram-open }
+      - extendedWaitUntil:
+          visible: { id: gallery-follow-facebook }
+          timeout: 10000
+      - assertVisible: { id: gallery-follow-instagram }
+      - tapOn: { id: gallery-filter-post }
+      - assertNotVisible: { id: gallery-media-1 }
+      - tapOn: { id: gallery-filter-reel }
+      - assertVisible: { id: gallery-media-1 }
+      - tapOn: "Back|वापस|पीछे"
+      - extendedWaitUntil:
+          visible: { id: home-instagram-open }
+          timeout: 15000
       - stopApp
       - launchApp:
           arguments:
             RCT_jsLocation: "${typeof METRO_PORT === 'undefined' ? '127.0.0.1:8084' : '127.0.0.1:' + METRO_PORT}"
       - extendedWaitUntil:
-          visible: { id: home-rashifal }
+          visible: { id: home-instagram-open }
           timeout: 30000
-      - assertNotVisible: { id: home-instagram-open }

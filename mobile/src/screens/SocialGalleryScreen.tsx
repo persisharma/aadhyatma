@@ -6,7 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import AppIcon from '@/components/AppIcon';
 import ReaderHeader from '@/components/ReaderHeader';
-import { FollowControls, galleryCopy as copy, openGalleryMedia, recordSocial, useSocialReturn } from '@/components/SocialControls';
+import { FollowControls, galleryCopy as copy, openGalleryMedia, openInstagramProfile, recordSocial, useSocialReturn } from '@/components/SocialControls';
 import { useGitaLanguage } from '@/data/gita/language';
 import { pendingSocialPlatforms } from '@/data/engagementPrompts';
 import { useRatingPrompt } from '@/contexts/RatingPromptContext';
@@ -62,6 +62,7 @@ export default function SocialGalleryScreen({ navigation }: Props) {
   const viewed = React.useRef(false);
   const latest = React.useRef(0);
   const initial = pages[0];
+  const retained = React.useRef<GalleryPage[]>([]);
   const last = pages[pages.length - 1];
   const body = lang === 'en' ? typography.listingBodyLatin : typography.listingBody;
   const list = React.useRef<FlatList<InstagramItem>>(null);
@@ -83,7 +84,11 @@ export default function SocialGalleryScreen({ navigation }: Props) {
         return;
       }
       latest.current = result.verifiedAt;
-      setPages(prev => page === 0 ? [result] : [...prev, result]);
+      const previous = retained.current;
+      setPages(prev => {
+        if (page === 0) return previous[0]?.verifiedAt === result.verifiedAt ? previous : [result];
+        return prev.length === page ? [...prev, result] : prev;
+      });
     } catch {
       if (request.current === controller) {
         setPages([]);
@@ -97,6 +102,10 @@ export default function SocialGalleryScreen({ navigation }: Props) {
       }
     }
   }, []);
+  React.useEffect(() => {
+    if (pages.length) retained.current = pages;
+    else if (error) retained.current = [];
+  }, [pages, error]);
   React.useEffect(() => {
     const sub = AppState.addEventListener('change', status => setActive(status === 'active'));
     return () => sub.remove();
@@ -127,6 +136,7 @@ export default function SocialGalleryScreen({ navigation }: Props) {
   const items = React.useMemo(() => pages.flatMap(p => p.items).filter(i => filter === 'all' || filter === i.kind), [pages, filter]);
   const more = () => { if (last?.more && !loading && !error) void load(last.page + 1, last.verifiedAt); };
   const compact = height / fontScale < 590;
+  const controlsBar = initial && <FollowControls controls={controls} />;
   return <SafeAreaView edges={['top','left','right']} style={{ flex: 1, backgroundColor: colors.parchmentSoft }}>
     <ReaderHeader title={pick(lang, copy.title)} onBack={navigation.goBack} />
     {initial && <>
@@ -137,7 +147,7 @@ export default function SocialGalleryScreen({ navigation }: Props) {
           <Text style={[typography.listingBodyLatin, { color: colors.inkSoft }]}>@vedansh.app</Text>
         </View>
       </View>}
-      <FollowControls controls={controls} />
+      {!compact && controlsBar}
       <View style={{ flexDirection: 'row', paddingHorizontal: 12, borderColor: colors.divider, borderBottomWidth: 1 }}>
         {(['all','reel','post'] as const).map(tab => <Pressable key={tab} accessibilityRole="tab"
           accessibilityState={{ selected: filter === tab }} testID={'gallery-filter-' + tab}
@@ -148,7 +158,7 @@ export default function SocialGalleryScreen({ navigation }: Props) {
         </Pressable>)}
       </View>
     </>}
-    <FlatList ref={list} key={columns} numColumns={columns} data={items} keyExtractor={item => item.id}
+    <FlatList ListHeaderComponent={compact ? controlsBar : null} ref={list} key={columns} numColumns={columns} data={items} keyExtractor={item => item.id}
       contentContainerStyle={{ padding: 12, paddingBottom: 40 }} initialNumToRender={5} windowSize={5}
       onEndReached={more} onEndReachedThreshold={0.4}
       renderItem={({ item }) => <Poster item={item} width={tileWidth} open={() => {
@@ -158,7 +168,7 @@ export default function SocialGalleryScreen({ navigation }: Props) {
       }} />}
       ListFooterComponent={loading ? <ActivityIndicator color={colors.inkSoft} /> :
         error || last?.more || last?.truncated ? <Pressable accessibilityRole="button" testID="gallery-next"
-          onPress={error ? () => setReload(n => n + 1) : last?.more ? more : () => void controls.follow('instagram')}
+          onPress={error ? () => setReload(n => n + 1) : last?.more ? more : () => void openInstagramProfile(pick(lang, copy.error))}
           style={{ padding: 16, minHeight: 48 }}>
           <Text style={[body, { textAlign: 'center', color: colors.instagramAction }]}>
             {error ? pick(lang, copy.error) + ' ' + pick(lang, copy.retry) : last?.more ? pick(lang, copy.more) : 'Instagram ↗'}

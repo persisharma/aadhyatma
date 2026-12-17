@@ -40,13 +40,13 @@ const copy = {
   },
 };
 
-function Cover({ item }: { item: InstagramItem }) {
+function Cover({ item, large }: { item: InstagramItem; large: boolean }) {
   const { colors, radii } = useTheme();
   const [failed, setFailed] = React.useState(false);
   const hasCover = !!item.thumbnailUrl && !failed;
   return (
     <View
-      style={[styles.cover, { backgroundColor: colors.instagramCoverFallback, borderRadius: radii.sm }]}
+      style={[styles.cover, large && { width: 72, height: 81 }, { backgroundColor: colors.instagramCoverFallback, borderRadius: radii.sm }]}
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
     >
@@ -142,7 +142,7 @@ function InstagramUpdate({ tracker, day, onGallery }: Props) {
       }]}
     >
       <LinearGradient
-        colors={[colors.instagramCardFrom, colors.instagramCardTo]}
+        colors={gallery ? [colors.parchmentSoft, colors.parchmentHighlight] : [colors.instagramCardFrom, colors.instagramCardTo]}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         pointerEvents="none"
@@ -157,17 +157,19 @@ function InstagramUpdate({ tracker, day, onGallery }: Props) {
           onPressIn={() => beginTilePress(open)}
           onPressOut={finishTilePress}
           style={({ pressed }) => [
-            styles.open, { gap: spacing.sm, paddingLeft: spacing.sm, paddingVertical: spacing.xs },
+            styles.open, { gap: spacing.sm, paddingHorizontal: spacing.sm, paddingVertical: gallery ? spacing.sm : spacing.xs },
             pressed && styles.pressed,
           ]}
         >
-          <Cover key={item.id + (item.thumbnailUrl ?? '')} item={item} />
+          <Cover large={gallery} key={item.id + (item.thumbnailUrl ?? '')} item={item} />
           <View style={styles.labels}>
             {gallery ? (
               <>
-                <Text style={[bodyToken, { color: colors.instagramAction, fontFamily: actionFont }]}>
-                  {pick(lang, galleryCopy.title)}{isNew ? ' · ' + pick(lang, galleryCopy.fresh) : ''}
-                </Text>
+                <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 6 }}>
+                  <Text style={[bodyToken, { color: colors.instagramAction, fontFamily: actionFont }]}>{pick(lang, galleryCopy.title)}</Text>
+                  {isNew && <Text style={[bodyToken, { backgroundColor: colors.instagramAction, color: 'white',
+                    borderRadius: 10, overflow: 'hidden', paddingHorizontal: 7 }]}>{pick(lang, galleryCopy.fresh)}</Text>}
+                </View>
                 {!!item.title && <Text style={[topicLang === 'en' ? typography.listingTitleLatin : typography.listingTitle,
                   { color: colors.ink, fontFamily: titleFontByLang(topicLang) }]}>{item.title}</Text>}
                 <Text style={[bodyToken, { color: colors.instagramAction }]}>{pick(lang, galleryCopy.browse)} ›</Text>

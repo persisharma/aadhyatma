@@ -1,5 +1,19 @@
 # A new Instagram post or reel on Home
 
+## Reels and posts • gallery revision
+
+The following v2 flow supersedes the one-item layout below for gallery-capable clients. The original response stays available to installed clients. The draft design uses a three-column gallery. The Home preview opens the Home stack gallery, where Back returns to Home. Viewing a post clears no entry. Opening the gallery clears only its New indicator. Public items older than 48 hours remain browsable while freshly verified. Follow controls open each configured profile. After an explicit confirmation they become plain profile links. A return within ten minutes of a successful handoff can show an optional inline question. A response is self-reported. See [metrics](../../backend/docs/metrics/events.md#home-social-banner).
+
+### Publication and checks
+
+1. Deploy the event allowlist before the app. The existing worker cron uses `INSTAGRAM_GALLERY=1`. The authenticated manual publish job uses the same mode. No credential is needed on the phone.
+2. The publisher validates the connected account and reads up to three pages of 100 records within the existing request budget. It omits trial reels without public evidence. If Meta has further pages the gallery provides a full profile link. Verify the actual account count before claiming complete coverage.
+3. The Worker serves `?gallery=0` through `?gallery=16` in groups of 18, newest first. It validates every public field and matches each page to the current verified generation. Older releases keep the 1 KiB latest-only JSON. Check the master switch, holdout dates, two-hour expiry, empty and failed syncs on both response forms. A successful manual clear revokes all existing gallery pages by replacing the latest generation.
+4. Verify real thumbnails and both profile handoffs, Back, filters, accessibility, retry, restart and the optional follow question on iOS and Android. Check the selected design in all six languages at both sizes. Native and live checks remain pending.
+
+## Legacy client behaviour
+
+
 Show the latest publicly shared post or reel from [@vedansh.app](https://www.instagram.com/vedansh.app/) as a compact Home card. Show it only while the item is recent and the reader has yet to open or dismiss it.
 
 ## Home placement and appearance

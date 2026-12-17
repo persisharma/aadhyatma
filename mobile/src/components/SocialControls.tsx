@@ -30,7 +30,7 @@ export const galleryCopy = {
   error: labels('अभी नहीं खुल सका।','Unable to open right now.','હમણાં ખૂલી શક્યું નહીં.','ಈಗ ತೆರೆಯಲು ಆಗಲಿಲ್ಲ.','आत्ता उघडता आले नाही.','ఇప్పుడు తెరవలేకపోయాం.'),
   question: labels('क्या आपने वेदांश को फ़ॉलो किया?','Did you follow Vedansh?','શું તમે વેદાંશને ફૉલો કર્યું?','ವೇದಾಂಶವನ್ನು ಫಾಲೋ ಮಾಡಿದ್ದೀರಾ?','तुम्ही वेदांशला फॉलो केले का?','మీరు వేదాంశ్‌ను ఫాలో చేశారా?'),
   reported_new: labels('अभी किया','Just followed','હમણાં કર્યું','ಈಗ ಮಾಡಿದೆ','आत्ताच केले','ఇప్పుడే చేశాను'),
-  reported_existing: labels('पहले से कर रहा हूँ','Already following','પહેલેથી ફૉલો કરું છું','ಈಗಾಗಲೇ ಫಾಲೋ ಮಾಡುತ್ತಿದ್ದೇನೆ','आधीपासून फॉलो करतो','ఇప్పటికే ఫాలో అవుతున్నాను'),
+  reported_existing: labels('पहले से फ़ॉलो है','Already following','પહેલેથી ફૉલો કરું છું','ಈಗಾಗಲೇ ಫಾಲೋ ಮಾಡುತ್ತಿದ್ದೇನೆ','आधीपासून फॉलो केले आहे','ఇప్పటికే ఫాలో అవుతున్నాను'),
   later: labels('बाद में','Later','પછી','ನಂತರ','नंतर','తర్వాత'),
 };
 
@@ -41,6 +41,7 @@ export function recordSocial(screen: Surface, action: string) {
 
 // The owner stays mounted while Home rechecks the feed on foreground return.
 export function useSocialReturn(surface: Surface) {
+  const answered = React.useRef(false);
   const [question, setQuestion] = React.useState<SocialPlatform>();
   const pending = React.useRef<{ platform: SocialPlatform; left: boolean; opened: boolean; time: number } | null>(null);
   const focused = useIsFocused();
@@ -69,6 +70,7 @@ export function useSocialReturn(surface: Surface) {
     const url = socialPageUrl(platform);
     if (!url || busy.current) return;
     busy.current = true;
+    answered.current = false;
     const request = { platform, left: false, opened: false, time: Date.now() };
     const confirmed = state.social.confirmed[platform];
     pending.current = confirmed ? null : request;
@@ -89,7 +91,8 @@ export function useSocialReturn(surface: Surface) {
     } finally { busy.current = false; }
   };
   const answer = (value: Answer) => {
-    if (!question || visible || state.social.confirmed[question]) return;
+    if (!question || visible || state.social.confirmed[question] || answered.current) return;
+    answered.current = true;
     if (value !== 'later') confirmFollowing(question, 'gallery');
     recordSocial(surface, question + '_' + value);
     setQuestion(undefined);
@@ -108,8 +111,8 @@ export function FollowControls({ controls, tracker }: {
   const { width, fontScale } = useWindowDimensions();
   const { activateTile, beginTilePress, finishTilePress } = useTilePress();
   const body = lang === 'en' ? typography.listingBodyLatin : typography.listingBody;
-  return <View style={{ marginHorizontal: 14, paddingVertical: 6, borderTopWidth: home ? 1 : 0, borderColor: colors.divider }}>
-    <View onLayout={tracker?.onFooter} style={{ flexDirection: width / fontScale < 340 ? 'column' : 'row', gap: 8 }}>
+  return <View onLayout={tracker?.onFooter} style={{ marginHorizontal: 14, paddingVertical: 6, borderTopWidth: home ? 1 : 0, borderColor: colors.divider }}>
+    <View style={{ flexDirection: width / fontScale < 340 ? 'column' : 'row', gap: 8 }}>
       {SOCIAL_PLATFORMS.filter(p => socialPageUrl(p)).map(p => {
         const label = state.social.confirmed[p] ? socialPlatformName(p) : socialFollowLabel(lang, p);
         const tap = () => { void follow(p, tracker); };
@@ -139,6 +142,12 @@ export function FollowControls({ controls, tracker }: {
       </View>
     </View>}
   </View>;
+}
+
+export async function openInstagramProfile(error: string) {
+  const url = socialPageUrl('instagram');
+  if (!url) return;
+  try { await Linking.openURL(url); } catch { Alert.alert('Instagram', error); }
 }
 
 export async function openGalleryMedia(item: InstagramItem, error: string) {
