@@ -265,6 +265,7 @@ appId: com.prashantsharma.vedansh
 - tapOn: "Back"
 - scrollUntilVisible:
     element: { id: kundali-practice-moon }
+    centerElement: true
 - tapOn: { id: kundali-practice-moon }
 - tapOn: { id: kundali-choice-japam }
 - assertVisible: { id: kundali-choice-open }
@@ -283,6 +284,7 @@ appId: com.prashantsharma.vedansh
 - assertVisible: { id: kundali-dasha-antar }
 - scrollUntilVisible:
     element: { id: kundali-dasha-gochar }
+    centerElement: true
 - tapOn: { id: kundali-dasha-gochar }
 - assertVisible: { id: gochar-today }
 - tapOn: "Dasha tab"

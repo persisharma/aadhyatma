@@ -274,12 +274,18 @@ appId: com.prashantsharma.vedansh
 - tapOn: "Show Kundali for Aarav"
 - waitForAnimationToEnd
 - scrollUntilVisible:
-    element:
-      text: "Karka Lagna · Cancer rising. Learn more in chart."
-    direction: DOWN
+    element: { id: kundali-summary-lagna }
+    centerElement: true
     timeout: 15000
-- assertVisible: "Karka Lagna · Cancer rising. Learn more in chart."
-- assertVisible: "Kumbha Moon · Aquarius. Learn more in grahas."
+- tapOn: { id: kundali-summary-lagna }
+- assertVisible: ".*Karka · Cancer was rising.*"
+- tapOn: "Done with Kundali explanation"
+- scrollUntilVisible:
+    element: { id: kundali-summary-moon }
+    centerElement: true
+- tapOn: { id: kundali-summary-moon }
+- assertVisible: ".*Moon was in Kumbha · Aquarius.*"
+- tapOn: "Done with Kundali explanation"
 
 # ------------------------------------------------- the landing follows along
 - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
