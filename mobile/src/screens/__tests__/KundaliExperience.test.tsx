@@ -711,6 +711,8 @@ test('the active chip announces its stamp and a comparison across midnight label
 });
 
 test('Chennai boundary review retains the recorded placement and the original chart on Back', () => {
+  // Mars is in Simha on the approved comparison day.
+  jest.useFakeTimers({ now: new Date('2026-12-17T12:00:00+05:30') });
   const original = mockChart;
   try {
     mockChart = computeKundali(birthProfileToInput({ cityId: 'chennai', date: '1966-11-03', time: '11:45' }));
