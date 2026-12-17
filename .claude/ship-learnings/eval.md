@@ -64,3 +64,10 @@ Learnings are auto-captured after each /ship run. Read before starting the phase
 **Category:** scope
 **Example:** The ship-plan PR-B listed 5 changes incl. "reduce launch promo frequency". The owner decided mid-plan ("dont supress") to leave the launch promo untouched, so that criterion was dropped — not failed. Final scope: tour trim 25->7, opt-in gate, reminder reason copy. All remaining criteria verified (tests + native sim). Recording the drop explicitly so a future reader doesn't read it as an incomplete deliverable.
 **Resolution pattern:** When an owner removes a planned item, mark it "dropped per owner" in the eval table rather than silently omitting it — the plan still lists it, and the gap would otherwise look like a miss.
+
+### Check Dasha against the approved fixture alongside the primary tabs
+
+**Seen:** 1x — 2026-12-17
+**Category:** design
+**Example:** The first build retained the detailed timeline but lacked the approved two-period introduction.
+**Resolution pattern:** Compare the same person and date in each view. Keep the Mahadasha and Antardasha summary above the timeline.

@@ -75,7 +75,7 @@ appId: com.prashantsharma.vedansh
     timeout: 10000
 - tapOn: { id: "kundali-generate-button" }
 - extendedWaitUntil:
-    visible: "Kundali result"
+    visible: { id: kundali-tab-overview }
     timeout: 20000
 - tapOn: "Back to Jyotish|Back"
 - waitForAnimationToEnd

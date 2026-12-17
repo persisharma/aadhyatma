@@ -23,9 +23,10 @@ export default defineConfig({
   root,
   esbuild: { jsx: 'automatic' },
   define: { __DEV__: 'false', global: 'globalThis' },
-  optimizeDeps: { esbuildOptions: { resolveExtensions: webExtensions } },
+  optimizeDeps: { entries: ['visual/kundali/index.html'], esbuildOptions: { resolveExtensions: webExtensions } },
   resolve: {
     alias: [
+      { find: 'react-dom', replacement: path.join(browserModules, 'react-dom') },
       { find: 'react', replacement: path.join(root, 'node_modules/react') },
       { find: /^react-native$/, replacement: path.join(browserModules, 'react-native-web/dist/index.js') },
       { find: /^react-native-svg$/, replacement: path.join(root, 'visual/kundali/svg.jsx') },
@@ -39,6 +40,19 @@ export default defineConfig({
   plugins: [{
     name: 'native-preview-adapters', enforce: 'pre',
     transform(code, id) {
+      // Metro resolves these lazy regional resources. Vite needs ESM imports.
+      if (id.endsWith('/regionalProse.ts')) {
+        const imports = [];
+        const body = code.replace(/require\('(\.\.\/data\/regional-prose\/[^']+\.json)'\)/g, (_, file) => {
+          const name = 'regional' + imports.length;
+          imports.push(`import ${name} from '${file}';`);
+          return name;
+        });
+        return [...imports, body].join('\n');
+      }
+      if (id.endsWith('/regionalEdition.ts')) {
+        return "import { edition } from './regionalEditionData';\n" + code.replace("require('./regionalEditionData').edition", 'edition');
+      }
       if (!id.endsWith('/KundaliArtwork.tsx')) return;
       return code.replace(/require\(['"]([^'"]+\.png)['"]\)/g, (_, asset) => `({uri:new URL(${JSON.stringify(asset)},import.meta.url).href})`);
     },
@@ -46,5 +60,5 @@ export default defineConfig({
       server.middlewares.use('/fonts.css', (_request, response) => { response.setHeader('content-type', 'text/css'); response.end(fontCSS()); });
     },
   }],
-  server: { host: '127.0.0.1', port: 4173, strictPort: true },
+  server: { host: '127.0.0.1', port: 4173, strictPort: true, watch: { ignored: ['**/visual-output/**'] } },
 });

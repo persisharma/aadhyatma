@@ -38,11 +38,11 @@ appId: com.prashantsharma.vedansh
 # Permanent Home launcher — this must not depend on the shuffled Discover row.
 - scrollUntilVisible:
     element:
-      text: "Kundali. New. Tap to open."
+      text: 'Kundali\.( New\.)? Tap to open\.'
     direction: DOWN
     timeout: 15000
     centerElement: true
-- tapOn: "Kundali. New. Tap to open."
+- tapOn: 'Kundali\.( New\.)? Tap to open\.'
 - waitForAnimationToEnd
 
 # Panchang peer-mode landing.
@@ -182,16 +182,36 @@ appId: com.prashantsharma.vedansh
 
 # Novice-first result and expert detail tabs.
 - extendedWaitUntil:
-    visible: "Kundali result"
+    visible: { id: kundali-tab-overview }
     timeout: 60000
-- assertVisible: "Your chart, in simple words"
+- assertVisible: { id: gochar-teaser }
 - takeScreenshot: e2e-shots/kundali-overview-painted
 - assertVisible: "Overview tab"
 - assertVisible: "Chart tab"
 - assertVisible: "Grahas tab"
+- tapOn: "Show Kundali for Aarav"
+- assertVisible: "Choose Aarav"
+- tapOn: "Choose Aarav"
+# On a narrow device the last tab can start outside the horizontal viewport.
+# Following the Overview link must reveal it, including at larger text sizes.
+- tapOn: { id: gochar-teaser }
+- assertVisible: "Gochar tab"
 - assertVisible: "Dasha tab"
+- assertNotVisible: "Share your Kundali"
+- assertNotVisible: "Edit birth details"
+- assertVisible: { id: gochar-today }
+- tapOn: { id: gochar-grahas }
+- assertVisible: { id: gochar-transit-sun }
+- tapOn: { id: gochar-week }
+- tapOn: { id: gochar-day-1 }
+- tapOn: { id: gochar-chart }
+- assertVisible: { id: kundali-gochar-overlay }
+- tapOn: { id: kundali-view-south }
+- assertVisible: { id: south-indian-chart }
+- tapOn: { id: kundali-gochar-overlay }
+- tapOn: "Overview tab"
 
-# All three Saar anchors teach directly in scrollable native sheets.
+# All four Saar anchors teach directly in scrollable native sheets.
 - scrollUntilVisible:
     element: { id: "kundali-summary-lagna" }
     centerElement: true
@@ -203,6 +223,12 @@ appId: com.prashantsharma.vedansh
     centerElement: true
 - tapOn: { id: "kundali-summary-moon" }
 - assertVisible: ".*feelings, the mind.*"
+- tapOn: "Done with Kundali explanation"
+- scrollUntilVisible:
+    element: { id: "kundali-summary-sun" }
+    centerElement: true
+- tapOn: { id: "kundali-summary-sun" }
+- assertVisible: ".*Panchang shows.*"
 - tapOn: "Done with Kundali explanation"
 - scrollUntilVisible:
     element: { id: "kundali-summary-nakshatra" }
@@ -236,13 +262,22 @@ appId: com.prashantsharma.vedansh
     element: { id: "kundali-graha-moon" }
     centerElement: true
 - tapOn: { id: "kundali-graha-moon" }
-- assertVisible: ".*Relationship with this sign.*"
+- assertVisible: { id: kundali-reading-moon }
 - scrollUntilVisible:
     element: { id: "kundali-why-moon" }
     centerElement: true
 - tapOn: { id: "kundali-why-moon" }
-- assertVisible: ".*Basis.*"
-- tapOn: "Done with Kundali explanation"
+- assertVisible: { id: kundali-detail-why }
+- tapOn: "Back"
+- scrollUntilVisible:
+    element: { id: kundali-practice-moon }
+    centerElement: true
+- tapOn: { id: kundali-practice-moon }
+- tapOn: { id: kundali-choice-japam }
+- assertVisible: { id: kundali-choice-open }
+- tapOn: { id: kundali-sheet-close }
+- tapOn: "Back"
+- tapOn: "Back"
 - scrollUntilVisible:
     element: { text: "Chart tab" }
     direction: UP
@@ -250,7 +285,22 @@ appId: com.prashantsharma.vedansh
 - assertVisible: { id: "north-indian-chart" }
 - takeScreenshot: e2e-shots/kundali-chart-painted
 - tapOn: "Dasha tab"
+- assertVisible: "Your current Dasha"
+- assertVisible: { id: kundali-dasha-maha }
+- assertVisible: { id: kundali-dasha-antar }
+- scrollUntilVisible:
+    element: { id: kundali-dasha-gochar }
+    centerElement: true
+- tapOn: { id: kundali-dasha-gochar }
+- assertVisible: { id: gochar-today }
+- tapOn: "Dasha tab"
+- scrollUntilVisible:
+    element: { text: "Vimshottari Dasha" }
+    centerElement: true
 - assertVisible: "Vimshottari Dasha"
+- scrollUntilVisible:
+    element: { id: dasha-progress-antar }
+    centerElement: true
 # Both nested periods run at once, so each gets its own labelled dates and
 # progress bar — the Mahadasha and the Antardasha inside it.
 - assertVisible:

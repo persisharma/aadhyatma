@@ -1,3 +1,4 @@
+import { ageBandAt, type BasisNode } from './kundaliBasis';
 import { segmentIndex } from './zodiacSegments';
 import {
   GRAHA_NAMES_EN,
@@ -157,20 +158,22 @@ export function computeGocharSnapshot(chart: KundaliChart, date: Date): GocharSn
  * and bisected to the first millisecond in the new sign. Retrograde re-entry into the previous sign
  * is an ingress too. Returns null when no change occurs within `maxDays`.
  */
-export function findNextIngress(
+function* ingressSteps(
   graha: Graha,
   from: Date,
   maxDays: number
-): IngressEvent | null {
+): Generator<void, IngressEvent | null> {
   if (!Number.isFinite(from.getTime())) throw new Error('Invalid date');
   if (!Number.isInteger(maxDays) || maxDays <= 0) {
     throw new Error(`Invalid maxDays: ${maxDays}`);
   }
   let previousTime = from.getTime();
   let previousRashi = transitRashiAt(graha, from);
+  yield;
   for (let day = 1; day <= maxDays; day += 1) {
     const time = from.getTime() + day * DAY_MS;
     const rashi = transitRashiAt(graha, new Date(time));
+    yield;
     if (rashi !== previousRashi) {
       let lo = previousTime;
       let hi = time;
@@ -182,6 +185,7 @@ export function findNextIngress(
         } else {
           hi = mid;
         }
+        yield;
       }
       return {
         graha,
@@ -196,6 +200,18 @@ export function findNextIngress(
   return null;
 }
 
+// Synchronous callers exhaust the very same walk as the cancellable UI.
+function finish<T>(steps: Generator<void, T>): T {
+  let step = steps.next();
+  while (!step.done) step = steps.next();
+  return step.value;
+}
+
+export function findNextIngress(graha: Graha, from: Date, maxDays: number): IngressEvent | null {
+  return finish(ingressSteps(graha, from, maxDays));
+}
+
+const SATURN_BOUNDARY_DAYS = 1_200;
 const SLOW_INGRESS_GRAHAS: readonly Graha[] = ['jupiter', 'saturn', 'rahu'];
 const FAST_INGRESS_GRAHAS: readonly Graha[] = ['sun', 'mars', 'mercury', 'venus'];
 export const SLOW_INGRESS_SCAN_DAYS = 400;
@@ -207,17 +223,34 @@ export const FAST_INGRESS_SCAN_DAYS = 45;
  * (always exactly opposite Rahu) are deliberately absent. Sorted soonest first.
  */
 export function computeUpcomingIngresses(date: Date): readonly IngressEvent[] {
+  return finish(gocharIngressSteps(date, false)).ingresses;
+}
+
+export type GocharIngresses = {
+  ingresses: readonly IngressEvent[];
+  nextTransitionAt: Date | null;
+};
+
+/** One longitude per yield, including bisection. Extend only the Saturn
+ * search for Sade Sati, without changing the 400-day list horizon. */
+export function* gocharIngressSteps(
+  date: Date,
+  includeSaturnBoundary = true,
+  only?: Graha,
+): Generator<void, GocharIngresses> {
   const anchor = indiaDayAnchor(date);
   const events: IngressEvent[] = [];
-  for (const graha of SLOW_INGRESS_GRAHAS) {
-    const event = findNextIngress(graha, anchor, SLOW_INGRESS_SCAN_DAYS);
-    if (event) events.push(event);
+  let nextTransitionAt: Date | null = null;
+  for (const graha of [...SLOW_INGRESS_GRAHAS, ...FAST_INGRESS_GRAHAS]) {
+    if (only && only !== graha) continue;
+    const horizon = SLOW_INGRESS_GRAHAS.includes(graha) ? SLOW_INGRESS_SCAN_DAYS : FAST_INGRESS_SCAN_DAYS;
+    const days = graha === 'saturn' && includeSaturnBoundary ? SATURN_BOUNDARY_DAYS : horizon;
+    const event = yield* ingressSteps(graha, anchor, days);
+    if (!event) continue;
+    if (graha === 'saturn') nextTransitionAt = event.at;
+    if (event.at.getTime() <= anchor.getTime() + horizon * DAY_MS) events.push(event);
   }
-  for (const graha of FAST_INGRESS_GRAHAS) {
-    const event = findNextIngress(graha, anchor, FAST_INGRESS_SCAN_DAYS);
-    if (event) events.push(event);
-  }
-  return events.sort((a, b) => a.at.getTime() - b.at.getTime());
+  return { ingresses: events.sort((a, b) => a.at.getTime() - b.at.getTime()), nextTransitionAt };
 }
 
 function sadeSatiPhaseForHouse(houseFromMoon: number): SadeSatiPhase {
@@ -287,7 +320,7 @@ export function computeSadeSati(
   const phase = sadeSatiPhaseForHouse(houseFromMoon);
   const secondary =
     houseFromMoon === 4 ? 'ardhashtama' : houseFromMoon === 8 ? 'ashtama' : null;
-  const boundaryScanDays = options?.boundaryScanDays ?? 1_200;
+  const boundaryScanDays = options?.boundaryScanDays ?? SATURN_BOUNDARY_DAYS;
   const nextTransitionAt =
     boundaryScanDays > 0
       ? (findNextIngress('saturn', anchor, boundaryScanDays)?.at ?? null)
@@ -445,4 +478,26 @@ export function activeHouseThemes(
       themeHi: HOUSE_THEME_HI[house - 1],
       themeEn: HOUSE_THEME_EN[house - 1],
     }));
+}
+
+/**
+ * Compact daily reading for Kundali. Reuse the same Moon-based indications
+ * as Rashifal. An everyday conversation is an editorial example only when
+ * the two computed themes are communication (3) and partnership (7).
+ */
+export function buildGocharReading(chart: KundaliChart, at: Date) {
+  if (ageBandAt(chart, at) !== 'adult') return null;
+  const g = computePersonalGuidance(chart, at);
+  const conversation = g.favourHouse === 3 && g.pauseHouse === 7;
+  const basis = [
+    { kind: 'gochar', graha: g.favourGraha, fromMoonHouse: g.favourHouse, asOfKey: g.dateKey },
+    { kind: 'gochar', graha: g.pauseGraha, fromMoonHouse: g.pauseHouse, asOfKey: g.dateKey },
+  ] as const satisfies readonly [BasisNode, BasisNode];
+  return {
+    basis, guidance: g,
+    example: conversation ? 'conversation' : 'reflection',
+    promptBasis: conversation ? basis : [{
+      kind: 'gochar', graha: g.reflectionGraha, fromMoonHouse: g.reflectionHouse, asOfKey: g.dateKey,
+    } as const satisfies BasisNode],
+  };
 }

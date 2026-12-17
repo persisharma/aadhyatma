@@ -77,7 +77,7 @@ export type KundaliChart = {
   vimshottari: readonly DashaPeriod[];
 };
 
-export type KundaliResultTab = 'overview' | 'chart' | 'grahas' | 'dasha';
+export type KundaliResultTab = 'overview' | 'chart' | 'grahas' | 'dasha' | 'gochar';
 
 export type KundaliInsight = {
   id: 'lagna' | 'moon' | 'dasha';
