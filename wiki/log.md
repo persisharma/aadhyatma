@@ -1659,6 +1659,10 @@ From the sortha at 12 the data merged chaupāī group 13 into "12·7–12·12", 
 
 ## [2026-12-01] ingest | Granth-wide verse-number parity and Sundarkand meaning cleanup
 Audited all ten Granth for the Sundarkand defect (number in the pill and again at the verse's end). Gita/Bhagavatam/Gita Saar already strip it; Vālmīki, Rāmcharitmānas, Durga Saptashati and the Kabir/Rahim dohe carry no closing number; Garud Puran is prose — so after the Sundarkand page fix nothing else repeats it. New gates: `granthVerseParity.test.ts` (data, every active Granth must be mapped) and `granthVerseNumberOnce.test.tsx` (pages, four languages). The audit also found Sundarkand content residue, now removed: 269 Hindi meanings starting with the `भावार्थ:-` hyphen and six क/ख dohā meanings ending `॥39 (क)॥`. Vālmīki's 265 leading `—`/`–` meanings are Gita Press continuation marks and stay.
+## [2026-12-07] ingest | Customs (प्रथा और मान्यता) rebuilt on main from stale PR #564: `data/pratha/` (208 rows, 19 verified) carried byte-for-byte; Sanatan hub door + search, `Pratha`/`PrathaReader` on Home and Panchang stacks, observance and month cards, Tulasi → K6 related link. Hub chip and search field extracted to `FilterChip`/`ListingSearchField`. Rewrote [[subsystems/pratha]], added a section to [[subsystems/sanatan-parichay]]. RULEBOOK §35 (not §34, now the Bhajan shelf), design.md §87.
+## [2026-12-07] gap | Customs: 11 of 19 visible rows sit beside an existing vrat katha; no page-by-page check yet that each adds beyond it. Native four-script × two-size, share export and Android ANR evidence for the customs screens is recorded in the PR, not here.
+## [2026-12-07] ingest | Customs native pass (iOS simulator, debug build): `pratha-smoke.yaml` green after making it language-proof (localized Back label, wait before the language tap); eight language × size captures reviewed. Fixes from the pass: contextual card rows on the listing scale, share sheet title + feature-level hashtags, two hook-dependency warnings. The Sanatan matrix collector now requires `customs-` and `customs-story-` captures. Gotchas added to [[subsystems/pratha]].
+## [2026-12-07] gap | Kannada title-face shaping: derived `ಕ್ಯೋಂ` / `ಚಿತ್ರೋಂ` clusters render with a tofu box in some strings on iOS (app-wide, not customs data). Vrat list logs duplicate React keys (`dev-uthani-ekadashi`, `putrada-ekadashi`, `vaishnava-putrada-ekadashi`). Customs on Android, compact viewport and enlarged system text are unverified.
 
 ## [2026-12-08] ingest | Katha Vachan reader
 
@@ -1751,9 +1755,27 @@ The Home Instagram feed is served by a Cloudflare Worker (`scripts/instagram/fee
 
 The feed publisher renews the 60-day Instagram token weekly and keeps the newest one AES-256-GCM encrypted in the feed KV namespace (`instagram-token-v1`, key from the `INSTAGRAM_TOKEN_KEY` environment secret). The GitHub secret `INSTAGRAM_ACCESS_TOKEN` only seeds the first run. See [Token renewal](../docs/proposals/home-instagram-card.md#token-renewal).
 
+## [2026-12-10] ingest | Customs brought onto six-language main
+Merged main (Marathi + Telugu) into the customs branch: share-sheet title carries `mr`/`te`, `matchesPratha` also matches Telugu script, flows tap Back by all six labels, and the customs language × size test runs for six languages. The Sanatan native matrix and its collector still cover four languages, as on main.
+
+## [2026-12-14] ingest | Customs and the hub's search aids share one result list
+Merged main's Sanatan reading-continuity work into the customs branch. Updated [[subsystems/sanatan-parichay]], design §87 (Customs & traditions) and RULEBOOK §32: the hub counts matching customs with lessons, shows the reset and empty message only when neither matches, and takes a lesson's onward links from `lessonRelatedLinks` so a closed or already-listed custom is not offered.
+
+## [2026-12-14] ingest | Customs reference links stripped at bundle time
+Updated [[subsystems/pratha]] and RULEBOOK §35: main's production-bundle check (`check-reader-bundle.cjs`) rejects Bhāgavatam research links, which several customs cite in `referenceUrls`. `readerContentTransformer.js` now blanks quoted URLs in `src/data/pratha/*.ts` before Metro compiles them; the folder is swept in `readerContentTransformer.jest.test.ts`.
+
+## [2026-12-15] ingest | Sanatan reveal sub-flow no longer accepts a row under the tab bar
+Updated [[subsystems/sanatan-parichay]] (Gotchas). `ios (enlarged)` on PR #814 failed in Kannada Standard at the accessibility text size: `_sanatan-reveal-row.yaml` accepted `sanatan-collection-dikpal` with 7.9% of it on screen, under the tab bar, so the tap landed below the screen and "1 / 3" never appeared. The first pass now anchors the row above `tab-home`.
+
+## [2026-12-15] ingest | Customs join main's parser-based editorial pass
+Merged main (#857) into the customs branch. Main replaced the quoted-URL regex in `readerContentTransformer.js` with a TypeScript-parser pass over named editorial folders; `src/data/pratha` is now in that list. Updated [[subsystems/pratha]] (Gotchas) and RULEBOOK §35: customs `referenceUrls` lists ship empty and `verificationNote` ships as an empty string, and the reviewer check in `verification.ts` is repository-only.
+
 ## [2026-12-16] ingest | Install identity and analytics retention
 
 Updated [[integrations/device-registry]] for concurrent startup, optional native modules, Android analytics aliases and atomic first-seen archival. Database migration, VM rollout and native checks remain pending.
+
+## [2026-12-16] ingest | Sanatan language-size flow skips a language that is already set
+Updated [[subsystems/sanatan-parichay]] (Gotchas). `ios (enlarged)` on PR #814 stopped in the English Large pass: with English active, the flow's tap on `English` in the language sheet hit a row value, the sheet stayed open and `Large` was not found. `_sanatan-language-size.yaml` now opens the sheet only when the Settings row does not already show the wanted language.
 
 ## [2026-12-16] ingest | Kundali precision audit and isolated chart views
 
@@ -1770,6 +1792,9 @@ Recorded the independent Saturn disagreement in [[subsystems/panchang]]. Downstr
 ## [2026-12-16] ingest | PRD-47 sign ownership
 
 Recorded the revised Lahiri and orbital model, three passing seeded samples and the separate direct Saturn crossing discrepancy in [[subsystems/panchang]]. Phase 1 owns user-facing explanations.
+
+## [2026-12-16] ingest | Sanatan language-size flow scrolls to the option and asserts the language
+Updated [[subsystems/sanatan-parichay]] (Gotchas). `ios (enlarged)` on PR #814 got past English Large and both Gujarati passes, then stopped in Kannada Standard: the Kannada option lay below the screen in the language sheet at the accessibility text size, its tap was lost and the next tap chose English. `_sanatan-language-size.yaml` now scrolls the option above `save-language`, taps it, and asserts the Settings row names the language.
 
 ## [2026-12-16] ingest | Observance day selection
 Updated [[panchang]] with local Makar twilight, dedicated lunar windows, v16 city cache and the 2024–2035 independent Pradosh series.

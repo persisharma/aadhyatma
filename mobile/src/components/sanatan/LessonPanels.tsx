@@ -7,6 +7,7 @@ import {isLatinLang,titleFontByLang} from '@/utils/langType';
 import {ListingSectionHeader} from '@/components/ListingCard';
 import {experiences,type RelatedLesson} from '@/data/sanatan-parichay/experience';
 import {getSanatanLegend} from '@/data/sanatan-parichay/knowledge';
+import {getPratha,hasPratha} from '@/data/pratha';
 import type {Pair} from '@/data/sanatan-parichay';
 import {Copy,LinkRow,TermHead,useSanatanText} from './Primitives';
 
@@ -37,10 +38,12 @@ export function LessonTerms({id}:{id:string}){
   </View>)}
  </View>;
 }
+/** A lesson's onward links. A customs link shows only while that explanation is published. */
+export const lessonRelatedLinks=(id:string)=>(experiences[id]?.related??[]).filter(link=>link.target.kind!=='pratha'||(hasPratha()&&!!getPratha(link.target.id)));
 export function LessonRelated({id,onOpen}:{id:string;onOpen:(link:RelatedLesson)=>void}){
  const t=useSanatanText();
  return <View style={{gap:10}}><ListingSectionHeader>{t(['आगे जानें','Continue exploring'])}</ListingSectionHeader>
-  {experiences[id].related.map(link=><LinkRow key={link.label[1]} label={t(link.label)} onPress={()=>onOpen(link)}/>)}
+  {lessonRelatedLinks(id).map(link=><LinkRow key={link.label[1]} label={t(link.label)} onPress={()=>onOpen(link)}/>)}
  </View>;
 }
 /**

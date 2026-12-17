@@ -41,6 +41,9 @@ if [[ "$MATRIX_SCOPE" == all || "$MATRIX_SCOPE" == journeys || "$MATRIX_SCOPE" =
   SANATAN_PHASE=saved-resume-journey
   node scripts/run-native-diagnostic.cjs --timeout-ms 1200000 maestro --device "$DEVICE" test --config .maestro/config.yaml --format junit --output "$SANATAN_OUTPUT/journey.xml" \
     .maestro/sanatan-parichay-smoke.yaml 2>&1 | tee "$SANATAN_OUTPUT/journey.log"
+  SANATAN_PHASE=customs-journey
+  node scripts/run-native-diagnostic.cjs --timeout-ms 1200000 maestro --device "$DEVICE" test --config .maestro/config.yaml --format junit --output "$SANATAN_OUTPUT/customs.xml" \
+    .maestro/pratha-smoke.yaml 2>&1 | tee "$SANATAN_OUTPUT/customs.log"
 fi
 if [[ "$MATRIX_SCOPE" == all || "$MATRIX_SCOPE" == journeys || "$MATRIX_SCOPE" == collections ]]; then
   SANATAN_PHASE=all-collections

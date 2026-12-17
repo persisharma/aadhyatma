@@ -4,6 +4,7 @@ import {knowledgeText} from '../sanatan-parichay/knowledge';
 import {lessonArtSource} from '../sanatan-parichay/lessonArt';
 import {openSanatanRelated} from '@/navigation/sanatanRelated';
 import {library} from '../texts';
+import {getPratha} from '../pratha';
 
 test('all thirteen lessons have complete answers, definitions, takeaways and resolvable onward content',()=>{
  expect(Object.keys(experiences).sort()).toEqual(getSanatanTopics().map(t=>t.id).sort());
@@ -14,6 +15,7 @@ test('all thirteen lessons have complete answers, definitions, takeaways and res
    if(target.kind==='reading')expect(library.find(x=>x.id===target.id&&x.status==='active'&&!x.hidden)).toBeTruthy();
    if(target.kind==='lesson')expect(getSanatanTopic(target.id)?.pages[target.page??0]).toBeTruthy();
    if(target.kind==='gita')expect(target.verse).toBeGreaterThan(0);
+   if(target.kind==='pratha')expect(getPratha(target.id)).toBeTruthy();
   }
  }
 });
@@ -39,6 +41,8 @@ test('related reading actions use the same stack and exact verse indexes',()=>{
  expect(navigation.push).toHaveBeenLastCalledWith('GrahaReference',{focusGraha:'venus'});
  openSanatanRelated(navigation,{label:['पाठ','Reading'],target:{kind:'reading',id:'tulsi-aarti'}});
  expect(navigation.push).toHaveBeenLastCalledWith('AartiReader',{aartiIndex:20,initialIndex:0});
+ openSanatanRelated(navigation,{label:['प्रथा','Custom'],target:{kind:'pratha',id:'K6'}});
+ expect(navigation.push).toHaveBeenLastCalledWith('PrathaReader',{prathaId:'K6'});
 });
 test('every lesson has a teaching plate, chosen by language: hi+gu share Devanagari, en+kn share Roman',()=>{
  for(const topic of getSanatanTopics()){

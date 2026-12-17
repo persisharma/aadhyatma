@@ -18,6 +18,7 @@ import SwastikaGuide from '@/components/sanatan/SwastikaGuide';
 import { Path, Circle } from 'react-native-svg';
 import * as sharing from '@/utils/shareVerse';
 import { ThemeProvider } from '@/theme/ThemeContext';
+import * as prathaRegistry from '@/data/pratha';
 
 let mockReadingFactor = 1;
 jest.mock('@/contexts/FontScaleContext', () => ({ useFontScale: () => ({ factor: mockReadingFactor }) }));
@@ -305,6 +306,81 @@ test('the page counter opens a named page picker and jumps straight to the chose
   expect(byId(tree, 'sanatan-next').props.accessibilityLabel).toBe('Finish introduction');
   expect(tree.root.findAll(node => node.props.testID === 'page-jump-sheet')).toHaveLength(0);
   act(() => tree.unmount());
+});
+
+// प्रथा और मान्यता (RULEBOOK §35): customs are a collection inside this hub.
+test('customs live inside Sanatan: one door under All and Worship, and search reaches the verified customs reader', async () => {
+  const tree = await render(<SanatanParichayScreen navigation={navigation as unknown as HubProps['navigation']} route={{ key: 'hub', name: 'SanatanParichay' }} />);
+  const door = () => tree.root.findAll(node => node.props.testID === 'sanatan-pratha');
+  act(() => byId(tree, 'sanatan-pratha').props.onPress());
+  expect(navigation.navigate).toHaveBeenLastCalledWith('Pratha');
+  act(() => byId(tree, 'sanatan-filter-deities').props.onPress());
+  expect(door()).toHaveLength(0);
+  act(() => byId(tree, 'sanatan-filter-symbols').props.onPress());
+  expect(door().length).toBeGreaterThan(0);
+  // A query replaces the door with the verified questions it matches; drafts never appear.
+  act(() => tree.root.findByType(TextInput).props.onChangeText('Yama'));
+  expect(door()).toHaveLength(0);
+  expect(tree.root.findAll(node => node.props.testID === 'sanatan-pratha-K3')).toHaveLength(0);
+  act(() => byId(tree, 'sanatan-pratha-K10').props.onPress());
+  expect(navigation.navigate).toHaveBeenLastCalledWith('PrathaReader', { prathaId: 'K10' });
+  expect(tree.root.findByType(TextInput).props.value).toBe('Yama');
+  // Saved-only shows saved introductions; it never implies customs are saved.
+  act(() => tree.root.findAllByType(BookmarkButton)[0].props.onToggle());
+  expect(tree.root.findAll(node => String(node.props.testID).startsWith('sanatan-pratha'))).toHaveLength(0);
+  act(() => tree.unmount());
+});
+
+test('the Tulasi lesson hands off to its one customs explanation, and the link is absent while customs are closed', async () => {
+  const label = 'The story behind Tulasi Vivaha';
+  const links = (tree: TestRenderer.ReactTestRenderer) => tree.root.findAll(node => node.props.accessibilityLabel === label && typeof node.props.onPress === 'function');
+  const open = () => render(<SanatanReaderScreen navigation={navigation as unknown as ReaderProps['navigation']}
+    route={{ key: 'plants', name: 'SanatanReader', params: { topicId: 'plants', initialPage: 2 } }} />);
+  const tree = await open();
+  expect(experiences.plants.related.filter(link => link.target.kind === 'pratha')).toEqual([{ label: ['तुलसी विवाह के पीछे की कथा', label], target: { kind: 'pratha', id: 'K6' } }]);
+  act(() => links(tree).at(-1)!.props.onPress());
+  expect(navigation.push).toHaveBeenLastCalledWith('PrathaReader', { prathaId: 'K6' });
+  act(() => tree.unmount());
+  jest.spyOn(prathaRegistry, 'hasPratha').mockReturnValue(false);
+  const closed = await open();
+  expect(links(closed)).toHaveLength(0);
+  // The lesson's other onward links are untouched.
+  expect(closed.root.findAll(node => node.props.accessibilityLabel === 'Tulsi Aarti' && typeof node.props.onPress === 'function').length).toBeGreaterThan(0);
+  act(() => closed.unmount());
+});
+
+// The hub's search aids and the customs results share one list of results.
+test('hub search counts customs with lessons, lists a custom once and keeps the empty state for a true miss', async () => {
+  const hub = <SanatanParichayScreen navigation={navigation as unknown as HubProps['navigation']} route={{ key: 'hub', name: 'SanatanParichay' }} />;
+  const story = 'The story behind Tulasi Vivaha';
+  const suggested = (tree: TestRenderer.ReactTestRenderer) => tree.root.findByProps({ testID: 'sanatan-suggestions' })
+    .findAll(node => typeof node.props.onPress === 'function').map(node => node.props.accessibilityLabel);
+  const tree = await render(hub);
+  const input = tree.root.findByType(TextInput);
+  act(() => input.props.onChangeText('tulsi'));
+  const customs = new Set(tree.root.findAll(node => /^sanatan-pratha-K/.test(String(node.props.testID))).map(node => node.props.testID));
+  expect(customs.has('sanatan-pratha-K6')).toBe(true);
+  expect(text(tree)).toContain(`${1 + customs.size} results · ${getSanatanTopic('plants')!.title[1]}`);
+  // K6 is already a result, so the lesson's onward links do not offer it a second time.
+  expect(suggested(tree)).toContain('Tulsi Aarti');
+  expect(suggested(tree)).not.toContain(story);
+  // This spelling matches the lesson alone, so its customs link is offered.
+  act(() => input.props.onChangeText('tulasi'));
+  expect(tree.root.findAll(node => /^sanatan-pratha-K/.test(String(node.props.testID)))).toHaveLength(0);
+  expect(suggested(tree)).toContain(story);
+  // A query that only customs answer is a result, not the empty state.
+  act(() => input.props.onChangeText('Yama'));
+  expect(byId(tree, 'sanatan-pratha-K10')).toBeDefined();
+  expect(byId(tree, 'sanatan-reset')).toBeUndefined();
+  expect(text(tree)).not.toContain('No introductions found');
+  act(() => tree.unmount());
+  // While customs are closed the hub offers no customs link, as the lesson does.
+  jest.spyOn(prathaRegistry, 'hasPratha').mockReturnValue(false);
+  const closed = await render(hub);
+  act(() => closed.root.findByType(TextInput).props.onChangeText('tulasi'));
+  expect(suggested(closed)).toContain('Tulsi Aarti');
+  expect(suggested(closed)).not.toContain(story);
+  act(() => closed.unmount());
 });
 
 test('spelling matches, related destinations and empty-state reset preserve the hub', async () => {

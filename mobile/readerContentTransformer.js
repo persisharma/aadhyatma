@@ -55,7 +55,8 @@ function readerContent(filename, data) {
   }
   // Parse only editorial modules. Preserve functional URLs such as the donation
   // destination and the live stream resolver, even in files with research URLs.
-  if (/(?:^|\/)src\/(?:panchang|data\/(?:gita-saar|vidhi|pitru|theerth|vastu|daan|darshan|video))\/.*\.ts$/.test(path) &&
+  // Customs (src/data/pratha) list the sources opened for each story; none is a hand-off.
+  if (/(?:^|\/)src\/(?:panchang|data\/(?:gita-saar|vidhi|pitru|theerth|vastu|daan|darshan|video|pratha))\/.*\.ts$/.test(path) &&
       (data.includes('http') || data.includes('verificationNote') || data.includes('referenceUrls'))) {
     const ts = require('typescript');
     const text = data.toString('utf8');

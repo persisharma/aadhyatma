@@ -50,6 +50,23 @@ test('review URLs repeated by other story collections stay out, while functional
   }
 });
 
+// Customs (RULEBOOK §35) record the sources opened for each story; those are review data too.
+test('customs keep their opened-source links in the repository only', () => {
+  const dir = 'src/data/pratha';
+  expect(fs.readFileSync(path.join(root, dir, 'masa.ts'), 'utf8')).toMatch(/referenceUrls: \['https:\/\/vedabase\.io\/en\/library\/sb\//);
+  // Every data module in the folder, so a new month file cannot bring the links back.
+  for (const name of fs.readdirSync(path.join(root, dir)).filter(n => n.endsWith('.ts'))) {
+    const text = bundleInput(dir + '/' + name);
+    expect(text).not.toMatch(/https?:\/\/[\w-]+\./);
+    // The dated review note is research data as well; an empty string keeps the field.
+    expect(text).not.toMatch(/verificationNote:\s*['"`][^'"`]/);
+  }
+  // Each row and story keeps its (now empty) list, so the entry shape is unchanged.
+  const raw = fs.readFileSync(path.join(root, dir, 'masa.ts'), 'utf8');
+  expect(raw).toMatch(/verificationNote: '\d{4}-/);
+  expect(bundleInput(dir + '/masa.ts').match(/referenceUrls: \[/g)).toEqual(raw.match(/referenceUrls: \[/g));
+});
+
 test('unexpected URLs in reader text stop the build', () => {
   const text = Buffer.from(JSON.stringify({ stories: [{ bodyHi: ['https://example.org/'] }] }));
   expect(() => readerContent('src/data/katha-vachan/chapter-01.json', text)).toThrow('External link');

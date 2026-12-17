@@ -2,10 +2,14 @@
 # A row can be taller than the space between the header and the tab bar at
 # large text, so wait for half of it, not all of it.
 # Find the row from below, then settle it clear of the top edge as well.
+# The row's top must be above the tab bar before it counts as found. Without
+# that, a tall row whose first sliver sits under the tab bar (under a tenth of
+# it on screen) is accepted without being centred, and the tap that follows
+# lands below the screen. Every caller runs on a screen that shows the tab bar.
 appId: com.prashantsharma.vedansh
 ---
 - scrollUntilVisible:
-    element: { id: "${ROW_ID}" }
+    element: { id: "${ROW_ID}", above: { id: tab-home } }
     direction: DOWN
     speed: 15
     centerElement: true
