@@ -49,6 +49,6 @@ export async function syncWithMetaCooldown(store, sync, clock = Date.now) {
   } catch (error) {
     if (!(error instanceof MetaCooldown)) throw error;
     await store.writeNextMetaSync(error.until);
-    return { nextSyncAt: error.until };
+    return { nextSyncAt: error.until, rateLimited: true };
   }
 }

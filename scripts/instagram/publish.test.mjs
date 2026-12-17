@@ -5,8 +5,8 @@ import {
   parseInstagramSnapshot,
 } from '../../mobile/src/social/instagramFeedContract.ts';
 import {
-  BANNER_ENABLED_KEY, createCloudflareStore, encodeSnapshot, makeSnapshot, readAccountMedia, readConfirmedReels,
-  runPublisher,
+  BANNER_ENABLED_KEY, captionTitle, createCloudflareStore, encodeSnapshot, makeSnapshot, readAccountMedia,
+  readConfirmedReels, runPublisher,
 } from './publish.mjs';
 import { MAX_META_REQUESTS_PER_SYNC, MetaCooldown, metaCooldownUntil, syncWithMetaCooldown } from './metaRateLimit.mjs';
 
@@ -72,6 +72,66 @@ test('invalid or expired entries are skipped and oversized covers are optional',
   assert.equal(getVisibleInstagramItem(compact, new Map(), now)?.id, photo.id);
 });
 
+test('a topic title comes from the caption hook, not the keyword, date or app line', () => {
+  const titles = [
+    ['Urmila Ka Tyag | लक्ष्मण 14 साल क्यों नहीं सोए? उर्मिला का त्याग 🙏 उर्मिला की कथा (लोक-कथा)\nवाल्मीकि रामायण में…',
+      'लक्ष्मण 14 साल क्यों नहीं सोए?'],
+    ['Kharmas Ki Katha 2026 | 16 दिसंबर से 14 जनवरी तक 🙏 लोककथा: सूर्यदेव का रथ एक महीने तक गधों ने क्यों खींचा?',
+      'लोककथा: सूर्यदेव का रथ एक महीने तक गधों ने क्यों खींचा?'],
+    ['Kharmas 2026 Kab Se Kab Tak? | 16 दिसंबर से 14 जनवरी तक 🙏 खरमास में क्या करें, क्या न करें?',
+      'खरमास में क्या करें, क्या न करें?'],
+    ['📲 पूरी कथा Vedansh ऐप में मुफ़्त। लिंक बायो में 🙏\nSita Gauri Pujan | 14 दिसंबर 🙏 सीता जी का गौरी पूजन। जनकपुर की वाटिका',
+      'सीता जी का गौरी पूजन'],
+    ['Skanda Shashti | 15 दिसंबर 🔱 तारकासुर ने सेनापति को गेंद दी?! कार्तिकेय की कथा', 'तारकासुर ने सेनापति को गेंद दी?'],
+    ['भगवद् गीता · श्लोक 16.18\n“अहङ्कारं बलं दर्पं…”', 'भगवद् गीता · श्लोक 16.18'],
+    ['Why did Lakshmana stay awake? 🙏 A folk story', 'Why did Lakshmana stay awake?'],
+    ['Ekadashi | 15 दिसंबर', '15 दिसंबर'],
+  ];
+  for (const [caption, title] of titles) assert.equal(captionTitle(caption), title);
+  for (const caption of [undefined, 7, '', ' \n ', '📲 vedansh.app/get', '🙏🙏']) assert.equal(captionTitle(caption), undefined);
+  const long = captionTitle(`Katha | ${'राम कथा '.repeat(30)}`);
+  assert.ok(long.length <= 80 && long.endsWith('…') && !long.includes('  '));
+});
+
+test('the snapshot carries the title, and a long one gives way before the cover', () => {
+  const caption = 'Urmila Ka Tyag | लक्ष्मण 14 साल क्यों नहीं सोए? 🙏';
+  const raw = makeSnapshot([{ ...reel, caption }], selection);
+  assert.equal(raw.item?.title, 'लक्ष्मण 14 साल क्यों नहीं सोए?');
+  assert.equal(parseInstagramSnapshot(encodeSnapshot(raw))?.item?.title, raw.item.title);
+  assert.equal(makeSnapshot([reel], selection).item?.title, undefined);
+
+  const base = Buffer.byteLength(encodeSnapshot(makeSnapshot([reel], selection)));
+  const cover = reel.thumbnail_url + '?' + 'x'.repeat(1024 - base - 120);
+  const title = 'सात दिन का बालक देवताओं का सेनापति कैसे बना और तारकासुर का वध किसने किया?';
+  const tight = makeSnapshot([{ ...reel, thumbnail_url: cover, caption: `Skanda | ${title}` }], selection);
+  assert.equal(tight.item?.title, title);
+  const encoded = encodeSnapshot(tight);
+  assert.ok(Buffer.byteLength(encoded) <= 1024);
+  const fitted = parseInstagramSnapshot(encoded)?.item;
+  assert.equal(fitted?.thumbnailUrl, cover);
+  assert.match(fitted?.title, /^सात दिन का बालक .+…$/);
+  assert.ok(title.startsWith(fitted.title.slice(0, -1)));
+
+  const full = reel.thumbnail_url + '?' + 'x'.repeat(1024 - base - 30);
+  const noRoom = parseInstagramSnapshot(encodeSnapshot(
+    makeSnapshot([{ ...reel, thumbnail_url: full, caption: `Skanda | ${title}` }], selection)))?.item;
+  assert.equal(noRoom?.thumbnailUrl, full);
+  assert.equal(noRoom?.title, undefined);
+});
+
+test('an unsafe title in a stored snapshot is ignored without hiding the item', () => {
+  const snapshot = (title) => JSON.stringify({
+    version: 1, verifiedAt: now,
+    item: { id: '101', kind: 'reel', permalink: 'https://www.instagram.com/reel/publicReel/', publicSince: now - minute, title },
+  });
+  assert.equal(parseInstagramSnapshot(snapshot('उर्मिला का त्याग'))?.item?.title, 'उर्मिला का त्याग');
+  for (const bad of ['', '   ', 'line\nbreak', 'x'.repeat(81), 42, null]) {
+    const item = parseInstagramSnapshot(snapshot(bad))?.item;
+    assert.equal(item?.id, '101');
+    assert.equal(item?.title, undefined);
+  }
+});
+
 test('Graph paging stays on the official origin and confirms a promoted trial outside the creation window', async () => {
   const urls = [];
   const data = [
@@ -92,6 +152,7 @@ test('Graph paging stays on the official origin and confirms a promoted trial ou
     confirmations: new Map([[reel.id, now - minute]]),
   });
   assert.equal(urls[2].searchParams.get('after'), 'safe-cursor');
+  assert.match(urls[1].searchParams.get('fields'), /(?:^|,)caption(?:,|$)/);
   assert.equal(urls[3].pathname, '/v26.0/101');
   assert.deepEqual(found.map(item => item.id), ['100', '101']);
 });
@@ -143,7 +204,7 @@ test('Meta pressure and retry instructions extend a persisted cooldown across ru
   let calls = 0;
   const store = { readNextMetaSync: () => until, writeNextMetaSync: next => { until = next; } };
   const sync = async () => { calls += 1; throw new MetaCooldown(now + 90 * minute); };
-  assert.deepEqual(await syncWithMetaCooldown(store, sync, () => now), { nextSyncAt: now + 90 * minute });
+  assert.deepEqual(await syncWithMetaCooldown(store, sync, () => now), { nextSyncAt: now + 90 * minute, rateLimited: true });
   assert.deepEqual(await syncWithMetaCooldown(store, sync, () => now + 30 * minute), { nextSyncAt: now + 90 * minute });
   assert.equal(calls, 1);
 });

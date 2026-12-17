@@ -102,7 +102,7 @@ describe("parseEventsBatch", () => {
 
 it("accepts fixed Home banner actions and rejects identifiers and invented conversions", () => {
   const actions = ["banner_view", "dismiss", "instagram_view", "facebook_view",
-    ...["instagram", "facebook", "media"].flatMap(target =>
+    ...["instagram", "facebook", "media", "facebook_media"].flatMap(target =>
       ["tap", "opened", "failed"].map(action => target + "_" + action))];
   const social = { name: "home_social", dayKey: "2026-12-07", screen: "Home" };
   const parsed = parseEventsBatch(batch([

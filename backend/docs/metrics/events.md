@@ -103,8 +103,9 @@ third-party analytics SDK, new account permission or per-device Meta call is nee
 | --- | --- |
 | `banner_view` | At least half the card or its footer entered the focused, foreground Home viewport, or a control was activated. |
 | `instagram_view`, `facebook_view` | At least half the shared footer was visible and that button was offered, or the button was activated. |
-| `instagram_tap`, `facebook_tap`, `media_tap` | An accepted tap on a profile or the exact media link. |
-| Same three prefixes with `_opened` or `_failed` | The OS accepted or rejected the URL handoff. |
+| `instagram_tap`, `facebook_tap` | An accepted tap on a Follow link. |
+| `media_tap`, `facebook_media_tap` | An accepted tap to watch today's item: `media` opens the exact Instagram post or reel, `facebook_media` opens the Facebook page (its Reels tab for a reel). |
+| Same four prefixes with `_opened` or `_failed` | The OS accepted or rejected the URL handoff. |
 | `dismiss` | The close control was activated. |
 
 The client deduplicates views while the same item and local day remain on Home.

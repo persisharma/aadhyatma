@@ -1783,3 +1783,11 @@ Rebuilt both calendar tables using the shared instant-based Lahiri calculation a
 ## [2026-12-17] ingest | Instagram feed sync moved to the Worker's cron
 
 GitHub's scheduler ran the half-hourly feed sync only every 6 to 20 hours, beyond the app's two-hour freshness limit, so the banner would have been hidden most of the day. The feed Worker now runs the publisher itself on `*/30 * * * *` against its KV binding; the GitHub workflow keeps manual sync and clear. See [Where the sync runs](../docs/proposals/home-instagram-card.md#where-the-sync-runs).
+
+## [2026-12-17] ingest | Home social card names both platforms
+
+The Home card's heading is now आज की कथा / Today's story (आज की पोस्ट for a photo) with a topic title under it, and it offers one watch link per platform. The feed snapshot gained an optional `item.title`: the publisher reads the caption and keeps its hook (`captionTitle` in `scripts/instagram/publish.mjs`). Facebook has no per-item link, so its watch link opens the page's Reels tab (`facebookReelsUrl` in `mobile/src/data/engagementPrompts.ts`). New analytics actions `facebook_media_tap|opened|failed` need the backend allowlist deployed first. See [the card contract](../docs/proposals/home-instagram-card.md) and [[subsystems/engagement-prompts]].
+
+## [2026-12-17] ingest | Hide the Home social card on feed failures
+
+Updated [[overview]] and the [feed contract](../docs/proposals/home-instagram-card.md). Home ignores saved snapshots and silently clears the row on request errors. The publisher clears the public item when Meta reads fail or hit a rate limit. The Worker exposes only validated public fields.
