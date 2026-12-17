@@ -222,3 +222,21 @@ test('practice link appears only while a Sade Sati phase is active', async () =>
   assert.equal(links.length > 0, active);
   await act(async () => tree.unmount());
 });
+
+test('a switch to a child with active Sade Sati keeps the positions and removes all personal interpretations and practice', async () => {
+  const at = new Date('2026-12-17T00:30:00Z');
+  const child = computeKundali({ ...savedChart.input, date: new Date('2026-12-01T00:30:00Z') });
+  const active = { ...child, grahas: child.grahas.map(g => g.graha === 'moon' ? { ...g, rashiIndex: 11 } : g) };
+  assert.equal(computeSadeSati(active, at, { boundaryScanDays: 0 }).phase, 'peak');
+  jest.useFakeTimers({ now: at });
+  mockKundaliState = { chart: savedChart, hydrated: true, loadState: 'saved', people: [], profile: { id: 'p1' } };
+  const element = <GocharScreen navigation={mockNavigation as any} route={{ key: 'Gochar-test', name: 'Gochar' } as any} />;
+  let tree!: TestRenderer.ReactTestRenderer;
+  act(() => { tree = TestRenderer.create(<GitaLanguageProvider initialLang="en">{element}</GitaLanguageProvider>); });
+  mockKundaliState = { ...mockKundaliState, chart: active };
+  act(() => tree.update(<GitaLanguageProvider initialLang="en">{React.cloneElement(element)}</GitaLanguageProvider>));
+  assert.match(textOf(tree), /Today’s transits/);
+  assert.doesNotMatch(textOf(tree), /Sade Sati|Active house themes|Week at a glance|Shani Ashtakam|supportive house/);
+  act(() => tree.unmount());
+  jest.useRealTimers();
+});

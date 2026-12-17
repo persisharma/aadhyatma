@@ -573,3 +573,18 @@ test('a saved chart on screen is never guarded', () => {
   expect(mockPrevent.enabled).toBe(false);
 });
 
+
+test('Kundali v4 keeps the natal chart while inspecting today and comparing birth positions', () => {
+  const tree = render(<KundaliScreen navigation={mockNavigation as any} route={{ key: 'sky', name: 'Kundali' } as any} />);
+  const press = (testID: string) => act(() => tree.root.findByProps({ testID }).props.onPress());
+  press('kundali-summary-sun');
+  expect(textOf(tree)).toContain(RASHI_NAMES_EN[mockChart.grahas.find(x => x.graha === 'sun')!.rashiIndex]);
+  act(() => tree.root.findByProps({ accessibilityLabel: 'Done with Kundali explanation' }).props.onPress());
+  press('gochar-teaser');
+  expect(tree.root.findByProps({ testID: 'kundali-tab-gochar' }).props.accessibilityState.selected).toBe(true);
+  expect(tree.root.findAllByProps({ accessibilityLabel: 'Share your Kundali' })).toHaveLength(0);
+  press('gochar-chart');
+  expect(tree.root.findByProps({ testID: 'kundali-tab-chart' }).props.accessibilityState.selected).toBe(true);
+  press('kundali-tab-overview');
+  expect(tree.root.findByProps({ accessibilityLabel: 'Share your Kundali' })).toBeTruthy();
+});

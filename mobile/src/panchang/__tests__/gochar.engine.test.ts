@@ -10,6 +10,7 @@ import {
   computeTaraBala,
   computeUpcomingIngresses,
   findNextIngress,
+  gocharIngressSteps,
 } from '../gochar';
 import { TARA_NAMES_EN, TARA_NAMES_HI } from '../taraChandraBala';
 import {
@@ -285,4 +286,27 @@ test('active house themes are unique, sorted, and theme-aligned', () => {
     snapshot.transits.filter((t) => t.supportive).map((t) => t.houseFromMoon)
   );
   assert.equal(themes.length, supportiveHouses.size);
+});
+
+test('the incremental scan yields within the day walk and bisection and preserves the two different Saturn horizons', () => {
+  for (const instant of ['2026-12-17T00:00:00Z', '2025-04-02T18:30:00Z', '2026-12-16T18:29:59Z']) {
+    const at = new Date(instant);
+    const scan = gocharIngressSteps(at);
+    let result = scan.next();
+    let yields = 0;
+    while (!result.done) {
+      assert.ok(++yields < 2600, 'finite scan');
+      result = scan.next();
+    }
+    assert.ok(yields > 100);
+    assert.deepEqual(result.value.ingresses, computeUpcomingIngresses(at));
+    assert.deepEqual(result.value.nextTransitionAt, computeSadeSati(chart, at).nextTransitionAt);
+    if (instant.startsWith('2026-12-17')) {
+      assert.equal(result.value.ingresses[0].at.toISOString(), '2026-12-22T02:10:22.526Z');
+      assert.equal(result.value.nextTransitionAt?.toISOString(), '2027-06-02T23:57:41.432Z');
+    } else if (instant.startsWith('2025')) {
+      assert.ok(result.value.nextTransitionAt);
+      assert.ok(!result.value.ingresses.some(e => e.graha === 'saturn'));
+    }
+  }
 });
