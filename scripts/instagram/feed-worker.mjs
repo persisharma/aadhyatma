@@ -1,6 +1,7 @@
 // Cloudflare Worker for the Home Instagram feed. Requests are answered from one
 // KV namespace (binding FEED) and never contact Meta. Its cron trigger runs the
 // publisher, the only caller of Meta. Deploy with wrangler.toml beside it.
+import { INSTAGRAM_FEED_MAX_BYTES, parseInstagramSnapshot } from '../../mobile/src/social/instagramFeedContract.ts';
 import { createFeedStore, runPublisher } from './publish.mjs';
 
 const PATH = '/mobile/social/instagram-latest.json';
@@ -31,7 +32,11 @@ async function readFeed(kv, now) {
   if ((await kv.get(ENABLED_KEY)) !== 'true') return null;
   const values = await kv.get([HOLDOUT_KEY, SNAPSHOT_KEY]);
   if (isHoldout(values.get(HOLDOUT_KEY), now)) return null;
-  return values.get(SNAPSHOT_KEY) || null;
+  // Never proxy arbitrary KV text. Serialize only fields in the public schema.
+  const raw = values.get(SNAPSHOT_KEY);
+  if (!raw || Buffer.byteLength(raw) > INSTAGRAM_FEED_MAX_BYTES) return null;
+  const snapshot = parseInstagramSnapshot(raw);
+  return snapshot ? JSON.stringify(snapshot) : null;
 }
 
 export function createFeedHandler({ clock = Date.now, memoMs = MEMO_MS } = {}) {

@@ -259,6 +259,27 @@ export function createCloudflareStore({ accountId, namespaceId, token, fetcher =
   return createFeedStore({ get, put });
 }
 
+async function syncFeed(store, env, fetcher, now) {
+  const confirmations = readConfirmedReels(env.INSTAGRAM_PUBLIC_REELS);
+  const reelVisibility = env.INSTAGRAM_REEL_VISIBILITY || 'confirmed-only';
+  if (!['confirmed-only', 'verified-account-media'].includes(reelVisibility)) {
+    throw new Error('Invalid Instagram reel visibility mode');
+  }
+  return syncWithMetaCooldown(store, async () => {
+    const token = await resolveInstagramToken({ store, env, fetcher, now });
+    const records = await readAccountMedia({
+      fetcher,
+      accountId: env.INSTAGRAM_ACCOUNT_ID,
+      version: env.INSTAGRAM_API_VERSION,
+      token,
+      now,
+      confirmations,
+      reelVisibility,
+    });
+    return makeSnapshot(records, { now, confirmations, reelVisibility });
+  });
+}
+
 export async function runPublisher(store, env, fetcher = fetch) {
   const now = Date.now();
   const mode = env.INSTAGRAM_SYNC_MODE || 'sync';
@@ -271,29 +292,23 @@ export async function runPublisher(store, env, fetcher = fetch) {
       console.log('Home social banner disabled. Skipping Meta sync.');
       return;
     }
-    const confirmations = readConfirmedReels(env.INSTAGRAM_PUBLIC_REELS);
-    const reelVisibility = env.INSTAGRAM_REEL_VISIBILITY || 'confirmed-only';
-    if (!['confirmed-only', 'verified-account-media'].includes(reelVisibility)) {
-      throw new Error('Invalid Instagram reel visibility mode');
+    let result;
+    try {
+      result = await syncFeed(store, env, fetcher, now);
+    } catch (error) {
+      // Revoke the previous item for both scheduled and manual runs. The
+      // operator still needs to see a failed invocation, never a false success.
+      await store.publish({ version: 1, verifiedAt: now, item: null });
+      throw error;
     }
-    const result = await syncWithMetaCooldown(store, async () => {
-      const token = await resolveInstagramToken({ store, env, fetcher, now });
-      const records = await readAccountMedia({
-        fetcher,
-        accountId: env.INSTAGRAM_ACCOUNT_ID,
-        version: env.INSTAGRAM_API_VERSION,
-        token,
-        now,
-        confirmations,
-        reelVisibility,
-      });
-      return makeSnapshot(records, { now, confirmations, reelVisibility });
-    });
     if (result.nextSyncAt !== undefined) {
       console.log(`Meta sync deferred until ${new Date(result.nextSyncAt).toISOString()}`);
-      return;
+      // An early rerun made no API call. Only a new rate limit revokes the item.
+      if (!result.rateLimited) return;
+      snapshot = { version: 1, verifiedAt: now, item: null };
+    } else {
+      snapshot = result.snapshot;
     }
-    snapshot = result.snapshot;
   } else {
     throw new Error('Invalid Instagram sync mode');
   }

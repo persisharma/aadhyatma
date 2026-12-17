@@ -1787,3 +1787,7 @@ GitHub's scheduler ran the half-hourly feed sync only every 6 to 20 hours, beyon
 ## [2026-12-17] ingest | Home social card names both platforms
 
 The Home card's heading is now आज की कथा / Today's story (आज की पोस्ट for a photo) with a topic title under it, and it offers one watch link per platform. The feed snapshot gained an optional `item.title`: the publisher reads the caption and keeps its hook (`captionTitle` in `scripts/instagram/publish.mjs`). Facebook has no per-item link, so its watch link opens the page's Reels tab (`facebookReelsUrl` in `mobile/src/data/engagementPrompts.ts`). New analytics actions `facebook_media_tap|opened|failed` need the backend allowlist deployed first. See [the card contract](../docs/proposals/home-instagram-card.md) and [[subsystems/engagement-prompts]].
+
+## [2026-12-17] ingest | Hide the Home social card on feed failures
+
+Updated [[overview]] and the [feed contract](../docs/proposals/home-instagram-card.md). Home ignores saved snapshots and silently clears the row on request errors. The publisher clears the public item when Meta reads fail or hit a rate limit. The Worker exposes only validated public fields.

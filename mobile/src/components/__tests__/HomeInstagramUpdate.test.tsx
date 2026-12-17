@@ -295,19 +295,44 @@ test('a cold start waits for the switch check and preserves dismissed IDs across
   expect(testFetch).toHaveBeenCalledTimes(4);
 });
 
-test('offline visibility ends five minutes after the last successful check even across restarts', async () => {
+test('an offline restart ignores a recent snapshot left by an older app', async () => {
+  await AsyncStorage.setItem('vedansh:home-instagram:v1:snapshot', JSON.stringify({
+    checkedAt: NOW, snapshot: { version: 1, verifiedAt: NOW, item: first },
+  }));
+  testFetch.mockRejectedValueOnce(new Error('offline'));
   await mount();
-  await unmount();
-  testFetch.mockRejectedValue(new Error('offline'));
-  await mount();
+  expect(tree?.toJSON()).toBeNull();
+  expect(alert).not.toHaveBeenCalled();
+  await tick(5 * 60 * 1000);
   expect(control('home-instagram-open')).toBeDefined();
-  await tick(5 * 60 * 1000 - 1);
-  expect(control('home-instagram-open')).toBeDefined();
-  await tick(1);
-  expect(found('home-instagram-open')).toHaveLength(0);
-  await unmount();
+  expect(testFetch.mock.calls[1][1]).toEqual({ signal: expect.anything() });
+});
+
+test.each([
+  ['network', async () => { throw new Error('offline'); }],
+  ['service', async () => ({ ...feed(first), ok: false, status: 503 })],
+  ['invalid JSON', async () => ({ ...feed(first), text: async () => '{' })],
+  ['invalid media', async () => feed({ ...first, permalink: 'https://example.org' })],
+  ['future timestamp', async () => feed(first, NOW + HOUR)],
+  ['older snapshot', async () => feed(first, NOW - 1)],
+] as const)('%s failure removes the whole card immediately and silently, then retries', async (_, failure) => {
   await mount();
-  expect(found('home-instagram-open')).toHaveLength(0);
+  expect(control('home-watch-facebook')).toBeDefined();
+  testFetch.mockImplementationOnce(failure);
+  await tick(5 * 60 * 1000 - 8000);
+  expect(tree?.toJSON()).toBeNull();
+  expect(alert).not.toHaveBeenCalled();
+  await tick(5 * 60 * 1000);
+  expect(control('home-watch-facebook')).toBeDefined();
+});
+
+test('returning from background rechecks the feed before showing anything', async () => {
+  await mount();
+  await act(async () => notifyAppState('background'));
+  testFetch.mockRejectedValueOnce(new Error('offline'));
+  await act(async () => notifyAppState('active'));
+  expect(tree?.toJSON()).toBeNull();
+  expect(testFetch).toHaveBeenCalledTimes(2);
 });
 
 test('a slow refresh keeps the row stable until the switch expires and cannot extend it offline', async () => {
@@ -409,6 +434,9 @@ test('tracks real viewport exposure, deduplicates refresh and counts the footer 
   scroll(200);
   expect(recorded).toHaveBeenCalledTimes(1);
   await act(async () => notifyAppState('active'));
+  // The fresh response mounts the row again with new layout measurements.
+  tracker.onCard(layout(600, 100));
+  tracker.onFooter(layout(56, 44));
   scroll(200);
   await tick(5 * 60 * 1000);
   expect(recorded.mock.calls.flat()).toEqual(['banner_view', 'instagram_view', 'facebook_view']);

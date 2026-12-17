@@ -37,6 +37,7 @@ export function isInstagramPermalink(value: unknown): value is string {
 
 export function isInstagramThumbnail(value: unknown): value is string {
   return typeof value === 'string' && value.length <= INSTAGRAM_FEED_MAX_BYTES &&
+    !/[?&](?:access_token|appsecret_proof|token)=/i.test(value) &&
     /^https:\/\/(?:[a-z0-9-]+\.)*(?:cdninstagram\.com|fbcdn\.net)\/[a-z0-9_~.%!$&'()*+,;=:@/?-]+$/i.test(value);
 }
 

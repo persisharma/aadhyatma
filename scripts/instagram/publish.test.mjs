@@ -204,7 +204,7 @@ test('Meta pressure and retry instructions extend a persisted cooldown across ru
   let calls = 0;
   const store = { readNextMetaSync: () => until, writeNextMetaSync: next => { until = next; } };
   const sync = async () => { calls += 1; throw new MetaCooldown(now + 90 * minute); };
-  assert.deepEqual(await syncWithMetaCooldown(store, sync, () => now), { nextSyncAt: now + 90 * minute });
+  assert.deepEqual(await syncWithMetaCooldown(store, sync, () => now), { nextSyncAt: now + 90 * minute, rateLimited: true });
   assert.deepEqual(await syncWithMetaCooldown(store, sync, () => now + 30 * minute), { nextSyncAt: now + 90 * minute });
   assert.equal(calls, 1);
 });

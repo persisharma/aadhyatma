@@ -97,6 +97,24 @@ test('Worker serves the contract, with separate absence and error responses', as
   assert.equal(typeof worker.fetch, 'function');
 });
 
+test('the public Worker strips private fields and refuses invalid KV snapshots', async () => {
+  const feed = fakeFeed();
+  feed.keys.set(BANNER_ENABLED_KEY, 'true');
+  const handler = createFeedHandler({ memoMs: 0 });
+  const read = () => handler(new Request(url), feed.env);
+  const snapshot = JSON.parse(reelSnapshot(start));
+  feed.keys.set(INSTAGRAM_FEED_KEY, JSON.stringify({
+    ...snapshot, access_token: 'secret',
+    item: { ...snapshot.item, token: 'private', thumbnailUrl: 'https://s.cdninstagram.com/p.jpg?a=1&access_token=secret' },
+  }));
+  assert.deepEqual(await (await read()).json(), snapshot);
+  assert.ok(!feed.reads.includes('instagram-token-v1'));
+  for (const bad of ['not JSON', '{"access_token":"secret"}', ' '.repeat(1024) + reelSnapshot(start)]) {
+    feed.keys.set(INSTAGRAM_FEED_KEY, bad);
+    assert.equal((await read()).status, 204);
+  }
+});
+
 test('one isolate reuses its answer for the memo window, then follows the switch', async () => {
   const feed = fakeFeed();
   let now = start;
@@ -191,9 +209,19 @@ test('the Worker cron syncs Instagram into the same KV namespace it serves from'
   assert.equal(calls, 2);
 
   feed.keys.delete('instagram-meta-next-sync-v1');
-  const before = feed.keys.get(INSTAGRAM_FEED_KEY);
+  assert.equal(parseInstagramSnapshot(feed.keys.get(INSTAGRAM_FEED_KEY))?.item?.id, '100');
   status = 500;
   await assert.rejects(sync({}, env), error => error.message === 'Instagram API returned HTTP 500');
-  assert.equal(feed.keys.get(INSTAGRAM_FEED_KEY), before);
+  const read = async () => (await createFeedHandler({ memoMs: 0 })(new Request(url), feed.env)).text();
+  assert.equal(parseInstagramSnapshot(await read())?.item, null);
+  for (const code of [200, 429, 200, 401]) {
+    feed.keys.delete('instagram-meta-next-sync-v1');
+    status = code;
+    if (code === 401) await assert.rejects(sync({}, env), /HTTP 401/);
+    else await sync({}, env);
+    const json = await read();
+    assert.equal(parseInstagramSnapshot(json)?.item?.id, code === 200 ? '100' : undefined);
+    assert.doesNotMatch(json, /fixture|access_token|authorization/i);
+  }
   assert.equal(typeof worker.scheduled, 'function');
 });
