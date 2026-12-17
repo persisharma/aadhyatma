@@ -6,7 +6,10 @@ import { ArrowUpRightIcon } from 'phosphor-react-native/src/icons/ArrowUpRight';
 import AppIcon from '@/components/AppIcon';
 import { useRatingPrompt } from '@/contexts/RatingPromptContext';
 import { useTilePress } from '@/contexts/TilePressContext';
-import { pendingSocialPlatforms, socialFollowLabel, socialPageUrl, socialPlatformName, type SocialPlatform } from '@/data/engagementPrompts';
+import {
+  facebookWatchUrl, pendingSocialPlatforms, socialFollowLabel, socialPageUrl, socialPlatformName, socialWatchLabel,
+  type SocialPlatform,
+} from '@/data/engagementPrompts';
 import { useGitaLanguage, type Lang } from '@/data/gita/language';
 import { INSTAGRAM_FEED_ENABLED, useInstagramFeed } from '@/social/useInstagramFeed';
 import type { HomeSocialTracker } from '@/social/homeSocialTracker';
@@ -17,19 +20,16 @@ import { scriptBodyFont, scriptTitleFont, titleFontByLang } from '@/utils/langTy
 import { pick } from '@/utils/localize';
 
 const copy = {
-  title: {
-    hi: 'Instagram पर नया', en: 'New on Instagram', gu: 'Instagram પર નવું',
-    kn: 'Instagram ನಲ್ಲಿ ಹೊಸದು', mr: 'Instagram वर नवीन', te: 'Instagramలో కొత్తది',
-  },
+  // The item is posted on both platforms, so the heading names neither.
   reel: {
-    hi: 'रील देखें', en: 'Watch reel', gu: 'રીલ જુઓ', kn: 'ರೀಲ್ ನೋಡಿ', mr: 'रील पाहा', te: 'రీల్ చూడండి',
+    hi: 'आज की कथा', en: "Today's story", gu: 'આજની કથા', kn: 'ಇಂದಿನ ಕಥೆ', mr: 'आजची कथा', te: 'నేటి కథ',
   },
   post: {
-    hi: 'पोस्ट देखें', en: 'View post', gu: 'પોસ્ટ જુઓ', kn: 'ಪೋಸ್ಟ್ ನೋಡಿ', mr: 'पोस्ट पाहा', te: 'పోస్ట్ చూడండి',
+    hi: 'आज की पोस्ट', en: "Today's post", gu: 'આજની પોસ્ટ', kn: 'ಇಂದಿನ ಪೋಸ್ಟ್', mr: 'आजची पोस्ट', te: 'నేటి పోస్ట్',
   },
   dismiss: {
-    hi: 'Instagram अपडेट छिपाएँ', en: 'Dismiss Instagram update', gu: 'Instagram અપડેટ છુપાવો',
-    kn: 'Instagram ಅಪ್‌ಡೇಟ್ ಮರೆಮಾಡಿ', mr: 'Instagram अपडेट लपवा', te: 'Instagram అప్‌డేట్‌ను దాచండి',
+    hi: 'यह अपडेट छिपाएँ', en: 'Dismiss this update', gu: 'આ અપડેટ છુપાવો',
+    kn: 'ಈ ಅಪ್‌ಡೇಟ್ ಮರೆಮಾಡಿ', mr: 'हे अपडेट लपवा', te: 'ఈ అప్‌డేట్‌ను దాచండి',
   },
   openFailed: {
     hi: 'लिंक नहीं खुला। फिर से कोशिश करें।', en: 'The link could not open. Try again.',
@@ -98,19 +98,25 @@ function InstagramUpdate({ tracker, day }: Props) {
   React.useLayoutEffect(() => () => tracker?.update(undefined, false, []), [tracker]);
   if (!item) return null;
 
-  const title = pick(lang, copy.title);
-  const action = pick(lang, copy[item.kind]);
+  const label = pick(lang, copy[item.kind]);
   const age = itemAge(lang, item.publicSince);
-  const openLink = (url: string, platform: SocialPlatform, onOpened?: () => void) => {
+  // The topic is the caption's own words, so it keeps the caption's script.
+  const topicLang: Lang = item.title && /[\u0900-\u097F]/.test(item.title) ? 'hi' : lang;
+  const facebookUrl = facebookWatchUrl(item.kind);
+  const watchLinks: { platform: SocialPlatform; url: string }[] = [
+    { platform: 'instagram', url: item.permalink },
+    ...(facebookUrl ? [{ platform: 'facebook' as const, url: facebookUrl }] : []),
+  ];
+  const openLink = (url: string, platform: SocialPlatform, watching = false) => {
     if (opening.current) return;
     opening.current = true;
-    const target = onOpened ? 'media' : platform;
+    const target = !watching ? platform : platform === 'instagram' ? 'media' : 'facebook_media';
     tracker?.tap(target);
     void (async () => {
       try {
         await Linking.openURL(url);
         tracker?.result(target, true);
-        onOpened?.();
+        if (watching) markSeen(item);
       } catch {
         tracker?.result(target, false);
         Alert.alert(socialPlatformName(platform), pick(lang, copy.openFailed));
@@ -119,13 +125,14 @@ function InstagramUpdate({ tracker, day }: Props) {
       }
     })();
   };
-  const open = () => openLink(item.permalink, 'instagram', () => markSeen(item));
+  const open = () => openLink(item.permalink, 'instagram', true);
   const dismiss = () => {
     tracker?.tap('dismiss');
     markSeen(item);
   };
   const bodyToken = lang === 'en' ? typography.listingBodyLatin : typography.listingBody;
   const actionFont = scriptTitleFont(lang, fontFamilies.interSemiBold);
+  const ageStyle = { color: colors.inkMuted, fontFamily: scriptBodyFont(lang, fontFamilies.inter) };
 
   return (
     <View
@@ -149,8 +156,9 @@ function InstagramUpdate({ tracker, day }: Props) {
       <View style={styles.contentRow}>
         <Pressable
           testID="home-instagram-open"
-          accessibilityRole="link"
-          accessibilityLabel={`${title}. ${action}. ${age}.`}
+          // A touch shortcut to the Instagram item. Screen readers get the text
+          // below and the two named watch links instead of a third, unnamed one.
+          accessible={false}
           onPress={() => activateTile(open)}
           onPressIn={() => beginTilePress(open)}
           onPressOut={finishTilePress}
@@ -161,23 +169,28 @@ function InstagramUpdate({ tracker, day }: Props) {
         >
           <Cover key={item.id + (item.thumbnailUrl ?? '')} item={item} />
           <View style={styles.labels}>
-            <Text style={[
-              lang === 'en' ? typography.listingTitleLatin : typography.listingTitle,
-              { color: colors.ink, fontFamily: titleFontByLang(lang) },
-            ]}>{title}</Text>
-            <View style={[styles.details, { columnGap: spacing.xs }]}>
-              <View style={[styles.action, { gap: spacing.xs }]}>
-                <Text style={[styles.actionText, bodyToken, {
-                  color: colors.instagramAction, fontFamily: actionFont,
-                }]}>{action}</Text>
-                <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-                  <ArrowUpRightIcon size={12} color={colors.instagramAction} />
+            {item.title ? (
+              <>
+                <View style={[styles.details, { columnGap: spacing.xs }]}>
+                  <Text style={[styles.actionText, bodyToken, {
+                    color: colors.instagramAction, fontFamily: actionFont,
+                  }]}>{label}</Text>
+                  <Text style={[styles.actionText, bodyToken, ageStyle]}>· {age}</Text>
                 </View>
-              </View>
-              <Text style={[styles.actionText, bodyToken, {
-                color: colors.inkMuted, fontFamily: scriptBodyFont(lang, fontFamilies.inter),
-              }]}>· {age}</Text>
-            </View>
+                <Text numberOfLines={2} style={[
+                  topicLang === 'en' ? typography.listingTitleLatin : typography.listingTitle,
+                  { color: colors.ink, fontFamily: titleFontByLang(topicLang) },
+                ]}>{item.title}</Text>
+              </>
+            ) : (
+              <>
+                <Text style={[
+                  lang === 'en' ? typography.listingTitleLatin : typography.listingTitle,
+                  { color: colors.ink, fontFamily: titleFontByLang(lang) },
+                ]}>{label}</Text>
+                <Text style={[bodyToken, ageStyle]}>{age}</Text>
+              </>
+            )}
           </View>
         </Pressable>
         <Pressable
@@ -191,6 +204,36 @@ function InstagramUpdate({ tracker, day }: Props) {
         >
           <AppIcon name="close" size={17} color={colors.inkSoft} />
         </Pressable>
+      </View>
+      <View style={[styles.watchRow, {
+        marginHorizontal: spacing.sm, marginBottom: spacing.sm, gap: spacing.xs,
+      }]}>
+        {watchLinks.map(({ platform, url }) => {
+          const watch = () => openLink(url, platform, true);
+          const watchLabel = socialWatchLabel(lang, platform);
+          return (
+            <Pressable
+              key={platform}
+              testID={`home-watch-${platform}`}
+              accessibilityRole="link"
+              accessibilityLabel={`${label}. ${watchLabel}`}
+              onPress={() => activateTile(watch)}
+              onPressIn={() => beginTilePress(watch)}
+              onPressOut={finishTilePress}
+              style={({ pressed }) => [styles.watch, {
+                gap: spacing.xs, paddingHorizontal: spacing.xs, borderColor: colors.instagramCardBorder,
+                borderRadius: radii.sm,
+              }, pressed && styles.pressed]}
+            >
+              <Text style={[styles.followLabel, styles.actionText, bodyToken, {
+                color: colors.instagramAction, fontFamily: actionFont,
+              }]}>{watchLabel}</Text>
+              <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+                <ArrowUpRightIcon size={12} color={colors.instagramAction} />
+              </View>
+            </Pressable>
+          );
+        })}
       </View>
       {followPlatforms.length > 0 && (
         <View testID="home-social-footer" onLayout={tracker?.onFooter} style={[styles.followRow, {
@@ -238,10 +281,14 @@ const styles = StyleSheet.create({
   cover: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   coverImage: { width: '100%', height: '100%' },
   details: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap' },
-  action: { flexDirection: 'row', alignItems: 'center', maxWidth: '100%' },
   actionText: { flexShrink: 1 },
   play: { position: 'absolute', bottom: 3, right: 3, borderRadius: 4, padding: 2 },
   dismiss: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  watchRow: { flexDirection: 'row' },
+  watch: {
+    flex: 1, minHeight: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
+    borderWidth: 1,
+  },
   followRow: { flexDirection: 'row', borderTopWidth: StyleSheet.hairlineWidth },
   follow: { flex: 1, minHeight: 44, justifyContent: 'center' },
   followLabel: { textAlign: 'center' },

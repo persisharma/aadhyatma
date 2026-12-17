@@ -5,14 +5,16 @@ import {
   INSTAGRAM_FEED_KEY,
   INSTAGRAM_FEED_MAX_BYTES,
   INSTAGRAM_ITEM_MAX_AGE_MS,
+  INSTAGRAM_TITLE_MAX_CHARS,
   isInstagramId,
   isInstagramPermalink,
   isInstagramThumbnail,
+  isInstagramTitle,
 } from '../../mobile/src/social/instagramFeedContract.ts';
 
 const ACCOUNT_HANDLE = 'vedansh.app';
 const GRAPH = 'https://graph.instagram.com';
-const MEDIA_FIELDS = 'id,media_type,permalink,media_url,thumbnail_url,timestamp,username,is_shared_to_feed';
+const MEDIA_FIELDS = 'id,media_type,permalink,media_url,thumbnail_url,timestamp,username,is_shared_to_feed,caption';
 const MAX_MEDIA_PAGES = 3;
 const MAX_CONFIRMED_REELS = 20;
 const PAGE_SIZE = 50;
@@ -51,6 +53,31 @@ export function readConfirmedReels(value) {
   return confirmations;
 }
 
+const PICTOGRAPHS = /[\p{Extended_Pictographic}\u{FE0F}\u{200D}]+/u;
+const shorten = (words) => `${words.join(' ').replace(/[\s,:;·|-]+$/u, '')}…`;
+
+// Captions open with "Search keyword | date <emoji> hook <emoji> series", sometimes
+// under a line about the app. The card wants the hook: the first question in the
+// caption's own script, else its first statement that is not a date.
+export function captionTitle(caption) {
+  if (typeof caption !== 'string') return undefined;
+  const line = caption.split(/\r?\n/).map(text => text.trim())
+    .find(text => text && !/^📲|vedansh\.app|लिंक बायो/iu.test(text));
+  const parts = (line ?? '').split(/\s*\|\s*/u).flatMap(part => part.split(PICTOGRAPHS))
+    .map(part => part.replace(/\s+/gu, ' ').trim()).filter(Boolean);
+  if (!parts.length) return undefined;
+  const native = parts.filter(part => /\p{Script=Devanagari}/u.test(part));
+  const pool = native.length ? native : parts;
+  const question = pool.map(part => /^[^?]+\?/u.exec(part)?.[0]).find(Boolean);
+  const statement = (pool.find(part => !/^\d/u.test(part)) ?? pool[0]).split(/\s*[।!]/u)[0];
+  let title = question ?? statement;
+  if (title.length > INSTAGRAM_TITLE_MAX_CHARS) {
+    const words = title.slice(0, INSTAGRAM_TITLE_MAX_CHARS).split(' ');
+    title = shorten(words.slice(0, -1));
+  }
+  return isInstagramTitle(title) ? title : undefined;
+}
+
 export function makeSnapshot(media, { now, confirmations, reelVisibility }) {
   let item = null;
   for (const record of media) {
@@ -71,21 +98,32 @@ export function makeSnapshot(media, { now, confirmations, reelVisibility }) {
     if (!Number.isSafeInteger(publicSince) || publicSince > now || now - publicSince >= INSTAGRAM_ITEM_MAX_AGE_MS) continue;
     if (item && (item.publicSince > publicSince || (item.publicSince === publicSince && item.id >= id))) continue;
     const thumbnail = isReel ? thumbnail_url : media_url;
+    const title = captionTitle(record.caption);
     item = {
       id, kind: isReel ? 'reel' : 'post', permalink, publicSince,
       ...(isInstagramThumbnail(thumbnail) ? { thumbnailUrl: thumbnail } : {}),
+      ...(title ? { title } : {}),
     };
   }
   return { version: 1, verifiedAt: now, item };
 }
 
+// Released apps reject a feed over the limit. A long title is cut at a word to
+// fit beside the cover, then dropped. The cover goes last.
 export function encodeSnapshot(snapshot) {
+  const fits = value => Buffer.byteLength(value) <= INSTAGRAM_FEED_MAX_BYTES;
+  const encode = item => JSON.stringify({ ...snapshot, item });
   const value = JSON.stringify(snapshot);
-  if (Buffer.byteLength(value) <= INSTAGRAM_FEED_MAX_BYTES) return value;
-  const { thumbnailUrl: _unused, ...item } = snapshot.item;
-  const compact = JSON.stringify({ ...snapshot, item });
-  if (Buffer.byteLength(compact) > INSTAGRAM_FEED_MAX_BYTES) throw new Error('Snapshot exceeds the feed value limit');
-  return compact;
+  if (fits(value)) return value;
+  const { title, ...item } = snapshot.item;
+  for (let words = (title ?? '').split(' ').slice(0, -1); words.length >= 3; words = words.slice(0, -1)) {
+    const shorter = encode({ ...item, title: shorten(words) });
+    if (fits(shorter)) return shorter;
+  }
+  if (fits(encode(item))) return encode(item);
+  const { thumbnailUrl: _unused, ...compact } = item;
+  if (!fits(encode(compact))) throw new Error('Snapshot exceeds the feed value limit');
+  return encode(compact);
 }
 
 async function queryGraph({ fetcher, version, token, requestBudget }, path, params, { allowRemoved = false } = {}) {

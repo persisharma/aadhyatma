@@ -2,6 +2,7 @@ export const INSTAGRAM_ITEM_MAX_AGE_MS = 48 * 60 * 60 * 1000;
 export const INSTAGRAM_FEED_MAX_AGE_MS = 2 * 60 * 60 * 1000;
 export const INSTAGRAM_FEED_CLOCK_SKEW_MS = 5 * 60 * 1000;
 export const INSTAGRAM_FEED_MAX_BYTES = 1024;
+export const INSTAGRAM_TITLE_MAX_CHARS = 80;
 export const INSTAGRAM_FEED_PATH = '/mobile/social/instagram-latest.json';
 export const INSTAGRAM_FEED_KEY = 'instagram-latest-v1';
 
@@ -11,6 +12,8 @@ export type InstagramItem = {
   permalink: string;
   publicSince: number;
   thumbnailUrl?: string;
+  /** The topic, taken from the caption by the publisher. Shown as written, in the caption's language. */
+  title?: string;
 };
 
 export type InstagramSnapshot = {
@@ -37,13 +40,18 @@ export function isInstagramThumbnail(value: unknown): value is string {
     /^https:\/\/(?:[a-z0-9-]+\.)*(?:cdninstagram\.com|fbcdn\.net)\/[a-z0-9_~.%!$&'()*+,;=:@/?-]+$/i.test(value);
 }
 
+export function isInstagramTitle(value: unknown): value is string {
+  return typeof value === 'string' && value.length > 0 && value.length <= INSTAGRAM_TITLE_MAX_CHARS &&
+    value.trim() === value && !/[\n\r\t\u2028\u2029]/.test(value);
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
 function readItem(value: unknown, verifiedAt: number): InstagramItem | undefined {
   if (!isRecord(value)) return undefined;
-  const { id, kind, permalink, publicSince, thumbnailUrl } = value;
+  const { id, kind, permalink, publicSince, thumbnailUrl, title } = value;
   if (!isInstagramId(id) || (kind !== 'post' && kind !== 'reel') ||
       !isInstagramPermalink(permalink) || !isInstagramTimestamp(publicSince) || publicSince > verifiedAt) {
     return undefined;
@@ -51,6 +59,7 @@ function readItem(value: unknown, verifiedAt: number): InstagramItem | undefined
   return {
     id, kind, permalink, publicSince,
     ...(isInstagramThumbnail(thumbnailUrl) ? { thumbnailUrl } : {}),
+    ...(isInstagramTitle(title) ? { title } : {}),
   };
 }
 

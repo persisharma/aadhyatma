@@ -1,7 +1,8 @@
 import type { LayoutChangeEvent, NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
 import type { SocialPlatform } from '@/data/engagementPrompts';
 
-type Target = SocialPlatform | 'media';
+// 'media' is the exact Instagram item; 'facebook_media' is the same item's Facebook button.
+type Target = SocialPlatform | 'media' | 'facebook_media';
 type Surface = SocialPlatform | 'banner';
 type Action = `${Surface}_view` | `${Target}_tap` | `${Target}_opened` | `${Target}_failed` | 'dismiss';
 type Box = { y: number; height: number };

@@ -58,6 +58,7 @@ async function fetchInstagramSnapshot(signal: AbortSignal): Promise<InstagramSna
       item: {
         id: '1', kind: 'reel', permalink: 'https://www.instagram.com/reel/VedanshTest/',
         publicSince: now - 60 * 60 * 1000,
+        title: 'लक्ष्मण 14 साल क्यों नहीं सोए?',
       },
     };
   }
