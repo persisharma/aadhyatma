@@ -63,6 +63,10 @@ export default function PersonChips({
   manageAccessibilityLabel?: string;
 }) {
   const { colors, typography, spacing, radii } = useTheme();
+  const row = React.useRef<ScrollView>(null);
+  React.useEffect(() => {
+    if (chartCaption) row.current?.scrollTo?.({ x: 0, animated: false });
+  }, [activeId, chartCaption]);
   if (people.length === 0) return null;
   // The result chip is the only birth stamp. Keep it in view when reopening
   // a later family member without changing the order in the saved roster.
@@ -101,7 +105,7 @@ export default function PersonChips({
         ) : null}
       </View>}
       <ScrollView
-        key={current ? current.id : undefined}
+        ref={row}
         horizontal
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={[styles.row, { paddingRight: spacing.xxl }]}

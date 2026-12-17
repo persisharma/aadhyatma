@@ -1063,7 +1063,7 @@ function KundaliResult({
           switchTab('chart');
         }} onDasha={() => switchTab('dasha')} onPractice={onPractice} onTransit={onTransit} />
       )}
-      {focused && transit && (
+      {(focused || closing) && transit && (
         <TransitDetails chart={chart} at={now} graha={transit.graha} onPractice={onPractice}
           visible={!closing} onDismiss={closing ? restoreAfterDismiss : undefined} onClose={() => {
             if (Platform.OS === 'ios' && transit.house !== null) setClosing(true);

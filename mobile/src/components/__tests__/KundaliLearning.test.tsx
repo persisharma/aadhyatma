@@ -47,13 +47,16 @@ test('adult meaning and its basis are reachable; the same door gives minors an i
   expect(minor.root.findAllByProps({ testID: 'kundali-reading-saturn' })).toHaveLength(0);
 });
 
-test('all three Saar anchors open explanations', () => {
+test('three signs and a separate birth nakshatra open explanations', () => {
   const root = render(<KundaliSummary chart={child} at={new Date()} onOpenTab={jest.fn()} />);
-  for (const anchor of ['lagna', 'moon', 'nakshatra']) { tap(root, { testID: `kundali-summary-${anchor}` }); tap(root, { accessibilityLabel: 'Done with Kundali explanation' }); }
+  const signs = root.root.findByProps({ testID: 'kundali-birth-signs' });
+  expect(signs.findAllByProps({ testID: 'kundali-summary-nakshatra' })).toHaveLength(0);
+  for (const id of ['lagna', 'moon', 'sun']) expect(signs.findByProps({ testID: 'kundali-summary-' + id })).toBeTruthy();
+  for (const anchor of ['lagna', 'moon', 'sun', 'nakshatra']) { tap(root, { testID: `kundali-summary-${anchor}` }); tap(root, { accessibilityLabel: 'Done with Kundali explanation' }); }
   expect(text(root)).toContain('Birth nakshatra');
 });
 
-describe.each(['hi', 'en', 'gu', 'kn'] as const)('%s reading layout', lang => {
+describe.each(['hi', 'en', 'gu', 'kn', 'mr', 'te'] as const)('%s reading layout', lang => {
   test.each([1, 1.15])('factor %s keeps all content reachable on compact/enlarged text', factor => {
     mockFactor = factor;
     jest.spyOn(Native, 'useWindowDimensions').mockReturnValue({ width: 320, height: 640, scale: 2, fontScale: 1.8 });

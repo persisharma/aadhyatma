@@ -361,7 +361,7 @@ function Comparison({ ui, views, onOpen, state, onChange }: {
   const { copy, colors } = ui;
   const houses = views.lagna.houses.map((_, i) => i + 1);
   const signs = origins.map(id => views[id].houses);
-  const inks = [colors.saffronDeep, GOCHAR_GREEN, colors.gold];
+  const inks = [colors.saffronDeep, GOCHAR_GREEN, colors.inkMuted];
   const label = (id: ChartOrigin, h: number) => copy[id] + ' · ' + ui.sign(views[id].houses[h - 1]);
   return <View style={styles.block}>
     <View accessibilityRole="tablist" style={[ui.card, styles.segments]}>

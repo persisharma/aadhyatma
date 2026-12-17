@@ -172,23 +172,47 @@ export function KundaliSummary({ chart, at, onOpenTab }: { chart: KundaliChart; 
   const sun = chart.grahas.find(item => item.graha === 'sun');
   const dasha = getCurrentDasha(chart, at);
   const anchors = [
-    { id: 'lagna' as const, hi: 'लग्न', en: 'Lagna', value: ui.sign(chart.lagnaRashiIndex), meaning: ui.m('उदित राशि · भाव 1 का आरम्भ', 'The rising sign · where house 1 begins') },
+    { id: 'lagna' as const, hi: 'लग्न', en: 'Lagna', value: ui.sign(chart.lagnaRashiIndex), meaning: ui.m('पहले भाव का आरम्भ', 'Where house 1 begins') },
     { id: 'moon' as const, hi: 'चन्द्र राशि', en: 'Moon sign', value: moon ? ui.sign(moon.rashiIndex) : '—', meaning: pick(ui.lang, { en:'Your Janma Rashi for daily Rashifal',hi:'जन्म राशि · दैनिक राशिफल का आधार',gu:'દૈનિક રાશિફળ માટે તમારી જન્મ રાશિ',kn:'ದಿನ ಭವಿಷ್ಯಕ್ಕೆ ನಿಮ್ಮ ಜನ್ಮ ರಾಶಿ',mr:'दैनिक राशिभविष्यासाठी तुमची जन्मरास',te:'రోజువారీ రాశిఫలానికి మీ జన్మ రాశి' }) },
     { id: 'sun' as const, hi:'सूर्य राशि',en:'Sun sign',value: sun ? ui.sign(sun.rashiIndex) : '—', meaning: pick(ui.lang,{en:'The Sun’s sign when you were born',hi:'जन्म के समय सूर्य की राशि',gu:'જન્મ સમયે સૂર્યની રાશિ',kn:'ಜನನ ಸಮಯದ ಸೂರ್ಯ ರಾಶಿ',mr:'जन्मवेळची सूर्यरास',te:'జనన సమయంలో సూర్య రాశి'}) },
-    { id: 'nakshatra' as const, hi: 'जन्म नक्षत्र', en: 'Birth nakshatra', value: moon ? ui.c(`${NAKSHATRA_NAMES_HI[moon.nakshatraIndex]} · पद ${moon.pada}`, `${NAKSHATRA_NAMES_EN[moon.nakshatraIndex]} · Pada ${moon.pada}`) : '—', meaning: ui.m('चन्द्र का आकाश-खंड · दशा का आधार', 'The Moon’s sky division · the basis for dasha') },
   ];
+  const star = moon ? ui.c(`${NAKSHATRA_NAMES_HI[moon.nakshatraIndex]} · पद ${moon.pada}`, `${NAKSHATRA_NAMES_EN[moon.nakshatraIndex]} · Pada ${moon.pada}`) : '—';
+  const signLabels = { lagna: 'Lagna · Rising sign', moon: 'Chandra · Moon sign', sun: 'Surya · Sun sign' };
   return <View>
     <Text style={[ui.title, { marginTop:14 }]}>{pick(ui.lang, {hi:'जन्म की तीन राशियाँ',en:'Your three birth signs',gu:'જન્મની ત્રણ રાશિઓ',kn:'ಜನನದ ಮೂರು ರಾಶಿಗಳು',mr:'जन्माच्या तीन राशी',te:'జననంలోని మూడు రాశులు'})}</Text>
     <Text style={[ui.body, { marginTop: 6, marginBottom: 12 }]}>{pick(ui.lang, { hi: 'अर्थ जानने के लिए राशि चुनें।', en: 'Tap a sign to see what it means.', gu:'અર્થ જાણવા રાશિ પસંદ કરો.',kn:'ಅರ್ಥ ತಿಳಿಯಲು ರಾಶಿಯನ್ನು ಆಯ್ಕೆ ಮಾಡಿ.',mr:'अर्थ जाणून घेण्यासाठी रास निवडा.',te:'అర్థం తెలుసుకోవడానికి రాశిని ఎంచుకోండి.' })}</Text>
-    <View style={[ui.card, { marginBottom: 16 }]}>{anchors.map((anchor, index) => <Pressable key={anchor.id} testID={`kundali-summary-${anchor.id}`} accessibilityRole="button" accessibilityLabel={`Explain ${anchor.en}`} onPress={() => select({ kind: 'anchor', anchor: anchor.id })} style={[styles.anchor, index > 0 && { borderTopWidth: 1, borderTopColor: ui.colors.divider }]}>
-      <KundaliArtwork name={anchor.id} size={52} /><View style={styles.flexCopy}><Text style={ui.label}>{ui.c(anchor.hi, anchor.en)}</Text><Text style={[ui.title, { fontSize: 18 * ui.factor }]}>{anchor.value}</Text><Text style={ui.body}>{anchor.meaning}</Text></View><Text style={ui.label}>›</Text>
+    <View testID="kundali-birth-signs" style={[ui.card, { marginBottom: 16 }]}>{anchors.map((anchor, index) => <Pressable key={anchor.id} testID={`kundali-summary-${anchor.id}`} accessibilityRole="button" accessibilityLabel={`Explain ${anchor.en}`} onPress={() => select({ kind: 'anchor', anchor: anchor.id })} style={[styles.anchor, index > 0 && { borderTopWidth: 1, borderTopColor: ui.colors.divider }]}>
+      <KundaliArtwork name={anchor.id} size={52} /><View style={styles.flexCopy}><Text style={ui.label}>{ui.c(anchor.hi, signLabels[anchor.id])}</Text><Text style={[ui.title, { fontSize: 18 * ui.factor }]}>{anchor.value}</Text><Text style={ui.body}>{anchor.meaning}</Text></View><Text style={ui.label}>›</Text>
     </Pressable>)}</View>
-    {dasha && <Pressable onPress={() => onOpenTab('dasha')} accessibilityRole="button" accessibilityLabel="Explore current Dasha" style={[ui.card, styles.inset, { marginBottom: 16 }]}>
-      <View style={styles.grahaRow}><KundaliArtwork name={dasha.maha.lord} size={64} />{dasha.antar && <KundaliArtwork name={dasha.antar.lord} size={44} />}<Text style={[ui.label, styles.flexCopy]}>{ui.c('अभी चल रही अवधि', 'Your current period')}</Text></View>
-      <Text style={ui.title}>{ui.name(dasha.maha.lord)} {ui.c('महादशा', 'Mahadasha')}</Text>{dasha.antar && <Text style={ui.body}>{ui.name(dasha.antar.lord)} {ui.c('अन्तर्दशा', 'Antardasha')}</Text>}
-      <Text style={ui.label}>{pick(ui.lang, { hi: 'समयरेखा और अर्थ देखें', en: 'Explore the timeline and meaning', gu: 'સમયરેખા અને અર્થ જુઓ', kn: 'ಕಾಲರೇಖೆ ಮತ್ತು ಅರ್ಥ ನೋಡಿ', mr: 'कालरेषा आणि अर्थ पाहा', te: 'కాలరేఖ మరియు అర్థం చూడండి' })} ›</Text>
-    </Pressable>}
-    <Pressable onPress={() => onOpenTab('chart')} accessibilityRole="button" style={[styles.done, { backgroundColor: ui.colors.saffronTint }]}><Text style={ui.label}>{pick(ui.lang, { hi: 'अपनी कुंडली को छूकर समझें', en: 'Explore your chart by touch', gu: 'તમારી કુંડળી સ્પર્શ કરીને સમજો', kn: 'ನಿಮ್ಮ ಕುಂಡಲಿಯನ್ನು ಸ್ಪರ್ಶಿಸಿ ತಿಳಿಯಿರಿ', mr: 'तुमच्या कुंडलीला स्पर्श करून समजून घ्या', te: 'మీ కుండలిని తాకి తెలుసుకోండి' })} ›</Text></Pressable>
+    <View style={[ui.card, { marginBottom: 8 }]}>
+      <Pressable testID="kundali-summary-nakshatra" accessibilityRole="button" accessibilityLabel="Explain Birth nakshatra"
+        onPress={() => select({ kind: 'anchor', anchor: 'nakshatra' })} style={styles.anchor}>
+        <KundaliArtwork name="nakshatra" size={42} />
+        <View style={styles.flexCopy}>
+          <Text style={ui.label}>{ui.c('जन्म नक्षत्र', 'Birth nakshatra')}</Text>
+          <Text style={[ui.title, { fontSize: 18 * ui.factor }]}>{star}</Text>
+        </View>
+        <Text style={ui.label}>›</Text>
+      </Pressable>
+      {dasha && <Pressable onPress={() => onOpenTab('dasha')} accessibilityRole="button" accessibilityLabel="Explore current Dasha"
+        style={[styles.anchor, { borderTopWidth: 1, borderTopColor: ui.colors.divider }]}>
+        <KundaliArtwork name={dasha.maha.lord} size={42} />
+        <View style={styles.flexCopy}>
+          <Text style={ui.label}>{ui.c('वर्तमान दशा', 'Current Dasha')}</Text>
+          <Text style={[ui.title, { fontSize: 18 * ui.factor }]}>
+            {ui.name(dasha.maha.lord)}{dasha.antar && ' · ' + ui.name(dasha.antar.lord)}
+          </Text>
+          <Text style={ui.body}>{ui.c('महादशा', 'Mahadasha')}{dasha.antar && ' · ' + ui.c('अन्तर्दशा', 'Antardasha')}</Text>
+        </View>
+        <Text style={ui.label}>›</Text>
+      </Pressable>}
+    </View>
+    <Pressable onPress={() => onOpenTab('chart')} accessibilityRole="button"
+      style={[styles.done, { marginHorizontal: 0, backgroundColor: ui.colors.saffronDeep }]}>
+      <Text style={[ui.label, { color: ui.colors.onPrimary }]}>
+        {pick(ui.lang, { hi: 'कुंडली देखें', en: 'Explore your chart', gu: 'કુંડળી જુઓ', kn: 'ಕುಂಡಲಿ ನೋಡಿ', mr: 'कुंडली पाहा', te: 'కుండలి చూడండి' })} →
+      </Text>
+    </Pressable>
     <LearningSheet chart={chart} selection={selection} onClose={close} />
   </View>;
 }

@@ -345,6 +345,7 @@ function Today({ ui, chart, at, reading, snapshot, onDasha, onTransit, onPractic
   const dasha = getCurrentDasha(chart, at);
   const sati = useMemo(() => computeSadeSati(chart, at, { boundaryScanDays: 0 }), [chart, at]);
   const upcoming = useGocharIngresses(chart, at, sheet === 'sati', true, 'saturn');
+  // As in the approved Today card, a shared Navagraha source has no single-graha practice.
   const practice = GRAHA_ORDER.find(id => GRAHA_UPAY[id].practiceSourceId === g.sourceId);
   const why = pick(lang, { en: 'Why this reading?', hi: 'इसका आधार', gu: 'આનો આધાર શું છે?', kn: 'ಇದರ ಆಧಾರವೇನು?', mr: 'याचा आधार काय?', te: 'దీనికి ఆధారం ఏమిటి?' });
   const satiTitle = c(sati.headlineHi, sati.headlineEn);
@@ -356,12 +357,12 @@ function Today({ ui, chart, at, reading, snapshot, onDasha, onTransit, onPractic
   ];
   const cues = conversation ? [
     pick(lang, {
-      en: 'Start a conversation you’ve put off.', hi: 'जिस बातचीत को टाल रहे थे, उसकी शुरुआत कर सकते हैं।',
+      en: 'Take the lead on a conversation you’ve been putting off.', hi: 'जिस बातचीत को टाल रहे थे, उसकी शुरुआत कर सकते हैं।',
       gu: 'જે વાતચીત ટાળી રહ્યા હતા તે શરૂ કરી શકો છો.', kn: 'ಮುಂದೂಡಿದ್ದ ಮಾತುಕತೆಯನ್ನು ಆರಂಭಿಸಬಹುದು.',
       mr: 'पुढे ढकललेली चर्चा सुरू करू शकता.', te: 'వాయిదా వేసిన సంభాషణను ప్రారంభించవచ్చు.',
     }),
     pick(lang, {
-      en: 'Let the other person finish before deciding.', hi: 'फ़ैसला करने से पहले सामने वाले को जवाब देने का समय दें।',
+      en: 'Give the other person room to respond before you decide.', hi: 'फ़ैसला करने से पहले सामने वाले को जवाब देने का समय दें।',
       gu: 'નિર્ણય લેતાં પહેલાં સામેવાળાને વાત પૂરી કરવા દો.', kn: 'ನಿರ್ಧರಿಸುವ ಮೊದಲು ಇನ್ನೊಬ್ಬರ ಮಾತು ಮುಗಿಯಲು ಬಿಡಿ.',
       mr: 'निर्णय घेण्याआधी समोरच्याचे बोलणे पूर्ण होऊ द्या.', te: 'నిర్ణయం తీసుకునే ముందు ఎదుటివారి మాట పూర్తిగా వినండి.',
     }),
