@@ -140,7 +140,8 @@ for (const lang of NEW) {
 
 test("the sitemap lists every page in all six languages, each with all six alternates and x-default", () => {
   const xml = read("sitemap.xml");
-  const urls = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
+  // /pandit/ entries are written by scripts/pandit.mjs and checked by pandit.test.mjs (one language, no alternates).
+  const urls = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]).filter((u) => !u.includes("vedansh.app/pandit/"));
   assert.equal(urls.length, (PATHS.length + 1) * LANGS.length);
   for (const path of ["", ...PATHS]) {
     for (const lang of LANGS) {
