@@ -32,3 +32,9 @@ test.each(['gu', 'kn', 'mr', 'te'] as const)('preserves the order and boundaries
   }
   expect(count).toEqual(517);
 });
+
+test('the Telugu Venus caution draws attention away from studies, preserving the direction of the warning', () => {
+  const { givesHi, givesEn, careHi, careEn } = GRAHA_BHAVA_READINGS.venus[4];
+  const reading = regionalGrahaBullets('te', 'venus', 5, givesHi, givesEn, careHi, careEn);
+  expect(reading?.care[0]).toBe('ప్రేమ, సరదాల వల్ల చదువు లేదా బాధ్యతల నుంచి దృష్టి మళ్లవచ్చు');
+});
