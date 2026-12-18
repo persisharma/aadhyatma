@@ -9,7 +9,7 @@ import {
   STRENGTH_LABEL_HI, STRENGTH_LABEL_EN, type PrashnaAnswer, type PrashnaFactor, type PrashnaWindow,
 } from '@/panchang/prashna';
 import { dateLabel } from './regionalDashaGuide';
-import { periodName, regionalBhava, regionalGrahaName, regionalSign } from './regionalGrahaFacts';
+import { periodName, regionalBhava, regionalGrahaName, regionalInBhava, regionalSign } from './regionalGrahaFacts';
 import { regionalLabel } from './regionalLabels';
 
 type Regional = Exclude<Lang, 'hi' | 'en'>;
@@ -33,10 +33,10 @@ export function regionalPrashnaBasis(lang: Regional, answer: PrashnaAnswer) {
     if (!strength) return;
     const word = regionalLabel(lang, STRENGTH_LABEL_HI[strength], STRENGTH_LABEL_EN[strength]);
     return [
-      `${word} સંકેત — ${yes} સ્વતંત્ર પરિબળો એક દિશામાં${no ? ', ' + no + ' વિરુદ્ધ દિશામાં' : ''}. નીચે દરેક સંકેતનો આધાર આપ્યો છે.`,
-      `${word} ಸೂಚನೆ — ಒಂದೇ ದಿಕ್ಕಿನಲ್ಲಿ ${yes} ಸ್ವತಂತ್ರ ಅಂಶಗಳು${no ? ', ವಿರುದ್ಧ ದಿಕ್ಕಿನಲ್ಲಿ ' + no : ''}. ಪ್ರತಿಯೊಂದು ಸೂಚನೆಯ ಆಧಾರ ಕೆಳಗಿದೆ.`,
+      `${word} સંકેત — ${yes} સ્વતંત્ર ${yes === 1 ? 'પરિબળ' : 'પરિબળો'} એક દિશામાં${no ? ', ' + no + ' વિરુદ્ધ દિશામાં' : ''}. નીચે દરેક સંકેતનો આધાર આપ્યો છે.`,
+      `${word} ಸೂಚನೆ — ಒಂದೇ ದಿಕ್ಕಿನಲ್ಲಿ ${yes} ಸ್ವತಂತ್ರ ${yes === 1 ? 'ಅಂಶ' : 'ಅಂಶಗಳು'}${no ? ', ವಿರುದ್ಧ ದಿಕ್ಕಿನಲ್ಲಿ ' + no : ''}. ಪ್ರತಿಯೊಂದು ಸೂಚನೆಯ ಆಧಾರ ಕೆಳಗಿದೆ.`,
       `${word} संकेत — ${yes} स्वतंत्र घटक एकाच दिशेने${no ? ', ' + no + ' विरुद्ध दिशेने' : ''}. प्रत्येक संकेताचा आधार खाली दिला आहे.`,
-      `${word} సూచన — ఒకే దిశలో ${yes} స్వతంత్ర అంశాలు${no ? ', వ్యతిరేక దిశలో ' + no : ''}. ప్రతి సూచనకు ఆధారం కింద ఉంది.`,
+      `${word} సూచన — ఒకే దిశలో ${yes} స్వతంత్ర ${yes === 1 ? 'అంశం' : 'అంశాలు'}${no ? ', వ్యతిరేక దిశలో ' + no : ''}. ప్రతి సూచనకు ఆధారం కింద ఉంది.`,
     ][i];
   }
 
@@ -48,7 +48,7 @@ export function regionalPrashnaBasis(lang: Regional, answer: PrashnaAnswer) {
       const name = lord(from, second.graha);
       const at = house(to);
       if (f.id.endsWith('-own-bhava')) return [
-        `${name} પોતાના જ ભાવમાં છે (${topic(from)}). પરંપરા મુજબ આ વિષય પોતાના બળે ઊભો રહે છે.`,
+        `${name} પોતાના જ ભાવમાં છે (${topic(from)}). પરંપરા મુજબ આ બાબતને પોતાનું આગવું બળ મળે છે.`,
         `${name} ತನ್ನದೇ ಭಾವದಲ್ಲಿದ್ದಾನೆ (${topic(from)}). ಪರಂಪರೆಯ ಪ್ರಕಾರ ಈ ವಿಷಯ ತನ್ನದೇ ಬಲದಿಂದ ನಿಲ್ಲುತ್ತದೆ.`,
         `${name} स्वतःच्या भावात आहे (${topic(from)}). परंपरेनुसार हा विषय स्वतःच्या बळावर उभा राहतो.`,
         `${name} తన సొంత భావంలో ఉన్నాడు (${topic(from)}). సంప్రదాయం ప్రకారం ఈ అంశం తన సొంత బలంపై నిలబడుతుంది.`,
@@ -74,7 +74,7 @@ export function regionalPrashnaBasis(lang: Regional, answer: PrashnaAnswer) {
       if (f.id.endsWith('-neutral')) return [
         `${name} ${at}માં છે. આ વિષય સાથે જોડાયેલી બાબતો — ${topic(to)}.`,
         `${name} ${at}ದಲ್ಲಿದ್ದಾನೆ. ಈ ವಿಷಯಕ್ಕೆ ಸಂಬಂಧಿಸಿದ ಅಂಶಗಳು — ${topic(to)}.`,
-        `${name} ${at}ात आहे. हा विषय यांच्याशी जोडलेला आहे — ${topic(to)}.`,
+        `${name} ${at}ात आहे. या विषयाशी संबंधित बाबी — ${topic(to)}.`,
         `${name} ${at}లో ఉన్నాడు. ఈ అంశంతో సంబంధం ఉన్నవి — ${topic(to)}.`,
       ][i];
     }
@@ -88,7 +88,7 @@ export function regionalPrashnaBasis(lang: Regional, answer: PrashnaAnswer) {
         `ఈ అంశానికి కారకుడైన ${g} ${h}లోనే ఉన్నాడు. సంప్రదాయం ప్రకారం ఆసక్తి, సామర్థ్యం ఒకే దిశలో ఉన్నాయి.`,
       ][i];
       return (f.polarity === 'support' ? [
-        `${g} ${h}માં છે. પરંપરા મુજબ સૌમ્ય ગ્રહ આ ભાવના વિષયો સરળ બનાવે છે.`,
+        `${g} ${h}માં છે. પરંપરા મુજબ સૌમ્ય ગ્રહ આ ભાવ સાથે જોડાયેલી બાબતોને સરળ બનાવે છે.`,
         `${g} ${h}ದಲ್ಲಿದ್ದಾನೆ. ಪರಂಪರೆಯ ಪ್ರಕಾರ ಸೌಮ್ಯ ಗ್ರಹ ಈ ಭಾವದ ವಿಷಯಗಳನ್ನು ಸುಗಮಗೊಳಿಸುತ್ತಾನೆ.`,
         `${g} ${h}ात आहे. परंपरेनुसार सौम्य ग्रह या भावातील गोष्टी सुकर करतो.`,
         `${g} ${h}లో ఉన్నాడు. సంప్రదాయం ప్రకారం సౌమ్య గ్రహం ఈ భావంలోని విషయాలను సులభతరం చేస్తాడు.`,
@@ -103,9 +103,9 @@ export function regionalPrashnaBasis(lang: Regional, answer: PrashnaAnswer) {
       const g = planet(first.graha);
       const h = house(first.house);
       if (f.id.endsWith('-retro')) return [
-        `${g} વક્રી છે. પરંપરા મુજબ ગતિ એકસરખી રહેતી નથી અને વિષય પર વારંવાર પાછા ફરવું પડે છે.`,
+        `${g} વક્રી છે. પરંપરા મુજબ આ બાબતમાં પ્રગતિ હંમેશાં એકસરખી થતી નથી અને એના પર વારંવાર વિચાર કરવો પડે છે.`,
         `${g} ವಕ್ರಗತಿಯಲ್ಲಿದ್ದಾನೆ. ಪರಂಪರೆಯ ಪ್ರಕಾರ ಗತಿ ಸಮವಾಗಿರುವುದಿಲ್ಲ. ವಿಷಯಕ್ಕೆ ಮತ್ತೆ ಮತ್ತೆ ಮರಳಬೇಕಾಗುತ್ತದೆ.`,
-        `${g} वक्री आहे. परंपरेनुसार गती असमान राहते आणि या विषयाकडे पुन्हा पुन्हा वळावे लागते.`,
+        `${g} वक्री आहे. परंपरेनुसार या बाबतीत प्रगतीचा वेग बदलत राहतो आणि या विषयाकडे पुन्हा पुन्हा वळावे लागते.`,
         `${g} వక్రగతిలో ఉన్నాడు. సంప్రదాయం ప్రకారం గమనం ఒకేలా ఉండదు. విషయాన్ని మళ్లీ మళ్లీ పరిశీలించాల్సి వస్తుంది.`,
       ][i];
       if (f.id.endsWith('-strong')) return [
@@ -127,9 +127,9 @@ export function regionalPrashnaBasis(lang: Regional, answer: PrashnaAnswer) {
         debilitated: ['નીચ', 'ನೀಚ', 'नीच', 'నీచ'],
       }[first.dignity][i];
       if (f.id.startsWith('karaka-')) return (low ? [
-        `કારક ${g} નીચ છે. આ વિષયમાં અસંતોષ કે ખચકાટ હોઈ શકે છે. કોઈની સાથે વાત કરીને નિર્ણય લો.`,
+        `કારક ${g} નીચ રાશિમાં છે. આ વિષયમાં અસંતોષ કે ખચકાટ હોઈ શકે છે. કોઈની સાથે વાત કરીને નિર્ણય લો.`,
         `ಕಾರಕ ${g} ನೀಚ ಸ್ಥಾನದಲ್ಲಿದ್ದಾನೆ. ಈ ವಿಷಯದಲ್ಲಿ ಅತೃಪ್ತಿ ಅಥವಾ ಹಿಂಜರಿಕೆ ಇರಬಹುದು. ಯಾರೊಂದಿಗಾದರೂ ಮಾತನಾಡಿ ನಿರ್ಧರಿಸಿ.`,
-        `कारक ${g} नीच आहे. या विषयात असमाधान किंवा संकोच जाणवू शकतो. कोणाशी तरी बोलून निर्णय घ्या.`,
+        `कारक ${g} नीच राशीत आहे. या विषयात असमाधान किंवा संकोच जाणवू शकतो. कोणाशी तरी बोलून निर्णय घ्या.`,
         `కారకుడైన ${g} నీచస్థితిలో ఉన్నాడు. ఈ విషయంలో అసంతృప్తి లేదా సంకోచం ఉండవచ్చు. ఎవరితోనైనా మాట్లాడి నిర్ణయం తీసుకోండి.`,
       ] : [
         `કારક ${g}ની સ્થિતિ — ${state}. આ કારકનું પોતાનું બળ છે.`,
@@ -169,7 +169,7 @@ export function regionalPrashnaBasis(lang: Regional, answer: PrashnaAnswer) {
     const [first, second] = w.basis;
     if (first.kind === 'gochar' && first.fromLagnaHouse) {
       const g = planet(first.graha);
-      const h = house(first.fromLagnaHouse) + ['માં', 'ದಲ್ಲಿ', 'ात', 'లో'][i] + ' (' + topic(first.fromLagnaHouse) + ')';
+      const h = regionalInBhava(lang, first.fromLagnaHouse, topic(first.fromLagnaHouse)!);
       const [, last] = w.labelEn.split(' → ');
       const end = last && dateLabel(lang, last);
       const until = end ? ' ' + end + [' સુધી', 'ರವರೆಗೆ', ' पर्यंत', ' వరకు'][i] : '';
@@ -178,7 +178,7 @@ export function regionalPrashnaBasis(lang: Regional, answer: PrashnaAnswer) {
         'આ વિષય સાથે જોડાયેલા ગોચરને બીજા સંકેતો સાથે જુઓ.', 'ಈ ವಿಷಯಕ್ಕೆ ಸಂಬಂಧಿಸಿದ ಗೋಚಾರವನ್ನು ಇತರ ಸೂಚನೆಗಳೊಂದಿಗೆ ಗಮನಿಸಿ.',
         'या विषयाशी संबंधित भ्रमण इतर संकेतांसोबत पाहा.', 'ఈ అంశానికి సంబంధించిన గోచారాన్ని ఇతర సూచనలతో కలిపి చూడండి.',
       ] : [
-        'પરંપરા મુજબ આ સમય ધીમી ગતિનો, વ્યવસ્થિત અને ધીરજ માગે એવો છે.',
+        'પરંપરા મુજબ આ સમયગાળામાં ધીમે ધીમે, આયોજનપૂર્વક અને ધીરજથી આગળ વધવું પડે છે.',
         'ಪರಂಪರೆಯ ಪ್ರಕಾರ ಇದು ನಿಧಾನವಾಗಿ, ಕ್ರಮಬದ್ಧವಾಗಿ ಸಾಗುವ, ತಾಳ್ಮೆ ಬೇಡುವ ಅವಧಿ.',
         'परंपरेनुसार हा काळ संथ, शिस्तबद्ध आणि संयमाची गरज असलेला आहे.',
         'సంప్రదాయం ప్రకారం ఇది నెమ్మదిగా, పద్ధతిగా సాగే కాలం. ఓపిక అవసరం.',
@@ -196,12 +196,13 @@ export function regionalPrashnaBasis(lang: Regional, answer: PrashnaAnswer) {
     const g = planet(first.lord);
     const start = label + ' — ';
     if (touched) {
-      const h = house(touched) + ' (' + topic(touched) + ')';
+      const h = house(touched);
+      const theme = topic(touched);
       return start + [
-        `${g} તમારી કુંડળીના ${h} સાથે જોડાયેલો છે. સમયગાળો આ વિષય સાથે જોડાયેલો છે, પણ એથી અનુકૂળતા નક્કી થતી નથી.`,
-        `${g} ನಿಮ್ಮ ಜಾತಕದ ${h}ಕ್ಕೆ ಸಂಬಂಧಿಸಿದ್ದಾನೆ. ಅವಧಿಗೂ ಈ ವಿಷಯಕ್ಕೂ ಸಂಬಂಧವಿದೆ. ಅದರಿಂದಲೇ ಅನುಕೂಲಕರವೆಂದು ಹೇಳಲಾಗದು.`,
-        `${g} तुमच्या कुंडलीतील ${h} याच्याशी जोडलेला आहे. या कालखंडाचा विषयाशी संबंध आहे, पण त्यावरून अनुकूलता ठरत नाही.`,
-        `${g} మీ జాతకంలోని ${h}తో సంబంధం కలిగి ఉన్నాడు. ఈ కాలం ఈ అంశానికి సంబంధించినదే కానీ అనుకూలమని నిర్ధారించలేం.`,
+        `${g} તમારી કુંડળીના ${h} (${theme}) સાથે જોડાયેલો છે. આ સમયગાળો આ વિષયને લગતો છે. એટલા પરથી જ સમય અનુકૂળ છે એવું કહી શકાય નહીં.`,
+        `${g} ನಿಮ್ಮ ಜಾತಕದ ${h}ಕ್ಕೆ (${theme}) ಸಂಬಂಧಿಸಿದ್ದಾನೆ. ಈ ಅವಧಿಗೂ ಈ ವಿಷಯಕ್ಕೂ ಸಂಬಂಧವಿದೆ. ಅಷ್ಟರಿಂದಲೇ ಇದು ಅನುಕೂಲಕರ ಸಮಯವೆಂದು ಹೇಳಲಾಗದು.`,
+        `${g} तुमच्या कुंडलीतील ${h}ाशी (${theme}) जोडलेला आहे. या कालखंडाचा विषयाशी संबंध आहे, पण तेवढ्यावरून तो अनुकूल आहे असे ठरत नाही.`,
+        `${g} మీ జాతకంలోని ${h}తో (${theme}) సంబంధం కలిగి ఉన్నాడు. ఈ కాలం ఈ అంశానికి సంబంధించినదే కానీ అంత మాత్రాన ఇది అనుకూల సమయమని నిర్ధారించలేం.`,
       ][i];
     }
     if (w.relevant) return start + [

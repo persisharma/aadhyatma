@@ -11,7 +11,7 @@ type Regional = Exclude<Lang, 'hi' | 'en'>;
 const index = { gu: 0, kn: 1, mr: 2, te: 3 } as const;
 const tones = {
   supportive: ['સહાયક સંકેતો', 'ಅನುಕೂಲಕರ ಸೂಚನೆಗಳು', 'अनुकूल संकेत', 'అనుకూల సూచనలు'],
-  mixed: ['ટેકો અને ગોઠવણ બંને', 'ಬೆಂಬಲ ಮತ್ತು ಹೊಂದಾಣಿಕೆ ಎರಡೂ', 'पाठबळ आणि जुळवून घेणे दोन्ही', 'తోడ్పాటు, సర్దుబాటు రెండూ'],
+  mixed: ['ટેકાની સાથે ફેરફારની પણ જરૂર', 'ಬೆಂಬಲ ಮತ್ತು ಹೊಂದಾಣಿಕೆ ಎರಡೂ', 'पाठबळ आहे आणि काही बदलांचीही गरज आहे', 'తోడ్పాటు, సర్దుబాటు రెండూ'],
   careful: ['વધુ પ્રયત્નનો સંકેત', 'ಹೆಚ್ಚು ಪ್ರಯತ್ನದ ಸೂಚನೆ', 'अधिक प्रयत्नांचे संकेत', 'మరింత కృషి అవసరమనే సూచన'],
   limited: ['મર્યાદિત આધાર', 'ಸೀಮಿತ ಆಧಾರ', 'मर्यादित आधार', 'పరిమిత ఆధారం'],
 };
@@ -21,7 +21,7 @@ export function purposeSpoken(lang: Lang, p: PrashnaPurpose, open: boolean) {
   const name = regionalLabel(lang, p.nameHi, p.nameEn);
   const n = p.minAge;
   return name + (open ? '' : [
-    `, ${n} વર્ષથી ઉપલબ્ધ`, `, ${n} ವರ್ಷದಿಂದ ಲಭ್ಯ`,
+    `, ${n} વર્ષની ઉંમરથી ઉપલબ્ધ`, `, ${n} ವರ್ಷ ವಯಸ್ಸಿನಿಂದ ಲಭ್ಯ`,
     `, वयाच्या ${n} वर्षांपासून उपलब्ध`, `, ${n} ఏళ్ల నుంచి అందుబాటులో ఉంటుంది`,
   ][index[lang]]);
 }
@@ -52,18 +52,20 @@ export function regionalPrashna(lang: Lang, answer: PrashnaAnswer, guidance?: Pr
     const n = purpose.minAge;
     put(answer.gateReasonHi, answer.gateReasonEn, [
       `${name} વિશેનું વિવેચન ${n} વર્ષની ઉંમરથી જ થાય છે. આ કુંડળી મુજબ હાલની ઉંમર ${age} છે.`,
-      `${name} ಕುರಿತು ${n} ವರ್ಷದಿಂದ ಮಾತ್ರ ವಿವರಣೆ ನೀಡಲಾಗುತ್ತದೆ. ಈ ಜಾತಕದ ಪ್ರಕಾರ ಈಗಿನ ವಯಸ್ಸು ${age}.`,
+      `${name} ಕುರಿತು ${n} ವರ್ಷ ವಯಸ್ಸಿನಿಂದ ಮಾತ್ರ ವಿವರಣೆ ನೀಡಲಾಗುತ್ತದೆ. ಈ ಜಾತಕದ ಪ್ರಕಾರ ಈಗಿನ ವಯಸ್ಸು ${age}.`,
       `${name} या विषयाचे विवेचन वयाच्या ${n} वर्षांपासूनच केले जाते. या कुंडलीनुसार सध्याचे वय ${age} आहे.`,
       `${name} గురించి ${n} ఏళ్ల వయసు నుంచే వివరిస్తారు. ఈ జాతకం ప్రకారం ప్రస్తుత వయసు ${age}.`,
     ][i]);
     return get;
   }
-  const planets = purpose.karakas.map(g => regionalGrahaName(lang, g)).join([' અને ', ' ಮತ್ತು ', ' आणि ', ' మరియు '][i]);
+  const names = purpose.karakas.map(g => regionalGrahaName(lang, g));
+  const single = names.length === 1;
+  const planets = single ? names[0] : names.slice(0, -1).join(', ') + [' અને ', ' ಮತ್ತು ', ' आणि ', ' మరియు '][i] + names[names.length - 1];
   put(answer.practiceNoteHi, answer.practiceNoteEn, [
-    `${name}ના કારક ગ્રહોનું સ્મરણ કરવાની પરંપરાગત રીત — ${planets}.`,
-    `${name} ವಿಷಯದ ಕಾರಕ ಗ್ರಹಗಳನ್ನು ಸ್ಮರಿಸುವ ಪಾರಂಪರಿಕ ವಿಧಾನ — ${planets}.`,
-    `${name} या विषयाच्या कारक ग्रहांचे स्मरण करण्याची पारंपरिक पद्धत — ${planets}.`,
-    `${name} అంశానికి కారక గ్రహాలను స్మరించే సంప్రదాయ పద్ధతి — ${planets}.`,
+    `${name} માટેના કારક ${single ? 'ગ્રહનું' : 'ગ્રહોનું'} સ્મરણ કરવાની પરંપરાગત રીત — ${planets}.`,
+    `${name} ವಿಷಯದ ಕಾರಕ ${single ? 'ಗ್ರಹವನ್ನು' : 'ಗ್ರಹಗಳನ್ನು'} ಸ್ಮರಿಸುವ ಪಾರಂಪರಿಕ ವಿಧಾನ — ${planets}.`,
+    `${name} या विषयाच्या कारक ${single ? 'ग्रहाचे' : 'ग्रहांचे'} स्मरण करण्याची पारंपरिक पद्धत — ${planets}.`,
+    `${name} అనే అంశానికి సంబంధించిన కారక ${single ? 'గ్రహాన్ని' : 'గ్రహాలను'} స్మరించే సంప్రదాయ పద్ధతి — ${planets}.`,
   ][i]);
   if (!guidance) return get;
   const { regionalPrashnaBasis }: typeof import('./regionalPrashnaBasis') = require('./regionalPrashnaBasis');
@@ -123,7 +125,7 @@ export function regionalPrashna(lang: Lang, answer: PrashnaAnswer, guidance?: Pr
   const a = support && title(support);
   const b = caution && title(caution);
   const headline = a && b ? support?.id === caution?.id ? [
-    `${a} — ટેકો છે, સાથે ગોઠવણ પણ જરૂરી છે.`, `${a} — ಬೆಂಬಲವಿದೆ, ಹೊಂದಾಣಿಕೆಯೂ ಬೇಕು.`,
+    `${a} — ટેકો મળે છે, સાથે કેટલાક ફેરફાર પણ જરૂરી છે.`, `${a} — ಬೆಂಬಲವಿದೆ, ಹೊಂದಾಣಿಕೆಯೂ ಬೇಕು.`,
     `${a} — पाठबळ आहे, पण जुळवूनही घ्यावे लागेल.`, `${a} — తోడ్పాటు ఉంది, సర్దుబాటు కూడా అవసరం.`,
   ] : [
     `${a} — આગળની દિશા તપાસો. ${b} — અહીં વધુ ધ્યાન આપો.`,

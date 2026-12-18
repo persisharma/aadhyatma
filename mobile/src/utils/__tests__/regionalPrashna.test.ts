@@ -13,6 +13,23 @@ const answers = PRASHNA_PURPOSES.flatMap(p => [true, false].map(adult => ({
   p, answer: buildPrashnaAnswer(syntheticLearningChart(adult, date), p.id, date, { gocharScanDays: 0 }),
 })));
 
+test.each(['gu', 'kn', 'mr', 'te'] as const)('Prashna uses the computed count for factors and practice notes in %s', lang => {
+  const [one, more, factor] = {
+    gu: ['કારક ગ્રહનું', 'કારક ગ્રહોનું', '1 સ્વતંત્ર પરિબળ '],
+    kn: ['ಕಾರಕ ಗ್ರಹವನ್ನು', 'ಕಾರಕ ಗ್ರಹಗಳನ್ನು', '1 ಸ್ವತಂತ್ರ ಅಂಶ.'],
+    mr: ['कारक ग्रहाचे', 'कारक ग्रहांचे', '1 स्वतंत्र घटक '],
+    te: ['కారక గ్రహాన్ని', 'కారక గ్రహాలను', '1 స్వతంత్ర అంశం.'],
+  }[lang];
+  for (const { p, answer } of answers.filter(x => !x.answer.gated)) {
+    const practice = regionalPrashna(lang, answer)!(answer.practiceNoteHi, answer.practiceNoteEn);
+    expect(practice).toContain(p.karakas.length === 1 ? one : more);
+  }
+  const sample = answers.find(x => !x.answer.gated)!.answer;
+  const g = composePrashnaGuidance(sample);
+  const render = regionalPrashna(lang, { ...sample, supportGroups: 1, resistGroups: 0 }, g)!;
+  expect(render(sample.aadhaarIntroHi, sample.aadhaarIntroEn)).toContain(factor);
+});
+
 test.each(['gu', 'kn', 'mr', 'te'] as const)('Prashna keeps the selected advice and age restrictions in %s', lang => {
   const check = (value?: string) => {
     expect(value).toMatch(scripts[lang]);
@@ -50,6 +67,7 @@ test.each(['gu', 'kn', 'mr', 'te'] as const)('Prashna keeps the selected advice 
         const detail = render(w.labelHi + ' · ' + w.textHi, w.labelEn + ' · ' + w.textEn);
         check(detail);
         expect(detail).toContain(render(w.labelHi, w.labelEn)!);
+        expect(detail).not.toMatch(/\)(?:ಕ್ಕೆ|తో)/u);
       }
       for (const pair of [g!.title, g!.summary, g!.parentNote, g!.caution, g!.timing.text,
         ...g!.actions.map(a => a.text), ...g!.insights.flatMap(x => [x.title, x.meaning])]) {
