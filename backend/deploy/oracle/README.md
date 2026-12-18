@@ -14,12 +14,18 @@ the helper or change the host. No existing credentials should be reused.
   every prerequisite. Use new environment-only VEDANSH_RESTRICTED_TARGET,
   VEDANSH_RESTRICTED_KEY and VEDANSH_PINNED_HOSTS values. Pin host keys offline.
   Repository dispatch requires the tested main SHA in client_payload.sha.
-* Use a dedicated vedansh-upload identity with no sudo and an authorized key
+* Verify `/usr/bin/python3` is 3.10 or newer so socket timeouts use
+  `TimeoutError`. Use a dedicated vedansh-upload identity with no sudo and an authorized key
   restricted to `restrict,command="/usr/bin/python3 -I /usr/local/libexec/forced-command.py"`.
   No general shell, forwarding, SFTP, file writes or other keys. Install and enable the
   socket, controller template, boot barrier, watchdog and recovery units separately
-  as root. Verify the boot barrier is required by metrics and wanted by Caddy and runs
-  before either. On boot it restores pending files before service startup.
+  as root. Install `caddy.service.d/vedansh.conf` under `/etc/systemd/system/`.
+  Verify that metrics and Caddy require the boot barrier and start after it.
+  Check the effective Caddy condition in the independent preflight. On boot,
+  an unresolved proxy restore leaves the root-owned `/run/vedansh/proxy-ready`
+  marker absent. This prevents Caddy from starting with candidate routing,
+  including for other virtual hosts. Alert on this outage. The watchdog can
+  start an inactive Caddy after validating and restoring the prior configuration.
   Install activation.py as /usr/local/libexec/vedansh-control.py outside
   releases. Protect all files, ancestors and unit overrides. Provision
   /var/lib/vedansh-control root-only, /run/vedansh root-owned 0755 at boot,

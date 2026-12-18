@@ -218,6 +218,6 @@ export async function cli(args, run = configuredRun) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const result = await cli(process.argv.slice(2));
-  console.log(JSON.stringify(result));
+  process.stdout.write(JSON.stringify(result) + '\n');
   if (!result.ready) process.exitCode = 1;
 }

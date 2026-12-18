@@ -587,7 +587,14 @@ class Host:
         elif op == "proxy":
             self.replacement(PROXY, recover)
         elif op == "reload":
-            ctl("reload", "caddy")
+            if recover:
+                # Boot may have skipped Caddy. Reopen its startup gate only
+                # after the validated, pinned configuration is back on disk.
+                pin(PROXY, self.meta["files"][PROXY.name][0])
+                write(RUN / "proxy-ready", True)
+                ctl("reload-or-restart", "caddy")
+            else:
+                ctl("reload", "caddy")
         elif op in ("public", "health"):
             expected = self.old if recover else self.new
             require(LINK.readlink() == expected)
@@ -681,6 +688,7 @@ def recover(generation, boot=False, automatic=False):
             # Metrics can start from the verified prior release. Keep the
             # journal open so the watchdog can retry proxy recovery.
             host.record_failure(["proxy"])
+            return False
         return
     if automatic:
         attempt = host.tx / "attempts"
@@ -695,8 +703,7 @@ def recover(generation, boot=False, automatic=False):
 def main(args):
     require(os.geteuid() == 0)
     trusted(STATE, True)
-    if args != ["boot"]:
-        trusted(RUN, True)
+    trusted(RUN, True)
     with (STATE / "lock").open("a") as lock:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -705,8 +712,14 @@ def main(args):
                 return  # systemd kills the controller's cgroup on its hard deadline
             raise
         if args in (["watch"], ["boot"]):
+            boot = args == ["boot"]
+            if boot:
+                (RUN / "proxy-ready").unlink(missing_ok=True)
             if PENDING.exists():
-                recover(read(PENDING)["generation"], boot=args == ["boot"], automatic=True)
+                if recover(read(PENDING)["generation"], boot=boot, automatic=True) is False:
+                    return
+            if boot:
+                write(RUN / "proxy-ready", True)
             return
         if len(args) == 2 and args[0] == "recover":
             recover(args[1])

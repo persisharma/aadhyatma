@@ -71,3 +71,10 @@ Learnings are auto-captured after each /ship run. Read before starting the phase
 **Category:** design
 **Example:** The first build retained the detailed timeline but lacked the approved two-period introduction.
 **Resolution pattern:** Compare the same person and date in each view. Keep the Mahadasha and Antardasha summary above the timeline.
+
+### Prove that pressure never enables a deletion command
+
+**Seen:** 1x — 2026-12-18
+**Category:** retention
+**Example:** The default CLI check can return CRITICAL even while all stored events must be preserved.
+**Resolution pattern:** Test an over-threshold reading followed by a prune request. Verify that only the read-only check reaches the runner and that the archive fixture retains every raw row.

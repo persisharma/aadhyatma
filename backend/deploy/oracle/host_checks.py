@@ -323,6 +323,15 @@ class HostTests(unittest.TestCase):
         self.assertEqual(a.UNIT.read_text(), OLD)
         self.assertEqual(a.PROXY.read_text(), OLD)
         self.assertNotIn(("restart", a.SERVICE), self.calls)
+        self.assertTrue((a.RUN / "proxy-ready").exists())
+
+    def test_normal_boot_allows_proxy_start(self):
+        with patch.object(os, "geteuid", return_value=0):
+            a.main(["boot"])
+        self.assertTrue((a.RUN / "proxy-ready").exists())
+        dropin = (Path(__file__).parent / "caddy.service.d/vedansh.conf").read_text()
+        self.assertIn("ConditionPathExists=/run/vedansh/proxy-ready", dropin)
+        self.assertIn("After=vedansh-boot.service", dropin)
 
     def test_recovery_health_retry(self):
         self.host.prepare()
@@ -437,13 +446,23 @@ class HostTests(unittest.TestCase):
         self.host.prepare()
         self.host.checkpoint()
         self.host.step("link")
-        with patch.object(a, "validate", side_effect=RuntimeError("failed validation")):
-            a.recover(GEN, boot=True)
+        self.host.step("proxy")
+        ready = a.RUN / "proxy-ready"
+        save(ready, True)
+        with patch.object(a, "validate", side_effect=RuntimeError("failed validation")), patch.object(
+            os, "geteuid", return_value=0
+        ):
+            a.main(["boot"])
+        self.assertEqual(a.PROXY.read_text(), NEW)
+        self.assertFalse(ready.exists())
         self.assertTrue(a.PENDING.exists())
         self.assertEqual(a.LINK.readlink(), a.release(OLD))
         self.assertIn(("daemon-reload",), self.calls)
         self.assertEqual(a.read(self.host.tx / "unresolved"), ["proxy"])
         a.recover(GEN)
+        self.assertTrue(ready.exists())
+        self.assertEqual(a.PROXY.read_text(), OLD)
+        self.assertIn(("reload-or-restart", "caddy"), self.calls)
         self.assertFalse(a.PENDING.exists())
 
     def test_boot_before_mutation(self):
