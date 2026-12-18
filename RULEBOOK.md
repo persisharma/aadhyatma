@@ -1100,7 +1100,8 @@ Intent-driven discovery is metadata over bundled content, not new scripture text
 - Extend the existing `mobile/src/panchang/` astronomy stack. Do not add a second astrology SDK, network ephemeris, or screen-local calculation.
 - `kundali.ts` stays pure: explicit `Date` + coordinates in, typed data out. No React, AsyncStorage, wall-clock reads, randomness, fetch, or platform APIs. UI/hook code supplies “now” explicitly.
 - v1 accepts `timezone: 'Asia/Kolkata'` only and bundled Indian cities. Birth profile location is separate from `PanchangLocationContext`; changing one must not mutate the other.
-- Sidereal positions use the same instant-based Lahiri primitive as Panchang (`lahiri.ts`). Use mean Lahiri for mean nodes and chart metadata, and include nutation for apparent longitudes. Both Lagna solvers use true obliquity. Classical grahas come from `astronomy-engine`; Rahu is the mean ascending node and Ketu is exactly opposite. Houses are whole-sign from the sidereal Lagna.
+- Sidereal positions use the same instant-based Lahiri primitive as Panchang (`lahiri.ts`). Use mean Lahiri for mean nodes and chart metadata, and include nutation for apparent longitudes. Both Lagna solvers use true obliquity. Classical grahas come from `astronomy-engine`; Rahu is the mean ascending node and Ketu is exactly opposite. Natal houses are whole-sign from the sidereal Lagna.
+- PRD-47 permits an isolated Sripati Bhav Chalit comparison. Keep natal and Chalit house numbers distinct. Use the same unrounded birth longitudes and apparent Lahiri frame. Verify centres, boundaries and placements against the [independent house matrix](mobile/src/panchang/KUNDALI_VERIFICATION.md#sripati-bhav-chalit--18-december-2026). Keep the natal sign and dignity, Dasha, readings, reports and saved profiles unchanged.
 
 ### 14.2 Golden accuracy contract
 

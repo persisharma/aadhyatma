@@ -231,3 +231,25 @@ npm run postinstall
 - Swiss gives Lagna 212.551420° and Moon 131.627300°. Both builds showed Vrischika rising, Simha Moon, Sun in house 1 and Moon in house 10, Ketu–Mercury and 24 October 2027 as the Mahadasha end. Both reopened the same birth and used Simha for Rashifal. Reports showed Magha. Android Overview also showed pada 4.
 - **PASS** Android Gochar followed Simha and Vrischika. Guna Milan for 1 and 6 December 2026 at 06:00 IST showed 12.5/36, matching the pure calculation. The personal Griha Pravesh detail for 30 December used Magha and Simha and showed Meena Lagna for 12:07–12:36 IST. Swiss Lagna was 340.797° and 350.443° at the two ends. The Namkaran release gate remained closed. Its lunar input and naming flow were tested in the engine and component suites.
 - **Limits.** The stock Android debug smoke failed during setup, including a low-memory exit on a 2 GiB emulator. The focused installed journeys above used separate local release builds. No signed distribution, complete low-memory certification, all-language visual matrix or native export handoff was tested. No presentation or export implementation changed.
+
+## Sripati Bhav Chalit · 18 December 2026
+
+[Decision and gates](../../../docs/roadmap/prds/47-kundali-precision-and-charts.md#21-decision--18-december-2026). The [projection](bhavChalit.ts) uses the D1 Lagna and grahas. It projects local apparent sidereal time onto the true ecliptic at the upper meridian, then subtracts apparent Lahiri. House centres trisect the four ecliptic quadrants. The sandhis between centres are shared, with the next house owning an exact crossing. This is a derived comparison only. It has no startup, screen, report or saved-data caller.
+
+From `mobile/`, use Python 3.11 with `pyswisseph==2.10.3.2` for generation. The script reads the existing synthetic UTC instants and city coordinates. It uses [Swiss Ephemeris](https://www.astro.com/swisseph/swephprg.htm) 2.10.03 with `SIDM_LAHIRI` and `FLG_SIDEREAL`. The returned MC, Porphyry centres and Sripati starts come directly from `houses_ex`. The test assigns the separate Swiss graha longitudes to the nearest preceding Swiss boundary. No app calculation enters the fixture.
+
+```sh
+python3 scripts/generate-sripati-reference.py | cmp - src/panchang/__tests__/fixtures/kundali-sripati.json
+TZ=Asia/Kolkata node_modules/.bin/tsx --test src/panchang/__tests__/bhavChalit.test.ts
+```
+
+| Check | Observed across 15 cities × 10 instants | Gate |
+| --- | --- | --- |
+| Upper meridian | 0.00000427° maximum error | ≤0.012° |
+| 1,800 centres | 0.00001291° maximum error | ≤0.012° |
+| 1,800 starts | 0.00001008° maximum error (rounded up) | ≤0.012° |
+| Chalit houses | 1,350 of 1,350 match the independent reference | Exact |
+
+306 placements use a different house than whole-sign D1 in this matrix. This reflects the two house conventions. It gives no population estimate or guarantee near other crossings. Tests check each start and both sides, the 360° wrap, unequal spans and unchanged natal data. Ujjain on 14 August 1992 at 05:42 IST moves Moon 8 → 7, Rahu 6 → 5 and Ketu 12 → 11 while preserving the report. Chennai on 3 November 1966 at 11:45 IST retains every house, including Saturn in Meena.
+
+The [prior iOS run](https://github.com/persisharma/aadhyatma/actions/runs/50006740020/job/154147705178) failed on pre-correction expected dates. For the Ujjain fixture the independent Mars end plus 18 Rahu years gives 18 January 2012 IST. Adding 16 Jupiter years gives 18 January 2028. Rahu starts 102/120 of the way through Jupiter on 25 August 2025 IST. The recorded screen and app agree. Only the two Maestro expectations changed. A native rerun is a separate gate.

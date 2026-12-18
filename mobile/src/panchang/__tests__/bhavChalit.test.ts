@@ -76,7 +76,7 @@ test('Swiss Lahiri MC, Porphyry centres, Sripati starts and nine houses across 1
         assert.equal(dignityOf(p.graha, p.rashiIndex), dignityOfPosition(natal));
         // Independent lookup from Swiss graha and boundary longitudes.
         const angle = instant.expected.grahas[p.graha].longitude;
-        const arcs = ref.starts.map(edge => (angle - edge + 360) % 360);
+        const arcs: number[] = ref.starts.map(edge => (angle - edge + 360) % 360);
         assert.equal(p.chalitHouse, arcs.indexOf(Math.min(...arcs)) + 1, `${instant.id} ${city.id} ${p.graha}`);
         if (p.chalitHouse !== natal.house) moved++;
       }

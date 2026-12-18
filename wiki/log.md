@@ -1797,3 +1797,6 @@ Updated [[overview]] and the [feed contract](../docs/proposals/home-instagram-ca
 
 ## [2026-12-18] ingest | Home social gallery
 Updated [[overview]] and the [gallery proposal](../docs/proposals/home-instagram-card.md). Home shares Suvichar’s entry layout. A 404 on the gallery route can display only the latest verified item until the Worker route and a gallery sync are live. The fallback offers retry and older media through the profile. Home and the listing restore the same validated first page before refresh. Transient failures keep the page for up to 48 hours from verification. A confirmed disable or removal clears the saved data.
+
+## [2026-12-18] ingest | Sripati Bhav Chalit verification
+Updated [[panchang]] with the isolated house comparison and reproducible 150-chart checks. Native presentation and approval remain open in PRD-47.
