@@ -176,3 +176,10 @@ Learnings are auto-captured after each /ship run. Read before starting the phase
 **Category:** navigation
 **Example:** Opening a transit from a chart house must preserve the selected house for Back.
 **Resolution pattern:** Use the iOS dismissal callback and test the full round trip. Android uses its request-close path.
+
+### Exercise both process and HTTP boundaries
+
+**Seen:** 1x — 2026-12-18
+**Category:** backend verification
+**Example:** An app server can accept a socket before it can return its first HTTP response.
+**Resolution pattern:** Bound retries on the local readiness request to refusal, reset and timeout. Require an immediate failure on the wrong status. Check method, authentication and bad JSON on the built routes independently.

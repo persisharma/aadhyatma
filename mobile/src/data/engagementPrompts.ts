@@ -78,7 +78,7 @@ export function pendingSocialPlatforms(state: SocialPromptState): SocialPlatform
 }
 
 /** A first social ask needs a new completed action, never the store-return event.
- * Thereafter reuse rating's two days OR next action cadence. Opening a page is
+ * Social repeats after two days or the next completed action. Opening a page is
  * never treated as a confirmed follow; only the user's explicit confirmation is.
  */
 export function isEligibleForSocialPrompt(state: SocialPromptState, hasReviewHandoff: boolean,

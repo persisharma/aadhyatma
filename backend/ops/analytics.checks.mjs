@@ -2,7 +2,31 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { PGlite } from '@electric-sql/pglite';
-import { KEEP_DAYS, pruneSql } from './prune-analytics.mjs';
+// Historical regression only. This file runs exclusively against in-memory PGlite.
+const KEEP_DAYS = 30;
+
+const pruneSql = `
+  WITH cutoff AS (
+    SELECT to_char(CURRENT_DATE - ($1::integer - 1), 'YYYY-MM-DD') AS day
+  ), events AS (
+    DELETE FROM "AppEvent" WHERE "dayKey" < (SELECT day FROM cutoff)
+    RETURNING "installId", "platform", "dayKey"
+  ), heartbeats AS (
+    DELETE FROM "DeviceHeartbeat" WHERE "dayKey" < (SELECT day FROM cutoff)
+    RETURNING "installId", "platform", "dayKey"
+  ), archived AS (
+    INSERT INTO "AnalyticsInstall" ("installId", "platform", "firstDay")
+    SELECT "installId", "platform", MIN("dayKey")
+    FROM (SELECT * FROM events UNION ALL SELECT * FROM heartbeats) expired
+    GROUP BY "installId", "platform"
+    ORDER BY "installId", "platform"
+    ON CONFLICT ("installId", "platform") DO UPDATE
+      SET "firstDay" = EXCLUDED."firstDay"
+      WHERE EXCLUDED."firstDay" < "AnalyticsInstall"."firstDay"
+  )
+  SELECT (SELECT COUNT(*) FROM events) AS events,
+         (SELECT COUNT(*) FROM heartbeats) AS heartbeats
+`;
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 const reports = read('./analytics.sql');

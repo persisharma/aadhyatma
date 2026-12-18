@@ -18,27 +18,16 @@ import {
   isPushRegistryConfigured,
   isUsableInstallId,
   resolveApiKey,
-  runUploadWithRetry,
   INSTALL_ID_KEY,
-  PUSH_SYNC_TIMEOUT_MS,
 } from '../notifications/pushTokenPure';
-import {
-  buildBatchBody,
-  enqueueCapped,
-  sanitizeEvent,
-  MAX_BATCH,
-  MAX_QUEUE,
-  type EventFields,
-  type QueuedEvent,
-} from './eventsPure';
+import { EventQueue } from './eventQueue';
+import { buildBatchBody, sanitizeEvent, type EventFields } from './eventsPure';
 
-const QUEUE_KEY = '@vedansh/analytics-queue';
 const CONFIG_RETRY_DELAY_MS = 5 * 60_000;
 /** Pinned default; overridable per build via EXPO_PUBLIC_EVENTS_URL. */
 const DEFAULT_EVENTS_ENDPOINT = 'https://api.incardible.in/api/mobile/events';
 
-let queue: QueuedEvent[] = [];
-let loading: Promise<void> | null = null;
+let queue = new EventQueue();
 let retryAfter = 0;
 let flushing: Promise<void> | null = null;
 
@@ -60,32 +49,6 @@ function resolveEndpoint(): string | null {
   return null;
 }
 
-function loadQueue(): Promise<void> {
-  // Mount emits and flushes concurrently. All callers must hydrate the same snapshot.
-  if (!loading) {
-    loading = AsyncStorage.getItem(QUEUE_KEY).then(raw => {
-      try {
-        const parsed = raw ? JSON.parse(raw) : [];
-        queue = Array.isArray(parsed) ? parsed.slice(-MAX_QUEUE) : [];
-      } catch {
-        queue = []; // Unreadable JSON cannot be replayed.
-      }
-    }, error => {
-      loading = null;
-      throw error; // Leave saved events intact and retry the read on the next call.
-    });
-  }
-  return loading;
-}
-
-async function persist(): Promise<void> {
-  try {
-    await AsyncStorage.setItem(QUEUE_KEY, JSON.stringify(queue));
-  } catch {
-    // Non-fatal: the next emit re-persists.
-  }
-}
-
 /** Queue one event. Never throws. A no-op for an unknown event name. */
 export async function emitEvent(
   name: string,
@@ -93,52 +56,12 @@ export async function emitEvent(
   now: number = Date.now()
 ): Promise<void> {
   try {
-    await loadQueue();
     const event = sanitizeEvent(name, fields, dayKeyFromDate(new Date(now)), now);
     if (!event) return;
-    queue = enqueueCapped(queue, event);
-    await persist();
+    await queue.append(event);
   } catch {
     // Analytics must never break a caller.
   }
-}
-
-async function postBatch(
-  endpoint: string,
-  apiKey: string,
-  body: string,
-  installId: string
-): Promise<'remove' | 'retry' | 'defer'> {
-  let payloadRejected = false;
-  const { outcome } = await runUploadWithRetry({
-    attempt: async () => {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), PUSH_SYNC_TIMEOUT_MS);
-      try {
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: {
-            'content-type': 'application/json',
-            authorization: `Bearer ${apiKey}`,
-          },
-          body,
-          signal: controller.signal,
-        });
-        // 400 (invalid), 413 (too large), 422 (unprocessable) describe the body.
-        // An auth or route rejection says nothing about the events themselves.
-        payloadRejected = res.status === 400 || res.status === 413 || res.status === 422;
-        return typeof res.status === 'number' ? res.status : null;
-      } catch {
-        return null;
-      } finally {
-        clearTimeout(timer);
-      }
-    },
-    sleep: (ms: number) => new Promise((resolve) => setTimeout(resolve, ms)),
-    installId,
-  });
-  if (outcome === 'accepted' || payloadRejected) return 'remove';
-  return outcome === 'retryable' ? 'retry' : 'defer';
 }
 
 /** Flush queued events in batches. Never throws. Collapses concurrent callers. */
@@ -147,8 +70,8 @@ export async function flushEvents(now: number = Date.now()): Promise<void> {
   if (now < retryAfter) return;
   flushing = (async () => {
     try {
-      await loadQueue();
-      if (queue.length === 0) return;
+      let batch = await queue.peek();
+      if (!batch.length) return;
       const endpoint = resolveEndpoint();
       const apiKey = resolveApiKey(process.env.EXPO_PUBLIC_DEVICE_REGISTRATION_API_KEY);
       if (!endpoint || !apiKey) return; // capture-only
@@ -158,19 +81,17 @@ export async function flushEvents(now: number = Date.now()): Promise<void> {
       const stored = await AsyncStorage.getItem(INSTALL_ID_KEY);
       if (!isUsableInstallId(stored)) return;
       const installId = stored.trim();
+      // Cold opens only need capture. Load the transport on the first upload.
+      const { postBatch } = require('./eventUpload') as typeof import('./eventUpload');
       const platform = Platform.OS;
       const appVersion = readAppVersion();
-      while (queue.length > 0) {
-        const batch = queue.slice(0, MAX_BATCH);
+      while (batch.length > 0) {
         const body = JSON.stringify(buildBatchBody(installId, platform, appVersion, batch));
-        const result = await postBatch(endpoint, apiKey, body, installId);
+        const result = await postBatch(endpoint, apiKey, body, installId, batch.length);
         if (result === 'defer') retryAfter = now + CONFIG_RETRY_DELAY_MS;
         if (result !== 'remove') break;
-        // Enqueues can evict the prefix during the POST. Remove by object identity
-        // so new arrivals and the next unsent batch survive that eviction.
-        const completed = new Set(batch);
-        queue = queue.filter(event => !completed.has(event));
-        await persist();
+        await queue.acknowledge(batch.length);
+        batch = await queue.peek();
       }
     } catch {
       // Never throw.
@@ -181,10 +102,17 @@ export async function flushEvents(now: number = Date.now()): Promise<void> {
   return flushing;
 }
 
+/** A real foreground transition gets a fresh attempt, even if a background
+ * flush was still running or deferred when the app resumed. */
+export async function resumeEventDelivery(): Promise<void> {
+  if (flushing) await flushing;
+  retryAfter = 0;
+  await flushEvents();
+}
+
 /** Test seam. */
 export function __resetAnalyticsBus(): void {
-  queue = [];
-  loading = null;
+  queue = new EventQueue();
   retryAfter = 0;
   flushing = null;
 }

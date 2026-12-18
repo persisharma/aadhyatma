@@ -1,0 +1,12 @@
+[Socket]
+ListenStream=/run/vedansh/control.sock
+SocketUser=root
+SocketGroup=vedansh-upload
+SocketMode=0660
+Accept=yes
+MaxConnections=2
+TriggerLimitIntervalSec=30
+TriggerLimitBurst=8
+
+[Install]
+WantedBy=sockets.target

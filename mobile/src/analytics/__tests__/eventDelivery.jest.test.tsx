@@ -1,8 +1,10 @@
+import { AppState, type AppStateStatus } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import TestRenderer, { act } from 'react-test-renderer';
 import AnalyticsFlusher from '../../components/AnalyticsFlusher';
 import { __resetAnalyticsBus, emitEvent, flushEvents } from '../eventBus';
-import { MAX_BATCH, MAX_QUEUE, type QueuedEvent } from '../eventsPure';
+import { PAGE_SIZE } from '../eventQueue';
+import { MAX_BATCH, type QueuedEvent } from '../eventsPure';
 
 jest.mock('@/utils/runWhenIdle', () => ({
   runWhenIdle: (fn: () => void) => {
@@ -91,8 +93,7 @@ it('recovers saved events on cold restart and does not replay a confirmed batch'
 
 it('treats a 200 partial-acceptance body as delivered: sent once, removed, next batch follows', async () => {
   // The backend answers 200 { accepted, rejected: [{ index, name, reason }] } when
-  // it skips some events. The skipped ones can never become valid, so the batch is
-  // done; the client must not retry it or read the body as a failure.
+  // it skips some events. A complete receipt ends the batch without replaying valid siblings.
   const events = Array.from({ length: MAX_BATCH + 1 }, (_, at) => ({
     name: 'app_open', dayKey: '2026-12-07', at,
   }));
@@ -132,8 +133,8 @@ it.each([408, 425, 429, 503, null])('retains events after exhausting transient r
   expect(await saved()).toEqual([]);
 });
 
-it('clears only accepted events when new arrivals evict the in-flight batch prefix', async () => {
-  const events = Array.from({ length: MAX_QUEUE }, (_, at) => ({
+it('preserves new arrivals on a separate page during a full-page upload', async () => {
+  const events = Array.from({ length: PAGE_SIZE }, (_, at) => ({
     name: 'app_open', dayKey: '2026-12-07', at,
   }));
   await AsyncStorage.setItem(QUEUE_KEY, JSON.stringify(events));
@@ -145,7 +146,7 @@ it('clears only accepted events when new arrivals evict the in-flight batch pref
   await started;
   const overlapping = flushEvents();
   await emitEvent('screen_view', { screen: 'Home' });
-  expect(await saved()).toHaveLength(MAX_QUEUE);
+  expect(await saved()).toHaveLength(PAGE_SIZE);
   finish({ status: 204 });
   await Promise.all([flush, overlapping]);
   expect(sent().flat().map(event => event.at)).toEqual([...events.map(e => e.at), NOW]);
@@ -170,6 +171,105 @@ it('leaves saved events on disk when hydration fails and delivers them on the ne
   await emitEvent('app_start');
   expect((await saved()).map(event => event.name)).toEqual(['app_open']);
   await flushEvents();
-  expect(sent().flat().map(event => event.name)).toEqual(['app_open']);
+  expect(sent().flat().map(event => event.name)).toEqual(['app_open', 'app_start']);
   expect(await saved()).toEqual([]);
+});
+
+it('replays a long outage in order after restart, preserving times and new arrivals', async () => {
+  const backlog = Array.from({ length: PAGE_SIZE }, (_, index) => ({
+    name: 'screen_view', screen: 'RoutineCreate', dayKey: '2026-12-06', at: NOW - 86400000 + index,
+  }));
+  await AsyncStorage.setItem(QUEUE_KEY, JSON.stringify(backlog));
+  fetchMock.mockResolvedValue({ status: 503 });
+  const failed = flushEvents();
+  await jest.advanceTimersByTimeAsync(15000);
+  await failed;
+  await Promise.all(Array.from({ length: PAGE_SIZE + 2 }, (_, i) =>
+    emitEvent('rating_prompt_shown', {}, NOW + i)));
+  __resetAnalyticsBus();
+  fetchMock.mockReset().mockResolvedValue({ status: 204 });
+  await flushEvents();
+  const delivered = sent().flat();
+  expect(delivered).toHaveLength(PAGE_SIZE * 2 + 2);
+  expect(delivered.slice(0, PAGE_SIZE)).toEqual(backlog);
+  expect(delivered.slice(PAGE_SIZE).map(e => e.at)).toEqual(
+    Array.from({ length: PAGE_SIZE + 2 }, (_, i) => NOW + i));
+  expect(sent().every(batch => batch.length <= MAX_BATCH)).toBe(true);
+  __resetAnalyticsBus();
+  await flushEvents();
+  expect(sent().flat()).toHaveLength(delivered.length);
+});
+
+it('retries immediately on resume even when the background request is still failing', async () => {
+  let change!: (state: AppStateStatus) => void;
+  jest.spyOn(AppState, 'addEventListener').mockImplementation((_name, handler) => {
+    change = handler as typeof change;
+    return { remove: jest.fn() } as ReturnType<typeof AppState.addEventListener>;
+  });
+  let tree!: TestRenderer.ReactTestRenderer;
+  await act(async () => { tree = TestRenderer.create(<AnalyticsFlusher />); });
+  try {
+    await act(async () => { change('active'); });
+    fetchMock.mockClear();
+    await emitEvent('screen_view', { screen: 'RoutineAddItems' });
+    let finish!: (response: {status: number}) => void;
+    fetchMock.mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }));
+    await act(async () => { change('background'); });
+    await act(async () => { change('active'); });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    await act(async () => { finish({ status: 404 }); });
+    expect(sent()[1].map(e => e.name)).toEqual(['screen_view', 'app_foreground']);
+    expect(await saved()).toEqual([]);
+  } finally {
+    act(() => tree.unmount());
+  }
+});
+
+it('retains events through a maintenance page returned as HTTP 200', async () => {
+  await emitEvent('widget_add_tap');
+  fetchMock.mockResolvedValueOnce({ status: 200, json: async () => { throw new Error('HTML'); } });
+  await flushEvents();
+  expect(await saved()).toEqual(sent()[0]);
+  __resetAnalyticsBus();
+  await flushEvents();
+  expect(sent()[1]).toEqual(sent()[0]);
+  expect(await saved()).toEqual([]);
+});
+
+it('resumes the unacknowledged suffix across page boundaries after a second outage', async () => {
+  const events = Array.from({ length: PAGE_SIZE }, (_, at) => ({
+    name: 'screen_view', screen: 'RoutineToday', dayKey: '2026-12-07', at,
+  }));
+  await AsyncStorage.setItem(QUEUE_KEY, JSON.stringify(events));
+  await emitEvent('widget_add_tap');
+  fetchMock.mockResolvedValueOnce({ status: 204 }).mockResolvedValue({ status: 503 });
+  const flush = flushEvents();
+  await jest.advanceTimersByTimeAsync(15000);
+  await flush;
+  __resetAnalyticsBus();
+  fetchMock.mockReset().mockResolvedValue({ status: 204 });
+  await emitEvent('app_foreground');
+  await flushEvents();
+  expect(sent().flat()).toEqual([
+    ...events.slice(MAX_BATCH),
+    expect.objectContaining({ name: 'widget_add_tap' }),
+    expect.objectContaining({ name: 'app_foreground' }),
+  ]);
+  expect((await AsyncStorage.getAllKeys()).filter(k => k.startsWith(QUEUE_KEY))).toEqual([]);
+});
+
+it('retries a failed local write without losing or duplicating the earlier event', async () => {
+  jest.spyOn(AsyncStorage, 'setItem').mockRejectedValueOnce(new Error('temporarily unavailable'));
+  await emitEvent('rating_prompt_shown');
+  await emitEvent('in_app_sentiment', { params: { value: 'positive' } });
+  __resetAnalyticsBus();
+  await flushEvents();
+  expect(sent().flat().map(e => e.name)).toEqual(['rating_prompt_shown', 'in_app_sentiment']);
+});
+
+it.each([200, 202])('does not remove a batch on an incomplete HTTP %i acknowledgement', async status => {
+  await emitEvent('widget_add_tap');
+  fetchMock.mockResolvedValueOnce({ status, json: async () => ({ accepted: 0, rejected: [] }) });
+  await flushEvents();
+  expect(await saved()).toEqual(sent()[0]);
 });

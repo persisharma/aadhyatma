@@ -1,15 +1,16 @@
 # Vedansh device backend
 
 This self-contained Next.js + Prisma service owns the Vedansh mobile device
-registration and heartbeat source code. It runs beside the existing Maxify app
+registration, heartbeat and event source code. It runs beside the existing Maxify app
 on the **same Oracle VM**, using the **same PostgreSQL database**, the **same
 low-privilege key**, and the existing public URLs:
 
 - `POST https://api.incardible.in/api/mobile/devices`
 - `POST https://api.incardible.in/api/mobile/heartbeat`
+- `POST https://api.incardible.in/api/mobile/events`
 
 This is a source-ownership move, not a domain, database, secret, or data
-migration. Caddy sends only those two paths to this service on `127.0.0.1:3101`;
+migration. Caddy sends those three paths to this service on `127.0.0.1:3101`;
 all other `api.incardible.in` requests continue to Maxify on port `3000`.
 
 ## Local development
@@ -29,7 +30,7 @@ contain names and placeholders only.
 
 ## Contracts
 
-Both endpoints require:
+All three endpoints require:
 
 ```text
 Authorization: Bearer <DEVICE_REGISTRATION_API_KEY>
@@ -46,8 +47,8 @@ in [`docs/metrics/heartbeat.md`](docs/metrics/heartbeat.md). It upserts on
 `(installId, dayKey)` and returns `204` only after the database write succeeds.
 For upgraded Android installs, an optional derived alias joins analytics across
 reinstalls without reassigning push tokens. Apply the additive `AnalyticsInstall`
-migration before enabling aliases, running reports or replacing the VM prune
-script. See [retention and rollout](ops/retention.md).
+migration before enabling aliases or running reports. Deletion remains disabled.
+The 30-day window is for reporting. See [retention and rollout](ops/retention.md).
 
 `/api/mobile/events` accepts a batch of up to 200 anonymous app events documented
 in [`docs/metrics/events.md`](docs/metrics/events.md). Events are validated one
@@ -65,7 +66,7 @@ Only a structurally invalid request returns `400`.
 | Vedansh device service | `127.0.0.1:3101` |
 | Database | Existing PostgreSQL/Neon database |
 | Server secret | Existing `DEVICE_REGISTRATION_API_KEY` |
-| Tables | Existing `DeviceRegistration`, `DeviceHeartbeat` |
+| Tables | `DeviceRegistration`, `Install`, `DeviceHeartbeat`, `AppEvent`, `AnalyticsInstall` |
 
 See [`deploy/oracle/README.md`](deploy/oracle/README.md) for deployment and
 [`ops/cutover.md`](ops/cutover.md) for the reversible routing procedure.
@@ -96,8 +97,8 @@ Safe operations:
 
 - Runtime reads/writes via Prisma Client only touch the modeled tables.
 - `npx prisma generate` — code generation only, no DB changes.
-- `deploy/oracle/deploy-existing-vm.sh` — builds and restarts; runs **no**
-  migrations (the live DB already holds the tables and their migration records).
+- `deploy/oracle/deploy-existing-vm.sh` requests activation of a separately
+  approved build. It runs no migrations.
 
 ## Adding another metric
 

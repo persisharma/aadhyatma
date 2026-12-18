@@ -21,10 +21,10 @@ import {
   afterDismissed,
   afterLowRating,
   afterRated,
-  feedbackEmail,
-  feedbackMailto,
+  inLowRatingCooldown,
   isEligibleForRatingPrompt,
   parseRatingPromptState,
+  postStoreRatingDue,
   STORE_MIN_STARS,
   storeListingUrl,
   storeReviewUrl,
@@ -37,6 +37,7 @@ import { useUserActivity } from '@/contexts/UserActivityContext';
 import { useNotificationPreferences } from '@/contexts/NotificationPreferencesContext';
 import { useTour } from '@/contexts/TourContext';
 import { RatingAskContext, subscribeRatingAsks } from '@/contexts/ratingAsk';
+import { RATING_REASONS } from '@/analytics/eventsPure';
 import { emitEvent } from '@/analytics/eventBus';
 
 /**
@@ -50,7 +51,7 @@ import { emitEvent } from '@/analytics/eventBus';
  *    (routine celebration done, a mala completed, a verse shared) calls
  *    `requestAsk(trigger)`. The request is honoured on its persisted response-specific time/action cadence,
  *    including first-visit shares/saves, and never on top of another
- *    first-run/post-update surface. Opening records the ask; the next response selects its repeat rule. A successful store hand-off advances automatic asks to social following.
+ *    first-run/post-update surface. Opening records the ask; the next response selects its repeat rule. Android follow-ups take priority over social when due.
  *  - Manual — the "Rate the App" row in More (§37) calls `open()`, which
  *    bypasses the gate and does NOT spend an ask slot. A user who goes looking
  *    for it has already opted in.
@@ -80,12 +81,8 @@ type RatingPromptContextValue = {
    * permanent opt-out on the sheet (design.md §54, RULEBOOK §6.2).
    */
   dismiss: () => void;
-  /** A store link: on successful dispatch, advance automatic asking to social following. */
-  rate: (stars?: number) => Promise<void>;
-  /** A 1–3★ tap: the card stays up on its thank-you step and stays away for 30 days after. */
-  recordLowRating: () => boolean;
-  /** "Write to us": close and open a pre-filled email. Offered only when `feedbackEmail()` is set. */
-  writeToUs: (stars: number) => void;
+  /** Null means the user submitted the initial five stars without tapping a star. */
+  rate: (selection: number | null, reason?: typeof RATING_REASONS[number] | null) => Promise<void>;
   /**
    * A good moment just happened — ask if the gate allows. Safe to call freely:
    * every refusal (not eligible, already asked this session, another surface on
@@ -105,16 +102,6 @@ const RatingPromptContext = createContext<RatingPromptContextValue | null>(
  * the same frame as the thing it is thanking the user for reads as an ad.
  */
 export const RATING_PROMPT_DELAY_MS = 1200;
-
-/** Lazy, as in KulParamparaExportScreen: expo-constants must stay out of Jest's static graph. */
-function appVersion(): string {
-  try {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    return require('expo-constants').default?.expoConfig?.version ?? 'unknown';
-  } catch {
-    return 'unknown';
-  }
-}
 
 export function RatingPromptProvider({
   children,
@@ -225,20 +212,32 @@ export function RatingPromptProvider({
       if (!readyRef.current) return;
 
       if (handoffRef.current) return;
-      const social = stateRef.current.storeHandoffCount > 0 && stateRef.current.outcome !== 'declined';
+      // Pick one prompt and use the same arbitration again after the settle delay.
+      const choosePrompt = () => {
+        const current = stateRef.current;
+        const now = Date.now();
+        const action = trigger !== 'app-engaged';
+        if (blockedRef.current || current.outcome === 'declined') return null;
+        if (current.storeHandoffCount > 0) {
+          if (Platform.OS === 'android') {
+            if (inLowRatingCooldown(current, now)) return null;
+            if (postStoreRatingDue(current, now)) return action ? 'rating' : null;
+            // A previous social deadline must not reopen the modal over a newer rating.
+            const lastRating = Math.max(current.lastAskedAt ?? 0, current.respondedAt ?? 0);
+            if (!action && (current.social.lastAskedAt ?? 0) <= lastRating) return null;
+          }
+          return isEligibleForSocialPrompt(current.social, true, action, now) ? 'social' : null;
+        }
+        if (Platform.OS === 'ios' && (!action || (current.lastAskedAt !== null &&
+            now - current.lastAskedAt < REASK_COOLDOWN_DAYS * 86400000))) return null;
+        return isEligibleForRatingPrompt({
+          trigger, state: current, ...engagementRef.current, now, blockedBySurface: blockedRef.current,
+        }) ? 'rating' : null;
+      };
+      const kind = choosePrompt();
+      if (!kind || isBrandLaunchVisible() || isExploreSurfaceOpen()) return;
+      const social = kind === 'social';
       const nativeAsk = Platform.OS === 'ios' && !social;
-      if (nativeAsk && (trigger === 'app-engaged' ||
-          (stateRef.current.lastAskedAt !== null &&
-           Date.now() - stateRef.current.lastAskedAt < REASK_COOLDOWN_DAYS * 86400000))) return;
-      const eligible = social ? isEligibleForSocialPrompt(stateRef.current.social, true,
-        trigger !== 'app-engaged', Date.now()) : isEligibleForRatingPrompt({
-        trigger,
-        state: stateRef.current,
-        ...engagementRef.current,
-        now: Date.now(),
-        blockedBySurface: blockedRef.current,
-      });
-      if (!eligible || blockedRef.current || isBrandLaunchVisible() || isExploreSurfaceOpen()) return;
 
       pendingRef.current = setTimeout(() => {
         pendingRef.current = null;
@@ -247,16 +246,7 @@ export function RatingPromptProvider({
         if (AppState.currentState === 'background' || AppState.currentState === 'inactive') return;
         if (isRatingInteractionActive()) return;
         // Manual rating/feedback may have changed the persisted outcome during the delay.
-        const currentSocial = stateRef.current.storeHandoffCount > 0 && stateRef.current.outcome !== 'declined';
-        if (currentSocial !== social) return;
-        if (!(social ? isEligibleForSocialPrompt(stateRef.current.social, true,
-          trigger !== 'app-engaged', Date.now()) : isEligibleForRatingPrompt({
-          state: stateRef.current,
-          ...engagementRef.current,
-          trigger,
-          now: Date.now(),
-          blockedBySurface: blockedRef.current,
-        }))) return;
+        if (choosePrompt() !== kind) return;
         const repeat = social || stateRef.current.campaignId !== 'initial' ||
           stateRef.current.lastAskedAt !== null || stateRef.current.respondedAt !== null;
         if (nativeAsk) {
@@ -282,7 +272,7 @@ export function RatingPromptProvider({
         persist(social ? { ...current, social: { ...current.social,
           askCount: current.social.askCount + 1, lastAskedAt: Date.now() } }
           : afterAsked(current, Date.now(), trigger));
-        kindRef.current = social ? 'social' : 'rating';
+        kindRef.current = kind;
         setPromptKind(kindRef.current);
         setSocialLinkError(false);
         visibleRef.current = true;
@@ -371,20 +361,33 @@ export function RatingPromptProvider({
     handoffRef.current = null;
     setStoreBusy(false);
     setFailedStars(null);
-    // Closing the thank-you step must preserve its 30-day pause.
+    // Dismissing a later manual prompt must preserve a previous response.
     if (stateRef.current.response !== 'low' && stateRef.current.response !== 'store') {
       persist(afterDismissed(stateRef.current, Date.now()));
     }
   }, [persist]);
 
-  const rate = useCallback(async (stars = 5) => {
-    if (!readyRef.current || handoffRef.current || !visibleRef.current) return;
+  const rate = useCallback<RatingPromptContextValue['rate']>(async (selection, reason) => {
+    const stars = selection ?? 5;
+    if (!readyRef.current || handoffRef.current || !visibleRef.current || kindRef.current !== 'rating') return;
+    if (!Number.isInteger(stars) || stars < 1 || stars > 5) return;
+    if (failedStars !== null && stars !== failedStars) return;
+    if (stars < STORE_MIN_STARS) {
+      if (!reason || !RATING_REASONS.includes(reason)) return;
+      // Close synchronously so a second press cannot enqueue another response.
+      visibleRef.current = false;
+      setVisible(false);
+      persist(afterLowRating(stateRef.current, Date.now()));
+      void emitEvent('in_app_sentiment', { params: { value: 'negative', stars, used_default: false } });
+      void emitEvent('rating_feedback', { params: { stars, reason } });
+      return;
+    }
     if (failedStars === null) {
       // Keep the existing rest even if the app exits during a failed hand-off.
       if (stateRef.current.response !== 'low' && stateRef.current.response !== 'store') {
         persist(afterDismissed(stateRef.current, Date.now()));
       }
-      if (stars >= STORE_MIN_STARS) void emitEvent('in_app_sentiment', { params: { value: 'positive' } });
+      void emitEvent('in_app_sentiment', { params: { value: 'positive', stars, used_default: selection === null } });
       void emitEvent('store_review_requested');
     }
     const result = await dispatchStore(() => visibleRef.current);
@@ -424,26 +427,6 @@ export function RatingPromptProvider({
     }
   }, [persist]);
 
-  const recordLowRating = useCallback(() => {
-    if (handoffRef.current || !visibleRef.current) return false;
-    void emitEvent('in_app_sentiment', { params: { value: 'negative' } });
-    persist(afterLowRating(stateRef.current, Date.now()));
-    return true;
-  }, [persist]);
-
-  const writeToUs = useCallback((stars: number) => {
-    if (handoffRef.current) return;
-    setFailedStars(null);
-    visibleRef.current = false;
-    setVisible(false);
-    const email = feedbackEmail();
-    if (!email) return;
-    // A missing mail app leaves the low-rating pause intact.
-    Linking.openURL(
-      feedbackMailto(email, stars, Platform.OS, appVersion()),
-    ).catch(() => undefined);
-  }, []);
-
   const value = useMemo<RatingPromptContextValue>(
     () => ({
       visible,
@@ -457,8 +440,6 @@ export function RatingPromptProvider({
       open,
       dismiss,
       rate,
-      recordLowRating,
-      writeToUs,
       requestAsk,
     }),
     [
@@ -473,8 +454,6 @@ export function RatingPromptProvider({
       open,
       dismiss,
       rate,
-      recordLowRating,
-      writeToUs,
       requestAsk,
     ],
   );

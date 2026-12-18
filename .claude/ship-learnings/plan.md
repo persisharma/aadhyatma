@@ -146,3 +146,10 @@ Learnings are auto-captured after each /ship run. Read before starting the phase
 **Category:** correctness
 **Example:** A daily snapshot uses 06:00 IST. An Antardasha can change later that day.
 **Resolution pattern:** Map each reading to its clock and check both rollover paths before implementation.
+
+### Distinguish a reporting window from a deletion policy
+
+**Seen:** 1x — 2026-12-16
+**Category:** analytics
+**Example:** D−29 is the start of a 30-day KPI window. D−30 is still protected under the minimum retention policy.
+**Resolution pattern:** Test both boundaries and ensure no age or pressure reading authorizes deletion.

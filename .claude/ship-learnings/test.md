@@ -57,3 +57,10 @@ Learnings are auto-captured after each /ship run. Read before starting the phase
 **Category:** config
 **Example:** The Kundali preview reached English and Hindi, then stalled at the first regional resource loaded with require.
 **Resolution pattern:** Adapt lazy Metro imports to ESM in the browser harness. Exclude generated HTML from the watcher and report page errors.
+
+### Reproduce the interrupted activation at the actual failure point
+
+**Seen:** 1x — 2026-12-18
+**Category:** integration
+**Example:** A reboot test that only swapped the release link left the old Caddyfile in place and missed the risk of serving candidate routing.
+**Resolution pattern:** Install the candidate proxy in the fixture before failing validation. Assert that startup is gated and a later recovery restores the old file and starts the stopped proxy.

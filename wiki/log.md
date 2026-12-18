@@ -1798,6 +1798,22 @@ Updated [[overview]] and the [feed contract](../docs/proposals/home-instagram-ca
 ## [2026-12-18] ingest | Home social gallery
 Updated [[overview]] and the [gallery proposal](../docs/proposals/home-instagram-card.md). Home shares Suvichar’s entry layout. A 404 on the gallery route can display only the latest verified item until the Worker route and a gallery sync are live. The fallback offers retry and older media through the profile. Home and the listing restore the same validated first page before refresh. Transient failures keep the page for up to 48 hours from verification. A confirmed disable or removal clears the saved data.
 
+## [2026-12-17] ingest | Analytics retention and activation safety
+
+Updated [[integrations/device-registry]] for read-only diagnostics, separately authorized archive rehearsal and a closed deployment gate. Host verification and production changes remain pending.
+
+## [2026-12-18] ingest | Android rating feedback
+
+Updated [engagement prompts](subsystems/engagement-prompts.md) for exact stars and optional fixed reasons on the low-rating sheet.
+
+## [2026-12-18] ingest | Android rating submission
+
+Updated [engagement prompts](subsystems/engagement-prompts.md) for the editable five-star default, explicit submission and required low-score reason.
+
 ## [2026-12-18] ingest | Panchang-first Home and Jyotish shortcuts
 
 Updated the overview and Panchang navigation notes for the shared Home cover sizes, direct Kundali and Rashifal routes, and the Jyotish gallery shortcut.
+
+## [2026-12-18] ingest | Android rating follow-ups after opening Play
+
+Updated the engagement prompt rules for two action-triggered reminders, seven-day spacing, the low-feedback pause and social prompt priority.
