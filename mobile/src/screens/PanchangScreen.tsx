@@ -323,8 +323,9 @@ export default function PanchangScreen({ route }: Props) {
   const calendarRows = useMemo(() => calendarWeeks(calendarCells), [calendarCells]);
 
   useEffect(() => {
+    // A fresh Home shortcut can request the same mode after a manual tab switch.
     if (route.params?.initialTab) setPanchangTab(route.params.initialTab);
-  }, [route.params?.initialTab]);
+  }, [route.params]);
 
   useEffect(() => {
     const entry = panchangDatedEntry(route.params);
