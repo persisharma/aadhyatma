@@ -1,5 +1,9 @@
-// Cloudflare Worker for the Home Instagram feed. It reads one KV namespace
-// (binding FEED) and never contacts Meta. Deploy with wrangler.toml beside it.
+// Cloudflare Worker for the Home Instagram feed. Requests are answered from one
+// KV namespace (binding FEED) and never contact Meta. Its cron trigger runs the
+// publisher, the only caller of Meta. Deploy with wrangler.toml beside it.
+import { INSTAGRAM_FEED_MAX_BYTES, parseGalleryPage, parseInstagramSnapshot } from '../../mobile/src/social/instagramFeedContract.ts';
+import { GALLERY_KEY, createFeedStore, runPublisher } from './publish.mjs';
+
 const PATH = '/mobile/social/instagram-latest.json';
 const ENABLED_KEY = 'home-social-banner-enabled';
 const SNAPSHOT_KEY = 'instagram-latest-v1';
@@ -28,21 +32,40 @@ async function readFeed(kv, now) {
   if ((await kv.get(ENABLED_KEY)) !== 'true') return null;
   const values = await kv.get([HOLDOUT_KEY, SNAPSHOT_KEY]);
   if (isHoldout(values.get(HOLDOUT_KEY), now)) return null;
-  return values.get(SNAPSHOT_KEY) || null;
+  // Never proxy arbitrary KV text. Serialize only fields in the public schema.
+  const raw = values.get(SNAPSHOT_KEY);
+  if (!raw || Buffer.byteLength(raw) > INSTAGRAM_FEED_MAX_BYTES) return null;
+  const snapshot = parseInstagramSnapshot(raw);
+  return snapshot ? JSON.stringify(snapshot) : null;
 }
 
 export function createFeedHandler({ clock = Date.now, memoMs = MEMO_MS } = {}) {
-  let memo;
+  const pages = new Map();
   return async function handleFeed(request, env) {
     if (new URL(request.url).pathname !== PATH) return new Response(null, { status: 404, headers: NO_STORE });
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       return new Response(null, { status: 405, headers: { allow: 'GET, HEAD' } });
     }
+    const query = new URL(request.url).searchParams;
+    const rawPage = query.get('gallery');
+    if (rawPage !== null && !/^(?:[0-9]|1[0-6])$/.test(rawPage)) return new Response(null, { status: 400, headers: NO_STORE });
+    const page = rawPage === null ? -1 : Number(rawPage);
+    let memo = pages.get(page);
     try {
       const now = clock();
-      if (!memo || now >= memo.until) memo = { until: now + memoMs, snapshot: await readFeed(env.FEED, now) };
+      if (!memo || now >= memo.until) {
+        let snapshot = await readFeed(env.FEED, now);
+        if (page >= 0 && snapshot) {
+          const current = JSON.parse(snapshot).verifiedAt;
+          const raw = await env.FEED.get(GALLERY_KEY + page);
+          const parsed = raw && parseGalleryPage(raw, page, now);
+          snapshot = parsed && parsed.verifiedAt === current ? JSON.stringify(parsed) : null;
+        }
+        memo = { until: now + memoMs, snapshot };
+        pages.set(page, memo);
+      }
     } catch {
-      memo = undefined;
+      pages.delete(page);
       return new Response(null, { status: 503, headers: NO_STORE });
     }
     if (memo.snapshot === null) return new Response(null, { status: 204, headers: NO_STORE });
@@ -53,4 +76,26 @@ export function createFeedHandler({ clock = Date.now, memoMs = MEMO_MS } = {}) {
   };
 }
 
-export default { fetch: createFeedHandler() };
+// GitHub's scheduler ran the half-hourly sync only every 6 to 20 hours, longer
+// than the app's two-hour freshness limit, so the sync runs here instead.
+// Workers reject `redirect: 'error'`. 'manual' hands back the 3xx unfollowed,
+// which the publisher already treats as a failed request.
+const fetchWithoutRedirects = (input, init) => fetch(input, { ...init, redirect: 'manual' });
+
+export function createSyncHandler(fetcher = fetchWithoutRedirects) {
+  return async function handleSync(_event, env) {
+    const store = createFeedStore({
+      get: async key => (await env.FEED.get(key)) ?? undefined,
+      put: (key, value) => env.FEED.put(key, value),
+    });
+    try {
+      await runPublisher(store, env, fetcher);
+    } catch (error) {
+      // The publisher throws only safe messages. Log it and fail the invocation.
+      console.error(error instanceof Error ? error.message : 'Instagram sync failed');
+      throw error;
+    }
+  };
+}
+
+export default { fetch: createFeedHandler(), scheduled: createSyncHandler() };

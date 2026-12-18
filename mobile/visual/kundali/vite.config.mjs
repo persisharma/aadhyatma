@@ -26,6 +26,7 @@ export default defineConfig({
   optimizeDeps: { entries: ['visual/kundali/index.html'], esbuildOptions: { resolveExtensions: webExtensions } },
   resolve: {
     alias: [
+      { find: 'react-dom', replacement: path.join(browserModules, 'react-dom') },
       { find: 'react', replacement: path.join(root, 'node_modules/react') },
       { find: /^react-native$/, replacement: path.join(browserModules, 'react-native-web/dist/index.js') },
       { find: /^react-native-svg$/, replacement: path.join(root, 'visual/kundali/svg.jsx') },
@@ -41,7 +42,7 @@ export default defineConfig({
     transform(code, id) {
       // Metro defers these static imports until first use. Vite runs in a
       // browser without CommonJS, so import the same data as ES modules.
-      if (/\/utils\/(regionalProse|regionalEdition|localize)\.ts$/.test(id)) {
+      if (/\/utils\/(regionalProse|regionalEdition|regionalGrahaBullets|regionalGrahaFacts|localize)\.ts$/.test(id)) {
         const imports = [];
         const body = code.replace(/require\('([^']+)'\)/g, (_, specifier) => {
           const name = `editionModule${imports.length}`;
@@ -58,5 +59,5 @@ export default defineConfig({
       server.middlewares.use('/fonts.css', (_request, response) => { response.setHeader('content-type', 'text/css'); response.end(fontCSS()); });
     },
   }],
-  server: { host: '127.0.0.1', port: 4173, strictPort: true },
+  server: { host: '127.0.0.1', port: 4173, strictPort: true, watch: { ignored: ['**/visual-output/**'] } },
 });

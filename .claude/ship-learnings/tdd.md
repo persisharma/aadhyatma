@@ -78,3 +78,17 @@ Learnings are auto-captured after each /ship run. Read before starting the phase
 **Category:** test-coverage
 **Example:** Trimming tourSteps 25→7 left `feature-tour-e2e.yaml` asserting 25 per-step subtitles ("Categories", "Pilgrimage", …) that no longer exist after step 7 — the flow would wedge after "Daily Practice". Its setup-sheet tail was *also* pre-existing-stale (asserted the old 2-choice "Choose your reading language" sheet, not today's quiet-companion language/city/reminder/widgets flow). Rewrote the walk to the 7 titleEn anchors and delegated the setup tail to the existing `_finish-first-run-setup.yaml` helper that `_launch.yaml` already uses.
 **Resolution pattern:** After editing a data-driven sequence (tourSteps, onboarding steps), grep `.maestro/` for hard-coded assertions of the old items. Prefer delegating sub-sequences to the shared helper flows over re-encoding them, so the next data change only touches one place.
+
+### Test navigation with a chart change under an open sheet
+
+**Seen:** 1x — 2026-12-17
+**Category:** testing
+**Example:** An unchanged person ID can hide a change in birth time.
+**Resolution pattern:** Open a practice, change the same profile’s input and verify the original sheet closes.
+
+### Test Prisma transaction setup on real PostgreSQL as well as in-memory SQL
+
+**Seen:** 1x — 2026-12-17
+**Category:** database
+**Example:** PostgreSQL retains relation hint flags after a trigger or rule is dropped. Relying on those flags kept readiness blocked after a repair.
+**Resolution pattern:** Query actual catalog entries and test rejection, repair, recheck and replay on restricted connections.

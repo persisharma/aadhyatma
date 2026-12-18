@@ -39,11 +39,21 @@ sync).
 - **Whole-request rejection (`400`):** only for a structurally invalid request —
   invalid JSON, body not an object, bad `installId` / `platform` / `appVersion`,
   or `events` not a 1–200 array. Body limit is 1 MB (`413`).
-- **Client handling:** the app deletes a sent batch on any `2xx` (and on
-  `400`/`413`/`422`), and does not read the body. Before partial acceptance, one
-  bad event (an OTA-shipped name the backend did not know yet, or a wrong phone
-  clock) turned the whole batch into a `400` and up to 199 good events were
-  lost. The fix is server-side, so it also covers already-shipped app builds.
+- **Client handling:** mobile stores sanitized events in a device-local FIFO.
+  The original queue remains readable. After 500 entries, new events spill into
+  additional local pages. Only one uploader drains batches of up to 200, oldest
+  first, with the original event dates and times. Queue pages stay out of backups.
+- **Recovery:** offline, timeout, server, authentication and routing failures keep
+  the batch for later. Launch, foreground and periodic flushes retry. Resuming
+  waits for any in-flight upload, then retries even during a configuration cooldown.
+  The client consumes 204, legacy 201, or a 200 receipt whose accepted and rejected
+  counts cover the batch. A maintenance page cannot serve as that receipt.
+  Explicit whole-payload rejections (400, 413, 422) and permanently rejected
+  entries in a partial receipt are terminal. Ship new event names server-first.
+- **Limits:** delivery depends on available device storage. A failed write is
+  retried from memory while the process survives. Clearing app data removes
+  pending events. Losing the response after a successful insert can cause
+  duplicate events on retry because v1 has no server-side event ID.
 
 ## Request body (batched)
 
@@ -61,7 +71,7 @@ sync).
 
 `installId` / `platform` / `appVersion` are shared across the batch. Per event:
 `name` (allowlisted), optional `screen`/`tab` (printable ≤64), `dayKey`
-(`YYYY-MM-DD`), optional `at` (epoch ms), optional `params`.
+(ASCII `YYYY-MM-DD` (Gregorian years 0001–9999)), optional `at` (epoch ms), optional `params`.
 
 ## Data scope / privacy
 
@@ -79,10 +89,26 @@ stay aggregate.
 | Home social banner | `home_social` | `action` (fixed values below) |
 | Widget funnel | `widget_promo_seen`, `widget_add_tap`, `widget_setup_opened` | `surface` |
 | Notification funnel | `notif_prompt_seen`, `notif_prompt_result`, `notif_settings_opened` | `surface`, `result` |
-| Rating funnel | `rating_trigger_eligible`, `rating_prompt_shown`, `in_app_sentiment`, `store_review_requested` | `trigger`, `value` |
+| Rating funnel | `rating_trigger_eligible`, `rating_prompt_shown`, `in_app_sentiment`, `rating_feedback`, `store_review_requested` | `trigger`, `value`, `stars`, `reason` |
 | Reliability | `app_start`, `app_foreground`, `js_error`, `unhandled_rejection`, `slow_frame` | `type`, `name`, `code_hash`, `ms_bucket` |
 
 `widget_installed` is **derived** from `DeviceHeartbeat` (alarm/widget flag), not emitted.
+
+### Android rating feedback
+
+Deploy the backend allowlist before the mobile update. Older servers reject the
+new reason event and the additional stars field. No database migration is required.
+
+- The rating sheet starts with five stars. Star and reason edits stay local. Back
+  and Maybe later discard the draft. Only Submit queues a response.
+- `in_app_sentiment` records the submitted `stars` and the bucket `value` (1–3
+  negative, 4–5 positive). `used_default` is true only when the user submits five
+  stars without tapping a star. Earlier builds counted taps and lack this flag.
+- 1–3 stars require a reason and also queue `rating_feedback` with `stars` and
+  one of `content`, `audio`, `navigation`, `performance`, `reminders` or `other`.
+  These two events describe one response. No free text enters analytics.
+- 4–5 stars request the Play listing. `store_review_requested` measures the
+  attempt. The app cannot prefill or confirm a published rating.
 
 ## Install table
 
@@ -95,22 +121,27 @@ only so future contact-capture is an additive change.
 ## Home social banner
 
 The `home_social` event uses the existing batched endpoint, anonymous install ID,
-`screen=Home`, `tab=home` and a single fixed `action`. Deploy the server allowlist
+`screen=Home` or `screen=SocialGallery`, `tab=home` and a single fixed `action`. Deploy the server allowlist
 before shipping the client. An older server skips the new event. No migration,
 third-party analytics SDK, new account permission or per-device Meta call is needed.
 
 | Action | Meaning |
 | --- | --- |
+| `gallery_tap`, `gallery_view` | Home entry activation and first successful gallery display respectively. |
+| `instagram_reported_new`, `facebook_reported_new` | Explicit “Just followed” after an accepted profile handoff and foreground return. |
+| Platform suffixes `_reported_existing`, `_later` | Existing follower or postponed answer, excluded from self-reported new follows. |
 | `banner_view` | At least half the card or its footer entered the focused, foreground Home viewport, or a control was activated. |
-| `instagram_view`, `facebook_view` | At least half the shared footer was visible and that button was offered, or the button was activated. |
-| `instagram_tap`, `facebook_tap`, `media_tap` | An accepted tap on a profile or the exact media link. |
-| Same three prefixes with `_opened` or `_failed` | The OS accepted or rejected the URL handoff. |
+| `instagram_view`, `facebook_view` | The gallery first displayed with that unconfirmed platform offered. Gallery-capable Home cards have no profile buttons. Legacy Home counts a visible button when half its footer enters the viewport or the button is activated. |
+| `instagram_tap`, `facebook_tap` | An accepted tap on a Follow link. |
+| `media_tap`, `facebook_media_tap` | An accepted tap to watch today's item: `media` opens the exact Instagram post or reel, `facebook_media` opens the Facebook page (its Reels tab for a reel). |
+| Same four prefixes with `_opened` or `_failed` | The OS accepted or rejected the URL handoff. |
 | `dismiss` | The close control was activated. |
 
 The client deduplicates views while the same item and local day remain on Home.
 Layout is a proxy for exposure. It cannot detect overlays or attention. The
-development fixture is excluded. No URL, media ID, handle, profile, follow
-confirmation or message is sent. A successful handoff does not establish a follow.
+development fixture is excluded. The client sends the response category only. It omits the URL, media ID, handle and social account identity.
+Report distinct installs per surface and response date. Someone can visit both surfaces, so never sum their counts.
+A matched-day estimate covers the combined feature and is directional. A successful handoff does not establish a follow.
 
 ### Run the report
 

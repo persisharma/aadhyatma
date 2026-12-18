@@ -1,7 +1,11 @@
 const mockUpsert = jest.fn();
+const mockAlias = jest.fn();
+const mockTransaction = jest.fn((writes: Promise<unknown>[]) => Promise.all(writes));
 
 jest.mock("@/lib/prisma", () => ({
   prisma: {
+    $executeRaw: (...args: unknown[]) => mockAlias(...args),
+    $transaction: (writes: Promise<unknown>[]) => mockTransaction(writes),
     deviceHeartbeat: {
       upsert: (...args: unknown[]) => mockUpsert(...args),
     },
@@ -75,6 +79,9 @@ describe("POST /api/mobile/heartbeat", () => {
     ["installId control character", { installId: "bad\nvalue" }],
     ["installId length", { installId: "x".repeat(256) }],
     ["platform", { platform: "web" }],
+    ["iOS alias", { androidAlias: "vd-d-abc123" }],
+    ["raw seed", { platform: "android", androidAlias: "abcdef1234567890" }],
+    ["alias chain", { platform: "android", installId: "vd-d-abc123", androidAlias: "vd-d-xyz987" }],
     ["appVersion", { appVersion: " " }],
     ["notification permission", { notifPermission: "provisional" }],
     ["notifCanAskAgain", { notifCanAskAgain: "true" }],
@@ -113,6 +120,16 @@ describe("POST /api/mobile/heartbeat", () => {
     });
     expect(response.status).toBe(204);
     expect(await response.text()).toBe("");
+  });
+
+  it("commits a legacy Android alias with the heartbeat, without changing the push id", async () => {
+    const body = { ...validHeartbeat, platform: "android", androidAlias: "vd-d-abc123" };
+    expect((await POST(makeRequest(JSON.stringify(body)))).status).toBe(204);
+    expect(mockTransaction).toHaveBeenCalledTimes(1);
+    expect(mockAlias).toHaveBeenCalledWith(expect.anything(), body.installId, body.dayKey, body.androidAlias);
+    expect(mockUpsert.mock.calls[0][0].create).not.toHaveProperty("androidAlias");
+    mockAlias.mockRejectedValueOnce(new Error("alias unavailable"));
+    await expect(POST(makeRequest(JSON.stringify(body)))).rejects.toThrow("alias unavailable");
   });
 
   it("does not acknowledge a failed database write", async () => {

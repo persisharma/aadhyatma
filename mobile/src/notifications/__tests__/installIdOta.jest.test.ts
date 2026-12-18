@@ -6,7 +6,7 @@ const mockWrite = jest.fn();
 jest.mock('expo-modules-core', () => ({ requireOptionalNativeModule: mockProbe }));
 jest.mock('expo-secure-store', () => {
   mockLoad('ExpoSecureStore');
-  return { getItemAsync: async () => 'vd-existing-123456', setItemAsync: mockWrite, AFTER_FIRST_UNLOCK: 7 };
+  return { getItemAsync: async () => 'vd-existing-123456', setItemAsync: mockWrite, AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY: 7 };
 });
 jest.mock('expo-application', () => {
   mockLoad('ExpoApplication');
@@ -38,16 +38,24 @@ test.each(['ios', 'android'] as const)('%s OTA without native providers can star
 
 test('a newer iOS binary recovers and backfills its Keychain ID', async () => {
   const { getInstallId } = loadBinary('ios', 'ExpoSecureStore');
-  await require('@react-native-async-storage/async-storage').clear();
+  const storage = require('@react-native-async-storage/async-storage');
+  await storage.clear();
   expect(await getInstallId()).toBe('vd-existing-123456');
   expect(await getInstallId()).toBe('vd-existing-123456');
-  expect(mockWrite).toHaveBeenCalledWith(expect.any(String), 'vd-existing-123456', { keychainAccessible: 7 });
+  expect(mockWrite).not.toHaveBeenCalled();
+  await storage.setItem('@vedansh/install-id', 'vd-upgraded-123456');
+  expect(await getInstallId()).toBe('vd-upgraded-123456');
+  expect(mockWrite).toHaveBeenCalledWith('vedansh.install-id', 'vd-upgraded-123456', { keychainAccessible: 7 });
   expect(mockLoad).not.toHaveBeenCalledWith('ExpoApplication');
 });
 
 test('Android with Application keeps its derived ID without loading SecureStore', async () => {
-  const { getInstallId } = loadBinary('android', 'ExpoApplication');
-  await require('@react-native-async-storage/async-storage').clear();
-  expect(await getInstallId()).toMatch(/^vd-d-/);
+  const { getInstallId, getAndroidAlias } = loadBinary('android', 'ExpoApplication');
+  const storage = require('@react-native-async-storage/async-storage');
+  await storage.setItem('@vedansh/install-id', 'vd-upgraded-123456');
+  const alias = getAndroidAlias(await getInstallId());
+  expect(alias).toMatch(/^vd-d-/);
+  await storage.clear();
+  expect(await getInstallId()).toBe(alias);
   expect(mockLoad).not.toHaveBeenCalledWith('ExpoSecureStore');
 });

@@ -1,0 +1,17 @@
+[Unit]
+OnFailure=vedansh-operator-alert.service
+Description=Supervised Vedansh activation
+Requires=vedansh-watchdog.timer
+After=vedansh-watchdog.timer
+
+[Service]
+Type=exec
+Environment=VEDANSH_CONTROL_UNIT=%n
+ExecStart=/usr/bin/python3 -I /usr/local/libexec/vedansh-control.py serve
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+RuntimeMaxSec=900
+KillMode=control-group
+TimeoutStopSec=3
+UMask=0077

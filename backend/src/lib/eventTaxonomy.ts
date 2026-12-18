@@ -1,3 +1,4 @@
+import { isValidDayKey } from "@/lib/analyticsDay";
 /**
  * Closed event taxonomy + param allowlist for the analytics pipeline.
  *
@@ -14,7 +15,7 @@ export const MAX_INSTALL_ID_LENGTH = 255;
 export const MAX_APP_VERSION_LENGTH = 64;
 
 const CONTROL_CHARACTERS = /[\u0000-\u001f\u007f]/;
-const DAY_KEY = /^\d{4}-\d{2}-\d{2}$/;
+const RATING_REASONS = new Set(["content", "audio", "navigation", "performance", "reminders", "other"]);
 const PLATFORMS = new Set(["ios", "android"]);
 
 // A reasonable epoch window so a bad clock can't store absurd timestamps.
@@ -48,7 +49,8 @@ export const EVENT_PARAM_KEYS: Record<string, readonly string[]> = {
   // Rating funnel
   rating_trigger_eligible: ["trigger"],
   rating_prompt_shown: [],
-  in_app_sentiment: ["value"],
+  in_app_sentiment: ["value", "stars", "used_default"],
+  rating_feedback: ["stars", "reason"],
   store_review_requested: [],
   // Reliability (crashless / ANR bar)
   js_error: ["name", "code_hash"],
@@ -111,15 +113,6 @@ function isPrintableString(value: unknown, maxLength: number): value is string {
     value.length > 0 &&
     value.length <= maxLength &&
     !CONTROL_CHARACTERS.test(value)
-  );
-}
-
-function isValidDayKey(value: unknown): value is string {
-  if (typeof value !== "string" || !DAY_KEY.test(value)) return false;
-  const parsed = new Date(`${value}T00:00:00.000Z`);
-  return (
-    !Number.isNaN(parsed.getTime()) &&
-    parsed.toISOString().slice(0, 10) === value
   );
 }
 
@@ -195,8 +188,27 @@ function parseEvent(
     params = entries.length > 0 ? (Object.fromEntries(entries) as Record<string, string | number | boolean>) : null;
   }
 
+  if (e.name === "rating_feedback") {
+    const { stars, reason } = params ?? {};
+    if (typeof stars !== "number" || stars < 1 || stars > 3 ||
+        typeof reason !== "string" || !RATING_REASONS.has(reason)) {
+      return { ok: false, reason: "invalid_param_value" };
+    }
+  }
+  if (e.name === "in_app_sentiment") {
+    // Older clients sent only the sentiment bucket.
+    const { stars, value, used_default } = params ?? {};
+    if ((value !== "positive" && value !== "negative") ||
+        (used_default !== undefined && (typeof used_default !== "boolean" || stars === undefined ||
+          (used_default && stars !== 5))) ||
+        (stars !== undefined && (typeof stars !== "number" || stars < 1 || stars > 5 ||
+          (stars >= 4) !== (value === "positive")))) {
+      return { ok: false, reason: "invalid_param_value" };
+    }
+  }
+
   if (e.name === "home_social" && (typeof params?.action !== "string" ||
-      !/^(?:banner_view|dismiss|(?:instagram|facebook)_view|(?:instagram|facebook|media)_(?:tap|opened|failed))$/.test(params.action))) {
+      !/^(?:banner_view|gallery_view|gallery_tap|dismiss|(?:instagram|facebook)_(?:reported_new|reported_existing|later)|(?:instagram|facebook)_view|(?:instagram|facebook|media|facebook_media)_(?:tap|opened|failed))$/.test(params.action))) {
     return { ok: false, reason: "invalid_param_value" };
   }
 

@@ -5,7 +5,7 @@ import { useNavigation, type NavigationProp } from '@react-navigation/native';
 import { useGitaLanguage } from '@/data/gita/language';
 import { useTilePress } from '@/contexts/TilePressContext';
 import { useJanmaTithiForDate } from '@/panchang/useJanmaTithi';
-import { personLabel } from '@/components/PersonChips';
+import { personLabel } from '@/panchang/birthProfiles';
 import { useTheme } from '@/theme/ThemeContext';
 import { contentByLang } from '@/utils/localize';
 import { scriptBodyFont } from '@/utils/langType';

@@ -17,6 +17,7 @@
 //       (Sept 2026 audit). A date the app cannot yet get right goes in KNOWN_DIVERGENCES with
 //       its published date and the reason — never into a warning bucket.
 
+import { PRADOSH_UJJAIN } from '../src/panchang/__tests__/fixtures/pradoshUjjain';
 import { createRequire } from 'node:module';
 import { computePanchangForDate } from '../src/panchang/engine';
 import { resolveObservancesForYear } from '../src/panchang/festivalEngine';
@@ -32,8 +33,8 @@ const { SunPosition, EclipticGeoMoon, MakeTime } =
 // Mirrors ObservanceDayRule (types.ts) minus chandrodaya, which needs a moonrise solve this
 // script does not do — those rules are pinned by observanceDates.test.ts instead.
 type Muhurta =
-  | 'udaya' | 'madhyahna' | 'aparahna' | 'nishita' | 'pradosh'
-  | 'ratri' | 'pradosh-next' | 'sunset' | 'sunset-last' | 'purvahna'
+  | 'udaya' | 'madhyahna' | 'aparahna' | 'nishita' | 'pradosh' | 'pradosh-window' | 'ahoi'
+  | 'ratri' | 'pradosh-next' | 'sunset' | 'sunset-last' | 'purvahna' | 'purvahna-first'
   | 'shravani' | 'holika-dahan-next';
 export interface AnnualFestival {
   id: string;
@@ -45,7 +46,7 @@ export interface AnnualFestival {
 
 // Major annual festivals with their authoritative day-selection muhurta.
 export const ANNUAL: AnnualFestival[] = [
-  { id: 'vasant-panchami', month: 11, paksha: 'shukla', tithi: 5, muhurta: 'udaya' },
+  { id: 'vasant-panchami', month: 11, paksha: 'shukla', tithi: 5, muhurta: 'purvahna-first' },
   { id: 'maha-shivaratri', month: 12, paksha: 'krishna', tithi: 14, muhurta: 'nishita' },
   { id: 'holi', month: 12, paksha: 'shukla', tithi: 15, muhurta: 'holika-dahan-next' }, // Rangwali: the day after Holika Dahan (Bhadra rule)
   { id: 'ram-navami', month: 1, paksha: 'shukla', tithi: 9, muhurta: 'madhyahna' },
@@ -73,8 +74,8 @@ export const ANNUAL: AnnualFestival[] = [
   // Karwa Chauth is chandrodaya in the engine; pradosh is this script's stand-in for the
   // evening moon, and the two agree for every year swept here.
   { id: 'karwa-chauth', month: 8, paksha: 'krishna', tithi: 4, muhurta: 'pradosh' },
-  { id: 'ahoi-ashtami', month: 8, paksha: 'krishna', tithi: 8, muhurta: 'pradosh' },
-  { id: 'dhanteras', month: 8, paksha: 'krishna', tithi: 13, muhurta: 'pradosh' },
+  { id: 'ahoi-ashtami', month: 8, paksha: 'krishna', tithi: 8, muhurta: 'ahoi' },
+  { id: 'dhanteras', month: 8, paksha: 'krishna', tithi: 13, muhurta: 'pradosh-window' },
   { id: 'diwali', month: 8, paksha: 'krishna', tithi: 15, muhurta: 'pradosh' }, // Lakshmi Puja (Amavasya at Pradosh)
   { id: 'govardhan-puja', month: 8, paksha: 'shukla', tithi: 1, muhurta: 'udaya' },
   { id: 'bhai-dooj', month: 8, paksha: 'shukla', tithi: 2, muhurta: 'udaya' },
@@ -215,12 +216,8 @@ export const ANCHORS: Record<string, string> = {
 export const KNOWN_DIVERGENCES: Record<string, { published: string; engine: string; reason: string }> = {
 };
 
-const ayan = (y: number) => 23.853 + 0.01396 * (y - 2000);
 function tithiAt(t: Date): number {
-  const y = t.getFullYear();
-  const sun = (SunPosition(MakeTime(t)).elon - ayan(y) + 360) % 360;
-  const moon = (EclipticGeoMoon(MakeTime(t)).lon - ayan(y) + 360) % 360;
-  return Math.floor(((moon - sun + 360) % 360) / 12);
+  return Math.floor(elongation(t) / 12);
 }
 const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const addDays = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
@@ -244,9 +241,19 @@ function tithiInterval(target: number, near: Date): [Date, Date] {
 }
 
 type Day = { date: Date; sunrise: Date; sunset: Date; nextSunrise: Date };
+// Annual rules repeatedly consult the same Ujjain sunrises and month
+// metadata. Reuse those inputs, never a festival selection or expected date.
+const inputs = new Map<number, ReturnType<typeof computePanchangForDate>>();
+function panchang(date: Date) {
+  const cached = inputs.get(+date);
+  if (cached) return cached;
+  const result = computePanchangForDate(date, { calendarSystem: 'purnimant' });
+  inputs.set(+date, result);
+  return result;
+}
 function dayOf(date: Date): Day {
-  const pan = computePanchangForDate(date, { calendarSystem: 'purnimant' });
-  const next = computePanchangForDate(addDays(date, 1), { calendarSystem: 'purnimant' });
+  const pan = panchang(date);
+  const next = panchang(addDays(date, 1));
   return { date, sunrise: pan.sunrise, sunset: pan.sunset, nextSunrise: next.sunrise };
 }
 const INSTANT: Record<string, (d: Day) => Date> = {
@@ -267,12 +274,12 @@ export function expectedDate(f: AnnualFestival, year: number): string | null {
   // Position inside a purnimant month, which opens at Krishna Pratipada (index 15).
   const pos = (t: number) => (t - 15 + 30) % 30;
   const nija = (d: Date) => {
-    const pan = computePanchangForDate(d, { calendarSystem: 'purnimant' });
+    const pan = panchang(d);
     return pan.lunarMonth.index === f.month && !pan.lunarMonth.isAdhik;
   };
   for (let d = new Date(year, 0, 1); d.getFullYear() === year; d = addDays(d, 1)) {
     let pan;
-    try { pan = computePanchangForDate(d, { calendarSystem: 'purnimant' }); } catch { continue; }
+    try { pan = panchang(d); } catch { continue; }
     if (pan.lunarMonth.index !== f.month || pan.lunarMonth.isAdhik) continue;
     if (pos(tithiAt(pan.sunrise)) < pos(target) - 1) continue;
     const [start, end] = tithiInterval(target, d);
@@ -295,9 +302,10 @@ export function expectedDate(f: AnnualFestival, year: number): string | null {
 // The Moon−Sun elongation, and when it next reaches `deg` after `from` — this script's own
 // bisection, for Bhadra (the first half of a Shukla Purnima ends at 174°).
 function elongation(t: Date): number {
-  const y = t.getFullYear();
-  const sun = (SunPosition(MakeTime(t)).elon - ayan(y) + 360) % 360;
-  const moon = (EclipticGeoMoon(MakeTime(t)).lon - ayan(y) + 360) % 360;
+  // Both longitudes have the same offset, which cancels in the difference.
+  const time = MakeTime(t);
+  const sun = SunPosition(time).elon;
+  const moon = EclipticGeoMoon(time).lon;
   return (moon - sun + 360) % 360;
 }
 function reaches(from: Date, deg: number): Date {
@@ -372,6 +380,23 @@ function pickDay(muhurta: Muhurta, days: Day[], udayaDay: Day, within: (t: Date)
       const eve = days[days.indexOf(udayaDay) - 1];
       return iso((within(udayaDay.sunrise) && eve && within(eve.sunset) ? eve : udayaDay).date);
     }
+    case 'purvahna-first': {
+      const morning = days.find(d => overlap(d.sunrise, at(d.sunrise, d.sunset, .4), start, end) > 0);
+      return iso((morning ?? udayaDay).date);
+    }
+    case 'ahoi': {
+      const coverage = (d: Day) => {
+        const close = at(d.sunset, d.nextSunrise, .2);
+        return within(d.sunset) && end >= close ? Infinity : overlap(d.sunset, close, start, end);
+      };
+      return iso(days.reduce((best, d) => coverage(d) > coverage(best) ? d : best, udayaDay).date);
+    }
+    case 'pradosh-window': {
+      // The tithi need only prevail somewhere in the pradosh kaal (sunset → +0.2
+      // of night), not at its 0.1 midpoint; later of two, udaya fallback (Dhanteras).
+      const win = days.filter((d) => overlap(d.sunset, at(d.sunset, d.nextSunrise, 0.2), start, end) > 0);
+      return iso((win.at(-1) ?? udayaDay).date);
+    }
     default:
       return iso(first(muhurta).date);
   }
@@ -401,12 +426,13 @@ export function expectedFor(f: AnnualFestival, year: number): { date: string | n
 
 // ---- run as a script ----
 if (process.argv[1] && process.argv[1].endsWith('verify-observances.mts')) {
-  // VERIFY_YEARS=2025-2031 widens the sweep; the default covers the precomputed table.
+  // VERIFY_YEARS=2025-2031 widens the sweep; the default covers the calibrated annual reference years.
   const range = /^(\d{4})-(\d{4})$/.exec(process.env.VERIFY_YEARS ?? '');
   const YEARS = range
     ? Array.from({ length: Number(range[2]) - Number(range[1]) + 1 }, (_, i) => Number(range[1]) + i)
     : [2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031];
   const failures: string[] = [];
+  let checkedPradosh = 0;
   const known: string[] = [];
   // An anchor the muhurta re-derivation disagrees with means THIS script's rule table is
   // wrong for that festival — the independent check would be checking nothing.
@@ -414,7 +440,19 @@ if (process.argv[1] && process.argv[1].endsWith('verify-observances.mts')) {
 
   console.log('Observance date verification — app engine vs authoritative date\n');
   for (const year of YEARS) {
+    inputs.clear();
     console.log(`=== ${year} ===`);
+    // A single annual .find() hides all but the first monthly occurrence.
+    // Compare ordered multisets, including missing dates and duplicates.
+    for (const [id, series] of Object.entries(PRADOSH_UJJAIN)) {
+      if (!series[year]) continue;
+      for (const system of ['purnimant', 'amanta'] as const) {
+        const found = resolveObservancesForYear(year, system).filter(o => o.rule.id === id)
+          .map(o => iso(o.date).slice(5)).join(' ');
+        if (found !== series[year]) failures.push(`${id} ${year} ${system}: ${found} vs ${series[year]}`);
+        checkedPradosh += series[year].split(' ').length;
+      }
+    }
     for (const f of ANNUAL) {
       const eng = engineDate(f.id, year);
       const { date: exp, source } = expectedFor(f, year);
@@ -437,6 +475,7 @@ if (process.argv[1] && process.argv[1].endsWith('verify-observances.mts')) {
     console.log('');
   }
 
+  console.log(`Pradosh dates compared (both calendars): ${checkedPradosh}`);
   console.log('=== structural checks (counts; informational) ===');
   for (const year of YEARS) {
     const obs = resolveObservancesForYear(year, 'purnimant');

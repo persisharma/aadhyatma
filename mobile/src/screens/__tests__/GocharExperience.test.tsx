@@ -36,6 +36,8 @@ let mockKundaliState: {
 
 jest.mock('@react-navigation/native', () => ({
   useNavigation: () => mockNavigation,
+  useIsFocused: () => true,
+  useFocusEffect: (cb: () => void) => mockReact.useEffect(cb, [cb]),
 }));
 
 jest.mock('expo-linear-gradient', () => ({
@@ -65,6 +67,7 @@ beforeEach(() => {
 
 afterEach(() => {
   jest.restoreAllMocks();
+  jest.useRealTimers();
 });
 
 async function render(node: React.ReactElement): Promise<TestRenderer.ReactTestRenderer> {
@@ -74,11 +77,7 @@ async function render(node: React.ReactElement): Promise<TestRenderer.ReactTestR
       <GitaLanguageProvider initialLang="en">{node}</GitaLanguageProvider>
     );
   });
-  // Effects flush as the first act closes; a second act lets the screen's
-  // deferred setTimeout(0) solve fire and land its state inside act.
-  await act(async () => {
-    await new Promise((resolve) => setTimeout(resolve, 0));
-  });
+
   return tree;
 }
 
@@ -108,6 +107,7 @@ test('guest state explains the chart requirement and offers Create Kundali', asy
 });
 
 test('saved state renders the nine-graha table, themes, Sade Sati, and ingress list', async () => {
+  jest.useFakeTimers();
   mockKundaliState = {
     profile: { id: 'p1', name: 'Aarav', date: '1992-08-14', time: '05:42', cityId: 'ujjain' },
     chart: savedChart,
@@ -121,6 +121,8 @@ test('saved state renders the nine-graha table, themes, Sade Sati, and ingress l
       route={{ key: 'Gochar-test', name: 'Gochar' } as any}
     />
   );
+  assert.match(textOf(tree), /Calculating/);
+  act(() => jest.advanceTimersByTime(3000));
   const text = textOf(tree);
 
   assert.ok(text.includes('Today’s transits'));
@@ -221,4 +223,22 @@ test('practice link appears only while a Sade Sati phase is active', async () =>
   );
   assert.equal(links.length > 0, active);
   await act(async () => tree.unmount());
+});
+
+test('a switch to a child with active Sade Sati keeps the positions and removes all personal interpretations and practice', async () => {
+  const at = new Date('2026-12-17T00:30:00Z');
+  const child = computeKundali({ ...savedChart.input, date: new Date('2026-12-01T00:30:00Z') });
+  const active = { ...child, grahas: child.grahas.map(g => g.graha === 'moon' ? { ...g, rashiIndex: 11 } : g) };
+  assert.equal(computeSadeSati(active, at, { boundaryScanDays: 0 }).phase, 'peak');
+  jest.useFakeTimers({ now: at });
+  mockKundaliState = { chart: savedChart, hydrated: true, loadState: 'saved', people: [], profile: { id: 'p1' } };
+  const element = <GocharScreen navigation={mockNavigation as any} route={{ key: 'Gochar-test', name: 'Gochar' } as any} />;
+  let tree!: TestRenderer.ReactTestRenderer;
+  act(() => { tree = TestRenderer.create(<GitaLanguageProvider initialLang="en">{element}</GitaLanguageProvider>); });
+  mockKundaliState = { ...mockKundaliState, chart: active };
+  act(() => tree.update(<GitaLanguageProvider initialLang="en">{React.cloneElement(element)}</GitaLanguageProvider>));
+  assert.match(textOf(tree), /Today’s transits/);
+  assert.doesNotMatch(textOf(tree), /Sade Sati|Active house themes|Week at a glance|Shani Ashtakam|supportive house/);
+  act(() => tree.unmount());
+  jest.useRealTimers();
 });

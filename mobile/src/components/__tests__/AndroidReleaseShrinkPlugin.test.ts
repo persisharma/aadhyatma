@@ -4,7 +4,7 @@ import path from 'node:path';
 
 /**
  * plugins/withAndroidReleaseShrink.js — Android release builds shrink code and
- * resources, and the native code this repo owns is kept whole.
+ * resources, and reflective native entry points retain stable names.
  * docs/engineering/android-low-end-performance-native-2026-11.md.
  */
 const root = path.resolve(__dirname, '../../..');
@@ -41,12 +41,14 @@ test('the property names are the ones the Expo template reads', () => {
   ]);
 });
 
-test('app-owned native code is kept whole, appended after the template rules', () => {
+test('keep only bridge and manifest entry points after the template rules', () => {
   const template = '# react-native-reanimated\n-keep class com.swmansion.reanimated.** { *; }\n';
   const out: string = plugin.addKeepRules(template, 'com.example.app');
   expect(out.startsWith(template.trimEnd())).toBe(true);
-  expect(out).toContain('-keep class com.example.app.** { *; }');
-  for (const pkg of plugin.LOCAL_MODULE_PACKAGES) expect(out).toContain(`-keep class ${pkg}.** { *; }`);
+  expect(out).not.toContain('-keep class com.example.app.** { *; }');
+  expect(out).toContain('-keep class com.example.app.Japam*Receiver');
+  expect(out).toContain('-keep class com.example.app.widgets.*WidgetProvider');
+  for (const pkg of plugin.LOCAL_MODULE_PACKAGES) expect(out).toContain(`-keep class ${pkg}.**Module { *; }`);
   // Re-running prebuild on the same file must not stack a second copy.
   expect(plugin.addKeepRules(out, 'com.example.app')).toBe(out);
 });

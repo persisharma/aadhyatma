@@ -1,8 +1,8 @@
 ---
 title: Overview
 type: overview
-sources: [README.md, mobile/package.json, mobile/app.json, mobile/jest.config.js, mobile/App.tsx, mobile/src/navigation/, mobile/src/data/texts.ts, mobile/src/data/backgrounds.ts, mobile/src/data/routine/, mobile/src/panchang/, mobile/src/notifications/japamAlarms.ts, mobile/assets/backgrounds/, RULEBOOK.md, design.md, scripts/, push.sh, mobile/eslint.config.js, mobile/src/theme/, mobile/src/components/ReaderHeader.tsx, mobile/src/components/TextField.tsx]
-last_verified_date: 2026-12-10
+sources: [mobile/src/components/home/HomeJyotishRow.tsx, README.md, mobile/package.json, mobile/app.json, mobile/jest.config.js, mobile/App.tsx, mobile/src/navigation/, mobile/src/data/texts.ts, mobile/src/data/backgrounds.ts, mobile/src/data/routine/, mobile/src/panchang/, mobile/src/notifications/japamAlarms.ts, mobile/assets/backgrounds/, RULEBOOK.md, design.md, scripts/, push.sh, mobile/eslint.config.js, mobile/src/theme/, mobile/src/components/ReaderHeader.tsx, mobile/src/components/TextField.tsx]
+last_verified_date: 2026-12-18
 confidence: medium
 status: current
 ---
@@ -44,7 +44,8 @@ visible Home frame stable instead of moving the launcher grid immediately after 
 1. **Home** → `HomeStackNavigator` (native-stack, 30+ reader screens: Gita, chalisas,
    Sundarkand, stotrams, sanskar, japam, search — plus 5 Daily-Routine screens:
    RoutineToday/List/Create/Detail/AddItems). HomeScreen shows the ॐ वेदांश़ ॐ `HomeWordmark`
-   between Settings and Search, then a painted Daily Rashifal banner in the shared active-card shell, the Panchang-backed Today strip, the Cloudflare-controlled [Instagram update card and social profile links](../docs/proposals/home-instagram-card.md) with [anonymous measurement](../backend/docs/metrics/events.md#home-social-banner), the unpinned FOR TODAY row (its `All` link opens the Library), six untitled featured-reading tiles and an inline `RoutineBanner`. Search, Rashifal and the Categories Saved Verses shortcut open in the Home stack so Back returns to the same Home page.
+   between Settings and Search, then the Panchang-backed Today strip, the illustrated Rashifal / Kundali / All Jyotish row, the Suvichar greeting, the Cloudflare-controlled [भक्ति के रंग gallery with a Suvichar-sized Home entry, latest-only retry and profile buttons inside the gallery](../docs/proposals/home-instagram-card.md) with [anonymous measurement](../backend/docs/metrics/events.md#home-social-banner), the unpinned FOR TODAY row (its `All` link opens the Library), six untitled featured-reading tiles and an inline `RoutineBanner`. Search, Rashifal and the Categories Saved Verses shortcut open in the Home stack so Back returns to the same Home page.
+   The optional social card requires a successful check on Home entry and foreground return. A missing first gallery route (HTTP 404) can show one freshly verified item from the bare URL while the Worker rolls out. Feed errors hide it without an offline fallback. Only the server publisher uses Meta account tokens, and failed media reads clear the shared item.
 2. **DailyBhakti** → `DailyBhaktiScreen`.
 3. **Panchang** → lazy `PanchangStackNavigator` (PanchangScreen, observances, katha library,
    vrat, Kundali, Rashifal). Its modules are evaluated only when the tab/launcher first opens,
@@ -117,6 +118,14 @@ See [[integrations/reading-artwork]] for publishing, caching and QA limits.
    `split-sundarkand`, `transliterate-shloka`, and `fix-*` repair tools → write JSON into `mobile/src/data/`.
 3. The app reads only the JSON. `RULEBOOK.md` is the integration contract for adding a new
    section; `design.md` is the visual-system spec; `push.sh` wraps `eas update` for OTA publishing.
+4. **Metro strips editorial metadata at bundle time.** `mobile/metro.config.js` sets
+   `mobile/readerContentTransformer.js` as the transformer. It removes source URLs, review notes and
+   draft markers from reader JSON and editorial modules before Expo generates modules, for store,
+   offline-pack and OTA builds alike, and keeps the credit, licence name and adaptation note. It
+   throws on an external link left in reader content, and never rewrites functional URLs such as the
+   donation destination or the live-stream resolver. `mobile/scripts/check-reader-bundle.cjs` checks
+   the export. So a field present in a source file can be absent at runtime: registries that read a
+   stripped review block must accept `null` (PR #857).
 
 ## Testing
 

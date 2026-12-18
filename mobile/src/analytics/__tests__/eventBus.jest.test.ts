@@ -16,7 +16,7 @@ jest.mock('../../notifications/pushTokenPure', () => {
 });
 
 import { emitEvent, flushEvents, __resetAnalyticsBus } from '../eventBus';
-import { sanitizeEvent, enqueueCapped, type QueuedEvent } from '../eventsPure';
+import { sanitizeEvent, type QueuedEvent } from '../eventsPure';
 
 const QUEUE_KEY = '@vedansh/analytics-queue';
 const NOW = Date.UTC(2026, 11, 7, 12, 0, 0);
@@ -35,15 +35,6 @@ describe('analytics eventsPure', () => {
     expect(sanitizeEvent('evil', {}, '2026-12-07', NOW)).toBeNull();
     const dropped = sanitizeEvent('cta_tap', { params: { id: 'home', email: 'x@y.z' } }, '2026-12-07', NOW);
     expect(dropped?.params).toEqual({ id: 'home' }); // email key dropped
-  });
-
-  it('caps the queue to the newest N', () => {
-    let q: QueuedEvent[] = [];
-    for (let i = 0; i < 5; i += 1) {
-      q = enqueueCapped(q, { name: 'app_open', dayKey: '2026-12-07', at: i }, 3);
-    }
-    expect(q).toHaveLength(3);
-    expect(q[0].at).toBe(2); // oldest two dropped
   });
 });
 
@@ -126,4 +117,14 @@ describe('analytics eventBus', () => {
     await expect(emitEvent('app_open', {}, NOW)).resolves.toBeUndefined();
     spy.mockRestore();
   });
+});
+
+it('queues only fixed low-rating reasons and never forwards an extra message', () => {
+  const clean = (params: Record<string, unknown>) =>
+    sanitizeEvent('rating_feedback', { params }, '2026-12-07', NOW);
+  expect(clean({ stars: 1, reason: 'audio', message: 'private words' })?.params)
+    .toEqual({ stars: 1, reason: 'audio' });
+  expect(clean({ stars: 2, reason: 'free text' })).toBeNull();
+  expect(clean({ stars: 5, reason: 'audio' })).toBeNull();
+  expect(clean({ reason: 'other' })).toBeNull();
 });

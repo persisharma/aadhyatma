@@ -1,6 +1,7 @@
 import React from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { HOME_COVER_GAP, homeCoverWidth } from '@/components/launcherTile';
 import CategoryCard from '@/components/CategoryCard';
 import { useEntryDoor } from '@/components/useEntryDoor';
 import { useNewContent } from '@/contexts/NewContentContext';
@@ -79,8 +80,7 @@ export default function FeaturedReadings({
   const { isNew, hasNewInCategory, markSeen } = useNewContent();
   const press = useTilePress();
   const { openEntry, resumeSheet } = useEntryDoor(navigation);
-  const columns = largeText ? 2 : 3;
-  const tileWidth = Math.floor((width - (columns - 1) * 10) / columns);
+  const tileWidth = homeCoverWidth(width, largeText);
   const height = launcherHeight;
   return (
     // No section heading: each painted tile carries its own caption.
@@ -136,5 +136,5 @@ export default function FeaturedReadings({
 }
 const styles = StyleSheet.create({
   section: { marginTop: 12 },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: HOME_COVER_GAP },
 });

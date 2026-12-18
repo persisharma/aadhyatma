@@ -17,8 +17,11 @@ export function useJyotishNow(chart: KundaliChart | null) {
       const boundary = (current?.antar ?? current?.maha)?.end.getTime() ?? Infinity;
       timer = setTimeout(refresh, Math.max(1, Math.min(midnight, boundary) - at.getTime() + 1));
     };
-    refresh();
-    const subscription = AppState.addEventListener('change', state => { if (state === 'active') refresh(); });
+    if (AppState.currentState !== 'background' && AppState.currentState !== 'inactive') refresh();
+    const subscription = AppState.addEventListener('change', state => {
+      if (state === 'active') refresh();
+      else clearTimeout(timer);
+    });
     return () => { clearTimeout(timer); subscription.remove(); };
   }, [chart]));
   return now;

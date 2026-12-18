@@ -52,6 +52,21 @@ export type BirthProfile = {
 /** A saved person: birth details plus the persisted identity the roster points at. */
 export type PersonProfile = BirthProfile & { id: string };
 
+/**
+ * What a person is CALLED on a chip. The name when they have one; otherwise their
+ * birth date — never an invented "Person 2", and never a bare id.
+ */
+export function personLabel(person: PersonProfile): string {
+  const name = person.name?.trim();
+  if (name) return name;
+  return new Intl.DateTimeFormat('en-IN', {
+    timeZone: 'UTC',
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  }).format(new Date(`${person.date}T00:00:00.000Z`));
+}
+
 export type ProfileRoster = {
   /** The person every personalised surface follows. Null only when `people` is empty. */
   activeId: string | null;

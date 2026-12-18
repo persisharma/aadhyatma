@@ -12,11 +12,16 @@ Before implementing or revising Vedansh, read [the shared build checklist](docs/
 - Report PASS / FAIL / PENDING / N/A with evidence and the tested/remote commit. Required pending checks keep the PR draft. Tests, bundle exports and YAML parsing do not prove native visual verification.
 - Honour the explicit task and current release rules. Apply these checks to implementation; read-only questions do not authorise writes.
 
-## Wiki
+## Wiki — mandatory on every task, for every assistant
 
-This repo has a persistent knowledge wiki at `wiki/`. Full schema and operations live in the `llm-wiki` skill (`.claude/skills/llm-wiki/SKILL.md`).
-- `wiki/overview.md` for architecture, module map, and system overview.
-- Operations: `ingest`, `query`, `lint` — via the `llm-wiki` skill.
+This repo has a persistent knowledge wiki at `wiki/`. It must move with the code. The steps below apply to Claude, Codex, Copilot and any other assistant, on every task. The procedure is the `llm-wiki` skill: `.claude/skills/llm-wiki/SKILL.md`, with an identical copy for Codex at `.agents/skills/llm-wiki/SKILL.md`. An assistant without skill support reads that file and follows it by hand.
+
+1. **Before working: query.** Read `wiki/index.md` and the pages for the area you will touch, Gotchas first, before opening source. `wiki/overview.md` covers architecture and the module map. Source code is canonical: when a page is wrong, trust the code and correct the page.
+2. **After the change: ingest.** Before the final commit, run the skill's `ingest` over the files you changed. Update the affected pages, bump `last_verified_date`, and append a `## [YYYY-MM-DD] ingest | <summary>` entry to `wiki/log.md`. Create a page only for a new subsystem, concept, integration, runbook or decision.
+3. **Commit it with the change.** The wiki update belongs to the same commit series and PR as the code. A PR that changes app behaviour, a data or integration contract, or a build/release step without a `wiki/` change is incomplete.
+4. **Nothing to record?** For a purely mechanical change (version bump, formatting, test-only), write `Wiki: no change` with the reason in the PR and the final report. Never skip silently.
+
+Read-only questions need step 1 only. `lint` runs on request.
 
 ## Kids stories
 

@@ -117,6 +117,7 @@ export async function POST(req: Request) {
     const pushToken = explicitToken || uniqueIds[0];
     try {
       await prisma.install.upsert({
+        select: { installId: true },
         where: { installId },
         create: { installId, pushToken, platform },
         update: { pushToken, platform },

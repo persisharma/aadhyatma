@@ -94,18 +94,17 @@ it('keeps More available on iOS after both store URLs fail and retries once', as
   expect(await AsyncStorage.getItem(RATING_PROMPT_STORAGE_KEY)).toBeNull();
 });
 
-it.each([2, 5])('preserves the Android %i-star choice through failure and an explicit retry', async stars => {
+it.each([4, 5])('preserves the Android %i-star choice through failure and an explicit retry', async stars => {
   jest.replaceProperty(Platform, 'OS', 'android');
   const link = jest.spyOn(Linking, 'openURL').mockRejectedValue(new Error('No handler'));
   await mount();
   await tap('Rate the app');
   await tap(`Rate ${stars} stars`);
-  if (stars === 2) await tap('Rate Vedansh on the store');
+  await tap('Submit');
   expect(link.mock.calls.flat()).toEqual([storeReviewUrl('android'), storeListingUrl('android')]);
-  expect(await sentiments()).toEqual([stars === 2 ? 'negative' : 'positive']);
+  expect(await sentiments()).toEqual(['positive']);
   expect((await saved()).storeHandoffCount).toBe(0);
   expect(sheet().props.visible).toBe(true);
-  if (stars === 2) expect((await saved()).response).toBe('low');
   link.mockResolvedValue(true);
   const retry = button('Try again');
   expect(retry).toBeDefined();
@@ -113,7 +112,7 @@ it.each([2, 5])('preserves the Android %i-star choice through failure and an exp
   expect(link.mock.calls.flat()).toEqual([storeReviewUrl('android'), storeListingUrl('android'), storeReviewUrl('android')]);
   expect(sheet().props.visible).toBe(false);
   expect(await saved()).toMatchObject({ askCount: 0, storeHandoffCount: 1, response: 'store' });
-  expect(await sentiments()).toEqual([stars === 2 ? 'negative' : 'positive']);
+  expect(await sentiments()).toEqual(['positive']);
 });
 
 it('leaving More on iOS cancels the pending fallback and preserves saved review history', async () => {
@@ -147,7 +146,11 @@ it('Back during an Android retry cancels its fallback, keeps the low-star pause 
   act(() => reportRatingAsk('verse-shared'));
   await tap('Rate the app');
   await tap('Rate 2 stars');
-  await tap('Rate Vedansh on the store');
+  await tap('Audio problems');
+  await tap('Submit');
+  expect(link).not.toHaveBeenCalled();
+  await tap('Rate the app');
+  await tap('Submit');
   const low = await saved();
   expect(low).toMatchObject({ askCount: 3, response: 'low', storeHandoffCount: 0 });
   let refuse!: (reason: Error) => void;
@@ -175,9 +178,85 @@ it.each(['ios', 'android'] as const)('accepts a successful fallback once on %s',
     .mockRejectedValueOnce(new Error('First attempt failed')).mockResolvedValue(true);
   await mount();
   await tap('Rate the app');
-  if (os === 'android') await tap('Rate 4 stars');
+  if (os === 'android') { await tap('Rate 4 stars'); await tap('Submit'); }
   expect(link.mock.calls.flat()).toEqual([storeReviewUrl(os), storeListingUrl(os)]);
   expect(button('Try again')).toBeUndefined();
   expect(sheet().props.visible).toBe(false);
   expect((await saved()).storeHandoffCount).toBe(os === 'android' ? 1 : 0);
+});
+
+async function ratingEvents() {
+  const events: QueuedEvent[] = JSON.parse(await AsyncStorage.getItem('@vedansh/analytics-queue') ?? '[]');
+  return events.filter(e => ['in_app_sentiment', 'rating_feedback', 'store_review_requested'].includes(e.name))
+    .map(e => [e.name, e.params]);
+}
+
+it.each([1, 2, 3, 4, 5])('only submits the final %i-star choice, once', async stars => {
+  jest.replaceProperty(Platform, 'OS', 'android');
+  const link = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+  await mount();
+  await tap('Rate the app');
+  expect(button('Rate 5 stars').props.accessibilityState.selected).toBe(true);
+  if (stars !== 5) await tap(stars === 1 ? 'Rate 1 star' : `Rate ${stars} stars`);
+  if (stars <= 3) {
+    expect(button('Submit').props.disabled).toBe(true);
+    await tap('Submit'); // provider must guard an incomplete draft too
+    await tap('Reminders');
+    await tap('Audio problems');
+    expect(button('Audio problems').props.accessibilityState.selected).toBe(true);
+    expect(button('Reminders').props.accessibilityState.selected).toBe(false);
+    expect(button('Rate Vedansh on the store')).toBeUndefined();
+  }
+  expect(await ratingEvents()).toEqual([]);
+  expect(link).not.toHaveBeenCalled();
+  expect((await saved()).lowRatedAt).toBeNull();
+  const submit = button('Submit');
+  expect(submit.props.disabled).toBe(false);
+  await act(async () => { submit.props.onPress(); submit.props.onPress(); });
+  expect(sheet().props.visible).toBe(false);
+  expect(link).toHaveBeenCalledTimes(stars >= 4 ? 1 : 0);
+  expect((await saved()).response).toBe(stars <= 3 ? 'low' : 'store');
+  expect(await ratingEvents()).toEqual([
+    ['in_app_sentiment', { value: stars >= 4 ? 'positive' : 'negative', stars, used_default: stars === 5 }],
+    stars <= 3 ? ['rating_feedback', { stars, reason: 'audio' }] : ['store_review_requested', undefined],
+  ]);
+});
+
+it('distinguishes an explicit five from submitting the default', async () => {
+  jest.replaceProperty(Platform, 'OS', 'android');
+  jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+  await mount();
+  await tap('Rate the app');
+  await tap('Rate 2 stars');
+  await tap('Reminders');
+  await tap('Rate 5 stars');
+  await tap('Submit');
+  expect(await ratingEvents()).toEqual([
+    ['in_app_sentiment', { value: 'positive', stars: 5, used_default: false }],
+    ['store_review_requested', undefined],
+  ]);
+});
+
+it('discards a reason on switching to high stars, Back or Maybe later', async () => {
+  jest.replaceProperty(Platform, 'OS', 'android');
+  const link = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+  await mount();
+  await tap('Rate the app');
+  await tap('Rate 3 stars');
+  await tap('Reminders');
+  await tap('Rate 4 stars');
+  expect(button('Reminders')).toBeUndefined();
+  await tap('Rate 2 stars');
+  expect(button('Submit').props.disabled).toBe(true);
+  await tap('Other');
+  await act(async () => { sheet().props.onRequestClose(); });
+  await tap('Rate the app');
+  expect(button('Rate 5 stars').props.accessibilityState.selected).toBe(true);
+  await tap('Rate 1 star');
+  expect(button('Submit').props.disabled).toBe(true);
+  await tap('Other');
+  await tap('Maybe later');
+  expect(await ratingEvents()).toEqual([]);
+  expect(link).not.toHaveBeenCalled();
+  expect((await saved()).lowRatedAt).toBeNull();
 });

@@ -1,7 +1,7 @@
 import { addDays } from './calendarGrid';
 import { civilDayStart } from './civilTime';
 import { runSynchronously } from './backgroundWork';
-import { aparahnaCover, computeTithiAndMonth, getSiderealSunLng, locationKey, nakshatraAtSunrise, solarMonthAtSunrise, tithiAtMadhyahna, tithiAtMoonrise, tithiAtDayFraction, tithiAtNishita, tithiAtPradosh, UJJAIN_CITY_ID, UJJAIN_GEO } from './engine';
+import { aparahnaCover, computeTithiAndMonth, getSiderealSunLng, locationKey, nakshatraAtSunrise, solarMonthAtSunrise, sunsetForDate, tithiAtMadhyahna, tithiAtMoonrise, tithiAtDayFraction, tithiAtNishita, tithiAtPradosh, UJJAIN_CITY_ID, UJJAIN_GEO } from './engine';
 import { getObservanceCatalog, OBSERVANCE_RULES } from './festivals';
 import { getStoredObservanceYear, setStoredObservanceYear } from './observanceStore';
 import type { PackedObservance } from './precomputedObservances';
@@ -396,9 +396,9 @@ export function searchObservances(
 
 const solarDateCache = new Map<string, ResolvedObservance | null>();
 
-function findSolarFestivalDate(rule: ObservanceRule, year: number): ResolvedObservance | null {
+function findSolarFestivalDate(rule: ObservanceRule, year: number, location?: ObservanceLocation): ResolvedObservance | null {
   if (rule.solarLongitude === undefined) return null;
-  const key = `${rule.id}:${year}`;
+  const key = `${rule.id}:${year}:${rule.punyaKaalAfterSunset ? locationKey(location) : ""}`;
   const cached = solarDateCache.get(key);
   if (cached !== undefined) return cached;
   const target = rule.solarLongitude;
@@ -413,19 +413,28 @@ function findSolarFestivalDate(rule: ObservanceRule, year: number): ResolvedObse
   // A civil day runs between two INDIAN midnights (`civilDayStart`), never the
   // phone's: on a phone in the Americas the phone's day ends ~10–13 h later, and
   // an afternoon ingress was dated one day early.
-  let startLongitude = getSiderealSunLng(civilDayStart(new Date(year, 0, 1)), year);
+  let startLongitude = getSiderealSunLng(civilDayStart(new Date(year, 0, 1)));
   for (let d = 1; d <= 366; d++) {
     const date = new Date(year, 0, d);
     if (date.getFullYear() !== year) break;
-    const endLongitude = getSiderealSunLng(civilDayStart(new Date(year, 0, d + 1)), year);
+    const endLongitude = getSiderealSunLng(civilDayStart(new Date(year, 0, d + 1)));
     if (crossedSolarLongitude(startLongitude, endLongitude, target)) {
-      result = { date, rule };
+      result = { date: solarObservanceDay(rule, date, location), rule };
       break;
     }
     startLongitude = endLongitude;
   }
   solarDateCache.set(key, result);
   return result;
+}
+
+// Dharma Sindhu keeps the first three ghatis after local sunset on
+// the ingress day. The Sun moves monotonically through Makara, so checking
+// longitude at that cutoff avoids a root solve (including on a day lookup).
+function solarObservanceDay(rule: ObservanceRule, date: Date, location?: ObservanceLocation): Date {
+  if (!rule.punyaKaalAfterSunset) return date;
+  const cutoff = new Date(+sunsetForDate(date, { location }) + 72 * 60_000);
+  return getSiderealSunLng(cutoff) < rule.solarLongitude! ? addDays(date, 1) : date;
 }
 
 function crossedSolarLongitude(previous: number, current: number, target: number): boolean {
@@ -445,7 +454,7 @@ function resolveRuleDates(
 ): ResolvedObservance[] {
   if (rule.ruleType === 'catalog-only' || rule.recurrence === 'catalog') return [];
   if (rule.ruleType === 'solar-sankranti' || rule.type === 'solar') {
-    const resolved = findSolarFestivalDate(rule, year);
+    const resolved = findSolarFestivalDate(rule, year, location);
     return resolved ? [resolved] : [];
   }
   if (rule.ruleType === 'relative-to-lunar') {
@@ -472,12 +481,16 @@ export function* matchesRuleOnDateSteps(
   if (rule.ruleType === 'catalog-only' || rule.recurrence === 'catalog') return false;
   if (rule.ruleType === 'solar-sankranti' || rule.type === 'solar') {
     if (rule.solarLongitude === undefined) return false;
-    // The civil day at the location, not the phone's: a sankranti is dated by
-    // the Indian day it falls in.
-    return crossedSolarLongitude(
-      getSiderealSunLng(civilDayStart(date), date.getFullYear()),
-      getSiderealSunLng(civilDayStart(addDays(date, 1)), date.getFullYear()), rule.solarLongitude
-    );
+    const target = rule.solarLongitude;
+    const sun = (day: Date) => getSiderealSunLng(civilDayStart(day));
+    const start = sun(date);
+    if (crossedSolarLongitude(start, sun(addDays(date, 1)), target)) {
+      return sameDay(solarObservanceDay(rule, date, location), date);
+    }
+    if (!rule.punyaKaalAfterSunset) return false;
+    const previous = addDays(date, -1);
+    return crossedSolarLongitude(sun(previous), start, target)
+      && sameDay(solarObservanceDay(rule, previous, location), date);
   }
   if (rule.ruleType === 'relative-to-lunar') {
     if (rule.relativeRule !== 'friday-before-purnima' || rule.weekday === undefined
@@ -573,9 +586,15 @@ export function matchesLunarTithiRuleOnDate(
   location?: ObservanceLocation
 ): boolean {
   if (!rule.paksha || rule.tithi === undefined) return false;
-  if (rule.dayRule === 'rishi-panchami' || rule.dayRule === 'purnima-vrat'
+  if (rule.dayRule === 'pradosh-vrat' || rule.dayRule === 'ahoi' ||
+      rule.dayRule === 'pradosh-window' || rule.dayRule === 'purvahna-first' ||
+      rule.dayRule === 'rishi-panchami' || rule.dayRule === 'purnima-vrat'
       || rule.dayRule === 'durva-ashtami' || rule.dayRule === 'bol-choth') {
     const selectDay = {
+      'pradosh-vrat': rule.paksha === 'shukla' ? special().shuklaPradoshDay : special().krishnaPradoshDay,
+      'ahoi': special().ahoiDay,
+      'pradosh-window': special().dhanterasDay,
+      'purvahna-first': special().vasantPanchamiDay,
       'rishi-panchami': special().rishiPanchamiDay,
       'purnima-vrat': special().purnimaVratDay,
       'durva-ashtami': special().durvaAshtamiDay,

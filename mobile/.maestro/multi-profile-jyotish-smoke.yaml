@@ -97,11 +97,11 @@ appId: com.prashantsharma.vedansh
 # ---------------------------------------------------------------- person one
 - scrollUntilVisible:
     element:
-      id: "home-category-kundali"
+      text: 'Kundali\.( New\.)? Tap to open\.'
     direction: DOWN
     timeout: 15000
     centerElement: true
-- tapOn: { id: "home-category-kundali" }
+- tapOn: 'Kundali\.( New\.)? Tap to open\.'
 - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "Create Kundali"
@@ -190,7 +190,7 @@ appId: com.prashantsharma.vedansh
     id: "kundali-generate-button"
 - waitForAnimationToEnd
 - extendedWaitUntil:
-    visible: "Kundali result"
+    visible: { id: kundali-tab-overview }
     timeout: 60000
 
 # With one person saved the switcher appears, so adding a second is discoverable
@@ -258,7 +258,7 @@ appId: com.prashantsharma.vedansh
     id: "kundali-generate-button"
 - waitForAnimationToEnd
 - extendedWaitUntil:
-    visible: "Kundali result"
+    visible: { id: kundali-tab-overview }
     timeout: 60000
 
 # Both people are saved; the newest is the one being read.
@@ -274,12 +274,18 @@ appId: com.prashantsharma.vedansh
 - tapOn: "Show Kundali for Aarav"
 - waitForAnimationToEnd
 - scrollUntilVisible:
-    element:
-      text: "Karka Lagna · Cancer rising. Learn more in chart."
-    direction: DOWN
+    element: { id: kundali-summary-lagna }
+    centerElement: true
     timeout: 15000
-- assertVisible: "Karka Lagna · Cancer rising. Learn more in chart."
-- assertVisible: "Kumbha Moon · Aquarius. Learn more in grahas."
+- tapOn: { id: kundali-summary-lagna }
+- assertVisible: ".*Karka · Cancer was rising.*"
+- tapOn: "Done with Kundali explanation"
+- scrollUntilVisible:
+    element: { id: kundali-summary-moon }
+    centerElement: true
+- tapOn: { id: kundali-summary-moon }
+- assertVisible: ".*Moon was in Kumbha · Aquarius.*"
+- tapOn: "Done with Kundali explanation"
 
 # ------------------------------------------------- the landing follows along
 - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"

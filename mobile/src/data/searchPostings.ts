@@ -47,6 +47,8 @@ export function exactField(field: string) {
 }
 
 export function unpack<T>(data: string): T {
+  // Protected Android thunks return authenticated JSON. Neither prefix can be base64.
+  if (data[0] === '[' || data[0] === '{') return JSON.parse(data);
   return JSON.parse(strFromU8(inflateSync(toByteArray(data))));
 }
 

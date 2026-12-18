@@ -10,19 +10,6 @@
  * in `pushToken.ts`, exactly the pure-planner + thin-glue split the reminder
  * families use. Keeping the constants here also means the integrity test can
  * import them without dragging `expo-notifications` into `tsx --test`.
- *
- * ## The device id
- *
- * The **push token** (`ExponentPushToken[…]`) *is* the device id we register: it
- * is what a server sends *to*, and — since this app captures no phone number or
- * account — the only handle it has on a single install. We deliberately avoid an
- * OS identifier (IDFV / ANDROID_ID both carry privacy-disclosure weight we do
- * not need). The token can rotate (reinstall, restore, an FCM refresh), so the
- * once-only registration guard keys on the token value itself: a rotated token
- * is a new device id and registers afresh.
- *
- * The **install id** is ours — minted once, persisted, never sent — and serves
- * only as the stable per-device seed for the retry backoff jitter.
  */
 
 // Reused rather than re-implemented: this is the repo's stable 32-bit FNV-1a,

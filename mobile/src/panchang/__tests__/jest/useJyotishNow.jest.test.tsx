@@ -36,8 +36,15 @@ test('exact dasha edge refreshes before midnight; foreground refreshes stale sta
   expect(getCurrentDasha(chart, shown!)!.maha.lord).toBe('jupiter');
   act(() => { jest.advanceTimersByTime(1002); });
   expect(getCurrentDasha(chart, shown!)!.maha.lord).toBe('saturn');
+  act(() => foreground('inactive'));
+  expect(jest.getTimerCount()).toBe(0);
+  act(() => foreground('background'));
+  const suspended = shown;
+  act(() => { jest.advanceTimersByTime(86_400_000); });
+  expect(shown).toBe(suspended);
   jest.setSystemTime(new Date('2029-01-01T06:30:00Z'));
   act(() => foreground('active'));
+  expect(jest.getTimerCount()).toBe(1);
   expect(shown!.toISOString()).toBe('2029-01-01T06:30:00.000Z');
   act(() => tree.unmount());
   expect(remove).toHaveBeenCalled();

@@ -36,11 +36,11 @@ appId: com.prashantsharma.vedansh
 # Home permanent launcher → create the golden-fixture chart.
 - scrollUntilVisible:
     element:
-      id: "home-category-kundali"
+      text: 'Kundali\.( New\.)? Tap to open\.'
     direction: DOWN
     timeout: 15000
     centerElement: true
-- tapOn: { id: "home-category-kundali" }
+- tapOn: 'Kundali\.( New\.)? Tap to open\.'
 - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: { id: "jyotish-illustrated-landing" }
@@ -127,7 +127,7 @@ appId: com.prashantsharma.vedansh
     id: "kundali-generate-button"
 - waitForAnimationToEnd
 - extendedWaitUntil:
-    visible: "Kundali result"
+    visible: { id: kundali-tab-overview }
     timeout: 60000
 
 # Overview CTA → full reading.

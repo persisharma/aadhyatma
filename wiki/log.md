@@ -1750,3 +1750,84 @@ The Home Instagram feed is served by a Cloudflare Worker (`scripts/instagram/fee
 ## [2026-12-14] ingest | Instagram feed token renews itself
 
 The feed publisher renews the 60-day Instagram token weekly and keeps the newest one AES-256-GCM encrypted in the feed KV namespace (`instagram-token-v1`, key from the `INSTAGRAM_TOKEN_KEY` environment secret). The GitHub secret `INSTAGRAM_ACCESS_TOKEN` only seeds the first run. See [Token renewal](../docs/proposals/home-instagram-card.md#token-renewal).
+
+## [2026-12-16] ingest | Install identity and analytics retention
+
+Updated [[integrations/device-registry]] for concurrent startup, optional native modules, Android analytics aliases and atomic first-seen archival. Database migration, VM rollout and native checks remain pending.
+
+## [2026-12-16] ingest | Kundali precision audit and isolated chart views
+
+Updated [[subsystems/panchang]] with PRD-47, the wider Swiss comparison and the distinction between experimental results and current app behaviour.
+
+## [2026-12-16] ingest | PRD-47 shared Lahiri correction
+
+Updated [[subsystems/panchang]] with the production calculation, independent regression results and derived cache changes. Native and CI evidence belongs to the review.
+
+## [2026-12-16] ingest | PRD-47 holdout and native checks
+
+Recorded the independent Saturn disagreement in [[subsystems/panchang]]. Downstream verification and installed simulator results are in the linked audit. The strict D1 gate remains open.
+
+## [2026-12-16] ingest | PRD-47 sign ownership
+
+Recorded the revised Lahiri and orbital model, three passing seeded samples and the separate direct Saturn crossing discrepancy in [[subsystems/panchang]]. Phase 1 owns user-facing explanations.
+
+## [2026-12-16] ingest | Observance day selection
+Updated [[panchang]] with local Makar twilight, dedicated lunar windows, v16 city cache and the 2024–2035 independent Pradosh series.
+
+## [2026-12-16] ingest | Monthly Pradosh interpretation
+Recorded the local overlap convention, its ritual timing limitation and the January 2030 city split in [[panchang]].
+
+## [2026-12-16] ingest | Combined observance calculation
+Rebuilt both calendar tables using the shared instant-based Lahiri calculation and the reviewed day rules. City scans use v18 to invalidate both v16 and v17 results. See [[subsystems/panchang]].
+
+## [2026-12-17] ingest | Kundali profile selection and small-screen navigation
+Recorded the name-first switcher, saved chart sheet and single-line tab behaviour in [[panchang]].
+
+## [2026-12-17] ingest | Instagram feed sync moved to the Worker's cron
+
+GitHub's scheduler ran the half-hourly feed sync only every 6 to 20 hours, beyond the app's two-hour freshness limit, so the banner would have been hidden most of the day. The feed Worker now runs the publisher itself on `*/30 * * * *` against its KV binding; the GitHub workflow keeps manual sync and clear. See [Where the sync runs](../docs/proposals/home-instagram-card.md#where-the-sync-runs).
+
+## [2026-12-17] ingest | Home social card names both platforms
+
+The Home card's heading is now आज की कथा / Today's story (आज की पोस्ट for a photo) with a topic title under it, and it offers one watch link per platform. The feed snapshot gained an optional `item.title`: the publisher reads the caption and keeps its hook (`captionTitle` in `scripts/instagram/publish.mjs`). Facebook has no per-item link, so its watch link opens the page's Reels tab (`facebookReelsUrl` in `mobile/src/data/engagementPrompts.ts`). New analytics actions `facebook_media_tap|opened|failed` need the backend allowlist deployed first. See [the card contract](../docs/proposals/home-instagram-card.md) and [[subsystems/engagement-prompts]].
+
+## [2026-12-17] ingest | Hide the Home social card on feed failures
+
+Updated [[overview]] and the [feed contract](../docs/proposals/home-instagram-card.md). Home ignores saved snapshots and silently clears the row on request errors. The publisher clears the public item when Meta reads fail or hit a rate limit. The Worker exposes only validated public fields.
+
+## [2026-12-18] ingest | Home social gallery
+Updated [[overview]] and the [gallery proposal](../docs/proposals/home-instagram-card.md). Home shares Suvichar’s entry layout. A 404 on the gallery route can display only the latest verified item until the Worker route and a gallery sync are live. The fallback offers retry and older media through the profile. Home and the listing restore the same validated first page before refresh. Transient failures keep the page for up to 48 hours from verification. A confirmed disable or removal clears the saved data.
+
+## [2026-12-17] ingest | Analytics retention and activation safety
+
+Updated [[integrations/device-registry]] for read-only diagnostics, separately authorized archive rehearsal and a closed deployment gate. Host verification and production changes remain pending.
+
+## [2026-12-18] ingest | Android rating feedback
+
+Updated [engagement prompts](subsystems/engagement-prompts.md) for exact stars and optional fixed reasons on the low-rating sheet.
+
+## [2026-12-18] ingest | Android rating submission
+
+Updated [engagement prompts](subsystems/engagement-prompts.md) for the editable five-star default, explicit submission and required low-score reason.
+
+## [2026-12-18] ingest | Panchang-first Home and Jyotish shortcuts
+
+Updated the overview and Panchang navigation notes for the shared Home cover sizes, direct Kundali and Rashifal routes, and the Jyotish gallery shortcut.
+
+## [2026-12-18] ingest | Android rating follow-ups after opening Play
+
+Updated the engagement prompt rules for two action-triggered reminders, seven-day spacing, the low-feedback pause and social prompt priority.
+
+## [2026-12-18] ingest | Catch-up for seven merged changes that skipped the wiki
+
+Covered PRs #818, #819, #822, #842, #857, #858 and #875. Updated [[panchang]] for the Kundali chart glance, festival stages on followed vrats and the 13 December regional date and window corrections, and corrected the day-rule text: `bahula-chaturthi` (Bol Choth) now uses `dayRule: 'bol-choth'`, not `chandrodaya`. Updated [[notifications]] for the Reminder centre states and the retryable Muhurat and city-scan recovery, [[audio]] for per-page meaning fallback in read-aloud, [[readers]] for Lalita Sahasranama and Search destinations, and [[overview]] for the Metro editorial transform.
+
+## [2026-12-18] ingest | Wiki steps made mandatory for every assistant
+
+AGENTS.md, CLAUDE.md, the Copilot instructions, the wiki-first rule and the PR template now require a wiki query before work and an ingest committed with every change, or an explicit `Wiki: no change` with the reason.
+
+## [2026-12-18] gap | No automated check fails a PR that changes `mobile/src` or `backend` without a `wiki/` change; the rule is instruction-only.
+
+## [2026-12-18] ingest | Existing Oracle backend application releases
+
+Documented manual dispatch on protected main, GitHub secret storage, public build checks, rollback and the separate infrastructure cutover in [[integrations/device-registry]].

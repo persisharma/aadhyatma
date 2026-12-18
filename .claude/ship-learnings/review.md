@@ -91,3 +91,17 @@ Learnings are auto-captured after each /ship run. Read before starting the phase
 **Category:** correctness
 **Example:** JapmalaBanner chevron resumed a hymn via navigateToEntryStart (initialIndex:0), which the reader then auto-saved, overwriting the user's saved verse. Codex caught it.
 **Resolution pattern:** Reuse the listing-card resume path: `const p = getProgress(id); p ? navigateToProgress(nav, p) : navigateToEntryStart(nav, entry)`.
+
+### Keep the selected family member visible after reopening
+
+**Seen:** 1x — 2026-12-17
+**Category:** accessibility
+**Example:** A long chip row can move the only active birth stamp offscreen.
+**Resolution pattern:** Show the active stamp first and supply its accessibility value while preserving the stored order.
+
+### Check permissions across schemas and restore the proxy independently
+
+**Seen:** 1x — 2026-12-18
+**Category:** database and reliability
+**Example:** A role restricted on analytics tables could still have grants on an unrelated relation. A reboot could also leave candidate routing on disk while restarting the previous backend.
+**Resolution pattern:** Check effective privileges including PUBLIC, column access, sequences and PostgreSQL 17 MAINTAIN. Persist the activation decision before closing its journal. Require the proxy readiness marker after a validated restore.

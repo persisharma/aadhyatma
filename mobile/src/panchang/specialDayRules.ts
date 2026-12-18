@@ -1,13 +1,12 @@
 // The observances whose day is NOT "the tithi at one instant" — each decided by
-// a published multi-clause rule. Every function takes the lunation's SUNRISE day
+// its own observance convention. Every function takes the lunation's SUNRISE day
 // (the shared udaya matcher's answer, which already owns the month, adhik and
 // kshaya decisions) and returns the civil day the rule names. Pure, RN-free.
 //
-// Sources and the published years each rule was checked against are in
-// RULEBOOK §23.14–23.17 and pinned in `observanceDates.test.ts`.
+// See RULEBOOK §23 and the observanceDates and observanceWindows tests.
 
 import { addDays } from './calendarGrid';
-import { civilDateOf, civilFieldsOf } from './civilTime';
+import { civilDateOf } from './civilTime';
 import { computeTithiAndMonth, getSiderealSunLng, sunriseForDate, sunsetForDate } from './engine';
 import {
   arunodaya,
@@ -19,6 +18,7 @@ import {
   hinduMidnight,
   moonLongitudeAt,
   nakshatraSpan,
+  nightFractionSpan,
   overlapMs,
   tithiSpan,
   type Span,
@@ -44,12 +44,49 @@ export function followsAdhikJyeshtha(dashamiDay: Date, options: PanchangComputat
   if (!current) throw new Error('Missing conjunction before Jyeshtha Dashami');
   const previous = crossingBefore(elongationAt, new Date(current.getTime() - 60_000), 0, 31 * 24);
   if (!previous) throw new Error('Missing preceding Jyeshtha conjunction');
-  const sign = (instant: Date) => Math.floor(getSiderealSunLng(instant, civilFieldsOf(instant).year) / 30);
+  const sign = (instant: Date) => Math.floor(getSiderealSunLng(instant) / 30);
   return sign(previous) === sign(current);
 }
 
 // The sunrise matcher already resolved the named month and skipped/repeated
 // tithis. Compare actual intervals on neighbouring days, never device midnight.
+// The first target sunrise (or the skipped tithi's opening day) anchors
+// each lunation. The preceding sunrise is before the target in both cases.
+type DaySelector = (anchor: Date, options: PanchangComputationOptions) => Date;
+
+function eveningDay(index: number, policy: 'vrat' | 'dhanteras' | 'ahoi'): DaySelector {
+  return (anchor, options) => {
+    const previous = addDays(anchor, -1);
+    const span = tithiSpan(index, sunriseForDate(previous, options));
+    if (!span) throw new Error('Missing evening tithi');
+    const before = nightFractionSpan(previous, 0, .2, options);
+    const current = nightFractionSpan(anchor, 0, .2, options);
+    const a = overlapMs(span, before);
+    const b = overlapMs(span, current);
+    if (policy === 'dhanteras') return a && !b ? previous : anchor;
+    // Ahoi worship starts at dusk. Prefer a complete evening, then the
+    // longer opportunity, retaining the sunrise day on equal coverage.
+    if (policy === 'ahoi') return b === +current.end - +current.start || b >= a ? anchor : previous;
+    // Vedansh compares overlap (RULEBOOK §23.21). It does not time puja
+    // or nakta. Two full windows favour day 2 even if night lengths differ.
+    if (a === +before.end - +before.start && b === +current.end - +current.start) return anchor;
+    return a > b ? previous : anchor;
+  };
+}
+
+export const shuklaPradoshDay = eveningDay(12, 'vrat');
+export const krishnaPradoshDay = eveningDay(27, 'vrat');
+export const dhanterasDay = eveningDay(27, 'dhanteras');
+export const ahoiDay = eveningDay(22, 'ahoi');
+
+export const vasantPanchamiDay: DaySelector = (anchor, options) => {
+  const previous = addDays(anchor, -1);
+  const span = tithiSpan(4, sunriseForDate(previous, options));
+  if (!span) throw new Error('Missing Magha Panchami');
+  // Pratah + Sangava, up to the start of Madhyahna. First of two.
+  return overlapMs(span, dayFractionSpan(previous, 0, .4, options)) ? previous : anchor;
+};
+
 export function bolChothDay(anchor: Date, options: PanchangComputationOptions): Date {
   const fourth = tithiSpan(18, sunriseForDate(addDays(anchor, -1), options));
   if (!fourth) return anchor;
@@ -96,7 +133,7 @@ export function durvaAshtamiDay(anchor: Date, options: PanchangComputationOption
 // starts the next civil day. A second Poosam in Thai takes precedence.
 function inThai(day: Date, options: PanchangComputationOptions): boolean {
   const sunset = sunsetForDate(day, options);
-  return Math.floor(getSiderealSunLng(sunset, civilFieldsOf(sunset).year) / 30) === 9;
+  return Math.floor(getSiderealSunLng(sunset) / 30) === 9;
 }
 
 export function thaiPusamDay(pushya: Span, options: PanchangComputationOptions): Date | null {

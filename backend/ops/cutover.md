@@ -1,43 +1,46 @@
-# Same-VM source-ownership cutover
+# Operator cutover and recovery
 
-This procedure moves two request paths to the Vedansh-owned process without
-moving the domain, database, rows, or shared mobile key.
+This procedure covers the infrastructure transition. For application code on the
+existing service before this transition, use the [manual GitHub release](../deploy/oracle/README.md).
+Once transition preparation starts, this procedure supersedes direct SSH installs, shared environment files and
+write/delete probes. Nothing here is authorized by the implementation tests.
+Keep automation closed until [host preparation](../deploy/oracle/README.md)
+and a separately approved maintenance window.
 
-## Preconditions
-
-- The existing Maxify endpoints are healthy.
-- `/opt/maxify/.env` contains `DATABASE_URL`, `DIRECT_URL`, and
-  `DEVICE_REGISTRATION_API_KEY` (verify names only; never print values).
-- The new service is healthy on `127.0.0.1:3101`.
-- `/etc/caddy/Caddyfile` has a recoverable backup.
-
-## Cutover
-
-1. Deploy the release with `deploy/oracle/deploy-existing-vm.sh`.
-2. Verify unsigned localhost POSTs return `401` for both paths.
-3. Use the existing key from the VM environment to submit one uniquely named
-   device probe and one heartbeat probe directly to port `3101`.
-4. Confirm both rows in the existing database, then delete only the two probes.
-5. Install and validate `deploy/oracle/Caddyfile`.
-6. Reload Caddy and repeat the signed probes through
-   `https://api.incardible.in`.
-7. Confirm an unrelated API still reaches Maxify on port `3000`.
-
-Do not put the key in shell history, logs, screenshots, Git, or command output.
-Load it from `/opt/maxify/.env` inside a protected shell on the VM.
-
-## Rollback
-
-Restore the backed-up Caddyfile and reload Caddy. Requests immediately return
-to the unchanged Maxify routes on port `3000`; the shared database means there
-is no data reconciliation. The Vedansh process can remain stopped while the
-issue is investigated:
-
-```bash
-sudo cp /etc/caddy/Caddyfile.pre-vedansh-device-service /etc/caddy/Caddyfile
-sudo caddy validate --config /etc/caddy/Caddyfile
-sudo systemctl reload caddy
-sudo systemctl stop vedansh-metrics
-```
-
-Never delete production rows during rollback.
+1. Freeze deploys, config, schema, role, sequence and direct database writers.
+   Retire the old cron and key, drain running work and prove both service and
+   operations roles safe. Verify monitor health, backup recovery, capacity,
+   both public hosts and an enabled, restorable prior service. A missing archive
+   blocks cutover. Apply only separately approved additive SQL. Never run a
+   full Prisma schema diff against this shared database.
+2. Independently verify and seal candidate, previous service and operations
+   manifests. Authorize the exact target and release only for the window.
+   Confirm the recovery service and watchdog work under loss of SSH and reboot.
+   The host checks ingress, persists one original checkpoint, then applies the
+   approved POST hold on both hosts and stops direct traffic. Hold all three
+   paths. Require an independently verified drain. Never replace the original
+   checkpoint with the held configuration.
+3. Under the same host lock, check both roles, archive with the temporary
+   permit, then check again. Reject missing pairs, source changes, unknown
+   identity or midnight rollover. Review the root-only rehearsal immediately.
+   An operator has the approved 30–120 seconds to install the independent enable record.
+   Failure to meet this budget means recovery and a new rehearsal.
+4. The client confirms protected main again. The helper switches the link,
+   unit and proxy, restarts, verifies routing, and waits for the exact generation
+   acknowledgement. Confirm devices, heartbeat and events return 400 with
+   the independently verified key and a deliberately malformed JSON body,
+   and 401 with a wrong key. GET heartbeat and events must return 405.
+   Test localhost and both TLS hosts with no redirects. Verify unrelated
+   Maxify routing. Never store a probe token or write test rows.
+5. After a live change, the controller restores the prior state on failure. The systemd
+   controller has a hard 900-second budget. Each recovery run is limited to 540 seconds. The watchdog and boot service
+   acquire the same lock after termination, cancel an outstanding archive
+   unit and restore the journaled link, unit, service and proxy. If uncertain,
+   leave activation blocked. Automatic recovery is capped at three attempts. Alert the operator and examine only protected
+   state. An authorized local operator can retry
+   `/usr/bin/python3 -I /usr/local/libexec/vedansh-control.py recover GENERATION`
+   with the generation from the pending journal. A stale generation cannot roll
+   back a completed release. Reverify ingress and service identity, resolve
+   blockers and independently reconcile the archive before reopening the gate.
+   Recovery never changes the pinned operations release, removes observations
+   or re-enables cleanup.

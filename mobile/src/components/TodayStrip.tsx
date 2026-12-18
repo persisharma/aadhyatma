@@ -217,6 +217,15 @@ export default function TodayStrip() {
         `${panchang.vara.nameEn} · ${liveTithi.nameEn} (${PAKSHA_NAMES_EN[liveTithi.paksha]})`,
       'tithi', contentByLang(lang, panchang.vara.nameHi, panchang.vara.nameEn), contentByLang(lang, PAKSHA_NAMES_HI[liveTithi.paksha], PAKSHA_NAMES_EN[liveTithi.paksha]), contentByLang(lang, liveTithi.nameHi, liveTithi.nameEn))
     : '—';
+  // On festival days the same headline carries both labels. No weekday here:
+  // the extra row would make the compact Home card taller.
+  const festivalName = festivalTitle ? contentByLang(lang, festivalTitle.hi, festivalTitle.en) : null;
+  const compactTithi = liveTithi ? contentByLang(
+    lang,
+    `${PAKSHA_NAMES_HI[liveTithi.paksha]} ${liveTithi.nameHi}`,
+    `${liveTithi.nameEn} (${PAKSHA_NAMES_EN[liveTithi.paksha]})`
+  ) : null;
+  const cardHeadline = festivalName ? `${festivalName} · ${compactTithi ?? '—'}` : headline;
 
   const chipText = pillTextStyle(lang, {
     ...typography.versePill,
@@ -509,8 +518,9 @@ export default function TodayStrip() {
         onPress={() => activateTile(openToday)}
         onPressIn={() => beginTilePress(openToday)}
         onPressOut={finishTilePress}
+        testID="home-today-card"
         accessibilityRole="button"
-        accessibilityLabel={festivalTitle ? contentByLang(lang,festivalTitle.hi,festivalTitle.en) : a11y}
+        accessibilityLabel={festivalName ? (compactTithi ? cardHeadline : festivalName) : a11y}
       >
         <View style={styles.headRow}>
           <Text style={[eyebrowTextStyle(lang, 12), { color: colors.saffronDeep }]}>
@@ -521,7 +531,8 @@ export default function TodayStrip() {
           </Text>
         </View>
         <Text
-          numberOfLines={fontScale > 1.2 ? undefined : 1}
+          testID="home-today-headline"
+          numberOfLines={festivalTitle || fontScale > 1.2 ? undefined : 1}
           style={{
             marginTop: 3,
             fontFamily: headlineFont,
@@ -530,7 +541,7 @@ export default function TodayStrip() {
             ...(lang === 'en' ? { letterSpacing: 0.3 } : null),
           }}
         >
-          {festivalTitle ? contentByLang(lang,festivalTitle.hi,festivalTitle.en) : headline}
+          {cardHeadline}
         </Text>
       </Pressable>
       {/* Reserve this row even before the deferred Panchang solve completes.

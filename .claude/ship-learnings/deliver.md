@@ -29,3 +29,17 @@ Learnings are auto-captured after each /ship run. Read before starting the phase
 **Category:** config
 **Example:** PR-B touched only TS/copy/tests/docs — no native modules. Committed without bumping app.json/APP_TOUR_VERSION (the version-sync test stays green) and without an EAS build (sim-only verification, per the EAS-quota memory). The PR description states "JS-only, OTA-compatible" so the reviewer knows it can ship over OTA on 1.5.8.
 **Resolution pattern:** For a JS-only change, say so explicitly in the commit/PR and leave versions untouched; reserve version bumps + builds for native changes.
+
+### Separate visual coverage by surface and runtime
+
+**Seen:** 1x — 2026-12-17
+**Category:** verification
+**Example:** Passing a browser chart matrix does not establish a native reader handoff or physical device performance.
+**Resolution pattern:** Record the build, actual profile, tested paths and remaining device checks in the draft.
+
+### Keep activation prerequisites visible in the draft
+
+**Seen:** 1x — 2026-12-18
+**Category:** operations
+**Example:** The boot barrier can complete with the verified backend available and a withheld proxy startup marker. The shared virtual hosts can still be offline.
+**Resolution pattern:** Require an independent outage alert and an isolated rehearsal before activation. Record the exact tested backend checkpoint separately from mobile work on a shared branch.

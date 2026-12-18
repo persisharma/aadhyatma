@@ -44,7 +44,9 @@ export const readKandaParts: KandaPartsReader = async (chapter, onPart) => {
   const parts = valmikiParts[chapter - 1];
   for (let at = 0; at < parts.length; at += READ_CONCURRENCY) {
     const batch = parts.slice(at, at + READ_CONCURRENCY);
-    const texts = await Promise.all(batch.map((part) => readValmikiPart(part.source)));
+    const texts = await Promise.all(batch.map((part, offset) =>
+      readValmikiPart(part.source, `k${chapter}_p${String(at + offset + 1).padStart(2, '0')}.txt`),
+    ));
     for (let i = 0; i < texts.length; i += 1) {
       await onPart(JSON.parse(texts[i]), batch[i]);
     }

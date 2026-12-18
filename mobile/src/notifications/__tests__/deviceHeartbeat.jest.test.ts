@@ -9,9 +9,11 @@
  */
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Platform } from 'react-native';
 import { __resetDeviceHeartbeatState, sendDeviceHeartbeat } from '../deviceHeartbeat';
 import { HEARTBEAT_FINGERPRINT_KEY, JAPAM_ALARMS_KEY } from '../deviceHeartbeatPure';
-import { INSTALL_ID_KEY, makeInstallId } from '../pushTokenPure';
+import { INSTALL_ID_KEY, deriveInstallIdFromSeed, makeInstallId } from '../pushTokenPure';
+import { defaultDurableInstallIdIO } from '../durableInstallId';
 import { getInstallId } from '../installId';
 import * as permissionState from '../permissionState';
 
@@ -129,6 +131,29 @@ test('mints a missing install id through the shared minter (Crypto UUID, never M
     expect(random).not.toHaveBeenCalled();
   } finally {
     random.mockRestore();
+  }
+});
+
+test('Android sends a newly available alias even after a same-day heartbeat', async () => {
+  const seed = 'abcdef1234567890';
+  const original = Object.getOwnPropertyDescriptor(Platform, 'OS')!;
+  Object.defineProperty(Platform, 'OS', { configurable: true, value: 'android' });
+  const readSeed = jest.spyOn(defaultDurableInstallIdIO, 'readAndroidSeed').mockReturnValue(null);
+  try {
+    await AsyncStorage.setItem(INSTALL_ID_KEY, 'vd-existing-id-value');
+    await sendDeviceHeartbeat({ now: NOW });
+    readSeed.mockReturnValue(seed);
+    await sendDeviceHeartbeat({ now: NOW });
+    await sendDeviceHeartbeat({ now: NOW });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    const payload = fetchMock.mock.calls[1][1].body;
+    expect(JSON.parse(payload)).toMatchObject({
+      installId: 'vd-existing-id-value', androidAlias: deriveInstallIdFromSeed(seed),
+    });
+    expect(payload).not.toContain(seed);
+  } finally {
+    readSeed.mockRestore();
+    Object.defineProperty(Platform, 'OS', original);
   }
 });
 

@@ -61,12 +61,17 @@ fed from the same composition `useRoutineToday` uses — best-effort, only while
 A tap deep-links to `HomeTab → RoutineToday`. Pure JS over the already-linked
 `expo-notifications` — OTA-shippable.
 
-**Completion** (`units.ts` + `useRoutineToday.ts`): an item is auto-complete when persisted
-ReadingProgress reached the unit's **last verse-page today** (per-chapter last positions are
-memoised from the verse pool — `__resetUnitsCache()` is the test seam) or, for japam, when
-UserActivity day totals show `rounds ≥ targetRounds`. `useRoutineToday()` composes
-Routine + ReadingProgress + UserActivity into `{entries, doneCount, total, hasRoutine}`;
-`doneMode` is `'manual' | 'auto' | null` (manual wins).
+**Completion** (`units.ts` and `useRoutineToday.ts`). The first final-page
+timestamp for each section and chapter lives in the local activity day's optional
+`completedReadings` map. Moving or clearing a bookmark leaves the finish intact.
+An exact chapter bookmark can still establish a same-day finish for older installs.
+The resolver preserves that finish before a restart or overwrite. Japa still uses
+daily rounds and manual routine marks retain priority.
+
+Home and Today's Practice use `withSankalps` for the same daily count. Each scheduled
+routine item and each eligible Sankalp day counts once. A final Sankalp day remains
+in both counts through local midnight. Waiting days and earlier finished vows are
+excluded. Routine reminders continue to use their own routine's rows.
 
 **UI surfaces:** internal `RoutineToday` uses the approved banner + list layout: full 2:1 R2 devotional hero, separate mala/progress strip and immediately visible daily `PracticeItemRow`s. Shared portrait rows also render within expandable Sankalp cards. `data/routine/artwork.ts` resolves all 21 deity subjects from text/japa/vidhi metadata to published R2 reader art. Read/open and offering targets are separate; manual undo and derived completion remain unchanged. Home is unchanged. Also: a `RoutineBanner` (pure view-model in
 `routineBannerView.ts`; single-line chip since #110), **Home only** — it flows in the scroll

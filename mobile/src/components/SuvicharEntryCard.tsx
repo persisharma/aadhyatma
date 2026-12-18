@@ -1,23 +1,25 @@
 import React, { useEffect, useState } from 'react';
-import { Image, Pressable, Text, View } from 'react-native';
+import { Image, Text, View } from 'react-native';
 import { useTheme } from '@/theme/ThemeContext';
-import { androidBoxShadow } from '@/theme/elevation';
 import { fontFamilies } from '@/theme/typography';
 import type { Lang } from '@/data/gita/language';
-import { meaningToken, titleFontByLang } from '@/utils/langType';
 import { contentByLang, pick } from '@/utils/localize';
 import { suvicharArtRequest, suvicharDeities } from '@/data/suvichar';
 import { suvicharPhotoArt } from '@/data/suvicharPhotoArt';
 import SuvicharPortraitImage from './SuvicharPortraitImage';
 import { suvicharVaarFor } from '@/data/suvicharVaar';
 import { peekBackgroundAsset } from '@/utils/backgroundAssetCache';
-import AppIcon from './AppIcon';
+import CompactEntryCard from './CompactEntryCard';
+import { useTodayKey } from '@/utils/useTodayKey';
 
-/** Daily Bhakti's door to the Suvichar composer; the miniature shows a named card before the tap (design.md §82).
+/** Home and Daily Bhakti's shared door to the Suvichar composer; the miniature shows a named card before the tap (design.md §82).
  * On a weekday with a card it names the day and its deity, and shows that painting once the composer has cached it. */
-export default function SuvicharEntryCard({ lang, onPress }: { lang: Lang; onPress: () => void }) {
-  const { colors, spacing, radii, typography } = useTheme();
-  const vaar = suvicharVaarFor(new Date());
+export default function SuvicharEntryCard({ lang, onPress, testID = 'open-suvichar', active = true }: {
+  lang: Lang; onPress: () => void; testID?: string; active?: boolean;
+}) {
+  const { colors } = useTheme();
+  const todayKey = useTodayKey();
+  const vaar = suvicharVaarFor(new Date(todayKey));
   const deity = vaar ? suvicharDeities.find(d => d.id === vaar.deities[0])! : null;
   const title = vaar ? pick(lang, { hi: `${vaar.hi} भेजें`, en: `Send ${vaar.en}`, gu: `${contentByLang('gu', vaar.hi, vaar.en)} મોકલો`, kn: `${contentByLang('kn', vaar.hi, vaar.en)} ಕಳುಹಿಸಿ`, mr: `${vaar.hi} पाठवा`, te: `${contentByLang('te', vaar.hi, vaar.en)} పంపండి` })
     : pick(lang, { hi: 'आज का सुविचार भेजें', en: "Send today's wish", gu: 'આજનો સુવિચાર મોકલો', kn: 'ಇಂದಿನ ಸುವಿಚಾರ ಕಳುಹಿಸಿ', mr: 'आजचा सुविचार पाठवा', te: 'ఈరోజు సువిచారం పంపండి' });
@@ -25,25 +27,27 @@ export default function SuvicharEntryCard({ lang, onPress }: { lang: Lang; onPre
     gu: `${contentByLang('gu', deity.hi, deity.en)}નું આજનું કાર્ડ, તમારા નામ સાથે`, kn: `${contentByLang('kn', deity.hi, deity.en)} ಅವರ ಇಂದಿನ ಕಾರ್ಡ್, ನಿಮ್ಮ ಹೆಸರಿನೊಂದಿಗೆ`,
     mr: `${deity.hi} यांचे आजचे कार्ड, तुमच्या नावासह`, te: `${contentByLang('te', deity.hi, deity.en)} వారి ఈరోజు కార్డ్, మీ పేరుతో` })
     : pick(lang, { hi: 'अपने नाम के साथ, परिवार और मित्रों को', en: 'With your name, to family and friends', gu: 'તમારા નામ સાથે, પરિવાર અને મિત્રોને', kn: 'ನಿಮ್ಮ ಹೆಸರಿನೊಂದಿಗೆ, ಕುಟುಂಬ ಮತ್ತು ಸ್ನೇಹಿತರಿಗೆ', mr: 'तुमच्या नावासह, कुटुंबीयांना आणि मित्रांना', te: 'మీ పేరుతో, కుటుంబానికి మరియు స్నేహితులకు' });
-  // Cache only: Daily Bhakti never downloads a master for this decoration.
+  // Cache only: neither entry surface downloads a master for this decoration.
   const request = deity ? suvicharArtRequest(deity.id, 'mandir-jharokha') : null;
   const portrait = deity ? suvicharPhotoArt(deity.id) : null;
-  const [art, setArt] = useState<string | null>(null);
+  const artKey = request?.remoteUrl;
+  const [cachedArt, setCachedArt] = useState<{ key: string; uri: string } | null>(null);
+  // A weekday change must not momentarily show the previous deity's painting.
+  const art = cachedArt?.key === artKey ? cachedArt?.uri : null;
+  const clearArt = () => setCachedArt(current => current?.key === artKey ? null : current);
   useEffect(() => {
-    let active = true;
-    setArt(null);
-    if (request) void peekBackgroundAsset(request).then(uri => { if (active) setArt(uri); });
-    return () => { active = false; };
-  }, [request?.remoteUrl]); // eslint-disable-line react-hooks/exhaustive-deps
-  return <Pressable testID="open-suvichar" accessibilityRole="button" accessibilityLabel={`${title}. ${detail}`} onPress={onPress}
-    style={({ pressed }) => [{ width: '100%', maxWidth: 540, minHeight: 72, flexDirection: 'row', alignItems: 'center', gap: spacing.md,
-      paddingVertical: spacing.md, paddingLeft: spacing.lg, paddingRight: spacing.md, marginBottom: spacing.md, borderRadius: radii.md,
-      borderWidth: 1, borderColor: colors.cardActiveBorder, backgroundColor: colors.cardActiveFrom,
-      shadowColor: colors.saffronDeep, shadowOpacity: 0.08, shadowRadius: 8, shadowOffset: { width: 0, height: 2 },
-      ...androidBoxShadow(2, 8, 'rgba(138, 62, 11, 0.08)') }, pressed && { opacity: 0.85 }]}>
+    let current = true;
+    // Home refocus rechecks the disk after the composer has cached its artwork.
+    if (active && request && artKey) void peekBackgroundAsset(request).then(uri => {
+      if (current) setCachedArt(uri ? { key: artKey, uri } : null);
+    }).catch(() => { if (current) setCachedArt(null); });
+    return () => { current = false; };
+  }, [active, artKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  return <CompactEntryCard lang={lang} title={title} detail={detail} testID={testID} onPress={onPress}
+    accessibilityLabel={`${title}. ${detail}`}>
     <View accessible={false} importantForAccessibility="no-hide-descendants" style={{ width: 46, height: 60, borderRadius: 6, borderWidth: 1,
       borderColor: colors.gold, backgroundColor: colors.parchmentSoft, overflow: 'hidden', transform: [{ rotate: '-4deg' }] }}>
-      {art ? portrait ? <SuvicharPortraitImage testID="open-suvichar-art" portrait={portrait} uri={art} width={44} height={58} onError={() => setArt(null)} /> : <Image testID="open-suvichar-art" source={{ uri: art }} resizeMode="cover" style={{ width: '100%', height: '100%' }} onError={() => setArt(null)} /> : <>
+      {art ? portrait ? <SuvicharPortraitImage testID="open-suvichar-art" portrait={portrait} uri={art} width={44} height={58} onError={clearArt} /> : <Image testID="open-suvichar-art" source={{ uri: art }} resizeMode="cover" style={{ width: '100%', height: '100%' }} onError={clearArt} /> : <>
         <View style={{ height: 32, backgroundColor: colors.cardThumbActiveTo, alignItems: 'center', justifyContent: 'center' }}>
           <Text allowFontScaling={false} style={{ fontFamily: fontFamilies.devanagariBold, fontSize: 16, lineHeight: 24, color: colors.saffronDeep }}>ॐ</Text>
         </View>
@@ -54,12 +58,5 @@ export default function SuvicharEntryCard({ lang, onPress }: { lang: Lang; onPre
         </View>
       </>}
     </View>
-    <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
-      <Text style={{ fontFamily: titleFontByLang(lang), fontSize: typography.readerTitle.fontSize, lineHeight: typography.readerTitle.fontSize * 1.5, color: colors.ink }}>{title}</Text>
-      <Text style={{ fontFamily: meaningToken(lang, typography).fontFamily, fontSize: typography.listingEyebrow.fontSize, lineHeight: typography.listingEyebrow.lineHeight, color: colors.inkMuted }}>{detail}</Text>
-    </View>
-    <View style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: colors.saffronDeep, alignItems: 'center', justifyContent: 'center' }}>
-      <AppIcon name="next" size={18} color={colors.parchmentSoft} />
-    </View>
-  </Pressable>;
+  </CompactEntryCard>;
 }

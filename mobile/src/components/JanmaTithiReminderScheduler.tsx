@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AppState, type AppStateStatus } from 'react-native';
 import { useNotificationPreferences } from '@/contexts/NotificationPreferencesContext';
 import { useGitaLanguage } from '@/data/gita/language';
-import { personLabel } from '@/components/PersonChips';
+import { personLabel } from '@/panchang/birthProfiles';
 import { useJanmaPrefs, useJanmaTithiPeople } from '@/panchang/useJanmaTithi';
 import { tithiRuleLabel } from '@/panchang/pitruSmaran';
 import { ensureOccurrencesAsync, hydrateSmaranSolves, persistSmaranSolves } from '@/panchang/pitruSmaranSolves';

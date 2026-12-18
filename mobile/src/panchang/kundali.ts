@@ -1,14 +1,15 @@
+import { segmentIndex } from './zodiacSegments';
 import {
   Body,
   Ecliptic,
-  EclipticGeoMoon,
+  e_tilt,
   GeoVector,
   MakeTime,
   SiderealTime,
-  SunPosition,
 } from 'astronomy-engine';
 
-import { getAyanamsa } from './engine';
+import { getSiderealMoonLng, getSiderealSunLng } from './engine';
+import { apparentLahiri, meanLahiri } from './lahiri';
 import { NAKSHATRA_NAMES_HI, RASHI_NAMES_HI, RASHI_NAMES_EN } from './names';
 
 export type Graha =
@@ -76,7 +77,7 @@ export type KundaliChart = {
   vimshottari: readonly DashaPeriod[];
 };
 
-export type KundaliResultTab = 'overview' | 'chart' | 'grahas' | 'dasha';
+export type KundaliResultTab = 'overview' | 'chart' | 'grahas' | 'dasha' | 'gochar';
 
 export type KundaliInsight = {
   id: 'lagna' | 'moon' | 'dasha';
@@ -243,28 +244,6 @@ function julianCenturies(date: Date): number {
   return (julianDay(date) - 2_451_545) / 36_525;
 }
 
-function decimalYear(date: Date): number {
-  const year = date.getUTCFullYear();
-  const start = Date.UTC(year, 0, 1);
-  const end = Date.UTC(year + 1, 0, 1);
-  return year + (date.getTime() - start) / (end - start);
-}
-
-function ayanamsaAt(date: Date): number {
-  return getAyanamsa(decimalYear(date));
-}
-
-function tropicalPlanetLongitude(graha: Graha, date: Date): number {
-  const astroTime = MakeTime(date);
-  if (graha === 'sun') return SunPosition(astroTime).elon;
-  if (graha === 'moon') return EclipticGeoMoon(astroTime).lon;
-  const body = BODY_BY_GRAHA[graha];
-  if (!body) {
-    throw new Error(`${graha} does not use a classical-planet ephemeris`);
-  }
-  return Ecliptic(GeoVector(body, astroTime, true)).elon;
-}
-
 /**
  * Mean ascending lunar node, tropical ecliptic longitude of date.
  * Meeus polynomial, adequate well beyond the India/IST v1 date range.
@@ -281,14 +260,16 @@ function tropicalMeanRahuLongitude(date: Date): number {
 
 export function getSiderealPlanetLongitude(graha: Graha, date: Date): number {
   if (!Number.isFinite(date.getTime())) throw new Error('Invalid date');
-  const ayanamsa = ayanamsaAt(date);
-  if (graha === 'rahu') {
-    return normalizeDegrees(tropicalMeanRahuLongitude(date) - ayanamsa);
+  if (graha === 'sun') return getSiderealSunLng(date);
+  if (graha === 'moon') return getSiderealMoonLng(date);
+  const time = MakeTime(date);
+  if (graha === 'rahu' || graha === 'ketu') {
+    const rahu = tropicalMeanRahuLongitude(date) - meanLahiri(time);
+    return normalizeDegrees(rahu + (graha === 'ketu' ? 180 : 0));
   }
-  if (graha === 'ketu') {
-    return normalizeDegrees(tropicalMeanRahuLongitude(date) - ayanamsa + 180);
-  }
-  return normalizeDegrees(tropicalPlanetLongitude(graha, date) - ayanamsa);
+  const body = BODY_BY_GRAHA[graha];
+  if (!body) throw new Error(`${graha} does not use a classical-planet ephemeris`);
+  return normalizeDegrees(Ecliptic(GeoVector(body, time, true)).elon - apparentLahiri(time));
 }
 
 export function isRetrograde(graha: Graha, date: Date): boolean {
@@ -297,14 +278,6 @@ export function isRetrograde(graha: Graha, date: Date): boolean {
   const before = getSiderealPlanetLongitude(graha, new Date(date.getTime() - DAY_MS / 2));
   const after = getSiderealPlanetLongitude(graha, new Date(date.getTime() + DAY_MS / 2));
   return signedAngularDifference(after, before) < 0;
-}
-
-function meanObliquity(date: Date): number {
-  const t = julianCenturies(date);
-  return 23.43929111
-    - 0.013004167 * t
-    - 0.000000164 * t * t
-    + 0.000000504 * t * t * t;
 }
 
 type HorizonSample = { altitudeSine: number; hourAngle: number };
@@ -340,14 +313,15 @@ function eclipticHorizonSample(
  * instead of a 360-step coarse scan. `lagnaSweep.ts` evaluates this ~200×/day.
  */
 export function ascendantSiderealLongitude(date: Date, latitude: number, longitude: number): number {
-  const theta = normalizeDegrees(SiderealTime(date) * 15 + longitude) * DEG; // RAMC
-  const epsilon = meanObliquity(date) * DEG;
+  const time = MakeTime(date);
+  const theta = normalizeDegrees(SiderealTime(time) * 15 + longitude) * DEG; // RAMC
+  const epsilon = e_tilt(time).tobl * DEG;
   const phi = latitude * DEG;
   const lambda = Math.atan2(
     Math.cos(theta),
     -(Math.sin(theta) * Math.cos(epsilon) + Math.tan(phi) * Math.sin(epsilon))
   );
-  return normalizeDegrees(lambda / DEG - ayanamsaAt(date));
+  return normalizeDegrees(lambda / DEG - apparentLahiri(time));
 }
 
 /**
@@ -356,10 +330,11 @@ export function ascendantSiderealLongitude(date: Date, latitude: number, longitu
  */
 export function computeLagna(input: KundaliInput): number {
   validateKundaliInput(input);
+  const time = MakeTime(input.date);
   const localSiderealDegrees = normalizeDegrees(
-    SiderealTime(input.date) * 15 + input.longitude
+    SiderealTime(time) * 15 + input.longitude
   );
-  const obliquity = meanObliquity(input.date);
+  const obliquity = e_tilt(time).tobl;
   const roots: number[] = [];
 
   for (let degree = 0; degree < 360; degree += 1) {
@@ -406,7 +381,7 @@ export function computeLagna(input: KundaliInput): number {
     ).hourAngle < 0
   );
   if (rising === undefined) throw new Error('Unable to resolve Lagna');
-  return normalizeDegrees(rising - ayanamsaAt(input.date));
+  return normalizeDegrees(rising - apparentLahiri(time));
 }
 
 export function computeWholeSignHouses(lagnaRashiIndex: number): readonly number[] {
@@ -427,15 +402,15 @@ export function computeGrahaPositions(
   validateKundaliInput(input);
   return GRAHA_ORDER.map((graha) => {
     const siderealLongitude = getSiderealPlanetLongitude(graha, input.date);
-    const rashiIndex = Math.floor(siderealLongitude / 30) % 12;
-    const nakshatraIndex = Math.floor(siderealLongitude / NAKSHATRA_SPAN) % 27;
+    const rashiIndex = segmentIndex(siderealLongitude, 'rashi');
+    const nakshatraIndex = segmentIndex(siderealLongitude, 'nakshatra');
     return {
       graha,
       siderealLongitude,
       rashiIndex,
       degreeInRashi: siderealLongitude % 30,
       nakshatraIndex,
-      pada: Math.min(4, Math.floor((siderealLongitude % NAKSHATRA_SPAN) / PADA_SPAN) + 1),
+      pada: segmentIndex(siderealLongitude, 'pada') % 4 + 1,
       house: houseForRashi(rashiIndex, lagnaRashiIndex),
       retrograde: isRetrograde(graha, input.date),
     };
@@ -468,9 +443,9 @@ export function computeVimshottariDasha(
   if (!Number.isFinite(moonLongitude)) throw new Error('Invalid Moon longitude');
   if (!Number.isFinite(birthDate.getTime())) throw new Error('Invalid birth date');
   const moon = normalizeDegrees(moonLongitude);
-  const nakshatraIndex = Math.floor(moon / NAKSHATRA_SPAN) % 27;
+  const nakshatraIndex = segmentIndex(moon, 'nakshatra');
   const firstLord = DASHA_ORDER[nakshatraIndex % DASHA_ORDER.length];
-  const fractionElapsed = (moon % NAKSHATRA_SPAN) / NAKSHATRA_SPAN;
+  const fractionElapsed = (moon - nakshatraIndex * 360 / 27) / NAKSHATRA_SPAN;
   let cursor = birthDate.getTime() - yearsToMs(DASHA_YEARS[firstLord] * fractionElapsed);
   const firstIndex = DASHA_ORDER.indexOf(firstLord);
 
@@ -490,13 +465,13 @@ export function computeVimshottariDasha(
 export function computeKundali(input: KundaliInput): KundaliChart {
   validateKundaliInput(input);
   const lagnaLongitude = computeLagna(input);
-  const lagnaRashiIndex = Math.floor(lagnaLongitude / 30) % 12;
+  const lagnaRashiIndex = segmentIndex(lagnaLongitude, 'rashi');
   const grahas = computeGrahaPositions(input, lagnaRashiIndex);
   const moon = grahas.find((position) => position.graha === 'moon');
   if (!moon) throw new Error('Moon position is required');
   return {
     input: { ...input, date: new Date(input.date.getTime()) },
-    ayanamsa: ayanamsaAt(input.date),
+    ayanamsa: meanLahiri(MakeTime(input.date)),
     lagnaLongitude,
     lagnaRashiIndex,
     houses: computeWholeSignHouses(lagnaRashiIndex),
@@ -646,7 +621,7 @@ export function computeRashiTransits(date: Date, rashiIndex: number) {
   const anchor = indiaDayAnchor(date);
   const transits = GRAHA_ORDER.map((graha) => {
     const longitude = getSiderealPlanetLongitude(graha, anchor);
-    const transitRashi = Math.floor(longitude / 30) % 12;
+    const transitRashi = segmentIndex(longitude, 'rashi');
     const house = houseForRashi(transitRashi, rashiIndex);
     const supportive = TRANSIT_SUPPORT_HOUSES[graha].includes(house);
     return { graha, house, supportive, transitRashi };

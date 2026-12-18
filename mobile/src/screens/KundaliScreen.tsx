@@ -1,3 +1,4 @@
+import { kundaliViewKey } from '@/panchang/kundaliTools';
 import AppIcon from '@/components/AppIcon';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -6,6 +7,7 @@ import {
   FlatList,
   Keyboard,
   Modal,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -15,11 +17,19 @@ import {
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useIsFocused } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import CalendarDatePicker from '@/components/CalendarDatePicker';
 import BirthTimeDialog from '@/components/BirthTimeDialog';
+import { BirthTools } from '@/components/KundaliBirthTools';
+import { ChartPeopleSheet, ReadingFocus, GrahaList } from '@/components/KundaliReadings';
+import { DashaSummary, GocharTeaser, KundaliGochar, TransitDetails } from '@/components/KundaliGochar';
+import { KundaliChartViews } from '@/components/KundaliChartViews';
+import { useJyotishNow } from '@/panchang/useJyotishNow';
+import { ageBandAt } from '@/panchang/kundaliBasis';
+import { grahaReadingsApproved } from '@/panchang/grahaReadingContent';
+import type { ChartOrigin } from '@/panchang/kundaliViews';
 import KundaliOverview from '@/components/KundaliOverview';
 import TextField from '@/components/TextField';
 import JyotishPracticeCard from '@/components/JyotishPracticeCard';
@@ -43,9 +53,6 @@ import {
   GRAHA_NAMES_EN,
   GRAHA_NAMES_HI,
   getCurrentDasha,
-  RASHI_NAMES_EN,
-  RASHI_NAMES_HI,
-  RASHI_NAMES_WESTERN,
   type Graha,
   type DashaLord,
   type KundaliChart,
@@ -92,6 +99,7 @@ const RESULT_TABS: { id: KundaliResultTab; hi: string; en: string }[] = [
   { id: 'chart', hi: 'कुंडली', en: 'Chart' },
   { id: 'grahas', hi: 'ग्रह', en: 'Grahas' },
   { id: 'dasha', hi: 'दशा', en: 'Dasha' },
+  { id: 'gochar', hi: 'गोचर', en: 'Gochar' },
 ];
 
 const EMPTY_PROFILE: BirthProfile = {
@@ -111,6 +119,33 @@ function formatPeriodDate(date: Date): string {
   }).format(date);
 }
 
+// Keep the selected tab visible after an in-page link, a profile change or
+// a resize. Measure native labels instead of guessing widths by language.
+// No scroll listener or per-frame React state is needed.
+function useResultTabScroll(active: KundaliResultTab) {
+  const ref = useRef<ScrollView>(null);
+  const viewport = useRef(0);
+  const content = useRef(0);
+  const positions = useRef<Partial<Record<KundaliResultTab, { x: number; width: number }>>>({});
+  const reveal = React.useCallback(() => {
+    const item = positions.current[active];
+    if (!item || !viewport.current || !content.current) return;
+    const centre = item.x + (item.width - viewport.current) / 2;
+    const x = Math.max(0, Math.min(centre, content.current - viewport.current));
+    ref.current?.scrollTo({ x, animated: false });
+  }, [active]);
+  React.useLayoutEffect(reveal, [reveal]);
+  return {
+    ref,
+    resize(width: number) { viewport.current = width; reveal(); },
+    measureContent(width: number) { content.current = width; reveal(); },
+    measure(id: KundaliResultTab, layout: { x: number; width: number }) {
+      positions.current[id] = layout;
+      if (id === active) reveal();
+    },
+  };
+}
+
 function formatBirthTime(value: string): string {
   const [hour, minute] = value.split(':').map(Number);
   return `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
@@ -126,6 +161,8 @@ export default function KundaliScreen({ navigation, route }: Props) {
   const { colors, typography, spacing, radii, elevation } = useTheme();
   const { lang } = useGitaLanguage();
   const rootNav = useNavigation<any>();
+  const { width, fontScale } = useWindowDimensions();
+  const stackHeaderActions = width / fontScale < 350;
   const {
     profile,
     chart,
@@ -139,6 +176,8 @@ export default function KundaliScreen({ navigation, route }: Props) {
     selectPerson,
     addPerson,
   } = useKundali();
+  const now = useJyotishNow(chart);
+  const city = profile && birthCity(profile);
   const [draft, setDraft] = useState<BirthProfile>(EMPTY_PROFILE);
   const [errors, setErrors] = useState<BirthProfileErrors>({});
   const [editing, setEditing] = useState(true);
@@ -149,7 +188,20 @@ export default function KundaliScreen({ navigation, route }: Props) {
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState('');
   const [activeTab, setActiveTab] = useState<KundaliResultTab>('overview');
+  useEffect(() => {
+    if (route.params?.showGrahas) {
+      setActiveTab('grahas');
+      navigation.setParams({showGrahas: undefined});
+    }
+  }, [navigation,route.params?.showGrahas]);
   const [cityPickerVisible, setCityPickerVisible] = useState(false);
+  const [choosingPerson, setChoosingPerson] = useState(false);
+  const [switchingPerson, setSwitchingPerson] = useState(false);
+  const chartCaption = (person: BirthProfile, includeDate = true) => {
+    const place = birthCity(person);
+    return [includeDate && birthDateText(person.date, lang), formatBirthTime(person.time),
+      place && contentByLang(lang, place.nameHi, place.nameEn)].filter(Boolean).join(' · ');
+  };
   const [shareVisible, setShareVisible] = useState(false);
   const openInEditMode = useRef(route.params?.editing === true);
   const contentScrollRef = useRef<ScrollView>(null);
@@ -254,14 +306,20 @@ export default function KundaliScreen({ navigation, route }: Props) {
   };
 
   const handleSelectPerson = async (id: string) => {
-    if (id === activeId && !creating) return;
-    setCreating(false);
-    setErrors({});
+    if (switchingPerson) return;
     setSaveError('');
-    setActiveTab('overview');
-    setEditing(false);
+    if (id === activeId && !creating) {
+      if (chart && !editing) setChoosingPerson(true);
+      return;
+    }
+    setSwitchingPerson(true);
     try {
       await selectPerson(id);
+      setChoosingPerson(false);
+      setCreating(false);
+      setErrors({});
+      setActiveTab('overview');
+      setEditing(false);
     } catch {
       setSaveError(
         contentByLang(
@@ -270,6 +328,8 @@ export default function KundaliScreen({ navigation, route }: Props) {
           'The person could not be switched. Please try again.'
         )
       );
+    } finally {
+      setSwitchingPerson(false);
     }
   };
 
@@ -332,7 +392,7 @@ export default function KundaliScreen({ navigation, route }: Props) {
         style={StyleSheet.absoluteFill}
       />
       <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
-        <View style={[styles.topBar, { paddingHorizontal: spacing.xxl }]}>
+        <View style={[styles.topBar, { paddingHorizontal: 18 }]}>
           <Pressable
             onPress={() => navigation.goBack()}
             accessibilityRole="button"
@@ -350,18 +410,18 @@ export default function KundaliScreen({ navigation, route }: Props) {
             <Text
               style={{
                 color: colors.ink,
-                fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily),
-                fontSize: 18,
+                fontFamily: lang === 'en' ? fontFamilies.latinBold : scriptTitleFont(lang, typography.readerTitle.fontFamily),
+                fontSize: lang === 'en' ? 21 : 19,
               }}
             >
               {contentByLang(lang, 'जन्म कुंडली', 'Birth Kundali')}
             </Text>
             <Text style={[styles.caption, { color: colors.inkMuted }]}>
-              {contentByLang(lang, 'लाहिरी · पूर्ण राशि भाव · IST', 'Lahiri · Whole-sign houses · IST')}
+              {contentByLang(lang, 'लाहिरी · पूर्ण राशि भाव · IST', 'Lahiri · Whole signs · IST')}
             </Text>
           </View>
-          {chart && profile && !editing && !creating ? (
-            <View style={styles.headerActions}>
+          {chart && profile && !editing && !creating && activeTab !== 'gochar' ? (
+            <View style={[styles.headerActions, stackHeaderActions && styles.stackedActions]}>
               <Pressable
                 onPress={() => setShareVisible(true)}
                 accessibilityRole="button"
@@ -377,15 +437,15 @@ export default function KundaliScreen({ navigation, route }: Props) {
                 ]}
               >
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
-                <AppIcon name="share" size={15} />
-                <Text style={[styles.shareText, { color: colors.saffronDeep }]}>{contentByLang(lang, 'साझा करें', 'Share')}</Text>
-              </View>
+                  <AppIcon name="share" size={15} />
+                  <Text style={[styles.shareText, { color: colors.saffronDeep }]}>{contentByLang(lang, 'साझा करें', 'Share')}</Text>
+                </View>
               </Pressable>
               <Pressable
                 onPress={() => setEditing(true)}
                 accessibilityRole="button"
                 accessibilityLabel="Edit birth details"
-                hitSlop={10}
+                style={styles.editButton}
               >
                 <Text style={[styles.actionText, { color: colors.saffronDeep }]}>
                   {contentByLang(lang, 'बदलें', 'Edit')}
@@ -406,7 +466,7 @@ export default function KundaliScreen({ navigation, route }: Props) {
             ref={contentScrollRef}
             contentContainerStyle={[
               styles.scroll,
-              { paddingHorizontal: spacing.xxl, paddingBottom: spacing.xxl * 2 },
+              { paddingHorizontal: !editing && !creating && chart ? 18 : spacing.xxl, paddingBottom: spacing.xxl * 2 },
             ]}
             keyboardShouldPersistTaps="handled"
             keyboardDismissMode="on-drag"
@@ -417,6 +477,9 @@ export default function KundaliScreen({ navigation, route }: Props) {
                 first person's own chart (design.md §51a). */}
             <PersonChips
               people={people}
+              chartCaption={!editing && !creating && profile && city && chart
+                ? chartCaption(profile)
+                : undefined}
               activeId={creating ? null : activeId}
               lang={lang}
               onSelect={handleSelectPerson}
@@ -429,6 +492,11 @@ export default function KundaliScreen({ navigation, route }: Props) {
               fullMessageHi={`${MAX_PEOPLE} लोग तक सहेजे जा सकते हैं। नया जोड़ने के लिए किसी को हटाएँ।`}
               fullMessageEn={`Up to ${MAX_PEOPLE} people can be saved. Remove someone to add another.`}
             />
+            {saveError && !editing && !creating && !choosingPerson ? (
+              <Text accessibilityRole="alert" style={[styles.caption, { color: colors.saffronDeep }]}>
+                {saveError}
+              </Text>
+            ) : null}
             {loadState === 'error' && !editing ? (
               <JyotishStateCard
                 kind="error"
@@ -466,7 +534,10 @@ export default function KundaliScreen({ navigation, route }: Props) {
             ) : (
               <KundaliResult
                 chart={chart}
-                profile={profile!}
+                key={kundaliViewKey(activeId, chart, now)}
+                now={now}
+                onTool={view => { if (activeId) navigation.push('KundaliDetail', {personId:activeId,view}); }}
+                onDetail={(view,graha) => { if (activeId) navigation.push('KundaliDetail', {personId:activeId,view,graha}); }}
                 activeTab={activeTab}
                 lang={lang}
                 onChangeTab={handleTabChange}
@@ -501,7 +572,12 @@ export default function KundaliScreen({ navigation, route }: Props) {
           setCityPickerVisible(false);
         }}
       />
-      {chart && profile && (
+      {choosingPerson && activeId && chart && !editing && !creating && (
+        <ChartPeopleSheet people={people} activeId={activeId} caption={chartCaption}
+          onSelect={handleSelectPerson} error={saveError} switching={switchingPerson}
+          close={() => setChoosingPerson(false)} />
+      )}
+      {chart && profile && activeTab !== 'gochar' && (
         <JyotishShareSheet
           visible={shareVisible}
           lang={lang}
@@ -840,7 +916,9 @@ function FieldLabel({
 
 function KundaliResult({
   chart,
-  profile,
+  now,
+  onTool,
+  onDetail,
   activeTab,
   lang,
   onChangeTab,
@@ -856,7 +934,9 @@ function KundaliResult({
   elevation,
 }: {
   chart: KundaliChart;
-  profile: BirthProfile;
+  now: Date;
+  onTool: (view: 'time' | 'naam') => void;
+  onDetail: (view: 'practice' | 'graha' | 'why', graha: Graha) => void;
   activeTab: KundaliResultTab;
   lang: Lang;
   onChangeTab: (tab: KundaliResultTab) => void;
@@ -876,6 +956,7 @@ function KundaliResult({
   const { factor } = useFontScale();
   const { width, fontScale } = useWindowDimensions();
   const compact = width < 360 || factor > 1 || fontScale > 1.2;
+  const tabs = useResultTabScroll(activeTab);
   const resultStyles = useMemo(() => Object.fromEntries(Object.entries(styles).map(([key, value]) => {
     const item: Record<string, unknown> = { ...StyleSheet.flatten(value) };
     if ('fontSize' in item && typeof item.fontSize === 'number') item.fontSize *= factor;
@@ -886,8 +967,37 @@ function KundaliResult({
     }
     return [key, item];
   })) as typeof styles, [factor, lang]);
-  const city = birthCity(profile)!;
-  const now = new Date();
+  const focused = useIsFocused();
+  const adult = ageBandAt(chart, now) === 'adult';
+  const readings = adult && grahaReadingsApproved();
+  const [origin, setOrigin] = useState<ChartOrigin>('lagna');
+  const [overlay, setOverlay] = useState(false);
+  const [layout, setLayout] = useState<'north' | 'south' | 'list'>('north');
+  const [house, setHouse] = useState<number | null>(null);
+  const [transit, setTransit] = useState<{ graha: Graha; house: number | null } | null>(null);
+  const onPractice = (graha: Graha) => { if (readings) onDetail('practice',graha); };
+  const [closing, setClosing] = useState(false);
+  const [allTransits, setAllTransits] = useState(false);
+  const onTransit = (graha: Graha, fromHouse?: number) => {
+    setClosing(false);
+    setTransit({graha, house:fromHouse ?? null});
+    setHouse(null);
+  };
+  const restoreAfterDismiss = () => {
+    setHouse(transit?.house ?? null);
+    setTransit(null);
+    setClosing(false);
+  };
+  const switchTab = (tab: KundaliResultTab, seeAll = false) => {
+    if (tab !== activeTab) {
+      setHouse(null);
+      setClosing(false);
+      setTransit(null);
+      setAllTransits(seeAll);
+      if (tab === 'chart') setLayout('north');
+      onChangeTab(tab);
+    }
+  };
   const currentDasha = getCurrentDasha(chart, now);
   const periods = useMemo(() => {
     if (lang === 'hi' || lang === 'en' || activeTab !== 'dasha') return;
@@ -914,88 +1024,51 @@ function KundaliResult({
     : [];
   return (
     <>
-      <View
-        style={[
-          resultStyles.resultHeader,
-          compact && { flexDirection: 'column', alignItems: 'stretch' },
-          { backgroundColor: colors.parchmentSoft, borderColor: colors.divider, borderRadius: radii.lg },
-          elevation.card,
-        ]}
-      >
-        <View style={compact ? undefined : { flex: 1 }}>
-          <Text
-            accessibilityLabel={lang === 'hi' || lang === 'en' ? 'Kundali result' : contentByLang(lang, 'जन्म कुंडली', 'Birth Kundali')}
-            style={{
-              color: colors.ink,
-              fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily),
-              fontSize: 20 * factor,
-            }}
-          >
-            {profile.name || contentByLang(lang, 'जन्म कुंडली', 'Birth Kundali')}
-          </Text>
-          <Text style={[resultStyles.caption, { color: colors.inkMuted, marginTop: 4 }]}>
-            {birthDateText(profile.date, lang)} · {formatBirthTime(profile.time)} ·{' '}
-            {contentByLang(lang, city.nameHi, city.nameEn)}
-          </Text>
-        </View>
-        <View style={[resultStyles.lagnaPill, compact && { flexDirection: 'row', flexWrap: 'wrap', gap: 8 }, { backgroundColor: colors.saffronTint, borderRadius: radii.pill }]}>
-          <Text style={[resultStyles.lagnaLabel, { color: colors.saffronDeep }]}>
-            {contentByLang(lang, 'लग्न', 'Lagna')}
-          </Text>
-          <Text style={[resultStyles.lagnaValue, { color: colors.ink }]}>
-            {contentByLang(
-              lang,
-              RASHI_NAMES_HI[chart.lagnaRashiIndex],
-              RASHI_NAMES_EN[chart.lagnaRashiIndex]
-            )}
-          </Text>
-          <Text style={[resultStyles.lagnaTranslation, { color: colors.inkMuted }]}>
-            {lang === 'en'
-              ? RASHI_NAMES_WESTERN[chart.lagnaRashiIndex]
-              : RASHI_NAMES_EN[chart.lagnaRashiIndex]}
-          </Text>
-        </View>
-      </View>
-
-      <View
-        accessibilityRole="tablist"
-        style={[
-          resultStyles.resultTabs,
-          compact && { flexWrap: 'wrap', gap: 4 },
-          { backgroundColor: colors.parchmentSoft, borderColor: colors.divider, borderRadius: compact ? radii.lg : radii.pill },
-        ]}
-      >
-        {RESULT_TABS.map((tab) => {
-          const selected = activeTab === tab.id;
-          return (
-            <Pressable
-              key={tab.id}
-              testID={`kundali-tab-${tab.id}`}
-              onPress={() => onChangeTab(tab.id)}
-              accessibilityRole="tab"
-              accessibilityState={{ selected }}
-              accessibilityLabel={lang === 'hi' || lang === 'en' ? `${tab.en} tab` : contentByLang(lang, tab.hi, tab.en)}
-              style={[
-                resultStyles.resultTab,
-                compact && { flexBasis: '48%', flexGrow: 1, flexShrink: 0 },
-                selected && { backgroundColor: colors.saffronTint, borderRadius: radii.pill },
-              ]}
-            >
-              <Text style={[resultStyles.resultTabText, { color: selected ? colors.saffronDeep : colors.inkMuted }]}>
-                {contentByLang(lang, tab.hi, tab.en)}
-              </Text>
-            </Pressable>
-          );
-        })}
+      <View style={[resultStyles.resultTabs, {
+        backgroundColor: colors.parchmentSoft, borderColor: colors.divider, borderRadius: radii.pill,
+      }]}>
+        <ScrollView
+          ref={tabs.ref}
+          testID="kundali-result-tabs"
+          accessibilityRole="tablist"
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+          contentContainerStyle={styles.tabRow}
+          onLayout={event => tabs.resize(event.nativeEvent.layout.width)}
+          onContentSizeChange={tabs.measureContent}
+        >
+          {RESULT_TABS.map((tab) => {
+            const selected = activeTab === tab.id;
+            return (
+              <Pressable
+                key={tab.id}
+                testID={`kundali-tab-${tab.id}`}
+                onLayout={event => tabs.measure(tab.id, event.nativeEvent.layout)}
+                onPress={() => switchTab(tab.id)}
+                accessibilityRole="tab"
+                accessibilityState={{ selected }}
+                accessibilityLabel={lang === 'hi' || lang === 'en' ? `${tab.en} tab` : contentByLang(lang, tab.hi, tab.en)}
+                style={[
+                  resultStyles.resultTab,
+                  selected && { backgroundColor: colors.saffronTint, borderRadius: radii.pill },
+                ]}
+              >
+                <Text style={[resultStyles.resultTabText, { color: selected ? colors.saffronDeep : colors.inkMuted }]}>
+                  {contentByLang(lang, tab.hi, tab.en)}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </ScrollView>
       </View>
 
       {activeTab === 'overview' && (
         <View>
-          <KundaliOverview
-            chart={chart}
-            at={new Date()}
-            onOpenTab={onChangeTab}
-          />
+          {adult && <GocharTeaser chart={chart} at={now} onPress={() => switchTab('gochar')} />}
+          {readings && <ReadingFocus chart={chart} at={now} onWhy={g => onDetail('why',g)} onPractice={onPractice} />}
+          <KundaliOverview chart={chart} at={now} onOpenTab={switchTab} />
+          <BirthTools chart={chart} open={onTool} />
           <Pressable
             onPress={onOpenReport}
             accessibilityRole="button"
@@ -1040,11 +1113,39 @@ function KundaliResult({
           </Pressable>
         </View>
       )}
-      {(activeTab === 'chart' || activeTab === 'grahas') && (
-        <KundaliExplorer key={activeTab} chart={chart} mode={activeTab} onReference={onOpenGrahaReference} />
+      {activeTab === 'chart' && (
+        <KundaliChartViews focused={focused} chart={chart} at={now} origin={origin} onOrigin={setOrigin}
+          overlay={overlay} onOverlay={setOverlay} layout={layout} onLayout={setLayout}
+          house={house} onHouse={setHouse} onGochar={(all?: boolean) => switchTab('gochar', all)}
+          onReading={graha => onDetail('graha', graha)} onTransit={onTransit} onReference={onOpenGrahaReference} />
+      )}
+      {activeTab === 'grahas' && (readings
+        ? <GrahaList chart={chart} at={now} onGraha={g => onDetail('graha',g)} />
+        : <KundaliExplorer chart={chart} mode="grahas" onReference={onOpenGrahaReference} />
+      )}
+      {activeTab === 'gochar' && (
+        <KundaliGochar chart={chart} at={now} initialView={allTransits ? 'grahas' : 'today'} onChart={fromMoon => {
+          if (fromMoon) setOrigin('moon');
+          setOverlay(true);
+          switchTab('chart');
+        }} onDasha={() => switchTab('dasha')} onPractice={onPractice} onTransit={onTransit} />
+      )}
+      {(focused || closing) && transit && (
+        <TransitDetails chart={chart} at={now} graha={transit.graha} onPractice={onPractice}
+          visible={!closing} onDismiss={closing ? restoreAfterDismiss : undefined} onClose={() => {
+            if (Platform.OS === 'ios' && transit.house !== null) setClosing(true);
+            else restoreAfterDismiss();
+          }} />
       )}
       {activeTab === 'dasha' && (
         <View>
+          {currentDasha && (
+            <DashaSummary
+              current={currentDasha}
+              onLord={graha => readings ? onDetail('graha', graha) : onOpenGrahaReference(graha)}
+              onGochar={() => switchTab('gochar')}
+            />
+          )}
           <SectionIntro
             hi="विम्शोत्तरी दशा"
             en="Vimshottari Dasha"
@@ -1206,7 +1307,7 @@ function KundaliResult({
               </View>
             </View>
           )}
-          {currentDasha && (() => {
+          {adult && currentDasha && (() => {
             // The Mahadasha lord's beej mantra — its GRAHA_UPAY text — on the
             // japam counter. Outside the grouped card so it stays a button.
             const beej = library.find((entry) => entry.id === GRAHA_BEEJ_JAPA_ID[currentDasha.maha.lord]);
@@ -1262,7 +1363,7 @@ function KundaliResult({
               <Text style={[resultStyles.guideDoorChevron, { color: colors.saffronDeep }]} accessibilityElementsHidden importantForAccessibility="no">›</Text>
             </Pressable>
           )}
-          {(() => {
+          {adult && (() => {
             const reading = buildDashaReading(chart, now);
             if (!reading) return null;
             const copy = periods?.reading(reading);
@@ -1420,6 +1521,7 @@ function KundaliResult({
         </View>
       )}
 
+      {adult && activeTab !== 'gochar' && <>
       <Text
         style={[
           pillTextStyle(lang, typography.sectionLabel),
@@ -1430,6 +1532,7 @@ function KundaliResult({
         {contentByLang(lang, 'साधना', 'Practice')}
       </Text>
       <JyotishPracticeCard onPress={onOpenPractice} />
+      </>}
 
       <Pressable
         testID="graha-reference-card"
@@ -1774,15 +1877,17 @@ function CityPicker({
 const styles = StyleSheet.create({
   root: { flex: 1 },
   safe: { flex: 1 },
-  topBar: { minHeight: 64, flexDirection: 'row', alignItems: 'center', gap: 12 },
+  topBar: { minHeight: 60, flexDirection: 'row', alignItems: 'center', gap: 10 },
   // 44 to match the back control on every other screen (design.md §12). The 40
   // here was a local drift; the hitSlop already cleared the touch minimum, but
   // the control read visibly smaller than its counterparts.
   backButton: { width: 44, height: 44, borderRadius: 22, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   headerActions: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  sharePill: { minHeight: 34, paddingHorizontal: 9, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
-  shareText: { fontFamily: fontFamilies.interSemiBold, fontSize: 10 },
-  scroll: { paddingTop: 8 },
+  stackedActions: { flexDirection: 'column', gap: 0, paddingTop: 4, maxWidth: '42%' },
+  editButton: { minHeight: 44, minWidth: 44, justifyContent: 'center', alignItems: 'center' },
+  sharePill: { minHeight: 44, paddingHorizontal: 9, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  shareText: { flexShrink: 1, fontFamily: fontFamilies.interSemiBold, fontSize: 12 },
+  scroll: { paddingTop: 5 },
   loading: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   caption: { fontFamily: fontFamilies.inter, fontSize: 12, lineHeight: 18 },
   actionText: { fontFamily: fontFamilies.interSemiBold, fontSize: 12 },
@@ -1798,13 +1903,9 @@ const styles = StyleSheet.create({
   primaryButton: { minHeight: 50, marginTop: 18, alignItems: 'center', justifyContent: 'center' },
   primaryButtonText: { fontFamily: fontFamilies.interSemiBold, fontSize: 14 },
   secondaryAction: { minHeight: 44, alignItems: 'center', justifyContent: 'center', marginTop: 10 },
-  resultHeader: { minHeight: 76, borderWidth: 1, padding: 14, flexDirection: 'row', alignItems: 'center', gap: 12 },
-  lagnaPill: { minWidth: 72, paddingVertical: 7, paddingHorizontal: 10, alignItems: 'center' },
-  lagnaLabel: { fontFamily: fontFamilies.interSemiBold, fontSize: 12, letterSpacing: 1 },
-  lagnaValue: { fontFamily: fontFamilies.latinSemiBold, fontSize: 15, marginTop: 2 },
-  lagnaTranslation: { fontFamily: fontFamilies.inter, fontSize: 12, marginTop: 1 },
-  resultTabs: { flexDirection: 'row', padding: 3, borderWidth: 1, marginVertical: 14 },
-  resultTab: { flex: 1, minHeight: 48, paddingHorizontal: 4, paddingVertical: 10, alignItems: 'center', justifyContent: 'center' },
+  resultTabs: { padding: 3, borderWidth: 1, marginVertical: 12, overflow: 'hidden' },
+  tabRow: { flexGrow: 1, flexDirection: 'row' },
+  resultTab: { flexGrow: 1, flexShrink: 0, minWidth: 44, minHeight: 44, paddingHorizontal: 9, paddingVertical: 7, alignItems: 'center', justifyContent: 'center' },
   resultTabText: { fontFamily: fontFamilies.interSemiBold, fontSize: 12 },
   sectionIntro: { marginBottom: 14 },
   chartCard: { borderWidth: 1, padding: 13 },

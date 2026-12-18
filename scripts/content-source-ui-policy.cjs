@@ -12,6 +12,7 @@ const handoffOwners = new Set([
   'mobile/src/screens/MoreScreen.tsx',
   'mobile/src/screens/DaanDirectoryDetailScreen.tsx',
   'mobile/src/components/home/HomeInstagramUpdate.tsx',
+  'mobile/src/components/SocialControls.tsx',
   'mobile/src/components/video/DockedYouTubePlayer.tsx',
   'mobile/src/contexts/RatingPromptContext.tsx',
 ]);

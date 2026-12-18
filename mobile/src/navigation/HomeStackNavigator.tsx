@@ -25,6 +25,7 @@ const SuvicharScreen = lazyScreen('Suvichar', 2, () => import('@/screens/Suvicha
 
 // depth 2 — opened directly from Home
 const BrowseByPurposeScreen = lazyScreen('BrowseByPurpose', 2, () => import('@/screens/BrowseByPurposeScreen'));
+const SocialGalleryScreen = lazyScreen('SocialGallery', 2, () => import('@/screens/SocialGalleryScreen'));
 const ReadingLibraryScreen = lazyScreen('ReadingLibrary', 2, () => import('@/screens/ReadingLibraryScreen'));
 const WishlistScreen = lazyScreen('Wishlist', 2, () => import('@/screens/WishlistScreen'));
 const RashifalScreen = lazyScreen('Rashifal', 2, () => import('@/screens/RashifalScreen'));
@@ -149,6 +150,7 @@ export default function HomeStackNavigator() {
         component={SearchScreen}
         options={{ animation: 'fade' }}
       />
+      <Stack.Screen name="SocialGallery" component={SocialGalleryScreen} />
       <Stack.Screen name="ReadingLibrary" component={ReadingLibraryScreen} />
       <Stack.Screen
         name="Wishlist"

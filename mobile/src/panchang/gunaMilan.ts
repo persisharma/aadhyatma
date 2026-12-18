@@ -1,3 +1,4 @@
+import { segmentIndex } from './zodiacSegments';
 import { getSiderealPlanetLongitude } from './kundali';
 import {
   GANA_BY_NAKSHATRA,
@@ -26,7 +27,6 @@ import {
 
 const IST_OFFSET_MS = 330 * 60_000;
 const DAY_MS = 86_400_000;
-const NAKSHATRA_SPAN = 360 / 27;
 const PADA_SPAN = 360 / 108;
 
 export type GunaMilanRole = 'groom' | 'bride';
@@ -110,17 +110,16 @@ function tableIndex<T extends string>(values: readonly T[], value: T): number {
 
 export function normalizeLongitude(longitude: number): number {
   if (!Number.isFinite(longitude)) throw new Error('Moon longitude must be finite');
-  return ((longitude % 360) + 360) % 360;
+  const remainder = longitude % 360;
+  return remainder < 0 ? (remainder + 360) % 360 : remainder || 0;
 }
 
 export function classifyMoonLongitude(longitude: number): MoonClassification {
   const normalized = normalizeLongitude(longitude);
   const rashiIndex = Math.min(11, Math.floor(normalized / 30));
   const degreesInRashi = normalized - rashiIndex * 30;
-  // The small epsilon makes exact rational boundaries (360/27 and 360/108)
-  // belong to the interval beginning there despite binary floating-point noise.
-  const nakshatraIndex = Math.min(26, Math.floor(normalized / NAKSHATRA_SPAN + 1e-10));
-  const padaIndex = Math.min(3, Math.floor(normalized / PADA_SPAN + 1e-10) % 4);
+  const nakshatraIndex = segmentIndex(normalized, 'nakshatra');
+  const padaIndex = segmentIndex(normalized, 'pada') % 4;
   let vashya: Vashya;
   if (rashiIndex === 0 || rashiIndex === 1) vashya = 'chatushpada';
   else if (rashiIndex === 2 || rashiIndex === 5 || rashiIndex === 6 || rashiIndex === 10) vashya = 'manava';

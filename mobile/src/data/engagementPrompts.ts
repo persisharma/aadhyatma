@@ -32,7 +32,10 @@ export function socialFollowLabel(lang: Lang, platform: SocialPlatform): string 
 
 /** HTTPS opens the installed app or browser, without new native scheme queries. */
 export function socialPageUrl(platform: SocialPlatform): string | null {
-  const raw = platform === 'instagram' ? ENGAGEMENT_PROMPTS.instagramUrl : ENGAGEMENT_PROMPTS.facebookUrl;
+  return safeSocialUrl(platform, platform === 'instagram' ? ENGAGEMENT_PROMPTS.instagramUrl : ENGAGEMENT_PROMPTS.facebookUrl);
+}
+
+export function safeSocialUrl(platform: SocialPlatform, raw: string | null): string | null {
   if (!raw) return null;
   const hosts = platform === 'instagram' ? ['instagram.com', 'www.instagram.com']
     : ['facebook.com', 'www.facebook.com', 'm.facebook.com'];
@@ -75,7 +78,7 @@ export function pendingSocialPlatforms(state: SocialPromptState): SocialPlatform
 }
 
 /** A first social ask needs a new completed action, never the store-return event.
- * Thereafter reuse rating's two days OR next action cadence. Opening a page is
+ * Social repeats after two days or the next completed action. Opening a page is
  * never treated as a confirmed follow; only the user's explicit confirmation is.
  */
 export function isEligibleForSocialPrompt(state: SocialPromptState, hasReviewHandoff: boolean,

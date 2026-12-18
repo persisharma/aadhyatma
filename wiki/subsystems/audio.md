@@ -1,8 +1,8 @@
 ---
 title: Audio & Read Aloud
 type: subsystem
-sources: [mobile/src/contexts/AudioPlayerContext.tsx, mobile/src/contexts/ReadAloudContext.tsx, mobile/src/contexts/ReadAloudPrefsContext.tsx, mobile/src/audio/audioSession.ts, mobile/src/audio/playbackArbiter.ts, mobile/src/readAloud/, mobile/src/screens/_useReaderReadAloud.ts, mobile/src/components/readAloud/ReadAloudButton.tsx, mobile/src/components/ReadAloudSettingsSheet.tsx, mobile/src/components/RateStepper.tsx, mobile/src/components/JapamAudioPlayer.tsx, mobile/src/components/audio/MiniPlayer.tsx, mobile/src/screens/audio/NowPlayingScreen.tsx, mobile/src/data/audio/tracks.ts, design.md, RULEBOOK.md]
-last_verified_date: 2026-09-04
+sources: [mobile/src/readAloud/readerScript.ts, mobile/src/screens/_useReaderReadAloud.ts, mobile/src/contexts/AudioPlayerContext.tsx, mobile/src/contexts/ReadAloudContext.tsx, mobile/src/contexts/ReadAloudPrefsContext.tsx, mobile/src/audio/audioSession.ts, mobile/src/audio/playbackArbiter.ts, mobile/src/readAloud/, mobile/src/screens/_useReaderReadAloud.ts, mobile/src/components/readAloud/ReadAloudButton.tsx, mobile/src/components/ReadAloudSettingsSheet.tsx, mobile/src/components/RateStepper.tsx, mobile/src/components/JapamAudioPlayer.tsx, mobile/src/components/audio/MiniPlayer.tsx, mobile/src/screens/audio/NowPlayingScreen.tsx, mobile/src/data/audio/tracks.ts, design.md, RULEBOOK.md]
+last_verified_date: 2026-12-18
 confidence: high
 status: current
 ---
@@ -103,6 +103,8 @@ gu→gu-IN, kn→kn-IN. The spoken text comes from the same `verseLinesByLang`/`
 renders with, authored `meaningGu`/`meaningKn` included, so **heard === seen**. A language whose
 voice the device lacks reports `unavailable` (named in its own script, with an Android TTS-settings
 hop) rather than being spoken by another language's voice. See design.md §56.1.
+
+**Independent script and meaning choices (PR #858, 15 December 2026).** Readers that let the user pick the script and the meaning language separately pass `reading` to `_useReaderReadAloud`, which builds each page through `readAloud/readerScript.ts`. Recitation chunks are tagged with the chosen script. The meaning and commentary are resolved **per page** by `readingFor`, so a verse with no regional meaning falls back for that page only and its prose chunks carry the language actually spoken. The session then changes voice just for that prose, keeps chapter boundaries, and never repeats the recitation. The missing-voice notice also checks the fallback language, but only when that page will speak it. A late disk read of the read-aloud preferences must not roll back an explicit selection or reset. Pinned by `readerScript.test.ts` and `ReadAloudContext.test.tsx`.
 
 **Indian accent only; English's one exception is `en-US`.** The picker offers a single accent per
 language — the Indian one (`voicesForTarget` filters to the exact `-IN` locale, so American/British/

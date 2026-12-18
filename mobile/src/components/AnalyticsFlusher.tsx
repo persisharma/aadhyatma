@@ -1,15 +1,13 @@
 import { useEffect, useRef } from 'react';
 import { AppState, type AppStateStatus } from 'react-native';
-import { emitEvent, flushEvents } from '@/analytics/eventBus';
+import { emitEvent, flushEvents, resumeEventDelivery } from '@/analytics/eventBus';
 import { installReliabilityHandlers } from '@/analytics/reliability';
 import { runWhenIdle } from '@/utils/runWhenIdle';
 
 /**
  * Headless analytics driver. Renders nothing.
  *
- * - Emits `app_start` + `app_open` once the first interactions are done (behind
- *   `runWhenIdle`, so a cold start's first frames are never charged for it —
- *   the same courtesy `<PushTokenRegistrar>` / `<DeviceHeartbeat>` pay).
+ * - Captures cold opens immediately and defers the first upload until idle.
  * - Flushes the queued events on mount, on every foreground, and on an interval.
  * - Emits `app_foreground` on each return to the foreground.
  *
@@ -50,7 +48,7 @@ export default function AnalyticsFlusher() {
       appStateRef.current = next;
       if (prev !== 'active' && next === 'active') {
         void emitEvent('app_foreground');
-        void flushEvents();
+        void resumeEventDelivery();
       } else if (prev === 'active' && next !== 'active') {
         // Leaving the foreground: flush the current session's events now, so a
         // short visit (or a user who never returns) still delivers. Best-effort —
