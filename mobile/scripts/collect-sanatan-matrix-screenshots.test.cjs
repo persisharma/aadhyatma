@@ -66,3 +66,30 @@ test('matrix flow preserves each native capture suffix and defaults only for loc
   }
   assert.equal(evaluate({}), 'local');
 });
+
+test('the regional Katha matrix shares one clean launch and checks each saved place before removing it', t => {
+  const source = fs.readFileSync(path.join(__dirname, '../.maestro/regional-katha-vachan.yaml'), 'utf8');
+  const sample = fs.readFileSync(path.join(__dirname, '../.maestro/_regional-katha-sample.yaml'), 'utf8');
+  assert.equal(source.split('runFlow: _launch.yaml').length, 2);
+  assert.doesNotMatch(sample, /_launch\.yaml/);
+  assert.match(sample, /tapOn: Add bookmark[\s\S]*Verse 2[\s\S]*tapOn: \{ id: katha-chapter-1 \}[\s\S]*assertVisible: Remove bookmark\s+- tapOn: Remove bookmark\s+- assertVisible: Add bookmark/);
+  const f = fixture(t);
+  const expected = [];
+  const first = require('../src/data/katha-vachan/regional-01.json')['katha-01'];
+  for (const [language, lang] of Object.entries({ Gujarati: 'gu', Kannada: 'kn', Marathi: 'mr', Telugu: 'te' })) {
+    for (const size of ['Standard', 'Large']) {
+      const rows = source.split('\n').filter(row => row.includes('LANGUAGE: ' + language + ',') && row.includes('READING_SIZE: ' + size + ','));
+      assert.equal(rows.length, 1);
+      const body = rows[0].match(/BODY: "([^"]+)"/)[1];
+      assert.ok(first[lang].body[0].startsWith(body), language);
+      for (const prefix of ['katha-', 'katha-quote-']) {
+        const name = prefix + language + '-' + size + '.png';
+        fs.writeFileSync(path.join(f.captures, name), name);
+        expected.push(name);
+      }
+    }
+  }
+  const { collectKathaScreenshots } = require('./collect-sanatan-matrix-screenshots.cjs');
+  assert.deepEqual(collectKathaScreenshots(path.join(f.root, 'tests'), f.output).sort(), expected.sort());
+  assert.deepEqual(fs.readdirSync(f.output).sort(), expected);
+});

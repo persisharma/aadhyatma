@@ -1,7 +1,11 @@
 appId: com.prashantsharma.vedansh
 ---
-- runFlow: _launch.yaml
 - runFlow: _open-settings.yaml
+# Settings keeps its scroll position from the previous language and size.
+- scrollUntilVisible:
+    element: { id: settings-back }
+    direction: UP
+    timeout: 30000
 - scrollUntilVisible:
     element: { text: "Language,.*", above: { id: tab-home } }
     direction: DOWN
@@ -31,10 +35,12 @@ appId: com.prashantsharma.vedansh
     element: { id: library-granth-katha-vachan }
     direction: DOWN
     centerElement: true
-- tapOn: { id: library-granth-katha-vachan }
+- tapOn: { id: library-granth-katha-vachan, retryTapIfNoChange: true }
 - scrollUntilVisible:
-    element: { id: katha-chapter-1 }
+    element: { id: katha-chapter-1, above: { id: tab-home } }
     direction: DOWN
+    centerElement: true
+    timeout: 30000
 - tapOn: { id: katha-chapter-1 }
 - assertVisible: "${TITLE}.*"
 - assertVisible: "(?s)${BODY}.*"
@@ -54,6 +60,7 @@ appId: com.prashantsharma.vedansh
 - tapOn: Add bookmark
 - tapOn: { text: "Maybe later", optional: true }
 - assertVisible: Remove bookmark
+- waitForAnimationToEnd
 - tapOn: { id: katha-reading-katha-01, retryTapIfNoChange: true }
 - extendedWaitUntil:
     visible: { text: '(?s)Verse 2\.7\..*' }
@@ -64,3 +71,5 @@ appId: com.prashantsharma.vedansh
 - tapOn: { id: katha-chapter-1 }
 - assertVisible: "${TITLE}.*"
 - assertVisible: Remove bookmark
+- tapOn: Remove bookmark
+- assertVisible: Add bookmark

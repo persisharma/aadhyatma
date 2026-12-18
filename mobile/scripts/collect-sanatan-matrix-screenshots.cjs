@@ -9,6 +9,17 @@ function collectSanatanMatrixScreenshots(root, output, suffix) {
   if (!/^(ios|android)-(standard|enlarged)$/.test(suffix)) throw Error('Invalid native matrix suffix');
   const expected = languages.flatMap(language => sizes.flatMap(size =>
     surfaces.map(surface => `sanatan-${surface}${language}-${size}-${suffix}.png`)));
+  return collectScreenshots(root, output, expected);
+}
+
+function collectKathaScreenshots(root, output) {
+  const expected = ['Gujarati', 'Kannada', 'Marathi', 'Telugu'].flatMap(language => sizes.flatMap(size =>
+    ['katha-', 'katha-quote-'].map(prefix => `${prefix}${language}-${size}.png`)));
+  return collectScreenshots(root, output, expected);
+}
+
+// Maestro 2.12 stores takeScreenshot files below the test run, including the relative capture path.
+function collectScreenshots(root, output, expected) {
   const found = new Map(expected.map(name => [name, []]));
   function visit(directory) {
     if (!fs.existsSync(directory)) return;
@@ -30,9 +41,10 @@ function collectSanatanMatrixScreenshots(root, output, suffix) {
   return expected;
 }
 
-module.exports = { collectSanatanMatrixScreenshots };
+module.exports = { collectSanatanMatrixScreenshots, collectKathaScreenshots };
 if (require.main === module) {
   const [, , root, output, suffix] = process.argv;
-  const captures = collectSanatanMatrixScreenshots(root, output, suffix);
-  console.log(`Collected all ${captures.length} Sanatan matrix screenshots (${suffix}).`);
+  const captures = suffix === 'katha' ? collectKathaScreenshots(root, output)
+    : collectSanatanMatrixScreenshots(root, output, suffix);
+  console.log(`Collected all ${captures.length} matrix screenshots (${suffix}).`);
 }

@@ -1,5 +1,7 @@
 appId: com.prashantsharma.vedansh
 ---
+# Reset storage once. Each case checks persistence on re-entry, then removes its bookmark.
+- runFlow: _launch.yaml
 - runFlow:
     file: _regional-katha-sample.yaml
     env: { READING_SIZE: Standard, LANGUAGE: Gujarati, TITLE: "અર્જુનના હાથમાંથી", BODY: "રથ ક્યાં રોકવો" }

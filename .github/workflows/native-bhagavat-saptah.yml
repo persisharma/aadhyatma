@@ -10,6 +10,7 @@ on:
       - 'mobile/src/screens/KathaVachan*.tsx'
       - 'mobile/src/components/KathaVachanPage.tsx'
       - 'mobile/.maestro/*regional-katha*.yaml'
+      - 'mobile/scripts/collect-sanatan-matrix-screenshots.cjs'
       - '.github/workflows/native-bhagavat-saptah.yml'
   workflow_dispatch:
 
@@ -23,7 +24,7 @@ concurrency:
 jobs:
   simulator:
     runs-on: macos-26
-    timeout-minutes: 75
+    timeout-minutes: 105
     defaults:
       run:
         working-directory: mobile
@@ -81,15 +82,19 @@ jobs:
             .maestro/bhagavat-saptah.yaml 2>&1 | tee "$GITHUB_WORKSPACE/native-output/bhagavat-saptah.log"
       - name: Check regional Katha Vachan at Standard and Large on the same simulator
         run: |
-          node scripts/run-native-diagnostic.cjs --timeout-ms 1500000 maestro --device "$SIMULATOR_UDID" test \
+          node --test scripts/collect-sanatan-matrix-screenshots.test.cjs
+          node scripts/run-native-diagnostic.cjs --timeout-ms 2700000 maestro --device "$SIMULATOR_UDID" test \
             --config .maestro/config.yaml --format junit --output "$GITHUB_WORKSPACE/native-output/regional-katha.xml" \
-            --debug-output "$GITHUB_WORKSPACE/native-output/katha-debug" \
             .maestro/regional-katha-vachan.yaml 2>&1 | tee "$GITHUB_WORKSPACE/native-output/regional-katha.log"
+          node scripts/collect-sanatan-matrix-screenshots.cjs "$HOME/.maestro/tests" "$GITHUB_WORKSPACE/native-output/katha" katha
       - name: Preserve the simulator state on failure
         if: failure() && env.SIMULATOR_UDID != ''
         run: |
+          if [[ -d "$HOME/.maestro/tests" ]]; then
+            cp -R "$HOME/.maestro/tests" "$GITHUB_WORKSPACE/native-output/katha-debug"
+          fi
           xcrun simctl io "$SIMULATOR_UDID" screenshot "$GITHUB_WORKSPACE/native-output/failure.png" || true
-          maestro --device "$SIMULATOR_UDID" hierarchy > "$GITHUB_WORKSPACE/native-output/failure-hierarchy.txt" || true
+          node scripts/run-native-diagnostic.cjs --timeout-ms 60000 maestro --device "$SIMULATOR_UDID" hierarchy > "$GITHUB_WORKSPACE/native-output/failure-hierarchy.txt" || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -101,5 +106,5 @@ jobs:
             native-output/*.xml
             native-output/maestro-debug/
             native-output/katha-debug/
-            mobile/e2e-shots/katha-*.png
+            native-output/katha/
           retention-days: 7
