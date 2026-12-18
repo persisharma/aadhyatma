@@ -1,3 +1,4 @@
+import { isValidDayKey } from "@/lib/analyticsDay";
 import crypto from "crypto";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
@@ -7,7 +8,6 @@ const MAX_INSTALL_ID_LENGTH = 255;
 const MAX_APP_VERSION_LENGTH = 64;
 const MAX_ALARM_COUNT = 10_000;
 const CONTROL_CHARACTERS = /[\u0000-\u001f\u007f]/;
-const DAY_KEY = /^\d{4}-\d{2}-\d{2}$/;
 const PLATFORMS = new Set(["ios", "android"]);
 const NOTIFICATION_PERMISSIONS = new Set([
   "granted",
@@ -40,13 +40,6 @@ function isPrintableString(value: unknown, maxLength: number): value is string {
     value.length <= maxLength &&
     !CONTROL_CHARACTERS.test(value)
   );
-}
-
-function isValidDayKey(value: unknown): value is string {
-  if (typeof value !== "string" || !DAY_KEY.test(value)) return false;
-
-  const parsed = new Date(`${value}T00:00:00.000Z`);
-  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
 }
 
 export async function POST(req: Request) {
@@ -194,7 +187,7 @@ export async function POST(req: Request) {
         VALUES (${installId}, 'android', ${heartbeat.dayKey}, ${androidAlias})
         ON CONFLICT ("installId", "platform") DO UPDATE
         SET "androidAlias" = EXCLUDED."androidAlias",
-            "firstDay" = LEAST("AnalyticsInstall"."firstDay", EXCLUDED."firstDay")
+            "firstDay" = LEAST("AnalyticsInstall"."firstDay" COLLATE "C", EXCLUDED."firstDay")
         WHERE "AnalyticsInstall"."androidAlias" IS NULL
       `,
     ]);

@@ -1,8 +1,17 @@
+---
+title: Device registry and daily heartbeat
+type: integration
+sources: [backend/ops/retention.md, backend/ops/prune-analytics.mjs, backend/deploy/oracle/activation.py]
+last_verified_date: 2026-12-17
+confidence: high
+status: current
+---
+
 # Device registry and daily heartbeat
 
 ## Ownership
 
-The Vedansh mobile app owns both outbound callers and this repository owns the
+The Vedansh mobile app owns the outbound callers and this repository owns the
 matching server implementation under `backend/`.
 
 The ownership move intentionally preserves production infrastructure:
@@ -14,7 +23,7 @@ The ownership move intentionally preserves production infrastructure:
 - existing Neon tables: `DeviceRegistration` and `DeviceHeartbeat`
 - existing low-privilege `DEVICE_REGISTRATION_API_KEY`
 
-Caddy selects the standalone service for only those two paths. The Maxify
+Caddy selects the standalone service for devices, heartbeat and events. The Maxify
 application remains on port 3000 for unrelated routes. No data copy is part of
 the source-ownership move.
 
@@ -40,9 +49,10 @@ The raw seed is not transmitted. Both handles are device identifiers.
 Use `backend/ops/analytics.sql`, not raw distinct IDs, for funnel counts.
 The first alias links legacy and reinstall activity for reporting only; it
 does not reassign a push token. The link requires a successful heartbeat
-before uninstall. The 30-day prune preserves first-seen days and aliases in
-`AnalyticsInstall`. Follow `backend/ops/retention.md` for migration and cron
-rollout. Older deleted history is not recoverable.
+before uninstall. The 30-day window is for reporting. The retention runner
+defaults to a read-only diagnostic. A separately approved archive can move
+first dates earlier without changing aliases. Deletion stays disabled.
+See `backend/ops/retention.md`. Older deleted history is not recoverable.
 
 ## Operational contract
 
@@ -55,15 +65,10 @@ rollout. Older deleted history is not recoverable.
 
 ## Deployment
 
-Follow `backend/deploy/oracle/README.md`. Releases are versioned beneath
-`/opt/vedansh-metrics/releases`, with `current` switched atomically. The new
-process reuses the existing protected `/opt/maxify/.env`; secrets must never
-enter Git, build output, command logs, or PR text.
-
-The legacy CreditScore routes may remain during the first rollout as routing
-rollback. Once Caddy has served the standalone service successfully and traffic
-is verified, future device-registry development and deployment happens only
-from this repository.
+The deployment templates in `backend/deploy/oracle/README.md` require
+separate runtime and archive identities, approved release digests, restricted
+SSH and independently supervised recovery. Keep automation closed until
+operator verification. See `backend/ops/cutover.md` for rollback.
 
 ## Domain boundary
 
@@ -82,7 +87,7 @@ PII). The new `Install` table links `installId → pushToken` (reserved nullable
 `phone`/`email`, not collected) for behaviour-targeted push. Funnel / section /
 retention / reliability queries live in `ops/analytics.sql`. v1 request contracts
 are frozen by `backend/contract/` + the compat gate; breaking changes ship as
-`/api/mobile/v2/...`. CI auto-deploys the backend on change / OTA / build via
+`/api/mobile/v2/...`. CI tests backend changes. Activation requires independent approval via
 `.github/workflows/backend-deploy.yml`.
 
 **Partial acceptance (Dec 2026).** Events are validated one by one. A fully valid

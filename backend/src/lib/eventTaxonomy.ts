@@ -1,3 +1,4 @@
+import { isValidDayKey } from "@/lib/analyticsDay";
 /**
  * Closed event taxonomy + param allowlist for the analytics pipeline.
  *
@@ -14,7 +15,6 @@ export const MAX_INSTALL_ID_LENGTH = 255;
 export const MAX_APP_VERSION_LENGTH = 64;
 
 const CONTROL_CHARACTERS = /[\u0000-\u001f\u007f]/;
-const DAY_KEY = /^\d{4}-\d{2}-\d{2}$/;
 const PLATFORMS = new Set(["ios", "android"]);
 
 // A reasonable epoch window so a bad clock can't store absurd timestamps.
@@ -111,15 +111,6 @@ function isPrintableString(value: unknown, maxLength: number): value is string {
     value.length > 0 &&
     value.length <= maxLength &&
     !CONTROL_CHARACTERS.test(value)
-  );
-}
-
-function isValidDayKey(value: unknown): value is string {
-  if (typeof value !== "string" || !DAY_KEY.test(value)) return false;
-  const parsed = new Date(`${value}T00:00:00.000Z`);
-  return (
-    !Number.isNaN(parsed.getTime()) &&
-    parsed.toISOString().slice(0, 10) === value
   );
 }
 

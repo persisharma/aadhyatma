@@ -1,0 +1,8 @@
+[Timer]
+Unit=vedansh-recovery.service
+OnBootSec=5
+OnUnitInactiveSec=5
+AccuracySec=1
+
+[Install]
+WantedBy=timers.target

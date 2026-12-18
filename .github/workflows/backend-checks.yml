@@ -1,0 +1,39 @@
+name: Backend safety
+on:
+  pull_request:
+    paths:
+      - 'backend/**'
+      - '.github/workflows/backend-*.yml'
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    # Security boundary tests require a disposable GitHub-hosted runner.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm run prisma:generate
+      - run: npx --no-install tsc --noEmit
+      - run: npm test -- --runInBand
+      - run: npm run test:analytics
+      - run: bash ops/test-postgres.sh
+      - run: NEXT_TELEMETRY_DISABLED=1 npm run build
+      - run: python3 -B deploy/oracle/test-ingress.py
+      - run: bash -n deploy/oracle/deploy-existing-vm.sh
+      - run: python3 -B deploy/oracle/activation_checks.py
+      - run: python3 -B deploy/oracle/host_checks.py
+      - name: Check isolation in the disposable runner
+        run: sudo -n /usr/bin/python3 -IB deploy/oracle/isolation_checks.py

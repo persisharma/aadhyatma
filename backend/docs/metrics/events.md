@@ -61,7 +61,7 @@ sync).
 
 `installId` / `platform` / `appVersion` are shared across the batch. Per event:
 `name` (allowlisted), optional `screen`/`tab` (printable ≤64), `dayKey`
-(`YYYY-MM-DD`), optional `at` (epoch ms), optional `params`.
+(ASCII `YYYY-MM-DD` (Gregorian years 0001–9999)), optional `at` (epoch ms), optional `params`.
 
 ## Data scope / privacy
 
