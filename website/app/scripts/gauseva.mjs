@@ -136,6 +136,7 @@ function page(g, index) {
   return `${head}${PAGE_CSS}
 </head>
 <body>
+<script src="/app-banner.js"></script>
 ${bar}
 
 <main>

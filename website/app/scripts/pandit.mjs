@@ -287,6 +287,7 @@ function page(p, index, labels) {
   const script = index.slice(index.lastIndexOf("<script>"), index.lastIndexOf("</script>") + 9);
   return `${head}</head>
 <body class="is-page">
+<script src="/app-banner.js"></script>
 ${bar}
 
 <main>
