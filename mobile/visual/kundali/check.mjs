@@ -29,6 +29,46 @@ async function checkGlance(page, overlay) {
   }));
   assert.deepEqual(problems, [], 'Clipping or undersized tap targets: ' + JSON.stringify(problems));
 }
+async function checkHouseGrid(page, overlay) {
+  const grid = page.getByTestId('kundali-house-grid');
+  const cards = grid.getByRole('button');
+  assert.equal(await cards.count(), 12);
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForFunction(() => [...document.images].every(img => img.complete && img.naturalWidth > 0));
+  assert.equal(await grid.locator('img').count(), 9, 'All natal grahas must stay illustrated');
+  const boxes = await cards.evaluateAll(nodes => nodes.map(card => {
+    const { x, y, width, height } = card.getBoundingClientRect();
+    // The decorative seal extends past its number. Check actual text against
+    // the card, which is the clipping boundary for both the seal and lotus.
+    const clipped = [];
+    const walker = document.createTreeWalker(card, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const range = document.createRange();
+      range.selectNodeContents(walker.currentNode);
+      for (const r of range.getClientRects()) {
+        if (r.left < x || r.right > x + width || r.top < y || r.bottom > y + height) {
+          clipped.push(walker.currentNode.textContent);
+        }
+      }
+    }
+    return { x, y, width, height, clipped, id: card.dataset.testid, text: card.innerText };
+  }));
+  const columns = boxes[1].y === boxes[0].y ? 2 : 1;
+  const viewport = page.viewportSize().width;
+  boxes.forEach(({ x, y, width, height, clipped, id }, i) => {
+    assert.equal(id, 'kundali-house-topic-' + (i + 1));
+    assert.ok(x >= 0 && x + width <= viewport + 1 && width >= 44 && height >= 44);
+    assert.deepEqual(clipped, [], 'Clipped grid text in ' + id + ' at ' + page.url() + ' ' + viewport + ': ' + clipped);
+    if (i % columns) {
+      assert.equal(y, boxes[i - 1].y);
+      assert.ok(x >= boxes[i - 1].x + boxes[i - 1].width);
+    }
+    if (i >= columns) assert.ok(y >= boxes[i - columns].y + boxes[i - columns].height);
+  });
+  assert.equal(boxes.some(box => box.text.includes('+ ')), overlay);
+  return columns;
+}
+
 const viewports = [
   { width: 320, height: 568 },
   { width: 360, height: 800 },
@@ -73,7 +113,12 @@ try {
         await page.getByTestId('kundali-glance-signals').click();
         await page.getByTestId('kundali-view-topics').click();
         await checkGlance(page, true);
-        await page.getByTestId('kundali-house-topic-12').waitFor();
+        await checkHouseGrid(page, true);
+        await page.screenshot({ path: path.join(output, `${lang}-${size}-${width}-grid-gochar.png`), fullPage: true });
+        await page.getByTestId('kundali-gochar-overlay').click();
+        const columns = await checkHouseGrid(page, false);
+        results.push({ width, height, lang, size, view, layout: 'grid', columns });
+        await page.screenshot({ path: path.join(output, `${lang}-${size}-${width}-grid.png`), fullPage: true });
       } else if (view === 'grahas') {
         const columns = [];
         for (let row = 1; row <= 3; row++) {
@@ -136,8 +181,17 @@ try {
     await page.waitForFunction(() => [...document.images].every(i => i.complete && i.naturalWidth > 0));
     await checkGlance(page, false);
     await page.screenshot({ path: path.join(output, 'approved-' + sample + '.png'), fullPage: true });
+    if (sample === 'houses') {
+      await page.getByTestId('kundali-origin-sun').click();
+      await page.getByTestId('kundali-view-topics').click();
+      assert.equal(await checkHouseGrid(page, false), 2);
+      await page.screenshot({ path: path.join(output, 'approved-grid.png'), fullPage: true });
+      await page.getByTestId('kundali-gochar-overlay').click();
+      await checkHouseGrid(page, true);
+      await page.screenshot({ path: path.join(output, 'approved-grid-gochar.png'), fullPage: true });
+    }
     await page.close();
   }
   await fs.writeFile(path.join(output, 'results.json'), JSON.stringify(results, null, 2));
-  console.log(`PASS: ${results.length} actual-component browser cases; 3×3 grid, short forms, fonts, wrapping and transit comparisons`);
+  console.log(`PASS: ${results.length} actual-component browser cases; house cards, 3×3 grid, short forms, fonts, wrapping and transit comparisons`);
 } finally { await browser.close(); server.kill(); }

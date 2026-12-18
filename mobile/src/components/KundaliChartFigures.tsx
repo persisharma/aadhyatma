@@ -71,7 +71,7 @@ function Target({ x, y, label, id, onPress, selected }: {
     style={[styles.target, { left: `${100 * x}%`, top: `${100 * y}%` }]} />;
 }
 
-type Cell = {
+export type ChartCell = {
   index: number;
   sign: string;
   label: string;
@@ -86,7 +86,7 @@ function compactNames(names: string[], room: number) {
 }
 
 export function ChartFigure({ cells, lang, south, overlay, origin, legend, onOpen }: {
-  cells: Cell[]; lang: Lang; south: boolean; overlay: boolean; origin: string; legend: string;
+  cells: ChartCell[]; lang: Lang; south: boolean; overlay: boolean; origin: string; legend: string;
   onOpen: (house: number) => void;
 }) {
   const { colors, radii } = useTheme();
