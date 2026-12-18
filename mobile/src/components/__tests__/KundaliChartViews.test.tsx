@@ -5,7 +5,7 @@ import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { GitaLanguageProvider, type Lang } from '@/data/gita/language';
 import { computeGocharSnapshot } from '@/panchang/gochar';
 import { syntheticLearningChart } from '@/panchang/__tests__/fixtures/learningChart';
-import { computeKundali, GRAHA_NAMES_EN, GRAHA_ORDER, RASHI_NAMES_EN } from '@/panchang/kundali';
+import { computeKundali, GRAHA_NAMES_EN, GRAHA_ORDER, RASHI_NAMES_EN, RASHI_NAMES_WESTERN } from '@/panchang/kundali';
 import { learningReadings } from '@/panchang/kundaliLearning';
 import { wholeSignView, type ChartOrigin } from '@/panchang/kundaliViews';
 import { KundaliChartViews } from '../KundaliChartViews';
@@ -132,6 +132,46 @@ test('the summary follows every origin and layout with separate current position
       expect(byId('kundali-glance-houses').props.accessibilityState.selected).toBe(true);
       tap('kundali-gochar-overlay');
     }
+  }
+});
+
+test('List cards match both diagrams and keep transit names separate across origin and Sudarshan changes', () => {
+  render();
+  tap('kundali-glance-houses');
+  for (const origin of ['lagna', 'moon', 'sun'] as const) {
+    tap('kundali-origin-' + origin);
+    const view = wholeSignView(adult, origin);
+    const snapshot = computeGocharSnapshot(adult, at);
+    for (const overlay of [false, true]) {
+      if (overlay) tap('kundali-gochar-overlay');
+      tap('kundali-view-picture');
+      const labels = view.houses.map((_, i) => label('kundali-house-' + (i + 1)));
+      tap('kundali-view-south');
+      labels.forEach((expected, i) => expect(label('kundali-house-' + (i + 1))).toBe(expected));
+      tap('kundali-view-topics');
+      view.houses.forEach((sign, i) => {
+        const id = 'kundali-house-topic-' + (i + 1);
+        expect(label(id)).toBe(labels[i]);
+        const texts = byId(id).findAllByType(Native.Text)
+          .map(node => React.Children.toArray(node.props.children).join(''));
+        const natal = adult.grahas.filter(g => g.rashiIndex === sign).map(g => GRAHA_NAMES_EN[g.graha]);
+        const today = snapshot.transits.filter(g => g.transitRashiIndex === sign).map(g => GRAHA_NAMES_EN[g.graha]);
+        expect(texts).toContain(String(i + 1));
+        expect(texts).toContain(RASHI_NAMES_EN[sign] + ' · ' + RASHI_NAMES_WESTERN[sign]);
+        expect(texts.filter(t => Object.values(GRAHA_NAMES_EN).includes(t))).toEqual(natal);
+        expect(texts.includes('—')).toBe(!natal.length);
+        expect(texts.filter(t => t.startsWith('+ '))).toEqual(overlay && today.length ? ['+ ' + today.join(', ')] : []);
+      });
+    }
+    const before = label('kundali-house-topic-1');
+    tap('kundali-chakra');
+    tap('kundali-chakra-list');
+    tap('kundali-compare-sun-4');
+    tapLabel('Close Kundali explanation');
+    expect(label('kundali-house-topic-1')).toBe(before);
+    expect(byId('kundali-view-topics').props.accessibilityState.selected).toBe(true);
+    expect(byId('kundali-gochar-overlay').props.accessibilityState.checked).toBe(true);
+    tap('kundali-gochar-overlay');
   }
 });
 

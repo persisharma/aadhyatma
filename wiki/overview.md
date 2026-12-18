@@ -118,6 +118,14 @@ See [[integrations/reading-artwork]] for publishing, caching and QA limits.
    `split-sundarkand`, `transliterate-shloka`, and `fix-*` repair tools → write JSON into `mobile/src/data/`.
 3. The app reads only the JSON. `RULEBOOK.md` is the integration contract for adding a new
    section; `design.md` is the visual-system spec; `push.sh` wraps `eas update` for OTA publishing.
+4. **Metro strips editorial metadata at bundle time.** `mobile/metro.config.js` sets
+   `mobile/readerContentTransformer.js` as the transformer. It removes source URLs, review notes and
+   draft markers from reader JSON and editorial modules before Expo generates modules, for store,
+   offline-pack and OTA builds alike, and keeps the credit, licence name and adaptation note. It
+   throws on an external link left in reader content, and never rewrites functional URLs such as the
+   donation destination or the live-stream resolver. `mobile/scripts/check-reader-bundle.cjs` checks
+   the export. So a field present in a source file can be absent at runtime: registries that read a
+   stripped review block must accept `null` (PR #857).
 
 ## Testing
 

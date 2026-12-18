@@ -208,6 +208,15 @@ appId: com.prashantsharma.vedansh
 - assertVisible: { id: kundali-gochar-overlay }
 - tapOn: { id: kundali-view-south }
 - assertVisible: { id: south-indian-chart }
+- tapOn: { id: kundali-view-topics }
+- assertVisible: { id: kundali-house-topic-1 }
+- takeScreenshot: e2e-shots/kundali-grid-gochar
+- tapOn: { id: kundali-chakra }
+- tapOn: { id: kundali-chakra-list }
+- assertVisible: { id: kundali-compare-lagna-1 }
+- tapOn: "Done with Kundali explanation"
+- assertVisible: { id: kundali-house-topic-1 }
+- tapOn: { id: kundali-view-south }
 - tapOn: { id: kundali-gochar-overlay }
 - tapOn: "Overview tab"
 
@@ -259,7 +268,7 @@ appId: com.prashantsharma.vedansh
 - scrollUntilVisible:
     element: { id: "kundali-view-topics" }
     direction: UP
-# Open house 6 through Life areas, whose rows are plain native buttons. The
+# Open house 6 through the native house cards. The
 # chart cells are react-native-svg groups: on the iOS simulator their
 # accessibility frames do not match the drawn cell, so a Maestro tap on
 # `kundali-house-6` lands outside it and no sheet opens (CI iPhone 16e run).
@@ -268,10 +277,11 @@ appId: com.prashantsharma.vedansh
 - scrollUntilVisible:
     element: { id: "kundali-house-topic-6" }
     centerElement: true
+- takeScreenshot: e2e-shots/kundali-grid
 - tapOn: { id: "kundali-house-topic-6" }
 - assertVisible: ".*House 6.*"
 - tapOn: "Done with Kundali explanation"
-# The centred house-6 row leaves the tab row above the fold on iPhone 16e.
+# The centred house-6 card leaves the tab row above the fold on iPhone 16e.
 - scrollUntilVisible:
     element: { text: "Grahas tab" }
     direction: UP
@@ -325,6 +335,7 @@ appId: com.prashantsharma.vedansh
     id: "dasha-progress-maha"
 - assertVisible:
     id: "dasha-progress-antar"
+# Ujjain, 14 Aug 1992 05:42 IST, with the instant-based Lahiri calculation.
 - assertVisible: ".*Mahadasha 18 Jan 2012 to 18 Jan 2028.*"
 - assertVisible: ".*Antardasha 25 Aug 2025 to 18 Jan 2028.*"
 - assertVisible: ".*elapsed.*"
