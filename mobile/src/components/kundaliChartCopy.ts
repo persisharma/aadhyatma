@@ -21,6 +21,8 @@ export function chartCopy(lang: Lang) {
     empty: pick(lang, { en: 'No grahas', hi: 'कोई ग्रह नहीं', gu: 'કોઈ ગ્રહ નથી', kn: 'ಗ್ರಹಗಳಿಲ್ಲ', mr: 'ग्रह नाहीत', te: 'గ్రహాలు లేవు' }),
     help: pick(lang, { en: 'How to read', hi: 'कैसे पढ़ें', gu: 'કેવી રીતે વાંચવું', kn: 'ಓದುವುದು ಹೇಗೆ', mr: 'कसे वाचावे', te: 'ఎలా చదవాలి' }),
     explore: pick(lang, { en: 'Explore Gochar', hi: 'गोचर समझें', gu: 'ગોચર સમજો', kn: 'ಗೋಚರ ತಿಳಿಯಿರಿ', mr: 'गोचर समजून घ्या', te: 'గోచారం తెలుసుకోండి' }),
+    sudarshan: pick(lang, { en: 'Sudarshan', hi: 'सुदर्शन', gu: 'સુદર્શન', kn: 'ಸುದರ್ಶನ', mr: 'सुदर्शन', te: 'సుదర్శన' }),
+    signSuffix: pick(lang, { en: '', hi: ' राशि', gu: ' રાશિ', kn: ' ರಾಶಿ', mr: ' राशी', te: ' రాశి' }),
     chakra: pick(lang, { en: 'Sudarshan Chakra', hi: 'सुदर्शन चक्र', gu: 'સુદર્શન ચક્ર', kn: 'ಸುದರ್ಶನ ಚಕ್ರ', mr: 'सुदर्शन चक्र', te: 'సుదర్శన చక్రం' }),
     three: pick(lang, { en: 'Lagna · Moon · Sun', hi: 'लग्न · चन्द्र · सूर्य', gu: 'લગ્ન · ચંદ્ર · સૂર્ય', kn: 'ಲಗ್ನ · ಚಂದ್ರ · ಸೂರ್ಯ', mr: 'लग्न · चंद्र · सूर्य', te: 'లగ్నం · చంద్రుడు · సూర్యుడు' }),
     compare: pick(lang, { en: 'Compare all three views', hi: 'तीनों कुंडलियाँ साथ देखें', gu: 'ત્રણેય કુંડળીઓ સરખાવો', kn: 'ಮೂರೂ ಕುಂಡಲಿಗಳನ್ನು ಹೋಲಿಸಿ', mr: 'तिन्ही कुंडल्यांची तुलना करा', te: 'మూడు చక్రాలను పోల్చండి' }),

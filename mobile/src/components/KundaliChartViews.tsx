@@ -13,6 +13,7 @@ import { titleLeading } from '@/utils/langType';
 import { GOCHAR_GREEN, gocharDate, gocharDegrees, gocharLabel } from './gocharFormat';
 import KundaliArtwork from './KundaliArtwork';
 import { KundaliChartGlance } from './KundaliChartGlance';
+import { KundaliChartGrid } from './KundaliChartGrid';
 import { ChartFigure, SudarshanWheel } from './KundaliChartFigures';
 import { chartCopy } from './kundaliChartCopy';
 import { CalculationDetails, PersonalReading, Relationship, useReadingUI } from './KundaliLearning';
@@ -88,11 +89,13 @@ function Segment({ ui, id, title, selected, onPress, vertical }: {
   </Pressable>;
 }
 
-function Controls({ ui, views, props }: { ui: UI; views: Views; props: Props }) {
+function Controls({ ui, views, props, onCompare }: { ui: UI; views: Views; props: Props; onCompare: () => void }) {
   const { width, fontScale } = useWindowDimensions();
   const { origin, onOrigin, overlay, onOverlay, layout, onLayout } = props;
   const { copy, colors } = ui;
   const space = width / (fontScale * ui.factor);
+  const wrapToggle = space < (ui.lang === 'hi' ? 360 : 425);
+  const vertical = space < 280;
   const stacked = space < 360 || ui.factor > 1;
   return <>
     <View style={[styles.origins, space < 255 && styles.column]}>
@@ -112,10 +115,15 @@ function Controls({ ui, views, props }: { ui: UI; views: Views; props: Props }) 
         </Pressable>;
       })}
     </View>
-    <View style={[styles.controls, space < 325 && styles.column]}>
-      <View accessibilityRole="tablist" style={[ui.card, styles.segments, space < 325 ? styles.full : styles.flex, space < 240 && styles.column]}>
+    <View style={[styles.controls, wrapToggle && styles.column]}>
+      <View accessibilityRole="tablist" style={[ui.card, styles.segments, wrapToggle ? styles.full : styles.flex, vertical && styles.column]}>
         {(Object.keys(layouts) as Layout[]).map(id => <Segment key={id} ui={ui} title={copy[id]}
-          vertical={space < 240} id={'kundali-view-' + layouts[id]} selected={layout === id} onPress={() => onLayout(id)} />)}
+          vertical={vertical} id={'kundali-view-' + layouts[id]} selected={layout === id} onPress={() => onLayout(id)} />)}
+        <Pressable testID="kundali-chakra" accessibilityRole="button" accessibilityLabel={copy.chakra}
+          accessibilityHint={copy.compare} onPress={onCompare}
+          style={[styles.segment, !vertical && styles.compare, vertical && styles.full]}>
+          <Text style={[ui.label, styles.center]}>{copy.sudarshan}</Text>
+        </Pressable>
       </View>
       <Pressable testID="kundali-gochar-overlay" accessibilityRole="switch" accessibilityState={{ checked: overlay }}
         accessibilityLabel={ui.gochar} onPress={() => onOverlay(!overlay)} style={styles.toggle}>
@@ -191,20 +199,21 @@ export function KundaliChartViews(props: Props) {
     const care = signals ? birth.filter(g => tones.get(g) === 'care') : [];
     const hint = care.length ? '\n◆ ' + copy.care + ' · ' + ui.people(care) : '';
     const detail = copy.birth + ' · ' + ui.people(birth) + hint + (overlay ? '\n+ ' + ui.gochar + ' · ' + ui.people(today) : '');
-    return { index, birth, today, care, caption, detail, sign: ui.shortSign(index), label: [caption, ui.topic(i + 1), detail].join(' · ') };
+    return { index, birth, today, care, sign: ui.shortSign(index), label: [caption, ui.topic(i + 1), detail].join(' · ') };
   });
   const legend = copy.birth + (overlay ? ' + ' + ui.gochar : '');
   return <View>
-    <Controls ui={ui} views={views} props={props} />
+    <Controls ui={ui} views={views} props={props} onCompare={() => {
+      comparisonOffset.current = 0;
+      setChakra({ list: false, selected: 1 });
+      setPanel('chakra');
+    }} />
     <View style={styles.key}>
       <Text style={[ui.small, { color: colors.ink }]}>{copy.birth}</Text>
       {overlay && <Text style={[ui.small, { color: GOCHAR_GREEN }]}>{'+ ' + ui.gochar}</Text>}
       <Text style={[ui.small, styles.right]}>{overlay ? stamp : [copy[origin], ui.house(1), cells[0].sign].join(' · ')}</Text>
     </View>
-    {layout === 'list' ? <View style={ui.card}>{cells.map((cell, i) =>
-      <Row key={cell.index} ui={ui} id={'kundali-house-topic-' + (i + 1)} label={cell.label}
-        heading={cell.caption} title={ui.topic(i + 1)} detail={cell.detail} line={i > 0} onPress={() => setHouse(i + 1)} />
-    )}</View> : <ChartFigure cells={cells} lang={ui.lang} south={layout === 'south'} overlay={overlay}
+    {layout === 'list' ? <KundaliChartGrid cells={cells} ui={ui} onOpen={setHouse} /> : <ChartFigure cells={cells} lang={ui.lang} south={layout === 'south'} overlay={overlay}
       origin={copy[origin]} legend={legend} onOpen={setHouse} />}
     <KundaliChartGlance ui={ui} cells={cells} tones={tones} signals={signals} onSignals={setShowSignals}
       stamp={stamp} onBirth={tones.size ? props.onReading : props.onReference} onTransit={onTransit} />
@@ -215,14 +224,6 @@ export function KundaliChartViews(props: Props) {
       <Pressable accessibilityRole="button" testID="kundali-explore-gochar" onPress={() => onGochar()} style={styles.link}>
         <Text style={ui.label}>{copy.explore} ›</Text>
       </Pressable>
-    </View>
-    <View style={ui.card}>
-      <Row ui={ui} id="kundali-chakra" art="lagna" heading={copy.three} title={copy.chakra}
-        detail={copy.compare} onPress={() => {
-          comparisonOffset.current = 0;
-          setChakra({ list: false, selected: 1 });
-          setPanel('chakra');
-        }} />
     </View>
     <Text style={[ui.small, styles.note]}>{copy.sharing}</Text>
     {sheet && <ChartSheet ui={ui} sheet={sheet} comparisonOffset={comparisonOffset} nested={trail.length > 0} onBack={back}
@@ -416,7 +417,8 @@ const styles = StyleSheet.create({
   origin: { borderRadius: 15, flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingHorizontal: 2, paddingVertical: 5, minHeight: 48 },
   controls: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   segments: { flexDirection: 'row', padding: 3, gap: 2, borderRadius: 14 },
-  segment: { flex: 1, minHeight: 44, padding: 3, alignItems: 'center', justifyContent: 'center', borderRadius: 10 },
+  compare: { flexGrow: 1.18 },
+  segment: { flex: 1, minHeight: 44, padding: 1, alignItems: 'center', justifyContent: 'center', borderRadius: 10 },
   toggle: { flexDirection: 'row', gap: 6, alignItems: 'center', minHeight: 44 },
   track: { height: 24, width: 40, borderRadius: 20, padding: 3 },
   knob: { width: 18, height: 18, borderRadius: 9 },
