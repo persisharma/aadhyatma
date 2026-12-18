@@ -51,6 +51,10 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$TESTED_SHA"
+          if [[ -z "$SSH_TARGET" || -z "$KEY" || -z "$HOSTS" ]]; then
+            echo "::error::Missing deployment credentials. Check VEDANSH_RESTRICTED_TARGET, VEDANSH_RESTRICTED_KEY and VEDANSH_PINNED_HOSTS in vedansh-production."
+            exit 1
+          fi
           umask 077
           dir=$(mktemp -d)
           trap 'rm -rf "$dir"' EXIT
@@ -59,3 +63,42 @@ jobs:
           printf '%s\n' "$HOSTS" > "$SSH_HOSTS"
           unset KEY HOSTS
           bash backend/deploy/oracle/deploy-existing-vm.sh
+
+  result:
+    name: Confirm backend deployment
+    needs: [test, deploy]
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - name: Distinguish verification from a live release
+        env:
+          TEST_RESULT: ${{ needs.test.result }}
+          DEPLOY_RESULT: ${{ needs.deploy.result }}
+          ACTIVATION: ${{ vars.VEDANSH_ACTIVATION }}
+        run: |
+          set -euo pipefail
+          if [[ "$TEST_RESULT" != success ]]; then
+            echo "::error::Backend checks did not pass. No release confirmed."
+            exit 1
+          fi
+          if [[ "$DEPLOY_RESULT" == success ]]; then
+            echo "Backend deployed and verified at \`$GITHUB_SHA\`." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          echo "Backend checks passed. No deployment confirmed for \`$GITHUB_SHA\`." >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$DEPLOY_RESULT" == skipped && "$GITHUB_EVENT_NAME" != workflow_dispatch ]]; then
+            echo "::notice::Checks only. The deployment gate was closed."
+            exit 0
+          fi
+          if [[ "$GITHUB_REF" != refs/heads/main || "$GITHUB_REF_PROTECTED" != true ]]; then
+            echo "::error::Dispatch from protected main."
+          elif [[ "$GITHUB_RUN_ATTEMPT" != 1 ]]; then
+            echo "::error::Start a fresh workflow run on main instead of retrying a previous run."
+          elif [[ "$ACTIVATION" != enabled ]]; then
+            echo "::error::Oracle activation is disabled. Review backend/deploy/oracle/README.md before enabling VEDANSH_ACTIVATION."
+          else
+            echo "::error::Deployment did not complete. Inspect the deploy job and verify the active version."
+          fi
+          exit 1
