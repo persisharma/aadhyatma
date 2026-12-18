@@ -2,22 +2,25 @@
 title: Rating and social follow prompts
 type: subsystem
 sources: [mobile/src/data/ratingPrompt.ts, mobile/src/data/engagementPrompts.ts, mobile/src/contexts/RatingPromptContext.tsx, mobile/src/components/RatingPromptSheet.tsx, design.md, RULEBOOK.md]
-last_verified_date: 2026-11-08
+last_verified_date: 2026-12-18
 confidence: high
 status: current
 ---
 
 ## Summary
 
-Rating and social following share `RatingPromptProvider`, the lightweight `ratingAsk` action bridge and one modal. Two launches OR two active days OR a completed share/save/practice action earn the first rating prompt. Dismissals use two days OR next completed action; low stars without a store handoff retain 30 days.
+Rating and social following share `RatingPromptProvider`, the `ratingAsk` action bridge and one modal. Android allows three initial automatic asks. Two launches, two active days or a completed action can earn the first ask. Before a successful Play redirect, dismissals can repeat after seven days or the next completed action.
 
-After a successful store URL dispatch, automatic rating ends and the next completed action earns social following. Store return alone does not open social. Instagram and configured Facebook each have a link and an explicit Already following confirmation. Page opening does not prove following. All configured confirmations end that campaign. Legacy handoffs advance to social; legacy declines stay suppressed.
+Opening Play cannot confirm a public review. Android allows two further automatic asks per review campaign. Each requires a completed reading, routine, mala, share or new bookmark at least seven days after the latest rating display or response. Further redirects never reset `postStoreAskCount`. A submitted low score pauses both prompts for 30 days. Legacy redirects qualify under the same rules and declines remain suppressed.
+
+A due rating takes priority over social. Otherwise a new action can earn the first social prompt after a redirect. Social dismissal allows another ask after two days or the next completed action. Only explicit Already following confirmations count for Instagram and Facebook. Confirming all configured pages ends social prompts for that campaign.
 
 ## Working rules
 
 - Keep the same delay, launch-selection ownership, brand/Explore/share visibility and foreground guards; recheck on timer completion.
 - Persist only in the existing rating record, serialize writes and await hydration. Stop pending timers/listeners on unmount. A failed URL must not advance review state.
-- Use the four authored languages and script fonts. Modal content scrolls for compact/enlarged system text; never truncate labels or disable scaling.
+- Android starts with five stars. Only Submit records the score and whether the user left the default untouched. For 1–3 stars, require a [fixed reason](../../backend/docs/metrics/events.md#android-rating-feedback), queue feedback and close in the app. For 4–5 stars, open the Play listing. Deploy the backend taxonomy before the mobile update.
+- Use the six authored languages and script fonts. Modal content scrolls for compact/enlarged system text; never truncate labels or disable scaling.
 - `engagementPrompts.ts` is the owner configuration. Instagram and the owner-supplied Facebook page share link are configured. Missing/invalid targets stay hidden. HTTPS app/browser fallback requires no native scheme queries.
 - To re-ask social, change `socialCampaignId` and deliver the updated bundle. To restart review eligibility, change `reviewCampaignId`; social confirmations survive. Change both to restart both stages. Each stored campaign migrates once, without clearing any unrelated app data. These are bundle controls, not an instant remote dashboard.
 - Manual More rating remains rating. No automatic posting/following, native dependency, release or version change is introduced.

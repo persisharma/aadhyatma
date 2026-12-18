@@ -14,15 +14,7 @@ import { ENGAGEMENT_PROMPTS, newSocialPromptState, parseSocialPromptState, type 
 
 export const RATING_PROMPT_STORAGE_KEY = '@vedansh/rating-prompt';
 
-/**
- * `pending`  — never answered; still askable (subject to the gate).
- * `rated`    — a successful store hand-off. Automatic asking has ended.
- * `declined` — the user tapped "Don't ask again". Never ask again.
- *
- * Note "rated" records that we *handed off* to the store, not that a review was
- * actually written — the app cannot observe that, and asking again after a
- * hand-off would be the nagging we're trying to avoid.
- */
+/** Legacy "rated" means a store URL opened. Only "declined" is an opt-out. */
 export type RatingPromptOutcome = 'pending' | 'rated' | 'declined';
 
 /**
@@ -60,16 +52,16 @@ export type RatingPromptState = {
    */
   asksByTrigger: Partial<Record<RatingAskTrigger, number>>;
   /**
-   * Epoch ms of the last 1–3★ tap on the card, or null. Those users get the
-   * thank-you step instead of the store, and the card stays away for
+   * Epoch ms of the last 1–3★ submission, or null. The card stays away for
    * `LOW_RATING_COOLDOWN_DAYS` so what they disliked can be fixed first.
    */
   lowRatedAt: number | null;
   /** Last explicit response; none also covers killing the app while the ask is open. */
   response: 'none' | 'dismissed' | 'low' | 'store';
   respondedAt: number | null;
-  /** Successful store hand-offs stop automatic rating asks. */
   storeHandoffCount: number;
+  /** Automatic Android displays since the first store hand-off in this campaign. */
+  postStoreAskCount: number;
   /** Legacy follow-up timestamp retained for storage compatibility; no longer used. */
   followupActionAt: number | null;
 };
@@ -85,6 +77,7 @@ export const RATING_PROMPT_DEFAULTS: RatingPromptState = {
   response: 'none',
   respondedAt: null,
   storeHandoffCount: 0,
+  postStoreAskCount: 0,
   followupActionAt: null,
 };
 
@@ -94,34 +87,14 @@ export const MIN_APP_OPENS = 2;
 export const MIN_ACTIVE_DAYS = 2;
 /** Close: time-only repeat after a week; a completed action can qualify earlier. */
 export const REASK_COOLDOWN_DAYS = 7;
-/**
- * Lifetime ceiling on automatic asks (any outcome — shown counts, not just
- * accepted). Matches the OS's own ~3-prompts-a-year restraint so a user who has
- * dismissed three times is left alone; a successful store hand-off also ends
- * automatic rating asks. Enforced in isEligibleForRatingPrompt via askCount.
- */
+/** Initial automatic asks, also the lifetime ceiling for iOS StoreKit attempts. */
 export const MAX_ASKS: number | null = 3;
-/**
- * In-app stars at or above this hand off to the store's review page; below it the
- * card thanks the user and offers "Write to us" first. The store link stays on
- * that low-star step too (product decision, Oct 2026): hiding the store from
- * unhappy users is review gating, which Play's ratings policy and the US FTC
- * treat as deceptive.
- */
+/** Further redirects never replenish this separate Android allowance. */
+export const MAX_POST_STORE_ASKS = 2;
+/** Submit opens Google Play only for these scores. */
 export const STORE_MIN_STARS = 4;
-/** Quiet period after a 1–3★ tap (product decision, Oct 2026). */
+/** Quiet period after a submitted low rating. */
 export const LOW_RATING_COOLDOWN_DAYS = 30;
-/**
- * Inbox the low-star step's "Write to us" opens a pre-filled email to. `null`
- * hides that button, leaving the store link and Close. Use a support inbox, not
- * a personal address: it ships inside the app.
- */
-export const FEEDBACK_EMAIL: string | null = 'vedansh.app.support@gmail.com';
-
-/** Read through a function so tests can stand in an address. */
-export function feedbackEmail(): string | null {
-  return FEEDBACK_EMAIL;
-}
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -142,10 +115,13 @@ export function parseRatingPromptState(raw: string | null): RatingPromptState {
       typeof value === 'number' && Number.isFinite(value) && value > 0 ? value : null;
     const lastAskedAt = positiveTime(parsed.lastAskedAt);
     const lowRatedAt = positiveTime(parsed.lowRatedAt);
-    const count = typeof parsed.storeHandoffCount === 'number' && Number.isSafeInteger(parsed.storeHandoffCount) && parsed.storeHandoffCount >= 0
-      ? parsed.storeHandoffCount : parsed.outcome === 'rated' ? 1 : 0;
-    // Any prior store hand-off now advances to the social stage.
-    const handedOff = count > 0 || parsed.outcome === 'rated';
+    const counter = (value: unknown) =>
+      typeof value === 'number' && Number.isSafeInteger(value) && value > 0 ? value : 0;
+    const count = counter(parsed.storeHandoffCount) || (parsed.outcome === 'rated' ? 1 : 0);
+    // A later dismissal, interrupted ask or low score must survive a cold start.
+    const response = lowRatedAt !== null ? 'low'
+      : parsed.response === 'none' || parsed.response === 'dismissed' || parsed.response === 'low'
+        ? parsed.response : count > 0 ? 'store' : 'none';
     return {
       campaignId: ENGAGEMENT_PROMPTS.reviewCampaignId,
       social: parseSocialPromptState(parsed.social),
@@ -153,23 +129,16 @@ export function parseRatingPromptState(raw: string | null): RatingPromptState {
         typeof parsed.askCount === 'number' && Number.isFinite(parsed.askCount) && parsed.askCount >= 0
           ? Math.floor(parsed.askCount)
           : RATING_PROMPT_DEFAULTS.askCount,
-      lastAskedAt:
-        typeof parsed.lastAskedAt === 'number' && Number.isFinite(parsed.lastAskedAt) && parsed.lastAskedAt > 0
-          ? parsed.lastAskedAt
-          : RATING_PROMPT_DEFAULTS.lastAskedAt,
+      lastAskedAt,
       outcome: parsed.outcome === 'declined' ? 'declined'
-        : handedOff ? 'rated' : 'pending',
-      response: handedOff ? 'store'
-        : ['none', 'dismissed', 'low', 'store'].includes(parsed.response ?? '') ? parsed.response!
-        : lowRatedAt !== null ? 'low' : 'none',
-      respondedAt: positiveTime(parsed.respondedAt) ?? (handedOff ? (lastAskedAt ?? 1) : lowRatedAt),
+        : count > 0 && response !== 'low' ? 'rated' : 'pending',
+      response,
+      respondedAt: positiveTime(parsed.respondedAt) ?? (response === 'store' ? lastAskedAt : lowRatedAt),
       storeHandoffCount: count,
+      postStoreAskCount: count > 0 ? counter(parsed.postStoreAskCount) : 0,
       followupActionAt: positiveTime(parsed.followupActionAt),
       asksByTrigger: parseAsksByTrigger(parsed.asksByTrigger),
-      lowRatedAt:
-        typeof parsed.lowRatedAt === 'number' && Number.isFinite(parsed.lowRatedAt) && parsed.lowRatedAt > 0
-          ? parsed.lowRatedAt
-          : RATING_PROMPT_DEFAULTS.lowRatedAt,
+      lowRatedAt,
     };
   } catch {
     return newRatingPromptState();
@@ -208,29 +177,40 @@ export type RatingEligibilityInput = {
 
 /** Dismissal and low-star pauses have time-based deadlines; store hand-offs do not. */
 export function timeBasedRatingAskAt(state: RatingPromptState): number | null {
-  if (state.outcome !== 'pending') return null;
+  if (state.outcome !== 'pending' || state.storeHandoffCount > 0) return null;
   const at = state.response === 'low' ? state.lowRatedAt ?? state.respondedAt
     : state.respondedAt ?? state.lastAskedAt;
   if (at === null) return null;
   return at + (state.response === 'low' ? LOW_RATING_COOLDOWN_DAYS : REASK_COOLDOWN_DAYS) * DAY_MS;
 }
 
-/**
- * Whether the sheet may auto-open right now. Every clause is a reason NOT to
- * ask; the ask has to earn its way past all of them.
- */
+export function inLowRatingCooldown(state: RatingPromptState, now: number): boolean {
+  if (state.response !== 'low' && state.lowRatedAt === null) return false;
+  const at = state.lowRatedAt ?? state.respondedAt ?? state.lastAskedAt ?? now;
+  return now < at + LOW_RATING_COOLDOWN_DAYS * DAY_MS;
+}
+
+/** A due follow-up waits for an action. No timer or app open can trigger it. */
+export function postStoreRatingDue(state: RatingPromptState, now: number): boolean {
+  if (!state.storeHandoffCount || state.outcome === 'declined' ||
+      state.postStoreAskCount >= MAX_POST_STORE_ASKS) return false;
+  const last = Math.max(state.lastAskedAt ?? 0, state.respondedAt ?? 0);
+  return now >= last + REASK_COOLDOWN_DAYS * DAY_MS &&
+    !inLowRatingCooldown(state, now);
+}
+
 export function isEligibleForRatingPrompt(input: RatingEligibilityInput): boolean {
   const { state, appOpens, activeDays, trigger, now, blockedBySurface } = input;
-  if (state.outcome !== 'pending' || state.storeHandoffCount > 0) return false;
-  if (MAX_ASKS !== null && state.askCount >= MAX_ASKS) return false;
-  if (blockedBySurface) return false;
+  if (blockedBySurface || state.outcome === 'declined') return false;
   const completedAction = trigger !== undefined && trigger !== 'app-engaged';
+  if (state.storeHandoffCount > 0) return completedAction && postStoreRatingDue(state, now);
+  if (state.outcome !== 'pending' || (MAX_ASKS !== null && state.askCount >= MAX_ASKS)) return false;
   const responseAt = state.respondedAt ?? state.lastAskedAt;
   if (state.response === 'low' || state.lowRatedAt !== null) {
-    return now - (state.lowRatedAt ?? responseAt ?? now) >= LOW_RATING_COOLDOWN_DAYS * DAY_MS;
+    return !inLowRatingCooldown(state, now);
   }
   if (responseAt !== null) {
-    // Dismissed or killed while open: two days OR the next completed action.
+    // Dismissed or killed while open: seven days OR the next completed action.
     return completedAction || now - responseAt >= REASK_COOLDOWN_DAYS * DAY_MS;
   }
   return appOpens >= MIN_APP_OPENS || activeDays >= MIN_ACTIVE_DAYS || completedAction;
@@ -248,6 +228,7 @@ export function afterAsked(
   return {
     ...state,
     askCount: state.askCount + 1,
+    postStoreAskCount: state.postStoreAskCount + (state.storeHandoffCount > 0 ? 1 : 0),
     lastAskedAt: now,
     response: 'none',
     respondedAt: null,
@@ -260,19 +241,19 @@ export function afterAsked(
   };
 }
 
-/** Close/Maybe later: two days or a new completed action, whichever comes first. */
+/** Close/Maybe later: seven days or a new completed action, whichever comes first. */
 export function afterDismissed(state: RatingPromptState, now: number): RatingPromptState {
   return { ...state, response: 'dismissed', respondedAt: now, lowRatedAt: null, followupActionAt: null };
 }
 
-/** A successful store hand-off, at any star count, advances to the social stage. */
+/** Record a store dispatch without resetting the follow-up count. */
 export function afterRated(state: RatingPromptState, now: number, _stars = 5): RatingPromptState {
   const storeHandoffCount = state.storeHandoffCount + 1;
   return { ...state, outcome: 'rated',
     response: 'store', respondedAt: now, lowRatedAt: null, followupActionAt: null, storeHandoffCount };
 }
 
-/** 1–3★ always gets a 30-day pause, including the thank-you step's store link. */
+/** Submitted 1–3★ feedback starts a 30-day pause. */
 export function afterLowRating(state: RatingPromptState, now: number): RatingPromptState {
   return { ...state, outcome: 'pending', lowRatedAt: now, response: 'low', respondedAt: now, followupActionAt: null };
 }
@@ -306,14 +287,4 @@ export function storeListingUrl(platform: string): string {
  */
 export function storeReviewUrl(platform: string): string {
   return platform === 'ios' ? `${APP_STORE_URL}?action=write-review` : PLAY_STORE_URL;
-}
-
-/**
- * The pre-filled email behind "Write to us". It opens in the user's mail app and
- * they choose whether to send it, so nothing leaves the phone without them.
- */
-export function feedbackMailto(email: string, stars: number, platform: string, appVersion: string): string {
-  const subject = `Vedansh feedback (${stars}/5)`;
-  const body = `Rating: ${stars}/5\nApp: ${appVersion} (${platform})\n\nWhat should we fix?\n\n`;
-  return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }

@@ -1,0 +1,44 @@
+appId: com.prashantsharma.vedansh
+---
+- runFlow: _launch.yaml
+- assertVisible: { id: "home-today-card" }
+- assertVisible: { id: "home-rashifal" }
+- assertVisible: { id: "home-kundali" }
+- assertVisible: { id: "home-jyotish" }
+- assertVisible: { id: "home-suvichar" }
+# Kundali is the first entry into a cold Panchang stack. Back must find its root.
+- tapOn: { id: "home-kundali" }
+- extendedWaitUntil:
+    visible: { id: "kundali-date-input" }
+    timeout: 30000
+- tapOn: "Back|वापस"
+- extendedWaitUntil:
+    visible: "Jyotish"
+    timeout: 30000
+- tapOn: { id: "tab-home" }
+- tapOn: { id: "home-rashifal" }
+- extendedWaitUntil:
+    visible: { id: "rashifal-sign-0" }
+    timeout: 20000
+- tapOn: { id: "rashifal-sign-0" }
+- assertVisible: { id: "rashifal-day-0" }
+- tapOn: "Back|वापस"
+- assertVisible: { id: "home-today-card" }
+- tapOn: { id: "home-jyotish" }
+- extendedWaitUntil:
+    visible: { id: "jyotish-illustrated-landing" }
+    timeout: 30000
+# Manually change modes and use the same Home shortcut again.
+- tapOn: "Panchang"
+- assertVisible: { id: "panchang-selected-date" }
+- tapOn: { id: "tab-home" }
+- tapOn: { id: "home-jyotish" }
+- assertVisible: { id: "jyotish-illustrated-landing" }
+- tapOn: { id: "tab-home" }
+- tapOn: { id: "home-today-card" }
+- assertVisible: { id: "panchang-selected-date" }
+- tapOn: { id: "tab-home" }
+- tapOn: { id: "home-suvichar" }
+- assertVisible: { id: "suvichar-mode-ready" }
+- tapOn: "Back|वापस"
+- assertVisible: { id: "home-suvichar" }

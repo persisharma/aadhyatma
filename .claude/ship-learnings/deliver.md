@@ -36,3 +36,10 @@ Learnings are auto-captured after each /ship run. Read before starting the phase
 **Category:** verification
 **Example:** Passing a browser chart matrix does not establish a native reader handoff or physical device performance.
 **Resolution pattern:** Record the build, actual profile, tested paths and remaining device checks in the draft.
+
+### Keep activation prerequisites visible in the draft
+
+**Seen:** 1x — 2026-12-18
+**Category:** operations
+**Example:** The boot barrier can complete with the verified backend available and a withheld proxy startup marker. The shared virtual hosts can still be offline.
+**Resolution pattern:** Require an independent outage alert and an isolated rehearsal before activation. Record the exact tested backend checkpoint separately from mobile work on a shared branch.

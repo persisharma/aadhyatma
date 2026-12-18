@@ -85,3 +85,10 @@ Learnings are auto-captured after each /ship run. Read before starting the phase
 **Category:** testing
 **Example:** An unchanged person ID can hide a change in birth time.
 **Resolution pattern:** Open a practice, change the same profile’s input and verify the original sheet closes.
+
+### Test Prisma transaction setup on real PostgreSQL as well as in-memory SQL
+
+**Seen:** 1x — 2026-12-17
+**Category:** database
+**Example:** PostgreSQL retains relation hint flags after a trigger or rule is dropped. Relying on those flags kept readiness blocked after a repair.
+**Resolution pattern:** Query actual catalog entries and test rejection, repair, recheck and replay on restricted connections.

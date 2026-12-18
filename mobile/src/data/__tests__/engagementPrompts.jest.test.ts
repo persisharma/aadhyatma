@@ -40,24 +40,25 @@ it('defensively hydrates corrupt social counters and confirmations', () => {
     confirmed: { instagram: 'yes', facebook: true } })).toEqual({ ...newSocialPromptState(), confirmed: { facebook: true } });
 });
 it('a social reset is applied once and preserves the review and other app data', () => {
-  const reviewed = { ...afterRated(RATING_PROMPT_DEFAULTS, now), social: {
+  const reviewed = { ...afterRated(RATING_PROMPT_DEFAULTS, now), postStoreAskCount: 2, social: {
     ...newSocialPromptState(), askCount: 9, lastAskedAt: now, confirmed: { instagram: true, facebook: true },
   } };
   ENGAGEMENT_PROMPTS.socialCampaignId = 'diwali-2026';
   const reset = parseRatingPromptState(JSON.stringify(reviewed));
   expect(reset.outcome).toBe('rated');
   expect(reset.storeHandoffCount).toBe(1);
+  expect(reset.postStoreAskCount).toBe(2);
   expect(reset.social).toEqual(newSocialPromptState());
   const answered = { ...reset, social: { ...reset.social, confirmed: { instagram: true } } };
   expect(parseRatingPromptState(JSON.stringify(answered))).toEqual(answered);
 });
 it('a separate review campaign can intentionally restart rating without clearing social confirmations', () => {
-  const reviewed = { ...afterRated(RATING_PROMPT_DEFAULTS, now), social: {
+  const reviewed = { ...afterRated(RATING_PROMPT_DEFAULTS, now), postStoreAskCount: 2, social: {
     ...newSocialPromptState(), confirmed: { instagram: true },
   } };
   ENGAGEMENT_PROMPTS.reviewCampaignId = 'review-relaunch-2026';
   const reset = parseRatingPromptState(JSON.stringify(reviewed));
-  expect(reset).toMatchObject({ campaignId: 'review-relaunch-2026', outcome: 'pending', storeHandoffCount: 0,
+  expect(reset).toMatchObject({ campaignId: 'review-relaunch-2026', outcome: 'pending', storeHandoffCount: 0, postStoreAskCount: 0,
     social: { confirmed: { instagram: true } } });
   expect(parseRatingPromptState(JSON.stringify(reset))).toEqual(reset);
 });

@@ -1,0 +1,15 @@
+[Unit]
+Description=Recover interrupted Vedansh cutover and validate ingress
+Requires=vedansh-boot.service
+After=network-online.target vedansh-boot.service
+Wants=network-online.target
+OnFailure=vedansh-operator-alert.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I /usr/local/libexec/vedansh-control.py watch
+TimeoutStartSec=540
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

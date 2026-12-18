@@ -25,7 +25,7 @@ same day updates that row.
 | `notifCanAskAgain` | boolean | Whether the OS permits another prompt |
 | `alarmEnabled` | boolean | Whether any Vedansh alarm is enabled |
 | `alarmCount` | integer | 0–10000 |
-| `dayKey` | string | Valid `YYYY-MM-DD` device-local date |
+| `dayKey` | string | Valid ASCII `YYYY-MM-DD` (Gregorian years 0001–9999) device-local date |
 
 The client sends this on the first foreground after installation and then once
 per local day, or when the permission/alarm fingerprint changes. It uses

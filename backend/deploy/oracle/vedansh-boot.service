@@ -1,0 +1,18 @@
+[Unit]
+Description=Restore pending Vedansh configuration before serving
+After=local-fs.target
+Before=caddy.service vedansh-metrics.service
+OnFailure=vedansh-operator-alert.service
+
+[Service]
+Type=oneshot
+RuntimeDirectory=vedansh
+RuntimeDirectoryMode=0755
+RemainAfterExit=yes
+ExecStart=/usr/bin/python3 -I /usr/local/libexec/vedansh-control.py boot
+TimeoutStartSec=45
+UMask=0077
+
+[Install]
+RequiredBy=vedansh-metrics.service
+WantedBy=caddy.service

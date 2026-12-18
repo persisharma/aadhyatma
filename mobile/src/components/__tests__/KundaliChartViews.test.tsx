@@ -5,12 +5,15 @@ import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { GitaLanguageProvider, type Lang } from '@/data/gita/language';
 import { computeGocharSnapshot } from '@/panchang/gochar';
 import { syntheticLearningChart } from '@/panchang/__tests__/fixtures/learningChart';
-import type { ChartOrigin } from '@/panchang/kundaliViews';
+import { computeKundali, GRAHA_NAMES_EN, GRAHA_ORDER, RASHI_NAMES_EN } from '@/panchang/kundali';
+import { learningReadings } from '@/panchang/kundaliLearning';
+import { wholeSignView, type ChartOrigin } from '@/panchang/kundaliViews';
 import { KundaliChartViews } from '../KundaliChartViews';
 
 const at = new Date('2026-12-16T18:30:00Z'); // 17 December IST
 const adult = syntheticLearningChart(true, at);
 const child = syntheticLearningChart(false, at);
+const onReading = jest.fn();
 const onTransit = jest.fn();
 const onGochar = jest.fn();
 const onReference = jest.fn();
@@ -26,7 +29,7 @@ function Host({ chart }: { chart: typeof adult }) {
   const [restore, setRestore] = useState<number | null>(null);
   return <>
     <KundaliChartViews {...{ chart, at, origin, onOrigin, layout, onLayout, overlay, onOverlay,
-      house, onHouse, onGochar, focused }} onReference={graha => {
+      house, onHouse, onGochar, onReading, focused }} onReference={graha => {
         setFocused(false);
         onReference(graha);
       }} onTransit={(graha, from) => {
@@ -58,6 +61,78 @@ afterEach(() => {
   jest.restoreAllMocks();
   jest.clearAllMocks();
   mockFactor = 1;
+});
+
+const glanceIds = (id = 'kundali-glance') => byId(id)
+  .findAll(node => typeof node.props.onPress === 'function' && node.props.testID?.startsWith('kundali-glance-birth-'))
+  .map(node => node.props.testID.replace('kundali-glance-birth-', ''));
+
+test('matches the approved Signals groups, opens every reading and keeps all planets in house order', () => {
+  const sample = computeKundali({ date: new Date('1961-06-22T05:47:00+05:30'), latitude: 23.1765,
+    longitude: 75.7885, timezone: 'Asia/Kolkata' });
+  render(sample, 'hi');
+  expect(glanceIds('kundali-glance-care')).toEqual(['sun', 'jupiter']);
+  expect(glanceIds('kundali-glance-mixed')).toEqual(['mercury', 'mars', 'saturn', 'ketu']);
+  expect(glanceIds('kundali-glance-supportive')).toEqual(['rahu', 'moon', 'venus']);
+  expect(label('kundali-house-1')).toContain('◆ ध्यान दें · सूर्य');
+  for (const g of GRAHA_ORDER) {
+    tap('kundali-glance-birth-' + g);
+    expect(onReading).toHaveBeenLastCalledWith(g);
+  }
+  tap('kundali-glance-houses');
+  expect(glanceIds()).toEqual(['sun', 'mercury', 'mars', 'rahu', 'moon', 'jupiter', 'saturn', 'ketu', 'venus']);
+  expect(label('kundali-house-1')).not.toContain('◆');
+  expect(onReference).not.toHaveBeenCalled();
+});
+
+test('no empty care row and no personal indicators for a child', () => {
+  const noCare = computeKundali({ date: new Date('1984-04-13T12:00:00+05:30'), latitude: 34.0837,
+    longitude: 74.7973, timezone: 'Asia/Kolkata' });
+  render(noCare);
+  expect(glanceIds()).toHaveLength(9);
+  expect(text()).not.toContain('kundali-glance-care');
+  act(() => tree.unmount());
+  render(child);
+  expect(text()).not.toContain('kundali-glance-signals');
+  expect(text()).not.toContain('◆');
+  tap('kundali-glance-birth-mars');
+  expect(onReference).toHaveBeenCalledWith('mars');
+  expect(onReading).not.toHaveBeenCalled();
+});
+
+test('the summary follows every origin and layout with separate current positions and natal signals', () => {
+  render();
+  const natal = learningReadings(adult, at);
+  const transits = computeGocharSnapshot(adult, at).transits;
+  for (const origin of ['lagna', 'moon', 'sun'] as const) {
+    tap('kundali-origin-' + origin);
+    const view = wholeSignView(adult, origin);
+    const ordered = view.placements.slice().sort((a, b) => a.house - b.house);
+    for (const layout of ['picture', 'south', 'topics']) {
+      tap('kundali-view-' + layout);
+      tap('kundali-glance-signals');
+      for (const card of natal) {
+        expect(glanceIds('kundali-glance-' + card.tone)).toContain(card.graha);
+      }
+      tap('kundali-glance-houses');
+      expect(glanceIds()).toEqual(ordered.map(p => p.graha));
+      expect(tree.root.findAllByProps({ testID: 'kundali-glance-transit-sun' })).toHaveLength(0);
+      tap('kundali-gochar-overlay');
+      for (const p of ordered) {
+        expect(label('kundali-glance-birth-' + p.graha)).toBe(
+          ['Birth', GRAHA_NAMES_EN[p.graha], 'House ' + p.house, RASHI_NAMES_EN[p.rashiIndex]].join(', '));
+      }
+      for (const t of transits) {
+        const house = view.houses.indexOf(t.transitRashiIndex) + 1;
+        expect(label('kundali-glance-transit-' + t.graha)).toContain(
+          ['17 Dec 2026 · 06:00 IST', GRAHA_NAMES_EN[t.graha], 'House ' + house, RASHI_NAMES_EN[t.transitRashiIndex]].join(', '));
+      }
+      tap('kundali-glance-transit-moon');
+      expect(onTransit).toHaveBeenLastCalledWith('moon', undefined);
+      expect(byId('kundali-glance-houses').props.accessibilityState.selected).toBe(true);
+      tap('kundali-gochar-overlay');
+    }
+  }
 });
 
 test('switches whole-sign origins in both diagrams and the accessible list, preserving natal positions', () => {

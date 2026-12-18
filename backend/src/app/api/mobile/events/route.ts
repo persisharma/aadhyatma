@@ -62,8 +62,8 @@ export async function POST(req: Request) {
   }
 
   // A fully valid batch keeps the original 204 contract. A batch with skipped
-  // events is still acknowledged with 2xx (the client drops a sent batch on any
-  // 2xx), and the body says which events were skipped and why.
+  // events returns a 200 receipt accounting for every input position so the
+  // client can advance without replaying already accepted siblings.
   if (parsed.rejected.length === 0) {
     return new NextResponse(null, { status: 204 });
   }

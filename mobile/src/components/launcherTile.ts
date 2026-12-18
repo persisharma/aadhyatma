@@ -17,3 +17,10 @@ export const libraryTileHeight = (tileWidth: number, largeText: boolean) =>
   largeText
     ? Math.max(LAUNCHER_TILE_HEIGHT, Math.ceil((tileWidth - 2) / WIDE_COVER_RATIO) + 2)
     : LAUNCHER_TILE_HEIGHT;
+
+/** Painted Home covers share whole-point tracks, including on fractional Android densities. */
+export const HOME_COVER_GAP = 10;
+export function homeCoverWidth(gridWidth: number, largeText: boolean) {
+  const columns = largeText ? 2 : 3;
+  return Math.floor((gridWidth - (columns - 1) * HOME_COVER_GAP) / columns);
+}

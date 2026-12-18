@@ -1,6 +1,7 @@
 jest.mock('@/analytics/eventBus', () => ({
   emitEvent: jest.fn(),
   flushEvents: jest.fn(),
+  resumeEventDelivery: jest.fn(),
 }));
 // Run the idle task synchronously so the mount effect is observable (overridable).
 jest.mock('@/utils/runWhenIdle', () => ({

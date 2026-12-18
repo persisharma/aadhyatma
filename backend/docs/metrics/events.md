@@ -39,11 +39,21 @@ sync).
 - **Whole-request rejection (`400`):** only for a structurally invalid request —
   invalid JSON, body not an object, bad `installId` / `platform` / `appVersion`,
   or `events` not a 1–200 array. Body limit is 1 MB (`413`).
-- **Client handling:** the app deletes a sent batch on any `2xx` (and on
-  `400`/`413`/`422`), and does not read the body. Before partial acceptance, one
-  bad event (an OTA-shipped name the backend did not know yet, or a wrong phone
-  clock) turned the whole batch into a `400` and up to 199 good events were
-  lost. The fix is server-side, so it also covers already-shipped app builds.
+- **Client handling:** mobile stores sanitized events in a device-local FIFO.
+  The original queue remains readable. After 500 entries, new events spill into
+  additional local pages. Only one uploader drains batches of up to 200, oldest
+  first, with the original event dates and times. Queue pages stay out of backups.
+- **Recovery:** offline, timeout, server, authentication and routing failures keep
+  the batch for later. Launch, foreground and periodic flushes retry. Resuming
+  waits for any in-flight upload, then retries even during a configuration cooldown.
+  The client consumes 204, legacy 201, or a 200 receipt whose accepted and rejected
+  counts cover the batch. A maintenance page cannot serve as that receipt.
+  Explicit whole-payload rejections (400, 413, 422) and permanently rejected
+  entries in a partial receipt are terminal. Ship new event names server-first.
+- **Limits:** delivery depends on available device storage. A failed write is
+  retried from memory while the process survives. Clearing app data removes
+  pending events. Losing the response after a successful insert can cause
+  duplicate events on retry because v1 has no server-side event ID.
 
 ## Request body (batched)
 
@@ -61,7 +71,7 @@ sync).
 
 `installId` / `platform` / `appVersion` are shared across the batch. Per event:
 `name` (allowlisted), optional `screen`/`tab` (printable ≤64), `dayKey`
-(`YYYY-MM-DD`), optional `at` (epoch ms), optional `params`.
+(ASCII `YYYY-MM-DD` (Gregorian years 0001–9999)), optional `at` (epoch ms), optional `params`.
 
 ## Data scope / privacy
 
@@ -79,10 +89,26 @@ stay aggregate.
 | Home social banner | `home_social` | `action` (fixed values below) |
 | Widget funnel | `widget_promo_seen`, `widget_add_tap`, `widget_setup_opened` | `surface` |
 | Notification funnel | `notif_prompt_seen`, `notif_prompt_result`, `notif_settings_opened` | `surface`, `result` |
-| Rating funnel | `rating_trigger_eligible`, `rating_prompt_shown`, `in_app_sentiment`, `store_review_requested` | `trigger`, `value` |
+| Rating funnel | `rating_trigger_eligible`, `rating_prompt_shown`, `in_app_sentiment`, `rating_feedback`, `store_review_requested` | `trigger`, `value`, `stars`, `reason` |
 | Reliability | `app_start`, `app_foreground`, `js_error`, `unhandled_rejection`, `slow_frame` | `type`, `name`, `code_hash`, `ms_bucket` |
 
 `widget_installed` is **derived** from `DeviceHeartbeat` (alarm/widget flag), not emitted.
+
+### Android rating feedback
+
+Deploy the backend allowlist before the mobile update. Older servers reject the
+new reason event and the additional stars field. No database migration is required.
+
+- The rating sheet starts with five stars. Star and reason edits stay local. Back
+  and Maybe later discard the draft. Only Submit queues a response.
+- `in_app_sentiment` records the submitted `stars` and the bucket `value` (1–3
+  negative, 4–5 positive). `used_default` is true only when the user submits five
+  stars without tapping a star. Earlier builds counted taps and lack this flag.
+- 1–3 stars require a reason and also queue `rating_feedback` with `stars` and
+  one of `content`, `audio`, `navigation`, `performance`, `reminders` or `other`.
+  These two events describe one response. No free text enters analytics.
+- 4–5 stars request the Play listing. `store_review_requested` measures the
+  attempt. The app cannot prefill or confirm a published rating.
 
 ## Install table
 

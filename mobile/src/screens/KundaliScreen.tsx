@@ -1112,7 +1112,7 @@ function KundaliResult({
         <KundaliChartViews focused={focused} chart={chart} at={now} origin={origin} onOrigin={setOrigin}
           overlay={overlay} onOverlay={setOverlay} layout={layout} onLayout={setLayout}
           house={house} onHouse={setHouse} onGochar={(all?: boolean) => switchTab('gochar', all)}
-          onTransit={onTransit} onReference={onOpenGrahaReference} />
+          onReading={graha => onDetail('graha', graha)} onTransit={onTransit} onReference={onOpenGrahaReference} />
       )}
       {activeTab === 'grahas' && (readings
         ? <GrahaList chart={chart} at={now} onGraha={g => onDetail('graha',g)} />
