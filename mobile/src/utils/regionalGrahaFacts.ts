@@ -192,6 +192,10 @@ const teluguNames: Record<Graha, [period: string, possessive: string]> = {
   saturn: ['శని', 'శని'], rahu: ['రాహు', 'రాహువు'], ketu: ['కేతు', 'కేతువు'],
 };
 
+export function teluguGrahaPossessive(graha: Graha) {
+  return teluguNames[graha][1];
+}
+
 export function periodName(lang: Regional, graha: Graha) {
   return lang === 'te' ? teluguNames[graha][0] : names[graha][index[lang]];
 }
@@ -246,7 +250,7 @@ export function regionalStrength(
     `રાશિનો સ્વામી ${ruler} છે. ${name} માટે તે ${relation}`,
     `ರಾಶಿಯ ಅಧಿಪತಿ ${ruler}. ${name} ಗ್ರಹಕ್ಕೆ ಅವನು ${relation}`,
     `राशीचा स्वामी ${ruler} आहे. ${name} या ग्रहासाठी तो ${relation}`,
-    `రాశి అధిపతి ${ruler}. ${teluguNames[graha][1]} దృష్టిలో అతడు ${relation}`,
+    `రాశి అధిపతి ${ruler}. ${teluguGrahaPossessive(graha)} దృష్టిలో అతడు ${relation}`,
   ][i];
 }
 
@@ -317,7 +321,7 @@ export function regionalGrahaBasis(lang: Lang, node: BasisNode) {
       `${from} માટે ${to} ${relation} છે`,
       `${from} ಗ್ರಹಕ್ಕೆ ${to} ${relation}`,
       `${from} या ग्रहासाठी ${to} ${relation} आहे`,
-      `${teluguNames[node.from][1]} దృష్టిలో ${to} ${relation}`,
+      `${teluguGrahaPossessive(node.from)} దృష్టిలో ${to} ${relation}`,
     ][i];
   }
   if (node.kind === 'dasha') {

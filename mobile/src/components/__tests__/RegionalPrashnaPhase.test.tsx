@@ -73,3 +73,73 @@ test.each(langs)('job change shows the decision, then its expanded evidence in %
     act(() => tree.unmount());
   }
 });
+
+test('the entire decision catalogue has unique bilingual keys, including the superseded fallback', () => {
+  const { rows, source } = require('@/data/kundali/regional-decisions.json');
+  expect(source.verified).toBe(false);
+  expect(rows).toHaveLength(108);
+  const seen = new Set<string>();
+  for (const [hi, en, ...copy] of rows) {
+    seen.add(JSON.stringify([hi, en]));
+    expect(copy).toHaveLength(4);
+    langs.forEach((lang, index) => {
+      expect(copy[index]).toMatch(scripts[lang]);
+      expect(regionalDecision(lang, { hi, en })).toBe(copy[index]);
+      expect(regionalDecision(lang, { hi: hi + '!', en })).toBeUndefined();
+      expect(regionalDecision(lang, { hi, en: en + '!' })).toBeUndefined();
+    });
+    expect(kannadaTextKitSafe(copy[1])).toBe(copy[1]);
+  }
+  expect(seen.size).toBe(rows.length);
+  const selected = new Set(phases.flatMap(ph => (['supportive', 'mixed', 'active', 'effort', 'limited'] as const)
+    .flatMap(tone => Object.values(phaseDecisionCopy(ph.purposeId, ph.questionId, tone))
+      .map(({ hi, en }) => JSON.stringify([hi, en])))));
+  expect(selected.size).toBe(107);
+  expect([...seen].filter(key => !selected.has(key))).toEqual([expect.stringContaining('before leaving.')]);
+});
+
+test.each(langs)('the decision keeps uncertainty and consent explicit in %s', lang => {
+  const i = langs.indexOf(lang);
+  const job = phaseDecisionCopy('naukri', 'job-switch', 'effort');
+  const course = phaseDecisionCopy('vidya', 'study-course', 'active');
+  const marriage = phaseDecisionCopy('vivah', 'general', 'limited');
+  expect(regionalDecision(lang, job.nextStep)).toContain(['રાજીનામું ન આપો', 'ರಾಜೀನಾಮೆ ನೀಡಬೇಡಿ', 'राजीनामा देऊ नका', 'రాజీనామా చేయకండి'][i]);
+  expect(regionalDecision(lang, course.headline)).toContain(['નક્કી થતો નથી', 'ಆಯ್ಕೆ ಮಾಡಲಾಗದು', 'ठरत नाही', 'ఎంచుకోలేం'][i]);
+  expect(regionalDecision(lang, marriage.nextStep)).toContain(['બંનેની સંમતિ', 'ಇಬ್ಬರ ಒಪ್ಪಿಗೆ', 'दोघांची संमती', 'ఇద్దరి సమ్మతి'][i]);
+});
+
+test.each(langs)('decision references distinguish one house from several without changing their order in %s', lang => {
+  const i = langs.indexOf(lang);
+  const counts = new Set<number>();
+  for (const phase of phases) {
+    const get = regionalPhase(lang, phase)!;
+    for (const reason of [...phase.decision!.inFavour, ...phase.decision!.against]) {
+      const signal = phase.signals.find(s => s.id === reason.signalId)!;
+      const houses = signal.houses;
+      if (signal.layer === 'natal' || !houses.length) continue;
+      counts.add(houses.length);
+      const label = signal.layer === 'dasha'
+        ? (houses.length === 1 ? ['સંબંધિત ભાવ', 'ಸಂಬಂಧಿಸಿದ ಭಾವ', 'संबंधित भाव', 'సంబంధిత భావం']
+          : ['સંબંધિત ભાવ', 'ಸಂಬಂಧಿಸಿದ ಭಾವಗಳು', 'संबंधित भाव', 'సంబంధిత భావాలు'])
+        : (houses.length === 1 ? ['પ્રશ્નનો ભાવ', 'ಪ್ರಶ್ನೆಯ ಭಾವ', 'प्रश्नाचा भाव', 'ప్రశ్నకు సంబంధించిన భావం']
+          : ['પ્રશ્નના ભાવ', 'ಪ್ರಶ್ನೆಯ ಭಾವಗಳು', 'प्रश्नाचे भाव', 'ప్రశ్నకు సంబంధించిన భావాలు']);
+      expect(get(reason.reference)).toContain(label[i] + ' ' + houses.join(', '));
+    }
+  }
+  expect([...counts].sort()).toEqual([1, 2, 3]);
+});
+
+test('phase text uses inflected names and separates multi-part topics', () => {
+  const phase = phases.find(p => p.questionId === 'job-switch')!;
+  const transit = phase.signals.find(s => s.id === 'transit-jupiter')!;
+  const natal = phase.signals.find(s => s.layer === 'natal')!;
+  const get = regionalPhase('mr', phase)!;
+  expect(get(transit.text)).toContain('लग्नापासून भाव क्रमांक 11');
+  expect(get(transit.text)).toContain('जन्मचंद्रापासून भाव क्रमांक 5');
+  expect(get(transit.text)).toContain('स्थानामुळे');
+  expect(regionalPhase('te', phase)!(natal.meaning)).toContain('బుధుడి స్థితి');
+  expect(regionalPhase('kn', phase)!(natal.meaning)).toContain('ಮುತುವರ್ಜಿ ಮತ್ತು ಪ್ರಯತ್ನ');
+  const study = phases.find(p => p.questionId === 'study-exam')!;
+  const period = study.signals.find(s => s.id === 'dasha-maha')!;
+  expect(regionalPhase('gu', study)!(period.meaning)).toContain('શિક્ષણ અને સર્જનાત્મક કામ · માર્ગદર્શન અને અભ્યાસ');
+});
