@@ -220,6 +220,7 @@ test.each(['gu', 'kn', 'mr', 'te'] as const)('shows regional Dasha dates, both p
     te: 'ఈ కాలానికి సంబంధించిన అంశాలను అర్థం చేసుకుంటారు',
   }[lang];
   expect(copy).toContain(phrase);
+  expect(copy).toContain({ gu: 'ભાવમાં (', kn: 'ಭಾವದಲ್ಲಿ (', mr: 'भावात (', te: 'భావంలో (' }[lang]);
   const current = getCurrentDasha(mockChart, new Date())!;
   const { regionalPeriods } = jest.requireActual<typeof import('@/utils/regionalPeriods')>('@/utils/regionalPeriods');
   const periods = regionalPeriods(lang, mockChart);

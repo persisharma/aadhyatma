@@ -6,7 +6,7 @@ import {
   CLOSE_CONJUNCTION_ORB_DEGREES, formatSeparation, GRAHA_KEYWORD_EN, GRAHA_KEYWORD_HI,
   separationWithinSign, YOGA_DEFINITIONS, type KundaliCombination,
 } from '@/panchang/kundaliYoga';
-import { regionalBhava, regionalGrahaName, regionalSign } from './regionalGrahaFacts';
+import { regionalBhava, regionalGrahaName, regionalInBhava, regionalSign } from './regionalGrahaFacts';
 import { regionalLabel } from './regionalLabels';
 
 type Regional = Exclude<Lang, 'hi' | 'en'>;
@@ -35,8 +35,8 @@ export function regionalCombination(lang: Regional, chart: KundaliChart, c: Kund
   const h = pos(first).house;
   const sign = regionalSign(lang, pos(first).rashiIndex);
   const topic = regionalLabel(lang, houseTheme(h).hi, houseTheme(h).en);
-  // Inflect the house itself, before its optional explanatory phrase.
-  const where = house(h) + ['માં', 'ದಲ್ಲಿ', 'ात', 'లో'][i] + ' (' + topic + ')';
+  if (!topic) return;
+  const where = regionalInBhava(lang, h, topic);
   const dignity = dignityOfPosition(pos(first));
   const strength = {
     own: ['સ્વરાશિ', 'ಸ್ವರಾಶಿ', 'स्वराशी', 'స్వరాశి'],

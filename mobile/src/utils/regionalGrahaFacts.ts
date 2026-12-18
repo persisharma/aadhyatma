@@ -174,6 +174,11 @@ export function regionalBhava(lang: Regional, house: number) {
   return regionalHouses(lang, [house]) + [' ભાવ', ' ಭಾವ', ' भाव', ' భావం'][index[lang]];
 }
 
+// Keep the locative ending on the house name, before its explanatory topic.
+export function regionalInBhava(lang: Regional, house: number, topic: string) {
+  return regionalBhava(lang, house) + ['માં', 'ದಲ್ಲಿ', 'ात', 'లో'][index[lang]] + ' (' + topic + ')';
+}
+
 const signs = {
   gu: 'મેષ વૃષભ મિથુન કર્ક સિંહ કન્યા તુલા વૃશ્ચિક ધનુ મકર કુંભ મીન',
   kn: 'ಮೇಷ ವೃಷಭ ಮಿಥುನ ಕರ್ಕಾಟಕ ಸಿಂಹ ಕನ್ಯಾ ತುಲಾ ವೃಶ್ಚಿಕ ಧನು ಮಕರ ಕುಂಭ ಮೀನ',

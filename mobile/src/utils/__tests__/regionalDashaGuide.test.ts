@@ -3,7 +3,7 @@ import { buildDashaGuide } from '@/panchang/dashaGuide';
 import { DASHA_GUIDE_COPY } from '@/panchang/dashaGuideContent';
 import { computeVimshottariDasha } from '@/panchang/kundali';
 import { kannadaTextKitSafe } from '../kannadaTextKitSafe';
-import { regionalDashaGuide } from '../regionalDashaGuide';
+import { regionalDashaGuide, spanLabel } from '../regionalDashaGuide';
 import { regionalLabel } from '../regionalLabels';
 
 const scripts = {
@@ -12,6 +12,14 @@ const scripts = {
   mr: /[\u0900-\u097f]/u,
   te: /[\u0c00-\u0c7f]/u,
 };
+
+test('age and duration labels distinguish one from many without changing the engine’s numbers', () => {
+  expect(spanLabel('mr', '2 y 1 m')).toBe('2 वर्षे 1 महिना');
+  expect(spanLabel('kn', '1 y 2 m')).toBe('1 ವರ್ಷ 2 ತಿಂಗಳುಗಳು');
+  expect(spanLabel('gu', '0 y 1 m')).toBe('0 વર્ષ 1 મહિનો');
+  expect(spanLabel('te', '1 y 2 m')).toBe('1 సంవత్సరం 2 నెలలు');
+  expect(spanLabel('te', '1 d')).toBe('1 రోజు');
+});
 
 test.each(['gu', 'kn', 'mr', 'te'] as const)('all nine guide lessons and practices have paired copy in %s', lang => {
   const check = ({ hi, en }: { hi: string; en: string }) => {

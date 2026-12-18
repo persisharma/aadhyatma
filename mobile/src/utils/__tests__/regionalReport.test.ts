@@ -33,6 +33,11 @@ test.each(['gu', 'kn', 'mr', 'te'] as const)('report reads the original facts, d
       expect(text.body).toHaveLength(section.bodyEn.length);
       expect(text.spoken).toMatch(scripts[lang]);
       expect(text.spoken).not.toMatch(/[a-z]|undefined|NaN/i);
+      expect(text.body.join(' ')).not.toMatch(/\)(?:માં|ದಲ್ಲಿ|లో)/u);
+      if (section.id === 'lagna') {
+        const seat = { gu: 'ભાવમાં (', kn: 'ಭಾವದಲ್ಲಿ (', mr: 'भावात (', te: 'భావంలో (' }[lang];
+        expect(text.body[1]).toContain(seat);
+      }
       if (lang !== 'mr') expect(text.spoken).not.toMatch(/[\u0900-\u097f]/u);
       if (lang === 'kn') expect(kannadaTextKitSafe(text.spoken)).toBe(text.spoken);
       if (section.id === 'summary') {
