@@ -1,7 +1,7 @@
 # PRD-47 — Kundali precision, Rashis and chart views
 
 **Draft · 16 December 2026 · baseline main `2d8f8200d`**
-**Current milestone** — Phase 1 and the approved v4 Gochar comparison (17 December 2026). All three seeded D1 comparisons pass. See the boundary decision below for remaining uncertainty within a crossing minute. Keep release and advancement pending final verification. This document owns scope, acceptance and progress across sessions. Later milestones are proposed. No release or change to default readings is implied.
+**Current milestone** — Phase 2 calculation work (18 December 2026). Phase 1 merged with release checks still open. All three seeded D1 comparisons pass. See the boundary decision below for remaining uncertainty within a crossing minute. Keep new views off the shipped UI pending approval and verification. This document owns scope, acceptance and progress across sessions. Later milestones are proposed. No release or change to default readings is implied.
 
 ## User outcome
 
@@ -72,10 +72,16 @@ The approved preview used the synthetic Chennai profile for 3 November 1966 at 1
 
 ## Phase 2 — Advanced charts and interpretation
 
-- [ ] **2.1 Bhav Chalit.** Choose and document a house convention before implementation. Sripati is proposed. Independently verify midheaven, house centres and boundaries, unequal spans, wrap and exact boundary ownership. Preserve natal sign, dignity and whole-sign readings.
+- [ ] **2.1 Bhav Chalit.** Use the Sripati convention recorded below. Independently verify midheaven, house centres and boundaries, unequal spans, wrap and exact boundary ownership. Preserve natal sign, dignity and whole-sign readings.
 - [ ] **2.2 Navamsa and Dashamsa.** Verify D9 and D10 separately against independent worked cases for all signs, ascendant and boundary ownership. Highlight relevant sensitivity. Do not reuse D1 descriptions as divisional readings.
 - [ ] **2.3 Remaining classical divisions.** Stage D2, D3, D4, D7, D12, D16, D20, D24, D27, D30, D40, D45 and D60 separately. Record tradition, mapping, unequal divisions where applicable and per-chart evidence. Hold D60 until precision and birth-time limitations are explicit.
 - [ ] **2.4 Optional comparison and guidance.** Compare placements with labelled origins. Separate Sun or Lagna guidance needs reviewed interpretation rules and examples, preserving the Moon default. Apply existing age, basis, editorial and sharing rules.
+
+### 2.1 decision · 18 December 2026
+
+Use **Sripati** for the optional Bhav Chalit projection for the existing Indian birth inputs. In the same apparent Lahiri frame as the natal chart, Lagna is the centre of house 1 and the upper meridian (MC) is the centre of house 10. Their opposites centre houses 7 and 4. Trisect each successive zodiacal arc between these four centres. Each boundary is halfway along the forward arc between adjacent centres. The house starting at that boundary owns it, including across 0°. Compare full-precision angles. The Lagna need not bisect the span of house 1.
+
+Verify against [Swiss Ephemeris house systems](https://www.astro.com/swisseph/swephprg.htm) using sidereal Lahiri, Porphyry (O) for centres and Sripati (S) for starts. Require circular error ≤0.012° for every angle and exact house agreement for the synthetic reference matrix. A Chalit placement retains its natal sign, degree and whole-sign house for comparison. Never feed this projection to dignity, readings, Dasha, Gochar, reports or persistence. No new chart UI until reviewed.
 
 ## Acceptance for user-facing work
 
