@@ -70,12 +70,11 @@
       "contact": { "whatsapp": "918114818656", "phone": null }
     },
     {
-      "draft": true,
-      "slug": "pandit-didwana",
+      "slug": "mk-shastri",
       "sample": false,
       "consent": "2026-12-17",
-      "name": { "hi": "", "en": "" },
-      "photo": "/pandit/img/pandit-didwana.webp",
+      "name": { "hi": "", "en": "Mukesh Kumar Sharma / M.K. Shastri" },
+      "photo": "/pandit/img/mk-shastri.webp",
       "title": { "hi": "अनुष्ठान, संस्कार और कर्मकांड", "en": "Anushthan, sanskar and karmkand" },
       "city": { "hi": "डीडवाना", "en": "Didwana" },
       "state": { "hi": "राजस्थान", "en": "Rajasthan" },
@@ -94,11 +93,11 @@
         { "kind": "havan", "name": { "hi": "हवन और यज्ञ", "en": "Havan and yagya" }, "about": { "hi": "घर या मंदिर में हवन और यज्ञ, संकल्प के साथ।", "en": "Havans and yagyas at home or in a temple, begun with a sankalp." } },
         { "kind": "path", "name": { "hi": "पाठ और जप", "en": "Path and jap" }, "about": { "hi": "संकल्प के साथ पाठ और मंत्र-जप।", "en": "Recitations and mantra jap, taken up with a sankalp." } }
       ],
-      "visit": { "address": { "hi": "", "en": "" }, "hours": null, "map": null },
+      "visit": { "address": { "hi": "", "en": "Vill Bhamas, po. Rodu, teh. Ladnun dist. Didwana kuchaman 341304" }, "hours": null, "map": null },
       "know": [],
       "photos": [],
       "links": [],
-      "contact": { "whatsapp": "", "phone": null }
+      "contact": { "whatsapp": "919772166869", "phone": null }
     },
     {
       "slug": "vednidhi-upadhyay",
