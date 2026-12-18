@@ -1805,3 +1805,7 @@ Updated [[integrations/device-registry]] for read-only diagnostics, separately a
 ## [2026-12-18] ingest | Android rating feedback
 
 Updated [engagement prompts](subsystems/engagement-prompts.md) for exact stars and optional fixed reasons on the low-rating sheet.
+
+## [2026-12-18] ingest | Android rating submission
+
+Updated [engagement prompts](subsystems/engagement-prompts.md) for the editable five-star default, explicit submission and required low-score reason.

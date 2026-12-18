@@ -17,7 +17,7 @@ After a successful store URL dispatch, automatic rating ends and the next comple
 
 - Keep the same delay, launch-selection ownership, brand/Explore/share visibility and foreground guards; recheck on timer completion.
 - Persist only in the existing rating record, serialize writes and await hydration. Stop pending timers/listeners on unmount. A failed URL must not advance review state.
-- Android records the selected star count with sentiment. On 1–3 stars the existing thank-you sheet accepts one optional [fixed reason](../../backend/docs/metrics/events.md#android-rating-feedback). Email, manual store opening and dismissal remain independent. Deploy the backend taxonomy before the mobile update.
+- Android starts with five stars. Only Submit records the score and whether the user left the default untouched. For 1–3 stars, require a [fixed reason](../../backend/docs/metrics/events.md#android-rating-feedback), queue feedback and close in the app. For 4–5 stars, open the Play listing. Deploy the backend taxonomy before the mobile update.
 - Use the six authored languages and script fonts. Modal content scrolls for compact/enlarged system text; never truncate labels or disable scaling.
 - `engagementPrompts.ts` is the owner configuration. Instagram and the owner-supplied Facebook page share link are configured. Missing/invalid targets stay hidden. HTTPS app/browser fallback requires no native scheme queries.
 - To re-ask social, change `socialCampaignId` and deliver the updated bundle. To restart review eligibility, change `reviewCampaignId`; social confirmations survive. Change both to restart both stages. Each stored campaign migrates once, without clearing any unrelated app data. These are bundle controls, not an instant remote dashboard.

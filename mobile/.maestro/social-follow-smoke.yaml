@@ -22,6 +22,7 @@ appId: com.prashantsharma.vedansh
     centerElement: true
 - tapOn: "Rate the app"
 - tapOn: "Rate 5 stars"
+- tapOn: "Submit"
 - launchApp:
     appId: com.prashantsharma.vedansh
     clearState: false

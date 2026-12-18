@@ -3211,47 +3211,27 @@ independent ways to earn the ask; no verse-read minimum remains. Usage asks wait
 for hydration and launch-prompt selection, then the same 1200 ms settle delay.
 The permanent More row remains available manually (§37). No Home section is added.
 
-**Bundle-only, by constraint.** No `expo-store-review`, no `SKStoreReviewController`, no Play
-In-App Review. Every one of those is a native module, so a rating nudge behind one could only ship
-in a store build — and this repo's operating constraint (`docs/roadmap/2026-Q3-roadmap.md`) is that
-features ship inside the bundle. The sheet is therefore ours, and a 4–5★ tap hands off to the
-store listing with `Linking.openURL` — the same reasoning that keeps the Instagram row on an
-`https://` URL (§37). Cost of the choice: the user leaves the app instead of rating in place, and
-the OS does not throttle us, so **we** own the throttling. Hence the gate below.
+**Android rating sheet** (`components/RatingPromptSheet.tsx`). The centered parchment
+card uses the shared modal backdrop, a 360pt maximum width, rounded corners and
+scrollable content. All six languages have authored labels. Social prompts
+continue to use the same modal independently.
 
-**Structure** (`components/RatingPromptSheet.tsx`) — a centered card on a `modalBackdrop`
-(transparent `Modal`, `animationType="fade"`), matching `UpdateReadyModal` (§44) rather than the
-pageSheet modals: this is a short interruption, not a screen to work in. Max width 360, `radii.lg`,
-`parchment`, `spacing.xxl` padding, 12 gap, everything centered. The rating mode has two steps; the social mode is described below:
+1. Each opening starts with five stars selected. The filled stars show the score
+   and the selected button exposes its state to assistive technology. Each star
+   has a 44pt minimum target. Taps only edit the draft.
+2. For **4–5 stars**, explain that Submit opens the Google Play listing. Submit
+   records the in-app score and requests the listing. Posting a public rating
+   requires another action in Google Play.
+3. For **1–3 stars**, require one reason. Offer incorrect content, audio, ease of
+   use, performance, reminders and other. The choices wrap to a single column
+   for larger text. A selected reason can be changed. Submit stays disabled
+   until a reason is selected. Submit queues the [score and reason](backend/docs/metrics/events.md#android-rating-feedback)
+   and closes the card without opening Play or an email app.
+4. Returning to 4–5 stars clears the reason. Maybe later and Android Back
+   discard the draft. Only a submitted low score starts the 30-day pause.
 
-*Asking step* (every opening starts here):
-
-1. **Title** 20, `accessibilityRole="header"`, script title face — `Vedansh आपको कैसा लगा?` /
-   `Enjoying Vedansh?` / `Vedansh કેવું લાગ્યું?` / `Vedansh ಹೇಗಿದೆ?`
-2. **Lede** 15/23 `ink-soft`, script body face — one sentence on why it helps, one on the cost
-   ("एक मिनट लगेगा" / "It takes a minute").
-3. **Star row** — five `☆` buttons at 34 in `gold`, each a 44×44 target, 4 apart; a pressed star
-   shows `★`. A11y labels are the constants `"Rate 1 star"` … `"Rate 5 stars"`. There is no Yes/No
-   question and no separate Rate button: the stars are the action (product decision, Oct 2026).
-   **4–5★** (`STORE_MIN_STARS`) hands off to the store at once; **1–3★** moves to the thank-you step.
-4. **`बाद में` / Maybe later** — 13 `ink-muted`, the tracked-uppercase secondary treatment.
-
-*Thank-you step* (after 1–3★):
-
-1. **Echoed stars** — the chosen count as `★★☆☆☆` at 22, `letterSpacing: 3`, a11y-hidden (§12).
-2. **Title** — `रेटिंग के लिए धन्यवाद` / `Thank you for rating` / `રેટિંગ બદલ આભાર` / `ರೇಟಿಂಗ್‌ಗೆ ಧನ್ಯವಾದಗಳು`.
-3. **Optional feedback** — ask what went wrong and explain that tapping one reason
-   shares it. Offer incorrect content, audio, ease of use, performance, reminders
-   and other in two columns that wrap to one for larger text. After one tap,
-   highlight the selection, disable the choices and acknowledge the feedback. The rating and optional reason are separate
-   [analytics events](backend/docs/metrics/events.md#android-rating-feedback).
-   Keep the saffron **Write to us** email action when a feedback inbox is configured.
-   Email contents remain in the mail app. No action here automatically opens Play.
-4. **Store link** — 14 `ink-soft`, underlined, 44 min-height: `स्टोर पर रेटिंग दें` / `Rate on the
-   store` / `સ્ટોર પર રેટિંગ આપો` / `ಸ್ಟೋರ್‌ನಲ್ಲಿ ರೇಟಿಂಗ್ ನೀಡಿ`, a11y `"Rate Vedansh on the store"`.
-   Deliberately present: hiding the store from unhappy users is **review gating**, which Play's
-   ratings policy and the US FTC treat as deceptive. It is smaller than the primary, not absent.
-5. **`बंद करें` / Close** — the secondary treatment, a11y `"Close"`.
+Before release, review the default score and selective store handoff against
+[Google Play’s ratings policy](https://support.google.com/googleplay/android-developer/answer/9898684?hl=en).
 
 **Initial eligibility (OR).** Two cold launches OR two distinct active days OR a completed
 share/save/practice action OR finishing a reading. No verse-read minimum. Usage alone may request
@@ -3274,13 +3254,13 @@ restraint so a user who ignores it three times is left alone. The manual More �
 | Response | Next automatic ask |
 |---|---|
 | Close / Maybe later / app killed while ask is open | After 7 days OR the next completed action, whichever is earlier; a launch before 7 days alone does not qualify |
-| 1–3 stars | After a full 30-day pause; actions cannot shorten it; closing the thank-you step or email preserves this pause; a successful store hand-off advances to social |
+| 1–3 stars submitted | After a full 30-day pause. Actions cannot shorten it. |
 | Any successful store hand-off | End automatic rating asks. On the next completed share/save/practice action, offer social following; no immediate prompt on store return |
 | Failed review URL and failed listing fallback | Keep review eligibility and the existing dismissal/low-star retry cadence; do not unlock social |
 
-The low-star step still keeps store access. Its successful hand-off also advances to social; without it, preserve the full 30-day pause. Legacy `rated` and positive hand-off counters migrate to social; an initial-rollout legacy `declined` remains suppressed. The manual More rating row always opens rating.
+Legacy `rated` and positive hand-off counters migrate to social; an initial-rollout legacy `declined` remains suppressed. The manual More rating row always opens rating.
 
-**Social follow stage (7 Nov 2026).** The same centered parchment modal offers a localized title (“भक्ति से जुड़े रहें” / “Stay connected with Vedansh”), one short sentence about daily thoughts and festival stories, and independent Instagram/Facebook rows. Each row is a hairline-bordered group holding a **filled saffron primary button** (`colors.saffron`, `radii.md`, same weight as “Write to us”) with the Phosphor brand glyph (24pt) and a centred, wrapping label in `onPrimary` (16pt, min 48pt target), then a separate underlined “Already following” text link (14pt, min 44pt). The follow button must always outweigh the confirmation link — a plain-text follow label beside an underlined confirmation read as the reverse (fixed 8 Nov 2026). Only configured, valid HTTPS profile links appear. Facebook is configured with the owner-supplied page share link in `engagementPrompts.ts`; a missing or invalid target stays hidden. Opening a page uses the installed app/browser and does not mark it followed. Explicit confirmations hide that platform and persist independently. Completing every configured platform closes the sheet and suppresses it for this campaign. A link failure shows localized retry text without losing progress. “Maybe later” follows the same two days OR next action cadence; first entry needs a completed action, never foreground alone.
+**Social follow stage (7 Nov 2026).** The same centered parchment modal offers a localized title (“भक्ति से जुड़े रहें” / “Stay connected with Vedansh”), one short sentence about daily thoughts and festival stories, and independent Instagram/Facebook rows. Each row is a hairline-bordered group holding a **filled saffron primary button** (`colors.saffron`, `radii.md`, same weight as Submit) with the Phosphor brand glyph (24pt) and a centred, wrapping label in `onPrimary` (16pt, min 48pt target), then a separate underlined “Already following” text link (14pt, min 44pt). The follow button must always outweigh the confirmation link — a plain-text follow label beside an underlined confirmation read as the reverse (fixed 8 Nov 2026). Only configured, valid HTTPS profile links appear. Facebook is configured with the owner-supplied page share link in `engagementPrompts.ts`; a missing or invalid target stays hidden. Opening a page uses the installed app/browser and does not mark it followed. Explicit confirmations hide that platform and persist independently. Completing every configured platform closes the sheet and suppresses it for this campaign. A link failure shows localized retry text without losing progress. “Maybe later” follows the same two days OR next action cadence; first entry needs a completed action, never foreground alone.
 
 The card has max-width 360, max-height 100% of the padded viewport and a scrollable content container with the existing 32pt gutter/12pt gap. Both rating and social content can scroll on compact screens or enlarged system text; no line truncation or disabled scaling. Indic fonts and untracked labels follow the existing four-language helper. Stable English accessibility labels distinguish opening a page and confirming a follow.
 
@@ -3296,7 +3276,7 @@ post-store action. The manual More row cancels pending automatic opens.
 
 **Persistence.** `@vedansh/rating-prompt` keeps existing counters/outcomes and adds a review `campaignId` plus nested `social` (`campaignId`, `askCount`, `lastAskedAt`, independent `confirmed` flags). Keep the old follow-up timestamp readable for storage compatibility, but it no longer schedules another review. Parsing validates old/corrupt records and applies campaign changes at hydration; writes are serialized. No extra storage key, native dependency, backend tracking or automatic network fetch. Rating/share triggers stay additive and lightweight. Known failed/cancelled shares never earn either prompt. Store URL success is a dispatched hand-off, not a confirmed submitted review; social page opening is not a confirmed follow.
 
-**Store link recovery.** More → Rate on iOS tries the review URL, then the listing. If both fail, show the localized error and Try again directly below the row. On Android the failed link stays on the open card. A low-star choice keeps its stars, feedback and Close controls. A retry repeats the hand-off without recording another sentiment. Back cancels a pending fallback. The 30-day low-rating rest survives a failed hand-off and dismissal. An accepted Android hand-off advances the existing social cadence.
+**Store link recovery.** More → Rate on iOS tries the review URL, then the listing. If both fail, show the localized error and Try again directly below the row. On Android the failed link stays on the open card. A retry repeats the hand-off without recording another sentiment. Back cancels a pending fallback. The 30-day low-rating rest survives a failed hand-off and dismissal. An accepted Android hand-off advances the existing social cadence.
 
 **Placement.** `<RatingPromptSheet />` mounts last in `App.tsx`, inside `RatingPromptProvider`
 (itself inside `TourProvider` + `NotificationPreferencesProvider`, whose flags the gate reads).
@@ -3306,7 +3286,7 @@ from `contexts/ratingAsk.ts`**, which has no RN/expo/storage imports and returns
 provider: importing `RatingPromptContext` directly would drag `NotificationPreferencesContext` →
 `expo-notifications` into any unit test that mounts the host standalone.
 
-**Files.** `mobile/src/data/ratingPrompt.ts` (state, triggers, gate, star threshold, feedback inbox + mailto, store URLs),
+**Files.** `mobile/src/data/ratingPrompt.ts` (state, triggers, gate, star threshold, store URLs),
 `mobile/src/contexts/RatingPromptContext.tsx`, `mobile/src/contexts/ratingAsk.ts`,
 `mobile/src/components/RatingPromptSheet.tsx`, hosts in
 `mobile/src/components/RoutineCelebrationOverlay.tsx` (`routine-complete`),
@@ -3314,12 +3294,12 @@ provider: importing `RatingPromptContext` directly would drag `NotificationPrefe
 `mobile/src/screens/JapamCounterScreen.tsx` (`mala-complete`), row in
 `mobile/src/screens/MoreScreen.tsx`, store URLs from `mobile/src/data/shareLinks.ts`.
 Tests: `src/data/__tests__/ratingPrompt.jest.test.ts` (every gate clause, cooldown boundaries,
-per-trigger credit, defensive parse incl. the pre-trigger blob, URL and mailto shapes),
+per-trigger credit, defensive parse incl. the pre-trigger blob, store URLs),
 `src/components/__tests__/RatingPromptSheet.test.tsx` (silent cold start, the moment opens after
 the delay and is credited, response-specific repeat boundaries, one card for two simultaneous moments, a surface claiming the
-screen mid-delay, 4–5★ to the store, 1–3★ to the thank-you step with its store link, "Write to us"
-with and without an inbox, persisted outcomes, no opt-out, both steps in all four languages,
-a11y-hidden echoed stars, the no-op hook outside the provider), `src/components/__tests__/RoutineCelebrationOverlay.test.tsx`
+screen mid-delay, editable defaults, store handoff after Submit, required low-rating reasons,
+persisted outcomes, no opt-out, all six languages, accessible score selection,
+the no-op hook outside the provider), `src/components/__tests__/RoutineCelebrationOverlay.test.tsx`
 (the moment is reported on `onDone`, not on completion),
 `src/screens/__tests__/MoreScreen.test.tsx` (the row opens the sheet instead of leaving the app).
 E2E: `.maestro/rating-prompt-smoke.yaml`, `social-follow-smoke.yaml` and `wishlist-smoke.yaml`; automatic time/action combinations and legacy migration are provider integration tests. Installed native timing/exports remain separate acceptance evidence.

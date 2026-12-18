@@ -5,7 +5,6 @@
  */
 
 import {
-  FEEDBACK_EMAIL,
   LOW_RATING_COOLDOWN_DAYS,
   MAX_ASKS,
   MIN_ACTIVE_DAYS,
@@ -19,8 +18,6 @@ import {
   afterLowRating,
   afterRated,
   timeBasedRatingAskAt,
-  feedbackEmail,
-  feedbackMailto,
   isEligibleForRatingPrompt,
   parseRatingPromptState,
   storeListingUrl,
@@ -129,7 +126,7 @@ describe('isEligibleForRatingPrompt', () => {
     ).toBe(true);
   });
 
-  it('stays away for 90 days after a 1–3★ tap, then may ask again', () => {
+  it('stays away for 30 days after a 1–3★ submission, then may ask again', () => {
     const low = afterLowRating(RATING_PROMPT_DEFAULTS, NOW);
     expect(low.outcome).toBe('pending');
     expect(
@@ -293,23 +290,9 @@ describe('parseRatingPromptState', () => {
 });
 
 describe('in-app stars', () => {
-  it('sends 4★ and 5★ to the store, and keeps 1–3★ on the card', () => {
+  it('uses the four-star threshold and a 30-day rest for low submissions', () => {
     expect(STORE_MIN_STARS).toBe(4);
     expect(LOW_RATING_COOLDOWN_DAYS).toBe(30);
-  });
-
-  it('ships with the Vedansh support inbox', () => {
-    expect(feedbackEmail()).toBe(FEEDBACK_EMAIL);
-    expect(FEEDBACK_EMAIL).toBe('vedansh.app.support@gmail.com');
-  });
-
-  it('pre-fills the feedback email with the stars, version and platform', () => {
-    const url = feedbackMailto('help@example.test', 2, 'android', '1.5.2');
-    expect(url.startsWith('mailto:help@example.test?subject=')).toBe(true);
-    const params = new URLSearchParams(url.slice(url.indexOf('?') + 1));
-    expect(params.get('subject')).toBe('Vedansh feedback (2/5)');
-    expect(params.get('body')).toContain('Rating: 2/5');
-    expect(params.get('body')).toContain('App: 1.5.2 (android)');
   });
 });
 

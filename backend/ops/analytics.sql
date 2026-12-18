@@ -124,14 +124,14 @@ WHERE "eventName" IN ('rating_trigger_eligible', 'rating_prompt_shown', 'in_app_
 GROUP BY "eventName"
 ORDER BY installs DESC;
 
--- In-app taps and optional reasons are separate stages. Older taps have no star count.
+-- Submitted scores and low-rating reasons. Older builds lack the default indicator.
 SELECT "eventName", params->>'stars' AS stars, params->>'value' AS sentiment,
-       params->>'reason' AS reason,
+       params->>'reason' AS reason, params->>'used_default' AS used_default,
        COUNT(DISTINCT COALESCE("androidAlias", "installId")) AS installs
 FROM "AppEvent"
 LEFT JOIN "AnalyticsInstall" USING ("installId", "platform")
 WHERE "eventName" IN ('in_app_sentiment', 'rating_feedback')
-GROUP BY "eventName", params->>'stars', params->>'value', params->>'reason'
+GROUP BY "eventName", params->>'stars', params->>'value', params->>'reason', params->>'used_default'
 ORDER BY "eventName", stars, installs DESC;
 
 -- Reliability: error / ANR-proxy rate by screen + version (crashless/ANR bar).

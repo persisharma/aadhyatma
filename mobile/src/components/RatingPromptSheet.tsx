@@ -9,43 +9,33 @@ import { pick, isDevanagariLang } from '@/utils/localize';
 import { fontFamilies } from '@/theme/typography';
 import { useRatingPrompt } from '@/contexts/RatingPromptContext';
 import StoreLinkRetry from './StoreLinkRetry';
-import { STORE_MIN_STARS, feedbackEmail } from '@/data/ratingPrompt';
+import type { Reason } from './RatingFeedback';
+import { STORE_MIN_STARS } from '@/data/ratingPrompt';
 
 const STAR_VALUES = [1, 2, 3, 4, 5] as const;
 
-/**
- * "Enjoying Vedansh?" — the app-rating ask (design.md §54).
- *
- * Centered parchment card over a dimmed backdrop, matching `UpdateReadyModal`
- * rather than the pageSheet modals: this is a short interruption the user can
- * wave off, not a screen to work in.
- *
- * 4–5 stars open Play. For 1–3 stars, keep the optional feedback, email
- * and manual store actions separate. The provider owns the response pause.
- */
+/** Android rating drafts are local until Submit. Social prompts share the modal. */
 export default function RatingPromptSheet() {
   const { colors, typography, radii, spacing } = useTheme();
   const { lang } = useGitaLanguage();
-  const { visible, state, promptKind, socialLinkError, failedStars, storeBusy, follow, confirmFollowing, rate, dismiss, recordLowRating, writeToUs } = useRatingPrompt();
-  /** Stars from a 1–3★ tap on this opening; 0 = still on the asking step. */
-  const [lowStars, setLowStars] = useState(0);
-
-  // Every opening starts on the asking step. Reset during render, not in an
-  // effect: an effect would paint the last thank-you step for a frame on reopen,
-  // and resetting on close would swap steps mid fade-out.
+  const { visible, state, promptKind, socialLinkError, failedStars, storeBusy, follow, confirmFollowing, rate, dismiss } = useRatingPrompt();
+  const [selection, setSelection] = useState<number | null>(null);
+  const stars = selection ?? 5;
+  const [reason, setReason] = useState<Reason | null>(null);
   const [wasVisible, setWasVisible] = useState(visible);
+  // Reset before painting a new prompt, without swapping content during fade-out.
   if (visible !== wasVisible) {
     setWasVisible(visible);
-    if (visible) setLowStars(0);
-  }
-
-  const chooseStars = (stars: number) => {
-    if (stars >= STORE_MIN_STARS) {
-      rate(stars);
-      return;
+    if (visible) {
+      setSelection(null);
+      setReason(null);
     }
-    if (recordLowRating(stars)) setLowStars(stars);
-  };
+  }
+  const low = stars < STORE_MIN_STARS;
+  const disabled = storeBusy || (low && reason === null);
+  const RatingFeedback = low
+    ? (require('./RatingFeedback') as typeof import('./RatingFeedback')).default
+    : null;
 
   // gu/kn need their own serif or the script renders as tofu; hi/en keep the
   // faces the other modals use (Cormorant carries no Devanagari, so hi never
@@ -64,11 +54,9 @@ export default function RatingPromptSheet() {
     lang !== 'en' && styles.indicLabelReset,
   ];
 
-  const email = feedbackEmail();
-
-  const retry = failedStars !== null && (
-    <StoreLinkRetry busy={storeBusy} onRetry={() => { void rate(failedStars); }} />
-  );
+  const submitLabel = pick(lang, {
+    en: 'Submit', hi: 'भेजें', gu: 'મોકલો', kn: 'ಸಲ್ಲಿಸಿ', mr: 'पाठवा', te: 'పంపండి',
+  });
 
   const askStep = (
     <>
@@ -83,33 +71,62 @@ export default function RatingPromptSheet() {
         })}
       </Text>
 
-      <Text style={[styles.body, { color: colors.inkSoft, fontFamily: bodyFont }]}>
-        {pick(lang, {
-          hi: 'यदि यह ऐप आपकी साधना में सहायक रहा है, तो स्टोर पर दी गई एक छोटी रेटिंग इसे और साधकों तक पहुँचाती है। एक मिनट लगेगा।',
-          en: 'If the app has helped your daily practice, a short rating on the store helps other seekers find it. It takes a minute.',
-          gu: 'જો આ ઍપ તમારી સાધનામાં ઉપયોગી રહી હોય, તો સ્ટોર પર આપેલી એક નાની રેટિંગ તેને બીજા સાધકો સુધી પહોંચાડે છે. એક મિનિટ લાગશે.',
-          kn: 'ಈ ಆ್ಯಪ್ ನಿಮ್ಮ ಸಾಧನೆಗೆ ಸಹಾಯ ಮಾಡಿದ್ದರೆ, ಸ್ಟೋರ್‌ನಲ್ಲಿ ನೀಡಿದ ಒಂದು ಸಣ್ಣ ರೇಟಿಂಗ್ ಅದನ್ನು ಇತರ ಸಾಧಕರಿಗೆ ತಲುಪಿಸುತ್ತದೆ. ಒಂದು ನಿಮಿಷ ಸಾಕು.',
-          mr: 'हे ॲप तुमच्या साधनेत उपयोगी पडले असेल, तर स्टोअरवर दिलेले एक छोटे रेटिंग ते इतर साधकांपर्यंत पोहोचवते. एक मिनिट पुरेसे आहे.',
-          te: 'ఈ యాప్ మీ సాధనకు సహాయపడి ఉంటే, స్టోర్‌లో ఇచ్చే ఒక చిన్న రేటింగ్ దీన్ని ఇతర సాధకులకు చేరుస్తుంది. ఒక్క నిమిషం చాలు.',
-        })}
-      </Text>
+      {failedStars !== null ? (
+        <StoreLinkRetry busy={storeBusy} onRetry={() => { void rate(failedStars); }} />
+      ) : (
+        <>
+          <View style={styles.starRow}>
+            {STAR_VALUES.map(value => (
+              <Pressable
+                key={value}
+                disabled={storeBusy}
+                onPress={() => {
+                  setSelection(value);
+                  if (value >= STORE_MIN_STARS) setReason(null);
+                }}
+                accessibilityRole="button"
+                accessibilityState={{ selected: stars === value, disabled: storeBusy }}
+                accessibilityLabel={value === 1 ? 'Rate 1 star' : `Rate ${value} stars`}
+                style={styles.starButton}
+              >
+                <Text style={[styles.star, { color: colors.gold }]}>{value <= stars ? '★' : '☆'}</Text>
+              </Pressable>
+            ))}
+          </View>
 
-      {retry || <View style={styles.starRow}>
-        {STAR_VALUES.map((stars) => (
+          {RatingFeedback ? (
+            <RatingFeedback choice={reason} onChange={setReason} />
+          ) : (
+            <Text style={[styles.body, { color: colors.inkSoft, fontFamily: bodyFont }]}>
+              {pick(lang, {
+                en: 'Submit opens Google Play, where you can post your rating.',
+                hi: 'भेजने पर Google Play खुलेगा, जहाँ आप अपनी रेटिंग दे सकते हैं।',
+                gu: 'મોકલ્યા પછી Google Play ખુલશે, જ્યાં તમે રેટિંગ આપી શકો છો.',
+                kn: 'ಸಲ್ಲಿಸಿದಾಗ Google Play ತೆರೆಯುತ್ತದೆ. ಅಲ್ಲಿ ನೀವು ರೇಟಿಂಗ್ ನೀಡಬಹುದು.',
+                mr: 'पाठवल्यावर Google Play उघडेल. तिथे तुम्ही रेटिंग देऊ शकता.',
+                te: 'పంపిన తర్వాత Google Play తెరుచుకుంటుంది. అక్కడ మీరు రేటింగ్ ఇవ్వవచ్చు.',
+              })}
+            </Text>
+          )}
+
           <Pressable
-            key={stars}
-            disabled={storeBusy}
-            onPress={() => chooseStars(stars)}
+            disabled={disabled}
             accessibilityRole="button"
-            accessibilityLabel={stars === 1 ? 'Rate 1 star' : `Rate ${stars} stars`}
-            style={styles.starButton}
+            accessibilityLabel={submitLabel}
+            accessibilityState={{ disabled }}
+            onPress={() => { if (!disabled) void rate(selection, reason); }}
+            style={({ pressed }) => [
+              styles.primary,
+              { backgroundColor: disabled ? colors.parchmentDeep : colors.saffron,
+                borderRadius: radii.md, opacity: pressed ? 0.85 : 1 },
+            ]}
           >
-            {({ pressed }) => (
-              <Text style={[styles.star, { color: colors.gold }]}>{pressed ? '★' : '☆'}</Text>
-            )}
+            <Text style={[styles.primaryText, { color: disabled ? colors.inkMuted : colors.onPrimary, fontFamily: titleFont }]}>
+              {submitLabel}
+            </Text>
           </Pressable>
-        ))}
-      </View>}
+        </>
+      )}
 
       <Pressable
         onPress={dismiss}
@@ -119,83 +136,6 @@ export default function RatingPromptSheet() {
       >
         <Text style={secondaryText}>
           {pick(lang, { hi: 'बाद में', en: 'Maybe later', gu: 'પછી', kn: 'ನಂತರ', mr: 'नंतर', te: 'తర్వాత' })}
-        </Text>
-      </Pressable>
-    </>
-  );
-
-  // The reason labels are only needed after a low rating.
-  const RatingFeedback = lowStars > 0
-    ? (require('./RatingFeedback') as typeof import('./RatingFeedback')).default
-    : null;
-  const thanksStep = (
-    <>
-      {/* The user's own choice, echoed back. Not interactive, so hidden from a11y. */}
-      <Text
-        style={[styles.star, styles.starEcho, { color: colors.gold }]}
-        accessibilityElementsHidden
-        importantForAccessibility="no"
-      >
-        {'★'.repeat(lowStars) + '☆'.repeat(5 - lowStars)}
-      </Text>
-
-      <Text accessibilityRole="header" style={[styles.title, { color: colors.ink, fontFamily: titleFont }]}>
-        {pick(lang, {
-          hi: 'रेटिंग के लिए धन्यवाद',
-          en: 'Thank you for rating',
-          gu: 'રેટિંગ બદલ આભાર',
-          kn: 'ರೇಟಿಂಗ್‌ಗೆ ಧನ್ಯವಾದಗಳು',
-          mr: 'रेटिंगबद्दल धन्यवाद',
-          te: 'రేటింగ్‌కు ధన్యవాదాలు',
-        })}
-      </Text>
-
-      {RatingFeedback && <RatingFeedback stars={lowStars} disabled={storeBusy} />}
-
-      {email ? (
-        <Pressable
-          disabled={storeBusy}
-          onPress={() => writeToUs(lowStars)}
-          accessibilityRole="button"
-          accessibilityLabel="Write to Vedansh"
-          style={({ pressed }) => [
-            styles.primary,
-            { backgroundColor: colors.saffron, borderRadius: radii.md, opacity: pressed ? 0.85 : 1 },
-          ]}
-        >
-          <Text style={[styles.primaryText, { color: colors.onPrimary, fontFamily: titleFont }]}>
-            {pick(lang, { hi: 'हमें लिखें', en: 'Write to us', gu: 'અમને લખો', kn: 'ನಮಗೆ ಬರೆಯಿರಿ', mr: 'आम्हाला लिहा', te: 'మాకు రాయండి' })}
-          </Text>
-        </Pressable>
-      ) : null}
-
-      {retry || <Pressable
-        disabled={storeBusy}
-        onPress={() => rate(lowStars)}
-        accessibilityRole="button"
-        accessibilityLabel="Rate Vedansh on the store"
-        style={({ pressed }) => [styles.storeLink, { opacity: pressed ? 0.6 : 1 }]}
-      >
-        <Text style={[styles.storeLinkText, { color: colors.inkSoft, fontFamily: bodyFont }]}>
-          {pick(lang, {
-            hi: 'स्टोर पर रेटिंग दें',
-            en: 'Rate on the store',
-            gu: 'સ્ટોર પર રેટિંગ આપો',
-            kn: 'ಸ್ಟೋರ್‌ನಲ್ಲಿ ರೇಟಿಂಗ್ ನೀಡಿ',
-            mr: 'स्टोअरवर रेटिंग द्या',
-            te: 'స్టోర్‌లో రేటింగ్ ఇవ్వండి',
-          })}
-        </Text>
-      </Pressable>}
-
-      <Pressable
-        onPress={dismiss}
-        accessibilityRole="button"
-        accessibilityLabel="Close"
-        style={({ pressed }) => [styles.secondary, { opacity: pressed ? 0.6 : 1 }]}
-      >
-        <Text style={secondaryText}>
-          {pick(lang, { hi: 'बंद करें', en: 'Close', gu: 'બંધ કરો', kn: 'ಮುಚ್ಚಿ', mr: 'बंद करा', te: 'మూసివేయండి' })}
         </Text>
       </Pressable>
     </>
@@ -261,7 +201,7 @@ export default function RatingPromptSheet() {
           ]}
         >
           <ScrollView bounces={false} contentContainerStyle={{ padding: spacing.xxl, gap: 12 }}>
-            {promptKind === 'social' ? socialStep : lowStars > 0 ? thanksStep : askStep}
+            {promptKind === 'social' ? socialStep : askStep}
           </ScrollView>
         </View>
       </View>
@@ -310,10 +250,6 @@ const styles = StyleSheet.create({
     fontSize: 34,
     textAlign: 'center',
     includeFontPadding: false,
-  },
-  starEcho: {
-    fontSize: 22,
-    letterSpacing: 3,
   },
   title: {
     fontSize: 20,

@@ -37,7 +37,7 @@ export const EVENT_PARAM_KEYS = {
   notif_settings_opened: [],
   rating_trigger_eligible: ['trigger'],
   rating_prompt_shown: [],
-  in_app_sentiment: ['value', 'stars'],
+  in_app_sentiment: ['value', 'stars', 'used_default'],
   rating_feedback: ['stars', 'reason'],
   store_review_requested: [],
   js_error: ['name', 'code_hash'],

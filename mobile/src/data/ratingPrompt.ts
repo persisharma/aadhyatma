@@ -60,8 +60,7 @@ export type RatingPromptState = {
    */
   asksByTrigger: Partial<Record<RatingAskTrigger, number>>;
   /**
-   * Epoch ms of the last 1–3★ tap on the card, or null. Those users get the
-   * thank-you step instead of the store, and the card stays away for
+   * Epoch ms of the last 1–3★ submission, or null. The card stays away for
    * `LOW_RATING_COOLDOWN_DAYS` so what they disliked can be fixed first.
    */
   lowRatedAt: number | null;
@@ -101,27 +100,10 @@ export const REASK_COOLDOWN_DAYS = 7;
  * automatic rating asks. Enforced in isEligibleForRatingPrompt via askCount.
  */
 export const MAX_ASKS: number | null = 3;
-/**
- * In-app stars at or above this hand off to the store's review page; below it the
- * card thanks the user and offers "Write to us" first. The store link stays on
- * that low-star step too (product decision, Oct 2026): hiding the store from
- * unhappy users is review gating, which Play's ratings policy and the US FTC
- * treat as deceptive.
- */
+/** Submit opens Google Play only for these scores. */
 export const STORE_MIN_STARS = 4;
-/** Quiet period after a 1–3★ tap (product decision, Oct 2026). */
+/** Quiet period after a submitted low rating. */
 export const LOW_RATING_COOLDOWN_DAYS = 30;
-/**
- * Inbox the low-star step's "Write to us" opens a pre-filled email to. `null`
- * hides that button, leaving the store link and Close. Use a support inbox, not
- * a personal address: it ships inside the app.
- */
-export const FEEDBACK_EMAIL: string | null = 'vedansh.app.support@gmail.com';
-
-/** Read through a function so tests can stand in an address. */
-export function feedbackEmail(): string | null {
-  return FEEDBACK_EMAIL;
-}
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -265,14 +247,14 @@ export function afterDismissed(state: RatingPromptState, now: number): RatingPro
   return { ...state, response: 'dismissed', respondedAt: now, lowRatedAt: null, followupActionAt: null };
 }
 
-/** A successful store hand-off, at any star count, advances to the social stage. */
+/** A successful store hand-off advances to the social stage. */
 export function afterRated(state: RatingPromptState, now: number, _stars = 5): RatingPromptState {
   const storeHandoffCount = state.storeHandoffCount + 1;
   return { ...state, outcome: 'rated',
     response: 'store', respondedAt: now, lowRatedAt: null, followupActionAt: null, storeHandoffCount };
 }
 
-/** 1–3★ always gets a 30-day pause, including the thank-you step's store link. */
+/** Submitted 1–3★ feedback starts a 30-day pause. */
 export function afterLowRating(state: RatingPromptState, now: number): RatingPromptState {
   return { ...state, outcome: 'pending', lowRatedAt: now, response: 'low', respondedAt: now, followupActionAt: null };
 }
@@ -306,14 +288,4 @@ export function storeListingUrl(platform: string): string {
  */
 export function storeReviewUrl(platform: string): string {
   return platform === 'ios' ? `${APP_STORE_URL}?action=write-review` : PLAY_STORE_URL;
-}
-
-/**
- * The pre-filled email behind "Write to us". It opens in the user's mail app and
- * they choose whether to send it, so nothing leaves the phone without them.
- */
-export function feedbackMailto(email: string, stars: number, platform: string, appVersion: string): string {
-  const subject = `Vedansh feedback (${stars}/5)`;
-  const body = `Rating: ${stars}/5\nApp: ${appVersion} (${platform})\n\nWhat should we fix?\n\n`;
-  return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }

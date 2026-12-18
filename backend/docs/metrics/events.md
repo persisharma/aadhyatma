@@ -99,14 +99,16 @@ stay aggregate.
 Deploy the backend allowlist before the mobile update. Older servers reject the
 new reason event and the additional stars field. No database migration is required.
 
-- `in_app_sentiment` counts the initial tap. Integer `stars` 1–3 map to `negative`
-  and 4–5 to `positive`. Earlier builds send the bucket alone.
-- `rating_feedback` is optional and separate. It carries the chosen 1–3 `stars`
-  and one reason from `content`, `audio`, `navigation`, `performance`, `reminders`
-  or `other`. No typed comments or email bodies enter analytics. Close and Back
-  without choosing a reason send no feedback event.
-- `store_review_requested` measures a link attempt. Users who chose 1–3 stars
-  can still open the store manually. Submission and public ratings are unknown.
+- The rating sheet starts with five stars. Star and reason edits stay local. Back
+  and Maybe later discard the draft. Only Submit queues a response.
+- `in_app_sentiment` records the submitted `stars` and the bucket `value` (1–3
+  negative, 4–5 positive). `used_default` is true only when the user submits five
+  stars without tapping a star. Earlier builds counted taps and lack this flag.
+- 1–3 stars require a reason and also queue `rating_feedback` with `stars` and
+  one of `content`, `audio`, `navigation`, `performance`, `reminders` or `other`.
+  These two events describe one response. No free text enters analytics.
+- 4–5 stars request the Play listing. `store_review_requested` measures the
+  attempt. The app cannot prefill or confirm a published rating.
 
 ## Install table
 

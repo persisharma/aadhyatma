@@ -134,7 +134,7 @@ it('manual rating cancels a pending action ask', async () => {
   jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
   await mount();
   act(() => { bookmarks.addBookmark(saved); rating.open(); });
-  await act(async () => { await rating.rate(); });
+  await act(async () => { await rating.rate(5); });
   jest.spyOn(Share, 'share').mockResolvedValue({ action: Share.sharedAction });
   await settle();
   expect(rating.visible).toBe(false);
@@ -155,11 +155,13 @@ it('repeats on the next completed action after dismissal, within the same sessio
   expect(rating.state.askCount).toBe(2);
 });
 
-it('a low-star Close cannot remove the 30-day pause', async () => {
+it('a low-star submission closes the prompt and keeps the 30-day pause', async () => {
   await mount();
   act(() => bookmarks.addBookmark(saved)); await settle();
-  act(() => { rating.recordLowRating(2); });
-  act(() => rating.dismiss());
+  await act(async () => { await rating.rate(2); });
+  expect(rating.visible).toBe(true);
+  await act(async () => { await rating.rate(2, 'content'); });
+  expect(rating.visible).toBe(false);
   jest.spyOn(Share, 'share').mockResolvedValue({ action: Share.sharedAction });
   await act(async () => { await share({ message: 'Next action' }); }); await settle();
   expect(rating.visible).toBe(false);

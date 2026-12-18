@@ -123,9 +123,11 @@ it("accepts legacy sentiment, exact stars and only predefined low-rating reasons
   const sentiment = (value: string, stars?: number) =>
     ({ name: "in_app_sentiment", dayKey, params: stars === undefined ? { value } : { value, stars } });
   const feedback = (reason: string, stars: number) => ({ name: "rating_feedback", dayKey, params: { reason, stars } });
-  const accepted = [sentiment("positive"), sentiment("positive", 4), sentiment("negative", 3),
+  const withDefault = (stars: number, used_default: unknown) =>
+    ({ name: "in_app_sentiment", dayKey, params: { stars, value: "positive", used_default } });
+  const accepted = [withDefault(5, true), withDefault(5, false), sentiment("positive"), sentiment("positive", 4), sentiment("negative", 3),
     ...["content", "audio", "navigation", "performance", "reminders", "other"].map(r => feedback(r, 2))];
-  const invalid = [feedback("personal message", 1), feedback("audio", 4), feedback("other", 0),
+  const invalid = [withDefault(4, true), withDefault(5, "true"), feedback("personal message", 1), feedback("audio", 4), feedback("other", 0),
     feedback("audio", 1.5), { name: "rating_feedback", dayKey }, sentiment("negative", 5),
     sentiment("positive", 6), sentiment("unknown", 1)];
   const result = parseEventsBatch(batch([...accepted, ...invalid]), NOW);

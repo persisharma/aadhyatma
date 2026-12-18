@@ -49,7 +49,7 @@ export const EVENT_PARAM_KEYS: Record<string, readonly string[]> = {
   // Rating funnel
   rating_trigger_eligible: ["trigger"],
   rating_prompt_shown: [],
-  in_app_sentiment: ["value", "stars"],
+  in_app_sentiment: ["value", "stars", "used_default"],
   rating_feedback: ["stars", "reason"],
   store_review_requested: [],
   // Reliability (crashless / ANR bar)
@@ -197,8 +197,10 @@ function parseEvent(
   }
   if (e.name === "in_app_sentiment") {
     // Older clients sent only the sentiment bucket.
-    const { stars, value } = params ?? {};
+    const { stars, value, used_default } = params ?? {};
     if ((value !== "positive" && value !== "negative") ||
+        (used_default !== undefined && (typeof used_default !== "boolean" || stars === undefined ||
+          (used_default && stars !== 5))) ||
         (stars !== undefined && (typeof stars !== "number" || stars < 1 || stars > 5 ||
           (stars >= 4) !== (value === "positive")))) {
       return { ok: false, reason: "invalid_param_value" };

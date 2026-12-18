@@ -384,80 +384,28 @@ describe('stars and buttons', () => {
   test.each([4, 5])('%i★ hands off to the store and stops asking', async (stars) => {
     const tree = await renderAndSettle();
     await tapStars(tree, stars);
-
+    expect(openURL).not.toHaveBeenCalled();
+    await act(async () => { pressableByLabel(tree, 'Submit').props.onPress(); });
     expect(openURL).toHaveBeenCalledTimes(1);
     expect(openURL.mock.calls[0][0]).toMatch(/apps\.apple\.com|play\.google\.com/);
     expect(modalVisible(tree)).toBe(false);
     expect(savedState().outcome).toBe('rated');
   });
 
-  test.each([1, 2, 3])('%i★ stays on the card, thanks the user and keeps the store link', async (stars) => {
+  test.each([1, 2, 3])('%i★ only starts the pause on submitting a reason, without a store link', async stars => {
     const tree = await renderAndSettle();
     await tapStars(tree, stars);
-
-    expect(openURL).not.toHaveBeenCalled();
-    expect(modalVisible(tree)).toBe(true);
-    expect(allText(tree)).toMatch(/Thank you for rating/);
-    // Not review gating: the store stays one tap away for every rating.
-    expect(pressablesByLabel(tree, 'Rate Vedansh on the store')).toHaveLength(1);
-    const saved = savedState();
-    expect(saved.outcome).toBe('pending');
-    expect(saved.lowRatedAt).not.toBeNull();
-  });
-
-  test('the low-star store link hands off and advances to social too', async () => {
-    const tree = await renderAndSettle();
-    await tapStars(tree, 2);
-    await act(async () => {
-      pressableByLabel(tree, 'Rate Vedansh on the store').props.onPress();
-    });
-
-    expect(openURL).toHaveBeenCalledTimes(1);
-    expect(openURL.mock.calls[0][0]).toMatch(/apps\.apple\.com|play\.google\.com/);
+    expect(pressablesByLabel(tree, 'Rate Vedansh on the store')).toHaveLength(0);
+    expect(allText(tree)).not.toMatch(/Google Play|Rate on the store/);
+    expect(pressableByLabel(tree, 'Submit').props.disabled).toBe(true);
+    await act(async () => { pressableByLabel(tree, 'Reminders').props.onPress(); });
+    expect(savedState().lowRatedAt).toBeNull();
+    expect(pressableByLabel(tree, 'Submit').props.disabled).toBe(false);
+    await act(async () => { pressableByLabel(tree, 'Submit').props.onPress(); });
     expect(modalVisible(tree)).toBe(false);
-    expect(savedState().outcome).toBe('rated');
-  });
-
-  test('without a feedback inbox, the thank-you step has no email button', async () => {
-    const inbox = jest.spyOn(ratingPrompt, 'feedbackEmail').mockReturnValue(null);
-    try {
-      const tree = await renderAndSettle();
-      await tapStars(tree, 2);
-      expect(pressablesByLabel(tree, 'Write to Vedansh')).toHaveLength(0);
-      expect(pressablesByLabel(tree, 'Close')).toHaveLength(1);
-    } finally {
-      inbox.mockRestore();
-    }
-  });
-
-  test('ships with "Write to us" on the thank-you step, addressed to the support inbox', async () => {
-    const tree = await renderAndSettle();
-    await tapStars(tree, 1);
-    await act(async () => {
-      pressableByLabel(tree, 'Write to Vedansh').props.onPress();
-    });
-    expect(openURL.mock.calls[0][0]).toMatch(/^mailto:vedansh\.app\.support@gmail\.com\?/);
-  });
-
-  test('with a feedback inbox, "Write to us" opens a pre-filled email and closes', async () => {
-    const inbox = jest.spyOn(ratingPrompt, 'feedbackEmail').mockReturnValue('help@example.test');
-    try {
-      const tree = await renderAndSettle();
-      await tapStars(tree, 2);
-      await act(async () => {
-        pressableByLabel(tree, 'Write to Vedansh').props.onPress();
-      });
-
-      expect(openURL).toHaveBeenCalledTimes(1);
-      const url = openURL.mock.calls[0][0];
-      expect(url).toMatch(/^mailto:help@example\.test\?/);
-      expect(decodeURIComponent(url)).toContain('Rating: 2/5');
-      expect(modalVisible(tree)).toBe(false);
-      // Writing to us is not a store rating — the 30-day pause still applies.
-      expect(savedState().outcome).toBe('pending');
-    } finally {
-      inbox.mockRestore();
-    }
+    expect(openURL).not.toHaveBeenCalled();
+    expect(savedState()).toMatchObject({ response: 'low', storeHandoffCount: 0 });
+    expect(savedState().lowRatedAt).not.toBeNull();
   });
 
   test('the next opening starts on the asking step again', async () => {
@@ -485,18 +433,18 @@ describe('stars and buttons', () => {
     act(() => openSheet?.());
     await tapStars(tree, 2);
     await act(async () => {
-      pressableByLabel(tree, 'Close').props.onPress();
+      pressableByLabel(tree, 'Maybe later').props.onPress();
     });
     act(() => openSheet?.());
     expect(allText(tree)).toMatch(/Enjoying Vedansh\?/);
-    expect(allText(tree)).not.toMatch(/Thank you for rating/);
+    expect(pressableByLabel(tree, 'Rate 5 stars').props.accessibilityState.selected).toBe(true);
   });
 
-  test('Close on the thank-you step closes without leaving the app', async () => {
+  test('Maybe later discards the low rating without leaving the app', async () => {
     const tree = await renderAndSettle();
     await tapStars(tree, 3);
     await act(async () => {
-      pressableByLabel(tree, 'Close').props.onPress();
+      pressableByLabel(tree, 'Maybe later').props.onPress();
     });
     expect(openURL).not.toHaveBeenCalled();
     expect(modalVisible(tree)).toBe(false);
@@ -527,7 +475,8 @@ describe('stars and buttons', () => {
     const actions = tree.root.findAll(
       (n) => typeof n.props?.onPress === 'function' && typeof n.props?.accessibilityLabel === 'string'
     );
-    expect(actions).toHaveLength(6);
+    expect(pressablesByLabel(tree, 'Submit')).toHaveLength(1);
+    expect(actions).toHaveLength(7);
 
     const text = allText(tree);
     expect(text).not.toMatch(/ask again/i);
@@ -547,6 +496,7 @@ describe('stars and buttons', () => {
     openURL.mockRejectedValueOnce(new Error('unsupported URL'));
     const tree = await renderAndSettle();
     await tapStars(tree, 5);
+    await act(async () => { pressableByLabel(tree, 'Submit').props.onPress(); });
     await act(async () => {
       await Promise.resolve();
     });
@@ -560,15 +510,14 @@ describe('stars and buttons', () => {
 });
 
 describe('presentation', () => {
-  // One case per script class: en is the Latin path, hi the Devanagari one, and
-  // gu/kn are runtime-transliterated everywhere else in the app but hand-authored
-  // here (`pick`), so each language needs its own copy to exist at all.
   test.each([
-    ['en', /Enjoying Vedansh\?/, /Maybe later/, /Thank you for rating/, /Rate on the store/],
-    ['hi', /आपको कैसा लगा\?/, /बाद में/, /रेटिंग के लिए धन्यवाद/, /स्टोर पर रेटिंग दें/],
-    ['gu', /કેવું લાગ્યું\?/, /પછી/, /રેટિંગ બદલ આભાર/, /સ્ટોર પર રેટિંગ આપો/],
-    ['kn', /ಹೇಗಿದೆ\?/, /ನಂತರ/, /ರೇಟಿಂಗ್‌ಗೆ ಧನ್ಯವಾದಗಳು/, /ಸ್ಟೋರ್‌ನಲ್ಲಿ ರೇಟಿಂಗ್ ನೀಡಿ/],
-  ] as const)('renders %s copy on both steps, not a hardcoded English string', async (lang, title, later, thanks, store) => {
+    ['en', /Enjoying Vedansh\?/, /Maybe later/, /What went wrong/, /Submit/],
+    ['hi', /आपको कैसा लगा\?/, /बाद में/, /एक कारण चुनें/, /भेजें/],
+    ['gu', /કેવું લાગ્યું\?/, /પછી/, /એક કારણ પસંદ કરો/, /મોકલો/],
+    ['kn', /ಹೇಗಿದೆ\?/, /ನಂತರ/, /ಒಂದು ಕಾರಣ/, /ಸಲ್ಲಿಸಿ/],
+    ['mr', /कसे वाटले/, /नंतर/, /एक कारण निवडा/, /पाठवा/],
+    ['te', /నచ్చిందా/, /తర్వాత/, /ఒక కారణాన్ని/, /పంపండి/],
+  ] as const)('renders %s rating and reason labels', async (lang, title, later, question, submit) => {
     let tree!: TestRenderer.ReactTestRenderer;
     act(() => {
       tree = TestRenderer.create(
@@ -592,22 +541,21 @@ describe('presentation', () => {
     expect(allText(tree)).toMatch(later);
 
     await tapStars(tree, 2);
-    expect(allText(tree)).toMatch(thanks);
-    expect(allText(tree)).toMatch(store);
+    expect(allText(tree)).toMatch(question);
+    expect(allText(tree)).toMatch(submit);
   });
 
-  test('the echoed stars on the thank-you step are hidden from assistive tech', async () => {
+  test('five stars start filled and both the visible fill and selected score follow edits', async () => {
     const tree = await renderAndSettle();
+    const filled = () => tree.root.findAllByType(Text).filter(n => n.props.children === '★');
+    expect(filled()).toHaveLength(5);
     await tapStars(tree, 3);
-    const echo = tree.root.findAll(
-      (n) => typeof n.props?.children === 'string' && n.props.children === '★★★☆☆'
-    );
-    expect(echo.length).toBeGreaterThan(0);
-    expect(echo[0].props.accessibilityElementsHidden).toBe(true);
-    expect(echo[0].props.importantForAccessibility).toBe('no');
+    expect(filled()).toHaveLength(3);
+    for (const n of [1, 2, 3, 4, 5]) {
+      expect(pressableByLabel(tree, starLabel(n)).props.accessibilityState.selected).toBe(n === 3);
+    }
   });
 });
-
 
 describe('post-review social prompt', () => {
   function reviewed() {
@@ -725,6 +673,7 @@ describe('post-review social prompt', () => {
   test('both failed store URLs keep review eligible and do not unlock social', async () => {
     openURL.mockRejectedValue(new Error('No handler'));
     const tree = await renderAndSettle(); await tapStars(tree, 5);
+    await act(async () => { pressableByLabel(tree, 'Submit').props.onPress(); });
     expect(savedState().storeHandoffCount).toBe(0);
     expect(savedState().outcome).toBe('pending');
     await fireMoment();

@@ -21,8 +21,6 @@ import {
   afterDismissed,
   afterLowRating,
   afterRated,
-  feedbackEmail,
-  feedbackMailto,
   isEligibleForRatingPrompt,
   parseRatingPromptState,
   STORE_MIN_STARS,
@@ -37,6 +35,7 @@ import { useUserActivity } from '@/contexts/UserActivityContext';
 import { useNotificationPreferences } from '@/contexts/NotificationPreferencesContext';
 import { useTour } from '@/contexts/TourContext';
 import { RatingAskContext, subscribeRatingAsks } from '@/contexts/ratingAsk';
+import { RATING_REASONS } from '@/analytics/eventsPure';
 import { emitEvent } from '@/analytics/eventBus';
 
 /**
@@ -80,12 +79,8 @@ type RatingPromptContextValue = {
    * permanent opt-out on the sheet (design.md §54, RULEBOOK §6.2).
    */
   dismiss: () => void;
-  /** A store link: on successful dispatch, advance automatic asking to social following. */
-  rate: (stars?: number) => Promise<void>;
-  /** A 1–3★ tap: the card stays up on its thank-you step and stays away for 30 days after. */
-  recordLowRating: (stars: number) => boolean;
-  /** "Write to us": close and open a pre-filled email. Offered only when `feedbackEmail()` is set. */
-  writeToUs: (stars: number) => void;
+  /** Null means the user submitted the initial five stars without tapping a star. */
+  rate: (selection: number | null, reason?: typeof RATING_REASONS[number] | null) => Promise<void>;
   /**
    * A good moment just happened — ask if the gate allows. Safe to call freely:
    * every refusal (not eligible, already asked this session, another surface on
@@ -105,16 +100,6 @@ const RatingPromptContext = createContext<RatingPromptContextValue | null>(
  * the same frame as the thing it is thanking the user for reads as an ad.
  */
 export const RATING_PROMPT_DELAY_MS = 1200;
-
-/** Lazy, as in KulParamparaExportScreen: expo-constants must stay out of Jest's static graph. */
-function appVersion(): string {
-  try {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    return require('expo-constants').default?.expoConfig?.version ?? 'unknown';
-  } catch {
-    return 'unknown';
-  }
-}
 
 export function RatingPromptProvider({
   children,
@@ -371,20 +356,33 @@ export function RatingPromptProvider({
     handoffRef.current = null;
     setStoreBusy(false);
     setFailedStars(null);
-    // Closing the thank-you step must preserve its 30-day pause.
+    // Dismissing a later manual prompt must preserve a previous response.
     if (stateRef.current.response !== 'low' && stateRef.current.response !== 'store') {
       persist(afterDismissed(stateRef.current, Date.now()));
     }
   }, [persist]);
 
-  const rate = useCallback(async (stars = 5) => {
-    if (!readyRef.current || handoffRef.current || !visibleRef.current) return;
+  const rate = useCallback<RatingPromptContextValue['rate']>(async (selection, reason) => {
+    const stars = selection ?? 5;
+    if (!readyRef.current || handoffRef.current || !visibleRef.current || kindRef.current !== 'rating') return;
+    if (!Number.isInteger(stars) || stars < 1 || stars > 5) return;
+    if (failedStars !== null && stars !== failedStars) return;
+    if (stars < STORE_MIN_STARS) {
+      if (!reason || !RATING_REASONS.includes(reason)) return;
+      // Close synchronously so a second press cannot enqueue another response.
+      visibleRef.current = false;
+      setVisible(false);
+      persist(afterLowRating(stateRef.current, Date.now()));
+      void emitEvent('in_app_sentiment', { params: { value: 'negative', stars, used_default: false } });
+      void emitEvent('rating_feedback', { params: { stars, reason } });
+      return;
+    }
     if (failedStars === null) {
       // Keep the existing rest even if the app exits during a failed hand-off.
       if (stateRef.current.response !== 'low' && stateRef.current.response !== 'store') {
         persist(afterDismissed(stateRef.current, Date.now()));
       }
-      if (stars >= STORE_MIN_STARS) void emitEvent('in_app_sentiment', { params: { value: 'positive', stars } });
+      void emitEvent('in_app_sentiment', { params: { value: 'positive', stars, used_default: selection === null } });
       void emitEvent('store_review_requested');
     }
     const result = await dispatchStore(() => visibleRef.current);
@@ -424,26 +422,6 @@ export function RatingPromptProvider({
     }
   }, [persist]);
 
-  const recordLowRating = useCallback((stars: number) => {
-    if (handoffRef.current || !visibleRef.current) return false;
-    void emitEvent('in_app_sentiment', { params: { value: 'negative', stars } });
-    persist(afterLowRating(stateRef.current, Date.now()));
-    return true;
-  }, [persist]);
-
-  const writeToUs = useCallback((stars: number) => {
-    if (handoffRef.current) return;
-    setFailedStars(null);
-    visibleRef.current = false;
-    setVisible(false);
-    const email = feedbackEmail();
-    if (!email) return;
-    // A missing mail app leaves the low-rating pause intact.
-    Linking.openURL(
-      feedbackMailto(email, stars, Platform.OS, appVersion()),
-    ).catch(() => undefined);
-  }, []);
-
   const value = useMemo<RatingPromptContextValue>(
     () => ({
       visible,
@@ -457,8 +435,6 @@ export function RatingPromptProvider({
       open,
       dismiss,
       rate,
-      recordLowRating,
-      writeToUs,
       requestAsk,
     }),
     [
@@ -473,8 +449,6 @@ export function RatingPromptProvider({
       open,
       dismiss,
       rate,
-      recordLowRating,
-      writeToUs,
       requestAsk,
     ],
   );
