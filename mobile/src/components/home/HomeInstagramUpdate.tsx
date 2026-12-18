@@ -55,7 +55,7 @@ function Cover({ item, portrait }: { item: InstagramItem; portrait?: boolean }) 
         <>
           <Image
             testID="home-instagram-cover"
-            source={{ uri: item.thumbnailUrl }}
+            source={{ uri: item.thumbnailUrl, cache: 'force-cache' }}
             style={[StyleSheet.absoluteFill, styles.coverImage]}
             resizeMode="cover"
             resizeMethod="resize"

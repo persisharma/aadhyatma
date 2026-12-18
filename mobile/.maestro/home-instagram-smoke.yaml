@@ -1,5 +1,7 @@
 # For the card journey, run the development Metro bundle with
 # EXPO_PUBLIC_E2E_INSTAGRAM_FEED=1 and pass -e INSTAGRAM_FEED_FIXTURE=1.
+# Add EXPO_PUBLIC_E2E_INSTAGRAM_OFFLINE=1 and -e INSTAGRAM_OFFLINE=1
+# to simulate a failed refresh once a page has been persisted.
 # With a normal unconfigured bundle the card is absent.
 appId: com.prashantsharma.vedansh
 ---
@@ -47,3 +49,15 @@ appId: com.prashantsharma.vedansh
       - extendedWaitUntil:
           visible: { id: home-instagram-open }
           timeout: 30000
+
+      - runFlow:
+          when:
+            true: "${typeof INSTAGRAM_OFFLINE !== 'undefined' && INSTAGRAM_OFFLINE === '1'}"
+          commands:
+            - tapOn: { id: home-instagram-open }
+            - extendedWaitUntil:
+                visible: { id: gallery-next }
+                timeout: 10000
+            - assertVisible: { id: gallery-media-1 }
+            - assertVisible: { id: gallery-media-2 }
+            - assertVisible: { id: gallery-media-3 }

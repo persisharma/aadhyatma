@@ -112,6 +112,7 @@ export function parseInstagramSeen(text: string | null, now: number): Map<string
 // The catalogue is a separate response. Older clients reject latest feeds over 1 KiB.
 export const GALLERY_PAGE_SIZE = 18;
 export const GALLERY_MAX_BYTES = 40_960;
+export const GALLERY_CACHE_MAX_AGE_MS = 48 * 60 * 60 * 1000;
 export type GalleryPage = {
   version: 2;
   verifiedAt: number;
@@ -122,12 +123,21 @@ export type GalleryPage = {
 };
 
 export function parseGalleryPage(raw: string, page: number, now: number): GalleryPage | undefined {
+  return validatedPage(raw, page, now, INSTAGRAM_FEED_MAX_AGE_MS);
+}
+
+// Disk replay is deliberately separate from live admission on the Worker and phone.
+export function parseCachedGallery(raw: string, now: number): GalleryPage | undefined {
+  return validatedPage(raw, 0, now, GALLERY_CACHE_MAX_AGE_MS);
+}
+
+function validatedPage(raw: string, page: number, now: number, maxAge: number): GalleryPage | undefined {
   if (!raw || raw.length > GALLERY_MAX_BYTES) return;
   try {
     const data: unknown = JSON.parse(raw);
     if (!isRecord(data) || data.version !== 2 || data.page !== page ||
         !isInstagramTimestamp(data.verifiedAt) || data.verifiedAt > now + INSTAGRAM_FEED_CLOCK_SKEW_MS ||
-        now - data.verifiedAt >= INSTAGRAM_FEED_MAX_AGE_MS ||
+        now - data.verifiedAt >= maxAge ||
         !Array.isArray(data.items) || data.items.length > GALLERY_PAGE_SIZE ||
         typeof data.more !== 'boolean' || typeof data.truncated !== 'boolean') return;
     const items: InstagramItem[] = [];

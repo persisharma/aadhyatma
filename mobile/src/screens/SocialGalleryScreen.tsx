@@ -11,8 +11,8 @@ import { useGitaLanguage } from '@/data/gita/language';
 import { pendingSocialPlatforms } from '@/data/engagementPrompts';
 import { useRatingPrompt } from '@/contexts/RatingPromptContext';
 import type { HomeStackParamList } from '@/navigation/types';
-import { INSTAGRAM_FEED_MAX_AGE_MS, type InstagramItem } from '@/social/instagramFeedContract';
-import { loadGalleryPage, type DisplayPage } from '@/social/useInstagramFeed';
+import type { InstagramItem } from '@/social/instagramFeedContract';
+import { displayDeadline, loadGalleryPage, readCachedFeed, type DisplayPage } from '@/social/useInstagramFeed';
 import { useTheme } from '@/theme/ThemeContext';
 import { titleFontByLang } from '@/utils/langType';
 import { pick } from '@/utils/localize';
@@ -29,7 +29,7 @@ function Poster({ item, width, open }: { item: InstagramItem; width: number; ope
   return <Pressable onPress={open} accessibilityRole="link" accessibilityLabel={label + ' · Instagram'}
     testID={'gallery-media-' + item.id} style={{ width, margin: 3, minHeight: width * 1.18, borderRadius: 13,
       overflow: 'hidden', backgroundColor: colors.inkSoft, justifyContent: 'flex-end' }}>
-    {item.thumbnailUrl && !failed && <Image source={{ uri: item.thumbnailUrl }} resizeMode="cover" resizeMethod="resize"
+    {item.thumbnailUrl && !failed && <Image source={{ uri: item.thumbnailUrl, cache: 'force-cache' }} resizeMode="cover" resizeMethod="resize"
       onError={() => setFailed(true)} style={{ position: 'absolute', width: '100%', height: '100%' }} />}
     <View style={{ position: 'absolute', top: 6, right: 6, padding: 5, backgroundColor: '#241401BB', borderRadius: 6 }}>
       <AppIcon name={item.kind === 'reel' ? 'play' : 'copy'} color="white" size={14} />
@@ -62,7 +62,7 @@ export default function SocialGalleryScreen({ navigation }: Props) {
   const viewed = React.useRef(false);
   const latest = React.useRef(0);
   const initial = pages[0];
-  const latestOnly = initial?.legacyExpiry !== undefined;
+  const latestOnly = initial?.latestOnly;
   const retained = React.useRef<DisplayPage[]>([]);
   const last = pages[pages.length - 1];
   const body = lang === 'en' ? typography.listingBodyLatin : typography.listingBody;
@@ -72,12 +72,29 @@ export default function SocialGalleryScreen({ navigation }: Props) {
     if (request.current) return;
     const controller = new AbortController();
     request.current = controller;
-    const timeout = setTimeout(() => controller.abort(), 8000);
+    let timeout: ReturnType<typeof setTimeout> | undefined;
     setLoading(true);
     setError(false);
     try {
-      const result = await loadGalleryPage(page, controller.signal);
+      let saved = retained.current[0];
+      if (!page && !saved) {
+        const cached = await readCachedFeed();
+        if (request.current !== controller) return;
+        if (cached?.version === 2 && cached.verifiedAt >= latest.current) {
+          latest.current = cached.verifiedAt;
+          saved = cached;
+          setPages([cached]);
+        }
+      }
+      timeout = setTimeout(() => controller.abort(), 8000);
+      const result = await loadGalleryPage(page, controller.signal, latest.current, saved);
       if (request.current !== controller) return;
+      if (!result) {
+        retained.current = [];
+        setPages([]);
+        setError(true);
+        return;
+      }
       if (controller.signal.aborted || result.verifiedAt < latest.current) throw new Error('Expired gallery');
       if (generation !== undefined && result.verifiedAt !== generation) {
         setPages([]);
@@ -88,12 +105,12 @@ export default function SocialGalleryScreen({ navigation }: Props) {
       const previous = retained.current;
       setPages(prev => {
         if (page === 0) return previous[0]?.verifiedAt === result.verifiedAt &&
-          previous[0]?.legacyExpiry === result.legacyExpiry ? previous : [result];
+          !!previous[0].latestOnly === !!result.latestOnly && previous[0].items[0]?.id === result.items[0]?.id
+          ? [result, ...previous.slice(1)] : [result];
         return prev.length === page ? [...prev, result] : prev;
       });
     } catch {
       if (request.current === controller) {
-        setPages([]);
         setError(true);
       }
     } finally {
@@ -105,17 +122,17 @@ export default function SocialGalleryScreen({ navigation }: Props) {
     }
   }, []);
   React.useEffect(() => {
-    if (pages.length) retained.current = pages;
-    else if (error) retained.current = [];
-  }, [pages, error]);
+    if (active && focused) retained.current = pages;
+  }, [pages, active, focused]);
   React.useEffect(() => {
     const sub = AppState.addEventListener('change', status => setActive(status === 'active'));
     return () => sub.remove();
   }, []);
   React.useEffect(() => {
-    if (!focused || !active) {
+    if (!focused || !active) return;
+    if (retained.current[0] && Date.now() >= displayDeadline(retained.current[0])) {
+      retained.current = [];
       setPages([]);
-      return;
     }
     void load(0);
     return () => {
@@ -125,17 +142,26 @@ export default function SocialGalleryScreen({ navigation }: Props) {
   }, [active, focused, load, reload]);
   React.useEffect(() => {
     if (!initial || !focused || !active) return;
-    const until = Math.min(300000, (initial.legacyExpiry ?? initial.verifiedAt + INSTAGRAM_FEED_MAX_AGE_MS) - Date.now());
-    const timer = setTimeout(() => { setPages([]); setReload(n => n + 1); }, Math.max(0, until));
-    return () => clearTimeout(timer);
+    const expiry = setTimeout(() => {
+      retained.current = [];
+      setPages([]);
+      setReload(n => n + 1);
+    }, Math.max(0, displayDeadline(initial) - Date.now()));
+    return () => clearTimeout(expiry);
   }, [initial, active, focused]);
+  React.useEffect(() => {
+    if (!initial || !focused || !active || loading) return;
+    const refresh = setTimeout(() => setReload(n => n + 1), 300000);
+    return () => clearTimeout(refresh);
+  }, [initial, active, focused, loading, reload]);
   React.useEffect(() => {
     if (!initial || !focused || !active || viewed.current) return;
     viewed.current = true;
     recordSocial('SocialGallery', 'gallery_view');
     for (const platform of pendingSocialPlatforms(state.social)) recordSocial('SocialGallery', platform + '_view');
   }, [initial, focused, active, state.social]);
-  const items = React.useMemo(() => pages.flatMap(p => p.items).filter(i => latestOnly || filter === 'all' || filter === i.kind), [pages, filter, latestOnly]);
+  const items = React.useMemo(() => pages.flatMap(p => p.items)
+    .filter(i => latestOnly || filter === 'all' || filter === i.kind), [pages, filter, latestOnly]);
   const more = () => { if (last?.more && !loading && !error) void load(last.page + 1, last.verifiedAt); };
   const compact = height / fontScale < 590;
 
@@ -169,7 +195,7 @@ export default function SocialGalleryScreen({ navigation }: Props) {
       }} />}
       ListFooterComponent={loading ? <ActivityIndicator color={colors.inkSoft} /> :
         error || last?.more || last?.truncated ? <>
-          {latestOnly && <View style={{ alignItems: 'center', paddingTop: 12 }}>
+          {latestOnly && !error && <View style={{ alignItems: 'center', paddingTop: 12 }}>
             <Text style={[body, { textAlign: 'center', color: colors.inkSoft }]}>{pick(lang, copy.latestOnly)}</Text>
             <Pressable accessibilityRole="button" testID="gallery-retry" style={{ padding: 12, minHeight: 48 }}
               onPress={() => setReload(n => n + 1)}>
