@@ -89,10 +89,24 @@ stay aggregate.
 | Home social banner | `home_social` | `action` (fixed values below) |
 | Widget funnel | `widget_promo_seen`, `widget_add_tap`, `widget_setup_opened` | `surface` |
 | Notification funnel | `notif_prompt_seen`, `notif_prompt_result`, `notif_settings_opened` | `surface`, `result` |
-| Rating funnel | `rating_trigger_eligible`, `rating_prompt_shown`, `in_app_sentiment`, `store_review_requested` | `trigger`, `value` |
+| Rating funnel | `rating_trigger_eligible`, `rating_prompt_shown`, `in_app_sentiment`, `rating_feedback`, `store_review_requested` | `trigger`, `value`, `stars`, `reason` |
 | Reliability | `app_start`, `app_foreground`, `js_error`, `unhandled_rejection`, `slow_frame` | `type`, `name`, `code_hash`, `ms_bucket` |
 
 `widget_installed` is **derived** from `DeviceHeartbeat` (alarm/widget flag), not emitted.
+
+### Android rating feedback
+
+Deploy the backend allowlist before the mobile update. Older servers reject the
+new reason event and the additional stars field. No database migration is required.
+
+- `in_app_sentiment` counts the initial tap. Integer `stars` 1–3 map to `negative`
+  and 4–5 to `positive`. Earlier builds send the bucket alone.
+- `rating_feedback` is optional and separate. It carries the chosen 1–3 `stars`
+  and one reason from `content`, `audio`, `navigation`, `performance`, `reminders`
+  or `other`. No typed comments or email bodies enter analytics. Close and Back
+  without choosing a reason send no feedback event.
+- `store_review_requested` measures a link attempt. Users who chose 1–3 stars
+  can still open the store manually. Submission and public ratings are unknown.
 
 ## Install table
 

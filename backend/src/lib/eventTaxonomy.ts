@@ -15,6 +15,7 @@ export const MAX_INSTALL_ID_LENGTH = 255;
 export const MAX_APP_VERSION_LENGTH = 64;
 
 const CONTROL_CHARACTERS = /[\u0000-\u001f\u007f]/;
+const RATING_REASONS = new Set(["content", "audio", "navigation", "performance", "reminders", "other"]);
 const PLATFORMS = new Set(["ios", "android"]);
 
 // A reasonable epoch window so a bad clock can't store absurd timestamps.
@@ -48,7 +49,8 @@ export const EVENT_PARAM_KEYS: Record<string, readonly string[]> = {
   // Rating funnel
   rating_trigger_eligible: ["trigger"],
   rating_prompt_shown: [],
-  in_app_sentiment: ["value"],
+  in_app_sentiment: ["value", "stars"],
+  rating_feedback: ["stars", "reason"],
   store_review_requested: [],
   // Reliability (crashless / ANR bar)
   js_error: ["name", "code_hash"],
@@ -184,6 +186,23 @@ function parseEvent(
       }
     }
     params = entries.length > 0 ? (Object.fromEntries(entries) as Record<string, string | number | boolean>) : null;
+  }
+
+  if (e.name === "rating_feedback") {
+    const { stars, reason } = params ?? {};
+    if (typeof stars !== "number" || stars < 1 || stars > 3 ||
+        typeof reason !== "string" || !RATING_REASONS.has(reason)) {
+      return { ok: false, reason: "invalid_param_value" };
+    }
+  }
+  if (e.name === "in_app_sentiment") {
+    // Older clients sent only the sentiment bucket.
+    const { stars, value } = params ?? {};
+    if ((value !== "positive" && value !== "negative") ||
+        (stars !== undefined && (typeof stars !== "number" || stars < 1 || stars > 5 ||
+          (stars >= 4) !== (value === "positive")))) {
+      return { ok: false, reason: "invalid_param_value" };
+    }
   }
 
   if (e.name === "home_social" && (typeof params?.action !== "string" ||

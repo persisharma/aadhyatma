@@ -3240,11 +3240,13 @@ pageSheet modals: this is a short interruption, not a screen to work in. Max wid
 
 1. **Echoed stars** — the chosen count as `★★☆☆☆` at 22, `letterSpacing: 3`, a11y-hidden (§12).
 2. **Title** — `रेटिंग के लिए धन्यवाद` / `Thank you for rating` / `રેટિંગ બદલ આભાર` / `ರೇಟಿಂಗ್‌ಗೆ ಧನ್ಯವಾದಗಳು`.
-3. **Ask + "Write to us"** — only when `FEEDBACK_EMAIL` is set: one lede line ("Tell us what isn't
-   working and we'll fix it.") and a `saffron` primary, `हमें लिखें` / `Write to us` / `અમને લખો` /
-   `ನಮಗೆ ಬರೆಯಿರಿ`, a11y `"Write to Vedansh"`, which opens a pre-filled email (`feedbackMailto`:
-   stars, app version, platform). The user sends it from their own mail app, so the app still
-   collects nothing. `FEEDBACK_EMAIL` is the Vedansh support inbox (Oct 2026); setting it to `null` hides both.
+3. **Optional feedback** — ask what went wrong and explain that tapping one reason
+   shares it. Offer incorrect content, audio, ease of use, performance, reminders
+   and other in two columns that wrap to one for larger text. After one tap,
+   highlight the selection, disable the choices and acknowledge the feedback. The rating and optional reason are separate
+   [analytics events](backend/docs/metrics/events.md#android-rating-feedback).
+   Keep the saffron **Write to us** email action when a feedback inbox is configured.
+   Email contents remain in the mail app. No action here automatically opens Play.
 4. **Store link** — 14 `ink-soft`, underlined, 44 min-height: `स्टोर पर रेटिंग दें` / `Rate on the
    store` / `સ્ટોર પર રેટિંગ આપો` / `ಸ್ಟೋರ್‌ನಲ್ಲಿ ರೇಟಿಂಗ್ ನೀಡಿ`, a11y `"Rate Vedansh on the store"`.
    Deliberately present: hiding the store from unhappy users is **review gating**, which Play's

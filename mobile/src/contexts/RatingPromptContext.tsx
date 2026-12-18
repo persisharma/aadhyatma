@@ -83,7 +83,7 @@ type RatingPromptContextValue = {
   /** A store link: on successful dispatch, advance automatic asking to social following. */
   rate: (stars?: number) => Promise<void>;
   /** A 1–3★ tap: the card stays up on its thank-you step and stays away for 30 days after. */
-  recordLowRating: () => boolean;
+  recordLowRating: (stars: number) => boolean;
   /** "Write to us": close and open a pre-filled email. Offered only when `feedbackEmail()` is set. */
   writeToUs: (stars: number) => void;
   /**
@@ -384,7 +384,7 @@ export function RatingPromptProvider({
       if (stateRef.current.response !== 'low' && stateRef.current.response !== 'store') {
         persist(afterDismissed(stateRef.current, Date.now()));
       }
-      if (stars >= STORE_MIN_STARS) void emitEvent('in_app_sentiment', { params: { value: 'positive' } });
+      if (stars >= STORE_MIN_STARS) void emitEvent('in_app_sentiment', { params: { value: 'positive', stars } });
       void emitEvent('store_review_requested');
     }
     const result = await dispatchStore(() => visibleRef.current);
@@ -424,9 +424,9 @@ export function RatingPromptProvider({
     }
   }, [persist]);
 
-  const recordLowRating = useCallback(() => {
+  const recordLowRating = useCallback((stars: number) => {
     if (handoffRef.current || !visibleRef.current) return false;
-    void emitEvent('in_app_sentiment', { params: { value: 'negative' } });
+    void emitEvent('in_app_sentiment', { params: { value: 'negative', stars } });
     persist(afterLowRating(stateRef.current, Date.now()));
     return true;
   }, [persist]);

@@ -181,3 +181,48 @@ it.each(['ios', 'android'] as const)('accepts a successful fallback once on %s',
   expect(sheet().props.visible).toBe(false);
   expect((await saved()).storeHandoffCount).toBe(os === 'android' ? 1 : 0);
 });
+
+it.each([1, 2, 3, 4, 5])('records %i stars and only automatically opens Play for 4–5', async stars => {
+  jest.replaceProperty(Platform, 'OS', 'android');
+  const link = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+  await mount();
+  await tap('Rate the app');
+  await tap(stars === 1 ? 'Rate 1 star' : `Rate ${stars} stars`);
+  if (stars <= 3) {
+    const reason = button('Audio problems');
+    expect(reason).toBeDefined();
+    await act(async () => { reason.props.onPress(); reason.props.onPress(); });
+    await tap('Close');
+    expect((await saved()).response).toBe('low');
+  }
+  expect(link).toHaveBeenCalledTimes(stars >= 4 ? 1 : 0);
+  const events: QueuedEvent[] = JSON.parse(await AsyncStorage.getItem('@vedansh/analytics-queue') ?? '[]');
+  expect(events.filter(e => e.name === 'in_app_sentiment').map(e => e.params))
+    .toEqual([{ value: stars >= 4 ? 'positive' : 'negative', stars }]);
+  expect(events.filter(e => e.name === 'rating_feedback').map(e => e.params))
+    .toEqual(stars <= 3 ? [{ stars, reason: 'audio' }] : []);
+  expect(events.filter(e => e.name === 'store_review_requested')).toHaveLength(stars >= 4 ? 1 : 0);
+});
+
+it('allows Back without feedback and starts a fresh choice on the next opening', async () => {
+  jest.replaceProperty(Platform, 'OS', 'android');
+  const link = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+  await mount();
+  await tap('Rate the app');
+  await tap('Rate 3 stars');
+  await act(async () => { sheet().props.onRequestClose(); });
+  expect(sheet().props.visible).toBe(false);
+  await tap('Rate the app');
+  await tap('Rate 1 star');
+  await tap('Reminders');
+  expect(button('Reminders').props.accessibilityState).toEqual({ selected: true, disabled: true });
+  await tap('Close');
+  await tap('Rate the app');
+  await tap('Rate 2 stars');
+  expect(button('Reminders').props.accessibilityState).toEqual({ selected: false, disabled: false });
+  await tap('Other');
+  const events: QueuedEvent[] = JSON.parse(await AsyncStorage.getItem('@vedansh/analytics-queue') ?? '[]');
+  expect(events.filter(e => e.name === 'rating_feedback').map(e => e.params))
+    .toEqual([{ stars: 1, reason: 'reminders' }, { stars: 2, reason: 'other' }]);
+  expect(link).not.toHaveBeenCalled();
+});

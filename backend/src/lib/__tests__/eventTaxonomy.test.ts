@@ -117,3 +117,20 @@ it("accepts fixed Home banner actions and rejects identifiers and invented conve
   expect(parsed.rows.map(row => row.params?.action)).toEqual(actions);
   expect(parsed.rejected).toHaveLength(4);
 });
+
+it("accepts legacy sentiment, exact stars and only predefined low-rating reasons", () => {
+  const dayKey = "2026-12-07";
+  const sentiment = (value: string, stars?: number) =>
+    ({ name: "in_app_sentiment", dayKey, params: stars === undefined ? { value } : { value, stars } });
+  const feedback = (reason: string, stars: number) => ({ name: "rating_feedback", dayKey, params: { reason, stars } });
+  const accepted = [sentiment("positive"), sentiment("positive", 4), sentiment("negative", 3),
+    ...["content", "audio", "navigation", "performance", "reminders", "other"].map(r => feedback(r, 2))];
+  const invalid = [feedback("personal message", 1), feedback("audio", 4), feedback("other", 0),
+    feedback("audio", 1.5), { name: "rating_feedback", dayKey }, sentiment("negative", 5),
+    sentiment("positive", 6), sentiment("unknown", 1)];
+  const result = parseEventsBatch(batch([...accepted, ...invalid]), NOW);
+  expect(result.ok).toBe(true);
+  if (!result.ok) return;
+  expect(result.rows.map(row => row.params)).toEqual(accepted.map(e => e.params));
+  expect(result.rejected).toHaveLength(invalid.length);
+});

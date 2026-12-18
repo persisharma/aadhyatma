@@ -1801,3 +1801,7 @@ Updated [[overview]] and the [gallery proposal](../docs/proposals/home-instagram
 ## [2026-12-17] ingest | Analytics retention and activation safety
 
 Updated [[integrations/device-registry]] for read-only diagnostics, separately authorized archive rehearsal and a closed deployment gate. Host verification and production changes remain pending.
+
+## [2026-12-18] ingest | Android rating feedback
+
+Updated [engagement prompts](subsystems/engagement-prompts.md) for exact stars and optional fixed reasons on the low-rating sheet.

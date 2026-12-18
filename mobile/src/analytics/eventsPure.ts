@@ -11,6 +11,7 @@
 
 export const MAX_STRING_LENGTH = 64;
 export const MAX_BATCH = 200;
+export const RATING_REASONS = ['content', 'audio', 'navigation', 'performance', 'reminders', 'other'] as const;
 
 const CONTROL_CHARACTERS = /[\u0000-\u001f\u007f]/;
 
@@ -36,7 +37,8 @@ export const EVENT_PARAM_KEYS = {
   notif_settings_opened: [],
   rating_trigger_eligible: ['trigger'],
   rating_prompt_shown: [],
-  in_app_sentiment: ['value'],
+  in_app_sentiment: ['value', 'stars'],
+  rating_feedback: ['stars', 'reason'],
   store_review_requested: [],
   js_error: ['name', 'code_hash'],
   unhandled_rejection: ['name'],
@@ -112,6 +114,11 @@ export function sanitizeEvent(
     if (Object.keys(params).length > 0) out.params = params;
   }
 
+  if (name === 'rating_feedback') {
+    const { stars, reason } = out.params ?? {};
+    if (typeof stars !== 'number' || stars < 1 || stars > 3 ||
+        !RATING_REASONS.some(id => id === reason)) return null;
+  }
   return out;
 }
 

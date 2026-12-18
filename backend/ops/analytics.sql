@@ -120,9 +120,19 @@ ORDER BY prompted DESC;
 SELECT "eventName", COUNT(DISTINCT COALESCE("androidAlias", "installId")) AS installs
 FROM "AppEvent"
 LEFT JOIN "AnalyticsInstall" USING ("installId", "platform")
-WHERE "eventName" IN ('rating_trigger_eligible', 'rating_prompt_shown', 'in_app_sentiment', 'store_review_requested')
+WHERE "eventName" IN ('rating_trigger_eligible', 'rating_prompt_shown', 'in_app_sentiment', 'rating_feedback', 'store_review_requested')
 GROUP BY "eventName"
 ORDER BY installs DESC;
+
+-- In-app taps and optional reasons are separate stages. Older taps have no star count.
+SELECT "eventName", params->>'stars' AS stars, params->>'value' AS sentiment,
+       params->>'reason' AS reason,
+       COUNT(DISTINCT COALESCE("androidAlias", "installId")) AS installs
+FROM "AppEvent"
+LEFT JOIN "AnalyticsInstall" USING ("installId", "platform")
+WHERE "eventName" IN ('in_app_sentiment', 'rating_feedback')
+GROUP BY "eventName", params->>'stars', params->>'value', params->>'reason'
+ORDER BY "eventName", stars, installs DESC;
 
 -- Reliability: error / ANR-proxy rate by screen + version (crashless/ANR bar).
 SELECT "appVersion", "screen",

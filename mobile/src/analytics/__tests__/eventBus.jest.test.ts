@@ -118,3 +118,13 @@ describe('analytics eventBus', () => {
     spy.mockRestore();
   });
 });
+
+it('queues only fixed low-rating reasons and never forwards an extra message', () => {
+  const clean = (params: Record<string, unknown>) =>
+    sanitizeEvent('rating_feedback', { params }, '2026-12-07', NOW);
+  expect(clean({ stars: 1, reason: 'audio', message: 'private words' })?.params)
+    .toEqual({ stars: 1, reason: 'audio' });
+  expect(clean({ stars: 2, reason: 'free text' })).toBeNull();
+  expect(clean({ stars: 5, reason: 'audio' })).toBeNull();
+  expect(clean({ reason: 'other' })).toBeNull();
+});

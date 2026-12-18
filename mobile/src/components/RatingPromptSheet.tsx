@@ -20,20 +20,8 @@ const STAR_VALUES = [1, 2, 3, 4, 5] as const;
  * rather than the pageSheet modals: this is a short interruption the user can
  * wave off, not a screen to work in.
  *
- * Two steps. The asking step offers five stars and "Maybe later". A 4–5★ tap
- * hands straight off to the store's review page and advances to social following after the next completed action. A 1–3★ tap stays on the card's
- * thank-you step, which offers "Write to us" (when a feedback inbox is set), a
- * smaller store link, and Close. The store link is deliberate: hiding the store
- * from unhappy users is review gating (product decision, Oct 2026).
- *
- * There is deliberately NO permanent opt-out (product decision, Aug 2026: "only
- * now and later"), so `outcome: 'declined'` is not reachable from the UI. It
- * stays in the model (`data/ratingPrompt.ts`) so a state written by an earlier
- * build is still honoured and a future Settings-side opt-out has a home — see
- * RULEBOOK §6.2 for the risk posture this creates.
- *
- * Visibility and persistence are owned by `RatingPromptContext`; this component
- * holds only which step is showing.
+ * 4–5 stars open Play. For 1–3 stars, keep the optional feedback, email
+ * and manual store actions separate. The provider owns the response pause.
  */
 export default function RatingPromptSheet() {
   const { colors, typography, radii, spacing } = useTheme();
@@ -56,7 +44,7 @@ export default function RatingPromptSheet() {
       rate(stars);
       return;
     }
-    if (recordLowRating()) setLowStars(stars);
+    if (recordLowRating(stars)) setLowStars(stars);
   };
 
   // gu/kn need their own serif or the script renders as tofu; hi/en keep the
@@ -136,6 +124,10 @@ export default function RatingPromptSheet() {
     </>
   );
 
+  // The reason labels are only needed after a low rating.
+  const RatingFeedback = lowStars > 0
+    ? (require('./RatingFeedback') as typeof import('./RatingFeedback')).default
+    : null;
   const thanksStep = (
     <>
       {/* The user's own choice, echoed back. Not interactive, so hidden from a11y. */}
@@ -158,33 +150,23 @@ export default function RatingPromptSheet() {
         })}
       </Text>
 
+      {RatingFeedback && <RatingFeedback stars={lowStars} disabled={storeBusy} />}
+
       {email ? (
-        <>
-          <Text style={[styles.body, { color: colors.inkSoft, fontFamily: bodyFont }]}>
-            {pick(lang, {
-              hi: 'बताइए क्या ठीक नहीं लगा, हम उसे सुधारेंगे।',
-              en: "Tell us what isn't working and we'll fix it.",
-              gu: 'શું બરાબર ન લાગ્યું તે જણાવો, અમે તેને સુધારીશું.',
-              kn: 'ಏನು ಸರಿಯಿಲ್ಲ ಎಂದು ತಿಳಿಸಿ, ನಾವು ಅದನ್ನು ಸರಿಪಡಿಸುತ್ತೇವೆ.',
-              mr: 'काय योग्य वाटले नाही ते सांगा, आम्ही ते दुरुस्त करू.',
-              te: 'ఏది సరిగా లేదో చెప్పండి, మేము దాన్ని సరిచేస్తాము.',
-            })}
+        <Pressable
+          disabled={storeBusy}
+          onPress={() => writeToUs(lowStars)}
+          accessibilityRole="button"
+          accessibilityLabel="Write to Vedansh"
+          style={({ pressed }) => [
+            styles.primary,
+            { backgroundColor: colors.saffron, borderRadius: radii.md, opacity: pressed ? 0.85 : 1 },
+          ]}
+        >
+          <Text style={[styles.primaryText, { color: colors.onPrimary, fontFamily: titleFont }]}>
+            {pick(lang, { hi: 'हमें लिखें', en: 'Write to us', gu: 'અમને લખો', kn: 'ನಮಗೆ ಬರೆಯಿರಿ', mr: 'आम्हाला लिहा', te: 'మాకు రాయండి' })}
           </Text>
-          <Pressable
-            disabled={storeBusy}
-            onPress={() => writeToUs(lowStars)}
-            accessibilityRole="button"
-            accessibilityLabel="Write to Vedansh"
-            style={({ pressed }) => [
-              styles.primary,
-              { backgroundColor: colors.saffron, borderRadius: radii.md, opacity: pressed ? 0.85 : 1 },
-            ]}
-          >
-            <Text style={[styles.primaryText, { color: colors.onPrimary, fontFamily: titleFont }]}>
-              {pick(lang, { hi: 'हमें लिखें', en: 'Write to us', gu: 'અમને લખો', kn: 'ನಮಗೆ ಬರೆಯಿರಿ', mr: 'आम्हाला लिहा', te: 'మాకు రాయండి' })}
-            </Text>
-          </Pressable>
-        </>
+        </Pressable>
       ) : null}
 
       {retry || <Pressable
