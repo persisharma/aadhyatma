@@ -3,15 +3,27 @@ appId: com.prashantsharma.vedansh
 - runFlow: _launch.yaml
 - runFlow: _open-settings.yaml
 - scrollUntilVisible:
-    element: { id: more-language }
-    centerElement: true
-- tapOn: { id: more-language }
-- tapOn: { id: choose-app }
+    element: { text: "Language,.*", above: { id: tab-home } }
+    direction: DOWN
+    timeout: 60000
+- tapOn: "Language,.*"
+# The app radio group starts expanded. Tapping the group again collapses it.
+- tapOn:
+    id: "language-option-app-${LANGUAGE}"
+    text: "${LANGUAGE}"
+- extendedWaitUntil:
+    notVisible: { id: save-language }
+    timeout: 10000
 - scrollUntilVisible:
-    element: { text: "${LANGUAGE}" }
-    centerElement: true
-- tapOn: "${LANGUAGE}"
-- waitForAnimationToEnd
+    element: { text: "Reading size,.*", above: { id: tab-home } }
+    direction: DOWN
+    timeout: 60000
+- tapOn: "Reading size,.*"
+- tapOn: "${READING_SIZE}"
+- tapOn: { id: reading-size-done }
+- extendedWaitUntil:
+    visible: "Reading size, ${READING_SIZE}"
+    timeout: 10000
 - tapOn: { id: tab-home }
 - waitForAnimationToEnd
 - runFlow: _open-reading-library.yaml
@@ -20,12 +32,35 @@ appId: com.prashantsharma.vedansh
     direction: DOWN
     centerElement: true
 - tapOn: { id: library-granth-katha-vachan }
+- scrollUntilVisible:
+    element: { id: katha-chapter-1 }
+    direction: DOWN
 - tapOn: { id: katha-chapter-1 }
 - assertVisible: "${TITLE}.*"
 - assertVisible: "(?s)${BODY}.*"
-- takeScreenshot: "e2e-shots/katha-${LANGUAGE}"
+- takeScreenshot: "e2e-shots/katha-${LANGUAGE}-${READING_SIZE}"
 - scrollUntilVisible:
     element: { text: "(?s)कार्पण्यदोषोपहतस्वभावः.*" }
     direction: DOWN
+    visibilityPercentage: 30
+    timeout: 45000
 - assertVisible: "(?s)कार्पण्यदोषोपहतस्वभावः.*"
-- takeScreenshot: "e2e-shots/katha-quote-${LANGUAGE}"
+- takeScreenshot: "e2e-shots/katha-quote-${LANGUAGE}-${READING_SIZE}"
+- scrollUntilVisible:
+    element: { id: katha-reading-katha-01 }
+    direction: DOWN
+    timeout: 30000
+- assertVisible: { id: katha-reading-katha-01 }
+- tapOn: Add bookmark
+- tapOn: { text: "Maybe later", optional: true }
+- assertVisible: Remove bookmark
+- tapOn: { id: katha-reading-katha-01, retryTapIfNoChange: true }
+- extendedWaitUntil:
+    visible: { text: '(?s)Verse 2\.7\..*' }
+    timeout: 20000
+- tapOn: { text: Back to chapters, retryTapIfNoChange: true }
+- assertVisible: Remove bookmark
+- tapOn: "પાછા|ಹಿಂದೆ|मागे|వెనుకకు"
+- tapOn: { id: katha-chapter-1 }
+- assertVisible: "${TITLE}.*"
+- assertVisible: Remove bookmark

@@ -6,6 +6,10 @@ on:
       - 'mobile/src/screens/BhagavatSaptah*.tsx'
       - 'mobile/src/components/SaptahStoryPage.tsx'
       - 'mobile/.maestro/bhagavat-saptah.yaml'
+      - 'mobile/src/data/katha-vachan/**'
+      - 'mobile/src/screens/KathaVachan*.tsx'
+      - 'mobile/src/components/KathaVachanPage.tsx'
+      - 'mobile/.maestro/*regional-katha*.yaml'
       - '.github/workflows/native-bhagavat-saptah.yml'
   workflow_dispatch:
 
@@ -75,6 +79,12 @@ jobs:
             --config .maestro/config.yaml --format junit --output "$GITHUB_WORKSPACE/native-output/bhagavat-saptah.xml" \
             --debug-output "$GITHUB_WORKSPACE/native-output/maestro-debug" \
             .maestro/bhagavat-saptah.yaml 2>&1 | tee "$GITHUB_WORKSPACE/native-output/bhagavat-saptah.log"
+      - name: Check regional Katha Vachan at Standard and Large on the same simulator
+        run: |
+          node scripts/run-native-diagnostic.cjs --timeout-ms 1500000 maestro --device "$SIMULATOR_UDID" test \
+            --config .maestro/config.yaml --format junit --output "$GITHUB_WORKSPACE/native-output/regional-katha.xml" \
+            --debug-output "$GITHUB_WORKSPACE/native-output/katha-debug" \
+            .maestro/regional-katha-vachan.yaml 2>&1 | tee "$GITHUB_WORKSPACE/native-output/regional-katha.log"
       - name: Preserve the simulator state on failure
         if: failure() && env.SIMULATOR_UDID != ''
         run: |
@@ -90,4 +100,6 @@ jobs:
             native-output/*.png
             native-output/*.xml
             native-output/maestro-debug/
+            native-output/katha-debug/
+            mobile/e2e-shots/katha-*.png
           retention-days: 7

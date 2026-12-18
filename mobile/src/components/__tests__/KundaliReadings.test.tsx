@@ -1,3 +1,8 @@
+import { regionalGrahaBullets } from '@/utils/regionalGrahaBullets';
+import { regionalNarrative } from '@/utils/regionalNarrative';
+import { regionalGrahaBasis, regionalStrength, regionalReason } from '@/utils/regionalGrahaFacts';
+import { regionalLabel } from '@/utils/regionalLabels';
+import { readingExamples } from '../kundaliReadingExamples';
 import React from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
 import * as Native from 'react-native';
@@ -175,5 +180,40 @@ describe.each(['en', 'hi', 'gu', 'kn', 'mr', 'te'] as const)('%s on a compact sc
     expect(ui.root.root.findAllByType(Native.Text).every(t => !t.props.numberOfLines)).toBe(true);
     ui.tap('kundali-choice-open');
     expect(props.onEntry).toHaveBeenCalledWith(GRAHA_BEEJ_JAPA_ID.sun);
+  });
+});
+
+describe.each(['gu', 'kn', 'mr', 'te'] as const)('regional chart readings in %s', lang => {
+
+  test('the nine highlighted examples have their own titles, support, caution and next step', () => {
+    for (const example of Object.values(readingExamples)) {
+      for (const field of ['title', 'help', 'care', 'step'] as const) {
+        const hi = example[`${field}Hi`];
+        const translated = regionalLabel(lang, hi, example[`${field}En`]);
+        expect(translated).toBeTruthy();
+        expect(translated).not.toBe(hi);
+      }
+    }
+  });
+
+  test('the current chart shows the same readings, factors and basis as the explanation sheets', () => {
+    for (const card of learningReadings(chart, at)) {
+      const { graha, house, givesHi, givesEn, careHi, careEn, narrative } = card;
+      const detail = render(<GrahaDetail {...props} graha={graha} />, lang);
+      const bullets = regionalGrahaBullets(lang, graha, house, givesHi, givesEn, careHi, careEn)!;
+      const example = readingExamples[graha];
+      if (example.house !== house) {
+        expect(detail.text()).toContain(bullets.gives[0]);
+        expect(detail.text()).toContain(bullets.care[0]);
+      }
+      detail.tap('kundali-reading-full');
+      const copy = regionalNarrative(lang, card, narrative!.leadHi, narrative!.leadEn)!;
+      expect(detail.text()).toContain(copy.lead);
+      expect(detail.text()).toContain(copy.tend);
+      const reasons = render(<ReadingReasons {...props} graha={graha} />, lang).text();
+      expect(reasons).toContain(regionalStrength(lang, graha, card.rashiIndex, card.strengthHi, card.strengthEn)!);
+      for (const r of card.reasons) expect(reasons).toContain(regionalReason(lang, card, r)!);
+      for (const node of card.basis) expect(reasons).toContain(regionalGrahaBasis(lang, node)!);
+    }
   });
 });

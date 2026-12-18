@@ -121,3 +121,23 @@ test.each(['gu', 'kn', 'mr', 'te'] as const)('the regional reader retains key di
   expect(kathaBody(closing[2], lang)[1]).toContain(markers[3]);
   expect(kathaReference(closing[5], lang)).toContain(markers[4]);
 });
+
+test.each(['gu', 'kn', 'mr', 'te'] as const)('all Katha passage captions use authored %s text and preserve the locator', lang => {
+  let links = 0;
+  const numbers = (s: string) => s.replace(/[०-९૦-૯೦-೯౦-౯]/g, digit => {
+    const zero = ['०', '૦', '೦', '౦'].find(base => digit >= base && digit.charCodeAt(0) - base.charCodeAt(0) <= 9)!;
+    return String(digit.charCodeAt(0) - zero.charCodeAt(0));
+  }).match(/\d+(?:[.]\d+)*/g);
+  for (const { chapter } of kathaChapters) {
+    for (const story of getKathaChapter(chapter).stories) {
+      const label = story.verseRef ?? kathaReading(story.id)?.label;
+      if (!label) continue;
+      const caption = regionalLabel(lang, label, label);
+      expect({ id: story.id, caption }).toEqual({ id: story.id, caption: expect.any(String) });
+      expect(numbers(caption!)).toEqual(numbers(label));
+      links++;
+    }
+  }
+  expect(links).toBe(51);
+  expect(regionalLabel(lang, '— गीता 2.7', '— गीता 2.8')).toBeUndefined();
+});

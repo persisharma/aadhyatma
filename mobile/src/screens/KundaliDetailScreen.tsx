@@ -1,3 +1,4 @@
+import { birthDateText } from '@/utils/regionalCalendar';
 import { kundaliViewKey } from '@/panchang/kundaliTools';
 import React from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
@@ -175,13 +176,7 @@ export default function KundaliDetailScreen({ route, navigation }: Props) {
             </Text>
             {city && profile && personId === activeId && view !== 'naam' && (
               <Text style={[ui.label, { color: colors.inkMuted, fontSize: 12 * ui.factor }]}>
-                {profile.name ||
-                  new Intl.DateTimeFormat('en-IN', {
-                    day: '2-digit',
-                    month: 'short',
-                    year: 'numeric',
-                    timeZone: 'UTC',
-                  }).format(new Date(profile.date))}{' '}
+                {profile.name || birthDateText(profile.date, lang)}{' '}
                 · {profile.time} · {ui.c(city.nameHi, city.nameEn)}
               </Text>
             )}

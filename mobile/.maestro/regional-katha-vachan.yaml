@@ -2,13 +2,25 @@ appId: com.prashantsharma.vedansh
 ---
 - runFlow:
     file: _regional-katha-sample.yaml
-    env: { LANGUAGE: Gujarati, TITLE: "અર્જુનના હાથમાંથી", BODY: "રથ ક્યાં રોકવો" }
+    env: { READING_SIZE: Standard, LANGUAGE: Gujarati, TITLE: "અર્જુનના હાથમાંથી", BODY: "રથ ક્યાં રોકવો" }
 - runFlow:
     file: _regional-katha-sample.yaml
-    env: { LANGUAGE: Kannada, TITLE: "ಅರ್ಜುನನ ಕೈಯಿಂದ", BODY: "ರಥವನ್ನು ಎಲ್ಲಿ ನಿಲ್ಲಿಸಬೇಕೆಂದು" }
+    env: { READING_SIZE: Standard, LANGUAGE: Kannada, TITLE: "ಅರ್ಜುನನ ಕೈಯಿಂದ", BODY: "ರಥವನ್ನು ಎಲ್ಲಿ ನಿಲ್ಲಿಸಬೇಕೆಂದು" }
 - runFlow:
     file: _regional-katha-sample.yaml
-    env: { LANGUAGE: Marathi, TITLE: "अर्जुनाच्या हातून", BODY: "रथ कुठे थांबवायचा" }
+    env: { READING_SIZE: Standard, LANGUAGE: Marathi, TITLE: "अर्जुनाच्या हातून", BODY: "रथ कुठे थांबवायचा" }
 - runFlow:
     file: _regional-katha-sample.yaml
-    env: { LANGUAGE: Telugu, TITLE: "అర్జునుడి చేతిలోంచి", BODY: "రథాన్ని ఎక్కడ ఆపాలో" }
+    env: { READING_SIZE: Standard, LANGUAGE: Telugu, TITLE: "అర్జునుడి చేతిలోంచి", BODY: "రథాన్ని ఎక్కడ ఆపాలో" }
+- runFlow:
+    file: _regional-katha-sample.yaml
+    env: { READING_SIZE: Large, LANGUAGE: Gujarati, TITLE: "અર્જુનના હાથમાંથી", BODY: "રથ ક્યાં રોકવો" }
+- runFlow:
+    file: _regional-katha-sample.yaml
+    env: { READING_SIZE: Large, LANGUAGE: Kannada, TITLE: "ಅರ್ಜುನನ ಕೈಯಿಂದ", BODY: "ರಥವನ್ನು ಎಲ್ಲಿ ನಿಲ್ಲಿಸಬೇಕೆಂದು" }
+- runFlow:
+    file: _regional-katha-sample.yaml
+    env: { READING_SIZE: Large, LANGUAGE: Marathi, TITLE: "अर्जुनाच्या हातून", BODY: "रथ कुठे थांबवायचा" }
+- runFlow:
+    file: _regional-katha-sample.yaml
+    env: { READING_SIZE: Large, LANGUAGE: Telugu, TITLE: "అర్జునుడి చేతిలోంచి", BODY: "రథాన్ని ఎక్కడ ఆపాలో" }
