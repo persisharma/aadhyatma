@@ -3,6 +3,12 @@ import { pick } from '@/utils/localize';
 
 export function chartCopy(lang: Lang) {
   return {
+    glance: pick(lang, { hi: 'नवग्रह एक नज़र में', en: 'Grahas at a glance', gu: 'એક નજરે નવગ્રહ', kn: 'ಒಂದು ನೋಟದಲ್ಲಿ ನವಗ್ರಹಗಳು', mr: 'नवग्रह एका नजरेत', te: 'ఒక చూపులో నవగ్రహాలు' }),
+    signals: pick(lang, { hi: 'संकेत', en: 'Signals', gu: 'સંકેત', kn: 'ಸೂಚನೆಗಳು', mr: 'संकेत', te: 'సంకేతాలు' }),
+    houses: pick(lang, { hi: 'भाव', en: 'Houses', gu: 'ભાવ', kn: 'ಭಾವಗಳು', mr: 'भाव', te: 'భావాలు' }),
+    care: pick(lang, { hi: 'ध्यान दें', en: 'Needs care', gu: 'ધ્યાન આપો', kn: 'ಗಮನ ಕೊಡಿ', mr: 'लक्ष द्या', te: 'శ్రద్ధ పెట్టండి' }),
+    mixed: pick(lang, { hi: 'मिश्रित', en: 'Mixed', gu: 'મિશ્ર', kn: 'ಮಿಶ್ರ', mr: 'मिश्र', te: 'మిశ్రమం' }),
+    supportive: pick(lang, { hi: 'सहायक', en: 'Helps you', gu: 'સહાયક', kn: 'ಸಹಾಯಕ', mr: 'सहायक', te: 'అనుకూలం' }),
     house: pick(lang, { en: 'House', hi: 'भाव', gu: 'ભાવ', kn: 'ಭಾವ', mr: 'भाव', te: 'భావం' }),
     birth: pick(lang, { en: 'Birth', hi: 'जन्म', gu: 'જન્મ', kn: 'ಜನನ', mr: 'जन्म', te: 'జననం' }),
     atBirth: pick(lang, { en: 'At birth', hi: 'जन्म के समय', gu: 'જન્મ સમયે', kn: 'ಜನನದ ಸಮಯದಲ್ಲಿ', mr: 'जन्माच्या वेळी', te: 'పుట్టినప్పుడు' }),

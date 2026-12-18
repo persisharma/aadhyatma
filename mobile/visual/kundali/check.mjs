@@ -15,6 +15,20 @@ for (let i = 0; i < 100; i++) {
 }
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
 const results = [];
+async function checkGlance(page, overlay) {
+  const section = page.getByTestId('kundali-glance');
+  const birth = section.locator('[data-testid^="kundali-glance-birth-"]');
+  const transit = section.locator('[data-testid^="kundali-glance-transit-"]');
+  assert.equal(await birth.count(), 9);
+  assert.equal(await transit.count(), overlay ? 9 : 0);
+  const problems = await section.evaluate(root => [...root.querySelectorAll('*')].flatMap(node => {
+    const r = node.getBoundingClientRect();
+    const button = ['button', 'tab'].includes(node.getAttribute('role'));
+    return r.left < -1 || r.right > innerWidth + 1 || node.scrollWidth > node.clientWidth + 2 ||
+      (button && (r.width < 43.9 || r.height < 43.9)) ? [node.outerHTML.slice(0, 180)] : [];
+  }));
+  assert.deepEqual(problems, [], 'Clipping or undersized tap targets: ' + JSON.stringify(problems));
+}
 const viewports = [
   { width: 320, height: 568 },
   { width: 360, height: 800 },
@@ -38,10 +52,14 @@ try {
       assert.ok(usedFonts.length > 0, 'No app fonts loaded');
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Horizontal page overflow');
       if (view === 'comparison') {
+        await checkGlance(page, false);
+        await page.getByTestId('kundali-glance-houses').click();
+        await checkGlance(page, false);
         await page.getByTestId('kundali-origin-moon').click();
         await page.getByTestId('kundali-gochar-overlay').click();
         for (const layout of ['north', 'south']) {
           if (layout === 'south') await page.getByTestId('kundali-view-south').click();
+          await checkGlance(page, true);
           const figure = page.getByTestId(`${layout}-indian-chart`);
           await figure.waitFor();
           assert.equal(await figure.getByRole('button').count(), 12);
@@ -51,7 +69,10 @@ try {
           await page.screenshot({ path: path.join(output, `${lang}-${size}-${width}-${layout}.png`), fullPage: true });
           results.push({ width, height, lang, size, view, layout, labels, fonts: usedFonts });
         }
+        await page.getByTestId('kundali-origin-sun').click();
+        await page.getByTestId('kundali-glance-signals').click();
         await page.getByTestId('kundali-view-topics').click();
+        await checkGlance(page, true);
         await page.getByTestId('kundali-house-topic-12').waitFor();
       } else if (view === 'grahas') {
         const columns = [];
@@ -104,6 +125,17 @@ try {
         results.push({ width, height, lang, size, view, chartAbbreviations: true, paintedLabels, fonts: usedFonts });
       }
     }
+    await page.close();
+  }
+  for (const sample of ['signals', 'houses']) {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+    await page.goto(base + '?view=comparison&lang=hi&sample=' + sample);
+    await page.waitForFunction(() => document.documentElement.dataset.ready === 'true');
+    await page.getByTestId('kundali-glance-' + sample).click();
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForFunction(() => [...document.images].every(i => i.complete && i.naturalWidth > 0));
+    await checkGlance(page, false);
+    await page.screenshot({ path: path.join(output, 'approved-' + sample + '.png'), fullPage: true });
     await page.close();
   }
   await fs.writeFile(path.join(output, 'results.json'), JSON.stringify(results, null, 2));
