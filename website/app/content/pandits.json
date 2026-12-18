@@ -1,103 +1,482 @@
 {
   "joinForm": "https://docs.google.com/forms/d/e/1FAIpQLSevwKQvLAlz8rp1qPyo8WYOPiI4qDIGP2OoOpxUdC45a3dwlw/viewform",
   "services": [
-    { "key": "puja", "hi": "पूजा और कथा", "en": "Puja & katha" },
-    { "key": "sanskar", "hi": "विवाह और संस्कार", "en": "Weddings & sanskar" },
-    { "key": "griha", "hi": "गृह प्रवेश और वास्तु", "en": "Griha pravesh & vastu" },
-    { "key": "havan", "hi": "हवन और यज्ञ", "en": "Havan & yagya" },
-    { "key": "jyotish", "hi": "ज्योतिष और कुंडली", "en": "Jyotish & kundali" },
-    { "key": "pitru", "hi": "श्राद्ध और पितृ कर्म", "en": "Shraddha & pitru karma" },
-    { "key": "path", "hi": "पाठ और जप", "en": "Path & jap" }
+    {
+      "key": "puja",
+      "hi": "पूजा और कथा",
+      "en": "Puja & katha"
+    },
+    {
+      "key": "sanskar",
+      "hi": "विवाह और संस्कार",
+      "en": "Weddings & sanskar"
+    },
+    {
+      "key": "griha",
+      "hi": "गृह प्रवेश और वास्तु",
+      "en": "Griha pravesh & vastu"
+    },
+    {
+      "key": "havan",
+      "hi": "हवन और यज्ञ",
+      "en": "Havan & yagya"
+    },
+    {
+      "key": "jyotish",
+      "hi": "ज्योतिष और कुंडली",
+      "en": "Jyotish & kundali"
+    },
+    {
+      "key": "pitru",
+      "hi": "श्राद्ध और पितृ कर्म",
+      "en": "Shraddha & pitru karma"
+    },
+    {
+      "key": "path",
+      "hi": "पाठ और जप",
+      "en": "Path & jap"
+    }
   ],
   "pandits": [
     {
       "slug": "ram-ji-shastri",
       "sample": false,
       "consent": "2026-12-17",
-      "name": { "hi": "", "en": "Ram ji shastri" },
+      "name": {
+        "hi": "",
+        "en": "Ram ji shastri"
+      },
       "photo": "/pandit/img/ram-ji-shastri.webp",
-      "title": { "hi": "कर्मकांड, ज्योतिष और वास्तु", "en": "Karmkand, jyotish and vastu" },
-      "city": { "hi": "सालासर (सुजानगढ़)", "en": "Salasar (Sujangarh)" },
-      "state": { "hi": "राजस्थान", "en": "Rajasthan" },
+      "title": {
+        "hi": "कर्मकांड, ज्योतिष और वास्तु",
+        "en": "Karmkand, jyotish and vastu"
+      },
+      "city": {
+        "hi": "सालासर (सुजानगढ़)",
+        "en": "Salasar (Sujangarh)"
+      },
+      "state": {
+        "hi": "राजस्थान",
+        "en": "Rajasthan"
+      },
       "years": 5,
-      "languages": { "hi": "हिन्दी", "en": "Hindi" },
+      "languages": {
+        "hi": "हिन्दी",
+        "en": "Hindi"
+      },
       "online": true,
       "about": {
         "hi": "कर्मकांड, ज्योतिष और वास्तु: पूजा-कथा, विवाह-संस्कार, गृह प्रवेश, हवन, श्राद्ध और पाठ-जप, सब एक जगह। सालासर और सुजानगढ़ में, और ऑनलाइन भी।",
         "en": "Karmkand, jyotish and vastu: pujas and kathas, weddings and sanskars, griha pravesh, havan, shraddha, and path and jap, all in one place. In Salasar and Sujangarh, and online too."
       },
       "services": [
-        { "kind": "puja", "name": { "hi": "पूजा और कथा", "en": "Puja and katha" }, "about": { "hi": "घर, दुकान या मंदिर में पूजा और व्रत-कथा, विधि-विधान से।", "en": "Pujas and vrat kathas at home, at a shop or in a temple, with the full rites." } },
-        { "kind": "jyotish", "name": { "hi": "ज्योतिष और कुंडली", "en": "Jyotish and kundali" }, "about": { "hi": "जन्म कुंडली देखना और ज्योतिष परामर्श।", "en": "Reading birth charts, and jyotish consultations." } },
-        { "kind": "griha", "name": { "hi": "गृह प्रवेश और वास्तु", "en": "Griha pravesh and vastu" }, "about": { "hi": "नए घर या दुकान का गृह प्रवेश, और वास्तु पर सलाह।", "en": "Griha pravesh for a new home or shop, and advice on vastu." } },
-        { "kind": "sanskar", "name": { "hi": "विवाह और संस्कार", "en": "Weddings and sanskars" }, "about": { "hi": "विवाह और दूसरे संस्कार, शुभ मुहूर्त में, पूरी विधि से।", "en": "Weddings and other sanskars, at an auspicious muhurat, with the full rites." } },
-        { "kind": "havan", "name": { "hi": "हवन और यज्ञ", "en": "Havan and yagya" }, "about": { "hi": "घर या मंदिर में हवन और यज्ञ, संकल्प के साथ।", "en": "Havans and yagyas at home or in a temple, begun with a sankalp." } },
-        { "kind": "pitru", "name": { "hi": "श्राद्ध और पितृ कर्म", "en": "Shraddha and pitru karma" }, "about": { "hi": "श्राद्ध, तर्पण और पितृ पक्ष के कर्म।", "en": "Shraddha, tarpan and the rites of Pitru Paksha." } },
-        { "kind": "path", "name": { "hi": "पाठ और जप", "en": "Path and jap" }, "about": { "hi": "संकल्प के साथ पाठ और मंत्र-जप।", "en": "Recitations and mantra jap, taken up with a sankalp." } }
+        {
+          "kind": "puja",
+          "name": {
+            "hi": "पूजा और कथा",
+            "en": "Puja and katha"
+          },
+          "about": {
+            "hi": "घर, दुकान या मंदिर में पूजा और व्रत-कथा, विधि-विधान से।",
+            "en": "Pujas and vrat kathas at home, at a shop or in a temple, with the full rites."
+          }
+        },
+        {
+          "kind": "jyotish",
+          "name": {
+            "hi": "ज्योतिष और कुंडली",
+            "en": "Jyotish and kundali"
+          },
+          "about": {
+            "hi": "जन्म कुंडली देखना और ज्योतिष परामर्श।",
+            "en": "Reading birth charts, and jyotish consultations."
+          }
+        },
+        {
+          "kind": "griha",
+          "name": {
+            "hi": "गृह प्रवेश और वास्तु",
+            "en": "Griha pravesh and vastu"
+          },
+          "about": {
+            "hi": "नए घर या दुकान का गृह प्रवेश, और वास्तु पर सलाह।",
+            "en": "Griha pravesh for a new home or shop, and advice on vastu."
+          }
+        },
+        {
+          "kind": "sanskar",
+          "name": {
+            "hi": "विवाह और संस्कार",
+            "en": "Weddings and sanskars"
+          },
+          "about": {
+            "hi": "विवाह और दूसरे संस्कार, शुभ मुहूर्त में, पूरी विधि से।",
+            "en": "Weddings and other sanskars, at an auspicious muhurat, with the full rites."
+          }
+        },
+        {
+          "kind": "havan",
+          "name": {
+            "hi": "हवन और यज्ञ",
+            "en": "Havan and yagya"
+          },
+          "about": {
+            "hi": "घर या मंदिर में हवन और यज्ञ, संकल्प के साथ।",
+            "en": "Havans and yagyas at home or in a temple, begun with a sankalp."
+          }
+        },
+        {
+          "kind": "pitru",
+          "name": {
+            "hi": "श्राद्ध और पितृ कर्म",
+            "en": "Shraddha and pitru karma"
+          },
+          "about": {
+            "hi": "श्राद्ध, तर्पण और पितृ पक्ष के कर्म।",
+            "en": "Shraddha, tarpan and the rites of Pitru Paksha."
+          }
+        },
+        {
+          "kind": "path",
+          "name": {
+            "hi": "पाठ और जप",
+            "en": "Path and jap"
+          },
+          "about": {
+            "hi": "संकल्प के साथ पाठ और मंत्र-जप।",
+            "en": "Recitations and mantra jap, taken up with a sankalp."
+          }
+        }
       ],
-      "visit": { "address": { "hi": "", "en": "Salasar sujangarh churu raj 331506" }, "hours": null, "map": null },
+      "visit": {
+        "address": {
+          "hi": "",
+          "en": "Salasar sujangarh churu raj 331506"
+        },
+        "hours": null,
+        "map": null
+      },
       "know": [],
       "photos": [],
-      "links": [{ "kind": "instagram", "url": "https://www.instagram.com/ram_ji_salasar/" }],
-      "contact": { "whatsapp": "917780488264", "phone": null }
+      "links": [
+        {
+          "kind": "instagram",
+          "url": "https://www.instagram.com/ram_ji_salasar/"
+        }
+      ],
+      "contact": {
+        "whatsapp": "917780488264",
+        "phone": null
+      }
     },
     {
       "slug": "satyananda-sahu",
       "sample": false,
       "consent": "2026-12-17",
-      "name": { "hi": "", "en": "Satyananda Sahu" },
+      "name": {
+        "hi": "",
+        "en": "Satyananda Sahu"
+      },
       "photo": "/pandit/img/satyananda-sahu.webp",
-      "title": { "hi": "ज्योतिष, विवाह, गृह प्रवेश और हवन", "en": "Jyotish, weddings, griha pravesh and havan" },
-      "city": { "hi": "बरगढ़", "en": "Bargarh" },
-      "state": { "hi": "ओडिशा", "en": "Odisha" },
+      "title": {
+        "hi": "ज्योतिष, विवाह, गृह प्रवेश और हवन",
+        "en": "Jyotish, weddings, griha pravesh and havan"
+      },
+      "city": {
+        "hi": "बरगढ़",
+        "en": "Bargarh"
+      },
+      "state": {
+        "hi": "ओडिशा",
+        "en": "Odisha"
+      },
       "years": 8,
-      "languages": { "hi": "हिन्दी, ओड़िया", "en": "Hindi, Odia" },
+      "languages": {
+        "hi": "हिन्दी, ओड़िया",
+        "en": "Hindi, Odia"
+      },
       "online": true,
       "about": {
         "hi": "पारंपरिक विधि से विवाह, गृह प्रवेश और हवन, और कुंडली व ज्योतिष परामर्श। हिन्दी और ओड़िया में बात, ऑनलाइन भी।",
         "en": "Weddings, griha pravesh and havan the traditional way, along with kundali and jyotish consultations. In Hindi or Odia, and online too."
       },
       "services": [
-        { "kind": "jyotish", "name": { "hi": "ज्योतिष और कुंडली", "en": "Jyotish and kundali" }, "about": { "hi": "जन्म कुंडली देखना और ज्योतिष परामर्श।", "en": "Reading birth charts, and jyotish consultations." } },
-        { "kind": "sanskar", "name": { "hi": "विवाह और संस्कार", "en": "Weddings and sanskars" }, "about": { "hi": "विवाह और दूसरे संस्कार, शुभ मुहूर्त में, पूरी विधि से।", "en": "Weddings and other sanskars, at an auspicious muhurat, with the full rites." } },
-        { "kind": "griha", "name": { "hi": "गृह प्रवेश और वास्तु", "en": "Griha pravesh and vastu" }, "about": { "hi": "नए घर या दुकान का गृह प्रवेश, और वास्तु पर सलाह।", "en": "Griha pravesh for a new home or shop, and advice on vastu." } },
-        { "kind": "havan", "name": { "hi": "हवन और यज्ञ", "en": "Havan and yagya" }, "about": { "hi": "घर या मंदिर में हवन और यज्ञ, संकल्प के साथ।", "en": "Havans and yagyas at home or in a temple, begun with a sankalp." } }
+        {
+          "kind": "jyotish",
+          "name": {
+            "hi": "ज्योतिष और कुंडली",
+            "en": "Jyotish and kundali"
+          },
+          "about": {
+            "hi": "जन्म कुंडली देखना और ज्योतिष परामर्श।",
+            "en": "Reading birth charts, and jyotish consultations."
+          }
+        },
+        {
+          "kind": "sanskar",
+          "name": {
+            "hi": "विवाह और संस्कार",
+            "en": "Weddings and sanskars"
+          },
+          "about": {
+            "hi": "विवाह और दूसरे संस्कार, शुभ मुहूर्त में, पूरी विधि से।",
+            "en": "Weddings and other sanskars, at an auspicious muhurat, with the full rites."
+          }
+        },
+        {
+          "kind": "griha",
+          "name": {
+            "hi": "गृह प्रवेश और वास्तु",
+            "en": "Griha pravesh and vastu"
+          },
+          "about": {
+            "hi": "नए घर या दुकान का गृह प्रवेश, और वास्तु पर सलाह।",
+            "en": "Griha pravesh for a new home or shop, and advice on vastu."
+          }
+        },
+        {
+          "kind": "havan",
+          "name": {
+            "hi": "हवन और यज्ञ",
+            "en": "Havan and yagya"
+          },
+          "about": {
+            "hi": "घर या मंदिर में हवन और यज्ञ, संकल्प के साथ।",
+            "en": "Havans and yagyas at home or in a temple, begun with a sankalp."
+          }
+        }
       ],
-      "visit": { "address": { "hi": "", "en": "Jadamunda, Bhatli - 768030" }, "hours": { "hi": "दोपहर 3 से शाम 6 बजे", "en": "3 to 6 pm" }, "map": null },
+      "visit": {
+        "address": {
+          "hi": "",
+          "en": "Jadamunda, Bhatli - 768030"
+        },
+        "hours": {
+          "hi": "दोपहर 3 से शाम 6 बजे",
+          "en": "3 to 6 pm"
+        },
+        "map": null
+      },
       "know": [],
       "photos": [],
       "links": [],
-      "contact": { "whatsapp": "918114818656", "phone": null }
+      "contact": {
+        "whatsapp": "918114818656",
+        "phone": null
+      }
     },
     {
       "slug": "mk-shastri",
       "sample": false,
       "consent": "2026-12-17",
-      "name": { "hi": "", "en": "Mukesh Kumar Sharma / M.K. Shastri" },
+      "name": {
+        "hi": "",
+        "en": "Mukesh Kumar Sharma / M.K. Shastri"
+      },
       "photo": "/pandit/img/mk-shastri.webp",
-      "title": { "hi": "अनुष्ठान, संस्कार और कर्मकांड", "en": "Anushthan, sanskar and karmkand" },
-      "city": { "hi": "डीडवाना", "en": "Didwana" },
-      "state": { "hi": "राजस्थान", "en": "Rajasthan" },
+      "title": {
+        "hi": "अनुष्ठान, संस्कार और कर्मकांड",
+        "en": "Anushthan, sanskar and karmkand"
+      },
+      "city": {
+        "hi": "डीडवाना",
+        "en": "Didwana"
+      },
+      "state": {
+        "hi": "राजस्थान",
+        "en": "Rajasthan"
+      },
       "years": 21,
-      "languages": { "hi": "संस्कृत, हिन्दी", "en": "Sanskrit, Hindi" },
+      "languages": {
+        "hi": "संस्कृत, हिन्दी",
+        "en": "Sanskrit, Hindi"
+      },
       "online": true,
       "about": {
         "hi": "सनातन वैदिक परम्परा और रामानुज (वैष्णव) सम्प्रदाय से। सकाम और निष्काम अनुष्ठान, संस्कार कर्म, और किस कामना के लिए कौन-सा अनुष्ठान ठीक रहेगा, इसकी सलाह। डीडवाना में, और ऑनलाइन भी।",
         "en": "From the Sanatan Vedic tradition and the Ramanuja (Vaishnav) sampradaya. Sakam and nishkam anushthans, sanskar rites, and advice on which anushthan suits which wish. In Didwana, and online too."
       },
-      "learned": { "hi": "शास्त्री, शिक्षाशास्त्री और आचार्य", "en": "Shastri, Shiksha Shastri and Acharya" },
+      "learned": {
+        "hi": "शास्त्री, शिक्षाशास्त्री और आचार्य",
+        "en": "Shastri, Shiksha Shastri and Acharya"
+      },
       "services": [
-        { "kind": "sanskar", "name": { "hi": "विवाह और संस्कार", "en": "Weddings and sanskars" }, "about": { "hi": "विवाह और दूसरे संस्कार, शुभ मुहूर्त में, पूरी विधि से।", "en": "Weddings and other sanskars, at an auspicious muhurat, with the full rites." } },
-        { "kind": "puja", "name": { "hi": "पूजा और कथा", "en": "Puja and katha" }, "about": { "hi": "घर, दुकान या मंदिर में पूजा और व्रत-कथा, विधि-विधान से।", "en": "Pujas and vrat kathas at home, at a shop or in a temple, with the full rites." } },
-        { "kind": "griha", "name": { "hi": "गृह प्रवेश और वास्तु", "en": "Griha pravesh and vastu" }, "about": { "hi": "नए घर या दुकान का गृह प्रवेश, और वास्तु पर सलाह।", "en": "Griha pravesh for a new home or shop, and advice on vastu." } },
-        { "kind": "havan", "name": { "hi": "हवन और यज्ञ", "en": "Havan and yagya" }, "about": { "hi": "घर या मंदिर में हवन और यज्ञ, संकल्प के साथ।", "en": "Havans and yagyas at home or in a temple, begun with a sankalp." } },
-        { "kind": "path", "name": { "hi": "पाठ और जप", "en": "Path and jap" }, "about": { "hi": "संकल्प के साथ पाठ और मंत्र-जप।", "en": "Recitations and mantra jap, taken up with a sankalp." } }
+        {
+          "kind": "sanskar",
+          "name": {
+            "hi": "विवाह और संस्कार",
+            "en": "Weddings and sanskars"
+          },
+          "about": {
+            "hi": "विवाह और दूसरे संस्कार, शुभ मुहूर्त में, पूरी विधि से।",
+            "en": "Weddings and other sanskars, at an auspicious muhurat, with the full rites."
+          }
+        },
+        {
+          "kind": "puja",
+          "name": {
+            "hi": "पूजा और कथा",
+            "en": "Puja and katha"
+          },
+          "about": {
+            "hi": "घर, दुकान या मंदिर में पूजा और व्रत-कथा, विधि-विधान से।",
+            "en": "Pujas and vrat kathas at home, at a shop or in a temple, with the full rites."
+          }
+        },
+        {
+          "kind": "griha",
+          "name": {
+            "hi": "गृह प्रवेश और वास्तु",
+            "en": "Griha pravesh and vastu"
+          },
+          "about": {
+            "hi": "नए घर या दुकान का गृह प्रवेश, और वास्तु पर सलाह।",
+            "en": "Griha pravesh for a new home or shop, and advice on vastu."
+          }
+        },
+        {
+          "kind": "havan",
+          "name": {
+            "hi": "हवन और यज्ञ",
+            "en": "Havan and yagya"
+          },
+          "about": {
+            "hi": "घर या मंदिर में हवन और यज्ञ, संकल्प के साथ।",
+            "en": "Havans and yagyas at home or in a temple, begun with a sankalp."
+          }
+        },
+        {
+          "kind": "path",
+          "name": {
+            "hi": "पाठ और जप",
+            "en": "Path and jap"
+          },
+          "about": {
+            "hi": "संकल्प के साथ पाठ और मंत्र-जप।",
+            "en": "Recitations and mantra jap, taken up with a sankalp."
+          }
+        }
       ],
-      "visit": { "address": { "hi": "", "en": "Vill Bhamas, po. Rodu, teh. Ladnun dist. Didwana kuchaman 341304" }, "hours": null, "map": null },
+      "visit": {
+        "address": {
+          "hi": "",
+          "en": "Vill Bhamas, po. Rodu, teh. Ladnun dist. Didwana kuchaman 341304"
+        },
+        "hours": null,
+        "map": null
+      },
       "know": [],
       "photos": [],
       "links": [],
-      "contact": { "whatsapp": "919772166869", "phone": null }
+      "contact": {
+        "whatsapp": "919772166869",
+        "phone": null
+      }
+    },
+    {
+      "slug": "sharad-purohit",
+      "sample": false,
+      "consent": "2026-12-18",
+      "name": {
+        "hi": "",
+        "en": "Pt. Sharad Purohit"
+      },
+      "photo": "/pandit/img/sharad-purohit.webp",
+      "title": {
+        "hi": "पूजा, कथा, संस्कार और हवन",
+        "en": "Puja, katha, sanskar and havan"
+      },
+      "city": {
+        "hi": "डीडवाना",
+        "en": "Didwana"
+      },
+      "state": {
+        "hi": "राजस्थान",
+        "en": "Rajasthan"
+      },
+      "years": 5,
+      "languages": {
+        "hi": "हिन्दी",
+        "en": "Hindi"
+      },
+      "online": true,
+      "about": {
+        "hi": "पारंपरिक विधि से पूजा और कथा, विवाह और दूसरे संस्कार, गृह प्रवेश, हवन और पाठ-जप। डीडवाना में, और ऑनलाइन भी।",
+        "en": "Pujas and kathas, weddings and other sanskars, griha pravesh, havans and path-jap, done the traditional way. In Didwana, and online too."
+      },
+      "learned": null,
+      "services": [
+        {
+          "kind": "puja",
+          "name": {
+            "hi": "पूजा और कथा",
+            "en": "Puja and katha"
+          },
+          "about": {
+            "hi": "घर, दुकान या मंदिर में पूजा और व्रत-कथा, विधि-विधान से।",
+            "en": "Pujas and vrat kathas at home, at a shop or in a temple, with the full rites."
+          }
+        },
+        {
+          "kind": "sanskar",
+          "name": {
+            "hi": "विवाह और संस्कार",
+            "en": "Weddings and sanskars"
+          },
+          "about": {
+            "hi": "विवाह और दूसरे संस्कार, शुभ मुहूर्त में, पूरी विधि से।",
+            "en": "Weddings and other sanskars, at an auspicious muhurat, with the full rites."
+          }
+        },
+        {
+          "kind": "griha",
+          "name": {
+            "hi": "गृह प्रवेश और वास्तु",
+            "en": "Griha pravesh and vastu"
+          },
+          "about": {
+            "hi": "नए घर या दुकान का गृह प्रवेश, और वास्तु पर सलाह।",
+            "en": "Griha pravesh for a new home or shop, and advice on vastu."
+          }
+        },
+        {
+          "kind": "havan",
+          "name": {
+            "hi": "हवन और यज्ञ",
+            "en": "Havan and yagya"
+          },
+          "about": {
+            "hi": "घर या मंदिर में हवन और यज्ञ, संकल्प के साथ।",
+            "en": "Havans and yagyas at home or in a temple, begun with a sankalp."
+          }
+        },
+        {
+          "kind": "path",
+          "name": {
+            "hi": "पाठ और जप",
+            "en": "Path and jap"
+          },
+          "about": {
+            "hi": "संकल्प के साथ पाठ और मंत्र-जप।",
+            "en": "Recitations and mantra jap, taken up with a sankalp."
+          }
+        }
+      ],
+      "visit": {
+        "address": {
+          "hi": "",
+          "en": "Narsingh chowk didwana"
+        },
+        "hours": null,
+        "map": null
+      },
+      "know": [],
+      "photos": [],
+      "links": [],
+      "contact": {
+        "whatsapp": "919530260907",
+        "phone": null
+      }
     },
     {
       "slug": "vednidhi-upadhyay",
@@ -105,33 +484,141 @@
       "consent": null,
       "mark": "वे",
       "photo": null,
-      "name": { "hi": "पं. वेदनिधि उपाध्याय", "en": "Pt. Vednidhi Upadhyay" },
-      "title": { "hi": "रुद्राभिषेक, कथा और पितृ कर्म", "en": "Rudrabhishek, katha and pitru karma" },
-      "city": { "hi": "वाराणसी", "en": "Varanasi" },
-      "state": { "hi": "उत्तर प्रदेश", "en": "Uttar Pradesh" },
+      "name": {
+        "hi": "पं. वेदनिधि उपाध्याय",
+        "en": "Pt. Vednidhi Upadhyay"
+      },
+      "title": {
+        "hi": "रुद्राभिषेक, कथा और पितृ कर्म",
+        "en": "Rudrabhishek, katha and pitru karma"
+      },
+      "city": {
+        "hi": "वाराणसी",
+        "en": "Varanasi"
+      },
+      "state": {
+        "hi": "उत्तर प्रदेश",
+        "en": "Uttar Pradesh"
+      },
       "years": 22,
-      "languages": { "hi": "हिन्दी, संस्कृत, भोजपुरी", "en": "Hindi, Sanskrit, Bhojpuri" },
+      "languages": {
+        "hi": "हिन्दी, संस्कृत, भोजपुरी",
+        "en": "Hindi, Sanskrit, Bhojpuri"
+      },
       "online": false,
       "about": {
         "hi": "काशी में पिता और दादा के साथ पूजा कराते हुए सीखा, और आज उसी परिपाटी से पूजा कराते हैं। हर मंत्र के साथ उसका अर्थ भी बताते हैं, ताकि घर के बच्चे भी पूजा में बैठें।",
         "en": "Learned in Kashi by assisting his father and grandfather, and still follows their way of doing a puja. He explains each mantra as he goes, so the children of the house sit through it too."
       },
-      "learned": { "hi": "शुक्ल यजुर्वेद, काशी के गुरुकुल में 8 साल", "en": "Shukla Yajurveda, 8 years at a gurukul in Kashi" },
+      "learned": {
+        "hi": "शुक्ल यजुर्वेद, काशी के गुरुकुल में 8 साल",
+        "en": "Shukla Yajurveda, 8 years at a gurukul in Kashi"
+      },
       "services": [
-        { "kind": "puja", "name": { "hi": "रुद्राभिषेक", "en": "Rudrabhishek" }, "about": { "hi": "घर पर या मन्दिर में, दूध, जल और बेलपत्र से शिव जी का अभिषेक।", "en": "Abhishek of Shiva with milk, water and bel leaves, at home or in a temple." }, "time": { "hi": "लगभग 2 घंटे", "en": "About 2 hours" } },
-        { "kind": "puja", "name": { "hi": "सत्यनारायण कथा", "en": "Satyanarayan Katha" }, "about": { "hi": "पूजा, पाँचों अध्याय की कथा, आरती और प्रसाद।", "en": "The puja, all five chapters of the katha, aarti and prasad." }, "time": { "hi": "लगभग ढाई घंटे", "en": "About 2½ hours" } },
-        { "kind": "pitru", "name": { "hi": "पिंडदान और श्राद्ध", "en": "Pind daan and shraddha" }, "about": { "hi": "गंगा घाट पर पिंडदान, तर्पण और वार्षिक श्राद्ध।", "en": "Pind daan, tarpan and the yearly shraddha on the ghats of the Ganga." }, "time": { "hi": "2 से 3 घंटे", "en": "2 to 3 hours" } },
-        { "kind": "path", "name": { "hi": "महामृत्युंजय जप", "en": "Mahamrityunjay jap" }, "about": { "hi": "संकल्प के साथ जप, और अंत में हवन।", "en": "Jap taken up with a sankalp, closing with a havan." }, "time": { "hi": "जप संख्या के अनुसार", "en": "Depends on the count" } }
+        {
+          "kind": "puja",
+          "name": {
+            "hi": "रुद्राभिषेक",
+            "en": "Rudrabhishek"
+          },
+          "about": {
+            "hi": "घर पर या मन्दिर में, दूध, जल और बेलपत्र से शिव जी का अभिषेक।",
+            "en": "Abhishek of Shiva with milk, water and bel leaves, at home or in a temple."
+          },
+          "time": {
+            "hi": "लगभग 2 घंटे",
+            "en": "About 2 hours"
+          }
+        },
+        {
+          "kind": "puja",
+          "name": {
+            "hi": "सत्यनारायण कथा",
+            "en": "Satyanarayan Katha"
+          },
+          "about": {
+            "hi": "पूजा, पाँचों अध्याय की कथा, आरती और प्रसाद।",
+            "en": "The puja, all five chapters of the katha, aarti and prasad."
+          },
+          "time": {
+            "hi": "लगभग ढाई घंटे",
+            "en": "About 2½ hours"
+          }
+        },
+        {
+          "kind": "pitru",
+          "name": {
+            "hi": "पिंडदान और श्राद्ध",
+            "en": "Pind daan and shraddha"
+          },
+          "about": {
+            "hi": "गंगा घाट पर पिंडदान, तर्पण और वार्षिक श्राद्ध।",
+            "en": "Pind daan, tarpan and the yearly shraddha on the ghats of the Ganga."
+          },
+          "time": {
+            "hi": "2 से 3 घंटे",
+            "en": "2 to 3 hours"
+          }
+        },
+        {
+          "kind": "path",
+          "name": {
+            "hi": "महामृत्युंजय जप",
+            "en": "Mahamrityunjay jap"
+          },
+          "about": {
+            "hi": "संकल्प के साथ जप, और अंत में हवन।",
+            "en": "Jap taken up with a sankalp, closing with a havan."
+          },
+          "time": {
+            "hi": "जप संख्या के अनुसार",
+            "en": "Depends on the count"
+          }
+        }
       ],
-      "visit": { "address": { "hi": "दशाश्वमेध घाट के पास, वाराणसी", "en": "Near Dashashwamedh Ghat, Varanasi" }, "hours": { "hi": "रोज़, सुबह 7 से 11 और शाम 4 से 7", "en": "Every day, 7 to 11 am and 4 to 7 pm" }, "map": null },
-      "areas": { "hi": "वाराणसी, सारनाथ, रामनगर और मिर्ज़ापुर", "en": "Varanasi, Sarnath, Ramnagar and Mirzapur" },
+      "visit": {
+        "address": {
+          "hi": "दशाश्वमेध घाट के पास, वाराणसी",
+          "en": "Near Dashashwamedh Ghat, Varanasi"
+        },
+        "hours": {
+          "hi": "रोज़, सुबह 7 से 11 और शाम 4 से 7",
+          "en": "Every day, 7 to 11 am and 4 to 7 pm"
+        },
+        "map": null
+      },
+      "areas": {
+        "hi": "वाराणसी, सारनाथ, रामनगर और मिर्ज़ापुर",
+        "en": "Varanasi, Sarnath, Ramnagar and Mirzapur"
+      },
       "know": [
-        { "q": { "hi": "पूजा की सामग्री", "en": "Puja samagri" }, "a": { "hi": "पूरी सूची पहले भेज देते हैं। चाहें तो सामग्री साथ ला भी सकते हैं।", "en": "He sends the full list in advance, or can bring everything along." } },
-        { "q": { "hi": "कितने दिन पहले बताएँ", "en": "How early to ask" }, "a": { "hi": "कम से कम 3 दिन पहले। सावन और पितृ पक्ष में 2 हफ़्ते पहले।", "en": "At least 3 days before. In Sawan and Pitru Paksha, 2 weeks." } }
+        {
+          "q": {
+            "hi": "पूजा की सामग्री",
+            "en": "Puja samagri"
+          },
+          "a": {
+            "hi": "पूरी सूची पहले भेज देते हैं। चाहें तो सामग्री साथ ला भी सकते हैं।",
+            "en": "He sends the full list in advance, or can bring everything along."
+          }
+        },
+        {
+          "q": {
+            "hi": "कितने दिन पहले बताएँ",
+            "en": "How early to ask"
+          },
+          "a": {
+            "hi": "कम से कम 3 दिन पहले। सावन और पितृ पक्ष में 2 हफ़्ते पहले।",
+            "en": "At least 3 days before. In Sawan and Pitru Paksha, 2 weeks."
+          }
+        }
       ],
       "photos": [],
       "links": [],
-      "contact": { "whatsapp": null, "phone": null }
+      "contact": {
+        "whatsapp": null,
+        "phone": null
+      }
     }
   ]
 }
