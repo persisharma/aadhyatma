@@ -1,3 +1,4 @@
+import { BACKUP_GROUP_LABELS, BACKUP_KEYS } from '../../backup/registry';
 import { LENS_REGISTRY, LENS_GROUP_LABELS } from '../../panchang/lensRegistry';
 import { regionalLabel, regionalLabels } from '../regionalLabels';
 import { contentByLang, meaningByLang, verseLinesByLang, verseMeaningByLang } from '../localize';
@@ -60,4 +61,44 @@ it('uses authored names and examples for all calendar filters and group headings
       expect(contentByLang(lang, hi, en)).toBe(regionalLabel(lang, hi, en));
     }
   }
+});
+
+it('names the opening phase of Sade Sati consistently in both Telugu headings', () => {
+  const phase = contentByLang('te', 'प्रथम चरण (उदय)', 'first phase (rising)');
+  expect(phase).toBe('మొదటి దశ (ఆరంభం)');
+  expect(contentByLang('te', 'साढ़े साती · प्रथम चरण (उदय)', 'Sade Sati · first phase (rising)'))
+    .toBe('ఏలినాటి శని · ' + phase);
+});
+
+it('uses the same Gujarati sign names in Vashya guidance as in the chart', () => {
+  const guidance = contentByLang('gu',
+    'चन्द्र राशि और धनु-मकर के ठीक १५° विभाजन से वश्य वर्ग।',
+    'Uses Moon sign and the exact 15° Sagittarius/Capricorn Vashya splits.');
+  expect(guidance).toContain(contentByLang('gu', 'धनु', 'Dhanu'));
+  expect(guidance).toContain(contentByLang('gu', 'मकर', 'Makara'));
+  expect(guidance).toContain('૧૫°');
+});
+
+it.each(['gu', 'kn', 'mr', 'te'] as const)('translates every backup group and conflict label in %s', lang => {
+  const pairs = [
+    ...Object.values(BACKUP_GROUP_LABELS),
+    ...BACKUP_KEYS.map(entry => ({ hi: entry.labelHi, en: entry.labelEn })),
+  ];
+  const missing = pairs.filter(({ hi, en }) => !regionalLabel(lang, hi, en));
+  expect(missing).toEqual([]);
+  const settings = BACKUP_KEYS.filter(entry => entry.labelHi === 'साधना');
+  const names = settings.map(entry => contentByLang(lang, entry.labelHi, entry.labelEn));
+  expect(new Set(names).size).toBe(settings.length);
+});
+
+it.each(['gu', 'kn', 'mr', 'te'] as const)('keeps transit markers and birth-tool terms consistent in %s', lang => {
+  const retrograde = contentByLang(lang, 'वक्री', 'Retrograde');
+  expect(contentByLang(lang, '℞ वक्री', '℞ retrograde')).toBe('℞ ' + retrograde);
+  expect(contentByLang(lang, 'पद', 'Pada')).toBe({ gu: 'ચરણ', kn: 'ಪಾದ', mr: 'चरण', te: 'పాదం' }[lang]);
+  for (const pair of [
+    ['पहली ध्वनि', 'First sound'], ['हटाएँ', 'Clear'], ['मिनट', 'min'],
+    ['बदलाव', 'Changes'], ['वही राशि', 'Same sign'], ['ग्रहों की स्थिति', 'Graha positions'],
+    ['मनन', 'Reflective'], ['संतुलित', 'Steady'], ['नए घर की वास्तु दिशा', 'Vastu directions for the new home'],
+    ['नया घर मापें', 'Measure the new home'],
+  ]) expect(regionalLabel(lang, pair[0], pair[1])).toBeDefined();
 });
