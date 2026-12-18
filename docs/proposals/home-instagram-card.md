@@ -6,6 +6,14 @@ The v2 Home entry uses the shared Daily Suvichar card and opens **भक्त�
 
 The profile and All, Reels and Posts filters sit above a three-column grid. The fixed footer above the existing tab bar reads **रोज़ नई कथाओं के लिए हमसे जुड़ें** and offers both social controls. On return the voluntary question temporarily occupies the footer. Once both platforms are confirmed the invitation disappears. Narrow or enlarged layouts reduce the column count and let oversized footer text scroll independently. The Home preview opens the Home stack gallery, where Back returns to Home. Viewing a post clears no entry. Opening the gallery clears only its New indicator. Public items older than 48 hours remain browsable while freshly verified. Follow controls open each configured profile. After an explicit confirmation they become plain profile links. A return within ten minutes of a successful handoff can show an optional inline question. A response is self-reported. See [metrics](../../backend/docs/metrics/events.md#home-social-banner).
 
+### Restore first, refresh in the background
+
+Home and the listing share the first validated page, up to 18 public items. The key is scoped to the configured feed URL, separately from the development fixture and the existing seen and dismissal IDs. Revalidate saved fields, permalinks and timestamps before display. Show the saved item after local hydration, then refresh on focus, on return from background and about every five minutes. Keep the preview, grid, filter and loaded rows during a refresh. A new verified generation replaces the page without mixing older rows into it. Images use the platform cache when available. A missing cover still leaves a usable tile. An Instagram video itself requires connectivity.
+
+A network reply must be verified within two hours to be admitted. Offline replay of an already admitted gallery lasts up to 48 hours from the original verification. A latest-only fallback also expires 48 hours after its publication. A direct v1 client response retains its shorter verification limit. Timers and repeated reads do not renew these deadlines. An outage, timeout, invalid payload, older generation or empty gallery does not erase a good page. A temporary 404 with the same latest item cannot replace a fuller cached page. A first-page 204, access denial or explicit v1 clear removes saved media. Offline devices see switch changes on the next successful check or lose the card at expiry. The previous app's unscoped snapshot is ignored.
+
+For a restart with a simulated refresh failure, set both EXPO_PUBLIC_E2E_INSTAGRAM_FEED and EXPO_PUBLIC_E2E_INSTAGRAM_OFFLINE to 1 in development. Run home-instagram-smoke.yaml with INSTAGRAM_FEED_FIXTURE and INSTAGRAM_OFFLINE set to 1. The first successful page seeds the fixture cache. Subsequent checks exercise saved content and retry.
+
 ### Publication and checks
 
 1. Deploy the event allowlist before the app. The existing worker cron uses `INSTAGRAM_GALLERY=1`. The authenticated manual publish job uses the same mode. No credential is needed on the phone.
@@ -54,7 +62,7 @@ In the Cloudflare dashboard, open **Storage & Databases → KV → `vedansh-inst
 
 Once provisioned, changing the key needs no deploy, workflow run, snapshot clear or app update. The Worker returns `Cache-Control: no-store` and re-reads the key at most 30 seconds after its last check, so one Worker instance costs three KV key reads per half minute instead of three per request. A sync already in progress may finish, but it cannot change the switch. Toggling it preserves the Meta cooldown.
 
-Allow up to about a minute and a half for Cloudflare KV propagation and the Worker's 30-second reuse, then the next Home refresh. Home waits for a valid response on every focus and foreground return. It keeps the item in memory only. A 204, timeout, failed request or invalid response removes the entire card silently, including both Follow links. Older saved snapshots are ignored. A successful display check lasts at most five minutes. A focused screen starts the next request eight seconds before expiry to allow for network latency. The two-hour publisher verification limit and 48-hour item limit still apply independently.
+Allow up to about a minute and a half for Cloudflare KV propagation and the Worker's 30-second reuse, then the next successful refresh. See [restore and refresh](#restore-first-refresh-in-the-background) for the local replay window.
 
 ## When the card appears
 
@@ -62,18 +70,18 @@ Allow up to about a minute and a half for Cloudflare KV propagation and the Work
 | --- | --- |
 | A newer, publicly shared post or reel is eligible | Show one card on the next successful Home refresh after the sync publishes it. |
 | Several eligible items arrive between refreshes | Show the most recently published eligible item. |
-| The reader opens the link successfully or dismisses the card | Hide that item on the device across restarts. A failed link handoff keeps the card available. A different eligible item can appear. |
-| The newest item is over 48 hours old | Hide the card. The 48-hour window uses when it became publicly available, where verified. |
+| The reader opens the gallery | Keep the entry visible and remove only New. A legacy dismissal still hides that item on the device. |
+| The newest item is over 48 hours old | Remove New. A verified gallery can still show the item. The single-item fallback expires. |
 | Trial reel, draft, Story, or item without a valid public permalink | Skip it. A trial reel becomes eligible only when shared with everyone. |
 | The current item is removed, disabled or absent from a successful snapshot | Hide it at the next refresh. A failed Meta sync publishes an empty item. |
-| Offline, malformed response, or missing snapshot | Show no card, alert or placeholder. Retry on the next scheduled check or Home entry. |
+| Offline, malformed reply or no updates | Keep an eligible saved page. Without one, leave Home unchanged. Retry on the next scheduled check or Home entry. |
 
 ## Sync and Cloudflare delivery
 
 1. Connect the verified `@vedansh.app` account once with Meta's Instagram Login and the basic media-read permission. The [account setup notes](../../marketing/instagram/account-setup.md#12-is-it-a-professional-account---yes-creator) record a Creator account. Obtain and maintain the token outside the mobile app. Verify the account ID and read a real post and reel before enabling the feature.
 2. Check for new media every 30 minutes from the feed Worker's own cron trigger. GitHub's scheduler ran a half-hourly job only every 6 to 20 hours (14 to 17 Dec 2026), longer than the app's two-hour freshness limit, so GitHub Actions is kept only for a manual sync or clear. Choose the newest publicly shared item by publish time. Validate canonical Instagram post and reel URLs. Check how the live API treats trial reels and their publish times after being shared with everyone. Use operator confirmation for reels with unverified public status until the account check establishes a reliable rule.
 3. Publish a small versioned snapshot to a Cloudflare KV namespace for a dedicated read-only JSON route served by a Cloudflare Worker. A snapshot has a last-verified time and at most one item with its media ID, kind, permalink and timing. Include a vetted thumbnail URL when available and within the value limit. Keep the account token and configuration private and give the sync job access only to the feed store. Support clearing the card from the snapshot.
-4. Refresh the snapshot in the app after Home renders and when the app returns to the foreground, with one in-flight request. Keep a two-hour verification limit in case the scheduler stops or KV writes fail and enforce the 48-hour item expiry separately. Remember tapped and dismissed IDs locally for the display window to avoid reviving an item if the latest post is removed. App users open the link using their existing Instagram or browser session.
+4. Refresh the snapshot in the app after Home renders and when the app returns to the foreground, with one in-flight request. Apply the separate live and saved verification windows above. Remember tapped and dismissed IDs locally for the display window to avoid reviving an item if the latest post is removed. App users open the link using their existing Instagram or browser session.
 
 Cloudflare serves the public feed from the existing `vedansh.app` zone. The scheduled job updates it without a new app backend service, and the mobile feature can keep the card hidden while production credentials and route configuration are pending.
 
