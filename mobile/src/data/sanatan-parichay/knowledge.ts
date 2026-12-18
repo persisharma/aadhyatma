@@ -1,3 +1,5 @@
+import type { Lang } from '../gita/language';
+import { contentByLang } from '@/utils/localize';
 import type {Pair} from './index';
 export const directions = [
   ['उत्तर', 'North', 'कुबेर', 'Kubera'], ['ईशान', 'Northeast', 'ईशान (शिव)', 'Ishana (Shiva)'],
@@ -31,14 +33,27 @@ export const grahaDescriptions: Pair[] = [
 export const avatarNames: readonly Pair[] = [['मत्स्य','Matsya'],['कूर्म','Kurma'],['वराह','Varaha'],['नरसिंह','Narasimha'],['वामन','Vamana'],['परशुराम','Parashurama'],['राम','Rama'],['बलराम','Balarama'],['कृष्ण','Krishna'],['कल्कि','Kalki']];
 export const jayadevaNames: readonly Pair[] = avatarNames.map((name,index)=>index===8?['बुद्ध','Buddha']:name);
 export const elementNames: readonly Pair[] = [['आकाश','Space'],['वायु','Air'],['अग्नि','Fire'],['जल','Water'],['पृथ्वी','Earth']];
-export function knowledgeText(id:string,page:number):Pair|null {
- if(page!==1)return null;
- const join=(rows:readonly Pair[]):Pair=>[rows.map(x=>x[0].replace(/[।.]+$/,'')).join('। ')+ '।',rows.map(x=>x[1].replace(/[.]+$/,'')).join('. ')+'.'];
- if(id==='dikpal')return join(directions.map(d=>[d[0]+' — '+d[2],d[1]+' — '+d[3]]));
- if(id==='thirty')return join(groups.map(g=>[g[0]+': '+g[2],g[1]+': '+g[3]]));
- if(id==='graha')return join(grahas.map((g,i)=>[g[0]+': '+grahaDescriptions[i][0],g[1]+': '+grahaDescriptions[i][1]]));
- if(id==='forms'){const a=join(avatarNames),b=join(jayadevaNames);return ['बलराम–कृष्ण चयन: '+a[0]+'\n\nजयदेव का चयन: '+b[0],'Balarama–Krishna selection: '+a[1]+'\n\nJayadeva selection: '+b[1]];}
- return null;
+/** Preserve the authored order and the two distinct Dashavatara lists. */
+export function localizedKnowledgeText(id: string, page: number, lang: Lang): string | null {
+  // The elements passage already names the five in order.
+  if (page !== 1 || id === 'elements') return null;
+  const sections = getSanatanLegend(id);
+  if (!sections.length) return null;
+  const t = (pair: Pair) => contentByLang(lang, ...pair);
+  const stop = lang === 'hi' ? '।' : '.';
+  return sections.map(({ heading, rows }) => {
+    const names = rows.map(({ name, detail }) => {
+      const description = detail ? (id === 'dikpal' ? ' — ' : ': ') + t(detail) : '';
+      return (t(name) + description).replace(/[।.]+$/, '') + stop;
+    });
+    return (heading ? t(heading) + ': ' : '') + names.join(' ');
+  }).join('\n\n');
+}
+
+export function knowledgeText(id: string, page: number): Pair | null {
+  const hi = localizedKnowledgeText(id, page, 'hi');
+  const en = localizedKnowledgeText(id, page, 'en');
+  return hi && en ? [hi, en] : null;
 }
 
 /** One native-text key under a teaching plate: the names painted on it, as scalable text. */

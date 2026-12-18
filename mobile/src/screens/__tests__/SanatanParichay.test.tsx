@@ -5,6 +5,8 @@ import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { FlatList, Modal, Text, TextInput } from 'react-native';
 import { GitaLanguageProvider, type Lang } from '@/data/gita/language';
 import { contentByLang } from '@/utils/localize';
+import { readerScript } from '@/readAloud/readerScript';
+import { prepareForSpeech } from '@/readAloud/pronounce';
 import { ShareProvider } from '@/utils/shareVerse';
 import { getSanatanTopics, getSanatanTopic, getSanatanReadingPages } from '@/data/sanatan-parichay';
 import SanatanParichayScreen from '../SanatanParichayScreen';
@@ -12,7 +14,7 @@ import SanatanReaderScreen from '../SanatanReaderScreen';
 import ExploreDiagram from '@/components/sanatan/ExploreDiagram';
 import ListingCard from '@/components/ListingCard';
 import BookmarkButton from '@/components/BookmarkButton';
-import { directions } from '@/data/sanatan-parichay/knowledge';
+import { directions, getSanatanLegend } from '@/data/sanatan-parichay/knowledge';
 import { experiences } from '@/data/sanatan-parichay/experience';
 import SwastikaGuide from '@/components/sanatan/SwastikaGuide';
 import { Path, Circle } from 'react-native-svg';
@@ -107,6 +109,23 @@ test('finishing persists the final page and clears resume before returning', asy
 });
 
 
+function expectedShareBlocks(topic: ReturnType<typeof getSanatanTopics>[number]) {
+  const lesson = experiences[topic.id];
+  return getSanatanReadingPages(topic).map(([hi, en], page) => {
+    const native = (lang: Lang) => {
+      const t = (pair: readonly [string, string]) => contentByLang(lang, ...pair);
+      const parts = [t(topic.pages[page])];
+      if (page === 0) {
+        parts.unshift(t(lesson.answer));
+        for (const term of lesson.terms) parts.push(t(term.name) + ': ' + t(term.meaning));
+      }
+      if (page === 2) parts.push(t(lesson.takeaway));
+      return parts.join('\n\n');
+    };
+    return { kind: 'para', hi, en, gu: native('gu'), kn: native('kn'), mr: native('mr'), te: native('te') };
+  });
+}
+
 const hubScope = {
   hi: '13 परिचय · चित्रों के साथ सरल उत्तर',
   en: '13 introductions · simple answers with pictures',
@@ -162,13 +181,20 @@ for (const lang of ['hi', 'en', 'gu', 'kn', 'mr', 'te'] as const) {
     const button = tree.root.findAll(n => n.props.accessibilityRole === 'button' && n.props.accessibilityLabel === contentByLang(lang, 'साझा करें', 'Share'))[0];
     await act(async () => button.props.onPress());
     const payload = share.mock.calls[0][0] as unknown as sharing.ShareableProse;
-    expect(payload.scopes[0].blocks).toEqual([{ kind: 'para', hi: getSanatanReadingPages(topic)[0][0], en: getSanatanReadingPages(topic)[0][1] }]);
-    expect(payload.scopes[1].blocks).toEqual(getSanatanReadingPages(topic).map(([hi, en]) => ({ kind: 'para', hi, en })));
+    const expected = expectedShareBlocks(topic);
+    expect(payload.scopes[0].blocks).toEqual([expected[0]]);
+    expect(payload.scopes[1].blocks).toEqual(expected);
+    expect(share.mock.calls[0][1]).toBe(lang);
+    const list = tree.root.findByType(FlatList);
+    expected.forEach((page, i) => {
+      const script = readerScript(list.props.data[i], lang, { readMeaning: false, readCommentary: false, maxChars: 4000 });
+      expect(script?.map(chunk => chunk.text).join(' ')).toBe(prepareForSpeech(page[lang], lang));
+    });
     act(() => tree.unmount());
   });
 }
 
-for (const lang of ['hi', 'en', 'gu', 'kn'] as const) {
+for (const lang of ['hi', 'en', 'gu', 'kn', 'mr', 'te'] as const) {
   for (const factor of [1, 1.15]) {
     test(`${lang}/${factor}: swastika drawing page has all three stages and shares complete instructions`, async () => {
       mockReadingFactor = factor;
@@ -187,13 +213,39 @@ for (const lang of ['hi', 'en', 'gu', 'kn'] as const) {
       await act(async () => button.props.onPress());
       const payload = share.mock.calls[0][0] as sharing.ShareableProse;
       expect(share.mock.calls[0][1]).toBe(lang);
-      expect(payload.scopes[0].blocks).toEqual([{ kind: 'para', hi: getSanatanReadingPages(topic)[2][0], en: getSanatanReadingPages(topic)[2][1] }]);
-      expect(payload.scopes[1].blocks).toHaveLength(3);
+      const expected = expectedShareBlocks(topic);
+      expect(payload.scopes[0].blocks).toEqual([expected[2]]);
+      expect(payload.scopes[1].blocks).toEqual(expected);
       act(() => tree.unmount());
     });
   }
 }
 
+
+test.each(['gu', 'kn', 'mr', 'te'] as const)('%s direction names and guardians survive the diagram, speech and both share scopes', async lang => {
+  const share = jest.fn(async (_content: sharing.ShareableContent, _lang: Lang) => {});
+  jest.spyOn(sharing, 'useShare').mockReturnValue({ share, dismiss: jest.fn(), busy: false });
+  const topic = getSanatanTopic('dikpal')!;
+  const tree = await render(<SanatanReaderScreen navigation={navigation as unknown as ReaderProps['navigation']}
+    route={{ key: 'directions', name: 'SanatanReader', params: { topicId: topic.id, initialPage: 1 } }} />, lang);
+  const item = tree.root.findByType(FlatList).props.data[1];
+  const speech = readerScript(item, lang, { readMeaning: false, readCommentary: false, maxChars: 4000 });
+  const button = tree.root.findAll(node => node.props.accessibilityLabel === contentByLang(lang, 'साझा करें', 'Share') && typeof node.props.onPress === 'function')[0];
+  await act(async () => button.props.onPress());
+  const payload = share.mock.calls[0][0] as sharing.ShareableProse;
+  const page = payload.scopes[0].blocks[0][lang]!;
+  expect(payload.scopes[1].blocks[1][lang]).toBe(page);
+  expect(page).toContain(contentByLang(lang, ...topic.pages[1]));
+  expect(speech?.map(chunk => chunk.text).join(' ')).toBe(prepareForSpeech(page, lang));
+  for (const { name, detail } of getSanatanLegend(topic.id)[0].rows) {
+    const direction = contentByLang(lang, ...name);
+    const guardian = contentByLang(lang, ...detail!);
+    expect(text(tree)).toContain(direction);
+    expect(text(tree)).toContain(guardian);
+    expect(page).toContain(direction + ' — ' + guardian);
+  }
+  act(() => tree.unmount());
+});
 
 test('drawing stages preserve four equal right-angle clockwise turns and add dots only at the end', async () => {
   const tree = await render(<SwastikaGuide mode="drawing" />);

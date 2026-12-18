@@ -56,7 +56,7 @@ export default function SanatanParichayScreen({ navigation }: Props) {
   const card = (topic: SanatanTopic, resumeAt?: number) => {
     const done = learning.read[topic.id]?.length ?? 0;
     const saved = learning.saved.includes(topic.id);
-    const minutes = readingMinutes(topic, lang === 'en', resumeAt);
+    const minutes = readingMinutes(topic, lang, resumeAt);
     const duration = dynamicLabel(lang, `लगभग ${minutes} मिनट`, `~${minutes} min`,
       minutes === 1 ? 'oneMinute' : 'minutes', minutes);
     const status = [

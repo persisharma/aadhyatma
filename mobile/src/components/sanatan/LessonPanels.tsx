@@ -73,16 +73,17 @@ export function LessonLegend({id}:{id:string}){
 /** Authored paragraph boundaries remain complete; steps and definitions get native hierarchy. */
 export function ReadingBlocks({body}:{body:Pair}){
  const t=useSanatanText(),{colors}=useTheme();
+ // Match the exact authored page before splitting it. Fragments no longer
+ // identify their source and would silently fall back to re-scripted Hindi.
  const hi=body[0].split(/\n\s*\n/),en=body[1].split(/\n\s*\n/);
- return <>{hi.map((paragraph,i)=>{
-  const pair:Pair=[paragraph,en[i]??''];
+ return <>{t(body).split(/\n\s*\n/).map((paragraph,i)=>{
   const step=paragraph.match(/^(\d+)\.\s+/);
   if(step)return <View key={i} style={{flexDirection:'row',gap:12,alignItems:'flex-start',paddingVertical:6}}>
    <View style={{minWidth:34,minHeight:34,borderRadius:17,alignItems:'center',justifyContent:'center',backgroundColor:colors.saffronTint,marginTop:8}}><Copy>{step[1]}</Copy></View>
-   <View style={{flex:1,minWidth:0}}><Copy>{t([pair[0].replace(/^\d+\.\s+/,''),pair[1].replace(/^\d+\.\s+/,'')])}</Copy></View>
+   <View style={{flex:1,minWidth:0}}><Copy>{paragraph.slice(step[0].length)}</Copy></View>
   </View>;
-  const h=paragraph.match(/^([^:]{1,35}):\s*(.*)$/s),e=pair[1].match(/^([^:]{1,55}):\s*(.*)$/s);
-  if(h&&e)return <View key={i} style={{paddingTop:10}}><TermHead>{t([h[1],e[1]])}</TermHead><Copy>{t([h[2],e[2]])}</Copy></View>;
-  return <Copy key={i}>{t(pair)}</Copy>;
+  const definition=/^[^:]{1,35}:/.test(hi[i]) && /^[^:]{1,55}:/.test(en[i]) && paragraph.match(/^([^:]+):\s*(.+)$/s);
+  if(definition)return <View key={i} style={{paddingTop:10}}><TermHead>{definition[1]}</TermHead><Copy>{definition[2]}</Copy></View>;
+  return <Copy key={i}>{paragraph}</Copy>;
  })}</>;
 }

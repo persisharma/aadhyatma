@@ -45,6 +45,10 @@ test('production data resolves real source pairs across study, prose, speech and
   const { regionalBody } = read('utils/regionalMeanings');
   const { readingFor } = read('components/study/reading');
   const { buildVerseScript } = read('readAloud/verseScript');
+  const { getSanatanTopics, getSanatanReadingPages, sanatanNarration } = read('data/sanatan-parichay/index');
+  const { readerScript } = read('readAloud/readerScript');
+  const { prepareForSpeech } = read('readAloud/pronounce');
+  const prose = require('../src/data/regional-prose/labels.json');
   const projected = name => {
     const filename = path.join(root, 'src/data', name + '.json');
     return JSON.parse(previewContent(pack, filename, fs.readFileSync(filename), true));
@@ -60,7 +64,8 @@ test('production data resolves real source pairs across study, prose, speech and
   const { comicReadingLanguage } = read('data/comicBooks/readingLanguage');
   const { kidsStories, storyText } = read('data/kidsStories/index');
   for (const lang of ['gu', 'kn', 'mr', 'te']) {
-    const field = 'meaning' + lang[0].toUpperCase() + lang.slice(1);
+    const suffix = lang[0].toUpperCase() + lang.slice(1);
+    const field = 'meaning' + suffix;
     const gita = require('../src/data/gita/chapter-18.json').verses;
     const adharma = { gu: 'અધર્મ', kn: 'ಅಧರ್ಮ', mr: 'अधर्म', te: 'అధర్మ' };
     assert.equal(gita[31].number, 32);
@@ -112,6 +117,22 @@ test('production data resolves real source pairs across study, prose, speech and
     for (const entry of KATHA_CONTENT) for (const part of entry.sections) {
       const text = regionalEdition(lang, 'paragraphs', part.bodyHi, part.bodyEn);
       if (text) assert.deepEqual(kathaParagraphs(lang, part), text);
+    }
+    // Match the intact page in the real release. The spoken text also
+    // includes the lesson's definitions, roster and takeaway, where present.
+    for (const topic of getSanatanTopics()) {
+      const narration = sanatanNarration(topic, lang);
+      const originals = getSanatanReadingPages(topic);
+      for (const [i, pair] of topic.pages.entries()) {
+        const translated = prose[JSON.stringify(pair)][lang];
+        assert.equal(contentByLang(lang, ...pair), translated);
+        assert.ok(narration[i].includes(translated));
+        const [hi, en] = originals[i];
+        const item = { bodyHi: [hi], bodyEn: [en], ['body' + suffix]: [narration[i]] };
+        const chunks = readerScript(item, lang, { readMeaning: false, readCommentary: false, maxChars: 220 });
+        assert.equal(chunks.map(chunk => chunk.text).join(' ').replace(/\s+/g, ' '),
+          prepareForSpeech(narration[i], lang).replace(/\s+/g, ' '));
+      }
     }
     for (const story of kidsStories) for (const page of story.pages) {
       const s = page.text;
