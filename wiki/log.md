@@ -1832,6 +1832,15 @@ AGENTS.md, CLAUDE.md, the Copilot instructions, the wiki-first rule and the PR t
 
 Documented manual dispatch on protected main, GitHub secret storage, public build checks, rollback and the separate infrastructure cutover in [[integrations/device-registry]].
 
+## [2026-12-18] ingest | Sripati Bhav Chalit verification
+Updated [[panchang]] with the isolated house comparison and reproducible 150-chart checks. Native presentation and approval remain open in PRD-47.
+
+## [2026-12-18] ingest | D9 and D10 mapping, separate time sensitivity and fourth-sample Jupiter disagreement → subsystems/panchang.md
+
+## [2026-12-18] ingest | Kundali chart controls and Phase 2 calculations
+
+Reconciled [[panchang]] with the List house cards and Sudarshan shortcut. The chart still uses Lagna, Chandra and Surya. Bhav Chalit, D9 and D10 remain separate calculations pending review.
+
 ## [2026-12-19] ingest | Instagram Home gallery rollout
 
 Documented the gallery route, recovery on cold launch, archive filtering and production OTA verification in [[subsystems/engagement-prompts]].

@@ -1,7 +1,7 @@
 # PRD-47 — Kundali precision, Rashis and chart views
 
 **Draft · 16 December 2026 · baseline main `2d8f8200d`**
-**Current milestone** — Phase 1 and the approved v4 Gochar comparison (17 December 2026). All three seeded D1 comparisons pass. See the boundary decision below for remaining uncertainty within a crossing minute. Keep release and advancement pending final verification. This document owns scope, acceptance and progress across sessions. Later milestones are proposed. No release or change to default readings is implied.
+**Current milestone** — Phase 2 calculation work (18 December 2026). Phase 1 merged with release checks still open. The three original seeded D1 comparisons pass. A fourth sample found a Jupiter disagreement lasting about 62 minutes. See the [D9/D10 review and isolated trial](../conventions/kundali-divisions.md). Keep new views off the shipped UI pending approval and verification. This document owns scope, acceptance and progress across sessions. Later milestones are proposed. No release or change to default readings is implied.
 
 ## User outcome
 
@@ -27,7 +27,7 @@ Keep one offline astronomy path, explicit UTC instants from India/IST profiles, 
 - [x] **0.4 Precision diagnosis.** Separate the shared ayanamsa contribution from remaining position errors. Reproduce both Sun disagreements, the Jupiter disagreement and the Venus tolerance outliers. Document options and cross-surface impact.
 - [x] **0.5 Chart foundation.** Derive Lagna, Moon and Sun house views from a single natal chart. Test every origin, reverse house lookup, no mutation, same-sign origins and unaltered D1. Keep readings and Dasha tied to the natal chart.
 - [x] **0.6 Time sensitivity.** Supply an on-demand calculation for a stated time perturbation. Cover both directions, date rollover, stable cases and changed divisions. Separate input uncertainty from model error. Defer presentation to the relevant chart.
-- [x] **0.7 Precision correction.** Validate any proposed correction against the independent baseline and wider corpus, including wrap and ingress cases. No per-person offsets, relaxed tolerances or replacing expected values with app output. Keep known disagreements visible until resolved or a documented uncertainty policy is agreed.
+- [ ] **0.7 Precision correction.** Reopened 18 December for the fourth sample. Validate any proposed correction against the independent baseline and wider corpus, including wrap and ingress cases. No per-person offsets, relaxed tolerances or replacing expected values with app output. Keep known disagreements visible until resolved or a documented uncertainty policy is agreed.
 - [x] **0.8 Integration gate.** Verify all changed callers, including Panchang, Muhurat, Gochar, Guna Milan, Namkaran, reports and saved profiles if calculations change. Regenerate independent goldens and document user-visible date/sign changes for any policy change. Record final tests, CI and remaining checks before advancing.
 
 Initial evidence to reproduce — 15 cities and 10 instants in the existing fixture. A separate synthetic sample of 3,000 instants found 3 charts with a D1 mismatch and 27/32/201 with D9/D10/D60 segment disagreements. These count charts where any of nine grahas or Lagna crossed an edge. They do not validate varga sign mapping, interpretive accuracy or population error rates.
@@ -72,10 +72,19 @@ The approved preview used the synthetic Chennai profile for 3 November 1966 at 1
 
 ## Phase 2 — Advanced charts and interpretation
 
-- [ ] **2.1 Bhav Chalit.** Choose and document a house convention before implementation. Sripati is proposed. Independently verify midheaven, house centres and boundaries, unequal spans, wrap and exact boundary ownership. Preserve natal sign, dignity and whole-sign readings.
-- [ ] **2.2 Navamsa and Dashamsa.** Verify D9 and D10 separately against independent worked cases for all signs, ascendant and boundary ownership. Highlight relevant sensitivity. Do not reuse D1 descriptions as divisional readings.
+- [x] **2.1 Bhav Chalit.** Use the Sripati convention recorded below. Independently verify midheaven, house centres and boundaries, unequal spans, wrap and exact boundary ownership. Preserve natal sign, dignity and whole-sign readings.
+- [ ] **2.1a Chart experience.** Approve the design, then verify changed and unchanged houses, exact natal signs, explainable comparisons and return to D1. Complete the user-facing gates below.
+- [x] **2.1b Navigation review.** [Chart order, alternatives, journeys and measurement plan](../conventions/kundali-navigation.md). The browser comparison covers seven choices, three control patterns and two widths. The recommendation awaits approval.
+- [ ] **2.1c Measurement.** Establish the existing layout baseline. Verify both event allowlists, privacy, deduplication, offline delivery, source attribution and performance. Evaluate the third chart shortcut separately from the result-tab order.
+- [ ] **2.2 Navamsa and Dashamsa.** [Calculations and reference results](../conventions/kundali-divisions.md) are available. Wider exact sign parity remains open. Verify D9 and D10 separately against independent worked cases for all signs, ascendant and boundary ownership. Highlight relevant sensitivity. Do not reuse D1 descriptions as divisional readings.
 - [ ] **2.3 Remaining classical divisions.** Stage D2, D3, D4, D7, D12, D16, D20, D24, D27, D30, D40, D45 and D60 separately. Record tradition, mapping, unequal divisions where applicable and per-chart evidence. Hold D60 until precision and birth-time limitations are explicit.
 - [ ] **2.4 Optional comparison and guidance.** Compare placements with labelled origins. Separate Sun or Lagna guidance needs reviewed interpretation rules and examples, preserving the Moon default. Apply existing age, basis, editorial and sharing rules.
+
+### 2.1 decision · 18 December 2026
+
+Use **Sripati** for the optional Bhav Chalit projection for the existing Indian birth inputs. In the same apparent Lahiri frame as the natal chart, Lagna is the centre of house 1 and the upper meridian (MC) is the centre of house 10. Their opposites centre houses 7 and 4. Trisect each successive zodiacal arc between these four centres. Each boundary is halfway along the forward arc between adjacent centres. The house starting at that boundary owns it, including across 0°. Compare full-precision angles. The Lagna need not bisect the span of house 1.
+
+Verify against [Swiss Ephemeris house systems](https://www.astro.com/swisseph/swephprg.htm) using sidereal Lahiri, Porphyry (O) for centres and Sripati (S) for starts. Require circular error ≤0.012° for every angle and exact house agreement for the synthetic reference matrix. A Chalit placement retains its natal sign, degree and whole-sign house for comparison. Never feed this projection to dignity, readings, Dasha, Gochar, reports or persistence. No new chart UI until reviewed.
 
 ## Acceptance for user-facing work
 
@@ -98,3 +107,9 @@ For each changed journey verify Home and Panchang entry, guest and saved profile
 - **2026-12-16 · 0.8 reverified at `50291aee6`** — [Verification and limits](../../../mobile/src/panchang/KUNDALI_VERIFICATION.md#revised-head-verification-at-50291aee6). PASS fresh and saved chart journeys on iOS and Android, Android offline restart and Gochar, TypeScript, 935 engine tests, 467 targeted Jest tests, 319 data, 49 Ask, 59 widgets and 624 observance comparisons. Both calendar systems regenerated identically to the first revision. Integrated main `d4633d64e`. Required remote checks remain pending in the draft review. No release. Next authorised user-facing milestone starts at 1.1, including 1.1a.
 
 - **2026-12-17 · Phase 1** — [Implementation and evidence](https://github.com/persisharma/aadhyatma/pull/870). The Chennai fixture spans the Moon, Lagna and Sun chart origins, nine grahas, a seven-day Gochar outlook and the recorded Saturn boundary. The iOS walkthrough reached the Sun counter and Surya Ashtakam and returned from Daan Punya. Chandra house 3 → Mars transit → practice → Back restored the house and overlay. Android retained the saved child profile and withheld practice on both Gochar and its transit sheet. The 288-case browser run includes responsive chart and graha checks. The reader retry failure reproduced on the baseline. Its revised test checks that a chapter list can open during storage retries without entering a reader or overwriting progress. The full Jest suite passes. Keep the release checks above open until verified.
+
+- **2026-12-18 · 2.1 calculation PASS** — [Sripati evidence and reproducible tests](../../../mobile/src/panchang/KUNDALI_VERIFICATION.md#sripati-bhav-chalit--18-december-2026). All 1,350 placements match the independent reference. D1, dignity, Dasha and the natal report stay unchanged. The prior iOS smoke had stale period dates. Corrected both IST expectations and kept the rerun pending. Next for 2.1a is design approval. Phase 1 acceptance and release checks remain open.
+
+- **2026-12-18 · 2.2 calculation checkpoint `105981768`** — PASS both projections on 150 Swiss charts, 228 exact starts and offset checks. FAIL wider sign comparison on four samples of 3,000 charts each. The fourth sample also reopens 0.7 for D1 Jupiter. The [isolated four-planet trial](../conventions/kundali-divisions.md) resolves that sampled D1 difference but leaves D10 Saturn and Moon disagreements. Next review shared precision, performance and downstream changes. No trial or divisional chart is active in the app.
+
+- **2026-12-18 · 2.1b product review** — [Navigation decision](../conventions/kundali-navigation.md) proposes Lagna, Chandra, Chalit and a fixed All action. A route visit cannot establish which chart someone chose. The preview distinguishes deliberate choices from defaults and links. Production selection data, native usability, design approval and the independent accuracy holds remain open.

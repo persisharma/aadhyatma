@@ -1101,7 +1101,8 @@ Intent-driven discovery is metadata over bundled content, not new scripture text
 - Extend the existing `mobile/src/panchang/` astronomy stack. Do not add a second astrology SDK, network ephemeris, or screen-local calculation.
 - `kundali.ts` stays pure: explicit `Date` + coordinates in, typed data out. No React, AsyncStorage, wall-clock reads, randomness, fetch, or platform APIs. UI/hook code supplies “now” explicitly.
 - v1 accepts `timezone: 'Asia/Kolkata'` only and bundled Indian cities. Birth profile location is separate from `PanchangLocationContext`; changing one must not mutate the other.
-- Sidereal positions use the same instant-based Lahiri primitive as Panchang (`lahiri.ts`). Use mean Lahiri for mean nodes and chart metadata, and include nutation for apparent longitudes. Both Lagna solvers use true obliquity. Classical grahas come from `astronomy-engine`; Rahu is the mean ascending node and Ketu is exactly opposite. Houses are whole-sign from the sidereal Lagna.
+- Sidereal positions use the same instant-based Lahiri primitive as Panchang (`lahiri.ts`). Use mean Lahiri for mean nodes and chart metadata, and include nutation for apparent longitudes. Both Lagna solvers use true obliquity. Classical grahas come from `astronomy-engine`; Rahu is the mean ascending node and Ketu is exactly opposite. Natal houses are whole-sign from the sidereal Lagna.
+- PRD-47 permits an isolated Sripati Bhav Chalit comparison. Keep natal and Chalit house numbers distinct. Use the same unrounded birth longitudes and apparent Lahiri frame. Verify centres, boundaries and placements against the [independent house matrix](mobile/src/panchang/KUNDALI_VERIFICATION.md#sripati-bhav-chalit--18-december-2026). Keep the natal sign and dignity, Dasha, readings, reports and saved profiles unchanged.
 
 ### 14.2 Golden accuracy contract
 
@@ -1109,6 +1110,8 @@ Intent-driven discovery is metadata over bundled content, not new scripture text
 - The 150-case corpus holds angular error to ≤0.012° for grahas and Lagna and ≤0.005° for ayanamsa; rashi, nakshatra, pada, whole-sign house, retrograde state, first Mahadasha lord, and birth Antardasha lord require exact equality. The independently derived first-Mahadasha boundary may differ by ≤5 days because a sub-0.01° Moon delta is amplified across a multi-year balance; the test must prove that delta is explained by the Moon delta to within one minute.
 - Vimshottari uses the Moon's 27-nakshatra position, the canonical `Ketu → Venus → Sun → Moon → Mars → Rahu → Jupiter → Saturn → Mercury` order, a 120-year cycle, proportional balance at birth, and contiguous Mahadasha/Antardasha intervals.
 - Full method and measured maxima are recorded in `panchang/KUNDALI_VERIFICATION.md`. Any deliberate ephemeris/ayanamsa/Dasha-policy change requires regenerating the independent corpus and calling out the change in release notes; never silently update expected numbers or widen tolerances to match implementation.
+
+- PRD-47 §2.2 keeps [Navamsa and Dashamsa](docs/roadmap/conventions/kundali-divisions.md) isolated. Retain the whole-sign birth chart as the basis for readings. Compare signs independently with the strict `--divisions` audit. A flagged alternative never converts a disagreement to a pass.
 
 ### 14.3 Interpretation and safety
 
