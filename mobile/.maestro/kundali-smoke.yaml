@@ -335,8 +335,9 @@ appId: com.prashantsharma.vedansh
     id: "dasha-progress-maha"
 - assertVisible:
     id: "dasha-progress-antar"
-- assertVisible: ".*Mahadasha 16 Jan 2012 to 16 Jan 2028.*"
-- assertVisible: ".*Antardasha 23 Aug 2025 to 16 Jan 2028.*"
+# Ujjain, 14 Aug 1992 05:42 IST, with the instant-based Lahiri calculation.
+- assertVisible: ".*Mahadasha 18 Jan 2012 to 18 Jan 2028.*"
+- assertVisible: ".*Antardasha 25 Aug 2025 to 18 Jan 2028.*"
 - assertVisible: ".*elapsed.*"
 - assertVisible: ".*left.*"
 - assertVisible: ".*Now.*"
