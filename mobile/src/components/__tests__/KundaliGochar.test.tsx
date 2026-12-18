@@ -6,6 +6,8 @@ import { AppState, Modal, Text, View as mockView } from 'react-native';
 import { GitaLanguageProvider, type Lang } from '@/data/gita/language';
 import { computeKundali, type KundaliChart } from '@/panchang/kundali';
 import { birthProfileToInput } from '@/panchang/birthProfiles';
+import { computeWeeklyOutlook } from '@/panchang/weeklyOutlook';
+import { regionalTransitLabels } from '@/utils/regionalRashifal';
 import { computePersonalGuidance } from '@/panchang/gochar';
 import { KundaliGochar, TransitDetails, GocharTeaser } from '../KundaliGochar';
 import { gocharDate, gocharDegrees } from '../gocharFormat';
@@ -73,6 +75,36 @@ test('Moon-based prompts have inspectable transit evidence and use the practice 
   show(gochar(child));
   expect(text()).not.toMatch(/Sade Sati|Speak clearly|practice|Current Dasha|Supportive|Favourable/);
   expect(text()).toContain('Explore the positions with a parent.');
+});
+
+test.each(['gu', 'kn', 'mr', 'te'] as const)('teaser and Today keep both parts of the conversation prompt in %s', lang => {
+  const [headline, response] = {
+    gu: ['સ્પષ્ટ રીતે કહો, થોડો સમય આપો', 'જવાબ આપવા માટે સમય આપો'],
+    kn: ['ಸ್ಪಷ್ಟವಾಗಿ ಮಾತನಾಡಿ, ಸ್ವಲ್ಪ ಸಮಯ ಕೊಡಿ', 'ಉತ್ತರಿಸಲು ಸಮಯ ಕೊಡಿ'],
+    mr: ['स्पष्ट बोला, थोडा वेळ द्या', 'उत्तर देण्यासाठी वेळ द्या'],
+    te: ['స్పష్టంగా మాట్లాడండి, కాస్త సమయం ఇవ్వండి', 'స్పందించడానికి సమయం ఇవ్వండి'],
+  }[lang];
+  show(<GocharTeaser chart={chart} at={at} onPress={actions.onDasha} />, lang);
+  expect(text()).toContain(headline);
+  show(gochar(), lang);
+  expect(text()).toContain(headline);
+  expect(text()).toContain(response);
+});
+
+test.each(['gu', 'kn', 'mr', 'te'] as const)('the seven-day view matches the regional transit narration in %s', lang => {
+  const { days } = computeWeeklyOutlook(chart, at);
+  const labels = regionalTransitLabels(lang);
+  show(gochar(), lang);
+  press('gochar-week');
+  days.forEach((day, i) => {
+    press('gochar-day-' + i);
+    const copy = labels.day(day);
+    expect(copy).not.toMatch(/undefined|[A-Za-z]/);
+    expect(text()).toContain(copy);
+  });
+  show(gochar(child), lang);
+  press('gochar-week');
+  expect(text()).not.toContain(labels.day(days[0]));
 });
 
 test('different Moon sign yields different guidance in both Overview and Today', () => {

@@ -1,3 +1,5 @@
+import { syntheticLearningChart } from '@/panchang/__tests__/fixtures/learningChart';
+import { computeDetailedRashifal } from '@/panchang/rashifalReading';
 import { BACKUP_GROUP_LABELS, BACKUP_KEYS } from '../../backup/registry';
 import { LENS_REGISTRY, LENS_GROUP_LABELS } from '../../panchang/lensRegistry';
 import { regionalLabel, regionalLabels } from '../regionalLabels';
@@ -60,6 +62,20 @@ it('uses authored names and examples for all calendar filters and group headings
       expect(regionalLabel(lang, hi, en)).toBeDefined();
       expect(contentByLang(lang, hi, en)).toBe(regionalLabel(lang, hi, en));
     }
+  }
+});
+
+it.each(['gu', 'kn', 'mr', 'te'] as const)('counts distinct grahas across both periods in a personal Rashifal note in %s', lang => {
+  const chart = syntheticLearningChart(true, new Date(0));
+  const moon = chart.grahas.find(g => g.graha === 'moon')!;
+  const [one, two] = { gu: ['આ ગ્રહનો', 'આ બંને ગ્રહોનો'], kn: ['ಈ ಗ್ರಹದ', 'ಈ ಎರಡೂ ಗ್ರಹಗಳ'],
+    mr: ['या ग्रहाचा', 'या दोन्ही ग्रहांचा'], te: ['ఈ గ్రహం', 'ఈ రెండు గ్రహాలు'] }[lang];
+  for (const [year, id, word] of [[1970, 'work', one], [1971, 'work', two], [1971, 'money', one]] as const) {
+    const reading = computeDetailedRashifal(new Date(Date.UTC(year, 0, 7, 10)), moon.rashiIndex, chart);
+    const { hi, en } = reading.areas.find(a => a.id === id)!.personalNote!;
+    const copy = meaningByLang(lang, hi, en);
+    expect(copy).toContain(word);
+    expect(copy.split(' · ')).toHaveLength(en.split(' · ').length);
   }
 });
 
