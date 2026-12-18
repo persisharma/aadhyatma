@@ -2,6 +2,8 @@ import { syntheticLearningChart } from '@/panchang/__tests__/fixtures/learningCh
 import { buildEmptyHouses, buildGrahaReadings } from '@/panchang/grahaReading';
 import { BHAVA_PLAIN, FACTOR_REASON, GRAHA_SECTION_COPY, MAITRI_LABELS } from '@/panchang/grahaReadingContent';
 import { computeWholeSignHouses, houseForRashi } from '@/panchang/kundali';
+import { computeCombinations, YOGA_DEFINITIONS } from '@/panchang/kundaliYoga';
+import { regionalCombination } from '../regionalCombinations';
 import { kannadaTextKitSafe } from '../kannadaTextKitSafe';
 import { regionalKundaliControls } from '../regionalKundaliControls';
 import { regionalLabel } from '../regionalLabels';
@@ -107,6 +109,38 @@ test.each(languages)('preserves dates, direction, identifiers and transit houses
   expect(regionalGrahaBasis(lang, { kind: 'yoga', yogaId: 'kept-8' })).toContain(' · kept-8');
   const relation = regionalGrahaBasis(lang, { kind: 'relation', from: 'moon', to: 'sun', relation: 'friend' });
   expect(relation).toMatch({ gu: /^ચંદ્ર.*સૂર્ય/, kn: /^ಚಂದ್ರ.*ಸೂರ್ಯ/, mr: /^चंद्र.*सूर्य/, te: /^చంద్రుడి.*సూర్యుడు/ }[lang]);
+});
+
+test.each(languages)('uses the same localized yoga name for the reading and its evidence in %s', lang => {
+  const editions = require('@/data/kundali/regional-yoga.json');
+  for (const { id } of YOGA_DEFINITIONS) {
+    const label = regionalGrahaBasis(lang, { kind: 'yoga', yogaId: id });
+    expect(label).toEqual(editions[id][lang].title);
+    expect(label).not.toMatch(/[A-Za-z]/);
+  }
+  for (const yogaId of ['source', 'constructor', 'kept-8']) {
+    expect(regionalGrahaBasis(lang, { kind: 'yoga', yogaId })).toContain(' · ' + yogaId);
+  }
+});
+
+test.each(languages)('binds endings to the house and keeps the measured gap and retrograde names in %s', lang => {
+  for (const gap of [0, 10, 10.5]) {
+    const grahas = seed.grahas.map(g => g.graha === 'mercury'
+      ? { ...g, retrograde: true, degreeInRashi: g.degreeInRashi + gap, siderealLongitude: g.siderealLongitude + gap }
+      : g);
+    const chart = { ...seed, grahas };
+    const matches = computeCombinations(chart, { cap: 40 }).filter(c => c.id === 'yoga-budhaditya' ||
+      (c.kind === 'conjunction' && c.grahas.includes('mercury')));
+    expect(matches).toHaveLength(2);
+    for (const c of matches) {
+      const text = regionalCombination(lang, chart, c, 'adult')!.text;
+      expect(text).toContain({ gu: 'તૃતીય ભાવમાં (', kn: 'ತೃತೀಯ ಭಾವದಲ್ಲಿ (', mr: 'तृतीय भावात (', te: 'తృతీయ భావంలో (' }[lang]);
+      expect(text).toContain(gap === 10.5 ? '10°30′' : gap + '°00′');
+      expect(text).toContain({ gu: 'વક્રી ગ્રહ — બુધ', kn: 'ವಕ್ರಗತಿಯ ಗ್ರಹ — ಬುಧ', mr: 'वक्री ग्रह — बुध', te: 'వక్రగతిలో — బుధుడు' }[lang]);
+      const wide = { gu: 'નજીકની યુતિ નથી', kn: 'ನಿಕಟ ಯುತಿಯಲ್ಲ', mr: 'जवळची युती नाही', te: 'దగ్గరి యుతి కాదు' }[lang];
+      expect(text.includes(wide)).toBe(gap > 10);
+    }
+  }
 });
 
 test.each(languages)('report facts, practices and spoken controls use regional text in %s', lang => {

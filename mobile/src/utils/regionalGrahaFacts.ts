@@ -40,10 +40,10 @@ const reasons: Record<GrahaFactorId, Four> = {
     'મિત્ર ગ્રહ @ની રાશિમાં સહજતાથી કામ કરે છે.',
     'ಮಿತ್ರ ಗ್ರಹವಾದ @ ಆಳುವ ರಾಶಿಯಲ್ಲಿ ಸುಲಭವಾಗಿ ಕೆಲಸ ಮಾಡುತ್ತಾನೆ.',
     'मित्र असलेल्या @ या ग्रहाच्या राशीत सहज काम करतो.',
-    'మిత్ర గ్రహమైన @ పాలించే రాశిలో సులభంగా పని చేస్తాడు.',
+    'మిత్రగ్రహమైన @ పాలించే రాశిలో సులభంగా పని చేస్తాడు.',
   ],
   'sign-enemy': [
-    'શત્રુ ગ્રહ @ની રાશિમાં કામ કરવા વધુ પ્રયત્ન કરવો પડે છે.',
+    'શત્રુ ગ્રહ @ની રાશિમાં કામ કરવા માટે વધુ પ્રયત્ન કરવો પડે છે.',
     'ಶತ್ರು ಗ್ರಹವಾದ @ ಆಳುವ ರಾಶಿಯಲ್ಲಿ ಕೆಲಸ ಮಾಡಲು ಹೆಚ್ಚು ಪ್ರಯತ್ನ ಬೇಕು.',
     'शत्रू असलेल्या @ या ग्रहाच्या राशीत काम करण्यासाठी अधिक प्रयत्न लागतात.',
     'శత్రు గ్రహమైన @ పాలించే రాశిలో పని చేయడానికి ఎక్కువ శ్రమ అవసరం.',
@@ -97,7 +97,7 @@ const reasons: Record<GrahaFactorId, Four> = {
     'ఇతను మీ లగ్నాధిపతి. అతని బలమే మీ బలం.',
   ],
   'lord-yogakaraka': [
-    'યોગકારક ગ્રહ @ બંને ભાવનો સ્વામી છે. એક કેન્દ્ર છે અને બીજો ત્રિકોણ.',
+    'યોગકારક ગ્રહ @ એ બંને ભાવોનો સ્વામી છે. એક કેન્દ્ર છે અને બીજો ત્રિકોણ.',
     'ಯೋಗಕಾರಕ ಗ್ರಹ @ ಭಾವಗಳ ಅಧಿಪತಿ. ಒಂದು ಕೇಂದ್ರ, ಇನ್ನೊಂದು ತ್ರಿಕೋಣ.',
     'योगकारक ग्रह @ या भावांचा स्वामी आहे. एक केंद्र आणि दुसरा त्रिकोण आहे.',
     'యోగకారక గ్రహం @ భావాలకు అధిపతి. ఒకటి కేంద్రం, మరొకటి త్రికోణం.',
@@ -110,8 +110,8 @@ const reasons: Record<GrahaFactorId, Four> = {
   ],
   'lord-demanding': [
     'મહેનત માગતા @ ભાવનો સ્વામી છે.',
-    'ಪರಿಶ್ರಮವನ್ನು ಕೇಳುವ @ ಭಾವದ ಅಧಿಪತಿ.',
-    'मेहनत लागणाऱ्या @ भावाचा स्वामी आहे.',
+    'ಪರಿಶ್ರಮ ಬೇಕಾಗುವ @ ಭಾವದ ಅಧಿಪತಿ.',
+    'परिश्रम आवश्यक असलेल्या @ भावाचा स्वामी आहे.',
     'శ్రమ అవసరమయ్యే @ భావానికి అధిపతి.',
   ],
   combust: [
@@ -123,9 +123,9 @@ const reasons: Record<GrahaFactorId, Four> = {
 };
 
 const demandingPlural: Four = [
-  'મહેનત માગતા @ બંને ભાવનો સ્વામી છે.',
-  'ಪರಿಶ್ರಮವನ್ನು ಕೇಳುವ @ ಭಾವಗಳ ಅಧಿಪತಿ.',
-  'मेहनत लागणाऱ्या @ भावांचा स्वामी आहे.',
+  'મહેનત માગતા @ એ બંને ભાવોનો સ્વામી છે.',
+  'ಪರಿಶ್ರಮ ಬೇಕಾಗುವ @ ಭಾವಗಳ ಅಧಿಪತಿ.',
+  'परिश्रम आवश्यक असलेल्या @ भावांचा स्वामी आहे.',
   'శ్రమ అవసరమయ్యే @ భావాలకు అధిపతి.',
 ];
 
@@ -293,7 +293,13 @@ export function regionalGrahaBasis(lang: Lang, node: BasisNode) {
     const sign = regionalSign(lang, node.rashiIndex);
     return sign ? `${regionalBhava(lang, node.house)} = ${sign}` : undefined;
   }
-  if (node.kind === 'yoga') return ['યોગ', 'ಯೋಗ', 'योग', 'యోగం'][i] + ' · ' + node.yogaId;
+  if (node.kind === 'yoga') {
+    const editions: typeof import('@/data/kundali/regional-yoga.json') = require('@/data/kundali/regional-yoga.json');
+    const id = node.yogaId as keyof typeof editions;
+    // Keep unknown IDs legible on saved reports without treating pack metadata as a yoga.
+    if (id !== 'source' && Object.prototype.hasOwnProperty.call(editions, id)) return editions[id][lang].title;
+    return ['યોગ', 'ಯೋಗ', 'योग', 'యోగం'][i] + ' · ' + node.yogaId;
+  }
   if (node.kind === 'relation') {
     const from = names[node.from][i];
     const to = names[node.to][i];
