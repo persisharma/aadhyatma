@@ -141,3 +141,28 @@ test.each(['gu', 'kn', 'mr', 'te'] as const)('all Katha passage captions use aut
   expect(links).toBe(51);
   expect(regionalLabel(lang, '— गीता 2.7', '— गीता 2.8')).toBeUndefined();
 });
+
+test.each(['gu', 'kn', 'mr', 'te'] as const)('the same work is cited consistently across chapters in %s', lang => {
+  const names = new Map<string, string>();
+  const work = (reference: string) => reference.split(/[,0-9]/u)[0].trim();
+  for (const { chapter } of kathaChapters) {
+    for (const story of getKathaChapter(chapter).stories) {
+      const source = work(story.reference);
+      const name = work(kathaReference(story, lang));
+      if (!names.has(source)) names.set(source, name);
+      expect({ id: story.id, name }).toEqual({ id: story.id, name: names.get(source) });
+    }
+  }
+});
+
+test.each([
+  ['gu', 'katha-56', 'નોળિય'],
+  ['kn', 'katha-60', 'ಕಾಳಿಂಗ'],
+  ['mr', 'katha-52', 'नळ'],
+  ['mr', 'katha-66', 'प्रल्हाद'],
+  ['te', 'katha-47', 'ద్యూతసభ'],
+] as const)('keeps the %s subject of %s consistent between the title and narration', (lang, id, subject) => {
+  const story = kathaChapters.flatMap(({ chapter }) => getKathaChapter(chapter).stories).find(s => s.id === id)!;
+  expect(regionalLabel(lang, story.titleHi, story.titleHi)).toContain(subject);
+  expect(kathaBody(story, lang).join(' ')).toContain(subject);
+});
