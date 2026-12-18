@@ -86,7 +86,7 @@ function found(id: string) {
 }
 
 function control(id: string) {
-  return found(id).find(node => typeof node.props.onPress === 'function')!;
+  return found(id).find(node => node.props.accessibilityRole && typeof node.props.onPress === 'function')!;
 }
 
 function shown() {
@@ -287,7 +287,7 @@ test('disabling hides the whole card, clears its cache and allows an unseen item
   expect(control('home-follow-facebook')).toBeDefined();
 });
 
-test('a cold start waits for the switch check and preserves dismissed IDs across toggles', async () => {
+test('a cold start paints the saved item before rechecking and preserves dismissals across toggles', async () => {
   await mount();
   await act(async () => control('home-instagram-dismiss').props.onPress());
   testFetch.mockResolvedValueOnce(feed(second));
@@ -296,8 +296,9 @@ test('a cold start waits for the switch check and preserves dismissed IDs across
   let disable = () => {};
   testFetch.mockImplementationOnce(() => new Promise(resolve => { disable = () => resolve({ status: 204 }); }));
   await mount();
-  expect(found('home-instagram-open')).toHaveLength(0);
+  expect(shown()).toContain("Today's post");
   await act(async () => disable());
+  expect(found('home-instagram-open')).toHaveLength(0);
   await tick(5 * 60 * 1000);
   expect(found('home-instagram-open')).toHaveLength(0);
   expect(testFetch).toHaveBeenCalledTimes(4);
@@ -323,27 +324,27 @@ test.each([
   ['invalid media', async () => feed({ ...first, permalink: 'https://example.org' })],
   ['future timestamp', async () => feed(first, NOW + HOUR)],
   ['older snapshot', async () => feed(first, NOW - 1)],
-] as const)('%s failure removes the whole card immediately and silently, then retries', async (_, failure) => {
+] as const)('%s failure keeps the last valid card silently, then retries', async (_, failure) => {
   await mount();
   expect(control('home-watch-facebook')).toBeDefined();
   testFetch.mockImplementationOnce(failure);
   await tick(5 * 60 * 1000 - 8000);
-  expect(tree?.toJSON()).toBeNull();
+  expect(shown()).toContain(first.title);
   expect(alert).not.toHaveBeenCalled();
   await tick(5 * 60 * 1000);
   expect(control('home-watch-facebook')).toBeDefined();
 });
 
-test('returning from background rechecks the feed before showing anything', async () => {
+test('foreground refresh keeps the last good item on failure', async () => {
   await mount();
   await act(async () => notifyAppState('background'));
   testFetch.mockRejectedValueOnce(new Error('offline'));
   await act(async () => notifyAppState('active'));
-  expect(tree?.toJSON()).toBeNull();
+  expect(shown()).toContain(first.title);
   expect(testFetch).toHaveBeenCalledTimes(2);
 });
 
-test('a slow refresh keeps the row stable until the switch expires and cannot extend it offline', async () => {
+test('a timed-out refresh keeps the row stable beyond five minutes', async () => {
   await mount();
   testFetch.mockImplementationOnce((_url, { signal }) => new Promise((_resolve, reject) => {
     signal.addEventListener('abort', () => reject(new Error('timed out')));
@@ -352,7 +353,7 @@ test('a slow refresh keeps the row stable until the switch expires and cannot ex
   expect(testFetch).toHaveBeenCalledTimes(2);
   expect(control('home-instagram-open')).toBeDefined();
   await tick(1);
-  expect(found('home-instagram-update')).toHaveLength(0);
+  expect(shown()).toContain(first.title);
 });
 
 test('repeated successful checks cannot extend the two-hour verification window', async () => {
@@ -489,6 +490,193 @@ const gallery = (items = [first, second]) => ({
   text: async () => JSON.stringify({ version: 2, verifiedAt: Date.now(), page: 0, items, more: false, truncated: false }),
 });
 
+async function mountGallery() {
+  const props = { route: { name: 'SocialGallery', key: 'gallery' }, navigation: { goBack: jest.fn() } };
+  await act(async () => { tree = TestRenderer.create(<Screen {...(props as unknown as React.ComponentProps<typeof Screen>)} />); });
+}
+
+test('shows the cached topic before network completion, then replaces it and persists the replacement', async () => {
+  testFetch.mockResolvedValueOnce(gallery());
+  await mount();
+  await unmount();
+  jest.setSystemTime(NOW + 12 * HOUR);
+  let finish = () => {};
+  testFetch.mockImplementationOnce(() => new Promise(resolve => {
+    finish = () => resolve(gallery([{ ...second, title: 'New topic' }]));
+  }));
+  await mount();
+  expect(shown()).toContain(first.title);
+  expect(testFetch).toHaveBeenCalledTimes(2);
+  await act(async () => finish());
+  expect(shown()).toContain('New topic');
+  await unmount();
+  testFetch.mockRejectedValueOnce(new Error('offline'));
+  await mount();
+  expect(shown()).toContain('New topic');
+});
+
+test('a saved first page is usable offline and retry updates both the gallery and Home', async () => {
+  testFetch.mockResolvedValueOnce(gallery());
+  await mount();
+  await act(async () => control('home-instagram-open').props.onPress());
+  await unmount();
+  testFetch.mockRejectedValueOnce(new Error('offline'));
+  await mountGallery();
+  expect(control('gallery-media-17')).toBeDefined();
+  expect(control('gallery-media-18')).toBeDefined();
+  await act(async () => control('gallery-media-18').props.onPress());
+  expect(openUrl).toHaveBeenCalledWith(second.permalink);
+  testFetch.mockResolvedValueOnce(gallery([{ ...second, title: 'New topic' }]));
+  await act(async () => control('gallery-next').props.onPress());
+  expect(found('gallery-media-17')).toHaveLength(0);
+  await unmount();
+  testFetch.mockRejectedValueOnce(new Error('offline'));
+  await mount();
+  expect(shown()).toContain('New topic');
+});
+
+test('404 fallback survives an offline restart, preserves seen state and expires without extending the lease', async () => {
+  testFetch.mockResolvedValueOnce({ status: 404 }).mockResolvedValueOnce(feed(first));
+  await mount();
+  await act(async () => control('home-instagram-open').props.onPress());
+  await unmount();
+  jest.setSystemTime(first.publicSince + 48 * HOUR - 1000);
+  testFetch.mockRejectedValue(new Error('offline'));
+  await mount();
+  expect(shown()).toContain(first.title);
+  expect(shown()).not.toContain('New');
+  await tick(1000);
+  expect(found('home-instagram-open')).toHaveLength(0);
+});
+
+test('a gallery with no new items keeps the previous page and a 204 revokes it across both screens', async () => {
+  testFetch.mockResolvedValueOnce(gallery()).mockResolvedValueOnce(gallery([]));
+  await mount();
+  await tick(300000);
+  expect(shown()).toContain(first.title);
+  await unmount();
+  testFetch.mockResolvedValueOnce({ status: 204 });
+  await mountGallery();
+  expect(found('gallery-media-17')).toHaveLength(0);
+  await unmount();
+  testFetch.mockRejectedValueOnce(new Error('offline'));
+  await mount();
+  expect(found('home-instagram-open')).toHaveLength(0);
+});
+
+test('a saved gallery expires 48 hours after verification even if every retry fails', async () => {
+  testFetch.mockResolvedValueOnce(gallery());
+  await mount();
+  await unmount();
+  jest.setSystemTime(NOW + 48 * HOUR - 1);
+  testFetch.mockRejectedValue(new Error('offline'));
+  await mount();
+  expect(shown()).toContain(first.title);
+  await tick(1);
+  expect(found('home-instagram-open')).toHaveLength(0);
+});
+
+test('corrupt cached data cannot supply a link or block the live request', async () => {
+  testFetch.mockResolvedValueOnce(gallery());
+  await mount();
+  await unmount();
+  const key = (await AsyncStorage.getAllKeys()).find(k => k.includes('instagram-latest.json'))!;
+  const saved = await AsyncStorage.getItem(key);
+  expect(saved).toContain(first.permalink);
+  await AsyncStorage.setItem(key, saved!.replace(first.permalink, 'https://example.org/'));
+  testFetch.mockRejectedValueOnce(new Error('offline'));
+  await mount();
+  expect(found('home-instagram-open')).toHaveLength(0);
+  testFetch.mockResolvedValueOnce(gallery());
+  await tick(300000);
+  expect(shown()).toContain(first.title);
+});
+
+test('a temporary 404 cannot collapse a cached gallery to the same latest item', async () => {
+  testFetch.mockResolvedValueOnce(gallery());
+  await mount();
+  await unmount();
+  testFetch.mockResolvedValueOnce({ status: 404 }).mockResolvedValueOnce(feed(first));
+  await mountGallery();
+  expect(control('gallery-media-18')).toBeDefined();
+  expect(control('gallery-filter-reel')).toBeDefined();
+  await act(async () => notifyAppState('background'));
+  testFetch.mockRejectedValueOnce(new Error('offline'));
+  await act(async () => notifyAppState('active'));
+  expect(control('gallery-media-18')).toBeDefined();
+});
+
+test('an offline return does not restore media revoked before leaving the gallery', async () => {
+  testFetch.mockResolvedValueOnce(gallery());
+  await mountGallery();
+  await act(async () => notifyAppState('background'));
+  testFetch.mockResolvedValueOnce({ status: 204 });
+  await act(async () => notifyAppState('active'));
+  expect(found('gallery-media-17')).toHaveLength(0);
+  await unmount();
+  testFetch.mockRejectedValueOnce(new Error('offline'));
+  await mount();
+  expect(found('home-instagram-open')).toHaveLength(0);
+});
+
+test('a late response after leaving Home cannot undo a newer gallery clear on disk', async () => {
+  testFetch.mockResolvedValueOnce(gallery());
+  await mount();
+  let finish = () => {};
+  testFetch.mockImplementationOnce(() => new Promise(resolve => { finish = () => resolve(gallery()); }));
+  await tick(300000);
+  await unmount();
+  testFetch.mockResolvedValueOnce({ status: 204 });
+  await mountGallery();
+  await act(async () => finish());
+  await unmount();
+  testFetch.mockRejectedValueOnce(new Error('offline'));
+  await mount();
+  expect(found('home-instagram-open')).toHaveLength(0);
+});
+
+test('the gallery preview uses one Suvichar-sized target and reports no Home follow impressions', async () => {
+  testFetch.mockImplementation(async () => gallery());
+  await mount();
+  const open = found('home-instagram-open').find(n => typeof n.props.style === 'function')!;
+  const style = StyleSheet.flatten(open.props.style({ pressed: false }));
+  expect(style).toMatchObject({ minHeight: 72, paddingVertical: 12, borderRadius: 14 });
+  expect(open.props.accessibilityLabel).toContain(first.title);
+  expect(open.props.accessibilityLabel).toContain('View all');
+  expect(shown().join(' ')).not.toContain('View all');
+  expect(found('home-follow-instagram')).toHaveLength(0);
+  expect(found('home-follow-facebook')).toHaveLength(0);
+  expect(found('home-instagram-cover').length).toBeGreaterThan(0);
+  expect(open.findAll(n => n.props.name === 'next')).toHaveLength(1);
+  scroll(0);
+  found('home-instagram-update')[0].props.onLayout(layout(10, 86));
+  expect(recorded.mock.calls).toEqual([['banner_view']]);
+});
+
+test('retry replaces a one-reel fallback with the archive and loads the next page under Reels', async () => {
+  testFetch.mockResolvedValueOnce({ status: 404 }).mockResolvedValueOnce(feed(first));
+  await mountGallery();
+  expect(control('gallery-media-17')).toBeDefined();
+  expect(found('gallery-filter-reel')).toHaveLength(0);
+  expect(shown().join(' ')).toContain('Instagram');
+  const older = { ...first, id: '987', publicSince: NOW - 120 * HOUR, permalink: 'https://www.instagram.com/reel/Older/' };
+  const items = Array.from({ length: 18 }, (_, i) => i === 0 ? first : { ...second, id: String(100 + i) });
+  testFetch.mockImplementation(async (url: string) => {
+    const page = url.endsWith('=1') ? 1 : 0;
+    return { ...gallery(), text: async () => JSON.stringify({
+      version: 2, verifiedAt: NOW, page, items: page ? [older] : items, more: !page, truncated: false,
+    }) };
+  });
+  await act(async () => control('gallery-retry').props.onPress());
+  await act(async () => control('gallery-filter-reel').props.onPress());
+  await act(async () => control('gallery-next').props.onPress());
+  expect(testFetch.mock.calls.at(-1)?.[0]).toMatch(/gallery=1$/);
+  expect(control('gallery-media-17')).toBeDefined();
+  await act(async () => control('gallery-media-987').props.onPress());
+  expect(openUrl).toHaveBeenCalledWith(older.permalink);
+  expect(found('gallery-next')).toHaveLength(0);
+});
+
 test('a missing gallery route uses the verified latest item in-app until the full feed arrives', async () => {
   testFetch.mockImplementation(async (url: string) => url.endsWith('?gallery=0') ? { status: 404 } : feed(first));
   await mount();
@@ -498,8 +686,7 @@ test('a missing gallery route uses the verified latest item in-app until the ful
   expect(mockGallery).toHaveBeenCalledTimes(1);
   expect(openUrl).not.toHaveBeenCalled();
   await unmount();
-  const props = { route: { name: 'SocialGallery', key: 'gallery' }, navigation: { goBack: jest.fn() } };
-  await act(async () => { tree = TestRenderer.create(<Screen {...(props as unknown as React.ComponentProps<typeof Screen>)} />); });
+  await mountGallery();
   expect(control('gallery-media-17')).toBeDefined();
   expect(control('gallery-follow-facebook')).toBeDefined();
   expect(control('gallery-follow-instagram')).toBeDefined();
@@ -552,16 +739,16 @@ test('gallery entry opens internally, stays through restart and ages only the ne
 
 test.each(['reported_new', 'reported_existing', 'later'])('only a successful profile return can produce %s', async answer => {
   testFetch.mockImplementation(async () => gallery());
-  await mount();
-  await act(async () => control('home-follow-facebook').props.onPress());
+  await mountGallery();
+  await act(async () => control('gallery-follow-facebook').props.onPress());
   expect(openUrl).toHaveBeenCalledWith(facebookPage);
   expect(found('social-' + answer)).toHaveLength(0);
   await act(async () => notifyAppState('background'));
   await act(async () => notifyAppState('active'));
   await act(async () => control('social-' + answer).props.onPress());
-  expect(mockEmit).toHaveBeenCalledWith('home_social', { screen: 'Home', tab: 'home', params: { action: 'facebook_' + answer } });
+  expect(mockEmit).toHaveBeenCalledWith('home_social', { screen: 'SocialGallery', tab: 'home', params: { action: 'facebook_' + answer } });
   expect(mockConfirm).toHaveBeenCalledTimes(answer === 'later' ? 0 : 1);
-  expect(control('home-instagram-open')).toBeDefined();
+  expect(control('gallery-media-17')).toBeDefined();
 });
 
 test('gallery filters, retries, links only the selected item and records voluntary answers against the gallery', async () => {
@@ -593,27 +780,27 @@ test.each(['hi','en','gu','kn','mr','te'] as const)('gallery in %s keeps both pr
   mockLang = language;
   mockSocial.confirmed = { facebook: true };
   testFetch.mockImplementation(async () => gallery());
-  await mount();
-  expect(control('home-follow-facebook').props.accessibilityLabel).toBe('Facebook');
-  expect(control('home-follow-instagram').props.accessibilityLabel).toContain('Instagram');
-  await act(async () => control('home-follow-facebook').props.onPress());
+  await mountGallery();
+  expect(control('gallery-follow-facebook').props.accessibilityLabel).toBe('Facebook');
+  expect(control('gallery-follow-instagram').props.accessibilityLabel).toContain('Instagram');
+  await act(async () => control('gallery-follow-facebook').props.onPress());
   await act(async () => notifyAppState('background'));
   await act(async () => notifyAppState('active'));
   expect(found('social-reported_new')).toHaveLength(0);
-  expect(mockEmit).not.toHaveBeenCalled();
+  expect(mockEmit.mock.calls.map(([, e]) => e.params.action)).toEqual(['gallery_view', 'instagram_view']);
   expect(openUrl).toHaveBeenCalledWith(facebookPage);
 });
 
 test('failed profile launch cannot be credited on a later foreground event', async () => {
   testFetch.mockImplementation(async () => gallery());
   openUrl.mockRejectedValueOnce(new Error('blocked'));
-  await mount();
-  await act(async () => control('home-follow-instagram').props.onPress());
+  await mountGallery();
+  await act(async () => control('gallery-follow-instagram').props.onPress());
   await act(async () => notifyAppState('background'));
   await act(async () => notifyAppState('active'));
   expect(found('social-reported_new')).toHaveLength(0);
   expect(mockConfirm).not.toHaveBeenCalled();
-  expect(mockEmit.mock.calls.map(([, e]) => e.params.action)).toEqual(['instagram_failed']);
+  expect(mockEmit.mock.calls.map(([, e]) => e.params.action)).toEqual(['gallery_view', 'instagram_view', 'facebook_view', 'instagram_tap', 'instagram_failed']);
 });
 
 
@@ -625,9 +812,9 @@ test.each([
   testFetch.mockImplementation(async () => gallery());
   await mount();
   expect(shown()).toContain(title);
+  expect(found('home-follow-instagram')).toHaveLength(0);
   await unmount();
-  const props = { route: { name: 'SocialGallery', key: 'gallery' }, navigation: { goBack: jest.fn() } };
-  await act(async () => { tree = TestRenderer.create(<Screen {...(props as unknown as React.ComponentProps<typeof Screen>)} />); });
+  await mountGallery();
   const grid = found('gallery-grid')[0];
   const footer = found('gallery-footer')[0];
   expect(grid.findAll(n => n.props.testID === 'gallery-footer')).toHaveLength(0);

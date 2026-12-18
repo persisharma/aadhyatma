@@ -105,7 +105,7 @@ third-party analytics SDK, new account permission or per-device Meta call is nee
 | `instagram_reported_new`, `facebook_reported_new` | Explicit “Just followed” after an accepted profile handoff and foreground return. |
 | Platform suffixes `_reported_existing`, `_later` | Existing follower or postponed answer, excluded from self-reported new follows. |
 | `banner_view` | At least half the card or its footer entered the focused, foreground Home viewport, or a control was activated. |
-| `instagram_view`, `facebook_view` | At least half the shared footer was visible and that button was offered, or the button was activated. |
+| `instagram_view`, `facebook_view` | The gallery first displayed with that unconfirmed platform offered. Gallery-capable Home cards have no profile buttons. Legacy Home counts a visible button when half its footer enters the viewport or the button is activated. |
 | `instagram_tap`, `facebook_tap` | An accepted tap on a Follow link. |
 | `media_tap`, `facebook_media_tap` | An accepted tap to watch today's item: `media` opens the exact Instagram post or reel, `facebook_media` opens the Facebook page (its Reels tab for a reel). |
 | Same four prefixes with `_opened` or `_failed` | The OS accepted or rejected the URL handoff. |
