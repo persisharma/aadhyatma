@@ -50,20 +50,25 @@
   if (iosSafari && doc.querySelector('meta[name="apple-itunes-app"]')) return;
   try { if (Date.now() - Number(localStorage.getItem(KEY) || 0) < WAIT) return; } catch (e) { /* private mode */ }
 
+  // Styled like the phone's own smart app banner (iOS Safari / App Store): a neutral system bar in the system font
+  // and a small grey capsule with bold blue text, so it reads as the phone's strip and not as one more page button.
+  // The blues and greys are a shade deeper than Apple's so text keeps 4.5:1 on the capsule and the bar.
   var style = doc.createElement('style');
   style.textContent =
-    '.vab{position:relative;z-index:61;display:flex;align-items:center;gap:10px;padding:8px 12px 8px 4px;' +
-      'box-sizing:border-box;font-size:15px;line-height:1.3}' +
-    '.vab-light{background:#f3efe6;color:#1d1830;border-bottom:1px solid rgba(29,24,48,.12)}' +
-    '.vab-dark{background:#17112c;color:#f6efe0;border-bottom:1px solid rgba(246,239,224,.14)}' +
-    '.vab-x{flex:none;width:32px;height:44px;margin:0 -6px 0 0;padding:0;border:0;background:none;color:inherit;' +
-      'opacity:.6;font:400 24px/1 system-ui,sans-serif;cursor:pointer}' +
-    '.vab img{flex:none;width:40px;height:40px;border-radius:10px}' +
-    '.vab-text{flex:1;min-width:0;display:flex;flex-direction:column}' +
-    '.vab-text b{font-weight:600}' +
-    '.vab-text small{font-size:12.5px;opacity:.72}' +
-    '.vab-go{flex:none;padding:8px 14px;border-radius:999px;background:#f2c14e;color:#1d1830;font-weight:600;' +
-      'font-size:14px;line-height:1.4;text-decoration:none;white-space:nowrap}' +
+    '.vab{position:relative;z-index:61;display:flex;align-items:center;gap:10px;padding:10px 12px 10px 4px;' +
+      'box-sizing:border-box;font:400 15px/1.3 -apple-system,BlinkMacSystemFont,system-ui,Roboto,"Noto Sans",' +
+      '"Noto Sans Devanagari",sans-serif;-webkit-font-smoothing:antialiased;text-align:left}' +
+    '.vab-light{--vab-dim:#6c6c70;background:#f2f2f7;color:#000;border-bottom:1px solid rgba(60,60,67,.18)}' +
+    '.vab-dark{--vab-dim:#98989f;background:#1c1c1e;color:#fff;border-bottom:1px solid rgba(84,84,88,.6)}' +
+    '.vab-x{flex:none;width:30px;height:44px;margin:0 -6px 0 0;padding:0;border:0;background:none;' +
+      'color:var(--vab-dim);font:400 22px/1 -apple-system,system-ui,sans-serif;cursor:pointer}' +
+    '.vab img{flex:none;width:44px;height:44px;border-radius:10px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}' +
+    '.vab-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}' +
+    '.vab-text b{font-weight:600;font-size:15px}' +
+    '.vab-text small{font-size:12.5px;color:var(--vab-dim)}' +
+    '.vab-go{flex:none;padding:5px 15px;border-radius:999px;background:rgba(118,118,128,.12);color:#005ec4;' +
+      'font-weight:700;font-size:14px;line-height:1.4;text-decoration:none;white-space:nowrap}' +
+    '.vab-dark .vab-go{background:rgba(118,118,128,.24);color:#5aa9ff}' +
     'html.vab-on [data-bar],html.vab-on .vc-bar{top:var(--vab-top,0px)!important}';
 
   var lang = (root.lang || 'en').slice(0, 2).toLowerCase();

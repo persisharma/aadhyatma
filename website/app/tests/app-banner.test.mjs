@@ -61,3 +61,26 @@ test("the banner speaks all six languages and matches the page's background", ()
   assert.equal(isDark("rgb(246, 239, 224)"), false);
   assert.equal(isDark("rgba(0, 0, 0, 0)"), null, "transparent: ask the <html> instead");
 });
+
+// 18 Dec 2026: the owner said the button "doesn't look like a smart banner button". It is now the phone's own look (a
+// system grey bar, a small grey capsule with bold blue text), not the page's yellow pill, and the text stays readable.
+test("the button looks like a smart app banner's, with readable text on both bars", () => {
+  const src = read("app-banner.js");
+  const rule = (sel) => (src.match(new RegExp("'" + sel.replace(/[.]/g, "\\.") + "\\{([^}]*)\\}")) || [])[1] || "";
+  const hex = (s) => s.match(/#([0-9a-f]{6})/i)[1].match(/../g).map((h) => parseInt(h, 16));
+  const rgba = (s) => s.match(/rgba\((\d+),(\d+),(\d+),([\d.]+)\)/).slice(1).map(Number);
+  const lin = (c) => ((c /= 255) <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+  const lum = ([r, g, b]) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+  const over = ([r, g, b, a], bg) => [r, g, b].map((c, i) => Math.round(c * a + bg[i] * (1 - a)));
+
+  const go = rule(".vab-go"), darkGo = rule(".vab-dark .vab-go");
+  assert.doesNotMatch(src, /f2c14e/i, "not the page's yellow button");
+  assert.match(go, /border-radius:999px/);
+  for (const [theme, btn] of [[".vab-light", go], [".vab-dark", darkGo]]) {
+    const bar = hex(rule(theme).match(/background:(#[0-9a-f]{6})/i)[1]);
+    const pill = over(rgba(btn), bar);
+    assert.ok(ratio(hex(btn.match(/color:(#[0-9a-f]{6})/i)[1]), pill) >= 4.5, theme + " button text");
+    assert.ok(ratio(hex(rule(theme).match(/--vab-dim:(#[0-9a-f]{6})/i)[1]), bar) >= 4.5, theme + " grey line");
+  }
+});
