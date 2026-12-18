@@ -1794,3 +1794,6 @@ The Home card's heading is now आज की कथा / Today's story (आज �
 ## [2026-12-17] ingest | Hide the Home social card on feed failures
 
 Updated [[overview]] and the [feed contract](../docs/proposals/home-instagram-card.md). Home ignores saved snapshots and silently clears the row on request errors. The publisher clears the public item when Meta reads fail or hit a rate limit. The Worker exposes only validated public fields.
+
+## [2026-12-18] ingest | Home social gallery
+Updated [[overview]] and the [gallery proposal](../docs/proposals/home-instagram-card.md). Home shares Suvichar’s entry layout. A 404 on the gallery route can display only the latest verified item until the Worker route and a gallery sync are live. The fallback offers retry and older media through the profile. Home and the listing restore the same validated first page before refresh. Transient failures keep the page for up to 48 hours from verification. A confirmed disable or removal clears the saved data.
