@@ -4,8 +4,10 @@ Run from mobile/ after npm ci. See src/panchang/KUNDALI_VERIFICATION.md.
 No app-generated positions are used to produce expected values.
 """
 import argparse
+from bisect import bisect_right
 from collections import Counter
 from datetime import datetime, timedelta, timezone
+from functools import cache
 from importlib.metadata import version
 import json
 import math
@@ -104,7 +106,23 @@ def segment(degrees, divisor):
     return math.floor((degrees % 360) * divisor / 30)
 
 
-def audit(seed, baseline):
+@cache
+def division_edges(divisor):
+    return [i * 30 / divisor for i in range(12 * divisor)]
+
+
+def division_sign(degrees, divisor):
+    # Independent BPHS 6.12–14 lookup, one-based starting signs by natal sign.
+    starts = {
+        9: (1, 10, 7, 4, 1, 10, 7, 4, 1, 10, 7, 4),
+        10: (1, 10, 3, 12, 5, 2, 7, 4, 9, 6, 11, 8),
+    }
+    index = bisect_right(division_edges(divisor), degrees % 360) - 1
+    sign, part = divmod(index, divisor)
+    return (starts[divisor][sign] - 1 + part) % 12
+
+
+def audit(seed, baseline, divisions=False):
     if baseline:
         samples = [(datetime.fromisoformat(t), city)
                    for t in oracle["LOCAL_INSTANTS"] for city in oracle["CITIES"]]
@@ -112,13 +130,15 @@ def audit(seed, baseline):
         samples = list(synthetic_inputs(seed))
     inputs = [dict(dateUtc=oracle["utc_iso"](date), **city) for date, city in samples]
     run = subprocess.run(
-        ["node", "--import", "tsx", "scripts/sample-kundali.mts"], cwd=ROOT,
+        ["node", "--import", "tsx", "scripts/sample-kundali.mts"]
+        + (["--divisions"] if divisions else []), cwd=ROOT,
         input=json.dumps(inputs), stdout=subprocess.PIPE, text=True, check=True,
     )
     rows = json.loads(run.stdout)
     totals = {d: Counter(charts=0, positions=0, plusOneMinuteLagnaChanges=0) for d in DIVISIONS}
     maxima = Counter()
     exceptions = []
+    division_exceptions = []
     near_sign_edge = Counter(charts=0, positions=0)
     mean_experiment = Counter(chartMismatches=0, overTolerance=0)
     for (date, city), request, row in zip(samples, inputs, rows, strict=True):
@@ -126,6 +146,18 @@ def audit(seed, baseline):
         actual = row["positions"]
         if row["dateUtc"] != request["dateUtc"] or set(expected) != set(actual):
             raise ValueError("Incomplete or misaligned chart")
+        if divisions:
+            for divisor in (9, 10):
+                positions = row["divisions"][f"d{divisor}"]
+                for body, target in expected.items():
+                    position = positions[body]
+                    reference_sign = division_sign(target, divisor)
+                    if position["rashiIndex"] != reference_sign:
+                        division_exceptions.append(dict(
+                            division=divisor, city=city["id"], utc=row["dateUtc"], body=body,
+                            actual=actual[body], reference=target, sign=position["rashiIndex"],
+                            referenceSign=reference_sign, boundary=position["boundary"],
+                        ))
         # Diagnostic only. Proximity to an edge never excuses a sign mismatch.
         close = sum(abs(math.remainder(v, 30)) <= ANGLE_LIMIT for v in actual.values())
         near_sign_edge["positions"] += close
@@ -158,13 +190,15 @@ def audit(seed, baseline):
         seed=None if baseline else seed, charts=len(rows), divisions=totals, maxDegrees=maxima,
         withinAngleLimitOfSignEdge=near_sign_edge,
         meanLahiriExperiment=mean_experiment, d1OrAngularExceptions=exceptions,
+        **({"divisionalSignExceptions": division_exceptions} if divisions else {}),
     ), indent=2))
-    return bool(exceptions) or maxima["meanAyanamsa"] > 0.005
+    return bool(exceptions or division_exceptions) or maxima["meanAyanamsa"] > 0.005
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ephemeris-path", type=Path, required=True)
+    parser.add_argument("--divisions", action="store_true", help="Also require exact D9 and D10 signs")
     parser.add_argument("--write-edges", type=Path, help="Only emit independent regression fixtures")
     sample = parser.add_mutually_exclusive_group()
     sample.add_argument("--seed", type=int, default=SEED)
@@ -174,4 +208,4 @@ if __name__ == "__main__":
     if args.write_edges:
         write_edges(args.write_edges)
     else:
-        raise SystemExit(int(audit(args.seed, args.baseline)))
+        raise SystemExit(int(audit(args.seed, args.baseline, args.divisions)))
