@@ -47,4 +47,11 @@ echo "mandir fingerprint: $mh"
 v=$(shasum -a 256 dist/script.js | cut -c1-10)
 find dist -name '*.html' -exec sed -i.bak -E "s#(src=\"(\.\./)*)script\.js\"#\1script.js?v=$v\"#g" {} + && find dist -name '*.bak' -delete
 echo "script.js fingerprint: $v"
+# The app banner (every subpage loads /app-banner.js) gets the same treatment, or phones keep an old banner for 4 hours.
+b=$(shasum -a 256 dist/app-banner.js | cut -c1-10)
+find dist -name '*.html' -exec sed -i.bak "s#src=\"/app-banner\.js\"#src=\"/app-banner.js?v=$b\"#g" {} + && find dist -name '*.bak' -delete
+[ "$(grep -rl --include='*.html' "src=\"/app-banner.js?v=$b\"" dist | wc -l)" -ge 60 ] \
+  || { echo "app-banner fingerprinting did not apply" >&2; exit 1; }
+if grep -rq --include='*.html' 'src="/app-banner.js"' dist; then echo "app-banner: unrewritten tag" >&2; exit 1; fi
+echo "app-banner.js fingerprint: $b"
 echo "dist: $(find dist -type f | wc -l | tr -d ' ') files"

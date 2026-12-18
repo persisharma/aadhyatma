@@ -63,7 +63,11 @@
     '.vab-x{flex:none;width:30px;height:44px;margin:0 -6px 0 0;padding:0;border:0;background:none;' +
       'color:var(--vab-dim);font:400 22px/1 -apple-system,system-ui,sans-serif;cursor:pointer}' +
     '.vab img{flex:none;width:44px;height:44px;border-radius:10px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}' +
-    '.vab-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}' +
+    '.vab-text{flex:1;min-width:0;display:flex;flex-direction:column}' +
+    // Pages style [lang="hi"] (font, line-height 1.75); the banner's own text ignores that, so it is the same everywhere.
+    '.vab [lang]{font-family:inherit;line-height:inherit;letter-spacing:normal}' +
+    // One line each, cut with "…" like the phone's banner; the padding keeps Devanagari marks inside the clip.
+    '.vab-text b,.vab-text small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:.12em 0}' +
     '.vab-text b{font-weight:600;font-size:15px}' +
     '.vab-text small{font-size:12.5px;color:var(--vab-dim)}' +
     '.vab-go{flex:none;padding:5px 15px;border-radius:999px;background:rgba(118,118,128,.12);color:#005ec4;' +

@@ -66,7 +66,7 @@ test("the banner speaks all six languages and matches the page's background", ()
 // system grey bar, a small grey capsule with bold blue text), not the page's yellow pill, and the text stays readable.
 test("the button looks like a smart app banner's, with readable text on both bars", () => {
   const src = read("app-banner.js");
-  const rule = (sel) => (src.match(new RegExp("'" + sel.replace(/[.]/g, "\\.") + "\\{([^}]*)\\}")) || [])[1] || "";
+  const rule = (sel) => (src.match(new RegExp("'" + sel.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\{([^}]*)\\}")) || [])[1] || "";
   const hex = (s) => s.match(/#([0-9a-f]{6})/i)[1].match(/../g).map((h) => parseInt(h, 16));
   const rgba = (s) => s.match(/rgba\((\d+),(\d+),(\d+),([\d.]+)\)/).slice(1).map(Number);
   const lin = (c) => ((c /= 255) <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
@@ -77,6 +77,11 @@ test("the button looks like a smart app banner's, with readable text on both bar
   const go = rule(".vab-go"), darkGo = rule(".vab-dark .vab-go");
   assert.doesNotMatch(src, /f2c14e/i, "not the page's yellow button");
   assert.match(go, /border-radius:999px/);
+  // The pandit and gau seva pages set font and line-height on [lang="hi"]; the banner must not pick that up.
+  assert.match(rule(".vab [lang]"), /font-family:inherit;line-height:inherit/);
+  assert.match(rule(".vab-text b,.vab-text small"), /white-space:nowrap;overflow:hidden;text-overflow:ellipsis/);
+  // The zone caches .js for 4 hours, so the build must give the banner a new URL whenever it changes.
+  assert.match(readFileSync(new URL("../.github/scripts/build-dist.sh", site), "utf8"), /app-banner\.js\?v=\$b/);
   for (const [theme, btn] of [[".vab-light", go], [".vab-dark", darkGo]]) {
     const bar = hex(rule(theme).match(/background:(#[0-9a-f]{6})/i)[1]);
     const pill = over(rgba(btn), bar);
