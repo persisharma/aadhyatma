@@ -1,3 +1,9 @@
 # Short aliases for the smart download link. Mirrors netlify.toml.
 /download  /get/  301
 /app       /get/  301
+
+# Pandit pages moved from a place to the pandit's name (18 Dec 2026). Cloudflare only.
+/pandit/pandit-bargarh/  /pandit/satyananda-sahu/  301
+/pandit/pandit-bargarh   /pandit/satyananda-sahu/  301
+/pandit/pandit-salasar/  /pandit/ram-ji-shastri/  301
+/pandit/pandit-salasar   /pandit/ram-ji-shastri/  301

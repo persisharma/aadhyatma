@@ -89,8 +89,8 @@ The complete text of every page, in one file: https://vedansh.app/llms-full.txt
 
 [Pandit pages](https://vedansh.app/pandit/) list pandits and jyotishis by service and city. Each has a free page of their own with their services, years of practice, languages and where to meet them; families ask them directly on WhatsApp or by phone. Vedansh takes no booking, fee or commission.
 
-- [Satyananda Sahu, Bargarh, Odisha](https://vedansh.app/pandit/pandit-bargarh/): Jyotish, weddings, griha pravesh and havan. 8 years of practice. Speaks Hindi, Odia. Also online.
-- [Ram ji shastri, Salasar (Sujangarh), Rajasthan](https://vedansh.app/pandit/pandit-salasar/): Karmkand, jyotish and vastu. 5 years of practice. Speaks Hindi. Also online.
+- [Ram ji shastri, Salasar (Sujangarh), Rajasthan](https://vedansh.app/pandit/ram-ji-shastri/): Karmkand, jyotish and vastu. 5 years of practice. Speaks Hindi. Also online.
+- [Satyananda Sahu, Bargarh, Odisha](https://vedansh.app/pandit/satyananda-sahu/): Jyotish, weddings, griha pravesh and havan. 8 years of practice. Speaks Hindi, Odia. Also online.
 <!-- pandit:end -->
 
 ## Get the app

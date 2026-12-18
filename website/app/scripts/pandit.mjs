@@ -47,6 +47,11 @@ const isReal = (p) => !p.sample && !p.draft;
 const place = (p) => (p.state ? { hi: `${p.city.hi}, ${p.state.hi}`, en: `${p.city.en}, ${p.state.en}` } : p.city);
 const ROBOTS = { open: "index,follow,max-image-preview:large", shut: "noindex,nofollow" };
 const robots = (open) => `<meta name="robots" content="${open ? ROBOTS.open : ROBOTS.shut}">`;
+// A real pandit's page address is their name, from the English one: the shorter of two forms written "Full Name / Short"
+// wins, an honorific and dots go, and the words are joined by "-" ("Pt. Mohan Lal Sharma / M.L. Shastri" gives ml-shastri).
+export const slugOf = (en) => (en.split("/").map((s) => s.trim()).filter(Boolean).sort((a, b) => a.length - b.length)[0] ?? "")
+  .replace(/^(pt|pandit|acharya|dr|shri|sh)(\.\s*|\s+)/i, "").replace(/\./g, "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+  .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const pageUrl = (p) => `${SITE}/pandit/${p.slug}/`;
 // The letter on the medal when there is no photo: the first letter of the name, after the honorific.
 const markOf = (p) => p.mark || [...new Intl.Segmenter("hi", { granularity: "grapheme" }).segment(p.name.hi.replace(/^(पं\.|पंडित|आचार्य|डॉ\.|Pt\.|Pandit|Acharya|Dr\.)\s*/i, ""))][0].segment;
@@ -121,6 +126,7 @@ export function validate({ services, pandits, joinForm }) {
       if (whatsapp && !/^91[6-9]\d{9}$/.test(whatsapp)) no("whatsapp must look like 91XXXXXXXXXX");
       if (phone && !/^\+91\d{10}$/.test(phone)) no("phone must look like +91XXXXXXXXXX");
       if (!text(p.visit.address)) no("needs visit.address: where families can meet them");
+      if (p.slug.startsWith("pandit-")) no('slug is the page address: make it the pandit\'s name (slugOf(name.en)), not "pandit-" and a place');
     }
   }
   if (bad.length) throw new Error("content/pandits.json:\n  " + bad.join("\n  "));

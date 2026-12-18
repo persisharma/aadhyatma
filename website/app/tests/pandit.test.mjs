@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import vm from "node:vm";
-import { build, load, validate, waiting } from "../scripts/pandit.mjs";
+import { build, load, slugOf, validate, waiting } from "../scripts/pandit.mjs";
 
 // /pandit/ lists pandits by service; each has a branding page at /pandit/<slug>/, generated from content/pandits.json.
 // It is a public page for search once a real pandit is listed; samples (made-up people) and drafts never reach search.
@@ -208,4 +208,24 @@ test("the page's message carries the service, date and place in the language bei
   assert.equal(say("hi", "गृह प्रवेश", "2027-01-14", "पुणे"), "नमस्ते, वेदांश पर आपका पेज देखा।\nसेवा: गृह प्रवेश\nतारीख: 14 जनवरी 2027\nजगह: पुणे\nकृपया जानकारी दें।");
   assert.equal(say("en", "Griha pravesh", "2027-01-14", "Pune"), "Namaste, I saw your page on Vedansh.\nService: Griha pravesh\nDate: 14 January 2027\nPlace: Pune\nPlease tell me more.");
   assert.equal(say("hi", ""), "नमस्ते, वेदांश पर आपका पेज देखा।\nकृपया जानकारी दें।");
+});
+
+test("a real pandit's page address is their name, not the place", () => {
+  assert.equal(slugOf("Pt. Kshitij Verma"), "kshitij-verma");
+  assert.equal(slugOf("Mohan Lal Sharma / M.L. Shastri"), "ml-shastri", "the short form wins");
+  assert.equal(slugOf("Dr.Ravi Kumar"), "ravi-kumar");
+  assert.equal(slugOf("Shiv Kumar"), "shiv-kumar", "Sh at the start of a name is not an honorific");
+  assert.equal(slugOf("पं. क्षितिज"), "", "no English name, no address");
+  assert.throws(() => build(index, withReal({ slug: "pandit-varanasi" })), /slug is the page address/);
+  for (const p of pandits.filter((x) => !x.sample && !x.draft)) assert.equal(p.slug, slugOf(p.name.en), "live pages use the name");
+});
+
+test("every moved pandit address redirects to a page that exists, and the old page is gone", () => {
+  const rules = readFileSync(new URL("../../cloudflare/_redirects", import.meta.url), "utf8").split("\n")
+    .map((l) => l.trim().split(/\s+/)).filter(([from]) => from?.startsWith("/pandit/"));
+  for (const [from, to, code] of rules) {
+    assert.equal(code, "301", from);
+    assert.ok(existsSync(new URL(`../..${to}index.html`, import.meta.url)), `${from} goes to a missing page`);
+    assert.ok(!existsSync(new URL(`../..${from.replace(/\/?$/, "/")}index.html`, import.meta.url)), `${from} still has a page`);
+  }
 });

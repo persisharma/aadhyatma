@@ -11,35 +11,7 @@
   ],
   "pandits": [
     {
-      "slug": "pandit-bargarh",
-      "sample": false,
-      "consent": "2026-12-17",
-      "name": { "hi": "", "en": "Satyananda Sahu" },
-      "photo": null,
-      "title": { "hi": "ज्योतिष, विवाह, गृह प्रवेश और हवन", "en": "Jyotish, weddings, griha pravesh and havan" },
-      "city": { "hi": "बरगढ़", "en": "Bargarh" },
-      "state": { "hi": "ओडिशा", "en": "Odisha" },
-      "years": 8,
-      "languages": { "hi": "हिन्दी, ओड़िया", "en": "Hindi, Odia" },
-      "online": true,
-      "about": {
-        "hi": "पारंपरिक विधि से विवाह, गृह प्रवेश और हवन, और कुंडली व ज्योतिष परामर्श। हिन्दी और ओड़िया में बात, ऑनलाइन भी।",
-        "en": "Weddings, griha pravesh and havan the traditional way, along with kundali and jyotish consultations. In Hindi or Odia, and online too."
-      },
-      "services": [
-        { "kind": "jyotish", "name": { "hi": "ज्योतिष और कुंडली", "en": "Jyotish and kundali" }, "about": { "hi": "जन्म कुंडली देखना और ज्योतिष परामर्श।", "en": "Reading birth charts, and jyotish consultations." } },
-        { "kind": "sanskar", "name": { "hi": "विवाह और संस्कार", "en": "Weddings and sanskars" }, "about": { "hi": "विवाह और दूसरे संस्कार, शुभ मुहूर्त में, पूरी विधि से।", "en": "Weddings and other sanskars, at an auspicious muhurat, with the full rites." } },
-        { "kind": "griha", "name": { "hi": "गृह प्रवेश और वास्तु", "en": "Griha pravesh and vastu" }, "about": { "hi": "नए घर या दुकान का गृह प्रवेश, और वास्तु पर सलाह।", "en": "Griha pravesh for a new home or shop, and advice on vastu." } },
-        { "kind": "havan", "name": { "hi": "हवन और यज्ञ", "en": "Havan and yagya" }, "about": { "hi": "घर या मंदिर में हवन और यज्ञ, संकल्प के साथ।", "en": "Havans and yagyas at home or in a temple, begun with a sankalp." } }
-      ],
-      "visit": { "address": { "hi": "", "en": "Jadamunda, Bhatli - 768030" }, "hours": { "hi": "दोपहर 3 से शाम 6 बजे", "en": "3 to 6 pm" }, "map": null },
-      "know": [],
-      "photos": [],
-      "links": [],
-      "contact": { "whatsapp": "918114818656", "phone": null }
-    },
-    {
-      "slug": "pandit-salasar",
+      "slug": "ram-ji-shastri",
       "sample": false,
       "consent": "2026-12-17",
       "name": { "hi": "", "en": "Ram ji shastri" },
@@ -68,6 +40,65 @@
       "photos": [],
       "links": [{ "kind": "instagram", "url": "https://www.instagram.com/ram_ji_salasar/" }],
       "contact": { "whatsapp": "917780488264", "phone": null }
+    },
+    {
+      "slug": "satyananda-sahu",
+      "sample": false,
+      "consent": "2026-12-17",
+      "name": { "hi": "", "en": "Satyananda Sahu" },
+      "photo": null,
+      "title": { "hi": "ज्योतिष, विवाह, गृह प्रवेश और हवन", "en": "Jyotish, weddings, griha pravesh and havan" },
+      "city": { "hi": "बरगढ़", "en": "Bargarh" },
+      "state": { "hi": "ओडिशा", "en": "Odisha" },
+      "years": 8,
+      "languages": { "hi": "हिन्दी, ओड़िया", "en": "Hindi, Odia" },
+      "online": true,
+      "about": {
+        "hi": "पारंपरिक विधि से विवाह, गृह प्रवेश और हवन, और कुंडली व ज्योतिष परामर्श। हिन्दी और ओड़िया में बात, ऑनलाइन भी।",
+        "en": "Weddings, griha pravesh and havan the traditional way, along with kundali and jyotish consultations. In Hindi or Odia, and online too."
+      },
+      "services": [
+        { "kind": "jyotish", "name": { "hi": "ज्योतिष और कुंडली", "en": "Jyotish and kundali" }, "about": { "hi": "जन्म कुंडली देखना और ज्योतिष परामर्श।", "en": "Reading birth charts, and jyotish consultations." } },
+        { "kind": "sanskar", "name": { "hi": "विवाह और संस्कार", "en": "Weddings and sanskars" }, "about": { "hi": "विवाह और दूसरे संस्कार, शुभ मुहूर्त में, पूरी विधि से।", "en": "Weddings and other sanskars, at an auspicious muhurat, with the full rites." } },
+        { "kind": "griha", "name": { "hi": "गृह प्रवेश और वास्तु", "en": "Griha pravesh and vastu" }, "about": { "hi": "नए घर या दुकान का गृह प्रवेश, और वास्तु पर सलाह।", "en": "Griha pravesh for a new home or shop, and advice on vastu." } },
+        { "kind": "havan", "name": { "hi": "हवन और यज्ञ", "en": "Havan and yagya" }, "about": { "hi": "घर या मंदिर में हवन और यज्ञ, संकल्प के साथ।", "en": "Havans and yagyas at home or in a temple, begun with a sankalp." } }
+      ],
+      "visit": { "address": { "hi": "", "en": "Jadamunda, Bhatli - 768030" }, "hours": { "hi": "दोपहर 3 से शाम 6 बजे", "en": "3 to 6 pm" }, "map": null },
+      "know": [],
+      "photos": [],
+      "links": [],
+      "contact": { "whatsapp": "918114818656", "phone": null }
+    },
+    {
+      "draft": true,
+      "slug": "pandit-didwana",
+      "sample": false,
+      "consent": "2026-12-17",
+      "name": { "hi": "", "en": "" },
+      "photo": "/pandit/img/pandit-didwana.webp",
+      "title": { "hi": "अनुष्ठान, संस्कार और कर्मकांड", "en": "Anushthan, sanskar and karmkand" },
+      "city": { "hi": "डीडवाना", "en": "Didwana" },
+      "state": { "hi": "राजस्थान", "en": "Rajasthan" },
+      "years": 21,
+      "languages": { "hi": "संस्कृत, हिन्दी", "en": "Sanskrit, Hindi" },
+      "online": true,
+      "about": {
+        "hi": "सनातन वैदिक परम्परा और रामानुज (वैष्णव) सम्प्रदाय से। सकाम और निष्काम अनुष्ठान, संस्कार कर्म, और किस कामना के लिए कौन-सा अनुष्ठान ठीक रहेगा, इसकी सलाह। डीडवाना में, और ऑनलाइन भी।",
+        "en": "From the Sanatan Vedic tradition and the Ramanuja (Vaishnav) sampradaya. Sakam and nishkam anushthans, sanskar rites, and advice on which anushthan suits which wish. In Didwana, and online too."
+      },
+      "learned": { "hi": "शास्त्री, शिक्षाशास्त्री और आचार्य", "en": "Shastri, Shiksha Shastri and Acharya" },
+      "services": [
+        { "kind": "sanskar", "name": { "hi": "विवाह और संस्कार", "en": "Weddings and sanskars" }, "about": { "hi": "विवाह और दूसरे संस्कार, शुभ मुहूर्त में, पूरी विधि से।", "en": "Weddings and other sanskars, at an auspicious muhurat, with the full rites." } },
+        { "kind": "puja", "name": { "hi": "पूजा और कथा", "en": "Puja and katha" }, "about": { "hi": "घर, दुकान या मंदिर में पूजा और व्रत-कथा, विधि-विधान से।", "en": "Pujas and vrat kathas at home, at a shop or in a temple, with the full rites." } },
+        { "kind": "griha", "name": { "hi": "गृह प्रवेश और वास्तु", "en": "Griha pravesh and vastu" }, "about": { "hi": "नए घर या दुकान का गृह प्रवेश, और वास्तु पर सलाह।", "en": "Griha pravesh for a new home or shop, and advice on vastu." } },
+        { "kind": "havan", "name": { "hi": "हवन और यज्ञ", "en": "Havan and yagya" }, "about": { "hi": "घर या मंदिर में हवन और यज्ञ, संकल्प के साथ।", "en": "Havans and yagyas at home or in a temple, begun with a sankalp." } },
+        { "kind": "path", "name": { "hi": "पाठ और जप", "en": "Path and jap" }, "about": { "hi": "संकल्प के साथ पाठ और मंत्र-जप।", "en": "Recitations and mantra jap, taken up with a sankalp." } }
+      ],
+      "visit": { "address": { "hi": "", "en": "" }, "hours": null, "map": null },
+      "know": [],
+      "photos": [],
+      "links": [],
+      "contact": { "whatsapp": "", "phone": null }
     },
     {
       "slug": "vednidhi-upadhyay",
