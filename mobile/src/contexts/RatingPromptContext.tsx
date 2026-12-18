@@ -70,7 +70,7 @@ type RatingPromptContextValue = {
   promptKind: 'rating' | 'social';
   socialLinkError: boolean;
   follow: (platform: SocialPlatform) => Promise<void>;
-  confirmFollowing: (platform: SocialPlatform) => void;
+  confirmFollowing: (platform: SocialPlatform, source?: 'gallery') => void;
   /** Open the sheet from a user action (More row) — ignores the gate. */
   open: (origin?: StoreOrigin) => void;
   storeBusy: boolean;
@@ -409,11 +409,13 @@ export function RatingPromptProvider({
     finally { handoffRef.current = null; }
   }, []);
 
-  const confirmFollowing = useCallback((platform: SocialPlatform) => {
-    if (!readyRef.current || !visibleRef.current || kindRef.current !== 'social' || !socialPageUrl(platform)) return;
+  const confirmFollowing = useCallback((platform: SocialPlatform, source?: 'gallery') => {
+    if (!readyRef.current || !socialPageUrl(platform)) return;
+    if (source === 'gallery' ? visibleRef.current : (!visibleRef.current || kindRef.current !== 'social')) return;
     const current = stateRef.current;
     persist({ ...current, social: { ...current.social,
       confirmed: { ...current.social.confirmed, [platform]: true } } });
+    if (source === 'gallery') return;
     // Keep the other platform visible; only explicit confirmations end the campaign.
     const platforms: SocialPlatform[] = ['instagram', 'facebook'];
     if (platforms.every((p) => !socialPageUrl(p) || stateRef.current.social.confirmed[p])) {

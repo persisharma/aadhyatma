@@ -1,14 +1,20 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React from 'react';
-import { AppState, Alert, Linking, StyleSheet, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent, type AppStateStatus } from 'react-native';
+import { AppState, Alert, Linking, StyleSheet, Text, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent, type AppStateStatus } from 'react-native';
 import TestRenderer, { act } from 'react-test-renderer';
 
+import Screen from '@/screens/SocialGalleryScreen';
 import HomeInstagramUpdate from '@/components/home/HomeInstagramUpdate';
 import { ENGAGEMENT_PROMPTS, newSocialPromptState } from '@/data/engagementPrompts';
 import type { Lang } from '@/data/gita/language';
+import { FACEBOOK_REELS_URL, facebookWatchUrl } from '@/social/homeWatchLinks';
 import { createHomeSocialTracker } from '@/social/homeSocialTracker';
 import { getVisibleInstagramItem, type InstagramSnapshot } from '@/social/instagramFeedContract';
 
+const mockEmit = jest.fn();
+const mockConfirm = jest.fn();
+const mockGallery = jest.fn();
+jest.mock('@/analytics/eventBus', () => ({ emitEvent: (...args: unknown[]) => mockEmit(...args) }));
 let mockLang: Lang = 'en';
 let mockFocused = true;
 let mockSocial = newSocialPromptState();
@@ -17,7 +23,7 @@ jest.mock('expo/virtual/env', () => ({
 }));
 jest.mock('@/data/gita/language', () => ({ useGitaLanguage: () => ({ lang: mockLang }) }));
 jest.mock('@/contexts/RatingPromptContext', () => ({
-  useRatingPrompt: () => ({ state: { social: mockSocial } }),
+  useRatingPrompt: () => ({ state: { social: mockSocial }, confirmFollowing: mockConfirm }),
 }));
 jest.mock('@react-navigation/native', () => ({ useIsFocused: () => mockFocused }));
 jest.mock('@/utils/runWhenIdle', () => ({
@@ -37,6 +43,7 @@ const first: NonNullable<InstagramSnapshot['item']> = {
   thumbnailUrl: 'https://scontent.cdninstagram.com/thumb.jpg',
   kind: 'reel',
   publicSince: NOW - HOUR,
+  title: 'लक्ष्मण 14 साल क्यों नहीं सोए?',
 };
 const second: NonNullable<InstagramSnapshot['item']> = {
   id: '18',
@@ -66,7 +73,7 @@ function scroll(y: number) {
 }
 async function mount() {
   tracker = createHomeSocialTracker(recorded);
-  await act(async () => { tree = TestRenderer.create(<HomeInstagramUpdate tracker={tracker} day="2026-12-13" />); });
+  await act(async () => { tree = TestRenderer.create(<HomeInstagramUpdate onGallery={mockGallery} tracker={tracker} day="2026-12-13" />); });
 }
 
 async function unmount() {
@@ -80,6 +87,10 @@ function found(id: string) {
 
 function control(id: string) {
   return found(id).find(node => typeof node.props.onPress === 'function')!;
+}
+
+function shown() {
+  return tree?.root.findAllByType(Text).map(node => [node.props.children].flat(Infinity).join('')) ?? [];
 }
 
 async function tick(ms: number) {
@@ -97,10 +108,18 @@ beforeEach(async () => {
   global.fetch = testFetch.mockReset().mockImplementation(async () => feed(first));
   openUrl.mockReset().mockResolvedValue(undefined);
   alert.mockClear();
+  mockGallery.mockClear();
+  mockEmit.mockClear();
+  mockConfirm.mockClear();
   AppState.currentState = 'active';
+  const callbacks = new Set<(status: AppStateStatus) => void>();
+  notifyAppState = status => {
+    AppState.currentState = status;
+    callbacks.forEach(callback => callback(status));
+  };
   jest.spyOn(AppState, 'addEventListener').mockImplementation((_type, handler) => {
-    notifyAppState = handler;
-    return { remove: jest.fn() };
+    callbacks.add(handler);
+    return { remove: () => { callbacks.delete(handler); } };
   });
 });
 
@@ -120,7 +139,7 @@ afterAll(() => {
 
 test('dismiss and relaunch hide the same media; the next ID returns as a post', async () => {
   await mount();
-  expect(control('home-instagram-open').props.accessibilityLabel).toContain('Watch reel');
+  expect(shown().slice(0, 2)).toEqual(["Today's story", first.title]);
   await act(async () => control('home-instagram-dismiss').props.onPress());
   expect(found('home-instagram-open')).toHaveLength(0);
   expect(openUrl).not.toHaveBeenCalled();
@@ -129,10 +148,11 @@ test('dismiss and relaunch hide the same media; the next ID returns as a post', 
   expect(found('home-instagram-open')).toHaveLength(0);
   testFetch.mockImplementation(async () => feed(second));
   await tick(5 * 60 * 1000);
-  expect(control('home-instagram-open').props.accessibilityLabel).toContain('View post');
+  expect(shown()[0]).toBe("Today's post");
+  expect(shown().join(' ')).not.toMatch(/story|सोए|ago/);
 });
 
-test('links the exact media and marks it seen only after a successful handoff', async () => {
+test('links the exact media and keeps it available after a successful handoff', async () => {
   openUrl.mockRejectedValueOnce(new Error('open failed'));
   await mount();
   await act(async () => control('home-instagram-open').props.onPress());
@@ -140,10 +160,55 @@ test('links the exact media and marks it seen only after a successful handoff', 
   expect(alert).toHaveBeenCalled();
   expect(control('home-instagram-open')).toBeDefined();
   await act(async () => control('home-instagram-open').props.onPress());
-  expect(found('home-instagram-open')).toHaveLength(0);
+  expect(control('home-instagram-open')).toBeDefined();
   await unmount();
   await mount();
-  expect(found('home-instagram-open')).toHaveLength(0);
+  expect(control('home-instagram-open')).toBeDefined();
+});
+
+test('each watch button hands off to its own platform and neither marks the item seen', async () => {
+  openUrl.mockRejectedValueOnce(new Error('open failed'));
+  await mount();
+  expect(control('home-watch-instagram').props.accessibilityLabel).toBe("Today's story. Watch on Instagram");
+  expect(control('home-watch-facebook').props.accessibilityLabel).toBe("Today's story. Watch on Facebook");
+  await act(async () => control('home-watch-facebook').props.onPress());
+  expect(openUrl).toHaveBeenLastCalledWith(FACEBOOK_REELS_URL);
+  expect(alert).toHaveBeenCalledWith('Facebook', expect.stringContaining('Try again'));
+  expect(control('home-watch-facebook')).toBeDefined();
+  await act(async () => control('home-watch-facebook').props.onPress());
+  expect(control('home-instagram-open')).toBeDefined();
+  await unmount();
+  await mount();
+  expect(control('home-instagram-open')).toBeDefined();
+
+  testFetch.mockImplementation(async () => feed(second));
+  await tick(5 * 60 * 1000);
+  await act(async () => control('home-watch-facebook').props.onPress());
+  expect(openUrl).toHaveBeenLastCalledWith(facebookPage);
+  await unmount();
+  await AsyncStorage.clear();
+  testFetch.mockImplementation(async () => feed(first));
+  await mount();
+  await act(async () => control('home-watch-instagram').props.onPress());
+  expect(openUrl).toHaveBeenLastCalledWith(first.permalink);
+  expect(control('home-instagram-open')).toBeDefined();
+});
+
+test('the Facebook watch button follows the page link: reels tab, page, or no button', () => {
+  expect(facebookWatchUrl('reel')).toBe(FACEBOOK_REELS_URL);
+  expect(new URL(FACEBOOK_REELS_URL).searchParams.get('sk')).toBe('reels_tab');
+  expect(facebookWatchUrl('post')).toBe(facebookPage);
+  expect(facebookWatchUrl('reel', 'https://example.org/reels')).toBe(facebookPage);
+  expect(facebookWatchUrl('reel', null)).toBe(facebookPage);
+  ENGAGEMENT_PROMPTS.facebookUrl = null;
+  expect(facebookWatchUrl('reel')).toBeNull();
+});
+
+test('without a Facebook page the card offers Instagram alone', async () => {
+  ENGAGEMENT_PROMPTS.facebookUrl = null;
+  await mount();
+  expect(control('home-watch-instagram')).toBeDefined();
+  expect(found('home-watch-facebook')).toHaveLength(0);
 });
 
 test('separate profile links keep the card and both unconfirmed actions available', async () => {
@@ -161,15 +226,15 @@ test('separate profile links keep the card and both unconfirmed actions availabl
   expect(control('home-follow-facebook')).toBeDefined();
   await act(async () => control('home-instagram-open').props.onPress());
   expect(openUrl).toHaveBeenNthCalledWith(3, first.permalink);
-  expect(found('home-instagram-update')).toHaveLength(0);
+  expect(control('home-instagram-open')).toBeDefined();
 });
 
 test('fits the media in a shorter row and keeps both follow targets at least 44dp tall', async () => {
   await mount();
   const styleFor = (id: string) => StyleSheet.flatten(control(id).props.style({ pressed: false }));
   expect(styleFor('home-instagram-open').minHeight).toBe(48);
-  for (const platform of ['instagram', 'facebook']) {
-    const style = styleFor(`home-follow-${platform}`);
+  for (const id of ['home-watch-instagram', 'home-watch-facebook', 'home-follow-instagram', 'home-follow-facebook']) {
+    const style = styleFor(id);
     expect(style.minHeight).toBeGreaterThanOrEqual(44);
     expect(style.flex).toBe(1);
   }
@@ -238,19 +303,44 @@ test('a cold start waits for the switch check and preserves dismissed IDs across
   expect(testFetch).toHaveBeenCalledTimes(4);
 });
 
-test('offline visibility ends five minutes after the last successful check even across restarts', async () => {
+test('an offline restart ignores a recent snapshot left by an older app', async () => {
+  await AsyncStorage.setItem('vedansh:home-instagram:v1:snapshot', JSON.stringify({
+    checkedAt: NOW, snapshot: { version: 1, verifiedAt: NOW, item: first },
+  }));
+  testFetch.mockRejectedValueOnce(new Error('offline'));
   await mount();
-  await unmount();
-  testFetch.mockRejectedValue(new Error('offline'));
-  await mount();
+  expect(tree?.toJSON()).toBeNull();
+  expect(alert).not.toHaveBeenCalled();
+  await tick(5 * 60 * 1000);
   expect(control('home-instagram-open')).toBeDefined();
-  await tick(5 * 60 * 1000 - 1);
-  expect(control('home-instagram-open')).toBeDefined();
-  await tick(1);
-  expect(found('home-instagram-open')).toHaveLength(0);
-  await unmount();
+  expect(testFetch.mock.calls[1][1]).toEqual({ signal: expect.anything() });
+});
+
+test.each([
+  ['network', async () => { throw new Error('offline'); }],
+  ['service', async () => ({ ...feed(first), ok: false, status: 503 })],
+  ['invalid JSON', async () => ({ ...feed(first), text: async () => '{' })],
+  ['invalid media', async () => feed({ ...first, permalink: 'https://example.org' })],
+  ['future timestamp', async () => feed(first, NOW + HOUR)],
+  ['older snapshot', async () => feed(first, NOW - 1)],
+] as const)('%s failure removes the whole card immediately and silently, then retries', async (_, failure) => {
   await mount();
-  expect(found('home-instagram-open')).toHaveLength(0);
+  expect(control('home-watch-facebook')).toBeDefined();
+  testFetch.mockImplementationOnce(failure);
+  await tick(5 * 60 * 1000 - 8000);
+  expect(tree?.toJSON()).toBeNull();
+  expect(alert).not.toHaveBeenCalled();
+  await tick(5 * 60 * 1000);
+  expect(control('home-watch-facebook')).toBeDefined();
+});
+
+test('returning from background rechecks the feed before showing anything', async () => {
+  await mount();
+  await act(async () => notifyAppState('background'));
+  testFetch.mockRejectedValueOnce(new Error('offline'));
+  await act(async () => notifyAppState('active'));
+  expect(tree?.toJSON()).toBeNull();
+  expect(testFetch).toHaveBeenCalledTimes(2);
 });
 
 test('a slow refresh keeps the row stable until the switch expires and cannot extend it offline', async () => {
@@ -291,7 +381,7 @@ test('foreground refresh cancels background work and does not apply a stale resp
   testFetch.mockImplementation(async () => feed(second));
   await act(async () => notifyAppState('active'));
   await act(async () => respond(feed(first)));
-  expect(control('home-instagram-open').props.accessibilityLabel).toContain('View post');
+  expect(shown()).toContain("Today's post");
 });
 
 test('a timed-out request can retry on the next interval', async () => {
@@ -315,16 +405,23 @@ test('an image load failure keeps the link available with an Instagram icon', as
 });
 
 test.each([
-  ['hi', 'रील देखें', 'छिपाएँ', 'पर फ़ॉलो करें'], ['en', 'Watch reel', 'Dismiss', 'Follow on'],
-  ['gu', 'રીલ જુઓ', 'છુપાવો', 'પર ફૉલો કરો'], ['kn', 'ರೀಲ್ ನೋಡಿ', 'ಮರೆಮಾಡಿ', 'ನಲ್ಲಿ ಫಾಲೋ ಮಾಡಿ'],
-  ['mr', 'रील पाहा', 'लपवा', 'वर फॉलो करा'], ['te', 'రీల్ చూడండి', 'దాచండి', 'ఫాలో చేయండి'],
-] as const)('localizes the %s media and profile controls', async (lang, action, dismiss, follow) => {
+  ['hi', 'आज की कथा', 'पर देखें', 'यह अपडेट छिपाएँ', 'पर फ़ॉलो करें'],
+  ['en', "Today's story", 'Watch on', 'Dismiss this update', 'Follow on'],
+  ['gu', 'આજની કથા', 'પર જુઓ', 'આ અપડેટ છુપાવો', 'પર ફૉલો કરો'],
+  ['kn', 'ಇಂದಿನ ಕಥೆ', 'ನಲ್ಲಿ ನೋಡಿ', 'ಈ ಅಪ್‌ಡೇಟ್ ಮರೆಮಾಡಿ', 'ನಲ್ಲಿ ಫಾಲೋ ಮಾಡಿ'],
+  ['mr', 'आजची कथा', 'वर पाहा', 'हे अपडेट लपवा', 'वर फॉलो करा'],
+  ['te', 'నేటి కథ', 'లో చూడండి', 'ఈ అప్‌డేట్‌ను దాచండి', 'ఫాలో చేయండి'],
+] as const)('localizes the %s card without naming one platform in its title', async (lang, label, watch, dismiss, follow) => {
   mockLang = lang;
   await mount();
-  expect(control('home-instagram-open').props.accessibilityLabel).toContain(action);
-  expect(control('home-instagram-dismiss').props.accessibilityLabel).toContain(dismiss);
-  expect(control('home-follow-instagram').props.accessibilityLabel).toContain(follow);
-  expect(control('home-follow-facebook').props.accessibilityLabel).toContain(follow);
+  const [heading, title] = shown();
+  expect(heading).toBe(label);
+  expect(title).toBe(first.title);
+  expect(control('home-instagram-dismiss').props.accessibilityLabel).toBe(dismiss);
+  for (const platform of ['instagram', 'facebook']) {
+    expect(control(`home-watch-${platform}`).props.accessibilityLabel).toContain(watch);
+    expect(control(`home-follow-${platform}`).props.accessibilityLabel).toContain(follow);
+  }
 });
 
 test('an item hits its own 48-hour boundary even when freshly synced', () => {
@@ -345,6 +442,9 @@ test('tracks real viewport exposure, deduplicates refresh and counts the footer 
   scroll(200);
   expect(recorded).toHaveBeenCalledTimes(1);
   await act(async () => notifyAppState('active'));
+  // The fresh response mounts the row again with new layout measurements.
+  tracker.onCard(layout(600, 100));
+  tracker.onFooter(layout(56, 44));
   scroll(200);
   await tick(5 * 60 * 1000);
   expect(recorded.mock.calls.flat()).toEqual(['banner_view', 'instagram_view', 'facebook_view']);
@@ -363,10 +463,12 @@ test('counts only offered buttons and separates attempts, failed links, handoffs
   openUrl.mockRejectedValueOnce(new Error('unavailable'));
   await act(async () => control('home-follow-facebook').props.onPress());
   await act(async () => control('home-follow-facebook').props.onPress());
-  await act(async () => control('home-instagram-open').props.onPress());
+  openUrl.mockRejectedValueOnce(new Error('unavailable'));
+  await act(async () => control('home-watch-facebook').props.onPress());
+  await act(async () => control('home-watch-instagram').props.onPress());
   expect(recorded.mock.calls.flat()).toEqual([
     'banner_view', 'facebook_view', 'facebook_tap', 'facebook_failed',
-    'facebook_tap', 'facebook_opened', 'media_tap', 'media_opened',
+    'facebook_tap', 'facebook_opened', 'facebook_media_tap', 'facebook_media_failed', 'media_tap', 'media_opened',
   ]);
 });
 
@@ -380,4 +482,161 @@ test('accessibility taps before layout count one view, and a new item can earn a
   expect(recorded.mock.calls.flat()).toEqual([
     'banner_view', 'instagram_view', 'instagram_tap', 'instagram_opened', 'dismiss', 'banner_view', 'dismiss',
   ]);
+});
+
+const gallery = (items = [first, second]) => ({
+  status: 200, headers: { get: () => null },
+  text: async () => JSON.stringify({ version: 2, verifiedAt: Date.now(), page: 0, items, more: false, truncated: false }),
+});
+
+test('a missing gallery route uses the verified latest item in-app until the full feed arrives', async () => {
+  testFetch.mockImplementation(async (url: string) => url.endsWith('?gallery=0') ? { status: 404 } : feed(first));
+  await mount();
+  expect(testFetch.mock.calls[1][0]).toBe('https://cdn.example.test/mobile/social/instagram-latest.json');
+  expect(testFetch.mock.calls[1][1].signal).toBe(testFetch.mock.calls[0][1].signal);
+  await act(async () => control('home-instagram-open').props.onPress());
+  expect(mockGallery).toHaveBeenCalledTimes(1);
+  expect(openUrl).not.toHaveBeenCalled();
+  await unmount();
+  const props = { route: { name: 'SocialGallery', key: 'gallery' }, navigation: { goBack: jest.fn() } };
+  await act(async () => { tree = TestRenderer.create(<Screen {...(props as unknown as React.ComponentProps<typeof Screen>)} />); });
+  expect(control('gallery-media-17')).toBeDefined();
+  expect(control('gallery-follow-facebook')).toBeDefined();
+  expect(control('gallery-follow-instagram')).toBeDefined();
+  expect(control('gallery-next')).toBeDefined();
+  await unmount();
+  await mount();
+  expect(control('home-instagram-open')).toBeDefined();
+  expect(shown().join(' ')).not.toContain('New');
+  testFetch.mockImplementation(async () => gallery([second]));
+  await tick(300000);
+  expect(shown().join(' ')).toContain('New');
+});
+
+test.each([204, 403, 500, 503])('a %i gallery response never tries the legacy endpoint', async status => {
+  testFetch.mockResolvedValueOnce({ status });
+  await mount();
+  expect(testFetch).toHaveBeenCalledTimes(1);
+  expect(found('home-instagram-open')).toHaveLength(0);
+});
+
+test('a missing gallery does not revive disabled, empty, expired or stale legacy entries', async () => {
+  for (const response of [{ status: 204 }, feed(null), feed({ ...first, publicSince: NOW - 48 * HOUR }),
+    feed({ ...first, publicSince: NOW - 3 * HOUR }, NOW - 2 * HOUR)]) {
+    testFetch.mockResolvedValueOnce({ status: 404 }).mockResolvedValueOnce(response);
+    await mount();
+    expect(found('home-instagram-open')).toHaveLength(0);
+    await unmount();
+  }
+});
+
+test('gallery entry opens internally, stays through restart and ages only the new indicator', async () => {
+  testFetch.mockImplementation(async () => gallery());
+  await mount();
+  expect(testFetch.mock.calls[0][0]).toMatch(/gallery=0$/);
+  expect(shown().join(' ')).toContain('New');
+  await act(async () => control('home-instagram-open').props.onPress());
+  expect(mockGallery).toHaveBeenCalledTimes(1);
+  expect(recorded).toHaveBeenCalledWith('gallery_tap');
+  expect(openUrl).not.toHaveBeenCalled();
+  expect(shown().join(' ')).not.toContain('New');
+  await unmount();
+  await mount();
+  expect(control('home-instagram-open')).toBeDefined();
+  expect(shown().join(' ')).not.toContain('New');
+  testFetch.mockImplementation(async () => gallery([{ ...first, id: '20', publicSince: NOW - 99 * HOUR }]));
+  await tick(300000);
+  expect(control('home-instagram-open')).toBeDefined();
+  expect(shown().join(' ')).not.toContain('New');
+});
+
+test.each(['reported_new', 'reported_existing', 'later'])('only a successful profile return can produce %s', async answer => {
+  testFetch.mockImplementation(async () => gallery());
+  await mount();
+  await act(async () => control('home-follow-facebook').props.onPress());
+  expect(openUrl).toHaveBeenCalledWith(facebookPage);
+  expect(found('social-' + answer)).toHaveLength(0);
+  await act(async () => notifyAppState('background'));
+  await act(async () => notifyAppState('active'));
+  await act(async () => control('social-' + answer).props.onPress());
+  expect(mockEmit).toHaveBeenCalledWith('home_social', { screen: 'Home', tab: 'home', params: { action: 'facebook_' + answer } });
+  expect(mockConfirm).toHaveBeenCalledTimes(answer === 'later' ? 0 : 1);
+  expect(control('home-instagram-open')).toBeDefined();
+});
+
+test('gallery filters, retries, links only the selected item and records voluntary answers against the gallery', async () => {
+
+  testFetch.mockRejectedValueOnce(new Error('offline')).mockImplementation(async () => gallery());
+  await act(async () => { tree = TestRenderer.create(<Screen {...({ route: { name: 'SocialGallery', key: 'gallery' }, navigation: { goBack: jest.fn() } } as unknown as React.ComponentProps<typeof Screen>)} />); });
+  await act(async () => control('gallery-next').props.onPress());
+  expect(control('gallery-media-17')).toBeDefined();
+  await act(async () => control('gallery-filter-post').props.onPress());
+  expect(found('gallery-media-17')).toHaveLength(0);
+  await act(async () => control('gallery-media-18').props.onPress());
+  expect(openUrl).toHaveBeenCalledWith(second.permalink);
+  await act(async () => control('gallery-follow-instagram').props.onPress());
+  await act(async () => notifyAppState('background'));
+  await act(async () => notifyAppState('active'));
+  expect(found('social-return').length).toBeGreaterThan(0);
+  expect(found('gallery-follow-instagram')).toHaveLength(0);
+  expect(control('gallery-media-18')).toBeDefined();
+  await act(async () => control('social-reported_new').props.onPress());
+  expect(control('gallery-follow-facebook')).toBeDefined();
+  const events = mockEmit.mock.calls.map(([, event]) => [event.screen, event.params.action]);
+  expect(events).toContainEqual(['SocialGallery', 'instagram_reported_new']);
+  expect(events).toContainEqual(['SocialGallery', 'media_opened']);
+  expect(events.filter(([, action]) => action === 'gallery_view')).toHaveLength(1);
+  expect(JSON.stringify(events)).not.toContain('https');
+});
+
+test.each(['hi','en','gu','kn','mr','te'] as const)('gallery in %s keeps both profile controls after confirmation', async language => {
+  mockLang = language;
+  mockSocial.confirmed = { facebook: true };
+  testFetch.mockImplementation(async () => gallery());
+  await mount();
+  expect(control('home-follow-facebook').props.accessibilityLabel).toBe('Facebook');
+  expect(control('home-follow-instagram').props.accessibilityLabel).toContain('Instagram');
+  await act(async () => control('home-follow-facebook').props.onPress());
+  await act(async () => notifyAppState('background'));
+  await act(async () => notifyAppState('active'));
+  expect(found('social-reported_new')).toHaveLength(0);
+  expect(mockEmit).not.toHaveBeenCalled();
+  expect(openUrl).toHaveBeenCalledWith(facebookPage);
+});
+
+test('failed profile launch cannot be credited on a later foreground event', async () => {
+  testFetch.mockImplementation(async () => gallery());
+  openUrl.mockRejectedValueOnce(new Error('blocked'));
+  await mount();
+  await act(async () => control('home-follow-instagram').props.onPress());
+  await act(async () => notifyAppState('background'));
+  await act(async () => notifyAppState('active'));
+  expect(found('social-reported_new')).toHaveLength(0);
+  expect(mockConfirm).not.toHaveBeenCalled();
+  expect(mockEmit.mock.calls.map(([, e]) => e.params.action)).toEqual(['instagram_failed']);
+});
+
+
+test.each([
+  ['hi', 'भक्ति के रंग'], ['en', 'Colours of devotion'], ['gu', 'ભક્તિના રંગો'],
+  ['kn', 'ಭಕ್ತಿಯ ಬಣ್ಣಗಳು'], ['mr', 'भक्तीचे रंग'], ['te', 'భక్తి రంగులు'],
+] as const)('the %s gallery keeps the profile controls outside the scrolling grid', async (language, title) => {
+  mockLang = language;
+  testFetch.mockImplementation(async () => gallery());
+  await mount();
+  expect(shown()).toContain(title);
+  await unmount();
+  const props = { route: { name: 'SocialGallery', key: 'gallery' }, navigation: { goBack: jest.fn() } };
+  await act(async () => { tree = TestRenderer.create(<Screen {...(props as unknown as React.ComponentProps<typeof Screen>)} />); });
+  const grid = found('gallery-grid')[0];
+  const footer = found('gallery-footer')[0];
+  expect(grid.findAll(n => n.props.testID === 'gallery-footer')).toHaveLength(0);
+  for (const platform of ['instagram', 'facebook']) {
+    expect(footer.findAll(n => n.props.testID === 'gallery-follow-' + platform).length).toBeGreaterThan(0);
+  }
+  if (language === 'hi') expect(shown()).toContain('रोज़ नई कथाओं के लिए हमसे जुड़ें');
+  await act(async () => control('gallery-filter-reel').props.onPress());
+  expect(control('gallery-media-17')).toBeDefined();
+  expect(found('gallery-media-18')).toHaveLength(0);
+  expect(found('gallery-footer')[0]).toBe(footer);
 });

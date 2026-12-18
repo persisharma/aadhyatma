@@ -101,6 +101,7 @@ export type HomeStackParamList = VidhiStackParamList & DaanStackParamList & Bhaj
    */
   Search: { seed?: { type: AskEntityType; id: string }; initialQuery?: string } | undefined;
   Rashifal: { rashiIndex?: number } | undefined;
+  SocialGallery: undefined;
   ReadingLibrary: { features?: boolean } | undefined;
   Wishlist: { returnTab?: WishlistReturnTab } | undefined;
   CategoryList: { categoryId: ContentCategory; practice?: boolean };

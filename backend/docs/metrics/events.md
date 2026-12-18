@@ -95,22 +95,27 @@ only so future contact-capture is an additive change.
 ## Home social banner
 
 The `home_social` event uses the existing batched endpoint, anonymous install ID,
-`screen=Home`, `tab=home` and a single fixed `action`. Deploy the server allowlist
+`screen=Home` or `screen=SocialGallery`, `tab=home` and a single fixed `action`. Deploy the server allowlist
 before shipping the client. An older server skips the new event. No migration,
 third-party analytics SDK, new account permission or per-device Meta call is needed.
 
 | Action | Meaning |
 | --- | --- |
+| `gallery_tap`, `gallery_view` | Home entry activation and first successful gallery display respectively. |
+| `instagram_reported_new`, `facebook_reported_new` | Explicit “Just followed” after an accepted profile handoff and foreground return. |
+| Platform suffixes `_reported_existing`, `_later` | Existing follower or postponed answer, excluded from self-reported new follows. |
 | `banner_view` | At least half the card or its footer entered the focused, foreground Home viewport, or a control was activated. |
 | `instagram_view`, `facebook_view` | At least half the shared footer was visible and that button was offered, or the button was activated. |
-| `instagram_tap`, `facebook_tap`, `media_tap` | An accepted tap on a profile or the exact media link. |
-| Same three prefixes with `_opened` or `_failed` | The OS accepted or rejected the URL handoff. |
+| `instagram_tap`, `facebook_tap` | An accepted tap on a Follow link. |
+| `media_tap`, `facebook_media_tap` | An accepted tap to watch today's item: `media` opens the exact Instagram post or reel, `facebook_media` opens the Facebook page (its Reels tab for a reel). |
+| Same four prefixes with `_opened` or `_failed` | The OS accepted or rejected the URL handoff. |
 | `dismiss` | The close control was activated. |
 
 The client deduplicates views while the same item and local day remain on Home.
 Layout is a proxy for exposure. It cannot detect overlays or attention. The
-development fixture is excluded. No URL, media ID, handle, profile, follow
-confirmation or message is sent. A successful handoff does not establish a follow.
+development fixture is excluded. The client sends the response category only. It omits the URL, media ID, handle and social account identity.
+Report distinct installs per surface and response date. Someone can visit both surfaces, so never sum their counts.
+A matched-day estimate covers the combined feature and is directional. A successful handoff does not establish a follow.
 
 ### Run the report
 

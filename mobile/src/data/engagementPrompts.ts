@@ -32,7 +32,10 @@ export function socialFollowLabel(lang: Lang, platform: SocialPlatform): string 
 
 /** HTTPS opens the installed app or browser, without new native scheme queries. */
 export function socialPageUrl(platform: SocialPlatform): string | null {
-  const raw = platform === 'instagram' ? ENGAGEMENT_PROMPTS.instagramUrl : ENGAGEMENT_PROMPTS.facebookUrl;
+  return safeSocialUrl(platform, platform === 'instagram' ? ENGAGEMENT_PROMPTS.instagramUrl : ENGAGEMENT_PROMPTS.facebookUrl);
+}
+
+export function safeSocialUrl(platform: SocialPlatform, raw: string | null): string | null {
   if (!raw) return null;
   const hosts = platform === 'instagram' ? ['instagram.com', 'www.instagram.com']
     : ['facebook.com', 'www.facebook.com', 'm.facebook.com'];

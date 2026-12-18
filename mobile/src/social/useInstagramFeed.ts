@@ -4,9 +4,8 @@ import React from 'react';
 import { AppState } from 'react-native';
 
 import {
-  getVisibleInstagramItem,
+  getVisibleInstagramItem, GALLERY_MAX_BYTES, parseGalleryPage, type GalleryPage, INSTAGRAM_FEED_MAX_AGE_MS,
   instagramExpiry,
-  isInstagramTimestamp,
   INSTAGRAM_FEED_CLOCK_SKEW_MS,
   INSTAGRAM_FEED_MAX_BYTES,
   INSTAGRAM_FEED_PATH,
@@ -31,47 +30,71 @@ export const INSTAGRAM_FEED_ENABLED = !!FEED_URL || E2E_FIXTURE;
 
 const STORAGE_NAMESPACE = E2E_FIXTURE ? STORAGE_PREFIX + ':fixture' : STORAGE_PREFIX;
 const SEEN_KEY = STORAGE_NAMESPACE + ':seen';
-const SNAPSHOT_KEY = STORAGE_NAMESPACE + ':snapshot';
 
-// Media can stay verified for two hours, but permission to display it lasts
-// only until the next switch check. Never renew that permission from disk.
-type CheckedSnapshot = InstagramSnapshot & { checkedAt: number };
+// Only a successful check in this Home session can authorize display.
+// Older versions saved snapshots on disk. Never hydrate those, even offline.
+type Feed = InstagramSnapshot & { gallery?: boolean; legacyExpiry?: number };
+export type DisplayPage = GalleryPage & { legacyExpiry?: number };
+type CheckedSnapshot = Feed & { checkedAt: number };
 
-function readCachedSnapshot(raw: string | null, now: number): CheckedSnapshot | undefined {
-  if (!raw || raw.length > INSTAGRAM_FEED_MAX_BYTES + 64) return undefined;
-  try {
-    const { checkedAt, snapshot } = JSON.parse(raw);
-    if (!isInstagramTimestamp(checkedAt) || checkedAt > now || now - checkedAt >= REFRESH_MS) return undefined;
-    const parsed = parseInstagramSnapshot(JSON.stringify(snapshot));
-    if (parsed && parsed.verifiedAt <= now + INSTAGRAM_FEED_CLOCK_SKEW_MS) return { ...parsed, checkedAt };
-  } catch {
-    // Ignore an unreadable or legacy cache entry.
+// The first Worker deployment matches the bare URL but returns the website's 404
+// for query strings. Only bridge that case. Never retry a hidden or failed feed.
+async function readPage(page: number, signal: AbortSignal): Promise<DisplayPage | InstagramSnapshot | null> {
+  if (!FEED_URL) throw new Error('Gallery disabled');
+  let response = await fetch(FEED_URL + '?gallery=' + page, { signal });
+  const bare = page === 0 && response.status === 404;
+  if (bare && !signal.aborted) response = await fetch(FEED_URL, { signal });
+  if (response.status === 204) return null;
+  const limit = bare ? INSTAGRAM_FEED_MAX_BYTES : GALLERY_MAX_BYTES;
+  if (response.status !== 200 || Number(response.headers.get('content-length')) > limit) {
+    throw new Error('Gallery unavailable');
   }
+  const raw = await response.text();
+  const now = Date.now();
+  const result = !bare && parseGalleryPage(raw, page, now);
+  if (result) return result;
+  const snapshot = page === 0 && parseInstagramSnapshot(raw);
+  if (!snapshot || snapshot.verifiedAt > now + INSTAGRAM_FEED_CLOCK_SKEW_MS) throw new Error('Invalid gallery');
+  if (!bare) return snapshot;
+  const item = getVisibleInstagramItem(snapshot, new Map(), now);
+  if (!item) return null;
+  // Keep the old freshness deadline and offer the full profile below the tile.
+  return { version: 2, page: 0, verifiedAt: snapshot.verifiedAt, items: [item],
+    more: false, truncated: true, legacyExpiry: instagramExpiry(snapshot) };
 }
 
-async function fetchInstagramSnapshot(signal: AbortSignal): Promise<InstagramSnapshot | null> {
+export async function loadGalleryPage(page: number, signal: AbortSignal): Promise<DisplayPage> {
+  if (E2E_FIXTURE) {
+    const fixture = await fetchInstagramSnapshot(signal);
+    return { version: 2, page, verifiedAt: Date.now(), items: fixture?.item ? [fixture.item] : [], more: false, truncated: false };
+  }
+  const result = await readPage(page, signal);
+  if (result?.version !== 2) throw new Error('Gallery unavailable');
+  return result;
+}
+
+async function fetchInstagramSnapshot(signal: AbortSignal): Promise<Feed | null> {
   if (E2E_FIXTURE) {
     const now = Date.now();
     return {
-      version: 1,
+      version: 1, gallery: true,
       verifiedAt: now,
       item: {
         id: '1', kind: 'reel', permalink: 'https://www.instagram.com/reel/VedanshTest/',
         publicSince: now - 60 * 60 * 1000,
+        title: 'लक्ष्मण 14 साल क्यों नहीं सोए?',
       },
     };
   }
-  if (!FEED_URL) throw new Error('Instagram feed is disabled');
-  const response = await fetch(FEED_URL, { signal });
-  if (response.status === 204) return null;
-  if (!response.ok || Number(response.headers.get('content-length')) > INSTAGRAM_FEED_MAX_BYTES) {
-    throw new Error('Instagram feed response failed validation');
-  }
-  const parsed = parseInstagramSnapshot(await response.text());
-  if (!parsed || parsed.verifiedAt > Date.now() + INSTAGRAM_FEED_CLOCK_SKEW_MS) {
-    throw new Error('Instagram feed snapshot failed validation');
-  }
-  return parsed;
+  const page = await readPage(0, signal);
+  if (page?.version !== 2) return page;
+  return { version: 1, verifiedAt: page.verifiedAt, item: page.items[0] ?? null,
+    gallery: true, legacyExpiry: page.legacyExpiry };
+}
+
+function expiresAt(snapshot: Feed) {
+  if (!snapshot.gallery) return instagramExpiry(snapshot);
+  return snapshot.legacyExpiry ?? snapshot.verifiedAt + INSTAGRAM_FEED_MAX_AGE_MS;
 }
 
 export function useInstagramFeed() {
@@ -81,9 +104,8 @@ export function useInstagramFeed() {
   const [seen, setSeen] = React.useState<ReadonlyMap<string, number>>(new Map());
   const [now, setNow] = React.useState(Date.now);
   const hydrated = React.useRef(false);
-  const currentSnapshot = React.useRef<CheckedSnapshot | undefined>(undefined);
+  const latestVerification = React.useRef(0);
   const currentSeen = React.useRef(new Map<string, number>());
-  const nextRefresh = React.useRef(0);
 
   React.useEffect(() => {
     const subscription = AppState.addEventListener('change', state => setForeground(state === 'active'));
@@ -91,7 +113,10 @@ export function useInstagramFeed() {
   }, []);
 
   React.useEffect(() => {
-    if (!focused || !foreground) return;
+    if (!focused || !foreground) {
+      setSnapshot(undefined);
+      return;
+    }
     let stopped = false;
     let request: AbortController | undefined;
     let timeout: ReturnType<typeof setTimeout> | undefined;
@@ -99,46 +124,37 @@ export function useInstagramFeed() {
 
     const refresh = async () => {
       if (stopped) return;
-      if (Date.now() >= nextRefresh.current) {
-        request = new AbortController();
-        timeout = setTimeout(() => request?.abort(), FETCH_TIMEOUT_MS);
-        try {
-          const received = await fetchInstagramSnapshot(request.signal);
-          if (!stopped && !request.signal.aborted) {
-            if (!received) {
-              currentSnapshot.current = undefined;
-              void AsyncStorage.removeItem(SNAPSHOT_KEY).catch(() => {});
-            } else if (!currentSnapshot.current || received.verifiedAt >= currentSnapshot.current.verifiedAt) {
-              const checkedAt = Date.now();
-              currentSnapshot.current = { ...received, checkedAt };
-              const cache = JSON.stringify({ checkedAt, snapshot: received });
-              void AsyncStorage.setItem(SNAPSHOT_KEY, cache).catch(() => {});
-            }
-          }
-        } catch {
-          // The verified snapshot can still be used until its expiry.
-        } finally {
-          clearTimeout(timeout);
-          request = undefined;
-          // Give a healthy refresh time to finish before the visible row expires.
-          if (!stopped) nextRefresh.current = Date.now() + REFRESH_MS - FETCH_TIMEOUT_MS;
+      const controller = new AbortController();
+      request = controller;
+      timeout = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+      let checked: CheckedSnapshot | undefined;
+      try {
+        const received = await fetchInstagramSnapshot(controller.signal);
+        if (stopped) return;
+        if (!controller.signal.aborted && received && received.verifiedAt >= latestVerification.current) {
+          latestVerification.current = received.verifiedAt;
+          checked = { ...received, checkedAt: Date.now() };
         }
+      } catch {
+        // This optional card disappears silently on any failed check.
+      } finally {
+        clearTimeout(timeout);
+        request = undefined;
       }
       if (stopped) return;
-      // On cold start, wait for the server before using the offline fallback.
-      setSnapshot(currentSnapshot.current);
+      setSnapshot(checked);
       setNow(Date.now());
-      refreshTimer = setTimeout(() => { void refresh(); }, Math.max(0, nextRefresh.current - Date.now()));
+      // Start early so a healthy refresh can finish before the row expires.
+      refreshTimer = setTimeout(() => { void refresh(); }, REFRESH_MS - FETCH_TIMEOUT_MS);
     };
 
     const idle = runWhenIdle(() => {
       void (async () => {
         if (!hydrated.current) {
           try {
-            const saved = new Map(await AsyncStorage.multiGet([SEEN_KEY, SNAPSHOT_KEY]));
+            const saved = await AsyncStorage.getItem(SEEN_KEY);
             if (stopped) return;
-            currentSeen.current = parseInstagramSeen(saved.get(SEEN_KEY) ?? null, Date.now());
-            currentSnapshot.current = readCachedSnapshot(saved.get(SNAPSHOT_KEY) ?? null, Date.now());
+            currentSeen.current = parseInstagramSeen(saved, Date.now());
             hydrated.current = true;
             setSeen(currentSeen.current);
           } catch {
@@ -163,7 +179,7 @@ export function useInstagramFeed() {
 
   React.useEffect(() => {
     if (!snapshot?.item || !focused || !foreground) return;
-    const expiry = Math.min(instagramExpiry(snapshot), snapshot.checkedAt + REFRESH_MS);
+    const expiry = Math.min(expiresAt(snapshot), snapshot.checkedAt + REFRESH_MS);
     const wait = Math.max(0, expiry - Date.now());
     const timer = setTimeout(() => setNow(Date.now()), wait);
     return () => clearTimeout(timer);
@@ -181,5 +197,10 @@ export function useInstagramFeed() {
 
   const displayTime = Math.max(now, Date.now());
   const allowed = snapshot && displayTime >= snapshot.checkedAt && displayTime - snapshot.checkedAt < REFRESH_MS;
-  return { item: allowed ? getVisibleInstagramItem(snapshot, seen, displayTime) : undefined, markSeen, active: focused && foreground };
+  const gallery = !!snapshot?.gallery;
+  const item = !allowed || !snapshot ? undefined : gallery
+    ? (displayTime < expiresAt(snapshot) ? snapshot.item ?? undefined : undefined)
+    : getVisibleInstagramItem(snapshot, seen, displayTime);
+  return { item, gallery, isNew: !!item && displayTime - item.publicSince < INSTAGRAM_ITEM_MAX_AGE_MS &&
+    !seen.has(item.id), markSeen, active: focused && foreground };
 }

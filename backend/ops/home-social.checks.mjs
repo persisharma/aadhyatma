@@ -23,9 +23,19 @@ test('real AppEvent schema, IST day boundaries, missing links and unique install
     await add('fixture-a', '2026-12-03 02:00', ['banner_view', 'instagram_tap', 'dismiss']);
     await add('next', '2026-12-03 18:30', ['banner_view']);
     const args = ['2026-12-02', '2026-12-03', 'Asia/Kolkata'];
-    const { rows } = await db.query(sql, args);
+    await add('fixture-a', '2026-12-02 01:00', ['gallery_view','instagram_tap','instagram_opened',
+      'instagram_reported_new','instagram_reported_new','facebook_reported_existing'], 'SocialGallery');
+    const { rows } = await db.query(sql, [...args, 'Home']);
+    const { rows: gallery } = await db.query(sql, [...args, 'SocialGallery']);
+    assert.equal(gallery[0].viewers, 1);
+    assert.equal(gallery[0].instagram_reported_new, 1);
+    assert.equal(gallery[0].facebook_reported_new, 0);
+    assert.equal(gallery[0].facebook_reported_existing, 1);
+    assert.match(report(rows, ...args, undefined, gallery), /Gallery · Instagram/);
     assert.deepEqual(rows.map(r => [r.day, r.viewers]), [['Total', 2], ['2026-12-02', 2], ['2026-12-03', 1]]);
-    assert.deepEqual(rows[0], { day: 'Total', viewers: 2, media_taps: 1, media_opens: 1, dismissals: 1, either_taps: 1,
+    assert.deepEqual(rows[0], { day: 'Total', viewers: 2, gallery_taps: 0,
+      instagram_reported_new: 0, instagram_reported_existing: 0, instagram_later: 0,
+      facebook_reported_new: 0, facebook_reported_existing: 0, facebook_later: 0, media_taps: 1, media_opens: 1, dismissals: 1, either_taps: 1,
       instagram_views: 2, instagram_taps: 1, instagram_opens: 1, instagram_failures: 1,
       facebook_views: 1, facebook_taps: 1, facebook_opens: 1, facebook_failures: 0 });
     const output = report(rows, ...args);
