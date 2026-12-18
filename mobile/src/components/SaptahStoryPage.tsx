@@ -11,6 +11,7 @@ import { useGitaLanguage } from '@/data/gita/language';
 import type { GitaReaderParams } from '@/navigation/types';
 import { useTheme } from '@/theme/ThemeContext';
 import { commentaryByLang, contentByLang, pick, verseLinesByLang } from '@/utils/localize';
+import { transliterateDevanagari } from '@/utils/transliterate';
 import { meaningToken, titleFontByLang } from '@/utils/langType';
 
 type Props = {
@@ -23,6 +24,12 @@ export default function SaptahStoryPage({ story, first, width, onOpenVerse, onFi
   const text = (hi: string, en: string) => contentByLang(lang, hi, en);
   const body = { ...meaningToken(lang, typography), color: colors.ink };
   const link = [body, styles.link, { color: colors.saffronDeep }];
+  const range = story.rangeHi.replace(/और/g, pick(lang, {
+    hi: 'और', en: 'and', gu: 'અને', kn: 'ಮತ್ತು', mr: 'आणि', te: 'మరియు',
+  }));
+  const displayRange = lang === 'en'
+    ? range.replace(/[०-९]/g, n => String('०१२३४५६७८९'.indexOf(n)))
+    : lang === 'hi' ? range : transliterateDevanagari(range, lang);
   const relatedRef = saptahRelatedVerse[story.id];
   const related = relatedRef && bhagavatamVerseTarget(relatedRef);
   const art = story.art ?? (first ? 'category-granth-open-scripture' : undefined);
@@ -49,7 +56,7 @@ export default function SaptahStoryPage({ story, first, width, onOpenVerse, onFi
           </View>;
         })}
         <ProseParagraph style={body}>{dynamicLabel(lang, `श्रीमद्भागवत ${story.rangeHi}`,
-          `Bhāgavatam ${story.rangeHi.replace(/[०-९]/g, n => String('०१२३४५६७८९'.indexOf(n))).replace(/और/g, 'and')}`, 'bhagavatRef', story.rangeHi.replace(/और/g, pick(lang, { hi: 'और', en: 'and', gu: 'અને', kn: 'ಮತ್ತು', mr: 'आणि', te: 'మరియు' })))}</ProseParagraph>
+          `Bhāgavatam ${displayRange}`, 'bhagavatRef', displayRange)}</ProseParagraph>
         {related && <Pressable accessibilityRole="link" onPress={() => onOpenVerse(related)}>
           <Text style={link}>{dynamicLabel(lang, `वेदांश में पढ़ें · श्रीमद्भागवत ${relatedRef}`, `Read in Vedansh · Bhāgavatam ${relatedRef}`, 'readingRef', relatedRef)}</Text>
         </Pressable>}
