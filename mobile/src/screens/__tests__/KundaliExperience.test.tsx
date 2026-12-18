@@ -206,6 +206,17 @@ function textOf(tree: TestRenderer.ReactTestRenderer): string {
     .join(' ');
 }
 
+test('chart planet opens the same adult detail without switching tabs or clearing the selected view', () => {
+  const navigation = { ...mockNavigation, push: jest.fn() };
+  const tree = render(<KundaliScreen navigation={navigation as any} route={{ key: 'glance', name: 'Kundali' } as any} />);
+  const press = (testID: string) => act(() => tree.root.findByProps({ testID }).props.onPress());
+  const selection = ['kundali-tab-chart', 'kundali-origin-sun', 'kundali-view-south', 'kundali-glance-houses'];
+  selection.forEach(press);
+  press('kundali-glance-birth-moon');
+  expect(navigation.push).toHaveBeenCalledWith('KundaliDetail', { personId: mockPerson.id, view: 'graha', graha: 'moon' });
+  for (const testID of selection) expect(tree.root.findByProps({ testID }).props.accessibilityState.selected).toBe(true);
+});
+
 test('Kundali result leads with plain-language insights and exposes all expert tabs', () => {
   const tree = render(
     <KundaliScreen

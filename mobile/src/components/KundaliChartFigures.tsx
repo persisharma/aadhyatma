@@ -3,7 +3,7 @@ import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import Svg, { G, Path, Rect, Text as SvgText } from 'react-native-svg';
 
 import type { Lang } from '@/data/gita/language';
-import type { Graha } from '@/panchang/kundali';
+import { GRAHA_NAMES_EN, GRAHA_NAMES_HI, type Graha } from '@/panchang/kundali';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
 import { scriptTitleFont } from '@/utils/langType';
@@ -76,8 +76,14 @@ type Cell = {
   sign: string;
   label: string;
   birth: Graha[];
+  care: Graha[];
   today: Graha[];
 };
+
+function compactNames(names: string[], room: number) {
+  if (names.length <= room) return names.join(' ');
+  return [...names.slice(0, room - 1), '+' + (names.length - room + 1)].join(' ');
+}
 
 export function ChartFigure({ cells, lang, south, overlay, origin, legend, onOpen }: {
   cells: Cell[]; lang: Lang; south: boolean; overlay: boolean; origin: string; legend: string;
@@ -90,25 +96,48 @@ export function ChartFigure({ cells, lang, south, overlay, origin, legend, onOpe
     const x = south ? col * 75 + 37.5 : northX;
     const y = south ? row * 75 + 37.5 : northY;
     const thin = !south && [2, 4, 8, 10].includes(i);
-    // A crowded triangle uses a count. The native label, List and house sheet
-    // retain every full name, including when both layers have a conjunction.
-    const abbreviate = (grahas: Graha[], transit: boolean) => {
-      const room = (thin ? 3 : 4) - Number(transit);
-      const names = grahas.slice(0, room).map(g => chartGrahaAbbreviation(g, lang));
-      if (grahas.length > room) names[room - 1] = '+' + (grahas.length - room + 1);
-      return names.join(' ');
-    };
-    return { ...cell, x, y, shape, thin, natal: abbreviate(cell.birth, false), moving: abbreviate(cell.today, true) };
+    // The narrow side triangles have room for two stacked names without
+    // Gochar. With both layers visible reserve a separate line for transits.
+    const stacked = thin && cell.birth.length === 2 && !overlay && lang !== 'en';
+    const full = cell.birth.length === 1 || stacked ||
+      (cell.birth.length === 2 && !thin && !overlay && (lang === 'hi' || lang === 'mr'));
+    const natal = cell.birth.map(g => {
+      const name = full ? contentByLang(lang, GRAHA_NAMES_HI[g], GRAHA_NAMES_EN[g]) : chartGrahaAbbreviation(g, lang);
+      return (!full && cell.care.includes(g) ? '◆' : '') + name;
+    });
+    const moving = cell.today.map(g => chartGrahaAbbreviation(g, lang));
+    return { ...cell, x, y, shape, thin, stacked, full, natal, moving };
   });
-  const marks = boxes.flatMap(({ x, y, sign, thin, natal, moving }, i) => {
+  const diamonds: { x: number; y: number }[] = [];
+  const marks = boxes.flatMap(({ x, y, sign, thin, stacked, full, natal, moving, care, birth }, i) => {
     const title = (i + 1) + (south ? ' · ' : ' ') + sign;
+    const devanagari = lang === 'hi' || lang === 'mr';
+    const names = compactNames(natal, thin ? 3 : 4);
     const lines: FigureLabel[] = [
-      { x, y: y - (overlay ? 9 : 4), fill: colors.saffronDeep,
-        fontSize: thin && title.length > 9 ? 8 : 9.5, value: title },
-      { x, y: y + (overlay ? 4 : 11), fill: colors.ink, fontSize: natal.length > 8 ? 9 : 10.6, value: natal || '–' },
+      { x, y: y - (stacked ? 13 : overlay ? 9 : 4), fill: colors.saffronDeep,
+        fontSize: thin && title.length > 9 ? 8 : devanagari && !overlay ? 10.5 : 9.5, value: title },
     ];
-    if (overlay && moving) lines.push({
-      x, y: y + 17, fill: GOCHAR_GREEN, fontSize: moving.length > 5 ? 9 : 10, value: '+ ' + moving,
+    if (full) {
+      natal.forEach((value, row) => {
+        const pair = !stacked && natal.length === 2;
+        const marked = care.includes(birth[row]);
+        const center = x + (pair ? (row ? 19 : -19) : 0);
+        const baseline = y + (stacked ? 3 + row * 16 : overlay ? 4 : 12);
+        const fontSize = devanagari && !overlay ? 13 : thin && (marked || value.length > 6) ? 9 : 10.6;
+        // Draw the mark independently of the script font so its shape, colour
+        // and alignment are identical for Android native text and SVG labels.
+        const offset = devanagari ? (value.length >= 4 ? 16 : 13) : thin ? 19 : 23;
+        if (marked) diamonds.push({ x: center - offset, y: baseline - fontSize * 0.36 });
+        lines.push({ x: center + (marked ? 4 : 0), y: baseline, fill: colors.ink, fontSize, value });
+      });
+    } else {
+      const dense = names.length > 8 || (thin && names.includes('◆'));
+      lines.push({ x, y: y + (overlay ? 4 : 12), fill: colors.ink,
+        fontSize: dense ? 8 : 10.6, value: names || '–' });
+    }
+    const transit = compactNames(moving, thin ? 2 : 3);
+    if (overlay && transit) lines.push({
+      x, y: y + 17, fill: GOCHAR_GREEN, fontSize: transit.length > 5 ? 9 : 10, value: '+ ' + transit,
     });
     return lines;
   });
@@ -118,14 +147,16 @@ export function ChartFigure({ cells, lang, south, overlay, origin, legend, onOpe
     { x: 150, y: 178, fontSize: 10, fill: GOCHAR_GREEN, value: legend },
   );
   return <View style={[styles.frame, { backgroundColor: colors.brandIvory, borderColor: colors.cardActiveBorder, borderRadius: radii.md }]}>
-    <View style={styles.square} testID={south ? 'south-indian-chart' : 'north-indian-chart'}>
-      <Svg width="100%" height="100%" viewBox="-2 -2 304 304" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+    <View style={[styles.square, !south && styles.north]} testID={south ? 'south-indian-chart' : 'north-indian-chart'}>
+      <Svg width="100%" height="100%" viewBox="-2 -2 304 304" preserveAspectRatio="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
         {boxes.map(({ x, y, shape }, i) => {
           const paint = { fill: i ? colors.cardSurface : colors.skyDayUpper, stroke: colors.saffron, strokeWidth: 0.9 };
           return <G key={i} onPress={() => onOpen(i + 1)}>
             {south ? <Rect {...paint} x={x - 37.5} y={y - 37.5} width={75} height={75} /> : <Path {...paint} d={'M' + shape + 'Z'} />}
           </G>;
         })}
+        {diamonds.map(({ x, y }, i) =>
+          <Path key={'care-' + i} pointerEvents="none" fill={colors.saffronDeep} d={`M${x} ${y - 3.5}l3.5 3.5-3.5 3.5-3.5-3.5Z`} />)}
         {Platform.OS !== 'android' && <SvgLabels labels={marks} lang={lang} />}
       </Svg>
       {Platform.OS === 'android' && <AndroidLabels labels={marks} lang={lang} side={304} inset={2} id="kundali-diagram-labels" />}
@@ -190,6 +221,7 @@ export function SudarshanWheel({ lang, signs, labels, houseLabel, selected, onSe
 const styles = StyleSheet.create({
   mark: { position: 'absolute', width: '50%', textAlign: 'center', includeFontPadding: false, transform: [{ translateY: '-50%' }] },
   frame: { padding: 6, borderWidth: 1 },
+  north: { aspectRatio: 338 / 310 },
   square: { aspectRatio: 1, width: '100%', maxWidth: 480, alignSelf: 'center' },
   target: { position: 'absolute', width: 44, height: 44, marginLeft: -22, marginTop: -22 },
 });
