@@ -1,8 +1,8 @@
 ---
 title: Overview
 type: overview
-sources: [README.md, mobile/package.json, mobile/app.json, mobile/jest.config.js, mobile/App.tsx, mobile/src/navigation/, mobile/src/data/texts.ts, mobile/src/data/backgrounds.ts, mobile/src/data/routine/, mobile/src/panchang/, mobile/src/notifications/japamAlarms.ts, mobile/assets/backgrounds/, RULEBOOK.md, design.md, scripts/, push.sh, mobile/eslint.config.js, mobile/src/theme/, mobile/src/components/ReaderHeader.tsx, mobile/src/components/TextField.tsx]
-last_verified_date: 2026-12-17
+sources: [mobile/src/components/home/HomeJyotishRow.tsx, README.md, mobile/package.json, mobile/app.json, mobile/jest.config.js, mobile/App.tsx, mobile/src/navigation/, mobile/src/data/texts.ts, mobile/src/data/backgrounds.ts, mobile/src/data/routine/, mobile/src/panchang/, mobile/src/notifications/japamAlarms.ts, mobile/assets/backgrounds/, RULEBOOK.md, design.md, scripts/, push.sh, mobile/eslint.config.js, mobile/src/theme/, mobile/src/components/ReaderHeader.tsx, mobile/src/components/TextField.tsx]
+last_verified_date: 2026-12-18
 confidence: medium
 status: current
 ---
@@ -44,7 +44,7 @@ visible Home frame stable instead of moving the launcher grid immediately after 
 1. **Home** → `HomeStackNavigator` (native-stack, 30+ reader screens: Gita, chalisas,
    Sundarkand, stotrams, sanskar, japam, search — plus 5 Daily-Routine screens:
    RoutineToday/List/Create/Detail/AddItems). HomeScreen shows the ॐ वेदांश़ ॐ `HomeWordmark`
-   between Settings and Search, then a painted Daily Rashifal banner in the shared active-card shell, the Panchang-backed Today strip, the Cloudflare-controlled [भक्ति के रंग gallery with a Suvichar-sized Home entry, latest-only retry and profile buttons inside the gallery](../docs/proposals/home-instagram-card.md) with [anonymous measurement](../backend/docs/metrics/events.md#home-social-banner), the unpinned FOR TODAY row (its `All` link opens the Library), six untitled featured-reading tiles and an inline `RoutineBanner`. Search, Rashifal and the Categories Saved Verses shortcut open in the Home stack so Back returns to the same Home page.
+   between Settings and Search, then the Panchang-backed Today strip, the illustrated Rashifal / Kundali / All Jyotish row, the Suvichar greeting, the Cloudflare-controlled [भक्ति के रंग gallery with a Suvichar-sized Home entry, latest-only retry and profile buttons inside the gallery](../docs/proposals/home-instagram-card.md) with [anonymous measurement](../backend/docs/metrics/events.md#home-social-banner), the unpinned FOR TODAY row (its `All` link opens the Library), six untitled featured-reading tiles and an inline `RoutineBanner`. Search, Rashifal and the Categories Saved Verses shortcut open in the Home stack so Back returns to the same Home page.
    The optional social card requires a successful check on Home entry and foreground return. A missing first gallery route (HTTP 404) can show one freshly verified item from the bare URL while the Worker rolls out. Feed errors hide it without an offline fallback. Only the server publisher uses Meta account tokens, and failed media reads clear the shared item.
 2. **DailyBhakti** → `DailyBhaktiScreen`.
 3. **Panchang** → lazy `PanchangStackNavigator` (PanchangScreen, observances, katha library,

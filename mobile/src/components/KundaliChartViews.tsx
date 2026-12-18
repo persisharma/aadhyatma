@@ -12,6 +12,7 @@ import { wholeSignView, type ChartOrigin } from '@/panchang/kundaliViews';
 import { titleLeading } from '@/utils/langType';
 import { GOCHAR_GREEN, gocharDate, gocharDegrees, gocharLabel } from './gocharFormat';
 import KundaliArtwork from './KundaliArtwork';
+import { KundaliChartGlance } from './KundaliChartGlance';
 import { ChartFigure, SudarshanWheel } from './KundaliChartFigures';
 import { chartCopy } from './kundaliChartCopy';
 import { CalculationDetails, PersonalReading, Relationship, useReadingUI } from './KundaliLearning';
@@ -30,6 +31,7 @@ type Props = {
   onLayout: (layout: Layout) => void;
   onGochar: (all?: boolean) => void;
   onTransit: (graha: Graha, house?: number) => void;
+  onReading: (graha: Graha) => void;
   onReference: (graha: Graha) => void;
   focused?: boolean;
   house?: number | null;
@@ -57,7 +59,8 @@ function useChartUI() {
   };
 }
 
-type UI = ReturnType<typeof useChartUI>;
+export type ChartUI = ReturnType<typeof useChartUI>;
+type UI = ChartUI;
 type Views = Record<ChartOrigin, ReturnType<typeof wholeSignView>>;
 
 function Row({ ui, id, label, art, heading, title, detail, line, onPress }: {
@@ -178,12 +181,17 @@ export function KundaliChartViews(props: Props) {
   };
   const root: Sheet | null = panel ? { kind: panel } : house ? { kind: 'house', number: house } : null;
   const sheet: Sheet | null = props.focused === false || !root ? null : trail.length ? trail[trail.length - 1] : root;
+  const [showSignals, setShowSignals] = useState(true);
+  const tones = useMemo(() => new Map(learningReadings(chart, at).map(card => [card.graha, card.tone])), [chart, at]);
+  const signals = showSignals && tones.size > 0;
   const cells = views[origin].houses.map((index, i) => {
     const birth = chart.grahas.filter(p => p.rashiIndex === index).map(p => p.graha);
     const today = snapshot?.transits.filter(p => p.transitRashiIndex === index).map(p => p.graha) ?? [];
     const caption = ui.house(i + 1) + ' · ' + ui.sign(index);
-    const detail = copy.birth + ' · ' + ui.people(birth) + (overlay ? '\n+ ' + ui.gochar + ' · ' + ui.people(today) : '');
-    return { index, birth, today, caption, detail, sign: ui.shortSign(index), label: [caption, ui.topic(i + 1), detail].join(' · ') };
+    const care = signals ? birth.filter(g => tones.get(g) === 'care') : [];
+    const hint = care.length ? '\n◆ ' + copy.care + ' · ' + ui.people(care) : '';
+    const detail = copy.birth + ' · ' + ui.people(birth) + hint + (overlay ? '\n+ ' + ui.gochar + ' · ' + ui.people(today) : '');
+    return { index, birth, today, care, caption, detail, sign: ui.shortSign(index), label: [caption, ui.topic(i + 1), detail].join(' · ') };
   });
   const legend = copy.birth + (overlay ? ' + ' + ui.gochar : '');
   return <View>
@@ -198,6 +206,8 @@ export function KundaliChartViews(props: Props) {
         heading={cell.caption} title={ui.topic(i + 1)} detail={cell.detail} line={i > 0} onPress={() => setHouse(i + 1)} />
     )}</View> : <ChartFigure cells={cells} lang={ui.lang} south={layout === 'south'} overlay={overlay}
       origin={copy[origin]} legend={legend} onOpen={setHouse} />}
+    <KundaliChartGlance ui={ui} cells={cells} tones={tones} signals={signals} onSignals={setShowSignals}
+      stamp={stamp} onBirth={tones.size ? props.onReading : props.onReference} onTransit={onTransit} />
     <View style={styles.between}>
       <Pressable accessibilityRole="button" testID="kundali-chart-help" onPress={() => setPanel('help')} style={styles.link}>
         <Text style={ui.label}>{copy.help} ⓘ</Text>

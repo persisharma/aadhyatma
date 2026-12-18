@@ -1809,3 +1809,7 @@ Updated [engagement prompts](subsystems/engagement-prompts.md) for exact stars a
 ## [2026-12-18] ingest | Android rating submission
 
 Updated [engagement prompts](subsystems/engagement-prompts.md) for the editable five-star default, explicit submission and required low-score reason.
+
+## [2026-12-18] ingest | Panchang-first Home and Jyotish shortcuts
+
+Updated the overview and Panchang navigation notes for the shared Home cover sizes, direct Kundali and Rashifal routes, and the Jyotish gallery shortcut.
