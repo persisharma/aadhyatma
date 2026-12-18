@@ -11,8 +11,8 @@ import { useGitaLanguage } from '@/data/gita/language';
 import { pendingSocialPlatforms } from '@/data/engagementPrompts';
 import { useRatingPrompt } from '@/contexts/RatingPromptContext';
 import type { HomeStackParamList } from '@/navigation/types';
-import { INSTAGRAM_FEED_MAX_AGE_MS, type GalleryPage, type InstagramItem } from '@/social/instagramFeedContract';
-import { loadGalleryPage } from '@/social/useInstagramFeed';
+import { INSTAGRAM_FEED_MAX_AGE_MS, type InstagramItem } from '@/social/instagramFeedContract';
+import { loadGalleryPage, type DisplayPage } from '@/social/useInstagramFeed';
 import { useTheme } from '@/theme/ThemeContext';
 import { titleFontByLang } from '@/utils/langType';
 import { pick } from '@/utils/localize';
@@ -53,7 +53,7 @@ export default function SocialGalleryScreen({ navigation }: Props) {
   const focused = useIsFocused();
   const [active, setActive] = React.useState(() => AppState.currentState === 'active');
   const [filter, setFilter] = React.useState<Filter>('all');
-  const [pages, setPages] = React.useState<GalleryPage[]>([]);
+  const [pages, setPages] = React.useState<DisplayPage[]>([]);
   const [loading, setLoading] = React.useState(true);
   const [error, setError] = React.useState(false);
   const [reload, setReload] = React.useState(0);
@@ -62,7 +62,7 @@ export default function SocialGalleryScreen({ navigation }: Props) {
   const viewed = React.useRef(false);
   const latest = React.useRef(0);
   const initial = pages[0];
-  const retained = React.useRef<GalleryPage[]>([]);
+  const retained = React.useRef<DisplayPage[]>([]);
   const last = pages[pages.length - 1];
   const body = lang === 'en' ? typography.listingBodyLatin : typography.listingBody;
   const list = React.useRef<FlatList<InstagramItem>>(null);
@@ -86,7 +86,8 @@ export default function SocialGalleryScreen({ navigation }: Props) {
       latest.current = result.verifiedAt;
       const previous = retained.current;
       setPages(prev => {
-        if (page === 0) return previous[0]?.verifiedAt === result.verifiedAt ? previous : [result];
+        if (page === 0) return previous[0]?.verifiedAt === result.verifiedAt &&
+          previous[0]?.legacyExpiry === result.legacyExpiry ? previous : [result];
         return prev.length === page ? [...prev, result] : prev;
       });
     } catch {
@@ -123,7 +124,7 @@ export default function SocialGalleryScreen({ navigation }: Props) {
   }, [active, focused, load, reload]);
   React.useEffect(() => {
     if (!initial || !focused || !active) return;
-    const until = Math.min(300000, initial.verifiedAt + INSTAGRAM_FEED_MAX_AGE_MS - Date.now());
+    const until = Math.min(300000, (initial.legacyExpiry ?? initial.verifiedAt + INSTAGRAM_FEED_MAX_AGE_MS) - Date.now());
     const timer = setTimeout(() => { setPages([]); setReload(n => n + 1); }, Math.max(0, until));
     return () => clearTimeout(timer);
   }, [initial, active, focused]);

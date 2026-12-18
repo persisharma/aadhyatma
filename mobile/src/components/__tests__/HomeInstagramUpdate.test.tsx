@@ -489,6 +489,47 @@ const gallery = (items = [first, second]) => ({
   text: async () => JSON.stringify({ version: 2, verifiedAt: Date.now(), page: 0, items, more: false, truncated: false }),
 });
 
+test('a missing gallery route uses the verified latest item in-app until the full feed arrives', async () => {
+  testFetch.mockImplementation(async (url: string) => url.endsWith('?gallery=0') ? { status: 404 } : feed(first));
+  await mount();
+  expect(testFetch.mock.calls[1][0]).toBe('https://cdn.example.test/mobile/social/instagram-latest.json');
+  expect(testFetch.mock.calls[1][1].signal).toBe(testFetch.mock.calls[0][1].signal);
+  await act(async () => control('home-instagram-open').props.onPress());
+  expect(mockGallery).toHaveBeenCalledTimes(1);
+  expect(openUrl).not.toHaveBeenCalled();
+  await unmount();
+  const props = { route: { name: 'SocialGallery', key: 'gallery' }, navigation: { goBack: jest.fn() } };
+  await act(async () => { tree = TestRenderer.create(<Screen {...(props as unknown as React.ComponentProps<typeof Screen>)} />); });
+  expect(control('gallery-media-17')).toBeDefined();
+  expect(control('gallery-follow-facebook')).toBeDefined();
+  expect(control('gallery-follow-instagram')).toBeDefined();
+  expect(control('gallery-next')).toBeDefined();
+  await unmount();
+  await mount();
+  expect(control('home-instagram-open')).toBeDefined();
+  expect(shown().join(' ')).not.toContain('New');
+  testFetch.mockImplementation(async () => gallery([second]));
+  await tick(300000);
+  expect(shown().join(' ')).toContain('New');
+});
+
+test.each([204, 403, 500, 503])('a %i gallery response never tries the legacy endpoint', async status => {
+  testFetch.mockResolvedValueOnce({ status });
+  await mount();
+  expect(testFetch).toHaveBeenCalledTimes(1);
+  expect(found('home-instagram-open')).toHaveLength(0);
+});
+
+test('a missing gallery does not revive disabled, empty, expired or stale legacy entries', async () => {
+  for (const response of [{ status: 204 }, feed(null), feed({ ...first, publicSince: NOW - 48 * HOUR }),
+    feed({ ...first, publicSince: NOW - 3 * HOUR }, NOW - 2 * HOUR)]) {
+    testFetch.mockResolvedValueOnce({ status: 404 }).mockResolvedValueOnce(response);
+    await mount();
+    expect(found('home-instagram-open')).toHaveLength(0);
+    await unmount();
+  }
+});
+
 test('gallery entry opens internally, stays through restart and ages only the new indicator', async () => {
   testFetch.mockImplementation(async () => gallery());
   await mount();

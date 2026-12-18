@@ -45,7 +45,7 @@ visible Home frame stable instead of moving the launcher grid immediately after 
    Sundarkand, stotrams, sanskar, japam, search — plus 5 Daily-Routine screens:
    RoutineToday/List/Create/Detail/AddItems). HomeScreen shows the ॐ वेदांश़ ॐ `HomeWordmark`
    between Settings and Search, then a painted Daily Rashifal banner in the shared active-card shell, the Panchang-backed Today strip, the Cloudflare-controlled [भक्ति के रंग gallery, Home preview and fixed social footer](../docs/proposals/home-instagram-card.md) with [anonymous measurement](../backend/docs/metrics/events.md#home-social-banner), the unpinned FOR TODAY row (its `All` link opens the Library), six untitled featured-reading tiles and an inline `RoutineBanner`. Search, Rashifal and the Categories Saved Verses shortcut open in the Home stack so Back returns to the same Home page.
-   The optional social card requires a successful check on Home entry and foreground return. Feed errors hide it without an offline fallback. Only the server publisher uses Meta account tokens, and failed media reads clear the shared item.
+   The optional social card requires a successful check on Home entry and foreground return. A missing first gallery route (HTTP 404) can show one freshly verified item from the bare URL while the Worker rolls out. Feed errors hide it without an offline fallback. Only the server publisher uses Meta account tokens, and failed media reads clear the shared item.
 2. **DailyBhakti** → `DailyBhaktiScreen`.
 3. **Panchang** → lazy `PanchangStackNavigator` (PanchangScreen, observances, katha library,
    vrat, Kundali, Rashifal). Its modules are evaluated only when the tab/launcher first opens,

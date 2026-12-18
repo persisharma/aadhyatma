@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import {
   INSTAGRAM_FEED_KEY, INSTAGRAM_FEED_MAX_AGE_MS, INSTAGRAM_FEED_PATH, parseInstagramSnapshot,
@@ -10,6 +11,15 @@ import { BANNER_ENABLED_KEY } from './publish.mjs';
 const HOLDOUT_KEY = 'home-social-holdouts-v1';
 const url = 'https://vedansh.app' + INSTAGRAM_FEED_PATH;
 const start = Date.parse('2026-12-13T06:00:00Z');
+test('the deployed route includes query strings without exposing other paths', async () => {
+  const config = readFileSync(new URL('./wrangler.toml', import.meta.url), 'utf8');
+  const pattern = config.match(/^\s*\{ pattern = "([^"]+)"/m)?.[1];
+  assert.equal(pattern, 'vedansh.app' + INSTAGRAM_FEED_PATH + '*');
+  const feed = fakeFeed();
+  const handle = createFeedHandler();
+  assert.equal((await handle(new Request(url + '.bak?gallery=0'), feed.env)).status, 404);
+  assert.equal(feed.reads.length, 0);
+});
 const reelSnapshot = verifiedAt => JSON.stringify({
   version: 1, verifiedAt,
   item: { id: '42', kind: 'reel', publicSince: verifiedAt, permalink: 'https://www.instagram.com/reel/Test/' },
@@ -252,6 +262,10 @@ test('gallery pages retain older public posts but isolate trials, secrets, old g
   assert.equal(first.more, true);
   assert.doesNotMatch(JSON.stringify(first), /private|access_token/);
   assert.equal((await (await get('?gallery=1')).json()).items.length, 3);
+  const probe = (input, init) => handle(new Request(input, init), env);
+  await checkFeed(url, 'gallery', probe);
+  await assert.rejects(checkFeed(url, 'gallery', async input =>
+    input.includes('?gallery=') ? new Response(null, { status: 404 }) : get()), /404/);
   assert.equal((await get('?gallery=2')).status, 204);
   assert.equal((await get('?gallery=-1')).status, 400);
   feed.keys.set(HOLDOUT_KEY, '1000000000-3000000000');

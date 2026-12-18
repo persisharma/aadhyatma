@@ -8,9 +8,9 @@ compatibility_flags = ["nodejs_compat"]
 workers_dev = false
 preview_urls = false
 
-# Only the exact feed path reaches the Worker. The website keeps every other path.
+# Cloudflare matches the full URL, including ?gallery=N. The handler checks the exact pathname.
 routes = [
-  { pattern = "vedansh.app/mobile/social/instagram-latest.json", zone_name = "vedansh.app" },
+  { pattern = "vedansh.app/mobile/social/instagram-latest.json*", zone_name = "vedansh.app" },
 ]
 
 # The sync. The publisher's own 25-minute guard spaces the Meta calls.

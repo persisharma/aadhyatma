@@ -11,6 +11,16 @@ The following v2 flow supersedes the one-item layout below for gallery-capable c
 3. The Worker serves `?gallery=0` through `?gallery=16` in groups of 18, newest first. It validates every public field and matches each page to the current verified generation. Older releases keep the 1 KiB latest-only JSON. Check the master switch, holdout dates, two-hour expiry, empty and failed syncs on both response forms. A successful manual clear revokes all existing gallery pages by replacing the latest generation.
 4. Verify real thumbnails and both profile handoffs, Back, filters, accessibility, retry, restart and the optional follow question on iOS and Android. Check the selected design in all six languages at both sizes. Native and live checks remain pending.
 
+### Rolling out the gallery
+
+The Worker route must end in `instagram-latest.json*` because [Cloudflare matches the query string](https://developers.cloudflare.com/workers/configuration/routing/routes/). The handler accepts only the exact feed pathname. Verify the first gallery page with the following command after deploying the Worker and completing a successful sync. A working bare URL alone does not prove that the gallery is reachable.
+
+```sh
+node scripts/instagram/check-feed.mjs https://vedansh.app/mobile/social/instagram-latest.json gallery
+```
+
+Only an HTTP 404 on the first gallery page triggers a second check of the bare feed URL within the same timeout. A valid, fresh latest item opens in the gallery with both social controls and an Instagram profile link for older posts. The two-hour verification and 48-hour item limits still apply to this single item. A new gallery response replaces it automatically. Never retry the bare URL for a hidden feed, another page, a server failure, an expired or malformed response, or a network failure.
+
 ## Legacy client behaviour
 
 
@@ -68,7 +78,7 @@ Cloudflare serves the public feed from the existing `vedansh.app` zone. The sche
 ## Configure the live feed
 
 1. In Meta for Developers, connect the public Creator account to Instagram Login with `instagram_business_basic`. Confirm that `/me?fields=user_id,username` returns the expected account and that its media collection returns the needed fields. Put the access token in the GitHub `instagram-feed` environment secret `INSTAGRAM_ACCESS_TOKEN`. The token lasts 60 days, so the publisher renews it weekly (see [Token renewal](#token-renewal)) and the secret only seeds the first run. The app does not receive the token.
-2. The feed runs on Cloudflare, in the same account as the website and CDN. [wrangler.toml](../../scripts/instagram/wrangler.toml) binds [the Worker](../../scripts/instagram/feed-worker.mjs) to the KV namespace `vedansh-instagram-feed` and routes only `vedansh.app/mobile/social/instagram-latest.json` to it. The website keeps every other path. After changing the Worker, deploy from `scripts/instagram/` with `npx wrangler@4 deploy` and re-run the probe below. The Worker reads `home-social-banner-enabled` before the calendar and `instagram-latest-v1`. The Worker serializes only validated public fields. Expect 204 when disabled or the snapshot is absent or invalid, 200 for a valid snapshot (including an empty item), and 503 on a KV read failure.
+2. The feed runs on Cloudflare, in the same account as the website and CDN. [wrangler.toml](../../scripts/instagram/wrangler.toml) binds [the Worker](../../scripts/instagram/feed-worker.mjs) to the KV namespace `vedansh-instagram-feed` and routes `vedansh.app/mobile/social/instagram-latest.json*` to it. The Worker rejects other pathnames before reading KV. After changing the Worker, deploy from `scripts/instagram/` with `npx wrangler@4 deploy` and re-run the probe below. The Worker reads `home-social-banner-enabled` before the calendar and `instagram-latest-v1`. The Worker serializes only validated public fields. Expect 204 when disabled or the snapshot is absent or invalid, 200 for a valid snapshot (including an empty item), and 503 on a KV read failure.
 3. Create the GitHub `instagram-feed` environment and restrict it to `main`. The publisher writes KV through the Cloudflare REST API with `CLOUDFLARE_API_TOKEN`, which needs **Workers KV Storage: Edit** on the account. An environment secret of that name overrides the repository secret, so a token limited to KV can replace a broader one without a code change. Set the values below. The scheduled workflow targets roughly 30-minute intervals.
 
 | GitHub setting | Value |
