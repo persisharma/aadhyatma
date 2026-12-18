@@ -224,6 +224,7 @@ export const BACKUP_KEYS: readonly BackupKeyEntry[] = [
 export const BACKUP_EXCLUDED_KEYS: readonly string[] = [
   // Device state, transient caches, private notes and reflections stay local.
   '@vedansh/analytics-queue',
+  '@vedansh/analytics-queue/*',
   '@vedansh/setup-step-v1',
   '@vedansh/daily-bhakti-nudge',
   '@vedansh/launch-asks-v1',

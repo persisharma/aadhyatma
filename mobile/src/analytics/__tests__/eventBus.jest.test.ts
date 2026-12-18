@@ -16,7 +16,7 @@ jest.mock('../../notifications/pushTokenPure', () => {
 });
 
 import { emitEvent, flushEvents, __resetAnalyticsBus } from '../eventBus';
-import { sanitizeEvent, enqueueCapped, type QueuedEvent } from '../eventsPure';
+import { sanitizeEvent, type QueuedEvent } from '../eventsPure';
 
 const QUEUE_KEY = '@vedansh/analytics-queue';
 const NOW = Date.UTC(2026, 11, 7, 12, 0, 0);
@@ -35,15 +35,6 @@ describe('analytics eventsPure', () => {
     expect(sanitizeEvent('evil', {}, '2026-12-07', NOW)).toBeNull();
     const dropped = sanitizeEvent('cta_tap', { params: { id: 'home', email: 'x@y.z' } }, '2026-12-07', NOW);
     expect(dropped?.params).toEqual({ id: 'home' }); // email key dropped
-  });
-
-  it('caps the queue to the newest N', () => {
-    let q: QueuedEvent[] = [];
-    for (let i = 0; i < 5; i += 1) {
-      q = enqueueCapped(q, { name: 'app_open', dayKey: '2026-12-07', at: i }, 3);
-    }
-    expect(q).toHaveLength(3);
-    expect(q[0].at).toBe(2); // oldest two dropped
   });
 });
 

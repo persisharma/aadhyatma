@@ -39,11 +39,21 @@ sync).
 - **Whole-request rejection (`400`):** only for a structurally invalid request —
   invalid JSON, body not an object, bad `installId` / `platform` / `appVersion`,
   or `events` not a 1–200 array. Body limit is 1 MB (`413`).
-- **Client handling:** the app deletes a sent batch on any `2xx` (and on
-  `400`/`413`/`422`), and does not read the body. Before partial acceptance, one
-  bad event (an OTA-shipped name the backend did not know yet, or a wrong phone
-  clock) turned the whole batch into a `400` and up to 199 good events were
-  lost. The fix is server-side, so it also covers already-shipped app builds.
+- **Client handling:** mobile stores sanitized events in a device-local FIFO.
+  The original queue remains readable. After 500 entries, new events spill into
+  additional local pages. Only one uploader drains batches of up to 200, oldest
+  first, with the original event dates and times. Queue pages stay out of backups.
+- **Recovery:** offline, timeout, server, authentication and routing failures keep
+  the batch for later. Launch, foreground and periodic flushes retry. Resuming
+  waits for any in-flight upload, then retries even during a configuration cooldown.
+  The client consumes 204, legacy 201, or a 200 receipt whose accepted and rejected
+  counts cover the batch. A maintenance page cannot serve as that receipt.
+  Explicit whole-payload rejections (400, 413, 422) and permanently rejected
+  entries in a partial receipt are terminal. Ship new event names server-first.
+- **Limits:** delivery depends on available device storage. A failed write is
+  retried from memory while the process survives. Clearing app data removes
+  pending events. Losing the response after a successful insert can cause
+  duplicate events on retry because v1 has no server-side event ID.
 
 ## Request body (batched)
 

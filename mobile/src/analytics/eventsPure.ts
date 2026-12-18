@@ -1,6 +1,6 @@
 /**
  * Pure analytics helpers: the closed event taxonomy, param allowlist, queue
- * capping and batch-body building. No React, no storage, no network — so the
+ * validation and batch-body building. No React, no storage, no network — so the
  * whole policy is pinned by tests.
  *
  * Keep the taxonomy in sync with the backend's `src/lib/eventTaxonomy.ts` and
@@ -10,7 +10,6 @@
  */
 
 export const MAX_STRING_LENGTH = 64;
-export const MAX_QUEUE = 500;
 export const MAX_BATCH = 200;
 
 const CONTROL_CHARACTERS = /[\u0000-\u001f\u007f]/;
@@ -114,16 +113,6 @@ export function sanitizeEvent(
   }
 
   return out;
-}
-
-/** Append, dropping the oldest events when the queue would exceed `max`. */
-export function enqueueCapped(
-  queue: readonly QueuedEvent[],
-  event: QueuedEvent,
-  max: number = MAX_QUEUE
-): QueuedEvent[] {
-  const next = [...queue, event];
-  return next.length > max ? next.slice(next.length - max) : next;
 }
 
 export type EventsBatchBody = {
