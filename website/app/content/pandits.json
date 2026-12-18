@@ -479,6 +479,125 @@
       }
     },
     {
+      "slug": "ramesh-shastri",
+      "sample": false,
+      "consent": "2026-12-18",
+      "name": {
+        "hi": "पंडित रमेश शास्त्री",
+        "en": "Pt. Ramesh Shastri"
+      },
+      "photo": "/pandit/img/ramesh-shastri.webp",
+      "title": {
+        "hi": "कर्मकांड, ज्योतिष और संस्कार",
+        "en": "Karmkand, jyotish and sanskar"
+      },
+      "city": {
+        "hi": "डीडवाना",
+        "en": "Didwana"
+      },
+      "state": {
+        "hi": "राजस्थान",
+        "en": "Rajasthan"
+      },
+      "years": 15,
+      "languages": {
+        "hi": "हिन्दी, संस्कृत, अंग्रेज़ी",
+        "en": "Hindi, Sanskrit, English"
+      },
+      "online": true,
+      "about": {
+        "hi": "पौरोहित्य और कर्मकांड के विशेषज्ञ। पूजा और कथा, विवाह और दूसरे संस्कार, गृह प्रवेश, हवन, ज्योतिष और कुंडली, पाठ और जप। डीडवाना में, और ऑनलाइन भी।",
+        "en": "A specialist in paurohitya and karmkand. Pujas and kathas, weddings and other sanskars, griha pravesh, havans, jyotish and kundali, path and jap. In Didwana, and online too."
+      },
+      "learned": {
+        "hi": "शास्त्री, शिक्षा शास्त्री और आचार्य",
+        "en": "Shastri, Shiksha Shastri and Acharya"
+      },
+      "services": [
+        {
+          "kind": "puja",
+          "name": {
+            "hi": "पूजा और कथा",
+            "en": "Puja and katha"
+          },
+          "about": {
+            "hi": "घर, दुकान या मंदिर में पूजा और व्रत-कथा, विधि-विधान से।",
+            "en": "Pujas and vrat kathas at home, at a shop or in a temple, with the full rites."
+          }
+        },
+        {
+          "kind": "sanskar",
+          "name": {
+            "hi": "विवाह और संस्कार",
+            "en": "Weddings and sanskars"
+          },
+          "about": {
+            "hi": "विवाह और दूसरे संस्कार, शुभ मुहूर्त में, पूरी विधि से।",
+            "en": "Weddings and other sanskars, at an auspicious muhurat, with the full rites."
+          }
+        },
+        {
+          "kind": "griha",
+          "name": {
+            "hi": "गृह प्रवेश और वास्तु",
+            "en": "Griha pravesh and vastu"
+          },
+          "about": {
+            "hi": "नए घर या दुकान का गृह प्रवेश, और वास्तु पर सलाह।",
+            "en": "Griha pravesh for a new home or shop, and advice on vastu."
+          }
+        },
+        {
+          "kind": "havan",
+          "name": {
+            "hi": "हवन और यज्ञ",
+            "en": "Havan and yagya"
+          },
+          "about": {
+            "hi": "घर या मंदिर में हवन और यज्ञ, संकल्प के साथ।",
+            "en": "Havans and yagyas at home or in a temple, begun with a sankalp."
+          }
+        },
+        {
+          "kind": "jyotish",
+          "name": {
+            "hi": "ज्योतिष और कुंडली",
+            "en": "Jyotish and kundali"
+          },
+          "about": {
+            "hi": "जन्म कुंडली देखना और ज्योतिष परामर्श।",
+            "en": "Reading birth charts, and jyotish consultations."
+          }
+        },
+        {
+          "kind": "path",
+          "name": {
+            "hi": "पाठ और जप",
+            "en": "Path and jap"
+          },
+          "about": {
+            "hi": "संकल्प के साथ पाठ और मंत्र-जप।",
+            "en": "Recitations and mantra jap, taken up with a sankalp."
+          }
+        }
+      ],
+      "visit": {
+        "address": {
+          "hi": "",
+          "en": "Village -Noowa Teh-maulasar Dist -deedwana -kuchaman"
+        },
+        "hours": null,
+        "map": null
+      },
+      "know": [],
+      "photos": [],
+      "links": [],
+      "contact": {
+        "whatsapp": "919783654940",
+        "phone": null
+      }
+    },
+    {
       "slug": "vednidhi-upadhyay",
       "sample": true,
       "consent": null,
