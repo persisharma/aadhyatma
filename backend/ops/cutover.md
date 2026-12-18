@@ -1,6 +1,8 @@
 # Operator cutover and recovery
 
-This procedure supersedes direct SSH installs, shared environment files and
+This procedure covers the infrastructure transition. For application code on the
+existing service before this transition, use the [manual GitHub release](../deploy/oracle/README.md).
+Once transition preparation starts, this procedure supersedes direct SSH installs, shared environment files and
 write/delete probes. Nothing here is authorized by the implementation tests.
 Keep automation closed until [host preparation](../deploy/oracle/README.md)
 and a separately approved maintenance window.

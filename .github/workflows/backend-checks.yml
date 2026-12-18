@@ -31,8 +31,25 @@ jobs:
       - run: npm run test:analytics
       - run: bash ops/test-postgres.sh
       - run: NEXT_TELEMETRY_DISABLED=1 npm run build
+        env:
+          VEDANSH_RELEASE_SHA: ${{ github.sha }}
+      - name: Package the tested server without credentials or dependencies
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        run: |
+          set -euo pipefail
+          grep -qF "$GITHUB_SHA" .next/routes-manifest.json
+          tar --exclude=.next/cache -czf "$RUNNER_TEMP/backend.tar.gz" \
+            .next package.json package-lock.json prisma/schema.prisma next.config.ts tsconfig.json src
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        with:
+          name: backend-${{ github.sha }}
+          path: ${{ runner.temp }}/backend.tar.gz
+          retention-days: 1
+          if-no-files-found: error
       - run: python3 -B deploy/oracle/test-ingress.py
       - run: bash -n deploy/oracle/deploy-existing-vm.sh
+      - run: python3 -IB deploy/oracle/release_app_checks.py
       - run: python3 -B deploy/oracle/activation_checks.py
       - run: python3 -B deploy/oracle/host_checks.py
       - name: Check isolation in the disposable runner

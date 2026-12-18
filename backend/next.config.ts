@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
     agentUpgrade: false,
   },
   async headers() {
+    const release = process.env.VEDANSH_RELEASE_SHA;
     return [
       {
         source: "/(.*)",
@@ -19,7 +20,12 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/api/(.*)",
-        headers: [{ key: "Cache-Control", value: "no-store" }],
+        headers: [
+          { key: "Cache-Control", value: "no-store" },
+          ...(release && /^[a-f0-9]{40}$/.test(release)
+            ? [{ key: "X-Vedansh-Release", value: release }]
+            : []),
+        ],
       },
     ];
   },
