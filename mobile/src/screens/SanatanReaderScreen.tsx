@@ -145,6 +145,10 @@ function Lesson({ navigation, topic, initialPage }: Props & { topic: SanatanTopi
     });
     const content: ShareableProse = { kind: 'prose', sourceId: `sanatan-${topic.id}`, background: null,
       sectionNameHi: 'सनातन परिचय', sectionNameEn: 'Sanatan Parichay', tagNameHi: topic.name[0], tagNameEn: topic.name[1],
+      sheetTitle: {
+        hi: 'परिचय साझा करें', en: 'Share this introduction', gu: 'પરિચય શેર કરો',
+        kn: 'ಪರಿಚಯವನ್ನು ಹಂಚಿಕೊಳ್ಳಿ', mr: 'परिचय शेअर करा', te: 'పరిచయాన్ని పంచుకోండి',
+      },
       scopes: [scope(false), scope(true)] };
     void share(content, lang);
   };
