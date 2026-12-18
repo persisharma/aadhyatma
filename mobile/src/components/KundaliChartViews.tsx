@@ -49,6 +49,7 @@ function useChartUI() {
   const copy = useMemo(() => chartCopy(lang), [lang]);
   return {
     ...ui, copy, gochar: gocharLabel(lang),
+    layoutLabel: lang === 'hi' ? { ...ui.label, fontFamily: ui.title.fontFamily, fontSize: 14 * factor } : ui.label,
     house: (h: number) => copy.house + ' ' + h,
     shortSign: (s: number) => ui.c(RASHI_NAMES_HI[s], RASHI_NAMES_EN[s]),
     topic: (h: number) => ui.m(BHAVA_PLAIN[h - 1].shortHi, BHAVA_PLAIN[h - 1].shortEn),
@@ -80,12 +81,12 @@ function Row({ ui, id, label, art, heading, title, detail, line, onPress }: {
   </Pressable>;
 }
 
-function Segment({ ui, id, title, selected, onPress, vertical }: {
-  ui: UI; id: string; title: string; selected: boolean; onPress: () => void; vertical?: boolean;
+function Segment({ ui, id, title, selected, onPress, vertical, chartLayout }: {
+  ui: UI; id: string; title: string; selected: boolean; onPress: () => void; vertical?: boolean; chartLayout?: boolean;
 }) {
   return <Pressable accessibilityRole="tab" accessibilityState={{ selected }} testID={id} onPress={onPress}
     style={[styles.segment, vertical && styles.full, selected && { backgroundColor: ui.colors.goldChipBg }]}>
-    <Text style={[ui.label, styles.center]}>{title}</Text>
+    <Text style={[chartLayout ? ui.layoutLabel : ui.label, styles.center]}>{title}</Text>
   </Pressable>;
 }
 
@@ -118,11 +119,11 @@ function Controls({ ui, views, props, onCompare }: { ui: UI; views: Views; props
     <View style={[styles.controls, wrapToggle && styles.column]}>
       <View accessibilityRole="tablist" style={[ui.card, styles.segments, wrapToggle ? styles.full : styles.flex, vertical && styles.column]}>
         {(Object.keys(layouts) as Layout[]).map(id => <Segment key={id} ui={ui} title={copy[id]}
-          vertical={vertical} id={'kundali-view-' + layouts[id]} selected={layout === id} onPress={() => onLayout(id)} />)}
+          chartLayout vertical={vertical} id={'kundali-view-' + layouts[id]} selected={layout === id} onPress={() => onLayout(id)} />)}
         <Pressable testID="kundali-chakra" accessibilityRole="button" accessibilityLabel={copy.chakra}
           accessibilityHint={copy.compare} onPress={onCompare}
           style={[styles.segment, !vertical && styles.compare, vertical && styles.full]}>
-          <Text style={[ui.label, styles.center]}>{copy.sudarshan}</Text>
+          <Text style={[ui.layoutLabel, styles.center]}>{copy.sudarshan}</Text>
         </Pressable>
       </View>
       <Pressable testID="kundali-gochar-overlay" accessibilityRole="switch" accessibilityState={{ checked: overlay }}

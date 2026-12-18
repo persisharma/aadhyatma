@@ -18,7 +18,16 @@ function petals(count: number, inner: number, control: number, width: number, ti
       'Q' + point(width, control) + ' ' + point(0, inner) + 'Z';
   }).join('');
 }
+function dots(count: number, radius: number, offset: number) {
+  return Array.from({ length: count }, (_, i) => {
+    const angle = (i + offset) * 2 * Math.PI / count;
+    return 'M' + (radius * Math.cos(angle) - 1).toFixed(2) + ' ' + (radius * Math.sin(angle)).toFixed(2) +
+      'a1 1 0 1 0 2 0a1 1 0 1 0 -2 0';
+  }).join('');
+}
 const rays = petals(12, 10, 15, 8, 22);
+const flecks = dots(12, 18.5, 0.5);
+const tips = dots(16, 46, 0);
 const innerRays = petals(12, 13, 17, 3.2, 20);
 const lotus = petals(16, 21, 30, 10, 43) + petals(16, 21, 30, 6, 38);
 
@@ -27,8 +36,8 @@ const CardArt = React.memo(function CardArt({ first }: { first: boolean }) {
   return <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={StyleSheet.absoluteFill}>
     <Svg width="100%" height="100%">
       <Defs>
-        <LinearGradient id={id} x1="0%" x2="100%" y1="0%" y2="33%">
-          <Stop offset="0%" stopColor={first ? '#FFE8B6' : '#FFF2D3'} />
+        <LinearGradient id={id} x1="-1%" x2="101%" y1="22%" y2="78%">
+          <Stop offset={first ? '0%' : '10%'} stopColor={first ? '#FFE8B6' : '#FFF2D3'} />
           <Stop offset="78%" stopColor={first ? '#FFD894' : '#FFE8BC'} />
           <Stop offset="100%" stopColor={first ? '#FFD38A' : '#FFDFA8'} />
         </LinearGradient>
@@ -37,6 +46,7 @@ const CardArt = React.memo(function CardArt({ first }: { first: boolean }) {
     </Svg>
     <Svg width={96} height={96} viewBox="-50 -50 100 100" style={styles.lotus} stroke="#B36920" fill="none">
       <Path d={lotus} />
+      <Path d={tips} fill="#B36920" />
       <Circle r={20} /><Circle r={17} /><Circle r={11} />
     </Svg>
   </View>;
@@ -46,8 +56,9 @@ function HouseNumber({ house, factor, fontScale }: { house: number; factor: numb
   const scale = factor * fontScale;
   const size = 22 * scale;
   return <View style={[styles.badge, { width: size, height: size }]}>
-    <Svg width={32 * scale} height={32 * scale} viewBox="-24 -24 48 48" style={styles.seal} pointerEvents="none" accessible={false}>
+    <Svg width={32 * scale} height={32 * scale} viewBox="-24 -24 48 48" style={[styles.seal, { top: -5 * scale, left: -5 * scale }]} pointerEvents="none" accessible={false}>
       <Path d={rays} fill="#FFEBAD" stroke="#BE7825" />
+      <Path d={flecks} fill="#B96D29" />
       <Path d={innerRays} fill="#E7A240" />
       <Circle r={15.4} stroke="#B25B14" strokeWidth={1.25} fill={house === 1 ? '#A83A08' : '#FFDD92'} />
     </Svg>
@@ -66,17 +77,19 @@ export function KundaliChartGrid({ ui, cells, onOpen }: Props) {
   const topicSize = (compact ? 14 : 15.5) * factor;
   const planetSize = (compact ? 13 : 14) * factor;
   function card(cell: ChartCell, house: number) {
-    // Avoid stranding a short final word on its own line in the Hindi captions.
+    // Retain both the Sanskrit and Western names shown by the English list.
+    const sign = ui.lang === 'en' ? ui.sign(cell.index) : cell.sign + copy.signSuffix;
+    // Keep the conjunction with the second half of longer Hindi topics.
     const topic = ui.topic(house);
     const heading = ui.lang === 'hi' && columns === 2
-      ? topic.replace(/(\s)(\S{1,6}) (\S{1,5})$/u, '$1$2\u00a0$3') : topic;
+      ? topic.replace(/ और (\S+) (\S+)$/u, ' और\u00a0$1\u00a0$2') : topic;
     return <Pressable key={house} testID={'kundali-house-topic-' + house} accessibilityRole="button"
       accessibilityLabel={cell.label} onPress={() => onOpen(house)}
       style={({ pressed }) => [styles.card, compact && styles.compact, house === 1 && styles.first, pressed && styles.pressed]}>
       <CardArt first={house === 1} />
       <View style={styles.top}>
         <HouseNumber house={house} factor={factor} fontScale={fontScale} />
-        <Text style={[ui.label, styles.sign]}>{cell.sign}{copy.signSuffix}</Text>
+        <Text style={[ui.label, styles.sign]}>{sign}</Text>
         <Text style={styles.arrow}>›</Text>
       </View>
       <Text textBreakStrategy="balanced" lineBreakStrategyIOS="standard"

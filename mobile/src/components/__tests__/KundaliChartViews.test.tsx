@@ -5,7 +5,7 @@ import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { GitaLanguageProvider, type Lang } from '@/data/gita/language';
 import { computeGocharSnapshot } from '@/panchang/gochar';
 import { syntheticLearningChart } from '@/panchang/__tests__/fixtures/learningChart';
-import { computeKundali, GRAHA_NAMES_EN, GRAHA_ORDER, RASHI_NAMES_EN } from '@/panchang/kundali';
+import { computeKundali, GRAHA_NAMES_EN, GRAHA_ORDER, RASHI_NAMES_EN, RASHI_NAMES_WESTERN } from '@/panchang/kundali';
 import { learningReadings } from '@/panchang/kundaliLearning';
 import { wholeSignView, type ChartOrigin } from '@/panchang/kundaliViews';
 import { KundaliChartViews } from '../KundaliChartViews';
@@ -157,7 +157,7 @@ test('List cards match both diagrams and keep transit names separate across orig
         const natal = adult.grahas.filter(g => g.rashiIndex === sign).map(g => GRAHA_NAMES_EN[g.graha]);
         const today = snapshot.transits.filter(g => g.transitRashiIndex === sign).map(g => GRAHA_NAMES_EN[g.graha]);
         expect(texts).toContain(String(i + 1));
-        expect(texts).toContain(RASHI_NAMES_EN[sign]);
+        expect(texts).toContain(RASHI_NAMES_EN[sign] + ' · ' + RASHI_NAMES_WESTERN[sign]);
         expect(texts.filter(t => Object.values(GRAHA_NAMES_EN).includes(t))).toEqual(natal);
         expect(texts.includes('—')).toBe(!natal.length);
         expect(texts.filter(t => t.startsWith('+ '))).toEqual(overlay && today.length ? ['+ ' + today.join(', ')] : []);
