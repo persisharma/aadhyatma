@@ -263,14 +263,36 @@ test('gallery pages retain older public posts but isolate trials, secrets, old g
   assert.doesNotMatch(JSON.stringify(first), /private|access_token/);
   assert.equal((await (await get('?gallery=1')).json()).items.length, 3);
   const probe = (input, init) => handle(new Request(input, init), env);
-  await checkFeed(url, 'gallery', probe);
+  assert.deepEqual(await checkFeed(url, 'gallery', probe), { pages: 2, reels: 1, posts: 20 });
+  await assert.rejects(checkFeed(url, 'gallery', async () =>
+    Response.json({ ...first, items: first.items.slice(0, 1), more: false },
+      { headers: { 'cache-control': 'no-store' } })), /only one item/);
+  for (const [defect, pattern] of [
+    [{ verifiedAt: first.verifiedAt - 1 }, /changed/],
+    [{ truncated: true }, /finish/],
+    [{ items: [first.items[0]] }, /Duplicate/],
+  ]) {
+    await assert.rejects(checkFeed(url, 'gallery', async (input, init) => {
+      const res = await probe(input, init);
+      if (init.method !== 'GET' || !input.endsWith('=1')) return res;
+      return Response.json({ ...await res.json(), ...defect }, { headers: res.headers });
+    }), pattern);
+  }
+  await assert.rejects(checkFeed(url, 'gallery', (input, init) =>
+    input.endsWith('=1') ? new Response(null, { status: 404 }) : probe(input, init)), /404/);
   await assert.rejects(checkFeed(url, 'gallery', async input =>
     input.includes('?gallery=') ? new Response(null, { status: 404 }) : get()), /404/);
-  assert.equal((await get('?gallery=2')).status, 204);
+  assert.equal((await get('?gallery=2')).status, 503);
   assert.equal((await get('?gallery=-1')).status, 400);
   feed.keys.set(HOLDOUT_KEY, '1000000000-3000000000');
   assert.equal((await get('?gallery=0')).status, 204);
   feed.keys.delete(HOLDOUT_KEY);
   feed.keys.set(INSTAGRAM_FEED_KEY, reelSnapshot(first.verifiedAt + 1));
+  assert.equal((await get('?gallery=0')).status, 503);
+  feed.keys.delete('instagram-gallery-v2:0');
+  assert.equal((await get('?gallery=0')).status, 404);
+  feed.keys.set(INSTAGRAM_FEED_KEY, 'invalid');
+  assert.equal((await get('?gallery=0')).status, 503);
+  feed.keys.set(INSTAGRAM_FEED_KEY, JSON.stringify({ version: 1, verifiedAt: Date.now(), item: null }));
   assert.equal((await get('?gallery=0')).status, 204);
 });

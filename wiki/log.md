@@ -1831,3 +1831,7 @@ AGENTS.md, CLAUDE.md, the Copilot instructions, the wiki-first rule and the PR t
 ## [2026-12-18] ingest | Existing Oracle backend application releases
 
 Documented manual dispatch on protected main, GitHub secret storage, public build checks, rollback and the separate infrastructure cutover in [[integrations/device-registry]].
+
+## [2026-12-19] ingest | Instagram Home gallery rollout
+
+Documented the gallery route, recovery on cold launch, archive filtering and production OTA verification in [[subsystems/engagement-prompts]].

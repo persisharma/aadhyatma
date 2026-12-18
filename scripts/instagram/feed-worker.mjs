@@ -28,14 +28,15 @@ function isHoldout(calendar, now) {
 }
 
 // Returns the snapshot text to serve, or null when the card must stay hidden.
-async function readFeed(kv, now) {
+async function readFeed(kv, now, gallery) {
   if ((await kv.get(ENABLED_KEY)) !== 'true') return null;
   const values = await kv.get([HOLDOUT_KEY, SNAPSHOT_KEY]);
   if (isHoldout(values.get(HOLDOUT_KEY), now)) return null;
   // Never proxy arbitrary KV text. Serialize only fields in the public schema.
   const raw = values.get(SNAPSHOT_KEY);
-  if (!raw || Buffer.byteLength(raw) > INSTAGRAM_FEED_MAX_BYTES) return null;
-  const snapshot = parseInstagramSnapshot(raw);
+  const snapshot = raw && Buffer.byteLength(raw) <= INSTAGRAM_FEED_MAX_BYTES && parseInstagramSnapshot(raw);
+  // A transient KV failure must not tell gallery clients to erase their cache.
+  if (gallery && !snapshot) throw new Error('Feed unavailable');
   return snapshot ? JSON.stringify(snapshot) : null;
 }
 
@@ -54,12 +55,23 @@ export function createFeedHandler({ clock = Date.now, memoMs = MEMO_MS } = {}) {
     try {
       const now = clock();
       if (!memo || now >= memo.until) {
-        let snapshot = await readFeed(env.FEED, now);
+        let snapshot = await readFeed(env.FEED, now, page >= 0);
         if (page >= 0 && snapshot) {
-          const current = JSON.parse(snapshot).verifiedAt;
+          const current = JSON.parse(snapshot);
           const raw = await env.FEED.get(GALLERY_KEY + page);
           const parsed = raw && parseGalleryPage(raw, page, now);
-          snapshot = parsed && parsed.verifiedAt === current ? JSON.stringify(parsed) : null;
+          if (parsed && parsed.verifiedAt === current.verifiedAt) {
+            snapshot = JSON.stringify(parsed);
+          } else if (page === 0 && current.item && !raw) {
+            // A verified v1-only publisher is still active during rollout.
+            return new Response(null, { status: 404, headers: NO_STORE });
+          } else if (current.item || page > 0) {
+            // KV pages can propagate in a different order. Only a deliberate
+            // removal should send the cache-clearing 204 to a gallery client.
+            throw new Error('Gallery generation unavailable');
+          } else {
+            snapshot = null;
+          }
         }
         memo = { until: now + memoMs, snapshot };
         pages.set(page, memo);
