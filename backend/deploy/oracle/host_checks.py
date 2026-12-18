@@ -110,9 +110,11 @@ class HostTests(unittest.TestCase):
         self.archived = False
         self.failed = False
         self.calls = []
-        stack.enter_context(patch.object(a.time, "strftime", return_value="2026-12-17"))
+        # Keep subprocess timeout polling on the real clock, including on Linux.
+        clock = stack.enter_context(patch.object(a, "time", wraps=a.time))
+        clock.strftime.return_value = "2026-12-17"
         self.host = a.Host(NEW)
-        stack.enter_context(patch.object(a.time, "sleep", side_effect=self.operator))
+        clock.sleep.side_effect = self.operator
 
     def operator(self, _):
         save(
