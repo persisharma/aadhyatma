@@ -3246,21 +3246,23 @@ once when a paged reader reaches its **last content page** — the shared `useRe
 when a reading is opened straight onto its last page (deep link / resume-at-end) or for a single-page
 reading. All provider cards, including calendar/Panchang and Suvichar, already report their share moment.
 
-**Lifetime cap (`MAX_ASKS` = 3).** Across the whole app lifetime the sheet auto-opens at most three
-times (any outcome — shown counts, not just accepted), mirroring the OS's own ~3-prompts-a-year
-restraint so a user who ignores it three times is left alone. The manual More → Rate row is exempt
-(it spends no ask slot). A successful store hand-off still ends automatic asks before the cap.
-
-**Response-specific repeats (product decision, 3 Nov 2026).**
+**Android rating limits (18 Dec 2026).** Allow up to three initial automatic displays
+(`MAX_ASKS`) before the first successful Play redirect. After that redirect allow up to
+two additional displays (`MAX_POST_STORE_ASKS`) per review campaign. Each display counts,
+including a dismissed or interrupted prompt. Manual More → Rate opens spend no slot.
+Further redirects never refill the allowance. iOS retains its separate StoreKit rules.
 
 | Response | Next automatic ask |
 |---|---|
-| Close / Maybe later / app killed while ask is open | After 7 days OR the next completed action, whichever is earlier; a launch before 7 days alone does not qualify |
-| 1–3 stars submitted | After a full 30-day pause. Actions cannot shorten it. |
-| Any successful store hand-off | End automatic rating asks. On the next completed share/save/practice action, offer social following; no immediate prompt on store return |
-| Failed review URL and failed listing fallback | Keep review eligibility and the existing dismissal/low-star retry cadence; do not unlock social |
+| Dismissed or interrupted before any redirect | After seven days or the next completed action, whichever comes first |
+| Submitted 1–3 stars | Pause rating and social prompts for 30 days, then apply the remaining limits and action requirements |
+| Successful Play redirect or later follow-up | Wait at least seven days from the latest rating display or response. Only a completed reading, routine, mala, share or new bookmark can trigger a follow-up. |
+| Both store links failed | Keep existing retry eligibility and rest periods. Failure does not unlock social or additional asks. |
 
-Legacy `rated` and positive hand-off counters migrate to social; an initial-rollout legacy `declined` remains suppressed. The manual More rating row always opens rating.
+Opening Play cannot confirm a published rating. While a follow-up is due, reserve the next
+qualifying action for rating. Otherwise social can appear on a subsequent action. Never open
+a rating follow-up on launch or resume, or replay an older social deadline over a newer rating.
+Legacy `rated` records and positive hand-off counts use the same rules. Preserve legacy declines.
 
 **Social follow stage (7 Nov 2026).** The same centered parchment modal offers a localized title (“भक्ति से जुड़े रहें” / “Stay connected with Vedansh”), one short sentence about daily thoughts and festival stories, and independent Instagram/Facebook rows. Each row is a hairline-bordered group holding a **filled saffron primary button** (`colors.saffron`, `radii.md`, same weight as Submit) with the Phosphor brand glyph (24pt) and a centred, wrapping label in `onPrimary` (16pt, min 48pt target), then a separate underlined “Already following” text link (14pt, min 44pt). The follow button must always outweigh the confirmation link — a plain-text follow label beside an underlined confirmation read as the reverse (fixed 8 Nov 2026). Only configured, valid HTTPS profile links appear. Facebook is configured with the owner-supplied page share link in `engagementPrompts.ts`; a missing or invalid target stays hidden. Opening a page uses the installed app/browser and does not mark it followed. Explicit confirmations hide that platform and persist independently. Completing every configured platform closes the sheet and suppresses it for this campaign. A link failure shows localized retry text without losing progress. “Maybe later” follows the same two days OR next action cadence; first entry needs a completed action, never foreground alone.
 
@@ -3276,7 +3278,7 @@ cause an immediate automatic reopen: only the next distinct action or the elapse
 qualifies. Foregrounding checks time-based eligibility; it never counts as the required
 post-store action. The manual More row cancels pending automatic opens.
 
-**Persistence.** `@vedansh/rating-prompt` keeps existing counters/outcomes and adds a review `campaignId` plus nested `social` (`campaignId`, `askCount`, `lastAskedAt`, independent `confirmed` flags). Keep the old follow-up timestamp readable for storage compatibility, but it no longer schedules another review. Parsing validates old/corrupt records and applies campaign changes at hydration; writes are serialized. No extra storage key, native dependency, backend tracking or automatic network fetch. Rating/share triggers stay additive and lightweight. Known failed/cancelled shares never earn either prompt. Store URL success is a dispatched hand-off, not a confirmed submitted review; social page opening is not a confirmed follow.
+**Persistence.** `@vedansh/rating-prompt` keeps the automatic follow-up count (`postStoreAskCount`), existing counters/outcomes, a review `campaignId` plus nested `social` (`campaignId`, `askCount`, `lastAskedAt`, independent `confirmed` flags). Keep the old follow-up timestamp readable for storage compatibility, but it no longer schedules another review. Parsing validates old/corrupt records and applies campaign changes at hydration; writes are serialized. No extra storage key, native dependency, backend tracking or automatic network fetch. Rating/share triggers stay additive and lightweight. Known failed/cancelled shares never earn either prompt. Store URL success is a dispatched hand-off, not a confirmed submitted review; social page opening is not a confirmed follow.
 
 **Store link recovery.** More → Rate on iOS tries the review URL, then the listing. If both fail, show the localized error and Try again directly below the row. On Android the failed link stays on the open card. A retry repeats the hand-off without recording another sentiment. Back cancels a pending fallback. The 30-day low-rating rest survives a failed hand-off and dismissal. An accepted Android hand-off advances the existing social cadence.
 

@@ -9,9 +9,11 @@ status: current
 
 ## Summary
 
-Rating and social following share `RatingPromptProvider`, the lightweight `ratingAsk` action bridge and one modal. Two launches OR two active days OR a completed share/save/practice action earn the first rating prompt. Dismissals use two days OR next completed action; low stars without a store handoff retain 30 days.
+Rating and social following share `RatingPromptProvider`, the `ratingAsk` action bridge and one modal. Android allows three initial automatic asks. Two launches, two active days or a completed action can earn the first ask. Before a successful Play redirect, dismissals can repeat after seven days or the next completed action.
 
-After a successful store URL dispatch, automatic rating ends and the next completed action earns social following. Store return alone does not open social. Instagram and configured Facebook each have a link and an explicit Already following confirmation. Page opening does not prove following. All configured confirmations end that campaign. Legacy handoffs advance to social; legacy declines stay suppressed.
+Opening Play cannot confirm a public review. Android allows two further automatic asks per review campaign. Each requires a completed reading, routine, mala, share or new bookmark at least seven days after the latest rating display or response. Further redirects never reset `postStoreAskCount`. A submitted low score pauses both prompts for 30 days. Legacy redirects qualify under the same rules and declines remain suppressed.
+
+A due rating takes priority over social. Otherwise a new action can earn the first social prompt after a redirect. Social dismissal allows another ask after two days or the next completed action. Only explicit Already following confirmations count for Instagram and Facebook. Confirming all configured pages ends social prompts for that campaign.
 
 ## Working rules
 

@@ -21,8 +21,10 @@ import {
   afterDismissed,
   afterLowRating,
   afterRated,
+  inLowRatingCooldown,
   isEligibleForRatingPrompt,
   parseRatingPromptState,
+  postStoreRatingDue,
   STORE_MIN_STARS,
   storeListingUrl,
   storeReviewUrl,
@@ -49,7 +51,7 @@ import { emitEvent } from '@/analytics/eventBus';
  *    (routine celebration done, a mala completed, a verse shared) calls
  *    `requestAsk(trigger)`. The request is honoured on its persisted response-specific time/action cadence,
  *    including first-visit shares/saves, and never on top of another
- *    first-run/post-update surface. Opening records the ask; the next response selects its repeat rule. A successful store hand-off advances automatic asks to social following.
+ *    first-run/post-update surface. Opening records the ask; the next response selects its repeat rule. Android follow-ups take priority over social when due.
  *  - Manual — the "Rate the App" row in More (§37) calls `open()`, which
  *    bypasses the gate and does NOT spend an ask slot. A user who goes looking
  *    for it has already opted in.
@@ -210,20 +212,32 @@ export function RatingPromptProvider({
       if (!readyRef.current) return;
 
       if (handoffRef.current) return;
-      const social = stateRef.current.storeHandoffCount > 0 && stateRef.current.outcome !== 'declined';
+      // Pick one prompt and use the same arbitration again after the settle delay.
+      const choosePrompt = () => {
+        const current = stateRef.current;
+        const now = Date.now();
+        const action = trigger !== 'app-engaged';
+        if (blockedRef.current || current.outcome === 'declined') return null;
+        if (current.storeHandoffCount > 0) {
+          if (Platform.OS === 'android') {
+            if (inLowRatingCooldown(current, now)) return null;
+            if (postStoreRatingDue(current, now)) return action ? 'rating' : null;
+            // A previous social deadline must not reopen the modal over a newer rating.
+            const lastRating = Math.max(current.lastAskedAt ?? 0, current.respondedAt ?? 0);
+            if (!action && (current.social.lastAskedAt ?? 0) <= lastRating) return null;
+          }
+          return isEligibleForSocialPrompt(current.social, true, action, now) ? 'social' : null;
+        }
+        if (Platform.OS === 'ios' && (!action || (current.lastAskedAt !== null &&
+            now - current.lastAskedAt < REASK_COOLDOWN_DAYS * 86400000))) return null;
+        return isEligibleForRatingPrompt({
+          trigger, state: current, ...engagementRef.current, now, blockedBySurface: blockedRef.current,
+        }) ? 'rating' : null;
+      };
+      const kind = choosePrompt();
+      if (!kind || isBrandLaunchVisible() || isExploreSurfaceOpen()) return;
+      const social = kind === 'social';
       const nativeAsk = Platform.OS === 'ios' && !social;
-      if (nativeAsk && (trigger === 'app-engaged' ||
-          (stateRef.current.lastAskedAt !== null &&
-           Date.now() - stateRef.current.lastAskedAt < REASK_COOLDOWN_DAYS * 86400000))) return;
-      const eligible = social ? isEligibleForSocialPrompt(stateRef.current.social, true,
-        trigger !== 'app-engaged', Date.now()) : isEligibleForRatingPrompt({
-        trigger,
-        state: stateRef.current,
-        ...engagementRef.current,
-        now: Date.now(),
-        blockedBySurface: blockedRef.current,
-      });
-      if (!eligible || blockedRef.current || isBrandLaunchVisible() || isExploreSurfaceOpen()) return;
 
       pendingRef.current = setTimeout(() => {
         pendingRef.current = null;
@@ -232,16 +246,7 @@ export function RatingPromptProvider({
         if (AppState.currentState === 'background' || AppState.currentState === 'inactive') return;
         if (isRatingInteractionActive()) return;
         // Manual rating/feedback may have changed the persisted outcome during the delay.
-        const currentSocial = stateRef.current.storeHandoffCount > 0 && stateRef.current.outcome !== 'declined';
-        if (currentSocial !== social) return;
-        if (!(social ? isEligibleForSocialPrompt(stateRef.current.social, true,
-          trigger !== 'app-engaged', Date.now()) : isEligibleForRatingPrompt({
-          state: stateRef.current,
-          ...engagementRef.current,
-          trigger,
-          now: Date.now(),
-          blockedBySurface: blockedRef.current,
-        }))) return;
+        if (choosePrompt() !== kind) return;
         const repeat = social || stateRef.current.campaignId !== 'initial' ||
           stateRef.current.lastAskedAt !== null || stateRef.current.respondedAt !== null;
         if (nativeAsk) {
@@ -267,7 +272,7 @@ export function RatingPromptProvider({
         persist(social ? { ...current, social: { ...current.social,
           askCount: current.social.askCount + 1, lastAskedAt: Date.now() } }
           : afterAsked(current, Date.now(), trigger));
-        kindRef.current = social ? 'social' : 'rating';
+        kindRef.current = kind;
         setPromptKind(kindRef.current);
         setSocialLinkError(false);
         visibleRef.current = true;

@@ -52,8 +52,7 @@ describe('thresholds', () => {
     expect(MIN_APP_OPENS).toBe(2);
     expect(MIN_ACTIVE_DAYS).toBe(2);
     expect(REASK_COOLDOWN_DAYS).toBe(7);
-    // Lifetime ceiling of 3 automatic asks (OS-style restraint); then only a
-    // rating or opt-out — never more auto-asks.
+    // Initial asks and post-store follow-ups have separate limits.
     expect(MAX_ASKS).toBe(3);
   });
 });
@@ -63,7 +62,7 @@ describe('isEligibleForRatingPrompt', () => {
     expect(isEligibleForRatingPrompt(eligibleInput())).toBe(true);
   });
 
-  it('never asks a user who already rated or opted out', () => {
+  it('usage alone never reopens a hand-off or opt-out', () => {
     for (const outcome of ['rated', 'declined'] as const) {
       const state: RatingPromptState = { ...RATING_PROMPT_DEFAULTS, outcome };
       expect(isEligibleForRatingPrompt(eligibleInput({ state }))).toBe(false);
@@ -164,7 +163,7 @@ describe('state transitions', () => {
     expect(state.asksByTrigger).toEqual({ 'verse-shared': 2, 'mala-complete': 1 });
   });
 
-  it('afterRated and afterDeclined are both terminal', () => {
+  it('hand-offs and declines both suppress immediate asks', () => {
     expect(afterRated(afterRated(RATING_PROMPT_DEFAULTS, NOW), NOW).outcome).toBe('rated');
     expect(afterDeclined(RATING_PROMPT_DEFAULTS, NOW).outcome).toBe('declined');
     expect(isEligibleForRatingPrompt(eligibleInput({ state: afterRated(afterRated(RATING_PROMPT_DEFAULTS, NOW), NOW) }))).toBe(
@@ -189,7 +188,7 @@ describe('state transitions', () => {
       )
     ).toBe(false);
 
-    // And a store hand-off (if one ever happens before the cap) is still terminal.
+    // Time alone never earns a post-store follow-up.
     expect(
       isEligibleForRatingPrompt(
         eligibleInput({ state: afterRated(RATING_PROMPT_DEFAULTS, NOW), now: NOW + 1000 * DAY_MS })
@@ -323,18 +322,68 @@ describe('response-specific repeat policy', () => {
     expect(isEligibleForRatingPrompt(eligibleInput({ state, now: NOW + 30 * DAY_MS - 1, trigger: 'verse-shared' }))).toBe(false);
     expect(isEligibleForRatingPrompt(eligibleInput({ state, now: NOW + 30 * DAY_MS, trigger: 'verse-shared' }))).toBe(true);
   });
-  it.each([1, 2, 3, 4, 5])('a successful %s-star store hand-off ends automatic rating asks', (stars) => {
-    const state = afterRated(asked, NOW, stars);
-    expect(state).toMatchObject({ outcome: 'rated', response: 'store', storeHandoffCount: 1 });
-    expect(timeBasedRatingAskAt(state)).toBeNull();
-    expect(isEligibleForRatingPrompt(eligibleInput({ state, now: NOW + 100 * DAY_MS, trigger: 'verse-shared' }))).toBe(false);
+  it.each(['bookmark-saved', 'content-shared', 'routine-complete', 'mala-complete',
+    'reading-complete', 'verse-shared', 'prose-shared'] as const)(
+    'after a hand-off, %s needs a full week and an available surface', trigger => {
+      const state = afterRated(asked, NOW);
+      const now = NOW + 7 * DAY_MS;
+      expect(timeBasedRatingAskAt(state)).toBeNull();
+      expect(isEligibleForRatingPrompt(eligibleInput({ state, now, trigger: 'app-engaged' }))).toBe(false);
+      expect(isEligibleForRatingPrompt(eligibleInput({ state, now, trigger, blockedBySurface: true }))).toBe(false);
+      expect(isEligibleForRatingPrompt(eligibleInput({ state, now: now - 1, trigger }))).toBe(false);
+      expect(isEligibleForRatingPrompt(eligibleInput({ state, now, trigger }))).toBe(true);
+    });
+
+  it('allows only two post-store displays, even across repeat hand-offs, manual opens and reloads', () => {
+    const trigger = 'routine-complete';
+    const reload = (state: RatingPromptState) => parseRatingPromptState(JSON.stringify(state));
+    const first = afterRated({ ...asked, askCount: 3 }, NOW);
+    const week = 7 * DAY_MS;
+    expect(isEligibleForRatingPrompt(eligibleInput({ state: first, trigger, now: NOW + week }))).toBe(true);
+    const second = reload(afterRated(afterAsked(first, NOW + week, trigger), NOW + week + 1));
+    expect(isEligibleForRatingPrompt(eligibleInput({ state: second, trigger, now: NOW + 2 * week }))).toBe(false);
+    const at = NOW + 2 * week + 1;
+    expect(isEligibleForRatingPrompt(eligibleInput({ state: second, trigger, now: at }))).toBe(true);
+    const exhausted = reload(afterAsked(second, at, trigger));
+    for (const state of [exhausted, reload(afterRated(exhausted, at)), afterDismissed(exhausted, at)]) {
+      expect(isEligibleForRatingPrompt(eligibleInput({ state, trigger, now: NOW + 100 * DAY_MS }))).toBe(false);
+    }
   });
+
+  it('counts an interrupted follow-up across a restart and honours a later dismissal', () => {
+    const trigger = 'reading-complete';
+    const week = 7 * DAY_MS;
+    const followup = afterAsked(afterRated(asked, NOW), NOW + week, trigger);
+    for (const saved of [followup, afterDismissed(followup, NOW + week + 1000)]) {
+      const state = parseRatingPromptState(JSON.stringify(saved));
+      expect(state.postStoreAskCount).toBe(1);
+      expect(state.response).toBe(saved.response);
+      const due = (saved.respondedAt ?? saved.lastAskedAt!) + week;
+      expect(isEligibleForRatingPrompt(eligibleInput({ state, trigger, now: due - 1 }))).toBe(false);
+      expect(isEligibleForRatingPrompt(eligibleInput({ state, trigger, now: due }))).toBe(true);
+    }
+  });
+
+  it('keeps a low response after a past redirect across restart and requires a new action after 30 days', () => {
+    const at = NOW + 7 * DAY_MS;
+    const followup = afterAsked(afterRated(asked, NOW), at, 'reading-complete');
+    const state = parseRatingPromptState(JSON.stringify(afterLowRating(followup, at)));
+    expect(state.response).toBe('low');
+    expect(timeBasedRatingAskAt(state)).toBeNull();
+    const now = at + 30 * DAY_MS;
+    expect(isEligibleForRatingPrompt(eligibleInput({ state, now }))).toBe(false);
+    expect(isEligibleForRatingPrompt(eligibleInput({ state, now: now - 1, trigger: 'mala-complete' }))).toBe(false);
+    expect(isEligibleForRatingPrompt(eligibleInput({ state, now, trigger: 'mala-complete' }))).toBe(true);
+  });
+
   it('migrates legacy one/two-handoff records without resurrecting opt-outs', () => {
     for (const value of [{ outcome: 'rated' }, { outcome: 'pending', storeHandoffCount: 1 }, { outcome: 'rated', storeHandoffCount: 2 }]) {
       const state = parseRatingPromptState(JSON.stringify({ ...value, lastAskedAt: NOW }));
       expect(state.outcome).toBe('rated');
       expect(isEligibleForRatingPrompt(eligibleInput({ state, trigger: 'verse-shared' }))).toBe(false);
     }
-    expect(parseRatingPromptState(JSON.stringify({ outcome: 'declined' })).outcome).toBe('declined');
+    const state = parseRatingPromptState(JSON.stringify({ outcome: 'declined', storeHandoffCount: 1 }));
+    expect(state.outcome).toBe('declined');
+    expect(isEligibleForRatingPrompt(eligibleInput({ state, trigger: 'bookmark-saved' }))).toBe(false);
   });
 });

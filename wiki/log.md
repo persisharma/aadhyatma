@@ -1813,3 +1813,7 @@ Updated [engagement prompts](subsystems/engagement-prompts.md) for the editable 
 ## [2026-12-18] ingest | Panchang-first Home and Jyotish shortcuts
 
 Updated the overview and Panchang navigation notes for the shared Home cover sizes, direct Kundali and Rashifal routes, and the Jyotish gallery shortcut.
+
+## [2026-12-18] ingest | Android rating follow-ups after opening Play
+
+Updated the engagement prompt rules for two action-triggered reminders, seven-day spacing, the low-feedback pause and social prompt priority.

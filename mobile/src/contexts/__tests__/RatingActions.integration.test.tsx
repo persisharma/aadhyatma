@@ -168,7 +168,7 @@ it('a low-star submission closes the prompt and keeps the 30-day pause', async (
   expect(rating.state.response).toBe('low');
 });
 
-it('a store hand-off advances to social on the next action, not on foreground', async () => {
+it('during the first week after a redirect only a completed action earns the first social prompt', async () => {
   jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
   jest.spyOn(Share, 'share').mockResolvedValue({ action: Share.sharedAction });
   await mount(); act(() => bookmarks.addBookmark(saved)); await settle();
@@ -230,4 +230,76 @@ it.each(['available', 'suppressed', 'missing', 'failed'])('iOS bookmark save wit
   expect(link).toHaveBeenCalledTimes(1);
   AppState.currentState = previousState;
   expect(rating.visible).toBe(false);
+});
+
+it('reserves an overdue Android rating for a completed action, even when a social repeat is due', async () => {
+  const now = Date.now();
+  mockStore.set(RATING_PROMPT_STORAGE_KEY, JSON.stringify({
+    outcome: 'rated', askCount: 3, storeHandoffCount: 1, respondedAt: now - 8 * 86400000,
+    social: { campaignId: 'initial', lastAskedAt: now - 4 * 86400000, askCount: 1 },
+  }));
+  await mount(); await settle();
+  expect(rating.visible).toBe(false);
+  act(() => rating.requestAsk('app-engaged')); await settle();
+  expect(rating.visible).toBe(false);
+  act(() => bookmarks.addBookmark(saved)); await settle();
+  expect(rating.visible).toBe(true);
+  expect(rating.promptKind).toBe('rating');
+  act(() => rating.dismiss()); await settle();
+  expect(rating.visible).toBe(false);
+  act(() => tree.unmount());
+  await mount(); await settle();
+  expect(rating.visible).toBe(false);
+  act(() => rating.requestAsk('reading-complete')); await settle();
+  expect(rating.promptKind).toBe('social');
+  expect(rating.state.askCount).toBe(4);
+});
+
+it('counts only visible follow-ups and keeps them available after social confirmations', async () => {
+  mockStore.set(RATING_PROMPT_STORAGE_KEY, JSON.stringify({
+    outcome: 'rated', respondedAt: Date.now() - 8 * 86400000,
+    social: { campaignId: 'initial', confirmed: { instagram: true, facebook: true } },
+  }));
+  await mount(); await settle();
+  act(() => rating.requestAsk('mala-complete'));
+  const finish = beginRatingInteraction();
+  await settle(); finish();
+  expect(rating.visible).toBe(false);
+  act(() => rating.requestAsk('routine-complete')); await settle();
+  expect(rating.visible).toBe(true);
+  expect(rating.promptKind).toBe('rating');
+  expect(rating.state).toMatchObject({ postStoreAskCount: 1, asksByTrigger: { 'routine-complete': 1 } });
+  await act(async () => { await rating.rate(2, 'audio'); });
+  act(() => tree.unmount());
+  await mount(); await settle();
+  act(() => rating.requestAsk('reading-complete')); await settle();
+  expect(rating.visible).toBe(false);
+  expect(rating.state.response).toBe('low');
+});
+
+it('waits for a key action after Play and pauses both prompts after low feedback', async () => {
+  const day = 86400000;
+  const play = jest.spyOn(Linking, 'openURL').mockClear().mockResolvedValue(true);
+  await mount();
+  act(() => bookmarks.addBookmark(saved)); await settle();
+  await act(async () => { await rating.rate(4); });
+  expect(play).toHaveBeenCalledTimes(1);
+  jest.setSystemTime(Date.now() + 7 * day);
+  act(() => rating.requestAsk('app-engaged')); await settle();
+  expect(rating.visible).toBe(false);
+  act(() => rating.requestAsk('reading-complete')); await settle();
+  expect(rating.visible).toBe(true);
+  expect(rating.promptKind).toBe('rating');
+  await act(async () => { await rating.rate(3, 'content'); });
+  act(() => tree.unmount());
+  await mount(); await settle();
+  jest.setSystemTime(Date.now() + 29 * day);
+  act(() => rating.requestAsk('routine-complete')); await settle();
+  expect(rating.visible).toBe(false);
+  jest.setSystemTime(Date.now() + day);
+  act(() => rating.requestAsk('mala-complete')); await settle();
+  expect(rating.visible).toBe(true);
+  expect(rating.promptKind).toBe('rating');
+  expect(rating.state.postStoreAskCount).toBe(2);
+  expect(play).toHaveBeenCalledTimes(1);
 });

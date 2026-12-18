@@ -348,15 +348,15 @@ describe('moment-triggered ask', () => {
     expect(modalVisible(tree)).toBe(true);
   });
 
-  test('shows social instead of rating after a legacy store hand-off', async () => {
+  test('prioritises an overdue rating over social on a legacy store hand-off', async () => {
     mockStore.set(
       RATING_PROMPT_STORAGE_KEY,
       JSON.stringify({ askCount: 1, lastAskedAt: 1, outcome: 'rated', storeHandoffCount: 2 })
     );
     const tree = await renderAndSettle();
     expect(modalVisible(tree)).toBe(true);
-    expect(allText(tree)).toContain('Stay connected with Vedansh');
-    expect(pressablesByLabel(tree, 'Rate 5 stars')).toHaveLength(0);
+    expect(allText(tree)).not.toContain('Stay connected with Vedansh');
+    expect(pressablesByLabel(tree, 'Rate 5 stars')).toHaveLength(1);
   });
 
   test('stays shut within 30 days of a 1–3★ tap', async () => {
