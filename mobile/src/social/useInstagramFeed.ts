@@ -66,7 +66,15 @@ async function readPage(page: number, signal: AbortSignal): Promise<DisplayPage 
 export async function loadGalleryPage(page: number, signal: AbortSignal): Promise<DisplayPage> {
   if (E2E_FIXTURE) {
     const fixture = await fetchInstagramSnapshot(signal);
-    return { version: 2, page, verifiedAt: Date.now(), items: fixture?.item ? [fixture.item] : [], more: false, truncated: false };
+    const now = Date.now();
+    const items: InstagramItem[] = fixture?.item ? [
+      fixture.item,
+      { id: '2', kind: 'post', permalink: 'https://www.instagram.com/p/VedanshPostTest/',
+        publicSince: now - 3 * 86400000, title: 'राम दरबार' },
+      { id: '3', kind: 'reel', permalink: 'https://www.instagram.com/reel/VedanshOlderTest/',
+        publicSince: now - 7 * 86400000, title: 'गजेन्द्र मोक्ष' },
+    ] : [];
+    return { version: 2, page, verifiedAt: now, items, more: false, truncated: false };
   }
   const result = await readPage(page, signal);
   if (result?.version !== 2) throw new Error('Gallery unavailable');

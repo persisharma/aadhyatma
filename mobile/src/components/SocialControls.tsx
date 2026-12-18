@@ -5,10 +5,8 @@ import { InstagramLogoIcon } from 'phosphor-react-native/src/icons/InstagramLogo
 import { useIsFocused } from '@react-navigation/native';
 import { emitEvent } from '@/analytics/eventBus';
 import { useRatingPrompt } from '@/contexts/RatingPromptContext';
-import { useTilePress } from '@/contexts/TilePressContext';
 import { socialFollowLabel, socialPageUrl, socialPlatformName, SOCIAL_PLATFORMS, type SocialPlatform } from '@/data/engagementPrompts';
 import { useGitaLanguage } from '@/data/gita/language';
-import type { HomeSocialTracker } from '@/social/homeSocialTracker';
 import type { InstagramItem } from '@/social/instagramFeedContract';
 import { useTheme } from '@/theme/ThemeContext';
 import { pick } from '@/utils/localize';
@@ -25,6 +23,8 @@ export const galleryCopy = {
   all: labels('सभी','All','બધાં','ಎಲ್ಲಾ','सर्व','అన్నీ'),
   reel: labels('रील','Reels','રીલ','ರೀಲ್ಸ್','रील','రీల్స్'),
   post: labels('पोस्ट','Posts','પોસ્ટ','ಪೋಸ್ಟ್‌ಗಳು','पोस्ट','పోస్ట్‌లు'),
+  archive: labels('Instagram पर और देखें','See more on Instagram','Instagram પર વધુ જુઓ','Instagram ನಲ್ಲಿ ಇನ್ನಷ್ಟು ನೋಡಿ','Instagram वर आणखी पाहा','Instagramలో మరిన్ని చూడండి'),
+  latestOnly: labels('अभी सिर्फ़ सबसे नई रील या पोस्ट दिख रही है।','Only the latest update is available right now.','હાલમાં માત્ર નવીનતમ અપડેટ ઉપલબ્ધ છે.','ಸದ್ಯಕ್ಕೆ ಇತ್ತೀಚಿನ ಅಪ್‌ಡೇಟ್ ಮಾತ್ರ ಲಭ್ಯವಿದೆ.','सध्या फक्त नवीनतम अपडेट उपलब्ध आहे.','ప్రస్తుతం తాజా అప్‌డేట్ మాత్రమే అందుబాటులో ఉంది.'),
   retry: labels('फिर कोशिश करें','Try again','ફરી પ્રયાસ કરો','ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ','पुन्हा प्रयत्न करा','మళ్లీ ప్రయత్నించండి'),
   empty: labels('अभी कुछ नहीं है','Nothing here yet','હજુ કંઈ નથી','ಇನ್ನೂ ಏನೂ ಇಲ್ಲ','सध्या काही नाही','ప్రస్తుతం ఏమీ లేదు'),
   more: labels('और देखें','Show more','વધુ જુઓ','ಇನ್ನಷ್ಟು ನೋಡಿ','आणखी पाहा','మరిన్ని చూడండి'),
@@ -40,7 +40,7 @@ export function recordSocial(screen: Surface, action: string) {
   void emitEvent('home_social', { screen, tab: 'home', params: { action } });
 }
 
-// The owner stays mounted while Home rechecks the feed on foreground return.
+// The owner stays mounted while the gallery rechecks the feed on foreground return.
 export function useSocialReturn(surface: Surface) {
   const answered = React.useRef(false);
   const [question, setQuestion] = React.useState<SocialPlatform>();
@@ -67,7 +67,7 @@ export function useSocialReturn(surface: Surface) {
     return () => { sub.remove(); pending.current = null; };
   }, [focused, check]);
   const busy = React.useRef(false);
-  const follow = async (platform: SocialPlatform, tracker?: HomeSocialTracker) => {
+  const follow = async (platform: SocialPlatform) => {
     const url = socialPageUrl(platform);
     if (!url || busy.current) return;
     busy.current = true;
@@ -76,10 +76,7 @@ export function useSocialReturn(surface: Surface) {
     const confirmed = state.social.confirmed[platform];
     pending.current = confirmed ? null : request;
     setQuestion(undefined);
-    if (!confirmed) {
-      if (tracker) tracker.tap(platform);
-      else recordSocial(surface, platform + '_tap');
-    }
+    if (!confirmed) recordSocial(surface, platform + '_tap');
     try {
       await Linking.openURL(url);
       if (!confirmed) recordSocial(surface, platform + '_opened');
@@ -98,41 +95,38 @@ export function useSocialReturn(surface: Surface) {
     recordSocial(surface, question + '_' + value);
     setQuestion(undefined);
   };
-  return { surface, follow, question: visible ? undefined : question, answer };
+  return { follow, question: visible ? undefined : question, answer };
 }
 
-export function FollowControls({ controls, tracker }: {
-  controls: ReturnType<typeof useSocialReturn>; tracker?: HomeSocialTracker;
+export function FollowControls({ controls }: {
+  controls: ReturnType<typeof useSocialReturn>;
 }) {
-  const { surface, question, follow, answer } = controls;
-  const home = surface === 'Home';
+  const { question, follow, answer } = controls;
   const { state } = useRatingPrompt();
   const { lang } = useGitaLanguage();
   const { colors, typography } = useTheme();
   const { width, fontScale } = useWindowDimensions();
-  const { activateTile, beginTilePress, finishTilePress } = useTilePress();
   const body = lang === 'en' ? typography.listingBodyLatin : typography.listingBody;
   const platforms = SOCIAL_PLATFORMS.filter(p => socialPageUrl(p));
-  const invite = !home && !question && platforms.some(p => !state.social.confirmed[p]);
+  const invite = !question && platforms.some(p => !state.social.confirmed[p]);
   const stacked = width / fontScale < 340;
-  return <View onLayout={tracker?.onFooter} style={{ marginHorizontal: 14, paddingVertical: 6, borderTopWidth: home ? 1 : 0, borderColor: colors.divider }}>
+  return <View style={{ marginHorizontal: 14, paddingVertical: 6 }}>
     {invite && <Text style={[body, { color: colors.ink, textAlign: 'center', marginBottom: 6 }]}>
       {pick(lang, galleryCopy.invite)}
     </Text>}
-    {(home || !question) && <View style={{ flexDirection: stacked ? 'column' : 'row', gap: 8 }}>
+    {!question && <View style={{ flexDirection: stacked ? 'column' : 'row', gap: 8 }}>
       {platforms.map(p => {
         const label = state.social.confirmed[p] ? socialPlatformName(p) : socialFollowLabel(lang, p);
-        const tap = () => { void follow(p, tracker); };
+        const tap = () => { void follow(p); };
         const color = p === 'instagram' ? '#A42D4F' : '#2457A2';
         const Icon = p === 'instagram' ? InstagramLogoIcon : FacebookLogoIcon;
-        return <Pressable key={p} testID={(home ? 'home' : 'gallery') + '-follow-' + p}
+        return <Pressable key={p} testID={'gallery-follow-' + p}
           accessibilityLabel={label} accessibilityRole="link"
-          onPressIn={home ? () => beginTilePress(tap) : undefined} onPressOut={home ? finishTilePress : undefined}
-          onPress={home ? () => activateTile(tap) : tap}
+          onPress={tap}
           style={{ flexGrow: 1, flexBasis: stacked ? 'auto' : 0, minHeight: 46, padding: 5, gap: 4,
-            flexDirection: 'row', alignItems: 'center', justifyContent: 'center', borderRadius: 12, backgroundColor: home ? undefined : color }}>
-          <Icon size={19} color={home ? color : 'white'} />
-          <Text style={[body, { textAlign: 'center', flexShrink: 1, color: home ? color : 'white' }]}>{label}</Text>
+            flexDirection: 'row', alignItems: 'center', justifyContent: 'center', borderRadius: 12, backgroundColor: color }}>
+          <Icon size={19} color="white" />
+          <Text style={[body, { textAlign: 'center', flexShrink: 1, color: 'white' }]}>{label}</Text>
         </Pressable>;
       })}
     </View>}

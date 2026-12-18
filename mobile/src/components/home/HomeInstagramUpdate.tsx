@@ -1,9 +1,10 @@
 import React from 'react';
-import { Alert, Image, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Alert, Image, Linking, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { ArrowUpRightIcon } from 'phosphor-react-native/src/icons/ArrowUpRight';
 
-import { FollowControls, galleryCopy, useSocialReturn } from '@/components/SocialControls';
+import CompactEntryCard from '@/components/CompactEntryCard';
+import { galleryCopy } from '@/components/SocialControls';
 import AppIcon from '@/components/AppIcon';
 import { useRatingPrompt } from '@/contexts/RatingPromptContext';
 import { useTilePress } from '@/contexts/TilePressContext';
@@ -40,13 +41,13 @@ const copy = {
   },
 };
 
-function Cover({ item, large }: { item: InstagramItem; large: boolean }) {
+function Cover({ item, portrait }: { item: InstagramItem; portrait?: boolean }) {
   const { colors, radii } = useTheme();
   const [failed, setFailed] = React.useState(false);
   const hasCover = !!item.thumbnailUrl && !failed;
   return (
     <View
-      style={[styles.cover, large && { width: 72, height: 81 }, { backgroundColor: colors.instagramCoverFallback, borderRadius: radii.sm }]}
+      style={[styles.cover, portrait && { width: 46, height: 60 }, { backgroundColor: colors.instagramCoverFallback, borderRadius: radii.sm }]}
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
     >
@@ -75,7 +76,7 @@ type Props = { tracker?: HomeSocialTracker; day?: string; onGallery?: () => void
 
 function InstagramUpdate({ tracker, day, onGallery }: Props) {
   const { item, markSeen, active, gallery, isNew } = useInstagramFeed();
-  const controls = useSocialReturn("Home");
+  const { fontScale } = useWindowDimensions();
   const { lang } = useGitaLanguage();
   const { state } = useRatingPrompt();
   const { colors, typography, radii, elevation, spacing } = useTheme();
@@ -84,14 +85,35 @@ function InstagramUpdate({ tracker, day, onGallery }: Props) {
   const followPlatforms = React.useMemo(() => pendingSocialPlatforms(state.social), [state.social]);
   const itemKey = item ? `${day}-${item.id}` : undefined;
   React.useLayoutEffect(() => {
-    tracker?.update(itemKey, active, followPlatforms);
-  }, [tracker, itemKey, active, followPlatforms]);
+    tracker?.update(itemKey, active, gallery ? [] : followPlatforms);
+  }, [tracker, itemKey, active, gallery, followPlatforms]);
   React.useLayoutEffect(() => () => tracker?.update(undefined, false, []), [tracker]);
   if (!item) return null;
 
   const label = pick(lang, copy[item.kind]);
   // The topic is the caption's own words, so it keeps the caption's script.
   const topicLang: Lang = item.title && /[\u0900-\u097F]/.test(item.title) ? 'hi' : lang;
+  if (gallery) {
+    const title = pick(lang, galleryCopy.title);
+    const badge = isNew ? pick(lang, galleryCopy.fresh) : undefined;
+    const detail = item.title || pick(lang, galleryCopy.browse);
+    const openGallery = () => {
+      if (!active || !onGallery) return;
+      tracker?.tap('gallery');
+      if (isNew) markSeen(item);
+      onGallery();
+    };
+    return <View testID="home-instagram-update" onLayout={tracker?.onCard} style={{ alignItems: 'center' }}>
+      <CompactEntryCard testID="home-instagram-open" lang={lang} detailLang={topicLang}
+        title={title} badge={badge} detail={detail} onPress={openGallery}
+        previewLines={item.title && fontScale <= 1 ? 1 : undefined}
+        accessibilityLabel={[title, badge, item.title, pick(lang, galleryCopy.browse)].filter(Boolean).join('. ')}>
+        <Cover portrait key={item.id + (item.thumbnailUrl ?? '')} item={item} />
+      </CompactEntryCard>
+    </View>;
+  }
+
+  // Older servers can answer the query directly with a v1 snapshot.
   const facebookUrl = facebookWatchUrl(item.kind);
   const watchLinks: { platform: SocialPlatform; url: string }[] = [
     { platform: 'instagram', url: item.permalink },
@@ -115,13 +137,7 @@ function InstagramUpdate({ tracker, day, onGallery }: Props) {
       }
     })();
   };
-  const open = () => {
-    if (!gallery) return openLink(item.permalink, 'instagram', true);
-    if (!active || !onGallery) return;
-    tracker?.tap('gallery');
-    if (isNew) markSeen(item);
-    onGallery();
-  };
+  const open = () => openLink(item.permalink, 'instagram', true);
   const dismiss = () => {
     tracker?.tap('dismiss');
     markSeen(item);
@@ -142,7 +158,7 @@ function InstagramUpdate({ tracker, day, onGallery }: Props) {
       }]}
     >
       <LinearGradient
-        colors={gallery ? [colors.parchmentSoft, colors.parchmentHighlight] : [colors.instagramCardFrom, colors.instagramCardTo]}
+        colors={[colors.instagramCardFrom, colors.instagramCardTo]}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         pointerEvents="none"
@@ -151,30 +167,19 @@ function InstagramUpdate({ tracker, day, onGallery }: Props) {
       <View style={styles.contentRow}>
         <Pressable
           testID="home-instagram-open"
-          accessible={gallery}
+          accessible={false}
           accessibilityRole="button"
           onPress={() => activateTile(open)}
           onPressIn={() => beginTilePress(open)}
           onPressOut={finishTilePress}
           style={({ pressed }) => [
-            styles.open, { gap: spacing.sm, paddingHorizontal: spacing.sm, paddingVertical: gallery ? spacing.sm : spacing.xs },
+            styles.open, { gap: spacing.sm, paddingHorizontal: spacing.sm, paddingVertical: spacing.xs },
             pressed && styles.pressed,
           ]}
         >
-          <Cover large={gallery} key={item.id + (item.thumbnailUrl ?? '')} item={item} />
+          <Cover key={item.id + (item.thumbnailUrl ?? '')} item={item} />
           <View style={styles.labels}>
-            {gallery ? (
-              <>
-                <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 6 }}>
-                  <Text style={[bodyToken, { color: colors.instagramAction, fontFamily: actionFont }]}>{pick(lang, galleryCopy.title)}</Text>
-                  {isNew && <Text style={[bodyToken, { backgroundColor: colors.instagramAction, color: 'white',
-                    borderRadius: 10, overflow: 'hidden', paddingHorizontal: 7 }]}>{pick(lang, galleryCopy.fresh)}</Text>}
-                </View>
-                {!!item.title && <Text style={[topicLang === 'en' ? typography.listingTitleLatin : typography.listingTitle,
-                  { color: colors.ink, fontFamily: titleFontByLang(topicLang) }]}>{item.title}</Text>}
-                <Text style={[bodyToken, { color: colors.instagramAction }]}>{pick(lang, galleryCopy.browse)} ›</Text>
-              </>
-            ) : item.title ? (
+            {item.title ? (
               <>
                 <Text style={[bodyToken, { color: colors.instagramAction, fontFamily: actionFont }]}>{label}</Text>
                 <Text numberOfLines={2} style={[
@@ -190,7 +195,7 @@ function InstagramUpdate({ tracker, day, onGallery }: Props) {
             )}
           </View>
         </Pressable>
-        {!gallery && <Pressable
+        <Pressable
           testID="home-instagram-dismiss"
           accessibilityRole="button"
           accessibilityLabel={pick(lang, copy.dismiss)}
@@ -200,9 +205,8 @@ function InstagramUpdate({ tracker, day, onGallery }: Props) {
           style={({ pressed }) => [styles.dismiss, pressed && styles.pressed]}
         >
           <AppIcon name="close" size={17} color={colors.inkSoft} />
-        </Pressable>}
+        </Pressable>
       </View>
-      {gallery ? <FollowControls controls={controls} tracker={tracker} /> : <>
       <View style={[styles.watchRow, {
         marginHorizontal: spacing.sm, marginBottom: spacing.sm, gap: spacing.xs,
       }]}>
@@ -263,7 +267,6 @@ function InstagramUpdate({ tracker, day, onGallery }: Props) {
           })}
         </View>
       )}
-      </>}
     </View>
   );
 }

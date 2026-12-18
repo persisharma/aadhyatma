@@ -62,6 +62,7 @@ export default function SocialGalleryScreen({ navigation }: Props) {
   const viewed = React.useRef(false);
   const latest = React.useRef(0);
   const initial = pages[0];
+  const latestOnly = initial?.legacyExpiry !== undefined;
   const retained = React.useRef<DisplayPage[]>([]);
   const last = pages[pages.length - 1];
   const body = lang === 'en' ? typography.listingBodyLatin : typography.listingBody;
@@ -134,7 +135,7 @@ export default function SocialGalleryScreen({ navigation }: Props) {
     recordSocial('SocialGallery', 'gallery_view');
     for (const platform of pendingSocialPlatforms(state.social)) recordSocial('SocialGallery', platform + '_view');
   }, [initial, focused, active, state.social]);
-  const items = React.useMemo(() => pages.flatMap(p => p.items).filter(i => filter === 'all' || filter === i.kind), [pages, filter]);
+  const items = React.useMemo(() => pages.flatMap(p => p.items).filter(i => latestOnly || filter === 'all' || filter === i.kind), [pages, filter, latestOnly]);
   const more = () => { if (last?.more && !loading && !error) void load(last.page + 1, last.verifiedAt); };
   const compact = height / fontScale < 590;
 
@@ -148,7 +149,7 @@ export default function SocialGalleryScreen({ navigation }: Props) {
           <Text style={[typography.listingBodyLatin, { color: colors.inkSoft }]}>@vedansh.app</Text>
         </View>
       </View>}
-      <View style={{ flexDirection: 'row', paddingHorizontal: 12, borderColor: colors.divider, borderBottomWidth: 1 }}>
+      {!latestOnly && <View style={{ flexDirection: 'row', paddingHorizontal: 12, borderColor: colors.divider, borderBottomWidth: 1 }}>
         {(['all','reel','post'] as const).map(tab => <Pressable key={tab} accessibilityRole="tab"
           accessibilityState={{ selected: filter === tab }} testID={'gallery-filter-' + tab}
           onPress={() => { setFilter(tab); list.current?.scrollToOffset({ offset: 0, animated: false }); }}
@@ -156,7 +157,7 @@ export default function SocialGalleryScreen({ navigation }: Props) {
             borderColor: filter === tab ? colors.instagramAction : 'transparent' }}>
           <Text style={[body, { color: filter === tab ? colors.instagramAction : colors.ink }]}>{pick(lang, copy[tab])}</Text>
         </Pressable>)}
-      </View>
+      </View>}
     </>}
     <FlatList testID="gallery-grid" style={{ flex: 1 }} ref={list} key={columns} numColumns={columns} data={items} keyExtractor={item => item.id}
       contentContainerStyle={{ padding: 12, paddingBottom: 40 }} initialNumToRender={5} windowSize={5}
@@ -167,13 +168,21 @@ export default function SocialGalleryScreen({ navigation }: Props) {
         void openGalleryMedia(item, pick(lang, copy.error)).finally(() => { opening.current = false; });
       }} />}
       ListFooterComponent={loading ? <ActivityIndicator color={colors.inkSoft} /> :
-        error || last?.more || last?.truncated ? <Pressable accessibilityRole="button" testID="gallery-next"
+        error || last?.more || last?.truncated ? <>
+          {latestOnly && <View style={{ alignItems: 'center', paddingTop: 12 }}>
+            <Text style={[body, { textAlign: 'center', color: colors.inkSoft }]}>{pick(lang, copy.latestOnly)}</Text>
+            <Pressable accessibilityRole="button" testID="gallery-retry" style={{ padding: 12, minHeight: 48 }}
+              onPress={() => setReload(n => n + 1)}>
+              <Text style={[body, { color: colors.instagramAction }]}>{pick(lang, copy.retry)}</Text>
+            </Pressable>
+          </View>}
+          <Pressable accessibilityRole={error || last?.more ? 'button' : 'link'} testID="gallery-next"
           onPress={error ? () => setReload(n => n + 1) : last?.more ? more : () => void openInstagramProfile(pick(lang, copy.error))}
           style={{ padding: 16, minHeight: 48 }}>
           <Text style={[body, { textAlign: 'center', color: colors.instagramAction }]}>
-            {error ? pick(lang, copy.error) + ' ' + pick(lang, copy.retry) : last?.more ? pick(lang, copy.more) : 'Instagram ↗'}
+            {error ? pick(lang, copy.error) + ' ' + pick(lang, copy.retry) : last?.more ? pick(lang, copy.more) : pick(lang, copy.archive) + ' ↗'}
           </Text>
-        </Pressable> : !items.length && initial ? <Text style={[body, { textAlign: 'center', color: colors.inkSoft }]}>{pick(lang, copy.empty)}</Text> : null}
+        </Pressable></> : !items.length && initial ? <Text style={[body, { textAlign: 'center', color: colors.inkSoft }]}>{pick(lang, copy.empty)}</Text> : null}
     />
     {initial && <View testID="gallery-footer" style={{ flexShrink: 1, maxHeight: '40%',
       backgroundColor: colors.parchmentSoft, borderTopWidth: 1, borderTopColor: colors.divider }}>

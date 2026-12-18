@@ -16,16 +16,23 @@ appId: com.prashantsharma.vedansh
       - extendedWaitUntil:
           visible: { id: home-instagram-open }
           timeout: 15000
-      - assertVisible: { id: home-follow-instagram }
-      - assertVisible: { id: home-follow-facebook }
+      - assertNotVisible: { id: home-follow-instagram }
+      - assertNotVisible: { id: home-follow-facebook }
       - tapOn: { id: home-instagram-open }
       - extendedWaitUntil:
           visible: { id: gallery-follow-facebook }
           timeout: 10000
       - assertVisible: { id: gallery-follow-instagram }
+      - assertVisible: { id: gallery-media-1 }
+      - assertVisible: { id: gallery-media-2 }
+      - assertVisible: { id: gallery-media-3 }
       - tapOn: { id: gallery-filter-post }
+      - assertVisible: { id: gallery-media-2 }
+      - assertNotVisible: { id: gallery-media-3 }
       - assertNotVisible: { id: gallery-media-1 }
       - tapOn: { id: gallery-filter-reel }
+      - assertVisible: { id: gallery-media-3 }
+      - assertNotVisible: { id: gallery-media-2 }
       - assertVisible: { id: gallery-media-1 }
       - assertVisible: { id: gallery-follow-instagram }
       - assertVisible: { id: gallery-follow-facebook }

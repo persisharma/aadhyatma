@@ -86,7 +86,7 @@ function found(id: string) {
 }
 
 function control(id: string) {
-  return found(id).find(node => typeof node.props.onPress === 'function')!;
+  return found(id).find(node => node.props.accessibilityRole && typeof node.props.onPress === 'function')!;
 }
 
 function shown() {
@@ -489,6 +489,53 @@ const gallery = (items = [first, second]) => ({
   text: async () => JSON.stringify({ version: 2, verifiedAt: Date.now(), page: 0, items, more: false, truncated: false }),
 });
 
+async function mountGallery() {
+  const props = { route: { name: 'SocialGallery', key: 'gallery' }, navigation: { goBack: jest.fn() } };
+  await act(async () => { tree = TestRenderer.create(<Screen {...(props as unknown as React.ComponentProps<typeof Screen>)} />); });
+}
+
+test('the gallery preview uses one Suvichar-sized target and reports no Home follow impressions', async () => {
+  testFetch.mockImplementation(async () => gallery());
+  await mount();
+  const open = found('home-instagram-open').find(n => typeof n.props.style === 'function')!;
+  const style = StyleSheet.flatten(open.props.style({ pressed: false }));
+  expect(style).toMatchObject({ minHeight: 72, paddingVertical: 12, borderRadius: 14 });
+  expect(open.props.accessibilityLabel).toContain(first.title);
+  expect(open.props.accessibilityLabel).toContain('View all');
+  expect(shown().join(' ')).not.toContain('View all');
+  expect(found('home-follow-instagram')).toHaveLength(0);
+  expect(found('home-follow-facebook')).toHaveLength(0);
+  expect(found('home-instagram-cover').length).toBeGreaterThan(0);
+  expect(open.findAll(n => n.props.name === 'next')).toHaveLength(1);
+  scroll(0);
+  found('home-instagram-update')[0].props.onLayout(layout(10, 86));
+  expect(recorded.mock.calls).toEqual([['banner_view']]);
+});
+
+test('retry replaces a one-reel fallback with the archive and loads the next page under Reels', async () => {
+  testFetch.mockResolvedValueOnce({ status: 404 }).mockResolvedValueOnce(feed(first));
+  await mountGallery();
+  expect(control('gallery-media-17')).toBeDefined();
+  expect(found('gallery-filter-reel')).toHaveLength(0);
+  expect(shown().join(' ')).toContain('Instagram');
+  const older = { ...first, id: '987', publicSince: NOW - 120 * HOUR, permalink: 'https://www.instagram.com/reel/Older/' };
+  const items = Array.from({ length: 18 }, (_, i) => i === 0 ? first : { ...second, id: String(100 + i) });
+  testFetch.mockImplementation(async (url: string) => {
+    const page = url.endsWith('=1') ? 1 : 0;
+    return { ...gallery(), text: async () => JSON.stringify({
+      version: 2, verifiedAt: NOW, page, items: page ? [older] : items, more: !page, truncated: false,
+    }) };
+  });
+  await act(async () => control('gallery-retry').props.onPress());
+  await act(async () => control('gallery-filter-reel').props.onPress());
+  await act(async () => control('gallery-next').props.onPress());
+  expect(testFetch.mock.calls.at(-1)?.[0]).toMatch(/gallery=1$/);
+  expect(control('gallery-media-17')).toBeDefined();
+  await act(async () => control('gallery-media-987').props.onPress());
+  expect(openUrl).toHaveBeenCalledWith(older.permalink);
+  expect(found('gallery-next')).toHaveLength(0);
+});
+
 test('a missing gallery route uses the verified latest item in-app until the full feed arrives', async () => {
   testFetch.mockImplementation(async (url: string) => url.endsWith('?gallery=0') ? { status: 404 } : feed(first));
   await mount();
@@ -498,8 +545,7 @@ test('a missing gallery route uses the verified latest item in-app until the ful
   expect(mockGallery).toHaveBeenCalledTimes(1);
   expect(openUrl).not.toHaveBeenCalled();
   await unmount();
-  const props = { route: { name: 'SocialGallery', key: 'gallery' }, navigation: { goBack: jest.fn() } };
-  await act(async () => { tree = TestRenderer.create(<Screen {...(props as unknown as React.ComponentProps<typeof Screen>)} />); });
+  await mountGallery();
   expect(control('gallery-media-17')).toBeDefined();
   expect(control('gallery-follow-facebook')).toBeDefined();
   expect(control('gallery-follow-instagram')).toBeDefined();
@@ -552,16 +598,16 @@ test('gallery entry opens internally, stays through restart and ages only the ne
 
 test.each(['reported_new', 'reported_existing', 'later'])('only a successful profile return can produce %s', async answer => {
   testFetch.mockImplementation(async () => gallery());
-  await mount();
-  await act(async () => control('home-follow-facebook').props.onPress());
+  await mountGallery();
+  await act(async () => control('gallery-follow-facebook').props.onPress());
   expect(openUrl).toHaveBeenCalledWith(facebookPage);
   expect(found('social-' + answer)).toHaveLength(0);
   await act(async () => notifyAppState('background'));
   await act(async () => notifyAppState('active'));
   await act(async () => control('social-' + answer).props.onPress());
-  expect(mockEmit).toHaveBeenCalledWith('home_social', { screen: 'Home', tab: 'home', params: { action: 'facebook_' + answer } });
+  expect(mockEmit).toHaveBeenCalledWith('home_social', { screen: 'SocialGallery', tab: 'home', params: { action: 'facebook_' + answer } });
   expect(mockConfirm).toHaveBeenCalledTimes(answer === 'later' ? 0 : 1);
-  expect(control('home-instagram-open')).toBeDefined();
+  expect(control('gallery-media-17')).toBeDefined();
 });
 
 test('gallery filters, retries, links only the selected item and records voluntary answers against the gallery', async () => {
@@ -593,27 +639,27 @@ test.each(['hi','en','gu','kn','mr','te'] as const)('gallery in %s keeps both pr
   mockLang = language;
   mockSocial.confirmed = { facebook: true };
   testFetch.mockImplementation(async () => gallery());
-  await mount();
-  expect(control('home-follow-facebook').props.accessibilityLabel).toBe('Facebook');
-  expect(control('home-follow-instagram').props.accessibilityLabel).toContain('Instagram');
-  await act(async () => control('home-follow-facebook').props.onPress());
+  await mountGallery();
+  expect(control('gallery-follow-facebook').props.accessibilityLabel).toBe('Facebook');
+  expect(control('gallery-follow-instagram').props.accessibilityLabel).toContain('Instagram');
+  await act(async () => control('gallery-follow-facebook').props.onPress());
   await act(async () => notifyAppState('background'));
   await act(async () => notifyAppState('active'));
   expect(found('social-reported_new')).toHaveLength(0);
-  expect(mockEmit).not.toHaveBeenCalled();
+  expect(mockEmit.mock.calls.map(([, e]) => e.params.action)).toEqual(['gallery_view', 'instagram_view']);
   expect(openUrl).toHaveBeenCalledWith(facebookPage);
 });
 
 test('failed profile launch cannot be credited on a later foreground event', async () => {
   testFetch.mockImplementation(async () => gallery());
   openUrl.mockRejectedValueOnce(new Error('blocked'));
-  await mount();
-  await act(async () => control('home-follow-instagram').props.onPress());
+  await mountGallery();
+  await act(async () => control('gallery-follow-instagram').props.onPress());
   await act(async () => notifyAppState('background'));
   await act(async () => notifyAppState('active'));
   expect(found('social-reported_new')).toHaveLength(0);
   expect(mockConfirm).not.toHaveBeenCalled();
-  expect(mockEmit.mock.calls.map(([, e]) => e.params.action)).toEqual(['instagram_failed']);
+  expect(mockEmit.mock.calls.map(([, e]) => e.params.action)).toEqual(['gallery_view', 'instagram_view', 'facebook_view', 'instagram_tap', 'instagram_failed']);
 });
 
 
@@ -625,9 +671,9 @@ test.each([
   testFetch.mockImplementation(async () => gallery());
   await mount();
   expect(shown()).toContain(title);
+  expect(found('home-follow-instagram')).toHaveLength(0);
   await unmount();
-  const props = { route: { name: 'SocialGallery', key: 'gallery' }, navigation: { goBack: jest.fn() } };
-  await act(async () => { tree = TestRenderer.create(<Screen {...(props as unknown as React.ComponentProps<typeof Screen>)} />); });
+  await mountGallery();
   const grid = found('gallery-grid')[0];
   const footer = found('gallery-footer')[0];
   expect(grid.findAll(n => n.props.testID === 'gallery-footer')).toHaveLength(0);
