@@ -27,6 +27,16 @@ For code changes specifically, the wiki surfaces:
 - Related subsystems that your change might affect
 - Implementation patterns the repo already uses
 
+## After the change
+
+Reading the wiki first is half of the rule. Before the final commit of any task that changed code, content, a contract or a build/release step:
+
+1. Run the `llm-wiki` skill's `ingest` for the changed files.
+2. Update the affected pages and append the entry to `wiki/log.md`.
+3. Commit the wiki update in the same commit series and PR as the change.
+
+If nothing needs recording, write `Wiki: no change` with the reason in the PR and the final report. See the Wiki section of AGENTS.md.
+
 ## Why
 
 The wiki is a persistent knowledge layer that compounds over time. Reading it first:
