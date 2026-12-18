@@ -301,8 +301,19 @@ describe('PitruSmaranEditScreen', () => {
         lang,
       );
       for (const label of [paternal, maternal, month, fullMoon]) expect(allText(tree)).toContain(label);
-      act(() => { byLabel(tree, 'Paksha Krishna').props.onPress(); });
-      expect(byLabel(tree, 'Tithi Amavasya').findByType(Text).props.children).toBe(newMoon);
+      const [relation, lunarMonth, paksha, tithi] = {
+        gu: ['સંબંધ', 'ચાંદ્ર માસ', 'પક્ષ · કૃષ્ણ', 'તિથિ'],
+        kn: ['ಸಂಬಂಧ', 'ಚಾಂದ್ರ ಮಾಸ', 'ಪಕ್ಷ · ಕೃಷ್ಣ', 'ತಿಥಿ'],
+        mr: ['नाते', 'चांद्रमास', 'पक्ष · कृष्ण', 'तिथी'],
+        te: ['సంబంధం', 'చాంద్రమాసం', 'పక్షం · కృష్ణ', 'తిథి'],
+      }[lang];
+      for (const relative of [paternal, maternal]) {
+        expect(byLabel(tree, relation + ' · ' + relative).findByType(Text).props.children).toBe(relative);
+      }
+      expect(byLabel(tree, lunarMonth + ' · ' + month).findByType(Text).props.children).toBe(month);
+      expect(byLabel(tree, tithi + ' · ' + fullMoon).findByType(Text).props.children).toBe(fullMoon);
+      act(() => { byLabel(tree, paksha).props.onPress(); });
+      expect(byLabel(tree, tithi + ' · ' + newMoon).findByType(Text).props.children).toBe(newMoon);
       expect(allText(tree)).not.toContain(fullMoon);
     });
   }

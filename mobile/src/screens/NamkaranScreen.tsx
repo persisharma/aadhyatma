@@ -23,9 +23,9 @@ import {
 } from '@/panchang/namkaranState';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
-import { namkaranSound } from '@/panchang/namkaranDisplay';
+import { namkaranEntryLabel, namkaranSound } from '@/panchang/namkaranDisplay';
 import { dynamicLabel } from '@/utils/dynamicLabel';
-import { contentByLang, meaningByLang } from '@/utils/localize';
+import { contentByLang, meaningByLang, spokenLabel } from '@/utils/localize';
 import { pillTextStyle, scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 
 type Props = NativeStackScreenProps<PanchangStackParamList, 'Namkaran'>;
@@ -97,7 +97,9 @@ export default function NamkaranScreen({ navigation }: Props) {
   const nakshatraTileWidth = Math.floor((Dimensions.get('window').width - 2 * spacing.readingGutter - 2 * nakshatraGridGap) / 3) - 1;
   return (
     <SafeAreaView style={[styles.root, { backgroundColor: colors.parchment }]} edges={['top', 'bottom']}>
-      <ReaderHeader title={title} variant="index" onBack={browseMode === 'landing' ? navigation.goBack : () => { setBrowseMode('landing'); setSelectedNakshatra(null); }} backAccessibilityLabel={browseMode === 'landing' ? 'Back to Jyotish' : 'Back to Namkaran start'} />
+      <ReaderHeader title={title} variant="index" onBack={browseMode === 'landing' ? navigation.goBack : () => { setBrowseMode('landing'); setSelectedNakshatra(null); }} backAccessibilityLabel={browseMode === 'landing'
+        ? spokenLabel(lang, 'Back to Jyotish', 'ज्योतिष पर वापस')
+        : spokenLabel(lang, 'Back to Namkaran start', 'नामकरण पर वापस', 'Back to Namkaran')} />
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.content, { paddingHorizontal: spacing.readingGutter }]}>
           {browseMode === 'landing' ? (
@@ -109,11 +111,11 @@ export default function NamkaranScreen({ navigation }: Props) {
               <BirthDetailsForm role="child" lang={lang} value={input} onChange={(value) => { setInput({ date: value.date, time: value.time }); setErrors({}); }} errors={errors} />
               <View style={[styles.remember, { borderColor: colors.divider, borderRadius: radii.md }]}>
                 <View style={{ flex: 1 }}><Text style={[styles.controlTitle, { color: colors.ink }]}>{contentByLang(lang, 'जन्म विवरण याद रखें', 'Remember birth details')}</Text><Text style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 11, lineHeight: 16 }}>{meaningByLang(lang, 'अगली बार यह फ़ॉर्म पहले से भरा मिलेगा।', 'Prefill this form next time.')}</Text></View>
-                <Switch value={remember} onValueChange={(next) => { setRemember(next); if (!next) clearSaved(); }} accessibilityLabel="Remember newborn birth details" trackColor={{ false: colors.divider, true: colors.saffron }} thumbColor={colors.parchment} ios_backgroundColor={colors.divider} />
+                <Switch value={remember} onValueChange={(next) => { setRemember(next); if (!next) clearSaved(); }} accessibilityLabel={spokenLabel(lang, 'Remember newborn birth details', 'जन्म विवरण याद रखें', 'Remember birth details')} trackColor={{ false: colors.divider, true: colors.saffron }} thumbColor={colors.parchment} ios_backgroundColor={colors.divider} />
               </View>
-              {hasSaved ? <Pressable onPress={clearSaved} accessibilityRole="button" accessibilityLabel="Clear remembered newborn birth details" style={styles.clear}><Text style={[styles.controlTitle, { color: colors.avoidDeep }]}>{contentByLang(lang, 'सहेजे जन्म विवरण हटाएँ', 'Clear remembered birth details')}</Text></Pressable> : null}
+              {hasSaved ? <Pressable onPress={clearSaved} accessibilityRole="button" accessibilityLabel={spokenLabel(lang, 'Clear remembered newborn birth details', 'सहेजे जन्म विवरण हटाएँ', 'Clear remembered birth details')} style={styles.clear}><Text style={[styles.controlTitle, { color: colors.avoidDeep }]}>{contentByLang(lang, 'सहेजे जन्म विवरण हटाएँ', 'Clear remembered birth details')}</Text></Pressable> : null}
               {message ? <Text accessibilityLiveRegion="polite" style={[styles.message, { color: colors.inkMuted }]}>{message}</Text> : null}
-              <Pressable onPress={calculate} accessibilityRole="button" accessibilityLabel="Calculate Namkaran syllable" style={({ pressed }) => [styles.primary, { backgroundColor: colors.saffronDeep, borderRadius: radii.pill }, pressed && { opacity: 0.72 }]}><Text style={[styles.primaryText, { color: colors.onPrimary }]}>{contentByLang(lang, 'नामाक्षर निकालें', 'Find namakshar')}</Text></Pressable>
+              <Pressable onPress={calculate} accessibilityRole="button" accessibilityLabel={spokenLabel(lang, 'Calculate Namkaran syllable', 'नामाक्षर निकालें', 'Find namakshar')} style={({ pressed }) => [styles.primary, { backgroundColor: colors.saffronDeep, borderRadius: radii.pill }, pressed && { opacity: 0.72 }]}><Text style={[styles.primaryText, { color: colors.onPrimary }]}>{contentByLang(lang, 'नामाक्षर निकालें', 'Find namakshar')}</Text></Pressable>
               <Text style={[styles.section, microLabel, { color: colors.inkMuted }]}>{contentByLang(lang, 'बिना जन्म विवरण', 'WITHOUT BIRTH DETAILS')}</Text>
               <BrowseDoor icon="nakshatra" titleHi="नक्षत्र से चुनें" titleEn="Choose by nakshatra" bodyHi="नक्षत्र और पद पहले से जानते हैं तो सीधे नाम देखें।" bodyEn="If you know the nakshatra and pada, go straight to names." onPress={() => setBrowseMode('nakshatra')} />
               {/* Rashi is a peer door, not a second answer: many families are
@@ -193,8 +195,9 @@ type BrowseDoorProps = { pada?: number; titleHi: string; titleEn: string; bodyHi
 function BrowseDoor({ glyph, icon, pada, titleHi, titleEn, bodyHi, bodyEn, onPress }: BrowseDoorProps) {
   const { colors, typography } = useTheme();
   const { lang } = useGitaLanguage();
-  return <ListCard leading={<CardThumb>{icon ? <StoryIcon name={icon} size={40} /> : <Text maxFontSizeMultiplier={1.25} style={{ color: colors.saffronDeep, fontFamily: lang === 'en' || lang === 'hi' ? fontFamilies.devanagariBold : scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: glyph.length > 2 ? 12 : 18 }}>{namkaranSound(lang, glyph)}</Text>}</CardThumb>} onPress={onPress} accessibilityLabel={`${titleEn}. ${bodyEn}`}><Text maxFontSizeMultiplier={1.25} style={{ color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 16 }}>{pada !== undefined
-    ? dynamicLabel(lang, titleHi, titleEn, 'pada', pada) : contentByLang(lang, titleHi, titleEn)}</Text><Text maxFontSizeMultiplier={1.25} numberOfLines={2} style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 11, lineHeight: 17, marginTop: 3 }}>{pada !== undefined && lang !== 'en' ? namkaranSound(lang, bodyHi) : meaningByLang(lang, bodyHi, bodyEn)}</Text></ListCard>;
+  const title = pada !== undefined ? dynamicLabel(lang, titleHi, titleEn, 'pada', pada) : contentByLang(lang, titleHi, titleEn);
+  const body = pada !== undefined && lang !== 'en' ? namkaranSound(lang, bodyHi) : meaningByLang(lang, bodyHi, bodyEn);
+  return <ListCard leading={<CardThumb>{icon ? <StoryIcon name={icon} size={40} /> : <Text maxFontSizeMultiplier={1.25} style={{ color: colors.saffronDeep, fontFamily: lang === 'en' || lang === 'hi' ? fontFamilies.devanagariBold : scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: glyph.length > 2 ? 12 : 18 }}>{namkaranSound(lang, glyph)}</Text>}</CardThumb>} onPress={onPress} accessibilityLabel={lang === 'hi' || lang === 'en' ? `${titleEn}. ${bodyEn}` : `${title}. ${body}`}><Text maxFontSizeMultiplier={1.25} style={{ color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 16 }}>{title}</Text><Text maxFontSizeMultiplier={1.25} numberOfLines={2} style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 11, lineHeight: 17, marginTop: 3 }}>{body}</Text></ListCard>;
 }
 
 const GANA_LABELS: Record<'dev' | 'manushya' | 'rakshasa', { hi: string; en: string }> = {
@@ -233,7 +236,8 @@ function PadaCell({ entry, pada, nakshatraIndex, lang, onPress }: { entry: Chara
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={`${NAKSHATRA_NAMES_EN[nakshatraIndex]} pada ${pada}, ${latin}. Tap to open.`}
+      accessibilityLabel={namkaranEntryLabel(lang, entry, `${NAKSHATRA_NAMES_EN[nakshatraIndex]} pada ${pada}, ${latin}. Tap to open.`,
+        contentByLang(lang, 'नामाक्षर खोलें', 'Open namakshar'))}
       style={({ pressed }) => [styles.idxCell, { borderColor: colors.divider, backgroundColor: colors.parchmentSoft, borderRadius: radii.md, borderStyle: entry.thin ? 'dashed' : 'solid' }, pressed && { opacity: 0.72 }]}
     >
       <Text style={[styles.idxCellPada, { color: colors.inkMuted, fontFamily: scriptBodyFont(lang, fontFamilies.interSemiBold), letterSpacing: lang === 'en' ? 0.4 : 0 }]}>{dynamicLabel(lang, `पद ${pada}`, `Pada ${pada}`, 'pada', pada)}</Text>

@@ -10,7 +10,7 @@
   "nakshatraIndex": 13,
   "nakshatra": "Chitra",
   "names": [
-    { "id": "radha", "hi": "राधा", "latin": "Radha", "gender": "girl", "charanas": [54], "meaningHi": "आराधना से जुड़ा नाम; श्रीकृष्ण की परम भक्त", "meaningEn": "A name linked with worship; Krishna's foremost devotee", "regionalMeaning": {"gu": "આરાધના સાથે જોડાયેલું નામ, શ્રીકૃષ્ણનાં પરમ ભક્ત", "kn": "ಆರಾಧನೆಗೆ ಸಂಬಂಧಿಸಿದ ಹೆಸರು, ಶ್ರೀಕೃಷ್ಣನ ಪರಮ ಭಕ್ತೆ", "mr": "आराधनेशी निगडित नाव, श्रीकृष्णाची परम भक्त", "te": "ఆరాధనతో ముడిపడిన పేరు, శ్రీకృష్ణుడి పరమ భక్తురాలు"}, "root": "राध्", "deityId": "krishna", "syllableCount": 2 },
+    { "id": "radha", "hi": "राधा", "latin": "Radha", "gender": "girl", "charanas": [54], "meaningHi": "आराधना से जुड़ा नाम; श्रीकृष्ण की परम भक्त", "meaningEn": "A name linked with worship; Krishna's foremost devotee", "regionalMeaning": {"gu": "આરાધના સાથે જોડાયેલું નામ, શ્રીકૃષ્ણની પરમ ભક્ત", "kn": "ಆರಾಧನೆಗೆ ಸಂಬಂಧಿಸಿದ ಹೆಸರು, ಶ್ರೀಕೃಷ್ಣನ ಪರಮ ಭಕ್ತೆ", "mr": "आराधनेशी निगडित नाव, श्रीकृष्णाची परम भक्त", "te": "ఆరాధనతో ముడిపడిన పేరు, శ్రీకృష్ణుడి పరమ భక్తురాలు"}, "root": "राध्", "deityId": "krishna", "syllableCount": 2 },
     { "id": "ram", "hi": "राम", "latin": "Ram", "gender": "boy", "charanas": [54], "meaningHi": "आनन्द देने वाला; श्रीराम का नाम", "meaningEn": "One who delights; the name of Shri Rama", "regionalMeaning": {"gu": "આનંદ આપનાર, શ્રીરામનું નામ", "kn": "ಆನಂದ ನೀಡುವವನು, ಶ್ರೀರಾಮನ ಹೆಸರು", "mr": "आनंद देणारा, श्रीरामाचे नाव", "te": "ఆనందాన్ని ఇచ్చేవాడు, శ్రీరాముడి పేరు"}, "root": "रम्", "deityId": "rama", "syllableCount": 2 }
   ]
 }

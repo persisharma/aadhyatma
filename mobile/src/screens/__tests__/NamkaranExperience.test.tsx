@@ -6,6 +6,9 @@ import { FlatList, StyleSheet, Text, View as mockView } from 'react-native';
 
 import { GitaLanguageProvider } from '@/data/gita/language';
 import ListCard from '@/components/ListCard';
+import ShareTargetSheet from '@/components/ShareTargetSheet';
+import NamkaranShareCard from '@/components/NamkaranShareCard';
+import { contentByLang } from '@/utils/localize';
 import { NAKSHATRA_NAMES_HI } from '@/panchang/names';
 import {
   calculateNamkaran,
@@ -231,6 +234,19 @@ test('exact manual result has one hero, a FlatList, filters, shortlist, and exac
   assert.ok(tree.root.findByProps({ accessibilityLabel: 'Open Mithuna rashi naming detail' }));
   assert.ok(!textOf(tree).includes('CONTENT REVIEW PENDING'));
   assert.ok(!textOf(tree).includes('namakshar-v1'));
+  await act(async () => { shortlistControl.props.onPress(); });
+  const optIn = () => tree.root.findByProps({ accessibilityLabel: 'Include shortlisted names in this share' });
+  const preview = () => tree.root.findByProps({ accessibilityLabel: 'Preview privacy-safe Namkaran share card' }).props.onPress();
+  expect(optIn().props.value).toBe(false);
+  act(() => optIn().props.onValueChange(true));
+  act(preview);
+  expect(tree.root.findByType(NamkaranShareCard).props.model.shortlistNames).toEqual([{ hi: 'केशव', latin: 'Keshav' }]);
+  act(() => tree.root.findByType(ShareTargetSheet).props.onClose());
+  expect(optIn().props.value).toBe(false);
+  act(preview);
+  expect(tree.root.findByType(NamkaranShareCard).props.model.shortlistNames).toBeUndefined();
+  act(() => tree.root.findByType(ShareTargetSheet).props.onClose());
+  await act(async () => { tree.root.findByProps({ accessibilityLabel: 'Remove Keshav from shortlist' }).props.onPress(); });
   await unmountFlatListTree(tree);
 });
 
@@ -323,12 +339,20 @@ test.each([
   expect(tree.root.findAllByType(Text).some(t => t.props.children === sound)).toBe(true);
   expect(textOf(tree)).toContain(star);
   expect(textOf(tree)).toContain(meaning);
+  const name = { gu: 'કેશવ', kn: 'ಕೇಶವ', mr: 'केशव', te: 'కేశవ' }[lang];
+  const spoken = () => tree.root.findAll(node => typeof node.props.accessibilityLabel === 'string')
+    .map(node => node.props.accessibilityLabel as string);
+  expect(spoken().some(label => label.includes(star) && label.includes(sound))).toBe(true);
+  expect(spoken().filter(label => /^(Open name |Filter name|Add .* to shortlist|Preview privacy-safe|How this namakshar|Open Mithuna)/.test(label))).toEqual([]);
+  const row = tree.root.findAll(node => node.props.accessibilityLabel?.includes?.(name)
+    && node.props.accessibilityLabel.includes(meaning) && typeof node.props.onPress === 'function')[0];
   await act(async () => {
-    tree.root.findByProps({ accessibilityLabel: 'Open name Keshav. A name of Vishnu-Krishna' }).props.onPress();
+    row.props.onPress();
   });
   expect(tree.root.findAllByType(Text).some(t => t.props.children === meaning)).toBe(true);
   expect(textOf(tree)).toContain('A name of Vishnu-Krishna');
-  expect(tree.root.findByProps({ accessibilityLabel: 'Copy Keshav name' })).toBeTruthy();
+  expect(spoken()).toContain(name + ' · ' + contentByLang(lang, 'नाम कॉपी करें', 'Copy name'));
+  expect(spoken()).not.toContain('Copy Keshav name');
   await unmountFlatListTree(tree);
 });
 

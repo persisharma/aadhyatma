@@ -8,7 +8,7 @@ import { NAKSHATRA_NAMES_EN, NAKSHATRA_NAMES_HI } from '@/panchang/names';
 import type { CharanaCandidate } from '@/panchang/namkaran';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
-import { namkaranSound } from '@/panchang/namkaranDisplay';
+import { namkaranEntryLabel, namkaranSound } from '@/panchang/namkaranDisplay';
 import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang } from '@/utils/localize';
 import { pillTextStyle, scriptBodyFont, scriptTitleFont } from '@/utils/langType';
@@ -23,7 +23,8 @@ export default function NamaksharCard({ candidate, lang }: { candidate: CharanaC
       start={{ x: 0, y: 0 }}
       end={{ x: 1, y: 1 }}
       accessibilityRole="summary"
-      accessibilityLabel={`${primary.hi}, ${primary.latin}. ${NAKSHATRA_NAMES_EN[candidate.entry.nakshatraIndex]}, pada ${candidate.entry.pada}.`}
+      accessibilityLabel={namkaranEntryLabel(lang, candidate.entry,
+        `${primary.hi}, ${primary.latin}. ${NAKSHATRA_NAMES_EN[candidate.entry.nakshatraIndex]}, pada ${candidate.entry.pada}.`)}
       style={[styles.card, { borderColor: colors.cardActiveBorder, borderRadius: radii.lg }, elevation.raised]}
     >
       <Text style={[styles.eyebrow, pillTextStyle(lang, typography.sectionLabel), { color: colors.saffronDeep }]}>{contentByLang(lang, '॥ नामाक्षर', '॥ NAMAKSHAR')}</Text>

@@ -94,6 +94,11 @@ export function contentByLang(lang: Lang, hi: string, en: string): string {
   return regionalLabel(lang, hi, en) ?? regionalText(lang, hi, en) ?? transliterateDevanagari(hi, lang);
 }
 
+/** Preserve the existing Hindi and English control names while matching the regional display text. */
+export function spokenLabel(lang: Lang, original: string, hi: string, en = original): string {
+  return lang === 'hi' || lang === 'en' ? original : contentByLang(lang, hi, en);
+}
+
 /**
  * The language whose typography/styling the meaning body should use — identity:
  * each language renders the meaning in its own script.

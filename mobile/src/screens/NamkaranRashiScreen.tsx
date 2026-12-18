@@ -14,9 +14,9 @@ import { rashiCharanaEntries } from '@/panchang/namkaran';
 import type { CharanaEntry } from '@/panchang/namkaranConvention';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
-import { namkaranSound } from '@/panchang/namkaranDisplay';
+import { namkaranEntryLabel, namkaranSound } from '@/panchang/namkaranDisplay';
 import { dynamicLabel } from '@/utils/dynamicLabel';
-import { contentByLang, meaningByLang } from '@/utils/localize';
+import { contentByLang, meaningByLang, spokenLabel } from '@/utils/localize';
 import { indicSafeTag, pillTextStyle, scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 
 type Props = NativeStackScreenProps<PanchangStackParamList, 'NamkaranRashi'>;
@@ -71,7 +71,7 @@ export default function NamkaranRashiScreen({ navigation, route }: Props) {
           'sign', contentByLang(lang, RASHI_NAMES_HI[rashiIndex], RASHI_NAMES_EN[rashiIndex]))}
         variant="index"
         onBack={navigation.goBack}
-        backAccessibilityLabel="Back to Namkaran"
+        backAccessibilityLabel={spokenLabel(lang, 'Back to Namkaran', 'नामकरण पर वापस')}
       />
       <ScrollView contentContainerStyle={[styles.content, { paddingHorizontal: spacing.readingGutter }]}>
         <View testID="namkaran-rashi-summary" style={[styles.summary, { borderColor: colors.divider, borderRadius: radii.lg }]}>
@@ -79,7 +79,8 @@ export default function NamkaranRashiScreen({ navigation, route }: Props) {
           <Text maxFontSizeMultiplier={1.25} style={[styles.summaryMeta, indicSafeTag(lang), { color: colors.saffronDeep }]}>
             {dynamicLabel(lang, `९ चरण · ${syllableCount} अक्षर`, `9 charanas · ${syllableCount} sounds`, 'sounds', syllableCount)}
           </Text>
-          <View accessibilityLabel={`Sounds of ${RASHI_NAMES_EN[rashiIndex]} rashi`} style={styles.grid}>
+          <View accessibilityLabel={lang === 'hi' || lang === 'en' ? `Sounds of ${RASHI_NAMES_EN[rashiIndex]} rashi`
+            : rashiName + ' · ' + contentByLang(lang, 'राशि के नामाक्षर', 'Rashi sounds')} style={styles.grid}>
             {entries.map((entry) => (
               <View key={entry.charanaIndex} style={[styles.tile, { backgroundColor: colors.saffronTint, borderColor: colors.goldTint, borderRadius: radii.sm }]}>
                 <Text style={{ color: colors.saffronDeep, fontFamily: lang === 'en' || lang === 'hi' ? fontFamilies.devanagariBold : scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: entry.syllables.length > 1 ? 13 : 17 }}>
@@ -143,7 +144,10 @@ function CharanaRow({ entry, lang, nameCount, ofDay, onPress }: { entry: Charana
       testID={`namkaran-rashi-charana-${entry.charanaIndex}`}
       leading={<CardThumb><Text maxFontSizeMultiplier={1.25} style={{ color: colors.saffronDeep, fontFamily: lang === 'en' || lang === 'hi' ? fontFamilies.devanagariBold : scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: hi.length > 3 ? 13 : 19 }}>{hi}</Text></CardThumb>}
       onPress={onPress}
-      accessibilityLabel={`${NAKSHATRA_NAMES_EN[entry.nakshatraIndex]} pada ${entry.pada}, ${latin}.${ofDay ? ' A possibility for that day.' : ''} Open names.`}
+      accessibilityLabel={namkaranEntryLabel(lang, entry,
+        `${NAKSHATRA_NAMES_EN[entry.nakshatraIndex]} pada ${entry.pada}, ${latin}.${ofDay ? ' A possibility for that day.' : ''} Open names.`,
+        ofDay ? contentByLang(lang, 'इस दिन की सम्भावना', 'A POSSIBILITY FOR THAT DAY') : '',
+        contentByLang(lang, 'इस चरण के नाम देखें', 'See the names for this charana'))}
     >
       <Text maxFontSizeMultiplier={1.25} style={{ color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 16 }}>
         {dynamicLabel(lang, `पद ${entry.pada} → ${hi}`, `Pada ${entry.pada} → ${latin}`,

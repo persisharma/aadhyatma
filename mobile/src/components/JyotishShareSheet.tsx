@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { View } from 'react-native';
 
 import type { Lang } from '@/data/gita/language';
-import { contentByLang, meaningByLang } from '@/utils/localize';
+import { contentByLang, meaningByLang, spokenLabel } from '@/utils/localize';
 import { useShare, type ShareableCard } from '@/utils/shareVerse';
 
 type Props = {
@@ -54,14 +54,15 @@ function JyotishShareOpener(props: Props) {
       ? {
           title: contentByLang(p.lang, p.detailTitleHi, p.detailTitleEn),
           sub: p.detailSubtitleHi && p.detailSubtitleEn ? meaningByLang(p.lang, p.detailSubtitleHi, p.detailSubtitleEn) : undefined,
-          accessibilityLabel: 'Share the full reading as text',
+          accessibilityLabel: spokenLabel(p.lang, 'Share the full reading as text', 'पूरा विवरण लिखित रूप में साझा करें'),
         }
       : undefined;
     const content: ShareableCard = {
       kind: 'card',
       sourceId: 'jyotish',
       width: CARD_WIDTH,
-      previewLabel: `${p.titleEn} image preview`,
+      previewLabel: p.lang === 'hi' || p.lang === 'en' ? `${p.titleEn} image preview`
+        : contentByLang(p.lang, p.titleHi, p.titleEn) + ' · ' + contentByLang(p.lang, 'चित्र का पूर्वावलोकन', 'Image preview'),
       title: { hi: p.titleHi, en: p.titleEn, gu: contentByLang('gu', p.titleHi, p.titleEn), kn: contentByLang('kn', p.titleHi, p.titleEn), mr: contentByLang('mr', p.titleHi, p.titleEn), te: contentByLang('te', p.titleHi, p.titleEn) },
       note: meaningByLang(p.lang, p.privacyHi, p.privacyEn),
       tagNameHi: p.captionHi,

@@ -140,7 +140,8 @@ test.each([
   const trigger = tree.root.findAll(node => node.props.accessibilityLabel === contentByLang(lang,
     'निजता-सुरक्षित शेयर कार्ड देखें', 'Preview privacy-safe Guna Milan share card') && typeof node.props.onPress === 'function')[0];
   act(() => trigger.props.onPress());
-  expect(tree.root.findByProps({ accessibilityLabel: 'Share Guna Milan image preview' })).toBeTruthy();
+  const image = { gu: 'ચિત્રનું પૂર્વદર્શન', kn: 'ಚಿತ್ರದ ಮುನ್ನೋಟ', mr: 'चित्राची झलक', te: 'చిత్రం ముందస్తు వీక్షణ' }[lang];
+  expect(tree.root.findByProps({ accessibilityLabel: preview + ' · ' + image })).toBeTruthy();
   expect(textOf(tree)).toContain(preview);
   expect(textOf(tree)).toContain(privacy);
   expect(textOf(tree)).not.toContain('05:42');
