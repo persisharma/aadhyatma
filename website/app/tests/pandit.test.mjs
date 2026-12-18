@@ -229,3 +229,15 @@ test("every moved pandit address redirects to a page that exists, and the old pa
     assert.ok(!existsSync(new URL(`../..${from.replace(/\/?$/, "/")}index.html`, import.meta.url)), `${from} still has a page`);
   }
 });
+
+test("the list filters by state too: one option per state, and every city and card names its state", () => {
+  const html = build(index, data).index;
+  const block = (name) => html.match(new RegExp(`<!-- ${name}:start[^>]*-->([\\s\\S]*?)<!-- ${name}:end -->`))[1];
+  const states = [...block("states").matchAll(/<option value="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(states, [...new Set(pandits.filter((p) => p.state).map((p) => p.state.en))].sort());
+  for (const [, city, st] of block("cities").matchAll(/<option value="([^"]+)" data-state="([^"]*)"/g)) {
+    assert.ok(pandits.some((p) => p.city.en === city && (p.state?.en || "") === st), `${city} sits in ${st}`);
+  }
+  for (const p of pandits) assert.ok(html.includes(`data-city="${p.city.en}" data-state="${p.state?.en || ""}"`), p.slug);
+  assert.match(html, /<select data-state><option value="" data-name-hi="सभी राज्य" data-name-en="All states">/);
+});

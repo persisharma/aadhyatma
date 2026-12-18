@@ -158,15 +158,21 @@ function tiles(services, pandits) {
     ...services.map((s) => [s, pandits.filter((p) => p.services.some((x) => x.kind === s.key)).length])
       .filter(([, n]) => n > 0).map(([s, n]) => tile(s.key, s, n, false))].join("\n        ");
 }
+// Each city option names its state, so choosing a state can narrow the city list.
 function cities(pandits) {
-  const seen = new Map(pandits.map((p) => [p.city.en, p.city]));
+  const seen = new Map(pandits.map((p) => [p.city.en, { ...p.city, state: p.state?.en || "" }]));
   return [...seen.values()].sort((a, b) => a.en.localeCompare(b.en))
-    .map((c) => `<option value="${esc(c.en)}" ${data2(c, "name")}>${esc(c.hi)}</option>`).join("");
+    .map((c) => `<option value="${esc(c.en)}" data-state="${esc(c.state)}" ${data2(c, "name")}>${esc(c.hi)}</option>`).join("");
+}
+function states(pandits) {
+  const seen = new Map(pandits.filter((p) => p.state).map((p) => [p.state.en, p.state]));
+  return [...seen.values()].sort((a, b) => a.en.localeCompare(b.en))
+    .map((st) => `<option value="${esc(st.en)}" ${data2(st, "name")}>${esc(st.hi)}</option>`).join("");
 }
 function card(p) {
   const page = `/pandit/${p.slug}/`;
   return `
-      <article class="pandit" data-card data-services="${[...new Set(p.services.map((s) => s.kind))].join(" ")}" data-city="${esc(p.city.en)}">
+      <article class="pandit" data-card data-services="${[...new Set(p.services.map((s) => s.kind))].join(" ")}" data-city="${esc(p.city.en)}" data-state="${esc(p.state?.en || "")}">
         ${medal(p)}
         <div class="who">
           ${p.sample ? `<p class="badge">${both(T.sample)}</p>` : ""}
@@ -389,6 +395,7 @@ export function build(index, data) {
   let html = index.replace(/<meta name="robots" content="[^"]*">/, robots(pandits.some(isReal)));
   html = fill(html, "tiles", `\n        ${tiles(services, pandits)}\n        `);
   html = fill(html, "cities", cities(pandits));
+  html = fill(html, "states", states(pandits));
   html = fill(html, "pandits", pandits.map(card).join("\n") + "\n\n      ");
   html = fill(html, "join", joinForm
     ? `\n      <a class="cta" href="${esc(joinForm)}" target="_blank" rel="noopener">${both({ hi: "अपना पेज बनवाएँ", en: "Ask for your page" })}${ICON.go}</a>\n      `

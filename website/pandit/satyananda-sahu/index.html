@@ -105,9 +105,10 @@ ul{list-style:none}
 .tile[aria-pressed="true"] svg,.tile[aria-pressed="true"] small{color:var(--ink)}
 .tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
 .count{font-size:1.05rem;color:var(--ivory-dim)}
+.places{display:flex;flex-wrap:wrap;gap:10px}
 .town{display:flex;align-items:center;gap:10px}
 .town select{min-height:46px;padding:0 38px 0 14px;-webkit-appearance:none;appearance:none;border:0;border-radius:12px;background:#22163a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23ffcc6b' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E") right 14px center/12px no-repeat;box-shadow:0 0 0 1px rgba(255,204,107,.42);font:600 1rem/1.4 var(--font-body-hi)}
-html:not(.js) .tiles,html:not(.js) .town{display:none}
+html:not(.js) .tiles,html:not(.js) .places{display:none}
 
 /* ---------- cards ---------- */
 .list{padding-bottom:clamp(48px,7vw,88px)}
@@ -238,7 +239,7 @@ dt{color:var(--ivory-faint);font-size:.96rem}
   .tile [lang="hi"]{font-size:1.02rem;line-height:1.3}
   .tile svg{width:26px;height:26px}
   .tile small{right:10px}
-  .town{flex:1 1 100%}
+  .places,.town{flex:1 1 100%}
   .town select{flex:1}
   .pandit{padding:20px 16px;gap:14px}
   .pandit .medal{width:64px;height:64px;font-size:1.4rem}
@@ -438,16 +439,24 @@ dt{color:var(--ivory-faint);font-size:.96rem}
     });
   });
 
-  /* ---- the list: filter by service and city, kept in the address so a filtered list can be shared ---- */
-  var tiles = $$('[data-service]'), cards = $$('[data-card]'), city = $('[data-city]');
+  /* ---- the list: filter by service, state and city, kept in the address so a filtered list can be shared ---- */
+  var tiles = $$('[data-service]'), cards = $$('[data-card]'), city = $('[data-city]'), state = $('[data-state]');
   if (tiles.length) {
     var service = tiles.some(function (t) { return t.dataset.service === query.get('service'); }) ? query.get('service') : '';
+    state.value = query.get('state') || '';
+    if (state.selectedIndex < 0) state.value = '';
+    // A state leaves only its own cities to choose (hidden, and disabled for iOS Safari, which shows hidden options).
+    var fitCities = function () {
+      $$('option', city).forEach(function (o) { o.hidden = o.disabled = !!(state.value && o.value && o.dataset.state !== state.value); });
+      if (city.selectedIndex < 0 || city.selectedOptions[0].disabled) city.value = '';
+    };
     city.value = query.get('city') || '';
     if (city.selectedIndex < 0) city.value = '';
+    fitCities();
     var paintList = function () {
       var n = 0;
       cards.forEach(function (c) {
-        var ok = (!service || c.dataset.services.split(' ').indexOf(service) >= 0) && (!city.value || c.dataset.city === city.value);
+        var ok = (!service || c.dataset.services.split(' ').indexOf(service) >= 0) && (!state.value || c.dataset.state === state.value) && (!city.value || c.dataset.city === city.value);
         c.hidden = !ok;
         n += ok;
         $$('[data-kind]', c).forEach(function (li) { li.classList.toggle('is-match', !!service && li.dataset.kind === service); });
@@ -460,9 +469,10 @@ dt{color:var(--ivory-faint);font-size:.96rem}
       });
       var on = tiles.filter(function (t) { return t.dataset.service === service; })[0];
       tiles.forEach(function (t) { t.setAttribute('aria-pressed', String(t === on)); });
-      $$('option', city).forEach(function (o) { o.textContent = named(o); });
+      $$('option', city).concat($$('option', state)).forEach(function (o) { o.textContent = named(o); });
       var bits = [pick({ hi: n + ' पंडित जी', en: n + (n === 1 ? ' pandit' : ' pandits') })];
       if (service) bits.push(named(on));
+      if (state.value && !city.value) bits.push(named(state.selectedOptions[0]));
       if (city.value) bits.push(named(city.selectedOptions[0]));
       $('[data-count]').textContent = bits.join(' · ');
       $('[data-none]').hidden = n > 0;
@@ -470,13 +480,14 @@ dt{color:var(--ivory-faint);font-size:.96rem}
     };
     var choose = function () {
       var url = new URL(location.href);
-      [['service', service], ['city', city.value]].forEach(function (p) { if (p[1]) url.searchParams.set(p[0], p[1]); else url.searchParams.delete(p[0]); });
+      [['service', service], ['state', state.value], ['city', city.value]].forEach(function (p) { if (p[1]) url.searchParams.set(p[0], p[1]); else url.searchParams.delete(p[0]); });
       history.replaceState(history.state, '', url);
       paintList();
     };
     tiles.forEach(function (t) { t.addEventListener('click', function () { service = t.dataset.service; choose(); }); });
+    state.addEventListener('change', function () { fitCities(); choose(); });
     city.addEventListener('change', choose);
-    $('[data-clear]').addEventListener('click', function () { city.value = ''; choose(); });
+    $('[data-clear]').addEventListener('click', function () { state.value = ''; city.value = ''; fitCities(); choose(); });
     hooks.push(paintList);
   }
 
