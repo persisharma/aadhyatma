@@ -97,6 +97,7 @@ Safe operations:
 
 - Runtime reads/writes via Prisma Client only touch the modeled tables.
 - `npx prisma generate` — code generation only, no DB changes.
+- For code-only updates to the existing service, use [Backend deploy → application](deploy/oracle/README.md) on protected main.
 - `deploy/oracle/deploy-existing-vm.sh` requests activation of a separately
   approved build. It runs no migrations.
 

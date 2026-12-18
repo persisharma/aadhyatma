@@ -1827,3 +1827,7 @@ Covered PRs #818, #819, #822, #842, #857, #858 and #875. Updated [[panchang]] fo
 AGENTS.md, CLAUDE.md, the Copilot instructions, the wiki-first rule and the PR template now require a wiki query before work and an ingest committed with every change, or an explicit `Wiki: no change` with the reason.
 
 ## [2026-12-18] gap | No automated check fails a PR that changes `mobile/src` or `backend` without a `wiki/` change; the rule is instruction-only.
+
+## [2026-12-18] ingest | Existing Oracle backend application releases
+
+Documented manual dispatch on protected main, GitHub secret storage, public build checks, rollback and the separate infrastructure cutover in [[integrations/device-registry]].

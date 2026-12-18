@@ -1,4 +1,30 @@
-# Oracle deployment boundary
+# Oracle backend deployment
+
+## Existing service application update
+
+In GitHub **Actions → Backend deploy → Run workflow**, select protected `main`
+and **application**. Only an explicit first dispatch can update this service.
+The job uses the main-only `vedansh-production` environment. Keep the existing
+`ORACLE_SSH_TARGET` and `ORACLE_SSH_KEY` in GitHub secrets and store the trusted
+OpenSSH known-hosts entry with alias `vedansh-oracle` in the environment secret
+`ORACLE_SSH_KNOWN_HOSTS`. Verify the host key independently before rotation.
+Never add keys, host credentials or environment files to the repository.
+
+The application job transfers the CI build, reuses a copy of the installed
+dependencies only for identical lockfile and Prisma schema, and restarts the
+existing metrics service. It leaves the unit, proxy, database and DNS alone.
+Before confirming, it checks that all three public mobile routes on
+`api.incardible.in` return 405 to GET and identify the exact tested commit in
+`X-Vedansh-Release`. A failed probe, changed main or missing acknowledgement
+triggers a switch back to the previous release while the host script is running.
+After a host outage, verify the active release before trying again.
+
+## Infrastructure cutover
+
+The separate **approved-cutover** choice uses the controls below. Never use
+the application job to migrate hosts or change runtime credentials. It refuses
+a provisioned controller, a staged cutover configuration or enabled activation.
+Retire the application job and previous credentials before cutover.
 
 **Closed by default.** These files are templates for separate operator review
 and installation. CI tests do not provision accounts, run migrations, install

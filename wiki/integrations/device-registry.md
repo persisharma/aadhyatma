@@ -1,8 +1,8 @@
 ---
 title: Device registry and daily heartbeat
 type: integration
-sources: [backend/ops/retention.md, backend/ops/prune-analytics.mjs, backend/deploy/oracle/activation.py]
-last_verified_date: 2026-12-17
+sources: [.github/workflows/backend-deploy.yml, backend/deploy/oracle/release-app.py, backend/deploy/oracle/release-app.sh, backend/ops/retention.md, backend/ops/prune-analytics.mjs, backend/deploy/oracle/activation.py]
+last_verified_date: 2026-12-18
 confidence: high
 status: current
 ---
@@ -65,7 +65,14 @@ See `backend/ops/retention.md`. Older deleted history is not recoverable.
 
 ## Deployment
 
-The deployment templates in `backend/deploy/oracle/README.md` require
+For an application update on the existing service, run **Backend deploy**
+from GitHub Actions on protected `main` and choose **application**. Only manual
+dispatch can switch this service. The main-only environment uses GitHub secrets.
+The workflow refuses dependency or Prisma schema drift. It checks the new commit
+on all three routes through `api.incardible.in` before confirming the restart.
+A missing confirmation triggers rollback. See `backend/deploy/oracle/README.md`.
+
+The separate **approved-cutover** templates in `backend/deploy/oracle/README.md` require
 separate runtime and archive identities, approved release digests, restricted
 SSH and independently supervised recovery. Keep automation closed until
 operator verification. See `backend/ops/cutover.md` for rollback.
@@ -87,7 +94,7 @@ PII). The new `Install` table links `installId → pushToken` (reserved nullable
 `phone`/`email`, not collected) for behaviour-targeted push. Funnel / section /
 retention / reliability queries live in `ops/analytics.sql`. v1 request contracts
 are frozen by `backend/contract/` + the compat gate; breaking changes ship as
-`/api/mobile/v2/...`. CI tests backend changes. Activation requires independent approval via
+`/api/mobile/v2/...`. CI tests backend changes. Infrastructure activation requires independent approval via
 `.github/workflows/backend-deploy.yml`.
 
 **Partial acceptance (Dec 2026).** Events are validated one by one. A fully valid
