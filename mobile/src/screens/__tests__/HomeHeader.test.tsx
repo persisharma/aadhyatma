@@ -1,8 +1,8 @@
-import React from 'react';
+import React, { createElement as mockElement } from 'react';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { Image, StyleSheet, Text } from 'react-native';
+import { Image, StyleSheet, Text, View as mockView } from 'react-native';
 import TestRenderer, { act } from 'react-test-renderer';
 import { useNavigation } from '@react-navigation/native';
 import { GitaLanguageProvider } from '@/data/gita/language';
@@ -20,7 +20,7 @@ jest.mock('@react-navigation/native', () => ({
   useIsFocused: () => true,
 }));
 jest.mock('react-native-safe-area-context', () => ({
-  SafeAreaView: require('react-native').View,
+  SafeAreaView: mockView,
   useSafeAreaInsets: () => ({ top: 0, right: 0, bottom: 0, left: 0 }),
 }));
 jest.mock('@/components/tour/tourTargets', () => ({
@@ -30,7 +30,7 @@ jest.mock('@/panchang/usePanchang', () => ({
   useObservancesForDate: () => [],
   usePanchangCalendarSystem: () => ['purnimanta'],
 }));
-jest.mock('@/components/TodayStrip', () => () => require('react').createElement(require('react-native').View, { testID: 'home-today-card' }));
+jest.mock('@/components/TodayStrip', () => () => mockElement(mockView, { testID: 'home-today-card' }));
 const mockRoster = { hydrated: true, error: false, roster: { people: [] as object[] } };
 jest.mock('@/panchang/useKundali', () => ({ useBirthProfileRoster: () => mockRoster }));
 jest.mock('@/components/RoutineBanner', () => () => null);
