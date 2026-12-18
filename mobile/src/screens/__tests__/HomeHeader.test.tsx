@@ -8,9 +8,7 @@ import { useNavigation } from '@react-navigation/native';
 import { GitaLanguageProvider } from '@/data/gita/language';
 import { savedVersesTitle } from '@/data/wishlistCopy';
 import { ThemeProvider } from '@/theme/ThemeContext';
-import { lightColors } from '@/theme/colors';
-import { elevation } from '@/theme/elevation';
-import { radii } from '@/theme/spacing';
+import HomeJyotishRow from '@/components/home/HomeJyotishRow';
 import motif from '@assets/decorations/rashifal-motif/manifest.json';
 import HomeScreen from '../HomeScreen';
 
@@ -32,7 +30,9 @@ jest.mock('@/panchang/usePanchang', () => ({
   useObservancesForDate: () => [],
   usePanchangCalendarSystem: () => ['purnimanta'],
 }));
-jest.mock('@/components/TodayStrip', () => () => null);
+jest.mock('@/components/TodayStrip', () => () => require('react').createElement(require('react-native').View, { testID: 'home-today-card' }));
+const mockRoster = { hydrated: true, error: false, roster: { people: [] as object[] } };
+jest.mock('@/panchang/useKundali', () => ({ useBirthProfileRoster: () => mockRoster }));
 jest.mock('@/components/RoutineBanner', () => () => null);
 
 type HomeProps = React.ComponentProps<typeof HomeScreen>;
@@ -58,6 +58,16 @@ it('ships the transparent Rashifal WebP and pins its artwork hashes and budget',
   expect(asset.toString('ascii', 8, 16)).toBe('WEBPVP8X');
   expect(asset[20] & 0x10).toBe(0x10); // WebP canvas alpha flag
   expect([asset.readUIntLE(24, 3) + 1, asset.readUIntLE(27, 3) + 1]).toEqual(motif.asset.dimensions);
+});
+
+jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({
+  default: () => ({ width: 390, height: 844, scale: 3, fontScale: 1 }),
+}));
+
+beforeEach(() => {
+  mockRoster.roster.people = [];
+  mockRoster.hydrated = true;
+  mockRoster.error = false;
 });
 
 it.each(languages)('opens Home header destinations and Saved Verses in %s', async (lang, title) => {
@@ -86,39 +96,71 @@ it.each(languages)('opens Home header destinations and Saved Verses in %s', asyn
     expect(wishlist?.findByType(Text).props.children).toBe(savedVersesTitle[lang]);
     expect(StyleSheet.flatten(wishlist?.props.style({ pressed: false })).minHeight).toBe(44);
     expect(rashifal?.props.accessibilityLabel).toBe(title);
-    const bannerCopy = rashifal?.findAllByType(Text).find(node => node.props.children === title);
-    expect(bannerCopy).toBeDefined();
-    expect(bannerCopy?.props.numberOfLines).toBeUndefined();
-    // The banner wears the shared active-card shell (gradient, warm border,
-    // raised shadow) like the Today strip and FOR TODAY cards beside it, not a
-    // flat parchment fill.
-    const shell = StyleSheet.flatten(rashifal?.props.style({ pressed: false }));
-    expect(shell).toMatchObject({
-      ...elevation.raised,
-      borderColor: lightColors.cardActiveBorder,
-      backgroundColor: lightColors.cardActiveFrom,
-      borderRadius: radii.lg,
-      minHeight: 48,
-    });
-    expect(shell.overflow).toBeUndefined(); // clipping would cut the iOS shadow
-    const wash = rashifal?.findAll(node => Array.isArray(node.props.colors))[0];
-    expect(wash?.props.colors).toEqual([lightColors.cardActiveFrom, lightColors.cardActiveTo]);
-    expect(StyleSheet.flatten(wash?.props.style).borderRadius).toBe(radii.lg);
-    const sun = rashifal?.findByType(Image);
-    expect(StyleSheet.flatten(sun?.props.style)).toEqual({ width: 30, height: 30 });
-    const tile = rashifal?.findAll(node => StyleSheet.flatten(node.props.style)?.backgroundColor === lightColors.saffronTint)[0];
-    expect(StyleSheet.flatten(tile?.props.style)).toMatchObject({ width: 34, height: 34, borderRadius: radii.md });
-    expect(tile?.findAllByType(Image)).toHaveLength(1);
+    const kundali = controls.find(node => node.props.testID === 'home-kundali')!;
+    const all = controls.find(node => node.props.testID === 'home-jyotish')!;
+    const order = [...new Set(page.root.findAll(node => typeof node.props.testID === 'string').map(node => node.props.testID))];
+    expect(order.slice(order.indexOf('home-today-card'), order.indexOf('home-jyotish') + 1))
+      .toEqual(['home-today-card', 'home-rashifal', 'home-kundali', 'home-jyotish']);
+    for (const tile of [rashifal!, kundali, all]) {
+      expect(tile.findByType(Text).props.children).toBe(tile.props.accessibilityLabel);
+      expect(StyleSheet.flatten(tile.findByType(Image).props.style).height).toBe(70);
+    }
+    if (lang === 'hi') {
+      expect(kundali.props.accessibilityLabel).toBe('कुंडली बनाएँ');
+      expect(all.props.accessibilityLabel).toBe('सभी ज्योतिष सेवाएँ');
+    }
     expect(controls.some(node => node.props.accessibilityLabel === 'Search verses, sections, and mantras')).toBe(false);
 
     act(() => {
       settings?.props.onPress();
       search?.props.onPress();
       rashifal?.props.onPress();
+      kundali.props.onPress();
+      all.props.onPress();
       wishlist?.props.onPress();
     });
     expect(navigateTab).toHaveBeenCalledWith('MoreTab', { screen: 'MoreHome', params: undefined, initial: false });
+    expect(navigateTab).toHaveBeenCalledWith('PanchangTab', { screen: 'Kundali', params: undefined, initial: false });
+    expect(navigateTab).toHaveBeenCalledWith('PanchangTab', { screen: 'PanchangHome', params: { initialTab: 'jyotish' }, initial: false });
     expect(navigate.mock.calls).toEqual([['Search'], ['Rashifal'], ['Wishlist']]);
+  } finally {
+    act(() => page.unmount());
+  }
+});
+
+it('keeps all tools reachable with enlarged text and reflects roster changes without exposing birth details', async () => {
+  const onAll = jest.fn();
+  const actions = { onAll, onKundali: jest.fn(), onRashifal: jest.fn() };
+  const render = () => (
+    <ThemeProvider>
+      <GitaLanguageProvider initialLang="hi">
+        <HomeJyotishRow width={358} largeText launcherHeight={109} {...actions} />
+      </GitaLanguageProvider>
+    </ThemeProvider>
+  );
+  let page!: TestRenderer.ReactTestRenderer;
+  mockRoster.hydrated = false;
+  await act(async () => { page = TestRenderer.create(render()); });
+  const label = () => page.root.findByProps({ testID: 'home-kundali' }).props.accessibilityLabel;
+  try {
+    expect(label()).toBe('कुंडली');
+    mockRoster.hydrated = true;
+    mockRoster.roster.people = [{ name: 'Private', date: '1992-08-14' }];
+    act(() => page.update(render()));
+    expect(label()).toBe('कुंडली देखें');
+    expect(JSON.stringify(page.toJSON())).not.toMatch(/Private|1992-08-14/);
+    const images = page.root.findAllByType(Image);
+    expect(images).toHaveLength(2);
+    expect(images[0].props.style).toMatchObject({ width: 172, height: 107 });
+    act(() => page.root.findByProps({ testID: 'home-jyotish' }).props.onPress());
+    expect(onAll).toHaveBeenCalledTimes(1);
+    mockRoster.error = true;
+    act(() => page.update(render()));
+    expect(label()).toBe('कुंडली');
+    mockRoster.error = false;
+    mockRoster.roster.people = [];
+    act(() => page.update(render()));
+    expect(label()).toBe('कुंडली बनाएँ');
   } finally {
     act(() => page.unmount());
   }
