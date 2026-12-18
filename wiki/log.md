@@ -1817,3 +1817,13 @@ Updated the overview and Panchang navigation notes for the shared Home cover siz
 ## [2026-12-18] ingest | Android rating follow-ups after opening Play
 
 Updated the engagement prompt rules for two action-triggered reminders, seven-day spacing, the low-feedback pause and social prompt priority.
+
+## [2026-12-18] ingest | Catch-up for seven merged changes that skipped the wiki
+
+Covered PRs #818, #819, #822, #842, #857, #858 and #875. Updated [[panchang]] for the Kundali chart glance, festival stages on followed vrats and the 13 December regional date and window corrections, and corrected the day-rule text: `bahula-chaturthi` (Bol Choth) now uses `dayRule: 'bol-choth'`, not `chandrodaya`. Updated [[notifications]] for the Reminder centre states and the retryable Muhurat and city-scan recovery, [[audio]] for per-page meaning fallback in read-aloud, [[readers]] for Lalita Sahasranama and Search destinations, and [[overview]] for the Metro editorial transform.
+
+## [2026-12-18] ingest | Wiki steps made mandatory for every assistant
+
+AGENTS.md, CLAUDE.md, the Copilot instructions, the wiki-first rule and the PR template now require a wiki query before work and an ingest committed with every change, or an explicit `Wiki: no change` with the reason.
+
+## [2026-12-18] gap | No automated check fails a PR that changes `mobile/src` or `backend` without a `wiki/` change; the rule is instruction-only.

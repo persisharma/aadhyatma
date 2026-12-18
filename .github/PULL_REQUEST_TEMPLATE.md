@@ -36,6 +36,7 @@ Conditional groups applied (C1–C10), evidence and N/A reasons:
 - Tested commit:
 - Commands and exit results:
 - CI result for final head:
+- Wiki pages updated and `wiki/log.md` entry, or `Wiki: no change` with the reason:
 - Native device / platform / flow / screenshot evidence:
 - Actual exported-file / share evidence, when relevant:
 - Required pending checks and next action:
