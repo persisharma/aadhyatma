@@ -1110,6 +1110,8 @@ Intent-driven discovery is metadata over bundled content, not new scripture text
 - Vimshottari uses the Moon's 27-nakshatra position, the canonical `Ketu → Venus → Sun → Moon → Mars → Rahu → Jupiter → Saturn → Mercury` order, a 120-year cycle, proportional balance at birth, and contiguous Mahadasha/Antardasha intervals.
 - Full method and measured maxima are recorded in `panchang/KUNDALI_VERIFICATION.md`. Any deliberate ephemeris/ayanamsa/Dasha-policy change requires regenerating the independent corpus and calling out the change in release notes; never silently update expected numbers or widen tolerances to match implementation.
 
+- PRD-47 §2.2 keeps [Navamsa and Dashamsa](docs/roadmap/conventions/kundali-divisions.md) isolated. Retain the whole-sign birth chart as the basis for readings. Compare signs independently with the strict `--divisions` audit. A flagged alternative never converts a disagreement to a pass.
+
 ### 14.3 Interpretation and safety
 
 > **Changed (PRD-43).** The former structural-only rule — *“must not turn generic positions into fixed personality diagnoses”* — is **removed by explicit product decision**. Vedansh's Jyotish surfaces may now read a chart the way a traditional astrologer does: placement → combination → indication → practical direction, for a stated purpose. What replaces the ban is not a looser rule but a **harder, machine-checkable one**: an interpretation must show its working. Copy that cannot name its basis does not ship.

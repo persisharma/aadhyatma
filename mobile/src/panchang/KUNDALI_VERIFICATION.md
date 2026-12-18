@@ -253,3 +253,7 @@ TZ=Asia/Kolkata node_modules/.bin/tsx --test src/panchang/__tests__/bhavChalit.t
 306 placements use a different house than whole-sign D1 in this matrix. This reflects the two house conventions. It gives no population estimate or guarantee near other crossings. Tests check each start and both sides, the 360° wrap, unequal spans and unchanged natal data. Ujjain on 14 August 1992 at 05:42 IST moves Moon 8 → 7, Rahu 6 → 5 and Ketu 12 → 11 while preserving the report. Chennai on 3 November 1966 at 11:45 IST retains every house, including Saturn in Meena.
 
 The [prior iOS run](https://github.com/persisharma/aadhyatma/actions/runs/50006740020/job/154147705178) failed on pre-correction expected dates. For the Ujjain fixture the independent Mars end plus 18 Rahu years gives 18 January 2012 IST. Adding 16 Jupiter years gives 18 January 2028. Rahu starts 102/120 of the way through Jupiter on 25 August 2025 IST. The recorded screen and app agree. Only the two Maestro expectations changed. A native rerun is a separate gate.
+
+## Divisional signs and fourth D1 sample · 18 December 2026
+
+The [D9/D10 audit and reproduction steps](../../../docs/roadmap/conventions/kundali-divisions.md) extend the historical three runs above. The 150-chart baseline passes. Seed 20261219 adds one D1 sign disagreement for retrograde Jupiter on 23 April 2019 IST. The stricter optional `--divisions` check also reports four D9 and six D10 sign differences across all four seeds. The shared engine and production patch are unchanged. Keep the wider accuracy gate open.

@@ -1800,3 +1800,5 @@ Updated [[overview]] and the [gallery proposal](../docs/proposals/home-instagram
 
 ## [2026-12-18] ingest | Sripati Bhav Chalit verification
 Updated [[panchang]] with the isolated house comparison and reproducible 150-chart checks. Native presentation and approval remain open in PRD-47.
+
+## [2026-12-18] ingest | D9 and D10 mapping, separate time sensitivity and fourth-sample Jupiter disagreement → subsystems/panchang.md
