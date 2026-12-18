@@ -1828,6 +1828,10 @@ AGENTS.md, CLAUDE.md, the Copilot instructions, the wiki-first rule and the PR t
 
 ## [2026-12-18] gap | No automated check fails a PR that changes `mobile/src` or `backend` without a `wiki/` change; the rule is instruction-only.
 
+## [2026-12-18] ingest | Existing Oracle backend application releases
+
+Documented manual dispatch on protected main, GitHub secret storage, public build checks, rollback and the separate infrastructure cutover in [[integrations/device-registry]].
+
 ## [2026-12-18] ingest | Sripati Bhav Chalit verification
 Updated [[panchang]] with the isolated house comparison and reproducible 150-chart checks. Native presentation and approval remain open in PRD-47.
 
