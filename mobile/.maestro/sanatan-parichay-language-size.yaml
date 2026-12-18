@@ -43,3 +43,23 @@ env:
     env:
       READING_LANGUAGE: Kannada
       READING_SIZE: Large
+- runFlow:
+    file: _sanatan-language-size.yaml
+    env:
+      READING_LANGUAGE: Marathi
+      READING_SIZE: Standard
+- runFlow:
+    file: _sanatan-language-size.yaml
+    env:
+      READING_LANGUAGE: Marathi
+      READING_SIZE: Large
+- runFlow:
+    file: _sanatan-language-size.yaml
+    env:
+      READING_LANGUAGE: Telugu
+      READING_SIZE: Standard
+- runFlow:
+    file: _sanatan-language-size.yaml
+    env:
+      READING_LANGUAGE: Telugu
+      READING_SIZE: Large

@@ -20,13 +20,12 @@ import BookmarkButton from '@/components/BookmarkButton';
 import ListingCard, { ListingScope, ListingSectionHeader, ListingThumbImage } from '@/components/ListingCard';
 import { Action, Copy, LinkRow, useSanatanText } from '@/components/sanatan/Primitives';
 
-// Hindi, short English chip, and the group key the lessons carry. English accessibility
-// labels so Maestro can target a chip in any reading language (as AreaFilterChips).
+// Hindi, short English chip, and the stable group key the lessons carry.
 const FILTERS = [
-  ['सभी', 'All', '', 'Filter: all'],
-  ['देव और स्वरूप', 'Deities', 'Deities & forms', 'Filter: deities and forms'],
-  ['प्रतीक और पूजा', 'Worship', 'Symbols & worship', 'Filter: symbols and worship'],
-  ['समय और ज्ञान', 'Knowledge', 'Time & knowledge', 'Filter: time and knowledge'],
+  ['सभी', 'All', ''],
+  ['देव और स्वरूप', 'Deities', 'Deities & forms'],
+  ['प्रतीक और पूजा', 'Worship', 'Symbols & worship'],
+  ['समय और ज्ञान', 'Knowledge', 'Time & knowledge'],
 ] as const;
 const SANSKAR_LABELS = ['संस्कार', 'Sanskar', 'Good Habits', 'સંસ્કાર', 'ಸಂಸ್ಕಾರ', 'సంస్కారం'];
 const CHIP_FONT_CAP = 1.25;
@@ -69,7 +68,7 @@ export default function SanatanParichayScreen({ navigation }: Props) {
     const page = resumeAt ?? matches.find(match => match.topic === topic)?.page ?? 0;
     return <ListingCard key={topic.id} testID={resumeAt === undefined ? `sanatan-collection-${topic.id}` : 'sanatan-resume'}
       eyebrow={`${t(['परिचय', 'Introduction'])} ${getSanatanTopics().indexOf(topic) + 1}`}
-      wrapTitle title={t(topic.title)} description={resumeAt === undefined ? t(topic.name) : undefined}
+      wrapTitle wrapDescription title={t(topic.title)} description={resumeAt === undefined ? t(topic.name) : undefined}
       meta={resumeAt === undefined ? pages(topic.pages.length) : dynamicLabel(lang, `पृष्ठ ${page + 1} / ${topic.pages.length}`, `Page ${page + 1} of ${topic.pages.length}`, 'introductionPage', page + 1, topic.pages.length)}
       footer={<View style={{ gap: 6 }}>
         <Text style={{ ...typography.listingBody, fontFamily: titleFontByLang(lang), color: colors.saffronDeep }}>{status}</Text>
@@ -103,13 +102,13 @@ export default function SanatanParichayScreen({ navigation }: Props) {
           style={{ height: undefined, minHeight: 48, paddingVertical: 10, paddingLeft: 44, color: colors.ink, fontFamily: titleFontByLang(lang), lineHeight: 24 }} />
         <View pointerEvents="none" style={styles.searchIcon}><AppIcon name="search" size={20} color={colors.saffronDeep} /></View>
       </View>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" accessibilityLabel="Lesson filter"
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" accessibilityLabel={t(['परिचय छाँटें', 'Lesson filter'])}
         style={{ flexGrow: 0, marginHorizontal: -spacing.readingGutter }}
         contentContainerStyle={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: spacing.readingGutter }}>
-        {FILTERS.map(([hi, en, value, a11y]) => {
+        {FILTERS.map(([hi, en, value]) => {
           const selected = group === value;
           return <Pressable key={value} testID={`sanatan-filter-${value ? value.split(' ')[0].toLowerCase() : 'all'}`}
-            accessibilityRole="button" accessibilityState={{ selected }} accessibilityLabel={a11y} onPress={() => setGroup(value)}
+            accessibilityRole="button" accessibilityState={{ selected }} accessibilityLabel={t([hi, value || en])} onPress={() => setGroup(value)}
             style={({ pressed }) => [styles.chip, { borderRadius: radii.pill, borderColor: selected ? colors.cardActiveBorder : colors.divider,
               backgroundColor: selected ? colors.saffronTint : colors.parchmentSoft }, pressed && { opacity: 0.7 }]}>
             <Text numberOfLines={1} maxFontSizeMultiplier={CHIP_FONT_CAP} style={{ ...typography.listingScope,

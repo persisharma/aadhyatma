@@ -68,11 +68,11 @@ for text_setting in standard enlarged; do
     else adb -s "$DEVICE" shell settings put system font_scale 1.0; fi
   fi
   SANATAN_PHASE="matrix-$text_setting"
-  # Each matrix has all four reading scripts and both in-app reading presets.
+  # Each matrix has all six languages and both in-app reading presets.
   # _launch clears test app storage at matrix start; persistence is tested above.
-  matrix_timeout_ms=2100000
-  # The eight cases take longer to scroll through at iOS accessibility sizes.
-  if [[ "$PLATFORM" == ios && "$text_setting" == enlarged ]]; then matrix_timeout_ms=3000000; fi
+  matrix_timeout_ms=2700000
+  # The twelve cases take longer to scroll through at iOS accessibility sizes.
+  if [[ "$PLATFORM" == ios && "$text_setting" == enlarged ]]; then matrix_timeout_ms=3600000; fi
   node scripts/run-native-diagnostic.cjs --timeout-ms "$matrix_timeout_ms" maestro --device "$DEVICE" test --config .maestro/config.yaml --format junit --output "$SANATAN_OUTPUT/$text_setting.xml" \
     -e "CAPTURE_SUFFIX=$PLATFORM-$text_setting" .maestro/sanatan-parichay-language-size.yaml \
     2>&1 | tee "$SANATAN_OUTPUT/$text_setting.log"

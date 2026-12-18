@@ -12,7 +12,7 @@ function fixture(t) {
   const captures = path.join(root, 'tests', 'run-1', 'sanatan-parichay-language-size', 'takeScreenshot', 'e2e-shots');
   fs.mkdirSync(captures, { recursive: true });
   const names = [];
-  for (const language of ['Hindi', 'English', 'Gujarati', 'Kannada']) {
+  for (const language of ['Hindi', 'English', 'Gujarati', 'Kannada', 'Marathi', 'Telugu']) {
     for (const size of ['Standard', 'Large']) {
       for (const surface of ['home-frame-', 'hub-', '', 'diagram-', 'legend-']) {
         const name = `sanatan-${surface}${language}-${size}-android-standard.png`;
@@ -28,7 +28,7 @@ test('collects every language/size/surface from pinned Maestro artifact paths, e
   const f = fixture(t);
   fs.writeFileSync(path.join(f.captures, 'sanatan-hub-Hindi-Standard-android-enlarged.png'), 'other setting');
   const collected = collectSanatanMatrixScreenshots(path.join(f.root, 'tests'), f.output, 'android-standard');
-  assert.equal(collected.length, 40);
+  assert.equal(collected.length, 60);
   assert.deepEqual(fs.readdirSync(f.output).sort(), f.names.sort());
   for (const name of f.names) assert.equal(fs.readFileSync(path.join(f.output, name), 'utf8'), `capture:${name}`);
 });
@@ -51,6 +51,11 @@ test('rejects duplicate captures from another run rather than silently mixing ev
 
 test('matrix flow preserves each native capture suffix and defaults only for local runs', () => {
   const source = fs.readFileSync(path.join(__dirname, '../.maestro/sanatan-parichay-language-size.yaml'), 'utf8');
+  for (const language of ['Hindi', 'English', 'Gujarati', 'Kannada', 'Marathi', 'Telugu']) {
+    for (const size of ['Standard', 'Large']) {
+      assert.equal(source.split(`READING_LANGUAGE: ${language}\n      READING_SIZE: ${size}`).length, 2);
+    }
+  }
   const assignment = source.match(/^\s+CAPTURE_SUFFIX:\s*(.+)$/m);
   assert.ok(assignment, 'The local/default capture suffix must be declared');
   const raw = assignment[1].trim();

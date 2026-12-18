@@ -1,7 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const languages = ['Hindi', 'English', 'Gujarati', 'Kannada'];
+const languages = ['Hindi', 'English', 'Gujarati', 'Kannada', 'Marathi', 'Telugu'];
 const sizes = ['Standard', 'Large'];
 const surfaces = ['home-frame-', 'hub-', '', 'diagram-', 'legend-'];
 

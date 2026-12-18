@@ -59,7 +59,7 @@ test('question search opens the exact lesson and keeps the query on Back', async
   expect(tree.root.findByType(TextInput).props.value).toBe('33 koti devta');
   act(() => tree.unmount());
 });
-test.each<Lang>(['hi','en','gu','kn'])('reader renders complete authored prose in %s and follows the visible page', async lang => {
+test.each<Lang>(['hi','en','gu','kn','mr','te'])('reader renders complete authored prose in %s and follows the visible page', async lang => {
   const topic = getSanatanTopic('symbols')!;
   const tree = await render(<SanatanReaderScreen navigation={navigation as unknown as ReaderProps['navigation']}
     route={{ key: 'lesson', name: 'SanatanReader', params: { topicId: topic.id, initialPage: 0 } }} />, lang);
@@ -131,6 +131,7 @@ for (const lang of ['hi', 'en', 'gu', 'kn', 'mr', 'te'] as const) {
         // RULEBOOK §3: the eyebrow is the sequence; the one-line description stays within 32 characters.
         expect(row.props.eyebrow).toBe(`${contentByLang(lang, 'परिचय', 'Introduction')} ${getSanatanTopics().indexOf(topic) + 1}`);
         expect(row.props.title).toBe(contentByLang(lang, ...topic.title));
+        expect(row.props.wrapDescription).toBe(true);
         expect(row.props.description).toBe(contentByLang(lang, ...topic.name));
         expect([...row.props.description].length).toBeLessThanOrEqual(32);
         expect(row.props.description).not.toMatch(/[.।]$/);
@@ -223,13 +224,16 @@ test('drawing stages preserve four equal right-angle clockwise turns and add dot
   act(() => tree.unmount());
 });
 
-for (const lang of ['hi','en','gu','kn'] as const) {
+for (const lang of ['hi','en','gu','kn','mr','te'] as const) {
  test(`${lang}: the figure page renders its painted plate, caption and legend`,async()=>{
   const tree=await render(<ExploreDiagram topic={getSanatanTopic('dikpal')!}/>,lang);
   expect(byId(tree,'sanatan-plate-dikpal')).toBeDefined();
   expect(text(tree)).toContain(contentByLang(lang,...experiences.dikpal.answer));
   expect(tree.root.findAll(n=>n.props.testID==='sanatan-legend-dikpal').length).toBeGreaterThan(0);
-  for(const [direction,,guardian] of directions)expect(text(tree)).toContain(contentByLang(lang,direction,''));
+  for (const [direction, name, guardian, deity] of directions) {
+    expect(text(tree)).toContain(contentByLang(lang, direction, name));
+    expect(text(tree)).toContain(contentByLang(lang, guardian, deity));
+  }
   act(()=>tree.unmount());
  });
 }
@@ -243,6 +247,7 @@ for (const [lang, empty, result] of [
   test(`${lang} shows the empty state and the selected page in the hub`, async () => {
     const tree = await render(<SanatanParichayScreen navigation={navigation as unknown as HubProps['navigation']}
       route={{ key: 'hub', name: 'SanatanParichay' }} />, lang);
+    expect(byId(tree, 'sanatan-filter-deities').props.accessibilityLabel).toBe(contentByLang(lang, 'देव और स्वरूप', 'Deities & forms'));
     const input = tree.root.findByType(TextInput);
     act(() => input.props.onChangeText('zzzz-no-match'));
     expect(text(tree)).toContain(empty);
