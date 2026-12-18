@@ -1,3 +1,4 @@
+import { houseFactor } from '@/panchang/grahaReading';
 import { composeNarrative, type NarrativeInput } from '@/panchang/grahaReadingNarrative';
 import { syntheticLearningChart } from '@/panchang/__tests__/fixtures/learningChart';
 import { learningReadings } from '@/panchang/kundaliLearning';
@@ -27,6 +28,19 @@ function placement(input: NarrativeInput) {
   return (lang: typeof languages[number]) =>
     regionalNarrative(lang, { graha, house, basis }, original.leadHi, original.leadEn)!;
 }
+
+test.each(languages)('directional strength claims match the chart factor in %s', lang => {
+  const term = { gu: 'દિગ્બળ', kn: 'ದಿಗ್ಬಲ', mr: 'दिग्बळ', te: 'దిగ్బలం' }[lang];
+  for (const graha of ['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', 'saturn'] as const) {
+    for (let house = 1; house <= 12; house++) {
+      const input: NarrativeInput = { graha, house, dignity: 'own', relation: null, ruledHouses: [], combust: false, retrograde: false };
+      const { quote } = placement(input)(lang);
+      const directional = houseFactor(graha, house)?.id === 'house-digbala';
+      if (!directional) expect(quote).not.toMatch(/દિગ્બળ|ದಿಗ್ಬಲ|दिग्ब[लळ]|దిగ్బలం/);
+      else if (composeNarrative(input)?.leadEn.includes('directional strength')) expect(quote).toContain(term);
+    }
+  }
+});
 
 test.each(languages)('Saturn has a distinct reading and advice for each sixth-house placement in %s', lang => {
   const leads = new Set();
