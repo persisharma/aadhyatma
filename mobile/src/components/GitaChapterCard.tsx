@@ -4,11 +4,11 @@ import { CheckIcon } from 'phosphor-react-native/src/icons/Check';
 import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
 import { dynamicLabel } from '@/utils/dynamicLabel';
-import { contentByLang, pick } from '@/utils/localize';
+import { contentByLang, pick, spokenLabel } from '@/utils/localize';
 import { orderTitlesByLanguage } from '@/utils/titleByLanguage';
 import { useReadCoverage } from '@/utils/readCoverageStore';
 import { useReadingProgress } from '@/contexts/ReadingProgressContext';
-import { useGranthProgressScope } from '@/components/GranthProgressScope';
+import { chapterProgressValue, useGranthProgressScope } from '@/components/GranthProgressScope';
 import ReadProgressBar from '@/components/ReadProgressBar';
 import ListCard, { CARD_TITLE_SIZES, CardThumb, CardTitles } from './ListCard';
 import type { GitaChapterSummary } from '@/data/gita';
@@ -93,8 +93,8 @@ export default function GitaChapterCard({
       onPress={onPress}
       onLongPress={read > 0 ? askReset : undefined}
       accessibilityLabel={a11yLabel}
-      accessibilityValue={read > 0 ? { text: complete ? 'Complete' : `${read} of ${chapter.verseCount} read` } : undefined}
-      accessibilityActions={read > 0 ? [{ name: 'longpress', label: 'Reset progress' }] : undefined}
+      accessibilityValue={chapterProgressValue(lang, read, chapter.verseCount)}
+      accessibilityActions={read > 0 ? [{ name: 'longpress', label: spokenLabel(lang, 'Reset progress', 'प्रगति रीसेट') }] : undefined}
       onAccessibilityAction={(e) => {
         if (e.nativeEvent.actionName === 'longpress') askReset();
       }}

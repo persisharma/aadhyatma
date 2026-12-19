@@ -65,6 +65,26 @@ it('while the index is still building, a query shows "preparing" — never "no m
   await act(async () => { tree.unmount(); });
 });
 
+it.each([
+  ['gu', 'કબીરના ભક્તિભર્યા દોહા', '4 પસંદ કરેલા દોહા · ભક્તિ અને સુવિચાર'],
+  ['kn', 'ಕಬೀರರ ಭಕ್ತಿಯ ದೋಹಾಗಳು', '4 ಆಯ್ದ ದೋಹಾಗಳು · ಭಕ್ತಿ ಮತ್ತು ಚಿಂತನೆ'],
+  ['mr', 'कबीरांचे भक्तिपर दोहे', '4 निवडक दोहे · भक्ती आणि सुविचार'],
+  ['te', 'కబీరు భక్తి దోహాలు', '4 ఎంపిక చేసిన దోహాలు · భక్తి, సువిచారాలు'],
+] as const)('finds and displays the library title and subtitle in %s before verses arrive', async (lang, title, subtitle) => {
+  mockIndex = null;
+  const { tree } = await searchFor(title, lang);
+  try {
+    expect(text(tree)).toContain(title);
+    expect(text(tree)).toContain(subtitle);
+    expect(text(tree)).not.toContain('4 चयनित दोहे');
+    await act(async () => tree.root.findByType(TextInput).props.onChangeText(subtitle));
+    expect(text(tree)).toContain(title);
+    expect(text(tree)).toContain(subtitle);
+  } finally {
+    await act(async () => tree.unmount());
+  }
+});
+
 it('partial results do not show an empty library for an unmatched query', async () => {
   mockIndex = { ...EMPTY_SEARCH_INDEX, partial: true };
   const { tree } = await searchFor('zzzqqq');
@@ -172,6 +192,21 @@ it.each([
     const button = tree.root.findAll(n => n.props.accessibilityLabel === 'Open ' + title && n.props.onPress)[0];
     act(() => button.props.onPress());
     expect(tabs.navigate).toHaveBeenCalledWith(tab, expect.objectContaining({ screen, initial: false }));
+  } finally {
+    await act(async () => tree.unmount());
+  }
+});
+
+it.each([
+  ['gu', 'બીજો શબ્દ કે પાઠનું નામ લખીને શોધો.'],
+  ['kn', 'ಬೇರೊಂದು ಪದ ಅಥವಾ ಪಾಠದ ಹೆಸರನ್ನು ಹುಡುಕಿ.'],
+  ['mr', 'दुसरा शब्द किंवा पाठाचे नाव शोधून पाहा.'],
+  ['te', 'మరో పదంతో లేదా పాఠం పేరుతో వెతకండి.'],
+] as const)('invites another search in %s without requiring Devanagari', async (lang, hint) => {
+  mockIndex = EMPTY_SEARCH_INDEX;
+  const { tree } = await searchFor('zzzqqq', lang);
+  try {
+    expect(text(tree)).toContain(hint);
   } finally {
     await act(async () => tree.unmount());
   }

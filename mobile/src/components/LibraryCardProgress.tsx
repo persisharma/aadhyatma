@@ -2,12 +2,26 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { CheckIcon } from 'phosphor-react-native/src/icons/Check';
 import { useTheme } from '@/theme/ThemeContext';
-import { useGitaLanguage } from '@/data/gita/language';
+import { dynamicLabel } from '@/utils/dynamicLabel';
+import { useGitaLanguage, type Lang } from '@/data/gita/language';
 import { contentByLang } from '@/utils/localize';
 import type { SourceCoverage } from '@/data/readCoverage';
 import type { ReadingProgress } from '@/contexts/ReadingProgressContext';
 import ReadProgressBar from '@/components/ReadProgressBar';
 import ResetUndoPill from '@/components/ResetUndoPill';
+
+function readingCount(lang: Lang, paath: number) {
+  return `${paath} ${contentByLang(lang, 'पाठ', paath === 1 ? 'reading' : 'readings')}`;
+}
+
+export function libraryProgressValue(lang: Lang, coverage: SourceCoverage | null) {
+  if (!coverage || (!coverage.read && !coverage.paath)) return undefined;
+  const { pct, paath } = coverage;
+  const text = lang === 'hi' || lang === 'en'
+    ? `${pct} percent read, ${paath} full readings`
+    : `${dynamicLabel(lang, '', '', 'readPercent', pct)}, ${readingCount(lang, paath)}`;
+  return { text };
+}
 
 type Props = {
   coverage: SourceCoverage;
@@ -29,12 +43,11 @@ export default function LibraryCardProgress({ coverage, pin, onUndo }: Props) {
   const { read, total, pct, paath, hasChapters } = coverage;
   if (read === 0 && paath === 0) return null;
 
-  const paathLabel = paath > 0 ? `${paath} ${contentByLang(lang, 'पाठ', paath === 1 ? 'reading' : 'readings')}` : '';
   const chip =
     paath > 0 ? (
       <View style={[styles.chip, { backgroundColor: colors.goldChipBg, borderRadius: radii.pill }]}>
         <CheckIcon size={12} weight="bold" color={colors.saffronDeep} />
-        <Text style={[styles.chipText, { color: colors.saffronDeep }]}>{paathLabel}</Text>
+        <Text style={[styles.chipText, { color: colors.saffronDeep }]}>{readingCount(lang, paath)}</Text>
       </View>
     ) : null;
 

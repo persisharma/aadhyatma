@@ -2,7 +2,7 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
-import { pick } from '@/utils/localize';
+import { pick, spokenLabel } from '@/utils/localize';
 
 /** Inline "reset done · Undo" row shown where the cleared progress was (design.md §84). */
 export default function ResetUndoPill({ onUndo }: { onUndo: () => void }) {
@@ -11,12 +11,12 @@ export default function ResetUndoPill({ onUndo }: { onUndo: () => void }) {
   return (
     <View style={styles.row}>
       <Text style={[styles.status, { color: colors.inkMuted }]}>
-        {pick(lang, { hi: 'प्रगति रीसेट हुई', en: 'Progress reset', gu: 'પ્રગતિ રીસેટ થઈ', kn: 'ಪ್ರಗತಿ ಮರುಹೊಂದಿಸಲಾಗಿದೆ', mr: 'प्रगती रीसेट झाली', te: 'ప్రగతి రీసెట్ అయింది' })}
+        {pick(lang, { hi: 'प्रगति रीसेट हुई', en: 'Progress reset', gu: 'પ્રગતિ રીસેટ થઈ ગઈ છે', kn: 'ಪ್ರಗತಿ ಮರುಹೊಂದಿಸಲಾಗಿದೆ', mr: 'प्रगती रीसेट झाली', te: 'పురోగతి రీసెట్ అయింది' })}
       </Text>
       <Pressable
         onPress={onUndo}
         accessibilityRole="button"
-        accessibilityLabel="Undo reset"
+        accessibilityLabel={spokenLabel(lang, 'Undo reset', 'रीसेट पूर्ववत करें')}
         testID="progress-reset-undo"
         hitSlop={10}
         style={({ pressed }) => [
@@ -26,7 +26,7 @@ export default function ResetUndoPill({ onUndo }: { onUndo: () => void }) {
         ]}
       >
         <Text style={[styles.undoText, { color: colors.saffronDeep }]}>
-          {pick(lang, { hi: 'पूर्ववत करें', en: 'Undo', gu: 'પૂર્વવત્ કરો', kn: 'ರದ್ದುಗೊಳಿಸಿ', mr: 'पूर्ववत करा', te: 'రద్దు చేయండి' })}
+          {pick(lang, { hi: 'पूर्ववत करें', en: 'Undo', gu: 'પાછું મેળવો', kn: 'ರದ್ದುಗೊಳಿಸಿ', mr: 'पूर्ववत करा', te: 'రద్దు చేయండి' })}
         </Text>
       </Pressable>
     </View>

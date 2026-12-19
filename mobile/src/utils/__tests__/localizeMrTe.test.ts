@@ -28,9 +28,9 @@ describe('Marathi and Telugu reading languages', () => {
     expect(isRescriptLang('mr')).toBe(false);
   });
 
-  test('content strings: mr keeps the Devanagari, te re-scripts it', () => {
+  test('uses the Marathi and Telugu titles without changing recitation', () => {
     expect(contentByLang('mr', 'हनुमान चालीसा', 'Hanuman Chalisa')).toBe('हनुमान चालीसा');
-    expect(contentByLang('te', 'हनुमान चालीसा', 'Hanuman Chalisa')).toBe('హనుమాన చాలీసా');
+    expect(contentByLang('te', 'हनुमान चालीसा', 'Hanuman Chalisa')).toBe('హనుమాన్ చాలీసా');
   });
 
   test('verse lines: mr reads the Devanagari lines, te re-scripts them (never the romanization)', () => {

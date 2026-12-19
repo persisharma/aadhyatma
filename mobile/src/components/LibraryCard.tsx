@@ -10,12 +10,12 @@ import { useTheme } from '@/theme/ThemeContext';
 import type { LibraryEntry } from '@/data/texts';
 import { useNewContent } from '@/contexts/NewContentContext';
 import { useGitaLanguage } from '@/data/gita/language';
-import { contentByLang } from '@/utils/localize';
+import { contentByLang, spokenLabel } from '@/utils/localize';
 import { orderTitlesByLanguage } from '@/utils/titleByLanguage';
 import { useReadCoverage } from '@/utils/readCoverageStore';
 import { useReadingProgress } from '@/contexts/ReadingProgressContext';
 import { useProgressReset } from '@/components/useProgressReset';
-import LibraryCardProgress from '@/components/LibraryCardProgress';
+import LibraryCardProgress, { libraryProgressValue } from '@/components/LibraryCardProgress';
 import ReadProgressBar from '@/components/ReadProgressBar';
 
 type Props = {
@@ -34,10 +34,7 @@ export default function LibraryCard({ entry, onPress, style, testID, showDetails
   const isActive = entry.status === 'active';
   const showNew = isActive && isNew(entry.id);
   const isGranth = entry.category === 'granth';
-  const isSahasranama = entry.id === 'lalita-sahasranama' || entry.id === 'vishnu-sahasranama';
-  const meta = isGranth || isSahasranama
-    ? contentByLang(lang, entry.sub, entry.subEn)
-    : lang === 'en' ? entry.subEn : entry.sub;
+  const meta = showDetails ? contentByLang(lang, entry.sub, entry.subEn) : undefined;
 
   // Read coverage (design.md §84): only on active cards.
   const reset = useProgressReset();
@@ -85,14 +82,14 @@ export default function LibraryCard({ entry, onPress, style, testID, showDetails
         onLongPress={readCount > 0 ? askReset : undefined}
         accessibilityLabel={accessibilityLabel}
         accessibilityState={{ disabled: !isActive }}
-        accessibilityValue={coverage && (readCount > 0 || coverage.paath > 0) ? { text: `${coverage.pct} percent read, ${coverage.paath} full readings` } : undefined}
+        accessibilityValue={libraryProgressValue(lang, coverage)}
         // The inline undo sits inside the card, which VoiceOver reads as one
         // element, so it is offered as a custom action too.
         accessibilityActions={
           reset.undo
-            ? [{ name: 'undo', label: 'Undo reset' }]
+            ? [{ name: 'undo', label: spokenLabel(lang, 'Undo reset', 'रीसेट पूर्ववत करें') }]
             : readCount > 0
-              ? [{ name: 'longpress', label: 'Reset progress' }]
+              ? [{ name: 'longpress', label: spokenLabel(lang, 'Reset progress', 'प्रगति रीसेट') }]
               : undefined
         }
         onAccessibilityAction={(e) => {
@@ -112,7 +109,7 @@ export default function LibraryCard({ entry, onPress, style, testID, showDetails
         <CardTitles
           primary={primary}
           secondary={showDetails ? secondary : undefined}
-          meta={showDetails ? meta : undefined}
+          meta={meta}
         />
         {coverage && (showDetails || reset.undo) ? (
           <LibraryCardProgress coverage={coverage} pin={getProgress(entry.id)} onUndo={reset.undo} />

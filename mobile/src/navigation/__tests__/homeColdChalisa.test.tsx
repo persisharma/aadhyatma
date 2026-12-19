@@ -9,6 +9,7 @@ import { FontScaleProvider } from '@/contexts/FontScaleContext';
 import { ThemeProvider } from '@/theme/ThemeContext';
 import { GitaLanguageProvider } from '@/data/gita/language';
 import { ReadingProgressProvider } from '@/contexts/ReadingProgressContext';
+import ReaderHeader from '@/components/ReaderHeader';
 import ReaderPageCounter from '@/components/ReaderPageCounter';
 import { ShareProvider } from '@/utils/shareVerse';
 import HomeStackNavigator from '../HomeStackNavigator';
@@ -129,6 +130,10 @@ test.each(journeys)('$timing · $lang/$scale', async ({ cold, mountFirst, action
     expect(ref.getCurrentRoute()).toMatchObject({ name: 'ChalisaReader', params: { chalisaId: id, initialIndex: index } });
     const Reader = require('@/screens/ChalisaReaderScreen').default;
     expect(tree.root.findByType(Reader).findByType(ReaderPageCounter).props.current).toBe(index + 1);
+    expect(tree.root.findByType(Reader).findByType(ReaderHeader).props.title).toBe({
+      hi: 'हनुमान चालीसा', en: 'Hanuman Chalisa', gu: 'હનુમાન ચાલીસા',
+      kn: 'ಹನುಮಾನ ಚಾಲೀಸಾ', mr: 'हनुमान चालीसा', te: 'హనుమాన్ చాలీసా',
+    }[lang]);
     const bytes = await get(key);
     expect(JSON.parse(bytes)[id].verseIndex).toBe(index);
     if (initial) expect(JSON.parse(bytes)['sundarkand::2']).toEqual(sibling);

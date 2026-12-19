@@ -1,14 +1,24 @@
 import React, { createContext, useContext, useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '@/theme/ThemeContext';
-import { useGitaLanguage } from '@/data/gita/language';
+import { dynamicLabel } from '@/utils/dynamicLabel';
+import { useGitaLanguage, type Lang } from '@/data/gita/language';
 import { library } from '@/data/texts';
-import { contentByLang, pick } from '@/utils/localize';
+import { contentByLang, pick, spokenLabel } from '@/utils/localize';
 import { useReadCoverage } from '@/utils/readCoverageStore';
 import { useProgressReset, type ResetTarget } from '@/components/useProgressReset';
 import ResetUndoPill from '@/components/ResetUndoPill';
 import ReadingPositionNotice from './ReadingPositionNotice';
 import ReadProgressBar from '@/components/ReadProgressBar';
+
+export function chapterProgressValue(lang: Lang, read: number, total: number) {
+  if (!read) return undefined;
+  const original = `${read} of ${total} read`;
+  const text = read === total
+    ? spokenLabel(lang, 'Complete', 'पढ़ लिया', 'Completed')
+    : dynamicLabel(lang, original, original, 'readCount', read, total);
+  return { text };
+}
 
 type ScopeValue = { sourceId: string; askReset: (target: ResetTarget) => void };
 
@@ -68,6 +78,14 @@ function GranthProgressSummary({
   const entry = library.find((e) => e.id === sourceId);
   const name = entry ? contentByLang(lang, entry.nameHi, entry.nameEn) : sourceId;
   const counts = { read: cov.read, total: cov.total, done: cov.chaptersComplete, chapters: cov.chapters.length };
+  const completed = pick(lang, {
+    hi: `${cov.paath} पूर्ण पाठ`,
+    en: cov.paath === 1 ? '1 full reading' : `${cov.paath} full readings`,
+    gu: `${cov.paath} પૂર્ણ પાઠ`,
+    kn: cov.paath === 1 ? '1 ಪೂರ್ಣ ಪಠಣ' : `${cov.paath} ಪೂರ್ಣ ಪಠಣಗಳು`,
+    mr: `${cov.paath} पूर्ण पाठ`,
+    te: cov.paath === 1 ? '1 పూర్తి పారాయణం' : `${cov.paath} పూర్తి పారాయణాలు`,
+  });
   const summary = pick(lang, {
     hi: `${counts.read} / ${counts.total} पठित · ${counts.done} / ${counts.chapters} पूर्ण`,
     en: `${counts.read} / ${counts.total} read · ${counts.done} / ${counts.chapters} complete`,
@@ -83,7 +101,9 @@ function GranthProgressSummary({
       <View
         testID="granth-progress-summary"
         accessible
-        accessibilityLabel={`${cov.read} of ${cov.total} read, ${cov.pct} percent. ${cov.paath} full readings.`}
+        accessibilityLabel={lang === 'hi' || lang === 'en'
+          ? `${cov.read} of ${cov.total} read, ${cov.pct} percent. ${cov.paath} full readings.`
+          : `${summary} · ${cov.pct}% · ${completed}`}
         style={styles.figures}
       >
         <View style={styles.row}>
@@ -93,14 +113,7 @@ function GranthProgressSummary({
         <ReadProgressBar pct={cov.pct} />
         {cov.paath > 0 ? (
           <Text style={[styles.paath, { color: colors.inkMuted }]}>
-            {pick(lang, {
-              hi: `${cov.paath} पूर्ण पाठ`,
-              en: cov.paath === 1 ? '1 full reading' : `${cov.paath} full readings`,
-              gu: `${cov.paath} પૂર્ણ પાઠ`,
-              kn: `${cov.paath} ಪೂರ್ಣ ಪಾಠ`,
-              mr: `${cov.paath} पूर्ण पाठ`,
-              te: `${cov.paath} పూర్తి పాఠాలు`,
-            })}
+            {completed}
           </Text>
         ) : null}
       </View>
@@ -121,12 +134,12 @@ function GranthProgressSummary({
           <Pressable
             onPress={() => onReset({ sourceId, label: name, readCount: cov.read })}
             accessibilityRole="button"
-            accessibilityLabel="Reset progress"
+            accessibilityLabel={spokenLabel(lang, 'Reset progress', 'प्रगति रीसेट')}
             testID="granth-progress-reset"
             style={styles.resetBtn}
           >
             <Text style={[styles.resetText, { color: colors.avoidDeep }]}>
-              {pick(lang, { hi: 'प्रगति रीसेट', en: 'Reset progress', gu: 'પ્રગતિ રીસેટ', kn: 'ಪ್ರಗತಿ ಮರುಹೊಂದಿಸಿ', mr: 'प्रगती रीसेट', te: 'ప్రగతి రీసెట్' })}
+              {contentByLang(lang, 'प्रगति रीसेट', 'Reset progress')}
             </Text>
           </Pressable>
         </View>
@@ -169,6 +182,7 @@ const styles = StyleSheet.create({
   },
   resetBtn: {
     minHeight: 44,
+    maxWidth: '48%',
     justifyContent: 'center',
   },
   resetText: {

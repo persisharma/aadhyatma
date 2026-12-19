@@ -15,6 +15,9 @@ import {
 import { normalize } from '../src/data/searchNormalize';
 import { transliterateDevanagari } from '../src/utils/transliterate';
 
+// Group neighbouring verses so repeated multilingual labels share a DEFLATE
+// stream. Keep chunks bounded for incremental lookup on the device.
+const CHUNK_BYTES = 96 * 1024;
 const encode = (s: string) => deflateRawSync(Buffer.from(s), { level: 9 }).toString('base64');
 
 // A rare spelling leaves long zero runs. Common prefixes produce denser
@@ -90,12 +93,12 @@ export function compileSearch({ sections, deities, verses }: SearchIndex, protec
   const buckets = Array.from({ length: BUCKET_COUNT }, () => Buffer.alloc(Math.ceil(verses.length / 32) * 4));
   const { maps, plans } = fieldPlans(verses);
   const chunks: string[] = [];
-  let size = 0;
+  let size = 1; // opening bracket
   let rows: string[] = [];
   function flush() {
     if (rows.length) chunks.push(encode('[' + rows.join(',') + ']'));
     rows = [];
-    size = 0;
+    size = 1;
   }
   verses.forEach(({ id, fieldsNorm }, index) => {
     const byte = index >> 3;
@@ -113,8 +116,8 @@ export function compileSearch({ sections, deities, verses }: SearchIndex, protec
       }
     }
     const json = JSON.stringify(plans[index]);
-    const bytes = Buffer.byteLength(json);
-    if (size + bytes > 65536) flush();
+    const bytes = Buffer.byteLength(json) + 1; // separator or closing bracket
+    if (size + bytes > CHUNK_BYTES) flush();
     rows.push(json);
     size += bytes;
   });

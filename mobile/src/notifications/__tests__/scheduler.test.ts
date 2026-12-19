@@ -170,7 +170,7 @@ function makeRule(overrides: Partial<ObservanceRule> & { id: string }): Observan
 }
 
 // formatNotificationContent renders the verse, source, label, and title entirely
-// in the selected reading language (gu/kn re-script the Devanagari).
+// in the selected reading language. Recitation and catalogue labels are independent.
 {
   const verse: UniformVerse = {
     sourceId: 'bhagavad-gita',
@@ -207,12 +207,15 @@ function makeRule(overrides: Partial<ObservanceRule> & { id: string }): Observan
   assert.ok(guC.body.includes(toGujarati('श्लोक 2.47')));
   assert.ok(!/[ऀ-ॣ०-ॿ]/.test(guC.body), 'gu notification has no Devanagari');
 
-  // kn: same, in Kannada.
+  // The source uses the conventional Kannada title, the verse retains its exact words.
   const knC = formatNotificationContent(verse, 'kn');
   assert.equal(knC.title, 'ಇಂದಿನ ಶ್ಲೋಕ');
-  assert.ok(knC.body.includes(toKannada('भगवद् गीता')));
+  assert.ok(knC.body.includes('ಭಗವದ್ಗೀತೆ'));
+  assert.ok(knC.body.includes(toKannada('कर्मण्येवाधिकारस्ते')));
   assert.ok(knC.body.includes(toKannada('श्लोक 2.47')));
   assert.ok(!/[ऀ-ॣ०-ॿ]/.test(knC.body), 'kn notification has no Devanagari');
+  assert.ok(formatNotificationContent(verse, 'mr').body.includes('भगवद्गीता'));
+  assert.ok(formatNotificationContent(verse, 'te').body.includes('భగవద్గీత'));
 }
 
 // ── Panchang-aware titles (tithi / vrat prefix) ──────────────────────────────

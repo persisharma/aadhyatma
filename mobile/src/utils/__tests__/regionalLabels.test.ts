@@ -1,3 +1,8 @@
+import { library } from '../../data/texts';
+import { categories } from '../../data/categories';
+import { deityCatalog } from '../../data/deities';
+import { purposes } from '../../data/purposes';
+import { buildListingShare } from '../listingShare';
 import { formatLocation } from '../formatLocation';
 import { dynamicLabel } from '../dynamicLabel';
 import { saptahDays } from '../../data/bhagavat-saptah';
@@ -5,6 +10,7 @@ import { syntheticLearningChart } from '@/panchang/__tests__/fixtures/learningCh
 import { computeDetailedRashifal } from '@/panchang/rashifalReading';
 import { BACKUP_GROUP_LABELS, BACKUP_KEYS } from '../../backup/registry';
 import { LENS_REGISTRY, LENS_GROUP_LABELS } from '../../panchang/lensRegistry';
+import { regionalText } from '../regionalProse';
 import { regionalLabel, regionalLabels } from '../regionalLabels';
 import { contentByLang, meaningByLang, verseLinesByLang, verseMeaningByLang } from '../localize';
 import { orderTitlesByLanguage } from '../titleByLanguage';
@@ -148,4 +154,49 @@ it.each(['gu', 'kn', 'mr', 'te'] as const)('resolves both parts of each saved lo
   expect(regionalLabel(lang, 'दिन 2 · प्रसंग 3', 'Day 1 · Story 3')).toBeUndefined();
   expect(regionalLabel(lang, 'दिन 2 · प्रसंग 3', 'Day 2 · Verse 3')).toBeUndefined();
   expect(regionalLabel(lang, 'अध्याय 2 · श्लोक 3', 'Chapter 2 · Verse 3 · note')).toBeUndefined();
+});
+
+it.each(['gu', 'kn', 'mr', 'te'] as const)('keeps the full library catalogue and its shared descriptions in %s', lang => {
+  const digitZero = { gu: 0x0ae6, kn: 0x0ce6, mr: 0x0966, te: 0x0c66 }[lang];
+  const items = library.map(entry => ({
+    titleHi: entry.nameHi, titleEn: entry.nameEn, detailHi: entry.sub, detailEn: entry.subEn,
+  }));
+  const share = buildListingShare({ sourceId: 'library', titleHi: 'सूची', titleEn: 'Contents', items, background: null });
+  const shared = share.scopes.flatMap(scope => scope.prepared![lang]!.pages.flatMap(page => page.blocks.map(b => b.text)));
+  const expected: string[] = [];
+  for (const { titleHi, titleEn, detailHi, detailEn } of items) {
+    for (const [hi, en] of [[titleHi, titleEn], [detailHi, detailEn]]) {
+      const label = regionalLabel(lang, hi, en) ?? regionalText(lang, hi, en);
+      if (!label) throw new Error(`Missing ${lang} library label for ${en}`);
+      expect(contentByLang(lang, hi, en)).toBe(label);
+      expect(contentByLang('hi', hi, en)).toBe(hi);
+      expect(contentByLang('en', hi, en)).toBe(en);
+      const localizedNumbers = hi.replace(/[०-९]/g, digit => String.fromCharCode(digitZero + digit.charCodeAt(0) - 0x0966));
+      expect(label.match(/\p{Decimal_Number}+/gu)).toEqual(localizedNumbers.match(/\p{Decimal_Number}+/gu));
+      expected.push(label);
+    }
+  }
+  expect(shared).toEqual(expected);
+  share.scopes.forEach((scope, i) => {
+    const part = dynamicLabel(lang, '', '', 'part', `${i + 1}/${share.scopes.length}`);
+    expect(scope.prepared![lang].label).toBe(part);
+  });
+});
+
+it.each(['gu', 'kn', 'mr', 'te'] as const)('covers full and short library filters and reader-specific titles in %s', lang => {
+  const pairs = [
+    ...[...categories, ...purposes].flatMap(row => [row.nameEn, row.shortNameEn].map(en => [row.nameHi, en])),
+    ...deityCatalog.map(row => [row.nameHi, row.nameEn]),
+    ...[
+      require('../../data/kavacham/durga-kavach.json'),
+      require('../../data/stuti/durga-argala-stotram.json'),
+      require('../../data/stuti/durga-kilak-stotram.json'),
+    ].map(row => [row.titleHi, row.titleEn]),
+  ];
+  for (const [hi, en] of pairs) {
+    if (!en) continue;
+    const title = regionalLabel(lang, hi, en) ?? regionalText(lang, hi, en);
+    if (!title) throw new Error(`Missing ${lang} label for ${en}`);
+    expect(contentByLang(lang, hi, en)).toBe(title);
+  }
 });

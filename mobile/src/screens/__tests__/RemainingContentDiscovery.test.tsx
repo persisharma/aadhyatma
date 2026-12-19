@@ -1,7 +1,10 @@
 import React from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
 import { Text } from 'react-native';
-import { GitaLanguageProvider } from '@/data/gita/language';
+import { GitaLanguageProvider, type Lang } from '@/data/gita/language';
+import { library } from '@/data/texts';
+import { saptashatiChapterIds } from '@/data/saptashatiCore';
+import { contentByLang } from '@/utils/localize';
 import { ReadingProgressProvider } from '@/contexts/ReadingProgressContext';
 import { ShareProvider } from '@/utils/shareVerse';
 import { getKathaLibrary } from '@/panchang/vratCatalog';
@@ -20,8 +23,8 @@ jest.mock('@/utils/useTodayKey',()=>({useTodayKey:()=> '2026-11-16'}));
 jest.mock('expo-haptics',()=>({ImpactFeedbackStyle:{Light:'Light'},impactAsync:jest.fn()}));
 jest.mock('@react-native-async-storage/async-storage',()=>({getItem:jest.fn(async()=>null),setItem:jest.fn(async()=>{})}));
 let tree:TestRenderer.ReactTestRenderer;
-async function mount(child:React.ReactElement){
- await act(async()=>{tree=TestRenderer.create(<GitaLanguageProvider initialLang="en"><ReadingProgressProvider><ShareProvider>{child}</ShareProvider></ReadingProgressProvider></GitaLanguageProvider>);});
+async function mount(child: React.ReactElement, lang: Lang = 'en') {
+ await act(async()=>{tree=TestRenderer.create(<GitaLanguageProvider initialLang={lang}><ReadingProgressProvider><ShareProvider>{child}</ShareProvider></ReadingProgressProvider></GitaLanguageProvider>);});
 }
 afterEach(()=>{act(()=>tree?.unmount());jest.clearAllMocks();});
 test('katha hub opens its selected canonical story in the local Home stack',async()=>{
@@ -94,4 +97,21 @@ test('every Saptashati chapter opens its own reader and first saved position',as
   act(() => cards.find((card) => card.props.testID === `saptashati-reading-${stutiId}`)!.props.onPress());
   expect(mockNavigate).toHaveBeenLastCalledWith('StutiReader',{stutiId,initialIndex:0});
  }
+});
+
+test.each([
+  ['gu', 'પહેલો અધ્યાય'], ['kn', 'ಮೊದಲ ಅಧ್ಯಾಯ'],
+  ['mr', 'पहिला अध्याय'], ['te', 'మొదటి అధ్యాయం'],
+] as const)('keeps the %s chapter name on the short card and the reader', async (lang, first) => {
+  await mount(<SaptashatiCoreScreen navigation={mockNavigation as never} route={{name:'SaptashatiCore',key:'test'} as never}/>, lang);
+  const cards = tree.root.findAllByType(ListingCard);
+  expect(cards[3].props.title).toBe(first);
+  for (const id of saptashatiChapterIds) {
+    const entry = library.find(item => item.id === id)!;
+    const title = contentByLang(lang, entry.nameHi, entry.nameEn);
+    const card = cards.find(item => item.props.testID === `saptashati-reading-${id}`)!;
+    expect(card.props.title).toBe(title.split(' · ').at(-1));
+    const reader = require(`../../data/stuti/${id}.json`);
+    expect(contentByLang(lang, reader.titleHi, reader.titleEn)).toBe(title.replace(' · ', ' — '));
+  }
 });

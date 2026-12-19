@@ -103,6 +103,23 @@ describe('LibraryCard read coverage', () => {
     expect(textOf(tree)).toContain('2 पाठ');
   });
 
+  test.each([
+    ['gu', '40 ચોપાઈ', 'અર્થ સાથે', 'પાઠ'],
+    ['kn', '40 ಚೌಪಾಯಿಗಳು', 'ಅರ್ಥ ಸಹಿತ', 'ಪಠಣಗಳು'],
+    ['mr', '40 चौपाया', 'अर्थासह', 'पाठ'],
+    ['te', '40 చౌపాయిలు', 'అర్థాలతో', 'పారాయణాలు'],
+  ] as const)('%s localizes the catalogue description and completed reading count', async (lang, verses, meaning, readings) => {
+    seedGita();
+    const tree = await render(<LibraryCard entry={chalisa} onPress={() => undefined} />, lang);
+    const text = textOf(tree);
+    expect(text).toContain(verses);
+    expect(text).toContain(meaning);
+    expect(text).toContain('2 ' + readings);
+    expect(text).not.toContain('अर्थ सहित');
+    const card = tree.root.findByType(LibraryCard).findAll(n => !!n.props.accessibilityValue)[0];
+    expect(card.props.accessibilityValue.text).toContain('2 ' + readings);
+  });
+
   test('an unread text renders exactly as before', async () => {
     const tree = await render(<LibraryCard entry={gita} onPress={() => undefined} />);
     expect(tree.root.findAllByProps({ testID: 'library-card-progress' })).toHaveLength(0);
@@ -155,6 +172,35 @@ describe('chapter cards inside GranthProgressScope', () => {
     const tree = await render(<GitaChapterCard chapter={gitaChaptersManifest[2]} onPress={() => undefined} />);
     expect(textOf(tree)).toContain('43 श्लोक');
     expect(textOf(tree)).not.toContain('23 / 43');
+  });
+
+  test.each([
+    ['gu', 'પૂર્ણ પાઠ', 'પૂર્ણ પાઠ', 'પ્રગતિ રીસેટ કરો', '43માંથી 23 વાંચ્યા', '1 નિશાની'],
+    ['kn', 'ಪೂರ್ಣ ಪಠಣ', 'ಪೂರ್ಣ ಪಠಣಗಳು', 'ಪ್ರಗತಿಯನ್ನು ಮರುಹೊಂದಿಸಿ', '43ರಲ್ಲಿ 23 ಓದಲಾಗಿದೆ', '1 ಗುರುತು'],
+    ['mr', 'पूर्ण पाठ', 'पूर्ण पाठ', 'प्रगती रीसेट करा', '43 पैकी 23 वाचले', '1 खूण'],
+    ['te', 'పూర్తి పారాయణం', 'పూర్తి పారాయణాలు', 'పురోగతిని రీసెట్ చేయండి', '43లో 23 చదివారు', '1 గుర్తు'],
+  ] as const)('%s announces progress, full readings and the action to clear marks', async (lang, one, two, reset, position, mark) => {
+    seedGita();
+    const store = JSON.parse(mockStore[COVERAGE_KEY]);
+    store.paath[gita.id] = 1;
+    mockStore[COVERAGE_KEY] = JSON.stringify(store);
+    const tree = await render(<>
+      <GranthProgressScope sourceId={gita.id}>
+        <GitaChapterCard chapter={gitaChaptersManifest[2]} onPress={jest.fn()} />
+      </GranthProgressScope>
+      <GranthProgressScope sourceId={chalisa.id}>{null}</GranthProgressScope>
+    </>, lang);
+    const summaries = tree.root.findAllByProps({ testID: 'granth-progress-summary' });
+    for (const [n, word] of [[1, one], [2, two]] as const) {
+      expect(textOf(tree)).toContain(n + ' ' + word);
+      expect(summaries.some(view => view.props.accessibilityLabel.includes(n + ' ' + word))).toBe(true);
+    }
+    const card = tree.root.findAll(n => n.props.accessibilityValue?.text === position)[0];
+    expect(card.props.accessibilityActions[0].label).toBe(reset);
+    const dialog = await render(<ProgressResetDialog visible targetLabel="3" readCount={1}
+      onConfirm={jest.fn()} onCancel={jest.fn()} />, lang);
+    expect(textOf(dialog)).toContain(mark);
+    expect(dialog.root.findByProps({ testID: 'progress-reset-confirm' }).props.accessibilityLabel).toBe(reset);
   });
 
   test('long-press resets just that chapter', async () => {
