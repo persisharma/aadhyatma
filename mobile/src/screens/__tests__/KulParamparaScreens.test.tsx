@@ -1,4 +1,5 @@
 import React from 'react';
+import type { Lang } from '@/data/gita/language';
 import TestRenderer, { act } from 'react-test-renderer';
 import { Text, TextInput } from 'react-native';
 
@@ -69,11 +70,11 @@ const KulParamparaExportScreen = jest.requireActual<typeof import('../KulParampa
   '../KulParamparaExportScreen'
 ).default;
 
-function wrap(children: React.ReactNode) {
+function wrap(children: React.ReactNode, lang: Lang) {
   return (
     <FontScaleProvider>
       <ThemeProvider>
-        <GitaLanguageProvider initialLang="hi">{children}</GitaLanguageProvider>
+        <GitaLanguageProvider initialLang={lang}>{children}</GitaLanguageProvider>
       </ThemeProvider>
     </FontScaleProvider>
   );
@@ -111,10 +112,10 @@ afterEach(async () => {
   __resetKulRecordStoreForTests();
 });
 
-async function render(node: React.ReactElement): Promise<TestRenderer.ReactTestRenderer> {
+async function render(node: React.ReactElement, lang: Lang = 'hi'): Promise<TestRenderer.ReactTestRenderer> {
   let tree!: TestRenderer.ReactTestRenderer;
   await act(async () => {
-    tree = TestRenderer.create(wrap(node));
+    tree = TestRenderer.create(wrap(node, lang));
   });
   trees.push(tree);
   await flush();
@@ -309,4 +310,24 @@ describe('KulParamparaExportScreen', () => {
     });
     expect(allText(tree)).toContain('साझा-पत्रक उपलब्ध नहीं');
   });
+});
+
+it.each([
+  ['gu', 'મા દુર્ગા'], ['kn', 'ದುರ್ಗಾ ಮಾತೆ'], ['mr', 'दुर्गामाता'], ['te', 'దుర్గమ్మ'],
+] as const)('uses the %s catalogue name while keeping family spellings verbatim on screen and in the preview', async (lang, name) => {
+  const nav = { navigate: jest.fn(), goBack: jest.fn() };
+  const customName = 'श्री खेतला जी';
+  const temple = { customName: 'कुल मन्दिर' };
+  await saveKulRecord({ kuldev: { kind: 'kuldevi', deityId: 'durga' }, temple });
+  const page = await render(<KulParamparaScreen navigation={nav as never} route={{ key: 'k', name: 'KulParampara' } as never} />, lang);
+  const preview = await render(<KulParamparaExportScreen navigation={nav as never} route={{ key: 'x', name: 'KulParamparaExport' } as never} />, lang);
+  for (const tree of [page, preview]) {
+    expect(allText(tree)).toContain(name);
+    expect(allText(tree)).toContain(temple.customName);
+  }
+  await act(async () => { await saveKulRecord({ kuldev: { kind: 'kuldevta', customName }, temple }); });
+  for (const tree of [page, preview]) {
+    expect(allText(tree)).toContain(customName);
+    expect(allText(tree)).not.toContain(name);
+  }
 });

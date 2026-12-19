@@ -15,8 +15,7 @@ import { relationLabels } from '@/panchang/pitruSmaran';
 import { getTempleById } from '@/data/theerth/temples';
 import { useTheme } from '@/theme/ThemeContext';
 import { dynamicLabel } from '@/utils/dynamicLabel';
-import { contentByLang, isRescriptLang } from '@/utils/localize';
-import { transliterateDevanagari } from '@/utils/transliterate';
+import { contentByLang } from '@/utils/localize';
 import { scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 import type { MoreStackParamList } from '@/navigation/types';
 
@@ -39,7 +38,6 @@ export default function KulParamparaExportScreen({ navigation }: Props) {
 
   const bodyFont = scriptBodyFont(lang, typography.meaning.fontFamily);
   const titleFont = scriptTitleFont(lang, typography.readerTitle.fontFamily);
-  const reScript = (hi: string): string => (isRescriptLang(lang) ? transliterateDevanagari(hi, lang) : hi);
 
   const temple = record.temple?.templeId ? getTempleById(record.temple.templeId) : undefined;
   const vratRule = record.kulVrat?.ruleId ? kulVratRuleById(record.kulVrat.ruleId) : null;
@@ -51,14 +49,14 @@ export default function KulParamparaExportScreen({ navigation }: Props) {
         k: record.kuldev.kind === 'kuldevi'
           ? contentByLang(lang, 'कुलदेवी', 'Kuldevi')
           : contentByLang(lang, 'कुलदेवता', 'Kuldevta'),
-        v: lang === 'en' ? kuldevDisplayName(record.kuldev, 'en') : reScript(kuldevDisplayName(record.kuldev, 'hi')),
+        v: kuldevDisplayName(record.kuldev, lang),
       });
     }
     if (record.temple) {
       list.push({
         k: contentByLang(lang, 'कुल मन्दिर', 'Family temple'),
         v: temple
-          ? (lang === 'en' ? temple.nameEn : reScript(temple.nameHi))
+          ? contentByLang(lang, temple.nameHi, temple.nameEn)
           : record.temple.customName ?? '',
       });
     }

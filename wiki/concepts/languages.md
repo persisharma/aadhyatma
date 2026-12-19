@@ -168,6 +168,13 @@ for the collection card. Its reader uses a dash in place of the middle dot.
 For saved positions, match both units and both coordinates before rendering
 the translated caption. Keep the recitation on its own path.
 
+Home’s nine Explore more cards use the selected language for titles,
+descriptions and actions. The four regional editions allow titles and
+descriptions to wrap. In family records and their export preview, use
+catalogue names for registered deities and preserve the spelling and script
+of names entered by the family. Janma Tithi shares Pitru Smaran’s lunar
+date labels. My Vrat shares its short month names.
+
 The picker allows language options to grow wider with the system font.
 In enlarged native journeys, bring the selected radio above the fixed Save
 bar before tapping. An accessibility node can exist below the visible sheet.

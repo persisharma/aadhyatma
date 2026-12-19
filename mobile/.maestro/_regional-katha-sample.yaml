@@ -59,18 +59,25 @@ appId: com.prashantsharma.vedansh
 - scrollUntilVisible:
     element: { text: "(?s)कार्पण्यदोषोपहतस्वभावः.*" }
     direction: DOWN
-    visibilityPercentage: 30
-    timeout: 45000
-- assertVisible: "(?s)कार्पण्यदोषोपहतस्वभावः.*"
-# A visible first line is not enough for a readable capture or a tappable link.
-# The Telugu Large citation was at y=794, below the viewport ending at y=716.
-- scrollUntilVisible:
-    element: { id: katha-reading-katha-01, above: { id: tab-home }, below: { text: "Add bookmark" } }
-    direction: DOWN
-    speed: 20
+    visibilityPercentage: 100
     centerElement: true
     timeout: 45000
 - waitForAnimationToEnd
+- assertVisible: "(?s)कार्पण्यदोषोपहतस्वभावः.*"
+# Keep the entire quotation in the capture. Centering an already visible link
+# can move the first lines behind the toolbar in Gujarati and Marathi Large.
+- runFlow:
+    when:
+      notVisible: { id: katha-reading-katha-01, above: { id: tab-home }, below: { text: "Add bookmark" } }
+    commands:
+      - scrollUntilVisible:
+          element: { id: katha-reading-katha-01, above: { id: tab-home }, below: { text: "Add bookmark" } }
+          direction: DOWN
+          speed: 20
+          centerElement: true
+          timeout: 45000
+      - waitForAnimationToEnd
+- assertVisible: "(?s)कार्पण्यदोषोपहतस्वभावः.*"
 - assertVisible: { id: katha-reading-katha-01, above: { id: tab-home }, below: { text: "Add bookmark" } }
 - takeScreenshot: "e2e-shots/katha-quote-${LANGUAGE}-${READING_SIZE}"
 - tapOn: Add bookmark

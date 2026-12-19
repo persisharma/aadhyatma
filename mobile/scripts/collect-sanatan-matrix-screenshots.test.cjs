@@ -72,6 +72,9 @@ test('the regional Katha matrix shares one clean launch and checks each saved pl
   const sample = fs.readFileSync(path.join(__dirname, '../.maestro/_regional-katha-sample.yaml'), 'utf8');
   assert.equal(source.split('runFlow: _launch.yaml').length, 2);
   assert.doesNotMatch(sample, /_launch\.yaml/);
+  const quote = sample.slice(sample.indexOf('कार्पण्य'), sample.indexOf('takeScreenshot: "e2e-shots/katha-quote-'));
+  assert.match(quote, /visibilityPercentage: 100\s+centerElement: true/);
+  assert.match(quote, /assertVisible: .*कार्पण्य.*\s+- assertVisible: \{ id: katha-reading-katha-01, above: \{ id: tab-home \}, below: \{ text: "Add bookmark" \}/);
   assert.match(sample, /tapOn: Add bookmark[\s\S]*Verse 2[\s\S]*tapOn: \{ id: katha-chapter-1 \}[\s\S]*assertVisible: Remove bookmark\s+- tapOn: Remove bookmark\s+- assertVisible: Add bookmark/);
   const f = fixture(t);
   const expected = [];

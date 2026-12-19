@@ -10,12 +10,13 @@ import ObservanceListRow from '@/components/ObservanceListRow';
 import { personLabel } from '@/panchang/birthProfiles';
 import { useGitaLanguage, type Lang } from '@/data/gita/language';
 import { usePitruSmaran } from '@/contexts/PitruSmaranContext';
-import { tithiRuleLabel } from '@/panchang/pitruSmaran';
+import type { TithiRule } from '@/panchang/pitruSmaran';
 import { useSmaranListSolve } from '@/panchang/usePitruSmaranSolves';
 import { useJanmaTithiList } from '@/panchang/useJanmaTithi';
 import {
   entryCaption,
   entryDisplayName,
+  localizedTithiRuleLabel,
   nextObservanceLabel,
   observanceDateWithYearCue,
   relativeDayLabel,
@@ -24,8 +25,7 @@ import {
 } from '@/panchang/pitruSmaranDisplay';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
-import { contentByLang, isDevanagariLang } from '@/utils/localize';
-import { transliterateDevanagari } from '@/utils/transliterate';
+import { contentByLang } from '@/utils/localize';
 import { scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 import { panchangTabTarget } from '@/navigation/entryRoutes';
 import type { MoreStackParamList, TabParamList } from '@/navigation/types';
@@ -55,11 +55,9 @@ export default function JanmaTithiListScreen({ navigation }: Props) {
   const titleFont = scriptTitleFont(lang, typography.readerTitle.fontFamily);
   const dateFont = lang === 'en' ? fontFamilies.latinSemiBold : bodyFont;
 
-  const ruleCaption = (rule: Parameters<typeof tithiRuleLabel>[0] | null): string => {
-    if (!rule) return contentByLang(lang, 'तिथि नहीं निकल सकी', 'Tithi could not be derived');
-    const hi = tithiRuleLabel(rule, 'hi');
-    return lang === 'en' ? tithiRuleLabel(rule, 'en') : isDevanagariLang(lang) ? hi : transliterateDevanagari(hi, lang);
-  };
+  const ruleCaption = (rule: TithiRule | null) => rule
+    ? localizedTithiRuleLabel(rule, lang)
+    : contentByLang(lang, 'तिथि नहीं निकल सकी', 'Tithi could not be derived');
 
   const sectionHead = (labelHi: string, labelEn: string) => (
     <Text style={[styles.sectionHead, { color: colors.inkMuted, fontFamily: sectionFont(lang) }]}>

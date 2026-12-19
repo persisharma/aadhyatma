@@ -1849,6 +1849,7 @@ Documented the gallery route, recovery on cold launch, archive filtering and pro
 
 Updated [[languages]], [[readers]], [[share]] and [[panchang]] with the Katha
 and Saptah voice paths, complete Sanatan pages and captions, chart wording,
-library and search labels, resume actions, the enlarged language picker and
-Namkaran’s per-share choice. The review record
+library and search labels, resume actions, Home cards, lunar birthdays,
+family records, the enlarged language picker and Namkaran’s per-share
+choice. The review record
 distinguishes automated coverage from independent editorial and device checks.

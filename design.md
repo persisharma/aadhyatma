@@ -1064,7 +1064,7 @@ outside these illustrated indexes.
    - Tap → CategoryList for that category (तीर्थ opens the Theerth browse surface, §26; व्रत opens the vrat catalog; कुंडली opens Jyotish; देवता opens the Deity Index; उद्देश्य opens Browse by Purpose; दान-पुण्य opens the giving home, §72)
    - Tile spec: the **launcher variant**, Section 19
 8. Section heading "कथाएँ और परंपराएँ · Stories and traditions" + two illustrated `HomeBannerCard`s (Kids Stories, Sanatan Parichay). **One language per card (19 November 2026):** the second-language line was removed. The picture fills the card's left edge at full height (an 84 dp square, `HOME_BANNER_ART`, clipped to the card's left corners) and the card is only as tall as the picture, growing only when large text needs more room. The cards' own covers fill that slot by pinning to its four edges, never by percentage sizes. The Kids Stories card is one illustrated, deity-neutral card → the children’s story catalog (§76). It uses the active catalog gradient, border and shadow, a bundled open-book illustration, a title in the reading language only, a localized action, and Home’s first-tap controller.
-9. Section heading "और जानें · Explore more" + **Feature Spotlight carousel** (§32) — restored 19 November 2026 with ten cards, Temple Darshan among them, after the November Home redesign had briefly replaced it with two fixed tiles — a full-bleed horizontal row of `FeatureCard`s surfacing the app's cross-cutting sections (Daily Practice, Daily Verse, Sankalp, Pitru Smaran, Guided Pujas/पूजा विधि, Pilgrimage, Home-Screen Widgets — the Panchang card was retired when the Today strip took over that surface). Moved *below* the grid: the prime slot now belongs to today-relevant content; the carousel keeps its per-open shuffle one swipe down.
+9. Section heading “और जानें · Explore more” and the **Feature Spotlight carousel** (§32). Nine cards appear beneath the category grid and Sanatan Parichay. The row spans the screen, with a glimpse of the next card. Its order changes on each app open and stays fixed while Home is mounted.
 10. Footer mantra (Section 7 — token `footerMantra`, 18 @ 55% opacity) at the end of the scroll
 11. **Search** uses the top-right 44dp Home header control with the shared 24dp search glyph and a localized accessible label. It opens the existing Home-stack Search screen, including the जिज्ञासा experience. The header, Today strip and Jyotish row scroll with Home content.
 
@@ -1418,11 +1418,11 @@ type IndiaMapProps = {
 
 ## 32. Home Feature Spotlight (DISCOVER carousel)
 
-**Status (19 November 2026).** The carousel sits under the Home heading **"और जानें · Explore more"**. The November Home redesign had replaced it with two fixed tiles (Temple Darshan, Guided pujas); the owner asked for the earlier behaviour back: many options, in a new order on every app open. It now carries **ten** cards — Temple Darshan (`DarshanQuick`), Guided pujas, Daily Practice, Daily Verse, Daan Punya, Sankalp, Pitru Smaran, Ask Vedansh, Sacred Journeys and Home-Screen Widgets — with the per-open shuffle described below. The launch-era hard-coded `NEW` flags were not restored. Test: `screens/__tests__/HomeCategoryGrid.test.ts` ("Home और जानें row") pins the card list and the once-per-open shuffle; `utils/__tests__/shuffleBySeed.test.ts` pins the shuffle itself.
+**Current set (19 December 2026).** Home → Explore more shows **nine** cards. `screens/__tests__/HomeCategoryGrid.test.ts` checks the list and the once-per-open shuffle. `utils/__tests__/shuffleBySeed.test.ts` checks the shuffle itself. `screens/__tests__/HomeHeader.test.tsx` checks each rendered title, description and action in all six languages.
 
 **Purpose.** Raise awareness of the app's distinct sections — not just the catalog categories, but the *cross-cutting surfaces* a first-time user easily misses (Daily Practice, the Daily Verse tab, Sankalp, Pitru Smaran, Guided Pujas (पूजा विधि → the §62 Vidhi Catalog, pushed on the Home stack), the Pilgrimage map, Home-Screen Widgets — the Panchang card was retired in favour of the Today strip, §48). A single horizontal carousel of feature cards sits **below the CATEGORIES grid** (§18) — it originally led the page, but the prime slot now belongs to today-relevant content (§48). One flexible card shell carries every section so any content fits.
 
-**Placement & label.** A `DISCOVER` section label (Inter 11 600 `0.22em` uppercase `ink-muted`, same token as `CATEGORIES`) precedes the carousel. The carousel is a horizontal `ScrollView` that **full-bleeds** to the safe-area content edges — it cancels Home's current `gridPadding` with a negative horizontal margin and re-pads its content by the same value (16dp) so the first card aligns with the page while the next card peeks. `snapToInterval = cardWidth + gap`, `decelerationRate="fast"`, `snapToAlignment="start"`.
+**Placement & label.** The localized “और जानें · Explore more” heading precedes the carousel. The carousel is a horizontal `ScrollView` that **full-bleeds** to the safe-area content edges — it cancels Home's current `gridPadding` with a negative horizontal margin and re-pads its content by the same value (16dp) so the first card aligns with the page while the next card peeks. `snapToInterval = cardWidth + gap`, `decelerationRate="fast"`, `snapToAlignment="start"`.
 
 **Touch band (Aug 2026).** The band's `contentContainerStyle` carries `paddingVertical: 10` — the §50 touch-band fix mirrored here. The cards are `Pressable`s inside the horizontal `ScrollView`, and the shared first-tap fallback (§ "First-tap recovery") is only suppressed when `onScrollBeginDrag` fires; an arced horizontal flick starting near the band edge can lose the first-pixel gesture negotiation to the card `Pressable` / outer vertical page-scroll, so a swipe randomly opened a card or stalled instead of scrolling. The vertical padding enlarges the *scrollable frame* and the arc tolerance — the touch target, not the visible cards — so the horizontal scroll reliably wins the drag. The `DISCOVER` label drops its own bottom margin (`marginBottom: 0` vs the shared label's 8) so the two spacings don't stack.
 
@@ -1434,26 +1434,15 @@ type IndiaMapProps = {
 
 ### Component: Feature Card (`FeatureCard.tsx`)
 
-A content-agnostic spotlight card. Every text field is **bilingual**; the card renders the slot matching the active reading language (`useGitaLanguage` + `orderTitlesByLanguage`) and demotes the other — same contract as the catalog cards (§8/§19). The shell:
+Each card shows the painted icon, a single title in the selected language and an optional `NEW` badge in the top row. A short description appears below. A flexible spacer aligns the action pills at the bottom of the cards.
 
-```
-┌──────────────────────────────┐
-│ [icon tile]          EYEBROW  │  header: icon tile (left) · eyebrow tag OR NEW badge (right)
-│                               │
-│  शीर्षक            (primary)  │  title — language-aware (dev 19 / lat 21 primary)
-│  Title          (secondary)   │
-│  One-line description that …   │  blurb — ink-soft, numberOfLines 1 (truncates any length)
-│  explains the section …        │
-│      (flex spacer)             │  pushes the CTA to the bottom so cards align
-│  [ खोलें  › ]                 │  CTA pill (saffron-tint fill, saffron-deep text)
-└──────────────────────────────┘
-```
+`useGitaLanguage` supplies the reading language. `orderTitlesByLanguage` selects the title. `contentByLang` resolves the description and action from the same Hindi and English pairs used in the regional catalogue.
 
 - **Surface.** `cardActiveFrom → cardActiveTo` gradient, `cardActiveBorder` 1px, `radii.lg`, `elevation.raised` (this is a focal hero element). `minHeight: 112` + the flex spacer keep the CTA pinned to a common baseline across cards of differing copy length.
 - **Icon tile.** 36×36 (34 in `compact`), `saffronTint` fill, `radii.md`. All nine DISCOVER subjects use `FeatureIcon`: a centered 32×32 transparent painted image with `contain`, no runtime tint. Pitru Smaran, Widgets and Daan reuse `moreIconSources`; Daily Practice, Daily Verse, Sankalp, Guided Pujas and Sacred Journeys reuse the Home registry. Ask Vedansh uses a painted question seal in the same utility palette. The owning card carries the accessible name and action; images are decorative. FOR TODAY keeps its own subject registry.
-- **Eyebrow.** Short uppercase context tag (`versePill` tokens, `saffronDeep`). When `hasNew`, the eyebrow slot is **replaced** by the saffron `NEW` badge (same geometry/colour as §19) — carries the text cue, never colour-only (§12).
-- **Title.** `orderTitlesByLanguage`, primary `numberOfLines 1`, secondary demoted to `ink-muted`.
-- **Description.** Hindi → Devanagari 13 `ink-soft`; English → Cormorant italic 14 `ink-soft`. `numberOfLines 1`.
+- **Badge.** Set `hasNew` to display the saffron `NEW` badge beside the name (§19).
+- **Title.** Show the primary title. Gujarati, Kannada, Marathi and Telugu can wrap to additional lines. Hindi and English use one line.
+- **Description.** Use `ink-soft` and the body font for the script at 13/22. English uses Cormorant italic at 14/19. The regional versions can wrap in full. Hindi and English use one line.
 - **CTA pill.** `saffronTint` fill, `pill` radius, label (language-aware: `पढ़ें`/`Read`, `देखें`/`View`, …) + `›` chevron in `saffronDeep`. The whole card is the press target; the pill is a visual affordance, not a nested button.
 - **Accessibility.** Whole-card `Pressable`, `accessibilityRole="button"`, label = `"{titleEn}.{ New.?} {descEn} Tap to open."`.
 
@@ -1471,11 +1460,11 @@ A content-agnostic spotlight card. Every text field is **bilingual**; the card r
 - **Unchanged:** gradient surface, border, `radii.lg`, `elevation.raised`, the `NEW` badge (inline after the name), and the accessibility label — which still carries `descEn`, so a screen reader on a festival day hears *"Vishnu Chalisa. Today is Diwali. Tap to open."* off a card that shows only the name.
 - **Width is the caller's**, and it is now load-bearing: with the blurb gone the name is the entire card, so a width that truncates it costs more here than it did on the default card. See §50 for the FOR TODAY row's 196 and what fits in it.
 
-**Props.** `{ item: FeatureSpotlight; width: number; onPress: () => void; compact?: boolean }`. `width` is owned by the screen (viewport-sized). `FeatureSpotlight` is `{ key, eyebrowHi/En, titleHi/En, descHi/En, ctaHi/En, icon, hasNew? }`.
+**Props.** `{ item: FeatureSpotlight; width: number; onPress: () => void; compact?: boolean }`. `width` is owned by the screen (viewport-sized). `FeatureSpotlight` is `{ key, titleHi/En, descHi/En, ctaHi/En, icon, hasNew? }`.
 
-**Spotlight set (current).** Defined in `HomeScreen.tsx` with navigation wired per item: नित्य साधना → `RoutineToday`; दैनिक भक्ति → `DailyBhaktiTab`; संकल्प → `SadhanaPrograms` (a direct door into the §46 catalog — glyph tile `सं`); **पितृ स्मरण → `MoreTab/PitruSmaranList`** (standing zero-state awareness, `॥` gold glyph, NEW for its launch release); तीर्थ यात्रा → `TheerthMap`; Home-screen widgets → `MoreTab/WidgetGallery`. The former आज-का-पंचांग card was **retired** when the Today strip (§48) took over that surface — keeping both produced two "Today's Panchang." buttons for screen readers. Sibling-tab/More-stack targets navigate via the **parent** (`useNavigation()` → bubble up), not the Home stack — same pattern as `RoutineBanner`/`PanchangScreen`.
+**Spotlight destinations.** `HomeScreen.tsx` connects Guided pujas to `VidhiCatalog`, Daily Practice to `RoutineToday`, Daily Verse to `DailyBhaktiTab`, Daan Punya to `DaanPunya`, Sankalp to `SadhanaPrograms`, Pitru Smaran to `MoreTab/PitruSmaranList`, Ask Vedansh to `TodayVidhan`, Sacred Journeys to `TheerthMap` and Home-Screen Widgets to `MoreTab/WidgetGallery`. The Today strip (§48) already opens Panchang.
 
-**Adding a spotlight.** Append a `FeatureSpotlight` to the `spotlights` array in `HomeScreen.tsx` with both-language copy, an icon node, and an `onPress`. No new tokens are needed — the shell reuses existing card/elevation/typography tokens.
+**Adding a spotlight.** Append a `FeatureSpotlight` to `spotlights` in `HomeScreen.tsx` with a title, description, action label, icon and `onPress`. Supply the three Hindi and English pairs and check the rendered text in all six languages.
 
 ---
 
@@ -4139,6 +4128,8 @@ Roster `मेरे घर`: living home pinned first; each card label · role 
 **Files.** `panchang/shubhYoga.ts` · `panchang/useShubhYoga.ts` · `shubhYogasForDate` in `panchang/muhuratFinderScan.ts` · `formatRangeEndAware` in `panchang/muhuratFormat.ts` · `components/{MuhuratChip,ShubhYogaCard}.tsx` · surfaces in `screens/PanchangScreen.tsx`, `components/MuhuratCardBody.tsx`, `screens/{MuhuratResultsScreen,MuhuratDayDetailScreen}.tsx`. Tests: `panchang/__tests__/shubhYoga.test.ts` (tables vs doc, mechanics, 2026 sweep, purity, the eventMuhurat-must-not-import guard), `components/__tests__/ShubhYogaCard.test.tsx` (tones, absent-is-nothing, the past-midnight suffix); device path `.maestro/shubh-yoga-smoke.yaml` (the stable relabels + journeys; a specific chip is date-dependent, pinned in unit tests instead). See RULEBOOK §24 and `docs/roadmap/prds/27-shubh-yoga.md`.
 
 ## 70. कुल परम्परा — Janma Tithi & the Family Record (PRD-29)
+
+**Family records and dates (December 2026).** Display catalogue deities in the selected language and keep names entered by the family exactly as saved, including their script. The export preview follows the same rule. The saved record and JSON format stay unchanged. Janma Tithi uses the shared month, fortnight and lunar day labels and the regional birth star name. My Vrat and Pitru Smaran use the same short dates.
 
 **Unsaved changes (December 2026).** Leaving Kul Parampara edit with any field changed from the record it was seeded with asks first (§12 discard guard). Saving leaves without asking.
 

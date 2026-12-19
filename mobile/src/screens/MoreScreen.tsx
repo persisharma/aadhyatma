@@ -14,7 +14,7 @@ import { useBookmarks } from '@/contexts/BookmarksContext';
 import { useGitaLanguage, LANGUAGES, type Lang } from '@/data/gita/language';
 import { fontFamilies } from '@/theme/typography';
 import { scriptTitleFont, scriptBodyFont } from '@/utils/langType';
-import { contentByLang, pick, isRescriptLang } from '@/utils/localize';
+import { contentByLang, pick } from '@/utils/localize';
 import { helpContent, buildDiscrepancyMailto, SUPPORT_EMAIL } from '@/data/help/content';
 import { buildAppShareMessage, INSTAGRAM_HANDLE, INSTAGRAM_URL } from '@/data/shareLinks';
 import { useUserActivity } from '@/contexts/UserActivityContext';
@@ -28,7 +28,6 @@ import { shortDate } from '@/panchang/pitruSmaranDisplay';
 import { useBirthProfileRoster } from '@/panchang/useKundali';
 import { useKulRecord } from '@/panchang/kulParamparaStore';
 import { isEmptyKulRecord, kuldevDisplayName } from '@/panchang/kulParampara';
-import { transliterateDevanagari } from '@/utils/transliterate';
 import { useFontScale } from '@/contexts/FontScaleContext';
 import LanguagePickerSheet from '@/components/LanguagePickerSheet';
 import { getLensDefinition } from '@/panchang/lenses';
@@ -204,11 +203,7 @@ export default function MoreScreen({ navigation }: Props) {
   const { record: kulRecord } = useKulRecord();
   const kulHasRecord = !isEmptyKulRecord(kulRecord);
   const kulState = kulRecord.kuldev
-    ? (lang === 'en'
-        ? kuldevDisplayName(kulRecord.kuldev, 'en')
-        : isRescriptLang(lang)
-          ? transliterateDevanagari(kuldevDisplayName(kulRecord.kuldev, 'hi'), lang)
-          : kuldevDisplayName(kulRecord.kuldev, 'hi'))
+    ? kuldevDisplayName(kulRecord.kuldev, lang)
     : kulHasRecord
       ? pick(lang, { hi: 'सहेजा गया', en: 'Saved', gu: 'સાચવ્યું', kn: 'ಉಳಿಸಲಾಗಿದೆ', mr: 'जतन केले', te: 'సేవ్ చేయబడింది' })
       : 'NEW';
