@@ -75,6 +75,9 @@ ul{list-style:none}
 .links svg,.dock svg,.cta svg{width:20px;height:20px;flex:none}
 .links .primary,.dock .primary,.cta{background:var(--lamp);color:var(--ink);box-shadow:none}
 .links .primary:hover,.cta:hover{background:#ffd88a}
+.wa-row{display:flex;gap:10px;min-width:0}
+.wa-row .primary{flex:1 1 auto}
+.links .soc{flex:none;width:48px;padding:0}
 .cta.is-off{background:none;box-shadow:0 0 0 1px var(--line-dark);color:var(--ivory-dim);cursor:default}
 
 /* ---------- the list page: hero ---------- */
@@ -255,6 +258,8 @@ dt{color:var(--ivory-faint);font-size:.96rem}
   .p-id .role{font-size:1.04rem}
   .p-hero .links .primary{flex:1 1 100%}
   .p-hero .links>*{flex:1 1 auto}
+  .p-hero .links>.wa-row{flex:1 1 100%}
+  .p-hero .wa-row .primary{flex:1 1 auto}
   .p-sec{padding:22px 18px}
   .svc li{grid-template-columns:40px 1fr;gap:6px 12px}
   .svc-ico{width:40px;height:40px}
@@ -313,13 +318,14 @@ dt{color:var(--ivory-faint);font-size:.96rem}
       </div>
     </div>
     <div class="links">
-      <a class="primary wa" href="https://wa.me/917780488264" data-wa="917780488264" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.200-4A8 8 0 1 1 8.200 19z"/><path d="M9.200 8.800c-.4 2.800 3.200 6.400 6 6l.6-1.700-2-1-1 .8c-.9-.4-1.500-1-1.900-1.900l.8-1-1-2z"/></svg><span class="hi" lang="hi">WhatsApp पर पूछें</span><span class="en" lang="en">Ask on WhatsApp</span></a>
+      <div class="wa-row">
+        <a class="primary wa" href="https://wa.me/917780488264" data-wa="917780488264" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.200-4A8 8 0 1 1 8.200 19z"/><path d="M9.200 8.800c-.4 2.800 3.200 6.400 6 6l.6-1.700-2-1-1 .8c-.9-.4-1.500-1-1.900-1.900l.8-1-1-2z"/></svg><span class="hi" lang="hi">WhatsApp पर पूछें</span><span class="en" lang="en">Ask on WhatsApp</span></a><a class="soc" href="https://www.instagram.com/ram_ji_salasar/" target="_blank" rel="noopener" aria-label="Instagram पर देखें" data-aria-hi="Instagram पर देखें" data-aria-en="See on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg></a></div>
       
       <button type="button" data-share data-text-hi="Ram ji shastri, सालासर (सुजानगढ़): कर्मकांड, ज्योतिष और वास्तु" data-text-en="Ram ji shastri, Salasar (Sujangarh): Karmkand, jyotish and vastu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 7.500 12 4l4 3.500"/><path d="M6 12H5v8h14v-8h-1"/></svg><span class="hi" lang="hi">पेज भेजें</span><span class="en" lang="en">Share page</span></button>
     </div>
   </div>
 </section>
-<div class="wrap p-body" style="--rows:4">
+<div class="wrap p-body" style="--rows:3">
     <section class="p-sec" id="services" aria-labelledby="s-services">
       <h2 id="s-services"><span class="hi" lang="hi">सेवाएँ</span><span class="en" lang="en">Services</span></h2>
       <ul class="svc">
@@ -386,10 +392,6 @@ dt{color:var(--ivory-faint);font-size:.96rem}
       <dl>
         <div class="row"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.500-6.100-6.500-11a6.500 6.500 0 0 1 13 0c0 4.900-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.300"/></svg><div><dt><span class="hi" lang="hi">पता</span><span class="en" lang="en">Address</span></dt><dd><span class="hi" lang="hi">Salasar sujangarh churu raj 331506</span><span class="en" lang="en">Salasar sujangarh churu raj 331506</span></dd></div></div>
       </dl>
-    </section>
-    <section class="p-sec" id="follow" aria-labelledby="s-follow">
-      <h2 id="s-follow"><span class="hi" lang="hi">और देखें</span><span class="en" lang="en">See more</span></h2>
-      <div class="links"><a href="https://www.instagram.com/ram_ji_salasar/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg><span class="hi" lang="hi">Instagram पर देखें</span><span class="en" lang="en">See on Instagram</span></a></div>
     </section>
     <section class="p-sec p-app" id="app" aria-labelledby="s-app">
       <div>
@@ -559,6 +561,7 @@ dt{color:var(--ivory-faint);font-size:.96rem}
     document.title = pick(TITLE);
     langBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === html.lang)); });
     $$('[data-alt-hi]').forEach(function (img) { img.alt = img.getAttribute('data-alt-' + html.lang); });
+    $$('[data-aria-hi]').forEach(function (el) { el.setAttribute('aria-label', el.getAttribute('data-aria-' + html.lang)); });
     $$('.back').forEach(function (a) { a.href = '/pandit/' + (html.lang === 'en' ? '?lang=en' : '') + '#list'; });
     hooks.forEach(function (f) { f(); });
   }

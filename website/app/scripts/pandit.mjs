@@ -12,7 +12,7 @@
 //   contact {whatsapp: "91XXXXXXXXXX", phone: "+91XXXXXXXXXX"}   at least one
 //   visit.address {hi, en}, where families meet them    state {hi, en}, shown after the city and used for search
 //   photo "/pandit/img/<slug>.webp" (square)   photos [{src, alt: {hi, en}}]   visit.map a Google Maps link
-//   links [{kind: "instagram" | "youtube" | "website", url}]    optional: mark, learned, visit.hours, areas, updated
+//   links [{kind: "instagram" | "facebook" | "youtube" | "website", url}], icons beside the WhatsApp button    optional: mark, learned, visit.hours, areas, updated
 // draft: true keeps an entry out of every page until its personal details (name, number, address) are filled in; the
 // script lists what each draft still needs. Remove the flag to put the page up. A name or address typed in English only
 // ("hi": "") shows in English on the Hindi page too.
@@ -76,6 +76,7 @@ const ICON = {
   go: svg('<path d="M5 12h14M13 6l6 6-6 6"/>'),
   share: svg('<path d="M12 15V4M8 7.500 12 4l4 3.500"/><path d="M6 12H5v8h14v-8h-1"/>'),
   instagram: svg('<rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/>'),
+  facebook: svg('<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>'),
   youtube: svg('<rect x="2.500" y="5" width="19" height="14" rx="4"/><path d="M10 9.200v5.600l4.800-2.800z"/>'),
   website: svg('<circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c2.500 2.600 3.500 5.400 3.500 8.500s-1 5.900-3.500 8.500c-2.500-2.600-3.500-5.400-3.500-8.500s1-5.900 3.500-8.500z"/>'),
 };
@@ -88,6 +89,7 @@ const T = {
 };
 const LINK_LABEL = {
   instagram: { hi: "Instagram पर देखें", en: "See on Instagram" },
+  facebook: { hi: "Facebook पर देखें", en: "See on Facebook" },
   youtube: { hi: "YouTube पर देखें", en: "See on YouTube" },
   website: { hi: "वेबसाइट देखें", en: "See the website" },
 };
@@ -126,6 +128,10 @@ export function validate({ services, pandits, joinForm }) {
       if (whatsapp && !/^91[6-9]\d{9}$/.test(whatsapp)) no("whatsapp must look like 91XXXXXXXXXX");
       if (phone && !/^\+91\d{10}$/.test(phone)) no("phone must look like +91XXXXXXXXXX");
       if (!text(p.visit.address)) no("needs visit.address: where families can meet them");
+      for (const l of p.links) {
+        if (!LINK_LABEL[l.kind]) no(`link kind must be one of ${Object.keys(LINK_LABEL).join(", ")}`);
+        if (!/^https:\/\/\S+$/.test(l.url || "")) no("a link must be a full https:// address");
+      }
       if (p.slug.startsWith("pandit-")) no('slug is the page address: make it the pandit\'s name (slugOf(name.en)), not "pandit-" and a place');
     }
   }
@@ -146,6 +152,12 @@ function contact(p, kind, cls = "") {
     ? `<a${at} href="https://wa.me/${to}" data-wa="${to}" target="_blank" rel="noopener">${ICON.whatsapp}${label}</a>`
     : `<a${at} href="tel:${to}">${ICON.phone}${label}</a>`;
 }
+// The WhatsApp button with the pandit's own links beside it as icons (owner, 19 Dec 2026: "along with whatsapp, just the
+// icon"). The icon's name is in aria-label, switched with the page language like the medal's alt.
+const soc = (l) => `<a class="soc" href="${esc(l.url)}" target="_blank" rel="noopener" aria-label="${esc(LINK_LABEL[l.kind].hi)}" ${data2(LINK_LABEL[l.kind], "aria")}>${ICON[l.kind]}</a>`;
+const waRow = (p) => p.links.length
+  ? `<div class="wa-row">\n        ${contact(p, "whatsapp", "primary wa")}${p.links.map(soc).join("")}</div>`
+  : contact(p, "whatsapp", "primary wa");
 const medal = (p) => p.photo
   ? `<img class="medal" src="${esc(p.photo)}" width="96" height="96" alt="${esc(p.name.hi)}" ${data2(p.name, "alt")}>`
   : `<div class="medal" aria-hidden="true">${esc(markOf(p))}</div>`;
@@ -243,7 +255,6 @@ function sections(p) {
     rows.length || p.visit.map ? sec("visit", { hi: "कहाँ मिलें", en: "Where to meet" }, visit) : "",
     p.know.length ? sec("know", { hi: "पहले से जान लें", en: "Good to know" }, `<dl class="mini">${p.know.map((k) => `<div><dt>${both(k.q)}</dt><dd>${both(k.a)}</dd></div>`).join("")}</dl>`) : "",
     p.photos.length || p.sample ? sec("photos", { hi: "तस्वीरें", en: "Photos" }, photos) : "",
-    p.links.length ? sec("follow", { hi: "और देखें", en: "See more" }, `<div class="links">${p.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${ICON[l.kind]}${both(LINK_LABEL[l.kind])}</a>`).join("")}</div>`) : "",
     `
     <section class="p-sec p-app" id="app" aria-labelledby="s-app">
       <div>
@@ -313,7 +324,7 @@ ${bar}
       </div>
     </div>
     <div class="links">
-      ${contact(p, "whatsapp", "primary wa")}
+      ${waRow(p)}
       ${contact(p, "phone")}
       <button type="button" data-share ${data2({ hi: `${p.name.hi}, ${p.city.hi}: ${p.title.hi}`, en: `${p.name.en}, ${p.city.en}: ${p.title.en}` }, "text")}>${ICON.share}${both({ hi: "पेज भेजें", en: "Share page" })}</button>
     </div>

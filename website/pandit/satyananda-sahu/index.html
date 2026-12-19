@@ -75,6 +75,9 @@ ul{list-style:none}
 .links svg,.dock svg,.cta svg{width:20px;height:20px;flex:none}
 .links .primary,.dock .primary,.cta{background:var(--lamp);color:var(--ink);box-shadow:none}
 .links .primary:hover,.cta:hover{background:#ffd88a}
+.wa-row{display:flex;gap:10px;min-width:0}
+.wa-row .primary{flex:1 1 auto}
+.links .soc{flex:none;width:48px;padding:0}
 .cta.is-off{background:none;box-shadow:0 0 0 1px var(--line-dark);color:var(--ivory-dim);cursor:default}
 
 /* ---------- the list page: hero ---------- */
@@ -255,6 +258,8 @@ dt{color:var(--ivory-faint);font-size:.96rem}
   .p-id .role{font-size:1.04rem}
   .p-hero .links .primary{flex:1 1 100%}
   .p-hero .links>*{flex:1 1 auto}
+  .p-hero .links>.wa-row{flex:1 1 100%}
+  .p-hero .wa-row .primary{flex:1 1 auto}
   .p-sec{padding:22px 18px}
   .svc li{grid-template-columns:40px 1fr;gap:6px 12px}
   .svc-ico{width:40px;height:40px}
@@ -541,6 +546,7 @@ dt{color:var(--ivory-faint);font-size:.96rem}
     document.title = pick(TITLE);
     langBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === html.lang)); });
     $$('[data-alt-hi]').forEach(function (img) { img.alt = img.getAttribute('data-alt-' + html.lang); });
+    $$('[data-aria-hi]').forEach(function (el) { el.setAttribute('aria-label', el.getAttribute('data-aria-' + html.lang)); });
     $$('.back').forEach(function (a) { a.href = '/pandit/' + (html.lang === 'en' ? '?lang=en' : '') + '#list'; });
     hooks.forEach(function (f) { f(); });
   }

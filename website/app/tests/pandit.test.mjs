@@ -159,6 +159,26 @@ test("a real pandit's page opens their own WhatsApp and phone, and drops the sam
   assert.match(callOnly, /href="tel:\+919999999999"/, "a pandit without WhatsApp can still be called from the list");
 });
 
+// Owner 19 Dec 2026: a pandit's Instagram or Facebook goes beside the WhatsApp button, icon only, not in a section below.
+test("social links sit beside the WhatsApp button as icon-only buttons, Facebook included", () => {
+  const links = [{ kind: "instagram", url: "https://www.instagram.com/someone/" }, { kind: "facebook", url: "https://www.facebook.com/someone" }];
+  const html = build(index, withReal({ links })).pages["real-one"];
+  const hero = html.match(/<section class="p-hero"[\s\S]*?<\/section>/)[0];
+  const row = hero.match(/<div class="wa-row">([\s\S]*?)<\/div>/);
+  assert.ok(row, "the hero has a WhatsApp row");
+  assert.match(row[1], /^\s*<a class="primary wa" href="https:\/\/wa\.me\//, "WhatsApp comes first");
+  const icons = [...row[1].matchAll(/<a class="soc" href="([^"]+)" target="_blank" rel="noopener" aria-label="([^"]+)" data-aria-hi="[^"]+" data-aria-en="([^"]+)">(<svg[\s\S]*?<\/svg>)<\/a>/g)];
+  assert.deepEqual(icons.map((m) => m[1]), links.map((l) => l.url));
+  assert.deepEqual(icons.map((m) => m[3]), ["See on Instagram", "See on Facebook"], "each icon is named for screen readers");
+  assert.doesNotMatch(row[1].replace(/^[\s\S]*?<\/a>/, ""), /<span/, "icons only, no text");
+  assert.doesNotMatch(html, /id="follow"/, "no second copy of the links lower down");
+  assert.deepEqual(JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"][0].sameAs, links.map((l) => l.url));
+  assert.doesNotMatch(build(index, withReal({ links: [] })).pages["real-one"], /<div class="wa-row">|<a class="soc"/, "no row without links");
+  assert.throws(() => validate(withReal({ links: [{ kind: "tiktok", url: "https://example.com/" }] })), /link kind/);
+  assert.throws(() => validate(withReal({ links: [{ kind: "facebook", url: "facebook.com/someone" }] })), /https/);
+  assert.match(index, /\$\$\('\[data-aria-hi\]'\)/, "the language switch also switches the icon names");
+});
+
 test("a real pandit cannot go up without consent, a working number, or complete text", () => {
   assert.doesNotThrow(() => validate(withReal()));
   assert.throws(() => validate(withReal({ consent: null })), /consent/);
