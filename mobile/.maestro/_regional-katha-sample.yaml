@@ -12,9 +12,20 @@ appId: com.prashantsharma.vedansh
     timeout: 60000
 - tapOn: "Language,.*"
 # The app radio group starts expanded. Tapping the group again collapses it.
+- waitForAnimationToEnd
+# At accessibility sizes iOS reports the radio even when it is under the fixed Save bar.
+# Move the sheet body in small increments until the entire option is above that bar.
+- repeat:
+    while:
+      notVisible: { id: "language-option-app-${LANGUAGE}", above: { id: save-language } }
+    times: 12
+    commands:
+      - swipe: { start: "50%,70%", end: "50%,53%", duration: 500 }
+      - waitForAnimationToEnd
 - tapOn:
     id: "language-option-app-${LANGUAGE}"
     text: "${LANGUAGE}"
+    above: { id: save-language }
 - extendedWaitUntil:
     notVisible: { id: save-language }
     timeout: 10000
@@ -51,12 +62,17 @@ appId: com.prashantsharma.vedansh
     visibilityPercentage: 30
     timeout: 45000
 - assertVisible: "(?s)कार्पण्यदोषोपहतस्वभावः.*"
-- takeScreenshot: "e2e-shots/katha-quote-${LANGUAGE}-${READING_SIZE}"
+# A visible first line is not enough for a readable capture or a tappable link.
+# The Telugu Large citation was at y=794, below the viewport ending at y=716.
 - scrollUntilVisible:
-    element: { id: katha-reading-katha-01 }
+    element: { id: katha-reading-katha-01, above: { id: tab-home }, below: { text: "Add bookmark" } }
     direction: DOWN
-    timeout: 30000
-- assertVisible: { id: katha-reading-katha-01 }
+    speed: 20
+    centerElement: true
+    timeout: 45000
+- waitForAnimationToEnd
+- assertVisible: { id: katha-reading-katha-01, above: { id: tab-home }, below: { text: "Add bookmark" } }
+- takeScreenshot: "e2e-shots/katha-quote-${LANGUAGE}-${READING_SIZE}"
 - tapOn: Add bookmark
 - tapOn: { text: "Maybe later", optional: true }
 - assertVisible: Remove bookmark

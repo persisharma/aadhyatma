@@ -14,9 +14,20 @@ appId: com.prashantsharma.vedansh
 - tapOn: "Language,.*"
 # On iOS the selected language is also the value of the App menus row.
 # Only its radio option selects the language and dismisses the sheet.
+- waitForAnimationToEnd
+# At accessibility sizes iOS reports the radio even when it is under the fixed Save bar.
+# Move the sheet body in small increments until the entire option is above that bar.
+- repeat:
+    while:
+      notVisible: { id: "language-option-app-${READING_LANGUAGE}", above: { id: save-language } }
+    times: 12
+    commands:
+      - swipe: { start: "50%,70%", end: "50%,53%", duration: 500 }
+      - waitForAnimationToEnd
 - tapOn:
     id: "language-option-app-${READING_LANGUAGE}"
     text: "${READING_LANGUAGE}"
+    above: { id: save-language }
 - extendedWaitUntil:
     notVisible: { id: save-language }
     timeout: 10000

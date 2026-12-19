@@ -1,6 +1,6 @@
 import { CardRow } from './study/CardRow';
 import React from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, Text, useWindowDimensions, View } from 'react-native';
 import { useTheme } from '@/theme/ThemeContext';
 import { LANGUAGES, useGitaLanguage, type Lang, type ReadingOptions } from '@/data/gita/language';
 import { getGitaChapter } from '@/data/gita';
@@ -23,6 +23,10 @@ export default function LanguagePickerSheet({
   readerOnly?: boolean;
 }) {
   const { colors, typography } = useTheme();
+  const { fontScale } = useWindowDimensions();
+  // Give the checkmark and native name room to grow together. At accessibility
+  // sizes the options wrap to a single column within the scrolling panel.
+  const optionWidth = Math.ceil(5 * typography.meaning.fontSize * Math.max(1, fontScale));
   const { lang, setLang, reading, setReading } = useGitaLanguage();
   const [selection, setApp] = React.useState<Lang>();
   const app = selection ?? lang;
@@ -115,7 +119,8 @@ export default function LanguagePickerSheet({
                         onPress={() => choose(field, o.value)}
                         style={{
                           minHeight: 44,
-                          flexBasis: 92,
+                          flexBasis: optionWidth,
+                          maxWidth: '100%',
                           flexGrow: 1,
                           alignItems: 'center',
                           paddingHorizontal: 4,
