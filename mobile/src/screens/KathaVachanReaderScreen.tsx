@@ -54,6 +54,7 @@ function ChapterReader({ chapter, initialIndex, navigation }: {
   const { width } = useWindowDimensions();
   const { colors, spacing } = useTheme();
   const { lang } = useGitaLanguage();
+  const contentLanguage = lang === 'en' ? 'hi' : lang;
   const { share, busy } = useShare();
   const { isBookmarked, addBookmark, removeBookmark } = useBookmarks();
   const { setProgress } = useReadingProgress(initialIndex);
@@ -83,7 +84,7 @@ function ChapterReader({ chapter, initialIndex, navigation }: {
   const current = chapter.stories[currentIndex];
   const bookmarkId = `${KATHA_VACHAN}:${chapter.chapter}:${currentIndex}`;
   const { readAloud, autoSlide } = useReaderPlayback({
-    sourceId: KATHA_VACHAN, contentLanguage: 'hi',
+    sourceId: KATHA_VACHAN, contentLanguage,
     data: pages, offset, verseCount: chapter.verseCount, currentIndex, listRef,
   });
   const jump = useReaderJump({ listRef, offset, setCurrentIndex, readAloud, autoSlide });
@@ -94,21 +95,29 @@ function ChapterReader({ chapter, initialIndex, navigation }: {
   useReadingComplete(currentIndex, chapter.verseCount, initialIndex);
 
   function shareStory() {
-    const blocks = current.bodyHi.flatMap((text, i) => i === current.verseIndex && current.verseRef ? [text, current.verseRef] : [text]);
+    const blocks = current.bodyHi.flatMap((hi, i) => {
+      const paragraph = {
+        kind: 'para' as const, hi, en: hi, gu: current.bodyGu[i], kn: current.bodyKn[i],
+        mr: current.bodyMr[i], te: current.bodyTe[i],
+      };
+      return i === current.verseIndex && current.verseRef
+        ? [paragraph, { kind: 'para' as const, hi: current.verseRef, en: current.verseRef }]
+        : [paragraph];
+    });
     void share({
       kind: 'prose', sourceId: KATHA_VACHAN, background: readingParchment,
       sectionNameHi: 'कथा वाचन', sectionNameEn: 'Katha Vachan',
       scopes: [{ id: current.id, labelHi: 'यह कथा', labelEn: 'This katha', headerHi: chapter.titleHi,
         headerEn: chapter.titleEn, titleHi: current.titleHi, titleEn: current.titleHi,
-        blocks: [...blocks, current.reference].map(hi => ({ kind: 'para', hi, en: '' })) }],
-    }, 'hi');
+        blocks: [...blocks, { kind: 'para', hi: current.reference, en: current.reference, ...current.references }] }],
+    }, contentLanguage);
   }
 
   return <View style={{ flex: 1, backgroundColor: colors.parchment }}>
     <BackgroundLayer source={readingParchment} />
     <SafeAreaView style={{ flex: 1 }} edges={['top', 'left', 'right', 'bottom']}>
       <ReaderHeader title={contentByLang(lang, chapter.titleHi, chapter.titleEn)} onBack={() => navigation.goBack()}
-        right={<ReaderPageCounter current={currentIndex + 1} total={chapter.verseCount} titles={chapter.stories.map(s => s.titleHi)} {...jump} />} />
+        right={<ReaderPageCounter current={currentIndex + 1} total={chapter.verseCount} titles={chapter.stories.map(s => contentByLang(contentLanguage, s.titleHi, s.titleHi))} {...jump} />} />
       <ReadingProgressBar current={currentIndex + 1} total={chapter.verseCount} />
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-around', gap: 4, paddingHorizontal: spacing.md }}>
         <AutoSlideButton control={autoSlide} floating={false} />
@@ -117,8 +126,14 @@ function ChapterReader({ chapter, initialIndex, navigation }: {
           else addBookmark({ id: bookmarkId, sourceId: KATHA_VACHAN, chapter: chapter.chapter, verseIndex: currentIndex,
             savedAt: Date.now(), previewHi: current.titleHi, previewEn: current.titleHi });
         }} />
-        <ShareButton busy={busy} onPress={shareStory} accessibilityLabel="Share katha" accessibilityHint="Share this Hindi story and its scripture reference" />
-        <ReadAloudButton control={readAloud} contentLanguage="hi" />
+        <ShareButton busy={busy} onPress={shareStory} accessibilityLabel={pick(lang, {
+          hi: 'कथा साझा करें', en: 'Share katha', gu: 'કથા શેર કરો', kn: 'ಕಥೆ ಹಂಚಿಕೊಳ್ಳಿ', mr: 'कथा शेअर करा', te: 'కథ పంచుకోండి',
+        })} accessibilityHint={pick(lang, {
+          hi: 'कथा और उसका पाठ-सन्दर्भ साझा करें', en: 'Share this story and its scripture reference',
+          gu: 'કથા અને તેનો ગ્રંથસંદર્ભ શેર કરો', kn: 'ಕಥೆ ಮತ್ತು ಗ್ರಂಥದ ಉಲ್ಲೇಖ ಹಂಚಿಕೊಳ್ಳಿ',
+          mr: 'कथा आणि तिचा ग्रंथसंदर्भ शेअर करा', te: 'కథను, గ్రంథ సూచనను పంచుకోండి',
+        })} />
+        <ReadAloudButton control={readAloud} contentLanguage={contentLanguage} />
       </View>
       <FlatList ref={listRef} data={pages} horizontal pagingEnabled showsHorizontalScrollIndicator={false}
         initialScrollIndex={initialIndex + offset} keyExtractor={s => s.id} windowSize={3} initialNumToRender={1}
@@ -137,7 +152,7 @@ function ChapterReader({ chapter, initialIndex, navigation }: {
           }
           const storyIndex = index - offset;
           const reading = kathaReading(item.id);
-          return <KathaVachanPage story={item} width={width} number={chapter.firstStory + storyIndex}
+          return <KathaVachanPage story={item} lang={contentLanguage} width={width} number={chapter.firstStory + storyIndex}
             reading={reading && { label: reading.label, open: () => {
               autoSlide.stop();
               if (readAloud.isSpeaking || readAloud.isPaused) readAloud.stop();

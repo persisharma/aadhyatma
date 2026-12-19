@@ -6,6 +6,7 @@ import {
 } from '@/data/ramcharitmanas';
 import { manasKands, manasParts } from '@assets/library-thumbnails/manas';
 import { useGitaLanguage } from '@/data/gita/language';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang } from '@/utils/localize';
 import GranthChapterListing from '@/components/GranthChapterListing';
 
@@ -35,7 +36,7 @@ export default function RamcharitmanasChaptersScreen({ navigation }: Props) {
   const { lang } = useGitaLanguage();
   const groups = kandas.map(({ kanda, art, rows, titleHi, titleEn, detailHi, detailEn }) => ({
     testID: `manas-kanda-${kanda}`, art, rows, showTitleInPicker: true,
-    label: contentByLang(lang, `काण्ड ${kanda}`, `Kand ${kanda}`),
+    label: dynamicLabel(lang, `काण्ड ${kanda}`, `Kand ${kanda}`, 'kanda', kanda),
     title: contentByLang(lang, titleHi, titleEn),
     count: contentByLang(lang, detailHi, detailEn),
   }));

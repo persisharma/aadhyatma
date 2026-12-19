@@ -2,24 +2,15 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang } from '@/utils/localize';
 import { scriptTitleFont, scriptBodyFont } from '@/utils/langType';
 import { TIER_LABELS, type DayVerdict, type EventRule } from '@/panchang/eventMuhurat';
-import { formatRange } from '@/panchang/muhuratFormat';
+import { formatFullMonth, formatRange } from '@/panchang/muhuratFormat';
 import { VARA_NAMES_HI, VARA_NAMES_EN, PAKSHA_NAMES_HI, PAKSHA_NAMES_EN } from '@/panchang/names';
 import { RASHI_NAMES_HI, RASHI_NAMES_EN } from '@/panchang/kundali';
-import { transliterateDevanagari } from '@/utils/transliterate';
 import type { Lang } from '@/data/gita/language';
 import type { PanchangData } from '@/panchang/types';
-
-const MONTHS_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-const MONTHS_HI = ['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्तूबर','नवंबर','दिसंबर'];
-
-function monthName(d: Date, lang: Lang): string {
-  if (lang === 'en') return MONTHS_EN[d.getMonth()];
-  if (lang === 'hi' || lang === 'mr') return MONTHS_HI[d.getMonth()];
-  return transliterateDevanagari(MONTHS_HI[d.getMonth()], lang);
-}
 
 /**
  * The finder's shareable day card (PRD-16; design.md §60) — captured
@@ -49,7 +40,7 @@ export default function MuhuratFinderShareCard({
   const bodyFont = scriptBodyFont(lang, typography.meaning.fontFamily);
   const date = new Date(verdict.dateMs);
   const weekday =
-    lang === 'en' ? VARA_NAMES_EN[date.getDay()] : lang === 'hi' || lang === 'mr' ? VARA_NAMES_HI[date.getDay()] : transliterateDevanagari(VARA_NAMES_HI[date.getDay()], lang);
+    contentByLang(lang, VARA_NAMES_HI[date.getDay()], VARA_NAMES_EN[date.getDay()]);
   const tier = verdict.tier === 'shreshtha' ? TIER_LABELS.shreshtha : TIER_LABELS.madhyam;
   const best = verdict.windows[0];
 
@@ -60,7 +51,7 @@ export default function MuhuratFinderShareCard({
         {contentByLang(lang, rule.nameHi, rule.nameEn)}
       </Text>
       <Text style={{ fontFamily: typography.cardHindi.fontFamily, fontSize: 26, color: colors.ink, textAlign: 'center', lineHeight: 40, marginTop: 4 }}>
-        {date.getDate()} {monthName(date, lang)} {date.getFullYear()}
+        {date.getDate()} {formatFullMonth(date, lang)} {date.getFullYear()}
       </Text>
       <Text style={{ fontFamily: titleFont, fontSize: 13, color: colors.inkSoft, textAlign: 'center', lineHeight: 21 }}>
         {weekday} · {contentByLang(lang, p.lunarMonth.nameHi, p.lunarMonth.nameEn)}{' '}
@@ -99,11 +90,7 @@ export default function MuhuratFinderShareCard({
                 render here — pinned by test). */}
             {best.lagnaRashiIndex != null
               ? ` · ${
-                  lang === 'en'
-                    ? RASHI_NAMES_EN[best.lagnaRashiIndex]
-                    : lang === 'hi' || lang === 'mr'
-                      ? RASHI_NAMES_HI[best.lagnaRashiIndex]
-                      : transliterateDevanagari(RASHI_NAMES_HI[best.lagnaRashiIndex], lang)
+                  contentByLang(lang, RASHI_NAMES_HI[best.lagnaRashiIndex], RASHI_NAMES_EN[best.lagnaRashiIndex])
                 } ${contentByLang(lang, 'लग्न', 'lagna')}`
               : ''}
           </Text>
@@ -126,7 +113,7 @@ export default function MuhuratFinderShareCard({
       </Text>
 
       <Text style={{ fontFamily: bodyFont, fontSize: 11, color: colors.inkMuted, textAlign: 'center', lineHeight: 17.5, marginTop: 4 }}>
-        {contentByLang(lang, `सभी समय ${cityLabel} के अनुसार`, `All times for ${cityLabel}`)}
+        {dynamicLabel(lang, `सभी समय ${cityLabel} के अनुसार`, `All times for ${cityLabel}`, 'times', cityLabel)}
       </Text>
     </View>
   );

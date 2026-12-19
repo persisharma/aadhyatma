@@ -10,6 +10,6 @@
   "nakshatraIndex": 0,
   "nakshatra": "Ashwini",
   "names": [
-    { "id": "chudamani", "hi": "चूड़ामणि", "latin": "Chudamani", "gender": "any", "charanas": [0], "meaningHi": "शिरोभूषण; श्रेष्ठ रत्न", "meaningEn": "Crest-jewel; the finest of its kind", "root": "चूड़ा + मणि", "syllableCount": 4 }
+    { "id": "chudamani", "hi": "चूड़ामणि", "latin": "Chudamani", "gender": "any", "charanas": [0], "meaningHi": "शिरोभूषण; श्रेष्ठ रत्न", "meaningEn": "Crest-jewel; the finest of its kind", "regionalMeaning": {"gu": "માથાનું આભૂષણ, સર્વોત્તમ રત્ન", "kn": "ಶಿರೋಭೂಷಣ, ಅತ್ಯುತ್ತಮ ರತ್ನ", "mr": "शिरोभूषण, सर्वश्रेष्ठ रत्न", "te": "శిరోభూషణం, అత్యుత్తమ రత్నం"}, "root": "चूड़ा + मणि", "syllableCount": 4 }
   ]
 }

@@ -5,6 +5,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 
 import NorthIndianChart from '@/components/NorthIndianChart';
 import type { Lang } from '@/data/gita/language';
+import { birthDateText } from '@/utils/regionalCalendar';
 import { NAKSHATRA_NAMES_EN, NAKSHATRA_NAMES_HI } from '@/panchang/names';
 import {
   GRAHA_NAMES_EN,
@@ -21,6 +22,7 @@ import type { City } from '@/panchang/locations';
 import type { BirthProfile } from '@/panchang/useKundali';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, meaningByLang } from '@/utils/localize';
 import { isLatinLang, pillTextStyle, scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 
@@ -91,24 +93,15 @@ type KundaliProps = {
 
 type Props = RashifalProps | KundaliProps;
 
-function formatDate(date: Date): string {
-  return new Intl.DateTimeFormat('en-IN', {
+function formatDate(date: Date, lang: Lang): string {
+  const locale = lang === 'hi' || lang === 'en' ? 'en-IN' : `${lang}-IN-u-nu-latn`;
+  return new Intl.DateTimeFormat(locale, {
     timeZone: 'Asia/Kolkata',
     weekday: 'long',
     day: 'numeric',
     month: 'long',
     year: 'numeric',
   }).format(date);
-}
-
-function formatBirthDate(date: string): string {
-  const parsed = new Date(`${date}T00:00:00.000Z`);
-  return new Intl.DateTimeFormat('en-IN', {
-    timeZone: 'UTC',
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-  }).format(parsed);
 }
 
 function formatBirthTime(time: string): string {
@@ -234,7 +227,7 @@ function RashifalShareCard(props: RashifalProps) {
           <CardMeta lang={props.lang}>
             {contentByLang(props.lang, 'दैनिक राशिफल', 'Daily Rashifal')}
             {'\n'}
-            {formatDate(props.date)}
+            {formatDate(props.date, props.lang)}
           </CardMeta>
         )}
       />
@@ -457,7 +450,7 @@ function KundaliShareCard(props: KundaliProps) {
         {/* One line inside the fixed chrome budget (KUNDALI_CHROME_HEIGHT): a wrapped
             meta line pushes the method footer out of the 4:5 box. */}
         <Text numberOfLines={1} style={[styles.birthMeta, { color: colors.inkMuted }]}>
-          {formatBirthDate(props.profile.date)} · {formatBirthTime(props.profile.time)} ·{' '}
+          {birthDateText(props.profile.date, props.lang)} · {formatBirthTime(props.profile.time)} ·{' '}
           {contentByLang(props.lang, props.city.nameHi, compactPlaceLabelEn(props.city.nameEn))}
         </Text>
       </View>
@@ -478,7 +471,7 @@ function KundaliShareCard(props: KundaliProps) {
               props.lang,
               NAKSHATRA_NAMES_HI[moon.nakshatraIndex],
               NAKSHATRA_NAMES_EN[moon.nakshatraIndex]
-            )} · ${contentByLang(props.lang, `पद ${moon.pada}`, `Pada ${moon.pada}`)}`,
+            )} · ${dynamicLabel(props.lang, `पद ${moon.pada}`, `Pada ${moon.pada}`, 'pada', moon.pada)}`,
         ].map((label) => (
           <View
             key={label}

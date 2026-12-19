@@ -8,6 +8,7 @@ import { deityDayEntries, weekdayReadingDeities } from '@/data/deityDayLinks';
 import { getDeityMeta } from '@/data/deities';
 import { categories } from '@/data/categories';
 import { useGitaLanguage } from '@/data/gita/language';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang } from '@/utils/localize';
 import { useTheme } from '@/theme/ThemeContext';
 import { scriptBodyFont } from '@/utils/langType';
@@ -25,7 +26,8 @@ export default function DeityDayLinks() {
   if (!deity || !entries.length) return null;
   const button = { minHeight: 44, paddingHorizontal: 14, paddingVertical: 10, borderWidth: 1, borderColor: colors.divider, borderRadius: 18, backgroundColor: colors.parchmentSoft };
   return <View testID="deity-day-links" style={{ gap: 10, paddingVertical: 12 }}>
-    <Text accessibilityRole="header" style={{ fontFamily, fontSize: 17, lineHeight: 27, color: colors.ink }}>{contentByLang(lang, `आज का स्मरण · ${deity.nameHi}`, `Today's devotion · ${deity.nameEn}`)}</Text>
+    <Text accessibilityRole="header" style={{ fontFamily, fontSize: 17, lineHeight: 27, color: colors.ink }}>{dynamicLabel(lang, `आज का स्मरण · ${deity.nameHi}`, `Today's devotion · ${deity.nameEn}`,
+      'devotion', contentByLang(lang, deity.nameHi, deity.nameEn))}</Text>
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
       {entries.map((entry) => {
         const category = categories.find((item) => item.id === entry.category)!;

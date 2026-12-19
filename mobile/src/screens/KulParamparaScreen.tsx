@@ -18,8 +18,8 @@ import { kulVratRuleById, nextKulVratOccurrence, useKulRecord } from '@/panchang
 import { shortDateWithYear, startOfLocalDay } from '@/panchang/pitruSmaranDisplay';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
-import { contentByLang, isRescriptLang } from '@/utils/localize';
-import { transliterateDevanagari } from '@/utils/transliterate';
+import { dynamicLabel } from '@/utils/dynamicLabel';
+import { contentByLang } from '@/utils/localize';
 import { scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 import { panchangTabTarget } from '@/navigation/entryRoutes';
 import type { MoreStackParamList, TabParamList } from '@/navigation/types';
@@ -46,7 +46,6 @@ export default function KulParamparaScreen({ navigation }: Props) {
 
   const empty = hydrated && isEmptyKulRecord(record);
   // gu/kn re-script the Devanagari at runtime ([[languages]]); en callers pass their own string.
-  const devanagariOr = (hi: string): string => (isRescriptLang(lang) ? transliterateDevanagari(hi, lang) : hi);
 
   // The linked kul vrat's next date — a precomputed-table read, but still off
   // the render path (the MoreScreen row's own deferral rule).
@@ -185,7 +184,7 @@ export default function KulParamparaScreen({ navigation }: Props) {
                   </View>
                 )}
                 <Text style={{ fontFamily: titleFont, fontSize: 17, color: colors.ink, marginTop: 9, textAlign: 'center' }}>
-                  {kuldevKindLabel} · {lang === 'en' ? kuldevDisplayName(record.kuldev, 'en') : devanagariOr(kuldevDisplayName(record.kuldev, 'hi'))}
+                  {kuldevKindLabel} · {kuldevDisplayName(record.kuldev, lang)}
                 </Text>
                 <Text style={{ fontFamily: fontFamilies.latinItalic, fontSize: 11.5, color: colors.inkMuted, marginTop: 3 }}>
                   {contentByLang(lang, 'जैसा परिवार में कहा जाता है', 'As the family has always said it')}
@@ -200,12 +199,13 @@ export default function KulParamparaScreen({ navigation }: Props) {
                 <>
                   <Text style={{ fontFamily: bodyFont, fontSize: 14, color: colors.ink, marginTop: 3 }}>
                     {temple
-                      ? lang === 'en' ? temple.nameEn : devanagariOr(temple.nameHi)
+                      ? contentByLang(lang, temple.nameHi, temple.nameEn)
                       : record.temple.customName}
                   </Text>
                   {temple && (
                     <Text style={[styles.chip, { color: colors.saffronDeep, backgroundColor: colors.goldTint, fontFamily: bodyFont }]}>
-                      {contentByLang(lang, `तीर्थ सूची से · ${temple.cityHi}`, `From the Theerth registry · ${temple.cityEn}`)}
+                      {dynamicLabel(lang, `तीर्थ सूची से · ${temple.cityHi}`, `From the Theerth registry · ${temple.cityEn}`,
+                        'pilgrimage', contentByLang(lang, temple.cityHi, temple.cityEn))}
                     </Text>
                   )}
                 </>,
@@ -237,7 +237,8 @@ export default function KulParamparaScreen({ navigation }: Props) {
                   {vratRule && (
                     <Text style={[styles.chip, { color: colors.saffronDeep, backgroundColor: colors.goldTint, fontFamily: bodyFont }]}>
                       {vratNext
-                        ? contentByLang(lang, `अगली तिथि · ${shortDateWithYear(vratNext, 'hi')}`, `Next · ${shortDateWithYear(vratNext, 'en')}`)
+                        ? dynamicLabel(lang, `अगली तिथि · ${shortDateWithYear(vratNext, 'hi')}`, `Next · ${shortDateWithYear(vratNext, 'en')}`,
+                          'nextDate', shortDateWithYear(vratNext, lang))
                         : contentByLang(lang, 'पर्व नियम से जुड़ा — हर वर्ष तिथि निकलेगी', 'Linked to a vrat rule — dates itself every year')}
                     </Text>
                   )}

@@ -34,14 +34,22 @@ async function send(lang: Lang) {
 }
 beforeEach(() => { system = jest.spyOn(Share, 'share').mockResolvedValue({ action: Share.sharedAction }); mockMoment.mockClear(); });
 afterEach(() => { if (tree) act(() => tree.unmount()); jest.restoreAllMocks(); Object.defineProperty(Platform, 'OS', { value: originalOS }); });
-for (const os of ['ios', 'android']) for (const [lang, month] of [['hi', 'नवं'], ['en', 'Nov'], ['gu', 'નવં'], ['kn', 'ನವಂ']] as const) test(`${os}/${lang}: real provider sends date, windows and download link without capture`, async () => {
+const shareCases = [
+  ['hi', 'नवं', 'नई दिल्ली', 'दीपावली', 'पूजा', 'स्थानीय परंपरा मानें।'],
+  ['en', 'Nov', 'New Delhi', 'Diwali', 'Puja', 'Follow local tradition.'],
+  ['gu', 'નવે', 'નવી દિલ્હી', 'દિવાળી', 'પૂજા', 'સ્થાનિક પરંપરા અનુસરો.'],
+  ['kn', 'ನವೆಂ', 'ನವ ದೆಹಲಿ', 'ದೀಪಾವಳಿ', 'ಪೂಜೆ', 'ಸ್ಥಳೀಯ ಸಂಪ್ರದಾಯವನ್ನು ಪಾಲಿಸಿ.'],
+  ['mr', 'नोव्हें', 'नवी दिल्ली', 'दिवाळी', 'पूजा', 'स्थानिक परंपरा पाळा.'],
+  ['te', 'నవం', 'న్యూ ఢిల్లీ', 'దీపావళి', 'పూజ', 'స్థానిక సంప్రదాయాన్ని పాటించండి.'],
+] as const;
+for (const os of ['ios', 'android']) for (const [lang, month, place, festival, puja, note] of shareCases) test(`${os}/${lang}: real provider sends date, windows and download link without capture`, async () => {
   Object.defineProperty(Platform, 'OS', { value: os });
   await open();
   const message = await send(lang);
   expect(message).toContain(`8 ${month} 2026`);
   expect(message).toContain('17:54 – 19:50');
   expect(message).toContain(SMART_LINK);
-  if (lang === 'en') expect(message).toContain('New Delhi\nDiwali\n8 Nov 2026\nPuja');
+  expect(message).toContain(`${place}\n${festival}\n8 ${month} 2026\n${puja} · 17:54 – 19:50\n${note}`);
   expect(tree.root.findAllByType('ShareCardMount' as React.ElementType)).toHaveLength(0);
 });
 test('Holika uses its ceremony date, not the adjacent Holi selection', async () => {

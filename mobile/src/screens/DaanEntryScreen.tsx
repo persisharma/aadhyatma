@@ -27,6 +27,7 @@ import {
 import { usePanchangCalendarSystem, useTodayPanchang } from '@/panchang/usePanchang';
 import type { DaanStackParamList } from '@/navigation/types';
 import { useTheme } from '@/theme/ThemeContext';
+import { daanTithiLabel } from '@/utils/daanDate';
 import { contentByLang, pick } from '@/utils/localize';
 import { scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 
@@ -170,7 +171,7 @@ export default function DaanEntryScreen({ navigation, route }: Props) {
           style={[styles.tithiBox, { backgroundColor: colors.parchmentSoft, borderColor: colors.divider, borderRadius: radii.md }]}
         >
           <Text style={{ fontFamily: bodyFont, fontSize: 13, lineHeight: 20, color: colors.inkSoft }}>
-            {contentByLang(lang, stamp.hi, stamp.en)}
+            {daanTithiLabel(lang, stamp.hi, stamp.en)}
           </Text>
         </View>
 
@@ -322,7 +323,7 @@ export default function DaanEntryScreen({ navigation, route }: Props) {
               style={({ pressed }) => [styles.accessoryDone, pressed && { opacity: 0.7 }]}
             >
               <Text style={{ fontFamily: titleFont, fontSize: 16, lineHeight: 26, color: colors.saffronDeep }}>
-                {pick(lang, { hi: 'हो गया', en: 'Done', gu: 'થઈ ગયું', kn: 'ಆಯಿತು', mr: 'समजले', te: 'అర్థమైంది' })}
+                {pick(lang, { hi: 'हो गया', en: 'Done', gu: 'થઈ ગયું', kn: 'ಆಯಿತು', mr: 'झाले', te: 'పూర్తయింది' })}
               </Text>
             </Pressable>
           </View>

@@ -6,6 +6,7 @@ import type { Lang } from '@/data/gita/language';
 import type { GunaMilanShareModel } from '@/panchang/gunaMilanShare';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, meaningByLang } from '@/utils/localize';
 import { scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 
@@ -59,7 +60,7 @@ export default function GunaMilanShareCard({
         {names.join('  ×  ')}
       </Text>
       <View style={[styles.scoreCircle, { borderColor: colors.saffronDeep, backgroundColor: colors.saffronTint }]}
-        accessibilityLabel={contentByLang(lang, `३६ में से ${model.total}`, `${model.total} out of 36`)}>
+        accessibilityLabel={dynamicLabel(lang, `३६ में से ${model.total}`, `${model.total} out of 36`, 'score', model.total)}>
         <Text style={[styles.total, { color: colors.ink }]}>{model.total}</Text>
         <Text style={[styles.outOf, { color: colors.inkMuted }]}>/ 36</Text>
       </View>

@@ -3,13 +3,8 @@ import { StyleSheet, Text, View } from 'react-native';
 import AutoSlideScrollView from '@/components/AutoSlideScrollView';
 import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
-import {
-  verseLinesByLang,
-  verseMeaningByLang, meaningByLang,
-  meaningSourceLang,
-  contentByLang,
-  pick,
-} from '@/utils/localize';
+import { dynamicLabel } from '@/utils/dynamicLabel';
+import { verseLinesByLang, verseMeaningByLang, meaningByLang, meaningSourceLang, contentByLang, pick } from '@/utils/localize';
 import { verseToken, meaningToken, scriptTitleFont, pillTextStyle } from '@/utils/langType';
 import { getReaderBackground } from '@/data/backgrounds';
 import BackgroundLayer from './BackgroundLayer';
@@ -48,7 +43,7 @@ export default function SanskarVersePage({ verse, sourceId, width, topActions, s
     if (isStep) {
       const label = contentByLang(lang, verse.labelHi, verse.labelEn);
       const stepNum = verse.number - 1; // subtract 1 because intro is verse 1
-      const prefix = contentByLang(lang, `चरण ${stepNum}`, `Step ${stepNum}`);
+      const prefix = dynamicLabel(lang, `चरण ${stepNum}`, `Step ${stepNum}`, 'step', stepNum);
       return `${prefix} · ${label}`;
     }
     return contentByLang(lang, verse.labelHi, verse.labelEn);

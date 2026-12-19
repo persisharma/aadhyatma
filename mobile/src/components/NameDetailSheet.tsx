@@ -9,7 +9,9 @@ import { getDeityMeta } from '@/data/deities';
 import { NAKSHATRA_NAMES_EN, NAKSHATRA_NAMES_HI } from '@/panchang/names';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
-import { contentByLang } from '@/utils/localize';
+import { namkaranMeaning, namkaranShortlistLabel, namkaranSound } from '@/panchang/namkaranDisplay';
+import { dynamicLabel } from '@/utils/dynamicLabel';
+import { contentByLang, spokenLabel } from '@/utils/localize';
 import { scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 
 export default function NameDetailSheet({
@@ -40,30 +42,32 @@ export default function NameDetailSheet({
         <SafeAreaView edges={['bottom']} style={[styles.sheet, { backgroundColor: colors.parchment, borderTopLeftRadius: radii.lg, borderTopRightRadius: radii.lg }, elevation.raised]}>
           <View style={[styles.header, { borderBottomColor: colors.divider }]}>
             <Text style={{ flex: 1, color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 20 }}>{contentByLang(lang, 'नाम का अर्थ', 'Name meaning')}</Text>
-            <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel="Close name details" style={[styles.close, { backgroundColor: colors.saffronTint, borderRadius: radii.pill }]}><Text style={{ color: colors.saffronDeep, fontSize: 20 }}>×</Text></Pressable>
+            <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel={spokenLabel(lang, 'Close name details', 'नाम का विवरण बंद करें')} style={[styles.close, { backgroundColor: colors.saffronTint, borderRadius: radii.pill }]}><Text style={{ color: colors.saffronDeep, fontSize: 20 }}>×</Text></Pressable>
           </View>
           <ScrollView contentContainerStyle={styles.content}>
             <Text accessibilityRole="header" style={{ color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily), fontSize: 34 }}>{name.hi}</Text>
             <Text style={[styles.latin, { color: colors.inkMuted }]}>{name.latin}</Text>
             <Text style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 12, lineHeight: 18 }}>
-              {name.hi.slice(0, 1)} · {contentByLang(lang, NAKSHATRA_NAMES_HI[nakshatraIndex], NAKSHATRA_NAMES_EN[nakshatraIndex])} · {contentByLang(lang, `पद ${(charana % 4) + 1}`, `Pada ${(charana % 4) + 1}`)} · {contentByLang(lang, name.gender === 'boy' ? 'बालक' : name.gender === 'girl' ? 'बालिका' : 'सभी', name.gender === 'boy' ? 'Boy' : name.gender === 'girl' ? 'Girl' : 'All')}
+              {namkaranSound(lang, name.hi.slice(0, 1))} · {contentByLang(lang, NAKSHATRA_NAMES_HI[nakshatraIndex], NAKSHATRA_NAMES_EN[nakshatraIndex])} · {dynamicLabel(lang, `पद ${(charana % 4) + 1}`, `Pada ${(charana % 4) + 1}`, 'pada', (charana % 4) + 1)} · {contentByLang(lang, name.gender === 'boy' ? 'बालक' : name.gender === 'girl' ? 'बालिका' : 'सभी', name.gender === 'boy' ? 'Boy' : name.gender === 'girl' ? 'Girl' : 'All')}
             </Text>
             <View style={[styles.meaning, { borderColor: colors.divider, borderRadius: radii.md }]}>
               <Text style={[styles.label, { color: colors.saffronDeep }]}>{contentByLang(lang, 'अर्थ', 'MEANING')}</Text>
-              <Text style={{ color: colors.ink, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 15, lineHeight: 23 }}>{name.meaningHi}</Text>
+              <Text style={{ color: colors.ink, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 15, lineHeight: 23 }}>{lang === 'en' ? name.meaningHi : namkaranMeaning(lang, name)}</Text>
               <Text style={{ color: colors.inkMuted, fontFamily: fontFamilies.latinItalic, fontSize: 13, lineHeight: 20 }}>{name.meaningEn}</Text>
               {name.root ? <Text style={{ color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily), fontSize: 12, lineHeight: 18 }}>{contentByLang(lang, 'मूल', 'Root')}: {name.root}</Text> : null}
             </View>
             {deity && name.deityId && onOpenDeity ? (
-              <Pressable onPress={() => onOpenDeity(name.deityId!)} accessibilityRole="button" accessibilityLabel={`Open ${deity.nameEn} in Deity Index`} style={[styles.secondary, { borderColor: colors.divider, borderRadius: radii.pill }]}>
-                <Text style={[styles.actionText, { color: colors.saffronDeep }]}>{contentByLang(lang, `${deity.nameHi} के पाठ देखें`, `Explore ${deity.nameEn}`)}</Text>
+              <Pressable onPress={() => onOpenDeity(name.deityId!)} accessibilityRole="button" accessibilityLabel={dynamicLabel(lang, `Open ${deity.nameEn} in Deity Index`, `Open ${deity.nameEn} in Deity Index`, 'explore', contentByLang(lang, deity.nameHi, deity.nameEn))} style={[styles.secondary, { borderColor: colors.divider, borderRadius: radii.pill }]}>
+                <Text style={[styles.actionText, { color: colors.saffronDeep }]}>{dynamicLabel(lang, `${deity.nameHi} के पाठ देखें`, `Explore ${deity.nameEn}`,
+                  'explore', contentByLang(lang, deity.nameHi, deity.nameEn))}</Text>
               </Pressable>
             ) : null}
             <View style={styles.actions}>
-              <Pressable onPress={() => { copyToClipboard(name.hi); setCopied(true); }} accessibilityRole="button" accessibilityLabel={`Copy ${name.latin} name`} style={[styles.secondary, { flex: 1, borderColor: colors.divider, borderRadius: radii.pill }]}>
+              <Pressable onPress={() => { copyToClipboard(name.hi); setCopied(true); }} accessibilityRole="button" accessibilityLabel={lang === 'hi' || lang === 'en' ? `Copy ${name.latin} name`
+                : namkaranSound(lang, name.hi) + ' · ' + contentByLang(lang, 'नाम कॉपी करें', 'Copy name')} style={[styles.secondary, { flex: 1, borderColor: colors.divider, borderRadius: radii.pill }]}>
                 <Text style={[styles.actionText, { color: colors.saffronDeep }]}>{contentByLang(lang, copied ? 'नाम कॉपी हो गया' : 'नाम कॉपी करें', copied ? 'Name copied' : 'Copy name')}</Text>
               </Pressable>
-              <Pressable onPress={onToggle} accessibilityRole="button" accessibilityState={{ selected: shortlisted }} accessibilityLabel={`${shortlisted ? 'Remove' : 'Add'} ${name.latin} ${shortlisted ? 'from' : 'to'} shortlist`} style={[styles.primary, { flex: 1, backgroundColor: colors.saffronDeep, borderRadius: radii.pill }]}>
+              <Pressable onPress={onToggle} accessibilityRole="button" accessibilityState={{ selected: shortlisted }} accessibilityLabel={namkaranShortlistLabel(lang, name, shortlisted)} style={[styles.primary, { flex: 1, backgroundColor: colors.saffronDeep, borderRadius: radii.pill }]}>
                 <Text style={[styles.actionText, { color: colors.onPrimary }]}>{contentByLang(lang, shortlisted ? 'हटाएँ' : '★ शॉर्टलिस्ट', shortlisted ? 'Remove' : '★ Shortlist')}</Text>
               </Pressable>
             </View>

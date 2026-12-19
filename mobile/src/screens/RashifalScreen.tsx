@@ -31,6 +31,7 @@ import { useKundali } from '@/panchang/useKundali';
 import { radii } from '@/theme/spacing';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, meaningByLang } from '@/utils/localize';
 import {
   meaningToken,
@@ -315,7 +316,7 @@ export default function RashifalScreen({ navigation, route }: Props) {
                     >
                       {isNatalSelection
                         ? activeName
-                          ? contentByLang(lang, `${activeName} की कुंडली से`, `From ${activeName}’s Kundali`)
+                          ? dynamicLabel(lang, `${activeName} की कुंडली से`, `From ${activeName}’s Kundali`, 'fromChart', activeName)
                           : contentByLang(lang, 'आपकी कुंडली से', 'From your Kundali')
                         : contentByLang(lang, 'चुनी हुई चन्द्र राशि', 'Selected Moon sign')}
                     </Text>
@@ -343,11 +344,11 @@ export default function RashifalScreen({ navigation, route }: Props) {
                     >
                       {isNatalSelection
                         ? activeName
-                          ? meaningByLang(
+                          ? dynamicLabel(
                             lang,
                             `${activeName} की जन्म चन्द्र राशि प्रतिदिन अपने-आप चुनी जाती है।`,
-                            `${activeName}’s natal Moon sign is selected automatically each day.`
-                          )
+                            `${activeName}’s natal Moon sign is selected automatically each day.`,
+                            'natal', activeName)
                           : meaningByLang(
                             lang,
                             'आपकी जन्म चन्द्र राशि प्रतिदिन अपने-आप चुनी जाती है।',
@@ -527,11 +528,11 @@ export default function RashifalScreen({ navigation, route }: Props) {
                       >
                         {isNatalSelection
                           ? activeName
-                            ? contentByLang(
+                            ? dynamicLabel(
                               lang,
                               `चन्द्र राशि · ${activeName} की कुंडली से`,
-                              `Moon sign · From ${activeName}’s Kundali`
-                            )
+                              `Moon sign · From ${activeName}’s Kundali`,
+                              'moonFrom', activeName)
                             : contentByLang(
                               lang,
                               'चन्द्र राशि · आपकी कुंडली से',
@@ -565,7 +566,9 @@ export default function RashifalScreen({ navigation, route }: Props) {
                       {personal && (
                         <View style={styles.personalPillRow}>
                           <View
-                            accessibilityLabel={`Personal reading from your Kundali. Tara bala ${personal.taraBala.nameEn}`}
+                            accessibilityLabel={lang === 'hi' || lang === 'en' ? `Personal reading from your Kundali. Tara bala ${personal.taraBala.nameEn}`
+                              : contentByLang(lang, 'व्यक्तिगत पाठ', 'Personal reading') + ' · ' + dynamicLabel(lang, `तारा बल · ${personal.taraBala.nameHi}`, `Tara bala · ${personal.taraBala.nameEn}`,
+                                'tara', contentByLang(lang, personal.taraBala.nameHi, personal.taraBala.nameEn))}
                             style={[
                               styles.personalPill,
                               {
@@ -587,11 +590,11 @@ export default function RashifalScreen({ navigation, route }: Props) {
                                 { color: colors.inkSoft },
                               ]}
                             >
-                              {contentByLang(
+                              {dynamicLabel(
                                 lang,
                                 `तारा बल · ${personal.taraBala.nameHi}`,
-                                `Tara bala · ${personal.taraBala.nameEn}`
-                              )}
+                                `Tara bala · ${personal.taraBala.nameEn}`,
+                                'tara', contentByLang(lang, personal.taraBala.nameHi, personal.taraBala.nameEn))}
                             </Text>
                           </View>
                           <View
@@ -630,7 +633,8 @@ export default function RashifalScreen({ navigation, route }: Props) {
                     <Pressable
                       testID="rashifal-summary-toggle"
                       accessibilityRole="button"
-                      accessibilityLabel="Favour, Pause and Reflect summary"
+                      accessibilityLabel={lang === 'hi' || lang === 'en' ? 'Favour, Pause and Reflect summary'
+                        : contentByLang(lang, 'जिसे स्थान दें · जहाँ ठहरें · चिंतन प्रश्न', 'Favour · Pause · Reflect')}
                       accessibilityState={{ expanded: summaryOpen }}
                       onPress={() => setSummaryOpen((open) => !open)}
                       style={{ minHeight: 44, padding: spacing.md, borderTopWidth: 1, borderTopColor: colors.divider }}

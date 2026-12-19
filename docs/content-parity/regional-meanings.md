@@ -53,13 +53,13 @@ regional meanings in the app untouched.
 These counts exclude the 580 passages already covered in the app data above.
 They cover the supplied meanings, including the 18 Bhagavatam selections.
 Commentary and standalone narratives have a separate review set below.
-Verses without a source gloss stay unchanged. Katha Vachan keeps its Hindi manuscript.
+Verses without a source gloss stay unchanged. Katha Vachan uses the separate chapter editions described below.
 
 ## Additional prose and captions
 
-The app data contains 400 more bilingual label pairs with 1,534 regional fields.
+The app data contains 626 bilingual pairs with 2,438 regional fields.
 These cover Gita chapter and theme titles, 111 festival titles, Aarti headings,
-comic speakers, navigation and other short labels. The 18 selected Bhagavatam
+comic speakers, navigation and 226 pairs for Sanatan Parichay. The 18 selected Bhagavatam
 commentaries add 72 more fields. Numbered captions require matching references
 in both editions and keep the source digit style. Recitation uses a separate path.
 
@@ -124,7 +124,7 @@ used Roman numerals. The compiler applies corrections in memory.
 The subsequent proofreading pass is stored in `regional-review/proofreading.json`.
 Each row identifies a part, row, language and paragraph, then the SHA-256 of
 the text after the decisions above, the prefix and suffix lengths to retain
-(in UTF-16 code units), and the replacement between them. These 2,265 edits
+(in UTF-16 code units), and the replacement between them. These 2,688 edits
 cover terminology, names, citations and mistranslated explanations across
 all four languages. They cannot clear any of the 200 original flags. The
 compiler checks the prior wording before applying each edit and includes
@@ -134,6 +134,15 @@ impermanence in the Gita Saar heading, verse meaning and commentary. The
 2.47 preview and Pitru sesame label also exercise the compiled edition.
 The 9.30 test checks single-minded devotion and guards against a reversed
 condition in Kannada.
+
+The seven-day Bhagavat Saptah comparison covered 50 title pairs (two per
+day and one per story) and 57 narration blocks in all four languages.
+The regional editions follow the short English narration structure, using
+the longer Hindi telling to resolve names, speakers and actions. The review
+changed 195 titles and 228 narration translations. The 21 recitations
+remain on the verse path. The production test compares the complete sequence
+for each story with the read-aloud script. It also checks examples from each
+day, including Gajendra’s trunk and Sudama’s flattened rice.
 Run `maestro test .maestro/regional-meaning-smoke.yaml` from `mobile/` on the
 installed app to verify all four 2.47 meanings with the Devanagari verse.
 
@@ -235,3 +244,37 @@ Script and fallback tests cannot establish accuracy or fluency.
   regional fields. Verify search, text and image shares, speech and method steps.
   Check compact iOS and Android screens, both reading sizes, larger system text,
   language changes, saved progress, offline reopening and Back on real builds.
+
+## Katha Vachan and dynamic interface text
+
+The 19 chapter files named `regional-NN.json` carry 93 stories in each of
+Gujarati, Kannada, Marathi and Telugu. Each story has three prose paragraphs
+and a passage note. The reader inserts the 22 quoted recitations directly
+from the unchanged Hindi manuscript. The chapter reference URLs in each editorial source block are removed by
+Metro. Neither those URLs nor translation models ship in the reader. Titles use exact source pairs so existing
+bookmarks and search previews can resolve the same wording.
+
+The prose drafts were produced locally using IndicTrans2. Story titles were
+written separately. The [review record](katha-vachan-regional-review.md)
+covers all 372 regional tellings, including titles, prose and references.
+Independent native-speaker review remains open. When editing the manuscript,
+update its matching regional entries and run the Katha Vachan data and reader suites.
+Exercise `.maestro/regional-katha-vachan.yaml` on device for the four reading
+journeys. Browser component screenshots do not establish native rendering.
+
+The positional templates in `mobile/src/utils/dynamicLabel.ts` operate on
+authored copy. Names, counts and dates are substituted in one pass, preserving
+literal input. The Kundali browser harness imports the same regional tables
+as the development app and runs all six languages in both reading sizes.
+
+## Sanatan Parichay
+
+Match the complete Hindi and English page before splitting it for display.
+The 226 pairs above supply 904 translations for the 39 pages and their
+supporting copy, including questions, answers, definitions, examples,
+legends, takeaways and links. Search preserves page indices. The illustrated
+second page retains the plate and scalable legend. The full explanation and
+the correct roster also go to narration and prose shares. Reading time uses
+the chosen language at 150 words per minute. Keep the two Dashavatara lists
+separate. Use `node --import tsx --test scripts/regional*.test.cjs` from
+`mobile/` to check the production edition and preview paths.

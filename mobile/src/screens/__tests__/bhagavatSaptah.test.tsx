@@ -24,6 +24,7 @@ import ListCard from '@/components/ListCard';
 import KathaVachanChaptersScreen from '../KathaVachanChaptersScreen';
 import ListingCard, { ListingScope } from '@/components/ListingCard';
 import ReaderPageCounter from '@/components/ReaderPageCounter';
+import ProseParagraph from '@/components/ProseParagraph';
 import SaptahStoryPage from '@/components/SaptahStoryPage';
 import { verseLinesByLang } from '@/utils/localize';
 import BhagavatamChaptersScreen from '../BhagavatamChaptersScreen';
@@ -49,7 +50,7 @@ test('all seven sittings retain their prose, inline recitations and canonical ta
   for (const story of stories) {
     expect(story.bodyHi).toEqual(story.blocks.flatMap(block => block.hi));
     expect(story.bodyEn.every(p => p.trim())).toBe(true);
-    for (const lang of ['hi', 'en', 'gu', 'kn'] as const) {
+    for (const lang of ['hi', 'en', 'gu', 'kn', 'mr', 'te'] as const) {
       const speech = buildVerseScript(toReadableVerse(story), lang, { readCommentary: false, readMeaning: false, maxChars: 1000 });
       expect(speech.length).toBeGreaterThan(0);
       expect(speech.every(chunk => chunk.text.length <= 1000)).toBe(true);
@@ -73,6 +74,29 @@ test('all seven sittings retain their prose, inline recitations and canonical ta
     const target = bhagavatamVerseTarget(ref)!;
     expect(getBhagavatamVerseReference(target.chapter, target.initialIndex)).toBe(ref);
   }
+});
+
+test.each([
+  ['hi', 'श्रीमद्भागवत ३.१३ और ३.१८–१९'],
+  ['en', 'Bhāgavatam 3.13 and 3.18–19'],
+  ['gu', 'શ્રીમદ્ભાગવત ૩.૧૩ અને ૩.૧૮–૧૯'],
+  ['kn', 'ಶ್ರೀಮದ್ಭಾಗವತ ೩.೧೩ ಮತ್ತು ೩.೧೮–೧೯'],
+  ['mr', 'श्रीमद्भागवत ३.१३ आणि ३.१८–१९'],
+  ['te', 'శ్రీమద్భాగవతం ౩.౧౩ మరియు ౩.౧౮–౧౯'],
+] as const)('the Saptah citation range keeps both locators in the %s script', async (lang, expected) => {
+  const story = storiesForDay(2)[0];
+  let tree!: TestRenderer.ReactTestRenderer;
+  try {
+    await act(async () => {
+      tree = TestRenderer.create(
+        <GitaLanguageProvider initialLang={lang}>
+          <SaptahStoryPage story={story} width={390} first finishLabel="Read day 3" onOpenVerse={jest.fn()} />
+        </GitaLanguageProvider>
+      );
+    });
+    expect(tree.root.findAllByType(ProseParagraph).at(-1)!.props.children).toBe(expected);
+    expect(story.rangeHi).toBe('३.१३ और ३.१८–१९');
+  } finally { if (tree) act(() => tree.unmount()); }
 });
 
 test('a saved prasang reopens at the same day and page through either return path', async () => {

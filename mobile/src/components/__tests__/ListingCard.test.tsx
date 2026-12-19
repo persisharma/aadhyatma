@@ -43,6 +43,24 @@ test('renders eyebrow, a two-line title, a one-line description and the count �
   expect(texts[2].props.numberOfLines).toBe(1);
 });
 
+test('a wrapping introduction keeps its entire collection name and a stable midpoint', () => {
+  mockLang = 'en';
+  const { tree, texts } = render({ testID: 'intro', eyebrow: 'Introduction 3', title: 'The reckoning of thirty-three',
+    wrapTitle: true, wrapDescription: true, description: 'Thirty-three deities', meta: '3 pages' });
+  expect(Object.assign({}, ...texts[0].props.style)).toMatchObject({ letterSpacing: 0, textTransform: 'none' });
+  expect(texts[2].props.numberOfLines).toBeUndefined();
+  expect(tree.root.findByProps({ testID: 'intro-chevron' }).props.accessible).toBe(false);
+});
+
+test.each([
+  ['gu', 'ખોલવા માટે ટૅપ કરો.'], ['kn', 'ತೆರೆಯಲು ಟ್ಯಾಪ್ ಮಾಡಿ.'],
+  ['mr', 'उघडण्यासाठी टॅप करा.'], ['te', 'తెరవడానికి నొక్కండి.'],
+])('the %s reading row announces its action in the selected language', (lang, action) => {
+  mockLang = lang;
+  const { host } = render({ title: 'T', meta: '1' });
+  expect(host.props.accessibilityLabel).toBe(`T. 1. ${action}`);
+});
+
 test('the description sizes from the listing token, never the 34pt reading line height', () => {
   const { typography } = require('@/theme/typography');
   const { texts } = render({ title: 'T', description: 'D', meta: '2 पृष्ठ' });
@@ -59,6 +77,7 @@ test('English uses the Latin sizes', () => {
 });
 
 test('accessibility label keeps the Maestro shape and progress is exposed as a value', () => {
+  mockLang = 'en';
   const { host, tree } = render({ testID: 'card', eyebrow: 'Reading 1', title: 'Karma and its consequences', meta: '2 pages', progress: 0.5 });
   expect(host.props.accessibilityLabel).toBe('Reading 1. Karma and its consequences. 2 pages. Tap to open.');
   expect(host.props.accessibilityValue).toEqual({ min: 0, max: 100, now: 50 });

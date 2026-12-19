@@ -7,17 +7,23 @@ const server=http.createServer((req,res)=>{const file=path.resolve(root,'.'+(req
  await new Promise(r=>server.listen(8772,'127.0.0.1',r));
  const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--no-sandbox']});
  const results=[];
- try{for(const lang of ['hi','en','gu','kn'])for(const size of ['M','L']){
+ try{for(const lang of ['hi','en','gu','kn','mr','te'])for(const size of ['M','L']){
   const width=size==='L'?320:390,page=await browser.newPage({viewport:{width,height:844}}),errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto(`http://127.0.0.1:8772/?lang=${lang}&size=${size}&width=${width}`,{waitUntil:'networkidle'});
   await page.evaluate(()=>document.fonts.ready);
   const amount=page.getByTestId('daan-entry-amount'),save=page.getByTestId('daan-entry-save');
+  const stamp={gu:'કારતક સુદ નોમ, બુધવાર',kn:'ಕಾರ್ತಿಕ ಶುಕ್ಲ ನವಮಿ, ಬುಧವಾರ',mr:'कार्तिक शुद्ध नवमी, बुधवार',te:'కార్తికం శుక్ల నవమి, బుధవారం'}[lang];
+  if(stamp && !(await page.getByTestId('daan-entry-tithi').textContent()).includes(stamp))errors.push('Untranslated tithi');
+  await amount.fill('1,00');await amount.blur();
+  await page.getByTestId('daan-amount-error').waitFor();
+  await save.click();
+  if(await amount.inputValue()!=='1,00'||!(await page.getByTestId('daan-amount-error').isVisible()))errors.push('Invalid grouping accepted');
   await amount.fill('500abc');await save.click();
   await page.getByTestId('daan-amount-error').waitFor();
   if(await amount.inputValue()!=='500abc')errors.push('Invalid draft lost');
   await page.screenshot({path:path.join(out,`${lang}-${size}-invalid.png`)});
-  await amount.fill(({hi:'₹१,०००.५०',gu:'₹૧,૦૦૦.૫૦',kn:'₹೧,೦೦೦.೫೦',en:'₹1,000.50'})[lang]);
+  await amount.fill(({hi:'₹१,०००.५०',gu:'₹૧,૦૦૦.૫૦',kn:'₹೧,೦೦೦.೫೦',mr:'₹१,०००.५०',te:'₹౧,౦౦౦.౫౦',en:'₹1,000.50'})[lang]);
   await page.getByTestId('daan-amount-preview').waitFor();
   await save.scrollIntoViewIfNeeded();
   await page.screenshot({path:path.join(out,`${lang}-${size}-valid.png`)});

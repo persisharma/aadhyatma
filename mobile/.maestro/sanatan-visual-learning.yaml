@@ -29,15 +29,30 @@ appId: com.prashantsharma.vedansh
 - assertVisible: { id: image-viewer }
 - tapOn: { id: image-viewer-zoom-in }
 - assertVisible: "Zoom 1.75×"
+- waitForAnimationToEnd
 - takeScreenshot: e2e-shots/sanatan-dikpal-viewer
 - tapOn: { id: image-viewer-close }
 - scrollUntilVisible:
     element: { id: sanatan-legend-dikpal, above: { id: tab-home } }
+    speed: 15
     direction: DOWN
     visibilityPercentage: 20
     timeout: 60000
+# The first legend row can already be above the viewport when the
+# last row appears. Recover it before checking both ends in order.
+- runFlow:
+    when:
+      visible: "Below · Vishnu"
+      notVisible: "North · Kubera"
+    commands:
+      - scrollUntilVisible:
+          element: { text: "North · Kubera", above: { id: tab-home } }
+          direction: UP
+          speed: 15
+          timeout: 30000
 - scrollUntilVisible:
     element: { text: "North · Kubera", above: { id: tab-home } }
+    speed: 15
     direction: DOWN
     timeout: 30000
 - scrollUntilVisible:
@@ -46,13 +61,16 @@ appId: com.prashantsharma.vedansh
     timeout: 30000
 - takeScreenshot: e2e-shots/sanatan-dikpal-legend
 - tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
+# iOS exposes the search field behind the fixed header at the old scroll
+# offset. Bring it below the language switch before typing the query.
 - scrollUntilVisible:
-    element: { id: sanatan-search, above: { id: tab-home } }
+    element: { id: sanatan-search, below: { id: lang-toggle-en }, above: { id: tab-home } }
     direction: UP
     timeout: 60000
 - tapOn: { id: sanatan-search }
 - inputText: Maitreyi
 - pressKey: Enter
+- assertVisible: { id: sanatan-search, text: Maitreyi }
 - runFlow:
     file: _sanatan-reveal-row.yaml
     env: { ROW_ID: "sanatan-collection-rishis" }

@@ -31,6 +31,7 @@ import { useKundali } from '@/panchang/useKundali';
 import { useJyotishNow } from '@/panchang/useJyotishNow';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, meaningByLang } from '@/utils/localize';
 import { withShareLinks } from '@/data/shareLinks';
 import {
@@ -95,6 +96,12 @@ export default function KundaliReportScreen({ navigation, route }: Props) {
       { includeGrahaReadings: __DEV__ || grahaReadingsApproved() }
     );
   }, [chart, city, now, profile]);
+
+  const regional = useMemo(() => {
+    if (!report || !chart || !profile || lang === 'hi' || lang === 'en') return;
+    const { regionalReport }: typeof import('@/utils/regionalReport') = require('@/utils/regionalReport');
+    return regionalReport(lang, chart, report, birthDateLabel(profile.date, DATE_LOCALES[lang]), now);
+  }, [chart, lang, now, profile, report]);
 
   const questionContext = route?.params?.prashnaContext;
   const questionReading = useMemo(() => chart && questionContext && isPurposeId(questionContext.purposeId)
@@ -286,7 +293,7 @@ export default function KundaliReportScreen({ navigation, route }: Props) {
           {report && chart && (
             <>
               <Text
-                accessibilityLabel={`As of ${report.asOfLabelEn}`}
+                accessibilityLabel={regional?.asOf ?? `As of ${report.asOfLabelEn}`}
                 style={[
                   styles.asOf,
                   {
@@ -295,11 +302,11 @@ export default function KundaliReportScreen({ navigation, route }: Props) {
                   },
                 ]}
               >
-                {meaningByLang(
+                {dynamicLabel(
                   lang,
                   `${report.asOfLabelHi} की स्थिति · पारम्परिक मार्गदर्शन, निश्चित भविष्यवाणी नहीं · हर खंड अपना आधार दिखाता है`,
-                  `As of ${report.asOfLabelEn} · traditional guidance, not a certain prediction · every section shows its basis`
-                )}
+                  `As of ${report.asOfLabelEn} · traditional guidance, not a certain prediction · every section shows its basis`,
+                  'guidance', regional?.date ?? contentByLang(lang, report.asOfLabelHi, report.asOfLabelEn))}
               </Text>
               <View
                 style={[
@@ -321,17 +328,18 @@ export default function KundaliReportScreen({ navigation, route }: Props) {
                     { color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily) },
                   ]}
                 >
-                  {meaningByLang(
+                  {dynamicLabel(
                     lang,
                     `ऊपर बीच का रंगीन खाना = पहला भाव (लग्न); बाकी भाव उल्टी घड़ी की दिशा में। छोटे अंक राशि हैं, भाव नहीं — यहाँ ${chart.lagnaRashiIndex + 1} यानी ${RASHI_NAMES_HI[chart.lagnaRashiIndex]}।`,
-                    `Top middle box (tinted) = 1st house, your Lagna; the other houses follow anticlockwise. The small numbers are signs, not houses — ${chart.lagnaRashiIndex + 1} here is ${RASHI_NAMES_EN[chart.lagnaRashiIndex]}.`
-                  )}
+                    `Top middle box (tinted) = 1st house, your Lagna; the other houses follow anticlockwise. The small numbers are signs, not houses — ${chart.lagnaRashiIndex + 1} here is ${RASHI_NAMES_EN[chart.lagnaRashiIndex]}.`,
+                    'lagna', chart.lagnaRashiIndex + 1, contentByLang(lang, RASHI_NAMES_HI[chart.lagnaRashiIndex], RASHI_NAMES_EN[chart.lagnaRashiIndex]))}
                 </Text>
               </View>
               {report.sections.map((section) => (
                 <ReportSectionCard
                   key={section.id}
                   section={section}
+                  copy={section.grahaCards ? undefined : regional?.section(section)}
                   lang={lang}
                   colors={colors}
                   typography={typography}
@@ -380,6 +388,7 @@ export default function KundaliReportScreen({ navigation, route }: Props) {
 
 function ReportSectionCard({
   section,
+  copy,
   lang,
   colors,
   typography,
@@ -388,6 +397,7 @@ function ReportSectionCard({
   onLearnGraha,
 }: {
   section: KundaliReportSection;
+  copy?: import('@/utils/regionalReport').RegionalSection;
   lang: Lang;
   colors: any;
   typography: any;
@@ -403,7 +413,7 @@ function ReportSectionCard({
       // The graha section is NOT one grouped element: each of its nine rows
       // must stay reachable (and tappable) on its own.
       accessible={!section.grahaCards}
-      accessibilityLabel={section.grahaCards ? undefined : [
+      accessibilityLabel={section.grahaCards ? undefined : copy?.spoken ?? [
         section.titleEn,
         ...section.facts.map((fact) => `${fact.labelEn}: ${fact.valueEn}`),
         ...section.bodyEn,
@@ -433,11 +443,11 @@ function ReportSectionCard({
           marginTop: 4,
         }}
       >
-        {contentByLang(lang, section.titleHi, section.titleEn)}
+        {copy?.title ?? contentByLang(lang, section.titleHi, section.titleEn)}
       </Text>
       {section.facts.length > 0 && !section.grahaCards && (
         <View style={styles.factList}>
-          {section.facts.map((factEntry) => (
+          {section.facts.map((factEntry, index) => (
             <View
               key={factEntry.id}
               style={[styles.factRow, { borderBottomColor: colors.divider }]}
@@ -450,7 +460,7 @@ function ReportSectionCard({
                   { color: colors.inkMuted },
                 ]}
               >
-                {contentByLang(lang, factEntry.labelHi, factEntry.labelEn)}
+                {copy?.facts[index]?.label ?? contentByLang(lang, factEntry.labelHi, factEntry.labelEn)}
               </Text>
               <Text
                 maxFontSizeMultiplier={1.25}
@@ -463,7 +473,7 @@ function ReportSectionCard({
                   lineHeight: 18,
                 }}
               >
-                {contentByLang(lang, factEntry.valueHi, factEntry.valueEn)}
+                {copy?.facts[index]?.value ?? contentByLang(lang, factEntry.valueHi, factEntry.valueEn)}
               </Text>
             </View>
           ))}
@@ -481,7 +491,7 @@ function ReportSectionCard({
             marginTop: index === 0 ? 8 : 6,
           }}
         >
-          {meaningByLang(lang, paragraphHi, section.bodyEn[index])}
+          {copy?.body[index] ?? meaningByLang(lang, paragraphHi, section.bodyEn[index])}
         </Text>
       ))}
       {section.grahaCards ? (
@@ -516,7 +526,8 @@ function ReportSectionCard({
           ]}
         >
           <Text style={[styles.practiceLinkText, { color: colors.saffronDeep }]}>
-            {contentByLang(lang, `${practice.nameHi} पढ़ें`, `Read ${practice.nameEn}`)} ›
+            {dynamicLabel(lang, `${practice.nameHi} पढ़ें`, `Read ${practice.nameEn}`,
+              'read', contentByLang(lang, practice.nameHi, practice.nameEn))} ›
           </Text>
         </Pressable>
       )}

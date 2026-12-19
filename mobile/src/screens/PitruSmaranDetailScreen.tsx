@@ -26,6 +26,7 @@ import {
 import { VARA_NAMES_EN, VARA_NAMES_HI } from '@/panchang/names';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang } from '@/utils/localize';
 import { scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 import type { MoreStackParamList, TabParamList } from '@/navigation/types';
@@ -100,11 +101,11 @@ export default function PitruSmaranDetailScreen({ navigation, route }: Props) {
     if (entry.tithiRule === 'sarvapitri') {
       return `${contentByLang(lang, 'सर्वपितृ अमावस्या', 'Sarvapitri Amavasya')} — ${dateLabel}`;
     }
-    const shraddha = contentByLang(
+    const shraddha = dynamicLabel(
       lang,
       `${tithiName(entry.tithiRule, 'hi')} श्राद्ध`,
-      `${tithiName(entry.tithiRule, 'en')} Shraddha`
-    );
+      `${tithiName(entry.tithiRule, 'en')} Shraddha`,
+      'shraddha', contentByLang(lang, tithiName(entry.tithiRule, 'hi'), tithiName(entry.tithiRule, 'en')));
     return `${shraddha} — ${dateLabel}`;
   };
 
@@ -186,7 +187,8 @@ export default function PitruSmaranDetailScreen({ navigation, route }: Props) {
               <View style={[styles.row, { backgroundColor: colors.parchmentSoft, borderColor: colors.divider, borderRadius: radii.md }]}>
                 <View style={styles.rowMain}>
                   <Text style={[styles.rowLabel, { color: colors.inkMuted }]}>
-                    {contentByLang(lang, `पितृ पक्ष ${solved.pakshaYear} में`, `IN PITRU PAKSHA ${solved.pakshaYear}`)}
+                    {dynamicLabel(lang, `पितृ पक्ष ${solved.pakshaYear} में`, `IN PITRU PAKSHA ${solved.pakshaYear}`,
+                      'duringPitru', solved.pakshaYear)}
                   </Text>
                   <Text style={{ fontFamily: bodyFont, fontSize: 14, color: colors.ink, marginTop: 2 }}>
                     {pakshaDayLabel()}

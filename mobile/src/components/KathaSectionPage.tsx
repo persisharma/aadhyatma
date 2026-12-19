@@ -5,6 +5,7 @@ import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
 import type { KathaContentSection } from '@/panchang/types';
 import { kathaTitle, kathaParagraphs } from '@/panchang/kathaLanguage';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang } from '@/utils/localize';
 import { scriptTitleFont, meaningToken, pillTextStyle } from '@/utils/langType';
 import ProseReadingCard from './ProseReadingCard';
@@ -37,7 +38,8 @@ export default function KathaSectionPage({ section, index, total, width, pillHi 
 
   const title = kathaTitle(lang, section);
   const body = kathaParagraphs(lang, section);
-  const pillText = contentByLang(lang, `${pillHi} · ${index + 1}/${total}`, `${pillEn} · ${index + 1}/${total}`);
+  const pillText = dynamicLabel(lang, `${pillHi} · ${index + 1}/${total}`, `${pillEn} · ${index + 1}/${total}`,
+    'progress', contentByLang(lang, pillHi, pillEn), index + 1, total);
 
   const meaning = meaningToken(lang, typography);
   const bodyStyle = {

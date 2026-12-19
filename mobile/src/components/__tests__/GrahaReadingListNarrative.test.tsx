@@ -38,12 +38,12 @@ function allText(tree: TestRenderer.ReactTestRenderer): string {
   return out.join(' ');
 }
 
-function render(node: React.ReactElement, dev: boolean) {
+function render(node: React.ReactElement, dev: boolean, lang: 'en' | 'gu' | 'kn' | 'mr' | 'te' = 'en') {
   const prev = (global as { __DEV__?: boolean }).__DEV__;
   (global as { __DEV__?: boolean }).__DEV__ = dev;
   let tree!: TestRenderer.ReactTestRenderer;
   act(() => {
-    tree = TestRenderer.create(<GitaLanguageProvider initialLang="en">{node}</GitaLanguageProvider>);
+    tree = TestRenderer.create(<GitaLanguageProvider initialLang={lang}>{node}</GitaLanguageProvider>);
   });
   (global as { __DEV__?: boolean }).__DEV__ = prev;
   return tree;
@@ -91,4 +91,17 @@ test('the upay mantra row opens the graha\'s beej mantra on the japam counter', 
   const chant = tree.root.find((node) => node.props?.accessibilityLabel === 'Chant Shani Beej Mantra on the mala');
   act(() => chant.props.onPress());
   assert.deepEqual(opened, ['shani-beej-mantra']);
+});
+
+test.each(['gu', 'kn', 'mr', 'te'] as const)('renders older card bullets and the original mantra in %s', lang => {
+  const { regionalGrahaBullets } = jest.requireActual<typeof import('@/utils/regionalGrahaBullets')>('@/utils/regionalGrahaBullets');
+  const older = { ...saturn, narrative: undefined };
+  const copy = regionalGrahaBullets(lang, older.graha, older.house, older.givesHi, older.givesEn, older.careHi, older.careEn)!;
+  const tree = render(<GrahaReadingList cards={[older]} introHi={[]} introEn={[]} lang={lang} onPractice={() => {}} />, false, lang);
+  act(() => tree.root.findByProps({ testID: 'graha-row-saturn' }).props.onPress());
+  const text = allText(tree);
+  for (const line of [...copy.gives, ...copy.care]) assert.ok(text.includes(line), line);
+  assert.ok(text.includes(older.upay.mantraHi));
+  assert.ok(text.includes('108'));
+  act(() => tree.unmount());
 });

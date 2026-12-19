@@ -8,17 +8,20 @@ import { GRAHA_BEEJ_JAPA_ID } from '@/data/japam/grahaBeej';
 import { library } from '@/data/texts';
 import { getCurrentDasha, RASHI_NAMES_EN, RASHI_NAMES_HI, type Graha, type KundaliChart } from '@/panchang/kundali';
 import { basisLabelEn, basisLabelHi, dignityOfPosition, signLordOf, signRelationOf } from '@/panchang/kundaliBasis';
-import { learningReadings, placementKind, readingParagraph, type PlacementKind } from '@/panchang/kundaliLearning';
+import { learningReadings, placementKind, type PlacementKind } from '@/panchang/kundaliLearning';
 import { dignityBucket } from '@/panchang/narrative/types';
 import { BHAVA_PLAIN, narrativeReadingsApproved } from '@/panchang/grahaReadingContent';
 import type { KundaliGrahaCard as Card, KundaliReportPracticeId } from '@/panchang/kundaliReportModel';
 import { fontFamilies } from '@/theme/typography';
-import { personLabel, type PersonProfile } from '@/panchang/birthProfiles';
+import type { PersonProfile } from '@/panchang/birthProfiles';
 import { scriptTitleFont, titleLeading } from '@/utils/langType';
 import { pick, verseLinesByLang } from '@/utils/localize';
+import { dynamicLabel } from '@/utils/dynamicLabel';
+import { birthDateText } from '@/utils/regionalCalendar';
+import { regionalGrahaBasis, regionalReason, regionalStrength } from '@/utils/regionalGrahaFacts';
 import AppIcon from './AppIcon';
 import KundaliArtwork from './KundaliArtwork';
-import { CalculationDetails, Relationship, useReadingUI } from './KundaliLearning';
+import { CalculationDetails, localizedReading, Relationship, useReadingUI } from './KundaliLearning';
 import { readingExamples } from './kundaliReadingExamples';
 import StoryIcon from './StoryIcon';
 
@@ -99,16 +102,16 @@ function Point({ ui, helps, title, text }: { ui: UI; helps: boolean; title: stri
   </View>;
 }
 
-function Highlights({ card, onWhy, onPractice, ui }: Actions & { card: ReturnType<typeof useCards>[number]; ui: UI }) {
+function Highlights({ card, onWhy, onPractice, ui, reading = localizedReading(ui, card) }: Actions & {
+  reading?: ReturnType<typeof localizedReading>; card: ReturnType<typeof useCards>[number]; ui: UI }) {
   const { m, lang } = ui;
   const { graha, house, rashiIndex } = card;
   const example = readingExamples[graha];
   const topic = BHAVA_PLAIN[house - 1];
-  const paragraph = readingParagraph(card);
   const short = example.house === house && example.bucket === card.bucket && card.narrative && narrativeReadingsApproved();
   const title = short ? m(example.titleHi, example.titleEn)
-    : m(topic.shortHi, topic.shortEn.charAt(0).toUpperCase() + topic.shortEn.slice(1));
-  const step = short ? m(example.stepHi, example.stepEn) : m(paragraph.careHi, paragraph.careEn);
+    : m(topic.shortHi, lang === 'en' ? topic.shortEn.charAt(0).toUpperCase() + topic.shortEn.slice(1) : topic.shortEn);
+  const step = short ? m(example.stepHi, example.stepEn) : reading.care;
   return <View testID={`kundali-reading-${graha}`} style={[s.panel, s.reading]}>
     <LinearGradient colors={['#F4DEB5', '#FFF3D7']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0.5 }} style={[s.row, s.topline]}>
       <KundaliArtwork name={graha} size={52} />
@@ -118,9 +121,9 @@ function Highlights({ card, onWhy, onPractice, ui }: Actions & { card: ReturnTyp
       </View>
     </LinearGradient>
     <View style={s.inset}>
-      <Point ui={ui} helps title={pick(lang, { hi: 'आपकी ताकत', en: 'What helps', gu: 'તમારી શક્તિ', kn: 'ನಿಮ್ಮ ಶಕ್ತಿ', mr: 'तुमची ताकद', te: 'మీ బలం' })} text={short ? m(example.helpHi, example.helpEn) : m(card.givesHi[0], card.givesEn[0])} />
+      <Point ui={ui} helps title={pick(lang, { hi: 'आपकी ताकत', en: 'What helps', gu: 'તમારી શક્તિ', kn: 'ನಿಮ್ಮ ಶಕ್ತಿ', mr: 'तुमची ताकद', te: 'మీ బలం' })} text={short ? m(example.helpHi, example.helpEn) : reading.helpPoint} />
       <View style={s.divider} />
-      <Point ui={ui} helps={false} title={pick(lang, { hi: 'कहाँ ध्यान दें', en: 'Where to take care', gu: 'ક્યાં ધ્યાન આપવું', kn: 'ಎಲ್ಲಿ ಗಮನ ಕೊಡಬೇಕು', mr: 'कुठे लक्ष द्यावे', te: 'ఎక్కడ శ్రద్ధ పెట్టాలి' })} text={short ? m(example.careHi, example.careEn) : m(card.careHi[0], card.careEn[0])} />
+      <Point ui={ui} helps={false} title={pick(lang, { hi: 'कहाँ ध्यान दें', en: 'Where to take care', gu: 'ક્યાં ધ્યાન આપવું', kn: 'ಎಲ್ಲಿ ಗಮನ ಕೊಡಬೇಕು', mr: 'कुठे लक्ष द्यावे', te: 'ఎక్కడ శ్రద్ధ పెట్టాలి' })} text={short ? m(example.careHi, example.careEn) : reading.carePoint} />
       <View style={s.step}>
         <Text style={ui.label}>{pick(lang, { hi: 'एक छोटा कदम', en: 'One thing to try', gu: 'એક નાનું પગલું', kn: 'ಒಂದು ಸಣ್ಣ ಹೆಜ್ಜೆ', mr: 'एक छोटे पाऊल', te: 'ఒక చిన్న అడుగు' })}</Text>
         <Text style={ui.body}>{step}</Text>
@@ -168,9 +171,9 @@ export function ReadingFocus({ chart, at, ...actions }: Context & Actions) {
         </Pressable>)}
     </View>
     {selected === 'dasha' && period && <Text style={ui.small}>
-      {name} {ui.c('महादशा', 'Mahadasha')}{period.antar && ` · ${ui.name(period.antar.lord)} ${ui.c('अन्तर्दशा', 'Antardasha')}`}. {ui.m(`यहाँ महादशा के स्वामी ${name} की जन्म स्थिति का अर्थ है।`, `This reads your birth ${name}, the lord of the current period.`)}
+      {name} {ui.c('महादशा', 'Mahadasha')}{period.antar && ` · ${ui.name(period.antar.lord)} ${ui.c('अन्तर्दशा', 'Antardasha')}`}. {dynamicLabel(lang, `यहाँ महादशा के स्वामी ${name} की जन्म स्थिति का अर्थ है।`, `This reads your birth ${name}, the lord of the current period.`, 'periodFocus', name)}
     </Text>}
-    {selected !== 'dasha' && !occupant && <Text style={ui.small}>{ui.m(`भाव ${house} खाली है। इसके स्वामी ${name} की स्थिति देखें।`, `House ${house} is empty. This reads its ruler, ${name}.`)}</Text>}
+    {selected !== 'dasha' && !occupant && <Text style={ui.small}>{dynamicLabel(lang, `भाव ${house} खाली है। इसके स्वामी ${name} की स्थिति देखें।`, `House ${house} is empty. This reads its ruler, ${name}.`, 'emptyFocus', house, name)}</Text>}
     <Highlights {...actions} card={card} ui={ui} />
     <Text style={ui.micro}>{ui.m('जन्म कुंडली के एक ग्रह पर आधारित पारम्परिक संकेत।', 'One placement from your birth chart. Traditional guidance for reflection.')}</Text>
   </View>;
@@ -203,17 +206,17 @@ export function GrahaDetail({ chart, at, graha, onReference, onBack, ...actions 
   const card = useCards({ chart, at }).find(c => c.graha === graha);
   const [open, setOpen] = useState(false);
   if (!card) return null;
-  const paragraph = readingParagraph(card);
+  const reading = localizedReading(ui, card);
   const name = ui.name(graha);
   return <View style={s.stack}>
     <Planet ui={ui} card={card} />
-    <Highlights {...actions} card={card} ui={ui} />
+    <Highlights {...actions} card={card} ui={ui} reading={reading} />
     <Pressable testID="kundali-reading-full" accessibilityRole="button" accessibilityState={{ expanded: open }} onPress={() => setOpen(v => !v)} style={s.link}>
       <Text style={ui.label}>{open ? '▾' : '▸'} {pick(lang, { hi: 'विस्तार से समझें', en: 'Read the full explanation', gu: 'વિગતવાર સમજો', kn: 'ಪೂರ್ಣ ವಿವರಣೆ ಓದಿ', mr: 'सविस्तर वाचा', te: 'పూర్తి వివరణ చదవండి' })}</Text>
     </Pressable>
     {open && <View style={s.stack}>
-      <Text style={ui.body}>{m(paragraph.hi, paragraph.en)}</Text>
-      <Text style={ui.small}>{m(paragraph.careHi, paragraph.careEn)}</Text>
+      <Text style={ui.body}>{reading.lead}</Text>
+      <Text style={ui.small}>{reading.care}</Text>
       <Text style={ui.small}>{m(card.meaningHi, card.meaningEn)}</Text>
       <Text style={ui.small}>{m(card.placeHi, card.placeEn)}</Text>
       <Relationship position={card.position} />
@@ -283,10 +286,10 @@ export function ChartPeopleSheet({ people, activeId, caption, onSelect, close, e
     <View style={s.panel}>
       {people.map((person, i) => {
         const selected = person.id === activeId;
-        const label = personLabel(person);
+        const label = person.name?.trim() || birthDateText(person.date, ui.lang);
         const detail = caption(person, !!person.name?.trim());
         return <Pressable key={person.id} accessibilityRole="button"
-          accessibilityLabel={`Choose ${label}`} accessibilityValue={{ text: detail }}
+          accessibilityLabel={dynamicLabel(ui.lang, `Choose ${label}`, `Choose ${label}`, 'chartPerson', label)} accessibilityValue={{ text: detail }}
           disabled={switching} accessibilityState={{ selected, disabled: switching }}
           style={({ pressed }) => [s.row, s.person, i > 0 && s.divider,
             (selected || pressed) && { backgroundColor: ui.colors.saffronTint }]}
@@ -317,7 +320,7 @@ export function ReadingReasons({ chart, at, graha, onGraha }: Selected & { onGra
   return <View style={s.stack}>
     <View style={[s.panel, s.hero]}><Planet card={card} ui={ui} /></View>
     <Text accessibilityRole="header" style={ui.title}>{pick(lang, { hi: 'राशि से क्या पता चलता है', en: 'What the sign tells us', gu: 'રાશિ શું કહે છે', kn: 'ರಾಶಿ ಏನು ಹೇಳುತ್ತದೆ', mr: 'राशी काय सांगते', te: 'రాశి ఏమి చెబుతుంది' })}</Text>
-    <Text style={ui.body}>{m(card.strengthHi, card.strengthEn)}</Text>
+    <Text style={ui.body}>{regionalStrength(lang, graha, card.rashiIndex, card.strengthHi, card.strengthEn) ?? m(card.strengthHi, card.strengthEn)}</Text>
     <Text style={[ui.micro, s.badge, s.care]}>{c(...kinds[card.kind])}</Text>
     <View style={[s.note, s[card.tone], card.tone === 'mixed' && { backgroundColor: '#F6E5C6' }]}>
       <Text style={[ui.value, { color: s[card.tone].color }]}>{c(card.toneLabelHi, card.toneLabelEn)}</Text>
@@ -326,7 +329,7 @@ export function ReadingReasons({ chart, at, graha, onGraha }: Selected & { onGra
     <Text accessibilityRole="header" style={ui.title}>{pick(lang, { hi: 'बाकी संकेतों का अर्थ', en: 'How it fits together', gu: 'બધા સંકેતોનો અર્થ', kn: 'ಇತರ ಸೂಚನೆಗಳ ಅರ್ಥ', mr: 'इतर संकेतांचा अर्थ', te: 'ఇతర సూచనల అర్థం' })}</Text>
     <View style={[s.panel, s.inset]}>
       {card.reasons.map((r, i) => <View key={r.id} style={i > 0 && s.divider}>
-        <Point ui={ui} helps={r.vote === 'supports'} title={r.vote === 'supports' ? support : attention} text={m(r.textHi, r.textEn)} />
+        <Point ui={ui} helps={r.vote === 'supports'} title={r.vote === 'supports' ? support : attention} text={regionalReason(lang, card, r) ?? m(r.textHi, r.textEn)} />
       </View>)}
       {!card.reasons.length && <Text style={[ui.small, s.empty]}>{m('यहाँ और कोई संकेत नहीं गिना गया है।', 'No additional factors are counted here.')}</Text>}
     </View>
@@ -339,7 +342,7 @@ export function ReadingReasons({ chart, at, graha, onGraha }: Selected & { onGra
     </Pressable>
     <Text style={ui.micro}>{c('निरयण देशान्तर', 'Sidereal longitude')} · {card.position.siderealLongitude.toFixed(6)}°</Text>
     <Text style={ui.label}>{c('आधार', 'Basis')}</Text>
-    {card.basis.map((node, i) => <Text key={i} style={ui.small}>{c(basisLabelHi(node), basisLabelEn(node))}</Text>)}
+    {card.basis.map((node, i) => <Text key={i} style={ui.small}>{regionalGrahaBasis(lang, node) ?? c(basisLabelHi(node), basisLabelEn(node))}</Text>)}
     {terms && <Sheet ui={ui} close={close} onAction={close}
       title={pick(lang, { hi: 'राशि बल समझें', en: 'Reading sign strength', gu: 'રાશિબળ સમજો', kn: 'ರಾಶಿಬಲ ತಿಳಿಯಿರಿ', mr: 'राशीबळ समजून घ्या', te: 'రాశి బలం తెలుసుకోండి' })}
       action={pick(lang, { hi: 'समझ गए', en: 'Done', gu: 'સમજાયું', kn: 'ಆಯಿತು', mr: 'समजले', te: 'అర్థమైంది' })}>

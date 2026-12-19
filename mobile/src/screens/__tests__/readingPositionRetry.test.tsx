@@ -76,8 +76,11 @@ test('recover the saved map in the open chapter, then persist the next swipe', a
   };
   const openBook = () => act(() => tree.root.findAllByType(LibraryCard)
     .find(card => card.props.entry.id === 'bhagavad-gita')!.props.onPress!());
-  const open = () => act(() => tree.root.findAllByType(ListingCard)
-    .find(card => card.props.testID === 'gita-chapter-2')!.props.onPress());
+  const open = () => {
+    expect(reads).toBe(3);
+    act(() => tree.root.findAllByType(ListingCard)
+      .find(card => card.props.testID === 'gita-chapter-2')!.props.onPress());
+  };
   const page = () => tree.root.findByType(ReaderPageCounter).props.current;
   const swipe = (index: number) => {
     const list = tree.root.findByType(FlatList);

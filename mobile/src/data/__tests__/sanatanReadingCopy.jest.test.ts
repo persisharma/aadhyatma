@@ -1,5 +1,14 @@
 import content from '../sanatan-parichay/content.json';
-import {getSanatanPageTitles, getSanatanTopics} from '../sanatan-parichay';
+import { paginateProse } from '@/utils/shareCardPages';
+import { regionalLabel } from '@/utils/regionalLabels';
+import { regionalText } from '@/utils/regionalProse';
+import { contentByLang } from '@/utils/localize';
+import { experiences } from '../sanatan-parichay/experience';
+import { getSanatanLegend } from '../sanatan-parichay/knowledge';
+import {
+  getSanatanPageTitles, getSanatanTopic, getSanatanTopics, readingMinutes,
+  sanatanNarration, searchSanatanMatches, type Pair,
+} from '../sanatan-parichay';
 
 // These are known leaked authoring instructions, not a word-count quality score.
 // Editorial/factual acceptance is a separate gate (RULEBOOK §11.18).
@@ -71,3 +80,107 @@ it('opens the thirty-three lesson with koti as "kinds, not crore" and a recorded
   // The honest limit stays in the lesson: the passage itself does not use the word.
   expect(topic.pages[2][1]).toContain('does not use the word koti');
 });
+
+it.each(['hi', 'en', 'gu', 'kn', 'mr', 'te'] as const)('%s keeps every lesson and individual page within the share limit', lang => {
+  const flat = (s: string) => s.trim().replace(/\s+/g, ' ');
+  for (const topic of getSanatanTopics()) {
+    const title = contentByLang(lang, ...topic.question);
+    const whole = sanatanNarration(topic, lang);
+    for (const texts of [whole, ...whole.map(page => [page])]) {
+      const blocks = texts.map(text => ({ kind: 'para' as const, text }));
+      const { pages, truncated, budgetDp } = paginateProse({ title, blocks, lang });
+      expect(truncated).toBe(false);
+      expect(pages.every(page => page.usedDp <= budgetDp)).toBe(true);
+      expect(flat(pages.flatMap(page => page.blocks.map(block => block.text)).join(' '))).toBe(flat(texts.join(' ')));
+    }
+  }
+});
+
+const scripts = { gu: /[અ-હ]/, kn: /[ಅ-ಹ]/, mr: /[अ-ह]/, te: /[అ-హ]/ };
+for (const lang of ['gu', 'kn', 'mr', 'te'] as const) {
+  it(`every ${lang} lesson, caption, definition, legend and link has an exact source pair`, () => {
+    const check = (pair: Pair) => {
+      const [hi, en] = pair;
+      const native = regionalLabel(lang, hi, en) ?? regionalText(lang, hi, en);
+      expect(native).toMatch(scripts[lang]);
+      expect(native).not.toMatch(editorialScaffolding);
+      expect(native).not.toMatch(/[a-zA-Z\uFFFD]/);
+      const numbers = (text: string) => text.match(/\d+(?:[.:]\d+)*/g)?.sort() ?? [];
+      expect(numbers(native!)).toEqual(numbers(hi));
+      expect(contentByLang(lang, hi, en)).toBe(native);
+      return native!;
+    };
+    for (const topic of getSanatanTopics()) {
+      const lesson = experiences[topic.id];
+      for (const pair of [topic.question, lesson.answer, lesson.takeaway]) check(pair);
+      for (const term of lesson.terms) {
+        check(term.name);
+        check(term.meaning);
+      }
+      for (const link of lesson.related) check(link.label);
+      for (const section of getSanatanLegend(topic.id)) {
+        if (section.heading) check(section.heading);
+        for (const row of section.rows) {
+          check(row.name);
+          if (row.detail) check(row.detail);
+        }
+      }
+      for (const pair of topic.pages) {
+        const native = check(pair);
+        expect(regionalText(lang, pair[0], pair[1] + ' revised')).toBeUndefined();
+        const paragraphs = native.split(/\n\s*\n/);
+        expect(paragraphs).toHaveLength(pair[0].split(/\n\s*\n/).length);
+        for (const paragraph of paragraphs) {
+          expect(paragraph).toMatch(scripts[lang]);
+          expect(paragraph).toMatch(/[।.!?][”"')\]]?$/);
+        }
+        const steps = (text: string) => text.match(/^\d+\. /gm) ?? [];
+        expect(steps(native)).toEqual(steps(pair[0]));
+      }
+    }
+  });
+
+  it(`${lang} search, page time and narration use the same complete texts`, () => {
+    const t = (pair: Pair) => contentByLang(lang, ...pair);
+    for (const topic of getSanatanTopics()) {
+      const lesson = experiences[topic.id];
+      const narration = sanatanNarration(topic, lang);
+      for (const field of [topic.question, ...lesson.terms.map(term => term.name)]) {
+        expect(searchSanatanMatches(t(field), t)).toContainEqual({ topic, page: 0 });
+      }
+      for (const [index, page] of topic.pages.entries()) {
+        expect(narration[index]).toContain(t(page));
+        const words = narration.slice(index).join(' ').trim().split(/\s+/).length;
+        expect(readingMinutes(topic, lang, index)).toBe(Math.ceil(words / 150));
+      }
+      expect(narration[0].startsWith(t(lesson.answer))).toBe(true);
+      for (const term of lesson.terms) expect(narration[0]).toContain(t(term.name) + ': ' + t(term.meaning));
+      expect(narration[2].endsWith(t(lesson.takeaway))).toBe(true);
+      for (const section of getSanatanLegend(topic.id)) {
+        if (section.heading) expect(narration[1]).toContain(t(section.heading));
+        if (topic.id === 'elements') continue; // Already taught in the prose.
+        for (const { name, detail } of section.rows) {
+          expect(narration[1]).toContain(t(name));
+          if (detail) expect(narration[1]).toContain(t(detail));
+        }
+      }
+    }
+  });
+}
+
+it.each([
+  ['gu', '‘પ્રકાર’ કે ‘વર્ગ’', '‘કોટિ’ શબ્દ આવતો નથી', 'ચૌદશ 14:15 સુધી', '108 મુક્તિકાની યાદી', 'ઉપરનો છેડો જમણી તરફ, જમણો નીચે, નીચેનો ડાબી તરફ અને ડાબો ઉપર', 'બિંદુ ન હોય એટલા માટે સ્વસ્તિક ખોટું બની જતું નથી'],
+  ['kn', '‘ಬಗೆ’ ಅಥವಾ ‘ವರ್ಗ’', '‘ಕೋಟಿ’ ಎಂಬ ಪದ ಬರುವುದಿಲ್ಲ', 'ಚತುರ್ದಶಿ 14:15 ರವರೆಗೆ', '108 ಎಂಬ ಸಂಖ್ಯೆ ಮುಕ್ತಿಕಾದ ಪಟ್ಟಿಗೆ', 'ಮೇಲಿನ ತುದಿಯನ್ನು ಬಲಕ್ಕೆ, ಬಲದ ತುದಿಯನ್ನು ಕೆಳಗೆ, ಕೆಳಗಿನ ತುದಿಯನ್ನು ಎಡಕ್ಕೆ ಮತ್ತು ಎಡದ ತುದಿಯನ್ನು ಮೇಲಕ್ಕೆ', 'ಚುಕ್ಕೆಗಳಿಲ್ಲ ಎಂಬ ಕಾರಣಕ್ಕೆ ಸ್ವಸ್ತಿಕ ತಪ್ಪಾಗುವುದಿಲ್ಲ'],
+  ['mr', '‘प्रकार’ किंवा ‘वर्ग’', '‘कोटी’ हा शब्द येत नाही', 'चतुर्दशी 14:15 पर्यंत', '108 ही मुक्तिकेच्या यादीशी', 'वरचं टोक उजवीकडे, उजवं खाली, खालचं डावीकडे आणि डावं वर', 'ठिपके नाहीत एवढ्यावरून स्वस्तिक चुकीचं ठरत नाही'],
+  ['te', '‘రకం’ లేదా ‘వర్గం’', '‘కోటి’ అనే పదం రాదు', 'చతుర్దశి 14:15 వరకు', '108 అనేది ముక్తికా జాబితాకు', 'పై చివరను కుడివైపుకు, కుడి చివరను కిందికి, కింది చివరను ఎడమవైపుకు, ఎడమ చివరను పైకి', 'చుక్కలు లేనంత మాత్రాన స్వస్తికం తప్పు కాదు'],
+] as const)('%s retains distinctions about koti, end time, the Muktika list and optional dots',
+  (lang, kinds, limit, until, muktika, bends, dots) => {
+    const page = (id: string, i: number) => contentByLang(lang, ...getSanatanTopic(id)!.pages[i]);
+    expect(page('thirty', 0).split('\n')[0]).toContain(kinds);
+    expect(page('thirty', 2)).toContain(limit);
+    expect(page('time', 2)).toContain(until);
+    expect(page('texts', 2)).toContain(muktika);
+    expect(page('symbols', 2)).toContain(bends);
+    expect(page('symbols', 2)).toContain(dots);
+  },
+);

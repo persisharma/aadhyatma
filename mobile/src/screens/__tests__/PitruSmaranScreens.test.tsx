@@ -157,11 +157,11 @@ function makeNav(): { navigate: jest.Mock; goBack: jest.Mock } {
   return { navigate: jest.fn(), goBack: jest.fn() };
 }
 
-function wrap(children: React.ReactNode) {
+function wrap(children: React.ReactNode, lang: import('@/data/gita/language').Lang) {
   return (
     <FontScaleProvider>
       <ThemeProvider>
-        <GitaLanguageProvider initialLang="hi">{children}</GitaLanguageProvider>
+        <GitaLanguageProvider initialLang={lang}>{children}</GitaLanguageProvider>
       </ThemeProvider>
     </FontScaleProvider>
   );
@@ -209,10 +209,10 @@ afterEach(() => {
   __resetSmaranSolvesForTests();
 });
 
-async function render(node: React.ReactElement): Promise<TestRenderer.ReactTestRenderer> {
+async function render(node: React.ReactElement, lang: import('@/data/gita/language').Lang = 'hi'): Promise<TestRenderer.ReactTestRenderer> {
   let tree!: TestRenderer.ReactTestRenderer;
   await act(async () => {
-    tree = TestRenderer.create(wrap(node));
+    tree = TestRenderer.create(wrap(node, lang));
   });
   trees.push(tree);
   await flush();
@@ -287,6 +287,37 @@ describe('PitruSmaranListScreen', () => {
 });
 
 describe('PitruSmaranEditScreen', () => {
+  const pickerCases = [
+    ['gu', 'દાદી', 'નાની', 'કારતક', 'પૂનમ', 'અમાસ'],
+    ['kn', 'ಅಪ್ಪನ ತಾಯಿ', 'ಅಮ್ಮನ ತಾಯಿ', 'ಕಾರ್ತಿಕ', 'ಹುಣ್ಣಿಮೆ', 'ಅಮಾವಾಸ್ಯೆ'],
+    ['mr', 'आजी (वडिलांकडची)', 'आजी (आईकडची)', 'कार्तिक', 'पौर्णिमा', 'अमावास्या'],
+    ['te', 'నానమ్మ', 'అమ్మమ్మ', 'కార్తికం', 'పౌర్ణమి', 'అమావాస్య'],
+  ] as const;
+
+  for (const [lang, paternal, maternal, month, fullMoon, newMoon] of pickerCases) {
+    test(`shows distinct relatives and changes the last tithi with the paksha in ${lang}`, async () => {
+      const tree = await render(
+        <PitruSmaranEditScreen navigation={makeNav() as never} route={{ key: 'e', name: 'PitruSmaranEdit', params: {} } as never} />,
+        lang,
+      );
+      for (const label of [paternal, maternal, month, fullMoon]) expect(allText(tree)).toContain(label);
+      const [relation, lunarMonth, paksha, tithi] = {
+        gu: ['સંબંધ', 'ચાંદ્ર માસ', 'પક્ષ · કૃષ્ણ', 'તિથિ'],
+        kn: ['ಸಂಬಂಧ', 'ಚಾಂದ್ರ ಮಾಸ', 'ಪಕ್ಷ · ಕೃಷ್ಣ', 'ತಿಥಿ'],
+        mr: ['नाते', 'चांद्रमास', 'पक्ष · कृष्ण', 'तिथी'],
+        te: ['సంబంధం', 'చాంద్రమాసం', 'పక్షం · కృష్ణ', 'తిథి'],
+      }[lang];
+      for (const relative of [paternal, maternal]) {
+        expect(byLabel(tree, relation + ' · ' + relative).findByType(Text).props.children).toBe(relative);
+      }
+      expect(byLabel(tree, lunarMonth + ' · ' + month).findByType(Text).props.children).toBe(month);
+      expect(byLabel(tree, tithi + ' · ' + fullMoon).findByType(Text).props.children).toBe(fullMoon);
+      act(() => { byLabel(tree, paksha).props.onPress(); });
+      expect(byLabel(tree, tithi + ' · ' + newMoon).findByType(Text).props.children).toBe(newMoon);
+      expect(allText(tree)).not.toContain(fullMoon);
+    });
+  }
+
   test('mode selector clearly bounds the active half and exposes radio semantics', async () => {
     const tree = await render(
       <PitruSmaranEditScreen navigation={makeNav() as never} route={{ key: 'e', name: 'PitruSmaranEdit', params: {} } as never} />

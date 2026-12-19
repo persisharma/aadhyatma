@@ -30,6 +30,7 @@ export default function CachedArtwork({ source, style, resizeMode = 'cover', fal
   visibleBundledSource.current = bundledSource;
   const request = bundledSource === null ? artworkRequest(source) : null;
   const url = request?.remoteUrl;
+  const lessonPlate = typeof source === 'object' && source?.kind === 'sanatan-lesson-art';
   const captureKey = url ?? (bundledSource !== null ? `bundled:${bundledSource}` : null);
   const [resolved, setResolved] = useState<{ url: string; uri: string } | null>(null);
   const [loadedUri, setLoadedUri] = useState<string | null>(null);
@@ -74,15 +75,19 @@ export default function CachedArtwork({ source, style, resizeMode = 'cover', fal
       scheduled = runWhenIdle(() => {
         scheduled = undefined;
         if (!active) return;
-        unsubscribe = subscribeBackgroundAsset(request, local => {
-          if (active) {
-            setResolved(local ? { url: request.remoteUrl, uri: local } : null);
-            if (!local) {
-              remoteFailed.current = true;
-              if (fallbackLoaded.current) captureDone.current?.();
-            }
+        const receive = (local: string | null) => {
+          if (!active) return;
+          setResolved(local ? { url: request.remoteUrl, uri: local } : null);
+          if (!local) {
+            remoteFailed.current = true;
+            if (fallbackLoaded.current) captureDone.current?.();
           }
-        });
+        };
+        // The lesson and its zoom viewer both need the painting while visible.
+        // On iOS the background session can fail before starting the request.
+        unsubscribe = lessonPlate
+          ? subscribeBackgroundAsset(request, receive, { foregroundIOS: true })
+          : subscribeBackgroundAsset(request, receive);
       });
     };
     if (!navigation || navigation.isFocused()) start();
@@ -91,7 +96,7 @@ export default function CachedArtwork({ source, style, resizeMode = 'cover', fal
     return () => { stop(); removeFocus?.(); removeBlur?.(); };
     // Manifest descriptors are stable by URL, independent of JSX object identity.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [url, navigation]);
+  }, [url, navigation, lessonPlate]);
 
   return (
     <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={style}>

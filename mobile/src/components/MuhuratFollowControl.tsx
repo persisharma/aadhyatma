@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
-import { contentByLang, isRescriptLang } from '@/utils/localize';
+import { dynamicLabel } from '@/utils/dynamicLabel';
+import { contentByLang } from '@/utils/localize';
 import { scriptTitleFont } from '@/utils/langType';
 import VratReminderSheet, { type DayOfOption } from '@/components/VratReminderSheet';
 import {
@@ -14,7 +15,6 @@ import {
 import { clampDayOf, ADVANCE_HOUR } from '@/notifications/muhuratReminderPure';
 import { formatClock, formatRange } from '@/panchang/muhuratFormat';
 import { VARA_NAMES_EN, VARA_NAMES_HI } from '@/panchang/names';
-import { transliterateDevanagari } from '@/utils/transliterate';
 import type { OccasionId, MuhuratWindow } from '@/panchang/eventMuhurat';
 import type { Lang } from '@/data/gita/language';
 
@@ -44,8 +44,7 @@ export const MUHURAT_DAY_OF_OPTIONS: readonly DayOfOption[] = [
 function shortWeekday(d: Date, lang: Lang): string {
   const hi = VARA_NAMES_HI[d.getDay()];
   if (lang === 'en') return VARA_NAMES_EN[d.getDay()].slice(0, 3);
-  if (isRescriptLang(lang)) return transliterateDevanagari(hi, lang);
-  return hi;
+  return contentByLang(lang, hi, VARA_NAMES_EN[d.getDay()]);
 }
 
 export default function MuhuratFollowControl({
@@ -194,11 +193,11 @@ export default function MuhuratFollowControl({
         dayOfLabel={{ hi: 'मुहूर्त के दिन', en: 'On the day' }}
         footnote={
           bestWindow
-            ? contentByLang(
+            ? dynamicLabel(
                 lang,
                 `सूचना मुहूर्त से पहले ही आएगी — यहाँ मुहूर्त ${formatClock(bestWindow.start)} है।`,
-                `The notice always lands before the window — here it opens at ${formatClock(bestWindow.start)}.`
-              )
+                `The notice always lands before the window — here it opens at ${formatClock(bestWindow.start)}.`,
+              'notice', formatClock(bestWindow.start))
             : undefined
         }
       />

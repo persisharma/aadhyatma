@@ -24,6 +24,7 @@ import { useGitaLanguage } from '@/data/gita/language';
 import { getDaanKatha, getDaanOrg } from '@/data/daan';
 import type { DaanStackParamList } from '@/navigation/types';
 import { useTheme } from '@/theme/ThemeContext';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, meaningByLang, pick } from '@/utils/localize';
 import { scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 
@@ -199,11 +200,11 @@ export default function DaanDirectoryDetailScreen({ navigation, route }: Props) 
                 : contentByLang(lang, 'आधिकारिक वेबसाइट पर जा रहे हैं', 'Leaving for the official website')}
             </Text>
             <Text style={{ fontFamily: bodyFont, fontSize: 12.5, lineHeight: 19, color: colors.inkSoft, textAlign: 'center', marginTop: 6 }}>
-              {contentByLang(
+              {dynamicLabel(
                 lang,
                 `${officialHost} आपके ब्राउज़र में खुलेगा। यह ऐप न राशि लेता है, न पुष्टि कर सकता है, न कोई अंश पाता है।`,
-                `${officialHost} opens in your browser. This app takes no money, cannot confirm anything, and receives no share.`
-              )}
+                `${officialHost} opens in your browser. This app takes no money, cannot confirm anything, and receives no share.`,
+                'browser', officialHost)}
             </Text>
             <View style={[styles.actionRow, { marginTop: 12 }]}>
               <Pressable

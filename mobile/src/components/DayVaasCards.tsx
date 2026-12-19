@@ -5,7 +5,8 @@ import { StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
 import type { Lang } from '@/data/gita/language';
-import { contentByLang } from '@/utils/localize';
+import { dynamicLabel } from '@/utils/dynamicLabel';
+import { contentByLang, pick } from '@/utils/localize';
 import { scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 import { formatEndInstant } from '@/panchang/muhuratFormat';
 import {
@@ -57,19 +58,19 @@ export default function DayVaasCards({ p, lang }: { p: PanchangData; lang: Lang 
   // (ahead or to the right). Rendered as listed; the दिशा शूल overlap is not
   // reconciled here (see chandraVaasFavourableDirections' TODO).
   const [fav1, fav2] = chandraVaasFavourableDirections(v.chandra.value);
-  const chandraChip = contentByLang(
+  const chandraChip = dynamicLabel(
     lang,
     `${DIRECTION_LABELS[fav1].hi}, ${DIRECTION_LABELS[fav2].hi} शुभ`,
     `${DIRECTION_LABELS[fav1].en}, ${DIRECTION_LABELS[fav2].en} favoured`,
-  );
+    'favoured', contentByLang(lang, DIRECTION_LABELS[fav1].hi, DIRECTION_LABELS[fav1].en), contentByLang(lang, DIRECTION_LABELS[fav2].hi, DIRECTION_LABELS[fav2].en));
 
   const agniLine =
     t.agni.element.endTime && t.agni.successor
-      ? contentByLang(
+      ? dynamicLabel(
           lang,
           `तक ${formatEndInstant(t.agni.element.endTime, p.date, lang)}, फिर ${t.agni.successor.nameHi}`,
           `till ${formatEndInstant(t.agni.element.endTime, p.date, lang)}, then ${t.agni.successor.nameEn}`,
-        )
+        'untilThen', formatEndInstant(t.agni.element.endTime, p.date, lang), contentByLang(lang, t.agni.successor.nameHi, t.agni.successor.nameEn))
       : contentByLang(lang, 'आज पूरे दिन', 'all day today');
 
   // Header row: the label, and the card's chip (when it has one) pushed to the
@@ -105,7 +106,8 @@ export default function DayVaasCards({ p, lang }: { p: PanchangData; lang: Lang 
         <PanchangDaySurface
           testID="vaas-surya-card"
           accessible
-          accessibilityLabel={contentByLang(lang, `सूर्य राशि ${p.sunRashi.nameHi}`, `Sun sign ${p.sunRashi.nameEn}`)}
+          accessibilityLabel={dynamicLabel(lang, `सूर्य राशि ${p.sunRashi.nameHi}`, `Sun sign ${p.sunRashi.nameEn}`,
+            'sunSign', contentByLang(lang, p.sunRashi.nameHi, p.sunRashi.nameEn))}
           style={card}
         >
           <Head icon="gayatri" text={contentByLang(lang, 'सूर्य', 'Sun')} />
@@ -115,20 +117,20 @@ export default function DayVaasCards({ p, lang }: { p: PanchangData; lang: Lang 
         <PanchangDaySurface
           testID="vaas-chandra-card"
           accessible
-          accessibilityLabel={contentByLang(
+          accessibilityLabel={dynamicLabel(
             lang,
             `चन्द्रमा ${p.moonRashi.nameHi} में, चन्द्र वास ${DIRECTION_LABELS[v.chandra.value].hi}; ${chandraChip}`,
             `Moon in ${p.moonRashi.nameEn}, Chandra vaas ${DIRECTION_LABELS[v.chandra.value].en}; ${chandraChip}`,
-          )}
+            'moonPlace', contentByLang(lang, p.moonRashi.nameHi, p.moonRashi.nameEn), contentByLang(lang, DIRECTION_LABELS[v.chandra.value].hi, DIRECTION_LABELS[v.chandra.value].en), chandraChip)}
           style={card}
         >
           <Head icon="chandra" text={contentByLang(lang, 'चन्द्रमा', 'Moon')} chip={{ text: chandraChip, bg: colors.goldChipBg, fg: colors.inkSoft }} />
           <Value>
-            {contentByLang(
+            {dynamicLabel(
               lang,
               `${p.moonRashi.nameHi} · ${DIRECTION_LABELS[v.chandra.value].hi}`,
               `${p.moonRashi.nameEn} · ${DIRECTION_LABELS[v.chandra.value].en}`,
-            )}
+              'pair', contentByLang(lang, p.moonRashi.nameHi, p.moonRashi.nameEn), contentByLang(lang, DIRECTION_LABELS[v.chandra.value].hi, DIRECTION_LABELS[v.chandra.value].en))}
           </Value>
           <Line_>{contentByLang(lang, 'चन्द्र वास', 'Chandra vaas')}</Line_>
         </PanchangDaySurface>
@@ -139,26 +141,26 @@ export default function DayVaasCards({ p, lang }: { p: PanchangData; lang: Lang 
           testID="vaas-shool-card"
           avoid
           accessible
-          accessibilityLabel={contentByLang(
+          accessibilityLabel={dynamicLabel(
             lang,
             `दिशा शूल ${t.dishaShool.element.nameHi}; ${vara} को इस दिशा की यात्रा टालें`,
             `Disha shool ${t.dishaShool.element.nameEn}; avoid travelling this way on ${vara}`,
-          )}
+            'avoidTravel', contentByLang(lang, t.dishaShool.element.nameHi, t.dishaShool.element.nameEn), vara)}
           style={card}
         >
           <Head icon="vastu-disha" text={contentByLang(lang, 'दिशा शूल', 'Disha Shool')} chip={{ text: contentByLang(lang, 'यात्रा टालें', 'avoid travel'), bg: colors.avoidChipBg, fg: colors.avoidDeep }} />
           <Value color={colors.avoidDeep}>{contentByLang(lang, t.dishaShool.element.nameHi, t.dishaShool.element.nameEn)}</Value>
-          <Line_>{contentByLang(lang, `${vara} — इस दिशा की`, `${vara} — this way`)}</Line_>
+          <Line_>{dynamicLabel(lang, `${vara} — इस दिशा की`, `${vara} — this way`, 'directionHint', vara)}</Line_>
         </PanchangDaySurface>
 
         <PanchangDaySurface
           testID="vaas-agni-card"
           accessible
-          accessibilityLabel={contentByLang(
+          accessibilityLabel={dynamicLabel(
             lang,
             `अग्नि वास ${t.agni.element.nameHi}; ${havanFavourable ? 'हवन शुभ' : 'हवन वर्जित'}`,
             `Agni vaas ${t.agni.element.nameEn}; ${havanFavourable ? 'havan favoured' : 'avoid havan'}`,
-          )}
+            'firePlace', contentByLang(lang, t.agni.element.nameHi, t.agni.element.nameEn), havanFavourable ? pick(lang, { hi: '', en: '', gu: 'હવન શુભ', kn: 'ಹವನ ಶುಭ', mr: 'हवन शुभ', te: 'హోమానికి శుభం' }) : pick(lang, { hi: '', en: '', gu: 'હવન ટાળો', kn: 'ಹವನ ತಪ್ಪಿಸಿ', mr: 'हवन टाळा', te: 'హోమం మానండి' }))}
           style={card}
         >
           <Head icon="agni-vaas" text={contentByLang(lang, 'अग्नि वास', 'Agni vaas')} chip={havanFavourable ? null : { text: contentByLang(lang, 'हवन वर्जित', 'avoid havan'), bg: colors.avoidChipBg, fg: colors.avoidDeep }} />

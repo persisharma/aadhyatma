@@ -5,6 +5,7 @@ import { useTheme } from '@/theme/ThemeContext';
 import { elevation } from '@/theme/elevation';
 import { fontFamilies } from '@/theme/typography';
 import { useGitaLanguage, type Lang } from '@/data/gita/language';
+import { pick } from '@/utils/localize';
 import { captionFont } from '@/utils/scriptFont';
 import { isLatinLang, meaningToken, pillTextStyle, titleFontByLang } from '@/utils/langType';
 import { coverRect } from '@/utils/coverRect';
@@ -23,8 +24,8 @@ import CachedArtwork from './CachedArtwork';
  *   115 = 4:5); `thumbnail` must fill it (absolute fill, cover-cropped).
  * - The standard title is the reading language only — the toggle above the list gives
  *   the other language. Never a second-language subtitle.
- * - `description` is optional and always one line; copy is written to fit, not
- *   truncated (RULEBOOK §3 budget).
+ * - `description` is a short phrase (RULEBOOK §3). Where the name of a
+ *   collection is required, let it grow with enlarged system text.
  * - `meta` is the unit count ("4 पृष्ठ"). Age, kind and other tags do not go
  *   on cards; shelf-wide facts belong in `ListingScope`.
  * - Vrat uses `observance` (78dp square) and `upcoming` (full-width banner)
@@ -46,6 +47,7 @@ type Props = ReadingActions & {
   wrapTitle?: boolean;
   eyebrow?: string;
   description?: string;
+  wrapDescription?: boolean;
   meta: React.ReactNode;
   secondary?: string;
   variant?: 'standard' | 'observance' | 'upcoming';
@@ -65,7 +67,7 @@ type Props = ReadingActions & {
   accessibilityLabel?: string;
 };
 
-export default function ListingCard({ testID, title, wrapTitle, eyebrow, description, meta, progress, thumbnail, fullHeightThumbnail, onPress, accessibilityLabel, accessibilityValue, footer, onLongPress, accessibilityActions, onAccessibilityAction, secondary, variant = 'standard', language, action, showChevron = true, actionCount = 1 }: Props) {
+export default function ListingCard({ testID, title, wrapTitle, eyebrow, description, wrapDescription, meta, progress, thumbnail, fullHeightThumbnail, onPress, accessibilityLabel, accessibilityValue, footer, onLongPress, accessibilityActions, onAccessibilityAction, secondary, variant = 'standard', language, action, showChevron = true, actionCount = 1 }: Props) {
   const { colors, radii, typography } = useTheme();
   const { lang: readingLang } = useGitaLanguage();
   const lang = language ?? readingLang;
@@ -79,9 +81,13 @@ export default function ListingCard({ testID, title, wrapTitle, eyebrow, descrip
   const body = latin ? typography.listingBodyLatin : typography.listingBody;
   const titleSize = latin ? typography.listingTitleLatin : typography.listingTitle;
   const eyebrowStyle = latin
-    ? pillTextStyle(lang, typography.sectionLabel)
+    ? { ...pillTextStyle(lang, typography.sectionLabel), ...(wrapDescription && { letterSpacing: 0, textTransform: 'none' as const }) }
     : { fontFamily: titleFontByLang(lang), ...typography.listingEyebrow };
-  const label = accessibilityLabel ?? `${eyebrow ? `${eyebrow}. ` : ''}${title}. ${typeof meta === 'string' ? meta : ''}. Tap to open.`;
+  const openLabel = pick(lang, {
+    hi: 'खोलने के लिए टैप करें।', en: 'Tap to open.', gu: 'ખોલવા માટે ટૅપ કરો.',
+    kn: 'ತೆರೆಯಲು ಟ್ಯಾಪ್ ಮಾಡಿ.', mr: 'उघडण्यासाठी टॅप करा.', te: 'తెరవడానికి నొక్కండి.',
+  });
+  const label = accessibilityLabel ?? `${eyebrow ? `${eyebrow}. ` : ''}${title}. ${typeof meta === 'string' ? meta : ''}. ${openLabel}`;
   const read = progress === undefined ? undefined : Math.min(1, Math.max(0, progress));
   // Reserve the two-line title baseline. Native text can still grow the row.
   const fullHeightMinimum = fullHeightArtwork && eyebrow && meta
@@ -110,7 +116,7 @@ export default function ListingCard({ testID, title, wrapTitle, eyebrow, descrip
         </Text>
         {secondary ? <Text style={{ ...typography.catalogBody, ...captionFont(secondary), color: colors.inkMuted }}>{secondary}</Text> : null}
         {description ? (
-          <Text numberOfLines={1} style={{ color: colors.inkSoft, fontFamily: bodyFont, ...body }}>
+          <Text numberOfLines={wrapDescription ? undefined : 1} style={{ color: colors.inkSoft, fontFamily: bodyFont, ...body }}>
             {description}
           </Text>
         ) : null}
@@ -122,7 +128,7 @@ export default function ListingCard({ testID, title, wrapTitle, eyebrow, descrip
           </View>
         )}
       </View>
-      {!upcoming && showChevron && <Text accessible={false} style={[styles.chev, observance && styles.observanceChevron, { color: colors.saffron }]}>›</Text>}
+      {!upcoming && showChevron && <Text testID={testID && `${testID}-chevron`} accessible={false} style={[styles.chev, observance && styles.observanceChevron, { color: colors.saffron }]}>›</Text>}
     </ListingCardFrame>
   );
 }

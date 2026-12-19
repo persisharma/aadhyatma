@@ -1,3 +1,4 @@
+import { regionalGrahaBullets } from '@/utils/regionalGrahaBullets';
 /**
  * The nine graha cards of the compiled report (RULEBOOK §14.7, design.md §78).
  *
@@ -11,6 +12,9 @@
  * sits behind its own toggle so the reading stays plain; it is always one tap
  * away (§14.3.1).
  */
+import { regionalKundaliControls } from '@/utils/regionalKundaliControls';
+import { regionalEmptyHouse, regionalReason, regionalStrength } from '@/utils/regionalGrahaFacts';
+import { regionalNarrative } from '@/utils/regionalNarrative';
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -22,7 +26,8 @@ import type { Graha } from '@/panchang/kundali';
 import type { KundaliEmptyHouses, KundaliGrahaCard, KundaliGrahaTone } from '@/panchang/kundaliReportModel';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
-import { contentByLang, meaningByLang } from '@/utils/localize';
+import { dynamicLabel } from '@/utils/dynamicLabel';
+import { contentByLang, meaningByLang, pick } from '@/utils/localize';
 import { pillTextStyle, scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 
 type Props = {
@@ -44,6 +49,7 @@ export default function GrahaReadingList({ cards, introHi, introEn, emptyHouses,
   // review is signed off; otherwise the approved legacy card stays (design.md §78).
   const showNarrative = __DEV__ || narrativeReadingsApproved();
   const [open, setOpen] = useState<ReadonlySet<Graha>>(() => new Set());
+  const spoken = regionalKundaliControls(lang);
   const [basisOpen, setBasisOpen] = useState<ReadonlySet<Graha>>(() => new Set());
   const [emptyBasisOpen, setEmptyBasisOpen] = useState(false);
 
@@ -68,7 +74,11 @@ export default function GrahaReadingList({ cards, introHi, introEn, emptyHouses,
         {meaningByLang(lang, 'किसी ग्रह को छूकर उसका पूरा विवेचन खोलें।', 'Tap a graha to open its full reading.')}
       </Text>
       {cards.map((card) => {
+        const name = contentByLang(lang, card.nameHi, card.nameEn);
         const expanded = open.has(card.graha);
+        const bullets = expanded && !(showNarrative && card.narrative)
+          ? regionalGrahaBullets(lang, card.graha, card.house, card.givesHi, card.givesEn, card.careHi, card.careEn)
+          : undefined;
         return (
           <View
             key={card.id}
@@ -78,9 +88,11 @@ export default function GrahaReadingList({ cards, introHi, introEn, emptyHouses,
               testID={`graha-row-${card.graha}`}
               onPress={() => setOpen((current) => toggle(current, card.graha))}
               accessibilityRole="button"
-              accessibilityLabel={`${card.nameEn} reading`}
+              accessibilityLabel={spoken?.reading(name) ?? `${card.nameEn} reading`}
               accessibilityState={{ expanded }}
-              accessibilityValue={{ text: `${card.placeEn}. ${card.toneLabelEn}` }}
+              accessibilityValue={{ text: spoken
+                ? meaningByLang(lang, card.placeHi, card.placeEn) + '. ' + contentByLang(lang, card.toneLabelHi, card.toneLabelEn)
+                : `${card.placeEn}. ${card.toneLabelEn}` }}
               style={({ pressed }) => [styles.row, pressed && { opacity: 0.7 }]}
             >
               <View style={styles.rowCopy}>
@@ -115,15 +127,14 @@ export default function GrahaReadingList({ cards, introHi, introEn, emptyHouses,
             {expanded && (
               <View testID={`graha-card-${card.graha}`} style={styles.body}>
                 {showNarrative && card.narrative ? (
-                  <NarrativeReading lang={lang} narrative={card.narrative} />
+                  <NarrativeReading lang={lang} card={card} narrative={card.narrative} />
                 ) : (
                 <>
                 <Label lang={lang} hi="इस ग्रह के बारे में" en="About this graha" />
-                <Bullets
-                  lang={lang}
-                  hi={[`${card.nameHi} — ${card.meaningHi}`, card.strengthHi, ...card.notesHi, card.karakaHi]}
-                  en={[`${card.nameEn} — ${card.meaningEn}`, card.strengthEn, ...card.notesEn, card.karakaEn]}
-                />
+                <Bullet lang={lang} hi={`${card.nameHi} — ${card.meaningHi}`} en={`${card.nameEn} — ${card.meaningEn}`} />
+                <Bullet lang={lang} hi={card.strengthHi} en={card.strengthEn}
+                  regional={regionalStrength(lang, card.graha, card.rashiIndex, card.strengthHi, card.strengthEn)} />
+                <Bullets lang={lang} hi={[...card.notesHi, card.karakaHi]} en={[...card.notesEn, card.karakaEn]} />
                 {card.maitri && (
                   <>
                     <Label lang={lang} hi="मित्र और शत्रु" en="Friends and enemies" />
@@ -150,6 +161,7 @@ export default function GrahaReadingList({ cards, introHi, introEn, emptyHouses,
                       lang={lang}
                       glyph={reason.vote === 'supports' ? '+' : '−'}
                       vote={reason.vote}
+                      regional={regionalReason(lang, card, reason)}
                       hi={reason.textHi}
                       en={reason.textEn}
                     />
@@ -158,9 +170,9 @@ export default function GrahaReadingList({ cards, introHi, introEn, emptyHouses,
                   <Bullets lang={lang} hi={[card.toneLineHi]} en={[card.toneLineEn]} />
                 )}
                 <Label lang={lang} hi="क्या देता है" en="What it gives" />
-                <Bullets lang={lang} hi={card.givesHi} en={card.givesEn} />
+                <Bullets lang={lang} hi={card.givesHi} en={card.givesEn} regional={bullets?.gives} />
                 <Label lang={lang} hi="कहाँ सावधानी रखें" en="Where to take care" />
-                <Bullets lang={lang} hi={card.careHi} en={card.careEn} />
+                <Bullets lang={lang} hi={card.careHi} en={card.careEn} regional={bullets?.care} />
                 {card.rulesEn.length > 0 && (
                   <>
                     <Label lang={lang} hi="आपके लग्न के लिए इन भावों का स्वामी भी" en="For your Lagna it also rules" />
@@ -184,11 +196,12 @@ export default function GrahaReadingList({ cards, introHi, introEn, emptyHouses,
                     testID={`graha-learn-${card.graha}`}
                     onPress={() => onLearnGraha(card.graha)}
                     accessibilityRole="button"
-                    accessibilityLabel={`Learn about ${card.nameEn}`}
+                    accessibilityLabel={spoken?.learn(name) ?? `Learn about ${card.nameEn}`}
                     style={({ pressed }) => [styles.learnLink, pressed && { opacity: 0.7 }]}
                   >
                     <Text style={[styles.learnLinkText, { color: colors.saffron }]}>
-                      {contentByLang(lang, `${card.nameHi} के बारे में जानें →`, `Know ${card.nameEn} →`)}
+                      {dynamicLabel(lang, `${card.nameHi} के बारे में जानें →`, `Know ${card.nameEn} →`,
+                        'learn', contentByLang(lang, card.nameHi, card.nameEn))}
                     </Text>
                   </Pressable>
                 )}
@@ -197,7 +210,7 @@ export default function GrahaReadingList({ cards, introHi, introEn, emptyHouses,
                   testID={`graha-basis-toggle-${card.graha}`}
                   onPress={() => setBasisOpen((current) => toggle(current, card.graha))}
                   accessibilityRole="button"
-                  accessibilityLabel={`${basisOpen.has(card.graha) ? 'Hide' : 'Show'} the basis for ${card.nameEn}`}
+                  accessibilityLabel={spoken?.basis(name, basisOpen.has(card.graha)) ?? `${basisOpen.has(card.graha) ? 'Hide' : 'Show'} the basis for ${card.nameEn}`}
                   accessibilityState={{ expanded: basisOpen.has(card.graha) }}
                   style={({ pressed }) => [styles.basisToggle, pressed && { opacity: 0.7 }]}
                 >
@@ -223,16 +236,14 @@ export default function GrahaReadingList({ cards, introHi, introEn, emptyHouses,
           <Label lang={lang} hi={emptyHouses.titleHi} en={emptyHouses.titleEn} />
           <Bullets lang={lang} hi={emptyHouses.introHi} en={emptyHouses.introEn} />
           <Label lang={lang} hi="आपकी कुंडली में" en="In your chart" />
-          <Bullets
-            lang={lang}
-            hi={emptyHouses.houses.map((entry) => entry.lineHi)}
-            en={emptyHouses.houses.map((entry) => entry.lineEn)}
-          />
+          {emptyHouses.houses.map(entry => (
+            <Bullet key={entry.house} lang={lang} hi={entry.lineHi} en={entry.lineEn} regional={regionalEmptyHouse(lang, entry)} />
+          ))}
           <Pressable
             testID="graha-empty-basis-toggle"
             onPress={() => setEmptyBasisOpen((current) => !current)}
             accessibilityRole="button"
-            accessibilityLabel={`${emptyBasisOpen ? 'Hide' : 'Show'} the basis for the empty houses`}
+            accessibilityLabel={spoken?.basis(spoken.empty, emptyBasisOpen) ?? `${emptyBasisOpen ? 'Hide' : 'Show'} the basis for the empty houses`}
             accessibilityState={{ expanded: emptyBasisOpen }}
             style={({ pressed }) => [styles.basisToggle, pressed && { opacity: 0.7 }]}
           >
@@ -290,11 +301,11 @@ function Label({ lang, hi, en }: { lang: Lang; hi: string; en: string }) {
   );
 }
 
-function Bullets({ lang, hi, en }: { lang: Lang; hi: readonly string[]; en: readonly string[] }) {
+function Bullets({ lang, hi, en, regional }: { regional?: readonly string[]; lang: Lang; hi: readonly string[]; en: readonly string[] }) {
   return (
     <>
       {en.map((textEn, index) => (
-        <Bullet key={`${index}-${textEn}`} lang={lang} hi={hi[index]} en={textEn} />
+        <Bullet key={`${index}-${textEn}`} lang={lang} hi={hi[index]} en={textEn} regional={regional?.[index]} />
       ))}
     </>
   );
@@ -302,6 +313,7 @@ function Bullets({ lang, hi, en }: { lang: Lang; hi: readonly string[]; en: read
 
 /** One bullet; a reason's glyph is + (helps) or − (asks for care), read aloud as words. */
 function Bullet({
+  regional,
   lang,
   hi,
   en,
@@ -311,17 +323,21 @@ function Bullet({
   lang: Lang;
   hi: string;
   en: string;
+  regional?: string;
   glyph?: string;
   vote?: 'supports' | 'cautions';
 }) {
   const { colors, typography } = useTheme();
-  const text = meaningByLang(lang, hi, en);
+  const text = regional ?? meaningByLang(lang, hi, en);
+  const cue = vote === 'supports'
+    ? pick(lang, { hi: 'सहायक', en: 'Helps', gu: 'સહાયક', kn: 'ಸಹಾಯಕ', mr: 'साहाय्यक', te: 'సహాయకం' })
+    : pick(lang, { hi: 'ध्यान दें', en: 'Asks for care', gu: 'ધ્યાન આપો', kn: 'ಗಮನ ಕೊಡಿ', mr: 'लक्ष द्या', te: 'శ్రద్ధ వహించండి' });
   const glyphColor = vote === 'cautions' ? colors.avoidDeep : vote === 'supports' ? colors.saffronDeep : colors.saffron;
   return (
     <View
       style={styles.bulletRow}
       accessible={vote !== undefined}
-      accessibilityLabel={vote === undefined ? undefined : `${vote === 'supports' ? 'Helps' : 'Asks for care'}: ${en}`}
+      accessibilityLabel={vote === undefined ? undefined : regional ? `${cue}. ${regional}` : `${vote === 'supports' ? 'Helps' : 'Asks for care'}: ${en}`}
     >
       <Text style={[styles.bulletGlyph, { color: glyphColor }]} accessibilityElementsHidden importantForAccessibility="no">
         {glyph}
@@ -346,7 +362,8 @@ function Bullet({
  * then one line to tend. Shown in place of the legacy bullet blocks; the upay
  * and the आधार chain still follow it (design.md §78).
  */
-function NarrativeReading({ lang, narrative }: { lang: Lang; narrative: NonNullable<KundaliGrahaCard['narrative']> }) {
+function NarrativeReading({ lang, card, narrative }: { lang: Lang; card: KundaliGrahaCard; narrative: NonNullable<KundaliGrahaCard['narrative']> }) {
+  const regional = regionalNarrative(lang, card, narrative.leadHi, narrative.leadEn);
   const { colors, typography, radii } = useTheme();
   return (
     <>
@@ -359,7 +376,7 @@ function NarrativeReading({ lang, narrative }: { lang: Lang; narrative: NonNulla
           lineHeight: 23,
         }}
       >
-        {contentByLang(lang, narrative.leadHi, narrative.leadEn)}
+        {regional?.lead ?? contentByLang(lang, narrative.leadHi, narrative.leadEn)}
       </Text>
       <View style={[styles.tendBox, { borderLeftColor: colors.saffron, backgroundColor: colors.saffronTint, borderRadius: radii.sm }]}>
         <Text
@@ -373,7 +390,7 @@ function NarrativeReading({ lang, narrative }: { lang: Lang; narrative: NonNulla
           <Text style={{ color: colors.saffronDeep, fontFamily: scriptBodyFont(lang, fontFamilies.interSemiBold) }}>
             {contentByLang(lang, 'एक बात का ध्यान: ', 'One thing to tend: ')}
           </Text>
-          {contentByLang(lang, narrative.tendHi, narrative.tendEn)}
+          {regional?.tend ?? contentByLang(lang, narrative.tendHi, narrative.tendEn)}
         </Text>
       </View>
     </>

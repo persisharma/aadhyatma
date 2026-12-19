@@ -11,6 +11,11 @@ import { ThemeProvider } from '@/theme/ThemeContext';
 import HomeJyotishRow from '@/components/home/HomeJyotishRow';
 import motif from '@assets/decorations/rashifal-motif/manifest.json';
 import HomeScreen from '../HomeScreen';
+import FeatureCard from '@/components/FeatureCard';
+import { regionalLabel } from '@/utils/regionalLabels';
+import { regionalText } from '@/utils/regionalProse';
+import { scriptBodyFont } from '@/utils/langType';
+import { fontFamilies } from '@/theme/typography';
 
 // Home's below-the-fold lazy children aren't part of the header contract.
 jest.mock('react', () => ({ ...jest.requireActual('react'), lazy: () => () => null }));
@@ -163,5 +168,44 @@ it('keeps all tools reachable with enlarged text and reflects roster changes wit
     expect(label()).toBe('कुंडली बनाएँ');
   } finally {
     act(() => page.unmount());
+  }
+});
+
+it.each(languages)('shows the title, explanation and action for every Explore more card in %s', async lang => {
+  jest.mocked(useNavigation).mockReturnValue({ navigate: jest.fn() });
+  let page!: TestRenderer.ReactTestRenderer;
+  await act(async () => {
+    page = TestRenderer.create(
+      <ThemeProvider>
+        <GitaLanguageProvider initialLang={lang}>
+          <HomeScreen navigation={{ navigate: jest.fn() } as unknown as HomeProps['navigation']} route={{ name: 'Home', key: 'home' }} />
+        </GitaLanguageProvider>
+      </ThemeProvider>
+    );
+  });
+  try {
+    const cards = page.root.findAllByType(FeatureCard).filter(card => card.props.testID?.startsWith('home-discover-'));
+    expect(cards).toHaveLength(9);
+    for (const card of cards) {
+      const { item } = card.props;
+      const elements = card.findAllByType(Text);
+      for (const field of ['title', 'desc', 'cta']) {
+        const hi = item[field + 'Hi'];
+        const en = item[field + 'En'];
+        const label = lang === 'hi' ? hi : lang === 'en' ? en
+          : regionalLabel(lang, hi, en) ?? regionalText(lang, hi, en);
+        if (!label) throw new Error(`Missing ${lang} translation for ${en}`);
+        const text = elements.find(element => element.props.children === label);
+        expect(text).toBeDefined();
+        if (field !== 'title' && lang !== 'en' && lang !== 'hi') {
+          expect(text!.props.numberOfLines).toBeUndefined();
+          const style = StyleSheet.flatten(text!.props.style);
+          expect(style.fontFamily).toBe(scriptBodyFont(lang, fontFamilies.devanagari));
+          expect(style.fontStyle).toBe('normal');
+        }
+      }
+    }
+  } finally {
+    await act(async () => page.unmount());
   }
 });

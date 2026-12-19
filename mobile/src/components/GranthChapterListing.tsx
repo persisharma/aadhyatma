@@ -5,14 +5,15 @@ import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
 import type { GitaChapterSummary } from '@/data/gita';
 import type { GitaReaderParams } from '@/navigation/types';
-import { contentByLang } from '@/utils/localize';
+import { dynamicLabel } from '@/utils/dynamicLabel';
+import { contentByLang, spokenLabel } from '@/utils/localize';
 import { titleFontByLang } from '@/utils/langType';
 import { useShare } from '@/utils/shareVerse';
 import { buildListingShare, type ListingShareItem } from '@/utils/listingShare';
 import { getSourceBackground } from '@/data/backgrounds';
 import { useReadCoverage } from '@/utils/readCoverageStore';
 import { useReadingProgress } from '@/contexts/ReadingProgressContext';
-import GranthProgressScope, { useGranthProgressScope } from './GranthProgressScope';
+import GranthProgressScope, { chapterProgressValue, useGranthProgressScope } from './GranthProgressScope';
 import ReaderHeader from './ReaderHeader';
 import FocusedLightStatusBar from './FocusedLightStatusBar';
 import ShareButton from './ShareButton';
@@ -85,13 +86,14 @@ function ReadingCard({ row, sourceId, onOpenChapter, selected }: Pick<BaseProps,
     : coverage.getChapterCoverage(sourceId, chapter)?.read ?? 0;
   const title = contentByLang(lang, row.titleHi, row.titleEn);
   const n = ref?.chapter ?? chapter;
-  const sequence = row.part ? contentByLang(lang, `भाग ${row.part}`, `Part ${row.part}`) : sarga
-    ? contentByLang(lang, `सर्ग ${sarga.number}`, `Sarga ${sarga.number}`)
-    : contentByLang(lang, `अध्याय ${n}`, `Chapter ${n}`);
+  const sequence = row.part ? dynamicLabel(lang, `भाग ${row.part}`, `Part ${row.part}`, 'part', row.part) : sarga
+    ? dynamicLabel(lang, `सर्ग ${sarga.number}`, `Sarga ${sarga.number}`, 'sarga', sarga.number)
+    : dynamicLabel(lang, `अध्याय ${n}`, `Chapter ${n}`, 'chapter', n);
   const tag = row.range ? `${sequence} · ${contentByLang(lang, row.range.hi, row.range.en)}` : sequence;
-  const reference = ref ? contentByLang(lang, `स्कन्ध ${ref.canto} · ${tag}`, `Canto ${ref.canto} · ${tag}`)
-    : sarga ? contentByLang(lang, `काण्ड ${chapter} · ${tag}`, `Kanda ${chapter} · ${tag}`) : tag;
-  const count = contentByLang(lang, row.part ? `${verseCount} पद` : `${verseCount} श्लोक`, `${verseCount} ${sarga ? 'shlokas' : 'verses'}`);
+  const reference = ref ? dynamicLabel(lang, `स्कन्ध ${ref.canto} · ${tag}`, `Canto ${ref.canto} · ${tag}`, 'canto', ref.canto, tag)
+    : sarga ? dynamicLabel(lang, `काण्ड ${chapter} · ${tag}`, `Kanda ${chapter} · ${tag}`, 'kandaTitle', chapter, tag) : tag;
+  const count = dynamicLabel(lang, row.part ? `${verseCount} पद` : `${verseCount} श्लोक`, `${verseCount} ${sarga ? 'shlokas' : 'verses'}`,
+    row.part ? 'padas' : 'verses', verseCount);
   const reset = () => scope?.askReset({
     sourceId, chapter, label: `${reference} · ${title}`, readCount: read,
     ...(sarga && { range: [start, end - 1] as const }),
@@ -102,9 +104,9 @@ function ReadingCard({ row, sourceId, onOpenChapter, selected }: Pick<BaseProps,
       progress={read ? read / verseCount : undefined}
       footer={read === verseCount ? <AppIcon name="check" size={18} /> : undefined}
       accessibilityLabel={`${reference}. ${title}. ${count}. Tap to open.`}
-      accessibilityValue={read ? { text: read === verseCount ? 'Complete' : `${read} of ${verseCount} read` } : undefined}
+      accessibilityValue={chapterProgressValue(lang, read, verseCount)}
       onLongPress={read ? reset : undefined}
-      accessibilityActions={read ? [{ name: 'longpress', label: 'Reset progress' }] : undefined}
+      accessibilityActions={read ? [{ name: 'longpress', label: spokenLabel(lang, 'Reset progress', 'प्रगति रीसेट') }] : undefined}
       onAccessibilityAction={event => { if (read && event.nativeEvent.actionName === 'longpress') reset(); }}
       onPress={() => {
         const pin = getChapterProgress(sourceId, chapter)?.verseIndex;
@@ -119,6 +121,7 @@ function ReadingCard({ row, sourceId, onOpenChapter, selected }: Pick<BaseProps,
 function GroupCard({ item, sourceId, onPress }: { item: Group; sourceId: string; onPress: () => void }) {
   const coverage = useReadCoverage();
   const scope = useGranthProgressScope();
+  const { lang } = useGitaLanguage();
   const cov = item.kanda ? coverage.getChapterCoverage(sourceId, item.kanda) : null;
   const reset = () => {
     if (cov?.read) scope?.askReset({ sourceId, chapter: item.kanda, label: item.title, readCount: cov.read });
@@ -128,7 +131,8 @@ function GroupCard({ item, sourceId, onPress }: { item: Group; sourceId: string;
     thumbnail={<Thumbnail art={item.art} />}
     progress={cov?.read ? cov.read / cov.total : undefined}
     onLongPress={cov?.read ? reset : undefined}
-    accessibilityActions={cov?.read ? [{ name: 'longpress', label: 'Reset progress' }] : undefined}
+    accessibilityValue={cov ? chapterProgressValue(lang, cov.read, cov.total) : undefined}
+    accessibilityActions={cov?.read ? [{ name: 'longpress', label: spokenLabel(lang, 'Reset progress', 'प्रगति रीसेट') }] : undefined}
     onAccessibilityAction={event => { if (event.nativeEvent.actionName === 'longpress') reset(); }}
     onPress={onPress} />;
 }
@@ -149,7 +153,7 @@ export default function GranthChapterListing(props: Props) {
   const listStyle = { paddingHorizontal: spacing.readingGutter, gap: spacing.md, paddingBottom: 40 };
   const summary = selected ? contentByLang(lang, 'भावार्थ सहित चयनित पाठ', 'Selected readings with meanings')
     : props.groups && current ? `${current.kanda || current.showTitleInPicker ? current.label : props.scope} · ${current.count}`
-    : contentByLang(lang, `${rows.length} अध्याय`, `${rows.length} chapters`);
+    : dynamicLabel(lang, `${rows.length} अध्याय`, `${rows.length} chapters`, 'chapters', rows.length);
   const shareIndex = () => share(buildListingShare({
     sourceId, titleHi, titleEn, background: getSourceBackground(sourceId),
     items: props.groups ? props.shareItems : rows.map(row => ({

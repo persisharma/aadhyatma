@@ -14,8 +14,8 @@ import { formatClock, formatRange } from '@/panchang/muhuratFormat';
 import { useMuhuratFollows } from '@/contexts/MuhuratFollowContext';
 import { useNextFollowedMuhurat } from '@/panchang/useMuhuratFinder';
 import { PAKSHA_NAMES_HI, PAKSHA_NAMES_EN, VARA_NAMES_EN, VARA_NAMES_HI } from '@/panchang/names';
-import { transliterateDevanagari } from '@/utils/transliterate';
-import { contentByLang, isDevanagariLang } from '@/utils/localize';
+import { dynamicLabel } from '@/utils/dynamicLabel';
+import { contentByLang } from '@/utils/localize';
 import { pillTextStyle, scriptTitleFont, eyebrowTextStyle } from '@/utils/langType';
 import { useCivilToday } from '@/panchang/useCivilToday';
 import { isPreDawn, tonightTitle } from '@/panchang/preDawn';
@@ -211,11 +211,11 @@ export default function TodayStrip() {
     lang === 'en' ? fontFamilies.latinBold : scriptTitleFont(lang, fontFamilies.devanagariBold);
   const liveTithi = panchang ? prevailingTithi(panchang, new Date()) : null;
   const headline = panchang && liveTithi
-    ? contentByLang(
+    ? dynamicLabel(
         lang,
         `${panchang.vara.nameHi} · ${PAKSHA_NAMES_HI[liveTithi.paksha]} ${liveTithi.nameHi}`,
-        `${panchang.vara.nameEn} · ${liveTithi.nameEn} (${PAKSHA_NAMES_EN[liveTithi.paksha]})`
-      )
+        `${panchang.vara.nameEn} · ${liveTithi.nameEn} (${PAKSHA_NAMES_EN[liveTithi.paksha]})`,
+      'tithi', contentByLang(lang, panchang.vara.nameHi, panchang.vara.nameEn), contentByLang(lang, PAKSHA_NAMES_HI[liveTithi.paksha], PAKSHA_NAMES_EN[liveTithi.paksha]), contentByLang(lang, liveTithi.nameHi, liveTithi.nameEn))
     : '—';
   // On festival days the same headline carries both labels. No weekday here:
   // the extra row would make the compact Home card taller.
@@ -246,9 +246,7 @@ export default function TodayStrip() {
       ? contentByLang(lang, 'आज', 'Today')
       : lang === 'en'
         ? VARA_NAMES_EN[d.getDay()].slice(0, 3)
-        : isDevanagariLang(lang)
-          ? wdHi
-          : transliterateDevanagari(wdHi, lang);
+        : contentByLang(lang, wdHi, VARA_NAMES_EN[d.getDay()]);
     return nextFollow.windowStart ? `${day} ${formatClock(nextFollow.windowStart)}` : day;
   }, [nextFollow, today, lang]);
 

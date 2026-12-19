@@ -97,7 +97,9 @@ import { getBhajan } from './bhajan';
 import { VIDHI_ENTRIES, type VidhiEntry } from './vidhi';
 import { getPurposeMeta } from './purposes';
 import { purposesForText } from './discoveryMeta';
-import { verseLinesByLang } from '../utils/localize';
+import type { Lang } from './gita/language';
+import { dynamicLabel } from '../utils/dynamicLabel';
+import { contentByLang, verseLinesByLang } from '../utils/localize';
 import { MatchRank, normalize, rankAny } from './searchNormalize';
 
 const CHALISA_IDS: readonly ChalisaId[] = [
@@ -139,6 +141,9 @@ export type SearchSectionEntry = {
   displayKn?: string;
   /** Optional small subtitle e.g. "40 चौपाई · अर्थ सहित". */
   subtitleHi: string;
+  /** Tools can supply their own secondary line in subtitleHi. */
+  subtitleEn?: string;
+  stepCount?: number;
   /** Single-glyph Devanagari thumbnail. */
   thumb: string;
   /** Normalized blob of every searchable field for this section. */
@@ -379,11 +384,26 @@ export function _resetSearchIndexForTest(source: SearchSnapshot | null = snapsho
   pending = null;
 }
 
+const regionalLanguages = ['gu', 'kn', 'mr', 'te'] as const;
+
+/** Search against the same spelling and detail line that the result will display. */
+export function searchSectionText(lang: Lang, entry: SearchSectionEntry) {
+  const nativeTitle = entry.sourceId.startsWith('tool:') && lang !== 'en' ? entry.displayHi
+    : lang === 'gu' ? entry.displayGu : lang === 'kn' ? entry.displayKn : undefined;
+  const title = nativeTitle ?? contentByLang(lang, entry.displayHi, entry.displayEn);
+  const detail = entry.subtitleEn ? contentByLang(lang, entry.subtitleHi, entry.subtitleEn) : entry.subtitleHi;
+  const n = entry.stepCount;
+  const subtitle = n == null ? detail : detail + ' · ' +
+    dynamicLabel(lang, `${n} चरण`, n === 1 ? '1 step' : `${n} steps`, 'stepCount', n);
+  return { title, subtitle };
+}
+
 function buildSectionEntries(): readonly SearchSectionEntry[] {
   // Vidhi rows ride the section group (PRD-19 Phase 2B): a vidhi is a
   // procedure, not a text, so it contributes a single openable row (no verse
   // entries). SearchScreen routes vidhi sourceIds to VidhiDetail.
-  return [...library.filter(entry => !entry.hidden).map((entry) => sectionEntry(entry)), ...VIDHI_ENTRIES.map(vidhiSectionEntry),
+  const sections: SearchSectionEntry[] = [
+    ...library.filter(entry => !entry.hidden).map(sectionEntry), ...VIDHI_ENTRIES.map(vidhiSectionEntry),
     ...getKathaLibrary().map((katha): SearchSectionEntry => {
       const fields = [katha.titleHi, katha.titleEn, 'कथा', 'Katha story'];
       if (katha.titleGu) fields.push(katha.titleGu);
@@ -392,20 +412,33 @@ function buildSectionEntries(): readonly SearchSectionEntry[] {
       const fieldsNorm = fields.map(normalize);
       return { type: 'section', id: `section:katha:${katha.id}`, sourceId: `katha:${katha.id}`,
         displayHi: katha.titleHi, displayEn: katha.titleEn, displayGu: katha.titleGu, displayKn: katha.titleKn,
-        subtitleHi: 'कथा संग्रह',
+        subtitleHi: 'कथा संग्रह', subtitleEn: 'Katha Library',
         thumb: 'क', norm: fieldsNorm.join(' '), fieldsNorm };
     }),
     ...readingLinks.map((link): SearchSectionEntry => {
       const fieldsNorm = [link.titleHi, link.titleEn, link.detailHi, link.detailEn].map(normalize);
       return { type: 'section', id: `section:${link.id}`, sourceId: link.id,
-        displayHi: link.titleHi, displayEn: link.titleEn, subtitleHi: link.detailHi,
+        displayHi: link.titleHi, displayEn: link.titleEn, subtitleHi: link.detailHi, subtitleEn: link.detailEn,
         thumb: '॥', norm: fieldsNorm.join(' '), fieldsNorm };
     }),
     { type: 'section', id: 'section:katha-library', sourceId: 'katha-library',
-      displayHi: 'कथा संग्रह', displayEn: 'Katha Library', subtitleHi: 'व्रत और पर्व की कथाएँ', thumb: '॥',
+      displayHi: 'कथा संग्रह', displayEn: 'Katha Library', subtitleHi: 'व्रत और पर्व की कथाएँ',
+      subtitleEn: 'Stories for fasts and festivals', thumb: '॥',
       norm: normalize('कथा संग्रह व्रत Katha Library vrat stories'),
       fieldsNorm: [normalize('कथा संग्रह व्रत'), normalize('Katha Library vrat stories')] },
   ];
+  // Compile only directory fields here. No reader bodies are needed before the
+  // first result, and the release snapshot stores the same normalized fields.
+  return sections.map(entry => {
+    const fields = new Set(entry.fieldsNorm);
+    for (const lang of ['hi', 'en', ...regionalLanguages] as const) {
+      const { title, subtitle } = searchSectionText(lang, entry);
+      fields.add(normalize(title));
+      fields.add(normalize(subtitle));
+    }
+    const fieldsNorm = [...fields];
+    return { ...entry, fieldsNorm, norm: fieldsNorm.join(' ') };
+  });
 }
 
 function vidhiSectionEntry(vidhi: VidhiEntry): SearchSectionEntry {
@@ -426,7 +459,9 @@ function vidhiSectionEntry(vidhi: VidhiEntry): SearchSectionEntry {
     sourceId: vidhi.id,
     displayHi: vidhi.titleHi,
     displayEn: vidhi.titleEn,
-    subtitleHi,
+    subtitleHi: personal ? 'स्मरण विधि' : 'पूजा विधि',
+    subtitleEn: personal ? 'Remembrance ritual' : 'Puja Vidhi',
+    stepCount: vidhi.steps.length,
     thumb: '॥',
     norm: fieldsNorm.join(' '),
     fieldsNorm,
@@ -454,6 +489,7 @@ function sectionEntry(entry: LibraryEntry): SearchSectionEntry {
     displayHi: entry.nameHi,
     displayEn: entry.nameEn,
     subtitleHi: entry.sub,
+    subtitleEn: entry.subEn,
     thumb: entry.thumb,
     norm: fieldsNorm.join(' '),
     fieldsNorm,
@@ -462,7 +498,7 @@ function sectionEntry(entry: LibraryEntry): SearchSectionEntry {
 
 function buildDeityEntries(): readonly SearchDeityEntry[] {
   return deities.map((d) => {
-    const fields = [d.nameHi, d.nameEn, d.id];
+    const fields = [d.nameHi, d.nameEn, d.id, ...regionalLanguages.map(lang => contentByLang(lang, d.nameHi, d.nameEn))];
     const fieldsNorm = fields.map(normalize);
     return {
       type: 'deity',
@@ -529,6 +565,10 @@ function* entryUnits(verses: SearchVerseEntry[], entry: LibraryEntry): Generator
           labelHi: `कथा ${group.firstStory + verseIndex}`, labelEn: `Katha ${group.firstStory + verseIndex}`,
           linesHi: [story.titleHi, ...story.bodyHi], linesEn: [],
           meaningHi: story.reference, meaningEn: '',
+          regional: [
+            ...(['gu', 'kn', 'mr', 'te'] as const).map(lang => contentByLang(lang, story.titleHi, story.titleHi)),
+            ...story.bodyGu, ...story.bodyKn, ...story.bodyMr, ...story.bodyTe, ...Object.values(story.references),
+          ],
         }));
         yield;
       }

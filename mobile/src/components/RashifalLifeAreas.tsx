@@ -31,7 +31,7 @@ export default function RashifalLifeAreas({ reading, lang }: { reading: Detailed
               <Pressable
                 testID={`rashifal-area-${area.id}`}
                 accessibilityRole="button"
-                accessibilityLabel={`${area.title.en} guidance`}
+                accessibilityLabel={lang === 'hi' || lang === 'en' ? `${area.title.en} guidance` : label(area.title)}
                 accessibilityState={{ expanded }}
                 onPress={() => { setOpen(expanded ? null : area.id); setBasis(null); }}
                 style={{ minHeight: 44, padding: spacing.md, flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}
@@ -53,7 +53,8 @@ export default function RashifalLifeAreas({ reading, lang }: { reading: Detailed
                   <Pressable
                     testID={`rashifal-basis-${area.id}`}
                     accessibilityRole="button"
-                    accessibilityLabel={`Basis for ${area.title.en}`}
+                    accessibilityLabel={lang === 'hi' || lang === 'en' ? `Basis for ${area.title.en}`
+                      : label(area.title) + ' · ' + contentByLang(lang, 'इस मार्गदर्शन का आधार', 'Why this guidance?')}
                     accessibilityState={{ expanded: showBasis }}
                     onPress={() => setBasis(showBasis ? null : area.id)}
                     style={{ minHeight: 44, justifyContent: 'center' }}

@@ -3,6 +3,8 @@ import { Clipboard, Pressable, Share } from 'react-native';
 import TestRenderer, { act } from 'react-test-renderer';
 import { ThemeProvider } from '@/theme/ThemeContext';
 import { ShareProvider, useShare, type ShareableProse, type ShareableVerse } from '@/utils/shareVerse';
+import { getSanatanTopic, sanatanNarration } from '@/data/sanatan-parichay';
+import { contentByLang } from '@/utils/localize';
 import { getKathaContent } from '@/panchang/kathaContent';
 import { vratKathaShareable } from '@/utils/shareContent';
 
@@ -299,6 +301,37 @@ describe('series share flow', () => {
     await settle();
     const { message } = rnShare.mock.calls[0][0] as { message: string };
     expect(message).toMatch(/^व्रत कथा · /);
+  });
+
+  test.each([
+    ['gu', 'Gujarati', 'પાનું', 'પાનાં'],
+    ['kn', 'Kannada', 'ಪುಟ', 'ಪುಟಗಳು'],
+    ['mr', 'Marathi', 'पान', 'पाने'],
+    ['te', 'Telugu', 'పేజీ', 'పేజీలు'],
+  ] as const)('%s card captions keep the translated title when adding page numbers and counts', async (lang, name, page, pages) => {
+    const topic = getSanatanTopic('dikpal')!;
+    const content: ShareableProse = {
+      ...SHORT, sectionNameHi: 'सनातन परिचय', sectionNameEn: 'Sanatan Parichay', sourceId: 'sanatan-dikpal',
+      scopes: [{
+        ...SHORT.scopes[0], headerHi: topic.title[0], headerEn: topic.title[1],
+        titleHi: topic.question[0], titleEn: topic.question[1],
+        blocks: topic.pages.map(([hi, en], i) => ({ kind: 'para', hi, en, [lang]: sanatanNarration(topic, lang)[i] })),
+      }],
+    };
+    const title = contentByLang(lang, ...topic.title);
+    for (const series of [false, true]) {
+      const tree = await open(content);
+      await act(async () => byLabel(tree, 'Card language: ' + name).props.onPress());
+      const total = pageButtons(tree).length;
+      expect(total).toBeGreaterThan(1);
+      if (!series) await act(async () => pageButtons(tree)[1].props.onPress());
+      await act(async () => byLabel(tree, series ? 'Share all pages' : 'Share to other apps').props.onPress());
+      await settle(series ? 1000 : 300);
+      const label = series ? total + ' ' + pages : page + ' 2/' + total;
+      const payload = (series ? mockShareFiles.mock.calls[0][1] : rnShare.mock.calls[0][0]) as { message: string };
+      expect(payload.message.split('\n')[0]).toBe(contentByLang(lang, 'सनातन परिचय', 'Sanatan Parichay') + ' · ' + title + ' · ' + label);
+      expect(payload.message.split('\n')[1]).toBe('"' + contentByLang(lang, ...topic.question) + '"');
+    }
   });
 
   test('switching scope re-paginates', async () => {

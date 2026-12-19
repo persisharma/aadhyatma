@@ -19,14 +19,8 @@ import {
   type LearningCopy,
 } from '@/data/gita-saar/experience';
 import { MAX_REFLECTION_LENGTH } from '@/data/gita-saar/learningStore';
-import {
-  contentByLang,
-  meaningByLang,
-  verseMeaningByLang,
-  meaningSourceLang,
-  pick,
-  verseLinesByLang,
-} from '@/utils/localize';
+import { dynamicLabel } from '@/utils/dynamicLabel';
+import { contentByLang, meaningByLang, verseMeaningByLang, meaningSourceLang, pick, verseLinesByLang } from '@/utils/localize';
 import {
   meaningToken,
   scriptTitleFont,
@@ -182,11 +176,11 @@ export default function GitaSaarVersePage({
             { color: colors.saffronDeep, marginTop: 5, marginBottom: 13 },
           ]}
         >
-          {contentByLang(
+          {dynamicLabel(
             lang,
             `श्लोक · ${verse.gitaChapter}.${verse.gitaVerse}`,
-            `Shloka · ${verse.gitaChapter}.${verse.gitaVerse}`
-          )}
+            `Shloka · ${verse.gitaChapter}.${verse.gitaVerse}`,
+            'chapterVerse', verse.gitaChapter, verse.gitaVerse)}
         </ProseParagraph>
         <ProseParagraph
           accessibilityRole="header"

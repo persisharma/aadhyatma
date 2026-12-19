@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage, type Lang } from '@/data/gita/language';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang } from '@/utils/localize';
 import { scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 import { fontFamilies } from '@/theme/typography';
@@ -142,7 +143,7 @@ export default function ChoghadiyaStrip({
           {nowIndex != null && shown != null && (
             <Text style={{ fontFamily: bodyFont, fontSize: 11, color: colors.inkMuted }}>
               {shown === nowIndex
-                ? contentByLang(lang, `अभी · ${pct}% बीता`, `now · ${pct}% gone`)
+                ? dynamicLabel(lang, `अभी · ${pct}% बीता`, `now · ${pct}% gone`, 'elapsed', pct)
                 : shown < nowIndex
                   ? contentByLang(lang, 'बीत चुका', 'passed')
                   : contentByLang(lang, 'आगे', 'later')}

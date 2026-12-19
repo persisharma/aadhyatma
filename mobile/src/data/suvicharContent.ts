@@ -2,6 +2,7 @@ import catalogue from './suvichar-content/catalogue.json';
 import originals from './suvichar-content/originals.json';
 import type { SuvicharDeity } from './suvichar';
 import type { Lang } from './gita/language';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang } from '@/utils/localize';
 import { suvicharDohaSources, suvicharDohaThoughts, suvicharDohasFor } from './doha/suvichar';
 import { LANG_VALUES } from '@/data/gita/langValues';
@@ -76,6 +77,7 @@ export function nextSuvicharThought(deity: SuvicharDeity, message: string, id?: 
 export function sourceForSuvichar(thought: SuvicharThought): SuvicharSource { return sources.get(thought.sourceId)!; }
 export function suvicharSourceLabel(thought: SuvicharThought, lang: Lang): string {
   const s = sourceForSuvichar(thought);
-  return contentByLang(lang, `${s.referenceHi} · ${s.modeHi}`, `${s.referenceEn} · ${s.modeEn}`);
+  return dynamicLabel(lang, `${s.referenceHi} · ${s.modeHi}`, `${s.referenceEn} · ${s.modeEn}`,
+    'pair', contentByLang(lang, s.referenceHi, s.referenceEn), contentByLang(lang, s.modeHi, s.modeEn));
 }
 

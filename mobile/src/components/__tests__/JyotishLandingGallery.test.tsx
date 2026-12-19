@@ -15,7 +15,7 @@ const actions = { onOpenKundali: jest.fn(), onOpenRashifal: jest.fn(), onOpenGun
 function render(node: React.ReactElement) { let tree!: ReactTestRenderer; act(() => { tree = create(node); }); return tree; }
 function press(tree: ReactTestRenderer, label: string) { act(() => tree.root.findByProps({ accessibilityLabel: label, accessibilityRole: 'button' }).props.onPress()); }
 beforeEach(() => { mockScale = 'M'; mockWidth = 390; mockSystemScale = 1; mockNamkaranVisible = true; jest.clearAllMocks(); });
-describe.each<Lang>(['hi', 'en', 'gu', 'kn'])('%s gallery', lang => {
+describe.each<Lang>(['hi', 'en', 'gu', 'kn', 'mr', 'te'])('%s gallery', lang => {
   test.each(['M', 'L'])('%s keeps full copy and all routes; education opens and closes', scale => {
     mockScale = scale;
     const tree = render(<Gallery {...actions} lang={lang} />);
@@ -25,6 +25,8 @@ describe.each<Lang>(['hi', 'en', 'gu', 'kn'])('%s gallery', lang => {
     expect(StyleSheet.flatten(first.props.style({ pressed: false })).width).toBe(scale === 'L' ? '100%' : '48.5%');
     press(tree, 'How Jyotish works');
     expect(tree.root.findByProps({ accessibilityViewIsModal: true })).toBeTruthy();
+    const matching = { hi: 'आठ कूटों', en: 'eight kootas', gu: 'આઠ કૂટ', kn: 'ಎಂಟು ಕೂಟ', mr: 'आठ कूट', te: 'ఎనిమిది కూటాల' };
+    expect(tree.root.findAllByType(Text).map(t => t.props.children).join(' ')).toContain(matching[lang]);
     press(tree, 'Close Jyotish explanation');
     expect(tree.root.findAllByProps({ accessibilityViewIsModal: true })).toHaveLength(0);
     act(() => tree.unmount());

@@ -1,6 +1,8 @@
 import content from './content.json';
 import {experiences} from './experience';
-import {knowledgeText} from './knowledge';
+import { localizedKnowledgeText } from './knowledge';
+import type { Lang } from '../gita/language';
+import { contentByLang } from '@/utils/localize';
 import { normalize } from '@/data/searchNormalize';
 import { toGujarati, toKannada, toTelugu } from '@/utils/transliterate';
 export type Pair = readonly [string,string];
@@ -39,38 +41,66 @@ const searchDocuments=topics.filter(t=>t.status==='published').map(topic=>{
   ...(page===0?(experiences[topic.id]?.terms??[]).flatMap(t=>[...t.name]):[]),
  ]))};
 });
-export function searchSanatanMatches(query:string):SearchMatch[]{
+export function searchSanatanMatches(query:string, display?: (pair: Pair) => string):SearchMatch[]{
  const q=normalize(query.trim());if(!q)return getSanatanTopics().map(topic=>({topic,page:0}));
  const words=q.split(/\s+/).filter(w=>w.length>1&&!['kyu','kyon','kya','hai','hain','why','what','is','are','the','in','of'].includes(w));
  const score=(fields:readonly string[])=>fields.reduce((n,k)=>Math.max(n,k===q?100:k.includes(q)?80:words.length&&words.every(w=>k.includes(w))?60:0),0);
  return searchDocuments.map(({topic,fields,pages})=>{
   let best=score(fields),page=0;
-  pages.forEach((p,i)=>{const value=score(p);if(value>best){best=value;page=i;}});
+  pages.forEach((p,i)=>{
+    const title = topic.pageTitles?.[i];
+    const value = score(display && title && title[0] !== title[1] ? [...p, normalize(display(title))] : p);
+    if(value>best){best=value;page=i;}
+  });
+  // Keep page-specific hits when they tie the visible title. The hub supplies
+  // its current labels without loading a regional edition at index creation.
+  if (display) {
+    const visible = [topic.name, topic.title, topic.question, ...experiences[topic.id].terms.map(term => term.name)];
+    const visibleScore = score(visible.map(pair => normalize(display(pair))));
+    if (visibleScore > best) { best = visibleScore; page = 0; }
+  }
   return {topic,page,score:best};
  }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).map(({topic,page})=>({topic,page}));
 }
 export function searchSanatanTopics(query:string):SanatanTopic[]{return searchSanatanMatches(query).map(x=>x.topic);}
-const narrated=new Map<string,readonly Pair[]>();
-/** Same definitions and complete rosters as the visible educational components. */
-export function getSanatanReadingPages(topic:SanatanTopic):readonly Pair[]{
- const cached=narrated.get(topic.id);if(cached)return cached;
- const experience=experiences[topic.id];
- const pages=topic.pages.map((p,i):Pair=>{
-  const supplement=knowledgeText(topic.id,i);
-  const terms=i===0&&experience?experience.terms.map(t=>[t.name[0]+': '+t.meaning[0],t.name[1]+': '+t.meaning[1]] as Pair):[];
-  const extra=[...(i===0&&experience?[experience.answer]:[]),p,...terms,...(supplement?[supplement]:[]),...(i===topic.pages.length-1&&experience?[experience.takeaway]:[])];
-  return [extra.map(x=>x[0]).join('\n\n'),extra.map(x=>x[1]).join('\n\n')];
- });narrated.set(topic.id,pages);return pages;
+// Translate the authored parts, never a synthetic page of joined text.
+// All six languages share the order for speech, auto-slide and sharing.
+export function sanatanNarration(topic: SanatanTopic, lang: Lang): readonly string[] {
+  const t = (pair: Pair) => contentByLang(lang, ...pair);
+  const lesson = experiences[topic.id];
+  return topic.pages.map((body, page) => {
+    const parts: string[] = [];
+    if (lesson && page === 0) parts.push(t(lesson.answer));
+    parts.push(t(body));
+    if (lesson && page === 0) {
+      for (const term of lesson.terms) parts.push(t(term.name) + ': ' + t(term.meaning));
+    }
+    const roster = localizedKnowledgeText(topic.id, page, lang);
+    if (roster) parts.push(roster);
+    if (lesson && page === topic.pages.length - 1) parts.push(t(lesson.takeaway));
+    return parts.join('\n\n');
+  });
+}
+
+const narrated = new Map<string, readonly Pair[]>();
+export function getSanatanReadingPages(topic: SanatanTopic): readonly Pair[] {
+  const cached = narrated.get(topic.id);
+  if (cached) return cached;
+  const hi = sanatanNarration(topic, 'hi');
+  const en = sanatanNarration(topic, 'en');
+  const pages = hi.map((text, page): Pair => [text, en[page]]);
+  narrated.set(topic.id, pages);
+  return pages;
 }
 export function validSanatanPage(id:string,page:number){const t=getSanatanTopic(id);return !!t&&Number.isInteger(page)&&page>=0&&page<t.pages.length;}
 
-// Approximate reading time, including the open page. Cache only the two authored texts.
+// Only the per-page counts need to survive a return to the hub.
 const wordCounts = new Map<string, number[]>();
-export function readingMinutes(topic: SanatanTopic, english: boolean, from = 0) {
-  const key = topic.id + (english ? ':en' : ':hi');
+export function readingMinutes(topic: SanatanTopic, lang: Lang, from = 0) {
+  const key = topic.id + ':' + lang;
   let counts = wordCounts.get(key);
   if (!counts) {
-    counts = getSanatanReadingPages(topic).map(pair => pair[english ? 1 : 0].trim().split(/\s+/).length);
+    counts = sanatanNarration(topic, lang).map(page => page.trim().split(/\s+/).length);
     wordCounts.set(key, counts);
   }
   return Math.max(1, Math.ceil(counts.slice(from).reduce((n, count) => n + count, 0) / 150));

@@ -1,3 +1,4 @@
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import React from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -45,14 +46,14 @@ export default function BhagavatSaptahDaysScreen({ navigation }: Props) {
             leading={<CardThumb><LibraryThumbnail source={saptahDayThumbnails[resumeDay] ?? saptahThumbnail} borderRadius={radii.md} /></CardThumb>}
             onPress={() => open(resumeDay, last.verseIndex)}>
             <CardSingleTitle titleHi="कथा जारी रखें" titleEn="Continue the katha"
-              meta={text(`दिन ${last.chapter} · प्रसंग ${last.verseIndex + 1}`, `Day ${last.chapter} · Story ${last.verseIndex + 1}`)} />
+              meta={dynamicLabel(lang, `दिन ${last.chapter} · प्रसंग ${last.verseIndex + 1}`, `Day ${last.chapter} · Story ${last.verseIndex + 1}`, 'storyDay', resumeDay, last.verseIndex + 1)} />
           </ListCard>
         )}
         {saptahDays.map(day => {
           const saved = getChapterProgress(SAPTAH_ID, day.day);
           return <ListingCard key={day.day} testID={`saptah-day-${day.day}`}
-            eyebrow={text(`दिन ${day.day}`, `Day ${day.day}`)}
-            title={text(day.listTitleHi, day.listTitleEn)} meta={text(`${day.count} प्रसंग`, `${day.count} stories`)}
+            eyebrow={dynamicLabel(lang, `दिन ${day.day}`, `Day ${day.day}`, 'day', day.day)}
+            title={text(day.listTitleHi, day.listTitleEn)} meta={dynamicLabel(lang, `${day.count} प्रसंग`, `${day.count} stories`, 'storyCount', day.count)}
             wrapTitle
             fullHeightThumbnail
             thumbnail={<LibraryThumbnail source={saptahDayThumbnails[day.day] ?? saptahThumbnail} />}

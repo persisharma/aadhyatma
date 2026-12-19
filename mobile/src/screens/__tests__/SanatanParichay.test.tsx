@@ -5,6 +5,8 @@ import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { FlatList, Modal, Text, TextInput } from 'react-native';
 import { GitaLanguageProvider, type Lang } from '@/data/gita/language';
 import { contentByLang } from '@/utils/localize';
+import { readerScript } from '@/readAloud/readerScript';
+import { prepareForSpeech } from '@/readAloud/pronounce';
 import { ShareProvider } from '@/utils/shareVerse';
 import { getSanatanTopics, getSanatanTopic, getSanatanReadingPages } from '@/data/sanatan-parichay';
 import SanatanParichayScreen from '../SanatanParichayScreen';
@@ -12,7 +14,7 @@ import SanatanReaderScreen from '../SanatanReaderScreen';
 import ExploreDiagram from '@/components/sanatan/ExploreDiagram';
 import ListingCard from '@/components/ListingCard';
 import BookmarkButton from '@/components/BookmarkButton';
-import { directions } from '@/data/sanatan-parichay/knowledge';
+import { directions, getSanatanLegend } from '@/data/sanatan-parichay/knowledge';
 import { experiences } from '@/data/sanatan-parichay/experience';
 import SwastikaGuide from '@/components/sanatan/SwastikaGuide';
 import { Path, Circle } from 'react-native-svg';
@@ -59,7 +61,7 @@ test('question search opens the exact lesson and keeps the query on Back', async
   expect(tree.root.findByType(TextInput).props.value).toBe('33 koti devta');
   act(() => tree.unmount());
 });
-test.each<Lang>(['hi','en','gu','kn'])('reader renders complete authored prose in %s and follows the visible page', async lang => {
+test.each<Lang>(['hi','en','gu','kn','mr','te'])('reader renders complete authored prose in %s and follows the visible page', async lang => {
   const topic = getSanatanTopic('symbols')!;
   const tree = await render(<SanatanReaderScreen navigation={navigation as unknown as ReaderProps['navigation']}
     route={{ key: 'lesson', name: 'SanatanReader', params: { topicId: topic.id, initialPage: 0 } }} />, lang);
@@ -107,7 +109,33 @@ test('finishing persists the final page and clears resume before returning', asy
 });
 
 
-for (const lang of ['hi', 'en', 'gu', 'kn'] as const) {
+function expectedShareBlocks(topic: ReturnType<typeof getSanatanTopics>[number]) {
+  const lesson = experiences[topic.id];
+  return getSanatanReadingPages(topic).map(([hi, en], page) => {
+    const native = (lang: Lang) => {
+      const t = (pair: readonly [string, string]) => contentByLang(lang, ...pair);
+      const parts = [t(topic.pages[page])];
+      if (page === 0) {
+        parts.unshift(t(lesson.answer));
+        for (const term of lesson.terms) parts.push(t(term.name) + ': ' + t(term.meaning));
+      }
+      if (page === 2) parts.push(t(lesson.takeaway));
+      return parts.join('\n\n');
+    };
+    return { kind: 'para', hi, en, gu: native('gu'), kn: native('kn'), mr: native('mr'), te: native('te') };
+  });
+}
+
+const hubScope = {
+  hi: '13 परिचय · चित्रों के साथ सरल उत्तर',
+  en: '13 introductions · simple answers with pictures',
+  gu: '13 પરિચય · ચિત્રો સાથે સરળ જવાબો',
+  kn: '13 ಪರಿಚಯಗಳು · ಚಿತ್ರಗಳೊಂದಿಗೆ ಸರಳ ಉತ್ತರಗಳು',
+  mr: '13 परिचय · चित्रांसह सोपी उत्तरे',
+  te: '13 పరిచయాలు · బొమ్మలతో సరళమైన సమాధానాలు',
+};
+
+for (const lang of ['hi', 'en', 'gu', 'kn', 'mr', 'te'] as const) {
   for (const factor of [1, 1.15]) {
     test(`${lang}/${factor}: the hub lists every lesson on the shared card and opens its reader`, async () => {
       mockReadingFactor = factor;
@@ -115,13 +143,14 @@ for (const lang of ['hi', 'en', 'gu', 'kn'] as const) {
         route={{ key: 'hub', name: 'SanatanParichay' }} />, lang);
       expect(tree.root.findAllByType(Modal)).toHaveLength(0);
       expect(text(tree)).not.toMatch(/Sources & context|स्रोत और सन्दर्भ|IMD Positional|Object 37397/);
-      expect(text(tree)).toContain(contentByLang(lang, '13 परिचय · चित्रों के साथ सरल उत्तर', '13 introductions · simple answers with pictures'));
+      expect(text(tree)).toContain(hubScope[lang]);
       expect(tree.root.findAllByType(ListingCard).filter(node => String(node.props.testID).startsWith('sanatan-collection-'))).toHaveLength(getSanatanTopics().length);
       for (const topic of getSanatanTopics()) {
         const row = tree.root.findAllByType(ListingCard).find(node => node.props.testID === `sanatan-collection-${topic.id}`)!;
         // RULEBOOK §3: the eyebrow is the sequence; the one-line description stays within 32 characters.
         expect(row.props.eyebrow).toBe(`${contentByLang(lang, 'परिचय', 'Introduction')} ${getSanatanTopics().indexOf(topic) + 1}`);
         expect(row.props.title).toBe(contentByLang(lang, ...topic.title));
+        expect(row.props.wrapDescription).toBe(true);
         expect(row.props.description).toBe(contentByLang(lang, ...topic.name));
         expect([...row.props.description].length).toBeLessThanOrEqual(32);
         expect(row.props.description).not.toMatch(/[.।]$/);
@@ -139,16 +168,33 @@ for (const lang of ['hi', 'en', 'gu', 'kn'] as const) {
     const tree = await render(<SanatanReaderScreen navigation={navigation as unknown as ReaderProps['navigation']}
       route={{ key: 'share', name: 'SanatanReader', params: { topicId: topic.id, initialPage: 0 } }} />, lang);
     expect(tree.root.findAllByType(Modal)).toHaveLength(0);
+    const [focus, next] = {
+      hi: ['एकाग्र होकर पढ़ें', 'अगला पृष्ठ'],
+      en: ['Focus mode', 'Next page'],
+      gu: ['એકાગ્રતાથી વાંચો', 'આગલું પાનું'],
+      kn: ['ಏಕಾಗ್ರತೆಯಿಂದ ಓದಿ', 'ಮುಂದಿನ ಪುಟ'],
+      mr: ['एकाग्रतेने वाचा', 'पुढील पान'],
+      te: ['ఏకాగ్రతతో చదవండి', 'తదుపరి పేజీ'],
+    }[lang];
+    expect(text(tree)).toContain(focus);
+    expect(byId(tree, 'sanatan-next').props.accessibilityLabel).toBe(next);
     const button = tree.root.findAll(n => n.props.accessibilityRole === 'button' && n.props.accessibilityLabel === contentByLang(lang, 'साझा करें', 'Share'))[0];
     await act(async () => button.props.onPress());
     const payload = share.mock.calls[0][0] as unknown as sharing.ShareableProse;
-    expect(payload.scopes[0].blocks).toEqual([{ kind: 'para', hi: getSanatanReadingPages(topic)[0][0], en: getSanatanReadingPages(topic)[0][1] }]);
-    expect(payload.scopes[1].blocks).toEqual(getSanatanReadingPages(topic).map(([hi, en]) => ({ kind: 'para', hi, en })));
+    const expected = expectedShareBlocks(topic);
+    expect(payload.scopes[0].blocks).toEqual([expected[0]]);
+    expect(payload.scopes[1].blocks).toEqual(expected);
+    expect(share.mock.calls[0][1]).toBe(lang);
+    const list = tree.root.findByType(FlatList);
+    expected.forEach((page, i) => {
+      const script = readerScript(list.props.data[i], lang, { readMeaning: false, readCommentary: false, maxChars: 4000 });
+      expect(script?.map(chunk => chunk.text).join(' ')).toBe(prepareForSpeech(page[lang], lang));
+    });
     act(() => tree.unmount());
   });
 }
 
-for (const lang of ['hi', 'en', 'gu', 'kn'] as const) {
+for (const lang of ['hi', 'en', 'gu', 'kn', 'mr', 'te'] as const) {
   for (const factor of [1, 1.15]) {
     test(`${lang}/${factor}: swastika drawing page has all three stages and shares complete instructions`, async () => {
       mockReadingFactor = factor;
@@ -167,13 +213,39 @@ for (const lang of ['hi', 'en', 'gu', 'kn'] as const) {
       await act(async () => button.props.onPress());
       const payload = share.mock.calls[0][0] as sharing.ShareableProse;
       expect(share.mock.calls[0][1]).toBe(lang);
-      expect(payload.scopes[0].blocks).toEqual([{ kind: 'para', hi: getSanatanReadingPages(topic)[2][0], en: getSanatanReadingPages(topic)[2][1] }]);
-      expect(payload.scopes[1].blocks).toHaveLength(3);
+      const expected = expectedShareBlocks(topic);
+      expect(payload.scopes[0].blocks).toEqual([expected[2]]);
+      expect(payload.scopes[1].blocks).toEqual(expected);
       act(() => tree.unmount());
     });
   }
 }
 
+
+test.each(['gu', 'kn', 'mr', 'te'] as const)('%s direction names and guardians survive the diagram, speech and both share scopes', async lang => {
+  const share = jest.fn(async (_content: sharing.ShareableContent, _lang: Lang) => {});
+  jest.spyOn(sharing, 'useShare').mockReturnValue({ share, dismiss: jest.fn(), busy: false });
+  const topic = getSanatanTopic('dikpal')!;
+  const tree = await render(<SanatanReaderScreen navigation={navigation as unknown as ReaderProps['navigation']}
+    route={{ key: 'directions', name: 'SanatanReader', params: { topicId: topic.id, initialPage: 1 } }} />, lang);
+  const item = tree.root.findByType(FlatList).props.data[1];
+  const speech = readerScript(item, lang, { readMeaning: false, readCommentary: false, maxChars: 4000 });
+  const button = tree.root.findAll(node => node.props.accessibilityLabel === contentByLang(lang, 'साझा करें', 'Share') && typeof node.props.onPress === 'function')[0];
+  await act(async () => button.props.onPress());
+  const payload = share.mock.calls[0][0] as sharing.ShareableProse;
+  const page = payload.scopes[0].blocks[0][lang]!;
+  expect(payload.scopes[1].blocks[1][lang]).toBe(page);
+  expect(page).toContain(contentByLang(lang, ...topic.pages[1]));
+  expect(speech?.map(chunk => chunk.text).join(' ')).toBe(prepareForSpeech(page, lang));
+  for (const { name, detail } of getSanatanLegend(topic.id)[0].rows) {
+    const direction = contentByLang(lang, ...name);
+    const guardian = contentByLang(lang, ...detail!);
+    expect(text(tree)).toContain(direction);
+    expect(text(tree)).toContain(guardian);
+    expect(page).toContain(direction + ' — ' + guardian);
+  }
+  act(() => tree.unmount());
+});
 
 test('drawing stages preserve four equal right-angle clockwise turns and add dots only at the end', async () => {
   const tree = await render(<SwastikaGuide mode="drawing" />);
@@ -204,15 +276,49 @@ test('drawing stages preserve four equal right-angle clockwise turns and add dot
   act(() => tree.unmount());
 });
 
-for (const lang of ['hi','en','gu','kn'] as const) {
+for (const lang of ['hi','en','gu','kn','mr','te'] as const) {
  test(`${lang}: the figure page renders its painted plate, caption and legend`,async()=>{
   const tree=await render(<ExploreDiagram topic={getSanatanTopic('dikpal')!}/>,lang);
   expect(byId(tree,'sanatan-plate-dikpal')).toBeDefined();
   expect(text(tree)).toContain(contentByLang(lang,...experiences.dikpal.answer));
   expect(tree.root.findAll(n=>n.props.testID==='sanatan-legend-dikpal').length).toBeGreaterThan(0);
-  for(const [direction,,guardian] of directions)expect(text(tree)).toContain(contentByLang(lang,direction,''));
+  for (const [direction, name, guardian, deity] of directions) {
+    expect(text(tree)).toContain(contentByLang(lang, direction, name));
+    expect(text(tree)).toContain(contentByLang(lang, guardian, deity));
+  }
   act(()=>tree.unmount());
  });
+}
+
+for (const [lang, empty, result] of [
+  ['gu', 'કોઈ પરિચય મળ્યો નથી. બીજો શબ્દ અજમાવો.', '1 પરિણામ · ગાર્ગીનો પ્રશ્ન'],
+  ['kn', 'ಯಾವ ಪರಿಚಯವೂ ಸಿಗಲಿಲ್ಲ. ಬೇರೆ ಪದ ಬಳಸಿ ನೋಡಿ.', '1 ಫಲಿತಾಂಶ · ಗಾರ್ಗಿಯ ಪ್ರಶ್ನೆ'],
+  ['mr', 'एकही परिचय सापडला नाही. दुसरा शब्द वापरून पाहा.', '1 निकाल · गार्गीचा प्रश्न'],
+  ['te', 'ఏ పరిచయమూ కనపడలేదు. మరో పదంతో వెతకండి.', '1 ఫలితం · గార్గి ప్రశ్న'],
+] as const) {
+  test(`${lang} shows the empty state and the selected page in the hub`, async () => {
+    const tree = await render(<SanatanParichayScreen navigation={navigation as unknown as HubProps['navigation']}
+      route={{ key: 'hub', name: 'SanatanParichay' }} />, lang);
+    expect(byId(tree, 'sanatan-filter-deities').props.accessibilityLabel).toBe(contentByLang(lang, 'देव और स्वरूप', 'Deities & forms'));
+    const input = tree.root.findByType(TextInput);
+    act(() => input.props.onChangeText('zzzz-no-match'));
+    expect(text(tree)).toContain(empty);
+    act(() => byId(tree, 'sanatan-reset').props.onPress());
+    expect(input.props.value).toBe('');
+    const visibleTitle = contentByLang(lang, ...getSanatanTopic('time')!.title);
+    act(() => input.props.onChangeText(visibleTitle));
+    expect(byId(tree, 'sanatan-collection-time')).toBeDefined();
+    const chapter = getSanatanTopic('rishis')!;
+    act(() => input.props.onChangeText(contentByLang(lang, ...chapter.pageTitles![2])));
+    act(() => byId(tree, 'sanatan-collection-rishis').props.onPress());
+    expect(navigation.navigate).toHaveBeenLastCalledWith('SanatanReader', { topicId: 'rishis', initialPage: 2 });
+    navigation.navigate.mockClear();
+    act(() => input.props.onChangeText('Maitreyi'));
+    expect(text(tree)).toContain(result);
+    act(() => byId(tree, 'sanatan-collection-rishis').props.onPress());
+    expect(navigation.navigate).toHaveBeenLastCalledWith('SanatanReader', { topicId: 'rishis', initialPage: 2 });
+    act(() => tree.unmount());
+  });
 }
 
 test('a hub search opens the page that matched, not always the first', async () => {

@@ -7,7 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import ReaderHeader from '@/components/ReaderHeader';
 import CalendarDatePicker from '@/components/CalendarDatePicker';
 import TextField from '@/components/TextField';
-import { useGitaLanguage, type Lang } from '@/data/gita/language';
+import { useGitaLanguage } from '@/data/gita/language';
 import { usePitruSmaran } from '@/contexts/PitruSmaranContext';
 import { useNotificationPreferences } from '@/contexts/NotificationPreferencesContext';
 import {
@@ -15,7 +15,6 @@ import {
   isValidTithiRule,
   SMARAN_RELATIONS,
   tithiName,
-  tithiRuleLabel,
   type SmaranEntry,
   type SmaranRelation,
   type TithiRule,
@@ -25,9 +24,10 @@ import { useTheme } from '@/theme/ThemeContext';
 import KeyboardAwareScrollView from '@/components/KeyboardAwareScrollView';
 import { useDiscardGuard } from '@/screens/_useDiscardGuard';
 import { fontFamilies } from '@/theme/typography';
-import { contentByLang } from '@/utils/localize';
+import { dynamicLabel } from '@/utils/dynamicLabel';
+import { contentByLang, spokenLabel } from '@/utils/localize';
 import { scriptBodyFont, scriptTitleFont } from '@/utils/langType';
-import { transliterateDevanagari } from '@/utils/transliterate';
+import { localizedTithiRuleLabel } from '@/panchang/pitruSmaranDisplay';
 import type { Paksha } from '@/panchang/types';
 import type { MoreStackParamList } from '@/navigation/types';
 
@@ -63,10 +63,6 @@ function dateKey(date: Date): string {
   ].join('-');
 }
 
-function localizedHi(text: string, lang: Lang): string {
-  return lang === 'hi' || lang === 'mr' || lang === 'en' ? text : transliterateDevanagari(text, lang);
-}
-
 /**
  * स्मरण जोड़ें / सम्पादन (PRD-17) — two ways in, one confirmation:
  *  • "तिथि ज्ञात है" — month/paksha/tithi pickers built from the engine's own
@@ -78,6 +74,8 @@ function localizedHi(text: string, lang: Lang): string {
 export default function PitruSmaranEditScreen({ navigation, route }: Props) {
   const { colors, typography, spacing, radii } = useTheme();
   const { lang } = useGitaLanguage();
+  const regional = lang !== 'hi' && lang !== 'en';
+  const option = (original: string, group: string, value: string) => regional ? group + ' · ' + value : original;
   const { getEntry, addEntry, updateEntry } = usePitruSmaran();
   const { permissionStatus, requestPermission } = useNotificationPreferences();
 
@@ -193,7 +191,6 @@ export default function PitruSmaranEditScreen({ navigation, route }: Props) {
 
   const labelFont = scriptTitleFont(lang, typography.readerTitle.fontFamily);
   const bodyFont = scriptBodyFont(lang, typography.meaning.fontFamily);
-  const monthNames = lang === 'en' ? LUNAR_MONTH_NAMES_EN : LUNAR_MONTH_NAMES_HI;
 
   const chip = (selected: boolean) => [
     styles.chip,
@@ -241,11 +238,11 @@ export default function PitruSmaranEditScreen({ navigation, route }: Props) {
                   onPress={() => setRelation(r.id)}
                   accessibilityRole="button"
                   accessibilityState={{ selected }}
-                  accessibilityLabel={`Relation ${r.labelEn}`}
+                  accessibilityLabel={option(`Relation ${r.labelEn}`, contentByLang(lang, 'सम्बन्ध', 'RELATION'), contentByLang(lang, r.labelHi, r.labelEn))}
                   style={({ pressed }) => [...chip(selected), pressed && { opacity: 0.7 }]}
                 >
                   <Text style={chipText(selected)}>
-                    {lang === 'en' ? r.labelEn : localizedHi(r.labelHi, lang)}
+                    {contentByLang(lang, r.labelHi, r.labelEn)}
                   </Text>
                 </Pressable>
               );
@@ -262,7 +259,7 @@ export default function PitruSmaranEditScreen({ navigation, route }: Props) {
             onChangeText={setName}
             maxLength={60}
             placeholder={contentByLang(lang, 'केवल आपके लिए — कहीं और नहीं दिखेगा', 'Only for you — shown nowhere else')}
-            accessibilityLabel="Name, optional"
+            accessibilityLabel={spokenLabel(lang, 'Name, optional', 'नाम (वैकल्पिक)', 'NAME (OPTIONAL)')}
           />
 
           {/* Mode toggle */}
@@ -290,7 +287,7 @@ export default function PitruSmaranEditScreen({ navigation, route }: Props) {
                   onPress={() => setMode(value)}
                   accessibilityRole="radio"
                   accessibilityState={{ selected: active }}
-                  accessibilityLabel={value === 'tithi' ? 'Tithi known' : 'Only date known'}
+                  accessibilityLabel={regional ? label : value === 'tithi' ? 'Tithi known' : 'Only date known'}
                   style={({ pressed }) => [
                     styles.seg,
                     {
@@ -322,7 +319,7 @@ export default function PitruSmaranEditScreen({ navigation, route }: Props) {
                 onPress={() => setUnknownTithi((v) => !v)}
                 accessibilityRole="button"
                 accessibilityState={{ selected: unknownTithi }}
-                accessibilityLabel="Tithi unknown, save on Sarvapitri Amavasya"
+                accessibilityLabel={spokenLabel(lang, 'Tithi unknown, save on Sarvapitri Amavasya', 'तिथि अज्ञात — सर्वपितृ अमावस्या पर स्मरण', 'Tithi unknown — remember on Sarvapitri Amavasya')}
                 style={({ pressed }) => [
                   styles.unknownRow,
                   {
@@ -347,7 +344,7 @@ export default function PitruSmaranEditScreen({ navigation, route }: Props) {
                     {contentByLang(lang, 'मास', 'LUNAR MONTH')}
                   </Text>
                   <View style={styles.chipWrap}>
-                    {monthNames.map((m, i) => {
+                    {LUNAR_MONTH_NAMES_HI.map((m, i) => {
                       const selected = lunarMonth === i + 1;
                       return (
                         <Pressable
@@ -355,10 +352,10 @@ export default function PitruSmaranEditScreen({ navigation, route }: Props) {
                           onPress={() => setLunarMonth(i + 1)}
                           accessibilityRole="button"
                           accessibilityState={{ selected }}
-                          accessibilityLabel={`Month ${LUNAR_MONTH_NAMES_EN[i]}`}
+                          accessibilityLabel={option(`Month ${LUNAR_MONTH_NAMES_EN[i]}`, contentByLang(lang, 'मास', 'LUNAR MONTH'), contentByLang(lang, m, LUNAR_MONTH_NAMES_EN[i]))}
                           style={({ pressed }) => [...chip(selected), pressed && { opacity: 0.7 }]}
                         >
-                          <Text style={chipText(selected)}>{lang === 'en' ? m : localizedHi(m, lang)}</Text>
+                          <Text style={chipText(selected)}>{contentByLang(lang, m, LUNAR_MONTH_NAMES_EN[i])}</Text>
                         </Pressable>
                       );
                     })}
@@ -377,11 +374,11 @@ export default function PitruSmaranEditScreen({ navigation, route }: Props) {
                           onPress={() => setPaksha(p)}
                           accessibilityRole="button"
                           accessibilityState={{ selected }}
-                          accessibilityLabel={`Paksha ${PAKSHA_NAMES_EN[p]}`}
+                          accessibilityLabel={option(`Paksha ${PAKSHA_NAMES_EN[p]}`, contentByLang(lang, 'पक्ष', 'PAKSHA'), contentByLang(lang, labelHi, PAKSHA_NAMES_EN[p]))}
                           style={({ pressed }) => [...chip(selected), pressed && { opacity: 0.7 }]}
                         >
                           <Text style={chipText(selected)}>
-                            {lang === 'en' ? PAKSHA_NAMES_EN[p] : localizedHi(labelHi, lang)}
+                            {contentByLang(lang, labelHi, PAKSHA_NAMES_EN[p])}
                           </Text>
                         </Pressable>
                       );
@@ -394,18 +391,19 @@ export default function PitruSmaranEditScreen({ navigation, route }: Props) {
                   <View style={styles.chipWrap}>
                     {Array.from({ length: 15 }, (_, i) => i + 1).map((t) => {
                       const selected = tithi === t;
-                      const nameForChip = tithiName({ paksha, tithi: t }, lang === 'en' ? 'en' : 'hi');
+                      const day = { paksha, tithi: t };
+                      const dayEn = tithiName(day, 'en');
                       return (
                         <Pressable
                           key={t}
                           onPress={() => setTithi(t)}
                           accessibilityRole="button"
                           accessibilityState={{ selected }}
-                          accessibilityLabel={`Tithi ${tithiName({ paksha, tithi: t }, 'en')}`}
+                          accessibilityLabel={option(`Tithi ${dayEn}`, contentByLang(lang, 'तिथि', 'TITHI'), contentByLang(lang, tithiName(day, 'hi'), dayEn))}
                           style={({ pressed }) => [...chip(selected), pressed && { opacity: 0.7 }]}
                         >
                           <Text style={chipText(selected)}>
-                            {lang === 'en' ? nameForChip : localizedHi(nameForChip, lang)}
+                            {contentByLang(lang, tithiName(day, 'hi'), dayEn)}
                           </Text>
                         </Pressable>
                       );
@@ -422,7 +420,7 @@ export default function PitruSmaranEditScreen({ navigation, route }: Props) {
               <Pressable
                 onPress={() => setDatePickerVisible(true)}
                 accessibilityRole="button"
-                accessibilityLabel="Date of passing"
+                accessibilityLabel={spokenLabel(lang, 'Date of passing', 'देहावसान तिथि (अंग्रेज़ी)', 'DATE OF PASSING (GREGORIAN)')}
                 style={({ pressed }) => [
                   styles.dateField,
                   { borderColor: colors.divider, backgroundColor: colors.parchmentSoft, borderRadius: radii.md },
@@ -441,16 +439,14 @@ export default function PitruSmaranEditScreen({ navigation, route }: Props) {
                     {contentByLang(lang, 'पंचांग से निकली तिथि — पुष्टि करें', 'TITHI FROM THE PANCHANG — CONFIRM')}
                   </Text>
                   <Text style={{ fontFamily: labelFont, fontSize: 16, color: colors.ink, marginTop: 4 }}>
-                    {lang === 'en'
-                      ? tithiRuleLabel(derived.rule, 'en')
-                      : localizedHi(tithiRuleLabel(derived.rule, 'hi'), lang)}
+                    {localizedTithiRuleLabel(derived.rule, lang)}
                   </Text>
                   <Text style={{ fontFamily: fontFamilies.latinItalic, fontSize: 12, lineHeight: 18, color: colors.inkMuted, marginTop: 3 }}>
-                    {contentByLang(
+                    {dynamicLabel(
                       lang,
                       `सूर्योदय-तिथि, ${dateText.trim()} — यही तिथि प्रत्येक वर्ष दोहराई जाएगी`,
-                      `sunrise-tithi of ${dateText.trim()} · this is what repeats every year`
-                    )}
+                      `sunrise-tithi of ${dateText.trim()} · this is what repeats every year`,
+                      'repeats', dateText.trim())}
                   </Text>
                 </View>
               ) : parsedDate ? (
@@ -482,7 +478,7 @@ export default function PitruSmaranEditScreen({ navigation, route }: Props) {
             disabled={!canSave || isSaving}
             accessibilityRole="button"
             accessibilityState={{ disabled: !canSave || isSaving }}
-            accessibilityLabel="Save smaran"
+            accessibilityLabel={spokenLabel(lang, 'Save smaran', 'सहेजें', 'Save')}
             style={({ pressed }) => [
               styles.saveBtn,
               { backgroundColor: colors.saffron, borderRadius: radii.md },
@@ -499,7 +495,7 @@ export default function PitruSmaranEditScreen({ navigation, route }: Props) {
             <Pressable
               onPress={chooseTithiMyself}
               accessibilityRole="button"
-              accessibilityLabel="Choose the tithi myself"
+              accessibilityLabel={spokenLabel(lang, 'Choose the tithi myself', 'तिथि स्वयं चुनें', 'Choose the tithi myself')}
               style={({ pressed }) => [
                 styles.ghostBtn,
                 { borderColor: colors.goldTint, borderRadius: radii.md },

@@ -53,6 +53,16 @@ export type DashaGuideAntar = {
 export type DashaGuideQuestion = { q: GuideText; a: GuideText };
 
 export type DashaGuide = {
+  /** Preserve the same computed values for regional display, without parsing prose. */
+  displayFacts: {
+    fromBirth: boolean;
+    startAge: number;
+    endAge: number;
+    nowLord: DashaLord | null;
+    afterLord: DashaLord | null;
+    untilStart: string | null;
+    rashiIndex: number;
+  };
   lord: DashaLord;
   status: 'current' | 'upcoming';
   title: GuideText;
@@ -366,6 +376,11 @@ export function buildDashaGuide(chart: KundaliChart, lord: DashaLord, at: Date):
     status: isCurrent ? 'current' : 'upcoming',
     title: { hi: `${lordHi} महादशा`, en: `${lordEn} Mahadasha` },
     datesEn,
+    displayFacts: {
+      fromBirth, startAge, endAge, nowLord, rashiIndex,
+      afterLord: index === nowIndex + 1 ? nowLord : null,
+      untilStart: isCurrent ? null : formatDashaSpan(period.start.getTime() - at.getTime(), true),
+    },
     years,
     progress,
     begins,

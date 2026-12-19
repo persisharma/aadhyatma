@@ -1,0 +1,98 @@
+appId: com.prashantsharma.vedansh
+---
+- runFlow: _open-settings.yaml
+# Settings keeps its scroll position from the previous language and size.
+- scrollUntilVisible:
+    element: { id: settings-back }
+    direction: UP
+    timeout: 30000
+- scrollUntilVisible:
+    element: { text: "Language,.*", above: { id: tab-home } }
+    direction: DOWN
+    timeout: 60000
+- tapOn: "Language,.*"
+# The app radio group starts expanded. Tapping the group again collapses it.
+- waitForAnimationToEnd
+# At accessibility sizes iOS reports the radio even when it is under the fixed Save bar.
+# Move the sheet body in small increments until the entire option is above that bar.
+- repeat:
+    while:
+      notVisible: { id: "language-option-app-${LANGUAGE}", above: { id: save-language } }
+    times: 12
+    commands:
+      - swipe: { start: "50%,70%", end: "50%,53%", duration: 500 }
+      - waitForAnimationToEnd
+- tapOn:
+    id: "language-option-app-${LANGUAGE}"
+    text: "${LANGUAGE}"
+    above: { id: save-language }
+- extendedWaitUntil:
+    notVisible: { id: save-language }
+    timeout: 10000
+- scrollUntilVisible:
+    element: { text: "Reading size,.*", above: { id: tab-home } }
+    direction: DOWN
+    timeout: 60000
+- tapOn: "Reading size,.*"
+- tapOn: "${READING_SIZE}"
+- tapOn: { id: reading-size-done }
+- extendedWaitUntil:
+    visible: "Reading size, ${READING_SIZE}"
+    timeout: 10000
+- tapOn: { id: tab-home }
+- waitForAnimationToEnd
+- runFlow: _open-reading-library.yaml
+- scrollUntilVisible:
+    element: { id: library-granth-katha-vachan }
+    direction: DOWN
+    centerElement: true
+- tapOn: { id: library-granth-katha-vachan, retryTapIfNoChange: true }
+- scrollUntilVisible:
+    element: { id: katha-chapter-1, above: { id: tab-home } }
+    direction: DOWN
+    centerElement: true
+    timeout: 30000
+- tapOn: { id: katha-chapter-1 }
+- assertVisible: "${TITLE}.*"
+- assertVisible: "(?s)${BODY}.*"
+- takeScreenshot: "e2e-shots/katha-${LANGUAGE}-${READING_SIZE}"
+# Move the link just above the fixed tabs. Centering a long paragraph can
+# put its opening line under the toolbar even at 100% visibility on iOS.
+- repeat:
+    while:
+      notVisible: { id: katha-reading-katha-01, above: { id: tab-home }, below: { text: "Add bookmark" } }
+    times: 16
+    commands:
+      - swipe: { start: "50%,68%", end: "50%,56%", duration: 620 }
+      - waitForAnimationToEnd
+# The tabs start below the reader. On iOS a link can be "above" them with
+# its centre outside the scroll view. Bring the full link above the fade.
+- swipe: { start: "50%,68%", end: "50%,50%", duration: 950 }
+- waitForAnimationToEnd
+- assertVisible: { text: "(?s)कार्पण्यदोषोपहतस्वभावः.*प्रपन्नम्॥.*", below: { text: "Add bookmark" }, above: { id: katha-reading-katha-01 } }
+- assertVisible: { id: katha-reading-katha-01, above: { id: tab-home }, below: { text: "Add bookmark" } }
+- takeScreenshot: "e2e-shots/katha-quote-${LANGUAGE}-${READING_SIZE}"
+- tapOn: Add bookmark
+- tapOn: { text: "Maybe later", optional: true }
+- assertVisible: Remove bookmark
+- waitForAnimationToEnd
+# Frame the quotation first, then centre the actual target for the tap.
+- scrollUntilVisible:
+    element: { id: katha-reading-katha-01 }
+    direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
+    timeout: 20000
+- waitForAnimationToEnd
+- tapOn: { id: katha-reading-katha-01, retryTapIfNoChange: true }
+- extendedWaitUntil:
+    visible: { text: '(?s)Verse 2\.7\..*' }
+    timeout: 20000
+- tapOn: { text: Back to chapters, retryTapIfNoChange: true }
+- assertVisible: Remove bookmark
+- tapOn: "પાછા|ಹಿಂದೆ|मागे|వెనుకకు"
+- tapOn: { id: katha-chapter-1 }
+- assertVisible: "${TITLE}.*"
+- assertVisible: Remove bookmark
+- tapOn: Remove bookmark
+- assertVisible: Add bookmark

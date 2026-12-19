@@ -41,6 +41,8 @@ appId: com.prashantsharma.vedansh
     timeout: 30000
 
 # ── Open More → पितृ स्मरण ──
+- waitForAnimationToEnd
+- extendedWaitUntil: { visible: "Pitru Smaran.*Add remembrance dates", timeout: 15000 }
 - runFlow: _open-settings.yaml
 - waitForAnimationToEnd
 - scrollUntilVisible:
@@ -129,6 +131,11 @@ appId: com.prashantsharma.vedansh
     element:
       text: "Pitru Smaran.*1 entries"
     centerElement: true
+    timeout: 30000
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Pitru Smaran.*1 entries"
+    timeout: 15000
 - tapOn: "Pitru Smaran.*1 entries"
 - waitForAnimationToEnd
 - extendedWaitUntil:

@@ -10,7 +10,7 @@
   "nakshatraIndex": 4,
   "nakshatra": "Mrigashira",
   "names": [
-    { "id": "kamya", "hi": "काम्या", "latin": "Kamya", "gender": "girl", "charanas": [18], "meaningHi": "वांछनीय; जिसकी कामना की जाए", "meaningEn": "Desirable; one who is wished for", "root": "काम्य", "syllableCount": 2 },
-    { "id": "kartik", "hi": "कार्तिक", "latin": "Kartik", "gender": "boy", "charanas": [18], "meaningHi": "कार्तिक मास से सम्बन्धित; स्कन्द का एक नाम", "meaningEn": "Related to the month Kartika; a name of Skanda", "root": "कार्तिक", "syllableCount": 3 }
+    { "id": "kamya", "hi": "काम्या", "latin": "Kamya", "gender": "girl", "charanas": [18], "meaningHi": "वांछनीय; जिसकी कामना की जाए", "meaningEn": "Desirable; one who is wished for", "regionalMeaning": {"gu": "ઇચ્છનીય, જેને મેળવવાની ઇચ્છા હોય એવી", "kn": "ಮನಸಾರೆ ಬಯಸಿದವಳು", "mr": "हवीहवीशी वाटणारी, जिची इच्छा केली जाते ती", "te": "మనసారా కోరుకున్న అమ్మాయి"}, "root": "काम्य", "syllableCount": 2 },
+    { "id": "kartik", "hi": "कार्तिक", "latin": "Kartik", "gender": "boy", "charanas": [18], "meaningHi": "कार्तिक मास से सम्बन्धित; स्कन्द का एक नाम", "meaningEn": "Related to the month Kartika; a name of Skanda", "regionalMeaning": {"gu": "કારતક માસ સાથે સંકળાયેલું, સ્કંદનું એક નામ", "kn": "ಕಾರ್ತಿಕ ಮಾಸಕ್ಕೆ ಸಂಬಂಧಿಸಿದ ಹೆಸರು, ಸ್ಕಂದನ ಒಂದು ಹೆಸರು", "mr": "कार्तिक महिन्याशी संबंधित, स्कंदाचे एक नाव", "te": "కార్తిక మాసానికి సంబంధించినది, స్కందుడి పేర్లలో ఒకటి"}, "root": "कार्तिक", "syllableCount": 3 }
   ]
 }

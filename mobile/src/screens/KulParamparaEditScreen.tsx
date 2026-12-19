@@ -24,6 +24,7 @@ import { useTheme } from '@/theme/ThemeContext';
 import KeyboardAwareScrollView from '@/components/KeyboardAwareScrollView';
 import { useDiscardGuard } from '@/screens/_useDiscardGuard';
 import { fontFamilies } from '@/theme/typography';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang } from '@/utils/localize';
 import { scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 import type { MoreStackParamList } from '@/navigation/types';
@@ -321,7 +322,8 @@ export default function KulParamparaEditScreen({ navigation }: Props) {
           {sectionHead('कुल मन्दिर', 'FAMILY TEMPLE')}
           {selectedTemple ? (
             selectedChip(
-              contentByLang(lang, `${selectedTemple.nameHi} · ${selectedTemple.cityHi}`, `${selectedTemple.nameEn} · ${selectedTemple.cityEn}`),
+              dynamicLabel(lang, `${selectedTemple.nameHi} · ${selectedTemple.cityHi}`, `${selectedTemple.nameEn} · ${selectedTemple.cityEn}`,
+                'pair', contentByLang(lang, selectedTemple.nameHi, selectedTemple.nameEn), contentByLang(lang, selectedTemple.cityHi, selectedTemple.cityEn)),
               'Clear selected temple',
               () => setTempleId(undefined)
             )
@@ -338,7 +340,8 @@ export default function KulParamparaEditScreen({ navigation }: Props) {
               {templeMatches.map((temple) =>
                 searchRow(
                   contentByLang(lang, temple.nameHi, temple.nameEn),
-                  contentByLang(lang, `${temple.cityHi} · ${temple.stateHi}`, `${temple.cityEn} · ${temple.stateEn}`),
+                  dynamicLabel(lang, `${temple.cityHi} · ${temple.stateHi}`, `${temple.cityEn} · ${temple.stateEn}`,
+                    'pair', contentByLang(lang, temple.cityHi, temple.cityEn), contentByLang(lang, temple.stateHi, temple.stateEn)),
                   `Link temple ${temple.nameEn}`,
                   () => {
                     setTempleId(temple.id);

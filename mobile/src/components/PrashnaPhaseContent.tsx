@@ -1,10 +1,12 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { Lang } from '@/data/gita/language';
 import type { PrashnaPhase } from '@/panchang/prashnaPhase';
 import { formatIstDateEn, formatIstDateHi } from '@/panchang/reportFormat';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
+import { regionalPhase } from '@/utils/regionalPhase';
+import { dateLabel } from '@/utils/regionalDashaGuide';
 import { contentByLang } from '@/utils/localize';
 import { pillTextStyle, scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 import BasisChain from './BasisChain';
@@ -12,17 +14,20 @@ import BasisChain from './BasisChain';
 export default function PrashnaPhaseContent({ phase, lang, children }: { phase: PrashnaPhase; lang: Lang; children?: React.ReactNode }) {
   const { colors, typography, radii } = useTheme();
   const [expanded, setExpanded] = useState(false);
-  const t = (p: { hi: string; en: string }) => contentByLang(lang, p.hi, p.en);
+  const regional = useMemo(() => regionalPhase(lang, phase), [lang, phase]);
+  const t = (p: { hi: string; en: string }) => regional?.(p) ?? contentByLang(lang, p.hi, p.en);
   const body = { fontFamily: scriptBodyFont(lang, lang === 'en' ? fontFamilies.latin : typography.meaning.fontFamily), fontSize: lang === 'en' ? 18 : 15, lineHeight: 25, color: colors.inkSoft };
   const heading = { fontFamily: scriptTitleFont(lang, lang === 'en' ? fontFamilies.latinSemiBold : typography.readerTitle.fontFamily), fontSize: lang === 'en' ? 22 : 18, lineHeight: 29, color: colors.ink };
-  const label = (hi: string, en: string) => <Text style={[pillTextStyle(lang, typography.sectionLabel), { fontSize: lang === 'en' ? 10 : 12, lineHeight: 20, color: colors.saffronDeep }]}>{contentByLang(lang, hi, en)}</Text>;
+  const label = (hi: string, en: string, display?: string) => <Text style={[pillTextStyle(lang, typography.sectionLabel), { fontSize: lang === 'en' ? 10 : 12, lineHeight: 20, color: colors.saffronDeep }]}>{display ?? contentByLang(lang, hi, en)}</Text>;
   const card = [styles.card, { borderRadius: radii.lg, borderColor: colors.divider, backgroundColor: colors.parchmentSoft }];
-  const date = (iso: string) => contentByLang(lang, formatIstDateHi(new Date(iso)), formatIstDateEn(new Date(iso)));
+  const date = (iso: string) => lang === 'en' || lang === 'hi'
+    ? contentByLang(lang, formatIstDateHi(new Date(iso)), formatIstDateEn(new Date(iso)))
+    : dateLabel(lang, formatIstDateEn(new Date(iso)));
   // Same-lord maha/antar has one explanation; both named periods remain in the hero.
   const visible = phase.signals.filter(s => s.layer !== 'gochar' || s.houses.length).filter((s, i, all) => !all.slice(0, i).some(other => other.layer === s.layer && other.graha === s.graha && other.meaning.en === s.meaning.en));
   return <>
     <View testID="prashna-phase" style={[card, { borderColor: colors.cardActiveBorder, backgroundColor: colors.cardActiveFrom }]}>
-      {phase.decision ? label(phase.decision.prompt.hi, phase.decision.prompt.en) : label('अभी का समय', 'Your current phase')}
+      {phase.decision ? label(phase.decision.prompt.hi, phase.decision.prompt.en, t(phase.decision.prompt)) : label('अभी का समय', 'Your current phase')}
       <Text testID="prashna-saar" style={heading}>{t(phase.decision?.headline ?? phase.title)}</Text>
       {!phase.decision && <Text style={body}>{t(phase.summary)}</Text>}
       {phase.currentPeriod && <View style={[styles.period, { borderTopColor: colors.divider }]}>
@@ -77,7 +82,7 @@ export default function PrashnaPhaseContent({ phase, lang, children }: { phase: 
       <Text style={body}>{contentByLang(lang, 'जन्मकुंडली, महादशा–अन्तर्दशा और गुरु–शनि का गोचर व दृष्टि साथ पढ़े गए हैं। गोचर आज 06:00 IST का है।', 'This combines the natal chart, Mahadasha–Antardasha, and Jupiter–Saturn transits and aspects. Transits use today’s 06:00 IST positions.')}</Text>
       {phase.signals.map((signal, index) => <View key={signal.id} style={styles.reason}>
         <Text style={body}>{t(signal.text)}</Text>
-        <BasisChain basis={signal.basis} lang={lang} labelHi={signal.title.hi} labelEn={signal.title.en} testID={`prashna-chain-${index}`} />
+        <BasisChain basis={signal.basis} lang={lang} labelHi={signal.title.hi} labelEn={signal.title.en} displayLabel={t(signal.title)} testID={`prashna-chain-${index}`} />
       </View>)}
     </View>}
     <Text style={[body, { color: colors.inkMuted, fontSize: lang === 'en' ? 16 : 13, paddingHorizontal: 4 }]}>{t(phase.limitation)}</Text>

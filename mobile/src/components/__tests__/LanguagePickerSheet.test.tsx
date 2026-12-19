@@ -1,4 +1,5 @@
 import React from 'react';
+import * as Native from 'react-native';
 import TestRenderer, { act } from 'react-test-renderer';
 import { ThemeProvider } from '@/theme/ThemeContext';
 import LanguagePickerSheet from '../LanguagePickerSheet';
@@ -39,11 +40,35 @@ describe('LanguagePickerSheet', () => {
     mockSetItem.mockReset().mockResolvedValue(undefined);
   });
 
-  test('offers all four reading languages as radios', async () => {
+  test('offers all six reading languages as radios', async () => {
     const tree = await renderSheet(() => {});
-    for (const l of ['Hindi', 'English', 'Gujarati', 'Kannada']) {
+    for (const l of ['Hindi', 'English', 'Gujarati', 'Kannada', 'Marathi', 'Telugu']) {
       expect(radio(tree, l)).toBeDefined();
       expect(radio(tree, l).props.accessibilityRole).toBe('radio');
+    }
+  });
+
+  test.each([320, 390])('allows enlarged language names to occupy a full row at %i points', async width => {
+    const dimensions = jest.spyOn(Native, 'useWindowDimensions').mockReturnValue({ width, height: 844, fontScale: 2.8, scale: 3 });
+    const close = jest.fn();
+    const tree = await renderSheet(close);
+    try {
+      for (const label of ['Hindi', 'English', 'Gujarati', 'Kannada', 'Marathi', 'Telugu']) {
+        const option = radio(tree, label);
+        const style = Native.StyleSheet.flatten(option.props.style);
+        expect(style.flexBasis).toBeGreaterThan(width / 2);
+        expect(style.flexGrow).toBe(1);
+        expect(style.maxWidth).toBe('100%');
+        const text = option.findByType(Native.Text);
+        expect(text.props.allowFontScaling).not.toBe(false);
+        expect(text.props.numberOfLines).toBeUndefined();
+      }
+      act(() => radio(tree, 'Kannada').props.onPress());
+      expect(mockSetItem).toHaveBeenCalledWith('@vedansh/language', 'kn');
+      expect(close).toHaveBeenCalledTimes(1);
+    } finally {
+      dimensions.mockRestore();
+      act(() => tree.unmount());
     }
   });
 

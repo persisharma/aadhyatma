@@ -6,7 +6,7 @@ import type { HomeStackParamList } from '@/navigation/types';
 import { backgroundImages } from '@assets/backgrounds';
 import AddToRoutineButton from '@/components/AddToRoutineButton';
 import LanguageToggle from '@/components/LanguageToggle';
-import LibraryCardProgress from '@/components/LibraryCardProgress';
+import LibraryCardProgress, { libraryProgressValue } from '@/components/LibraryCardProgress';
 import ListingCard, { ListingScope, ListingSectionHeader, ListingThumbImage } from '@/components/ListingCard';
 import ReaderHeader from '@/components/ReaderHeader';
 import { useProgressReset } from '@/components/useProgressReset';
@@ -17,7 +17,8 @@ import { saptashatiChapterIds, saptashatiPreliminaryIds } from '@/data/saptashat
 import { library, type LibraryEntry } from '@/data/texts';
 import { navigateToEntryStart } from '@/navigation/entryRoutes';
 import { useTheme } from '@/theme/ThemeContext';
-import { contentByLang } from '@/utils/localize';
+import { dynamicLabel } from '@/utils/dynamicLabel';
+import { contentByLang, spokenLabel } from '@/utils/localize';
 import { useReadCoverage } from '@/utils/readCoverageStore';
 
 const groups = [
@@ -32,7 +33,7 @@ function SaptashatiReadingCard({ entry, onPress }: { entry: LibraryEntry; onPres
   const { getSourceCoverage } = useReadCoverage();
   const reset = useProgressReset();
   const coverage = getSourceCoverage(entry.id);
-  const title = contentByLang(lang, entry.nameHi.split(' · ').at(-1)!, entry.nameEn.split(' · ').at(-1)!);
+  const title = contentByLang(lang, entry.nameHi, entry.nameEn).split(' · ').at(-1)!;
   const readCount = coverage?.read ?? 0;
   const askReset = () => reset.ask({ sourceId: entry.id, label: title, readCount });
 
@@ -41,7 +42,7 @@ function SaptashatiReadingCard({ entry, onPress }: { entry: LibraryEntry; onPres
       <ListingCard
         testID={`saptashati-reading-${entry.id}`}
         title={title}
-        meta={contentByLang(lang, `${entry.verseCount} पाठांश`, `${entry.verseCount} passages`)}
+        meta={entry.verseCount == null ? undefined : dynamicLabel(lang, `${entry.verseCount} पाठांश`, `${entry.verseCount} passages`, 'passages', entry.verseCount)}
         thumbnail={<ListingThumbImage source={getSourceBackground(entry.id) ?? backgroundImages.deity_durga_lion} />}
         action={<AddToRoutineButton sourceId={entry.id} style={[
           styles.routine, { backgroundColor: colors.parchmentSoft, borderRadius: radii.pill },
@@ -49,10 +50,10 @@ function SaptashatiReadingCard({ entry, onPress }: { entry: LibraryEntry; onPres
         footer={coverage ? <LibraryCardProgress coverage={coverage} pin={getProgress(entry.id)} onUndo={reset.undo} /> : null}
         onPress={onPress}
         onLongPress={readCount > 0 ? askReset : undefined}
-        accessibilityValue={coverage && (readCount || coverage.paath) ? { text: `${coverage.pct} percent read, ${coverage.paath} full readings` } : undefined}
+        accessibilityValue={libraryProgressValue(lang, coverage)}
         accessibilityActions={reset.undo
-          ? [{ name: 'undo', label: 'Undo reset' }]
-          : readCount > 0 ? [{ name: 'longpress', label: 'Reset progress' }] : undefined}
+          ? [{ name: 'undo', label: spokenLabel(lang, 'Undo reset', 'रीसेट पूर्ववत करें') }]
+          : readCount > 0 ? [{ name: 'longpress', label: spokenLabel(lang, 'Reset progress', 'प्रगति रीसेट') }] : undefined}
         onAccessibilityAction={(event) => {
           if (event.nativeEvent.actionName === 'longpress') askReset();
           if (event.nativeEvent.actionName === 'undo') reset.undo?.();

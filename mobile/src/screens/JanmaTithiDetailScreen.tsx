@@ -16,15 +16,13 @@ import { janmaNakshatraIndex, nakshatraName } from '@/panchang/janmaTithi';
 import { setJanmaReminder } from '@/panchang/janmaTithiPrefs';
 import { useJanmaPrefs, useJanmaTithiDetailSolve, useJanmaTithiPeople } from '@/panchang/useJanmaTithi';
 import { selectPerson } from '@/panchang/birthProfileStore';
-import { tithiRuleLabel } from '@/panchang/pitruSmaran';
 import { useKulRecord } from '@/panchang/kulParamparaStore';
 import { birthCity } from '@/panchang/birthProfiles';
-import { followingObservanceLabel, observanceDateWithYearCue, nextObservanceLabel, inDaysLabel, startOfLocalDay } from '@/panchang/pitruSmaranDisplay';
+import { followingObservanceLabel, localizedTithiRuleLabel, observanceDateWithYearCue, nextObservanceLabel, inDaysLabel, startOfLocalDay } from '@/panchang/pitruSmaranDisplay';
 import { VARA_NAMES_EN, VARA_NAMES_HI } from '@/panchang/names';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
-import { contentByLang, isDevanagariLang } from '@/utils/localize';
-import { transliterateDevanagari } from '@/utils/transliterate';
+import { contentByLang } from '@/utils/localize';
 import { scriptBodyFont } from '@/utils/langType';
 import { buildEntryStartTarget, navigateToHomeStackTarget, panchangTabTarget } from '@/navigation/entryRoutes';
 import type { MoreStackParamList, TabParamList } from '@/navigation/types';
@@ -91,11 +89,7 @@ export default function JanmaTithiDetailScreen({ navigation, route }: Props) {
   const bodyFont = scriptBodyFont(lang, typography.meaning.fontFamily);
 
   const tithiCaption = rule
-    ? lang === 'en'
-      ? tithiRuleLabel(rule, 'en')
-      : isDevanagariLang(lang)
-        ? tithiRuleLabel(rule, 'hi')
-        : transliterateDevanagari(tithiRuleLabel(rule, 'hi'), lang)
+    ? localizedTithiRuleLabel(rule, lang)
     : contentByLang(lang, 'तिथि नहीं निकल सकी', 'Tithi could not be derived');
 
   const weekdayName = (d: Date): string =>
@@ -233,11 +227,7 @@ export default function JanmaTithiDetailScreen({ navigation, route }: Props) {
                     {contentByLang(lang, 'जन्म नक्षत्र', 'JANMA NAKSHATRA')}
                   </Text>
                   <Text style={{ fontFamily: bodyFont, fontSize: 14, color: colors.ink, marginTop: 2 }}>
-                    {lang === 'en'
-                      ? nakshatraName(nakshatraIndex, 'en')
-                      : isDevanagariLang(lang)
-                        ? nakshatraName(nakshatraIndex, 'hi')
-                        : transliterateDevanagari(nakshatraName(nakshatraIndex, 'hi'), lang)}
+                    {nakshatraName(nakshatraIndex, lang)}
                   </Text>
                 </View>
               </View>

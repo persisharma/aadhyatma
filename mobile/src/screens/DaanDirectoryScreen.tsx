@@ -38,6 +38,7 @@ import { useGitaLanguage } from '@/data/gita/language';
 import { DAAN_CAUSES, DAAN_VAAR_ENTRIES, getDaanOrgs, type DaanCause, type DaanCauseMeta, type DaanOrgEntry } from '@/data/daan';
 import type { DaanStackParamList } from '@/navigation/types';
 import { useTheme } from '@/theme/ThemeContext';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, meaningByLang } from '@/utils/localize';
 import { isLatinLang, scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 
@@ -108,7 +109,8 @@ export default function DaanDirectoryScreen({ navigation, route }: Props) {
           <DaanCauseIcon cause={cause.id} size={72} />
           <View style={{ flex: 1, minWidth: 0 }}>
             <Text style={eyebrow(colors.nightGold)}>
-              {contentByLang(lang, `सेवा ${position} / ${liveCauses.length}`, `Seva ${position} of ${liveCauses.length}`)}
+              {dynamicLabel(lang, `सेवा ${position} / ${liveCauses.length}`, `Seva ${position} of ${liveCauses.length}`,
+                'seva', position, liveCauses.length)}
             </Text>
             <Text style={{ fontFamily: titleFont, fontSize: 23, lineHeight: lead(23, 31), color: colors.nightInk }}>
               {contentByLang(lang, cause.nameHi, cause.nameEn)}

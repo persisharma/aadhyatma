@@ -31,6 +31,7 @@ import { useGitaLanguage, type Lang } from '@/data/gita/language';
 import { backLabel } from '@/utils/a11yLabels';
 import {
   searchProgress,
+  searchSectionText,
   runSearch,
   type SearchHit,
   type SearchSectionEntry,
@@ -44,7 +45,8 @@ import { useNewContent } from '@/contexts/NewContentContext';
 import { useLibraryEntryNavigation } from '@/components/useLibraryEntryNavigation';
 import { orderTitlesByLanguage } from '@/utils/titleByLanguage';
 import { contentByLang, pick } from '@/utils/localize';
-import { pillTextStyle } from '@/utils/langType';
+import { metaFont } from '@/utils/scriptFont';
+import { pillTextStyle, scriptBodyFont, scriptTitleFont, titleLeading } from '@/utils/langType';
 import { moreTabTarget, panchangTabTarget, navigateReadingLink, buildProgressTarget, navigateToEntryStart } from '@/navigation/entryRoutes';
 import { searchDestination, withTools } from '@/data/searchTools';
 import type { NavigationProp } from '@react-navigation/native';
@@ -575,10 +577,10 @@ function EmptyState({
           >
             <AppIcon name="question" size={26} color={colors.iconInk} weight="duotone" />
             <View style={styles.resultBody}>
-              <Text style={[styles.resultPrimary, { color: colors.ink, fontFamily: typography.readerTitle.fontFamily }]} numberOfLines={1}>
+              <Text style={[styles.resultPrimary, { color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily) }]} numberOfLines={1}>
                 {pick(lang, { hi: 'आज का विधान', en: "Today's Vidhan", gu: 'આજનું વિધાન', kn: 'ಇಂದಿನ ವಿಧಾನ', mr: 'आजचे विधान', te: 'ఈరోజు విధానం' })}
               </Text>
-              <Text style={[styles.resultSecondary, { color: colors.inkMuted, fontFamily: fontFamilies.inter }]} numberOfLines={1}>
+              <Text style={[styles.resultSecondary, { color: colors.inkMuted, fontFamily: scriptBodyFont(lang, fontFamilies.inter) }]} numberOfLines={1}>
                 {pick(lang, { hi: 'आज की तिथि · व्रत · शुभ समय · संकल्प', en: 'Tithi · observance · windows · sankalp', gu: 'તિથિ · વ્રત · શુભ સમય · સંકલ્પ', kn: 'ತಿಥಿ · ವ್ರತ · ಶುಭ ಸಮಯ · ಸಂಕಲ್ಪ', mr: 'तिथी · व्रत · शुभ वेळ · संकल्प', te: 'తిథి · వ్రతం · శుభ సమయం · సంకల్పం' })}
               </Text>
             </View>
@@ -718,7 +720,7 @@ function PreparingState({
       <Text
         style={[
           styles.zeroSecondary,
-          { color: colors.inkMuted, fontFamily: typography.meaning.fontFamily },
+          { color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily) },
         ]}
       >
         {label}
@@ -758,7 +760,7 @@ function ZeroState({
       <Text
         style={[
           styles.zeroPrimary,
-          { color: colors.ink, fontFamily: typography.readerTitle.fontFamily },
+          { color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily) },
         ]}
       >
         {pick(lang, { hi: 'कोई परिणाम नहीं', en: 'No matches found', gu: 'કોઈ પરિણામ નથી', kn: 'ಯಾವುದೇ ಫಲಿತಾಂಶವಿಲ್ಲ', mr: 'कोणतेही परिणाम नाहीत', te: 'ఫలితాలు ఏవీ లేవు' })}
@@ -766,10 +768,10 @@ function ZeroState({
       <Text
         style={[
           styles.zeroSecondary,
-          { color: colors.inkMuted, fontFamily: typography.meaning.fontFamily },
+          { color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily) },
         ]}
       >
-        {pick(lang, { hi: 'देवनागरी शब्द या पाठ का नाम आज़माएँ।', en: 'Try a Devanagari word or a section name.', gu: 'દેવનાગરી શબ્દ કે પાઠનું નામ અજમાવો.', kn: 'ದೇವನಾಗರಿ ಪದ ಅಥವಾ ಪಠ್ಯದ ಹೆಸರನ್ನು ಪ್ರಯತ್ನಿಸಿ.', mr: 'देवनागरी शब्द किंवा पाठाचे नाव वापरून पाहा.', te: 'దేవనాగరి పదం లేదా పాఠం పేరుతో ప్రయత్నించండి.' })}
+        {pick(lang, { hi: 'देवनागरी शब्द या पाठ का नाम आज़माएँ।', en: 'Try a Devanagari word or a section name.', gu: 'બીજો શબ્દ કે પાઠનું નામ લખીને શોધો.', kn: 'ಬೇರೊಂದು ಪದ ಅಥವಾ ಪಾಠದ ಹೆಸರನ್ನು ಹುಡುಕಿ.', mr: 'दुसरा शब्द किंवा पाठाचे नाव शोधून पाहा.', te: 'మరో పదంతో లేదా పాఠం పేరుతో వెతకండి.' })}
       </Text>
     </View>
   );
@@ -883,12 +885,16 @@ function ResultsList({
         }
         if (item.kind === 'section') {
           const s = item.hit.entry;
-          const nativeTitle = s.sourceId.startsWith('tool:') && lang !== 'en' ? s.displayHi : lang === 'gu' ? s.displayGu : lang === 'kn' ? s.displayKn : undefined;
+          const { title, subtitle } = searchSectionText(lang, s);
+          const isTool = s.sourceId.startsWith('tool:');
+          const regional = lang !== 'hi' && lang !== 'en';
+          const useTitle = regional || (lang === 'hi' && isTool);
           return (
             <Pressable
               onPress={() => onSectionPress(item.hit)}
               accessibilityRole="button"
-              accessibilityLabel={nativeTitle ?? `Open ${s.displayEn}`}
+              accessibilityLabel={useTitle ? title : `Open ${s.displayEn}`}
+              accessibilityHint={regional && !isTool ? subtitle : undefined}
               style={({ pressed }) => [
                 styles.resultRow,
                 {
@@ -902,16 +908,14 @@ function ResultsList({
               <SearchLibraryArtwork entry={library.find((entry) => entry.id === s.sourceId)} />
               <View style={styles.resultBody}>
                 <Text
-                  style={[styles.resultPrimary, { color: colors.ink, fontFamily: typography.readerTitle.fontFamily }]}
-                  numberOfLines={1}
+                  style={[styles.resultPrimary, { color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily) }]}
                 >
-                  {nativeTitle ?? contentByLang(lang, s.displayHi, s.displayEn)}
+                  {title}
                 </Text>
                 <Text
-                  style={[styles.resultSecondary, { color: colors.inkMuted, fontFamily: fontFamilies.inter }]}
-                  numberOfLines={1}
+                  style={[styles.resultSecondary, { color: colors.inkMuted }, metaFont(subtitle)]}
                 >
-                  {s.subtitleHi}
+                  {subtitle}
                 </Text>
               </View>
               <AppIcon name="next" size={17} color={colors.iconInk} />
@@ -938,13 +942,12 @@ function ResultsList({
               <DeityIcon iconKey={deities.find((deity) => deity.id === d.deityId)?.iconKey} size={32} />
               <View style={styles.resultBody}>
                 <Text
-                  style={[styles.resultPrimary, { color: colors.ink, fontFamily: typography.readerTitle.fontFamily }]}
-                  numberOfLines={1}
+                  style={[styles.resultPrimary, { color: colors.ink, fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily) }]}
                 >
                   {contentByLang(lang, d.displayHi, d.displayEn)}
                 </Text>
                 <Text
-                  style={[styles.resultSecondary, { color: colors.inkMuted, fontFamily: fontFamilies.inter }]}
+                  style={[styles.resultSecondary, { color: colors.inkMuted, fontFamily: scriptBodyFont(lang, fontFamilies.inter) }]}
                   numberOfLines={1}
                 >
                   {pick(lang, { hi: 'देवता', en: 'Deity', gu: 'દેવતા', kn: 'ದೇವತೆ', mr: 'देवता', te: 'దేవత' })}
@@ -976,7 +979,7 @@ function ResultsList({
                   numberOfLines={1}
                   style={[
                     styles.verseLine,
-                    { color: colors.ink, fontFamily: typography.verse.fontFamily },
+                    { color: colors.ink, fontFamily: scriptBodyFont(lang, typography.verse.fontFamily) },
                   ]}
                 >
                   {contentByLang(lang, v.firstLineHi, v.firstLineEn || v.firstLineHi)}
@@ -985,7 +988,7 @@ function ResultsList({
                   numberOfLines={1}
                   style={[
                     styles.verseMeta,
-                    { color: colors.inkMuted, fontFamily: fontFamilies.latinItalic },
+                    { color: colors.inkMuted, fontFamily: scriptBodyFont(lang, fontFamilies.latinItalic) },
                   ]}
                 >
                   {contentByLang(lang, v.sectionNameHi, v.sectionNameEn)} · {contentByLang(lang, v.labelHi, v.labelEn)}
@@ -1092,23 +1095,23 @@ const styles = StyleSheet.create({
   // (ि ी ें) are sliced off a single-line box (design.md §3.0).
   resultPrimary: {
     fontSize: 16,
-    lineHeight: 26,
+    lineHeight: titleLeading(16),
     includeFontPadding: false,
   },
   resultSecondary: {
     fontSize: 12,
-    lineHeight: 18,
+    lineHeight: titleLeading(12),
     marginTop: 2,
     includeFontPadding: false,
   },
   verseLine: {
     fontSize: 17,
-    lineHeight: 28,
+    lineHeight: titleLeading(17),
     includeFontPadding: false,
   },
   verseMeta: {
     fontSize: 13,
-    lineHeight: 20,
+    lineHeight: titleLeading(13),
     marginTop: 3,
     includeFontPadding: false,
   },

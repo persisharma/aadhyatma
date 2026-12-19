@@ -3,6 +3,7 @@ import { Linking, Pressable, ScrollView, StyleSheet, Switch, Text, View } from '
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, meaningByLang, pick } from '@/utils/localize';
 import ConfirmDialog from '@/components/ConfirmDialog';
 import { useNotificationPreferences } from '@/contexts/NotificationPreferencesContext';
@@ -142,7 +143,8 @@ export default function SadhanaProgramDetailScreen({ navigation, route }: Props)
                     mr: `स्थगित · दिवस ${done} / ${total} पूर्ण`,
                     te: `వాయిదా · రోజు ${done} / ${total} పూర్తి`,
                   })
-                : contentByLang(lang, `चल रहा है · दिन ${done} / ${total}`, `In progress · Day ${done} / ${total}`)}
+                : dynamicLabel(lang, `चल रहा है · दिन ${done} / ${total}`, `In progress · Day ${done} / ${total}`,
+                  'ongoing', done, total)}
           </Text>
         )}
 

@@ -2,9 +2,9 @@ import React from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
 import { FontScaleProvider } from '@/contexts/FontScaleContext';
 import { ThemeProvider } from '@/theme/ThemeContext';
-import { ScrollView } from 'react-native';
+import { ScrollView, Text } from 'react-native';
 import CalendarDatePicker, { decadeStarts, monthChipLabel } from '../CalendarDatePicker';
-import { transliterateDevanagari } from '@/utils/transliterate';
+import { birthDateText, monthNames } from '@/utils/regionalCalendar';
 
 /**
  * The birth-date calendar emits the same `YYYY-MM-DD` string the old text field
@@ -165,7 +165,24 @@ describe('CalendarDatePicker', () => {
     'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर',
   ];
   const fullMonth = (index: number, lang: 'hi' | 'mr' | 'gu' | 'kn' | 'te') =>
-    lang === 'hi' || lang === 'mr' ? MONTHS_HI[index] : transliterateDevanagari(MONTHS_HI[index], lang);
+    lang === 'hi' ? MONTHS_HI[index] : monthNames[lang][index];
+
+  test.each([
+    ['gu', 'ઑગસ્ટ', 'સો', 'ફેબ્રુઆરી'],
+    ['kn', 'ಆಗಸ್ಟ್', 'ಸೋ', 'ಫೆಬ್ರವರಿ'],
+    ['mr', 'ऑगस्ट', 'सो', 'फेब्रुवारी'],
+    ['te', 'ఆగస్టు', 'సో', 'ఫిబ్రవరి'],
+  ] as const)('renders the %s month and weekday and returns the same civil date', async (lang, month, monday, february) => {
+    const { tree, onSelect } = await renderPicker({ lang });
+    const values = tree.root.findAllByType(Text).map(t => [t.props.children].flat().join(''));
+    expect(values).toContain(monday);
+    expect(values.join(' ')).toContain(`${month} 1992`);
+    expect(birthDateText('2024-02-29', lang)).toBe(`29 ${february} 2024`);
+    await act(async () => find(tree, '20 August 1992')!.props.onPress());
+    await act(async () => find(tree, 'Confirm date')!.props.onPress());
+    expect(onSelect).toHaveBeenCalledWith('1992-08-20');
+    await act(async () => tree.unmount());
+  });
 
   test.each(['hi', 'mr', 'gu', 'kn', 'te'] as const)(
     'month chips in %s never stop inside a letter',

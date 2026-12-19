@@ -8,7 +8,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import BirthDetailsForm from '@/components/BirthDetailsForm';
 import CalendarDatePicker from '@/components/CalendarDatePicker';
 import ClockTimePicker from '@/components/ClockTimePicker';
-import { GitaLanguageProvider } from '@/data/gita/language';
+import { contentByLang } from '@/utils/localize';
+import { GitaLanguageProvider, type Lang } from '@/data/gita/language';
 import { calculateGunaMilanFromLongitudes } from '@/panchang/gunaMilan';
 import { localizedKootaInput, localizedNakshatraList } from '@/panchang/gunaMilanDisplay';
 import { buildGunaMilanShareModel } from '@/panchang/gunaMilanShare';
@@ -41,11 +42,11 @@ jest.mock('@/panchang/useKundali', () => ({ useKundali: () => ({ profile: mockPr
 
 const GunaMilanScreen = jest.requireActual<typeof import('../GunaMilanScreen')>('../GunaMilanScreen').default;
 
-function render(): TestRenderer.ReactTestRenderer {
+function render(lang: Lang = 'en'): TestRenderer.ReactTestRenderer {
   let tree!: TestRenderer.ReactTestRenderer;
   act(() => {
     tree = TestRenderer.create(
-      <GitaLanguageProvider initialLang="en"><ShareProvider>
+      <GitaLanguageProvider initialLang={lang}><ShareProvider>
         <GunaMilanScreen navigation={mockNavigation as any} route={{ key: 'GunaMilan-test', name: 'GunaMilan' } as any} />
       </ShareProvider></GitaLanguageProvider>
     );
@@ -116,6 +117,36 @@ test('saved Kundali details can fill either role and exact rows expose expansion
   assert.ok(!text.includes('1992-08-14'));
   assert.ok(!text.includes('05:42'));
   assert.ok(!text.includes('Ujjain'));
+});
+
+test.each([
+  ['gu', 'ઑગસ્ટ', 'નાડી', 'તારા', 'ધનિષ્ઠા', 'બંને દિશામાં', 'અષ્ટકૂટ ગુણમેળ શેર કરો', 'અંગત વિગતો સામેલ નથી'],
+  ['kn', 'ಆಗಸ್ಟ್', 'ನಾಡಿ', 'ತಾರಾ', 'ಧನಿಷ್ಠಾ', 'ಎರಡೂ ದಿಕ್ಕಿನಲ್ಲಿ', 'ಅಷ್ಟಕೂಟ ಗುಣ ಹೊಂದಾಣಿಕೆ ಹಂಚಿಕೊಳ್ಳಿ', 'ಖಾಸಗಿ ವಿವರಗಳು ಇರುವುದಿಲ್ಲ'],
+  ['mr', 'ऑगस्ट', 'नाडी', 'तारा', 'धनिष्ठा', 'दोन्ही दिशांनी', 'अष्टकूट गुणमेलन शेअर करा', 'खासगी तपशील यात नाहीत'],
+  ['te', 'ఆగస్టు', 'నాడి', 'తార', 'ధనిష్ఠ', 'రెండు దిశల్లో', 'అష్టకూట గుణమేళనం పంచుకోండి', 'వ్యక్తిగత వివరాలు ఉండవు'],
+] as const)('renders %s findings, expanded Tara inputs and the share warning', (lang, month, nadi, tara, star, direction, preview, privacy) => {
+  const tree = render(lang);
+  const forms = tree.root.findAllByType(BirthDetailsForm);
+  expect(forms).toHaveLength(2);
+  for (const form of forms) act(() => form.props.onUseSaved());
+  expect(textOf(tree)).toContain(`14 ${month} 1992`);
+  act(() => tree.root.findByProps({ testID: 'guna-milan-calculate' }).props.onPress());
+  expect(textOf(tree)).not.toContain('नाड़ी · Nadi');
+  expect(tree.root.findAllByType(Text).filter(t => t.props.children === nadi).length).toBeGreaterThanOrEqual(2);
+  const row = tree.root.findAll(node => node.props.accessibilityLabel?.startsWith?.(`${tara},`) && node.props.onPress)[0];
+  act(() => row.props.onPress());
+  expect(textOf(tree)).toContain(direction);
+  expect(textOf(tree)).toContain(star);
+  const trigger = tree.root.findAll(node => node.props.accessibilityLabel === contentByLang(lang,
+    'निजता-सुरक्षित शेयर कार्ड देखें', 'Preview privacy-safe Guna Milan share card') && typeof node.props.onPress === 'function')[0];
+  act(() => trigger.props.onPress());
+  const image = { gu: 'ચિત્રનું પૂર્વદર્શન', kn: 'ಚಿತ್ರದ ಮುನ್ನೋಟ', mr: 'चित्राची झलक', te: 'చిత్రం ముందస్తు వీక్షణ' }[lang];
+  expect(tree.root.findByProps({ accessibilityLabel: preview + ' · ' + image })).toBeTruthy();
+  expect(textOf(tree)).toContain(preview);
+  expect(textOf(tree)).toContain(privacy);
+  expect(textOf(tree)).not.toContain('05:42');
+  expect(textOf(tree)).not.toContain(`14 ${month} 1992`);
+  act(() => tree.unmount());
 });
 
 test('unknown time shows a range and never exposes exact sharing', () => {

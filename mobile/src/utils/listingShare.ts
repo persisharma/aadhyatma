@@ -1,6 +1,7 @@
 import type { BackgroundImage } from '@/data/backgroundAsset';
 import type { Lang } from '@/data/gita/language';
 import { LANG_VALUES } from '@/data/gita/langValues';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, type LocalizedStrings } from '@/utils/localize';
 import {
   bodyHeightFor,
@@ -112,7 +113,7 @@ export function buildListingShare(input: {
     const prepared = {} as NonNullable<ShareableProse['scopes'][number]['prepared']>;
     for (const lang of LANGUAGES) {
       const title = contentByLang(lang, titleHi, titleEn);
-      const part = partHi ? contentByLang(lang, partHi, partEn) : '';
+      const part = partHi ? dynamicLabel(lang, partHi, partEn, 'part', `${number}/${parts.length}`) : '';
       prepared[lang] = {
         label: part || LABELS[lang],
         header: part ? `${title} · ${part}` : title,

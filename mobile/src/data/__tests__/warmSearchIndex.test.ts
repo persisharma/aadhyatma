@@ -149,7 +149,11 @@ test('release snapshot preserves all search fields, rankings, caps and progressi
     // source budget detects accidental reintroduction of full reader copies.
     assert.ok(gzipSync(built.source).length < 2_800_000, 'compressed search module exceeded 2.8 MB');
     const { unpack, createFold } = await import('../searchPostings');
-    const chunks = data.chunks.flatMap(chunk => unpack<unknown[]>(chunk()));
+    const chunks = data.chunks.flatMap(chunk => {
+      const encoded = chunk();
+      assert.ok(inflateRawSync(Buffer.from(encoded, 'base64')).length <= 96 * 1024, 'oversized verse chunk');
+      return unpack<unknown[]>(encoded);
+    });
     assert.equal(chunks.length, original.verses.length);
     const shared = new Set([
       'sundarkand', 'ramcharitmanas', 'durga-saptashati-core', ...aartiIdByIndex,
@@ -167,6 +171,9 @@ test('release snapshot preserves all search fields, rankings, caps and progressi
     assert.deepEqual(titles.sections, JSON.parse(JSON.stringify(original.sections)));
     assert.deepEqual(titles.deities, JSON.parse(JSON.stringify(original.deities)));
     assert.ok(runSearch('hanuman chalisa', titles).sections.length);
+    for (const title of ['કબીરના ભક્તિભર્યા દોહા', 'ಕಬೀರರ ಭಕ್ತಿಯ ದೋಹಾಗಳು', 'कबीरांचे भक्तिपर दोहे', 'కబీరు భక్తి దోహాలు']) {
+      assert.equal(runSearch(title, titles).sections[0]?.entry.sourceId, 'kabir-bhakti-dohe');
+    }
     assert.ok(runSearch('हनुमान', titles).deities.length);
     let partial: SearchIndex | undefined;
     const ready = await warmSearchIndex(async () => {}, 0, p => { partial ??= p; });

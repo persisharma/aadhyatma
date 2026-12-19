@@ -5,7 +5,8 @@ import { useTheme } from '@/theme/ThemeContext';
 import { elevation } from '@/theme/elevation';
 import { useGitaLanguage } from '@/data/gita/language';
 import { orderTitlesByLanguage } from '@/utils/titleByLanguage';
-import { isDevanagariLang } from '@/utils/localize';
+import { contentByLang } from '@/utils/localize';
+import { scriptBodyFont } from '@/utils/langType';
 
 /**
  * Content for a single Home "Discover" spotlight (§ design.md Home hero feature
@@ -14,7 +15,7 @@ import { isDevanagariLang } from '@/utils/localize';
  * surface can be raised from one carousel.
  *
  * Compact layout: the reader's primary-language title sits inline next to the
- * icon (one row), a one-line blurb follows, then a CTA pill. The demoted second
+ * icon, followed by a short description and a CTA pill. The demoted second
  * language and the old context eyebrow chip were dropped — the title conveys the
  * section on its own — to keep the card short.
  *
@@ -29,7 +30,7 @@ export type FeatureSpotlight = {
   /** Section name — the prominent title, shown next to the icon. */
   titleHi: string;
   titleEn: string;
-  /** One-line supporting blurb explaining the section. */
+  /** Short description explaining the section. */
   descHi: string;
   descEn: string;
   /** Call-to-action label rendered in the bottom pill. */
@@ -68,8 +69,12 @@ export default function FeatureCard({
 }: Props) {
   const { colors, radii, typography, spacing } = useTheme();
   const { lang } = useGitaLanguage();
-  const isHi = isDevanagariLang(lang);
+  const regional = lang !== 'hi' && lang !== 'en';
+  const copyFont = regional
+    ? scriptBodyFont(lang, typography.meaning.fontFamily)
+    : lang === 'hi' ? typography.cardHindi.fontFamily : typography.cardLatin.fontFamily;
   const { fontScale } = useWindowDimensions();
+  const wrapTitle = compact ? fontScale > 1.2 : regional;
 
   // Home spotlight shows a single language line (the reader's primary); the
   // demoted second-language title is dropped to shorten the card. Catalog/detail
@@ -85,9 +90,6 @@ export default function FeatureCard({
       : { devPrimary: 19, devSecondary: 13, latPrimary: 21, latSecondary: 13 }
   );
 
-  const desc = isHi ? item.descHi : item.descEn;
-  const cta = isHi ? item.ctaHi : item.ctaEn;
-
   const titleText = (
     <Text
       style={{
@@ -98,7 +100,7 @@ export default function FeatureCard({
         fontStyle: primary.fontStyle,
         letterSpacing: primary.letterSpacing,
       }}
-      numberOfLines={compact && fontScale > 1.2 ? undefined : 1}
+      numberOfLines={wrapTitle ? undefined : 1}
     >
       {primary.text}
     </Text>
@@ -113,30 +115,7 @@ export default function FeatureCard({
     </View>
   ) : null;
 
-  // Default variant only — the compact strip carries no blurb. `desc` still
-  // reaches the accessibility label in both, so a screen reader on a festival
-  // day still hears "Today is Diwali" off a card that shows only the name.
-  const descText = (
-    <Text
-      style={[
-        styles.desc,
-        {
-          color: colors.inkSoft,
-          fontFamily: isHi ? typography.cardHindi.fontFamily : typography.cardLatin.fontFamily,
-          fontSize: isHi ? 13 : 14,
-          fontStyle: isHi ? 'normal' : 'italic',
-          // Devanagari needs ~1.7 leading (design.md type scale); the Latin
-          // default of 19 is too tight for Hindi and clips the upper matras.
-          lineHeight: isHi ? 22 : 19,
-          marginTop: spacing.sm,
-        },
-      ]}
-      numberOfLines={1}
-    >
-      {desc}
-    </Text>
-  );
-
+  // The compact strip keeps its description in the accessibility label only.
   if (compact) {
     return (
       <Pressable
@@ -223,7 +202,19 @@ export default function FeatureCard({
         {newBadge}
       </View>
 
-      {descText}
+      <Text
+        style={{
+          color: colors.inkSoft,
+          fontFamily: copyFont,
+          fontSize: lang === 'en' ? 14 : 13,
+          fontStyle: lang === 'en' ? 'italic' : 'normal',
+          lineHeight: lang === 'en' ? 19 : 22,
+          marginTop: spacing.sm,
+        }}
+        numberOfLines={regional ? undefined : 1}
+      >
+        {contentByLang(lang, item.descHi, item.descEn)}
+      </Text>
 
       <View style={styles.spacer} />
 
@@ -231,12 +222,13 @@ export default function FeatureCard({
         <Text
           style={{
             color: colors.saffronDeep,
-            fontFamily: isHi ? typography.cardHindi.fontFamily : typography.cardLatin.fontFamily,
+            fontFamily: copyFont,
             fontSize: 13,
-            fontStyle: isHi ? 'normal' : 'italic',
+            fontStyle: lang === 'en' ? 'italic' : 'normal',
+            flexShrink: 1,
           }}
         >
-          {cta}
+          {contentByLang(lang, item.ctaHi, item.ctaEn)}
         </Text>
         <Text style={[styles.ctaChevron, { color: colors.saffronDeep }]}>›</Text>
       </View>
@@ -291,9 +283,6 @@ const styles = StyleSheet.create({
     fontSize: 10,
     fontWeight: '600',
     textTransform: 'uppercase',
-  },
-  desc: {
-    // lineHeight is set inline per language (Hindi needs more leading than Latin).
   },
   spacer: {
     flex: 1,

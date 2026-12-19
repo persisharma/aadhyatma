@@ -34,6 +34,7 @@ import { useKundali } from '@/panchang/useKundali';
 import { computeWeeklyOutlook } from '@/panchang/weeklyOutlook';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, meaningByLang } from '@/utils/localize';
 import {
   pillTextStyle,
@@ -86,6 +87,11 @@ function transitSummaryEn(snapshot: GocharSnapshot): string {
 export default function GocharScreen({ navigation }: Props) {
   const { colors, typography, spacing, radii, elevation } = useTheme();
   const { lang } = useGitaLanguage();
+  const spoken = useMemo(() => {
+    if (lang === 'hi' || lang === 'en') return;
+    const { regionalTransitLabels }: typeof import('@/utils/regionalRashifal') = require('@/utils/regionalRashifal');
+    return regionalTransitLabels(lang);
+  }, [lang]);
   const rootNav = useNavigation<any>();
   const { chart, loadState, profile, people } = useKundali();
   const today = useJyotishNow(chart);
@@ -150,7 +156,7 @@ export default function GocharScreen({ navigation }: Props) {
           </Pressable>
           <View style={styles.headerCopy}>
             <Text
-              accessibilityLabel="Gochar"
+              accessibilityLabel={spoken ? contentByLang(lang, 'गोचर', 'Gochar') : 'Gochar'}
               style={{
                 color: colors.ink,
                 fontFamily: scriptTitleFont(lang, typography.readerTitle.fontFamily),
@@ -164,11 +170,11 @@ export default function GocharScreen({ navigation }: Props) {
               {/* With more than one person saved, "your" would be a guess —
                   name whose chart these transits are read against (§51a). */}
               {people.length > 1 && profile?.name
-                ? contentByLang(
+                ? dynamicLabel(
                   lang,
                   `आज के ग्रह ${profile.name} की कुंडली में`,
-                  `Today’s grahas in ${profile.name}’s chart`
-                )
+                  `Today’s grahas in ${profile.name}’s chart`,
+                  'todayChart', profile.name)
                 : contentByLang(lang, 'आज के ग्रह आपकी कुंडली में', 'Today’s grahas in your chart')}
             </Text>
           </View>
@@ -265,7 +271,7 @@ export default function GocharScreen({ navigation }: Props) {
               <Pressable
                 onPress={() => rootNav.navigate('Kundali')}
                 accessibilityRole="button"
-                accessibilityLabel="Create Kundali"
+                accessibilityLabel={spoken ? contentByLang(lang, 'जन्म कुंडली बनाएँ', 'Create Kundali') : 'Create Kundali'}
                 style={({ pressed }) => [
                   styles.createButton,
                   {
@@ -342,7 +348,7 @@ export default function GocharScreen({ navigation }: Props) {
 
               {sectionLabel('आज के गोचर', 'Today’s transits')}
               <View
-                accessibilityLabel={transitSummaryEn(snapshot)}
+                accessibilityLabel={spoken?.snapshot(snapshot) ?? transitSummaryEn(snapshot)}
                 style={[
                   styles.transitTable,
                   {
@@ -432,18 +438,18 @@ export default function GocharScreen({ navigation }: Props) {
                       )}
                     </Text>
                     <Text style={[styles.transitCol, styles.transitValue, { color: colors.inkSoft }]}>
-                      {contentByLang(
+                      {dynamicLabel(
                         lang,
                         `${transit.houseFromMoon} भाव`,
-                        ordinal(transit.houseFromMoon)
-                      )}
+                        ordinal(transit.houseFromMoon),
+                        'house', transit.houseFromMoon)}
                     </Text>
                     <Text style={[styles.transitCol, styles.transitValue, { color: colors.inkSoft }]}>
-                      {contentByLang(
+                      {dynamicLabel(
                         lang,
                         `${transit.houseFromLagna} भाव`,
-                        ordinal(transit.houseFromLagna)
-                      )}
+                        ordinal(transit.houseFromLagna),
+                        'house', transit.houseFromLagna)}
                     </Text>
                   </View>
                 ))}
@@ -482,11 +488,11 @@ export default function GocharScreen({ navigation }: Props) {
                             { color: colors.inkSoft },
                           ]}
                         >
-                          {contentByLang(
+                          {dynamicLabel(
                             lang,
                             `${theme.house} भाव · ${theme.themeHi}`,
-                            `${ordinal(theme.house)} · ${theme.themeEn}`
-                          )}
+                            `${ordinal(theme.house)} · ${theme.themeEn}`,
+                            'houseTheme', theme.house, contentByLang(lang, theme.themeHi, theme.themeEn))}
                         </Text>
                       </View>
                     ))}
@@ -511,7 +517,7 @@ export default function GocharScreen({ navigation }: Props) {
                       <View
                         key={day.dateKey}
                         accessible
-                        accessibilityLabel={day.lineEn}
+                        accessibilityLabel={spoken?.day(day) ?? day.lineEn}
                         style={[
                           styles.weeklyRow,
                           {
@@ -551,11 +557,11 @@ export default function GocharScreen({ navigation }: Props) {
                             lineHeight: 16,
                           }}
                         >
-                          {contentByLang(
+                          {dynamicLabel(
                             lang,
                             `चन्द्र ${RASHI_NAMES_HI[day.moonRashiIndex]} · ${day.chandraBalaHouse} भाव · ${day.taraBala.nameHi}`,
-                            `Moon ${RASHI_NAMES_EN[day.moonRashiIndex]} · ${ordinal(day.chandraBalaHouse)} · ${day.taraBala.nameEn}`
-                          )}
+                            `Moon ${RASHI_NAMES_EN[day.moonRashiIndex]} · ${ordinal(day.chandraBalaHouse)} · ${day.taraBala.nameEn}`,
+                            'moonHouse', contentByLang(lang, RASHI_NAMES_HI[day.moonRashiIndex], RASHI_NAMES_EN[day.moonRashiIndex]), day.chandraBalaHouse, contentByLang(lang, day.taraBala.nameHi, day.taraBala.nameEn))}
                         </Text>
                         <Text
                           style={[
@@ -594,7 +600,8 @@ export default function GocharScreen({ navigation }: Props) {
                 <>
                   {sectionLabel('साढ़े साती', 'Sade Sati')}
                   <View
-                    accessibilityLabel={`${sadeSatiView.headlineEn}. ${sadeSatiView.bodyEn}`}
+                    accessibilityLabel={lang === 'hi' || lang === 'en' ? `${sadeSatiView.headlineEn}. ${sadeSatiView.bodyEn}`
+                      : `${contentByLang(lang, sadeSatiView.headlineHi, sadeSatiView.headlineEn)}. ${meaningByLang(lang, sadeSatiView.bodyHi, sadeSatiView.bodyEn)}`}
                     style={[
                       styles.sadeSatiCard,
                       {
@@ -633,18 +640,18 @@ export default function GocharScreen({ navigation }: Props) {
                     </Text>
                     {upcoming?.nextTransitionAt && (
                       <Text style={[styles.sadeSatiBoundary, { color: colors.inkMuted }]}>
-                        {contentByLang(
+                        {dynamicLabel(
                           lang,
                           `शनि का अगला राशि-प्रवेश · ${formatDay(upcoming.nextTransitionAt, lang)}`,
-                          `Saturn’s next sign change · ${formatDay(upcoming.nextTransitionAt, lang)}`
-                        )}
+                          `Saturn’s next sign change · ${formatDay(upcoming.nextTransitionAt, lang)}`,
+                          'saturn', formatDay(upcoming.nextTransitionAt, lang))}
                       </Text>
                     )}
                     {sadeSatiView.phase !== 'none' && shaniEntry && (
                       <Pressable
                         onPress={openShaniPractice}
                         accessibilityRole="button"
-                        accessibilityLabel="Open Shani Ashtakam practice"
+                        accessibilityLabel={spoken ? contentByLang(lang, 'शनि अष्टकम् पढ़ें', 'Read Shani Ashtakam') : 'Open Shani Ashtakam practice'}
                         style={({ pressed }) => [
                           styles.practiceLink,
                           {
@@ -684,7 +691,7 @@ export default function GocharScreen({ navigation }: Props) {
                 ingresses.map((event) => (
                   <View
                     key={`${event.graha}-${event.at.getTime()}`}
-                    accessibilityLabel={`${GRAHA_NAMES_EN[event.graha]} enters ${RASHI_NAMES_EN[event.toRashiIndex]} on ${formatDay(event.at, 'en')}`}
+                    accessibilityLabel={spoken?.ingress(event, formatDay(event.at, lang)) ?? `${GRAHA_NAMES_EN[event.graha]} enters ${RASHI_NAMES_EN[event.toRashiIndex]} on ${formatDay(event.at, 'en')}`}
                     style={[
                       styles.ingressRow,
                       {
@@ -703,11 +710,11 @@ export default function GocharScreen({ navigation }: Props) {
                         lineHeight: 18,
                       }}
                     >
-                      {contentByLang(
+                      {dynamicLabel(
                         lang,
                         `${GRAHA_NAMES_HI[event.graha]} → ${RASHI_NAMES_HI[event.toRashiIndex]}`,
-                        `${GRAHA_NAMES_EN[event.graha]} → ${RASHI_NAMES_EN[event.toRashiIndex]}`
-                      )}
+                        `${GRAHA_NAMES_EN[event.graha]} → ${RASHI_NAMES_EN[event.toRashiIndex]}`,
+                        'arrow', contentByLang(lang, GRAHA_NAMES_HI[event.graha], GRAHA_NAMES_EN[event.graha]), contentByLang(lang, RASHI_NAMES_HI[event.toRashiIndex], RASHI_NAMES_EN[event.toRashiIndex]))}
                     </Text>
                     <Text style={[styles.ingressDate, { color: colors.inkMuted }]}>
                       {formatDay(event.at, lang)}

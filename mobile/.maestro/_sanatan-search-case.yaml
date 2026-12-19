@@ -11,7 +11,25 @@ appId: com.prashantsharma.vedansh
     direction: DOWN
     timeout: 60000
 - tapOn: "Language,.*"
-- tapOn: "${READING_LANGUAGE}"
+# On iOS the selected language is also the value of the App menus row.
+# Only its radio option selects the language and dismisses the sheet.
+- waitForAnimationToEnd
+# At accessibility sizes iOS reports the radio even when it is under the fixed Save bar.
+# Move the sheet body in small increments until the entire option is above that bar.
+- repeat:
+    while:
+      notVisible: { id: "language-option-app-${READING_LANGUAGE}", above: { id: save-language } }
+    times: 12
+    commands:
+      - swipe: { start: "50%,70%", end: "50%,53%", duration: 500 }
+      - waitForAnimationToEnd
+- tapOn:
+    id: "language-option-app-${READING_LANGUAGE}"
+    text: "${READING_LANGUAGE}"
+    above: { id: save-language }
+- extendedWaitUntil:
+    notVisible: { id: save-language }
+    timeout: 10000
 # The scroll can stop with Language as a sliver above the tab bar; the new
 # script's taller rows then push it below the fold (CI, Android, Gujarati).
 - scrollUntilVisible:
@@ -30,11 +48,11 @@ appId: com.prashantsharma.vedansh
 - pressKey: Enter
 - scrollUntilVisible:
     element:
-      text: "कोई परिचय नहीं मिला। दूसरा शब्द आज़माएँ।|No introductions found. Try another word.|કોઈ પરિચય નહીં મિલા। દૂસરા શબ્દ આજ઼માએઁ।|ಕೋಈ ಪರಿಚಯ ನಹೀಂ ಮಿಲಾ। ದೂಸರಾ ಶಬ್ದ ಆಜ಼ಮಾಏಁ।"
+      text: "${EMPTY_STATE}"
     direction: DOWN
     timeout: 15000
 # The back button is labelled in the reading language (#703).
-- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ"
+- tapOn: "Back|वापस|પાછા|ಹಿಂದೆ|मागे|వెనుకకు"
 - runFlow: _sanatan-home-entry.yaml
 - tapOn: { id: home-sanatan-card }
 - tapOn: { id: sanatan-search }

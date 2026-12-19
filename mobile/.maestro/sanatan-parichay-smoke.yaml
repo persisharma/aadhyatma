@@ -66,6 +66,7 @@ appId: com.prashantsharma.vedansh
 - assertVisible: "Zoom 1×"
 - tapOn: { id: image-viewer-zoom-in }
 - assertVisible: "Zoom 1.75×"
+- waitForAnimationToEnd
 - takeScreenshot: e2e-shots/sanatan-thirty-three-viewer
 - tapOn: { id: image-viewer-close }
 - assertNotVisible: { id: image-viewer }

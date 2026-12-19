@@ -2,7 +2,7 @@ import React from 'react';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
-import { pick } from '@/utils/localize';
+import { pick, spokenLabel } from '@/utils/localize';
 import { titleFontByLang } from '@/utils/langType';
 
 type Props = {
@@ -63,16 +63,16 @@ export default function ProgressResetDialog({ visible, targetLabel, readCount, o
             {pick(lang, {
               hi: `${readCount} पठित चिह्न मिट जाएँगे। पूर्ण पाठ की गिनती और अंतिम पठित स्थान वैसे ही रहेंगे।`,
               en: `${readCount} read marks will be cleared. Your completed readings and last-read place stay.`,
-              gu: `${readCount} વાંચેલાં ચિહ્નો ભૂંસાઈ જશે. પૂર્ણ પાઠની ગણતરી અને છેલ્લું વાંચેલું સ્થાન એમ જ રહેશે.`,
-              kn: `${readCount} ಓದಿದ ಗುರುತುಗಳು ಅಳಿಸಲ್ಪಡುತ್ತವೆ. ಪೂರ್ಣ ಪಾಠಗಳ ಎಣಿಕೆ ಮತ್ತು ಕೊನೆಯ ಓದಿದ ಸ್ಥಳ ಹಾಗೆಯೇ ಇರುತ್ತದೆ.`,
-              mr: `${readCount} वाचल्याच्या खुणा पुसल्या जातील. पूर्ण पाठांची गणती आणि शेवटचे वाचलेले स्थान तसेच राहील.`,
-              te: `${readCount} చదివిన గుర్తులు తొలగించబడతాయి. పూర్తయిన పాఠాల లెక్క, చివరిగా చదివిన స్థానం అలాగే ఉంటాయి.`,
+              gu: `વાંચેલા ભાગો પરની ${readCount} ${readCount === 1 ? 'નિશાની' : 'નિશાનીઓ'} ભૂંસાઈ જશે. પૂર્ણ પાઠની ગણતરી અને તમે જ્યાં અટક્યા હતા તે સ્થાન જળવાશે.`,
+              kn: `ಓದಿದ ಭಾಗಗಳ ${readCount} ${readCount === 1 ? 'ಗುರುತು ಅಳಿಯುತ್ತದೆ' : 'ಗುರುತುಗಳು ಅಳಿಯುತ್ತವೆ'}. ಪೂರ್ಣ ಪಠಣಗಳ ಸಂಖ್ಯೆ ಮತ್ತು ಕೊನೆಯದಾಗಿ ಓದಿದ ಸ್ಥಳ ಬದಲಾಗುವುದಿಲ್ಲ.`,
+              mr: `${readCount === 1 ? 'वाचनाची 1 खूण पुसली जाईल' : `वाचनाच्या ${readCount} खुणा पुसल्या जातील`}. पूर्ण पाठांची संख्या आणि जिथे वाचन थांबवले होते ती जागा तशीच राहील.`,
+              te: `చదివిన భాగాలపై ఉన్న ${readCount} ${readCount === 1 ? 'గుర్తు తొలగిపోతుంది' : 'గుర్తులు తొలగిపోతాయి'}. పూర్తి పారాయణాల సంఖ్య, చివరిసారి చదివిన చోటు అలాగే ఉంటాయి.`,
             })}
           </Text>
           <Pressable
             onPress={onConfirm}
             accessibilityRole="button"
-            accessibilityLabel="Reset progress"
+            accessibilityLabel={spokenLabel(lang, 'Reset progress', 'प्रगति रीसेट')}
             testID="progress-reset-confirm"
             style={({ pressed }) => [
               styles.confirmBtn,
@@ -87,12 +87,12 @@ export default function ProgressResetDialog({ visible, targetLabel, readCount, o
           <Pressable
             onPress={onCancel}
             accessibilityRole="button"
-            accessibilityLabel="Cancel"
+            accessibilityLabel={spokenLabel(lang, 'Cancel', 'रद्द करें')}
             hitSlop={12}
             style={styles.cancelBtn}
           >
             <Text style={[styles.cancelText, { color: colors.inkMuted }]}>
-              {pick(lang, { hi: 'रहने दें', en: 'Cancel', gu: 'રહેવા દો', kn: 'ರದ್ದುಮಾಡಿ', mr: 'रद्द करा', te: 'రద్దు చేయండి' })}
+              {pick(lang, { hi: 'रहने दें', en: 'Cancel', gu: 'રદ કરો', kn: 'ರದ್ದುಮಾಡಿ', mr: 'रद्द करा', te: 'రద్దు చేయండి' })}
             </Text>
           </Pressable>
         </Pressable>

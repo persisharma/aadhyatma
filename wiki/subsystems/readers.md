@@ -1,8 +1,8 @@
 ---
 title: Readers
 type: subsystem
-sources: [mobile/src/data/searchTools.ts, mobile/src/data/stuti/lalita-sahasranama.json, mobile/scripts/build-search.ts, mobile/src/data/searchPostings.ts, mobile/src/data/searchIndex.ts, mobile/src/components/AutoSlideScrollView.tsx, mobile/src/screens/_useAutoSlide.ts, mobile/src/utils/autoSlideStore.ts, mobile/src/components/AutoSlideButton.tsx, mobile/src/screens/GarudPuranReaderScreen.tsx, mobile/src/screens/GarudPuranChaptersScreen.tsx, mobile/src/data/garud-puran/index.ts, mobile/src/screens/DailyBhaktiScreen.tsx, mobile/src/components/ReadingArtwork.tsx, mobile/src/components/ProseReadingCard.tsx, mobile/src/components/ProseParagraph.tsx, mobile/src/components/ReaderHeader.tsx, mobile/src/screens/_useReaderReadAloud.ts, mobile/src/components/readAloud/ReadAloudButton.tsx, mobile/src/data/valmiki-ramayan/index.ts, mobile/src/screens/GitaReaderScreen.tsx, mobile/src/screens/ValmikiRamayanReaderScreen.tsx, mobile/src/screens/ShivaStrotamReaderScreen.tsx, mobile/src/screens/SundarkandReaderScreen.tsx, mobile/src/screens/DurgaStotramReaderScreen.tsx, mobile/src/screens/AshtakamReaderScreen.tsx, mobile/src/data/ashtakam/index.ts, mobile/src/data/aarti/ids.ts, mobile/src/data/aarti/index.ts, mobile/src/data/aarti/shani-aarti.json, mobile/src/data/aarti/dattatreya-aarti.json, mobile/src/data/surya-chalisa/surya-chalisa.json, mobile/src/data/chalisaRegistry.ts, mobile/src/data/texts.ts, mobile/src/screens/_useSafeChapter.ts, mobile/src/components/NextChapterCard.tsx, mobile/src/components/PrevChapterCard.tsx, mobile/src/components/AddToRoutineButton.tsx, mobile/src/screens/__tests__/readerAutoAdvance.test.tsx, mobile/src/screens/__tests__/gitaAutoAdvance.test.tsx, mobile/src/screens/__tests__/AshtakamReaderScreen.test.tsx, scripts/build-valmiki-ramayan.py, mobile/src/data/japam/index.ts, mobile/src/data/backgrounds.ts, RULEBOOK.md]
-last_verified_date: 2026-12-18
+sources: [mobile/src/data/katha-vachan/index.ts, mobile/src/data/sanatan-parichay/index.ts, mobile/src/readAloud/verseAdapter.ts, mobile/src/screens/KathaVachanReaderScreen.tsx, mobile/scripts/regionalEdition.test.cjs, mobile/src/data/searchTools.ts, mobile/src/data/stuti/lalita-sahasranama.json, mobile/scripts/build-search.ts, mobile/src/data/searchPostings.ts, mobile/src/data/searchIndex.ts, mobile/src/components/AutoSlideScrollView.tsx, mobile/src/screens/_useAutoSlide.ts, mobile/src/utils/autoSlideStore.ts, mobile/src/components/AutoSlideButton.tsx, mobile/src/screens/GarudPuranReaderScreen.tsx, mobile/src/screens/GarudPuranChaptersScreen.tsx, mobile/src/data/garud-puran/index.ts, mobile/src/screens/DailyBhaktiScreen.tsx, mobile/src/components/ReadingArtwork.tsx, mobile/src/components/ProseReadingCard.tsx, mobile/src/components/ProseParagraph.tsx, mobile/src/components/ReaderHeader.tsx, mobile/src/screens/_useReaderReadAloud.ts, mobile/src/components/readAloud/ReadAloudButton.tsx, mobile/src/data/valmiki-ramayan/index.ts, mobile/src/screens/GitaReaderScreen.tsx, mobile/src/screens/ValmikiRamayanReaderScreen.tsx, mobile/src/screens/ShivaStrotamReaderScreen.tsx, mobile/src/screens/SundarkandReaderScreen.tsx, mobile/src/screens/DurgaStotramReaderScreen.tsx, mobile/src/screens/AshtakamReaderScreen.tsx, mobile/src/data/ashtakam/index.ts, mobile/src/data/aarti/ids.ts, mobile/src/data/aarti/index.ts, mobile/src/data/aarti/shani-aarti.json, mobile/src/data/aarti/dattatreya-aarti.json, mobile/src/data/surya-chalisa/surya-chalisa.json, mobile/src/data/chalisaRegistry.ts, mobile/src/data/texts.ts, mobile/src/screens/_useSafeChapter.ts, mobile/src/components/NextChapterCard.tsx, mobile/src/components/PrevChapterCard.tsx, mobile/src/components/AddToRoutineButton.tsx, mobile/src/screens/__tests__/readerAutoAdvance.test.tsx, mobile/src/screens/__tests__/gitaAutoAdvance.test.tsx, mobile/src/screens/__tests__/AshtakamReaderScreen.test.tsx, scripts/build-valmiki-ramayan.py, mobile/src/data/japam/index.ts, mobile/src/data/backgrounds.ts, RULEBOOK.md]
+last_verified_date: 2026-12-19
 confidence: high
 status: current
 ---
@@ -12,6 +12,13 @@ status: current
 **Android pack delivery, 14 December 2026.** An explicitly enrolled release uses `mobile/protection/generate.js` and the local `content-packs` Expo module. Metro replaces eligible lazy JSON imports, the 73 Vālmīki parts, and the search directory and text chunks. The normal editorial transform runs before packing. The old runtime and iOS keep their reader formats. See [offline Android packs](../../docs/engineering/android-offline-packs.md) for activation and device gates.
 
 **Offline search, 14 December 2026.** Production exports compile a compressed directory and chunked verse index from the reader projection. Schema 2 references Ramcharitmanas, Sundarkand and Durga Saptashati fields from their lazy chapters. The compiler checks the character tables against each canonical field and stores literal exceptions. Matching temple bodies share text while keeping independent category rows. Other sources stay in the snapshot to avoid warming unrelated reader payloads. The app can search titles immediately and show partial verse matches. Hashed postings narrow candidates, then the original normalized fields determine exact, prefix and substring matches. Search preserves the original row order within each rank. A new bundle replaces the content-addressed snapshot. Development and recovery use the live reader builders. See RULEBOOK §7 and design §36.
+
+`searchSectionText` supplies the displayed name and description for each
+section and the terms used to find it in all six languages. The directory
+also indexes the displayed deity names. The verse compiler groups nearby
+rows into blocks of up to 96 KiB before compression. The snapshot test
+compares the directory, all verse fields and the ranked results with the
+live builders.
 
 **14 December 2026.** OnboardingSetupSheet previews the chosen script and size immediately. The optional `passage` in ReadingSizePickerSheet previews Sanatan prose using the meaning token. Settings retains the verse sample. Both use the same font scale preference.
 
@@ -239,6 +246,13 @@ marks stay" under Start Over). Reset (long-press a library/chapter card, or the 
 `ProgressResetDialog` → clears marks only (never पाठ, never the position) → inline 6 s undo.
 `readerReadDwell.test.ts` fails if any `setProgress` screen lacks the hook.
 
+The four regional resume sheets translate the prompt, saved place, next
+unread position and actions, including a finished reading. The English line
+under the prompt remains. The Hindi and English sheets keep bilingual
+actions. The sheet scrolls at large text sizes. Library and chapter cards
+announce progress, reset and undo in the regional language while keeping
+their existing navigation labels.
+
 ## Garud Puran source research (not integrated)
 
 As of 2026-10-01, `docs/content/garud-puran/README.md` inventories the separate
@@ -403,8 +417,13 @@ Reader bookmark actions require a successful read of the complete local collecti
 
 ### Katha Vachan
 
+The regional Maestro flow captures the complete quotation and its link before
+centring the link to open Gita 2.7. On iOS the reader ends above the fixed
+tabs. A link reported above the tabs can still have its centre outside the
+scroll view. Check the actual destination, then the bookmark on re-entry.
+
 Pustakalay → Katha Vachan opens with a Bhagavat Katha Saptah shortcut for the
-36 stories in seven sittings, followed by the 93 Hindi kathas in 19 chapters.
+36 stories in seven sittings, followed by the 93 kathas in 19 chapters.
 Saptah retains its own saved positions and Continue action.
 The catalog loads the chapter manifest. Entering a chapter loads its two to six
 stories from bundled JSON. Each story is one horizontally paged, vertically
@@ -415,10 +434,12 @@ index. Keep existing positions stable when extending the manuscript.
 Narration, the 22 original recitations, and the 93 passage references are readable
 offline. A linked verse opens from the citation directly under the quotation. Katha Vachan, Bhagavat Saptah and Gita Saar story citations use the same CitationVisit scope as Daily Bhakti. The visited scripture keeps its chapter checkpoints, Resume timestamp and read coverage through reader replacements and Back.
 Other related readings are named by passage. Back returns to the story.
-Editorial references stay private. The manuscript
-and its read-aloud voice use Hindi in every interface language. A silent start
-marks Hindi unavailable for this session. The visible reader can retry on return
-from voice settings. Continue Reading uses the global Katha number. Both ends
+Editorial references stay private. Gujarati, Kannada, Marathi and Telugu
+use the corresponding story text, reference note and voice. The Hindi and
+English interfaces use the original Hindi story and Hindi voice. Each
+quotation retains its manuscript position and script. A silent start marks
+only the requested voice language unavailable for this session. The visible
+reader can retry on return from voice settings. Continue Reading uses the global Katha number. Both ends
 of a chapter have the shared swipe card and a button when a neighbour exists.
 Global search indexes each story's title, narration and reference in its own
 resumable step after the containing chapter loads.
@@ -428,6 +449,22 @@ resumable step after the containing chapter loads.
 Story citations resolve against the selected readings first and the full Sanskrit
 edition next. The story still holds its full quotation and reference. Coverage and
 the Katha Vachan inventory live in [the content parity record](../../docs/content-parity/bhagavat-saptah.md).
+
+The regional edition resolves 14 day headings and short titles, 36 story
+titles and 57 blocks of narration. Keep the 21 recitations interleaved in
+their original positions. Both the reader and `readAloud/verseAdapter.ts`
+resolve narration with `commentaryByLang` and shlokas with `verseLinesByLang`.
+The [language review](../../docs/content-parity/regional-meanings.md) explains
+how to rebuild the edition and check the resulting spoken script.
+
+### Sanatan Parichay
+
+Each of the 13 lessons has three pages. Resolve each complete source pair
+before splitting paragraphs. Page two retains the illustration, caption and
+scalable legend. The narration and share builder include its full explanation.
+Keep variant rosters separate, and preserve original page indices for translated
+search results. The reading estimate uses the active language at 150 words
+per minute. The [sharing notes](share.md) cover series captions.
 
 ### Shared illustrated Granth index
 

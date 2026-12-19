@@ -4,7 +4,8 @@ import ListingCard from './ListingCard';
 import ObservanceArtwork from './ObservanceArtwork';
 import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage, type Lang } from '@/data/gita/language';
-import { contentByLang, isDevanagariLang } from '@/utils/localize';
+import { dynamicLabel } from '@/utils/dynamicLabel';
+import { contentByLang } from '@/utils/localize';
 import { scriptTitleFont, scriptBodyFont } from '@/utils/langType';
 import { usePanchangLocation } from '@/contexts/PanchangLocationContext';
 import { usePanchangCalendarSystem } from '@/panchang/usePanchang';
@@ -15,27 +16,17 @@ import {
 } from '@/contexts/MuhuratFollowContext';
 import { getEventRule, TIER_LABELS, type MuhuratTier, type OccasionId } from '@/panchang/eventMuhurat';
 import { verdictForDate } from '@/panchang/muhuratFinderScan';
-import { formatClock } from '@/panchang/muhuratFormat';
-import { transliterateDevanagari } from '@/utils/transliterate';
-
-const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const MONTHS_HI = ['जन', 'फ़र', 'मार्च', 'अप्रै', 'मई', 'जून', 'जुल', 'अग', 'सित', 'अक्टू', 'नवं', 'दिसं'];
+import { formatShortDate, formatClock } from '@/panchang/muhuratFormat';
 
 function startOfLocalDay(d: Date): Date {
   return new Date(d.getFullYear(), d.getMonth(), d.getDate());
-}
-
-function shortDate(date: Date, lang: Lang): string {
-  const months =
-    lang === 'en' ? MONTHS_EN : isDevanagariLang(lang) ? MONTHS_HI : MONTHS_HI.map((m) => transliterateDevanagari(m, lang));
-  return `${date.getDate()} ${months[date.getMonth()]}`;
 }
 
 function relativeLabel(date: Date, from: Date, lang: Lang): string {
   const days = Math.round((startOfLocalDay(date).getTime() - startOfLocalDay(from).getTime()) / 86400000);
   if (days <= 0) return contentByLang(lang, 'आज', 'today');
   if (days === 1) return contentByLang(lang, 'कल', '1d');
-  return contentByLang(lang, `${days}द`, `${days}d`);
+  return dynamicLabel(lang, `${days}द`, `${days}d`, 'shortDays', days);
 }
 
 type Row = {
@@ -138,7 +129,7 @@ export default function MuhuratFollowList({
           : notices
             ? [
                 r.advanceDays > 0
-                  ? contentByLang(lang, `${r.advanceDays} दिन पहले`, `${r.advanceDays}d before`)
+                  ? dynamicLabel(lang, `${r.advanceDays} दिन पहले`, `${r.advanceDays}d before`, 'before', r.advanceDays)
                   : null,
                 r.dayOf && r.windowStart
                   ? `${contentByLang(lang, r.windowNameHi ?? '', r.windowNameEn ?? '')} ${formatClock(r.windowStart)}`
@@ -151,12 +142,12 @@ export default function MuhuratFollowList({
           <ListingCard key={`${r.occasionId}:${r.dateKey}`}
             testID={`muhurat-follow-row-${r.occasionId}`} variant="observance" language={lang}
             title={contentByLang(lang, r.nameHi, r.nameEn)}
-            accessibilityLabel={`${contentByLang(lang, r.nameHi, r.nameEn)} ${shortDate(r.date, lang)}. ${detail}`}
+            accessibilityLabel={`${contentByLang(lang, r.nameHi, r.nameEn)} ${formatShortDate(r.date, lang)}. ${detail}`}
             onPress={() => onOpen(r.occasionId, r.date.getTime())}
             thumbnail={<ObservanceArtwork rule={{ category: 'vrat', deityEn: 'Traditional observance' }} />}
             meta={<>
               <Text style={{ fontFamily: bodyFont, fontSize: 12, lineHeight: 20, color: colors.saffronDeep }}>
-                {shortDate(r.date, lang)} · {relativeLabel(r.date, today, lang)}
+                {formatShortDate(r.date, lang)} · {relativeLabel(r.date, today, lang)}
                 {r.tier !== 'excluded' ? ` · ${contentByLang(lang, TIER_LABELS[r.tier].hi, TIER_LABELS[r.tier].en)}` : ''}
               </Text>
               <Text style={{ fontFamily: bodyFont, fontSize: 12, lineHeight: 20, color: drifted ? colors.avoidDeep : colors.inkSoft }}>{detail}</Text>

@@ -3,6 +3,7 @@ import { tonightTitle } from '@/panchang/preDawn';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang } from '@/utils/localize';
 import { scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 import { formatClock } from '@/panchang/muhuratFormat';
@@ -45,7 +46,8 @@ export default function ObservanceNowRibbon({
   const meta = [
     deity,
     tonight
-      ? contentByLang(lang, `सूर्योदय ${formatClock(sunrise)} तक`, `until sunrise ${formatClock(sunrise)}`)
+      ? dynamicLabel(lang, `सूर्योदय ${formatClock(sunrise)} तक`, `until sunrise ${formatClock(sunrise)}`,
+        'sunrise', formatClock(sunrise))
       : rule.kathaId
         ? contentByLang(lang, 'कथा पढ़ें', 'Read the katha')
         : null,

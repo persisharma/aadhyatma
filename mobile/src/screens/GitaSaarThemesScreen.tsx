@@ -22,6 +22,7 @@ import { gitaSaarExperiences } from '@/data/gita-saar/experience';
 import { gitaSaarStories } from '@/data/gita-saar/stories';
 import { useGitaSaarLearning } from '@/data/gita-saar/learningStore';
 import { useGitaLanguage } from '@/data/gita/language';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, pick } from '@/utils/localize';
 import { meaningToken, scriptTitleFont } from '@/utils/langType';
 import { getSourceBackground } from '@/data/backgrounds';
@@ -471,11 +472,11 @@ export default function GitaSaarThemesScreen({ navigation }: Props) {
                       </ProseParagraph>
                       <View style={styles.cardBottom}>
                         <ProseParagraph style={[small, { fontSize: 11 }]}>
-                          {contentByLang(
+                          {dynamicLabel(
                             lang,
                             `${theme.verseCount} श्लोक`,
-                            `${theme.verseCount} verses`
-                          )}
+                            `${theme.verseCount} verses`,
+                            'verses', theme.verseCount)}
                         </ProseParagraph>
                         <AppIcon
                           name="next"
@@ -563,11 +564,11 @@ export default function GitaSaarThemesScreen({ navigation }: Props) {
                           <ProseParagraph
                             style={[small, { color: colors.saffronDeep }]}
                           >
-                            {contentByLang(
+                            {dynamicLabel(
                               lang,
                               `गीता ${v.gitaChapter}.${v.gitaVerse}`,
-                              `Gita ${v.gitaChapter}.${v.gitaVerse}`
-                            )}
+                              `Gita ${v.gitaChapter}.${v.gitaVerse}`,
+                              'gita', v.gitaChapter, v.gitaVerse)}
                           </ProseParagraph>
                           <ProseParagraph
                             style={[
@@ -683,11 +684,11 @@ export default function GitaSaarThemesScreen({ navigation }: Props) {
               </View>
             )}
             <ProseParagraph style={[small, styles.total]}>
-              {contentByLang(
+              {dynamicLabel(
                 lang,
                 `${gitaSaarChaptersManifest.length} विषय · ${gitaSaarTotal} चुने हुए श्लोक`,
-                `${gitaSaarChaptersManifest.length} themes · ${gitaSaarTotal} carefully chosen verses`
-              )}
+                `${gitaSaarChaptersManifest.length} themes · ${gitaSaarTotal} carefully chosen verses`,
+                'themes', gitaSaarChaptersManifest.length, gitaSaarTotal)}
             </ProseParagraph>
           </View>
         </ScrollView>

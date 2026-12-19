@@ -1,7 +1,8 @@
 import React, * as mockReact from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
 import { Text, View as mockView } from 'react-native';
-import { GitaLanguageProvider } from '@/data/gita/language';
+import ResumeReadingSheet from '@/components/ResumeReadingSheet';
+import { GitaLanguageProvider, type Lang } from '@/data/gita/language';
 import { ReadingProgressProvider } from '@/contexts/ReadingProgressContext';
 import LibraryCard from '@/components/LibraryCard';
 import GitaChapterCard from '@/components/GitaChapterCard';
@@ -66,7 +67,7 @@ afterEach(() => {
   });
 });
 
-async function render(el: React.ReactElement, lang: 'hi' | 'en' = 'hi') {
+async function render(el: React.ReactElement, lang: Lang = 'hi') {
   let tree!: TestRenderer.ReactTestRenderer;
   await act(async () => {
     tree = TestRenderer.create(
@@ -100,6 +101,23 @@ describe('LibraryCard read coverage', () => {
     seedGita();
     const tree = await render(<LibraryCard entry={chalisa} onPress={() => undefined} />);
     expect(textOf(tree)).toContain('2 पाठ');
+  });
+
+  test.each([
+    ['gu', '40 ચોપાઈ', 'અર્થ સાથે', 'પાઠ'],
+    ['kn', '40 ಚೌಪಾಯಿಗಳು', 'ಅರ್ಥ ಸಹಿತ', 'ಪಠಣಗಳು'],
+    ['mr', '40 चौपाया', 'अर्थासह', 'पाठ'],
+    ['te', '40 చౌపాయిలు', 'అర్థాలతో', 'పారాయణాలు'],
+  ] as const)('%s localizes the catalogue description and completed reading count', async (lang, verses, meaning, readings) => {
+    seedGita();
+    const tree = await render(<LibraryCard entry={chalisa} onPress={() => undefined} />, lang);
+    const text = textOf(tree);
+    expect(text).toContain(verses);
+    expect(text).toContain(meaning);
+    expect(text).toContain('2 ' + readings);
+    expect(text).not.toContain('अर्थ सहित');
+    const card = tree.root.findByType(LibraryCard).findAll(n => !!n.props.accessibilityValue)[0];
+    expect(card.props.accessibilityValue.text).toContain('2 ' + readings);
   });
 
   test('an unread text renders exactly as before', async () => {
@@ -156,6 +174,35 @@ describe('chapter cards inside GranthProgressScope', () => {
     expect(textOf(tree)).not.toContain('23 / 43');
   });
 
+  test.each([
+    ['gu', 'પૂર્ણ પાઠ', 'પૂર્ણ પાઠ', 'પ્રગતિ રીસેટ કરો', '43માંથી 23 વાંચ્યા', '1 નિશાની'],
+    ['kn', 'ಪೂರ್ಣ ಪಠಣ', 'ಪೂರ್ಣ ಪಠಣಗಳು', 'ಪ್ರಗತಿಯನ್ನು ಮರುಹೊಂದಿಸಿ', '43ರಲ್ಲಿ 23 ಓದಲಾಗಿದೆ', '1 ಗುರುತು'],
+    ['mr', 'पूर्ण पाठ', 'पूर्ण पाठ', 'प्रगती रीसेट करा', '43 पैकी 23 वाचले', '1 खूण'],
+    ['te', 'పూర్తి పారాయణం', 'పూర్తి పారాయణాలు', 'పురోగతిని రీసెట్ చేయండి', '43లో 23 చదివారు', '1 గుర్తు'],
+  ] as const)('%s announces progress, full readings and the action to clear marks', async (lang, one, two, reset, position, mark) => {
+    seedGita();
+    const store = JSON.parse(mockStore[COVERAGE_KEY]);
+    store.paath[gita.id] = 1;
+    mockStore[COVERAGE_KEY] = JSON.stringify(store);
+    const tree = await render(<>
+      <GranthProgressScope sourceId={gita.id}>
+        <GitaChapterCard chapter={gitaChaptersManifest[2]} onPress={jest.fn()} />
+      </GranthProgressScope>
+      <GranthProgressScope sourceId={chalisa.id}>{null}</GranthProgressScope>
+    </>, lang);
+    const summaries = tree.root.findAllByProps({ testID: 'granth-progress-summary' });
+    for (const [n, word] of [[1, one], [2, two]] as const) {
+      expect(textOf(tree)).toContain(n + ' ' + word);
+      expect(summaries.some(view => view.props.accessibilityLabel.includes(n + ' ' + word))).toBe(true);
+    }
+    const card = tree.root.findAll(n => n.props.accessibilityValue?.text === position)[0];
+    expect(card.props.accessibilityActions[0].label).toBe(reset);
+    const dialog = await render(<ProgressResetDialog visible targetLabel="3" readCount={1}
+      onConfirm={jest.fn()} onCancel={jest.fn()} />, lang);
+    expect(textOf(dialog)).toContain(mark);
+    expect(dialog.root.findByProps({ testID: 'progress-reset-confirm' }).props.accessibilityLabel).toBe(reset);
+  });
+
   test('long-press resets just that chapter', async () => {
     seedGita();
     const tree = await renderList();
@@ -184,10 +231,52 @@ describe('resume sheet coverage', () => {
     return null;
   }
 
+
+  const regional = [
+    ['gu', 'જ્યાં અટક્યા હતા ત્યાંથી આગળ વાંચશો?', 'અધ્યાય 3 · શ્લોક', 'કુલ 9%', 'વાંચેલા', 'ફરીથી વાંચો', 'પાઠ'],
+    ['kn', 'ನಿಲ್ಲಿಸಿದಲ್ಲಿಂದ ಓದು ಮುಂದುವರಿಸುವಿರಾ?', 'ಅಧ್ಯಾಯ 3 · ಶ್ಲೋಕ', 'ಒಟ್ಟು 9%', 'ಓದಿದ', 'ಮತ್ತೆ ಓದಿ', 'ಪಠಣಗಳು'],
+    ['mr', 'जिथे थांबलात तिथून पुढे वाचायचे?', 'अध्याय 3 · श्लोक', 'एकूण 9%', 'वाचलेल्या', 'पुन्हा वाचा', 'पाठ'],
+    ['te', 'ఆపిన చోటు నుంచి చదవడం కొనసాగించాలా?', 'అధ్యాయం 3 · శ్లోకం', 'మొత్తం 9%', 'చదివిన', 'మళ్లీ చదవండి', 'పారాయణాలు'],
+  ] as const;
+
+  test.each(regional)('%s shows the saved and next positions with the correct progress', async (lang, prompt, label, total, marks) => {
+    seedGita();
+    await render(<Probe />, lang);
+    const tree = await render(<ResumeReadingSheet visible titleHi={gita.nameHi} titleEn={gita.nameEn}
+      locationHi="अध्याय 3 · श्लोक 5" locationEn="Chapter 3 · Verse 5"
+      onDismiss={close} onResume={jest.fn()} onStartOver={jest.fn()} {...out} />, lang);
+    const text = textOf(tree);
+    for (const word of [prompt, label + ' 5', label + ' 24', '23 / 43', total, marks]) expect(text).toContain(word);
+    expect(text).not.toMatch(/अगला अपठित|जहाँ छोड़ा था|इस भाग में|पठित चिह्न|सभी अध्याय/);
+    act(() => tree.root.findByProps({ testID: 'resume-next-unread' }).props.onPress());
+    expect(navigate).toHaveBeenCalledWith('GitaReader', expect.objectContaining({ chapter: 3, initialIndex: 23 }));
+  });
+
+  test.each(regional)('%s retains full reading counts and a separate return to the saved place', async (lang, _prompt, _label, _total, _marks, again, readings) => {
+    seedGita();
+    const onResume = jest.fn(), onReadAgain = jest.fn();
+    function Finished() {
+      const props = useResumeSheetCoverage(chalisa,
+        { sourceId: chalisa.id, verseIndex: 42, updatedAt: 2 },
+        { navigate } as unknown as Parameters<typeof useResumeSheetCoverage>[2], close);
+      return <ResumeReadingSheet visible titleHi={chalisa.nameHi} titleEn={chalisa.nameEn}
+        locationHi="पद 43" locationEn="Verse 43" onDismiss={close} onResume={onResume}
+        onStartOver={jest.fn()} {...props} onReadAgain={onReadAgain} />;
+    }
+    const tree = await render(<Finished />, lang);
+    expect(textOf(tree)).toContain(again);
+    expect(textOf(tree)).toContain('2 ' + readings);
+    expect(textOf(tree)).not.toMatch(/फिर आरंभ से पढ़ें|अंतिम पठित स्थान खोलें/);
+    act(() => tree.root.findByProps({ testID: 'resume-last-read' }).props.onPress());
+    expect(onResume).toHaveBeenCalledTimes(1);
+    expect(onReadAgain).not.toHaveBeenCalled();
+  });
+
   test('reports chapter + overall coverage and jumps to the first unread verse', async () => {
     seedGita();
     await render(<Probe />);
-    expect(out.coverageHi).toBe('इस भाग में 23 / 43 पठित · कुल 9%');
+    expect(out.coverage?.en).toBe('23 / 43 read here · 9% overall');
+    expect(out.coverage?.hi).toBe('इस भाग में 23 / 43 पठित · कुल 9%');
     expect(out.nextUnreadHi).toBe('अध्याय 3 · श्लोक 24');
     expect(out.onAllChapters).toBeDefined();
     await act(async () => out.onNextUnread!());
@@ -197,7 +286,7 @@ describe('resume sheet coverage', () => {
 
   test('with nothing read yet it adds only the chapters link', async () => {
     await render(<Probe />);
-    expect(out.coverageHi).toBeUndefined();
+    expect(out.coverage).toBeUndefined();
     expect(out.onNextUnread).toBeUndefined();
     expect(out.onAllChapters).toBeDefined();
   });

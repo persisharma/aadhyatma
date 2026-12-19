@@ -1844,3 +1844,19 @@ Reconciled [[panchang]] with the List house cards and Sudarshan shortcut. The ch
 ## [2026-12-19] ingest | Instagram Home gallery rollout
 
 Documented the gallery route, recovery on cold launch, archive filtering and production OTA verification in [[subsystems/engagement-prompts]].
+
+## [2026-12-19] ingest | Regional narration, lesson text and Jyotish readings
+
+Updated [[languages]], [[readers]], [[share]] and [[panchang]] with the Katha
+and Saptah voice paths, complete Sanatan pages and captions, chart wording,
+library and search labels, resume actions, Home cards, lunar birthdays,
+family records, the enlarged language picker and Namkaran’s per-share
+choice. Updated [[sanatan-parichay]] with the iOS illustration download and
+the native screenshot checks. The review record distinguishes automated
+coverage from independent editorial and device checks.
+
+## [2026-12-19] ingest | Katha citation on iOS
+
+Recorded the scroll boundary in [[readers]]. The flow checks the complete
+quotation before centring the verse link, then verifies Gita 2.7 and the
+saved bookmark after returning.

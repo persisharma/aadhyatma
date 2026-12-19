@@ -77,7 +77,12 @@ describe.each(['hi', 'en', 'gu', 'kn', 'mr', 'te'] as const)('%s reading layout'
       expect(cards.map(node => node.props.testID)).toEqual(GRAHA_ORDER.slice(rowIndex * 3, rowIndex * 3 + 3).map(graha => `kundali-graha-${graha}`));
     }
     tap(grahas, { testID: 'kundali-graha-saturn' });
-    expect(grahas.root.findByProps({ accessibilityLabel: 'Done with Kundali explanation' })).toBeTruthy();
+    const done = {
+      hi: 'Done with Kundali explanation', en: 'Done with Kundali explanation',
+      gu: 'કુંડળીનું વિવરણ પૂરું કરો', kn: 'ಜಾತಕದ ವಿವರಣೆ ಮುಗಿಸಿ',
+      mr: 'कुंडलीचं स्पष्टीकरण पूर्ण करा', te: 'జాతక వివరణ పూర్తి చేయండి',
+    }[lang];
+    expect(grahas.root.findByProps({ accessibilityLabel: done, accessibilityRole: 'button' })).toBeTruthy();
     const reading = grahas.root.findByProps({ testID: 'kundali-reading-saturn' });
     expect(reading.findAllByType(Native.Text).every(node => node.props.numberOfLines === undefined)).toBe(true);
   });

@@ -430,6 +430,8 @@ type ResolvedScope = {
   /** Caption's quoted line: the title, else the first sentence (raw hi/en). */
   firstLineHi: string;
   firstLineEn: string;
+  /** Resolve each source pair before adjoining the dynamic page label. */
+  caption: { sectionName: string; verseLabel: string; firstLine: string };
   pagination: ProsePagination;
 };
 
@@ -446,10 +448,13 @@ type ShareMoment = 'verse-shared' | 'prose-shared';
 const proseShareMoment = (page: ProsePage | undefined): ShareMoment =>
   page?.devotional ? 'verse-shared' : 'prose-shared';
 
-const pageWord = (n: number, m: number): { hi: string; en: string } => ({
-  hi: `पृष्ठ ${n}/${m}`,
-  en: `page ${n}/${m}`,
-});
+function pageWord(lang: Lang, n: number, total?: number) {
+  const word = total === undefined && n !== 1 ? 'pages' : 'page';
+  const localized = contentByLang(lang, 'पृष्ठ', word);
+  return total === undefined
+    ? { hi: `${n} पृष्ठ`, en: `${n} ${word}`, text: `${n} ${localized}` }
+    : { hi: `पृष्ठ ${n}/${total}`, en: `page ${n}/${total}`, text: `${localized} ${n}/${total}` };
+}
 
 function defaultSelection(count: number): boolean[] {
   return Array.from({ length: count }, (_, i) => i < MAX_SHARE_PAGES);
@@ -457,21 +462,26 @@ function defaultSelection(count: number): boolean[] {
 
 function resolveScopes(content: ShareableProse, lang: Lang): ResolvedScope[] {
   const t = (hi: string, en?: string) => contentByLang(lang, hi, en?.trim() ? en : hi);
-  const section = t(content.sectionNameHi, content.sectionNameEn);
+  const section = content.sectionName ? pick(lang, content.sectionName) : t(content.sectionNameHi, content.sectionNameEn);
+  const blockText = (block: ShareableProseBlock) => ((lang !== 'hi' && lang !== 'en') && block[lang]) || t(block.hi, block.en);
   return content.scopes.map((scope) => {
     const firstPara = scope.blocks.find((b) => b.kind === 'para');
     const fallbackHi = firstPara ? (splitSentences(firstPara.hi)[0] ?? '') : '';
     const fallbackEn = firstPara ? (splitSentences(firstPara.en || firstPara.hi)[0] ?? '') : '';
     const prepared = scope.prepared?.[lang];
+    const header = prepared?.header ?? t(scope.headerHi, scope.headerEn);
+    const title = scope.titleHi ? t(scope.titleHi, scope.titleEn) : null;
+    const firstLine = prepared?.firstLine ?? title ?? (firstPara ? splitSentences(blockText(firstPara))[0] ?? '' : '');
     return {
       raw: scope,
-      header: prepared ? `${(content.sectionName ? pick(lang, content.sectionName) : contentByLang(lang, content.sectionNameHi, content.sectionNameEn))} · ${prepared.header}` : `${section} · ${t(scope.headerHi, scope.headerEn)}`,
+      header: `${section} · ${header}`,
+      caption: { sectionName: section, verseLabel: header, firstLine },
       labelText: prepared?.label ?? t(scope.labelHi, scope.labelEn),
       firstLineHi: scope.titleHi ?? fallbackHi,
       firstLineEn: scope.titleEn?.trim() ? scope.titleEn : (scope.titleHi ?? fallbackEn),
       pagination: prepared ? { pages: prepared.pages, truncated: false, budgetDp: 0 } : paginateProse({
-        title: scope.titleHi ? t(scope.titleHi, scope.titleEn) : null,
-        blocks: scope.blocks.map((b) => ({ kind: b.kind, text: ((lang !== 'hi' && lang !== 'en') && b[lang]) || t(b.hi, b.en) })),
+        title,
+        blocks: scope.blocks.map((b) => ({ kind: b.kind, text: blockText(b) })),
         lang,
       }),
     };
@@ -813,10 +823,10 @@ export function ShareProvider({ children }: { children: React.ReactNode }) {
       scope: ResolvedScope,
       lang: Lang,
       target: ShareTarget,
-      label: { hi: string; en: string } | null
+      label: ReturnType<typeof pageWord> | null
     ) => {
       const raw = scope.raw;
-      // Raw hi/en in, as for a verse: buildShareCaption resolves the language once.
+      // Hashtags still use the raw names. The caption follows the selected card language.
       const params = {
         sectionNameHi: content.sectionNameHi,
         sectionNameEn: content.sectionNameEn || content.sectionNameHi,
@@ -825,11 +835,9 @@ export function ShareProvider({ children }: { children: React.ReactNode }) {
         firstLineHi: scope.firstLineHi,
         firstLineEn: scope.firstLineEn,
         lang,
-        resolved: raw.prepared?.[lang] ? {
-          sectionName: (content.sectionName ? pick(lang, content.sectionName) : contentByLang(lang, content.sectionNameHi, content.sectionNameEn)),
-          verseLabel: raw.prepared[lang].header + (label ? ` · ${contentByLang(lang, label.hi, label.en)}` : ''),
-          firstLine: raw.prepared[lang].firstLine,
-        } : undefined,
+        resolved: label
+          ? { ...scope.caption, verseLabel: `${scope.caption.verseLabel} · ${label.text}` }
+          : scope.caption,
       };
       return target === 'instagram'
         ? buildInstagramCaption({
@@ -856,7 +864,7 @@ export function ShareProvider({ children }: { children: React.ReactNode }) {
         const spec = cardSpec(content, scope, lang, highlighted);
         const fileUri = await capture({ kind: 'prose', card: spec, format, target }, 'card');
         if ((spec.page.illustration || spec.page.devotional) && !fileUri) { alertCouldNotShare(uiLang); return; }
-        const label = spec.pageCount > 1 ? pageWord(highlighted + 1, spec.pageCount) : null;
+        const label = spec.pageCount > 1 ? pageWord(lang, highlighted + 1, spec.pageCount) : null;
         const caption = proseCaption(content, scope, lang, target, label);
         const dispatched = await deliver(fileUri, caption, target, format, uiLang);
         if (dispatched) requestRatingAskRef.current(proseShareMoment(spec.page));
@@ -903,7 +911,7 @@ export function ShareProvider({ children }: { children: React.ReactNode }) {
           alertCouldNotShare(state.uiLang);
           return;
         }
-        const label = { hi: `${uris.length} पृष्ठ`, en: `${uris.length} pages` };
+        const label = pageWord(state.lang, uris.length);
         const caption = proseCaption(state.content, scope, state.lang, target, label);
         if (target === 'instagram') {
           copyToClipboard(caption); // best-effort, as above

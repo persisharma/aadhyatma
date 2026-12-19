@@ -5,7 +5,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
 import { backLabel } from '@/utils/a11yLabels';
-import { contentByLang } from '@/utils/localize';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { orderTitlesByLanguage } from '@/utils/titleByLanguage';
 import { library } from '@/data/texts';
 import { deities } from '@/data/deities';
@@ -52,7 +52,7 @@ export default function DeityIndexScreen({ navigation }: Props) {
   const getItemMeta = (deityId: string): string => {
     const count = deityTexts(deityId).length;
     if (count === 0) return '';
-    return contentByLang(lang, `${count} पाठ`, getItemCount(deityId));
+    return dynamicLabel(lang, `${count} पाठ`, getItemCount(deityId), 'readings', count);
   };
 
   // A deity is NEW when any of its texts is still unacknowledged — mirrors the

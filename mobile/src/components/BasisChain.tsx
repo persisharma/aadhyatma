@@ -27,22 +27,28 @@ export default function BasisChain({
   lang,
   labelHi = 'आधार',
   labelEn = 'Basis',
+  displayLabel,
   testID,
 }: {
   basis: readonly BasisNode[];
   lang: Lang;
   labelHi?: string;
   labelEn?: string;
+  displayLabel?: string;
   testID?: string;
 }) {
   const { colors, typography, radii } = useTheme();
   if (basis.length === 0) return null;
-  const labels = basis.map((node) => contentByLang(lang, basisLabelHi(node), basisLabelEn(node)));
+  const regional: typeof import('@/utils/regionalGrahaFacts') | undefined =
+    lang === 'hi' || lang === 'en' ? undefined : require('@/utils/regionalGrahaFacts');
+  const labels = basis.map((node) =>
+    regional?.regionalGrahaBasis(lang, node) ?? contentByLang(lang, basisLabelHi(node), basisLabelEn(node))
+  );
   return (
     <View
       testID={testID}
       accessible
-      accessibilityLabel={`${contentByLang(lang, labelHi, labelEn)}: ${labels.join(contentByLang(lang, ', फिर ', ', then '))}`}
+      accessibilityLabel={`${displayLabel ?? contentByLang(lang, labelHi, labelEn)}: ${labels.join(contentByLang(lang, ', फिर ', ', then '))}`}
       style={[
         styles.root,
         {
@@ -59,7 +65,7 @@ export default function BasisChain({
           { color: colors.saffronDeep, fontSize: lang === 'en' ? 10 : 12, lineHeight: 20 },
         ]}
       >
-        {contentByLang(lang, labelHi, labelEn)}
+        {displayLabel ?? contentByLang(lang, labelHi, labelEn)}
       </Text>
       <View style={styles.row}>
         {labels.map((label, index) => (

@@ -581,7 +581,9 @@ There is no flat variant (removed Oct 2026: its `parchment-soft` fill was lighte
 | --- | --- |
 | name (reading language) | `हनुमान चालीसा` |
 | second-language name | `Hanuman Chalisa` |
-| meta | `43 verses · Hindi with meaning` |
+| meta | `40 चौपाई + 3 दोहा · अर्थ सहित` |
+
+The main title and description follow the reading language. Gujarati, Kannada, Marathi and Telugu keep an English supporting title. Collection cards such as Durga Saptashati shorten the translated title after lookup so the chapter name matches its reader.
 
 Thumb: tagged deity artwork with category fallback (§42); the single-akshara `thumb` is data only and is never drawn. Trailing: `＋ ›`, or plain `›` for theerth entries (they open a map, not a reader). Tapping an active card → push Reader (Section 9) for that module. A11y label: `<nameEn>. <subEn>.[ New.] Tap to open.` / `… Coming soon.`
 
@@ -1062,7 +1064,7 @@ outside these illustrated indexes.
    - Tap → CategoryList for that category (तीर्थ opens the Theerth browse surface, §26; व्रत opens the vrat catalog; कुंडली opens Jyotish; देवता opens the Deity Index; उद्देश्य opens Browse by Purpose; दान-पुण्य opens the giving home, §72)
    - Tile spec: the **launcher variant**, Section 19
 8. Section heading "कथाएँ और परंपराएँ · Stories and traditions" + two illustrated `HomeBannerCard`s (Kids Stories, Sanatan Parichay). **One language per card (19 November 2026):** the second-language line was removed. The picture fills the card's left edge at full height (an 84 dp square, `HOME_BANNER_ART`, clipped to the card's left corners) and the card is only as tall as the picture, growing only when large text needs more room. The cards' own covers fill that slot by pinning to its four edges, never by percentage sizes. The Kids Stories card is one illustrated, deity-neutral card → the children’s story catalog (§76). It uses the active catalog gradient, border and shadow, a bundled open-book illustration, a title in the reading language only, a localized action, and Home’s first-tap controller.
-9. Section heading "और जानें · Explore more" + **Feature Spotlight carousel** (§32) — restored 19 November 2026 with ten cards, Temple Darshan among them, after the November Home redesign had briefly replaced it with two fixed tiles — a full-bleed horizontal row of `FeatureCard`s surfacing the app's cross-cutting sections (Daily Practice, Daily Verse, Sankalp, Pitru Smaran, Guided Pujas/पूजा विधि, Pilgrimage, Home-Screen Widgets — the Panchang card was retired when the Today strip took over that surface). Moved *below* the grid: the prime slot now belongs to today-relevant content; the carousel keeps its per-open shuffle one swipe down.
+9. Section heading “और जानें · Explore more” and the **Feature Spotlight carousel** (§32). Nine cards appear beneath the category grid and Sanatan Parichay. The row spans the screen, with a glimpse of the next card. Its order changes on each app open and stays fixed while Home is mounted.
 10. Footer mantra (Section 7 — token `footerMantra`, 18 @ 55% opacity) at the end of the scroll
 11. **Search** uses the top-right 44dp Home header control with the shared 24dp search glyph and a localized accessible label. It opens the existing Home-stack Search screen, including the जिज्ञासा experience. The header, Today strip and Jyotish row scroll with Home content.
 
@@ -1416,11 +1418,11 @@ type IndiaMapProps = {
 
 ## 32. Home Feature Spotlight (DISCOVER carousel)
 
-**Status (19 November 2026).** The carousel sits under the Home heading **"और जानें · Explore more"**. The November Home redesign had replaced it with two fixed tiles (Temple Darshan, Guided pujas); the owner asked for the earlier behaviour back: many options, in a new order on every app open. It now carries **ten** cards — Temple Darshan (`DarshanQuick`), Guided pujas, Daily Practice, Daily Verse, Daan Punya, Sankalp, Pitru Smaran, Ask Vedansh, Sacred Journeys and Home-Screen Widgets — with the per-open shuffle described below. The launch-era hard-coded `NEW` flags were not restored. Test: `screens/__tests__/HomeCategoryGrid.test.ts` ("Home और जानें row") pins the card list and the once-per-open shuffle; `utils/__tests__/shuffleBySeed.test.ts` pins the shuffle itself.
+**Current set (19 December 2026).** Home → Explore more shows **nine** cards. `screens/__tests__/HomeCategoryGrid.test.ts` checks the list and the once-per-open shuffle. `utils/__tests__/shuffleBySeed.test.ts` checks the shuffle itself. `screens/__tests__/HomeHeader.test.tsx` checks each rendered title, description and action in all six languages.
 
 **Purpose.** Raise awareness of the app's distinct sections — not just the catalog categories, but the *cross-cutting surfaces* a first-time user easily misses (Daily Practice, the Daily Verse tab, Sankalp, Pitru Smaran, Guided Pujas (पूजा विधि → the §62 Vidhi Catalog, pushed on the Home stack), the Pilgrimage map, Home-Screen Widgets — the Panchang card was retired in favour of the Today strip, §48). A single horizontal carousel of feature cards sits **below the CATEGORIES grid** (§18) — it originally led the page, but the prime slot now belongs to today-relevant content (§48). One flexible card shell carries every section so any content fits.
 
-**Placement & label.** A `DISCOVER` section label (Inter 11 600 `0.22em` uppercase `ink-muted`, same token as `CATEGORIES`) precedes the carousel. The carousel is a horizontal `ScrollView` that **full-bleeds** to the safe-area content edges — it cancels Home's current `gridPadding` with a negative horizontal margin and re-pads its content by the same value (16dp) so the first card aligns with the page while the next card peeks. `snapToInterval = cardWidth + gap`, `decelerationRate="fast"`, `snapToAlignment="start"`.
+**Placement & label.** The localized “और जानें · Explore more” heading precedes the carousel. The carousel is a horizontal `ScrollView` that **full-bleeds** to the safe-area content edges — it cancels Home's current `gridPadding` with a negative horizontal margin and re-pads its content by the same value (16dp) so the first card aligns with the page while the next card peeks. `snapToInterval = cardWidth + gap`, `decelerationRate="fast"`, `snapToAlignment="start"`.
 
 **Touch band (Aug 2026).** The band's `contentContainerStyle` carries `paddingVertical: 10` — the §50 touch-band fix mirrored here. The cards are `Pressable`s inside the horizontal `ScrollView`, and the shared first-tap fallback (§ "First-tap recovery") is only suppressed when `onScrollBeginDrag` fires; an arced horizontal flick starting near the band edge can lose the first-pixel gesture negotiation to the card `Pressable` / outer vertical page-scroll, so a swipe randomly opened a card or stalled instead of scrolling. The vertical padding enlarges the *scrollable frame* and the arc tolerance — the touch target, not the visible cards — so the horizontal scroll reliably wins the drag. The `DISCOVER` label drops its own bottom margin (`marginBottom: 0` vs the shared label's 8) so the two spacings don't stack.
 
@@ -1432,26 +1434,15 @@ type IndiaMapProps = {
 
 ### Component: Feature Card (`FeatureCard.tsx`)
 
-A content-agnostic spotlight card. Every text field is **bilingual**; the card renders the slot matching the active reading language (`useGitaLanguage` + `orderTitlesByLanguage`) and demotes the other — same contract as the catalog cards (§8/§19). The shell:
+Each card shows the painted icon, a single title in the selected language and an optional `NEW` badge in the top row. A short description appears below. A flexible spacer aligns the action pills at the bottom of the cards.
 
-```
-┌──────────────────────────────┐
-│ [icon tile]          EYEBROW  │  header: icon tile (left) · eyebrow tag OR NEW badge (right)
-│                               │
-│  शीर्षक            (primary)  │  title — language-aware (dev 19 / lat 21 primary)
-│  Title          (secondary)   │
-│  One-line description that …   │  blurb — ink-soft, numberOfLines 1 (truncates any length)
-│  explains the section …        │
-│      (flex spacer)             │  pushes the CTA to the bottom so cards align
-│  [ खोलें  › ]                 │  CTA pill (saffron-tint fill, saffron-deep text)
-└──────────────────────────────┘
-```
+`useGitaLanguage` supplies the reading language. `orderTitlesByLanguage` selects the title. `contentByLang` resolves the description and action from the same Hindi and English pairs used in the regional catalogue.
 
 - **Surface.** `cardActiveFrom → cardActiveTo` gradient, `cardActiveBorder` 1px, `radii.lg`, `elevation.raised` (this is a focal hero element). `minHeight: 112` + the flex spacer keep the CTA pinned to a common baseline across cards of differing copy length.
 - **Icon tile.** 36×36 (34 in `compact`), `saffronTint` fill, `radii.md`. All nine DISCOVER subjects use `FeatureIcon`: a centered 32×32 transparent painted image with `contain`, no runtime tint. Pitru Smaran, Widgets and Daan reuse `moreIconSources`; Daily Practice, Daily Verse, Sankalp, Guided Pujas and Sacred Journeys reuse the Home registry. Ask Vedansh uses a painted question seal in the same utility palette. The owning card carries the accessible name and action; images are decorative. FOR TODAY keeps its own subject registry.
-- **Eyebrow.** Short uppercase context tag (`versePill` tokens, `saffronDeep`). When `hasNew`, the eyebrow slot is **replaced** by the saffron `NEW` badge (same geometry/colour as §19) — carries the text cue, never colour-only (§12).
-- **Title.** `orderTitlesByLanguage`, primary `numberOfLines 1`, secondary demoted to `ink-muted`.
-- **Description.** Hindi → Devanagari 13 `ink-soft`; English → Cormorant italic 14 `ink-soft`. `numberOfLines 1`.
+- **Badge.** Set `hasNew` to display the saffron `NEW` badge beside the name (§19).
+- **Title.** Show the primary title. Gujarati, Kannada, Marathi and Telugu can wrap to additional lines. Hindi and English use one line.
+- **Description.** Use `ink-soft` and the body font for the script at 13/22. English uses Cormorant italic at 14/19. The regional versions can wrap in full. Hindi and English use one line.
 - **CTA pill.** `saffronTint` fill, `pill` radius, label (language-aware: `पढ़ें`/`Read`, `देखें`/`View`, …) + `›` chevron in `saffronDeep`. The whole card is the press target; the pill is a visual affordance, not a nested button.
 - **Accessibility.** Whole-card `Pressable`, `accessibilityRole="button"`, label = `"{titleEn}.{ New.?} {descEn} Tap to open."`.
 
@@ -1469,11 +1460,11 @@ A content-agnostic spotlight card. Every text field is **bilingual**; the card r
 - **Unchanged:** gradient surface, border, `radii.lg`, `elevation.raised`, the `NEW` badge (inline after the name), and the accessibility label — which still carries `descEn`, so a screen reader on a festival day hears *"Vishnu Chalisa. Today is Diwali. Tap to open."* off a card that shows only the name.
 - **Width is the caller's**, and it is now load-bearing: with the blurb gone the name is the entire card, so a width that truncates it costs more here than it did on the default card. See §50 for the FOR TODAY row's 196 and what fits in it.
 
-**Props.** `{ item: FeatureSpotlight; width: number; onPress: () => void; compact?: boolean }`. `width` is owned by the screen (viewport-sized). `FeatureSpotlight` is `{ key, eyebrowHi/En, titleHi/En, descHi/En, ctaHi/En, icon, hasNew? }`.
+**Props.** `{ item: FeatureSpotlight; width: number; onPress: () => void; compact?: boolean }`. `width` is owned by the screen (viewport-sized). `FeatureSpotlight` is `{ key, titleHi/En, descHi/En, ctaHi/En, icon, hasNew? }`.
 
-**Spotlight set (current).** Defined in `HomeScreen.tsx` with navigation wired per item: नित्य साधना → `RoutineToday`; दैनिक भक्ति → `DailyBhaktiTab`; संकल्प → `SadhanaPrograms` (a direct door into the §46 catalog — glyph tile `सं`); **पितृ स्मरण → `MoreTab/PitruSmaranList`** (standing zero-state awareness, `॥` gold glyph, NEW for its launch release); तीर्थ यात्रा → `TheerthMap`; Home-screen widgets → `MoreTab/WidgetGallery`. The former आज-का-पंचांग card was **retired** when the Today strip (§48) took over that surface — keeping both produced two "Today's Panchang." buttons for screen readers. Sibling-tab/More-stack targets navigate via the **parent** (`useNavigation()` → bubble up), not the Home stack — same pattern as `RoutineBanner`/`PanchangScreen`.
+**Spotlight destinations.** `HomeScreen.tsx` connects Guided pujas to `VidhiCatalog`, Daily Practice to `RoutineToday`, Daily Verse to `DailyBhaktiTab`, Daan Punya to `DaanPunya`, Sankalp to `SadhanaPrograms`, Pitru Smaran to `MoreTab/PitruSmaranList`, Ask Vedansh to `TodayVidhan`, Sacred Journeys to `TheerthMap` and Home-Screen Widgets to `MoreTab/WidgetGallery`. The Today strip (§48) already opens Panchang.
 
-**Adding a spotlight.** Append a `FeatureSpotlight` to the `spotlights` array in `HomeScreen.tsx` with both-language copy, an icon node, and an `onPress`. No new tokens are needed — the shell reuses existing card/elevation/typography tokens.
+**Adding a spotlight.** Append a `FeatureSpotlight` to `spotlights` in `HomeScreen.tsx` with a title, description, action label, icon and `onPress`. Supply the three Hindi and English pairs and check the rendered text in all six languages.
 
 ---
 
@@ -1841,13 +1832,13 @@ Tests: `contexts/__tests__/JapamStorageGuard.test.tsx` (failed/undecodable count
 **Search screen** (`SearchScreen.tsx`), over the Home gradient:
 
 1. **Top bar**: 44 px back circle + a pill-shaped input row (`parchment-soft`, `divider`, `radii.md`, 44 high): `saffron` ⌕, the `TextInput` (Inter 500 at 15, language-aware placeholder "श्लोक, पाठ, मंत्र खोजें…"), and a ✕ clear button while typing. The input auto-focuses ~200 ms after mount.
-2. **Empty state** (no query): *Recent* chips (last 6 queries, `@vedansh/search-recent`; pill chips with per-chip ✕ and a `Clear All` action) and a *Popular* 2-up grid of four fallback sections (Hanuman Chalisa, Gita, Sundarkand, Shiva Stotram) as thumb-glyph cells.
+2. **Empty state** (no query): *Recent* chips (last 6 queries, `@vedansh/search-recent`; pill chips with per-chip ✕ and a `Clear All` action) and a *Popular* 2-up grid of four fallback sections (Hanuman Chalisa, Gita, Sundarkand, Shiva Stotram) with deity or category artwork.
 3. **Results** — grouped rows under `sectionLabel`-style headers with counts (`पाठ · Sections`, `देवता · Deities`, `श्लोक · Verses`):
-   - *Section row*: Devanagari thumb glyph (`saffron-deep`), name in the active language, Hindi subtitle, `saffron` ›. Tap → `useLibraryEntryNavigation().openEntry` (§40): the resume sheet when the text has a saved place past its first page (Popular cells too), otherwise the section's start via `navigateToEntryStart` (§38) — chalisa readers, chapters indexes, aarti/sanskar readers, the japam counter, or the Theerth map as appropriate. **Vidhi rows** (PRD-19 Phase 2B) ride this group too — one row per published vidhi (॥ thumb, `पूजा विधि · N चरण` subtitle); their sourceId is the vidhi id and tap opens `VidhiDetail` (§62) instead of a reader — pushed on the Home stack, which registers the vidhi flow alongside the Panchang one, so back returns to the search results.
-   - *Deity row*: `gold` ॐ thumb; tap → `DeityList` filtered by that deity.
-   - *Verse row*: the matched verse's first line in the verse face at 17/28, source · label meta in Cormorant italic at 13/20; section/deity row names are 16/26 over a 12/18 subtitle — every single-line row that can carry Devanagari keeps ≥ 1.5× leading so above-shirorekha matras (ि ी) are not sliced off (§3.0; the verse line shipped at 17/24 and clipped, September 2026); tap → **that verse in its reader** via `buildProgressTarget` (chapter + verse index), falling back to the section start.
+   - *Section row*: Deity or category artwork, title and subtitle in the reading language, then a next arrow. Search indexes each displayed title and subtitle in all six languages before the first verse loads. Tap → `useLibraryEntryNavigation().openEntry` (§40): the resume sheet when the text has a saved place past its first page (Popular cells too), otherwise the section's start via `navigateToEntryStart` (§38) — chalisa readers, chapters indexes, aarti/sanskar readers, the japam counter, or the Theerth map as appropriate. **Vidhi rows** (PRD-19 Phase 2B) ride this group too — one row per published vidhi (story artwork and a localized ritual name and step count); their sourceId is the vidhi id and tap opens `VidhiDetail` (§62) instead of a reader — pushed on the Home stack, which registers the vidhi flow alongside the Panchang one, so back returns to the search results.
+   - *Deity row*: deity artwork, name and localized deity label. Tap → `DeityList` filtered by that deity.
+   - *Verse row*: the matched verse's first line in the verse face at 17/28, source · label metadata in the reading script at 13/20. Section and deity row names are 16/26 over a 12/18 subtitle — every single-line row that can carry Devanagari keeps ≥ 1.5× leading so above-shirorekha matras (ि ी) are not sliced off (§3.0; the verse line shipped at 17/24 and clipped, September 2026); tap → **that verse in its reader** via `buildProgressTarget` (chapter + verse index), falling back to the section start.
    - Verse hits are capped at `VERSE_RESULT_CAP = 50`, with an italic "More results — type a more specific query" note when clipped.
-4. **Zero state**: dimmed `॥`, "कोई परिणाम नहीं / No matches found", and a hint to try a Devanagari word or section name.
+4. **Zero state**: dimmed `॥`, "कोई परिणाम नहीं / No matches found", and a hint to try another word or section name. The Hindi and English hints also mention Devanagari.
 5. **Preparing state** — when a query arrives before all verses are available, show actionable matches immediately. Keep the existing localized progress indicator below partial results or in the empty slot. The progress bar is a polite live region. Wait for the final batch before showing the zero state or allowing Ask to declare the library empty.
 
 **Index coverage.** Sections (every active library entry **plus one row per published vidhi** — vidhis are procedures, so they contribute no verse entries), deities, and verses from every text module — the twelve chalisas, aartis, japam mantras, Gita, Sundarkand, all stotram modules, Ramcharitmanas, Valmiki Ramayan, sanskar items, and the Theerth temples. Standard `lines`/`linesEn` shapes are picked up automatically when a section is added (RULEBOOK §7).
@@ -2219,6 +2210,8 @@ The continuous form of the `n / total` page counter. A 3 px full-width track in 
 4. Primary button: solid `saffron`, `radii.md`, `जारी रखें · Resume` in `onPrimary`.
 5. Secondary button: outlined `cardActiveBorder`, `आरंभ से पढ़ें · Start Over` in `saffron-deep`.
 6. `Cancel` — italic 13 `ink-muted`, 44 pt min-height text button.
+
+**Regional editions.** The Hindi and English examples above keep the shared bilingual layout. Gujarati, Kannada, Marathi and Telugu use a translated prompt with an English supporting line. Position, progress, next unread, chapter links, actions and their spoken labels follow the selected language, including the finished state. The sheet scrolls when its content exceeds 90% of the available height.
 
 **Read-coverage additions (§84)**, all optional props filled by `useResumeSheetCoverage` on every listing that opens the sheet (Category, Deity Detail, Deity List, Purpose):
 - Inside the last-read card, under the location: a 4 pt `ReadProgressBar` and `इस भाग में 23 / 43 पठित · कुल 9%` (12 `ink-soft`; single texts: `20 / 43 पठित`; `· N पाठ` appended after a completed reading).
@@ -3498,8 +3491,7 @@ cost every cold start an ANR risk. Until then availability is `unknown` and the 
 pressable. The control is gated on the result,
 and a **3 s `onStart` watchdog** catches the OEM engine that reports a language then emits nothing.
 Availability is resolved **for each speech language**, so it changes when the language does. A
-reader that always speaks one language (Katha Vachan speaks Hindi, §95) asks for that language in
-every interface. A silent start (watchdog) or failed probe marks **only that language** unavailable;
+reader requests the voice of its prose edition (§95), including Hindi where the English interface displays the Hindi manuscript. A silent start (watchdog) or failed probe marks **only that language** unavailable;
 other languages keep reading. While a visible reader or the open voice sheet shows unavailable, it
 re-probes for its own language when the app returns to the foreground
 (`readAloud/useVoiceRecovery.ts`), so installing voice data and coming back just works. A retry
@@ -4137,6 +4129,8 @@ Roster `मेरे घर`: living home pinned first; each card label · role 
 
 ## 70. कुल परम्परा — Janma Tithi & the Family Record (PRD-29)
 
+**Family records and dates (December 2026).** Display catalogue deities in the selected language and keep names entered by the family exactly as saved, including their script. The export preview follows the same rule. The saved record and JSON format stay unchanged. Janma Tithi uses the shared month, fortnight and lunar day labels and the regional birth star name. My Vrat and Pitru Smaran use the same short dates.
+
 **Unsaved changes (December 2026).** Leaving Kul Parampara edit with any field changed from the record it was seeded with asks first (§12 discard guard). Saving leaves without asking.
 
 **Purpose.** The record-keeping inverse of §63: the app kept the tithis of the dead with real care and not one tithi of the living. Part A surfaces every saved birth profile's **जन्म तिथि** — the Hindu birthday is a tithi, not a Gregorian date — with this year's solved date, one opt-in reminder, and the day's traditional practice pointing only at shipped sections. Part B is the one private **कुल परम्परा** record — kuldevta/kuldevi, family temple, gotra, the family's kept observance, free-text notes — and the export that is its point. Stance, structural: every field is *chosen, never inferred* (no gotra→kuldevta mapping exists in the binary, no caste/community classification, no directory of families); the birthday stays **devotional, never social** — no greeting card, no share prompt, no age arithmetic. Nothing leaves the device except through the explicit export door.
@@ -4539,7 +4533,7 @@ Files: `mobile/src/components/UpdateReadyModal.tsx`, mounted in `mobile/App.tsx`
 
 **Surfaces.** Library cards (§8 *Read coverage row*), chapter cards and the chapters summary (§15), the resume sheet (§40). The Garud Puran and Gita Saar index screens use their own cards (`ListingCard`, the theme cards) and do not show per-reading coverage yet; their library card and resume sheet do. Nothing on the first frame reads coverage: the store is a module store (`useSyncExternalStore`) that hydrates the first time a reader, card or sheet asks — no App-level provider, so the launch graph is unchanged.
 
-**Reset.** Long-press a library card (whole text) or a chapter card (that chapter), or tap `प्रगति रीसेट` on the chapters summary (whole text). `ProgressResetDialog`: centred `parchmentSoft` card over `modalBackdrop`, `cardActiveBorder` 1 px, `radii.lg`, max 420 — `प्रगति रीसेट करें?` (19, title face) over the target name (14 `ink-muted`), a `divider` rule, then the body stating exactly what clears and what stays (`N पठित चिह्न मिट जाएँगे। पूर्ण पाठ की गिनती और अंतिम पठित स्थान वैसे ही रहेंगे।`, 15/24 `ink-soft`), a solid `avoidDeep` `रीसेट करें` button (`onPrimary` text) and a 44 pt `रहने दें` text button. A reset clears read marks only — never the पाठ count, never the saved position (Start Over already moves that), so routine completion (§31) is untouched. After confirming, the cleared row shows `ResetUndoPill` (`प्रगति रीसेट हुई` + outlined `पूर्ववत करें`) for 6 s (`RESET_UNDO_MS`); undo merges the cleared ranges back. All copy in this section is authored in hi/en/gu/kn via `pick`, except the resume-sheet lines, which follow that sheet's bilingual house style.
+**Reset.** Long-press a library card (whole text) or a chapter card (that chapter), or tap `प्रगति रीसेट` on the chapters summary (whole text). `ProgressResetDialog`: centred `parchmentSoft` card over `modalBackdrop`, `cardActiveBorder` 1 px, `radii.lg`, max 420 — `प्रगति रीसेट करें?` (19, title face) over the target name (14 `ink-muted`), a `divider` rule, then the body stating exactly what clears and what stays (`N पठित चिह्न मिट जाएँगे। पूर्ण पाठ की गिनती और अंतिम पठित स्थान वैसे ही रहेंगे।`, 15/24 `ink-soft`), a solid `avoidDeep` `रीसेट करें` button (`onPrimary` text) and a 44 pt `रहने दें` text button. A reset clears read marks only — never the पाठ count, never the saved position (Start Over already moves that), so routine completion (§31) is untouched. After confirming, the cleared row shows `ResetUndoPill` (`प्रगति रीसेट हुई` + outlined `पूर्ववत करें`) for 6 s (`RESET_UNDO_MS`); undo merges the cleared ranges back. Progress values, completion counts, reset and undo use the reading language in all four regional editions, including the spoken actions on library, chapter and Saptashati cards. The resume sheet follows §40.
 
 **Files:** `mobile/src/data/readCoverage.ts` (pure rules), `mobile/src/utils/readCoverageStore.ts` (store + `useReadCoverage`), `mobile/src/screens/_useReadDwell.ts`, `mobile/src/components/{ReadProgressBar,LibraryCardProgress,GranthProgressScope,ProgressResetDialog,ResetUndoPill,useProgressReset,useResumeSheetCoverage}.tsx|ts`. Tests: `data/__tests__/readCoverage.test.ts` (tsx), `utils/__tests__/readCoverageStore.test.tsx`, `components/__tests__/readCoverageUi.test.tsx`, `screens/__tests__/readerReadDwell.test.ts` (every reader wires the dwell hook).
 
@@ -4731,6 +4725,13 @@ unchanged. `docs/reviews/2026-11-05-screen-clipping.md` records regression and v
 
 
 ## 87. Sanatan Parichay — one painted family, question-led learning
+
+**19 December 2026 · Reading languages.** The 39 lesson pages use the selected
+language for titles, questions, prose, definitions, captions and takeaways.
+The second page presents the existing teaching plate and scalable legend.
+The full explanation and roster are available in read-aloud and prose shares.
+Keep personal notes out of both. Count reading minutes in the chosen language
+and preserve the original page destination for translated search matches.
 
 **14 December 2026 · Reading continuity.** The unfiltered hub shows the saved
 page and remaining time. Count completed pages separately. A forward turn
@@ -5250,16 +5251,17 @@ or a reader screen lacks the shared one), `screens/__tests__/gitaVerseJump.test.
 
 The reminder step uses the reminder settings time stepper. Its verse preview reflects the chosen local time before consent. The existing Enable and Not now actions remain available; a failed schedule can be retried or skipped. Home reuses the Daily Bhakti setup strip after launch prompts are settled, one action at a time. Widget Gallery may show device-reported configurations; completed instructions are only a record of viewing setup help. See [component comparison and coverage](docs/evaluations/first-run-verse/README.md).
 
-## 95. Katha Vachan — sourced Hindi kathas (December 2026)
+## 95. Katha Vachan — sourced kathas (December 2026)
 
-**Purpose.** A Granth collection of 93 kathas narrated in Hindi, each with its scripture/passage
-reference. The manuscript and the read-aloud voice stay Hindi in every interface language.
+**Purpose.** A Granth collection of 93 kathas with matching narration, titles and scripture references in Gujarati, Kannada, Marathi and Telugu. The Hindi and English interfaces retain the Hindi manuscript and voice. Quotations keep their original wording and script in every edition.
 The header, counter, chapter titles and buttons follow the interface language.
 
 **Structure.**
 - The `katha-vachan` Granth row (`addedInVersion` 1.5.8, so it carries the NEW badge) opens
   `KathaVachanChapters`. The first §8 ListCard opens Bhagavat Katha Saptah (7 days,
-  36 stories). The scope line below it counts the separate Hindi manuscript.
+  36 stories). Its regional editions alternate translated narration with
+  recitation in the selected script, including in read-aloud. The scope line
+  below it counts the separate 93-story collection.
   Its 19 chapters use §82 ListingCard with a story count and saved progress.
   Śrīmad Bhāgavatam shows the first skandha’s chapter cards immediately.
   Above the list, the skandha control opens 12 illustrated choices and the
@@ -5270,7 +5272,7 @@ The header, counter, chapter titles and buttons follow the interface language.
   Both reading modes continue to use the shared verse reader. Story citations open a reading within the same stack.
 - `KathaVachanReader` reuses the shared reader shell: `ReaderHeader`, `ReaderPageCounter`,
   `ReadingProgressBar`, bookmark/share, auto-slide and the §56 read-aloud control
-  (`contentLanguage: 'hi'`). Each story is one `KathaVachanPage` (title, reference, full body) that
+  (voice selected by prose language). Each story is one `KathaVachanPage` (title, reference, full body) that
   scrolls vertically; pages swipe horizontally.
 - Chapter boundaries use the shared `PrevChapterCard` / `NextChapterCard` pages; swiping onto one opens
   the adjacent chapter (last story of the previous chapter, first story of the next). The first and last
@@ -5285,7 +5287,7 @@ The header, counter, chapter titles and buttons follow the interface language.
   The scripture reader preserves saved reading positions during this visit. Back returns to the story and its position. Plain scripture references provide context for the other
   stories. Review editions and URLs stay in editorial data (RULEBOOK §11.16).
 
-**Files.** `mobile/src/data/katha-vachan/` (`index.ts`, `chapter-NN.json`),
+**Files.** `mobile/src/data/katha-vachan/` (`index.ts`, `chapter-NN.json`, `regional-NN.json`),
 `mobile/src/screens/KathaVachanChaptersScreen.tsx`, `mobile/src/screens/KathaVachanReaderScreen.tsx`,
 `mobile/src/components/KathaVachanPage.tsx`, `mobile/src/utils/formatLocation.ts`,
 `mobile/src/data/searchIndex.ts`. Content contract: RULEBOOK §7 (Katha Vachan paragraph).

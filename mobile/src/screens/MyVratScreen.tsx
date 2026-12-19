@@ -27,23 +27,13 @@ import { captionFont } from '@/utils/scriptFont';
 import { contentByLang, meaningByLang } from '@/utils/localize';
 import { scriptTitleFont, scriptBodyFont } from '@/utils/langType';
 import { fontFamilies } from '@/theme/typography';
-import { transliterateDevanagari } from '@/utils/transliterate';
+import { shortDate } from '@/panchang/pitruSmaranDisplay';
 import type { ObservanceRule } from '@/panchang/types';
 import type { PanchangStackParamList } from '@/navigation/types';
 import { useTourTarget } from '@/components/tour/tourTargets';
 import { useIsFocused } from '@react-navigation/native';
 
 type Props = NativeStackScreenProps<PanchangStackParamList, 'MyVrat'>;
-
-const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const MONTHS_HI = ['जन', 'फ़र', 'मार्च', 'अप्रै', 'मई', 'जून', 'जुल', 'अग', 'सित', 'अक्टू', 'नवं', 'दिसं'];
-
-function shortDate(date: Date, lang: Lang): string {
-  const months =
-    lang === 'en' ? MONTHS_EN : (lang === 'hi' || lang === 'mr') ? MONTHS_HI : MONTHS_HI.map((m) => transliterateDevanagari(m, lang));
-  return `${date.getDate()} ${months[date.getMonth()]}`;
-}
-
 
 type FollowItem = {
   follow: VratFollow;

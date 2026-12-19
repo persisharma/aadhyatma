@@ -5,7 +5,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { HomeStackParamList } from '@/navigation/types';
 import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage } from '@/data/gita/language';
-import { getSanatanTopic, getSanatanPageTitles, getSanatanReadingPages, validSanatanPage, type SanatanTopic } from '@/data/sanatan-parichay';
+import { getSanatanTopic, getSanatanPageTitles, getSanatanReadingPages, sanatanNarration, validSanatanPage, type SanatanTopic } from '@/data/sanatan-parichay';
 import { useSanatanLearning } from '@/data/sanatan-parichay/store';
 import { ReaderFocus } from '@/navigation/ReaderFocus';
 import ReadingSizePickerSheet from '@/components/ReadingSizePickerSheet';
@@ -73,11 +73,22 @@ function Lesson({ navigation, topic, initialPage }: Props & { topic: SanatanTopi
   const listRef = useRef<FlatList<KathaContentSection>>(null);
   const { share, busy } = useShare();
   const titles = getSanatanPageTitles(topic);
-  const readingPages=useMemo(()=>getSanatanReadingPages(topic),[topic]);
-  const data = useMemo<KathaContentSection[]>(() => readingPages.map((body, index) => ({
-    id: `sanatan-${topic.id}-${index}`, titleHi: titles[index][0], titleEn: titles[index][1],
-    bodyHi: [body[0]], bodyEn: [body[1]],
-  })), [topic]);
+  const readingPages = useMemo(() => getSanatanReadingPages(topic), [topic]);
+  const data = useMemo(() => {
+    // Only assemble the current reading language until the share sheet opens.
+    const regional = lang === 'hi' || lang === 'en' ? null : {
+      key: ({ gu: 'bodyGu', kn: 'bodyKn', mr: 'bodyMr', te: 'bodyTe' } as const)[lang],
+      pages: sanatanNarration(topic, lang),
+    };
+    return readingPages.map(([hi, en], index) => {
+      const item: KathaContentSection = {
+        id: `sanatan-${topic.id}-${index}`, titleHi: titles[index][0], titleEn: titles[index][1],
+        bodyHi: [hi], bodyEn: [en],
+      };
+      if (regional) item[regional.key] = [regional.pages[index]];
+      return item;
+    });
+  }, [lang, readingPages, titles, topic]);
   const { readAloud, autoSlide } = useReaderPlayback({ sourceId: `sanatan-${topic.id}`, data,
     offset: 0, verseCount: data.length, currentIndex: page, listRef });
   const failed = () => Alert.alert(t(['प्रगति सहेजी नहीं गई','Progress was not saved']), t(['फिर प्रयास करें।','Please try again.']));
@@ -123,12 +134,21 @@ function Lesson({ navigation, topic, initialPage }: Props & { topic: SanatanTopi
     openSanatanRelated(navigation,link);
   };
   const shareLesson = () => {
+    // The recipient language can change inside the shared prose chooser.
+    const [gu, kn, mr, te] = (['gu', 'kn', 'mr', 'te'] as const).map(language => sanatanNarration(topic, language));
+    const blocks = readingPages.map(([hi, en], i) => ({
+      kind: 'para' as const, hi, en, gu: gu[i], kn: kn[i], mr: mr[i], te: te[i],
+    }));
     const scope = (whole: boolean) => ({ id: whole ? 'whole' : `page-${page}`, labelHi: whole ? 'पूरा परिचय' : 'यह पृष्ठ', labelEn: whole ? 'Whole introduction' : 'This page',
       headerHi: topic.title[0], headerEn: topic.title[1], titleHi: topic.question[0], titleEn: topic.question[1],
-      blocks: (whole ? readingPages : [readingPages[page]]).map(body => ({ kind: 'para' as const, hi: body[0], en: body[1] })),
+      blocks: whole ? blocks : [blocks[page]],
     });
     const content: ShareableProse = { kind: 'prose', sourceId: `sanatan-${topic.id}`, background: null,
       sectionNameHi: 'सनातन परिचय', sectionNameEn: 'Sanatan Parichay', tagNameHi: topic.name[0], tagNameEn: topic.name[1],
+      sheetTitle: {
+        hi: 'परिचय साझा करें', en: 'Share this introduction', gu: 'પરિચય શેર કરો',
+        kn: 'ಪರಿಚಯವನ್ನು ಹಂಚಿಕೊಳ್ಳಿ', mr: 'परिचय शेअर करा', te: 'పరిచయాన్ని పంచుకోండి',
+      },
       scopes: [scope(false), scope(true)] };
     void share(content, lang);
   };
@@ -171,7 +191,7 @@ function Lesson({ navigation, topic, initialPage }: Props & { topic: SanatanTopi
                   {compact && index === page && sizeButton}
                   <BookmarkButton isBookmarked={saved} onToggle={() => void learning.toggleSaved(topic.id).catch(failed)}
                     accessibilityLabel={t(saved ? ['सहेजा हुआ हटाएँ','Remove saved lesson'] : ['बाद के लिए सहेजें','Save for later'])} />
-                  <ShareButton busy={busy} accessibilityLabel={t(['साझा करें','Share'])} accessibilityHint="Opens share options for this page" onPress={shareLesson} />
+                  <ShareButton busy={busy} accessibilityLabel={t(['साझा करें','Share'])} accessibilityHint={t(['इस पृष्ठ को साझा करने के विकल्प खोलता है','Opens share options for this page'])} onPress={shareLesson} />
                 </View>
               </View>}
               <Copy heading>{t(titles[index])}</Copy>

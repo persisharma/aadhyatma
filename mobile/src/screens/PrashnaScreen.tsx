@@ -22,6 +22,8 @@ import { useKundali } from '@/panchang/useKundali';
 import { useJyotishNow } from '@/panchang/useJyotishNow';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
+import { dynamicLabel } from '@/utils/dynamicLabel';
+import { purposeSpoken, regionalPrashna } from '@/utils/regionalPrashna';
 import { contentByLang, meaningByLang } from '@/utils/localize';
 import { pillTextStyle, scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 
@@ -79,6 +81,11 @@ export default function PrashnaScreen({ navigation, route }: Props) {
   const answer = reading?.analysis;
   const guidance = reading?.guidance;
   const phase = reading?.phase;
+  const regional = useMemo(() => answer ? regionalPrashna(lang, answer, phase ? null : guidance) : undefined,
+    [lang, answer, guidance, phase]);
+  const prose = (hi: string, en: string) => regional?.(hi, en) ?? meaningByLang(lang, hi, en);
+  const spoken = (original: string, hi: string, en: string) =>
+    lang === 'en' || lang === 'hi' ? original : contentByLang(lang, hi, en);
 
   const openPractice = (sourceId: string) => {
     const entry = library.find((candidate) => candidate.id === sourceId);
@@ -100,7 +107,7 @@ export default function PrashnaScreen({ navigation, route }: Props) {
         marginTop: 6,
       }}
     >
-      {meaningByLang(lang, hi, en)}
+      {prose(hi, en)}
     </Text>
   );
   const card = (children: React.ReactNode, active = false, key?: string, label?: string) => (
@@ -141,7 +148,7 @@ export default function PrashnaScreen({ navigation, route }: Props) {
           </Pressable>
           <View style={{ flex: 1 }}>
             <Text
-              accessibilityLabel="Prashna"
+              accessibilityLabel={spoken('Prashna', 'प्रश्न', 'Prashna')}
               style={{ ...headingType, color: colors.ink, fontSize: lang === 'en' ? 24 : 20 }}
             >
               {contentByLang(lang, 'प्रश्न', 'Prashna')}
@@ -169,7 +176,7 @@ export default function PrashnaScreen({ navigation, route }: Props) {
               bodyEn="Nothing was deleted. Rebuild your Kundali to ask it a question."
               actionHi="जन्म विवरण फिर भरें"
               actionEn="Re-enter birth details"
-              actionAccessibilityLabel="Re-enter birth details"
+              actionAccessibilityLabel={spoken('Re-enter birth details', 'जन्म विवरण फिर भरें', 'Re-enter birth details')}
               onAction={() => rootNav.navigate('Kundali')}
             />
           )}
@@ -195,7 +202,7 @@ export default function PrashnaScreen({ navigation, route }: Props) {
               <Pressable
                 onPress={() => rootNav.navigate('Kundali')}
                 accessibilityRole="button"
-                accessibilityLabel="Create Kundali"
+                accessibilityLabel={spoken('Create Kundali', 'जन्म कुंडली बनाएँ', 'Create Kundali')}
                 style={({ pressed }) => [
                   styles.createButton,
                   { borderColor: colors.divider, backgroundColor: colors.parchmentSoft, borderRadius: radii.pill },
@@ -219,14 +226,14 @@ export default function PrashnaScreen({ navigation, route }: Props) {
                 </>,
                 false,
                 'who',
-                'Whose chart'
+                spoken('Whose chart', 'किसके लिए', 'For whom')
               )}
 
               {/* Purpose picker — closed purposes stay visible WITH their reason. */}
               <Text style={[pillTextStyle(lang, typography.sectionLabel), styles.sectionLabel, { color: colors.inkMuted }]}>
                 {contentByLang(lang, 'विषय चुनें', 'Choose a purpose')}
               </Text>
-              <ScrollView ref={purposeScroll} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.grid} accessibilityLabel="Purpose picker">
+              <ScrollView ref={purposeScroll} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.grid} accessibilityLabel={spoken('Purpose picker', 'विषय चुनें', 'Choose a purpose')}>
                 {PRASHNA_PURPOSES.map((purpose) => {
                   const open = age !== null && age >= purpose.minAge;
                   const selected = purpose.id === purposeId;
@@ -243,7 +250,7 @@ export default function PrashnaScreen({ navigation, route }: Props) {
                       onPress={() => { setPurposeId(purpose.id); setQuestionId('general'); }}
                       accessibilityRole="button"
                       accessibilityState={{ selected, disabled: !open }}
-                      accessibilityLabel={`Purpose ${purpose.nameEn}${open ? '' : `, closed until age ${purpose.minAge}`}`}
+                      accessibilityLabel={purposeSpoken(lang, purpose, open)}
                       style={({ pressed }) => [
                         styles.purpose,
                         {
@@ -258,7 +265,7 @@ export default function PrashnaScreen({ navigation, route }: Props) {
                         {contentByLang(lang, purpose.nameHi, purpose.nameEn)}
                       </Text>
                       {!open && <Text style={[styles.purposeSub, { color: colors.inkMuted, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily) }]}>
-                        {meaningByLang(lang, `${purpose.minAge} वर्ष के बाद`, `From age ${purpose.minAge}`)}
+                        {dynamicLabel(lang, `${purpose.minAge} वर्ष के बाद`, `From age ${purpose.minAge}`, 'age', purpose.minAge)}
                       </Text>}
                     </Pressable>
                   );
@@ -273,24 +280,24 @@ export default function PrashnaScreen({ navigation, route }: Props) {
                   </>,
                   false,
                   'gate',
-                  'Purpose closed'
+                  spoken('Purpose closed', 'अभी नहीं', 'Not yet')
                 )
               ) : (
                 <>
                   {guidance && (
                     <>
                       {questionsForPurpose(purposeId).length > 1 && (
-                        <View style={styles.questionList} accessibilityLabel="Your question">
+                        <View style={styles.questionList} accessibilityLabel={spoken('Your question', 'आपका प्रश्न', 'Your question')}>
                           {eyebrow('आपका प्रश्न', 'Your question')}
                           {questionsForPurpose(purposeId).map(question => (
                             <Pressable key={question.id} testID={`question-${question.id}`} accessibilityRole="button"
                               accessibilityState={{ selected: guidance.questionId === question.id }}
-                              accessibilityLabel={meaningByLang(lang, question.label.hi, question.label.en)}
+                              accessibilityLabel={prose(question.label.hi, question.label.en)}
                               onPress={() => setQuestionId(question.id)}
                               style={[styles.question, styles.questionOption, { borderColor: guidance.questionId === question.id ? colors.saffronDeep : colors.divider, backgroundColor: guidance.questionId === question.id ? colors.cardActiveFrom : colors.parchmentSoft, borderRadius: radii.md }]}>
                               <View accessible={false} style={[styles.radio, { borderColor: guidance.questionId === question.id ? colors.saffronDeep : colors.inkMuted }]}>{guidance.questionId === question.id && <View style={[styles.radioDot, { backgroundColor: colors.saffronDeep }]} />}</View>
                               <Text style={{ ...readingType, flex: 1, color: colors.ink }}>
-                                {meaningByLang(lang, question.label.hi, question.label.en)}
+                                {prose(question.label.hi, question.label.en)}
                               </Text>
                             </Pressable>
                           ))}
@@ -306,7 +313,7 @@ export default function PrashnaScreen({ navigation, route }: Props) {
                       {card(<>
                         {eyebrow('आपके प्रश्न का उत्तर', 'Your reading')}
                         <Text testID="prashna-saar" style={[styles.title, headingType, { color: colors.ink }]}>
-                          {meaningByLang(lang, guidance.title.hi, guidance.title.en)}
+                          {prose(guidance.title.hi, guidance.title.en)}
                         </Text>
                         {bodyText(guidance.summary.hi, guidance.summary.en)}
                         {guidance.parentNote && bodyText(guidance.parentNote.hi, guidance.parentNote.en)}
@@ -314,7 +321,7 @@ export default function PrashnaScreen({ navigation, route }: Props) {
                       {card(<>
                         {eyebrow('आपके लिए इसका अर्थ', 'What this means for you')}
                         {guidance.insights.map(insight => <View key={insight.id} testID={`insight-${insight.id}`} style={styles.insight}>
-                          <Text style={[styles.title, headingType, { color: colors.ink }]}>{meaningByLang(lang, insight.title.hi, insight.title.en)}</Text>
+                          <Text style={[styles.title, headingType, { color: colors.ink }]}>{prose(insight.title.hi, insight.title.en)}</Text>
                           {bodyText(insight.meaning.hi, insight.meaning.en)}
                         </View>)}
                       </>, false, 'meaning', 'What this means for you')}
@@ -322,12 +329,12 @@ export default function PrashnaScreen({ navigation, route }: Props) {
                         {eyebrow('आप क्या कर सकते हैं', 'A practical plan')}
                         {bodyText('अपने अनुसार कदम चुनें और पूरा होने पर निशान लगाएँ। ये व्यावहारिक सुझाव हैं।', 'Choose what fits and tick it off when done. These are practical suggestions.', undefined, true)}
                         {guidance.actions.map(action => <Pressable key={action.id} testID={`action-${action.id}`} accessibilityRole="checkbox"
-                          accessibilityLabel={meaningByLang(lang, action.text.hi, action.text.en)} accessibilityState={{ checked: completed.includes(action.id) }}
+                          accessibilityLabel={prose(action.text.hi, action.text.en)} accessibilityState={{ checked: completed.includes(action.id) }}
                           onPress={() => setCompleted(old => old.includes(action.id) ? old.filter(id => id !== action.id) : [...old, action.id])}
                           style={styles.actionRow}>
                           <Text style={{ color: colors.saffronDeep, fontSize: 18 }}>{completed.includes(action.id) ? '✓' : '○'}</Text>
                           <Text style={{ ...readingType, flex: 1, color: completed.includes(action.id) ? colors.inkMuted : colors.inkSoft }}>
-                            {meaningByLang(lang, action.text.hi, action.text.en)}
+                            {prose(action.text.hi, action.text.en)}
                           </Text>
                         </Pressable>)}
                         {eyebrow('ध्यान रखें', 'Keep in mind')}
@@ -342,7 +349,7 @@ export default function PrashnaScreen({ navigation, route }: Props) {
                         {eyebrow('समय का संकेत', 'Timing')}
                         {bodyText(guidance.timing.text.hi, guidance.timing.text.en)}
                         {guidance.timing.windowIds.map(id => answer.windows.find(w => w.id === id)!).map(w => <View key={w.id} testID={`prashna-window-${w.id}`} style={[styles.window, { borderLeftColor: colors.gold }]}>
-                          <Text style={[styles.windowDate, { color: colors.ink, fontFamily: lang === 'en' ? fontFamilies.interSemiBold : scriptBodyFont(lang, fontFamilies.devanagari) }]}>{contentByLang(lang, w.labelHi, w.labelEn)}{w.current ? contentByLang(lang, ' · अभी', ' · now') : ''}</Text>
+                          <Text style={[styles.windowDate, { color: colors.ink, fontFamily: lang === 'en' ? fontFamilies.interSemiBold : scriptBodyFont(lang, fontFamilies.devanagari) }]}>{prose(w.labelHi, w.labelEn)}{w.current ? contentByLang(lang, ' · अभी', ' · now') : ''}</Text>
                           {bodyText(w.current ? 'इस विषय से जुड़ी चल रही अवधि; अनुकूलता की पुष्टि नहीं।' : 'इस विषय से जुड़ी आगामी अवधि; परिणाम की तारीख नहीं।', w.current ? 'A current period connected with this topic; favourability is not established.' : 'An upcoming period connected with this topic; not an outcome date.')}
                         </View>)}
                       </>, false, 'timing', 'Timing')}
@@ -382,7 +389,7 @@ export default function PrashnaScreen({ navigation, route }: Props) {
                         <Pressable
                           onPress={() => openPractice(practice.id)}
                           accessibilityRole="button"
-                          accessibilityLabel={`Open ${practice.nameEn} practice`}
+                          accessibilityLabel={spoken(`Open ${practice.nameEn} practice`, practice.nameHi, practice.nameEn)}
                           style={({ pressed }) => [
                             styles.practiceLink,
                             { borderColor: colors.divider, backgroundColor: colors.cardSurface, borderRadius: radii.pill },
@@ -390,13 +397,14 @@ export default function PrashnaScreen({ navigation, route }: Props) {
                           ]}
                         >
                           <Text style={[styles.practiceLinkText, { color: colors.saffronDeep, fontFamily: lang === 'en' ? fontFamilies.interSemiBold : scriptTitleFont(lang, fontFamilies.devanagariBold) }]}>
-                            {contentByLang(lang, `${practice.nameHi} पढ़ें`, `Read ${practice.nameEn}`)} ›
+                            {dynamicLabel(lang, `${practice.nameHi} पढ़ें`, `Read ${practice.nameEn}`,
+                              'read', contentByLang(lang, practice.nameHi, practice.nameEn))} ›
                           </Text>
                         </Pressable>
                       </>,
                       true,
                       'upaya',
-                      'Practice'
+                      spoken('Practice', 'उपाय · साधना', 'Practice')
                     );
                   })()}
                 </>
@@ -408,7 +416,7 @@ export default function PrashnaScreen({ navigation, route }: Props) {
                   { color: colors.inkMuted, borderTopColor: colors.divider, fontFamily: scriptBodyFont(lang, typography.meaning.fontFamily) },
                 ]}
               >
-                {meaningByLang(lang, answer.footerHi, answer.footerEn)}
+                {prose(answer.footerHi, answer.footerEn)}
               </Text>
             </>
           )}
@@ -426,7 +434,7 @@ function StrengthPill({ strength, lang }: { strength: PrashnaStrength; lang: Lan
   return (
     <View
       testID="prashna-strength"
-      accessibilityLabel={`Strength ${STRENGTH_LABEL_EN[strength]}`}
+      accessibilityLabel={lang === 'hi' || lang === 'en' ? `Strength ${STRENGTH_LABEL_EN[strength]}` : contentByLang(lang, STRENGTH_LABEL_HI[strength], STRENGTH_LABEL_EN[strength])}
       style={[styles.pill, { backgroundColor: tint, borderColor: colors.divider, borderRadius: radii.pill }]}
     >
       <Text style={[pillTextStyle(lang, styles.pillText), { color: ink, flexShrink: 1, lineHeight: 20 }]}>
@@ -447,7 +455,7 @@ function ActionPill({ lang, hi, en, a11y, onPress }: { lang: Lang; hi: string; e
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={a11y}
+      accessibilityLabel={lang === 'hi' || lang === 'en' ? a11y : contentByLang(lang, hi, en)}
       style={({ pressed }) => [
         styles.practiceLink,
         { borderColor: colors.divider, backgroundColor: colors.cardSurface, borderRadius: radii.pill, marginTop: 0 },

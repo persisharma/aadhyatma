@@ -10,7 +10,7 @@
   "nakshatraIndex": 23,
   "nakshatra": "Shatabhisha",
   "names": [
-    { "id": "sakshi", "hi": "साक्षी", "latin": "Sakshi", "gender": "girl", "charanas": [93], "meaningHi": "देखने या प्रमाण देने वाला साक्षी", "meaningEn": "A witness; one who observes or testifies", "root": "साक्षिन्", "syllableCount": 2 },
-    { "id": "sarthak", "hi": "सार्थक", "latin": "Sarthak", "gender": "boy", "charanas": [93], "meaningHi": "अर्थपूर्ण; सफल", "meaningEn": "Meaningful; fulfilled", "root": "सार्थक", "syllableCount": 3 }
+    { "id": "sakshi", "hi": "साक्षी", "latin": "Sakshi", "gender": "girl", "charanas": [93], "meaningHi": "देखने या प्रमाण देने वाला साक्षी", "meaningEn": "A witness; one who observes or testifies", "regionalMeaning": {"gu": "જોનાર કે સાક્ષી આપનાર વ્યક્તિ", "kn": "ನೋಡುವ ಅಥವಾ ಸಾಕ್ಷ್ಯ ನೀಡುವ ವ್ಯಕ್ತಿ", "mr": "पाहणारी किंवा साक्ष देणारी व्यक्ती", "te": "ప్రత్యక్షంగా చూసిన లేదా సాక్ష్యం చెప్పే వ్యక్తి"}, "root": "साक्षिन्", "syllableCount": 2 },
+    { "id": "sarthak", "hi": "सार्थक", "latin": "Sarthak", "gender": "boy", "charanas": [93], "meaningHi": "अर्थपूर्ण; सफल", "meaningEn": "Meaningful; fulfilled", "regionalMeaning": {"gu": "અર્થપૂર્ણ, સફળ", "kn": "ಅರ್ಥಪೂರ್ಣ, ಸಫಲ", "mr": "अर्थपूर्ण, यशस्वी", "te": "అర్థవంతమైనది, సఫలమైనది"}, "root": "सार्थक", "syllableCount": 3 }
   ]
 }

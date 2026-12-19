@@ -1,4 +1,5 @@
 import React from 'react';
+import type { Lang } from '@/data/gita/language';
 import TestRenderer, { act } from 'react-test-renderer';
 import { Linking, Switch, Text } from 'react-native';
 
@@ -92,7 +93,7 @@ function withPeople(people: PersonProfile[]) {
   mockRoster = { hydrated: true, roster: { activeId: people[0]?.id ?? null, people }, error: false };
 }
 
-function wrap(children: React.ReactNode, lang: 'hi' | 'en' | 'gu' | 'kn' = 'hi') {
+function wrap(children: React.ReactNode, lang: Lang = 'hi') {
   return (
     <FontScaleProvider>
       <ThemeProvider>
@@ -137,10 +138,10 @@ afterEach(async () => {
   __resetKulRecordStoreForTests();
 });
 
-async function render(node: React.ReactElement): Promise<TestRenderer.ReactTestRenderer> {
+async function render(node: React.ReactElement, lang: Lang = 'hi'): Promise<TestRenderer.ReactTestRenderer> {
   let tree!: TestRenderer.ReactTestRenderer;
   await act(async () => {
-    tree = TestRenderer.create(wrap(node));
+    tree = TestRenderer.create(wrap(node, lang));
   });
   trees.push(tree);
   await flush();
@@ -195,12 +196,31 @@ describe('JanmaTithiDetailScreen', () => {
     const tree = await render(<JanmaTithiDetailScreen navigation={nav as never} route={route} />);
     const text = allText(tree);
     expect(text).toContain('मधुसूदन');
-    expect(text).toContain('कार्तिक'); // the derived tithi (Kartik Shukla Trayodashi for 1988-11-12)
+    expect(text).toContain('कार्तिक'); // the lunar month for this birthday
     expect(text).toContain('अगली तिथि');
     expect(text).toContain('जन्म नक्षत्र');
     expect(text).toContain('सूर्योदय तिथि');
     // The dirghayu paath practice row points at the shipped section.
     expect(byLabel(tree, 'Open Vishnu Sahasranama')).toBeTruthy();
+  });
+
+  test.each([
+    ['gu', 'કારતક શુક્લ ત્રીજ', 'જ્યેષ્ઠા'],
+    ['kn', 'ಕಾರ್ತಿಕ ಶುಕ್ಲ ತದಿಗೆ', 'ಜ್ಯೇಷ್ಠಾ'],
+    ['mr', 'कार्तिक शुक्ल तृतीया', 'ज्येष्ठा'],
+    ['te', 'కార్తికం శుక్ల తదియ', 'జ్యేష్ఠ'],
+  ] as const)('uses the same regional tithi on both screens and the local star name in %s', async (lang, tithi, star) => {
+    withPeople([MADHU]);
+    const nav = { navigate: jest.fn(), goBack: jest.fn() };
+    const list = await render(
+      <JanmaTithiListScreen navigation={nav as never} route={{ key: 'l', name: 'JanmaTithiList' } as never} />, lang,
+    );
+    expect(allText(list)).toContain(tithi);
+    expect(list.root.findAll(n => n.props.accessibilityLabel?.includes(tithi)).length).toBeGreaterThan(0);
+    const detail = allText(await render(<JanmaTithiDetailScreen navigation={nav as never} route={route} />, lang));
+    expect(detail).toContain(tithi);
+    expect(detail).toContain(star);
+    expect(detail).toContain(MADHU.name);
   });
 
   test('a removed person renders the not-found state, never a crash', async () => {

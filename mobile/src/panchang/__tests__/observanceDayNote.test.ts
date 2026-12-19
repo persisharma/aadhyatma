@@ -87,3 +87,20 @@ test('a rule with no note returns null, and an unsolved day never guesses', () =
   assert.equal(noteFor('masik-shivaratri', 2026, 9, 10), null);
   assert.equal(observanceDayNote(getRuleById('darsha-amavasya')!, null, hhmm), null);
 });
+
+test('all four regional notes retain the solved clock times for their own rite', () => {
+  for (const [id, month, day] of [
+    ['sankashti-chaturthi-vrat', 8, 31],
+    ['darsha-amavasya', 9, 10],
+    ['amavasya-vrat', 9, 11],
+  ] as const) {
+    const note = noteFor(id, 2026, month, day);
+    assert.ok(note);
+    const times = note.en.match(/\d\d:\d\d/g);
+    assert.equal(times?.length, id === 'darsha-amavasya' ? 2 : 1);
+    for (const lang of ['gu', 'kn', 'mr', 'te'] as const) {
+      assert.deepEqual(note[lang].match(/\d\d:\d\d/g), times);
+      assert.notEqual(note[lang], note.hi);
+    }
+  }
+});

@@ -8,6 +8,8 @@ export const LANGUAGES = [
  { value:'en',script:'latin',nativeLabel:'English',shortLabel:'En',a11yLabel:'English' },
  { value:'gu',script:'gujarati',nativeLabel:'ગુજરાતી',shortLabel:'ગુ',a11yLabel:'Gujarati' },
  { value:'kn',script:'kannada',nativeLabel:'ಕನ್ನಡ',shortLabel:'ಕನ',a11yLabel:'Kannada' },
+ { value:'mr',script:'devanagari',nativeLabel:'मराठी',shortLabel:'मरा',a11yLabel:'Marathi' },
+ { value:'te',script:'telugu',nativeLabel:'తెలుగు',shortLabel:'తె',a11yLabel:'Telugu' },
 ];
 export function PreviewLanguage({children}:{children:React.ReactNode}) {
  const [lang,setLang] = useState(initial);

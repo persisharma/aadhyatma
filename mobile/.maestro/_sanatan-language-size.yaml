@@ -1,31 +1,80 @@
 appId: com.prashantsharma.vedansh
 ---
 - runFlow: _open-settings.yaml
+# The Settings tab keeps the previous size's scroll position. Start above
+# Language even when larger text has moved the row off the top of the screen.
+- scrollUntilVisible:
+    element: { id: settings-back }
+    direction: UP
+    timeout: 30000
 - scrollUntilVisible:
     element: { text: "Language,.*", above: { id: tab-home } }
     direction: DOWN
     timeout: 60000
 - tapOn: "Language,.*"
-- tapOn: "${READING_LANGUAGE}"
+# On iOS the selected language is also the value of the App menus row.
+# Only its radio option selects the language and dismisses the sheet.
+- waitForAnimationToEnd
+# At accessibility sizes iOS reports the radio even when it is under the fixed Save bar.
+# Move the sheet body in small increments until the entire option is above that bar.
+- repeat:
+    while:
+      notVisible: { id: "language-option-app-${READING_LANGUAGE}", above: { id: save-language } }
+    times: 12
+    commands:
+      - swipe: { start: "50%,70%", end: "50%,53%", duration: 500 }
+      - waitForAnimationToEnd
+- tapOn:
+    id: "language-option-app-${READING_LANGUAGE}"
+    text: "${READING_LANGUAGE}"
+    above: { id: save-language }
+- extendedWaitUntil:
+    notVisible: { id: save-language }
+    timeout: 10000
 - scrollUntilVisible:
     element: { text: "Reading size,.*", above: { id: tab-home } }
     direction: DOWN
     timeout: 60000
 - tapOn: "Reading size,.*"
 - tapOn: "${READING_SIZE}"
-- tapOn: "हो गया|Done|થઈ ગયું|ಮುಗಿಯಿತು"
+- tapOn: { id: reading-size-done }
+- extendedWaitUntil:
+    visible: "Reading size, ${READING_SIZE}"
+    timeout: 10000
 - tapOn: { id: tab-home }
 - runFlow: _sanatan-home-entry.yaml
 - takeScreenshot: "e2e-shots/sanatan-home-frame-${READING_LANGUAGE}-${READING_SIZE}-${CAPTURE_SUFFIX}"
 - tapOn: { id: home-sanatan-card }
-# At large text the screen centre is on the search field, which swallows the
-# scroll gesture; start the first drag low, over the cards.
-- swipe: { start: "50%,88%", end: "50%,62%", duration: 400 }
+# On compact Android at Large, 88% is in the fixed tabs and 50% is in
+# the search input. Start on the first card after the index is mounted.
+- extendedWaitUntil:
+    visible: { id: sanatan-index }
+    timeout: 30000
+- swipe: { start: "50%,78%", end: "50%,52%", duration: 400 }
 - runFlow:
-    file: _sanatan-reveal-row.yaml
-    env: { ROW_ID: "sanatan-collection-dikpal" }
+    when:
+      platform: Android
+    commands:
+      - runFlow:
+          file: _sanatan-reveal-row.yaml
+          env: { ROW_ID: "sanatan-collection-dikpal" }
+# iOS reports the entire row even if its top edge is behind the fixed tabs.
+# The chevron is centred vertically on the tap target at every text size.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - scrollUntilVisible:
+          element: { id: sanatan-collection-dikpal-chevron, above: { id: tab-home }, below: { id: lang-toggle-en } }
+          direction: DOWN
+          speed: 15
+          centerElement: true
+          timeout: 90000
+      - waitForAnimationToEnd
+      - assertVisible: { id: sanatan-collection-dikpal-chevron, above: { id: tab-home }, below: { id: lang-toggle-en } }
 - takeScreenshot: "e2e-shots/sanatan-hub-${READING_LANGUAGE}-${READING_SIZE}-${CAPTURE_SUFFIX}"
 - tapOn: { id: sanatan-collection-dikpal, retryTapIfNoChange: true }
+- assertVisible: { id: sanatan-page-counter }
 - assertVisible: "1\\s*/\\s*3"
 - takeScreenshot: "e2e-shots/sanatan-${READING_LANGUAGE}-${READING_SIZE}-${CAPTURE_SUFFIX}"
 # The pager bar stays on screen at every language and size; no scrolling to reach Next.
@@ -35,6 +84,18 @@ appId: com.prashantsharma.vedansh
 # The figure area (plate, caption, legend) and a legend can be taller than a phone
 # screen, and iOS reports a partly hidden element's full frame, so waiting for all
 # of it never ends. Wait for part of it; assert the content itself separately.
+# Enlarged Kannada can put the screen midpoint in the fixed controls.
+# Drag inside the page between those controls and the fixed pager.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - repeat:
+          while:
+            notVisible: { id: sanatan-explore-dikpal, above: { id: tab-home } }
+          times: 20
+          commands:
+            - swipe: { start: "50%,70%", end: "50%,54%", duration: 430 }
 - scrollUntilVisible:
     element: { id: sanatan-explore-dikpal, above: { id: tab-home } }
     direction: DOWN
@@ -42,6 +103,18 @@ appId: com.prashantsharma.vedansh
     timeout: 60000
 - takeScreenshot: "e2e-shots/sanatan-diagram-${READING_LANGUAGE}-${READING_SIZE}-${CAPTURE_SUFFIX}"
 # The ten painted names are also native text under the plate, at the chosen size.
+# Enlarged Kannada can put the screen midpoint in the fixed controls.
+# Drag inside the page between those controls and the fixed pager.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - repeat:
+          while:
+            notVisible: { id: sanatan-legend-dikpal, above: { id: tab-home } }
+          times: 20
+          commands:
+            - swipe: { start: "50%,70%", end: "50%,54%", duration: 430 }
 - scrollUntilVisible:
     element: { id: sanatan-legend-dikpal, above: { id: tab-home } }
     direction: DOWN

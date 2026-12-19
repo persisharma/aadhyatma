@@ -17,7 +17,8 @@ import type { Deity } from '@/data/texts';
 import { tithiRuleLabel, type SmaranEntry } from './pitruSmaran';
 import { janmaTithiRuleFromBirthDate } from './janmaTithi';
 import { birthCity, type PersonProfile } from './birthProfiles';
-import { isDevanagariLang } from '@/utils/localize';
+import type { Lang } from '@/data/gita/language';
+import { contentByLang } from '@/utils/localize';
 
 export const KUL_PARAMPARA_STORAGE_KEY = '@vedansh:kul-parampara:v1';
 const PAYLOAD_VERSION = 1;
@@ -134,10 +135,10 @@ export function serializeKulRecord(record: KulRecord): string {
 }
 
 /** Display name for the saved kuldev, in the record's own register. */
-export function kuldevDisplayName(kuldev: NonNullable<KulRecord['kuldev']>, lang: 'hi' | 'en'): string {
+export function kuldevDisplayName(kuldev: NonNullable<KulRecord['kuldev']>, lang: Lang): string {
   if (kuldev.deityId) {
     const meta = getDeityMeta(kuldev.deityId);
-    return isDevanagariLang(lang) ? meta.nameHi : meta.nameEn;
+    return contentByLang(lang, meta.nameHi, meta.nameEn);
   }
   return kuldev.customName ?? '';
 }

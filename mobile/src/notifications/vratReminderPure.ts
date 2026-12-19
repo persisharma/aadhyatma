@@ -15,7 +15,8 @@ import { civilDayStart, civilToday } from '../panchang/civilTime';
 
 import type { PanchangLocation } from '@/panchang/types';
 import type { Lang } from '@/data/gita/language';
-import { contentByLang, isDevanagariLang } from '@/utils/localize';
+import { dynamicLabel } from '@/utils/dynamicLabel';
+import { contentByLang, pick } from '@/utils/localize';
 import { ROLLING_WINDOW_DAYS } from './pure';
 
 /** Identifier prefix for all PRD-09 vrat notifications. Lets us cancel just ours. */
@@ -178,8 +179,7 @@ export function dayOfCoveredKeys(planned: PlannedVratNotification[]): Set<string
 
 /**
  * Notification copy for one planned vrat notification, in the reading language.
- * Hindi keeps its Hindi-plus-English pairing; en is English only; gu/kn re-script
- * the Hindi sentence. `titleHi` is only ever set by the visarjan override.
+ * Hindi keeps its Hindi-plus-English pairing; en is English only; regional editions use localized dates and native phrasing. `titleHi` is only ever set by the visarjan override.
  */
 export function formatVratReminderContent(
   p: PlannedVratNotification,
@@ -191,11 +191,15 @@ export function formatVratReminderContent(
     p.titleHi ? 'Visarjan reminder' : 'Vrat reminder'
   );
   if (p.kind === 'dayOf') {
-    if (isDevanagariLang(lang)) return { title, body: `आज ${p.nameHi} है · ${p.nameEn} today` };
-    return { title, body: contentByLang(lang, `आज ${p.nameHi} है`, `${p.nameEn} today`) };
+    if (lang === 'hi') return { title, body: `आज ${p.nameHi} है · ${p.nameEn} today` };
+    return { title, body: dynamicLabel(lang, `आज ${p.nameHi} है`, `${p.nameEn} today`, 'todayIs', contentByLang(lang, p.nameHi, p.nameEn)) };
   }
   const whenHi = p.advanceDays === 1 ? 'कल' : `${p.advanceDays} दिन में`;
-  if (isDevanagariLang(lang)) return { title, body: `${whenHi} ${p.nameHi} · ${p.nameEn}` };
+  if (lang === 'hi') return { title, body: `${whenHi} ${p.nameHi} · ${p.nameEn}` };
   const whenEn = p.advanceDays === 1 ? 'tomorrow' : `in ${p.advanceDays} days`;
-  return { title, body: contentByLang(lang, `${whenHi} ${p.nameHi}`, `${p.nameEn} ${whenEn}`) };
+  const when = p.advanceDays === 1
+    ? pick(lang, { hi: whenHi, en: whenEn, gu: 'આવતી કાલે', kn: 'ನಾಳೆ', mr: 'उद्या', te: 'రేపు' })
+    : dynamicLabel(lang, whenHi, whenEn, 'inDays', p.advanceDays);
+  const name = contentByLang(lang, p.nameHi, p.nameEn);
+  return { title, body: dynamicLabel(lang, `${whenHi} ${p.nameHi}`, `${p.nameEn} ${whenEn}`, 'spaced', when, name) };
 }

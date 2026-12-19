@@ -5,6 +5,7 @@ import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
 import { useGitaLanguage } from '@/data/gita/language';
 import type { VratReminderPref } from '@/contexts/VratFollowContext';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, meaningByLang } from '@/utils/localize';
 import { scriptTitleFont, scriptBodyFont } from '@/utils/langType';
 import AppIcon from './AppIcon';
@@ -174,11 +175,11 @@ export default function VratReminderSheet({
           {subtitle
             ? subtitle
             : titleName
-              ? meaningByLang(
+              ? dynamicLabel(
                   lang,
                   `${titleName} के लिए`,
-                  `For ${titleName}.`
-                )
+                  `For ${titleName}.`,
+                'forName', titleName)
               : meaningByLang(
                   lang,
                   'सभी फ़ॉलो किए व्रतों के लिए डिफ़ॉल्ट',

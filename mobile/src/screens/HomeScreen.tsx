@@ -452,6 +452,7 @@ export default function HomeScreen({ navigation }: Props) {
                 collapsable={tile.key==='theerth'?false:undefined}
               >
                 <CategoryCard
+                  testID={`home-category-${tile.key}`}
                   nameHi={tile.nameHi}
                   nameEn={tile.nameEn}
                   displayNameEn={tile.shortNameEn}

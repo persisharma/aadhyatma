@@ -40,18 +40,17 @@ export default defineConfig({
   plugins: [{
     name: 'native-preview-adapters', enforce: 'pre',
     transform(code, id) {
-      // Metro resolves these lazy regional resources. Vite needs ESM imports.
-      if (id.endsWith('/regionalProse.ts')) {
+      // Metro defers these static imports until first use. Vite runs in a
+      // browser without CommonJS, so import the same data as ES modules.
+      if (/\/utils\/(regionalProse|regionalEdition|regionalGrahaBullets|regionalGrahaFacts|localize)\.ts$/.test(id)) {
         const imports = [];
-        const body = code.replace(/require\('(\.\.\/data\/regional-prose\/[^']+\.json)'\)/g, (_, file) => {
-          const name = 'regional' + imports.length;
-          imports.push(`import ${name} from '${file}';`);
+        const body = code.replace(/require\('([^']+)'\)/g, (_, specifier) => {
+          const name = `editionModule${imports.length}`;
+          const binding = specifier.endsWith('.json') ? name : `* as ${name}`;
+          imports.push(`import ${binding} from '${specifier}';`);
           return name;
         });
         return [...imports, body].join('\n');
-      }
-      if (id.endsWith('/regionalEdition.ts')) {
-        return "import { edition } from './regionalEditionData';\n" + code.replace("require('./regionalEditionData').edition", 'edition');
       }
       if (!id.endsWith('/KundaliArtwork.tsx')) return;
       return code.replace(/require\(['"]([^'"]+\.png)['"]\)/g, (_, asset) => `({uri:new URL(${JSON.stringify(asset)},import.meta.url).href})`);

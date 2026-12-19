@@ -10,9 +10,9 @@
   "nakshatraIndex": 26,
   "nakshatra": "Revati",
   "names": [
-    { "id": "dev", "hi": "देव", "latin": "Dev", "gender": "boy", "charanas": [104], "meaningHi": "देवता; प्रकाशमान", "meaningEn": "A deity; shining one", "root": "दिव्", "syllableCount": 2 },
-    { "id": "devika", "hi": "देविका", "latin": "Devika", "gender": "girl", "charanas": [104], "meaningHi": "देवी; दिव्य स्त्री", "meaningEn": "A goddess; a divine woman", "root": "देविका", "syllableCount": 3 },
-    { "id": "charu", "hi": "चारु", "latin": "Charu", "gender": "any", "charanas": [106], "meaningHi": "सुन्दर; प्रिय", "meaningEn": "Beautiful; pleasing", "root": "चारु", "syllableCount": 2 },
-    { "id": "charvi", "hi": "चार्वी", "latin": "Charvi", "gender": "girl", "charanas": [106], "meaningHi": "सुन्दर स्त्री", "meaningEn": "A beautiful woman", "root": "चार्वी", "syllableCount": 2 }
+    { "id": "dev", "hi": "देव", "latin": "Dev", "gender": "boy", "charanas": [104], "meaningHi": "देवता; प्रकाशमान", "meaningEn": "A deity; shining one", "regionalMeaning": {"gu": "દેવતા, તેજસ્વી", "kn": "ದೇವತೆ, ಪ್ರಕಾಶಿಸುವವನು", "mr": "देवता, तेजस्वी", "te": "దేవుడు, ప్రకాశించేవాడు"}, "root": "दिव्", "syllableCount": 2 },
+    { "id": "devika", "hi": "देविका", "latin": "Devika", "gender": "girl", "charanas": [104], "meaningHi": "देवी; दिव्य स्त्री", "meaningEn": "A goddess; a divine woman", "regionalMeaning": {"gu": "દેવી, દિવ્ય સ્ત્રી", "kn": "ದೇವಿ, ದಿವ್ಯ ಸ್ತ್ರೀ", "mr": "देवी, दिव्य स्त्री", "te": "దేవత, దివ్యమైన స్త్రీ"}, "root": "देविका", "syllableCount": 3 },
+    { "id": "charu", "hi": "चारु", "latin": "Charu", "gender": "any", "charanas": [106], "meaningHi": "सुन्दर; प्रिय", "meaningEn": "Beautiful; pleasing", "regionalMeaning": {"gu": "સુંદર, પ્રિય", "kn": "ಸುಂದರ, ಪ್ರಿಯ", "mr": "सुंदर, प्रिय", "te": "అందమైన, ప్రియమైన"}, "root": "चारु", "syllableCount": 2 },
+    { "id": "charvi", "hi": "चार्वी", "latin": "Charvi", "gender": "girl", "charanas": [106], "meaningHi": "सुन्दर स्त्री", "meaningEn": "A beautiful woman", "regionalMeaning": {"gu": "સુંદર સ્ત્રી", "kn": "ಸುಂದರ ಸ್ತ್ರೀ", "mr": "सुंदर स्त्री", "te": "అందమైన స్త్రీ"}, "root": "चार्वी", "syllableCount": 2 }
   ]
 }

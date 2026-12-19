@@ -1,6 +1,6 @@
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import type { Lang } from '@/data/gita/language';
-import { contentByLang, isRescriptLang } from '@/utils/localize';
-import { transliterateDevanagari } from '@/utils/transliterate';
+import { contentByLang } from '@/utils/localize';
 import { TIER_LABELS, type DayVerdict, type EventRule } from './eventMuhurat';
 import { formatRange } from './muhuratFormat';
 import { VARA_NAMES_EN, VARA_NAMES_HI } from './names';
@@ -10,7 +10,7 @@ import type { PanchangData } from './types';
 type MuhuratDayShare = { rule: EventRule; verdict: DayVerdict; p: PanchangData; lang: Lang; cityLabel: string };
 
 const weekdayLabel = (d: Date, lang: Lang) =>
-  lang === 'en' ? VARA_NAMES_EN[d.getDay()] : isRescriptLang(lang) ? transliterateDevanagari(VARA_NAMES_HI[d.getDay()], lang) : VARA_NAMES_HI[d.getDay()];
+  contentByLang(lang, VARA_NAMES_HI[d.getDay()], VARA_NAMES_EN[d.getDay()]);
 
 /** Caption parts for the Muhurat Finder day card (design.md §39.10, §60). */
 export function muhuratDayShareCaption({ rule, verdict, lang }: Pick<MuhuratDayShare, 'rule' | 'verdict' | 'lang'>) {
@@ -47,6 +47,6 @@ export function buildMuhuratDayShareText({ rule, verdict, p, lang, cityLabel }: 
     for (const w of windows) lines.push(`• ${t(w.nameHi, w.nameEn)} ${formatRange(w.start, w.end)}`);
   }
   lines.push('', t('परम्परागत मार्गदर्शन — पुरोहित से पुष्टि करें।', 'Traditional guidance — confirm with your purohit.'));
-  lines.push(t(`सभी समय ${cityLabel} के अनुसार`, `All times for ${cityLabel}`));
+  lines.push(dynamicLabel(lang, `सभी समय ${cityLabel} के अनुसार`, `All times for ${cityLabel}`, 'times', cityLabel));
   return lines.join('\n');
 }

@@ -320,6 +320,8 @@ export type KathaContentSection = {
   bodyEn: string[];
   bodyGu?: string[];
   bodyKn?: string[];
+  bodyMr?: string[];
+  bodyTe?: string[];
 };
 
 export type KathaContentEntry = {

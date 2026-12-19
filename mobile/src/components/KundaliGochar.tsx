@@ -109,7 +109,7 @@ export function DashaSummary({ current, onLord, onGochar }: {
       })}</Text>
       <Text style={ui.desc}>{pick(lang, {
         en: 'The longer period and the shorter period within it.', hi: 'महादशा और उसके भीतर चल रही अन्तर्दशा।',
-        gu: 'મહાદશા અને તેની અંદર ચાલતી અંતર્દશા.', kn: 'ಮಹಾದಶೆ ಮತ್ತು ಅದರೊಳಗೆ ನಡೆಯುವ ಅಂತರ್ಧಶೆ.',
+        gu: 'મહાદશા અને તેની અંદર ચાલતી અંતર્દશા.', kn: 'ಮಹಾದಶೆ ಮತ್ತು ಅದರೊಳಗೆ ನಡೆಯುವ ಅಂತರ್ದಶೆ.',
         mr: 'महादशा आणि त्यात चालू असलेली अंतर्दशा.', te: 'మహాదశ, అందులో నడుస్తున్న అంతర్దశ.',
       })}</Text>
     </View>
@@ -128,8 +128,8 @@ export function DashaSummary({ current, onLord, onGochar }: {
         kn: 'ಇಂದು ಏನು ನೋಡಬೇಕು?', mr: 'आज काय पाहावे?', te: 'ఈ రోజు ఏం చూడాలి?' })}</Text>
       <Text style={ui.desc}>{pick(lang, {
         en: 'Gochar compares today’s sky with your birth chart.', hi: 'गोचर आज के ग्रहों की तुलना जन्म कुंडली से करता है।',
-        gu: 'ગોચર આજના ગ્રહોની તુલના તમારી જન્મકુંડળી સાથે કરે છે.', kn: 'ಗೋಚಾರವು ಇಂದಿನ ಗ್ರಹಗಳನ್ನು ನಿಮ್ಮ ಜನ್ಮಕುಂಡಲಿಯೊಂದಿಗೆ ಹೋಲಿಸುತ್ತದೆ.',
-        mr: 'गोचर आजच्या ग्रहांची तुलना तुमच्या जन्मकुंडलीशी करते.', te: 'గోచారం నేటి గ్రహాలను మీ జన్మ కుండలితో పోలుస్తుంది.',
+        gu: 'ગોચરમાં આજના ગ્રહોની સ્થિતિને તમારી જન્મકુંડળી સાથે સરખાવાય છે.', kn: 'ಗೋಚಾರದಲ್ಲಿ ಇಂದಿನ ಗ್ರಹಸ್ಥಿತಿಯನ್ನು ನಿಮ್ಮ ಜನ್ಮಕುಂಡಲಿಯೊಂದಿಗೆ ಹೋಲಿಸುತ್ತಾರೆ.',
+        mr: 'गोचरात ग्रहांच्या आजच्या स्थानांची तुलना तुमच्या जन्मकुंडलीशी केली जाते.', te: 'గోచారంలో గ్రహాల నేటి స్థానాలను మీ జన్మ కుండలితో పోలుస్తారు.',
       })}</Text>
     </View>
     <Action ui={ui} label={pick(lang, { en: 'Open Gochar', hi: 'गोचर देखें', gu: 'ગોચર જુઓ',
@@ -140,8 +140,8 @@ export function DashaSummary({ current, onLord, onGochar }: {
 function headline(ui: UI, reading: Reading) {
   if (reading.example === 'conversation') {
     return pick(ui.lang, {
-      en: 'Speak clearly, give it time', hi: 'बात साफ़ रखें, थोड़ा समय दें', gu: 'સાંભળવા માટે સમય આપો',
-      kn: 'ಕೇಳಲು ಸಮಯ ಕೊಡಿ', mr: 'ऐकण्यासाठी वेळ द्या', te: 'వినడానికి సమయం ఇవ్వండి',
+      en: 'Speak clearly, give it time', hi: 'बात साफ़ रखें, थोड़ा समय दें', gu: 'સ્પષ્ટ રીતે કહો, થોડો સમય આપો',
+      kn: 'ಸ್ಪಷ್ಟವಾಗಿ ಮಾತನಾಡಿ, ಸ್ವಲ್ಪ ಸಮಯ ಕೊಡಿ', mr: 'स्पष्ट बोला, थोडा वेळ द्या', te: 'స్పష్టంగా మాట్లాడండి, కాస్త సమయం ఇవ్వండి',
     });
   }
   const index = reading.guidance.favourHouse - 1;
@@ -259,9 +259,9 @@ function NineGrahas({ ui, snapshot, adult, onTransit }: {
     <Text style={ui.desc}>{pick(ui.lang, {
       en: 'Count houses from your birth Moon or Lagna. Tap a graha to compare its two positions.',
       hi: 'जन्म चन्द्र या लग्न से भाव गिनें। जन्म और गोचर की तुलना के लिए ग्रह चुनें।',
-      gu: 'જન્મ ચંદ્ર કે લગ્નથી ભાવ ગણો. જન્મ અને ગોચરની સરખામણી માટે ગ્રહ પસંદ કરો.',
+      gu: 'જન્મ ચંદ્ર કે લગ્નથી ભાવ ગણો. જન્મ સમયે અને આજે ગ્રહ ક્યાં છે તે સરખાવવા માટે ગ્રહ પસંદ કરો.',
       kn: 'ಜನ್ಮ ಚಂದ್ರ ಅಥವಾ ಲಗ್ನದಿಂದ ಭಾವಗಳನ್ನು ಎಣಿಸಿ. ಜನ್ಮ ಮತ್ತು ಗೋಚಾರದ ಸ್ಥಾನಗಳನ್ನು ಹೋಲಿಸಲು ಗ್ರಹವನ್ನು ಆರಿಸಿ.',
-      mr: 'जन्मचंद्र किंवा लग्नापासून भाव मोजा. जन्म आणि गोचर यांची तुलना करण्यासाठी ग्रह निवडा.',
+      mr: 'जन्मचंद्र किंवा लग्नापासून भाव मोजा. जन्मवेळचे आणि आजचे स्थान पाहण्यासाठी ग्रह निवडा.',
       te: 'జన్మ చంద్రుడు లేదా లగ్నం నుంచి భావాలను లెక్కించండి. జన్మ, గోచార స్థానాలను పోల్చడానికి గ్రహాన్ని ఎంచుకోండి.',
     })}</Text>
     <View style={ui.card}>
@@ -302,6 +302,11 @@ function Week({ ui, chart, at, adult, onTransit }: ChartProps & { ui: UI; adult:
   const upcoming = useGocharIngresses(chart, at, true, false);
   const [index, setIndex] = useState(0);
   const day = weekly.days[index];
+  const regional = useMemo(() => {
+    if (!adult || lang === 'hi' || lang === 'en') return;
+    const { regionalTransitLabels }: typeof import('@/utils/regionalRashifal') = require('@/utils/regionalRashifal');
+    return regionalTransitLabels(lang);
+  }, [adult, lang]);
   const tone = { favourable: c('अनुकूल', 'Favourable'), reflective: c('मनन', 'Reflective'), steady: c('संतुलित', 'Steady') };
   const weekdays = new Intl.DateTimeFormat(`${lang}-IN`, { weekday: 'short', timeZone: 'Asia/Kolkata' });
   return <>
@@ -321,7 +326,7 @@ function Week({ ui, chart, at, adult, onTransit }: ChartProps & { ui: UI; adult:
       <Text style={ui.label}>{formatIndiaDate(day.anchor, lang, false)} · {sign(day.moonRashiIndex)}</Text>
       {adult ? <>
         <Text style={ui.title}>{tone[day.tone]}</Text>
-        <Text style={ui.body}>{m(day.lineHi, day.lineEn)}</Text>
+        <Text style={ui.body}>{regional?.day(day) ?? m(day.lineHi, day.lineEn)}</Text>
       </> : <Text style={ui.body}>{ui.birthMoon} · {ui.house(day.chandraBalaHouse)}</Text>}
     </View>
     {adult && <Text style={ui.small}>{ui.copy.weeklyBasis}</Text>}
@@ -363,8 +368,8 @@ function Today({ ui, chart, at, reading, snapshot, onDasha, onTransit, onPractic
     }),
     pick(lang, {
       en: 'Give the other person room to respond before you decide.', hi: 'फ़ैसला करने से पहले सामने वाले को जवाब देने का समय दें।',
-      gu: 'નિર્ણય લેતાં પહેલાં સામેવાળાને વાત પૂરી કરવા દો.', kn: 'ನಿರ್ಧರಿಸುವ ಮೊದಲು ಇನ್ನೊಬ್ಬರ ಮಾತು ಮುಗಿಯಲು ಬಿಡಿ.',
-      mr: 'निर्णय घेण्याआधी समोरच्याचे बोलणे पूर्ण होऊ द्या.', te: 'నిర్ణయం తీసుకునే ముందు ఎదుటివారి మాట పూర్తిగా వినండి.',
+      gu: 'નિર્ણય લેતાં પહેલાં સામેવાળાને જવાબ આપવા માટે સમય આપો.', kn: 'ನಿರ್ಧಾರ ತೆಗೆದುಕೊಳ್ಳುವ ಮೊದಲು ಎದುರಿನವರಿಗೆ ಉತ್ತರಿಸಲು ಸಮಯ ಕೊಡಿ.',
+      mr: 'निर्णय घेण्याआधी समोरच्याला उत्तर देण्यासाठी वेळ द्या.', te: 'నిర్ణయం తీసుకునే ముందు ఎదుటివారికి స్పందించడానికి సమయం ఇవ్వండి.',
     }),
   ] : signals;
   return <>
@@ -386,7 +391,7 @@ function Today({ ui, chart, at, reading, snapshot, onDasha, onTransit, onPractic
           <Text style={[ui.label, s.green]}>{pick(lang, { en: 'One thing to try', hi: 'एक छोटा कदम', gu: 'એક નાનું પગલું', kn: 'ಒಂದು ಸಣ್ಣ ಹೆಜ್ಜೆ', mr: 'एक छोटे पाऊल', te: 'ఒక చిన్న అడుగు' })}</Text>
           <Text style={[ui.body, s.green]}>{conversation ? pick(lang, {
             en: 'Before replying, ask “Have I understood you correctly?”', hi: 'जवाब देने से पहले पूछें, “क्या मैंने आपकी बात सही समझी?”',
-            gu: 'જવાબ આપતાં પહેલાં પૂછો, “શું હું તમારી વાત બરાબર સમજ્યો છું?”', kn: 'ಉತ್ತರಿಸುವ ಮೊದಲು “ನಿಮ್ಮ ಮಾತನ್ನು ಸರಿಯಾಗಿ ಅರ್ಥಮಾಡಿಕೊಂಡಿದ್ದೇನೆಯೇ?” ಎಂದು ಕೇಳಿ.',
+            gu: 'જવાબ આપતાં પહેલાં પૂછો, “મને તમારી વાત બરાબર સમજાઈ છે ને?”', kn: 'ಉತ್ತರಿಸುವ ಮೊದಲು “ನಿಮ್ಮ ಮಾತನ್ನು ಸರಿಯಾಗಿ ಅರ್ಥಮಾಡಿಕೊಂಡಿದ್ದೇನೆಯೇ?” ಎಂದು ಕೇಳಿ.',
             mr: 'उत्तर देण्याआधी विचारा, “तुमचे म्हणणे मी नीट समजून घेतले का?”', te: 'జవాబిచ్చే ముందు “మీ మాటను సరిగ్గా అర్థం చేసుకున్నానా?” అని అడగండి.',
           }) : m(g.reflectionHi, g.reflectionEn)}</Text>
         </View>

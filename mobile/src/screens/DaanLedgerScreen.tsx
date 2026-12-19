@@ -14,26 +14,15 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import ReaderHeader from '@/components/ReaderHeader';
 import StorageReadNotice from '@/components/StorageReadNotice';
 import { useDaanLedger } from '@/contexts/DaanLedgerContext';
-import { useGitaLanguage, type Lang } from '@/data/gita/language';
+import { useGitaLanguage } from '@/data/gita/language';
 import { DAAN_CATEGORY_LABELS, buildLedgerCsv, type DaanLedgerEntry } from '@/data/daan';
 import type { DaanStackParamList } from '@/navigation/types';
 import { useTheme } from '@/theme/ThemeContext';
-import { contentByLang, pick, isDevanagariLang } from '@/utils/localize';
+import { contentByLang, pick } from '@/utils/localize';
 import { scriptBodyFont, scriptTitleFont } from '@/utils/langType';
-import { transliterateDevanagari } from '@/utils/transliterate';
+import { daanMonthLabel, daanTithiLabel } from '@/utils/daanDate';
 
 type Props = NativeStackScreenProps<DaanStackParamList, 'DaanLedger'>;
-
-const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const MONTHS_HI = ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'];
-
-function monthLabel(isoMonth: string, lang: Lang): string {
-  const [year, month] = isoMonth.split('-').map((n) => parseInt(n, 10));
-  const hi = `${MONTHS_HI[month - 1]} ${year}`;
-  if (isDevanagariLang(lang)) return hi;
-  if (lang === 'en') return `${MONTHS_EN[month - 1]} ${year}`;
-  return transliterateDevanagari(hi, lang);
-}
 
 export default function DaanLedgerScreen({ navigation }: Props) {
   const shareWithRating = useRatingShare();
@@ -144,7 +133,7 @@ export default function DaanLedgerScreen({ navigation }: Props) {
         ) : (
           groups.map(([isoMonth, monthEntries]) => (
             <View key={isoMonth}>
-              <Text style={sectionLabelStyle}>{monthLabel(isoMonth, lang)}</Text>
+              <Text style={sectionLabelStyle}>{daanMonthLabel(isoMonth, lang)}</Text>
               {monthEntries.map((entry) => (
                 <View
                   key={entry.id}
@@ -162,7 +151,7 @@ export default function DaanLedgerScreen({ navigation }: Props) {
                         : contentByLang(lang, DAAN_CATEGORY_LABELS[entry.category].hi, DAAN_CATEGORY_LABELS[entry.category].en)}
                     </Text>
                     <Text style={{ fontFamily: bodyFont, fontSize: 11.5, lineHeight: 17, color: colors.inkMuted, marginTop: 2 }}>
-                      {contentByLang(lang, entry.tithiHi, entry.tithiEn)} · {entry.isoDate}
+                      {daanTithiLabel(lang, entry.tithiHi, entry.tithiEn)} · {entry.isoDate}
                     </Text>
                     {!entry.gupt && entry.note ? (
                       <Text style={{ fontFamily: bodyFont, fontSize: 12, lineHeight: 18, color: colors.inkSoft, marginTop: 3 }}>

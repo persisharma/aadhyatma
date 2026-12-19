@@ -1,18 +1,16 @@
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import type { Lang } from '@/data/gita/language';
-import { contentByLang, isDevanagariLang } from '@/utils/localize';
-import { transliterateDevanagari } from '@/utils/transliterate';
-import { formatClock, formatEndInstant, formatRange } from './muhuratFormat';
+import { contentByLang } from '@/utils/localize';
+import { formatFullMonth, formatClock, formatEndInstant, formatRange } from './muhuratFormat';
 import type { MuhuratDay } from './muhurat';
 import type { PanchangData, PanchangElement } from './types';
 
 const MONTHS_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const MONTHS_HI = ['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्तूबर','नवंबर','दिसंबर'];
 
-/** `26 अक्तूबर 2026`; gu/kn re-script the Devanagari month, matching the other Panchang screens. */
+/** Share text keeps the short English month and full names in the other languages. */
 export function panchangDateLabel(d: Date, lang: Lang): string {
-  const months =
-    lang === 'en' ? MONTHS_EN : isDevanagariLang(lang) ? MONTHS_HI : MONTHS_HI.map((m) => transliterateDevanagari(m, lang));
-  return `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+  const month = lang === 'en' ? MONTHS_EN[d.getMonth()] : formatFullMonth(d, lang);
+  return `${d.getDate()} ${month} ${d.getFullYear()}`;
 }
 
 /** referenceDay = the panchang date, so ends past midnight carry a short-date suffix. */
@@ -35,7 +33,7 @@ export function buildPanchangShareText({ p, md, lang, cityLabel, isToday }: Panc
   const t = (hi: string, en: string) => contentByLang(lang, hi, en);
   const lines = [
     titleFor(lang, isToday),
-    `${t(p.vara.nameHi, p.vara.nameEn)}, ${panchangDateLabel(p.date, lang)} · ${t(`संवत ${p.vikramSamvat}`, `Samvat ${p.vikramSamvat}`)}`,
+    `${t(p.vara.nameHi, p.vara.nameEn)}, ${panchangDateLabel(p.date, lang)} · ${dynamicLabel(lang, `संवत ${p.vikramSamvat}`, `Samvat ${p.vikramSamvat}`, 'samvat', p.vikramSamvat)}`,
     '',
     `${t('तिथि', 'Tithi')}: ${panchangElementLine(p.tithi, p.date, lang)}`,
   ];
@@ -51,6 +49,6 @@ export function buildPanchangShareText({ p, md, lang, cityLabel, isToday }: Panc
   lines.push('');
   if (md.abhijit) lines.push(`${t('अभिजीत मुहूर्त', 'Abhijit Muhurat')}: ${formatRange(md.abhijit.start, md.abhijit.end)}`);
   lines.push(`${t(md.rahu.nameHi, md.rahu.nameEn)} (${t('त्याज्य', 'avoid')}): ${formatRange(md.rahu.start, md.rahu.end)}`);
-  lines.push(t(`सभी समय ${cityLabel} के अनुसार`, `All times for ${cityLabel}`));
+  lines.push(dynamicLabel(lang, `सभी समय ${cityLabel} के अनुसार`, `All times for ${cityLabel}`, 'times', cityLabel));
   return lines.join('\n');
 }

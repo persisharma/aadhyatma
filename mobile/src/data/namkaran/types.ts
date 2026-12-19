@@ -10,6 +10,7 @@ export type NameRecord = {
   charanas: readonly number[];
   meaningHi: string;
   meaningEn: string;
+  regionalMeaning?: Readonly<Record<'gu' | 'kn' | 'mr' | 'te', string>>;
   root?: string;
   deityId?: Deity;
   syllableCount: 2 | 3 | 4;

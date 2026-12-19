@@ -1,3 +1,4 @@
+import { regionalGrahaBullets } from '@/utils/regionalGrahaBullets';
 /**
  * Mahadasha guide (design.md §51e) — one period explained step by step: an
  * index of five numbered steps, then one step per screen with a progress bar,
@@ -11,6 +12,8 @@
  * Back on a step returns to the index (header, Android back and the iOS edge
  * swipe alike); Back on the index leaves the guide.
  */
+import { regionalDashaGuide } from '@/utils/regionalDashaGuide';
+import { regionalNarrative } from '@/utils/regionalNarrative';
 import React, { useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -35,6 +38,7 @@ import { GRAHA_NAMES_EN, GRAHA_NAMES_HI } from '@/panchang/kundali';
 import { useKundali } from '@/panchang/useKundali';
 import { useTheme } from '@/theme/ThemeContext';
 import { fontFamilies } from '@/theme/typography';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang, meaningByLang } from '@/utils/localize';
 import { isLatinLang, pillTextStyle, scriptBodyFont, scriptTitleFont } from '@/utils/langType';
 
@@ -95,10 +99,13 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
   };
 
   const s = useMemo(() => buildStyles(factor, isLatinLang(lang)), [factor, lang]);
-  const c = (text: GuideText) => contentByLang(lang, text.hi, text.en);
-  const m = (text: GuideText) => meaningByLang(lang, text.hi, text.en);
+  const translated = useMemo(() => guide ? regionalDashaGuide(lang, guide) : undefined, [lang, guide]);
+  const a11y = translated?.accessibility;
+  const c = (text: GuideText) => translated?.get(text) ?? contentByLang(lang, text.hi, text.en);
+  const m = (text: GuideText) => translated?.get(text) ?? meaningByLang(lang, text.hi, text.en);
   const lines = (list: { hi: readonly string[]; en: readonly string[] }) =>
-    lang === 'en' ? list.en : list.hi.map((line) => contentByLang(lang, line, line));
+    lang === 'en' ? list.en : lang === 'hi' ? list.hi
+      : list.hi.map((line, index) => contentByLang(lang, line, list.hi.length === list.en.length ? list.en[index] : line));
   const titleFont = scriptTitleFont(lang, typography.readerTitle.fontFamily);
   const bodyFont = scriptBodyFont(lang, typography.meaning.fontFamily);
   const label = pillTextStyle(lang, typography.sectionLabel);
@@ -112,7 +119,7 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
         testID="dasha-guide-back"
         onPress={() => (step > 0 ? goTo(0) : leave())}
         accessibilityRole="button"
-        accessibilityLabel={step > 0 ? 'Back to the guide index' : 'Back to the Dasha tab'}
+        accessibilityLabel={step > 0 ? a11y?.backToIndex ?? 'Back to the guide index' : a11y?.back ?? 'Back to the Dasha tab'}
         style={({ pressed }) => [s.roundButton, { borderColor: colors.panchangTileBorder, backgroundColor: colors.panchangTileFrom }, elevation.subtle, pressed && s.pressed]}
       >
         <Text style={[s.backGlyph, { color: colors.saffronDeep }]} accessibilityElementsHidden importantForAccessibility="no">‹</Text>
@@ -123,7 +130,7 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
           testID="dasha-guide-index"
           onPress={() => goTo(0)}
           accessibilityRole="button"
-          accessibilityLabel="Guide index"
+          accessibilityLabel={a11y?.index ?? 'Guide index'}
           style={({ pressed }) => [s.indexButton, { borderColor: colors.panchangTileBorder, backgroundColor: colors.panchangTileFrom }, pressed && s.pressed]}
         >
           <Text maxFontSizeMultiplier={1.25} style={[s.indexButtonText, { color: colors.saffronDeep }]}>{contentByLang(lang, 'सूची', 'Index')}</Text>
@@ -142,7 +149,8 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
   if (!guide) {
     return (
       <SafeAreaView style={[s.root, { backgroundColor: colors.background }]} edges={['top']}>
-        {header(contentByLang(lang, `${GRAHA_NAMES_HI[route.params.lord]} महादशा`, `${GRAHA_NAMES_EN[route.params.lord]} Mahadasha`))}
+        {header(dynamicLabel(lang, `${GRAHA_NAMES_HI[route.params.lord]} महादशा`, `${GRAHA_NAMES_EN[route.params.lord]} Mahadasha`,
+          'period', contentByLang(lang, GRAHA_NAMES_HI[route.params.lord], GRAHA_NAMES_EN[route.params.lord])))}
         <View testID="dasha-guide-unavailable" style={[s.card, s.pad, { borderColor: colors.panchangTileBorder, backgroundColor: colors.panchangTileFrom, borderRadius: radii.lg, margin: 16 }]}>
           <Text style={[s.body, { color: colors.inkSoft, fontFamily: bodyFont }]}>
             {meaningByLang(
@@ -160,6 +168,10 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
   }
 
   const g: DashaGuide = guide;
+  const regional = regionalNarrative(lang, { graha: g.lord, house: g.house, basis: g.basis },
+    g.reading.hi.join(' '), g.reading.en.join(' '));
+  const fallback = regional ? undefined : regionalGrahaBullets(lang, g.lord, g.house,
+    g.reading.hi, g.reading.en, [g.tend.hi], [g.tend.en]);
   const stepTitles: GuideText[] = [
     { hi: 'यह अवधि क्या है', en: 'What this period is' },
     { hi: `${GRAHA_NAMES_HI[g.lord]} का अर्थ`, en: `What ${GRAHA_NAMES_EN[g.lord]} stands for` },
@@ -214,7 +226,7 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
   const darkTile = (tile: { label: GuideText; value: GuideText; sub: GuideText }, key: string, valueLatin = false) => (
     <View key={key} style={[s.darkTile, { backgroundColor: colors.saffronDeep, borderRadius: radii.md }, compact && s.fullWidth]}>
       <Text maxFontSizeMultiplier={1.25} style={[label, { color: colors.nightGold, fontSize: labelSize }]}>{c(tile.label)}</Text>
-      <Text style={[s.darkTileValue, { color: colors.cardActiveFrom, fontFamily: valueLatin ? fontFamilies.interSemiBold : titleFont }]}>{c(tile.value)}</Text>
+      <Text style={[s.darkTileValue, { color: colors.cardActiveFrom, fontFamily: valueLatin && !translated ? fontFamilies.interSemiBold : titleFont }]}>{c(tile.value)}</Text>
       <Text style={[s.darkTileSub, { color: colors.nightInkSoft, fontFamily: bodyFont }]}>{c(tile.sub)}</Text>
     </View>
   );
@@ -246,15 +258,15 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
             </Text>
           </View>
           <Text style={[s.heroTitle, { color: colors.ink, fontFamily: titleFont }]}>{c(g.title)}</Text>
-          <Text style={[s.caption, { color: colors.inkMuted }]}>{g.datesEn} · {contentByLang(lang, `${g.years} वर्ष`, `${g.years} years`)}</Text>
+          <Text style={[s.caption, { color: colors.inkMuted }]}>{translated?.dates(g.datesEn) ?? g.datesEn} · {dynamicLabel(lang, `${g.years} वर्ष`, `${g.years} years`, 'years', g.years)}</Text>
           {g.progress && (
             <View style={s.fullWidth}>
               <View accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: 100, now: Math.round(g.progress.percent) }} style={[s.track, { backgroundColor: colors.divider }]}>
                 <View style={[s.trackFill, { width: `${g.progress.percent}%`, backgroundColor: colors.saffron }]} />
               </View>
               <View style={s.trackLabels}>
-                <Text style={[s.caption, { color: colors.inkMuted }]}>{g.progress.elapsedEn} {contentByLang(lang, 'पूरे', 'elapsed')}</Text>
-                <Text style={[s.caption, { color: colors.inkMuted }]}>{g.progress.leftEn} {contentByLang(lang, 'शेष', 'left')}</Text>
+                <Text style={[s.caption, { color: colors.inkMuted }]}>{translated?.span(g.progress.elapsedEn) ?? g.progress.elapsedEn} {contentByLang(lang, 'पूरे', 'elapsed')}</Text>
+                <Text style={[s.caption, { color: colors.inkMuted }]}>{translated?.span(g.progress.leftEn) ?? g.progress.leftEn} {contentByLang(lang, 'शेष', 'left')}</Text>
               </View>
             </View>
           )}
@@ -264,7 +276,8 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
       </LinearGradient>
 
       <Text style={[label, s.sectionEyebrow, { color: colors.saffronDeep, fontSize: labelSize }]}>
-        {contentByLang(lang, `इस मार्गदर्शिका में · ${STEP_COUNT} चरण`, `In this guide · ${STEP_COUNT} steps`)}
+        {dynamicLabel(lang, `इस मार्गदर्शिका में · ${STEP_COUNT} चरण`, `In this guide · ${STEP_COUNT} steps`,
+          'guide', STEP_COUNT)}
       </Text>
       {stepTitles.map((title, index) => {
         const number = index + 1;
@@ -276,7 +289,9 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
             testID={`dasha-guide-step-row-${number}`}
             onPress={() => goTo(number)}
             accessibilityRole="button"
-            accessibilityLabel={`Step ${number} of ${STEP_COUNT}: ${title.en}${read ? ', read' : ''}`}
+            accessibilityLabel={a11y ? [
+              dynamicLabel(lang, '', '', 'stepOf', number, STEP_COUNT), c(title), read && a11y.read,
+            ].filter(Boolean).join(', ') : `Step ${number} of ${STEP_COUNT}: ${title.en}${read ? ', read' : ''}`}
             style={({ pressed }) => [pressed && s.pressed]}
           >
             <LinearGradient
@@ -323,13 +338,16 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
                 key={turn.lord}
                 testID={`dasha-guide-turn-${turn.lord}`}
                 accessible
-                accessibilityLabel={`${index + 1}. ${GRAHA_NAMES_EN[turn.lord]}, ${turn.years} years${turn.isThis ? ', this period' : ''}${turn.isNow ? ', running now' : ''}`}
+                accessibilityLabel={a11y ? [
+                  index + 1, contentByLang(lang, GRAHA_NAMES_HI[turn.lord], GRAHA_NAMES_EN[turn.lord]),
+                  dynamicLabel(lang, '', '', 'years', turn.years), turn.isThis && a11y.thisPeriod, turn.isNow && a11y.running,
+                ].filter(Boolean).join(', ') : `${index + 1}. ${GRAHA_NAMES_EN[turn.lord]}, ${turn.years} years${turn.isThis ? ', this period' : ''}${turn.isNow ? ', running now' : ''}`}
                 style={[s.turn, { backgroundColor: tone.bg, borderColor: tone.border, borderWidth: turn.isThis || turn.isNow ? 2 : 1, borderRadius: radii.md }]}
               >
                 <Text style={[s.turnIndex, { color: tone.sub }]}>{index + 1}</Text>
                 <KundaliArtwork name={turn.lord} size={40 * Math.min(factor, 1.2)} />
                 <Text style={[s.turnName, { color: tone.ink, fontFamily: titleFont }]}>{contentByLang(lang, GRAHA_NAMES_HI[turn.lord], GRAHA_NAMES_EN[turn.lord])}</Text>
-                <Text style={[s.turnYears, { color: tone.sub }]}>{contentByLang(lang, `${turn.years} वर्ष`, `${turn.years} years`)}</Text>
+                <Text style={[s.turnYears, { color: tone.sub }]}>{dynamicLabel(lang, `${turn.years} वर्ष`, `${turn.years} years`, 'years', turn.years)}</Text>
                 {tag && (
                   <View style={[s.turnTag, { backgroundColor: turn.isThis ? colors.nightGold : colors.saffronDeep }]}>
                     <Text maxFontSizeMultiplier={1.2} style={[s.turnTagText, { color: turn.isThis ? colors.skyNightUpper : colors.cardActiveFrom, fontFamily: scriptBodyFont(lang, fontFamilies.interSemiBold) }]}>{c(tag)}</Text>
@@ -357,7 +375,7 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
               <Text style={[s.antarName, { color: antar.isNow ? colors.saffronDeep : colors.ink, fontFamily: scriptBodyFont(lang, fontFamilies.interSemiBold) }]}>
                 {contentByLang(lang, GRAHA_NAMES_HI[antar.lord], GRAHA_NAMES_EN[antar.lord])}{antar.isNow ? ` · ${contentByLang(lang, 'अब', 'Now')}` : ''}
               </Text>
-              <Text style={[s.caption, { color: colors.inkMuted }]}>{antar.datesEn}</Text>
+              <Text style={[s.caption, { color: colors.inkMuted }]}>{translated?.dates(antar.datesEn) ?? antar.datesEn}</Text>
             </View>
           ))}
         </View>
@@ -373,7 +391,7 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
         </View>
         <Text style={[s.nightTitle, { color: colors.nightInk, fontFamily: titleFont }]}>{m(g.meaning)}</Text>
         <View style={s.chips}>
-          {lines(g.signifies).map((word) => (
+          {c(stepSummaries[1]).split(' · ').map((word) => (
             <View key={word} style={[s.chip, { borderColor: colors.nightGoldTrack, backgroundColor: colors.nightGlass }]}>
               <Text style={[s.chipText, { color: colors.nightGold, fontFamily: scriptBodyFont(lang, fontFamilies.interSemiBold) }]}>{word}</Text>
             </View>
@@ -412,7 +430,7 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
           </LinearGradient>
           <Text style={[s.body, s.flex, { color: colors.ink, fontFamily: bodyFont }]}>{m(g.houseHelp)}</Text>
         </View>
-        <View style={s.houseGrid} accessible accessibilityLabel={`House ${g.house} of 12 is highlighted`}>
+        <View style={s.houseGrid} accessible accessibilityLabel={a11y?.highlightedHouse ?? `House ${g.house} of 12 is highlighted`}>
           {Array.from({ length: 12 }, (_, index) => index + 1).map((house) => {
             const tone = highlight(house === g.house);
             return (
@@ -429,11 +447,11 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
       </View>
       {warmCard(<>
         {eyebrow({ hi: 'आपके लिए इसका अर्थ', en: 'What this means for you' })}
-        {lines(g.reading).map((line, index) => bullet(line, `reading-${index}`, colors.ink))}
+        {(regional?.lead.split(/(?<=[।.!?])\s+/) ?? fallback?.gives ?? lines(g.reading)).map((line, index) => bullet(line, `reading-${index}`, colors.ink))}
         <View style={[s.tendBox, { backgroundColor: colors.saffronDeep, borderRadius: radii.sm }]}>
           <Text style={[s.smallBody, { color: colors.cardActiveFrom, fontFamily: bodyFont }]}>
             <Text style={{ color: colors.nightGold, fontFamily: scriptBodyFont(lang, fontFamilies.interSemiBold) }}>{contentByLang(lang, 'एक बात का ध्यान: ', 'One thing to tend: ')}</Text>
-            {m(g.tend)}
+            {regional?.tend ?? fallback?.care[0] ?? m(g.tend)}
           </Text>
         </View>
       </>, 'dasha-guide-reading')}
@@ -466,7 +484,7 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
           { hi: `वार · ${g.upay.vaarHi}`, en: `Day · ${g.upay.vaarEn}` },
           g.dayHelp,
         )}
-        <View style={s.weekRow} accessible accessibilityLabel={`${g.upay.vaarEn} is highlighted`}>
+        <View style={s.weekRow} accessible accessibilityLabel={a11y?.highlightedDay ?? `${g.upay.vaarEn} is highlighted`}>
           {WEEK.map((day, index) => {
             const tone = highlight(index === g.weekday);
             return (
@@ -507,7 +525,7 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
             testID="dasha-guide-open-daan"
             onPress={() => navigateToHomeStackTarget(rootNav, { screen: 'DaanPunya' })}
             accessibilityRole="button"
-            accessibilityLabel="Open Daan-Punya to read about these causes and see verified organisations"
+            accessibilityLabel={a11y?.causes ?? 'Open Daan-Punya to read about these causes and see verified organisations'}
             style={({ pressed }) => [s.secondaryButton, { borderColor: colors.saffron, marginTop: 10 }, pressed && s.pressed]}
           >
             <Text style={[s.secondaryButtonText, { color: colors.saffronDeep }]}>{contentByLang(lang, 'दान-पुण्य खोलें ›', 'Open Daan-Punya ›')}</Text>
@@ -551,7 +569,7 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
           testID="dasha-guide-chant"
           onPress={() => openLibrary(GRAHA_BEEJ_JAPA_ID[g.lord])}
           accessibilityRole="button"
-          accessibilityLabel={`Chant the ${GRAHA_NAMES_EN[g.lord]} beej mantra on the mala`}
+          accessibilityLabel={a11y?.chant ?? `Chant the ${GRAHA_NAMES_EN[g.lord]} beej mantra on the mala`}
           style={({ pressed }) => [pressed && s.pressed]}
         >
           <LinearGradient colors={[colors.nightGold, colors.choghadiyaShubh]} style={s.primaryOnNight}>
@@ -566,10 +584,11 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
               testID="dasha-guide-paath"
               onPress={() => openLibrary(paath.id)}
               accessibilityRole="button"
-              accessibilityLabel={`Open ${paath.nameEn} practice`}
+              accessibilityLabel={a11y ? dynamicLabel(lang, '', '', 'readMore', contentByLang(lang, paath.nameHi, paath.nameEn)) : `Open ${paath.nameEn} practice`}
               style={({ pressed }) => [s.secondaryOnNight, { borderColor: colors.nightGoldTrack }, pressed && s.pressed]}
             >
-              <Text style={[s.secondaryButtonText, { color: colors.nightGold }]}>{contentByLang(lang, `${paath.nameHi} पढ़ें ›`, `Read ${paath.nameEn} ›`)}</Text>
+              <Text style={[s.secondaryButtonText, { color: colors.nightGold }]}>{dynamicLabel(lang, `${paath.nameHi} पढ़ें ›`, `Read ${paath.nameEn} ›`,
+                'readMore', contentByLang(lang, paath.nameHi, paath.nameEn))}</Text>
             </Pressable>
           );
         })()}
@@ -595,7 +614,8 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
                 <>
                   <View style={[s.quoteBox, { backgroundColor: colors.saffronDeep, borderRadius: radii.sm }]}>
                     <Text maxFontSizeMultiplier={1.25} style={[label, { color: colors.nightGold, fontSize: labelSize }]}>{contentByLang(lang, 'आपकी कुंडली का पाठ', 'Your chart’s reading')}</Text>
-                    <Text style={[s.quote, { color: colors.cardActiveFrom, fontFamily: bodyFont }]}>{m(g.chartQuestion.quote)}</Text>
+                    <Text style={[s.quote, { color: colors.cardActiveFrom, fontFamily: bodyFont }]}>{regional?.quote ?? (g.chartQuestion.quote.hi === g.reading.hi[0] && g.chartQuestion.quote.en === g.reading.en[0]
+                      ? fallback?.gives[0] : undefined) ?? m(g.chartQuestion.quote)}</Text>
                   </View>
                   <Text style={[s.smallBody, { color: colors.inkMuted, fontFamily: bodyFont, marginTop: 6 }]}>{m(g.chartQuestion.caveat)}</Text>
                   {g.chartQuestion.prashnaPurpose && (
@@ -603,7 +623,7 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
                       testID="dasha-guide-prashna"
                       onPress={() => navigation.navigate('Prashna', { purposeId: g.chartQuestion.prashnaPurpose! })}
                       accessibilityRole="button"
-                      accessibilityLabel="Ask about this in Prashna"
+                      accessibilityLabel={a11y?.ask ?? 'Ask about this in Prashna'}
                       style={({ pressed }) => [s.secondaryButton, { borderColor: colors.saffron, marginTop: 8 }, pressed && s.pressed]}
                     >
                       <Text style={[s.secondaryButtonText, { color: colors.saffronDeep }]}>{contentByLang(lang, 'प्रश्न में इस पर पूछें ›', 'Ask about this in Prashna ›')}</Text>
@@ -647,7 +667,7 @@ export default function DashaGuideScreen({ navigation, route }: Props) {
             ))}
           </View>
           <Text style={[label, s.eyebrow, { color: colors.saffronDeep, fontSize: labelSize, marginTop: 10 }]}>
-            {contentByLang(lang, `चरण ${step} / ${STEP_COUNT}`, `Step ${step} of ${STEP_COUNT}`)}
+            {dynamicLabel(lang, `चरण ${step} / ${STEP_COUNT}`, `Step ${step} of ${STEP_COUNT}`, 'stepOf', step, STEP_COUNT)}
           </Text>
           <Text testID="dasha-guide-step-title" style={[s.stepTitle, { color: colors.ink, fontFamily: titleFont }]} accessibilityRole="header">{c(stepTitles[step - 1])}</Text>
           <Text style={[s.smallBody, { color: colors.inkMuted, fontFamily: bodyFont }]}>{m(stepLedes[step - 1])}</Text>

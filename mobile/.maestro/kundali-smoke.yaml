@@ -36,6 +36,10 @@ appId: com.prashantsharma.vedansh
 - waitForAnimationToEnd
 
 # Permanent Home launcher — this must not depend on the shuffled Discover row.
+# The release hierarchy can omit the Pressable testID even while the painted
+# launcher and its accessibility label are visible. RULEBOOK §8 prefers the
+# visible CategoryCard label; English is selected above and this still targets
+# the real launcher rather than a coordinate or a destination shortcut.
 - scrollUntilVisible:
     element:
       text: 'Kundali\.( New\.)? Tap to open\.'

@@ -10,6 +10,7 @@ import TestRenderer, { act } from 'react-test-renderer';
 import ObservanceNowRibbon from '../ObservanceNowRibbon';
 import { ThemeProvider } from '@/theme/ThemeContext';
 import { FontScaleProvider } from '@/contexts/FontScaleContext';
+import type { Lang } from '@/data/gita/language';
 import type { ResolvedObservance } from '@/panchang/types';
 
 const { GitaLanguageProvider } = jest.requireActual<typeof import('@/data/gita/language')>(
@@ -27,13 +28,13 @@ afterEach(() => {
   act(() => trees.splice(0).forEach((tree) => tree.unmount()));
 });
 
-async function render(items: ResolvedObservance[], tonight: boolean, onOpen = jest.fn()) {
+async function render(items: ResolvedObservance[], tonight: boolean, onOpen = jest.fn(), lang: Lang = 'en') {
   let tree!: TestRenderer.ReactTestRenderer;
   await act(async () => {
     tree = TestRenderer.create(
       <FontScaleProvider>
         <ThemeProvider>
-          <GitaLanguageProvider initialLang="en">
+          <GitaLanguageProvider initialLang={lang}>
             <ObservanceNowRibbon items={items} tonight={tonight} sunrise={new Date(2026, 9, 26, 6, 11)} tithiIndex={14} onOpen={onOpen} />
           </GitaLanguageProvider>
         </ThemeProvider>
@@ -77,3 +78,17 @@ test('nothing renders without an observance', async () => {
   const tree = await render([], false);
   expect(tree.toJSON()).toBeNull();
 });
+
+for (const [lang, night] of [
+  ['gu', 'શરદ પૂનમની રાત'], ['kn', 'ಶರದ್ ಪೂರ್ಣಿಮೆ ರಾತ್ರಿ'],
+  ['mr', 'शरद पौर्णिमा · रात्र'], ['te', 'శరద్ పౌర్ణమి రాత్రి'],
+] as const) {
+  test(`${lang} carries the previous observance name and the sunrise clock`, async () => {
+    const fullMoon = item('sharad-purnima', 'Sharad Purnima', 'Moon');
+    const row = { ...fullMoon, rule: { ...fullMoon.rule, nameHi: 'शरद पूर्णिमा', deityHi: 'चन्द्रमा' } };
+    const out = texts(await render([row], true, jest.fn(), lang));
+    expect(out).toContain(night);
+    expect(out).toContain('06:11');
+    expect(texts(await render([row], false, jest.fn(), lang))).not.toContain(night);
+  });
+}

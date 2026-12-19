@@ -14,9 +14,9 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '@/theme/ThemeContext';
 import { useGitaLanguage, type Lang } from '@/data/gita/language';
+import { dynamicLabel } from '@/utils/dynamicLabel';
 import { contentByLang } from '@/utils/localize';
 import { scriptTitleFont } from '@/utils/langType';
-import { transliterateDevanagari } from '@/utils/transliterate';
 import { NAKSHATRA_NAMES_HI, NAKSHATRA_NAMES_EN } from '@/panchang/names';
 import { RASHI_NAMES_HI, RASHI_NAMES_EN } from '@/panchang/kundali';
 import {
@@ -37,11 +37,7 @@ const CLASS_LABELS: Readonly<Record<TaraClass, { hi: string; en: string }>> = {
 
 function taraLine(bala: MuhuratBala, lang: Lang): string {
   const name =
-    lang === 'en'
-      ? TARA_NAMES_EN[bala.tara.tara - 1]
-      : (lang === 'hi' || lang === 'mr')
-        ? TARA_NAMES_HI[bala.tara.tara - 1]
-        : transliterateDevanagari(TARA_NAMES_HI[bala.tara.tara - 1], lang);
+    contentByLang(lang, TARA_NAMES_HI[bala.tara.tara - 1], TARA_NAMES_EN[bala.tara.tara - 1]);
   return `${name} ${contentByLang(lang, 'तारा', 'tara')}`;
 }
 
@@ -50,7 +46,8 @@ function chandraLine(bala: MuhuratBala, lang: Lang): string {
     // The strongest warm-avoid word the strip can show — still moves nothing.
     return contentByLang(lang, 'चंद्राष्टम', 'Chandrashtama');
   }
-  return contentByLang(lang, `चन्द्र ${bala.chandra.position}वाँ`, `Chandra ${bala.chandra.position}th`);
+  return dynamicLabel(lang, `चन्द्र ${bala.chandra.position}वाँ`, `Chandra ${bala.chandra.position}th`,
+    'moon', bala.chandra.position);
 }
 
 export default function MuhuratBalaStrip({
@@ -95,7 +92,7 @@ export default function MuhuratBalaStrip({
       {/* With several people saved, the strip says WHOSE bala it is — on a shared
           phone "for you" beside another person's tara is simply wrong. */}
       {bala.personName
-        ? contentByLang(lang, `${bala.personName} के लिए`, `For ${bala.personName}`)
+        ? dynamicLabel(lang, `${bala.personName} के लिए`, `For ${bala.personName}`, 'forName', bala.personName)
         : contentByLang(lang, 'आपके लिए', 'For you')}
     </Text>
   );
@@ -111,17 +108,9 @@ export default function MuhuratBalaStrip({
   }
 
   const janmaNak =
-    lang === 'en'
-      ? NAKSHATRA_NAMES_EN[bala.janmaNakshatraIndex]
-      : (lang === 'hi' || lang === 'mr')
-        ? NAKSHATRA_NAMES_HI[bala.janmaNakshatraIndex]
-        : transliterateDevanagari(NAKSHATRA_NAMES_HI[bala.janmaNakshatraIndex], lang);
+    contentByLang(lang, NAKSHATRA_NAMES_HI[bala.janmaNakshatraIndex], NAKSHATRA_NAMES_EN[bala.janmaNakshatraIndex]);
   const janmaRashi =
-    lang === 'en'
-      ? RASHI_NAMES_EN[bala.janmaRashiIndex]
-      : (lang === 'hi' || lang === 'mr')
-        ? RASHI_NAMES_HI[bala.janmaRashiIndex]
-        : transliterateDevanagari(RASHI_NAMES_HI[bala.janmaRashiIndex], lang);
+    contentByLang(lang, RASHI_NAMES_HI[bala.janmaRashiIndex], RASHI_NAMES_EN[bala.janmaRashiIndex]);
 
   return (
     <View
@@ -148,16 +137,16 @@ export default function MuhuratBalaStrip({
         }}
       >
         {bala.personName
-          ? contentByLang(
+          ? dynamicLabel(
             lang,
             `${bala.personName} के जन्म नक्षत्र ${janmaNak} व राशि ${janmaRashi} से गिनकर · निजी — साझा कार्ड पर कभी नहीं। यह दिन की श्रेणी नहीं बदलता।`,
-            `Counted from ${bala.personName}'s janma nakshatra (${janmaNak}) and rashi (${janmaRashi}). Private — never on the share card. It never changes the day's tier.`
-          )
-          : contentByLang(
+            `Counted from ${bala.personName}'s janma nakshatra (${janmaNak}) and rashi (${janmaRashi}). Private — never on the share card. It never changes the day's tier.`,
+            'countedFor', bala.personName, janmaNak, janmaRashi)
+          : dynamicLabel(
             lang,
             `जन्म नक्षत्र ${janmaNak} व राशि ${janmaRashi} से गिनकर · निजी — साझा कार्ड पर कभी नहीं। यह दिन की श्रेणी नहीं बदलता।`,
-            `Counted from your janma nakshatra (${janmaNak}) and rashi (${janmaRashi}). Private — never on the share card. It never changes the day's tier.`
-          )}
+            `Counted from your janma nakshatra (${janmaNak}) and rashi (${janmaRashi}). Private — never on the share card. It never changes the day's tier.`,
+            'counted', janmaNak, janmaRashi)}
       </Text>
     </View>
   );
