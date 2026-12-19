@@ -159,6 +159,21 @@ test("a real pandit's page opens their own WhatsApp and phone, and drops the sam
   assert.match(callOnly, /href="tel:\+919999999999"/, "a pandit without WhatsApp can still be called from the list");
 });
 
+// Photos are cached for 4 hours under one address, so a replaced photo kept showing the old one (owner, 19 Dec 2026).
+// Every address of a pandit's photo carries a hash of the file, so a new photo is a new address.
+test("a pandit's photo address carries a hash of the file, on the card, the page, og:image and JSON-LD", async () => {
+  const { createHash } = await import("node:crypto");
+  for (const p of pandits.filter((x) => x.photo)) {
+    const v = createHash("sha256").update(readFileSync(new URL("." + p.photo, site))).digest("hex").slice(0, 8);
+    const src = `${p.photo}?v=${v}`;
+    assert.ok(cards.some((c) => c.includes(`<img class="medal" src="${src}"`)), `${p.slug}: card`);
+    assert.ok(detail[p.slug].includes(`<img class="medal" src="${src}"`), `${p.slug}: page`);
+    assert.ok(detail[p.slug].includes(`<meta property="og:image" content="https://vedansh.app${src}">`), `${p.slug}: og:image`);
+    assert.ok(detail[p.slug].includes(`"image":"https://vedansh.app${src}"`), `${p.slug}: JSON-LD`);
+    assert.doesNotMatch(detail[p.slug], new RegExp(`${p.photo.replace(/\./g, "\\.")}(?!\\?v=)`), `${p.slug}: no bare address left`);
+  }
+});
+
 // Owner 19 Dec 2026: a pandit's Instagram or Facebook goes beside the WhatsApp button, icon only, not in a section below.
 test("social links sit beside the WhatsApp button as icon-only buttons, Facebook included", () => {
   const links = [{ kind: "instagram", url: "https://www.instagram.com/someone/" }, { kind: "facebook", url: "https://www.facebook.com/someone" }];

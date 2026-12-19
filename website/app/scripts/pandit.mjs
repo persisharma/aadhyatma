@@ -22,6 +22,7 @@
 // block in sitemap.xml and the pandit block in llms.txt, all written here). Sample pages stay noindex and out of both
 // files, and /pandit/ itself is noindex while it lists no real pandit.
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 const root = new URL("../../pandit/", import.meta.url);
@@ -158,8 +159,15 @@ const soc = (l) => `<a class="soc" href="${esc(l.url)}" target="_blank" rel="noo
 const waRow = (p) => p.links.length
   ? `<div class="wa-row">\n        ${contact(p, "whatsapp", "primary wa")}${p.links.map(soc).join("")}</div>`
   : contact(p, "whatsapp", "primary wa");
+// A photo's address carries a hash of the file: images are cached for 4 hours, so a replaced photo must get a new
+// address or phones keep the old one (owner, 19 Dec 2026). A path with no file yet (tests) stays as it is.
+const siteRoot = new URL("../../", import.meta.url);
+const photoSrc = (p) => {
+  const file = new URL("." + p.photo, siteRoot);
+  return existsSync(file) ? `${p.photo}?v=${createHash("sha256").update(readFileSync(file)).digest("hex").slice(0, 8)}` : p.photo;
+};
 const medal = (p) => p.photo
-  ? `<img class="medal" src="${esc(p.photo)}" width="96" height="96" alt="${esc(p.name.hi)}" ${data2(p.name, "alt")}>`
+  ? `<img class="medal" src="${esc(photoSrc(p))}" width="96" height="96" alt="${esc(p.name.hi)}" ${data2(p.name, "alt")}>`
   : `<div class="medal" aria-hidden="true">${esc(markOf(p))}</div>`;
 
 function tiles(services, pandits) {
@@ -276,7 +284,7 @@ function pageLd(p, labels) {
   const tel = p.contact.phone || (p.contact.whatsapp && `+${p.contact.whatsapp}`);
   return ld([
     { "@type": "ProfessionalService", "@id": `${url}#pandit`, name: p.name.en, alternateName: p.name.hi, description: p.about.en, url,
-      image: `${SITE}${p.photo || "/pandit/img/og-havan.jpg"}`, telephone: tel,
+      image: `${SITE}${p.photo ? photoSrc(p) : "/pandit/img/og-havan.jpg"}`, telephone: tel,
       address: { "@type": "PostalAddress", streetAddress: p.visit.address.en, addressLocality: p.city.en, addressRegion: p.state?.en, addressCountry: "IN" },
       areaServed: p.areas ? p.areas.en : place(p).en, knowsLanguage: p.languages.en.split(/,\s*|\s+and\s+/),
       ...(p.links.length ? { sameAs: p.links.map((l) => l.url) } : {}),
@@ -290,7 +298,7 @@ function pageLd(p, labels) {
 function page(p, index, labels) {
   const title = { hi: `${p.name.hi}: ${p.title.hi}, ${p.city.hi} · वेदांश`, en: `${p.name.en}: ${p.title.en}, ${p.city.en} · Vedansh` };
   const desc = `${place(p).hi} में ${p.title.hi}। ${years(p).hi}, ${p.languages.hi} में बात${p.online ? ", ऑनलाइन भी" : ""}। सीधे WhatsApp या फ़ोन पर पूछें, वेदांश कोई कमीशन नहीं लेता।`;
-  const meta = { "og:title": `${p.name.hi} · ${p.city.hi}`, "og:description": desc, "og:url": pageUrl(p), "og:image": `${SITE}${p.photo || "/pandit/img/og.jpg"}` };
+  const meta = { "og:title": `${p.name.hi} · ${p.city.hi}`, "og:description": desc, "og:url": pageUrl(p), "og:image": `${SITE}${p.photo ? photoSrc(p) : "/pandit/img/og.jpg"}` };
   let head = index.slice(0, index.indexOf("</head>"))
     .replace(/<html [^>]*>/, `<html lang="hi" data-title-hi="${esc(title.hi)}" data-title-en="${esc(title.en)}">`)
     .replace(/<meta name="robots" content="[^"]*">/, robots(!p.sample))
