@@ -736,6 +736,136 @@
       }
     },
     {
+      "slug": "astro-krishan",
+      "sample": false,
+      "consent": "2026-12-19",
+      "name": {
+        "hi": "",
+        "en": "Astro Krishan"
+      },
+      "photo": "/pandit/img/astro-krishan.webp",
+      "title": {
+        "hi": "ज्योतिष, वास्तु और पंचरात्र आगम",
+        "en": "Jyotish, vastu and Pancharatra Agama"
+      },
+      "city": {
+        "hi": "डीडवाना",
+        "en": "Didwana"
+      },
+      "state": {
+        "hi": "राजस्थान",
+        "en": "Rajasthan"
+      },
+      "years": 10,
+      "languages": {
+        "hi": "हिन्दी, संस्कृत, अंग्रेज़ी",
+        "en": "Hindi, Sanskrit, English"
+      },
+      "online": true,
+      "about": {
+        "hi": "ज्योतिष, साहित्य और वास्तु में आचार्य, श्री वैष्णव (रामानुज) परंपरा से। पूजा और कथा, पंचरात्र आगम की पूजा, विवाह और दूसरे संस्कार, गृह प्रवेश और वास्तु, हवन, ज्योतिष और कुंडली, पाठ और जप। डीडवाना में, और ऑनलाइन भी।",
+        "en": "Acharya in jyotish, sahitya and vastu, from the Shri Vaishnava (Ramanuja) tradition. Pujas and kathas, Pancharatra Agama puja, weddings and other sanskars, griha pravesh and vastu, havans, jyotish and kundali, path and jap. In Didwana, and online too."
+      },
+      "learned": {
+        "hi": "आचार्य: ज्योतिष, साहित्य और वास्तु",
+        "en": "Acharya in jyotish, sahitya and vastu"
+      },
+      "services": [
+        {
+          "kind": "puja",
+          "name": {
+            "hi": "पूजा और कथा",
+            "en": "Puja and katha"
+          },
+          "about": {
+            "hi": "घर, दुकान या मंदिर में पूजा और व्रत-कथा, विधि-विधान से।",
+            "en": "Pujas and vrat kathas at home, at a shop or in a temple, with the full rites."
+          }
+        },
+        {
+          "kind": "puja",
+          "name": {
+            "hi": "पंचरात्र आगम पूजा",
+            "en": "Pancharatra Agama puja"
+          },
+          "about": {
+            "hi": "श्री वैष्णव (रामानुज) परंपरा की पंचरात्र आगम विधि से पूजा।",
+            "en": "Puja by the Pancharatra Agama, in the Shri Vaishnava (Ramanuja) tradition."
+          }
+        },
+        {
+          "kind": "sanskar",
+          "name": {
+            "hi": "विवाह और संस्कार",
+            "en": "Weddings and sanskars"
+          },
+          "about": {
+            "hi": "विवाह और दूसरे संस्कार, शुभ मुहूर्त में, पूरी विधि से।",
+            "en": "Weddings and other sanskars, at an auspicious muhurat, with the full rites."
+          }
+        },
+        {
+          "kind": "griha",
+          "name": {
+            "hi": "गृह प्रवेश और वास्तु",
+            "en": "Griha pravesh and vastu"
+          },
+          "about": {
+            "hi": "नए घर या दुकान का गृह प्रवेश, और वास्तु पर सलाह।",
+            "en": "Griha pravesh for a new home or shop, and advice on vastu."
+          }
+        },
+        {
+          "kind": "havan",
+          "name": {
+            "hi": "हवन और यज्ञ",
+            "en": "Havan and yagya"
+          },
+          "about": {
+            "hi": "घर या मंदिर में हवन और यज्ञ, संकल्प के साथ।",
+            "en": "Havans and yagyas at home or in a temple, begun with a sankalp."
+          }
+        },
+        {
+          "kind": "jyotish",
+          "name": {
+            "hi": "ज्योतिष और कुंडली",
+            "en": "Jyotish and kundali"
+          },
+          "about": {
+            "hi": "जन्म कुंडली देखना और ज्योतिष परामर्श।",
+            "en": "Reading birth charts, and jyotish consultations."
+          }
+        },
+        {
+          "kind": "path",
+          "name": {
+            "hi": "पाठ और जप",
+            "en": "Path and jap"
+          },
+          "about": {
+            "hi": "संकल्प के साथ पाठ और मंत्र-जप।",
+            "en": "Recitations and mantra jap, taken up with a sankalp."
+          }
+        }
+      ],
+      "visit": {
+        "address": {
+          "hi": "",
+          "en": "Khidki Darwaja Pandit Ji Ki Gali Didwana"
+        },
+        "hours": null,
+        "map": null
+      },
+      "know": [],
+      "photos": [],
+      "links": [],
+      "contact": {
+        "whatsapp": "918441991552",
+        "phone": null
+      }
+    },
+    {
       "slug": "vednidhi-upadhyay",
       "sample": true,
       "consent": null,
