@@ -1,19 +1,34 @@
 ---
 title: Sanatan Parichay
 type: subsystem
-sources: [mobile/src/data/sanatan-parichay/index.ts, mobile/src/data/sanatan-parichay/store.ts, mobile/src/data/sanatan-parichay/knowledge.ts, mobile/src/data/sanatan-parichay/content.json, mobile/src/screens/SanatanParichayScreen.tsx, mobile/src/screens/SanatanReaderScreen.tsx, mobile/src/components/sanatan/LessonPanels.tsx, mobile/src/components/PagerNavBar.tsx, mobile/src/components/ImageZoomViewer.tsx, mobile/src/components/ReaderPageCounter.tsx]
-last_verified_date: 2026-11-19
+sources: [mobile/src/data/sanatan-parichay/index.ts, mobile/src/data/sanatan-parichay/store.ts, mobile/src/data/sanatan-parichay/knowledge.ts, mobile/src/data/sanatan-parichay/content.json, mobile/src/screens/SanatanParichayScreen.tsx, mobile/src/screens/SanatanReaderScreen.tsx, mobile/src/components/sanatan/LessonPanels.tsx, mobile/src/components/PagerNavBar.tsx, mobile/src/components/ImageZoomViewer.tsx, mobile/src/components/ReaderPageCounter.tsx, mobile/src/components/CachedArtwork.tsx, mobile/src/data/sanatan-parichay/lessonArt.ts, mobile/scripts/native-sanatan-matrix.sh, mobile/scripts/collect-sanatan-matrix-screenshots.cjs]
+last_verified_date: 2026-12-19
 confidence: high
 status: current
 ---
 
 ## Summary
 
+**19 December 2026.** All 39 pages have Gujarati, Kannada, Marathi and
+Telugu text for reading, search, narration and sharing. Resolve the complete
+page in [[languages]] before splitting its paragraphs. The 26 paintings
+keep their published lettering. Hindi and Gujarati use the Devanagari
+plate. English, Kannada, Marathi and Telugu use the Roman plate. Captions
+and text legends follow the reader’s language.
+
+On iOS, the lesson and its zoom viewer request the teaching plate through
+the foreground session in `CachedArtwork`. The existing queue checks the
+file, keeps a verified local copy and releases its subscription on blur.
+A simulator can draw the caption and zoom controls even if iOS cannot
+start a background transfer. The resume and search journeys check for
+light and dark detail inside the two zoomed paintings. Inspect the actual
+captures to confirm the subject and caption.
+
 **14 December 2026.** SanatanParichayScreen shows real page completion, time estimates and saved state. Search aliases and suggestions use published topics. SanatanReaderScreen shares ReadingSizePickerSheet, toggles ReaderFocus while mounted and keeps per-page notes under `@vedansh/sanatan-note-v1/`. PageNote is separate from authored prose, audio and share payloads. SwastikaGuide presents one drawing step at a time. Forward turns update progress and resume atomically.
 
 > **Gotcha / update (18 Nov 2026):** the figure page's visual is a **painted teaching
 > plate** (R2, prefix `sanatan-learning`), not an SVG schematic. 13 concepts × {hi,en}
-> = 26 webp; `lessonArtLang` maps hi+gu→hi plate, en+kn→en plate. `ExploreDiagram`
+> = 26 WebP files. `lessonArtLang` selects the plate. `ExploreDiagram`
 > now renders `LessonArt` (CachedArtwork) + one caption line; `TenDirectionsDiagram`
 > and `ConceptFigures` were removed. Manifest `lessonArtManifest.json` is the R2
 > upload allowlist (`.github/workflows/r2-upload.yml`, dry-run on PRs).

@@ -24,6 +24,14 @@ The PR checks at the current head supersede older run results.
 | Home and family records | Checked titles, descriptions and actions on all nine Explore more cards in all six languages. Checked birth stars, lunar birthday captions and short dates. Catalogue deities use the selected language in the family record and its export preview. Names entered by families keep their original spelling and script. |
 | Other copy | Reviewed usage of the 2,975 exact label pairs and 218 message templates, including singular forms, local digits, dates, counters, names, accessibility labels and sharing. Confirmed a translation for all 1,243 direct literal calls found in components, screens, Panchang and utilities. The scan excludes dynamically constructed inputs. |
 
+The English thirty-three deities caption appeared over an empty illustration
+in iOS run 50464013794. The simulator log reported that the background
+session could not create a download task. All 26 published images matched
+their manifest hashes. Lesson illustrations now opt into the foreground
+iOS session. The native resume and search checks inspect the zoomed
+pictures for an empty frame. The Katha journey uses short scrolls to keep
+the four-line quotation and the Gita link between the fixed bars.
+
 ### Source differences and limits
 
 - The Hindi and English tenth-house text also attributes directional strength

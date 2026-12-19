@@ -56,28 +56,19 @@ appId: com.prashantsharma.vedansh
 - assertVisible: "${TITLE}.*"
 - assertVisible: "(?s)${BODY}.*"
 - takeScreenshot: "e2e-shots/katha-${LANGUAGE}-${READING_SIZE}"
-- scrollUntilVisible:
-    element: { text: "(?s)कार्पण्यदोषोपहतस्वभावः.*" }
-    direction: DOWN
-    visibilityPercentage: 100
-    centerElement: true
-    timeout: 45000
-- waitForAnimationToEnd
-- assertVisible: "(?s)कार्पण्यदोषोपहतस्वभावः.*"
-# Keep the entire quotation in the capture. Centering an already visible link
-# can move the first lines behind the toolbar in Gujarati and Marathi Large.
-- runFlow:
-    when:
+# Move the link just above the fixed tabs. Centering a long paragraph can
+# put its opening line under the toolbar even at 100% visibility on iOS.
+- repeat:
+    while:
       notVisible: { id: katha-reading-katha-01, above: { id: tab-home }, below: { text: "Add bookmark" } }
+    times: 16
     commands:
-      - scrollUntilVisible:
-          element: { id: katha-reading-katha-01, above: { id: tab-home }, below: { text: "Add bookmark" } }
-          direction: DOWN
-          speed: 20
-          centerElement: true
-          timeout: 45000
+      - swipe: { start: "50%,68%", end: "50%,54%", duration: 620 }
       - waitForAnimationToEnd
-- assertVisible: "(?s)कार्पण्यदोषोपहतस्वभावः.*"
+# Leave room for the entire tap target and the fade above the tab bar.
+- swipe: { start: "50%,68%", end: "50%,60%", duration: 550 }
+- waitForAnimationToEnd
+- assertVisible: { text: "(?s)कार्पण्यदोषोपहतस्वभावः.*प्रपन्नम्॥.*", below: { text: "Add bookmark" }, above: { id: katha-reading-katha-01 } }
 - assertVisible: { id: katha-reading-katha-01, above: { id: tab-home }, below: { text: "Add bookmark" } }
 - takeScreenshot: "e2e-shots/katha-quote-${LANGUAGE}-${READING_SIZE}"
 - tapOn: Add bookmark

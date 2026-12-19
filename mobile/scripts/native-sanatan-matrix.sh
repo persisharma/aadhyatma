@@ -41,6 +41,8 @@ if [[ "$MATRIX_SCOPE" == all || "$MATRIX_SCOPE" == journeys || "$MATRIX_SCOPE" =
   SANATAN_PHASE=saved-resume-journey
   node scripts/run-native-diagnostic.cjs --timeout-ms 1200000 maestro --device "$DEVICE" test --config .maestro/config.yaml --format junit --output "$SANATAN_OUTPUT/journey.xml" \
     .maestro/sanatan-parichay-smoke.yaml 2>&1 | tee "$SANATAN_OUTPUT/journey.log"
+  SANATAN_PHASE=check-thirty-three-viewer
+  node scripts/collect-sanatan-matrix-screenshots.cjs "$HOME/.maestro/tests" "$SANATAN_OUTPUT/viewers" thirty-three-viewer
 fi
 if [[ "$MATRIX_SCOPE" == all || "$MATRIX_SCOPE" == journeys || "$MATRIX_SCOPE" == collections ]]; then
   SANATAN_PHASE=all-collections
@@ -57,6 +59,8 @@ if [[ "$MATRIX_SCOPE" == all || "$MATRIX_SCOPE" == journeys || "$MATRIX_SCOPE" =
   SANATAN_PHASE=visual-learning
   node scripts/run-native-diagnostic.cjs --timeout-ms 1200000 maestro --device "$DEVICE" test --config .maestro/config.yaml --format junit --output "$SANATAN_OUTPUT/visual-learning.xml" \
     .maestro/sanatan-visual-learning.yaml 2>&1 | tee "$SANATAN_OUTPUT/visual-learning.log"
+  SANATAN_PHASE=check-dikpal-viewer
+  node scripts/collect-sanatan-matrix-screenshots.cjs "$HOME/.maestro/tests" "$SANATAN_OUTPUT/viewers" dikpal-viewer
 fi
 for text_setting in standard enlarged; do
   if [[ "$MATRIX_SCOPE" != all && "$MATRIX_SCOPE" != "$text_setting" ]]; then continue; fi

@@ -29,6 +29,7 @@ appId: com.prashantsharma.vedansh
 - assertVisible: { id: image-viewer }
 - tapOn: { id: image-viewer-zoom-in }
 - assertVisible: "Zoom 1.75×"
+- waitForAnimationToEnd
 - takeScreenshot: e2e-shots/sanatan-dikpal-viewer
 - tapOn: { id: image-viewer-close }
 - scrollUntilVisible:

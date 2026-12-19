@@ -6,6 +6,7 @@ import BackgroundArtwork from '../BackgroundArtwork';
 import CachedArtwork from '../CachedArtwork';
 import { ArtworkCaptureContext, createArtworkPaintBarrier } from '../ArtworkCaptureContext';
 import { readerIllustrationAsset } from '@/data/readerIllustrationAsset';
+import { lessonArtSource, lessonArtRequest } from '@/data/sanatan-parichay/lessonArt';
 import { backgroundAsset, bundledReadingFallback } from '@/data/backgroundAsset';
 import { evictBackgroundAsset, subscribeBackgroundAsset } from '@/utils/backgroundAssetCache';
 import { readFileSync } from 'fs';
@@ -136,6 +137,27 @@ test('inactive screens defer requests until focus and blur cancels their subscri
   expect(releases[0]).toHaveBeenCalledTimes(1);
   act(() => callbacks[0]('file:///late.webp'));
   expect(tree.root.findAllByType(Image)).toHaveLength(1);
+});
+
+test('Sanatan plates use foreground transfers on iOS and ignore the previous language after a switch', () => {
+  const english = lessonArtSource('thirty', 'en')!;
+  const gujarati = lessonArtSource('thirty', 'gu')!;
+  act(() => { tree = TestRenderer.create(<CachedArtwork source={english} />); });
+  expect(subscribeBackgroundAsset).not.toHaveBeenCalled();
+  act(() => deferred[0]());
+  expect(subscribeBackgroundAsset).toHaveBeenCalledWith(lessonArtRequest(english), expect.any(Function), { foregroundIOS: true });
+  act(() => tree.update(<CachedArtwork source={gujarati} />));
+  expect(releases[0]).toHaveBeenCalledTimes(1);
+  act(() => deferred[1]());
+  expect(subscribeBackgroundAsset).toHaveBeenLastCalledWith(lessonArtRequest(gujarati), expect.any(Function), { foregroundIOS: true });
+  act(() => callbacks[0]('file:///english.webp'));
+  expect(tree.root.findByType(Image).props.source).toBe(bundledReadingFallback);
+  act(() => callbacks[1]('file:///devanagari.webp'));
+  const plate = tree.root.findAllByType(Image)[1];
+  expect(plate.props.source).toEqual({ uri: 'file:///devanagari.webp' });
+  expect(StyleSheet.flatten(plate.props.style).opacity).toBe(0);
+  act(() => plate.props.onLoad());
+  expect(StyleSheet.flatten(plate.props.style).opacity).toBe(1);
 });
 
 test('reader illustrations share deferred work and keep fallback until native decode', () => {

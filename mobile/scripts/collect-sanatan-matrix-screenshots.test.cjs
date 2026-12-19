@@ -4,7 +4,8 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const vm = require('node:vm');
-const { collectSanatanMatrixScreenshots } = require('./collect-sanatan-matrix-screenshots.cjs');
+const { PNG } = require('pngjs');
+const { collectSanatanMatrixScreenshots, collectLessonViewer } = require('./collect-sanatan-matrix-screenshots.cjs');
 
 function fixture(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'sanatan-captures-'));
@@ -31,6 +32,27 @@ test('collects every language/size/surface from pinned Maestro artifact paths, e
   assert.equal(collected.length, 60);
   assert.deepEqual(fs.readdirSync(f.output).sort(), f.names.sort());
   for (const name of f.names) assert.equal(fs.readFileSync(path.join(f.output, name), 'utf8'), `capture:${name}`);
+});
+
+test('a zoom label and caption cannot pass for a loaded teaching illustration', t => {
+  const f = fixture(t);
+  const picture = new PNG({ width: 160, height: 340 });
+  const file = path.join(f.captures, 'sanatan-thirty-three-viewer.png');
+  // Simulate the dark viewer bars and the empty parchment seen on iOS.
+  for (let y = 0; y < picture.height; y++) for (let x = 0; x < picture.width; x++) {
+    const tone = y < 65 || y > 260 ? 20 : 238 + x % 4;
+    picture.data.set([tone, tone, tone, 255], 4 * (y * picture.width + x));
+  }
+  fs.writeFileSync(file, PNG.sync.write(picture));
+  const root = path.join(f.root, 'tests');
+  assert.throws(() => collectLessonViewer(root, f.output, 'thirty-three-viewer'), /Blank lesson painting/);
+  assert.equal(fs.existsSync(f.output), false);
+  for (let y = 130; y < 190; y++) for (let x = 50; x < 75; x++) {
+    picture.data.set([118, 53, 22, 255], 4 * (y * picture.width + x));
+  }
+  fs.writeFileSync(file, PNG.sync.write(picture));
+  assert.deepEqual(collectLessonViewer(root, f.output, 'thirty-three-viewer'), [path.basename(file)]);
+  assert.throws(() => collectLessonViewer(root, f.output, 'dikpal-viewer'), /sanatan-dikpal-viewer/);
 });
 
 test('rejects an incomplete capture set before creating the output', t => {
@@ -72,8 +94,9 @@ test('the regional Katha matrix shares one clean launch and checks each saved pl
   const sample = fs.readFileSync(path.join(__dirname, '../.maestro/_regional-katha-sample.yaml'), 'utf8');
   assert.equal(source.split('runFlow: _launch.yaml').length, 2);
   assert.doesNotMatch(sample, /_launch\.yaml/);
-  const quote = sample.slice(sample.indexOf('कार्पण्य'), sample.indexOf('takeScreenshot: "e2e-shots/katha-quote-'));
-  assert.match(quote, /visibilityPercentage: 100\s+centerElement: true/);
+  const quote = sample.slice(sample.indexOf('takeScreenshot: "e2e-shots/katha-$'), sample.indexOf('takeScreenshot: "e2e-shots/katha-quote-'));
+  assert.match(quote, /notVisible: .*katha-reading-katha-01[\s\S]*swipe:/);
+  assert.match(quote, /assertVisible: .*कार्पण्य.*प्रपन्नम्॥.*below: .*Add bookmark.*above: .*katha-reading-katha-01/);
   assert.match(quote, /assertVisible: .*कार्पण्य.*\s+- assertVisible: \{ id: katha-reading-katha-01, above: \{ id: tab-home \}, below: \{ text: "Add bookmark" \}/);
   assert.match(sample, /tapOn: Add bookmark[\s\S]*Verse 2[\s\S]*tapOn: \{ id: katha-chapter-1 \}[\s\S]*assertVisible: Remove bookmark\s+- tapOn: Remove bookmark\s+- assertVisible: Add bookmark/);
   const f = fixture(t);

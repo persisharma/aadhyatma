@@ -1851,5 +1851,6 @@ Updated [[languages]], [[readers]], [[share]] and [[panchang]] with the Katha
 and Saptah voice paths, complete Sanatan pages and captions, chart wording,
 library and search labels, resume actions, Home cards, lunar birthdays,
 family records, the enlarged language picker and Namkaran’s per-share
-choice. The review record
-distinguishes automated coverage from independent editorial and device checks.
+choice. Updated [[sanatan-parichay]] with the iOS illustration download and
+the native screenshot checks. The review record distinguishes automated
+coverage from independent editorial and device checks.
