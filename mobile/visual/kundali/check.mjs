@@ -15,6 +15,28 @@ for (let i = 0; i < 100; i++) {
 }
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
 const results = [];
+// The native-web slide first mounts an invisible panel. Waiting for its text
+// alone can capture the chart underneath, even with screenshot animations off.
+async function waitForExplanation(page, doneLabel) {
+  const done = page.getByRole('button', { name: doneLabel, exact: true });
+  await done.waitFor();
+  await page.waitForFunction(label => {
+    const button = document.querySelector(`[aria-label="${label}"]`);
+    if (!button) return false;
+    for (let node = button; node; node = node.parentElement) {
+      if (getComputedStyle(node).opacity === '0') return false;
+      if (node.getAnimations().some(animation => animation.pending || animation.playState === 'running')) return false;
+    }
+    const box = button.getBoundingClientRect();
+    return box.width > 0 && box.height > 0 && box.x >= 0 && box.y >= 0 &&
+      box.right <= innerWidth + 1 && box.bottom <= innerHeight + 1 &&
+      button.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+  }, doneLabel);
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForFunction(() => [...document.images].every(img => img.complete && img.naturalWidth > 0));
+  return done;
+}
+
 async function checkGlance(page, overlay) {
   const section = page.getByTestId('kundali-glance');
   const birth = section.locator('[data-testid^="kundali-glance-birth-"]');
@@ -133,23 +155,11 @@ try {
         }
         await page.screenshot({ path: path.join(output, `${lang}-${size}-${width}-grahas.png`), fullPage: true });
         await page.getByTestId('kundali-graha-saturn').click();
-        await page.getByRole('button', { name: doneLabel, exact: true }).waitFor();
-        // Modal is mounted before its slide-in finishes. Measure the settled sheet.
-        await page.waitForFunction(label => {
-          const button = document.querySelector(`[aria-label="${label}"]`);
-          if (!button) return false;
-          for (let node = button; node; node = node.parentElement) {
-            if (getComputedStyle(node).opacity === '0') return false;
-            if (node.getAnimations().some(animation => animation.pending || animation.playState === 'running')) return false;
-          }
-          const box = button.getBoundingClientRect();
-          return box.width > 0 && box.height > 0 && box.x >= 0 && box.y >= 0 && box.right <= innerWidth + 1 && box.bottom <= innerHeight + 1;
-        }, doneLabel).catch(async error => {
+        const close = await waitForExplanation(page, doneLabel).catch(async error => {
           await page.screenshot({ path: path.join(output, `${lang}-${size}-${width}-sheet-failure.png`), fullPage: false });
           await fs.writeFile(path.join(output, `${lang}-${size}-${width}-failure.html`), await page.content());
           throw error;
         });
-        await page.evaluate(() => document.fonts.ready);
         const saturn = {
           gu: ['રોજિંદાં કામ', 'પંચમ અને ષષ્ઠ', 'સહનશક્તિ છે'],
           kn: ['ದಿನನಿತ್ಯದ ಕೆಲಸ', 'ಪಂಚಮ ಮತ್ತು ಷಷ್ಠ', 'ಸಹಿಸಿಕೊಳ್ಳುವ ಶಕ್ತಿ'],
@@ -160,7 +170,7 @@ try {
           const reading = await page.getByTestId('kundali-reading-saturn').innerText();
           for (const phrase of saturn) assert.ok(reading.includes(phrase), `${lang} missing Saturn reading text: ${phrase}`);
         }
-        const done = await page.getByRole('button', { name: doneLabel, exact: true }).boundingBox();
+        const done = await close.boundingBox();
         assert.ok(done && done.x >= 0 && done.y >= 0 && done.x + done.width <= width + 1 && done.y + done.height <= height + 1, 'Sheet Done button is outside the viewport');
         await page.screenshot({ path: path.join(output, `${lang}-${size}-${width}-sheet.png`), fullPage: false });
         const whyPhrases = {
@@ -182,7 +192,6 @@ try {
           await page.screenshot({ path: path.join(output, `${lang}-${size}-${width}-why.png`) });
           await why.click();
         }
-        const close = page.getByRole('button', { name: doneLabel, exact: true });
         await close.click();
         const placements = {
           gu: {
@@ -232,6 +241,7 @@ try {
             await page.getByTestId(`kundali-graha-${graha}`).click();
             const block = page.getByTestId(`kundali-reading-${graha}`);
             await block.waitFor();
+            await waitForExplanation(page, doneLabel);
             const reading = await block.innerText();
             for (const phrase of phrases) assert.ok(reading.includes(phrase), `${lang} missing ${graha}: ${phrase}`);
             await block.scrollIntoViewIfNeeded();
@@ -254,7 +264,6 @@ try {
         assert.ok(paintedLabels.every(label => label.width > 0 && label.height > 0 && parseFloat(label.fontSize) > 0), `Chart text exists but is not painted: ${JSON.stringify(paintedLabels.filter(label => !label.width || !label.height || !parseFloat(label.fontSize)))}`);
         if (lang === 'en') { assert.ok(labels.some(label => label.trim() === 'Su Me')); assert.ok(labels.some(label => label.trim() === 'Mo Ra')); }
         assert.ok(!labels.some(label => /\d+ grahas/.test(label)), 'Count replaced graha abbreviations');
-        await page.screenshot({ path: path.join(output, `${lang}-${size}-${width}-chart.png`), fullPage: true });
         const topic = {
           gu: ['સાહસ અને મહેનત', 'પોતાની વાત રજૂ કરવાની કળા'],
           kn: ['ಸಾಹಸ ಮತ್ತು ಪರಿಶ್ರಮ', 'ನಿಮ್ಮ ಮಾತು ಹೇಳುವ ಕೌಶಲ'],
@@ -270,14 +279,17 @@ try {
           }[lang];
           await page.getByTestId('kundali-chart-help').click();
           for (const phrase of help) await page.getByText(phrase, { exact: false }).first().waitFor();
-          await page.screenshot({ animations: 'disabled', path: path.join(output, `${lang}-${size}-${width}-guide.png`) });
-          await page.getByRole('button', { name: doneLabel, exact: true }).click();
+          const close = await waitForExplanation(page, doneLabel);
+          await page.screenshot({ path: path.join(output, `${lang}-${size}-${width}-guide.png`) });
+          await close.click();
+          await close.waitFor({ state: 'hidden' });
           await page.getByTestId('kundali-view-topics').click();
           const item = page.getByTestId('kundali-house-topic-3');
           assert.ok((await item.innerText()).includes(topic[0]), `${lang} house 3 topic`);
           await item.click();
           await page.getByText(topic[1], { exact: false }).waitFor({ state: 'visible' });
-          await page.screenshot({ animations: 'disabled', path: path.join(output, `${lang}-${size}-${width}-house.png`) });
+          await waitForExplanation(page, doneLabel);
+          await page.screenshot({ path: path.join(output, `${lang}-${size}-${width}-house.png`) });
         }
         results.push({ width, height, lang, size, view, chartAbbreviations: true, paintedLabels, fonts: usedFonts });
       }
