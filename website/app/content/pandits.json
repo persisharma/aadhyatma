@@ -598,6 +598,144 @@
       }
     },
     {
+      "slug": "shree-ram-sharma",
+      "sample": false,
+      "consent": "2026-12-19",
+      "name": {
+        "hi": "",
+        "en": "Shree Ram Sharma"
+      },
+      "photo": "/pandit/img/shree-ram-sharma.webp",
+      "title": {
+        "hi": "कर्मकांड, ज्योतिष और कुंडली मिलान",
+        "en": "Karmkand, jyotish and kundali matching"
+      },
+      "city": {
+        "hi": "चेन्नई",
+        "en": "Chennai"
+      },
+      "state": {
+        "hi": "तमिलनाडु",
+        "en": "Tamil Nadu"
+      },
+      "years": 12,
+      "languages": {
+        "hi": "हिन्दी, अंग्रेज़ी, तमिल, संस्कृत, ओड़िया",
+        "en": "Hindi, English, Tamil, Sanskrit, Odia"
+      },
+      "online": true,
+      "about": {
+        "hi": "गुरुकुल में 12 वर्ष यजुर्वेद पढ़ा, फिर तिरुपति के राष्ट्रीय संस्कृत विश्वविद्यालय से साहित्य आचार्य किया। ज्योतिष और कर्मकांड गुरु जी से सीखा, और उत्तर भारतीय पद्धति पिता जी से। उत्तर भारतीय, दक्षिण भारतीय और ओडिशा, तीनों पद्धतियों से गृह प्रवेश से लेकर विवाह तक हर कर्म शुद्ध विधि से करवाते हैं। कुंडली विश्लेषण, कुंडली मिलान और दोष परिहार पूजा भी। चेन्नई में, और ऑनलाइन भी।",
+        "en": "Studied the Yajurveda for 12 years in a gurukul, then became a Sahitya Acharya at the National Sanskrit University in Tirupati. Learned jyotish and karmkand from Guru ji, and the North Indian paddhati from Pita ji. Performs every rite, from griha pravesh to weddings, in the North Indian, South Indian or Odisha paddhati, with the full and correct vidhi. Also kundali reading, kundali matching and dosha parihar pujas. In Chennai, and online too."
+      },
+      "learned": {
+        "hi": "साहित्य आचार्य, राष्ट्रीय संस्कृत विश्वविद्यालय, तिरुपति; गुरुकुल में 12 वर्ष यजुर्वेद",
+        "en": "Sahitya Acharya, National Sanskrit University, Tirupati; 12 years of Yajurveda in a gurukul"
+      },
+      "services": [
+        {
+          "kind": "puja",
+          "name": {
+            "hi": "पूजा और कथा",
+            "en": "Puja and katha"
+          },
+          "about": {
+            "hi": "घर, दुकान या मंदिर में पूजा और व्रत-कथा, विधि-विधान से।",
+            "en": "Pujas and vrat kathas at home, at a shop or in a temple, with the full rites."
+          }
+        },
+        {
+          "kind": "sanskar",
+          "name": {
+            "hi": "विवाह और संस्कार",
+            "en": "Weddings and sanskars"
+          },
+          "about": {
+            "hi": "विवाह और दूसरे संस्कार, उत्तर भारतीय, दक्षिण भारतीय या ओडिशा की पद्धति से।",
+            "en": "Weddings and other sanskars, in the North Indian, South Indian or Odisha paddhati."
+          }
+        },
+        {
+          "kind": "griha",
+          "name": {
+            "hi": "गृह प्रवेश और वास्तु",
+            "en": "Griha pravesh and vastu"
+          },
+          "about": {
+            "hi": "नए घर या दुकान का गृह प्रवेश, और वास्तु पर सलाह।",
+            "en": "Griha pravesh for a new home or shop, and advice on vastu."
+          }
+        },
+        {
+          "kind": "havan",
+          "name": {
+            "hi": "हवन और यज्ञ",
+            "en": "Havan and yagya"
+          },
+          "about": {
+            "hi": "घर या मंदिर में हवन और यज्ञ, संकल्प के साथ।",
+            "en": "Havans and yagyas at home or in a temple, begun with a sankalp."
+          }
+        },
+        {
+          "kind": "jyotish",
+          "name": {
+            "hi": "ज्योतिष और कुंडली",
+            "en": "Jyotish and kundali"
+          },
+          "about": {
+            "hi": "कुंडली विश्लेषण, कुंडली मिलान और दोष परिहार पूजा।",
+            "en": "Kundali reading, kundali matching, and dosha parihar pujas."
+          }
+        },
+        {
+          "kind": "pitru",
+          "name": {
+            "hi": "श्राद्ध और पितृ कर्म",
+            "en": "Shraddha and pitru karma"
+          },
+          "about": {
+            "hi": "श्राद्ध, तर्पण और पितृ पक्ष के कर्म।",
+            "en": "Shraddha, tarpan and the rites of Pitru Paksha."
+          }
+        },
+        {
+          "kind": "path",
+          "name": {
+            "hi": "पाठ और जप",
+            "en": "Path and jap"
+          },
+          "about": {
+            "hi": "संकल्प के साथ पाठ और मंत्र-जप।",
+            "en": "Recitations and mantra jap, taken up with a sankalp."
+          }
+        }
+      ],
+      "visit": {
+        "address": {
+          "hi": "चेन्नई",
+          "en": "Chennai"
+        },
+        "hours": {
+          "hi": "सुबह 9 से शाम 7 बजे तक",
+          "en": "9 am to 7 pm"
+        },
+        "map": null
+      },
+      "know": [],
+      "photos": [],
+      "links": [
+        {
+          "kind": "instagram",
+          "url": "https://www.instagram.com/shreeinspired"
+        }
+      ],
+      "contact": {
+        "whatsapp": "919787224852",
+        "phone": null
+      }
+    },
+    {
       "slug": "vednidhi-upadhyay",
       "sample": true,
       "consent": null,
