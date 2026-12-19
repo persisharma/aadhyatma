@@ -82,6 +82,8 @@ export async function readCachedFeed(): Promise<Feed | undefined> {
 // for query strings. Only bridge that case. Never retry a hidden or failed feed.
 async function readPage(page: number, signal: AbortSignal): Promise<DisplayPage | InstagramSnapshot | null> {
   if (!FEED_URL) throw new Error('Gallery disabled');
+  // Match the Worker's route bound even if a broken feed always reports more.
+  if (page > 16) throw new Error('Gallery page out of range');
   let response = await fetch(FEED_URL + '?gallery=' + page, { signal });
   const bare = page === 0 && response.status === 404;
   if (bare && !signal.aborted) response = await fetch(FEED_URL, { signal });
@@ -168,9 +170,12 @@ export function useInstagramFeed() {
     let request: AbortController | undefined;
     let timeout: ReturnType<typeof setTimeout> | undefined;
     let refreshTimer: ReturnType<typeof setTimeout> | undefined;
+    let idleDeadline: ReturnType<typeof setTimeout> | undefined;
+    let retried = false;
 
     const refresh = async () => {
       if (stopped) return;
+      let delay = REFRESH_MS - FETCH_TIMEOUT_MS;
       const controller = new AbortController();
       request = controller;
       timeout = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
@@ -178,18 +183,23 @@ export function useInstagramFeed() {
         const received = await firstPage(controller.signal, latestVerification.current, previous);
         if (stopped || controller.signal.aborted) return;
         if (received) latestVerification.current = received.verifiedAt;
+        retried = false;
         previous = received ?? undefined;
         setSnapshot(previous);
       } catch {
-        // Keep the last verified page through timeouts, malformed replies and outages.
+        // A cold start can race connectivity. Retry once without waiting five
+        // minutes, but never turn an explicit disable response into a retry.
+        if (!previous && !retried) {
+          retried = true;
+          delay = 30_000;
+        }
       } finally {
         clearTimeout(timeout);
         request = undefined;
       }
       if (stopped) return;
       setNow(Date.now());
-      // Retry on the existing cadence, without extending the saved deadline.
-      refreshTimer = setTimeout(() => { void refresh(); }, REFRESH_MS - FETCH_TIMEOUT_MS);
+      refreshTimer = setTimeout(() => { void refresh(); }, delay);
     };
 
     let idle: ReturnType<typeof runWhenIdle> | undefined;
@@ -210,11 +220,22 @@ export function useInstagramFeed() {
         setSnapshot(cached);
       }
       setNow(Date.now());
-      idle = runWhenIdle(() => { void refresh(); });
+      // Continuous interactions may starve the idle callback. Whichever runs
+      // first owns the initial fetch, including when the callback runs inline.
+      let started = false;
+      const start = () => {
+        if (started || stopped) return;
+        started = true;
+        clearTimeout(idleDeadline);
+        void refresh();
+      };
+      idleDeadline = setTimeout(start, 2000);
+      idle = runWhenIdle(start);
     })();
 
     return () => {
       stopped = true;
+      clearTimeout(idleDeadline);
       idle?.cancel();
       request?.abort();
       clearTimeout(timeout);

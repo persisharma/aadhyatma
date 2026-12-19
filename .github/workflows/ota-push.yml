@@ -86,6 +86,25 @@ jobs:
         working-directory: mobile
         run: npm ci
 
+      - name: Verify the production Home gallery before publishing
+        if: inputs.channel == 'production'
+        timeout-minutes: 3
+        env:
+          FEED_URL: https://vedansh.app/mobile/social/instagram-latest.json
+        run: |
+          set -euo pipefail
+          # Use the mobile parser against every page. Allow the Worker cache
+          # to turn over if the scheduled sync ran between page requests.
+          for attempt in 1 2 3; do
+            if mobile/node_modules/.bin/tsx scripts/instagram/check-feed.mjs "$FEED_URL" gallery; then
+              echo "EXPO_PUBLIC_INSTAGRAM_FEED_URL=$FEED_URL" >> "$GITHUB_ENV"
+              exit 0
+            fi
+            if [[ "$attempt" != 3 ]]; then sleep 35; fi
+          done
+          echo "::error::Home gallery is unavailable or incomplete. Verify Worker routing and Instagram sync before publishing."
+          exit 1
+
       - name: Target the store runtime (appVersion policy)
         run: |
           node -e "const fs=require('fs');const p='mobile/app.json';const j=JSON.parse(fs.readFileSync(p));j.expo.version=process.env.RT;fs.writeFileSync(p,JSON.stringify(j,null,2)+'\n')"

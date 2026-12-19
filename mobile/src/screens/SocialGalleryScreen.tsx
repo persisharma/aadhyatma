@@ -163,6 +163,12 @@ export default function SocialGalleryScreen({ navigation }: Props) {
   const items = React.useMemo(() => pages.flatMap(p => p.items)
     .filter(i => latestOnly || filter === 'all' || filter === i.kind), [pages, filter, latestOnly]);
   const more = () => { if (last?.more && !loading && !error) void load(last.page + 1, last.verifiedAt); };
+  // Filters apply to the entire archive. A page of posts can leave the
+  // Reels grid too short for FlatList to trigger another onEndReached.
+  React.useEffect(() => {
+    if (!focused || !active || filter === 'all' || !last?.more || loading || error) return;
+    void load(last.page + 1, last.verifiedAt);
+  }, [focused, active, filter, last, loading, error, load]);
   const compact = height / fontScale < 590;
 
   return <SafeAreaView edges={['top','left','right']} style={{ flex: 1, backgroundColor: colors.parchmentSoft }}>

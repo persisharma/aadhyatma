@@ -1840,3 +1840,7 @@ Updated [[panchang]] with the isolated house comparison and reproducible 150-cha
 ## [2026-12-18] ingest | Kundali chart controls and Phase 2 calculations
 
 Reconciled [[panchang]] with the List house cards and Sudarshan shortcut. The chart still uses Lagna, Chandra and Surya. Bhav Chalit, D9 and D10 remain separate calculations pending review.
+
+## [2026-12-19] ingest | Instagram Home gallery rollout
+
+Documented the gallery route, recovery on cold launch, archive filtering and production OTA verification in [[subsystems/engagement-prompts]].
