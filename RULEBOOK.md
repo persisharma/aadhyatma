@@ -1759,8 +1759,13 @@ static diagram and page toolbar descriptions.
 
 
 The approved native scope is thirteen introductions, each with three authored
-Hindi/English prose pages, a topic-specific visual explanation and internal review provenance. It is not the complete 201-topic research catalogue (#605), a scripture
-collection or a ritual manual. Keep unreviewed research seeds out of app discovery.
+Hindi and English pages, a topic-specific visual explanation and internal
+review provenance. The Gujarati, Kannada, Marathi and Telugu editions match
+the full bilingual page before splitting it into paragraphs. Use the active
+edition for narration, reading time, search and sharing. Keep the illustrated
+second page and its scalable legend, including the complete explanation in
+narration and shares. The larger research catalogue (#605) remains separate.
+Keep unreviewed research seeds out of app discovery.
 See `docs/content-parity/sanatan-parichay/native-scope.md` and design.md §87.
 
 Use one lazy Home door and Home-stack hub/reader routes; no new tab. There is no

@@ -1,8 +1,8 @@
 ---
 title: Reading Languages (hi/en/gu/kn/mr/te)
 type: concept
-sources: [docs/content-parity/regional-meanings.md, docs/superpowers/specs/2026-11-24-telugu-marathi-language-support-design.md, mobile/src/widgets/contract.ts, mobile/src/data/comicBooks/index.ts, mobile/src/data/kidsStories/index.ts, mobile/src/data/gita/language.tsx, mobile/src/components/OnboardingSetupSheet.tsx, mobile/src/contexts/TourContext.tsx, mobile/src/utils/transliterate.ts, mobile/src/utils/localize.ts, mobile/src/utils/langType.ts, mobile/src/utils/titleByLanguage.ts, mobile/src/components/LanguageToggle.tsx, mobile/src/theme/typography.ts, mobile/src/data/__tests__/contentCorrectness.test.ts, mobile/.translations/, docs/superpowers/specs/2026-06-13-gujarati-kannada-language-support-design.md, docs/superpowers/specs/2026-06-25-native-gukn-scaleout-progress.md, mobile/src/utils/kannadaTextKitSafe.ts]
-last_verified_date: 2026-12-15
+sources: [mobile/src/utils/regionalLabels.ts, mobile/src/utils/regionalProse.ts, mobile/src/utils/dynamicLabel.ts, mobile/src/components/LanguagePickerSheet.tsx, mobile/scripts/regionalReview.cjs, docs/content-parity/regional-meanings.md, docs/superpowers/specs/2026-11-24-telugu-marathi-language-support-design.md, mobile/src/widgets/contract.ts, mobile/src/data/comicBooks/index.ts, mobile/src/data/kidsStories/index.ts, mobile/src/data/gita/language.tsx, mobile/src/components/OnboardingSetupSheet.tsx, mobile/src/contexts/TourContext.tsx, mobile/src/utils/transliterate.ts, mobile/src/utils/localize.ts, mobile/src/utils/langType.ts, mobile/src/utils/titleByLanguage.ts, mobile/src/components/LanguageToggle.tsx, mobile/src/theme/typography.ts, mobile/src/data/__tests__/contentCorrectness.test.ts, mobile/.translations/, docs/superpowers/specs/2026-06-13-gujarati-kannada-language-support-design.md, docs/superpowers/specs/2026-06-25-native-gukn-scaleout-progress.md, mobile/src/utils/kannadaTextKitSafe.ts]
+last_verified_date: 2026-12-19
 confidence: high
 status: current
 ---
@@ -151,3 +151,17 @@ edition from the same chapter. The four editions provide narration and
 reference notes. The loader inserts each original recitation at its original
 position. Read-aloud, search and sharing consume those same paragraphs.
 Hindi and English interfaces retain the Hindi story and voice.
+
+### Regional prose and the language picker
+
+An exact Hindi and English pair identifies a label, a complete Sanatan page
+or a passage in the offline edition. The review compiler applies the original
+number decisions first. A subsequent proofreading edit checks the digest of
+that result and retains prefix and suffix counts in UTF-16 code units.
+Keep the compressed originals intact. Run `node --import tsx --test scripts/regional*.test.cjs`
+from `mobile/` to verify the preview, compiled lookup and spoken sequence.
+See [[readers]] for the different treatment of Katha and Saptah quotations.
+
+The picker allows language options to grow wider with the system font.
+In enlarged native journeys, bring the selected radio above the fixed Save
+bar before tapping. An accessibility node can exist below the visible sheet.

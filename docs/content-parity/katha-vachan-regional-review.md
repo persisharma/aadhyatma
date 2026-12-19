@@ -4,7 +4,41 @@ The four editions are Gujarati, Kannada, Marathi and Telugu. Each has 93 titles,
 279 narration paragraphs and 93 reference notes. The Hindi chapters remain the
 source of the quotations, passage identifiers and verse positions.
 
-## Editorial progress
+## Four-language comparison, 19 December 2026
+
+The second comparison covered every title, paragraph, reference note and
+citation across the 19 chapters. Compared with `8befc64ce`, it changed
+19 of 372 titles, 396 of 1,116 paragraphs and 113 of 372 notes. The 22 quoted
+passages still come from the Hindi manuscript at their original positions.
+Verse destinations and saved chapter and story coordinates are unchanged.
+The comparisons below record the first pass and its earlier CI observations.
+The PR checks at the current head supersede older run results.
+
+| Additional material | What was checked in Gujarati, Kannada, Marathi and Telugu |
+| --- | --- |
+| Bhagavat Saptah | All 36 stories across seven days. Compared the 50 titles and 57 narration blocks per language with the short English telling and Hindi context. Corrected Uttara’s plea, Bharata’s fawn, Ajamila calling his son, Gajendra’s trunk, the shelter of Govardhan, Akrura’s vision and Sudama’s gift. Kept all 21 shlokas on the recitation path. |
+| Sanatan Parichay | All 13 lessons, 39 pages and 89 paragraphs per language. Checked the questions, definitions, teaching captions and examples, including both lists of avatars. Checked the compiled text, search results, read-aloud scripts and page and lesson shares. |
+| Kundali and guidance | All 360 reading and care pairs, the 18 modifiers and 517 older benefit and caution bullets. Rechecked the report, periods, transits, personal Rashifal, Prashna and the bilingual keys for all 108 decisions. One decision is a fallback outside the current 107 selections. |
+| Other copy | Reviewed usage of the 2,632 exact label pairs and 215 message templates, including singular forms, local digits, dates, counters, names, accessibility labels and sharing. Confirmed a translation for all 1,241 direct literal calls found in components, screens, Panchang and utilities. The scan excludes dynamically constructed inputs. |
+
+### Source differences and limits
+
+- The Hindi and English tenth-house text also attributes directional strength
+  to Saturn there. The calculation in `grahaReading.ts` assigns it to the
+  seventh house. The regional tenth-house reading omits the conflicting claim.
+- In the thirty-three deities, directions, grahas and avatar lessons, the
+  original text refers to controls absent from the current illustrated reader.
+  The translations refer to its visible groups, legends and lists. The original
+  Hindi and English text and the existing labels painted into the art are intact.
+- Namkaran’s share preview mentions its five-name limit. Closing the sheet
+  or changing the shortlist clears the choice to include names on that share.
+  The name data, birth details, clipboard value and release gate retain their
+  existing behaviour.
+- This comparison covers the material in PR #860 and the related Saptah
+  narration. It does not certify the entire #849 translation archive.
+  Independent language and Jyotish review remain separate from these checks.
+
+## First editorial pass
 
 The whole collection has structural coverage. That checks script, story order,
 quotation identity, verse placement and numeric locators. It cannot establish
@@ -387,12 +421,12 @@ and reference against the manuscript. Its doha is still inserted from Hindi.
   a language-independent sum. Added the other 37 pairs and matched the
   displayed headings to their original pages. Preserved both original
   search languages and the numeric and Roman-script aliases.
-- No outstanding Katha story or Kundali narrative rows in this first
-  comparison. Verify the revised reader controls and page search on CI.
-  Inspect the enlarged iOS failure from 49861622418 and the next native
-  run. Verify the four regional Focus and Next labels
-  on the device, including enlarged Kannada. The two iOS runs for Pitru
-  and Kundali on 98d46f6 ended before their first step.
+- The first pass covered the remaining Katha and Kundali rows. Later runs
+  exposed offscreen taps in enlarged text. The language selector now allows
+  wider options as system text grows. The native journeys scroll the target
+  into the reader or sheet viewport before tapping it. A full Katha run
+  checks the saved position and requires 16 captures across the four languages
+  and two sizes.
 
 ## Other review
 

@@ -2,7 +2,7 @@
 title: Share Cards (verse, prose, series)
 type: subsystem
 sources: [mobile/src/utils/shareVerse.tsx, mobile/src/utils/panchangShare.tsx, mobile/src/components/PanchangShareCard.tsx, mobile/src/panchang/panchangShareModel.ts, mobile/src/utils/markHeadroom.ts, mobile/src/utils/shareText.ts, mobile/src/utils/shareContent.ts, mobile/src/utils/listingShare.ts, mobile/src/utils/kidsStoryShare.ts, mobile/src/components/KidsStoryArt.tsx, mobile/src/utils/shareCardPages.ts, mobile/src/utils/shareCardType.ts, mobile/src/utils/multiShare.ts, mobile/src/utils/shareStoryLayout.ts, mobile/src/components/ShareCard.tsx, mobile/src/components/ProseShareCard.tsx, mobile/src/components/ShareTargetSheet.tsx, mobile/src/components/SharePagesStrip.tsx, mobile/src/components/SharePagePreview.tsx, mobile/src/components/ShareStoryFrame.tsx, mobile/src/components/ShareBrandFooter.tsx, mobile/src/data/shareLinks.ts, mobile/src/data/shareHashtags.ts, mobile/app.json, mobile/jest.setup.js, design.md, RULEBOOK.md, docs/roadmap/prds/45-universal-share-carousel.md, mobile/src/utils/captureSize.ts, mobile/src/components/ShareCardMount.tsx, mobile/src/components/JyotishShareSheet.tsx, mobile/src/panchang/panchangShareText.ts, mobile/src/panchang/muhuratDayShareText.ts, mobile/src/data/shareBrand.ts, mobile/src/utils/shareBrandStore.ts, mobile/src/components/ShareBrandControls.tsx]
-last_verified_date: 2026-11-08
+last_verified_date: 2026-12-19
 confidence: high
 status: current
 ---
@@ -129,6 +129,16 @@ Gotchas: `useShare()` throws outside `ShareProvider`, so `JyotishShareSheet` mou
 
 [[suvichar]] is a separate composer that shares through the provider as a `ShareableCard` (540 dp, `awaitsArt`, `branded`): the provider mounts its own copy, waits for the art, and uses the Suvichar invite as the WhatsApp caption. Personal names stay on the card and in Send as text; they never enter hashtags or the caption. Its artwork subscription survives text edits; a measured child resets paint/layout readiness per content generation. New R2 master hashes remain inactive until public-byte verification.
 
+
+## Regional prose shares
+
+Resolve a lesson or story title and its question before adding page counts
+or the position in a series. The complete bilingual pair is the lookup key.
+Sanatan page and whole-lesson shares keep the selected language's full
+explanation and roster. Katha Vachan shares keep the quotation in its source
+script within the regional story. See [[readers]] and the regression cases
+in `mobile/src/utils/__tests__/shareSeries.test.tsx`. The mocked platform
+share checks payloads. Inspect the resulting native exports separately.
 
 ## Internal source records — 6 November 2026
 

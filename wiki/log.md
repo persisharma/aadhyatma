@@ -1840,3 +1840,10 @@ Updated [[panchang]] with the isolated house comparison and reproducible 150-cha
 ## [2026-12-18] ingest | Kundali chart controls and Phase 2 calculations
 
 Reconciled [[panchang]] with the List house cards and Sudarshan shortcut. The chart still uses Lagna, Chandra and Surya. Bhav Chalit, D9 and D10 remain separate calculations pending review.
+
+## [2026-12-19] ingest | Regional narration, lesson text and Jyotish readings
+
+Updated [[languages]], [[readers]], [[share]] and [[panchang]] with the Katha
+and Saptah voice paths, complete Sanatan pages and captions, chart wording,
+the enlarged picker and Namkaran’s per-share choice. The review record
+distinguishes automated coverage from independent editorial and device checks.

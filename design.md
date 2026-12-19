@@ -4731,6 +4731,13 @@ unchanged. `docs/reviews/2026-11-05-screen-clipping.md` records regression and v
 
 ## 87. Sanatan Parichay — one painted family, question-led learning
 
+**19 December 2026 · Reading languages.** The 39 lesson pages use the selected
+language for titles, questions, prose, definitions, captions and takeaways.
+The second page presents the existing teaching plate and scalable legend.
+The full explanation and roster are available in read-aloud and prose shares.
+Keep personal notes out of both. Count reading minutes in the chosen language
+and preserve the original page destination for translated search matches.
+
 **14 December 2026 · Reading continuity.** The unfiltered hub shows the saved
 page and remaining time. Count completed pages separately. A forward turn
 persists the page left and the destination together. Preserve saved state and
@@ -5257,7 +5264,9 @@ The header, counter, chapter titles and buttons follow the interface language.
 **Structure.**
 - The `katha-vachan` Granth row (`addedInVersion` 1.5.8, so it carries the NEW badge) opens
   `KathaVachanChapters`. The first §8 ListCard opens Bhagavat Katha Saptah (7 days,
-  36 stories). The scope line below it counts the separate 93-story collection.
+  36 stories). Its regional editions alternate translated narration with
+  recitation in the selected script, including in read-aloud. The scope line
+  below it counts the separate 93-story collection.
   Its 19 chapters use §82 ListingCard with a story count and saved progress.
   Śrīmad Bhāgavatam shows the first skandha’s chapter cards immediately.
   Above the list, the skandha control opens 12 illustrated choices and the
