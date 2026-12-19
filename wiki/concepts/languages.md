@@ -162,6 +162,12 @@ Keep the compressed originals intact. Run `node --import tsx --test scripts/regi
 from `mobile/` to verify the preview, compiled lookup and spoken sequence.
 See [[readers]] for the different treatment of Katha and Saptah quotations.
 
+Library titles and subtitles use the same paired labels in cards, search
+and listing shares. Resolve the full Saptashati title before shortening it
+for the collection card. Its reader uses a dash in place of the middle dot.
+For saved positions, match both units and both coordinates before rendering
+the translated caption. Keep the recitation on its own path.
+
 The picker allows language options to grow wider with the system font.
 In enlarged native journeys, bring the selected radio above the fixed Save
 bar before tapping. An accessibility node can exist below the visible sheet.

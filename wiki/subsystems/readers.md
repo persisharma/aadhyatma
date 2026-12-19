@@ -13,6 +13,13 @@ status: current
 
 **Offline search, 14 December 2026.** Production exports compile a compressed directory and chunked verse index from the reader projection. Schema 2 references Ramcharitmanas, Sundarkand and Durga Saptashati fields from their lazy chapters. The compiler checks the character tables against each canonical field and stores literal exceptions. Matching temple bodies share text while keeping independent category rows. Other sources stay in the snapshot to avoid warming unrelated reader payloads. The app can search titles immediately and show partial verse matches. Hashed postings narrow candidates, then the original normalized fields determine exact, prefix and substring matches. Search preserves the original row order within each rank. A new bundle replaces the content-addressed snapshot. Development and recovery use the live reader builders. See RULEBOOK §7 and design §36.
 
+`searchSectionText` supplies the displayed name and description for each
+section and the terms used to find it in all six languages. The directory
+also indexes the displayed deity names. The verse compiler groups nearby
+rows into blocks of up to 96 KiB before compression. The snapshot test
+compares the directory, all verse fields and the ranked results with the
+live builders.
+
 **14 December 2026.** OnboardingSetupSheet previews the chosen script and size immediately. The optional `passage` in ReadingSizePickerSheet previews Sanatan prose using the meaning token. Settings retains the verse sample. Both use the same font scale preference.
 
 Ramcharitmanas uses 109 lazy chapter payloads under seven kand groups. The shelf,
@@ -238,6 +245,13 @@ regular chapter screens, `GranthChapterListing` on the four illustrated indexes 
 marks stay" under Start Over). Reset (long-press a library/chapter card, or the summary link) →
 `ProgressResetDialog` → clears marks only (never पाठ, never the position) → inline 6 s undo.
 `readerReadDwell.test.ts` fails if any `setProgress` screen lacks the hook.
+
+The four regional resume sheets translate the prompt, saved place, next
+unread position and actions, including a finished reading. The English line
+under the prompt remains. The Hindi and English sheets keep bilingual
+actions. The sheet scrolls at large text sizes. Library and chapter cards
+announce progress, reset and undo in the regional language while keeping
+their existing navigation labels.
 
 ## Garud Puran source research (not integrated)
 
