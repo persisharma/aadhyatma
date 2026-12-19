@@ -15,11 +15,15 @@ The profile and All, Reels and Posts filters sit above a three-column grid. The 
 
 ### Rolling out the gallery
 
-The Worker route must end in `instagram-latest.json*` because [Cloudflare matches the query string](https://developers.cloudflare.com/workers/configuration/routing/routes/). The handler accepts only the exact feed pathname. Verify the first gallery page with the following command after deploying the Worker and completing a successful sync. A working bare URL alone does not prove that the gallery is reachable.
+The Worker route must end in `instagram-latest.json*` because [Cloudflare matches the query string](https://developers.cloudflare.com/workers/configuration/routing/routes/). The handler accepts only the exact feed pathname. Verify every gallery page with the following command after deploying the Worker and completing a successful sync. A working bare URL alone does not prove that the gallery is reachable.
 
 ```sh
 node scripts/instagram/check-feed.mjs https://vedansh.app/mobile/social/instagram-latest.json gallery
 ```
+
+The production GitHub OTA workflow checks the same public URL with the app parser before publishing. The archive must contain multiple unique items, including a reel, with a consistent generation and no truncation. A propagation race gets two retries, 35 seconds apart. A failed check stops the release. Check the Worker route, master switch, holdout dates and last sync before retrying. Preview updates are unaffected.
+
+Home starts the fetch at idle or after two seconds, whichever comes first. A failed first request without a saved page gets one retry after 30 seconds. Explicit disable responses still clear the card. Reels and Posts read successive pages while active, including pages with no matches. All continues to load on scroll.
 
 Only an HTTP 404 on the first gallery page triggers a second check of the bare feed URL within the same timeout. A valid, fresh latest item opens with both social controls. Hide the filters while only this fallback is available. Offer retry and an explicit Instagram profile link for older posts. Retry reads the gallery route again. Once the full response arrives, keep the selected filter and show its controls again. The two-hour verification and 48-hour item limits still apply to this single item. A new gallery response replaces it automatically. Never retry the bare URL for a hidden feed, another page, a server failure, an expired or malformed response, or a network failure.
 

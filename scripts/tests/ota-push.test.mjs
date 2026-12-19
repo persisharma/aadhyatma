@@ -112,3 +112,35 @@ test('a signed OTA requires an explicit key path and retains platform isolation'
   assert.deepEqual(present.published.args.slice(-2), ['--private-key-path', fixture]);
   assert.equal(present.published.args[present.published.args.indexOf('--platform') + 1], 'android');
 });
+
+test('production publication requires a healthy archive and exports its checked URL', () => {
+  const workflow = readFileSync(join(root, '.github/workflows/ota-push.yml'), 'utf8');
+  const step = workflow.split('      - name: Verify the production Home gallery')[1]?.split('\n      - name:')[0];
+  assert.match(step, /if: inputs.channel == 'production'/);
+  const url = 'https://vedansh.app/mobile/social/instagram-latest.json';
+  assert.ok(step.includes('FEED_URL: ' + url));
+  const script = step.split('run: |\n')[1];
+  const dir = mkdtempSync(join(tmpdir(), 'ota-feed-'));
+  try {
+    mkdirSync(join(dir, 'mobile/node_modules/.bin'), { recursive: true });
+    writeFileSync(join(dir, 'mobile/node_modules/.bin/tsx'), [
+      '#!/bin/sh',
+      'echo "$@" >> calls',
+      'test "$(wc -l < calls)" -ge "$PASS_ON"',
+    ].join('\n'), { mode: 0o755 });
+    for (const [passOn, expectedCalls, success] of [[1, 1, true], [3, 3, true], [4, 3, false]]) {
+      writeFileSync(join(dir, 'calls'), '');
+      writeFileSync(join(dir, 'env'), '');
+      const result = spawnSync('bash', ['-c', 'sleep() { :; }\n' + script], {
+        cwd: dir, encoding: 'utf8',
+        env: { PATH: process.env.PATH, FEED_URL: url, GITHUB_ENV: 'env', PASS_ON: String(passOn) },
+      });
+      assert.equal(result.status, success ? 0 : 1, result.stderr);
+      assert.equal(readFileSync(join(dir, 'calls'), 'utf8'),
+        ('scripts/instagram/check-feed.mjs ' + url + ' gallery\n').repeat(expectedCalls));
+      assert.equal(readFileSync(join(dir, 'env'), 'utf8'), success ? 'EXPO_PUBLIC_INSTAGRAM_FEED_URL=' + url + '\n' : '');
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

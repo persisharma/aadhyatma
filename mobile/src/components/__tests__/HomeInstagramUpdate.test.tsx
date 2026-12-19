@@ -26,9 +26,10 @@ jest.mock('@/contexts/RatingPromptContext', () => ({
   useRatingPrompt: () => ({ state: { social: mockSocial }, confirmFollowing: mockConfirm }),
 }));
 jest.mock('@react-navigation/native', () => ({ useIsFocused: () => mockFocused }));
+let mockIdleBlocked = false;
 jest.mock('@/utils/runWhenIdle', () => ({
   runWhenIdle: (task: () => void) => {
-    task();
+    if (!mockIdleBlocked) task();
     return { cancel: jest.fn() };
   },
 }));
@@ -101,6 +102,7 @@ beforeEach(async () => {
   jest.useFakeTimers({ now: NOW });
   await AsyncStorage.clear();
   recorded.mockClear();
+  mockIdleBlocked = false;
   mockLang = 'en';
   mockFocused = true;
   mockSocial = newSocialPromptState();
@@ -385,6 +387,24 @@ test('foreground refresh cancels background work and does not apply a stale resp
   expect(shown()).toContain("Today's post");
 });
 
+test('Home still checks the feed when interactions never settle', async () => {
+  mockIdleBlocked = true;
+  await mount();
+  expect(testFetch).not.toHaveBeenCalled();
+  await tick(2000);
+  expect(testFetch).toHaveBeenCalledTimes(1);
+  expect(control('home-instagram-open')).toBeDefined();
+});
+
+test('a temporary failure with no saved page retries once before the normal interval', async () => {
+  testFetch.mockRejectedValueOnce(new Error('offline'));
+  await mount();
+  expect(found('home-instagram-open')).toHaveLength(0);
+  await tick(30_000);
+  expect(testFetch).toHaveBeenCalledTimes(2);
+  expect(control('home-instagram-open')).toBeDefined();
+});
+
 test('a timed-out request can retry on the next interval', async () => {
   testFetch.mockImplementationOnce((_url, { signal }) => new Promise((_resolve, reject) => {
     signal.addEventListener('abort', () => reject(new Error('timed out')));
@@ -662,15 +682,16 @@ test('retry replaces a one-reel fallback with the archive and loads the next pag
   const older = { ...first, id: '987', publicSince: NOW - 120 * HOUR, permalink: 'https://www.instagram.com/reel/Older/' };
   const items = Array.from({ length: 18 }, (_, i) => i === 0 ? first : { ...second, id: String(100 + i) });
   testFetch.mockImplementation(async (url: string) => {
-    const page = url.endsWith('=1') ? 1 : 0;
+    const page = Number(url.split('=').pop());
+    const posts = Array.from({ length: 18 }, (_, i) => ({ ...second, id: String(200 + i) }));
     return { ...gallery(), text: async () => JSON.stringify({
-      version: 2, verifiedAt: NOW, page, items: page ? [older] : items, more: !page, truncated: false,
+      version: 2, verifiedAt: NOW, page, items: [items, posts, [older]][page], more: page < 2, truncated: false,
     }) };
   });
   await act(async () => control('gallery-retry').props.onPress());
   await act(async () => control('gallery-filter-reel').props.onPress());
-  await act(async () => control('gallery-next').props.onPress());
-  expect(testFetch.mock.calls.at(-1)?.[0]).toMatch(/gallery=1$/);
+  // A short filtered grid must load older reels without needing a scroll or tap.
+  expect(testFetch.mock.calls.slice(-2).map(call => call[0].slice(-9))).toEqual(['gallery=1', 'gallery=2']);
   expect(control('gallery-media-17')).toBeDefined();
   await act(async () => control('gallery-media-987').props.onPress());
   expect(openUrl).toHaveBeenCalledWith(older.permalink);

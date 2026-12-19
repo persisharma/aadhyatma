@@ -69,12 +69,13 @@ CORPUS_DELIVERY="$(node -p "require('./corpusDelivery').describeValmikiCorpusDel
 echo "Valmiki corpus: ${CORPUS_DELIVERY}"
 
 # Signing is opt-in per runtime. No credentials are needed for older app versions.
-SIGNING_ARGS=()
+# Use positional parameters so macOS Bash 3.2 with nounset can pass zero signing arguments.
+set --
 SIGNING="$(node -p "require('./protection/config').settings(require('./app.json').expo.version)?.otaCertificateHash ? 'yes' : 'no'")"
 if [[ "$SIGNING" == yes ]]; then
   : "${VEDANSH_OTA_PRIVATE_KEY_PATH:?Signed runtime requires the matching OTA private key file}"
   [[ -r "$VEDANSH_OTA_PRIVATE_KEY_PATH" ]] || exit 1
-  SIGNING_ARGS=(--private-key-path "$VEDANSH_OTA_PRIVATE_KEY_PATH")
+  set -- --private-key-path "$VEDANSH_OTA_PRIVATE_KEY_PATH"
 fi
 
 exec npx eas-cli update \
@@ -82,5 +83,5 @@ exec npx eas-cli update \
   --platform "${PLATFORM}" \
   --environment "${CHANNEL}" \
   --message "${MESSAGE}" \
-  --non-interactive "${SIGNING_ARGS[@]}"
+  --non-interactive "$@"
 

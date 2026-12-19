@@ -1,8 +1,8 @@
 ---
 title: Rating and social follow prompts
 type: subsystem
-sources: [mobile/src/data/ratingPrompt.ts, mobile/src/data/engagementPrompts.ts, mobile/src/contexts/RatingPromptContext.tsx, mobile/src/components/RatingPromptSheet.tsx, design.md, RULEBOOK.md]
-last_verified_date: 2026-12-18
+sources: [mobile/src/data/ratingPrompt.ts, mobile/src/data/engagementPrompts.ts, mobile/src/contexts/RatingPromptContext.tsx, mobile/src/components/RatingPromptSheet.tsx, mobile/src/social/useInstagramFeed.ts, mobile/src/screens/SocialGalleryScreen.tsx, scripts/instagram/feed-worker.mjs, .github/workflows/ota-push.yml, design.md, RULEBOOK.md]
+last_verified_date: 2026-12-19
 confidence: high
 status: current
 ---
@@ -24,6 +24,10 @@ A due rating takes priority over social. Otherwise a new action can earn the fir
 - `engagementPrompts.ts` is the owner configuration. Instagram and the owner-supplied Facebook page share link are configured. Missing/invalid targets stay hidden. HTTPS app/browser fallback requires no native scheme queries.
 - To re-ask social, change `socialCampaignId` and deliver the updated bundle. To restart review eligibility, change `reviewCampaignId`; social confirmations survive. Change both to restart both stages. Each stored campaign migrates once, without clearing any unrelated app data. These are bundle controls, not an instant remote dashboard.
 - Manual More rating remains rating. No automatic posting/following, native dependency, release or version change is introduced.
+
+## Home gallery
+
+The Home card opens Colours of devotion. The [gallery rollout guide](../../docs/proposals/home-instagram-card.md) covers the query route, publisher limits and production OTA check. The Worker keeps credentials server-side. Page zero falls back to the latest item only on HTTP 404. A missing archive during rollout and a deliberate disable are different responses. A transient failure can retain the last verified first page until its deadline. Home retries a failed cold fetch once after 30 seconds. The Reels and Posts filters load through intervening pages even when the visible grid cannot scroll.
 
 ## Verification
 
