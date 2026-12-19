@@ -886,12 +886,15 @@ function ResultsList({
         if (item.kind === 'section') {
           const s = item.hit.entry;
           const { title, subtitle } = searchSectionText(lang, s);
-          const originalLabel = lang === 'hi' && s.sourceId.startsWith('tool:') ? title : `Open ${s.displayEn}`;
+          const isTool = s.sourceId.startsWith('tool:');
+          const regional = lang !== 'hi' && lang !== 'en';
+          const useTitle = regional || (lang === 'hi' && isTool);
           return (
             <Pressable
               onPress={() => onSectionPress(item.hit)}
               accessibilityRole="button"
-              accessibilityLabel={lang === 'hi' || lang === 'en' ? originalLabel : `${title}. ${subtitle}`}
+              accessibilityLabel={useTitle ? title : `Open ${s.displayEn}`}
+              accessibilityHint={regional && !isTool ? subtitle : undefined}
               style={({ pressed }) => [
                 styles.resultRow,
                 {

@@ -18,6 +18,7 @@ import {
   _resetSearchIndexForTest,
   getSearchIndex,
   runSearch,
+  searchSectionText,
   VERSE_RESULT_CAP,
 } from '../searchIndex';
 
@@ -71,13 +72,25 @@ for (const [query, sourceId] of [['Kabir', 'kabir-bhakti-dohe'], ['Rahim', 'rahi
 // Every visible name and detail must work in the small directory before verse
 // indexing finishes. Check exact rank so a word from another field cannot mask a miss.
 {
-  const directory = { sections: index.sections, deities: [], verses: [] };
-  for (const entry of library.filter(e => !e.hidden)) {
-    for (const lang of ['hi', 'en', 'gu', 'kn', 'mr', 'te'] as const) {
-      for (const query of [contentByLang(lang, entry.nameHi, entry.nameEn), contentByLang(lang, entry.sub, entry.subEn)]) {
-        const hit = runSearch(query, directory).sections.find(h => h.entry.sourceId === entry.id);
+  const directory = { sections: index.sections, deities: index.deities, verses: [] };
+  const visible = new Map(library.filter(e => !e.hidden).map(e => [e.id, e]));
+  for (const lang of ['hi', 'en', 'gu', 'kn', 'mr', 'te'] as const) {
+    for (const entry of directory.sections) {
+      const { title, subtitle } = searchSectionText(lang, entry);
+      const card = visible.get(entry.sourceId);
+      if (card) {
+        assert.equal(title, contentByLang(lang, card.nameHi, card.nameEn));
+        assert.equal(subtitle, contentByLang(lang, card.sub, card.subEn));
+      }
+      for (const query of [title, subtitle]) {
+        const hit = runSearch(query, directory).sections.find(h => h.entry.id === entry.id);
         assert.equal(hit?.rank, MatchRank.EXACT, `${entry.id} (${lang}): ${query}`);
       }
+    }
+    for (const deity of directory.deities) {
+      const query = contentByLang(lang, deity.displayHi, deity.displayEn);
+      const hit = runSearch(query, directory).deities.find(h => h.entry.id === deity.id);
+      assert.equal(hit?.rank, MatchRank.EXACT, `${deity.id} (${lang}): ${query}`);
     }
   }
 }

@@ -77,6 +77,9 @@ it.each([
     expect(text(tree)).toContain(title);
     expect(text(tree)).toContain(subtitle);
     expect(text(tree)).not.toContain('4 चयनित दोहे');
+    expect(tree.root.findAll(node =>
+      node.props.accessibilityLabel === title && node.props.accessibilityHint === subtitle &&
+      typeof node.props.onPress === 'function').length).toBeGreaterThan(0);
     await act(async () => tree.root.findByType(TextInput).props.onChangeText(subtitle));
     expect(text(tree)).toContain(title);
     expect(text(tree)).toContain(subtitle);
