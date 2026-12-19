@@ -20,6 +20,9 @@ export const fontFamilies = {
   // and reuses the Devanagari cuts above.
   telugu: 'NotoSerifTelugu_500Medium',
   teluguBold: 'NotoSerifTelugu_600SemiBold',
+  // Google Fonts publishes the Odia family under its historical name.
+  odia: 'NotoSerifOriya_500Medium',
+  odiaBold: 'NotoSerifOriya_600SemiBold',
   // Inter carries the tiny UI chrome (section labels, verse pills, card meta,
   // and tab labels in en — localized tab labels take their script's serif face,
   // design.md §17) per design.md §3 — never used for reading content.
@@ -80,6 +83,11 @@ export const typography = {
     fontSize: 23,
     lineHeight: 39,
   },
+  verseOdia: {
+    fontFamily: fontFamilies.odia,
+    fontSize: 23,
+    lineHeight: 39,
+  },
   meaningEnglish: {
     // x-height match for the Cormorant Medium 20 it replaced.
     fontFamily: fontFamilies.sanskritLatin,
@@ -98,6 +106,11 @@ export const typography = {
   },
   meaningTelugu: {
     fontFamily: fontFamilies.telugu,
+    fontSize: 20,
+    lineHeight: 34,
+  },
+  meaningOdia: {
+    fontFamily: fontFamilies.odia,
     fontSize: 20,
     lineHeight: 34,
   },

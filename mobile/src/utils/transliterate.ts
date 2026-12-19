@@ -1,9 +1,9 @@
 /**
- * Devanagari → Gujarati / Kannada / Telugu script conversion for the gu/kn/te reading
+ * Devanagari → Gujarati / Kannada / Telugu / Odia script conversion for the gu/kn/te/or reading
  * languages. Marathi (mr) is written in Devanagari, so its "conversion" is the identity.
  *
  * The corpus (verse lines, titles, labels, panchang terms) is Devanagari; Gujarati,
- * Kannada and Telugu are sister Brahmi scripts with near-1:1 codepoint correspondence, so the
+ * Kannada, Telugu and Odia are sister Brahmi scripts with near-1:1 codepoint correspondence, so the
  * conversion is a pure character map — the orthography (hence recitation) is preserved
  * exactly. This is script conversion, NOT romanization: design.md §3.1's IAST/ASCII rules
  * govern only the Latin `linesEn`/`transliteration` fields and do not apply here.
@@ -21,7 +21,7 @@
  * - Nukta ़ → ઼ / ಼ / ఼ (preserved; precomposed क़…य़ decompose to base + nukta). Telugu
  *   nukta U+0C3C is present in the bundled Noto Serif Telugu cmap (verified).
  * - Devanagari ए/ओ (always long in Sanskrit/Hindi) → the long Kannada/Telugu vowels ಏ/ఏ, ಓ/ఓ.
- * - Devanagari digits ०–९ map to the script's digits (૦–૯ / ೦–೯ / ౦–౯).
+ * - Devanagari digits ०–९ map to the script's digits (૦–૯ / ೦–೯ / ౦–౯ / ୦–୯).
  * - Kannada only: ो after a conjunct is emitted as ೊ + ೕ (U+0CCA U+0CD5), the canonical
  *   decomposition of ೋ (U+0CCB) — same text, same glyphs, but the one spelling iOS
  *   TextKit positions correctly. See kannadaTextKitSafe.ts / RULEBOOK §11.20. Compare
@@ -34,7 +34,7 @@
 import { kannadaTextKitSafe } from './kannadaTextKitSafe';
 
 /** Reading languages derived from the Devanagari. 'mr' is Devanagari → identity. */
-export type TargetScript = 'gu' | 'kn' | 'te' | 'mr';
+export type TargetScript = 'gu' | 'kn' | 'te' | 'or' | 'mr';
 
 const DEVA_START = 0x0900;
 const DEVA_END = 0x097f;
@@ -160,6 +160,54 @@ const TELUGU: ScriptSpec = {
   },
 };
 
+// Preserve the Sanskrit distinction between ब (ବ) and व (ଵ) in recitation.
+// Authored Odia prose uses its own spelling. Skip the unassigned short vowel
+// positions in the Odia block and fold those variants onto ଏ and ଓ.
+const ODIA: ScriptSpec = {
+  offset: 0x200,
+  offsetRanges: [
+    [0x0901, 0x0903],
+    [0x0905, 0x090c],
+    [0x090f, 0x0910],
+    [0x0913, 0x0928],
+    [0x092a, 0x0930],
+    [0x0932, 0x0933],
+    [0x0935, 0x0939],
+    [0x093c, 0x0944],
+    [0x0947, 0x0948],
+    [0x094b, 0x094d],
+    [0x0960, 0x0963],
+    [0x0966, 0x096f],
+  ],
+  overrides: {
+    0x0900: 'ଁ',
+    0x0904: 'ଅ',
+    0x090d: 'ଏ',
+    0x090e: 'ଏ',
+    0x0911: 'ଓ',
+    0x0912: 'ଓ',
+    0x0929: 'ନ଼',
+    0x0931: 'ର଼',
+    0x0934: 'ଳ଼',
+    0x093a: 'େ',
+    0x093b: 'ୋ',
+    0x0945: 'େ',
+    0x0946: 'େ',
+    0x0949: 'ୋ',
+    0x094a: 'ୋ',
+    0x0950: 'ଓଁ',
+    0x0958: 'କ଼',
+    0x0959: 'ଖ଼',
+    0x095a: 'ଗ଼',
+    0x095b: 'ଜ଼',
+    0x095c: 'ଡ଼',
+    0x095d: 'ଢ଼',
+    0x095e: 'ଫ଼',
+    0x095f: 'ୟ',
+    0x0972: 'ଅ',
+  },
+};
+
 function convert(text: string, spec: ScriptSpec): string {
   let out = '';
   for (const ch of text) {
@@ -193,6 +241,11 @@ export function toTelugu(text: string): string {
   return convert(text, TELUGU);
 }
 
+export function toOdia(text: string): string {
+  // Odia ୟ is an independent letter. Handle both source spellings of य़.
+  return convert(text.replace(/य़/g, 'य़'), ODIA);
+}
+
 export function transliterateDevanagari(text: string, target: TargetScript): string {
   switch (target) {
     case 'gu':
@@ -201,6 +254,8 @@ export function transliterateDevanagari(text: string, target: TargetScript): str
       return toKannada(text);
     case 'te':
       return toTelugu(text);
+    case 'or':
+      return toOdia(text);
     case 'mr':
       return text; // Marathi is written in Devanagari.
   }

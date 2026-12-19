@@ -18,6 +18,8 @@ import { NotoSerifGujarati_500Medium } from '@expo-google-fonts/noto-serif-gujar
 import { NotoSerifGujarati_600SemiBold } from '@expo-google-fonts/noto-serif-gujarati/600SemiBold';
 import { NotoSerifKannada_500Medium } from '@expo-google-fonts/noto-serif-kannada/500Medium';
 import { NotoSerifKannada_600SemiBold } from '@expo-google-fonts/noto-serif-kannada/600SemiBold';
+import { NotoSerifOriya_500Medium } from '@expo-google-fonts/noto-serif-oriya/500Medium';
+import { NotoSerifOriya_600SemiBold } from '@expo-google-fonts/noto-serif-oriya/600SemiBold';
 import { NotoSerifTelugu_500Medium } from '@expo-google-fonts/noto-serif-telugu/500Medium';
 import { NotoSerifTelugu_600SemiBold } from '@expo-google-fonts/noto-serif-telugu/600SemiBold';
 import { Inter_500Medium } from '@expo-google-fonts/inter/500Medium';
@@ -175,6 +177,8 @@ export default function App() {
     NotoSerifKannada_600SemiBold,
     NotoSerifTelugu_500Medium,
     NotoSerifTelugu_600SemiBold,
+    NotoSerifOriya_500Medium,
+    NotoSerifOriya_600SemiBold,
     Inter_500Medium,
     Inter_600SemiBold,
     TiroDevanagariSanskrit_400Regular,

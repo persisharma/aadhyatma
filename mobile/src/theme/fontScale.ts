@@ -17,7 +17,7 @@ export const DEFAULT_FONT_SCALE: FontScale = 'M';
 
 /**
  * The typography keys that carry verse / meaning reading text across every
- * script (Devanagari, Latin transliteration, Gujarati, Kannada, Telugu). Only these are
+ * script (Devanagari, Latin transliteration, Gujarati, Kannada, Telugu, Odia). Only these are
  * scaled — everything else (screenTitle, readerTitle, pageCounter, labels, …)
  * stays fixed.
  */
@@ -28,10 +28,12 @@ export const READING_STYLE_KEYS = [
   'verseGujarati',
   'verseKannada',
   'verseTelugu',
+  'verseOdia',
   'meaningEnglish',
   'meaningGujarati',
   'meaningKannada',
   'meaningTelugu',
+  'meaningOdia',
 ] as const;
 
 export function fontScaleFactor(scale: FontScale): number {

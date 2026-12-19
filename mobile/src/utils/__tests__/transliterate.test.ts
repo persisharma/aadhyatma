@@ -1,4 +1,4 @@
-import { toGujarati, toKannada, toTelugu, transliterateDevanagari } from '../transliterate';
+import { toGujarati, toKannada, toTelugu, toOdia, transliterateDevanagari } from '../transliterate';
 
 /**
  * Golden pairs verified against standard Brahmi-script correspondence (the same
@@ -238,5 +238,24 @@ describe('transliterateDevanagari for the newer reading languages', () => {
     expect(transliterateDevanagari('राम', 'te')).toBe('రామ');
     expect(transliterateDevanagari('राम', 'mr')).toBe('राम');
     expect(transliterateDevanagari('श्रीगणेशाय नमः', 'mr')).toBe('श्रीगणेशाय नमः');
+  });
+});
+
+describe('toOdia', () => {
+  test.each([
+    ['ॐ नमः शिवाय', 'ଓଁ ନମଃ ଶିଵାଯ'],
+    ['भगवद् गीता', 'ଭଗଵଦ୍ ଗୀତା'],
+    ['धृतराष्ट्र उवाच', 'ଧୃତରାଷ୍ଟ୍ର ଉଵାଚ'],
+    ['जय हनुमान ज्ञान गुण सागर', 'ଜଯ ହନୁମାନ ଜ୍ଞାନ ଗୁଣ ସାଗର'],
+    ['कर्मण्येवाधिकारस्ते', 'କର୍ମଣ୍ଯେଵାଧିକାରସ୍ତେ'],
+    ['क्ष त्र ज्ञ श्र ऋ ॠ ऌ ॡ ऽ ब व', 'କ୍ଷ ତ୍ର ଜ୍ଞ ଶ୍ର ଋ ୠ ଌ ୡ ଽ ବ ଵ'],
+    ['श्लोक · २.४७ ॥ ०१२३४५६७८९', 'ଶ୍ଲୋକ · ୨.୪୭ ॥ ୦୧୨୩୪୫୬୭୮୯'],
+    ['कँ कं कः ड़ ढ़ य़ ड़ ढ़ य़', 'କଁ କଂ କଃ ଡ଼ ଢ଼ ୟ ଡ଼ ଢ଼ ୟ'],
+    ['ऍ ऎ ऑ ऒ कॅ कॆ कॉ कॊ', 'ଏ ଏ ଓ ଓ କେ କେ କୋ କୋ'],
+    ['ଓଡ଼ିଆ · Gītā 2.47 🙏 | 𑍐 ॐ', 'ଓଡ଼ିଆ · Gītā 2.47 🙏 | 𑍐 ଓଁ'],
+  ])('%s', (source, expected) => {
+    expect(toOdia(source)).toBe(expected);
+    expect(transliterateDevanagari(source, 'or')).toBe(expected);
+    expect(toOdia(expected)).toBe(expected);
   });
 });
