@@ -40,7 +40,9 @@ test('production data resolves real source pairs across study, prose, speech and
   const stub = path.resolve(root, 'src/utils/regionalEditionData.ts');
   read('utils/regionalEditionData');
   require.cache[stub].exports = require(file);
-  const { verseMeaningByLang, contentByLang, commentaryByLang } = read('utils/localize');
+  const { saptahDays, storiesForDay } = read('data/bhagavat-saptah/index');
+  const { toReadableVerse } = read('readAloud/verseAdapter');
+  const { verseMeaningByLang, contentByLang, commentaryByLang, verseLinesByLang } = read('utils/localize');
   const { regionalEdition } = read('utils/regionalEdition');
   const { regionalBody } = read('utils/regionalMeanings');
   const { readingFor } = read('components/study/reading');
@@ -118,6 +120,55 @@ test('production data resolves real source pairs across study, prose, speech and
       const text = regionalEdition(lang, 'paragraphs', part.bodyHi, part.bodyEn);
       if (text) assert.deepEqual(kathaParagraphs(lang, part), text);
     }
+    // A valid script alone misses reversed meanings, names and homonyms.
+    const titleWords = {
+      'd1-p3': { gu: 'ગર્ભમાં પહેલું દર્શન', kn: 'ಗರ್ಭದಲ್ಲೇ ಮೊದಲ ದರ್ಶನ', mr: 'गर्भातले पहिले दर्शन', te: 'గర్భంలోనే తొలి దర్శనం' },
+      'd2-p4': { gu: 'હરણનું બચ્ચું', kn: 'ಜಿಂಕೆಮರಿ', mr: 'हरिणाचे पाडस', te: 'జింకపిల్ల' },
+      'd3-p1': { gu: 'સાદ પાડ્યો', kn: 'ಕೂಗಿ ಕರೆದ', mr: 'हाक मारली', te: 'ఎవరిని పిలిచాడు' },
+      'd4-p1': { gu: 'સૂંઢમાં', kn: 'ಸೊಂಡಿಲಲ್ಲಿ', mr: 'सोंडेत', te: 'తొండంలో' },
+      'd5-p6': { gu: 'ગોવર્ધનની છાયામાં', kn: 'ಗೋವರ್ಧನದ ಅಡಿಯಲ್ಲಿ', mr: 'गोवर्धनाच्या छायेत', te: 'గోవర్ధన గిరి కింద' },
+      'd6-p2': { gu: 'અક્રૂર', kn: 'ಅಕ್ರೂರ', mr: 'अक्रूर', te: 'అక్రూర' },
+      'd7-p2': { gu: 'પૌંઆ', kn: 'ಅವಲಕ್ಕಿ', mr: 'पोहे', te: 'అటుకులు' },
+    };
+    const openingWords = {
+      'd1-p5': { gu: 'નમીને એમને પ્રણામ કરે છે', kn: 'ತಲೆಬಾಗಿ ಅವರಿಗೆ ನಮಸ್ಕರಿಸುತ್ತಾನೆ', mr: 'वाकून नमस्कार करतो', te: 'తలవంచి ఆయనకు నమస్కరిస్తాడు' },
+      'd4-p2': { gu: 'જગતને બચાવવા', kn: 'ಜಗತ್ತನ್ನು ಕಾಪಾಡಲು', mr: 'जगाला वाचवण्यासाठी', te: 'లోకాన్ని కాపాడటానికి' },
+    };
+    const saptahTitle = (hi, en) => {
+      const native = regionalEdition(lang, 'label', hi, en);
+      assert.ok(native, hi);
+      assert.equal(contentByLang(lang, hi, en), native);
+      return native;
+    };
+    let narrations = 0, recitations = 0, stories = 0;
+    for (const day of saptahDays) {
+      saptahTitle(day.titleHi, day.titleEn);
+      saptahTitle(day.listTitleHi, day.listTitleEn);
+      for (const story of storiesForDay(day.day)) {
+        stories++;
+        const title = saptahTitle(story.titleHi, story.titleEn);
+        const body = story.blocks.flatMap(({ kind, hi, en }) => {
+          if (kind === 'shloka') {
+            recitations++;
+            return verseLinesByLang(lang, hi, en);
+          }
+          narrations++;
+          const translated = regionalEdition(lang, 'paragraphs', hi, en);
+          assert.ok(translated, story.id);
+          assert.equal(translated.length, en.length);
+          assert.deepEqual(commentaryByLang(lang, hi, en), translated);
+          return translated;
+        });
+        assert.deepEqual(toReadableVerse(story).nativeBody[lang], body);
+        const chunks = readerScript(story, lang, { readMeaning: false, readCommentary: false, maxChars: 220 });
+        assert.equal(chunks.map(chunk => chunk.text).join(' ').replace(/\s+/g, ' '),
+          body.map(line => prepareForSpeech(line, lang)).filter(Boolean).join(' ').replace(/\s+/g, ' '));
+        if (titleWords[story.id]) assert.ok(title.includes(titleWords[story.id][lang]), title);
+        if (openingWords[story.id]) assert.ok(body[0].includes(openingWords[story.id][lang]), body[0]);
+      }
+    }
+    assert.deepEqual([saptahDays.length, stories, narrations, recitations], [7, 36, 57, 21]);
+
     // Match the intact page in the real release. The spoken text also
     // includes the lesson's definitions, roster and takeaway, where present.
     for (const topic of getSanatanTopics()) {
