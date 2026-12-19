@@ -74,7 +74,7 @@ appId: com.prashantsharma.vedansh
     timeout: 15000
 # Dismiss the Resume sheet if a prior session left progress.
 - tapOn:
-    text: "Start over from the beginning"
+    id: "resume-start-over"
     optional: true
 - waitForAnimationToEnd
 # Reader title in Gujarati script. (Meaning/commentary also render in-script — proven

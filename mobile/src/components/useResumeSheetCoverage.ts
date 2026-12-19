@@ -2,6 +2,7 @@ import type { LibraryEntry } from '@/data/texts';
 import type { ReadingProgress } from '@/contexts/ReadingProgressContext';
 import { getCoverageShape } from '@/data/readCoverage';
 import { navigateToEntryStart, navigateToProgress } from '@/navigation/entryRoutes';
+import type { LocalizedStrings } from '@/utils/localize';
 import { formatLocation } from '@/utils/formatLocation';
 import { useReadCoverage } from '@/utils/readCoverageStore';
 
@@ -9,8 +10,7 @@ type Nav = Parameters<typeof navigateToProgress>[0];
 
 /** The optional ResumeReadingSheet props this hook fills in. */
 export type ResumeSheetCoverage = {
-  coverageHi?: string;
-  coverageEn?: string;
+  coverage?: LocalizedStrings;
   coveragePct?: number;
   nextUnreadHi?: string;
   nextUnreadEn?: string;
@@ -72,20 +72,22 @@ export function useResumeSheetCoverage(
     : undefined;
   if (source.read === 0 && source.paath === 0) return { onAllChapters, onReadAgain };
 
-  const paathHi = source.paath > 0 ? ` · ${source.paath} पाठ` : '';
-  const paathEn = source.paath > 0 ? ` · ${source.paath} ${source.paath === 1 ? 'reading' : 'readings'}` : '';
+  const { paath, pct } = source;
   const chapter = source.hasChapters ? getChapterCoverage(entry.id, progress.chapter) : null;
-  const coverage = chapter
-    ? {
-        coverageHi: `इस भाग में ${chapter.read} / ${chapter.total} पठित · कुल ${source.pct}%${paathHi}`,
-        coverageEn: `${chapter.read} / ${chapter.total} read here · ${source.pct}% overall${paathEn}`,
-        coveragePct: (chapter.read / chapter.total) * 100,
-      }
-    : {
-        coverageHi: `${source.read} / ${source.total} पठित${paathHi}`,
-        coverageEn: `${source.read} / ${source.total} read${paathEn}`,
-        coveragePct: source.pct,
-      };
+  const { read, total } = chapter ?? source;
+  const count = `${read} / ${total}`;
+  const coveragePct = chapter ? (read / total) * 100 : pct;
+  const coverage: LocalizedStrings = {
+    hi: (chapter ? `इस भाग में ${count} पठित · कुल ${pct}%` : `${count} पठित`) + (paath ? ` · ${paath} पाठ` : ''),
+    en: (chapter ? `${count} read here · ${pct}% overall` : `${count} read`) +
+      (paath ? ` · ${paath} ${paath === 1 ? 'reading' : 'readings'}` : ''),
+    gu: (chapter ? `આ ભાગમાં ${count} વાંચ્યા · કુલ ${pct}%` : `${count} વાંચ્યા`) + (paath ? ` · ${paath} પાઠ` : ''),
+    kn: (chapter ? `ಈ ಭಾಗದಲ್ಲಿ ${count} ಓದಲಾಗಿದೆ · ಒಟ್ಟು ${pct}%` : `${count} ಓದಲಾಗಿದೆ`) +
+      (paath ? ` · ${paath} ${paath === 1 ? 'ಪಠಣ' : 'ಪಠಣಗಳು'}` : ''),
+    mr: (chapter ? `या भागात ${count} वाचले · एकूण ${pct}%` : `${count} वाचले`) + (paath ? ` · ${paath} पाठ` : ''),
+    te: (chapter ? `ఈ భాగంలో చదివినవి ${count} · మొత్తం ${pct}%` : `చదివినవి ${count}`) +
+      (paath ? ` · ${paath} ${paath === 1 ? 'పారాయణం' : 'పారాయణాలు'}` : ''),
+  };
 
   // Offer the jump only when it goes somewhere Resume does not.
   const unread = source.read > 0 ? firstUnread(entry.id, progress.chapter) : null;
@@ -114,5 +116,5 @@ export function useResumeSheetCoverage(
         })()
       : {};
 
-  return { ...coverage, ...next, onAllChapters, onReadAgain };
+  return { coverage, coveragePct, ...next, onAllChapters, onReadAgain };
 }

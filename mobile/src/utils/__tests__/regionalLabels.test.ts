@@ -1,3 +1,6 @@
+import { formatLocation } from '../formatLocation';
+import { dynamicLabel } from '../dynamicLabel';
+import { saptahDays } from '../../data/bhagavat-saptah';
 import { syntheticLearningChart } from '@/panchang/__tests__/fixtures/learningChart';
 import { computeDetailedRashifal } from '@/panchang/rashifalReading';
 import { BACKUP_GROUP_LABELS, BACKUP_KEYS } from '../../backup/registry';
@@ -117,4 +120,32 @@ it.each(['gu', 'kn', 'mr', 'te'] as const)('keeps transit markers and birth-tool
     ['मनन', 'Reflective'], ['संतुलित', 'Steady'], ['नए घर की वास्तु दिशा', 'Vastu directions for the new home'],
     ['नया घर मापें', 'Measure the new home'],
   ]) expect(regionalLabel(lang, pair[0], pair[1])).toBeDefined();
+});
+
+it.each(['gu', 'kn', 'mr', 'te'] as const)('resolves both parts of each saved location without changing numbers in %s', lang => {
+  const captured = (sourceId: string, chapter = 2, verseIndex = 2) => {
+    const { hi, en } = formatLocation({ sourceId, chapter, verseIndex, updatedAt: 1 });
+    const location = regionalLabel(lang, hi, en);
+    expect(location).toBeDefined();
+    expect(contentByLang(lang, hi, en)).toBe(location);
+    expect(location?.match(/\d+/g)).toEqual(en.match(/\d+/g));
+    expect(contentByLang('hi', hi, en)).toBe(hi);
+    expect(contentByLang('en', hi, en)).toBe(en);
+    return location;
+  };
+  for (const { day, count } of saptahDays) for (let i = 0; i < count; i++) {
+    expect(captured('bhagavat-saptah', day, i)).toBe(dynamicLabel(lang, '', '', 'storyDay', day, i + 1));
+  }
+  for (const id of ['hanuman-chalisa', 'garud-puran', 'bhagavad-gita', 'sundarkand', 'srimad-bhagavatam', 'vishnu-sahasranama',
+    'shiva-strotam', 'ramcharitmanas', 'valmiki-ramayan', 'katha-vachan']) captured(id);
+  expect(captured('bhagavad-gita')).toBe({
+    gu: 'અધ્યાય 2 · શ્લોક 3', kn: 'ಅಧ್ಯಾಯ 2 · ಶ್ಲೋಕ 3', mr: 'अध्याय 2 · श्लोक 3', te: 'అధ్యాయం 2 · శ్లోకం 3',
+  }[lang]);
+  expect(captured('garud-puran')).toBe({
+    gu: 'પાઠ 2 · પાનું 3', kn: 'ಪಾಠ 2 · ಪುಟ 3', mr: 'पाठ 2 · पान 3', te: 'పాఠం 2 · పేజీ 3',
+  }[lang]);
+  expect(regionalLabel(lang, 'दिन 2 · प्रसंग 3', 'Day 2 · Story 4')).toBeUndefined();
+  expect(regionalLabel(lang, 'दिन 2 · प्रसंग 3', 'Day 1 · Story 3')).toBeUndefined();
+  expect(regionalLabel(lang, 'दिन 2 · प्रसंग 3', 'Day 2 · Verse 3')).toBeUndefined();
+  expect(regionalLabel(lang, 'अध्याय 2 · श्लोक 3', 'Chapter 2 · Verse 3 · note')).toBeUndefined();
 });

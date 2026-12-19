@@ -2558,6 +2558,15 @@ export const regionalLabels: readonly Label[] = [
   ["पूरा विवरण लिखित रूप में साझा करें", "Share the full reading as text", "સંપૂર્ણ વિગતો લખાણરૂપે મોકલો", "ಪೂರ್ಣ ವಿವರಗಳನ್ನು ಪಠ್ಯವಾಗಿ ಹಂಚಿಕೊಳ್ಳಿ", "संपूर्ण तपशील मजकूर स्वरूपात पाठवा", "పూర్తి వివరాలను పాఠ్యంగా పంచుకోండి"],
   ["चित्र का पूर्वावलोकन", "Image preview", "ચિત્રનું પૂર્વદર્શન", "ಚಿತ್ರದ ಮುನ್ನೋಟ", "चित्राची झलक", "చిత్రం ముందస్తు వీక్షణ"],
   ["परिचय छाँटें", "Lesson filter", "પરિચય પસંદ કરો", "ಪರಿಚಯಗಳನ್ನು ಆಯ್ದುಕೊಳ್ಳಿ", "परिचय निवडा", "పరిచయాలను ఎంచుకోండి"],
+  // Resume, next unread and reading again
+  ["जहाँ छोड़ा था, वहीं से जारी रखें?", "Resume where you left off?", "જ્યાં અટક્યા હતા ત્યાંથી આગળ વાંચશો?", "ನಿಲ್ಲಿಸಿದಲ್ಲಿಂದ ಓದು ಮುಂದುವರಿಸುವಿರಾ?", "जिथे थांबलात तिथून पुढे वाचायचे?", "ఆపిన చోటు నుంచి చదవడం కొనసాగించాలా?"],
+  ["यह पाठ पूरा हो चुका है। फिर आरंभ से पढ़ें?", "You have finished this reading. Read it again from the start?", "આ પાઠ પૂરો થયો છે. ફરી શરૂઆતથી વાંચશો?", "ಈ ಪಾಠವನ್ನು ಓದಿ ಮುಗಿಸಿದ್ದೀರಿ. ಮೊದಲಿನಿಂದ ಮತ್ತೆ ಓದುವಿರಾ?", "हा पाठ वाचून झाला आहे. पुन्हा सुरुवातीपासून वाचायचा?", "ఈ పాఠం చదవడం పూర్తయింది. మళ్లీ మొదటి నుంచి చదవాలా?"],
+  ["जारी रखें", "Resume", "આગળ વાંચો", "ಓದು ಮುಂದುವರಿಸಿ", "पुढे वाचा", "చదవడం కొనసాగించండి"],
+  ["फिर आरंभ से पढ़ें", "Read again", "ફરીથી વાંચો", "ಮತ್ತೆ ಓದಿ", "पुन्हा वाचा", "మళ్లీ చదవండి"],
+  ["अगला अपठित", "Next unread", "હજુ ન વાંચેલો આગળનો ભાગ", "ಇನ್ನೂ ಓದದ ಮುಂದಿನ ಭಾಗ", "पुढचा न वाचलेला भाग", "ఇంకా చదవని తర్వాతి భాగం"],
+  ["अंतिम पठित स्थान खोलें", "Open last read place", "છેલ્લે જ્યાં વાંચ્યું હતું ત્યાં જાઓ", "ಕೊನೆಯದಾಗಿ ಓದಿದ ಸ್ಥಳಕ್ಕೆ ಹೋಗಿ", "जिथे वाचन थांबवले होते तिथे जा", "చివరిసారి చదివిన చోటుకు వెళ్లండి"],
+  ["आरंभ से पढ़ें", "Start Over", "શરૂઆતથી વાંચો", "ಮೊದಲಿನಿಂದ ಓದಿ", "सुरुवातीपासून वाचा", "మొదటి నుంచి చదవండి"],
+  ["पठित चिह्न बने रहेंगे", "Read marks stay", "વાંચેલા ભાગો પરની નિશાનીઓ જળવાશે", "ಓದಿದ ಭಾಗಗಳ ಗುರುತುಗಳು ಹಾಗೆಯೇ ಇರುತ್ತವೆ", "वाचलेल्या भागांवरील खुणा तशाच राहतील", "చదివిన భాగాల గుర్తులు అలాగే ఉంటాయి"],
 ];
 
 const column = { hi: 0, en: 1, gu: 2, kn: 3, mr: 4, te: 5 } as const;
@@ -2582,13 +2591,17 @@ export function regionalLabel(lang: Lang, hi: string, en: string): string | unde
       if (title) return title[column[lang] - 1] + ' ' + ref[2];
     }
   }
-  const location = /^खंड (\d+) · कथा (\d+)$/.exec(hi);
-  if (location && en === `Chapter ${location[1]} · Katha ${location[2]}`) {
-    const [, chapter, number] = location;
-    return {
-      gu: `ખંડ ${chapter} · કથા ${number}`, kn: `ಅಧ್ಯಾಯ ${chapter} · ಕಥೆ ${number}`,
-      mr: `खंड ${chapter} · कथा ${number}`, te: `అధ్యాయం ${chapter} · కథ ${number}`,
-    }[lang];
+  // formatLocation supplies both coordinates for the saved place and next unread.
+  // Reject a mismatched number or unit in either half of the source pair.
+  const location = /^(खंड|दिन|पाठ|अध्याय|सर्ग|स्तोत्र|काण्ड) (\d+) · (कथा|प्रसंग|पृष्ठ|श्लोक|पद) (\d+)$/.exec(hi);
+  if (location) {
+    const [, unit, chapter, part, position] = location;
+    const [first, second, extra] = en.split(' · ');
+    if (!second || extra != null) return undefined;
+    const left = numbered.find(row => row[0] === unit && first === row[1] + ' ' + chapter);
+    const right = numbered.find(row => row[0] === part && second === row[1] + ' ' + position);
+    if (!left || !right) return undefined;
+    return `${left[column[lang]]} ${chapter} · ${right[column[lang]]} ${position}`;
   }
   const collection = /^(\d+) हिन्दी कथाएँ · भागवत कथा सप्ताह$/.exec(hi);
   if (collection && en === `${collection[1]} Hindi kathas · Bhagavat Katha Saptah`) {
@@ -2625,6 +2638,15 @@ const kathaCitations = [
 // The number, separators and subdivision must agree in both source labels.
 // These are captions only. Recitation and its reference IDs are independent.
 const numbered: readonly Label[] = [
+  ['खंड', 'Chapter', 'ખંડ', 'ಅಧ್ಯಾಯ', 'खंड', 'అధ్యాయం'],
+  ['दिन', 'Day', 'દિવસ', 'ದಿನ', 'दिवस', 'రోజు'],
+  ['प्रसंग', 'Story', 'પ્રસંગ', 'ಪ್ರಸಂಗ', 'प्रसंग', 'కథ'],
+  ['पाठ', 'Reading', 'પાઠ', 'ಪಾಠ', 'पाठ', 'పాఠం'],
+  ['पृष्ठ', 'Page', 'પાનું', 'ಪುಟ', 'पान', 'పేజీ'],
+  ['पद', 'Verse', 'પદ', 'ಪದ್ಯ', 'कडवे', 'చరణం'],
+  ['सर्ग', 'Sarga', 'સર્ગ', 'ಸರ್ಗ', 'सर्ग', 'సర్గ'],
+  ['स्तोत्र', 'Stotram', 'સ્તોત્ર', 'ಸ್ತೋತ್ರ', 'स्तोत्र', 'స్తోత్రం'],
+  ['काण्ड', 'Kanda', 'કાંડ', 'ಕಾಂಡ', 'कांड', 'కాండ'],
   ['कथा', 'Katha', 'કથા', 'ಕಥೆ', 'कथा', 'కథ'],
   ['श्लोक', 'Shloka', 'શ્લોક', 'ಶ್ಲೋಕ', 'श्लोक', 'శ్లోకం'],
   ['श्लोक', 'Verse', 'શ્લોક', 'ಶ್ಲೋಕ', 'श्लोक', 'శ్లోకం'],

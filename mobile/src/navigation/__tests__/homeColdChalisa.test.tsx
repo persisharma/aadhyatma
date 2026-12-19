@@ -66,7 +66,7 @@ const cases = [
 
 const journeys = [
   ...cases.map(fixture => ({ ...fixture, lang: 'en' as const, scale: 'M' })),
-  ...(['hi', 'en', 'gu', 'kn'] as const).flatMap(lang =>
+  ...(['hi', 'en', 'gu', 'kn', 'mr', 'te'] as const).flatMap(lang =>
     ['M', 'L'].map(scale => ({ ...cases[0], lang, scale }))),
 ];
 
@@ -122,7 +122,7 @@ test.each(journeys)('$timing · $lang/$scale', async ({ cold, mountFirst, action
       expect(await get(key)).toBe(seed);
       expect(ref.getCurrentRoute()?.name).toBe('Home');
       expect(tree.root.findByType(ResumeReadingSheet).props.locationEn).toBe('Verse 13');
-      const button = action === 'Resume' ? { accessibilityLabel: 'Resume reading' } : { testID: 'resume-start-over' };
+      const button = { testID: action === 'Resume' ? 'resume-continue' : 'resume-start-over' };
       await act(async () => tree.root.findByProps(button).props.onPress());
     }
     const index = action === 'Resume' ? 12 : 0;

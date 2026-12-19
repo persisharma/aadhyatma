@@ -115,7 +115,14 @@ test.each(cases)('Vishnu bookmarks and resume use the printed reference in $lang
       const sheet = tree.root.findByType(ResumeReadingSheet);
       expect(sheet.props.visible).toBe(true);
       expect(texts(sheet)).toContain(citation);
-      await act(async () => button(sheet, 'accessibilityLabel', 'Resume reading').props.onPress());
+      const resume = button(sheet, 'testID', 'resume-continue');
+      const label = pick(lang, {
+        hi: 'Resume reading', en: 'Resume reading', gu: 'આગળ વાંચો', kn: 'ಓದು ಮುಂದುವರಿಸಿ',
+        mr: 'पुढे वाचा', te: 'చదవడం కొనసాగించండి',
+      });
+      expect(resume.props.accessibilityLabel).toBe(label);
+      if (lang !== 'hi' && lang !== 'en') expect(texts(resume)).toContain(label);
+      await act(async () => resume.props.onPress());
       expect(navigate).toHaveBeenLastCalledWith('VishnuSahasranamaReader', { chapter, initialIndex: slot });
     } finally { close(); }
   }
