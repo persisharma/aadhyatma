@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="244" viewBox="0 0 840 244" role="img" aria-labelledby="title desc">
+<title id="title">First-run reminder setup after a failed opt-in write</title>
+<desc id="desc">Before, setup closed and restarting removed the verse queue. After, the reminder step displays the existing retry message. Successful retry survives restart.</desc>
+<rect width="840" height="244" fill="#f7f2e8"/><g font-family="sans-serif" fill="#342719">
+<text x="24" y="37" font-size="24">First-run reminder · preference write failed</text>
+<rect x="24" y="57" width="374" height="148" rx="12" fill="#fffaf3"/><rect x="413" y="57" width="402" height="148" rx="12" fill="#fffaf3"/>
+<g font-size="18" font-weight="bold"><text x="42" y="89">Before · setup closes</text><text x="431" y="89">After · reminder step stays open</text></g>
+<g font-size="16"><text x="42" y="124">The app opens content.</text><text x="42" y="151">On restart, the verse queue is empty.</text>
+<text x="431" y="124">Couldn’t set the reminder. Try again or</text><text x="431" y="149">choose Not now.</text><text x="431" y="184">Successful retry survives restart.</text></g>
+<text x="24" y="230" font-size="13">Behavioral preview · controlled storage failure · English · schematic</text></g></svg>

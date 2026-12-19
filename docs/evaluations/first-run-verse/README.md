@@ -1,6 +1,6 @@
 # First-run Daily Bhakti and Home setup
 
-The reminder step shows a selected time before the user presses **Yes, remind me**. The existing permission action and festival disclosure stay on that step. On grant, Daily Bhakti arms dated verse previews in the same process. A failed or partial first arm is cleared and setup offers retry or **Not now**. Merely installing an app cannot run setup. Existing users retain their times, consent and onboarding completion.
+The reminder step shows a selected time before the user presses **Yes, remind me**. The existing permission action and festival disclosure stay on that step. On grant, Daily Bhakti arms dated verse previews in the same process. Setup completes after the queue accepts the verse plan and local storage accepts the opt-in. If either operation fails, setup stays on the reminder step and offers retry or **Not now**. A fresh opt-in clears provisional requests. A setup replay restores the previous enabled verse schedule. See the [before and after failure preview](persistence-preview.svg). Merely installing an app cannot run setup. Existing users retain their times, consent and onboarding completion.
 
 [Before and after component captures](comparison.html) show the first-run reminder body and Home setup action. The comparison uses actual React render trees and browser layout. Native screenshots, compact and large-text device layout and accessibility inspection are pending.
 
