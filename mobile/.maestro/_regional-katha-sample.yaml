@@ -63,10 +63,11 @@ appId: com.prashantsharma.vedansh
       notVisible: { id: katha-reading-katha-01, above: { id: tab-home }, below: { text: "Add bookmark" } }
     times: 16
     commands:
-      - swipe: { start: "50%,68%", end: "50%,54%", duration: 620 }
+      - swipe: { start: "50%,68%", end: "50%,56%", duration: 620 }
       - waitForAnimationToEnd
-# Leave room for the entire tap target and the fade above the tab bar.
-- swipe: { start: "50%,68%", end: "50%,60%", duration: 550 }
+# The tabs start below the reader. On iOS a link can be "above" them with
+# its centre outside the scroll view. Bring the full link above the fade.
+- swipe: { start: "50%,68%", end: "50%,50%", duration: 950 }
 - waitForAnimationToEnd
 - assertVisible: { text: "(?s)कार्पण्यदोषोपहतस्वभावः.*प्रपन्नम्॥.*", below: { text: "Add bookmark" }, above: { id: katha-reading-katha-01 } }
 - assertVisible: { id: katha-reading-katha-01, above: { id: tab-home }, below: { text: "Add bookmark" } }
@@ -74,6 +75,14 @@ appId: com.prashantsharma.vedansh
 - tapOn: Add bookmark
 - tapOn: { text: "Maybe later", optional: true }
 - assertVisible: Remove bookmark
+- waitForAnimationToEnd
+# Frame the quotation first, then centre the actual target for the tap.
+- scrollUntilVisible:
+    element: { id: katha-reading-katha-01 }
+    direction: DOWN
+    centerElement: true
+    visibilityPercentage: 100
+    timeout: 20000
 - waitForAnimationToEnd
 - tapOn: { id: katha-reading-katha-01, retryTapIfNoChange: true }
 - extendedWaitUntil:

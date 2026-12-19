@@ -417,6 +417,11 @@ Reader bookmark actions require a successful read of the complete local collecti
 
 ### Katha Vachan
 
+The regional Maestro flow captures the complete quotation and its link before
+centring the link to open Gita 2.7. On iOS the reader ends above the fixed
+tabs. A link reported above the tabs can still have its centre outside the
+scroll view. Check the actual destination, then the bookmark on re-entry.
+
 Pustakalay → Katha Vachan opens with a Bhagavat Katha Saptah shortcut for the
 36 stories in seven sittings, followed by the 93 kathas in 19 chapters.
 Saptah retains its own saved positions and Continue action.

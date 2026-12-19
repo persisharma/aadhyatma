@@ -98,6 +98,12 @@ test('the regional Katha matrix shares one clean launch and checks each saved pl
   assert.match(quote, /notVisible: .*katha-reading-katha-01[\s\S]*swipe:/);
   assert.match(quote, /assertVisible: .*कार्पण्य.*प्रपन्नम्॥.*below: .*Add bookmark.*above: .*katha-reading-katha-01/);
   assert.match(quote, /assertVisible: .*कार्पण्य.*\s+- assertVisible: \{ id: katha-reading-katha-01, above: \{ id: tab-home \}, below: \{ text: "Add bookmark" \}/);
+  const captured = sample.indexOf('takeScreenshot: "e2e-shots/katha-quote-');
+  const tap = sample.indexOf('tapOn: { id: katha-reading-katha-01,');
+  assert.ok(captured >= 0 && tap > captured);
+  const beforeTap = sample.slice(captured, tap);
+  assert.match(beforeTap, /assertVisible: Remove bookmark[\s\S]*scrollUntilVisible:\s+element: \{ id: katha-reading-katha-01 \}/);
+  assert.match(beforeTap, /centerElement: true\s+visibilityPercentage: 100[\s\S]*waitForAnimationToEnd\s+- $/);
   assert.match(sample, /tapOn: Add bookmark[\s\S]*Verse 2[\s\S]*tapOn: \{ id: katha-chapter-1 \}[\s\S]*assertVisible: Remove bookmark\s+- tapOn: Remove bookmark\s+- assertVisible: Add bookmark/);
   const f = fixture(t);
   const expected = [];

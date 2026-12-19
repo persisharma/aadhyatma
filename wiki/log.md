@@ -1854,3 +1854,9 @@ family records, the enlarged language picker and Namkaran’s per-share
 choice. Updated [[sanatan-parichay]] with the iOS illustration download and
 the native screenshot checks. The review record distinguishes automated
 coverage from independent editorial and device checks.
+
+## [2026-12-19] ingest | Katha citation on iOS
+
+Recorded the scroll boundary in [[readers]]. The flow checks the complete
+quotation before centring the verse link, then verifies Gita 2.7 and the
+saved bookmark after returning.
